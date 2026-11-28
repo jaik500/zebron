@@ -3392,7 +3392,13 @@ service cloud.firestore {
       }
 
       // Only conversation participants can read the conversation.
-      allow get, list: if isConversationParticipant();
+      allow get: if isConversationParticipant();
+      // "Your conversations" (where participantIds array-contains your uid).
+      // Kept to the plain membership test: Firestore must prove a list query
+      // from its filters, and it can't prove the "is list" type check, so the
+      // whole query was refused with "Missing or insufficient permissions".
+      allow list: if isAuthenticated()
+        && request.auth.uid in resource.data.participantIds;
 
       // Start a direct conversation between yourself and one other person.
       allow create: if isAuthenticated()
