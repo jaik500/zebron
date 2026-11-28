@@ -1,0 +1,31 @@
+// ============================================================
+// PAGE CONTAINER: .zb-page
+//
+// The one width and side margin for page content, so every header,
+// bar and section lines up on the same left and right edge:
+//
+//   phones        8px each side   (most of the screen for content)
+//   tablets      24px  (640px and up)
+//   computers    32px  (1024px and up), at most 1280px wide
+//
+// Use it on the inner wrapper of each band: <div class="zb-page py-6">.
+// It sets only width and side padding, so add vertical padding, flex or
+// grid classes alongside it. Long reading text (articles, blog posts)
+// can sit inside it in a narrower column such as max-w-3xl.
+// Cards inside: p-4 on phones, sm:p-5 or sm:p-6 from tablets up.
+// ============================================================
+
+.zb-page {
+  width: 100%;
+  max-width: 80rem; // 1280px
+  margin-inline: auto;
+  padding-inline: 0.5rem;
+
+  @media (min-width: 640px) {
+    padding-inline: 1.5rem;
+  }
+
+  @media (min-width: 1024px) {
+    padding-inline: 2rem;
+  }
+}

@@ -1,0 +1,48 @@
+// ============================================================
+// READABLE TEXT ON PHONES (below 768px)
+//
+// One place that makes small text larger on phones across the whole
+// platform, without touching the pages:
+//
+// - Tailwind 4 sizes text through theme variables (.text-sm uses
+//   var(--text-sm)), so changing the variables here resizes every
+//   text-xs and text-sm on the platform. This file is unlayered CSS,
+//   so it wins over Tailwind's theme layer.
+// - Body text (Angular Material's body-medium, 14px) goes to 16px.
+// - Form fields use 16px text: iPhones zoom the page when you tap a
+//   field whose text is smaller than 16px.
+//
+// Tablets and computers are unchanged. Arbitrary sizes such as
+// text-[11px] are not affected; replace them with text-xs or text-sm.
+// ============================================================
+
+@media (max-width: 767.98px) {
+  :root {
+    // Tailwind text sizes (computer values in comments)
+    --text-xs: 0.8125rem;              // 13px (was 12px)
+    --text-xs--line-height: 1.5;
+    --text-sm: 0.9375rem;              // 15px (was 14px)
+    --text-sm--line-height: 1.55;
+    --text-base--line-height: 1.6;     // 16px, a little more line spacing
+
+    // Angular Material: body text, form fields, menus, selects, buttons
+    // (body uses the shorthand --mat-sys-body-medium, so set it too)
+    --mat-sys-body-medium: 400 1rem / 1.55 Inter, sans-serif;
+    --mat-sys-body-medium-size: 16px;
+    --mat-sys-body-medium-line-height: 1.55;
+    --mat-form-field-container-text-size: 16px;
+    --mat-select-trigger-text-size: 16px;
+    --mat-menu-item-label-text-size: 16px;
+    --mat-option-label-text-size: 16px;
+    --mat-button-text-label-text-size: 15px;
+    --mat-button-filled-label-text-size: 15px;
+    --mat-button-outlined-label-text-size: 15px;
+  }
+
+  // Plain inputs outside Material fields: 16px so iPhones don't zoom in.
+  input:not([type='checkbox']):not([type='radio']):not([type='range']),
+  select,
+  textarea {
+    font-size: max(16px, 1em);
+  }
+}

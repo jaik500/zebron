@@ -75,7 +75,7 @@ const DAYS: { key: keyof Availability; label: string }[] = [
     <main class="mt-16 min-h-screen overflow-x-clip bg-gray-50">
       <!-- ===================== Action bar (the universal header shows "Resources" or "Bootcamps") ===================== -->
       <div class="sticky top-16 z-40 bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white shadow-sm">
-        <div class="mx-auto flex max-w-6xl items-center gap-2 px-4 py-2 sm:px-6 lg:px-8">
+        <div class="zb-page flex items-center gap-2 py-2">
           <button
             type="button"
             (click)="back()"
@@ -116,7 +116,7 @@ const DAYS: { key: keyof Availability; label: string }[] = [
         </div>
       </div>
 
-      <div class="mx-auto max-w-6xl px-1 py-5 sm:px-6 sm:py-8 lg:px-8">
+      <div class="zb-page py-5 sm:py-8">
         @if (loading()) {
           <section class="rounded-2xl border border-gray-200 bg-white px-6 py-16 text-center shadow-sm">
             <div class="mx-auto h-10 w-10 animate-spin rounded-full border-2 border-gray-200 border-t-[#007979]"></div>
@@ -232,7 +232,7 @@ const DAYS: { key: keyof Availability; label: string }[] = [
 
           <div class="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px] lg:grid-rows-[auto_1fr]">
             <!-- ===================== How to get this help ===================== -->
-            <section class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm lg:col-start-2 lg:row-start-1" aria-labelledby="actions-title">
+            <section class="rounded-2xl border border-gray-200 bg-white p-4 sm:p-5 shadow-sm lg:col-start-2 lg:row-start-1" aria-labelledby="actions-title">
               <h2 id="actions-title" class="text-lg font-bold text-[#032D42]">{{ kind().actionsTitle }}</h2>
               @if (actions().length) {
                 <ul class="mt-3 space-y-2">
@@ -314,7 +314,7 @@ const DAYS: { key: keyof Availability; label: string }[] = [
 
             <!-- ===================== Main column ===================== -->
             <div class="min-w-0 space-y-5 lg:col-start-1 lg:row-span-2 lg:row-start-1">
-              <section class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6" aria-labelledby="about-title">
+              <section class="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-6" aria-labelledby="about-title">
 
   <h2 id="about-title" class="text-lg font-bold text-[#032D42]">
     About
@@ -338,7 +338,7 @@ const DAYS: { key: keyof Availability; label: string }[] = [
 
               <!-- Before you go: eligibility, documents, how to apply, languages, area -->
               @if (item.eligibility || item.documentsNeeded || item.howToApply || item.languages?.length || item.serviceArea) {
-                <section class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6" aria-labelledby="before-title">
+                <section class="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-6" aria-labelledby="before-title">
                   <h2 id="before-title" class="text-lg font-bold text-[#032D42]">Before you go</h2>
                   <dl class="mt-3 space-y-4 text-sm leading-6 text-gray-700">
                     @if (item.eligibility) {
@@ -532,7 +532,7 @@ const DAYS: { key: keyof Availability; label: string }[] = [
 
               <!-- Hours -->
               @if (item.availability; as availability) {
-                <section class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6" aria-labelledby="hours-title">
+                <section class="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-6" aria-labelledby="hours-title">
                   <div class="flex items-center gap-2">
                     <h2 id="hours-title" class="text-lg font-bold text-[#032D42]">Hours</h2>
                     @if (openNow() !== null) {
@@ -563,7 +563,7 @@ const DAYS: { key: keyof Availability; label: string }[] = [
               <!-- Location -->
               @if (location(); as place) {
                 @if (addressLines().length) {
-                  <section class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6" aria-labelledby="location-title">
+                  <section class="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-6" aria-labelledby="location-title">
                     <h2 id="location-title" class="text-lg font-bold text-[#032D42]">Location</h2>
                     <div class="mt-3 flex flex-wrap items-start gap-4">
                       <address class="flex min-w-0 flex-1 gap-2 text-sm not-italic leading-6 text-gray-700">
@@ -592,7 +592,7 @@ const DAYS: { key: keyof Availability; label: string }[] = [
 
               <!-- Checklist for this kind of help -->
               @if (kind().tips.length) {
-                <section class="rounded-2xl border border-amber-200 bg-amber-50/60 p-5 sm:p-6" aria-labelledby="tips-title">
+                <section class="rounded-2xl border border-amber-200 bg-amber-50/60 p-4 sm:p-6" aria-labelledby="tips-title">
                   <h2 id="tips-title" class="flex items-center gap-2 text-base font-bold text-[#032D42]">
                     <mat-icon class="!h-5 !w-5 !text-[20px] text-amber-600" aria-hidden="true">lightbulb</mat-icon>
                     Before you reach out
@@ -627,7 +627,7 @@ const DAYS: { key: keyof Availability; label: string }[] = [
 
             <!-- ===================== Related ===================== -->
             @if (relatedResources().length) {
-              <aside class="self-start rounded-2xl border border-gray-200 bg-white p-5 shadow-sm lg:col-start-2 lg:row-start-2" aria-labelledby="related-title">
+              <aside class="self-start rounded-2xl border border-gray-200 bg-white p-4 sm:p-5 shadow-sm lg:col-start-2 lg:row-start-2" aria-labelledby="related-title">
                 <h2 id="related-title" class="text-lg font-bold text-[#032D42]">More {{ category()?.name ? 'in ' + category()!.name : 'like this' }}</h2>
                 <ul class="mt-3 divide-y divide-gray-100">
                   @for (related of relatedResources(); track related.id) {

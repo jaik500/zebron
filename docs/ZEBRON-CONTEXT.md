@@ -4,7 +4,7 @@ Give this file to an AI assistant (or a new developer) at the start of any
 work on Zebron. It explains what Zebron is, how it is built, where things
 live, the rules every change follows, and how we work together.
 
-- **Last updated:** 28 November 2026 (guide edition 152)
+- **Last updated:** 28 November 2026 (guide edition 153)
 - **Also in the Knowledge Center** as "Zebron platform overview for the team" (support and developers), and introduced on the Internal Blog in "How Zebron works: one page for the whole team" (`scripts/seed-blog-zebron-context.mjs`).
 - **Keep it current:** when a change makes anything here wrong (a new
   application, folder, collection, function, rule or way of working), update
@@ -36,7 +36,7 @@ organizations, with one role in each.
 
 | Part | Technology |
 | --- | --- |
-| Web app | Angular 21 (standalone components, signals, OnPush, native control flow), Angular Material, Tailwind CSS 4, @ngrx/signals in some stores |
+| Web app | Angular 21 (standalone components, signals, OnPush, native control flow), Angular Material, Tailwind CSS 4, @ngrx/signals in some stores; font Inter (Google Fonts, set in `styles.scss` mat.theme typography) |
 | Rendering and hosting | Angular SSR (`src/server.ts`, Express 5) on **Firebase App Hosting**, backend `zebron-web` (Cloud Run, us-east4). Most routes render on the client; `resources/:slug`, `jobs/:id` and `bootcamps` render on the server for SEO. |
 | Backend | **Cloud Functions v2**, Node 24, firebase-admin 14, firebase-functions 7, region us-central1, TypeScript in `functions/src`, compiled to `functions/lib` |
 | Database | Cloud Firestore (default database, nam5) with `firestore.rules` and `firestore.indexes.json` |
@@ -347,6 +347,8 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
   can't contain `[` or `#` (`[class.text-[#164E55]]` breaks); use
   `[style.color]` for those.
 - Phones: `grid-cols-1` base, `min-w-0` on flex children, 768 px cut-off.
+- Page width and side margins: `.zb-page` (`src/styles/_page-layout.scss`): 8 px sides on phones, 24 px tablets, 32 px computers, max 1280 px. No `px-*`/`max-w-*` beside it. Cards: `p-4 sm:p-6`.
+- Text on phones: `src/styles/_mobile-type.scss` makes text larger below 768 px everywhere (text-xs 13 px, text-sm 15 px, body and form fields 16 px). Use `text-xs`/`text-sm`, not `text-[11px]`.
 - Page titles via `PageTitleService` (route data `header`, or
   `setTitle()`; set data-dependent titles in an `effect()`).
 - New user-facing text goes through the `t` pipe, with French added.

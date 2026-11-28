@@ -115,13 +115,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
       "
     >
       <div
-        class="
-          mx-auto
-          max-w-7xl
-          px-3
-          sm:px-6
-          lg:px-8
-        "
+        class="zb-page"
       >
         <div
           class="

@@ -29,13 +29,11 @@ import { MatInputModule } from '@angular/material/input';
            ===================================================== -->
       <section
         class="bg-[#004242]/90
-         px-4 py-1
+         py-1
          text-white
-         sm:px-6
-         sm:py-2
-         lg:px-8"
+         sm:py-2"
       >
-        <div class="mx-auto max-w-5xl">
+        <div class="zb-page">
           <!-- Header row -->
 
           <div
@@ -104,11 +102,7 @@ import { MatInputModule } from '@angular/material/input';
            Main Content
            ===================================================== -->
       <div
-        class="mx-auto max-w-5xl
-               px-4 py-8
-               sm:px-6
-               sm:py-5
-               lg:px-8"
+        class="zb-page py-8 sm:py-5"
       >
         <div
           class="grid gap-6

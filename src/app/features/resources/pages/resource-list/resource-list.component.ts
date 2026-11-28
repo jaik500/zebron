@@ -63,7 +63,7 @@ const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type
             <div class="absolute -bottom-40 right-1/4 h-96 w-96 rounded-full border-[56px] border-white/5"></div>
           </div>
 
-          <div class="relative mx-auto flex min-h-[380px] max-w-6xl items-center px-2 py-8 sm:min-h-[440px] sm:px-6 lg:px-8">
+          <div class="zb-page relative flex min-h-[380px] items-center py-8 sm:min-h-[440px]">
             <div class="w-full max-w-2xl rounded-2xl bg-[#032D42]/95 p-4 text-white shadow-2xl shadow-black/30 sm:p-8">
               <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">What do you need help with?</h1>
               <p class="mt-3 text-lg text-white/85">Search services, programs and places near you</p>
@@ -106,7 +106,7 @@ const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type
 
         <!-- ===================== Search by category ===================== -->
         <section class="bg-white" aria-labelledby="needs-title">
-          <div class="mx-auto max-w-6xl px-2 py-8 sm:px-6 sm:py-12 lg:px-8">
+          <div class="zb-page py-8 sm:py-12">
             <h2 id="needs-title" class="text-3xl font-bold tracking-tight text-[#032D42]">Search by Category</h2>
             <p class="mt-2 text-sm text-gray-600 sm:text-base">Find resources near you, with hours, costs and how to reach them.</p>
 
@@ -140,7 +140,7 @@ const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type
         <!-- Featured -->
         @if (featured().length) {
           <section class="bg-white" aria-labelledby="featured-title">
-            <div class="mx-auto max-w-6xl px-2 py-8 sm:px-6 sm:py-10 lg:px-8">
+            <div class="zb-page py-8 sm:py-10">
               <p class="text-sm font-bold uppercase tracking-wider text-[#007979]">Featured</p>
               <h2 id="featured-title" class="mt-1 text-2xl font-bold tracking-tight text-[#032D42]">Trusted places to start</h2>
               <p class="mt-1 text-sm text-gray-600">Verified by Zebron. Check hours and details before you go.</p>
@@ -159,13 +159,13 @@ const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type
         }
 
         <!-- Can't find it -->
-        <section class="mx-auto grid max-w-6xl gap-3 px-2 py-8 sm:gap-4 sm:px-6 sm:py-10 md:grid-cols-3 lg:px-8">
-          <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+        <section class="zb-page grid gap-3 py-8 sm:gap-4 sm:py-10 md:grid-cols-3">
+          <div class="rounded-2xl border border-gray-200 bg-white p-4 sm:p-5 shadow-sm">
             <mat-icon class="text-[#007979]" aria-hidden="true">support_agent</mat-icon>
             <h2 class="mt-2 text-base font-bold text-[#032D42]">Can't find what you need?</h2>
             <p class="mt-1 text-sm text-gray-600">Dial <a href="tel:211" class="font-semibold text-[#007979] hover:underline">211</a> to talk to someone near you, or ask our assistant (bottom right).</p>
           </div>
-          <div class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+          <div class="rounded-2xl border border-gray-200 bg-white p-4 sm:p-5 shadow-sm">
             <mat-icon class="text-[#007979]" aria-hidden="true">add_business</mat-icon>
             <h2 class="mt-2 text-base font-bold text-[#032D42]">Know a service we're missing?</h2>
             <p class="mt-1 text-sm text-gray-600">Organizations and neighbors can list services for free.</p>
@@ -174,7 +174,7 @@ const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type
               <mat-icon class="!h-4 !w-4 !text-base" aria-hidden="true">arrow_forward</mat-icon>
             </a>
           </div>
-          <div class="rounded-2xl bg-gradient-to-br from-[#032D42] to-[#035e5e] p-5 text-white shadow-sm">
+          <div class="rounded-2xl bg-gradient-to-br from-[#032D42] to-[#035e5e] p-4 sm:p-5 text-white shadow-sm">
             <mat-icon class="text-[#12BFC3]" aria-hidden="true">verified</mat-icon>
             <h2 class="mt-2 text-base font-bold">Checked by people</h2>
             <p class="mt-1 text-sm text-white/80">Zebron verifies listings and shows when they were last checked. Something wrong? Tell us from any resource page.</p>
@@ -183,7 +183,7 @@ const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type
       } @else {
         <!-- ===================== Category / search results ===================== -->
         <header class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">
-          <div class="mx-auto flex max-w-6xl flex-col gap-2 px-2 py-2 sm:px-6 lg:flex-row lg:items-center lg:gap-4 lg:px-8">
+          <div class="zb-page flex flex-col gap-2 py-2 lg:flex-row lg:items-center lg:gap-4">
             <!-- Back, breadcrumb and title on one line -->
             <!-- <div class="flex min-w-0 items-center gap-1 lg:w-[250px] lg:shrink-0">
               <button
@@ -227,7 +227,7 @@ const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type
           </div>
         </header>
 
-        <div class="mx-auto max-w-6xl px-2 py-4 sm:px-6 sm:py-5 lg:px-8">
+        <div class="zb-page py-4 sm:py-5">
           <div class="grid min-w-0 gap-4 sm:gap-6 lg:grid-cols-[250px_minmax(0,1fr)]">
             <!-- ===================== Refine (sidebar on desktop, panel on phones) ===================== -->
             <aside class="lg:block" [class.hidden]="!filtersOpen()" id="resource-refine" aria-label="Refine results">

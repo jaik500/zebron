@@ -64,7 +64,7 @@ interface Result {
       <div class="sticky top-16 z-40 shadow-sm">
         <!-- Search band (the universal header shows "Bootcamps") -->
         <header class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">
-          <div class="mx-auto max-w-6xl px-2 py-2 sm:px-6 lg:px-8">
+          <div class="zb-page py-2">
             <form class="flex items-center overflow-hidden rounded-xl bg-white text-gray-900 shadow-sm" role="search" (submit)="$event.preventDefault()">
               <label class="flex min-w-0 flex-1 items-center gap-2 px-3 focus-within:bg-[#007979]/5">
                 <mat-icon class="shrink-0 text-gray-400" aria-hidden="true">search</mat-icon>
@@ -93,7 +93,7 @@ interface Result {
 
         <!-- Program filters -->
         <div class="border-b border-gray-200 bg-white">
-          <div class="mx-auto flex max-w-6xl items-center gap-2 overflow-x-auto px-2 py-2 sm:flex-wrap sm:px-6 lg:px-8 [scrollbar-width:none]">
+          <div class="zb-page flex items-center gap-2 overflow-x-auto py-2 sm:flex-wrap [scrollbar-width:none]">
             <label class="sr-only" for="bc-cost">Cost</label>
             <select id="bc-cost" (change)="set('cost', $any($event.target).value)" [class]="selectPill(filters().cost)">
               <option value="" [selected]="!filters().cost">Any cost</option>
@@ -128,7 +128,7 @@ interface Result {
         </div>
       </div>
 
-      <div class="mx-auto max-w-6xl px-2 py-4 sm:px-6 sm:py-5 lg:px-8">
+      <div class="zb-page py-4 sm:py-5">
         <!-- Intro -->
         <section class="overflow-hidden rounded-2xl bg-gradient-to-br from-[#032D42] to-[#035e5e] p-4 text-white shadow-sm sm:p-6">
           <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">Find a tech bootcamp</h1>
@@ -310,7 +310,7 @@ interface Result {
           </section>
 
           <aside class="space-y-4">
-            <section class="rounded-2xl border border-amber-200 bg-amber-50/60 p-5">
+            <section class="rounded-2xl border border-amber-200 bg-amber-50/60 p-4 sm:p-5">
               <h2 class="flex items-center gap-2 text-base font-bold text-[#032D42]">
                 <mat-icon class="!h-5 !w-5 !text-[20px] text-amber-600" aria-hidden="true">lightbulb</mat-icon>
                 Choosing a bootcamp
@@ -322,7 +322,7 @@ interface Result {
                 <li>Try a free course in the field first to see if you enjoy it.</li>
               </ul>
             </section>
-            <nav class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm" aria-label="Get ready">
+            <nav class="rounded-2xl border border-gray-200 bg-white p-4 sm:p-5 shadow-sm" aria-label="Get ready">
               <h2 class="text-base font-bold text-[#032D42]">Get ready for free</h2>
               <ul class="mt-2 space-y-1 text-sm">
                 <li><a routerLink="/courses" class="flex items-center gap-2 rounded-lg px-2 py-2 font-medium text-[#007979] hover:bg-[#E8F4F4]"><mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">play_lesson</mat-icon>Free courses</a></li>
@@ -331,7 +331,7 @@ interface Result {
                 <li><a routerLink="/resources" class="flex items-center gap-2 rounded-lg px-2 py-2 font-medium text-[#007979] hover:bg-[#E8F4F4]"><mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">volunteer_activism</mat-icon>Other help</a></li>
               </ul>
             </nav>
-            <section class="rounded-2xl border border-gray-200 bg-white p-5 text-sm text-gray-700 shadow-sm">
+            <section class="rounded-2xl border border-gray-200 bg-white p-4 sm:p-5 text-sm text-gray-700 shadow-sm">
               <h2 class="text-base font-bold text-[#032D42]">Run a bootcamp?</h2>
               <p class="mt-1">Tell us about your programs and we'll list them for free.</p>
               <a routerLink="/contact" class="mt-2 inline-flex items-center gap-1 font-semibold text-[#007979] hover:underline">

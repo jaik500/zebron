@@ -10,6 +10,10 @@
 @use "tailwindcss";
 // After Tailwind: organization colors and background on /partner/org/... pages.
 @use './styles/organization-theme';
+// Phones: larger text everywhere (Tailwind text sizes, body text, form fields).
+@use './styles/mobile-type';
+// Page container (.zb-page): one width and side margin for page content.
+@use './styles/page-layout';
 
 html {
   height: 100%;
