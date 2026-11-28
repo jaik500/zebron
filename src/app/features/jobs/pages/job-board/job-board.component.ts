@@ -8,6 +8,7 @@ import { EmploymentType, Job, WorkArrangement } from '../../../../core/models/jo
 import { JobStore } from '../../stores/job.store';
 import { SaveJobButtonComponent } from '../../components/save-job-button.component';
 import { LIST_FILTER, ListFilter } from '../../../../shared/list-filter';
+import { PageViewOptionsService } from '../../../../shared/page-view/page-view-options.service';
 
 const PAGE_SIZE = 20;
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -190,8 +191,9 @@ const EMPTY: BoardFilters = { q: '', location: '', category: '', type: '', arran
                 · <a routerLink="/jobs/my" class="font-medium text-[#007979] hover:underline">Set a job alert</a>
               }
             </p>
-            <!-- List or card view, remembered on this device -->
-            <div class="inline-flex rounded-lg border border-gray-300 bg-white p-0.5" role="group" aria-label="View">
+            <!-- List or card view, remembered on this device. Computers only:
+                 phones and tablets choose it in the bottom bar's ⋯ menu. -->
+            <div class="hidden rounded-lg border border-gray-300 bg-white p-0.5 lg:inline-flex" role="group" aria-label="View">
               <button
                 type="button"
                 (click)="setView('list')"
@@ -347,6 +349,16 @@ export class JobBoardComponent implements OnInit {
 
   /** List or card view, remembered on this device. */
   protected readonly view = signal<'list' | 'cards'>(this.savedView());
+
+  // Phones and tablets: List / Cards in the bottom bar's ⋯ menu.
+  private readonly offerViews = inject(PageViewOptionsService).offer({
+    options: [
+      { value: 'list', label: 'List', icon: 'view_list' },
+      { value: 'cards', label: 'Cards', icon: 'grid_view' },
+    ],
+    value: this.view,
+    select: (value) => this.setView(value === 'cards' ? 'cards' : 'list'),
+  });
 
   protected setView(view: 'list' | 'cards'): void {
     this.view.set(view);
