@@ -3,6 +3,7 @@ import { NgClass } from '@angular/common';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
 
 import { I18nService } from '../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
@@ -74,7 +75,7 @@ function normalize(value: string): string {
   selector: 'app-certification-list',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgClass, RouterLink, MatIconModule, TranslatePipe, CourseHeaderComponent],
+  imports: [NgClass, RouterLink, MatIconModule, MatMenuModule, TranslatePipe, CourseHeaderComponent],
   template: `
     <main class="mt-16 min-h-screen overflow-x-clip bg-slate-50">
       <app-course-header
@@ -147,6 +148,20 @@ function normalize(value: string): string {
           <span></span>
         }
 
+        <!-- People who manage certifications: the retired ones, to bring back or delete -->
+        @if (retiredRows().length) {
+          <button
+            type="button"
+            (click)="showRetired.set(!showRetired())"
+            [attr.aria-pressed]="showRetired()"
+            class="ml-auto inline-flex h-10 items-center gap-1.5 rounded-xl border px-3 text-sm font-semibold transition"
+            [ngClass]="showRetired() ? 'border-amber-300 bg-amber-50 text-amber-900' : 'border-slate-200 bg-white text-slate-600 hover:bg-slate-50'"
+          >
+            <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">inventory_2</mat-icon>
+            {{ 'Retired ({0})' | t: [retiredRows().length] }}
+          </button>
+        }
+
         <!-- Phones: Cards / List are in the header's ⋮ menu instead. -->
         <div class="ml-auto inline-flex rounded-xl border border-slate-200 bg-white p-1 max-md:hidden" role="group" [attr.aria-label]="'Layout' | t">
           <button
@@ -173,6 +188,33 @@ function normalize(value: string): string {
           </button>
         </div>
         </div>
+
+        @if (certMessage(); as note) {
+          <p class="mb-4 rounded-xl p-3 text-sm" [ngClass]="note.error ? 'bg-rose-50 text-rose-700' : 'bg-emerald-50 text-emerald-800'" role="status">{{ note.text | t: note.params }}</p>
+        }
+
+        @if (showRetired() && retiredRows().length) {
+          <section class="mb-5 rounded-2xl border border-amber-200 bg-amber-50/50 p-3" aria-labelledby="retired-title">
+            <h2 id="retired-title" class="px-1 text-sm font-semibold text-amber-900">{{ 'Retired certifications' | t }}</h2>
+            <p class="px-1 text-xs text-amber-900/80">{{ 'Hidden from learners. Nobody can enroll or take the exam; credentials already earned still verify.' | t }}</p>
+            <ul class="mt-2 flex flex-col gap-2">
+              @for (row of retiredRows(); track row.definition.key) {
+                <li class="flex flex-wrap items-center gap-3 rounded-xl border border-amber-200 bg-white p-3">
+                  <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white" [style.background]="cover(row.definition)" aria-hidden="true"><mat-icon>military_tech</mat-icon></span>
+                  <span class="min-w-0 flex-1 break-words text-sm font-semibold text-slate-900">{{ row.definition.credentialName }}</span>
+                  <button type="button" (click)="restore(row.definition)" [disabled]="certWorking()" class="inline-flex h-9 items-center gap-1 rounded-lg border border-[#007979] px-3 text-sm font-semibold text-[#007979] hover:bg-teal-50 disabled:opacity-50">
+                    <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">unarchive</mat-icon>
+                    {{ 'Bring back' | t }}
+                  </button>
+                  <button type="button" (click)="askCert('delete', row.definition)" [disabled]="certWorking()" class="inline-flex h-9 items-center gap-1 rounded-lg border border-rose-200 px-3 text-sm font-semibold text-rose-700 hover:bg-rose-50 disabled:opacity-50">
+                    <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">delete_forever</mat-icon>
+                    {{ 'Delete' | t }}
+                  </button>
+                </li>
+              }
+            </ul>
+          </section>
+        }
 
         @if (loading() || (context.organizationId && settings() === null)) {
           <div class="grid grid-cols-1 gap-4 md:grid-cols-2" aria-hidden="true">
@@ -242,6 +284,18 @@ function normalize(value: string): string {
                       <mat-icon class="!h-3.5 !w-3.5 !text-[14px] !leading-none" aria-hidden="true">{{ stage(row).icon }}</mat-icon>
                       <span class="max-sm:sr-only">{{ stage(row).label | t }}</span>
                     </span>
+                    @if (canRetire(row.definition)) {
+                      <button
+                        type="button"
+                        class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100"
+                        [matMenuTriggerFor]="certMenu"
+                        [matMenuTriggerData]="{ definition: row.definition }"
+                        (click)="$event.preventDefault(); $event.stopPropagation()"
+                        [attr.aria-label]="'Actions for {0}' | t: [row.definition.credentialName]"
+                      >
+                        <mat-icon aria-hidden="true">more_vert</mat-icon>
+                      </button>
+                    }
                     <mat-icon class="shrink-0 text-slate-400" aria-hidden="true">chevron_right</mat-icon>
                   </a>
                 </li>
@@ -269,6 +323,18 @@ function normalize(value: string): string {
                       <mat-icon class="!h-3.5 !w-3.5 !text-[14px] !leading-none" aria-hidden="true">{{ stage(row).icon }}</mat-icon>
                       {{ stage(row).label | t }}
                     </span>
+                    @if (canRetire(row.definition)) {
+                      <button
+                        type="button"
+                        class="-mr-3 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-white/90 hover:bg-white/15"
+                        [matMenuTriggerFor]="certMenu"
+                        [matMenuTriggerData]="{ definition: row.definition }"
+                        (click)="$event.preventDefault(); $event.stopPropagation()"
+                        [attr.aria-label]="'Actions for {0}' | t: [row.definition.credentialName]"
+                      >
+                        <mat-icon aria-hidden="true">more_vert</mat-icon>
+                      </button>
+                    }
                   </div>
                   <h2 class="-mt-1.5 break-words pl-11 text-lg font-bold leading-snug [overflow-wrap:anywhere]">{{ row.definition.credentialName }}</h2>
                 </div>
@@ -321,6 +387,77 @@ function normalize(value: string): string {
         }
       </div>
     </main>
+
+    <!-- Actions for one certification (people who manage it) -->
+    <mat-menu #certMenu="matMenu" xPosition="before">
+      <ng-template matMenuContent let-definition="definition">
+        <button mat-menu-item type="button" (click)="askCert('retire', definition)">
+          <mat-icon aria-hidden="true">inventory_2</mat-icon>
+          <span>{{ 'Retire certification' | t }}</span>
+        </button>
+        <button mat-menu-item type="button" (click)="askCert('delete', definition)" class="!text-rose-700">
+          <mat-icon class="!text-rose-700" aria-hidden="true">delete_forever</mat-icon>
+          <span>{{ 'Delete certification' | t }}</span>
+        </button>
+      </ng-template>
+    </mat-menu>
+
+    <!-- Retire / delete a certification -->
+    @if (certAction(); as action) {
+      <div class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4" (click)="closeCert()">
+        <section
+          class="w-full max-w-md rounded-2xl bg-white p-5 shadow-2xl"
+          role="alertdialog"
+          aria-modal="true"
+          aria-labelledby="cert-action-title"
+          aria-describedby="cert-action-text"
+          (click)="$event.stopPropagation()"
+          (keydown.escape)="closeCert()"
+        >
+          <div class="flex items-start gap-3">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full" [ngClass]="action.kind === 'retire' ? 'bg-amber-50 text-amber-700' : 'bg-rose-50 text-rose-600'" aria-hidden="true">
+              <mat-icon>{{ action.kind === 'retire' ? 'inventory_2' : 'delete_forever' }}</mat-icon>
+            </span>
+            <div class="min-w-0">
+              <h2 id="cert-action-title" class="text-lg font-semibold text-slate-900">{{ (action.kind === 'retire' ? 'Retire this certification?' : 'Delete this certification?') | t }}</h2>
+              <p id="cert-action-text" class="mt-1 break-words text-sm text-slate-600">
+                @if (action.kind === 'retire') {
+                  {{ '"{0}" will be hidden from learners. Nobody can enroll or take the exam, including people part way through. Credentials already earned still verify. You can bring it back from Retired.' | t: [action.definition.credentialName] }}
+                } @else {
+                  {{ '"{0}" will be deleted. This cannot be undone. Credentials already earned still verify, but people part way through lose it from their list. Its courses are not deleted.' | t: [action.definition.credentialName] }}
+                }
+              </p>
+            </div>
+          </div>
+          @if (action.kind === 'delete') {
+            <label class="mt-3 block text-sm text-slate-700" for="cert-confirm">{{ 'Type the certification name to confirm' | t }}</label>
+            <input
+              id="cert-confirm"
+              type="text"
+              autocomplete="off"
+              class="mt-1 h-10 w-full rounded-lg border border-slate-300 px-3 text-sm focus:border-rose-400 focus:outline-none"
+              [placeholder]="action.definition.credentialName"
+              [value]="certConfirmText()"
+              (input)="certConfirmText.set($any($event.target).value)"
+            />
+          }
+          <div class="mt-5 flex justify-end gap-2">
+            <button type="button" (click)="closeCert()" [disabled]="certWorking()" class="h-10 rounded-lg border border-slate-300 px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50">
+              {{ 'Cancel' | t }}
+            </button>
+            @if (action.kind === 'retire') {
+              <button type="button" (click)="runCert()" [disabled]="certWorking()" class="h-10 rounded-lg bg-amber-600 px-4 text-sm font-semibold text-white hover:bg-amber-700 disabled:opacity-50">
+                {{ 'Retire certification' | t }}
+              </button>
+            } @else {
+              <button type="button" (click)="runCert()" [disabled]="certWorking() || !certNameTyped()" class="h-10 rounded-lg bg-rose-600 px-4 text-sm font-semibold text-white hover:bg-rose-700 disabled:cursor-not-allowed disabled:opacity-50">
+                {{ 'Delete certification' | t }}
+              </button>
+            }
+          </div>
+        </section>
+      </div>
+    }
   `,
 })
 export class CertificationListComponent {
@@ -370,7 +507,7 @@ export class CertificationListComponent {
   private readonly headerTitle = useLearningHeaderTitle(this.route);
 
   protected readonly rows = computed(() =>
-    this.definitions().map((definition) => {
+    this.definitions().filter((definition) => definition.status !== 'archived').map((definition) => {
       const enrollment = this.enrollments().get(definition.key) ?? null;
       const passed = new Set<number>();
       for (const [index, course] of definition.courses.entries()) {
@@ -522,9 +659,96 @@ export class CertificationListComponent {
     }
   }
 
+  // ---------- Retire / delete (platform administrators for Zebron's, managers and above for an organization's) ----------
+  /** Managers here: they also see retired certifications (loaded with every status). */
+  protected readonly canPublishHere = computed(() => this.access.canPublish(this.context));
+  protected readonly showRetired = signal(false);
+  protected readonly certAction = signal<{ kind: 'retire' | 'delete'; definition: CertificationDefinition } | null>(null);
+  protected readonly certConfirmText = signal('');
+  protected readonly certWorking = signal(false);
+  protected readonly certMessage = signal<{ text: string; params: (string | number)[]; error: boolean } | null>(null);
+  protected readonly certNameTyped = computed(() => {
+    const action = this.certAction();
+    return !!action && normalize(this.certConfirmText()) === normalize(action.definition.credentialName);
+  });
+
+  /** Retired certifications this page manages. */
+  protected readonly retiredRows = computed(() =>
+    this.definitions()
+      .filter((definition) => definition.status === 'archived' && this.canRetire(definition))
+      .map((definition) => ({ definition })),
+  );
+
+  /** Zebron's certifications on Zebron's pages; an organization's on its own pages. */
+  protected canRetire(definition: CertificationDefinition): boolean {
+    return definition.organizationId === (this.context.organizationId ?? null) && this.canPublishHere();
+  }
+
+  protected askCert(kind: 'retire' | 'delete', definition: CertificationDefinition): void {
+    this.certMessage.set(null);
+    this.certConfirmText.set('');
+    this.certAction.set({ kind, definition });
+  }
+
+  protected closeCert(): void {
+    if (!this.certWorking()) {
+      this.certAction.set(null);
+    }
+  }
+
+  protected async runCert(): Promise<void> {
+    const action = this.certAction();
+    if (!action || this.certWorking()) return;
+    if (action.kind === 'delete' && !this.certNameTyped()) return;
+
+    const { definition } = action;
+    this.certWorking.set(true);
+    try {
+      if (action.kind === 'retire') {
+        await this.service.setStatus(definition, 'archived');
+        this.definitions.set(this.definitions().map((item) => (item.key === definition.key ? { ...item, status: 'archived' } : item)));
+        this.certMessage.set({ text: '"{0}" was retired.', params: [definition.credentialName], error: false });
+      } else {
+        await this.service.deleteDefinition(definition);
+        this.definitions.set(this.definitions().filter((item) => item.key !== definition.key));
+        this.certMessage.set({ text: '"{0}" was deleted.', params: [definition.credentialName], error: false });
+      }
+    } catch (error) {
+      this.logger.error('CertificationListComponent', 'Could not change the certification.', error);
+      this.certMessage.set({ text: '"{0}" could not be changed. Try again.', params: [definition.credentialName], error: true });
+    } finally {
+      this.certWorking.set(false);
+      this.certAction.set(null);
+    }
+  }
+
+  /** Bring a retired certification back for learners. */
+  protected async restore(definition: CertificationDefinition): Promise<void> {
+    if (this.certWorking()) return;
+    this.certWorking.set(true);
+    this.certMessage.set(null);
+    try {
+      await this.service.setStatus(definition, 'published');
+      this.definitions.set(this.definitions().map((item) => (item.key === definition.key ? { ...item, status: 'published' } : item)));
+      this.certMessage.set({ text: '"{0}" is back for learners.', params: [definition.credentialName], error: false });
+    } catch (error) {
+      this.logger.error('CertificationListComponent', 'Could not bring the certification back.', error);
+      this.certMessage.set({ text: '"{0}" could not be changed. Try again.', params: [definition.credentialName], error: true });
+    } finally {
+      this.certWorking.set(false);
+    }
+  }
+
   constructor() {
     this.loadSettings();
     void this.loadDefinitions();
+
+    // Managers: reload with every status once their role is known, so retired ones show under Retired.
+    effect(() => {
+      if (this.canPublishHere()) {
+        untracked(() => void this.loadDefinitions());
+      }
+    });
 
     effect(() => {
       const user = this.auth.firebaseUser();
@@ -547,7 +771,11 @@ export class CertificationListComponent {
 
   private async loadDefinitions(): Promise<void> {
     try {
-      this.definitions.set(await this.service.listDefinitions(this.context.organizationId));
+      this.definitions.set(
+        this.canPublishHere()
+          ? await this.service.listForManaging(this.context.organizationId)
+          : await this.service.listDefinitions(this.context.organizationId),
+      );
     } catch (error) {
       this.logger.error('CertificationListComponent', 'Could not load certifications.', error);
       this.error.set('Certifications could not be loaded. Try again.');

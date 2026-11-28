@@ -11,6 +11,7 @@ import { LoggerService } from '../../../core/services/logger.service';
 import { useLearningHeaderTitle } from '../../test-center/learner-route';
 
 import { CourseHeaderComponent } from '../components/course-header.component';
+import { CertificationDefinition, CertificationService } from '../certification.service';
 import { Course, COURSE_COVERS, courseContextFromRoute, courseDate, formatMinutes } from '../course.model';
 import { CourseService } from '../course.service';
 import { CourseAccessService } from '../course-access.service';
@@ -113,7 +114,20 @@ function normalize(value: string): string {
         }
 
         @if (!loading() && !error() && courses().length) {
-          <div class="mb-4 flex justify-end">
+          <div class="mb-4 flex flex-wrap items-center justify-end gap-2">
+            @if (programs().length) {
+              <select
+                class="h-10 max-w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-700 focus:border-[#007979] focus:outline-none"
+                [attr.aria-label]="'Program' | t"
+                [value]="programFilter()"
+                (change)="programFilter.set($any($event.target).value)"
+              >
+                <option value="">{{ 'All programs' | t }}</option>
+                @for (program of programs(); track program.name) {
+                  <option [value]="program.name" [selected]="program.name === programFilter()">{{ program.name }} ({{ program.courses.length }})</option>
+                }
+              </select>
+            }
             <select
               class="h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-700 focus:border-[#007979] focus:outline-none"
               [attr.aria-label]="'Status' | t"
@@ -127,6 +141,33 @@ function normalize(value: string): string {
               <option value="archived">{{ 'Archived' | t }}</option>
             </select>
           </div>
+          <!-- One program selected: retire or delete all its courses (managers and above) -->
+          @if (selectedProgram(); as program) {
+            @if (canPublish()) {
+              <section class="mb-4 flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3" [attr.aria-label]="'Program actions' | t">
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-[#007979]" aria-hidden="true"><mat-icon>route</mat-icon></span>
+                <div class="min-w-0 flex-1">
+                  <p class="break-words font-semibold text-slate-900">{{ program.name }}</p>
+                  <p class="text-xs text-slate-500">{{ '{0} courses · {1} published · {2} retired' | t: [program.courses.length, program.published, program.archived] }}</p>
+                </div>
+                <div class="flex flex-wrap gap-2">
+                  @if (program.courses.length > program.archived) {
+                    <button type="button" (click)="askProgram('retire')" class="inline-flex h-10 items-center gap-1.5 rounded-lg border border-amber-300 bg-amber-50 px-3 text-sm font-semibold text-amber-900 hover:bg-amber-100">
+                      <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">inventory_2</mat-icon>
+                      {{ 'Retire program' | t }}
+                    </button>
+                  }
+                  <button type="button" (click)="askProgram('delete')" class="inline-flex h-10 items-center gap-1.5 rounded-lg border border-rose-200 bg-white px-3 text-sm font-semibold text-rose-700 hover:bg-rose-50">
+                    <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">delete_forever</mat-icon>
+                    {{ 'Delete program' | t }}
+                  </button>
+                </div>
+              </section>
+            }
+          }
+          @if (programMessage(); as note) {
+            <p class="mb-2 rounded-xl p-3 text-sm" [ngClass]="note.error ? 'bg-rose-50 text-rose-700' : 'bg-emerald-50 text-emerald-800'" role="status">{{ note.text | t: note.params }}</p>
+          }
           @if (filtering()) {
             <p class="mb-2 text-xs text-slate-500" role="status" aria-live="polite">
               {{ '{0} of {1} courses' | t: [shownCourses().length, courses().length] }}
@@ -321,6 +362,104 @@ function normalize(value: string): string {
             <button type="button" (click)="deleteCourse(course)" class="h-10 rounded-lg bg-rose-600 px-4 text-sm font-semibold text-white hover:bg-rose-700">
               {{ 'Delete course' | t }}
             </button>
+          </div>
+        </section>
+      </div>
+    }
+
+    <!-- ================= RETIRE / DELETE A PROGRAM ================= -->
+    @if (programAction(); as action) {
+      <div class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4" (click)="closeProgram()">
+        <section
+          class="flex max-h-[90vh] w-full max-w-lg flex-col rounded-2xl bg-white p-5 shadow-2xl"
+          role="alertdialog"
+          aria-modal="true"
+          aria-labelledby="program-title"
+          aria-describedby="program-text"
+          (click)="$event.stopPropagation()"
+          (keydown.escape)="closeProgram()"
+        >
+          <div class="flex items-start gap-3">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full" [ngClass]="action.kind === 'retire' ? 'bg-amber-50 text-amber-700' : 'bg-rose-50 text-rose-600'" aria-hidden="true">
+              <mat-icon>{{ action.kind === 'retire' ? 'inventory_2' : 'delete_forever' }}</mat-icon>
+            </span>
+            <div class="min-w-0">
+              <h2 id="program-title" class="text-lg font-semibold text-slate-900">{{ (action.kind === 'retire' ? 'Retire this program?' : 'Delete this program?') | t }}</h2>
+              <p id="program-text" class="mt-1 break-words text-sm text-slate-600">
+                @if (action.kind === 'retire') {
+                  {{ '"{0}": its {1} courses will be archived. Nobody new can find or start them; people who started keep their progress and certificates. You can publish a course again later in the course builder.' | t: [action.name, action.courses.length] }}
+                } @else {
+                  {{ '"{0}": its {1} courses and their {2} lessons will be deleted. This cannot be undone.' | t: [action.name, action.courses.length, lessonTotal(action.courses)] }}
+                }
+              </p>
+            </div>
+          </div>
+
+          <ul class="mt-3 min-h-0 flex-1 overflow-y-auto rounded-xl border border-slate-200 text-sm" [attr.aria-label]="'Courses' | t">
+            @for (course of action.courses; track course.id) {
+              <li class="flex items-center justify-between gap-2 border-b border-slate-100 px-3 py-2 last:border-0">
+                <span class="min-w-0 truncate text-slate-800">{{ course.programOrder ? course.programOrder + '. ' : '' }}{{ course.title }}</span>
+                <span class="shrink-0 rounded-full px-2 py-0.5 text-[11px] font-bold" [ngClass]="status(course).classes">{{ status(course).label | t }}</span>
+              </li>
+            }
+          </ul>
+
+          <!-- Safety checks -->
+          <div class="mt-3 flex flex-col gap-2 text-xs">
+            @if (programChecking()) {
+              <p class="text-slate-500">{{ 'Checking certifications…' | t }}</p>
+            } @else if (programCertifications().length) {
+              <div class="rounded-lg bg-amber-50 p-2 text-amber-900">
+                <p>{{ 'Certifications that use these courses: {0}.' | t: [certificationNames()] }}</p>
+                @if (action.kind === 'retire') {
+                  <label class="mt-1.5 flex items-center gap-2 font-semibold">
+                    <input type="checkbox" class="h-4 w-4 accent-[#007979]" [checked]="alsoRetireCertifications()" (change)="alsoRetireCertifications.set($any($event.target).checked)" />
+                    {{ 'Also retire these certifications' | t }}
+                  </label>
+                } @else {
+                  <p class="mt-1">{{ 'They will have missing steps and nobody will be able to finish them. Retire them in the Certifications tab first.' | t }}</p>
+                }
+              </div>
+            }
+            @if (publishedIn(action.courses) && action.kind === 'delete') {
+              <p class="rounded-lg bg-amber-50 p-2 text-amber-900">{{ '{0} of these courses are live: learners lose access straight away, with their progress. To keep them for later, retire the program instead.' | t: [publishedIn(action.courses)] }}</p>
+            }
+            @if (!context.organizationId) {
+              <p class="rounded-lg bg-slate-50 p-2 text-slate-600">{{ 'Partner organizations that offer these Zebron courses to their members will stop seeing them.' | t }}</p>
+            }
+            <p class="text-slate-500">{{ 'Final exam quizzes stay in the Test Center.' | t }}</p>
+          </div>
+
+          @if (action.kind === 'delete') {
+            <label class="mt-3 block text-sm text-slate-700" for="program-confirm">{{ 'Type the program name to confirm' | t }}</label>
+            <input
+              id="program-confirm"
+              type="text"
+              autocomplete="off"
+              class="mt-1 h-10 w-full rounded-lg border border-slate-300 px-3 text-sm focus:border-rose-400 focus:outline-none"
+              [placeholder]="action.name"
+              [value]="programConfirmText()"
+              (input)="programConfirmText.set($any($event.target).value)"
+            />
+          }
+
+          @if (programWorking()) {
+            <p class="mt-3 text-sm text-slate-600" role="status" aria-live="polite">{{ 'Working… {0} of {1}' | t: [programProgress(), action.courses.length] }}</p>
+          }
+
+          <div class="mt-4 flex justify-end gap-2">
+            <button type="button" (click)="closeProgram()" [disabled]="programWorking()" class="h-10 rounded-lg border border-slate-300 px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50">
+              {{ 'Cancel' | t }}
+            </button>
+            @if (action.kind === 'retire') {
+              <button type="button" (click)="runProgram()" [disabled]="programWorking() || programChecking()" class="h-10 rounded-lg bg-amber-600 px-4 text-sm font-semibold text-white hover:bg-amber-700 disabled:opacity-50">
+                {{ 'Retire program' | t }}
+              </button>
+            } @else {
+              <button type="button" (click)="runProgram()" [disabled]="programWorking() || programChecking() || !programNameTyped()" class="h-10 rounded-lg bg-rose-600 px-4 text-sm font-semibold text-white hover:bg-rose-700 disabled:cursor-not-allowed disabled:opacity-50">
+                {{ 'Delete program' | t }}
+              </button>
+            }
           </div>
         </section>
       </div>
@@ -615,14 +754,19 @@ export class CourseManageComponent {
   // ---------- Search ----------
   protected readonly query = signal('');
   protected readonly statusFilter = signal('');
-  protected readonly filtering = computed(() => !!this.query().trim() || !!this.statusFilter());
+  protected readonly programFilter = signal('');
+  protected readonly filtering = computed(() => !!this.query().trim() || !!this.statusFilter() || !!this.programFilter());
 
   /** Courses matching the search (every word, in any order) and the status filter. */
   protected readonly shownCourses = computed(() => {
     const words = normalize(this.query()).split(' ').filter(Boolean);
     const status = this.statusFilter();
+    const program = this.programFilter();
     return this.courses().filter((course) => {
       if (status && course.status !== status) {
+        return false;
+      }
+      if (program && course.program !== program) {
         return false;
       }
       if (!words.length) {
@@ -640,6 +784,142 @@ export class CourseManageComponent {
   protected clearSearch(): void {
     this.query.set('');
     this.statusFilter.set('');
+    this.programFilter.set('');
+  }
+
+  // ---------- Programs: retire or delete all of a program's courses ----------
+  private readonly certificationService = inject(CertificationService);
+
+  /** Programs (the course "program" label), with their courses in step order. */
+  protected readonly programs = computed(() => {
+    const byName = new Map<string, Course[]>();
+    for (const course of this.courses()) {
+      const name = (course.program ?? '').trim();
+      if (!name) continue;
+      byName.set(name, [...(byName.get(name) ?? []), course]);
+    }
+    return [...byName.entries()]
+      .map(([name, courses]) => ({
+        name,
+        courses: courses.sort((a, b) => (a.programOrder ?? 999) - (b.programOrder ?? 999) || a.title.localeCompare(b.title)),
+        published: courses.filter((course) => course.status === 'published').length,
+        archived: courses.filter((course) => course.status === 'archived').length,
+      }))
+      .sort((a, b) => a.name.localeCompare(b.name));
+  });
+  protected readonly selectedProgram = computed(() => this.programs().find((program) => program.name === this.programFilter()) ?? null);
+
+  protected readonly programAction = signal<{ kind: 'retire' | 'delete'; name: string; courses: Course[] } | null>(null);
+  protected readonly programConfirmText = signal('');
+  protected readonly programWorking = signal(false);
+  protected readonly programChecking = signal(false);
+  protected readonly programProgress = signal(0);
+  protected readonly programCertifications = signal<CertificationDefinition[]>([]);
+  protected readonly alsoRetireCertifications = signal(true);
+  protected readonly programMessage = signal<{ text: string; params: (string | number)[]; error: boolean } | null>(null);
+  protected readonly programNameTyped = computed(() => {
+    const action = this.programAction();
+    return !!action && normalize(this.programConfirmText()) === normalize(action.name);
+  });
+  protected readonly certificationNames = computed(() => this.programCertifications().map((definition) => definition.credentialName).join(', '));
+
+  protected async askProgram(kind: 'retire' | 'delete'): Promise<void> {
+    const program = this.selectedProgram();
+    if (!program) return;
+
+    // Retire: the courses not already archived. Delete: all of them.
+    const courses = kind === 'retire' ? program.courses.filter((course) => course.status !== 'archived') : program.courses;
+    this.programMessage.set(null);
+    this.programConfirmText.set('');
+    this.alsoRetireCertifications.set(true);
+    this.programCertifications.set([]);
+    this.programAction.set({ kind, name: program.name, courses });
+
+    // Certifications here that use any of these courses (only ones this page manages).
+    this.programChecking.set(true);
+    try {
+      const ids = new Set(courses.map((course) => course.id));
+      const organizationId = this.context.organizationId;
+      const definitions = await this.certificationService.listForManaging(organizationId);
+      this.programCertifications.set(
+        definitions.filter(
+          (definition) =>
+            definition.organizationId === organizationId &&
+            definition.status !== 'archived' &&
+            definition.courses.some((ref) => ids.has(ref.courseId) && (ref.organizationId ?? null) === organizationId),
+        ),
+      );
+    } catch (error) {
+      this.logger.error('CourseManageComponent', 'Could not check the certifications that use the program.', error);
+    } finally {
+      this.programChecking.set(false);
+    }
+  }
+
+  protected closeProgram(): void {
+    if (!this.programWorking()) {
+      this.programAction.set(null);
+    }
+  }
+
+  protected lessonTotal(courses: Course[]): number {
+    return courses.reduce((total, course) => total + (course.lessonCount ?? 0), 0);
+  }
+
+  protected publishedIn(courses: Course[]): number {
+    return courses.filter((course) => course.status === 'published').length;
+  }
+
+  protected async runProgram(): Promise<void> {
+    const action = this.programAction();
+    if (!action || this.programWorking()) return;
+    if (action.kind === 'delete' && !this.programNameTyped()) return;
+
+    const organizationId = this.context.organizationId;
+    const ids = action.courses.map((course) => course.id);
+    this.programWorking.set(true);
+    this.programProgress.set(0);
+
+    try {
+      if (action.kind === 'retire') {
+        await this.service.setCoursesStatus(organizationId, ids, 'archived');
+        this.programProgress.set(ids.length);
+        const retired = new Set(ids);
+        this.courses.set(this.courses().map((course) => (retired.has(course.id) ? { ...course, status: 'archived' as const } : course)));
+
+        let certifications = 0;
+        if (this.alsoRetireCertifications()) {
+          for (const definition of this.programCertifications()) {
+            await this.certificationService.setStatus(definition, 'archived');
+            certifications++;
+          }
+        }
+        this.programMessage.set({
+          text: certifications ? '"{0}" was retired: {1} courses and {2} certifications archived.' : '"{0}" was retired: {1} courses archived.',
+          params: [action.name, ids.length, certifications],
+          error: false,
+        });
+      } else {
+        for (const id of ids) {
+          await this.service.deleteCourse(organizationId, id);
+          this.programProgress.set(this.programProgress() + 1);
+          this.courses.set(this.courses().filter((course) => course.id !== id));
+        }
+        this.programFilter.set('');
+        this.programMessage.set({ text: '"{0}" was deleted: {1} courses and their lessons.', params: [action.name, ids.length], error: false });
+      }
+    } catch (error) {
+      this.logger.error('CourseManageComponent', 'Could not finish the program change.', error);
+      this.programMessage.set({
+        text: '"{0}" could not be fully changed ({1} of {2} done). Try again.',
+        params: [action.name, this.programProgress(), ids.length],
+        error: true,
+      });
+      void this.load();
+    } finally {
+      this.programWorking.set(false);
+      this.programAction.set(null);
+    }
   }
 
   private readonly headerTitle = useLearningHeaderTitle(this.route);

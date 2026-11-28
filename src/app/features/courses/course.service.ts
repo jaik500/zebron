@@ -603,6 +603,22 @@ export class CourseService {
     return newId;
   }
 
+  /**
+   * Set the status of several courses at once (Retire program: 'archived').
+   * Only status and updatedAt change, which firestore.rules allows for
+   * platform administrators (Zebron courses) and managers and above.
+   */
+  async setCoursesStatus(organizationId: string | null, courseIds: string[], status: Course['status']): Promise<void> {
+    // A batch holds at most 500 writes.
+    for (let start = 0; start < courseIds.length; start += 400) {
+      const batch = writeBatch(firestore);
+      for (const courseId of courseIds.slice(start, start + 400)) {
+        batch.update(doc(this.courses(organizationId), courseId), { status, updatedAt: serverTimestamp() });
+      }
+      await batch.commit();
+    }
+  }
+
   /** Delete a course and all of its lessons. */
   async deleteCourse(organizationId: string | null, courseId: string): Promise<void> {
     const courseRef = doc(this.courses(organizationId), courseId);

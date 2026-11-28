@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { collection, doc, getDoc, getDocs, query, Timestamp, where } from 'firebase/firestore';
+import { collection, deleteDoc, doc, getDoc, getDocs, query, serverTimestamp, Timestamp, updateDoc, where } from 'firebase/firestore';
 import { httpsCallable } from 'firebase/functions';
 
 import { firebaseFunctions, firestore } from '../../core/services/firebase-config';
@@ -57,6 +57,8 @@ export interface CertificationDefinition {
   objectives: CertificationObjective[];
   organizationId: string | null;
   key: string;
+  /** "published" (open to learners) or "archived" (retired: no new enrollments or exams). */
+  status?: string;
   title: string;
   credentialName: string;
   summary: string;
@@ -178,6 +180,44 @@ export class CertificationService {
     ];
   }
 
+  /**
+   * For people who manage certifications: every status. Zebron's pages:
+   * all of Zebron's (platform administrators). Organization pages: all of the
+   * organization's, plus Zebron's published ones.
+   */
+  async listForManaging(organizationId: string | null): Promise<CertificationDefinition[]> {
+    const [platform, own] = await Promise.all([
+      organizationId
+        ? getDocs(query(collection(firestore, 'certifications'), where('status', '==', 'published')))
+        : getDocs(collection(firestore, 'certifications')),
+      organizationId ? getDocs(collection(firestore, 'organizations', organizationId, 'certifications')) : Promise.resolve(null),
+    ]);
+    return [
+      ...(own?.docs ?? []).map((document) => toDefinition(document.id, organizationId, document.data())),
+      ...platform.docs.map((document) => toDefinition(document.id, null, document.data())),
+    ];
+  }
+
+  private definitionRef(definition: Pick<CertificationDefinition, 'id' | 'organizationId'>) {
+    return definition.organizationId
+      ? doc(firestore, 'organizations', definition.organizationId, 'certifications', definition.id)
+      : doc(firestore, 'certifications', definition.id);
+  }
+
+  /**
+   * Retire ('archived') or bring back ('published'). A retired certification
+   * takes no new enrollments or exams (functions/src/certifications.ts);
+   * credentials already earned keep verifying.
+   */
+  async setStatus(definition: Pick<CertificationDefinition, 'id' | 'organizationId'>, status: 'published' | 'archived'): Promise<void> {
+    await updateDoc(this.definitionRef(definition), { status, updatedAt: serverTimestamp() });
+  }
+
+  /** Delete the definition. Earned credentials (certificates/{code}) are kept and still verify. */
+  async deleteDefinition(definition: Pick<CertificationDefinition, 'id' | 'organizationId'>): Promise<void> {
+    await deleteDoc(this.definitionRef(definition));
+  }
+
   /** One certification by key (id, or "<orgId>__<id>"). */
   async getDefinition(key: string): Promise<CertificationDefinition | null> {
     const separator = key.indexOf('__');
@@ -264,6 +304,7 @@ function toDefinition(id: string, organizationId: string | null, data: Record<st
     })),
     organizationId,
     key: certificationKey(organizationId, id),
+    status: str(data['status']) || 'published',
     title: str(data['title']) || id,
     credentialName: str(data['credentialName']) || str(data['title']) || id,
     summary: str(data['summary']),

@@ -4,7 +4,7 @@ Give this file to an AI assistant (or a new developer) at the start of any
 work on Zebron. It explains what Zebron is, how it is built, where things
 live, the rules every change follows, and how we work together.
 
-- **Last updated:** 28 November 2026 (guide edition 156)
+- **Last updated:** 28 November 2026 (guide edition 157)
 - **Also in the Knowledge Center** as "Zebron platform overview for the team" (support and developers), and introduced on the Internal Blog in "How Zebron works: one page for the whole team" (`scripts/seed-blog-zebron-context.mjs`).
 - **Keep it current:** when a change makes anything here wrong (a new
   application, folder, collection, function, rule or way of working), update
@@ -321,6 +321,11 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
   hourly limits per account or hashed network address (contact 5, guest
   tickets 3). `functions/src/form-guard.ts`; counters in `formSubmissionLimits`
   (server-only; add a TTL policy on `expireAt`).
+- **Retiring programs and certifications:** Manage courses → Program filter →
+  Retire program (archives its courses, optionally the certifications using
+  them) or Delete program (type the name). Certifications tab → ⋮ → Retire or
+  Delete; retired ones under Retired with Bring back. Retire = `status:
+  "archived"`; earned credentials keep verifying.
 - **Exams:** all graded work (course final exams, Test Center exams,
   certification exams) is marked on the server; the browser never receives
   answers during an exam. Lesson progress is written by
