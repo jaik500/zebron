@@ -10,7 +10,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { BackNavigationService } from '../../../core/services/back-navigation.service';
 import { LocalizationService } from '../../../core/services/localization.service';
 import { PwaService } from '../../../core/services/pwa.service';
-import { PageViewOptionsService } from '../../page-view/page-view-options.service';
+import { PageViewOffer, PageViewOption, PageViewOptionsService } from '../../page-view/page-view-options.service';
 
 /** The bar slides away this long after scrolling stops (or the last touch on it). */
 export const NAV_BAR_HIDE_MS = 5000;
@@ -80,22 +80,39 @@ export const NAV_BAR_HIDE_MS = 5000;
       </nav>
 
       <mat-menu #moreMenu="matMenu" xPosition="before" yPosition="above" class="!min-w-[230px] !rounded-xl">
-        <!-- View choices of the open page (PageViewOptionsService), e.g. Cards / List. -->
+        <!-- View choices of the open page (PageViewOptionsService), e.g. Cards / List:
+             a dropdown inside the menu, like Language. -->
         @if (pageView.current(); as view) {
-          <div class="px-4 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wide text-gray-500" role="presentation">{{ (view.heading ?? 'View') | t }}</div>
-          @for (option of view.options; track option.value) {
-            @let chosen = view.value() === option.value;
-            <button mat-menu-item type="button" role="menuitemradio" [attr.aria-checked]="chosen" (click)="view.select(option.value)">
-              <mat-icon aria-hidden="true" [class.!text-[#007979]]="chosen">{{ option.icon }}</mat-icon>
-              <span class="flex w-full items-center gap-2">
-                <span [class]="chosen ? 'font-semibold text-[#007979]' : ''">{{ option.label | t }}</span>
-                @if (chosen) {
-                  <mat-icon aria-hidden="true" class="!m-0 ml-auto !text-[#007979]">check</mat-icon>
-                }
-              </span>
-            </button>
+          @let current = currentViewOption(view);
+          <button
+            mat-menu-item
+            type="button"
+            [attr.aria-expanded]="viewOpen()"
+            (click)="$event.stopPropagation(); viewOpen.set(!viewOpen())"
+          >
+            <mat-icon aria-hidden="true">{{ current?.icon ?? 'view_agenda' }}</mat-icon>
+            <span class="flex w-full items-center gap-2">
+              <span>{{ (view.heading ?? 'View') | t }}</span>
+              <span class="ml-auto font-semibold text-[#007979]">{{ (current?.label ?? '') | t }}</span>
+              <mat-icon aria-hidden="true" class="!m-0 text-gray-500">{{ viewOpen() ? 'expand_less' : 'expand_more' }}</mat-icon>
+            </span>
+          </button>
+          @if (viewOpen()) {
+            <div class="bg-gray-50" role="group" [attr.aria-label]="(view.heading ?? 'View') | t">
+              @for (option of view.options; track option.value) {
+                @let chosen = view.value() === option.value;
+                <button mat-menu-item type="button" class="!pl-14" role="menuitemradio" [attr.aria-checked]="chosen" (click)="view.select(option.value)">
+                  <span class="flex w-full items-center gap-2">
+                    <mat-icon aria-hidden="true" class="!m-0 !h-5 !w-5 !text-[20px]" [class]="chosen ? '!text-[#007979]' : 'text-gray-500'">{{ option.icon }}</mat-icon>
+                    <span class="min-w-0 flex-1" [class]="chosen ? 'font-semibold text-[#007979]' : 'text-gray-900'">{{ option.label | t }}</span>
+                    @if (chosen) {
+                      <mat-icon aria-hidden="true" class="!m-0 !text-[#007979]">check</mat-icon>
+                    }
+                  </span>
+                </button>
+              }
+            </div>
           }
-          <div class="my-1 border-t border-gray-100" role="separator"></div>
         }
         @if (pwa.canInstall()) {
           <button mat-menu-item type="button" (click)="pwa.install()">
@@ -195,6 +212,12 @@ export class AppNavBarComponent {
   protected readonly menuOpen = signal(false);
   /** The language list inside the ⋯ menu is open. */
   protected readonly languageOpen = signal(false);
+  /** The page's View dropdown inside the ⋯ menu. */
+  protected readonly viewOpen = signal(false);
+
+  protected currentViewOption(view: PageViewOffer): PageViewOption | undefined {
+    return view.options.find((option) => option.value === view.value());
+  }
   private hideTimer: ReturnType<typeof setTimeout> | null = null;
 
   constructor() {
@@ -250,6 +273,7 @@ export class AppNavBarComponent {
   protected menuClosed(): void {
     this.menuOpen.set(false);
     this.languageOpen.set(false);
+    this.viewOpen.set(false);
     this.restartTimer();
   }
 

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject, signal, untracked } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
@@ -28,16 +28,28 @@ const VIEW_KEY = 'zebron:knowledge-view';
   imports: [DatePipe, RouterLink, MatIconModule, TranslatePipe],
   template: `
     <section class="relative overflow-hidden bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">
-      <div class="relative mx-auto max-w-7xl px-5 pb-5 pt-20 sm:px-6 lg:px-8">
+      <div class="relative mx-auto max-w-7xl px-5 pb-2 pt-20 sm:px-6 lg:px-8">
         <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <div class="min-w-0">
+          <div class="flex min-w-0 items-center justify-between gap-3">
             <h1 class="text-xl font-bold tracking-tight sm:text-2xl">{{ 'Find articles, guides and answers' | t }}</h1>
+            <!-- Phones and tablets: the search box opens from this icon (computers always show it). -->
+            <button
+              type="button"
+              (click)="toggleSearch()"
+              class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-white/90 transition hover:bg-white/15 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 lg:hidden"
+              [attr.aria-label]="(searchOpen() ? 'Close search' : 'Search articles') | t"
+              [attr.aria-expanded]="searchOpen()"
+              aria-controls="knowledge-search"
+            >
+              <mat-icon aria-hidden="true">{{ searchOpen() ? 'close' : 'search' }}</mat-icon>
+            </button>
           </div>
-          <div class="relative w-full shrink-0 lg:w-[26rem]">
+          <div id="knowledge-search" class="relative w-full shrink-0 lg:w-[26rem]" [class.max-lg:hidden]="!searchOpen()">
             <mat-icon class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 !text-slate-400" aria-hidden="true">search</mat-icon>
             <input
               #box
               type="search"
+              (keydown.escape)="closeSearch()"
               class="h-10 w-full rounded-lg border-0 bg-white pl-10 pr-3 text-sm text-slate-900 shadow outline-none placeholder:text-slate-400 focus:ring-4 focus:ring-[#89D7B7]/50"
               [placeholder]="'Search articles' | t"
               [attr.aria-label]="'Search articles' | t"
@@ -53,7 +65,7 @@ const VIEW_KEY = 'zebron:knowledge-view';
             fit wrap onto a hidden second line. "More" shows them all.
             Desktop: every category, alphabetical.
           -->
-          <div class="mt-4 flex items-start gap-1.5">
+          <div class="mt-2 flex items-start gap-1.5">
             <nav
               [class]="'flex min-w-0 flex-1 flex-wrap gap-1.5' + (showAllCategories() ? '' : ' max-sm:h-[26px] max-sm:overflow-hidden')"
               [attr.aria-label]="'Categories' | t"
@@ -198,6 +210,32 @@ export class PublicKnowledgeComponent {
   protected readonly articles = signal<KnowledgeArticle[]>([]);
   protected readonly loading = signal(true);
   protected readonly search = signal('');
+
+  // ---------- Search box on phones and tablets ----------
+  private readonly searchBox = viewChild<ElementRef<HTMLInputElement>>('box');
+  /** Opened with the search icon; always open while it holds words. */
+  private readonly searchToggled = signal(false);
+  protected readonly searchOpen = computed(() => this.searchToggled() || this.search().trim() !== '');
+
+  protected toggleSearch(): void {
+    if (this.searchOpen()) {
+      this.closeSearch();
+      return;
+    }
+    this.searchToggled.set(true);
+    // Show the box and put the cursor in it right away, still inside the tap,
+    // so phones (iPhone too) open the keyboard. Angular's class binding then
+    // agrees with what was done here.
+    const box = this.searchBox()?.nativeElement;
+    box?.parentElement?.classList.remove('max-lg:hidden');
+    box?.focus();
+  }
+
+  /** Close: clears the words too, so every article shows again. */
+  protected closeSearch(): void {
+    this.search.set('');
+    this.searchToggled.set(false);
+  }
   protected readonly category = signal('');
 
   protected readonly signedIn = computed(() => !!this.auth.firebaseUser());
