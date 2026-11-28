@@ -17,6 +17,7 @@ import { onSchedule } from "firebase-functions/v2/scheduler";
 
 import { isPlatformAdministrator } from "./platform-admin-authorization";
 import { recordEmailUsage } from "./email-usage";
+import { tooFastToBeHuman, visitorKey, withinHourlyLimit } from "./form-guard";
 
 /**
  * Zebron Support Tickets
@@ -85,6 +86,8 @@ const AUTO_CLOSE_DAYS = 7;
 const MAX_SUBJECT = 150;
 const MAX_BODY = 10_000;
 const GUEST_DAILY_LIMIT = 5;
+/** Tickets one guest network address can open per hour (form-guard.ts). */
+const GUEST_HOURLY_LIMIT = 3;
 const USER_DAILY_LIMIT = 20;
 
 const MANAGER_ROLES = ["org_owner", "org_admin", "org_manager"];
@@ -277,8 +280,9 @@ export const createSupportTicket = onCall(
     const data = (request.data ?? {}) as Record<string, unknown>;
     const caller = await loadCaller(request);
 
-    // Honeypot for bots on the public form.
-    if (clean(data.website)) {
+    // Honeypot for bots on the public form, and forms sent faster than a
+    // person can type (form-guard.ts): a quiet answer, nothing saved.
+    if (clean(data.website) || tooFastToBeHuman(data.elapsedMs)) {
       return { ticketId: null, ticketNumber: null };
     }
 
@@ -367,6 +371,11 @@ export const createSupportTicket = onCall(
 
     if (recent.data().count >= (caller.uid ? USER_DAILY_LIMIT : GUEST_DAILY_LIMIT)) {
       throw new HttpsError("resource-exhausted", "You've opened several tickets today. Please add to an existing ticket, or try again tomorrow.");
+    }
+
+    // Guests: also per network address, so changing the email doesn't help a bot.
+    if (!caller.uid && !(await withinHourlyLimit("ticket", visitorKey(request), GUEST_HOURLY_LIMIT))) {
+      throw new HttpsError("resource-exhausted", "Several tickets were opened from your network in the last hour. Please try again later.");
     }
 
     // Ticket number: date + random code (e.g. ZB-261030-7K4QXM). No shared

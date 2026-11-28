@@ -82,6 +82,8 @@ export interface CreateTicketInput {
   userAgent?: string;
   /** Honeypot; must stay empty. */
   website?: string;
+  /** How long the form was open, in milliseconds (bot check on the server). */
+  elapsedMs?: number;
 }
 
 export const TICKET_CATEGORY_OPTIONS: ReadonlyArray<{ value: TicketCategory; label: string; hint: string }> = [

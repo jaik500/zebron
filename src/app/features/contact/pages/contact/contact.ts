@@ -510,6 +510,9 @@ export class ContactComponent {
     website: [''],
   });
 
+  /** When the form was opened: the server ignores forms sent within 3 seconds (bots). */
+  private formOpenedAt = Date.now();
+
   /**
    * Submit the contact message.
    */
@@ -544,11 +547,13 @@ export class ContactComponent {
         subject: value.subject.trim(),
         message: value.message.trim(),
         website: '',
+        elapsedMs: Date.now() - this.formOpenedAt,
       });
 
       this.toast.success('Your message has been sent successfully.');
 
       this.form.reset();
+      this.formOpenedAt = Date.now();
 
       await this.router.navigate(['/resources']);
     } catch (error) {

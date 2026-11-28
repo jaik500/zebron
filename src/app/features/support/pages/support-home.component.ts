@@ -323,6 +323,8 @@ export class SupportHomeComponent implements OnInit {
   protected guestEmail = '';
   private wantedOrganizationId: string | null = null;
   protected website = '';
+  /** When the form was opened: the server ignores forms sent within 3 seconds (bots). */
+  private formOpenedAt = Date.now();
 
   // ---------- Who should help? ----------
   protected readonly memberOrganizations = signal<MemberOrganization[]>([]);
@@ -486,7 +488,9 @@ export class SupportHomeComponent implements OnInit {
         pageUrl: this.fromPage || undefined,
         userAgent: typeof navigator !== 'undefined' ? navigator.userAgent : undefined,
         website: this.website,
+        elapsedMs: Date.now() - this.formOpenedAt,
       });
+      this.formOpenedAt = Date.now();
 
       const chosen = this.chosenRecipient();
       this.created.set({

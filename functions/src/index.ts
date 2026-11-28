@@ -41,6 +41,7 @@ import {
   completeOrganizationConfiguration,
 } from "./organization-onboarding-configuration";
 import { recordEmailUsage } from "./email-usage";
+import { tooFastToBeHuman, visitorKey, withinHourlyLimit } from "./form-guard";
 import { platformMailboxSender } from "./inbound-email";
 import { isPlatformAdministrator } from "./platform-admin-authorization";
 import { isPlatformAdminProfile } from "./user-claims";
@@ -963,6 +964,9 @@ export const resetUserPassword = onCall(
   },
 );
 
+/** Contact form messages one visitor can send per hour. */
+const CONTACT_HOURLY_LIMIT = 5;
+
 /**
  * Receive a public contact form submission.
  *
@@ -980,6 +984,7 @@ export const submitContactMessage = onCall(
       subject?: unknown;
       message?: unknown;
       website?: unknown;
+      elapsedMs?: unknown;
     };
 
     /**
@@ -990,6 +995,16 @@ export const submitContactMessage = onCall(
      * without creating a Firestore document.
      */
     if (typeof data.website === "string" && data.website.trim()) {
+      return {
+        success: true,
+      };
+    }
+
+    /**
+     * Sent faster than a person can type (form-guard.ts): treated like
+     * the honeypot, a quiet "success" with nothing saved.
+     */
+    if (tooFastToBeHuman(data.elapsedMs)) {
       return {
         success: true,
       };
@@ -1048,6 +1063,18 @@ export const submitContactMessage = onCall(
 
     if (message.length > 5000) {
       throw new HttpsError("invalid-argument", "Message is too long.");
+    }
+
+    /**
+     * At most CONTACT_HOURLY_LIMIT messages per visitor (account, or a
+     * hash of the network address) per hour. Checked after validation,
+     * so typing mistakes don't use up the allowance.
+     */
+    if (!(await withinHourlyLimit("contact", visitorKey(request), CONTACT_HOURLY_LIMIT))) {
+      throw new HttpsError(
+        "resource-exhausted",
+        "You've sent several messages in the last hour. Please try again later.",
+      );
     }
 
     /**

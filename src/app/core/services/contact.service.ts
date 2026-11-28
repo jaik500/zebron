@@ -19,6 +19,9 @@ export interface ContactSubmission {
    * Legitimate users should leave this empty.
    */
   website?: string;
+
+  /** How long the form was open, in milliseconds (bot check on the server). */
+  elapsedMs?: number;
 }
 
 /**
