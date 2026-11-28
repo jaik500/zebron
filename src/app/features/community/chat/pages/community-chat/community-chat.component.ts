@@ -41,7 +41,7 @@ import {
     ChangeDetectionStrategy.OnPush,
   template: `
     <main
-      class="mx-auto flex h-[calc(100vh-64px)] max-w-7xl flex-col px-3 py-3 sm:px-4 lg:px-6"
+      class="mx-auto flex h-[calc(100vh-64px)] max-w-7xl flex-col px-3 py-3 sm:px-4 lg:px-6 mt-14"
     >
       <!-- ======================================================
            PAGE HEADER
@@ -67,7 +67,7 @@ import {
           </h1>
 
           <p
-            class="text-sm text-gray-500"
+            class="text-sm text-gray-500 hidden sm:block"
           >
             {{ organizationScope ? 'Connect privately with members of your organization.' : 'Connect privately with members of the Zebron community.' }}
           </p>
