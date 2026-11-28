@@ -6,9 +6,11 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { HotToastService } from '@ngxpert/hot-toast';
+import { httpsCallable } from 'firebase/functions';
 
 import { I18nService } from '../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
+import { firebaseFunctions } from '../../../core/services/firebase-config';
 import { ConfirmationDialogComponent } from '../../../shared/components/confirmation-dialog/confirmation-dialog.component';
 
 import { BlogAccessService, blogContextFromRoute } from '../blog-access.service';
@@ -94,6 +96,30 @@ type ManageFilter = 'all' | BlogPostStatus;
                     }
                   </p>
 
+                  <!-- Post to Zebron's Facebook Page (published public posts, platform administrators) -->
+                  @if (facebookFor() === post.id) {
+                    <div class="mt-2 rounded-lg border border-[#1877f2]/30 bg-[#1877f2]/5 p-2">
+                      <label [for]="'fb-' + post.id" class="text-xs font-semibold text-slate-700">{{ 'Message for the Facebook post (the link preview is added below it)' | t }}</label>
+                      <textarea
+                        [id]="'fb-' + post.id"
+                        [(ngModel)]="facebookMessage"
+                        name="facebookMessage"
+                        rows="3"
+                        maxlength="2000"
+                        class="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-[#1877f2]"
+                      ></textarea>
+                      <div class="mt-1 flex flex-wrap items-center gap-2">
+                        <button type="button" (click)="postToFacebook(post)" [disabled]="facebookPosting() || !facebookMessage.trim()" class="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#1877f2] px-3 text-xs font-semibold text-white hover:bg-[#166fe0] disabled:opacity-50">
+                          {{ (facebookPosting() ? 'Posting…' : 'Post to Facebook') | t }}
+                        </button>
+                        <button type="button" (click)="facebookFor.set(null)" [disabled]="facebookPosting()" class="h-9 rounded-lg border border-slate-200 px-3 text-xs font-semibold">
+                          {{ 'Cancel' | t }}
+                        </button>
+                        <span class="text-xs text-slate-500">{{ 'Posts to Zebron\\u0027s Facebook Page straight away.' | t }}</span>
+                      </div>
+                    </div>
+                  }
+
                   @if (noteFor() === post.id) {
                     <div class="mt-2 flex flex-col gap-2 sm:flex-row">
                       <label [for]="'note-' + post.id" class="sr-only">{{ 'What should the author change?' | t }}</label>
@@ -130,6 +156,12 @@ type ManageFilter = 'all' | BlogPostStatus;
                     <button type="button" (click)="togglePin(post)" class="h-8 rounded-lg border border-slate-200 px-3 text-xs font-semibold hover:border-[#007979]">
                       {{ (post.pinned ? 'Unpin' : 'Pin') | t }}
                     </button>
+                    @if (canPostToFacebook()) {
+                      <button type="button" (click)="startFacebook(post)" class="inline-flex h-8 items-center gap-1 rounded-lg border border-[#1877f2]/40 px-3 text-xs font-semibold text-[#1877f2] hover:bg-[#1877f2]/10">
+                        <span class="inline-flex h-4 w-4 items-center justify-center rounded bg-[#1877f2] text-[10px] font-bold leading-none text-white" aria-hidden="true">f</span>
+                        {{ 'Post to Facebook' | t }}
+                      </button>
+                    }
                   }
                   @if (post.status === 'published' || post.status === 'scheduled') {
                     <button type="button" (click)="review(post, 'unpublish')" class="h-8 rounded-lg border border-slate-200 px-3 text-xs font-semibold hover:border-[#007979]">
@@ -182,6 +214,35 @@ export class BlogManageComponent implements OnInit {
   protected readonly filter = signal<ManageFilter>('all');
   protected readonly noteFor = signal<string | null>(null);
   protected note = '';
+
+  // ---------- Post to Zebron's Facebook Page (functions/src/facebook-page.ts) ----------
+  /** Public posts only, and only platform administrators (the function checks too). */
+  protected readonly canPostToFacebook = computed(() => this.context.section === 'public' && this.access.canPublish(this.context));
+  protected readonly facebookFor = signal<string | null>(null);
+  protected readonly facebookPosting = signal(false);
+  protected facebookMessage = '';
+
+  protected startFacebook(post: BlogPost): void {
+    this.noteFor.set(null);
+    this.facebookMessage = [post.title, post.excerpt].filter(Boolean).join('\n\n');
+    this.facebookFor.set(post.id);
+  }
+
+  protected async postToFacebook(post: BlogPost): Promise<void> {
+    if (this.facebookPosting() || !this.facebookMessage.trim()) return;
+    this.facebookPosting.set(true);
+    try {
+      const call = httpsCallable<{ link: string; message: string }, { postId: string; url: string }>(firebaseFunctions, 'postToFacebookPage');
+      await call({ link: `https://zebron.org/blog/${encodeURIComponent(post.id)}`, message: this.facebookMessage.trim() });
+      this.facebookFor.set(null);
+      this.toast.success(this.i18n.t('Posted to Zebron\'s Facebook Page.'));
+    } catch (error) {
+      const message = (error as { message?: string } | null)?.message;
+      this.toast.error(message || this.i18n.t('That did not work. Please try again.'));
+    } finally {
+      this.facebookPosting.set(false);
+    }
+  }
 
   protected readonly visible = computed(() => {
     const filter = this.filter();

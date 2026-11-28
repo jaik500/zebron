@@ -1,4 +1,5 @@
 import { Component, DOCUMENT, PLATFORM_ID, computed, effect, inject, input, signal, untracked } from '@angular/core';
+import { ShareMenuComponent } from '../../../../shared/components/share-menu/share-menu.component';
 import { DatePipe, Location, isPlatformBrowser } from '@angular/common';
 import { Meta, Title } from '@angular/platform-browser';
 import { Router, RouterLink } from '@angular/router';
@@ -70,7 +71,7 @@ const DAYS: { key: keyof Availability; label: string }[] = [
 @Component({
   selector: 'app-resource-detail',
   standalone: true,
-  imports: [DatePipe, FormsModule, RouterLink, MatIconModule, BootcampFieldsComponent],
+  imports: [DatePipe, FormsModule, RouterLink, MatIconModule, BootcampFieldsComponent, ShareMenuComponent],
   template: `
     <main class="mt-16 min-h-screen overflow-x-clip bg-gray-50">
       <!-- ===================== Action bar (the universal header shows "Resources" or "Bootcamps") ===================== -->
@@ -90,15 +91,13 @@ const DAYS: { key: keyof Availability; label: string }[] = [
               {{ barResource.name }}
             </span>
             <div class="ml-auto flex shrink-0 items-center gap-1">
-              <button
-                type="button"
-                (click)="share()"
-                class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-white/90 hover:bg-white/15 hover:text-white focus:outline-none focus:ring-2 focus:ring-white/50"
-                aria-label="Share this resource"
-                title="Share"
-              >
-                <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">share</mat-icon>
-              </button>
+              <app-share-menu
+                variant="icon-light"
+                label="Share"
+                [url]="'/resources/' + barResource.slug"
+                [title]="barResource.name"
+                [text]="barResource.description"
+              />
               @if (primaryAction(); as action) {
                 <a
                   [href]="action.href"

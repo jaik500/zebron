@@ -1,4 +1,5 @@
 import { Component, DestroyRef, OnInit, PLATFORM_ID, inject, signal } from '@angular/core';
+import { ShareMenuComponent } from '../../../../shared/components/share-menu/share-menu.component';
 
 import { Meta, Title } from '@angular/platform-browser';
 
@@ -21,7 +22,7 @@ import { CourseService } from '../../../courses/course.service';
 
   standalone: true,
 
-  imports: [CommonModule, RouterLink, MatIconModule, SaveJobButtonComponent],
+  imports: [CommonModule, RouterLink, MatIconModule, SaveJobButtonComponent, ShareMenuComponent],
 
   template: `
     <!-- =========================================================
@@ -50,6 +51,7 @@ import { CourseService } from '../../../courses/course.service';
               {{ barJob.title }}
             </span>
             <div class="ml-auto flex shrink-0 items-center gap-1">
+              <app-share-menu variant="icon-light" label="Share" [url]="'/jobs/' + barJob.id" [title]="barJob.title" />
               <app-save-job-button [job]="barJob" [iconOnly]="true" [onDark]="true" />
               @if (barJob.applicationUrl) {
                 <a

@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, untracked } from '@angular/core';
+import { ShareMenuComponent } from '../../../shared/components/share-menu/share-menu.component';
 import { NgClass } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 
@@ -20,7 +21,7 @@ import { CourseStore } from '../course.store';
   selector: 'app-course-page',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgClass, RouterLink, MatIconModule, TranslatePipe, CourseHeaderComponent, ProgressRingComponent],
+  imports: [NgClass, RouterLink, MatIconModule, TranslatePipe, CourseHeaderComponent, ProgressRingComponent, ShareMenuComponent],
   styles: [
     `
       :host ::ng-deep .course-prose p { margin: 0 0 0.75rem; }
@@ -67,6 +68,10 @@ import { CourseStore } from '../course.store';
                 <h1 class="mt-1 break-words text-2xl font-bold leading-tight text-slate-900 sm:text-3xl">{{ course.title }}</h1>
                 @if (course.summary) {
                   <p class="mt-2 text-base text-slate-600">{{ course.summary }}</p>
+                }
+                <!-- Zebron's published courses are public: anyone can share them. -->
+                @if (!context.organizationId && course.status === 'published') {
+                  <div class="mt-3"><app-share-menu [url]="'/courses/' + course.id" [title]="course.title" [text]="course.summary" /></div>
                 }
                 <p class="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-sm text-slate-500">
                   <span>{{ levelLabel() | t }}</span>

@@ -357,6 +357,131 @@ app.get('/sitemap.xml', async (_req, res) => {
 });
 
 /**
+ * Link previews for pages the browser builds (blog posts, Zebron courses).
+ *
+ * Facebook, LinkedIn, WhatsApp and similar read a shared link's HTML
+ * without running the app, so they would see only the home page's title.
+ * When one of their link-preview robots asks for /blog/:postId or
+ * /courses/:courseId, answer with a small page holding that post's or
+ * course's own title, summary and picture (Open Graph tags). People always
+ * get the normal app. Only published public posts and published Zebron
+ * courses are described; anything else falls through to the app.
+ */
+const LINK_PREVIEW_BOTS =
+  /facebookexternalhit|facebot|meta-externalagent|linkedinbot|twitterbot|whatsapp|slackbot|discordbot|telegrambot|pinterest|skypeuripreview|redditbot|embedly|bluesky|mastodon/i;
+
+const SITE = 'https://zebron.org';
+const DEFAULT_PREVIEW_IMAGE = `${SITE}/og-image.png`;
+
+interface LinkPreview {
+  title: string;
+  description: string;
+  url: string;
+  image: string;
+  type: 'article' | 'website';
+}
+
+function escapeHtml(value: string): string {
+  return value.replace(/[&<>"']/g, (character) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[character]!);
+}
+
+/** A cover picture to show: https, or a file in the site's /images/ folder. */
+function previewImage(value: unknown): string {
+  if (typeof value !== 'string') return DEFAULT_PREVIEW_IMAGE;
+  const src = value.trim();
+  if (/^https:\/\/\S+$/.test(src)) return src;
+  if (/^\/images\/\S+$/.test(src)) return `${SITE}${src}`;
+  return DEFAULT_PREVIEW_IMAGE;
+}
+
+function shortText(value: unknown, max = 200): string {
+  const text = typeof value === 'string' ? value.replace(/\s+/g, ' ').trim() : '';
+  return text.length > max ? `${text.slice(0, max - 1).trimEnd()}…` : text;
+}
+
+function linkPreviewHtml(preview: LinkPreview): string {
+  const title = escapeHtml(preview.title);
+  const description = escapeHtml(preview.description);
+  const url = escapeHtml(preview.url);
+  const image = escapeHtml(preview.image);
+  return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>${title}</title>
+<meta name="description" content="${description}">
+<link rel="canonical" href="${url}">
+<meta property="og:site_name" content="Zebron">
+<meta property="og:type" content="${preview.type}">
+<meta property="og:title" content="${title}">
+<meta property="og:description" content="${description}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${image}">
+<meta property="og:image:alt" content="${title}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${title}">
+<meta name="twitter:description" content="${description}">
+<meta name="twitter:image" content="${image}">
+</head>
+<body><h1>${title}</h1><p>${description}</p><p><a href="${url}">${url}</a></p></body>
+</html>`;
+}
+
+async function blogPostPreview(postId: string): Promise<LinkPreview | null> {
+  const snapshot = await adminFirestore.collection('blogPosts').doc(postId).get();
+  const data = snapshot.data();
+  if (!data || data['section'] !== 'public' || data['status'] !== 'published') return null;
+  return {
+    title: `${shortText(data['title'], 120) || 'Zebron Blog'} | Zebron`,
+    description: shortText(data['excerpt']) || shortText(data['content']),
+    url: `${SITE}/blog/${encodeURIComponent(postId)}`,
+    image: previewImage(data['coverImage']),
+    type: 'article',
+  };
+}
+
+async function coursePreview(courseId: string): Promise<LinkPreview | null> {
+  const snapshot = await adminFirestore.collection('courses').doc(courseId).get();
+  const data = snapshot.data();
+  if (!data || data['status'] !== 'published') return null;
+  return {
+    title: `${shortText(data['title'], 120) || 'Course'} | Zebron Courses`,
+    description: shortText(data['summary']) || 'A free course on Zebron.',
+    url: `${SITE}/courses/${encodeURIComponent(courseId)}`,
+    image: DEFAULT_PREVIEW_IMAGE,
+    type: 'website',
+  };
+}
+
+app.get(['/blog/:postId', '/courses/:courseId'], async (req, res, next) => {
+  if (!LINK_PREVIEW_BOTS.test(req.get('user-agent') ?? '')) {
+    next();
+    return;
+  }
+  try {
+    // Express 5 types a parameter as string | string[]: take the first value.
+    const param = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value);
+    const postId = param(req.params['postId']);
+    const courseId = param(req.params['courseId']);
+    const id = postId ?? courseId ?? '';
+    if (!/^[A-Za-z0-9_-]{1,200}$/.test(id)) {
+      next();
+      return;
+    }
+    const preview = postId ? await blogPostPreview(id) : await coursePreview(id);
+    if (!preview) {
+      next();
+      return;
+    }
+    res.setHeader('Cache-Control', 'public, max-age=600');
+    res.type('html').send(linkPreviewHtml(preview));
+  } catch (error) {
+    console.error('Link preview failed:', error instanceof Error ? error.message : String(error));
+    next();
+  }
+});
+
+/**
  * Angular SSR application engine.
  */
 const angularApp = new AngularNodeAppEngine({

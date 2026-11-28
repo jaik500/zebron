@@ -4,7 +4,7 @@ Give this file to an AI assistant (or a new developer) at the start of any
 work on Zebron. It explains what Zebron is, how it is built, where things
 live, the rules every change follows, and how we work together.
 
-- **Last updated:** 28 November 2026 (guide edition 162)
+- **Last updated:** 28 November 2026 (guide edition 163)
 - **Also in the Knowledge Center** as "Zebron platform overview for the team" (support and developers), and introduced on the Internal Blog in "How Zebron works: one page for the whole team" (`scripts/seed-blog-zebron-context.mjs`).
 - **Keep it current:** when a change makes anything here wrong (a new
   application, folder, collection, function, rule or way of working), update
@@ -361,6 +361,7 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
 - Page width and side margins: `.zb-page` (`src/styles/_page-layout.scss`): 8 px sides on phones, 24 px tablets, 32 px computers, max 1280 px. No `px-*`/`max-w-*` beside it. Cards: `p-4 sm:p-6`.
 - Dropdowns: Material dropdowns styled in `_zebron-material.scss`, plain `<select>` in `src/styles/_select.scss` (base-select; Firefox falls back). Filters: shared `zb-select` (label, counts, dots, clear, search over 8 options).
 - Menus: every `mat-menu` styled in `_zebron-material.scss` (rounded panel, icon tiles; items with `!text-rose-700` get a red tile). Delete goes last, after a divider.
+- Facebook and sharing: Page link in `core/config/social-links.ts` (footer); `app-share-menu` on public pages; default preview picture `public/og-image.png`; `server.ts` serves link previews for `/blog/:postId` and `/courses/:courseId` to link-preview robots; `postToFacebookPage` (secret `FACEBOOK_PAGE_TOKEN`) posts from Blog → Manage. Article `sharing-on-facebook`.
 - Text on phones: `src/styles/_mobile-type.scss` makes text larger below 768 px everywhere (text-xs 13 px, text-sm 15 px, body and form fields 16 px). Use `text-xs`/`text-sm`, not `text-[11px]`.
 - Page titles via `PageTitleService` (route data `header`, or
   `setTitle()`; set data-dependent titles in an `effect()`).

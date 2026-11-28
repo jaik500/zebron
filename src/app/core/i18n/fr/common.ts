@@ -238,4 +238,13 @@ export const FR_COMMON: Readonly<Record<string, string>> = {
   'The code of "{0}" was copied. Paste it to share it.': 'Le code de « {0} » a été copié. Collez-le pour le partager.',
   'The code could not be copied. Select it in the editor and copy it.': 'Le code n’a pas pu être copié. Sélectionnez-le dans l’éditeur et copiez-le.',
   'The project could not be changed. Try again.': 'Le projet n’a pas pu être modifié. Réessayez.',
+  // Sharing and Facebook
+  'Copy link': 'Copier le lien',
+  'More options…': 'Plus d’options…',
+  'Link copied.': 'Lien copié.',
+  'Message for the Facebook post (the link preview is added below it)': 'Message de la publication Facebook (l’aperçu du lien est ajouté en dessous)',
+  'Posting…': 'Publication…',
+  'Post to Facebook': 'Publier sur Facebook',
+  'Posts to Zebron\'s Facebook Page straight away.': 'Publie immédiatement sur la page Facebook de Zebron.',
+  'Posted to Zebron\'s Facebook Page.': 'Publié sur la page Facebook de Zebron.',
 };

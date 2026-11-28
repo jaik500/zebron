@@ -2734,6 +2734,7 @@ export { aiAssist, draftTopicContent } from "./ai-engine";
 export { createDocumentQuiz, gradeDocumentQuiz, cleanUpDocumentQuizzes } from "./document-quiz";
 export { runContentChecksNow, weeklyContentChecks } from "./content-checks";
 export { enrollInCertification, startCertificationExam, submitCertificationExam } from "./certifications";
+export { postToFacebookPage } from "./facebook-page";
 export {
   getOrganizationMemberDirectory,
   getOrganizationMemberProfile,

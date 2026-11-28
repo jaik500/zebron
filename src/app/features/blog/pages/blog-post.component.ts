@@ -9,6 +9,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { ShareMenuComponent } from '../../../shared/components/share-menu/share-menu.component';
 import { NgClass } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
@@ -40,7 +41,7 @@ import { ContinueOnZebronComponent } from '../components/continue-on-zebron.comp
   selector: 'app-blog-post',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgClass, RouterLink, FormsModule, MatIconModule, TranslatePipe, ContinueOnZebronComponent],
+  imports: [NgClass, RouterLink, FormsModule, MatIconModule, TranslatePipe, ContinueOnZebronComponent, ShareMenuComponent],
   styles: [
     `
       :host ::ng-deep .blog-prose h2 { font-size: 1.4rem; font-weight: 700; margin: 2rem 0 0.6rem; color: #032d42; scroll-margin-top: 5rem; }
@@ -137,6 +138,9 @@ import { ContinueOnZebronComponent } from '../components/continue-on-zebron.comp
               <div class="mt-4 flex items-center gap-2 text-sm text-slate-500">
                 <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#007979] text-xs font-bold text-white" aria-hidden="true">{{ initials() }}</span>
                 <span><b class="text-slate-800">{{ post.authorName }}</b> · {{ date() }} · {{ '{0} min read' | t: [post.readingMinutes] }}</span>
+                @if (post.status === 'published' && post.section === 'public') {
+                  <span class="ml-auto"><app-share-menu [url]="'/blog/' + post.id" [title]="post.title" [text]="post.excerpt" /></span>
+                }
               </div>
 
               @if (image(); as src) {

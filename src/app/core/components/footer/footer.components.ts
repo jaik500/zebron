@@ -2,6 +2,7 @@ import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { PwaService } from '../../services/pwa.service';
+import { ZEBRON_SOCIAL_LINKS } from '../../config/social-links';
 
 /**
  * Site footer.
@@ -46,7 +47,12 @@ import { PwaService } from '../../services/pwa.service';
               <img src="/zebron-favicon.svg" alt="" class="h-6 w-6" />
               <span class="text-base font-bold tracking-tight">Zebron</span>
             </a>
-            <a routerLink="/donate" class="text-sm font-semibold text-[#7ED6D1] hover:text-white">Donate</a>
+            <span class="flex items-center gap-3">
+              <a [href]="social.facebook" target="_blank" rel="noopener noreferrer" class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-white/85 hover:bg-[#1877f2] hover:text-white" aria-label="Zebron on Facebook (opens Facebook)" title="Zebron on Facebook">
+                <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8.1v3h2.5V21h2.9z"/></svg>
+              </a>
+              <a routerLink="/donate" class="text-sm font-semibold text-[#7ED6D1] hover:text-white">Donate</a>
+            </span>
           </div>
           <nav class="mt-2 text-sm leading-7 text-white/75" aria-label="Footer">
             <a routerLink="/apps" class="hover:text-white">All apps</a><span class="mx-1.5 text-white/30" aria-hidden="true">·</span>
@@ -143,6 +149,13 @@ import { PwaService } from '../../services/pwa.service';
            <div>
             <a class="text-white/70 hover:text-white" href="mailto:support@inbound.zebron.org">
               contact@zebron.org
+            </a>
+          </div>
+          <!-- Follow Zebron -->
+          <div class="mt-4 flex items-center gap-2">
+            <a [href]="social.facebook" target="_blank" rel="noopener noreferrer" class="inline-flex h-9 items-center gap-2 rounded-full bg-white/10 pl-1 pr-3 text-sm text-white/85 transition hover:bg-[#1877f2] hover:text-white" aria-label="Follow Zebron on Facebook (opens Facebook)">
+              <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#1877f2] text-white"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8.1v3h2.5V21h2.9z"/></svg></span>
+              Facebook
             </a>
           </div>
           </div>
@@ -322,5 +335,6 @@ import { PwaService } from '../../services/pwa.service';
 })
 export class FooterComponent {
   protected readonly pwa = inject(PwaService);
+  protected readonly social = ZEBRON_SOCIAL_LINKS;
   readonly currentYear = new Date().getFullYear();
 }
