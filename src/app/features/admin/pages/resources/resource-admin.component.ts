@@ -73,7 +73,9 @@ function hoursFrom(availability: Resource['availability']): Record<DayKey, DayHo
   standalone: true,
   imports: [AdminBackLinkComponent, AdminLayoutSwitchComponent, NgClass, FormsModule, RouterLink, MatIconModule, MatDividerModule, MatMenuModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatCheckboxModule, BootcampProgramsEditorComponent, AiResourceFinderComponent, ResourceReportsPanelComponent],
   template: `
-    <div class="min-h-screen bg-gray-50">
+    <!-- overflow-x-clip: nothing can push the page sideways on phones (clip, not
+         hidden, so the sticky list in split view keeps working). -->
+    <div class="min-h-screen overflow-x-clip bg-gray-50">
       <!-- Header -->
       <!-- <div class="mb-2">
         <a routerLink="/admin" class="text-sm text-gray-600 transition hover:text-gray-900">
@@ -1096,7 +1098,7 @@ function hoursFrom(availability: Resource['availability']): Record<DayKey, DayHo
                    px-5 py-2"
                 >
                   <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
-                    <div class="min-w-0">
+                    <div class="min-w-0 flex-1">
                       <p
                         class="text-xs font-semibold uppercase
                          tracking-wider text-[#007979]"
@@ -1112,8 +1114,11 @@ function hoursFrom(availability: Resource['availability']): Record<DayKey, DayHo
                     </div>
 
                     <div class="flex shrink-0 items-center gap-2">
-                      <!-- View: list, cards, or the form beside the list -->
-                      <app-admin-layout-switch [state]="viewState" />
+                      <!-- View: list, cards, or the form beside the list. Phones use
+                           View in the ⋮ menu instead (it made the header too wide). -->
+                      <div class="hidden md:block">
+                        <app-admin-layout-switch [state]="viewState" />
+                      </div>
 
                       @if (loading()) {
                         <span class="text-xs text-gray-600"> Loading... </span>
@@ -1173,7 +1178,7 @@ function hoursFrom(availability: Resource['availability']): Record<DayKey, DayHo
 
                 <!-- Needs attention: due for review / reported -->
                 @if (resources().length > 0) {
-                  <div class="flex flex-wrap gap-2 border-b border-gray-100 px-4 py-2.5" role="group" aria-label="Show">
+                  <div class="flex flex-wrap items-center gap-2 border-b border-gray-100 px-4 py-2.5" role="group" aria-label="Show">
                     @for (option of [
                       { key: 'all', label: 'All', count: resources().length },
                       { key: 'due', label: 'Due for review', count: dueCount() },
@@ -1189,7 +1194,9 @@ function hoursFrom(availability: Resource['availability']): Record<DayKey, DayHo
                     }
 
                     <!-- Status filter -->
-                    <mat-form-field appearance="outline" class="zb-field zb-field--flush ml-auto w-44" subscriptSizing="dynamic">
+                    <!-- zb-field makes fields full width, so the width needs !important:
+                         about a third of the row on phones, a quarter on wider screens. -->
+                    <mat-form-field appearance="outline" class="zb-field zb-field--flush ml-auto !w-1/3 !min-w-[8.5rem] !max-w-[13rem] sm:!w-1/4" subscriptSizing="dynamic">
                       <mat-label>Status</mat-label>
                       <mat-select
                         id="resource-status-filter"
