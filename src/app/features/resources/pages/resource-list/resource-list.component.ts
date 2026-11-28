@@ -15,6 +15,7 @@ import { ResourceService } from '../../../../core/services/resource.service';
 import { ResourceTypeService } from '../../../../core/services/resource-type.service';
 import { BootcampService } from '../../../bootcamps/bootcamp.service';
 import { ResourceCardComponent } from '../../components/resource-card/resource-card.component';
+import { LIST_FILTER, ListFilter } from '../../../../shared/list-filter';
 import { LocationPickerComponent } from '../../components/location-picker/location-picker.component';
 import { resourceKind } from '../../resource-kinds';
 import { POPULAR_SEARCHES, ResourceTopic, needOf } from '../../resource-needs';
@@ -48,7 +49,9 @@ const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type
 @Component({
   selector: 'app-resource-list',
   standalone: true,
-  imports: [RouterLink, MatIconModule, ResourceCardComponent, LocationPickerComponent],
+  // Show matching / Filter out (shared/list-filter): filter buttons on the cards' category, cost, online and place.
+  providers: [ListFilter],
+  imports: [RouterLink, MatIconModule, ResourceCardComponent, LocationPickerComponent, ...LIST_FILTER],
   template: `
     <main class="mt-16 min-h-screen overflow-x-clip bg-gray-50">
       @if (!showResults()) {
@@ -394,6 +397,8 @@ const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type
                 </ul>
               }
 
+              <zb-filter-chips [shown]="results().length" [total]="resources().length" />
+
               @if (loading()) {
                 <div class="grid gap-3 sm:grid-cols-2">
                   @for (item of [1, 2, 3, 4]; track item) {
@@ -538,16 +543,36 @@ export class ResourceListComponent implements OnInit {
       }
       return true;
     });
+    // Show matching / Filter out (the cards' filter buttons).
+    const kept = this.listFilter.apply(matches, (resource, field) => this.resourceField(resource, field));
 
     const score = (resource: Resource) =>
       (resource.featured ? 4 : 0) + (interests.includes(resource.categoryId) ? 2 : 0) + (resource.verified ? 1 : 0);
-    return matches
+    return kept
       .map((resource, index) => ({ resource, index, score: score(resource) }))
       .sort((a, b) => b.score - a.score || a.index - b.index)
       .map((item) => item.resource);
   });
 
   protected readonly visible = computed(() => this.results().slice(0, this.limit()));
+
+  // ---------- Show matching / Filter out (shared/list-filter) ----------
+  protected readonly listFilter = inject(ListFilter);
+
+  private resourceField(resource: Resource, field: string): unknown {
+    switch (field) {
+      case 'category':
+        return this.categoryById().get(resource.categoryId)?.name;
+      case 'free':
+        return resource.cost?.free ? 'yes' : 'no';
+      case 'online':
+        return resource.online ? 'yes' : 'no';
+      case 'place':
+        return this.placeOf(resource);
+      default:
+        return '';
+    }
+  }
 
   // ----------------------------------------------------------
   // Front door (shown until the visitor searches or filters)

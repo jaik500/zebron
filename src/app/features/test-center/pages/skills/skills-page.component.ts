@@ -78,6 +78,7 @@ const GROUPS: SkillGroupMeta[] = [
 /**
  * Test Center → Skills: Skill quizzes (practice questions on soft and
  * professional skills), grouped, each with the course that teaches it.
+ * Cards or a compact list (one row per skill), remembered in the browser.
  */
 @Component({
   selector: 'app-skills-page',
@@ -151,9 +152,10 @@ const GROUPS: SkillGroupMeta[] = [
         </div>
       </header>
 
-      <!-- Group filter -->
+      <!-- Group filter (scrolls sideways on phones) and the Cards / List switch -->
       <div class="sticky top-14 z-10 border-b border-slate-200 bg-white/95 backdrop-blur">
-        <div class="mx-auto flex max-w-7xl gap-2 overflow-x-auto px-4 py-2.5 sm:px-6 lg:px-8" role="group" [attr.aria-label]="'Skill groups' | t">
+        <div class="mx-auto flex max-w-7xl items-center gap-2 px-4 py-2.5 sm:px-6 lg:px-8">
+        <div class="flex min-w-0 flex-1 gap-2 overflow-x-auto [scrollbar-width:none]" role="group" [attr.aria-label]="'Skill groups' | t">
           <button type="button" (click)="groupFilter.set(null)" [attr.aria-pressed]="groupFilter() === null" class="h-9 shrink-0 rounded-full px-4 text-sm font-semibold transition" [class]="groupFilter() === null ? 'bg-[#032d42] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'">
             {{ 'All' | t }}
           </button>
@@ -164,6 +166,32 @@ const GROUPS: SkillGroupMeta[] = [
               <span class="text-xs opacity-70">{{ group.skills.length }}</span>
             </button>
           }
+        </div>
+
+        <div class="inline-flex shrink-0 rounded-xl border border-slate-200 bg-white p-1" role="group" [attr.aria-label]="'Layout' | t">
+          <button
+            type="button"
+            (click)="setView('cards')"
+            [attr.aria-pressed]="view() === 'cards'"
+            class="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-sm font-semibold transition"
+            [class]="view() === 'cards' ? 'bg-[#032d42] text-white' : 'text-slate-600 hover:bg-slate-100'"
+            [title]="'Cards' | t"
+          >
+            <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">grid_view</mat-icon>
+            <span class="max-md:sr-only">{{ 'Cards' | t }}</span>
+          </button>
+          <button
+            type="button"
+            (click)="setView('list')"
+            [attr.aria-pressed]="view() === 'list'"
+            class="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-sm font-semibold transition"
+            [class]="view() === 'list' ? 'bg-[#032d42] text-white' : 'text-slate-600 hover:bg-slate-100'"
+            [title]="'List' | t"
+          >
+            <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">view_list</mat-icon>
+            <span class="max-md:sr-only">{{ 'List' | t }}</span>
+          </button>
+        </div>
         </div>
       </div>
 
@@ -196,6 +224,44 @@ const GROUPS: SkillGroupMeta[] = [
                 </div>
               </div>
 
+              @if (view() === 'list') {
+                <!-- List view: one row per skill -->
+                <ul class="divide-y divide-slate-100 overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200">
+                  @for (skill of group.skills; track skill.id) {
+                    <li class="flex items-center gap-3 px-3 py-3 transition hover:bg-slate-50 sm:px-4">
+                      <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl" [class]="group.meta.tile">
+                        <mat-icon class="!h-6 !w-6 !text-[24px]" aria-hidden="true">{{ skill.icon }}</mat-icon>
+                      </span>
+                      <a [routerLink]="[base, 'quiz-details', skill.slug]" class="min-w-0 flex-1 focus:outline-none focus-visible:underline">
+                        <span class="block truncate text-sm font-bold text-[#032d42] sm:text-base">{{ skill.name }}</span>
+                        <span class="block truncate text-xs text-slate-500">
+                          {{ skill.level | t }} · {{ '{0} questions' | t: [skill.questionCount] }}
+                          <span class="hidden lg:inline"> · {{ skill.description }}</span>
+                        </span>
+                      </a>
+                      @if (skill.courseId && coursesAvailable()) {
+                        <a
+                          [routerLink]="['/courses', skill.courseId]"
+                          class="inline-flex h-9 shrink-0 items-center gap-1 rounded-lg border border-slate-300 px-2.5 text-sm font-semibold text-slate-700 hover:border-[#007979] hover:text-[#007979]"
+                          [attr.aria-label]="'Take the course: {0}' | t: [skill.name]"
+                          [title]="'Take the course' | t"
+                        >
+                          <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">school</mat-icon>
+                          <span class="max-md:sr-only">{{ 'Course' | t }}</span>
+                        </a>
+                      }
+                      <a
+                        [routerLink]="[base, 'quiz-details', skill.slug]"
+                        class="inline-flex h-9 shrink-0 items-center gap-1 rounded-lg bg-[#007979] px-2.5 text-sm font-semibold text-white hover:bg-[#006666]"
+                        [attr.aria-label]="'Practise: {0}' | t: [skill.name]"
+                      >
+                        <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">play_arrow</mat-icon>
+                        <span class="max-sm:sr-only">{{ 'Practise' | t }}</span>
+                      </a>
+                    </li>
+                  }
+                </ul>
+              } @else {
               <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 @for (skill of group.skills; track skill.id) {
                   <article class="group flex flex-col overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 transition hover:-translate-y-0.5 hover:shadow-md hover:ring-[#12bfc3]">
@@ -227,6 +293,7 @@ const GROUPS: SkillGroupMeta[] = [
                   </article>
                 }
               </div>
+              }
             </section>
           } @empty {
             <p class="py-10 text-center text-sm text-slate-500">{{ 'No skills match "{0}".' | t: [search()] }}</p>
@@ -252,6 +319,27 @@ export class SkillsPageComponent {
   protected readonly error = signal('');
   protected readonly search = signal('');
   protected readonly groupFilter = signal<string | null>(null);
+
+  // ---------- Cards / list layout (remembered in this browser) ----------
+  private static readonly VIEW_KEY = 'zebron:skills-view';
+  protected readonly view = signal<'cards' | 'list'>(SkillsPageComponent.readView());
+
+  private static readView(): 'cards' | 'list' {
+    try {
+      return typeof localStorage !== 'undefined' && localStorage.getItem(SkillsPageComponent.VIEW_KEY) === 'list' ? 'list' : 'cards';
+    } catch {
+      return 'cards';
+    }
+  }
+
+  protected setView(view: 'cards' | 'list'): void {
+    this.view.set(view);
+    try {
+      localStorage.setItem(SkillsPageComponent.VIEW_KEY, view);
+    } catch {
+      // Storage unavailable (private mode, server rendering): the choice lasts for this visit.
+    }
+  }
 
   protected readonly totalQuestions = computed(() => this.skills().reduce((total, skill) => total + skill.questionCount, 0));
 

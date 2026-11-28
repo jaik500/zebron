@@ -50,3 +50,4 @@ firestore-debug.log
 *-debug.txt
 firestore.rules.*
 !firestore.rules
+functions/.env.*

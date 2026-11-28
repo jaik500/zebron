@@ -14,6 +14,7 @@ import { useLearningHeaderTitle } from '../../test-center/learner-route';
 import { CourseHeaderComponent } from '../components/course-header.component';
 import { CertificationDefinition, CertificationService } from '../certification.service';
 import { ZbSelectComponent, ZbSelectOption } from '../../../shared/components/zb-select/zb-select.component';
+import { LIST_FILTER, ListFilter } from '../../../shared/list-filter';
 import { Course, COURSE_COVERS, courseContextFromRoute, courseDate, formatMinutes } from '../course.model';
 import { CourseService } from '../course.service';
 import { CourseAccessService } from '../course-access.service';
@@ -50,9 +51,11 @@ function normalize(value: string): string {
 /** Course authors: every course here, drafts included, and New course. */
 @Component({
   selector: 'app-course-manage',
+  // Show matching / Filter out (shared/list-filter): filter buttons on status, program, topic and author.
+  providers: [ListFilter],
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgClass, RouterLink, MatIconModule, MatMenuModule, MatDividerModule, TranslatePipe, CourseHeaderComponent, ZbSelectComponent],
+  imports: [NgClass, RouterLink, MatIconModule, MatMenuModule, MatDividerModule, TranslatePipe, CourseHeaderComponent, ZbSelectComponent, ...LIST_FILTER],
   template: `
     <main class="mt-16 min-h-screen overflow-x-clip bg-slate-50">
       <app-course-header
@@ -203,6 +206,7 @@ function normalize(value: string): string {
           @if (duplicateError()) {
             <p class="mb-2 rounded-xl bg-rose-50 p-3 text-sm text-rose-700" role="alert">{{ duplicateError()! | t }}</p>
           }
+          <zb-filter-chips [shown]="shownCourses().length" [total]="courses().length" />
           <ul class="flex flex-col gap-2">
             @for (course of shownCourses(); track course.id) {
               <li class="flex items-stretch gap-2">
@@ -214,8 +218,21 @@ function normalize(value: string): string {
                   <span class="min-w-0 flex-1">
                     <span class="flex flex-wrap items-center gap-2">
                       <span class="truncate font-semibold text-slate-900">{{ course.title }}</span>
-                      <span class="rounded-full px-2 py-0.5 text-[11px] font-bold" [ngClass]="status(course).classes">{{ status(course).label | t }}</span>
+                      <span class="rounded-full px-2 py-0.5 text-[11px] font-bold" [ngClass]="status(course).classes" [zbFilterValue]="{ field: 'status', fieldLabel: ('Status' | t), value: course.status, valueLabel: (status(course).label | t) }">{{ status(course).label | t }}</span>
                     </span>
+                    @if (course.program || course.topic || course.authorName) {
+                      <span class="mt-0.5 flex flex-wrap gap-x-2 text-xs text-slate-500">
+                        @if (course.program) {
+                          <span [zbFilterValue]="{ field: 'program', fieldLabel: ('Program' | t), value: course.program }">{{ course.program }}</span>
+                        }
+                        @if (course.topic) {
+                          <span [zbFilterValue]="{ field: 'topic', fieldLabel: ('Topic' | t), value: course.topic }">{{ course.topic }}</span>
+                        }
+                        @if (course.authorName) {
+                          <span [zbFilterValue]="{ field: 'author', fieldLabel: ('Author' | t), value: course.authorName }">{{ course.authorName }}</span>
+                        }
+                      </span>
+                    }
                     <span class="mt-0.5 block text-xs text-slate-500">
                       {{ course.lessonCount }} {{ (course.lessonCount === 1 ? 'lesson' : 'lessons') | t }} · {{ minutes(course) }}
                       @if (updated(course)) {
@@ -716,7 +733,7 @@ export class CourseManageComponent {
     const words = normalize(this.query()).split(' ').filter(Boolean);
     const status = this.statusFilter();
     const program = this.programFilter();
-    return this.courses().filter((course) => {
+    const matching = this.courses().filter((course) => {
       if (status && course.status !== status) {
         return false;
       }
@@ -733,7 +750,27 @@ export class CourseManageComponent {
       );
       return words.every((word) => haystack.includes(word));
     });
+    // Show matching / Filter out (the values' filter buttons).
+    return this.listFilter.apply(matching, (course, field) => this.courseField(course, field));
   });
+
+  // ---------- Show matching / Filter out (shared/list-filter) ----------
+  protected readonly listFilter = inject(ListFilter);
+
+  private courseField(course: Course, field: string): unknown {
+    switch (field) {
+      case 'status':
+        return course.status;
+      case 'program':
+        return course.program;
+      case 'topic':
+        return course.topic;
+      case 'author':
+        return course.authorName;
+      default:
+        return '';
+    }
+  }
 
   protected clearSearch(): void {
     this.query.set('');

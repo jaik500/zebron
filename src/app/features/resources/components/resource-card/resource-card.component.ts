@@ -9,6 +9,7 @@ import { BootcampSummary } from '../../../bootcamps/bootcamp.model';
 import { BootcampFieldsComponent } from '../../../bootcamps/bootcamp-fields.component';
 import { openState } from '../../resource-hours';
 import { resourceKind } from '../../resource-kinds';
+import { FilterValueDirective } from '../../../../shared/list-filter';
 
 /**
  * A resource in the directory: kind icon, name, category, open now, a short
@@ -21,7 +22,8 @@ import { resourceKind } from '../../resource-kinds';
 @Component({
   selector: 'app-resource-card',
   standalone: true,
-  imports: [RouterLink, MatIconModule, BootcampFieldsComponent],
+  // Values get Show matching / Filter out buttons when the page provides a ListFilter.
+  imports: [RouterLink, MatIconModule, BootcampFieldsComponent, FilterValueDirective],
   host: { class: 'block' },
   template: `
     <article
@@ -43,7 +45,7 @@ import { resourceKind } from '../../resource-kinds';
           </h2>
           <p class="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs">
             @if (category()) {
-              <span class="truncate font-medium text-gray-500">{{ category()!.name }}</span>
+              <span class="truncate font-medium text-gray-500" [zbFilterValue]="{ field: 'category', fieldLabel: 'Category', value: category()!.name }">{{ category()!.name }}</span>
             }
             @if (hours().label) {
               <span class="font-semibold {{ hours().open === true ? 'text-green-700' : hours().open === false ? 'text-red-600' : 'text-gray-500' }}">
@@ -69,7 +71,7 @@ import { resourceKind } from '../../resource-kinds';
       <!-- Quick facts -->
       <div class="mt-auto flex flex-wrap items-center gap-1.5 border-t border-gray-100 pt-3">
         @if (resource().cost?.free) {
-          <span class="inline-flex h-6 items-center gap-1 rounded-full bg-green-50 px-2 text-xs font-semibold leading-none text-green-700 ring-1 ring-inset ring-green-200">
+          <span class="inline-flex h-6 items-center gap-1 rounded-full bg-green-50 px-2 text-xs font-semibold leading-none text-green-700 ring-1 ring-inset ring-green-200" [zbFilterValue]="{ field: 'free', fieldLabel: 'Cost', value: 'yes', valueLabel: 'Free' }">
             <mat-icon class="!h-3.5 !w-3.5 !text-[14px] !leading-none" aria-hidden="true">savings</mat-icon>
             Free
           </span>
@@ -80,13 +82,13 @@ import { resourceKind } from '../../resource-kinds';
           </span>
         }
         @if (resource().online) {
-          <span class="inline-flex h-6 items-center gap-1 rounded-full bg-sky-50 px-2 text-xs font-medium leading-none text-sky-700 ring-1 ring-inset ring-sky-200">
+          <span class="inline-flex h-6 items-center gap-1 rounded-full bg-sky-50 px-2 text-xs font-medium leading-none text-sky-700 ring-1 ring-inset ring-sky-200" [zbFilterValue]="{ field: 'online', fieldLabel: 'Online', value: 'yes', valueLabel: 'Online' }">
             <mat-icon class="!h-3.5 !w-3.5 !text-[14px] !leading-none" aria-hidden="true">language</mat-icon>
             Online
           </span>
         }
         @if (place()) {
-          <span class="inline-flex h-6 min-w-0 max-w-full items-center gap-1 rounded-full bg-gray-50 px-2 text-xs font-medium leading-none text-gray-700 ring-1 ring-inset ring-gray-200">
+          <span class="inline-flex h-6 min-w-0 max-w-full items-center gap-1 rounded-full bg-gray-50 px-2 text-xs font-medium leading-none text-gray-700 ring-1 ring-inset ring-gray-200" [zbFilterValue]="{ field: 'place', fieldLabel: 'Location', value: place() }">
             <mat-icon class="!h-3.5 !w-3.5 shrink-0 !text-[14px] !leading-none text-gray-500" aria-hidden="true">location_on</mat-icon>
             <span class="truncate">{{ place() }}</span>
           </span>

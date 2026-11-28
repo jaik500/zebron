@@ -594,8 +594,11 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
               <span class="min-w-0 max-w-48 truncate text-sm font-semibold">{{ accountName() }}</span>
             </span>
           } @else {
-            <mat-icon class="!mr-2 !h-[18px] !w-[18px] !text-[18px]">account_circle</mat-icon>
-            <span class="block max-w-48 truncate text-sm font-semibold">{{ accountName() }}</span>
+            <!-- One root node, like the photo branch (keeps Angular's content projection happy). -->
+            <span class="flex min-w-0 items-center gap-2">
+              <mat-icon class="!h-[18px] !w-[18px] shrink-0 !text-[18px]" aria-hidden="true">account_circle</mat-icon>
+              <span class="min-w-0 max-w-48 truncate text-sm font-semibold">{{ accountName() }}</span>
+            </span>
           }
         </button>
         <button mat-menu-item type="button" class="!h-9 !min-h-9" (click)="navigateTo('/notifications')">

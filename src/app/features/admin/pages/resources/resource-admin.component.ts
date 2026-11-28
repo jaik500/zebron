@@ -37,6 +37,7 @@ import { ReviewState, reviewState } from '../../../resources/resource-review';
 import { ResourceReportService } from '../../../resources/resource-report.service';
 import { ResourceReportsPanelComponent } from './resource-reports-panel.component';
 import { ZbSelectComponent, ZbSelectOption } from '../../../../shared/components/zb-select/zb-select.component';
+import { LIST_FILTER, ListFilter } from '../../../../shared/list-filter';
 type DayKey = 'monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'saturday' | 'sunday';
 
 interface DayHours {
@@ -74,8 +75,10 @@ function hoursFrom(availability: Resource['availability']): Record<DayKey, DayHo
 
 @Component({
   selector: 'app-resource-admin',
+  // Show matching / Filter out (shared/list-filter): filter buttons on status, category, type, city and verification.
+  providers: [ListFilter],
   standalone: true,
-  imports: [AdminBackLinkComponent, AdminLayoutSwitchComponent, NgClass, FormsModule, RouterLink, MatIconModule, MatDividerModule, MatMenuModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatCheckboxModule, BootcampProgramsEditorComponent, AiResourceFinderComponent, ResourceReportsPanelComponent, ZbSelectComponent],
+  imports: [AdminBackLinkComponent, AdminLayoutSwitchComponent, NgClass, FormsModule, RouterLink, MatIconModule, MatDividerModule, MatMenuModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatCheckboxModule, BootcampProgramsEditorComponent, AiResourceFinderComponent, ResourceReportsPanelComponent, ZbSelectComponent, ...LIST_FILTER],
   template: `
     <!-- overflow-x-clip: nothing can push the page sideways on phones (clip, not
          hidden, so the sticky list in split view keeps working). -->
@@ -1210,6 +1213,13 @@ function hoursFrom(availability: Resource['availability']): Record<DayKey, DayHo
                   </div>
                 }
 
+                <!-- Show matching / Filter out chips -->
+                @if (resources().length > 0) {
+                  <div class="px-4 pt-2.5">
+                    <zb-filter-chips [shown]="filteredResources().length" [total]="resources().length" />
+                  </div>
+                }
+
                 <!-- Resource list -->
                 @if (resources().length > 0 && filteredResources().length === 0) {
                   <p class="p-6 text-center text-sm text-gray-500">
@@ -1305,10 +1315,33 @@ function hoursFrom(availability: Resource['availability']): Record<DayKey, DayHo
                  text-xs
                  font-medium
                  text-gray-700"
+                              [zbFilterValue]="{ field: 'status', fieldLabel: 'Status', value: resource.status, valueLabel: formatLabel(resource.status) }"
                             >
                               {{ formatLabel(resource.status) }}
                             </span>
                           </div>
+
+                          <!-- Category, type and place: each has a filter button -->
+                          <p class="mt-1 flex flex-wrap gap-x-2 gap-y-0.5 text-xs text-gray-500">
+                            @if (fieldOf(resource, 'category'); as category) {
+                              <span [zbFilterValue]="{ field: 'category', fieldLabel: 'Category', value: category }">{{ category }}</span>
+                            }
+                            @if (fieldOf(resource, 'type'); as type) {
+                              <span aria-hidden="true">·</span>
+                              <span [zbFilterValue]="{ field: 'type', fieldLabel: 'Type', value: type }">{{ type }}</span>
+                            }
+                            @if (fieldOf(resource, 'city'); as city) {
+                              <span aria-hidden="true">·</span>
+                              <span [zbFilterValue]="{ field: 'city', fieldLabel: 'City', value: city }">{{ city }}</span>
+                            }
+                            @if (fieldOf(resource, 'state'); as state) {
+                              <span [zbFilterValue]="{ field: 'state', fieldLabel: 'State', value: state }">{{ state }}</span>
+                            }
+                            @if (resource.online) {
+                              <span aria-hidden="true">·</span>
+                              <span [zbFilterValue]="{ field: 'online', fieldLabel: 'Online', value: 'yes', valueLabel: 'Online' }">Online</span>
+                            }
+                          </p>
 
                           <!-- Description -->
                           @if (resource.description) {
@@ -1342,6 +1375,7 @@ function hoursFrom(availability: Resource['availability']): Record<DayKey, DayHo
                      text-xs
                      font-medium
                      text-[#007979]"
+                                  [zbFilterValue]="{ field: 'verified', fieldLabel: 'Verification', value: 'yes', valueLabel: 'Verified' }"
                                 >
                                   Verified
                                 </span>
@@ -1355,6 +1389,7 @@ function hoursFrom(availability: Resource['availability']): Record<DayKey, DayHo
                      text-xs
                      font-medium
                      text-gray-500"
+                                  [zbFilterValue]="{ field: 'verified', fieldLabel: 'Verification', value: 'no', valueLabel: 'Not verified' }"
                                 >
                                   Not verified
                                 </span>
@@ -1513,18 +1548,44 @@ export class ResourceAdminComponent implements OnInit {
             : resource.status === 'published' && this.reviewOf(resource).due,
         );
 
-    if (!search) {
-      return pool;
-    }
+    const searched = !search
+      ? pool
+      : pool.filter(
+          (resource) =>
+            resource.name?.toLowerCase().includes(search) ||
+            resource.slug?.toLowerCase().includes(search) ||
+            resource.description?.toLowerCase().includes(search) ||
+            resource.website?.toLowerCase().includes(search),
+        );
 
-    return pool.filter(
-      (resource) =>
-        resource.name?.toLowerCase().includes(search) ||
-        resource.slug?.toLowerCase().includes(search) ||
-        resource.description?.toLowerCase().includes(search) ||
-        resource.website?.toLowerCase().includes(search),
-    );
+    // Show matching / Filter out (the values' filter buttons).
+    return this.listFilter.apply(searched, (resource, field) => this.fieldOf(resource, field));
   });
+
+  // ---------- Show matching / Filter out (shared/list-filter) ----------
+  protected readonly listFilter = inject(ListFilter);
+
+  /** The value of a filterable field, as shown in the list (names, not ids). */
+  protected fieldOf(resource: Resource, field: string): string {
+    switch (field) {
+      case 'status':
+        return resource.status;
+      case 'category':
+        return this.categories().find((item) => item.id === resource.categoryId)?.name ?? '';
+      case 'type':
+        return this.resourceTypes().find((item) => item.id === resource.resourceType || item.slug === resource.resourceType)?.name ?? '';
+      case 'city':
+        return this.locations().find((item) => item.id === resource.locationId)?.city ?? '';
+      case 'state':
+        return this.locations().find((item) => item.id === resource.locationId)?.state ?? '';
+      case 'online':
+        return resource.online ? 'yes' : 'no';
+      case 'verified':
+        return resource.verified ? 'yes' : 'no';
+      default:
+        return '';
+    }
+  }
 
   protected readonly loading = signal(true);
   protected readonly saving = signal(false);

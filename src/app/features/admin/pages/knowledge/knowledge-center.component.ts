@@ -134,7 +134,7 @@ type KnowledgeStatusFilter = 'all' | KnowledgeArticleStatus;
       </div>
     </header>
 
-    <section class="mx-auto w-full max-w-7xl min-w-0 px-4 pb-12 pt-4 sm:px-6">
+    <section class="mx-auto w-full max-w-7xl min-w-0 px-4 pb-12 pt-3 sm:px-6">
       <!-- Reports from readers on Zebron articles -->
       <div>
         <app-knowledge-reports-panel [organizationId]="null" />
@@ -146,8 +146,8 @@ type KnowledgeStatusFilter = 'all' | KnowledgeArticleStatus;
           <button
             type="button"
             [class]="statusFilter() === card.key
-              ? 'group min-w-0 rounded-xl border border-[#2a835f] bg-white px-1 py-2.5 text-center shadow-sm ring-2 ring-[#2a835f]/15 transition sm:p-4 sm:text-left'
-              : 'group min-w-0 rounded-xl border border-slate-200 bg-white px-1 py-2.5 text-center shadow-sm transition hover:border-slate-300 hover:shadow sm:p-4 sm:text-left'"
+              ? 'group min-w-0 rounded-xl border border-[#2a835f] bg-white px-1 py-2.5 text-center shadow-sm ring-2 ring-[#2a835f]/15 transition sm:px-4 sm:py-2.5 sm:text-left'
+              : 'group min-w-0 rounded-xl border border-slate-200 bg-white px-1 py-2.5 text-center shadow-sm transition hover:border-slate-300 hover:shadow sm:px-4 sm:py-2.5 sm:text-left'"
             [attr.aria-pressed]="statusFilter() === card.key"
             (click)="selectStatus(card.key)"
           >
@@ -157,15 +157,15 @@ type KnowledgeStatusFilter = 'all' | KnowledgeArticleStatus;
                 <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">{{ card.icon }}</mat-icon>
               </span>
             </div>
-            <div class="mt-1 text-xl font-semibold tabular-nums text-slate-900 sm:mt-2 sm:text-3xl">{{ card.value }}</div>
+            <div class="mt-0.5 text-xl font-semibold tabular-nums text-slate-900 sm:mt-1 sm:text-2xl">{{ card.value }}</div>
           </button>
         }
       </div>
 
       <!-- Toolbar -->
-      <section class="mt-4 min-w-0 rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
-        <div class="grid min-w-0 grid-cols-1 gap-x-3 md:grid-cols-3">
-          <mat-form-field appearance="outline" class="zb-field">
+      <section class="mt-3 min-w-0 rounded-xl border border-slate-200 bg-white px-4 pb-3 pt-4 shadow-sm">
+        <div class="grid min-w-0 grid-cols-1 gap-3 md:grid-cols-3">
+          <mat-form-field appearance="outline" class="zb-field" subscriptSizing="dynamic">
             <mat-label>Application</mat-label>
             <mat-select [value]="applicationKey()" (selectionChange)="onApplicationChange($event.value)">
               <mat-option value="">All applications</mat-option>
@@ -175,7 +175,7 @@ type KnowledgeStatusFilter = 'all' | KnowledgeArticleStatus;
             </mat-select>
           </mat-form-field>
 
-          <mat-form-field appearance="outline" class="zb-field">
+          <mat-form-field appearance="outline" class="zb-field" subscriptSizing="dynamic">
             <mat-label>Category</mat-label>
             <mat-select [value]="category()" (selectionChange)="category.set($event.value)">
               <mat-option value="">All categories</mat-option>
@@ -185,7 +185,7 @@ type KnowledgeStatusFilter = 'all' | KnowledgeArticleStatus;
             </mat-select>
           </mat-form-field>
 
-          <mat-form-field appearance="outline" class="zb-field">
+          <mat-form-field appearance="outline" class="zb-field" subscriptSizing="dynamic">
             <mat-label>Content type</mat-label>
             <mat-select [value]="contentType()" (selectionChange)="onContentTypeChange($event.value)">
               <mat-option value="">All content types</mat-option>
@@ -196,7 +196,7 @@ type KnowledgeStatusFilter = 'all' | KnowledgeArticleStatus;
           </mat-form-field>
         </div>
 
-        <div class="flex min-w-0 flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3">
+        <div class="mt-3 flex min-w-0 flex-wrap items-center justify-between gap-3 border-t border-slate-100 pt-3">
           <div class="inline-flex max-w-full overflow-x-auto rounded-lg bg-slate-100 p-1" role="tablist" aria-label="Status">
             @for (status of statusTabs; track status.key) {
               <button
@@ -204,8 +204,8 @@ type KnowledgeStatusFilter = 'all' | KnowledgeArticleStatus;
                 role="tab"
                 [attr.aria-selected]="statusFilter() === status.key"
                 [class]="statusFilter() === status.key
-                  ? 'shrink-0 rounded-md bg-white px-3 py-1.5 text-sm font-medium text-slate-900 shadow-sm'
-                  : 'shrink-0 rounded-md px-3 py-1.5 text-sm font-medium text-slate-600 hover:text-slate-900'"
+                  ? 'shrink-0 rounded-md bg-white px-3 py-1 text-sm font-medium text-slate-900 shadow-sm'
+                  : 'shrink-0 rounded-md px-3 py-1 text-sm font-medium text-slate-600 hover:text-slate-900'"
                 (click)="selectStatus(status.key)"
               >
                 {{ status.label }}
@@ -227,7 +227,7 @@ type KnowledgeStatusFilter = 'all' | KnowledgeArticleStatus;
 
       <!-- Error -->
       @if (errorMessage()) {
-        <div class="mt-6 flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4" role="alert">
+        <div class="mt-3 flex items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4" role="alert">
           <mat-icon class="shrink-0 text-red-600" aria-hidden="true">error_outline</mat-icon>
           <div class="min-w-0 flex-1">
             <p class="text-sm font-medium text-red-800">{{ errorMessage() }}</p>
@@ -241,7 +241,7 @@ type KnowledgeStatusFilter = 'all' | KnowledgeArticleStatus;
 
       <!-- Loading -->
       @if (isLoading()) {
-        <div class="mt-6 flex min-h-48 items-center justify-center rounded-xl border border-slate-200 bg-white">
+        <div class="mt-3 flex min-h-48 items-center justify-center rounded-xl border border-slate-200 bg-white">
           <div class="flex flex-col items-center gap-3">
             <mat-spinner diameter="32"></mat-spinner>
             <span class="text-sm text-slate-500">Loading articles…</span>
@@ -251,7 +251,7 @@ type KnowledgeStatusFilter = 'all' | KnowledgeArticleStatus;
 
       <!-- Empty -->
       @if (!isLoading() && !errorMessage() && filteredArticles().length === 0) {
-        <div class="mt-6 flex min-h-64 flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-white px-6 text-center">
+        <div class="mt-3 flex min-h-64 flex-col items-center justify-center rounded-xl border border-dashed border-slate-300 bg-white px-6 text-center">
           <div class="flex h-12 w-12 items-center justify-center rounded-full bg-slate-100">
             <mat-icon class="text-slate-500" aria-hidden="true">search_off</mat-icon>
           </div>
@@ -274,8 +274,8 @@ type KnowledgeStatusFilter = 'all' | KnowledgeArticleStatus;
 
       <!-- Articles -->
       @if (!isLoading() && filteredArticles().length > 0) {
-        <div class="mt-6 min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-          <div class="hidden grid-cols-[minmax(0,1fr)_150px_120px_110px_96px_48px] gap-4 border-b border-slate-200 bg-slate-50 px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-slate-500 lg:grid">
+        <div class="mt-3 min-w-0 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+          <div class="hidden grid-cols-[minmax(0,1fr)_150px_120px_110px_96px_48px] gap-4 border-b border-[#007979]/15 bg-[#E8F4F4] px-5 py-2 text-xs font-semibold uppercase tracking-wider text-[#035e5e] lg:grid">
             <span>Article</span>
             <span>Application</span>
             <span>Type</span>
@@ -286,7 +286,7 @@ type KnowledgeStatusFilter = 'all' | KnowledgeArticleStatus;
 
           <ul class="divide-y divide-slate-100">
             @for (article of filteredArticles(); track article.id) {
-              <li class="group grid min-w-0 grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-2 px-5 py-4 transition hover:bg-slate-50 lg:grid-cols-[minmax(0,1fr)_150px_120px_110px_96px_48px] lg:items-center">
+              <li class="group grid min-w-0 grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-1.5 px-5 py-2.5 transition hover:bg-slate-50 lg:grid-cols-[minmax(0,1fr)_150px_120px_110px_96px_48px] lg:items-center">
                 <button type="button" class="min-w-0 text-left" (click)="viewArticle(article)">
                   <div class="flex min-w-0 items-center gap-2">
                     <span class="truncate font-medium text-slate-900 group-hover:text-[#2a835f]">{{ article.title }}</span>
@@ -295,7 +295,7 @@ type KnowledgeStatusFilter = 'all' | KnowledgeArticleStatus;
                   @if (article.summary) {
                     <p class="mt-0.5 line-clamp-1 text-sm text-slate-500">{{ article.summary }}</p>
                   }
-                  <div class="mt-1.5 flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
+                  <div class="mt-1 flex min-w-0 flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-500">
                     @if (article.category) {
                       <span class="inline-flex items-center gap-1">
                         <mat-icon class="!h-3.5 !w-3.5 !text-[14px]" aria-hidden="true">folder</mat-icon>

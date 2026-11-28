@@ -7,6 +7,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { EmploymentType, Job, WorkArrangement } from '../../../../core/models/job.model';
 import { JobStore } from '../../stores/job.store';
 import { SaveJobButtonComponent } from '../../components/save-job-button.component';
+import { LIST_FILTER, ListFilter } from '../../../../shared/list-filter';
 
 const PAGE_SIZE = 20;
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -45,7 +46,9 @@ const EMPTY: BoardFilters = { q: '', location: '', category: '', type: '', arran
 @Component({
   selector: 'app-job-board',
   standalone: true,
-  imports: [RouterLink, MatIconModule, SaveJobButtonComponent],
+  // Show matching / Filter out (shared/list-filter): filter buttons on company, location, arrangement and type.
+  providers: [ListFilter],
+  imports: [RouterLink, MatIconModule, SaveJobButtonComponent, ...LIST_FILTER],
   template: `
     <main class="min-h-screen overflow-x-clip bg-gray-50 mt-16">
       <!-- Search and filters stay in view below the universal header (h-16, fixed). -->
@@ -228,6 +231,7 @@ const EMPTY: BoardFilters = { q: '', location: '', category: '', type: '', arran
               </div>
             </section>
           } @else {
+            <zb-filter-chips [shown]="results().length" [total]="store.filteredJobs().length" />
             @if (view() === 'list') {
               <!-- List: one compact row per job -->
               <ul class="divide-y divide-gray-100 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
@@ -243,8 +247,11 @@ const EMPTY: BoardFilters = { q: '', location: '', category: '', type: '', arran
                           <span class="shrink-0 rounded-full bg-amber-100 px-1.5 py-px text-[11px] font-semibold text-amber-800">New</span>
                         }
                       </span>
-                      <span class="mt-0.5 block truncate text-xs text-gray-600 sm:text-[13px]">
-                        {{ meta(job, true) }}
+                      <span class="mt-0.5 flex flex-wrap items-center gap-x-1 text-xs text-gray-600 sm:text-[13px]">
+                        @if (job.organizationName) { <span [zbFilterValue]="{ field: 'company', fieldLabel: 'Company', value: job.organizationName }">{{ job.organizationName }}</span> · }
+                        @if (place(job)) { <span [zbFilterValue]="{ field: 'place', fieldLabel: 'Location', value: place(job) }">{{ place(job) }}</span> · }
+                        <span [zbFilterValue]="{ field: 'arrangement', fieldLabel: 'Work arrangement', value: job.workArrangement, valueLabel: arrangement(job) }">{{ arrangement(job) }}</span> ·
+                        <span [zbFilterValue]="{ field: 'employment', fieldLabel: 'Employment type', value: job.employmentType, valueLabel: employment(job) }">{{ employment(job) }}</span>
                         @if (pay(job)) {
                           · <span class="font-medium text-gray-700">{{ pay(job) }}</span>
                         }
@@ -275,14 +282,16 @@ const EMPTY: BoardFilters = { q: '', location: '', category: '', type: '', arran
                         @if (isNew(job)) {
                           <span class="rounded-full bg-amber-100 px-1.5 py-px text-[11px] font-semibold text-amber-800">New</span>
                         }
-                        <span class="rounded-full bg-gray-100 px-1.5 py-px text-[11px] font-medium text-gray-600">{{ arrangement(job) }}</span>
-                        <span class="rounded-full bg-gray-100 px-1.5 py-px text-[11px] font-medium text-gray-600">{{ employment(job) }}</span>
+                        <span class="rounded-full bg-gray-100 px-1.5 py-px text-[11px] font-medium text-gray-600" [zbFilterValue]="{ field: 'arrangement', fieldLabel: 'Work arrangement', value: job.workArrangement, valueLabel: arrangement(job) }">{{ arrangement(job) }}</span>
+                        <span class="rounded-full bg-gray-100 px-1.5 py-px text-[11px] font-medium text-gray-600" [zbFilterValue]="{ field: 'employment', fieldLabel: 'Employment type', value: job.employmentType, valueLabel: employment(job) }">{{ employment(job) }}</span>
                       </div>
                       <h2 class="mt-1.5 line-clamp-2 text-[15px] font-bold leading-snug text-[#032D42]">
                         <a [routerLink]="['/jobs', job.id]" class="hover:text-[#007979]">{{ job.title }}</a>
                       </h2>
-                      <p class="mt-0.5 truncate text-[13px] text-gray-600">
-                        {{ meta(job, false) }}
+                      <p class="mt-0.5 flex flex-wrap items-center gap-x-1 text-[13px] text-gray-600">
+                        @if (job.organizationName) { <span [zbFilterValue]="{ field: 'company', fieldLabel: 'Company', value: job.organizationName }">{{ job.organizationName }}</span> }
+                        @if (job.organizationName && place(job)) { · }
+                        @if (place(job)) { <span [zbFilterValue]="{ field: 'place', fieldLabel: 'Location', value: place(job) }">{{ place(job) }}</span> }
                       </p>
                       @if (pay(job)) {
                         <p class="mt-0.5 text-[13px] font-medium text-gray-700">{{ pay(job) }}</p>
@@ -364,10 +373,29 @@ export class JobBoardComponent implements OnInit {
 
   /** Featured first, then newest. */
   protected readonly results = computed(() =>
-    [...this.store.filteredJobs()].sort(
+    // Show matching / Filter out (the values' filter buttons).
+    this.listFilter.apply([...this.store.filteredJobs()], (job, field) => this.jobField(job, field)).sort(
       (a, b) => Number(b.featured === true) - Number(a.featured === true) || this.postedMillis(b) - this.postedMillis(a),
     ),
   );
+
+  // ---------- Show matching / Filter out (shared/list-filter) ----------
+  protected readonly listFilter = inject(ListFilter);
+
+  private jobField(job: Job, field: string): unknown {
+    switch (field) {
+      case 'company':
+        return job.organizationName;
+      case 'place':
+        return this.place(job);
+      case 'arrangement':
+        return job.workArrangement;
+      case 'employment':
+        return job.employmentType;
+      default:
+        return '';
+    }
+  }
 
   protected readonly shown = computed(() => this.results().slice(0, this.limit()));
 
