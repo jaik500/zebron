@@ -10,6 +10,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { BackNavigationService } from '../../../core/services/back-navigation.service';
 import { LocalizationService } from '../../../core/services/localization.service';
 import { PwaService } from '../../../core/services/pwa.service';
+import { PageViewOptionsService } from '../../page-view/page-view-options.service';
 
 /** The bar slides away this long after scrolling stops (or the last touch on it). */
 export const NAV_BAR_HIDE_MS = 5000;
@@ -79,6 +80,23 @@ export const NAV_BAR_HIDE_MS = 5000;
       </nav>
 
       <mat-menu #moreMenu="matMenu" xPosition="before" yPosition="above" class="!min-w-[230px] !rounded-xl">
+        <!-- View choices of the open page (PageViewOptionsService), e.g. Cards / List. -->
+        @if (pageView.current(); as view) {
+          <div class="px-4 pb-1 pt-2 text-[11px] font-semibold uppercase tracking-wide text-gray-500" role="presentation">{{ (view.heading ?? 'View') | t }}</div>
+          @for (option of view.options; track option.value) {
+            @let chosen = view.value() === option.value;
+            <button mat-menu-item type="button" role="menuitemradio" [attr.aria-checked]="chosen" (click)="view.select(option.value)">
+              <mat-icon aria-hidden="true" [class.!text-[#007979]]="chosen">{{ option.icon }}</mat-icon>
+              <span class="flex w-full items-center gap-2">
+                <span [class]="chosen ? 'font-semibold text-[#007979]' : ''">{{ option.label | t }}</span>
+                @if (chosen) {
+                  <mat-icon aria-hidden="true" class="!m-0 ml-auto !text-[#007979]">check</mat-icon>
+                }
+              </span>
+            </button>
+          }
+          <div class="my-1 border-t border-gray-100" role="separator"></div>
+        }
         @if (pwa.canInstall()) {
           <button mat-menu-item type="button" (click)="pwa.install()">
             <mat-icon aria-hidden="true">install_mobile</mat-icon>
@@ -166,6 +184,7 @@ export const NAV_BAR_HIDE_MS = 5000;
 })
 export class AppNavBarComponent {
   protected readonly pwa = inject(PwaService);
+  protected readonly pageView = inject(PageViewOptionsService);
   protected readonly back = inject(BackNavigationService);
   protected readonly localization = inject(LocalizationService);
   private readonly router = inject(Router);

@@ -8,10 +8,18 @@ import { KnowledgeArticle } from '../../core/models/knowledge-article.model';
 import { AuthService } from '../../core/services/auth.service';
 import { PageTitleService } from '../../core/services/page-title.service';
 import { PUBLIC_KNOWLEDGE_TYPE_LABELS, PublicKnowledgeService } from './public-knowledge.service';
+import { PageViewOptionsService } from '../../shared/page-view/page-view-options.service';
+
+type KnowledgeView = 'cards' | 'list';
+const VIEW_KEY = 'zebron:knowledge-view';
 
 /**
  * Public Knowledge Center (/knowledge): Zebron's published guides,
  * how-tos, troubleshooting and FAQs, for everyone.
+ *
+ * Cards or List view: buttons above the articles on computers, the bottom
+ * bar's ⋯ menu on phones and tablets (PageViewOptionsService). The choice
+ * is remembered on this device.
  */
 @Component({
   selector: 'app-public-knowledge',
@@ -24,9 +32,6 @@ import { PUBLIC_KNOWLEDGE_TYPE_LABELS, PublicKnowledgeService } from './public-k
         <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div class="min-w-0">
             <h1 class="text-xl font-bold tracking-tight sm:text-2xl">{{ 'Find articles, guides and answers' | t }}</h1>
-            <p class="mt-1 max-w-2xl text-sm text-white/85">
-              {{ 'Written by the Zebron team on a wide range of topics.' | t }}
-            </p>
           </div>
           <div class="relative w-full shrink-0 lg:w-[26rem]">
             <mat-icon class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 !text-slate-400" aria-hidden="true">search</mat-icon>
@@ -104,7 +109,55 @@ import { PUBLIC_KNOWLEDGE_TYPE_LABELS, PublicKnowledgeService } from './public-k
             }
           </div>
         } @else {
-          <p class="mb-4 text-sm text-slate-500">{{ '{0} articles' | t: [filtered().length] }}</p>
+          <div class="mb-4 flex items-center justify-between gap-3">
+            <p class="text-sm text-slate-500">{{ '{0} articles' | t: [filtered().length] }}</p>
+            <!-- Computers: Cards / List here. Phones and tablets: the bottom bar's ⋯ menu. -->
+            <div class="hidden rounded-lg bg-slate-200/70 p-0.5 lg:inline-flex" role="radiogroup" [attr.aria-label]="'View' | t">
+              @for (option of viewOptions; track option.value) {
+                <button
+                  type="button"
+                  role="radio"
+                  [attr.aria-checked]="view() === option.value"
+                  (click)="setView(option.value)"
+                  [class]="view() === option.value
+                    ? 'inline-flex items-center gap-1 rounded-md bg-white px-2.5 py-1 text-sm font-semibold text-slate-900 shadow-sm'
+                    : 'inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-sm font-medium text-slate-600 hover:text-slate-900'"
+                >
+                  <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">{{ option.icon }}</mat-icon>
+                  {{ option.label | t }}
+                </button>
+              }
+            </div>
+          </div>
+          @if (view() === 'list') {
+            <ul class="divide-y divide-slate-100 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
+              @for (article of filtered(); track article.id) {
+                <li>
+                  <a
+                    [routerLink]="['/knowledge', article.id]"
+                    class="group flex min-w-0 items-center gap-3 px-4 py-3 transition hover:bg-[#F3FAFA] focus:outline-none focus-visible:bg-[#F3FAFA]"
+                  >
+                    <span class="min-w-0 flex-1">
+                      <span class="block truncate text-[15px] font-semibold text-[#032D42] group-hover:text-[#007979]">{{ article.title }}</span>
+                      @if (article.summary) {
+                        <span class="mt-0.5 block truncate text-sm text-slate-600">{{ article.summary }}</span>
+                      }
+                      <span class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-slate-500">
+                        <span class="font-medium text-[#006666]">{{ typeLabel(article) | t }}</span>
+                        @if (article.category) {
+                          <span aria-hidden="true">·</span>
+                          <span>{{ article.category | t }}</span>
+                        }
+                        <span aria-hidden="true">·</span>
+                        <span>{{ (article.updatedAt | date: 'mediumDate') }}</span>
+                      </span>
+                    </span>
+                    <mat-icon class="shrink-0 !text-slate-300 group-hover:!text-[#007979]" aria-hidden="true">chevron_right</mat-icon>
+                  </a>
+                </li>
+              }
+            </ul>
+          } @else {
           <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             @for (article of filtered(); track article.id) {
               <a
@@ -125,6 +178,7 @@ import { PUBLIC_KNOWLEDGE_TYPE_LABELS, PublicKnowledgeService } from './public-k
               </a>
             }
           </div>
+          }
         }
 
         @if (!signedIn()) {
@@ -147,6 +201,23 @@ export class PublicKnowledgeComponent {
   protected readonly category = signal('');
 
   protected readonly signedIn = computed(() => !!this.auth.firebaseUser());
+
+  // ---------- Cards / List ----------
+  protected readonly viewOptions: { value: KnowledgeView; label: string; icon: string }[] = [
+    { value: 'cards', label: 'Cards', icon: 'grid_view' },
+    { value: 'list', label: 'List', icon: 'view_list' },
+  ];
+  protected readonly view = signal<KnowledgeView>(readView());
+
+  protected setView(value: string): void {
+    const view: KnowledgeView = value === 'list' ? 'list' : 'cards';
+    this.view.set(view);
+    try {
+      localStorage.setItem(VIEW_KEY, view);
+    } catch {
+      // Private mode or storage off: the choice lasts for this visit.
+    }
+  }
 
   /** Mobile: show every category chip instead of one line. */
   protected readonly showAllCategories = signal(false);
@@ -193,6 +264,13 @@ export class PublicKnowledgeComponent {
   constructor() {
     this.pageTitle.setTitle('Knowledge Center');
 
+    // Phones and tablets: Cards / List in the bottom bar's ⋯ menu.
+    inject(PageViewOptionsService).offer({
+      options: this.viewOptions,
+      value: this.view,
+      select: (value) => this.setView(value),
+    });
+
     // Load once sign-in is known, and again if it changes.
     effect(() => {
       if (this.auth.isLoading()) {
@@ -227,5 +305,14 @@ export class PublicKnowledgeComponent {
 
   protected typeLabel(article: KnowledgeArticle): string {
     return PUBLIC_KNOWLEDGE_TYPE_LABELS[article.contentType] ?? article.contentType;
+  }
+}
+
+/** The view chosen on this device (cards when none, or outside a browser). */
+function readView(): KnowledgeView {
+  try {
+    return typeof localStorage !== 'undefined' && localStorage.getItem(VIEW_KEY) === 'list' ? 'list' : 'cards';
+  } catch {
+    return 'cards';
   }
 }
