@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { ActivatedRoute, Router } from '@angular/router';
 import { DatePipe } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
+import { MatDividerModule } from '@angular/material/divider';
 import { MatMenuModule } from '@angular/material/menu';
 
 import { I18nService } from '../../core/i18n/i18n.service';
@@ -27,7 +28,7 @@ type Selection = { kind: 'project'; id: string } | { kind: 'exercise'; id: strin
   selector: 'app-coding-lab-page',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, MatIconModule, MatMenuModule, TranslatePipe, CourseHeaderComponent, CodeLabComponent],
+  imports: [DatePipe, MatIconModule, MatMenuModule, MatDividerModule, TranslatePipe, CourseHeaderComponent, CodeLabComponent],
   template: `
     <main class="mt-16 min-h-screen bg-slate-50">
       <app-course-header
@@ -62,7 +63,7 @@ type Selection = { kind: 'project'; id: string } | { kind: 'exercise'; id: strin
               <p class="px-4 py-3 text-sm text-slate-500">{{ 'Loading…' | t }}</p>
             } @else {
               <ul class="max-h-64 overflow-y-auto py-1 lg:max-h-72">
-                @for (project of projects(); track project.id) {
+                @for (project of activeProjects(); track project.id) {
                   <li>
                     <button type="button" (click)="select({ kind: 'project', id: project.id })" class="flex w-full items-center gap-2 px-4 py-2 text-left text-sm hover:bg-slate-50" [class]="isSelected('project', project.id) ? 'bg-teal-50 font-semibold text-[#00605f]' : 'text-slate-700'" [attr.aria-current]="isSelected('project', project.id) ? 'true' : null">
                       <mat-icon class="!h-[18px] !w-[18px] shrink-0 !text-[18px] text-slate-400" aria-hidden="true">{{ project.language === 'web' ? 'web' : 'code' }}</mat-icon>
@@ -75,6 +76,29 @@ type Selection = { kind: 'project'; id: string } | { kind: 'exercise'; id: strin
                   <li class="px-4 py-3 text-sm text-slate-500">{{ 'No projects yet. Start one with New.' | t }}</li>
                 }
               </ul>
+              <!-- Archived projects: kept, opened from here, restored from the ⋮ menu -->
+              @if (archivedProjects().length) {
+                <div class="border-t border-slate-100">
+                  <button type="button" (click)="showArchived.set(!showArchived())" [attr.aria-expanded]="showArchived()" class="flex w-full items-center gap-2 px-4 py-2 text-left text-xs font-semibold text-slate-500 hover:bg-slate-50">
+                    <mat-icon class="!h-4 !w-4 !text-[16px]" aria-hidden="true">inventory_2</mat-icon>
+                    <span class="flex-1">{{ 'Archived ({0})' | t: [archivedProjects().length] }}</span>
+                    <mat-icon class="!h-4 !w-4 !text-[16px]" aria-hidden="true">{{ showArchived() ? 'expand_less' : 'expand_more' }}</mat-icon>
+                  </button>
+                  @if (showArchived()) {
+                    <ul class="max-h-48 overflow-y-auto pb-1">
+                      @for (project of archivedProjects(); track project.id) {
+                        <li>
+                          <button type="button" (click)="select({ kind: 'project', id: project.id })" class="flex w-full items-center gap-2 px-4 py-1.5 text-left text-sm hover:bg-slate-50" [class]="isSelected('project', project.id) ? 'bg-amber-50 font-semibold text-amber-900' : 'text-slate-500'" [attr.aria-current]="isSelected('project', project.id) ? 'true' : null">
+                            <mat-icon class="!h-[18px] !w-[18px] shrink-0 !text-[18px] text-slate-300" aria-hidden="true">{{ project.language === 'web' ? 'web' : 'code' }}</mat-icon>
+                            <span class="min-w-0 flex-1 truncate">{{ project.name }}</span>
+                            <span class="shrink-0 rounded bg-slate-100 px-1 text-[10px] font-bold text-slate-500">{{ badgeOf(project.language) }}</span>
+                          </button>
+                        </li>
+                      }
+                    </ul>
+                  }
+                </div>
+              }
             }
           </section>
 
@@ -107,6 +131,9 @@ type Selection = { kind: 'project'; id: string } | { kind: 'exercise'; id: strin
           @if (error()) {
             <p class="mb-3 rounded-lg border border-rose-200 bg-rose-50 px-4 py-2 text-sm text-rose-700" role="alert">{{ error() | t }}</p>
           }
+          @if (notice(); as note) {
+            <p class="mb-3 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2 text-sm text-emerald-800" role="status">{{ note.text | t: note.params }}</p>
+          }
           @if (currentProject(); as project) {
             <div class="mb-3 flex flex-wrap items-center gap-2">
               <input type="text" maxlength="80" class="h-10 min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 text-base font-semibold text-slate-900" [value]="project.name" (change)="rename($any($event.target).value)" [attr.aria-label]="'Project name' | t" />
@@ -114,10 +141,39 @@ type Selection = { kind: 'project'; id: string } | { kind: 'exercise'; id: strin
                 <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">save</mat-icon>
                 {{ (saving() ? 'Saving…' : dirtyIds().has(project.id) ? 'Save' : 'Saved') | t }}
               </button>
-              <button type="button" (click)="deleteProject()" class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-300 bg-white text-slate-600 hover:bg-rose-50 hover:text-rose-700" [attr.aria-label]="'Delete project' | t" [title]="'Delete project' | t">
-                <mat-icon aria-hidden="true">delete</mat-icon>
+              <button type="button" [matMenuTriggerFor]="projectMenu" class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-300 bg-white text-slate-600 hover:border-[#007979] hover:bg-teal-50 hover:text-[#007979]" [attr.aria-label]="'Project actions' | t" [title]="'More actions' | t">
+                <mat-icon aria-hidden="true">more_vert</mat-icon>
               </button>
+              <mat-menu #projectMenu="matMenu" xPosition="before">
+                <button mat-menu-item type="button" (click)="shareProject()">
+                  <mat-icon aria-hidden="true">share</mat-icon>
+                  <span>{{ 'Share' | t }}</span>
+                </button>
+                @if (project.archived) {
+                  <button mat-menu-item type="button" (click)="archiveProject(false)">
+                    <mat-icon aria-hidden="true">unarchive</mat-icon>
+                    <span>{{ 'Restore' | t }}</span>
+                  </button>
+                } @else {
+                  <button mat-menu-item type="button" (click)="archiveProject(true)">
+                    <mat-icon aria-hidden="true">inventory_2</mat-icon>
+                    <span>{{ 'Archive' | t }}</span>
+                  </button>
+                }
+                <mat-divider></mat-divider>
+                <button mat-menu-item type="button" (click)="deleteProject()" class="!text-rose-700">
+                  <mat-icon class="!text-rose-700" aria-hidden="true">delete</mat-icon>
+                  <span>{{ 'Delete' | t }}</span>
+                </button>
+              </mat-menu>
             </div>
+            @if (project.archived) {
+              <p class="mb-2 flex flex-wrap items-center gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+                <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">inventory_2</mat-icon>
+                <span class="flex-1">{{ 'This project is archived: it stays saved, under Archived.' | t }}</span>
+                <button type="button" (click)="archiveProject(false)" class="font-semibold text-[#007979] underline">{{ 'Restore' | t }}</button>
+              </p>
+            }
             @if (project.updatedAt) {
               <p class="mb-2 text-xs text-slate-500">{{ 'Last saved {0}' | t: [project.updatedAt | date: 'medium'] }}</p>
             }
@@ -168,6 +224,12 @@ export class CodingLabPageComponent {
   protected readonly dirtyIds = signal<Set<string>>(new Set());
   protected readonly saving = signal(false);
   protected readonly error = signal('');
+  protected readonly notice = signal<{ text: string; params: string[] } | null>(null);
+  protected readonly showArchived = signal(false);
+
+  /** My projects (not archived), and the archived ones listed under Archived. */
+  protected readonly activeProjects = computed(() => this.projects().filter((project) => !project.archived));
+  protected readonly archivedProjects = computed(() => this.projects().filter((project) => project.archived));
 
   /** Latest code in the editor, and the last saved code, per project. */
   private readonly drafts = new Map<string, string>();
@@ -221,8 +283,8 @@ export class CodingLabPageComponent {
     }
     if (incoming?.code) {
       this.newProject(incoming.name || 'From a lesson', incoming.code, isCodeLanguage(incoming.language) ? incoming.language : 'javascript');
-    } else if (this.projects().length) {
-      this.select({ kind: 'project', id: this.projects()[0].id });
+    } else if (this.activeProjects().length) {
+      this.select({ kind: 'project', id: this.activeProjects()[0].id });
     }
   }
 
@@ -275,7 +337,7 @@ export class CodingLabPageComponent {
     this.saving.set(true);
     this.error.set('');
     try {
-      await this.storage.saveProject({ id: project.id, name: project.name, language: project.language, code });
+      await this.storage.saveProject({ id: project.id, name: project.name, language: project.language, code, archived: project.archived });
       // The panel keeps its text (same instanceKey); the list keeps the saved copy.
       this.savedCode.set(project.id, code);
       this.projects.update((projects) => projects.map((item) => (item.id === project.id ? { ...item, code, updatedAt: new Date() } : item)));
@@ -296,10 +358,57 @@ export class CodingLabPageComponent {
       this.projects.update((projects) => projects.filter((item) => item.id !== project.id));
       this.drafts.delete(project.id);
       this.markDirty(project.id, false);
-      this.selection.set(this.projects().length ? { kind: 'project', id: this.projects()[0].id } : null);
+      this.selection.set(this.activeProjects().length ? { kind: 'project', id: this.activeProjects()[0].id } : null);
     } catch (error) {
       this.logger.error('CodingLabPageComponent', 'Could not delete the project.', error);
       this.error.set('The project could not be deleted. Try again.');
+    }
+  }
+
+  /** Archive (kept, listed under Archived) or restore the open project. */
+  protected async archiveProject(archived: boolean): Promise<void> {
+    const project = this.currentProject();
+    if (!project) return;
+    this.flushAutosave();
+    this.error.set('');
+    this.notice.set(null);
+    try {
+      await this.storage.setArchived(project.id, archived);
+      this.projects.update((projects) => projects.map((item) => (item.id === project.id ? { ...item, archived, updatedAt: new Date() } : item)));
+      if (archived) {
+        this.showArchived.set(true);
+        this.notice.set({ text: '"{0}" was archived. Open it any time under Archived.', params: [project.name] });
+      } else {
+        this.notice.set({ text: '"{0}" is back in My projects.', params: [project.name] });
+      }
+    } catch (error) {
+      this.logger.error('CodingLabPageComponent', 'Could not archive or restore the project.', error);
+      this.error.set('The project could not be changed. Try again.');
+    }
+  }
+
+  /**
+   * Share the open project's code. Projects are private, so there is no link:
+   * the phone's share sheet sends the code as text, or it is copied.
+   */
+  protected async shareProject(): Promise<void> {
+    const project = this.currentProject();
+    if (!project) return;
+    const code = this.drafts.get(project.id) ?? project.code;
+    this.notice.set(null);
+    if (typeof navigator.share === 'function') {
+      try {
+        await navigator.share({ title: project.name, text: code });
+        return;
+      } catch (error) {
+        if ((error as { name?: string } | null)?.name === 'AbortError') return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(code);
+      this.notice.set({ text: 'The code of "{0}" was copied. Paste it to share it.', params: [project.name] });
+    } catch {
+      this.error.set('The code could not be copied. Select it in the editor and copy it.');
     }
   }
 

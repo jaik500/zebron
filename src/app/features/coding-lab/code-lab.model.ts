@@ -79,6 +79,8 @@ export interface CodeProject {
   language: CodeLanguage;
   code: string;
   updatedAt: Date | null;
+  /** Archived: kept, but listed under Archived instead of My projects. */
+  archived?: boolean;
 }
 
 /** A learner's saved work on one exercise. */

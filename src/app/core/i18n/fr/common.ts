@@ -221,4 +221,21 @@ export const FR_COMMON: Readonly<Record<string, string>> = {
   'Choose': 'Choisir',
   'Filter resources by status': 'Filtrer les ressources par statut',
   'All statuses': 'Tous les statuts',
+  // Test Center skills: list view
+  'Course': 'Cours',
+  'Take the course: {0}': 'Suivre le cours : {0}',
+  'Practise: {0}': 'S’entraîner : {0}',
+  'Cards': 'Cartes',
+  'List': 'Liste',
+  'Layout': 'Disposition',
+  // Coding Lab: project actions
+  'Project actions': 'Actions du projet',
+  'More actions': 'Plus d’actions',
+  'Archived ({0})': 'Archivés ({0})',
+  'This project is archived: it stays saved, under Archived.': 'Ce projet est archivé : il reste enregistré, sous Archivés.',
+  '"{0}" was archived. Open it any time under Archived.': '« {0} » a été archivé. Ouvrez-le à tout moment sous Archivés.',
+  '"{0}" is back in My projects.': '« {0} » est de retour dans Mes projets.',
+  'The code of "{0}" was copied. Paste it to share it.': 'Le code de « {0} » a été copié. Collez-le pour le partager.',
+  'The code could not be copied. Select it in the editor and copy it.': 'Le code n’a pas pu être copié. Sélectionnez-le dans l’éditeur et copiez-le.',
+  'The project could not be changed. Try again.': 'Le projet n’a pas pu être modifié. Réessayez.',
 };

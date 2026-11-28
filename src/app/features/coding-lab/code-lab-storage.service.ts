@@ -11,6 +11,7 @@ import {
   query,
   serverTimestamp,
   setDoc,
+  updateDoc,
 } from 'firebase/firestore';
 
 import { AuthService } from '../../core/services/auth.service';
@@ -95,19 +96,28 @@ export class CodeLabStorageService {
         language: isCodeLanguage(data['language']) ? data['language'] : 'javascript',
         code: typeof data['code'] === 'string' ? data['code'] : '',
         updatedAt: toDate(data['updatedAt']),
+        archived: data['archived'] === true,
       };
     });
   }
 
-  async saveProject(project: Pick<CodeProject, 'id' | 'name' | 'language' | 'code'>): Promise<void> {
+  async saveProject(project: Pick<CodeProject, 'id' | 'name' | 'language' | 'code' | 'archived'>): Promise<void> {
     const uid = this.uid();
     if (!uid) throw new Error('Sign in to save projects.');
     await setDoc(doc(firestore, 'users', uid, 'codeLabProjects', project.id), {
       name: project.name.trim().slice(0, 80) || 'Untitled',
       language: project.language,
       code: project.code.slice(0, MAX_CODE_LENGTH),
+      archived: project.archived === true,
       updatedAt: serverTimestamp(),
     });
+  }
+
+  /** Archive (hide under Archived, keep everything) or restore a project. */
+  async setArchived(id: string, archived: boolean): Promise<void> {
+    const uid = this.uid();
+    if (!uid) throw new Error('Sign in to change projects.');
+    await updateDoc(doc(firestore, 'users', uid, 'codeLabProjects', id), { archived, updatedAt: serverTimestamp() });
   }
 
   async deleteProject(id: string): Promise<void> {
