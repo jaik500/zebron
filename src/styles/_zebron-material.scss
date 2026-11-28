@@ -49,6 +49,20 @@ html:root {
   --mat-pseudo-checkbox-minimal-selected-checkmark-color: #007979;
   --mat-select-enabled-arrow-color: #64748b;
   --mat-select-focused-arrow-color: #007979;
+
+  // ---------- Menus (⋮ and other mat-menu popups): see the menu rules below ----------
+  --mat-menu-container-shape: 14px;
+  --mat-menu-container-color: #ffffff;
+  --mat-menu-container-elevation-shadow: 0 16px 32px -10px rgba(15, 23, 42, 0.28), 0 4px 10px -4px rgba(15, 23, 42, 0.1);
+  --mat-menu-item-label-text-color: #1e293b;
+  --mat-menu-item-label-text-weight: 500;
+  --mat-menu-item-icon-color: #475569;
+  --mat-menu-item-hover-state-layer-color: #f1f5f9;
+  --mat-menu-item-focus-state-layer-color: #f1f5f9;
+  --mat-menu-item-spacing: 14px;
+  --mat-menu-item-leading-spacing: 10px;
+  --mat-menu-item-trailing-spacing: 10px;
+  --mat-menu-divider-color: #f1f5f9;
 }
 
 // ---------- Dropdown panels: one look for every dropdown on the platform ----------
@@ -131,5 +145,67 @@ div.mat-mdc-select-panel .mat-mdc-optgroup-label {
     padding: 12px 24px;
     border-top: 1px solid #e2e8f0;
     background: #f8fafc;
+  }
+}
+
+
+// ---------- Menus: one look for every mat-menu on the platform ----------
+// Rounded 14px panel with a light border and soft shadow; rounded rows;
+// each icon on a small tinted tile; red items (delete) get a red tile.
+// The tile is drawn with a box-shadow spread around the icon, so it fits
+// any icon size a page sets (18px or 24px) without changing the layout.
+div.mat-mdc-menu-panel {
+  border: 1px solid #e2e8f0;
+  min-width: 13rem;
+
+  .mat-mdc-menu-content {
+    padding: 6px !important;
+  }
+
+  .mat-mdc-menu-item {
+    min-height: 40px;
+    border-radius: 9px;
+
+    > .mat-icon:not(.mat-mdc-menu-submenu-icon) {
+      margin-inline: 5px 12px;
+      border-radius: 6px;
+      background: #f1f5f9;
+      box-shadow: 0 0 0 5px #f1f5f9;
+    }
+
+    &:hover > .mat-icon:not(.mat-mdc-menu-submenu-icon),
+    &.cdk-keyboard-focused > .mat-icon:not(.mat-mdc-menu-submenu-icon) {
+      background: #ffffff;
+      box-shadow: 0 0 0 5px #ffffff;
+    }
+
+    // Red items (delete, remove): written with text-rose / text-red classes.
+    &[class*='text-rose'],
+    &[class*='text-red'] {
+      > .mat-icon {
+        background: #fff1f2;
+        box-shadow: 0 0 0 5px #fff1f2;
+      }
+
+      &:hover {
+        background: #fff1f2;
+      }
+    }
+
+    &[disabled],
+    &.mat-mdc-menu-item-disabled {
+      opacity: 0.5;
+    }
+  }
+
+  .mat-divider {
+    margin: 4px 6px;
+  }
+}
+
+// Phones: rows tall enough to tap.
+@media (max-width: 767.98px) {
+  div.mat-mdc-menu-panel .mat-mdc-menu-item {
+    min-height: 44px;
   }
 }
