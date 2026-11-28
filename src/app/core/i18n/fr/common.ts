@@ -210,4 +210,8 @@ export const FR_COMMON: Readonly<Record<string, string>> = {
   'Refreshing...': 'Actualisation...',
   'Release to refresh': 'Relâchez pour actualiser',
   'Pull down to refresh': 'Tirez vers le bas pour actualiser',
+  // Navigation bar: ⋯ menu
+  'Share this page': 'Partager cette page',
+  'Link copied': 'Lien copié',
+  'Copy this link': 'Copiez ce lien',
 };

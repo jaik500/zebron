@@ -71,7 +71,6 @@ import { firestore } from '../../../core/services/firebase-config';
 import { PartnerOrganizationContextService } from '../../../core/services/partner-organization-context.service';
 import { PwaService } from '../../../core/services/pwa.service';
 import { BackNavigationService } from '../../../core/services/back-navigation.service';
-import { LocalizationService } from '../../../core/services/localization.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
  
 @Component({
@@ -377,7 +376,8 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
                  LANGUAGE SWITCHER
                  ================================================= -->
  
-            <!-- Phones and tablets: signed-in people choose the language in the menu (below). -->
+            <!-- Phones and tablets: signed-in people choose the language in the bottom
+                 navigation bar's ⋯ menu (app-nav-bar). -->
             <div [class]="isSignedIn() ? 'hidden lg:block' : 'block'">
               <app-language-switcher />
             </div>
@@ -531,7 +531,6 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
  
     <mat-menu
       #mobileNavigationMenu="matMenu"
-      (closed)="languageOpen.set(false)"
       class="!min-w-[210px]"
     >
  
@@ -567,48 +566,6 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 
       <mat-divider></mat-divider>
 
-      <!-- Language: a dropdown inside the menu (the top-bar button is hidden here on phones and tablets). -->
-      <button
-        mat-menu-item
-        type="button"
-        class="!h-9 !min-h-9"
-        [attr.aria-expanded]="languageOpen()"
-        (click)="$event.stopPropagation(); languageOpen.set(!languageOpen())"
-      >
-        <mat-icon class="!mr-2 !h-[18px] !w-[18px] !text-[18px]">translate</mat-icon>
-        <span class="flex w-full items-center gap-2 text-sm">
-          <span>{{ 'Language' | t }}</span>
-          <span class="ml-auto font-semibold text-[#007979]">{{ localization.currentLanguage().nativeName }}</span>
-          <mat-icon class="!m-0 !h-[18px] !w-[18px] !text-[18px] text-gray-500">{{ languageOpen() ? 'expand_less' : 'expand_more' }}</mat-icon>
-        </span>
-      </button>
-      @if (languageOpen()) {
-        <div class="bg-gray-50" role="group" [attr.aria-label]="'Language' | t">
-          @for (language of localization.languages(); track language.code) {
-            @let selected = language.code === localization.language();
-            <button
-              mat-menu-item
-              type="button"
-              class="!h-9 !min-h-9 !pl-11"
-              [disabled]="!language.enabled"
-              [attr.aria-current]="selected ? 'true' : null"
-              (click)="chooseLanguage(language.code)"
-            >
-              <span class="flex w-full items-center gap-2 text-sm">
-                <span [class]="selected ? 'font-semibold text-[#007979]' : 'text-gray-900'">{{ language.nativeName }}</span>
-                @if (!language.enabled) {
-                  <span class="ml-auto rounded-full bg-gray-200 px-2 py-0.5 text-[11px] font-semibold text-gray-500">{{ 'Soon' | t }}</span>
-                } @else if (selected) {
-                  <mat-icon class="!m-0 !ml-auto !h-[18px] !w-[18px] !text-[18px] !text-[#007979]" aria-hidden="true">check</mat-icon>
-                }
-              </span>
-            </button>
-          }
-        </div>
-      }
-
-      <mat-divider></mat-divider>
-
       <!-- Installable app (PwaService): shown when this browser can install Zebron. -->
       @if (pwa.canInstall()) {
         <button mat-menu-item type="button" class="!h-9 !min-h-9" (click)="pwa.install()">
@@ -617,11 +574,8 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
         </button>
       }
 
-      <!-- Refresh the page (and switch to a downloaded new version, if any). -->
-      <button mat-menu-item type="button" class="!h-9 !min-h-9" (click)="refresh()">
-        <mat-icon class="!mr-2 !h-[18px] !w-[18px] !text-[18px]">refresh</mat-icon>
-        <span class="text-sm">{{ 'Refresh' | t }}</span>
-      </button>
+      <!-- No Refresh here: phones and tablets have it in the bottom navigation bar,
+           computers in the installed app have the top-bar button, browsers their own. -->
 
       @if (isSignedIn()) {
         <!-- Account: the user's name opens their profile -->
@@ -723,9 +677,6 @@ export class ZebronHeaderComponent {
   /** The back arrow before the logo. */
   protected readonly back = inject(BackNavigationService);
 
-  /** Language in the menu (phones and tablets). */
-  protected readonly localization = inject(LocalizationService);
-  protected readonly languageOpen = signal(false);
 
   /**
    * Reload the page. The installed app has no browser reload button; a new
@@ -735,10 +686,6 @@ export class ZebronHeaderComponent {
     void this.pwa.reload();
   }
 
-  protected chooseLanguage(code: string): void {
-    this.languageOpen.set(false);
-    if (this.localization.isLanguageEnabled(code)) this.localization.setLanguage(code);
-  }
  
   private readonly destroyRef =
     inject(DestroyRef);

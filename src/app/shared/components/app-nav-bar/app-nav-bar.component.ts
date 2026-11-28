@@ -3,7 +3,9 @@ import { isPlatformBrowser } from '@angular/common';
 import { Router } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
+import { MatSnackBar } from '@angular/material/snack-bar';
 
+import { I18nService } from '../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { BackNavigationService } from '../../../core/services/back-navigation.service';
 import { LocalizationService } from '../../../core/services/localization.service';
@@ -14,7 +16,9 @@ export const NAV_BAR_HIDE_MS = 5000;
 
 /**
  * Navigation bar for phones and tablets: Back, Forward, Home, Refresh and a ⋯
- * menu (language, and installing the app where that is possible).
+ * menu (share this page, language, and installing the app where that is
+ * possible). Share opens the phone's share sheet, or copies the link where
+ * there is none.
  *
  * - Below `lg`, in the installed app and in phone and tablet browsers alike;
  *   on computers the top bar's back arrow is used instead.
@@ -81,6 +85,11 @@ export const NAV_BAR_HIDE_MS = 5000;
             <span>{{ 'Install the Zebron app' | t }}</span>
           </button>
         }
+        <!-- Share this page: the phone's share sheet, or copy the link. -->
+        <button mat-menu-item type="button" (click)="sharePage()">
+          <mat-icon aria-hidden="true">share</mat-icon>
+          <span>{{ 'Share this page' | t }}</span>
+        </button>
         <!-- Language: a dropdown inside the menu. -->
         <button
           mat-menu-item
@@ -160,6 +169,8 @@ export class AppNavBarComponent {
   protected readonly back = inject(BackNavigationService);
   protected readonly localization = inject(LocalizationService);
   private readonly router = inject(Router);
+  private readonly i18n = inject(I18nService);
+  private readonly snackBar = inject(MatSnackBar);
 
   protected readonly shown = signal(false);
   protected readonly menuOpen = signal(false);
@@ -255,6 +266,34 @@ export class AppNavBarComponent {
 
   protected refresh(): void {
     void this.pwa.reload();
+  }
+
+  /**
+   * Share the page being viewed: the system share sheet where there is one
+   * (phones), otherwise the link is copied. Nothing is sent to Zebron.
+   */
+  protected async sharePage(): Promise<void> {
+    const url = window.location.href;
+    const title = document.title;
+    this.restartTimer();
+
+    if (typeof navigator.share === 'function') {
+      try {
+        await navigator.share({ title, url });
+        return;
+      } catch (error) {
+        // Cancelled by the person: nothing to do.
+        if ((error as { name?: string } | null)?.name === 'AbortError') return;
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(url);
+      this.snackBar.open(this.i18n.t('Link copied'), undefined, { duration: 2500 });
+    } catch {
+      // Clipboard blocked: show the link so it can be copied by hand.
+      window.prompt(this.i18n.t('Copy this link'), url);
+    }
   }
 
   protected chooseLanguage(code: string): void {
