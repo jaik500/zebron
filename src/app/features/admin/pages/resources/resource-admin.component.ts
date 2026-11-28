@@ -1,7 +1,7 @@
 import { Component, computed, DestroyRef, inject, OnInit, signal, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { serverTimestamp } from 'firebase/firestore';
-import { ADMIN_LAYOUT_OPTIONS, AdminBackLinkComponent, AdminLayoutSwitchComponent, adminViewState } from '../../shared/admin-view';
+import { ADMIN_LAYOUT_OPTIONS, AdminBackLinkComponent, adminViewState } from '../../shared/admin-view';
 import { NgClass } from '@angular/common';
 import { RouterLink } from '@angular/router';
 
@@ -78,7 +78,7 @@ function hoursFrom(availability: Resource['availability']): Record<DayKey, DayHo
   // Show matching / Filter out (shared/list-filter): filter buttons on status, category, type, city and verification.
   providers: [ListFilter],
   standalone: true,
-  imports: [AdminBackLinkComponent, AdminLayoutSwitchComponent, NgClass, FormsModule, RouterLink, MatIconModule, MatDividerModule, MatMenuModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatCheckboxModule, BootcampProgramsEditorComponent, AiResourceFinderComponent, ResourceReportsPanelComponent, ZbSelectComponent, ...LIST_FILTER],
+  imports: [AdminBackLinkComponent, NgClass, FormsModule, RouterLink, MatIconModule, MatDividerModule, MatMenuModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatCheckboxModule, BootcampProgramsEditorComponent, AiResourceFinderComponent, ResourceReportsPanelComponent, ZbSelectComponent, ...LIST_FILTER],
   template: `
     <!-- overflow-x-clip: nothing can push the page sideways on phones (clip, not
          hidden, so the sticky list in split view keeps working). -->
@@ -294,12 +294,13 @@ function hoursFrom(availability: Resource['availability']): Record<DayKey, DayHo
       >
         <!-- Resource management -->
         <section class="mt-2">
-          <div class="grid items-start gap-6 lg:grid-cols-3">
+          <!-- grid-cols-1 + min-w-0: on phones the column is the screen width, never the width of its widest content. -->
+          <div class="grid min-w-0 grid-cols-1 items-start gap-6 lg:grid-cols-3">
             <!-- =======================================================
            Resource form
            ======================================================= -->
 @if (viewState.showForm()) {
-            <div [class]="viewState.layout() === 'split' ? 'lg:col-span-2' : 'lg:col-span-3'">
+            <div [class]="viewState.layout() === 'split' ? 'min-w-0 lg:col-span-2' : 'min-w-0 lg:col-span-3'">
               @if (viewState.layout() !== 'split') {
                 <app-admin-back-link label="Back to resources" (back)="cancelEdit()" />
               }
@@ -1082,7 +1083,7 @@ function hoursFrom(availability: Resource['availability']): Record<DayKey, DayHo
            Existing resources
            ======================================================= -->
 @if (viewState.showList()) {
-            <aside [class]="viewState.layout() === 'split' ? 'lg:col-span-1 lg:sticky lg:top-20 lg:self-start lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto' : 'lg:col-span-3'">
+            <aside [class]="viewState.layout() === 'split' ? 'min-w-0 lg:col-span-1 lg:sticky lg:top-20 lg:self-start lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto' : 'min-w-0 lg:col-span-3'">
               <div
                 class="overflow-hidden rounded-2xl border
                  border-gray-200 bg-white shadow-sm"
@@ -1121,12 +1122,7 @@ function hoursFrom(availability: Resource['availability']): Record<DayKey, DayHo
                     </div>
 
                     <div class="flex shrink-0 items-center gap-2">
-                      <!-- View: list, cards, or the form beside the list. Phones use
-                           View in the ⋮ menu instead (it made the header too wide). -->
-                      <div class="hidden md:block">
-                        <app-admin-layout-switch [state]="viewState" />
-                      </div>
-
+                      <!-- View (List, Cards, Split) is in the ⋮ menu at the top of the page. -->
                       @if (loading()) {
                         <span class="text-xs text-gray-600"> Loading... </span>
                       } @else if (viewState.layout() !== 'split') {
@@ -1232,12 +1228,12 @@ function hoursFrom(availability: Resource['availability']): Record<DayKey, DayHo
                 }
 
                 @if (filteredResources().length > 0) {
-                  <div [class]="viewState.layout() === 'cards' ? 'grid gap-3 p-3 sm:grid-cols-2 lg:grid-cols-3' : 'divide-y divide-gray-200'">
+                  <div [class]="viewState.layout() === 'cards' ? 'grid min-w-0 grid-cols-1 gap-3 p-2 sm:grid-cols-2 sm:p-3 lg:grid-cols-3' : 'min-w-0 divide-y divide-gray-200'">
                     @for (resource of filteredResources(); track resource.id) {
                       <div
                         [class]="viewState.layout() === 'cards'
-                          ? 'rounded-xl border border-gray-200 bg-white p-4 shadow-sm transition hover:shadow'
-                          : 'p-4 transition hover:bg-gray-50'"
+                          ? 'min-w-0 overflow-hidden rounded-xl border border-gray-200 bg-white p-3 shadow-sm transition hover:shadow sm:p-4'
+                          : 'min-w-0 p-3 transition hover:bg-gray-50 sm:p-4'"
                         [class.bg-[#007979]/5]="editingId() === resource.id"
                       >
                         <!-- =====================================================
@@ -1358,13 +1354,10 @@ function hoursFrom(availability: Resource['availability']): Record<DayKey, DayHo
 
                           <!-- Verification status and actions -->
                           <div
-                            class="mt-4 flex
-               items-center
-               justify-between
-               gap-3"
+                            class="mt-3 flex flex-wrap items-center justify-between gap-2"
                           >
                             <!-- Verification status -->
-                            <div>
+                            <div class="flex min-w-0 flex-wrap items-center gap-1">
                               @if (resource.verified) {
                                 <span
                                   class="inline-flex
@@ -1396,20 +1389,20 @@ function hoursFrom(availability: Resource['availability']): Record<DayKey, DayHo
                               }
                               @let review = reviewOf(resource);
                               @if (resource.status === 'published' && review.due) {
-                                <span class="ml-1 inline-flex rounded-full bg-amber-100 px-2.5 py-1 text-xs font-medium text-amber-800"
+                                <span class="inline-flex rounded-full bg-amber-100 px-2.5 py-1 text-xs font-medium text-amber-800"
                                   [title]="review.never ? 'Never verified' : 'Next check was due ' + review.overdueDays + ' days ago'">
                                   Due for review
                                 </span>
                               }
                               @if (reportCounts().get(resource.id); as reportCount) {
-                                <span class="ml-1 inline-flex rounded-full bg-red-100 px-2.5 py-1 text-xs font-medium text-red-700">
+                                <span class="inline-flex rounded-full bg-red-100 px-2.5 py-1 text-xs font-medium text-red-700">
                                   {{ reportCount }} {{ reportCount === 1 ? 'report' : 'reports' }}
                                 </span>
                               }
                             </div>
 
                             <!-- Actions -->
-                            <div class="flex gap-1.5">
+                            <div class="ml-auto flex shrink-0 gap-1.5">
                               <button
                                 type="button"
                                 (click)="editResource(resource)"
