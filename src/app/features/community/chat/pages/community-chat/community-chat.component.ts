@@ -9,6 +9,7 @@ import {
 import { MatIconModule } from '@angular/material/icon';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NewChatService } from '../../services/new-chat.service';
+import { CommunityScopeService } from '../../../services/community-scope.service';
 
 import {
   ChatListComponent,
@@ -68,7 +69,7 @@ import {
           <p
             class="text-sm text-gray-500"
           >
-            Connect privately with members of the Zebron community.
+            {{ organizationScope ? 'Connect privately with members of your organization.' : 'Connect privately with members of the Zebron community.' }}
           </p>
         </div>
       </header>
@@ -129,6 +130,7 @@ export class CommunityChatComponent
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly newChat = inject(NewChatService);
+  protected readonly organizationScope = !!inject(CommunityScopeService).organizationId();
 
   async ngOnInit(): Promise<void> {
     await this.chatStore

@@ -2445,6 +2445,7 @@ allow create: if isAuthenticated()
 "updatedAt"
 ])
 && request.resource.data.type == "direct"
+&& request.resource.data.get("organizationId", null) == null
 && request.resource.data.participantIds is list
 && request.resource.data.participantIds.size() == 2
 && request.auth.uid in request.resource.data.participantIds
@@ -2612,6 +2613,10 @@ allow create: if isAuthenticated()
 request.resource.data.conversationId,
 request.resource.data.callerId,
 request.resource.data.calleeId
+)
+&& (
+!exists(/databases/$(database)/documents/chatSettings/$(request.resource.data.calleeId))
+|| !(request.auth.uid in get(/databases/$(database)/documents/chatSettings/$(request.resource.data.calleeId)).data.get("blocked", []))
 );
 allow update: if isCallParticipant()
 && request.resource.data.get('conversationId', '')

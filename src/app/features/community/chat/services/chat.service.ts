@@ -55,6 +55,7 @@ import {
   ChatParticipant,
 } from '../models/chat-participant.model';
 
+import { CommunityScopeService } from '../../services/community-scope.service';
 import {
   LoggerService,
 } from '../../../../core/services/logger.service';
@@ -81,6 +82,21 @@ export interface CreateDirectConversationInput {
 export class ChatService {
   private readonly logger =
     inject(LoggerService);
+
+  /**
+   * Public Community (null) or an organization's Messages
+   * (/partner/org/{id}/community/chat). Each page lists only its own
+   * conversations; organization conversations are created by the
+   * startOrganizationConversation function.
+   */
+  private readonly scope =
+    inject(CommunityScopeService);
+
+  private inScope(data: { organizationId?: unknown }): boolean {
+    const organizationId =
+      typeof data.organizationId === 'string' && data.organizationId ? data.organizationId : null;
+    return organizationId === this.scope.organizationId();
+  }
 
   private readonly storage =
     getStorage();
@@ -253,10 +269,12 @@ async getConversations(
     conversationsQuery,
   );
 
-  return snapshot.docs.map((document) => ({
-    id: document.id,
-    ...document.data(),
-  }) as ChatConversation);
+  return snapshot.docs
+    .filter((document) => this.inScope(document.data()))
+    .map((document) => ({
+      id: document.id,
+      ...document.data(),
+    }) as ChatConversation);
 }
 
 
@@ -372,7 +390,9 @@ async getConversations(
               2 &&
             participantIds.includes(
               otherId,
-            )
+            ) &&
+            // The public chat, not an organization one (or the other way round).
+            this.inScope(data)
           );
         },
       );

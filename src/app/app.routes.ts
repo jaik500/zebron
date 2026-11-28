@@ -885,6 +885,21 @@ export const routes: Routes = [
         loadComponent: () => import('./features/community/pages/community-home/community-home.component').then((m) => m.CommunityHomeComponent),
     },
     {
+        // Organization Messages: chats between members of this organization
+        // (who may start chats: Message settings, organization admins).
+        path: 'partner/org/:organizationId/community/chat',
+        canActivate: [
+            authGuard,
+            partnerOrganizationGuard,
+            applicationAccessGuard,
+        ],
+        data: {
+            applicationId: 'community',
+            title: 'Partner | Messages',
+        },
+        loadComponent: () => import('./features/community/chat/pages/community-chat/community-chat.component').then((m) => m.CommunityChatComponent),
+    },
+    {
         // Organization community topics: managers, admins and owners.
         path: 'partner/org/:organizationId/community/topics',
         canActivate: [

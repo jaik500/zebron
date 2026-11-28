@@ -4,10 +4,12 @@ import { MatDialog } from '@angular/material/dialog';
 import { HotToastService } from '@ngxpert/hot-toast';
 import { firstValueFrom } from 'rxjs';
 
+import { CommunityScopeService } from '../../services/community-scope.service';
 import { CommunityUserService } from '../../services/community-user.service';
-import { NewMessageDialogComponent } from '../components/new-message-dialog/new-message-dialog.component';
+import { NewMessageDialogComponent, NewMessageDialogData } from '../components/new-message-dialog/new-message-dialog.component';
 import { ChatParticipant } from '../models/chat-participant.model';
 import { ChatStore } from '../store/chat.store';
+import { OrganizationMessagingService, callableMessage } from './organization-messaging.service';
 
 /**
  * Starting a chat from anywhere:
@@ -15,9 +17,12 @@ import { ChatStore } from '../store/chat.store';
  *   - withUser(id)  a member's Message button (profile, Members page),
  *                   usually through /community/chat?to={userId}
  *
- * Opens the existing conversation with that person when there is one.
- * When their chat settings don't allow it (blocked, people they follow
- * only, nobody new), Firestore refuses and a short message explains.
+ * Public Community: the browser creates the conversation (firestore.rules
+ * check the other person's message settings).
+ * Organization Messages (/partner/org/{id}/community/chat): the
+ * startOrganizationConversation function checks the organization's
+ * setting and membership and creates it.
+ * Either way an existing conversation with that person opens instead.
  */
 @Injectable({ providedIn: 'root' })
 export class NewChatService {
@@ -26,9 +31,18 @@ export class NewChatService {
   private readonly router = inject(Router);
   private readonly toast = inject(HotToastService);
   private readonly users = inject(CommunityUserService);
+  private readonly scope = inject(CommunityScopeService);
+  private readonly organizationMessaging = inject(OrganizationMessagingService);
+
+  /** The Messages page of the current Community. */
+  chatRoute(): string[] {
+    return [...this.scope.homeRoute(), 'chat'];
+  }
 
   async choose(): Promise<void> {
+    const data: NewMessageDialogData = { organizationId: this.scope.organizationId() };
     const ref = this.dialog.open(NewMessageDialogComponent, {
+      data,
       width: '30rem',
       maxWidth: 'calc(100vw - 2rem)',
       autoFocus: 'first-tabbable',
@@ -40,6 +54,10 @@ export class NewChatService {
   }
 
   async withUser(userId: string): Promise<void> {
+    if (this.scope.organizationId()) {
+      await this.start({ userId, displayName: 'this member' });
+      return;
+    }
     const profile = await this.users.getUserById(userId).catch(() => null);
     if (!profile) {
       this.toast.error('That member could not be found.');
@@ -53,11 +71,22 @@ export class NewChatService {
   }
 
   private async start(person: ChatParticipant): Promise<void> {
+    const organizationId = this.scope.organizationId();
+    if (organizationId) {
+      try {
+        const conversationId = await this.organizationMessaging.start(organizationId, person.userId);
+        await this.store.loadConversations();
+        await this.store.openConversation(conversationId);
+        await this.goToMessages();
+      } catch (error) {
+        this.toast.error(callableMessage(error, 'The conversation could not be started.'));
+      }
+      return;
+    }
+
     const conversationId = await this.store.startDirectConversation(person);
     if (conversationId) {
-      if (!this.router.url.startsWith('/community/chat')) {
-        await this.router.navigate(['/community/chat']);
-      }
+      await this.goToMessages();
       return;
     }
     const error = this.store.error() ?? '';
@@ -67,5 +96,12 @@ export class NewChatService {
         : error || 'The conversation could not be started.',
     );
     this.store.clearError();
+  }
+
+  private async goToMessages(): Promise<void> {
+    const path = this.chatRoute().join('/').replace(/^\/+/, '/');
+    if (!this.router.url.startsWith(path)) {
+      await this.router.navigate(this.chatRoute());
+    }
   }
 }

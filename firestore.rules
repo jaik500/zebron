@@ -3399,6 +3399,8 @@ service cloud.firestore {
           "updatedAt"
         ])
         && request.resource.data.type == "direct"
+        // Organization conversations are created by startOrganizationConversation.
+        && request.resource.data.get("organizationId", null) == null
         && request.resource.data.participantIds is list
         && request.resource.data.participantIds.size() == 2
         && request.auth.uid in request.resource.data.participantIds
@@ -3615,6 +3617,11 @@ service cloud.firestore {
           request.resource.data.conversationId,
           request.resource.data.callerId,
           request.resource.data.calleeId
+        )
+        // Not blocked by the person being called (chatSettings blocked list).
+        && (
+          !exists(/databases/$(database)/documents/chatSettings/$(request.resource.data.calleeId))
+          || !(request.auth.uid in get(/databases/$(database)/documents/chatSettings/$(request.resource.data.calleeId)).data.get("blocked", []))
         );
 
       // Allow only the defined call-signaling transitions.

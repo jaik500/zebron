@@ -8,8 +8,19 @@ import { HotToastService } from '@ngxpert/hot-toast';
 
 import { CommunityUserService } from '../../../services/community-user.service';
 import { ALLOW_FROM_LABELS, ChatAllowFrom, ChatPrivacyService } from '../../services/chat-privacy.service';
+import { CommunityScopeService } from '../../../services/community-scope.service';
+import {
+  ORGANIZATION_MESSAGING_MODES,
+  OrganizationMessagingMode,
+  OrganizationMessagingService,
+  callableMessage,
+} from '../../services/organization-messaging.service';
 
-/** Message settings: who can start a chat with you, and the people you blocked. */
+/**
+ * Message settings: who can start a chat with you, and the people you
+ * blocked. In an organization's Messages, its administrators and owners
+ * also choose who may start chats there.
+ */
 @Component({
   selector: 'app-chat-privacy-dialog',
   standalone: true,
@@ -21,6 +32,27 @@ import { ALLOW_FROM_LABELS, ChatAllowFrom, ChatPrivacyService } from '../../serv
       Message settings
     </h2>
     <mat-dialog-content class="!pt-1">
+      @if (organizationMode(); as mode) {
+        <section class="mb-4 rounded-lg border border-[#007979]/25 bg-[#F3FAFA] p-3" aria-labelledby="org-mode-label">
+          <p id="org-mode-label" class="text-sm font-semibold text-slate-800">Organization messages (administrators)</p>
+          <p class="text-xs text-slate-500">Who can start chats with other members of this organization.</p>
+          <mat-radio-group
+            class="mt-1 flex flex-col"
+            aria-labelledby="org-mode-label"
+            [ngModel]="mode"
+            (ngModelChange)="setOrganizationMode($event)"
+            [disabled]="saving()"
+          >
+            @for (option of organizationModes; track option.value) {
+              <mat-radio-button [value]="option.value" class="!items-start">
+                <span class="block text-sm font-medium text-slate-900">{{ option.label }}</span>
+                <span class="block text-xs text-slate-500">{{ option.hint }}</span>
+              </mat-radio-button>
+            }
+          </mat-radio-group>
+        </section>
+      }
+
       <p id="allow-from-label" class="text-sm font-semibold text-slate-800">Who can start a chat with you</p>
       <mat-radio-group
         class="mt-1 flex flex-col"
@@ -66,7 +98,20 @@ export class ChatPrivacyDialogComponent implements OnInit {
   protected readonly saving = signal(false);
   protected readonly names = signal<ReadonlyMap<string, string>>(new Map());
 
+  private readonly scope = inject(CommunityScopeService);
+  private readonly organizationMessaging = inject(OrganizationMessagingService);
+  protected readonly organizationModes = ORGANIZATION_MESSAGING_MODES;
+  /** Set only for organization administrators and owners in their organization's Messages. */
+  protected readonly organizationMode = signal<OrganizationMessagingMode | null>(null);
+
   async ngOnInit(): Promise<void> {
+    const organizationId = this.scope.organizationId();
+    if (organizationId) {
+      this.organizationMessaging
+        .get(organizationId)
+        .then((messaging) => this.organizationMode.set(messaging.canManage ? messaging.mode : null))
+        .catch(() => undefined);
+    }
     const settings = await this.privacy.load();
     if (settings.blocked.length) {
       const profiles = await this.users.getUsersByIds(settings.blocked).catch(() => []);
@@ -76,6 +121,21 @@ export class ChatPrivacyDialogComponent implements OnInit {
 
   protected async setAllowFrom(value: ChatAllowFrom): Promise<void> {
     await this.run(() => this.privacy.setAllowFrom(value), 'Saved.');
+  }
+
+  protected async setOrganizationMode(mode: OrganizationMessagingMode): Promise<void> {
+    const organizationId = this.scope.organizationId();
+    if (!organizationId) return;
+    this.saving.set(true);
+    try {
+      await this.organizationMessaging.setMode(organizationId, mode);
+      this.organizationMode.set(mode);
+      this.toast.success('Saved for your organization.');
+    } catch (error) {
+      this.toast.error(callableMessage(error, 'Could not save the organization setting.'));
+    } finally {
+      this.saving.set(false);
+    }
   }
 
   protected async unblock(userId: string): Promise<void> {

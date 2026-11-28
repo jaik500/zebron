@@ -1758,8 +1758,9 @@ export class ChatWindowComponent
         conversation.id,
         participant.userId,
       );
-    } catch {
+    } catch (error) {
       // ChatCallService logs the technical error.
+      this.callRefused(error, participant.displayName);
     }
   }
 
@@ -1782,10 +1783,21 @@ export class ChatWindowComponent
       conversation.id,
       participant.userId,
     );
-  } catch {
+  } catch (error) {
     // ChatCallService logs the technical error.
+    this.callRefused(error, participant.displayName);
   }
 }
+
+  /** A call Firestore refused (the other person blocked you), or another failure. */
+  private callRefused(error: unknown, name: string): void {
+    const message = error instanceof Error ? error.message : String(error);
+    this.toaster.error(
+      /permission|insufficient/i.test(message)
+        ? `${name || 'This person'} isn't accepting calls from you.`
+        : 'The call could not be started. Check your microphone or camera permission and try again.',
+    );
+  }
 
 
   // ==============================================================

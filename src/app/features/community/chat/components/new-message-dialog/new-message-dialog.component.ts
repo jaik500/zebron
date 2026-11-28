@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
-import { MatDialogModule, MatDialogRef } from '@angular/material/dialog';
+import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { collection, endAt, getDocs, limit, orderBy, query, startAt } from 'firebase/firestore';
 
@@ -10,11 +10,20 @@ import { CommunityUser } from '../../../models/community-user.model';
 import { CommunityFollowService } from '../../../services/community-follow.service';
 import { CommunityUserService } from '../../../services/community-user.service';
 import { ChatParticipant } from '../../models/chat-participant.model';
+import { OrganizationMessagingService, callableMessage } from '../../services/organization-messaging.service';
+
+/** organizationId: an organization's Messages (its members only); none: the public Community. */
+export interface NewMessageDialogData {
+  organizationId: string | null;
+}
 
 /**
- * New message: pick a community member to chat with.
- * Shows the people you follow first; typing searches every community
- * profile by name. Closes with the chosen ChatParticipant.
+ * New message: pick someone to chat with.
+ * Public Community: the people you follow first; typing searches every
+ * community profile by name.
+ * Organization Messages: the members the organization's setting lets you
+ * message (from getOrganizationMessaging), filtered as you type.
+ * Closes with the chosen ChatParticipant.
  */
 @Component({
   selector: 'app-new-message-dialog',
@@ -42,15 +51,25 @@ import { ChatParticipant } from '../../models/chat-participant.model';
         />
       </label>
 
+      @if (notice(); as note) {
+        <p class="mt-3 rounded-lg bg-amber-50 p-3 text-sm text-amber-900" role="status">{{ note }}</p>
+      }
+
       <p class="mb-1 mt-3 text-xs font-semibold uppercase tracking-wide text-slate-500">
-        {{ search().trim() ? 'Members' : 'People you follow' }}
+        {{ organizationId ? 'Members of your organization' : search().trim() ? 'Members' : 'People you follow' }}
       </p>
 
       @if (loading()) {
         <p class="py-6 text-center text-sm text-slate-500" role="status">Searching…</p>
       } @else if (!people().length) {
         <p class="py-6 text-center text-sm text-slate-500">
-          {{ search().trim() ? 'No members found. Names are matched from the start, e.g. "Ama" finds "Amara".' : 'Follow people to see them here, or search by name.' }}
+          {{
+            organizationId
+              ? (search().trim() ? 'No members match.' : 'No one to show.')
+              : search().trim()
+                ? 'No members found. Names are matched from the start, e.g. "Ama" finds "Amara".'
+                : 'Follow people to see them here, or search by name.'
+          }}
         </p>
       } @else {
         <ul class="max-h-[50vh] divide-y divide-slate-100 overflow-y-auto rounded-lg border border-slate-200">
@@ -90,6 +109,11 @@ export class NewMessageDialogComponent implements OnInit {
   private readonly dialogRef = inject(MatDialogRef<NewMessageDialogComponent, ChatParticipant>);
   private readonly followService = inject(CommunityFollowService);
   private readonly userService = inject(CommunityUserService);
+  private readonly organizationMessaging = inject(OrganizationMessagingService);
+  protected readonly organizationId = inject<NewMessageDialogData | null>(MAT_DIALOG_DATA, { optional: true })?.organizationId ?? null;
+  /** Organization Messages: why the list is empty or limited. */
+  protected readonly notice = signal<string | null>(null);
+  private readonly organizationPeople = signal<CommunityUser[]>([]);
 
   protected readonly search = signal('');
   protected readonly loading = signal(true);
@@ -98,9 +122,19 @@ export class NewMessageDialogComponent implements OnInit {
   private searchTimer: ReturnType<typeof setTimeout> | null = null;
   private searchRun = 0;
 
-  protected readonly people = computed(() => (this.search().trim() ? this.results() : this.following()));
+  protected readonly people = computed(() => {
+    if (this.organizationId) {
+      const words = this.search().trim().toLowerCase().split(/\s+/).filter(Boolean);
+      return this.organizationPeople().filter((person) => words.every((word) => person.displayName.toLowerCase().includes(word)));
+    }
+    return this.search().trim() ? this.results() : this.following();
+  });
 
   async ngOnInit(): Promise<void> {
+    if (this.organizationId) {
+      await this.loadOrganization(this.organizationId);
+      return;
+    }
     const uid = firebaseAuth.currentUser?.uid;
     try {
       if (uid) {
@@ -115,8 +149,29 @@ export class NewMessageDialogComponent implements OnInit {
     }
   }
 
+  private async loadOrganization(organizationId: string): Promise<void> {
+    try {
+      const messaging = await this.organizationMessaging.get(organizationId);
+      this.organizationPeople.set(
+        messaging.people.map((person) => ({ id: person.userId, displayName: person.displayName, photoUrl: person.photoUrl ?? undefined })),
+      );
+      if (!messaging.canStart) {
+        this.notice.set(
+          messaging.mode === 'off'
+            ? 'New messages are turned off in this organization. Your existing conversations stay open.'
+            : 'In this organization, staff and managers start conversations. You can reply to theirs.',
+        );
+      }
+    } catch (error) {
+      this.notice.set(callableMessage(error, 'Members could not be loaded.'));
+    } finally {
+      this.loading.set(false);
+    }
+  }
+
   protected onSearch(value: string): void {
     this.search.set(value);
+    if (this.organizationId) return; // Filtered in people().
     if (this.searchTimer) clearTimeout(this.searchTimer);
     const text = value.trim();
     if (!text) {

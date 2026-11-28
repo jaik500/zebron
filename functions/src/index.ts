@@ -2736,6 +2736,11 @@ export { runContentChecksNow, weeklyContentChecks } from "./content-checks";
 export { enrollInCertification, startCertificationExam, submitCertificationExam } from "./certifications";
 export { postToFacebookPage } from "./facebook-page";
 export {
+  getOrganizationMessaging,
+  setOrganizationMessagingMode,
+  startOrganizationConversation,
+} from "./organization-messages";
+export {
   getOrganizationMemberDirectory,
   getOrganizationMemberProfile,
 } from "./organization-member-directory";

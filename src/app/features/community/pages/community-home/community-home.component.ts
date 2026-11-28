@@ -1699,8 +1699,10 @@ export class CommunityHomeComponent
      * Navigate only after the conversation has been opened.
      */
 
+    // This Community's Messages (public, or the organization's own).
     await this.router.navigate([
-      '/community/chat',
+      ...this.communityScope.homeRoute(),
+      'chat',
     ]);
   }
 
@@ -1713,7 +1715,8 @@ export class CommunityHomeComponent
 
     void this.router.navigate(
       [
-        '/community/chat',
+        ...this.communityScope.homeRoute(),
+        'chat',
       ],
     );
   }
