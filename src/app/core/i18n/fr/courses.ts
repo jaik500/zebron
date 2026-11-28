@@ -840,4 +840,7 @@ export const FR_COURSES: Readonly<Record<string, string>> = {
   '"{0}" was retired.': '« {0} » a été retirée.',
   '"{0}" is back for learners.': '« {0} » est de nouveau proposée aux apprenants.',
   '"{0}" could not be changed. Try again.': '« {0} » n’a pas pu être modifiée. Réessayez.',
+  'Share link': 'Partager le lien',
+  'More actions': 'Plus d’actions',
+  'Link to "{0}" copied.': 'Lien vers « {0} » copié.',
 };
