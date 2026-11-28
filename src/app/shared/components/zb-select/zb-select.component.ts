@@ -29,6 +29,8 @@ export interface ZbSelectOption<T = string> {
  * - search: a search box at the top of the list, shown automatically when
  *   there are more than 8 options ('auto'), always (true) or never (false).
  * - block: full width (forms); otherwise as wide as its content.
+ * - The open list is as wide as its longest option (16rem to 26rem, never
+ *   wider than the screen), so long names stay on one line.
  *
  * Keyboard, screen readers and phones work as in any mat-select.
  */
@@ -46,6 +48,7 @@ export interface ZbSelectOption<T = string> {
       <mat-select
         class="zb-select__control"
         panelClass="zb-select-panel"
+        [panelWidth]="null"
         [value]="value()"
         (selectionChange)="value.set($event.value)"
         (openedChange)="onOpenedChange($event)"
@@ -157,7 +160,13 @@ export interface ZbSelectOption<T = string> {
     .zb-select__clear:hover { background: rgb(0 121 121 / 0.1); }
     .zb-select__clear .mat-icon { height: 16px; width: 16px; font-size: 16px; }
 
-    /* In the panel (overlay) */
+    /* In the panel (overlay): as wide as the longest option (not just the
+       button), within 16rem–26rem and never wider than the screen. */
+    div.zb-select-panel {
+      min-width: 16rem !important;
+      max-width: min(26rem, calc(100vw - 16px)) !important;
+    }
+    .zb-select-panel .mat-mdc-option .mdc-list-item__primary-text { white-space: nowrap; }
     .zb-select-panel .zb-select__option { display: flex; width: 100%; align-items: center; gap: 10px; }
     .zb-select-panel .zb-select__text { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
     .zb-select-panel .zb-select__dot { flex: none; height: 8px; width: 8px; border-radius: 9999px; }
