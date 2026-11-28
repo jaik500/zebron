@@ -35,6 +35,64 @@ html:root {
   --mat-dialog-supporting-text-tracking: 0;
   --mat-dialog-actions-alignment: flex-end;
   --mat-dialog-container-elevation-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.35), 0 8px 16px -8px rgba(15, 23, 42, 0.2);
+
+  // ---------- Dropdowns (mat-select, mat-autocomplete): see the panel rules below ----------
+  --mat-select-panel-background-color: #ffffff;
+  --mat-select-container-elevation-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.25), 0 4px 8px -4px rgba(15, 23, 42, 0.1);
+  --mat-autocomplete-background-color: #ffffff;
+  --mat-autocomplete-container-elevation-shadow: 0 12px 28px -8px rgba(15, 23, 42, 0.25), 0 4px 8px -4px rgba(15, 23, 42, 0.1);
+  --mat-option-label-text-color: #1e293b;
+  --mat-option-hover-state-layer-color: #f1f5f9;
+  --mat-option-focus-state-layer-color: #f1f5f9;
+  --mat-option-selected-state-layer-color: #e6f4f4;
+  --mat-option-selected-state-label-text-color: #006666;
+  --mat-pseudo-checkbox-minimal-selected-checkmark-color: #007979;
+  --mat-select-enabled-arrow-color: #64748b;
+  --mat-select-focused-arrow-color: #007979;
+}
+
+// ---------- Dropdown panels: one look for every dropdown on the platform ----------
+// Rounded 12px panel, soft shadow, 36px rounded rows (44px on phones),
+// light teal + ✓ for the selected row. Native <select> lists get the same
+// look in _select.scss, and the shared zb-select component builds on this.
+div.mat-mdc-select-panel,
+div.mat-mdc-autocomplete-panel {
+  padding: 4px !important;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px !important;
+  margin-block: 4px;
+}
+
+div.mat-mdc-select-panel .mat-mdc-option,
+div.mat-mdc-autocomplete-panel .mat-mdc-option {
+  min-height: 36px;
+  padding-inline: 10px;
+  border-radius: 8px;
+
+  &.mdc-list-item--selected .mdc-list-item__primary-text {
+    font-weight: 600;
+  }
+
+  &.mdc-list-item--disabled {
+    opacity: 0.55;
+  }
+}
+
+div.mat-mdc-select-panel .mat-mdc-optgroup-label {
+  min-height: 28px;
+  padding-inline: 10px;
+  color: #94a3b8;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 767.98px) {
+  div.mat-mdc-select-panel .mat-mdc-option,
+  div.mat-mdc-autocomplete-panel .mat-mdc-option {
+    min-height: 44px;
+  }
 }
 
 // Softer, slightly blurred backdrop behind dialogs.

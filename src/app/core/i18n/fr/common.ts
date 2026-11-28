@@ -214,4 +214,11 @@ export const FR_COMMON: Readonly<Record<string, string>> = {
   'Share this page': 'Partager cette page',
   'Link copied': 'Lien copié',
   'Copy this link': 'Copiez ce lien',
+  // Dropdowns (zb-select)
+  'Search programs': 'Rechercher des programmes',
+  'No matches': 'Aucun résultat',
+  'Clear {0}': 'Effacer : {0}',
+  'Choose': 'Choisir',
+  'Filter resources by status': 'Filtrer les ressources par statut',
+  'All statuses': 'Tous les statuts',
 };

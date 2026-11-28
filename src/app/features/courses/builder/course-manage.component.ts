@@ -12,6 +12,7 @@ import { useLearningHeaderTitle } from '../../test-center/learner-route';
 
 import { CourseHeaderComponent } from '../components/course-header.component';
 import { CertificationDefinition, CertificationService } from '../certification.service';
+import { ZbSelectComponent, ZbSelectOption } from '../../../shared/components/zb-select/zb-select.component';
 import { Course, COURSE_COVERS, courseContextFromRoute, courseDate, formatMinutes } from '../course.model';
 import { CourseService } from '../course.service';
 import { CourseAccessService } from '../course-access.service';
@@ -50,7 +51,7 @@ function normalize(value: string): string {
   selector: 'app-course-manage',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgClass, RouterLink, MatIconModule, MatMenuModule, TranslatePipe, CourseHeaderComponent],
+  imports: [NgClass, RouterLink, MatIconModule, MatMenuModule, TranslatePipe, CourseHeaderComponent, ZbSelectComponent],
   template: `
     <main class="mt-16 min-h-screen overflow-x-clip bg-slate-50">
       <app-course-header
@@ -116,30 +117,9 @@ function normalize(value: string): string {
         @if (!loading() && !error() && courses().length) {
           <div class="mb-4 flex flex-wrap items-center justify-end gap-2">
             @if (programs().length) {
-              <select
-                class="h-10 max-w-full rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-700 focus:border-[#007979] focus:outline-none"
-                [attr.aria-label]="'Program' | t"
-                [value]="programFilter()"
-                (change)="programFilter.set($any($event.target).value)"
-              >
-                <option value="">{{ 'All programs' | t }}</option>
-                @for (program of programs(); track program.name) {
-                  <option [value]="program.name" [selected]="program.name === programFilter()">{{ program.name }} ({{ program.courses.length }})</option>
-                }
-              </select>
+              <zb-select label="Program" [options]="programOptions()" [(value)]="programFilter" clearValue="" searchPlaceholder="Search programs" />
             }
-            <select
-              class="h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-700 focus:border-[#007979] focus:outline-none"
-              [attr.aria-label]="'Status' | t"
-              [value]="statusFilter()"
-              (change)="statusFilter.set($any($event.target).value)"
-            >
-              <option value="">{{ 'All statuses' | t }}</option>
-              <option value="draft">{{ 'Draft' | t }}</option>
-              <option value="in_review">{{ 'In review' | t }}</option>
-              <option value="published">{{ 'Published' | t }}</option>
-              <option value="archived">{{ 'Archived' | t }}</option>
-            </select>
+            <zb-select label="Status" [options]="statusOptions()" [(value)]="statusFilter" clearValue="" />
           </div>
           <!-- One program selected: retire or delete all its courses (managers and above) -->
           @if (selectedProgram(); as program) {
@@ -806,6 +786,21 @@ export class CourseManageComponent {
         archived: courses.filter((course) => course.status === 'archived').length,
       }))
       .sort((a, b) => a.name.localeCompare(b.name));
+  });
+  /** Dropdown choices with counts (zb-select). */
+  protected readonly programOptions = computed<ZbSelectOption[]>(() => [
+    { value: '', label: this.i18n.t('All programs'), count: this.courses().length },
+    ...this.programs().map((program) => ({ value: program.name, label: program.name, count: program.courses.length })),
+  ]);
+  protected readonly statusOptions = computed<ZbSelectOption[]>(() => {
+    const count = (status: string) => this.courses().filter((course) => course.status === status).length;
+    return [
+      { value: '', label: this.i18n.t('All statuses'), count: this.courses().length },
+      { value: 'draft', label: this.i18n.t('Draft'), count: count('draft'), dot: '#94a3b8' },
+      { value: 'in_review', label: this.i18n.t('In review'), count: count('in_review'), dot: '#f59e0b' },
+      { value: 'published', label: this.i18n.t('Published'), count: count('published'), dot: '#10b981' },
+      { value: 'archived', label: this.i18n.t('Archived'), count: count('archived'), dot: '#cbd5e1' },
+    ];
   });
   protected readonly selectedProgram = computed(() => this.programs().find((program) => program.name === this.programFilter()) ?? null);
 

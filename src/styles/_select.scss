@@ -1,0 +1,142 @@
+// ============================================================
+// DROPDOWNS: native <select> everywhere on the platform
+//
+// The same look as Angular Material dropdowns (_zebron-material.scss) and
+// the shared zb-select component:
+//
+//   button   40px, rounded 10px, light border, teal ring when focused
+//   list     rounded 12px panel with a soft shadow, 36px rounded rows
+//            (44px on phones), light teal + ✓ for the selected row
+//
+// The list is styled with `appearance: base-select` (customizable select):
+// Chrome and Edge 135+ and Safari 27+. Browsers without it (Firefox for
+// now) keep their own list; the button is still styled.
+//
+// Everything is in @layer components, so Tailwind classes written on a
+// page (h-9, w-44, bg-transparent, border-...) still win over these
+// defaults. Multi-selects and list boxes (multiple, size) are left alone,
+// and so are selects inside Angular Material form fields (matNativeControl).
+// ============================================================
+
+$single: 'select:not([multiple]):not([size]):not(.mat-mdc-input-element)';
+
+@layer components {
+  #{$single} {
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    background-color: #fff;
+    color: #0f172a;
+    padding-block: 0.5rem;
+    padding-inline: 0.75rem 0.625rem;
+    font-size: var(--text-sm, 0.875rem);
+    cursor: pointer;
+    transition: border-color 0.15s, box-shadow 0.15s;
+
+    &:hover:not(:disabled) {
+      border-color: #94a3b8;
+    }
+
+    &:focus-visible {
+      outline: none;
+      border-color: #007979;
+      box-shadow: 0 0 0 3px rgb(0 121 121 / 0.15);
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: 0.6;
+    }
+  }
+}
+
+@supports (appearance: base-select) {
+  @layer components {
+    #{$single},
+    #{$single}::picker(select) {
+      appearance: base-select;
+    }
+
+    #{$single} {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+
+      &::picker-icon {
+        color: #64748b;
+        transition: rotate 0.15s;
+      }
+
+      &:open {
+        border-color: #007979;
+        box-shadow: 0 0 0 3px rgb(0 121 121 / 0.15);
+
+        &::picker-icon {
+          rotate: 180deg;
+          color: #007979;
+        }
+      }
+
+      &::picker(select) {
+        margin-block: 4px;
+        padding: 4px;
+        min-width: anchor-size(width);
+        max-height: min(22rem, 70vh);
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        background: #fff;
+        box-shadow:
+          0 12px 28px -8px rgb(15 23 42 / 0.25),
+          0 4px 8px -4px rgb(15 23 42 / 0.1);
+      }
+
+      option {
+        display: flex;
+        align-items: center;
+        gap: 0.625rem;
+        min-height: 2.25rem;
+        padding: 0.25rem 0.625rem;
+        border-radius: 8px;
+        color: #1e293b;
+        font-size: var(--text-sm, 0.875rem);
+        cursor: pointer;
+
+        &::checkmark {
+          color: #007979;
+        }
+
+        &:hover,
+        &:focus-visible {
+          background: #f1f5f9;
+          outline: none;
+        }
+
+        &:checked {
+          background: #e6f4f4;
+          color: #006666;
+          font-weight: 600;
+        }
+
+        &:disabled {
+          color: #94a3b8;
+          cursor: not-allowed;
+        }
+      }
+
+      optgroup {
+        padding-block-start: 0.25rem;
+        color: #94a3b8;
+        font-size: 0.6875rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+    }
+
+    // Phones: rows tall enough to tap.
+    @media (max-width: 767.98px) {
+      #{$single} option {
+        min-height: 2.75rem;
+      }
+    }
+  }
+}

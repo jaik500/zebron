@@ -36,6 +36,7 @@ import { AiResourceFinderComponent } from './ai-resource-finder.component';
 import { ReviewState, reviewState } from '../../../resources/resource-review';
 import { ResourceReportService } from '../../../resources/resource-report.service';
 import { ResourceReportsPanelComponent } from './resource-reports-panel.component';
+import { ZbSelectComponent, ZbSelectOption } from '../../../../shared/components/zb-select/zb-select.component';
 type DayKey = 'monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'saturday' | 'sunday';
 
 interface DayHours {
@@ -43,6 +44,9 @@ interface DayHours {
   openTime: string;
   closeTime: string;
 }
+
+/** Status colours in the status filter. */
+const STATUS_DOTS: Record<string, string> = { draft: '#94a3b8', pending: '#f59e0b', published: '#10b981', archived: '#cbd5e1' };
 
 const DAYS: { key: DayKey; label: string }[] = [
   { key: 'monday', label: 'Monday' },
@@ -71,7 +75,7 @@ function hoursFrom(availability: Resource['availability']): Record<DayKey, DayHo
 @Component({
   selector: 'app-resource-admin',
   standalone: true,
-  imports: [AdminBackLinkComponent, AdminLayoutSwitchComponent, NgClass, FormsModule, RouterLink, MatIconModule, MatDividerModule, MatMenuModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatCheckboxModule, BootcampProgramsEditorComponent, AiResourceFinderComponent, ResourceReportsPanelComponent],
+  imports: [AdminBackLinkComponent, AdminLayoutSwitchComponent, NgClass, FormsModule, RouterLink, MatIconModule, MatDividerModule, MatMenuModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatCheckboxModule, BootcampProgramsEditorComponent, AiResourceFinderComponent, ResourceReportsPanelComponent, ZbSelectComponent],
   template: `
     <!-- overflow-x-clip: nothing can push the page sideways on phones (clip, not
          hidden, so the sticky list in split view keeps working). -->
@@ -1194,22 +1198,15 @@ function hoursFrom(availability: Resource['availability']): Record<DayKey, DayHo
                     }
 
                     <!-- Status filter -->
-                    <!-- zb-field makes fields full width, so the width needs !important:
-                         about a third of the row on phones, a quarter on wider screens. -->
-                    <mat-form-field appearance="outline" class="zb-field zb-field--flush ml-auto !w-1/3 !min-w-[8.5rem] !max-w-[13rem] sm:!w-1/4" subscriptSizing="dynamic">
-                      <mat-label>Status</mat-label>
-                      <mat-select
-                        id="resource-status-filter"
-                        [value]="statusFilter()"
-                        (selectionChange)="statusFilter.set($event.value)"
-                        aria-label="Filter resources by status"
-                      >
-                        <mat-option value="all">All statuses ({{ resources().length }})</mat-option>
-                        @for (status of resourceStatuses; track status) {
-                          <mat-option [value]="status">{{ formatLabel(status) }} ({{ statusCounts()[status] }})</mat-option>
-                        }
-                      </mat-select>
-                    </mat-form-field>
+                    <!-- Status filter (zb-select): about a third of the row on phones -->
+                    <zb-select
+                      class="ml-auto max-w-[13rem] max-sm:w-1/2 sm:w-auto"
+                      label="Status"
+                      ariaLabel="Filter resources by status"
+                      [options]="statusOptions()"
+                      [(value)]="statusFilter"
+                      [clearValue]="'all'"
+                    />
                   </div>
                 }
 
@@ -1626,6 +1623,17 @@ export class ResourceAdminComponent implements OnInit {
 
   /** List filter: one status (draft, pending, published, archived) or all. Combines with the filter above and search. */
   protected readonly statusFilter = signal<ResourceStatus | 'all'>('all');
+
+  /** Status filter choices with counts and colours (zb-select). */
+  protected readonly statusOptions = computed<ZbSelectOption<ResourceStatus | 'all'>[]>(() => [
+    { value: 'all', label: 'All statuses', count: this.resources().length },
+    ...this.resourceStatuses.map((status) => ({
+      value: status as ResourceStatus | 'all',
+      label: this.formatLabel(status),
+      count: this.statusCounts()[status] ?? 0,
+      dot: STATUS_DOTS[status] ?? '#94a3b8',
+    })),
+  ]);
 
   /** How many resources have each status, for the status filter's options. */
   protected readonly statusCounts = computed(() => {

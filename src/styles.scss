@@ -14,6 +14,8 @@
 @use './styles/mobile-type';
 // Page container (.zb-page): one width and side margin for page content.
 @use './styles/page-layout';
+// Native <select> dropdowns: the same look as Material dropdowns (after Tailwind: @layer components).
+@use './styles/select';
 
 html {
   height: 100%;
