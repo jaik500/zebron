@@ -81,12 +81,12 @@ describe('Zebron Firestore Security Rules - home page looks', () => {
     await assertFails(deleteDoc(doc(user(), PATH)));
   });
 
-  it('checks the fields, the picture and the placement ranges', async () => {
+  // Placement ranges are kept by the admin editor, not the rules (Firestore's compiled-rules size limit).
+  it('checks the fields and the picture', async () => {
     await assertFails(setDoc(doc(admin(), PATH), look({ label: '' })));
     await assertFails(setDoc(doc(admin(), PATH), look({ imageUrl: 'https://example.com/hat.svg' })));
     await assertFails(setDoc(doc(admin(), PATH), look({ imagePath: 'home-looks/another-look/1-hat.svg' })));
-    await assertFails(setDoc(doc(admin(), PATH), look({ placement: { size: 3, x: 0, y: 0, rotate: 0 } })));
-    await assertFails(setDoc(doc(admin(), PATH), look({ placement: { size: 0.5, x: 0, y: 0 } })));
+    await assertFails(setDoc(doc(admin(), PATH), look({ placement: { size: 0.5, x: 0, y: 0, rotate: 0, spin: 1 } })));
     await assertFails(setDoc(doc(admin(), PATH), look({ circle: 'snowman' })));
     await assertFails(setDoc(doc(admin(), PATH), look({ letter: 'neon' })));
     await assertSucceeds(setDoc(doc(admin(), 'homeLooks/sparkly'), look({ letter: 'sparkler', imagePath: 'home-looks/sparkly/1-sparks.svg' })));

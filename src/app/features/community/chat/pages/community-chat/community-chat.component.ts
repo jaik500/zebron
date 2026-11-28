@@ -7,6 +7,8 @@ import {
 } from '@angular/core';
 
 import { MatIconModule } from '@angular/material/icon';
+import { ActivatedRoute, Router } from '@angular/router';
+import { NewChatService } from '../../services/new-chat.service';
 
 import {
   ChatListComponent,
@@ -124,9 +126,20 @@ export class CommunityChatComponent
   readonly chatStore =
     inject(ChatStore);
 
-  ngOnInit(): void {
-    void this.chatStore
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly newChat = inject(NewChatService);
+
+  async ngOnInit(): Promise<void> {
+    await this.chatStore
       .loadConversations();
+
+    // /community/chat?to={userId}: a member's Message button.
+    const to = this.route.snapshot.queryParamMap.get('to');
+    if (to && /^[A-Za-z0-9_-]{1,128}$/.test(to)) {
+      await this.router.navigate([], { relativeTo: this.route, queryParams: {}, replaceUrl: true });
+      await this.newChat.withUser(to);
+    }
   }
 
   ngOnDestroy(): void {

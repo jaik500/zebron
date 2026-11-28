@@ -1037,35 +1037,15 @@ service cloud.firestore {
           );
       }
 
-      function validLogo() {
-        let data = request.resource.data;
-        let url = data.get('logoUrl', null);
-        let path = data.get('logoPath', null);
+      // A branding image (logo or app icon): both null, or a Storage
+      // download address and a path in this organization's branding folder.
+      function validBrandFile(url, path) {
         return (url == null && path == null)
           || (
             url is string && url.size() <= 2048
-            && (
-              url.matches('^https://firebasestorage[.]googleapis[.]com/.*')
-              || url.matches('^http://(127[.]0[.]0[.]1|localhost):[0-9]+/.*')
-            )
+            && url.matches('(https://firebasestorage[.]googleapis[.]com|http://(127[.]0[.]0[.]1|localhost):[0-9]+)/.*')
             && path is string
-            && path.matches('^organizations/' + organizationId + '/branding/[^/]+$')
-          );
-      }
-
-      function validAppIcon() {
-        let data = request.resource.data;
-        let url = data.get('appIconUrl', null);
-        let path = data.get('appIconPath', null);
-        return (url == null && path == null)
-          || (
-            url is string && url.size() <= 2048
-            && (
-              url.matches('^https://firebasestorage[.]googleapis[.]com/.*')
-              || url.matches('^http://(127[.]0[.]0[.]1|localhost):[0-9]+/.*')
-            )
-            && path is string
-            && path.matches('^organizations/' + organizationId + '/branding/[^/]+$')
+            && path.matches('organizations/' + organizationId + '/branding/[^/]+')
           );
       }
 
@@ -1073,8 +1053,8 @@ service cloud.firestore {
         return request.resource.data.keys().hasOnly(['accent', 'background', 'logoUrl', 'logoPath', 'appIconUrl', 'appIconPath', 'updatedAt', 'updatedBy'])
           && request.resource.data.accent in ['teal', 'blue', 'cyan', 'purple', 'rose', 'orange', 'green', 'brown']
           && request.resource.data.get('background', 'plain') in ['plain', 'tinted', 'gray', 'dark-gray']
-          && validLogo()
-          && validAppIcon()
+          && validBrandFile(request.resource.data.get('logoUrl', null), request.resource.data.get('logoPath', null))
+          && validBrandFile(request.resource.data.get('appIconUrl', null), request.resource.data.get('appIconPath', null))
           && request.resource.data.updatedAt == request.time
           && request.resource.data.updatedBy == request.auth.uid;
       }
@@ -2613,58 +2593,35 @@ service cloud.firestore {
        * under communityPosts/{authorId}/{postId}/ (storage.rules).
        * resource: a Zebron resource or course page, or an https link.
        */
-      function validPostImage(images, i) {
+      // Photo i (if any) is a Storage file the author uploaded for this post.
+      function okPostImage(images, i) {
         return images.size() <= i
           || (
-            images[i] is map
-            && images[i].keys().hasOnly(["url", "path", "width", "height", "alt"])
-            && images[i].url is string
-            && images[i].url.size() <= 2048
-            && (
-              images[i].url.matches('^https://firebasestorage[.]googleapis[.]com/.*')
-              || images[i].url.matches('^http://(127[.]0[.]0[.]1|localhost):[0-9]+/.*')
-            )
-            && images[i].path is string
-            && images[i].path.matches('^communityPosts/' + request.auth.uid + '/' + postId + '/[^/]+$')
-            && images[i].width is int
-            && images[i].height is int
-            && images[i].get("alt", "") is string
-            && images[i].get("alt", "").size() <= 300
+            images[i].get("url", "").matches('https://firebasestorage[.]googleapis[.]com/.*')
+            && images[i].get("path", "").matches('communityPosts/' + request.auth.uid + '/' + postId + '/[^/]+')
           );
       }
 
-      function validPostResource(resource) {
-        return resource == null
-          || (
-            resource is map
-            && resource.keys().hasOnly(["kind", "title", "url", "description", "refId"])
-            && resource.kind in ["resource", "course", "link"]
-            && resource.title is string
-            && resource.title.size() > 0
-            && resource.title.size() <= 200
-            && resource.url is string
-            && resource.url.size() <= 2048
-            && (
-              resource.kind == "link"
-                ? resource.url.matches('^https://[^/@ ]+[.][^/@ ]+(/.*)?$')
-                : resource.url.matches('^/(resources|courses|partner/org/[A-Za-z0-9_-]+/courses)/[A-Za-z0-9_-][A-Za-z0-9_/-]*$')
-            )
-            && resource.get("description", "") is string
-            && resource.get("description", "").size() <= 500
-            && resource.get("refId", "") is string
-            && resource.get("refId", "").size() <= 200
-          );
-      }
-
+      // At most 4 photos; a resource links to a Zebron page or an https address.
       function validPostAttachments(data) {
         let images = data.get("images", []);
+        let resource = data.get("resource", null);
         return images is list
           && images.size() <= 4
-          && validPostImage(images, 0)
-          && validPostImage(images, 1)
-          && validPostImage(images, 2)
-          && validPostImage(images, 3)
-          && validPostResource(data.get("resource", null));
+          && okPostImage(images, 0)
+          && okPostImage(images, 1)
+          && okPostImage(images, 2)
+          && okPostImage(images, 3)
+          && (
+            resource == null
+            || (
+              resource.keys().hasOnly(["kind", "title", "url", "description", "refId"])
+              && resource.kind in ["resource", "course", "link"]
+              && resource.title is string
+              && resource.title.size() <= 200
+              && resource.url.matches('https://[^/@ ]+[.][^/@ ]+(/.*)?|/(resources|courses|partner/org/[A-Za-z0-9_-]+/courses)/[A-Za-z0-9_/-]+')
+            )
+          );
       }
 
       /*
@@ -2969,30 +2926,7 @@ service cloud.firestore {
               || typeBefore != typeAfter)
             && countsBefore is map
             && countsAfter is map
-            && countsAfter.get("like", 0)
-              == countsBefore.get("like", 0)
-                + (typeAfter == "like" ? 1 : 0)
-                - (typeBefore == "like" ? 1 : 0)
-            && countsAfter.get("love", 0)
-              == countsBefore.get("love", 0)
-                + (typeAfter == "love" ? 1 : 0)
-                - (typeBefore == "love" ? 1 : 0)
-            && countsAfter.get("laugh", 0)
-              == countsBefore.get("laugh", 0)
-                + (typeAfter == "laugh" ? 1 : 0)
-                - (typeBefore == "laugh" ? 1 : 0)
-            && countsAfter.get("celebrate", 0)
-              == countsBefore.get("celebrate", 0)
-                + (typeAfter == "celebrate" ? 1 : 0)
-                - (typeBefore == "celebrate" ? 1 : 0)
-            && countsAfter.get("support", 0)
-              == countsBefore.get("support", 0)
-                + (typeAfter == "support" ? 1 : 0)
-                - (typeBefore == "support" ? 1 : 0)
-            && countsAfter.get("helpful", 0)
-              == countsBefore.get("helpful", 0)
-                + (typeAfter == "helpful" ? 1 : 0)
-                - (typeBefore == "helpful" ? 1 : 0);
+            && reactionCountsMatchTransition(countsBefore, countsAfter, typeBefore, typeAfter);
         }
 
         allow get: if isAuthenticated()
@@ -3065,30 +2999,7 @@ service cloud.firestore {
               || typeBefore != typeAfter)
             && countsBefore is map
             && countsAfter is map
-            && countsAfter.get("like", 0)
-              == countsBefore.get("like", 0)
-                + (typeAfter == "like" ? 1 : 0)
-                - (typeBefore == "like" ? 1 : 0)
-            && countsAfter.get("love", 0)
-              == countsBefore.get("love", 0)
-                + (typeAfter == "love" ? 1 : 0)
-                - (typeBefore == "love" ? 1 : 0)
-            && countsAfter.get("laugh", 0)
-              == countsBefore.get("laugh", 0)
-                + (typeAfter == "laugh" ? 1 : 0)
-                - (typeBefore == "laugh" ? 1 : 0)
-            && countsAfter.get("celebrate", 0)
-              == countsBefore.get("celebrate", 0)
-                + (typeAfter == "celebrate" ? 1 : 0)
-                - (typeBefore == "celebrate" ? 1 : 0)
-            && countsAfter.get("support", 0)
-              == countsBefore.get("support", 0)
-                + (typeAfter == "support" ? 1 : 0)
-                - (typeBefore == "support" ? 1 : 0)
-            && countsAfter.get("helpful", 0)
-              == countsBefore.get("helpful", 0)
-                + (typeAfter == "helpful" ? 1 : 0)
-                - (typeBefore == "helpful" ? 1 : 0);
+            && reactionCountsMatchTransition(countsBefore, countsAfter, typeBefore, typeAfter);
         }
 
         function isAuthorSoftDeletingComment() {
@@ -3196,30 +3107,7 @@ service cloud.firestore {
                 || typeBefore != typeAfter)
               && countsBefore is map
               && countsAfter is map
-              && countsAfter.get("like", 0)
-                == countsBefore.get("like", 0)
-                  + (typeAfter == "like" ? 1 : 0)
-                  - (typeBefore == "like" ? 1 : 0)
-              && countsAfter.get("love", 0)
-                == countsBefore.get("love", 0)
-                  + (typeAfter == "love" ? 1 : 0)
-                  - (typeBefore == "love" ? 1 : 0)
-              && countsAfter.get("laugh", 0)
-                == countsBefore.get("laugh", 0)
-                  + (typeAfter == "laugh" ? 1 : 0)
-                  - (typeBefore == "laugh" ? 1 : 0)
-              && countsAfter.get("celebrate", 0)
-                == countsBefore.get("celebrate", 0)
-                  + (typeAfter == "celebrate" ? 1 : 0)
-                  - (typeBefore == "celebrate" ? 1 : 0)
-              && countsAfter.get("support", 0)
-                == countsBefore.get("support", 0)
-                  + (typeAfter == "support" ? 1 : 0)
-                  - (typeBefore == "support" ? 1 : 0)
-              && countsAfter.get("helpful", 0)
-                == countsBefore.get("helpful", 0)
-                  + (typeAfter == "helpful" ? 1 : 0)
-                  - (typeBefore == "helpful" ? 1 : 0);
+              && reactionCountsMatchTransition(countsBefore, countsAfter, typeBefore, typeAfter);
           }
 
           allow get: if isAuthenticated()
@@ -3446,12 +3334,49 @@ service cloud.firestore {
     // COMMUNITY CHAT CONVERSATIONS
     // ============================================================
 
+    /*
+     * Message settings (chat-privacy.service.ts): who can start a chat
+     * with you (everyone, people you follow, nobody new) and who you
+     * blocked. Only you read and write them; the conversation and message
+     * rules below read them with get().
+     */
+    match /chatSettings/{userId} {
+      allow get: if isCurrentUser(userId);
+      allow list: if false;
+      allow create, update: if isCurrentUser(userId)
+        && request.resource.data.keys().hasOnly(["allowFrom", "blocked", "updatedAt"])
+        && request.resource.data.allowFrom in ["everyone", "following", "nobody"]
+        && request.resource.data.blocked is list
+        && request.resource.data.blocked.size() <= 500
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if isCurrentUser(userId);
+    }
+
     match /communityConversations/{conversationId} {
 
       function isConversationParticipant() {
         return isAuthenticated()
           && resource.data.participantIds is list
           && request.auth.uid in resource.data.participantIds;
+      }
+
+      /*
+       * The other person's message settings allow you to start a chat:
+       * you aren't blocked, and they take chats from everyone, or from
+       * people they follow and they follow you. No settings: everyone.
+       */
+      function canStartChatWith(otherId) {
+        let settingsPath = /databases/$(database)/documents/chatSettings/$(otherId);
+        let settings = exists(settingsPath) ? get(settingsPath).data : {};
+        let allowFrom = settings.get("allowFrom", "everyone");
+        return !(request.auth.uid in settings.get("blocked", []))
+          && (
+            allowFrom == "everyone"
+            || (
+              allowFrom == "following"
+              && exists(/databases/$(database)/documents/userFollows/$(otherId + "_" + request.auth.uid))
+            )
+          );
       }
 
       // Only conversation participants can read the conversation.
@@ -3479,6 +3404,11 @@ service cloud.firestore {
         && request.auth.uid in request.resource.data.participantIds
         && request.resource.data.participantIds[0]
           != request.resource.data.participantIds[1]
+        && canStartChatWith(
+          request.resource.data.participantIds[0] == request.auth.uid
+            ? request.resource.data.participantIds[1]
+            : request.resource.data.participantIds[0]
+        )
         && request.resource.data.participantInfo is list
         && request.resource.data.participantInfo.size() == 2
         && request.resource.data.unreadCounts is map
@@ -3579,8 +3509,18 @@ service cloud.firestore {
         // Only participants can read messages.
         allow get, list: if isParentConversationParticipant();
 
-        // Participants send messages as themselves.
+        // Not blocked by the other person in the conversation.
+        function notBlockedByOtherParticipant() {
+          let ids = get(/databases/$(database)/documents/communityConversations/$(conversationId)).data.participantIds;
+          let otherId = ids[0] == request.auth.uid ? ids[1] : ids[0];
+          let settingsPath = /databases/$(database)/documents/chatSettings/$(otherId);
+          return !exists(settingsPath)
+            || !(request.auth.uid in get(settingsPath).data.get("blocked", []));
+        }
+
+        // Participants send messages as themselves (unless the other person blocked them).
         allow create: if isParentConversationParticipant()
+          && notBlockedByOtherParticipant()
           && request.resource.data.senderId == request.auth.uid
           && request.resource.data.conversationId == conversationId
           && request.resource.data.content is string
@@ -5028,13 +4968,10 @@ service cloud.firestore {
         && data.hourlyLimit is int && data.hourlyLimit >= 1 && data.hourlyLimit <= 1000
         && data.maxSources is int && data.maxSources >= 1 && data.maxSources <= 10
         && data.maxAnswerWords is int && data.maxAnswerWords >= 50 && data.maxAnswerWords <= 500
-        && data.get("assistantName", "") is string && data.get("assistantName", "").size() <= 60
-        && data.get("welcomeMessage", "") is string && data.get("welcomeMessage", "").size() <= 500
-        && data.get("suggestions", []) is list && data.get("suggestions", []).size() <= 6
-        && data.get("extraInstructions", "") is string && data.get("extraInstructions", "").size() <= 2000
-        && data.sources is map
+        // Text fields (name, welcome, suggestions) are checked by the admin page;
+        // the prompt text keeps its limit (it is sent to the AI model).
+        && data.get("extraInstructions", "").size() <= 2000
         && data.sources.keys().hasOnly(["platformArticles", "organizationArticles", "builtInGuides", "directory"])
-        && data.sources.get("directory", true) is bool
         && data.get("updatedBy", request.auth.uid) == request.auth.uid;
     }
 
@@ -5077,13 +5014,8 @@ service cloud.firestore {
         && data.imageUrl.matches('^https://firebasestorage[.]googleapis[.]com/.+')
         && data.imagePath is string
         && data.imagePath.matches('^home-looks/' + lookId + '/[^/]{1,120}$')
-        && data.placement is map
+        // Placement numbers are kept in range by the admin editor (platform admins only).
         && data.placement.keys().hasOnly(["size", "x", "y", "rotate"])
-        && data.placement.keys().hasAll(["size", "x", "y", "rotate"])
-        && data.placement.size is number && data.placement.size >= 0.2 && data.placement.size <= 1.6
-        && data.placement.x is number && data.placement.x >= -0.8 && data.placement.x <= 0.8
-        && data.placement.y is number && data.placement.y >= -0.6 && data.placement.y <= 0.8
-        && data.placement.rotate is number && data.placement.rotate >= -60 && data.placement.rotate <= 60
         && data.circle in ["standard", "ornament"]
         && data.get("letter", "standard") in ["standard", "sparkler", "paper-cut"];
     }

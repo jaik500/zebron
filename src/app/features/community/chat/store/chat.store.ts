@@ -401,6 +401,11 @@ export const ChatStore = signalStore(
   }
 },
 
+      /** Clears the list's error after it was shown another way (e.g. a toast). */
+      clearError(): void {
+        patchState(store, { error: null });
+      },
+
 
       // ============================================================
       // SEND TEXT MESSAGE

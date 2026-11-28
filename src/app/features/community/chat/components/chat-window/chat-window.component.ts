@@ -39,6 +39,11 @@ import {
 
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { MatDialog } from '@angular/material/dialog';
+import { HotToastService } from '@ngxpert/hot-toast';
+import { ChatPrivacyService } from '../../services/chat-privacy.service';
+import { NewChatService } from '../../services/new-chat.service';
+import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-dialog.component';
 @Component({
   selector: 'app-chat-window',
   standalone: true,
@@ -171,6 +176,36 @@ import { MatInputModule } from '@angular/material/input';
 >
   <mat-icon>videocam</mat-icon>
 </button>
+
+          <!-- More: block this person, message settings -->
+          <button
+            mat-icon-button
+            type="button"
+            aria-label="More options"
+            title="More options"
+            class="shrink-0 !text-gray-700 hover:!bg-gray-100"
+            [matMenuTriggerFor]="chatOptionsMenu"
+          >
+            <mat-icon>more_vert</mat-icon>
+          </button>
+          <mat-menu #chatOptionsMenu="matMenu" xPosition="before">
+            @if (otherParticipant()?.userId; as otherId) {
+              <button mat-menu-item type="button" (click)="toggleBlock(otherId, otherParticipant()?.displayName ?? 'this person')">
+                <mat-icon [class.text-rose-600]="!privacy.isBlocked(otherId)">{{ privacy.isBlocked(otherId) ? 'lock_open' : 'block' }}</mat-icon>
+                <span [class.text-rose-700]="!privacy.isBlocked(otherId)">
+                  {{ privacy.isBlocked(otherId) ? 'Unblock' : 'Block' }} {{ otherParticipant()?.displayName || 'this person' }}
+                </span>
+              </button>
+            }
+            <button mat-menu-item type="button" (click)="openMessageSettings()">
+              <mat-icon>settings</mat-icon>
+              <span>Message settings</span>
+            </button>
+            <button mat-menu-item type="button" (click)="startNewChat()">
+              <mat-icon>edit_square</mat-icon>
+              <span>New message</span>
+            </button>
+          </mat-menu>
         </header>
 
 
@@ -1568,6 +1603,38 @@ export class ChatWindowComponent
   // ==============================================================
   // PARTICIPANT
   // ==============================================================
+
+  // ==============================================================
+  // BLOCK, MESSAGE SETTINGS, NEW MESSAGE
+  // ==============================================================
+
+  protected readonly privacy = inject(ChatPrivacyService);
+  private readonly newChat = inject(NewChatService);
+  private readonly settingsDialog = inject(MatDialog);
+  private readonly toaster = inject(HotToastService);
+  private readonly loadPrivacy = void this.privacy.load();
+
+  async toggleBlock(userId: string, name: string): Promise<void> {
+    try {
+      if (this.privacy.isBlocked(userId)) {
+        await this.privacy.unblock(userId);
+        this.toaster.success(`${name} can message you again.`);
+      } else {
+        await this.privacy.block(userId);
+        this.toaster.success(`${name} is blocked. They can't send you messages.`);
+      }
+    } catch (error) {
+      this.toaster.error(error instanceof Error ? error.message : 'Could not change the block.');
+    }
+  }
+
+  openMessageSettings(): void {
+    this.settingsDialog.open(ChatPrivacyDialogComponent, { width: '30rem', maxWidth: 'calc(100vw - 2rem)' });
+  }
+
+  startNewChat(): void {
+    void this.newChat.choose();
+  }
 
   otherParticipant() {
     const conversation =

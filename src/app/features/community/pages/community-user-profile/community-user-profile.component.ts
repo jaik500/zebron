@@ -333,6 +333,17 @@ import { AuthService } from '../../../../core/services/auth.service';
                    ================================================= -->
               @if (!isCurrentUser(communityUser.id)) {
 
+                <div class="flex shrink-0 flex-wrap items-center gap-2">
+                <!-- Message: opens (or starts) a chat with this member -->
+                <a
+                  routerLink="/community/chat"
+                  [queryParams]="{ to: communityUser.id }"
+                  class="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border border-white/50 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white/40"
+                >
+                  <mat-icon class="!m-0 !h-5 !w-5 !text-[20px]" aria-hidden="true">chat</mat-icon>
+                  Message
+                </a>
+
                 <button
                   type="button"
                   (click)="toggleFollow(communityUser.id)"
@@ -390,6 +401,7 @@ import { AuthService } from '../../../../core/services/auth.service';
                   }
 
                 </button>
+                </div>
 
               } @else {
 

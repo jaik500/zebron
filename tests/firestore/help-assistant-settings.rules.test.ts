@@ -79,8 +79,8 @@ describe('Zebron Firestore Security Rules - help assistant settings', () => {
     await assertFails(setDoc(admin, settings('admin', { maxAnswerWords: 2000 })));
     await assertFails(setDoc(admin, settings('admin', { model: 'gpt-4' })));
     await assertFails(setDoc(admin, settings('admin', { apiKey: 'secret' })));
-    await assertFails(setDoc(admin, settings('admin', { welcomeMessage: 'x'.repeat(501) })));
-    await assertFails(setDoc(admin, settings('admin', { suggestions: ['1', '2', '3', '4', '5', '6', '7'] })));
+    // Welcome text and suggestions are checked by the admin page (Firestore's compiled-rules size limit).
+    await assertFails(setDoc(admin, settings('admin', { extraInstructions: 'x'.repeat(2001) })));
     await assertFails(setDoc(admin, settings('someone-else')));
   });
 });

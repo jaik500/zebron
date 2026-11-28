@@ -16,6 +16,10 @@ import {
   ChatStore,
 } from '../../store/chat.store';
 
+import { MatDialog } from '@angular/material/dialog';
+import { NewChatService } from '../../services/new-chat.service';
+import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-dialog.component';
+
 
 @Component({
   selector: 'app-chat-list',
@@ -55,17 +59,28 @@ import {
           </p>
         </div>
 
+        <div class="flex items-center">
+        <button
+          mat-icon-button
+          type="button"
+          aria-label="Message settings"
+          title="Message settings"
+          (click)="openSettings()"
+        >
+          <mat-icon>settings</mat-icon>
+        </button>
         <button
           mat-icon-button
           type="button"
           aria-label="Start a new conversation"
           matTooltip="New conversation"
-          (click)="newConversation.emit()"
+          (click)="startNew()"
         >
           <mat-icon>
             edit
           </mat-icon>
         </button>
+        </div>
 
       </header>
 
@@ -145,7 +160,7 @@ import {
             mat-stroked-button
             type="button"
             class="mt-4"
-            (click)="newConversation.emit()"
+            (click)="startNew()"
           >
             <mat-icon>
               add
@@ -262,6 +277,19 @@ export class ChatListComponent {
 
   readonly newConversation =
     output<void>();
+
+  private readonly newChat = inject(NewChatService);
+  private readonly dialog = inject(MatDialog);
+
+  /** The pencil: pick a member and open (or start) the chat with them. */
+  startNew(): void {
+    this.newConversation.emit();
+    void this.newChat.choose();
+  }
+
+  openSettings(): void {
+    this.dialog.open(ChatPrivacyDialogComponent, { width: '30rem', maxWidth: 'calc(100vw - 2rem)' });
+  }
 
 
   otherParticipant(

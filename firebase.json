@@ -1,8 +1,6 @@
 {
   "firestore": {
-    "database": "(default)",
-    "location": "nam5",
-    "rules": "firestore.deploy.rules",
+  "rules": "firestore.deploy.rules",
     "indexes": "firestore.indexes.json",
     "predeploy": [
       "node scripts/build-rules.mjs"

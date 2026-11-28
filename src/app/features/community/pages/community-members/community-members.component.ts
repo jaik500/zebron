@@ -484,6 +484,20 @@ import { MatInputModule } from '@angular/material/input';
                         Profile
                       </a>
 
+                      <a
+                        mat-stroked-button
+                        routerLink="/community/chat"
+                        [queryParams]="{ to: member.id }"
+                        class="!min-w-0
+                               !rounded-xl
+                               !border-[#B8D1D3]
+                               !text-[#007979]"
+                        [attr.aria-label]="'Message ' + member.displayName"
+                      >
+                        <mat-icon class="mr-1"> chat </mat-icon>
+                        Message
+                      </a>
+
                       <button
                         mat-flat-button
                         type="button"
