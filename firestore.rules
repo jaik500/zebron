@@ -2608,6 +2608,66 @@ service cloud.firestore {
       }
 
       /*
+       * Photos and a shared resource (community-post.model.ts).
+       * images: at most 4, each a Cloud Storage file the author uploaded
+       * under communityPosts/{authorId}/{postId}/ (storage.rules).
+       * resource: a Zebron resource or course page, or an https link.
+       */
+      function validPostImage(images, i) {
+        return images.size() <= i
+          || (
+            images[i] is map
+            && images[i].keys().hasOnly(["url", "path", "width", "height", "alt"])
+            && images[i].url is string
+            && images[i].url.size() <= 2048
+            && (
+              images[i].url.matches('^https://firebasestorage[.]googleapis[.]com/.*')
+              || images[i].url.matches('^http://(127[.]0[.]0[.]1|localhost):[0-9]+/.*')
+            )
+            && images[i].path is string
+            && images[i].path.matches('^communityPosts/' + request.auth.uid + '/' + postId + '/[^/]+$')
+            && images[i].width is int
+            && images[i].height is int
+            && images[i].get("alt", "") is string
+            && images[i].get("alt", "").size() <= 300
+          );
+      }
+
+      function validPostResource(resource) {
+        return resource == null
+          || (
+            resource is map
+            && resource.keys().hasOnly(["kind", "title", "url", "description", "refId"])
+            && resource.kind in ["resource", "course", "link"]
+            && resource.title is string
+            && resource.title.size() > 0
+            && resource.title.size() <= 200
+            && resource.url is string
+            && resource.url.size() <= 2048
+            && (
+              resource.kind == "link"
+                ? resource.url.matches('^https://[^/@ ]+[.][^/@ ]+(/.*)?$')
+                : resource.url.matches('^/(resources|courses|partner/org/[A-Za-z0-9_-]+/courses)/[A-Za-z0-9_-][A-Za-z0-9_/-]*$')
+            )
+            && resource.get("description", "") is string
+            && resource.get("description", "").size() <= 500
+            && resource.get("refId", "") is string
+            && resource.get("refId", "").size() <= 200
+          );
+      }
+
+      function validPostAttachments(data) {
+        let images = data.get("images", []);
+        return images is list
+          && images.size() <= 4
+          && validPostImage(images, 0)
+          && validPostImage(images, 1)
+          && validPostImage(images, 2)
+          && validPostImage(images, 3)
+          && validPostResource(data.get("resource", null));
+      }
+
+      /*
        * New posts are written by the browser (CommunityPostService).
        * Authors cannot pre-load engagement, ranking or moderation.
        * Organization posts: whoever can see that community (active
@@ -2651,10 +2711,13 @@ service cloud.firestore {
             "trendingScore",
             "organizationId",
             "pollId",
+            "images",
+            "resource",
             "createdAt",
             "updatedAt"
           ])
           && data.authorId == request.auth.uid
+          && validPostAttachments(data)
           && (
             data.get("pollId", null) == null
             || (

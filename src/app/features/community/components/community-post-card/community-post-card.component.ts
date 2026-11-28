@@ -25,6 +25,8 @@ import { CommunityPostActionsService } from '../../services/community-post-actio
 
 import { AuthService } from '../../../../core/services/auth.service';
 import { PollCardComponent } from '../../../../shared/polls/poll-card.component';
+import { PostImagesComponent } from '../post-attachments/post-images.component';
+import { PostResourceCardComponent } from '../post-attachments/post-resource-card.component';
 import { LoggerService } from '../../../../core/services/logger.service';
 
 @Component({
@@ -39,6 +41,8 @@ import { LoggerService } from '../../../../core/services/logger.service';
     MatMenuModule,
     MatTooltipModule,
     PollCardComponent,
+    PostImagesComponent,
+    PostResourceCardComponent,
   ],
 
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -292,6 +296,18 @@ import { LoggerService } from '../../../../core/services/logger.service';
 
         </div>
       </button>
+
+      <!-- Photos and shared resource (outside the button: they open on their own) -->
+      @if (post().images?.length || post().resource) {
+        <div class="flex flex-col gap-3 px-5 pb-4">
+          @if (post().images?.length) {
+            <app-post-images [images]="post().images!" />
+          }
+          @if (post().resource; as resource) {
+            <app-post-resource-card [resource]="resource" />
+          }
+        </div>
+      }
 
       <!-- Poll (outside the button so voting doesn't open the post) -->
       @if (post().pollId) {

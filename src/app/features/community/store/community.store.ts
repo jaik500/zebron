@@ -18,6 +18,8 @@ import { AuthService } from '../../../core/services/auth.service';
 import {
   CommunityPost,
   CommunityPostAuthor,
+  CommunityPostImage,
+  CommunityPostResource,
 } from '../models/community-post.model';
 
 import { CommunityTopic } from '../models/community-topic.model';
@@ -2162,6 +2164,12 @@ const selectFeedMode =
 
         pollId?: string;
 
+        /** Photos already uploaded for this post id (CommunityPostImageService). */
+        images?: CommunityPostImage[];
+
+        /** A shared Zebron resource, course or web link. */
+        resource?: CommunityPostResource;
+
       }): Promise<string | null> => {
 
         const currentUser =
@@ -2283,6 +2291,8 @@ const selectFeedMode =
               ...(input.id ? { id: input.id } : {}),
 
               ...(input.pollId ? { pollId: input.pollId } : {}),
+              ...(input.images?.length ? { images: input.images } : {}),
+              ...(input.resource ? { resource: input.resource } : {}),
 
             });
 

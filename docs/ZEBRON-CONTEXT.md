@@ -4,7 +4,7 @@ Give this file to an AI assistant (or a new developer) at the start of any
 work on Zebron. It explains what Zebron is, how it is built, where things
 live, the rules every change follows, and how we work together.
 
-- **Last updated:** 28 November 2026 (guide edition 170)
+- **Last updated:** 28 November 2026 (guide edition 171)
 - **Also in the Knowledge Center** as "Zebron platform overview for the team" (support and developers), and introduced on the Internal Blog in "How Zebron works: one page for the whole team" (`scripts/seed-blog-zebron-context.mjs`).
 - **Keep it current:** when a change makes anything here wrong (a new
   application, folder, collection, function, rule or way of working), update
@@ -365,6 +365,7 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
 - Show matching / Filter out: `shared/list-filter/` (`ListFilter` per page via `providers`, `[zbFilterValue]` adds a filter button after a value and leaves right-click alone, `<zb-filter-chips>`). On in Admin → Resources, Manage courses, /resources, /jobs. Article `list-filters-show-matching`.
 - Installable organization apps: `shared/app-install/` (`installable-apps.ts` shared with `server.ts`, which serves `/apps/{orgId}/{appKey}/manifest.webmanifest`; `AppInstallService.use()/install()`; help dialog). Partner Dashboard first (⋮ → Install app). App icon `appIconUrl/appIconPath` on the branding doc, made from the logo. Article `installing-organization-apps`.
 - Admin → Learning activity (`/admin/learning-activity`, platform admins): live `onSnapshot` on the `courseProgress` collection group, `quizResults` and `certificates` (newest 1000/500/300); summary numbers, period/organization filters, list-filter, CSV. Rules: `{path=**}/courseProgress` list and `certificates` list for platform admins; index override `courseProgress.updatedAt`. Article `admin-learning-activity`.
+- Community post photos and resources: `features/community/components/post-attachments/` (up to 4 photos in Storage `communityPosts/{uid}/{postId}/`, shrunk in the browser; one `resource` card: Zebron resource, course or https link). Rules `validPostAttachments()` (firestore) and the `communityPosts` storage match. Article `community-photos-and-resources`.
 - Firestore list rules must be provable from the query's filters: keep them to tests like `request.auth.uid in resource.data.participantIds` (no `is list` type checks), or the whole query is refused. Community chat's `communityConversations` list rule was fixed this way (28 Nov 2026).
 - Text on phones: `src/styles/_mobile-type.scss` makes text larger below 768 px everywhere (text-xs 13 px, text-sm 15 px, body and form fields 16 px). Use `text-xs`/`text-sm`, not `text-[11px]`.
 - Page titles via `PageTitleService` (route data `header`, or

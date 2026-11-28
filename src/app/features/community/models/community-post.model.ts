@@ -82,6 +82,12 @@ export interface CommunityPost {
    */
   mediaUrls?: string[];
 
+  /** Photos in the post (at most 4), shown under the text. */
+  images?: CommunityPostImage[];
+
+  /** A shared resource: a Zebron resource or course, or a web link. */
+  resource?: CommunityPostResource;
+
 
   // ==========================================================
   // TAGS
@@ -236,3 +242,37 @@ export interface CommunityPostAuthor {
   website?: string;
 }
 
+// ============================================================
+// ATTACHMENTS: PHOTOS AND A SHARED RESOURCE
+// ============================================================
+
+/**
+ * A photo in a post. Stored in Cloud Storage at
+ * communityPosts/{authorId}/{postId}/{file}; shrunk in the browser to at
+ * most 1600 px a side (which also drops camera data such as location).
+ */
+export interface CommunityPostImage {
+  url: string;
+  path: string;
+  width: number;
+  height: number;
+  /** Describes the photo for screen readers. */
+  alt?: string;
+}
+
+/**
+ * resource: from Zebron's Resource directory (/resources/{slug})
+ * course:   a Zebron or organization course
+ * link:     any https web page
+ */
+export type CommunityPostResourceKind = 'resource' | 'course' | 'link';
+
+export interface CommunityPostResource {
+  kind: CommunityPostResourceKind;
+  title: string;
+  /** A Zebron path (/resources/…, /courses/…, /partner/org/…/courses/…) or an https address. */
+  url: string;
+  description?: string;
+  /** Id of the Zebron resource or course. */
+  refId?: string;
+}

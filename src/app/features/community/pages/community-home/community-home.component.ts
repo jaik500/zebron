@@ -51,6 +51,7 @@ import {
 
 import {
   CommunityPostComposerComponent,
+  CommunityPostComposerData,
 } from '../../components/community-post-composer/community-post-composer.component';
 
 import {
@@ -913,6 +914,7 @@ import { CommunityScopeService } from '../../services/community-scope.service';
                     type="button"
                     class="!text-[#007979]
                            hover:!bg-[#E5F4F4]"
+                    (click)="openPostComposer({ startWith: 'photo' })"
                   >
 
                     <mat-icon>
@@ -929,6 +931,7 @@ import { CommunityScopeService } from '../../services/community-scope.service';
                     type="button"
                     class="!text-[#007979]
                            hover:!bg-[#E5F4F4]"
+                    (click)="openPostComposer({ startWith: 'resource' })"
                   >
 
                     <mat-icon>
@@ -1769,7 +1772,7 @@ export class CommunityHomeComponent
   }
 
 
-  openPostComposer(data?: { title?: string; content?: string; tags?: string[]; withPoll?: boolean }): void {
+  openPostComposer(data?: CommunityPostComposerData): void {
 
     this.dialog.open(
       CommunityPostComposerComponent,

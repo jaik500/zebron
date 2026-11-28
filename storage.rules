@@ -7,6 +7,7 @@ rules_version = '2';
 // upload and download.
 //
 // Paths in use:
+//   communityPosts/{authorId}/{postId}/{file}           photos in Community posts
 //   communityChat/{conversationId}/attachments/{file}   chat attachments
 //   organizations/{organizationId}/business-documents/{businessId}/{file}
 //                                                       an organization's Business Operations documents
@@ -52,6 +53,28 @@ service firebase.storage {
               )
             )
         );
+    }
+
+    // ------------------------------------------------------------
+    // COMMUNITY POST PHOTOS
+    // ------------------------------------------------------------
+    // communityPosts/{authorId}/{postId}/{file}: photos in Community
+    // posts, shrunk in the browser (CommunityPostImageService). Posts show
+    // them through their download address; signed-in people may also read
+    // them directly. Only the author uploads (images up to 2 MB) and
+    // removes them; platform administrators can remove them too.
+    match /communityPosts/{authorId}/{postId}/{fileName} {
+      allow read: if signedIn();
+
+      allow create: if signedIn()
+        && request.auth.uid == authorId
+        && request.resource.size > 0
+        && request.resource.size <= 2 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp)');
+
+      allow update: if false;
+
+      allow delete: if signedIn() && (request.auth.uid == authorId || isPlatformAdmin());
     }
 
     // ------------------------------------------------------------

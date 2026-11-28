@@ -1,8 +1,13 @@
 import {
+  AfterViewInit,
   ChangeDetectionStrategy,
+  ChangeDetectorRef,
   Component,
+  DestroyRef,
+  ElementRef,
   inject,
   signal,
+  viewChild,
 } from '@angular/core';
 
 import { FormsModule } from '@angular/forms';
@@ -13,6 +18,7 @@ import {
 
 import {
   MAT_DIALOG_DATA,
+  MatDialog,
   MatDialogModule,
   MatDialogRef,
 } from '@angular/material/dialog';
@@ -24,6 +30,8 @@ export interface CommunityPostComposerData {
   tags?: string[];
   /** Open with the poll section ready (the feed's Poll button). */
   withPoll?: boolean;
+  /** The feed's Photo or Resource button: open the photo chooser or the resource picker at once. */
+  startWith?: 'photo' | 'resource';
 }
 
 import {
@@ -60,6 +68,21 @@ import { PollDraft, emptyPollDraft, pollDraftProblems } from '../../../../shared
 import { PollService } from '../../../../shared/polls/poll.service';
 import { CommunityPostService } from '../../services/community-post.service';
 import { CommunityScopeService } from '../../services/community-scope.service';
+import { CommunityPostImage, CommunityPostResource } from '../../models/community-post.model';
+import { CommunityPostImageService } from '../post-attachments/community-post-image.service';
+import { PostResourceCardComponent } from '../post-attachments/post-resource-card.component';
+import { ResourcePickerDialogComponent } from '../post-attachments/resource-picker-dialog.component';
+import { MAX_POST_IMAGES, POST_IMAGE_ALT_MAX, POST_IMAGE_TYPES } from '../post-attachments/post-attachments';
+
+/** A photo picked in the composer, shrunk and waiting to be uploaded on Publish. */
+interface DraftPhoto {
+  key: number;
+  blob: Blob;
+  width: number;
+  height: number;
+  previewUrl: string;
+  alt: string;
+}
 
 
 @Component({
@@ -76,6 +99,7 @@ import { CommunityScopeService } from '../../services/community-scope.service';
     MatProgressSpinnerModule,
     MatSelectModule,
     PollEditorComponent,
+    PostResourceCardComponent,
   ],
 
   template: `
@@ -294,6 +318,88 @@ import { CommunityScopeService } from '../../services/community-scope.service';
             </mat-hint>
 
           </mat-form-field>
+
+
+          <!-- ================================================== -->
+          <!-- PHOTOS AND RESOURCE (optional) -->
+          <!-- ================================================== -->
+
+          <input
+            #photoInput
+            type="file"
+            class="hidden"
+            multiple
+            [accept]="photoTypes"
+            (change)="addPhotos($event)"
+          />
+
+          @if (photos().length) {
+            <section class="min-w-0" aria-label="Photos">
+              <ul class="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                @for (photo of photos(); track photo.key; let index = $index) {
+                  <li class="min-w-0">
+                    <div class="relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50">
+                      <img [src]="photo.previewUrl" alt="" class="aspect-square w-full object-cover" />
+                      <button
+                        type="button"
+                        (click)="removePhoto(photo.key)"
+                        class="absolute right-1 top-1 inline-flex h-7 w-7 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/80"
+                        [attr.aria-label]="'Remove photo ' + (index + 1)"
+                      >
+                        <mat-icon class="!h-4 !w-4 !text-[16px]">close</mat-icon>
+                      </button>
+                    </div>
+                    <input
+                      type="text"
+                      [value]="photo.alt"
+                      (input)="setAlt(photo.key, $any($event.target).value)"
+                      [attr.maxlength]="altMax"
+                      placeholder="Describe it (alt text)"
+                      [attr.aria-label]="'Description of photo ' + (index + 1) + ' for screen readers'"
+                      class="mt-1 h-8 w-full rounded-md border border-slate-300 px-2 text-xs outline-none focus:border-[#087F80] focus:ring-2 focus:ring-[#087F80]/20"
+                    />
+                  </li>
+                }
+              </ul>
+            </section>
+          }
+
+          @if (preparingPhotos()) {
+            <p class="flex items-center gap-2 text-xs text-slate-500" role="status">
+              <mat-spinner diameter="14"></mat-spinner>
+              Preparing photos…
+            </p>
+          }
+
+          @if (resource(); as shared) {
+            <app-post-resource-card
+              [resource]="shared"
+              [removable]="true"
+              (remove)="resource.set(null)"
+            />
+          }
+
+          <div class="flex flex-wrap items-center gap-1">
+            <button
+              type="button"
+              class="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-sm font-semibold text-[#087F80] hover:bg-[#E5F4F4] disabled:cursor-not-allowed disabled:opacity-50"
+              [disabled]="photos().length >= maxPhotos || saving() || preparingPhotos()"
+              (click)="choosePhotos()"
+            >
+              <mat-icon class="!h-5 !w-5 !text-xl !leading-none">image</mat-icon>
+              {{ photos().length ? 'Add more photos' : 'Add photos' }}
+              <span class="text-xs font-normal text-slate-500">({{ photos().length }}/{{ maxPhotos }})</span>
+            </button>
+            <button
+              type="button"
+              class="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-sm font-semibold text-[#087F80] hover:bg-[#E5F4F4] disabled:opacity-50"
+              [disabled]="saving()"
+              (click)="openResourcePicker()"
+            >
+              <mat-icon class="!h-5 !w-5 !text-xl !leading-none">link</mat-icon>
+              {{ resource() ? 'Change resource' : 'Share a resource' }}
+            </button>
+          </div>
 
 
           <!-- ================================================== -->
@@ -643,7 +749,7 @@ import { CommunityScopeService } from '../../services/community-scope.service';
 
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class CommunityPostComposerComponent {
+export class CommunityPostComposerComponent implements AfterViewInit {
 
   // ============================================================
   // DEPENDENCIES
@@ -708,6 +814,96 @@ export class CommunityPostComposerComponent {
     this.pollDraft.set(emptyPollDraft());
   }
 
+  // ============================================================
+  // PHOTOS AND RESOURCE
+  // ============================================================
+
+  private readonly imageService = inject(CommunityPostImageService);
+  private readonly dialog = inject(MatDialog);
+  private readonly changeDetector = inject(ChangeDetectorRef);
+  private readonly photoInput = viewChild<ElementRef<HTMLInputElement>>('photoInput');
+
+  readonly photoTypes = POST_IMAGE_TYPES.join(',');
+  readonly maxPhotos = MAX_POST_IMAGES;
+  readonly altMax = POST_IMAGE_ALT_MAX;
+  readonly photos = signal<DraftPhoto[]>([]);
+  readonly preparingPhotos = signal(false);
+  readonly resource = signal<CommunityPostResource | null>(null);
+  private photoKey = 0;
+
+  constructor() {
+    // Free the photo previews when the composer closes.
+    inject(DestroyRef).onDestroy(() => this.photos().forEach((photo) => URL.revokeObjectURL(photo.previewUrl)));
+  }
+
+  ngAfterViewInit(): void {
+    // Opened from the feed's Photo or Resource button.
+    if (this.startingText?.startWith === 'photo') {
+      this.choosePhotos();
+    } else if (this.startingText?.startWith === 'resource') {
+      setTimeout(() => this.openResourcePicker());
+    }
+  }
+
+  choosePhotos(): void {
+    this.photoInput()?.nativeElement.click();
+  }
+
+  async addPhotos(event: Event): Promise<void> {
+    const input = event.target as HTMLInputElement;
+    const files = Array.from(input.files ?? []);
+    input.value = '';
+    const room = this.maxPhotos - this.photos().length;
+    if (!files.length || room <= 0) return;
+    if (files.length > room) {
+      this.toast.info(`Only ${this.maxPhotos} photos fit in one post; the first ${room} were added.`);
+    }
+    this.preparingPhotos.set(true);
+    try {
+      for (const file of files.slice(0, room)) {
+        try {
+          const prepared = await this.imageService.prepare(file);
+          this.photos.update((list) => [...list, { ...prepared, key: ++this.photoKey, alt: '' }]);
+        } catch (error) {
+          this.toast.error(error instanceof Error ? `${file.name}: ${error.message}` : `${file.name} could not be added.`);
+        }
+      }
+    } finally {
+      this.preparingPhotos.set(false);
+    }
+  }
+
+  removePhoto(key: number): void {
+    const photo = this.photos().find((item) => item.key === key);
+    if (photo) URL.revokeObjectURL(photo.previewUrl);
+    this.photos.update((list) => list.filter((item) => item.key !== key));
+  }
+
+  setAlt(key: number, alt: string): void {
+    this.photos.update((list) => list.map((item) => (item.key === key ? { ...item, alt: alt.slice(0, this.altMax) } : item)));
+  }
+
+  openResourcePicker(): void {
+    this.dialog
+      .open(ResourcePickerDialogComponent, {
+        data: { organizationId: this.scope.organizationId() },
+        width: '36rem',
+        maxWidth: 'calc(100vw - 2rem)',
+        autoFocus: 'dialog',
+      })
+      .afterClosed()
+      .subscribe((picked: CommunityPostResource | undefined) => {
+        if (!picked) return;
+        this.resource.set(picked);
+        // A resource shared on its own: start the title from it.
+        if (!this.title.trim()) {
+          this.title = picked.title.slice(0, 150);
+        }
+        this.changeDetector.markForCheck();
+      });
+  }
+
+
 
   // ============================================================
   // PUBLISH
@@ -749,6 +945,8 @@ export class CommunityPostComposerComponent {
 
     this.saving.set(true);
 
+    // Photos uploaded during this attempt (removed again if the post isn't created).
+    let uploadedImages: CommunityPostImage[] = [];
 
     try {
 
@@ -932,6 +1130,12 @@ export class CommunityPostComposerComponent {
       let newPostId: string | undefined;
       let pollId: string | undefined;
 
+      // Photos are stored under the post's id, so it is chosen now.
+      const photos = this.photos();
+      if (photos.length) {
+        newPostId = this.postService.newPostId();
+      }
+
       if (pollDraft) {
         const problems = pollDraftProblems(pollDraft);
 
@@ -940,7 +1144,7 @@ export class CommunityPostComposerComponent {
           return;
         }
 
-        newPostId = this.postService.newPostId();
+        newPostId ??= this.postService.newPostId();
         pollId = await this.pollService.create(
           {
             type: 'community',
@@ -954,6 +1158,15 @@ export class CommunityPostComposerComponent {
             createdBy: firebaseUser?.uid ?? communityUser.id,
             createdByName: author.displayName,
           },
+        );
+      }
+
+      // Photos: uploaded now, under the post's id (storage.rules).
+      if (photos.length && newPostId) {
+        uploadedImages = await this.imageService.upload(
+          firebaseUser?.uid ?? communityUser.id,
+          newPostId,
+          photos,
         );
       }
 
@@ -976,8 +1189,20 @@ export class CommunityPostComposerComponent {
 
           author,
 
-          ...(newPostId && pollId
-            ? { id: newPostId, pollId }
+          ...(newPostId
+            ? { id: newPostId }
+            : {}),
+
+          ...(pollId
+            ? { pollId }
+            : {}),
+
+          ...(uploadedImages.length
+            ? { images: uploadedImages }
+            : {}),
+
+          ...(this.resource()
+            ? { resource: this.resource()! }
             : {}),
 
         });
@@ -985,6 +1210,12 @@ export class CommunityPostComposerComponent {
       // The post was refused: remove its poll so no orphan is left behind.
       if (!postId && pollId) {
         await this.pollService.remove(pollId).catch(() => undefined);
+      }
+
+      // Same for its photos.
+      if (!postId && uploadedImages.length) {
+        await this.imageService.remove(uploadedImages);
+        uploadedImages = [];
       }
 
 
@@ -1001,6 +1232,10 @@ export class CommunityPostComposerComponent {
       }
 
     } catch (error) {
+
+      if (uploadedImages.length) {
+        await this.imageService.remove(uploadedImages);
+      }
 
       this.logger.error(
         'Failed to publish community post',

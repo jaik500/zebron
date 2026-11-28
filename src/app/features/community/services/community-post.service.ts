@@ -28,7 +28,10 @@ import { CommunityScopeService } from './community-scope.service';
 import {
   CommunityPost,
   CommunityPostAuthor,
+  CommunityPostImage,
+  CommunityPostResource,
 } from '../models/community-post.model';
+import { MAX_POST_IMAGES, cleanResource } from '../components/post-attachments/post-attachments';
 
 import {
   CommunitySortMode,
@@ -108,6 +111,12 @@ export interface CreateCommunityPostInput {
 
   /** Poll attached to the post (polls/{pollId}). */
   pollId?: string;
+
+  /** Photos already uploaded for this post (needs id: their files are under it). */
+  images?: CommunityPostImage[];
+
+  /** A shared Zebron resource, course or web link. */
+  resource?: CommunityPostResource;
 }
 
 
@@ -1727,6 +1736,25 @@ private findDocumentSnapshot(
 
 
     // ==========================================================
+    // ATTACHMENTS
+    // ==========================================================
+
+    const images =
+      (input.images ?? []).slice(0, MAX_POST_IMAGES);
+    if (images.length && !input.id) {
+      throw new Error(
+        'A post with photos needs its id chosen first (newPostId).',
+      );
+    }
+    const resource =
+      input.resource ? cleanResource(input.resource) : null;
+    if (input.resource && !resource) {
+      throw new Error(
+        'The shared resource is not a valid Zebron page or https web address.',
+      );
+    }
+
+    // ==========================================================
     // FIRESTORE DOCUMENT
     // ==========================================================
 
@@ -1787,6 +1815,14 @@ private findDocumentSnapshot(
 
       ...(input.pollId
         ? { pollId: input.pollId }
+        : {}),
+
+      // Photos and a shared resource (firestore.rules checks both).
+      ...(images.length
+        ? { images }
+        : {}),
+      ...(resource
+        ? { resource }
         : {}),
 
       createdAt:

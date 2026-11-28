@@ -31,6 +31,8 @@ import { CommunityPostActionsService } from '../../services/community-post-actio
 import { CommunityPostService } from '../../services/community-post.service';
 import { CommunityPostDialogMode } from '../../components/community-post-dialog/community-post-dialog.component';
 import { PollCardComponent } from '../../../../shared/polls/poll-card.component';
+import { PostImagesComponent } from '../../components/post-attachments/post-images.component';
+import { PostResourceCardComponent } from '../../components/post-attachments/post-resource-card.component';
 
 @Component({
   selector: 'app-community-post-detail',
@@ -51,6 +53,8 @@ import { PollCardComponent } from '../../../../shared/polls/poll-card.component'
 
     CommunityCommentComponent,
     PollCardComponent,
+    PostImagesComponent,
+    PostResourceCardComponent,
   ],
 
   template: `
@@ -448,6 +452,20 @@ import { PollCardComponent } from '../../../../shared/polls/poll-card.component'
               >
                 {{ post.content }}
               </div>
+
+              <!-- Photos and shared resource -->
+
+              @if (post.images?.length) {
+                <div class="mt-5">
+                  <app-post-images [images]="post.images!" />
+                </div>
+              }
+
+              @if (post.resource; as resource) {
+                <div class="mt-4">
+                  <app-post-resource-card [resource]="resource" />
+                </div>
+              }
 
               <!-- Poll -->
 
