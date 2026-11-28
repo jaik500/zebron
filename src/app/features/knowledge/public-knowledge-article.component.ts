@@ -54,13 +54,23 @@ import { PUBLIC_KNOWLEDGE_TYPE_LABELS, PublicKnowledgeService } from './public-k
   template: `
     <div class="min-h-screen bg-slate-50 pt-16">
       <header class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f]">
-        <div class="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-3 px-4 py-2 sm:px-6">
-          <a mat-stroked-button class="!border-white/40 !text-white" routerLink="/knowledge">
+        <!-- Phones: one row, the back arrow alone on the left; Like and ⋮ on the right
+             (Share and PDF move into ⋮). Larger screens: the full buttons. -->
+        <div class="mx-auto flex max-w-4xl items-center justify-between gap-3 px-2 py-2 sm:flex-wrap sm:px-6">
+          <a
+            routerLink="/knowledge"
+            class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 sm:hidden"
+            [attr.aria-label]="'Back to the Knowledge Center' | t"
+            [title]="'Knowledge Center' | t"
+          >
+            <mat-icon aria-hidden="true">arrow_back</mat-icon>
+          </a>
+          <a mat-stroked-button class="!border-white/40 !text-white max-sm:!hidden" routerLink="/knowledge">
             <mat-icon>arrow_back</mat-icon>
             {{ 'Knowledge Center' | t }}
           </a>
           @if (article(); as current) {
-            <div class="flex flex-wrap items-center gap-2">
+            <div class="flex items-center gap-2 sm:flex-wrap">
               <button
                 mat-stroked-button
                 type="button"
@@ -78,7 +88,7 @@ import { PUBLIC_KNOWLEDGE_TYPE_LABELS, PublicKnowledgeService } from './public-k
                 }
               </button>
 
-              <button mat-stroked-button type="button" class="!border-white/40 !text-white" [matMenuTriggerFor]="shareMenu">
+              <button mat-stroked-button type="button" class="!border-white/40 !text-white max-sm:!hidden" [matMenuTriggerFor]="shareMenu">
                 <mat-icon>share</mat-icon>
                 {{ 'Share' | t }}
               </button>
@@ -102,9 +112,30 @@ import { PUBLIC_KNOWLEDGE_TYPE_LABELS, PublicKnowledgeService } from './public-k
                   </button>
                 }
               </mat-menu>
+              <!-- The same choices as a submenu of ⋮ (phones). -->
+              <mat-menu #shareSubmenu="matMenu">
+                <button mat-menu-item type="button" (click)="shareInCommunity(current)">
+                  <mat-icon>forum</mat-icon>
+                  <span>{{ 'Share in Community' | t }}</span>
+                </button>
+                <button mat-menu-item type="button" (click)="copyLink()">
+                  <mat-icon>link</mat-icon>
+                  <span>{{ 'Copy link' | t }}</span>
+                </button>
+                <a mat-menu-item [href]="emailLink(current)">
+                  <mat-icon>mail</mat-icon>
+                  <span>{{ 'Send by email' | t }}</span>
+                </a>
+                @if (canNativeShare) {
+                  <button mat-menu-item type="button" (click)="nativeShare(current)">
+                    <mat-icon>ios_share</mat-icon>
+                    <span>{{ 'More options…' | t }}</span>
+                  </button>
+                }
+              </mat-menu>
 
               @if (current.downloadable) {
-                <button mat-stroked-button type="button" class="!border-white/40 !text-white" (click)="download(current)">
+                <button mat-stroked-button type="button" class="!border-white/40 !text-white max-sm:!hidden" (click)="download(current)">
                   <mat-icon>download</mat-icon>
                   {{ 'PDF' | t }}
                 </button>
@@ -114,6 +145,17 @@ import { PUBLIC_KNOWLEDGE_TYPE_LABELS, PublicKnowledgeService } from './public-k
                 <mat-icon>more_vert</mat-icon>
               </button>
               <mat-menu #moreMenu="matMenu" xPosition="before">
+                <!-- Phones: Share and PDF live here instead of in the header. -->
+                <button mat-menu-item type="button" class="sm:!hidden" [matMenuTriggerFor]="shareSubmenu">
+                  <mat-icon>share</mat-icon>
+                  <span>{{ 'Share' | t }}</span>
+                </button>
+                @if (current.downloadable) {
+                  <button mat-menu-item type="button" class="sm:!hidden" (click)="download(current)">
+                    <mat-icon>download</mat-icon>
+                    <span>{{ 'Download PDF' | t }}</span>
+                  </button>
+                }
                 <button mat-menu-item type="button" (click)="copyLink()">
                   <mat-icon>link</mat-icon>
                   <span>{{ 'Copy link' | t }}</span>
@@ -128,11 +170,12 @@ import { PUBLIC_KNOWLEDGE_TYPE_LABELS, PublicKnowledgeService } from './public-k
         </div>
       </header>
 
-      <main class="mx-auto max-w-4xl px-4 py-6 sm:px-6">
+      <!-- Phones: the article uses the full width (no side margins, no card edges). -->
+      <main class="mx-auto max-w-4xl py-0 sm:px-6 sm:py-6">
         @if (loading()) {
-          <p class="text-center text-sm text-gray-500">{{ 'Loading article…' | t }}</p>
+          <p class="py-6 text-center text-sm text-gray-500">{{ 'Loading article…' | t }}</p>
         } @else if (article(); as current) {
-          <article class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
+          <article class="border-b border-gray-200 bg-white px-4 py-5 sm:rounded-xl sm:border sm:p-8 sm:shadow-sm">
             <div class="flex flex-wrap items-center gap-2 text-xs">
               <span class="rounded-full bg-sky-50 px-2 py-0.5 font-semibold text-sky-800">Zebron</span>
               <span class="rounded-full bg-gray-100 px-2 py-0.5 text-gray-700">{{ typeLabel() | t }}</span>
@@ -141,7 +184,7 @@ import { PUBLIC_KNOWLEDGE_TYPE_LABELS, PublicKnowledgeService } from './public-k
               }
             </div>
 
-            <h1 class="mt-3 text-3xl font-bold text-gray-900">{{ current.title }}</h1>
+            <h1 class="mt-3 text-2xl font-bold text-gray-900 sm:text-3xl">{{ current.title }}</h1>
             @if (current.summary) {
               <p class="mt-2 text-lg leading-7 text-gray-600">{{ current.summary }}</p>
             }
@@ -174,7 +217,7 @@ import { PUBLIC_KNOWLEDGE_TYPE_LABELS, PublicKnowledgeService } from './public-k
             </div>
           </article>
         } @else {
-          <div class="rounded-xl border border-dashed border-gray-300 bg-white p-10 text-center">
+          <div class="m-4 rounded-xl border border-dashed border-gray-300 bg-white p-10 text-center sm:m-0">
             <p class="font-semibold text-gray-800">{{ 'This article is not available' | t }}</p>
             <p class="mt-1 text-sm text-gray-500">
               {{ 'It may have been archived, or you may need to sign in to read it.' | t }}

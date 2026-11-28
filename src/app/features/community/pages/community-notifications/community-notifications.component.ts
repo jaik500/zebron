@@ -58,13 +58,14 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                    sm:items-center
                    sm:justify-between"
           >
-            <div>
+            <!-- Phones: breadcrumb on the left, the bell on the far right, no description. -->
+            <div class="flex items-center justify-between gap-3 py-1 sm:block sm:py-0">
               <!-- Breadcrumb -->
 
               <div
                 class=" flex items-center
                        gap-3 text-md
-                       text-white/80 px-13"
+                       text-white/80 sm:px-13"
               >
                 <a routerLink="/community" class="hover:text-white"> Community </a>
 
@@ -81,27 +82,17 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
               <!-- Title -->
 
               <div class="flex items-center gap-2">
+                <!-- Bell: a soft white circle with the icon centred in it. -->
                 <div
-  class="flex h-11 w-11
-         shrink-0
-         items-center
-         justify-center
-         rounded-full
-         bg-[#E5F4F4]"
->
-  <mat-icon
-    class="!m-0
-           !h-5
-           !w-6.3
-           !text-[28px]
-           !leading-4
-           !text-[#007979]"
-  >
-    notifications
-  </mat-icon>
-</div>
+                  class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/15 ring-1 ring-white/30 sm:h-11 sm:w-11 sm:bg-[#E5F4F4] sm:ring-0"
+                  aria-hidden="true"
+                >
+                  <mat-icon class="!m-0 !flex !h-6 !w-6 items-center justify-center !text-[24px] !leading-none !text-white sm:!text-[#007979]">
+                    notifications
+                  </mat-icon>
+                </div>
 
-                <div>
+                <div class="max-sm:hidden">
                   <p
                     class=" text-sm
                            text-white/80
