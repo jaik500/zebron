@@ -9,7 +9,9 @@ import { firestore, firebaseAuth, firebaseStorage } from '../../../core/services
  * organization's owners and administrators choose for their dashboard.
  *
  * Stored at organizations/{organizationId}/settings/branding as
- * { accent, background, logoUrl, logoPath, updatedAt, updatedBy }. The logo file lives
+ * { accent, background, logoUrl, logoPath, appIconUrl, appIconPath, updatedAt, updatedBy }.
+ * appIcon: a 512 × 512 PNG made from the logo when it is uploaded, used as the
+ * icon of the organization's installable apps (shared/app-install). The logo file lives
  * in Cloud Storage at organizations/{organizationId}/branding/{file}.
  * Every active member can read both (the dashboard shows them); only
  * owners, administrators and platform administrators change them (see
@@ -86,15 +88,27 @@ export const LOGO_TYPES = ['image/png', 'image/jpeg', 'image/webp'];
 export const LOGO_MAX_INPUT_BYTES = 5 * 1024 * 1024;
 /** The logo is stored at most this many pixels wide or high. */
 const LOGO_MAX_SIDE = 256;
+/** The installable app's icon: a square PNG this many pixels a side. */
+const APP_ICON_SIZE = 512;
 
 export interface OrganizationBranding {
   accent: string;
   background: string;
   logoUrl: string | null;
   logoPath: string | null;
+  /** Square app icon made from the logo (installable apps), or null. */
+  appIconUrl?: string | null;
+  appIconPath?: string | null;
 }
 
-const DEFAULT_BRANDING: OrganizationBranding = { accent: DEFAULT_ACCENT, background: DEFAULT_BACKGROUND, logoUrl: null, logoPath: null };
+const DEFAULT_BRANDING: OrganizationBranding = {
+  accent: DEFAULT_ACCENT,
+  background: DEFAULT_BACKGROUND,
+  logoUrl: null,
+  logoPath: null,
+  appIconUrl: null,
+  appIconPath: null,
+};
 
 /** Colors that were replaced: organizations that chose them get the replacement. */
 const RENAMED_ACCENTS: Record<string, string> = { indigo: 'cyan', slate: 'brown' };
@@ -131,6 +145,8 @@ export class OrganizationBrandingService {
   readonly logoUrl = signal<string | null>(null);
   /** The page background of the organization last loaded. */
   readonly background = signal<string>(DEFAULT_BACKGROUND);
+  /** The installable app icon of the organization last loaded (null: Zebron's). */
+  readonly appIconUrl = signal<string | null>(null);
 
   /** Organization whose pages are open (its theme is on <html>), or null. */
   private themedOrganizationId: string | null = null;
@@ -143,6 +159,7 @@ export class OrganizationBrandingService {
     this.accent.set(branding.accent);
     this.logoUrl.set(branding.logoUrl);
     this.background.set(branding.background);
+    this.appIconUrl.set(branding.appIconUrl ?? null);
   }
 
   /**
@@ -196,6 +213,8 @@ export class OrganizationBrandingService {
           background: backgroundPreset(typeof data['background'] === 'string' ? data['background'] : null).key,
           logoUrl: typeof data['logoUrl'] === 'string' ? data['logoUrl'] : null,
           logoPath: typeof data['logoPath'] === 'string' ? data['logoPath'] : null,
+          appIconUrl: typeof data['appIconUrl'] === 'string' ? data['appIconUrl'] : null,
+          appIconPath: typeof data['appIconPath'] === 'string' ? data['appIconPath'] : null,
         };
       }
       this.cache.set(organizationId, branding);
@@ -222,6 +241,8 @@ export class OrganizationBrandingService {
       background: branding.background,
       logoUrl: branding.logoUrl,
       logoPath: branding.logoPath,
+      appIconUrl: branding.appIconUrl ?? null,
+      appIconPath: branding.appIconPath ?? null,
       updatedAt: serverTimestamp(),
       updatedBy: user.uid,
     });
@@ -244,7 +265,8 @@ export class OrganizationBrandingService {
 
   /**
    * Shrinks the image to at most 256 px a side, uploads it, records it on
-   * the branding document and removes the previous logo file.
+   * the branding document and removes the previous logo file. Also makes
+   * the square app icon for installable apps from the same picture.
    */
   async uploadLogo(organizationId: string, file: File): Promise<void> {
     if (!LOGO_TYPES.includes(file.type)) {
@@ -260,19 +282,41 @@ export class OrganizationBrandingService {
     const fileRef = ref(firebaseStorage, path);
     await uploadBytes(fileRef, image, { contentType: image.type, cacheControl: 'public, max-age=31536000' });
     const url = await getDownloadURL(fileRef);
+
+    // App icon: best effort, the logo is saved even if this step fails.
+    let appIcon: { url: string; path: string } | null = null;
     try {
-      await this.write(organizationId, { ...current, logoUrl: url, logoPath: path });
+      const icon = await squareAppIcon(file, APP_ICON_SIZE);
+      const iconPath = `organizations/${organizationId}/branding/app-icon-${Date.now()}.png`;
+      const iconRef = ref(firebaseStorage, iconPath);
+      await uploadBytes(iconRef, icon, { contentType: 'image/png', cacheControl: 'public, max-age=31536000' });
+      appIcon = { url: await getDownloadURL(iconRef), path: iconPath };
+    } catch {
+      appIcon = null;
+    }
+
+    try {
+      await this.write(organizationId, {
+        ...current,
+        logoUrl: url,
+        logoPath: path,
+        appIconUrl: appIcon?.url ?? null,
+        appIconPath: appIcon?.path ?? null,
+      });
     } catch (error) {
       await deleteObject(fileRef).catch(() => undefined);
+      await this.deleteFile(appIcon?.path ?? null);
       throw error;
     }
     await this.deleteFile(current.logoPath);
+    await this.deleteFile(current.appIconPath ?? null);
   }
 
   async removeLogo(organizationId: string): Promise<void> {
     const current = await this.loadBranding(organizationId);
-    await this.write(organizationId, { ...current, logoUrl: null, logoPath: null });
+    await this.write(organizationId, { ...current, logoUrl: null, logoPath: null, appIconUrl: null, appIconPath: null });
     await this.deleteFile(current.logoPath);
+    await this.deleteFile(current.appIconPath ?? null);
   }
 
   /** Best effort: an old file left behind is harmless. */
@@ -306,6 +350,39 @@ async function shrinkImage(file: File, maxSide: number): Promise<Blob> {
     const png = await toBlob('image/png');
     if (!png) {
       throw new Error('This browser could not prepare the image.');
+    }
+    return png;
+  } finally {
+    bitmap.close();
+  }
+}
+
+/**
+ * The installable app's icon: the logo centred on white in a square PNG,
+ * kept inside the middle 60% so phones that crop icons to a circle or a
+ * rounded square ("maskable" icons) never cut it.
+ */
+async function squareAppIcon(file: File, size: number): Promise<Blob> {
+  const bitmap = await createImageBitmap(file);
+  try {
+    const canvas = document.createElement('canvas');
+    canvas.width = size;
+    canvas.height = size;
+    const context = canvas.getContext('2d');
+    if (!context) {
+      throw new Error('This browser could not prepare the app icon.');
+    }
+    context.fillStyle = '#ffffff';
+    context.fillRect(0, 0, size, size);
+    const box = size * 0.6;
+    const scale = box / Math.max(bitmap.width, bitmap.height);
+    const width = bitmap.width * scale;
+    const height = bitmap.height * scale;
+    context.imageSmoothingQuality = 'high';
+    context.drawImage(bitmap, (size - width) / 2, (size - height) / 2, width, height);
+    const png = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));
+    if (!png) {
+      throw new Error('This browser could not prepare the app icon.');
     }
     return png;
   } finally {

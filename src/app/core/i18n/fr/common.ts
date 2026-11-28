@@ -264,4 +264,17 @@ export const FR_COMMON: Readonly<Record<string, string>> = {
   'Program': 'Programme',
   'Topic': 'Sujet',
   'Author': 'Auteur',
+  // Installable organization apps (shared/app-install)
+  'Install app': 'Installer l\'application',
+  'Install {0}': 'Installer {0}',
+  'Open this page in Safari.': 'Ouvrez cette page dans Safari.',
+  'Tap Share': 'Touchez Partager',
+  'at the bottom (or top) of the screen.': 'en bas (ou en haut) de l\'écran.',
+  'Choose Add to Home Screen, then Add.': 'Choisissez Sur l\'écran d\'accueil, puis Ajouter.',
+  'In Safari, open the File menu and choose Add to Dock.': 'Dans Safari, ouvrez le menu Fichier et choisissez Ajouter au Dock.',
+  'Firefox on computers can’t install apps. Open this page in Chrome or Edge to install it, or bookmark it.': 'Firefox sur ordinateur ne peut pas installer d’applications. Ouvrez cette page dans Chrome ou Edge pour l’installer, ou ajoutez-la à vos favoris.',
+  'On Android, Firefox can: open its menu (⋮) and choose Install or Add to Home screen.': 'Sur Android, Firefox le peut : ouvrez son menu (⋮) et choisissez Installer ou Ajouter à l’écran d’accueil.',
+  'You’re already using the installed app.': 'Vous utilisez déjà l’application installée.',
+  'Open the browser’s menu (⋮ or …) and choose Install app, Install this site as an app, or Add to Home screen.': 'Ouvrez le menu du navigateur (⋮ ou …) et choisissez Installer l’application, Installer ce site en tant qu’application ou Ajouter à l’écran d’accueil.',
+  'If it isn’t there, the app may already be installed on this device.': 'Si l’option n’apparaît pas, l’application est peut-être déjà installée sur cet appareil.',
 };

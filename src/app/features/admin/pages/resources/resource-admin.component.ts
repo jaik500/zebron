@@ -1246,14 +1246,16 @@ function hoursFrom(availability: Resource['availability']): Record<DayKey, DayHo
                         >
                           <div class="min-w-0">
                             <h3
-                              class="truncate text-sm
-                 font-semibold
-                 text-gray-900"
+                              class="text-sm font-semibold text-gray-900"
+                              [class.truncate]="!isExistingResourceExpanded(resource.id)"
+                              [class.break-words]="isExistingResourceExpanded(resource.id)"
                             >
                               {{ resource.name }}
                             </h3>
                           </div>
 
+                          <!-- Show / Hide: List and Split views only (cards show everything; long text has More) -->
+                          @if (viewState.layout() !== 'cards') {
                           <!-- Individual resource toggle -->
                           <button
                             type="button"
@@ -1281,6 +1283,7 @@ function hoursFrom(availability: Resource['availability']): Record<DayKey, DayHo
                               {{ isExistingResourceExpanded(resource.id) ? '▲' : '▼' }}
                             </span>
                           </button>
+                          }
                         </div>
 
                         <!-- =====================================================
@@ -1294,10 +1297,9 @@ function hoursFrom(availability: Resource['availability']): Record<DayKey, DayHo
                gap-3"
                           >
                             <p
-                              class="min-w-0 truncate
-                 font-mono
-                 text-xs
-                 text-gray-500"
+                              class="min-w-0 font-mono text-xs text-gray-500"
+                              [class.truncate]="!isExistingResourceExpanded(resource.id)"
+                              [class.break-all]="isExistingResourceExpanded(resource.id)"
                             >
                               {{ resource.slug }}
                             </p>
@@ -1342,14 +1344,23 @@ function hoursFrom(availability: Resource['availability']): Record<DayKey, DayHo
                           <!-- Description -->
                           @if (resource.description) {
                             <p
-                              class="mt-3
-                 line-clamp-3
-                 text-sm
-                 leading-5
-                 text-gray-600"
+                              [id]="'resource-desc-' + resource.id"
+                              class="mt-3 whitespace-pre-line text-sm leading-5 text-gray-600"
+                              [class.line-clamp-3]="!isExistingResourceExpanded(resource.id)"
                             >
                               {{ resource.description }}
                             </p>
+                            @if (viewState.layout() === 'cards' && (isExistingResourceExpanded(resource.id) || isLongText(resource))) {
+                              <button
+                                type="button"
+                                class="mt-1 text-xs font-semibold text-[#007979] hover:text-[#032D42] hover:underline"
+                                [attr.aria-expanded]="isExistingResourceExpanded(resource.id)"
+                                [attr.aria-controls]="'resource-desc-' + resource.id"
+                                (click)="toggleExistingResource(resource.id)"
+                              >
+                                {{ isExistingResourceExpanded(resource.id) ? 'Less' : 'More' }}
+                              </button>
+                            }
                           }
 
                           <!-- Verification status and actions -->
@@ -1639,6 +1650,14 @@ export class ResourceAdminComponent implements OnInit {
    */
   protected isExistingResourceExpanded(resourceId: string): boolean {
     return this.expandedResources().has(resourceId);
+  }
+
+  /**
+   * Cards: whether anything is likely cut off (a description longer than
+   * about three lines, or a long name or slug), so the card shows More.
+   */
+  protected isLongText(resource: Resource): boolean {
+    return (resource.description?.length ?? 0) > 120 || resource.name.length > 34 || resource.slug.length > 40;
   }
 
   protected readonly resourceStatuses: ResourceStatus[] = [

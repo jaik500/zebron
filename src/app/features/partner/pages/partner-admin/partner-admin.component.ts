@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   OnInit,
   computed,
   effect,
@@ -50,7 +51,9 @@ import { DashboardService } from '../../../../shared/dashboards/dashboard.servic
 import { injectDashboardContext } from '../../../dashboards/dashboard-context';
 import { setUpDashboards } from '../../../dashboards/dashboard-setup';
 import { MyTrainingGroupsPanelComponent } from '../../../training-groups/my-training-groups-panel.component';
-import { OrganizationBrandingService, accentStyle } from '../../branding/organization-branding';
+import { OrganizationBrandingService, accentPreset, accentStyle } from '../../branding/organization-branding';
+import { AppInstallService } from '../../../../shared/app-install/app-install.service';
+import { appManifestUrl } from '../../../../shared/app-install/installable-apps';
 
 @Component({
   selector: 'app-partner-admin',
@@ -123,6 +126,13 @@ import { OrganizationBrandingService, accentStyle } from '../../branding/organiz
                   <mat-icon>admin_panel_settings</mat-icon>
                   <span>{{ 'Administration' | t }}</span>
                 </a>
+              }
+              <!-- Install this organization's Partner Dashboard as its own app (shared/app-install) -->
+              @if (!installer.runningInstalled() && organizationStore.selectedOrganizationId() && organizationStore.selectedOrganization()?.active) {
+                <button mat-menu-item type="button" (click)="installer.install()">
+                  <mat-icon>install_desktop</mat-icon>
+                  <span>{{ 'Install app' | t }}</span>
+                </button>
               }
               <a mat-menu-item routerLink="/support" [queryParams]="supportQuery()">
                 <mat-icon>support_agent</mat-icon>
@@ -744,6 +754,28 @@ export class PartnerAdminComponent implements OnInit {
       untracked(() => void this.branding.load(organizationId));
     }
   });
+
+  // ---------- Installable app: "Acme Partner Dashboard" (shared/app-install) ----------
+  protected readonly installer = inject(AppInstallService);
+  private restoreManifest: (() => void) | null = null;
+  private readonly offerApp = effect(() => {
+    const organizationId = this.organizationStore.selectedOrganizationId();
+    const name = this.organizationStore.selectedOrganizationName();
+    const themeColor = accentPreset(this.branding.accent()).base;
+    const iconUrl = this.branding.appIconUrl();
+    untracked(() => {
+      this.restoreManifest?.();
+      this.restoreManifest = organizationId
+        ? this.installer.use({
+            manifestUrl: appManifestUrl(organizationId, 'partner'),
+            name: name ? `${name} Partner Dashboard` : 'Partner Dashboard',
+            themeColor,
+            iconUrl,
+          })
+        : null;
+    });
+  });
+  private readonly putZebronAppBack = inject(DestroyRef).onDestroy(() => this.restoreManifest?.());
 
   // ---------- Shared Dashboard Engine ----------
   private readonly dashboards = inject(DashboardService);

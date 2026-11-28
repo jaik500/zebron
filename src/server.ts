@@ -12,6 +12,7 @@ import { join } from 'node:path';
 import { getApps, initializeApp } from 'firebase-admin/app';
 
 import { getFirestore } from 'firebase-admin/firestore';
+import { buildAppManifest, installableApp, isSafeOrganizationId } from './app/shared/app-install/installable-apps';
 
 /**
  * Initialize Firebase Admin for server-side operations.
@@ -452,6 +453,48 @@ async function coursePreview(courseId: string): Promise<LinkPreview | null> {
     type: 'website',
   };
 }
+
+/**
+ * Installable organization apps (see src/app/shared/app-install/installable-apps.ts):
+ * the manifest of one organization's app, e.g. /apps/{organizationId}/partner/manifest.webmanifest.
+ * Holds only what the installed icon shows: the organization's name, accent
+ * color and app icon. Inactive or unknown organizations get 404.
+ */
+app.get('/apps/:organizationId/:appKey/manifest.webmanifest', async (req, res) => {
+  const param = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value) ?? '';
+  const organizationId = param(req.params['organizationId']);
+  const definition = installableApp(param(req.params['appKey']));
+  if (!definition || !isSafeOrganizationId(organizationId)) {
+    res.status(404).end();
+    return;
+  }
+  try {
+    const organizationRef = adminFirestore.collection('organizations').doc(organizationId);
+    const [organization, branding] = await Promise.all([
+      organizationRef.get(),
+      organizationRef.collection('settings').doc('branding').get(),
+    ]);
+    const data = organization.data();
+    if (!data || data['active'] !== true || typeof data['name'] !== 'string') {
+      res.status(404).end();
+      return;
+    }
+    const brand = branding.data() ?? {};
+    const manifest = buildAppManifest(definition, {
+      organizationId,
+      organizationName: data['name'],
+      accent: typeof brand['accent'] === 'string' ? brand['accent'] : null,
+      appIconUrl: typeof brand['appIconUrl'] === 'string' ? brand['appIconUrl'] : null,
+    });
+    res.setHeader('Content-Type', 'application/manifest+json; charset=utf-8');
+    // Short cache: a new name, color or logo reaches installed apps within minutes.
+    res.setHeader('Cache-Control', 'public, max-age=300');
+    res.send(JSON.stringify(manifest));
+  } catch (error) {
+    console.error('App manifest failed', organizationId, definition.key, error);
+    res.status(500).end();
+  }
+});
 
 app.get(['/blog/:postId', '/courses/:courseId'], async (req, res, next) => {
   if (!LINK_PREVIEW_BOTS.test(req.get('user-agent') ?? '')) {

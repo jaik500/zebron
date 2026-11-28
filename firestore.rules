@@ -1013,7 +1013,11 @@ service cloud.firestore {
      * Organization branding: the dashboard accent color.
      *
      *   organizations/{organizationId}/settings/branding
-     *   { accent: one of the preset keys, background, logoUrl, logoPath, updatedAt, updatedBy }
+     *   { accent: one of the preset keys, background, logoUrl, logoPath,
+     *     appIconUrl, appIconPath, updatedAt, updatedBy }
+     *
+     * appIconUrl / appIconPath: the square icon of the organization's
+     * installable apps, made from the logo (same folder), or null.
      *
      * background: the page background (plain, tinted, gray or dark-gray).
      *
@@ -1049,11 +1053,28 @@ service cloud.firestore {
           );
       }
 
+      function validAppIcon() {
+        let data = request.resource.data;
+        let url = data.get('appIconUrl', null);
+        let path = data.get('appIconPath', null);
+        return (url == null && path == null)
+          || (
+            url is string && url.size() <= 2048
+            && (
+              url.matches('^https://firebasestorage[.]googleapis[.]com/.*')
+              || url.matches('^http://(127[.]0[.]0[.]1|localhost):[0-9]+/.*')
+            )
+            && path is string
+            && path.matches('^organizations/' + organizationId + '/branding/[^/]+$')
+          );
+      }
+
       function validBranding() {
-        return request.resource.data.keys().hasOnly(['accent', 'background', 'logoUrl', 'logoPath', 'updatedAt', 'updatedBy'])
+        return request.resource.data.keys().hasOnly(['accent', 'background', 'logoUrl', 'logoPath', 'appIconUrl', 'appIconPath', 'updatedAt', 'updatedBy'])
           && request.resource.data.accent in ['teal', 'blue', 'cyan', 'purple', 'rose', 'orange', 'green', 'brown']
           && request.resource.data.get('background', 'plain') in ['plain', 'tinted', 'gray', 'dark-gray']
           && validLogo()
+          && validAppIcon()
           && request.resource.data.updatedAt == request.time
           && request.resource.data.updatedBy == request.auth.uid;
       }
