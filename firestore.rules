@@ -6436,7 +6436,9 @@ service cloud.firestore {
      */
     match /certificates/{code} {
       allow get: if true;
-      allow list, write: if false;
+      // Admin → Learning activity lists the newest certificates.
+      allow list: if isPlatformAdmin();
+      allow write: if false;
     }
 
     /*
@@ -6511,6 +6513,15 @@ service cloud.firestore {
         && request.resource.data.hiddenAt == request.time;
 
       allow delete: if isCurrentUser(userId);
+    }
+
+    /*
+     * Admin → Learning activity: platform administrators list every
+     * learner's course progress at once (collection group query on
+     * courseProgress, newest first). Nobody else can query across learners.
+     */
+    match /{path=**}/courseProgress/{progressId} {
+      allow list: if isPlatformAdmin();
     }
 
     match /users/{userId}/courseProgress/{progressId} {

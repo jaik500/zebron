@@ -4613,7 +4613,8 @@ allow list, write: if false;
 }
 match /certificates/{code} {
 allow get: if true;
-allow list, write: if false;
+allow list: if isPlatformAdmin();
+allow write: if false;
 }
 match /certifications/{certificationId} {
 allow get, list: if resource.data.get("status", "") == "published"
@@ -4662,6 +4663,9 @@ allow create, update: if isCurrentUser(userId)
 && request.resource.data.keys().hasOnly(["hiddenAt"])
 && request.resource.data.hiddenAt == request.time;
 allow delete: if isCurrentUser(userId);
+}
+match /{path=**}/courseProgress/{progressId} {
+allow list: if isPlatformAdmin();
 }
 match /users/{userId}/courseProgress/{progressId} {
 allow get, list: if isCurrentUser(userId)

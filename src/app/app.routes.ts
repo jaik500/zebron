@@ -1684,6 +1684,17 @@ export const routes: Routes = [
     // -----------------------------------------------------
     // ADMIN KNOWLEDGE CENTER
     // -----------------------------------------------------
+    // -----------------------------------------------------
+    // ADMIN → LEARNING ACTIVITY (live, platform-wide)
+    // -----------------------------------------------------
+    {
+        path: 'admin/learning-activity',
+        canActivate: [adminGuard],
+        data: {
+            title: 'Admin | Learning activity',
+        },
+        loadComponent: () => import('./features/admin/pages/learning-activity/learning-activity.component').then((m) => m.LearningActivityComponent),
+    },
     {
         path: 'admin/knowledge',
         canActivate: [adminGuard],

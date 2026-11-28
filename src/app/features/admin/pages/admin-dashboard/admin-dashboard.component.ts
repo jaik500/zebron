@@ -1257,6 +1257,13 @@ export class AdminDashboardComponent {
       icon: 'menu_book',
     },
     {
+      title: 'Learning activity',
+      description: 'Live: who is learning across Zebron and every organization. Course progress, tests and exams, certificates.',
+      route: '/admin/learning-activity',
+      actionLabel: 'View activity',
+      icon: 'insights',
+    },
+    {
       title: 'Courses',
       description: 'Create and edit Zebron courses: modules, lessons, videos, audio, slides and quick checks. Publish when ready.',
       route: '/courses/manage',
