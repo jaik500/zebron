@@ -38,13 +38,13 @@ import { AuthService } from '../../../../core/services/auth.service';
 
   template: `
     <main
-      class="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-8"
+      class="mx-auto max-w-5xl px-2 py-3 sm:px-6 sm:py-6"
     >
 
       <!-- =========================================================
            Back navigation
            ========================================================= -->
-      <div class="mb-5">
+      <div class="mb-2 sm:mb-4">
         <a
           routerLink="/community"
           class="inline-flex items-center gap-1.5
@@ -212,27 +212,16 @@ import { AuthService } from '../../../../core/services/auth.service';
                Profile header
                ======================================================= -->
           <div
-            class="bg-[#032D42]
-                   px-5
-                   py-7
-                   text-white
-                   sm:px-8
-                   sm:py-9"
+            class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] px-4 py-4 text-white sm:px-6 sm:py-5"
           >
 
             <div
-              class="flex flex-col
-                     gap-6
-                     sm:flex-row
-                     sm:items-center
-                     sm:justify-between"
+              class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
             >
 
               <!-- User identity -->
               <div
-                class="flex min-w-0
-                       items-center
-                       gap-4"
+                class="flex min-w-0 items-center gap-3"
               >
 
                 <!-- Avatar -->
@@ -241,33 +230,13 @@ import { AuthService } from '../../../../core/services/auth.service';
                   <img
                     [src]="communityUser.photoUrl"
                     [alt]="communityUserName(communityUser)"
-                    class="h-20 w-20
-                           shrink-0
-                           rounded-full
-                           object-cover
-                           ring-2
-                           ring-white/20
-                           sm:h-24
-                           sm:w-24"
+                    class="h-14 w-14 shrink-0 rounded-full object-cover ring-2 ring-white/30 sm:h-20 sm:w-20"
                   />
 
                 } @else {
 
                   <div
-                    class="flex h-20 w-20
-                           shrink-0
-                           items-center
-                           justify-center
-                           rounded-full
-                           bg-white/15
-                           text-2xl
-                           font-bold
-                           text-white
-                           ring-2
-                           ring-white/20
-                           sm:h-24
-                           sm:w-24
-                           sm:text-3xl"
+                    class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-white/15 text-lg font-bold text-white ring-2 ring-white/30 sm:h-20 sm:w-20 sm:text-2xl"
                   >
                     {{ initials(communityUserName(communityUser)) }}
                   </div>
@@ -281,22 +250,13 @@ import { AuthService } from '../../../../core/services/auth.service';
                 >
 
                   <p
-                    class="text-xs
-                           font-semibold
-                           uppercase
-                           tracking-wide
-                           text-blue-100"
+                    class="text-[11px] font-semibold uppercase tracking-wide text-white/75"
                   >
                     Community member
                   </p>
 
                   <h1
-                    class="mt-1
-                           truncate
-                           text-2xl
-                           font-bold
-                           tracking-tight
-                           sm:text-3xl"
+                    class="mt-0.5 truncate text-xl font-bold tracking-tight sm:text-2xl"
                   >
                     {{ communityUserName(communityUser) }}
                   </h1>
@@ -304,13 +264,7 @@ import { AuthService } from '../../../../core/services/auth.service';
                   @if (communityUserLocation(communityUser); as location) {
 
                     <p
-                      class="mt-1
-                             flex
-                             items-center
-                             gap-1
-                             truncate
-                             text-sm
-                             text-blue-100"
+                      class="mt-0.5 flex items-center gap-1 truncate text-sm text-white/85"
                     >
                       <mat-icon
                         class="!m-0 !h-4 !w-4 !text-[16px]"
@@ -339,7 +293,7 @@ import { AuthService } from '../../../../core/services/auth.service';
                 <a
                   routerLink="/community/chat"
                   [queryParams]="{ to: communityUser.id }"
-                  class="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border border-white/50 bg-white/10 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white/40"
+                  class="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-white/50 bg-white/10 px-3 py-1.5 text-sm font-semibold text-white shadow-sm transition hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white/40"
                 >
                   <mat-icon class="!m-0 !h-5 !w-5 !text-[20px]" aria-hidden="true">chat</mat-icon>
                   Message
@@ -349,22 +303,7 @@ import { AuthService } from '../../../../core/services/auth.service';
                   type="button"
                   (click)="toggleFollow(communityUser.id)"
                   [disabled]="followLoading()"
-                  class="inline-flex
-                         shrink-0
-                         items-center
-                         justify-center
-                         gap-2
-                         rounded-lg
-                         px-5
-                         py-2.5
-                         text-sm
-                         font-semibold
-                         shadow-sm
-                         transition
-                         focus:outline-none
-                         focus:ring-2
-                         disabled:cursor-not-allowed
-                         disabled:opacity-60"
+                  class="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg px-4 py-1.5 text-sm font-semibold shadow-sm transition focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:opacity-60"
                   [class.bg-[#7CC242]]="!isFollowing()"
                   [class.text-[#032D42]]="!isFollowing()"
                   [class.hover:bg-[#8ED957]]="!isFollowing()"
@@ -407,19 +346,7 @@ import { AuthService } from '../../../../core/services/auth.service';
               } @else {
 
                 <span
-                  class="inline-flex
-                         shrink-0
-                         items-center
-                         gap-2
-                         rounded-lg
-                         border
-                         border-white/20
-                         bg-white/10
-                         px-5
-                         py-2.5
-                         text-sm
-                         font-semibold
-                         text-white"
+                  class="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-white/30 bg-white/10 px-4 py-1.5 text-sm font-semibold text-white"
                 >
                   <mat-icon
                     class="!m-0 !h-5 !w-5 !text-[20px]"
@@ -451,25 +378,16 @@ import { AuthService } from '../../../../core/services/auth.service';
           >
 
             <div
-              class="px-5
-                     py-5
-                     text-center"
+              class="px-3 py-2 text-center"
             >
               <p
-                class="text-2xl
-                       font-bold
-                       text-[#032D42]"
+                class="text-lg font-bold leading-6 text-[#032D42]"
               >
                 {{ communityFollowStore.followersCount() }}
               </p>
 
               <p
-                class="mt-1
-                       text-xs
-                       font-semibold
-                       uppercase
-                       tracking-wide
-                       text-gray-500"
+                class="text-[11px] font-semibold uppercase tracking-wide text-gray-500"
               >
                 Followers
               </p>
@@ -477,25 +395,16 @@ import { AuthService } from '../../../../core/services/auth.service';
 
 
             <div
-              class="px-5
-                     py-5
-                     text-center"
+              class="px-3 py-2 text-center"
             >
               <p
-                class="text-2xl
-                       font-bold
-                       text-[#032D42]"
+                class="text-lg font-bold leading-6 text-[#032D42]"
               >
                 {{ communityFollowStore.followingCount() }}
               </p>
 
               <p
-                class="mt-1
-                       text-xs
-                       font-semibold
-                       uppercase
-                       tracking-wide
-                       text-gray-500"
+                class="text-[11px] font-semibold uppercase tracking-wide text-gray-500"
               >
                 Following
               </p>
@@ -508,8 +417,7 @@ import { AuthService } from '../../../../core/services/auth.service';
                Profile information
                ======================================================= -->
           <div
-            class="p-6
-                   sm:p-8"
+            class="p-4 sm:p-6"
           >
 
             <!-- Bio -->
@@ -527,11 +435,7 @@ import { AuthService } from '../../../../core/services/auth.service';
                 </p>
 
                 <p
-                  class="mt-2
-                         max-w-3xl
-                         text-sm
-                         leading-7
-                         text-gray-600"
+                  class="mt-1 max-w-3xl text-sm leading-6 text-gray-600"
                 >
                   {{ communityUser.bio }}
                 </p>
@@ -542,36 +446,21 @@ import { AuthService } from '../../../../core/services/auth.service';
 
             <!-- Additional information -->
             <div
-              class="mt-7
-                     grid
-                     gap-4
-                     sm:grid-cols-2"
+              class="mt-3 grid grid-cols-2 gap-2 sm:gap-3"
             >
 
               @if (communityUser.currentCountry) {
 
                 <div
-                  class="rounded-xl
-                         border
-                         border-gray-200
-                         bg-gray-50
-                         p-4"
+                  class="min-w-0 rounded-lg border border-gray-200 bg-gray-50 px-3 py-2"
                 >
                   <p
-                    class="text-xs
-                           font-semibold
-                           uppercase
-                           tracking-wide
-                           text-gray-500"
-                  >
+                    class="text-[11px] font-semibold uppercase tracking-wide text-gray-500">
                     Current country
                   </p>
 
                   <p
-                    class="mt-1
-                           text-sm
-                           font-semibold
-                           text-[#032D42]"
+                    class="truncate text-sm font-semibold text-[#032D42]"
                   >
                     {{ communityUser.currentCountry }}
                   </p>
@@ -583,27 +472,15 @@ import { AuthService } from '../../../../core/services/auth.service';
               @if (communityUser.city || communityUser.state) {
 
                 <div
-                  class="rounded-xl
-                         border
-                         border-gray-200
-                         bg-gray-50
-                         p-4"
+                  class="min-w-0 rounded-lg border border-gray-200 bg-gray-50 px-3 py-2"
                 >
                   <p
-                    class="text-xs
-                           font-semibold
-                           uppercase
-                           tracking-wide
-                           text-gray-500"
-                  >
+                    class="text-[11px] font-semibold uppercase tracking-wide text-gray-500">
                     Location
                   </p>
 
                   <p
-                    class="mt-1
-                           text-sm
-                           font-semibold
-                           text-[#032D42]"
+                    class="truncate text-sm font-semibold text-[#032D42]"
                   >
                     {{ communityUserLocation(communityUser) }}
                   </p>
@@ -615,27 +492,15 @@ import { AuthService } from '../../../../core/services/auth.service';
               @if (communityUser.countryOfOrigin) {
 
                 <div
-                  class="rounded-xl
-                         border
-                         border-gray-200
-                         bg-gray-50
-                         p-4"
+                  class="min-w-0 rounded-lg border border-gray-200 bg-gray-50 px-3 py-2"
                 >
                   <p
-                    class="text-xs
-                           font-semibold
-                           uppercase
-                           tracking-wide
-                           text-gray-500"
-                  >
+                    class="text-[11px] font-semibold uppercase tracking-wide text-gray-500">
                     Country of origin
                   </p>
 
                   <p
-                    class="mt-1
-                           text-sm
-                           font-semibold
-                           text-[#032D42]"
+                    class="truncate text-sm font-semibold text-[#032D42]"
                   >
                     {{ communityUser.countryOfOrigin }}
                   </p>
@@ -647,11 +512,7 @@ import { AuthService } from '../../../../core/services/auth.service';
               @if (communityUser.website) {
 
                 <div
-                  class="rounded-xl
-                         border
-                         border-gray-200
-                         bg-gray-50
-                         p-4"
+                  class="min-w-0 rounded-lg border border-gray-200 bg-gray-50 px-3 py-2"
                 >
                   <p
                     class="text-xs
@@ -696,10 +557,10 @@ import { AuthService } from '../../../../core/services/auth.service';
                  Community member activity: posts and comments in the
                  public Community (member-activity.component.ts)
                  ===================================================== -->
-            <section class="mt-8 border-t border-gray-200 pt-7" aria-labelledby="member-activity-title">
+            <section class="mt-5 border-t border-gray-200 pt-4" aria-labelledby="member-activity-title">
               <p class="text-xs font-semibold uppercase tracking-wide text-[#007979]">Community</p>
-              <h2 id="member-activity-title" class="mt-1 text-lg font-semibold text-[#032D42]">Activity</h2>
-              <div class="mt-4">
+              <h2 id="member-activity-title" class="mt-0.5 text-lg font-semibold text-[#032D42]">Activity</h2>
+              <div class="mt-3">
                 <app-member-activity [userId]="communityUser.id" [name]="communityUser.displayName" />
               </div>
             </section>

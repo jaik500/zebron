@@ -60,7 +60,9 @@ import { OrganizationBrandingService } from './features/partner/branding/organiz
            PAGE CONTENT
            ======================================================== -->
 
-      <main class="flex-1">
+      <!-- On large screens the header is 56px instead of 64px: pages still
+           leave 64px (mt-16), so pull them up by the 8px difference. -->
+      <main class="flex-1" [class.lg:-mt-2]="showHeader()">
         <router-outlet />
       </main>
 
