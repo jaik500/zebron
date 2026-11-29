@@ -47,28 +47,28 @@ import {
            PAGE HEADER
            ====================================================== -->
       <!-- Phones: no page title, so the whole chat (and the message box) fits the screen. -->
+      <!-- Larger screens: a compact light-teal title bar. -->
       <header
-        class="mb-3 flex items-center gap-3 max-md:hidden"
+        class="mb-2 flex items-center gap-3 rounded-xl border border-[#007979]/15 bg-[#E8F4F4] px-3 py-2 max-md:hidden"
       >
         <div
-          class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50"
+          class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-[#007979]"
+          aria-hidden="true"
         >
-          <mat-icon
-            class="text-blue-600"
-          >
+          <mat-icon class="!h-5 !w-5 !text-[20px]">
             forum
           </mat-icon>
         </div>
 
-        <div>
+        <div class="flex min-w-0 items-baseline gap-3">
           <h1
-            class="text-xl font-semibold text-gray-900"
+            class="text-lg font-semibold text-[#032D42]"
           >
             Messages
           </h1>
 
           <p
-            class="text-sm text-gray-500 hidden sm:block"
+            class="truncate text-sm text-slate-600"
           >
             {{ organizationScope ? 'Connect privately with members of your organization.' : 'Connect privately with members of the Zebron community.' }}
           </p>

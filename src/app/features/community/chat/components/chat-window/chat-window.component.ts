@@ -383,7 +383,7 @@ import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-
         <div
           #messageContainer
           data-chat-message-container
-          class="min-h-0 flex-1 overflow-y-auto px-4 py-4"
+          class="min-h-0 flex-1 overflow-y-auto px-2 py-2 sm:px-4 sm:py-3"
         >
           @if (store.messagesLoading()) {
             <div
@@ -465,7 +465,7 @@ import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-
 
           @else {
             <div
-              class="mx-auto flex max-w-3xl flex-col gap-3"
+              class="mx-auto flex max-w-3xl flex-col gap-1.5"
             >
               @for (
                 message of store.messages();
@@ -488,7 +488,7 @@ import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-
                   "
                 >
                   <div
-                    class="max-w-[85%] rounded-2xl px-4 py-2.5 shadow-sm sm:max-w-[80%]"
+                    class="max-w-[85%] rounded-2xl px-3 py-1.5 shadow-sm sm:max-w-[75%]"
                     [class.rounded-br-md]="
                       isCurrentUser(
                         message.senderId
@@ -681,8 +681,9 @@ import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-
                     @if (
                       message.content
                     ) {
+                      <!-- Compact: 14px on every screen (the phone text size would make it 15px). -->
                       <p
-                        class="whitespace-pre-wrap break-words text-sm"
+                        class="whitespace-pre-wrap break-words !text-[14px] !leading-5"
                       >
                         {{ message.content }}
                       </p>
@@ -694,7 +695,7 @@ import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-
                          ================================================= -->
 
                     <div
-                      class="mt-1 flex items-center justify-end gap-1"
+                      class="mt-0.5 flex items-center justify-end gap-1"
                     >
                       <span
                         class="text-[10px]"
