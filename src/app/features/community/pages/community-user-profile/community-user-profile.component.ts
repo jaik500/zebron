@@ -20,6 +20,7 @@ import { CommunityFollowStore } from '../../store/community-follow.store';
 
 import { CommunityUser } from '../../models/community-user.model';
 
+import { MemberActivityComponent } from '../../components/member-activity/member-activity.component';
 import { CommunityUserService } from '../../services/community-user.service';
 import { AuthService } from '../../../../core/services/auth.service';
 
@@ -30,7 +31,7 @@ import { AuthService } from '../../../../core/services/auth.service';
 
   standalone: true,
 
-  imports: [
+  imports: [MemberActivityComponent, 
     RouterLink,
     MatIconModule,
   ],
@@ -692,90 +693,15 @@ import { AuthService } from '../../../../core/services/auth.service';
 
 
             <!-- =====================================================
-                 Community activity placeholder
+                 Community member activity: posts and comments in the
+                 public Community (member-activity.component.ts)
                  ===================================================== -->
-            <section
-              class="mt-8
-                     border-t
-                     border-gray-200
-                     pt-7"
-            >
-
-              <div
-                class="flex
-                       flex-col
-                       gap-2
-                       sm:flex-row
-                       sm:items-center
-                       sm:justify-between"
-              >
-
-                <div>
-                  <p
-                    class="text-xs
-                           font-semibold
-                           uppercase
-                           tracking-wide
-                           text-[#007979]"
-                  >
-                    Community
-                  </p>
-
-                  <h2
-                    class="mt-1
-                           text-lg
-                           font-semibold
-                           text-[#032D42]"
-                  >
-                    Recent activity
-                  </h2>
-                </div>
-
-                <span
-                  class="inline-flex
-                         w-fit
-                         rounded-full
-                         bg-[#007979]/10
-                         px-3
-                         py-1
-                         text-xs
-                         font-semibold
-                         text-[#007979]"
-                >
-                  Coming soon
-                </span>
-
+            <section class="mt-8 border-t border-gray-200 pt-7" aria-labelledby="member-activity-title">
+              <p class="text-xs font-semibold uppercase tracking-wide text-[#007979]">Community</p>
+              <h2 id="member-activity-title" class="mt-1 text-lg font-semibold text-[#032D42]">Activity</h2>
+              <div class="mt-4">
+                <app-member-activity [userId]="communityUser.id" [name]="communityUser.displayName" />
               </div>
-
-              <div
-                class="mt-4
-                       rounded-xl
-                       border
-                       border-dashed
-                       border-gray-300
-                       bg-gray-50
-                       p-6
-                       text-center"
-              >
-
-                <mat-icon
-                  class="!m-0 !h-8 !w-8 !text-[32px] text-gray-400"
-                  aria-hidden="true"
-                >
-                  forum
-                </mat-icon>
-
-                <p
-                  class="mt-3
-                         text-sm
-                         text-gray-500"
-                >
-                  This member's recent posts and community activity
-                  will appear here.
-                </p>
-
-              </div>
-
             </section>
 
           </div>

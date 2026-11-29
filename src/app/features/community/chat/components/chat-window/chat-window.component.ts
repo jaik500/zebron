@@ -94,7 +94,7 @@ import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-
              ===================================================== -->
 
         <header
-          class="relative z-50 flex shrink-0 items-center gap-3 border-b bg-white px-4 py-3"
+          class="relative z-50 flex shrink-0 items-center gap-2 border-b border-[#007979]/15 bg-[#E8F4F4] px-2 py-1.5 sm:gap-3 sm:px-4 sm:py-2"
         >
 
           <!-- =====================================================
@@ -115,7 +115,7 @@ import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-
           </button>
 
           <div
-            class="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-gray-200"
+            class="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white sm:h-10 sm:w-10"
           >
             @if (otherParticipant()?.photoUrl) {
               <img
@@ -754,7 +754,7 @@ import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-
              ===================================================== -->
 
         <form
-          class="shrink-0 border-t bg-white p-3"
+          class="shrink-0 border-t bg-white px-2 py-2 sm:p-3"
           (submit)="sendMessage($event)"
         >
 

@@ -1013,11 +1013,37 @@ export class CommunityPostDetailComponent implements OnInit, OnDestroy {
           this.scrollToComments();
         });
       }
+
+      // /community/post/{postId}#comment-{commentId}: a profile's Activity.
+      const fragment = this.route.snapshot.fragment ?? '';
+      if (/^comment-[A-Za-z0-9_-]+$/.test(fragment)) {
+        this.scrollToComment(fragment);
+      }
     } catch (error) {
       this.logger.error('CommunityPostDetailComponent', 'Failed to load community post.', {
         postId: this.postId,
         error: error instanceof Error ? error.message : String(error),
       });
+    }
+  }
+
+  /**
+   * Comments load after the post: look for the comment for a few seconds,
+   * then scroll to it and highlight it briefly. If it isn't there (hidden,
+   * deleted, or a reply not shown), go to the comments section instead.
+   */
+  private scrollToComment(elementId: string, tries = 0): void {
+    const element = document.getElementById(elementId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      element.classList.add('ring-2', 'ring-[#007979]/40', 'rounded-xl', 'bg-[#F3FAFA]');
+      setTimeout(() => element.classList.remove('ring-2', 'ring-[#007979]/40', 'bg-[#F3FAFA]'), 2500);
+      return;
+    }
+    if (tries < 25) {
+      setTimeout(() => this.scrollToComment(elementId, tries + 1), 200);
+    } else {
+      this.scrollToComments();
     }
   }
 

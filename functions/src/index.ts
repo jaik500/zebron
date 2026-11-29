@@ -2740,6 +2740,7 @@ export {
   setOrganizationMessagingMode,
   startOrganizationConversation,
 } from "./organization-messages";
+export { getMemberCommunityComments } from "./member-activity";
 export {
   getOrganizationMemberDirectory,
   getOrganizationMemberProfile,

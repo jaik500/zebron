@@ -76,10 +76,13 @@ import { OrganizationBrandingService } from './features/partner/branding/organiz
            Admins can switch it off in Admin → Help Assistant.
            ======================================================== -->
 
-      <app-support-assistant
-        [organizationId]="assistantOrganizationId()"
-        [firstName]="firstName()"
-      />
+      <!-- Not on Messages pages: its button would cover the message box and Send. -->
+      @if (showAssistant()) {
+        <app-support-assistant
+          [organizationId]="assistantOrganizationId()"
+          [firstName]="firstName()"
+        />
+      }
 
       <!-- New version ready / offline notices (installable app). -->
       <app-status />
@@ -121,6 +124,9 @@ export class App {
     this.organizationIdFrom(this.router.url),
   );
 
+  /** The help assistant's button: everywhere except Messages (/community/chat, an organization's …/community/chat). */
+  protected readonly showAssistant = signal(!this.isChatRoute(this.router.url));
+
   /** First name for the assistant's greeting. */
   protected readonly firstName = computed(() => {
     const name = this.auth.user()?.displayName?.trim() || this.auth.firebaseUser()?.displayName?.trim() || '';
@@ -160,7 +166,13 @@ export class App {
         this.assistantOrganizationId.set(
           this.organizationIdFrom(event.urlAfterRedirects),
         );
+
+        this.showAssistant.set(!this.isChatRoute(event.urlAfterRedirects));
       });
+  }
+
+  private isChatRoute(url: string): boolean {
+    return /\/community\/chat(?:[/?#]|$)/.test(url);
   }
 
   private organizationIdFrom(url: string): string | null {

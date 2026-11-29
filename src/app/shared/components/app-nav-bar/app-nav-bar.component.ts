@@ -246,6 +246,8 @@ export class AppNavBarComponent {
 
   private readonly onScroll = (): void => {
     if (typingInField()) return;
+    // Messages: scrolling the conversation must not cover the message box.
+    if (/\/community\/chat(?:[/?#]|$)/.test(this.router.url)) return;
     this.show();
   };
 

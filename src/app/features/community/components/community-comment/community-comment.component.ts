@@ -49,6 +49,12 @@ import { CommunityModerationService } from '../../services/community-moderation.
 @Component({
   selector: 'app-community-comment',
 
+  // id="comment-{id}": profile Activity links open the post at this comment.
+  host: {
+    '[attr.id]': "'comment-' + comment().id",
+    class: 'block scroll-mt-24',
+  },
+
   standalone: true,
 
   imports: [

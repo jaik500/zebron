@@ -49,7 +49,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
         <div
           class="mx-auto max-w-5xl
                  px-4 pt-1
-                 sm:px-6 lg:px-8"
+                 sm:px-6 sm:py-4 lg:px-8"
         >
           <div
             class="flex flex-col
@@ -58,14 +58,15 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                    sm:items-center
                    sm:justify-between"
           >
-            <!-- Phones: breadcrumb on the left, the bell on the far right, no description. -->
-            <div class="flex items-center justify-between gap-3 py-1 sm:block sm:py-0">
+            <!-- Phones: breadcrumb on the left, the bell on the far right, no description.
+                 Larger screens: the bell on the left, the breadcrumb above the description. -->
+            <div class="flex items-center justify-between gap-3 py-1 sm:grid sm:grid-cols-[auto_1fr] sm:gap-x-4 sm:gap-y-0.5 sm:py-0">
               <!-- Breadcrumb -->
 
               <div
                 class=" flex items-center
                        gap-3 text-md
-                       text-white/80 sm:px-13"
+                       text-white/80 sm:col-start-2 sm:row-start-1 sm:gap-1.5 sm:text-sm"
               >
                 <a routerLink="/community" class="hover:text-white"> Community </a>
 
@@ -81,10 +82,10 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
 
               <!-- Title -->
 
-              <div class="flex items-center gap-2">
+              <div class="flex items-center gap-2 sm:contents">
                 <!-- Bell: a soft white circle with the icon centred in it. -->
                 <div
-                  class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/15 ring-1 ring-white/30 sm:h-11 sm:w-11 sm:bg-[#E5F4F4] sm:ring-0"
+                  class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/15 ring-1 ring-white/30 sm:col-start-1 sm:row-span-2 sm:row-start-1 sm:h-12 sm:w-12 sm:bg-[#E5F4F4] sm:ring-0"
                   aria-hidden="true"
                 >
                   <mat-icon class="!m-0 !flex !h-6 !w-6 items-center justify-center !text-[24px] !leading-none !text-white sm:!text-[#007979]">
@@ -92,7 +93,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                   </mat-icon>
                 </div>
 
-                <div class="max-sm:hidden">
+                <div class="max-sm:hidden sm:col-start-2 sm:row-start-2">
                   <p
                     class=" text-sm
                            text-white/80

@@ -41,13 +41,14 @@ import {
     ChangeDetectionStrategy.OnPush,
   template: `
     <main
-      class="mx-auto flex h-[calc(100vh-64px)] max-w-7xl flex-col px-3 py-3 sm:px-4 lg:px-6 mt-14"
+      class="mx-auto mt-14 flex h-[calc(100dvh-3.5rem)] max-w-7xl flex-col md:h-[calc(100dvh-64px)] md:px-4 md:py-3 lg:px-6"
     >
       <!-- ======================================================
            PAGE HEADER
            ====================================================== -->
+      <!-- Phones: no page title, so the whole chat (and the message box) fits the screen. -->
       <header
-        class="mb-3 flex items-center gap-3"
+        class="mb-3 flex items-center gap-3 max-md:hidden"
       >
         <div
           class="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50"
@@ -106,7 +107,7 @@ import {
            requested Messages/Chats interaction.
            ====================================================== -->
       <section
-        class="min-h-0 flex-1 overflow-hidden rounded-xl border bg-white shadow-sm md:hidden"
+        class="min-h-0 flex-1 overflow-hidden bg-white md:hidden"
       >
         @if (chatStore.activeConversation()) {
           <app-chat-window
