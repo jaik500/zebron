@@ -367,4 +367,12 @@ export const FR_COMMON: Readonly<Record<string, string>> = {
   'WhatsApp': 'WhatsApp',
   'Hide details': 'Masquer les détails',
   'Show details': 'Afficher les détails',
+  'Search this page': 'Rechercher dans cette page',
+  'Close search': 'Fermer la recherche',
+  'Nothing on this page matches.': 'Rien sur cette page ne correspond.',
+  'Appearance': 'Apparence',
+  'Dashboard accent color.': 'Couleur d’accent du tableau de bord.',
+  'Organization settings.': 'Paramètres de l’organisation.',
+  'Profile, owner, invitations and configuration steps.': 'Profil, propriétaire, invitations et étapes de configuration.',
+  'Send an invitation by email (and share it on WhatsApp).': 'Envoyez une invitation par courriel (et partagez-la sur WhatsApp).',
 };

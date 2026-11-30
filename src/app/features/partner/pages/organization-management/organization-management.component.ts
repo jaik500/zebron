@@ -1,14 +1,16 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
   OnInit,
   computed,
   effect,
   inject,
   signal,
   untracked,
+  viewChild,
 } from '@angular/core';
-import { RouterLink, ActivatedRoute } from '@angular/router';
+import { RouterLink, ActivatedRoute, Router } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -72,6 +74,32 @@ import { invitationAcceptUrl, whatsappShareUrl } from '../../../../shared/whatsa
 import { GroupFilter, TrainingGroupService } from '../../../training-groups/training-group.service';
 import { ACCENT_PRESETS, BACKGROUND_PRESETS, DEFAULT_ACCENT, DEFAULT_BACKGROUND, LOGO_TYPES, OrganizationBrandingService, accentPreset, accentStyle, backgroundPreset, pageBackground } from '../../branding/organization-branding';
 
+/** One thing the page search can find. */
+interface PageSearchTarget {
+  /** Element id to scroll to. */
+  scroll?: string;
+  /** Section to open first. */
+  expand?: 'appearance' | 'announcements' | 'access' | 'members' | 'audit';
+  /** Open the invitation form. */
+  invite?: boolean;
+  /** Fill the staff filter, or the regular members filter. */
+  member?: string;
+  regularMember?: string;
+  /** Another page. */
+  route?: unknown[];
+}
+
+interface PageSearchItem {
+  key: string;
+  title: string;
+  subtitle: string;
+  icon: string;
+  keywords: string;
+  target: PageSearchTarget;
+  /** Fixed labels are translated; names and emails are not. */
+  translate: boolean;
+}
+
 @Component({
   selector: 'app-organization-management',
   standalone: true,
@@ -82,25 +110,61 @@ import { ACCENT_PRESETS, BACKGROUND_PRESETS, DEFAULT_ACCENT, DEFAULT_BACKGROUND,
     <main class="min-h-screen bg-gray-50 pt-14" [style]="accentStyle()">
       <header class="border-b border-white/10 bg-gradient-to-r from-[color:var(--zb-accent,#007979)] via-[color:var(--zb-accent-dark,#00706f)] to-[color:var(--zb-accent-end,#2a835f)]">
         <div class="mx-auto max-w-7xl px-4 py-1 sm:px-6 lg:px-8">
-          <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-            <!-- Page title and description -->
-            <div>
-              <p class=" text-sm text-white/80">
-                {{ 'Manage organization setup, configuration, staff, and access.' | t }}
-              </p>
-            </div>
+          <div class="flex flex-wrap items-center gap-x-3 gap-y-2 py-1">
+            <!-- Page description -->
+            <p class="min-w-0 flex-1 text-sm text-white/80">
+              {{ 'Manage organization setup, configuration, staff, and access.' | t }}
+            </p>
 
-            <!-- Back button on the right -->
-            <a
-              [routerLink]="[
-                '/partner/org',
-                organizationStore.selectedOrganizationId(),
-                'dashboard',
-              ]"
-              class="inline-flex shrink-0 items-center justify-center rounded-lg border border-white/30 px-4 py-2 text-sm font-medium text-white transition hover:bg-white/10"
+            <!-- Phones: the search icon (top right) shows or hides the search bar. -->
+            <button
+              type="button"
+              class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white hover:bg-white/10 sm:hidden"
+              [attr.aria-expanded]="mobileSearchOpen()"
+              aria-controls="organization-page-search"
+              [attr.aria-label]="(mobileSearchOpen() ? 'Close search' : 'Search this page') | t"
+              [title]="(mobileSearchOpen() ? 'Close search' : 'Search this page') | t"
+              (click)="toggleMobileSearch()"
             >
-              {{ '← Organization Dashboard' | t }}
-            </a>
+              <mat-icon aria-hidden="true">{{ mobileSearchOpen() ? 'close' : 'search' }}</mat-icon>
+            </button>
+
+            <!-- Search this page (what this person's role can see). Phones: only when opened. -->
+            <div
+              id="organization-page-search"
+              role="search"
+              [class]="mobileSearchOpen() ? 'relative w-full sm:w-80 sm:shrink-0' : 'relative w-full sm:w-80 sm:shrink-0 max-sm:hidden'"
+            >
+              <mat-icon class="pointer-events-none absolute left-3 top-1/2 !h-5 !w-5 -translate-y-1/2 !text-[20px] text-white/70" aria-hidden="true">search</mat-icon>
+              <input
+                #pageSearchInput
+                type="search"
+                autocomplete="off"
+                class="h-10 w-full rounded-lg border border-white/30 bg-white/10 pl-10 pr-3 text-sm text-white placeholder:text-white/60 focus:border-white focus:bg-white/15 focus:outline-none"
+                [placeholder]="'Search this page' | t"
+                [attr.aria-label]="'Search this page' | t"
+                aria-controls="organization-page-search-results"
+                [value]="pageSearch()"
+                (input)="pageSearch.set($any($event.target).value)"
+                (keydown.escape)="closePageSearch()"
+                (keydown.enter)="pageSearchResults()[0] && openSearchResult(pageSearchResults()[0])"
+              />
+              @if (pageSearch().trim()) {
+                <div id="organization-page-search-results" class="absolute left-0 right-0 top-full z-30 mt-1 max-h-[60vh] overflow-y-auto rounded-xl border border-gray-200 bg-white py-1 text-left shadow-lg">
+                  @for (result of pageSearchResults(); track result.key) {
+                    <button type="button" class="flex w-full items-center gap-3 px-3 py-2 text-left hover:bg-gray-50 focus:bg-gray-50 focus:outline-none" (click)="openSearchResult(result)">
+                      <mat-icon class="!h-5 !w-5 shrink-0 !text-[20px] text-[color:var(--zb-accent,#007979)]" aria-hidden="true">{{ result.icon }}</mat-icon>
+                      <span class="min-w-0 flex-1">
+                        <span class="block truncate text-sm font-semibold text-gray-900">{{ result.translate ? (result.title | t) : result.title }}</span>
+                        <span class="block truncate text-xs text-gray-500">{{ result.translate ? (result.subtitle | t) : result.subtitle }}</span>
+                      </span>
+                    </button>
+                  } @empty {
+                    <p class="px-3 py-3 text-sm text-gray-500">{{ 'Nothing on this page matches.' | t }}</p>
+                  }
+                </div>
+              }
+            </div>
           </div>
         </div>
       </header>
@@ -143,7 +207,7 @@ import { ACCENT_PRESETS, BACKGROUND_PRESETS, DEFAULT_ACCENT, DEFAULT_BACKGROUND,
 
           @if (canManageOrganization()) {
           <div class="mb-8 grid gap-5 lg:grid-cols-2">
-            <section class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+            <section id="organization-setup" class="scroll-mt-24 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
               <div class="flex items-start gap-4">
                 <div
                   class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full"
@@ -198,7 +262,7 @@ import { ACCENT_PRESETS, BACKGROUND_PRESETS, DEFAULT_ACCENT, DEFAULT_BACKGROUND,
               </div>
             </section>
 
-              <section class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+              <section id="organization-configuration" class="scroll-mt-24 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
                 <div class="flex items-start gap-4">
                   <div
                     class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full"
@@ -484,7 +548,7 @@ import { ACCENT_PRESETS, BACKGROUND_PRESETS, DEFAULT_ACCENT, DEFAULT_BACKGROUND,
 
           <!-- APPLICATION SETTINGS: the same pages as the gears on the dashboard cards -->
           @if (applicationSettings().length) {
-            <section class="mb-8" aria-labelledby="application-settings-title">
+            <section id="organization-application-settings" class="mb-8 scroll-mt-24" aria-labelledby="application-settings-title">
               <h3 id="application-settings-title" class="text-lg font-bold text-gray-900">{{ 'Application settings' | t }}</h3>
               <p class="mt-1 text-sm text-gray-500">{{ 'Manage each application your organization uses. These are the same pages as the gear on each dashboard card.' | t }}</p>
 
@@ -512,7 +576,7 @@ import { ACCENT_PRESETS, BACKGROUND_PRESETS, DEFAULT_ACCENT, DEFAULT_BACKGROUND,
 
           <!-- DASHBOARD BANNERS: managers and above -->
           @if (canManageAnnouncements()) {
-            <section class="mb-8 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+            <section id="organization-banners" class="mb-8 scroll-mt-24 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
               <button
                 type="button"
                 class="flex w-full items-center justify-between gap-4 px-5 py-5 text-left transition hover:bg-gray-50 sm:px-6"
@@ -543,7 +607,7 @@ import { ACCENT_PRESETS, BACKGROUND_PRESETS, DEFAULT_ACCENT, DEFAULT_BACKGROUND,
           }
 
           <!-- ACCESS CONTROL: collapsed by default -->
-          <section class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+          <section id="organization-access-control" class="scroll-mt-24 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
             <button
               type="button"
               class="flex w-full items-center justify-between gap-4 px-5 py-5 text-left transition hover:bg-gray-50 sm:px-6"
@@ -1005,7 +1069,7 @@ import { ACCENT_PRESETS, BACKGROUND_PRESETS, DEFAULT_ACCENT, DEFAULT_BACKGROUND,
           </section>
 
           <!-- REGULAR ORGANIZATION MEMBERS: separate, collapsed by default -->
-          <section class="mt-5 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+          <section id="organization-members-directory" class="mt-5 scroll-mt-24 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
             <button
               type="button"
               class="flex w-full items-center justify-between gap-4 px-5 py-5 text-left transition hover:bg-gray-50 sm:px-6"
@@ -1120,7 +1184,7 @@ import { ACCENT_PRESETS, BACKGROUND_PRESETS, DEFAULT_ACCENT, DEFAULT_BACKGROUND,
 
           <!-- AUDIT LOG: admins and owners -->
           @if (canViewAudit()) {
-            <section class="mt-8 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+            <section id="organization-audit" class="mt-8 scroll-mt-24 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
               <button
                 type="button"
                 class="flex w-full items-center justify-between gap-4 px-5 py-5 text-left transition hover:bg-gray-50 sm:px-6"
@@ -1272,6 +1336,111 @@ export class OrganizationManagementComponent implements OnInit {
   protected readonly summaryFilter = signal<MemberSummaryFilter>('all');
 
   protected readonly inviteFormVisible = signal(false);
+
+  // ---------- Search this page ----------
+  private readonly router = inject(Router);
+  private readonly pageSearchInput = viewChild<ElementRef<HTMLInputElement>>('pageSearchInput');
+  protected readonly pageSearch = signal('');
+  /** Phones: the search bar is hidden until the search icon is pressed. */
+  protected readonly mobileSearchOpen = signal(false);
+
+  /**
+   * Everything this page offers the signed-in person (the same role checks
+   * as the template), plus the members the page loaded.
+   */
+  private readonly pageSearchIndex = computed<PageSearchItem[]>(() => {
+    const items: PageSearchItem[] = [];
+    const section = (key: string, title: string, subtitle: string, icon: string, keywords: string, target: PageSearchTarget) =>
+      items.push({ key, title, subtitle, icon, keywords, target, translate: true });
+    if (this.canManageOrganization()) {
+      section('setup', 'Organization Setup', 'Profile, owner, invitations and configuration steps.', 'task_alt', 'onboarding setup profile owner steps', { scroll: 'organization-setup' });
+      section('configuration', 'Configuration', 'Organization settings.', 'settings', 'configuration settings preferences', { scroll: 'organization-configuration' });
+      section('appearance', 'Appearance', 'Dashboard accent color.', 'palette', 'appearance color colour accent theme branding', { scroll: 'organization-appearance', expand: 'appearance' });
+    }
+    if (this.canManageBilling()) {
+      section('contract', 'Contract & Billing', 'Your agreement, applications, billing contact and requests to Zebron.', 'handshake', 'contract billing invoice agreement partnership payment applications', { route: ['/partner/org', this.organizationStore.selectedOrganizationId(), 'contract'] });
+      section('support', 'Support Tickets', 'Report issues, request services and track their status.', 'confirmation_number', 'support tickets help issues requests', { route: ['/partner/org', this.organizationStore.selectedOrganizationId(), 'support'] });
+    }
+    if (this.canUseMailbox()) {
+      section('mailbox', 'Mailbox', 'Send and receive email.', 'mail', 'mailbox email inbox messages', { route: ['/partner/org', this.organizationStore.selectedOrganizationId(), 'mailbox'] });
+    }
+    for (const app of this.applicationSettings()) {
+      items.push({ key: `app-${app.id}`, title: app.title, subtitle: app.description, icon: app.icon, keywords: 'application settings app', target: { route: app.route }, translate: true });
+    }
+    if (this.canManageAnnouncements()) {
+      section('banners', 'Dashboard Banners', 'Announce events, new cohorts, graduations and student shout-outs.', 'campaign', 'banners announcements events cohort graduation shout-out whatsapp', { scroll: 'organization-banners', expand: 'announcements' });
+    }
+    section('access', 'Staff & Access Management', 'Manage roles, invitations, and organization access.', 'admin_panel_settings', 'staff access roles managers administrators owners permissions', { scroll: 'organization-access-control', expand: 'access' });
+    if (this.canManageMembers()) {
+      section('invite', 'Invite member', 'Send an invitation by email (and share it on WhatsApp).', 'person_add', 'invite invitation add member staff whatsapp', { scroll: 'organization-access-control', expand: 'access', invite: true });
+    }
+    section('members', 'Organization Members', 'Browse regular members and open their learning dashboard.', 'groups', 'members learners students directory learning', { scroll: 'organization-members-directory', expand: 'members' });
+    if (this.canViewAudit()) {
+      section('audit', 'Audit Log', 'Every change made by your organization, by Zebron, and by the system.', 'history', 'audit log history changes security compliance', { scroll: 'organization-audit', expand: 'audit' });
+    }
+    for (const member of this.members()) {
+      const name = this.memberName(member);
+      const regular = member.role === 'org_member';
+      items.push({
+        key: `member-${member.userId}`,
+        title: name,
+        subtitle: [this.memberEmail(member), this.roleLabel(member.role), member.active ? '' : 'inactive'].filter(Boolean).join(' · '),
+        icon: regular ? 'person' : 'badge',
+        keywords: this.memberSearchText(member),
+        target: regular ? { scroll: 'organization-members-directory', expand: 'members', regularMember: name } : { scroll: 'organization-access-control', expand: 'access', member: name },
+        translate: false,
+      });
+    }
+    return items;
+  });
+
+  protected readonly pageSearchResults = computed(() => {
+    const words = this.pageSearch().trim().toLowerCase().split(/\s+/).filter(Boolean);
+    if (!words.length) return [];
+    const matches = this.pageSearchIndex().filter((item) => {
+      const text = `${item.title} ${item.subtitle} ${item.keywords}`.toLowerCase();
+      return words.every((word) => text.includes(word));
+    });
+    // Sections and links first, then up to 8 people.
+    const people = matches.filter((item) => item.key.startsWith('member-')).slice(0, 8);
+    return [...matches.filter((item) => !item.key.startsWith('member-')), ...people];
+  });
+
+  protected toggleMobileSearch(): void {
+    const open = !this.mobileSearchOpen();
+    this.mobileSearchOpen.set(open);
+    if (open) setTimeout(() => this.pageSearchInput()?.nativeElement.focus());
+    else this.pageSearch.set('');
+  }
+
+  protected closePageSearch(): void {
+    this.pageSearch.set('');
+    this.mobileSearchOpen.set(false);
+  }
+
+  /** Opens the section (expanding it), fills the member filter, or goes to the page. */
+  protected openSearchResult(result: PageSearchItem): void {
+    const target = result.target;
+    this.closePageSearch();
+    if (target.route) {
+      void this.router.navigate(target.route);
+      return;
+    }
+    if (target.expand === 'appearance') this.appearanceExpanded.set(true);
+    if (target.expand === 'announcements') this.announcementsExpanded.set(true);
+    if (target.expand === 'access') this.accessControlExpanded.set(true);
+    if (target.expand === 'members') this.membersDirectoryExpanded.set(true);
+    if (target.expand === 'audit') this.auditExpanded.set(true);
+    if (target.invite && !this.inviteFormVisible()) this.toggleInviteForm();
+    if (target.member !== undefined) {
+      this.summaryFilter.set('all');
+      this.statusFilter.set('all');
+      this.memberSearch.set(target.member);
+    }
+    if (target.regularMember !== undefined) this.regularMemberSearch.set(target.regularMember);
+    // After the section has opened.
+    setTimeout(() => document.getElementById(target.scroll ?? '')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+  }
   protected readonly sendingInvitation = signal(false);
   protected readonly invitationError = signal('');
   protected readonly invitationSuccess = signal('');

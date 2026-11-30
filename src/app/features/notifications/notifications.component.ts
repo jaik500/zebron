@@ -71,12 +71,14 @@ import { NotificationSettingsComponent } from './notification-settings.component
         } @else {
           <ul class="mt-4 space-y-2">
             @for (item of service.items(); track item.id) {
-              <li class="flex items-start gap-3 rounded-2xl border bg-white p-4 shadow-sm" [class]="item.read ? 'border-slate-200' : 'border-teal-200 bg-teal-50/30'">
-                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full" [class]="kind(item).classes" aria-hidden="true">
+              <!-- Phones: compact; the arrow shows the details (hidden by default). -->
+              @let shown = isExpanded(item.id);
+              <li class="flex items-start gap-3 rounded-2xl border bg-white p-4 shadow-sm max-sm:gap-2 max-sm:rounded-xl max-sm:p-2.5" [class]="item.read ? 'border-slate-200' : 'border-teal-200 bg-teal-50/30'">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full max-sm:h-8 max-sm:w-8" [class]="kind(item).classes" aria-hidden="true">
                   <mat-icon class="!h-5 !w-5 !text-[20px]">{{ kind(item).icon }}</mat-icon>
                 </span>
                 <a [routerLink]="item.link" (click)="open(item, $event)" class="min-w-0 flex-1 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-300">
-                  <span class="block font-semibold text-slate-900">
+                  <span [class]="shown ? 'block font-semibold text-slate-900 max-sm:text-sm' : 'block font-semibold text-slate-900 max-sm:truncate max-sm:text-sm'">
                     @if (!item.read) {
                       <span class="mr-1 inline-block h-2 w-2 rounded-full bg-[#007979] align-middle" aria-hidden="true"></span>
                       <span class="sr-only">{{ 'New:' | t }}</span>
@@ -84,12 +86,19 @@ import { NotificationSettingsComponent } from './notification-settings.component
                     {{ item.title }}
                   </span>
                   @if (item.body) {
-                    <span class="mt-0.5 block text-sm text-slate-600">{{ item.body }}</span>
+                    <span [id]="'notification-details-' + item.id" [class]="shown ? 'mt-0.5 block text-sm text-slate-600' : 'mt-0.5 block text-sm text-slate-600 max-sm:hidden'">{{ item.body }}</span>
                   }
                   @if (item.createdAt) {
-                    <span class="mt-1 block text-xs text-slate-500">{{ item.createdAt | date: 'MMM d, h:mm a' }}</span>
+                    <span [class]="shown ? 'mt-1 block text-xs text-slate-500' : 'mt-1 block text-xs text-slate-500 max-sm:hidden'">{{ item.createdAt | date: 'MMM d, h:mm a' }}</span>
                   }
                 </a>
+                @if (item.body || item.createdAt) {
+                  <button type="button" (click)="toggleExpanded(item.id)" class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-800 sm:hidden"
+                    [attr.aria-expanded]="shown" [attr.aria-controls]="'notification-details-' + item.id"
+                    [attr.aria-label]="(shown ? 'Hide details' : 'Show details') | t" [title]="(shown ? 'Hide details' : 'Show details') | t">
+                    <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">{{ shown ? 'expand_less' : 'expand_more' }}</mat-icon>
+                  </button>
+                }
                 <button type="button" (click)="remove(item)" class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700" [attr.aria-label]="'Remove' | t" [title]="'Remove' | t">
                   <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">close</mat-icon>
                 </button>
@@ -107,6 +116,21 @@ export class NotificationsComponent implements OnInit {
 
   protected readonly emails = signal<boolean | null>(null);
   protected readonly saving = signal(false);
+  /** Phones: notifications whose details are shown (all hidden at first). */
+  private readonly expanded = signal<ReadonlySet<string>>(new Set());
+
+  protected isExpanded(id: string): boolean {
+    return this.expanded().has(id);
+  }
+
+  protected toggleExpanded(id: string): void {
+    this.expanded.update((current) => {
+      const next = new Set(current);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
+  }
 
   async ngOnInit(): Promise<void> {
     try {
