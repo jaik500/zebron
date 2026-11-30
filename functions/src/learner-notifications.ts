@@ -7,6 +7,7 @@ import { onDocumentCreated, onDocumentUpdated } from "firebase-functions/v2/fire
 import { onSchedule } from "firebase-functions/v2/scheduler";
 
 import { EMAIL_FREE_DAILY_LIMIT } from "./email-usage";
+import { sendPush } from "./push-notifications";
 
 /**
  * Learner notifications: tell people when something needs them.
@@ -107,6 +108,8 @@ export async function notifyLearner(uid: string, id: string, notification: Learn
   await db.doc(`learnerDigestQueue/${uid}`).set({ uid, pending: true, updatedAt: FieldValue.serverTimestamp() }, { merge: true }).catch((error: unknown) =>
     logger.warn("Could not queue a learner for the daily email.", { uid, error }),
   );
+  // Phone notification too (if the learner turned them on).
+  await sendPush([uid], { category: "learning", title: clean(notification.title, 120), body: clean(notification.body, 200), url: clean(notification.link, 300) || "/notifications", tag: safeId(id).slice(0, 100) });
   return true;
 }
 

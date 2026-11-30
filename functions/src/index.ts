@@ -2732,6 +2732,8 @@ export { notifyOnCourseAssignment, notifyOnCareerProjectReview, sendLearningUpda
 export {
   getNotificationSettings,
   pushOnChatMessage,
+  pushOnCommunityNotification,
+  pushOnContactMessage,
   registerPushDevice,
   saveNotificationSettings,
   sendTestPush,

@@ -66,7 +66,9 @@ interface RoleGroup {
   icon: string;
 }
 
+import { I18nService } from '../../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
+import { invitationAcceptUrl, whatsappShareUrl } from '../../../../shared/whatsapp/whatsapp-share';
 import { GroupFilter, TrainingGroupService } from '../../../training-groups/training-group.service';
 import { ACCENT_PRESETS, BACKGROUND_PRESETS, DEFAULT_ACCENT, DEFAULT_BACKGROUND, LOGO_TYPES, OrganizationBrandingService, accentPreset, accentStyle, backgroundPreset, pageBackground } from '../../branding/organization-branding';
 
@@ -664,6 +666,11 @@ import { ACCENT_PRESETS, BACKGROUND_PRESETS, DEFAULT_ACCENT, DEFAULT_BACKGROUND,
                         role="status"
                       >
                         {{ invitationSuccess() | t }}
+                        @if (lastInvitationWhatsApp(); as link) {
+                          <a mat-stroked-button [href]="link" target="_blank" rel="noopener" class="!mt-2 !flex !w-fit !border-[#25D366] !bg-white !text-[#128C7E]">
+                            <mat-icon>chat</mat-icon>{{ 'Share invite on WhatsApp' | t }}
+                          </a>
+                        }
                       </div>
                     }
 
@@ -1268,6 +1275,9 @@ export class OrganizationManagementComponent implements OnInit {
   protected readonly sendingInvitation = signal(false);
   protected readonly invitationError = signal('');
   protected readonly invitationSuccess = signal('');
+  /** The invitation just created, as a WhatsApp message (the email is still sent). */
+  protected readonly lastInvitationWhatsApp = signal('');
+  private readonly i18n = inject(I18nService);
 
   protected inviteEmail = '';
   protected inviteRole: Exclude<OrganizationMembershipRole, 'org_owner'> = 'org_member';
@@ -1783,6 +1793,7 @@ export class OrganizationManagementComponent implements OnInit {
     this.sendingInvitation.set(true);
     this.invitationError.set('');
     this.invitationSuccess.set('');
+    this.lastInvitationWhatsApp.set('');
 
     try {
       const createInvitation = httpsCallable<
@@ -1803,6 +1814,12 @@ export class OrganizationManagementComponent implements OnInit {
       this.invitationSuccess.set(
         `Invitation created for ${result.data.email}. The invitation expires on ${new Date(result.data.expiresAt).toLocaleDateString()}.`,
       );
+
+      const organizationName = this.organizationStore.selectedOrganization()?.name ?? 'Zebron';
+      this.lastInvitationWhatsApp.set(whatsappShareUrl(
+        this.i18n.t('{0} invited you to join them on Zebron. Accept here (sign in or create an account with {1}):', [organizationName, result.data.email]) +
+          `\n${invitationAcceptUrl(result.data.invitationId)}`,
+      ));
 
       this.inviteEmail = '';
       this.inviteRole = 'org_member';

@@ -5,7 +5,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { NotificationService } from '../../core/services/notification.service';
 
-import { PushCategory, PushNotificationService } from './push-notification.service';
+import { NotificationSettings, PushCategory, PushNotificationService } from './push-notification.service';
 
 /**
  * /notifications, top: phone notifications for this device, which kinds to
@@ -55,6 +55,7 @@ import { PushCategory, PushNotificationService } from './push-notification.servi
           <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">{{ 'Notify me about' | t }}</p>
           <ul class="mt-1 divide-y divide-slate-100">
             @for (category of categories; track category.key) {
+              @if (category.key !== 'admin' || current.isPlatformAdmin) {
               <li class="flex items-center gap-3 py-2">
                 <mat-icon class="!h-5 !w-5 !text-[20px] text-slate-400" aria-hidden="true">{{ category.icon }}</mat-icon>
                 <div class="min-w-0 flex-1">
@@ -67,6 +68,7 @@ import { PushCategory, PushNotificationService } from './push-notification.servi
                   <span class="relative h-6 w-11 rounded-full bg-slate-300 transition peer-checked:bg-[#007979] peer-focus-visible:ring-2 peer-focus-visible:ring-teal-300 peer-disabled:opacity-60 after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow after:transition peer-checked:after:translate-x-5" aria-hidden="true"></span>
                 </label>
               </li>
+              }
             }
           </ul>
         </div>
@@ -88,7 +90,7 @@ export class NotificationSettingsComponent implements OnInit {
   protected readonly push = inject(PushNotificationService);
   private readonly notify = inject(NotificationService);
 
-  protected readonly settings = signal<{ push: Record<PushCategory, boolean>; whatsappNumber: string } | null>(null);
+  protected readonly settings = signal<NotificationSettings | null>(null);
   protected readonly busy = signal(false);
   protected whatsapp = '';
 
@@ -96,6 +98,10 @@ export class NotificationSettingsComponent implements OnInit {
     { key: 'messages', icon: 'chat', label: 'Messages', hint: 'New chat messages.' },
     { key: 'support', icon: 'support_agent', label: 'Support requests', hint: 'Replies and status changes on your requests.' },
     { key: 'bookings', icon: 'event', label: 'Bookings', hint: 'New, cancelled or moved appointments (staff).' },
+    { key: 'learning', icon: 'school', label: 'Learning', hint: 'Courses assigned, assignments, feedback, due dates and group invitations.' },
+    { key: 'community', icon: 'forum', label: 'Community', hint: 'Comments, replies and mentions.' },
+    { key: 'jobs', icon: 'work', label: 'Job alerts', hint: 'New jobs matching your saved alerts, once a day.' },
+    { key: 'admin', icon: 'admin_panel_settings', label: 'Zebron administration', hint: 'New support tickets, partner requests and contact messages.' },
   ];
 
   async ngOnInit(): Promise<void> {
@@ -138,14 +144,15 @@ export class NotificationSettingsComponent implements OnInit {
     await this.run(async () => {
       const current = this.settings();
       if (!current) return;
-      this.settings.set(await this.push.saveSettings({ push: { ...current.push, [category]: enabled } }));
+      const saved = await this.push.saveSettings({ push: { ...current.push, [category]: enabled } });
+      this.settings.set({ ...saved, isPlatformAdmin: current.isPlatformAdmin });
     });
   }
 
   protected async saveWhatsApp(): Promise<void> {
     await this.run(async () => {
       const saved = await this.push.saveSettings({ whatsappNumber: this.whatsapp.trim() });
-      this.settings.set(saved);
+      this.settings.set({ ...saved, isPlatformAdmin: this.settings()?.isPlatformAdmin });
       this.whatsapp = saved.whatsappNumber ? `+${saved.whatsappNumber}` : '';
       this.notify.success(saved.whatsappNumber ? 'WhatsApp number saved.' : 'WhatsApp number removed.');
     });

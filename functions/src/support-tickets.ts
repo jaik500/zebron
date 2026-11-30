@@ -18,7 +18,7 @@ import { onSchedule } from "firebase-functions/v2/scheduler";
 import { isPlatformAdministrator } from "./platform-admin-authorization";
 import { recordEmailUsage } from "./email-usage";
 import { tooFastToBeHuman, visitorKey, withinHourlyLimit } from "./form-guard";
-import { organizationManagerUids, sendPush, whatsappNumberOf } from "./push-notifications";
+import { organizationManagerUids, pushToPlatformAdmins, sendPush, whatsappNumberOf } from "./push-notifications";
 
 /**
  * Zebron Support Tickets
@@ -1146,6 +1146,11 @@ async function escalateTicket(
 async function notify(to: string[], subject: string, text: string, replyTo: string | null = SUPPORT_INBOX): Promise<void> {
   const recipients = [...new Set(to.map((address) => address.trim().toLowerCase()).filter(Boolean))];
   const apiKey = process.env.RESEND_API_KEY;
+
+  // Emails to the Zebron support inbox also go to administrators' phones.
+  if (recipients.includes(SUPPORT_INBOX)) {
+    await pushToPlatformAdmins({ title: "Zebron Support", body: subject, url: "/admin/support", tag: `support-${subject.slice(0, 60)}` });
+  }
 
   if (recipients.length === 0 || !apiKey) {
     return;

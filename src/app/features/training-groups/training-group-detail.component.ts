@@ -6,6 +6,7 @@ import { MatIconModule } from '@angular/material/icon';
 
 import { I18nService } from '../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
+import { invitationAcceptUrl, whatsappShareUrl } from '../../shared/whatsapp/whatsapp-share';
 import { AuthService } from '../../core/services/auth.service';
 import { LoggerService } from '../../core/services/logger.service';
 import { PageTitleService } from '../../core/services/page-title.service';
@@ -132,7 +133,14 @@ interface AddCandidate {
           <p class="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-2.5 text-sm text-red-700" role="alert">{{ error() | t }}</p>
         }
         @if (notice()) {
-          <p class="mb-4 rounded-lg bg-emerald-50 px-4 py-2.5 text-sm text-emerald-800" role="status">{{ notice()!.text | t: notice()!.args }}</p>
+          <p class="mb-4 rounded-lg bg-emerald-50 px-4 py-2.5 text-sm text-emerald-800" role="status">
+            {{ notice()!.text | t: notice()!.args }}
+            @if (inviteWhatsApp(); as link) {
+              <a [href]="link" target="_blank" rel="noopener" class="ml-2 inline-flex items-center gap-1 rounded-md border border-[#25D366] bg-white px-2 py-0.5 font-semibold text-[#128C7E] hover:bg-emerald-50">
+                <mat-icon class="!h-4 !w-4 !text-[16px]" aria-hidden="true">chat</mat-icon>{{ 'Share invite on WhatsApp' | t }}
+              </a>
+            }
+          </p>
         }
 
         @if (loading()) {
@@ -764,6 +772,8 @@ export class TrainingGroupDetailComponent implements OnInit {
   protected readonly loading = signal(true);
   protected readonly error = signal('');
   protected readonly notice = signal<{ text: string; args: unknown[] } | null>(null);
+  /** After approving someone who isn't a member yet: their invitation as a WhatsApp message. */
+  protected readonly inviteWhatsApp = signal('');
   protected readonly busy = signal(false);
 
   protected readonly members = signal<TrainingGroupMember[]>([]);
@@ -1132,7 +1142,12 @@ export class TrainingGroupDetailComponent implements OnInit {
     this.busy.set(true);
     this.error.set('');
     try {
-      const status = await this.service.decideRequest(this.organizationId, this.groupId, entry.userId, decision, this.decisionNotes()[entry.userId] ?? '');
+      const result = await this.service.decideRequest(this.organizationId, this.groupId, entry.userId, decision, this.decisionNotes()[entry.userId] ?? '');
+      const status = result.status;
+      this.inviteWhatsApp.set(result.invitationId ? whatsappShareUrl(
+        this.i18n.t('{0} invited you to join them on Zebron. Accept here (sign in or create an account with {1}):', [result.organizationName || 'Zebron', result.email || entry.email || '']) +
+          `\n${invitationAcceptUrl(result.invitationId)}`,
+      ) : '');
       const messages: Record<string, string> = {
         enrolled: '{0} was added to the group.',
         invited: '{0} was invited to the organization and will join the group on accepting.',

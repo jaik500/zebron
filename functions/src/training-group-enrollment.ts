@@ -13,6 +13,7 @@ import {
   logEnrollment,
   refreshRequestCounts,
 } from "./training-groups";
+import { sendPush } from "./push-notifications";
 
 /**
  * Training group enrollment: how people get into a group besides being
@@ -340,7 +341,21 @@ export const decideTrainingGroupRequest = onCall({ region: REGION }, async (requ
   }
 
   const status = await approve({ ...context, userId, actorUid: uid, actorName, note });
-  return { status };
+  if (status !== "invited") {
+    if (status === "enrolled") await sendPush([userId], { category: "learning", title: `You joined ${clean(group.get("name")) || "a training group"}`, body: context.organizationName, url: "/notifications" });
+    return { status };
+  }
+  // Invited to the organization first: the invitation link, for a WhatsApp message, and a phone notification.
+  const invitationId = clean((await requestRef.get()).get("invitationId"));
+  if (invitationId) {
+    await sendPush([userId], {
+      category: "learning",
+      title: `${context.organizationName || "An organization"} invited you`,
+      body: `Accept to join ${clean(group.get("name")) || "the training group"}.`,
+      url: `/organization/invitations/accept?invitationId=${encodeURIComponent(invitationId)}`,
+    });
+  }
+  return { status, invitationId: invitationId || null, email: clean(existing.get("email")) || null, organizationName: context.organizationName };
 });
 
 /**

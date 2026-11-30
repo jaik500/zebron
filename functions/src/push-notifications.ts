@@ -23,14 +23,20 @@ import { HttpsError, onCall } from "firebase-functions/v2/https";
  * notification.data.onActionClick.default.url when it is tapped.
  *
  * Categories (each person turns them on or off on /notifications):
- *   messages  a new chat message
- *   support   replies and status changes on support tickets
- *   bookings  new, cancelled or moved appointments (staff)
+ *   messages   a new chat message
+ *   support    replies and status changes on support tickets
+ *   bookings   new, cancelled or moved appointments (staff)
+ *   learning   courses assigned, assignments, reviews, due dates, group invitations
+ *   community  comments, replies and mentions in Community
+ *   jobs       the daily job alert
+ *   admin      Zebron administrators: new support tickets, partner requests, contact messages
  *
  *   registerPushDevice({ token, platform })   unregisterPushDevice({ token })
  *   getNotificationSettings()                 saveNotificationSettings({ push?, whatsappNumber? })
  *   sendTestPush()
  *   pushOnChatMessage (communityConversations/{id}/messages/{id} created)
+ *   pushOnCommunityNotification (communityNotifications/{id} created: comment, reply, mention)
+ *   pushOnContactMessage (contactMessages/{id} created: Zebron administrators)
  */
 
 const REGION = "us-central1";
@@ -39,8 +45,8 @@ const ICON = "/icons/icon-192.png";
 const BADGE = "/icons/icon-192.png";
 const MANAGER_ROLES = ["org_owner", "org_admin", "org_manager"];
 
-export type PushCategory = "messages" | "support" | "bookings";
-export const PUSH_CATEGORIES: readonly PushCategory[] = ["messages", "support", "bookings"];
+export type PushCategory = "messages" | "support" | "bookings" | "learning" | "community" | "jobs" | "admin";
+export const PUSH_CATEGORIES: readonly PushCategory[] = ["messages", "support", "bookings", "learning", "community", "jobs", "admin"];
 
 export interface PushMessage {
   category: PushCategory;
@@ -139,6 +145,27 @@ export async function organizationManagerUids(organizationId: string, exceptUid:
     .slice(0, 50);
 }
 
+/** Zebron's platform administrators (users/{uid}.platformRole "platform-admin", or the legacy role "admin"). */
+export async function platformAdminUids(): Promise<string[]> {
+  const [current, legacy] = await Promise.all([
+    db().collection("users").where("platformRole", "==", "platform-admin").limit(50).get(),
+    db().collection("users").where("role", "==", "admin").limit(50).get(),
+  ]);
+  return [...new Set([
+    ...current.docs.map((document) => document.id),
+    ...legacy.docs.filter((document) => document.get("platformRole") === undefined).map((document) => document.id),
+  ])];
+}
+
+/** Phone notification to every Zebron administrator. Never throws. */
+export async function pushToPlatformAdmins(message: Omit<PushMessage, "category">): Promise<void> {
+  try {
+    await sendPush(await platformAdminUids(), { ...message, category: "admin" });
+  } catch (error) {
+    logger.warn("Admin notification failed.", { error });
+  }
+}
+
 /** Zebron accounts for these email addresses (unknown addresses are skipped). */
 export async function uidsForEmails(emails: Iterable<string>): Promise<string[]> {
   const unique = [...new Set([...emails].map((email) => clean(email).toLowerCase()).filter((email) => email.includes("@")))].slice(0, 20);
@@ -177,8 +204,9 @@ export const unregisterPushDevice = onCall({ region: REGION }, async (request) =
 
 export const getNotificationSettings = onCall({ region: REGION }, async (request) => {
   const uid = requireUid(request.auth?.uid);
-  const [preferences, devices] = await Promise.all([preferencesOf(uid), db().collection(`users/${uid}/pushDevices`).count().get()]);
-  return { ...preferences, devices: devices.data().count };
+  const [preferences, devices, admins] = await Promise.all([preferencesOf(uid), db().collection(`users/${uid}/pushDevices`).count().get(), platformAdminUids()]);
+  // The "Zebron administration" switch is only shown to administrators.
+  return { ...preferences, devices: devices.data().count, isPlatformAdmin: admins.includes(uid) };
 });
 
 export const saveNotificationSettings = onCall({ region: REGION }, async (request) => {
@@ -243,6 +271,45 @@ export const pushOnChatMessage = onDocumentCreated(
       body: body || "New message",
       url: `${base}?to=${encodeURIComponent(senderId)}`,
       tag: `chat-${event.params.conversationId}`,
+    });
+  },
+);
+
+// ---------- Community ----------
+
+/** Comments, replies and mentions (likes and follows stay in the bell only). */
+export const pushOnCommunityNotification = onDocumentCreated(
+  { region: REGION, document: "communityNotifications/{notificationId}" },
+  async (event) => {
+    const item = event.data?.data();
+    if (!item || !["comment", "reply", "mention"].includes(clean(item.type))) return;
+    const recipient = clean(item.recipientId, 128);
+    if (!recipient || recipient === clean(item.actorId, 128)) return;
+    const route = clean(item.route, 300);
+    const postId = clean(item.postId, 128);
+    await sendPush([recipient], {
+      category: "community",
+      title: clean(item.actorDisplayName, 80) || "Community",
+      body: clean(item.message, 200),
+      url: route.startsWith("/") ? route : postId && safeId(postId) ? `/community/post/${postId}` : "/community/notifications",
+      tag: postId ? `community-${postId}` : undefined,
+    });
+  },
+);
+
+// ---------- Zebron administration ----------
+
+/** A new message from the public contact form (or contact@ email): Zebron administrators. */
+export const pushOnContactMessage = onDocumentCreated(
+  { region: REGION, document: "contactMessages/{messageId}" },
+  async (event) => {
+    const item = event.data?.data();
+    if (!item) return;
+    await pushToPlatformAdmins({
+      title: `New message from ${clean(item.name, 80) || clean(item.email, 120) || "a visitor"}`,
+      body: clean(item.subject, 200) || clean(item.message, 200),
+      url: "/admin/contact",
+      tag: `contact-${event.params.messageId}`,
     });
   },
 );

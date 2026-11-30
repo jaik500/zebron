@@ -2,6 +2,7 @@
 import { FieldValue, getFirestore, Timestamp } from "firebase-admin/firestore";
 import { logger } from "firebase-functions";
 import { onSchedule } from "firebase-functions/v2/scheduler";
+import { sendPush } from "./push-notifications";
 
 /**
  * The public job board (jobs/{jobId}): listings platform admins copy from
@@ -281,6 +282,13 @@ export const sendJobAlerts = onSchedule(
       batch.update(alertDoc.ref, { lastSentAt: FieldValue.serverTimestamp() });
       await batch.commit();
       sent++;
+      await sendPush([uid], {
+        category: "jobs",
+        title: matches.length === 1 ? "1 new job for you" : `${matches.length} new jobs for you`,
+        body: shown.slice(0, 3).map((job) => [job.title, job.employer].filter(Boolean).join(" · ")).join("\n"),
+        url: "/jobs",
+        tag: `job-alert-${alertDoc.id}`,
+      });
     }
 
     logger.info("Job alerts sent", { listings: listings.length, alerts: alerts.size, sent });

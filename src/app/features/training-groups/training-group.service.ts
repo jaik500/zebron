@@ -405,9 +405,10 @@ export class TrainingGroupService {
   }
 
   /** A lead approves or declines a request. */
-  async decideRequest(organizationId: string, groupId: string, userId: string, decision: 'approve' | 'decline', note = ''): Promise<string> {
-    const callable = httpsCallable<object, { status: string }>(firebaseFunctions, 'decideTrainingGroupRequest');
-    return (await callable({ organizationId, groupId, userId, decision, note })).data.status;
+  /** Approve or decline; an approved non-member is invited to the organization (invitationId, for a WhatsApp message). */
+  async decideRequest(organizationId: string, groupId: string, userId: string, decision: 'approve' | 'decline', note = ''): Promise<{ status: string; invitationId?: string | null; email?: string | null; organizationName?: string }> {
+    const callable = httpsCallable<object, { status: string; invitationId?: string | null; email?: string | null; organizationName?: string }>(firebaseFunctions, 'decideTrainingGroupRequest');
+    return (await callable({ organizationId, groupId, userId, decision, note })).data;
   }
 
   /** The join page: public group details and the caller's own request. */

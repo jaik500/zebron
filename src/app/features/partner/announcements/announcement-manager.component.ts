@@ -38,6 +38,7 @@ type AnnouncementState = 'live' | 'scheduled' | 'ended' | 'hidden';
  * the Administration page.
  */
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
+import { whatsappShareUrl } from '../../../shared/whatsapp/whatsapp-share';
 
 @Component({
   selector: 'app-announcement-manager',
@@ -293,6 +294,11 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
                     {{ 'Edit' | t }}
                   </button>
 
+                  <a mat-stroked-button [href]="whatsappLink(item)" target="_blank" rel="noopener" class="!border-[#25D366] !text-[#128C7E]" [title]="'Post it to your WhatsApp group' | t">
+                    <mat-icon>chat</mat-icon>
+                    {{ 'WhatsApp' | t }}
+                  </a>
+
                   <button mat-stroked-button type="button" [disabled]="saving()" (click)="toggleActive(item)">
                     <mat-icon>{{ item.active ? 'visibility_off' : 'visibility' }}</mat-icon>
                     {{ item.active ? ('Hide' | t) : ('Show' | t) }}
@@ -334,6 +340,19 @@ export class AnnouncementManagerComponent implements OnInit {
   protected readonly editing = signal<OrganizationAnnouncementInput | null>(null);
   protected readonly editingId = signal<string | null>(null);
   protected readonly confirmDeleteId = signal<string | null>(null);
+
+  /** The announcement as a WhatsApp message: WhatsApp asks which group or contact to send it to. */
+  protected whatsappLink(item: OrganizationAnnouncement): string {
+    const lines = [
+      `*${item.title}*`,
+      ...(item.honoreeName ? [item.honoreeName] : []),
+      ...(item.eventDate ? [item.eventDate] : []),
+      '',
+      item.message,
+      ...(item.ctaUrl ? ['', `${item.ctaLabel || '👉'}: ${item.ctaUrl}`] : []),
+    ];
+    return whatsappShareUrl(lines.join('\n').trim());
+  }
 
   protected readonly dateLabel = computed(() => {
     switch (this.editing()?.type) {

@@ -28,12 +28,14 @@ export type PushState =
   | 'off'
   | 'on';
 
-export type PushCategory = 'messages' | 'support' | 'bookings';
+export type PushCategory = 'messages' | 'support' | 'bookings' | 'learning' | 'community' | 'jobs' | 'admin';
 
 export interface NotificationSettings {
   push: Record<PushCategory, boolean>;
   whatsappNumber: string;
   devices?: number;
+  /** Shows the "Zebron administration" switch. */
+  isPlatformAdmin?: boolean;
 }
 
 const TOKEN_KEY = 'zb-push-token';

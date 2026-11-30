@@ -28,6 +28,7 @@ import {
 } from "./contract-terms";
 import { isPlatformAdministrator } from "./platform-admin-authorization";
 import { recordEmailUsage } from "./email-usage";
+import { pushToPlatformAdmins } from "./push-notifications";
 
 /**
  * Zebron Contract & Billing
@@ -1490,6 +1491,11 @@ async function displayNameFor(userId: string): Promise<string | null> {
 async function notify(to: string[], subject: string, text: string): Promise<void> {
   const recipients = [...new Set(to.map((address) => address.trim().toLowerCase()).filter(Boolean))];
   const apiKey = process.env.RESEND_API_KEY;
+
+  // Partner requests for Zebron also go to administrators' phones.
+  if (recipients.includes(ZEBRON_REQUESTS_INBOX)) {
+    await pushToPlatformAdmins({ title: "Partner request", body: subject, url: "/admin/organizations/requests" });
+  }
 
   if (recipients.length === 0 || !apiKey) {
     return;
