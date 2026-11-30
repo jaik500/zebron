@@ -21,16 +21,16 @@ import { NotificationSettingsComponent } from './notification-settings.component
   imports: [DatePipe, RouterLink, MatIconModule, TranslatePipe, NotificationSettingsComponent],
   template: `
     <main class="mt-16 min-h-screen bg-slate-50">
-      <div class="mx-auto max-w-3xl px-4 py-8 sm:px-6">
-        <div class="flex flex-wrap items-center gap-3">
-          <h1 class="flex flex-1 items-center gap-2 text-2xl font-bold text-slate-900">
+      <div class="mx-auto max-w-3xl px-4 py-8 max-sm:px-3 max-sm:py-4 sm:px-6">
+        <div class="flex items-center gap-3">
+          <h1 class="flex flex-1 items-center gap-2 text-2xl font-bold text-slate-900 max-sm:text-xl">
             <mat-icon class="text-[#007979]" aria-hidden="true">notifications</mat-icon>
             {{ 'Notifications' | t }}
           </h1>
           @if (service.unreadCount()) {
-            <button type="button" (click)="markAllRead()" class="inline-flex h-9 items-center gap-1 rounded-lg px-3 text-sm font-semibold text-[#007979] hover:bg-teal-50">
+            <button type="button" (click)="markAllRead()" [attr.aria-label]="'Mark all as read' | t" [title]="'Mark all as read' | t" class="inline-flex h-9 items-center gap-1 rounded-lg px-3 text-sm font-semibold text-[#007979] hover:bg-teal-50 max-sm:w-9 max-sm:justify-center max-sm:px-0">
               <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">done_all</mat-icon>
-              {{ 'Mark all as read' | t }}
+              <span class="max-sm:hidden">{{ 'Mark all as read' | t }}</span>
             </button>
           }
         </div>

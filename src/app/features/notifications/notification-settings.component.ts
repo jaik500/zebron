@@ -18,11 +18,12 @@ import { NotificationSettings, PushCategory, PushNotificationService } from './p
   template: `
     <section class="mt-4 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
       <!-- Header: tinted, with the hide/show toggle -->
-      <div class="flex flex-wrap items-center gap-3 bg-teal-50/70 px-4 py-3" [class.border-b]="showDetails()" [class.border-teal-100]="showDetails()">
+      <div class="flex items-center gap-3 bg-teal-50/70 px-4 py-3 max-sm:gap-2 max-sm:px-3 max-sm:py-2 sm:flex-wrap" [class.border-b]="showDetails()" [class.border-teal-100]="showDetails()">
         <mat-icon class="text-slate-500" aria-hidden="true">phone_iphone</mat-icon>
         <div class="min-w-0 flex-1">
           <p class="font-semibold text-slate-900">{{ 'Phone notifications' | t }}</p>
-          <p class="text-sm text-slate-600">
+          <!-- Phones: no description, except when something needs doing (blocked, unsupported, unavailable). -->
+          <p [class]="push.state() === 'on' || push.state() === 'off' || push.state() === 'checking' ? 'text-sm text-slate-600 max-sm:hidden' : 'text-sm text-slate-600'">
             @switch (push.state()) {
               @case ('on') { {{ 'On for this device. They appear even when Zebron is closed.' | t }} }
               @case ('blocked') { {{ 'Blocked in this browser. Allow notifications for zebron.org in your browser or phone settings, then reload.' | t }} }
@@ -36,16 +37,17 @@ import { NotificationSettings, PushCategory, PushNotificationService } from './p
           </p>
         </div>
         @if (push.state() === 'off') {
-          <button type="button" (click)="enable()" [disabled]="busy()" class="inline-flex h-9 items-center gap-1 rounded-lg bg-[#007979] px-3 text-sm font-semibold text-white hover:bg-[#006666] disabled:opacity-60">
+          <button type="button" (click)="enable()" [disabled]="busy()" class="inline-flex h-9 shrink-0 items-center gap-1 rounded-lg bg-[#007979] px-3 text-sm font-semibold text-white hover:bg-[#006666] disabled:opacity-60">
             <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">notifications_active</mat-icon>{{ 'Turn on' | t }}
           </button>
         } @else if (push.state() === 'on') {
-          <div class="flex flex-wrap gap-2">
-            <button type="button" (click)="test()" [disabled]="busy()" class="inline-flex h-9 items-center gap-1 rounded-lg border border-slate-300 px-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60">
-              {{ 'Send a test' | t }}
+          <!-- Phones: icons only. -->
+          <div class="flex shrink-0 gap-2 max-sm:gap-1">
+            <button type="button" (click)="test()" [disabled]="busy()" [attr.aria-label]="'Send a test' | t" [title]="'Send a test' | t" class="inline-flex h-9 items-center gap-1 rounded-lg border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60 max-sm:w-9 max-sm:justify-center max-sm:px-0">
+              <mat-icon class="!h-[18px] !w-[18px] !text-[18px] sm:!hidden" aria-hidden="true">send</mat-icon><span class="max-sm:hidden">{{ 'Send a test' | t }}</span>
             </button>
-            <button type="button" (click)="disable()" [disabled]="busy()" class="inline-flex h-9 items-center gap-1 rounded-lg px-3 text-sm font-semibold text-slate-600 hover:bg-slate-100 disabled:opacity-60">
-              {{ 'Turn off' | t }}
+            <button type="button" (click)="disable()" [disabled]="busy()" [attr.aria-label]="'Turn off' | t" [title]="'Turn off' | t" class="inline-flex h-9 items-center gap-1 rounded-lg px-3 text-sm font-semibold text-slate-600 hover:bg-teal-100 disabled:opacity-60 max-sm:w-9 max-sm:justify-center max-sm:px-0">
+              <mat-icon class="!h-[18px] !w-[18px] !text-[18px] sm:!hidden" aria-hidden="true">notifications_off</mat-icon><span class="max-sm:hidden">{{ 'Turn off' | t }}</span>
             </button>
           </div>
         }
