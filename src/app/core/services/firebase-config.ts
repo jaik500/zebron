@@ -31,6 +31,19 @@ export const firebaseFunctions = getFunctions(firebaseApp, 'us-central1');
 export const firebaseStorage = getStorage(firebaseApp);
 
 // ------------------------------------------------------------------
+// PHONE NOTIFICATIONS (web push)
+// ------------------------------------------------------------------
+
+/**
+ * Public Web Push key (VAPID) for Firebase Cloud Messaging: Firebase console
+ * → Project settings → Cloud Messaging → Web Push certificates → Generate
+ * key pair, then paste the "Key pair" value here. It is public (safe in the
+ * app). Empty: phone notifications stay off. Used by
+ * features/notifications/push-notification.service.ts.
+ */
+export const PUSH_VAPID_KEY = 'BINVdH0XFS-TTynaMVcQvrQCOJkFClyacwvHSX5NOKUcNP1Bw2ztnRuvtuN6InHq3NhfFMEI28hsoaPIY1aGNOA';
+
+// ------------------------------------------------------------------
 // APP CHECK
 // ------------------------------------------------------------------
 

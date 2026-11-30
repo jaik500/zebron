@@ -18,6 +18,7 @@ import { onSchedule } from "firebase-functions/v2/scheduler";
 import { isPlatformAdministrator } from "./platform-admin-authorization";
 import { recordEmailUsage } from "./email-usage";
 import { tooFastToBeHuman, visitorKey, withinHourlyLimit } from "./form-guard";
+import { organizationManagerUids, sendPush, whatsappNumberOf } from "./push-notifications";
 
 /**
  * Zebron Support Tickets
@@ -440,6 +441,13 @@ export const createSupportTicket = onCall(
             `Your message:\n${description}`,
           null,
         ),
+        sendPush(await organizationManagerUids(organizationId as string, caller.uid), {
+          category: "support",
+          title: `New request from ${name}`,
+          body: subject,
+          url: `/support/tickets/${ticketRef.id}`,
+          tag: `ticket-${ticketRef.id}`,
+        }),
         notify(
           await organizationHandlerEmails(organizationId as string, caller.uid),
           `[${ticketNumber}] New request from ${name}: ${subject}`,
@@ -591,10 +599,15 @@ export const getSupportTicket = onCall({ region: REGION }, async (request) => {
 
   const messages = await snapshot.ref.collection("messages").orderBy("createdAt", "asc").limit(500).get();
 
+  const handler = isHandler(access, ticket);
+  // The requester's WhatsApp number, if they gave one (Notifications page), for whoever answers.
+  const requesterWhatsApp = handler && clean(ticket.requesterUid) ? await whatsappNumberOf(clean(ticket.requesterUid)) : "";
+
   return {
     ticket: serializeTicket(snapshot.id, ticket),
     access,
-    handler: isHandler(access, ticket),
+    handler,
+    requesterWhatsApp: requesterWhatsApp || null,
     canEscalate: access === "organization" && handledByOf(ticket) === "organization",
     messages: messages.docs
       .map((document) => ({ id: document.id, ...document.data() }) as DocumentData)
@@ -703,6 +716,13 @@ export const addSupportTicketMessage = onCall(
       const byOrganization = handledByOf(ticket) === "organization";
       if (handler) {
         const who = isStaff ? "Zebron Support" : organizationName;
+        await sendPush([clean(ticket.requesterUid)], {
+          category: "support",
+          title: `${who} replied`,
+          body: `${subject}: ${body}`,
+          url: `/support/tickets/${ticketId}`,
+          tag: `ticket-${ticketId}`,
+        });
         await notify(
           byOrganization ? requesterOnly(ticket) : await requesterRecipients(ticket),
           `[${number}] ${who} replied: ${subject}`,
@@ -710,6 +730,13 @@ export const addSupportTicketMessage = onCall(
           byOrganization ? null : SUPPORT_INBOX,
         );
       } else if (byOrganization) {
+        await sendPush(await organizationManagerUids(clean(ticket.organizationId), caller.uid), {
+          category: "support",
+          title: `New reply from ${caller.name || caller.email}`,
+          body: `${subject}: ${body}`,
+          url: `/support/tickets/${ticketId}`,
+          tag: `ticket-${ticketId}`,
+        });
         await notify(
           await organizationHandlerEmails(clean(ticket.organizationId), caller.uid),
           `[${number}] New reply from ${caller.name || caller.email}: ${subject}`,
@@ -859,6 +886,13 @@ export const updateSupportTicket = onCall(
 
       if (handler) {
         const byOrganization = handledByOf(ticket) === "organization";
+        await sendPush([clean(ticket.requesterUid)], {
+          category: "support",
+          title: `${STATUS_LABELS[nextStatus]}: ${clean(ticket.number)}`,
+          body: subject,
+          url: `/support/tickets/${ticketId}`,
+          tag: `ticket-${ticketId}`,
+        });
         await notify(
           byOrganization ? requesterOnly(ticket) : await requesterRecipients(ticket),
           `[${number}] ${STATUS_LABELS[nextStatus]}: ${subject}`,
@@ -1090,6 +1124,13 @@ async function escalateTicket(
         (note ? `\nNote from ${organizationName}:\n${note}\n` : "") +
         `\nOpen it in Zebron Admin → Support.`,
     ),
+    sendPush([clean(ticket.requesterUid)], {
+      category: "support",
+      title: "Your request was passed to Zebron Support",
+      body: subject,
+      url: `/support/tickets/${ref.id}`,
+      tag: `ticket-${ref.id}`,
+    }),
     notify(
       requesterOnly(ticket),
       `[${number}] Your request was passed to Zebron Support: ${subject}`,

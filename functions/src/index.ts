@@ -2729,6 +2729,14 @@ export { startQuizExam, submitQuizExam } from "./quiz-exams";
 export { getTeamLearningProgress } from "./learning-progress";
 export { completeCourseLesson } from "./course-progress";
 export { notifyOnCourseAssignment, notifyOnCareerProjectReview, sendLearningUpdates } from "./learner-notifications";
+export {
+  getNotificationSettings,
+  pushOnChatMessage,
+  registerPushDevice,
+  saveNotificationSettings,
+  sendTestPush,
+  unregisterPushDevice,
+} from "./push-notifications";
 export { expireJobListings, sendJobAlerts } from "./job-board";
 export { aiAssist, draftTopicContent } from "./ai-engine";
 export { createDocumentQuiz, gradeDocumentQuiz, cleanUpDocumentQuizzes } from "./document-quiz";

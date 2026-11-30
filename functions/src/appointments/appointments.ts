@@ -8,10 +8,12 @@ import { onSchedule } from "firebase-functions/v2/scheduler";
 import { EMAIL_FREE_DAILY_LIMIT } from "../email-usage";
 import { tooFastToBeHuman, visitorKey, withinHourlyLimit } from "../form-guard";
 import { isPlatformAdministrator } from "../platform-admin-authorization";
+import { organizationManagerUids, sendPush, uidsForEmails } from "../push-notifications";
 import {
   AppointmentEmailInput,
   AppointmentEmailKind,
   buildWhatsAppText,
+  formatWhen,
   manageUrl,
   optionalEmailRoom,
   organizationShareRoom,
@@ -556,6 +558,29 @@ function emailFor(kind: AppointmentEmailKind, business: PublicBusiness, item: Re
   };
 }
 
+/**
+ * Phone notification to the business: its managers, admins and owners, and
+ * the staff member booked (by their Zebron sign-in email). Never throws.
+ */
+async function pushToTeam(business: PublicBusiness, item: Record<string, unknown>, appointmentId: string, title: string): Promise<void> {
+  try {
+    const staffEmail = business.staff.find((member) => member.id === item.staffId)?.email ?? "";
+    const [managers, staff] = await Promise.all([organizationManagerUids(business.organizationId), uidsForEmails(staffEmail ? [staffEmail] : [])]);
+    const customer = String(((item.customer ?? {}) as Record<string, unknown>).name ?? "");
+    const start = item.startAt instanceof Timestamp ? item.startAt.toMillis() : 0;
+    const when = start ? formatWhen(start, business.settings.timeZone, business.settings.language === "fr" ? "fr" : "en") : "";
+    await sendPush([...managers, ...staff], {
+      category: "bookings",
+      title,
+      body: [customer, String(item.serviceName ?? ""), when].filter(Boolean).join(" · "),
+      url: `/partner/org/${business.organizationId}/appointments`,
+      tag: `booking-${appointmentId}`,
+    });
+  } catch (error) {
+    logger.warn("Booking notification failed.", { error });
+  }
+}
+
 /** When the reminder is due (none for bookings less than a day away: the confirmation is fresh). */
 function reminderAtFor(start: number): Timestamp | null {
   const at = start - REMINDER_HOURS * 3600000;
@@ -696,6 +721,8 @@ export const bookAppointment = onCall({ region: REGION }, async (request) => {
       .catch((error: unknown) => logger.warn("Could not queue the new-booking notice.", { error }));
   }
 
+  await pushToTeam(business, record, appointmentRef.id, status === "pending" ? "New booking request" : "New booking");
+
   logger.info("Appointment booked", { organizationId: business.organizationId, appointmentId: appointmentRef.id });
   return {
     appointmentId: appointmentRef.id,
@@ -766,6 +793,7 @@ export const cancelManagedAppointment = onCall({ region: REGION }, async (reques
     });
     queueAppointmentEmail(db, transaction, emailFor("cancelled", business, item, snapshot.id), business.organizationId, snapshot.id);
   });
+  await pushToTeam(business, snapshot.data() ?? {}, snapshot.id, "Booking cancelled by the customer");
   return managedView(business, await snapshot.ref.get());
 });
 
@@ -820,7 +848,9 @@ export const rescheduleManagedAppointment = onCall({ region: REGION }, async (re
     transaction.update(snapshot.ref, changes);
     queueAppointmentEmail(db, transaction, emailFor("rescheduled", business, { ...item, ...changes }, snapshot.id, token), business.organizationId, snapshot.id);
   });
-  return managedView(business, await snapshot.ref.get());
+  const moved = await snapshot.ref.get();
+  await pushToTeam(business, moved.data() ?? {}, snapshot.id, "Booking moved by the customer");
+  return managedView(business, moved);
 });
 
 // ---------- Reminders ----------

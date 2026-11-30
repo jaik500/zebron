@@ -144,6 +144,8 @@ export class SupportService {
     handler?: boolean;
     /** The organization can send it on to Zebron Support. */
     canEscalate?: boolean;
+    /** The requester's WhatsApp number (digits), if they gave one; for whoever answers. */
+    requesterWhatsApp?: string | null;
     messages: SupportTicketMessage[];
   }> {
     return this.call('getSupportTicket', { ticketId });

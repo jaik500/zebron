@@ -8,15 +8,17 @@ import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { NotificationService } from '../../core/services/notification.service';
 
 import { LearnerNotification, LearnerNotificationService, NOTIFICATION_KINDS } from './learner-notification.service';
+import { NotificationSettingsComponent } from './notification-settings.component';
 
 /**
  * /notifications: the learner's updates (courses assigned, assignments,
- * reviews, due dates) and the switch for the summary email.
+ * reviews, due dates), phone notifications (notification-settings) and the
+ * switch for the summary email.
  */
 @Component({
   selector: 'app-notifications',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, RouterLink, MatIconModule, TranslatePipe],
+  imports: [DatePipe, RouterLink, MatIconModule, TranslatePipe, NotificationSettingsComponent],
   template: `
     <main class="mt-16 min-h-screen bg-slate-50">
       <div class="mx-auto max-w-3xl px-4 py-8 sm:px-6">
@@ -32,6 +34,9 @@ import { LearnerNotification, LearnerNotificationService, NOTIFICATION_KINDS } f
             </button>
           }
         </div>
+
+        <!-- Phone notifications, what to be notified about, WhatsApp number -->
+        <app-notification-settings />
 
         <!-- Email summary switch -->
         <section class="mt-4 flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">

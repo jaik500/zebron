@@ -39,6 +39,7 @@ import {
  *   priority, internal notes. The organization can send its request on to
  *   Zebron Support.
  */
+import { I18nService } from '../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 
 @Component({
@@ -210,6 +211,12 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
                     </mat-select>
                   </mat-form-field>
 
+                  @if (whatsappLink(); as link) {
+                    <a mat-stroked-button [href]="link" target="_blank" rel="noopener" class="!mb-3 !border-[#25D366] !text-[#128C7E]">
+                      <mat-icon>chat</mat-icon>{{ 'Reply on WhatsApp' | t }}
+                    </a>
+                  }
+
                   <div class="flex flex-wrap gap-2">
                     <button mat-stroked-button type="button" [disabled]="busy()" (click)="assignToMe()">
                       <mat-icon>person_add</mat-icon>
@@ -272,6 +279,7 @@ export class SupportTicketComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
   private readonly support = inject(SupportService);
   private readonly pageTitleService = inject(PageTitleService);
+  private readonly i18n = inject(I18nService);
 
   private readonly ticketId = this.route.snapshot.paramMap.get('ticketId') ?? '';
 
@@ -284,6 +292,16 @@ export class SupportTicketComponent implements OnInit {
   /** Answers this ticket (Zebron staff, or the organization for its members' requests). */
   protected readonly handler = signal(false);
   protected readonly canEscalate = signal(false);
+  /** The requester's WhatsApp number, if they gave one (their Notifications page). */
+  protected readonly requesterWhatsApp = signal('');
+  /** Opens WhatsApp with the start of a reply (staff write the rest and press Send there). */
+  protected readonly whatsappLink = computed(() => {
+    const number = this.requesterWhatsApp();
+    const current = this.ticket();
+    if (!number || !current) return '';
+    const text = this.i18n.t('Hello {0}, about your request {1} ({2}):', [current.requesterName ?? '', current.number, current.subject]);
+    return `https://wa.me/${number}?text=${encodeURIComponent(`${text} `)}`;
+  });
   protected readonly escalating = signal(false);
   protected escalationNote = '';
   protected readonly loading = signal(true);
@@ -321,6 +339,7 @@ export class SupportTicketComponent implements OnInit {
       this.access.set(result.access);
       this.handler.set(result.handler ?? result.access === 'staff');
       this.canEscalate.set(result.canEscalate === true);
+      this.requesterWhatsApp.set(/^\d{8,15}$/.test(result.requesterWhatsApp ?? '') ? (result.requesterWhatsApp as string) : '');
       this.pageTitleService.setDocumentTitle(`${result.ticket.number} · ${result.ticket.subject}`);
     } catch (error) {
       this.error.set(supportErrorMessage(error));

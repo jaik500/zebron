@@ -29,6 +29,7 @@ import { AppNavBarComponent } from './shared/components/app-nav-bar/app-nav-bar.
 import { PullToRefreshComponent } from './shared/components/pull-to-refresh/pull-to-refresh.component';
 import { OrganizationBrandingService } from './features/partner/branding/organization-branding';
 import { AppInstallService } from './shared/app-install/app-install.service';
+import { PushNotificationService } from './features/notifications/push-notification.service';
 
 @Component({
   selector: 'app-root',
@@ -109,6 +110,8 @@ export class App {
   private readonly claimsSync = inject(ClaimsSyncService);
   /** Started here so the installed-app / browser mark (back arrows) stays current on every page. */
   private readonly appInstall = inject(AppInstallService);
+  /** Keeps this device's phone-notification token current while signed in. */
+  private readonly push = inject(PushNotificationService);
   private readonly branding = inject(OrganizationBrandingService);
 
   /**
