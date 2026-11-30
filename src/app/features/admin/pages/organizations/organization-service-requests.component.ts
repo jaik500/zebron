@@ -58,7 +58,7 @@ type StatusFilter = 'open' | 'all' | ServiceRequestStatus;
             <h1 class="text-2xl font-bold text-white">Partner Requests</h1>
             <p class="text-sm text-white/75">Review partner requests and manage the partner agreement.</p>
           </div>
-          <a mat-stroked-button class="!border-white/40 !text-white" routerLink="/admin">
+          <a mat-stroked-button class="zb-back-nav !border-white/40 !text-white" routerLink="/admin">
             <mat-icon>arrow_back</mat-icon>
             Admin
           </a>

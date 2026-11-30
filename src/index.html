@@ -107,6 +107,21 @@
 
   <base href="/">
 
+  <!-- Installed app or browser tab? Marks <html class="zb-installed"> before
+       the app starts, so the global back arrows (.zb-global-back, styles.scss) show
+       only in the installed app: a browser has its own back button.
+       AppInstallService keeps it current while the page is open. -->
+  <script>
+    (function () {
+      try {
+        var installed = ['standalone', 'fullscreen', 'minimal-ui', 'window-controls-overlay'].some(function (mode) {
+          return window.matchMedia('(display-mode: ' + mode + ')').matches;
+        }) || window.navigator.standalone === true;
+        if (installed) document.documentElement.classList.add('zb-installed');
+      } catch (e) {}
+    })();
+  </script>
+
   <meta
     name="viewport"
     content="width=device-width, initial-scale=1"

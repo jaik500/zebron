@@ -119,7 +119,7 @@ interface ReadingRun {
       <!-- Toolbar -->
       <div class="sticky top-16 z-20 border-b border-black/10 backdrop-blur" [style.background]="theme().background + 'ee'">
         <div class="mx-auto flex max-w-6xl items-center gap-0.5 px-2 py-1.5 sm:gap-2 sm:px-4">
-          <button type="button" class="zb-reader-tool" [attr.aria-label]="'Back' | t" [title]="'Back' | t" (click)="goBack()">
+          <button type="button" class="zb-back-nav zb-reader-tool" [attr.aria-label]="'Back' | t" [title]="'Back' | t" (click)="goBack()">
             <mat-icon aria-hidden="true">arrow_back</mat-icon>
           </button>
           <div class="min-w-0 flex-1">

@@ -545,7 +545,7 @@ async function deliverOutboxEmail(
     throw new Error(message);
   }
 
-  await recordEmailUsage("sent", "organization_outbox");
+  await recordEmailUsage("sent", "organization_outbox", 1, outbox.organizationId ?? null, outbox.type || "organization_outbox");
  
   return typeof result?.id === "string" ?
     result.id :

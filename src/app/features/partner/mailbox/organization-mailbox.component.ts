@@ -143,7 +143,7 @@ interface ListItem {
         <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-x-3 gap-y-2 px-3 py-2.5 sm:flex-nowrap sm:px-6 lg:px-8">
           <a
             [routerLink]="['/partner/org', organizationId, 'settings']"
-            class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/90 transition hover:bg-white/15 hover:text-white"
+            class="zb-back-nav inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/90 transition hover:bg-white/15 hover:text-white"
             [attr.aria-label]="'Administration' | t"
             [title]="'Administration' | t"
           >

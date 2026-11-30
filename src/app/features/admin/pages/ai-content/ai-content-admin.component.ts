@@ -134,7 +134,7 @@ const TASK_LABELS: Record<string, string> = {
     <main class="mt-16 min-h-screen overflow-x-clip bg-gray-50">
       <div class="mx-auto max-w-6xl space-y-4 px-4 py-4 sm:px-6 lg:px-8">
         <div class="flex flex-wrap items-center gap-2">
-          <a routerLink="/admin" class="inline-flex h-9 items-center gap-1 rounded-lg px-2 text-sm font-medium text-[#007979] hover:bg-[#007979]/10">
+          <a routerLink="/admin" class="zb-back-nav inline-flex h-9 items-center gap-1 rounded-lg px-2 text-sm font-medium text-[#007979] hover:bg-[#007979]/10">
             <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">arrow_back</mat-icon>
             Admin
           </a>

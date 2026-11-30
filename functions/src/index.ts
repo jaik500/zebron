@@ -2746,10 +2746,13 @@ export {
   cancelManagedAppointment,
   getAppointmentAvailability,
   getAppointmentSetup,
+  getAppointmentWhatsAppMessage,
   getAppointmentsOverview,
   getBookingPage,
   getManagedAppointment,
+  listAppointments,
   rescheduleManagedAppointment,
+  updateAppointmentStatus,
   saveAppointmentSetup,
   sendAppointmentReminders,
 } from "./appointments/appointments";
@@ -2784,3 +2787,4 @@ export {
   closeResourceReport,
   reportResourceProblem,
 } from "./resource-reports";
+export { getUsageOverview, measureStorageUsage, saveUsageSettings } from "./usage-meter";

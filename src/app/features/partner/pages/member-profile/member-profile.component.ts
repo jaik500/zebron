@@ -77,7 +77,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
           <a
             mat-stroked-button
-            class="!border-white/40 !text-white"
+            class="zb-back-nav !border-white/40 !text-white"
             [routerLink]="['/partner/org', organizationId, 'settings']"
           >
             <mat-icon>arrow_back</mat-icon>

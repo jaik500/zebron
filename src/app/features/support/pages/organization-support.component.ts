@@ -34,7 +34,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
             <p class="text-sm text-white/80">{{ 'Requests from your members, and issues your organization has raised with Zebron.' | t }}</p>
           </div>
           <div class="flex flex-wrap gap-2">
-            <a mat-stroked-button class="!border-white/40 !text-white" [routerLink]="['/partner/org', organizationId, 'settings']">
+            <a mat-stroked-button class="zb-back-nav !border-white/40 !text-white" [routerLink]="['/partner/org', organizationId, 'settings']">
               <mat-icon>arrow_back</mat-icon>
               {{ 'Administration' | t }}
             </a>

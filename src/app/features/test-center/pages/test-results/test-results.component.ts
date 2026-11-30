@@ -29,7 +29,7 @@ const WEAK_TOPIC = 70;
         <div class="mx-auto flex max-w-4xl items-center gap-2 px-4 py-2 sm:px-6">
           <a
             [routerLink]="[baseRoute, 'quizzes']"
-            class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/85 hover:bg-white/15 hover:text-white"
+            class="zb-back-nav inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/85 hover:bg-white/15 hover:text-white"
             [attr.aria-label]="'Back to quizzes' | t"
             [title]="'Back to quizzes' | t"
           >

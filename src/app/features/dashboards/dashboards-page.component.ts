@@ -42,7 +42,7 @@ import { DASHBOARD_TEMPLATES } from './dashboard-templates';
         <div class="mx-auto flex max-w-7xl min-w-0 flex-wrap items-center gap-2 px-4 py-3 sm:px-6 lg:px-8">
           <a
             [routerLink]="['/partner/org', organizationId, 'dashboard']"
-            class="hidden h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/85 hover:bg-white/15 hover:text-white md:inline-flex"
+            class="zb-back-nav hidden h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/85 hover:bg-white/15 hover:text-white md:inline-flex"
             [attr.aria-label]="'Back to the partner dashboard' | t"
             [title]="'Back to the partner dashboard' | t"
           >

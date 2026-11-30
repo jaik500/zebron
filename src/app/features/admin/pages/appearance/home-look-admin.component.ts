@@ -48,7 +48,7 @@ const SLIDERS: { key: SliderKey; label: string; unit: string }[] = [
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="mx-auto max-w-5xl px-4 pb-16 pt-24 sm:px-6">
-      <a routerLink="/admin" class="inline-flex items-center gap-1 text-sm font-semibold text-[#007979] hover:underline">
+      <a routerLink="/admin" class="zb-back-nav inline-flex items-center gap-1 text-sm font-semibold text-[#007979] hover:underline">
         <mat-icon class="!h-4 !w-4 !text-[16px]" aria-hidden="true">arrow_back</mat-icon>Admin
       </a>
       <div class="mt-3 flex flex-wrap items-start justify-between gap-3">

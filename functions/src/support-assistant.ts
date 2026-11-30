@@ -17,6 +17,8 @@ import { createHash } from "node:crypto";
 import { HelpAssistantSettings, getHelpAssistantSettings } from "./help-assistant-settings";
 import { DirectoryCard, SAFETY_SOURCE, expandQuery, intentBoost, isCrisis, loadDirectory } from "./assistant-directory";
 import { isPlatformAdministrator } from "./platform-admin-authorization";
+import { getAiEngineSettings } from "./ai-engine";
+import { recordUsage } from "./usage-record";
 
 /**
  * Zebron Support Assistant
@@ -833,7 +835,15 @@ async function generate(
 
   const result = (await response.json()) as {
     candidates?: Array<{ content?: { parts?: Array<{ text?: string }> }; finishReason?: string }>;
+    usageMetadata?: { promptTokenCount?: number; candidatesTokenCount?: number; thoughtsTokenCount?: number };
   };
+
+  // AI use by organization (Admin → Usage): the organization the person asked from, or Zebron.
+  const inputTokens = result.usageMetadata?.promptTokenCount ?? 0;
+  const outputTokens = (result.usageMetadata?.candidatesTokenCount ?? 0) + (result.usageMetadata?.thoughtsTokenCount ?? 0);
+  const prices = await getAiEngineSettings().catch(() => null);
+  const cost = prices ? (inputTokens * prices.inputCostPerMillion + outputTokens * prices.outputCostPerMillion) / 1_000_000 : 0;
+  await recordUsage(scope.organizationId, "help_assistant", { aiCalls: 1, aiTokens: inputTokens + outputTokens, aiCost: cost });
 
   const text = result.candidates?.[0]?.content?.parts?.map((part) => part.text ?? "").join("").trim();
 

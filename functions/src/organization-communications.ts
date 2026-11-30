@@ -759,6 +759,7 @@ async function sendEmail(
   subject: string,
   message: string,
   replyTo: string | null = null,
+  organizationId: string | null = null,
 ): Promise<string | null> {
   const response = await fetch(RESEND_API_URL, {
     method: "POST",
@@ -797,7 +798,7 @@ async function sendEmail(
     );
   }
 
-  await recordEmailUsage("sent", "organization_communication");
+  await recordEmailUsage("sent", "organization_communication", 1, organizationId, "announcement");
  
   return typeof result.id === "string" ? result.id : null;
 }
@@ -1051,6 +1052,7 @@ export const sendOrganizationCommunication = onCall(
           subject,
           signedMessage,
           replyTo,
+          organizationId,
         );
  
         await deliveryRef.set(

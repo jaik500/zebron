@@ -59,13 +59,13 @@ import { PUBLIC_KNOWLEDGE_TYPE_LABELS, PublicKnowledgeService } from './public-k
         <div class="mx-auto flex max-w-4xl items-center justify-between gap-3 px-2 py-2 sm:flex-wrap sm:px-6">
           <a
             routerLink="/knowledge"
-            class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 sm:hidden"
+            class="zb-back-nav inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 sm:hidden"
             [attr.aria-label]="'Back to the Knowledge Center' | t"
             [title]="'Knowledge Center' | t"
           >
             <mat-icon aria-hidden="true">arrow_back</mat-icon>
           </a>
-          <a mat-stroked-button class="!border-white/40 !text-white max-sm:!hidden" routerLink="/knowledge">
+          <a mat-stroked-button class="zb-back-nav !border-white/40 !text-white max-sm:!hidden" routerLink="/knowledge">
             <mat-icon>arrow_back</mat-icon>
             {{ 'Knowledge Center' | t }}
           </a>

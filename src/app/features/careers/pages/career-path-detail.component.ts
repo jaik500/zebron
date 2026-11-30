@@ -63,7 +63,7 @@ const PROJECT_STATUS: Record<string, { label: string; classes: string }> = {
       <app-course-header basePath="/courses" backLink="/courses" [crumbs]="crumbs()" [activeTab]="'learning'" [canManage]="isAdmin()" />
 
       <div class="mx-auto max-w-6xl px-4 pt-6 sm:px-6">
-        <a routerLink="/courses" class="inline-flex items-center gap-1 text-sm font-semibold text-[#007979] hover:underline">
+        <a routerLink="/courses" class="zb-back-nav inline-flex items-center gap-1 text-sm font-semibold text-[#007979] hover:underline">
           <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">arrow_back</mat-icon>{{ 'Back to My learning' | t }}
         </a>
       </div>

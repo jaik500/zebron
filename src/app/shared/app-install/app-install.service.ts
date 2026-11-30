@@ -38,6 +38,9 @@ export interface InstallableAppLink {
  * and otherwise a short dialog with the steps for this browser (iPhone and
  * iPad have no prompt: Share → Add to Home Screen).
  */
+/** Display modes of an installed app (no browser address bar or back button). */
+const INSTALLED_DISPLAY_MODES = ['standalone', 'fullscreen', 'minimal-ui', 'window-controls-overlay'] as const;
+
 @Injectable({ providedIn: 'root' })
 export class AppInstallService {
   private readonly document = inject(DOCUMENT);
@@ -56,10 +59,19 @@ export class AppInstallService {
     if (!this.browser) return;
     const view = this.document.defaultView;
     if (!view) return;
-    this.runningInstalled.set(
-      view.matchMedia?.('(display-mode: standalone)').matches === true ||
-        (view.navigator as Navigator & { standalone?: boolean }).standalone === true,
-    );
+    // Installed app or browser tab, kept current: Chrome's "Open in app" or
+    // installing from the tab can change it while the page is open. The
+    // <html class="zb-installed"> mark shows the global back arrows (.zb-global-back).
+    const modes = INSTALLED_DISPLAY_MODES.map((mode) => view.matchMedia?.(`(display-mode: ${mode})`)).filter((query): query is MediaQueryList => !!query);
+    const update = () => {
+      const installed =
+        modes.some((query) => query.matches) ||
+        (view.navigator as Navigator & { standalone?: boolean }).standalone === true;
+      this.runningInstalled.set(installed);
+      this.document.documentElement.classList.toggle('zb-installed', installed);
+    };
+    update();
+    modes.forEach((query) => query.addEventListener?.('change', update));
     view.addEventListener('beforeinstallprompt', (event) => {
       // Only take over the prompt while an organization app is in use; the
       // rest of Zebron keeps the browser's own install offer.

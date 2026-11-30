@@ -4,6 +4,8 @@ import "./firebase-admin";
 import { FieldValue, getFirestore } from "firebase-admin/firestore";
 import * as logger from "firebase-functions/logger";
 
+import { recordUsage } from "./usage-record";
+
 /**
  * Platform email usage, so administrators can see the email provider's
  * free-plan limits coming (Resend free plan: 100 a day, 3,000 a month;
@@ -22,14 +24,23 @@ export type EmailDirection = "sent" | "received";
 export const EMAIL_FREE_DAILY_LIMIT = 100;
 export const EMAIL_FREE_MONTHLY_LIMIT = 3000;
 
+/**
+ * Counts emails for the platform (by source) and, through usage-record.ts,
+ * for the organization they were sent for (null = Zebron itself).
+ * kind: a finer type for the organization breakdown (defaults to source).
+ */
 export async function recordEmailUsage(
   direction: EmailDirection,
   source: string,
   count = 1,
+  organizationId: string | null = null,
+  kind = "",
 ): Promise<void> {
   if (count <= 0) {
     return;
   }
+
+  await recordUsage(organizationId, kind || source, direction === "sent" ? { emailsSent: count } : { emailsReceived: count });
 
   try {
     const now = new Date().toISOString();

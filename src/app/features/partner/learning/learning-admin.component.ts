@@ -35,7 +35,7 @@ import { TrainingGroupService, groupStatus } from '../../training-groups/trainin
         <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-4 sm:px-6 lg:px-8">
           <a
             [routerLink]="['/partner/org', organizationId, 'dashboard']"
-            class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/90 hover:bg-white/15 hover:text-white"
+            class="zb-back-nav inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/90 hover:bg-white/15 hover:text-white"
             [attr.aria-label]="'Dashboard' | t"
             [title]="'Dashboard' | t"
           >

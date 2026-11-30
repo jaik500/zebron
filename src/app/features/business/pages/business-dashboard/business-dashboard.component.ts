@@ -130,7 +130,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
               </p>
             </div>
 
-            <a [routerLink]="backLink" matButton class="!border-white !text-white">
+            <a [routerLink]="backLink" matButton class="zb-back-nav !border-white !text-white">
               <mat-icon> arrow_back </mat-icon>
 
               {{ organizationId ? 'Partner dashboard' : 'Admin Dashboard' }}

@@ -288,7 +288,7 @@ import { PostResourceCardComponent } from '../../components/post-attachments/pos
                 <a
                   mat-button
                   [routerLink]="communityHomeRoute"
-                  class="
+                  class="zb-back-nav 
                     !min-w-0
                     !px-2
                     !text-white

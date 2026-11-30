@@ -21,6 +21,10 @@ export interface BookingBusiness {
   cancellationCutoffHours: number;
   logoUrl: string | null;
   accent: string | null;
+  /** How the business confirms: email, whatsapp (staff send it; phone required, email optional) or both. */
+  confirmationChannel: 'email' | 'whatsapp' | 'both';
+  /** The business's WhatsApp number (digits with country code), if it gave one. */
+  whatsappNumber: string | null;
 }
 
 export interface BookableService {

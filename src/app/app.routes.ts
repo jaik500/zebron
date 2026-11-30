@@ -1377,13 +1377,26 @@ export const routes: Routes = [
     },
     // -----------------------------------------------------
     // APPOINTMENTS (online booking): the organization's side.
-    // For now the settings page (managers and above); the staff
-    // calendar will open at /appointments.
+    // Bookings: staff and above (staff see their own, server-side);
+    // settings: managers and above.
     // -----------------------------------------------------
     {
         path: 'partner/org/:organizationId/appointments',
-        pathMatch: 'full',
-        redirectTo: 'partner/org/:organizationId/appointments/settings',
+        canActivate: [
+            authGuard,
+            partnerOrganizationGuard,
+            applicationAccessGuard,
+            partnerRoleGuard,
+            featureGuard,
+        ],
+        data: {
+            applicationId: 'appointments',
+            featureKey: 'appointments',
+            title: 'Partner | Appointments',
+            organizationHeader: true,
+            minimumOrganizationRole: 'org_staff',
+        },
+        loadComponent: () => import('./features/appointments/bookings/appointments-bookings.component').then((m) => m.AppointmentsBookingsComponent),
     },
     {
         path: 'partner/org/:organizationId/appointments/settings',
@@ -1750,6 +1763,17 @@ export const routes: Routes = [
     // -----------------------------------------------------
     // ADMIN KNOWLEDGE CENTER
     // -----------------------------------------------------
+    // -----------------------------------------------------
+    // ADMIN → USAGE AND COSTS (email, AI, storage by organization)
+    // -----------------------------------------------------
+    {
+        path: 'admin/usage',
+        canActivate: [adminGuard],
+        data: {
+            title: 'Admin | Usage and costs',
+        },
+        loadComponent: () => import('./features/admin/pages/usage/usage-admin.component').then((m) => m.UsageAdminComponent),
+    },
     // -----------------------------------------------------
     // ADMIN → ONLINE BOOKING (organizations using Appointments)
     // -----------------------------------------------------

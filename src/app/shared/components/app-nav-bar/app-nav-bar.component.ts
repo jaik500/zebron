@@ -48,7 +48,7 @@ export const NAV_BAR_HIDE_MS = 5000;
         (pointerdown)="keepOpen()"
         (focusin)="keepOpen()"
       >
-        <button type="button" class="zb-app-nav__button" [disabled]="!back.canGoBack()" [attr.tabindex]="shown() ? null : -1" (click)="goBack()" [attr.aria-label]="'Back' | t" [title]="'Back' | t">
+        <button type="button" class="zb-global-back zb-app-nav__button" [disabled]="!back.canGoBack()" [attr.tabindex]="shown() ? null : -1" (click)="goBack()" [attr.aria-label]="'Back' | t" [title]="'Back' | t">
           <mat-icon aria-hidden="true">chevron_left</mat-icon>
           <span class="zb-app-nav__label" aria-hidden="true">{{ 'Back' | t }}</span>
         </button>

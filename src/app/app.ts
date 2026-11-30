@@ -28,6 +28,7 @@ import { AppStatusComponent } from './shared/components/app-status/app-status.co
 import { AppNavBarComponent } from './shared/components/app-nav-bar/app-nav-bar.component';
 import { PullToRefreshComponent } from './shared/components/pull-to-refresh/pull-to-refresh.component';
 import { OrganizationBrandingService } from './features/partner/branding/organization-branding';
+import { AppInstallService } from './shared/app-install/app-install.service';
 
 @Component({
   selector: 'app-root',
@@ -106,6 +107,8 @@ export class App {
   private readonly destroyRef = inject(DestroyRef);
   private readonly localization = inject(LocalizationService);
   private readonly claimsSync = inject(ClaimsSyncService);
+  /** Started here so the installed-app / browser mark (back arrows) stays current on every page. */
+  private readonly appInstall = inject(AppInstallService);
   private readonly branding = inject(OrganizationBrandingService);
 
   /**

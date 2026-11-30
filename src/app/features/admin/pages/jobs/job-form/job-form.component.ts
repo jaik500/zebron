@@ -49,7 +49,7 @@ import { MatIconModule } from '@angular/material/icon';
       @if (!embedded()) {
         <div class="border-b border-gray-200 bg-white">
           <div class="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2 sm:px-6 lg:px-8">
-            <a routerLink="/admin/jobs" class="inline-flex h-9 items-center gap-1 rounded-lg px-2 text-sm font-medium text-[#007979] hover:bg-[#007979]/10">
+            <a routerLink="/admin/jobs" class="zb-back-nav inline-flex h-9 items-center gap-1 rounded-lg px-2 text-sm font-medium text-[#007979] hover:bg-[#007979]/10">
               <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">arrow_back</mat-icon>
               Jobs
             </a>

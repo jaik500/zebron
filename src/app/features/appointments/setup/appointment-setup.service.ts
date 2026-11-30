@@ -45,7 +45,16 @@ export interface AppointmentSettings {
   cancellationCutoffHours: number;
   requireApproval: boolean;
   notifyEmail: string;
+  /** Customer confirmations: email (automatic), whatsapp (staff send them) or both. */
+  confirmationChannel: ConfirmationChannel;
+  /** The business's WhatsApp number, digits with country code. */
+  whatsappNumber: string;
+  /** Country calling code added to customers' local numbers. */
+  phoneCountryCode: string;
 }
+
+export type ConfirmationChannel = 'email' | 'whatsapp' | 'both';
+export type WhatsAppKind = 'confirmation' | 'reminder' | 'cancellation';
 
 export interface AppointmentService {
   id: string;
@@ -75,6 +84,8 @@ export interface AppointmentStaff {
   hours: WeeklyHours;
   active: boolean;
   order: number;
+  /** Their Zebron sign-in email (optional): they then see their own bookings. */
+  email: string;
 }
 
 export interface AppointmentSetup {
@@ -103,6 +114,54 @@ export interface AppointmentsOverview {
   /** Organizations without Appointments (for Add online booking). */
   otherOrganizations: { organizationId: string; organizationName: string; organizationStatus: string }[];
   email: { sentToday: number; dailyLimit: number; waiting: number };
+}
+
+export type BookingStatus = 'pending' | 'confirmed' | 'cancelled' | 'completed' | 'no_show';
+export type BookingAction = 'confirm' | 'decline' | 'cancel' | 'arrived' | 'completed' | 'no_show' | 'undo';
+
+/** One booking in the bookings list. */
+export interface StaffBooking {
+  appointmentId: string;
+  status: BookingStatus;
+  start: number;
+  end: number;
+  serviceId: string;
+  serviceName: string;
+  durationMinutes: number;
+  staffId: string;
+  staffName: string;
+  customer: { name: string; email: string; phone: string };
+  notes: string;
+  question: string;
+  answer: string;
+  location: 'in_person' | 'phone' | 'video';
+  meetingUrl: string;
+  source: string;
+  language: string;
+  createdAt: number | null;
+  arrivedAt: number | null;
+  cancelledBy: string;
+  cancelReason: string;
+  rescheduleCount: number;
+  /** "whatsapp": the customer gets no emails; staff send their messages on WhatsApp. */
+  contactBy: string;
+  /** When staff last opened each WhatsApp message. */
+  whatsappSent: Partial<Record<WhatsAppKind, number | null>>;
+}
+
+export interface BookingsList {
+  appointments: StaffBooking[];
+  truncated: boolean;
+  /** Managers and above: every booking; staff: their own. */
+  canManageAll: boolean;
+  /** Staff whose sign-in email isn't on any staff entry see nothing. */
+  linkedToStaff: boolean;
+  timeZone: string;
+  confirmationChannel: ConfirmationChannel;
+  businessName: string;
+  slug: string;
+  staff: { id: string; name: string }[];
+  services: { id: string; name: string }[];
 }
 
 /** Monday to Friday 9:00–17:00, Saturday 10:00–16:00. */
@@ -135,6 +194,9 @@ export function defaultSettings(name = ''): AppointmentSettings {
     cancellationCutoffHours: 24,
     requireApproval: false,
     notifyEmail: '',
+    confirmationChannel: 'email',
+    whatsappNumber: '',
+    phoneCountryCode: '1',
   };
 }
 
@@ -169,6 +231,19 @@ export class AppointmentSetupService {
     changes: { settings?: AppointmentSettings; services?: AppointmentService[]; staff?: AppointmentStaff[] },
   ): Promise<AppointmentSetup> {
     return this.call('saveAppointmentSetup', { organizationId, ...changes });
+  }
+
+  bookings(organizationId: string, from: number, to: number): Promise<BookingsList> {
+    return this.call('listAppointments', { organizationId, from, to });
+  }
+
+  updateBooking(organizationId: string, appointmentId: string, action: BookingAction, reason = ''): Promise<{ appointment: StaffBooking; emailed: boolean }> {
+    return this.call('updateAppointmentStatus', { organizationId, appointmentId, action, reason });
+  }
+
+  /** The WhatsApp message for a booking (with a fresh cancel/change link), as a wa.me link. */
+  whatsappMessage(organizationId: string, appointmentId: string, kind: WhatsAppKind): Promise<{ url: string; phone: string; text: string }> {
+    return this.call('getAppointmentWhatsAppMessage', { organizationId, appointmentId, kind });
   }
 
   overview(): Promise<AppointmentsOverview> {

@@ -1289,6 +1289,13 @@ export class AdminDashboardComponent {
       icon: 'menu_book',
     },
     {
+      title: 'Usage and costs',
+      description: 'Email, AI and file storage used by each organization and by Zebron: today, this month and the last 30 days. Set a daily email share per organization.',
+      route: '/admin/usage',
+      actionLabel: 'View usage',
+      icon: 'data_usage',
+    },
+    {
       title: 'Online booking',
       description: 'Organizations taking appointments (Zebron included): booking pages, bookings, daily email use. Review new businesses and suspend spam.',
       route: '/admin/appointments',

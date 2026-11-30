@@ -90,7 +90,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
             <a
               mat-stroked-button
               routerLink="/partner/admin"
-              class="!border-white/50 !text-white"
+              class="zb-back-nav !border-white/50 !text-white"
             >
               <mat-icon>arrow_back</mat-icon>
               {{ 'Administration' | t }}

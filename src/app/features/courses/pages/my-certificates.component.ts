@@ -32,7 +32,7 @@ import { CourseStore } from '../course.store';
 
       <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
         <div class="mb-4">
-        <a [routerLink]="context.basePath" class="inline-flex items-center gap-1 text-sm font-semibold text-[#007979] hover:underline">
+        <a [routerLink]="context.basePath" class="zb-back-nav inline-flex items-center gap-1 text-sm font-semibold text-[#007979] hover:underline">
           <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">arrow_back</mat-icon>{{ 'Back to My learning' | t }}
         </a>
         </div>

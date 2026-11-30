@@ -587,7 +587,13 @@ export const receiveInboundEmail = onRequest(
  
         logger.info("Inbound email exists but forwarding has not completed.", {emailId});
       } else {
-        await recordEmailUsage("received", destination.mailbox === "organization" ? "organization_inbound" : "platform_inbound");
+        await recordEmailUsage(
+          "received",
+          destination.mailbox === "organization" ? "organization_inbound" : "platform_inbound",
+          1,
+          destination.mailbox === "organization" ? destination.organizationId : null,
+          "mailbox",
+        );
       }
  
       // --------------------------------------------------------

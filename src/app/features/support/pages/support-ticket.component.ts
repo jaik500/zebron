@@ -65,7 +65,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
             <p class="font-mono text-sm text-white/70">{{ ticket()?.number || ('Ticket' | t) }}</p>
             <h1 class="break-words text-xl font-bold text-white sm:text-2xl">{{ ticket()?.subject || ('Support ticket' | t) }}</h1>
           </div>
-          <a mat-stroked-button class="!border-white/40 !text-white" [routerLink]="backLink()" [queryParams]="backQuery()">
+          <a mat-stroked-button class="zb-back-nav !border-white/40 !text-white" [routerLink]="backLink()" [queryParams]="backQuery()">
             <mat-icon>arrow_back</mat-icon>
             {{ backLabel() | t }}
           </a>

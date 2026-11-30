@@ -104,7 +104,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
               <p class="text-sm capitalize text-white/85">{{ '{0} · version {1}' | t: [current.status, current.version] }}</p>
             }
           </div>
-          <a mat-stroked-button class="!border-white/40 !text-white" [routerLink]="['/partner/org', organizationId, 'knowledge', 'manage']">
+          <a mat-stroked-button class="zb-back-nav !border-white/40 !text-white" [routerLink]="['/partner/org', organizationId, 'knowledge', 'manage']">
             <mat-icon>arrow_back</mat-icon>
             {{ 'All articles' | t }}
           </a>

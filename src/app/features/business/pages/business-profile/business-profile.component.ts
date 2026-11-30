@@ -113,7 +113,7 @@ import { LocationService } from '../../../../core/services/location.service';
             <a
               [routerLink]="businessHome"
               mat-stroked-button
-              class="!border-white
+              class="zb-back-nav !border-white
                      !text-white"
             >
               <mat-icon> arrow_back </mat-icon>

@@ -70,7 +70,7 @@ import { CourseService } from '../course.service';
         <div class="mx-auto flex max-w-7xl items-center gap-2 px-4 py-2 sm:px-6 lg:px-8">
           <a
             [routerLink]="managePath"
-            class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/85 hover:bg-white/15 hover:text-white"
+            class="zb-back-nav inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/85 hover:bg-white/15 hover:text-white"
             [attr.aria-label]="'Back to Manage courses' | t"
             [matTooltip]="'Back to Manage courses' | t"
           >

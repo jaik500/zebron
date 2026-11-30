@@ -30,7 +30,7 @@ type StatusKey = 'live' | 'not_set_up' | 'page_off' | 'booking_off' | 'suspended
     <main class="mt-16 min-h-screen bg-slate-50 pb-12">
       <header class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">
         <div class="mx-auto flex max-w-6xl items-center gap-2 px-3 py-2.5 sm:flex-wrap sm:gap-3 sm:px-6 sm:py-4">
-          <a routerLink="/admin" class="hidden h-9 w-9 sm:inline-flex shrink-0 items-center justify-center rounded-lg text-white/90 hover:bg-white/15" aria-label="Admin dashboard" title="Admin dashboard">
+          <a routerLink="/admin" class="zb-back-nav hidden h-9 w-9 sm:inline-flex shrink-0 items-center justify-center rounded-lg text-white/90 hover:bg-white/15" aria-label="Admin dashboard" title="Admin dashboard">
             <mat-icon aria-hidden="true">arrow_back</mat-icon>
           </a>
           <div class="min-w-0 flex-1">

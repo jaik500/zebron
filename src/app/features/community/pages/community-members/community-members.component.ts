@@ -121,7 +121,7 @@ import { MatInputModule } from '@angular/material/input';
             <a
               mat-stroked-button
               routerLink="/community"
-              class="!rounded-xl
+              class="zb-back-nav !rounded-xl
                      !border-[#B8D1D3]
                      !text-[#007979]"
             >

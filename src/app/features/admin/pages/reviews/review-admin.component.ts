@@ -37,7 +37,7 @@ type Filter = ReviewStatus | 'all';
               <mat-icon>home</mat-icon>
               Home page
             </a>
-            <a mat-stroked-button class="!border-white/40 !text-white" routerLink="/admin">
+            <a mat-stroked-button class="zb-back-nav !border-white/40 !text-white" routerLink="/admin">
               <mat-icon>arrow_back</mat-icon>
               Admin
             </a>

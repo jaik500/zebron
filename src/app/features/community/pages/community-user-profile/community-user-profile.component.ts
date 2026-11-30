@@ -47,7 +47,7 @@ import { AuthService } from '../../../../core/services/auth.service';
       <div class="mb-2 sm:mb-4">
         <a
           routerLink="/community"
-          class="inline-flex items-center gap-1.5
+          class="zb-back-nav inline-flex items-center gap-1.5
                  text-sm font-medium
                  text-[#007979]
                  transition

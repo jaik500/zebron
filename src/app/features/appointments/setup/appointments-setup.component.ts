@@ -53,28 +53,30 @@ import { WeeklyHoursEditorComponent } from './weekly-hours-editor.component';
   template: `
     <main class="mt-16 min-h-screen overflow-x-clip bg-slate-50 pb-24">
       <header class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">
-        <div class="mx-auto flex max-w-5xl flex-wrap items-center gap-3 px-4 py-4 sm:px-6">
+        <div class="mx-auto flex max-w-5xl items-center gap-2 px-3 py-2.5 sm:flex-wrap sm:gap-3 sm:px-6 sm:py-4">
           <a
             [routerLink]="['/partner/org', organizationId, 'dashboard']"
-            class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/90 hover:bg-white/15 hover:text-white"
+            class="zb-back-nav hidden h-9 w-9 sm:inline-flex shrink-0 items-center justify-center rounded-lg text-white/90 hover:bg-white/15 hover:text-white"
             [attr.aria-label]="'Dashboard' | t"
             [title]="'Dashboard' | t"
           >
             <mat-icon aria-hidden="true">arrow_back</mat-icon>
           </a>
           <div class="min-w-0 flex-1">
-            <h1 class="text-xl font-semibold">{{ 'Online booking settings' | t }}</h1>
-            <p class="text-sm text-white/85">{{ 'Your booking page, opening hours, services and staff.' | t }}</p>
+            <h1 class="truncate text-lg font-semibold sm:text-xl">{{ 'Online booking settings' | t }}</h1>
+            <p class="hidden text-sm text-white/85 sm:block">{{ 'Your booking page, opening hours, services and staff.' | t }}</p>
           </div>
           @if (savedSlug()) {
             <a
               [href]="'/book/' + savedSlug()"
               target="_blank"
               rel="noopener"
-              class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/40 px-3 text-sm font-semibold hover:bg-white/15"
+              [attr.aria-label]="'Open booking page' | t"
+              [title]="'Open booking page' | t"
+              class="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-white/40 px-2 text-sm font-semibold hover:bg-white/15 sm:px-3"
             >
               <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">open_in_new</mat-icon>
-              {{ 'Open booking page' | t }}
+              <span class="max-sm:hidden">{{ 'Open booking page' | t }}</span>
             </a>
           }
         </div>
@@ -88,14 +90,16 @@ import { WeeklyHoursEditorComponent } from './weekly-hours-editor.component';
         <div class="mx-auto max-w-5xl px-3 py-4 sm:px-6" (input)="touch()">
           <!-- Booking link -->
           @if (savedSlug()) {
-            <section class="mb-4 flex flex-wrap items-center gap-3 rounded-xl border border-teal-200 bg-teal-50 px-4 py-3">
-              <mat-icon class="text-teal-700">link</mat-icon>
+            <section class="mb-3 flex flex-wrap items-center gap-2 rounded-xl border border-teal-200 bg-teal-50 px-3 py-2 sm:mb-4 sm:gap-3 sm:px-4 sm:py-3">
+              <mat-icon class="max-sm:hidden text-teal-700">link</mat-icon>
               <div class="min-w-0 flex-1">
                 <p class="text-xs font-semibold uppercase tracking-wide text-teal-800">{{ 'Your booking link' | t }}</p>
-                <p class="truncate font-mono text-sm text-teal-950">{{ bookingUrl() }}</p>
+                <p class="truncate font-mono text-xs text-teal-950 sm:text-sm">{{ bookingUrl() }}</p>
               </div>
-              <button mat-stroked-button type="button" (click)="copyLink()">
-                <mat-icon>{{ copied() ? 'check' : 'content_copy' }}</mat-icon>{{ (copied() ? 'Copied' : 'Copy link') | t }}
+              <!-- Phones: the icon only -->
+              <button mat-stroked-button type="button" class="max-sm:!min-w-0 max-sm:!px-2" (click)="copyLink()"
+                [attr.aria-label]="(copied() ? 'Copied' : 'Copy link') | t" [title]="(copied() ? 'Copied' : 'Copy link') | t">
+                <mat-icon class="max-sm:!m-0">{{ copied() ? 'check' : 'content_copy' }}</mat-icon><span class="max-sm:hidden">{{ (copied() ? 'Copied' : 'Copy link') | t }}</span>
               </button>
               @if (!settings().active) {
                 <span class="w-full text-xs text-amber-800">{{ 'Online booking is turned off: the page tells customers you are not taking bookings.' | t }}</span>
@@ -110,15 +114,15 @@ import { WeeklyHoursEditorComponent } from './weekly-hours-editor.component';
           <mat-tab-group mat-stretch-tabs="false" animationDuration="0ms" class="rounded-xl border border-slate-200 bg-white">
             <!-- ================= BOOKING PAGE ================= -->
             <mat-tab [label]="'Booking page' | t">
-              <div class="grid gap-x-4 gap-y-6 p-4 sm:grid-cols-2 sm:p-5">
-                <mat-slide-toggle class="sm:col-span-2" [ngModel]="settings().active" (ngModelChange)="patch({ active: $event })">
+              <div class="grid grid-cols-2 gap-x-2 gap-y-4 p-3 sm:gap-x-4 sm:gap-y-6 sm:p-5">
+                <mat-slide-toggle class="col-span-2" [ngModel]="settings().active" (ngModelChange)="patch({ active: $event })">
                   {{ 'Take bookings online' | t }}
                 </mat-slide-toggle>
-                <mat-form-field appearance="outline">
+                <mat-form-field appearance="outline" class="col-span-2 sm:col-span-1">
                   <mat-label>{{ 'Business name' | t }}</mat-label>
                   <input matInput required maxlength="120" [ngModel]="settings().businessName" (ngModelChange)="setName($event)" />
                 </mat-form-field>
-                <mat-form-field appearance="outline">
+                <mat-form-field appearance="outline" class="col-span-2 sm:col-span-1">
                   <mat-label>{{ 'Booking address' | t }}</mat-label>
                   <span matTextPrefix class="text-gray-500">/book/</span>
                   <input matInput required maxlength="40" [ngModel]="settings().slug" (ngModelChange)="setSlug($event)" />
@@ -132,7 +136,7 @@ import { WeeklyHoursEditorComponent } from './weekly-hours-editor.component';
                   <mat-label>{{ 'Address' | t }}</mat-label>
                   <input matInput maxlength="300" [ngModel]="settings().address" (ngModelChange)="patch({ address: $event })" />
                 </mat-form-field>
-                <mat-form-field appearance="outline" class="sm:col-span-2">
+                <mat-form-field appearance="outline" class="col-span-2">
                   <mat-label>{{ 'About (shown at the top of the booking page)' | t }}</mat-label>
                   <textarea matInput rows="3" maxlength="1000" [ngModel]="settings().about" (ngModelChange)="patch({ about: $event })"></textarea>
                 </mat-form-field>
@@ -151,13 +155,35 @@ import { WeeklyHoursEditorComponent } from './weekly-hours-editor.component';
                     <mat-option value="fr">Français</mat-option>
                   </mat-select>
                 </mat-form-field>
-                <mat-form-field appearance="outline" class="sm:col-span-2">
+                <mat-form-field appearance="outline" class="col-span-2">
                   <mat-label>{{ 'Email for new booking notices (optional)' | t }}</mat-label>
                   <input matInput type="email" maxlength="200" [ngModel]="settings().notifyEmail" (ngModelChange)="patch({ notifyEmail: $event })" />
                   <mat-hint>{{ 'Sent when Zebron has email room left that day. Bookings always appear in Zebron.' | t }}</mat-hint>
                 </mat-form-field>
+                <mat-form-field appearance="outline" class="col-span-2">
+                  <mat-label>{{ 'Send customer confirmations by' | t }}</mat-label>
+                  <mat-select [ngModel]="settings().confirmationChannel" (ngModelChange)="patch({ confirmationChannel: $event })">
+                    <mat-option value="email">{{ 'Email (automatic)' | t }}</mat-option>
+                    <mat-option value="whatsapp">{{ 'WhatsApp (you send them)' | t }}</mat-option>
+                    <mat-option value="both">{{ 'Email and WhatsApp' | t }}</mat-option>
+                  </mat-select>
+                  <mat-hint>{{ (settings().confirmationChannel === 'whatsapp' ? 'Customers give a phone number and get no emails. Send each message from Bookings with Send on WhatsApp.' : settings().confirmationChannel === 'both' ? 'Emails go out automatically; you can also send WhatsApp messages from Bookings.' : 'Confirmations, changes and reminders are emailed automatically.') | t }}</mat-hint>
+                </mat-form-field>
+                @if (settings().confirmationChannel !== 'email') {
+                  <mat-form-field appearance="outline">
+                    <mat-label>{{ 'Your WhatsApp number' | t }}</mat-label>
+                    <input matInput type="tel" maxlength="30" placeholder="15145550101" [ngModel]="settings().whatsappNumber" (ngModelChange)="patch({ whatsappNumber: $event })" />
+                    <mat-hint>{{ 'With country code. Optional: lets customers save the booking in a chat with you.' | t }}</mat-hint>
+                  </mat-form-field>
+                  <mat-form-field appearance="outline">
+                    <mat-label>{{ 'Customers’ country code' | t }}</mat-label>
+                    <span matTextPrefix>+&nbsp;</span>
+                    <input matInput inputmode="numeric" maxlength="4" [ngModel]="settings().phoneCountryCode" (ngModelChange)="patch({ phoneCountryCode: $event })" />
+                    <mat-hint>{{ 'Added to local numbers, e.g. 1 for Canada and the US.' | t }}</mat-hint>
+                  </mat-form-field>
+                }
 
-                <h2 class="-mb-2 mt-2 text-base font-semibold text-gray-900 sm:col-span-2">{{ 'Booking rules' | t }}</h2>
+                <h2 class="col-span-2 -mb-2 mt-1 text-base font-semibold text-gray-900">{{ 'Booking rules' | t }}</h2>
                 <mat-form-field appearance="outline">
                   <mat-label>{{ 'Minimum notice' | t }}</mat-label>
                   <mat-select [ngModel]="settings().leadMinutes" (ngModelChange)="patch({ leadMinutes: $event })">
@@ -190,7 +216,7 @@ import { WeeklyHoursEditorComponent } from './weekly-hours-editor.component';
                     }
                   </mat-select>
                 </mat-form-field>
-                <mat-slide-toggle class="sm:col-span-2" [ngModel]="settings().requireApproval" (ngModelChange)="patch({ requireApproval: $event })">
+                <mat-slide-toggle class="col-span-2" [ngModel]="settings().requireApproval" (ngModelChange)="patch({ requireApproval: $event })">
                   {{ 'Approve each booking before it is confirmed' | t }}
                 </mat-slide-toggle>
               </div>
@@ -241,7 +267,7 @@ import { WeeklyHoursEditorComponent } from './weekly-hours-editor.component';
                       <button mat-icon-button type="button" (click)="toggleOpen(member.id)" [attr.aria-label]="'Edit' | t"><mat-icon>{{ open() === member.id ? 'expand_less' : 'expand_more' }}</mat-icon></button>
                     </div>
                     @if (open() === member.id) {
-                      <div class="grid gap-x-4 gap-y-5 border-t border-gray-100 p-3 sm:grid-cols-2">
+                      <div class="grid grid-cols-2 gap-x-2 gap-y-4 border-t border-gray-100 p-3 sm:gap-x-4 sm:gap-y-5">
                         <mat-form-field appearance="outline">
                           <mat-label>{{ 'Name' | t }}</mat-label>
                           <input matInput required maxlength="80" [(ngModel)]="member.name" />
@@ -250,19 +276,24 @@ import { WeeklyHoursEditorComponent } from './weekly-hours-editor.component';
                           <mat-label>{{ 'Title (optional)' | t }}</mat-label>
                           <input matInput maxlength="80" [(ngModel)]="member.title" [placeholder]="'Senior stylist' | t" />
                         </mat-form-field>
-                        <mat-form-field appearance="outline" class="sm:col-span-2">
+                        <mat-form-field appearance="outline" class="col-span-2 sm:col-span-1">
                           <mat-label>{{ 'Photo link (optional, https://…)' | t }}</mat-label>
                           <input matInput maxlength="2048" [(ngModel)]="member.photoUrl" />
                         </mat-form-field>
-                        <mat-slide-toggle class="sm:col-span-2" [(ngModel)]="member.active" (change)="touch()">{{ 'Taking bookings' | t }}</mat-slide-toggle>
-                        <div class="sm:col-span-2">
+                        <mat-form-field appearance="outline" class="col-span-2 sm:col-span-1">
+                          <mat-label>{{ 'Their Zebron sign-in email (optional)' | t }}</mat-label>
+                          <input matInput type="email" maxlength="200" [(ngModel)]="member.email" />
+                          <mat-hint>{{ 'Lets staff members see their own bookings. Never shown to customers.' | t }}</mat-hint>
+                        </mat-form-field>
+                        <mat-slide-toggle class="col-span-2" [(ngModel)]="member.active" (change)="touch()">{{ 'Taking bookings' | t }}</mat-slide-toggle>
+                        <div class="col-span-2">
                           <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
                             <p class="text-sm font-medium text-gray-800">{{ 'Working hours' | t }}</p>
                             <button mat-button type="button" (click)="member.hours = copyHours(settings().businessHours); touch()">{{ 'Same as business hours' | t }}</button>
                           </div>
                           <zb-weekly-hours-editor [hours]="member.hours" (hoursChange)="member.hours = $event; touch()" />
                         </div>
-                        <div class="flex justify-end sm:col-span-2">
+                        <div class="col-span-2 flex justify-end">
                           <button mat-button color="warn" type="button" (click)="removeStaff(member)"><mat-icon>delete</mat-icon>{{ 'Remove' | t }}</button>
                         </div>
                       </div>
@@ -292,7 +323,7 @@ import { WeeklyHoursEditorComponent } from './weekly-hours-editor.component';
                       <button mat-icon-button type="button" (click)="toggleOpen(service.id)" [attr.aria-label]="'Edit' | t"><mat-icon>{{ open() === service.id ? 'expand_less' : 'expand_more' }}</mat-icon></button>
                     </div>
                     @if (open() === service.id) {
-                      <div class="grid gap-x-4 gap-y-5 border-t border-gray-100 p-3 sm:grid-cols-2">
+                      <div class="grid grid-cols-2 gap-x-2 gap-y-4 border-t border-gray-100 p-3 sm:gap-x-4 sm:gap-y-5">
                         <mat-form-field appearance="outline">
                           <mat-label>{{ 'Service name' | t }}</mat-label>
                           <input matInput required maxlength="120" [(ngModel)]="service.name" />
@@ -301,7 +332,7 @@ import { WeeklyHoursEditorComponent } from './weekly-hours-editor.component';
                           <mat-label>{{ 'Category (optional)' | t }}</mat-label>
                           <input matInput maxlength="60" [(ngModel)]="service.category" [placeholder]="'Haircuts' | t" />
                         </mat-form-field>
-                        <mat-form-field appearance="outline" class="sm:col-span-2">
+                        <mat-form-field appearance="outline" class="col-span-2">
                           <mat-label>{{ 'Description (optional)' | t }}</mat-label>
                           <textarea matInput rows="2" maxlength="500" [(ngModel)]="service.description"></textarea>
                         </mat-form-field>
@@ -325,7 +356,7 @@ import { WeeklyHoursEditorComponent } from './weekly-hours-editor.component';
                             }
                           </mat-select>
                         </mat-form-field>
-                        <mat-form-field appearance="outline">
+                        <mat-form-field appearance="outline" class="col-span-2 sm:col-span-1">
                           <mat-label>{{ 'Where it happens' | t }}</mat-label>
                           <mat-select [(ngModel)]="service.location" (selectionChange)="touch()">
                             <mat-option value="in_person">{{ 'In person (your address)' | t }}</mat-option>
@@ -334,22 +365,22 @@ import { WeeklyHoursEditorComponent } from './weekly-hours-editor.component';
                           </mat-select>
                         </mat-form-field>
                         @if (service.location === 'video') {
-                          <mat-form-field appearance="outline">
+                          <mat-form-field appearance="outline" class="col-span-2 sm:col-span-1">
                             <mat-label>{{ 'Meeting link (https://…)' | t }}</mat-label>
                             <input matInput maxlength="500" [(ngModel)]="service.meetingUrl" placeholder="https://meet.google.com/…" />
                             <mat-hint>{{ 'Zoom, Google Meet or Teams. Sent in the confirmation and reminder.' | t }}</mat-hint>
                           </mat-form-field>
                         } @else {
-                          <span></span>
+                          <span class="max-sm:hidden"></span>
                         }
-                        <mat-form-field appearance="outline" class="sm:col-span-2">
+                        <mat-form-field appearance="outline" class="col-span-2">
                           <mat-label>{{ 'Question for customers (optional)' | t }}</mat-label>
                           <input matInput maxlength="200" [(ngModel)]="service.question" [placeholder]="'What would you like help with?' | t" />
                         </mat-form-field>
                         @if (service.question.trim()) {
-                          <mat-checkbox class="sm:col-span-2" [(ngModel)]="service.questionRequired" (change)="touch()">{{ 'Customers must answer' | t }}</mat-checkbox>
+                          <mat-checkbox class="col-span-2" [(ngModel)]="service.questionRequired" (change)="touch()">{{ 'Customers must answer' | t }}</mat-checkbox>
                         }
-                        <div class="sm:col-span-2">
+                        <div class="col-span-2">
                           <p class="mb-1 text-sm font-medium text-gray-800">{{ 'Who offers it' | t }}</p>
                           @for (member of staff(); track member.id) {
                             <mat-checkbox [checked]="service.staffIds.includes(member.id)" (change)="toggleStaff(service, member.id, $event.checked)">
@@ -359,8 +390,8 @@ import { WeeklyHoursEditorComponent } from './weekly-hours-editor.component';
                             <p class="text-sm text-amber-800">{{ 'Add people in the Staff tab first.' | t }}</p>
                           }
                         </div>
-                        <mat-slide-toggle class="sm:col-span-2" [(ngModel)]="service.active" (change)="touch()">{{ 'Show on the booking page' | t }}</mat-slide-toggle>
-                        <div class="flex justify-end sm:col-span-2">
+                        <mat-slide-toggle class="col-span-2" [(ngModel)]="service.active" (change)="touch()">{{ 'Show on the booking page' | t }}</mat-slide-toggle>
+                        <div class="col-span-2 flex justify-end">
                           <button mat-button color="warn" type="button" (click)="removeService(service)"><mat-icon>delete</mat-icon>{{ 'Remove' | t }}</button>
                         </div>
                       </div>
@@ -462,7 +493,7 @@ export class AppointmentsSetupComponent {
   private apply(settings: AppointmentSettings | null, staff: AppointmentStaff[], services: AppointmentService[]): void {
     this.settings.set(settings ? { ...defaultSettings(), ...settings } : defaultSettings());
     this.savedSlug.set(settings?.slug ?? '');
-    this.staff.set(staff.map((member) => ({ ...member, hours: this.copyHours(member.hours) })));
+    this.staff.set(staff.map((member) => ({ ...member, email: member.email ?? '', hours: this.copyHours(member.hours) })));
     // Services saved before locations and questions existed get the defaults.
     this.services.set(services.map((service) => ({
       ...service,
@@ -520,7 +551,7 @@ export class AppointmentsSetupComponent {
   }
 
   protected addStaff(): void {
-    const member: AppointmentStaff = { id: newId('s'), name: '', title: '', photoUrl: '', hours: this.copyHours(this.settings().businessHours), active: true, order: this.staff().length };
+    const member: AppointmentStaff = { id: newId('s'), name: '', title: '', photoUrl: '', hours: this.copyHours(this.settings().businessHours), active: true, order: this.staff().length, email: '' };
     this.staff.update((list) => [...list, member]);
     // With one service and the first person, they offer it.
     this.open.set(member.id);

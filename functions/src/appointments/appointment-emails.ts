@@ -2,6 +2,7 @@
 import { Firestore, Transaction, getFirestore } from "firebase-admin/firestore";
 
 import { EMAIL_FREE_DAILY_LIMIT } from "../email-usage";
+import { getUsageSettings, organizationEmailsToday } from "../usage-meter";
 
 /**
  * Appointment emails (English or French, in the language the guest booked in).
@@ -15,7 +16,7 @@ import { EMAIL_FREE_DAILY_LIMIT } from "../email-usage";
  *   there is room left today (REMINDER_RESERVE stays free for everything else).
  */
 
-export type AppointmentEmailKind = "confirmed" | "pending" | "approved" | "rescheduled" | "cancelled" | "cancelled_by_business" | "reminder" | "business_new";
+export type AppointmentEmailKind = "confirmed" | "pending" | "approved" | "declined" | "rescheduled" | "cancelled" | "cancelled_by_business" | "reminder" | "business_new";
 
 export interface AppointmentEmailInput {
   kind: AppointmentEmailKind;
@@ -43,6 +44,8 @@ export interface AppointmentEmailInput {
   /** The service's booking question and the customer's answer. */
   question?: string;
   answer?: string;
+  /** A message from the business (declined or cancelled by the business). */
+  reason?: string;
 }
 
 /** Emails kept free each day for the rest of the platform. */
@@ -74,6 +77,7 @@ const TEXT = {
     rescheduled: ["Your appointment was moved", "Your appointment with {business} now takes place at the time below."],
     cancelled: ["Your appointment was cancelled", "Your appointment with {business} was cancelled."],
     cancelled_by_business: ["Your appointment was cancelled", "{business} had to cancel your appointment. Please contact them or book another time."],
+    declined: ["Your booking request wasn't accepted", "{business} couldn't accept your booking request. Please choose another time or contact them."],
     reminder: ["Reminder: your appointment tomorrow", "This is a reminder of your appointment with {business}."],
     business_new: ["New booking: {customer}", "{customer} booked online."],
     hello: "Hello {name},",
@@ -96,6 +100,7 @@ const TEXT = {
     online: "Online",
     join: "Join the meeting",
     onlineLater: "Online: the meeting link will be sent before the appointment.",
+    message: "Message from {business}",
   },
   fr: {
     confirmed: ["Votre rendez-vous est confirmé", "Votre rendez-vous chez {business} est confirmé."],
@@ -104,6 +109,7 @@ const TEXT = {
     rescheduled: ["Votre rendez-vous a été déplacé", "Votre rendez-vous chez {business} a lieu maintenant à l'heure ci-dessous."],
     cancelled: ["Votre rendez-vous a été annulé", "Votre rendez-vous chez {business} a été annulé."],
     cancelled_by_business: ["Votre rendez-vous a été annulé", "{business} a dû annuler votre rendez-vous. Veuillez les contacter ou réserver un autre moment."],
+    declined: ["Votre demande de réservation n'a pas été acceptée", "{business} n'a pas pu accepter votre demande. Veuillez choisir un autre moment ou les contacter."],
     reminder: ["Rappel : votre rendez-vous demain", "Petit rappel de votre rendez-vous chez {business}."],
     business_new: ["Nouvelle réservation : {customer}", "{customer} a réservé en ligne."],
     hello: "Bonjour {name},",
@@ -126,6 +132,7 @@ const TEXT = {
     online: "En ligne",
     join: "Rejoindre la réunion",
     onlineLater: "En ligne : le lien de la réunion sera envoyé avant le rendez-vous.",
+    message: "Message de {business}",
   },
 } as const;
 
@@ -146,13 +153,14 @@ export function buildAppointmentEmail(input: AppointmentEmailInput): { subject: 
   const intro = fill(introTemplate, values);
   const when = formatWhen(input.start, input.timeZone, input.language);
   const forBusiness = input.kind === "business_new";
-  const cancelled = input.kind === "cancelled" || input.kind === "cancelled_by_business";
+  const cancelled = input.kind === "cancelled" || input.kind === "cancelled_by_business" || input.kind === "declined";
 
   const rows: [string, string][] = [
     [words.service, `${input.serviceName} (${words.duration.replace("{0}", String(input.durationMinutes))})`],
     ...(input.staffName ? [[words.with, input.staffName] as [string, string]] : []),
     [words.when, when],
     ...whereRows(input, words, values, forBusiness, cancelled),
+    ...(!forBusiness && cancelled && input.reason ? [[fill(words.message, values), input.reason] as [string, string]] : []),
     ...(!forBusiness && input.businessPhone ? [[words.phone, input.businessPhone] as [string, string]] : []),
     ...(forBusiness ? [
       [words.customer, input.customerName] as [string, string],
@@ -203,6 +211,33 @@ ${footer ? `<p style="font-size:11px;color:#7b8794;margin:16px 4px 0">${escapeHt
 
 type Words = (typeof TEXT)["en"] | (typeof TEXT)["fr"];
 
+/**
+ * The same message as plain text for WhatsApp (sent by staff from their
+ * own WhatsApp through a wa.me link). *bold* is WhatsApp formatting.
+ */
+export function buildWhatsAppText(input: AppointmentEmailInput): string {
+  const words = TEXT[input.language];
+  const values = { business: input.businessName, customer: input.customerName, name: input.customerName, phone: input.customerPhone ?? "" };
+  const [titleTemplate, introTemplate] = words[input.kind];
+  const cancelled = input.kind === "cancelled" || input.kind === "cancelled_by_business" || input.kind === "declined";
+  const lines = [
+    `*${fill(titleTemplate, values)}*`,
+    fill(words.hello, values),
+    fill(introTemplate, values),
+    "",
+    `${words.service}: ${input.serviceName} (${words.duration.replace("{0}", String(input.durationMinutes))})`,
+    ...(input.staffName ? [`${words.with}: ${input.staffName}`] : []),
+    `${words.when}: ${formatWhen(input.start, input.timeZone, input.language)}`,
+    ...whereRows(input, words, values, false, cancelled).map(([label, value]) => `${label}: ${value}`),
+    ...(cancelled && input.reason ? [`${fill(words.message, values)}: ${input.reason}`] : []),
+    ...(!cancelled && input.location === "video" && input.meetingUrl ? ["", `${words.join}: ${input.meetingUrl}`] : []),
+    ...(!cancelled && input.manageUrl ? ["", `${words.manage}: ${input.manageUrl}`] : []),
+    "",
+    `— ${input.businessName}`,
+  ];
+  return lines.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+}
+
 /** The "Where" row: the business's address, a phone call, or online. */
 function whereRows(input: AppointmentEmailInput, words: Words, values: Record<string, string>, forBusiness: boolean, cancelled: boolean): [string, string][] {
   if (input.location === "phone") {
@@ -251,8 +286,26 @@ export async function sendAppointmentEmail(input: AppointmentEmailInput, organiz
   await getFirestore().collection("organizationEmailOutbox").add(outboxRecord(input, organizationId, appointmentId));
 }
 
-/** Emails still free today for optional appointment emails (reminders, business notices). */
-export async function optionalEmailRoom(): Promise<number> {
+/** Emails one organization may still send today under the per-organization share (Admin → Usage); Infinity = no share set. */
+export async function organizationShareRoom(organizationId: string): Promise<number> {
+  const { emailDailySharePerOrganization: share } = await getUsageSettings();
+  if (!share) return Number.POSITIVE_INFINITY;
+  const [sent, queued] = await Promise.all([
+    organizationEmailsToday(organizationId),
+    getFirestore().collection("organizationEmailOutbox").where("organizationId", "==", organizationId).where("status", "==", "pending").count().get(),
+  ]);
+  return Math.max(0, share - sent - queued.data().count);
+}
+
+/**
+ * Emails still free today for optional appointment emails (reminders,
+ * business notices): the platform's room, and the organization's share when given.
+ */
+export async function optionalEmailRoom(organizationId?: string): Promise<number> {
+  if (organizationId) {
+    const [platform, share] = await Promise.all([optionalEmailRoom(), organizationShareRoom(organizationId)]);
+    return Math.min(platform, share);
+  }
   const day = new Date().toISOString().slice(0, 10);
   const [usage, queued] = await Promise.all([
     getFirestore().doc(`platformEmailUsage/day-${day}`).get(),

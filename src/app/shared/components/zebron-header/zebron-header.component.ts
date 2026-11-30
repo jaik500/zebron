@@ -136,7 +136,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
           @if (back.visible()) {
             <button
               type="button"
-              class="-ml-1 hidden h-8 w-8 shrink-0 lg:flex items-center justify-center rounded-full text-white transition hover:bg-white/10 focus:outline-none focus-visible:bg-white/10 focus-visible:ring-2 focus-visible:ring-white/60"
+              class="zb-global-back -ml-1 hidden h-8 w-8 shrink-0 lg:flex items-center justify-center rounded-full text-white transition hover:bg-white/10 focus:outline-none focus-visible:bg-white/10 focus-visible:ring-2 focus-visible:ring-white/60"
               [attr.aria-label]="'Back' | t"
               [title]="'Back' | t"
               (click)="back.back()"

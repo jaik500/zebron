@@ -36,7 +36,7 @@ const PRIORITY_ORDER: Record<string, number> = { urgent: 0, high: 1, normal: 2, 
             <h1 class="text-2xl font-bold text-white">Support</h1>
             <p class="text-sm text-white/75">Tickets from users and partner organizations.</p>
           </div>
-          <a mat-stroked-button class="!border-white/40 !text-white" routerLink="/admin">
+          <a mat-stroked-button class="zb-back-nav !border-white/40 !text-white" routerLink="/admin">
             <mat-icon>arrow_back</mat-icon>
             Admin
           </a>

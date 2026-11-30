@@ -49,7 +49,7 @@ export type CourseTab = 'learning' | 'catalog' | 'careers' | 'certifications' | 
           @if (backLink()) {
             <a
               [routerLink]="backLink()"
-              class="hidden h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/85 transition hover:bg-white/15 hover:text-white focus:outline-none focus:ring-2 focus:ring-white/50 md:inline-flex"
+              class="zb-back-nav hidden h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/85 transition hover:bg-white/15 hover:text-white focus:outline-none focus:ring-2 focus:ring-white/50 md:inline-flex"
               [attr.aria-label]="'Back' | t"
               [title]="'Back' | t"
             >

@@ -55,6 +55,20 @@ body {
 }
 /* You can add global styles to this file, and also import other style files */
 
+// Back arrows. One per screen: the global one in the top bar (computers) or
+// the bottom navigation bar (phones and tablets), class "zb-global-back",
+// shown only in the installed app: a browser tab has its own back button.
+// <html class="zb-installed"> is set by index.html and AppInstallService.
+html:not(.zb-installed) .zb-global-back {
+  display: none !important;
+}
+
+// Page-header back arrows (class "zb-back-nav") are retired: they doubled the
+// global one. Hidden everywhere; don't add new ones.
+.zb-back-nav {
+  display: none !important;
+}
+
 // Tables in Knowledge Center articles and blog posts (renderKnowledgeContent).
 .kc-table-wrap {
   margin: 0 0 1rem;

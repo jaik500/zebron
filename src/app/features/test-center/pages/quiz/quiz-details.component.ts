@@ -96,7 +96,7 @@ import { learnerBaseRoute, routeOrganizationId } from '../../learner-route';
           <div class="mx-auto flex max-w-5xl items-center gap-3 px-4 py-1 sm:px-6 lg:px-8">
             <a
               [routerLink]="[learnerBaseRoute(), 'quizzes']"
-              class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/85 transition hover:bg-white/15 hover:text-white focus:outline-none focus:ring-2 focus:ring-white/50"
+              class="zb-back-nav inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/85 transition hover:bg-white/15 hover:text-white focus:outline-none focus:ring-2 focus:ring-white/50"
               [attr.aria-label]="'Back to quiz list' | t"
               [title]="'Back to quiz list' | t"
             >

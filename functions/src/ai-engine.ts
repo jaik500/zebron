@@ -7,6 +7,7 @@ import { getHelpAssistantSettings } from "./help-assistant-settings";
 import { isPlatformAdministrator } from "./platform-admin-authorization";
 import { linkStatus } from "./link-check";
 import { QUIZ_LIMITS, cleanQuestions } from "./document-quiz-core";
+import { recordUsage } from "./usage-record";
 
 /**
  * Zebron AI engine: one place where every application asks AI for help.
@@ -659,6 +660,8 @@ export async function runTask(request: CallableRequest<unknown>, app: string, ta
           { merge: true },
         ),
         dailyRef.set({ uid, day: dayKey(), calls: FieldValue.increment(1), learnerCalls: FieldValue.increment(learnerCall ? 1 : 0) }, { merge: true }),
+        // Admin → Usage: the AI tools are Zebron's (administrators, and learners' own quizzes).
+        recordUsage(null, `${app || "other"}_${taskName}`, { aiCalls: 1, aiTokens: inputTokens + outputTokens, aiCost: cost }),
         db.collection("aiUsageLog").add({
           uid,
           app: app || "other",

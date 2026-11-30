@@ -281,6 +281,14 @@ export class ControlCenterOverviewComponent implements OnInit {
             icon: 'hourglass_top',
             tone: 'neutral',
           },
+          {
+            label: 'Usage and costs',
+            value: null,
+            hint: 'Email, AI and storage by organization',
+            link: '/admin/usage',
+            icon: 'data_usage',
+            tone: 'neutral',
+          },
         ],
       },
     ];

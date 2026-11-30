@@ -89,7 +89,7 @@ interface AddCandidate {
         <div class="mx-auto flex max-w-5xl items-center gap-2 px-4 py-4 sm:flex-wrap sm:gap-3 sm:px-6 lg:px-8">
           <a
             [routerLink]="['/partner/org', organizationId, 'training-groups']"
-            class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/90 hover:bg-white/15 hover:text-white"
+            class="zb-back-nav inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/90 hover:bg-white/15 hover:text-white"
             [attr.aria-label]="'Training Groups' | t"
             [title]="'Training Groups' | t"
           >

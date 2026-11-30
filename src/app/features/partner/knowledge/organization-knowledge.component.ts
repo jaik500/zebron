@@ -77,7 +77,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
             </p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <a mat-stroked-button class="!border-white/40 !text-white" [routerLink]="['/partner/org', organizationId]">
+            <a mat-stroked-button class="zb-back-nav !border-white/40 !text-white" [routerLink]="['/partner/org', organizationId]">
               <mat-icon>arrow_back</mat-icon>
               {{ 'Dashboard' | t }}
             </a>

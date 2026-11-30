@@ -396,7 +396,7 @@ export const sendOrganizationMailboxEmail = onCall(
           {sent: FieldValue.increment(1), updatedAt: FieldValue.serverTimestamp()},
           {merge: true},
         ),
-        recordEmailUsage("sent", "organization_mailbox"),
+        recordEmailUsage("sent", "organization_mailbox", 1, organizationId, "mailbox"),
       ]);
 
       await sentRef.set(

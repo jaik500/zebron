@@ -11,8 +11,10 @@ import { isPlatformAdministrator } from "../platform-admin-authorization";
 import {
   AppointmentEmailInput,
   AppointmentEmailKind,
+  buildWhatsAppText,
   manageUrl,
   optionalEmailRoom,
+  organizationShareRoom,
   queueAppointmentEmail,
   sendAppointmentEmail,
 } from "./appointment-emails";
@@ -101,6 +103,15 @@ export interface AppointmentSettings {
   requireApproval: boolean;
   /** Where to send "new booking" notices (optional; uses the daily email allowance). */
   notifyEmail: string;
+  /**
+   * How customers get their confirmation: email (automatic), whatsapp (staff
+   * send it from the bookings list; no customer emails) or both.
+   */
+  confirmationChannel: "email" | "whatsapp" | "both";
+  /** The business's WhatsApp number, digits with country code (shown to customers). */
+  whatsappNumber: string;
+  /** Country calling code for customers' local numbers, e.g. "1". */
+  phoneCountryCode: string;
 }
 
 export interface AppointmentService {
@@ -135,6 +146,8 @@ export interface AppointmentStaff {
   hours: WeeklyHours;
   active: boolean;
   order: number;
+  /** Their Zebron sign-in email (optional): links them to their own bookings in the bookings list. Never shown to customers. */
+  email: string;
 }
 
 /** Booking address: lowercase letters, digits and dashes, 3–40 long. */
@@ -162,6 +175,9 @@ export function cleanSettings(value: unknown, previous?: Partial<AppointmentSett
     cancellationCutoffHours: intIn(data.cancellationCutoffHours, 0, 14 * 24, 24),
     requireApproval: data.requireApproval === true,
     notifyEmail: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean(data.notifyEmail, 200)) ? clean(data.notifyEmail, 200).toLowerCase() : "",
+    confirmationChannel: data.confirmationChannel === "whatsapp" || data.confirmationChannel === "both" ? data.confirmationChannel : "email",
+    whatsappNumber: /^\d{8,15}$/.test(clean(data.whatsappNumber, 30).replace(/\D/g, "")) ? clean(data.whatsappNumber, 30).replace(/\D/g, "") : "",
+    phoneCountryCode: /^\d{1,4}$/.test(clean(data.phoneCountryCode, 6).replace(/\D/g, "")) ? clean(data.phoneCountryCode, 6).replace(/\D/g, "") : "1",
   };
 }
 
@@ -203,6 +219,7 @@ export function cleanStaff(value: unknown, order: number): AppointmentStaff | nu
     hours: cleanWeeklyHours(data.hours),
     active: data.active !== false,
     order,
+    email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean(data.email, 200)) ? clean(data.email, 200).toLowerCase() : "",
   };
 }
 
@@ -377,6 +394,8 @@ export const getBookingPage = onCall({ region: REGION }, async (request) => {
       language: settings.language,
       maxAdvanceDays: settings.maxAdvanceDays,
       cancellationCutoffHours: settings.cancellationCutoffHours,
+      confirmationChannel: settings.confirmationChannel,
+      whatsappNumber: settings.whatsappNumber || null,
       logoUrl: clean(brand.get("logoUrl"), 2048) || null,
       accent: clean(brand.get("accent"), 40) || null,
     },
@@ -514,7 +533,8 @@ function emailFor(kind: AppointmentEmailKind, business: PublicBusiness, item: Re
   return {
     kind,
     language: forBusiness ? settings.language : item.language === "fr" ? "fr" : "en",
-    to: forBusiness ? settings.notifyEmail : customer.email ?? "",
+    // WhatsApp customers get no emails: staff send their messages on WhatsApp.
+    to: forBusiness ? settings.notifyEmail : item.contactBy === "whatsapp" ? "" : customer.email ?? "",
     businessName: settings.businessName,
     businessPhone: settings.phone,
     businessAddress: settings.address,
@@ -600,9 +620,12 @@ export const bookAppointment = onCall({ region: REGION }, async (request) => {
   const name = clean(customer.name, 100);
   const email = clean(customer.email, 200).toLowerCase();
   const phone = clean(customer.phone, 40);
+  const byWhatsApp = business.settings.confirmationChannel === "whatsapp";
   if (!name) throw new HttpsError("invalid-argument", "Enter your name.");
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new HttpsError("invalid-argument", "Enter a valid email address.");
+  // WhatsApp confirmations: the phone is required and the email optional.
+  if ((email || !byWhatsApp) && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new HttpsError("invalid-argument", "Enter a valid email address.");
   if (phone && !/^[+()\d\s.-]{6,40}$/.test(phone)) throw new HttpsError("invalid-argument", "Enter a valid phone number.");
+  if (byWhatsApp && !phone) throw new HttpsError("invalid-argument", "Enter your phone number: your confirmation comes on WhatsApp.");
   if (service.location === "phone" && !phone) throw new HttpsError("invalid-argument", "Enter your phone number: this appointment is a phone call.");
   const answer = service.question ? clean(data.answer, 1000) : "";
   if (service.questionRequired && !answer) throw new HttpsError("invalid-argument", "Please answer the question.");
@@ -655,7 +678,9 @@ export const bookAppointment = onCall({ region: REGION }, async (request) => {
       source: "online",
       language: data.language === "fr" ? "fr" : "en",
       manageTokenHashes: [manage.hash],
-      reminderAt: status === "confirmed" ? reminderAtFor(start) : null,
+      // WhatsApp customers: staff send the reminder from the bookings list.
+      reminderAt: status === "confirmed" && !byWhatsApp ? reminderAtFor(start) : null,
+      contactBy: byWhatsApp ? "whatsapp" : "email",
       rescheduleCount: 0,
       createdAt: FieldValue.serverTimestamp(),
       updatedAt: FieldValue.serverTimestamp(),
@@ -666,7 +691,7 @@ export const bookAppointment = onCall({ region: REGION }, async (request) => {
   });
 
   // The business's notice is optional: only while today's email allowance has room.
-  if (settings.notifyEmail && (await optionalEmailRoom().catch(() => 0)) > 0) {
+  if (settings.notifyEmail && (await optionalEmailRoom(business.organizationId).catch(() => 0)) > 0) {
     await sendAppointmentEmail(emailFor("business_new", business, record, appointmentRef.id), business.organizationId, appointmentRef.id)
       .catch((error: unknown) => logger.warn("Could not queue the new-booking notice.", { error }));
   }
@@ -788,7 +813,7 @@ export const rescheduleManagedAppointment = onCall({ region: REGION }, async (re
       endAt: Timestamp.fromMillis(end),
       blockedUntil: Timestamp.fromMillis(blockedUntil),
       date,
-      reminderAt: item.status === "confirmed" ? reminderAtFor(start) : null,
+      reminderAt: item.status === "confirmed" && item.contactBy !== "whatsapp" ? reminderAtFor(start) : null,
       rescheduleCount: FieldValue.increment(1),
       updatedAt: FieldValue.serverTimestamp(),
     };
@@ -811,6 +836,8 @@ export const sendAppointmentReminders = onSchedule({ region: REGION, schedule: "
   if (due.empty) return;
   let room = await optionalEmailRoom();
   const businesses = new Map<string, PublicBusiness | null>();
+  // Each organization's share of today's emails (Admin → Usage), when set.
+  const shares = new Map<string, number>();
   let sent = 0;
   let skipped = 0;
 
@@ -818,7 +845,8 @@ export const sendAppointmentReminders = onSchedule({ region: REGION, schedule: "
     const item = document.data();
     const organizationId = document.ref.parent.parent?.id ?? "";
     const start = (item.startAt as Timestamp).toMillis();
-    if (item.status !== "confirmed" || start <= Date.now() || room <= 0) {
+    if (!shares.has(organizationId)) shares.set(organizationId, await organizationShareRoom(organizationId).catch(() => 0));
+    if (item.status !== "confirmed" || start <= Date.now() || room <= 0 || (shares.get(organizationId) ?? 0) <= 0) {
       if (start <= Date.now() || item.status !== "confirmed") await document.ref.update({ reminderAt: null });
       else skipped++;
       continue;
@@ -839,6 +867,7 @@ export const sendAppointmentReminders = onSchedule({ region: REGION, schedule: "
       queueAppointmentEmail(db, transaction, emailFor("reminder", business, item, document.id, manage.token), organizationId, document.id);
     });
     room--;
+    shares.set(organizationId, (shares.get(organizationId) ?? 1) - 1);
     sent++;
   }
   logger.info("Appointment reminders.", { sent, skipped });
@@ -913,3 +942,316 @@ async function emailToday(db: Firestore): Promise<{ sentToday: number; dailyLimi
   ]);
   return { sentToday: Number(usage.get("sent") ?? 0), dailyLimit: EMAIL_FREE_DAILY_LIMIT, waiting: waiting.data().count };
 }
+
+// ---------- Bookings list and actions (the organization's staff) ----------
+
+/** Days of bookings one listAppointments call can cover. */
+const MAX_LIST_DAYS = 400;
+const MAX_LIST_ITEMS = 2000;
+
+interface StaffAccess {
+  db: Firestore;
+  organizationId: string;
+  uid: string;
+  /** Managers and above (and platform administrators) see and act on every booking. */
+  isManager: boolean;
+  /** For staff: the staff entries linked to their sign-in email. */
+  ownStaffIds: Set<string>;
+}
+
+/** Staff and above of an organization with Appointments. Staff only get their own bookings. */
+async function requireStaff(request: CallableRequest<unknown>): Promise<StaffAccess> {
+  const uid = request.auth?.uid;
+  if (!uid) throw new HttpsError("unauthenticated", "Sign in to see appointments.");
+  const organizationId = clean((request.data as Record<string, unknown> | undefined)?.organizationId, 128);
+  if (!safeId(organizationId)) throw new HttpsError("invalid-argument", "An organization is required.");
+  const db = getFirestore();
+  const [membership, isAdmin, entitled] = await Promise.all([
+    db.doc(`organizationMemberships/${uid}_${organizationId}`).get(),
+    isPlatformAdministrator(request),
+    hasActiveEntitlement(db, organizationId),
+  ]);
+  const rank = membership.get("active") === true ? ROLE_RANK[clean(membership.get("role"))] ?? 0 : 0;
+  if (!isAdmin && rank < 2) {
+    throw new HttpsError("permission-denied", "Only the organization's staff can see appointments.");
+  }
+  if (!entitled) throw new HttpsError("failed-precondition", "This organization doesn't have Appointments.");
+  const isManager = isAdmin || rank >= MANAGER_RANK;
+  const ownStaffIds = new Set<string>();
+  if (!isManager) {
+    const email = clean(request.auth?.token?.email, 200).toLowerCase();
+    if (email) {
+      const staff = await db.collection(`organizations/${organizationId}/appointmentStaff`).where("email", "==", email).get();
+      staff.docs.forEach((document) => ownStaffIds.add(document.id));
+    }
+  }
+  return { db, organizationId, uid, isManager, ownStaffIds };
+}
+
+function millisOf(value: unknown): number | null {
+  return value instanceof Timestamp ? value.toMillis() : null;
+}
+
+/** A booking as the bookings list shows it. */
+function staffView(id: string, item: Record<string, unknown>) {
+  const customer = (item.customer ?? {}) as Record<string, string>;
+  return {
+    appointmentId: id,
+    status: String(item.status ?? ""),
+    start: millisOf(item.startAt) ?? 0,
+    end: millisOf(item.endAt) ?? 0,
+    serviceId: String(item.serviceId ?? ""),
+    serviceName: String(item.serviceName ?? ""),
+    durationMinutes: Number(item.durationMinutes ?? 0),
+    staffId: String(item.staffId ?? ""),
+    staffName: String(item.staffName ?? ""),
+    customer: { name: customer.name ?? "", email: customer.email ?? "", phone: customer.phone ?? "" },
+    notes: String(item.notes ?? ""),
+    question: String(item.question ?? ""),
+    answer: String(item.answer ?? ""),
+    location: String(item.location ?? "in_person"),
+    meetingUrl: String(item.meetingUrl ?? ""),
+    source: String(item.source ?? "online"),
+    language: String(item.language ?? "en"),
+    createdAt: millisOf(item.createdAt),
+    arrivedAt: millisOf(item.arrivedAt),
+    cancelledBy: String(item.cancelledBy ?? ""),
+    cancelReason: String(item.cancelReason ?? ""),
+    rescheduleCount: Number(item.rescheduleCount ?? 0),
+    contactBy: String(item.contactBy ?? "email"),
+    /** When staff last opened each WhatsApp message (confirmation, reminder, cancellation). */
+    whatsappSent: Object.fromEntries(Object.entries((item.whatsappSent ?? {}) as Record<string, unknown>).map(([kind, at]) => [kind, millisOf(at)])),
+  };
+}
+
+/**
+ * Bookings between from and to (milliseconds), plus every request still
+ * waiting for confirmation. Managers get all; staff their own.
+ */
+export const listAppointments = onCall({ region: REGION }, async (request) => {
+  const access = await requireStaff(request);
+  const data = (request.data ?? {}) as Record<string, unknown>;
+  const now = Date.now();
+  const from = typeof data.from === "number" && Number.isFinite(data.from) ? data.from : now - 30 * 86400000;
+  let to = typeof data.to === "number" && Number.isFinite(data.to) ? data.to : now + 90 * 86400000;
+  if (to <= from) throw new HttpsError("invalid-argument", "Choose a valid date range.");
+  to = Math.min(to, from + MAX_LIST_DAYS * 86400000);
+
+  const base = access.db.collection("organizations").doc(access.organizationId);
+  const [inRange, future, settings, staff, services] = await Promise.all([
+    base.collection("appointments").where("startAt", ">=", Timestamp.fromMillis(from)).where("startAt", "<", Timestamp.fromMillis(to)).orderBy("startAt").limit(MAX_LIST_ITEMS).get(),
+    // Requests waiting can be further ahead than the range.
+    base.collection("appointments").where("startAt", ">=", Timestamp.fromMillis(Math.max(now - 86400000, to))).orderBy("startAt").limit(500).get(),
+    base.collection("appointmentSettings").doc("main").get(),
+    base.collection("appointmentStaff").get(),
+    base.collection("appointmentServices").get(),
+  ]);
+
+  const mine = (item: Record<string, unknown>) => access.isManager || access.ownStaffIds.has(String(item.staffId ?? ""));
+  const seen = new Set<string>();
+  const appointments = [...inRange.docs, ...future.docs.filter((document) => document.get("status") === "pending")]
+    .filter((document) => {
+      if (seen.has(document.id)) return false;
+      seen.add(document.id);
+      return mine(document.data());
+    })
+    .map((document) => staffView(document.id, document.data()));
+
+  const staffList = staff.docs
+    .map((document) => ({ id: document.id, name: String(document.get("name") ?? ""), order: Number(document.get("order") ?? 0) }))
+    .filter((member) => access.isManager || access.ownStaffIds.has(member.id))
+    .sort((a, b) => a.order - b.order);
+
+  return {
+    appointments,
+    truncated: inRange.size >= MAX_LIST_ITEMS,
+    canManageAll: access.isManager,
+    linkedToStaff: access.isManager || access.ownStaffIds.size > 0,
+    timeZone: clean(settings.get("timeZone")) || "America/New_York",
+    confirmationChannel: clean(settings.get("confirmationChannel")) || "email",
+    businessName: clean(settings.get("businessName"), 200),
+    slug: clean(settings.get("slug"), 60),
+    staff: staffList.map(({ id, name }) => ({ id, name })),
+    services: services.docs
+      .map((document) => ({ id: document.id, name: String(document.get("name") ?? ""), order: Number(document.get("order") ?? 0) }))
+      .sort((a, b) => a.order - b.order)
+      .map(({ id, name }) => ({ id, name })),
+  };
+});
+
+type StaffAction = "confirm" | "decline" | "cancel" | "arrived" | "completed" | "no_show" | "undo";
+
+/**
+ * Staff actions on one booking:
+ * - confirm (a request: the customer is emailed, with their manage link)
+ * - decline (a request) and cancel: the customer is emailed, with the optional reason
+ * - arrived, completed, no_show; undo puts a completed or missed booking back to confirmed
+ */
+export const updateAppointmentStatus = onCall({ region: REGION }, async (request) => {
+  const access = await requireStaff(request);
+  const data = (request.data ?? {}) as Record<string, unknown>;
+  const appointmentId = clean(data.appointmentId, 128);
+  const action = clean(data.action) as StaffAction;
+  const reason = clean(data.reason, 500);
+  if (!safeId(appointmentId)) throw new HttpsError("invalid-argument", "Choose a booking.");
+  if (!["confirm", "decline", "cancel", "arrived", "completed", "no_show", "undo"].includes(action)) {
+    throw new HttpsError("invalid-argument", "Unknown action.");
+  }
+
+  const { db, organizationId } = access;
+  const ref = db.doc(`organizations/${organizationId}/appointments/${appointmentId}`);
+  const settingsSnapshot = await db.doc(`organizations/${organizationId}/appointmentSettings/main`).get();
+  if (!settingsSnapshot.exists) throw new HttpsError("failed-precondition", "Set up online booking first.");
+  const settings = cleanSettings(settingsSnapshot.data());
+  const business: PublicBusiness = { organizationId, settings, services: [], staff: [] };
+
+  const result = await db.runTransaction(async (transaction) => {
+    const snapshot = await transaction.get(ref);
+    if (!snapshot.exists) throw new HttpsError("not-found", "This booking no longer exists.");
+    const item = snapshot.data() ?? {};
+    if (!access.isManager && !access.ownStaffIds.has(String(item.staffId ?? ""))) {
+      throw new HttpsError("permission-denied", "You can only change your own bookings.");
+    }
+    const status = String(item.status ?? "");
+    const start = millisOf(item.startAt) ?? 0;
+    const changes: Record<string, unknown> = { updatedAt: FieldValue.serverTimestamp(), updatedBy: access.uid };
+    let email: AppointmentEmailKind | null = null;
+    let token = "";
+
+    switch (action) {
+      case "confirm": {
+        if (status !== "pending") throw new HttpsError("failed-precondition", "Only requests waiting for confirmation can be confirmed.");
+        if (start <= Date.now()) throw new HttpsError("failed-precondition", "This request's time has passed. Decline it instead.");
+        // Another booking may have taken the time meanwhile (requests don't hold it for others' requests).
+        const taken = await takenStaff(transaction, ref.parent.parent as DocumentReference, start, millisOf(item.blockedUntil) ?? start, appointmentId);
+        if (taken.has(String(item.staffId ?? ""))) {
+          throw new HttpsError("failed-precondition", `${String(item.staffName || "This person")} already has a booking at this time.`);
+        }
+        const manage = newManageToken();
+        token = manage.token;
+        Object.assign(changes, {
+          status: "confirmed",
+          confirmedAt: FieldValue.serverTimestamp(),
+          confirmedBy: access.uid,
+          reminderAt: item.contactBy === "whatsapp" ? null : reminderAtFor(start),
+          manageTokenHashes: FieldValue.arrayUnion(manage.hash),
+        });
+        email = "approved";
+        break;
+      }
+      case "decline":
+      case "cancel": {
+        if (action === "decline" && status !== "pending") throw new HttpsError("failed-precondition", "Only requests can be declined. Cancel it instead.");
+        if (status !== "pending" && status !== "confirmed") throw new HttpsError("failed-precondition", "This booking can't be cancelled.");
+        Object.assign(changes, {
+          status: "cancelled",
+          cancelledBy: "business",
+          cancelledByUid: access.uid,
+          cancelReason: reason,
+          cancelledAt: FieldValue.serverTimestamp(),
+          reminderAt: null,
+          declined: action === "decline",
+        });
+        // Past bookings: no email (the customer already knows).
+        email = start <= Date.now() ? null : action === "decline" ? "declined" : "cancelled_by_business";
+        break;
+      }
+      case "arrived": {
+        if (status !== "confirmed") throw new HttpsError("failed-precondition", "Only confirmed bookings can be marked as arrived.");
+        changes.arrivedAt = item.arrivedAt ? null : FieldValue.serverTimestamp();
+        break;
+      }
+      case "completed":
+      case "no_show": {
+        if (status !== "confirmed" && status !== "completed" && status !== "no_show") {
+          throw new HttpsError("failed-precondition", "Only confirmed bookings can be marked like this.");
+        }
+        Object.assign(changes, { status: action, reminderAt: null, [`${action === "completed" ? "completed" : "noShow"}At`]: FieldValue.serverTimestamp() });
+        break;
+      }
+      case "undo": {
+        if (status !== "completed" && status !== "no_show") throw new HttpsError("failed-precondition", "There's nothing to undo.");
+        changes.status = "confirmed";
+        break;
+      }
+    }
+
+    transaction.update(ref, changes);
+    if (email) {
+      queueAppointmentEmail(db, transaction, { ...emailFor(email, business, item, appointmentId, token), reason }, organizationId, appointmentId);
+    }
+    // WhatsApp customers get no email (staff send it on WhatsApp).
+    return { email: !!email && item.contactBy !== "whatsapp" };
+  });
+
+  logger.info("Appointment updated by staff.", { organizationId, appointmentId, action });
+  const fresh = await ref.get();
+  return { appointment: staffView(fresh.id, fresh.data() ?? {}), emailed: result.email };
+});
+
+// ---------- WhatsApp messages (sent by staff from their own WhatsApp) ----------
+
+type WhatsAppKind = "confirmation" | "reminder" | "cancellation";
+
+/** Digits for wa.me: +1 514… / 00 33 6… as given; local numbers get the business's country code. */
+export function whatsappDigits(phone: string, countryCode: string): string {
+  const trimmed = phone.trim();
+  if (trimmed.startsWith("+")) return trimmed.replace(/\D/g, "");
+  const digits = trimmed.replace(/\D/g, "");
+  if (digits.startsWith("00")) return digits.slice(2);
+  // A number already starting with the country code and long enough: keep it.
+  if (digits.startsWith(countryCode) && digits.length >= 10 + countryCode.length - 1) return digits;
+  return countryCode + digits.replace(/^0+/, "");
+}
+
+/**
+ * The WhatsApp message for one booking, in the customer's language, with a
+ * fresh cancel/change link; records that staff opened it.
+ * Returns { url } for https://wa.me/<digits>?text=…
+ */
+export const getAppointmentWhatsAppMessage = onCall({ region: REGION }, async (request) => {
+  const access = await requireStaff(request);
+  const data = (request.data ?? {}) as Record<string, unknown>;
+  const appointmentId = clean(data.appointmentId, 128);
+  const kind = clean(data.kind) as WhatsAppKind;
+  if (!safeId(appointmentId) || !["confirmation", "reminder", "cancellation"].includes(kind)) {
+    throw new HttpsError("invalid-argument", "Choose a booking and a message.");
+  }
+  const { db, organizationId } = access;
+  const settingsSnapshot = await db.doc(`organizations/${organizationId}/appointmentSettings/main`).get();
+  if (!settingsSnapshot.exists) throw new HttpsError("failed-precondition", "Set up online booking first.");
+  const settings = cleanSettings(settingsSnapshot.data());
+  const business: PublicBusiness = { organizationId, settings, services: [], staff: [] };
+  const ref = db.doc(`organizations/${organizationId}/appointments/${appointmentId}`);
+
+  return db.runTransaction(async (transaction) => {
+    const snapshot = await transaction.get(ref);
+    if (!snapshot.exists) throw new HttpsError("not-found", "This booking no longer exists.");
+    const item = snapshot.data() ?? {};
+    if (!access.isManager && !access.ownStaffIds.has(String(item.staffId ?? ""))) {
+      throw new HttpsError("permission-denied", "You can only change your own bookings.");
+    }
+    const phone = String(((item.customer ?? {}) as Record<string, string>).phone ?? "");
+    if (!phone) throw new HttpsError("failed-precondition", "This customer didn't give a phone number.");
+    const status = String(item.status ?? "");
+    let emailKind: AppointmentEmailKind;
+    if (kind === "cancellation") {
+      if (status !== "cancelled") throw new HttpsError("failed-precondition", "Cancel the booking first.");
+      emailKind = item.cancelledBy === "guest" ? "cancelled" : item.declined === true ? "declined" : "cancelled_by_business";
+    } else {
+      if (status !== "confirmed" && status !== "pending") throw new HttpsError("failed-precondition", "This booking isn't active.");
+      emailKind = kind === "reminder" ? "reminder" : status === "pending" ? "pending" : "confirmed";
+    }
+    let token = "";
+    const changes: Record<string, unknown> = { [`whatsappSent.${kind}`]: FieldValue.serverTimestamp() };
+    if (kind !== "cancellation") {
+      const manage = newManageToken();
+      token = manage.token;
+      changes.manageTokenHashes = FieldValue.arrayUnion(manage.hash);
+    }
+    transaction.update(ref, changes);
+    const text = buildWhatsAppText({ ...emailFor(emailKind, business, item, appointmentId, token), reason: String(item.cancelReason ?? "") });
+    const digits = whatsappDigits(phone, settings.phoneCountryCode);
+    return { url: `https://wa.me/${digits}?text=${encodeURIComponent(text)}`, phone: `+${digits}`, text };
+  });
+});

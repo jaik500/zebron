@@ -40,7 +40,7 @@ import { CommunityScopeService } from '../../services/community-scope.service';
               {{ isOrganization ? 'Your organization’s private community' : 'Public Zebron Community' }}
             </p>
           </div>
-          <a mat-stroked-button class="!border-white/40 !text-white" [routerLink]="homeRoute">
+          <a mat-stroked-button class="zb-back-nav !border-white/40 !text-white" [routerLink]="homeRoute">
             <mat-icon>arrow_back</mat-icon>
             Community
           </a>

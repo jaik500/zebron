@@ -174,15 +174,19 @@ type Step = 'service' | 'staff' | 'time' | 'details' | 'done';
                     <input matInput name="name" [(ngModel)]="guest.name" required maxlength="100" autocomplete="name" />
                   </mat-form-field>
                   <mat-form-field appearance="outline">
-                    <mat-label>{{ 'Email' | t }}</mat-label>
-                    <input matInput type="email" name="email" [(ngModel)]="guest.email" required email maxlength="200" autocomplete="email" />
-                    <mat-hint>{{ 'We’ll send your confirmation here.' | t }}</mat-hint>
+                    <mat-label>{{ (byWhatsApp() ? 'Email (optional)' : 'Email') | t }}</mat-label>
+                    <input matInput type="email" name="email" [(ngModel)]="guest.email" [required]="!byWhatsApp()" email maxlength="200" autocomplete="email" />
+                    @if (!byWhatsApp()) {
+                      <mat-hint>{{ 'We’ll send your confirmation here.' | t }}</mat-hint>
+                    }
                   </mat-form-field>
                   <mat-form-field appearance="outline">
-                    <mat-label>{{ (phoneRequired() ? 'Phone' : 'Phone (optional)') | t }}</mat-label>
+                    <mat-label>{{ (phoneRequired() ? (byWhatsApp() ? 'WhatsApp number' : 'Phone') : 'Phone (optional)') | t }}</mat-label>
                     <input matInput type="tel" name="phone" [(ngModel)]="guest.phone" maxlength="40" autocomplete="tel" [required]="phoneRequired()" />
-                    @if (phoneRequired()) {
+                    @if (selectedService()?.location === 'phone') {
                       <mat-hint>{{ 'This appointment is a phone call: we’ll call you at this number.' | t }}</mat-hint>
+                    } @else if (byWhatsApp()) {
+                      <mat-hint>{{ 'We’ll confirm on WhatsApp. Include your country code if you’re abroad.' | t }}</mat-hint>
                     }
                   </mat-form-field>
                   @if (selectedService()?.question; as question) {
@@ -223,7 +227,11 @@ type Step = 'service' | 'staff' | 'time' | 'details' | 'done';
                       {{ (done.status === 'confirmed' ? 'You’re booked!' : 'Request sent') | t }}
                     </h2>
                     <p class="mt-1 text-sm text-slate-600">
-                      {{ (done.status === 'confirmed' ? 'A confirmation is on its way to {0}.' : '{1} will confirm your appointment by email at {0}.') | t: [guest.email, page.business.name] }}
+                      @if (byWhatsApp()) {
+                        {{ (done.status === 'confirmed' ? '{1} will send your confirmation on WhatsApp to {0}.' : '{1} will confirm your appointment on WhatsApp at {0}.') | t: [guest.phone, page.business.name] }}
+                      } @else {
+                        {{ (done.status === 'confirmed' ? 'A confirmation is on its way to {0}.' : '{1} will confirm your appointment by email at {0}.') | t: [guest.email, page.business.name] }}
+                      }
                     </p>
                   </div>
                   <dl class="mx-auto mt-2 max-w-sm space-y-2 rounded-lg bg-slate-50 p-4 text-sm">
@@ -248,6 +256,11 @@ type Step = 'service' | 'staff' | 'time' | 'details' | 'done';
                   </dl>
                   <div class="mt-5 flex flex-wrap justify-center gap-2">
                     <button mat-stroked-button type="button" (click)="addToCalendar(done)"><mat-icon>event</mat-icon>{{ 'Add to calendar' | t }}</button>
+                    @if (page.business.whatsappNumber) {
+                      <a mat-stroked-button [href]="whatsappLink(done)" target="_blank" rel="noopener" class="!border-[#25D366] !text-[#128C7E]">
+                        <mat-icon>chat</mat-icon>{{ 'Save to WhatsApp' | t }}
+                      </a>
+                    }
                     <a mat-stroked-button [routerLink]="manageLink(done)" [queryParams]="{ t: done.manageToken }"><mat-icon>edit_calendar</mat-icon>{{ 'Cancel or change' | t }}</a>
                   </div>
                   <div class="mt-4 text-center">
@@ -325,7 +338,9 @@ export class BookingPageComponent {
     }
     return [...groups].map(([category, services]) => ({ category, services }));
   });
-  protected readonly phoneRequired = computed(() => this.selectedService()?.location === 'phone');
+  /** The business confirms on WhatsApp: phone required, email optional. */
+  protected readonly byWhatsApp = computed(() => this.page()?.business.confirmationChannel === 'whatsapp');
+  protected readonly phoneRequired = computed(() => this.selectedService()?.location === 'phone' || this.byWhatsApp());
   protected readonly otherZone = computed(() => differentTimeZone(this.page()?.business.timeZone ?? ''));
 
   constructor() {
@@ -425,6 +440,25 @@ export class BookingPageComponent {
     this.notes = '';
     this.answer = '';
     this.step.set('service');
+  }
+
+  /**
+   * A chat with the business on WhatsApp, with the booking written in:
+   * the customer keeps it (and their cancel/change link) in WhatsApp.
+   */
+  protected whatsappLink(done: BookingResult): string {
+    const business = this.page()?.business;
+    if (!business?.whatsappNumber) return '';
+    const manage = typeof location === 'undefined' ? '' : `${location.origin}/book/${business.slug}/manage/${done.appointmentId}?t=${done.manageToken}`;
+    const text = [
+      this.i18n.t('Hello {0}, I booked an appointment:', [business.name]),
+      `${done.serviceName}${done.staffName ? ` · ${done.staffName}` : ''}`,
+      this.when(done.start),
+      this.guest.name,
+      '',
+      `${this.i18n.t('Cancel or change')}: ${manage}`,
+    ].join('\n');
+    return `https://wa.me/${business.whatsappNumber}?text=${encodeURIComponent(text)}`;
   }
 
   protected manageLink(done: BookingResult): string[] {
