@@ -403,15 +403,19 @@ export const routes: Routes = [
     // -----------------------------------------------------
     {
         path: 'book/:slug',
+        canActivate: [featureGuard],
         data: {
             title: 'Book an appointment',
+            featureKey: 'appointments',
         },
         loadComponent: () => import('./features/appointments/booking/booking-page.component').then((m) => m.BookingPageComponent),
     },
     {
         path: 'book/:slug/manage/:appointmentId',
+        canActivate: [featureGuard],
         data: {
             title: 'Your appointment',
+            featureKey: 'appointments',
         },
         loadComponent: () => import('./features/appointments/booking/booking-manage.component').then((m) => m.BookingManageComponent),
     },
@@ -1372,6 +1376,34 @@ export const routes: Routes = [
         ],
     },
     // -----------------------------------------------------
+    // APPOINTMENTS (online booking): the organization's side.
+    // For now the settings page (managers and above); the staff
+    // calendar will open at /appointments.
+    // -----------------------------------------------------
+    {
+        path: 'partner/org/:organizationId/appointments',
+        pathMatch: 'full',
+        redirectTo: 'partner/org/:organizationId/appointments/settings',
+    },
+    {
+        path: 'partner/org/:organizationId/appointments/settings',
+        canActivate: [
+            authGuard,
+            partnerOrganizationGuard,
+            applicationAccessGuard,
+            partnerRoleGuard,
+            featureGuard,
+        ],
+        data: {
+            applicationId: 'appointments',
+            featureKey: 'appointments',
+            title: 'Partner | Online booking settings',
+            organizationHeader: true,
+            minimumOrganizationRole: 'org_manager',
+        },
+        loadComponent: () => import('./features/appointments/setup/appointments-setup.component').then((m) => m.AppointmentsSetupComponent),
+    },
+    // -----------------------------------------------------
     // ORGANIZATION BUSINESS OPERATIONS
     // -----------------------------------------------------
     {
@@ -1718,6 +1750,17 @@ export const routes: Routes = [
     // -----------------------------------------------------
     // ADMIN KNOWLEDGE CENTER
     // -----------------------------------------------------
+    // -----------------------------------------------------
+    // ADMIN → ONLINE BOOKING (organizations using Appointments)
+    // -----------------------------------------------------
+    {
+        path: 'admin/appointments',
+        canActivate: [adminGuard],
+        data: {
+            title: 'Admin | Online booking',
+        },
+        loadComponent: () => import('./features/admin/pages/appointments/appointments-admin.component').then((m) => m.AppointmentsAdminComponent),
+    },
     // -----------------------------------------------------
     // ADMIN → LEARNING ACTIVITY (live, platform-wide)
     // -----------------------------------------------------

@@ -5,6 +5,7 @@ import { logger } from "firebase-functions";
 import { CallableRequest, HttpsError, onCall } from "firebase-functions/v2/https";
 import { onSchedule } from "firebase-functions/v2/scheduler";
 
+import { EMAIL_FREE_DAILY_LIMIT } from "../email-usage";
 import { tooFastToBeHuman, visitorKey, withinHourlyLimit } from "../form-guard";
 import { isPlatformAdministrator } from "../platform-admin-authorization";
 import {
@@ -115,7 +116,16 @@ export interface AppointmentService {
   staffIds: string[];
   active: boolean;
   order: number;
+  /** Where it happens: at the business, a phone call, or online (video link). */
+  location: ServiceLocation;
+  /** Video meeting link (https), sent in the confirmation and reminder. */
+  meetingUrl: string;
+  /** Optional question customers answer when booking, e.g. "What would you like help with?". */
+  question: string;
+  questionRequired: boolean;
 }
+
+export type ServiceLocation = "in_person" | "phone" | "video";
 
 export interface AppointmentStaff {
   id: string;
@@ -172,6 +182,10 @@ export function cleanService(value: unknown, staffIds: ReadonlySet<string>, orde
     staffIds: (Array.isArray(data.staffIds) ? data.staffIds : []).filter((staffId): staffId is string => typeof staffId === "string" && staffIds.has(staffId)),
     active: data.active !== false,
     order,
+    location: data.location === "phone" || data.location === "video" ? data.location : "in_person",
+    meetingUrl: data.location === "video" && /^https:\/\/\S+$/.test(clean(data.meetingUrl, 500)) ? clean(data.meetingUrl, 500) : "",
+    question: clean(data.question, 200),
+    questionRequired: data.questionRequired === true && !!clean(data.question, 200),
   };
 }
 
@@ -236,7 +250,18 @@ async function readSetup(db: Firestore, organizationId: string) {
   ]);
   return {
     settings: settings.exists ? cleanSettings(settings.data()) : null,
-    services: services.docs.map((document) => ({ ...(document.data() as AppointmentService), id: document.id })).sort((a, b) => a.order - b.order),
+    // Services saved before location and questions existed get the defaults.
+    services: services.docs.map((document) => {
+      const data = document.data() as Partial<AppointmentService>;
+      return {
+        ...data,
+        id: document.id,
+        location: data.location ?? "in_person",
+        meetingUrl: data.meetingUrl ?? "",
+        question: data.question ?? "",
+        questionRequired: data.questionRequired ?? false,
+      } as AppointmentService;
+    }).sort((a, b) => a.order - b.order),
     staff: staff.docs.map((document) => ({ ...(document.data() as AppointmentStaff), id: document.id })).sort((a, b) => a.order - b.order),
   };
 }
@@ -364,6 +389,9 @@ export const getBookingPage = onCall({ region: REGION }, async (request) => {
       priceCents: service.priceCents,
       currency: service.currency,
       staffIds: service.staffIds.filter((id) => business.staff.some((member) => member.id === id)),
+      location: service.location,
+      question: service.question,
+      questionRequired: service.questionRequired,
     })),
     staff: business.staff.map((member) => ({ id: member.id, name: member.name, title: member.title, photoUrl: member.photoUrl || null })),
   };
@@ -501,6 +529,10 @@ function emailFor(kind: AppointmentEmailKind, business: PublicBusiness, item: Re
     customerEmail: customer.email,
     customerPhone: customer.phone,
     notes: String(item.notes ?? ""),
+    location: item.location === "phone" || item.location === "video" ? item.location : "in_person",
+    meetingUrl: String(item.meetingUrl ?? ""),
+    question: String(item.question ?? ""),
+    answer: String(item.answer ?? ""),
   };
 }
 
@@ -571,6 +603,9 @@ export const bookAppointment = onCall({ region: REGION }, async (request) => {
   if (!name) throw new HttpsError("invalid-argument", "Enter your name.");
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new HttpsError("invalid-argument", "Enter a valid email address.");
   if (phone && !/^[+()\d\s.-]{6,40}$/.test(phone)) throw new HttpsError("invalid-argument", "Enter a valid phone number.");
+  if (service.location === "phone" && !phone) throw new HttpsError("invalid-argument", "Enter your phone number: this appointment is a phone call.");
+  const answer = service.question ? clean(data.answer, 1000) : "";
+  if (service.questionRequired && !answer) throw new HttpsError("invalid-argument", "Please answer the question.");
 
   const start = typeof data.start === "number" && Number.isFinite(data.start) ? Math.round(data.start) : NaN;
   if (!Number.isFinite(start)) throw new HttpsError("invalid-argument", "Choose a time.");
@@ -613,6 +648,10 @@ export const bookAppointment = onCall({ region: REGION }, async (request) => {
       status,
       customer: { name, email, phone },
       notes: clean(data.notes, 500),
+      location: service.location,
+      meetingUrl: service.meetingUrl,
+      question: service.question,
+      answer,
       source: "online",
       language: data.language === "fr" ? "fr" : "en",
       manageTokenHashes: [manage.hash],
@@ -642,6 +681,8 @@ export const bookAppointment = onCall({ region: REGION }, async (request) => {
     serviceName: service.name,
     staffName: record.staffName,
     businessName: settings.businessName,
+    location: service.location,
+    meetingUrl: service.meetingUrl,
     // Shown once on screen and in the email: lets the guest cancel or reschedule.
     manageToken: manage.token,
   };
@@ -666,6 +707,8 @@ function managedView(business: PublicBusiness, snapshot: DocumentSnapshot) {
     staffName: item.staffName as string,
     staffChosen: item.staffChosen === true,
     customerName: customer.name ?? "",
+    location: (item.location as string) || "in_person",
+    meetingUrl: item.status === "cancelled" ? "" : String(item.meetingUrl ?? ""),
     canChange: changeable.canChange,
     canReschedule: changeable.canChange && !!service && Number(item.rescheduleCount ?? 0) < MAX_RESCHEDULES,
     reason: changeable.reason,
@@ -800,3 +843,64 @@ export const sendAppointmentReminders = onSchedule({ region: REGION, schedule: "
   }
   logger.info("Appointment reminders.", { sent, skipped });
 });
+
+// ---------- Platform overview (Zebron administrators) ----------
+
+/**
+ * Every organization with the Appointments application: its booking page,
+ * setup, bookings in the last 30 days and upcoming, plus today's platform
+ * email usage (Resend's free plan: 100 a day). For reviewing new
+ * businesses and spotting spam.
+ */
+export const getAppointmentsOverview = onCall({ region: REGION }, async (request) => {
+  if (!request.auth?.uid || !(await isPlatformAdministrator(request))) {
+    throw new HttpsError("permission-denied", "Only Zebron administrators can see this.");
+  }
+  const db = getFirestore();
+  const organizations = await db.collection("organizations").select("name", "organizationName", "status", "active", "createdAt").get();
+  if (organizations.empty) return { businesses: [], email: await emailToday(db) };
+  const entitlements = await db.getAll(...organizations.docs.map((document) => document.ref.collection("applications").doc("appointments")));
+  const withAppointments = organizations.docs.filter((_, index) => entitlements[index].exists);
+  const now = Date.now();
+  const monthAgo = Timestamp.fromMillis(now - 30 * 86400000);
+
+  const businesses = await Promise.all(withAppointments.map(async (organization) => {
+    const entitlement = entitlements[organizations.docs.indexOf(organization)];
+    const base = organization.ref;
+    const [settings, services, staff, recent, upcoming] = await Promise.all([
+      base.collection("appointmentSettings").doc("main").get(),
+      base.collection("appointmentServices").count().get(),
+      base.collection("appointmentStaff").count().get(),
+      base.collection("appointments").where("createdAt", ">=", monthAgo).count().get(),
+      base.collection("appointments").where("startAt", ">=", Timestamp.fromMillis(now)).count().get(),
+    ]);
+    const status = clean(organization.get("status")) || (organization.get("active") === false ? "suspended" : "active");
+    const created = organization.get("createdAt");
+    return {
+      organizationId: organization.id,
+      organizationName: clean(organization.get("name"), 200) || clean(organization.get("organizationName"), 200) || organization.id,
+      organizationStatus: status,
+      applicationStatus: clean(entitlement.get("status")) || "unknown",
+      createdAt: created instanceof Timestamp ? created.toMillis() : null,
+      businessName: clean(settings.get("businessName"), 200),
+      slug: clean(settings.get("slug"), 60),
+      bookingPageOn: settings.exists && settings.get("active") !== false,
+      services: services.data().count,
+      staff: staff.data().count,
+      bookingsLast30Days: recent.data().count,
+      upcomingBookings: upcoming.data().count,
+    };
+  }));
+
+  businesses.sort((a, b) => (b.createdAt ?? 0) - (a.createdAt ?? 0));
+  return { businesses, email: await emailToday(db) };
+});
+
+async function emailToday(db: Firestore): Promise<{ sentToday: number; dailyLimit: number; waiting: number }> {
+  const day = new Date().toISOString().slice(0, 10);
+  const [usage, waiting] = await Promise.all([
+    db.doc(`platformEmailUsage/day-${day}`).get(),
+    db.collection("organizationEmailOutbox").where("status", "==", "pending").count().get(),
+  ]);
+  return { sentToday: Number(usage.get("sent") ?? 0), dailyLimit: EMAIL_FREE_DAILY_LIMIT, waiting: waiting.data().count };
+}

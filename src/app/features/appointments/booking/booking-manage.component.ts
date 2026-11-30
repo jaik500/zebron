@@ -57,7 +57,20 @@ import { SlotPickerComponent } from './slot-picker.component';
               </div>
               <p class="text-lg font-semibold text-slate-900" [class.line-through]="item.status === 'cancelled'">{{ when(item.start) }}</p>
               <p class="mt-1 text-sm text-slate-700">{{ item.serviceName }}@if (item.staffName) { · {{ 'With {0}' | t: [item.staffName] }} }</p>
-              @if (page.business.address) {
+              @if (item.location === 'video') {
+                <p class="mt-1 flex items-center gap-1 text-sm text-slate-600">
+                  <mat-icon class="!h-4 !w-4 text-base" aria-hidden="true">videocam</mat-icon>{{ 'Online' | t }}
+                </p>
+                @if (item.meetingUrl && item.status !== 'cancelled') {
+                  <a mat-flat-button color="primary" class="mt-3" [href]="item.meetingUrl" target="_blank" rel="noopener">
+                    <mat-icon>videocam</mat-icon>{{ 'Join the meeting' | t }}
+                  </a>
+                }
+              } @else if (item.location === 'phone') {
+                <p class="mt-1 flex items-center gap-1 text-sm text-slate-600">
+                  <mat-icon class="!h-4 !w-4 text-base" aria-hidden="true">call</mat-icon>{{ 'By phone: the business will call you.' | t }}
+                </p>
+              } @else if (page.business.address) {
                 <p class="mt-1 text-sm text-slate-500">{{ page.business.address }}</p>
               }
 
@@ -235,7 +248,7 @@ export class BookingManageComponent {
         title: `${item.serviceName} · ${business?.name ?? ''}`,
         start: item.start,
         end: item.end,
-        location: business?.address ?? '',
+        location: item.location === 'video' ? item.meetingUrl : item.location === 'phone' ? this.i18n.t('By phone') : business?.address ?? '',
         description: [item.staffName ? `${this.i18n.t('With')} ${item.staffName}` : '', business?.phone ?? ''].filter(Boolean).join('\n'),
         uid: item.appointmentId,
       }),

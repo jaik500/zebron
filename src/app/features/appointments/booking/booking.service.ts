@@ -32,7 +32,14 @@ export interface BookableService {
   priceCents: number;
   currency: string;
   staffIds: string[];
+  /** Where it happens: at the business, a phone call, or online. */
+  location: ServiceLocation;
+  /** Asked when booking (empty: no question). */
+  question: string;
+  questionRequired: boolean;
 }
+
+export type ServiceLocation = 'in_person' | 'phone' | 'video';
 
 export interface BookingStaff {
   id: string;
@@ -61,6 +68,8 @@ export interface BookingResult {
   serviceName: string;
   staffName: string;
   businessName: string;
+  location: ServiceLocation;
+  meetingUrl: string;
   manageToken: string;
 }
 
@@ -76,6 +85,8 @@ export interface ManagedAppointment {
   staffName: string;
   staffChosen: boolean;
   customerName: string;
+  location: ServiceLocation;
+  meetingUrl: string;
   canChange: boolean;
   canReschedule: boolean;
   /** Why it can't be changed: cancelled, past, cutoff. */
@@ -117,6 +128,7 @@ export class BookingService {
     start: number;
     customer: GuestDetails;
     notes: string;
+    answer: string;
     language: string;
     elapsedMs: number;
   }): Promise<BookingResult> {

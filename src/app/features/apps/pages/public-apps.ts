@@ -176,6 +176,20 @@ export const PUBLIC_APPS: PublicApp[] = [
     keywords: ["ticket", "assistant", "problem", "question"],
   },
   {
+    key: "book-zebron",
+    group: "connect",
+    title: "Book an appointment with Zebron",
+    description: "Choose a time to meet the Zebron team: coaching, resume reviews, help with your account and more. No account needed.",
+    audience: "For anyone who wants to talk with us",
+    action: "Book a time",
+    icon: "event_available",
+    // Zebron's own booking page (its organization's Appointments, booking address "zebron").
+    route: "/book/zebron",
+    featureKey: "appointments",
+    requiresSignIn: false,
+    keywords: ["appointment", "booking", "book", "meeting", "coaching", "resume", "call", "rendez-vous"],
+  },
+  {
     key: "contact",
     group: "connect",
     title: "Contact us",

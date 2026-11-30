@@ -152,4 +152,8 @@ export const FR_APPS: Readonly<Record<string, string>> = {
   "Add more": "Ajouter",
   "Already part of your organization.": "Fait déjà partie de votre organisation.",
   "Your organization's email address on zebron.org: a shared inbox, departmental mailboxes and sending as the organization.": "L’adresse e-mail de votre organisation sur zebron.org : une boîte partagée, des boîtes de service et l’envoi au nom de l’organisation.",
+  "Book an appointment with Zebron": "Prendre rendez-vous avec Zebron",
+  "Choose a time to meet the Zebron team: coaching, resume reviews, help with your account and more. No account needed.": "Choisissez un moment pour rencontrer l’équipe Zebron : accompagnement, révision de CV, aide avec votre compte et plus. Aucun compte nécessaire.",
+  "For anyone who wants to talk with us": "Pour toute personne qui veut nous parler",
+  "Book a time": "Réserver un moment",
 };

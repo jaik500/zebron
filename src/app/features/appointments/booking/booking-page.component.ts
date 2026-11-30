@@ -9,9 +9,10 @@ import { Title } from '@angular/platform-browser';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 
 import { I18nService } from '../../../core/i18n/i18n.service';
+import { AuthService } from '../../../core/services/auth.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { BookingLanguageComponent } from './booking-language.component';
-import { BookingPage, BookingResult, BookingService, BookingStaff, GuestDetails, bookingErrorMessage } from './booking.service';
+import { BookingPage, BookingResult, BookingService, BookingStaff, GuestDetails, ServiceLocation, bookingErrorMessage } from './booking.service';
 import { calendarFile, differentTimeZone, downloadCalendarFile, durationOf, priceOf, whenOf } from './booking-time';
 import { SlotPickerComponent } from './slot-picker.component';
 
@@ -98,7 +99,12 @@ type Step = 'service' | 'staff' | 'time' | 'details' | 'done';
                           @if (service.description) {
                             <p class="mt-0.5 line-clamp-2 text-sm text-slate-600">{{ service.description }}</p>
                           }
-                          <p class="mt-1 text-xs text-slate-500">{{ duration(service.durationMinutes) }}</p>
+                          <p class="mt-1 flex items-center gap-1 text-xs text-slate-500">
+                            {{ duration(service.durationMinutes) }}
+                            @if (service.location !== 'in_person') {
+                              · <mat-icon class="!h-3.5 !w-3.5 text-[14px]" aria-hidden="true">{{ locationIcon(service.location) }}</mat-icon>{{ locationLabel(service.location) | t }}
+                            }
+                          </p>
                         </div>
                         @if (price(service.priceCents, service.currency); as amount) {
                           <span class="shrink-0 text-sm font-semibold text-slate-800">{{ amount }}</span>
@@ -173,9 +179,21 @@ type Step = 'service' | 'staff' | 'time' | 'details' | 'done';
                     <mat-hint>{{ 'We’ll send your confirmation here.' | t }}</mat-hint>
                   </mat-form-field>
                   <mat-form-field appearance="outline">
-                    <mat-label>{{ 'Phone (optional)' | t }}</mat-label>
-                    <input matInput type="tel" name="phone" [(ngModel)]="guest.phone" maxlength="40" autocomplete="tel" />
+                    <mat-label>{{ (phoneRequired() ? 'Phone' : 'Phone (optional)') | t }}</mat-label>
+                    <input matInput type="tel" name="phone" [(ngModel)]="guest.phone" maxlength="40" autocomplete="tel" [required]="phoneRequired()" />
+                    @if (phoneRequired()) {
+                      <mat-hint>{{ 'This appointment is a phone call: we’ll call you at this number.' | t }}</mat-hint>
+                    }
                   </mat-form-field>
+                  @if (selectedService()?.question; as question) {
+                    <mat-form-field appearance="outline">
+                      <mat-label>{{ question }}</mat-label>
+                      <textarea matInput name="answer" [(ngModel)]="answer" rows="2" maxlength="1000" [required]="!!selectedService()?.questionRequired"></textarea>
+                      @if (!selectedService()?.questionRequired) {
+                        <mat-hint>{{ 'Optional' | t }}</mat-hint>
+                      }
+                    </mat-form-field>
+                  }
                   <mat-form-field appearance="outline">
                     <mat-label>{{ 'Notes for the business (optional)' | t }}</mat-label>
                     <textarea matInput name="notes" [(ngModel)]="notes" rows="2" maxlength="500"></textarea>
@@ -214,6 +232,19 @@ type Step = 'service' | 'staff' | 'time' | 'details' | 'done';
                       <div><dt class="text-slate-500">{{ 'With' | t }}</dt><dd class="font-medium text-slate-900">{{ done.staffName }}</dd></div>
                     }
                     <div><dt class="text-slate-500">{{ 'When' | t }}</dt><dd class="font-medium text-slate-900">{{ when(done.start) }}</dd></div>
+                    @if (done.location === 'phone') {
+                      <div><dt class="text-slate-500">{{ 'Where' | t }}</dt><dd class="font-medium text-slate-900">{{ 'By phone: we’ll call you at {0}.' | t: [guest.phone] }}</dd></div>
+                    } @else if (done.location === 'video') {
+                      <div><dt class="text-slate-500">{{ 'Where' | t }}</dt><dd class="font-medium text-slate-900">
+                        @if (done.meetingUrl) {
+                          {{ 'Online' | t }}: <a [href]="done.meetingUrl" target="_blank" rel="noopener" class="break-all text-teal-700 underline">{{ done.meetingUrl }}</a>
+                        } @else {
+                          {{ 'Online: the meeting link will be sent before the appointment.' | t }}
+                        }
+                      </dd></div>
+                    } @else if (page.business.address) {
+                      <div><dt class="text-slate-500">{{ 'Where' | t }}</dt><dd class="font-medium text-slate-900">{{ page.business.address }}</dd></div>
+                    }
                   </dl>
                   <div class="mt-5 flex flex-wrap justify-center gap-2">
                     <button mat-stroked-button type="button" (click)="addToCalendar(done)"><mat-icon>event</mat-icon>{{ 'Add to calendar' | t }}</button>
@@ -233,6 +264,9 @@ type Step = 'service' | 'staff' | 'time' | 'details' | 'done';
               <p class="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-500">{{ 'Your appointment' | t }}</p>
               <p class="font-medium text-slate-900">{{ service.name }}</p>
               <p class="text-slate-600">{{ duration(service.durationMinutes) }}@if (price(service.priceCents, service.currency); as amount) { · {{ amount }} }</p>
+              @if (service.location !== 'in_person') {
+                <p class="mt-1 flex items-center gap-1 text-slate-600"><mat-icon class="!h-4 !w-4 text-base" aria-hidden="true">{{ locationIcon(service.location) }}</mat-icon>{{ locationLabel(service.location) | t }}</p>
+              }
               @if (step() !== 'staff' && staffName()) {
                 <p class="mt-2 text-slate-600">{{ 'With {0}' | t: [staffName()] }}</p>
               }
@@ -268,7 +302,9 @@ export class BookingPageComponent {
 
   protected guest: GuestDetails = { name: '', email: '', phone: '' };
   protected notes = '';
+  protected answer = '';
   private detailsShownAt = 0;
+  private readonly auth = inject(AuthService);
   protected readonly submitting = signal(false);
   protected readonly submitError = signal('');
   protected readonly result = signal<BookingResult | null>(null);
@@ -289,6 +325,7 @@ export class BookingPageComponent {
     }
     return [...groups].map(([category, services]) => ({ category, services }));
   });
+  protected readonly phoneRequired = computed(() => this.selectedService()?.location === 'phone');
   protected readonly otherZone = computed(() => differentTimeZone(this.page()?.business.timeZone ?? ''));
 
   constructor() {
@@ -328,6 +365,12 @@ export class BookingPageComponent {
   }
 
   protected goToDetails(): void {
+    // Signed in: fill in their name and email (they can change them).
+    const account = this.auth.firebaseUser();
+    if (account) {
+      this.guest.name ||= (this.auth.user()?.displayName || account.displayName || '').trim();
+      this.guest.email ||= (account.email || '').trim();
+    }
     this.detailsShownAt = Date.now();
     this.submitError.set('');
     this.step.set('details');
@@ -355,6 +398,7 @@ export class BookingPageComponent {
         start,
         customer: { name: this.guest.name.trim(), email: this.guest.email.trim(), phone: this.guest.phone.trim() },
         notes: this.notes.trim(),
+        answer: this.answer.trim(),
         language: this.i18n.language(),
         elapsedMs: Date.now() - this.detailsShownAt,
       });
@@ -379,6 +423,7 @@ export class BookingPageComponent {
     this.staffId.set('any');
     this.start.set(null);
     this.notes = '';
+    this.answer = '';
     this.step.set('service');
   }
 
@@ -393,12 +438,20 @@ export class BookingPageComponent {
         title: `${done.serviceName} · ${done.businessName}`,
         start: done.start,
         end: done.end,
-        location: business?.address ?? '',
+        location: done.location === 'video' ? done.meetingUrl : done.location === 'phone' ? this.i18n.t('By phone') : business?.address ?? '',
         description: [done.staffName ? `${this.i18n.t('With')} ${done.staffName}` : '', business?.phone ?? ''].filter(Boolean).join('\n'),
         uid: done.appointmentId,
       }),
       'appointment.ics',
     );
+  }
+
+  protected locationIcon(location: ServiceLocation): string {
+    return location === 'phone' ? 'call' : location === 'video' ? 'videocam' : 'storefront';
+  }
+
+  protected locationLabel(location: ServiceLocation): string {
+    return location === 'phone' ? 'By phone' : location === 'video' ? 'Online' : 'In person';
   }
 
   protected when(start: number): string {

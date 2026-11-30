@@ -37,6 +37,12 @@ export interface AppointmentEmailInput {
   customerEmail?: string;
   customerPhone?: string;
   notes?: string;
+  /** Where it happens (default: at the business). */
+  location?: "in_person" | "phone" | "video";
+  meetingUrl?: string;
+  /** The service's booking question and the customer's answer. */
+  question?: string;
+  answer?: string;
 }
 
 /** Emails kept free each day for the rest of the platform. */
@@ -83,7 +89,13 @@ const TEXT = {
     email: "Email",
     notes: "Notes",
     footer: "Sent by Zebron on behalf of {business}. You received this because this email address was used to book.",
+    footerZebron: "Sent by Zebron. You received this because this email address was used to book.",
     bookAgain: "Book again",
+    byPhone: "By phone: {business} will call you at {phone}.",
+    byPhoneBusiness: "By phone: call the customer.",
+    online: "Online",
+    join: "Join the meeting",
+    onlineLater: "Online: the meeting link will be sent before the appointment.",
   },
   fr: {
     confirmed: ["Votre rendez-vous est confirmé", "Votre rendez-vous chez {business} est confirmé."],
@@ -99,7 +111,7 @@ const TEXT = {
     with: "Avec",
     when: "Quand",
     duration: "{0} min",
-    where: "Adresse",
+    where: "Où",
     phone: "Téléphone",
     manage: "Annuler ou modifier votre rendez-vous",
     cutoff: "Les modifications en ligne sont possibles jusqu'à {0} heures avant le rendez-vous. Ensuite, veuillez appeler l'entreprise.",
@@ -107,7 +119,13 @@ const TEXT = {
     email: "Courriel",
     notes: "Notes",
     footer: "Envoyé par Zebron au nom de {business}. Vous recevez ce courriel parce que cette adresse a servi à réserver.",
+    footerZebron: "Envoyé par Zebron. Vous recevez ce courriel parce que cette adresse a servi à réserver.",
     bookAgain: "Réserver de nouveau",
+    byPhone: "Par téléphone : {business} vous appellera au {phone}.",
+    byPhoneBusiness: "Par téléphone : appelez le client.",
+    online: "En ligne",
+    join: "Rejoindre la réunion",
+    onlineLater: "En ligne : le lien de la réunion sera envoyé avant le rendez-vous.",
   },
 } as const;
 
@@ -122,7 +140,7 @@ function escapeHtml(value: string): string {
 export function buildAppointmentEmail(input: AppointmentEmailInput): { subject: string; text: string; html: string } {
   // Business notices are in the business's language; the rest in the guest's.
   const words = TEXT[input.language];
-  const values = { business: input.businessName, customer: input.customerName, name: input.customerName };
+  const values = { business: input.businessName, customer: input.customerName, name: input.customerName, phone: input.customerPhone ?? "" };
   const [subjectTemplate, introTemplate] = words[input.kind];
   const subject = `${fill(subjectTemplate, values)} · ${input.businessName}`.slice(0, 200);
   const intro = fill(introTemplate, values);
@@ -134,18 +152,21 @@ export function buildAppointmentEmail(input: AppointmentEmailInput): { subject: 
     [words.service, `${input.serviceName} (${words.duration.replace("{0}", String(input.durationMinutes))})`],
     ...(input.staffName ? [[words.with, input.staffName] as [string, string]] : []),
     [words.when, when],
-    ...(!forBusiness && input.businessAddress ? [[words.where, input.businessAddress] as [string, string]] : []),
+    ...whereRows(input, words, values, forBusiness, cancelled),
     ...(!forBusiness && input.businessPhone ? [[words.phone, input.businessPhone] as [string, string]] : []),
     ...(forBusiness ? [
       [words.customer, input.customerName] as [string, string],
       ...(input.customerEmail ? [[words.email, input.customerEmail] as [string, string]] : []),
       ...(input.customerPhone ? [[words.phone, input.customerPhone] as [string, string]] : []),
       ...(input.notes ? [[words.notes, input.notes] as [string, string]] : []),
+      ...(input.question && input.answer ? [[input.question, input.answer] as [string, string]] : []),
     ] : []),
   ];
+  const joinUrl = !cancelled && input.location === "video" && input.meetingUrl ? input.meetingUrl : "";
   const showManage = !forBusiness && !cancelled && !!input.manageUrl;
   const cutoff = showManage && input.cancellationCutoffHours ? words.cutoff.replace("{0}", String(input.cancellationCutoffHours)) : "";
-  const footer = forBusiness ? "" : fill(words.footer, values);
+  // Zebron's own bookings: no "on behalf of Zebron".
+  const footer = forBusiness ? "" : /^zebron\b/i.test(input.businessName.trim()) ? words.footerZebron : fill(words.footer, values);
 
   const text = [
     forBusiness ? "" : fill(words.hello, values),
@@ -153,6 +174,7 @@ export function buildAppointmentEmail(input: AppointmentEmailInput): { subject: 
     "",
     ...rows.map(([label, value]) => `${label}: ${value}`),
     "",
+    joinUrl ? `${words.join}: ${joinUrl}` : "",
     showManage ? `${words.manage}: ${input.manageUrl}` : "",
     cutoff,
     "",
@@ -169,6 +191,7 @@ ${forBusiness ? "" : `<p style="margin:0 0 12px">${escapeHtml(fill(words.hello, 
 <table role="presentation" style="width:100%;border-collapse:collapse;font-size:14px">
 ${rows.map(([label, value]) => `<tr><td style="padding:6px 12px 6px 0;color:#52606d;vertical-align:top;white-space:nowrap">${escapeHtml(label)}</td><td style="padding:6px 0;font-weight:bold${cancelled ? ";text-decoration:line-through" : ""}">${escapeHtml(value)}</td></tr>`).join("\n")}
 </table>
+${joinUrl ? `<p style="margin:24px 0 0"><a href="${escapeHtml(joinUrl)}" style="display:inline-block;background:#1d4ed8;color:#ffffff;text-decoration:none;padding:10px 18px;border-radius:8px;font-weight:bold">${escapeHtml(words.join)}</a></p>` : ""}
 ${showManage ? `<p style="margin:24px 0 8px"><a href="${escapeHtml(input.manageUrl ?? "")}" style="display:inline-block;background:#0f766e;color:#ffffff;text-decoration:none;padding:10px 18px;border-radius:8px;font-weight:bold">${escapeHtml(words.manage)}</a></p>` : ""}
 ${cutoff ? `<p style="margin:8px 0 0;font-size:12px;color:#52606d">${escapeHtml(cutoff)}</p>` : ""}
 </div></div>
@@ -176,6 +199,20 @@ ${footer ? `<p style="font-size:11px;color:#7b8794;margin:16px 4px 0">${escapeHt
 </div></body></html>`;
 
   return { subject, text, html };
+}
+
+type Words = (typeof TEXT)["en"] | (typeof TEXT)["fr"];
+
+/** The "Where" row: the business's address, a phone call, or online. */
+function whereRows(input: AppointmentEmailInput, words: Words, values: Record<string, string>, forBusiness: boolean, cancelled: boolean): [string, string][] {
+  if (input.location === "phone") {
+    return [[words.where, forBusiness ? words.byPhoneBusiness : fill(words.byPhone, values)]];
+  }
+  if (input.location === "video") {
+    if (forBusiness || cancelled) return [[words.where, words.online]];
+    return [[words.where, input.meetingUrl ? `${words.online}: ${input.meetingUrl}` : words.onlineLater]];
+  }
+  return !forBusiness && input.businessAddress ? [[words.where, input.businessAddress]] : [];
 }
 
 /** The outbox record for one email (the outbox worker sends it). */

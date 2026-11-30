@@ -1140,6 +1140,11 @@ protected readonly dashboardCards = computed<DashboardCard[]>(() => {
       return ['/partner/org', this.organizationStore.selectedOrganizationId(), 'knowledge', 'manage'];
     }
 
+    // Appointments: managers and above set up online booking.
+    if (card.id === 'appointments' && this.access.isManagerOrAbove()) {
+      return ['/partner/org', this.organizationStore.selectedOrganizationId(), 'appointments', 'settings'];
+    }
+
     // Blog: managers and above review and publish posts.
     if (card.id === 'blog' && this.access.isManagerOrAbove()) {
       return ['/partner/org', this.organizationStore.selectedOrganizationId(), 'blog', 'manage'];

@@ -2746,6 +2746,7 @@ export {
   cancelManagedAppointment,
   getAppointmentAvailability,
   getAppointmentSetup,
+  getAppointmentsOverview,
   getBookingPage,
   getManagedAppointment,
   rescheduleManagedAppointment,

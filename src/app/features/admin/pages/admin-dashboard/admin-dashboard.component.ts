@@ -1257,6 +1257,13 @@ export class AdminDashboardComponent {
       icon: 'menu_book',
     },
     {
+      title: 'Online booking',
+      description: 'Organizations taking appointments (Zebron included): booking pages, bookings, daily email use. Review new businesses and suspend spam.',
+      route: '/admin/appointments',
+      actionLabel: 'View online booking',
+      icon: 'event_available',
+    },
+    {
       title: 'Learning activity',
       description: 'Live: who is learning across Zebron and every organization. Course progress, tests and exams, certificates.',
       route: '/admin/learning-activity',

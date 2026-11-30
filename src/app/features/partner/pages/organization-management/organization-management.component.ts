@@ -1218,6 +1218,15 @@ export class OrganizationManagementComponent implements OnInit {
         route: [...base, 'knowledge', 'manage'],
       });
     }
+    if (this.access.isManagerOrAbove() && active('appointments')) {
+      items.push({
+        id: 'appointments',
+        icon: 'event_available',
+        title: 'Online booking',
+        description: 'Your booking page, opening hours, services and staff.',
+        route: [...base, 'appointments', 'settings'],
+      });
+    }
     if (this.access.isManagerOrAbove() && active('blog')) {
       items.push({
         id: 'blog',
