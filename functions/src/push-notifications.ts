@@ -35,6 +35,9 @@ import { HttpsError, onCall } from "firebase-functions/v2/https";
  *   getNotificationSettings()                 saveNotificationSettings({ push?, whatsappNumber? })
  *   sendTestPush()
  *   pushOnChatMessage (communityConversations/{id}/messages/{id} created)
+ *   pushOnCommunityComment (communityPosts/{postId}/comments/{id} created): writes the
+ *     Community bell notifications for the post's author ("comment") and, for a reply, the
+ *     parent comment's author ("reply"); the browser never wrote those
  *   pushOnCommunityNotification (communityNotifications/{id} created: comment, reply, mention)
  *   pushOnContactMessage (contactMessages/{id} created: Zebron administrators)
  */
@@ -289,11 +292,64 @@ export const pushOnCommunityNotification = onDocumentCreated(
     const postId = clean(item.postId, 128);
     await sendPush([recipient], {
       category: "community",
-      title: clean(item.actorDisplayName, 80) || "Community",
+      title: "Zebron Community",
       body: clean(item.message, 200),
       url: route.startsWith("/") ? route : postId && safeId(postId) ? `/community/post/${postId}` : "/community/notifications",
       tag: postId ? `community-${postId}` : undefined,
     });
+  },
+);
+
+/**
+ * A new comment: tell the post's author, and the author of the comment it
+ * replies to, in the Community bell (communityNotifications). Writing those
+ * notifications fires pushOnCommunityNotification, which sends the push.
+ */
+export const pushOnCommunityComment = onDocumentCreated(
+  { region: REGION, document: "communityPosts/{postId}/comments/{commentId}" },
+  async (event) => {
+    const comment = event.data?.data();
+    if (!comment || clean(comment.status) === "deleted") return;
+    const { postId, commentId } = event.params;
+    const actorId = clean(comment.authorId, 128);
+    const author = (comment.author ?? {}) as Record<string, unknown>;
+    const actorName = clean(author.displayName, 80) || "A member";
+    const excerpt = clean(comment.content, 120);
+    const post = (await db().doc(`communityPosts/${postId}`).get()).data();
+    if (!post) return;
+    const organizationId = clean(post.organizationId, 128);
+    const route = organizationId ? `/partner/org/${organizationId}/community/post/${postId}` : `/community/post/${postId}`;
+
+    const recipients = new Map<string, { type: "comment" | "reply"; message: string }>();
+    const parentId = clean(comment.parentCommentId, 128);
+    if (parentId && safeId(parentId)) {
+      const parent = (await db().doc(`communityPosts/${postId}/comments/${parentId}`).get()).data();
+      const parentAuthor = clean(parent?.authorId, 128);
+      if (parentAuthor && parentAuthor !== actorId) {
+        recipients.set(parentAuthor, { type: "reply", message: `${actorName} replied to your comment: “${excerpt}”` });
+      }
+    }
+    const postAuthor = clean(post.authorId, 128);
+    if (postAuthor && postAuthor !== actorId && !recipients.has(postAuthor)) {
+      recipients.set(postAuthor, { type: "comment", message: `${actorName} commented on your post: “${excerpt}”` });
+    }
+
+    await Promise.all([...recipients].map(([recipientId, item]) => db().collection("communityNotifications").add({
+      recipientId,
+      actorId,
+      actorDisplayName: actorName,
+      actorPhotoUrl: clean(author.photoUrl, 2048) || null,
+      type: item.type,
+      message: item.message,
+      postId,
+      commentId,
+      route,
+      // Deleted automatically after 180 days (TTL), like the browser's notifications.
+      expireAt: Timestamp.fromMillis(Date.now() + 180 * 24 * 3600 * 1000),
+      read: false,
+      createdAt: Timestamp.now(),
+      readAt: null,
+    }).catch((error: unknown) => logger.warn("Could not write a Community notification.", { error, postId }))));
   },
 );
 

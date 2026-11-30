@@ -365,4 +365,6 @@ export const FR_COMMON: Readonly<Record<string, string>> = {
   '{0} invited you to join them on Zebron. Accept here (sign in or create an account with {1}):': '{0} vous invite à les rejoindre sur Zebron. Acceptez ici (connectez-vous ou créez un compte avec {1}) :',
   'Post it to your WhatsApp group': 'Publiez-la dans votre groupe WhatsApp',
   'WhatsApp': 'WhatsApp',
+  'Hide details': 'Masquer les détails',
+  'Show details': 'Afficher les détails',
 };

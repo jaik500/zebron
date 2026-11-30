@@ -16,8 +16,9 @@ import { NotificationSettings, PushCategory, PushNotificationService } from './p
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FormsModule, MatIconModule, TranslatePipe],
   template: `
-    <section class="mt-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-      <div class="flex flex-wrap items-center gap-3">
+    <section class="mt-4 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <!-- Header: tinted, with the hide/show toggle -->
+      <div class="flex flex-wrap items-center gap-3 bg-teal-50/70 px-4 py-3" [class.border-b]="showDetails()" [class.border-teal-100]="showDetails()">
         <mat-icon class="text-slate-500" aria-hidden="true">phone_iphone</mat-icon>
         <div class="min-w-0 flex-1">
           <p class="font-semibold text-slate-900">{{ 'Phone notifications' | t }}</p>
@@ -48,10 +49,15 @@ import { NotificationSettings, PushCategory, PushNotificationService } from './p
             </button>
           </div>
         }
+        <button type="button" (click)="toggleDetails()" class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-800"
+          [attr.aria-expanded]="showDetails()" aria-controls="zb-notification-details"
+          [attr.aria-label]="(showDetails() ? 'Hide details' : 'Show details') | t" [title]="(showDetails() ? 'Hide details' : 'Show details') | t">
+          <mat-icon aria-hidden="true">{{ showDetails() ? 'expand_less' : 'expand_more' }}</mat-icon>
+        </button>
       </div>
 
-      @if (settings(); as current) {
-        <div class="mt-4 border-t border-slate-100 pt-3">
+      @if (showDetails() && settings(); as current) {
+        <div id="zb-notification-details" class="px-4 pt-3">
           <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">{{ 'Notify me about' | t }}</p>
           <ul class="mt-1 divide-y divide-slate-100">
             @for (category of categories; track category.key) {
@@ -73,7 +79,7 @@ import { NotificationSettings, PushCategory, PushNotificationService } from './p
           </ul>
         </div>
 
-        <div class="mt-3 border-t border-slate-100 pt-3">
+        <div class="mx-4 mb-4 mt-3 border-t border-slate-100 pt-3">
           <label for="zb-whatsapp" class="text-sm font-medium text-slate-900">{{ 'WhatsApp number (optional)' | t }}</label>
           <p class="text-xs text-slate-500">{{ 'Lets Zebron Support and your organizations’ support teams reply to your requests on WhatsApp. Only they see it.' | t }}</p>
           <form class="mt-2 flex flex-wrap gap-2" (ngSubmit)="saveWhatsApp()">
@@ -92,6 +98,8 @@ export class NotificationSettingsComponent implements OnInit {
 
   protected readonly settings = signal<NotificationSettings | null>(null);
   protected readonly busy = signal(false);
+  /** The switches and WhatsApp number: shown or hidden, remembered on this device. */
+  protected readonly showDetails = signal(readShowDetails());
   protected whatsapp = '';
 
   protected readonly categories: { key: PushCategory; icon: string; label: string; hint: string }[] = [
@@ -158,6 +166,16 @@ export class NotificationSettingsComponent implements OnInit {
     });
   }
 
+  protected toggleDetails(): void {
+    const show = !this.showDetails();
+    this.showDetails.set(show);
+    try {
+      localStorage.setItem(DETAILS_KEY, show ? 'shown' : 'hidden');
+    } catch {
+      // Private browsing: just not remembered.
+    }
+  }
+
   private async run(action: () => Promise<void>): Promise<void> {
     this.busy.set(true);
     try {
@@ -168,5 +186,16 @@ export class NotificationSettingsComponent implements OnInit {
     } finally {
       this.busy.set(false);
     }
+  }
+}
+
+const DETAILS_KEY = 'zb-notification-details';
+
+function readShowDetails(): boolean {
+  try {
+    // Hidden until the person opens them (then remembered on this device).
+    return typeof localStorage !== 'undefined' && localStorage.getItem(DETAILS_KEY) === 'shown';
+  } catch {
+    return false;
   }
 }
