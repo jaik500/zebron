@@ -13,6 +13,9 @@ export interface ContactSubmission {
   subject: string;
   message: string;
 
+  /** Optional WhatsApp number with country code (lets Zebron reply on WhatsApp). */
+  whatsapp?: string;
+
   /**
    * Honeypot field used to reduce simple bot submissions.
    *

@@ -31,6 +31,9 @@ export interface ContactMessage {
 
   submittedBy?: string;
 
+  /** WhatsApp number (digits with country code) the sender gave, for "Reply on WhatsApp". */
+  whatsapp?: string;
+
   /** Platform mailbox (support, billing...); missing means General (contact@). */
   mailboxId?: string;
 

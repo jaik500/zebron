@@ -31,6 +31,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 import { I18nService } from '../../../../core/i18n/i18n.service';
 import { MailComposerComponent, MailReaderComponent } from './shared/mail-popups';
+import { whatsappToUrl } from '../../../../shared/whatsapp/whatsapp-share';
 import {
   PLATFORM_GENERAL_MAILBOX,
   PLATFORM_MAILBOX_NAMES,
@@ -399,6 +400,12 @@ type ComposeMode = 'none' | 'reply' | 'forward' | 'unread';
                         <mat-icon class="!m-0 !h-[18px] !w-[18px] !text-[18px]">reply</mat-icon>
                         {{ 'Reply' | t }}
                       </button>
+                      @if (msg.whatsapp) {
+                        <a [href]="whatsappReply(msg)" target="_blank" rel="noopener" class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#25D366] px-3 text-sm font-semibold text-[#128C7E] hover:bg-emerald-50" [title]="'Reply on WhatsApp' | t">
+                          <mat-icon class="!m-0 !h-[18px] !w-[18px] !text-[18px]">chat</mat-icon>
+                          <span class="max-sm:hidden">{{ 'WhatsApp' | t }}</span>
+                        </a>
+                      }
                       <button type="button" (click)="forwardMessage(msg)" class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100" [attr.aria-label]="'Forward' | t" [title]="'Forward' | t">
                         <mat-icon class="!m-0 !h-[18px] !w-[18px] !text-[18px]">forward</mat-icon>
                       </button>
@@ -737,7 +744,14 @@ type ComposeMode = 'none' | 'reply' | 'forward' | 'unread';
         (archive)="archiveMessage(msg)"
         (unarchive)="unarchiveMessage(msg)"
         (delete)="deleteMessage(msg)"
-      />
+      >
+        @if (msg.whatsapp) {
+          <a [href]="whatsappReply(msg)" target="_blank" rel="noopener" class="mt-4 inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#25D366] px-3 text-sm font-semibold text-[#128C7E] hover:bg-emerald-50">
+            <mat-icon class="!m-0 !h-[18px] !w-[18px] !text-[18px]">chat</mat-icon>
+            {{ 'Reply on WhatsApp' | t }} (+{{ msg.whatsapp }})
+          </a>
+        }
+      </app-mail-reader>
     }
 
     <!-- =========================================================
@@ -1047,6 +1061,12 @@ export class ContactMailboxComponent implements OnInit, OnDestroy {
 
   /** The message being replied to (the reader is closed while composing). */
   private replyTarget: ContactMessage | null = null;
+
+  /** WhatsApp with the start of a reply (the sender gave their number on the contact form). */
+  protected whatsappReply(message: ContactMessage): string {
+    const greeting = this.i18n.t('Hello {0}, about your message to Zebron ({1}):', [message.name || '', message.subject || '']);
+    return whatsappToUrl(message.whatsapp ?? '', `${greeting} `);
+  }
   /**
    * Number of new messages.
    */

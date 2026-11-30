@@ -340,6 +340,30 @@ import { MatInputModule } from '@angular/material/input';
                 </div>
 
                 <!-- =================================================
+                     WhatsApp (optional)
+                     ================================================= -->
+                <div>
+                  <mat-form-field appearance="outline" class="zb-field">
+                    <mat-label>WhatsApp number (optional)</mat-label>
+                    <input
+                      matInput
+                      id="whatsapp"
+                      type="tel"
+                      inputmode="tel"
+                      formControlName="whatsapp"
+                      autocomplete="tel"
+                      maxlength="30"
+                      placeholder="+1 514 555 0101"
+                    />
+                    @if (invalid('whatsapp')) {
+                      <mat-error>Enter your number with its country code, for example +1 514 555 0101.</mat-error>
+                    } @else {
+                      <mat-hint>Add it if you'd like us to reply on WhatsApp. We always reply by email too.</mat-hint>
+                    }
+                  </mat-form-field>
+                </div>
+
+                <!-- =================================================
                      Message
                      ================================================= -->
                 <div>
@@ -502,6 +526,9 @@ export class ContactComponent {
 
     message: ['', [Validators.required, Validators.maxLength(5000)]],
 
+    /** Optional: digits with country code (+, spaces, dashes and brackets allowed). */
+    whatsapp: ['', [Validators.maxLength(30), Validators.pattern(/^\s*(\+|00)?[\d\s().-]{8,25}\s*$/)]],
+
     /**
      * Honeypot field.
      *
@@ -546,6 +573,7 @@ export class ContactComponent {
         email: value.email.trim(),
         subject: value.subject.trim(),
         message: value.message.trim(),
+        ...(value.whatsapp.trim() ? { whatsapp: value.whatsapp.trim() } : {}),
         website: '',
         elapsedMs: Date.now() - this.formOpenedAt,
       });

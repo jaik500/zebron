@@ -375,4 +375,5 @@ export const FR_COMMON: Readonly<Record<string, string>> = {
   'Organization settings.': 'Paramètres de l’organisation.',
   'Profile, owner, invitations and configuration steps.': 'Profil, propriétaire, invitations et étapes de configuration.',
   'Send an invitation by email (and share it on WhatsApp).': 'Envoyez une invitation par courriel (et partagez-la sur WhatsApp).',
+  'Hello {0}, about your message to Zebron ({1}):': 'Bonjour {0}, au sujet de votre message à Zebron ({1}) :',
 };

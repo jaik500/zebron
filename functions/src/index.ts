@@ -45,6 +45,7 @@ import { tooFastToBeHuman, visitorKey, withinHourlyLimit } from "./form-guard";
 import { platformMailboxSender } from "./inbound-email";
 import { isPlatformAdministrator } from "./platform-admin-authorization";
 import { isPlatformAdminProfile } from "./user-claims";
+import { cleanWhatsAppNumber, whatsappNumberOf } from "./push-notifications";
 
 
 /**
@@ -985,6 +986,7 @@ export const submitContactMessage = onCall(
       message?: unknown;
       website?: unknown;
       elapsedMs?: unknown;
+      whatsapp?: unknown;
     };
 
     /**
@@ -1085,6 +1087,20 @@ export const submitContactMessage = onCall(
     const submittedBy = request.auth?.uid;
 
     /**
+     * Optional WhatsApp number (Admin → Contact shows "Reply on WhatsApp").
+     * Signed-in people who saved one on their Notifications page get it
+     * without typing it again.
+     */
+    const whatsappRaw = typeof data.whatsapp === "string" ? data.whatsapp.trim().slice(0, 30) : "";
+    let whatsapp = cleanWhatsAppNumber(whatsappRaw);
+    if (whatsappRaw && !whatsapp) {
+      throw new HttpsError("invalid-argument", "Enter your WhatsApp number with its country code, for example +1 514 555 0101.");
+    }
+    if (!whatsapp && submittedBy) {
+      whatsapp = await whatsappNumberOf(submittedBy).catch(() => "");
+    }
+
+    /**
      * Build the Firestore document without
      * undefined values.
      */
@@ -1101,6 +1117,10 @@ export const submitContactMessage = onCall(
 
     if (submittedBy) {
       contactMessage["submittedBy"] = submittedBy;
+    }
+
+    if (whatsapp) {
+      contactMessage["whatsapp"] = whatsapp;
     }
 
     /**
