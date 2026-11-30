@@ -29,19 +29,22 @@ type StatusKey = 'live' | 'not_set_up' | 'page_off' | 'booking_off' | 'suspended
   template: `
     <main class="mt-16 min-h-screen bg-slate-50 pb-12">
       <header class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">
-        <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-3 px-4 py-4 sm:px-6">
-          <a routerLink="/admin" class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/90 hover:bg-white/15" aria-label="Admin dashboard" title="Admin dashboard">
+        <div class="mx-auto flex max-w-6xl items-center gap-2 px-3 py-2.5 sm:flex-wrap sm:gap-3 sm:px-6 sm:py-4">
+          <a routerLink="/admin" class="hidden h-9 w-9 sm:inline-flex shrink-0 items-center justify-center rounded-lg text-white/90 hover:bg-white/15" aria-label="Admin dashboard" title="Admin dashboard">
             <mat-icon aria-hidden="true">arrow_back</mat-icon>
           </a>
           <div class="min-w-0 flex-1">
-            <h1 class="text-xl font-semibold">Online booking</h1>
-            <p class="text-sm text-white/85">Organizations using Appointments, their booking pages and bookings. Review new businesses and suspend spam.</p>
+            <h1 class="truncate text-lg font-semibold sm:text-xl">Online booking</h1>
+            <p class="hidden text-sm text-white/85 sm:block">Organizations using Appointments, their booking pages and bookings. Review new businesses and suspend spam.</p>
           </div>
-          <button type="button" (click)="openAdd()" class="inline-flex h-9 items-center gap-1.5 rounded-lg bg-white px-3 text-sm font-semibold text-teal-900 hover:bg-teal-50">
-            <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">add</mat-icon>Add online booking
+          <!-- On phones: icons only (the labels stay for screen readers) -->
+          <button type="button" (click)="openAdd()" aria-label="Add online booking" title="Add online booking"
+            class="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg bg-white px-2 text-sm font-semibold text-teal-900 hover:bg-teal-50 sm:px-3">
+            <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">add</mat-icon><span class="max-sm:hidden">Add online booking</span>
           </button>
-          <button type="button" (click)="load()" class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/40 px-3 text-sm font-semibold hover:bg-white/15">
-            <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">refresh</mat-icon>Refresh
+          <button type="button" (click)="load()" aria-label="Refresh" title="Refresh"
+            class="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-white/40 px-2 text-sm font-semibold hover:bg-white/15 sm:px-3">
+            <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">refresh</mat-icon><span class="max-sm:hidden">Refresh</span>
           </button>
         </div>
       </header>
@@ -99,38 +102,42 @@ type StatusKey = 'live' | 'not_set_up' | 'page_off' | 'booking_off' | 'suspended
           }
 
           <!-- Totals (for the businesses shown) -->
-          <section class="mb-4 grid grid-cols-2 gap-3 md:grid-cols-4">
+          <!-- One compact row of four on phones (short labels), larger tiles from sm up -->
+          <section class="mb-3 grid grid-cols-4 gap-1.5 sm:mb-4 sm:grid-cols-2 sm:gap-3 md:grid-cols-4">
             <button type="button" (click)="status.set(status() === 'live' ? 'all' : 'live')"
-              class="rounded-xl border bg-white p-4 text-left transition hover:border-teal-500"
+              class="rounded-lg border bg-white px-2 py-1.5 text-left transition hover:border-teal-500 sm:rounded-xl sm:p-4"
               [class]="status() === 'live' ? 'border-teal-600 ring-1 ring-teal-600' : 'border-slate-200'"
               [attr.aria-pressed]="status() === 'live'" title="Show only businesses taking bookings">
-              <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Businesses</p>
-              <p class="mt-1 text-2xl font-semibold text-slate-900">{{ shown().length }}@if (shown().length !== data.businesses.length) { <span class="text-base font-normal text-slate-500"> of {{ data.businesses.length }}</span> }</p>
-              <p class="text-xs text-slate-500">{{ live() }} taking bookings</p>
+              <p class="truncate text-[10px] font-semibold uppercase tracking-wide text-slate-500 sm:text-xs">Businesses</p>
+              <p class="text-lg font-semibold leading-tight text-slate-900 sm:mt-1 sm:text-2xl">{{ shown().length }}@if (shown().length !== data.businesses.length) { <span class="text-xs font-normal text-slate-500 sm:text-base"> / {{ data.businesses.length }}</span> }</p>
+              <p class="hidden text-xs text-slate-500 sm:block">{{ live() }} taking bookings</p>
             </button>
-            <div class="rounded-xl border border-slate-200 bg-white p-4">
-              <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Bookings, last 30 days</p>
-              <p class="mt-1 text-2xl font-semibold text-slate-900">{{ totalRecent() }}</p>
+            <div class="rounded-lg border border-slate-200 bg-white px-2 py-1.5 sm:rounded-xl sm:p-4" title="Bookings made in the last 30 days">
+              <p class="truncate text-[10px] font-semibold uppercase tracking-wide text-slate-500 sm:text-xs"><span class="sm:hidden">30 days</span><span class="max-sm:hidden">Bookings, last 30 days</span></p>
+              <p class="text-lg font-semibold leading-tight text-slate-900 sm:mt-1 sm:text-2xl">{{ totalRecent() }}</p>
             </div>
-            <div class="rounded-xl border border-slate-200 bg-white p-4">
-              <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Upcoming bookings</p>
-              <p class="mt-1 text-2xl font-semibold text-slate-900">{{ totalUpcoming() }}</p>
+            <div class="rounded-lg border border-slate-200 bg-white px-2 py-1.5 sm:rounded-xl sm:p-4" title="Upcoming bookings">
+              <p class="truncate text-[10px] font-semibold uppercase tracking-wide text-slate-500 sm:text-xs"><span class="sm:hidden">Upcoming</span><span class="max-sm:hidden">Upcoming bookings</span></p>
+              <p class="text-lg font-semibold leading-tight text-slate-900 sm:mt-1 sm:text-2xl">{{ totalUpcoming() }}</p>
             </div>
-            <div class="rounded-xl border bg-white p-4" [class]="emailShare() >= 0.8 ? 'border-amber-300' : 'border-slate-200'">
-              <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Emails today (all of Zebron)</p>
-              <p class="mt-1 text-2xl font-semibold" [class]="emailShare() >= 0.8 ? 'text-amber-700' : 'text-slate-900'">{{ data.email.sentToday }} / {{ data.email.dailyLimit }}</p>
-              <p class="text-xs text-slate-500">{{ data.email.waiting }} waiting to send</p>
+            <div class="rounded-lg border bg-white px-2 py-1.5 sm:rounded-xl sm:p-4" [class]="emailShare() >= 0.8 ? 'border-amber-300' : 'border-slate-200'"
+              [title]="'Emails sent today by all of Zebron; ' + data.email.waiting + ' waiting to send'">
+              <p class="truncate text-[10px] font-semibold uppercase tracking-wide text-slate-500 sm:text-xs"><span class="sm:hidden">Emails</span><span class="max-sm:hidden">Emails today (all of Zebron)</span></p>
+              <p class="text-lg font-semibold leading-tight sm:mt-1 sm:text-2xl" [class]="emailShare() >= 0.8 ? 'text-amber-700' : 'text-slate-900'">{{ data.email.sentToday }}<span class="text-xs font-normal text-slate-500 sm:text-2xl sm:font-semibold sm:text-current">/{{ data.email.dailyLimit }}</span></p>
+              <p class="hidden text-xs text-slate-500 sm:block">{{ data.email.waiting }} waiting to send</p>
             </div>
           </section>
 
           <!-- Filters -->
           <section class="mb-3 flex flex-col gap-2 lg:flex-row lg:items-center">
-            <label class="flex min-w-0 flex-1 items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-1.5 focus-within:border-teal-600">
+            <label class="flex min-w-0 items-center gap-2 lg:flex-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 focus-within:border-teal-600">
               <mat-icon class="text-slate-400" aria-hidden="true">search</mat-icon>
               <input type="search" class="min-w-0 flex-1 bg-transparent text-sm outline-none" placeholder="Search business, organization or booking address"
                 [ngModel]="search()" (ngModelChange)="search.set($event)" aria-label="Search businesses" />
             </label>
-            <div class="flex flex-wrap gap-1.5" role="group" aria-label="Status">
+            <!-- Status buttons, with the dropdowns on the same line to their right -->
+            <div class="flex min-w-0 items-center gap-2">
+            <div class="flex min-w-0 flex-1 flex-wrap gap-1.5" role="group" aria-label="Status">
               @for (option of statusOptions(); track option.key) {
                 <button type="button" (click)="status.set(option.key)" [attr.aria-pressed]="status() === option.key"
                   class="rounded-full border px-3 py-1 text-xs font-semibold transition"
@@ -139,22 +146,23 @@ type StatusKey = 'live' | 'not_set_up' | 'page_off' | 'booking_off' | 'suspended
                 </button>
               }
             </div>
-            <div class="flex items-center gap-2">
-              <select class="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm" [ngModel]="activity()" (ngModelChange)="activity.set($event)" aria-label="Activity">
+            <div class="ml-auto flex shrink-0 items-center gap-1.5 sm:gap-2">
+              <select class="max-w-[8.5rem] rounded-lg border border-slate-300 bg-white px-1.5 py-1 text-xs sm:max-w-none sm:px-2 sm:py-1.5 sm:text-sm" [ngModel]="activity()" (ngModelChange)="activity.set($event)" aria-label="Activity">
                 <option value="all">Any activity</option>
                 <option value="booked">Bookings in last 30 days</option>
                 <option value="none">No bookings in 30 days</option>
                 <option value="new">Joined in last 30 days</option>
               </select>
-              <select class="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm" [ngModel]="sort()" (ngModelChange)="sort.set($event)" aria-label="Sort">
+              <select class="max-w-[8.5rem] rounded-lg border border-slate-300 bg-white px-1.5 py-1 text-xs sm:max-w-none sm:px-2 sm:py-1.5 sm:text-sm" [ngModel]="sort()" (ngModelChange)="sort.set($event)" aria-label="Sort">
                 <option value="newest">Newest first</option>
                 <option value="recent">Most bookings (30 days)</option>
                 <option value="upcoming">Most upcoming</option>
                 <option value="name">Name A–Z</option>
               </select>
               @if (filtering()) {
-                <button mat-button type="button" (click)="resetFilters()">Clear</button>
+                <button type="button" class="rounded px-1.5 text-xs font-semibold text-teal-700 hover:underline sm:text-sm" (click)="resetFilters()">Clear</button>
               }
+            </div>
             </div>
           </section>
           <zb-filter-chips [shown]="shown().length" [total]="data.businesses.length" [hint]="false" />
@@ -165,15 +173,15 @@ type StatusKey = 'live' | 'not_set_up' | 'page_off' | 'booking_off' | 'suspended
               <span>Business</span><span>Booking page</span><span class="text-right">30 days</span><span class="text-right">Upcoming</span><span>Status</span><span></span>
             </div>
             @for (item of shown(); track item.organizationId) {
-              <div class="grid grid-cols-[minmax(0,1fr)_44px] gap-x-3 gap-y-1 border-t border-slate-100 px-4 py-3 text-sm md:grid-cols-[minmax(0,2fr)_minmax(0,1.2fr)_90px_90px_110px_44px] md:items-center">
+              <div class="grid grid-cols-[minmax(0,1fr)_36px] items-center gap-x-2 gap-y-0.5 border-t border-slate-100 px-3 py-2 text-sm md:grid-cols-[minmax(0,2fr)_minmax(0,1.2fr)_90px_90px_110px_44px] md:gap-x-3 md:px-4 md:py-3">
                 <div class="min-w-0">
                   <p class="truncate font-medium text-slate-900">{{ item.businessName || item.organizationName }}</p>
                   <p class="truncate text-xs text-slate-500">
-                    <span [zbFilterValue]="{ field: 'organization', fieldLabel: 'Organization', value: item.organizationName }">{{ item.organizationName }}</span>@if (item.createdAt) { · joined {{ item.createdAt | date: 'mediumDate' }} }
+                    <span [zbFilterValue]="{ field: 'organization', fieldLabel: 'Organization', value: item.organizationName }">{{ item.organizationName }}</span><span class="max-md:hidden">@if (item.createdAt) { · joined {{ item.createdAt | date: 'mediumDate' }} }</span>
                     · {{ item.services }} services · {{ item.staff }} staff
                   </p>
                 </div>
-                <div class="order-last col-span-2 min-w-0 md:order-none md:col-span-1">
+                <div class="hidden min-w-0 md:block">
                   @if (item.slug) {
                     <a [href]="'/book/' + item.slug" target="_blank" rel="noopener" class="truncate text-teal-700 hover:underline">/book/{{ item.slug }}</a>
                     @if (!item.bookingPageOn) { <span class="ml-1 text-xs text-slate-500">(off)</span> }
@@ -187,8 +195,8 @@ type StatusKey = 'live' | 'not_set_up' | 'page_off' | 'booking_off' | 'suspended
                   <span class="rounded-full px-2 py-0.5 text-xs font-semibold" [class]="statusClass(item)"
                     [zbFilterValue]="{ field: 'status', fieldLabel: 'Status', value: statusKey(item), valueLabel: statusLabel(item) }">{{ statusLabel(item) }}</span>
                 </span>
-                <div class="row-span-1 flex justify-end md:row-auto">
-                  <button mat-icon-button type="button" [matMenuTriggerFor]="menu" [attr.aria-label]="'Actions for ' + (item.businessName || item.organizationName)">
+                <div class="row-span-2 flex justify-end md:row-span-1">
+                  <button mat-icon-button type="button" class="max-md:!h-9 max-md:!w-9 max-md:!p-1.5" [matMenuTriggerFor]="menu" [attr.aria-label]="'Actions for ' + (item.businessName || item.organizationName)">
                     <mat-icon>more_vert</mat-icon>
                   </button>
                   <mat-menu #menu="matMenu">
@@ -211,9 +219,13 @@ type StatusKey = 'live' | 'not_set_up' | 'page_off' | 'booking_off' | 'suspended
                     }
                   </mat-menu>
                 </div>
-                <p class="col-span-2 text-xs text-slate-500 md:hidden">
-                  {{ item.bookingsLast30Days }} bookings in 30 days · {{ item.upcomingBookings }} upcoming ·
-                  <span class="rounded-full px-2 py-0.5 font-semibold" [class]="statusClass(item)">{{ statusLabel(item) }}</span>
+                <!-- Phones: page, counts and status on one line -->
+                <p class="flex min-w-0 items-center gap-1.5 truncate text-xs text-slate-500 md:hidden">
+                  <span class="shrink-0 rounded-full px-1.5 py-px text-[11px] font-semibold" [class]="statusClass(item)">{{ statusLabel(item) }}</span>
+                  @if (item.slug) {
+                    <a [href]="'/book/' + item.slug" target="_blank" rel="noopener" class="min-w-0 truncate text-teal-700">/book/{{ item.slug }}</a>
+                  }
+                  <span class="shrink-0">· {{ item.bookingsLast30Days }} in 30d · {{ item.upcomingBookings }} upcoming</span>
                 </p>
               </div>
             } @empty {
