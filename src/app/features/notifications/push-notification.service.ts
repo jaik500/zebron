@@ -1,4 +1,4 @@
-import { effect, inject, Injectable, PLATFORM_ID, signal } from '@angular/core';
+import { effect, inject, Injectable, isDevMode, PLATFORM_ID, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { httpsCallable } from 'firebase/functions';
 
@@ -50,6 +50,8 @@ export class PushNotificationService {
   constructor() {
     if (!this.browser) return;
     void this.check();
+    // The app's service worker starts late (registerWhenStable, up to 30 s): check again once it runs.
+    if ('serviceWorker' in navigator) void navigator.serviceWorker.ready.then(() => this.check());
     // Signed in again (or still): keep this device's token current on the server.
     effect(() => {
       const uid = this.auth.firebaseUser()?.uid;
@@ -101,7 +103,8 @@ export class PushNotificationService {
     this.needsInstall.set(ios && !standalone);
     if (!(await this.supported())) {
       this.state.set('unsupported');
-    } else if (!PUSH_VAPID_KEY || !(await this.registration(1500))) {
+    } else if (!PUSH_VAPID_KEY || isDevMode()) {
+      // No key, or ng serve (the service worker only runs in production builds).
       this.state.set('unavailable');
     } else if (Notification.permission === 'denied') {
       this.state.set('blocked');
@@ -121,11 +124,16 @@ export class PushNotificationService {
     }
   }
 
-  /** The app's service worker (it shows the notifications), or null if it isn't running. */
+  /**
+   * The app's service worker (it shows the notifications). Angular registers
+   * it once the app is stable, which can take up to 30 seconds; this
+   * registers the same worker now if it isn't there yet.
+   */
   private async registration(waitMs: number): Promise<ServiceWorkerRegistration | null> {
-    if (!('serviceWorker' in navigator)) return null;
+    if (!('serviceWorker' in navigator) || isDevMode()) return null;
     const current = await navigator.serviceWorker.getRegistration();
     if (current?.active) return current;
+    if (!current) await navigator.serviceWorker.register('ngsw-worker.js').catch(() => undefined);
     return Promise.race([
       navigator.serviceWorker.ready,
       new Promise<null>((resolve) => setTimeout(() => resolve(null), waitMs)),
@@ -133,7 +141,7 @@ export class PushNotificationService {
   }
 
   private async register(fresh: boolean): Promise<void> {
-    const serviceWorkerRegistration = await this.registration(fresh ? 10000 : 3000);
+    const serviceWorkerRegistration = await this.registration(fresh ? 20000 : 5000);
     if (!serviceWorkerRegistration) throw new Error('unavailable');
     const { getMessaging, getToken } = await import('firebase/messaging');
     const token = await getToken(getMessaging(firebaseApp), { vapidKey: PUSH_VAPID_KEY, serviceWorkerRegistration });
