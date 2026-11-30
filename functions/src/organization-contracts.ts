@@ -934,9 +934,11 @@ export const reviewOrganizationServiceRequest = onCall(
 );
 
 /**
- * Zebron administrators suspend or resume one of an organization's
+ * Zebron administrators add, suspend or resume one of an organization's
  * applications directly, for example for an unpaid invoice or a terms
  * violation, without waiting for a request from the organization.
+ * "add" provisions it as an approved add_application request would
+ * (Admin → Online booking uses it for Appointments).
  * The owners are emailed. Callable name: setOrganizationApplicationStatus
  */
 export const setOrganizationApplicationStatus = onCall(
@@ -951,11 +953,11 @@ export const setOrganizationApplicationStatus = onCall(
     const caller = await loadCaller(request, null);
 
     if (!caller.isPlatformAdmin) {
-      throw new HttpsError("permission-denied", "Only Zebron platform administrators can suspend or resume applications.");
+      throw new HttpsError("permission-denied", "Only Zebron platform administrators can add, suspend or resume applications.");
     }
 
-    if (action !== "suspend" && action !== "resume") {
-      throw new HttpsError("invalid-argument", "Action must be suspend or resume.");
+    if (action !== "suspend" && action !== "resume" && action !== "add") {
+      throw new HttpsError("invalid-argument", "Action must be add, suspend or resume.");
     }
 
     if (action === "suspend" && !reason) {
@@ -981,7 +983,7 @@ export const setOrganizationApplicationStatus = onCall(
       }
     }
 
-    const type: ServiceRequestType = action === "suspend" ? "suspend_application" : "resume_application";
+    const type: ServiceRequestType = action === "add" ? "add_application" : action === "suspend" ? "suspend_application" : "resume_application";
     const outcome = await carryOut(type, organizationId, applicationId, {}, caller.uid);
 
     await applicationsRef.doc(applicationId).set(
@@ -998,7 +1000,10 @@ export const setOrganizationApplicationStatus = onCall(
 
     await notify(
       await ownerEmails(organizationId),
-      `[${organization.name}] ${name} ${action === "suspend" ? "suspended" : "is active again"}`,
+      `[${organization.name}] ${name} ${action === "suspend" ? "suspended" : action === "add" ? "added" : "is active again"}`,
+      action === "add" ?
+        `Zebron has added ${name} for ${organization.name}. Your managers can set it up from your organization's dashboard.` +
+          (reason ? `\n\nNote: ${reason}` : "") :
       action === "suspend" ?
         `Zebron has suspended ${name} for ${organization.name}.\n\nReason: ${reason}\n\n` +
           "Your members cannot use it until it is resumed. Your other applications are not affected. " +

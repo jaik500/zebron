@@ -7,6 +7,8 @@ import { MatMenuModule } from '@angular/material/menu';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { RouterLink } from '@angular/router';
 
+import { LIST_FILTER, ListFilter } from '../../../../shared/list-filter';
+
 import { bookingErrorMessage } from '../../../appointments/booking/booking.service';
 import { AppointmentBusinessSummary, AppointmentSetupService, AppointmentsOverview } from '../../../appointments/setup/appointment-setup.service';
 
@@ -16,11 +18,14 @@ import { AppointmentBusinessSummary, AppointmentSetupService, AppointmentsOvervi
  * booking page or settings, turn online booking off, or suspend a spam
  * business. Also today's platform email usage (Resend free plan: 100 a day).
  */
+type StatusKey = 'live' | 'not_set_up' | 'page_off' | 'booking_off' | 'suspended' | 'other';
+
 @Component({
   selector: 'zb-appointments-admin',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, FormsModule, MatButtonModule, MatIconModule, MatMenuModule, MatProgressSpinnerModule, RouterLink],
+  providers: [ListFilter],
+  imports: [DatePipe, FormsModule, MatButtonModule, MatIconModule, MatMenuModule, MatProgressSpinnerModule, RouterLink, ...LIST_FILTER],
   template: `
     <main class="mt-16 min-h-screen bg-slate-50 pb-12">
       <header class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">
@@ -32,6 +37,9 @@ import { AppointmentBusinessSummary, AppointmentSetupService, AppointmentsOvervi
             <h1 class="text-xl font-semibold">Online booking</h1>
             <p class="text-sm text-white/85">Organizations using Appointments, their booking pages and bookings. Review new businesses and suspend spam.</p>
           </div>
+          <button type="button" (click)="openAdd()" class="inline-flex h-9 items-center gap-1.5 rounded-lg bg-white px-3 text-sm font-semibold text-teal-900 hover:bg-teal-50">
+            <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">add</mat-icon>Add online booking
+          </button>
           <button type="button" (click)="load()" class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/40 px-3 text-sm font-semibold hover:bg-white/15">
             <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">refresh</mat-icon>Refresh
           </button>
@@ -44,13 +52,62 @@ import { AppointmentBusinessSummary, AppointmentSetupService, AppointmentsOvervi
         } @else if (error()) {
           <p class="rounded-lg bg-red-50 p-4 text-sm text-red-800">{{ error() }}</p>
         } @else if (overview(); as data) {
-          <!-- Totals -->
+          <!-- Add online booking to an organization -->
+          @if (adding()) {
+            <section class="mb-4 rounded-xl border border-teal-300 bg-white p-4 shadow-sm" aria-labelledby="add-booking-title">
+              <div class="flex items-start gap-3">
+                <mat-icon class="mt-0.5 text-teal-700" aria-hidden="true">event_available</mat-icon>
+                <div class="min-w-0 flex-1">
+                  <h2 id="add-booking-title" class="font-semibold text-slate-900">Add online booking to an organization</h2>
+                  <p class="text-sm text-slate-600">
+                    Gives the organization the Appointments application (its owners are emailed). Then set up its booking page, staff and services.
+                    For Zebron's own bookings, choose Zebron's organization and use the booking address <b>zebron</b>.
+                  </p>
+                </div>
+                <button mat-icon-button type="button" (click)="adding.set(false)" aria-label="Close"><mat-icon>close</mat-icon></button>
+              </div>
+              @if (data.otherOrganizations.length) {
+                <div class="mt-3 flex flex-col gap-2 sm:flex-row">
+                  <input type="search" class="min-w-0 flex-1 rounded-lg border border-slate-300 px-3 py-1.5 text-sm" placeholder="Find an organization"
+                    [ngModel]="addSearch()" (ngModelChange)="addSearch.set($event)" aria-label="Find an organization" />
+                </div>
+                <div class="mt-2 max-h-64 overflow-y-auto rounded-lg border border-slate-200" role="listbox" aria-label="Organizations without online booking">
+                  @for (organization of addChoices(); track organization.organizationId) {
+                    <button type="button" role="option" [attr.aria-selected]="addChoice() === organization.organizationId"
+                      (click)="addChoice.set(organization.organizationId)"
+                      class="flex w-full items-center justify-between gap-3 border-b border-slate-100 px-3 py-2 text-left text-sm last:border-b-0"
+                      [class]="addChoice() === organization.organizationId ? 'bg-teal-50 font-semibold text-teal-900' : 'hover:bg-slate-50'">
+                      <span class="truncate">{{ organization.organizationName }}</span>
+                      @if (organization.organizationStatus !== 'active') {
+                        <span class="shrink-0 text-xs text-slate-500">{{ organization.organizationStatus }}</span>
+                      }
+                    </button>
+                  } @empty {
+                    <p class="px-3 py-4 text-center text-sm text-slate-500">No organization matches.</p>
+                  }
+                </div>
+                <div class="mt-3 flex justify-end gap-2">
+                  <button mat-button type="button" (click)="adding.set(false)">Cancel</button>
+                  <button mat-flat-button color="primary" type="button" [disabled]="!addChoice() || addBusy()" (click)="addBooking()">
+                    {{ addBusy() ? 'Adding…' : 'Add online booking' }}
+                  </button>
+                </div>
+              } @else {
+                <p class="mt-3 text-sm text-slate-600">Every organization already has online booking. Create an organization first (Admin → Organizations).</p>
+              }
+            </section>
+          }
+
+          <!-- Totals (for the businesses shown) -->
           <section class="mb-4 grid grid-cols-2 gap-3 md:grid-cols-4">
-            <div class="rounded-xl border border-slate-200 bg-white p-4">
+            <button type="button" (click)="status.set(status() === 'live' ? 'all' : 'live')"
+              class="rounded-xl border bg-white p-4 text-left transition hover:border-teal-500"
+              [class]="status() === 'live' ? 'border-teal-600 ring-1 ring-teal-600' : 'border-slate-200'"
+              [attr.aria-pressed]="status() === 'live'" title="Show only businesses taking bookings">
               <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Businesses</p>
-              <p class="mt-1 text-2xl font-semibold text-slate-900">{{ data.businesses.length }}</p>
+              <p class="mt-1 text-2xl font-semibold text-slate-900">{{ shown().length }}@if (shown().length !== data.businesses.length) { <span class="text-base font-normal text-slate-500"> of {{ data.businesses.length }}</span> }</p>
               <p class="text-xs text-slate-500">{{ live() }} taking bookings</p>
-            </div>
+            </button>
             <div class="rounded-xl border border-slate-200 bg-white p-4">
               <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Bookings, last 30 days</p>
               <p class="mt-1 text-2xl font-semibold text-slate-900">{{ totalRecent() }}</p>
@@ -66,17 +123,53 @@ import { AppointmentBusinessSummary, AppointmentSetupService, AppointmentsOvervi
             </div>
           </section>
 
+          <!-- Filters -->
+          <section class="mb-3 flex flex-col gap-2 lg:flex-row lg:items-center">
+            <label class="flex min-w-0 flex-1 items-center gap-2 rounded-lg border border-slate-300 bg-white px-3 py-1.5 focus-within:border-teal-600">
+              <mat-icon class="text-slate-400" aria-hidden="true">search</mat-icon>
+              <input type="search" class="min-w-0 flex-1 bg-transparent text-sm outline-none" placeholder="Search business, organization or booking address"
+                [ngModel]="search()" (ngModelChange)="search.set($event)" aria-label="Search businesses" />
+            </label>
+            <div class="flex flex-wrap gap-1.5" role="group" aria-label="Status">
+              @for (option of statusOptions(); track option.key) {
+                <button type="button" (click)="status.set(option.key)" [attr.aria-pressed]="status() === option.key"
+                  class="rounded-full border px-3 py-1 text-xs font-semibold transition"
+                  [class]="status() === option.key ? 'border-teal-700 bg-teal-700 text-white' : 'border-slate-300 bg-white text-slate-700 hover:border-teal-600'">
+                  {{ option.label }} <span class="opacity-75">{{ option.count }}</span>
+                </button>
+              }
+            </div>
+            <div class="flex items-center gap-2">
+              <select class="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm" [ngModel]="activity()" (ngModelChange)="activity.set($event)" aria-label="Activity">
+                <option value="all">Any activity</option>
+                <option value="booked">Bookings in last 30 days</option>
+                <option value="none">No bookings in 30 days</option>
+                <option value="new">Joined in last 30 days</option>
+              </select>
+              <select class="rounded-lg border border-slate-300 bg-white px-2 py-1.5 text-sm" [ngModel]="sort()" (ngModelChange)="sort.set($event)" aria-label="Sort">
+                <option value="newest">Newest first</option>
+                <option value="recent">Most bookings (30 days)</option>
+                <option value="upcoming">Most upcoming</option>
+                <option value="name">Name A–Z</option>
+              </select>
+              @if (filtering()) {
+                <button mat-button type="button" (click)="resetFilters()">Clear</button>
+              }
+            </div>
+          </section>
+          <zb-filter-chips [shown]="shown().length" [total]="data.businesses.length" [hint]="false" />
+
           <!-- Businesses -->
           <section class="overflow-hidden rounded-xl border border-slate-200 bg-white">
             <div class="hidden grid-cols-[minmax(0,2fr)_minmax(0,1.2fr)_90px_90px_110px_44px] gap-3 bg-[#E8F4F4] px-4 py-2 text-xs font-semibold uppercase tracking-wide text-teal-900 md:grid">
               <span>Business</span><span>Booking page</span><span class="text-right">30 days</span><span class="text-right">Upcoming</span><span>Status</span><span></span>
             </div>
-            @for (item of data.businesses; track item.organizationId) {
+            @for (item of shown(); track item.organizationId) {
               <div class="grid grid-cols-[minmax(0,1fr)_44px] gap-x-3 gap-y-1 border-t border-slate-100 px-4 py-3 text-sm md:grid-cols-[minmax(0,2fr)_minmax(0,1.2fr)_90px_90px_110px_44px] md:items-center">
                 <div class="min-w-0">
                   <p class="truncate font-medium text-slate-900">{{ item.businessName || item.organizationName }}</p>
                   <p class="truncate text-xs text-slate-500">
-                    {{ item.organizationName }}@if (item.createdAt) { · joined {{ item.createdAt | date: 'mediumDate' }} }
+                    <span [zbFilterValue]="{ field: 'organization', fieldLabel: 'Organization', value: item.organizationName }">{{ item.organizationName }}</span>@if (item.createdAt) { · joined {{ item.createdAt | date: 'mediumDate' }} }
                     · {{ item.services }} services · {{ item.staff }} staff
                   </p>
                 </div>
@@ -91,7 +184,8 @@ import { AppointmentBusinessSummary, AppointmentSetupService, AppointmentsOvervi
                 <span class="hidden text-right tabular-nums md:block">{{ item.bookingsLast30Days }}</span>
                 <span class="hidden text-right tabular-nums md:block">{{ item.upcomingBookings }}</span>
                 <span class="hidden md:block">
-                  <span class="rounded-full px-2 py-0.5 text-xs font-semibold" [class]="statusClass(item)">{{ statusLabel(item) }}</span>
+                  <span class="rounded-full px-2 py-0.5 text-xs font-semibold" [class]="statusClass(item)"
+                    [zbFilterValue]="{ field: 'status', fieldLabel: 'Status', value: statusKey(item), valueLabel: statusLabel(item) }">{{ statusLabel(item) }}</span>
                 </span>
                 <div class="row-span-1 flex justify-end md:row-auto">
                   <button mat-icon-button type="button" [matMenuTriggerFor]="menu" [attr.aria-label]="'Actions for ' + (item.businessName || item.organizationName)">
@@ -105,8 +199,10 @@ import { AppointmentBusinessSummary, AppointmentSetupService, AppointmentsOvervi
                     <a mat-menu-item [routerLink]="['/admin/organizations']" [queryParams]="{ q: item.organizationName }"><mat-icon>domain</mat-icon>Organization in Admin</a>
                     @if (item.applicationStatus === 'active') {
                       <button mat-menu-item type="button" (click)="act(item, 'application-off')"><mat-icon>event_busy</mat-icon>Turn off online booking</button>
-                    } @else {
+                    } @else if (item.applicationStatus === 'suspended') {
                       <button mat-menu-item type="button" (click)="act(item, 'application-on')"><mat-icon>event_available</mat-icon>Turn online booking back on</button>
+                    } @else {
+                      <button mat-menu-item type="button" (click)="finishAdding(item)"><mat-icon>event_available</mat-icon>Finish adding online booking</button>
                     }
                     @if (item.organizationStatus === 'suspended') {
                       <button mat-menu-item type="button" (click)="act(item, 'reactivate')"><mat-icon>restore</mat-icon>Reactivate organization</button>
@@ -122,7 +218,13 @@ import { AppointmentBusinessSummary, AppointmentSetupService, AppointmentsOvervi
               </div>
             } @empty {
               <p class="px-4 py-8 text-center text-sm text-slate-500">
-                No organization has Appointments yet. Add it to an organization through its applications (Admin → Organizations).
+                @if (data.businesses.length) {
+                  No businesses match these filters. <button type="button" class="font-semibold text-teal-700 underline" (click)="resetFilters()">Clear filters</button>
+                } @else {
+                  No organization has online booking yet.
+                <button type="button" class="font-semibold text-teal-700 underline" (click)="openAdd()">Add online booking to an organization</button>,
+                Zebron's own included.
+                }
               </p>
             }
           </section>
@@ -147,9 +249,74 @@ export class AppointmentsAdminComponent {
   protected readonly message = signal('');
   protected readonly messageIsError = signal(false);
 
-  protected readonly live = computed(() => (this.overview()?.businesses ?? []).filter((item) => this.isLive(item)).length);
-  protected readonly totalRecent = computed(() => (this.overview()?.businesses ?? []).reduce((sum, item) => sum + item.bookingsLast30Days, 0));
-  protected readonly totalUpcoming = computed(() => (this.overview()?.businesses ?? []).reduce((sum, item) => sum + item.upcomingBookings, 0));
+  protected readonly listFilter = inject(ListFilter);
+
+  // Add online booking to an organization
+  protected readonly adding = signal(false);
+  protected readonly addSearch = signal('');
+  protected readonly addChoice = signal('');
+  protected readonly addBusy = signal(false);
+  protected readonly addChoices = computed(() => {
+    const query = this.addSearch().trim().toLowerCase();
+    return (this.overview()?.otherOrganizations ?? []).filter((organization) => !query || organization.organizationName.toLowerCase().includes(query));
+  });
+  protected readonly search = signal('');
+  protected readonly status = signal<StatusKey | 'all'>('all');
+  protected readonly activity = signal<'all' | 'booked' | 'none' | 'new'>('all');
+  protected readonly sort = signal<'newest' | 'recent' | 'upcoming' | 'name'>('newest');
+
+  protected readonly filtering = computed(() =>
+    !!this.search().trim() || this.status() !== 'all' || this.activity() !== 'all' || this.listFilter.active(),
+  );
+
+  /** Everything but the status buttons, so their counts follow the other filters. */
+  private readonly beforeStatus = computed(() => {
+    const query = this.search().trim().toLowerCase();
+    const activity = this.activity();
+    const monthAgo = Date.now() - 30 * 86400000;
+    const items = (this.overview()?.businesses ?? []).filter((item) => {
+      if (query && ![item.businessName, item.organizationName, item.slug].some((text) => text.toLowerCase().includes(query))) return false;
+      if (activity === 'booked' && !item.bookingsLast30Days) return false;
+      if (activity === 'none' && item.bookingsLast30Days) return false;
+      if (activity === 'new' && (item.createdAt ?? 0) < monthAgo) return false;
+      return true;
+    });
+    return this.listFilter.apply(items, (item, field) =>
+      field === 'status' ? this.statusKey(item) : field === 'organization' ? item.organizationName : null,
+    );
+  });
+
+  protected readonly statusOptions = computed(() => {
+    const items = this.beforeStatus();
+    const count = (key: StatusKey) => items.filter((item) => this.statusKey(item) === key).length;
+    const options: { key: StatusKey | 'all'; label: string; count: number }[] = [
+      { key: 'all', label: 'All', count: items.length },
+      { key: 'live', label: 'Live', count: count('live') },
+      { key: 'not_set_up', label: 'Not set up', count: count('not_set_up') },
+      { key: 'page_off', label: 'Page off', count: count('page_off') },
+      { key: 'booking_off', label: 'Booking off', count: count('booking_off') },
+      { key: 'suspended', label: 'Suspended', count: count('suspended') },
+    ];
+    // Hide empty statuses, but keep the chosen one so it can be switched off.
+    return options.filter((option) => option.key === 'all' || option.count > 0 || option.key === this.status());
+  });
+
+  protected readonly shown = computed(() => {
+    const status = this.status();
+    const items = this.beforeStatus().filter((item) => status === 'all' || this.statusKey(item) === status);
+    const name = (item: AppointmentBusinessSummary) => (item.businessName || item.organizationName).toLowerCase();
+    const sorters: Record<string, (a: AppointmentBusinessSummary, b: AppointmentBusinessSummary) => number> = {
+      newest: (a, b) => (b.createdAt ?? 0) - (a.createdAt ?? 0),
+      recent: (a, b) => b.bookingsLast30Days - a.bookingsLast30Days,
+      upcoming: (a, b) => b.upcomingBookings - a.upcomingBookings,
+      name: (a, b) => name(a).localeCompare(name(b)),
+    };
+    return [...items].sort(sorters[this.sort()]);
+  });
+
+  protected readonly live = computed(() => this.shown().filter((item) => this.isLive(item)).length);
+  protected readonly totalRecent = computed(() => this.shown().reduce((sum, item) => sum + item.bookingsLast30Days, 0));
+  protected readonly totalUpcoming = computed(() => this.shown().reduce((sum, item) => sum + item.upcomingBookings, 0));
   protected readonly emailShare = computed(() => {
     const email = this.overview()?.email;
     return email ? email.sentToday / email.dailyLimit : 0;
@@ -169,6 +336,54 @@ export class AppointmentsAdminComponent {
     } finally {
       this.loading.set(false);
     }
+  }
+
+  protected openAdd(): void {
+    this.addSearch.set('');
+    this.addChoice.set('');
+    this.adding.set(true);
+  }
+
+  protected async addBooking(): Promise<void> {
+    const organizationId = this.addChoice();
+    const organization = this.overview()?.otherOrganizations.find((item) => item.organizationId === organizationId);
+    if (!organization) return;
+    this.addBusy.set(true);
+    try {
+      await this.setup.setApplicationStatus(organizationId, 'add', '');
+      this.adding.set(false);
+      this.showMessage(`Online booking added to ${organization.organizationName}. Open ⋮ → Booking settings on its row to set it up.`, false);
+      await this.load();
+    } catch (error) {
+      this.showMessage(bookingErrorMessage(error), true);
+    } finally {
+      this.addBusy.set(false);
+    }
+  }
+
+  /** The application exists but isn't active (provisioning failed or was interrupted): provision it again. */
+  protected async finishAdding(item: AppointmentBusinessSummary): Promise<void> {
+    try {
+      await this.setup.setApplicationStatus(item.organizationId, 'add', '');
+      this.showMessage(`Online booking is active for ${item.businessName || item.organizationName}.`, false);
+      await this.load();
+    } catch (error) {
+      this.showMessage(bookingErrorMessage(error), true);
+    }
+  }
+
+  protected resetFilters(): void {
+    this.search.set('');
+    this.status.set('all');
+    this.activity.set('all');
+    this.listFilter.clear();
+  }
+
+  protected statusKey(item: AppointmentBusinessSummary): StatusKey {
+    if (item.organizationStatus !== 'active') return item.organizationStatus === 'suspended' ? 'suspended' : 'other';
+    if (item.applicationStatus !== 'active') return 'booking_off';
+    if (!item.slug) return 'not_set_up';
+    return item.bookingPageOn ? 'live' : 'page_off';
   }
 
   private isLive(item: AppointmentBusinessSummary): boolean {

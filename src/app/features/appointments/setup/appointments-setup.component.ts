@@ -110,8 +110,8 @@ import { WeeklyHoursEditorComponent } from './weekly-hours-editor.component';
           <mat-tab-group mat-stretch-tabs="false" animationDuration="0ms" class="rounded-xl border border-slate-200 bg-white">
             <!-- ================= BOOKING PAGE ================= -->
             <mat-tab [label]="'Booking page' | t">
-              <div class="grid gap-x-4 p-4 sm:grid-cols-2 sm:p-5">
-                <mat-slide-toggle class="mb-4 sm:col-span-2" [ngModel]="settings().active" (ngModelChange)="patch({ active: $event })">
+              <div class="grid gap-x-4 gap-y-6 p-4 sm:grid-cols-2 sm:p-5">
+                <mat-slide-toggle class="sm:col-span-2" [ngModel]="settings().active" (ngModelChange)="patch({ active: $event })">
                   {{ 'Take bookings online' | t }}
                 </mat-slide-toggle>
                 <mat-form-field appearance="outline">
@@ -157,7 +157,7 @@ import { WeeklyHoursEditorComponent } from './weekly-hours-editor.component';
                   <mat-hint>{{ 'Sent when Zebron has email room left that day. Bookings always appear in Zebron.' | t }}</mat-hint>
                 </mat-form-field>
 
-                <h2 class="mb-2 mt-4 text-base font-semibold text-gray-900 sm:col-span-2">{{ 'Booking rules' | t }}</h2>
+                <h2 class="-mb-2 mt-2 text-base font-semibold text-gray-900 sm:col-span-2">{{ 'Booking rules' | t }}</h2>
                 <mat-form-field appearance="outline">
                   <mat-label>{{ 'Minimum notice' | t }}</mat-label>
                   <mat-select [ngModel]="settings().leadMinutes" (ngModelChange)="patch({ leadMinutes: $event })">
@@ -241,7 +241,7 @@ import { WeeklyHoursEditorComponent } from './weekly-hours-editor.component';
                       <button mat-icon-button type="button" (click)="toggleOpen(member.id)" [attr.aria-label]="'Edit' | t"><mat-icon>{{ open() === member.id ? 'expand_less' : 'expand_more' }}</mat-icon></button>
                     </div>
                     @if (open() === member.id) {
-                      <div class="grid gap-x-4 border-t border-gray-100 p-3 sm:grid-cols-2">
+                      <div class="grid gap-x-4 gap-y-5 border-t border-gray-100 p-3 sm:grid-cols-2">
                         <mat-form-field appearance="outline">
                           <mat-label>{{ 'Name' | t }}</mat-label>
                           <input matInput required maxlength="80" [(ngModel)]="member.name" />
@@ -254,7 +254,7 @@ import { WeeklyHoursEditorComponent } from './weekly-hours-editor.component';
                           <mat-label>{{ 'Photo link (optional, https://…)' | t }}</mat-label>
                           <input matInput maxlength="2048" [(ngModel)]="member.photoUrl" />
                         </mat-form-field>
-                        <mat-slide-toggle class="mb-3 sm:col-span-2" [(ngModel)]="member.active" (change)="touch()">{{ 'Taking bookings' | t }}</mat-slide-toggle>
+                        <mat-slide-toggle class="sm:col-span-2" [(ngModel)]="member.active" (change)="touch()">{{ 'Taking bookings' | t }}</mat-slide-toggle>
                         <div class="sm:col-span-2">
                           <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
                             <p class="text-sm font-medium text-gray-800">{{ 'Working hours' | t }}</p>
@@ -262,7 +262,7 @@ import { WeeklyHoursEditorComponent } from './weekly-hours-editor.component';
                           </div>
                           <zb-weekly-hours-editor [hours]="member.hours" (hoursChange)="member.hours = $event; touch()" />
                         </div>
-                        <div class="mt-3 flex justify-end sm:col-span-2">
+                        <div class="flex justify-end sm:col-span-2">
                           <button mat-button color="warn" type="button" (click)="removeStaff(member)"><mat-icon>delete</mat-icon>{{ 'Remove' | t }}</button>
                         </div>
                       </div>
@@ -292,7 +292,7 @@ import { WeeklyHoursEditorComponent } from './weekly-hours-editor.component';
                       <button mat-icon-button type="button" (click)="toggleOpen(service.id)" [attr.aria-label]="'Edit' | t"><mat-icon>{{ open() === service.id ? 'expand_less' : 'expand_more' }}</mat-icon></button>
                     </div>
                     @if (open() === service.id) {
-                      <div class="grid gap-x-4 border-t border-gray-100 p-3 sm:grid-cols-2">
+                      <div class="grid gap-x-4 gap-y-5 border-t border-gray-100 p-3 sm:grid-cols-2">
                         <mat-form-field appearance="outline">
                           <mat-label>{{ 'Service name' | t }}</mat-label>
                           <input matInput required maxlength="120" [(ngModel)]="service.name" />
@@ -347,9 +347,9 @@ import { WeeklyHoursEditorComponent } from './weekly-hours-editor.component';
                           <input matInput maxlength="200" [(ngModel)]="service.question" [placeholder]="'What would you like help with?' | t" />
                         </mat-form-field>
                         @if (service.question.trim()) {
-                          <mat-checkbox class="mb-3 sm:col-span-2" [(ngModel)]="service.questionRequired" (change)="touch()">{{ 'Customers must answer' | t }}</mat-checkbox>
+                          <mat-checkbox class="sm:col-span-2" [(ngModel)]="service.questionRequired" (change)="touch()">{{ 'Customers must answer' | t }}</mat-checkbox>
                         }
-                        <div class="mb-3 sm:col-span-2">
+                        <div class="sm:col-span-2">
                           <p class="mb-1 text-sm font-medium text-gray-800">{{ 'Who offers it' | t }}</p>
                           @for (member of staff(); track member.id) {
                             <mat-checkbox [checked]="service.staffIds.includes(member.id)" (change)="toggleStaff(service, member.id, $event.checked)">
@@ -360,7 +360,7 @@ import { WeeklyHoursEditorComponent } from './weekly-hours-editor.component';
                           }
                         </div>
                         <mat-slide-toggle class="sm:col-span-2" [(ngModel)]="service.active" (change)="touch()">{{ 'Show on the booking page' | t }}</mat-slide-toggle>
-                        <div class="mt-3 flex justify-end sm:col-span-2">
+                        <div class="flex justify-end sm:col-span-2">
                           <button mat-button color="warn" type="button" (click)="removeService(service)"><mat-icon>delete</mat-icon>{{ 'Remove' | t }}</button>
                         </div>
                       </div>

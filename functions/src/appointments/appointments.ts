@@ -858,7 +858,7 @@ export const getAppointmentsOverview = onCall({ region: REGION }, async (request
   }
   const db = getFirestore();
   const organizations = await db.collection("organizations").select("name", "organizationName", "status", "active", "createdAt").get();
-  if (organizations.empty) return { businesses: [], email: await emailToday(db) };
+  if (organizations.empty) return { businesses: [], otherOrganizations: [], email: await emailToday(db) };
   const entitlements = await db.getAll(...organizations.docs.map((document) => document.ref.collection("applications").doc("appointments")));
   const withAppointments = organizations.docs.filter((_, index) => entitlements[index].exists);
   const now = Date.now();
@@ -893,7 +893,16 @@ export const getAppointmentsOverview = onCall({ region: REGION }, async (request
   }));
 
   businesses.sort((a, b) => (b.createdAt ?? 0) - (a.createdAt ?? 0));
-  return { businesses, email: await emailToday(db) };
+  // Organizations without Appointments, for "Add online booking".
+  const otherOrganizations = organizations.docs
+    .filter((_, index) => !entitlements[index].exists)
+    .map((organization) => ({
+      organizationId: organization.id,
+      organizationName: clean(organization.get("name"), 200) || clean(organization.get("organizationName"), 200) || organization.id,
+      organizationStatus: clean(organization.get("status")) || (organization.get("active") === false ? "suspended" : "active"),
+    }))
+    .sort((a, b) => a.organizationName.localeCompare(b.organizationName));
+  return { businesses, otherOrganizations, email: await emailToday(db) };
 });
 
 async function emailToday(db: Firestore): Promise<{ sentToday: number; dailyLimit: number; waiting: number }> {

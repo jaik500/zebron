@@ -100,6 +100,8 @@ export interface AppointmentBusinessSummary {
 
 export interface AppointmentsOverview {
   businesses: AppointmentBusinessSummary[];
+  /** Organizations without Appointments (for Add online booking). */
+  otherOrganizations: { organizationId: string; organizationName: string; organizationStatus: string }[];
   email: { sentToday: number; dailyLimit: number; waiting: number };
 }
 
@@ -173,8 +175,8 @@ export class AppointmentSetupService {
     return this.call('getAppointmentsOverview', {});
   }
 
-  /** Turns online booking (the Appointments application) off or back on for one organization. */
-  setApplicationStatus(organizationId: string, action: 'suspend' | 'resume', reason: string): Promise<unknown> {
+  /** Adds online booking (the Appointments application) to an organization, or turns it off or back on. */
+  setApplicationStatus(organizationId: string, action: 'add' | 'suspend' | 'resume', reason: string): Promise<unknown> {
     return this.call('setOrganizationApplicationStatus', { organizationId, applicationId: 'appointments', action, reason });
   }
 

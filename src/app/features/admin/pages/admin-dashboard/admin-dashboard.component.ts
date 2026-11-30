@@ -449,12 +449,12 @@ interface AdminDashboardCard {
                 <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">{{ isFavorite(card) ? 'star' : 'star_outline' }}</mat-icon>
               </button>
 
-              <a
-                [routerLink]="card.route"
+              <div
                 [style.border-color]="isFavorite(card) ? '#fcd34d' : null"
                 class="group
-                       block h-full
-                       pr-9 sm:pr-6
+                       relative
+                       flex h-full flex-col
+                       pr-9 sm:pr-10
                        rounded-lg
                        border border-[#007979]
                        bg-[#007979]
@@ -466,7 +466,7 @@ interface AdminDashboardCard {
                        hover:bg-[#006666]
                        hover:shadow-md
                        sm:rounded-2xl
-                       sm:p-6"
+                       sm:p-4"
               >
                 <!-- =================================================
                      ICON
@@ -474,7 +474,7 @@ interface AdminDashboardCard {
                 <div
                   class="hidden
                          sm:flex
-                         h-12 w-12
+                         h-10 w-10
                          items-center
                          justify-center
                          rounded-xl
@@ -887,30 +887,39 @@ interface AdminDashboardCard {
 
                 <!-- =================================================
                      CARD CONTENT
+                     The title's link covers the whole card (after:inset-0);
+                     More sits above it so it doesn't open the page.
                      ================================================= -->
-                <div class="mt-0 sm:mt-5">
-                  <h2
-                    class="text-md
-                           font-semibold
-                           leading-tight
-                           text-white
-                           sm:text-xl
-                           sm:leading-normal"
-                  >
-                    {{ card.title }}
+                <div class="mt-0 sm:mt-3">
+                  <h2 class="text-md font-semibold leading-tight text-white sm:text-lg sm:leading-snug">
+                    <a
+                      [routerLink]="card.route"
+                      class="after:absolute after:inset-0 after:rounded-lg after:content-[''] focus:outline-none focus-visible:after:ring-4 focus-visible:after:ring-teal-200/60 sm:after:rounded-2xl"
+                    >{{ card.title }}</a>
                   </h2>
 
-                  <!-- Description hidden on mobile -->
-                  <p
-                    class="hidden
-                           sm:mt-2
-                           sm:block
-                           sm:text-md
-                           sm:leading-6
-                           text-white/80"
-                  >
-                    {{ card.description }}
-                  </p>
+                  <!-- Description hidden on mobile; two lines until Read more.
+                       The wrapper shows/hides it, so sm:block doesn't undo line-clamp's display. -->
+                  <div class="hidden sm:mt-1.5 sm:block">
+                    <p
+                      class="text-sm leading-5 text-white/80"
+                      [class.line-clamp-2]="!isExpanded(card)"
+                      [attr.id]="'admin-card-description-' + $index"
+                    >
+                      {{ card.description }}
+                    </p>
+                    @if (hasLongDescription(card)) {
+                      <button
+                        type="button"
+                        class="relative z-10 mt-0.5 rounded text-xs font-semibold text-teal-100 underline-offset-2 hover:text-white hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-200"
+                        [attr.aria-expanded]="isExpanded(card)"
+                        [attr.aria-controls]="'admin-card-description-' + $index"
+                        (click)="toggleExpanded(card)"
+                      >
+                        {{ isExpanded(card) ? 'Show less' : 'Read more' }}
+                      </button>
+                    }
+                  </div>
                 </div>
 
                 <!-- =================================================
@@ -923,12 +932,14 @@ interface AdminDashboardCard {
                          leading-tight
                          text-teal-100
                          group-hover:text-white
-                         sm:mt-5
+                         sm:mt-auto
+                         sm:pt-3
                          sm:text-sm"
+                  aria-hidden="true"
                 >
                   {{ card.actionLabel }} →
                 </div>
-              </a>
+              </div>
               </div>
             }
           </div>
@@ -1008,6 +1019,27 @@ export class AdminDashboardComponent {
 
   /** Routes of the favorite cards, in the order they were pinned. */
   protected readonly favoriteRoutes = signal<string[]>(this.readLocalFavorites());
+
+  /** Cards whose full description is shown (More); the rest show two lines. */
+  protected readonly expandedCards = signal<ReadonlySet<string>>(new Set());
+
+  protected isExpanded(card: { route: string }): boolean {
+    return this.expandedCards().has(card.route);
+  }
+
+  protected toggleExpanded(card: { route: string }): void {
+    this.expandedCards.update((routes) => {
+      const next = new Set(routes);
+      if (next.has(card.route)) next.delete(card.route);
+      else next.add(card.route);
+      return next;
+    });
+  }
+
+  /** Longer than about two lines of a card (~60 characters at the narrowest card width). */
+  protected hasLongDescription(card: { description: string }): boolean {
+    return card.description.length > 60;
+  }
 
   private favoritesLoadedFor: string | null = null;
 
