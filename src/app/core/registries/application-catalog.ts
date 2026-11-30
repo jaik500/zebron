@@ -103,6 +103,10 @@ const CONTROL_DETAILS: Record<string, ApplicationControlDetails> = {
     keywords: ['business operations', 'operations', 'business processes', 'workflows', 'services', 'organizations', 'operational workflows', 'business administration', 'process management'],
     adminRoute: null,
   },
+  'appointments': {
+    keywords: ['appointments', 'booking', 'bookings', 'schedule', 'calendar', 'salon', 'barber', 'services', 'staff', 'reservations', 'rendez-vous'],
+    adminRoute: null,
+  },
   'configuration': {
     keywords: ['configuration', 'settings', 'application settings', 'feature configuration', 'feature flags', 'maintenance', 'security configuration', 'administration', 'system settings', 'control center'],
     core: true,

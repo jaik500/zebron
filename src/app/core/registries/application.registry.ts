@@ -442,6 +442,27 @@ export const APPLICATION_DEFINITIONS: ApplicationDefinition[] = [
     enabled: true,
   },
 
+  {
+    id: 'appointments',
+    key: 'appointments',
+    name: 'Appointments',
+    description:
+      'Online booking for small businesses such as salons and barbers: services, staff hours, a public booking page for guests, and the staff calendar.',
+    category: 'business',
+    icon: 'event_available',
+    route: '/partner/org/:organizationId/appointments',
+    availability: 'available',
+    requiresOrganization: true,
+    requiresApproval: false,
+    autoProvision: false,
+    provisioningStrategy: 'default',
+    dependencies: ['core'],
+    permissions: [],
+    features: [],
+    version: 1,
+    enabled: true,
+  },
+
   // ===========================================================================
   // Configuration
   // ===========================================================================

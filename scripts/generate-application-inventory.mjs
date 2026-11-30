@@ -83,6 +83,11 @@ const APPLICATIONS = {
     ],
   },
 
+  appointments: {
+    name: 'Appointments',
+    featureDirectories: ['appointments'],
+  },
+
   'tax-pay': {
     name: 'Tax & Pay',
     featureDirectories: ['tax-pay-calculator', 'admin/pages/tax-pay'],

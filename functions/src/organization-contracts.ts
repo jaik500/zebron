@@ -1398,6 +1398,7 @@ function applicationName(applicationId: string): string {
     "knowledge": "Knowledge Center",
     "configuration": "Configuration",
     "business-operations": "Business Operations",
+    "appointments": "Appointments",
     "cyber-range": "Cyber Range",
     "resources": "Resources",
     "jobs-training": "Jobs & Training",

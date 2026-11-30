@@ -2742,6 +2742,13 @@ export {
 } from "./organization-messages";
 export { getMemberCommunityComments } from "./member-activity";
 export {
+  bookAppointment,
+  getAppointmentAvailability,
+  getAppointmentSetup,
+  getBookingPage,
+  saveAppointmentSetup,
+} from "./appointments/appointments";
+export {
   getOrganizationMemberDirectory,
   getOrganizationMemberProfile,
 } from "./organization-member-directory";

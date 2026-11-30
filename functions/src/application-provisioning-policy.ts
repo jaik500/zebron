@@ -214,6 +214,19 @@ export const APPLICATION_PROVISIONING_POLICIES = {
   },
 
   /**
+   * Appointments: online booking for small businesses (functions/src/appointments).
+   * Its setup (services, staff, hours, booking address) is done by the
+   * organization's managers after provisioning.
+   */
+  appointments: {
+    applicationId: "appointments",
+    provisioningStrategy: "default",
+    autoProvision: true,
+    enabled: true,
+    dependencies: ["core"],
+  },
+
+  /**
    * Tax Pay Calculator application.
    */
   "tax-pay": {
