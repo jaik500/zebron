@@ -2743,10 +2743,14 @@ export {
 export { getMemberCommunityComments } from "./member-activity";
 export {
   bookAppointment,
+  cancelManagedAppointment,
   getAppointmentAvailability,
   getAppointmentSetup,
   getBookingPage,
+  getManagedAppointment,
+  rescheduleManagedAppointment,
   saveAppointmentSetup,
+  sendAppointmentReminders,
 } from "./appointments/appointments";
 export {
   getOrganizationMemberDirectory,

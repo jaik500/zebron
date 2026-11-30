@@ -4,6 +4,7 @@
  * Loaded on demand when French is selected (see I18nService).
  * One file per area keeps reviews manageable.
  */
+import { FR_APPOINTMENTS } from './appointments';
 import { FR_APPS } from './apps';
 import { FR_BLOG } from './blog';
 import { FR_COMMON } from './common';
@@ -16,6 +17,8 @@ import { FR_REVIEWS } from './reviews';
 import { FR_TEST_CENTER } from './test-center';
 
 export const FRENCH: Readonly<Record<string, string>> = {
+  // First, so the shared words elsewhere win.
+  ...FR_APPOINTMENTS,
   ...FR_APPS,
   ...FR_BLOG,
   ...FR_COMMON,

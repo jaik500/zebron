@@ -1,11 +1,20 @@
 /* eslint-disable max-len */
-import { createHash, randomBytes } from "node:crypto";
-import { FieldValue, Firestore, Timestamp, getFirestore } from "firebase-admin/firestore";
+import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
+import { DocumentReference, DocumentSnapshot, FieldValue, Firestore, Timestamp, Transaction, getFirestore } from "firebase-admin/firestore";
 import { logger } from "firebase-functions";
 import { CallableRequest, HttpsError, onCall } from "firebase-functions/v2/https";
+import { onSchedule } from "firebase-functions/v2/scheduler";
 
 import { tooFastToBeHuman, visitorKey, withinHourlyLimit } from "../form-guard";
 import { isPlatformAdministrator } from "../platform-admin-authorization";
+import {
+  AppointmentEmailInput,
+  AppointmentEmailKind,
+  manageUrl,
+  optionalEmailRoom,
+  queueAppointmentEmail,
+  sendAppointmentEmail,
+} from "./appointment-emails";
 import {
   Period,
   StaffDay,
@@ -43,6 +52,8 @@ import {
  *   getBookingPage({ slug })                                    anyone (guest booking)
  *   getAppointmentAvailability({ slug, serviceId, staffId, date })          anyone
  *   bookAppointment({ slug, serviceId, staffId, start, customer, notes, elapsedMs })   anyone, bot-guarded
+ *   getManagedAppointment / cancelManagedAppointment / rescheduleManagedAppointment
+ *     ({ slug, appointmentId, token, … })   the guest, with the private link from their email
  *
  * Payments are not part of the first version.
  */
@@ -55,6 +66,10 @@ const MAX_STAFF = 50;
 const MAX_CLOSURES = 120;
 /** Guests: bookings per visitor per hour. */
 const GUEST_HOURLY_LIMIT = 6;
+/** Guests can move one booking this many times online. */
+const MAX_RESCHEDULES = 3;
+/** Reminders go out about this long before the appointment. */
+const REMINDER_HOURS = 24;
 
 const clean = (value: unknown, max = 200): string => (typeof value === "string" ? value.trim().slice(0, max) : "");
 const safeId = (value: string): boolean => /^[A-Za-z0-9_-]{1,128}$/.test(value);
@@ -83,6 +98,8 @@ export interface AppointmentSettings {
   cancellationCutoffHours: number;
   /** New online bookings wait for staff approval. */
   requireApproval: boolean;
+  /** Where to send "new booking" notices (optional; uses the daily email allowance). */
+  notifyEmail: string;
 }
 
 export interface AppointmentService {
@@ -134,6 +151,7 @@ export function cleanSettings(value: unknown, previous?: Partial<AppointmentSett
     stepMinutes: [5, 10, 15, 20, 30, 60].includes(Number(data.stepMinutes)) ? Number(data.stepMinutes) : 15,
     cancellationCutoffHours: intIn(data.cancellationCutoffHours, 0, 14 * 24, 24),
     requireApproval: data.requireApproval === true,
+    notifyEmail: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean(data.notifyEmail, 200)) ? clean(data.notifyEmail, 200).toLowerCase() : "",
   };
 }
 
@@ -361,7 +379,7 @@ function staffFor(business: PublicBusiness, service: AppointmentService, staffId
 }
 
 /** Working periods (staff hours within business hours) and busy periods on a date. */
-async function staffDays(db: Firestore, business: PublicBusiness, staff: AppointmentStaff[], date: string): Promise<StaffDay[]> {
+async function staffDays(db: Firestore, business: PublicBusiness, staff: AppointmentStaff[], date: string, excludeAppointmentId = ""): Promise<StaffDay[]> {
   const { settings } = business;
   if (settings.closures.includes(date)) return [];
   const weekday = weekdayOf(date);
@@ -386,7 +404,7 @@ async function staffDays(db: Firestore, business: PublicBusiness, staff: Appoint
     const busy: Period[] = [];
     appointments.docs.forEach((document) => {
       const item = document.data();
-      if (item.staffId !== member.id || item.status === "cancelled") return;
+      if (document.id === excludeAppointmentId || item.staffId !== member.id || item.status === "cancelled") return;
       busy.push({ start: (item.startAt as Timestamp).toMillis(), end: (item.blockedUntil as Timestamp).toMillis() });
     });
     blocks.docs.forEach((document) => {
@@ -399,36 +417,138 @@ async function staffDays(db: Firestore, business: PublicBusiness, staff: Appoint
   });
 }
 
-export const getAppointmentAvailability = onCall({ region: REGION }, async (request) => {
-  const data = (request.data ?? {}) as Record<string, unknown>;
-  const db = getFirestore();
-  const business = await publicBusiness(db, data.slug);
-  const service = business.services.find((item) => item.id === clean(data.serviceId, 128));
-  if (!service) throw new HttpsError("not-found", "That service isn't available.");
-  const date = clean(data.date, 10);
-  if (!isDate(date)) throw new HttpsError("invalid-argument", "Choose a date.");
-  const staff = staffFor(business, service, clean(data.staffId, 128) || "any");
 
+/** Start times offered for a service on a date (optionally ignoring one booking being moved). */
+async function slotsFor(db: Firestore, business: PublicBusiness, service: AppointmentService, staff: AppointmentStaff[], date: string, excludeAppointmentId = "") {
   const { settings } = business;
-  const slots = availableSlots({
+  return availableSlots({
     date,
     timeZone: settings.timeZone,
     durationMinutes: service.durationMinutes,
     bufferMinutes: service.bufferMinutes,
     stepMinutes: settings.stepMinutes,
-    staff: await staffDays(db, business, staff, date),
+    staff: await staffDays(db, business, staff, date, excludeAppointmentId),
     now: Date.now(),
     leadMinutes: settings.leadMinutes,
     maxAdvanceDays: settings.maxAdvanceDays,
   });
-  return { date, timeZone: settings.timeZone, slots: slots.map((slot) => ({ start: slot.start, staffIds: slot.staffIds })) };
-});
+}
+
+// ---------- Guest manage link ----------
+
+function hashToken(token: string): string {
+  return createHash("sha256").update(token).digest("hex");
+}
 
 /** A booking's private manage link token: random, only its hash is stored. */
 function newManageToken(): { token: string; hash: string } {
   const token = randomBytes(24).toString("base64url");
-  return { token, hash: createHash("sha256").update(token).digest("hex") };
+  return { token, hash: hashToken(token) };
 }
+
+/** The link works with any token issued for the booking (confirmation, change, reminder emails). */
+function tokenMatches(token: unknown, storedHashes: unknown): boolean {
+  if (typeof token !== "string" || token.length < 20 || token.length > 100 || !Array.isArray(storedHashes)) return false;
+  const given = Buffer.from(hashToken(token), "hex");
+  return storedHashes.some((storedHash) => {
+    if (typeof storedHash !== "string") return false;
+    const stored = Buffer.from(storedHash, "hex");
+    return given.length === stored.length && timingSafeEqual(given, stored);
+  });
+}
+
+/** The guest's booking, from the link in their email. */
+async function managedAppointment(db: Firestore, data: Record<string, unknown>): Promise<{ business: PublicBusiness; snapshot: DocumentSnapshot; token: string }> {
+  const business = await publicBusiness(db, data.slug);
+  const appointmentId = clean(data.appointmentId, 128);
+  const notFound = new HttpsError("not-found", "This booking link isn't valid. Please use the link from your latest email, or contact the business.");
+  if (!safeId(appointmentId)) throw notFound;
+  const snapshot = await db.doc(`organizations/${business.organizationId}/appointments/${appointmentId}`).get();
+  if (!snapshot.exists || !tokenMatches(data.token, snapshot.get("manageTokenHashes"))) throw notFound;
+  return { business, snapshot, token: data.token as string };
+}
+
+/** Whether the guest can still cancel or move the booking online. */
+function changeableOnline(business: PublicBusiness, item: Record<string, unknown>): { canChange: boolean; reason: string } {
+  const start = (item.startAt as Timestamp).toMillis();
+  if (item.status === "cancelled") return { canChange: false, reason: "cancelled" };
+  if (item.status !== "confirmed" && item.status !== "pending") return { canChange: false, reason: "past" };
+  if (start <= Date.now()) return { canChange: false, reason: "past" };
+  if (start - Date.now() < business.settings.cancellationCutoffHours * 3600000) return { canChange: false, reason: "cutoff" };
+  return { canChange: true, reason: "" };
+}
+
+/** Email details for a booking. */
+function emailFor(kind: AppointmentEmailKind, business: PublicBusiness, item: Record<string, unknown>, appointmentId: string, token = ""): AppointmentEmailInput {
+  const customer = (item.customer ?? {}) as Record<string, string>;
+  const { settings } = business;
+  const forBusiness = kind === "business_new";
+  return {
+    kind,
+    language: forBusiness ? settings.language : item.language === "fr" ? "fr" : "en",
+    to: forBusiness ? settings.notifyEmail : customer.email ?? "",
+    businessName: settings.businessName,
+    businessPhone: settings.phone,
+    businessAddress: settings.address,
+    serviceName: String(item.serviceName ?? ""),
+    staffName: String(item.staffName ?? ""),
+    start: (item.startAt as Timestamp).toMillis(),
+    durationMinutes: Number(item.durationMinutes ?? 0),
+    timeZone: settings.timeZone,
+    customerName: customer.name ?? "",
+    manageUrl: token ? manageUrl(settings.slug, appointmentId, token) : undefined,
+    cancellationCutoffHours: settings.cancellationCutoffHours,
+    customerEmail: customer.email,
+    customerPhone: customer.phone,
+    notes: String(item.notes ?? ""),
+  };
+}
+
+/** When the reminder is due (none for bookings less than a day away: the confirmation is fresh). */
+function reminderAtFor(start: number): Timestamp | null {
+  const at = start - REMINDER_HOURS * 3600000;
+  return at - Date.now() > 2 * 3600000 ? Timestamp.fromMillis(at) : null;
+}
+
+/** Staff already busy around [start, until), ignoring one booking. */
+async function takenStaff(transaction: Transaction, base: DocumentReference, start: number, until: number, excludeAppointmentId = ""): Promise<Set<string>> {
+  const nearby = await transaction.get(
+    base.collection("appointments")
+      .where("startAt", ">=", Timestamp.fromMillis(start - 12 * 3600000))
+      .where("startAt", "<", Timestamp.fromMillis(until)),
+  );
+  return new Set(
+    nearby.docs
+      .filter((document) => document.id !== excludeAppointmentId)
+      .map((document) => document.data())
+      .filter((item) => item.status !== "cancelled" && (item.blockedUntil as Timestamp).toMillis() > start)
+      .map((item) => item.staffId as string),
+  );
+}
+
+// ---------- Availability and booking (guests) ----------
+
+export const getAppointmentAvailability = onCall({ region: REGION }, async (request) => {
+  const data = (request.data ?? {}) as Record<string, unknown>;
+  const db = getFirestore();
+  // When a guest is moving their booking, its own time doesn't count as taken.
+  let excludeAppointmentId = "";
+  let business: PublicBusiness;
+  if (data.appointmentId) {
+    const managed = await managedAppointment(db, data);
+    business = managed.business;
+    excludeAppointmentId = managed.snapshot.id;
+  } else {
+    business = await publicBusiness(db, data.slug);
+  }
+  const service = business.services.find((item) => item.id === clean(data.serviceId, 128));
+  if (!service) throw new HttpsError("not-found", "That service isn't available.");
+  const date = clean(data.date, 10);
+  if (!isDate(date)) throw new HttpsError("invalid-argument", "Choose a date.");
+  const staff = staffFor(business, service, clean(data.staffId, 128) || "any");
+  const slots = await slotsFor(db, business, service, staff, date, excludeAppointmentId);
+  return { date, timeZone: business.settings.timeZone, slots: slots.map((slot) => ({ start: slot.start, staffIds: slot.staffIds })) };
+});
 
 export const bookAppointment = onCall({ region: REGION }, async (request) => {
   const data = (request.data ?? {}) as Record<string, unknown>;
@@ -456,20 +576,11 @@ export const bookAppointment = onCall({ region: REGION }, async (request) => {
   if (!Number.isFinite(start)) throw new HttpsError("invalid-argument", "Choose a time.");
   const { settings } = business;
   const date = dateIn(start, settings.timeZone);
-  const candidates = staffFor(business, service, clean(data.staffId, 128) || "any");
+  const requestedStaff = clean(data.staffId, 128) || "any";
+  const candidates = staffFor(business, service, requestedStaff);
 
   // The slot must still be offered (hours, closures, lead time, other bookings).
-  const offered = availableSlots({
-    date,
-    timeZone: settings.timeZone,
-    durationMinutes: service.durationMinutes,
-    bufferMinutes: service.bufferMinutes,
-    stepMinutes: settings.stepMinutes,
-    staff: await staffDays(db, business, candidates, date),
-    now: Date.now(),
-    leadMinutes: settings.leadMinutes,
-    maxAdvanceDays: settings.maxAdvanceDays,
-  }).find((slot) => slot.start === start);
+  const offered = (await slotsFor(db, business, service, candidates, date)).find((slot) => slot.start === start);
   if (!offered) throw new HttpsError("failed-precondition", "That time was just taken. Please choose another.");
 
   const end = start + service.durationMinutes * 60000;
@@ -477,24 +588,15 @@ export const bookAppointment = onCall({ region: REGION }, async (request) => {
   const base = db.collection("organizations").doc(business.organizationId);
   const manage = newManageToken();
   const appointmentRef = base.collection("appointments").doc();
+  const status = settings.requireApproval ? "pending" : "confirmed";
 
   // Final check and write in one transaction, so two people can't take the same time.
-  const staffId = await db.runTransaction(async (transaction) => {
-    const nearby = await transaction.get(
-      base.collection("appointments")
-        .where("startAt", ">=", Timestamp.fromMillis(start - 12 * 3600000))
-        .where("startAt", "<", Timestamp.fromMillis(blockedUntil)),
-    );
-    const takenBy = new Set(
-      nearby.docs
-        .map((document) => document.data())
-        .filter((item) => item.status !== "cancelled" && (item.blockedUntil as Timestamp).toMillis() > start)
-        .map((item) => item.staffId as string),
-    );
+  const record = await db.runTransaction(async (transaction) => {
+    const takenBy = await takenStaff(transaction, base, start, blockedUntil);
     const free = offered.staffIds.find((id) => !takenBy.has(id));
     if (!free) throw new HttpsError("aborted", "That time was just taken. Please choose another.");
     const member = business.staff.find((item) => item.id === free);
-    transaction.set(appointmentRef, {
+    const item = {
       serviceId: service.id,
       serviceName: service.name,
       durationMinutes: service.durationMinutes,
@@ -502,36 +604,199 @@ export const bookAppointment = onCall({ region: REGION }, async (request) => {
       currency: service.currency,
       staffId: free,
       staffName: member?.name ?? "",
-      staffChosen: clean(data.staffId, 128) !== "any" && !!clean(data.staffId, 128),
+      staffChosen: requestedStaff !== "any",
       startAt: Timestamp.fromMillis(start),
       endAt: Timestamp.fromMillis(end),
       blockedUntil: Timestamp.fromMillis(blockedUntil),
       date,
       timeZone: settings.timeZone,
-      status: settings.requireApproval ? "pending" : "confirmed",
+      status,
       customer: { name, email, phone },
       notes: clean(data.notes, 500),
       source: "online",
       language: data.language === "fr" ? "fr" : "en",
-      manageTokenHash: manage.hash,
+      manageTokenHashes: [manage.hash],
+      reminderAt: status === "confirmed" ? reminderAtFor(start) : null,
+      rescheduleCount: 0,
       createdAt: FieldValue.serverTimestamp(),
       updatedAt: FieldValue.serverTimestamp(),
-    });
-    return free;
+    };
+    transaction.set(appointmentRef, item);
+    queueAppointmentEmail(db, transaction, emailFor(status, business, item, appointmentRef.id, manage.token), business.organizationId, appointmentRef.id);
+    return item;
   });
 
+  // The business's notice is optional: only while today's email allowance has room.
+  if (settings.notifyEmail && (await optionalEmailRoom().catch(() => 0)) > 0) {
+    await sendAppointmentEmail(emailFor("business_new", business, record, appointmentRef.id), business.organizationId, appointmentRef.id)
+      .catch((error: unknown) => logger.warn("Could not queue the new-booking notice.", { error }));
+  }
+
   logger.info("Appointment booked", { organizationId: business.organizationId, appointmentId: appointmentRef.id });
-  const member = business.staff.find((item) => item.id === staffId);
   return {
     appointmentId: appointmentRef.id,
-    status: settings.requireApproval ? "pending" : "confirmed",
+    status,
     start,
     end,
     timeZone: settings.timeZone,
     serviceName: service.name,
-    staffName: member?.name ?? "",
+    staffName: record.staffName,
     businessName: settings.businessName,
-    // Shown once and emailed (step 2): lets the guest cancel or reschedule.
+    // Shown once on screen and in the email: lets the guest cancel or reschedule.
     manageToken: manage.token,
   };
+});
+
+// ---------- The guest's booking (manage link) ----------
+
+function managedView(business: PublicBusiness, snapshot: DocumentSnapshot) {
+  const item = snapshot.data() ?? {};
+  const customer = (item.customer ?? {}) as Record<string, string>;
+  const changeable = changeableOnline(business, item);
+  const service = business.services.find((entry) => entry.id === item.serviceId);
+  return {
+    appointmentId: snapshot.id,
+    status: item.status as string,
+    start: (item.startAt as Timestamp).toMillis(),
+    end: (item.endAt as Timestamp).toMillis(),
+    serviceId: item.serviceId as string,
+    serviceName: item.serviceName as string,
+    durationMinutes: Number(item.durationMinutes ?? 0),
+    staffId: item.staffId as string,
+    staffName: item.staffName as string,
+    staffChosen: item.staffChosen === true,
+    customerName: customer.name ?? "",
+    canChange: changeable.canChange,
+    canReschedule: changeable.canChange && !!service && Number(item.rescheduleCount ?? 0) < MAX_RESCHEDULES,
+    reason: changeable.reason,
+  };
+}
+
+export const getManagedAppointment = onCall({ region: REGION }, async (request) => {
+  const { business, snapshot } = await managedAppointment(getFirestore(), (request.data ?? {}) as Record<string, unknown>);
+  return managedView(business, snapshot);
+});
+
+export const cancelManagedAppointment = onCall({ region: REGION }, async (request) => {
+  const db = getFirestore();
+  const { business, snapshot } = await managedAppointment(db, (request.data ?? {}) as Record<string, unknown>);
+  await db.runTransaction(async (transaction) => {
+    const fresh = await transaction.get(snapshot.ref);
+    const item = fresh.data() ?? {};
+    const changeable = changeableOnline(business, item);
+    if (!changeable.canChange) {
+      throw new HttpsError("failed-precondition", changeable.reason === "cutoff" ?
+        "It's too close to the appointment to cancel online. Please call the business." :
+        "This appointment can't be cancelled anymore.");
+    }
+    transaction.update(snapshot.ref, {
+      status: "cancelled",
+      cancelledBy: "guest",
+      cancelledAt: FieldValue.serverTimestamp(),
+      reminderAt: null,
+      updatedAt: FieldValue.serverTimestamp(),
+    });
+    queueAppointmentEmail(db, transaction, emailFor("cancelled", business, item, snapshot.id), business.organizationId, snapshot.id);
+  });
+  return managedView(business, await snapshot.ref.get());
+});
+
+export const rescheduleManagedAppointment = onCall({ region: REGION }, async (request) => {
+  const db = getFirestore();
+  const data = (request.data ?? {}) as Record<string, unknown>;
+  const { business, snapshot, token } = await managedAppointment(db, data);
+  const current = snapshot.data() ?? {};
+  const service = business.services.find((entry) => entry.id === current.serviceId);
+  const view = managedView(business, snapshot);
+  if (!service || !view.canReschedule) {
+    throw new HttpsError("failed-precondition", view.reason === "cutoff" ?
+      "It's too close to the appointment to change it online. Please call the business." :
+      "This appointment can't be changed online anymore. Please contact the business.");
+  }
+
+  const start = typeof data.start === "number" && Number.isFinite(data.start) ? Math.round(data.start) : NaN;
+  if (!Number.isFinite(start)) throw new HttpsError("invalid-argument", "Choose a time.");
+  const requestedStaff = clean(data.staffId, 128) || (current.staffChosen ? String(current.staffId) : "any");
+  const candidates = staffFor(business, service, requestedStaff);
+  const date = dateIn(start, business.settings.timeZone);
+  const offered = (await slotsFor(db, business, service, candidates, date, snapshot.id)).find((slot) => slot.start === start);
+  if (!offered) throw new HttpsError("failed-precondition", "That time was just taken. Please choose another.");
+
+  const end = start + service.durationMinutes * 60000;
+  const blockedUntil = end + service.bufferMinutes * 60000;
+  const base = db.collection("organizations").doc(business.organizationId);
+
+  await db.runTransaction(async (transaction) => {
+    const fresh = await transaction.get(snapshot.ref);
+    const item = fresh.data() ?? {};
+    if (!changeableOnline(business, item).canChange) throw new HttpsError("failed-precondition", "This appointment can't be changed online anymore.");
+    const takenBy = await takenStaff(transaction, base, start, blockedUntil, snapshot.id);
+    // Keep the same person when they're free, otherwise anyone offered.
+    const free = offered.staffIds.includes(String(item.staffId)) && !takenBy.has(String(item.staffId)) ?
+      String(item.staffId) :
+      offered.staffIds.find((id) => !takenBy.has(id));
+    if (!free) throw new HttpsError("aborted", "That time was just taken. Please choose another.");
+    const member = business.staff.find((entry) => entry.id === free);
+    const changes = {
+      staffId: free,
+      staffName: member?.name ?? "",
+      staffChosen: requestedStaff !== "any",
+      startAt: Timestamp.fromMillis(start),
+      endAt: Timestamp.fromMillis(end),
+      blockedUntil: Timestamp.fromMillis(blockedUntil),
+      date,
+      reminderAt: item.status === "confirmed" ? reminderAtFor(start) : null,
+      rescheduleCount: FieldValue.increment(1),
+      updatedAt: FieldValue.serverTimestamp(),
+    };
+    transaction.update(snapshot.ref, changes);
+    queueAppointmentEmail(db, transaction, emailFor("rescheduled", business, { ...item, ...changes }, snapshot.id, token), business.organizationId, snapshot.id);
+  });
+  return managedView(business, await snapshot.ref.get());
+});
+
+// ---------- Reminders ----------
+
+/**
+ * Hourly: emails tomorrow's guests a reminder (about 24 hours before).
+ * Only while today's email allowance has room; reminders that can't go out
+ * before the appointment starts are dropped.
+ */
+export const sendAppointmentReminders = onSchedule({ region: REGION, schedule: "every 60 minutes", timeZone: "America/New_York" }, async () => {
+  const db = getFirestore();
+  const due = await db.collectionGroup("appointments").where("reminderAt", "<=", Timestamp.now()).orderBy("reminderAt").limit(100).get();
+  if (due.empty) return;
+  let room = await optionalEmailRoom();
+  const businesses = new Map<string, PublicBusiness | null>();
+  let sent = 0;
+  let skipped = 0;
+
+  for (const document of due.docs) {
+    const item = document.data();
+    const organizationId = document.ref.parent.parent?.id ?? "";
+    const start = (item.startAt as Timestamp).toMillis();
+    if (item.status !== "confirmed" || start <= Date.now() || room <= 0) {
+      if (start <= Date.now() || item.status !== "confirmed") await document.ref.update({ reminderAt: null });
+      else skipped++;
+      continue;
+    }
+    if (!businesses.has(organizationId)) {
+      const pointer = await db.doc(`organizations/${organizationId}/appointmentSettings/main`).get();
+      businesses.set(organizationId, await publicBusiness(db, pointer.get("slug")).catch(() => null));
+    }
+    const business = businesses.get(organizationId);
+    if (!business) {
+      await document.ref.update({ reminderAt: null });
+      continue;
+    }
+    // The manage link needs a new token (only hashes are stored); earlier links keep working.
+    const manage = newManageToken();
+    await db.runTransaction(async (transaction) => {
+      transaction.update(document.ref, { reminderAt: null, reminderSentAt: FieldValue.serverTimestamp(), manageTokenHashes: FieldValue.arrayUnion(manage.hash) });
+      queueAppointmentEmail(db, transaction, emailFor("reminder", business, item, document.id, manage.token), organizationId, document.id);
+    });
+    room--;
+    sent++;
+  }
+  logger.info("Appointment reminders.", { sent, skipped });
 });

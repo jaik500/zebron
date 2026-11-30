@@ -52,7 +52,7 @@ import { OrganizationBrandingService } from './features/partner/branding/organiz
            global application header.
            ======================================================== -->
 
-      @if (showHeader()) {
+      @if (showHeader() && !bookingPage()) {
         <app-zebron-header />
       }
 
@@ -62,7 +62,7 @@ import { OrganizationBrandingService } from './features/partner/branding/organiz
 
       <!-- On large screens the header is 56px instead of 64px: pages still
            leave 64px (mt-16), so pull them up by the 8px difference. -->
-      <main class="flex-1" [class.lg:-mt-2]="showHeader()">
+      <main class="flex-1" [class.lg:-mt-2]="showHeader() && !bookingPage()">
         <router-outlet />
       </main>
 
@@ -70,7 +70,9 @@ import { OrganizationBrandingService } from './features/partner/branding/organiz
            GLOBAL FOOTER
            ======================================================== -->
 
-      <app-footer />
+      @if (!bookingPage()) {
+        <app-footer />
+      }
 
       <!-- ========================================================
            HELP ASSISTANT ("Ask for help"), on every page for everyone.
@@ -79,7 +81,7 @@ import { OrganizationBrandingService } from './features/partner/branding/organiz
            ======================================================== -->
 
       <!-- Not on Messages pages: its button would cover the message box and Send. -->
-      @if (showAssistant()) {
+      @if (showAssistant() && !bookingPage()) {
         <app-support-assistant
           [organizationId]="assistantOrganizationId()"
           [firstName]="firstName()"
@@ -129,6 +131,9 @@ export class App {
   /** The help assistant's button: everywhere except Messages (/community/chat, an organization's …/community/chat). */
   protected readonly showAssistant = signal(!this.isChatRoute(this.router.url));
 
+  /** A business's booking pages (/book/…): their own look, without Zebron's header, footer or assistant. */
+  protected readonly bookingPage = signal(this.isBookingRoute(this.router.url));
+
   /** First name for the assistant's greeting. */
   protected readonly firstName = computed(() => {
     const name = this.auth.user()?.displayName?.trim() || this.auth.firebaseUser()?.displayName?.trim() || '';
@@ -170,7 +175,13 @@ export class App {
         );
 
         this.showAssistant.set(!this.isChatRoute(event.urlAfterRedirects));
+
+        this.bookingPage.set(this.isBookingRoute(event.urlAfterRedirects));
       });
+  }
+
+  private isBookingRoute(url: string): boolean {
+    return /^\/book\//.test(url);
   }
 
   private isChatRoute(url: string): boolean {

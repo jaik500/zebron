@@ -397,6 +397,25 @@ export const routes: Routes = [
         loadComponent: () => import('./features/tax-pay-calculator/pages/tax-pay-calculator/tax-pay-calculator.component').then((m) => m.TaxPayCalculatorComponent),
     },
     // -----------------------------------------------------
+    // APPOINTMENTS: a business's public booking page and the
+    // guest's own booking (private link from their email).
+    // Shown without Zebron's header, footer and assistant (app.ts).
+    // -----------------------------------------------------
+    {
+        path: 'book/:slug',
+        data: {
+            title: 'Book an appointment',
+        },
+        loadComponent: () => import('./features/appointments/booking/booking-page.component').then((m) => m.BookingPageComponent),
+    },
+    {
+        path: 'book/:slug/manage/:appointmentId',
+        data: {
+            title: 'Your appointment',
+        },
+        loadComponent: () => import('./features/appointments/booking/booking-manage.component').then((m) => m.BookingManageComponent),
+    },
+    // -----------------------------------------------------
     // POLICIES AND HELP (linked from the footer)
     // -----------------------------------------------------
     {
