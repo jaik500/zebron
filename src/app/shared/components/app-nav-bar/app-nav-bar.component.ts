@@ -33,7 +33,8 @@ export const NAV_BAR_HIDE_MS = 5000;
  *   Nearly solid where the blur isn't supported or the person asked for
  *   reduced transparency, so the icons stay readable.
  * - While it shows, --zb-app-nav-offset on <html> is its height, so
- *   floating buttons (the Help assistant) move up out of its way.
+ *   floating buttons (the Help assistant) move up out of its way, and
+ *   Messages (/community/chat) shortens the chat so its message box sits above it.
  */
 @Component({
   selector: 'app-nav-bar',
@@ -246,8 +247,8 @@ export class AppNavBarComponent {
 
   private readonly onScroll = (): void => {
     if (typingInField()) return;
-    // Messages: scrolling the conversation must not cover the message box.
-    if (/\/community\/chat(?:[/?#]|$)/.test(this.router.url)) return;
+    // Messages (/community/chat) shows it too: that page lifts its message box
+    // above the bar with --zb-app-nav-offset, so they never overlap.
     this.show();
   };
 

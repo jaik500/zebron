@@ -40,8 +40,11 @@ import {
   changeDetection:
     ChangeDetectionStrategy.OnPush,
   template: `
+    <!-- Phones and tablets: while the bottom app bar (Back, Home…) shows, the chat
+         gets shorter by its height (--zb-app-nav-offset, 0 when hidden or on computers),
+         so the message box sits just above it instead of under it. -->
     <main
-      class="mx-auto mt-14 flex h-[calc(100dvh-3.5rem)] max-w-7xl flex-col md:h-[calc(100dvh-64px)] md:px-4 md:py-3 lg:px-6"
+      class="mx-auto mt-14 flex h-[calc(100dvh-3.5rem)] max-w-7xl flex-col pb-[var(--zb-app-nav-offset,0px)] transition-[padding] duration-300 ease-out motion-reduce:transition-none md:h-[calc(100dvh-64px)] md:px-4 md:pt-3 md:pb-[calc(0.75rem+var(--zb-app-nav-offset,0px))] lg:px-6"
     >
       <!-- ======================================================
            PAGE HEADER
