@@ -22,6 +22,7 @@ import { I18nService } from '../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { AuthService } from '../../../core/services/auth.service';
 import { PageTitleService } from '../../../core/services/page-title.service';
+import { keepScreenAwakeWhileReading } from '../../../core/services/screen-wake-lock';
 import { renderKnowledgeContent } from '../../partner/knowledge/knowledge-content.util';
 import { useLearningHeaderTitle } from '../../test-center/learner-route';
 
@@ -806,6 +807,8 @@ export class LessonPlayerComponent {
   });
 
   constructor() {
+    // Phones: keep the screen on while the learner is reading (sleeps after a few idle minutes).
+    keepScreenAwakeWhileReading();
     this.document.addEventListener('fullscreenchange', this.onBrowserFullscreenChange);
     this.destroyRef.onDestroy(() => {
       this.document.removeEventListener('fullscreenchange', this.onBrowserFullscreenChange);
