@@ -30,6 +30,7 @@ import { PullToRefreshComponent } from './shared/components/pull-to-refresh/pull
 import { OrganizationBrandingService } from './features/partner/branding/organization-branding';
 import { AppInstallService } from './shared/app-install/app-install.service';
 import { PushNotificationService } from './features/notifications/push-notification.service';
+import { ChatCallPanelComponent } from './features/community/chat/components/chat-call-panel/chat-call-panel.component';
 
 @Component({
   selector: 'app-root',
@@ -42,6 +43,7 @@ import { PushNotificationService } from './features/notifications/push-notificat
     AppStatusComponent,
     AppNavBarComponent,
     PullToRefreshComponent,
+    ChatCallPanelComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -90,6 +92,14 @@ import { PushNotificationService } from './features/notifications/push-notificat
         />
       }
 
+      <!-- Voice and video calls from Messages: rings on every page while signed in.
+           Loaded after the page is ready, so it doesn't slow the first load. -->
+      @if (signedIn()) {
+        @defer (on idle) {
+          <app-chat-call-panel />
+        }
+      }
+
       <!-- New version ready / offline notices (installable app). -->
       <app-status />
 
@@ -128,6 +138,9 @@ export class App {
   );
 
   private readonly auth = inject(AuthService);
+
+  /** Signed in: calls can ring (app-chat-call-panel). */
+  protected readonly signedIn = computed(() => !!this.auth.firebaseUser());
 
   /** Organization in the current address (/partner/org/<id>/...), if any. */
   protected readonly assistantOrganizationId = signal<string | null>(

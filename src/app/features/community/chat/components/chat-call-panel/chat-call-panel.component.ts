@@ -3,86 +3,69 @@ import {
   Component,
   ElementRef,
   OnDestroy,
-  ViewChild,
   effect,
   inject,
+  viewChild,
 } from '@angular/core';
 
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
+import { HotToastService } from '@ngxpert/hot-toast';
 
 import { ChatCallService } from '../../services/chat-call.service';
 
+/**
+ * Voice and video calls from Messages: the incoming-call card (with the
+ * caller's name and a ringtone) and the call itself. Shown on every page
+ * (placed in the app shell), so a call rings wherever the person is in
+ * Zebron.
+ */
 @Component({
   selector: 'app-chat-call-panel',
   standalone: true,
   imports: [MatButtonModule, MatIconModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <!-- Incoming call overlay -->
+    <!-- Incoming call -->
     @if (callService.incomingCall(); as incomingCall) {
       <div
-        class="fixed inset-0 z-[300] flex items-start justify-center px-4 pt-6 pointer-events-none"
+        class="pointer-events-none fixed inset-0 z-[300] flex items-start justify-center px-4 pt-6"
       >
         <div
           class="pointer-events-auto w-full max-w-sm overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-black/10"
+          role="alertdialog"
+          aria-labelledby="incoming-call-title"
+          aria-describedby="incoming-call-name"
         >
           <div class="flex items-center gap-4 px-5 py-4">
             <div
-              class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gray-100"
+              class="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#E8F4F4] text-[#007979]"
             >
-              <mat-icon>
-                {{
-                  incomingCall.type === 'video'
-                    ? 'videocam'
-                    : 'call'
-                }}
-              </mat-icon>
+              @if (callService.incomingCaller()?.photoUrl; as photo) {
+                <img [src]="photo" alt="" class="h-full w-full object-cover" />
+              } @else {
+                <mat-icon>{{ incomingCall.type === 'video' ? 'videocam' : 'call' }}</mat-icon>
+              }
             </div>
 
             <div class="min-w-0 flex-1">
-              <div class="text-sm font-semibold text-gray-900">
-                {{
-                  incomingCall.type === 'video'
-                    ? 'Incoming video call'
-                    : 'Incoming voice call'
-                }}
+              <div id="incoming-call-title" class="text-sm font-semibold text-gray-900">
+                {{ incomingCall.type === 'video' ? 'Incoming video call' : 'Incoming voice call' }}
               </div>
-
-              <div class="mt-0.5 text-xs text-gray-500">
-                {{
-                  incomingCall.type === 'video'
-                    ? 'Someone is calling you'
-                    : 'Someone is calling you'
-                }}
+              <div id="incoming-call-name" class="mt-0.5 truncate text-sm text-gray-600">
+                {{ callService.incomingCaller()?.name ?? 'Someone' }} is calling you
               </div>
             </div>
           </div>
 
           <div class="flex items-center gap-3 border-t border-gray-100 px-5 py-4">
-            <button
-              mat-stroked-button
-              type="button"
-              class="flex-1"
-              (click)="decline()"
-            >
+            <button mat-stroked-button type="button" class="flex-1" (click)="decline()">
               <mat-icon>call_end</mat-icon>
               Decline
             </button>
 
-            <button
-              mat-flat-button
-              type="button"
-              class="flex-1"
-              (click)="accept()"
-            >
-              <mat-icon>
-                {{
-                  incomingCall.type === 'video'
-                    ? 'videocam'
-                    : 'call'
-                }}
-              </mat-icon>
+            <button mat-flat-button type="button" class="flex-1" (click)="accept()">
+              <mat-icon>{{ incomingCall.type === 'video' ? 'videocam' : 'call' }}</mat-icon>
               Accept
             </button>
           </div>
@@ -90,53 +73,39 @@ import { ChatCallService } from '../../services/chat-call.service';
       </div>
     }
 
-    <!-- Active call -->
+    <!-- The call you are making or are in -->
     @if (callService.activeCall(); as activeCall) {
       @if (activeCall.type === 'video') {
-        <!-- Remote video -->
+        <!-- Their video. Muted: the sound plays through the audio element below. -->
         <video
           #remoteVideo
           autoplay
+          muted
           playsinline
           class="fixed inset-0 z-[201] h-full w-full bg-black object-cover"
         ></video>
 
-        <!-- Local preview -->
+        <!-- Your own camera -->
         <video
           #localVideo
           autoplay
           muted
           playsinline
-          class="fixed bottom-24 right-4 z-[202] h-32 w-24 rounded-xl bg-black object-cover shadow-xl ring-1 ring-white/20 sm:h-40 sm:w-28"
+          class="fixed bottom-24 right-4 z-[202] h-32 w-24 -scale-x-100 rounded-xl bg-black object-cover shadow-xl ring-1 ring-white/20 sm:h-40 sm:w-28"
         ></video>
 
-        <!-- Video call controls -->
         <div
-          class="fixed bottom-4 left-1/2 z-[203] flex -translate-x-1/2 items-center gap-3 rounded-full bg-black/70 px-4 py-3 shadow-2xl backdrop-blur"
+          class="fixed bottom-[calc(1rem+var(--zb-app-nav-offset,0px))] left-1/2 z-[203] flex -translate-x-1/2 items-center gap-3 rounded-full bg-black/70 px-4 py-3 shadow-2xl backdrop-blur"
         >
           <button
             mat-icon-button
             type="button"
             class="!text-white"
-            [attr.aria-label]="
-              callService.muted()
-                ? 'Unmute microphone'
-                : 'Mute microphone'
-            "
-            [attr.title]="
-              callService.muted()
-                ? 'Unmute microphone'
-                : 'Mute microphone'
-            "
+            [attr.aria-label]="callService.muted() ? 'Unmute microphone' : 'Mute microphone'"
+            [attr.title]="callService.muted() ? 'Unmute microphone' : 'Mute microphone'"
             (click)="toggleMute()"
           >
-            <mat-icon>
-              {{
-                callService.muted()
-                  ? 'mic_off'
-                  : 'mic'
-              }}
-            </mat-icon>
+            <mat-icon>{{ callService.muted() ? 'mic_off' : 'mic' }}</mat-icon>
           </button>
 
           <button
@@ -151,60 +120,35 @@ import { ChatCallService } from '../../services/chat-call.service';
           </button>
         </div>
 
-        <!-- Connection status -->
         @if (callService.state() !== 'connected') {
           <div
             class="fixed left-1/2 top-6 z-[204] -translate-x-1/2 rounded-full bg-black/60 px-4 py-2 text-sm font-medium text-white backdrop-blur"
+            role="status"
           >
             @switch (callService.state()) {
-              @case ('outgoing') {
-                Calling…
-              }
-
-              @case ('connecting') {
-                Connecting…
-              }
-
-              @default {
-                Video call
-              }
+              @case ('outgoing') { Calling… }
+              @case ('connecting') { Connecting… }
+              @default { Video call }
             }
           </div>
         }
       } @else {
-        <!-- Voice call panel -->
         <div
-          class="fixed bottom-4 left-1/2 z-[200] w-[calc(100%-24px)] max-w-sm -translate-x-1/2 rounded-2xl bg-white p-4 shadow-2xl ring-1 ring-black/10"
+          class="fixed bottom-[calc(1rem+var(--zb-app-nav-offset,0px))] left-1/2 z-[200] w-[calc(100%-24px)] max-w-sm -translate-x-1/2 rounded-2xl bg-white p-4 shadow-2xl ring-1 ring-black/10"
         >
           <div class="flex items-center gap-3">
-            <div
-              class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gray-100"
-            >
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#E8F4F4] text-[#007979]">
               <mat-icon>call</mat-icon>
             </div>
 
             <div class="min-w-0 flex-1">
-              <div class="truncate text-sm font-semibold text-gray-900">
-                Voice call
-              </div>
-
-              <div class="mt-0.5 text-xs text-gray-500">
+              <div class="truncate text-sm font-semibold text-gray-900">Voice call</div>
+              <div class="mt-0.5 text-xs text-gray-500" role="status">
                 @switch (callService.state()) {
-                  @case ('outgoing') {
-                    Calling…
-                  }
-
-                  @case ('connecting') {
-                    Connecting…
-                  }
-
-                  @case ('connected') {
-                    Connected
-                  }
-
-                  @default {
-                    Voice call
-                  }
+                  @case ('outgoing') { Calling… }
+                  @case ('connecting') { Connecting… }
+                  @case ('connected') { Connected }
+                  @default { Voice call }
                 }
               </div>
             </div>
@@ -213,25 +157,11 @@ import { ChatCallService } from '../../services/chat-call.service';
               <button
                 mat-icon-button
                 type="button"
-                [attr.aria-label]="
-                  callService.muted()
-                    ? 'Unmute microphone'
-                    : 'Mute microphone'
-                "
-                [attr.title]="
-                  callService.muted()
-                    ? 'Unmute microphone'
-                    : 'Mute microphone'
-                "
+                [attr.aria-label]="callService.muted() ? 'Unmute microphone' : 'Mute microphone'"
+                [attr.title]="callService.muted() ? 'Unmute microphone' : 'Mute microphone'"
                 (click)="toggleMute()"
               >
-                <mat-icon>
-                  {{
-                    callService.muted()
-                      ? 'mic_off'
-                      : 'mic'
-                  }}
-                </mat-icon>
+                <mat-icon>{{ callService.muted() ? 'mic_off' : 'mic' }}</mat-icon>
               </button>
 
               <button
@@ -246,89 +176,49 @@ import { ChatCallService } from '../../services/chat-call.service';
               </button>
             </div>
           </div>
-
-          <div class="mt-3 flex items-center justify-center">
-            <span
-              class="inline-flex items-center gap-1.5 rounded-full bg-gray-100 px-3 py-1 text-xs text-gray-600"
-            >
-              <span
-                class="h-2 w-2 rounded-full"
-                [class.bg-green-500]="
-                  callService.state() === 'connected'
-                "
-                [class.bg-amber-500]="
-                  callService.state() !== 'connected'
-                "
-              ></span>
-
-              {{
-                callService.state() === 'connected'
-                  ? 'Connected'
-                  : 'Connecting'
-              }}
-            </span>
-          </div>
         </div>
       }
     }
 
-    <!-- Audio element for voice calls -->
-    <audio
-      #remoteAudio
-      autoplay
-      playsinline
-      class="hidden"
-    ></audio>
+    <!-- The other person's sound, for voice and video calls alike. -->
+    <audio #remoteAudio autoplay playsinline class="hidden"></audio>
   `,
 })
 export class ChatCallPanelComponent implements OnDestroy {
   readonly callService = inject(ChatCallService);
+  private readonly toaster = inject(HotToastService);
 
-  @ViewChild('remoteAudio')
-  private remoteAudio?: ElementRef<HTMLAudioElement>;
+  // Signal queries: the effects below re-run when a video element appears,
+  // so a stream that arrived first still reaches it.
+  private readonly remoteAudio = viewChild<ElementRef<HTMLAudioElement>>('remoteAudio');
+  private readonly remoteVideo = viewChild<ElementRef<HTMLVideoElement>>('remoteVideo');
+  private readonly localVideo = viewChild<ElementRef<HTMLVideoElement>>('localVideo');
 
-  @ViewChild('remoteVideo')
-  private remoteVideo?: ElementRef<HTMLVideoElement>;
-
-  @ViewChild('localVideo')
-  private localVideo?: ElementRef<HTMLVideoElement>;
+  private ringtone: { context: AudioContext; timer: ReturnType<typeof setInterval> } | null = null;
 
   private readonly remoteStreamEffect = effect(() => {
     const stream = this.callService.remoteStream();
-
-    const audio = this.remoteAudio?.nativeElement;
-
-    if (audio && audio.srcObject !== stream) {
-      audio.srcObject = stream;
-    }
-
-    const video = this.remoteVideo?.nativeElement;
-
-    if (video && video.srcObject !== stream) {
-      video.srcObject = stream;
-
-      void video.play().catch(() => {
-        // Browser autoplay restrictions may prevent playback.
-      });
-    }
+    this.attach(this.remoteAudio()?.nativeElement, stream);
+    this.attach(this.remoteVideo()?.nativeElement, stream);
   });
 
   private readonly localStreamEffect = effect(() => {
-    const stream = this.callService.localStream();
+    this.attach(this.localVideo()?.nativeElement, this.callService.localStream());
+  });
 
-    const video = this.localVideo?.nativeElement;
-
-    if (video && video.srcObject !== stream) {
-      video.srcObject = stream;
-
-      void video.play().catch(() => {
-        // Local muted video normally autoplay succeeds.
-      });
-    }
+  /** Rings (and vibrates phones) while a call to you is waiting. */
+  private readonly ringEffect = effect(() => {
+    if (this.callService.incomingCall()) this.startRingtone();
+    else this.stopRingtone();
   });
 
   async accept(): Promise<void> {
-    await this.callService.acceptIncomingCall();
+    this.stopRingtone();
+    try {
+      await this.callService.acceptIncomingCall();
+    } catch (error) {
+      this.toaster.error(this.callError(error));
+    }
   }
 
   async decline(): Promise<void> {
@@ -344,7 +234,75 @@ export class ChatCallPanelComponent implements OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.stopRingtone();
     this.remoteStreamEffect.destroy();
     this.localStreamEffect.destroy();
+    this.ringEffect.destroy();
+  }
+
+  private attach(element: HTMLMediaElement | undefined, stream: MediaStream | null): void {
+    if (!element || element.srcObject === stream) return;
+    element.srcObject = stream;
+    if (stream) {
+      void element.play().catch(() => {
+        // The browser may wait for a click before playing sound.
+      });
+    }
+  }
+
+  /** Plain words for the problems people meet when answering. */
+  private callError(error: unknown): string {
+    const name = error instanceof DOMException ? error.name : '';
+    if (name === 'NotAllowedError' || name === 'SecurityError') {
+      return 'Zebron can\'t use your microphone or camera. Allow them for zebron.org in your browser\'s site settings, then try again.';
+    }
+    if (name === 'NotFoundError' || name === 'OverconstrainedError') {
+      return 'No microphone or camera was found on this device.';
+    }
+    if (name === 'NotReadableError') {
+      return 'Your microphone or camera is being used by another app. Close it and try again.';
+    }
+    if (/permission|insufficient/i.test(error instanceof Error ? error.message : '')) {
+      return 'This call has already ended.';
+    }
+    return error instanceof Error && error.message ? error.message : 'The call could not be answered.';
+  }
+
+  /** A soft two-tone ring every two seconds, made in the browser (no sound file). */
+  private startRingtone(): void {
+    if (this.ringtone || typeof window === 'undefined') return;
+    const AudioCtor = window.AudioContext ?? (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!AudioCtor) return;
+    try {
+      const context = new AudioCtor();
+      void context.resume().catch(() => undefined);
+      const ring = () => {
+        navigator.vibrate?.([300, 200, 300]);
+        for (const [offset, frequency] of [[0, 660], [0.4, 520]] as const) {
+          const oscillator = context.createOscillator();
+          const gain = context.createGain();
+          const start = context.currentTime + offset;
+          oscillator.frequency.value = frequency;
+          gain.gain.setValueAtTime(0.0001, start);
+          gain.gain.exponentialRampToValueAtTime(0.15, start + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.35);
+          oscillator.connect(gain).connect(context.destination);
+          oscillator.start(start);
+          oscillator.stop(start + 0.4);
+        }
+      };
+      ring();
+      this.ringtone = { context, timer: setInterval(ring, 2000) };
+    } catch {
+      // No sound available: the card still shows.
+    }
+  }
+
+  private stopRingtone(): void {
+    if (!this.ringtone) return;
+    clearInterval(this.ringtone.timer);
+    void this.ringtone.context.close().catch(() => undefined);
+    navigator.vibrate?.(0);
+    this.ringtone = null;
   }
 }

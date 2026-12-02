@@ -1,8 +1,12 @@
 import {
   Injectable,
+  PLATFORM_ID,
+  effect,
   inject,
   signal,
+  untracked,
 } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 
 import {
   addDoc,
@@ -33,6 +37,23 @@ import {
 /** How long call signalling records are kept before automatic deletion. */
 const CALL_SIGNALLING_RETENTION_MS = 7 * 24 * 60 * 60 * 1000;
 
+/** How long a call rings before it counts as missed. */
+const RINGING_TIMEOUT_MS = 30_000;
+
+/**
+ * A ringing call older than this is ignored: its caller left without
+ * hanging up (closed the tab), so it would otherwise ring again every time
+ * the callee opens Zebron until it is deleted. Longer than the ringing
+ * timeout to allow for clocks that differ a little.
+ */
+const STALE_RINGING_MS = 60_000;
+
+/** The person calling you, from their Community profile. */
+export interface IncomingCaller {
+  name: string;
+  photoUrl: string | null;
+}
+
 @Injectable({
   providedIn: 'root',
 })
@@ -45,8 +66,13 @@ export class ChatCallService {
     'idle' | 'outgoing' | 'incoming' | 'connecting' | 'connected'
   >('idle');
 
+  /** The call you are making or are in (not set while a call to you is still ringing). */
   readonly activeCall = signal<ChatCall | null>(null);
   readonly incomingCall = signal<ChatCall | null>(null);
+  readonly incomingCaller = signal<IncomingCaller | null>(null);
+
+  private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
+  private listeningFor: string | null = null;
 
   readonly localStream = signal<MediaStream | null>(null);
   readonly remoteStream = signal<MediaStream | null>(null);
@@ -79,7 +105,22 @@ export class ChatCallService {
   private cleaningUp = false;
 
   constructor() {
-    this.startIncomingCallListener();
+    // Listen for calls to whoever is signed in, in the browser only (never
+    // during server rendering). Signing out stops listening and ends any call.
+    if (!this.browser) return;
+    effect(() => {
+      const uid = this.authService.firebaseUser()?.uid ?? null;
+      untracked(() => void this.listenFor(uid));
+    });
+  }
+
+  private async listenFor(uid: string | null): Promise<void> {
+    if (uid === this.listeningFor) return;
+    this.listeningFor = uid;
+    this.incomingSubscription?.();
+    this.incomingSubscription = null;
+    await this.cleanup(true);
+    if (uid) this.startIncomingCallListener();
   }
 
   // ============================================================
@@ -141,11 +182,13 @@ export class ChatCallService {
       return;
     }
 
-    await this.prepareLocalMedia(type);
-
+    // Set before asking for the microphone, so a second click while the
+    // browser's permission prompt is open doesn't start a second call.
     this.state.set('outgoing');
 
     try {
+      await this.prepareLocalMedia(type);
+
       const callReference = await addDoc(
         collection(
           firestore,
@@ -242,9 +285,9 @@ export class ChatCallService {
           incoming.id,
         );
 
-      if (!call) {
+      if (!call || call.status !== 'ringing') {
         throw new Error(
-          'The incoming call offer was not available.',
+          'This call has already ended.',
         );
       }
 
@@ -915,13 +958,7 @@ export class ChatCallService {
   private startIncomingCallListener(): void {
     const userId = this.currentUserId();
 
-    if (!userId) {
-      setTimeout(
-        () =>
-          this.startIncomingCallListener(),
-        500,
-      );
-
+    if (!userId || userId !== this.listeningFor) {
       return;
     }
 
@@ -956,8 +993,20 @@ export class ChatCallService {
               ),
             )
             .filter((call) =>
-              Boolean(call.offer),
+              Boolean(call.offer) && this.isFresh(call),
             );
+
+          // The call ringing here was cancelled, declined elsewhere or
+          // missed: it no longer rings, so take the card away.
+          const ringing = this.incomingCall();
+          if (
+            ringing &&
+            this.state() === 'incoming' &&
+            !calls.some((call) => call.id === ringing.id)
+          ) {
+            void this.cleanup(true);
+            return;
+          }
 
           if (
             calls.length === 0 ||
@@ -969,8 +1018,8 @@ export class ChatCallService {
           const call = calls[0];
 
           this.incomingCall.set(call);
-          this.activeCall.set(call);
           this.state.set('incoming');
+          void this.loadCaller(call);
 
           this.startRingingTimeout(
             call.id,
@@ -986,13 +1035,38 @@ export class ChatCallService {
           this.incomingSubscription =
             null;
 
+          // Try again unless the person signed out or changed meanwhile.
           setTimeout(
             () =>
               this.startIncomingCallListener(),
-            2000,
+            5000,
           );
         },
       );
+  }
+
+  /** A ringing call that started recently (a call still being written has no time yet). */
+  private isFresh(call: ChatCall): boolean {
+    const created = call.createdAt?.toMillis?.();
+    return created === undefined || Date.now() - created < STALE_RINGING_MS;
+  }
+
+  /** The caller's name and photo for the incoming-call card. */
+  private async loadCaller(call: ChatCall): Promise<void> {
+    this.incomingCaller.set({ name: 'Someone', photoUrl: null });
+    try {
+      const profile = await getDoc(doc(firestore, 'communityProfiles', call.callerId));
+      if (this.incomingCall()?.id !== call.id) return;
+      const data = profile.data() ?? {};
+      const name =
+        [data['displayName'], data['preferredName'], [data['firstName'], data['lastName']].filter(Boolean).join(' ')]
+          .map((value) => (typeof value === 'string' ? value.trim() : ''))
+          .find(Boolean) || 'Someone';
+      const photoUrl = typeof data['photoUrl'] === 'string' && data['photoUrl'] ? data['photoUrl'] : null;
+      this.incomingCaller.set({ name, photoUrl });
+    } catch {
+      // Keep "Someone": the call still works without the name.
+    }
   }
 
   // ============================================================
@@ -1032,6 +1106,14 @@ export class ChatCallService {
              */
             if (call.status !== 'ringing') {
               this.clearRingingTimer();
+
+              // Still showing as ringing here although it ended: clear it.
+              if (
+                this.state() === 'incoming' &&
+                this.incomingCall()?.id === callId
+              ) {
+                await this.cleanup(true);
+              }
               return;
             }
 
@@ -1054,7 +1136,7 @@ export class ChatCallService {
             );
           }
         },
-        30000,
+        RINGING_TIMEOUT_MS,
       );
   }
 
@@ -1137,6 +1219,7 @@ export class ChatCallService {
 
       if (clearIncoming) {
         this.incomingCall.set(null);
+        this.incomingCaller.set(null);
       }
 
       this.state.set('idle');
