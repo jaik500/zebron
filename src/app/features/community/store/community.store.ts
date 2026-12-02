@@ -31,6 +31,7 @@ import { CommunityReactionService } from '../services/community-reaction.service
 import { CommunityReactionType } from '../models/community-reaction.model';
 
 import { LoggerService } from '../../../core/services/logger.service';
+import { CommunityScopeService } from '../services/community-scope.service';
 
 import { CommunityBookmarkService } from '../services/community-bookmark.service';
 import { CommunitySortMode, CommunityFeedMode } from '../models/community-feed.model';
@@ -103,6 +104,12 @@ followingUserIds: string[];
 
   refreshing: boolean;
 
+  /**
+   * Which feed is in `posts` (community|user|mode|sort|topic). Loading the
+   * same feed again keeps the posts on screen and refreshes in the background.
+   */
+  feedKey: string | null;
+
 
   // ----------------------------------------------------------
   // Error
@@ -163,6 +170,8 @@ const initialState: CommunityState = {
   loadingMore: false,
 
   refreshing: false,
+
+  feedKey: null,
 
 
   // Error
@@ -408,6 +417,9 @@ export const CommunityStore = signalStore(
   // ==========================================================
 
   withMethods((store) => {
+
+    const scope =
+      inject(CommunityScopeService);
 
     const authService =
       inject(AuthService);
@@ -803,13 +815,48 @@ export const CommunityStore = signalStore(
     // LOAD INITIAL DATA
     // ========================================================
 
+    const currentFeedKey = (): string =>
+      [
+        scope.organizationId() ?? 'public',
+        authService.user()?.id ?? '',
+        store.feedMode(),
+        store.sortMode(),
+        store.selectedTopicId() ?? '',
+      ].join('|');
+
+    /**
+     * Load the feed. The same feed as last time (coming back to the page,
+     * after posting): the posts already shown stay while it reloads in the
+     * background, and a failed reload keeps them. Another feed, community or
+     * person: start empty with the loading card.
+     */
     const loadInitialData =
       async (): Promise<void> => {
 
-        patchState(store, {
-          loading: true,
-          error: null,
-        });
+        const key = currentFeedKey();
+        const inBackground =
+          store.feedKey() === key && store.posts().length > 0;
+
+        if (!inBackground) {
+          patchState(store, { posts: [], feedKey: null });
+        }
+
+        await loadFeedData(inBackground);
+
+        const failed = !!store.error();
+        patchState(store,
+          inBackground && failed
+            ? { refreshing: false, error: null }
+            : { refreshing: false, feedKey: failed ? null : key },
+        );
+      };
+
+    const loadFeedData =
+      async (inBackground: boolean): Promise<void> => {
+
+        patchState(store, inBackground
+          ? { refreshing: true, error: null }
+          : { loading: true, error: null });
 
         try {
 

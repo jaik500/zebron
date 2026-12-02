@@ -35,22 +35,23 @@ import { LoggerService } from '../../../../core/services/logger.service';
   ],
 
   template: `
-    <section class="space-y-4">
+    <section class="relative space-y-4">
 
       <!-- ============================================================
-           REFRESHING
+           REFRESHING: a small floating pill over the top of the feed,
+           so the posts already shown stay where they are.
            ============================================================ -->
 
       @if (store.refreshing()) {
         <div
-          class="flex items-center justify-center gap-2
-                 rounded-xl border border-[#D6E6E7]
-                 bg-white px-4 py-3"
+          class="pointer-events-none absolute left-1/2 top-1 z-10 flex -translate-x-1/2 items-center gap-1.5
+                 rounded-full border border-[#D6E6E7] bg-white/95 px-3 py-1 shadow-sm"
+          role="status"
         >
-          <mat-spinner diameter="20" />
+          <mat-spinner diameter="14" />
 
-          <span class="text-sm text-slate-600">
-            Refreshing community…
+          <span class="text-xs text-slate-600">
+            Updating…
           </span>
         </div>
       }

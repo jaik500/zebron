@@ -149,6 +149,6 @@ export class CommunityChatComponent
   }
 
   ngOnDestroy(): void {
-    this.chatStore.clear();
+    this.chatStore.leave();
   }
 }

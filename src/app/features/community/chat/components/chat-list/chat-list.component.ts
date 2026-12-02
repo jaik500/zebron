@@ -54,8 +54,10 @@ import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-
 
           <p
             class="text-xs text-gray-500"
+            aria-live="polite"
           >
-            Your conversations
+            <!-- Background refresh: the list stays; only this line changes. -->
+            {{ store.refreshing() ? 'Updating…' : 'Your conversations' }}
           </p>
         </div>
 

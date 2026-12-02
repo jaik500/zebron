@@ -15,6 +15,7 @@ import type { Unsubscribe } from 'firebase/firestore';
 
 import { AuthService } from '../../../../core/services/auth.service';
 import { LoggerService } from '../../../../core/services/logger.service';
+import { CommunityScopeService } from '../../services/community-scope.service';
 
 import {
   ChatConversation,
@@ -45,6 +46,10 @@ interface ChatState {
   messages: ChatMessage[];
 
   loading: boolean;
+  /** Reloading in the background while the conversations already shown stay. */
+  refreshing: boolean;
+  /** Whose conversations, in which community (uid|organizationId), are in `conversations`. */
+  conversationsKey: string | null;
   messagesLoading: boolean;
   sending: boolean;
   uploading: boolean;
@@ -66,6 +71,8 @@ const initialState: ChatState = {
   messages: [],
 
   loading: false,
+  refreshing: false,
+  conversationsKey: null,
   messagesLoading: false,
   sending: false,
   uploading: false,
@@ -138,8 +145,37 @@ export const ChatStore = signalStore(
     const chatService = inject(ChatService);
     const authService = inject(AuthService);
     const logger = inject(LoggerService);
+    const scope = inject(CommunityScopeService);
 
     let messageSubscription: Unsubscribe | null = null;
+
+    /**
+     * Last messages seen per conversation (this tab only, cleared on sign-out
+     * and with clear()), so reopening a conversation shows them at once while
+     * the live listener catches up. Kept for the most recent conversations only.
+     */
+    const MESSAGE_CACHE_LIMIT = 20;
+    const messageCache = new Map<string, ChatMessage[]>();
+    let cacheOwner: string | null = null;
+
+    function cacheMessages(conversationId: string, messages: ChatMessage[]): void {
+      messageCache.delete(conversationId);
+      messageCache.set(conversationId, messages);
+      while (messageCache.size > MESSAGE_CACHE_LIMIT) {
+        messageCache.delete(messageCache.keys().next().value as string);
+      }
+    }
+
+    /** A different person signed in (or signed out): forget everything cached. */
+    function forgetOtherUsers(uid: string | null): void {
+      if (cacheOwner === uid) return;
+      cacheOwner = uid;
+      messageCache.clear();
+      if (store.conversationsKey() && !store.conversationsKey()!.startsWith((uid ?? '') + '|')) {
+        stopMessageSubscription();
+        patchState(store, initialState);
+      }
+    }
 
     function stopMessageSubscription(): void {
       if (messageSubscription) {
@@ -209,20 +245,29 @@ export const ChatStore = signalStore(
      async loadConversations(): Promise<void> {
   const firebaseUid = authService.firebaseUser()?.uid;
 
+  forgetOtherUsers(firebaseUid ?? null);
+
   if (!firebaseUid) {
     patchState(store, {
       conversations: [],
+      conversationsKey: null,
       loading: false,
+      refreshing: false,
       error: 'You must be signed in to view your conversations.',
     });
 
     return;
   }
 
-  patchState(store, {
-    loading: true,
-    error: null,
-  });
+  // Same person and community as last time: keep showing the conversations
+  // already loaded and refresh them in the background.
+  const key = firebaseUid + '|' + (scope.organizationId() ?? 'public');
+  const inBackground =
+    store.conversationsKey() === key && store.conversations().length > 0;
+
+  patchState(store, inBackground
+    ? { refreshing: true, error: null }
+    : { conversations: [], conversationsKey: null, loading: true, refreshing: false, error: null });
 
   try {
     // Use the Firebase Authentication UID because Firestore
@@ -232,7 +277,9 @@ export const ChatStore = signalStore(
 
     patchState(store, {
       conversations,
+      conversationsKey: key,
       loading: false,
+      refreshing: false,
       error: null,
     });
 
@@ -259,11 +306,10 @@ export const ChatStore = signalStore(
       },
     );
 
-    patchState(store, {
-      conversations: [],
-      loading: false,
-      error: message,
-    });
+    // A failed background refresh keeps what is on screen.
+    patchState(store, inBackground
+      ? { refreshing: false }
+      : { conversations: [], loading: false, refreshing: false, error: message });
   }
 },
 
@@ -739,7 +785,29 @@ export const ChatStore = signalStore(
 
       clear(): void {
         stopMessageSubscription();
+        messageCache.clear();
         patchState(store, initialState);
+      },
+
+      /**
+       * Leaving the Messages page: stop listening and close the open
+       * conversation, but keep the conversation list and recent messages so
+       * coming back shows them at once while they refresh.
+       */
+      leave(): void {
+        const id = store.activeConversationId();
+        if (id && store.messages().length) cacheMessages(id, store.messages());
+        stopMessageSubscription();
+        patchState(store, {
+          activeConversationId: null,
+          activeConversation: null,
+          messages: [],
+          messagesLoading: false,
+          messagesError: null,
+          sending: false,
+          uploading: false,
+          uploadProgress: 0,
+        });
       },
 
 
@@ -861,11 +929,15 @@ async function openConversationInternal(
 
     stopMessageSubscription();
 
+    // Show what we already have (the list entry and recent messages) at once;
+    // the server read and the live listener then update it in place.
+    const cached = messageCache.get(id);
     patchState(store, {
       activeConversationId: id,
-      activeConversation: null,
-      messages: [],
-      messagesLoading: true,
+      activeConversation:
+        store.conversations().find((item) => item.id === id) ?? null,
+      messages: cached ?? [],
+      messagesLoading: !cached,
       messagesError: null,
       error: null,
     });
@@ -913,6 +985,8 @@ await chatService.markConversationAsRead(
       messageSubscription = chatService.subscribeToMessages(
         id,
         (messages) => {
+          if (store.activeConversationId() !== id) return;
+          cacheMessages(id, messages);
           patchState(store, {
             messages,
             messagesLoading: false,
