@@ -53,6 +53,12 @@ describe('installable app', () => {
     expect(groups[pagesIndex].resources.files).toContain('/*.js');
   });
 
+  it('keeps the compact open-jobs list for slow and offline visits', () => {
+    const group = ngsw.dataGroups.find((item: { name: string }) => item.name === 'open-jobs');
+    expect(group.urls).toEqual(['/api/jobs/open']);
+    expect(group.cacheConfig).toMatchObject({ strategy: 'freshness', maxSize: 1 });
+  });
+
   it('never stores videos or the Coding Lab sandbox on the device', () => {
     const files: string[] = ngsw.assetGroups.flatMap((group: { resources: { files: string[] } }) => group.resources.files);
     expect(files.some((file) => /\/videos\/|\.mp4\b|\.webm\b|coding-lab/.test(file))).toBe(false);

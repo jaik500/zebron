@@ -256,7 +256,7 @@ export interface CommunityPostAuthor {
 /**
  * A photo in a post. Stored in Cloud Storage at
  * communityPosts/{authorId}/{postId}/{file}; shrunk in the browser to at
- * most 1600 px a side (which also drops camera data such as location).
+ * most 1280 px a side (which also drops camera data such as location).
  */
 export interface CommunityPostImage {
   url: string;

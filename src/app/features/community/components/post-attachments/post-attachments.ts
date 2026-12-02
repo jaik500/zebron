@@ -12,8 +12,10 @@ export const MAX_POST_IMAGES = 4;
 export const POST_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
 /** Largest file a person may pick; it is shrunk before upload. */
 export const POST_IMAGE_MAX_INPUT_BYTES = 15 * 1024 * 1024;
-/** Stored photos are at most this many pixels wide or high. */
-export const POST_IMAGE_MAX_SIDE = 1600;
+/** Stored photos are at most this many pixels wide or high: sharp on phones
+ * and in the feed on computers, about a third smaller than 1600 px (slow
+ * connections). Posts made before December 2026 keep 1600 px photos. */
+export const POST_IMAGE_MAX_SIDE = 1280;
 /** Stored photo size limit (storage.rules checks the same). */
 export const POST_IMAGE_MAX_STORED_BYTES = 2 * 1024 * 1024;
 /** Alt text length (firestore.rules checks the same). */

@@ -51,6 +51,16 @@
   ],
   "dataGroups": [
     {
+      "name": "open-jobs",
+      "urls": ["/api/jobs/open"],
+      "cacheConfig": {
+        "strategy": "freshness",
+        "timeout": "5s",
+        "maxSize": 1,
+        "maxAge": "7d"
+      }
+    },
+    {
       "name": "google-fonts",
       "urls": ["https://fonts.googleapis.com/**", "https://fonts.gstatic.com/**"],
       "cacheConfig": {

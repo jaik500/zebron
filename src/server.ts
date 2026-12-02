@@ -8,6 +8,7 @@ import {
 import express from 'express';
 
 import { join } from 'node:path';
+import { gzipSync } from 'node:zlib';
 
 import { getApps, initializeApp } from 'firebase-admin/app';
 
@@ -259,6 +260,133 @@ async function jobSitemapUrls(): Promise<string> {
     return '';
   }
 }
+
+// ------------------------------------------------------------------
+// OPEN JOBS FOR THE JOB BOARD (/api/jobs/open)
+// ------------------------------------------------------------------
+
+/**
+ * The job board searches and filters every open job in the browser. Full
+ * job documents average about 10 KB (most of it the description), so
+ * reading them all from Firestore in the browser meant tens of megabytes
+ * per visit. This endpoint sends only what the list needs, with a short
+ * plain-text excerpt of the description for keyword search, gzip
+ * compressed, and keeps it for 5 minutes (here and in the CDN), so
+ * Firestore is read once per 5 minutes instead of once per visitor.
+ * The job page itself still reads the full job (JobService.getJob).
+ * Client: FirestoreJobRepository.getActiveJobs. Listings past their expiry
+ * are left out with the same rule as jobSitemapUrls().
+ */
+const OPEN_JOBS_CACHE_MS = 5 * 60 * 1000;
+const OPEN_JOBS_EXCERPT_LENGTH = 300;
+
+interface OpenJobsPayload {
+  json: string;
+  gzip: Buffer;
+  createdAt: number;
+}
+
+let openJobsCache: OpenJobsPayload | null = null;
+let openJobsLoading: Promise<OpenJobsPayload> | null = null;
+
+function plainExcerpt(value: unknown, max = OPEN_JOBS_EXCERPT_LENGTH): string {
+  if (typeof value !== 'string') return '';
+  const text = value
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&nbsp;/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/\s+/g, ' ')
+    .trim();
+  return text.length > max ? `${text.slice(0, max).trimEnd()}…` : text;
+}
+
+async function buildOpenJobs(): Promise<OpenJobsPayload> {
+  const DAY_MS = 24 * 60 * 60 * 1000;
+  const millis = (value: unknown): number | null => {
+    const iso = toIsoString(value);
+    return iso ? Date.parse(iso) : null;
+  };
+  const snapshot = await adminFirestore.collection('jobs').where('status', '==', 'active').get();
+  const now = Date.now();
+  const jobs = [];
+
+  for (const document of snapshot.docs) {
+    const data = document.data();
+    const deadline = millis(data['applicationDeadline']);
+    const posted = millis(data['postedAt']) ?? millis(data['createdAt']);
+    const expires =
+      millis(data['expiresAt']) ??
+      (deadline !== null ? deadline + 5 * DAY_MS : posted !== null ? posted + 60 * DAY_MS : null);
+    if (expires !== null && now >= expires) continue;
+
+    jobs.push({
+      id: document.id,
+      title: data['title'] ?? '',
+      organizationId: data['organizationId'] ?? undefined,
+      organizationName: data['organizationName'] ?? '',
+      description: plainExcerpt(data['description']),
+      employmentType: data['employmentType'] ?? undefined,
+      workArrangement: data['workArrangement'] ?? undefined,
+      categoryId: data['categoryId'] ?? undefined,
+      categoryName: data['categoryName'] ?? undefined,
+      sectors: data['sectors'] ?? undefined,
+      location: data['location'] ?? undefined,
+      compensation: data['compensation'] ?? undefined,
+      skills: Array.isArray(data['skills']) ? data['skills'] : [],
+      tags: Array.isArray(data['tags']) ? data['tags'] : [],
+      applicationUrl: data['applicationUrl'] ?? '',
+      sourceName: data['sourceName'] ?? undefined,
+      jobOrigin: data['jobOrigin'] ?? undefined,
+      status: 'active',
+      featured: data['featured'] === true,
+      // Dates as milliseconds (the client turns them back into Timestamps).
+      applicationDeadline: deadline,
+      postedAt: millis(data['postedAt']),
+      expiresAt: expires,
+      createdAt: millis(data['createdAt']),
+      updatedAt: millis(data['updatedAt']),
+    });
+  }
+
+  const json = JSON.stringify({ generatedAt: now, count: jobs.length, jobs });
+  return { json, gzip: gzipSync(json), createdAt: now };
+}
+
+/** The cached list, rebuilt at most every 5 minutes (one build at a time). */
+async function openJobs(): Promise<OpenJobsPayload> {
+  if (openJobsCache && Date.now() - openJobsCache.createdAt < OPEN_JOBS_CACHE_MS) {
+    return openJobsCache;
+  }
+  openJobsLoading ??= buildOpenJobs()
+    .then((payload) => (openJobsCache = payload))
+    .finally(() => (openJobsLoading = null));
+  try {
+    return await openJobsLoading;
+  } catch (error) {
+    // Firestore unavailable: an older list is better than none.
+    if (openJobsCache) return openJobsCache;
+    throw error;
+  }
+}
+
+app.get('/api/jobs/open', async (req, res) => {
+  try {
+    const payload = await openJobs();
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=300');
+    res.setHeader('Vary', 'Accept-Encoding');
+    if (/\bgzip\b/.test(req.get('accept-encoding') ?? '')) {
+      res.setHeader('Content-Encoding', 'gzip');
+      res.send(payload.gzip);
+    } else {
+      res.send(payload.json);
+    }
+  } catch (error: unknown) {
+    console.error('Failed to list open jobs:', error instanceof Error ? error.message : String(error));
+    res.setHeader('Cache-Control', 'no-store');
+    res.status(503).json({ error: 'Open jobs are not available right now.' });
+  }
+});
 
 app.get('/sitemap.xml', async (_req, res) => {
   try {

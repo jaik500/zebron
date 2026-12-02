@@ -4,7 +4,7 @@ Give this file to an AI assistant (or a new developer) at the start of any
 work on Zebron. It explains what Zebron is, how it is built, where things
 live, the rules every change follows, and how we work together.
 
-- **Last updated:** 2 December 2026 (guide edition 221)
+- **Last updated:** 2 December 2026 (guide edition 222)
 - **Also in the Knowledge Center** as "Zebron platform overview for the team" (support and developers), and introduced on the Internal Blog in "How Zebron works: one page for the whole team" (`scripts/seed-blog-zebron-context.mjs`).
 - **Keep it current:** when a change makes anything here wrong (a new
   application, folder, collection, function, rule or way of working), update
@@ -60,7 +60,7 @@ branch `master`).
 
 ```
 src/
-  server.ts                 SSR server: security headers, CSP (report-only), sitemap.xml
+  server.ts                 SSR server: security headers, CSP (report-only), sitemap.xml, /api/jobs/open (compact job board list, 5 min cache)
   app/
     app.routes.ts           all routes (large, lazy-loaded)
     app.routes.server.ts    which routes render on the server
@@ -497,7 +497,7 @@ status badge. Still open:
 | Medium | Invitation acceptance doesn't require a verified email | organization-invitation-acceptance.ts |
 | Medium | Direct-message `participantInfo` (names and photos) isn't validated: people can pose as someone else | firestore.rules, communityConversations |
 | Medium | Static files cached for a year, including files that keep their name | src/server.ts (`express.static` maxAge) |
-| Medium | `/sitemap.xml` reads all resources and jobs on every request, no cache header | src/server.ts |
+| Low | `/sitemap.xml` reads all resources and jobs on every request, no cache header (the job board itself now uses the cached `/api/jobs/open`) | src/server.ts |
 | Medium | Contact form has no rate limit or bot check | `submitContactMessage` |
 | Medium | Messages calls use STUN only, no TURN relay: calls fail between some networks (strict firewalls, some mobile networks). Needs a TURN provider and a callable issuing short-lived credentials | chat-call.service.ts |
 | Medium | Maintenance mode doesn't block visitors yet | MaintenanceService, guards |

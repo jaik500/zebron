@@ -7,9 +7,11 @@ import {
   doc,
   getDoc,
   getDocs,
+  limit,
   orderBy,
   query,
   serverTimestamp,
+  Timestamp,
   updateDoc,
   where,
 } from 'firebase/firestore';
@@ -23,6 +25,41 @@ import {
 import {
   JobRepository,
 } from '../job.repository';
+
+/** Compact open jobs, built by server.ts (cached 5 minutes). */
+export const OPEN_JOBS_URL = '/api/jobs/open';
+
+/** Jobs read from Firestore when the compact list can't be used. */
+export const ACTIVE_JOBS_FALLBACK_LIMIT = 100;
+
+/** A job as /api/jobs/open sends it: dates in milliseconds. */
+type CompactJob = Omit<
+  Job,
+  'applicationDeadline' | 'postedAt' | 'expiresAt' | 'createdAt' | 'updatedAt' | 'createdBy'
+> & {
+  applicationDeadline?: number | null;
+  postedAt?: number | null;
+  expiresAt?: number | null;
+  createdAt?: number | null;
+  updatedAt?: number | null;
+};
+
+function timestampOrNull(value: number | null | undefined): Timestamp | null {
+  return typeof value === 'number' ? Timestamp.fromMillis(value) : null;
+}
+
+/** A compact job as a Job (dates back to Timestamps). */
+export function fromCompactJob(job: CompactJob): Job {
+  return {
+    ...job,
+    createdBy: '',
+    applicationDeadline: timestampOrNull(job.applicationDeadline),
+    postedAt: timestampOrNull(job.postedAt),
+    expiresAt: timestampOrNull(job.expiresAt),
+    createdAt: timestampOrNull(job.createdAt) ?? undefined,
+    updatedAt: timestampOrNull(job.updatedAt) ?? undefined,
+  };
+}
 
 @Injectable({
   providedIn: 'root',
@@ -93,30 +130,47 @@ export class FirestoreJobRepository
   }
 
 
+  /**
+   * Open jobs for the job board.
+   *
+   * In the browser: the compact list from /api/jobs/open (server.ts), about
+   * 300 bytes a job instead of about 10 KB, cached for 5 minutes and kept by
+   * the service worker for offline use. The description is a short
+   * plain-text excerpt; the job page reads the full job (getJob).
+   *
+   * On the server (SSR), or when that list can't be reached: the newest
+   * ACTIVE_JOBS_FALLBACK_LIMIT jobs from Firestore (never all of them).
+   */
   async getActiveJobs(): Promise<Job[]> {
 
-    const jobsQuery =
-      query(
-        this.jobsCollection,
+    if (typeof window !== 'undefined' && typeof fetch === 'function') {
+      try {
+        const response =
+          await fetch(OPEN_JOBS_URL, { headers: { accept: 'application/json' } });
 
-        where(
-          'status',
-          '==',
-          'active',
-        ),
+        if (response.ok) {
+          const body =
+            (await response.json()) as { jobs?: CompactJob[] };
 
-        orderBy(
-          'createdAt',
-          'desc',
-        ),
-      );
-
+          if (Array.isArray(body.jobs)) {
+            return body.jobs.map(fromCompactJob);
+          }
+        }
+      } catch {
+        // Offline with nothing saved, or the endpoint is missing (ng serve):
+        // use Firestore below.
+      }
+    }
 
     const snapshot =
       await getDocs(
-        jobsQuery,
+        query(
+          this.jobsCollection,
+          where('status', '==', 'active'),
+          orderBy('createdAt', 'desc'),
+          limit(ACTIVE_JOBS_FALLBACK_LIMIT),
+        ),
       );
-
 
     return snapshot.docs.map(
       (item) => ({
@@ -126,6 +180,7 @@ export class FirestoreJobRepository
     );
 
   }
+
 
 
   async createJob(

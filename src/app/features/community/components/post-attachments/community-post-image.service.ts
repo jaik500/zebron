@@ -8,7 +8,7 @@ import { POST_IMAGE_MAX_SIDE, POST_IMAGE_MAX_STORED_BYTES, fitWithin, imageFileP
 /**
  * Photos in Community posts.
  *
- * Each photo is redrawn in the browser at most 1600 px a side as WebP (JPEG
+ * Each photo is redrawn in the browser at most POST_IMAGE_MAX_SIDE (1280 px) a side as WebP (JPEG
  * where WebP isn't supported). Redrawing also leaves out camera data such as
  * the place the photo was taken. Files go to
  * communityPosts/{authorId}/{postId}/{file} (see storage.rules); the post
