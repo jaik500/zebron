@@ -613,17 +613,19 @@ import { PostResourceCardComponent } from '../../components/post-attachments/pos
                   gap-4
                   border-b
                   border-slate-200
-                  px-5
-                  py-4
+                  px-3
+                  py-2.5
                   sm:px-7
+                  sm:py-4
                 "
               >
                 <div>
                   <h2
                     class="
-                      text-lg
+                      text-base
                       font-semibold
                       text-slate-900
+                      sm:text-lg
                     "
                   >
                     Comments
@@ -632,8 +634,10 @@ import { PostResourceCardComponent } from '../../components/post-attachments/pos
                   <p
                     class="
                       mt-0.5
+                      hidden
                       text-sm
                       text-slate-500
+                      sm:block
                     "
                   >
                     Join the conversation.
@@ -666,18 +670,21 @@ import { PostResourceCardComponent } from '../../components/post-attachments/pos
                   border-b
                   border-slate-200
                   bg-slate-50
-                  px-5
-                  py-5
+                  px-3
+                  py-3
                   sm:px-7
+                  sm:py-5
                 "
               >
-                <mat-form-field appearance="outline" class="w-full" floatLabel="always">
+                <!-- Compact: two lines on phones, taller from sm up. -->
+                <mat-form-field appearance="outline" class="w-full" floatLabel="always" subscriptSizing="dynamic">
                   <mat-label> Add a comment </mat-label>
 
                   <textarea
                     matInput
-                    rows="4"
+                    rows="2"
                     maxlength="2000"
+                    class="sm:!min-h-20"
                     [(ngModel)]="commentText"
                     placeholder="Share your thoughts..."
                   ></textarea>
@@ -720,9 +727,9 @@ import { PostResourceCardComponent } from '../../components/post-attachments/pos
 
                 <!-- Submit -->
 
-                <div class="mt-3 flex justify-end">
+                <div class="mt-2 flex justify-end">
                   @if (commentStore.saving()) {
-                    <button mat-flat-button type="button" disabled>
+                    <button mat-flat-button type="button" class="max-sm:!h-9 max-sm:!text-sm" disabled>
                       <mat-spinner diameter="18" class="mr-2" />
 
                       Posting…
@@ -731,6 +738,7 @@ import { PostResourceCardComponent } from '../../components/post-attachments/pos
                     <button
                       mat-flat-button
                       type="button"
+                      class="max-sm:!h-9 max-sm:!text-sm"
                       [disabled]="!canSubmitComment()"
                       (click)="addComment()"
                     >
@@ -869,9 +877,10 @@ import { PostResourceCardComponent } from '../../components/post-attachments/pos
                   @for (comment of commentStore.topLevelComments(); track comment.id) {
                     <div
                       class="
-                        px-5
-                        py-5
+                        px-2
+                        py-2.5
                         sm:px-7
+                        sm:py-4
                       "
                     >
                       <app-community-comment

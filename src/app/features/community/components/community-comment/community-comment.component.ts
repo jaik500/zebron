@@ -73,11 +73,10 @@ import { CommunityModerationService } from '../../services/community-moderation.
          COMMENT CONTAINER
          ========================================================== -->
 
-    <div
-      class="group relative"
-      [class.ml-8]="depth() > 0"
-      [class.mt-4]="depth() > 0"
-    >
+    <!-- Compact on every screen, tightest on phones. Replies sit below their
+         comment's card (not inside it) behind a thin teal thread line, so on
+         phones they use almost the full width. -->
+    <div class="group relative">
 
       <!-- ========================================================
            DELETED COMMENT
@@ -86,17 +85,17 @@ import { CommunityModerationService } from '../../services/community-moderation.
       @if (isDeleted()) {
 
         <div
-          class="rounded-xl border border-gray-200 bg-gray-50 px-4 py-3"
+          class="rounded-lg border border-gray-200 bg-gray-50 px-2.5 py-1.5 sm:px-3 sm:py-2"
           role="status"
           aria-label="Deleted comment"
         >
 
           <div
-            class="flex items-center gap-2 text-sm italic text-gray-500"
+            class="flex items-center gap-1.5 text-xs italic text-gray-500"
           >
 
             <mat-icon
-              class="!h-5 !w-5 !text-[20px]"
+              class="!h-4 !w-4 !text-[16px]"
               aria-hidden="true"
             >
               delete_outline
@@ -116,8 +115,13 @@ import { CommunityModerationService } from '../../services/community-moderation.
              ACTIVE COMMENT
              ====================================================== -->
 
+        <!-- Replies: a light grey box without border or shadow. -->
         <div
-          class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm transition-shadow hover:shadow-md"
+          class="rounded-lg px-2.5 py-2 sm:px-3 sm:py-2.5"
+          [class.border]="depth() === 0"
+          [class.border-gray-200]="depth() === 0"
+          [class.bg-white]="depth() === 0"
+          [class.bg-gray-50]="depth() > 0"
         >
 
           <!-- ====================================================
@@ -125,17 +129,17 @@ import { CommunityModerationService } from '../../services/community-moderation.
                ==================================================== -->
 
           <div
-            class="flex items-start justify-between gap-3"
+            class="flex items-center justify-between gap-2"
           >
 
             <div
-              class="flex min-w-0 items-center gap-3"
+              class="flex min-w-0 items-center gap-2"
             >
 
               <!-- Avatar -->
 
               <div
-                class="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-slate-100"
+                class="flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-full bg-slate-100 sm:h-8 sm:w-8"
               >
 
                 @if (comment().author.photoUrl) {
@@ -149,7 +153,7 @@ import { CommunityModerationService } from '../../services/community-moderation.
                 } @else {
 
                   <span
-                    class="text-sm font-semibold text-slate-600"
+                    class="text-xs font-semibold text-slate-600"
                   >
                     {{ authorInitials() }}
                   </span>
@@ -159,23 +163,23 @@ import { CommunityModerationService } from '../../services/community-moderation.
               </div>
 
 
-              <!-- Author -->
+              <!-- Author and date on one line -->
 
               <div
-                class="min-w-0"
+                class="flex min-w-0 items-baseline gap-1.5"
               >
 
-                <div
-                  class="truncate text-sm font-semibold text-gray-900"
+                <span
+                  class="truncate text-[13px] font-semibold text-gray-900 sm:text-sm"
                 >
                   {{ comment().author.displayName }}
-                </div>
+                </span>
 
-                <div
-                  class="text-xs text-gray-500"
+                <span
+                  class="shrink-0 whitespace-nowrap text-[11px] text-gray-500 sm:text-xs"
                 >
                   {{ formattedDate() }}
-                </div>
+                </span>
 
               </div>
 
@@ -191,6 +195,7 @@ import { CommunityModerationService } from '../../services/community-moderation.
               <button
                 mat-icon-button
                 type="button"
+                class="!-my-1 !-mr-1.5 !h-8 !w-8 !p-1"
                 [matMenuTriggerFor]="commentMenu"
                 aria-label="Comment actions"
                 matTooltip="Comment actions"
@@ -231,7 +236,7 @@ import { CommunityModerationService } from '../../services/community-moderation.
                ==================================================== -->
 
           <div
-            class="mt-3 whitespace-pre-wrap break-words text-sm leading-6 text-gray-700"
+            class="mt-1 whitespace-pre-wrap break-words text-sm leading-5 text-gray-700 sm:mt-1.5 sm:leading-6"
           >
             {{ comment().content }}
           </div>
@@ -242,7 +247,7 @@ import { CommunityModerationService } from '../../services/community-moderation.
                ==================================================== -->
 
           <div
-            class="mt-3 flex items-center gap-1"
+            class="-mb-1 -ml-2 mt-0.5 flex items-center"
           >
 
             <!-- Reaction -->
@@ -250,8 +255,8 @@ import { CommunityModerationService } from '../../services/community-moderation.
             <button
               mat-button
               type="button"
-              class="!min-w-0"
-              [class.!text-blue-600]="hasCurrentUserReaction()"
+              class="zb-comment-action !min-w-0"
+              [class.!text-[#007979]]="hasCurrentUserReaction()"
               [disabled]="commentStore.deleting()"
               (click)="onReactionClick()"
               [attr.aria-pressed]="hasCurrentUserReaction()"
@@ -297,7 +302,7 @@ import { CommunityModerationService } from '../../services/community-moderation.
               <button
                 mat-button
                 type="button"
-                class="!min-w-0"
+                class="zb-comment-action !min-w-0"
                 (click)="startReply()"
                 aria-label="Reply to comment"
                 matTooltip="Reply"
@@ -331,19 +336,19 @@ import { CommunityModerationService } from '../../services/community-moderation.
                  ================================================== -->
 
             <div
-              class="reply-composer mt-4 rounded-xl border border-gray-200 bg-white p-4 shadow-sm"
+              class="reply-composer mt-1.5 rounded-lg border border-gray-200 bg-white p-2 sm:p-3"
             >
 
               <div
-                class="flex items-start gap-3"
+                class="flex items-start gap-2"
               >
 
                 <!-- ==================================================
-                     REPLY AVATAR
+                     REPLY AVATAR (hidden on phones to leave the width to the text)
                      ================================================== -->
 
                 <div
-                  class="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-slate-100"
+                  class="hidden h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-slate-100 sm:flex"
                 >
 
                   @if (comment().author.photoUrl) {
@@ -378,7 +383,7 @@ import { CommunityModerationService } from '../../services/community-moderation.
                   <!-- Reply heading -->
 
                   <div
-                    class="mb-3 text-sm font-semibold text-gray-900"
+                    class="mb-1.5 truncate text-xs font-semibold text-gray-900"
                   >
                     Reply to
                     {{ comment().author.displayName }}
@@ -390,7 +395,7 @@ import { CommunityModerationService } from '../../services/community-moderation.
                   <mat-form-field appearance="outline" subscriptSizing="dynamic" class="zb-field zb-field--flush">
                     <textarea
                       matInput
-                      rows="4"
+                      rows="2"
                       maxlength="2000"
                       placeholder="Write a reply..."
                       [value]="replyContent()"
@@ -405,13 +410,13 @@ import { CommunityModerationService } from '../../services/community-moderation.
                   <!-- Actions -->
 
                   <div
-                    class="mt-3 flex items-center justify-end gap-2"
+                    class="mt-1.5 flex items-center justify-end gap-1.5"
                   >
 
                     <button
                       mat-button
                       type="button"
-                      class="!rounded-full !px-4"
+                      class="zb-comment-action !rounded-full !px-3"
                       [disabled]="commentStore.saving()"
                       (click)="cancelReply()"
                     >
@@ -422,7 +427,7 @@ import { CommunityModerationService } from '../../services/community-moderation.
                     <button
                       mat-flat-button
                       type="button"
-                      class="!rounded-full !px-5"
+                      class="zb-comment-action !rounded-full !px-4"
                       [disabled]="
                         !canSubmitReply() ||
                         commentStore.saving()
@@ -458,53 +463,19 @@ import { CommunityModerationService } from '../../services/community-moderation.
 
           }
 
-
-
-
-          <!-- ====================================================
-               REPLIES
-               ==================================================== -->
-
-          @if (replies().length > 0) {
-
-            <div
-              class="mt-4 space-y-4 border-l-2 border-gray-100 pl-4"
-            >
-
-              @for (
-                reply of replies();
-                track reply.id
-              ) {
-
-                <app-community-comment
-                  [comment]="reply"
-                  [depth]="depth() + 1"
-                  (replyCreated)="replyCreated.emit($event)"
-                  (react)="react.emit($event)"
-                  (commentDeleted)="commentDeleted.emit($event)"
-                />
-
-              }
-
-            </div>
-
-          }
-
         </div>
 
       }
 
       <!-- ========================================================
-           DELETED COMMENT REPLIES
+           REPLIES (of active and deleted comments): below the card,
+           a 2px teal thread line with a small indent.
            ======================================================== -->
 
-      @if (
-        isDeleted() &&
-        replies().length > 0
-      ) {
+      @if (replies().length > 0) {
 
         <div
-          class="mt-4 space-y-4 border-l-2 border-gray-100 pl-4"
+          class="mt-1.5 space-y-1.5 border-l-2 border-[#007979]/20 pl-1.5 sm:mt-2 sm:space-y-2 sm:pl-3"
         >
 
           @for (
@@ -535,11 +506,25 @@ import { CommunityModerationService } from '../../services/community-moderation.
       display: block;
     }
 
+    /* Like, Reply, Cancel and the reply's send button: short and small. */
+    .zb-comment-action {
+      height: 30px;
+      padding-inline: 8px;
+      font-size: 12px;
+      --mat-button-text-container-height: 30px;
+      --mat-button-filled-container-height: 30px;
+    }
+    .zb-comment-action .mat-icon {
+      height: 16px;
+      width: 16px;
+      font-size: 16px;
+    }
+
     .reply-composer textarea {
       box-sizing: border-box;
       display: block;
       width: 100%;
-      min-height: 104px;
+      min-height: 56px;
       font: inherit;
       appearance: none;
       -webkit-appearance: none;
