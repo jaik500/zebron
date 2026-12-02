@@ -24,6 +24,7 @@ import {
   PollStatus,
   pollFromData,
 } from './poll.model';
+import { settleWrite } from '../../core/services/pending-writes.service';
 
 /** Stop listening. */
 export type Unsubscribe = () => void;
@@ -64,7 +65,9 @@ export class PollService {
       .map((text, index) => ({ id: String.fromCharCode(97 + index), text }));
     const closesAt = draft.closesAt ? new Date(draft.closesAt) : null;
 
-    await setDoc(ref, {
+    // With no connection the poll is saved on the device and sent later
+    // (before its post, which is written after it).
+    await settleWrite(setDoc(ref, {
       contextType: context.type,
       organizationId: context.organizationId,
       parentId: context.parentId,
@@ -80,7 +83,7 @@ export class PollService {
       createdByName: options.createdByName.trim().slice(0, 120),
       createdAt: serverTimestamp(),
       updatedAt: serverTimestamp(),
-    });
+    }), (error) => console.error('[PollService] A poll saved offline was refused when sent.', error));
 
     return ref.id;
   }

@@ -4,7 +4,7 @@ Give this file to an AI assistant (or a new developer) at the start of any
 work on Zebron. It explains what Zebron is, how it is built, where things
 live, the rules every change follows, and how we work together.
 
-- **Last updated:** 2 December 2026 (guide edition 218)
+- **Last updated:** 2 December 2026 (guide edition 219)
 - **Also in the Knowledge Center** as "Zebron platform overview for the team" (support and developers), and introduced on the Internal Blog in "How Zebron works: one page for the whole team" (`scripts/seed-blog-zebron-context.mjs`).
 - **Keep it current:** when a change makes anything here wrong (a new
   application, folder, collection, function, rule or way of working), update
@@ -279,7 +279,13 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
   when first opened. Firestore keeps data on the device
   (`persistentLocalCache` in firebase-config.ts), deleted at sign-out
   (`AuthService.protectOfflineData`: flag, reload, delete before Firestore
-  opens). Storage uploads set `cacheControl` so the browser caches images. `PwaService` keeps the install
+  opens). Storage uploads set `cacheControl` so the browser caches images.
+  Community works offline: writes go through `PendingWritesService`
+  (`settleWrite`: wait 4 s, then treat as queued; "Waiting to send"),
+  posts with photos wait in the `zebron-outbox` IndexedDB queue
+  (`CommunityOutboxService`), post reactions use a batch offline, and
+  reads use `readDocs` (cache when offline or after 6 s). Article
+  `dev-community-offline`. `PwaService` keeps the install
   prompt (header menu "Install the Zebron app") and shows "A new version is
   ready" (`AppStatusComponent`). server.ts sends `no-cache` for the service
   worker files. To turn it off, ship Angular's safety worker; never just

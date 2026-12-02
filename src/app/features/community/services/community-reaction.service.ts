@@ -6,10 +6,12 @@ import {
   increment,
   runTransaction,
   serverTimestamp,
+  writeBatch,
 } from 'firebase/firestore';
 
 import { firestore } from '../../../core/services/firebase-config';
 import { LoggerService } from '../../../core/services/logger.service';
+import { PendingWritesService, isDeviceOffline } from '../../../core/services/pending-writes.service';
 
 import {
   CommunityReaction,
@@ -23,6 +25,8 @@ import { CommunityUserService } from './community-user.service';
 })
 export class CommunityReactionService {
   private readonly logger = inject(LoggerService);
+
+  private readonly pendingWrites = inject(PendingWritesService);
   private readonly notificationService =
   inject(CommunityNotificationService);
 
@@ -45,8 +49,18 @@ private readonly userService =
     postId: string,
     userId: string,
     type: CommunityReactionType,
+    /**
+     * The person's current reaction as the page knows it. With no connection
+     * a transaction can't run, so this is used instead and the change is
+     * saved on the device and sent later (toggleReactionOffline).
+     */
+    knownType?: CommunityReactionType | null,
   ): Promise<CommunityReactionType | null> {
     this.validateInput(postId, userId, type);
+
+    if (knownType !== undefined && isDeviceOffline()) {
+      return this.toggleReactionOffline(postId, userId, type, knownType);
+    }
 
     const postReference = doc(firestore, this.postsCollection, postId);
 
@@ -158,6 +172,55 @@ private readonly userService =
 
       throw error;
     }
+  }
+
+  /**
+   * The same change as toggleReaction, as a batch built from the reaction
+   * the page knows (no reads), so it can be saved offline. If the reaction
+   * changed elsewhere meanwhile, the server may refuse it (Firestore rules)
+   * and the person is told.
+   */
+  private async toggleReactionOffline(
+    postId: string,
+    userId: string,
+    type: CommunityReactionType,
+    existingType: CommunityReactionType | null,
+  ): Promise<CommunityReactionType | null> {
+    const postReference = doc(firestore, this.postsCollection, postId);
+    const reactionReference = doc(firestore, this.postsCollection, postId, this.reactionsCollection, userId);
+    const batch = writeBatch(firestore);
+    let result: CommunityReactionType | null;
+
+    if (existingType === type) {
+      batch.delete(reactionReference);
+      batch.update(postReference, { [`reactionCounts.${type}`]: increment(-1), updatedAt: serverTimestamp() });
+      result = null;
+    } else {
+      batch.set(
+        reactionReference,
+        { id: userId, postId, userId, type, createdAt: serverTimestamp(), updatedAt: serverTimestamp() },
+        { merge: true },
+      );
+      batch.update(postReference, {
+        ...(existingType ? { [`reactionCounts.${existingType}`]: increment(-1) } : {}),
+        [`reactionCounts.${type}`]: increment(1),
+        updatedAt: serverTimestamp(),
+      });
+      result = type;
+    }
+
+    await this.pendingWrites.write(
+      `reaction:${postId}`,
+      batch.commit(),
+      'Your reaction could not be sent.',
+      (error) =>
+        this.logger.error('A reaction saved offline was refused when sent.', String(error), {
+          feature: 'community',
+          action: 'reaction.toggle.offline',
+          postId,
+        }),
+    );
+    return result;
   }
 
   /**

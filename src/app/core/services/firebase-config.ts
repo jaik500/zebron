@@ -37,12 +37,16 @@ export const firebaseAuth = getAuth(firebaseApp);
 /**
  * localStorage key: "delete the device's Firestore cache at the next start".
  * Set at sign-out (and when another account signs in), so one person's
- * data never stays on a shared computer.
+ * data never stays on a shared computer. Also deletes posts waiting to be
+ * sent (OFFLINE_OUTBOX_DATABASE).
  */
 export const OFFLINE_DATA_CLEAR_FLAG = 'zb-clear-offline-data';
 
 /** IndexedDB database the Firestore SDK uses for the default database. */
 const FIRESTORE_CACHE_DATABASE = `firestore/[DEFAULT]/${firebaseConfig.projectId}/main`;
+
+/** IndexedDB database for Community posts with photos waiting to be sent (CommunityOutboxService). */
+export const OFFLINE_OUTBOX_DATABASE = 'zebron-outbox';
 
 function hasIndexedDb(): boolean {
   return typeof window !== 'undefined' && typeof indexedDB !== 'undefined';
@@ -59,6 +63,7 @@ function clearOfflineDataIfAsked(): void {
     if (!localStorage.getItem(OFFLINE_DATA_CLEAR_FLAG)) return;
     localStorage.removeItem(OFFLINE_DATA_CLEAR_FLAG);
     indexedDB.deleteDatabase(FIRESTORE_CACHE_DATABASE);
+    indexedDB.deleteDatabase(OFFLINE_OUTBOX_DATABASE);
   } catch {
     // Storage blocked (private mode): there is no lasting cache to clear.
   }

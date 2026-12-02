@@ -18,6 +18,7 @@ import {
 
 import { firestore } from '../../../core/services/firebase-config';
 import { LoggerService } from '../../../core/services/logger.service';
+import { PendingWritesService } from '../../../core/services/pending-writes.service';
 
 @Injectable({
   providedIn: 'root',
@@ -25,6 +26,8 @@ import { LoggerService } from '../../../core/services/logger.service';
 export class CommunityBookmarkService {
 
   private readonly logger = inject(LoggerService);
+
+  private readonly pendingWrites = inject(PendingWritesService);
 
   private readonly pageSize = 20;
 
@@ -198,20 +201,27 @@ export class CommunityBookmarkService {
 
       if (existing.exists()) {
 
-        await deleteDoc(
-          bookmarkReference,
+        // Saved on the device at once; sent later when offline.
+        await this.pendingWrites.write(
+          `bookmark:${post}`,
+          deleteDoc(bookmarkReference),
+          'Your saved post change could not be sent.',
         );
 
         return false;
       }
 
-      await setDoc(
-        bookmarkReference,
-        {
-          postId: post,
-          userId: user,
-          createdAt: serverTimestamp(),
-        },
+      await this.pendingWrites.write(
+        `bookmark:${post}`,
+        setDoc(
+          bookmarkReference,
+          {
+            postId: post,
+            userId: user,
+            createdAt: serverTimestamp(),
+          },
+        ),
+        'Your saved post change could not be sent.',
       );
 
       return true;

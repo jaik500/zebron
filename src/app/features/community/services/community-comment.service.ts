@@ -1,10 +1,9 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 
 import {
   collection,
   doc,
   getDoc,
-  getDocs,
   increment,
   limit,
   orderBy,
@@ -15,6 +14,7 @@ import {
 } from 'firebase/firestore';
 
 import { firestore } from '../../../core/services/firebase-config';
+import { PendingWritesService, readDocs } from '../../../core/services/pending-writes.service';
 
 import {
   CommunityComment,
@@ -70,6 +70,9 @@ export interface CommunityCommentPage {
   providedIn: 'root',
 })
 export class CommunityCommentService {
+  /** Comments and comment reactions saved on the device while offline. */
+  private readonly pendingWrites = inject(PendingWritesService);
+
 
   private readonly pageSize = 30;
 
@@ -198,7 +201,7 @@ export class CommunityCommentService {
 
 
     const snapshot =
-      await getDocs(
+      await readDocs(
         commentsQuery,
       );
 
@@ -338,7 +341,8 @@ export class CommunityCommentService {
 );
 
 
-    await batch.commit();
+    // Saved on the device at once; sent later when offline (PendingWritesService).
+    await this.pendingWrites.write(`comment:${commentReference.id}`, batch.commit(), 'Your comment could not be sent.');
 
 
     return commentReference.id;
@@ -567,7 +571,8 @@ export class CommunityCommentService {
       }
 
 
-      await batch.commit();
+      // Saved on the device at once; sent later when offline (PendingWritesService).
+    await this.pendingWrites.write(`comment-reaction:${commentId}`, batch.commit(), 'Your reaction could not be sent.');
 
 
       return null;
@@ -613,7 +618,8 @@ export class CommunityCommentService {
     );
 
 
-    await batch.commit();
+    // Saved on the device at once; sent later when offline (PendingWritesService).
+    await this.pendingWrites.write(`comment-reaction:${commentId}`, batch.commit(), 'Your reaction could not be sent.');
 
 
     return type;
@@ -715,6 +721,7 @@ export class CommunityCommentService {
     );
 
 
-    await batch.commit();
+    // Saved on the device at once; sent later when offline (PendingWritesService).
+    await this.pendingWrites.write(`comment-delete:${commentId}`, batch.commit(), 'Your comment could not be deleted.');
   }
 }

@@ -35,6 +35,16 @@ const RETURN_CHECK_MS = 30 * 60 * 1000;
  * The service worker is registered in app.config.ts (production builds
  * only), so in `ng serve` updates and offline start are off.
  */
+/** sessionStorage key: when the last reload for missing page code happened. */
+const MISSING_CODE_RELOAD_KEY = 'zb-missing-code-reload';
+
+/** At most one such reload per minute. */
+const MISSING_CODE_RELOAD_GAP_MS = 60_000;
+
+/** Errors browsers give when a lazily loaded page file can't be loaded. */
+export const MISSING_CODE_ERROR =
+  /Failed to fetch dynamically imported module|Importing a module script failed|error loading dynamically imported module|Loading chunk [\w-]+ failed/i;
+
 @Injectable({ providedIn: 'root' })
 export class PwaService {
   private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
@@ -113,6 +123,35 @@ export class PwaService {
       if (this.swUpdate.isEnabled && this.updateReady()) await this.swUpdate.activateUpdate();
     } finally {
       document.location.reload();
+    }
+  }
+
+  /**
+   * A page's code could not be loaded. Page code is stored on the device only
+   * once a page is opened (ngsw-config.json, group "pages"), so a copy of
+   * Zebron still on an older version can ask for a file a newer deployment
+   * has replaced. Switch to the newest version and open the address again,
+   * at most once a minute (so a real outage doesn't loop). With no
+   * connection there is nothing to fetch, so nothing is done.
+   */
+  async recoverFromMissingCode(url?: string): Promise<void> {
+    if (!this.browser || !navigator.onLine) return;
+    try {
+      const last = Number(sessionStorage.getItem(MISSING_CODE_RELOAD_KEY) ?? 0);
+      if (Date.now() - last < MISSING_CODE_RELOAD_GAP_MS) return;
+      sessionStorage.setItem(MISSING_CODE_RELOAD_KEY, String(Date.now()));
+    } catch {
+      // Storage blocked: still try once.
+    }
+    try {
+      if (this.swUpdate.isEnabled) {
+        await this.swUpdate.checkForUpdate();
+        await this.swUpdate.activateUpdate();
+      }
+    } catch {
+      // No newer version, or the check failed: reloading still fetches fresh files.
+    } finally {
+      document.location.assign(url ?? document.location.href);
     }
   }
 

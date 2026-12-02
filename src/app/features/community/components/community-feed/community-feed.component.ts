@@ -21,6 +21,7 @@ import { CommunityPostCardComponent } from '../community-post-card/community-pos
 
 import { ShareService } from '../../../../core/services/share.service';
 import { LoggerService } from '../../../../core/services/logger.service';
+import { CommunityOutboxComponent } from '../community-outbox/community-outbox.component';
 
 @Component({
   selector: 'app-community-feed',
@@ -32,10 +33,14 @@ import { LoggerService } from '../../../../core/services/logger.service';
     MatIconModule,
     MatProgressSpinnerModule,
     CommunityPostCardComponent,
+    CommunityOutboxComponent,
   ],
 
   template: `
     <section class="relative space-y-4">
+
+      <!-- Posts with photos made offline, waiting to be sent. -->
+      <app-community-outbox />
 
       <!-- ============================================================
            REFRESHING: a small floating pill over the top of the feed,

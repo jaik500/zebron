@@ -28,6 +28,8 @@ import { PollCardComponent } from '../../../../shared/polls/poll-card.component'
 import { PostImagesComponent } from '../post-attachments/post-images.component';
 import { PostResourceCardComponent } from '../post-attachments/post-resource-card.component';
 import { LoggerService } from '../../../../core/services/logger.service';
+import { PendingWritesService } from '../../../../core/services/pending-writes.service';
+import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
 import { PostBigTextComponent, bigTextStyle } from '../post-attachments/post-big-text.component';
 @Component({
@@ -39,6 +41,7 @@ import { PostBigTextComponent, bigTextStyle } from '../post-attachments/post-big
     MatButtonModule,
     MatCardModule,
     MatIconModule,
+    TranslatePipe,
     MatMenuModule,
     MatTooltipModule,
     PollCardComponent,
@@ -121,9 +124,19 @@ import { PostBigTextComponent, bigTextStyle } from '../post-attachments/post-big
               <span aria-hidden="true"> • </span>
             }
 
-            <span>
-              {{ formatDate(post().createdAt) }}
-            </span>
+            @if (pendingWrites.isPending(post().id)) {
+              <span
+                class="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-medium text-amber-900"
+                [title]="'Saved on this device. It will be sent when you are back online.' | t"
+              >
+                <mat-icon class="!h-3.5 !w-3.5 !text-[14px]" aria-hidden="true">schedule</mat-icon>
+                {{ 'Waiting to send' | t }}
+              </span>
+            } @else {
+              <span>
+                {{ formatDate(post().createdAt) }}
+              </span>
+            }
           </div>
         </div>
             <!-- ========================================================
@@ -479,6 +492,9 @@ export class CommunityPostCardComponent {
   private readonly authService = inject(AuthService);
 
   private readonly logger = inject(LoggerService);
+
+  /** Posts saved on this device and not yet sent show "Waiting to send". */
+  protected readonly pendingWrites = inject(PendingWritesService);
 
   private readonly postActions = inject(CommunityPostActionsService);
 

@@ -1,14 +1,11 @@
 import { Injectable, inject } from '@angular/core';
 
 import {
-  addDoc,
   collection,
   DocumentData,
   DocumentSnapshot,
   documentId,
   doc,
-  getDoc,
-  getDocs,
   limit,
   orderBy,
   query,
@@ -23,6 +20,7 @@ import {
 
 import { firestore } from '../../../core/services/firebase-config';
 import { LoggerService } from '../../../core/services/logger.service';
+import { PendingWritesService, readDoc, readDocs } from '../../../core/services/pending-writes.service';
 import { CommunityScopeService } from './community-scope.service';
 
 import {
@@ -210,6 +208,10 @@ export class CommunityPostService {
   private readonly logger =
     inject(LoggerService);
 
+  /** Posts saved on this device and not yet sent (offline or a weak signal). */
+  private readonly pendingWrites =
+    inject(PendingWritesService);
+
   /**
    * Public Community (null) or an organization's private community.
    * Every feed query filters on it; Firestore rules require that.
@@ -249,7 +251,7 @@ export class CommunityPostService {
     organizationId: string | null,
     count = 5,
   ): Promise<CommunityPost[]> {
-    const snapshot = await getDocs(
+    const snapshot = await readDocs(
       query(
         this.postsCollection,
         where('organizationId', '==', organizationId),
@@ -264,7 +266,7 @@ export class CommunityPostService {
       (document) =>
         ({
           id: document.id,
-          ...document.data(),
+          ...this.notePending(document),
         }) as CommunityPost,
     );
   }
@@ -484,7 +486,7 @@ export class CommunityPostService {
 
 
       const snapshot =
-        await getDocs(
+        await readDocs(
           postsQuery,
         );
 
@@ -500,7 +502,7 @@ export class CommunityPostService {
             id:
               document.id,
 
-            ...document.data(),
+            ...this.notePending(document),
 
           }),
         ) as CommunityPost[];
@@ -711,7 +713,7 @@ export class CommunityPostService {
 
 
             const snapshot =
-              await getDocs(
+              await readDocs(
                 postsQuery,
               );
 
@@ -745,7 +747,7 @@ export class CommunityPostService {
               id:
                 document.id,
 
-              ...document.data(),
+              ...this.notePending(document),
 
             }),
           ) as CommunityPost[],
@@ -817,7 +819,7 @@ export class CommunityPostService {
             id:
               document.id,
 
-            ...document.data(),
+            ...this.notePending(document),
 
           }),
         ) as CommunityPost[];
@@ -894,7 +896,7 @@ export class CommunityPostService {
             id:
               document.id,
 
-            ...document.data(),
+            ...this.notePending(document),
 
           }),
         ) as CommunityPost[];
@@ -1338,7 +1340,7 @@ private findDocumentSnapshot(
                   ),
                 );
 
-              return getDocs(
+              return readDocs(
                 postsQuery,
               );
             },
@@ -1361,7 +1363,7 @@ private findDocumentSnapshot(
             {
               id:
                 document.id,
-              ...document.data(),
+              ...this.notePending(document),
             } as CommunityPost,
           );
         }
@@ -1447,7 +1449,7 @@ private findDocumentSnapshot(
 
 
       const snapshot =
-        await getDoc(
+        await readDoc(
           postReference,
         );
 
@@ -1471,7 +1473,7 @@ private findDocumentSnapshot(
         id:
           snapshot.id,
 
-        ...snapshot.data(),
+        ...this.notePending(snapshot),
 
       } as CommunityPost;
 
@@ -1504,6 +1506,19 @@ private findDocumentSnapshot(
    * current MVP and therefore receive an approved moderation
    * status.
    */
+  /**
+   * The document's data; a post saved on this device and not yet sent is
+   * remembered as pending (so the card can say "Waiting to send").
+   */
+  private notePending(
+    document: { id: string; metadata: { hasPendingWrites: boolean }; data(): DocumentData },
+  ): DocumentData {
+    if (document.metadata.hasPendingWrites) {
+      this.pendingWrites.trackLoaded(document.id);
+    }
+    return document.data();
+  }
+
   /** A new post id, for creating a poll before its post. */
   newPostId(): string {
     return doc(this.postsCollection).id;
@@ -1846,18 +1861,29 @@ private findDocumentSnapshot(
 
     try {
 
-      // A chosen id (posts with a poll) or a new one.
+      // A chosen id (posts with a poll or photos) or a new one.
       const documentReference =
         input.id
           ? doc(this.postsCollection, input.id)
-          : await addDoc(
-              this.postsCollection,
-              postData,
-            );
+          : doc(this.postsCollection);
 
-      if (input.id) {
-        await setDoc(documentReference, postData);
-      }
+      // Saved on the device at once; with no connection (or a weak one)
+      // the post shows in the feed as "Waiting to send" and is sent when
+      // the connection returns (PendingWritesService).
+      await this.pendingWrites.write(
+        documentReference.id,
+        setDoc(documentReference, postData),
+        'Your post could not be sent. Check it in Community and try again.',
+        (error) =>
+          this.logger.error(
+            'CommunityPostService',
+            'A post saved offline was refused when sent.',
+            {
+              postId: documentReference.id,
+              error: error instanceof Error ? error.message : String(error),
+            },
+          ),
+      );
 
 
       this.logger.info(
@@ -1984,7 +2010,7 @@ private findDocumentSnapshot(
 
   /** Hidden posts in the current community (moderators only). */
   async getHiddenPosts(): Promise<CommunityPost[]> {
-    const snapshot = await getDocs(
+    const snapshot = await readDocs(
       query(
         this.postsCollection,
         where('organizationId', '==', this.scope.organizationId()),

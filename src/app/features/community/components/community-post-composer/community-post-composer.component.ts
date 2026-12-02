@@ -70,6 +70,8 @@ import { CommunityPostService } from '../../services/community-post.service';
 import { CommunityScopeService } from '../../services/community-scope.service';
 import { CommunityPostImage, CommunityPostResource } from '../../models/community-post.model';
 import { CommunityPostImageService } from '../post-attachments/community-post-image.service';
+import { CommunityOutboxService, isConnectionError } from '../../services/community-outbox.service';
+import { isDeviceOffline } from '../../../../core/services/pending-writes.service';
 import { PostResourceCardComponent } from '../post-attachments/post-resource-card.component';
 import {
   BIG_TEXT_MAX_LENGTH,
@@ -833,6 +835,10 @@ export class CommunityPostComposerComponent implements AfterViewInit {
   private readonly authService =
     inject(AuthService);
 
+  /** Posts with photos made offline wait here until they can be sent. */
+  private readonly outbox =
+    inject(CommunityOutboxService);
+
   private readonly toast =
     inject(HotToastService);
 
@@ -1265,13 +1271,43 @@ export class CommunityPostComposerComponent implements AfterViewInit {
         );
       }
 
-      // Photos: uploaded now, under the post's id (storage.rules).
+      // Photos: uploaded now, under the post's id (storage.rules). With no
+      // connection the whole post is kept on this device and sent when the
+      // connection returns (CommunityOutboxService).
       if (photos.length && newPostId) {
-        uploadedImages = await this.imageService.upload(
-          firebaseUser?.uid ?? communityUser.id,
-          newPostId,
-          photos,
-        );
+        try {
+          if (isDeviceOffline()) {
+            throw Object.assign(new Error('No connection.'), { code: 'unavailable' });
+          }
+          uploadedImages = await this.imageService.upload(
+            firebaseUser?.uid ?? communityUser.id,
+            newPostId,
+            photos,
+          );
+        } catch (error) {
+          if (!isConnectionError(error) || !this.outbox.available) throw error;
+
+          await this.outbox.queue({
+            id: newPostId,
+            uid: firebaseUser?.uid ?? communityUser.id,
+            title,
+            content,
+            topicId,
+            ...(topic?.name ? { topicName: topic.name } : {}),
+            tags,
+            authorId: communityUser.id,
+            author,
+            ...(pollId ? { pollId } : {}),
+            ...(this.resource() ? { resource: this.resource()! } : {}),
+            photos: photos.map(({ blob, width, height, alt }) => ({ blob, width, height, alt })),
+          });
+
+          this.toast.info(
+            'No connection: your post is saved on this device and will be sent when you are back online.',
+          );
+          this.dialogRef.close(newPostId);
+          return;
+        }
       }
 
       const postId =

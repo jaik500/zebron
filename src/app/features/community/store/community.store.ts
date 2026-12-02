@@ -31,6 +31,8 @@ import { CommunityReactionService } from '../services/community-reaction.service
 import { CommunityReactionType } from '../models/community-reaction.model';
 
 import { LoggerService } from '../../../core/services/logger.service';
+import { NotificationService } from '../../../core/services/notification.service';
+import { PendingWritesService } from '../../../core/services/pending-writes.service';
 import { CommunityScopeService } from '../services/community-scope.service';
 
 import { CommunityBookmarkService } from '../services/community-bookmark.service';
@@ -420,6 +422,13 @@ export const CommunityStore = signalStore(
 
     const scope =
       inject(CommunityScopeService);
+
+    // Posts and reactions saved on the device while offline.
+    const pendingWrites =
+      inject(PendingWritesService);
+
+    const notifications =
+      inject(NotificationService);
 
     const authService =
       inject(AuthService);
@@ -1902,6 +1911,7 @@ const selectFeedMode =
               postId,
               userId,
               type,
+              previousType as CommunityReactionType | null,
             );
 
 
@@ -2348,7 +2358,7 @@ const selectFeedMode =
             });
 
 
-          // The post was successfully written.
+          // The post was successfully written (or saved on the device).
           patchState(store, {
 
             loading:
@@ -2358,6 +2368,12 @@ const selectFeedMode =
               null,
 
           });
+
+          if (pendingWrites.isPending(postId)) {
+            notifications.info(
+              'No connection: your post is saved on this device and will be sent when you are back online.',
+            );
+          }
 
 
           // Refresh the feed separately.

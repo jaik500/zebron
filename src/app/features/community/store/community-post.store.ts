@@ -211,6 +211,7 @@ export const CommunityPostStore = signalStore(
               id,
               authenticatedUserId,
               type,
+              previousType as CommunityReactionType | null,
             );
 
           const reactionCounts = {

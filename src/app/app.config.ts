@@ -11,8 +11,10 @@ import {
   provideRouter,
   withComponentInputBinding,
   withInMemoryScrolling,
+  withNavigationErrorHandler,
   withViewTransitions,
 } from '@angular/router';
+import { MISSING_CODE_ERROR, PwaService } from './core/services/pwa.service';
 
 import {
   provideClientHydration,
@@ -80,6 +82,14 @@ export const appConfig: ApplicationConfig = {
       routes,
       withComponentInputBinding(),
       withViewTransitions(),
+      // A page's code missing after a deployment: switch to the new version
+      // and open the page again (PwaService.recoverFromMissingCode).
+      withNavigationErrorHandler((navigationError) => {
+        const message = String((navigationError.error as Error | undefined)?.message ?? navigationError.error ?? '');
+        if (MISSING_CODE_ERROR.test(message)) {
+          void inject(PwaService).recoverFromMissingCode(navigationError.url);
+        }
+      }),
       withInMemoryScrolling({
         scrollPositionRestoration: 'top',
         anchorScrolling: 'enabled',
