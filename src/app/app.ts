@@ -85,11 +85,14 @@ import { ChatCallPanelComponent } from './features/community/chat/components/cha
            ======================================================== -->
 
       <!-- Not on Messages pages: its button would cover the message box and Send. -->
+      <!-- Loaded once the page is ready (on idle), so it isn't part of the startup code. -->
       @if (showAssistant() && !bookingPage()) {
-        <app-support-assistant
-          [organizationId]="assistantOrganizationId()"
-          [firstName]="firstName()"
-        />
+        @defer (on idle) {
+          <app-support-assistant
+            [organizationId]="assistantOrganizationId()"
+            [firstName]="firstName()"
+          />
+        }
       }
 
       <!-- Voice and video calls from Messages: rings on every page while signed in.

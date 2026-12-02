@@ -177,15 +177,27 @@
        FONTS
        ========================================================= -->
 
-  <link
-    rel="preconnect"
-    href="https://fonts.googleapis.com"
-  >
+  <!-- Early connections, so the first requests don't also wait for DNS and
+       TLS (slow on mobile networks). The build inlines the Google Fonts CSS,
+       so only the font files' host (fonts.gstatic.com) is contacted.
+       Firestore (data) and Firebase Storage (photos) are used on almost
+       every page. Keep this list short: each one opens a connection. -->
 
   <link
     rel="preconnect"
     href="https://fonts.gstatic.com"
     crossorigin
+  >
+
+  <link
+    rel="preconnect"
+    href="https://firestore.googleapis.com"
+    crossorigin
+  >
+
+  <link
+    rel="preconnect"
+    href="https://firebasestorage.googleapis.com"
   >
 
   <!-- Inter: the platform font (set in styles.scss, mat.theme typography).

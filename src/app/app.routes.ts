@@ -9,7 +9,6 @@ import { partnerRoleGuard } from './core/guards/partner-role.guard';
 import { applicationAccessGuard } from './core/guards/application-access.guard';
 import { resourceResolver } from './features/resources/resolvers/resource.resolver';
 import { bootcampDirectoryResolver } from './features/bootcamps/bootcamp-directory.resolver';
-import { AboutComponent } from './features/about/pages/about/about.component';
 import { testCenterOrganizationGuard } from './core/guards/test-center-organization.guard';
 import { leaveCourseBuilderGuard } from './features/courses/builder/leave-course-builder.guard';
 import { leaveDashboardsGuard } from './features/dashboards/leave-dashboards.guard';
@@ -384,7 +383,8 @@ export const routes: Routes = [
         data: {
             title: 'About Zebron',
         },
-        component: AboutComponent,
+        loadComponent: () =>
+            import('./features/about/pages/about/about.component').then((m) => m.AboutComponent),
     },
     // -----------------------------------------------------
     // TAX & PAY CALCULATOR

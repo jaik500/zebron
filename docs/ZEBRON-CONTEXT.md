@@ -4,7 +4,7 @@ Give this file to an AI assistant (or a new developer) at the start of any
 work on Zebron. It explains what Zebron is, how it is built, where things
 live, the rules every change follows, and how we work together.
 
-- **Last updated:** 2 December 2026 (guide edition 220)
+- **Last updated:** 2 December 2026 (guide edition 221)
 - **Also in the Knowledge Center** as "Zebron platform overview for the team" (support and developers), and introduced on the Internal Blog in "How Zebron works: one page for the whole team" (`scripts/seed-blog-zebron-context.mjs`).
 - **Keep it current:** when a change makes anything here wrong (a new
   application, folder, collection, function, rule or way of working), update
@@ -501,8 +501,8 @@ status badge. Still open:
 | Medium | Contact form has no rate limit or bot check | `submitContactMessage` |
 | Medium | Messages calls use STUN only, no TURN relay: calls fail between some networks (strict firewalls, some mobile networks). Needs a TURN provider and a callable issuing short-lived credentials | chat-call.service.ts |
 | Medium | Maintenance mode doesn't block visitors yet | MaintenanceService, guards |
-| Medium | Startup code is about 2.1 MB (over the 1.8 MB budget; about 530 KB compressed): the Firestore SDK and a large shared chunk load before the first screen. `styles-*.css` is linked twice in the built HTML (one blocking). `minInstances: 0` gives cold starts | angular.json, app.ts imports, apphosting.yaml |
-| Low | `xlsx@0.18.5` has known vulnerabilities; may be unused | package.json |
+| Medium | Startup code is about 2.03 MB (over the 1.8 MB budget): about 570 KB is Firestore (with `re2js`), needed by AuthService and the home page; About and the help assistant already load later. `minInstances: 0` gives cold starts (`minInstances: 1` costs a steady monthly amount) | angular.json, apphosting.yaml |
+| Low | `xlsx@0.18.5` has known vulnerabilities in reading files; Zebron only writes business report exports with it (loaded on demand), so they don't apply, but a maintained library would be better | business-report-export.service.ts, package.json |
 | Low | `auth.guard.ts` logs the user and profile to the console | core/guards/auth.guard.ts |
 | Low | CSP is report-only and allows inline scripts | src/server.ts |
 | Low | functions lint: TypeScript 6 with @typescript-eslint 5 and ESLint 8 | functions/package.json |
