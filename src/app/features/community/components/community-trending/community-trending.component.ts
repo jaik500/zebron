@@ -194,7 +194,7 @@ import { AuthService } from '../../../../core/services/auth.service';
 
                   @if (member.photoUrl) {
 
-                    <img
+                    <img loading="lazy" decoding="async"
                       [src]="member.photoUrl"
                       [alt]="member.displayName"
                       class="h-full w-full

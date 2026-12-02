@@ -774,6 +774,10 @@ const conversationData = {
             contentType:
               file.type ||
               'application/octet-stream',
+            // Kept in this browser for a week, so photos in a conversation
+            // show again without downloading (and with no connection).
+            cacheControl:
+              'private, max-age=604800',
           },
         );
 

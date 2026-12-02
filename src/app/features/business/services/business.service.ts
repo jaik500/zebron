@@ -632,6 +632,10 @@ export class BusinessService {
           contentType:
             file.type ||
             'application/octet-stream',
+          // Each upload has its own path, so the browser may keep it
+          // (private: only this person's browser, not shared caches).
+          cacheControl:
+            'private, max-age=2592000',
         },
       );
 
@@ -810,6 +814,10 @@ export class BusinessService {
           contentType:
             replacementFile.type ||
             'application/octet-stream',
+          // Each upload has its own path, so the browser may keep it
+          // (private: only this person's browser, not shared caches).
+          cacheControl:
+            'private, max-age=2592000',
         },
       );
 

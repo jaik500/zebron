@@ -15,8 +15,18 @@
           "/zebron-favicon.svg",
           "/icons/*.png",
           "/*.css",
-          "/*.js"
+          "/main-*.js",
+          "/polyfills-*.js",
+          "/chunk-*.js"
         ]
+      }
+    },
+    {
+      "name": "pages",
+      "installMode": "lazy",
+      "updateMode": "prefetch",
+      "resources": {
+        "files": ["/*.js"]
       }
     },
     {

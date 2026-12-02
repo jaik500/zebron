@@ -9,7 +9,9 @@ import { PwaService } from '../../../core/services/pwa.service';
 /**
  * Small notices for the whole app (root component):
  * - a new version is ready (Reload), or the cached app must reload;
- * - the device is offline (with a link to My documents, which works offline).
+ * - the device is offline: pages show the data saved on the device (Firestore
+ *   cache, firebase-config.ts) and changes wait for the connection; with a link
+ *   to My documents, which works offline.
  *
  * Phones: under the header. Larger screens: bottom left (the help
  * assistant's button is bottom right).
@@ -37,7 +39,7 @@ import { PwaService } from '../../../core/services/pwa.service';
         <div class="pointer-events-auto flex max-w-md items-center gap-3 rounded-2xl border border-amber-200 bg-amber-50 py-2 pl-4 pr-2 text-sm text-amber-950 shadow-lg" role="status">
           <mat-icon class="shrink-0 text-amber-700" aria-hidden="true">cloud_off</mat-icon>
           <span>
-            {{ "You're offline. Some pages need a connection." | t }}
+            {{ "You're offline: showing saved data. Your changes are sent when the connection returns." | t }}
             <a routerLink="/courses/documents" class="font-semibold underline">{{ 'Read kept documents' | t }}</a>
           </span>
           <button type="button" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full hover:bg-amber-100" [attr.aria-label]="'Close' | t" (click)="offlineDismissed.set(true)">

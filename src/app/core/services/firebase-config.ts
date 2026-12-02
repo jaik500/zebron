@@ -1,7 +1,13 @@
 import { initializeApp, getApp, getApps } from 'firebase/app';
 import { initializeAppCheck, ReCaptchaEnterpriseProvider } from 'firebase/app-check';
 import { getAuth } from 'firebase/auth';
-import { getFirestore } from 'firebase/firestore';
+import {
+  getFirestore,
+  initializeFirestore,
+  persistentLocalCache,
+  persistentMultipleTabManager,
+  type Firestore,
+} from 'firebase/firestore';
 import { getFunctions } from 'firebase/functions';
 import { getStorage } from 'firebase/storage';
 
@@ -24,7 +30,69 @@ export const firebaseApp = getApps().length
 
 export const firebaseAuth = getAuth(firebaseApp);
 
-export const firestore = getFirestore(firebaseApp);
+// ------------------------------------------------------------------
+// OFFLINE DATA (Firestore cache on the device)
+// ------------------------------------------------------------------
+
+/**
+ * localStorage key: "delete the device's Firestore cache at the next start".
+ * Set at sign-out (and when another account signs in), so one person's
+ * data never stays on a shared computer.
+ */
+export const OFFLINE_DATA_CLEAR_FLAG = 'zb-clear-offline-data';
+
+/** IndexedDB database the Firestore SDK uses for the default database. */
+const FIRESTORE_CACHE_DATABASE = `firestore/[DEFAULT]/${firebaseConfig.projectId}/main`;
+
+function hasIndexedDb(): boolean {
+  return typeof window !== 'undefined' && typeof indexedDB !== 'undefined';
+}
+
+/**
+ * Deletes the cache when the flag is set. The delete request is queued before
+ * Firestore opens the database (IndexedDB runs them in order), so Firestore
+ * starts with an empty cache.
+ */
+function clearOfflineDataIfAsked(): void {
+  if (!hasIndexedDb()) return;
+  try {
+    if (!localStorage.getItem(OFFLINE_DATA_CLEAR_FLAG)) return;
+    localStorage.removeItem(OFFLINE_DATA_CLEAR_FLAG);
+    indexedDB.deleteDatabase(FIRESTORE_CACHE_DATABASE);
+  } catch {
+    // Storage blocked (private mode): there is no lasting cache to clear.
+  }
+}
+
+/** Asks for the device's Firestore cache to be deleted at the next start. */
+export function markOfflineDataForClearing(): void {
+  try {
+    localStorage.setItem(OFFLINE_DATA_CLEAR_FLAG, '1');
+  } catch {
+    // Storage blocked: nothing was kept.
+  }
+}
+
+/**
+ * In the browser, Firestore keeps the documents it has read in IndexedDB
+ * (shared by all tabs), so pages show the last data at once and work
+ * without a connection; writes made offline are sent when it returns.
+ * On the server (SSR) it keeps the default memory cache.
+ */
+function createFirestore(): Firestore {
+  if (!hasIndexedDb()) return getFirestore(firebaseApp);
+  clearOfflineDataIfAsked();
+  try {
+    return initializeFirestore(firebaseApp, {
+      localCache: persistentLocalCache({ tabManager: persistentMultipleTabManager() }),
+    });
+  } catch {
+    // Already started (hot reload): reuse it.
+    return getFirestore(firebaseApp);
+  }
+}
+
+export const firestore = createFirestore();
 
 export const firebaseFunctions = getFunctions(firebaseApp, 'us-central1');
 

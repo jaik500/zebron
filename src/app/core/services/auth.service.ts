@@ -17,10 +17,13 @@ import {
   writeBatch,
 } from 'firebase/firestore';
 
-import { firebaseAuth, firestore } from './firebase-config';
+import { firebaseAuth, firestore, markOfflineDataForClearing } from './firebase-config';
 import { User } from '../models/user.model';
 import { AuditService } from './audit.service';
 import { LoggerService } from './logger.service';
+
+/** Wait after sign-out before reloading (see protectOfflineData). */
+const SIGN_OUT_RELOAD_DELAY_MS = 400;
 
 @Injectable({
   providedIn: 'root',
@@ -103,6 +106,8 @@ export class AuthService {
           firebaseUser,
         );
 
+        this.protectOfflineData(firebaseUser);
+
         // --------------------------------------------------------
         // No authenticated Firebase user.
         // --------------------------------------------------------
@@ -123,6 +128,29 @@ export class AuthService {
       },
     );
   }
+
+  /**
+   * The device keeps Firestore data offline (firebase-config.ts). When the
+   * signed-in person signs out (here or in another tab), the cache is
+   * marked for deletion and the page reloads, so the next start deletes it
+   * before anything reads it. When another account signs in, the cache is
+   * deleted at the next start.
+   */
+  private protectOfflineData(firebaseUser: FirebaseUser | null): void {
+    const previousUid = this.lastUid;
+    this.lastUid = firebaseUser?.uid ?? null;
+
+    if (!previousUid || previousUid === firebaseUser?.uid) return;
+
+    markOfflineDataForClearing();
+
+    if (!firebaseUser && typeof window !== 'undefined') {
+      // Let the sign-out's own navigation (to / or /login) finish first.
+      setTimeout(() => window.location.reload(), SIGN_OUT_RELOAD_DELAY_MS);
+    }
+  }
+
+  private lastUid: string | null = null;
 
   // ============================================================
   // USER PROFILE LOADING

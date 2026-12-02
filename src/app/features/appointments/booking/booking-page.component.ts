@@ -53,7 +53,7 @@ type Step = 'service' | 'staff' | 'time' | 'details' | 'done';
         <header class="bg-teal-800 text-white">
           <div class="mx-auto flex max-w-5xl items-center gap-3 px-4 py-4">
             @if (page.business.logoUrl) {
-              <img [src]="page.business.logoUrl" alt="" class="h-11 w-11 shrink-0 rounded-lg bg-white object-contain p-1" />
+              <img loading="lazy" decoding="async" [src]="page.business.logoUrl" alt="" class="h-11 w-11 shrink-0 rounded-lg bg-white object-contain p-1" />
             }
             <div class="min-w-0 flex-1">
               <h1 class="truncate text-lg font-semibold sm:text-xl">{{ page.business.name }}</h1>
@@ -129,7 +129,7 @@ type Step = 'service' | 'staff' | 'time' | 'details' | 'done';
                   @for (member of serviceStaff(); track member.id) {
                     <button type="button" (click)="chooseStaff(member.id)" class="flex items-center gap-3 rounded-lg border border-slate-200 p-3 text-left transition hover:border-teal-600 hover:bg-teal-50">
                       @if (member.photoUrl) {
-                        <img [src]="member.photoUrl" alt="" class="h-11 w-11 rounded-full object-cover" />
+                        <img loading="lazy" decoding="async" [src]="member.photoUrl" alt="" class="h-11 w-11 rounded-full object-cover" />
                       } @else {
                         <span class="flex h-11 w-11 items-center justify-center rounded-full bg-slate-200 font-semibold text-slate-700">{{ initials(member) }}</span>
                       }

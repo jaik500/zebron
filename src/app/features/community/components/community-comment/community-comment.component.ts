@@ -144,7 +144,7 @@ import { CommunityModerationService } from '../../services/community-moderation.
 
                 @if (comment().author.photoUrl) {
 
-                  <img
+                  <img loading="lazy" decoding="async"
                     [src]="comment().author.photoUrl"
                     [alt]="comment().author.displayName"
                     class="h-full w-full object-cover"
@@ -353,7 +353,7 @@ import { CommunityModerationService } from '../../services/community-moderation.
 
                   @if (comment().author.photoUrl) {
 
-                    <img
+                    <img loading="lazy" decoding="async"
                       [src]="comment().author.photoUrl"
                       [alt]="comment().author.displayName"
                       class="h-full w-full object-cover"

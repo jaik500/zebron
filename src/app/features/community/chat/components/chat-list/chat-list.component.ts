@@ -214,7 +214,7 @@ import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-
   otherParticipant(conversation).photoUrl
 ) {
 
-  <img
+  <img loading="lazy" decoding="async"
     class="h-full w-full object-cover"
     [src]="
       otherParticipant(conversation).photoUrl

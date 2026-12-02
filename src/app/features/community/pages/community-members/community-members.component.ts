@@ -350,7 +350,7 @@ import { MatInputModule } from '@angular/material/input';
                       [attr.aria-label]="'View ' + member.displayName + ' profile'"
                     >
                       @if (member.photoUrl) {
-                        <img
+                        <img loading="lazy" decoding="async"
                           [src]="member.photoUrl"
                           [alt]="member.displayName"
                           class="h-full w-full

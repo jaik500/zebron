@@ -4,7 +4,7 @@ Give this file to an AI assistant (or a new developer) at the start of any
 work on Zebron. It explains what Zebron is, how it is built, where things
 live, the rules every change follows, and how we work together.
 
-- **Last updated:** 2 December 2026 (guide edition 217)
+- **Last updated:** 2 December 2026 (guide edition 218)
 - **Also in the Knowledge Center** as "Zebron platform overview for the team" (support and developers), and introduced on the Internal Blog in "How Zebron works: one page for the whole team" (`scripts/seed-blog-zebron-context.mjs`).
 - **Keep it current:** when a change makes anything here wrong (a new
   application, folder, collection, function, rule or way of working), update
@@ -274,8 +274,12 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
 - **Installable app (PWA):** `public/manifest.webmanifest`, `public/icons/`,
   and the Angular service worker (`ngsw-config.json`, production builds only,
   registered in app.config.ts). The app code and the client shell
-  (`index.csr.html`) are stored on the device, so Zebron opens offline;
-  Firestore and other APIs are not cached. `PwaService` keeps the install
+  (`index.csr.html`) are stored on the device, so Zebron opens offline:
+  shared code (`main`, `chunk-*`) up front, page chunks (`namedChunks`)
+  when first opened. Firestore keeps data on the device
+  (`persistentLocalCache` in firebase-config.ts), deleted at sign-out
+  (`AuthService.protectOfflineData`: flag, reload, delete before Firestore
+  opens). Storage uploads set `cacheControl` so the browser caches images. `PwaService` keeps the install
   prompt (header menu "Install the Zebron app") and shows "A new version is
   ready" (`AppStatusComponent`). server.ts sends `no-cache` for the service
   worker files. To turn it off, ship Angular's safety worker; never just
@@ -491,6 +495,7 @@ status badge. Still open:
 | Medium | Contact form has no rate limit or bot check | `submitContactMessage` |
 | Medium | Messages calls use STUN only, no TURN relay: calls fail between some networks (strict firewalls, some mobile networks). Needs a TURN provider and a callable issuing short-lived credentials | chat-call.service.ts |
 | Medium | Maintenance mode doesn't block visitors yet | MaintenanceService, guards |
+| Medium | Startup code is about 2.1 MB (over the 1.8 MB budget; about 530 KB compressed): the Firestore SDK and a large shared chunk load before the first screen. `styles-*.css` is linked twice in the built HTML (one blocking). `minInstances: 0` gives cold starts | angular.json, app.ts imports, apphosting.yaml |
 | Low | `xlsx@0.18.5` has known vulnerabilities; may be unused | package.json |
 | Low | `auth.guard.ts` logs the user and profile to the console | core/guards/auth.guard.ts |
 | Low | CSP is report-only and allows inline scripts | src/server.ts |

@@ -358,7 +358,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                            text-[#007979]"
                   >
                     @if (notification.actorPhotoUrl) {
-                      <img
+                      <img loading="lazy" decoding="async"
                         [src]="notification.actorPhotoUrl"
                         [alt]="notification.actorDisplayName ?? 'Zebron User'"
                         class="h-full w-full

@@ -487,7 +487,7 @@ import { CommunityScopeService } from '../../services/community-scope.service';
                           )?.photoUrl
                         ) {
 
-                          <img
+                          <img loading="lazy" decoding="async"
                             [src]="
                               getOtherParticipant(
                                 conversation

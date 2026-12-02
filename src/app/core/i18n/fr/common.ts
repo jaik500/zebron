@@ -201,7 +201,7 @@ export const FR_COMMON: Readonly<Record<string, string>> = {
   'Zebron needs to reload to keep working.': 'Zebron doit être rechargé pour continuer à fonctionner.',
   'A new version of Zebron is ready.': 'Une nouvelle version de Zebron est prête.',
   'Reload': 'Recharger',
-  'You\'re offline. Some pages need a connection.': 'Vous êtes hors ligne. Certaines pages nécessitent une connexion.',
+  'You\'re offline: showing saved data. Your changes are sent when the connection returns.': 'Vous êtes hors ligne : données enregistrées affichées. Vos modifications seront envoyées au retour de la connexion.',
   'Read kept documents': 'Lire les documents conservés',
   // Installed app: navigation bar at the bottom (app-nav-bar)
   'App navigation': "Navigation de l'application",

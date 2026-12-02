@@ -310,7 +310,7 @@ import { GroupFilter, TrainingGroupService } from '../../../training-groups/trai
                   <!-- Avatar -->
                   <span class="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-indigo-100 text-sm font-bold text-indigo-700 ring-1 ring-indigo-200/60">
                     @if (learner.photoURL) {
-                      <img
+                      <img loading="lazy" decoding="async"
                         class="h-full w-full object-cover"
                         [src]="learner.photoURL"
                         [alt]="learner.name"

@@ -227,7 +227,7 @@ import { AuthService } from '../../../../core/services/auth.service';
                 <!-- Avatar -->
                 @if (communityUser.photoUrl) {
 
-                  <img
+                  <img loading="lazy" decoding="async"
                     [src]="communityUser.photoUrl"
                     [alt]="communityUserName(communityUser)"
                     class="h-14 w-14 shrink-0 rounded-full object-cover ring-2 ring-white/30 sm:h-20 sm:w-20"

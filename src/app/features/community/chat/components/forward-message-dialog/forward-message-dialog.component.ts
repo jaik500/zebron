@@ -71,7 +71,7 @@ export interface ForwardMessageDialogData {
                 <span class="flex items-center gap-3">
                   <span class="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-slate-100 text-xs font-bold text-slate-600">
                     @if (row.photoUrl) {
-                      <img [src]="row.photoUrl" alt="" class="h-full w-full object-cover" />
+                      <img loading="lazy" decoding="async" [src]="row.photoUrl" alt="" class="h-full w-full object-cover" />
                     } @else {
                       {{ initials(row.name) }}
                     }

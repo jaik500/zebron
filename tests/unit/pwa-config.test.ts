@@ -36,7 +36,21 @@ describe('installable app', () => {
     expect(ngsw.index).toBe('/index.csr.html');
     const app = ngsw.assetGroups.find((group: { name: string }) => group.name === 'app');
     expect(app.installMode).toBe('prefetch');
-    expect(app.resources.files).toEqual(expect.arrayContaining(['/index.csr.html', '/*.js', '/*.css', '/manifest.webmanifest']));
+    expect(app.resources.files).toEqual(
+      expect.arrayContaining(['/index.csr.html', '/main-*.js', '/chunk-*.js', '/*.css', '/manifest.webmanifest']),
+    );
+  });
+
+  it('stores the code of each page when it is first opened, and refreshes it on updates', () => {
+    // Page chunks are named after their component (namedChunks), so the
+    // shared chunk-*.js files can be prefetched without every page.
+    expect(angular.projects.zebron.architect.build.configurations.production.namedChunks).toBe(true);
+    const groups = ngsw.assetGroups as { name: string; installMode: string; updateMode: string; resources: { files: string[] } }[];
+    const appIndex = groups.findIndex((group) => group.name === 'app');
+    const pagesIndex = groups.findIndex((group) => group.name === 'pages');
+    expect(pagesIndex).toBeGreaterThan(appIndex);
+    expect(groups[pagesIndex]).toMatchObject({ installMode: 'lazy', updateMode: 'prefetch' });
+    expect(groups[pagesIndex].resources.files).toContain('/*.js');
   });
 
   it('never stores videos or the Coding Lab sandbox on the device', () => {

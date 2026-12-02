@@ -82,7 +82,7 @@ export interface NewMessageDialogData {
               >
                 <span class="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-slate-100 text-xs font-bold text-slate-600">
                   @if (person.photoUrl) {
-                    <img [src]="person.photoUrl" alt="" class="h-full w-full object-cover" />
+                    <img loading="lazy" decoding="async" [src]="person.photoUrl" alt="" class="h-full w-full object-cover" />
                   } @else {
                     {{ initials(person.displayName) }}
                   }

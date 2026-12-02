@@ -123,7 +123,7 @@ import {
             class="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white sm:h-10 sm:w-10"
           >
             @if (otherParticipant()?.photoUrl) {
-              <img
+              <img loading="lazy" decoding="async"
                 [src]="otherParticipant()?.photoUrl"
                 [alt]="
                   otherParticipant()?.displayName ||
@@ -287,7 +287,7 @@ import {
                     @if (
                       getParticipant(conversation)?.photoUrl
                     ) {
-                      <img
+                      <img loading="lazy" decoding="async"
                         [src]="
                           getParticipant(conversation)
                             ?.photoUrl
@@ -898,7 +898,7 @@ import {
                         'image/'
                       )
                     ) {
-                      <img
+                      <img loading="lazy" decoding="async"
                         [src]="
                           getPreviewUrl(
                             file,

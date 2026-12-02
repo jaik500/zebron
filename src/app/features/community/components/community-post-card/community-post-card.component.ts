@@ -76,7 +76,7 @@ import { PostBigTextComponent, bigTextStyle } from '../post-attachments/post-big
           (click)="$event.stopPropagation()"
         >
           @if (post().author.photoUrl) {
-            <img
+            <img loading="lazy" decoding="async"
               [src]="post().author.photoUrl"
               [alt]="post().author.displayName"
               class="h-full w-full object-cover"
