@@ -3,7 +3,6 @@ import { RouterLink } from '@angular/router';
 
 import { doc, getDoc, setDoc } from 'firebase/firestore';
 
-import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatProgressBarModule } from '@angular/material/progress-bar';
 
@@ -60,73 +59,132 @@ const OUTCOME_LABELS: Record<ImportOutcome, string> = {
   selector: 'app-knowledge-guide-import',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, MatButtonModule, MatIconModule, MatProgressBarModule],
+  imports: [RouterLink, MatIconModule, MatProgressBarModule],
   template: `
-    <div class="mx-auto flex w-full max-w-6xl min-w-0 flex-col gap-5 px-4 py-6">
-      <a routerLink="/admin/knowledge" class="zb-back-nav inline-flex items-center gap-1 text-sm text-[#2a835f] hover:underline">
-        <mat-icon class="!h-4 !w-4 !text-[16px]">arrow_back</mat-icon>
-        Knowledge Center
-      </a>
+    <!-- Page header: breadcrumbs and actions, like the Knowledge Center -->
+    <header class="mt-16 bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">
+      <div class="mx-auto flex max-w-6xl items-center gap-2 px-4 py-2.5 sm:gap-3 sm:px-6">
+        <nav class="flex min-w-0 flex-1 items-center gap-1 text-sm" aria-label="Breadcrumb">
+          <a routerLink="/admin" class="hidden shrink-0 text-white/80 hover:text-white hover:underline sm:inline">Admin</a>
+          <mat-icon class="!hidden !h-4 !w-4 shrink-0 !text-[16px] text-white/60 sm:!inline-block" aria-hidden="true">chevron_right</mat-icon>
+          <a routerLink="/admin/knowledge" class="inline-flex shrink-0 items-center text-white/80 hover:text-white hover:underline">
+            <mat-icon class="!h-5 !w-5 !text-[20px] sm:!hidden" aria-hidden="true">arrow_back</mat-icon>
+            <span class="hidden sm:inline">Knowledge Center</span>
+            <span class="sr-only sm:hidden">Back to the Knowledge Center</span>
+          </a>
+          <mat-icon class="!hidden !h-4 !w-4 shrink-0 !text-[16px] text-white/60 sm:!inline-block" aria-hidden="true">chevron_right</mat-icon>
+          <h1 class="truncate text-sm font-semibold sm:text-base" aria-current="page">Import guide</h1>
+        </nav>
 
-      <header class="rounded-2xl border border-emerald-100 bg-white p-5 shadow-sm">
-        <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-          <div class="min-w-0">
-            <h1 class="text-xl font-semibold text-gray-900">Import guide articles</h1>
-            <p class="mt-1 text-sm text-gray-600">
-              {{ rows().length }} articles from the Zebron Platform Guide (edition {{ edition }}): training,
-              how-to and troubleshooting topics for members, organization managers, Zebron support and developers.
-            </p>
-            <p class="mt-2 text-sm text-gray-600">
-              Running it again only updates articles whose guide text changed (the old text is saved as a version)
-              and never overwrites an article someone has edited in the Knowledge Center.
-            </p>
-          </div>
-          <div class="flex shrink-0 flex-wrap gap-2">
-            <button mat-stroked-button type="button" (click)="check()" [disabled]="busy()">
-              <mat-icon>fact_check</mat-icon>
-              <span class="ml-1">Check</span>
-            </button>
-            <button mat-flat-button color="primary" type="button" (click)="runImport()" [disabled]="busy()">
-              <mat-icon>publish</mat-icon>
-              <span class="ml-1">Import</span>
-            </button>
-          </div>
+        <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
+          <button
+            type="button"
+            (click)="check()"
+            [disabled]="busy()"
+            class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/30 px-2.5 text-sm font-semibold text-white/90 transition hover:bg-white/15 hover:text-white disabled:opacity-50 sm:px-3"
+            title="See what an import would do, without saving anything"
+          >
+            <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">fact_check</mat-icon>
+            <span>Check</span>
+          </button>
+          <button
+            type="button"
+            (click)="runImport()"
+            [disabled]="busy()"
+            class="inline-flex h-9 items-center gap-1.5 rounded-lg bg-white px-3 text-sm font-bold text-[#007979] shadow-sm transition hover:bg-teal-50 disabled:opacity-60"
+          >
+            <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">publish</mat-icon>
+            <span>Import</span>
+          </button>
+        </div>
+      </div>
+      @if (busy()) {
+        <mat-progress-bar mode="determinate" [value]="progress()" aria-label="Import progress"></mat-progress-bar>
+      }
+    </header>
+
+    <div class="mx-auto flex w-full max-w-6xl min-w-0 flex-col gap-3 px-4 pb-12 pt-3 sm:gap-4 sm:px-6">
+      <!-- What this page does: one line, the rest behind More -->
+      <section class="rounded-xl border border-emerald-100 bg-white px-4 py-3 shadow-sm">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <!-- Phones: a line of its own, with the switch and More on the row below. -->
+          <p class="w-full min-w-0 truncate text-sm text-gray-700 sm:w-auto sm:flex-1">
+            <span class="font-semibold text-gray-900">{{ rows().length }} articles</span>
+            <span class="text-gray-500"> · <span class="hidden sm:inline">Platform Guide </span>edition {{ edition }}</span>
+          </p>
+
+          <fieldset class="flex items-center gap-1 text-sm">
+            <legend class="sr-only">Status for new articles</legend>
+            <span class="mr-1 text-xs font-medium text-gray-500">New articles:</span>
+            <div class="inline-flex rounded-lg bg-gray-100 p-0.5" role="radiogroup">
+              <button
+                type="button"
+                role="radio"
+                class="rounded-md px-2.5 py-1 text-xs font-semibold transition"
+                [class]="publishNew() ? 'bg-white text-[#007979] shadow-sm' : 'text-gray-600 hover:text-gray-900'"
+                [attr.aria-checked]="publishNew()"
+                (click)="publishNew.set(true)"
+              >
+                Publish
+              </button>
+              <button
+                type="button"
+                role="radio"
+                class="rounded-md px-2.5 py-1 text-xs font-semibold transition"
+                [class]="!publishNew() ? 'bg-white text-[#007979] shadow-sm' : 'text-gray-600 hover:text-gray-900'"
+                [attr.aria-checked]="!publishNew()"
+                (click)="publishNew.set(false)"
+                title="Save as drafts to review first"
+              >
+                Drafts
+              </button>
+            </div>
+          </fieldset>
+
+          <button
+            type="button"
+            class="ml-auto inline-flex items-center gap-0.5 text-xs font-semibold text-[#007979] hover:underline sm:ml-0"
+            [attr.aria-expanded]="showDetails()"
+            aria-controls="import-details"
+            (click)="showDetails.set(!showDetails())"
+          >
+            {{ showDetails() ? 'Less' : 'More' }}
+            <mat-icon class="!h-4 !w-4 !text-[16px] transition-transform" [class.rotate-180]="showDetails()" aria-hidden="true">expand_more</mat-icon>
+          </button>
         </div>
 
-        <fieldset class="mt-4 flex flex-wrap items-center gap-4 text-sm text-gray-700">
-          <legend class="sr-only">Status for new articles</legend>
-          <span class="font-medium">New articles:</span>
-          <label class="inline-flex items-center gap-2">
-            <input type="radio" name="status" [checked]="publishNew()" (change)="publishNew.set(true)" />
-            Publish
-          </label>
-          <label class="inline-flex items-center gap-2">
-            <input type="radio" name="status" [checked]="!publishNew()" (change)="publishNew.set(false)" />
-            Save as drafts to review first
-          </label>
-        </fieldset>
-
-        @if (busy()) {
-          <mat-progress-bar class="mt-4" mode="determinate" [value]="progress()"></mat-progress-bar>
+        @if (showDetails()) {
+          <div id="import-details" class="mt-3 space-y-2 border-t border-gray-100 pt-3 text-sm text-gray-600">
+            <p>
+              Articles from the Zebron Platform Guide: training, how-to and troubleshooting topics for members,
+              organization managers, Zebron support and developers.
+            </p>
+            <p>
+              <strong class="font-semibold text-gray-800">Check</strong> shows what an import would do without saving.
+              <strong class="font-semibold text-gray-800">Import</strong> creates new articles (published, or as drafts),
+              updates those whose guide text changed (the old text is saved as a version) and never overwrites an
+              article someone has edited in the Knowledge Center.
+            </p>
+          </div>
         }
+      </section>
 
-        @if (message()) {
-          <p class="mt-4 rounded-lg px-3 py-2 text-sm"
-             [class]="failed() ? 'bg-red-50 text-red-800' : 'bg-emerald-50 text-emerald-900'">
-            {{ message() }}
-          </p>
-        }
-      </header>
+      @if (message()) {
+        <p class="rounded-lg px-3 py-2 text-sm" role="status"
+           [class]="failed() ? 'bg-red-50 text-red-800' : 'bg-emerald-50 text-emerald-900'">
+          {{ message() }}
+        </p>
+      }
 
-      <!-- Summary cards: click one to show only those articles; click again to show all. -->
-      <div class="grid grid-cols-2 gap-3 sm:grid-cols-4" role="group" aria-label="Filter articles by status">
+      <!-- Summary counters: tap one to show only those articles; tap again to show all. One row on every screen. -->
+      <div class="grid grid-cols-4 gap-2 sm:gap-3" role="group" aria-label="Filter articles by status">
         @for (stat of stats(); track stat.key) {
           <button
             type="button"
-            class="rounded-xl border border-emerald-100 bg-white p-3 text-left shadow-sm transition
+            class="min-w-0 rounded-xl border border-emerald-100 bg-white px-2 py-2 text-left shadow-sm transition
                    hover:border-emerald-300 disabled:hover:border-emerald-100
                    focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#007979]
-                   disabled:cursor-default disabled:opacity-60"
+                   disabled:cursor-default disabled:opacity-60 sm:px-3"
             [style.border-color]="filter() === stat.key ? '#007979' : null"
             [style.background-color]="filter() === stat.key ? '#ecfdf5' : null"
             [style.box-shadow]="filter() === stat.key ? '0 0 0 2px rgba(0, 121, 121, 0.25)' : null"
@@ -135,14 +193,17 @@ const OUTCOME_LABELS: Record<ImportOutcome, string> = {
             [title]="filter() === stat.key ? 'Show all articles' : 'Show only: ' + stat.label"
             (click)="toggleFilter(stat.key)"
           >
-            <div class="text-2xl font-semibold text-gray-900">{{ stat.value }}</div>
-            <div class="text-xs text-gray-600">{{ stat.label }}</div>
+            <div class="text-lg font-semibold leading-tight text-gray-900 sm:text-2xl">{{ stat.value }}</div>
+            <div class="truncate text-[11px] text-gray-600 sm:text-xs">
+              <span class="sm:hidden">{{ stat.short }}</span>
+              <span class="hidden sm:inline">{{ stat.label }}</span>
+            </div>
           </button>
         }
       </div>
 
       @if (filter()) {
-        <div class="-mt-2 flex flex-wrap items-center gap-2 text-sm text-gray-700" aria-live="polite">
+        <div class="-mt-1 flex flex-wrap items-center gap-2 text-sm text-gray-700" aria-live="polite">
           <span>Showing {{ visibleRows().length }} of {{ rows().length }} articles: {{ filterLabel() }}</span>
           <button type="button" class="font-medium text-[#007979] hover:underline" (click)="filter.set(null)">
             Show all
@@ -150,14 +211,45 @@ const OUTCOME_LABELS: Record<ImportOutcome, string> = {
         </div>
       }
 
-      <div class="min-w-0 overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-sm">
-        <table class="w-full min-w-[760px] text-left text-sm">
+      <!-- Phones: one card per article -->
+      <ul class="space-y-2 md:hidden">
+        @for (row of visibleRows(); track row.id) {
+          <li class="rounded-xl border border-gray-200 bg-white px-3 py-2.5 shadow-sm">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-sm font-medium leading-snug text-gray-900">{{ row.article.title }}</div>
+                <div class="mt-0.5 text-xs text-gray-500">{{ row.article.category }} · {{ row.article.contentType }}</div>
+              </div>
+              <span class="shrink-0 rounded-full px-2 py-0.5 text-[11px] font-medium" [class]="statusClass(row)">
+                {{ shortStatus(row) }}
+              </span>
+            </div>
+            @if (row.error) {
+              <p class="mt-1 text-xs text-red-700">{{ row.error }}</p>
+            }
+            <div class="mt-1.5 flex flex-wrap gap-1">
+              @for (audience of row.article.audience; track audience) {
+                <span class="rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] text-emerald-800">{{ audienceLabel(audience) }}</span>
+              }
+            </div>
+          </li>
+        } @empty {
+          <li class="rounded-xl border border-gray-200 bg-white px-3 py-6 text-center text-sm text-gray-500">
+            No articles with this status.
+            <button type="button" class="ml-1 font-medium text-[#007979] hover:underline" (click)="filter.set(null)">Show all</button>
+          </li>
+        }
+      </ul>
+
+      <!-- Tablets and computers: table -->
+      <div class="hidden min-w-0 overflow-x-auto rounded-2xl border border-gray-200 bg-white shadow-sm md:block">
+        <table class="w-full text-left text-sm">
           <thead class="bg-gray-50 text-xs uppercase tracking-wide text-gray-500">
             <tr>
               <th class="px-4 py-3">Article</th>
               <th class="px-4 py-3">Category</th>
               <th class="px-4 py-3">Type</th>
-              <th class="px-4 py-3">Application</th>
+              <th class="hidden px-4 py-3 lg:table-cell">Application</th>
               <th class="px-4 py-3">Audience</th>
               <th class="px-4 py-3">Status</th>
             </tr>
@@ -167,11 +259,11 @@ const OUTCOME_LABELS: Record<ImportOutcome, string> = {
               <tr class="border-t border-gray-100 align-top">
                 <td class="px-4 py-3">
                   <div class="font-medium text-gray-900">{{ row.article.title }}</div>
-                  <div class="mt-0.5 text-xs text-gray-500">{{ row.article.summary }}</div>
+                  <div class="mt-0.5 line-clamp-2 text-xs text-gray-500">{{ row.article.summary }}</div>
                 </td>
                 <td class="px-4 py-3 text-gray-700">{{ row.article.category }}</td>
                 <td class="px-4 py-3 text-gray-700">{{ row.article.contentType }}</td>
-                <td class="px-4 py-3 text-gray-700">{{ row.article.applicationKey }}</td>
+                <td class="hidden px-4 py-3 text-gray-700 lg:table-cell">{{ row.article.applicationKey }}</td>
                 <td class="px-4 py-3">
                   <div class="flex flex-wrap gap-1">
                     @for (audience of row.article.audience; track audience) {
@@ -224,6 +316,8 @@ export class KnowledgeGuideImportComponent {
   );
 
   protected readonly publishNew = signal(true);
+  /** The page description, folded away behind More. */
+  protected readonly showDetails = signal(false);
   protected readonly busy = signal(false);
   protected readonly processed = signal(0);
   protected readonly message = signal('');
@@ -237,12 +331,12 @@ export class KnowledgeGuideImportComponent {
     const rows = this.rows();
     const count = (...outcomes: ImportOutcome[]) =>
       rows.filter((row) => row.outcome && outcomes.includes(row.outcome)).length;
-    const stat = (key: StatKey, label: string) => ({ key, label, value: count(...STAT_OUTCOMES[key]) });
+    const stat = (key: StatKey, label: string, short: string) => ({ key, label, short, value: count(...STAT_OUTCOMES[key]) });
     return [
-      stat('new', 'New'),
-      stat('update', 'To update'),
-      stat('unchanged', 'Up to date'),
-      stat('kept', 'Kept (edited or in use)'),
+      stat('new', 'New', 'New'),
+      stat('update', 'To update', 'Update'),
+      stat('unchanged', 'Up to date', 'Same'),
+      stat('kept', 'Kept (edited or in use)', 'Kept'),
     ];
   });
 
@@ -270,6 +364,23 @@ export class KnowledgeGuideImportComponent {
     if (outcome === 'new') return 'Created';
     if (outcome === 'update') return 'Updated (old text saved as a version)';
     return outcome ? OUTCOME_LABELS[outcome] : '';
+  }
+
+  /** A one- or two-word status for the phone cards. */
+  protected shortStatus(row: ImportRow): string {
+    if (row.error) return 'Failed';
+    if (!row.outcome) return 'Not checked';
+    if (row.done && row.outcome === 'new') return 'Created';
+    if (row.done && row.outcome === 'update') return 'Updated';
+    return { new: 'New', update: 'To update', unchanged: 'Up to date', kept: 'Kept', conflict: 'Kept' }[row.outcome];
+  }
+
+  protected statusClass(row: ImportRow): string {
+    if (row.error) return 'bg-red-50 text-red-700';
+    if (!row.outcome) return 'bg-gray-100 text-gray-500';
+    if (row.done && (row.outcome === 'new' || row.outcome === 'update')) return 'bg-emerald-100 text-emerald-800';
+    if (row.outcome === 'new' || row.outcome === 'update') return 'bg-amber-50 text-amber-800';
+    return 'bg-gray-100 text-gray-600';
   }
 
   protected audienceLabel(audience: string): string {
