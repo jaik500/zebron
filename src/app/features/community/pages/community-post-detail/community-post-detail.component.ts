@@ -34,6 +34,7 @@ import { PollCardComponent } from '../../../../shared/polls/poll-card.component'
 import { PostImagesComponent } from '../../components/post-attachments/post-images.component';
 import { PostResourceCardComponent } from '../../components/post-attachments/post-resource-card.component';
 
+import { PostBigTextComponent, bigTextStyle } from '../../components/post-attachments/post-big-text.component';
 @Component({
   selector: 'app-community-post-detail',
   standalone: true,
@@ -52,6 +53,7 @@ import { PostResourceCardComponent } from '../../components/post-attachments/pos
     MatTooltipModule,
 
     CommunityCommentComponent,
+    PostBigTextComponent,
     PollCardComponent,
     PostImagesComponent,
     PostResourceCardComponent,
@@ -441,17 +443,25 @@ import { PostResourceCardComponent } from '../../components/post-attachments/pos
 
               <!-- Body -->
 
-              <div
-                class="
-                  mt-4
-                  whitespace-pre-wrap
-                  text-base
-                  leading-7
-                  text-slate-700
-                "
-              >
-                {{ post.content }}
-              </div>
+              @if (isBigText(post)) {
+                <app-post-big-text
+                  class="mt-4 block"
+                  [text]="post.content"
+                  [styleKey]="post.textStyle"
+                />
+              } @else {
+                <div
+                  class="
+                    mt-4
+                    whitespace-pre-wrap
+                    text-base
+                    leading-7
+                    text-slate-700
+                  "
+                >
+                  {{ post.content }}
+                </div>
+              }
 
               <!-- Photos and shared resource -->
 
@@ -918,6 +928,11 @@ import { PostResourceCardComponent } from '../../components/post-attachments/pos
   ],
 })
 export class CommunityPostDetailComponent implements OnInit, OnDestroy {
+  /** Short posts with a big text style (and no photos) show as large text. */
+  protected isBigText(post: CommunityPost): boolean {
+    return !!bigTextStyle(post.textStyle, post.content, !!post.images?.length);
+  }
+
   // ==============================================================
   // DEPENDENCIES
   // ==============================================================

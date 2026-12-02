@@ -117,6 +117,9 @@ export interface CreateCommunityPostInput {
 
   /** A shared Zebron resource, course or web link. */
   resource?: CommunityPostResource;
+
+  /** Big text style key (only for short posts without photos). */
+  textStyle?: string;
 }
 
 
@@ -1823,6 +1826,9 @@ private findDocumentSnapshot(
         : {}),
       ...(resource
         ? { resource }
+        : {}),
+      ...(input.textStyle && /^[a-z]{1,12}$/.test(input.textStyle) && !images.length && content.length <= 150
+        ? { textStyle: input.textStyle }
         : {}),
 
       createdAt:

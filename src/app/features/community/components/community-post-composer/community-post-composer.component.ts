@@ -71,6 +71,11 @@ import { CommunityScopeService } from '../../services/community-scope.service';
 import { CommunityPostImage, CommunityPostResource } from '../../models/community-post.model';
 import { CommunityPostImageService } from '../post-attachments/community-post-image.service';
 import { PostResourceCardComponent } from '../post-attachments/post-resource-card.component';
+import {
+  BIG_TEXT_MAX_LENGTH,
+  BIG_TEXT_STYLES,
+  PostBigTextComponent,
+} from '../post-attachments/post-big-text.component';
 import { ResourcePickerDialogComponent } from '../post-attachments/resource-picker-dialog.component';
 import { MAX_POST_IMAGES, POST_IMAGE_ALT_MAX, POST_IMAGE_TYPES } from '../post-attachments/post-attachments';
 
@@ -100,6 +105,7 @@ interface DraftPhoto {
     MatSelectModule,
     PollEditorComponent,
     PostResourceCardComponent,
+    PostBigTextComponent,
   ],
 
   template: `
@@ -235,6 +241,7 @@ interface DraftPhoto {
 
             <mat-select
               [(ngModel)]="topicId"
+              required
               placeholder="Select a topic"
             >
 
@@ -270,12 +277,13 @@ interface DraftPhoto {
             <input
               matInput
               [(ngModel)]="title"
-              maxlength="150"
+              required
+              [maxlength]="titleLimit"
               placeholder="What would you like to discuss?"
             />
 
             <mat-hint align="end">
-              {{ title.length }}/150
+              {{ title.length }}/{{ titleLimit }}
             </mat-hint>
 
           </mat-form-field>
@@ -308,16 +316,70 @@ interface DraftPhoto {
             <textarea
               matInput
               [(ngModel)]="content"
+              required
               rows="4"
-              maxlength="5000"
+              [maxlength]="contentLimit"
               placeholder="Share your question, experience, advice, or idea..."
             ></textarea>
 
             <mat-hint align="end">
-              {{ content.length }}/5000
+              {{ content.length }}/{{ contentLimit }}
             </mat-hint>
 
           </mat-form-field>
+
+
+          <!-- ================================================== -->
+          <!-- BIG TEXT: short posts as large text on a coloured card -->
+          <!-- ================================================== -->
+
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Big text">
+              <span class="mr-1 text-xs font-semibold text-slate-600">Big text</span>
+
+              <button
+                type="button"
+                class="flex h-7 items-center rounded-full border px-2.5 text-xs font-semibold"
+                [class.border-[#087F80]]="!textStyle"
+                [class.text-[#087F80]]="!textStyle"
+                [class.border-slate-300]="!!textStyle"
+                [class.text-slate-600]="!!textStyle"
+                [attr.aria-pressed]="!textStyle"
+                (click)="textStyle = null"
+              >
+                Off
+              </button>
+
+              @for (style of bigTextStyles; track style.key) {
+                <button
+                  type="button"
+                  class="h-7 w-7 rounded-full ring-offset-2 transition disabled:cursor-not-allowed disabled:opacity-40"
+                  [class.ring-2]="textStyle === style.key"
+                  [class.ring-[#087F80]]="textStyle === style.key"
+                  [style.background]="style.background"
+                  [disabled]="!bigTextAvailable()"
+                  [attr.aria-label]="'Big text, ' + style.label"
+                  [attr.aria-pressed]="textStyle === style.key"
+                  [attr.title]="style.label"
+                  (click)="textStyle = style.key"
+                ></button>
+              }
+
+              @if (!bigTextAvailable()) {
+                <span class="text-xs text-slate-500">
+                  For short posts: up to {{ bigTextMax }} characters, no photos.
+                </span>
+              }
+            </div>
+
+            @if (textStyle && bigTextAvailable()) {
+              <app-post-big-text [text]="content" [styleKey]="textStyle" />
+            } @else if (textStyle) {
+              <p class="text-xs text-amber-800" role="status">
+                This post is too long for big text{{ photos().length ? ' or has photos' : '' }}, so it will show as normal text.
+              </p>
+            }
+          </div>
 
 
           <!-- ================================================== -->
@@ -518,6 +580,7 @@ interface DraftPhoto {
 
       <div
         class="flex
+               flex-wrap
                items-center
                justify-end
                gap-2
@@ -527,6 +590,17 @@ interface DraftPhoto {
                px-5
                py-2.5"
       >
+
+        <!-- What is still needed before Publish works (Publish stays disabled until then). -->
+        @if (!saving() && missingText(); as missing) {
+          <p
+            id="composer-missing"
+            class="mr-auto text-xs text-slate-500"
+            role="status"
+          >
+            {{ missing }}
+          </p>
+        }
 
         <!-- Cancel -->
 
@@ -546,12 +620,8 @@ interface DraftPhoto {
         <button
           mat-flat-button
           type="button"
-          [disabled]="
-            saving() ||
-            !title.trim() ||
-            !content.trim() ||
-            !topicId
-          "
+          [disabled]="saving() || !!missingText()"
+          [attr.aria-describedby]="missingText() ? 'composer-missing' : null"
           class="!rounded-full
                  !bg-[#087F80]
                  !px-5
@@ -788,6 +858,40 @@ export class CommunityPostComposerComponent implements AfterViewInit {
 
   topicId = '';
 
+  /** Big text style key (BIG_TEXT_STYLES), or null for normal text. */
+  textStyle: string | null = null;
+  protected readonly bigTextStyles = BIG_TEXT_STYLES;
+  protected readonly bigTextMax = BIG_TEXT_MAX_LENGTH;
+
+  /** Big text fits: some text, at most BIG_TEXT_MAX_LENGTH characters, and no photos. */
+  bigTextAvailable(): boolean {
+    const length = this.content.trim().length;
+    return length > 0 && length <= BIG_TEXT_MAX_LENGTH && this.photos().length === 0;
+  }
+
+  /** The same limits as editing a post and as firestore.rules (communityPosts). */
+  readonly titleLimit = 200;
+  readonly contentLimit = 10000;
+
+  /**
+   * What is still needed before the post can be published, in one
+   * sentence ("Choose a topic and add a title to publish."), or '' when
+   * everything required is there: a topic, a title and the post text.
+   */
+  missingText(): string {
+    const missing = [
+      !this.topicId ? 'choose a topic' : '',
+      !this.title.trim() ? 'add a title' : '',
+      !this.content.trim() ? 'write your post' : '',
+    ].filter(Boolean);
+    if (!missing.length) return '';
+    const list =
+      missing.length === 1
+        ? missing[0]
+        : `${missing.slice(0, -1).join(', ')} and ${missing[missing.length - 1]}`;
+    return `${list.charAt(0).toUpperCase()}${list.slice(1)} to publish.`;
+  }
+
   tagsText = (this.startingText?.tags ?? []).join(', ');
 
 
@@ -897,7 +1001,7 @@ export class CommunityPostComposerComponent implements AfterViewInit {
         this.resource.set(picked);
         // A resource shared on its own: start the title from it.
         if (!this.title.trim()) {
-          this.title = picked.title.slice(0, 150);
+          this.title = picked.title.slice(0, this.titleLimit);
         }
         this.changeDetector.markForCheck();
       });
@@ -1203,6 +1307,10 @@ export class CommunityPostComposerComponent implements AfterViewInit {
 
           ...(this.resource()
             ? { resource: this.resource()! }
+            : {}),
+
+          ...(this.textStyle && this.bigTextAvailable()
+            ? { textStyle: this.textStyle }
             : {}),
 
         });

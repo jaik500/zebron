@@ -29,6 +29,7 @@ import { PostImagesComponent } from '../post-attachments/post-images.component';
 import { PostResourceCardComponent } from '../post-attachments/post-resource-card.component';
 import { LoggerService } from '../../../../core/services/logger.service';
 
+import { PostBigTextComponent, bigTextStyle } from '../post-attachments/post-big-text.component';
 @Component({
   selector: 'app-community-post-card',
   standalone: true,
@@ -43,6 +44,7 @@ import { LoggerService } from '../../../../core/services/logger.service';
     PollCardComponent,
     PostImagesComponent,
     PostResourceCardComponent,
+    PostBigTextComponent,
   ],
 
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -270,14 +272,22 @@ import { LoggerService } from '../../../../core/services/logger.service';
             {{ post().title }}
           </h2>
 
-          <!-- Content -->
+          <!-- Content: big text on a coloured card, or the text preview -->
 
-          <p
-            class="mt-2 whitespace-pre-line text-sm leading-6
-                   text-slate-600"
-          >
-            {{ getContentPreview(post().content) }}
-          </p>
+          @if (isBigText(post())) {
+            <app-post-big-text
+              class="mt-3 block"
+              [text]="post().content"
+              [styleKey]="post().textStyle"
+            />
+          } @else {
+            <p
+              class="mt-2 whitespace-pre-line text-sm leading-6
+                     text-slate-600"
+            >
+              {{ getContentPreview(post().content) }}
+            </p>
+          }
 
           <!-- Tags -->
 
@@ -454,6 +464,11 @@ import { LoggerService } from '../../../../core/services/logger.service';
   `,
 })
 export class CommunityPostCardComponent {
+  /** Short posts with a big text style (and no photos) show as large text. */
+  protected isBigText(post: CommunityPost): boolean {
+    return !!bigTextStyle(post.textStyle, post.content, !!post.images?.length);
+  }
+
 
   // ============================================================
   // SERVICES

@@ -1879,6 +1879,7 @@ return isAuthenticated()
 "pollId",
 "images",
 "resource",
+"textStyle",
 "createdAt",
 "updatedAt"
 ])

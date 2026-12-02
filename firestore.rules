@@ -2670,6 +2670,7 @@ service cloud.firestore {
             "pollId",
             "images",
             "resource",
+            "textStyle",
             "createdAt",
             "updatedAt"
           ])

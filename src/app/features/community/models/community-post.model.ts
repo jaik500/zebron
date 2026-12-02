@@ -88,6 +88,13 @@ export interface CommunityPost {
   /** A shared resource: a Zebron resource or course, or a web link. */
   resource?: CommunityPostResource;
 
+  /**
+   * Big text: a short post (up to 150 characters, no photos) shown as large
+   * text on a coloured card. A key of BIG_TEXT_STYLES
+   * (components/post-attachments/post-big-text.component.ts).
+   */
+  textStyle?: string;
+
 
   // ==========================================================
   // TAGS

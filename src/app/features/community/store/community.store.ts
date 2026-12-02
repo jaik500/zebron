@@ -2217,6 +2217,9 @@ const selectFeedMode =
         /** A shared Zebron resource, course or web link. */
         resource?: CommunityPostResource;
 
+        /** Big text style key. */
+        textStyle?: string;
+
       }): Promise<string | null> => {
 
         const currentUser =
@@ -2340,6 +2343,7 @@ const selectFeedMode =
               ...(input.pollId ? { pollId: input.pollId } : {}),
               ...(input.images?.length ? { images: input.images } : {}),
               ...(input.resource ? { resource: input.resource } : {}),
+              ...(input.textStyle ? { textStyle: input.textStyle } : {}),
 
             });
 
