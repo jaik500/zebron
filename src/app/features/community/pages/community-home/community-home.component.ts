@@ -122,8 +122,12 @@ import { CommunityScopeService } from '../../services/community-scope.service';
   ],
 
   template: `
+    <!-- zb-community-shell: from lg up the sidenav container and content don't
+         clip or scroll (Material sets overflow on them), so the side columns'
+         position: sticky works against the page scroll. -->
     <mat-sidenav-container
-      class="min-h-[calc(100vh-64px)]
+      class="zb-community-shell
+             min-h-[calc(100vh-64px)]
              bg-[#F6FAFA]
              mt-15"
     >
@@ -178,16 +182,20 @@ import { CommunityScopeService } from '../../services/community-scope.service';
            CONTENT
            ========================================================== -->
 
-      <mat-sidenav-content>
+      <mat-sidenav-content class="zb-community-shell">
 
         <!-- ========================================================
              COMMUNITY HEADER
              ======================================================== -->
 
+        <!-- Sticky on phones and tablets; from lg up it scrolls away with the
+             page (Zebron's fixed top bar would cover it), and the side
+             columns stay instead. -->
         <div
           class="sticky
                  top-0
                  z-20
+                 lg:static
                  border-b
                  border-[#032D42]
                  bg-[#2A835F]
@@ -835,9 +843,16 @@ import { CommunityScopeService } from '../../services/community-scope.service';
                      lg:block"
             >
 
+              <!-- Stays below Zebron's top bar while the feed scrolls;
+                   scrolls on its own when taller than the screen. -->
               <div
-                class="sticky
-                       top-24"
+                class="zb-side-column
+                       sticky
+                       top-[4.5rem]
+                       max-h-[calc(100vh-5.5rem)]
+                       overflow-y-auto
+                       overscroll-contain
+                       pb-1"
               >
 
                 <app-community-sidebar />
@@ -1031,9 +1046,16 @@ import { CommunityScopeService } from '../../services/community-scope.service';
                      xl:block"
             >
 
+              <!-- Stays below Zebron's top bar while the feed scrolls;
+                   scrolls on its own when taller than the screen. -->
               <div
-                class="sticky
-                       top-24"
+                class="zb-side-column
+                       sticky
+                       top-[4.5rem]
+                       max-h-[calc(100vh-5.5rem)]
+                       overflow-y-auto
+                       overscroll-contain
+                       pb-1"
               >
 
                 <app-community-trending />
@@ -1053,6 +1075,19 @@ import { CommunityScopeService } from '../../services/community-scope.service';
 
   styles: [
     `
+      /* Large screens: let the page scroll, so the side columns can stick. */
+      @media (min-width: 1024px) {
+        .zb-community-shell {
+          overflow: visible !important;
+        }
+      }
+
+      /* Side columns: a thin scrollbar when they scroll on their own. */
+      .zb-side-column {
+        scrollbar-width: thin;
+        scrollbar-color: rgb(3 45 66 / 0.18) transparent;
+      }
+
       /*
        * The Messages menu is rendered inside Angular Material's
        * CDK overlay container. These selectors intentionally target
