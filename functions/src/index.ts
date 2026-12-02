@@ -2771,6 +2771,7 @@ export {
   setOrganizationMessagingMode,
   startOrganizationConversation,
 } from "./organization-messages";
+export { deleteChatMessage, forwardChatMessage } from "./chat-message-actions";
 export { getMemberCommunityComments } from "./member-activity";
 export {
   bookAppointment,

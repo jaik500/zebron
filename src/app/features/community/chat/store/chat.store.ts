@@ -33,6 +33,7 @@ import {
 
 import {
   ChatService,
+  type ForwardMessageResult,
 } from '../services/chat.service';
 
 
@@ -115,6 +116,12 @@ export const ChatStore = signalStore(
 
           return !message.readBy.includes(user.id);
         }).length;
+      }),
+
+      /** The open conversation without the messages you deleted for yourself. */
+      visibleMessages: computed(() => {
+        const uid = authService.user()?.id;
+        return store.messages().filter((message) => !uid || !message.hiddenFor?.includes(uid));
       }),
 
       hasActiveConversation: computed(
@@ -756,6 +763,51 @@ export const ChatStore = signalStore(
           conversationId,
           messageId,
         );
+      },
+
+
+      // ============================================================
+      // DELETE AND FORWARD ONE MESSAGE
+      // ============================================================
+
+      /**
+       * Delete for everyone (your own messages) or for you only. The screen
+       * changes at once; the live listener then confirms it. Throws with a
+       * readable message when the function refuses.
+       */
+      async deleteMessage(
+        message: ChatMessage,
+        forEveryone: boolean,
+      ): Promise<void> {
+        const uid = authService.user()?.id;
+        if (!uid) return;
+        const before = store.messages();
+        patchState(store, {
+          messages: before.map((item) =>
+            item.id !== message.id
+              ? item
+              : forEveryone
+                ? { ...item, status: 'deleted', content: '', attachment: null, type: 'text' }
+                : { ...item, hiddenFor: [...(item.hiddenFor ?? []), uid] },
+          ),
+        });
+        try {
+          await chatService.deleteMessage(message.conversationId, message.id, forEveryone);
+        } catch (error) {
+          patchState(store, { messages: before });
+          throw new Error(getErrorMessage(error, 'The message could not be deleted.').replace(/^[a-z-]+:\s*/i, ''));
+        }
+      },
+
+      async forwardMessage(
+        message: ChatMessage,
+        toConversationIds: string[],
+      ): Promise<ForwardMessageResult> {
+        try {
+          return await chatService.forwardMessage(message.conversationId, message.id, toConversationIds);
+        } catch (error) {
+          throw new Error(getErrorMessage(error, 'The message could not be forwarded.').replace(/^[a-z-]+:\s*/i, ''));
+        }
       },
 
 

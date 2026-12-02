@@ -44,6 +44,11 @@ import { HotToastService } from '@ngxpert/hot-toast';
 import { ChatPrivacyService } from '../../services/chat-privacy.service';
 import { NewChatService } from '../../services/new-chat.service';
 import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-dialog.component';
+import { MatMenuTrigger } from '@angular/material/menu';
+import {
+  ForwardMessageDialogComponent,
+  ForwardMessageDialogData,
+} from '../forward-message-dialog/forward-message-dialog.component';
 @Component({
   selector: 'app-chat-window',
   standalone: true,
@@ -434,7 +439,7 @@ import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-
           }
 
           @else if (
-            store.messages().length === 0
+            store.visibleMessages().length === 0
           ) {
             <div
               class="flex h-full items-center justify-center"
@@ -468,11 +473,11 @@ import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-
               class="mx-auto flex max-w-3xl flex-col gap-1.5"
             >
               @for (
-                message of store.messages();
+                message of store.visibleMessages();
                 track message.id
               ) {
                 <div
-                  class="flex"
+                  class="group flex items-center gap-1"
                   [class.justify-end]="
                     isCurrentUser(
                       message.senderId
@@ -487,8 +492,24 @@ import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-
                     markAsRead(message.id)
                   "
                 >
+                  <!-- Message menu (Copy, Forward, Delete): on hover with a mouse,
+                       always on touch screens; right-click or long-press also opens it. -->
+                  <button
+                    type="button"
+                    mat-icon-button
+                    class="!h-7 !w-7 shrink-0 !p-0 text-slate-500 opacity-0 transition-opacity focus-visible:opacity-100 group-hover:opacity-100 [@media(hover:none)]:opacity-60"
+                    [class.order-last]="!isCurrentUser(message.senderId)"
+                    [matMenuTriggerFor]="messageMenu"
+                    [matMenuTriggerData]="{ message: message }"
+                    #messageMenuTrigger="matMenuTrigger"
+                    aria-label="Message options"
+                  >
+                    <mat-icon class="!h-5 !w-5 !text-[20px]">more_vert</mat-icon>
+                  </button>
+
                   <div
                     class="max-w-[85%] rounded-2xl px-3 py-1.5 shadow-sm sm:max-w-[75%]"
+                    (contextmenu)="openMessageMenu($event, messageMenuTrigger)"
                     [class.rounded-br-md]="
                       isCurrentUser(
                         message.senderId
@@ -521,11 +542,26 @@ import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-
                     "
                   >
 
+                    @if (message.status === 'deleted') {
+                      <p class="flex items-center gap-1 !text-[14px] !leading-5 italic opacity-80">
+                        <mat-icon class="!h-4 !w-4 !text-[16px]" aria-hidden="true">block</mat-icon>
+                        {{ isCurrentUser(message.senderId) ? 'You deleted this message' : 'This message was deleted' }}
+                      </p>
+                    }
+
+                    @if (message.forwarded && message.status !== 'deleted') {
+                      <p class="mb-0.5 flex items-center gap-1 text-[11px] italic opacity-75">
+                        <mat-icon class="!h-3.5 !w-3.5 !text-[14px]" aria-hidden="true">shortcut</mat-icon>
+                        Forwarded
+                      </p>
+                    }
+
                     <!-- =================================================
                          ATTACHMENT
                          ================================================= -->
 
                     @if (
+                      message.status !== 'deleted' &&
                       message.attachment &&
                       message.type !== 'text'
                     ) {
@@ -679,7 +715,8 @@ import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-
                          ================================================= -->
 
                     @if (
-                      message.content
+                      message.content &&
+                      message.status !== 'deleted'
                     ) {
                       <!-- Compact: 14px on every screen (the phone text size would make it 15px). -->
                       <p
@@ -720,7 +757,8 @@ import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-
                       @if (
                         isCurrentUser(
                           message.senderId
-                        )
+                        ) &&
+                        message.status !== 'deleted'
                       ) {
                         <mat-icon
                           class="!h-3 !w-3 !text-[12px]"
@@ -749,6 +787,33 @@ import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-
           }
         </div>
 
+
+        <mat-menu #messageMenu="matMenu">
+          <ng-template matMenuContent let-message="message">
+            @if (message.status !== 'deleted') {
+              @if (message.content) {
+                <button mat-menu-item type="button" (click)="copyMessage(message)">
+                  <mat-icon>content_copy</mat-icon>
+                  <span>Copy text</span>
+                </button>
+              }
+              <button mat-menu-item type="button" (click)="forwardMessage(message)">
+                <mat-icon>shortcut</mat-icon>
+                <span>Forward</span>
+              </button>
+            }
+            <button mat-menu-item type="button" (click)="deleteMessage(message, false)">
+              <mat-icon>delete_outline</mat-icon>
+              <span>Delete for me</span>
+            </button>
+            @if (isCurrentUser(message.senderId) && message.status !== 'deleted') {
+              <button mat-menu-item type="button" class="!text-red-700" (click)="deleteMessage(message, true)">
+                <mat-icon class="!text-red-700">delete_forever</mat-icon>
+                <span>Delete for everyone</span>
+              </button>
+            }
+          </ng-template>
+        </mat-menu>
 
         <!-- =====================================================
              MESSAGE COMPOSER
@@ -1635,6 +1700,79 @@ export class ChatWindowComponent
 
   startNewChat(): void {
     void this.newChat.choose();
+  }
+
+
+  // ==============================================================
+  // ONE MESSAGE: COPY, FORWARD, DELETE
+  // ==============================================================
+
+  /** Right-click (or long-press on phones) opens the same menu as the ⋮ button. */
+  openMessageMenu(event: Event, trigger: MatMenuTrigger): void {
+    event.preventDefault();
+    trigger.openMenu();
+  }
+
+  async copyMessage(message: ChatMessage): Promise<void> {
+    try {
+      await navigator.clipboard.writeText(message.content);
+      this.toaster.success('Message copied.');
+    } catch {
+      this.toaster.error('Your browser did not allow copying. Select the text and copy it instead.');
+    }
+  }
+
+  forwardMessage(message: ChatMessage): void {
+    const uid = this.store.currentUser()?.id;
+    if (!uid) return;
+    const data: ForwardMessageDialogData = {
+      conversations: this.store.conversations().filter((item) => item.id !== message.conversationId),
+      currentUserId: uid,
+      preview:
+        message.content ||
+        (message.attachment ? `📎 ${message.attachment.name}` : ''),
+    };
+    this.settingsDialog
+      .open<ForwardMessageDialogComponent, ForwardMessageDialogData, string[]>(ForwardMessageDialogComponent, {
+        data,
+        width: '30rem',
+        maxWidth: 'calc(100vw - 2rem)',
+      })
+      .afterClosed()
+      .subscribe((ids) => {
+        if (ids?.length) void this.sendForward(message, ids);
+      });
+  }
+
+  private async sendForward(message: ChatMessage, ids: string[]): Promise<void> {
+    try {
+      const result = await this.store.forwardMessage(message, ids);
+      const skipped = result.results.filter((item) => item.skipped);
+      if (result.forwarded) {
+        this.toaster.success(result.forwarded === 1 ? 'Message forwarded.' : `Message forwarded to ${result.forwarded} conversations.`);
+      }
+      if (skipped.length) {
+        this.toaster.error(
+          `${skipped.length === 1 ? 'One conversation was' : `${skipped.length} conversations were`} skipped: ${skipped[0].skipped}`,
+        );
+      }
+      void this.store.loadConversations();
+    } catch (error) {
+      this.toaster.error(error instanceof Error ? error.message : 'The message could not be forwarded.');
+    }
+  }
+
+  async deleteMessage(message: ChatMessage, forEveryone: boolean): Promise<void> {
+    const question = forEveryone
+      ? 'Delete this message for everyone? Both of you will see "This message was deleted", and any attachment is removed. This can\'t be undone.'
+      : 'Delete this message for you? The other person still sees it.';
+    if (!confirm(question)) return;
+    try {
+      await this.store.deleteMessage(message, forEveryone);
+      this.toaster.success(forEveryone ? 'Message deleted for everyone.' : 'Message deleted for you.');
+    } catch (error) {
+      this.toaster.error(error instanceof Error ? error.message : 'The message could not be deleted.');
+    }
   }
 
   otherParticipant() {

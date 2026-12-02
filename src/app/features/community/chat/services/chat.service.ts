@@ -35,8 +35,11 @@ import {
 
 import {
   firebaseAuth,
+  firebaseFunctions,
   firestore,
 } from '../../../../core/services/firebase-config';
+
+import { httpsCallable } from 'firebase/functions';
 
 import {
   ChatConversation,
@@ -69,6 +72,12 @@ export interface CreateDirectConversationInput {
   currentUser: ChatParticipant;
 
   otherUser: ChatParticipant;
+}
+
+
+export interface ForwardMessageResult {
+  forwarded: number;
+  results: { conversationId: string; messageId?: string; skipped?: string }[];
 }
 
 
@@ -1109,6 +1118,38 @@ async sendMessage(
 
 
   // ==============================================================
+  // DELETE AND FORWARD (functions/src/chat-message-actions.ts)
+  // ==============================================================
+
+  /** forEveryone: the sender removes it for both people; otherwise it is hidden for you only. */
+  async deleteMessage(
+    conversationId: string,
+    messageId: string,
+    forEveryone: boolean,
+  ): Promise<void> {
+    const call = httpsCallable<
+      { conversationId: string; messageId: string; forEveryone: boolean },
+      { deleted: string }
+    >(firebaseFunctions, 'deleteChatMessage');
+    await call({ conversationId, messageId, forEveryone });
+  }
+
+  /** Sends a copy into up to five other conversations; returns how many got it and why any were skipped. */
+  async forwardMessage(
+    conversationId: string,
+    messageId: string,
+    toConversationIds: string[],
+  ): Promise<ForwardMessageResult> {
+    const call = httpsCallable<
+      { conversationId: string; messageId: string; toConversationIds: string[] },
+      ForwardMessageResult
+    >(firebaseFunctions, 'forwardChatMessage');
+    const result = await call({ conversationId, messageId, toConversationIds });
+    return result.data;
+  }
+
+
+  // ==============================================================
   // MARK CONVERSATION AS READ
   // ==============================================================
 
@@ -1272,7 +1313,8 @@ async markMessageAsRead(
           : '';
 
       if (
-        senderId === userIdValue
+        senderId === userIdValue ||
+        messageData['status'] === 'deleted'
       ) {
         return;
       }
@@ -1576,6 +1618,14 @@ async markMessageAsRead(
       readBy:
         this.normalizeReadBy(
           data['readBy'],
+        ),
+
+      forwarded:
+        data['forwarded'] === true,
+
+      hiddenFor:
+        this.normalizeReadBy(
+          data['hiddenFor'],
         ),
     };
   }

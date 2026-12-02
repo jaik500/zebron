@@ -32,6 +32,10 @@ export interface ChatMessage {
   createdAt: Timestamp | null;
   updatedAt?: Timestamp | null;
   readBy: string[];
+  /** Sent with Forward (forwardChatMessage). */
+  forwarded?: boolean;
+  /** People who chose Delete for me; the website hides it from them. */
+  hiddenFor?: string[];
 }
 
 export interface SendChatMessageInput {
