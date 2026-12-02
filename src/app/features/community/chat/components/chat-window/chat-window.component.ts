@@ -62,10 +62,10 @@ import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-
       >
         <div class="max-w-md text-center">
           <div
-            class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-blue-100"
+            class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#E8F4F4]"
           >
             <mat-icon
-              class="!h-8 !w-8 !text-3xl text-blue-600"
+              class="!h-8 !w-8 !text-3xl text-[#007979]"
             >
               chat
             </mat-icon>
@@ -262,7 +262,7 @@ import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-
                 mat-menu-item
                 type="button"
                 class="!h-auto !min-h-0 !w-full !px-3 !py-3 !leading-normal"
-                [class.!bg-blue-50]="
+                [class.!bg-[#E8F4F4]]="
                   conversation.id ===
                   store.activeConversationId()
                 "
@@ -391,7 +391,7 @@ import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-
             >
               <div class="text-center">
                 <mat-icon
-                  class="animate-spin text-blue-600"
+                  class="animate-spin text-[#007979]"
                 >
                   refresh
                 </mat-icon>
@@ -499,7 +499,7 @@ import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-
                         message.senderId
                       )
                     "
-                    [class.bg-blue-600]="
+                    [class.bg-[#007979]]="
                       isCurrentUser(
                         message.senderId
                       )
@@ -699,7 +699,7 @@ import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-
                     >
                       <span
                         class="text-[10px]"
-                        [class.text-blue-100]="
+                        [class.text-[#E8F4F4]]="
                           isCurrentUser(
                             message.senderId
                           )
@@ -724,7 +724,7 @@ import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-
                       ) {
                         <mat-icon
                           class="!h-3 !w-3 !text-[12px]"
-                          [class.text-blue-100]="
+                          [class.text-[#E8F4F4]]="
                             message.status !==
                             'read'
                           "
@@ -796,7 +796,7 @@ import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-
                 class="h-1.5 overflow-hidden rounded-full bg-gray-200"
               >
                 <div
-                  class="h-full rounded-full bg-blue-600 transition-all"
+                  class="h-full rounded-full bg-[#007979] transition-all"
                   [style.width.%]="
                     store.uploadProgress()
                   "
@@ -870,7 +870,7 @@ import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-
                         class="flex h-24 items-center justify-center bg-gray-100"
                       >
                         <mat-icon
-                          class="!h-8 !w-8 !text-3xl text-blue-600"
+                          class="!h-8 !w-8 !text-3xl text-[#007979]"
                         >
                           audio_file
                         </mat-icon>
@@ -1049,7 +1049,7 @@ import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-
                       choosePhotos()
                     "
                   >
-                    <mat-icon class="text-blue-600">
+                    <mat-icon class="text-[#007979]">
                       image
                     </mat-icon>
 
