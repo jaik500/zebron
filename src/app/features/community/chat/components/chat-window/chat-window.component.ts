@@ -94,7 +94,7 @@ import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-
              ===================================================== -->
 
         <header
-          class="relative z-50 flex shrink-0 items-center gap-2 border-b border-[#007979]/15 bg-[#E8F4F4] px-2 py-1.5 sm:gap-3 sm:px-4 sm:py-2"
+          class="relative z-50 flex h-12 sm:h-14 shrink-0 items-center gap-2 border-b border-[#007979]/15 bg-[#E8F4F4] px-2 sm:gap-3 sm:px-4"
         >
 
           <!-- =====================================================
@@ -383,7 +383,7 @@ import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-
         <div
           #messageContainer
           data-chat-message-container
-          class="min-h-0 flex-1 overflow-y-auto px-2 py-2 sm:px-4 sm:py-3"
+          class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2 py-2 sm:px-4 sm:py-3"
         >
           @if (store.messagesLoading()) {
             <div
@@ -755,7 +755,7 @@ import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-
              ===================================================== -->
 
         <form
-          class="shrink-0 border-t bg-white px-2 py-2 sm:p-3"
+          class="shrink-0 border-t border-[#007979]/15 bg-[#E8F4F4] px-2 py-2 sm:p-3"
           (submit)="sendMessage($event)"
         >
 
@@ -1168,7 +1168,7 @@ import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-
                  ================================================= -->
 
             <mat-form-field appearance="outline" subscriptSizing="dynamic"
-              class="zb-field zb-field--flush zb-field--grow zb-field--dense">
+              class="zb-field zb-field--flush zb-field--grow zb-field--dense zb-field--on-teal">
               <textarea
                 matInput
                 #messageInput

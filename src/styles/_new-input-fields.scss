@@ -45,6 +45,22 @@ mat-form-field.zb-field.zb-field--flush,
   }
 }
 
+// Field on a light teal bar (#E8F4F4, the Messages message box bar): a
+// white box with a subtle teal border, teal on hover and focus.
+.zb-field--on-teal {
+  @include mat.form-field-overrides((
+    outlined-outline-color: #a9cfcf,
+    outlined-hover-outline-color: #007979,
+    outlined-focus-outline-color: #007979,
+    outlined-caret-color: #007979,
+  ));
+
+  .mdc-text-field--outlined {
+    background-color: #fff;
+    border-radius: var(--mat-sys-corner-extra-small, 4px);
+  }
+}
+
 // Subtle search box (class="zb-search" on a search mat-form-field):
 // white, 40px tall, light border, small grey search icon and a
 // placeholder instead of a floating label. The mat-label stays in the

@@ -20,7 +20,8 @@ Use something else only when Material has no component for the job.
 ## Setup (done)
 
 - `src/styles/_new-input-fields.scss` defines `.zb-field`, `.zb-field--grow`, `.zb-field--flush`,
-  `.zb-field--dense`, `.zb-field--on-dark` and `.zb-checkbox--on-dark`.
+  `.zb-field--dense`, `.zb-field--on-dark`, `.zb-field--on-teal` (white box with a subtle teal border, for a
+  light teal #E8F4F4 bar such as the Messages message box) and `.zb-checkbox--on-dark`.
 - `src/styles.scss` imports it after Angular Material.
 - Components import: `FormsModule`, `MatFormFieldModule`, `MatInputModule`,
   `MatSelectModule`, `MatCheckboxModule` (as needed).

@@ -34,15 +34,18 @@ import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-
   template: `
 
     <section
-      class="flex h-full flex-col bg-white"
+      class="flex h-full min-h-0 flex-col bg-white"
     >
 
       <!-- ======================================================
            HEADER
            ====================================================== -->
 
+      <!-- Same light teal and height as the conversation header beside it
+           (h-12 on phones, h-14 from sm), so their bottom lines meet; it stays
+           put while the list below scrolls. -->
       <header
-        class="flex items-center justify-between border-b px-4 py-3"
+        class="flex h-12 sm:h-14 shrink-0 items-center justify-between border-b border-[#007979]/15 bg-[#E8F4F4] px-3 sm:px-4"
       >
 
         <div>
