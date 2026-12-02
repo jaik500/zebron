@@ -34,9 +34,12 @@ export type CommunityPostDialogResult =
   template: `
     <h2 mat-dialog-title>{{ heading }}</h2>
 
-    <mat-dialog-content class="!pt-2">
+    <!-- Fields stack with a gap: the app's form fields use subscriptSizing
+         'dynamic', so without it each floating label sits on the field above. -->
+    <mat-dialog-content class="!pt-4">
       @switch (data.mode) {
         @case ('edit') {
+          <div class="flex flex-col gap-4">
           <mat-form-field appearance="outline" class="w-full">
             <mat-label>Title</mat-label>
             <input matInput maxlength="200" required [ngModel]="title()" (ngModelChange)="title.set($event)" />
@@ -50,6 +53,7 @@ export type CommunityPostDialogResult =
             <input matInput [ngModel]="tags()" (ngModelChange)="tags.set($event)" />
             <mat-hint>Separate with commas</mat-hint>
           </mat-form-field>
+          </div>
         }
         @case ('report') {
           <p class="mb-3 text-sm text-gray-600">
@@ -60,7 +64,7 @@ export type CommunityPostDialogResult =
               <mat-radio-button [value]="option.value">{{ option.label }}</mat-radio-button>
             }
           </mat-radio-group>
-          <mat-form-field appearance="outline" class="mt-3 w-full">
+          <mat-form-field appearance="outline" class="mt-4 w-full">
             <mat-label>Details (optional)</mat-label>
             <textarea matInput rows="3" maxlength="1000" [ngModel]="details()" (ngModelChange)="details.set($event)"></textarea>
           </mat-form-field>
@@ -69,7 +73,7 @@ export type CommunityPostDialogResult =
           <p class="text-sm text-gray-700">Delete “{{ data.post.title }}”? It disappears from the Community. This cannot be undone.</p>
         }
         @default {
-          <p class="mb-3 text-sm text-gray-700">
+          <p class="mb-4 text-sm text-gray-700">
             @if (data.mode === 'hide') {
               Hide “{{ data.post.title }}” from the Community. You can restore it later from Moderation.
             } @else {

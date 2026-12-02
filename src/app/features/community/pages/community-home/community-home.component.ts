@@ -122,9 +122,10 @@ import { CommunityScopeService } from '../../services/community-scope.service';
   ],
 
   template: `
-    <!-- zb-community-shell: from lg up the sidenav container and content don't
-         clip or scroll (Material sets overflow on them), so the side columns'
-         position: sticky works against the page scroll. -->
+    <!-- zb-community-shell: the sidenav container and content don't clip or
+         scroll (Material sets overflow on them), so position: sticky works
+         against the page scroll: the Community bar on phones and tablets, the
+         side columns from lg up. -->
     <mat-sidenav-container
       class="zb-community-shell
              min-h-[calc(100vh-64px)]
@@ -136,9 +137,13 @@ import { CommunityScopeService } from '../../services/community-scope.service';
            MOBILE NAVIGATION
            ========================================================== -->
 
+      <!-- Fixed to the screen below the top bar (fixedTopGap 64), so opening
+           it after scrolling doesn't jump back to the top of the page. -->
       <mat-sidenav
         #mobileNav
         mode="over"
+        [fixedInViewport]="true"
+        [fixedTopGap]="64"
         class="w-72 bg-white p-5"
       >
 
@@ -188,12 +193,13 @@ import { CommunityScopeService } from '../../services/community-scope.service';
              COMMUNITY HEADER
              ======================================================== -->
 
-        <!-- Sticky on phones and tablets; from lg up it scrolls away with the
-             page (Zebron's fixed top bar would cover it), and the side
-             columns stay instead. -->
+        <!-- Sticky on phones and tablets, just below Zebron's fixed top bar
+             (top-16, 64 px), so it is always visible while scrolling; from lg
+             up it scrolls away with the page and the side columns stay
+             instead. -->
         <div
           class="sticky
-                 top-0
+                 top-16
                  z-20
                  lg:static
                  border-b
@@ -1075,11 +1081,11 @@ import { CommunityScopeService } from '../../services/community-scope.service';
 
   styles: [
     `
-      /* Large screens: let the page scroll, so the side columns can stick. */
-      @media (min-width: 1024px) {
-        .zb-community-shell {
-          overflow: visible !important;
-        }
+      /* Let the page scroll (not Material's sidenav elements), so the
+         Community bar (phones, tablets) and the side columns (lg up) can
+         stick. */
+      .zb-community-shell {
+        overflow: visible !important;
       }
 
       /* Side columns: a thin scrollbar when they scroll on their own. */
