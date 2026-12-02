@@ -22,7 +22,7 @@ export interface GuideArticle {
   content: string;
 }
 
-export const GUIDE_EDITION = 219;
+export const GUIDE_EDITION = 220;
 
 export const GUIDE_ARTICLES: GuideArticle[] = [
   {
@@ -1212,6 +1212,28 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     audience: ["user", "support"],
     tags: ["call", "voice call", "video call", "messages", "microphone", "camera", "incoming call", "missed call", "ringtone", "connecting"],
     content: "Members can call each other from **Messages**, with sound only or with video. Calls are between two people in an existing conversation.\n\n# Make a call\n\n1. Open the conversation in **Messages** (Community → Messages, or your organization's Messages).\n2. Click the **phone** (voice call) or **camera** (video call) at the top of the conversation.\n3. The first time, your browser asks to use your microphone (and camera for video). Choose **Allow**.\n\nYou see **Calling…** until the other person answers. If they don't answer within 30 seconds, the call stops and counts as missed.\n\n# Answer a call\n\nCalls ring on **any Zebron page** while you are signed in and have Zebron open in a tab. A card shows **Incoming voice call** or **Incoming video call** with **{name} is calling you**, a ringtone plays and phones vibrate. Click **Accept** or **Decline**.\n\nIf the caller hangs up first, or the call isn't answered within 30 seconds, the card goes away by itself.\n\n# During a call\n\n- **Microphone** button: mute and unmute yourself.\n- **Red phone** button: end the call for both of you.\n- Video calls fill the screen with the other person; your own camera shows small in the corner (mirrored, as in a mirror).\n- If the connection drops, Zebron waits about 10 seconds for it to come back before ending the call.\n\n# Problems and messages\n\n| You see | What to do |\n| --- | --- |\n| **Zebron can't use your microphone or camera. Allow them for zebron.org in your browser's site settings, then try again.** | You chose Block, or the browser blocks it. Click the padlock or settings icon next to the address, allow Microphone (and Camera), and try again. |\n| **No microphone or camera was found on this device.** | Plug in or turn on a microphone or camera. |\n| **Your microphone or camera is being used by another app.** | Close the other app (another call or meeting) and try again. |\n| **{name} isn't accepting calls from you.** | That person blocked you. |\n| **This call has already ended.** | The caller hung up before you answered. |\n| Stays on **Connecting…**, then ends | Your network or theirs (often work or school Wi-Fi, or some mobile networks) doesn't allow direct calls. Try another network. |\n\n# Limits\n\n- Calls are one to one; there are no group calls.\n- Calls only ring while Zebron is open in a browser tab or the installed app. There is no phone notification for calls yet.\n- There is no button to turn your camera off during a video call; end it and make a voice call instead.\n- Missed calls aren't listed in the conversation.\n- Calls can fail on networks that block direct connections (see above): Zebron doesn't have a relay (TURN) server yet.",
+  },
+  {
+    slug: "zebron-privacy-and-terms",
+    title: "Privacy Policy and Terms of Use",
+    summary: "Where to find Zebron's Privacy Policy and Terms of Use, what each covers, and how the pages are laid out on phones and computers.",
+    applicationKey: "platform",
+    contentType: "faq",
+    category: "Getting Started",
+    audience: ["all"],
+    tags: ["privacy", "privacy policy", "terms", "terms of use", "legal", "data", "contact"],
+    content: "# Where to find them\n\n- **Privacy Policy:** zebron.org/privacy, or **Privacy** in the footer at the bottom of every page.\n- **Terms of Use:** zebron.org/terms, or **Terms** in the footer.\n\nAnyone can read them; you don't need to sign in.\n\n# What they cover\n\n- **Privacy Policy:** what information you give Zebron and what is collected automatically, how it is used, the outside services Zebron relies on, links to other websites, security, your choices, changes to the policy and how to contact us.\n- **Terms of Use:** accepting the terms, what Zebron is, information from third parties, external links, what you submit, what is not allowed, the accuracy of information, changes to Zebron and to the terms, and contact.\n\n# How the pages look\n\nEach page opens with its title and the date it was last updated (\"Legal · Last updated: ...\"), then short numbered sections. On phones the sections run one under the other; on tablets and computers they sit in two columns, so the whole page fits on about one screen.\n\n# Questions\n\nUse the **Contact** page (link at the end of each page) for questions about privacy or the terms.\n",
+  },
+  {
+    slug: "dev-legal-pages",
+    title: "Privacy and Terms pages: files and layout",
+    summary: "The PrivacyComponent and TermsComponent files, their compact two-column layout, and how to change the text.",
+    applicationKey: "platform",
+    contentType: "reference",
+    category: "Developer Reference",
+    audience: ["developer"],
+    tags: ["privacy.component", "terms.component", "legal pages", "layout", "seo"],
+    content: "# Files\n\n- `src/app/features/privacy/pages/privacy/privacy.component.ts` (`PrivacyComponent`, route `/privacy`)\n- `src/app/features/terms/pages/terms/terms.component.ts` (`TermsComponent`, route `/terms`)\n\nBoth are standalone components with the text inline in the template (no translations yet) and set their own title, description, Open Graph / Twitter tags and canonical link in the constructor.\n\n# Layout\n\n- No page header of their own: the fixed Zebron header (64 px) is the only header, and `<main class=\"min-h-screen bg-gray-50 pt-16\">` leaves room for it. (They used to carry a second header that sat hidden under the fixed one.)\n- One card: `max-w-5xl`, padding `p-4 sm:p-6 lg:p-8`.\n- Title row: a 36 px icon (`privacy_tip` / `description`), the `h1` (`text-xl sm:text-2xl`) and one small line \"Legal · Last updated: <date>\".\n- Sections: `grid gap-x-8 gap-y-4 md:grid-cols-2`, `text-sm leading-6`; `h2` is `text-[15px] font-semibold`, paragraphs `mt-1`. One column below `md` (768 px), two from `md` up; reading order goes across rows (1, 2 / 3, 4 ...).\n- Measured on a 375 px phone: about 1,670 px tall (it was about 2,400); at 1280 x 800 the Privacy Policy fits on one screen.\n\n# Changing the text\n\nEdit the section in the template and change the \"Last updated\" date. Keep sections short so the two columns stay balanced; a long list is better split into two sections.\n",
   },
   {
     slug: "dev-community-offline",
