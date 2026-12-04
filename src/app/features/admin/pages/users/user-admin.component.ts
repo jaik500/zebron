@@ -1887,7 +1887,6 @@ export class UserAdminComponent implements OnInit {
     try {
       const result = await this.userStore.resetUserPassword(user.id);
 
-      console.log('Password reset link generated for:', result.email);
 
       this.toast.success(`Password reset link generated for ${result.email}.`);
     } catch (error) {

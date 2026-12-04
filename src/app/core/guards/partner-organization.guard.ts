@@ -36,8 +36,6 @@ export const partnerOrganizationGuard: CanActivateFn = async (
 
   const organizationId = route.paramMap.get('organizationId')?.trim();
 
-  console.log('========== PARTNER ORGANIZATION GUARD ==========');
-  console.log('Requested organization:', organizationId);
 
   if (!organizationId) {
     console.error('PARTNER ORGANIZATION GUARD: MISSING ORGANIZATION ID');
@@ -51,12 +49,6 @@ export const partnerOrganizationGuard: CanActivateFn = async (
     const actualOrganizationId = context.organizationId();
     const role = context.organizationRole();
 
-    console.log('Organization context initialized:', {
-      requestedOrganizationId: organizationId,
-      actualOrganizationId,
-      role,
-      isPlatformAdmin: context.isPlatformAdmin(),
-    });
 
     // Prevent access if the context belongs to another organization.
     if (actualOrganizationId !== organizationId) {
@@ -71,7 +63,6 @@ export const partnerOrganizationGuard: CanActivateFn = async (
 
     // Platform administrators may access organization-scoped routes.
     if (context.isPlatformAdmin()) {
-      console.log('PARTNER ORGANIZATION GUARD: PLATFORM ADMIN ACCESS GRANTED');
       return true;
     }
 
@@ -87,10 +78,6 @@ export const partnerOrganizationGuard: CanActivateFn = async (
       }
     }
 
-    console.log('PARTNER ORGANIZATION GUARD: ACCESS GRANTED', {
-      organizationId,
-      role,
-    });
 
     return true;
   } catch (error) {

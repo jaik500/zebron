@@ -9,7 +9,6 @@ export const resourceResolver: ResolveFn<Resource | null> = async (route) => {
 
   const slug = route.paramMap.get('slug');
 
-  console.log('[SSR RESOURCE RESOLVER] slug:', slug);
 
   if (!slug) {
     return null;
@@ -17,10 +16,6 @@ export const resourceResolver: ResolveFn<Resource | null> = async (route) => {
 
   const resource = await resourceStore.loadResourceBySlug(slug);
 
-  console.log(
-    '[SSR RESOURCE RESOLVER] resource:',
-    resource?.name ?? 'NOT FOUND',
-  );
 
   return resource;
 };

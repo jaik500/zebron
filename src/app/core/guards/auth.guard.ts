@@ -26,33 +26,13 @@ export const authGuard: CanActivateFn = async () => {
     );
   }
 
-  console.log('========== AUTH GUARD ==========');
-  console.log(
-    'Firebase user:',
-    authService.firebaseUser()
-  );
-  console.log(
-    'Firestore profile:',
-    authService.user()
-  );
-  console.log(
-    'Auth loading:',
-    authService.isLoading()
-  );
-  console.log('================================');
 
   // Authentication is based on Firebase Auth.
   if (authService.firebaseUser()) {
-    console.log(
-      'AUTH GUARD: ACCESS GRANTED'
-    );
 
     return true;
   }
 
-  console.log(
-    'AUTH GUARD: ACCESS DENIED'
-  );
 
   return router.createUrlTree(['/login']);
 };

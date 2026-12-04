@@ -167,8 +167,10 @@ type Step = 'service' | 'staff' | 'time' | 'details' | 'done';
               }
 
               @case ('details') {
-                <h2 class="mb-3 text-lg font-semibold text-slate-900">{{ 'Your details' | t }}</h2>
-                <form #form="ngForm" (ngSubmit)="form.valid && submit()" class="grid gap-1">
+                <h2 class="mb-4 text-lg font-semibold text-slate-900">{{ 'Your details' | t }}</h2>
+                <!-- gap-4: form fields here have no space kept for hints (subscriptSizing
+                     dynamic), so without it each floating label sits on the field above. -->
+                <form #form="ngForm" (ngSubmit)="form.valid && submit()" class="grid gap-4">
                   <mat-form-field appearance="outline">
                     <mat-label>{{ 'Name' | t }}</mat-label>
                     <input matInput name="name" [(ngModel)]="guest.name" required maxlength="100" autocomplete="name" />
@@ -203,9 +205,9 @@ type Step = 'service' | 'staff' | 'time' | 'details' | 'done';
                     <textarea matInput name="notes" [(ngModel)]="notes" rows="2" maxlength="500"></textarea>
                   </mat-form-field>
                   @if (submitError()) {
-                    <p class="mb-3 rounded-lg bg-red-50 p-3 text-sm text-red-800" role="alert">{{ submitError() | t }}</p>
+                    <p class="rounded-lg bg-red-50 p-3 text-sm text-red-800" role="alert">{{ submitError() | t }}</p>
                   }
-                  <p class="mb-3 text-xs text-slate-500">
+                  <p class="text-xs text-slate-500">
                     {{ 'You can cancel or change your appointment online up to {0} hours before it.' | t: [page.business.cancellationCutoffHours] }}
                   </p>
                   <div class="flex justify-end">

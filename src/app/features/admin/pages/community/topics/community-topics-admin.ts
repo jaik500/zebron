@@ -1040,48 +1040,10 @@ export class CommunityTopicsAdminComponent
      */
     this.changeDetectorRef.markForCheck();
 
-    const startedAt =
-      performance.now();
-
     try {
 
-      const serviceStartedAt =
-        performance.now();
-
-      const topics =
-        await this.topicService.getAllTopics();
-
-      const serviceElapsed =
-        performance.now() -
-        serviceStartedAt;
-
       this.topics =
-        topics;
-
-      const totalElapsed =
-        performance.now() -
-        startedAt;
-
-      /*
-       * Temporary performance diagnostics.
-       *
-       * Remove these once the administration page
-       * has been fully validated.
-       */
-      console.log(
-        '[CommunityTopicsAdmin] Topics loaded:',
-        this.topics.length,
-      );
-
-      console.log(
-        '[CommunityTopicsAdmin] Firestore/service time:',
-        `${serviceElapsed.toFixed(0)} ms`,
-      );
-
-      console.log(
-        '[CommunityTopicsAdmin] Total load time:',
-        `${totalElapsed.toFixed(0)} ms`,
-      );
+        await this.topicService.getAllTopics();
 
     } catch (error) {
 

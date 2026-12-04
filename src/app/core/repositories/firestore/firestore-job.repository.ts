@@ -16,7 +16,7 @@ import {
   where,
 } from 'firebase/firestore';
 
-import { firestore } from '../../services/firebase-config';
+import { firebaseAuth, firestore } from '../../services/firebase-config';
 
 import {
   Job,
@@ -25,6 +25,9 @@ import {
 import {
   JobRepository,
 } from '../job.repository';
+
+/** Every job in compact form for Admin → Jobs (server.ts, platform admins). */
+export const ADMIN_JOBS_URL = '/api/admin/jobs';
 
 /** Compact open jobs, built by server.ts (cached 5 minutes). */
 export const OPEN_JOBS_URL = '/api/jobs/open';
@@ -102,7 +105,41 @@ export class FirestoreJobRepository
   }
 
 
+  /**
+   * Every job, for Admin → Jobs.
+   *
+   * In the browser: the compact list from /api/admin/jobs (server.ts), sent
+   * with the admin's ID token; about 1 MB instead of every full job document.
+   * The description is a 300-character excerpt; the job form reads the full
+   * job (getJob) before editing. Otherwise (SSR, ng serve, or the endpoint
+   * refuses): every job document from Firestore, as before.
+   */
   async getJobs(): Promise<Job[]> {
+
+    const user = firebaseAuth.currentUser;
+
+    if (typeof window !== 'undefined' && typeof fetch === 'function' && user) {
+      try {
+        const response =
+          await fetch(ADMIN_JOBS_URL, {
+            headers: {
+              accept: 'application/json',
+              authorization: `Bearer ${await user.getIdToken()}`,
+            },
+          });
+
+        if (response.ok) {
+          const body =
+            (await response.json()) as { jobs?: CompactJob[] };
+
+          if (Array.isArray(body.jobs)) {
+            return body.jobs.map(fromCompactJob);
+          }
+        }
+      } catch {
+        // No endpoint (ng serve) or offline: read Firestore below.
+      }
+    }
 
     const jobsQuery =
       query(

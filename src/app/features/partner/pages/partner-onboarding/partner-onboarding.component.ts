@@ -1682,7 +1682,6 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
       }
 
 
-
       :host ::ng-deep .organization-form-field .mat-mdc-text-field-wrapper {
         min-height: 56px;
         border-radius: 0.7rem;
@@ -2298,8 +2297,6 @@ export class PartnerOnboardingComponent implements OnInit {
       }
 
       this.onboarding.set(onboarding);
-      console.log('CURRENT STEP:', onboarding.currentStep);
-      console.log('COMPLETED STEPS:', onboarding.completedSteps);
       this.organization.set(organization);
 
       this.pageTitleService.setTitle(`${organization.name}`);

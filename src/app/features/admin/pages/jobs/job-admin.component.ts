@@ -1,4 +1,4 @@
-import { Component, computed, inject, OnInit, signal } from '@angular/core';
+import { Component, computed, inject, linkedSignal, OnInit, signal } from '@angular/core';
 
 import { NgTemplateOutlet } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
@@ -35,6 +35,9 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
 
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
+
+/** Jobs drawn per page in Admin → Jobs (Show more adds as many again). */
+const JOBS_PAGE_SIZE = 100;
 
 @Component({
   selector: 'app-job-admin',
@@ -562,7 +565,7 @@ import { MatButtonModule } from '@angular/material/button';
                   <!-- ================= Cards ================= -->
 
                   <ul class="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-                    @for (job of filteredJobs(); track job.id) {
+                    @for (job of shownJobs(); track job.id) {
                       <li
                         class="flex flex-col rounded-xl border border-gray-200 bg-white p-4 shadow-sm"
                       >
@@ -654,7 +657,7 @@ import { MatButtonModule } from '@angular/material/button';
                     }
 
                     <ul class="divide-y divide-gray-100">
-                      @for (job of filteredJobs(); track job.id) {
+                      @for (job of shownJobs(); track job.id) {
                         <li
                           [class]="
                             'items-center gap-3 px-4 py-2.5 transition hover:bg-gray-50 ' +
@@ -738,6 +741,19 @@ import { MatButtonModule } from '@angular/material/button';
                         </li>
                       }
                     </ul>
+                  </div>
+                }
+
+                @if (filteredJobs().length > shownJobs().length) {
+                  <div class="mt-3 flex items-center justify-center gap-3 text-sm text-gray-500">
+                    <span>Showing {{ shownJobs().length }} of {{ filteredJobs().length }}</span>
+                    <button
+                      type="button"
+                      (click)="showMoreJobs()"
+                      class="rounded-lg border border-gray-200 bg-white px-3 py-1.5 font-semibold text-[#007979] hover:bg-gray-50"
+                    >
+                      Show more
+                    </button>
                   </div>
                 }
               </div>
@@ -1128,6 +1144,21 @@ export class JobAdminComponent implements OnInit {
   // =========================================================
   // Filtered Jobs
   // =========================================================
+
+  /**
+   * Rows drawn at a time: drawing several thousand jobs at once made the page
+   * slow. Back to the first page whenever the filters or the list change.
+   */
+  protected readonly shownCount = linkedSignal({
+    source: () => this.filteredJobs(),
+    computation: () => JOBS_PAGE_SIZE,
+  });
+
+  protected readonly shownJobs = computed(() => this.filteredJobs().slice(0, this.shownCount()));
+
+  protected showMoreJobs(): void {
+    this.shownCount.update((count) => count + JOBS_PAGE_SIZE);
+  }
 
   protected readonly filteredJobs = computed(() => {
     const jobs = this.jobs();

@@ -231,7 +231,6 @@ async getQuestionsForTest(
 }
 
 
-
   async getPublishedQuestionCount(
   organizationId: string | null,
   quizId: string,
@@ -274,13 +273,6 @@ async getQuestionsForTest(
     // Log the exact identifiers and status being submitted so a Firestore
     // permission failure can be traced to the write rather than the ownership
     // checks above. Do not log question text, answer options, or other content.
-    console.log('[TestQuestionService] Creating question', {
-      organizationId,
-      quizId: question.quizId,
-      topicId: question.topicId,
-      status: question.status,
-      type: question.type,
-    });
 
     try {
       const reference = await addDoc(
@@ -295,13 +287,6 @@ async getQuestionsForTest(
         },
       );
 
-      console.log('[TestQuestionService] Question created successfully', {
-        questionId: reference.id,
-        organizationId,
-        quizId: question.quizId,
-        topicId: question.topicId,
-        status: question.status,
-      });
 
       return reference.id;
     } catch (error) {
@@ -493,10 +478,6 @@ private async verifyCourseOwnership(
   organizationId: string | null,
   quizId: string,
 ): Promise<void> {
-  console.log('[TestQuestionService] Verifying course ownership', {
-    organizationId,
-    quizId,
-  });
 
   let snapshot;
 
@@ -525,13 +506,6 @@ private async verifyCourseOwnership(
 
   const data = snapshot.data();
 
-  console.log('[TestQuestionService] Course ownership result', {
-    documentId: snapshot.id,
-    organizationId: data['organizationId'],
-    scope: data['scope'],
-    accessType: data['accessType'],
-    active: data['active'],
-  });
 
   if ((data['organizationId'] ?? null) !== organizationId) {
     throw new Error(
@@ -547,11 +521,6 @@ private async verifyTopicOwnership(
   topicId: string,
   quizId: string,
 ): Promise<void> {
-  console.log('[TestQuestionService] Verifying topic ownership', {
-    organizationId,
-    topicId,
-    quizId,
-  });
 
   let snapshot;
 
@@ -581,12 +550,6 @@ private async verifyTopicOwnership(
 
   const data = snapshot.data();
 
-  console.log('[TestQuestionService] Topic ownership result', {
-    documentId: snapshot.id,
-    organizationId: data['organizationId'],
-    quizId: data['quizId'],
-    active: data['active'],
-  });
 
   if (
     (data['organizationId'] ?? null) !== organizationId ||
@@ -597,7 +560,6 @@ private async verifyTopicOwnership(
     );
   }
 }
-
 
 
   /**

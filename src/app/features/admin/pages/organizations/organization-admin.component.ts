@@ -2108,12 +2108,10 @@ export class OrganizationAdminComponent implements OnInit {
   this.provisioningRepairing.set(true);
 
   try {
-    const result =
-      await this.organizationLifecycleService.repairApplicationProvisioning(
+    await this.organizationLifecycleService.repairApplicationProvisioning(
         requestId
       );
 
-    console.log('Hive provisioning recovery result:', result);
 
     this.toast.success(
       'Hive provisioning recovery completed successfully.'

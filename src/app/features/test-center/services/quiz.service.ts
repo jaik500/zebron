@@ -357,7 +357,6 @@ async getQuizBySlug(
 }
 
 
-
   // ============================================================
   // CREATE ORGANIZATION QUIZ
   // ============================================================
@@ -418,10 +417,6 @@ async getQuizBySlug(
     // Prevent duplicate slugs inside the same organization
     // ----------------------------------------------------------
 
-    console.log('[QuizService] Starting duplicate-slug check', {
-      organizationId,
-      slug,
-    });
 
     const existingQuery = query(
       this.quizzesCollection,
@@ -437,9 +432,6 @@ async getQuizBySlug(
     try {
       existingSnapshot = await getDocs(existingQuery);
 
-      console.log('[QuizService] Duplicate-slug check succeeded', {
-        matchCount: existingSnapshot.size,
-      });
     } catch (error) {
       console.error('[QuizService] Duplicate-slug query failed', error);
 
@@ -454,14 +446,6 @@ async getQuizBySlug(
     // Create
     // ----------------------------------------------------------
 
-    console.log('[QuizService] Course creation request', {
-      organizationId,
-      scope: 'organization',
-      accessType: 'organization-members',
-      programId,
-      name,
-      slug,
-    });
 
     const reference = await addDoc(this.quizzesCollection, {
       organizationId,

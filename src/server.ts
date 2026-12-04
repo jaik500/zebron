@@ -12,6 +12,7 @@ import { gzipSync } from 'node:zlib';
 
 import { getApps, initializeApp } from 'firebase-admin/app';
 
+import { getAuth } from 'firebase-admin/auth';
 import { getFirestore } from 'firebase-admin/firestore';
 import { buildAppManifest, installableApp, isSafeOrganizationId } from './app/shared/app-install/installable-apps';
 
@@ -300,27 +301,27 @@ function plainExcerpt(value: unknown, max = OPEN_JOBS_EXCERPT_LENGTH): string {
   return text.length > max ? `${text.slice(0, max).trimEnd()}…` : text;
 }
 
-async function buildOpenJobs(): Promise<OpenJobsPayload> {
-  const DAY_MS = 24 * 60 * 60 * 1000;
-  const millis = (value: unknown): number | null => {
-    const iso = toIsoString(value);
-    return iso ? Date.parse(iso) : null;
-  };
-  const snapshot = await adminFirestore.collection('jobs').where('status', '==', 'active').get();
-  const now = Date.now();
-  const jobs = [];
+const DAY_MS = 24 * 60 * 60 * 1000;
 
-  for (const document of snapshot.docs) {
-    const data = document.data();
-    const deadline = millis(data['applicationDeadline']);
-    const posted = millis(data['postedAt']) ?? millis(data['createdAt']);
-    const expires =
-      millis(data['expiresAt']) ??
-      (deadline !== null ? deadline + 5 * DAY_MS : posted !== null ? posted + 60 * DAY_MS : null);
-    if (expires !== null && now >= expires) continue;
+function millis(value: unknown): number | null {
+  const iso = toIsoString(value);
+  return iso ? Date.parse(iso) : null;
+}
 
-    jobs.push({
-      id: document.id,
+/** When a job expires: expiresAt, else deadline + 5 days, else posted + 60 days (jobExpiresAt). */
+function jobExpiry(data: Record<string, unknown>): number | null {
+  const deadline = millis(data['applicationDeadline']);
+  const posted = millis(data['postedAt']) ?? millis(data['createdAt']);
+  return (
+    millis(data['expiresAt']) ??
+    (deadline !== null ? deadline + 5 * DAY_MS : posted !== null ? posted + 60 * DAY_MS : null)
+  );
+}
+
+/** A job with only the list fields and a short description (dates in ms). */
+function compactJob(id: string, data: Record<string, unknown>) {
+  return {
+      id,
       title: data['title'] ?? '',
       organizationId: data['organizationId'] ?? undefined,
       organizationName: data['organizationName'] ?? '',
@@ -337,15 +338,28 @@ async function buildOpenJobs(): Promise<OpenJobsPayload> {
       applicationUrl: data['applicationUrl'] ?? '',
       sourceName: data['sourceName'] ?? undefined,
       jobOrigin: data['jobOrigin'] ?? undefined,
-      status: 'active',
+      status: data['status'] ?? 'draft',
+      closedReason: data['closedReason'] ?? undefined,
       featured: data['featured'] === true,
       // Dates as milliseconds (the client turns them back into Timestamps).
-      applicationDeadline: deadline,
+      applicationDeadline: millis(data['applicationDeadline']),
       postedAt: millis(data['postedAt']),
-      expiresAt: expires,
+      expiresAt: jobExpiry(data),
       createdAt: millis(data['createdAt']),
       updatedAt: millis(data['updatedAt']),
-    });
+  };
+}
+
+async function buildOpenJobs(): Promise<OpenJobsPayload> {
+  const snapshot = await adminFirestore.collection('jobs').where('status', '==', 'active').get();
+  const now = Date.now();
+  const jobs = [];
+
+  for (const document of snapshot.docs) {
+    const data = document.data();
+    const expires = jobExpiry(data);
+    if (expires !== null && now >= expires) continue;
+    jobs.push(compactJob(document.id, data));
   }
 
   const json = JSON.stringify({ generatedAt: now, count: jobs.length, jobs });
@@ -388,8 +402,89 @@ app.get('/api/jobs/open', async (req, res) => {
   }
 });
 
-app.get('/sitemap.xml', async (_req, res) => {
+// ------------------------------------------------------------------
+// ALL JOBS FOR ADMIN → JOBS (/api/admin/jobs)
+// ------------------------------------------------------------------
+
+/**
+ * The admin job list in compact form (every status, 300-character
+ * description excerpt), so Admin → Jobs downloads about 1 MB instead of every
+ * full job document. Platform administrators only: the request carries the
+ * person's Firebase ID token (Authorization: Bearer), checked here the same
+ * way as isPlatformAdmin() in firestore.rules (the zpa claim, or the users
+ * profile when the token has no Zebron claims). Not cached: admins see their
+ * own changes at once. The edit form still reads the full job (getJob).
+ * Client: FirestoreJobRepository.getJobs.
+ */
+async function isPlatformAdminRequest(authorization: string | undefined): Promise<boolean> {
+  const token = /^Bearer (.+)$/.exec(authorization ?? '')?.[1];
+  if (!token) return false;
+  const decoded = await getAuth(adminApp).verifyIdToken(token);
+  if ('zv' in decoded) return decoded['zpa'] === true;
+  const profile = (await adminFirestore.doc(`users/${decoded.uid}`).get()).data();
+  if (!profile) return false;
+  return 'platformRole' in profile ? profile['platformRole'] === 'platform-admin' : profile['role'] === 'admin';
+}
+
+app.get('/api/admin/jobs', async (req, res) => {
+  res.setHeader('Cache-Control', 'private, no-store');
   try {
+    if (!(await isPlatformAdminRequest(req.get('authorization')))) {
+      res.status(403).json({ error: 'Platform administrators only.' });
+      return;
+    }
+  } catch {
+    res.status(401).json({ error: 'Sign in again.' });
+    return;
+  }
+  try {
+    const snapshot = await adminFirestore.collection('jobs').orderBy('createdAt', 'desc').get();
+    const json = JSON.stringify({
+      count: snapshot.size,
+      jobs: snapshot.docs.map((document) => compactJob(document.id, document.data())),
+    });
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.setHeader('Vary', 'Accept-Encoding, Authorization');
+    if (/gzip/.test(req.get('accept-encoding') ?? '')) {
+      res.setHeader('Content-Encoding', 'gzip');
+      res.send(gzipSync(json));
+    } else {
+      res.send(json);
+    }
+  } catch (error: unknown) {
+    console.error('Failed to list jobs for admin:', error instanceof Error ? error.message : String(error));
+    res.status(503).json({ error: 'Jobs are not available right now.' });
+  }
+});
+
+/**
+ * The sitemap is built at most once an hour per server instance (it reads
+ * every published resource and open job) and sent with a 1-hour cache
+ * header; a failed rebuild serves the last one.
+ */
+const SITEMAP_CACHE_MS = 60 * 60 * 1000;
+let sitemapCache: { xml: string; createdAt: number } | null = null;
+let sitemapLoading: Promise<string> | null = null;
+
+async function sitemapXml(): Promise<string> {
+  if (sitemapCache && Date.now() - sitemapCache.createdAt < SITEMAP_CACHE_MS) {
+    return sitemapCache.xml;
+  }
+  sitemapLoading ??= buildSitemap()
+    .then((xml) => {
+      sitemapCache = { xml, createdAt: Date.now() };
+      return xml;
+    })
+    .finally(() => (sitemapLoading = null));
+  try {
+    return await sitemapLoading;
+  } catch (error) {
+    if (sitemapCache) return sitemapCache.xml;
+    throw error;
+  }
+}
+
+async function buildSitemap(): Promise<string> {
     const snapshot = await adminFirestore
       .collection('resources')
       .where('status', '==', 'published')
@@ -464,11 +559,16 @@ app.get('/sitemap.xml', async (_req, res) => {
     <loc>https://zebron.org/accessibility</loc>
   </url>`;
 
-    const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
+    return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset
   xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${staticUrls}${resourceUrls}${jobUrls}
 </urlset>`;
+}
 
+app.get('/sitemap.xml', async (_req, res) => {
+  try {
+    const sitemap = await sitemapXml();
+    res.setHeader('Cache-Control', 'public, max-age=3600, s-maxage=3600');
     res.type('application/xml').send(sitemap);
   } catch (error: unknown) {
     console.error('Failed to generate sitemap:', {
@@ -481,6 +581,7 @@ app.get('/sitemap.xml', async (_req, res) => {
           : undefined,
       stack: error instanceof Error ? error.stack : undefined,
     });
+    res.setHeader('Cache-Control', 'no-store');
     res.status(500).type('text/plain').send('Unable to generate sitemap.');
   }
 });
@@ -673,8 +774,10 @@ const angularApp = new AngularNodeAppEngine({
  * Files of the installable app that must never be cached by the browser or
  * the CDN, so a new deployment is found at once: the service worker, its
  * manifest of files (ngsw.json), the app manifest and the page shell.
- * Everything else has a content hash in its name (or rarely changes) and
- * keeps the one-year cache.
+ * Build output with a content hash in its name (HASHED_FILE) is cached for
+ * a year; other files keep their name when they change (icons, images,
+ * coding-lab, pdfjs, videos), so they are cached for a day and then
+ * checked again with their ETag.
  */
 const NO_CACHE_FILES = new Set([
   '/ngsw-worker.js',
@@ -685,15 +788,21 @@ const NO_CACHE_FILES = new Set([
   '/index.csr.html',
 ]);
 
+/** main-ABCD1234.js, chunk-ABCD1234.js, styles-ABCD1234.css, media/… */
+const HASHED_FILE = /-[A-Z0-9]{8}\.(?:js|mjs|css)$|^\/media\//;
+
 app.use(
   express.static(browserDistFolder, {
-    maxAge: '1y',
     index: false,
     redirect: false,
     setHeaders: (res, filePath) => {
       const name = '/' + filePath.slice(browserDistFolder.length + 1).replace(/\\/g, '/');
       if (NO_CACHE_FILES.has(name)) {
         res.setHeader('Cache-Control', 'no-cache');
+      } else if (HASHED_FILE.test(name)) {
+        res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+      } else {
+        res.setHeader('Cache-Control', 'public, max-age=86400');
       }
     },
   }),

@@ -1086,7 +1086,6 @@ export class JobFormComponent implements OnInit {
           });
         }
 
-        console.log('Job updated successfully:', id);
 
         await this.finish();
 
@@ -1163,12 +1162,8 @@ const organization =
         createdBy: firebaseUser.uid,
       };
 
-      const jobId = await this.jobStore.createJob(job);
+      await this.jobStore.createJob(job);
 
-      // console.log(
-      //   'Job created successfully:',
-      //   jobId
-      // );
 
       this.toast.success('Job created successfully.');
 
