@@ -9,20 +9,71 @@
 //
 // Passwords are generated on the first run and kept in
 // scripts/.staging-demo-accounts.local.json (not in git); later runs reuse
-// them. Needs Application Default Credentials
-// (gcloud auth application-default login). See docs/ENVIRONMENTS.md.
+// them. Uses your gcloud sign-in
+// (gcloud auth login), which must own or edit zebron-staging. See docs/ENVIRONMENTS.md.
 import fs from 'node:fs';
+import { execSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
-import { applicationDefault, initializeApp } from 'firebase-admin/app';
+import { initializeApp } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
-import { FieldValue, getFirestore } from 'firebase-admin/firestore';
 
 const PROJECT_ID = 'zebron-staging';
+// Bill the Auth admin calls to staging (needed with a personal sign-in).
+process.env.GOOGLE_CLOUD_QUOTA_PROJECT = PROJECT_ID;
 const ACCOUNTS_FILE = 'scripts/.staging-demo-accounts.local.json';
 
-initializeApp({ credential: applicationDefault(), projectId: PROJECT_ID });
+// Signs in as the person running gcloud (who owns the staging project).
+// The token is only kept in memory.
+const gcloudCredential = {
+  async getAccessToken() {
+    const token = execSync('gcloud auth print-access-token', { encoding: 'utf8', shell: true }).trim();
+    return { access_token: token, expires_in: 1800 };
+  },
+};
+initializeApp({ credential: gcloudCredential, projectId: PROJECT_ID });
 const auth = getAuth();
-const db = getFirestore();
+// Firestore through its REST API with the same token (the Firestore library
+// only accepts key files or application default credentials).
+const { access_token: firestoreToken } = await gcloudCredential.getAccessToken();
+const DOCUMENTS = `projects/${PROJECT_ID}/databases/(default)/documents`;
+const SERVER_TIME = Symbol('serverTimestamp');
+const FieldValue = { serverTimestamp: () => SERVER_TIME };
+
+function toValue(value) {
+  if (value === null || value === undefined) return { nullValue: null };
+  if (typeof value === 'boolean') return { booleanValue: value };
+  if (typeof value === 'number') return Number.isInteger(value) ? { integerValue: String(value) } : { doubleValue: value };
+  if (typeof value === 'string') return { stringValue: value };
+  if (Array.isArray(value)) return { arrayValue: { values: value.map(toValue) } };
+  return { mapValue: { fields: toFields(value) } };
+}
+function toFields(object) {
+  return Object.fromEntries(Object.entries(object).filter(([, v]) => v !== SERVER_TIME).map(([k, v]) => [k, toValue(v)]));
+}
+
+/** Writes the given fields (merge), with server timestamps where asked. */
+async function setDocument(path, data) {
+  const timeFields = Object.keys(data).filter((key) => data[key] === SERVER_TIME);
+  const plain = Object.keys(data).filter((key) => data[key] !== SERVER_TIME);
+  const write = {
+    update: { name: `${DOCUMENTS}/${path}`, fields: toFields(data) },
+    updateMask: { fieldPaths: plain.map((key) => (/^[A-Za-z_][A-Za-z0-9_]*$/.test(key) ? key : `\`${key}\``)) },
+    updateTransforms: timeFields.map((fieldPath) => ({ fieldPath, setToServerValue: 'REQUEST_TIME' })),
+  };
+  const response = await fetch(`https://firestore.googleapis.com/v1/${DOCUMENTS}:commit`, {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${firestoreToken}`, 'Content-Type': 'application/json', 'x-goog-user-project': PROJECT_ID },
+    body: JSON.stringify({ writes: [write] }),
+  });
+  if (!response.ok) throw new Error(`Firestore ${path}: ${response.status} ${await response.text()}`);
+}
+
+/** The few Firestore calls this script uses: collection(…).doc(…).set(data). */
+const reference = (path) => ({
+  collection: (name) => ({ doc: (id) => reference(`${path}/${name}/${id}`) }),
+  set: (data) => setDocument(path, data),
+});
+const db = { collection: (name) => ({ doc: (id) => reference(`${name}/${id}`) }) };
 
 const CAMEROON = {
   country: 'CM',

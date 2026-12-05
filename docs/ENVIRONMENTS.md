@@ -57,6 +57,10 @@ npx.cmd firebase functions:secrets:set NAME --project staging
 | `FACEBOOK_PAGE_TOKEN` | Any placeholder (posting is off in staging) |
 | `USAJOBS_API_KEY`, `USAJOBS_USER_AGENT` | The same values as production, or placeholders if staging should not import jobs |
 
+## Functions not deployed to staging
+
+Staging leaves out the functions whose secrets it does not have: `postToFacebookPage` (never needed in staging), `receiveInboundEmail` (staging receives no mail), and the US job import (`syncUsajobsJobs`, `triggerUsajobsSync`, `verifyUsajobsCredentials`). Deploy staging functions by name (all others), or set those secrets first; a plain `--only functions` deploy fails while they are missing.
+
 ## Releases
 
 - Work happens on `feature/*` branches.
@@ -73,9 +77,10 @@ npx.cmd firebase functions:secrets:set NAME --project staging
 
 - [x] Project `zebron-staging`, web app, CLI alias
 - [x] Firestore `(default)` in nam5 (the same as production)
-- [ ] Billing (Blaze) linked: needed for functions, App Hosting, Storage, secrets and TTL indexes
-- [ ] Rules and indexes, Authentication (email and Google), Storage
-- [ ] Secrets, then functions
+- [x] Billing (Blaze) linked
+- [x] Rules and indexes, Authentication (email and Google), Storage (us-east1) and its CORS
+- [x] Secrets: STRIPE_SECRET_KEY (test), RESEND_API_KEY, GEMINI_API_KEY; the other four later
+- [x] Functions (161; all but the five above). The four missing secrets hold the word placeholder
 - [ ] App Hosting backend `zebron-staging-web` (environment name `staging`)
-- [ ] Fictional demo organizations (Douala Supermarket, Douala Beauty Salon, Bright Future Academy)
+- [x] Fictional demo organizations: `node scripts/seed-staging-demo.mjs` (Douala Supermarket, Douala Beauty Salon, Bright Future Academy; 8 people; sign-ins in scripts/.staging-demo-accounts.local.json, not in git). Uses your gcloud sign-in; safe to run again
 - [ ] Production backend moved to the `production` branch
