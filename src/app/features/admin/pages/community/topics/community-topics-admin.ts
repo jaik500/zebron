@@ -20,7 +20,6 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 
 import { MatTooltipModule } from '@angular/material/tooltip';
 
-import { RouterLink } from '@angular/router';
 
 import { CommunityScopeService } from '../../../../../features/community/services/community-scope.service';
 
@@ -39,7 +38,6 @@ import {
   selector: 'app-community-topics-admin',
   standalone: true,
   imports: [
-    RouterLink,
     FormsModule,
     MatButtonModule,
     MatFormFieldModule,
@@ -61,62 +59,37 @@ import {
         <!-- HEADER -->
         <!-- =================================================== -->
 
-        <div
-          class="mb-6 flex flex-col gap-4 md:flex-row md:items-center md:justify-between"
-        >
-
-          <div>
-            <div class="flex items-center gap-3">
-
-              <!-- ICON -->
-              <div
-                class="flex h-11 w-11 items-center justify-center rounded-xl bg-[#E5F4F4]"
-              >
-                <mat-icon class="!text-[#007979]">
-                  settings
-                </mat-icon>
-              </div>
-
-              <!-- TITLE -->
-              <div>
-
-                <h1
-                  class="text-2xl font-bold text-[#032D42]"
-                >
-                  {{ isOrganization ? 'Organization Community Topics' : 'Community Topics' }}
-                </h1>
-
-                <p
-                  class="mt-1 text-sm text-slate-500"
-                >
-                  {{
-                    isOrganization
-                      ? 'Topics for your organization’s private community. Zebron’s public topics are also available to your members.'
-                      : 'Manage the topics available throughout the public Community.'
-                  }}
-                  <a class="ml-1 font-semibold text-[#007979] hover:underline" [routerLink]="communityRoute">Back to Community</a>
-                </p>
-
-              </div>
-            </div>
+        <div class="mb-4 flex items-center gap-3 md:mb-6">
+          <!-- ICON -->
+          <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E5F4F4] md:h-11 md:w-11">
+            <mat-icon class="!text-[#007979]">settings</mat-icon>
           </div>
 
-          <!-- ADD TOPIC -->
+          <!-- TITLE (the description shows from md up) -->
+          <div class="min-w-0 flex-1">
+            <h1 class="truncate text-xl font-bold text-[#032D42] md:text-2xl">
+              {{ isOrganization ? 'Organization Community Topics' : 'Community Topics' }}
+            </h1>
+            <p class="mt-1 hidden text-sm text-slate-500 md:block">
+              {{
+                isOrganization
+                  ? 'Topics for your organization’s private community. Zebron’s public topics are also available to your members.'
+                  : 'Manage the topics available throughout the public Community.'
+              }}
+            </p>
+          </div>
+
+          <!-- ADD TOPIC: far right, same line (just + on phones) -->
           <button
             mat-flat-button
             type="button"
-            class="!rounded-xl !bg-[#007979] !px-5 !py-2 !text-white"
+            class="!h-10 !min-w-0 shrink-0 !rounded-xl !bg-[#007979] !px-3 !text-white sm:!px-5"
             (click)="startCreate()"
+            aria-label="Add topic"
           >
-
-            <mat-icon>
-              add
-            </mat-icon>
-
-            Add Topic
-
+            <mat-icon class="!m-0 sm:!mr-1">add</mat-icon>
+            <span class="hidden sm:inline">Add Topic</span>
           </button>
-
         </div>
 
 
@@ -828,17 +801,32 @@ import {
                       class="min-w-0 flex-1"
                     >
 
-                      <div
-                        class="font-semibold text-[#032D42]"
-                      >
-                        {{ topic.name }}
-                      </div>
+                      <div class="flex items-center gap-1">
+                        <div class="min-w-0 flex-1 font-semibold text-[#032D42]">
+                          {{ topic.name }}
+                        </div>
 
-
-                      <div
-                        class="mt-1 text-xs text-slate-500"
-                      >
-                        {{ topic.slug }}
+                        <!-- ACTIONS: far right of the title -->
+                        <button
+                          mat-icon-button
+                          type="button"
+                          class="!h-9 !w-9 shrink-0 !p-0 !text-slate-600"
+                          (click)="startEdit(topic)"
+                          aria-label="Edit topic"
+                          matTooltip="Edit topic"
+                        >
+                          <mat-icon class="!text-[20px]">edit</mat-icon>
+                        </button>
+                        <button
+                          mat-icon-button
+                          type="button"
+                          class="!h-9 !w-9 shrink-0 !p-0 !text-red-600"
+                          (click)="deleteTopic(topic)"
+                          aria-label="Delete topic"
+                          matTooltip="Delete topic"
+                        >
+                          <mat-icon class="!text-[20px]">delete</mat-icon>
+                        </button>
                       </div>
 
 
@@ -888,44 +876,6 @@ import {
                   </div>
 
 
-                  <!-- MOBILE ACTIONS -->
-
-                  <div
-                    class="mt-3 flex justify-end gap-2"
-                  >
-
-                    <button
-                      mat-stroked-button
-                      type="button"
-                      class="!rounded-xl"
-                      (click)="startEdit(topic)"
-                    >
-
-                      <mat-icon>
-                        edit
-                      </mat-icon>
-
-                      Edit
-
-                    </button>
-
-
-                    <button
-                      mat-stroked-button
-                      type="button"
-                      class="!rounded-xl !text-red-600"
-                      (click)="deleteTopic(topic)"
-                    >
-
-                      <mat-icon>
-                        delete
-                      </mat-icon>
-
-                      Delete
-
-                    </button>
-
-                  </div>
 
                 </div>
 
@@ -968,9 +918,6 @@ export class CommunityTopicsAdminComponent
 
   readonly isOrganization =
     this.scope.isOrganizationCommunity();
-
-  readonly communityRoute =
-    this.scope.homeRoute();
 
 
   // ============================================================

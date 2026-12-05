@@ -196,7 +196,7 @@ import { CommunityScopeService } from '../../services/community-scope.service';
         <!-- Sticky on every screen, just below Zebron's fixed top bar
              (top-16, 64 px; lg:top-14, 56 px), so the Messages and
              notification buttons stay visible while scrolling. The bar is
-             h-12 (48 px); the side columns stick below it. -->
+             h-10 (40 px); the side columns stick below it. -->
         <div
           class="sticky
                  top-16
@@ -204,14 +204,14 @@ import { CommunityScopeService } from '../../services/community-scope.service';
                  lg:top-14
                  border-b
                  border-[#032D42]
-                 bg-[#2A835F]
+                 bg-[#007979]
                  shadow-sm"
         >
 
           <div
             class="mx-auto
                    flex
-                   h-12
+                   h-10
                    max-w-7xl
                    items-center
                    gap-3
@@ -828,8 +828,8 @@ import { CommunityScopeService } from '../../services/community-scope.service';
               <div
                 class="zb-side-column
                        sticky
-                       top-[7.5rem]
-                       max-h-[calc(100vh-8.5rem)]
+                       top-[7rem]
+                       max-h-[calc(100vh-8rem)]
                        overflow-y-auto
                        overscroll-contain
                        pb-1"
@@ -1031,8 +1031,8 @@ import { CommunityScopeService } from '../../services/community-scope.service';
               <div
                 class="zb-side-column
                        sticky
-                       top-[7.5rem]
-                       max-h-[calc(100vh-8.5rem)]
+                       top-[7rem]
+                       max-h-[calc(100vh-8rem)]
                        overflow-y-auto
                        overscroll-contain
                        pb-1"

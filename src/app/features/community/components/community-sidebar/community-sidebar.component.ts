@@ -195,6 +195,25 @@ import { CommunityScopeService } from '../../services/community-scope.service';
 
           </button>
 
+          <!-- MY PROFILE: the signed-in member's Community profile -->
+          @if (myUserId(); as uid) {
+            <a
+              mat-button
+              class="!w-full !justify-start
+                     !rounded-xl
+                     !text-[#032D42]
+                     hover:!bg-[#E5F4F4]
+                     hover:!text-[#007979]"
+              [routerLink]="['/community/users', uid]"
+              routerLinkActive="!bg-[#E5F4F4] !text-[#007979]"
+            >
+              <mat-icon>account_circle</mat-icon>
+              <span class="ml-2">
+                My profile
+              </span>
+            </a>
+          }
+
         </div>
 
       </section>
@@ -395,6 +414,15 @@ export class CommunitySidebarComponent {
    */
   canModerate(): boolean {
     return this.moderation.canModerate();
+  }
+
+  /** The signed-in member's id, for the My profile link. */
+  myUserId(): string | null {
+    return (
+      this.authService.user()?.id ??
+      this.authService.firebaseUser()?.uid ??
+      null
+    );
   }
 
   topicsRoute(): string[] {
