@@ -1,0 +1,233 @@
+{
+ "elon-musk": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Elon_Musk_-_54820081119_%283x4_cropped%2C_Rule_of_thirds%29.jpg/960px-Elon_Musk_-_54820081119_%283x4_cropped%2C_Rule_of_thirds%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Elon_Musk_-_54820081119_(3x4_cropped,_Rule_of_thirds).jpg",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "artist": "Gage Skidmore"
+ },
+ "mark-zuckerberg": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/1/12/P20260929DT-1655_%2855561811540%29_%28cropped_2%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:P20260929DT-1655_(55561811540)_(cropped_2).jpg",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "artist": "The White House"
+ },
+ "bill-gates": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Bill_Gates_at_the_European_Commission_-_P067383-987995_%28cropped%29_5.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bill_Gates_at_the_European_Commission_-_P067383-987995_(cropped)_5.jpg",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "artist": "Bogdan Hoyaux / European Union"
+ },
+ "steve-jobs": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Steve_Jobs_Headshot_2010_%28cropped_6%29.jpg/960px-Steve_Jobs_Headshot_2010_%28cropped_6%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Steve_Jobs_Headshot_2010_(cropped_6).jpg",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "artist": "Matthew Yohe"
+ },
+ "jeff-bezos": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/fc/260202-D-PM193-2205_SECWAR_Arsenal_of_Freedom_Tour_-_Florida_%283x4_cropped_on_Bezos_and_rotated%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:260202-D-PM193-2205_SECWAR_Arsenal_of_Freedom_Tour_-_Florida_(3x4_cropped_on_Bezos_and_rotated).jpg",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "artist": "U.S. Department of War"
+ },
+ "sundar-pichai": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Sundar_Pichai_-_2023_%28cropped%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sundar_Pichai_-_2023_(cropped).jpg",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "artist": "Lukasz Kobus / European Commission"
+ },
+ "satya-nadella": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/7/78/MS-Exec-Nadella-Satya-2017-08-31-22_%28cropped%29.jpg/960px-MS-Exec-Nadella-Satya-2017-08-31-22_%28cropped%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:MS-Exec-Nadella-Satya-2017-08-31-22_(cropped).jpg",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "artist": "Brian Smale and Microsoft"
+ },
+ "tim-cook": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/1/10/Tim_Cook_in_New_York_City_-_2026_%28cropped%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Tim_Cook_in_New_York_City_-_2026_(cropped).jpg",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "artist": "Dati Bendo / European Union"
+ },
+ "lisa-su": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/SXSW-2024-alih-OB7A0861-Lisa_Su_%28cropped_2%29.jpg/960px-SXSW-2024-alih-OB7A0861-Lisa_Su_%28cropped_2%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:SXSW-2024-alih-OB7A0861-Lisa_Su_(cropped_2).jpg",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "artist": "Fuzheado"
+ },
+ "sam-altman": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Meeting_with_Masayoshi_Son_and_Sam_Altman_%28February_3%2C_2025%29_%283x4_cropped_on_Altman%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Meeting_with_Masayoshi_Son_and_Sam_Altman_(February_3,_2025)_(3x4_cropped_on_Altman).jpg",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "artist": "Office of the Prime Minister of Japan"
+ },
+ "warren-buffett": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Warren_Buffett_at_the_2015_SelectUSA_Investment_Summit_%28cropped%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Warren_Buffett_at_the_2015_SelectUSA_Investment_Summit_(cropped).jpg",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "artist": "U.S. International Trade Administration"
+ },
+ "oprah-winfrey": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Oprah_Winfrey_2016.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Oprah_Winfrey_2016.jpg",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "artist": "US Embassy South Africa"
+ },
+ "aliko-dangote": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/9/99/Al_Shabani_at_the_acquisition_of_Dangote_Cement_by_ICD_in_2014_%28cropped%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Al_Shabani_at_the_acquisition_of_Dangote_Cement_by_ICD_in_2014_(cropped).jpg",
+  "license": "CC BY 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+  "artist": "Saba Dubai"
+ },
+ "bernard-arnault": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Bernard_Arnault_%283%29_-_2017_%28cropped%29.jpg/960px-Bernard_Arnault_%283%29_-_2017_%28cropped%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bernard_Arnault_(3)_-_2017_(cropped).jpg",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "artist": "Jérémy Barande"
+ },
+ "mukesh-ambani": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/69/Mukesh_Ambani.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Mukesh_Ambani.jpg",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "artist": "World Economic Forum"
+ },
+ "george-washington": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b6/Gilbert_Stuart_Williamstown_Portrait_of_George_Washington.jpg/960px-Gilbert_Stuart_Williamstown_Portrait_of_George_Washington.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Gilbert_Stuart_Williamstown_Portrait_of_George_Washington.jpg",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "artist": "Gilbert Stuart"
+ },
+ "abraham-lincoln": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/Abraham_Lincoln_O-77_matte_collodion_print.jpg/960px-Abraham_Lincoln_O-77_matte_collodion_print.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Abraham_Lincoln_O-77_matte_collodion_print.jpg",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "artist": "Alexander Gardner"
+ },
+ "franklin-d-roosevelt": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/FDR-1944-Campaign-Portrait_%283x4_retouched%2C_cropped%29.jpg/960px-FDR-1944-Campaign-Portrait_%283x4_retouched%2C_cropped%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:FDR-1944-Campaign-Portrait_(3x4_retouched,_cropped).jpg",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "artist": "Leon Perskie"
+ },
+ "nelson-mandela": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/Nelson_Mandela_1994.jpg/960px-Nelson_Mandela_1994.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Nelson_Mandela_1994.jpg",
+  "license": "CC BY-SA 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+  "artist": "Kingkongphoto & www.celebrity-photos.com"
+ },
+ "barack-obama": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/President_Barack_Obama.jpg/960px-President_Barack_Obama.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:President_Barack_Obama.jpg",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "artist": "Official White House Photo by Pete Souza"
+ },
+ "leonardo-da-vinci": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/16/Francesco_Melzi_-_Portrait_of_Leonardo_%28colour_correction%29.png/960px-Francesco_Melzi_-_Portrait_of_Leonardo_%28colour_correction%29.png",
+  "page": "https://commons.wikimedia.org/wiki/File:Francesco_Melzi_-_Portrait_of_Leonardo_(colour_correction).png",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "artist": "Attributed to Francesco Melzi"
+ },
+ "pablo-picasso": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/9/98/Pablo_picasso_1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pablo_picasso_1.jpg",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "artist": "Argentina. Revista Vea y Lea"
+ },
+ "frida-kahlo": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/0/06/Frida_Kahlo%2C_by_Guillermo_Kahlo.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Frida_Kahlo,_by_Guillermo_Kahlo.jpg",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "artist": "Guillermo Kahlo"
+ },
+ "bob-marley": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Bob_Marley_circa_1976_%28cropped%29.jpg/960px-Bob_Marley_circa_1976_%28cropped%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bob_Marley_circa_1976_(cropped).jpg",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "artist": "photographer not credited"
+ },
+ "manu-dibango": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/57/LesEscales2019ManuDibango_03_%28cropped%29.jpg/960px-LesEscales2019ManuDibango_03_%28cropped%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:LesEscales2019ManuDibango_03_(cropped).jpg",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "artist": "Selbymay"
+ },
+ "cm-kribi-port": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/1/12/Port_de_kribi.jpg/960px-Port_de_kribi.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Port_de_kribi.jpg",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "artist": "BACHELOR45"
+ },
+ "cm-wouri-bridge": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b8/Pont_Wouri_1.jpg/960px-Pont_Wouri_1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pont_Wouri_1.jpg",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "artist": "Steve Mvondo"
+ },
+ "cm-bamenda-road": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/b/bb/Dirt_road_in_Bamenda.jpg/960px-Dirt_road_in_Bamenda.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Dirt_road_in_Bamenda.jpg",
+  "license": "CC0",
+  "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0",
+  "artist": "Bmnda"
+ },
+ "cm-university-of-buea": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/UB_Junction.jpg/960px-UB_Junction.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:UB_Junction.jpg",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "artist": "Betterfoto"
+ },
+ "cm-pupils-break": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/52/Pupils_having_break.jpg/960px-Pupils_having_break.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pupils_having_break.jpg",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "artist": "Temfack sonfack"
+ },
+ "cm-yaounde-central-market": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/d/da/March%C3%A9_central_-_Central_market_%28interior%29_in_Yaound%C3%A9.JPG/960px-March%C3%A9_central_-_Central_market_%28interior%29_in_Yaound%C3%A9.JPG",
+  "page": "https://commons.wikimedia.org/wiki/File:March%C3%A9_central_-_Central_market_(interior)_in_Yaound%C3%A9.JPG",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "artist": "Bdx"
+ },
+ "cm-yaounde-market": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/0/07/Cameroon_market_in_Yaound%C3%A9.jpg/960px-Cameroon_market_in_Yaound%C3%A9.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cameroon_market_in_Yaound%C3%A9.jpg",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "artist": "Black Lyn"
+ },
+ "cm-toghu-regalia": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Bamenda_Traditional_Regalia.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Bamenda_Traditional_Regalia.jpg",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "artist": "OlgaEmma"
+ }
+}
