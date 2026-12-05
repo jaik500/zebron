@@ -156,7 +156,8 @@ addresses can come later.
 
 ### Phase 3: POS completion (production-ready retail)
 - [ ] Cashier PINs and quick switch
-- [ ] Day close (cash count, Z report) and reports
+- [x] Day close (cash count, Z report), on staging 5 Dec 2026
+- [ ] Reports over several days
 - [ ] Returns and refunds
 - [ ] Deliveries (goods received), stock counts, low-stock alerts
 - [ ] Mobile Money confirmation (operator API or provider), not only typed
