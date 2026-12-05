@@ -493,6 +493,12 @@ screenshot is fine).
 
 ## 12. Known issues and backlog
 
+**Next direction (5 Dec 2026): Zebron for Cameroon.** Businesses in Cameroon
+become Zebron organizations and switch on business applications: Zebron POS
+(moved in from the separate `zebron-pos` prototype as the `pos` application,
+with its own named Firestore database `pos`), Appointments, and more. The
+plan, phases and open decisions are in `docs/CAMEROON-PLATFORM-PLAN.md`.
+
 From the security and quality review of 21 November 2026. Fixed that day:
 the membership ID check (cross-organization access), the Coding Lab sandbox,
 maintenance settings missing from `DEFAULT_SETTINGS`, and the Control Center
