@@ -1,156 +1,189 @@
-# Zebron for Cameroon: build plan
+# Zebron: Cameroon business software platform
 
-Decided on 5 December 2026: the Cameroon business platform is built **inside
-Zebron**, using its organizations (tenants), application catalogue, roles,
-provisioning, billing requests, admin, support and help assistant. Each
-business is a Zebron organization and switches on the applications it uses:
-**Zebron POS** first, **Appointments** (already built), and more to come.
+**Primary direction (5 December 2026).** Zebron is a Cameroon-focused,
+multi-tenant business software platform: affordable software that helps
+Cameroonian businesses operate, manage their customers and grow. Instead of
+one application, Zebron offers an ecosystem of independent business
+applications on one shared platform. Businesses subscribe to the
+applications they need and add more as they grow (a supermarket: POS,
+Inventory, HR; a salon: Appointments, POS, CRM; a pharmacy: POS, Inventory).
 
-**Front door (decided 5 December 2026):** one platform with a separate
-Cameroon front door: its own domain and a home page that shows only the
-business applications, on top of the same Zebron accounts, organizations
-and admin.
+Decisions so far:
 
-**Country-aware platform (decided 5 December 2026):** the whole platform
-knows the visitor's country. Someone in Cameroon sees Cameroon jobs and
-posts; the header menu lets anyone switch country.
+- Built on the existing Zebron platform (accounts, organizations, roles,
+  application catalogue, provisioning, admin, support).
+- **Front door:** one platform with a separate Cameroon front door (its own
+  domain and a home page with only the business applications).
+- **Country-aware:** the whole platform knows the visitor's and the
+  organization's country (done in phase 1a below).
+- **Applications are independent products** (own URL, interface, data,
+  permissions, subscription, releases and documentation) that share the
+  platform's services.
+- Build what exists first (POS, then Appointments); new applications only on
+  validated customer demand.
 
-This file is the plan. When a step is built, update `docs/ZEBRON-CONTEXT.md`
-and the knowledge articles as usual, and tick the step here.
+When a step is built, update `docs/ZEBRON-CONTEXT.md` and the knowledge
+articles as usual, and tick the step here.
 
-## What exists today
+## Three levels
 
-| Piece | State |
-| --- | --- |
-| Organizations, roles, application catalogue, provisioning, Contract & Billing, audit log | Built (Zebron) |
-| Roles on the sign-in token: `zorg = { orgId: role }`, `zpa` | Built (`functions/src/user-claims.ts`) |
-| English and French screens | Built (`core/i18n/fr`) |
-| Appointments (booking pages, staff, WhatsApp links, reminders) | Built, USD by default |
-| Zebron POS | Prototype in `C:\Lessons\withDNS\zebron-pos`: its own Firebase project, **one store**, its own `staff` list. Till, cash / MTN MoMo / Orange Money, VAT 19.25 % included, receipt numbers `DLA001-C1-000042`, Epson TM-T20IV, stock, offline journal that never loses a sale, manager Journal, FR/EN. Not done: deliveries, stock counts, returns, day close and reports, cashier PINs. |
+| Level | What | Responsible for |
+| --- | --- | --- |
+| 1. Zebron Platform | Shared services | Accounts and sign-in, organizations, users and roles, subscriptions and billing, application catalogue and entitlements, notifications (WhatsApp, SMS, email, push), audit, platform administration, configuration, integrations |
+| 2. Zebron Applications | Commercial products | POS, Appointments; later Inventory, HR, Accounting, CRM (candidates, not commitments) |
+| 3. Organizations | Customers (tenants) | Subscribe to applications, configure them, manage their staff |
 
-## Architecture
+| Application | Customers | Purpose | State |
+| --- | --- | --- | --- |
+| Zebron POS | Shops, supermarkets, pharmacies, restaurants | Sales, stock, cash | Prototype (separate project) |
+| Zebron Appointments | Salons, barbers, garages, clinics | Booking and scheduling | Built inside Zebron, needs Cameroon work |
+| Inventory, HR, Accounting, CRM | — | — | Ideas, on demand |
 
-### Organizations get a country layer
+## Cameroon-first standards
 
-New fields on `organizations/{id}` (set at application and in organization
-settings; written by Cloud Functions, since the main rules file is full):
+Cameroon shapes the product, not just its translation.
 
-- `country` (`CM`), `currency` (`XAF`), `timezone` (`Africa/Douala`),
-  `defaultLanguage` (`fr` or `en`)
-- `businessType` (shop, supermarket, pharmacy, salon, barber, restaurant,
-  bar, garage, school, other)
-- `taxIds`: `niu` (Numéro d'Identifiant Unique), `rccm`
+| Area | Standard | State |
+| --- | --- | --- |
+| Language | French by default, English available | Organizations: `defaultLanguage` (fr for Cameroon). Visitors: browser language |
+| Currency | XAF (FCFA), whole francs | `core/country/money.ts`; organization `currency` |
+| Time zone | Africa/Douala | Organization `timeZone` |
+| Telephone | +237 | In `ZEBRON_COUNTRIES` (phoneCode); phone inputs not yet country-aware |
+| Payments | MTN Mobile Money, Orange Money | POS records them; no payment provider yet |
+| Connectivity | Offline-capable where it matters (POS first) | POS offline journal (prototype) |
+| Notifications | WhatsApp, SMS, email | Email and WhatsApp links today; no SMS provider yet |
+| Pricing | Affordable monthly and annual subscriptions in FCFA | Not built |
+| Countries | Country-aware, other countries later without redesign | `core/country` (US, CM) |
 
-One money helper for the whole app: integer amounts in the currency's minor
-unit (FCFA has none, so whole francs), formatted by currency and language.
+## Architecture: how applications are hosted
 
-### Zebron POS becomes the `pos` application
+Three options were weighed for Zebron POS (and future applications):
 
-- Added to `application.registry.ts`, the catalogue, the provisioning policy
-  and the inventory script like any other application.
-- Routes under `/partner/org/:organizationId/pos/...`. The till opens full
-  screen (no Zebron header, footer or assistant) and is installable.
-- Roles: **cashier** = `org_staff`, **manager** = `org_manager` and above.
-  Cashier PINs (phase 2) let several cashiers share one till without signing
-  out.
+| | A. Shared project, shared database | B. Shared project, own Firestore database per application | C. Own Firebase project per application |
+| --- | --- | --- | --- |
+| Sign-in | One account | One account | Separate accounts, or a token exchange to build and secure |
+| Roles and tenants in rules | From the sign-in token (`zorg`) | From the sign-in token (`zorg`) | Must be copied or minted per project |
+| Security rules | **Not possible**: the main rules file is at 155,006 bytes, Firebase's limit | Own rules file per database | Own rules |
+| Data isolation | Paths only | Separate database per application | Separate project |
+| Region | Main database's region | Its own region (closest to Cameroon) | Its own |
+| Independent deploys | Shared | Own functions codebase, own website | Fully own |
+| Operations | Simplest | One project to run | One project per application: billing, secrets, monitoring, admins duplicated |
+| Blast radius | Everything shared | A bad rules deploy touches one database; functions share one service account unless given their own | Fully separate |
 
-### POS data lives in its own Firestore database
+**Recommendation: a hybrid built on B.**
 
-- A **named Firestore database `pos`** in the same Firebase project, in the
-  region closest to Cameroon that Firestore offers (check `africa-south1`,
-  otherwise Europe).
-- Why: the main rules file is at **155,006 bytes**, at Firebase's limit, and
-  a named database has its own rules file (`firestore.pos.rules`) and
-  indexes. It also keeps till traffic away from the main database.
-- Rules in that database cannot read the main database, so they check roles
-  from the sign-in token (`request.auth.token.zorg[orgId]`). Whether the
-  organization has POS switched on is copied into the POS database
-  (`tenants/{orgId}`: `active`, `status`) by a Cloud Function whenever its
-  application entitlement changes.
-- Paths: `tenants/{orgId}/stores/{storeId}/` with `products`, `sales`,
-  `stockMovements`, `registers`, `tillEvents`, `settings`. Version 1 keeps a
-  product list per store (most shops have one); a shared catalogue for
-  chains can come later.
-- The offline engine moves over as it is: persistent cache on the `pos`
-  database, the till's own journal, check-and-resend on start-up, sales that
-  can only be created once.
+1. **One platform project** (the current Zebron project) owns identity,
+   organizations, roles, the application catalogue, entitlements,
+   subscriptions and notifications.
+2. **Each application gets its own Firestore database** in that project
+   (`pos`, later `inventory`…), with its own rules file and indexes, in the
+   region that suits it. Rules check tenants and roles from the sign-in
+   token (`zorg[orgId]`), with no reads from the platform database.
+   Whether an organization has the application switched on is copied into
+   the application's database by a platform function.
+3. **Each application is its own website and its own functions codebase.**
+   Zebron POS stays a separate Angular app (its current code), deployed to
+   its own address (for example `pos.<domain>`), with its own release
+   cycle. Firebase allows several functions codebases and several websites
+   in one project (`firebase.json` already uses the codebase list). Each
+   application's functions run with their own service account, limited to
+   their own database.
+4. **Its own address also protects the POS:** the browser keeps its offline
+   data separate per address, so Zebron's own sign-out clean-up can never
+   touch unsent sales, and the POS can allow the receipt printer in its own
+   security policy.
+5. **Option C stays open.** If an application later needs hard isolation
+   (a large customer, a compliance need), it can move to its own project;
+   the platform then signs users in to it with custom tokens. Starting
+   there now would duplicate sign-in, secrets and operations for no
+   present benefit.
 
-### Things to handle when moving the POS in
+Sign-in: the POS uses the same Zebron account (same Firebase Auth). On its
+own address people sign in once per device; single sign-on between Zebron
+addresses can come later.
 
-- **Sign-out:** Zebron clears its offline data when someone signs out or
-  another account signs in (`protectOfflineData`). The till must never lose
-  unsent sales: block sign-out while sales are unsent, and keep the POS
-  journal and the `pos` cache out of that clearing.
-- **Printer:** the Epson ePOS script goes in `public/epos/`. The website's
-  Content-Security-Policy (`src/server.ts`) must allow the till pages to
-  reach the printer (`https://<printer-ip>:8043`), on the POS routes only.
-- **Receipt numbers** keep the store code, till name and sequence.
+## Roadmap
 
-## Phases
+### Phase 1: Cameroon platform foundation
+**1a. Country awareness (done 5 Dec 2026)**
+- [x] Visitor country (`CountryService`: saved choice, else time zone
+      Africa/Douala → Cameroon, else US); Country in the header menu
+- [x] Jobs and public blog posts by country; job form Country; blog
+      **Show in**
+- [x] Organization country profile: `country`, `currency`, `timeZone`,
+      `defaultLanguage`, `businessType`, `taxIds` (NIU, RCCM): application
+      form, approval (`provisionOrganization`), Settings → Organization
+      (`updateOrganizationCountryProfile`)
+- [x] Money helper (FCFA); Appointments uses it
+- [x] Admin → Organizations filters by country and business type
 
-### Phase 0: Cameroon layer and country awareness
-- [x] Visitor country: `CountryService` (saved choice, else time zone
-      Africa/Douala → Cameroon, else United States); Country section in the
-      header's country and language menu
-- [x] Job board shows the visitor's country's jobs; job form has Country
-- [x] Blog posts have **Show in** countries; the public blog filters by them
-- [x] Organization fields above, in the application form and in Settings →
-      Organization (callable `updateOrganizationCountryProfile`)
-- [x] Money helper (`core/country/money.ts`, XAF without cents) used by
-      Appointments; new services in Douala default to FCFA
-- [x] Admin → Organizations: filter by country and business type
-- [ ] Organization language and time zone used in emails, receipts and
-      booking pages
-- [ ] Country on the signed-in user's profile (today: on the device only)
-- [ ] Country filters for Community posts, the resources directory, courses
-      and job alerts
-- [ ] Tag the existing public blog posts that are only about the DMV with
-      **Show in: United States**
+**1b. Still to do in the foundation**
+- [ ] Organization language and time zone in emails, receipts and booking
+      pages
+- [ ] Phone numbers with the country code (+237) and WhatsApp format
+- [ ] Country on the signed-in user's profile (today on the device only)
+- [ ] Country filters for Community, resources, courses and job alerts;
+      tag DMV-only blog posts **Show in: United States**
+- [ ] **Subscriptions and billing**: plans per application, monthly and
+      annual, in FCFA; entitlement follows payment; invoices
+- [ ] **Payments architecture**: choose a Mobile Money provider for
+      subscriptions (Campay, Notch Pay, CinetPay, MTN MoMo API…);
+      payments and their webhooks in platform functions only
+- [ ] **Notifications**: an SMS provider for Cameroon; WhatsApp stays links
+      until the WhatsApp Business API is worth it
+- [ ] **Cameroon front door**: domain, French-first home page with the
+      business applications and the organization application; visitors
+      there start in Cameroon
 
-### Phase 0b: the Cameroon front door
-- [ ] Choose the domain (for example a .cm domain) and connect it to App
-      Hosting
-- [ ] A Cameroon home page (French first) listing the business applications
-      (POS, Appointments…) with the organization application
-- [ ] Visitors on that domain start with Cameroon as their country
+### Phase 2: POS integration (multi-tenant Zebron POS)
+- [ ] `pos` in the application catalogue, provisioning and contracts
+- [ ] Named Firestore database `pos` (region near Cameroon), rules from the
+      sign-in token, entitlement copy (`tenants/{orgId}`)
+- [ ] POS website on its own address, signing in with Zebron accounts;
+      organization picker for people in several organizations
+- [ ] Data per organization: `tenants/{orgId}/stores/{storeId}/…`
+      (products, sales, stock movements, registers, till events, settings)
+- [ ] Several stores per organization and several tills per store
+- [ ] Employees from organization roles: cashier = staff, manager = manager
+      and above
+- [ ] `pos` functions codebase with its own service account
+- [ ] Keep the offline journal and resend (sales created once only)
 
-### Phase 1: Zebron POS inside Zebron
-- [ ] `pos` application in the catalogue and provisioning
-- [ ] Named database `pos`, its rules, indexes and the entitlement copy
-- [ ] Stores and tills in POS settings
-- [ ] Port products, till, payments, receipts, printer, stock, journal and
-      resend, manager Journal, mobile money checks
-- [ ] Sign-out protection and printer CSP
-
-### Phase 2: finish the POS
+### Phase 3: POS completion (production-ready retail)
 - [ ] Cashier PINs and quick switch
 - [ ] Day close (cash count, Z report) and reports
 - [ ] Returns and refunds
-- [ ] Deliveries (goods received) and stock counts
-- [ ] Low-stock alerts
+- [ ] Deliveries (goods received), stock counts, low-stock alerts
+- [ ] Mobile Money confirmation (operator API or provider), not only typed
+      references
+- [ ] POS subscriptions (per store or per till)
+- [ ] Tax review with an accountant (VAT, exempt foods, DGI e-invoicing)
 
-### Phase 3: Appointments for Cameroon
-- [ ] FCFA prices, Douala time, French first, WhatsApp first
-- [ ] The Zebron-paid booking discount (see the design discussed on
-      5 December 2026: budget reserved at booking, signed-in customers with a
-      verified phone, one per person per campaign, a code shown on the
-      customer's phone during the appointment, a cap per business, payout
-      after 14 days, Mobile Money paid by hand at first)
+### Phase 4: Appointments completion (commercial)
+- [ ] Remaining scheduling work: calendar view, walk-ins, time off,
+      customers
+- [ ] Cameroon: FCFA, Douala time, French first, WhatsApp first
+- [ ] Better customer booking
+- [ ] Zebron-paid booking discount (budget reserved at booking, signed-in
+      customers with a verified phone, one per person per campaign, a code
+      shown on the customer's phone during the appointment, a cap per
+      business, payout after 14 days, Mobile Money paid by hand at first)
+- [ ] Mobile Money payments (deposits or full payment)
+- [ ] Appointments subscriptions
 
-### Phase 4: paying Zebron
-- [ ] Subscriptions in FCFA through a Mobile Money provider (to choose:
-      Campay, Notch Pay, CinetPay, MTN MoMo API…)
-
-### Phase 5: more applications
-Added one at a time as they are defined, the same way as `pos`.
+### Phase 5: More applications
+Inventory, HR, Accounting, CRM… only when customers ask for them, each
+built as in the architecture above.
 
 ## Open decisions
 
-- Region of the `pos` database
+- Mobile Money provider (subscriptions first, then in-app payments)
+- SMS provider
+- Domain and branding of the Cameroon front door; addresses of the
+  applications (for example `pos.<domain>`)
+- Region of the `pos` database (check `africa-south1`, otherwise Europe)
 - Per-store products (planned) or one catalogue per organization
-- Mobile Money provider for subscriptions
-- Domain and branding of the Cameroon side
-- Prices of the applications
-- What happens to the separate `zebron-pos` Firebase project (test data only)
-- Tax compliance (VAT, exempt foods, DGI e-invoicing) to confirm with an
-  accountant
+- Prices of each application
+- The separate `zebron-pos` Firebase project: test data only; retire it
+  once the POS runs on the platform
+- Tax compliance, to confirm with an accountant

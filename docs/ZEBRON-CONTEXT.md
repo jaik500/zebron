@@ -493,11 +493,17 @@ screenshot is fine).
 
 ## 12. Known issues and backlog
 
-**Next direction (5 Dec 2026): Zebron for Cameroon.** Businesses in Cameroon
-become Zebron organizations and switch on business applications: Zebron POS
-(moved in from the separate `zebron-pos` prototype as the `pos` application,
-with its own named Firestore database `pos`), Appointments, and more. The
-plan, phases and open decisions are in `docs/CAMEROON-PLATFORM-PLAN.md`.
+**Primary direction (5 Dec 2026): Zebron as a Cameroon-focused, multi-tenant
+business software platform.** Businesses are Zebron organizations and
+subscribe to independent applications (Zebron POS first, then Appointments;
+Inventory, HR, Accounting, CRM only on demand) that share the platform's
+accounts, organizations, roles, catalogue, subscriptions and notifications.
+Cameroon-first standards: French, FCFA, Africa/Douala, +237, Mobile Money,
+offline where it matters. Recommended hosting: one platform project; each
+application with its own Firestore database, website address and functions
+codebase (POS stays its own Angular app, signing in with Zebron accounts).
+Vision, standards, the architecture comparison and the roadmap are in
+`docs/CAMEROON-PLATFORM-PLAN.md`.
 
 From the security and quality review of 21 November 2026. Fixed that day:
 the membership ID check (cross-organization access), the Coding Lab sandbox,
