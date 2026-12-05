@@ -4,7 +4,7 @@ Give this file to an AI assistant (or a new developer) at the start of any
 work on Zebron. It explains what Zebron is, how it is built, where things
 live, the rules every change follows, and how we work together.
 
-- **Last updated:** 5 December 2026 (guide edition 246)
+- **Last updated:** 5 December 2026 (guide edition 247)
 - **Also in the Knowledge Center** as "Zebron platform overview for the team" (support and developers), and introduced on the Internal Blog in "How Zebron works: one page for the whole team" (`scripts/seed-blog-zebron-context.mjs`).
 - **Keep it current:** when a change makes anything here wrong (a new
   application, folder, collection, function, rule or way of working), update
@@ -243,7 +243,8 @@ role on the server (`requirePlatformAdministrator` and similar helpers).
 - **Zebron POS:** syncPosTenantOnEntitlementWrite, syncPosTenantOnOrganizationWrite
   (`pos-tenants.ts`): copy whether an organization may use the POS into
   `tenants/{orgId}` of the `zebron-pos` database. The POS app itself is the
-  separate repository `zebron-pos` (see the `dev-zebron-pos` article)
+  separate private repository https://github.com/jaik500/zebron-pos (folder
+  `zebron-pos` next to this one) (see the `dev-zebron-pos` article)
 - **Backups:** startPlatformBackup, refreshPlatformBackup (platform admins),
   runPlatformBackup (trigger on platformBackups), scheduledPlatformBackup
   (Mondays 03:15 ET; keeps the newest 8). See `functions/src/platform-backups.ts`
