@@ -28,7 +28,8 @@ import { MatDividerModule } from '@angular/material/divider';
 import { MatButtonModule } from '@angular/material/button';
 import { TranslatePipe } from '../../../../../core/i18n/translate.pipe';
 import { I18nService } from '../../../../../core/i18n/i18n.service';
-import { MailComposerComponent, MailReaderComponent } from '../shared/mail-popups';
+import { ComposerFile, emailPlainText, MailComposerComponent, MailReaderComponent } from '../shared/mail-popups';
+import { MailDraftService } from '../shared/mail-draft.service';
 /**
  * Administrator Sent Emails mailbox.
  *
@@ -165,7 +166,7 @@ import { MailComposerComponent, MailReaderComponent } from '../shared/mail-popup
 
           <section class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
             <!-- Folders -->
-            <div class="flex min-h-11 items-center gap-1 border-b border-slate-200 px-1 py-1.5 sm:px-2">
+            <div class="flex min-h-11 items-center gap-1 border-b border-teal-100 bg-teal-50 px-1 py-1.5 sm:px-2">
               <!-- Select all (visible rows) -->
               <label class="flex h-8 w-5 shrink-0 cursor-pointer items-center justify-center rounded-md hover:bg-slate-100 sm:w-8" [title]="'Select all' | t">
                 <input
@@ -378,6 +379,7 @@ import { MailComposerComponent, MailReaderComponent } from '../shared/mail-popup
         [to]="msg.to || ''"
         [date]="formatDate(msg.createdAt)"
         [body]="msg.message || ''"
+        [html]="msg.html || ''"
         [showStar]="true"
         [starred]="!!msg.starred"
         (star)="setStarred(msg, $event)"
@@ -402,6 +404,12 @@ import { MailComposerComponent, MailReaderComponent } from '../shared/mail-popup
         [(to)]="composeTo"
         [(subject)]="composeSubject"
         [(message)]="composeMessage"
+        [(html)]="composeHtml"
+        [(attachments)]="composeFiles"
+        [showDraft]="true"
+        [savingDraft]="savingDraft()"
+        [(draftSaved)]="draftSaved"
+        (saveDraft)="saveComposeDraft()"
         (send)="sendComposedMessage()"
         (cancelled)="closeComposer()"
       />
@@ -1263,6 +1271,48 @@ getMessageTypeLabel(
 }
 
 
+/** Formatted message and files from the writing window. */
+readonly composeHtml = signal('');
+readonly composeFiles = signal<ComposerFile[]>([]);
+readonly savingDraft = signal(false);
+readonly draftSaved = signal(false);
+private composeDraftId: string | null = null;
+private readonly mailDraftService = inject(MailDraftService);
+
+private resetComposeExtras(): void {
+  this.composeHtml.set('');
+  this.composeFiles.set([]);
+  this.composeDraftId = null;
+  this.draftSaved.set(false);
+}
+
+/** Save as draft; drafts are listed under Drafts in the Inbox. Attached files are not kept. */
+async saveComposeDraft(): Promise<void> {
+  this.savingDraft.set(true);
+  try {
+    this.composeDraftId = await this.mailDraftService.save(
+      {
+        mailboxId: '',
+        mode: this.composeMode() === 'forward' ? 'forward' : 'new',
+        to: this.composeTo(),
+        subject: this.composeSubject(),
+        message: this.composeMessage(),
+        html: this.composeHtml(),
+      },
+      this.composeDraftId,
+    );
+    this.draftSaved.set(true);
+    this.showSuccessToast(
+      this.composeFiles().length ? 'Draft saved. Attached files are not kept in drafts.' : 'Draft saved.',
+    );
+  } catch (error) {
+    console.error('[SentEmail] Saving the draft failed:', error);
+    this.error.set('The draft could not be saved. Please try again.');
+  } finally {
+    this.savingDraft.set(false);
+  }
+}
+
 /**
  * Open a blank New Email composer.
  */
@@ -1273,6 +1323,7 @@ newMessage(): void {
   this.composeTo.set('');
   this.composeSubject.set('');
   this.composeMessage.set('');
+  this.resetComposeExtras();
 }
 
 /**
@@ -1295,8 +1346,9 @@ forwardMessage(): void {
       : `Fwd: ${message.subject}`,
   );
   this.composeMessage.set(
-    `\n---------- Forwarded message ----------\nFrom: ${message.from}\nTo: ${message.to}\nDate: ${this.formatDate(message.createdAt)}\nSubject: ${message.subject}\n\n${message.message}`,
+    `\n---------- Forwarded message ----------\nFrom: ${message.from}\nTo: ${message.to}\nDate: ${this.formatDate(message.createdAt)}\nSubject: ${message.subject}\n\n${emailPlainText(message.message)}`,
   );
+  this.resetComposeExtras();
 
   this.closeMessage();
 }
@@ -1313,6 +1365,7 @@ closeComposer(): void {
   this.composeTo.set('');
   this.composeSubject.set('');
   this.composeMessage.set('');
+  this.resetComposeExtras();
   this.error.set(null);
 }
 
@@ -1349,8 +1402,20 @@ async sendComposedMessage(): Promise<void> {
       to,
       subject,
       message,
+      ...(this.composeHtml() ? { html: this.composeHtml() } : {}),
+      ...(this.composeFiles().length
+        ? { attachments: this.composeFiles().map(({ filename, content }) => ({ filename, content })) }
+        : {}),
       type: mode === 'forward' ? 'forward' : 'new',
     });
+
+    // A draft that has now been sent is no longer needed.
+    const sentDraftId = this.composeDraftId;
+    if (sentDraftId) {
+      void this.mailDraftService
+        .remove(sentDraftId)
+        .catch((error) => console.error('[SentEmail] Removing the sent draft failed:', error));
+    }
 
     /*
      * Release the sending lock before cleanup so
@@ -1367,7 +1432,10 @@ async sendComposedMessage(): Promise<void> {
     );
   } catch (error) {
     console.error('Failed to send sent-page email:', error);
-    this.error.set('Unable to send the email. Please try again.');
+    const { code, message: reason } = (error ?? {}) as { code?: string; message?: string };
+    this.error.set(
+      code === 'functions/invalid-argument' && reason ? reason : 'Unable to send the email. Please try again.',
+    );
   } finally {
     this.sending.set(false);
   }

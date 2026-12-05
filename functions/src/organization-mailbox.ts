@@ -11,6 +11,7 @@ import * as logger from "firebase-functions/logger";
 import { HttpsError, onCall } from "firebase-functions/v2/https";
 
 import { recordEmailUsage } from "./email-usage";
+import { cleanAttachments, cleanEmailHtml, emailDocument } from "./mail-content";
 import {
   MAILBOX_KEY_PATTERN,
   departmentInboundAddress,
@@ -64,6 +65,10 @@ interface MailboxSendRequest {
   cc?: unknown;
   subject?: unknown;
   message?: unknown;
+  /** Formatted version from the composer (cleaned by cleanEmailHtml). */
+  html?: unknown;
+  /** Files: { filename, content (base64) }[]. */
+  attachments?: unknown;
   /** ID of the inbound message being replied to, if any. */
   inReplyToMessageId?: unknown;
   /** "main" (default) or a departmental mailbox key. */
@@ -307,6 +312,8 @@ export const sendOrganizationMailboxEmail = onCall(
       `"${displayName} via ${PLATFORM_SENDER_NAME}" <${FROM_ADDRESS}>`;
 
     const signedMessage = `${message.trimEnd()}\n\nThe ${displayName} Team`;
+    const formatted = cleanEmailHtml(data.html);
+    const attachments = cleanAttachments(data.attachments);
 
     const sentRef = mailboxRef.collection("sentMessages").doc();
 
@@ -331,6 +338,8 @@ export const sendOrganizationMailboxEmail = onCall(
       cc,
       subject,
       message,
+      ...(formatted ? {html: formatted} : {}),
+      ...(attachments.length ? {attachmentNames: attachments.map((file) => file.filename)} : {}),
       senderName: displayName,
       from,
       replyTo,
@@ -360,7 +369,10 @@ export const sendOrganizationMailboxEmail = onCall(
           ...(replyTo ? {reply_to: replyTo} : {}),
           subject,
           text: signedMessage,
-          html: `<div style="font-family:Arial,sans-serif;line-height:1.6">${toHtml(signedMessage)}</div>`,
+          html: formatted ?
+            emailDocument(`${formatted}<p>The ${toHtml(displayName)} Team</p>`) :
+            `<div style="font-family:Arial,sans-serif;line-height:1.6">${toHtml(signedMessage)}</div>`,
+          ...(attachments.length ? {attachments} : {}),
           ...(inReplyToHeader ?
             {
               headers: {

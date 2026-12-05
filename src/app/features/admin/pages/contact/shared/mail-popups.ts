@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input, model, output, signal } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, computed, ElementRef, inject, input, model, output, signal, viewChild } from '@angular/core';
+import { MatMenuModule } from '@angular/material/menu';
 
 import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
@@ -192,11 +193,11 @@ export function emailPlainText(body: string | undefined): string {
   imports: [MatIconModule, TranslatePipe],
   template: `
     <div
-      [class]="'fixed inset-0 z-50 flex items-stretch justify-center bg-slate-900/60 backdrop-blur-[2px] ' + (maximized() ? '' : 'sm:items-center sm:p-6')"
+      [class]="'fixed inset-x-0 top-0 bottom-[var(--zb-app-nav-offset,0px)] z-50 flex transition-[bottom] duration-300 motion-reduce:transition-none items-stretch justify-center bg-slate-900/60 backdrop-blur-[2px] ' + (maximized() ? '' : 'sm:items-center sm:p-6')"
       (click)="closed.emit()"
     >
       <section
-        [class]="'flex h-[100dvh] w-full flex-col overflow-hidden bg-white shadow-2xl ' + (maximized() ? '' : 'max-w-4xl sm:h-[88vh] sm:rounded-2xl')"
+        [class]="'flex h-full w-full flex-col overflow-hidden bg-white shadow-2xl ' + (maximized() ? '' : 'max-w-4xl sm:h-[88vh] sm:rounded-2xl')"
         role="dialog"
         aria-modal="true"
         aria-labelledby="mail-reader-subject"
@@ -487,11 +488,39 @@ export class MailReaderComponent {
 // COMPOSER
 // =====================================================================
 
+/** A file attached in the composer. */
+export interface ComposerFile {
+  filename: string;
+  /** Base64, without the data: prefix. */
+  content: string;
+  size: number;
+  type: string;
+}
+
 export interface MailDraft {
   to: string;
   cc?: string;
   subject: string;
+  /** The message as text (always filled). */
   message: string;
+  /** The message with its formatting (bold, links, colour...), when the editor has any text. */
+  html?: string;
+  attachments?: ComposerFile[];
+}
+
+/** Composer limits; the email functions check the same (functions/src/mail-content.ts). */
+export const COMPOSER_MAX_FILES = 5;
+export const COMPOSER_MAX_BYTES = 7 * 1024 * 1024;
+
+const COMPOSER_COLORS = ['#1e293b', '#007979', '#2563eb', '#16a34a', '#ca8a04', '#ea580c', '#dc2626', '#9333ea'];
+
+/** Plain text as editor HTML: escaped, line breaks kept. */
+function textToEditorHtml(text: string): string {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/\n/g, '<br>');
 }
 
 @Component({
@@ -499,29 +528,39 @@ export interface MailDraft {
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: { '(document:keydown.escape)': 'cancel()' },
-  imports: [MatIconModule, MatButtonModule, MatFormFieldModule, MatInputModule, TranslatePipe],
+  imports: [MatIconModule, MatButtonModule, MatFormFieldModule, MatInputModule, MatMenuModule, TranslatePipe],
   template: `
     <div
-      class="fixed inset-0 z-[60] flex items-stretch justify-center bg-slate-900/60 backdrop-blur-[2px] sm:items-center sm:p-6"
+      [class]="'fixed inset-x-0 top-0 bottom-[var(--zb-app-nav-offset,0px)] z-[60] flex items-stretch justify-center bg-slate-900/60 backdrop-blur-[2px] transition-[bottom] duration-300 motion-reduce:transition-none ' + (maximized() ? '' : 'sm:items-center sm:p-6')"
       (click)="cancel()"
     >
       <section
-        class="flex h-[100dvh] w-full max-w-4xl flex-col overflow-hidden bg-white shadow-2xl sm:h-[88vh] sm:rounded-2xl"
+        [class]="'flex h-full w-full flex-col overflow-hidden bg-white shadow-2xl ' + (maximized() ? '' : 'max-w-4xl sm:h-[88vh] sm:rounded-2xl')"
         role="dialog"
         aria-modal="true"
         aria-labelledby="mail-composer-title"
         (click)="$event.stopPropagation()"
       >
-        <header class="flex shrink-0 items-center justify-between gap-3 bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] px-4 py-3 sm:px-6">
-          <div class="min-w-0">
+        <header class="flex shrink-0 items-center gap-1 bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] px-4 py-3 sm:px-6">
+          <div class="min-w-0 flex-1">
             <h2 id="mail-composer-title" class="truncate text-lg font-semibold text-white">{{ heading() | t }}</h2>
             <p class="truncate text-xs text-white/80">{{ subtitle() | t }}</p>
           </div>
           <button
             type="button"
+            (click)="maximized.set(!maximized())"
+            [attr.aria-pressed]="maximized()"
+            class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/90 transition hover:bg-white/15 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+            [attr.aria-label]="(maximized() ? 'Exit full screen' : 'Full screen') | t"
+            [title]="(maximized() ? 'Exit full screen' : 'Full screen') | t"
+          >
+            <mat-icon class="!m-0 !h-[18px] !w-[18px] !text-[18px]">{{ maximized() ? 'close_fullscreen' : 'open_in_full' }}</mat-icon>
+          </button>
+          <button
+            type="button"
             (click)="cancel()"
             [disabled]="sending()"
-            class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-white/90 transition hover:bg-white/15 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 disabled:opacity-50"
+            class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/90 transition hover:bg-white/15 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 disabled:opacity-50"
             [attr.aria-label]="'Close' | t"
             [title]="'Close' | t"
           >
@@ -530,11 +569,10 @@ export interface MailDraft {
         </header>
 
         <form class="flex min-h-0 flex-1 flex-col" (submit)="$event.preventDefault(); submit()">
-          <!-- Fields (scroll only on very short screens) -->
-          <div class="min-h-0 flex-1 overflow-y-auto px-4 pt-4 sm:px-6">
-            @if (error()) {
+          <div class="flex min-h-0 flex-1 flex-col overflow-y-auto px-4 pt-4 sm:px-6">
+            @if (error() || fileError()) {
               <div class="mb-3 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">
-                {{ error() | t }}
+                {{ (error() || fileError())! | t }}
               </div>
             }
 
@@ -585,27 +623,143 @@ export interface MailDraft {
               />
             </mat-form-field>
 
-            <mat-form-field appearance="outline" class="zb-field">
-              <mat-label>{{ 'Message' | t }}</mat-label>
-              <textarea
-                matInput
-                rows="10"
-                [value]="message()"
-                (input)="message.set($any($event.target).value)"
-                [placeholder]="'Write your message...' | t"
-                required
-                [disabled]="sending()"
-              ></textarea>
-            </mat-form-field>
+            <!-- Message: label and, once typing starts, the formatting toolbar on one line -->
+            <div class="flex min-h-[16rem] flex-1 flex-col rounded-[4px] border border-slate-400 transition focus-within:border-2 focus-within:border-[#007979]">
+              <div class="flex min-h-10 flex-wrap items-center gap-x-2 gap-y-1 px-3 pt-1.5">
+                <label id="mail-composer-message-label" class="text-base text-slate-600" (click)="focusEditor()">{{ 'Message' | t }}*</label>
+                @if (showToolbar()) {
+                  <div class="flex min-w-0 flex-1 flex-wrap items-center gap-0.5" role="toolbar" [attr.aria-label]="'Formatting' | t">
+                    @for (tool of tools; track tool.command) {
+                      <button
+                        type="button"
+                        (mousedown)="$event.preventDefault()"
+                        (click)="format(tool.command)"
+                        class="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
+                        [attr.aria-label]="tool.label | t"
+                        [title]="tool.label | t"
+                      >
+                        <mat-icon class="!m-0 !h-[18px] !w-[18px] !text-[18px]">{{ tool.icon }}</mat-icon>
+                      </button>
+                    }
+                    <button
+                      type="button"
+                      (mousedown)="$event.preventDefault()"
+                      (click)="addLink()"
+                      class="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
+                      [attr.aria-label]="'Insert link' | t"
+                      [title]="'Insert link' | t"
+                    >
+                      <mat-icon class="!m-0 !h-[18px] !w-[18px] !text-[18px]">link</mat-icon>
+                    </button>
+                    <button
+                      type="button"
+                      (mousedown)="$event.preventDefault()"
+                      [matMenuTriggerFor]="colorMenu"
+                      class="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
+                      [attr.aria-label]="'Text colour' | t"
+                      [title]="'Text colour' | t"
+                    >
+                      <mat-icon class="!m-0 !h-[18px] !w-[18px] !text-[18px]">format_color_text</mat-icon>
+                    </button>
+                    <mat-menu #colorMenu="matMenu">
+                      <div class="grid grid-cols-4 gap-1.5 p-2" (click)="$event.stopPropagation()">
+                        @for (color of colors; track color) {
+                          <button
+                            type="button"
+                            (mousedown)="$event.preventDefault()"
+                            (click)="setColor(color)"
+                            class="h-7 w-7 rounded-full border border-slate-200 transition hover:scale-110"
+                            [style.background]="color"
+                            [attr.aria-label]="('Colour {0}' | t: [color])"
+                          ></button>
+                        }
+                      </div>
+                    </mat-menu>
+                    <button
+                      type="button"
+                      (mousedown)="$event.preventDefault()"
+                      (click)="format('removeFormat')"
+                      class="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-600 transition hover:bg-slate-100 hover:text-slate-900"
+                      [attr.aria-label]="'Clear formatting' | t"
+                      [title]="'Clear formatting' | t"
+                    >
+                      <mat-icon class="!m-0 !h-[18px] !w-[18px] !text-[18px]">format_clear</mat-icon>
+                    </button>
+                  </div>
+                }
+              </div>
+              <div
+                #editor
+                class="zb-mail-editor min-h-[12rem] flex-1 cursor-text overflow-y-auto break-words px-3 pb-3 pt-1 text-[15px] leading-7 text-slate-800 outline-none [&_a]:text-[#007979] [&_a]:underline [&_ol]:list-decimal [&_ol]:pl-6 [&_ul]:list-disc [&_ul]:pl-6 [&_blockquote]:border-l-2 [&_blockquote]:border-slate-300 [&_blockquote]:pl-3"
+                [attr.contenteditable]="sending() ? 'false' : 'true'"
+                role="textbox"
+                aria-multiline="true"
+                aria-labelledby="mail-composer-message-label"
+                aria-required="true"
+                [attr.data-placeholder]="'Write your message...' | t"
+                (input)="onEditorInput()"
+                (focus)="editorFocused.set(true)"
+                (blur)="editorFocused.set(false)"
+                (paste)="onPaste($event)"
+              ></div>
+            </div>
+
+            <!-- Attachments -->
+            @if (attachments().length) {
+              <ul class="mt-3 flex flex-wrap gap-2" [attr.aria-label]="'Attachments' | t">
+                @for (file of attachments(); track $index) {
+                  <li class="inline-flex max-w-full items-center gap-1.5 rounded-lg border border-slate-200 bg-slate-50 py-1 pl-2.5 pr-1 text-xs text-slate-700">
+                    <mat-icon class="!h-4 !w-4 shrink-0 !text-base">attach_file</mat-icon>
+                    <span class="truncate">{{ file.filename }}</span>
+                    <span class="shrink-0 text-slate-400">{{ fileSize(file.size) }}</span>
+                    <button
+                      type="button"
+                      (click)="removeFile($index)"
+                      [disabled]="sending()"
+                      class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-slate-500 hover:bg-slate-200 hover:text-slate-900"
+                      [attr.aria-label]="'Remove {0}' | t: [file.filename]"
+                    >
+                      <mat-icon class="!m-0 !h-4 !w-4 !text-base">close</mat-icon>
+                    </button>
+                  </li>
+                }
+              </ul>
+            }
+            <div class="h-4 shrink-0"></div>
           </div>
 
           <!-- Actions: always visible -->
-          <div class="flex shrink-0 items-center justify-end gap-2 border-t border-slate-200 bg-white px-4 py-3 sm:px-6">
+          <div class="flex shrink-0 items-center gap-1 border-t border-slate-200 bg-white px-3 py-3 sm:gap-2 sm:px-6">
+            <input #fileInput type="file" multiple class="hidden" (change)="addFiles($any($event.target))" />
+            <button
+              type="button"
+              (click)="fileInput.click()"
+              [disabled]="sending() || attachments().length >= maxFiles"
+              class="inline-flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 disabled:opacity-50"
+              [attr.aria-label]="'Attach files' | t"
+              [title]="'Attach files (up to {0}, 7 MB in total)' | t: [maxFiles]"
+            >
+              <mat-icon class="!m-0 !h-[18px] !w-[18px] !text-[18px]">attach_file</mat-icon>
+              <span class="hidden sm:inline">{{ 'Attach' | t }}</span>
+            </button>
+            @if (showDraft()) {
+              <button
+                type="button"
+                (click)="emitDraft()"
+                [disabled]="sending() || savingDraft()"
+                class="inline-flex h-9 items-center gap-1.5 rounded-lg px-2.5 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 disabled:opacity-50"
+                [title]="'Save as draft' | t"
+              >
+                <mat-icon class="!m-0 !h-[18px] !w-[18px] !text-[18px]" [class.animate-spin]="savingDraft()">{{ savingDraft() ? 'refresh' : 'save' }}</mat-icon>
+                <span>{{ (savingDraft() ? 'Saving...' : draftSaved() ? 'Draft saved' : 'Save draft') | t }}</span>
+              </button>
+            }
+            <span class="flex-1"></span>
             <button
               type="button"
               (click)="cancel()"
               [disabled]="sending()"
-              class="h-9 rounded-lg px-4 text-sm font-semibold text-slate-600 hover:bg-slate-100 disabled:opacity-50"
+              class="h-9 rounded-lg px-3 text-sm font-semibold text-slate-600 hover:bg-slate-100 disabled:opacity-50 sm:px-4"
             >
               {{ 'Cancel' | t }}
             </button>
@@ -622,8 +776,15 @@ export interface MailDraft {
       </section>
     </div>
   `,
+  styles: `
+    .zb-mail-editor:empty::before {
+      content: attr(data-placeholder);
+      color: #94a3b8;
+      pointer-events: none;
+    }
+  `,
 })
-export class MailComposerComponent {
+export class MailComposerComponent implements AfterViewInit {
   readonly heading = input('New email');
   readonly submitLabel = input('Send');
   readonly sending = input(false);
@@ -631,20 +792,173 @@ export class MailComposerComponent {
   readonly subtitle = input('Send an email from Zebron.');
   readonly showCc = input(false);
 
-  /** Two-way bound fields: [(to)], [(cc)], [(subject)], [(message)]. */
+  /** Shows Save draft; the page stores the draft (saveDraft output). */
+  readonly showDraft = input(false);
+  readonly savingDraft = input(false);
+  /** True after the page saved the current draft; typing clears it. */
+  readonly draftSaved = model(false);
+
+  /** Two-way bound fields: [(to)], [(cc)], [(subject)], [(message)], [(html)], [(attachments)]. */
   readonly to = model('');
   readonly cc = model('');
   readonly subject = model('');
+  /** The message as text. Set it before opening to start with text (reply quote, forward). */
   readonly message = model('');
+  /** The formatted message; set it before opening to start from a saved draft. */
+  readonly html = model('');
+  readonly attachments = model<ComposerFile[]>([]);
 
   readonly send = output<MailDraft>();
+  readonly saveDraft = output<MailDraft>();
   readonly cancelled = output<void>();
+
+  private readonly editor = viewChild.required<ElementRef<HTMLDivElement>>('editor');
+
+  protected readonly maximized = signal(false);
+  protected readonly editorFocused = signal(false);
+  protected readonly fileError = signal<string | null>(null);
+  protected readonly maxFiles = COMPOSER_MAX_FILES;
+  protected readonly colors = COMPOSER_COLORS;
+
+  protected readonly tools = [
+    { command: 'bold', icon: 'format_bold', label: 'Bold' },
+    { command: 'italic', icon: 'format_italic', label: 'Italic' },
+    { command: 'underline', icon: 'format_underlined', label: 'Underline' },
+    { command: 'insertUnorderedList', icon: 'format_list_bulleted', label: 'Bulleted list' },
+    { command: 'insertOrderedList', icon: 'format_list_numbered', label: 'Numbered list' },
+  ];
+
+  /** The toolbar appears once the message has text (or the editor has focus). */
+  protected readonly showToolbar = computed(() => this.editorFocused() || this.message().trim() !== '');
+
+  ngAfterViewInit(): void {
+    // Start from a saved draft's HTML, else from the text the page filled in.
+    this.editor().nativeElement.innerHTML = this.html() || textToEditorHtml(this.message());
+  }
+
+  protected focusEditor(): void {
+    this.editor().nativeElement.focus();
+  }
+
+  protected onEditorInput(): void {
+    const element = this.editor().nativeElement;
+    const text = element.innerText.replace(/ /g, ' ').replace(/\n{3,}/g, '\n\n');
+    this.message.set(text.trim() ? text : '');
+    this.html.set(text.trim() ? element.innerHTML : '');
+    this.draftSaved.set(false);
+  }
+
+  /** Paste as plain text, so styles from other pages don't come along. */
+  protected onPaste(event: ClipboardEvent): void {
+    const text = event.clipboardData?.getData('text/plain');
+    if (text === undefined) return;
+    event.preventDefault();
+    document.execCommand('insertText', false, text);
+  }
+
+  protected format(command: string): void {
+    this.editor().nativeElement.focus();
+    document.execCommand(command, false);
+    this.onEditorInput();
+  }
+
+  protected addLink(): void {
+    const address = window.prompt(this.i18n.t('Link address (https://...)'), 'https://');
+    if (!address) return;
+    const url = /^(https?:\/\/|mailto:)/i.test(address.trim()) ? address.trim() : `https://${address.trim()}`;
+    this.editor().nativeElement.focus();
+    const selection = window.getSelection();
+    if (selection && selection.isCollapsed) {
+      document.execCommand('insertHTML', false, `<a href="${url.replace(/"/g, '&quot;')}">${textToEditorHtml(url)}</a>`);
+    } else {
+      document.execCommand('createLink', false, url);
+    }
+    this.onEditorInput();
+  }
+
+  protected setColor(color: string): void {
+    this.editor().nativeElement.focus();
+    document.execCommand('styleWithCSS', false, 'true');
+    document.execCommand('foreColor', false, color);
+    this.onEditorInput();
+  }
+
+  protected fileSize(bytes: number): string {
+    if (bytes < 1024) return `${bytes} B`;
+    if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
+    return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+  }
+
+  protected async addFiles(inputElement: HTMLInputElement): Promise<void> {
+    const files = Array.from(inputElement.files ?? []);
+    inputElement.value = '';
+    this.fileError.set(null);
+
+    const current = this.attachments();
+    if (current.length + files.length > COMPOSER_MAX_FILES) {
+      this.fileError.set(this.i18n.t('You can attach at most {0} files.', [COMPOSER_MAX_FILES]));
+      return;
+    }
+    const total = current.reduce((sum, file) => sum + file.size, 0) + files.reduce((sum, file) => sum + file.size, 0);
+    if (total > COMPOSER_MAX_BYTES) {
+      this.fileError.set('Attachments can be at most 7 MB in total.');
+      return;
+    }
+
+    try {
+      const added = await Promise.all(
+        files.map(
+          (file) =>
+            new Promise<ComposerFile>((resolve, reject) => {
+              const reader = new FileReader();
+              reader.onload = () =>
+                resolve({
+                  filename: file.name,
+                  content: String(reader.result).replace(/^data:[^,]*,/, ''),
+                  size: file.size,
+                  type: file.type,
+                });
+              reader.onerror = () => reject(reader.error);
+              reader.readAsDataURL(file);
+            }),
+        ),
+      );
+      this.attachments.set([...this.attachments(), ...added]);
+      this.draftSaved.set(false);
+    } catch {
+      this.fileError.set('A file could not be read. Please try again.');
+    }
+  }
+
+  protected removeFile(index: number): void {
+    this.attachments.set(this.attachments().filter((_, i) => i !== index));
+  }
+
+  private draft(): MailDraft {
+    const message = this.message().trim();
+    return {
+      to: this.to().trim(),
+      cc: this.cc().trim(),
+      subject: this.subject().trim(),
+      message,
+      ...(message && this.html() ? { html: this.html() } : {}),
+      ...(this.attachments().length ? { attachments: this.attachments() } : {}),
+    };
+  }
+
+  private readonly i18n = inject(I18nService);
 
   submit(): void {
     if (this.sending()) {
       return;
     }
-    this.send.emit({ to: this.to().trim(), cc: this.cc().trim(), subject: this.subject().trim(), message: this.message().trim() });
+    this.send.emit(this.draft());
+  }
+
+  protected emitDraft(): void {
+    if (!this.savingDraft()) {
+      this.saveDraft.emit(this.draft());
+    }
   }
 
   cancel(): void {

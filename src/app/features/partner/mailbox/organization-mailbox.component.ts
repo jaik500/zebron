@@ -26,7 +26,7 @@ import { AuthService } from '../../../core/services/auth.service';
 import { firebaseFunctions } from '../../../core/services/firebase-config';
 import { PageTitleService } from '../../../core/services/page-title.service';
 import { PartnerAccessService } from '../../../core/services/partner-access.service';
-import { MailAttachmentsComponent, MailComposerComponent, MailReaderComponent } from '../../admin/pages/contact/shared/mail-popups';
+import { MailAttachmentsComponent, MailComposerComponent, MailDraft, MailReaderComponent } from '../../admin/pages/contact/shared/mail-popups';
 import { OrganizationContextStore } from '../../organizations/stores/organization-context.store';
 import {
   InboundMailboxMessage,
@@ -903,6 +903,7 @@ interface ListItem {
             [to]="current.message.to.join(', ')"
             [date]="(toDate(current.message.createdAt) | date: 'medium') ?? ''"
             [body]="current.message.message"
+            [html]="current.message.html"
             [badge]="sentStatusLabel(current.message.status)"
             [badgeTone]="current.message.status === 'sent' ? 'read' : current.message.status === 'failed' ? 'new' : 'neutral'"
             printLabel="Organization mailbox"
@@ -937,7 +938,7 @@ interface ListItem {
         [(cc)]="composeCc"
         [(subject)]="composeSubject"
         [(message)]="composeMessage"
-        (send)="send()"
+        (send)="send($event)"
         (cancelled)="discard()"
       >
         <p mailComposerNote class="mb-4 rounded-lg bg-teal-50 p-3 text-sm text-teal-900">
@@ -1930,7 +1931,8 @@ export class OrganizationMailboxComponent implements OnInit, OnDestroy {
     this.composeError.set(null);
   }
 
-  protected async send(): Promise<void> {
+  /** The writing window's formatting and files (from its send event). */
+  protected async send(draft?: MailDraft): Promise<void> {
     const to = splitAddresses(this.composeTo());
     const cc = splitAddresses(this.composeCc());
     const subject = this.composeSubject().trim();
@@ -1957,6 +1959,10 @@ export class OrganizationMailboxComponent implements OnInit, OnDestroy {
         cc,
         subject,
         message,
+        ...(draft?.html ? { html: draft.html } : {}),
+        ...(draft?.attachments?.length
+          ? { attachments: draft.attachments.map(({ filename, content }) => ({ filename, content })) }
+          : {}),
         inReplyToMessageId: this.inReplyToMessageId,
       });
 

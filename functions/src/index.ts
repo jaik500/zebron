@@ -41,6 +41,7 @@ import {
   completeOrganizationConfiguration,
 } from "./organization-onboarding-configuration";
 import { recordEmailUsage } from "./email-usage";
+import { cleanAttachments, cleanEmailHtml, emailDocument } from "./mail-content";
 import { tooFastToBeHuman, visitorKey, withinHourlyLimit } from "./form-guard";
 import { platformMailboxSender } from "./inbound-email";
 import { isPlatformAdministrator } from "./platform-admin-authorization";
@@ -1180,9 +1181,16 @@ export const sendContactReply = onCall(
       to?: unknown;
       subject?: unknown;
       message?: unknown;
+      /** Formatted version from the composer (cleaned by cleanEmailHtml). */
+      html?: unknown;
+      /** Files: { filename, content (base64) }[]. */
+      attachments?: unknown;
       /** Platform mailbox replying (support, billing...); defaults to the message's own mailbox. */
       mailboxId?: unknown;
     };
+
+    const html = cleanEmailHtml(data.html);
+    const attachments = cleanAttachments(data.attachments);
 
     /**
      * Clean incoming values.
@@ -1272,6 +1280,10 @@ export const sendContactReply = onCall(
           subject,
 
           text: message,
+
+          ...(html ? { html: emailDocument(html) } : {}),
+
+          ...(attachments.length ? { attachments } : {}),
         }),
       });
 
@@ -1310,6 +1322,10 @@ export const sendContactReply = onCall(
         subject,
 
         message,
+
+        ...(html ? { html } : {}),
+
+        ...(attachments.length ? { attachmentNames: attachments.map((file) => file.filename) } : {}),
 
         sentBy: admin.uid,
 
@@ -1372,9 +1388,16 @@ export const sendNewContactMessage = onCall(
   subject?: unknown;
   message?: unknown;
   type?: unknown;
+  /** Formatted version from the composer (cleaned by cleanEmailHtml). */
+  html?: unknown;
+  /** Files: { filename, content (base64) }[]. */
+  attachments?: unknown;
   /** Platform mailbox sending (support, billing...); defaults to General. */
   mailboxId?: unknown;
 };
+
+    const html = cleanEmailHtml(data.html);
+    const attachments = cleanAttachments(data.attachments);
 
     /**
      * Clean incoming values.
@@ -1467,6 +1490,10 @@ export const sendNewContactMessage = onCall(
           subject,
 
           text: message,
+
+          ...(html ? { html: emailDocument(html) } : {}),
+
+          ...(attachments.length ? { attachments } : {}),
         }),
       });
 
@@ -1502,6 +1529,10 @@ export const sendNewContactMessage = onCall(
         subject,
 
         message,
+
+        ...(html ? { html } : {}),
+
+        ...(attachments.length ? { attachmentNames: attachments.map((file) => file.filename) } : {}),
 
         type,
 

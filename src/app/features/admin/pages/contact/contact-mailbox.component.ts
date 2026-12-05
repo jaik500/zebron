@@ -30,7 +30,9 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatButtonModule } from '@angular/material/button';
 import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 import { I18nService } from '../../../../core/i18n/i18n.service';
+import { MailDraftRecord, MailDraftService } from './shared/mail-draft.service';
 import {
+  ComposerFile,
   emailFrameDocument,
   emailHtml,
   emailPlainText,
@@ -273,13 +275,20 @@ type ComposeMode = 'none' | 'reply' | 'forward' | 'unread';
                   }
                 </button>
               }
+              @if (drafts().length) {
+                <button type="button" [matMenuTriggerFor]="draftsMenu" class="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-3 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">
+                  <mat-icon class="!m-0 !h-[18px] !w-[18px] !text-[18px]">draft</mat-icon>
+                  {{ 'Drafts' | t }}
+                  <span class="rounded-full bg-slate-100 px-1.5 text-[11px] font-semibold leading-[18px] text-slate-600">{{ drafts().length }}</span>
+                </button>
+              }
             </nav>
 
             <div class="grid gap-4 lg:h-[calc(100vh-12.5rem)] lg:min-h-[30rem] lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)]">
               <!-- LIST -->
               <section class="flex min-h-0 flex-col overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm" [ngClass]="{ 'max-lg:hidden': paneMessage() }">
                 <!-- Pane header: select all, folder, counts, actions for the selected messages -->
-                <div class="flex shrink-0 items-center gap-2 border-b border-slate-200 bg-slate-50/80 py-1.5 pl-2 pr-1">
+                <div class="flex shrink-0 items-center gap-2 border-b border-teal-100 bg-teal-50 py-1.5 pl-2 pr-1">
                   <label class="flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-md hover:bg-slate-200/60" [title]="'Select all' | t">
                     <input
                       type="checkbox"
@@ -472,7 +481,7 @@ type ComposeMode = 'none' | 'reply' | 'forward' | 'unread';
           } @else {
           <section class="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
             <!-- Toolbar: folders + search -->
-            <div class="flex min-h-11 items-center gap-1 border-b border-slate-200 px-1 py-1.5 sm:gap-2 sm:px-2">
+            <div class="flex min-h-11 items-center gap-1 border-b border-teal-100 bg-teal-50 px-1 py-1.5 sm:gap-2 sm:px-2">
               <!-- Select all (visible rows) -->
               <label class="flex h-8 w-5 shrink-0 cursor-pointer items-center justify-center rounded-md hover:bg-slate-100 sm:w-8" [title]="'Select all' | t">
                 <input
@@ -536,6 +545,13 @@ type ComposeMode = 'none' | 'reply' | 'forward' | 'unread';
                         {{ folder.count }}
                       </span>
                     }
+                  </button>
+                }
+                @if (drafts().length) {
+                  <button type="button" [matMenuTriggerFor]="draftsMenu" class="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-3 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">
+                    <mat-icon class="!m-0 !h-[18px] !w-[18px] !text-[18px]">draft</mat-icon>
+                    {{ 'Drafts' | t }}
+                    <span class="rounded-full bg-slate-100 px-1.5 text-[11px] font-semibold leading-[18px] text-slate-600">{{ drafts().length }}</span>
                   </button>
                 }
               </nav>
@@ -694,6 +710,24 @@ type ComposeMode = 'none' | 'reply' | 'forward' | 'unread';
          MESSAGE ACTION MENU
          ========================================================= -->
 
+    <!-- Saved drafts: open in the writing window, or delete -->
+    <mat-menu #draftsMenu="matMenu" class="!max-w-sm">
+      @for (draft of drafts(); track draft.id) {
+        <div class="flex items-center">
+          <button mat-menu-item type="button" class="min-w-0 flex-1" (click)="openDraft(draft)">
+            <mat-icon>edit_note</mat-icon>
+            <span class="block min-w-0">
+              <span class="block truncate text-sm font-medium">{{ draft.subject || ('(No subject)' | t) }}</span>
+              <span class="block truncate text-xs text-slate-500">{{ draft.to ? ('To {0}' | t: [draft.to]) : ('No recipient yet' | t) }}</span>
+            </span>
+          </button>
+          <button type="button" (click)="$event.stopPropagation(); deleteDraft(draft)" class="mr-2 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md text-slate-400 hover:bg-red-50 hover:text-red-600" [attr.aria-label]="'Delete draft' | t" [title]="'Delete draft' | t">
+            <mat-icon class="!m-0 !h-[18px] !w-[18px] !text-[18px]">delete</mat-icon>
+          </button>
+        </div>
+      }
+    </mat-menu>
+
     <mat-menu #messageMenu="matMenu" xPosition="before" class="message-action-menu">
       <ng-template matMenuContent let-message="message">
         <!-- View -->
@@ -790,6 +824,12 @@ type ComposeMode = 'none' | 'reply' | 'forward' | 'unread';
         [(to)]="composeTo"
         [(subject)]="composeSubject"
         [(message)]="composeMessage"
+        [(html)]="composeHtml"
+        [(attachments)]="composeFiles"
+        [showDraft]="true"
+        [savingDraft]="savingDraft()"
+        [(draftSaved)]="draftSaved"
+        (saveDraft)="saveComposeDraft()"
         (send)="sendComposedMessage()"
         (cancelled)="closeComposer()"
       />
@@ -1209,6 +1249,7 @@ export class ContactMailboxComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.contactStore.startMessageListener();
+    void this.loadDrafts();
     void this.loadPlatformMailboxes();
   }
 
@@ -1757,6 +1798,7 @@ export class ContactMailboxComponent implements OnInit, OnDestroy {
     );
 
     this.composeMessage.set('');
+    this.resetComposeExtras();
 
     // Close the message view before opening the composer.
     this.closeMessage();
@@ -1788,9 +1830,10 @@ export class ContactMailboxComponent implements OnInit, OnDestroy {
         `Date: ${this.formatDate(message)}`,
         `Subject: ${message.subject}`,
         '',
-        message.message,
+        emailPlainText(message.message),
       ].join('\n'),
     );
+    this.resetComposeExtras();
 
     // Close the message view before opening the composer.
     this.closeMessage();
@@ -1823,6 +1866,7 @@ export class ContactMailboxComponent implements OnInit, OnDestroy {
     this.composeTo.set('');
     this.composeSubject.set('');
     this.composeMessage.set('');
+    this.resetComposeExtras();
   }
 
   /**
@@ -1840,6 +1884,116 @@ export class ContactMailboxComponent implements OnInit, OnDestroy {
     this.composeTo.set('');
     this.composeSubject.set('');
     this.composeMessage.set('');
+    this.resetComposeExtras();
+  }
+
+  // =========================================================
+  // Formatting, attachments and drafts (writing window)
+  // =========================================================
+
+  /** Formatted message from the writing window. */
+  readonly composeHtml = signal('');
+
+  /** Files attached in the writing window. */
+  readonly composeFiles = signal<ComposerFile[]>([]);
+
+  /** Draft being edited (mailDrafts id), if the window was opened from one or saved. */
+  private composeDraftId: string | null = null;
+
+  readonly savingDraft = signal(false);
+  readonly draftSaved = signal(false);
+
+  /** The signed-in admin's saved drafts. */
+  readonly drafts = signal<MailDraftRecord[]>([]);
+
+  private readonly mailDraftService = inject(MailDraftService);
+
+  private resetComposeExtras(): void {
+    this.composeHtml.set('');
+    this.composeFiles.set([]);
+    this.composeDraftId = null;
+    this.draftSaved.set(false);
+  }
+
+  async loadDrafts(): Promise<void> {
+    try {
+      this.drafts.set(await this.mailDraftService.listMine());
+    } catch (error) {
+      console.error('[ContactMailbox] Loading drafts failed:', error);
+    }
+  }
+
+  /** Save as draft (text and formatting; attached files are not kept). */
+  async saveComposeDraft(): Promise<void> {
+    this.savingDraft.set(true);
+    this.uiError.set(null);
+    try {
+      const mode = this.composeMode();
+      this.composeDraftId = await this.mailDraftService.save(
+        {
+          mailboxId: this.replyTarget ? this.mailboxOf(this.replyTarget) : this.currentMailboxId(),
+          mode: mode === 'reply' ? 'reply' : mode === 'forward' ? 'forward' : 'new',
+          replyToMessageId: this.replyTarget?.id ?? '',
+          to: this.composeTo(),
+          subject: this.composeSubject(),
+          message: this.composeMessage(),
+          html: this.composeHtml(),
+        },
+        this.composeDraftId,
+      );
+      this.draftSaved.set(true);
+      this.showSuccessToast(
+        this.composeFiles().length ? 'Draft saved. Attached files are not kept in drafts.' : 'Draft saved.',
+      );
+      void this.loadDrafts();
+    } catch (error) {
+      console.error('[ContactMailbox] Saving the draft failed:', error);
+      this.uiError.set('The draft could not be saved. Please try again.');
+    } finally {
+      this.savingDraft.set(false);
+    }
+  }
+
+  /** Open a saved draft in the writing window. */
+  openDraft(draft: MailDraftRecord): void {
+    this.contactStore.clearSelectedMessage();
+    this.uiError.set(null);
+    this.replyTarget =
+      draft.mode === 'reply' ? (this.messages().find((message) => message.id === draft.replyToMessageId) ?? null) : null;
+    this.composeMode.set(draft.mode === 'reply' && this.replyTarget ? 'reply' : draft.mode === 'forward' ? 'forward' : 'unread');
+    this.composeTo.set(draft.to);
+    this.composeSubject.set(draft.subject);
+    this.composeMessage.set(draft.message);
+    this.composeFiles.set([]);
+    this.composeHtml.set(draft.html);
+    this.composeDraftId = draft.id;
+    this.draftSaved.set(true);
+  }
+
+  async deleteDraft(draft: MailDraftRecord): Promise<void> {
+    try {
+      await this.mailDraftService.remove(draft.id);
+      this.drafts.update((drafts) => drafts.filter((item) => item.id !== draft.id));
+    } catch (error) {
+      console.error('[ContactMailbox] Deleting the draft failed:', error);
+      this.showSuccessToast('The draft could not be deleted. Please try again.');
+    }
+  }
+
+  /** Formatting and files for the email functions. */
+  private composeExtras(): { html?: string; attachments?: { filename: string; content: string }[] } {
+    const html = this.composeHtml();
+    const files = this.composeFiles();
+    return {
+      ...(html ? { html } : {}),
+      ...(files.length ? { attachments: files.map(({ filename, content }) => ({ filename, content })) } : {}),
+    };
+  }
+
+  /** The function's own message for problems the sender can fix (file too big, bad address...). */
+  private sendErrorMessage(error: unknown): string {
+    const { code, message } = (error ?? {}) as { code?: string; message?: string };
+    return code === 'functions/invalid-argument' && message ? message : 'Unable to send the email. Please try again.';
   }
 
   /**
@@ -1886,6 +2040,7 @@ export class ContactMailboxComponent implements OnInit, OnDestroy {
           to,
           subject,
           message,
+          ...this.composeExtras(),
           mailboxId: this.mailboxOf(selected),
         });
 
@@ -1904,6 +2059,7 @@ export class ContactMailboxComponent implements OnInit, OnDestroy {
           to,
           subject,
           message,
+          ...this.composeExtras(),
           type: mode === 'forward' ? 'forward' : 'new',
           mailboxId: this.currentMailboxId(),
         });
@@ -1915,6 +2071,15 @@ export class ContactMailboxComponent implements OnInit, OnDestroy {
          * No active compose mode.
          */
         return;
+      }
+
+      // A draft that has now been sent is no longer needed.
+      const sentDraftId = this.composeDraftId;
+      if (sentDraftId) {
+        void this.mailDraftService
+          .remove(sentDraftId)
+          .then(() => this.drafts.update((drafts) => drafts.filter((draft) => draft.id !== sentDraftId)))
+          .catch((error) => console.error('[ContactMailbox] Removing the sent draft failed:', error));
       }
 
       /*
@@ -1938,7 +2103,7 @@ export class ContactMailboxComponent implements OnInit, OnDestroy {
     } catch (error) {
       console.error('Failed to send email:', error);
 
-      this.uiError.set('Unable to send the email. Please try again.');
+      this.uiError.set(this.sendErrorMessage(error));
     } finally {
       this.sending.set(false);
     }

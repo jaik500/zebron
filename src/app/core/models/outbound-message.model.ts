@@ -49,6 +49,12 @@ export interface OutboundMessage {
   /** Time the email was recorded as sent. */
   createdAt: Timestamp;
 
+  /** Formatted version, when it was written with formatting (cleaned by the function). */
+  html?: string;
+
+  /** Names of the files that were attached (the files themselves are not kept). */
+  attachmentNames?: string[];
+
   /** Starred as important: listed under Important on the Sent page. */
   starred?: boolean;
 }

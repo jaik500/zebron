@@ -4644,6 +4644,11 @@ allow get, list: if isCurrentUser(userId)
 || isPlatformAdmin();
 allow write: if false;
 }
+match /mailDrafts/{draftId} {
+allow read, delete: if isAuthenticated() && resource.data.ownerId == request.auth.uid;
+allow create, update: if isAuthenticated() && request.resource.data.ownerId == request.auth.uid
+&& request.resource.data.message.size() <= 100000 && request.resource.data.html.size() <= 100000;
+}
 match /outboundMessages/{messageId} {
 allow get, list, delete: if isPlatformAdmin();
 allow update: if isPlatformAdmin()

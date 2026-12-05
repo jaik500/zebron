@@ -36,8 +36,19 @@ export interface ContactReply {
   to: string;
   subject: string;
   message: string;
+  /** Formatted version from the composer (the function cleans it). */
+  html?: string;
+  /** Files to attach: name and base64 content. */
+  attachments?: OutgoingMailFile[];
   /** Platform mailbox answering (support, billing...); defaults to the message's mailbox. */
   mailboxId?: string;
+}
+
+/** A file attached in the mail composer, sent to the email functions. */
+export interface OutgoingMailFile {
+  filename: string;
+  /** Base64, without the data: prefix. */
+  content: string;
 }
 
 /**
@@ -53,6 +64,12 @@ export interface NewContactMessage {
    * was created.
    */
   type: 'new' | 'forward';
+
+  /** Formatted version from the composer (the function cleans it). */
+  html?: string;
+
+  /** Files to attach: name and base64 content. */
+  attachments?: OutgoingMailFile[];
 
   /** Platform mailbox sending (support, billing...); defaults to General. */
   mailboxId?: string;

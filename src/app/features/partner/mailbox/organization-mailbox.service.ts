@@ -114,6 +114,8 @@ export interface SentMailboxMessage {
   cc: string[];
   subject: string;
   message: string;
+  /** Formatted version, when written with formatting. */
+  html: string;
   senderName: string;
   replyTo: string | null;
   inReplyToMessageId: string | null;
@@ -129,6 +131,10 @@ export interface MailboxSendInput {
   cc: string[];
   subject: string;
   message: string;
+  /** Formatted version from the composer (the function cleans it). */
+  html?: string;
+  /** Files to attach: name and base64 content. */
+  attachments?: { filename: string; content: string }[];
   inReplyToMessageId?: string | null;
   /** "main" (default) or a departmental mailbox key. */
   mailboxId?: string;
@@ -265,6 +271,7 @@ export class OrganizationMailboxService {
         cc: strings(data['cc']),
         subject: str(data['subject']),
         message: str(data['message']),
+        html: str(data['html']),
         senderName: str(data['senderName']),
         replyTo: str(data['replyTo']) || null,
         inReplyToMessageId: str(data['inReplyToMessageId']) || null,
