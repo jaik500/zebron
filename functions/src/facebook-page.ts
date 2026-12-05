@@ -17,7 +17,7 @@ import { requirePlatformAdministrator } from "./platform-admin-authorization";
  * reads the link's preview tags (title, summary, picture) to build the card.
  *
  * Setup (once):
- *   - FACEBOOK_PAGE_ID     the Page's ID (functions/.env or the deploy prompt)
+ *   - FACEBOOK_PAGE_ID     the Page's ID (default above, or functions/.env.zebron-2b49f)
  *   - FACEBOOK_PAGE_TOKEN  a long-lived Page access token, as a secret:
  *       firebase functions:secrets:set FACEBOOK_PAGE_TOKEN
  *   See the "Posting to Zebron's Facebook Page" knowledge article.
@@ -29,7 +29,7 @@ import { requirePlatformAdministrator } from "./platform-admin-authorization";
 const REGION = "us-central1";
 const GRAPH_VERSION = "v26.0";
 const FACEBOOK_PAGE_TOKEN = defineSecret("FACEBOOK_PAGE_TOKEN");
-const FACEBOOK_PAGE_ID = defineString("FACEBOOK_PAGE_ID", { default: "61597012106867" });
+const FACEBOOK_PAGE_ID = defineString("FACEBOOK_PAGE_ID", { default: "1555460244308752" });
 
 const text = (value: unknown, max: number) => (typeof value === "string" ? value.trim().slice(0, max) : "");
 
