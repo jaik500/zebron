@@ -95,7 +95,7 @@ const APPLICATIONS = {
 
   content: {
     name: 'Content',
-    featureDirectories: ['admin/pages/content-operations', 'admin/pages/ai-content'],
+    featureDirectories: ['admin/pages/ai-content'],
   },
 
   knowledge: {

@@ -276,17 +276,6 @@ const CARDS: Omit<ConfigurationFeature, 'applicationName'>[] = [
     keywords: ['tax', 'pay', 'rates', 'withholding'],
   },
   {
-    key: 'content-operations',
-    applicationKey: 'content',
-    name: 'Content & operations',
-    description:
-      'Content, milestones, captures and ideas.',
-    icon: 'article',
-    type: 'settings',
-    route: '/admin/content-operations',
-    keywords: ['content', 'milestones', 'ideas'],
-  },
-  {
     key: 'ai-content',
     applicationKey: 'content',
     name: 'AI & content checks',

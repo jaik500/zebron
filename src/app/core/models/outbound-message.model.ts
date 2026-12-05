@@ -48,4 +48,7 @@ export interface OutboundMessage {
 
   /** Time the email was recorded as sent. */
   createdAt: Timestamp;
+
+  /** Starred as important: listed under Important on the Sent page. */
+  starred?: boolean;
 }

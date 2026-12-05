@@ -620,7 +620,14 @@ export const receiveInboundEmail = onRequest(
         message,
         html: receivedEmail.html ?? "",
         headers: receivedEmail.headers ?? {},
-        attachments: attachments ?? [],
+        // The file list only (Resend's download links expire; a fresh one
+        // comes from getMailAttachmentUrl, mail-attachments.ts).
+        attachments: (attachments?.data ?? []).map((file) => ({
+          id: file.id,
+          filename: file.filename ?? "",
+          content_type: file.content_type ?? "",
+          size: file.size ?? 0,
+        })),
  
         // The mailbox UIs use "new", "read" and "archived".
         status: "new",

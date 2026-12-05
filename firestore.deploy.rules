@@ -3027,7 +3027,7 @@ allow create: if false;
 allow update: if isPlatformAdmin()
 && request.resource.data.diff(resource.data)
 .affectedKeys()
-.hasOnly(["status", "read", "archived", "updatedAt", "readAt", "archivedAt"]);
+.hasOnly(["status", "read", "archived", "updatedAt", "readAt", "archivedAt", "starred"]);
 allow delete: if isPlatformAdmin();
 match /replies/{replyId} {
 allow get, list: if isPlatformAdmin();
@@ -4645,8 +4645,9 @@ allow get, list: if isCurrentUser(userId)
 allow write: if false;
 }
 match /outboundMessages/{messageId} {
-allow get, list: if isPlatformAdmin();
-allow create, update, delete: if false;
+allow get, list, delete: if isPlatformAdmin();
+allow update: if isPlatformAdmin()
+&& request.resource.data.diff(resource.data).affectedKeys().hasOnly(["starred", "updatedAt"]);
 }
 function hasActiveBusinessOperations(organizationId) {
 let entitlementPath =

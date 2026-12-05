@@ -26,7 +26,7 @@ import { AuthService } from '../../../core/services/auth.service';
 import { firebaseFunctions } from '../../../core/services/firebase-config';
 import { PageTitleService } from '../../../core/services/page-title.service';
 import { PartnerAccessService } from '../../../core/services/partner-access.service';
-import { MailComposerComponent, MailReaderComponent } from '../../admin/pages/contact/shared/mail-popups';
+import { MailAttachmentsComponent, MailComposerComponent, MailReaderComponent } from '../../admin/pages/contact/shared/mail-popups';
 import { OrganizationContextStore } from '../../organizations/stores/organization-context.store';
 import {
   InboundMailboxMessage,
@@ -131,6 +131,7 @@ interface ListItem {
     MatMenuModule,
     MatSelectModule,
     MailReaderComponent,
+    MailAttachmentsComponent,
     MailComposerComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -851,20 +852,12 @@ interface ListItem {
 
     <!-- Attachments (both views) -->
     <ng-template #attachmentList let-message>
-      @if (message.attachments.length) {
-        <div class="mt-5 border-t border-slate-100 pt-4">
-          <p class="text-xs font-medium text-slate-500">{{ 'Attachments' | t }}</p>
-          <ul class="mt-2 flex flex-wrap gap-2">
-            @for (file of message.attachments; track $index) {
-              <li class="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2 py-1 text-xs text-slate-700">
-                <mat-icon class="!h-4 !w-4 !text-base">attach_file</mat-icon>
-                {{ file.filename || ('Attachment' | t) }}
-              </li>
-            }
-          </ul>
-          <p class="mt-2 text-xs text-slate-500">{{ 'Attachments are listed but not stored. Ask the sender to share files by link.' | t }}</p>
-        </div>
-      }
+      <app-mail-attachments
+        [attachments]="message.attachments"
+        [messageId]="message.id"
+        [organizationId]="organizationId"
+        [mailboxId]="mailboxId()"
+      />
     </ng-template>
 
     <!-- =========================================================

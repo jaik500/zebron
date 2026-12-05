@@ -39,6 +39,15 @@ export interface ContactMessage {
 
   mailboxName?: string;
 
+  /** HTML version of an email (email messages only); `message` is the text. */
+  html?: string;
+
+  /** Files of a received email ({ id, filename, content_type, size }[]; older messages: { data: [...] }). */
+  attachments?: unknown;
+
+  /** Starred as important: listed under Important (admin Mailbox). */
+  starred?: boolean;
+
   /** Addresses the email was sent to (email messages only). */
   to?: string[];
 

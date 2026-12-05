@@ -504,6 +504,21 @@ export const ContactStore = signalStore(
 
 
         // ======================================================
+        // STAR (Important)
+        // ======================================================
+
+        async setStarred(messageId: string, starred: boolean): Promise<void> {
+          await contactMessageService.setStarred(messageId, starred);
+          const star = <T extends { id: string }>(message: T): T =>
+            message.id === messageId ? { ...message, starred } : message;
+          patchState(store, {
+            messages: store.messages().map(star),
+            selectedMessage: store.selectedMessage() ? star(store.selectedMessage()!) : null,
+          });
+        },
+
+
+        // ======================================================
         // DELETE
         // ======================================================
 

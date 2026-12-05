@@ -59,97 +59,69 @@ const JOBS_PAGE_SIZE = 100;
   ],
 
   template: `
-    <main class="mt-16 min-h-screen bg-gray-50 mt-16">
+    <main class="mt-16 min-h-screen bg-gray-50">
       <h1 class="sr-only">Job management</h1>
 
-      <div class="mx-auto max-w-7xl space-y-4 px-4 py-4 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-7xl space-y-3 px-2 py-2 sm:px-6 sm:py-4 lg:px-8">
         <!-- =====================================================
              JOB MANAGEMENT NAVIGATION
         ====================================================== -->
 
-        <section class="rounded-xl border border-gray-200 bg-white p-2 shadow-sm">
-          <nav class="flex flex-wrap items-center gap-2" aria-label="Job management sections">
-            <button
-              type="button"
-              (click)="setActiveTab('jobs')"
-              [attr.aria-current]="activeTab() === 'jobs' ? 'page' : null"
-              [class]="
-                'inline-flex h-10 items-center gap-2 rounded-lg px-4 text-sm font-semibold transition ' +
-                (activeTab() === 'jobs'
-                  ? 'bg-[#007979] text-white shadow-sm'
-                  : 'text-gray-600 hover:bg-gray-100')
-              "
-            >
-              <mat-icon class="!h-5 !w-5 !text-[20px]"> work </mat-icon>
-              All Jobs
-
-              <span
-                class="rounded-full px-2 py-0.5 text-xs"
-                [class]="
-                  activeTab() === 'jobs' ? 'bg-white/20 text-white' : 'bg-gray-100 text-gray-600'
-                "
+        <section class="rounded-xl border border-gray-200 bg-white p-1.5 shadow-sm sm:p-2">
+          <nav class="flex flex-nowrap items-center gap-1.5 sm:gap-2" aria-label="Job management sections">
+            @if (activeTab() === 'jobs') {
+              <h2
+                class="inline-flex h-9 min-w-0 items-center gap-2 rounded-lg bg-[#007979] px-3 text-sm font-semibold text-white shadow-sm"
               >
-                {{ jobs().length }}
-              </span>
-            </button>
-
-            <button
-              type="button"
-              (click)="setActiveTab('providers')"
-              [attr.aria-current]="activeTab() === 'providers' ? 'page' : null"
-              [class]="
-                'inline-flex h-10 items-center gap-2 rounded-lg px-4 text-sm font-semibold transition ' +
-                (activeTab() === 'providers'
-                  ? 'bg-[#007979] text-white shadow-sm'
-                  : 'text-gray-600 hover:bg-gray-100')
-              "
-            >
-              <mat-icon class="!h-5 !w-5 !text-[20px]"> cloud_sync </mat-icon>
-
-              Job Providers
-
-              <span
-                class="rounded-full px-2 py-0.5 text-xs"
-                [class]="
-                  activeTab() === 'providers'
-                    ? 'bg-white/20 text-white'
-                    : 'bg-gray-100 text-gray-600'
-                "
+                <mat-icon class="!h-5 !w-5 shrink-0 !text-[20px]" aria-hidden="true">work</mat-icon>
+                <span class="truncate">All Jobs</span>
+                <span class="rounded-full bg-white/20 px-2 py-0.5 text-xs">{{ jobs().length }}</span>
+              </h2>
+            } @else {
+              <button
+                type="button"
+                (click)="setActiveTab('jobs')"
+                class="inline-flex h-9 shrink-0 items-center gap-1 rounded-lg px-2 text-sm font-medium text-gray-600 hover:bg-gray-100"
+                aria-label="Back to all jobs"
               >
-                External
-              </span>
-            </button>
+                <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">arrow_back</mat-icon>
+                <span class="hidden sm:inline">All Jobs</span>
+              </button>
+              <h2
+                class="inline-flex h-9 min-w-0 items-center gap-2 rounded-lg bg-[#007979] px-3 text-sm font-semibold text-white shadow-sm"
+              >
+                <mat-icon class="!h-5 !w-5 shrink-0 !text-[20px]" aria-hidden="true">cloud_sync</mat-icon>
+                <span class="truncate">Job Providers</span>
+              </h2>
+            }
 
-            <!-- Push action controls to the far right on desktop -->
-            <span class="hidden flex-1 sm:block"></span>
+            <span class="flex-1"></span>
 
-            <div class="hidden sm:block">
-              <app-admin-layout-switch [state]="viewState" />
-            </div>
+            @if (activeTab() === 'jobs') {
+              <div class="hidden md:block">
+                <app-admin-layout-switch [state]="viewState" />
+              </div>
 
-            <span class="flex-1 sm:hidden"></span>
-
-            <button
-              type="button"
-              (click)="importOpen.set(!importOpen())"
-              [attr.aria-expanded]="importOpen()"
-              class="hidden h-10 items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 text-sm font-medium text-gray-700 transition hover:border-[#007979] hover:text-[#007979] sm:inline-flex"
-            >
-              <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true"> upload_file </mat-icon>
-
-              Import CSV
-            </button>
+              <button
+                type="button"
+                (click)="importOpen.set(!importOpen())"
+                [attr.aria-expanded]="importOpen()"
+                class="hidden h-9 shrink-0 items-center gap-1.5 rounded-lg border border-gray-300 bg-white px-3 text-sm font-medium text-gray-700 transition hover:border-[#007979] hover:text-[#007979] md:inline-flex"
+              >
+                <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">upload_file</mat-icon>
+                Import CSV
+              </button>
+            }
 
             <!-- Add job -->
-
             <a
               href="/admin/jobs/new"
               (click)="startCreate($event)"
-              class="inline-flex h-10 items-center gap-1.5 rounded-lg bg-[#007979] px-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#006666]"
+              aria-label="Add job"
+              class="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg bg-[#007979] px-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#006666] sm:px-3"
             >
-              <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true"> add </mat-icon>
-
-              <span>Add job</span>
+              <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">add</mat-icon>
+              <span class="hidden sm:inline">Add job</span>
             </a>
 
             <!-- More options -->
@@ -159,7 +131,7 @@ const JOBS_PAGE_SIZE = 100;
               type="button"
               [matMenuTriggerFor]="pageMenu"
               aria-label="More options"
-              class="!text-gray-600"
+              class="shrink-0 !text-gray-600"
             >
               <mat-icon>more_vert</mat-icon>
             </button>
@@ -196,7 +168,19 @@ const JOBS_PAGE_SIZE = 100;
               <mat-divider></mat-divider>
 
               <!-- Job management -->
-              <button mat-menu-item type="button" (click)="importOpen.set(true)">
+              @if (activeTab() === 'jobs') {
+                <button mat-menu-item type="button" (click)="setActiveTab('providers')">
+                  <mat-icon>cloud_sync</mat-icon>
+                  <span>Job providers</span>
+                </button>
+              } @else {
+                <button mat-menu-item type="button" (click)="setActiveTab('jobs')">
+                  <mat-icon>work</mat-icon>
+                  <span>All jobs</span>
+                </button>
+              }
+
+              <button mat-menu-item type="button" (click)="setActiveTab('jobs'); importOpen.set(true)">
                 <mat-icon>upload_file</mat-icon>
                 <span>Import jobs (CSV)</span>
               </button>
@@ -249,14 +233,10 @@ const JOBS_PAGE_SIZE = 100;
         ====================================================== -->
 
         @if (activeTab() === 'providers') {
-          <section class="space-y-4">
-            <div>
-              <h2 class="text-xl font-bold text-[#032D42]">Job Provider Management</h2>
-
-              <p class="mt-1 text-sm text-gray-500">
-                Monitor external job sources, API connections, and job synchronization.
-              </p>
-            </div>
+          <section class="space-y-3">
+            <p class="text-sm text-gray-500">
+              External job sources, API connections and job synchronization.
+            </p>
 
             <app-job-providers />
           </section>
@@ -269,7 +249,7 @@ const JOBS_PAGE_SIZE = 100;
         @if (activeTab() === 'jobs') {
           <!-- ================= Toolbar ================= -->
 
-          <section class="rounded-xl border border-gray-200 bg-white p-3 shadow-sm sm:p-4">
+          <section class="rounded-xl border border-gray-200 bg-white p-2 shadow-sm sm:p-3">
             <div class="flex flex-wrap items-center gap-2">
               <!-- Mobile search -->
 
@@ -280,7 +260,7 @@ const JOBS_PAGE_SIZE = 100;
                 aria-controls="admin-job-search"
                 [attr.aria-label]="searchShown() ? 'Hide search' : 'Search jobs'"
                 [class]="
-                  'inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border transition sm:hidden ' +
+                  'inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition sm:hidden ' +
                   (searchShown()
                     ? 'border-[#007979] bg-[#007979]/10 text-[#007979]'
                     : 'border-gray-200 text-gray-600')
@@ -311,16 +291,14 @@ const JOBS_PAGE_SIZE = 100;
                   (keydown.escape)="clearSearch()"
                   placeholder="Search title, employer, skill, place…"
                   aria-label="Search jobs"
-                  class="h-10 w-full rounded-lg border border-gray-200 bg-white pl-10 pr-3 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-[#007979] focus:ring-4 focus:ring-[#007979]/15"
+                  class="h-9 w-full rounded-lg border border-gray-200 bg-white pl-10 pr-3 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-[#007979] focus:ring-4 focus:ring-[#007979]/15"
                 />
               </div>
 
-              <span class="flex-1 sm:hidden"></span>
-
               <!-- ================= Other filters ================= -->
 
-              <div class="mt-2 flex flex-wrap items-center gap-2">
-                <div class="flex min-w-0 basis-full items-center gap-2 sm:basis-auto">
+              <div class="flex min-w-0 flex-1 items-center gap-2 sm:flex-none">
+                <div class="flex min-w-0 flex-1 items-center gap-1.5 sm:flex-none sm:gap-2">
                   <label class="sr-only" for="job-type-filter"> Job type </label>
 
                   <select
@@ -379,7 +357,7 @@ const JOBS_PAGE_SIZE = 100;
                     placeholder="City"
                     [class]="
                       pill(locationFilter()) +
-                      ' min-w-0 flex-1 !pr-3 placeholder:text-gray-400 sm:w-44 sm:flex-none'
+                      ' w-20 min-w-0 shrink-0 !pr-2 placeholder:text-gray-400 sm:w-44 sm:!pr-3'
                     "
                   />
                 </div>
@@ -397,15 +375,12 @@ const JOBS_PAGE_SIZE = 100;
                 }
               </div>
 
-              <!-- Add job -->
-
-              <!-- More options -->
             </div>
 
             <!-- ================= Status chips ================= -->
 
             <div
-              class="mt-3 flex flex-wrap items-center gap-1.5"
+              class="mt-2 flex flex-wrap items-center gap-1.5"
               role="group"
               aria-label="Filter by status"
             >
@@ -987,7 +962,7 @@ export class JobAdminComponent implements OnInit {
 
   protected pill(value: string): string {
     return (
-      'h-8 rounded-full border py-0 pl-3 pr-8 text-sm focus:outline-none focus:ring-2 focus:ring-[#007979]/40 ' +
+      'h-8 truncate whitespace-nowrap rounded-full border py-0 pl-2.5 pr-7 text-sm focus:outline-none sm:pl-3 sm:pr-8 focus:ring-2 focus:ring-[#007979]/40 ' +
       (value
         ? 'border-[#007979] bg-[#007979]/10 font-medium text-[#007979]'
         : 'border-gray-300 bg-white text-gray-700')

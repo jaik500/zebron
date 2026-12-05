@@ -2773,6 +2773,8 @@ export {
 } from "./organization-messages";
 export { deleteChatMessage, forwardChatMessage } from "./chat-message-actions";
 export { getMemberCommunityComments } from "./member-activity";
+export { getFollowCounts } from "./follow-counts";
+export { getMailAttachmentUrl } from "./mail-attachments";
 export {
   bookAppointment,
   cancelManagedAppointment,

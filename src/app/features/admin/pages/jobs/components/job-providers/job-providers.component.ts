@@ -319,13 +319,6 @@ interface USAJOBSSyncResponse {
 })
 export class JobProvidersComponent {
 
-  /**
-   * Deployed Firebase HTTP function.
-   *
-   * This is the Cloud Run URL for verifyUsajobsCredentials.
-   */
-  private readonly usaJobsVerificationUrl =
-    'https://verifyusajobscredentials-m5xx6al62a-uc.a.run.app';
 
   providers = signal<JobProvider[]>([
     {
@@ -404,30 +397,23 @@ export class JobProvidersComponent {
 
     try {
 
-      const response = await fetch(
-        this.usaJobsVerificationUrl,
-        {
-          method: 'GET',
-          headers: {
-            Accept: 'application/json'
-          },
-          cache: 'no-store'
-        }
+      // Callable, platform administrators only (functions/src/job-aggregation/verify-usajobs.ts).
+      const verify = httpsCallable<void, USAJOBSVerificationResponse>(
+        firebaseFunctions,
+        'verifyUsajobsCredentials',
       );
-
-      const result =
-        await response.json() as USAJOBSVerificationResponse;
+      const result = (await verify()).data;
 
       const checkedAt = new Date();
 
-      if (!response.ok || !result.success) {
+      if (!result.success) {
 
         this.updateProvider(provider.id, {
           status: 'error',
           lastCheckedAt: checkedAt,
           lastError:
             result.message ||
-            `USAJOBS verification failed. HTTP ${response.status}.`,
+            `USAJOBS verification failed${result.httpStatus ? ` (HTTP ${result.httpStatus})` : ''}.`,
           lastMessage: undefined,
           returnedResults: result.returnedResults,
           availableResults: result.availableResults
@@ -464,7 +450,7 @@ export class JobProvidersComponent {
         status: 'error',
         lastCheckedAt: new Date(),
         lastError:
-          `${errorMessage}. Check the function CORS configuration and network connectivity.`,
+          `${errorMessage}. Check that you are signed in as a platform administrator and that verifyUsajobsCredentials is deployed.`,
         lastMessage: undefined
       });
 

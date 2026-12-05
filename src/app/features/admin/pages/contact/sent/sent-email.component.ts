@@ -200,16 +200,30 @@ import { MailComposerComponent, MailReaderComponent } from '../shared/mail-popup
                   <mat-icon class="!m-0 !h-[18px] !w-[18px] !text-[18px]">inbox</mat-icon>
                   {{ 'Inbox' | t }}
                 </a>
-                <span
-                  class="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#007979]/10 px-3 text-sm font-semibold text-[#006666]"
-                  aria-current="page"
+                <button
+                  type="button"
+                  (click)="setFolder('sent')"
+                  [attr.aria-pressed]="folder() === 'sent'"
+                  [class]="'inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-sm transition ' + (folder() === 'sent' ? 'bg-[#007979]/10 font-semibold text-[#006666]' : 'font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900')"
                 >
                   <mat-icon class="!m-0 !h-[18px] !w-[18px] !text-[18px]">send</mat-icon>
-                  Sent
+                  {{ 'Sent' | t }}
                   @if (messages().length) {
                     <span class="rounded-full bg-slate-100 px-1.5 text-[11px] font-semibold leading-[18px] text-slate-600">{{ messages().length }}</span>
                   }
-                </span>
+                </button>
+                <button
+                  type="button"
+                  (click)="setFolder('important')"
+                  [attr.aria-pressed]="folder() === 'important'"
+                  [class]="'inline-flex h-8 items-center gap-1.5 rounded-lg px-3 text-sm transition ' + (folder() === 'important' ? 'bg-[#007979]/10 font-semibold text-[#006666]' : 'font-medium text-slate-600 hover:bg-slate-100 hover:text-slate-900')"
+                >
+                  <mat-icon class="!m-0 !h-[18px] !w-[18px] !text-[18px]">star</mat-icon>
+                  {{ 'Important' | t }}
+                  @if (importantCount()) {
+                    <span class="rounded-full bg-slate-100 px-1.5 text-[11px] font-semibold leading-[18px] text-slate-600">{{ importantCount() }}</span>
+                  }
+                </button>
               </nav>
               }
             </div>
@@ -229,10 +243,12 @@ import { MailComposerComponent, MailReaderComponent } from '../shared/mail-popup
               <div class="px-6 py-12 text-center">
                 <mat-icon class="!h-10 !w-10 !text-[40px] text-slate-300">{{ searchQuery() ? 'search_off' : 'send' }}</mat-icon>
                 <p class="mt-2 text-sm font-semibold text-slate-900">
-                  {{ (searchQuery() ? 'No sent emails match your search' : 'No sent emails yet') | t }}
+                  {{ (searchQuery() ? 'No sent emails match your search' : folder() === 'important' ? 'No important sent emails' : 'No sent emails yet') | t }}
                 </p>
                 @if (searchQuery()) {
                   <button type="button" (click)="setSearch('')" class="mt-2 text-sm font-medium text-[#007979] hover:underline">{{ 'Clear search' | t }}</button>
+                } @else if (folder() === 'important') {
+                  <p class="mt-1 text-xs text-slate-500">{{ 'Star a sent email to keep it here.' | t }}</p>
                 } @else {
                   <p class="mt-1 text-xs text-slate-500">{{ 'Replies, forwards and new emails you send appear here.' | t }}</p>
                 }
@@ -256,8 +272,17 @@ import { MailComposerComponent, MailReaderComponent } from '../shared/mail-popup
                       />
                     </label>
 
-                    <!-- Same spacing as the Inbox's new-message dot -->
-                    <span class="-ml-1 h-1.5 w-1.5 shrink-0 max-sm:hidden" aria-hidden="true"></span>
+                    <!-- Important -->
+                    <button
+                      type="button"
+                      (click)="$event.stopPropagation(); setStarred(message, !message.starred)"
+                      [attr.aria-pressed]="!!message.starred"
+                      [class]="'-mx-1 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md transition hover:bg-slate-200/60 ' + (message.starred ? 'text-amber-500' : 'text-slate-300 hover:text-slate-500')"
+                      [attr.aria-label]="(message.starred ? 'Remove from Important' : 'Mark as important') | t"
+                      [title]="(message.starred ? 'Remove from Important' : 'Mark as important') | t"
+                    >
+                      <mat-icon class="!m-0 !h-[18px] !w-[18px] !text-[18px]">{{ message.starred ? 'star' : 'star_border' }}</mat-icon>
+                    </button>
 
                     <div class="min-w-0 flex-1 sm:flex sm:items-center sm:gap-3">
                       <div class="flex items-center justify-between gap-2 sm:w-48 sm:shrink-0">
@@ -353,6 +378,9 @@ import { MailComposerComponent, MailReaderComponent } from '../shared/mail-popup
         [to]="msg.to || ''"
         [date]="formatDate(msg.createdAt)"
         [body]="msg.message || ''"
+        [showStar]="true"
+        [starred]="!!msg.starred"
+        (star)="setStarred(msg, $event)"
         [badge]="getMessageTypeLabel(msg)"
         badgeTone="neutral"
         printLabel="Sent email"
@@ -440,6 +468,30 @@ export class SentEmailComponent
   readonly messages =
     signal<OutboundMessage[]>([]);
 
+  /** Sent (all) or Important (starred). */
+  readonly folder = signal<'sent' | 'important'>('sent');
+
+  readonly importantCount = computed(() => this.messages().filter((message) => message.starred).length);
+
+  setFolder(folder: 'sent' | 'important'): void {
+    this.folder.set(folder);
+    this.visibleCount.set(this.pageSize);
+  }
+
+  /** Star or unstar a sent email; starred ones are listed under Important. */
+  async setStarred(message: OutboundMessage, starred: boolean): Promise<void> {
+    if (!message.id) return;
+    const star = (m: OutboundMessage): OutboundMessage => (m.id === message.id ? { ...m, starred } : m);
+    try {
+      await this.outboundMessageService.setStarred(message.id, starred);
+      this.messages.update((messages) => messages.map(star));
+      this.selectedMessage.update((selected) => (selected ? star(selected) : selected));
+    } catch (error) {
+      console.error('[SentEmail] Starring failed:', error);
+      this.error.set('The email could not be updated. Please try again.');
+    }
+  }
+
   /**
    * Current search text.
    */
@@ -461,11 +513,15 @@ export class SentEmailComponent
           .trim()
           .toLowerCase();
 
+      const shown = this.folder() === 'important'
+        ? this.messages().filter((message) => message.starred)
+        : this.messages();
+
       if (!search) {
-        return this.messages();
+        return shown;
       }
 
-      return this.messages().filter(
+      return shown.filter(
         (message) =>
           message.from
             ?.toLowerCase()

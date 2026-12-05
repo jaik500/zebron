@@ -621,37 +621,6 @@ interface AdminDashboardCard {
                       </svg>
                     }
 
-                    @case ('content-operations') {
-                      <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="1.8"
-                        class="h-6 w-6"
-                      >
-                        <path
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          d="M6 3.75h8.25L19 8.5v11.75H6a2 2 0 0 1-2-2V5.75a2 2 0 0 1 2-2Z"
-                        />
-
-                        <path
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          d="M14 3.75V8.5h4.75"
-                        />
-
-                        <path
-                          stroke-linecap="round"
-                          stroke-linejoin="round"
-                          d="m10 12 4 2.5-4 2.5v-5Z"
-                        />
-
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M8 20.25h8" />
-                      </svg>
-                    }
-
                     @case ('users') {
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
@@ -1199,14 +1168,6 @@ export class AdminDashboardComponent {
       route: '/community',
       actionLabel: 'Manage community',
       icon: 'community',
-    },
-
-    {
-      title: 'Content & Operations',
-      description: 'Manage content, development captures, tools, and operational resources.',
-      route: '/admin/content-operations',
-      actionLabel: 'Manage',
-      icon: 'content-operations',
     },
 
     {

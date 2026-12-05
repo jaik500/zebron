@@ -8,6 +8,8 @@ import {
   getDocs,
   orderBy,
   query,
+  serverTimestamp,
+  updateDoc,
 } from 'firebase/firestore';
 
 import { firestore } from './firebase-config';
@@ -77,6 +79,14 @@ export class OutboundMessageService {
 
     return this.getAllOutboundMessages();
 
+  }
+
+  /** Star or unstar a sent email (Important on the Sent page). */
+  async setStarred(messageId: string, starred: boolean): Promise<void> {
+    await updateDoc(doc(firestore, 'outboundMessages', messageId), {
+      starred,
+      updatedAt: serverTimestamp(),
+    });
   }
 
   /**

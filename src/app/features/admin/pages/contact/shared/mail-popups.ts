@@ -5,6 +5,9 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
 
+import { httpsCallable } from 'firebase/functions';
+
+import { firebaseFunctions } from '../../../../../core/services/firebase-config';
 import { I18nService } from '../../../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../../../core/i18n/translate.pipe';
 
@@ -34,6 +37,153 @@ const BADGE_CLASSES: Record<MailBadgeTone, string> = {
 // READER
 // =====================================================================
 
+/** One file of a received email (stored by receiveInboundEmail). */
+export interface MailAttachment {
+  id?: string;
+  filename?: string;
+  content_type?: string;
+  size?: number;
+}
+
+/**
+ * The files attached to a received email. Clicking one asks
+ * getMailAttachmentUrl (functions/src/mail-attachments.ts) for a fresh link
+ * and opens it in a new tab: the browser shows it (PDF, images, text) or
+ * downloads it.
+ */
+@Component({
+  selector: 'app-mail-attachments',
+  standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [MatIconModule, TranslatePipe],
+  template: `
+    @if (files().length) {
+      <div class="mt-5 border-t border-slate-100 pt-4">
+        <p class="text-xs font-medium text-slate-500">{{ 'Attachments' | t }} ({{ files().length }})</p>
+        <ul class="mt-2 flex flex-wrap gap-2">
+          @for (file of files(); track $index) {
+            <li>
+              <button
+                type="button"
+                (click)="open(file)"
+                [disabled]="!file.id || opening() === file.id"
+                class="inline-flex max-w-72 items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-left text-xs text-slate-700 transition hover:border-[#007979] hover:text-[#007979] disabled:opacity-60"
+                [title]="'Open or download {0}' | t: [file.filename || 'attachment']"
+              >
+                <mat-icon class="!h-4 !w-4 shrink-0 !text-base">{{ opening() === file.id ? 'hourglass_top' : icon(file) }}</mat-icon>
+                <span class="truncate">{{ file.filename || ('Attachment' | t) }}</span>
+                @if (file.size) {
+                  <span class="shrink-0 text-slate-400">{{ size(file.size) }}</span>
+                }
+              </button>
+            </li>
+          }
+        </ul>
+        @if (error()) {
+          <p class="mt-2 text-xs text-red-600" role="alert">{{ error()! | t }}</p>
+        }
+      </div>
+    }
+  `,
+})
+export class MailAttachmentsComponent {
+  readonly attachments = input<unknown>([]);
+  readonly messageId = input.required<string>();
+  /** Organization mailbox only; empty for the platform mailbox. */
+  readonly organizationId = input('');
+  readonly mailboxId = input('main');
+
+  protected readonly opening = signal<string | null>(null);
+  protected readonly error = signal<string | null>(null);
+
+  protected readonly files = computed<MailAttachment[]>(() => {
+    const value = this.attachments();
+    if (Array.isArray(value)) return value;
+    const data = (value as { data?: unknown } | null)?.data;
+    return Array.isArray(data) ? data : [];
+  });
+
+  protected icon(file: MailAttachment): string {
+    const type = file.content_type ?? '';
+    if (type.startsWith('image/')) return 'image';
+    if (type === 'application/pdf') return 'picture_as_pdf';
+    return 'attach_file';
+  }
+
+  protected size(bytes: number): string {
+    if (bytes < 1024) return `${bytes} B`;
+    if (bytes < 1024 * 1024) return `${Math.round(bytes / 1024)} KB`;
+    return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
+  }
+
+  async open(file: MailAttachment): Promise<void> {
+    if (!file.id || typeof window === 'undefined') return;
+    this.error.set(null);
+    this.opening.set(file.id);
+    // Open the tab now, while the click still counts, then point it at the file.
+    const tab = window.open('', '_blank');
+    try {
+      const call = httpsCallable<
+        { messageId: string; attachmentId: string; organizationId?: string; mailboxId?: string },
+        { url: string }
+      >(firebaseFunctions, 'getMailAttachmentUrl');
+      const { url } = (
+        await call({
+          messageId: this.messageId(),
+          attachmentId: file.id,
+          ...(this.organizationId() ? { organizationId: this.organizationId(), mailboxId: this.mailboxId() } : {}),
+        })
+      ).data;
+      if (tab) {
+        tab.opener = null;
+        tab.location.href = url;
+      } else {
+        window.location.assign(url);
+      }
+    } catch (error) {
+      tab?.close();
+      console.error('[MailAttachments] Opening failed:', error);
+      const message = (error as { message?: string })?.message;
+      this.error.set(message && !message.startsWith('internal') ? message : 'The attachment could not be opened. Please try again.');
+    } finally {
+      this.opening.set(null);
+    }
+  }
+}
+
+/** A message body that is HTML rather than text. */
+const LOOKS_LIKE_HTML = /<(html|body|div|p|br|a|b|strong|em|table|span)\b[^>]*>/i;
+
+/**
+ * The HTML to show for an email: its html field, or the body when the body is
+ * itself HTML (emails with only an HTML part store it as the message).
+ */
+export function emailHtml(html: string | undefined, body: string | undefined): string {
+  const h = (html ?? '').trim();
+  if (h) return h;
+  const text = (body ?? '').trim();
+  return LOOKS_LIKE_HTML.test(text) ? text : '';
+}
+
+/** The document for the sandboxed email frame: readable styles, links open in a new tab. */
+export function emailFrameDocument(html: string): string {
+  return (
+    '<base target="_blank"><style>body{font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:15px;line-height:1.6;color:#1e293b;margin:12px;word-wrap:break-word}a{color:#007979}img{max-width:100%;height:auto}</style>' +
+    html
+  );
+}
+
+/** A body as text: unchanged when it is text, the text of the HTML when it is HTML. */
+export function emailPlainText(body: string | undefined): string {
+  const value = body ?? '';
+  if (!LOOKS_LIKE_HTML.test(value) || typeof DOMParser === 'undefined') return value;
+  const text = new DOMParser().parseFromString(
+    value.replace(/<br\s*\/?>/gi, '\n').replace(/<\/(p|div|tr|h[1-6]|li)>/gi, '$&\n'),
+    'text/html',
+  ).body.textContent;
+  return (text ?? value).replace(/\n{3,}/g, '\n\n').trim();
+}
+
 @Component({
   selector: 'app-mail-reader',
   standalone: true,
@@ -42,11 +192,11 @@ const BADGE_CLASSES: Record<MailBadgeTone, string> = {
   imports: [MatIconModule, TranslatePipe],
   template: `
     <div
-      class="fixed inset-0 z-50 flex items-stretch justify-center bg-slate-900/60 backdrop-blur-[2px] sm:items-center sm:p-6"
+      [class]="'fixed inset-0 z-50 flex items-stretch justify-center bg-slate-900/60 backdrop-blur-[2px] ' + (maximized() ? '' : 'sm:items-center sm:p-6')"
       (click)="closed.emit()"
     >
       <section
-        class="flex h-[100dvh] w-full max-w-4xl flex-col overflow-hidden bg-white shadow-2xl sm:h-[88vh] sm:rounded-2xl"
+        [class]="'flex h-[100dvh] w-full flex-col overflow-hidden bg-white shadow-2xl ' + (maximized() ? '' : 'max-w-4xl sm:h-[88vh] sm:rounded-2xl')"
         role="dialog"
         aria-modal="true"
         aria-labelledby="mail-reader-subject"
@@ -87,6 +237,14 @@ const BADGE_CLASSES: Record<MailBadgeTone, string> = {
           }
 
           <div class="ml-auto flex items-center gap-1">
+            @if (showStar()) {
+              <button type="button" (click)="star.emit(!starred())" [attr.aria-pressed]="starred()" class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-white/90 transition hover:bg-white/15 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60" [attr.aria-label]="(starred() ? 'Remove from Important' : 'Mark as important') | t" [title]="(starred() ? 'Remove from Important' : 'Mark as important') | t">
+                <mat-icon [class]="'!m-0 !h-[18px] !w-[18px] !text-[18px] ' + (starred() ? '!text-amber-300' : '')">{{ starred() ? 'star' : 'star_border' }}</mat-icon>
+              </button>
+            }
+            <button type="button" (click)="maximized.set(!maximized())" [attr.aria-pressed]="maximized()" class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-white/90 transition hover:bg-white/15 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60" [attr.aria-label]="(maximized() ? 'Exit full screen' : 'Full screen') | t" [title]="(maximized() ? 'Exit full screen' : 'Full screen') | t">
+              <mat-icon class="!m-0 !h-[18px] !w-[18px] !text-[18px]">{{ maximized() ? 'close_fullscreen' : 'open_in_full' }}</mat-icon>
+            </button>
             <button type="button" (click)="print()" class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-white/90 transition hover:bg-white/15 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60" [attr.aria-label]="'Print' | t" [title]="'Print' | t">
               <mat-icon class="!m-0 !h-[18px] !w-[18px] !text-[18px]">print</mat-icon>
             </button>
@@ -98,7 +256,7 @@ const BADGE_CLASSES: Record<MailBadgeTone, string> = {
 
         <!-- Message -->
         <div class="min-h-0 flex-1 overflow-y-auto">
-          <div class="px-5 pb-8 pt-6 sm:px-10">
+          <div [class]="'px-5 pb-8 pt-6 sm:px-10 ' + (maximized() ? 'mx-auto max-w-6xl' : '')">
             <div class="flex flex-wrap items-start gap-x-3 gap-y-2">
               <h2 id="mail-reader-subject" class="min-w-0 flex-1 break-words text-xl font-semibold leading-snug text-slate-900 sm:text-2xl">
                 {{ subject() || ('(No subject)' | t) }}
@@ -128,24 +286,24 @@ const BADGE_CLASSES: Record<MailBadgeTone, string> = {
               </div>
             </div>
 
-            @if (html()) {
+            @if (htmlContent()) {
               <div class="mt-5 flex gap-1 sm:pl-[52px]" role="group" [attr.aria-label]="'Message format' | t">
                 <button type="button" (click)="formatted.set(true)" [attr.aria-pressed]="formatted()" [class]="formatted() ? 'h-7 rounded-md bg-slate-100 px-2.5 text-xs font-semibold text-slate-900' : 'h-7 rounded-md px-2.5 text-xs font-medium text-slate-500 hover:bg-slate-50'">{{ 'Formatted' | t }}</button>
                 <button type="button" (click)="formatted.set(false)" [attr.aria-pressed]="!formatted()" [class]="formatted() ? 'h-7 rounded-md px-2.5 text-xs font-medium text-slate-500 hover:bg-slate-50' : 'h-7 rounded-md bg-slate-100 px-2.5 text-xs font-semibold text-slate-900'">{{ 'Plain text' | t }}</button>
               </div>
             }
 
-            @if (html() && formatted()) {
-              <!-- Sandboxed: no scripts, no access to this app. -->
+            @if (htmlContent() && formatted()) {
+              <!-- Sandboxed: no scripts and no access to this app; links open in a new tab. -->
               <iframe
                 [title]="'Email content' | t"
-                sandbox=""
+                sandbox="allow-popups allow-popups-to-escape-sandbox"
                 referrerpolicy="no-referrer"
-                class="mt-3 h-[55vh] w-full rounded-lg border border-slate-200 bg-white sm:ml-[52px] sm:w-[calc(100%-52px)]"
-                [srcdoc]="html()"
+                [class]="'mt-3 w-full rounded-lg border border-slate-200 bg-white sm:ml-[52px] sm:w-[calc(100%-52px)] ' + (maximized() ? 'h-[calc(100dvh-16rem)]' : 'h-[55vh]')"
+                [srcdoc]="frameDocument()"
               ></iframe>
             } @else {
-              <div class="mt-6 whitespace-pre-wrap break-words text-[15px] leading-7 text-slate-800 sm:pl-[52px]">{{ body() }}</div>
+              <div class="mt-6 whitespace-pre-wrap break-words text-[15px] leading-7 text-slate-800 sm:pl-[52px]">{{ plainBody() }}</div>
             }
 
             <!-- Extras from the page: attachments, reply status... -->
@@ -208,7 +366,12 @@ export class MailReaderComponent {
   /** Optional HTML version, shown sandboxed with a Formatted / Plain text switch. */
   readonly html = input('');
 
+  /** Star (Important) button in the toolbar. */
+  readonly showStar = input(false);
+  readonly starred = input(false);
+
   readonly closed = output<void>();
+  readonly star = output<boolean>();
   readonly reply = output<void>();
   readonly forward = output<void>();
   readonly archive = output<void>();
@@ -220,6 +383,17 @@ export class MailReaderComponent {
 
   /** Formatted (HTML) view first when the email has one. */
   protected readonly formatted = signal(true);
+
+  /** Full-window view (toolbar button). */
+  protected readonly maximized = signal(false);
+
+  protected readonly htmlContent = computed(() => emailHtml(this.html(), this.body()));
+
+  /** The email in the sandboxed frame, with links opening in a new tab. */
+  protected readonly frameDocument = computed(() => emailFrameDocument(this.htmlContent()));
+
+  /** Text view: the body, or the HTML's text when the body is HTML. */
+  protected readonly plainBody = computed(() => emailPlainText(this.body()));
 
   protected readonly badgeClass = computed(() => BADGE_CLASSES[this.badgeTone()]);
 
@@ -278,7 +452,7 @@ export class MailReaderComponent {
   <div class="band"><strong>ZEBRON</strong><span>${escape(t(this.printLabel()))}</span></div>
   <h1>${escape(this.subject() || t('(No subject)'))}</h1>
   <table>${rows}</table>
-  <div class="body">${escape(this.body())}</div>
+  <div class="body">${escape(this.plainBody())}</div>
   <footer>${escape(t('Printed {0} from the Zebron Mailbox', [printed]))}</footer>
 </body>
 </html>`;

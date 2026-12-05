@@ -7,7 +7,7 @@
  * scripts/generate-application-inventory.mjs
  *
  * Generated at:
- * 2026-11-18T01:53:45.319Z
+ * 2026-12-05T00:39:30.716Z
  */
 
 import type {
@@ -91,19 +91,6 @@ export const GENERATED_APPLICATION_IMPLEMENTATION_MANIFESTS:
         "applicationKey": "core",
         "name": "Organization Service Requests",
         "path": "src/app/features/admin/pages/organizations/organization-service-requests.component.ts",
-        "type": "component",
-        "required": true,
-        "status": "detected",
-        "metadata": {
-          "generated": true,
-          "source": "source-tree"
-        }
-      },
-      {
-        "id": "core.component.admin.pages.qa.qa_admin.component",
-        "applicationKey": "core",
-        "name": "Qa Admin",
-        "path": "src/app/features/admin/pages/qa/qa-admin.component.ts",
         "type": "component",
         "required": true,
         "status": "detected",
@@ -261,6 +248,32 @@ export const GENERATED_APPLICATION_IMPLEMENTATION_MANIFESTS:
         "name": "Home",
         "path": "src/app/features/home/pages/home/home.component.ts",
         "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "core.component.home.reviews.home_reviews.component",
+        "applicationKey": "core",
+        "name": "Home Reviews",
+        "path": "src/app/features/home/reviews/home-reviews.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "core.service.home.reviews.review.service",
+        "applicationKey": "core",
+        "name": "Review",
+        "path": "src/app/features/home/reviews/review.service.ts",
+        "type": "service",
         "required": true,
         "status": "detected",
         "metadata": {
@@ -757,6 +770,19 @@ export const GENERATED_APPLICATION_IMPLEMENTATION_MANIFESTS:
         }
       },
       {
+        "id": "resources.component.admin.pages.resources.resource_reports_panel.component",
+        "applicationKey": "resources",
+        "name": "Resource Reports Panel",
+        "path": "src/app/features/admin/pages/resources/resource-reports-panel.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
         "id": "resources.component.admin.pages.submissions.submission_admin.component",
         "applicationKey": "resources",
         "name": "Submission Admin",
@@ -874,6 +900,19 @@ export const GENERATED_APPLICATION_IMPLEMENTATION_MANIFESTS:
         }
       },
       {
+        "id": "resources.service.resources.resource_report.service",
+        "applicationKey": "resources",
+        "name": "Resource Report",
+        "path": "src/app/features/resources/resource-report.service.ts",
+        "type": "service",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
         "id": "resources.service.resources.resource_topic.service",
         "applicationKey": "resources",
         "name": "Resource Topic",
@@ -959,10 +998,49 @@ export const GENERATED_APPLICATION_IMPLEMENTATION_MANIFESTS:
         }
       },
       {
+        "id": "community.component.community.chat.components.chat_privacy_dialog.chat_privacy_dialog.component",
+        "applicationKey": "community",
+        "name": "Chat Privacy Dialog",
+        "path": "src/app/features/community/chat/components/chat-privacy-dialog/chat-privacy-dialog.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
         "id": "community.component.community.chat.components.chat_window.chat_window.component",
         "applicationKey": "community",
         "name": "Chat Window",
         "path": "src/app/features/community/chat/components/chat-window/chat-window.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "community.component.community.chat.components.forward_message_dialog.forward_message_dialog.component",
+        "applicationKey": "community",
+        "name": "Forward Message Dialog",
+        "path": "src/app/features/community/chat/components/forward-message-dialog/forward-message-dialog.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "community.component.community.chat.components.new_message_dialog.new_message_dialog.component",
+        "applicationKey": "community",
+        "name": "New Message Dialog",
+        "path": "src/app/features/community/chat/components/new-message-dialog/new-message-dialog.component.ts",
         "type": "component",
         "required": true,
         "status": "detected",
@@ -1050,10 +1128,49 @@ export const GENERATED_APPLICATION_IMPLEMENTATION_MANIFESTS:
         }
       },
       {
+        "id": "community.service.community.chat.services.chat_privacy.service",
+        "applicationKey": "community",
+        "name": "Chat Privacy",
+        "path": "src/app/features/community/chat/services/chat-privacy.service.ts",
+        "type": "service",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
         "id": "community.service.community.chat.services.chat.service",
         "applicationKey": "community",
         "name": "Chat",
         "path": "src/app/features/community/chat/services/chat.service.ts",
+        "type": "service",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "community.service.community.chat.services.new_chat.service",
+        "applicationKey": "community",
+        "name": "New Chat",
+        "path": "src/app/features/community/chat/services/new-chat.service.ts",
+        "type": "service",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "community.service.community.chat.services.organization_messaging.service",
+        "applicationKey": "community",
+        "name": "Organization Messaging",
+        "path": "src/app/features/community/chat/services/organization-messaging.service.ts",
         "type": "service",
         "required": true,
         "status": "detected",
@@ -1093,6 +1210,19 @@ export const GENERATED_APPLICATION_IMPLEMENTATION_MANIFESTS:
         "applicationKey": "community",
         "name": "Community Feed",
         "path": "src/app/features/community/components/community-feed/community-feed.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "community.component.community.components.community_outbox.community_outbox.component",
+        "applicationKey": "community",
+        "name": "Community Outbox",
+        "path": "src/app/features/community/components/community-outbox/community-outbox.component.ts",
         "type": "component",
         "required": true,
         "status": "detected",
@@ -1158,6 +1288,84 @@ export const GENERATED_APPLICATION_IMPLEMENTATION_MANIFESTS:
         "applicationKey": "community",
         "name": "Community Trending",
         "path": "src/app/features/community/components/community-trending/community-trending.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "community.component.community.components.member_activity.member_activity.component",
+        "applicationKey": "community",
+        "name": "Member Activity",
+        "path": "src/app/features/community/components/member-activity/member-activity.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "community.service.community.components.post_attachments.community_post_image.service",
+        "applicationKey": "community",
+        "name": "Community Post Image",
+        "path": "src/app/features/community/components/post-attachments/community-post-image.service.ts",
+        "type": "service",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "community.component.community.components.post_attachments.post_big_text.component",
+        "applicationKey": "community",
+        "name": "Post Big Text",
+        "path": "src/app/features/community/components/post-attachments/post-big-text.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "community.component.community.components.post_attachments.post_images.component",
+        "applicationKey": "community",
+        "name": "Post Images",
+        "path": "src/app/features/community/components/post-attachments/post-images.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "community.component.community.components.post_attachments.post_resource_card.component",
+        "applicationKey": "community",
+        "name": "Post Resource Card",
+        "path": "src/app/features/community/components/post-attachments/post-resource-card.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "community.component.community.components.post_attachments.resource_picker_dialog.component",
+        "applicationKey": "community",
+        "name": "Resource Picker Dialog",
+        "path": "src/app/features/community/components/post-attachments/resource-picker-dialog.component.ts",
         "type": "component",
         "required": true,
         "status": "detected",
@@ -1405,6 +1613,19 @@ export const GENERATED_APPLICATION_IMPLEMENTATION_MANIFESTS:
         "applicationKey": "community",
         "name": "Community Notification",
         "path": "src/app/features/community/services/community-notification.service.ts",
+        "type": "service",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "community.service.community.services.community_outbox.service",
+        "applicationKey": "community",
+        "name": "Community Outbox",
+        "path": "src/app/features/community/services/community-outbox.service.ts",
         "type": "service",
         "required": true,
         "status": "detected",
@@ -1811,6 +2032,84 @@ export const GENERATED_APPLICATION_IMPLEMENTATION_MANIFESTS:
     "applicationName": "Courses",
     "description": "Courses application implementation inventory.",
     "dependencies": [
+      {
+        "id": "courses.component.courses.annotations.annotation_toolbar.component",
+        "applicationKey": "courses",
+        "name": "Annotation Toolbar",
+        "path": "src/app/features/courses/annotations/annotation-toolbar.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "courses.model.courses.annotations.annotation.model",
+        "applicationKey": "courses",
+        "name": "Annotation",
+        "path": "src/app/features/courses/annotations/annotation.model.ts",
+        "type": "model",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "courses.service.courses.annotations.annotation.service",
+        "applicationKey": "courses",
+        "name": "Annotation",
+        "path": "src/app/features/courses/annotations/annotation.service.ts",
+        "type": "service",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "courses.service.courses.annotations.highlight_painter.service",
+        "applicationKey": "courses",
+        "name": "Highlight Painter",
+        "path": "src/app/features/courses/annotations/highlight-painter.service.ts",
+        "type": "service",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "courses.component.courses.annotations.my_notes_panel.component",
+        "applicationKey": "courses",
+        "name": "My Notes Panel",
+        "path": "src/app/features/courses/annotations/my-notes-panel.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "courses.component.courses.annotations.my_notes_summary.component",
+        "applicationKey": "courses",
+        "name": "My Notes Summary",
+        "path": "src/app/features/courses/annotations/my-notes-summary.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
       {
         "id": "courses.component.courses.builder.block_editor.component",
         "applicationKey": "courses",
@@ -2784,6 +3083,130 @@ export const GENERATED_APPLICATION_IMPLEMENTATION_MANIFESTS:
     ]
   },
   {
+    "applicationKey": "appointments",
+    "applicationName": "Appointments",
+    "description": "Appointments application implementation inventory.",
+    "dependencies": [
+      {
+        "id": "appointments.component.appointments.booking.booking_language.component",
+        "applicationKey": "appointments",
+        "name": "Booking Language",
+        "path": "src/app/features/appointments/booking/booking-language.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "appointments.component.appointments.booking.booking_manage.component",
+        "applicationKey": "appointments",
+        "name": "Booking Manage",
+        "path": "src/app/features/appointments/booking/booking-manage.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "appointments.component.appointments.booking.booking_page.component",
+        "applicationKey": "appointments",
+        "name": "Booking Page",
+        "path": "src/app/features/appointments/booking/booking-page.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "appointments.service.appointments.booking.booking.service",
+        "applicationKey": "appointments",
+        "name": "Booking",
+        "path": "src/app/features/appointments/booking/booking.service.ts",
+        "type": "service",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "appointments.component.appointments.booking.slot_picker.component",
+        "applicationKey": "appointments",
+        "name": "Slot Picker",
+        "path": "src/app/features/appointments/booking/slot-picker.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "appointments.component.appointments.bookings.appointments_bookings.component",
+        "applicationKey": "appointments",
+        "name": "Appointments Bookings",
+        "path": "src/app/features/appointments/bookings/appointments-bookings.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "appointments.service.appointments.setup.appointment_setup.service",
+        "applicationKey": "appointments",
+        "name": "Appointment Setup",
+        "path": "src/app/features/appointments/setup/appointment-setup.service.ts",
+        "type": "service",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "appointments.component.appointments.setup.appointments_setup.component",
+        "applicationKey": "appointments",
+        "name": "Appointments Setup",
+        "path": "src/app/features/appointments/setup/appointments-setup.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "appointments.component.appointments.setup.weekly_hours_editor.component",
+        "applicationKey": "appointments",
+        "name": "Weekly Hours Editor",
+        "path": "src/app/features/appointments/setup/weekly-hours-editor.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      }
+    ]
+  },
+  {
     "applicationKey": "tax-pay",
     "applicationName": "Tax & Pay",
     "description": "Tax & Pay application implementation inventory.",
@@ -2983,227 +3406,6 @@ export const GENERATED_APPLICATION_IMPLEMENTATION_MANIFESTS:
         "name": "Ai Content Admin",
         "path": "src/app/features/admin/pages/ai-content/ai-content-admin.component.ts",
         "type": "component",
-        "required": true,
-        "status": "detected",
-        "metadata": {
-          "generated": true,
-          "source": "source-tree"
-        }
-      },
-      {
-        "id": "content.model.admin.pages.content_operations.models.content_captures.model",
-        "applicationKey": "content",
-        "name": "Content Captures",
-        "path": "src/app/features/admin/pages/content-operations/models/content-captures.model.ts",
-        "type": "model",
-        "required": true,
-        "status": "detected",
-        "metadata": {
-          "generated": true,
-          "source": "source-tree"
-        }
-      },
-      {
-        "id": "content.model.admin.pages.content_operations.models.content_ideas.model",
-        "applicationKey": "content",
-        "name": "Content Ideas",
-        "path": "src/app/features/admin/pages/content-operations/models/content-ideas.model.ts",
-        "type": "model",
-        "required": true,
-        "status": "detected",
-        "metadata": {
-          "generated": true,
-          "source": "source-tree"
-        }
-      },
-      {
-        "id": "content.model.admin.pages.content_operations.models.content_milestones.model",
-        "applicationKey": "content",
-        "name": "Content Milestones",
-        "path": "src/app/features/admin/pages/content-operations/models/content-milestones.model.ts",
-        "type": "model",
-        "required": true,
-        "status": "detected",
-        "metadata": {
-          "generated": true,
-          "source": "source-tree"
-        }
-      },
-      {
-        "id": "content.model.admin.pages.content_operations.models.content_operations.model",
-        "applicationKey": "content",
-        "name": "Content Operations",
-        "path": "src/app/features/admin/pages/content-operations/models/content-operations.model.ts",
-        "type": "model",
-        "required": true,
-        "status": "detected",
-        "metadata": {
-          "generated": true,
-          "source": "source-tree"
-        }
-      },
-      {
-        "id": "content.model.admin.pages.content_operations.models.tools.model",
-        "applicationKey": "content",
-        "name": "Tools",
-        "path": "src/app/features/admin/pages/content-operations/models/tools.model.ts",
-        "type": "model",
-        "required": true,
-        "status": "detected",
-        "metadata": {
-          "generated": true,
-          "source": "source-tree"
-        }
-      },
-      {
-        "id": "content.component.admin.pages.content_operations.pages.captures.content_captures.component",
-        "applicationKey": "content",
-        "name": "Content Captures",
-        "path": "src/app/features/admin/pages/content-operations/pages/captures/content-captures.component.ts",
-        "type": "component",
-        "required": true,
-        "status": "detected",
-        "metadata": {
-          "generated": true,
-          "source": "source-tree"
-        }
-      },
-      {
-        "id": "content.component.admin.pages.content_operations.pages.content_operations.component",
-        "applicationKey": "content",
-        "name": "Content Operations",
-        "path": "src/app/features/admin/pages/content-operations/pages/content-operations.component.ts",
-        "type": "component",
-        "required": true,
-        "status": "detected",
-        "metadata": {
-          "generated": true,
-          "source": "source-tree"
-        }
-      },
-      {
-        "id": "content.component.admin.pages.content_operations.pages.content.content_page.component",
-        "applicationKey": "content",
-        "name": "Content Page",
-        "path": "src/app/features/admin/pages/content-operations/pages/content/content-page.component.ts",
-        "type": "component",
-        "required": true,
-        "status": "detected",
-        "metadata": {
-          "generated": true,
-          "source": "source-tree"
-        }
-      },
-      {
-        "id": "content.component.admin.pages.content_operations.pages.content.create_content.component",
-        "applicationKey": "content",
-        "name": "Create Content",
-        "path": "src/app/features/admin/pages/content-operations/pages/content/create-content.component.ts",
-        "type": "component",
-        "required": true,
-        "status": "detected",
-        "metadata": {
-          "generated": true,
-          "source": "source-tree"
-        }
-      },
-      {
-        "id": "content.component.admin.pages.content_operations.pages.content.edit_content.component",
-        "applicationKey": "content",
-        "name": "Edit Content",
-        "path": "src/app/features/admin/pages/content-operations/pages/content/edit-content.component.ts",
-        "type": "component",
-        "required": true,
-        "status": "detected",
-        "metadata": {
-          "generated": true,
-          "source": "source-tree"
-        }
-      },
-      {
-        "id": "content.component.admin.pages.content_operations.pages.ideas.content_ideas.component",
-        "applicationKey": "content",
-        "name": "Content Ideas",
-        "path": "src/app/features/admin/pages/content-operations/pages/ideas/content-ideas.component.ts",
-        "type": "component",
-        "required": true,
-        "status": "detected",
-        "metadata": {
-          "generated": true,
-          "source": "source-tree"
-        }
-      },
-      {
-        "id": "content.component.admin.pages.content_operations.pages.milestones.content_milestones.component",
-        "applicationKey": "content",
-        "name": "Content Milestones",
-        "path": "src/app/features/admin/pages/content-operations/pages/milestones/content-milestones.component.ts",
-        "type": "component",
-        "required": true,
-        "status": "detected",
-        "metadata": {
-          "generated": true,
-          "source": "source-tree"
-        }
-      },
-      {
-        "id": "content.component.admin.pages.content_operations.pages.tools.content_tools.component",
-        "applicationKey": "content",
-        "name": "Content Tools",
-        "path": "src/app/features/admin/pages/content-operations/pages/tools/content-tools.component.ts",
-        "type": "component",
-        "required": true,
-        "status": "detected",
-        "metadata": {
-          "generated": true,
-          "source": "source-tree"
-        }
-      },
-      {
-        "id": "content.service.admin.pages.content_operations.services.content_capture.service",
-        "applicationKey": "content",
-        "name": "Content Capture",
-        "path": "src/app/features/admin/pages/content-operations/services/content-capture.service.ts",
-        "type": "service",
-        "required": true,
-        "status": "detected",
-        "metadata": {
-          "generated": true,
-          "source": "source-tree"
-        }
-      },
-      {
-        "id": "content.service.admin.pages.content_operations.services.content_idea.service",
-        "applicationKey": "content",
-        "name": "Content Idea",
-        "path": "src/app/features/admin/pages/content-operations/services/content-idea.service.ts",
-        "type": "service",
-        "required": true,
-        "status": "detected",
-        "metadata": {
-          "generated": true,
-          "source": "source-tree"
-        }
-      },
-      {
-        "id": "content.service.admin.pages.content_operations.services.content_milestone.service",
-        "applicationKey": "content",
-        "name": "Content Milestone",
-        "path": "src/app/features/admin/pages/content-operations/services/content-milestone.service.ts",
-        "type": "service",
-        "required": true,
-        "status": "detected",
-        "metadata": {
-          "generated": true,
-          "source": "source-tree"
-        }
-      },
-      {
-        "id": "content.service.admin.pages.content_operations.services.content.service",
-        "applicationKey": "content",
-        "name": "Content",
-        "path": "src/app/features/admin/pages/content-operations/services/content.service.ts",
-        "type": "service",
         "required": true,
         "status": "detected",
         "metadata": {
@@ -3464,6 +3666,32 @@ export const GENERATED_APPLICATION_IMPLEMENTATION_MANIFESTS:
         "applicationKey": "blog",
         "name": "Blog Header",
         "path": "src/app/features/blog/components/blog-header.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "blog.component.blog.components.continue_on_zebron.component",
+        "applicationKey": "blog",
+        "name": "Continue On Zebron",
+        "path": "src/app/features/blog/components/continue-on-zebron.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "blog.component.blog.components.related_links_editor.component",
+        "applicationKey": "blog",
+        "name": "Related Links Editor",
+        "path": "src/app/features/blog/components/related-links-editor.component.ts",
         "type": "component",
         "required": true,
         "status": "detected",

@@ -53,16 +53,26 @@ import { PostBigTextComponent, bigTextStyle } from '../post-attachments/post-big
   changeDetection: ChangeDetectionStrategy.OnPush,
 
   template: `
+    <!-- compact: a small card for grids (member profiles): smaller padding,
+         title and text clamped, no Follow button, icon-only Save and Share,
+         and the footer kept at the bottom so cards in a row line up. -->
     <article
       class="group overflow-hidden rounded-2xl border border-slate-200
              bg-white shadow-sm transition-all duration-200
-             hover:-translate-y-0.5 hover:shadow-md mb-2"
+             hover:-translate-y-0.5 hover:shadow-md"
+      [class.mb-2]="!compact()"
+      [class.flex]="compact()"
+      [class.h-full]="compact()"
+      [class.flex-col]="compact()"
     >
       <!-- ============================================================
            POST HEADER
            ============================================================ -->
 
-      <div class="flex items-start gap-3 px-5 py-2 bg-[#E5F4F4]/80">
+      <div
+        class="flex items-start bg-[#E5F4F4]/80"
+        [class]="compact() ? 'gap-2 px-3 py-1.5' : 'gap-3 px-5 py-2'"
+      >
 
         <!-- ==========================================================
              AUTHOR AVATAR
@@ -70,12 +80,13 @@ import { PostBigTextComponent, bigTextStyle } from '../post-attachments/post-big
 
         <a
           [routerLink]="['/community/users', post().author.id]"
-          class="flex h-11 w-11 shrink-0 items-center justify-center
+          class="flex shrink-0 items-center justify-center
                  overflow-hidden rounded-full bg-[#087F80]/10
-                 text-sm font-semibold text-[#087F80]
+                 font-semibold text-[#087F80]
                  transition-all duration-200
                  hover:ring-2 hover:ring-[#087F80]/30"
         
+          [class]="compact() ? 'h-8 w-8 text-xs' : 'h-11 w-11 text-sm'"
           (click)="$event.stopPropagation()"
         >
           @if (post().author.photoUrl) {
@@ -143,7 +154,7 @@ import { PostBigTextComponent, bigTextStyle } from '../post-attachments/post-big
                FOLLOW BUTTON
                ======================================================== -->
 
-          @if (canFollowAuthor()) {
+          @if (canFollowAuthor() && !compact()) {
             <div class="">
               <button
                 mat-stroked-button
@@ -274,13 +285,14 @@ import { PostBigTextComponent, bigTextStyle } from '../post-attachments/post-big
         class="block w-full cursor-pointer text-left"
         (click)="onPostClick()"
       >
-        <div class="px-5 pb-4 pt-4">
+        <div [class]="compact() ? 'px-3 pb-3 pt-2.5' : 'px-5 pb-4 pt-4'">
 
           <!-- Title -->
 
           <h2
-            class="text-lg font-bold leading-snug text-slate-900
+            class="font-bold leading-snug text-slate-900
                    transition-colors group-hover:text-[#087F80]"
+            [class]="compact() ? 'line-clamp-2 text-base' : 'text-lg'"
           >
             {{ post().title }}
           </h2>
@@ -297,6 +309,7 @@ import { PostBigTextComponent, bigTextStyle } from '../post-attachments/post-big
             <p
               class="mt-2 whitespace-pre-line text-sm leading-6
                      text-slate-600"
+              [class.line-clamp-3]="compact()"
             >
               {{ getContentPreview(post().content) }}
             </p>
@@ -305,7 +318,7 @@ import { PostBigTextComponent, bigTextStyle } from '../post-attachments/post-big
           <!-- Tags -->
 
           @if (post().tags?.length) {
-            <div class="mt-4 flex flex-wrap gap-2">
+            <div class="flex flex-wrap gap-2" [class]="compact() ? 'mt-2' : 'mt-4'">
               @for (tag of post().tags; track tag) {
                 <span
                   class="rounded-full bg-slate-100 px-2.5 py-1
@@ -322,7 +335,7 @@ import { PostBigTextComponent, bigTextStyle } from '../post-attachments/post-big
 
       <!-- Photos and shared resource (outside the button: they open on their own) -->
       @if (post().images?.length || post().resource) {
-        <div class="flex flex-col gap-3 px-5 pb-4">
+        <div class="flex flex-col gap-3 pb-4" [class]="compact() ? 'px-3' : 'px-5'">
           @if (post().images?.length) {
             <app-post-images [images]="post().images!" />
           }
@@ -334,7 +347,7 @@ import { PostBigTextComponent, bigTextStyle } from '../post-attachments/post-big
 
       <!-- Poll (outside the button so voting doesn't open the post) -->
       @if (post().pollId) {
-        <div class="px-5 pb-4">
+        <div class="pb-4" [class]="compact() ? 'px-3' : 'px-5'">
           <app-poll-card
             [pollId]="post().pollId"
             [canManage]="isAuthor() || canModerate()"
@@ -346,7 +359,10 @@ import { PostBigTextComponent, bigTextStyle } from '../post-attachments/post-big
            POST FOOTER
            ============================================================ -->
 
-      <div class="border-t border-slate-100 px-4 py-2">
+      <div
+        class="border-t border-slate-100"
+        [class]="compact() ? 'mt-auto px-1.5 py-1' : 'px-4 py-2'"
+      >
 
         <div class="flex items-center justify-between">
 
@@ -443,13 +459,15 @@ import { PostBigTextComponent, bigTextStyle } from '../post-attachments/post-big
       }}
     </mat-icon>
 
-    <span class="text-xs">
-      {{
-        post().bookmarkedByCurrentUser
-          ? 'Saved'
-          : 'Save'
-      }}
-    </span>
+    @if (!compact()) {
+      <span class="text-xs">
+        {{
+          post().bookmarkedByCurrentUser
+            ? 'Saved'
+            : 'Save'
+        }}
+      </span>
+    }
   </button>
 
   <!-- Share -->
@@ -458,15 +476,16 @@ import { PostBigTextComponent, bigTextStyle } from '../post-attachments/post-big
     mat-button
     type="button"
     class="!min-w-0 !px-2"
+    aria-label="Share post"
     (click)="onShareClick($event)"
   >
     <mat-icon class="mr-1 !text-[19px]">
       share
     </mat-icon>
 
-    <span class="text-xs">
-  share
-    </span>
+    @if (!compact()) {
+      <span class="text-xs">share</span>
+    }
   </button>
 
 </div>
@@ -505,6 +524,9 @@ export class CommunityPostCardComponent {
   // ============================================================
 
   readonly post = input.required<CommunityPost>();
+
+  /** A small card for grids (member profiles); see the template comment. */
+  readonly compact = input(false);
 
   // ============================================================
   // OUTPUTS

@@ -73,7 +73,7 @@ interface MemberCommentsPage {
       }
     </div>
 
-    <div class="mt-4" role="tabpanel">
+    <div class="mt-3" role="tabpanel">
       @if (tab() === 'posts') {
         @if (postsLoading() && !posts().length) {
           <p class="py-8 text-center text-sm text-slate-500" role="status">Loading posts…</p>
@@ -85,9 +85,12 @@ interface MemberCommentsPage {
             <p class="mt-2 text-sm text-gray-500">{{ name() || 'This member' }} hasn't posted in the Community yet.</p>
           </div>
         } @else {
+          <!-- Small cards: one per row on phones, two on tablets, three from lg. -->
+          <div class="grid grid-cols-1 items-stretch gap-3 sm:grid-cols-2 lg:grid-cols-3">
           @for (post of posts(); track post.id) {
             <app-community-post-card
               [post]="post"
+              [compact]="true"
               (postSelected)="openPost($event)"
               (topicSelected)="openCommunity()"
               (react)="react($event)"
@@ -97,8 +100,9 @@ interface MemberCommentsPage {
               (report)="openPost($event)"
             />
           }
+          </div>
           @if (postsHasMore()) {
-            <div class="mt-2 text-center">
+            <div class="mt-3 text-center">
               <button type="button" (click)="loadPosts(false)" [disabled]="postsLoading()" class="text-sm font-semibold text-[#007979] hover:underline disabled:opacity-50">
                 {{ postsLoading() ? 'Loading…' : 'Show more posts' }}
               </button>

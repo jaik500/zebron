@@ -198,6 +198,14 @@ export class ContactMessageService {
     );
   }
 
+  /** Star or unstar a message (Important folder). */
+  async setStarred(messageId: string, starred: boolean): Promise<void> {
+    await updateDoc(doc(firestore, 'contactMessages', messageId), {
+      starred,
+      updatedAt: serverTimestamp(),
+    });
+  }
+
   /**
    * Delete a contact message permanently.
    *

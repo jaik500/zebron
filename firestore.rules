@@ -4236,7 +4236,7 @@ service cloud.firestore {
       allow update: if isPlatformAdmin()
         && request.resource.data.diff(resource.data)
           .affectedKeys()
-          .hasOnly(["status", "read", "archived", "updatedAt", "readAt", "archivedAt"]);
+          .hasOnly(["status", "read", "archived", "updatedAt", "readAt", "archivedAt", "starred"]);
 
       allow delete: if isPlatformAdmin();
 
@@ -6538,8 +6538,9 @@ service cloud.firestore {
     }
 
     match /outboundMessages/{messageId} {
-      allow get, list: if isPlatformAdmin();
-      allow create, update, delete: if false;
+      allow get, list, delete: if isPlatformAdmin();
+      allow update: if isPlatformAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["starred", "updatedAt"]);
     }
 
     // ============================================================

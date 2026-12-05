@@ -30,7 +30,14 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatButtonModule } from '@angular/material/button';
 import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 import { I18nService } from '../../../../core/i18n/i18n.service';
-import { MailComposerComponent, MailReaderComponent } from './shared/mail-popups';
+import {
+  emailFrameDocument,
+  emailHtml,
+  emailPlainText,
+  MailAttachmentsComponent,
+  MailComposerComponent,
+  MailReaderComponent,
+} from './shared/mail-popups';
 import { whatsappToUrl } from '../../../../shared/whatsapp/whatsapp-share';
 import {
   PLATFORM_GENERAL_MAILBOX,
@@ -50,14 +57,14 @@ interface PlatformMailboxForm {
   forwardTo: string;
   active: boolean;
 }
-type MailboxFilter = 'inbox' | 'all' | 'unread' | 'read' | 'archived';
+type MailboxFilter = 'inbox' | 'all' | 'unread' | 'read' | 'archived' | 'important';
 
 type ComposeMode = 'none' | 'reply' | 'forward' | 'unread';
 
 @Component({
   selector: 'app-contact-mailbox',
   standalone: true,
-  imports: [CommonModule, RouterLink, TranslatePipe, MailReaderComponent, MailComposerComponent, MatIconModule, MatMenuModule, MatDividerModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule],
+  imports: [CommonModule, RouterLink, TranslatePipe, MailReaderComponent, MailComposerComponent, MailAttachmentsComponent, MatIconModule, MatMenuModule, MatDividerModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule],
   template: `
     <!-- =========================================================
          PAGE
@@ -363,6 +370,7 @@ type ComposeMode = 'none' | 'reply' | 'forward' | 'unread';
                             [attr.aria-label]="'Select message from {0}' | t: [message.name || message.email]"
                           />
                         </label>
+                        <span class="flex h-11 items-center"><button type="button" (click)="$event.stopPropagation(); toggleStar(message)" [attr.aria-pressed]="!!message.starred" [class]="'inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md transition hover:bg-slate-200/60 ' + (message.starred ? 'text-amber-500' : 'text-slate-300 hover:text-slate-500')" [attr.aria-label]="(message.starred ? 'Remove from Important' : 'Mark as important') | t" [title]="(message.starred ? 'Remove from Important' : 'Mark as important') | t"><mat-icon class="!m-0 !h-[18px] !w-[18px] !text-[18px]">{{ message.starred ? 'star' : 'star_border' }}</mat-icon></button></span>
                         <button type="button" class="block min-w-0 flex-1 py-3 pl-1 pr-4 text-left" (click)="openMessage(message)" [attr.aria-current]="paneMessage()?.id === message.id ? 'true' : null">
                           <div class="flex items-center justify-between gap-2">
                             <span class="flex min-w-0 items-center gap-1.5">
@@ -374,7 +382,7 @@ type ComposeMode = 'none' | 'reply' | 'forward' | 'unread';
                             <span class="shrink-0 text-xs text-slate-500">{{ shortDate(message) }}</span>
                           </div>
                           <p [class]="message.status === 'unread' ? 'mt-0.5 truncate text-sm font-semibold text-slate-800' : 'mt-0.5 truncate text-sm text-slate-600'">{{ message.subject || ('(No subject)' | t) }}</p>
-                          <p class="mt-0.5 truncate text-xs text-slate-500">{{ message.message }}</p>
+                          <p class="mt-0.5 truncate text-xs text-slate-500">{{ previewText(message) }}</p>
                         </button>
                       </li>
                     }
@@ -406,6 +414,7 @@ type ComposeMode = 'none' | 'reply' | 'forward' | 'unread';
                           <span class="max-sm:hidden">{{ 'WhatsApp' | t }}</span>
                         </a>
                       }
+                      <button type="button" (click)="toggleStar(msg)" [attr.aria-pressed]="!!msg.starred" [class]="'inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-md transition hover:bg-slate-200/60 ' + (msg.starred ? 'text-amber-500' : 'text-slate-300 hover:text-slate-500')" [attr.aria-label]="(msg.starred ? 'Remove from Important' : 'Mark as important') | t" [title]="(msg.starred ? 'Remove from Important' : 'Mark as important') | t"><mat-icon class="!m-0 !h-[18px] !w-[18px] !text-[18px]">{{ msg.starred ? 'star' : 'star_border' }}</mat-icon></button>
                       <button type="button" (click)="forwardMessage(msg)" class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 hover:bg-slate-100" [attr.aria-label]="'Forward' | t" [title]="'Forward' | t">
                         <mat-icon class="!m-0 !h-[18px] !w-[18px] !text-[18px]">forward</mat-icon>
                       </button>
@@ -444,7 +453,13 @@ type ComposeMode = 'none' | 'reply' | 'forward' | 'unread';
                       </div>
                     </div>
                     <!-- What was written: never translated. -->
-                    <div class="mt-5 whitespace-pre-wrap break-words text-[15px] leading-7 text-slate-800">{{ msg.message }}</div>
+                    @if (messageHtml(msg); as html) {
+                      <!-- Sandboxed: no scripts and no access to this app; links open in a new tab. -->
+                      <iframe [title]="'Email content' | t" sandbox="allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" class="mt-5 h-[60vh] w-full rounded-lg border border-slate-200 bg-white" [srcdoc]="frameDocument(html)"></iframe>
+                    } @else {
+                      <div class="mt-5 whitespace-pre-wrap break-words text-[15px] leading-7 text-slate-800">{{ msg.message }}</div>
+                    }
+                    <app-mail-attachments [attachments]="msg.attachments" [messageId]="msg.id" />
                   </article>
                 } @else {
                   <div class="flex h-full min-h-60 flex-col items-center justify-center p-8 text-center">
@@ -573,6 +588,9 @@ type ComposeMode = 'none' | 'reply' | 'forward' | 'unread';
                       [ngClass]="{ 'bg-[#007979]': message.status === 'unread', 'max-sm:hidden': message.status !== 'unread' }"
                       [attr.aria-label]="message.status === 'unread' ? ('New' | t) : null"
                     ></span>
+
+                    <!-- Important -->
+                    <button type="button" (click)="$event.stopPropagation(); toggleStar(message)" [attr.aria-pressed]="!!message.starred" [class]="'inline-flex h-7 w-7 -mx-1 shrink-0 items-center justify-center rounded-md transition hover:bg-slate-200/60 ' + (message.starred ? 'text-amber-500' : 'text-slate-300 hover:text-slate-500')" [attr.aria-label]="(message.starred ? 'Remove from Important' : 'Mark as important') | t" [title]="(message.starred ? 'Remove from Important' : 'Mark as important') | t"><mat-icon class="!m-0 !h-[18px] !w-[18px] !text-[18px]">{{ message.starred ? 'star' : 'star_border' }}</mat-icon></button>
 
                     <!-- Desktop: one line. Mobile: sender + date, then subject. -->
                     <div class="min-w-0 flex-1 sm:flex sm:items-center sm:gap-3">
@@ -732,6 +750,10 @@ type ComposeMode = 'none' | 'reply' | 'forward' | 'unread';
         [to]="messageTo(msg)"
         [date]="formatDate(msg)"
         [body]="msg.message || ''"
+        [html]="msg.html || ''"
+        [showStar]="true"
+        [starred]="!!msg.starred"
+        (star)="setStarred(msg, $event)"
         [badge]="msg.status === 'unread' ? 'New' : msg.status === 'archived' ? 'Archived' : 'Read'"
         [badgeTone]="msg.status === 'unread' ? 'new' : msg.status === 'archived' ? 'archived' : 'read'"
         printLabel="Contact message"
@@ -745,6 +767,7 @@ type ComposeMode = 'none' | 'reply' | 'forward' | 'unread';
         (unarchive)="unarchiveMessage(msg)"
         (delete)="deleteMessage(msg)"
       >
+        <app-mail-attachments [attachments]="msg.attachments" [messageId]="msg.id" />
         @if (msg.whatsapp) {
           <a [href]="whatsappReply(msg)" target="_blank" rel="noopener" class="mt-4 inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#25D366] px-3 text-sm font-semibold text-[#128C7E] hover:bg-emerald-50">
             <mat-icon class="!m-0 !h-[18px] !w-[18px] !text-[18px]">chat</mat-icon>
@@ -1088,14 +1111,17 @@ export class ContactMailboxComponent implements OnInit, OnDestroy {
     () => this.mailboxMessages().filter((message) => message.status === 'archived').length,
   );
 
-  /**
-   * Apply status and search filters.
-   */
+  /** Starred (Important) messages, archived ones included. */
+  readonly importantCount = computed(
+    () => this.mailboxMessages().filter((message) => message.starred).length,
+  );
+
   /** Folder tabs with their counts. */
   readonly folders = computed(() => [
     { key: 'inbox' as MailboxFilter, label: 'Inbox', icon: 'inbox', count: this.mailboxMessages().length - this.archivedCount() },
     { key: 'unread' as MailboxFilter, label: 'New', icon: 'mark_email_unread', count: this.newCount() },
     { key: 'read' as MailboxFilter, label: 'Read', icon: 'drafts', count: this.readCount() },
+    { key: 'important' as MailboxFilter, label: 'Important', icon: 'star', count: this.importantCount() },
     { key: 'archived' as MailboxFilter, label: 'Archived', icon: 'archive', count: this.archivedCount() },
     { key: 'all' as MailboxFilter, label: 'All mail', icon: 'all_inbox', count: this.mailboxMessages().length },
   ]);
@@ -1118,7 +1144,11 @@ export class ContactMailboxComponent implements OnInit, OnDestroy {
        */
       const matchesStatus =
         currentFilter === 'all' ||
-        (currentFilter === 'inbox' ? message.status !== 'archived' : message.status === currentFilter);
+        (currentFilter === 'important'
+          ? !!message.starred
+          : currentFilter === 'inbox'
+            ? message.status !== 'archived'
+            : message.status === currentFilter);
 
       if (!matchesStatus) {
         return false;
@@ -1636,6 +1666,34 @@ export class ContactMailboxComponent implements OnInit, OnDestroy {
   /**
    * Archive a message.
    */
+  /** Star or unstar a message; starred ones are listed under Important. */
+  toggleStar(message: ContactMessage): Promise<void> {
+    return this.setStarred(message, !message.starred);
+  }
+
+  async setStarred(message: ContactMessage, starred: boolean): Promise<void> {
+    try {
+      await this.contactStore.setStarred(message.id, starred);
+    } catch (error) {
+      console.error('[ContactMailbox] Starring failed:', error);
+      this.showSuccessToast('The message could not be updated. Please try again.');
+    }
+  }
+
+  /** The email's HTML, if it has any (shown sandboxed). */
+  messageHtml(message: ContactMessage): string {
+    return emailHtml(message.html, message.message);
+  }
+
+  frameDocument(html: string): string {
+    return emailFrameDocument(html);
+  }
+
+  /** One-line preview: the message as text. */
+  previewText(message: ContactMessage): string {
+    return emailPlainText(message.message).slice(0, 200);
+  }
+
   async archiveMessage(message: ContactMessage): Promise<void> {
     try {
       await this.contactStore.archiveMessage(message.id);

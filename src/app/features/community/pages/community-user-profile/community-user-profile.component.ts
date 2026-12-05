@@ -12,6 +12,10 @@ import {
 
 import { MatIconModule } from '@angular/material/icon';
 
+import { httpsCallable } from 'firebase/functions';
+
+import { firebaseFunctions } from '../../../../core/services/firebase-config';
+
 import { HotToastService } from '@ngxpert/hot-toast';
 
 import { PageTitleService } from '../../../../core/services/page-title.service';
@@ -37,14 +41,17 @@ import { AuthService } from '../../../../core/services/auth.service';
   ],
 
   template: `
+    <!-- mt-16: below Zebron's fixed top bar (64 px), which covered the header.
+         Phones: the profile card runs edge to edge (no side margin,
+         border or rounding); from sm up it is a rounded card. -->
     <main
-      class="mx-auto max-w-5xl px-2 py-3 sm:px-6 sm:py-6"
+      class="mx-auto mt-16 max-w-5xl pb-2 sm:px-6 sm:py-4"
     >
 
       <!-- =========================================================
            Back navigation
            ========================================================= -->
-      <div class="mb-2 sm:mb-4">
+      <div class="mb-2 px-3 sm:mb-3 sm:px-0">
         <a
           routerLink="/community"
           class="zb-back-nav inline-flex items-center gap-1.5
@@ -202,21 +209,24 @@ import { AuthService } from '../../../../core/services/auth.service';
 
         <section
           class="overflow-hidden
-                 rounded-2xl
-                 border border-gray-200
+                 border-y border-gray-200
                  bg-white
-                 shadow-sm"
+                 sm:rounded-2xl
+                 sm:border-x
+                 sm:shadow-sm"
         >
 
           <!-- =======================================================
                Profile header
                ======================================================= -->
           <div
-            class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] px-4 py-4 text-white sm:px-6 sm:py-5"
+            class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] px-3 py-3 text-white sm:px-5 sm:py-4"
           >
 
+            <!-- One row at every width: on phones the buttons show only
+                 their icons (labels stay for screen readers). -->
             <div
-              class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between"
+              class="flex items-center justify-between gap-2 sm:gap-3"
             >
 
               <!-- User identity -->
@@ -230,13 +240,13 @@ import { AuthService } from '../../../../core/services/auth.service';
                   <img loading="lazy" decoding="async"
                     [src]="communityUser.photoUrl"
                     [alt]="communityUserName(communityUser)"
-                    class="h-14 w-14 shrink-0 rounded-full object-cover ring-2 ring-white/30 sm:h-20 sm:w-20"
+                    class="h-11 w-11 shrink-0 rounded-full object-cover ring-2 ring-white/30 sm:h-16 sm:w-16"
                   />
 
                 } @else {
 
                   <div
-                    class="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-white/15 text-lg font-bold text-white ring-2 ring-white/30 sm:h-20 sm:w-20 sm:text-2xl"
+                    class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/15 text-base font-bold text-white ring-2 ring-white/30 sm:h-16 sm:w-16 sm:text-xl"
                   >
                     {{ initials(communityUserName(communityUser)) }}
                   </div>
@@ -250,13 +260,13 @@ import { AuthService } from '../../../../core/services/auth.service';
                 >
 
                   <p
-                    class="text-[11px] font-semibold uppercase tracking-wide text-white/75"
+                    class="hidden text-[11px] font-semibold uppercase tracking-wide text-white/75 sm:block"
                   >
                     Community member
                   </p>
 
                   <h1
-                    class="mt-0.5 truncate text-xl font-bold tracking-tight sm:text-2xl"
+                    class="truncate text-lg font-bold tracking-tight sm:mt-0.5 sm:text-2xl"
                   >
                     {{ communityUserName(communityUser) }}
                   </h1>
@@ -264,7 +274,7 @@ import { AuthService } from '../../../../core/services/auth.service';
                   @if (communityUserLocation(communityUser); as location) {
 
                     <p
-                      class="mt-0.5 flex items-center gap-1 truncate text-sm text-white/85"
+                      class="mt-0.5 flex items-center gap-1 truncate text-xs text-white/85 sm:text-sm"
                     >
                       <mat-icon
                         class="!m-0 !h-4 !w-4 !text-[16px]"
@@ -288,22 +298,26 @@ import { AuthService } from '../../../../core/services/auth.service';
                    ================================================= -->
               @if (!isCurrentUser(communityUser.id)) {
 
-                <div class="flex shrink-0 flex-wrap items-center gap-2">
+                <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
                 <!-- Message: opens (or starts) a chat with this member -->
                 <a
                   routerLink="/community/chat"
                   [queryParams]="{ to: communityUser.id }"
-                  class="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border border-white/50 bg-white/10 px-3 py-1.5 text-sm font-semibold text-white shadow-sm transition hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white/40"
+                  aria-label="Message"
+                  title="Message"
+                  class="inline-flex h-9 w-9 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-white/50 bg-white/10 text-sm font-semibold text-white shadow-sm transition hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white/40 sm:h-auto sm:w-auto sm:px-3 sm:py-1.5"
                 >
                   <mat-icon class="!m-0 !h-5 !w-5 !text-[20px]" aria-hidden="true">chat</mat-icon>
-                  Message
+                  <span class="hidden sm:inline">Message</span>
                 </a>
 
                 <button
                   type="button"
                   (click)="toggleFollow(communityUser.id)"
                   [disabled]="followLoading()"
-                  class="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg px-4 py-1.5 text-sm font-semibold shadow-sm transition focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:opacity-60"
+                  [attr.aria-label]="isFollowing() ? 'Following (unfollow)' : 'Follow'"
+                  [title]="isFollowing() ? 'Following' : 'Follow'"
+                  class="inline-flex h-9 w-9 shrink-0 items-center justify-center gap-1.5 rounded-lg text-sm font-semibold shadow-sm transition focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:opacity-60 sm:h-auto sm:w-auto sm:px-4 sm:py-1.5"
                   [class.bg-[#7CC242]]="!isFollowing()"
                   [class.text-[#032D42]]="!isFollowing()"
                   [class.hover:bg-[#8ED957]]="!isFollowing()"
@@ -325,7 +339,7 @@ import { AuthService } from '../../../../core/services/auth.service';
                       aria-hidden="true"
                     ></span>
 
-                    {{ isFollowing() ? 'Updating...' : 'Updating...' }}
+                    <span class="hidden sm:inline">Updating...</span>
 
                   } @else {
 
@@ -336,7 +350,7 @@ import { AuthService } from '../../../../core/services/auth.service';
                       {{ isFollowing() ? 'person_remove' : 'person_add' }}
                     </mat-icon>
 
-                    {{ isFollowing() ? 'Following' : 'Follow' }}
+                    <span class="hidden sm:inline">{{ isFollowing() ? 'Following' : 'Follow' }}</span>
 
                   }
 
@@ -346,7 +360,7 @@ import { AuthService } from '../../../../core/services/auth.service';
               } @else {
 
                 <span
-                  class="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-white/30 bg-white/10 px-4 py-1.5 text-sm font-semibold text-white"
+                  class="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-white/30 bg-white/10 px-2.5 py-1 text-sm font-semibold text-white sm:px-4 sm:py-1.5"
                 >
                   <mat-icon
                     class="!m-0 !h-5 !w-5 !text-[20px]"
@@ -383,7 +397,7 @@ import { AuthService } from '../../../../core/services/auth.service';
               <p
                 class="text-lg font-bold leading-6 text-[#032D42]"
               >
-                {{ communityFollowStore.followersCount() }}
+                {{ followCounts()?.followers ?? '–' }}
               </p>
 
               <p
@@ -400,7 +414,7 @@ import { AuthService } from '../../../../core/services/auth.service';
               <p
                 class="text-lg font-bold leading-6 text-[#032D42]"
               >
-                {{ communityFollowStore.followingCount() }}
+                {{ followCounts()?.following ?? '–' }}
               </p>
 
               <p
@@ -417,7 +431,7 @@ import { AuthService } from '../../../../core/services/auth.service';
                Profile information
                ======================================================= -->
           <div
-            class="p-4 sm:p-6"
+            class="p-3 sm:p-5"
           >
 
             <!-- Bio -->
@@ -444,9 +458,11 @@ import { AuthService } from '../../../../core/services/auth.service';
             }
 
 
-            <!-- Additional information -->
+            <!-- Additional information (left out when there is none) -->
+            @if (communityUser.currentCountry || communityUser.city || communityUser.state || communityUser.countryOfOrigin || communityUser.website) {
             <div
-              class="mt-3 grid grid-cols-2 gap-2 sm:gap-3"
+              class="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3"
+              [class.mt-3]="!!communityUser.bio"
             >
 
               @if (communityUser.currentCountry) {
@@ -551,16 +567,20 @@ import { AuthService } from '../../../../core/services/auth.service';
               }
 
             </div>
+            }
 
 
             <!-- =====================================================
                  Community member activity: posts and comments in the
                  public Community (member-activity.component.ts)
                  ===================================================== -->
-            <section class="mt-5 border-t border-gray-200 pt-4" aria-labelledby="member-activity-title">
-              <p class="text-xs font-semibold uppercase tracking-wide text-[#007979]">Community</p>
-              <h2 id="member-activity-title" class="mt-0.5 text-lg font-semibold text-[#032D42]">Activity</h2>
-              <div class="mt-3">
+            <section
+              class="border-gray-200"
+              [class]="communityUser.bio || communityUser.currentCountry || communityUser.city || communityUser.state || communityUser.countryOfOrigin || communityUser.website ? 'mt-4 border-t pt-3' : ''"
+              aria-labelledby="member-activity-title"
+            >
+              <h2 id="member-activity-title" class="text-base font-semibold text-[#032D42]">Community activity</h2>
+              <div class="mt-2">
                 <app-member-activity [userId]="communityUser.id" [name]="communityUser.displayName" />
               </div>
             </section>
@@ -623,6 +643,15 @@ export class CommunityUserProfileComponent implements OnInit {
   protected readonly isFollowing =
     signal(false);
 
+  /**
+   * This member's Followers and Following counts, from the getFollowCounts
+   * function (functions/src/follow-counts.ts). The rules keep who follows
+   * whom private, so another member's lists can't be read here; null (shown
+   * as a dash) until loaded or if it fails.
+   */
+  protected readonly followCounts =
+    signal<{ followers: number; following: number } | null>(null);
+
 
   // =============================================================
   // Current authenticated user
@@ -675,6 +704,7 @@ export class CommunityUserProfileComponent implements OnInit {
     this.error.set(null);
     this.user.set(null);
     this.isFollowing.set(false);
+    this.followCounts.set(null);
     this.currentUserId = '';
 
     let communityUser: CommunityUser | null;
@@ -721,14 +751,8 @@ export class CommunityUserProfileComponent implements OnInit {
       task: () => Promise<unknown>;
     }> = [
       {
-        name: 'followers',
-        task: () =>
-          this.communityFollowStore.loadFollowers(communityUser.id),
-      },
-      {
-        name: 'following',
-        task: () =>
-          this.communityFollowStore.loadFollowing(communityUser.id),
+        name: 'follow counts',
+        task: () => this.loadFollowCounts(communityUser.id),
       },
     ];
 
@@ -761,6 +785,22 @@ export class CommunityUserProfileComponent implements OnInit {
 
     this.loading.set(false);
   }
+
+  // =============================================================
+  // Follower and following counts
+  // =============================================================
+
+  private async loadFollowCounts(userId: string): Promise<void> {
+    const call = httpsCallable<{ userId: string }, { followers: number; following: number }>(
+      firebaseFunctions,
+      'getFollowCounts',
+    );
+    const counts = (await call({ userId })).data;
+    if (this.user()?.id === userId) {
+      this.followCounts.set(counts);
+    }
+  }
+
 
   // =============================================================
   // Get authenticated user ID
@@ -830,25 +870,13 @@ export class CommunityUserProfileComponent implements OnInit {
       );
 
 
-      /*
-       * Refresh the profile's follower/following
-       * counts after the relationship changes.
-       */
-      const refreshResults = await Promise.allSettled([
-        this.communityFollowStore.loadFollowers(followingId),
-        this.communityFollowStore.loadFollowing(followingId),
-      ]);
-
-      refreshResults.forEach((result, index) => {
-        if (result.status === 'rejected') {
-          console.error(
-            `[CommunityUserProfile] Follow succeeded, but refreshing ${
-              index === 0 ? 'followers' : 'following'
-            } failed:`,
-            result.reason,
-          );
-        }
-      });
+      // Show the new Followers count at once, then the server's count.
+      this.followCounts.update((counts) =>
+        counts ? { ...counts, followers: Math.max(0, counts.followers + (following ? 1 : -1)) } : counts,
+      );
+      void this.loadFollowCounts(followingId).catch((error) =>
+        console.error('[CommunityUserProfile] Follow succeeded, but refreshing the counts failed:', error),
+      );
 
 
       if (following) {

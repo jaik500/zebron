@@ -4,7 +4,7 @@ Give this file to an AI assistant (or a new developer) at the start of any
 work on Zebron. It explains what Zebron is, how it is built, where things
 live, the rules every change follows, and how we work together.
 
-- **Last updated:** 4 December 2026 (guide edition 224)
+- **Last updated:** 4 December 2026 (guide edition 229)
 - **Also in the Knowledge Center** as "Zebron platform overview for the team" (support and developers), and introduced on the Internal Blog in "How Zebron works: one page for the whole team" (`scripts/seed-blog-zebron-context.mjs`).
 - **Keep it current:** when a change makes anything here wrong (a new
   application, folder, collection, function, rule or way of working), update
@@ -110,6 +110,11 @@ Each organization is provisioned with applications (entitlements in
 `cyber-range`.
 
 - `core` and `configuration` change only with the whole organization.
+- `content` now covers only **AI & content checks** (`/admin/ai-content`).
+  The old admin Content & Operations pages (`/admin/content-operations`)
+  were removed on 4 Dec 2026; their Firestore collections (`contentItems`,
+  `contentMilestones`, `contentCaptures`, `contentIdeas`; no rules, so
+  unreachable) were left in place for the owner to decide about.
 - **Learning** is the umbrella for Courses, Test Center, Virtual Classroom
   and Training Groups. Learning needs Courses, Virtual Classroom, Test Center
   and Training Groups off before it can be switched off; Test Center can't be
@@ -206,7 +211,8 @@ role on the server (`requirePlatformAdministrator` and similar helpers).
   updateOrganizationBillingContact, getOrganizationAccessStatus
 - **Email:** sendOrganizationCommunication, lookupCommunicationRecipients,
   sendOrganizationMailboxEmail, sendContactReply, sendNewContactMessage,
-  submitContactMessage, receiveInboundEmail (Resend webhook, signature checked)
+  submitContactMessage, receiveInboundEmail (Resend webhook, signature checked),
+  getMailAttachmentUrl (fresh Resend link for a received attachment; mail-attachments.ts)
 - **Support:** createSupportTicket (guests allowed), list…SupportTickets,
   getSupportTicket, addSupportTicketMessage, updateSupportTicket,
   askSupportAssistant (Gemini)
@@ -220,7 +226,7 @@ role on the server (`requirePlatformAdministrator` and similar helpers).
   deleteChatMessage and forwardChatMessage (`chat-message-actions.ts`)
 - **AI tools:** aiAssist, draftTopicContent (platform admins; monthly and
   daily limits in settings)
-- **Jobs:** syncUsajobsJobs, triggerUsajobsSync, verifyUsajobsCredentials. USAJOBS imports only IT, healthcare, finance/accounting and management series (one search per field, `usajobs-sectors.ts`) at entry, mid or senior level (`usajobs-levels.ts`: no executive pay plans, no GS-15-only, no director/chief titles); listings that stop qualifying are closed on the next sync
+- **Jobs:** syncUsajobsJobs, triggerUsajobsSync, verifyUsajobsCredentials (callable, platform admins; Admin → Jobs → ⋮ → Job providers). USAJOBS imports only IT, healthcare, finance/accounting and management series (one search per field, `usajobs-sectors.ts`) at entry, mid or senior level (`usajobs-levels.ts`: no executive pay plans, no GS-15-only, no director/chief titles); listings that stop qualifying are closed on the next sync
 - **Audit triggers:** audit…Changes for organizations, memberships,
   invitations, applications, contracts, quizzes, emails and more
 - **Scheduled:** processContractTerminations (daily 02:15 ET),
@@ -382,6 +388,8 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
 - Community post photos and resources: `features/community/components/post-attachments/` (up to 4 photos in Storage `communityPosts/{uid}/{postId}/`, shrunk in the browser; one `resource` card: Zebron resource, course or https link). Rules `validPostAttachments()` (firestore) and the `communityPosts` storage match. Article `community-photos-and-resources`.
 - Community messages: start chats with `NewChatService` (pencil → New message dialog; profile and Members "Message" → `/community/chat?to={uid}`). `chatSettings/{uid}` (allowFrom everyone|following|nobody, blocked list) checked by firestore.rules on conversation create (`canStartChatWith`) and message create (`notBlockedByOtherParticipant`); blocked callers can't create `communityChatCalls`. Voice and video calls: WebRTC with Firestore signalling (`communityChatCalls`, `ChatCallService`); the call panel sits in the app shell so calls ring on every page; STUN only (article `dev-community-calls`). Each message's menu (Copy text, Forward, Delete for me, Delete for everyone) goes through `deleteChatMessage` / `forwardChatMessage`; messages gain `forwarded`, `hiddenFor` and `status: "deleted"`. Article `community-messages`.
 - Organization Messages: `/partner/org/{id}/community/chat`; mode per organization (`organizations/{id}/settings/messaging`: everyone | staff (default) | off) set by org admins via `setOrganizationMessagingMode`; people list and conversation creation through `getOrganizationMessaging` / `startOrganizationConversation` (functions/src/organization-messages.ts). Conversations carry `organizationId`; browsers can't create them; `ChatService` filters by scope.
+- Community follow counts: callable `getFollowCounts` (functions/src/follow-counts.ts) returns a member's Followers/Following numbers; the rules keep the lists private. Article `dev-community-follows`.
+- Mailbox reading (`shared/mail-popups.ts`): HTML email in a sandboxed frame (links open in a new tab), full screen, Important stars (`contactMessages.starred`, `outboundMessages.starred`), received attachments opened via `getMailAttachmentUrl`. Article `dev-mailbox-reading`.
 - Community member Activity on profiles: `member-activity.component.ts` (Posts via the public feed query; Comments via callable `getMemberCommunityComments`, public posts only, collection-group index on comments authorId+status+createdAt). Post page scrolls to `#comment-{id}`. Article `community-member-activity`.
 - Appointments application (in progress, steps 1–2 done): `functions/src/appointments/` (`slots.ts` pure engine; `appointments.ts` callables for setup, public booking page, availability, guest booking, guest manage link (get/cancel/reschedule), hourly `sendAppointmentReminders`; `appointment-emails.ts` EN/FR emails via organizationEmailOutbox, optional emails limited by Resend's 100/day). Frontend `features/appointments/booking/` at `/book/:slug` and `/book/:slug/manage/:appointmentId?t=` (no Zebron header/footer/assistant). Data under `organizations/{id}/appointment*` and `appointmentSlugs/{slug}`, server-only (no rules). Standalone businesses go live instantly; Zebron reviews later and suspends spam (suspension hides the booking page). Businesses get it through /organizations/apply (no separate /apps entry: it would duplicate the organization application). Settings page `/partner/org/:id/appointments/settings` (managers; dashboard gear + Administration → Application settings), Admin → Online booking `/admin/appointments` (getAppointmentsOverview; search, status, activity, sort and ListFilter chips; **Add online booking** uses setOrganizationApplicationStatus action "add", which now provisions any application for platform admins). Services have location (in person/phone/video link) and an optional booking question. /apps card "Book an appointment with Zebron" → `/book/zebron` (Zebron org must have Appointments with address `zebron`). Bookings list `/partner/org/:id/appointments` (staff+; staff see own via staff `email`; listAppointments, updateAppointmentStatus: confirm/decline/cancel/arrived/completed/no_show/undo). WhatsApp option (no API, wa.me links): settings `confirmationChannel` email|whatsapp|both, `whatsappNumber`, `phoneCountryCode`; WhatsApp bookings have `contactBy:"whatsapp"` (no customer emails, no email reminder); staff callable `getAppointmentWhatsAppMessage` returns a wa.me link with a fresh manage link; booking page "Save to WhatsApp". Next: calendar view, New booking (walk-ins), time off, customers. Article `appointments-overview`.
 - Phone notifications (web push, FCM, free): `functions/src/push-notifications.ts` (`sendPush`, device and settings callables, `pushOnChatMessage`); data `users/{uid}/pushDevices`, `users/{uid}/preferences/alerts` (`push` categories messages/support/bookings, optional `whatsappNumber`); app `features/notifications/push-notification.service.ts` + settings card on /notifications; shown by ngsw-worker (`notification.data.onActionClick`). Needs `PUSH_VAPID_KEY` in firebase-config.ts. Categories: messages, support, bookings, learning (notifyLearner), community (pushOnCommunityComment writes comment/reply bell notifications; pushOnCommunityNotification pushes them), jobs (sendJobAlerts), admin (pushToPlatformAdmins: support inbox, partner requests, pushOnContactMessage). Support tickets show **Reply on WhatsApp** when the requester saved a number; `shared/whatsapp/whatsapp-share.ts` powers **Share invite on WhatsApp** (organization invitations, training group approvals) and **WhatsApp** on announcements. Contact form: optional WhatsApp number (`contactMessages.whatsapp`), **Reply on WhatsApp** in Admin → Contact.

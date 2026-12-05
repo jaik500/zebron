@@ -82,6 +82,13 @@ export interface InboundAttachment {
   size?: number;
 }
 
+/** The stored attachment list; older messages kept Resend's whole list response ({ data: [...] }). */
+export function attachmentList(value: unknown): InboundAttachment[] {
+  if (Array.isArray(value)) return value;
+  const data = (value as { data?: unknown } | null)?.data;
+  return Array.isArray(data) ? data : [];
+}
+
 /** organizations/{id}/inboundMessages/{emailId}, written by receiveInboundEmail. */
 export interface InboundMailboxMessage {
   id: string;
@@ -233,7 +240,7 @@ export class OrganizationMailboxService {
         subject: str(data['subject']),
         message: str(data['message']),
         html: str(data['html']),
-        attachments: Array.isArray(data['attachments']) ? data['attachments'] : [],
+        attachments: attachmentList(data['attachments']),
         status: data['status'] === 'archived' || data['status'] === 'read' ? data['status'] : 'new',
         read: data['read'] === true,
         archived: data['archived'] === true || data['status'] === 'archived',
