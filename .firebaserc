@@ -1,5 +1,7 @@
 {
   "projects": {
-    "default": "zebron-2b49f"
+    "default": "zebron-2b49f",
+    "staging": "zebron-staging",
+    "production": "zebron-2b49f"
   }
 }

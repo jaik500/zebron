@@ -3,6 +3,7 @@ import type {DocumentReference} from "firebase-admin/firestore";
 import {onSchedule} from "firebase-functions/v2/scheduler";
 import { recordEmailUsage } from "./email-usage";
  
+import {resendFetch} from "./environment";
 const RESEND_API_URL = "https://api.resend.com/emails";
 const ZEBRON_FROM_EMAIL = "Zebron <noreply@zebron.org>";
  
@@ -480,7 +481,7 @@ async function deliverOutboxEmail(
   }
  
   const response =
-    await fetch(
+    await resendFetch(
       RESEND_API_URL,
       {
         method: "POST",

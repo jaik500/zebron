@@ -11,16 +11,11 @@ import {
 import { getFunctions } from 'firebase/functions';
 import { getStorage } from 'firebase/storage';
 
+import { ZEBRON_ENVIRONMENT } from '../environment/environments';
 
-const firebaseConfig = {
-  apiKey: 'AIzaSyAA7WmoDxeoIjNegg1ADl3di7YR45GPk-U',
-  authDomain: 'zebron-2b49f.firebaseapp.com',
-  projectId: 'zebron-2b49f',
-  storageBucket: 'zebron-2b49f.firebasestorage.app',
-  messagingSenderId: '427124681171',
-  appId: '1:427124681171:web:d05865aff76fee589a2726',
-  measurementId: 'G-PWD4V2RJCY',
-};
+
+// The Firebase project of this build's environment (production or staging).
+const firebaseConfig = ZEBRON_ENVIRONMENT.firebase;
 
 // Reuse the existing app on hot reload / SSR re-evaluation
 // to avoid "Firebase App named '[DEFAULT]' already exists".

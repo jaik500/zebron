@@ -152,6 +152,8 @@ const CODING_LAB_PYTHON_POLICY = [
 app.use((_req, res, next) => {
   res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
   res.setHeader('X-Content-Type-Options', 'nosniff');
+  // Only the live site may appear in search results (staging and others: noindex).
+  if (projectId !== 'zebron-2b49f') res.setHeader('X-Robots-Tag', 'noindex, nofollow');
   res.setHeader('X-Frame-Options', 'SAMEORIGIN');
   res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
   res.setHeader('Permissions-Policy', 'camera=(self), microphone=(self), geolocation=(), usb=(), magnetometer=(), gyroscope=(), payment=(self)');

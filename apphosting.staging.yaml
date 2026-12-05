@@ -1,0 +1,16 @@
+# Staging backend (project zebron-staging). App Hosting merges this file over
+# apphosting.yaml for a backend whose Environment name is "staging"
+# (Firebase console → App Hosting → backend → Settings → Environment).
+# See docs/ENVIRONMENTS.md.
+runConfig:
+  minInstances: 0
+  # Staging serves only the team and testers.
+  maxInstances: 2
+
+env:
+  # The build uses the staging Firebase project (scripts/set-environment.mjs).
+  - variable: ZEBRON_ENV
+    value: staging
+    availability:
+      - BUILD
+      - RUNTIME

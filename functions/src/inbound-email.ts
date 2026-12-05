@@ -45,6 +45,7 @@ import * as logger from "firebase-functions/logger";
 import {FieldValue, getFirestore} from "firebase-admin/firestore";
 
 import {recordEmailUsage} from "./email-usage";
+import {mayEmail} from "./environment";
  
 // ============================================================
 // CONFIGURATION
@@ -746,6 +747,13 @@ export const receiveInboundEmail = onRequest(
         </div>
       `;
  
+      // Outside production, forward only to allowed addresses (environment.ts).
+      if (!mayEmail(forwardTo)) {
+        logger.info("Not production: inbound email not forwarded.", {forwardTo});
+        response.status(200).send("Not forwarded outside production.");
+        return;
+      }
+
       const {data: forwardedEmail, error: forwardingError} =
         await resend.emails.send({
           from: ZEBRON_FROM_EMAIL,

@@ -78,6 +78,7 @@ export function ticketNumberFor(date: Date): string {
   }
   return `ZB-${yymmdd}-${code}`;
 }
+import {resendFetch} from "./environment";
 const RESEND_API_URL = "https://api.resend.com/emails";
 const FROM = "Zebron Support <noreply@zebron.org>";
 const SUPPORT_INBOX = "contact@zebron.org";
@@ -1160,7 +1161,7 @@ async function notify(to: string[], subject: string, text: string, replyTo: stri
   await Promise.all(
     recipients.map(async (recipient) => {
       try {
-        const response = await fetch(RESEND_API_URL, {
+        const response = await resendFetch(RESEND_API_URL, {
           method: "POST",
           headers: { "Authorization": `Bearer ${apiKey}`, "Content-Type": "application/json" },
           body: JSON.stringify({ from: FROM, to: [recipient], ...(replyTo ? { reply_to: replyTo } : {}), subject: subject.slice(0, 200), text }),

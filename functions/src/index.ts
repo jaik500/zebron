@@ -55,6 +55,7 @@ import { cleanWhatsAppNumber, whatsappNumberOf } from "./push-notifications";
  * The API key is stored in Firebase Secret Manager.
  * It is never exposed to the Angular application.
  */
+import {resendFetch} from "./environment";
 const RESEND_API_URL = "https://api.resend.com/emails";
 const ZEBRON_FROM_EMAIL = "Zebron <noreply@zebron.org>";
 
@@ -869,7 +870,7 @@ export const resetUserPassword = onCall(
      * Send the password-reset email through Resend.
      */
     try {
-      const response = await fetch(RESEND_API_URL, {
+      const response = await resendFetch(RESEND_API_URL, {
         method: "POST",
 
         headers: {
@@ -1261,7 +1262,7 @@ export const sendContactReply = onCall(
      * Send the email through Resend.
      */
     try {
-      const response = await fetch(RESEND_API_URL, {
+      const response = await resendFetch(RESEND_API_URL, {
         method: "POST",
 
         headers: {
@@ -1469,7 +1470,7 @@ export const sendNewContactMessage = onCall(
       /**
        * Send the email through Resend.
        */
-      const response = await fetch(RESEND_API_URL, {
+      const response = await resendFetch(RESEND_API_URL, {
         method: "POST",
 
         headers: {

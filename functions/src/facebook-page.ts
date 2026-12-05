@@ -7,6 +7,7 @@ import { HttpsError, onCall } from "firebase-functions/v2/https";
 import * as logger from "firebase-functions/logger";
 
 import { requirePlatformAdministrator } from "./platform-admin-authorization";
+import { isProduction } from "./environment";
 
 /**
  * Post a Zebron page (a blog post, a resource, a course...) to Zebron's
@@ -48,6 +49,10 @@ export const postToFacebookPage = onCall(
     }
     if (!message) {
       throw new HttpsError("invalid-argument", "Write a short message for the post.");
+    }
+
+    if (!isProduction()) {
+      throw new HttpsError("failed-precondition", "Posting to Facebook only works on the live Zebron, not in staging.");
     }
 
     const token = FACEBOOK_PAGE_TOKEN.value();

@@ -45,6 +45,7 @@ import {
  */
 
 const REGION = "us-central1";
+import {resendFetch} from "./environment";
 const RESEND_API_URL = "https://api.resend.com/emails";
 const FROM_ADDRESS = "noreply@zebron.org";
 const PLATFORM_SENDER_NAME = "Zebron";
@@ -355,7 +356,7 @@ export const sendOrganizationMailboxEmail = onCall(
     await sentRef.set(record);
 
     try {
-      const response = await fetch(RESEND_API_URL, {
+      const response = await resendFetch(RESEND_API_URL, {
         method: "POST",
         headers: {
           "Authorization": `Bearer ${apiKey}`,

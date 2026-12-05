@@ -1,0 +1,81 @@
+# Zebron environments
+
+Zebron runs in separate environments so changes are tested before they reach
+real organizations. Each is its own Firebase project: its own accounts,
+databases, files, functions, secrets and website. Data and keys are never
+shared between them.
+
+| Environment | Where | Data | Payments | Who |
+| --- | --- | --- | --- | --- |
+| Development | A developer's computer (`ng serve`; Firebase emulators planned) | Disposable | Stripe test mode | Developers |
+| Staging | Firebase project `zebron-staging` | Fictional demo organizations | Stripe test mode, Mobile Money sandboxes | Zebron team and selected testers |
+| Production | Firebase project `zebron-2b49f`, zebron.org | Real organizations and customers | Live | Everyone |
+
+A public demonstration site (for example demo.zebron.org) can come later, as
+its own environment, so testers never break the demo.
+
+## How the code knows its environment
+
+- **Website (browser and server rendering):**
+  - `src/app/core/environment/environments.ts` holds each environment's Firebase settings.
+  - `active-environment.ts` says which one this build uses.
+  - `scripts/set-environment.mjs` runs before every `npm run build` (npm `prebuild`) and sets it from `ZEBRON_ENV`: `production`, the default, or `staging`.
+  - The staging App Hosting backend sets `ZEBRON_ENV=staging` in `apphosting.staging.yaml`.
+  - Keep `active-environment.ts` at `'production'` in git.
+- **Outside production the website:**
+  - shows an amber **Staging: test data only** badge on every page (`app.ts`);
+  - tells search engines not to index it (`X-Robots-Tag: noindex` in `server.ts`).
+- **Cloud Functions:** `functions/src/environment.ts` decides from the project ID. Only `zebron-2b49f` is production; every other project, and the emulators, are not. A copy can never believe it is production by mistake.
+- **Firebase CLI aliases** (`.firebaserc`): `production` (also `default`) and `staging`. Always name the project when deploying: `--project staging` or `--project production`.
+
+## What staging does differently
+
+- **Email:**
+  - Every Resend send goes through `resendFetch()`.
+  - Outside production it sends only to `@zebron.org` addresses and to addresses in `STAGING_EMAIL_ALLOWLIST` (comma separated, in `functions/.env.zebron-staging`, not in git).
+  - Other recipients are dropped and logged.
+  - Subjects start with `[STAGING]`.
+  - Inbound email is forwarded only to allowed addresses.
+- **Facebook:** `postToFacebookPage` refuses with "Posting to Facebook only works on the live Zebron, not in staging."
+- **Stripe:** staging's `STRIPE_SECRET_KEY` must be a **test** key (`sk_test_` or `rk_test_`).
+- **Scheduled jobs** run on staging's own data. Their emails follow the email rule above.
+
+## Secrets in staging
+
+Set each one in the staging project, never with production values for payments or social accounts:
+
+```
+npx.cmd firebase functions:secrets:set NAME --project staging
+```
+
+| Secret | Staging value |
+| --- | --- |
+| `STRIPE_SECRET_KEY` | A Stripe **test** key |
+| `RESEND_API_KEY` | A Resend key (sending is limited as above) |
+| `RESEND_WEBHOOK_SECRET` | Any value until inbound email is set up for staging |
+| `GEMINI_API_KEY` | A key for the help assistant (or a separate one for staging) |
+| `FACEBOOK_PAGE_TOKEN` | Any placeholder (posting is off in staging) |
+| `USAJOBS_API_KEY`, `USAJOBS_USER_AGENT` | The same values as production, or placeholders if staging should not import jobs |
+
+## Releases
+
+- Work happens on `feature/*` branches.
+- `master` collects finished work.
+- **Planned:**
+  - The staging backend deploys from `master`.
+  - The production backend deploys from a `production` branch, which changes only when a release is approved.
+  - Today the production backend still deploys from `master`, so merge to `master` only what is ready for production.
+- **Functions and rules** deploy by hand:
+  1. `--project staging` first, then test.
+  2. Then `--project production`.
+
+## Setting up staging (state)
+
+- [x] Project `zebron-staging`, web app, CLI alias
+- [x] Firestore `(default)` in nam5 (the same as production)
+- [ ] Billing (Blaze) linked: needed for functions, App Hosting, Storage, secrets and TTL indexes
+- [ ] Rules and indexes, Authentication (email and Google), Storage
+- [ ] Secrets, then functions
+- [ ] App Hosting backend `zebron-staging-web` (environment name `staging`)
+- [ ] Fictional demo organizations (Douala Supermarket, Douala Beauty Salon, Bright Future Academy)
+- [ ] Production backend moved to the `production` branch

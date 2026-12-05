@@ -33,6 +33,7 @@ import { organizationInboundAddress } from "./inbound-email";
  
 const REGION = "us-central1";
  
+import {resendFetch} from "./environment";
 const RESEND_API_URL = "https://api.resend.com/emails";
  
 /**
@@ -761,7 +762,7 @@ async function sendEmail(
   replyTo: string | null = null,
   organizationId: string | null = null,
 ): Promise<string | null> {
-  const response = await fetch(RESEND_API_URL, {
+  const response = await resendFetch(RESEND_API_URL, {
     method: "POST",
     headers: {
       Authorization: `Bearer ${apiKey}`,

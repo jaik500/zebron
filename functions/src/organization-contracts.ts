@@ -53,6 +53,7 @@ import { pushToPlatformAdmins } from "./push-notifications";
  */
 
 const REGION = "us-central1";
+import {resendFetch} from "./environment";
 const RESEND_API_URL = "https://api.resend.com/emails";
 const FROM = "Zebron <noreply@zebron.org>";
 
@@ -1502,7 +1503,7 @@ async function notify(to: string[], subject: string, text: string): Promise<void
   }
 
   try {
-    const response = await fetch(RESEND_API_URL, {
+    const response = await resendFetch(RESEND_API_URL, {
       method: "POST",
       headers: { "Authorization": `Bearer ${apiKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({ from: FROM, to: recipients, subject: subject.slice(0, 200), text }),

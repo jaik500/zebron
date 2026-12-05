@@ -30,6 +30,7 @@ import { PullToRefreshComponent } from './shared/components/pull-to-refresh/pull
 import { OrganizationBrandingService } from './features/partner/branding/organization-branding';
 import { AppInstallService } from './shared/app-install/app-install.service';
 import { PushNotificationService } from './features/notifications/push-notification.service';
+import { ZEBRON_ENVIRONMENT } from './core/environment/environments';
 import { ChatCallPanelComponent } from './features/community/chat/components/chat-call-panel/chat-call-panel.component';
 
 @Component({
@@ -48,6 +49,10 @@ import { ChatCallPanelComponent } from './features/community/chat/components/cha
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="flex min-h-screen flex-col">
+      @if (environmentLabel) {
+        <!-- Not production: a badge on every page (core/environment). -->
+        <div class="pointer-events-none fixed bottom-2 left-2 z-[1000] rounded-md bg-amber-500 px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-black shadow-lg" role="status">{{ environmentLabel }}</div>
+      }
 
       <!-- ========================================================
            GLOBAL HEADER
@@ -117,6 +122,8 @@ import { ChatCallPanelComponent } from './features/community/chat/components/cha
   styles: [],
 })
 export class App {
+  /** Staging badge text; empty in production. */
+  protected readonly environmentLabel = ZEBRON_ENVIRONMENT.label;
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);
   private readonly localization = inject(LocalizationService);
