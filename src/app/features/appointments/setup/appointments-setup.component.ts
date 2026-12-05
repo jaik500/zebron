@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { currencyForTimeZone, formatMoney } from '../../../core/country/money';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCheckboxModule } from '@angular/material/checkbox';
@@ -574,7 +575,7 @@ export class AppointmentsSetupComponent {
       durationMinutes: 30,
       bufferMinutes: 0,
       priceCents: 0,
-      currency: this.services()[0]?.currency ?? (this.settings().timeZone.startsWith('America/') ? (/Toronto|Montreal|Vancouver|Edmonton|Winnipeg|Halifax|Regina|St_Johns/.test(this.settings().timeZone) ? 'CAD' : 'USD') : 'USD'),
+      currency: this.services()[0]?.currency ?? currencyForTimeZone(this.settings().timeZone),
       // Everyone offers a new service until changed.
       staffIds: this.staff().map((member) => member.id),
       active: true,
@@ -616,11 +617,7 @@ export class AppointmentsSetupComponent {
   }
 
   protected price(service: AppointmentService): string {
-    try {
-      return new Intl.NumberFormat(this.i18n.language() === 'fr' ? 'fr-CA' : 'en-US', { style: 'currency', currency: service.currency }).format(service.priceCents / 100);
-    } catch {
-      return String(service.priceCents / 100);
-    }
+    return formatMoney(service.priceCents / 100, service.currency, this.i18n.language());
   }
 
   protected initials(name: string): string {

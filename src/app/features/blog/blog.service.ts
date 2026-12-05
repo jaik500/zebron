@@ -75,6 +75,7 @@ export class BlogService {
       publishedAt: (data['publishedAt'] as Timestamp | null) ?? null,
       publishAt: (data['publishAt'] as Timestamp | null) ?? null,
       related: sanitizeRelated(data['related']),
+      countries: Array.isArray(data['countries']) ? (data['countries'] as unknown[]).filter((c): c is string => typeof c === 'string') : [],
     };
   }
 

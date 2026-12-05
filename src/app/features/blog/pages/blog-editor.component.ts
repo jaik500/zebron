@@ -8,6 +8,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { ZEBRON_COUNTRIES } from '../../../core/country/country';
 import { NgClass } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -309,6 +310,19 @@ interface FormatTool {
                   </mat-select>
                 </mat-form-field>
 
+                @if (context.section === 'public') {
+                  <!-- Which countries' visitors see the post (header country menu). None chosen: everywhere. -->
+                  <mat-form-field appearance="outline" class="zb-field zb-field--dense" subscriptSizing="dynamic">
+                    <mat-label>{{ 'Show in' | t }}</mat-label>
+                    <mat-select [(ngModel)]="countries" name="countries" multiple [placeholder]="'Every country' | t">
+                      @for (country of zebronCountries; track country.code) {
+                        <mat-option [value]="country.code">{{ country.name | t }}</mat-option>
+                      }
+                    </mat-select>
+                    <mat-hint>{{ 'Leave empty to show it in every country.' | t }}</mat-hint>
+                  </mat-form-field>
+                }
+
                 @if (canPublish()) {
                   <div class="mb-3 space-y-2" role="radiogroup" [attr.aria-label]="'When to publish' | t">
                     <label class="flex items-center gap-2 text-sm">
@@ -446,6 +460,8 @@ export class BlogEditorComponent implements OnInit {
   protected content = '';
   protected topic = this.topics[0];
   protected pinned = false;
+  protected countries: string[] = [];
+  protected readonly zebronCountries = ZEBRON_COUNTRIES;
   protected related: RelatedLink[] = [];
   protected when: 'now' | 'later' = 'now';
   protected publishAt = '';
@@ -503,6 +519,7 @@ export class BlogEditorComponent implements OnInit {
     this.content = post.content;
     this.topic = post.topic || this.topics[0];
     this.pinned = post.pinned;
+    this.countries = [...post.countries];
     this.related = post.related;
     this.cover.set(post.cover);
     this.coverImage.set(post.coverImage ?? '');
@@ -559,6 +576,7 @@ export class BlogEditorComponent implements OnInit {
       coverImageAlt: this.coverImageAlt,
       pinned: this.canPublish() ? this.pinned : (this.existing()?.pinned ?? false),
       related: this.related,
+      countries: this.context.section === 'public' ? this.countries : [],
     };
 
     const id = await this.store.savePost(this.postId, draft, action, scheduledFor);

@@ -3,6 +3,7 @@ import {
   Component,
   OnInit,
   computed,
+  effect,
   inject,
   signal,
 } from '@angular/core';
@@ -34,6 +35,11 @@ interface SettingsSection {
 }
 
 import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
+import { I18nService } from '../../../../core/i18n/i18n.service';
+import { AuthService } from '../../../../core/services/auth.service';
+import { getFunctions, httpsCallable } from 'firebase/functions';
+import { ZEBRON_COUNTRIES, isCountryCode, zebronCountry } from '../../../../core/country/country';
+import { BUSINESS_TYPES } from '../../../../core/country/business-types';
 
 @Component({
   selector: 'app-partner-settings',
@@ -318,6 +324,72 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
                           <span class="status-dot"></span>
                           {{ 'Active' | t }}
                         </div>
+                      </div>
+
+                      <!-- Country and business: currency, time zone and default language follow the country.
+                           Saved by updateOrganizationCountryProfile (owners and administrators). -->
+                      <div class="mt-6 border-t border-slate-200 pt-5">
+                        <h3 class="text-sm font-semibold text-[#032D42]">{{ 'Country and business' | t }}</h3>
+                        <p class="mt-1 text-xs text-slate-500">
+                          {{ 'The country sets your currency, time zone and default language.' | t }}
+                          @if (countryFacts(); as facts) {
+                            {{ 'Currency: {currency} · Time zone: {zone}' | t: facts }}
+                          }
+                        </p>
+
+                        <div class="mt-3 grid gap-x-3 sm:grid-cols-2">
+                          <mat-form-field appearance="outline" class="zb-field">
+                            <mat-label>{{ 'Country' | t }}</mat-label>
+                            <mat-select [(ngModel)]="profileCountry" name="profileCountry" [disabled]="!canEditCountry()">
+                              @for (item of zebronCountries; track item.code) {
+                                <mat-option [value]="item.code">{{ item.name | t }}</mat-option>
+                              }
+                            </mat-select>
+                          </mat-form-field>
+
+                          <mat-form-field appearance="outline" class="zb-field">
+                            <mat-label>{{ 'Type of business' | t }}</mat-label>
+                            <mat-select [(ngModel)]="profileBusinessType" name="profileBusinessType" [disabled]="!canEditCountry()">
+                              @for (type of businessTypes; track type.key) {
+                                <mat-option [value]="type.key">{{ type.label | t }}</mat-option>
+                              }
+                            </mat-select>
+                          </mat-form-field>
+
+                          <mat-form-field appearance="outline" class="zb-field">
+                            <mat-label>{{ 'Default language' | t }}</mat-label>
+                            <mat-select [(ngModel)]="profileLanguage" name="profileLanguage" [disabled]="!canEditCountry()">
+                              <mat-option value="fr">Français</mat-option>
+                              <mat-option value="en">English</mat-option>
+                            </mat-select>
+                          </mat-form-field>
+
+                          @if (profileCountry === 'CM') {
+                            <mat-form-field appearance="outline" class="zb-field">
+                              <mat-label>{{ 'NIU (taxpayer number)' | t }}</mat-label>
+                              <input matInput [(ngModel)]="profileNiu" name="profileNiu" [disabled]="!canEditCountry()" />
+                            </mat-form-field>
+
+                            <mat-form-field appearance="outline" class="zb-field">
+                              <mat-label>{{ 'RCCM (trade register number)' | t }}</mat-label>
+                              <input matInput [(ngModel)]="profileRccm" name="profileRccm" [disabled]="!canEditCountry()" />
+                            </mat-form-field>
+                          }
+                        </div>
+
+                        @if (canEditCountry()) {
+                          <button
+                            mat-flat-button
+                            type="button"
+                            class="!rounded-lg !bg-[#007979] !text-white"
+                            [disabled]="savingCountry() || !profileCountry"
+                            (click)="saveCountryProfile()"
+                          >
+                            {{ (savingCountry() ? 'Saving…' : 'Save country and business') | t }}
+                          </button>
+                        } @else {
+                          <p class="text-xs text-slate-500">{{ 'Only owners and administrators can change these.' | t }}</p>
+                        }
                       </div>
 
                     </div>
@@ -922,6 +994,64 @@ export class PartnerSettingsComponent implements OnInit {
 protected readonly canEditSettings = computed(
   () => this.access.canManageSettings(),
 );
+
+  // ---------- Country and business (functions/src/organization-country.ts) ----------
+  protected readonly zebronCountries = ZEBRON_COUNTRIES;
+  protected readonly businessTypes = BUSINESS_TYPES;
+  protected profileCountry = '';
+  protected profileBusinessType = '';
+  protected profileLanguage: 'en' | 'fr' = 'en';
+  protected profileNiu = '';
+  protected profileRccm = '';
+  protected readonly savingCountry = signal(false);
+  private readonly auth = inject(AuthService);
+  private readonly i18n = inject(I18nService);
+
+  protected readonly canEditCountry = computed(() => {
+    const role = this.organizationStore.organizationRole();
+    return role === 'org_owner' || role === 'org_admin' || this.auth.isAdmin;
+  });
+
+  /** Currency and time zone of the saved country, for the hint. */
+  protected readonly countryFacts = computed(() => {
+    const organization = this.organizationStore.selectedOrganization();
+    return organization?.currency && organization.timeZone
+      ? { currency: organization.currency, zone: organization.timeZone }
+      : null;
+  });
+
+  private readonly fillCountryProfile = effect(() => {
+    const organization = this.organizationStore.selectedOrganization();
+    if (!organization) return;
+    const country = isCountryCode(organization.country) ? organization.country : '';
+    this.profileCountry = country;
+    this.profileBusinessType = organization.businessType ?? '';
+    this.profileLanguage = organization.defaultLanguage ?? (country ? zebronCountry(country).defaultLanguage : 'en');
+    this.profileNiu = organization.taxIds?.niu ?? '';
+    this.profileRccm = organization.taxIds?.rccm ?? '';
+  });
+
+  protected async saveCountryProfile(): Promise<void> {
+    const organizationId = this.organizationStore.selectedOrganization()?.id;
+    if (!organizationId || !this.profileCountry) return;
+    this.savingCountry.set(true);
+    try {
+      await httpsCallable(getFunctions(undefined, 'us-central1'), 'updateOrganizationCountryProfile')({
+        organizationId,
+        country: this.profileCountry,
+        businessType: this.profileBusinessType,
+        defaultLanguage: this.profileLanguage,
+        niu: this.profileNiu,
+        rccm: this.profileRccm,
+      });
+      this.toast.success(this.i18n.t('Country and business saved.'));
+    } catch (error) {
+      const message = error instanceof Error ? error.message : '';
+      this.toast.error(message || this.i18n.t('We could not save the country and business. Please try again.'));
+    } finally {
+      this.savingCountry.set(false);
+    }
+  }
 
   // ---------- Appearance (organizations/{id}/settings/branding) ----------
   private readonly branding = inject(OrganizationBrandingService);

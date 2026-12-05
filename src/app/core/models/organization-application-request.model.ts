@@ -66,6 +66,16 @@ export interface OrganizationApplicationRequest {
 
   country?: string;
 
+  /** Country code chosen in the form (CM, US), when it is one Zebron serves (core/country). */
+  countryCode?: string;
+
+  /** shop, pharmacy, salon… (BUSINESS_TYPES in core/country/business-types.ts). */
+  businessType?: string;
+
+  /** Cameroon: Numéro d'Identifiant Unique and trade register (RCCM) numbers. */
+  niu?: string;
+  rccm?: string;
+
   state?: string;
 
   city?: string;

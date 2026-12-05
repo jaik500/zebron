@@ -1,3 +1,4 @@
+import { formatMoney } from '../../../core/country/money';
 /**
  * Appointments: dates and times on the booking page, always shown in the
  * business's time zone (where the appointment happens).
@@ -61,13 +62,10 @@ export function differentTimeZone(timeZone: string): boolean {
   }
 }
 
+/** A service price (stored in hundredths, also for FCFA) for the booking page. */
 export function priceOf(cents: number, currency: string, language: string): string {
   if (!cents) return '';
-  try {
-    return new Intl.NumberFormat(localeFor(language), { style: 'currency', currency, minimumFractionDigits: cents % 100 ? 2 : 0 }).format(cents / 100);
-  } catch {
-    return `${(cents / 100).toFixed(2)} ${currency}`;
-  }
+  return formatMoney(cents / 100, currency, language);
 }
 
 export function durationOf(minutes: number): string {

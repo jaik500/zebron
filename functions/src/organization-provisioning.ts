@@ -1,4 +1,5 @@
 /* eslint-disable max-len */
+import { organizationCountryFields } from "./organization-country";
 
 import {
   HttpsError,
@@ -83,6 +84,12 @@ interface OrganizationApplicationRequest {
   contactEmail: string;
   contactPhone?: string;
   country?: string;
+  /** Country code chosen in the form (CM, US), when it is one Zebron serves. */
+  countryCode?: string;
+  businessType?: string;
+  /** Cameroon: Numéro d'Identifiant Unique and trade register number. */
+  niu?: string;
+  rccm?: string;
   state?: string;
   city?: string;
   requestedApplications: RequestedApplicationInput[];
@@ -754,6 +761,14 @@ if (
             logoUrl: null,
 
             locationId: null,
+
+            // Country, currency, time zone, language, business type, tax numbers.
+            ...organizationCountryFields({
+              country: application.countryCode || application.country,
+              businessType: application.businessType,
+              niu: application.niu,
+              rccm: application.rccm,
+            }),
 
             status:
               "onboarding" as OrganizationStatus,

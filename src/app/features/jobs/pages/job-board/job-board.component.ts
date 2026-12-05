@@ -9,6 +9,9 @@ import { JobStore } from '../../stores/job.store';
 import { SaveJobButtonComponent } from '../../components/save-job-button.component';
 import { LIST_FILTER, ListFilter } from '../../../../shared/list-filter';
 import { PageViewOptionsService } from '../../../../shared/page-view/page-view-options.service';
+import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
+import { I18nService } from '../../../../core/i18n/i18n.service';
+import { CountryService } from '../../../../core/country/country.service';
 
 const PAGE_SIZE = 20;
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -49,7 +52,7 @@ const EMPTY: BoardFilters = { q: '', location: '', category: '', type: '', arran
   standalone: true,
   // Show matching / Filter out (shared/list-filter): filter buttons on company, location, arrangement and type.
   providers: [ListFilter],
-  imports: [RouterLink, MatIconModule, SaveJobButtonComponent, ...LIST_FILTER],
+  imports: [RouterLink, MatIconModule, SaveJobButtonComponent, TranslatePipe, ...LIST_FILTER],
   template: `
     <main class="min-h-screen overflow-x-clip bg-gray-50 mt-16 lg:mt-14">
       <!-- Search and filters stay in view below the universal header (fixed; h-16, lg:h-14). -->
@@ -219,7 +222,18 @@ const EMPTY: BoardFilters = { q: '', location: '', category: '', type: '', arran
             </div>
           </div>
 
-          @if (!results().length) {
+          @if (!results().length && !anyFilter() && !store.filteredJobs().length) {
+            <!-- No jobs at all in the visitor's country (for example Cameroon, while the board starts there). -->
+            <section class="rounded-xl border border-gray-200 bg-white p-8 text-center shadow-sm">
+              <h2 class="text-base font-bold text-[#032D42]">{{ 'No jobs in {country} yet' | t: { country: countryName() } }}</h2>
+              <p class="mt-1 text-sm text-gray-600">{{ 'Jobs in {country} will appear here as soon as they are posted. Set a job alert to hear about them.' | t: { country: countryName() } }}</p>
+              <div class="mt-4 flex justify-center">
+                <a routerLink="/jobs/my" class="inline-flex h-10 items-center rounded-lg bg-[#007979] px-4 text-sm font-semibold text-white hover:bg-[#006666]">
+                  {{ 'Set a job alert' | t }}
+                </a>
+              </div>
+            </section>
+          } @else if (!results().length) {
             <section class="rounded-xl border border-gray-200 bg-white p-8 text-center shadow-sm">
               <h2 class="text-base font-bold text-[#032D42]">No jobs match yet</h2>
               <p class="mt-1 text-sm text-gray-600">Try fewer words or another location, or set a job alert to hear when one is posted.</p>
@@ -336,6 +350,12 @@ const EMPTY: BoardFilters = { q: '', location: '', category: '', type: '', arran
 })
 export class JobBoardComponent implements OnInit {
   protected readonly store = inject(JobStore);
+  private readonly countryService = inject(CountryService);
+  private readonly i18n = inject(I18nService);
+  protected readonly countryName = computed(() => {
+    const country = this.countryService.current();
+    return this.i18n.language() === 'fr' ? country.nameFr : country.name;
+  });
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly destroyRef = inject(DestroyRef);

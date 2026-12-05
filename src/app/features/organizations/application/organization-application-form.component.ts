@@ -34,6 +34,10 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { I18nService } from '../../../core/i18n/i18n.service';
+import { MatSelectModule } from '@angular/material/select';
+import { CountryService } from '../../../core/country/country.service';
+import { ZEBRON_COUNTRIES, countryCodeFromText, zebronCountry } from '../../../core/country/country';
+import { BUSINESS_TYPES } from '../../../core/country/business-types';
 
 @Component({
   selector: 'app-organization-application-form',
@@ -42,7 +46,7 @@ import { I18nService } from '../../../core/i18n/i18n.service';
     TranslatePipe,
     CommonModule,
     ReactiveFormsModule,
-    RouterLink, MatFormFieldModule, MatInputModule],
+    RouterLink, MatFormFieldModule, MatInputModule, MatSelectModule],
   template: `
     <main class="mt-6 min-h-screen bg-slate-50 px-3 py-5 sm:mt-10 sm:px-6 sm:py-8 lg:px-8">
       <div class="mx-auto w-full max-w-4xl">
@@ -272,18 +276,55 @@ import { I18nService } from '../../../core/i18n/i18n.service';
                     </mat-form-field>
                   </div>
 
-                  <!-- Country -->
+                  <!-- Country: decides currency, time zone and default language (core/country) -->
                   <div>
-
                     <mat-form-field appearance="outline" class="zb-field">
                       <mat-label>{{ 'Country' | t }}</mat-label>
-                      <input matInput
-                      id="country"
-                      type="text"
-                      formControlName="country"
-                    />
+                      <mat-select id="countryCode" formControlName="countryCode">
+                        @for (item of zebronCountries; track item.code) {
+                          <mat-option [value]="item.code">{{ item.name | t }}</mat-option>
+                        }
+                        <mat-option value="other">{{ 'Another country' | t }}</mat-option>
+                      </mat-select>
                     </mat-form-field>
                   </div>
+
+                  @if (form.controls.countryCode.value === 'other') {
+                    <div>
+                      <mat-form-field appearance="outline" class="zb-field">
+                        <mat-label>{{ 'Country name' | t }}</mat-label>
+                        <input matInput id="country" type="text" formControlName="country" />
+                      </mat-form-field>
+                    </div>
+                  }
+
+                  <!-- Business type -->
+                  <div>
+                    <mat-form-field appearance="outline" class="zb-field">
+                      <mat-label>{{ 'Type of business' | t }}</mat-label>
+                      <mat-select id="businessType" formControlName="businessType">
+                        @for (type of businessTypes; track type.key) {
+                          <mat-option [value]="type.key">{{ type.label | t }}</mat-option>
+                        }
+                      </mat-select>
+                    </mat-form-field>
+                  </div>
+
+                  @if (form.controls.countryCode.value === 'CM') {
+                    <!-- Cameroon tax numbers (optional) -->
+                    <div>
+                      <mat-form-field appearance="outline" class="zb-field">
+                        <mat-label>{{ 'NIU (taxpayer number)' | t }}</mat-label>
+                        <input matInput id="niu" type="text" formControlName="niu" />
+                      </mat-form-field>
+                    </div>
+                    <div>
+                      <mat-form-field appearance="outline" class="zb-field">
+                        <mat-label>{{ 'RCCM (trade register number)' | t }}</mat-label>
+                        <input matInput id="rccm" type="text" formControlName="rccm" />
+                      </mat-form-field>
+                    </div>
+                  }
 
                   <!-- State -->
                   <div>
@@ -571,6 +612,9 @@ export class OrganizationApplicationFormComponent
     },
   ];
 
+  protected readonly zebronCountries = ZEBRON_COUNTRIES;
+  protected readonly businessTypes = BUSINESS_TYPES;
+
   readonly form = this.fb.nonNullable.group({
     organizationName: [
       '',
@@ -610,7 +654,23 @@ export class OrganizationApplicationFormComponent
       '',
     ],
 
+    countryCode: [
+      inject(CountryService).country() as string,
+    ],
+
     country: [
+      '',
+    ],
+
+    businessType: [
+      '',
+    ],
+
+    niu: [
+      '',
+    ],
+
+    rccm: [
       '',
     ],
 
@@ -738,8 +798,20 @@ export class OrganizationApplicationFormComponent
       contactPhone:
         request.contactPhone ?? '',
 
+      countryCode:
+        countryCodeFromText(request.countryCode || request.country) ?? (request.country ? 'other' : 'US'),
+
       country:
         request.country ?? '',
+
+      businessType:
+        request.businessType ?? '',
+
+      niu:
+        request.niu ?? '',
+
+      rccm:
+        request.rccm ?? '',
 
       state:
         request.state ?? '',
@@ -960,11 +1032,26 @@ export class OrganizationApplicationFormComponent
       }
     : {}),
 
-  ...(formValue.country.trim()
+  // A country Zebron serves: its code and English name; another country: the name typed.
+  ...(formValue.countryCode && formValue.countryCode !== 'other'
     ? {
-        country:
-          formValue.country.trim(),
+        countryCode: formValue.countryCode,
+        country: zebronCountry(formValue.countryCode).name,
       }
+    : formValue.country.trim()
+      ? { country: formValue.country.trim() }
+      : {}),
+
+  ...(formValue.businessType
+    ? { businessType: formValue.businessType }
+    : {}),
+
+  ...(formValue.countryCode === 'CM' && formValue.niu.trim()
+    ? { niu: formValue.niu.trim().toUpperCase() }
+    : {}),
+
+  ...(formValue.countryCode === 'CM' && formValue.rccm.trim()
+    ? { rccm: formValue.rccm.trim().toUpperCase() }
     : {}),
 
   ...(formValue.state.trim()

@@ -24,6 +24,8 @@ import {
 } from './blog.model';
 import { sanitizeRelated } from './related-links';
 import { BlogService } from './blog.service';
+import { CountryService } from '../../core/country/country.service';
+import { isCountryCode, shownInCountry } from '../../core/country/country';
 
 /** What the editor's main button does. */
 export type BlogSaveAction = 'draft' | 'submit' | 'publish' | 'schedule';
@@ -99,14 +101,24 @@ export const BlogStore = signalStore(
 
   withState(initialState),
 
+  withComputed((store) => {
+    // Public posts are shown in the countries they are set for (header country menu); none set: everywhere.
+    const country = inject(CountryService).country;
+    return {
+      inCountry: computed(() =>
+        store.posts().filter((post) => post.section !== 'public' || shownInCountry(post.countries, country())),
+      ),
+    };
+  }),
+
   withComputed((store) => ({
-    topics: computed(() => ['All', ...new Set(store.posts().map((post) => post.topic).filter(Boolean))]),
+    topics: computed(() => ['All', ...new Set(store.inCountry().map((post) => post.topic).filter(Boolean))]),
 
     filteredPosts: computed(() => {
       const term = store.query().trim().toLowerCase();
       const topic = store.topic();
 
-      return store.posts().filter(
+      return store.inCountry().filter(
         (post) =>
           (topic === 'All' || post.topic === topic) &&
           (!term ||
@@ -144,7 +156,7 @@ export const BlogStore = signalStore(
   withComputed((store) => ({
     otherPosts: computed(() => store.filteredPosts().filter((post) => post !== store.featuredPost())),
 
-    mostRead: computed(() => store.posts().slice(0, 3)),
+    mostRead: computed(() => store.inCountry().slice(0, 3)),
   })),
 
   withMethods(
@@ -373,6 +385,7 @@ export const BlogStore = signalStore(
               coverImageAlt: draft.coverImageAlt.trim(),
               pinned: draft.pinned,
               related: sanitizeRelated(draft.related),
+              countries: draft.countries.filter((code) => isCountryCode(code)),
               readingMinutes: readingMinutes(draft.content),
               status,
               reviewNote: null,

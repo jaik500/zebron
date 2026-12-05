@@ -75,11 +75,13 @@ export interface BlogPost {
 
   /** "Continue on Zebron" links shown at the end (see related-links.ts). */
   related: RelatedLink[];
+  /** Public posts: the countries it is shown in (core/country codes, e.g. CM). Empty: every country. */
+  countries: string[];
 }
 
 export type BlogPostDraft = Pick<
   BlogPost,
-  'title' | 'excerpt' | 'content' | 'topic' | 'cover' | 'coverImage' | 'coverImageAlt' | 'pinned' | 'related'
+  'title' | 'excerpt' | 'content' | 'topic' | 'cover' | 'coverImage' | 'coverImageAlt' | 'pinned' | 'related' | 'countries'
 >;
 
 export interface BlogComment {

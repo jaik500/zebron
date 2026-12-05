@@ -10,6 +10,8 @@ import {
 
 import { isJobOpen, Job } from '../../../core/models/job.model';
 import { JobService } from '../../../core/services/job.service';
+import { CountryService } from '../../../core/country/country.service';
+import { jobCountryCode } from '../../../core/country/country';
 
 
 // ============================================================
@@ -94,6 +96,9 @@ export const JobStore = signalStore(
       selectedLocation,
     }) => {
 
+      // The visitor's country (header menu): the board shows that country's jobs.
+      const country = inject(CountryService).country;
+
       // --------------------------------------------------------
       // Active jobs
       // --------------------------------------------------------
@@ -103,7 +108,7 @@ export const JobStore = signalStore(
       const activeJobs = computed(() =>
         jobs().filter(
           (job) =>
-            isJobOpen(job),
+            isJobOpen(job) && jobCountryCode(job.location) === country(),
         ),
       );
 

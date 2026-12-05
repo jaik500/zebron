@@ -1,4 +1,5 @@
 import { Component, DestroyRef, OnInit, inject, input, output, signal } from '@angular/core';
+import { ZEBRON_COUNTRIES, countryCodeFromText } from '../../../../../core/country/country';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { debounceTime, distinctUntilChanged } from 'rxjs';
 
@@ -318,13 +319,22 @@ import { MatIconModule } from '@angular/material/icon';
                     </mat-form-field>
                   </div>
 
-                  <div class="grid gap-x-3 sm:grid-cols-2">
+                  <div class="grid gap-x-3 sm:grid-cols-3">
+                    <!-- The country decides which job board shows the job (core/country). -->
+                    <mat-form-field appearance="outline" class="zb-field">
+                      <mat-label>Country</mat-label>
+                      <mat-select id="country" formControlName="country">
+                        @for (name of countryOptions(); track name) {
+                          <mat-option [value]="name">{{ name }}</mat-option>
+                        }
+                      </mat-select>
+                    </mat-form-field>
                     <mat-form-field appearance="outline" class="zb-field">
                       <mat-label>City</mat-label>
                       <input matInput id="city" type="text" formControlName="city" placeholder="e.g. Washington" />
                     </mat-form-field>
                     <mat-form-field appearance="outline" class="zb-field">
-                      <mat-label>State</mat-label>
+                      <mat-label>State / region</mat-label>
                       <input matInput id="state" type="text" formControlName="state" placeholder="e.g. DC" />
                     </mat-form-field>
                   </div>
@@ -519,6 +529,19 @@ export class JobFormComponent implements OnInit {
   // Job Form
   // =========================================================
 
+  /** Countries a job can be in: Zebron's countries, plus another one an imported job already has. */
+  protected readonly countryOptions = signal<string[]>(ZEBRON_COUNTRIES.map((country) => country.name));
+
+  /** The form value for a job's country; keeps a country Zebron doesn't list (USAJOBS posts abroad). */
+  private useCountry(text: string | undefined): string {
+    const code = countryCodeFromText(text);
+    if (code) return ZEBRON_COUNTRIES.find((country) => country.code === code)!.name;
+    const name = text?.trim();
+    if (!name) return 'United States';
+    if (!this.countryOptions().includes(name)) this.countryOptions.update((list) => [...list, name]);
+    return name;
+  }
+
   protected readonly jobForm = this.fb.nonNullable.group({
     title: ['', [Validators.required, Validators.maxLength(150)]],
 
@@ -539,6 +562,8 @@ export class JobFormComponent implements OnInit {
     workArrangement: ['', Validators.required],
 
     categoryName: ['', Validators.required],
+
+    country: ['United States'],
 
     city: [''],
 
@@ -731,6 +756,8 @@ export class JobFormComponent implements OnInit {
         workArrangement: job.workArrangement ?? '',
 
         categoryName: job.categoryName ?? '',
+
+        country: this.useCountry(job.location?.country),
 
         city: job.location?.city ?? '',
 
@@ -1035,7 +1062,7 @@ export class JobFormComponent implements OnInit {
 
             state: formValue.state?.trim() ?? '',
 
-            country: 'United States',
+            country: formValue.country || 'United States',
           },
 
           compensation: this.buildCompensation(
@@ -1134,7 +1161,7 @@ const organization =
 
           state: formValue.state?.trim() ?? '',
 
-          country: 'United States',
+          country: formValue.country || 'United States',
         },
 
         compensation: this.buildCompensation(

@@ -1,4 +1,6 @@
 import { CommonModule } from '@angular/common';
+import { ZEBRON_COUNTRIES } from '../../../../core/country/country';
+import { BUSINESS_TYPES } from '../../../../core/country/business-types';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { doc, getDoc, updateDoc } from 'firebase/firestore';
 
@@ -524,6 +526,32 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
                     <option value="">All statuses</option>
                     @for (status of statusOptions(); track status) {
                       <option [value]="status">{{ status | titlecase }}</option>
+                    }
+                  </select>
+
+                  <!-- Country and business type (organizations/{id}.country, .businessType) -->
+                  <select
+                    class="h-10 rounded-lg border border-gray-200 bg-white px-3 text-sm text-gray-700 outline-none focus:border-[#007979]"
+                    aria-label="Filter by country"
+                    [value]="countryFilter()"
+                    (change)="countryFilter.set($any($event.target).value)"
+                  >
+                    <option value="">All countries</option>
+                    @for (country of zebronCountries; track country.code) {
+                      <option [value]="country.code">{{ country.name }}</option>
+                    }
+                    <option value="none">No country set</option>
+                  </select>
+
+                  <select
+                    class="h-10 rounded-lg border border-gray-200 bg-white px-3 text-sm text-gray-700 outline-none focus:border-[#007979]"
+                    aria-label="Filter by type of business"
+                    [value]="businessFilter()"
+                    (change)="businessFilter.set($any($event.target).value)"
+                  >
+                    <option value="">All business types</option>
+                    @for (type of businessTypes; track type.key) {
+                      <option [value]="type.key">{{ type.label }}</option>
                     }
                   </select>
 
@@ -1138,6 +1166,14 @@ export class OrganizationAdminComponent implements OnInit {
 
   protected readonly statusFilter = signal('');
 
+  protected readonly countryFilter = signal('');
+
+  protected readonly businessFilter = signal('');
+
+  protected readonly zebronCountries = ZEBRON_COUNTRIES;
+
+  protected readonly businessTypes = BUSINESS_TYPES;
+
   protected readonly expandedId = signal<string | null>(null);
 
   protected readonly statusOptions = computed(() =>
@@ -1147,9 +1183,17 @@ export class OrganizationAdminComponent implements OnInit {
   protected readonly filteredOrganizations = computed(() => {
     const words = this.search().trim().toLowerCase().split(/\s+/).filter(Boolean);
     const status = this.statusFilter();
+    const country = this.countryFilter();
+    const business = this.businessFilter();
 
     return this.organizations().filter((organization) => {
       if (status && this.organizationStatus(organization) !== status) {
+        return false;
+      }
+      if (country && (country === 'none' ? !!organization.country : organization.country !== country)) {
+        return false;
+      }
+      if (business && organization.businessType !== business) {
         return false;
       }
       if (!words.length) {
@@ -1166,6 +1210,8 @@ export class OrganizationAdminComponent implements OnInit {
   protected clearFilters(): void {
     this.search.set('');
     this.statusFilter.set('');
+    this.countryFilter.set('');
+    this.businessFilter.set('');
   }
 
   /** "Create Organization": empty form. */

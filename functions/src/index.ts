@@ -2797,6 +2797,7 @@ export { createDocumentQuiz, gradeDocumentQuiz, cleanUpDocumentQuizzes } from ".
 export { runContentChecksNow, weeklyContentChecks } from "./content-checks";
 export { enrollInCertification, startCertificationExam, submitCertificationExam } from "./certifications";
 export { postToFacebookPage } from "./facebook-page";
+export { updateOrganizationCountryProfile } from "./organization-country";
 export {
   getOrganizationMessaging,
   setOrganizationMessagingMode,

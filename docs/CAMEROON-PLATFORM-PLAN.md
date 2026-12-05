@@ -6,6 +6,15 @@ provisioning, billing requests, admin, support and help assistant. Each
 business is a Zebron organization and switches on the applications it uses:
 **Zebron POS** first, **Appointments** (already built), and more to come.
 
+**Front door (decided 5 December 2026):** one platform with a separate
+Cameroon front door: its own domain and a home page that shows only the
+business applications, on top of the same Zebron accounts, organizations
+and admin.
+
+**Country-aware platform (decided 5 December 2026):** the whole platform
+knows the visitor's country. Someone in Cameroon sees Cameroon jobs and
+posts; the header menu lets anyone switch country.
+
 This file is the plan. When a step is built, update `docs/ZEBRON-CONTEXT.md`
 and the knowledge articles as usual, and tick the step here.
 
@@ -79,13 +88,31 @@ unit (FCFA has none, so whole francs), formatted by currency and language.
 
 ## Phases
 
-### Phase 0: Cameroon layer
-- [ ] Organization fields above, in the application form and organization
-      settings (function-written)
-- [ ] Money helper (XAF) used by Appointments and POS
+### Phase 0: Cameroon layer and country awareness
+- [x] Visitor country: `CountryService` (saved choice, else time zone
+      Africa/Douala → Cameroon, else United States); Country section in the
+      header's country and language menu
+- [x] Job board shows the visitor's country's jobs; job form has Country
+- [x] Blog posts have **Show in** countries; the public blog filters by them
+- [x] Organization fields above, in the application form and in Settings →
+      Organization (callable `updateOrganizationCountryProfile`)
+- [x] Money helper (`core/country/money.ts`, XAF without cents) used by
+      Appointments; new services in Douala default to FCFA
+- [x] Admin → Organizations: filter by country and business type
 - [ ] Organization language and time zone used in emails, receipts and
       booking pages
-- [ ] Admin: filter organizations by country and business type
+- [ ] Country on the signed-in user's profile (today: on the device only)
+- [ ] Country filters for Community posts, the resources directory, courses
+      and job alerts
+- [ ] Tag the existing public blog posts that are only about the DMV with
+      **Show in: United States**
+
+### Phase 0b: the Cameroon front door
+- [ ] Choose the domain (for example a .cm domain) and connect it to App
+      Hosting
+- [ ] A Cameroon home page (French first) listing the business applications
+      (POS, Appointments…) with the organization application
+- [ ] Visitors on that domain start with Cameroon as their country
 
 ### Phase 1: Zebron POS inside Zebron
 - [ ] `pos` application in the catalogue and provisioning

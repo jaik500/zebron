@@ -54,6 +54,20 @@ export interface Organization {
   locationId?: string;
 
   /**
+   * Country profile (functions/src/organization-country.ts): set when Zebron
+   * approves the application, changed by owners and administrators in
+   * Settings → Organization. country is a code Zebron serves (core/country);
+   * null for other countries.
+   */
+  country?: string | null;
+  currency?: string | null;
+  timeZone?: string | null;
+  defaultLanguage?: 'en' | 'fr' | null;
+  businessType?: string | null;
+  /** Cameroon: NIU and RCCM numbers. */
+  taxIds?: { niu: string | null; rccm: string | null } | null;
+
+  /**
    * New organization lifecycle state.
    */
   status?: OrganizationStatus;
