@@ -1,3 +1,7 @@
+> **Archived on 5 December 2026.** Out of date: replaced by ZEB-PLT-ARC-001
+> Platform Architecture (`docs/library/01-platform/ZEB-PLT-ARC-001-platform-architecture.md`).
+> Kept for history only; do not use it for new work.
+
 Zebron Architecture Documentation
 
 Version 2.0 — Platform Foundation & Target Architecture

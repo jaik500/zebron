@@ -22,16 +22,15 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 
 | ID | Title | Version | Status | Class. | Lang. | Next review | File |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| ZEB-PLT-ARC-001 | Platform Architecture | 0.1 | Draft | Internal | en | (on approval) | `01-platform/ZEB-PLT-ARC-001-platform-architecture.md` |
-| ZEB-PLT-SOP-001 | Software Release and Deployment SOP | 0.1 | Draft | Internal | en | (on approval) | `01-platform/ZEB-PLT-SOP-001-release-and-deployment.md` |
+| ZEB-PLT-ARC-001 | Platform Architecture | 1.0 | Approved | Internal | en | 2027-12-05 | `01-platform/ZEB-PLT-ARC-001-platform-architecture.md` |
+| ZEB-PLT-SOP-001 | Software Release and Deployment SOP | 1.0 | Approved | Internal | en | 2027-06-05 | `01-platform/ZEB-PLT-SOP-001-release-and-deployment.md` |
 | ZEB-PLT-STR-001 | Cameroon business software platform: strategy and roadmap | — | Existing, not yet in the standard format | Internal | en | — | `docs/CAMEROON-PLATFORM-PLAN.md` |
 | ZEB-PLT-ENV-001 | Environments (development, staging, production) | — | Existing, not yet in the standard format | Internal | en | — | `docs/ENVIRONMENTS.md` |
 | ZEB-PLT-SEC-001 | Scaling and security runbook | — | Existing, not yet in the standard format | Internal | en | — | `docs/SCALING-AND-SECURITY-RUNBOOK.md` |
 | — | Project context for developers and AI assistants | — | Existing (working document, kept current with every change) | Internal | en | — | `docs/ZEBRON-CONTEXT.md` |
 
-Older documents `docs/architecture.md` and `docs/architecture_v2.md` (August
-2026) are superseded by `docs/ZEBRON-CONTEXT.md`; they will be archived when
-ZEB-PLT-ARC-001 is approved.
+The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
+(see Archived below).
 
 ## 02. Applications
 
@@ -60,4 +59,5 @@ ZEB-PLT-ARC-001 is approved.
 
 | ID | Title | Archived on | Replaced by |
 | --- | --- | --- | --- |
-| — | — | — | — |
+| — (`docs/architecture.md`) | Zebron Architecture Specification | 2026-12-05 | ZEB-PLT-ARC-001 |
+| — (`docs/architecture_v2.md`) | Zebron Architecture Documentation, version 2.0 (August 2026) | 2026-12-05 | ZEB-PLT-ARC-001 |

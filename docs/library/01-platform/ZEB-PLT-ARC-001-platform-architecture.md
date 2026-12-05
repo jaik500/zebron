@@ -3,14 +3,14 @@ id: ZEB-PLT-ARC-001
 title: Platform Architecture
 application: Platform
 type: Architecture
-version: 0.1
-status: Draft
+version: 1.0
+status: Approved
 owner: Zebron platform team
-approved_by:
-approved_on:
+approved_by: Zebron owner
+approved_on: 2026-12-05
 created: 2026-12-05
-last_reviewed:
-next_review:
+last_reviewed: 2026-12-05
+next_review: 2027-12-05
 classification: Internal
 language: en
 ---
@@ -235,8 +235,8 @@ never appear in code or documents.
 - No Firebase emulator setup for running the whole app locally; `ng serve`
   uses a live project.
 - Maintenance mode is recorded but does not block visitors yet.
-- Older architecture notes (`docs/architecture.md`, `docs/architecture_v2.md`)
-  are out of date and will be archived when this document is approved.
+- The older architecture notes (`docs/architecture.md`, `docs/architecture_v2.md`)
+  were archived on 5 December 2026 when this document was approved.
 
 ## 8. Related documents
 
@@ -252,3 +252,4 @@ never appear in code or documents.
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-05 | Zebron platform team | First draft, from ZEBRON-CONTEXT.md and the approved hosting decision |
+| 1.0 | 2026-12-05 | Zebron platform team | Approved by the Zebron owner |

@@ -3,14 +3,14 @@ id: ZEB-PLT-SOP-001
 title: "SOP: Software release and deployment"
 application: Platform
 type: Standard operating procedure
-version: 0.1
-status: Draft
+version: 1.0
+status: Approved
 owner: Zebron platform team
-approved_by:
-approved_on:
+approved_by: Zebron owner
+approved_on: 2026-12-05
 created: 2026-12-05
-last_reviewed:
-next_review:
+last_reviewed: 2026-12-05
+next_review: 2027-06-05
 classification: Internal
 language: en
 ---
@@ -129,3 +129,4 @@ conversation.
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-05 | Zebron platform team | First draft, from the release process set up with staging on 5 December 2026 |
+| 1.0 | 2026-12-05 | Zebron platform team | Approved by the Zebron owner |
