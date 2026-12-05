@@ -499,7 +499,7 @@ subscribe to independent applications (Zebron POS first, then Appointments;
 Inventory, HR, Accounting, CRM only on demand) that share the platform's
 accounts, organizations, roles, catalogue, subscriptions and notifications.
 Cameroon-first standards: French, FCFA, Africa/Douala, +237, Mobile Money,
-offline where it matters. Recommended hosting: one platform project; each
+offline where it matters. Hosting (approved 5 Dec 2026): one platform project; each
 application with its own Firestore database, website address and functions
 codebase (POS stays its own Angular app, signing in with Zebron accounts).
 Vision, standards, the architecture comparison and the roadmap are in

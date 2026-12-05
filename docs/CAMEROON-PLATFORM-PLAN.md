@@ -21,6 +21,9 @@ Decisions so far:
   platform's services.
 - Build what exists first (POS, then Appointments); new applications only on
   validated customer demand.
+- **Hosting architecture approved (5 Dec 2026):** one platform project; each
+  application with its own Firestore database, website address and
+  functions codebase (see Architecture).
 
 When a step is built, update `docs/ZEBRON-CONTEXT.md` and the knowledge
 articles as usual, and tick the step here.
@@ -70,7 +73,7 @@ Three options were weighed for Zebron POS (and future applications):
 | Operations | Simplest | One project to run | One project per application: billing, secrets, monitoring, admins duplicated |
 | Blast radius | Everything shared | A bad rules deploy touches one database; functions share one service account unless given their own | Fully separate |
 
-**Recommendation: a hybrid built on B.**
+**Decision (approved 5 December 2026): a hybrid built on B.**
 
 1. **One platform project** (the current Zebron project) owns identity,
    organizations, roles, the application catalogue, entitlements,
@@ -182,6 +185,8 @@ built as in the architecture above.
 - Domain and branding of the Cameroon front door; addresses of the
   applications (for example `pos.<domain>`)
 - Region of the `pos` database (check `africa-south1`, otherwise Europe)
+- Address of the POS before the domain is chosen (a Firebase Hosting site in
+  the platform project, for example `zebron-pos.web.app`)
 - Per-store products (planned) or one catalogue per organization
 - Prices of each application
 - The separate `zebron-pos` Firebase project: test data only; retire it
