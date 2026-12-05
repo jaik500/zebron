@@ -40,7 +40,7 @@ const STARTER_LINKS: readonly Omit<AdminLink, 'id'>[] = [
   },
   {
     label: 'Stripe',
-    url: 'https://dashboard.stripe.com/acct_1U9QlQIpzrAXcYjT/test/dashboard',
+    url: 'https://dashboard.stripe.com/acct_1U9QlQIpzrAXcYjT/dashboard',
   },
   {
     label: 'Google Console',

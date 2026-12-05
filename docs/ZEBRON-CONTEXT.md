@@ -4,7 +4,7 @@ Give this file to an AI assistant (or a new developer) at the start of any
 work on Zebron. It explains what Zebron is, how it is built, where things
 live, the rules every change follows, and how we work together.
 
-- **Last updated:** 4 December 2026 (guide edition 233)
+- **Last updated:** 4 December 2026 (guide edition 234)
 - **Also in the Knowledge Center** as "Zebron platform overview for the team" (support and developers), and introduced on the Internal Blog in "How Zebron works: one page for the whole team" (`scripts/seed-blog-zebron-context.mjs`).
 - **Keep it current:** when a change makes anything here wrong (a new
   application, folder, collection, function, rule or way of working), update
@@ -44,7 +44,7 @@ organizations, with one role in each.
 | Auth | Firebase Auth: email/password and Google sign-in |
 | Email | Resend: outbound mail and an inbound webhook (`receiveInboundEmail`) |
 | AI | Google Gemini (`GEMINI_API_KEY`): help assistant and admin AI tools |
-| Payments | Stripe, donations only (no subscriptions yet) |
+| Payments | Stripe (live mode), donations only (no subscriptions yet) |
 | Code editor | CodeMirror 6 (Coding Lab); Python via Pyodide from jsDelivr |
 | Tests | Vitest; Firestore rules tests with `@firebase/rules-unit-testing` against the emulator on port 8080 |
 
