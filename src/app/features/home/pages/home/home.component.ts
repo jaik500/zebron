@@ -315,9 +315,10 @@ interface HomeStat {
 
       @if (stats().length) {
         <section class="relative z-10 -mt-8 px-5 sm:px-6 lg:px-8">
-          <div appReveal class="reveal-group mx-auto grid max-w-5xl grid-cols-2 gap-px overflow-hidden rounded-2xl border border-gray-200 bg-gray-200 shadow-lg md:grid-cols-4">
-            @for (stat of stats(); track stat.label) {
-              <a [routerLink]="stat.route" class="group flex items-center gap-3 bg-white px-4 py-4 transition hover:bg-[#F2FAFA] sm:px-5">
+          <div appReveal class="reveal-group mx-auto grid gap-px overflow-hidden rounded-2xl border border-gray-200 bg-gray-200 shadow-lg" [class]="statsGridClass()">
+            @for (stat of stats(); track stat.label; let last = $last) {
+              <!-- An odd last number fills the row on phones (two columns), so no grey gap shows. -->
+              <a [routerLink]="stat.route" class="group flex items-center gap-3 bg-white px-4 py-4 transition hover:bg-[#F2FAFA] sm:px-5" [class]="last && stats().length % 2 === 1 ? 'col-span-2 md:col-span-1' : ''">
                 <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E5F4F4] text-[#007979] transition group-hover:bg-[#007979] group-hover:text-white">
                   <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px]">{{ stat.icon }}</mat-icon>
                 </span>
@@ -944,6 +945,18 @@ export class HomeComponent {
     this.stats.set(all.filter((stat) => stat.value > 0));
     this.countUp();
   }
+
+  /**
+   * As many columns as numbers (up to 4), so the strip has no empty grey cells
+   * when some numbers are zero (for example on staging).
+   */
+  protected readonly statsGridClass = computed(() => {
+    const count = this.stats().length;
+    if (count <= 1) return 'max-w-xs grid-cols-1';
+    if (count === 2) return 'max-w-2xl grid-cols-2';
+    if (count === 3) return 'max-w-4xl grid-cols-2 md:grid-cols-3';
+    return 'max-w-5xl grid-cols-2 md:grid-cols-4';
+  });
 
   private countUp(): void {
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
