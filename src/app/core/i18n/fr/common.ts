@@ -431,6 +431,7 @@ export const FR_COMMON: Readonly<Record<string, string>> = {
   "Open the till": "Ouvrir la caisse",
   "Zebron POS opens in its own window. Sign in there with your Zebron account (the same email and password). It keeps working without internet and sends the sales when the connection is back.": "Zebron POS s’ouvre dans sa propre fenêtre. Connectez-vous avec votre compte Zebron (le même e-mail et mot de passe). Elle fonctionne sans internet et envoie les ventes dès le retour de la connexion.",
   "Open Zebron POS": "Ouvrir Zebron POS",
+  "The Zebron POS app is not available yet: it is being connected to Zebron. The roles below already apply, so you can add your cashiers and managers now.": "L’application Zebron POS n’est pas encore disponible : elle est en cours de raccordement à Zebron. Les rôles ci-dessous s’appliquent déjà ; vous pouvez ajouter vos caissiers et responsables dès maintenant.",
   "On a till computer or tablet, open it once and choose \"Install\" in the browser so it starts like an app.": "Sur l’ordinateur ou la tablette de caisse, ouvrez-la une fois et choisissez « Installer » dans le navigateur pour la lancer comme une application.",
   "Who can use it": "Qui peut l’utiliser",
   "The POS uses your organization’s roles. Add people and set their roles in Settings.": "La caisse utilise les rôles de votre organisation. Ajoutez des personnes et définissez leurs rôles dans Paramètres.",

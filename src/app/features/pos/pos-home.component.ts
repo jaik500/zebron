@@ -44,16 +44,28 @@ import { posAddress } from './pos-address';
           <p class="mt-1 text-sm text-slate-600">
             {{ 'Zebron POS opens in its own window. Sign in there with your Zebron account (the same email and password). It keeps working without internet and sends the sales when the connection is back.' | t }}
           </p>
-          <div class="mt-4 flex flex-wrap items-center gap-3">
-            <a mat-flat-button color="primary" [href]="openUrl()" target="_blank" rel="noopener">
-              <mat-icon>open_in_new</mat-icon>
-              {{ 'Open Zebron POS' | t }}
-            </a>
-            <span class="text-xs text-slate-500">{{ address() }}</span>
-          </div>
-          <p class="mt-3 text-xs text-slate-500">
-            {{ 'On a till computer or tablet, open it once and choose "Install" in the browser so it starts like an app.' | t }}
-          </p>
+          @if (openUrl(); as url) {
+            <div class="mt-4 flex flex-wrap items-center gap-3">
+              <a mat-flat-button color="primary" [href]="url" target="_blank" rel="noopener">
+                <mat-icon>open_in_new</mat-icon>
+                {{ 'Open Zebron POS' | t }}
+              </a>
+              <span class="text-xs text-slate-500">{{ address() }}</span>
+            </div>
+            <p class="mt-3 text-xs text-slate-500">
+              {{ 'On a till computer or tablet, open it once and choose "Install" in the browser so it starts like an app.' | t }}
+            </p>
+          } @else {
+            <div class="mt-4 flex flex-wrap items-center gap-3">
+              <button mat-flat-button color="primary" type="button" disabled>
+                <mat-icon>schedule</mat-icon>
+                {{ 'Open Zebron POS' | t }}
+              </button>
+            </div>
+            <p class="mt-3 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
+              {{ 'The Zebron POS app is not available yet: it is being connected to Zebron. The roles below already apply, so you can add your cashiers and managers now.' | t }}
+            </p>
+          }
         </section>
 
         <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
@@ -90,7 +102,10 @@ export class PosHomeComponent {
   protected readonly organizationId = this.route.snapshot.paramMap.get('organizationId') ?? '';
 
   protected readonly openUrl = computed(() => posAddress(this.organizationId));
-  protected readonly address = computed(() => new URL(this.openUrl()).host);
+  protected readonly address = computed(() => {
+    const url = this.openUrl();
+    return url ? new URL(url).host : '';
+  });
 
   protected readonly roleLabel = computed(() => {
     if (this.access.isManagerOrAbove()) return 'Manager';
