@@ -25,6 +25,7 @@ its own environment, so testers never break the demo.
 - **Outside production the website:**
   - shows an amber **Staging: test data only** badge on every page (`app.ts`);
   - tells search engines not to index it (`X-Robots-Tag: noindex` in `server.ts`).
+- **Allowed hosts:** server rendering only answers the hosts listed in `allowedHosts` in `src/server.ts` (others get "Header "host" … is not allowed", HTTP 400). Staging's are there; add any new address (for example a custom staging domain).
 - **Cloud Functions:** `functions/src/environment.ts` decides from the project ID. Only `zebron-2b49f` is production; every other project, and the emulators, are not. A copy can never believe it is production by mistake.
 - **Firebase CLI aliases** (`.firebaserc`): `production` (also `default`) and `staging`. Always name the project when deploying: `--project staging` or `--project production`.
 
@@ -81,6 +82,6 @@ Staging leaves out the functions whose secrets it does not have: `postToFacebook
 - [x] Rules and indexes, Authentication (email and Google), Storage (us-east1) and its CORS
 - [x] Secrets: STRIPE_SECRET_KEY (test), RESEND_API_KEY, GEMINI_API_KEY; the other four later
 - [x] Functions (161; all but the five above). The four missing secrets hold the word placeholder
-- [ ] App Hosting backend `zebron-staging-web` (environment name `staging`)
+- [x] App Hosting backend `zebron` in us-east4, https://zebron--zebron-staging.us-east4.hosted.app, building from `feature/staging-environment` until it is merged (then `master`); environment name `staging`
 - [x] Fictional demo organizations: `node scripts/seed-staging-demo.mjs` (Douala Supermarket, Douala Beauty Salon, Bright Future Academy; 8 people; sign-ins in scripts/.staging-demo-accounts.local.json, not in git). Uses your gcloud sign-in; safe to run again
 - [ ] Production backend moved to the `production` branch

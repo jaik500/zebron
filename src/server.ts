@@ -765,6 +765,9 @@ const angularApp = new AngularNodeAppEngine({
     'zebron.org',
     '*.zebron.org',
     'zebron-web-427124681171.us-east4.run.app',
+    // Staging (project zebron-staging, backend "zebron"; docs/ENVIRONMENTS.md).
+    'zebron--zebron-staging.us-east4.hosted.app',
+    'zebron-788438722291.us-east4.run.app',
   ],
   trustProxyHeaders: true,
 });
