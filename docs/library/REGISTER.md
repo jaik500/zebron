@@ -11,19 +11,19 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 
 | ID | Title | Version | Status | Class. | Lang. | Next review | File |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| ZEB-GOV-STD-001 | Documentation Governance Standard | 1.0 | Draft | Internal | en | (on approval) | `00-governance/ZEB-GOV-STD-001-documentation-governance.md` |
-| ZEB-GOV-TPL-001 | Template: general document | 1.0 | Draft | Internal | en | (on approval) | `00-governance/templates/ZEB-GOV-TPL-001-document.md` |
-| ZEB-GOV-TPL-002 | Template: SOP | 1.0 | Draft | Internal | en | (on approval) | `00-governance/templates/ZEB-GOV-TPL-002-sop.md` |
-| ZEB-GOV-TPL-003 | Template: user manual or training workbook | 1.0 | Draft | Internal | en | (on approval) | `00-governance/templates/ZEB-GOV-TPL-003-manual.md` |
-| ZEB-GOV-TPL-004 | Template: error catalogue | 1.0 | Draft | Internal | en | (on approval) | `00-governance/templates/ZEB-GOV-TPL-004-error-catalogue.md` |
-| ZEB-GOV-TPL-005 | Template: release notes | 1.0 | Draft | Internal | en | (on approval) | `00-governance/templates/ZEB-GOV-TPL-005-release-notes.md` |
+| ZEB-GOV-STD-001 | Documentation Governance Standard | 1.0 | Approved | Internal | en | 2027-12-05 | `00-governance/ZEB-GOV-STD-001-documentation-governance.md` |
+| ZEB-GOV-TPL-001 | Template: general document | 1.0 | Approved | Internal | en | 2027-12-05 | `00-governance/templates/ZEB-GOV-TPL-001-document.md` |
+| ZEB-GOV-TPL-002 | Template: SOP | 1.0 | Approved | Internal | en | 2027-12-05 | `00-governance/templates/ZEB-GOV-TPL-002-sop.md` |
+| ZEB-GOV-TPL-003 | Template: user manual or training workbook | 1.0 | Approved | Internal | en | 2027-12-05 | `00-governance/templates/ZEB-GOV-TPL-003-manual.md` |
+| ZEB-GOV-TPL-004 | Template: error catalogue | 1.0 | Approved | Internal | en | 2027-12-05 | `00-governance/templates/ZEB-GOV-TPL-004-error-catalogue.md` |
+| ZEB-GOV-TPL-005 | Template: release notes | 1.0 | Approved | Internal | en | 2027-12-05 | `00-governance/templates/ZEB-GOV-TPL-005-release-notes.md` |
 
 ## 01. Platform
 
 | ID | Title | Version | Status | Class. | Lang. | Next review | File |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| ZEB-PLT-ARC-001 | Platform Architecture | — | Planned (next) | Internal | en | — | from `docs/ZEBRON-CONTEXT.md` and `docs/CAMEROON-PLATFORM-PLAN.md` |
-| ZEB-PLT-SOP-001 | Software Release and Deployment SOP | — | Planned (next) | Internal | en | — | from `docs/ENVIRONMENTS.md` and the "Deploying Zebron" article |
+| ZEB-PLT-ARC-001 | Platform Architecture | 0.1 | Draft | Internal | en | (on approval) | `01-platform/ZEB-PLT-ARC-001-platform-architecture.md` |
+| ZEB-PLT-SOP-001 | Software Release and Deployment SOP | 0.1 | Draft | Internal | en | (on approval) | `01-platform/ZEB-PLT-SOP-001-release-and-deployment.md` |
 | ZEB-PLT-STR-001 | Cameroon business software platform: strategy and roadmap | — | Existing, not yet in the standard format | Internal | en | — | `docs/CAMEROON-PLATFORM-PLAN.md` |
 | ZEB-PLT-ENV-001 | Environments (development, staging, production) | — | Existing, not yet in the standard format | Internal | en | — | `docs/ENVIRONMENTS.md` |
 | ZEB-PLT-SEC-001 | Scaling and security runbook | — | Existing, not yet in the standard format | Internal | en | — | `docs/SCALING-AND-SECURITY-RUNBOOK.md` |

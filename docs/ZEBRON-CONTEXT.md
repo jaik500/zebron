@@ -4,7 +4,7 @@ Give this file to an AI assistant (or a new developer) at the start of any
 work on Zebron. It explains what Zebron is, how it is built, where things
 live, the rules every change follows, and how we work together.
 
-- **Last updated:** 5 December 2026 (guide edition 242)
+- **Last updated:** 5 December 2026 (guide edition 243)
 - **Also in the Knowledge Center** as "Zebron platform overview for the team" (support and developers), and introduced on the Internal Blog in "How Zebron works: one page for the whole team" (`scripts/seed-blog-zebron-context.mjs`).
 - **Keep it current:** when a change makes anything here wrong (a new
   application, folder, collection, function, rule or way of working), update
@@ -48,10 +48,11 @@ organizations, with one role in each.
 | Code editor | CodeMirror 6 (Coding Lab); Python via Pyodide from jsDelivr |
 | Tests | Vitest; Firestore rules tests with `@firebase/rules-unit-testing` against the emulator on port 8080 |
 
-Firebase project: **zebron-2b49f**. The local app (`ng serve`,
-http://localhost:4200) talks to the **live** Firebase project: there is no
-separate staging project. New rules and functions must be deployed before
-they work locally.
+Firebase projects: **zebron-2b49f** (production) and **zebron-staging**
+(staging; see section 10). The local app (`ng serve`, http://localhost:4200)
+talks to the **live** production project unless built for staging. New rules
+and functions must be deployed before they work locally.
+Architecture: `docs/library/01-platform/ZEB-PLT-ARC-001-platform-architecture.md`.
 
 ## 3. Repository layout
 
@@ -449,7 +450,7 @@ All tests are in `tests/` (config: `vitest.config.ts`; one file at a time).
 
 | What | How it deploys |
 | --- | --- |
-| Website | **Automatically on every push to `master`** (App Hosting) |
+| Website | **Automatically** (App Hosting): a push to `master` updates staging; moving `production` updates zebron.org |
 | Firestore rules, indexes, Storage rules | `firebase deploy --only firestore:rules,firestore:indexes,storage` |
 | Cloud Functions | `FUNCTIONS_DISCOVERY_TIMEOUT=60 firebase deploy --only functions` (build first; firebase.json has no predeploy build) |
 
@@ -463,7 +464,8 @@ All tests are in `tests/` (config: `vitest.config.ts`; one file at a time).
   `git checkout HEAD~1 -- firestore.rules storage.rules` and deploy.
 - Firestore rules: edit `firestore.rules`, then `npm run rules:build` and commit `firestore.deploy.rules` too (the deploy rebuilds it anyway). The compact copy has a 200 KiB budget (Firestore's limit is 256 KiB of text and 250 KB compiled); keep new rules short and prefer callable functions over long field checks. See the "Firestore rules size" developer article.
 
-More: `docs/SCALING-AND-SECURITY-RUNBOOK.md` and the "Deploying Zebron"
+More: the release SOP `docs/library/01-platform/ZEB-PLT-SOP-001-release-and-deployment.md`,
+`docs/SCALING-AND-SECURITY-RUNBOOK.md` and the "Deploying Zebron"
 knowledge article.
 
 ## 11. How we work together

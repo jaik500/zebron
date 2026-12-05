@@ -4,13 +4,13 @@ title: Zebron Documentation Governance Standard
 application: Platform
 type: Standard
 version: 1.0
-status: Draft
+status: Approved
 owner: Zebron platform team
-approved_by:
-approved_on:
+approved_by: Zebron owner
+approved_on: 2026-12-05
 created: 2026-12-05
-last_reviewed:
-next_review:
+last_reviewed: 2026-12-05
+next_review: 2027-12-05
 classification: Internal
 language: en
 ---
@@ -241,4 +241,4 @@ read in the repository and summarised into articles.
 
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
-| 1.0 | 2026-12-05 | Zebron platform team | First version (draft for approval) |
+| 1.0 | 2026-12-05 | Zebron platform team | First version, approved by the Zebron owner |
