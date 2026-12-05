@@ -93,7 +93,7 @@ const ORGANIZATIONS = [
     phone: '+237 600 000 101',
     email: 'contact@douala-supermarket.test',
     taxIds: { niu: 'M000000000001X', rccm: 'RC/DLA/2026/B/0001' },
-    applications: ['community', 'knowledge'],
+    applications: ['pos', 'community', 'knowledge'],
     people: [
       { key: 'owner', name: 'Marie Ngo Demo', role: 'org_owner' },
       { key: 'manager', name: 'Paul Ekwalla Demo', role: 'org_manager' },
