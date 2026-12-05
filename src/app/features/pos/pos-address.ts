@@ -1,11 +1,18 @@
+import { ZEBRON_ENVIRONMENT } from '../../core/environment/environments';
+
 /**
- * Where Zebron POS runs: its own website in the Zebron Firebase project
- * (hosting site, see docs/CAMEROON-PLATFORM-PLAN.md), later pos.<domain>.
+ * Where Zebron POS runs: its own website in this environment's Firebase
+ * project (repository zebron-pos; Firestore database "zebron-pos").
  *
- * null until that website exists (POS phase 2): the POS page then shows
- * "not available yet" instead of a link to a site that does not exist.
+ *   staging     https://zebron-pos-staging.web.app
+ *   production  none yet: the page shows "not available yet"
  */
-export const POS_URL: string | null = null;
+const POS_URLS: Record<string, string | null> = {
+  staging: 'https://zebron-pos-staging.web.app',
+  production: null,
+};
+
+export const POS_URL: string | null = POS_URLS[ZEBRON_ENVIRONMENT.name] ?? null;
 
 /** The POS address opened for one organization (?org= picks it there), or null. */
 export function posAddress(organizationId: string, base: string | null = POS_URL): string | null {

@@ -2855,3 +2855,8 @@ export {
   reportResourceProblem,
 } from "./resource-reports";
 export { getUsageOverview, measureStorageUsage, saveUsageSettings } from "./usage-meter";
+
+export {
+  syncPosTenantOnEntitlementWrite,
+  syncPosTenantOnOrganizationWrite,
+} from "./pos-tenants";

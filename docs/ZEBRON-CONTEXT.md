@@ -4,7 +4,7 @@ Give this file to an AI assistant (or a new developer) at the start of any
 work on Zebron. It explains what Zebron is, how it is built, where things
 live, the rules every change follows, and how we work together.
 
-- **Last updated:** 5 December 2026 (guide edition 245)
+- **Last updated:** 5 December 2026 (guide edition 246)
 - **Also in the Knowledge Center** as "Zebron platform overview for the team" (support and developers), and introduced on the Internal Blog in "How Zebron works: one page for the whole team" (`scripts/seed-blog-zebron-context.mjs`).
 - **Keep it current:** when a change makes anything here wrong (a new
   application, folder, collection, function, rule or way of working), update
@@ -240,6 +240,10 @@ role on the server (`requirePlatformAdministrator` and similar helpers).
 - **Resources:** reportResourceProblem (anyone, 10 an hour per visitor),
   closeResourceReport (platform admins); weeklyContentChecks,
   runContentChecksNow (links, due for review, duplicates)
+- **Zebron POS:** syncPosTenantOnEntitlementWrite, syncPosTenantOnOrganizationWrite
+  (`pos-tenants.ts`): copy whether an organization may use the POS into
+  `tenants/{orgId}` of the `zebron-pos` database. The POS app itself is the
+  separate repository `zebron-pos` (see the `dev-zebron-pos` article)
 - **Backups:** startPlatformBackup, refreshPlatformBackup (platform admins),
   runPlatformBackup (trigger on platformBackups), scheduledPlatformBackup
   (Mondays 03:15 ET; keeps the newest 8). See `functions/src/platform-backups.ts`
@@ -509,6 +513,8 @@ Cameroon-first standards: French, FCFA, Africa/Douala, +237, Mobile Money,
 offline where it matters. Hosting (approved 5 Dec 2026): one platform project; each
 application with its own Firestore database, website address and functions
 codebase (POS stays its own Angular app, signing in with Zebron accounts).
+POS phase 2 is on staging: database `zebron-pos` (europe-west9), site
+zebron-pos-staging.web.app; production not yet.
 Vision, standards, the architecture comparison and the roadmap are in
 `docs/CAMEROON-PLATFORM-PLAN.md`.
 

@@ -139,18 +139,20 @@ addresses can come later.
       there start in Cameroon
 
 ### Phase 2: POS integration (multi-tenant Zebron POS)
-- [ ] `pos` in the application catalogue, provisioning and contracts
-- [ ] Named Firestore database `pos` (region near Cameroon), rules from the
-      sign-in token, entitlement copy (`tenants/{orgId}`)
-- [ ] POS website on its own address, signing in with Zebron accounts;
-      organization picker for people in several organizations
-- [ ] Data per organization: `tenants/{orgId}/stores/{storeId}/…`
+- [x] `pos` in the application catalogue, provisioning and contracts
+- [x] Named Firestore database `zebron-pos` (europe-west9, Paris), rules from
+      the sign-in token, entitlement copy (`tenants/{orgId}`). Staging; production
+      at the POS release
+- [x] POS website on its own address, signing in with Zebron accounts;
+      organization picker for people in several organizations (staging:
+      zebron-pos-staging.web.app)
+- [x] Data per organization: `tenants/{orgId}/stores/{storeId}/…`
       (products, sales, stock movements, registers, till events, settings)
-- [ ] Several stores per organization and several tills per store
-- [ ] Employees from organization roles: cashier = staff, manager = manager
+- [x] Several stores per organization and several tills per store
+- [x] Employees from organization roles: cashier = staff, manager = manager
       and above
 - [ ] `pos` functions codebase with its own service account
-- [ ] Keep the offline journal and resend (sales created once only)
+- [x] Keep the offline journal and resend (sales created once only)
 
 ### Phase 3: POS completion (production-ready retail)
 - [ ] Cashier PINs and quick switch
@@ -184,7 +186,8 @@ built as in the architecture above.
 - SMS provider
 - Domain and branding of the Cameroon front door; addresses of the
   applications (for example `pos.<domain>`)
-- Region of the `pos` database (check `africa-south1`, otherwise Europe)
+- ~~Region of the POS database~~: decided 5 Dec 2026, europe-west9 (Paris)
+- Legal assessment of data residency (Law No. 2024/017) before real customers
 - Address of the POS before the domain is chosen (a Firebase Hosting site in
   the platform project, for example `zebron-pos.web.app`)
 - Per-store products (planned) or one catalogue per organization

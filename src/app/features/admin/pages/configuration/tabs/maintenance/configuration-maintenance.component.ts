@@ -14,6 +14,7 @@ import { MatInputModule } from '@angular/material/input';
 
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
+import { AdminEnvironmentsComponent } from '../../../../shared/admin-environments.component';
 import { AdminLinksComponent } from '../../../../shared/admin-links.component';
 
 import { MaintenanceService } from '../../../../../../core/services/maintenance.service';
@@ -32,6 +33,7 @@ import { ConfirmationService } from '../../../../../../core/services/confirmatio
     MatIconModule,
     MatInputModule,
     MatProgressSpinnerModule,
+    AdminEnvironmentsComponent,
     AdminLinksComponent
 ],
 
@@ -68,6 +70,8 @@ import { ConfirmationService } from '../../../../../../core/services/confirmatio
       <!-- SUMMARY -->
 
  
+
+     <app-admin-environments />
 
      <app-admin-links />
 

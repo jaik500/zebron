@@ -3,7 +3,7 @@ id: ZEB-PLT-ARC-001
 title: Platform Architecture
 application: Platform
 type: Architecture
-version: 1.0
+version: 1.1
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -49,7 +49,7 @@ enforced.
 - **Hybrid hosting for business applications** (approved 5 December 2026):
   each application gets its **own Firestore database, website and functions
   codebase** inside the platform project. Rules read tenant and role from
-  the sign-in token. Zebron POS is the first one (planned).
+  the sign-in token. Zebron POS is the first one (on staging).
 - **Access is enforced on the server**: Firestore and Storage rules, and the
   callable Cloud Functions. Route guards only steer navigation.
 - **The website** is Angular 21 with server rendering on Firebase App
@@ -82,8 +82,8 @@ flowchart LR
   CF --> SP[Stripe]
   CF --> FB[Facebook Page]
   CF --> UJ[USAJOBS]
-  POS[Zebron POS website<br/>planned] -->|SDK| AUTH
-  POS -->|SDK, own rules| PDB[(Firestore database pos<br/>planned)]
+  POS[Zebron POS website<br/>own repository zebron-pos] -->|SDK| AUTH
+  POS -->|SDK, own rules| PDB[(Firestore database zebron-pos<br/>europe-west9)]
   CF -.->|entitlement copy| PDB
 ```
 
@@ -94,7 +94,7 @@ flowchart LR
 | Platform database | Cloud Firestore `(default)`, nam5 | Platform project | Users, organizations, memberships, content, learning, community, support, settings |
 | Files | Cloud Storage | Platform project (production bucket `zebron-2b49f.firebasestorage.app`; staging us-east1) | Uploads, documents, backups; CORS for in-browser reading |
 | Server logic | Cloud Functions v2, Node 24, TypeScript (`functions/src`), us-central1, at most 10 instances per function | Platform project, codebase `default` | Trusted writes (exams, progress, cross-organization changes), email, AI, payments, claims, audit triggers, scheduled jobs |
-| Application databases (planned) | Named Firestore databases (`pos` first) | Platform project, region chosen per application | Each application's own data, with its own rules and indexes |
+| Application databases | Named Firestore databases: `zebron-pos` (europe-west9, Paris; staging now, production at the POS release) | Platform project, region chosen per application | Each application's own data, with its own rules and indexes |
 
 ### 5.3 Identity, tenants and access
 
@@ -139,8 +139,8 @@ Three options were weighed for Zebron POS and later applications:
 
 1. One platform project owns identity, organizations, roles, the catalogue,
    entitlements, subscriptions and notifications.
-2. Each application gets its own Firestore database in that project (`pos`,
-   later others), with its own rules and indexes, in the region that suits
+2. Each application gets its own Firestore database in that project
+   (`zebron-pos`, later others; IDs need at least 4 characters), with its own rules and indexes, in the region that suits
    it. Rules check tenant and role from the token (`zorg[orgId]`) without
    reading the platform database. A platform function copies whether an
    organization has the application switched on into the application's
@@ -154,12 +154,14 @@ Three options were weighed for Zebron POS and later applications:
 5. Option C stays open. An application that later needs hard isolation can
    move to its own project, with sign-in by custom tokens.
 
-**Zebron POS today:** the platform has the `pos` application in the
-catalogue, provisioning and contracts. Its page (`/partner/org/<id>/pos`)
-shows roles and links to the POS app. The POS app itself is still a
-separate prototype (its own test project) and is not yet on Zebron sign-in.
-The `pos` database, its rules, the entitlement copy and its website are
-phase 2 (see `docs/CAMEROON-PLATFORM-PLAN.md`).
+**Zebron POS today (on staging):** the POS app (repository `zebron-pos`)
+signs in with Zebron accounts, takes roles from the `zorg` claim and keeps
+its data in the `zebron-pos` database (europe-west9) under
+`tenants/{orgId}/stores/{storeId}/`, with its own rules. Platform functions
+(`pos-tenants.ts`) copy `tenants/{orgId}.active` from the organization and
+its `pos` entitlement. Its website is `zebron-pos-staging.web.app`. In
+production the database, website and button are not set up yet. The POS has
+no functions codebase of its own yet.
 
 ### 5.5 Environments
 
@@ -225,9 +227,15 @@ never appear in code or documents.
 
 ## 7. Limits and open questions
 
-- The `pos` database, its region (`africa-south1` to check, otherwise
-  Europe), rules, entitlement copy, POS website address and the POS's move
-  onto Zebron sign-in are not built yet.
+- Zebron POS is on staging only; its production database, website and
+  release are still to do, and it has no functions codebase of its own yet.
+- **Data residency:** the platform database is in the United States (nam5)
+  and the POS database in Paris (europe-west9); Google has no Cameroon
+  region. Cameroon's personal data law (Law No. 2024/017) may require
+  authorization to transfer personal data abroad. A legal assessment is
+  needed before real Cameroonian customers go live, and before any HR
+  application. Principle adopted: every organization has a country, every
+  application a data classification, and every database an approved region.
 - Single sign-on between Zebron addresses is not built; on its own address a
   person signs in once per device.
 - Mobile Money provider, SMS provider and subscriptions are not chosen or
@@ -253,3 +261,4 @@ never appear in code or documents.
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-05 | Zebron platform team | First draft, from ZEBRON-CONTEXT.md and the approved hosting decision |
 | 1.0 | 2026-12-05 | Zebron platform team | Approved by the Zebron owner |
+| 1.1 | 2026-12-05 | Zebron platform team | POS database `zebron-pos` in europe-west9 and POS on staging; data residency limit and principle |
