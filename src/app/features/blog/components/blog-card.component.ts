@@ -30,7 +30,7 @@ import { BLOG_COVERS, BLOG_SECTION_META, BlogPost, blogDate, initialsOf, isBlogI
             alt=""
             loading="lazy"
             decoding="async"
-            class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            class="absolute inset-0 h-full w-full object-cover object-[center_20%] transition-transform duration-500 group-hover:scale-105"
           />
         }
       </div>

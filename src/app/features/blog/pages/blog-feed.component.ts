@@ -99,7 +99,7 @@ import { BlogHeaderComponent } from '../components/blog-header.component';
             </div>
 
             <!-- Side panel -->
-            <aside class="space-y-4">
+            <aside class="space-y-4 self-start lg:sticky lg:top-48 lg:max-h-[calc(100vh-13rem)] lg:overflow-y-auto">
               <section class="rounded-xl border border-slate-200 bg-white p-4">
                 <h2 class="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">{{ 'Who can read this' | t }}</h2>
                 <p class="flex gap-2 text-sm text-slate-700">

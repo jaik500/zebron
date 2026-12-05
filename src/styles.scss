@@ -122,10 +122,12 @@ html:not(.zb-installed) .zb-global-back {
   img,
   video {
     display: block;
-    width: 100%;
+    width: auto;
+    max-width: 100%;
     height: auto;
     max-height: 32rem;
-    object-fit: cover;
+    margin-inline: auto;
+    object-fit: contain; // show the whole picture: portraits are never cropped
     border-radius: 12px;
     background: #f1f5f9;
   }
@@ -139,7 +141,56 @@ html:not(.zb-installed) .zb-global-back {
   }
 }
 
+.kc-youtube {
+  .kc-youtube-link {
+    position: relative;
+    display: block;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #000;
+  }
+
+  img,
+  iframe {
+    display: block;
+    width: 100%;
+    max-height: none;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border: 0;
+    border-radius: 12px;
+  }
+
+  .kc-youtube-play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 68px;
+    height: 48px;
+    transform: translate(-50%, -50%);
+    border-radius: 14px;
+    background: rgba(220, 0, 0, 0.9);
+    transition: background 0.15s;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 27px;
+      top: 14px;
+      border-style: solid;
+      border-width: 10px 0 10px 18px;
+      border-color: transparent transparent transparent #fff;
+    }
+  }
+
+  .kc-youtube-link:hover .kc-youtube-play,
+  .kc-youtube-link:focus-visible .kc-youtube-play {
+    background: #f00;
+  }
+}
+
 .kc-video video {
+  width: 100%;
   max-height: none;
   aspect-ratio: 16 / 9;
   object-fit: contain;

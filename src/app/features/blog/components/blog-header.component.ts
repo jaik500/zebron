@@ -17,6 +17,8 @@ import { BlogTab } from '../blog-access.service';
   selector: 'app-blog-header',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  // Stays under the site's fixed top bar (h-16, lg:h-14) while the page scrolls.
+  host: { class: 'sticky top-16 z-40 block lg:top-14' },
   imports: [NgClass, RouterLink, MatFormFieldModule, MatIconModule, MatInputModule, TranslatePipe],
   template: `
     <header class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">

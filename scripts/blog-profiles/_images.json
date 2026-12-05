@@ -229,5 +229,131 @@
   "license": "CC BY-SA 4.0",
   "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
   "artist": "OlgaEmma"
+ },
+ "pele": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Pele_con_brasil_%28cropped%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Pele_con_brasil_(cropped).jpg",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "artist": "unknown author"
+ },
+ "diego-maradona": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/48/Argentina_celebrando_copa_%28cropped%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Argentina_celebrando_copa_(cropped).jpg",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "artist": "unknown author"
+ },
+ "lionel-messi": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c8/Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg/960px-Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "artist": "Bryan Berlin"
+ },
+ "cristiano-ronaldo": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/26/Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_%28cropped%29.jpg/960px-Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_%28cropped%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_(cropped).jpg",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "artist": "Bryan Berlin"
+ },
+ "zinedine-zidane": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Zinedine_Zidane_by_Tasnim_03.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Zinedine_Zidane_by_Tasnim_03.jpg",
+  "license": "CC BY 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+  "artist": "Hadi Abyar"
+ },
+ "marta": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/6/67/NC_Courage_vs_Orlando_Pride_%28Jun_2024%29_073_%28cropped%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:NC_Courage_vs_Orlando_Pride_(Jun_2024)_073_(cropped).jpg",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "artist": "Hameltion"
+ },
+ "roger-milla": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9a/Milla2008cropped.jpg/960px-Milla2008cropped.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Milla2008cropped.jpg",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "artist": "Jmex60"
+ },
+ "samuel-etoo": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Sammuel_Eto%27o_Fils_02.jpg/960px-Sammuel_Eto%27o_Fils_02.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Sammuel_Eto%27o_Fils_02.jpg",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "artist": "BACHELOR45"
+ },
+ "george-weah": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/53/Clar_Weah%2C_George_Weah%2C_Joe_Biden%2C_Jill_Biden_%28cropped%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Clar_Weah,_George_Weah,_Joe_Biden,_Jill_Biden_(cropped).jpg",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "artist": "U.S. Department of State"
+ },
+ "didier-drogba": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/7/77/Didier_Drogba_%282019%29_%28cropped2%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Didier_Drogba_(2019)_(cropped2).jpg",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "artist": "Y.Leclercq©"
+ },
+ "jk-rowling": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5d/J._K._Rowling_2010.jpg/960px-J._K._Rowling_2010.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:J._K._Rowling_2010.jpg",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "artist": "Daniel Ogren"
+ },
+ "jan-koum": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/32/Jan_Koum_-_Whatsapp_-_4_Years_from_Now_%2812791516533%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Jan_Koum_-_Whatsapp_-_4_Years_from_Now_(12791516533).jpg",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "artist": "Tech.eu Photostream"
+ },
+ "chris-gardner": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/e/e8/ChrisGardnerSept2011.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:ChrisGardnerSept2011.jpg",
+  "license": "CC BY-SA 3.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+  "artist": "Angela George"
+ },
+ "ursula-burns": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Ursula-Burns.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Ursula-Burns.jpg",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "artist": "U.S. Government Printing Office"
+ },
+ "strive-masiyiwa": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/2/2b/Strive_Masiyawa%2C_Africa_Leadership_Academy%2C_Nairobi%2C_Kenya%2C_2019_%28cropped%29.jpg/960px-Strive_Masiyawa%2C_Africa_Leadership_Academy%2C_Nairobi%2C_Kenya%2C_2019_%28cropped%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Strive_Masiyawa,_Africa_Leadership_Academy,_Nairobi,_Kenya,_2019_(cropped).jpg",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "artist": "Kathi Walther Bouma"
+ },
+ "health-robotic-surgery": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Da_Vinci_Surgery.jpg/960px-Da_Vinci_Surgery.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Da_Vinci_Surgery.jpg",
+  "license": "CC BY-SA 4.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+  "artist": "Gashriram"
+ },
+ "health-zipline-drone": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/f/fb/052324fic001_Curatorial_Collection_Image_-_Drone%2C_Zipline_Platform_1_medical_drone_delivery_system%3B_Delivery_drone_provides_access_to_health_products_to_remotely_located_patients_by_air-dropping_medicine_by_parachute%2C_la_%2853896710902%29.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:052324fic001_Curatorial_Collection_Image_-_Drone,_Zipline_Platform_1_medical_drone_delivery_system;_Delivery_drone_provides_access_to_health_products_to_remotely_located_patients_by_air-dropping_medicine_by_parachute,_la_(53896710902).jpg",
+  "license": "Public domain",
+  "licenseUrl": "",
+  "artist": "San Diego Air & Space Museum Archives"
+ },
+ "dmv-food-bank-volunteers": {
+  "url": "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Capital_Area_Food_Bank_Volunteers_-_Flickr_-_USDAgov.jpg/960px-Capital_Area_Food_Bank_Volunteers_-_Flickr_-_USDAgov.jpg",
+  "page": "https://commons.wikimedia.org/wiki/File:Capital_Area_Food_Bank_Volunteers_-_Flickr_-_USDAgov.jpg",
+  "license": "CC BY 2.0",
+  "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+  "artist": "U.S. Department of Agriculture"
  }
 }

@@ -157,4 +157,6 @@ export const FR_BLOG: Readonly<Record<string, string>> = {
   "Bootcamp": "Bootcamp",
   "Resource": "Ressource",
   "Zebron page": "Page Zebron",
+  "Show the whole photo": "Voir la photo entière",
+  "Photo": "Photo",
 };

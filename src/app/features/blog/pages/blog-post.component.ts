@@ -21,7 +21,7 @@ import { I18nService } from '../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { AuthService } from '../../../core/services/auth.service';
 import { PageTitleService } from '../../../core/services/page-title.service';
-import { renderKnowledgeContent } from '../../partner/knowledge/knowledge-content.util';
+import { renderKnowledgeContent, youTubeId } from '../../partner/knowledge/knowledge-content.util';
 
 import { BlogAccessService, blogContextFromRoute } from '../blog-access.service';
 import {
@@ -41,10 +41,11 @@ import { ContinueOnZebronComponent } from '../components/continue-on-zebron.comp
   selector: 'app-blog-post',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { '(document:keydown.escape)': 'closePhoto()' },
   imports: [NgClass, RouterLink, FormsModule, MatIconModule, TranslatePipe, ContinueOnZebronComponent, ShareMenuComponent],
   styles: [
     `
-      :host ::ng-deep .blog-prose h2 { font-size: 1.4rem; font-weight: 700; margin: 2rem 0 0.6rem; color: #032d42; scroll-margin-top: 5rem; }
+      :host ::ng-deep .blog-prose h2 { font-size: 1.4rem; font-weight: 700; margin: 2rem 0 0.6rem; color: #032d42; scroll-margin-top: 8rem; }
       :host ::ng-deep .blog-prose h3 { font-size: 1.15rem; font-weight: 700; margin: 1.5rem 0 0.5rem; color: #032d42; }
       :host ::ng-deep .blog-prose h4 { font-size: 1rem; font-weight: 700; margin: 1.2rem 0 0.4rem; }
       :host ::ng-deep .blog-prose p { margin: 0 0 1rem; }
@@ -58,11 +59,12 @@ import { ContinueOnZebronComponent } from '../components/continue-on-zebron.comp
       :host ::ng-deep .blog-prose pre code { background: transparent; padding: 0; color: inherit; }
       :host ::ng-deep .blog-prose blockquote { border-left: 4px solid #007979; background: #f0fdfa; padding: 0.6rem 1rem; margin: 1.25rem 0; border-radius: 0 6px 6px 0; }
       :host ::ng-deep .blog-prose > :first-child { margin-top: 0; }
+      :host ::ng-deep .blog-prose .kc-figure:not(.kc-youtube) img { cursor: zoom-in; }
     `,
   ],
   template: `
     <main class="mt-16 min-h-screen bg-slate-50">
-      <header class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">
+      <header class="sticky top-16 z-40 bg-gradient-to-r lg:top-14 from-[#007979] via-[#00706f] to-[#2a835f] text-white">
         <div class="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2 sm:px-6 lg:px-8">
           <a
             [routerLink]="context.basePath"
@@ -144,20 +146,37 @@ import { ContinueOnZebronComponent } from '../components/continue-on-zebron.comp
               </div>
 
               @if (image(); as src) {
+                <!-- The whole photo, never cropped: portraits sit on a blurred copy of themselves. -->
                 <figure class="my-6">
-                  <img
-                    [src]="src"
-                    [alt]="post.coverImageAlt"
-                    decoding="async"
-                    class="aspect-[1200/630] w-full rounded-xl bg-slate-100 object-cover"
-                    [style.background]="cover()"
-                  />
+                  <button
+                    type="button"
+                    class="group relative block w-full cursor-zoom-in overflow-hidden rounded-xl bg-slate-900 focus:outline-none focus:ring-2 focus:ring-[#007979]/40"
+                    (click)="openPhoto(src, post.coverImageAlt)"
+                    [attr.aria-label]="'Show the whole photo' | t"
+                  >
+                    <img [src]="src" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full scale-110 object-cover opacity-50 blur-2xl" />
+                    <img
+                      [src]="src"
+                      [alt]="post.coverImageAlt"
+                      decoding="async"
+                      class="relative mx-auto block max-h-[28rem] w-auto max-w-full object-contain"
+                    />
+                    <span class="absolute bottom-2 right-2 inline-flex items-center rounded-full bg-black/55 p-1.5 text-white opacity-80 transition group-hover:opacity-100" aria-hidden="true">
+                      <mat-icon class="!h-5 !w-5 !text-[20px]">zoom_in</mat-icon>
+                    </span>
+                  </button>
                 </figure>
               } @else {
                 <div class="my-6 h-56 rounded-xl sm:h-72" [style.background]="cover()" aria-hidden="true"></div>
               }
 
-              <div #prose class="blog-prose text-[17px] leading-8 text-slate-800" [innerHTML]="html()"></div>
+              <div
+                #prose
+                class="blog-prose text-[17px] leading-8 text-slate-800"
+                [innerHTML]="html()"
+                (click)="openProsePhoto($event)"
+                (keydown.enter)="openProsePhoto($event)"
+              ></div>
 
               <app-continue-on-zebron [links]="post.related" />
 
@@ -250,7 +269,7 @@ import { ContinueOnZebronComponent } from '../components/continue-on-zebron.comp
 
             <!-- On this page -->
             @if (headings().length > 1) {
-              <nav class="sticky top-24 hidden self-start text-sm lg:block" [attr.aria-label]="'On this page' | t">
+              <nav class="sticky top-32 hidden max-h-[calc(100vh-9rem)] self-start overflow-y-auto text-sm lg:block" [attr.aria-label]="'On this page' | t">
                 <h2 class="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">{{ 'On this page' | t }}</h2>
                 @for (heading of headings(); track $index) {
                   <button
@@ -266,6 +285,29 @@ import { ContinueOnZebronComponent } from '../components/continue-on-zebron.comp
           </div>
         }
       </div>
+      @if (photo(); as p) {
+        <div
+          class="fixed inset-0 z-[1000] flex items-center justify-center bg-black/90 p-4 sm:p-8"
+          role="dialog"
+          aria-modal="true"
+          [attr.aria-label]="p.alt || ('Photo' | t)"
+          (click)="closePhoto()"
+        >
+          <img [src]="p.src" [alt]="p.alt" class="max-h-full max-w-full rounded-lg object-contain" />
+          <button
+            #closePhotoButton
+            type="button"
+            class="absolute right-3 top-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-slate-800 hover:bg-white focus:outline-none focus:ring-2 focus:ring-white"
+            (click)="closePhoto()"
+            [attr.aria-label]="'Close' | t"
+          >
+            <mat-icon>close</mat-icon>
+          </button>
+          @if (p.alt) {
+            <p class="absolute inset-x-4 bottom-3 text-center text-sm text-white/85">{{ p.alt }}</p>
+          }
+        </div>
+      }
     </main>
   `,
 })
@@ -284,6 +326,29 @@ export class BlogPostComponent implements OnInit {
   protected readonly blogDate = blogDate;
 
   private readonly prose = viewChild<ElementRef<HTMLElement>>('prose');
+  private readonly closePhotoButton = viewChild<ElementRef<HTMLButtonElement>>('closePhotoButton');
+
+  /** The photo shown full screen, if any. */
+  protected readonly photo = signal<{ src: string; alt: string } | null>(null);
+  private photoOpener: HTMLElement | null = null;
+
+  /** Pictures in the post body open full screen too: make them reachable by keyboard. */
+  private readonly prosePhotos = effect(() => {
+    this.html();
+    const root = this.prose()?.nativeElement;
+    if (!root) return;
+    setTimeout(() => {
+      root.querySelectorAll<HTMLImageElement>('.kc-figure:not(.kc-youtube) img').forEach((img) => {
+        img.tabIndex = 0;
+        img.setAttribute('role', 'button');
+        img.setAttribute('aria-label', `${this.i18n.t('Show the whole photo')}: ${img.alt}`);
+      });
+    });
+  });
+
+  private readonly focusPhotoClose = effect(() => {
+    if (this.photo()) setTimeout(() => this.closePhotoButton()?.nativeElement.focus());
+  });
 
   protected commentText = '';
   protected readonly posting = signal(false);
@@ -370,6 +435,46 @@ export class BlogPostComponent implements OnInit {
     } catch {
       this.toast.error(this.i18n.t('The comment could not be deleted.'));
     }
+  }
+
+  protected openPhoto(src: string, alt: string): void {
+    this.photoOpener = document.activeElement as HTMLElement | null;
+    this.photo.set({ src, alt });
+  }
+
+  protected openProsePhoto(event: Event): void {
+    const target = event.target as HTMLElement | null;
+    const link = target?.closest<HTMLAnchorElement>('a.kc-youtube-link');
+    if (link) {
+      this.playYouTube(event, link);
+      return;
+    }
+    if (target instanceof HTMLImageElement && target.closest('.kc-figure')) {
+      event.preventDefault();
+      this.openPhoto(target.currentSrc || target.src, target.alt);
+    }
+  }
+
+  /** Swaps a YouTube thumbnail for the player (youtube-nocookie.com, allowed by the site's CSP). */
+  private playYouTube(event: Event, link: HTMLAnchorElement): void {
+    const id = youTubeId(link.href);
+    if (!id) return;
+    event.preventDefault();
+    const player = document.createElement('iframe');
+    player.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`;
+    player.title = link.title || 'YouTube video';
+    player.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+    player.allowFullscreen = true;
+    player.referrerPolicy = 'strict-origin-when-cross-origin';
+    link.replaceWith(player);
+    player.focus();
+  }
+
+  protected closePhoto(): void {
+    if (!this.photo()) return;
+    this.photo.set(null);
+    this.photoOpener?.focus();
+    this.photoOpener = null;
   }
 
   protected scrollToHeading(index: number): void {

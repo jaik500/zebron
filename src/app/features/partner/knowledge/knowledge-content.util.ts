@@ -10,6 +10,9 @@
  *   ![Description](https://... or /images/...)   an image on its own line
  *   ![Caption](https://.../clip.mp4 "poster.jpg")  a video (.mp4 or .webm; the
  *                                                  quoted picture is optional)
+ *   ![Caption](https://www.youtube.com/watch?v=ID)  a YouTube video (also youtu.be/ID):
+ *                                                  shown as its thumbnail, a link to
+ *                                                  YouTube; the blog plays it in place
  *   | Column | Column |   tables: a header row, a separator row
  *   | ------ | -----: |   (:--- left, :---: centre, ---: right), then rows
  *
@@ -65,6 +68,29 @@ function renderVideo(caption: string, src: string, poster: string | undefined): 
     (poster ? ` poster="${escapeHtml(poster)}"` : '') +
     (text ? ` title="${text}"` : '') +
     '></video>' +
+    (text ? `<figcaption>${text}</figcaption>` : '') +
+    '</figure>'
+  );
+}
+
+/** The 11-character video ID of a YouTube watch, short or embed link, or null. */
+export function youTubeId(src: string): string | null {
+  const match =
+    /^https:\/\/(?:www\.|m\.)?youtube\.com\/(?:watch\?(?:[^#\s]*&)?v=|embed\/|shorts\/)([A-Za-z0-9_-]{11})(?=[&#?/]|$)/.exec(src) ??
+    /^https:\/\/youtu\.be\/([A-Za-z0-9_-]{11})(?=[?#/]|$)/.exec(src);
+  return match?.[1] ?? null;
+}
+
+/**
+ * A YouTube video as a thumbnail link (no YouTube code loads until the reader
+ * asks). The blog swaps it for the player on click; elsewhere it opens YouTube.
+ */
+function renderYouTube(caption: string, id: string): string {
+  const text = escapeHtml(caption.trim());
+  return (
+    `<figure class="kc-figure kc-youtube"><a class="kc-youtube-link" href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener noreferrer" title="${text}">` +
+    `<img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="${text}" loading="lazy" decoding="async" />` +
+    '<span class="kc-youtube-play" aria-hidden="true"></span></a>' +
     (text ? `<figcaption>${text}</figcaption>` : '') +
     '</figure>'
   );
@@ -187,7 +213,14 @@ export function renderKnowledgeContent(source: string): string {
     if (image) {
       closeParagraph();
       closeList();
-      out.push(VIDEO_SOURCE.test(image[2]) ? renderVideo(image[1], image[2], image[3]) : renderImage(image[1], image[2]));
+      const youTube = youTubeId(image[2]);
+      out.push(
+        youTube
+          ? renderYouTube(image[1], youTube)
+          : VIDEO_SOURCE.test(image[2])
+            ? renderVideo(image[1], image[2], image[3])
+            : renderImage(image[1], image[2]),
+      );
       continue;
     }
 
