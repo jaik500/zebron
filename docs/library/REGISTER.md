@@ -29,6 +29,12 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-SEC-001 | Scaling and security runbook | — | Existing, not yet in the standard format | Internal | en | — | `docs/SCALING-AND-SECURITY-RUNBOOK.md` |
 | — | Project context for developers and AI assistants | — | Existing (working document, kept current with every change) | Internal | en | — | `docs/ZEBRON-CONTEXT.md` |
 
+### Release notes (platform)
+
+| ID | Release | Commit | Status | Class. | File |
+| --- | --- | --- | --- | --- | --- |
+| ZEB-PLT-RN-001 | 2026-12-05: POS in the catalogue, Environments links, articles 241–246 | `00d07d1` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-001-2026-12-05.md` |
+
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
 
