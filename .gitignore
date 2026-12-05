@@ -52,3 +52,6 @@ firestore.rules.*
 !firestore.rules
 functions/.env.*
 functions/.env.*
+
+# Staging demo sign-ins (scripts/seed-staging-demo.mjs)
+scripts/.staging-demo-accounts.local.json
