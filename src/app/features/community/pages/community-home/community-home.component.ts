@@ -193,15 +193,15 @@ import { CommunityScopeService } from '../../services/community-scope.service';
              COMMUNITY HEADER
              ======================================================== -->
 
-        <!-- Sticky on phones and tablets, just below Zebron's fixed top bar
-             (top-16, 64 px), so it is always visible while scrolling; from lg
-             up it scrolls away with the page and the side columns stay
-             instead. -->
+        <!-- Sticky on every screen, just below Zebron's fixed top bar
+             (top-16, 64 px; lg:top-14, 56 px), so the Messages and
+             notification buttons stay visible while scrolling. The bar is
+             h-12 (48 px); the side columns stick below it. -->
         <div
           class="sticky
                  top-16
                  z-20
-                 lg:static
+                 lg:top-14
                  border-b
                  border-[#032D42]
                  bg-[#2A835F]
@@ -211,6 +211,7 @@ import { CommunityScopeService } from '../../services/community-scope.service';
           <div
             class="mx-auto
                    flex
+                   h-12
                    max-w-7xl
                    items-center
                    gap-3
@@ -766,33 +767,6 @@ import { CommunityScopeService } from '../../services/community-scope.service';
 
 
             <!-- ====================================================
-                 COMMUNITY PROFILE
-                 ==================================================== -->
-
-            @if (currentUserId()) {
-
-              <a
-                mat-icon-button
-                [routerLink]="[
-                  '/community/users',
-                  currentUserId()
-                ]"
-                aria-label="My community profile"
-                matTooltip="My profile"
-                class="!text-white
-                       hover:!bg-white/10"
-              >
-
-                <mat-icon>
-                  account_circle
-                </mat-icon>
-
-              </a>
-
-            }
-
-
-            <!-- ====================================================
                  SETTINGS
                  ==================================================== -->
 
@@ -854,8 +828,8 @@ import { CommunityScopeService } from '../../services/community-scope.service';
               <div
                 class="zb-side-column
                        sticky
-                       top-[4.5rem]
-                       max-h-[calc(100vh-5.5rem)]
+                       top-[7.5rem]
+                       max-h-[calc(100vh-8.5rem)]
                        overflow-y-auto
                        overscroll-contain
                        pb-1"
@@ -1057,8 +1031,8 @@ import { CommunityScopeService } from '../../services/community-scope.service';
               <div
                 class="zb-side-column
                        sticky
-                       top-[4.5rem]
-                       max-h-[calc(100vh-5.5rem)]
+                       top-[7.5rem]
+                       max-h-[calc(100vh-8.5rem)]
                        overflow-y-auto
                        overscroll-contain
                        pb-1"
