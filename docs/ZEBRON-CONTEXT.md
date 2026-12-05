@@ -4,7 +4,7 @@ Give this file to an AI assistant (or a new developer) at the start of any
 work on Zebron. It explains what Zebron is, how it is built, where things
 live, the rules every change follows, and how we work together.
 
-- **Last updated:** 5 December 2026 (guide edition 239)
+- **Last updated:** 5 December 2026 (guide edition 240)
 - **Also in the Knowledge Center** as "Zebron platform overview for the team" (support and developers), and introduced on the Internal Blog in "How Zebron works: one page for the whole team" (`scripts/seed-blog-zebron-context.mjs`).
 - **Keep it current:** when a change makes anything here wrong (a new
   application, folder, collection, function, rule or way of working), update
@@ -409,7 +409,7 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
 
 ## 10. Build, test and deploy
 
-**Environments:** production is `zebron-2b49f` (zebron.org); staging is `zebron-staging` (fictional data, an amber "Staging" badge, email only to @zebron.org and an allowlist, no Facebook posts, Stripe test mode). The build picks its Firebase project from `ZEBRON_ENV` (`src/app/core/environment/`); functions know production only by project ID (`functions/src/environment.ts`). Deploy with `--project staging` first, then `--project production`. See docs/ENVIRONMENTS.md.
+**Environments:** production is `zebron-2b49f` (zebron.org); staging is `zebron-staging` (fictional data, an amber "Staging" badge, email only to @zebron.org and an allowlist, no Facebook posts, Stripe test mode). The build picks its Firebase project from `ZEBRON_ENV` (`src/app/core/environment/`); functions know production only by project ID (`functions/src/environment.ts`). Branches: `master` builds the staging website, `production` builds zebron.org (a release is `git push origin master:production`). Deploy functions and rules with `--project staging` first, then `--project production`. See docs/ENVIRONMENTS.md.
 
 ```
 ng serve                       # local app at http://localhost:4200 (live Firebase)

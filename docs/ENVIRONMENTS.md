@@ -64,15 +64,15 @@ Staging leaves out the functions whose secrets it does not have: `postToFacebook
 
 ## Releases
 
-- Work happens on `feature/*` branches.
-- `master` collects finished work.
-- **Planned:**
-  - The staging backend deploys from `master`.
-  - The production backend deploys from a `production` branch, which changes only when a release is approved.
-  - Today the production backend still deploys from `master`, so merge to `master` only what is ready for production.
-- **Functions and rules** deploy by hand:
-  1. `--project staging` first, then test.
-  2. Then `--project production`.
+| Branch | Builds |
+| --- | --- |
+| `feature/*` | nothing (work in progress) |
+| `master` | the **staging** website (backend `zebron` in zebron-staging) |
+| `production` | **zebron.org** (backend `zebron-web` in zebron-2b49f) |
+
+- Finished work is merged into `master`; staging rebuilds by itself.
+- A release moves `production` up to `master`: `git push origin master:production` (fast-forward only).
+- Functions and rules deploy by hand: `--project staging` first, then `--project production` at release.
 
 ## Setting up staging (state)
 
@@ -82,6 +82,6 @@ Staging leaves out the functions whose secrets it does not have: `postToFacebook
 - [x] Rules and indexes, Authentication (email and Google), Storage (us-east1) and its CORS
 - [x] Secrets: STRIPE_SECRET_KEY (test), RESEND_API_KEY, GEMINI_API_KEY; the other four later
 - [x] Functions (161; all but the five above). The four missing secrets hold the word placeholder
-- [x] App Hosting backend `zebron` in us-east4, https://zebron--zebron-staging.us-east4.hosted.app, building from `feature/staging-environment` until it is merged (then `master`); environment name `staging`
+- [x] App Hosting backend `zebron` in us-east4, https://zebron--zebron-staging.us-east4.hosted.app, building from `master`; environment name `staging`
 - [x] Fictional demo organizations: `node scripts/seed-staging-demo.mjs` (Douala Supermarket, Douala Beauty Salon, Bright Future Academy; 8 people; sign-ins in scripts/.staging-demo-accounts.local.json, not in git). Uses your gcloud sign-in; safe to run again
-- [ ] Production backend moved to the `production` branch
+- [x] Branch `production` created (5 Dec 2026); the production backend builds from it and the staging backend from `master` (switched in the console)
