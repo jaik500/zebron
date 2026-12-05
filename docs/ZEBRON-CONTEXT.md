@@ -4,7 +4,7 @@ Give this file to an AI assistant (or a new developer) at the start of any
 work on Zebron. It explains what Zebron is, how it is built, where things
 live, the rules every change follows, and how we work together.
 
-- **Last updated:** 5 December 2026 (guide edition 241)
+- **Last updated:** 5 December 2026 (guide edition 242)
 - **Also in the Knowledge Center** as "Zebron platform overview for the team" (support and developers), and introduced on the Internal Blog in "How Zebron works: one page for the whole team" (`scripts/seed-blog-zebron-context.mjs`).
 - **Keep it current:** when a change makes anything here wrong (a new
   application, folder, collection, function, rule or way of working), update
@@ -90,6 +90,8 @@ scripts/                    content seed scripts (programs, courses, question ba
                             export-resources-registry.mjs writes docs/RESOURCES-REGISTRY.md)
 docs/                       architecture notes, runbooks, this file,
                             RESOURCES-REGISTRY.md (every resource listing; check before adding)
+                            library/: formal documents (ZEB-GOV-STD-001 governance standard,
+                            templates, REGISTER.md of every document)
 firestore.rules             Firestore security rules: edit this one (readable, with comments)
 firestore.deploy.rules      generated compact copy that is deployed (npm run rules:build)
 storage.rules               Storage security rules
@@ -364,6 +366,7 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
 
 ## 9. Conventions
 
+- **Documentation:** every change updates the knowledge articles (CLAUDE.md) and any formal document in `docs/library/` it makes wrong, following ZEB-GOV-STD-001 (IDs, templates, Draft/Approved/Archived, review dates, error IDs shown in messages). See `docs/library/REGISTER.md`.
 - Follow `.cursor/rules/cursor.mdc`: standalone components (don't set
   `standalone: true`), signals and `computed()`, `input()`/`output()`,
   `inject()`, OnPush, native control flow, class/style bindings (no

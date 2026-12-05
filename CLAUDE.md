@@ -34,6 +34,17 @@ an official page (provider or government), give `sourceUrl`, and record
 dropped candidates in `scripts/resources-left-out.json`. After loading, run
 the export again so the registry stays current.
 
+**Formal documents (docs/library):** manuals, SOPs, architecture, error
+catalogues and release notes follow
+`docs/library/00-governance/ZEB-GOV-STD-001-documentation-governance.md`:
+IDs `ZEB-<AREA>-<TYPE>-<NNN>`, the templates in
+`docs/library/00-governance/templates/`, metadata and revision history, and an
+entry in `docs/library/REGISTER.md`. When a change makes a formal document
+wrong, update it in the same change (table in §13 of the standard). New error
+messages people can meet get an error ID (`ZPOS-SYNC-001` style) shown in the
+message and an entry in the application's error catalogue. Never put
+internals in Public documents, and never secrets in any document.
+
 ## Every change updates the knowledge articles
 
 The help assistant (Ask for help) answers from the Knowledge Center, and the
