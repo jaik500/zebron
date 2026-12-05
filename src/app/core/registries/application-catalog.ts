@@ -107,6 +107,10 @@ const CONTROL_DETAILS: Record<string, ApplicationControlDetails> = {
     keywords: ['appointments', 'booking', 'bookings', 'schedule', 'calendar', 'salon', 'barber', 'services', 'staff', 'reservations', 'rendez-vous'],
     adminRoute: null,
   },
+  'pos': {
+    keywords: ['pos', 'point of sale', 'till', 'cash register', 'caisse', 'checkout', 'sales', 'receipt', 'stock', 'inventory', 'shop', 'supermarket', 'pharmacy', 'mobile money', 'mtn', 'orange money'],
+    adminRoute: null,
+  },
   'configuration': {
     keywords: ['configuration', 'settings', 'application settings', 'feature configuration', 'feature flags', 'maintenance', 'security configuration', 'administration', 'system settings', 'control center'],
     core: true,

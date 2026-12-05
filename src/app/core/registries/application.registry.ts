@@ -463,6 +463,29 @@ export const APPLICATION_DEFINITIONS: ApplicationDefinition[] = [
     enabled: true,
   },
 
+  {
+    id: 'pos',
+    key: 'pos',
+    name: 'Zebron POS',
+    description:
+      'Point of sale for shops, supermarkets and pharmacies: the till (barcodes, cash, MTN Mobile Money and Orange Money), receipts, products and stock, and the sales journal. Works offline.',
+    category: 'business',
+    icon: 'point_of_sale',
+    // Zebron's page about the POS; the till itself runs on its own address
+    // (environment posUrl), signed in with the same Zebron account.
+    route: '/partner/org/:organizationId/pos',
+    availability: 'available',
+    requiresOrganization: true,
+    requiresApproval: false,
+    autoProvision: false,
+    provisioningStrategy: 'default',
+    dependencies: ['core'],
+    permissions: [],
+    features: [],
+    version: 1,
+    enabled: true,
+  },
+
   // ===========================================================================
   // Configuration
   // ===========================================================================

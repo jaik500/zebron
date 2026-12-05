@@ -227,6 +227,20 @@ export const APPLICATION_PROVISIONING_POLICIES = {
   },
 
   /**
+   * Zebron POS: the till and stock for shops (its own website and its own
+   * Firestore database "pos"). Turning it on or off is copied to
+   * tenants/{organizationId} in that database by syncPosTenant
+   * (functions/src/pos-tenant-sync.ts).
+   */
+  pos: {
+    applicationId: "pos",
+    provisioningStrategy: "default",
+    autoProvision: true,
+    enabled: true,
+    dependencies: ["core"],
+  },
+
+  /**
    * Tax Pay Calculator application.
    */
   "tax-pay": {

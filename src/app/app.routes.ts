@@ -1417,6 +1417,28 @@ export const routes: Routes = [
         loadComponent: () => import('./features/appointments/setup/appointments-setup.component').then((m) => m.AppointmentsSetupComponent),
     },
     // -----------------------------------------------------
+    // ZEBRON POS: Zebron's page about the POS (who can use it, open it).
+    // The till runs on its own website (features/pos/pos-address.ts).
+    // -----------------------------------------------------
+    {
+        path: 'partner/org/:organizationId/pos',
+        canActivate: [
+            authGuard,
+            partnerOrganizationGuard,
+            applicationAccessGuard,
+            partnerRoleGuard,
+            featureGuard,
+        ],
+        data: {
+            applicationId: 'pos',
+            featureKey: 'pos',
+            title: 'Partner | Zebron POS',
+            organizationHeader: true,
+            minimumOrganizationRole: 'org_staff',
+        },
+        loadComponent: () => import('./features/pos/pos-home.component').then((m) => m.PosHomeComponent),
+    },
+    // -----------------------------------------------------
     // ORGANIZATION BUSINESS OPERATIONS
     // -----------------------------------------------------
     {

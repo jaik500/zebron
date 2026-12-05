@@ -88,6 +88,11 @@ const APPLICATIONS = {
     featureDirectories: ['appointments'],
   },
 
+  pos: {
+    name: 'Zebron POS',
+    featureDirectories: ['pos'],
+  },
+
   'tax-pay': {
     name: 'Tax & Pay',
     featureDirectories: ['tax-pay-calculator', 'admin/pages/tax-pay'],

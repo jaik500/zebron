@@ -7,7 +7,7 @@
  * scripts/generate-application-inventory.mjs
  *
  * Generated at:
- * 2026-12-05T00:39:30.716Z
+ * 2026-12-05T06:06:45.802Z
  */
 
 import type {
@@ -3207,6 +3207,26 @@ export const GENERATED_APPLICATION_IMPLEMENTATION_MANIFESTS:
     ]
   },
   {
+    "applicationKey": "pos",
+    "applicationName": "Zebron POS",
+    "description": "Zebron POS application implementation inventory.",
+    "dependencies": [
+      {
+        "id": "pos.component.pos.pos_home.component",
+        "applicationKey": "pos",
+        "name": "Pos Home",
+        "path": "src/app/features/pos/pos-home.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      }
+    ]
+  },
+  {
     "applicationKey": "tax-pay",
     "applicationName": "Tax & Pay",
     "description": "Tax & Pay application implementation inventory.",
@@ -3778,6 +3798,19 @@ export const GENERATED_APPLICATION_IMPLEMENTATION_MANIFESTS:
         "name": "Sent Email",
         "path": "src/app/features/admin/pages/contact/sent/sent-email.component.ts",
         "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "mailbox.service.admin.pages.contact.shared.mail_draft.service",
+        "applicationKey": "mailbox",
+        "name": "Mail Draft",
+        "path": "src/app/features/admin/pages/contact/shared/mail-draft.service.ts",
+        "type": "service",
         "required": true,
         "status": "detected",
         "metadata": {
