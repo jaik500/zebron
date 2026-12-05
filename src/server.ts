@@ -15,6 +15,7 @@ import { getApps, initializeApp } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
 import { getFirestore } from 'firebase-admin/firestore';
 import { buildAppManifest, installableApp, isSafeOrganizationId } from './app/shared/app-install/installable-apps';
+import { ZEBRON_ENVIRONMENT } from './app/core/environment/environments';
 
 /**
  * Initialize Firebase Admin for server-side operations.
@@ -27,8 +28,9 @@ import { buildAppManifest, installableApp, isSafeOrganizationId } from './app/sh
  * Admin SDK uses Application Default Credentials locally or the runtime
  * service account in Google Cloud.
  */
-const projectId =
-  process.env['GOOGLE_CLOUD_PROJECT'] ?? process.env['GCLOUD_PROJECT'] ?? 'zebron-2b49f';
+// The project of this build's environment (core/environment): App Hosting
+// does not set GOOGLE_CLOUD_PROJECT at run time, so the build decides.
+const projectId = ZEBRON_ENVIRONMENT.firebase.projectId ?? 'zebron-2b49f';
 
 const useFirestoreEmulator = process.env['ZEBRON_USE_FIRESTORE_EMULATOR'] === 'true';
 
