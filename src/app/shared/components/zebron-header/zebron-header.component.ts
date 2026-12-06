@@ -382,9 +382,10 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
                  LANGUAGE SWITCHER
                  ================================================= -->
  
-            <!-- Phones and tablets: signed-in people choose the language in the bottom
-                 navigation bar's ⋯ menu (app-nav-bar). -->
-            <div [class]="isSignedIn() ? 'hidden lg:block' : 'block'">
+            <!-- Phones: signed-in people choose the language in the bottom
+                 navigation bar's ⋯ menu (app-nav-bar); tablets and computers
+                 have room for it here. -->
+            <div [class]="isSignedIn() ? 'hidden md:block' : 'block'">
               <app-language-switcher />
             </div>
  
