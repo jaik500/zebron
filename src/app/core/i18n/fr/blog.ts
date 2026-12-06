@@ -53,6 +53,7 @@ export const FR_BLOG: Readonly<Record<string, string>> = {
   "Delete comment": "Supprimer le commentaire",
   "No comments yet.": "Aucun commentaire pour le moment.",
   "On this page": "Sur cette page",
+  "Read next": "À lire ensuite",
   "Sign in to react to posts.": "Connectez-vous pour réagir aux articles.",
   "Your comment could not be posted. Please try again.": "Votre commentaire n’a pas pu être publié. Veuillez réessayer.",
   "The comment could not be deleted.": "Le commentaire n’a pas pu être supprimé.",

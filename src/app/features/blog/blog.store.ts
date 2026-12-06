@@ -84,6 +84,23 @@ const REVIEW_ORDER: Record<BlogPost['status'], number> = {
   published: 4,
 };
 
+const SIMILAR_COUNT = 4;
+
+/** Words too common to make two titles look alike. */
+const STOP_WORDS = new Set(
+  'about after also and are but can for from have how into its more new not now our out that the their them they this was what when where who why will with you your'.split(' '),
+);
+
+/** The meaningful words of a title, lower case, for matching similar posts. */
+function titleWords(title: string): Set<string> {
+  return new Set(
+    title
+      .toLowerCase()
+      .split(/[^\p{L}\p{N}]+/u)
+      .filter((word) => word.length > 2 && !/^\d+$/.test(word) && !STOP_WORDS.has(word)),
+  );
+}
+
 function message(error: unknown, fallback: string): string {
   const code = (error as { code?: string })?.code ?? '';
   return code === 'permission-denied'
@@ -157,6 +174,33 @@ export const BlogStore = signalStore(
     otherPosts: computed(() => store.filteredPosts().filter((post) => post !== store.featuredPost())),
 
     mostRead: computed(() => store.inCountry().slice(0, 3)),
+
+    /**
+     * "Read next" for the open post: up to 4 other published posts from the
+     * loaded feed (same section, country rules applied). Same topic and shared
+     * title words rank first; the newest fill the rest.
+     */
+    similarPosts: computed(() => {
+      const current = store.post();
+      if (!current) {
+        return [];
+      }
+
+      const words = titleWords(current.title);
+      return store
+        .inCountry()
+        .filter((post) => post.id !== current.id)
+        .map((post, index) => ({
+          post,
+          index,
+          score:
+            (post.topic && post.topic === current.topic ? 3 : 0) +
+            [...titleWords(post.title)].filter((word) => words.has(word)).length,
+        }))
+        .sort((a, b) => b.score - a.score || a.index - b.index)
+        .slice(0, SIMILAR_COUNT)
+        .map(({ post }) => post);
+    }),
   })),
 
   withMethods(

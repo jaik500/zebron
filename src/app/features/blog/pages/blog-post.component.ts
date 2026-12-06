@@ -1,8 +1,10 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   ElementRef,
   OnInit,
+  PLATFORM_ID,
   computed,
   effect,
   inject,
@@ -10,7 +12,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { ShareMenuComponent } from '../../../shared/components/share-menu/share-menu.component';
-import { NgClass } from '@angular/common';
+import { NgClass, isPlatformBrowser } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 
@@ -30,6 +32,7 @@ import {
   BLOG_REACTIONS,
   BLOG_SECTION_META,
   BLOG_STATUS_META,
+  BlogPost,
   blogDate,
   initialsOf,
   isBlogImageSource,
@@ -181,6 +184,33 @@ import { ContinueOnZebronComponent } from '../components/continue-on-zebron.comp
 
               <app-continue-on-zebron [links]="post.related" />
 
+              <!-- Read next on phones and tablets (the side column is hidden there). -->
+              @if (similar().length) {
+                <section class="mt-8 lg:hidden" aria-labelledby="blog-read-next">
+                  <h2 id="blog-read-next" class="text-lg font-bold text-[#032D42]">{{ 'Read next' | t }}</h2>
+                  <ul class="mt-3 grid gap-3 sm:grid-cols-2">
+                    @for (item of similar(); track item.id) {
+                      <li>
+                        <a
+                          [routerLink]="[context.basePath, item.id]"
+                          class="group flex h-full items-center gap-3 rounded-xl border border-slate-200 bg-white p-2 transition hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#007979]/40"
+                        >
+                          <span class="relative h-16 w-20 shrink-0 overflow-hidden rounded-lg" [style.background]="coverOf(item)" aria-hidden="true">
+                            @if (imageOf(item); as src) {
+                              <img [src]="src" alt="" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover object-[center_20%]" />
+                            }
+                          </span>
+                          <span class="min-w-0">
+                            <span class="block text-[11px] font-bold uppercase tracking-wider text-[#007979]">{{ item.topic | t }}</span>
+                            <span class="line-clamp-2 text-sm font-semibold leading-snug text-[#032D42] group-hover:text-[#007979]">{{ item.title }}</span>
+                          </span>
+                        </a>
+                      </li>
+                    }
+                  </ul>
+                </section>
+              }
+
               @if (post.status === 'published') {
                 <!-- Reactions -->
                 <div class="mt-8 flex flex-wrap gap-2" role="group" [attr.aria-label]="'Reactions' | t">
@@ -268,20 +298,50 @@ import { ContinueOnZebronComponent } from '../components/continue-on-zebron.comp
               }
             </article>
 
-            <!-- On this page -->
-            @if (headings().length > 1) {
-              <nav class="sticky top-32 hidden max-h-[calc(100vh-9rem)] self-start overflow-y-auto text-sm lg:block" [attr.aria-label]="'On this page' | t">
-                <h2 class="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">{{ 'On this page' | t }}</h2>
-                @for (heading of headings(); track $index) {
-                  <button
-                    type="button"
-                    (click)="scrollToHeading($index)"
-                    class="block w-full border-l-2 border-slate-200 py-1 pl-3 text-left text-slate-600 hover:border-[#007979] hover:text-[#007979]"
-                  >
-                    {{ heading }}
-                  </button>
+            <!-- On this page, then Read next. Sticky; scrolls on its own when taller than the screen. -->
+            @if (headings().length > 1 || similar().length) {
+              <aside class="sticky top-32 hidden max-h-[calc(100vh-9rem)] self-start overflow-y-auto overflow-x-hidden text-sm lg:block">
+                @if (headings().length > 1) {
+                  <nav [attr.aria-label]="'On this page' | t">
+                    <h2 class="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">{{ 'On this page' | t }}</h2>
+                    @for (heading of headings(); track $index) {
+                      <button
+                        type="button"
+                        (click)="scrollToHeading($index)"
+                        class="block w-full border-l-2 border-slate-200 py-1 pl-3 text-left text-slate-600 hover:border-[#007979] hover:text-[#007979]"
+                      >
+                        {{ heading }}
+                      </button>
+                    }
+                  </nav>
                 }
-              </nav>
+
+                @if (similar().length) {
+                  <section [class.mt-6]="headings().length > 1" aria-labelledby="blog-read-next-side">
+                    <h2 id="blog-read-next-side" class="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">{{ 'Read next' | t }}</h2>
+                    <ul class="space-y-1">
+                      @for (item of similar(); track item.id) {
+                        <li>
+                          <a
+                            [routerLink]="[context.basePath, item.id]"
+                            class="group flex items-start gap-2.5 rounded-lg p-1.5 transition hover:bg-white focus:outline-none focus:ring-2 focus:ring-[#007979]/40"
+                          >
+                            <span class="relative h-12 w-16 shrink-0 overflow-hidden rounded-md" [style.background]="coverOf(item)" aria-hidden="true">
+                              @if (imageOf(item); as src) {
+                                <img [src]="src" alt="" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover object-[center_20%]" />
+                              }
+                            </span>
+                            <span class="min-w-0">
+                              <span class="line-clamp-3 font-semibold leading-snug text-slate-700 group-hover:text-[#007979]">{{ item.title }}</span>
+                              <span class="mt-0.5 block text-[11px] text-slate-500">{{ item.topic | t }}</span>
+                            </span>
+                          </a>
+                        </li>
+                      }
+                    </ul>
+                  </section>
+                }
+              </aside>
             }
           </div>
         }
@@ -366,6 +426,33 @@ export class BlogPostComponent implements OnInit {
   protected readonly initials = computed(() => initialsOf(this.store.post()?.authorName ?? ''));
   protected readonly date = computed(() => blogDate(this.store.post()?.publishedAt ?? this.store.post()?.updatedAt));
 
+  /** Other published posts to read next (BlogStore.similarPosts); only for published posts. */
+  protected readonly similar = computed(() =>
+    this.store.post()?.status === 'published' ? this.store.similarPosts() : [],
+  );
+
+  /**
+   * Read next comes from the section's feed. Arriving straight on a post
+   * (not from the feed), load the feed once, in the browser only, after
+   * the post itself is shown.
+   */
+  private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
+  private feedRequested = false;
+  private readonly loadFeedForSimilar = effect(() => {
+    if (!this.browser || this.feedRequested || this.store.post()?.status !== 'published') return;
+    if (this.store.posts().length || this.store.loading()) return;
+    this.feedRequested = true;
+    void this.store.loadFeed();
+  });
+
+  protected coverOf(post: BlogPost): string {
+    return BLOG_COVERS[post.cover] ?? BLOG_COVERS.teal;
+  }
+
+  protected imageOf(post: BlogPost): string | null {
+    return isBlogImageSource(post.coverImage) ? post.coverImage : null;
+  }
+
   /** Top-level headings ("# Heading" in the post) for the contents list. */
   protected readonly headings = computed(() =>
     (this.store.post()?.content ?? '')
@@ -389,17 +476,19 @@ export class BlogPostComponent implements OnInit {
     );
   });
 
-  private readonly tabTitle = effect(() => {
-    const title = this.store.post()?.title;
-    if (title) {
-      this.pageTitle.setDocumentTitle(title);
-    }
-  });
-
-  /** Public posts: title, description, picture and BlogPosting data for search engines. */
   private readonly seo = inject(SeoService);
-  private readonly seoTags = effect(() => {
+  private readonly pageMeta = effect(() => this.applyPageMeta());
+
+  /**
+   * Tab title, and for public posts the title, description, picture and
+   * BlogPosting data for search engines. Also called when a Read next link
+   * reuses this page, because the router resets the title after the resolver.
+   */
+  private applyPageMeta(): void {
     const post = this.store.post();
+    if (post?.title) {
+      this.pageTitle.setDocumentTitle(post.title);
+    }
     if (!post || this.context.section !== 'public' || post.status !== 'published') {
       return;
     }
@@ -425,15 +514,23 @@ export class BlogPostComponent implements OnInit {
         mainEntityOfPage: `https://zebron.org${path}`,
       },
     });
-  });
+  }
+
+  private readonly destroyRef = inject(DestroyRef);
 
   ngOnInit(): void {
     this.store.setContext(this.context);
-    const postId = this.route.snapshot.paramMap.get('postId') ?? '';
-    // Public posts are loaded by the route's resolver (so the server sends the post).
-    if (!this.route.snapshot.data['blogPreloaded'] || this.store.post()?.id !== postId) {
-      void this.store.openPost(postId);
-    }
+    // Read next links reuse this page with a new :postId, so follow the parameter.
+    const subscription = this.route.paramMap.subscribe((params) => {
+      const postId = params.get('postId') ?? '';
+      // Public posts are loaded by the route's resolver (so the server sends the post).
+      if (!this.route.snapshot.data['blogPreloaded'] || this.store.post()?.id !== postId) {
+        void this.store.openPost(postId);
+      } else {
+        this.applyPageMeta();
+      }
+    });
+    this.destroyRef.onDestroy(() => subscription.unsubscribe());
   }
 
   protected canDeleteComment(authorId: string): boolean {
