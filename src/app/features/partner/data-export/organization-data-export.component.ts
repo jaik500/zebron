@@ -106,7 +106,7 @@ interface DeletionState {
             <input class="mt-1 w-full max-w-md rounded-md border border-gray-300 px-3 py-2" [ngModel]="typedName()" (ngModelChange)="typedName.set($event)" [ngModelOptions]="{ standalone: true }" autocomplete="off" />
           </label>
           <div class="mt-3 flex flex-wrap gap-2">
-            <button mat-flat-button type="button" class="!bg-red-700 !text-white" [disabled]="busy() || !nameMatches()" (click)="requestDeletion()">
+            <button mat-flat-button type="button" [class]="busy() || !nameMatches() ? '!bg-gray-200 !text-gray-500' : '!bg-red-700 !text-white'" [disabled]="busy() || !nameMatches()" (click)="requestDeletion()">
               <mat-icon>delete_forever</mat-icon>{{ 'Delete in 30 days' | t }}
             </button>
             <button mat-button type="button" (click)="confirming.set(false); typedName.set('')">{{ 'Cancel' | t }}</button>
