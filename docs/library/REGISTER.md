@@ -49,6 +49,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-011 | 2026-12-06: Zebron Cameroon front door for every product line (articles 267) | `453aacd` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-011-2026-12-06.md` |
 | ZEB-PLT-RN-012 | 2026-12-06: no more empty page after a release (articles 268) | `0749501` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-012-2026-12-06.md` |
 | ZEB-PLT-RN-013 | 2026-12-06: professional profile (articles 269) | `60c1681` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-013-2026-12-06.md` |
+| ZEB-PLT-RN-014 | 2026-12-06: resources in Cameroon (articles 270) | `2bfb551` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-014-2026-12-06.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).

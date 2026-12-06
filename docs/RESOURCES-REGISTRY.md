@@ -1,8 +1,8 @@
 # Resources registry
 
-Generated 2026-12-05 23:25 UTC from Firestore project `zebron-2b49f` by `node scripts/export-resources-registry.mjs`. Do not edit by hand: change the listings (seed scripts or Admin → Resources), or `scripts/resources-left-out.json`, and run the export again.
+Generated 2026-12-06 14:37 UTC from Firestore project `zebron-2b49f` by `node scripts/export-resources-registry.mjs`. Do not edit by hand: change the listings (seed scripts or Admin → Resources), or `scripts/resources-left-out.json`, and run the export again.
 
-**106 listings**: 106 published. 20 added by seed scripts, 86 by admins.
+**114 listings**: 114 published. 28 added by seed scripts, 86 by admins.
 
 ## Before adding resources
 
@@ -38,10 +38,12 @@ Generated 2026-12-05 23:25 UTC from Firestore project `zebron-2b49f` by `node sc
 | Washington Tech Solutions | `washington-tech-solutions` | Organization | Washington, DC area | 1-866-648-1152 | washingtontechsolutions.com | 6301 Ivy Ln, Suite 105, Greenbelt, MD 20770 | published | 2026-11-23 | admin |
 | Year Up United (National Capital Region) | `year-up-united-national-capital-region` | Program | Washington, DC metro area (must live within commuting distance) | — | yearup.org/locations/national-capital-region | — | published | 2026-11-23 | admin |
 
-### Business & Entrepreneurship (5)
+### Business & Entrepreneurship (7)
 
 | Name | Slug | Type | Area served | Phone | Website | Address | Status | Verified | Added by |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Centres de Formalités de Création d'Entreprises (CFCE) – APME | `cfce-apme-creation-entreprise` | Organization | CFCE à Yaoundé, Douala, Bamenda, Bafoussam et Garoua | +237 242 04 82 55 | apme.cm | Boulevard du Sultan Njoya, Tsinga, Yaoundé, Centre undefined | published | 2026-12-06 | seed script |
+| Chambre de Commerce, d'Industrie, des Mines et de l'Artisanat (CCIMA) | `ccima-chambre-de-commerce-cameroun` | Organization | Cameroun | +237 233 42 67 87 | ccima.cm | Rue de la Chambre de Commerce, Bonanjo, Douala, Littoral undefined | published | 2026-12-06 | seed script |
 | DC Small Business Development Center (Howard University) | `dc-small-business-development-center` | Program | Washington, DC | 202-806-1550 | dcsbdc.org | 2600 6th St NW, Room 128, Washington, DC 20059 | published | 2026-11-23 | seed script |
 | Kiva U.S. 0% small business loans | `kiva-us-small-business-loans` | Online tool | United States (except businesses in Nevada and North Dakota) | — | kiva.org/borrow | Online | published | 2026-11-23 | seed script |
 | Maryland Small Business Development Center (SBDC) | `maryland-sbdc` | Online tool | Maryland | — | marylandsbdc.org | Online | published | 2026-11-23 | admin |
@@ -57,7 +59,7 @@ Generated 2026-12-05 23:25 UTC from Firestore project `zebron-2b49f` by `node sc
 | Maryland Child Care Scholarship Program | `maryland-child-care-scholarship` | Program | Maryland | 877-227-0125 | earlychildhood.marylandpublicschools.org/node/620 | Online | published | 2026-11-23 | admin |
 | Virginia Child Care Subsidy Program | `virginia-child-care-subsidy-program` | Program | Virginia | 1-855-635-4370 | childcare.virginia.gov/families/paying-for-child-care | Online | published | 2026-11-23 | admin |
 
-### Crisis hotlines (5)
+### Crisis hotlines (6)
 
 | Name | Slug | Type | Area served | Phone | Website | Address | Status | Verified | Added by |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -66,23 +68,26 @@ Generated 2026-12-05 23:25 UTC from Firestore project `zebron-2b49f` by `node sc
 | DC Victim Hotline | `dc-victim-hotline` | Hotline | Washington, DC | 1-844-443-5732 | dcvictim.org | — | published | 2026-11-23 | admin |
 | Montgomery County 24-Hour Crisis Center | `montgomery-county-crisis-center` | Organization | Montgomery County, MD | 240-777-4000 | montgomerycountymd.gov/HHS-Program/BHCS/CrisisCentermain.html | 1301 Piccard Dr, Rockville, MD 20850 | published | 2026-11-23 | admin |
 | National Domestic Violence Hotline | `national-domestic-violence-hotline` | Hotline | Anywhere in the United States | 1-800-799-7233 | thehotline.org | — | published | 2026-11-23 | admin |
+| Police secours et gendarmerie : numéros d'urgence au Cameroun | `numeros-urgence-police-gendarmerie-cameroun` | Hotline | Cameroun | 117 | — | — | published | 2026-12-06 | seed script |
 
-### Education & Language (4)
+### Education & Language (5)
 
 | Name | Slug | Type | Area served | Phone | Website | Address | Status | Verified | Added by |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Campus France Cameroun | `campus-france-cameroun` | Online tool | Cameroun | — | cameroun.campusfrance.org | Online | published | 2026-12-06 | seed script |
 | Carlos Rosario International Public Charter School | `carlos-rosario-school` | Program | Washington, DC (some programs open to MD and VA residents) | 202-797-4700 | carlosrosario.org | 1100 Harvard St NW, Washington, DC 20009 | published | 2026-11-23 | admin |
 | English Empowerment Center | `english-empowerment-center` | Program | Northern Virginia | 703-237-0866 | englishempowermentcenter.org | 2855 Annandale Rd, Falls Church, VA 22042 | published | 2026-11-23 | admin |
 | Khan Academy | `khan-academy` | Online tool | Online, available everywhere | — | khanacademy.org | Online | published | 2026-11-23 | seed script |
 | Washington English Center | `washington-english-center` | Program | Washington, DC area and online | 202-387-2222 | washingtonenglish.org | 1100 G St NW, Suite 200, Washington, DC 20005 | published | 2026-11-23 | seed script |
 
-### Employment (5)
+### Employment (6)
 
 | Name | Slug | Type | Area served | Phone | Website | Address | Status | Verified | Added by |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Baltimore City American Job Center (MOED) | `baltimore-american-job-center` | Organization | Baltimore City, MD | 410-396-3009 | baltimorecity.gov/moed | 850 W North Ave, Baltimore, MD 21217 | published | 2026-11-23 | admin |
 | DC American Job Center (DOES Headquarters) | `dc-american-job-center-headquarters` | Organization | Washington, DC | 202-724-2337 | does.dc.gov | 4058 Minnesota Ave NE, Washington, DC 20019 | published | 2026-11-23 | admin |
 | Employ Prince George's: American Job Center Largo | `employ-prince-georges-largo` | Organization | Prince George's County, MD | 301-618-8425 | employpg.org | 1801 McCormick Dr, Suite 120, Largo, MD 20774 | published | 2026-11-23 | admin |
+| Fonds National de l'Emploi (FNE) | `fonds-national-de-l-emploi-fne` | Organization | Cameroun | +237 222 22 51 81 | fnecm.org | Online | published | 2026-12-06 | seed script |
 | Virginia Career Works: Fairfax Annandale Center | `virginia-career-works-annandale` | Organization | Northern Virginia | 703-533-5400 | fairfaxcounty.gov/familyservices/employment-and-training | 7611 Little River Turnpike, Suite 300W, Annandale, VA 22003 | published | 2026-11-23 | admin |
 | WorkSource Montgomery: Wheaton American Job Center | `worksource-montgomery-wheaton` | Organization | Montgomery County, MD | 301-929-6880 | worksourcemontgomery.com | 11510 Georgia Ave, First Floor, Wheaton, MD 20902 | published | 2026-11-23 | admin |
 
@@ -100,12 +105,13 @@ Generated 2026-12-05 23:25 UTC from Firestore project `zebron-2b49f` by `node sc
 | Maryland WIC | `maryland-wic` | Program | Maryland | 1-800-242-4942 | health.maryland.gov/phpa/wic/Pages/Home.aspx | — | published | 2026-11-23 | admin |
 | Virginia WIC | `virginia-wic` | Program | Virginia | 1-888-942-3663 | vdh.virginia.gov/wic | — | published | 2026-11-23 | admin |
 
-### Government and public services (4)
+### Government and public services (5)
 
 | Name | Slug | Type | Area served | Phone | Website | Address | Status | Verified | Added by |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 211 Maryland | `211-maryland` | Hotline | Maryland | 211 | 211md.org | — | published | 2026-11-23 | admin |
 | 211 Virginia | `211-virginia` | Hotline | Virginia | 211 | 211virginia.org | — | published | 2026-11-23 | admin |
+| Carte nationale d'identité et passeport (DGSN) | `dgsn-carte-identite-passeport` | Online tool | Cameroun | 1500 | dgsn.cm | Online | published | 2026-12-06 | seed script |
 | DC 211 Warmline | `dc-211-warmline` | Hotline | Washington, DC | 211 | 211warmline.dc.gov | — | published | 2026-11-23 | admin |
 | DC 311 | `dc-311` | Hotline | Washington, DC | 311 | 311.dc.gov | Online | published | 2026-11-23 | seed script |
 
@@ -135,11 +141,12 @@ Generated 2026-12-05 23:25 UTC from Firestore project `zebron-2b49f` by `node sc
 | Housing Counseling Services | `housing-counseling-services-dc` | Organization | Washington, DC area | 202-667-7006 | housingetc.org | 2410 17th St NW, Suite 100, Washington, DC 20009 | published | 2026-11-23 | admin |
 | Prince George's County Homeless Hotline | `prince-georges-homeless-hotline` | Hotline | Prince George's County, MD | 1-888-731-0999 | princegeorgescountymd.gov/1672/Emergency-Shelter | — | published | 2026-11-23 | admin |
 
-### Immigration & Legal (4)
+### Immigration & Legal (5)
 
 | Name | Slug | Type | Area served | Phone | Website | Address | Status | Verified | Added by |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Ayuda | `ayuda` | Program | Washington, DC, Maryland and Virginia | 202-387-4848 | ayuda.com | — | published | 2026-11-23 | admin |
+| Commission des Droits de l'Homme du Cameroun (CDHC) | `commission-droits-de-l-homme-cameroun` | Organization | Cameroun | +237 242 22 61 17 | cdhc.cm | 864, Avenue Winston Churchill, Hippodrome, Yaoundé, Centre undefined | published | 2026-12-06 | seed script |
 | Legal Aid DC | `legal-aid-dc` | Organization | Washington, DC | 202-628-1161 | legalaiddc.org | 1331 H St NW, Suite 350, Washington, DC 20005 | published | 2026-11-23 | admin |
 | Legal Services of Northern Virginia | `legal-services-northern-virginia` | Program | Northern Virginia | 703-778-6800 | lsnv.org | — | published | 2026-11-23 | admin |
 | Maryland Legal Aid | `maryland-legal-aid` | Program | Maryland | 410-951-7750 | mdlab.org | — | published | 2026-11-23 | admin |
@@ -153,12 +160,13 @@ Generated 2026-12-05 23:25 UTC from Firestore project `zebron-2b49f` by `node sc
 | Fairfax-Falls Church Community Services Board (CSB) | `fairfax-falls-church-csb` | Organization | Fairfax County, City of Fairfax and City of Falls Church, VA | 703-383-8500 | fairfaxcounty.gov/community-services-board | — | published | 2026-11-23 | admin |
 | NAMI Maryland HelpLine | `nami-maryland-helpline` | Hotline | Maryland | 1-877-878-2371 | namimd.org | — | published | 2026-11-23 | seed script |
 
-### Money and taxes (5)
+### Money and taxes (6)
 
 | Name | Slug | Type | Area served | Phone | Website | Address | Status | Verified | Added by |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | CASH Campaign of Maryland | `cash-campaign-of-maryland` | Program | Maryland | 410-528-8006 | cashmd.org | — | published | 2026-11-23 | admin |
 | DC public benefits: SNAP, TANF and Medicaid (District Direct) | `dc-public-benefits-district-direct` | Online tool | Washington, DC | 202-727-5355 | dhs.dc.gov/page/apply-benefits | Online | published | 2026-11-23 | admin |
+| Direction Générale des Impôts (DGI) : NIU et impôts en ligne | `dgi-impots-cameroun-niu` | Online tool | Cameroun | 8200 | impots.cm | Online | published | 2026-12-06 | seed script |
 | IRS Free Tax Help (VITA and TCE) | `irs-vita-free-tax-help` | Online tool | Anywhere in the United States | 800-906-9887 | irs.gov/individuals/free-tax-return-preparation-for-qualifying-taxpayers | Online | published | 2026-11-23 | admin |
 | Maryland benefits: SNAP, cash assistance and Medical Assistance | `maryland-benefits-snap-tca-medical-assistance` | Online tool | Maryland | 1-800-332-6347 | dhs.maryland.gov | Online | published | 2026-11-23 | admin |
 | Virginia CommonHelp: SNAP, TANF, Medicaid and more | `virginia-commonhelp-benefits` | Online tool | Virginia | 1-855-635-4370 | dss.virginia.gov/relief/tanf/apply | Online | published | 2026-11-23 | admin |
