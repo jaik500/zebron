@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.5
+version: 1.6
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -51,7 +51,12 @@ administrator manual). The French version of this guide is
   resources and blog posts first; the language is separate.
   Signed in, your choice follows you to every device.
 - **In Cameroon?** **zebron.org/cm** is Zebron's home page for Cameroon, in
-  French, with the applications for businesses and **Register my organization**.
+  French. **Explore** lists everything Zebron offers in Cameroon (business
+  tools, jobs, resources, training, news, the community), with the latest
+  articles and the companies hiring; **For businesses** presents the business
+  applications and **Register my organization**; **Help and contact** links to
+  Contact, the FAQ and Support. The bar under the top of the page jumps to each
+  part.
   When your country is Cameroon, zebron.org (and **Home**) opens it for you;
   **Zebron international** at the top takes you to the international home page
   for the rest of your visit.
@@ -253,4 +258,5 @@ ticket at `/support`.
 | 1.3 | 2026-12-06 | Zebron platform team (written with Claude) | §12: Country dropdown in the phone bottom bar's ⋯ menu |
 | 1.4 | 2026-12-06 | Zebron platform team (written with Claude) | §3: visitors in Cameroon open Zebron Cameroon; Zebron international link |
 | 1.5 | 2026-12-06 | Zebron platform team (written with Claude) | §3, §11: your country's resources and blog posts first; other countries labelled |
+| 1.6 | 2026-12-06 | Zebron platform team (written with Claude) | §3: the Cameroon home page presents every product line (Explore, For businesses, Help and contact) |
 | 1.1 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |

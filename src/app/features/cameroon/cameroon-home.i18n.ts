@@ -1,22 +1,61 @@
 /**
- * Text of the Cameroon home page (/cm), French first.
+ * Text of the Cameroon front door (/cm). French first: it is the language
+ * of most visitors; English when the person chose it.
  *
- * Both languages must have every key (TypeScript checks it). Keep it to
- * what Zebron really offers today: no prices, no payment promises.
+ * The page presents every Zebron product line for Cameroon (Explorer);
+ * the business applications are one of them (Zebron pour les entreprises).
  */
 const FR = {
   eyebrow: 'Zebron Cameroun',
-  heroTitle: 'Les outils numériques de votre entreprise, au même endroit.',
-  heroText: 'Caisse, rendez-vous en ligne, messagerie et formation de votre équipe : des applications simples pour les commerces, salons, écoles et cliniques du Cameroun. En français et en anglais, avec vos montants en FCFA.',
+  heroTitle: 'Tout ce qu’il vous faut pour avancer, au Cameroun.',
+  heroText: 'Emplois, ressources, formation, actualités et outils numériques pour les entreprises : une seule plateforme, pensée pour le Cameroun, en français et en anglais.',
+  exploreCta: 'Explorer',
+  businessCta: 'Pour les entreprises',
   apply: 'Inscrire mon organisation',
   signIn: 'Se connecter',
   globalLink: 'Zebron international',
   mySpace: 'Mon espace',
-  heroNote: 'La demande se fait en ligne en quelques minutes. Zebron l’examine et active vos applications.',
 
-  appsEyebrow: 'Les applications',
-  appsTitle: 'Choisissez ce dont votre activité a besoin.',
-  appsText: 'Chaque application s’active pour votre organisation. Vous commencez avec une, vous en ajoutez d’autres quand vous voulez.',
+  navLabel: 'Sur cette page',
+  navExplore: 'Explorer',
+  navBusiness: 'Entreprises',
+  navSteps: 'Comment ça marche',
+  navHelp: 'Aide et contact',
+
+  exploreEyebrow: 'Explorer',
+  exploreTitle: 'Zebron Cameroun, pour chacun.',
+  exploreText: 'Choisissez ce que vous cherchez. D’autres services arrivent pour le Cameroun.',
+  lineBusinessTitle: 'Outils pour les entreprises',
+  lineBusinessText: 'Caisse, rendez-vous en ligne, messagerie, formation de l’équipe et communauté.',
+  lineBusinessStat: '5 applications',
+  lineJobsTitle: 'Emplois au Cameroun',
+  lineJobsText: 'Les offres d’emploi au Cameroun, avec les entreprises qui recrutent.',
+  lineResourcesTitle: 'Ressources',
+  lineResourcesText: 'Services, aides et opportunités : ceux du Cameroun d’abord.',
+  lineLearningTitle: 'Formation',
+  lineLearningText: 'Cours gratuits, quiz et certificats vérifiables.',
+  lineNewsTitle: 'Actualités',
+  lineNewsText: 'Le blog Zebron : conseils, nouveautés et articles pour le Cameroun.',
+  lineCommunityTitle: 'Communauté',
+  lineCommunityText: 'Échangez, posez vos questions et suivez les annonces.',
+  jobUnit: 'offre ouverte',
+  jobsUnit: 'offres ouvertes',
+  resourcesUnit: 'au Cameroun',
+  soon: 'Bientôt',
+  open: 'Ouvrir',
+
+  readTitleCameroon: 'À lire : pour le Cameroun',
+  readTitleLatest: 'À lire',
+  blogEmpty: 'Aucun article pour le moment.',
+  employersTitle: 'Entreprises qui recrutent',
+  employersEmpty: 'Aucune entreprise ne recrute pour le moment.',
+  seeAll: 'Tout voir',
+  loading: 'Chargement…',
+  suggestResource: 'Proposer une ressource',
+
+  businessEyebrow: 'Ligne de produits',
+  businessTitle: 'Zebron pour les entreprises',
+  businessText: 'Des applications simples pour les commerces, salons, écoles et cliniques du Cameroun. Chaque application s’active pour votre organisation : commencez avec une, ajoutez les autres quand vous voulez.',
   posTitle: 'Zebron POS : la caisse',
   posText: 'Pour les boutiques, supermarchés et pharmacies : codes-barres, espèces, MTN Mobile Money et Orange Money, reçus, produits et stock, journal des ventes et clôture de caisse. Continue de vendre sans connexion.',
   appointmentsTitle: 'Rendez-vous en ligne',
@@ -27,7 +66,6 @@ const FR = {
   learningText: 'Pour les écoles et centres de formation : cours, quiz et examens, groupes de formation avec devoirs et suivi des apprenants, certificats vérifiables.',
   communityTitle: 'Communauté et annonces',
   communityText: 'Un espace privé pour vos membres : publications, discussions, sondages, bannières d’annonce sur le tableau de bord.',
-
   forWhoTitle: 'Pour qui ?',
   forWho: 'Boutique|Supermarché|Pharmacie|Restaurant|Salon de beauté|Coiffeur|Garage|École|Centre de formation|Clinique|Services professionnels|Association',
 
@@ -39,6 +77,7 @@ const FR = {
   step2Text: 'Nous vérifions la demande et activons vos applications. Vous suivez l’avancement en ligne et recevez un e-mail.',
   step3Title: 'Configurez et invitez',
   step3Text: 'Ajoutez votre logo et vos couleurs, puis invitez votre équipe avec le bon rôle : gérant, personnel, caissier.',
+  heroNote: 'La demande se fait en ligne en quelques minutes. Zebron l’examine et active vos applications.',
 
   madeForTitle: 'Pensé pour le Cameroun',
   madeFor1Title: 'En FCFA',
@@ -50,18 +89,21 @@ const FR = {
   madeFor4Title: 'Une équipe qui vous répond',
   madeFor4Text: 'Un assistant d’aide sur chaque page et des demandes d’assistance suivies par Zebron.',
 
-  peopleTitle: 'Vous cherchez un emploi ou une formation ?',
-  peopleText: 'Zebron est aussi ouvert à tous : offres d’emploi au Cameroun, cours gratuits et blog.',
-  jobs: 'Emplois au Cameroun',
-  courses: 'Cours gratuits',
-  blog: 'Le blog',
+  helpEyebrow: 'Aide et contact',
+  helpTitle: 'Une question ? Nous sommes là.',
+  helpContactTitle: 'Nous écrire',
+  helpContactText: 'Une question, un partenariat, une idée.',
+  helpFaqTitle: 'Questions fréquentes',
+  helpFaqText: 'Les réponses aux questions les plus courantes.',
+  helpSupportTitle: 'Assistance',
+  helpSupportText: 'Un problème avec un compte ou une application.',
+  helpAboutTitle: 'À propos de Zebron',
+  helpAboutText: 'Qui nous sommes et ce que nous construisons.',
+  helpDonateTitle: 'Soutenir Zebron',
+  helpDonateText: 'Aidez-nous à rendre l’information plus facile à trouver.',
 
-  ctaTitle: 'Prêt à commencer ?',
-  ctaText: 'Inscrivez votre organisation, ou écrivez-nous pour poser vos questions.',
-  contact: 'Nous écrire',
-
-  seoTitle: 'Zebron Cameroun | Caisse, rendez-vous en ligne et outils pour les entreprises',
-  seoDescription: 'Caisse (MTN Mobile Money, Orange Money, hors connexion), rendez-vous en ligne, messagerie et formation pour les commerces, salons, écoles et cliniques du Cameroun. En FCFA, en français et en anglais.',
+  seoTitle: 'Zebron Cameroun | Emplois, ressources, formation et outils pour les entreprises',
+  seoDescription: 'Zebron au Cameroun : offres d’emploi, ressources, cours gratuits, actualités, et des applications pour les entreprises (caisse avec MTN Mobile Money et Orange Money, rendez-vous en ligne, messagerie, formation). En FCFA, en français et en anglais.',
 } as const;
 
 /** Every language must provide every key (checked at build time). */
@@ -69,17 +111,55 @@ export type CameroonHomeText = { readonly [K in keyof typeof FR]: string };
 
 const EN: CameroonHomeText = {
   eyebrow: 'Zebron Cameroon',
-  heroTitle: 'Your business’s digital tools, in one place.',
-  heroText: 'Point of sale, online booking, email and team training: simple applications for shops, salons, schools and clinics in Cameroon. In French and English, with your amounts in FCFA.',
+  heroTitle: 'Everything you need to move forward, in Cameroon.',
+  heroText: 'Jobs, resources, training, news and digital tools for businesses: one platform, made for Cameroon, in French and English.',
+  exploreCta: 'Explore',
+  businessCta: 'For businesses',
   apply: 'Register my organization',
   signIn: 'Sign in',
   globalLink: 'Zebron international',
   mySpace: 'My workspace',
-  heroNote: 'You apply online in a few minutes. Zebron reviews it and switches on your applications.',
 
-  appsEyebrow: 'The applications',
-  appsTitle: 'Choose what your business needs.',
-  appsText: 'Each application is switched on for your organization. Start with one and add others whenever you like.',
+  navLabel: 'On this page',
+  navExplore: 'Explore',
+  navBusiness: 'Businesses',
+  navSteps: 'How it works',
+  navHelp: 'Help and contact',
+
+  exploreEyebrow: 'Explore',
+  exploreTitle: 'Zebron Cameroon, for everyone.',
+  exploreText: 'Pick what you are looking for. More services are coming for Cameroon.',
+  lineBusinessTitle: 'Tools for businesses',
+  lineBusinessText: 'Point of sale, online booking, email, team training and community.',
+  lineBusinessStat: '5 applications',
+  lineJobsTitle: 'Jobs in Cameroon',
+  lineJobsText: 'Job openings in Cameroon, with the companies hiring.',
+  lineResourcesTitle: 'Resources',
+  lineResourcesText: 'Services, support and opportunities: Cameroon’s first.',
+  lineLearningTitle: 'Training',
+  lineLearningText: 'Free courses, quizzes and certificates anyone can check.',
+  lineNewsTitle: 'News',
+  lineNewsText: 'The Zebron blog: tips, what’s new and articles for Cameroon.',
+  lineCommunityTitle: 'Community',
+  lineCommunityText: 'Talk, ask questions and follow the announcements.',
+  jobUnit: 'open job',
+  jobsUnit: 'open jobs',
+  resourcesUnit: 'in Cameroon',
+  soon: 'Soon',
+  open: 'Open',
+
+  readTitleCameroon: 'Read: for Cameroon',
+  readTitleLatest: 'Read',
+  blogEmpty: 'No articles yet.',
+  employersTitle: 'Companies hiring',
+  employersEmpty: 'No company is hiring right now.',
+  seeAll: 'See all',
+  loading: 'Loading…',
+  suggestResource: 'Suggest a resource',
+
+  businessEyebrow: 'Product line',
+  businessTitle: 'Zebron for businesses',
+  businessText: 'Simple applications for shops, salons, schools and clinics in Cameroon. Each application is switched on for your organization: start with one and add others whenever you like.',
   posTitle: 'Zebron POS: the till',
   posText: 'For shops, supermarkets and pharmacies: barcodes, cash, MTN Mobile Money and Orange Money, receipts, products and stock, the sales journal and closing the day. Keeps selling with no connection.',
   appointmentsTitle: 'Online booking',
@@ -90,7 +170,6 @@ const EN: CameroonHomeText = {
   learningText: 'For schools and training centres: courses, quizzes and exams, training groups with assignments and learner follow-up, certificates anyone can check.',
   communityTitle: 'Community and announcements',
   communityText: 'A private space for your members: posts, chats, polls, and announcement banners on the dashboard.',
-
   forWhoTitle: 'Who is it for?',
   forWho: 'Shop|Supermarket|Pharmacy|Restaurant|Beauty salon|Barbershop|Garage|School|Training centre|Clinic|Professional services|Association',
 
@@ -102,6 +181,7 @@ const EN: CameroonHomeText = {
   step2Text: 'We check the application and switch on your applications. You follow it online and get an email.',
   step3Title: 'Set up and invite',
   step3Text: 'Add your logo and colours, then invite your team with the right role: manager, staff, cashier.',
+  heroNote: 'You apply online in a few minutes. Zebron reviews it and switches on your applications.',
 
   madeForTitle: 'Made for Cameroon',
   madeFor1Title: 'In FCFA',
@@ -113,18 +193,21 @@ const EN: CameroonHomeText = {
   madeFor4Title: 'A team that answers',
   madeFor4Text: 'A help assistant on every page, and support requests followed up by Zebron.',
 
-  peopleTitle: 'Looking for a job or training?',
-  peopleText: 'Zebron is open to everyone too: jobs in Cameroon, free courses and the blog.',
-  jobs: 'Jobs in Cameroon',
-  courses: 'Free courses',
-  blog: 'The blog',
+  helpEyebrow: 'Help and contact',
+  helpTitle: 'A question? We are here.',
+  helpContactTitle: 'Write to us',
+  helpContactText: 'A question, a partnership, an idea.',
+  helpFaqTitle: 'Frequent questions',
+  helpFaqText: 'Answers to the most common questions.',
+  helpSupportTitle: 'Support',
+  helpSupportText: 'A problem with an account or an application.',
+  helpAboutTitle: 'About Zebron',
+  helpAboutText: 'Who we are and what we are building.',
+  helpDonateTitle: 'Support Zebron',
+  helpDonateText: 'Help us make information easier to find.',
 
-  ctaTitle: 'Ready to start?',
-  ctaText: 'Register your organization, or write to us with your questions.',
-  contact: 'Write to us',
-
-  seoTitle: 'Zebron Cameroon | Point of sale, online booking and business tools',
-  seoDescription: 'Point of sale (MTN Mobile Money, Orange Money, works offline), online booking, email and training for shops, salons, schools and clinics in Cameroon. In FCFA, in French and English.',
+  seoTitle: 'Zebron Cameroon | Jobs, resources, training and business tools',
+  seoDescription: 'Zebron in Cameroon: job openings, resources, free courses, news, and applications for businesses (point of sale with MTN Mobile Money and Orange Money, online booking, email, training). In FCFA, in French and English.',
 };
 
 /** French unless the language is English. */

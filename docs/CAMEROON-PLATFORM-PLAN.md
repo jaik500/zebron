@@ -138,6 +138,11 @@ addresses can come later.
       first, the business applications and the organization application;
       visitors there start in Cameroon and French for the visit; linked from
       the home page for Cameroon visitors
+- [x] **Front door for every product line** (6 Dec 2026): /cm presents Zebron
+      Cameroon's product lines (business tools, jobs, resources, training,
+      news, community; `LINES` in cameroon-home.component.ts, one entry per
+      new line), with the business applications as one line, a section bar,
+      live numbers, and help linking to the global pages
 - [ ] **Cameroon front door domain**: point the chosen domain at /cm
 
 ### Phase 2: POS integration (multi-tenant Zebron POS)

@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.5
+version: 1.6
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -57,8 +57,12 @@ guide est `ZEB-PLT-UM-003-member-guide.md`.
   indépendante. Une fois connecté, votre choix vous suit sur tous vos
   appareils.
 - **Au Cameroun ?** **zebron.org/cm** est la page d’accueil de Zebron pour le
-  Cameroun, en français, avec les applications pour les entreprises et
-  **Inscrire mon organisation**. Quand votre pays est le Cameroun, zebron.org
+  Cameroun, en français. **Explorer** présente tout ce que Zebron propose au
+  Cameroun (outils pour les entreprises, emplois, ressources, formation,
+  actualités, communauté), avec les derniers articles et les entreprises qui
+  recrutent ; **Entreprises** présente les applications pour les entreprises et
+  **Inscrire mon organisation** ; **Aide et contact** mène à Contact, à la FAQ
+  et à l’Assistance. La barre sous le haut de la page mène à chaque partie. Quand votre pays est le Cameroun, zebron.org
   (et **Accueil**) l’ouvre pour vous ; **Zebron international** en haut de la
   page mène à l’accueil international pour le reste de votre visite.
 
@@ -279,4 +283,5 @@ sinon ouvrez une demande sur `/support`.
 | 1.3 | 2026-12-06 | Zebron platform team (rédigé avec Claude) | §12 : liste Pays dans le menu ⋯ de la barre du bas sur téléphone |
 | 1.4 | 2026-12-06 | Zebron platform team (rédigé avec Claude) | §3 : les visiteurs au Cameroun arrivent sur Zebron Cameroun ; lien Zebron international |
 | 1.5 | 2026-12-06 | Zebron platform team (rédigé avec Claude) | §3, §11 : ressources et articles de votre pays d’abord ; autres pays signalés |
+| 1.6 | 2026-12-06 | Zebron platform team (rédigé avec Claude) | §3 : la page d’accueil pour le Cameroun présente toutes les lignes de produits (Explorer, Entreprises, Aide et contact) |
 | 1.1 | 2026-12-06 | Zebron owner | Approuvé (« Yes, approve them ») |
