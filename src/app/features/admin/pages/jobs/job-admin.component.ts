@@ -5,7 +5,7 @@ import { Router, RouterLink } from '@angular/router';
 
 import {
   AdminBackLinkComponent,
-  AdminLayoutSwitchComponent,
+  ADMIN_LAYOUT_OPTIONS,
   adminViewState,
 } from '../../shared/admin-view';
 
@@ -47,7 +47,6 @@ const JOBS_PAGE_SIZE = 100;
   imports: [
     NgTemplateOutlet,
     MatIconModule,
-    AdminLayoutSwitchComponent,
     AdminBackLinkComponent,
     JobFormComponent,
     JobImportComponent,
@@ -98,10 +97,6 @@ const JOBS_PAGE_SIZE = 100;
             <span class="flex-1"></span>
 
             @if (activeTab() === 'jobs') {
-              <div class="hidden md:block">
-                <app-admin-layout-switch [state]="viewState" />
-              </div>
-
               <button
                 type="button"
                 (click)="importOpen.set(!importOpen())"
@@ -137,32 +132,10 @@ const JOBS_PAGE_SIZE = 100;
             </button>
 
             <mat-menu #pageMenu="matMenu" xPosition="before">
-              <!-- View options -->
-              <div
-                class="px-4 pb-1 pt-2 text-xs font-semibold uppercase tracking-wider text-gray-400"
-              >
-                Display
-              </div>
-
-              <button mat-menu-item type="button" (click)="viewState.setLayout('list')">
-                <mat-icon>
-                  {{ viewState.layout() === 'list' ? 'radio_button_checked' : 'view_list' }}
-                </mat-icon>
-                <span>List view</span>
-              </button>
-
-              <button mat-menu-item type="button" (click)="viewState.setLayout('cards')">
-                <mat-icon>
-                  {{ viewState.layout() === 'cards' ? 'radio_button_checked' : 'grid_view' }}
-                </mat-icon>
-                <span>Cards view</span>
-              </button>
-
-              <button mat-menu-item type="button" (click)="viewState.setLayout('split')">
-                <mat-icon>
-                  {{ viewState.layout() === 'split' ? 'radio_button_checked' : 'vertical_split' }}
-                </mat-icon>
-                <span>Split view</span>
+              <!-- View: a dropdown with List, Cards and Split -->
+              <button mat-menu-item type="button" [matMenuTriggerFor]="viewMenu">
+                <mat-icon>{{ currentLayout().icon }}</mat-icon>
+                <span>View: {{ currentLayout().label }}</span>
               </button>
 
               <mat-divider></mat-divider>
@@ -224,6 +197,24 @@ const JOBS_PAGE_SIZE = 100;
                 <mat-icon class="!text-red-600">logout</mat-icon>
                 <span class="text-red-600">Sign out</span>
               </button>
+            </mat-menu>
+
+            <mat-menu #viewMenu="matMenu">
+              @for (option of layoutOptions; track option.key) {
+                <button
+                  mat-menu-item
+                  type="button"
+                  role="menuitemradio"
+                  [attr.aria-checked]="viewState.layout() === option.key"
+                  (click)="viewState.setLayout(option.key)"
+                >
+                  <mat-icon>{{ option.icon }}</mat-icon>
+                  <span>{{ option.label }}</span>
+                  @if (viewState.layout() === option.key) {
+                    <mat-icon class="!ml-2 !mr-0 !text-[#007979]" aria-hidden="true">check</mat-icon>
+                  }
+                </button>
+              }
             </mat-menu>
           </nav>
         </section>
@@ -829,6 +820,11 @@ export class JobAdminComponent implements OnInit {
   protected readonly searchTerm = signal('');
 
   protected readonly viewState = adminViewState('jobs');
+  protected readonly layoutOptions = ADMIN_LAYOUT_OPTIONS;
+  /** The layout in use, shown as "View: List" in the ⋮ menu. */
+  protected readonly currentLayout = computed(
+    () => ADMIN_LAYOUT_OPTIONS.find((option) => option.key === this.viewState.layout()) ?? ADMIN_LAYOUT_OPTIONS[0],
+  );
 
   // =========================================================
   // Create / Edit
