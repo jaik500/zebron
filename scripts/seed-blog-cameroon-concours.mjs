@@ -28,6 +28,15 @@
  *   node scripts/seed-blog-cameroon-concours.mjs --apply --overwrite # replace them (comments, reactions and dates are kept)
  */
 import { run, seedBlogPosts } from "./lib/seed-blog-posts.mjs";
+import { creditsSection, imageAlt, infographic } from "./blog-images/credits.mjs";
+
+// Covers (Wikimedia Commons, see blog-images/credits.mjs): buildings and cities, no insignia.
+const IMG = {
+  medicine: "cm-fmsb-yaounde-entrance.webp",
+  enam: "cm-enam-yaounde.webp",
+  emia: "cm-yaounde-seven-hills.webp",
+  overview: "cm-yaounde-1-campus.webp",
+};
 
 const RESOURCES = "https://zebron.org/cm/ressources";
 /** A Zebron resource listing (staging and zebron.org share the slugs). */
@@ -94,6 +103,8 @@ const POSTS = [
     title: "Getting into medical school in Cameroon: the national exam (ENAFM)",
     topic: "Education",
     cover: "teal",
+    coverImage: `{{image:${IMG.medicine}}}`,
+    coverImageAlt: imageAlt(IMG.medicine, "en"),
     excerpt:
       "Medicine, pharmacy and dentistry in Cameroon's state faculties, including FMSB in Yaoundé, go through one national exam. How it works, when it takes place and how to prepare.",
     content: `
@@ -128,6 +139,8 @@ ${FRAUD_EN}
 
 On Zebron: [FMSB, Faculty of Medicine, Yaoundé](${R("fmsb-medecine-yaounde")}), [MINESUP](${R("minesup-enseignement-superieur")}), the [University of Yaoundé I](${R("universite-de-yaounde-1")}), the [University of Douala](${R("universite-de-douala")}) and the [University of Buea](${R("university-of-buea")}). More schools in [Zebron's Cameroon resources](${RESOURCES}).
 
+${creditsSection([IMG.medicine], "en")}
+
 # Sources
 ${MED_SOURCES}`,
   },
@@ -136,6 +149,8 @@ ${MED_SOURCES}`,
     title: "Entrer en médecine au Cameroun : l'examen national (ENAFM)",
     topic: "Education",
     cover: "teal",
+    coverImage: `{{image:${IMG.medicine}}}`,
+    coverImageAlt: imageAlt(IMG.medicine, "fr"),
     excerpt:
       "Médecine, pharmacie et odontostomatologie dans les facultés d'État, dont la FMSB de Yaoundé : un seul examen national. Comment il fonctionne, quand il a lieu et comment s'y préparer.",
     content: `
@@ -170,6 +185,8 @@ ${FRAUD_FR}
 
 Sur Zebron : la [FMSB, Faculté de médecine de Yaoundé](${R("fmsb-medecine-yaounde")}), le [MINESUP](${R("minesup-enseignement-superieur")}), l'[Université de Yaoundé I](${R("universite-de-yaounde-1")}), l'[Université de Douala](${R("universite-de-douala")}) et l'[Université de Buea](${R("university-of-buea")}). D'autres écoles dans les [ressources Cameroun de Zebron](${RESOURCES}).
 
+${creditsSection([IMG.medicine], "fr")}
+
 # Sources
 ${MED_SOURCES}`,
   },
@@ -180,6 +197,8 @@ ${MED_SOURCES}`,
     title: "The ENAM concours: conditions, file and calendar",
     topic: "Education",
     cover: "violet",
+    coverImage: `{{image:${IMG.enam}}}`,
+    coverImageAlt: imageAlt(IMG.enam, "en"),
     excerpt:
       "Cycle A or B, administrative division or financial services: who can sit the ENAM exam, the age limits, the 25,000 FCFA fee and the 2026 calendar, from MINFOPRA's notices.",
     content: `
@@ -225,6 +244,8 @@ ${FRAUD_EN}
 
 On Zebron: [ENAM concours registration](${R("concours-enam-inscription")}) and [MINFOPRA's administrative concours](${R("concours-administratifs-minfopra")}). More schools in [Zebron's Cameroon resources](${RESOURCES}).
 
+${creditsSection([IMG.enam], "en")}
+
 # Sources
 ${ENAM_SOURCES}`,
   },
@@ -233,6 +254,8 @@ ${ENAM_SOURCES}`,
     title: "Le concours de l'ENAM : conditions, dossier et calendrier",
     topic: "Education",
     cover: "violet",
+    coverImage: `{{image:${IMG.enam}}}`,
+    coverImageAlt: imageAlt(IMG.enam, "fr"),
     excerpt:
       "Cycle A ou B, division administrative ou régies financières : qui peut se présenter, les âges limites, les 25 000 FCFA de frais et le calendrier 2026, d'après les avis du MINFOPRA.",
     content: `
@@ -278,6 +301,8 @@ ${FRAUD_FR}
 
 Sur Zebron : [inscription au concours de l'ENAM](${R("concours-enam-inscription")}) et [concours administratifs du MINFOPRA](${R("concours-administratifs-minfopra")}). D'autres écoles dans les [ressources Cameroun de Zebron](${RESOURCES}).
 
+${creditsSection([IMG.enam], "fr")}
+
 # Sources
 ${ENAM_SOURCES}`,
   },
@@ -288,6 +313,8 @@ ${ENAM_SOURCES}`,
     title: "Becoming an officer: the EMIA concours in Yaoundé",
     topic: "Education",
     cover: "slate",
+    coverImage: `{{image:${IMG.emia}}}`,
+    coverImageAlt: imageAlt(IMG.emia, "en"),
     excerpt:
       "The Combined Arms Military Academy (EMIA) trains the officers of Cameroon's armed forces. Categories, age limits, the 20,000 FCFA file and the exam stages, from the latest communiqué.",
     content: `
@@ -321,6 +348,8 @@ Other conditions: be **Cameroonian**, open to **men and women**, **single and wi
 
 # The stages
 
+${infographic("cm-emia-stages-en.svg", "The EMIA concours in five stages: file at the Ministry of Defence, written exams, sports tests, interview, medical examination. Each stage eliminates candidates. Illustration: Zebron")}
+
 Written exams (general knowledge, mathematics, French, English and, depending on the category, physics), then **sports tests**, an **interview** and a **medical examination**. Each stage eliminates candidates: train physically well before the written results.
 
 ${FRAUD_EN}
@@ -328,6 +357,8 @@ ${FRAUD_EN}
 # Continue on Zebron
 
 See the military schools and other training in [Zebron's Cameroon resources](${RESOURCES}).
+
+${creditsSection([IMG.emia, "cm-emia-stages-en.svg"], "en")}
 
 # Sources
 ${EMIA_SOURCES}`,
@@ -337,6 +368,8 @@ ${EMIA_SOURCES}`,
     title: "Devenir officier : le concours de l'EMIA à Yaoundé",
     topic: "Education",
     cover: "slate",
+    coverImage: `{{image:${IMG.emia}}}`,
+    coverImageAlt: imageAlt(IMG.emia, "fr"),
     excerpt:
       "L'École Militaire Interarmées (EMIA) forme les officiers des forces de défense. Catégories, âges limites, dossier de 20 000 FCFA et étapes du concours, d'après le dernier communiqué.",
     content: `
@@ -370,6 +403,8 @@ Autres conditions : être **Camerounais**, concours ouvert aux **hommes et aux f
 
 # Les étapes
 
+${infographic("cm-emia-stages-fr.svg", "Le concours EMIA en cinq étapes : dossier au ministère de la Défense, écrits, épreuves sportives, entretien, visite médicale. Chaque étape est éliminatoire. Illustration : Zebron")}
+
 Épreuves écrites (culture générale, mathématiques, français, anglais et, selon la catégorie, physique), puis **épreuves sportives**, **entretien** et **visite médicale**. Chaque étape est éliminatoire : entraînez-vous physiquement bien avant les résultats de l'écrit.
 
 ${FRAUD_FR}
@@ -377,6 +412,8 @@ ${FRAUD_FR}
 # Continuer sur Zebron
 
 Retrouvez les écoles militaires et les autres formations dans les [ressources Cameroun de Zebron](${RESOURCES}).
+
+${creditsSection([IMG.emia, "cm-emia-stages-fr.svg"], "fr")}
 
 # Sources
 ${EMIA_SOURCES}`,
@@ -388,6 +425,8 @@ ${EMIA_SOURCES}`,
     title: "Cameroon's major concours: calendar, conditions and application file",
     topic: "Education",
     cover: "sunrise",
+    coverImage: `{{image:${IMG.overview}}}`,
+    coverImageAlt: imageAlt(IMG.overview, "en"),
     excerpt:
       "EMIA, ENAM, medicine, ENSPY, ENS, ESSEC, ESSTIC, IRIC, police, gendarmerie and the MINFOPRA public-service concours: when they open, who can apply and how to prepare.",
     content: `
@@ -396,6 +435,8 @@ ${NOTICE_EN}
 Every year, tens of thousands of young Cameroonians sit competitive entrance exams (concours) for the state schools and the public service. Here is the map: when each one usually opens, who can apply and where to find the official notice. Most 2026 deadlines have now passed: use this guide to prepare for **2027**.
 
 # When they usually open
+
+${infographic("cm-concours-calendar-en.svg", "Calendar of the 2026 session: EMIA September to January, ENS January to March, ENSPY May to July, MINFOPRA and ENAM June to September, police June to October, medicine July to September, ESSEC and ESSTIC August to September. Illustration: Zebron")}
 
 | Period (2026 session) | Concours |
 | --- | --- |
@@ -440,6 +481,8 @@ ${FRAUD_EN}
 
 Find these schools, with their contacts, in [Zebron's Cameroon resources](${RESOURCES}).
 
+${creditsSection([IMG.overview, "cm-concours-calendar-en.svg"], "en")}
+
 # Sources
 ${OVERVIEW_SOURCES}`,
   },
@@ -448,6 +491,8 @@ ${OVERVIEW_SOURCES}`,
     title: "Les grands concours au Cameroun : calendrier, conditions, dossier",
     topic: "Education",
     cover: "sunrise",
+    coverImage: `{{image:${IMG.overview}}}`,
+    coverImageAlt: imageAlt(IMG.overview, "fr"),
     excerpt:
       "EMIA, ENAM, médecine, ENSPY, ENS, ESSEC, ESSTIC, IRIC, police, gendarmerie et concours de la Fonction publique : quand ils s'ouvrent, qui peut se présenter et comment se préparer.",
     content: `
@@ -456,6 +501,8 @@ ${NOTICE_FR}
 Chaque année, des dizaines de milliers de jeunes Camerounais présentent les concours des grandes écoles publiques et de la Fonction publique. Voici la carte : quand chaque concours s'ouvre en général, qui peut se présenter et où trouver le texte officiel. La plupart des dates limites 2026 sont passées : servez-vous de ce guide pour préparer **2027**.
 
 # Quand ils s'ouvrent en général
+
+${infographic("cm-concours-calendar-fr.svg", "Calendrier de la session 2026 : EMIA de septembre à janvier, ENS de janvier à mars, ENSPY de mai à juillet, MINFOPRA et ENAM de juin à septembre, police de juin à octobre, médecine de juillet à septembre, ESSEC et ESSTIC d'août à septembre. Illustration : Zebron")}
 
 | Période (session 2026) | Concours |
 | --- | --- |
@@ -499,6 +546,8 @@ ${FRAUD_FR}
 # Continuer sur Zebron
 
 Retrouvez ces écoles et leurs contacts dans les [ressources Cameroun de Zebron](${RESOURCES}).
+
+${creditsSection([IMG.overview, "cm-concours-calendar-fr.svg"], "fr")}
 
 # Sources
 ${OVERVIEW_SOURCES}`,

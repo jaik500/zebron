@@ -25,6 +25,9 @@
  *   GCLOUD_PROJECT=zebron-staging node scripts/seed-blog-cameroon-passport-travel.mjs --apply   # staging preview (gcloud login)
  */
 import { run, seedBlogPosts } from "./lib/seed-blog-posts.mjs";
+import { creditsSection, imageAlt, infographic } from "./blog-images/credits.mjs";
+
+const COVER = "cm-douala-airport.webp";
 
 const SOURCES = `
 - [Henley & Partners : Henley Passport Index, classement 2026 / 2026 ranking](https://www.henleyglobal.com/passport-index/ranking)
@@ -56,8 +59,8 @@ const POSTS = [
     title: "Travelling with a Cameroonian passport: visas, passport and practical tips (December 2026)",
     topic: "Immigration",
     cover: "navy",
-    coverImage: null,
-    coverImageAlt: "",
+    coverImage: `{{image:${COVER}}}`,
+    coverImageAlt: imageAlt(COVER, "en"),
     excerpt:
       "Where Cameroonians can travel without a visa or with an eVisa, how to get or renew your passport, the rules for Europe, the UK, the US, Canada, the Gulf and China, and how to avoid visa scams. Checked on 6 December 2026.",
     content: `
@@ -119,6 +122,8 @@ The current biometric passport is valid for **5 years** and cannot be extended: 
 
 **China.** Visa required in advance. Cameroon is **not** on China's list of 49 countries with visa-free stays (extended to 2028) nor on the 240-hour visa-free transit list. Only the 24-hour transit without leaving the airport's international area is open to all nationalities.
 
+${infographic("cm-passport-checklist-en.svg", "Before you go: passport valid 6 months after your return, visa or eVisa (ID card in the CEMAC zone), yellow fever card, travel insurance, return ticket and address, copies of your documents. Illustration: Zebron")}
+
 # Practical information
 
 - **Yellow fever.** Cameroon requires a yellow fever vaccination certificate from all arriving travellers aged 1 year and over (CDC), and many countries ask for it from travellers coming from Cameroon. Keep your **international certificate** (yellow card) with your passport. Get vaccinated at an approved centre only.
@@ -137,6 +142,8 @@ The current biometric passport is valid for **5 years** and cannot be extended: 
 
 *This article is general information, not legal advice. Rules change: always check with the embassy or consulate before you travel.*
 
+${creditsSection([COVER, "cm-passport-checklist-en.svg"], "en")}
+
 # Sources
 ${SOURCES}`,
   },
@@ -145,8 +152,8 @@ ${SOURCES}`,
     title: "Voyager avec un passeport camerounais : visas, passeport et conseils pratiques (décembre 2026)",
     topic: "Immigration",
     cover: "navy",
-    coverImage: null,
-    coverImageAlt: "",
+    coverImage: `{{image:${COVER}}}`,
+    coverImageAlt: imageAlt(COVER, "fr"),
     excerpt:
       "Où voyager sans visa ou avec un e-visa, comment obtenir ou renouveler son passeport, les règles pour l'Europe, le Royaume-Uni, les États-Unis, le Canada, le Golfe et la Chine, et comment éviter les arnaques au visa. Vérifié le 6 décembre 2026.",
     content: `
@@ -208,6 +215,8 @@ Le passeport biométrique actuel est valable **5 ans** et ne se prolonge pas : �
 
 **Chine.** Visa obligatoire avant le départ. Le Cameroun ne figure **pas** sur la liste des 49 pays exemptés de visa par la Chine (prolongée jusqu'en 2028), ni sur celle du transit sans visa de 240 heures. Seul le transit de 24 heures sans quitter la zone internationale de l'aéroport est ouvert à toutes les nationalités.
 
+${infographic("cm-passport-checklist-fr.svg", "Avant de partir : passeport valable 6 mois après le retour, visa ou e-visa (CNI en zone CEMAC), carnet jaune, assurance voyage, billet retour et adresse, copies des documents. Illustration : Zebron")}
+
 # Informations pratiques
 
 - **Fièvre jaune.** Le Cameroun exige un certificat de vaccination contre la fièvre jaune de tous les voyageurs de 1 an et plus à l'arrivée (CDC), et beaucoup de pays le demandent aux voyageurs venant du Cameroun. Gardez votre **certificat international** (carnet jaune) avec votre passeport. Faites-vous vacciner uniquement dans un centre agréé.
@@ -225,6 +234,8 @@ Le passeport biométrique actuel est valable **5 ans** et ne se prolonge pas : �
 - Ne confiez jamais votre passeport original à un intermédiaire et ne signez jamais de faux documents : un refus pour fraude peut vous suivre pendant des années.
 
 *Cet article est une information générale, pas un conseil juridique. Les règles changent : vérifiez toujours auprès de l'ambassade ou du consulat avant de voyager.*
+
+${creditsSection([COVER, "cm-passport-checklist-fr.svg"], "fr")}
 
 # Sources
 ${SOURCES}`,

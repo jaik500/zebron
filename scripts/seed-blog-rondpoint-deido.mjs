@@ -11,10 +11,11 @@
  * (given as approximate), any restoration since 2016, and the statue's
  * present condition.
  *
- * No photo: Cameroon's copyright law (2000/011, s. 32) allows photographs of
+ * No photo of the statue: Cameroon's copyright law (2000/011, s. 32) allows photographs of
  * public artworks for non-commercial use only (Commons: Freedom of panorama /
- * Africa). The posts link to the Commons gallery instead. Add a photo only
- * with the artist's or doual'art's written permission.
+ * Africa). The posts link to the Commons gallery instead and use photos of
+ * the Wouri bridge and a Douala street. Add a photo of the statue only with
+ * the artist's or doual'art's written permission.
  *
  * Usage (from the project root):
  *   node scripts/seed-blog-rondpoint-deido.mjs                     # dry run
@@ -24,6 +25,11 @@
  *   node scripts/seed-blog-rondpoint-deido.mjs --apply --overwrite # replace them (comments, reactions and dates are kept)
  */
 import { run, seedBlogPosts } from "./lib/seed-blog-posts.mjs";
+import { creditsSection, figure, imageAlt } from "./blog-images/credits.mjs";
+
+// Photos of Douala in which the statue is not the subject (see the note above).
+const COVER = "cm-wouri-bridge-douala.webp";
+const STREET = "cm-douala-street.webp";
 
 const PHOTOS = "https://commons.wikimedia.org/wiki/Category:Joseph-Francis_Sum%C3%A9gn%C3%A9,_La_Nouvelle_Libert%C3%A9";
 
@@ -43,6 +49,8 @@ const POSTS = [
     title: "Rond-point Deido and La Nouvelle Liberté: the giant made of scrap that became Douala's symbol",
     topic: "Stories",
     cover: "sunrise",
+    coverImage: `{{image:${COVER}}}`,
+    coverImageAlt: imageAlt(COVER, "en"),
     excerpt:
       "Twelve metres of salvaged car parts, wire and old machines, standing on one leg above Douala's busiest crossroads. The story of Joseph-Francis Sumégné's statue, from scandal to symbol, and how to see it.",
     content: `
@@ -51,6 +59,8 @@ Come into Douala from the Wouri bridge and the first thing to greet you is a gia
 # A crossroads at the gate of the city
 
 The Rond-point Deido sits in **Deido**, one of the historic Duala cantons of the city, in the first district of Douala. It is where the road from the **Wouri bridge** (and from Bonabéri and the West and North-West regions beyond) meets the city: for many travellers, it is the gate of Douala. Taxis, *bend-skin* motorbikes, trucks and street sellers all turn around the statue, from early morning to late at night.
+
+${figure(STREET, "en")}
 
 Deido is also a place of tradition. It is one of the Duala cantons that take turns in the **Ngondo**, the great assembly and water festival of the Sawa peoples, held each year in early December; Deido hosted it in 2021.
 
@@ -86,6 +96,8 @@ Joseph-Francis Sumégné was born in **1951** in Bamendjou, in the West region. 
 
 See more photos of the statue on [Wikimedia Commons](${PHOTOS}), and find places to visit, learn and work in Douala in [Zebron's Cameroon resources](https://zebron.org/cm/ressources).
 
+${creditsSection([COVER, STREET], "en")}
+
 # Sources
 ${SOURCES}`,
   },
@@ -94,6 +106,8 @@ ${SOURCES}`,
     title: "Le rond-point Deido et la Nouvelle Liberté : le géant de ferraille devenu symbole de Douala",
     topic: "Stories",
     cover: "sunrise",
+    coverImage: `{{image:${COVER}}}`,
+    coverImageAlt: imageAlt(COVER, "fr"),
     excerpt:
       "Douze mètres de pièces de voitures, de fils et de vieilles machines, debout sur une jambe au-dessus du carrefour le plus animé de Douala. L'histoire de la statue de Joseph-Francis Sumégné, du scandale au symbole, et comment la découvrir.",
     content: `
@@ -102,6 +116,8 @@ Quand on entre à Douala par le pont du Wouri, c'est un géant qui vous accueill
 # Un carrefour à la porte de la ville
 
 Le rond-point Deido se trouve à **Deido**, l'un des cantons historiques duala, dans le premier arrondissement de Douala. C'est là que la route du **pont du Wouri** (et, au-delà, de Bonabéri et des régions de l'Ouest et du Nord-Ouest) entre dans la ville : pour beaucoup de voyageurs, c'est la porte de Douala. Taxis, *bend-skin*, camions et vendeurs à la sauvette tournent autour de la statue du petit matin jusqu'à tard dans la nuit.
+
+${figure(STREET, "fr")}
 
 Deido est aussi un lieu de tradition. C'est l'un des cantons duala qui accueillent à tour de rôle le **Ngondo**, la grande assemblée et fête de l'eau des peuples sawa, chaque année début décembre ; Deido l'a accueilli en 2021.
 
@@ -136,6 +152,8 @@ Joseph-Francis Sumégné est né en **1951** à Bamendjou, dans la région de l'
 - **Prolongez la visite.** Depuis 2007, doual'art a semé des œuvres d'art public dans toute la ville : renseignez-vous à Bonanjo et à Akwa, ou consultez le programme de doual'art, pour en voir d'autres.
 
 Plus de photos de la statue sur [Wikimedia Commons](${PHOTOS}), et des lieux pour visiter, apprendre et travailler à Douala dans les [ressources Cameroun de Zebron](https://zebron.org/cm/ressources).
+
+${creditsSection([COVER, STREET], "fr")}
 
 # Sources
 ${SOURCES}`,
