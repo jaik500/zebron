@@ -13,7 +13,7 @@ import { gzipSync } from 'node:zlib';
 import { getApps, initializeApp } from 'firebase-admin/app';
 
 import { getAuth } from 'firebase-admin/auth';
-import { getFirestore } from 'firebase-admin/firestore';
+import { Timestamp, getFirestore } from 'firebase-admin/firestore';
 import { buildAppManifest, installableApp, isSafeOrganizationId } from './app/shared/app-install/installable-apps';
 import { ZEBRON_ENVIRONMENT } from './app/core/environment/environments';
 import { CountryCode, IP_COUNTRY_META, ZebronRequestContext } from './app/core/country/country';
@@ -283,6 +283,12 @@ async function jobSitemapUrls(): Promise<string> {
  * The job page itself still reads the full job (JobService.getJob).
  * Client: FirestoreJobRepository.getActiveJobs. Listings past their expiry
  * are left out with the same rule as jobSitemapUrls().
+ *
+ * Reading every open job takes about 3 seconds, so nobody waits for it: the
+ * server reads the list when it starts, and once the copy is older than 5
+ * minutes it answers with that copy and reads a new one behind the scenes
+ * (stale-while-revalidate). Only the very first request of a new server can
+ * wait, when it arrives before the start-up read is done.
  */
 const OPEN_JOBS_CACHE_MS = 5 * 60 * 1000;
 const OPEN_JOBS_EXCERPT_LENGTH = 300;
@@ -372,7 +378,11 @@ async function buildOpenJobs(): Promise<OpenJobsPayload> {
   return { json, gzip: gzipSync(json), createdAt: now };
 }
 
-/** The cached list, rebuilt at most every 5 minutes (one build at a time). */
+/**
+ * The list: the saved copy at once; when it is older than 5 minutes a new
+ * one is read in the background (one read at a time). Waits only when there
+ * is no copy yet.
+ */
 async function openJobs(): Promise<OpenJobsPayload> {
   if (openJobsCache && Date.now() - openJobsCache.createdAt < OPEN_JOBS_CACHE_MS) {
     return openJobsCache;
@@ -380,20 +390,21 @@ async function openJobs(): Promise<OpenJobsPayload> {
   openJobsLoading ??= buildOpenJobs()
     .then((payload) => (openJobsCache = payload))
     .finally(() => (openJobsLoading = null));
-  try {
-    return await openJobsLoading;
-  } catch (error) {
-    // Firestore unavailable: an older list is better than none.
-    if (openJobsCache) return openJobsCache;
-    throw error;
+  if (openJobsCache) {
+    // Stale: answer now with the older list, which the read replaces.
+    openJobsLoading.catch((error: unknown) =>
+      console.error('Failed to refresh open jobs:', error instanceof Error ? error.message : String(error)),
+    );
+    return openJobsCache;
   }
+  return openJobsLoading;
 }
 
 app.get('/api/jobs/open', async (req, res) => {
   try {
     const payload = await openJobs();
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
-    res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=300');
+    res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=300, stale-while-revalidate=600');
     res.setHeader('Vary', 'Accept-Encoding');
     if (/\bgzip\b/.test(req.get('accept-encoding') ?? '')) {
       res.setHeader('Content-Encoding', 'gzip');
@@ -418,9 +429,17 @@ app.get('/api/jobs/open', async (req, res) => {
  * full job document. Platform administrators only: the request carries the
  * person's Firebase ID token (Authorization: Bearer), checked here the same
  * way as isPlatformAdmin() in firestore.rules (the zpa claim, or the users
- * profile when the token has no Zebron claims). Not cached: admins see their
- * own changes at once. The edit form still reads the full job (getJob).
+ * profile when the token has no Zebron claims). Admins still see their own
+ * changes at once (below). The edit form still reads the full job (getJob).
  * Client: FirestoreJobRepository.getJobs.
+ *
+ * Reading all of them (about 9,000 jobs) takes many seconds, so the server
+ * keeps the compact list (adminJobs below) and on each request reads only
+ * the jobs written since its last read (updatedAt, which every writer sets:
+ * the job form, CSV import, USAJOBS import, the expiry job), plus a count of
+ * all jobs. When the count doesn't match, a job was deleted, and the list is
+ * read again in full. Every ADMIN_JOBS_FULL_READ_MS a full read also runs in
+ * the background, as a safety net.
  */
 async function isPlatformAdminRequest(authorization: string | undefined): Promise<boolean> {
   const token = /^Bearer (.+)$/.exec(authorization ?? '')?.[1];
@@ -430,6 +449,74 @@ async function isPlatformAdminRequest(authorization: string | undefined): Promis
   const profile = (await adminFirestore.doc(`users/${decoded.uid}`).get()).data();
   if (!profile) return false;
   return 'platformRole' in profile ? profile['platformRole'] === 'platform-admin' : profile['role'] === 'admin';
+}
+
+type CompactJobItem = ReturnType<typeof compactJob>;
+
+interface AdminJobsCache {
+  jobs: Map<string, CompactJobItem>;
+  /** When the read that produced this copy started (ms). */
+  readAt: number;
+  /** When the last full read started (ms). */
+  fullAt: number;
+}
+
+const ADMIN_JOBS_FULL_READ_MS = 10 * 60 * 1000;
+/** Changed-since reads start this much earlier, for clock and write delays. */
+const ADMIN_JOBS_OVERLAP_MS = 2 * 60 * 1000;
+
+let adminJobsCache: AdminJobsCache | null = null;
+let adminJobsFullRead: Promise<AdminJobsCache> | null = null;
+
+/** Every job (one full read at a time). */
+function readAllAdminJobs(): Promise<AdminJobsCache> {
+  adminJobsFullRead ??= (async () => {
+    const startedAt = Date.now();
+    const snapshot = await adminFirestore.collection('jobs').get();
+    const jobs = new Map<string, CompactJobItem>();
+    for (const document of snapshot.docs) jobs.set(document.id, compactJob(document.id, document.data()));
+    const fresh: AdminJobsCache = { jobs, readAt: startedAt, fullAt: startedAt };
+    // A changed-since read that finished meanwhile may be newer: keep the newer.
+    if (!adminJobsCache || adminJobsCache.readAt <= startedAt) adminJobsCache = fresh;
+    return fresh;
+  })().finally(() => (adminJobsFullRead = null));
+  return adminJobsFullRead;
+}
+
+/** The saved list brought up to date with the jobs written since its last read. */
+async function refreshAdminJobs(cache: AdminJobsCache): Promise<AdminJobsCache> {
+  const startedAt = Date.now();
+  const jobsCollection = adminFirestore.collection('jobs');
+  const [changed, total] = await Promise.all([
+    jobsCollection.where('updatedAt', '>', Timestamp.fromMillis(cache.readAt - ADMIN_JOBS_OVERLAP_MS)).get(),
+    jobsCollection.count().get(),
+  ]);
+  const jobs = new Map(cache.jobs);
+  for (const document of changed.docs) jobs.set(document.id, compactJob(document.id, document.data()));
+  if (jobs.size !== total.data().count) {
+    // A job was deleted (or written without updatedAt): read them all.
+    return readAllAdminJobs();
+  }
+  const fresh: AdminJobsCache = { jobs, readAt: startedAt, fullAt: cache.fullAt };
+  if (!adminJobsCache || adminJobsCache.readAt <= startedAt) adminJobsCache = fresh;
+  return fresh;
+}
+
+/** The admin list, newest first. */
+async function adminJobs(): Promise<CompactJobItem[]> {
+  const cache = adminJobsCache;
+  let current: AdminJobsCache;
+  if (!cache) {
+    current = await readAllAdminJobs();
+  } else {
+    current = await refreshAdminJobs(cache);
+    if (Date.now() - current.fullAt > ADMIN_JOBS_FULL_READ_MS) {
+      readAllAdminJobs().catch((error: unknown) =>
+        console.error('Failed to re-read jobs for admin:', error instanceof Error ? error.message : String(error)),
+      );
+    }
+  }
+  return [...current.jobs.values()].sort((a, b) => (b.createdAt ?? 0) - (a.createdAt ?? 0));
 }
 
 app.get('/api/admin/jobs', async (req, res) => {
@@ -444,11 +531,8 @@ app.get('/api/admin/jobs', async (req, res) => {
     return;
   }
   try {
-    const snapshot = await adminFirestore.collection('jobs').orderBy('createdAt', 'desc').get();
-    const json = JSON.stringify({
-      count: snapshot.size,
-      jobs: snapshot.docs.map((document) => compactJob(document.id, document.data())),
-    });
+    const jobs = await adminJobs();
+    const json = JSON.stringify({ count: jobs.length, jobs });
     res.setHeader('Content-Type', 'application/json; charset=utf-8');
     res.setHeader('Vary', 'Accept-Encoding, Authorization');
     if (/gzip/.test(req.get('accept-encoding') ?? '')) {
@@ -962,6 +1046,11 @@ if (isMainModule(import.meta.url) || process.env['pm_id']) {
     }
 
     console.log(`Node Express server listening on http://localhost:${port}`);
+
+    // Read the open jobs now, so the first job board visitor doesn't wait.
+    openJobs().catch((error: unknown) =>
+      console.error('Failed to read open jobs at start:', error instanceof Error ? error.message : String(error)),
+    );
   });
 }
 
