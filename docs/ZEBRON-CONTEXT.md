@@ -92,7 +92,7 @@ scripts/                    content seed scripts (programs, courses, question ba
                             export-resources-registry.mjs writes docs/RESOURCES-REGISTRY.md)
 docs/                       architecture notes, runbooks, this file,
                             RESOURCES-REGISTRY.md (every resource listing; check before adding)
-                            DATA-TENANCY-PLAN.md (regions, own databases, privacy; proposed)
+                            DATA-TENANCY-PLAN.md (regions, own databases, privacy; low-cost path decided 6 Dec 2026)
                             library/: formal documents (ZEB-GOV-STD-001 governance standard,
                             templates, REGISTER.md of every document)
 firestore.rules             Firestore security rules: edit this one (readable, with comments)

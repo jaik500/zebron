@@ -1,6 +1,6 @@
 # Zebron: data tenancy, residency and privacy
 
-**Proposed (6 December 2026), awaiting the owner's decisions below.** How
+**Decided (6 December 2026): the low-cost path** (see Decisions). How
 Zebron keeps each organization's data, where it is stored, who is
 responsible for it, and how Zebron serves organizations that need their own
 database or must keep data in a country or region. Not legal advice: the
@@ -16,16 +16,18 @@ database of its own.
 
 ## Decisions
 
-Proposed; the owner confirms or changes each one.
+Approved by the owner on 6 December 2026 ("go ahead"): the low-cost path.
+Spend on infrastructure only when a paying customer needs it.
 
-| # | Decision | Proposal |
+| # | Decision | Decided |
 | --- | --- | --- |
 | 1 | Who is responsible | Two kinds of data. **Organization data** (sales, customers, appointments, staff, mailboxes): the organization is the controller, Zebron the processor. **Platform data** (accounts, Community and the network, jobs, resources, blog, courses): Zebron is the controller. A separate database does not remove Zebron's duties as processor. |
-| 2 | Default tenancy | Organizations share an application's database per **region**, separated by organization in every path and in the rules (as the POS does with `zorg`). |
-| 3 | Regions | Start with two: **US** (`nam5`, where the platform is today) and **Africa/Europe for Cameroon** (europe-west9, like the POS, or africa-south1 if the lawyer prefers it; decided once, per application, before real customers). EU later, only when Zebron serves people there. |
-| 4 | Own database | A paid **dedicated database** plan: the organization's data in its own named database in Zebron's project, in the region it chooses. Its own project (option 4 below) only for large contracts. |
+| 2 | Default tenancy | **Shared databases**: organizations share each application's database, separated by organization in every path and in the rules (as the POS does with `zorg`). Firestore bills by use, not by tenant, so this is the cheapest model. |
+| 3 | Regions | **One region for Cameroon: europe-west9 (Paris)**, like the POS; every new Cameroon application's database goes there. The platform database stays in `nam5` (US). No second region per application, no EU and no per-country databases until there is a real need (a customer, or the lawyer's answer). |
+| 4 | Own database | **Later, and only paid:** a dedicated database plan when a customer asks and pays for it, priced to cover its upkeep (rules, indexes, migrations; extra databases get no free quota). Its own project (option 4 below) only for large contracts. Nothing built for it now beyond the data-access layer. |
 | 5 | Customer-hosted database | Not offered as a way to run the applications. Organizations get **export and an API** to copy their data into their own systems instead. |
-| 6 | Region is fixed | An organization's `dataRegion` is set at sign-up from its country and does not change once it has data; a move is a planned migration done by Zebron. |
+| 6 | Region is fixed | An organization's `dataRegion` is set at sign-up from its country and does not change once it has data; a move is a planned migration done by Zebron. Built now, with the `OrgData` layer, because it costs little and keeps options 3 and 4 open. |
+| 7 | Legal | **Pay a Cameroonian lawyer once** for an opinion on Law No. 2024/017 and transfers abroad, before real customers; plus a standard data processing agreement, an updated privacy policy, and export and deletion per organization. |
 
 ## Options weighed
 
@@ -137,7 +139,7 @@ For Zebron (controller of platform data):
 ## Phases
 
 - [ ] **1 Legal assessment** of Law No. 2024/017 and the region for
-      Cameroon (already an open decision in the Cameroon plan), before
+      Cameroon (Paris chosen; the lawyer confirms it), before
       real customers.
 - [ ] **2 Record and agreement:** the table of what is stored where, the
       data processing agreement, the privacy policy update.
@@ -145,13 +147,12 @@ For Zebron (controller of platform data):
       region), with `dataRegion` and `dataHome` on organizations; the same
       for each new application from the start.
 - [ ] **4 Export, deletion and access log** for organizations.
-- [ ] **5 Regional databases** for each application with organization data
-      (POS first; Appointments and Mailbox when they move off the platform
-      database).
-- [ ] **6 Dedicated database plan:** creation by a function on request,
-      rules and indexes deployed to it, migrations, price.
-- [ ] **7 Own project** for a large contract, when one asks (option C of
-      the hosting architecture).
+- [ ] **5 Later, on need:** a second region for an application (POS first;
+      Appointments and Mailbox when they move off the platform database).
+- [ ] **6 Later, paid:** dedicated database plan: creation by a function
+      on request, rules and indexes deployed to it, migrations, price.
+- [ ] **7 Later, large contracts only:** own project (option C of the
+      hosting architecture).
 
 ## Not doing
 
@@ -160,3 +161,5 @@ For Zebron (controller of platform data):
   databases.
 - Promising residency in a country where Google has no region without the
   lawyer's answer.
+- For now: an EU region, per-country databases, connectors to customers'
+  databases, or any infrastructure no paying customer needs yet.
