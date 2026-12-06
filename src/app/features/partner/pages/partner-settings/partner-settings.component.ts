@@ -38,8 +38,21 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 import { I18nService } from '../../../../core/i18n/i18n.service';
 import { AuthService } from '../../../../core/services/auth.service';
 import { getFunctions, httpsCallable } from 'firebase/functions';
+import { getBlob, ref } from 'firebase/storage';
+import { firebaseStorage } from '../../../../core/services/firebase-config';
+
 import { ZEBRON_COUNTRIES, isCountryCode, zebronCountry } from '../../../../core/country/country';
 import { BUSINESS_TYPES } from '../../../../core/country/business-types';
+
+/** What exportOrganizationData returns. */
+interface OrganizationExport {
+  exportId: string;
+  path: string;
+  fileName: string;
+  size: number;
+  documents: number;
+  expiresAt: string;
+}
 
 @Component({
   selector: 'app-partner-settings',
@@ -752,12 +765,61 @@ import { BUSINESS_TYPES } from '../../../../core/country/business-types';
                   </div>
                 }
 
+                <!-- =============================================
+                     YOUR DATA (functions/src/organization-data-export.ts)
+                     ============================================= -->
+
+                @case ('data') {
+                  <div class="settings-panel">
+
+                    <div class="settings-heading">
+                      <mat-icon>download</mat-icon>
+
+                      <div>
+                        <h2>{{ 'Your data' | t }}</h2>
+                        <p>{{ 'Download a copy of the data your organization keeps in Zebron.' | t }}</p>
+                      </div>
+                    </div>
+
+                    <div class="settings-content">
+                      <div class="setting-row">
+                        <div>
+                          <h3>{{ 'Zebron POS' | t }}</h3>
+                          <p>{{ 'All your POS records (stores, products, sales, stock movements, day closes and till events) in a zip file: one JSON file with everything, and one CSV file per kind of record for a spreadsheet.' | t }}</p>
+                          <p class="mt-2">{{ 'The file contains personal data (staff and customers): keep it safe. Each export is recorded in the audit log, and the file is deleted from Zebron after 7 days.' | t }}</p>
+                          @if (lastExport(); as done) {
+                            <p class="mt-2 text-emerald-700">
+                              {{ 'Ready: {records} records.' | t: { records: done.documents } }}
+                              <button type="button" class="ml-1 font-semibold underline" (click)="downloadExport(done)">{{ 'Download again' | t }}</button>
+                            </p>
+                          }
+                          @if (!canExportData()) {
+                            <p class="mt-2 text-slate-500">{{ 'Only organization owners and administrators can export data.' | t }}</p>
+                          }
+                        </div>
+
+                        <button
+                          mat-flat-button
+                          type="button"
+                          class="shrink-0 !bg-[#2a835f] !text-white"
+                          [disabled]="exporting() || !canExportData()"
+                          (click)="exportPosData()"
+                        >
+                          <mat-icon>{{ exporting() ? 'sync' : 'download' }}</mat-icon>
+                          {{ exporting() ? ('Preparing the export...' | t) : ('Export POS data' | t) }}
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                }
+
               }
 
               <!-- =================================================
-                   SAVE
+                   SAVE (not on Your data, which saves nothing)
                    ================================================= -->
 
+              @if (activeSection() !== 'data') {
               <div
                 class="mt-6 flex flex-col items-end gap-2 sm:flex-row sm:justify-end"
               >
@@ -791,6 +853,7 @@ import { BUSINESS_TYPES } from '../../../../core/country/business-types';
                 </button>
 
               </div>
+              }
 
             </section>
           </div>
@@ -1053,6 +1116,43 @@ protected readonly canEditSettings = computed(
     }
   }
 
+  // ---------- Your data (functions/src/organization-data-export.ts) ----------
+  protected readonly exporting = signal(false);
+  protected readonly lastExport = signal<OrganizationExport | null>(null);
+  /** Owners and administrators (the storage rule lets them download the file). */
+  protected readonly canExportData = this.canEditCountry;
+
+  protected async exportPosData(): Promise<void> {
+    const organizationId = this.organizationStore.selectedOrganization()?.id;
+    if (!organizationId || this.exporting()) return;
+    this.exporting.set(true);
+    try {
+      const result = await httpsCallable<{ organizationId: string; application: string }, OrganizationExport>(
+        getFunctions(undefined, 'us-central1'),
+        'exportOrganizationData',
+        { timeout: 540_000 },
+      )({ organizationId, application: 'pos' });
+      this.lastExport.set(result.data);
+      await this.downloadExport(result.data);
+      this.toast.success(this.i18n.t('Ready: {records} records.', { records: result.data.documents }));
+    } catch (error) {
+      const message = error instanceof Error ? error.message : '';
+      this.toast.error(message || this.i18n.t('We could not prepare the export. Please try again.'));
+    } finally {
+      this.exporting.set(false);
+    }
+  }
+
+  protected async downloadExport(done: OrganizationExport): Promise<void> {
+    const blob = await getBlob(ref(firebaseStorage, done.path));
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = done.fileName;
+    link.click();
+    setTimeout(() => URL.revokeObjectURL(url), 60_000);
+  }
+
   // ---------- Appearance (organizations/{id}/settings/branding) ----------
   private readonly branding = inject(OrganizationBrandingService);
   protected readonly accentPresets = ACCENT_PRESETS;
@@ -1106,6 +1206,13 @@ protected readonly canEditSettings = computed(
         description:
           'Organization security controls.',
         icon: 'security',
+      },
+      {
+        id: 'data',
+        title: 'Your data',
+        description:
+          'Export your organization’s data.',
+        icon: 'download',
       },
     ];
 

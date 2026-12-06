@@ -2883,3 +2883,8 @@ export {
   syncPosTenantOnEntitlementWrite,
   syncPosTenantOnOrganizationWrite,
 } from "./pos-tenants";
+
+export {
+  deleteExpiredOrganizationExports,
+  exportOrganizationData,
+} from "./organization-data-export";

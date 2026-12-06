@@ -32,14 +32,15 @@ export type AuditEntityType =
   | 'test_program'
   | 'test_course'
   | 'test_topic'
-  | 'test_question';
+  | 'test_question'
+  | 'data_export';
 
 /** organizations/{id}/auditLogs/{eventId}, written by the audit triggers. */
 export interface AuditLogEntry {
   id: string;
   eventId: string;
   occurredAt: Date | null;
-  action: 'created' | 'updated' | 'deleted';
+  action: 'created' | 'updated' | 'deleted' | 'exported';
   entityType: AuditEntityType;
   entityId: string;
   entityPath: string;

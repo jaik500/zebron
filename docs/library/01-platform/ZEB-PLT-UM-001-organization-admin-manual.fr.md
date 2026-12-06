@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.1
+version: 1.2
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -367,6 +367,18 @@ champ. Filtrez par personne, domaine, dates et importance, ou cherchez ;
 supprimées et sont gardées deux ans. Les mots de passe et le contenu des
 e-mails ne sont jamais enregistrés.
 
+### Exporter vos données
+
+**Paramètres → Vos données → Exporter les données du POS** (propriétaires et
+administrateurs) télécharge un fichier zip avec tous vos enregistrements de
+Zebron POS : magasins, produits, ventes, mouvements de stock, clôtures de
+journée et événements de caisse. Il contient un fichier JSON avec tout et un
+fichier CSV par type d’enregistrement, qui s’ouvre dans un tableur (montants
+en FCFA entiers, TVA comprise). Le fichier contient des données personnelles
+sur votre personnel et vos clients : conservez-le en lieu sûr. Chaque export
+apparaît dans le journal d’audit, et Zebron supprime sa copie du fichier après
+7 jours. Les exports des autres applications suivront.
+
 ## 15. L’application de votre organisation
 
 1. Sur votre tableau de bord, ouvrez **⋮** en haut à droite et choisissez
@@ -425,3 +437,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.0 | 2026-12-05 | Zebron platform team (rédigé avec Claude) | Première version, à partir des articles du Centre de connaissances (édition 258) |
 | 1.0 | 2026-12-06 | Zebron owner | Approuvé (« Yes, approve them ») |
 | 1.1 | 2026-12-06 | Zebron platform team (rédigé avec Claude) | §4 : la page d’accueil pour le Cameroun, zebron.org/cm |
+| 1.2 | 2026-12-06 | Zebron platform team (rédigé avec Claude) | §14 : exporter vos données (Paramètres → Vos données) |

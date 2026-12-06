@@ -380,6 +380,19 @@ service firebase.storage {
       allow write: if false;
     }
 
+    // ------------------------------------------------------------
+    // ORGANIZATION DATA EXPORTS
+    // ------------------------------------------------------------
+    // organizations/{id}/exports/{exportId}/{file}: zips written only by
+    // exportOrganizationData (functions/src/organization-data-export.ts)
+    // and deleted after 7 days. The organization's owners and
+    // administrators download them; so can platform administrators.
+    match /organizations/{organizationId}/exports/{exportId}/{fileName} {
+      allow read: if signedIn()
+        && (isPlatformAdmin() || organizationRank(organizationId) >= 4);
+      allow write: if false;
+    }
+
     // Everything else is closed.
     match /{allPaths=**} {
       allow read, write: if false;

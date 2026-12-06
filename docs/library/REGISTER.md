@@ -24,7 +24,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | ZEB-PLT-ARC-001 | Platform Architecture | 1.1 | Approved | Internal | en | 2027-12-05 | `01-platform/ZEB-PLT-ARC-001-platform-architecture.md` |
 | ZEB-PLT-SOP-001 | Software Release and Deployment SOP | 1.0 | Approved | Internal | en | 2027-06-05 | `01-platform/ZEB-PLT-SOP-001-release-and-deployment.md` |
-| ZEB-PLT-UM-001 | Organization owner and administrator manual | 1.1 | Approved (1.1 awaiting approval) | Public | en, fr | 2027-06-06 | `01-platform/ZEB-PLT-UM-001-organization-admin-manual.md`, `.fr.md` |
+| ZEB-PLT-UM-001 | Organization owner and administrator manual | 1.2 | Approved (1.1 and 1.2 awaiting approval) | Public | en, fr | 2027-06-06 | `01-platform/ZEB-PLT-UM-001-organization-admin-manual.md`, `.fr.md` |
 | ZEB-PLT-UM-002 | Platform administrator manual | 1.3 | Approved (1.3 awaiting approval) | Internal | en | 2027-06-06 | `01-platform/ZEB-PLT-UM-002-platform-admin-manual.md` |
 | ZEB-PLT-UM-003 | Member guide | 1.7 | Approved (1.7 awaiting approval) | Public | en, fr | 2027-06-06 | `01-platform/ZEB-PLT-UM-003-member-guide.md`, `.fr.md` |
 | ZEB-PLT-STR-001 | Cameroon business software platform: strategy and roadmap | — | Existing, not yet in the standard format | Internal | en | — | `docs/CAMEROON-PLATFORM-PLAN.md` |

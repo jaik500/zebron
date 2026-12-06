@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.1
+version: 1.2
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -332,6 +332,17 @@ Filter by person, area, dates and importance, or search; **Export CSV** saves
 it. Entries can't be edited or deleted and are kept for two years. Passwords
 and email contents are never stored.
 
+### Exporting your data
+
+**Settings → Your data → Export POS data** (owners and administrators)
+downloads a zip file with all your Zebron POS records: stores, products,
+sales, stock movements, day closes and till events. It holds one JSON file
+with everything and one CSV file per kind of record, which opens in a
+spreadsheet (amounts are whole FCFA, VAT included). The file contains
+personal data about your staff and customers: keep it safe. Each export
+appears in the audit log, and Zebron deletes its copy of the file after 7
+days. Exports of the other applications will follow.
+
 ## 15. Your organization's own app
 
 1. On your dashboard, open **⋮** at the top right and choose **Install app**.
@@ -386,3 +397,4 @@ reason on that page; contact Zebron.
 | 1.0 | 2026-12-05 | Zebron platform team (written with Claude) | First version, from the Knowledge Center articles (edition 258) |
 | 1.0 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |
 | 1.1 | 2026-12-06 | Zebron platform team (written with Claude) | §4: the Cameroon home page, zebron.org/cm |
+| 1.2 | 2026-12-06 | Zebron platform team (written with Claude) | §14: exporting your data (Settings → Your data) |

@@ -51,6 +51,7 @@ export const AUDIT_ENTITY_LABELS: Record<AuditEntityType, string> = {
   test_course: 'Test Center courses',
   test_topic: 'Test Center topics',
   test_question: 'Test Center questions',
+  data_export: 'Data exports',
 };
 
 const ROLE_LABELS: Record<string, string> = {

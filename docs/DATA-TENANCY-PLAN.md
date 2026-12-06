@@ -161,7 +161,10 @@ For Zebron (controller of platform data):
 - [x] **3 Data-access layer** (6 Dec 2026: `dataRegion` on organizations, `dataHome` copied to the POS tenant, `firestoreFor`/`db` in the POS; see the dev-zebron-pos article) in the POS (`OrgData`, one database per
       region), with `dataRegion` and `dataHome` on organizations; the same
       for each new application from the start.
-- [ ] **4 Export, deletion and access log** for organizations.
+- [ ] **4 Export, deletion and access log** for organizations. Export of
+      Zebron POS data done 6 Dec 2026 (`exportOrganizationData`,
+      `functions/src/organization-data-export.ts`; Settings → Your data);
+      next: the other applications' data, deletion, the support access log.
 - [ ] **5 Later, on need:** a second region for an application (POS first;
       Appointments and Mailbox when they move off the platform database).
 - [ ] **6 Later, paid:** dedicated database plan: creation by a function

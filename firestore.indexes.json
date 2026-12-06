@@ -1101,6 +1101,14 @@
   ],
   "fieldOverrides": [
     {
+      "collectionGroup": "dataExports",
+      "fieldPath": "expireAt",
+      "indexes": [
+        { "order": "ASCENDING", "queryScope": "COLLECTION" },
+        { "order": "ASCENDING", "queryScope": "COLLECTION_GROUP" }
+      ]
+    },
+    {
       "collectionGroup": "auditLogs",
       "fieldPath": "expireAt",
       "ttl": true,
