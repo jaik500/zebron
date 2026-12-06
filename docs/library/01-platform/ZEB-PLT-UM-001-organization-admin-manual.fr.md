@@ -370,7 +370,7 @@ e-mails ne sont jamais enregistrés.
 ### Exporter vos données
 
 **Administration → Vos données → Exporter les données du POS** (propriétaires et
-administrateurs) télécharge un fichier zip avec tous vos enregistrements de
+administrateurs ; la carte apparaît quand votre organisation a Zebron POS) télécharge un fichier zip avec tous vos enregistrements de
 Zebron POS : magasins, produits, ventes, mouvements de stock, clôtures de
 journée et événements de caisse. Il contient un fichier JSON avec tout et un
 fichier CSV par type d’enregistrement, qui s’ouvre dans un tableur (montants

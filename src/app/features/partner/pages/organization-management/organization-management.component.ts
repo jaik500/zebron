@@ -1217,7 +1217,7 @@ interface PageSearchItem {
           }
 
           <!-- YOUR DATA: admins and owners (functions/src/organization-data-export.ts) -->
-          @if (canViewAudit() && organizationStore.selectedOrganizationId(); as organizationId) {
+          @if (canViewAudit() && hasPos() && organizationStore.selectedOrganizationId(); as organizationId) {
             <section id="organization-data" class="mt-8 scroll-mt-24 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
               <div class="flex items-center gap-3 px-5 py-5 sm:px-6">
                 <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-700">
@@ -1254,6 +1254,13 @@ export class OrganizationManagementComponent implements OnInit {
 
   /** Audit log: admins and owners. */
   protected readonly canViewAudit = computed(() => this.access.can('audit.view'));
+  /**
+   * Your data: only for organizations that have (or had) Zebron POS, the one
+   * application whose data can be exported and deleted so far. Any status:
+   * a suspended POS may still hold data.
+   */
+  protected readonly hasPos = computed(() =>
+    this.organizationStore.organizationApplications().some((application) => application.applicationId === 'pos'));
   /** Asking for the organization's data to be deleted: owners (and platform administrators). */
   protected readonly canDeleteData = computed(() =>
     this.organizationStore.organizationRole() === 'org_owner' || this.auth.isAdmin);
@@ -1400,7 +1407,7 @@ export class OrganizationManagementComponent implements OnInit {
     section('members', 'Organization Members', 'Browse regular members and open their learning dashboard.', 'groups', 'members learners students directory learning', { scroll: 'organization-members-directory', expand: 'members' });
     if (this.canViewAudit()) {
       section('audit', 'Audit Log', 'Every change made by your organization, by Zebron, and by the system.', 'history', 'audit log history changes security compliance', { scroll: 'organization-audit', expand: 'audit' });
-      section('data', 'Your data', 'Download a copy of the data your organization keeps in Zebron.', 'download', 'data export download copy backup csv json privacy pos', { scroll: 'organization-data' });
+      if (this.hasPos()) section('data', 'Your data', 'Download a copy of the data your organization keeps in Zebron.', 'download', 'data export download copy backup csv json privacy pos', { scroll: 'organization-data' });
     }
     for (const member of this.members()) {
       const name = this.memberName(member);

@@ -334,7 +334,7 @@ and email contents are never stored.
 
 ### Exporting your data
 
-**Administration → Your data → Export POS data** (owners and administrators)
+**Administration → Your data → Export POS data** (owners and administrators; the card appears when your organization has Zebron POS)
 downloads a zip file with all your Zebron POS records: stores, products,
 sales, stock movements, day closes and till events. It holds one JSON file
 with everything and one CSV file per kind of record, which opens in a
