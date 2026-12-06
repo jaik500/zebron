@@ -94,6 +94,7 @@ export const TYPES = {
   place: { name: "Service", slug: "service", description: "A place people visit or call for help.", test: (t) => /^(services?|place|provider|agency|organi[sz]ation)( |$)/.test(t) },
   hotline: { name: "Hotline", slug: "hotline", description: "A phone, text or chat line.", test: (t) => /hotline|helpline|phone line|crisis line/.test(t) },
   online: { name: "Online tool", slug: "online-tool", description: "A website or online application.", test: (t) => /online|website|web site|tool|app\b|digital|portal/.test(t) && !/hotline|helpline/.test(t) },
+  school: { name: "School", slug: "school", description: "A school, university or training centre.", test: (t) => /^(schools?|school or university|educational institution)( |$)/.test(t) },
   program: { name: "Program", slug: "program", description: "A program people enroll or apply in.", test: (t) => /program|course|training|class/.test(t) && !/event|workshop|webinar|hotline|helpline|online|website|tool|portal/.test(t) },
 };
 

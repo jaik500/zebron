@@ -335,9 +335,9 @@ export class CameroonResourcesComponent {
     return this.categoryName(this.categoryById().get(resource.categoryId));
   }
 
-  /** "Yaoundé" (the card's place). */
+  /** "Yaoundé" (the card's place): the place's city, else the area served. */
   protected cityOf(resource: Resource): string {
-    return this.placeOf(resource)?.city ?? '';
+    return this.placeOf(resource)?.city || resource.serviceArea || '';
   }
 
   /** Street and city, for Directions; '' when the resource has no place. */

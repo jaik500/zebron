@@ -93,6 +93,7 @@ export const TYPE_NAMES: Readonly<Record<string, { name: string; description: st
   organization: { name: 'Organisme', description: 'Un organisme à contacter ou à visiter pour obtenir de l’aide.' },
   'online-tool': { name: 'Outil en ligne', description: 'Un site ou une démarche à faire en ligne.' },
   hotline: { name: 'Ligne d’assistance', description: 'Un numéro à appeler.' },
+  school: { name: 'Établissement d’enseignement', description: 'Une école, une université ou une grande école.' },
   program: { name: 'Programme', description: 'Un programme auquel on s’inscrit.' },
   event: { name: 'Événement', description: 'Un événement à une date donnée.' },
 };
@@ -103,7 +104,8 @@ export const TYPE_ICONS: Readonly<Record<string, string>> = {
   organization: 'apartment',
   'online-tool': 'language',
   hotline: 'call',
-  program: 'school',
+  school: 'school',
+  program: 'how_to_reg',
   event: 'event',
 };
 
