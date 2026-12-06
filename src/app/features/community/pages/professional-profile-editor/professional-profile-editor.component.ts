@@ -332,15 +332,16 @@ const FIELD =
           }
         </section>
 
-        <!-- Save bar: above the phone bottom bar (--zb-app-nav-offset) -->
+        <!-- Save bar: above the phone bottom bar (--zb-app-nav-offset). Save is
+             on the left: the help assistant's button sits bottom right. -->
         <div class="fixed inset-x-0 z-30 border-t border-gray-200 bg-white/95 px-3 py-3 backdrop-blur" style="bottom: var(--zb-app-nav-offset, 0px)">
-          <div class="mx-auto flex max-w-3xl items-center justify-between gap-3">
-            <p class="text-sm text-gray-600" aria-live="polite">{{ (dirty() ? 'Unsaved changes' : 'All changes saved') | t }}</p>
+          <div class="mx-auto flex max-w-3xl items-center gap-3">
             <button type="button" (click)="save()" [disabled]="saving() || !dirty()"
-              class="inline-flex items-center gap-2 rounded-xl bg-[#007979] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#032D42] disabled:cursor-not-allowed disabled:opacity-50">
+              class="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#007979] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#032D42] disabled:cursor-not-allowed disabled:opacity-50">
               <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px]">{{ saving() ? 'hourglass_top' : 'save' }}</mat-icon>
               {{ (saving() ? 'Saving…' : 'Save') | t }}
             </button>
+            <p class="min-w-0 truncate text-sm text-gray-600" aria-live="polite">{{ (dirty() ? 'Unsaved changes' : 'All changes saved') | t }}</p>
           </div>
         </div>
       }

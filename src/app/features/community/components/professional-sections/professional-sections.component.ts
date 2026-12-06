@@ -150,7 +150,7 @@ interface ShownCertificate {
         <h2 id="pp-lang" class="text-base font-semibold text-[#032D42]">{{ 'Languages' | t }}</h2>
         <ul class="mt-2 flex flex-wrap gap-x-5 gap-y-1">
           @for (language of profile().languages; track language.name) {
-            <li class="text-sm text-[#032D42]"><span class="font-semibold">{{ language.name }}</span> <span class="text-gray-500">· {{ levelLabels[language.level] | t }}</span></li>
+            <li class="text-sm text-[#032D42]"><span class="font-semibold">{{ language.name }}</span><span class="text-gray-500">&nbsp;· {{ levelLabels[language.level] | t }}</span></li>
           }
         </ul>
       </section>
