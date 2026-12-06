@@ -4,13 +4,13 @@ title: "Zebron : guide du membre"
 application: Platform
 type: User manual
 version: 1.1
-status: Draft
+status: Approved
 owner: Zebron platform team
-approved_by:
-approved_on:
+approved_by: Zebron owner
+approved_on: 2026-12-06
 created: 2026-12-05
-last_reviewed:
-next_review:
+last_reviewed: 2026-12-06
+next_review: 2027-06-06
 classification: Public
 language: fr
 ---
@@ -265,3 +265,4 @@ sinon ouvrez une demande sur `/support`.
 | --- | --- | --- | --- |
 | 1.0 | 2026-12-05 | Zebron platform team (rédigé avec Claude) | Première version, à partir des articles du Centre de connaissances (édition 258) |
 | 1.1 | 2026-12-06 | Zebron platform team (rédigé avec Claude) | §12 : un écran de téléphone agrandi reprend sa taille normale après 20 secondes sans mouvement |
+| 1.1 | 2026-12-06 | Zebron owner | Approuvé (« Yes, approve them ») |

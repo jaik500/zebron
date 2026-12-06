@@ -4,13 +4,13 @@ title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
 version: 1.0
-status: Draft
+status: Approved
 owner: Zebron platform team
-approved_by:
-approved_on:
+approved_by: Zebron owner
+approved_on: 2026-12-06
 created: 2026-12-05
-last_reviewed:
-next_review:
+last_reviewed: 2026-12-06
+next_review: 2027-06-06
 classification: Public
 language: en
 ---
@@ -383,3 +383,4 @@ reason on that page; contact Zebron.
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 1.0 | 2026-12-05 | Zebron platform team (written with Claude) | First version, from the Knowledge Center articles (edition 258) |
+| 1.0 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |

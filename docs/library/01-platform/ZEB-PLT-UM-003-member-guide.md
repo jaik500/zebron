@@ -4,13 +4,13 @@ title: "Zebron: Member guide"
 application: Platform
 type: User manual
 version: 1.1
-status: Draft
+status: Approved
 owner: Zebron platform team
-approved_by:
-approved_on:
+approved_by: Zebron owner
+approved_on: 2026-12-06
 created: 2026-12-05
-last_reviewed:
-next_review:
+last_reviewed: 2026-12-06
+next_review: 2027-06-06
 classification: Public
 language: en
 ---
@@ -240,3 +240,4 @@ ticket at `/support`.
 | --- | --- | --- | --- |
 | 1.0 | 2026-12-05 | Zebron platform team (written with Claude) | First version, from the Knowledge Center articles (edition 258) |
 | 1.1 | 2026-12-06 | Zebron platform team (written with Claude) | §12: a zoomed-in phone screen goes back to normal size after 20 seconds without movement |
+| 1.1 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |

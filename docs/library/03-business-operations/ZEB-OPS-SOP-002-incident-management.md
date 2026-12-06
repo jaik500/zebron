@@ -4,13 +4,13 @@ title: "SOP: Incident management"
 application: Business operations
 type: Standard operating procedure
 version: 1.0
-status: Draft
+status: Approved
 owner: Zebron platform team
-approved_by:
-approved_on:
+approved_by: Zebron owner
+approved_on: 2026-12-06
 created: 2026-12-05
-last_reviewed:
-next_review:
+last_reviewed: 2026-12-06
+next_review: 2027-06-06
 classification: Internal
 language: en
 ---
@@ -126,3 +126,4 @@ an incident: handle it in **Admin → Support**.
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 1.0 | 2026-12-05 | Zebron platform team (written with Claude) | First version, from the release SOP, the security runbook and the Knowledge Center articles (edition 258) |
+| 1.0 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |

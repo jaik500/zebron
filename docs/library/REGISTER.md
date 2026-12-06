@@ -24,9 +24,9 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | ZEB-PLT-ARC-001 | Platform Architecture | 1.1 | Approved | Internal | en | 2027-12-05 | `01-platform/ZEB-PLT-ARC-001-platform-architecture.md` |
 | ZEB-PLT-SOP-001 | Software Release and Deployment SOP | 1.0 | Approved | Internal | en | 2027-06-05 | `01-platform/ZEB-PLT-SOP-001-release-and-deployment.md` |
-| ZEB-PLT-UM-001 | Organization owner and administrator manual | 1.0 | Draft | Public | en, fr | — | `01-platform/ZEB-PLT-UM-001-organization-admin-manual.md`, `.fr.md` |
-| ZEB-PLT-UM-002 | Platform administrator manual | 1.0 | Draft | Internal | en | — | `01-platform/ZEB-PLT-UM-002-platform-admin-manual.md` |
-| ZEB-PLT-UM-003 | Member guide | 1.0 | Draft | Public | en, fr | — | `01-platform/ZEB-PLT-UM-003-member-guide.md`, `.fr.md` |
+| ZEB-PLT-UM-001 | Organization owner and administrator manual | 1.0 | Approved | Public | en, fr | 2027-06-06 | `01-platform/ZEB-PLT-UM-001-organization-admin-manual.md`, `.fr.md` |
+| ZEB-PLT-UM-002 | Platform administrator manual | 1.0 | Approved | Internal | en | 2027-06-06 | `01-platform/ZEB-PLT-UM-002-platform-admin-manual.md` |
+| ZEB-PLT-UM-003 | Member guide | 1.1 | Approved | Public | en, fr | 2027-06-06 | `01-platform/ZEB-PLT-UM-003-member-guide.md`, `.fr.md` |
 | ZEB-PLT-STR-001 | Cameroon business software platform: strategy and roadmap | — | Existing, not yet in the standard format | Internal | en | — | `docs/CAMEROON-PLATFORM-PLAN.md` |
 | ZEB-PLT-ENV-001 | Environments (development, staging, production) | — | Existing, not yet in the standard format | Internal | en | — | `docs/ENVIRONMENTS.md` |
 | ZEB-PLT-SEC-001 | Scaling and security runbook | — | Existing, not yet in the standard format | Internal | en | — | `docs/SCALING-AND-SECURITY-RUNBOOK.md` |
@@ -41,7 +41,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-003 | 2026-12-05: Google-friendly pages, site search, 20 resources (articles 251) | `9d9c69e` | Approved (written after the release) | Internal | `01-platform/release-notes/ZEB-PLT-RN-003-2026-12-05.md` |
 | ZEB-PLT-RN-004 | 2026-12-05: Zebron POS in production (articles 252) | `fe2b571`, zebron-pos `0470ca6` | Approved (written after the release) | Internal | `01-platform/release-notes/ZEB-PLT-RN-004-2026-12-05.md` |
 | ZEB-PLT-RN-005 | 2026-12-05: Read next, visitor country, Contract & Billing on phones (articles 253–256) | `9998b1f` | Approved (written after the release) | Internal | `01-platform/release-notes/ZEB-PLT-RN-005-2026-12-05.md` |
-| ZEB-PLT-RN-006 | 2026-12-06: zoom reset on phones, platform manuals (articles 259) | `759c73c` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-006-2026-12-06.md` |
+| ZEB-PLT-RN-006 | 2026-12-06: zoom reset on phones, platform manuals (articles 259) | `759c73c` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-006-2026-12-06.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
@@ -66,8 +66,8 @@ The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 
 | ID | Title | Version | Status | Class. | Lang. | Next review | File |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| ZEB-OPS-SOP-001 | Organization onboarding | 1.0 | Draft | Internal | en | — | `03-business-operations/ZEB-OPS-SOP-001-organization-onboarding.md` |
-| ZEB-OPS-SOP-002 | Incident management | 1.0 | Draft | Internal | en | — | `03-business-operations/ZEB-OPS-SOP-002-incident-management.md` |
+| ZEB-OPS-SOP-001 | Organization onboarding | 1.0 | Approved | Internal | en | 2027-06-06 | `03-business-operations/ZEB-OPS-SOP-001-organization-onboarding.md` |
+| ZEB-OPS-SOP-002 | Incident management | 1.0 | Approved | Internal | en | 2027-06-06 | `03-business-operations/ZEB-OPS-SOP-002-incident-management.md` |
 
 ## Archived
 
