@@ -1,8 +1,8 @@
 # Resources registry
 
-Generated 2026-12-06 14:37 UTC from Firestore project `zebron-2b49f` by `node scripts/export-resources-registry.mjs`. Do not edit by hand: change the listings (seed scripts or Admin → Resources), or `scripts/resources-left-out.json`, and run the export again.
+Generated 2026-12-06 15:25 UTC from Firestore project `zebron-2b49f` by `node scripts/export-resources-registry.mjs`. Do not edit by hand: change the listings (seed scripts or Admin → Resources), or `scripts/resources-left-out.json`, and run the export again.
 
-**114 listings**: 114 published. 28 added by seed scripts, 86 by admins.
+**135 listings**: 135 published. 49 added by seed scripts, 86 by admins.
 
 ## Before adding resources
 
@@ -70,21 +70,42 @@ Generated 2026-12-06 14:37 UTC from Firestore project `zebron-2b49f` by `node sc
 | National Domestic Violence Hotline | `national-domestic-violence-hotline` | Hotline | Anywhere in the United States | 1-800-799-7233 | thehotline.org | — | published | 2026-11-23 | admin |
 | Police secours et gendarmerie : numéros d'urgence au Cameroun | `numeros-urgence-police-gendarmerie-cameroun` | Hotline | Cameroun | 117 | — | — | published | 2026-12-06 | seed script |
 
-### Education & Language (5)
+### Education & Language (25)
 
 | Name | Slug | Type | Area served | Phone | Website | Address | Status | Verified | Added by |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| American International School of Yaoundé (AISOY) | `american-international-school-of-yaounde` | School | Yaoundé | — | aisoy.org | — | published | 2026-12-06 | seed script |
 | Campus France Cameroun | `campus-france-cameroun` | Online tool | Cameroun | — | cameroun.campusfrance.org | Online | published | 2026-12-06 | seed script |
 | Carlos Rosario International Public Charter School | `carlos-rosario-school` | Program | Washington, DC (some programs open to MD and VA residents) | 202-797-4700 | carlosrosario.org | 1100 Harvard St NW, Washington, DC 20009 | published | 2026-11-23 | admin |
+| Catholic University of Cameroon, Bamenda (CATUC) | `catholic-university-of-cameroon-bamenda` | School | Bamenda | +237 676 900 243 | catuc.org | Big Mankon, Bamenda, North-West undefined | published | 2026-12-06 | seed script |
+| Concours ENAM : inscription en ligne | `concours-enam-inscription` | Online tool | Cameroun | — | concours.enam.cm | Online | published | 2026-12-06 | seed script |
+| École Nationale Supérieure Polytechnique de Yaoundé (ENSPY) | `enspy-polytechnique-yaounde` | School | Yaoundé | — | uy1.uninet.cm/ecole-nationale-superieure-polytechnique-de-yaounde | — | published | 2026-12-06 | seed script |
+| École Normale Supérieure de Yaoundé (ENS) | `ens-yaounde` | School | Yaoundé | — | uy1.uninet.cm/ecole-normale-superieure | — | published | 2026-12-06 | seed script |
+| École Supérieure des Sciences et Techniques de l'Information et de la Communication (ESSTIC) | `esstic-yaounde` | School | Yaoundé | +237 242 16 08 80 | esstic.cm | — | published | 2026-12-06 | seed script |
 | English Empowerment Center | `english-empowerment-center` | Program | Northern Virginia | 703-237-0866 | englishempowermentcenter.org | 2855 Annandale Rd, Falls Church, VA 22042 | published | 2026-11-23 | admin |
+| Faculté de Médecine et des Sciences Biomédicales (FMSB, ex-CUSS) | `fmsb-medecine-yaounde` | School | Yaoundé | +237 222 31 12 24 | uy1.uninet.cm/faculte-de-medecine-et-des-sciences-biomedicales | B.P. 1364, Yaoundé, Centre undefined | published | 2026-12-06 | seed script |
+| Institut Ucac-Icam – École d'ingénieurs | `institut-ucac-icam-douala` | School | Douala | — | ucac-icam.com | — | published | 2026-12-06 | seed script |
 | Khan Academy | `khan-academy` | Online tool | Online, available everywhere | — | khanacademy.org | Online | published | 2026-11-23 | seed script |
+| MINESUP : universités, instituts et concours | `minesup-enseignement-superieur` | Online tool | Cameroun | 222 22 19 07 | minesup.gov.cm | Online | published | 2026-12-06 | seed script |
+| Rain Forest International School (RFIS) | `rain-forest-international-school` | School | Yaoundé | +237 677 937 162 | rfis.org | — | published | 2026-12-06 | seed script |
+| Université Catholique d'Afrique Centrale (UCAC) – Institut Catholique de Yaoundé | `ucac-universite-catholique-afrique-centrale` | School | Yaoundé | +237 222 23 74 00 | ucac-icy.net | B.P. 11628, Nkolbisson, Yaoundé, Centre undefined | published | 2026-12-06 | seed script |
+| Université de Douala | `universite-de-douala` | School | Douala | +237 233 40 11 28 | univ-douala.cm | B.P. 2701, Ange Raphaël, Douala, Littoral undefined | published | 2026-12-06 | seed script |
+| Université de Dschang | `universite-de-dschang` | School | Dschang (antennes à Yaoundé, Maroua et Bambui) | +237 233 45 13 81 | univ-dschang.org | — | published | 2026-12-06 | seed script |
+| Université de Garoua | `universite-de-garoua` | School | Garoua | +237 222 27 19 38 | univ-garoua.cm | — | published | 2026-12-06 | seed script |
+| Université de Maroua | `universite-de-maroua` | School | Maroua | +237 222 29 50 46 | univ-maroua.cm | B.P. 46, campus de Kongola, Maroua, Extrême-Nord undefined | published | 2026-12-06 | seed script |
+| Université de Ngaoundéré | `universite-de-ngaoundere` | School | Ngaoundéré | — | univ-ndere.cm | B.P. 454, campus de Dang, Ngaoundéré, Adamaoua undefined | published | 2026-12-06 | seed script |
+| Université de Yaoundé I | `universite-de-yaounde-1` | School | Yaoundé | — | uy1.uninet.cm | — | published | 2026-12-06 | seed script |
+| Université de Yaoundé II – Soa | `universite-de-yaounde-2-soa` | School | Soa et Yaoundé | +237 242 32 21 32 | site.univ-yaounde2.org | B.P. 18 Soa, Soa, Centre undefined | published | 2026-12-06 | seed script |
+| University of Bamenda | `university-of-bamenda` | School | Bamenda | +237 233 366 033 | uniba.cm | P.O. Box 39, Bambili, North-West undefined | published | 2026-12-06 | seed script |
+| University of Buea | `university-of-buea` | School | Buea | +237 233 32 27 60 | ubuea.cm | P.O. Box 63, Buea, South-West undefined | published | 2026-12-06 | seed script |
 | Washington English Center | `washington-english-center` | Program | Washington, DC area and online | 202-387-2222 | washingtonenglish.org | 1100 G St NW, Suite 200, Washington, DC 20005 | published | 2026-11-23 | seed script |
 
-### Employment (6)
+### Employment (7)
 
 | Name | Slug | Type | Area served | Phone | Website | Address | Status | Verified | Added by |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Baltimore City American Job Center (MOED) | `baltimore-american-job-center` | Organization | Baltimore City, MD | 410-396-3009 | baltimorecity.gov/moed | 850 W North Ave, Baltimore, MD 21217 | published | 2026-11-23 | admin |
+| Concours administratifs du MINFOPRA | `concours-administratifs-minfopra` | Online tool | Cameroun | — | minfopra.gov.cm | Online | published | 2026-12-06 | seed script |
 | DC American Job Center (DOES Headquarters) | `dc-american-job-center-headquarters` | Organization | Washington, DC | 202-724-2337 | does.dc.gov | 4058 Minnesota Ave NE, Washington, DC 20019 | published | 2026-11-23 | admin |
 | Employ Prince George's: American Job Center Largo | `employ-prince-georges-largo` | Organization | Prince George's County, MD | 301-618-8425 | employpg.org | 1801 McCormick Dr, Suite 120, Largo, MD 20774 | published | 2026-11-23 | admin |
 | Fonds National de l'Emploi (FNE) | `fonds-national-de-l-emploi-fne` | Organization | Cameroun | +237 222 22 51 81 | fnecm.org | Online | published | 2026-12-06 | seed script |
