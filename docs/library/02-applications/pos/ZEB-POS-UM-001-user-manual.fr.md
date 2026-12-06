@@ -1,0 +1,361 @@
+---
+id: ZEB-POS-UM-001
+title: "Zebron POS : Manuel du caissier et du gérant"
+application: Zebron POS
+type: User manual
+version: 0.1
+status: Draft
+owner: Zebron platform team
+approved_by:
+approved_on:
+created: 2026-12-05
+last_reviewed:
+next_review:
+classification: Public
+language: fr
+---
+
+# Zebron POS : Manuel du caissier et du gérant
+
+## 1. À qui s'adresse ce manuel
+
+- **Caissiers** : les personnes qui ont le rôle **Personnel** dans votre
+  organisation sur Zebron. Vous vendez, encaissez et imprimez les reçus.
+- **Gérants** : les personnes qui ont le rôle **Gestionnaire**,
+  **Administrateur** ou **Propriétaire**. Vous préparez aussi le magasin, les
+  produits et les caisses, contrôlez le mobile money et clôturez la journée.
+
+Les personnes qui ont le rôle **Membre** ne peuvent pas utiliser la caisse.
+
+La version anglaise de ce manuel est `ZEB-POS-UM-001-user-manual.md`.
+
+## 2. Ce que vous pouvez faire
+
+Caissiers :
+
+- Se connecter et ouvrir la caisse
+- Vendre : scanner, rechercher, peser, changer les quantités, retirer des lignes
+- Encaisser en espèces, MTN MoMo, Orange Money ou en paiement partagé
+- Imprimer et réimprimer les reçus
+- Continuer à vendre sans internet
+
+Gérants, en plus :
+
+- Créer le magasin et remplir ses informations
+- Ajouter et importer les produits
+- Nommer chaque caisse et installer l'imprimante
+- Contrôler les paiements mobile money
+- Lire le journal
+- Clôturer la journée (comptage des espèces et rapport Z)
+
+## 3. Avant de commencer
+
+- **Un compte Zebron** (courriel et mot de passe) avec le bon rôle dans votre
+  organisation. Un propriétaire ou un administrateur attribue les rôles dans
+  Zebron : **organisation → Paramètres**.
+- **Zebron POS activé** pour votre organisation. Le propriétaire le demande
+  dans Zebron (**Contrat et facturation → Applications → Zebron POS →
+  Demander**) et Zebron l'approuve.
+- **Un ordinateur ou une tablette avec Chrome** à la caisse. Un lecteur de
+  codes-barres et une imprimante de reçus Epson TM-T20IV sont recommandés,
+  mais pas obligatoires.
+- **Internet pour la première connexion.** Ensuite, la caisse fonctionne
+  aussi sans internet.
+
+> Faites confirmer par un comptable le taux de TVA, les produits exonérés et
+> les mentions obligatoires du reçu avant de vendre à vos clients.
+
+## 4. Ouvrir Zebron POS
+
+1. Dans Zebron, ouvrez la page **Zebron POS** de votre organisation et
+   cliquez sur **Ouvrir Zebron POS**. Ou allez directement sur
+   **https://zebron-pos-app.web.app**.
+2. Saisissez votre **courriel et mot de passe Zebron**, puis cliquez sur
+   **Se connecter**.
+3. Choisissez votre **organisation** (si vous en avez plusieurs), puis votre
+   **magasin**.
+4. La première fois sur un ordinateur de caisse, ouvrez le menu de Chrome
+   (**⋮**) et choisissez **Installer**. Zebron POS s'ouvre alors comme une
+   application, en plein écran, et fonctionne hors ligne.
+
+**Vous devez voir :** la caisse, avec le champ de scan prêt. La barre du haut
+montre le magasin, la page, la connexion, la langue, le nom de la caisse,
+votre nom, **Se déconnecter** et **⋮**.
+
+La caisse se souvient de son magasin : la personne suivante n'a qu'à se
+connecter.
+
+> **En cas de problème :**
+>
+> - « Zebron POS n'est pas activé pour cette organisation. » Le propriétaire
+>   doit demander Zebron POS dans Zebron (Contrat et facturation).
+> - « Votre compte Zebron n'a aucune organisation où utiliser Zebron POS. »
+>   Demandez à votre responsable le rôle **Personnel** ou **Gestionnaire**
+>   dans Zebron.
+> - « Vos rôles Zebron ne sont pas encore sur cette connexion. » Ouvrez Zebron
+>   une fois, puis déconnectez-vous de la caisse et reconnectez-vous.
+> - « Aucun magasin. Demandez à un responsable d'ouvrir Zebron POS et d'en
+>   créer un. » Un gérant doit d'abord créer le magasin (chapitre 10).
+
+## 5. Passer d'une page à l'autre
+
+Cliquez sur **⋮** tout à droite de la barre du haut. Les caissiers voient
+**Caisse** et **Paramètres**. Les gérants voient aussi **Produits**,
+**Journal**, **Mobile money** et **Clôturer la journée**.
+
+Pour changer de langue, cliquez sur **EN** ou **FR** dans la barre du haut.
+Chaque caisse se souvient de sa langue.
+
+## 6. Vendre
+
+1. **Scannez** le code-barres du produit. Le lecteur tape le code et ajoute le
+   produit.
+   - Pas de lecteur ? Tapez le **PLU** (code court du produit) et appuyez sur
+     **Entrée**.
+   - Ou tapez au moins deux lettres du **nom** et choisissez-le dans la liste.
+   - Ou touchez un produit sous **Touches rapides**.
+2. Scanner à nouveau le même produit ajoute **1** à sa quantité.
+3. **Les produits vendus au kg** demandent le **Poids (kg)** : tapez-le et
+   cliquez sur **Ajouter**.
+4. Pour changer une ligne : **−** et **+** changent la quantité ; touchez la
+   quantité pour en taper une autre ; **×** supprime la ligne.
+5. Vérifiez le **Total**. En dessous, vous voyez les articles exonérés, les
+   articles taxables et la TVA incluse.
+
+**Vous devez voir :** chaque ligne avec sa quantité, son prix et une lettre de
+taxe : **T** (TVA incluse) ou **E** (produit de première nécessité exonéré).
+
+> **En cas de problème :** « Code-barres inconnu : … » avec un bip veut dire
+> que le produit n'est pas dans les produits du magasin. Cherchez-le par son
+> nom, ou demandez à un gérant de l'ajouter.
+
+Pour arrêter une vente, cliquez sur **Annuler la vente** et confirmez. Les
+ventes annulées et les lignes retirées sont notées dans le **Journal** du
+gérant.
+
+## 7. Encaisser
+
+Cliquez sur **Espèces**, **MTN MoMo**, **Orange Money** ou
+**Paiement partagé**.
+
+**Espèces**
+
+1. Tapez le **Montant reçu**, ou touchez un bouton de billet.
+2. La **Monnaie à rendre** s'affiche.
+3. Cliquez sur **Terminer la vente**, puis rendez la monnaie.
+
+**MTN MoMo ou Orange Money**
+
+1. Le client paie depuis son téléphone.
+2. Tapez la **Référence de la transaction (du SMS)** que le client reçoit.
+3. Cliquez sur **Terminer la vente**.
+
+**Paiement partagé** (une partie en espèces, une partie en mobile money)
+
+1. Choisissez le premier moyen, tapez son **Montant** (et la référence pour le
+   mobile money), puis cliquez sur **Ajouter le paiement**.
+2. Recommencez jusqu'à ce que **Reste à payer** soit 0, puis cliquez sur
+   **Terminer la vente**.
+
+**Vous devez voir :** « Vente terminée. Monnaie : … » (ou « Vente terminée. »).
+Le reçu s'imprime et, pour les espèces, le tiroir s'ouvre.
+
+> **En cas de problème :**
+>
+> - « Insuffisant : il reste … à payer. » Le montant reçu est inférieur au
+>   total.
+> - « Saisissez la référence de la transaction. » Le mobile money demande la
+>   référence du SMS.
+
+> Le mobile money est **enregistré** à la caisse, pas confirmé par MTN ou
+> Orange. Ne terminez la vente qu'une fois que le client montre le SMS de
+> confirmation. Un gérant contrôle chaque paiement avec le relevé de
+> l'opérateur (chapitre 12).
+
+## 8. Les reçus
+
+Chaque reçu a un numéro comme **DLA001-C1-000042** : le code du magasin, le
+nom de la caisse et le compteur propre à la caisse. Il porte aussi un
+code-barres de ce numéro.
+
+- **Réimprimer le dernier reçu** imprime à nouveau la dernière vente. Les
+  réimpressions sont notées dans le journal.
+- Si l'imprimante Epson n'est pas installée, la fenêtre d'impression du
+  navigateur s'ouvre à la place.
+
+> **En cas de problème :** « Échec de l'impression : … ». Vérifiez que
+> l'imprimante est allumée, a du papier et est branchée, puis cliquez sur
+> **Réimprimer le dernier reçu**. La vente est enregistrée même si le reçu ne
+> s'est pas imprimé.
+
+## 9. Travailler sans internet
+
+Vous pouvez continuer à vendre quand internet s'arrête. La barre du haut
+affiche :
+
+| Barre du haut | Signification |
+| --- | --- |
+| **En ligne · synchronisé** | Toutes les ventes sont sur le serveur |
+| **En ligne · synchronisation de …** | Les ventes partent |
+| **Hors ligne · … ventes à synchroniser** | Pas d'internet ; les ventes sont gardées sur cette caisse |
+
+Chaque vente est d'abord enregistrée sur la caisse elle-même, puis envoyée
+automatiquement au retour d'internet, même après la fermeture du navigateur
+ou le redémarrage de l'ordinateur. Une vente n'est jamais comptée deux fois.
+
+Cliquez sur le compteur dans la barre du haut pour ouvrir
+**Ventes non envoyées** :
+
+- **Vérifier et envoyer** renvoie toute vente que le serveur n'a pas.
+- **Exporter** enregistre un fichier des ventes non envoyées. Gardez-le en
+  dernier recours.
+
+> **En cas de problème :** une vente en rouge, « Refusée par le serveur : … ».
+> Demandez au gérant de se connecter sur cette caisse et de cliquer sur
+> **Vérifier et envoyer**. Si cela échoue encore, cliquez sur **Exporter**,
+> gardez le fichier et contactez l'assistance Zebron. N'effacez pas les
+> données du navigateur sur une caisse qui a des ventes non envoyées.
+
+## 10. Préparer le magasin (gérants)
+
+**Créer le magasin** (une fois)
+
+1. Connectez-vous, choisissez l'organisation, tapez le
+   **Nom du nouveau magasin** et cliquez sur **Créer le magasin**.
+
+**Informations du magasin** : **⋮ → Paramètres**
+
+1. Remplissez le **Nom du magasin**, le **Code du magasin** (début de chaque
+   numéro de reçu, par exemple `DLA001`), l'**Adresse**, le **Téléphone**, le
+   **NIU (numéro d'identifiant unique)**, le **RCCM**, le
+   **Taux de TVA (%)**, le **Pied de reçu** et la **Langue du reçu**.
+2. Cliquez sur **Enregistrer**.
+
+**Chaque caisse** : sur la caisse elle-même, **⋮ → Paramètres → Cette caisse**
+
+1. Donnez-lui son propre **Nom de la caisse**, par exemple `C1`, `C2`. Ce nom
+   fait partie de chaque numéro de reçu : deux caisses ne doivent jamais avoir
+   le même nom.
+2. Cliquez sur **Enregistrer**.
+
+## 11. Les produits (gérants)
+
+Un nouveau magasin n'a aucun produit : ajoutez-les avant la première vente.
+Ouvrez **⋮ → Produits**.
+
+**Un produit**
+
+1. Cliquez sur **Nouveau produit**.
+2. Remplissez le **Code-barres** et/ou le **PLU**, le **Nom** et le
+   **Prix (FCFA, TVA incl.)**.
+3. Choisissez **TVA …% (taxable)** ou **Exonéré (première nécessité)**.
+4. Choisissez **Vendu à** : **l'unité** ou **au kg**.
+5. Remplissez le **Stock** et **Stock bas à**. Cochez
+   **Afficher sur les touches rapides** pour les produits vendus sans
+   code-barres, comme le pain.
+6. Cliquez sur **Enregistrer**.
+
+**Beaucoup de produits** : cliquez sur **Importer un CSV** et choisissez un
+fichier avec les colonnes
+`barcode,plu,name,price,taxable,unit,stock,lowStock,quickKey`. Utilisez des
+virgules ou des points-virgules ; `taxable` vaut yes ou no ; `unit` vaut unit
+ou kg. Importer à nouveau met à jour les produits qui ont le même code-barres
+(ou PLU).
+
+Chaque vente baisse le stock. Les produits au niveau de stock bas ou en
+dessous affichent **Bas**.
+
+> **En cas de problème :** « Un autre produit utilise déjà ce code-barres. »
+> Cherchez le produit existant et modifiez-le.
+
+## 12. Contrôler le mobile money (gérants)
+
+Ouvrez **⋮ → Mobile money**, choisissez le **Jour** et comparez chaque
+paiement avec votre relevé MTN MoMo ou Orange Money. Marquez chacun
+**Vérifié** ou **Contesté**. Suivez tout paiement contesté avec le caissier et
+l'opérateur.
+
+## 13. Le journal (gérants)
+
+**⋮ → Journal** montre les ventes et les événements de caisse de la journée :
+**Ventes**, **Ventes annulées**, **Retiré des ventes** et **Réimpressions**,
+**Par caissier** et minute par minute. Filtrez par caisse ou par caissier, ou
+cochez **Seulement annulations, retraits et réimpressions**. Les ventes faites
+hors ligne apparaissent une fois envoyées par la caisse.
+
+## 14. Clôturer la journée (gérants)
+
+Clôturez **chaque caisse**, sur cette caisse, en fin de journée.
+
+1. Ouvrez **⋮ → Clôturer la journée**. Vérifiez les chiffres de la journée.
+2. Tapez le **Fonds de caisse** (les espèces mises dans le tiroir le matin ;
+   0 s'il n'y en a pas).
+3. Comptez le tiroir et tapez les **Espèces comptées dans le tiroir**.
+4. La page affiche **Le compte est juste**, **Espèces manquantes** (rouge) ou
+   **Espèces en trop** (orange), avec le montant.
+5. Ajoutez une **Note** s'il y a une explication, puis cliquez sur
+   **Clôturer la journée** et confirmez.
+6. Le **rapport Z** s'imprime. Signez-le et gardez-le.
+   **Imprimer le rapport Z** le réimprime plus tard.
+
+> **Une clôture ne peut jamais être modifiée ni supprimée.** Comptez d'abord
+> avec soin.
+
+Pour clôturer un jour oublié, choisissez cette date dans **Jour**.
+
+## 15. L'imprimante de reçus (gérants)
+
+1. Branchez l'Epson TM-T20IV au routeur du magasin avec un câble réseau et
+   donnez-lui une adresse IP fixe (demandez à votre technicien).
+2. Branchez le tiroir-caisse sur le port tiroir de l'imprimante.
+3. Sur la caisse : **⋮ → Paramètres → Cette caisse**. Cochez
+   **Imprimer avec l'imprimante Epson par le réseau**, tapez
+   l'**Adresse IP de l'imprimante Epson**, laissez
+   **Utiliser HTTPS (port 8043)** coché, et cochez
+   **Ouvrir le tiroir-caisse pour les ventes en espèces**.
+4. Dans Chrome, ouvrez une fois `https://<adresse IP de l'imprimante>` et
+   acceptez le certificat de l'imprimante.
+5. Cliquez sur **Imprimer un reçu de test**.
+
+**Vous devez voir :** « Reçu de test imprimé. »
+
+## 16. Questions fréquentes
+
+**Le lecteur tape ailleurs.**
+Cliquez une fois sur l'écran de la caisse : le champ de scan reprend les
+touches. Le lecteur doit être en mode clavier, avec Entrée après chaque scan.
+
+**Internet est coupé. Puis-je encore vendre ?**
+Oui. Continuez à vendre ; les ventes partent au retour d'internet.
+
+**Un client veut une copie du reçu.**
+Si c'était la dernière vente, cliquez sur **Réimprimer le dernier reçu**.
+
+**J'ai changé le rôle de quelqu'un dans Zebron, mais la caisse montre
+l'ancien.**
+La caisse le reçoit la prochaine fois qu'elle est en ligne, dans l'heure. Se
+déconnecter et se reconnecter l'applique tout de suite.
+
+**Deux caisses peuvent-elles avoir le même nom ?**
+Non. Chaque caisse doit avoir son propre nom, sinon les numéros de reçu se
+mélangeraient.
+
+## 17. Obtenir de l'aide
+
+1. Demandez à votre gérant.
+2. Lisez les articles d'aide dans Zebron (**Centre de connaissances** :
+   « Zebron POS », « Zebron POS : clôturer la journée »).
+3. Contactez l'assistance Zebron : **Aide et assistance** sur zebron.org
+   (zebron.org/support). Envoyez une capture d'écran, le message et son code
+   d'erreur s'il en a un, le nom de la caisse et l'heure.
+
+## 18. Documents liés
+
+- ZEB-POS-SOP-001 Ouvrir un magasin pour la journée (prévu)
+- ZEB-POS-ERR-001 Catalogue des erreurs (prévu)
+
+## Historique des révisions
+
+| Version | Date | Auteur | Modification |
+| --- | --- | --- | --- |
+| 0.1 | 2026-12-05 | Équipe plateforme Zebron (rédigé avec Claude) | Premier brouillon, à partir de l'application (textes anglais et français) et des articles du Centre de connaissances |

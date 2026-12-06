@@ -34,6 +34,10 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ID | Release | Commit | Status | Class. | File |
 | --- | --- | --- | --- | --- | --- |
 | ZEB-PLT-RN-001 | 2026-12-05: POS in the catalogue, Environments links, articles 241–246 | `00d07d1` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-001-2026-12-05.md` |
+| ZEB-PLT-RN-002 | 2026-12-05: blog photos shown whole, videos, 19 posts (articles 250) | `bbf35cb` | Draft (written after the release) | Internal | `01-platform/release-notes/ZEB-PLT-RN-002-2026-12-05.md` |
+| ZEB-PLT-RN-003 | 2026-12-05: Google-friendly pages, site search, 20 resources (articles 251) | `9d9c69e` | Draft (written after the release) | Internal | `01-platform/release-notes/ZEB-PLT-RN-003-2026-12-05.md` |
+| ZEB-PLT-RN-004 | 2026-12-05: Zebron POS in production (articles 252) | `fe2b571`, zebron-pos `0470ca6` | Draft (written after the release) | Internal | `01-platform/release-notes/ZEB-PLT-RN-004-2026-12-05.md` |
+| ZEB-PLT-RN-005 | 2026-12-05: Read next, visitor country, Contract & Billing on phones (articles 253–256) | `9998b1f` | Draft (written after the release) | Internal | `01-platform/release-notes/ZEB-PLT-RN-005-2026-12-05.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
@@ -44,7 +48,7 @@ The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 
 | ID | Title | Version | Status | Class. | Lang. | Next review | File |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| ZEB-POS-UM-001 | Cashier manual | — | Planned (before the first shop goes live) | Public | fr, en | — | — |
+| ZEB-POS-UM-001 | Cashier and manager manual | 0.1 | Draft (to approve before the first shop goes live) | Public | en, fr | — | `02-applications/pos/ZEB-POS-UM-001-user-manual.md`, `.fr.md` |
 | ZEB-POS-ERR-001 | Error catalogue (including offline synchronization) | — | Planned (with the POS move onto the platform) | Internal | en | — | — |
 | ZEB-POS-SOP-001 | Opening a store for the day | — | Planned | Public | fr, en | — | — |
 

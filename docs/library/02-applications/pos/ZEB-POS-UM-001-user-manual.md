@@ -1,0 +1,333 @@
+---
+id: ZEB-POS-UM-001
+title: "Zebron POS: Cashier and manager manual"
+application: Zebron POS
+type: User manual
+version: 0.1
+status: Draft
+owner: Zebron platform team
+approved_by:
+approved_on:
+created: 2026-12-05
+last_reviewed:
+next_review:
+classification: Public
+language: en
+---
+
+# Zebron POS: Cashier and manager manual
+
+## 1. Who this manual is for
+
+- **Cashiers**: people with the **Staff** role in your organization on Zebron.
+  You sell, take payments and print receipts.
+- **Managers**: people with the **Manager**, **Administrator** or **Owner**
+  role. You also set up the store, products and tills, check mobile money and
+  close the day.
+
+People with the **Member** role cannot use the POS.
+
+The French version of this manual is `ZEB-POS-UM-001-user-manual.fr.md`.
+
+## 2. What you can do
+
+Cashiers:
+
+- Sign in and open the till
+- Sell: scan, search, weigh, change quantities, remove lines
+- Take cash, MTN MoMo, Orange Money or a split payment
+- Print and reprint receipts
+- Keep selling without internet
+
+Managers, also:
+
+- Create the store and fill in its details
+- Add and import products
+- Name each till and set up the printer
+- Check mobile money payments
+- Read the journal
+- Close the day (cash count and Z report)
+
+## 3. Before you start
+
+- **A Zebron account** (email and password) with the right role in your
+  organization. An owner or administrator sets roles in Zebron:
+  **organization → Settings**.
+- **Zebron POS switched on** for your organization. The owner requests it in
+  Zebron (**Contract & Billing → Applications → Zebron POS → Request**) and
+  Zebron approves it.
+- **A computer or tablet with Chrome** at the till. A barcode scanner and an
+  Epson TM-T20IV receipt printer are recommended, but not required.
+- **Internet to sign in the first time.** After that, the till keeps working
+  without internet.
+
+> Have an accountant confirm the VAT rate, which products are exempt and what
+> your receipts must show before you sell to customers.
+
+## 4. Opening Zebron POS
+
+1. In Zebron, open your organization's **Zebron POS** page and click
+   **Open Zebron POS**. Or go straight to **https://zebron-pos-app.web.app**.
+2. Sign in with your **Zebron email and password**, then click **Sign in**.
+3. Choose your **organization** (if you belong to several), then your
+   **store**.
+4. The first time on a till computer, open Chrome's menu (**⋮**) and choose
+   **Install**. Zebron POS then opens like an app, full screen, and works
+   offline.
+
+**You should see:** the till, with the scan field ready. The top bar shows the
+store, the page, the connection, the language, the till name, your name,
+**Sign out** and **⋮**.
+
+The till remembers its store: the next person only signs in.
+
+> **If something goes wrong:**
+>
+> - "Zebron POS is not switched on for this organization." The owner must
+>   request Zebron POS in Zebron (Contract & Billing).
+> - "Your Zebron account has no organization where you can use Zebron POS."
+>   Ask your manager for the **Staff** or **Manager** role in Zebron.
+> - "Your Zebron roles are not on this sign-in yet." Open Zebron once, then
+>   sign out of the POS and sign in again.
+> - "No store yet. Ask a manager to open Zebron POS and create one." A
+>   manager must create the store first (chapter 10).
+
+## 5. Moving between pages
+
+Click **⋮** at the far right of the top bar. Cashiers see **Till** and
+**Settings**. Managers also see **Products**, **Journal**, **Mobile money** and
+**Close the day**.
+
+To switch language, click **EN** or **FR** in the top bar. Each till
+remembers its language.
+
+## 6. Selling
+
+1. **Scan** the product's barcode. The scanner types the code and adds the
+   product.
+   - No scanner? Type the **PLU** (short product code) and press **Enter**.
+   - Or type at least two letters of the **name** and pick it from the list.
+   - Or tap a product under **Quick keys**.
+2. Scanning the same product again adds **1** to its quantity.
+3. **Products sold by the kg** ask for the **Weight (kg)**: type it and click
+   **Add**.
+4. To change a line: **−** and **+** change the quantity; tap the quantity to
+   type a new one; **×** removes the line.
+5. Check the **Total**. Under it you see the exempt items, the taxable items
+   and the VAT included.
+
+**You should see:** each line with its quantity, price and a tax letter:
+**T** (VAT included) or **E** (exempt basic foodstuff).
+
+> **If something goes wrong:** "Unknown barcode: …" with a beep means the
+> product is not in the store's products. Search it by name, or ask a manager
+> to add it.
+
+To stop a sale, click **Cancel sale** and confirm. Cancelled sales and removed
+lines are recorded in the manager's **Journal**.
+
+## 7. Taking payment
+
+Click **Cash**, **MTN MoMo**, **Orange Money** or **Split payment**.
+
+**Cash**
+
+1. Type the **Amount received**, or tap a bill button.
+2. The **Change due** is shown.
+3. Click **Complete sale**, then give the change.
+
+**MTN MoMo or Orange Money**
+
+1. The customer pays from their phone.
+2. Type the **Transaction reference (from the SMS)** the customer receives.
+3. Click **Complete sale**.
+
+**Split payment** (part cash, part mobile money)
+
+1. Choose the first method, type its **Amount** (and reference for mobile
+   money), then click **Add payment**.
+2. Repeat until **Remaining** is 0, then click **Complete sale**.
+
+**You should see:** "Sale completed. Change: …" (or "Sale completed."). The
+receipt prints, and for cash the drawer opens.
+
+> **If something goes wrong:**
+>
+> - "Not enough: … still to pay." The amount received is less than the
+>   total.
+> - "Enter the transaction reference." Mobile money needs the reference from
+>   the SMS.
+
+> Mobile money is **recorded** at the till, not confirmed by MTN or Orange.
+> Only complete the sale once the customer shows the confirmation SMS. A
+> manager checks each payment against the operator's statement (chapter 12).
+
+## 8. Receipts
+
+Each receipt has a number such as **DLA001-C1-000042**: the store code, the
+till name and the till's own count. It also has a barcode of that number.
+
+- **Reprint last receipt** prints the last sale again. Reprints are recorded
+  in the journal.
+- Without the Epson printer set up, the browser's print dialog opens instead.
+
+> **If something goes wrong:** "Printing failed: …". Check that the printer is
+> on, has paper and is connected, then click **Reprint last receipt**. The sale
+> is saved even if the receipt did not print.
+
+## 9. Working without internet
+
+You can keep selling when the internet stops. The top bar shows:
+
+| Top bar | Meaning |
+| --- | --- |
+| **Online · synced** | Every sale is on the server |
+| **Online · syncing …** | Sales are being sent |
+| **Offline · … sales to sync** | No internet; the sales are kept on this till |
+
+Every sale is first saved on the till itself, then sent automatically when the
+internet returns, even after closing the browser or restarting the computer.
+A sale is never counted twice.
+
+Click the count in the top bar to open **Unsent sales**:
+
+- **Check and send now** sends again any sale the server does not have.
+- **Export** saves a file of the unsent sales. Keep it as a last resort.
+
+> **If something goes wrong:** a sale shown in red, "Refused by the server:
+> …". Ask the manager to sign in on this till and click **Check and send now**.
+> If it still fails, click **Export**, keep the file and contact Zebron
+> support. Do not clear the browser's data on a till with unsent sales.
+
+## 10. Setting up the store (managers)
+
+**Create the store** (once)
+
+1. Sign in, choose the organization, type a **New store name** and click
+   **Create store**.
+
+**Store details**: **⋮ → Settings**
+
+1. Fill in the **Store name**, **Store code** (it starts every receipt number,
+   for example `DLA001`), **Address**, **Phone**, **NIU (taxpayer number)**,
+   **RCCM**, **VAT rate (%)**, **Receipt footer** and **Receipt language**.
+2. Click **Save**.
+
+**Each till**: on the till itself, **⋮ → Settings → This till**
+
+1. Give it its own **Register name**, for example `C1`, `C2`. The name is part
+   of every receipt number, so two tills must never share a name.
+2. Click **Save**.
+
+## 11. Products (managers)
+
+A new store has no products: add them before the first sale.
+Open **⋮ → Products**.
+
+**One product**
+
+1. Click **New product**.
+2. Fill in the **Barcode** and/or **PLU**, the **Name** and the
+   **Price (FCFA, VAT incl.)**.
+3. Choose **VAT …% (taxable)** or **Exempt (basic foodstuff)**.
+4. Choose **Sold by**: **the unit** or **the kg**.
+5. Fill in the **Stock** and **Low stock at**. Tick **Show on quick keys** for
+   products sold without a barcode, such as bread.
+6. Click **Save**.
+
+**Many products**: click **Import CSV** and choose a file with the columns
+`barcode,plu,name,price,taxable,unit,stock,lowStock,quickKey`. Use commas or
+semicolons; `taxable` is yes or no; `unit` is unit or kg. Importing again
+updates products with the same barcode (or PLU).
+
+Every sale lowers the stock. Products at or under their low-stock level show
+**Low**.
+
+> **If something goes wrong:** "Another product already uses this barcode."
+> Search the existing product and edit it instead.
+
+## 12. Checking mobile money (managers)
+
+Open **⋮ → Mobile money**, choose the **Day**, and compare each payment with
+your MTN MoMo or Orange Money statement. Mark each one **Verified** or
+**Disputed**. Follow up any disputed payment with the cashier and the operator.
+
+## 13. The journal (managers)
+
+**⋮ → Journal** shows the day's sales and till events: **Sales**,
+**Cancelled sales**, **Removed from sales** and **Reprints**, **By cashier**
+and minute by minute. Filter by till or cashier, or tick
+**Only cancels, removals and reprints**. Sales made offline appear once the
+till has sent them.
+
+## 14. Closing the day (managers)
+
+Close **each till**, on that till, at the end of the day.
+
+1. Open **⋮ → Close the day**. Check the day's figures.
+2. Type the **Opening float** (the cash put in the drawer in the morning; 0 if
+   none).
+3. Count the drawer and type the **Cash counted in the drawer**.
+4. The page shows **The cash is right**, **Cash missing** (red) or
+   **Cash over** (orange), with the amount.
+5. Add a **Note** if there is an explanation, then click **Close the day** and
+   confirm.
+6. The **Z report** prints. Sign it and keep it. **Print the Z report** prints
+   it again later.
+
+> **A close can never be changed or deleted.** Count carefully first.
+
+To close a day someone forgot, choose that date in **Day**.
+
+## 15. The receipt printer (managers)
+
+1. Connect the Epson TM-T20IV to the store's router with a network cable and
+   give it a fixed IP address (ask your technician).
+2. Plug the cash drawer into the printer's drawer port.
+3. On the till: **⋮ → Settings → This till**. Tick
+   **Print with the Epson printer over the network**, type the
+   **Epson printer IP address**, keep **Use HTTPS (port 8043)** ticked, and
+   tick **Open the cash drawer for cash sales**.
+4. In Chrome, open `https://<printer IP address>` once and accept the
+   printer's certificate.
+5. Click **Print a test receipt**.
+
+**You should see:** "Test receipt printed."
+
+## 16. Questions people ask
+
+**The scanner types somewhere else.**
+Click once on the till screen: the scan field takes the keys again. The
+scanner must be in keyboard mode with Enter after each scan.
+
+**The internet is down. Can I still sell?**
+Yes. Keep selling; the sales are sent when the internet returns.
+
+**A customer wants a copy of the receipt.**
+If it was the last sale, click **Reprint last receipt**.
+
+**I changed someone's role in Zebron, but the till still shows the old one.**
+The till picks it up the next time it is online, within an hour. Signing out
+and in again applies it at once.
+
+**Can two tills share a name?**
+No. Each till needs its own name, or receipt numbers would clash.
+
+## 17. Getting help
+
+1. Ask your manager.
+2. Read the help articles in Zebron (**Knowledge Center**: "Zebron POS",
+   "Zebron POS: closing the day").
+3. Contact Zebron support: **Help & Support** on zebron.org (zebron.org/support). Send a screenshot,
+   the message and its error ID if it has one, the till name and the time.
+
+## 18. Related documents
+
+- ZEB-POS-SOP-001 Opening a store for the day (planned)
+- ZEB-POS-ERR-001 Error catalogue (planned)
+
+## Revision history
+
+| Version | Date | Author | Change |
+| --- | --- | --- | --- |
+| 0.1 | 2026-12-05 | Zebron platform team (written with Claude) | First draft, from the POS app (English and French texts) and the Knowledge Center articles |
