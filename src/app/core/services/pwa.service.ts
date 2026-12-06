@@ -6,6 +6,7 @@ import { filter } from 'rxjs';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { InstallInstructionsDialogComponent } from '../../shared/components/app-status/install-instructions-dialog.component';
+import { MISSING_CODE_TRIES, nextMissingCodeTry } from './missing-code-recovery';
 
 /** Chrome / Edge / Samsung Internet "install this site" event (not in TypeScript's DOM types). */
 interface BeforeInstallPromptEvent extends Event {
@@ -38,8 +39,6 @@ const RETURN_CHECK_MS = 30 * 60 * 1000;
 /** sessionStorage key: when the last reload for missing page code happened. */
 const MISSING_CODE_RELOAD_KEY = 'zb-missing-code-reload';
 
-/** At most one such reload per minute. */
-const MISSING_CODE_RELOAD_GAP_MS = 60_000;
 
 /** Errors browsers give when a lazily loaded page file can't be loaded. */
 export const MISSING_CODE_ERROR =
@@ -130,28 +129,51 @@ export class PwaService {
    * A page's code could not be loaded. Page code is stored on the device only
    * once a page is opened (ngsw-config.json, group "pages"), so a copy of
    * Zebron still on an older version can ask for a file a newer deployment
-   * has replaced. Switch to the newest version and open the address again,
-   * at most once a minute (so a real outage doesn't loop). With no
-   * connection there is nothing to fetch, so nothing is done.
+   * has replaced. Within a minute (MISSING_CODE_RELOAD_GAP_MS):
+   *
+   * 1. switch to the newest version and open the address again;
+   * 2. if the page still fails (the update could not be fetched, or wasn't
+   *    ready), remove the service worker and open the address again straight
+   *    from the server; Zebron registers the service worker again, new
+   *    version included;
+   * 3. if it still fails, stop (a real outage must not loop) and show the
+   *    "needs to reload" notice instead of an empty page.
+   *
+   * With no connection there is nothing to fetch, so nothing is done.
    */
   async recoverFromMissingCode(url?: string): Promise<void> {
     if (!this.browser || !navigator.onLine) return;
-    try {
-      const last = Number(sessionStorage.getItem(MISSING_CODE_RELOAD_KEY) ?? 0);
-      if (Date.now() - last < MISSING_CODE_RELOAD_GAP_MS) return;
-      sessionStorage.setItem(MISSING_CODE_RELOAD_KEY, String(Date.now()));
-    } catch {
-      // Storage blocked: still try once.
+    const target = url ?? document.location.href;
+    const tries = this.countMissingCodeTry();
+    if (tries > MISSING_CODE_TRIES) {
+      this.needsReload.set(true);
+      return;
     }
     try {
-      if (this.swUpdate.isEnabled) {
-        await this.swUpdate.checkForUpdate();
-        await this.swUpdate.activateUpdate();
+      if (tries === 1) {
+        if (this.swUpdate.isEnabled) {
+          await this.swUpdate.checkForUpdate();
+          await this.swUpdate.activateUpdate();
+        }
+      } else if ('serviceWorker' in navigator) {
+        const registrations = await navigator.serviceWorker.getRegistrations();
+        await Promise.all(registrations.map((registration) => registration.unregister()));
       }
     } catch {
       // No newer version, or the check failed: reloading still fetches fresh files.
     } finally {
-      document.location.assign(url ?? document.location.href);
+      document.location.assign(target);
+    }
+  }
+
+  /** This tab's try at recovering (missing-code-recovery.ts); 1 when storage is blocked. */
+  private countMissingCodeTry(): number {
+    try {
+      const next = nextMissingCodeTry(sessionStorage.getItem(MISSING_CODE_RELOAD_KEY), Date.now());
+      sessionStorage.setItem(MISSING_CODE_RELOAD_KEY, next.stored);
+      return next.tries;
+    } catch {
+      return 1;
     }
   }
 
