@@ -200,7 +200,9 @@ built as in the architecture above.
 - Domain and branding of the Cameroon front door; addresses of the
   applications (for example `pos.<domain>`)
 - ~~Region of the POS database~~: decided 5 Dec 2026, europe-west9 (Paris)
-- Legal assessment of data residency (Law No. 2024/017) before real customers
+- Legal assessment of data residency (Law No. 2024/017) before real customers;
+  regions, dedicated databases and privacy tools are proposed in
+  [DATA-TENANCY-PLAN.md](DATA-TENANCY-PLAN.md)
 - Address of the POS before the domain is chosen (a Firebase Hosting site in
   the platform project, for example `zebron-pos.web.app`)
 - Per-store products (planned) or one catalogue per organization
