@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.6
+version: 1.7
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -162,6 +162,12 @@ each, 100 documents, 500 MB in all).
   Each message's ⋮ has **Copy text**, **Forward**, **Delete for me** and
   **Delete for everyone**. **Message settings** chooses who can start a chat
   with you and lists the people you blocked (**⋮ → Block** in a chat).
+- **Professional profile**: on your Community profile, **Edit professional
+  profile** adds a headline, what you are open to (jobs, freelance work,
+  partnerships, mentoring), experience, education, skills, languages,
+  portfolio links, interests and the Zebron certificates to show (members see
+  them as **Verified**). Only signed-in members see it. The profile shows how
+  complete it is and what to add next.
 - Community works offline: posts, comments and reactions show **Waiting to
   send** and go out when the connection returns. Signing out deletes anything
   still waiting.
@@ -259,4 +265,5 @@ ticket at `/support`.
 | 1.4 | 2026-12-06 | Zebron platform team (written with Claude) | §3: visitors in Cameroon open Zebron Cameroon; Zebron international link |
 | 1.5 | 2026-12-06 | Zebron platform team (written with Claude) | §3, §11: your country's resources and blog posts first; other countries labelled |
 | 1.6 | 2026-12-06 | Zebron platform team (written with Claude) | §3: the Cameroon home page presents every product line (Explore, For businesses, Help and contact) |
+| 1.7 | 2026-12-06 | Zebron platform team (written with Claude) | §9: the professional profile |
 | 1.1 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |

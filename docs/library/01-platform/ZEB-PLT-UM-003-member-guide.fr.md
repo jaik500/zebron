@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.6
+version: 1.7
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -180,6 +180,13 @@ fichiers PDF, EPUB, Word (.docx), texte et Markdown, visibles par vous seul
   **Delete for me** et **Delete for everyone**. **Message settings** choisit qui
   peut vous écrire et liste les personnes bloquées (**⋮ → Block** dans une
   discussion).
+- **Profil professionnel** : sur votre profil Communauté, **Modifier le
+  profil professionnel** ajoute un titre professionnel, ce à quoi vous êtes
+  ouvert (emplois, missions en freelance, partenariats, mentorat), votre
+  expérience, votre formation, vos compétences, vos langues, des liens vers
+  vos réalisations, vos centres d’intérêt et les certificats Zebron à afficher
+  (les membres les voient comme **Vérifié**). Seuls les membres connectés le
+  voient. Le profil indique son niveau de complétude et la prochaine étape.
 - La communauté fonctionne hors connexion : publications, commentaires et
   réactions affichent **Waiting to send** et partent au retour de la
   connexion. Se déconnecter supprime ce qui attend encore.
@@ -284,4 +291,5 @@ sinon ouvrez une demande sur `/support`.
 | 1.4 | 2026-12-06 | Zebron platform team (rédigé avec Claude) | §3 : les visiteurs au Cameroun arrivent sur Zebron Cameroun ; lien Zebron international |
 | 1.5 | 2026-12-06 | Zebron platform team (rédigé avec Claude) | §3, §11 : ressources et articles de votre pays d’abord ; autres pays signalés |
 | 1.6 | 2026-12-06 | Zebron platform team (rédigé avec Claude) | §3 : la page d’accueil pour le Cameroun présente toutes les lignes de produits (Explorer, Entreprises, Aide et contact) |
+| 1.7 | 2026-12-06 | Zebron platform team (rédigé avec Claude) | §9 : le profil professionnel |
 | 1.1 | 2026-12-06 | Zebron owner | Approuvé (« Yes, approve them ») |

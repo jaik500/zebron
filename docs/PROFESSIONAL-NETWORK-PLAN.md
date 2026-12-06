@@ -81,7 +81,7 @@ from **service listings** on.
 Goal: a Cameroonian professional has a reason to make a profile and come
 back.
 
-- [ ] **1a Professional profile.** Extend `communityProfiles/{uid}` with
+- [x] **1a Professional profile** (6 Dec 2026, staging; course certificates only, certifications later; `about` is the existing `bio`). Extend `communityProfiles/{uid}` with
       `headline`, `about`, `experience[]` (title, organization name or
       `organizationId`, place, start, end, description), `education[]`,
       `skills[]` (normalised names), `languages[]` (language, level),
