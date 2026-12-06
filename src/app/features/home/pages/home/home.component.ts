@@ -318,20 +318,6 @@ interface HomeStat {
         <section class="relative z-10 -mt-8 px-5 sm:px-6 lg:px-8">
           <div appReveal class="reveal-group mx-auto grid gap-px overflow-hidden rounded-2xl border border-gray-200 bg-gray-200 shadow-lg" [class]="statsGridClass()">
             @for (stat of stats(); track stat.label; let last = $last) {
-              <!-- Visitors in Cameroon: the Resources card is the Cameroon front door (/cm). -->
-              @if (stat.label === 'statResources' && inCameroon()) {
-                <a routerLink="/cm" class="group flex items-center gap-3 bg-white px-4 py-4 transition hover:bg-[#F2FAFA] sm:px-5">
-                  <span aria-hidden="true" class="flex h-10 w-10 shrink-0 overflow-hidden rounded-xl ring-1 ring-black/5">
-                    <span class="flex-1 bg-[#007A5E]"></span>
-                    <span class="flex flex-1 items-center justify-center bg-[#CE1126] text-[11px] leading-none text-[#FCD116]">★</span>
-                    <span class="flex-1 bg-[#FCD116]"></span>
-                  </span>
-                  <span class="min-w-0">
-                    <span class="block truncate text-base font-extrabold leading-tight text-[#032D42] sm:text-lg">{{ t().cameroonCardTitle }}</span>
-                    <span class="block truncate text-xs font-medium text-gray-500">{{ t().cameroonCardText }}</span>
-                  </span>
-                </a>
-              } @else {
               <!-- An odd last number fills the row on phones (two columns), so no grey gap shows. -->
               <a [routerLink]="stat.route" class="group flex items-center gap-3 bg-white px-4 py-4 transition hover:bg-[#F2FAFA] sm:px-5" [class]="last && stats().length % 2 === 1 ? 'col-span-2 md:col-span-1' : ''">
                 <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#E5F4F4] text-[#007979] transition group-hover:bg-[#007979] group-hover:text-white">
@@ -342,7 +328,6 @@ interface HomeStat {
                   <span class="block truncate text-xs font-medium text-gray-500">{{ t()[stat.label] }}</span>
                 </span>
               </a>
-              }
             }
           </div>
         </section>
@@ -662,6 +647,36 @@ interface HomeStat {
           </div>
         </section>
       }
+
+      <!-- =========================================================
+           ZEBRON AROUND THE WORLD: a quiet row for everyone, so the
+           global page stays global (visitors in Cameroon are sent to
+           /cm by cameroonFrontDoorGuard). Add a link per country.
+           ========================================================= -->
+
+      <section class="border-t border-gray-100 bg-white" aria-labelledby="home-world-title">
+        <div class="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-6 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+          <div class="flex items-center gap-3">
+            <mat-icon aria-hidden="true" class="!h-5 !w-5 shrink-0 !text-[20px] text-[#007979]">public</mat-icon>
+            <p class="text-sm text-gray-600">
+              <span id="home-world-title" class="font-semibold text-[#032D42]">{{ t().worldTitle }}</span>
+              <span class="hidden sm:inline"> · </span><br class="sm:hidden" />{{ t().worldText }}
+            </p>
+          </div>
+          <a
+            routerLink="/cm"
+            class="group inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-gray-200 py-1 pl-1 pr-3 text-sm font-semibold text-[#032D42] transition hover:border-[#007979] hover:text-[#007979]"
+          >
+            <span aria-hidden="true" class="flex h-5 w-7 overflow-hidden rounded-full">
+              <span class="flex-1 bg-[#007A5E]"></span>
+              <span class="flex-1 bg-[#CE1126]"></span>
+              <span class="flex-1 bg-[#FCD116]"></span>
+            </span>
+            {{ t().worldCameroon }}
+            <mat-icon aria-hidden="true" class="!m-0 !h-4 !w-4 !text-[16px] transition-transform group-hover:translate-x-0.5">arrow_forward</mat-icon>
+          </a>
+        </div>
+      </section>
 
       <!-- =========================================================
            ORGANIZATION CTA (the Support Zebron band sits inside it on purpose)

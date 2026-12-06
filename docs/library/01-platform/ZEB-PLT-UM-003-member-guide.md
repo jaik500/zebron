@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.3
+version: 1.4
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -51,6 +51,9 @@ administrator manual). The French version of this guide is
   Signed in, your choice follows you to every device.
 - **In Cameroon?** **zebron.org/cm** is Zebron's home page for Cameroon, in
   French, with the applications for businesses and **Register my organization**.
+  When your country is Cameroon, zebron.org (and **Home**) opens it for you;
+  **Zebron international** at the top takes you to the international home page
+  for the rest of your visit.
 
 ## 4. Finding your way
 
@@ -244,4 +247,5 @@ ticket at `/support`.
 | 1.1 | 2026-12-06 | Zebron platform team (written with Claude) | §12: a zoomed-in phone screen goes back to normal size after 20 seconds without movement |
 | 1.2 | 2026-12-06 | Zebron platform team (written with Claude) | §3: the Cameroon home page, zebron.org/cm |
 | 1.3 | 2026-12-06 | Zebron platform team (written with Claude) | §12: Country dropdown in the phone bottom bar's ⋯ menu |
+| 1.4 | 2026-12-06 | Zebron platform team (written with Claude) | §3: visitors in Cameroon open Zebron Cameroon; Zebron international link |
 | 1.1 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |

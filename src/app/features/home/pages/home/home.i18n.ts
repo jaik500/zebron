@@ -108,8 +108,9 @@ const EN = {
   supportTitle: 'Help make resources easier to find.',
   supportText: 'Your support helps Zebron connect people with trusted resources, organizations, services, and opportunities.',
 
-  cameroonCardTitle: 'Zebron Cameroon',
-  cameroonCardText: 'Tools for your business',
+  worldTitle: 'Zebron around the world',
+  worldText: 'Zebron also has a home for Cameroon, with tools for businesses.',
+  worldCameroon: 'Zebron Cameroon',
   seoTitle: 'Zebron | Discover Resources, Jobs & Opportunities',
   seoDescription: 'Zebron helps you discover resources, organizations, jobs, training, and opportunities in one place. Explore what is available and find your next opportunity.',
 } as const;
@@ -220,8 +221,9 @@ const FR: HomeText = {
   supportTitle: 'Aidez-nous à rendre les ressources plus faciles à trouver.',
   supportText: 'Votre soutien aide Zebron à mettre les gens en relation avec des ressources, des organisations, des services et des opportunités de confiance.',
 
-  cameroonCardTitle: 'Zebron Cameroun',
-  cameroonCardText: 'Les outils de votre entreprise',
+  worldTitle: 'Zebron dans le monde',
+  worldText: 'Zebron a aussi un espace pour le Cameroun, avec des outils pour les entreprises.',
+  worldCameroon: 'Zebron Cameroun',
   seoTitle: 'Zebron | Ressources, emplois et opportunités',
   seoDescription: 'Zebron vous aide à découvrir des ressources, des organisations, des emplois, des formations et des opportunités au même endroit. Explorez ce qui est disponible et trouvez votre prochaine opportunité.',
 };

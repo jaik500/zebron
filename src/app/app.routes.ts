@@ -17,6 +17,7 @@ import { legacyJobSearch } from './features/jobs/job-search-params';
 import { jobResolver } from './features/jobs/resolvers/job.resolver';
 import { publicBlogFeedResolver, publicBlogPostResolver } from './features/blog/blog-public.resolvers';
 import { publicCourseCatalogResolver, publicCourseResolver } from './features/courses/course-public.resolvers';
+import { cameroonFrontDoorGuard } from './core/country/cameroon-front-door.guard';
 export const routes: Routes = [
     // =====================================================
     // PUBLIC
@@ -27,6 +28,8 @@ export const routes: Routes = [
     {
         path: '',
         pathMatch: 'full',
+        // Visitors in Cameroon go to Zebron Cameroon (/cm), unless they chose the global page.
+        canActivate: [cameroonFrontDoorGuard],
         loadComponent: () => import('./features/home/pages/home/home.component').then((m) => m.HomeComponent),
     },
     // -----------------------------------------------------

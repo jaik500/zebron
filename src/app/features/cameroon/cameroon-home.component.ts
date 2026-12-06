@@ -1,5 +1,5 @@
 import { Component, computed, effect, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 
 import { AuthService } from '../../core/services/auth.service';
@@ -61,10 +61,21 @@ const MADE_FOR: { icon: string; title: keyof CameroonHomeText; text: keyof Camer
         </div>
 
         <div class="relative mx-auto max-w-6xl px-5 py-14 sm:px-6 sm:py-20 lg:px-8">
-          <p class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#12BFC3]">
-            <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-[16px]">location_on</mat-icon>
-            {{ t().eyebrow }}
-          </p>
+          <div class="flex flex-wrap items-center justify-between gap-3">
+            <p class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#12BFC3]">
+              <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-[16px]">location_on</mat-icon>
+              {{ t().eyebrow }}
+            </p>
+            <!-- The global home page; it stays for this visit (cameroonFrontDoorGuard). -->
+            <a
+              href="/"
+              (click)="goGlobal($event)"
+              class="inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-xs font-semibold text-white/75 transition hover:bg-white/10 hover:text-white"
+            >
+              <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-[16px]">public</mat-icon>
+              {{ t().globalLink }}
+            </a>
+          </div>
           <h1 class="mt-5 max-w-3xl text-3xl font-black leading-tight sm:text-5xl">{{ t().heroTitle }}</h1>
           <p class="mt-5 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">{{ t().heroText }}</p>
 
@@ -194,6 +205,8 @@ export class CameroonHomeComponent {
   private readonly localization = inject(LocalizationService);
   private readonly auth = inject(AuthService);
   private readonly seo = inject(SeoService);
+  private readonly country = inject(CountryService);
+  private readonly router = inject(Router);
 
   protected readonly apps = APPS;
   protected readonly steps = STEPS;
@@ -207,7 +220,7 @@ export class CameroonHomeComponent {
   constructor() {
     // Visitors who come in here are in Cameroon and read French, for this
     // visit, unless they chose otherwise themselves.
-    inject(CountryService).useForVisit('CM');
+    this.country.useForVisit('CM');
     this.localization.useLanguageForVisit('fr');
 
     effect(() => {
@@ -227,5 +240,13 @@ export class CameroonHomeComponent {
         },
       });
     });
+  }
+
+  /** "Zebron international": the global home page, kept for this visit. */
+  protected goGlobal(event: MouseEvent): void {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.button !== 0) return;
+    event.preventDefault();
+    this.country.stayOnGlobalHome();
+    void this.router.navigateByUrl('/');
   }
 }

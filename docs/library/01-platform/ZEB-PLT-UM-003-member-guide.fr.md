@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.3
+version: 1.4
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -57,7 +57,9 @@ guide est `ZEB-PLT-UM-003-member-guide.md`.
   appareils.
 - **Au Cameroun ?** **zebron.org/cm** est la page d’accueil de Zebron pour le
   Cameroun, en français, avec les applications pour les entreprises et
-  **Inscrire mon organisation**.
+  **Inscrire mon organisation**. Quand votre pays est le Cameroun, zebron.org
+  (et **Accueil**) l’ouvre pour vous ; **Zebron international** en haut de la
+  page mène à l’accueil international pour le reste de votre visite.
 
 ## 4. S’y retrouver
 
@@ -270,4 +272,5 @@ sinon ouvrez une demande sur `/support`.
 | 1.1 | 2026-12-06 | Zebron platform team (rédigé avec Claude) | §12 : un écran de téléphone agrandi reprend sa taille normale après 20 secondes sans mouvement |
 | 1.2 | 2026-12-06 | Zebron platform team (rédigé avec Claude) | §3 : la page d’accueil pour le Cameroun, zebron.org/cm |
 | 1.3 | 2026-12-06 | Zebron platform team (rédigé avec Claude) | §12 : liste Pays dans le menu ⋯ de la barre du bas sur téléphone |
+| 1.4 | 2026-12-06 | Zebron platform team (rédigé avec Claude) | §3 : les visiteurs au Cameroun arrivent sur Zebron Cameroun ; lien Zebron international |
 | 1.1 | 2026-12-06 | Zebron owner | Approuvé (« Yes, approve them ») |

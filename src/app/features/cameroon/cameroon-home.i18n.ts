@@ -10,6 +10,7 @@ const FR = {
   heroText: 'Caisse, rendez-vous en ligne, messagerie et formation de votre équipe : des applications simples pour les commerces, salons, écoles et cliniques du Cameroun. En français et en anglais, avec vos montants en FCFA.',
   apply: 'Inscrire mon organisation',
   signIn: 'Se connecter',
+  globalLink: 'Zebron international',
   mySpace: 'Mon espace',
   heroNote: 'La demande se fait en ligne en quelques minutes. Zebron l’examine et active vos applications.',
 
@@ -72,6 +73,7 @@ const EN: CameroonHomeText = {
   heroText: 'Point of sale, online booking, email and team training: simple applications for shops, salons, schools and clinics in Cameroon. In French and English, with your amounts in FCFA.',
   apply: 'Register my organization',
   signIn: 'Sign in',
+  globalLink: 'Zebron international',
   mySpace: 'My workspace',
   heroNote: 'You apply online in a few minutes. Zebron reviews it and switches on your applications.',
 

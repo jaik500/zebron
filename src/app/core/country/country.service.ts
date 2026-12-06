@@ -38,6 +38,9 @@ export type CountrySource = 'profile' | 'device' | 'ip' | 'timeZone' | 'default'
  *
  * Search engines and other robots always get the United States.
  */
+/** sessionStorage: the visitor in Cameroon chose the global home page for this visit. */
+const STAY_GLOBAL_KEY = 'zebron.stayGlobal';
+
 @Injectable({ providedIn: 'root' })
 export class CountryService {
   private readonly state = signal<CountryCode>(DEFAULT_COUNTRY);
@@ -88,8 +91,30 @@ export class CountryService {
    * one themselves. Not saved, so the next visit starts as usual.
    */
   useForVisit(code: CountryCode): void {
-    if (!isCountryCode(code) || this.chosen()) return;
+    // Already this country (for example from the IP address): keep where it came from.
+    if (!isCountryCode(code) || this.chosen() || this.state() === code) return;
     this.use(code, 'frontDoor');
+  }
+
+  /**
+   * The visitor in Cameroon chose "Zebron international" on /cm: the global
+   * home page stays for this visit (cameroonFrontDoorGuard), in this tab.
+   */
+  stayOnGlobalHome(): void {
+    try {
+      sessionStorage.setItem(STAY_GLOBAL_KEY, '1');
+    } catch {
+      // Storage blocked: the guard sends them to /cm again.
+    }
+  }
+
+  /** The visitor chose the global home page during this visit. */
+  staysOnGlobalHome(): boolean {
+    try {
+      return typeof sessionStorage !== 'undefined' && sessionStorage.getItem(STAY_GLOBAL_KEY) === '1';
+    } catch {
+      return false;
+    }
   }
 
   /**
