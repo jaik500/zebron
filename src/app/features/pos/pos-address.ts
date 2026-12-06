@@ -5,11 +5,11 @@ import { ZEBRON_ENVIRONMENT } from '../../core/environment/environments';
  * project (repository zebron-pos; Firestore database "zebron-pos").
  *
  *   staging     https://zebron-pos-staging.web.app
- *   production  none yet: the page shows "not available yet"
+ *   production  https://zebron-pos-app.web.app
  */
 const POS_URLS: Record<string, string | null> = {
   staging: 'https://zebron-pos-staging.web.app',
-  production: null,
+  production: 'https://zebron-pos-app.web.app',
 };
 
 export const POS_URL: string | null = POS_URLS[ZEBRON_ENVIRONMENT.name] ?? null;
