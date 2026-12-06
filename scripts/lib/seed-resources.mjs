@@ -17,7 +17,9 @@
  * refreshed with: node scripts/export-resources-registry.mjs
  */
 import { initializeApp, applicationDefault } from "firebase-admin/app";
-import { getFirestore, FieldValue, Timestamp } from "firebase-admin/firestore";
+import { getFirestore, Firestore, FieldValue, Timestamp } from "firebase-admin/firestore";
+import { execSync } from "node:child_process";
+import { createRequire } from "node:module";
 
 export const PROJECT_ID = process.env.GCLOUD_PROJECT || "zebron-2b49f";
 export const AUTHOR = "zebron-platform";
@@ -121,6 +123,7 @@ export const APPOINTMENT = { alwaysAvailable: false, byAppointment: true };
 
 export const EN = ["English"];
 export const EN_ES = ["English", "Spanish"];
+export const FR_EN = ["French", "English"];
 
 // ============================================================
 
@@ -219,14 +222,14 @@ export async function seedResources({ resources, label }) {
   const RETYPE = args.has("--retype");
   const ALLOW_DUPLICATES = args.has("--allow-duplicates");
 
-  initializeApp({ credential: applicationDefault(), projectId: PROJECT_ID });
-  const db = getFirestore();
+  const db = PROJECT_ID === "zebron-staging" ? stagingFirestore() : productionFirestore();
 
   // ---------- checks on the batch itself ----------
   const seen = { slug: new Map(), name: new Map(), url: new Map() };
   for (const item of resources) {
     if (!CATEGORIES[item.topic]) throw new Error(`${item.slug}: unknown topic ${item.topic}`);
     if (!TYPES[item.type]) throw new Error(`${item.slug}: unknown type ${item.type}`);
+    if (item.country && !["US", "CM", "WORLD"].includes(item.country)) throw new Error(`${item.slug}: country must be US, CM or WORLD`);
     for (const key of ["website", "applyUrl", "sourceUrl"]) {
       if (item[key] && !/^https:\/\/\S+\.\S+/.test(item[key])) throw new Error(`${item.slug}: ${key} must start with https://`);
     }
@@ -317,9 +320,13 @@ export async function seedResources({ resources, label }) {
   const locationCache = new Map();
   async function resolveLocation(location) {
     if (!location) return "";
-    const key = `${location.address.toLowerCase()}|${location.zipCode}`;
+    // Places outside the United States often have no ZIP code: those are matched on address and city.
+    const zip = location.zipCode ?? "";
+    const key = `${location.address.toLowerCase()}|${zip}|${zip ? "" : location.city.toLowerCase()}`;
     if (locationCache.has(key)) return locationCache.get(key);
-    const snapshot = await db.collection("locations").where("zipCode", "==", location.zipCode).get();
+    const snapshot = zip
+      ? await db.collection("locations").where("zipCode", "==", zip).get()
+      : await db.collection("locations").where("city", "==", location.city).get();
     const found = snapshot.docs.find((doc) => (doc.get("address") ?? "").trim().toLowerCase() === location.address.toLowerCase());
     let id;
     if (found) {
@@ -327,11 +334,11 @@ export async function seedResources({ resources, label }) {
     } else {
       const ref = db.collection("locations").doc();
       id = ref.id;
-      console.log(`  location  create  ${location.address}, ${location.city}, ${location.state} ${location.zipCode}`);
+      console.log(`  location  create  ${[location.address, location.city, location.state, zip, location.country].filter(Boolean).join(", ")}`);
       if (APPLY) {
         await ref.set({
           ...location,
-          country: "United States",
+          country: location.country ?? "United States",
           createdAt: FieldValue.serverTimestamp(),
           updatedAt: FieldValue.serverTimestamp(),
         });
@@ -437,6 +444,8 @@ export async function seedResources({ resources, label }) {
       languages: item.languages ?? [],
       serviceArea: item.serviceArea ?? "",
       sourceUrl: item.sourceUrl,
+      // 'US', 'CM' or 'WORLD' (resourceCountry); left out, the place's country or the United States.
+      ...(item.country ? { country: item.country } : {}),
       status: DRAFT ? "draft" : "published",
       verified: true,
       lastVerifiedAt: Timestamp.fromDate(item.verifiedOn ?? VERIFIED_ON),
@@ -464,6 +473,27 @@ export async function seedResources({ resources, label }) {
       ? "Done. Open Admin → Resources (/admin/resources) to review them, then refresh the registry: node scripts/export-resources-registry.mjs"
       : "Nothing written. Add --apply to write.",
   );
+}
+
+/** Production: the key file in GOOGLE_APPLICATION_CREDENTIALS. */
+function productionFirestore() {
+  initializeApp({ credential: applicationDefault(), projectId: PROJECT_ID });
+  return getFirestore();
+}
+
+/**
+ * Staging: signs in as the person running gcloud (who owns the staging
+ * project), since the production key has no access there. The token is only
+ * kept in memory. The auth library must be the copy google-gax loads, or the
+ * Firestore client silently sends no token.
+ */
+function stagingFirestore() {
+  const require = createRequire(import.meta.url);
+  const { OAuth2Client, GoogleAuth } = createRequire(require.resolve("google-gax"))("google-auth-library");
+  const token = execSync("gcloud auth print-access-token", { encoding: "utf8", shell: true }).trim();
+  const authClient = new OAuth2Client();
+  authClient.setCredentials({ access_token: token });
+  return new Firestore({ projectId: PROJECT_ID, auth: new GoogleAuth({ authClient, projectId: PROJECT_ID }) });
 }
 
 /** Run a batch script's main and exit non-zero on failure. */

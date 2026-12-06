@@ -10,6 +10,10 @@ export interface OpenState {
   open: boolean | null;
   /** "Open now · until 5:00 PM", "Opens at 9:00 AM", "Closed today"… */
   label: string;
+  /** The same in English with {time} left in, for the | t pipe ("Open now · until {time}"). */
+  text: string;
+  /** The time for {time}, written for the language ("5:00 PM", "17 h"). */
+  params?: { time: string };
 }
 
 const DAY_KEYS: (keyof Availability)[] = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
@@ -19,18 +23,31 @@ const minutes = (value: string | undefined): number | null => {
   return match ? Number(match[1]) * 60 + Number(match[2]) : null;
 };
 
-/** 540 → "9:00 AM". */
-export function clockLabel(total: number): string {
+/** 540 → "9:00 AM"; in French 540 → "9 h", 1050 → "17 h 30". */
+export function clockLabel(total: number, language = 'en'): string {
   const hours = Math.floor(total / 60) % 24;
-  return `${hours % 12 || 12}:${String(total % 60).padStart(2, '0')} ${hours >= 12 ? 'PM' : 'AM'}`;
+  const mins = String(total % 60).padStart(2, '0');
+  if (language.startsWith('fr')) return mins === '00' ? `${hours} h` : `${hours} h ${mins}`;
+  return `${hours % 12 || 12}:${mins} ${hours >= 12 ? 'PM' : 'AM'}`;
 }
 
-export function openState(availability: Availability | undefined, now = new Date()): OpenState {
+/** A state whose text has no time in it. */
+const fixed = (open: boolean | null, text: string): OpenState => ({ open, label: text, text });
+
+/** A state with a time: label in English, text and params for the | t pipe. */
+const timed = (open: boolean, text: string, total: number, language: string): OpenState => ({
+  open,
+  label: text.replace('{time}', clockLabel(total)),
+  text,
+  params: { time: clockLabel(total, language) },
+});
+
+export function openState(availability: Availability | undefined, now = new Date(), language = 'en'): OpenState {
   if (!availability) {
-    return { open: null, label: '' };
+    return fixed(null, '');
   }
   if (availability.alwaysAvailable) {
-    return { open: true, label: 'Open 24/7' };
+    return fixed(true, 'Open 24/7');
   }
 
   const today = availability[DAY_KEYS[now.getDay()]] as AvailabilityDay | undefined;
@@ -39,25 +56,25 @@ export function openState(availability: Availability | undefined, now = new Date
     return !!day?.open;
   });
   if (!hasHours) {
-    return { open: null, label: availability.byAppointment ? 'By appointment' : '' };
+    return fixed(null, availability.byAppointment ? 'By appointment' : '');
   }
   if (!today?.open) {
-    return { open: false, label: 'Closed today' };
+    return fixed(false, 'Closed today');
   }
 
   const opens = minutes(today.openTime);
   const closes = minutes(today.closeTime);
   if (opens === null || closes === null) {
-    return { open: null, label: 'Open today' };
+    return fixed(null, 'Open today');
   }
   const current = now.getHours() * 60 + now.getMinutes();
   // Closing after midnight (e.g. 6 PM – 2 AM) counts as the same evening.
   const closesAt = closes <= opens ? closes + 24 * 60 : closes;
   if (current >= opens && current < closesAt) {
-    return { open: true, label: `Open now · until ${clockLabel(closes)}` };
+    return timed(true, 'Open now · until {time}', closes, language);
   }
   if (current < opens) {
-    return { open: false, label: `Opens at ${clockLabel(opens)}` };
+    return timed(false, 'Opens at {time}', opens, language);
   }
-  return { open: false, label: 'Closed now' };
+  return fixed(false, 'Closed now');
 }

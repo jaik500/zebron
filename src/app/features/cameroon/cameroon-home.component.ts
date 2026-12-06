@@ -40,8 +40,7 @@ interface ProductLine {
 const LINES: ProductLine[] = [
   { key: 'business', icon: 'storefront', title: 'lineBusinessTitle', text: 'lineBusinessText', section: 'entreprises', stat: 'business' },
   { key: 'jobs', icon: 'work', title: 'lineJobsTitle', text: 'lineJobsText', link: '/jobs', stat: 'jobs' },
-  // "cameroun" in the search puts Cameroonian resources first (countryInSearch), whatever the visitor's country.
-  { key: 'resources', icon: 'volunteer_activism', title: 'lineResourcesTitle', text: 'lineResourcesText', link: '/resources', queryParams: { q: 'cameroun' }, stat: 'resources' },
+  { key: 'resources', icon: 'volunteer_activism', title: 'lineResourcesTitle', text: 'lineResourcesText', link: '/cm/ressources', stat: 'resources' },
   { key: 'learning', icon: 'school', title: 'lineLearningTitle', text: 'lineLearningText', link: '/courses' },
   { key: 'news', icon: 'article', title: 'lineNewsTitle', text: 'lineNewsText', link: '/blog' },
   { key: 'community', icon: 'forum', title: 'lineCommunityTitle', text: 'lineCommunityText', link: '/community' },

@@ -1,4 +1,4 @@
-import { Component, computed, input } from '@angular/core';
+import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 
 import { MatIconModule } from '@angular/material/icon';
@@ -10,6 +10,8 @@ import { BootcampFieldsComponent } from '../../../bootcamps/bootcamp-fields.comp
 import { openState } from '../../resource-hours';
 import { resourceKind } from '../../resource-kinds';
 import { FilterValueDirective } from '../../../../shared/list-filter';
+import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
+import { I18nService } from '../../../../core/i18n/i18n.service';
 
 /**
  * A resource in the directory: kind icon, name, category, open now, a short
@@ -23,7 +25,8 @@ import { FilterValueDirective } from '../../../../shared/list-filter';
   selector: 'app-resource-card',
   standalone: true,
   // Values get Show matching / Filter out buttons when the page provides a ListFilter.
-  imports: [RouterLink, MatIconModule, BootcampFieldsComponent, FilterValueDirective],
+  // Its text is translated (| t, core/i18n/fr/resources.ts): the Cameroon page (/cm/ressources) uses it in French.
+  imports: [RouterLink, MatIconModule, BootcampFieldsComponent, FilterValueDirective, TranslatePipe],
   host: { class: 'block' },
   template: `
     <article
@@ -40,22 +43,22 @@ import { FilterValueDirective } from '../../../../shared/list-filter';
               {{ resource().name }}
             </a>
             @if (resource().verified) {
-              <mat-icon class="!h-4 !w-4 align-[-3px] !text-base text-green-600" aria-label="Verified">check_circle</mat-icon>
+              <mat-icon class="!h-4 !w-4 align-[-3px] !text-base text-green-600" [attr.aria-label]="'Verified' | t">check_circle</mat-icon>
             }
           </h2>
           <p class="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs">
             @if (category()) {
               <span class="truncate font-medium text-gray-500" [zbFilterValue]="{ field: 'category', fieldLabel: 'Category', value: category()!.name }">{{ category()!.name }}</span>
             }
-            @if (hours().label) {
+            @if (hours().text) {
               <span class="font-semibold {{ hours().open === true ? 'text-green-700' : hours().open === false ? 'text-red-600' : 'text-gray-500' }}">
-                {{ hours().label }}
+                {{ hours().text | t: hours().params }}
               </span>
             }
           </p>
         </div>
         @if (resource().featured) {
-          <span class="shrink-0 rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800">Featured</span>
+          <span class="shrink-0 rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800">{{ 'Featured' | t }}</span>
         }
       </div>
 
@@ -73,7 +76,7 @@ import { FilterValueDirective } from '../../../../shared/list-filter';
         @if (resource().cost?.free) {
           <span class="inline-flex h-6 items-center gap-1 rounded-full bg-green-50 px-2 text-xs font-semibold leading-none text-green-700 ring-1 ring-inset ring-green-200" [zbFilterValue]="{ field: 'free', fieldLabel: 'Cost', value: 'yes', valueLabel: 'Free' }">
             <mat-icon class="!h-3.5 !w-3.5 !text-[14px] !leading-none" aria-hidden="true">savings</mat-icon>
-            Free
+            {{ 'Free' | t }}
           </span>
         } @else if (resource().cost?.description) {
           <span class="inline-flex h-6 max-w-full items-center gap-1 rounded-full bg-gray-50 px-2 text-xs font-medium leading-none text-gray-700 ring-1 ring-inset ring-gray-200">
@@ -91,7 +94,7 @@ import { FilterValueDirective } from '../../../../shared/list-filter';
         @if (resource().online) {
           <span class="inline-flex h-6 items-center gap-1 rounded-full bg-sky-50 px-2 text-xs font-medium leading-none text-sky-700 ring-1 ring-inset ring-sky-200" [zbFilterValue]="{ field: 'online', fieldLabel: 'Online', value: 'yes', valueLabel: 'Online' }">
             <mat-icon class="!h-3.5 !w-3.5 !text-[14px] !leading-none" aria-hidden="true">language</mat-icon>
-            Online
+            {{ 'Online' | t }}
           </span>
         }
         @if (place()) {
@@ -110,11 +113,11 @@ import { FilterValueDirective } from '../../../../shared/list-filter';
               [href]="action.href"
               [attr.target]="action.external ? '_blank' : null"
               [attr.rel]="action.external ? 'noopener noreferrer' : null"
-              [attr.aria-label]="action.label + ': ' + resource().name"
+              [attr.aria-label]="(action.label | t) + ': ' + resource().name"
               class="inline-flex h-9 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-lg border border-gray-200 px-2 text-sm font-semibold text-[#007979] transition hover:border-[#007979] hover:bg-[#E8F4F4] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#007979]/50"
             >
               <mat-icon class="!h-[18px] !w-[18px] shrink-0 !text-[18px] !leading-none" aria-hidden="true">{{ action.icon }}</mat-icon>
-              <span class="truncate">{{ action.label }}</span>
+              <span class="truncate">{{ action.label | t }}</span>
             </a>
           }
         </div>
@@ -137,7 +140,8 @@ export class ResourceCardComponent {
   protected readonly kind = computed(() => resourceKind(this.category()));
 
   /** Open now / closed, from the opening hours. */
-  protected readonly hours = computed(() => openState(this.resource().availability));
+  private readonly i18n = inject(I18nService);
+  protected readonly hours = computed(() => openState(this.resource().availability, new Date(), this.i18n.language()));
 
   /** Call, Directions and Website, when the resource has them. */
   protected readonly actions = computed(() => {

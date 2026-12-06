@@ -39,6 +39,16 @@ export const routes: Routes = [
         path: 'cm',
         loadComponent: () => import('./features/cameroon/cameroon-home.component').then((m) => m.CameroonHomeComponent),
     },
+    {
+        // Resources in Cameroon: the types, then the resources (French first).
+        path: 'cm/ressources',
+        canActivate: [featureGuard],
+        data: {
+            featureKey: 'resources',
+        },
+        loadComponent: () => import('./features/cameroon/cameroon-resources.component').then((m) => m.CameroonResourcesComponent),
+    },
+    { path: 'cm/resources', redirectTo: 'cm/ressources', pathMatch: 'full' },
     { path: 'cameroun', redirectTo: 'cm', pathMatch: 'full' },
     { path: 'cameroon', redirectTo: 'cm', pathMatch: 'full' },
     // -----------------------------------------------------
