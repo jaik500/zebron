@@ -13,6 +13,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatIconModule } from '@angular/material/icon';
 import { MatInputModule } from '@angular/material/input';
+import { MatMenuModule } from '@angular/material/menu';
 import { MatSelectModule } from '@angular/material/select';
 import { httpsCallable } from 'firebase/functions';
 
@@ -102,27 +103,37 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
     MatFormFieldModule,
     MatIconModule,
     MatInputModule,
+    MatMenuModule,
     MatSelectModule,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="min-h-screen bg-gray-50 pt-16">
       <header class="border-b border-white/10 bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f]">
-        <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+        <!-- Title and buttons stay on one line; on phones the PDF button is the icon alone, at the top right. -->
+        <div class="mx-auto flex max-w-7xl items-start justify-between gap-3 px-4 py-3 sm:items-center sm:px-6 lg:px-8">
           <div class="min-w-0">
             <h1 class="text-2xl font-bold text-white">{{ 'Contract & Billing' | t }}</h1>
             <p class="text-sm text-white/80">{{ 'Your agreement with Zebron, applications and requests.' | t }}</p>
           </div>
 
-          <div class="flex flex-wrap gap-2">
+          <div class="flex shrink-0 gap-2">
             <a mat-stroked-button class="zb-back-nav !border-white/40 !text-white" [routerLink]="['/partner/org', organizationId, 'settings']">
               <mat-icon>arrow_back</mat-icon>
               {{ 'Administration' | t }}
             </a>
 
-            <button mat-flat-button type="button" class="!bg-white !text-[#007979]" [disabled]="!overview()" (click)="downloadPdf()">
-              <mat-icon>picture_as_pdf</mat-icon>
-              {{ 'Download PDF' | t }}
+            <button
+              mat-flat-button
+              type="button"
+              class="!bg-white !text-[#007979] max-sm:!h-10 max-sm:!w-10 max-sm:!min-w-0 max-sm:!rounded-full max-sm:!p-0"
+              [disabled]="!overview()"
+              [attr.aria-label]="'Download PDF' | t"
+              [title]="'Download PDF' | t"
+              (click)="downloadPdf()"
+            >
+              <mat-icon class="max-sm:!m-0">picture_as_pdf</mat-icon>
+              <span class="hidden sm:inline">{{ 'Download PDF' | t }}</span>
             </button>
           </div>
         </div>
@@ -432,6 +443,37 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
                         </ul>
                       }
                     </div>
+
+                    <!-- Phones: Suspend, Resume and Retire are in this menu instead of buttons. -->
+                    @if (hasStatusActions(app)) {
+                      <button
+                        mat-icon-button
+                        type="button"
+                        class="-mr-2 -mt-2 ml-auto shrink-0 sm:!hidden"
+                        [matMenuTriggerFor]="appMenu"
+                        [attr.aria-label]="'More actions for {0}' | t: [(app.name | t)]"
+                        [title]="'More actions' | t"
+                      >
+                        <mat-icon>more_vert</mat-icon>
+                      </button>
+                      <mat-menu #appMenu="matMenu" xPosition="before">
+                        @if (app.status === 'active') {
+                          <button mat-menu-item type="button" (click)="openForm('suspend_application', app.id)">
+                            <mat-icon>pause_circle</mat-icon>
+                            <span>{{ 'Suspend' | t }}</span>
+                          </button>
+                        } @else {
+                          <button mat-menu-item type="button" (click)="openForm('resume_application', app.id)">
+                            <mat-icon>play_circle</mat-icon>
+                            <span>{{ 'Resume' | t }}</span>
+                          </button>
+                        }
+                        <button mat-menu-item type="button" (click)="openForm('retire_application', app.id)">
+                          <mat-icon>remove_circle</mat-icon>
+                          <span>{{ 'Retire' | t }}</span>
+                        </button>
+                      </mat-menu>
+                    }
                   </div>
 
                   @if (app.isParent) {
@@ -444,7 +486,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
                       </div>
                     }
                   } @else if (data.viewer.canRequest && !app.openRequest && data.contract.status !== 'terminated') {
-                    <div class="flex shrink-0 flex-wrap gap-2 sm:justify-end">
+                    <div class="flex shrink-0 flex-wrap gap-2 sm:justify-end {{ hasStatusActions(app) ? 'max-sm:hidden' : '' }}">
                       @switch (app.status) {
                         @case ('active') {
                           <button mat-stroked-button type="button" (click)="openForm('suspend_application', app.id)">
@@ -904,6 +946,19 @@ export class OrganizationContractComponent implements OnInit {
   });
 
   private static readonly OWNED = ['active', 'suspended', 'provisioning', 'selected'];
+
+  /** Whether a (non-Learning) app row offers Suspend/Resume and Retire: on phones they sit in its ⋮ menu. */
+  protected hasStatusActions(app: ApplicationRow): boolean {
+    const data = this.overview();
+    return (
+      !!data &&
+      !app.isParent &&
+      data.viewer.canRequest &&
+      !app.openRequest &&
+      data.contract.status !== 'terminated' &&
+      (app.status === 'active' || app.status === 'suspended')
+    );
+  }
 
   protected canRequestMore(app: ApplicationRow): boolean {
     return app.capabilities.some((item) => !OrganizationContractComponent.OWNED.includes(item.status));

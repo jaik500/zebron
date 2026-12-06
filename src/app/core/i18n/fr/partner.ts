@@ -678,6 +678,7 @@ export const FR_PARTNER: Readonly<Record<string, string>> = {
   "Send by email": "Envoyer par e-mail",
   "More options…": "Plus d’options…",
   "More actions": "Plus d’actions",
+  "More actions for {0}": "Plus d’actions pour {0}",
   "Reported — thank you": "Signalé — merci",
   "Report this article": "Signaler cet article",
   "Tell the people who look after this article what is wrong. Your report is private.": "Indiquez aux responsables de cet article ce qui ne va pas. Votre signalement est privé.",
