@@ -151,6 +151,25 @@ const CODING_LAB_PYTHON_POLICY = [
   "connect-src https://cdn.jsdelivr.net",
 ].join('; ');
 
+// TEMPORARY (staging check): which headers reach the server, to find a geo
+// header. Logs header names, and values only for geo-like names (never IPs,
+// cookies or tokens). Removed once checked.
+let headerProbeCount = 0;
+app.use((req, _res, next) => {
+  if (projectId === 'zebron-staging' && headerProbeCount < 30) {
+    headerProbeCount++;
+    const names = Object.keys(req.headers).sort();
+    const geo: Record<string, string> = {};
+    for (const name of names) {
+      if (/geo|country|region|city|appengine|latlong/i.test(name) && !/ip|forwarded/i.test(name)) {
+        geo[name] = String(req.headers[name]);
+      }
+    }
+    console.log('HEADER_PROBE', JSON.stringify({ path: req.path, names, geo }));
+  }
+  next();
+});
+
 app.use((_req, res, next) => {
   res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
   res.setHeader('X-Content-Type-Options', 'nosniff');
