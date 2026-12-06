@@ -43,6 +43,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-005 | 2026-12-05: Read next, visitor country, Contract & Billing on phones (articles 253–256) | `9998b1f` | Approved (written after the release) | Internal | `01-platform/release-notes/ZEB-PLT-RN-005-2026-12-05.md` |
 | ZEB-PLT-RN-006 | 2026-12-06: zoom reset on phones, platform manuals (articles 259) | `759c73c` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-006-2026-12-06.md` |
 | ZEB-PLT-RN-007 | 2026-12-06: Cameroon front door, job fixes (articles 260) | `0485061` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-007-2026-12-06.md` |
+| ZEB-PLT-RN-008 | 2026-12-06: monthly pay for jobs in Cameroon (articles 261) | `1fa4d6d` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-008-2026-12-06.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
