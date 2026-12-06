@@ -14,6 +14,14 @@ import {
 
 const STORAGE_KEY = 'zebron.country';
 
+/**
+ * The last IP country the server sent (a country code, never the address).
+ * The installed app's service worker serves its saved page without the
+ * server's <meta> tag, so later visits use this. It is not a choice: the
+ * person's own choice (STORAGE_KEY) always comes first.
+ */
+const IP_STORAGE_KEY = 'zebron.ipCountry';
+
 /** Where the visitor's country came from. */
 export type CountrySource = 'profile' | 'device' | 'ip' | 'timeZone' | 'default';
 
@@ -108,7 +116,16 @@ export class CountryService {
 
   private ipCountry(): CountryCode | null {
     const value = this.document?.querySelector?.(`meta[name="${IP_COUNTRY_META}"]`)?.getAttribute('content');
-    return isCountryCode(value) ? value : null;
+    try {
+      if (isCountryCode(value)) {
+        localStorage.setItem(IP_STORAGE_KEY, value);
+        return value;
+      }
+      const remembered = localStorage.getItem(IP_STORAGE_KEY);
+      return isCountryCode(remembered) ? remembered : null;
+    } catch {
+      return isCountryCode(value) ? value : null;
+    }
   }
 
   private browserTimeZone(): string | null {

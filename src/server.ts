@@ -892,8 +892,12 @@ app.use(
  * their country (CountryService). App Hosting passes the visitor's address
  * in X-Fah-Client-Ip (no country header reaches the server); it is looked
  * up in the list bundled with the server (src/server/ip-country.ts) and
- * never stored or logged. Search engines and other robots get none, so
- * they keep seeing the United States pages.
+ * never stored or logged. Search engines and other robots keep seeing
+ * the United States pages: their addresses are in the United States
+ * (Googlebot, Bingbot, Applebot) or in no country Zebron serves. On App
+ * Hosting the User-Agent reaching the server is replaced by "Google"
+ * (checked on staging, December 2026), so the robot test below only works
+ * where the real User-Agent arrives (locally, Cloud Run directly).
  */
 const ROBOTS =
   /bot|crawl|spider|slurp|mediapartners|google-inspectiontool|googleother|feedfetcher|lighthouse|pagespeed|headlesschrome|bingpreview|yandex|baidu|duckduck|facebookexternalhit|facebot|meta-externalagent|linkedin|whatsapp|telegram|discord|slack|embedly|curl\/|wget\/|python-requests|axios\/|node-fetch/i;
