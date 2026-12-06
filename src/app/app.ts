@@ -35,6 +35,8 @@ import { SeoService } from './core/services/seo.service';
 import { resetZoomWhenIdle } from './core/services/idle-zoom-reset';
 import { ChatCallPanelComponent } from './features/community/chat/components/chat-call-panel/chat-call-panel.component';
 
+import { isKidsRoute } from './features/kids/kids-games';
+
 @Component({
   selector: 'app-root',
   standalone: true,
@@ -220,8 +222,9 @@ export class App {
     return /^\/book\//.test(url);
   }
 
+  /** Messages pages, and the kids games (no chat for children: docs/KIDS-GAMES-PLAN.md). */
   private isChatRoute(url: string): boolean {
-    return /\/community\/chat(?:[/?#]|$)/.test(url);
+    return /\/community\/chat(?:[/?#]|$)/.test(url) || isKidsRoute(url);
   }
 
   private organizationIdFrom(url: string): string | null {

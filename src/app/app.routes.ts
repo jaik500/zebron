@@ -50,6 +50,33 @@ export const routes: Routes = [
     },
     { path: 'cm/resources', redirectTo: 'cm/ressources', pathMatch: 'full' },
     { path: 'cameroun', redirectTo: 'cm', pathMatch: 'full' },
+    // -----------------------------------------------------
+    // ZEBRON KIDS: educational games (no account, nothing sent;
+    // docs/KIDS-GAMES-PLAN.md). /kids follows the site language,
+    // /cm/jeux is French first. Game addresses: kids-games.ts.
+    // -----------------------------------------------------
+    {
+        path: 'kids',
+        data: { title: 'Zebron | Kids games', kidsArea: 'kids' },
+        loadComponent: () => import('./features/kids/kids-home.component').then((m) => m.KidsHomeComponent),
+    },
+    {
+        path: 'kids/:game',
+        data: { title: 'Zebron | Kids games', kidsArea: 'kids' },
+        loadComponent: () => import('./features/kids/kids-game.component').then((m) => m.KidsGameComponent),
+    },
+    {
+        path: 'cm/jeux',
+        data: { title: 'Zebron | Jeux', kidsArea: 'cm' },
+        loadComponent: () => import('./features/kids/kids-home.component').then((m) => m.KidsHomeComponent),
+    },
+    {
+        path: 'cm/jeux/:game',
+        data: { title: 'Zebron | Jeux', kidsArea: 'cm' },
+        loadComponent: () => import('./features/kids/kids-game.component').then((m) => m.KidsGameComponent),
+    },
+    { path: 'jeux', redirectTo: 'cm/jeux', pathMatch: 'full' },
+    { path: 'games', redirectTo: 'kids', pathMatch: 'full' },
     { path: 'cameroon', redirectTo: 'cm', pathMatch: 'full' },
     // -----------------------------------------------------
     // LOGIN

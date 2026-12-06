@@ -1,0 +1,101 @@
+/**
+ * Text of the Zebron Kids pages (/kids, /cm/jeux). French and English; the
+ * questions themselves are in kids-games.ts. Short words, for children and
+ * the adults with them.
+ */
+import { KidsAges, KidsGameKey, KidsLanguage } from './kids-games';
+
+const FR = {
+  eyebrow: 'Jeux Zebron',
+  title: 'Apprendre en jouant',
+  intro: 'Des petits jeux gratuits pour compter, lire et découvrir le Cameroun. En français et en anglais, sur le téléphone, même sans connexion.',
+  promiseNoAccount: 'Sans compte',
+  promiseNoAds: 'Sans publicité',
+  promiseNothingSent: 'Rien n’est envoyé',
+  ages: { '4-7': '4 à 7 ans', '8-12': '8 à 12 ans' } as Record<KidsAges, string>,
+  agesTitle: { '4-7': 'Pour les petits', '8-12': 'Pour les grands' } as Record<KidsAges, string>,
+  games: {
+    count: { title: 'Compte les fruits', text: 'Combien de mangues ? Compte et touche le bon nombre.' },
+    letters: { title: 'La première lettre', text: 'Regarde l’image et trouve la lettre qui manque au début du mot.' },
+    cameroon: { title: 'Tour du Cameroun', text: 'Les 10 régions et leurs capitales, le drapeau, les langues et le mont Cameroun.' },
+  } as Record<KidsGameKey, { title: string; text: string }>,
+  play: 'Jouer',
+  best: 'Meilleur score',
+  starsLabel: '{n} étoile(s) sur 3',
+
+  parentsTitle: 'Pour les parents et les enseignants',
+  parentsText: 'Ces jeux ne demandent ni compte, ni nom, ni âge. Il n’y a ni publicité, ni discussion, ni traceur. Les étoiles gagnées restent seulement sur cet appareil.',
+  clearStars: 'Effacer mes étoiles',
+  starsCleared: 'Les étoiles de cet appareil sont effacées.',
+  otherLanguage: 'Play in English',
+
+  question: 'Question {n} sur {total}',
+  right: 'Bravo !',
+  rightAnswerIs: 'Bravo ! C’est {answer}.',
+  tryAgain: 'Essaie encore !',
+  next: 'Suivant',
+  seeScore: 'Voir mon score',
+  doneTitle: 'Bien joué !',
+  doneText: 'Tu as trouvé {score} réponses sur {total} du premier coup.',
+  newBest: 'Nouveau record !',
+  playAgain: 'Rejouer',
+  otherGames: 'Autres jeux',
+  backToGames: 'Tous les jeux',
+  progressLabel: 'Progression',
+
+  seoTitle: 'Jeux éducatifs pour enfants | Zebron',
+  seoDescription: 'Jeux gratuits pour les enfants de 4 à 12 ans : compter, les lettres, les régions du Cameroun. En français et en anglais, sans compte, sans publicité.',
+};
+
+export type KidsText = typeof FR;
+
+const EN: KidsText = {
+  eyebrow: 'Zebron Kids',
+  title: 'Learn by playing',
+  intro: 'Small free games to count, read and discover Cameroon. In English and French, on the phone, even without a connection.',
+  promiseNoAccount: 'No account',
+  promiseNoAds: 'No ads',
+  promiseNothingSent: 'Nothing is sent',
+  ages: { '4-7': 'Ages 4 to 7', '8-12': 'Ages 8 to 12' },
+  agesTitle: { '4-7': 'For little ones', '8-12': 'For big kids' },
+  games: {
+    count: { title: 'Count the fruit', text: 'How many mangoes? Count and tap the right number.' },
+    letters: { title: 'First letter', text: 'Look at the picture and find the letter missing at the start of the word.' },
+    cameroon: { title: 'Cameroon tour', text: 'The 10 regions and their capitals, the flag, the languages and Mount Cameroon.' },
+  },
+  play: 'Play',
+  best: 'Best score',
+  starsLabel: '{n} star(s) out of 3',
+
+  parentsTitle: 'For parents and teachers',
+  parentsText: 'These games ask for no account, no name and no age. There are no ads, no chat and no trackers. The stars earned stay only on this device.',
+  clearStars: 'Clear my stars',
+  starsCleared: 'The stars on this device are cleared.',
+  otherLanguage: 'Jouer en français',
+
+  question: 'Question {n} of {total}',
+  right: 'Well done!',
+  rightAnswerIs: 'Well done! It is {answer}.',
+  tryAgain: 'Try again!',
+  next: 'Next',
+  seeScore: 'See my score',
+  doneTitle: 'Great job!',
+  doneText: 'You found {score} answers out of {total} on the first try.',
+  newBest: 'New best score!',
+  playAgain: 'Play again',
+  otherGames: 'Other games',
+  backToGames: 'All games',
+  progressLabel: 'Progress',
+
+  seoTitle: 'Educational games for kids | Zebron',
+  seoDescription: 'Free games for children aged 4 to 12: counting, letters, the regions of Cameroon. In English and French, no account, no ads.',
+};
+
+export function kidsText(language: KidsLanguage): KidsText {
+  return language === 'fr' ? FR : EN;
+}
+
+/** Fills {name} placeholders. */
+export function fill(text: string, values: Record<string, string | number>): string {
+  return text.replace(/\{(\w+)\}/g, (match, key: string) => (key in values ? String(values[key]) : match));
+}

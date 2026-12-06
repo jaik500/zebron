@@ -1,0 +1,246 @@
+import { describe, expect, it } from 'vitest';
+
+import {
+  CAMEROON_FACTS,
+  CAMEROON_REGIONS,
+  CHOICES_PER_ROUND,
+  COUNT_MAX,
+  KIDS_GAMES,
+  KidsGameKey,
+  KidsStorage,
+  LETTER_WORDS,
+  PROGRESS_KEY,
+  REGION_ROUNDS,
+  ROUNDS_PER_GAME,
+  clearProgress,
+  countChoices,
+  gameBySlug,
+  gamePath,
+  hideFirstLetter,
+  isKidsRoute,
+  kidsLanguage,
+  makeRounds,
+  readProgress,
+  recordScore,
+  shuffle,
+  starsFor,
+} from '../../src/app/features/kids/kids-games';
+
+/** A repeatable random number source (mulberry32). */
+function seeded(seed: number): () => number {
+  let a = seed;
+  return () => {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+function memoryStorage(initial: Record<string, string> = {}): KidsStorage & { data: Record<string, string> } {
+  const data = { ...initial };
+  return {
+    data,
+    getItem: (key) => data[key] ?? null,
+    setItem: (key, value) => {
+      data[key] = value;
+    },
+    removeItem: (key) => {
+      delete data[key];
+    },
+  };
+}
+
+const KEYS: KidsGameKey[] = ['count', 'letters', 'cameroon'];
+
+/** Zebron Kids games (/kids, /cm/jeux): rounds, addresses and on-device progress. */
+describe('Kids games', () => {
+  describe('every game', () => {
+    for (const key of KEYS) {
+      for (const language of ['fr', 'en'] as const) {
+        it(`${key} (${language}): 10 questions, 3 different choices, one of them right`, () => {
+          for (let seed = 1; seed <= 30; seed++) {
+            const rounds = makeRounds(key, language, seeded(seed));
+            expect(rounds).toHaveLength(ROUNDS_PER_GAME);
+            for (const round of rounds) {
+              expect(round.choices).toHaveLength(CHOICES_PER_ROUND);
+              expect(new Set(round.choices).size).toBe(CHOICES_PER_ROUND);
+              expect(round.choices).toContain(round.answer);
+              expect(round.prompt.trim()).not.toBe('');
+              expect(round.pictureLabel.trim()).not.toBe('');
+            }
+          }
+        });
+      }
+    }
+  });
+
+  describe('Count the fruit', () => {
+    it('shows as many pictures as the answer, from 1 to 10', () => {
+      for (let seed = 1; seed <= 50; seed++) {
+        for (const round of makeRounds('count', 'en', seeded(seed))) {
+          expect(round.pictureCount).toBe(Number(round.answer));
+          expect(round.pictureCount).toBeGreaterThanOrEqual(1);
+          expect(round.pictureCount).toBeLessThanOrEqual(COUNT_MAX);
+        }
+      }
+    });
+
+    it('never asks the same number twice in a row', () => {
+      for (let seed = 1; seed <= 50; seed++) {
+        const answers = makeRounds('count', 'fr', seeded(seed)).map((r) => r.answer);
+        answers.slice(1).forEach((answer, i) => expect(answer).not.toBe(answers[i]));
+      }
+    });
+
+    it('offers numbers close to the answer and within 1 to 10', () => {
+      for (const answer of [1, 2, 5, 9, 10]) {
+        const choices = countChoices(answer, seeded(answer));
+        expect(choices).toContain(answer);
+        for (const choice of choices) {
+          expect(choice).toBeGreaterThanOrEqual(1);
+          expect(choice).toBeLessThanOrEqual(COUNT_MAX);
+          expect(Math.abs(choice - answer)).toBeLessThanOrEqual(3);
+        }
+      }
+    });
+
+    it('asks in the child’s language', () => {
+      expect(makeRounds('count', 'fr', seeded(3))[0].prompt).toMatch(/^Combien de .+ \?$/);
+      expect(makeRounds('count', 'en', seeded(3))[0].prompt).toMatch(/^How many .+\?$/);
+    });
+  });
+
+  describe('First letter', () => {
+    it('has enough words, each starting with a plain letter, no word twice', () => {
+      for (const language of ['fr', 'en'] as const) {
+        const words = LETTER_WORDS[language];
+        expect(words.length).toBeGreaterThanOrEqual(ROUNDS_PER_GAME);
+        expect(new Set(words.map((w) => w.word)).size).toBe(words.length);
+        for (const { word } of words) expect(word[0]).toMatch(/^[a-z]$/);
+      }
+    });
+
+    it('asks for the first letter of the word, hidden in the word shown', () => {
+      for (let seed = 1; seed <= 20; seed++) {
+        const rounds = makeRounds('letters', 'fr', seeded(seed));
+        expect(new Set(rounds.map((r) => r.pictureLabel)).size).toBe(ROUNDS_PER_GAME);
+        for (const round of rounds) {
+          expect(round.answer).toBe(round.pictureLabel[0].toUpperCase());
+          expect(round.word).toBe(hideFirstLetter(round.pictureLabel));
+          expect(round.prompt).not.toContain(round.pictureLabel);
+          for (const choice of round.choices) expect(choice).toMatch(/^[A-Z]$/);
+        }
+      }
+    });
+
+    it('hides only the first letter', () => {
+      expect(hideFirstLetter('pomme')).toBe('_omme');
+      expect(hideFirstLetter('zèbre')).toBe('_èbre');
+    });
+  });
+
+  describe('Cameroon tour', () => {
+    it('knows the 10 regions and their capitals', () => {
+      expect(CAMEROON_REGIONS).toHaveLength(10);
+      const capitals = Object.fromEntries(CAMEROON_REGIONS.map((r) => [r.en, r.capital]));
+      expect(capitals).toMatchObject({
+        Centre: 'Yaoundé',
+        Littoral: 'Douala',
+        'North-West': 'Bamenda',
+        'South-West': 'Buea',
+        'Far North': 'Maroua',
+        Adamawa: 'Ngaoundéré',
+      });
+    });
+
+    it('mixes 6 region questions with 4 facts, never the same question twice', () => {
+      for (let seed = 1; seed <= 30; seed++) {
+        const rounds = makeRounds('cameroon', 'fr', seeded(seed));
+        expect(new Set(rounds.map((r) => r.prompt)).size).toBe(ROUNDS_PER_GAME);
+        expect(rounds.filter((r) => r.picture === '📍')).toHaveLength(REGION_ROUNDS);
+      }
+    });
+
+    it('every fact has the right answer among different choices in both languages', () => {
+      for (const fact of CAMEROON_FACTS) {
+        for (const text of [fact.fr, fact.en]) {
+          expect(new Set([text.answer, ...text.wrong]).size).toBe(3);
+        }
+      }
+    });
+
+    it('uses French grammar for the region names', () => {
+      const prompts = new Set<string>();
+      for (let seed = 1; seed <= 40; seed++) {
+        makeRounds('cameroon', 'fr', seeded(seed)).forEach((r) => prompts.add(r.prompt));
+      }
+      expect(prompts).toContain('Quelle ville est la capitale de la région du Littoral ?');
+      expect(prompts).toContain('Quelle ville est la capitale de la région de l’Extrême-Nord ?');
+    });
+  });
+
+  describe('language and addresses', () => {
+    it('plays in French only when French is chosen', () => {
+      expect(kidsLanguage('fr')).toBe('fr');
+      expect(kidsLanguage('fr-CM')).toBe('fr');
+      expect(kidsLanguage('en')).toBe('en');
+      expect(kidsLanguage(null)).toBe('en');
+    });
+
+    it('finds a game by its English or French address', () => {
+      expect(gameBySlug('count')?.key).toBe('count');
+      expect(gameBySlug('compter')?.key).toBe('count');
+      expect(gameBySlug('Cameroun')?.key).toBe('cameroon');
+      expect(gameBySlug('nope')).toBeUndefined();
+      const letters = KIDS_GAMES.find((g) => g.key === 'letters')!;
+      expect(gamePath(letters, 'kids')).toBe('/kids/letters');
+      expect(gamePath(letters, 'cm')).toBe('/cm/jeux/lettres');
+    });
+
+    it('recognises the kids pages (no help assistant there)', () => {
+      for (const url of ['/kids', '/kids/count', '/kids?x=1', '/cm/jeux', '/cm/jeux/compter']) {
+        expect(isKidsRoute(url)).toBe(true);
+      }
+      for (const url of ['/', '/cm', '/cm/ressources', '/kidsxyz', '/courses']) {
+        expect(isKidsRoute(url)).toBe(false);
+      }
+    });
+  });
+
+  describe('score and progress on the device', () => {
+    it('gives 0 to 3 stars', () => {
+      expect([0, 1, 5, 6, 8, 9, 10].map(starsFor)).toEqual([0, 1, 1, 2, 2, 3, 3]);
+    });
+
+    it('keeps only the best score of each game', () => {
+      const storage = memoryStorage();
+      expect(recordScore(storage, 'count', 6)).toEqual({ count: 6 });
+      expect(recordScore(storage, 'count', 4)).toEqual({ count: 6 });
+      expect(recordScore(storage, 'letters', 10)).toEqual({ count: 6, letters: 10 });
+      expect(readProgress(storage)).toEqual({ count: 6, letters: 10 });
+      expect(Object.keys(storage.data)).toEqual([PROGRESS_KEY]);
+    });
+
+    it('ignores damaged or foreign data, and clears', () => {
+      expect(readProgress(memoryStorage({ [PROGRESS_KEY]: 'not json' }))).toEqual({});
+      expect(readProgress(memoryStorage({ [PROGRESS_KEY]: '{"count":99,"letters":3,"name":"Ada"}' }))).toEqual({ letters: 3 });
+      expect(readProgress(null)).toEqual({});
+      const storage = memoryStorage({ [PROGRESS_KEY]: '{"count":5}' });
+      clearProgress(storage);
+      expect(readProgress(storage)).toEqual({});
+    });
+
+    it('keeps working when storage refuses to save', () => {
+      const storage = memoryStorage();
+      storage.setItem = () => {
+        throw new Error('QuotaExceededError');
+      };
+      expect(recordScore(storage, 'cameroon', 7)).toEqual({ cameroon: 7 });
+    });
+  });
+
+  it('shuffle keeps every item', () => {
+    expect(shuffle([1, 2, 3, 4, 5], seeded(9)).sort()).toEqual([1, 2, 3, 4, 5]);
+  });
+});

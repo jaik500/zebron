@@ -1,0 +1,310 @@
+import { ChangeDetectionStrategy, Component, ElementRef, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { map } from 'rxjs';
+import { MatIconModule } from '@angular/material/icon';
+
+import { LocalizationService } from '../../core/services/localization.service';
+import { CountryService } from '../../core/country/country.service';
+import { SeoService } from '../../core/services/seo.service';
+import {
+  KidsArea,
+  KidsRound,
+  ROUNDS_PER_GAME,
+  gameBySlug,
+  gamePath,
+  kidsHomePath,
+  kidsLanguage,
+  makeRounds,
+  readProgress,
+  recordScore,
+  starsFor,
+} from './kids-games';
+import { fill, kidsText } from './kids-games.i18n';
+import { deviceStorage } from './kids-home.component';
+
+/**
+ * One Zebron Kids game (/kids/:game, /cm/jeux/:game): 10 questions, three
+ * big answer buttons. A wrong answer only says "Try again"; the score counts
+ * answers right on the first try. No timer, no sound, nothing sent: the best
+ * score is kept on this device (kids-games.ts). Rendered in the browser
+ * (each game is random).
+ */
+@Component({
+  selector: 'app-kids-game',
+  imports: [RouterLink, MatIconModule],
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  template: `
+    <div class="mt-16 min-h-[calc(100vh-4rem)] bg-[#FFFBEF]">
+      @if (game(); as g) {
+        <div class="zb-page max-w-3xl py-4 sm:py-6">
+          <!-- Top bar: back to the games, title, question number -->
+          <div class="flex items-center justify-between gap-3">
+            <a
+              [routerLink]="homePath"
+              class="inline-flex min-h-11 items-center gap-1 rounded-full px-2 text-sm font-bold text-[#007979] hover:bg-white hover:underline"
+            >
+              <mat-icon aria-hidden="true">arrow_back</mat-icon>
+              {{ t().backToGames }}
+            </a>
+            @if (!finished()) {
+              <p class="text-sm font-bold text-slate-600">{{ questionLabel() }}</p>
+            }
+          </div>
+          <h1 class="mt-2 flex items-center gap-2 text-2xl font-black text-[#032D42] sm:text-3xl">
+            <span aria-hidden="true">{{ g.emoji }}</span>
+            {{ t().games[g.key].title }}
+          </h1>
+
+          <!-- Progress: one dot per question (green right first try, yellow right later) -->
+          <ol class="mt-3 flex gap-1.5" [attr.aria-label]="t().progressLabel">
+            @for (result of results(); track $index) {
+              <li
+                class="h-2.5 flex-1 rounded-full"
+                [class.bg-emerald-500]="result === 'first'"
+                [class.bg-amber-400]="result === 'later'"
+                [class.bg-slate-700]="result === 'current'"
+                [class.bg-slate-200]="result === 'todo'"
+              ></li>
+            }
+          </ol>
+
+          @if (!finished()) {
+            @if (round(); as r) {
+              <section class="mt-5 rounded-3xl border-2 border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+                <h2 class="text-center text-xl font-black leading-snug text-[#032D42] sm:text-2xl">{{ r.prompt }}</h2>
+
+                <!-- The picture: repeated for counting, once otherwise -->
+                <div
+                  class="mx-auto mt-4 flex max-w-md flex-wrap items-center justify-center gap-2 sm:gap-3"
+                  role="img"
+                  [attr.aria-label]="r.pictureLabel"
+                >
+                  @for (i of pictureSlots(); track i) {
+                    <span aria-hidden="true" class="leading-none" [class.text-5xl]="r.pictureCount > 1" [class.text-7xl]="r.pictureCount === 1">{{ r.picture }}</span>
+                  }
+                </div>
+                @if (r.word) {
+                  <p class="mt-4 text-center text-4xl font-black tracking-[0.2em] text-[#032D42]" aria-hidden="true">{{ r.word }}</p>
+                }
+
+                <!-- The answers -->
+                <div class="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                  @for (choice of r.choices; track choice) {
+                    <button
+                      type="button"
+                      (click)="answer(choice)"
+                      [disabled]="solved() || wrong().includes(choice)"
+                      class="flex min-h-16 items-center justify-center gap-2 rounded-2xl border-2 px-4 py-3 text-center font-black transition"
+                      [class.text-3xl]="r.choices[0].length <= 2"
+                      [class.text-lg]="r.choices[0].length > 2"
+                      [class.border-teal-700]="!isWrong(choice) && !isRight(choice)"
+                      [class.bg-white]="!isWrong(choice) && !isRight(choice)"
+                      [class.text-slate-900]="!isWrong(choice) && !isRight(choice)"
+                      [class.hover:bg-teal-50]="!solved() && !isWrong(choice)"
+                      [class.border-emerald-600]="isRight(choice)"
+                      [class.bg-emerald-50]="isRight(choice)"
+                      [class.text-emerald-800]="isRight(choice)"
+                      [class.border-slate-200]="isWrong(choice)"
+                      [class.bg-slate-100]="isWrong(choice)"
+                      [class.text-slate-400]="isWrong(choice)"
+                    >
+                      @if (isRight(choice)) {
+                        <mat-icon aria-hidden="true">check_circle</mat-icon>
+                      } @else if (isWrong(choice)) {
+                        <mat-icon aria-hidden="true">close</mat-icon>
+                      }
+                      <span class="min-w-0">{{ choice }}</span>
+                    </button>
+                  }
+                </div>
+
+                <!-- Feedback (read by screen readers) and Next -->
+                <div class="mt-5 flex min-h-14 flex-wrap items-center justify-center gap-4">
+                  <p class="text-xl font-black" [class.text-emerald-700]="solved()" [class.text-amber-700]="!solved()" aria-live="polite">
+                    {{ feedback() }}
+                  </p>
+                  @if (solved()) {
+                    <button
+                      #nextButton
+                      type="button"
+                      (click)="next()"
+                      class="inline-flex min-h-14 items-center gap-2 rounded-full bg-[#032D42] px-6 text-lg font-bold text-white transition hover:bg-[#007979]"
+                    >
+                      {{ index() + 1 < rounds().length ? t().next : t().seeScore }}
+                      <mat-icon aria-hidden="true">arrow_forward</mat-icon>
+                    </button>
+                  }
+                </div>
+              </section>
+            }
+          } @else {
+            <!-- End of the game -->
+            <section class="mt-5 rounded-3xl border-2 border-slate-200 bg-white p-6 text-center shadow-sm sm:p-8" aria-live="polite">
+              <p class="text-6xl" aria-hidden="true">🎉</p>
+              <h2 class="mt-3 text-3xl font-black text-[#032D42]">{{ t().doneTitle }}</h2>
+              <p class="mt-2 text-lg text-slate-700">{{ doneText() }}</p>
+              <p class="mt-4 flex justify-center" role="img" [attr.aria-label]="finalStarsLabel()">
+                @for (i of [0, 1, 2]; track i) {
+                  <mat-icon aria-hidden="true" class="!h-12 !w-12 !text-[48px]" [class.text-amber-500]="i < finalStars()" [class.text-slate-300]="i >= finalStars()">{{ i < finalStars() ? 'star' : 'star_border' }}</mat-icon>
+                }
+              </p>
+              @if (newBest()) {
+                <p class="mt-2 font-bold text-emerald-700">{{ t().newBest }}</p>
+              }
+              <div class="mt-6 flex flex-wrap justify-center gap-3">
+                <button
+                  type="button"
+                  (click)="start()"
+                  class="inline-flex min-h-14 items-center gap-2 rounded-full bg-[#007979] px-6 text-lg font-bold text-white transition hover:bg-[#032D42]"
+                >
+                  <mat-icon aria-hidden="true">replay</mat-icon>
+                  {{ t().playAgain }}
+                </button>
+                <a
+                  [routerLink]="homePath"
+                  class="inline-flex min-h-14 items-center gap-2 rounded-full border-2 border-[#007979] px-6 text-lg font-bold text-[#007979] transition hover:bg-[#E5F4F4]"
+                >
+                  <mat-icon aria-hidden="true">apps</mat-icon>
+                  {{ t().otherGames }}
+                </a>
+              </div>
+            </section>
+          }
+        </div>
+      }
+    </div>
+  `,
+})
+export class KidsGameComponent {
+  private readonly localization = inject(LocalizationService);
+  private readonly country = inject(CountryService);
+  private readonly seo = inject(SeoService);
+  private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
+  private readonly area: KidsArea = this.route.snapshot.data['kidsArea'] === 'cm' ? 'cm' : 'kids';
+  private readonly nextButton = viewChild<ElementRef<HTMLButtonElement>>('nextButton');
+
+  protected readonly homePath = kidsHomePath(this.area);
+  protected readonly game = toSignal(this.route.paramMap.pipe(map((params) => gameBySlug(params.get('game')))), {
+    initialValue: gameBySlug(this.route.snapshot.paramMap.get('game')),
+  });
+  protected readonly language = computed(() => kidsLanguage(this.localization.language()));
+  protected readonly t = computed(() => kidsText(this.language()));
+
+  protected readonly rounds = signal<KidsRound[]>([]);
+  protected readonly index = signal(0);
+  /** Wrong choices tried on this question. */
+  protected readonly wrong = signal<string[]>([]);
+  protected readonly solved = signal(false);
+  /** Per question: right on the first try or not (answered questions only). */
+  private readonly firstTry = signal<boolean[]>([]);
+  protected readonly finished = signal(false);
+  protected readonly newBest = signal(false);
+
+  protected readonly round = computed(() => this.rounds()[this.index()]);
+  protected readonly score = computed(() => this.firstTry().filter(Boolean).length);
+  protected readonly finalStars = computed(() => starsFor(this.score()));
+  protected readonly pictureSlots = computed(() => Array.from({ length: this.round()?.pictureCount ?? 0 }, (_, i) => i));
+  protected readonly questionLabel = computed(() =>
+    fill(this.t().question, { n: this.index() + 1, total: this.rounds().length || ROUNDS_PER_GAME }),
+  );
+  protected readonly results = computed(() =>
+    Array.from({ length: ROUNDS_PER_GAME }, (_, i) => {
+      const done = this.firstTry()[i];
+      if (done !== undefined) return done ? 'first' : 'later';
+      return i === this.index() && !this.finished() ? 'current' : 'todo';
+    }),
+  );
+  protected readonly feedback = computed(() => {
+    const r = this.round();
+    if (this.solved() && r) return r.pictureCount > 1 || r.word ? this.t().right : fill(this.t().rightAnswerIs, { answer: r.answer });
+    return this.wrong().length ? this.t().tryAgain : '';
+  });
+  protected readonly doneText = computed(() => fill(this.t().doneText, { score: this.score(), total: ROUNDS_PER_GAME }));
+  protected readonly finalStarsLabel = computed(() => fill(this.t().starsLabel, { n: this.finalStars() }));
+
+  constructor() {
+    if (this.area === 'cm') {
+      this.country.useForVisit('CM');
+      this.localization.useLanguageForVisit('fr');
+    }
+
+    // A new game when the game or the language changes.
+    effect(() => {
+      const game = this.game();
+      this.language();
+      untracked(() => {
+        if (!game) {
+          void this.router.navigateByUrl(this.homePath, { replaceUrl: true });
+          return;
+        }
+        this.start();
+      });
+    });
+
+    effect(() => {
+      const game = this.game();
+      if (!game) return;
+      const text = this.t();
+      this.seo.setPage({
+        title: `${text.games[game.key].title} | ${text.eyebrow}`,
+        description: text.games[game.key].text,
+        path: gamePath(game, this.area),
+      });
+    });
+
+    // Keyboard and screen-reader users land on Next once the answer is found.
+    effect(() => {
+      this.nextButton()?.nativeElement.focus();
+    });
+  }
+
+  protected start(): void {
+    const game = this.game();
+    if (!game) return;
+    this.rounds.set(makeRounds(game.key, this.language()));
+    this.index.set(0);
+    this.wrong.set([]);
+    this.solved.set(false);
+    this.firstTry.set([]);
+    this.finished.set(false);
+    this.newBest.set(false);
+  }
+
+  protected isRight(choice: string): boolean {
+    return this.solved() && choice === this.round()?.answer;
+  }
+
+  protected isWrong(choice: string): boolean {
+    return this.wrong().includes(choice);
+  }
+
+  protected answer(choice: string): void {
+    const r = this.round();
+    if (!r || this.solved()) return;
+    if (choice === r.answer) {
+      this.solved.set(true);
+      this.firstTry.update((list) => [...list, this.wrong().length === 0]);
+    } else if (!this.wrong().includes(choice)) {
+      this.wrong.update((list) => [...list, choice]);
+    }
+  }
+
+  protected next(): void {
+    if (this.index() + 1 < this.rounds().length) {
+      this.index.update((i) => i + 1);
+      this.wrong.set([]);
+      this.solved.set(false);
+      return;
+    }
+    const game = this.game();
+    if (game) {
+      const storage = deviceStorage();
+      const before = readProgress(storage)[game.key];
+      recordScore(storage, game.key, this.score());
+      this.newBest.set(before !== undefined && this.score() > before);
+    }
+    this.finished.set(true);
+  }
+}

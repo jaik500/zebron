@@ -214,6 +214,18 @@ export const PUBLIC_APPS: PublicApp[] = [
     keywords: ["salary", "paycheck", "income", "tax", "wage"],
   },
   {
+    key: "kids-games",
+    group: "tools",
+    title: "Kids games",
+    description: "Free learning games for children aged 4 to 12: counting, letters and Cameroon. No account, no ads.",
+    audience: "For children, parents and teachers",
+    action: "Play",
+    icon: "sports_esports",
+    route: "/kids",
+    requiresSignIn: false,
+    keywords: ["children", "kids", "games", "learning", "school", "jeux", "enfants"],
+  },
+  {
     key: "apply",
     group: "organizations",
     title: "Apply as an organization",

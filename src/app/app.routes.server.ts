@@ -49,6 +49,9 @@ export const serverRoutes: ServerRoute[] = [
   // Cameroon front door: rendered on the server in French, so Google reads it.
   { path: 'cm', renderMode: RenderMode.Server },
   { path: 'cm/ressources', renderMode: RenderMode.Server },
+  // Zebron Kids landing pages (the games themselves are random: browser).
+  { path: 'kids', renderMode: RenderMode.Server },
+  { path: 'cm/jeux', renderMode: RenderMode.Server },
   { path: 'blog', renderMode: RenderMode.Server },
   { path: 'blog/manage', renderMode: RenderMode.Client },
   { path: 'blog/write', renderMode: RenderMode.Client },

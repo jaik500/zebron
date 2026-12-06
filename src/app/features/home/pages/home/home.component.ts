@@ -371,6 +371,22 @@ interface HomeStat {
             }
           </div>
 
+          <!-- Zebron Kids: the children's games (/kids, /cm/jeux). -->
+          <a
+            routerLink="/kids"
+            class="group mt-6 flex flex-col gap-4 rounded-2xl border-2 border-amber-200 bg-[#FFFBEF] p-5 transition hover:border-[#007979] sm:flex-row sm:items-center"
+          >
+            <span aria-hidden="true" class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-amber-100 text-3xl">🥭</span>
+            <span class="min-w-0 flex-1">
+              <span class="block text-lg font-black text-[#032D42]">{{ t().kidsTitle }}</span>
+              <span class="mt-1 block text-sm leading-relaxed text-slate-600">{{ t().kidsText }}</span>
+            </span>
+            <span class="inline-flex shrink-0 items-center gap-1 self-start rounded-full bg-[#007979] px-4 py-2 text-sm font-bold text-white transition group-hover:bg-[#032D42] sm:self-auto">
+              {{ t().kidsLink }}
+              <mat-icon aria-hidden="true" class="!m-0 !h-5 !w-5 !text-[18px]">arrow_forward</mat-icon>
+            </span>
+          </a>
+
           <div class="mt-8 flex justify-center">
             <a
               routerLink="/apps"
