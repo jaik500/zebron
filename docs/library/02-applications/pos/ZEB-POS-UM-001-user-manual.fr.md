@@ -3,14 +3,14 @@ id: ZEB-POS-UM-001
 title: "Zebron POS : Manuel du caissier et du gérant"
 application: Zebron POS
 type: User manual
-version: 0.1
-status: Draft
+version: 1.0
+status: Approved
 owner: Zebron platform team
-approved_by:
-approved_on:
+approved_by: Zebron owner
+approved_on: 2026-12-05
 created: 2026-12-05
-last_reviewed:
-next_review:
+last_reviewed: 2026-12-05
+next_review: 2027-06-05
 classification: Public
 language: fr
 ---
@@ -359,3 +359,4 @@ mélangeraient.
 | Version | Date | Auteur | Modification |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-05 | Équipe plateforme Zebron (rédigé avec Claude) | Premier brouillon, à partir de l'application (textes anglais et français) et des articles du Centre de connaissances |
+| 1.0 | 2026-12-05 | Propriétaire de Zebron | Approuvé (« Yes, approve them ») ; version 1.0 |
