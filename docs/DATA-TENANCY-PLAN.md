@@ -9,7 +9,7 @@ legal points are questions for a lawyer (see the end).
 This extends the hosting architecture approved on 5 December 2026
 ([CAMEROON-PLATFORM-PLAN.md](CAMEROON-PLATFORM-PLAN.md#architecture-how-applications-are-hosted)):
 one platform project, and each application with its own Firestore database
-(the POS: `pos`, in europe-west9, Paris). Today that database is **per
+(the POS: `zebron-pos`, in europe-west9, Paris). That database is **per
 application** and shared by every organization using it. This plan adds
 **where** each organization's data lives, and when an organization gets a
 database of its own.
@@ -58,29 +58,39 @@ Spend on infrastructure only when a paying customer needs it.
 ### Where an organization's data is
 
 On `organizations/{id}` (written by functions only, like the other
-organization fields):
+organization fields; code in `functions/src/organization-data-home.ts`):
 
-- `dataRegion`: `us` or `africa` (later `eu`), from the country at sign-up;
-- `dataHome` per application: the database id, for example
-  `{ pos: "pos-africa" }`, or `{ pos: "pos-org-<id>" }` for a dedicated
-  database.
+- `dataRegion`: `us` or `africa` (later `eu`), from the country when the
+  organization is provisioned (`CM` → `africa`, anything else → `us`).
+  Older organizations got it from `scripts/backfill-data-region.mjs`
+  (staging and production, 6 December 2026: all `us`).
+- `dataHome` per application, **only for a dedicated database**: for
+  example `{ pos: "zebron-pos-<name>" }`. Only ids of the application's own
+  family are accepted (`zebron-pos` or `zebron-pos-…`, lower case, digits
+  and dashes, at most 63 characters). Without it the application uses its
+  shared database.
 
-The sign-in token already carries the organization (`zorg`). The data
-home is copied into the token or into a small public `dataHomes/{orgId}`
-document, so the applications find their database without reading the
-platform database.
+The applications never read the platform database to find their data.
+Functions (`syncPosTenant` in `functions/src/pos-tenants.ts`) copy
+`dataRegion` and the resolved `dataHome` into the application's directory
+document, `tenants/{orgId}` in the shared database `zebron-pos` (and into
+the dedicated database too, whose rules check `active` there). The POS
+reads it on the Choose page and opens that database (`firestoreFor` in
+`zebron-pos/src/app/core/firebase.ts`).
 
 ### One data-access layer
 
-Every application reads and writes organization data through one service
-(per application: `OrgData`), never through a hard-coded database:
+Every application reads and writes organization data through one data
+layer, never through a hard-coded database:
 
-- `OrgData.db(orgId)` returns the Firestore instance for that organization
-  (Angular: `getFirestore(app, databaseId)`; functions:
-  `getFirestore(databaseId)`).
-- The paths stay the same in every database
-  (`organizations/{orgId}/…`), so the same code, rules and indexes work in
-  a shared regional database and in a dedicated one.
+- In the POS: `directoryDb` (the shared `zebron-pos`, for `tenants/`) and
+  `db` (the till's data home, chosen at start from the saved store), both
+  from `firestoreFor(databaseId)`, which opens each database once with the
+  offline cache. Functions use `getFirestore(databaseId)` with
+  `applicationDatabaseFor(application, organization)`.
+- The paths stay the same in every database (the POS's are keyed by the
+  organization id), so the same code, rules and indexes work in the shared
+  database and in a dedicated one.
 - One rules file and one index file per application are deployed to **all**
   its databases (`firebase.json` lists them; a script checks they match).
 - Functions with Firestore triggers are deployed once per database
@@ -89,7 +99,7 @@ Every application reads and writes organization data through one service
   so a dedicated database is never left behind.
 
 This layer is what makes Zebron "easy to integrate" with several databases.
-The POS on its own `pos` database is the first case of it.
+The POS on its own `zebron-pos` database is the first case of it.
 
 ### Other stores
 
@@ -121,8 +131,9 @@ For organizations (controllers):
 
 For Zebron (controller of platform data):
 
-- A record of what is stored, where, why and for how long (one table in
-  this document, kept current).
+- A record of what is stored, where, why and for how long
+  (ZEB-PLT-SEC-002, kept current with every feature that stores personal
+  data).
 - Export and deletion of a person's account and posts (Settings).
 - A breach procedure: who decides, who tells the authority and the
   organizations, within the deadlines.
@@ -142,7 +153,11 @@ For Zebron (controller of platform data):
       Cameroon (Paris chosen; the lawyer confirms it), before
       real customers.
 - [ ] **2 Record and agreement:** the table of what is stored where, the
-      data processing agreement, the privacy policy update.
+      data processing agreement, the privacy policy update. Drafts written
+      6 Dec 2026 for the lawyer's review:
+      [record of processing](library/01-platform/ZEB-PLT-SEC-002-record-of-processing.md),
+      [data processing agreement](library/01-platform/ZEB-PLT-SEC-003-data-processing-agreement.md),
+      [privacy policy](library/01-platform/ZEB-PLT-SEC-004-privacy-policy.md).
 - [x] **3 Data-access layer** (6 Dec 2026: `dataRegion` on organizations, `dataHome` copied to the POS tenant, `firestoreFor`/`db` in the POS; see the dev-zebron-pos article) in the POS (`OrgData`, one database per
       region), with `dataRegion` and `dataHome` on organizations; the same
       for each new application from the start.

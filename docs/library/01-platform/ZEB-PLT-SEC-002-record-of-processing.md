@@ -1,0 +1,115 @@
+---
+id: ZEB-PLT-SEC-002
+title: "Record of processing: what Zebron stores, where, why and for how long"
+application: Platform
+type: Security
+version: 0.1
+status: Draft
+owner: Zebron platform team
+approved_by:
+approved_on:
+created: 2026-12-06
+last_reviewed:
+next_review:
+classification: Internal
+language: en
+---
+
+# Record of processing
+
+**Draft for review by Zebron's owner and the Cameroonian lawyer** (phase 2 of
+[DATA-TENANCY-PLAN.md](../../DATA-TENANCY-PLAN.md)). Not legal advice.
+
+This record lists the personal data Zebron keeps, where it is stored, why,
+who can see it, and how long it is kept. It is the source for the privacy
+policy (ZEB-PLT-SEC-004) and the list of processors in the data processing
+agreement (ZEB-PLT-SEC-003). Update it in the same change as any feature that
+stores new personal data.
+
+Items marked **To decide** have no rule yet. Items marked **To check** are
+facts to confirm in the Google Cloud console before the record is approved.
+
+## 1. Who is responsible
+
+| Data | Zebron's role | The organization's role |
+| --- | --- | --- |
+| **Platform data**: accounts, profiles, Community and the network, jobs, resources, blog, courses, donations, contact messages | Controller | None |
+| **Organization data**: the data an organization keeps in Zebron's applications (POS sales and customers, appointments, staff, mailboxes, business records) | Processor, acting on the organization's instructions | Controller |
+
+## 2. Where data is stored
+
+| Store | Location | What it holds |
+| --- | --- | --- |
+| Firestore `(default)`, project zebron-2b49f | `nam5` (United States) | Platform data, and the organization data of the applications that have no database of their own yet (Appointments, Mailbox, business records) |
+| Firestore `zebron-pos` | `europe-west9` (Paris, France) | Zebron POS data of every organization (shared database, separated by organization) |
+| Firebase Authentication | Google's global service (no region to choose) | Sign-in accounts: email, name, phone if given, sign-in providers |
+| Cloud Storage, default bucket | United States (**To check**: exact location) | Uploaded files (profile photos, blog and course images, mail attachments, documents) and the platform backups |
+| Cloud Functions | `us-central1` (United States) | No stored data; processes requests |
+| App Hosting (website) | United States | No stored data; serves the pages |
+| Logs (Cloud Logging) | Google Cloud, United States | Technical logs; the rule is no personal data in logs (IP addresses are not logged) |
+
+## 3. Processing activities
+
+### Platform data (Zebron is controller)
+
+| Activity | Personal data | Purpose | Who sees it | Kept for |
+| --- | --- | --- | --- | --- |
+| Accounts and sign-in (`users`, `userClaims`, Authentication) | Name, email, phone (optional), photo, country, language, roles | Run the account, sign in, show the right country | The person; platform administrators | While the account exists. **To decide:** delay after deletion |
+| Profiles and the professional network (`communityProfiles`, `userFollows`, `candidates`, `careerProjects`) | Profile text, skills, experience, photo, who follows whom | Show the person's profile and connect people | Public or signed-in members, as the person chooses | While the account exists |
+| Community (`communityPosts`, `comments`, `replies`, `reactions`, `communityConversations`, `messages`, `communityNotifications`, `communityReports`, `communityChatCalls`) | Posts, comments, private messages, reports | Let members talk; moderation | Members, as each post allows; the people in a conversation; moderators for reports | While the account exists. Post view records: 30 days (automatic) |
+| Jobs, saved jobs and alerts (`users/{uid}/savedJobs`, `users/{uid}/jobAlerts`) | Saved jobs, alert settings and the email they go to (people apply on the employer's own site) | Show jobs and send alerts | The person | While the account exists |
+| Courses and quizzes (`courses`, `assignments`, `attempts`, `quizAttempts`, `quizResults`, `certificates`, `enrollmentLog`) | Enrolments, progress, answers, scores, certificates | Teach and certify | The learner; the course's instructors and administrators | While the account exists. **To decide** for certificates |
+| Resources and their reports (`resources`, `resourceReports`, `siteReviews`) | Mostly organization contact details; the name and email of whoever reports a problem | Keep the resource listings correct | Public (listings); administrators (reports) | Listings while current; reports **To decide** |
+| Contact and support (`contactMessages`, `supportTickets`, `inboundMessages`, `outboundMessages`, `sentMessages`, `platformMailboxes`) | Name, email, phone, message text, attachments | Answer questions and support requests | Platform administrators and support | **To decide** (suggested: 2 years after the last message) |
+| Donations (Stripe Checkout) | Name and email given to Stripe; Zebron keeps the amount, date and email | Accept donations and thank donors | Platform administrators | **To decide** (tax rules may set a minimum) |
+| Help assistant and AI tools (`aiUsage`, `aiUsageDaily`, `aiUsageLog`, `assistantUsage`) | User id, which tool, token counts and cost; **not the questions or answers** | Limit use and pay for the AI service | Platform administrators | **To decide** (suggested: 13 months) |
+| Abuse protection (`formSubmissionLimits`, reCAPTCHA) | Counters per form; reCAPTCHA signals sent to Google | Stop spam on public forms | Nobody (automatic) | 2 days (automatic) |
+| Country from the IP address | IP address, looked up on Zebron's server and then discarded | Show the jobs and blog posts for the visitor's country | Nobody | Not stored |
+| Audit logs (`auditLogs`, `organizations/{id}/auditLogs`, `operationalEvents`) | Who did what, when (user id, action) | Security, investigation, the organization's own history | Platform administrators; the organization's administrators for its own log | **To decide** (suggested: 2 years) |
+| Backups (`platformBackups`, Storage `platform-backups/`) | A complete copy of the platform database and of the sign-in accounts (no password hashes) | Restore after a failure or a mistake | Platform administrators | **To decide** (suggested: keep the last 30 days) |
+
+### Organization data (Zebron is processor)
+
+| Application | Personal data | Store | Kept for |
+| --- | --- | --- | --- |
+| Organization accounts (`organizations`, `organizationMemberships`, `organizationInvitations`, `organizationSettings`, `organizationOnboarding`) | Staff names, emails, roles; the organization's NIU and RCCM if given | `(default)`, US | While the organization uses Zebron, then deleted on its request (phase 4) |
+| Zebron POS (`stores`, `registers`, `products`, `sales`, `stockMovements`, `dayCloses`, `tillEvents`) | Cashier names; customer name or phone if the cashier records them on a sale | `zebron-pos`, Paris | As the organization decides (phase 4: settings, export and deletion) |
+| Appointments, Mailbox and business records (`requests`, `registrations`, `businesses`, `businessTransactions`, `businessDocuments`, `businessCompliance`, mail) | Customers' names, contact details, appointment and message contents, documents | `(default)`, US, and Storage | As the organization decides (phase 4) |
+
+## 4. Processors (sub-processors for organization data)
+
+| Company | Service | What it receives | Where |
+| --- | --- | --- | --- |
+| Google (Google Cloud and Firebase) | Hosting, databases, sign-in, file storage, functions, logs, reCAPTCHA | All stored data | United States and France (see section 2) |
+| Google (Gemini API) | Help assistant and AI tools | The question or text sent to the tool, at the moment it is used | United States (**To check**: the API's data use terms for the plan used) |
+| Resend | Sending and receiving email | Recipients, senders, the content and attachments of mail | United States (**To check**) |
+| Stripe | Donations (and paid plans later) | Payer name, email, card details (Zebron never sees the card) | United States and others |
+| Cloudflare | Domain name (DNS) for zebron.org and its mail routing | No content: only routes visitors and mail | Global |
+
+USAJOBS and the other job sources only send data **to** Zebron (public job
+offers); they receive no personal data.
+
+## 5. Transfers outside Cameroon
+
+Every store above is outside Cameroon: Google Cloud has no region there. The
+Zebron POS data of Cameroonian organizations is in Paris; all other data is
+in the United States. **Question for the lawyer:** under Law No. 2024/017,
+on what conditions are these transfers allowed (consent, contract clauses,
+an authorization), and should more of the data move to europe-west9?
+
+## 6. Security measures (summary)
+
+- Encryption in transit (HTTPS only) and at rest (Google Cloud default).
+- Firestore rules: each person and each organization reaches only its own
+  data; administrators' rights checked on the server (custom claims).
+- No passwords stored by Zebron (Firebase Authentication); no card numbers
+  (Stripe).
+- No personal data in logs; IP addresses not stored.
+- Backups restricted to platform administrators.
+- Details: `docs/SCALING-AND-SECURITY-RUNBOOK.md` and ZEB-OPS-SOP-002 (incidents).
+
+## Revision history
+
+| Version | Date | Author | Change |
+| --- | --- | --- | --- |
+| 0.1 | 2026-12-06 | Zebron platform team (written with Claude) | First draft, from the code and the data tenancy plan |
