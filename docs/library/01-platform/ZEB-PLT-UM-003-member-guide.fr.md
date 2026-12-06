@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.2
+version: 1.3
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -205,7 +205,7 @@ Zebron n’est pas le prestataire : contactez-le directement pour son service.
   dans le menu Zebron. iPhone/iPad : Safari → **Partager → Sur l’écran
   d’accueil**.
 - Sur téléphone, la barre du bas propose **Retour**, **Suivant**, **Accueil**,
-  **Actualiser** et **⋯** (partager, langue).
+  **Actualiser** et **⋯** (partager, pays, langue).
 - **Hors connexion** : après une visite connectée, Zebron s’ouvre sans
   connexion et montre ce que vous avez vu en dernier. Certaines choses
   demandent une connexion (pages jamais ouvertes, appels, **Demander de
@@ -269,4 +269,5 @@ sinon ouvrez une demande sur `/support`.
 | 1.0 | 2026-12-05 | Zebron platform team (rédigé avec Claude) | Première version, à partir des articles du Centre de connaissances (édition 258) |
 | 1.1 | 2026-12-06 | Zebron platform team (rédigé avec Claude) | §12 : un écran de téléphone agrandi reprend sa taille normale après 20 secondes sans mouvement |
 | 1.2 | 2026-12-06 | Zebron platform team (rédigé avec Claude) | §3 : la page d’accueil pour le Cameroun, zebron.org/cm |
+| 1.3 | 2026-12-06 | Zebron platform team (rédigé avec Claude) | §12 : liste Pays dans le menu ⋯ de la barre du bas sur téléphone |
 | 1.1 | 2026-12-06 | Zebron owner | Approuvé (« Yes, approve them ») |

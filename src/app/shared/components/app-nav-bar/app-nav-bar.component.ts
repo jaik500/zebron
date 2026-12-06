@@ -5,6 +5,9 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatSnackBar } from '@angular/material/snack-bar';
 
+import { CountryCode } from '../../../core/country/country';
+import { CountryService } from '../../../core/country/country.service';
+import { AuthService } from '../../../core/services/auth.service';
 import { I18nService } from '../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { BackNavigationService } from '../../../core/services/back-navigation.service';
@@ -17,7 +20,7 @@ export const NAV_BAR_HIDE_MS = 5000;
 
 /**
  * Navigation bar for phones and tablets: Back, Forward, Home, Refresh and a ⋯
- * menu (share this page, language, and installing the app where that is
+ * menu (share this page, country, language, and installing the app where that is
  * possible). Share opens the phone's share sheet, or copies the link where
  * there is none.
  *
@@ -126,12 +129,41 @@ export const NAV_BAR_HIDE_MS = 5000;
           <mat-icon aria-hidden="true">share</mat-icon>
           <span>{{ 'Share this page' | t }}</span>
         </button>
+        <!-- Country: a dropdown inside the menu, like the header's country menu. -->
+        <button
+          mat-menu-item
+          type="button"
+          [attr.aria-expanded]="countryOpen()"
+          (click)="$event.stopPropagation(); countryOpen.set(!countryOpen()); languageOpen.set(false)"
+        >
+          <mat-icon aria-hidden="true">public</mat-icon>
+          <span class="flex w-full items-center gap-2">
+            <span>{{ 'Country' | t }}</span>
+            <span class="ml-auto whitespace-nowrap font-semibold text-[#007979]">{{ countryName(country.country()) }}</span>
+            <mat-icon aria-hidden="true" class="!m-0 text-gray-500">{{ countryOpen() ? 'expand_less' : 'expand_more' }}</mat-icon>
+          </span>
+        </button>
+        @if (countryOpen()) {
+          <div class="bg-gray-50" role="group" [attr.aria-label]="'Country' | t">
+            @for (item of country.countries; track item.code) {
+              @let selected = item.code === country.country();
+              <button mat-menu-item type="button" class="!pl-14" [attr.aria-current]="selected ? 'true' : null" (click)="chooseCountry(item.code)">
+                <span class="flex w-full items-center gap-2">
+                  <span class="min-w-0 flex-1" [class]="selected ? 'font-semibold text-[#007979]' : 'text-gray-900'">{{ countryName(item.code) }}</span>
+                  @if (selected) {
+                    <mat-icon aria-hidden="true" class="!m-0 !text-[#007979]">check</mat-icon>
+                  }
+                </span>
+              </button>
+            }
+          </div>
+        }
         <!-- Language: a dropdown inside the menu. -->
         <button
           mat-menu-item
           type="button"
           [attr.aria-expanded]="languageOpen()"
-          (click)="$event.stopPropagation(); languageOpen.set(!languageOpen())"
+          (click)="$event.stopPropagation(); languageOpen.set(!languageOpen()); countryOpen.set(false)"
         >
           <mat-icon aria-hidden="true">translate</mat-icon>
           <span class="flex w-full items-center gap-2">
@@ -205,6 +237,8 @@ export class AppNavBarComponent {
   protected readonly pageView = inject(PageViewOptionsService);
   protected readonly back = inject(BackNavigationService);
   protected readonly localization = inject(LocalizationService);
+  protected readonly country = inject(CountryService);
+  private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
   private readonly i18n = inject(I18nService);
   private readonly snackBar = inject(MatSnackBar);
@@ -213,6 +247,8 @@ export class AppNavBarComponent {
   protected readonly menuOpen = signal(false);
   /** The language list inside the ⋯ menu is open. */
   protected readonly languageOpen = signal(false);
+  /** The country list inside the ⋯ menu is open. */
+  protected readonly countryOpen = signal(false);
   /** The page's View dropdown inside the ⋯ menu. */
   protected readonly viewOpen = signal(false);
 
@@ -276,6 +312,7 @@ export class AppNavBarComponent {
   protected menuClosed(): void {
     this.menuOpen.set(false);
     this.languageOpen.set(false);
+    this.countryOpen.set(false);
     this.viewOpen.set(false);
     this.restartTimer();
   }
@@ -340,6 +377,17 @@ export class AppNavBarComponent {
       // Clipboard blocked: show the link so it can be copied by hand.
       window.prompt(this.i18n.t('Copy this link'), url);
     }
+  }
+
+  /** Chosen here: kept on this device and, when signed in, on the profile (as in the header menu). */
+  protected chooseCountry(code: CountryCode): void {
+    this.country.setCountry(code);
+    void this.auth.saveCountry(code);
+  }
+
+  protected countryName(code: CountryCode): string {
+    const item = this.country.countries.find((c) => c.code === code);
+    return item ? (this.i18n.language() === 'fr' ? item.nameFr : item.name) : code;
   }
 
   protected chooseLanguage(code: string): void {
