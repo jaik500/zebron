@@ -1,0 +1,235 @@
+# Zebron: professional network, services and commerce
+
+**Proposed direction (6 December 2026), awaiting the owner's decisions
+below.** Zebron grows its Community into a professional network for Africa,
+starting in Cameroon (Douala and Yaoundé): people show who they are and what
+they can do, find work and opportunities, offer services, discover
+businesses, and later buy and sell products. One account, one network,
+country-first, with every part feeding the others.
+
+> Zebron: professional networking, opportunities and commerce. Its purpose is
+> to connect people with economic opportunities.
+
+This builds on, and does not replace, the business software direction in
+[CAMEROON-PLATFORM-PLAN.md](CAMEROON-PLATFORM-PLAN.md): the business
+applications (POS, Appointments, …) are one product line; the network is
+another, and businesses that use the applications get a company page on the
+network without signing up again.
+
+When a step is built, update `docs/ZEBRON-CONTEXT.md` and the knowledge
+articles as usual, tick the step here, and add the line to the /cm Explorer
+(`LINES` in `features/cameroon/cameroon-home.component.ts`).
+
+## Decisions
+
+Proposed; the owner confirms or changes each one.
+
+| # | Decision | Proposal |
+| --- | --- | --- |
+| 1 | Audience | Everyone (students, job seekers, professionals, freelancers, entrepreneurs, businesses). The launch is aimed at young professionals and freelancers in Douala and Yaoundé, who fill the network. |
+| 2 | Freelancers | Listing services is free. Zebron takes a commission only once payment runs through Zebron (phase 5). Until then, it earns from visibility and verification. |
+| 3 | Business identity | Every business has a company page, separate from personal profiles, built from the existing **organization**. |
+| 4 | Shape | One network that shows the visitor's country first (as jobs, resources and the blog already do), not a separate Cameroon application. |
+| 5 | Order | Network → company pages → services → reviews → payments → products → premium. Services before products: no stock, delivery or returns to solve. |
+
+## Principles
+
+- **Extend, don't fork.** Community already has most of the social layer.
+  New features go into it; the public Community becomes the network.
+- **Free to take part; pay for commercial value.** Profiles, connections,
+  communities and basic listings stay free.
+- **Separate domains.** A service project, a product order and a job
+  application have different workflows, payment rules and disputes. Each gets
+  its own models, services and rules; they share identity, profiles,
+  messaging, reviews and trust. Following the approved hosting architecture,
+  the services and products marketplaces are independent applications (own
+  database, functions codebase and address) on the shared platform.
+- **Country-first, searchable everywhere.** Cameroon visitors see Cameroon
+  people, services, businesses and jobs first; anyone can search every
+  country. French and English; XAF first in Cameroon.
+- **Trust is several signals, never one badge.** Identity verified,
+  business verified, credentials verified (Zebron certificates), reviews and
+  completed transactions are shown separately.
+- **Phone first.** Most people in Cameroon use Zebron on a phone, often on a
+  slow connection: small pages, offline posting (already there), five
+  bottom-bar destinations at most.
+
+## What exists today
+
+| Needed | Already in Zebron | Where |
+| --- | --- | --- |
+| Feed, updates, achievements | Posts, comments, reactions, bookmarks, trending, offline posting | `features/community`, `communityPosts` |
+| Follow people | Follows with counts | `userFollows`, `CommunityFollowService` |
+| Member profile (basic) | Name, photo, bio, website, country of origin, current country, city | `communityProfiles/{uid}`, `community-user-profile` page |
+| Communities | Topics (labels on posts); private communities per organization | `communityTopics`, `organizations/{id}/communityTopics` |
+| Report and moderate | Post reporting, moderation page | `CommunityModerationService` |
+| Notifications | Community notifications | `community-notifications` |
+| Messages | Chat, attachments, calls | `features/community/chat` |
+| Companies | Organizations: name, logo, description, country, business type, NIU and RCCM, `verified` | `organizations/{id}` |
+| Jobs | Job board, employers, Cameroon jobs, saved jobs and alerts | `features/jobs` |
+| Credentials | Courses, Test Center, certificates anyone can verify | `certificates/{code}`, `/verify/:code` |
+| Country | Visitor country, country-first lists | `core/country` |
+
+The gaps are mostly the **professional profile**, **joinable communities**,
+**country on posts and people**, **public company pages**, and everything
+from **service listings** on.
+
+## Phases
+
+### Phase 1: professional network
+
+Goal: a Cameroonian professional has a reason to make a profile and come
+back.
+
+- [ ] **1a Professional profile.** Extend `communityProfiles/{uid}` with
+      `headline`, `about`, `experience[]` (title, organization name or
+      `organizationId`, place, start, end, description), `education[]`,
+      `skills[]` (normalised names), `languages[]` (language, level),
+      `portfolio[]` (title, link or image), `interests[]`, `openTo`
+      (jobs, freelance, partnerships, mentoring). Zebron certificates appear
+      automatically as **verified credentials** (from `certificates`). A
+      profile completeness meter. Profile page and editor redesigned around
+      these sections; public view for visitors (no contact details).
+- [ ] **1b Country on people and posts.** `country` on profiles and posts
+      (from the author's country). The feed and lists show the visitor's
+      country first, then the rest (same rule as resources).
+- [ ] **1c People directory.** /community/people: search by name, skill,
+      city and country; filters "open to freelance work", "open to jobs".
+      Suggestions: same city, same skills, same communities.
+- [ ] **1d Joinable communities.** Communities people join (name,
+      description, country, city, rules, moderators, public or approval),
+      each with its own feed. Topics stay as labels inside a community.
+      Seed: Cameroon Entrepreneurs, Cameroon Software Developers, Women in
+      Technology Cameroon, Douala Business Network, Cameroon Job Seekers,
+      African Freelancers.
+- [ ] **1e Skill endorsements.** Members endorse a skill on someone's
+      profile (one per person per skill, shown as a count and who).
+      Recommendations (written) later.
+- [ ] **1f Navigation.** Rename the public Community to the network
+      (**Réseau** / **Network**); bottom bar on phones: Home (feed),
+      Network, Jobs, Messages, Me. /cm Explorer: "Réseau professionnel"
+      card.
+
+Connections (two-way, accepted) are deliberately **not** in phase 1: follows
+already work, and connections add requests, privacy rules and a second
+graph. Add them when members ask for them.
+
+### Phase 2: company pages
+
+- [ ] **2a Public company page** /companies/:slug, built from
+      `organizations/{id}`: logo, description, country, city, business
+      type, website, **business verified** (from `verified` plus NIU or
+      RCCM), open jobs (jobs with `organizationId`), posts by the company,
+      people who list it in their experience, followers.
+- [ ] **2b Follow companies; companies post** (as the organization, by its
+      administrators) in the feed.
+- [ ] **2c Company directory** /companies with country-first search; jobs
+      link to the company page (today the /cm "companies hiring" chips
+      search the job board).
+- [ ] **2d Claim a page.** Companies seen only as job employers can be
+      claimed by applying as an organization.
+
+### Phase 3: freelance services marketplace
+
+Its own application (domain `services`).
+
+- [ ] **3a Service listings.** Seller (profile, optionally a company),
+      title, category and subcategory, description, country, city, remote
+      or on site, starting price and currency (XAF first), delivery time,
+      portfolio items, languages, status. Categories: software development,
+      design, digital marketing, writing and translation, engineering and
+      architecture, business services, education and tutoring, photo and
+      video, construction trades.
+- [ ] **3b Find services** with country-first search and filters; service
+      page with **Contact** (opens Messages with the listing attached) and
+      **Request this service** (a structured request: what, budget, date).
+- [ ] **3c Seller tools.** My services, my requests (new, replied, agreed,
+      done, declined), simple stats.
+- [ ] **3d Packages** (basic, standard, premium) once listings are in use.
+
+Payment in this phase happens off Zebron; the listing says so, with safety
+advice.
+
+### Phase 4: reviews and reputation
+
+- [ ] **4a Reviews** only after a request marked done by both sides
+      (stars plus text, one per request, reply by the seller). Shown on the
+      listing and the profile.
+- [ ] **4b Reputation summary:** completed requests, average rating,
+      response time, member since, verifications.
+- [ ] **4c Reports** extended to profiles, companies and listings, with
+      the reasons: fake profile, fraudulent service, fake business,
+      counterfeit product, payment scam, non-delivery, misrepresentation.
+      Admin queue, suspension and ban, appeal.
+
+### Phase 5: payments, commission and projects
+
+- [ ] **5a Mobile Money** (MTN MoMo, Orange Money) and cards through a
+      payment provider that covers Cameroon; held until the client accepts
+      the delivery (escrow), then paid out less Zebron's commission.
+- [ ] **5b Projects:** milestones, deliveries, acceptance, disputes
+      (admin decides; refund or release).
+- [ ] **5c Contracts** for larger projects.
+
+Needs legal and tax advice (holding client money, invoices, VAT) before
+building.
+
+### Phase 6: products marketplace
+
+Its own application (domain `products`). Starts as listings with contact
+(like phase 3), country and city first: electronics, clothing, furniture,
+vehicles, building materials, agricultural products, household equipment.
+Each seller has a profile or company page, so buyers see who they deal
+with. Orders, delivery and returns come only after listings show demand.
+
+### Phase 7: premium and advertising
+
+Featured profiles, featured listings and products, business plans (company
+page extras, more job posts, analytics), paid job posts, recruitment
+packages, sponsored posts (labelled).
+
+## Trust and verification
+
+| Participant | First (cheap) | Later |
+| --- | --- | --- |
+| Person | Email and phone verified | Identity document check through a provider |
+| Freelancer | As a person, plus Zebron certificates as verified skills | Professional credentials checked by an admin |
+| Business | Admin checks NIU or RCCM (organizations already have both fields) | Registry check |
+
+Signals shown separately: identity verified, business verified,
+credentials verified, reviews, completed transactions. Confirmed serious
+fraud: suspension or ban after an investigation, with an appeal.
+
+## Revenue
+
+| When | Source |
+| --- | --- |
+| From phase 2 | Paid job posts for employers (free basic posts stay) |
+| From phase 3 | Featured service listings; verified badge fee for sellers (optional) |
+| From phase 5 | Commission on projects paid through Zebron |
+| From phase 6 | Featured products |
+| Phase 7 | Business plans, premium profiles, recruitment packages, sponsored posts |
+
+## Measures
+
+Weekly active members in Cameroon, profiles at least 80 % complete, posts
+and replies per week, communities with weekly activity, service requests
+sent and marked done, jobs applied to from Zebron.
+
+## Open questions for the owner
+
+1. Minimum age for a profile (students under 18?).
+2. Name of the network in French and English (**Réseau Zebron** /
+   **Zebron Network**?).
+3. Which communities to seed, and who moderates them at launch.
+4. Whether profiles are visible to signed-out visitors and search engines
+   (good for discovery; less private), or only to members.
+5. Payment provider for phase 5.
+
+## Not doing
+
+- A copy of Facebook, LinkedIn, Fiverr or Jumia, or feature parity with
+  them. The advantage is a strong Cameroon-focused professional and
+  freelance community.
+- Launching all phases at once.
+- Holding client money before phase 5's legal and tax review.

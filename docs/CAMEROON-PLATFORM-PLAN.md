@@ -28,6 +28,11 @@ Decisions so far:
 When a step is built, update `docs/ZEBRON-CONTEXT.md` and the knowledge
 articles as usual, and tick the step here.
 
+**Another product line (proposed 6 Dec 2026):** a professional network,
+services and commerce, grown from Community; businesses using the
+applications get a company page there. See
+[PROFESSIONAL-NETWORK-PLAN.md](PROFESSIONAL-NETWORK-PLAN.md).
+
 ## Three levels
 
 | Level | What | Responsible for |

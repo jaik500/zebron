@@ -518,6 +518,10 @@ POS phase 2 is on staging: database `zebron-pos` (europe-west9), site
 zebron-pos-staging.web.app; production not yet.
 Vision, standards, the architecture comparison and the roadmap are in
 `docs/CAMEROON-PLATFORM-PLAN.md`.
+Proposed (6 Dec 2026, awaiting the owner's decisions): grow the public
+Community into a country-first professional network (profiles, communities,
+company pages), then a freelance services marketplace, reviews, payments and
+products: `docs/PROFESSIONAL-NETWORK-PLAN.md`.
 
 From the security and quality review of 21 November 2026. Fixed that day:
 the membership ID check (cross-organization access), the Coding Lab sandbox,
