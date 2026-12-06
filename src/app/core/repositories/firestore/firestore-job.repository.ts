@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 
 import {
   addDoc,
+  deleteField,
   collection,
   deleteDoc,
   doc,
@@ -46,6 +47,20 @@ type CompactJob = Omit<
   createdAt?: number | null;
   updatedAt?: number | null;
 };
+
+/**
+ * Firestore refuses undefined values ("Unsupported field value: undefined"),
+ * and the job form leaves optional fields such as compensation (no salary
+ * given) or categoryName undefined. New jobs simply leave them out.
+ */
+function withoutUndefined<T extends object>(data: T): Partial<T> {
+  return Object.fromEntries(Object.entries(data).filter(([, value]) => value !== undefined)) as Partial<T>;
+}
+
+/** Edits: a field cleared in the form (undefined) is removed from the job. */
+function undefinedAsDeleted<T extends object>(data: T): Record<string, unknown> {
+  return Object.fromEntries(Object.entries(data).map(([key, value]) => [key, value === undefined ? deleteField() : value]));
+}
 
 function timestampOrNull(value: number | null | undefined): Timestamp | null {
   return typeof value === 'number' ? Timestamp.fromMillis(value) : null;
@@ -231,7 +246,7 @@ export class FirestoreJobRepository
       await addDoc(
         this.jobsCollection,
         {
-          ...job,
+          ...withoutUndefined(job),
 
           createdAt:
             serverTimestamp(),
@@ -269,7 +284,7 @@ export class FirestoreJobRepository
     await updateDoc(
       jobRef,
       {
-        ...changes,
+        ...undefinedAsDeleted(changes),
 
         updatedAt:
           serverTimestamp(),
