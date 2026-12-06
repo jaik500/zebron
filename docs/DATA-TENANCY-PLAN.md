@@ -143,7 +143,7 @@ For Zebron (controller of platform data):
       real customers.
 - [ ] **2 Record and agreement:** the table of what is stored where, the
       data processing agreement, the privacy policy update.
-- [ ] **3 Data-access layer** in the POS (`OrgData`, one database per
+- [x] **3 Data-access layer** (6 Dec 2026: `dataRegion` on organizations, `dataHome` copied to the POS tenant, `firestoreFor`/`db` in the POS; see the dev-zebron-pos article) in the POS (`OrgData`, one database per
       region), with `dataRegion` and `dataHome` on organizations; the same
       for each new application from the start.
 - [ ] **4 Export, deletion and access log** for organizations.

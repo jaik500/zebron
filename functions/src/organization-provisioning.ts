@@ -1,5 +1,6 @@
 /* eslint-disable max-len */
-import { organizationCountryFields } from "./organization-country";
+import { countryCodeFromText, organizationCountryFields } from "./organization-country";
+import { dataRegionFor } from "./organization-data-home";
 
 import {
   HttpsError,
@@ -769,6 +770,11 @@ if (
               niu: application.niu,
               rccm: application.rccm,
             }),
+
+            // Where its data lives; set once, never changed (docs/DATA-TENANCY-PLAN.md).
+            dataRegion: dataRegionFor(
+              countryCodeFromText(application.countryCode || application.country),
+            ),
 
             status:
               "onboarding" as OrganizationStatus,
