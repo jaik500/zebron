@@ -66,7 +66,7 @@ import { CourseService } from '../course.service';
   template: `
     <main class="mt-16 min-h-screen overflow-x-clip bg-slate-50">
       <!-- Page header: back and breadcrumbs left, actions right (icons only on phones) -->
-      <header class="sticky top-16 z-20 bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">
+      <header class="sticky top-16 z-20 lg:top-14 bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">
         <div class="mx-auto flex max-w-7xl items-center gap-2 px-4 py-2 sm:px-6 lg:px-8">
           <a
             [routerLink]="managePath"

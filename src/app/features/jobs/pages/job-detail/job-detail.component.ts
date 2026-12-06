@@ -35,7 +35,8 @@ import { CourseService } from '../../../courses/course.service';
       <!-- =======================================================
            ACTION BAR (the universal header shows "Job board")
            ======================================================= -->
-      <div class="sticky top-16 z-40 bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white shadow-sm">
+      <!-- top-14 on large screens: the global header is 56px there, so the bar touches it. -->
+      <div class="sticky top-16 z-40 lg:top-14 bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white shadow-sm">
         <div class="mx-auto flex max-w-6xl items-center gap-2 px-4 py-2 sm:px-6 lg:px-8">
           <button
             type="button"
@@ -468,62 +469,16 @@ import { CourseService } from '../../../courses/course.service';
                     </ul>
                   </section>
                 }
-
-                <!-- =================================================
-                     MOBILE APPLY
-                     ================================================= -->
-                <div
-                  class="mt-8
-                         border-t
-                         border-gray-100
-                         pt-8
-                         lg:hidden"
-                >
-                  @if (currentJob.applicationUrl) {
-                    <a
-                      [href]="currentJob.applicationUrl"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="flex
-                             w-full
-                             items-center
-                             justify-center
-                             rounded-lg
-                             bg-[#007979]
-                             px-5
-                             py-3
-                             text-sm
-                             font-semibold
-                             text-white
-                             shadow-sm
-                             transition
-                             hover:bg-[#006666]"
-                    >
-                      Apply Now →
-                    </a>
-                  } @else {
-                    <div
-                      class="rounded-lg
-                             bg-gray-50
-                             p-4
-                             text-center
-                             text-sm
-                             text-gray-500"
-                    >
-                      Application information is not currently available.
-                    </div>
-                  }
-                  <div class="mt-3">
-                    <app-save-job-button [job]="currentJob" [full]="true" />
-                  </div>
-                </div>
               </div>
             </article>
 
             <!-- =================================================
                  SIDEBAR
                  ================================================= -->
-            <aside class="space-y-4">
+            <!-- Large screens: the column stays in view while the article scrolls,
+                 just under the header (56px) and the action bar (52px); it scrolls
+                 on its own when taller than the screen. -->
+            <aside class="space-y-4 lg:sticky lg:top-[124px] lg:max-h-[calc(100vh-140px)] lg:self-start lg:overflow-y-auto">
               <!-- =================================================
                    APPLY CARD
                    ================================================= -->
@@ -552,45 +507,25 @@ import { CourseService } from '../../../courses/course.service';
                   Review the requirements and submit your application through the employer.
                 </p>
 
-                @if (currentJob.applicationUrl) {
-                  <a
-                    [href]="currentJob.applicationUrl"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="mt-5
-                           flex
-                           w-full
-                           items-center
-                           justify-center
-                           rounded-lg
-                           bg-[#007979]
-                           px-5
-                           py-3
-                           text-sm
-                           font-semibold
-                           text-white
-                           shadow-sm
-                           transition
-                           hover:bg-[#006666]"
-                  >
-                    Apply Now →
-                  </a>
-                } @else {
-                  <div
-                    class="mt-5
-                           rounded-lg
-                           bg-gray-50
-                           p-3
-                           text-center
-                           text-xs
-                           text-gray-500"
-                  >
-                    No application link provided.
+                <!-- Apply (two thirds) and Save (one third) on one line. -->
+                <div class="mt-5 grid grid-cols-3 items-start gap-3">
+                  @if (currentJob.applicationUrl) {
+                    <a
+                      [href]="currentJob.applicationUrl"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="col-span-2 flex h-11 items-center justify-center whitespace-nowrap rounded-lg bg-[#007979] px-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#006666]"
+                    >
+                      Apply Now →
+                    </a>
+                  } @else {
+                    <div class="col-span-2 flex min-h-11 items-center justify-center rounded-lg bg-gray-50 p-2 text-center text-xs text-gray-500">
+                      No application link provided.
+                    </div>
+                  }
+                  <div class="col-span-1">
+                    <app-save-job-button [job]="currentJob" [full]="true" />
                   </div>
-                }
-
-                <div class="mt-3">
-                  <app-save-job-button [job]="currentJob" [full]="true" />
                 </div>
 
                 <a routerLink="/jobs/my" class="mt-3 block text-center text-sm font-medium text-[#007979] hover:underline">

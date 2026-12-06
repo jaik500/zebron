@@ -144,7 +144,7 @@ type Stage = 'intro' | 'taking' | 'submitting' | 'result';
             @case ('taking') {
               @if (session(); as current) {
                 <!-- Where you are, and the time left -->
-                <div class="sticky top-16 z-10 -mx-1 bg-slate-50/95 px-1 pb-3 pt-1 backdrop-blur">
+                <div class="sticky top-16 z-10 lg:top-14 -mx-1 bg-slate-50/95 px-1 pb-3 pt-1 backdrop-blur">
                   <div class="flex items-center justify-between gap-2 text-sm">
                     <span class="text-slate-600">
                       {{ 'Question {0} of {1}' | t: [index() + 1, current.questions.length] }} ·

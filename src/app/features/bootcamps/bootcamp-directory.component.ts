@@ -61,7 +61,7 @@ interface Result {
   imports: [RouterLink, MatIconModule],
   template: `
        <main class="mt-16 min-h-screen overflow-x-clip bg-gray-50">
-      <div class="sticky top-16 z-40 shadow-sm">
+      <div class="sticky top-16 z-40 lg:top-14 shadow-sm">
         <!-- Search band (the universal header shows "Bootcamps") -->
         <header class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">
           <div class="zb-page py-2">
