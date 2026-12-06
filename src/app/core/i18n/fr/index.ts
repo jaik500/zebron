@@ -11,6 +11,7 @@ import { FR_COMMON } from './common';
 import { FR_COURSES } from './courses';
 import { FR_DOCUMENTS } from './documents';
 import { FR_MAILBOX } from './mailbox';
+import { FR_NETWORK } from './network';
 import { FR_ONBOARDING } from './onboarding';
 import { FR_PARTNER } from './partner';
 import { FR_REVIEWS } from './reviews';
@@ -25,6 +26,7 @@ export const FRENCH: Readonly<Record<string, string>> = {
   ...FR_COURSES,
   ...FR_DOCUMENTS,
   ...FR_MAILBOX,
+  ...FR_NETWORK,
   ...FR_ONBOARDING,
   ...FR_PARTNER,
   ...FR_REVIEWS,

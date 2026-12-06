@@ -7,12 +7,15 @@ import {
   getDocs,
   limit,
   query,
+  serverTimestamp,
   Timestamp,
+  updateDoc,
 } from 'firebase/firestore';
 
 import { firestore } from '../../../core/services/firebase-config';
 
 import { CommunityUser } from '../models/community-user.model';
+import { ProfessionalProfile, cleanProfessionalProfile } from '../models/professional-profile';
 
 @Injectable({
   providedIn: 'root',
@@ -63,6 +66,30 @@ export class CommunityUserService {
       snapshot.id,
       snapshot.data(),
     );
+  }
+
+
+  // =============================================================
+  // UPDATE PROFESSIONAL PROFILE
+  // =============================================================
+
+  /**
+   * Save the signed-in member's professional profile (headline,
+   * experience, education, skills, languages, portfolio, interests, open
+   * to, certificates shown) on their communityProfiles document. Only
+   * these fields and updatedAt change; the rules allow it for the owner
+   * only. Returns what was saved (cleaned).
+   */
+  async updateProfessionalProfile(
+    userId: string,
+    profile: ProfessionalProfile,
+  ): Promise<ProfessionalProfile> {
+    const cleaned = cleanProfessionalProfile(profile);
+    await updateDoc(doc(firestore, this.profilesCollection, userId), {
+      ...cleaned,
+      updatedAt: serverTimestamp(),
+    });
+    return cleaned;
   }
 
 
@@ -222,6 +249,9 @@ export class CommunityUserService {
 
       updatedAt:
         this.readTimestamp(data, 'updatedAt'),
+
+      professional:
+        cleanProfessionalProfile(data),
     };
   }
 

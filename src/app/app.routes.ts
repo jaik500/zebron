@@ -719,6 +719,16 @@ export const routes: Routes = [
     // COMMUNITY USER PROFILE
     // -----------------------------------------------------
     {
+        // The signed-in member's professional profile (docs/PROFESSIONAL-NETWORK-PLAN.md, 1a).
+        path: 'community/profile/edit',
+        canActivate: [authGuard, featureGuard],
+        data: {
+            featureKey: 'community',
+            title: 'Zebron | Professional profile',
+        },
+        loadComponent: () => import('./features/community/pages/professional-profile-editor/professional-profile-editor.component').then((m) => m.ProfessionalProfileEditorComponent),
+    },
+    {
         path: 'community/users/:userId',
         canActivate: [authGuard, featureGuard],
         data: {

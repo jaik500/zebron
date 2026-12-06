@@ -1,5 +1,7 @@
 import { Timestamp } from 'firebase/firestore';
 
+import { ProfessionalProfile } from './professional-profile';
+
 export interface CommunityUser {
   id: string;
 
@@ -50,5 +52,13 @@ export interface CommunityUser {
   createdAt?: Timestamp | null;
 
   updatedAt?: Timestamp | null;
+
+  /**
+   * Headline, experience, education, skills, languages, portfolio,
+   * interests, open to and certificates shown (professional-profile.ts).
+   * Always present when read through CommunityUserService (empty when the
+   * member hasn't filled it in).
+   */
+  professional?: ProfessionalProfile;
 }
 

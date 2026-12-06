@@ -25,6 +25,7 @@ import { CommunityFollowStore } from '../../store/community-follow.store';
 import { CommunityUser } from '../../models/community-user.model';
 
 import { MemberActivityComponent } from '../../components/member-activity/member-activity.component';
+import { ProfessionalSectionsComponent } from '../../components/professional-sections/professional-sections.component';
 import { CommunityUserService } from '../../services/community-user.service';
 import { AuthService } from '../../../../core/services/auth.service';
 
@@ -35,7 +36,7 @@ import { AuthService } from '../../../../core/services/auth.service';
 
   standalone: true,
 
-  imports: [MemberActivityComponent, 
+  imports: [MemberActivityComponent, ProfessionalSectionsComponent,
     RouterLink,
     MatIconModule,
   ],
@@ -270,6 +271,10 @@ import { AuthService } from '../../../../core/services/auth.service';
                   >
                     {{ communityUserName(communityUser) }}
                   </h1>
+
+                  @if (communityUser.professional?.headline) {
+                    <p class="truncate text-xs font-medium text-white/90 sm:text-sm">{{ communityUser.professional?.headline }}</p>
+                  }
 
                   @if (communityUserLocation(communityUser); as location) {
 
@@ -568,6 +573,11 @@ import { AuthService } from '../../../../core/services/auth.service';
 
             </div>
             }
+
+
+            <!-- Professional profile: open to, experience, education,
+                 certificates, skills, languages, portfolio, interests -->
+            <app-professional-sections [user]="communityUser" [own]="isCurrentUser(communityUser.id)" />
 
 
             <!-- =====================================================

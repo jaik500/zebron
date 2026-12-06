@@ -1464,6 +1464,36 @@ service cloud.firestore {
      * authorization fields must remain in users/{userId}.
      */
     match /communityProfiles/{userId} {
+      // The professional fields (features/community/models/professional-profile.ts,
+      // PROFESSIONAL_FIELDS). Rules can't look inside list items, so the
+      // app cleans every item before saving and again when reading.
+      function professionalKeys() {
+        return [
+          "headline",
+          "openTo",
+          "experience",
+          "education",
+          "skills",
+          "languages",
+          "portfolio",
+          "interests",
+          "credentials"
+        ];
+      }
+
+      function validProfessional(data) {
+        return data.get("headline", "") is string
+        && data.get("headline", "").size() <= 120
+        && data.get("openTo", []) is list && data.get("openTo", []).size() <= 4
+        && data.get("experience", []) is list && data.get("experience", []).size() <= 20
+        && data.get("education", []) is list && data.get("education", []).size() <= 10
+        && data.get("skills", []) is list && data.get("skills", []).size() <= 50
+        && data.get("languages", []) is list && data.get("languages", []).size() <= 10
+        && data.get("portfolio", []) is list && data.get("portfolio", []).size() <= 12
+        && data.get("interests", []) is list && data.get("interests", []).size() <= 20
+        && data.get("credentials", []) is list && data.get("credentials", []).size() <= 20;
+      }
+
       function validCommunityProfile(data) {
         return data.keys().hasOnly([
           "displayName",
@@ -1479,7 +1509,7 @@ service cloud.firestore {
           "photoUrl",
           "createdAt",
           "updatedAt"
-        ])
+        ].concat(professionalKeys()))
         && data.get("displayName", "") is string
         && data.get("firstName", "") is string
         && data.get("lastName", "") is string
@@ -1490,7 +1520,8 @@ service cloud.firestore {
         && data.get("state", "") is string
         && data.get("bio", "") is string
         && data.get("website", "") is string
-        && data.get("photoUrl", "") is string;
+        && data.get("photoUrl", "") is string
+        && validProfessional(data);
       }
 
       // Community profiles are visible to authenticated users only.
@@ -1527,7 +1558,7 @@ service cloud.firestore {
             "website",
             "photoUrl",
             "updatedAt"
-          ]);
+          ].concat(professionalKeys()));
 
       allow delete: if isPlatformAdmin();
     }
