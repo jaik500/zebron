@@ -45,6 +45,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-007 | 2026-12-06: Cameroon front door, job fixes (articles 260) | `0485061` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-007-2026-12-06.md` |
 | ZEB-PLT-RN-008 | 2026-12-06: monthly pay for jobs in Cameroon (articles 261) | `1fa4d6d` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-008-2026-12-06.md` |
 | ZEB-PLT-RN-009 | 2026-12-06: country on the phone bar, job page (articles 262) | `e1f6846` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-009-2026-12-06.md` |
+| ZEB-PLT-RN-010 | 2026-12-06: Cameroon switch, country-first resources, donation pages, faster job lists (articles 266) | `6c813a0` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-010-2026-12-06.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
