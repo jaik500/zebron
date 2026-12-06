@@ -107,7 +107,7 @@ export const TYPE_ICONS: Readonly<Record<string, string>> = {
   event: 'event',
 };
 
-/** French names of the categories (categories slugs, scripts/lib/seed-resources.mjs). */
+/** French names of the categories, by slug (scripts/lib/seed-resources.mjs, and the older slugs on zebron.org). */
 export const CATEGORY_NAMES: Readonly<Record<string, string>> = {
   food: 'Alimentation',
   'housing-and-shelter': 'Logement',
@@ -129,4 +129,12 @@ export const CATEGORY_NAMES: Readonly<Record<string, string>> = {
   'government-and-public-services': 'Administration',
   're-entry': 'Réinsertion',
   'tech-bootcamps': 'Formations tech',
+  // The same areas under their zebron.org slugs.
+  'food-assistance': 'Alimentation',
+  'immigration-legal': 'Droits et justice',
+  'english-language-learning-program': 'Éducation',
+  'housing-assistance': 'Logement',
+  'business-entrepreneurship': 'Entreprise',
+  bootcamps: 'Formations tech',
+  healthcare: 'Santé',
 };
