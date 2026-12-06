@@ -228,6 +228,33 @@ async function seedTestCenterEntitlement(
 
       await assertSucceeds(getDoc(doc(db, 'users/user-2')));
     });
+
+    it('allows a user to set their own country to US or CM only', async () => {
+      await seedUser('user-1');
+
+      const db = testEnv.authenticatedContext('user-1').firestore();
+
+      await assertSucceeds(setDoc(doc(db, 'users/user-1'), { country: 'CM' }, { merge: true }));
+      await assertSucceeds(setDoc(doc(db, 'users/user-1'), { country: 'US' }, { merge: true }));
+      await assertFails(setDoc(doc(db, 'users/user-1'), { country: 'FR' }, { merge: true }));
+      await assertFails(setDoc(doc(db, 'users/user-1'), { country: 1 }, { merge: true }));
+    });
+
+    it('allows a new profile with country CM but not with another country', async () => {
+      const db = testEnv.authenticatedContext('user-9').firestore();
+      const profile = { email: 'u9@example.com', displayName: 'U9', platformRole: 'user', role: 'user' };
+
+      await assertFails(setDoc(doc(db, 'users/user-9'), { ...profile, country: 'GB' }));
+      await assertSucceeds(setDoc(doc(db, 'users/user-9'), { ...profile, country: 'CM' }));
+    });
+
+    it('denies a user setting the country on another user profile', async () => {
+      await seedUser('user-2');
+
+      const db = testEnv.authenticatedContext('user-1').firestore();
+
+      await assertFails(setDoc(doc(db, 'users/user-2'), { country: 'CM' }, { merge: true }));
+    });
   });
 
   // ---------------------------------------------------------------------------

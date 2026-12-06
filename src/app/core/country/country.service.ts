@@ -1,8 +1,11 @@
-import { Injectable, computed, signal } from '@angular/core';
+import { DOCUMENT, Injectable, PLATFORM_ID, REQUEST_CONTEXT, computed, inject, signal } from '@angular/core';
+import { isPlatformServer } from '@angular/common';
 
 import {
   CountryCode,
   DEFAULT_COUNTRY,
+  IP_COUNTRY_META,
+  ZebronRequestContext,
   ZEBRON_COUNTRIES,
   countryFromTimeZone,
   isCountryCode,
@@ -11,41 +14,82 @@ import {
 
 const STORAGE_KEY = 'zebron.country';
 
+/** Where the visitor's country came from. */
+export type CountrySource = 'profile' | 'device' | 'ip' | 'timeZone' | 'default';
+
 /**
  * The visitor's country: which jobs and blog posts they see.
  *
- * 1. The country they chose (header menu), saved on this device.
- * 2. Otherwise the browser's time zone (Africa/Douala → Cameroon).
- * 3. Otherwise the United States.
+ * 1. The signed-in person's profile (users/{uid}.country), so it follows
+ *    them across devices (AuthService.loadUserProfile).
+ * 2. The country they chose (header menu), saved on this device.
+ * 3. The country of their IP address, worked out by the server
+ *    (src/server.ts), so server-rendered pages already use it.
+ * 4. The browser's time zone (Africa/Douala → Cameroon).
+ * 5. The United States.
  *
- * The server renders with the default; the browser switches on start-up.
+ * Search engines and other robots always get the United States.
  */
 @Injectable({ providedIn: 'root' })
 export class CountryService {
   private readonly state = signal<CountryCode>(DEFAULT_COUNTRY);
+  private readonly from = signal<CountrySource>('default');
 
   readonly country = this.state.asReadonly();
+  readonly source = this.from.asReadonly();
   readonly current = computed(() => zebronCountry(this.state()));
   readonly countries = ZEBRON_COUNTRIES;
 
-  /** true when the person chose the country themselves. */
-  readonly chosen = signal(false);
+  /** true when the country is the person's own choice (profile or device). */
+  readonly chosen = computed(() => this.from() === 'profile' || this.from() === 'device');
+
+  private readonly document = inject(DOCUMENT);
 
   constructor() {
-    const saved = this.read();
-    if (saved) {
-      this.state.set(saved);
-      this.chosen.set(true);
+    if (isPlatformServer(inject(PLATFORM_ID))) {
+      const context = inject(REQUEST_CONTEXT, { optional: true }) as ZebronRequestContext | null;
+      const fromIp = context?.ipCountry;
+      if (isCountryCode(fromIp)) this.use(fromIp, 'ip');
       return;
     }
-    const detected = countryFromTimeZone(this.browserTimeZone());
-    if (detected) this.state.set(detected);
+
+    const saved = this.read();
+    if (saved) {
+      this.use(saved, 'device');
+      return;
+    }
+    const fromIp = this.ipCountry();
+    if (fromIp) {
+      this.use(fromIp, 'ip');
+      return;
+    }
+    const fromTimeZone = countryFromTimeZone(this.browserTimeZone());
+    if (fromTimeZone) this.use(fromTimeZone, 'timeZone');
   }
 
+  /** The person chose a country in the header menu: saved on this device. */
   setCountry(code: CountryCode): void {
     if (!isCountryCode(code)) return;
+    this.use(code, 'device');
+    this.save(code);
+  }
+
+  /**
+   * The signed-in person's profile has a country: it wins over everything
+   * else, and is kept on this device too, so the next visit starts with it.
+   */
+  useProfileCountry(code: unknown): void {
+    if (!isCountryCode(code)) return;
+    this.use(code, 'profile');
+    this.save(code);
+  }
+
+  private use(code: CountryCode, source: CountrySource): void {
     this.state.set(code);
-    this.chosen.set(true);
+    this.from.set(source);
+  }
+
+  private save(code: CountryCode): void {
     try {
       localStorage.setItem(STORAGE_KEY, code);
     } catch {
@@ -60,6 +104,11 @@ export class CountryService {
     } catch {
       return null;
     }
+  }
+
+  private ipCountry(): CountryCode | null {
+    const value = this.document?.querySelector?.(`meta[name="${IP_COUNTRY_META}"]`)?.getAttribute('content');
+    return isCountryCode(value) ? value : null;
   }
 
   private browserTimeZone(): string | null {

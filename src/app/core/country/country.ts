@@ -43,6 +43,19 @@ export const ZEBRON_COUNTRIES: readonly ZebronCountry[] = [
 
 export const DEFAULT_COUNTRY: CountryCode = 'US';
 
+/**
+ * Name of the <meta> tag the server adds to every page with the country of
+ * the visitor's IP address (src/server.ts). Only the country is passed on;
+ * the IP address is never stored.
+ */
+export const IP_COUNTRY_META = 'zebron-ip-country';
+
+/** What the server passes to the app for one request (src/server.ts). */
+export interface ZebronRequestContext {
+  /** Country of the visitor's IP address, when Zebron serves it; null for robots. */
+  ipCountry?: CountryCode | null;
+}
+
 export function isCountryCode(value: unknown): value is CountryCode {
   return ZEBRON_COUNTRIES.some((country) => country.code === value);
 }

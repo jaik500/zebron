@@ -14,6 +14,7 @@ import {
   getDoc,
   serverTimestamp,
   setDoc,
+  updateDoc,
   writeBatch,
 } from 'firebase/firestore';
 
@@ -21,6 +22,8 @@ import { firebaseAuth, firestore, markOfflineDataForClearing } from './firebase-
 import { User } from '../models/user.model';
 import { AuditService } from './audit.service';
 import { LoggerService } from './logger.service';
+import { CountryService } from '../country/country.service';
+import { CountryCode, isCountryCode } from '../country/country';
 
 /** Wait after sign-out before reloading (see protectOfflineData). */
 const SIGN_OUT_RELOAD_DELAY_MS = 400;
@@ -49,6 +52,10 @@ export class AuthService {
    */
   private readonly logger =
     inject(LoggerService);
+
+  /** The visitor's country (CountryService never injects AuthService). */
+  private readonly country =
+    inject(CountryService);
 
   // ============================================================
   // AUTHENTICATION STATE
@@ -202,6 +209,14 @@ export class AuthService {
       );
 
       this.currentUser.set(user);
+
+      // The profile's country follows the person across devices. A
+      // profile without one takes the country they chose on this device.
+      if (isCountryCode(user.country)) {
+        this.country.useProfileCountry(user.country);
+      } else if (this.country.chosen()) {
+        void this.saveCountry(this.country.country());
+      }
 
       // Ensure this signed-in user's public Community profile exists.
       // Never copy private fields or authorization roles into it.
@@ -857,6 +872,22 @@ export class AuthService {
   // ============================================================
 
   /**
+   * Save the signed-in person's country (US or CM) on their profile, so it
+   * follows them to other devices. Does nothing when signed out.
+   */
+  async saveCountry(code: CountryCode): Promise<void> {
+    const uid = this.authenticatedUser()?.uid;
+    if (!uid || !isCountryCode(code)) return;
+    try {
+      await updateDoc(doc(firestore, 'users', uid), { country: code });
+      const user = this.currentUser();
+      if (user?.id === uid) this.currentUser.set({ ...user, country: code });
+    } catch (error) {
+      this.logger.warn('AuthService', 'Could not save the country on the profile.', { userId: uid, reason: error instanceof Error ? error.message : String(error) });
+    }
+  }
+
+  /**
    * Register a new Zebron user.
    *
    * New registrations are always assigned the canonical
@@ -934,6 +965,8 @@ export class AuthService {
         platformRole: 'user',
         // Retained for legacy compatibility.
         role: 'user',
+        // The country detected or chosen when they signed up (US or CM).
+        country: this.country.country(),
         createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
       });

@@ -9,6 +9,7 @@ import { MatMenuModule } from '@angular/material/menu';
 
 import { LocalizationService } from '../../../core/services/localization.service';
 import { CountryService } from '../../../core/country/country.service';
+import { AuthService } from '../../../core/services/auth.service';
 import { CountryCode } from '../../../core/country/country';
 import { I18nService } from '../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
@@ -59,7 +60,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
           mat-menu-item
           type="button"
           [attr.aria-current]="selected ? 'true' : null"
-          (click)="country.setCountry(item.code)"
+          (click)="selectCountry(item.code)"
         >
           <span class="flex w-full items-center gap-3">
             <span
@@ -132,6 +133,13 @@ export class LanguageSwitcherComponent {
 
   protected readonly country = inject(CountryService);
   private readonly i18n = inject(I18nService);
+  private readonly auth = inject(AuthService);
+
+  /** Chosen here: kept on this device and, when signed in, on the profile. */
+  protected selectCountry(code: CountryCode): void {
+    this.country.setCountry(code);
+    void this.auth.saveCountry(code);
+  }
 
   protected countryName(code: CountryCode): string {
     const item = this.country.countries.find((c) => c.code === code);

@@ -16,6 +16,8 @@ import { getAuth } from 'firebase-admin/auth';
 import { getFirestore } from 'firebase-admin/firestore';
 import { buildAppManifest, installableApp, isSafeOrganizationId } from './app/shared/app-install/installable-apps';
 import { ZEBRON_ENVIRONMENT } from './app/core/environment/environments';
+import { CountryCode, IP_COUNTRY_META, ZebronRequestContext } from './app/core/country/country';
+import { countryOfIp } from './server/ip-country';
 
 /**
  * Initialize Firebase Admin for server-side operations.
@@ -150,25 +152,6 @@ const CODING_LAB_PYTHON_POLICY = [
   "script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval' https://cdn.jsdelivr.net",
   "connect-src https://cdn.jsdelivr.net",
 ].join('; ');
-
-// TEMPORARY (staging check): which headers reach the server, to find a geo
-// header. Logs header names, and values only for geo-like names (never IPs,
-// cookies or tokens). Removed once checked.
-let headerProbeCount = 0;
-app.use((req, _res, next) => {
-  if (projectId === 'zebron-staging' && headerProbeCount < 30) {
-    headerProbeCount++;
-    const names = Object.keys(req.headers).sort();
-    const geo: Record<string, string> = {};
-    for (const name of names) {
-      if (/geo|country|region|city|appengine|latlong/i.test(name) && !/ip|forwarded/i.test(name)) {
-        geo[name] = String(req.headers[name]);
-      }
-    }
-    console.log('HEADER_PROBE', JSON.stringify({ path: req.path, names, geo }));
-  }
-  next();
-});
 
 app.use((_req, res, next) => {
   res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
@@ -905,12 +888,57 @@ app.use(
 );
 
 /**
+ * The country of the visitor's IP address (US or CM), so pages open in
+ * their country (CountryService). App Hosting passes the visitor's address
+ * in X-Fah-Client-Ip (no country header reaches the server); it is looked
+ * up in the list bundled with the server (src/server/ip-country.ts) and
+ * never stored or logged. Search engines and other robots get none, so
+ * they keep seeing the United States pages.
+ */
+const ROBOTS =
+  /bot|crawl|spider|slurp|mediapartners|google-inspectiontool|googleother|feedfetcher|lighthouse|pagespeed|headlesschrome|bingpreview|yandex|baidu|duckduck|facebookexternalhit|facebot|meta-externalagent|linkedin|whatsapp|telegram|discord|slack|embedly|curl\/|wget\/|python-requests|axios\/|node-fetch/i;
+
+function requestIpCountry(req: express.Request): CountryCode | null {
+  const userAgent = req.get('user-agent') ?? '';
+  if (!userAgent || ROBOTS.test(userAgent) || LINK_PREVIEW_BOTS.test(userAgent)) return null;
+  const forwarded = req.get('x-fah-client-ip') ?? req.get('x-forwarded-for')?.split(',')[0] ?? req.socket.remoteAddress;
+  try {
+    return countryOfIp(forwarded);
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Add <meta name="zebron-ip-country"> to a page, for the browser
+ * (CountryService); pages the browser builds (index.csr.html) need it too.
+ * The page then differs per visitor, so shared caches must not keep it.
+ */
+async function withIpCountry(response: Response, country: CountryCode | null): Promise<Response> {
+  if (!country || !response.body || !(response.headers.get('content-type') ?? '').includes('text/html')) return response;
+  const html = await response.text();
+  const meta = `<meta name="${IP_COUNTRY_META}" content="${country}">`;
+  const headers = new Headers(response.headers);
+  headers.delete('content-length');
+  if (!headers.has('cache-control')) headers.set('Cache-Control', 'private, no-cache');
+  return new Response(html.includes('</head>') ? html.replace('</head>', `${meta}</head>`) : html, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
+
+/**
  * Handle all other requests by rendering the Angular application.
  */
 app.use((req, res, next) => {
+  const ipCountry = requestIpCountry(req);
+  const context: ZebronRequestContext = { ipCountry };
   angularApp
-    .handle(req)
-    .then((response) => (response ? writeResponseToNodeResponse(response, res) : next()))
+    .handle(req, context)
+    .then(async (response) =>
+      response ? writeResponseToNodeResponse(await withIpCountry(response, ipCountry), res) : next(),
+    )
     .catch(next);
 });
 

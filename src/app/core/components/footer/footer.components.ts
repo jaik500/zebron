@@ -69,6 +69,8 @@ import { ZEBRON_SOCIAL_LINKS } from '../../config/social-links';
             © {{ currentYear }} Zebron
             <span class="mx-1 text-white/30" aria-hidden="true">·</span>
             <a href="mailto:support@inbound.zebron.org" class="hover:text-white">contact&#64;zebron.org</a>
+            <span class="mx-1 text-white/30" aria-hidden="true">·</span>
+            <a href="https://db-ip.com" target="_blank" rel="noopener noreferrer" class="hover:text-white">IP Geolocation by DB-IP</a>
           </p>
         </div>
       }
@@ -316,6 +318,9 @@ import { ZEBRON_SOCIAL_LINKS } from '../../config/social-links';
                    text-white/50"
           >
             © {{ currentYear }} Zebron. All rights reserved.
+            <!-- Country of the visitor's IP address (src/server/ip-country.ts): DB-IP Lite, CC BY 4.0. -->
+            <span class="mx-1.5 text-white/30" aria-hidden="true">·</span>
+            <a href="https://db-ip.com" target="_blank" rel="noopener noreferrer" class="hover:text-white">IP Geolocation by DB-IP</a>
           </p>
 
           <a

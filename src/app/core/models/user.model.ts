@@ -36,6 +36,12 @@ export interface User {
   // Optional preferences.
   preferredLanguage?: string;
 
+  /**
+   * Zebron country (US or CM): which jobs and blog posts they see. Set at
+   * sign-up from the detected country; changed in the header menu.
+   */
+  country?: 'US' | 'CM';
+
   // Optional profile information.
   bio?: string;
   website?: string;

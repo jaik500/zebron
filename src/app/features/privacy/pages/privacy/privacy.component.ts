@@ -37,7 +37,7 @@ import { MatIconModule } from '@angular/material/icon';
                 Privacy Policy
               </h1>
 
-              <p class="text-xs text-gray-500">Legal · Last updated: August 31, 2026</p>
+              <p class="text-xs text-gray-500">Legal · Last updated: December 5, 2026</p>
             </div>
           </div>
 
@@ -62,6 +62,12 @@ import { MatIconModule } from '@angular/material/icon';
                 email address, account information, organization information, resource submissions,
                 job information, or messages submitted through contact forms.
               </p>
+
+              <p class="mt-2">
+                Your account also keeps your Zebron country (United States or Cameroon), which
+                decides the jobs and blog posts you see. It is set when you sign up and changes when
+                you pick another country in the header menu.
+              </p>
             </section>
 
             <section>
@@ -71,6 +77,16 @@ import { MatIconModule } from '@angular/material/icon';
                 Zebron may collect technical information associated with your use of the platform,
                 such as browser, device, network, and usage information. This information may be
                 used to operate, secure, maintain, and improve the platform.
+              </p>
+
+              <p class="mt-2">
+                When you open a page, Zebron looks up which country your IP address belongs to, to
+                show the jobs and blog posts for your country. The lookup happens on our server with
+                a country list we keep ourselves; your IP address is not stored or sent anywhere for
+                it. The list is
+                <a href="https://db-ip.com" target="_blank" rel="noopener noreferrer" class="text-[#007979] underline">IP Geolocation by DB-IP</a>
+                (licensed under
+                <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" class="text-[#007979] underline">CC BY 4.0</a>).
               </p>
             </section>
 

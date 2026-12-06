@@ -971,12 +971,17 @@ return request.resource.data.keys().hasAll([
 && request.resource.data.createdAt is string;
 }
 match /users/{userId} {
+function validUserCountry() {
+return !request.resource.data.keys().hasAny(["country"])
+|| request.resource.data.country in ["US", "CM"];
+}
 allow get: if isCurrentUser(userId)
 || isPlatformAdmin();
 allow list: if isPlatformAdmin();
 allow create: if isPlatformAdmin()
 || (
 isCurrentUser(userId)
+&& validUserCountry()
 && request.resource.data.get("role", "user") != "admin"
 && request.resource.data.get("platformRole", "") != "platform-admin"
 );
@@ -984,6 +989,7 @@ allow update: if
 isPlatformAdmin()
 || (
 isCurrentUser(userId)
+&& validUserCountry()
 && request.resource.data.get("role", "")
 == resource.data.get("role", "")
 && (
