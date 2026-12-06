@@ -35,6 +35,7 @@ export class DonationService {
         {
           amount: number;
           email?: string;
+          returnOrigin?: string;
         },
         {
           url: string;
@@ -49,6 +50,10 @@ export class DonationService {
         amount,
         email:
           email?.trim() || undefined,
+        // Stripe sends the donor back to this site (zebron.org, staging or
+        // local); the function only accepts the addresses it knows.
+        returnOrigin:
+          typeof window === 'undefined' ? undefined : window.location.origin,
       });
 
     if (!result.data?.url) {

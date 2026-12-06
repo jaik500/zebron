@@ -395,6 +395,17 @@ export const routes: Routes = [
         },
         loadComponent: () => import('./features/donate/pages/donate/donate.component').then((m) => m.DonateComponent),
     },
+    // Where Stripe Checkout sends the donor back (createDonationCheckout).
+    {
+        path: 'donate/success',
+        data: { title: 'Thank you', outcome: 'success' },
+        loadComponent: () => import('./features/donate/pages/donate-result/donate-result.component').then((m) => m.DonateResultComponent),
+    },
+    {
+        path: 'donate/cancel',
+        data: { title: 'Donation cancelled', outcome: 'cancel' },
+        loadComponent: () => import('./features/donate/pages/donate-result/donate-result.component').then((m) => m.DonateResultComponent),
+    },
     // -----------------------------------------------------
     // ABOUT
     // -----------------------------------------------------

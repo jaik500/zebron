@@ -1611,6 +1611,25 @@ function clean(value: unknown): string | undefined {
 }
 
 
+/**
+ * Sites a donor may be sent back to after Stripe Checkout. Anything else
+ * (or nothing) goes back to zebron.org, so the function can't be used to
+ * send people elsewhere.
+ */
+const DONATION_RETURN_ORIGINS = new Set([
+  "https://zebron.org",
+  "https://www.zebron.org",
+  "https://zebron--zebron-staging.us-east4.hosted.app",
+  "http://localhost:4200",
+  "http://localhost:4000",
+]);
+
+function donationReturnOrigin(value: unknown): string {
+  return typeof value === "string" && DONATION_RETURN_ORIGINS.has(value) ?
+    value :
+    "https://zebron.org";
+}
+
 export const createDonationCheckout = onCall(
   {
     region: "us-central1",
@@ -1620,7 +1639,11 @@ export const createDonationCheckout = onCall(
     const data = request.data as {
       amount?: unknown;
       email?: unknown;
+      returnOrigin?: unknown;
     };
+
+    // Back to the site the donor came from: /donate/success or /donate/cancel.
+    const origin = donationReturnOrigin(data.returnOrigin);
 
     const amount =
       typeof data.amount === "number" ?
@@ -1698,10 +1721,10 @@ export const createDonationCheckout = onCall(
         customer_email: email,
 
         success_url:
-          "https://zebron.org/donate/success?session_id={CHECKOUT_SESSION_ID}",
+          `${origin}/donate/success?session_id={CHECKOUT_SESSION_ID}`,
 
         cancel_url:
-          "https://zebron.org/donate/cancel",
+          `${origin}/donate/cancel`,
 
         metadata: {
           donationAmount: amount.toFixed(2),
