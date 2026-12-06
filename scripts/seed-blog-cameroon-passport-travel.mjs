@@ -22,23 +22,9 @@
  *   node scripts/seed-blog-cameroon-passport-travel.mjs --apply --draft     # save both as drafts to review first
  *   node scripts/seed-blog-cameroon-passport-travel.mjs --apply             # publish both
  *   node scripts/seed-blog-cameroon-passport-travel.mjs --apply --overwrite # replace them (comments, reactions and dates are kept)
- *   GCLOUD_PROJECT=zebron-staging node scripts/seed-blog-cameroon-passport-travel.mjs --apply   # staging preview
+ *   GCLOUD_PROJECT=zebron-staging node scripts/seed-blog-cameroon-passport-travel.mjs --apply   # staging preview (gcloud login)
  */
-import { initializeApp, applicationDefault } from "firebase-admin/app";
-import { getFirestore, FieldValue, Timestamp } from "firebase-admin/firestore";
-
-const PROJECT_ID = process.env.GCLOUD_PROJECT || "zebron-2b49f";
-
-const args = new Set(process.argv.slice(2));
-const APPLY = args.has("--apply");
-const DRAFT = args.has("--draft");
-const OVERWRITE = args.has("--overwrite");
-const PIN = args.has("--pin");
-
-initializeApp({ credential: applicationDefault(), projectId: PROJECT_ID });
-const db = getFirestore();
-
-const readingMinutes = (text) => Math.max(1, Math.round(text.trim().split(/\s+/).length / 220));
+import { run, seedBlogPosts } from "./lib/seed-blog-posts.mjs";
 
 const SOURCES = `
 - [Henley & Partners : Henley Passport Index, classement 2026 / 2026 ranking](https://www.henleyglobal.com/passport-index/ranking)
@@ -245,57 +231,4 @@ ${SOURCES}`,
   },
 ];
 
-async function main() {
-  console.log(`${APPLY ? "Writing" : "Dry run:"} ${POSTS.length} posts to ${PROJECT_ID} as ${DRAFT ? "drafts" : "published"}${PIN ? ", pinned" : ""}, shown in CM only\n`);
-
-  const now = Date.now();
-  for (const [index, POST] of POSTS.entries()) {
-    const content = POST.content.trim();
-    const ref = db.collection("blogPosts").doc(POST.id);
-    const existing = await ref.get();
-
-    if (existing.exists && !OVERWRITE) {
-      console.log(`  skip    ${POST.id} (already exists; use --overwrite to replace)`);
-      continue;
-    }
-
-    const keptDate = existing.exists ? existing.get("publishedAt") : null;
-    const data = {
-      section: "public",
-      organizationId: null,
-      title: POST.title,
-      excerpt: POST.excerpt,
-      content,
-      topic: POST.topic,
-      cover: POST.cover,
-      coverImage: POST.coverImage,
-      coverImageAlt: POST.coverImageAlt,
-      pinned: PIN,
-      readingMinutes: readingMinutes(content),
-      status: DRAFT ? "draft" : "published",
-      reviewNote: null,
-      authorId: "zebron-editorial",
-      authorName: "Zebron Editorial Team",
-      related: [],
-      countries: ["CM"],
-      updatedAt: FieldValue.serverTimestamp(),
-      // A second apart, French last, so the French post is the newest.
-      publishedAt: DRAFT ? null : keptDate ?? Timestamp.fromMillis(now + index * 1000),
-      publishAt: null,
-      ...(existing.exists ? {} : { createdAt: FieldValue.serverTimestamp() }),
-    };
-
-    console.log(`  ${existing.exists ? "replace" : "create "} ${POST.id}  [${POST.topic}, ${data.readingMinutes} min read]`);
-
-    if (APPLY) {
-      await ref.set(data, { merge: true });
-    }
-  }
-
-  console.log(APPLY ? "\nDone. Open /cm/blog (or /blog from Cameroon) to see them." : "\nNothing written. Add --apply to publish.");
-}
-
-main().catch((error) => {
-  console.error(error);
-  process.exit(1);
-});
+run(seedBlogPosts(POSTS.map((post) => ({ ...post, countries: ["CM"] }))));
