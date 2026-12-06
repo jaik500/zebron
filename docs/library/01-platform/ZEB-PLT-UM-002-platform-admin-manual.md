@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.1
+version: 1.2
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -208,7 +208,8 @@ reply reopens them.
 **Admin → Jobs** (`/admin/jobs`): **Add job**, **Import CSV**, filters and
 status chips; **⋮ → View** chooses List, Cards or Split. A job can be saved
 without a salary. Each job has a **Country** (United States or Cameroon), which
-decides the board it shows on. **⋮ → Job providers**: **Test Connection**
+decides the board it shows on. For **Cameroon**, **Pay period** offers
+**Monthly** (chosen for you) and the pay is in FCFA. **⋮ → Job providers**: **Test Connection**
 checks the USAJOBS key; **Sync** imports federal jobs now (it also runs every
 12 hours).
 
@@ -341,3 +342,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.0 | 2026-12-05 | Zebron platform team (written with Claude) | First version, from the Knowledge Center articles (edition 258) |
 | 1.0 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |
 | 1.1 | 2026-12-06 | Zebron platform team (written with Claude) | §9: View dropdown in the Jobs ⋮ menu; jobs save without a salary |
+| 1.2 | 2026-12-06 | Zebron platform team (written with Claude) | §9: Monthly pay in FCFA for jobs in Cameroon |

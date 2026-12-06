@@ -10,7 +10,8 @@ export interface JobCompensation {
   min?: number;
   max?: number;
   currency?: string;
-  period?: 'hour' | 'year';
+  /** 'month' is offered for jobs in Cameroon, where pay is usually monthly. */
+  period?: 'hour' | 'month' | 'year';
 }
 
 export interface Job {

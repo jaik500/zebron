@@ -1012,7 +1012,7 @@ export class JobDetailComponent implements OnInit {
           ...(pay.min != null && pay.max != null && pay.min !== pay.max
             ? { minValue: pay.min, maxValue: pay.max }
             : { value: pay.min ?? pay.max }),
-          unitText: pay.period === 'hour' ? 'HOUR' : 'YEAR',
+          unitText: pay.period === 'hour' ? 'HOUR' : pay.period === 'month' ? 'MONTH' : 'YEAR',
         },
       };
     }
@@ -1158,7 +1158,7 @@ export class JobDetailComponent implements OnInit {
 
     const currency = compensation.currency ?? 'USD';
 
-    const period = compensation.period === 'hour' ? '/hour' : '/year';
+    const period = compensation.period === 'hour' ? '/hour' : compensation.period === 'month' ? '/month' : '/year';
 
     const formatter = new Intl.NumberFormat('en-US', {
       style: 'currency',

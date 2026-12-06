@@ -267,7 +267,7 @@ export async function loadDirectory(): Promise<{ sources: DirectorySource[]; loc
     const place = [text(data.location?.city, 80), text(data.location?.state, 40)].filter(Boolean).join(", ");
     const arrangement = text(data.workArrangement);
     const pay = data.compensation && (typeof data.compensation.min === "number" || typeof data.compensation.max === "number") ?
-      `Pay: ${[data.compensation.min, data.compensation.max].filter((value: unknown) => typeof value === "number").map((value: number) => `$${value.toLocaleString("en-US")}`).join("–")}${data.compensation.period === "hour" ? " an hour" : data.compensation.period === "year" ? " a year" : ""}.` :
+      `Pay: ${[data.compensation.min, data.compensation.max].filter((value: unknown) => typeof value === "number").map((value: number) => `$${value.toLocaleString("en-US")}`).join("–")}${data.compensation.period === "hour" ? " an hour" : data.compensation.period === "month" ? " a month" : data.compensation.period === "year" ? " a year" : ""}.` :
       "";
 
     sources.push({

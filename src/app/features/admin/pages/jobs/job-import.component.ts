@@ -460,7 +460,7 @@ function validate(values: Record<Column, string>): string[] {
   if (values.datePosted && !isDate(values.datePosted)) errors.push('datePosted must be YYYY-MM-DD');
   if (values.payMin && Number.isNaN(Number(values.payMin))) errors.push('payMin must be a number');
   if (values.payMax && Number.isNaN(Number(values.payMax))) errors.push('payMax must be a number');
-  if (values.payPeriod && !['hour', 'year'].includes(values.payPeriod.toLowerCase())) errors.push('payPeriod must be hour or year');
+  if (values.payPeriod && !['hour', 'month', 'year'].includes(values.payPeriod.toLowerCase())) errors.push('payPeriod must be hour, month or year');
   if (values.status && !['draft', 'active'].includes(values.status.toLowerCase())) errors.push('status must be draft or active');
 
   return errors;
@@ -491,7 +491,7 @@ function toJob(
             ...(payMin !== undefined ? { min: payMin } : {}),
             ...(payMax !== undefined ? { max: payMax } : {}),
             currency: 'USD',
-            period: (values.payPeriod.toLowerCase() || 'year') as 'hour' | 'year',
+            period: (values.payPeriod.toLowerCase() || 'year') as 'hour' | 'month' | 'year',
           },
         }
       : {}),

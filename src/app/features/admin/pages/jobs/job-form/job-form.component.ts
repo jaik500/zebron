@@ -1,7 +1,7 @@
 import { Component, DestroyRef, OnInit, inject, input, output, signal } from '@angular/core';
 import { ZEBRON_COUNTRIES, countryCodeFromText } from '../../../../../core/country/country';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { debounceTime, distinctUntilChanged } from 'rxjs';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
+import { debounceTime, distinctUntilChanged, map } from 'rxjs';
 
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 
@@ -323,7 +323,7 @@ import { MatIconModule } from '@angular/material/icon';
                     <!-- The country decides which job board shows the job (core/country). -->
                     <mat-form-field appearance="outline" class="zb-field">
                       <mat-label>Country</mat-label>
-                      <mat-select id="country" formControlName="country">
+                      <mat-select id="country" formControlName="country" (selectionChange)="onCountryChange()">
                         @for (name of countryOptions(); track name) {
                           <mat-option [value]="name">{{ name }}</mat-option>
                         }
@@ -342,18 +342,25 @@ import { MatIconModule } from '@angular/material/icon';
                   <div class="grid gap-x-3 sm:grid-cols-3">
                     <mat-form-field appearance="outline" class="zb-field">
                       <mat-label>Minimum pay</mat-label>
-                      <input matInput id="salaryMin" type="number" inputmode="decimal" min="0" formControlName="salaryMin" placeholder="e.g. 60000" />
+                      <input matInput id="salaryMin" type="number" inputmode="decimal" min="0" formControlName="salaryMin" [placeholder]="isCameroon() ? 'e.g. 150000' : 'e.g. 60000'" />
                     </mat-form-field>
                     <mat-form-field appearance="outline" class="zb-field">
                       <mat-label>Maximum pay</mat-label>
-                      <input matInput id="salaryMax" type="number" inputmode="decimal" min="0" formControlName="salaryMax" placeholder="e.g. 90000" />
+                      <input matInput id="salaryMax" type="number" inputmode="decimal" min="0" formControlName="salaryMax" [placeholder]="isCameroon() ? 'e.g. 250000' : 'e.g. 90000'" />
                     </mat-form-field>
                     <mat-form-field appearance="outline" class="zb-field">
                       <mat-label>Pay period</mat-label>
                       <mat-select id="salaryPeriod" formControlName="salaryPeriod">
+                        <!-- Monthly: jobs in Cameroon (pay is usually monthly there, in FCFA). -->
+                        @if (isCameroon() || jobForm.controls.salaryPeriod.value === 'month') {
+                          <mat-option value="month">Monthly</mat-option>
+                        }
                         <mat-option value="year">Yearly</mat-option>
                         <mat-option value="hour">Hourly</mat-option>
                       </mat-select>
+                      @if (isCameroon()) {
+                        <mat-hint>Amounts in FCFA</mat-hint>
+                      }
                     </mat-form-field>
                   </div>
                 </div>
@@ -532,6 +539,18 @@ export class JobFormComponent implements OnInit {
   /** Countries a job can be in: Zebron's countries, plus another one an imported job already has. */
   protected readonly countryOptions = signal<string[]>(ZEBRON_COUNTRIES.map((country) => country.name));
 
+  /**
+   * The person picked a country: Cameroon starts the pay period on Monthly
+   * (when it was Yearly or empty); leaving Cameroon turns Monthly back into
+   * Yearly. Only on a pick, so an edited job keeps the period it was saved with.
+   */
+  protected onCountryChange(): void {
+    const cameroon = countryCodeFromText(this.jobForm.controls.country.value) === 'CM';
+    const period = this.jobForm.controls.salaryPeriod;
+    if (cameroon && (period.value === '' || period.value === 'year')) period.setValue('month');
+    if (!cameroon && period.value === 'month') period.setValue('year');
+  }
+
   /** The form value for a job's country; keeps a country Zebron doesn't list (USAJOBS posts abroad). */
   private useCountry(text: string | undefined): string {
     const code = countryCodeFromText(text);
@@ -591,6 +610,12 @@ export class JobFormComponent implements OnInit {
 
     featured: [false],
   });
+
+  /** The job is in Cameroon: Monthly pay is offered and amounts are in FCFA (also for a loaded job). */
+  protected readonly isCameroon = toSignal(
+    this.jobForm.controls.country.valueChanges.pipe(map((country) => countryCodeFromText(country) === 'CM')),
+    { initialValue: false },
+  );
 
   // =========================================================
   // Initialization
@@ -767,7 +792,7 @@ export class JobFormComponent implements OnInit {
 
         salaryMax: job.compensation?.max != null ? String(job.compensation.max) : '',
 
-        salaryPeriod: job.compensation?.period ?? 'year',
+        salaryPeriod: job.compensation?.period ?? (countryCodeFromText(job.location?.country) === 'CM' ? 'month' : 'year'),
 
         skills: (job.skills ?? []).join(', '),
 
@@ -1069,6 +1094,7 @@ export class JobFormComponent implements OnInit {
             formValue.salaryMin,
             formValue.salaryMax,
             formValue.salaryPeriod,
+            formValue.country,
           ),
 
           skills: this.parseList(formValue.skills),
@@ -1168,6 +1194,7 @@ const organization =
           formValue.salaryMin,
           formValue.salaryMax,
           formValue.salaryPeriod,
+          formValue.country,
         ),
 
         skills: this.parseList(formValue.skills),
@@ -1216,6 +1243,7 @@ const organization =
     salaryMin: string | number | null | undefined,
     salaryMax: string | number | null | undefined,
     salaryPeriod: string | null | undefined,
+    country?: string | null,
   ): JobCompensation | undefined {
     /*
      * Form controls can return strings or numbers.
@@ -1264,7 +1292,10 @@ const organization =
     /*
      * Normalize the selected pay period.
      */
-    const period = salaryPeriod === 'hour' || salaryPeriod === 'year' ? salaryPeriod : 'year';
+    const period = salaryPeriod === 'hour' || salaryPeriod === 'month' || salaryPeriod === 'year' ? salaryPeriod : 'year';
+
+    /* Jobs in Cameroon are paid in FCFA; others keep the default (US dollars). */
+    const currency = countryCodeFromText(country ?? undefined) === 'CM' ? 'XAF' : undefined;
 
     /*
      * Build the compensation object.
@@ -1281,6 +1312,8 @@ const organization =
             max: maxValue,
           }
         : {}),
+
+      ...(currency ? { currency } : {}),
 
       period,
     };

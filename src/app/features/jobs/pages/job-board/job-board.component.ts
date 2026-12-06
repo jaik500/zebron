@@ -541,7 +541,7 @@ export class JobBoardComponent implements OnInit {
       pay.min != null && pay.max != null && pay.min !== pay.max
         ? `${money(pay.min)} to ${money(pay.max)}`
         : money((pay.min ?? pay.max) as number);
-    return `${range}${pay.period === 'hour' ? ' an hour' : pay.period === 'year' ? ' a year' : ''}`;
+    return `${range}${pay.period === 'hour' ? ' an hour' : pay.period === 'month' ? ' a month' : pay.period === 'year' ? ' a year' : ''}`;
   }
 
   /** "Posted today", "Posted 3 days ago", or the date for older listings. */
