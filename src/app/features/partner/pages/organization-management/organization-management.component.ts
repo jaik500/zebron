@@ -31,6 +31,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { AnnouncementManagerComponent } from '../../announcements/announcement-manager.component';
 import { OrganizationAuditLogComponent } from '../../audit/organization-audit-log.component';
+import { OrganizationDataExportComponent } from '../../data-export/organization-data-export.component';
 import {
   OrganizationMailboxService,
   organizationMailboxAddress,
@@ -104,7 +105,7 @@ interface PageSearchItem {
   selector: 'app-organization-management',
   standalone: true,
   imports: [
-    TranslatePipe,RouterLink, FormsModule, MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule, MatSelectModule, AnnouncementManagerComponent, OrganizationAuditLogComponent],
+    TranslatePipe,RouterLink, FormsModule, MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule, MatSelectModule, AnnouncementManagerComponent, OrganizationAuditLogComponent, OrganizationDataExportComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <main class="min-h-screen bg-gray-50 pt-14" [style]="accentStyle()">
@@ -1213,6 +1214,23 @@ interface PageSearchItem {
               }
             </section>
           }
+
+          <!-- YOUR DATA: admins and owners (functions/src/organization-data-export.ts) -->
+          @if (canViewAudit() && organizationStore.selectedOrganizationId(); as organizationId) {
+            <section id="organization-data" class="mt-8 scroll-mt-24 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+              <div class="flex items-center gap-3 px-5 py-5 sm:px-6">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-slate-700">
+                  <mat-icon>download</mat-icon>
+                </span>
+                <span class="min-w-0">
+                  <span class="block text-xs font-semibold uppercase tracking-wider text-[color:var(--zb-accent,#007979)]">{{ 'Security & compliance' | t }}</span>
+                  <span class="mt-1 block text-lg font-bold text-gray-900">{{ 'Your data' | t }}</span>
+                  <span class="mt-1 block text-sm text-gray-600">{{ 'Download a copy of the data your organization keeps in Zebron.' | t }}</span>
+                </span>
+              </div>
+              <app-organization-data-export [organizationId]="organizationId"></app-organization-data-export>
+            </section>
+          }
         }
       </div>
     </main>
@@ -1377,6 +1395,7 @@ export class OrganizationManagementComponent implements OnInit {
     section('members', 'Organization Members', 'Browse regular members and open their learning dashboard.', 'groups', 'members learners students directory learning', { scroll: 'organization-members-directory', expand: 'members' });
     if (this.canViewAudit()) {
       section('audit', 'Audit Log', 'Every change made by your organization, by Zebron, and by the system.', 'history', 'audit log history changes security compliance', { scroll: 'organization-audit', expand: 'audit' });
+      section('data', 'Your data', 'Download a copy of the data your organization keeps in Zebron.', 'download', 'data export download copy backup csv json privacy pos', { scroll: 'organization-data' });
     }
     for (const member of this.members()) {
       const name = this.memberName(member);

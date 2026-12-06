@@ -369,7 +369,7 @@ e-mails ne sont jamais enregistrés.
 
 ### Exporter vos données
 
-**Paramètres → Vos données → Exporter les données du POS** (propriétaires et
+**Administration → Vos données → Exporter les données du POS** (propriétaires et
 administrateurs) télécharge un fichier zip avec tous vos enregistrements de
 Zebron POS : magasins, produits, ventes, mouvements de stock, clôtures de
 journée et événements de caisse. Il contient un fichier JSON avec tout et un
@@ -437,4 +437,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.0 | 2026-12-05 | Zebron platform team (rédigé avec Claude) | Première version, à partir des articles du Centre de connaissances (édition 258) |
 | 1.0 | 2026-12-06 | Zebron owner | Approuvé (« Yes, approve them ») |
 | 1.1 | 2026-12-06 | Zebron platform team (rédigé avec Claude) | §4 : la page d’accueil pour le Cameroun, zebron.org/cm |
-| 1.2 | 2026-12-06 | Zebron platform team (rédigé avec Claude) | §14 : exporter vos données (Paramètres → Vos données) |
+| 1.2 | 2026-12-06 | Zebron platform team (rédigé avec Claude) | §14 : exporter vos données (Administration → Vos données) |

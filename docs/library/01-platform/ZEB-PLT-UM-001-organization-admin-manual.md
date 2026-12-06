@@ -334,7 +334,7 @@ and email contents are never stored.
 
 ### Exporting your data
 
-**Settings → Your data → Export POS data** (owners and administrators)
+**Administration → Your data → Export POS data** (owners and administrators)
 downloads a zip file with all your Zebron POS records: stores, products,
 sales, stock movements, day closes and till events. It holds one JSON file
 with everything and one CSV file per kind of record, which opens in a
@@ -397,4 +397,4 @@ reason on that page; contact Zebron.
 | 1.0 | 2026-12-05 | Zebron platform team (written with Claude) | First version, from the Knowledge Center articles (edition 258) |
 | 1.0 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |
 | 1.1 | 2026-12-06 | Zebron platform team (written with Claude) | §4: the Cameroon home page, zebron.org/cm |
-| 1.2 | 2026-12-06 | Zebron platform team (written with Claude) | §14: exporting your data (Settings → Your data) |
+| 1.2 | 2026-12-06 | Zebron platform team (written with Claude) | §14: exporting your data (Administration → Your data) |

@@ -70,7 +70,7 @@ Zebron will:
    [This log is planned: phase 4 of the data tenancy plan.]
 5. Help the Organization answer the people the data is about (access,
    correction, deletion, objection), mainly through the export and deletion
-   tools in the applications. [Export exists for Zebron POS (Settings → Your data); deletion and the other applications are planned.]
+   tools in the applications. [Export exists for Zebron POS (Administration → Your data); deletion and the other applications are planned.]
 6. Tell the Organization without undue delay, and at the latest within
    [48 hours], after becoming aware of a breach affecting its data, with what
    is known, and keep it informed.
