@@ -51,6 +51,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-013 | 2026-12-06: professional profile (articles 269) | `60c1681` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-013-2026-12-06.md` |
 | ZEB-PLT-RN-014 | 2026-12-06: resources in Cameroon (articles 270) | `2bfb551` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-014-2026-12-06.md` |
 | ZEB-PLT-RN-015 | 2026-12-06: schools and concours in Cameroon, Cameroon blog posts, data home (articles 272) | `780d229` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-015-2026-12-06.md` |
+| ZEB-PLT-RN-016 | 2026-12-06: top bar on tablets | `985031d` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-016-2026-12-06.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
