@@ -1,0 +1,262 @@
+---
+id: ZEB-PLT-UM-003
+title: "Zebron : guide du membre"
+application: Platform
+type: User manual
+version: 1.0
+status: Draft
+owner: Zebron platform team
+approved_by:
+approved_on:
+created: 2026-12-05
+last_reviewed:
+next_review:
+classification: Public
+language: fr
+---
+
+# Zebron : guide du membre
+
+## 1. À qui s’adresse ce guide
+
+À tous ceux qui utilisent Zebron : visiteurs, personnes ayant un compte Zebron
+et membres d’une organisation (école, entreprise ou association) présente sur
+Zebron. Il explique comment trouver ce qu’on cherche, gérer son compte, les
+emplois, l’apprentissage, la communauté et l’aide.
+
+Si vous gérez une organisation, lisez aussi ZEB-PLT-UM-001 (Manuel du
+propriétaire et de l’administrateur d’organisation). La version anglaise de ce
+guide est `ZEB-PLT-UM-003-member-guide.md`.
+
+> Certains écrans ne sont pas encore traduits : leurs boutons gardent alors
+> leur nom anglais, que ce guide indique tel quel.
+
+## 2. Ce que vous pouvez faire
+
+- Chercher des ressources, formations intensives (bootcamps), cours, articles
+  de blog et articles d’aide
+- Trouver des emplois, les enregistrer et recevoir des alertes chaque jour
+- Suivre des cours, des quiz et des certifications, et garder vos certificats
+- Lire vos propres documents (PDF, EPUB, Word) et remplir des formulaires PDF
+- Publier, commenter et envoyer des messages dans la communauté
+- Rejoindre votre organisation et utiliser ses applications
+- Obtenir de l’aide auprès de l’assistant ou par une demande d’assistance
+- Installer Zebron sur votre téléphone et l’utiliser hors connexion
+
+## 3. Avant de commencer
+
+- Beaucoup de pages sont ouvertes sans compte : l’accueil, les ressources, les
+  offres d’emploi, le blog et le catalogue de cours.
+- Pour enregistrer votre progression, publier ou rejoindre une organisation,
+  **Créer un compte** sur zebron.org (e-mail et mot de passe, ou Google).
+- **Pays et langue.** Zebron couvre les États-Unis et le Cameroun. Cliquez sur
+  le bouton du pays et de la langue en haut de la page (par exemple **US · EN**
+  ou **CM · FR**) pour choisir votre **Pays** et votre **Langue**. Le pays
+  décide des emplois et des articles de blog affichés ; la langue est
+  indépendante. Une fois connecté, votre choix vous suit sur tous vos
+  appareils.
+
+## 4. S’y retrouver
+
+- **Le menu** (☰, en haut à droite) : votre nom ouvre votre profil ;
+  **Platform** liste les applications que vous pouvez ouvrir.
+- **All apps** liste toutes les applications publiques. Cliquez sur
+  l’**étoile** d’une carte pour l’ajouter aux favoris (gardés dans ce
+  navigateur).
+- **Rechercher** : tapez dans la case de l’accueil et appuyez sur Entrée. La
+  recherche trouve les outils et pages, ressources, bootcamps, cours, articles
+  de blog (tout le texte) et articles d’aide. Chaque mot doit correspondre ;
+  les petits mots sont ignorés et les accents ne comptent pas (**pele** trouve
+  **Pelé**). Les pastilles n’affichent qu’un type de résultat. Les emplois ont
+  leur propre recherche.
+
+## 5. Votre compte et votre profil
+
+Appuyez sur votre photo (ou l’icône de compte) en haut, ou allez sur
+`/profile`.
+
+- **Photo** : l’**appareil photo** sur votre image → téléversez une photo
+  (PNG, JPEG ou WebP, jusqu’à 5 Mo). Elle s’enregistre aussitôt.
+- **Informations personnelles** : nom, coordonnées, lieu, présentation, site
+  web → **Enregistrer**. Votre e-mail, téléphone et code postal restent privés.
+- **Learning** : vos cours, certificats, certifications, parcours et résultats.
+- **Paramètres** : le changement de mot de passe vous envoie un lien par
+  e-mail ; **Demandes d’assistance** ; **Se déconnecter**. Pour supprimer votre
+  compte, ouvrez une demande d’assistance.
+
+## 6. Rejoindre une organisation
+
+1. Ouvrez le lien de l’e-mail d’invitation.
+2. **Se connecter** avec l’adresse à laquelle l’invitation a été envoyée (ou
+   **Créer un compte** d’abord).
+3. Choisissez **Accepter l’invitation**, puis **Aller au portail partenaire**.
+
+Le tableau de bord de votre organisation montre ses applications : cliquez sur
+la **flèche** d’une carte pour l’ouvrir.
+
+> **En cas de problème :** le compte connecté ne correspond pas : connectez-vous
+> avec l’adresse invitée (**Utiliser un autre compte**). Invitation plus
+> disponible : demandez-en une nouvelle. Déjà acceptée : vous êtes déjà membre.
+
+## 7. Emplois
+
+- **zebron.org/jobs** : cherchez par poste, compétence ou employeur, et par
+  lieu ; filtrez par mode de travail, type de contrat et catégorie. **Apply**
+  vous mène au site de l’employeur. Le tableau montre les emplois de votre
+  pays.
+- **Save** enregistre une offre (connecté) ; vos offres sont dans **My jobs**
+  (`/jobs/my`).
+- **Alertes** : dans My jobs, **New alert** → mots-clés, région, mode, type →
+  **Create alert**. Jusqu’à 5 alertes, envoyées une fois par jour.
+- **Prepare for this job** propose des cours Zebron gratuits pour les
+  compétences de l’offre.
+- Une offre se ferme 5 jours après sa date limite, ou 60 jours après sa
+  publication.
+
+## 8. Apprentissage
+
+**Cours** (`/courses`, ou Cours dans le menu de votre organisation)
+
+1. Ouvrez un cours et appuyez sur **Start course** (ou **Reprendre**).
+2. Lisez, regardez ou écoutez, puis répondez à la vérification rapide
+   (*quick check*). **Complete and continue** se débloque quand toutes les
+   réponses sont justes. La progression est enregistrée.
+3. À la fin, passez l’examen final si le cours en a un. **Un certificat
+   nécessite un examen final réussi.**
+
+- **My learning** montre une carte **Continuer**, votre parcours, vos
+  certificats, votre semaine et des recommandations. Les cours donnés par votre
+  organisation sont dans **Assigné à vous**.
+- Surlignez, prenez des notes et ajoutez des signets dans les leçons ; révisez
+  avec les cartes mémoire depuis la page du cours.
+- Certificats : imprimez ou enregistrez en PDF, ajoutez-les à LinkedIn.
+  N’importe qui peut vérifier un code de certificat sur `/verify`.
+
+**Certifications** (onglet Certifications) : un parcours ordonné de cours qui
+se termine par un examen de certification (75 % pour réussir, 60 minutes,
+3 tentatives puis 7 jours d’attente, valable 3 ans). Les cours se suivent dans
+l’ordre, sans en sauter.
+
+**Test Center** : ouvrez un quiz, choisissez les sujets, le nombre de
+questions, la difficulté et **Entraînement** (correction après chaque réponse)
+ou **Simulation d’examen**, puis commencez. Les quiz de votre organisation sont
+sur sa carte Test Center ; les quiz publics de Zebron sont sur
+`/test-center/quizzes`.
+
+**My documents** (Cours → My documents, ou `/courses/documents`) : vos propres
+fichiers PDF, EPUB, Word (.docx), texte et Markdown, visibles par vous seul
+(jusqu’à 50 Mo chacun, 100 documents, 500 Mo au total).
+
+- Lecture avec thèmes, taille du texte, sommaire et lecture à voix haute ;
+  surlignage et notes.
+- Remplissez les formulaires PDF, puis **Save**, **Save as a copy** ou
+  **Download filled PDF**.
+- **⋮ → Keep on this device** pour lire sans connexion.
+- Le bouton quiz écrit des questions à partir de ce que vous lisez (jusqu’à 10
+  quiz par jour).
+
+## 9. La communauté
+
+- **Communauté publique Zebron** (`/community`) : toute personne connectée.
+  La **communauté de votre organisation** (depuis votre tableau de bord) :
+  seulement ses membres ; les publications n’apparaissent jamais en public.
+- **Share something…** : un **Sujet**, un **Titre** et le texte sont
+  obligatoires. Ajoutez des photos, étiquettes, un sondage ou une ressource ;
+  les messages courts peuvent s’afficher en grand texte (**Big text**).
+- Commentez, réagissez, enregistrez, et signalez une publication (⋯ → Report)
+  à ses modérateurs.
+- **Messages** : démarrez une discussion avec le crayon, ou **Message** sur un
+  profil. Le ⋮ de chaque message propose **Copy text**, **Transférer**,
+  **Delete for me** et **Delete for everyone**. **Message settings** choisit qui
+  peut vous écrire et liste les personnes bloquées (**⋮ → Block** dans une
+  discussion).
+- La communauté fonctionne hors connexion : publications, commentaires et
+  réactions affichent **Waiting to send** et partent au retour de la
+  connexion. Se déconnecter supprime ce qui attend encore.
+
+## 10. Le blog
+
+**Blog** dans le menu, ou `/blog`. Cherchez ou choisissez un sujet ; **Read
+next** propose des articles proches. Réagissez avec **Utile** ou **J’ai appris
+quelque chose**, et commentez une fois connecté. Les articles publics ont
+**Copier le lien**. Votre organisation peut aussi avoir son propre blog pour
+ses membres.
+
+## 11. Ressources
+
+L’annuaire des ressources liste des services (alimentation, logement, santé,
+juridique, éducation…). **Verified by Zebron** avec une date signifie que
+Zebron a vérifié les informations à cette date ; **Before you go** indique qui
+peut en bénéficier, quoi apporter et comment faire la demande. Une erreur ?
+Appuyez sur **Report a problem** sous les boutons de contact (sans compte).
+Zebron n’est pas le prestataire : contactez-le directement pour son service.
+
+## 12. Notifications et application Zebron
+
+- **Notifications** (la cloche → `/notifications`) : activez les notifications
+  sur chaque appareil (**Turn on**), envoyez un test (**Send a test**), et
+  choisissez ce que vous recevez (messages, demandes d’assistance,
+  réservations, apprentissage, communauté, alertes emploi). Sur iPhone et
+  iPad, elles ne fonctionnent que dans l’application installée.
+- **Installer Zebron** : Android et ordinateurs : **Install the Zebron app**
+  dans le menu Zebron. iPhone/iPad : Safari → **Partager → Sur l’écran
+  d’accueil**.
+- Sur téléphone, la barre du bas propose **Retour**, **Suivant**, **Accueil**,
+  **Actualiser** et **⋯** (partager, langue).
+- **Hors connexion** : après une visite connectée, Zebron s’ouvre sans
+  connexion et montre ce que vous avez vu en dernier. Certaines choses
+  demandent une connexion (pages jamais ouvertes, appels, **Demander de
+  l’aide**, paiements).
+- **Mises à jour** : quand le message de nouvelle version apparaît, appuyez sur
+  recharger.
+- **Ordinateur partagé** : n’installez pas Zebron et ne gardez pas de
+  documents ; déconnectez-vous avant de partir.
+
+## 13. Obtenir de l’aide
+
+- **Demander de l’aide** (en bas à droite) répond à partir des articles d’aide
+  de Zebron et de votre organisation, selon votre rôle, et cite ses sources.
+  Les réponses de l’IA peuvent être fausses : vérifiez les sources.
+- **Demandes d’assistance** : **Aide et assistance** (tableau de bord ou menu
+  du compte), **Demandes d’assistance** sur votre profil, ou `/support` (aussi
+  pour les visiteurs). Choisissez une catégorie et une urgence, et décrivez le
+  problème. Choisissez qui répond : **Votre organisation** (cours, accès,
+  horaires) ou **Assistance Zebron** (le site, votre compte, les bogues).
+  Suivez les réponses dans **Mes demandes**.
+- Statuts : **Ouvrir → En cours → En attente du demandeur → Résolue →
+  Fermée**. Répondre rouvre une demande.
+- Contenu illégal ou risque pour la sécurité dans la communauté : signalez la
+  publication **et** ouvrez une demande avec la catégorie **Problème de
+  sécurité**.
+
+## 14. Questions fréquentes
+
+**Je vois du texte en anglais alors que le français est choisi.**
+Cet écran n’est pas encore traduit. Le contenu écrit par les personnes
+(publications, articles) reste dans sa langue. Signalez-le par une demande
+d’assistance (catégorie Suggestion) avec l’adresse de la page.
+
+**Les emplois affichés ne sont pas ceux de mon pays.**
+Changez le pays avec le bouton du pays et de la langue en haut de la page.
+
+**Mon cours ne donne pas de certificat.**
+Seuls les cours avec un examen final en donnent un, une fois l’examen réussi.
+
+**Je ne peux pas écrire à quelqu’un.**
+Ses réglages de messages ne le permettent pas, ou il vous a bloqué.
+
+**J’ai oublié mon mot de passe.**
+Profil → **Paramètres** → changement de mot de passe si vous êtes connecté ;
+sinon ouvrez une demande sur `/support`.
+
+## 15. Documents liés
+
+- ZEB-PLT-UM-001 Manuel du propriétaire et de l’administrateur d’organisation
+- ZEB-POS-UM-001 Zebron POS : manuel du caissier et du gérant
+- Le Centre de connaissances a un article pour chaque sujet de ce guide
+
+## Historique des révisions
+
+| Version | Date | Auteur | Modification |
+| --- | --- | --- | --- |
+| 1.0 | 2026-12-05 | Zebron platform team (rédigé avec Claude) | Première version, à partir des articles du Centre de connaissances (édition 258) |

@@ -1,0 +1,385 @@
+---
+id: ZEB-PLT-UM-001
+title: "Zebron: Organization owner and administrator manual"
+application: Platform
+type: User manual
+version: 1.0
+status: Draft
+owner: Zebron platform team
+approved_by:
+approved_on:
+created: 2026-12-05
+last_reviewed:
+next_review:
+classification: Public
+language: en
+---
+
+# Zebron: Organization owner and administrator manual
+
+## 1. Who this manual is for
+
+People who run an organization on Zebron: **owners**, **administrators** and
+**managers**. It covers bringing your organization onto Zebron, setting it up,
+managing people and roles, and the tools you use to run it.
+
+For the till, see ZEB-POS-UM-001 (Zebron POS). For members, see
+ZEB-PLT-UM-003 (Member guide). The French version of this manual is
+`ZEB-PLT-UM-001-organization-admin-manual.fr.md`.
+
+## 2. What you can do
+
+- Apply, complete onboarding and invite your team
+- Give each person the right role, change it or remove access
+- Brand your organization (color, background, logo)
+- Request, suspend and retire applications; handle requests and the contract
+- Publish dashboard banners and build dashboards
+- Use the organization mailbox
+- Run learning: assign courses, training groups, Knowledge Center articles
+- Moderate your community
+- Read the audit log
+- Install your organization's own app
+
+## 3. Before you start
+
+- **A Zebron account** (email and password). Create one at zebron.org
+  (**Create an account**) if you don't have one.
+- **The right role.** Each person has one role in each organization. Each role
+  can do everything the roles below it can:
+
+| Role | Can also… |
+| --- | --- |
+| **Member** | Use every application the organization has; open personal support tickets |
+| **Staff** | Manage the Test Center and Knowledge Center (the **gear** on their cards) |
+| **Manager** | Open **Administration**: invite people, change roles below their own, dashboard banners, mailbox, Contract & Billing, organization support tickets, member profiles, community moderation, training groups they lead |
+| **Administrator** | Organization Setup, Configuration and the Audit Log; request application changes (the owner approves) |
+| **Owner** | Approve requests, accept the partner agreement, transfer ownership, terminate the contract |
+
+> A Zebron platform administrator can see every organization. Their badge says
+> **Platform Admin**, even where their organization role is Member.
+
+## 4. Bringing your organization onto Zebron
+
+**Apply**
+
+1. On the Zebron home page choose **Organization Application** (or go to
+   zebron.org/organizations/apply).
+2. Fill in the organization information, the **Primary Contact** and the
+   applications you want (for example Community, Test Center, Knowledge
+   Center).
+3. In **Primary Contact**, choose the **Country** (United States, Cameroon or
+   another country) and the **Type of business**. In Cameroon you can also give
+   your **NIU** and **RCCM** (optional).
+4. **Save Draft** to finish later, or **Submit Application**.
+
+**Follow it**
+
+Open **View application status**. It moves through **Submitted → Under Review
+→ Approved → Provisioning → Onboarding → Active**. If Zebron needs changes, you
+see **Application requires changes** with the reason. After you submit, only
+Zebron can change it.
+
+The country sets your currency (FCFA in Cameroon, US dollars in the United
+States), time zone and default language. Owners and administrators can change
+them later in **Settings → Organization → Country and business**.
+
+**Complete onboarding** (the primary contact, now the **Owner**)
+
+1. **Organization Profile**: name, description, website, phone, email,
+   location.
+2. **Owner Profile**: your name and contact details.
+3. **Invite Team**: send invitations with roles (you can skip this and invite
+   later).
+4. **Configuration**: default member role, self-registration, administrator
+   notifications and brand colors.
+5. On the review page, choose **Go to Partner Dashboard**.
+
+Each step saves as you go. You can change these settings later in
+**Administration → Organization Setup / Configuration**.
+
+## 5. Your dashboard
+
+Open **Partner Portal**, then **Enter** on your organization. What you see
+depends on your role:
+
+| Card | Who sees it |
+| --- | --- |
+| Application cards (Community, Test Center, Knowledge Center…) | Everyone. Staff and above see a **gear** (management); members an **arrow** |
+| **Administration** | Managers, administrators, owners |
+| **Organization Setup**, **Configuration**, **Audit Log** | Administrators and owners |
+| **Contract & Billing**, **Support Tickets**, **Dashboard Banners** | Managers and above |
+| **Mailbox** | Managers and above, and staff given a departmental mailbox |
+| **My Account** (Profile, Help & Support) | Everyone |
+
+An amber **Complete your profile** banner shows until a person adds their first
+and last name.
+
+The **Administration** page has a **Search this page** bar (on phones, the
+search icon at the top right). Type a section (*banners*, *audit*, *invite*,
+*color*, *contract*, *mail*), an application, or a person's name or email, and
+press Enter.
+
+## 6. People and roles
+
+**Invite someone**
+
+1. Open **Administration**.
+2. In **Staff & Access Management**, choose **Invite member**.
+3. Type the email address and pick a role. You can only choose roles **below
+   your own**.
+4. Send. The person gets an email with a link.
+
+**What the invited person does:** open the link, **Sign in** with the invited
+email (or **Create Account** first), choose **Accept Invitation**, then **Go to
+Partner Portal**.
+
+> **If something goes wrong (invitations):**
+>
+> - "The signed-in account does not match the email address…": sign out and
+>   sign in with the invited address (**Use Another Account**).
+> - "This invitation is no longer available": it expired or was cancelled.
+>   Send a new one.
+> - "This invitation has already been accepted": the person is already a
+>   member.
+
+**Change a role or remove access**
+
+1. In the members list, click the person's avatar to check who they are.
+2. Use the **Role** menu to change their role, or **Deactivate** to remove
+   access (**Reactivate** restores it).
+
+Rules: you can only manage people whose role is below yours, and only move
+them to roles below yours. Nobody can change their own role or deactivate
+themselves. The owner role can't be given from the app (see Transfer
+ownership).
+
+> A role change applies at once, but a page someone already had open can keep
+> the old access for up to one hour. For an urgent removal, ask Zebron support
+> to disable the account.
+
+**Transfer ownership** (owner)
+
+1. **Administration → Contract & Billing → More requests → Transfer
+   ownership**.
+2. Pick the active member who should become owner and send the request.
+3. Zebron approves it. The new person becomes **Owner** and you become
+   **Administrator**. Both are emailed.
+
+## 7. Branding (owners and administrators)
+
+1. Open **Settings** from the dashboard, then **Appearance → Show**.
+2. Pick one of eight colors and a **Page background** (**Plain**, **Tinted**,
+   **Gray** or **Dark gray**). The preview shows the result.
+3. Press **Save**. Every page of your organization changes at once.
+4. **Upload logo**: PNG, JPEG or WebP up to 5 MB (square works best; SVG is not
+   accepted). **Replace logo** or **Remove** later. The logo saves at once.
+
+Only these colors are offered because each keeps text readable.
+
+> **If something goes wrong:** "The appearance could not be saved" or "The
+> logo could not be uploaded" usually means you are not an owner or
+> administrator of this organization. Otherwise contact Zebron support.
+
+## 8. Contract & Billing and requests to Zebron
+
+Open **Contract & Billing** from the dashboard (managers and above).
+
+- **Contract**: number, plan, status (Active, Ending, Ended), dates, the
+  30-day notice period and the agreement version.
+- **Download PDF**: a summary of the contract, applications and agreement. On
+  a phone it is the round PDF icon at the top right.
+- **Billing**: the billing contact (managers can edit). No prices are set up
+  yet.
+- **Applications**: each application with its status. Open the list with the
+  down arrow. Use **Request**, **Suspend**, **Resume** or **Retire**. On a
+  phone, Suspend, Resume and Retire are in the application's **⋮** menu.
+- **Requests**: everything sent to Zebron and its status.
+- **Agreement**: the full text. The owner accepts each new version.
+
+**How a request is approved**
+
+1. A manager or administrator sends it (for example **Request** on an
+   application).
+2. If it needs the owner, it shows **Awaiting owner**; the owner **Approves**
+   or **Declines**.
+3. It goes to Zebron (**Submitted**). Zebron approves it (for example the
+   application is switched on) or rejects it with a note.
+
+Owner requests go straight to Zebron. The requester or the owner can
+**Withdraw** an open request.
+
+**Terminating the contract** (owner)
+
+1. **Contract & Billing → More requests → Terminate contract**.
+2. Type the organization's name exactly and give a reason, then confirm. The
+   30-day notice starts that day.
+3. Everyone keeps access until the end date. **Request a data export** first if
+   you need a copy. The owner can **Cancel termination** before the end.
+4. When it ends, the organization is suspended, everyone is emailed, and data
+   is kept for 90 days for export.
+
+## 9. Dashboard banners (managers and above)
+
+1. **Administration → Dashboard Banners → New banner**.
+2. Choose what you are announcing: event, new cohort, graduation, student
+   shout-out or general announcement. A headline and message are suggested.
+3. Edit the **headline**, **message** and the optional **button text and
+   link** (the button shows only with an https:// link).
+4. Pick the theme, artwork and headline font, or add a photo link.
+5. Optionally set **Show from** and **Show until**.
+6. **Publish banner**, or **Save as hidden** to finish later.
+
+States: **Live**, **Scheduled**, **Ended**, **Hidden**. Members can close a
+banner; editing it shows it to everyone again.
+
+## 10. Dashboards
+
+Click **Dashboards** next to Your Workspace. You only see dashboards and
+widgets your role allows.
+
+**Create or edit** (managers and above)
+
+1. **New dashboard**: name it and start from **Organization overview**,
+   **Learning**, **Business overview** or **Blank**.
+2. **Edit**: drag widgets by their handle or use the arrows; a widget's **⋮**
+   opens its settings, sizes and **Remove**.
+3. **Add widget** (up to 12): key figures, lists, progress, bar charts, app
+   shortcuts, notes, live polls.
+4. Choose **Who can see it** and **Who can edit it**, then **Save**.
+
+Administrators and owners can use **⋮ → Make this the default**. Team-wide
+figures update every night; **⋮ → Refresh learning figures** updates them now
+(at most every 10 minutes). Each widget has a **CSV** button.
+
+## 11. The organization mailbox
+
+The Mailbox is requested by the owner on **Contract & Billing**. Once set up,
+open it from the **Mailbox** card next to Administration.
+
+- Your address looks like **your-slug@zebron.org** (shown at the top; click to
+  copy). Email sent to it arrives in the **Inbox**.
+- **Compose** or **Reply**. Emails go out as "Your Organization via Zebron" and
+  replies come back to the Inbox. Up to 5 attachments (7 MB in total).
+- Folders: **Inbox**, **Sent**, **Archived**, with search.
+- **Departmental mailboxes** (owners and administrators): in the mailbox
+  switcher choose **Manage mailboxes**, add one (for example Admissions) and
+  tick the staff who work in it.
+
+Limits: 10 recipients per email and 200 emails per organization per day.
+
+## 12. Learning
+
+**Assign a course** (managers and above)
+
+1. **Learning** → gear → **Manage courses**, then **Assign** next to a
+   published course.
+2. Choose the whole course or one lesson, an optional **due date** and **note**,
+   and tick **Required** if it is mandatory.
+3. Tick the people and click **Assign to …**.
+
+Learners see it under **Assigned to you** on My learning. Follow progress in
+**Learning administration → Team progress** (Assignments and People tabs,
+**Download CSV**).
+
+**Offer Zebron courses and certifications** (administrators and owners)
+
+- **Manage courses → Choose Zebron courses**, tick them and **Save**.
+- **Certifications → Certifications your members see**: tick **Zebron
+  Certifications** and/or **External Professional Certifications**.
+
+**Training groups** (cohorts)
+
+Request Training Groups under **Contract & Billing → Learning**. Then:
+
+1. **Training Groups → New group**: name, type, dates, capacity, delivery,
+   leads (managers and above) and instructors (staff and above).
+2. **Add members**, or set **Edit → Enrollment** to **Request to join** or
+   **Application** and share **Copy join link**.
+3. **Assign a course** to the whole group; people who join later get it too.
+4. **New assignment** for written work and projects; staff review what
+   learners hand in (**Mark complete** or **Needs revision**).
+5. **Download PDF** gives the cohort report.
+
+The day after the end date the group is **Completed** and locked; after 30
+days it is archived. An administrator can **Reopen** it.
+
+**Knowledge Center articles** (staff and above)
+
+1. The **gear** on the Knowledge Center card → **New article**.
+2. Fill in the title, summary, type, category and tags, and write the article
+   (the preview shows the result).
+3. **Save draft** or **Publish**. **Archive** hides it later.
+
+Published articles also feed the **Ask for help** assistant.
+
+## 13. Community moderation (managers and above)
+
+Open your community's **Moderation** page.
+
+1. **Reports** shows each reported post and the reason.
+2. **Hide** (can be undone), **Remove** (deleted) or **Dismiss** the report.
+3. **Hidden posts** lists hidden posts; **Restore** brings one back.
+
+Managers and above also manage the organization's own topics from the
+community sidebar.
+
+## 14. The audit log (administrators and owners)
+
+**Administration → Audit Log** records every change to your organization's
+data: who, when, from where, what, and **before → after** for each field.
+Filter by person, area, dates and importance, or search; **Export CSV** saves
+it. Entries can't be edited or deleted and are kept for two years. Passwords
+and email contents are never stored.
+
+## 15. Your organization's own app
+
+1. On your dashboard, open **⋮** at the top right and choose **Install app**.
+2. Choose **Install** in the browser's prompt. On iPhone or iPad: Safari →
+   **Share → Add to Home Screen**.
+
+The app carries your organization's name, color and logo and opens on your
+dashboard.
+
+## 16. Questions people ask
+
+**A member says they see the Administration card.**
+Their account is a Zebron platform administrator (badge **Platform Admin**).
+
+**I can't find the role menu next to someone.**
+Their role is the same as yours or higher, or it is you.
+
+**A role I removed still works.**
+For up to one hour on pages already open. Ask Zebron support for an urgent
+removal.
+
+**A new role doesn't work yet.**
+It applies within seconds; if not, sign out and in again.
+
+**Where are my applications' settings?**
+**Administration → Application settings**: one link per application your role
+can manage.
+
+**"Name is suspended" or "has been closed".**
+Zebron suspended or closed the organization. Owners and administrators see the
+reason on that page; contact Zebron.
+
+## 17. Getting help
+
+- **Ask for help** (the help assistant, bottom right of every page) answers
+  from the Knowledge Center.
+- **My Account → Help & Support** on your dashboard opens a support ticket
+  (managers and above open tickets for the organization). Include what you were
+  doing, the message, and a screenshot.
+- The Knowledge Center has an article for each subject in this manual.
+
+## 18. Related documents
+
+- ZEB-OPS-SOP-001 Organization onboarding (Zebron team)
+- ZEB-PLT-UM-003 Member guide
+- ZEB-POS-UM-001 Zebron POS: Cashier and manager manual
+
+## Revision history
+
+| Version | Date | Author | Change |
+| --- | --- | --- | --- |
+| 1.0 | 2026-12-05 | Zebron platform team (written with Claude) | First version, from the Knowledge Center articles (edition 258) |

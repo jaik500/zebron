@@ -1,0 +1,423 @@
+---
+id: ZEB-PLT-UM-001
+title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
+application: Platform
+type: User manual
+version: 1.0
+status: Draft
+owner: Zebron platform team
+approved_by:
+approved_on:
+created: 2026-12-05
+last_reviewed:
+next_review:
+classification: Public
+language: fr
+---
+
+# Zebron : manuel du propriétaire et de l’administrateur d’organisation
+
+## 1. À qui s’adresse ce manuel
+
+Aux personnes qui gèrent une organisation sur Zebron : **propriétaires**,
+**administrateurs** et **gestionnaires**. Il explique comment faire entrer
+votre organisation sur Zebron, la configurer, gérer les personnes et les rôles,
+et utiliser les outils de gestion.
+
+Pour la caisse, voir ZEB-POS-UM-001 (Zebron POS). Pour les membres, voir
+ZEB-PLT-UM-003 (Guide du membre). La version anglaise de ce manuel est
+`ZEB-PLT-UM-001-organization-admin-manual.md`.
+
+> Certains écrans ne sont pas encore traduits : leurs boutons gardent alors
+> leur nom anglais, que ce manuel indique tel quel.
+
+## 2. Ce que vous pouvez faire
+
+- Déposer la demande, terminer l’intégration et inviter votre équipe
+- Donner à chacun le bon rôle, le changer ou retirer l’accès
+- Personnaliser l’organisation (couleur, fond, logo)
+- Demander, suspendre et retirer des applications ; suivre les demandes et le
+  contrat
+- Publier des bannières et créer des tableaux de bord
+- Utiliser la messagerie de l’organisation
+- Gérer l’apprentissage : cours assignés, groupes de formation, articles du
+  Centre de connaissances
+- Modérer votre communauté
+- Consulter le journal d’audit
+- Installer l’application de votre organisation
+
+## 3. Avant de commencer
+
+- **Un compte Zebron** (e-mail et mot de passe). Créez-en un sur zebron.org si
+  vous n’en avez pas.
+- **Le bon rôle.** Chaque personne a un rôle dans chaque organisation. Chaque
+  rôle peut faire tout ce que peuvent les rôles en dessous :
+
+| Rôle | Peut en plus… |
+| --- | --- |
+| **Membre** | Utiliser toutes les applications de l’organisation ; ouvrir des demandes d’assistance personnelles |
+| **Personnel** | Gérer le Test Center et le Centre de connaissances (l’**engrenage** sur leurs cartes) |
+| **Gestionnaire** | Ouvrir **Administration** : inviter, changer les rôles inférieurs au sien, bannières, messagerie, Contrat et facturation, demandes d’assistance de l’organisation, profils des membres, modération, groupes de formation qu’il anime |
+| **Administrateur** | Configuration de l’organisation, Configuration et Journal d’audit ; demander des changements d’applications (le propriétaire approuve) |
+| **Propriétaire** | Approuver les demandes, accepter le contrat partenaire, transférer la propriété, résilier le contrat |
+
+> Un administrateur de la plateforme Zebron voit toutes les organisations. Son
+> badge indique **Administrateur de la plateforme**, même si son rôle dans
+> l’organisation est Membre.
+
+## 4. Faire entrer votre organisation sur Zebron
+
+**Déposer la demande**
+
+1. Sur la page d’accueil de Zebron, choisissez **Demande d’organisation** (ou
+   allez sur zebron.org/organizations/apply).
+2. Remplissez les informations de l’organisation, le **Contact principal** et
+   les applications voulues (par exemple Communauté, Test Center, Centre de
+   connaissances).
+3. Dans **Contact principal**, choisissez le **Pays** (États-Unis, Cameroun ou
+   un autre pays) et le **Type d’activité**. Au Cameroun, vous pouvez aussi
+   indiquer votre **NIU** et votre **RCCM** (facultatif).
+4. **Enregistrer le brouillon** pour finir plus tard, ou **Envoyer la
+   demande**.
+
+**La suivre**
+
+Ouvrez **Voir le statut de la demande**. Elle passe par **Envoyé → En cours
+d’examen → Approuvé → Mise en service → Intégration → Actif**. Si Zebron a
+besoin de modifications, vous voyez **La demande doit être modifiée** avec la
+raison. Une fois la demande envoyée, seul Zebron peut la modifier.
+
+Le pays fixe la devise (FCFA au Cameroun, dollars américains aux États-Unis),
+le fuseau horaire et la langue par défaut. Propriétaires et administrateurs
+peuvent les changer plus tard dans **Paramètres → Organisation → Pays et
+activité**.
+
+**Terminer l’intégration** (le contact principal, devenu **Propriétaire**)
+
+1. **Profil de l’organisation** : nom, description, site web, téléphone,
+   e-mail, adresse.
+2. **Profil du propriétaire** : votre nom et vos coordonnées.
+3. **Inviter l’équipe** : envoyez des invitations avec les rôles (vous pouvez
+   passer cette étape et inviter plus tard).
+4. **Configuration** : rôle par défaut des membres, inscription libre,
+   notifications des administrateurs et couleurs.
+5. Sur la page de vérification, choisissez **Aller au tableau de bord
+   partenaire**.
+
+Chaque étape s’enregistre au fur et à mesure. Vous pouvez modifier ces
+réglages plus tard dans **Administration → Configuration de l’organisation /
+Configuration**.
+
+## 5. Votre tableau de bord
+
+Ouvrez **Portail partenaire**, puis **Entrer** sur votre organisation. Ce que
+vous voyez dépend de votre rôle :
+
+| Carte | Qui la voit |
+| --- | --- |
+| Cartes des applications (Communauté, Test Center, Centre de connaissances…) | Tout le monde. Le personnel et au-dessus voient un **engrenage** (gestion), les membres une **flèche** |
+| **Administration** | Gestionnaires, administrateurs, propriétaires |
+| **Configuration de l’organisation**, **Configuration**, **Journal d’audit** | Administrateurs et propriétaires |
+| **Contrat et facturation**, **Demandes d’assistance**, **Bannières du tableau de bord** | Gestionnaires et au-dessus |
+| **Messagerie** | Gestionnaires et au-dessus, et le personnel ayant une boîte de service |
+| **Mon compte** (Profil, Aide et assistance) | Tout le monde |
+
+Une bannière orange **Complétez votre profil** reste affichée tant qu’une
+personne n’a pas saisi son prénom et son nom.
+
+La page **Administration** a une barre de recherche (sur téléphone, l’icône
+loupe en haut à droite). Tapez une section (*bannières*, *audit*, *inviter*,
+*couleur*, *contrat*, *messagerie*), une application, ou le nom ou l’e-mail
+d’une personne, puis Entrée.
+
+## 6. Personnes et rôles
+
+**Inviter quelqu’un**
+
+1. Ouvrez **Administration**.
+2. Dans **Personnel et accès**, choisissez **Inviter un membre**.
+3. Saisissez l’adresse e-mail et choisissez un rôle. Vous ne pouvez choisir
+   que des rôles **inférieurs au vôtre**.
+4. Envoyez. La personne reçoit un e-mail avec un lien.
+
+**Ce que fait la personne invitée :** elle ouvre le lien, choisit **Se
+connecter** avec l’adresse invitée (ou **Créer un compte** d’abord), puis
+**Accepter l’invitation**, puis **Aller au portail partenaire**.
+
+> **En cas de problème (invitations) :**
+>
+> - Le compte connecté ne correspond pas à l’adresse invitée : déconnectez-vous
+>   et reconnectez-vous avec l’adresse invitée (**Utiliser un autre compte**).
+> - L’invitation n’est plus disponible : elle a expiré ou a été annulée.
+>   Envoyez-en une nouvelle.
+> - L’invitation a déjà été acceptée : la personne est déjà membre.
+
+**Changer un rôle ou retirer l’accès**
+
+1. Dans la liste des membres, cliquez sur l’avatar de la personne pour vérifier
+   son identité.
+2. Utilisez le menu **Rôle** pour changer son rôle, ou **Désactiver** pour
+   retirer l’accès (**Réactiver** le rétablit).
+
+Règles : vous ne gérez que les personnes dont le rôle est inférieur au vôtre,
+et seulement vers des rôles inférieurs au vôtre. Personne ne peut changer son
+propre rôle ni se désactiver. Le rôle de propriétaire ne se donne pas depuis
+l’application (voir Transférer la propriété).
+
+> Un changement de rôle s’applique tout de suite, mais une page déjà ouverte
+> peut garder l’ancien accès jusqu’à une heure. Pour un retrait urgent,
+> demandez au support Zebron de désactiver le compte.
+
+**Transférer la propriété** (propriétaire)
+
+1. **Administration → Contrat et facturation → Autres demandes → Transférer la
+   propriété**.
+2. Choisissez le membre actif qui deviendra propriétaire et envoyez la
+   demande.
+3. Zebron l’approuve. La personne devient **Propriétaire** et vous devenez
+   **Administrateur**. Vous recevez tous deux un e-mail.
+
+## 7. Personnalisation (propriétaires et administrateurs)
+
+1. Ouvrez **Paramètres** depuis le tableau de bord, puis la section
+   d’apparence (**Afficher**).
+2. Choisissez l’une des huit couleurs et un fond de page (uni, teinté, gris ou
+   gris foncé). L’aperçu montre le résultat.
+3. Appuyez sur **Enregistrer**. Toutes les pages de l’organisation changent
+   aussitôt.
+4. Téléversez un logo : PNG, JPEG ou WebP jusqu’à 5 Mo (de préférence carré ;
+   SVG refusé). Vous pouvez le remplacer ou le **Retirer** plus tard. Le logo
+   s’enregistre aussitôt.
+
+Seules ces couleurs sont proposées, car chacune garde le texte lisible.
+
+> **En cas de problème :** si l’apparence ou le logo ne s’enregistre pas, c’est
+> en général que vous n’êtes pas propriétaire ou administrateur de cette
+> organisation. Sinon, contactez le support Zebron.
+
+## 8. Contrat et facturation, et demandes à Zebron
+
+Ouvrez **Contrat et facturation** depuis le tableau de bord (gestionnaires et
+au-dessus).
+
+- **Contrat** : numéro, formule, statut (Actif, Fin prochaine, Terminée),
+  dates, préavis de 30 jours et version du contrat partenaire.
+- **Télécharger le PDF** : un résumé du contrat, des applications et du contrat
+  partenaire. Sur téléphone, c’est l’icône PDF ronde en haut à droite.
+- **Facturation** : le contact de facturation (modifiable par les
+  gestionnaires). Aucun tarif n’est encore configuré.
+- **Applications** : chaque application et son statut. Ouvrez la liste avec la
+  flèche. Utilisez **Demander**, **Suspendre**, **Reprendre** ou **Retirer**.
+  Sur téléphone, Suspendre, Reprendre et Retirer sont dans le menu **⋮** de
+  l’application.
+- **Demandes** : tout ce qui a été envoyé à Zebron, avec son statut.
+- **Contrat** (texte) : le texte complet. Le propriétaire accepte chaque
+  nouvelle version.
+
+**Comment une demande est approuvée**
+
+1. Un gestionnaire ou un administrateur l’envoie (par exemple **Demander** sur
+   une application).
+2. Si elle nécessite le propriétaire, elle attend son accord ; le propriétaire
+   choisit **Approuver** ou **Refuser**.
+3. Elle part chez Zebron (**Envoyé**). Zebron l’approuve (par exemple
+   l’application est activée) ou la rejette avec une note.
+
+Les demandes du propriétaire vont directement à Zebron. Le demandeur ou le
+propriétaire peut **Retirer la demande** tant qu’elle est ouverte.
+
+**Résilier le contrat** (propriétaire)
+
+1. **Contrat et facturation → Autres demandes → Résilier le contrat**.
+2. Saisissez exactement le nom de l’organisation et une raison, puis
+   confirmez. Le préavis de 30 jours commence ce jour-là.
+3. Tout le monde garde l’accès jusqu’à la date de fin. Faites d’abord
+   **Demander un export des données** si vous voulez une copie. Le
+   propriétaire peut **Annuler la résiliation** avant la fin.
+4. À la fin, l’organisation est suspendue, tout le monde reçoit un e-mail et
+   les données sont gardées 90 jours pour export.
+
+## 9. Bannières du tableau de bord (gestionnaires et au-dessus)
+
+1. **Administration → Bannières du tableau de bord → Nouvelle bannière**.
+2. Choisissez ce que vous annoncez : événement, nouvelle promotion, remise de
+   diplômes, mise à l’honneur d’un élève ou annonce générale. Un titre et un
+   message sont proposés.
+3. Modifiez le titre, le message et, si vous voulez, le texte et le lien du
+   bouton (le bouton n’apparaît qu’avec un lien https://).
+4. Choisissez le thème, l’illustration et la police du titre, ou ajoutez un
+   lien vers une photo.
+5. Si besoin, réglez **Afficher à partir du** et **Afficher jusqu’au**.
+6. **Publier la bannière**, ou **Enregistrer masquée** pour finir plus tard.
+
+États : **En ligne**, **Programmée**, **Terminée**, **Masquée**. Les membres
+peuvent fermer une bannière ; la modifier la réaffiche à tout le monde.
+
+## 10. Tableaux de bord
+
+Cliquez sur **Dashboards** à côté de **Votre espace de travail**. Vous ne
+voyez que les tableaux et widgets que votre rôle permet.
+
+**Créer ou modifier** (gestionnaires et au-dessus)
+
+1. **New dashboard** : nommez-le et partez d’un modèle (vue d’ensemble de
+   l’organisation, apprentissage, activité, ou vierge).
+2. **Modifier** : déplacez les widgets par leur poignée ou avec les flèches ;
+   le **⋮** d’un widget ouvre ses réglages, ses tailles et **Retirer**.
+3. **Add widget** (jusqu’à 12) : chiffres clés, listes, progression,
+   graphiques à barres, raccourcis d’applications, notes, sondages en direct.
+4. Choisissez qui peut le voir et qui peut le modifier, puis **Enregistrer**.
+
+Administrateurs et propriétaires peuvent en faire le tableau par défaut (menu
+**⋮**). Les chiffres de l’équipe se mettent à jour chaque nuit ; le menu **⋮**
+permet de rafraîchir les chiffres d’apprentissage tout de suite (au plus toutes
+les 10 minutes). Chaque widget a un bouton **CSV**.
+
+## 11. La messagerie de l’organisation
+
+La Messagerie se demande par le propriétaire dans **Contrat et facturation**.
+Une fois en place, ouvrez-la depuis la carte **Messagerie** à côté
+d’Administration.
+
+- Votre adresse ressemble à **votre-slug@zebron.org** (affichée en haut ;
+  cliquez pour la copier). Les e-mails envoyés à cette adresse arrivent dans la
+  **Boîte de réception**.
+- **Rédiger** ou **Répondre**. Les e-mails partent au nom de « Votre
+  organisation via Zebron » et les réponses reviennent dans la Boîte de
+  réception. Jusqu’à 5 pièces jointes (7 Mo au total).
+- Dossiers : **Boîte de réception**, **Envoyés**, **Archivé**, avec recherche.
+- **Boîtes de service** (propriétaires et administrateurs) : dans le sélecteur
+  de boîte, choisissez **Gérer les boîtes**, ajoutez-en une (par exemple
+  Admissions) et cochez le personnel qui y travaille.
+
+Limites : 10 destinataires par e-mail et 200 e-mails par organisation et par
+jour.
+
+## 12. Apprentissage
+
+**Assigner un cours** (gestionnaires et au-dessus)
+
+1. **Apprentissage** → engrenage → **Gérer les cours**, puis **Assigner** à
+   côté d’un cours publié.
+2. Choisissez le cours entier ou une leçon, une date limite et une note
+   facultatives, et cochez **Obligatoire** si besoin.
+3. Cochez les personnes et validez l’assignation.
+
+Les apprenants le voient dans **Assigné à vous**. Suivez la progression dans
+**Administration de l’apprentissage → Progrès de l’équipe** (onglets
+**Assignations** et **Personnes**, **Télécharger le CSV**).
+
+**Proposer les cours et certifications Zebron** (administrateurs et
+propriétaires)
+
+- Dans **Gérer les cours**, choisissez les cours Zebron, cochez-les et
+  **Enregistrer**.
+- Dans les certifications proposées aux membres, cochez **Certifications
+  Zebron** et/ou **Certifications professionnelles externes**.
+
+**Groupes de formation** (promotions)
+
+Demandez les groupes de formation dans **Contrat et facturation**, section
+Apprentissage. Ensuite :
+
+1. **Training Groups → New group** : nom, type, dates, capacité, modalité,
+   animateurs (gestionnaires et au-dessus) et formateurs (personnel et
+   au-dessus).
+2. Ajoutez des membres, ou réglez l’inscription sur demande d’adhésion ou sur
+   candidature, et partagez le lien d’inscription.
+3. Assignez un cours à tout le groupe ; les personnes qui arrivent plus tard le
+   reçoivent aussi.
+4. Créez des devoirs pour les travaux écrits et les projets ; le personnel
+   évalue les rendus (terminé ou à revoir).
+5. **Télécharger le PDF** donne le rapport de la promotion.
+
+Le lendemain de la date de fin, le groupe est **Terminé** et verrouillé ; au
+bout de 30 jours il est archivé. Un administrateur peut le rouvrir.
+
+**Articles du Centre de connaissances** (personnel et au-dessus)
+
+1. L’**engrenage** de la carte Centre de connaissances → **Nouvel article**.
+2. Remplissez le titre, le résumé, le type, la catégorie et les étiquettes, et
+   rédigez l’article (l’aperçu montre le résultat).
+3. **Enregistrer le brouillon** ou **Publier**. **Archiver** le masque plus
+   tard.
+
+Les articles publiés alimentent aussi l’assistant **Demander de l’aide**.
+
+## 13. Modération de la communauté (gestionnaires et au-dessus)
+
+Ouvrez la page de modération de votre communauté.
+
+1. Les signalements montrent chaque publication signalée et la raison.
+2. **Masquer** (réversible), **Retirer** (supprimée) ou **Ignorer** le
+   signalement.
+3. La liste des publications masquées permet de **Restaurer** une publication.
+
+Les gestionnaires et au-dessus gèrent aussi les sujets propres à
+l’organisation depuis le panneau latéral de la communauté.
+
+## 14. Le journal d’audit (administrateurs et propriétaires)
+
+**Administration → Journal d’audit** enregistre chaque modification des données
+de votre organisation : qui, quand, d’où, quoi, et **avant → après** pour chaque
+champ. Filtrez par personne, domaine, dates et importance, ou cherchez ;
+**Exporter en CSV** l’enregistre. Les entrées ne peuvent être ni modifiées ni
+supprimées et sont gardées deux ans. Les mots de passe et le contenu des
+e-mails ne sont jamais enregistrés.
+
+## 15. L’application de votre organisation
+
+1. Sur votre tableau de bord, ouvrez **⋮** en haut à droite et choisissez
+   d’installer l’application.
+2. Choisissez **Installer** dans la fenêtre du navigateur. Sur iPhone ou iPad :
+   Safari → **Partager → Sur l’écran d’accueil**.
+
+L’application porte le nom, la couleur et le logo de votre organisation et
+s’ouvre sur votre tableau de bord.
+
+## 16. Questions fréquentes
+
+**Un membre dit voir la carte Administration.**
+Son compte est administrateur de la plateforme Zebron (badge **Administrateur
+de la plateforme**).
+
+**Je ne trouve pas le menu des rôles à côté de quelqu’un.**
+Son rôle est égal ou supérieur au vôtre, ou c’est vous.
+
+**Un rôle que j’ai retiré fonctionne encore.**
+Jusqu’à une heure sur les pages déjà ouvertes. Demandez au support Zebron pour
+un retrait urgent.
+
+**Un nouveau rôle ne fonctionne pas encore.**
+Il s’applique en quelques secondes ; sinon, déconnectez-vous puis
+reconnectez-vous.
+
+**Où sont les réglages de mes applications ?**
+Dans **Administration**, section des réglages des applications : un lien par
+application que votre rôle peut gérer.
+
+**« … est suspendue » ou « … a été fermée ».**
+Zebron a suspendu ou fermé l’organisation. Propriétaires et administrateurs
+voient la raison sur cette page ; contactez Zebron.
+
+## 17. Obtenir de l’aide
+
+- **Demander de l’aide** (l’assistant, en bas à droite de chaque page) répond
+  à partir du Centre de connaissances.
+- **Mon compte → Aide et assistance** sur votre tableau de bord ouvre une
+  demande d’assistance (les gestionnaires et au-dessus en ouvrent pour
+  l’organisation). Indiquez ce que vous faisiez, le message affiché et une
+  capture d’écran.
+- Le Centre de connaissances a un article pour chaque sujet de ce manuel.
+
+## 18. Documents liés
+
+- ZEB-OPS-SOP-001 Intégration d’une organisation (équipe Zebron)
+- ZEB-PLT-UM-003 Guide du membre
+- ZEB-POS-UM-001 Zebron POS : manuel du caissier et du gérant
+
+## Historique des révisions
+
+| Version | Date | Auteur | Modification |
+| --- | --- | --- | --- |
+| 1.0 | 2026-12-05 | Zebron platform team (rédigé avec Claude) | Première version, à partir des articles du Centre de connaissances (édition 258) |

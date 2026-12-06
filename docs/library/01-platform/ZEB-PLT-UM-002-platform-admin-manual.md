@@ -1,0 +1,340 @@
+---
+id: ZEB-PLT-UM-002
+title: "Zebron: Platform administrator manual"
+application: Platform
+type: User manual
+version: 1.0
+status: Draft
+owner: Zebron platform team
+approved_by:
+approved_on:
+created: 2026-12-05
+last_reviewed:
+next_review:
+classification: Internal
+language: en
+---
+
+# Zebron: Platform administrator manual
+
+## 1. Who this manual is for
+
+Zebron's own platform administrators: the people who run zebron.org for every
+organization. It covers the admin area, the daily and weekly routine, and each
+admin tool. For what organization owners see, read ZEB-PLT-UM-001. For
+step-by-step procedures, see ZEB-OPS-SOP-001 (onboarding) and ZEB-OPS-SOP-002
+(incidents).
+
+Platform administrators can see and change data for every organization. Act
+only for a support, review or operational reason, and remember every admin
+change is recorded in the audit trail.
+
+## 2. Getting into the admin area
+
+- Sign in at zebron.org with your platform administrator account. On the home
+  page you see a gold **Admin** button next to Profile; nobody else sees it, and
+  every admin page checks access again.
+- The **admin dashboard** shows one teal card per tool. **Read more** shows a
+  card's full description. Click the **star** to pin a card to the top (gold
+  border), and use the search box to find a tool.
+- Your badge says **Platform Admin** in every organization, whatever your role
+  there.
+- Use a long, unique password. Two-step verification has no setup screen yet
+  (see §5, Security).
+
+## 3. Your routine
+
+**Every day**
+
+1. **Admin → Control Center → Overview**: what is waiting (partner requests,
+   organization sign-ups, resource submissions, support tickets) and what is
+   wrong (critical events, applications off, suspended organizations). Click a
+   number to go to it.
+2. **Admin → Support**: work **Needs a reply** and **Unassigned** first;
+   urgent tickets sort to the top (§6).
+3. **Admin → Partner Requests** and new **Organization Applications**
+   (ZEB-OPS-SOP-001).
+4. **Contact Mailbox** (§7).
+5. **Reviews** waiting for the home page (§10), community reports (§11),
+   resource problem reports (§12).
+
+**Every week**
+
+- Firebase console → Functions → Logs for errors; budget alerts and App Check
+  metrics.
+- **Control Center → Security**: fix anything marked **Fix now** or **Look at
+  this** (§5).
+- **Control Center → Overview → Backups** tile shows **Healthy** (§14).
+- **Admin → Usage and costs**: emails against the free plan, AI cost (§15).
+
+**After every platform change**
+
+- Publish the updated guide articles: **Admin → Knowledge Center → Import
+  guide** → **Check** → **Import** (§13).
+- Test on staging before the release (§17).
+
+## 4. The Control Center
+
+**Admin → Control Center** (`/admin/configuration`). Each tab has its own
+address that you can bookmark.
+
+**The status badge** (right of the header)
+
+| Colour | Label | Meaning |
+| --- | --- | --- |
+| Green | System Operational | Maintenance mode off, last health check passed |
+| Orange | System Unstable | Last health check found a problem |
+| Red | Maintenance Active | Maintenance mode is on |
+| Grey, pulsing | Checking Status | First health check running |
+
+**Tabs**
+
+- **Overview**: live counts of what needs attention; the **Backups** tile.
+- **Applications** (kill switch): set an application **On**, **Maintenance**
+  or **Off** for everyone. An application can't be switched off while another
+  switched-on application needs it (Learning needs Courses, Virtual Classroom,
+  Test Center and Training Groups off first; Test Center stays on while Courses
+  is on). **Hide navigation** keeps it working but removes it from menus.
+- **Settings**: one card for every admin page, grouped by application. Search
+  or filter.
+- **Operational Monitoring**: system health, operational events (acknowledge
+  and resolve), application readiness and the **Audit Trail**.
+- **Security**: live security checks (§5).
+- **Maintenance**: maintenance mode and its message, the **Environments** box
+  (links to production, staging, staging POS and both Firebase consoles), and
+  **quick links** to outside services (**Add link**, pencil to edit, × to
+  remove).
+
+> Maintenance mode today marks the platform as in maintenance in the Control
+> Center but does **not** block visitors. To take an application offline, set
+> it to **Maintenance** or **Off** on the Applications tab.
+
+## 5. Security checks
+
+**Control Center → Security** runs seven checks each time you open it or click
+**Re-check**:
+
+| Check | If it warns |
+| --- | --- |
+| Your sign-in (email verified) | No verify-email screen yet; a developer confirms the address |
+| Two-step verification | Stays at **Look at this** until an enrolment screen exists; meanwhile use strong passwords and 2-step on Google Cloud/Firebase console accounts |
+| Administrator access on your token | Sign out and in; then check **Admin → Users** shows platform-admin; then ask a developer to check the claims |
+| Audit trail recording | Make a harmless change and look for it in **Monitoring → Audit Trail** |
+| Refused or failed actions (7 days) | Open the Audit Trail: **Denied** (orange) and failures (red). Five or more refusals from one account is **Fix now**: look the account up, disable it in the Firebase console if you don't recognise the activity, tell its organization |
+| Open security events | **Monitoring → Operational Events**: **Acknowledge**, investigate, **Resolve** |
+| App Check | Not yet enforced; see the scaling and security runbook (ZEB-PLT-SEC-001) |
+
+## 6. Users, organizations and partner requests
+
+**Users** (**Admin → Users**)
+
+Edit an account and pick its **Role**: Standard User, Platform Administrator,
+Operator, Support or Auditor. A removed administrator loses access when their
+sign-in refreshes (up to an hour).
+
+- You can't remove your own administrator access, and the last platform
+  administrator can't be demoted.
+- Changing the email here changes the sign-in address. An address already in
+  use is refused.
+
+**Organization applications** (`/admin/organizations/applications`)
+
+**Start Review** → check → **Approve Application** (provisioning runs on its
+own) or **Reject Application** with a reason. **Recover Provisioning** re-runs
+a stopped provisioning. Full procedure: ZEB-OPS-SOP-001.
+
+**Organizations** (**Admin → Organizations**)
+
+- **Suspend** a whole organization (non-payment, serious breach): give a
+  reason. Members see "*Name* is suspended"; owners and administrators see your
+  reason. **Reactivate** restores it. **Archive** closes it for good (data
+  kept; **Restore** brings it back).
+- Suspend one application: **View/Edit → Applications → Suspend**. The reason
+  is emailed to the owners; **Resume** turns it back on. Core and Configuration
+  change only with the whole organization.
+- Zebron does not bill subscriptions yet, so nothing suspends an organization
+  automatically.
+
+**Partner requests** (**Admin → Partner Requests**)
+
+Requests organizations send from **Contract & Billing**. Approve buttons say
+what will happen (**Approve & provision**, **Suspend app**, **Transfer
+ownership**…). Reject with a note. Terminations are acknowledged, not rejected.
+The **Partner agreement** tab edits the agreement: saving creates a new version
+that every owner is asked to accept.
+
+**Support** (**Admin → Support**)
+
+Assign a ticket to yourself, reply, and use **internal notes** for private
+context. Set **Resolved** when done; resolved tickets close after 7 days and a
+reply reopens them.
+
+## 7. Zebron mailboxes
+
+**Admin → Contact Mailbox** holds Zebron's own email:
+
+| Mailbox | Address | Receives |
+| --- | --- | --- |
+| General | contact@zebron.org | Contact form, and anything with no mailbox of its own |
+| Support | support@zebron.org | Help with using Zebron |
+| Billing | billing@zebron.org | Invoices, plans, payments |
+| Partnerships | partners@zebron.org | Organizations and partners joining |
+
+- Switch mailbox with the button under the title. **Reply** answers from the
+  mailbox the message arrived in; **Compose** sends from the open one.
+- Folders: Inbox, New, Read, Important (star), Archived, All mail; **Sent**;
+  **Drafts** once you have one.
+- Bulk actions: tick messages, then **Mark read**, **Archive** or **Delete**
+  (permanent).
+- Writing: formatting toolbar, up to 5 attachments (7 MB total, program files
+  refused), **Save draft** (attachments not kept).
+- **Manage mailboxes**: add, edit, turn off or delete mailboxes; **Forward a
+  copy to** sends each incoming email elsewhere (each copy counts against the
+  email plan).
+
+## 8. Content: Knowledge Center, blog, home page look
+
+- **Knowledge Center**: keep Zebron's articles current; partners see them by
+  audience and by the applications they have. Import is in §13.
+- **Blog**: the **Blog** card opens Review & manage for the public blog;
+  **Internal Blog** opens the staff-only section.
+- **Home page look** (`/admin/appearance`): choose a seasonal look from the
+  gallery (**Use this look**), build one with **Create a look** (picture up to
+  1 MB, sliders, letter style, circle), **Copy and edit** or **Hide** built-in
+  looks. Switch back to **Standard** after the season.
+
+## 9. Jobs
+
+**Admin → Jobs** (`/admin/jobs`): **Add job**, **Import CSV**, filters and
+status chips. Each job has a **Country** (United States or Cameroon), which
+decides the board it shows on. **⋮ → Job providers**: **Test Connection**
+checks the USAJOBS key; **Sync** imports federal jobs now (it also runs every
+12 hours).
+
+## 10. Home page reviews
+
+**Reviews** card, or `/admin/reviews`. **Approve** puts a review on the home
+page; **Reject** asks for a note the author sees (**Unpublish** for an approved
+one); **Delete** removes spam for good. You can't change a review's words:
+reject with a note instead. Approve genuine reviews, positive or critical;
+reject private details, insults, advertising or off-topic text. Never write or
+approve a review in someone else's name.
+
+## 11. Community moderation
+
+**Admin → Community → Moderation** for the public community: **Reports** →
+**Hide**, **Remove** or **Dismiss**; **Hidden posts** → **Restore**. Platform
+administrators manage the public topics. **Prepare older posts** is safe to
+run again if older public posts disappear after a rules deploy.
+
+## 12. Resource listings
+
+**Admin → Resources**:
+
+- Fill **How to get help** (who can use it, what to bring, how to apply,
+  application link, languages, area served) and **Source**. Links must start
+  with https://.
+- Tick **Verified** and **I checked the details today** after confirming with
+  the provider or the official source. Each category sets how often it must be
+  rechecked (**Admin → Categories**, 7–730 days; defaults 30 to 180 days by
+  kind). **Due for review** marks listings to recheck.
+- **Report a problem** from visitors appears as a red **N reports** badge and
+  the **Reported problems** filter. Correct, save, then **Fixed**, or
+  **Dismiss**. Reports are not emailed: check the filter regularly.
+- For immigration, benefits, health and crisis listings, confirm with the
+  official source, never only a third-party site or an AI summary. **Find with
+  AI** suggestions are drafts.
+
+## 13. Publishing the guide articles
+
+After each platform change: **Admin → Knowledge Center → Import guide**
+(`/admin/knowledge/import-guide`). Press **Check** to see what would change,
+then **Import**. The counters show **New**, **To update**, **Up to date** and
+**Kept**; kept articles were edited in the Knowledge Center and are never
+overwritten. Choose whether new articles **Publish** at once or save as
+**Drafts**.
+
+## 14. Backups
+
+**Admin → Backups** (`/admin/backups`):
+
+- Runs every Monday at 3:15 a.m. (New York time) and when you press **Back up
+  now**. The newest 8 are kept; **Keep forever** protects one.
+- Each backup holds the **Full database export** (restorable), **All records**
+  (JSON), **Sign-in accounts** (no passwords), **Uploaded files list** and a
+  **Summary**. **Copy download command** gives the `gcloud` command for the
+  whole folder.
+- The **Backups** tile on Control Center → Overview shows **Healthy**, **Needs
+  attention** or **Problem**, with the reason.
+- Restoring: `gcloud firestore import …` for everything; point-in-time recovery
+  (7 days) in the Google Cloud console for a recent mistake.
+- Backups contain everyone's personal data: store downloads securely and
+  delete copies you no longer need.
+
+## 15. Usage and costs
+
+**Admin → Usage and costs** (`/admin/usage`): emails (free plan 100 a day,
+3,000 a month for all of Zebron), AI calls and estimated cost, and file storage,
+per organization and for Zebron itself. Tiles turn amber at 80 % of a limit.
+**Daily email share per organization** stops one organization's optional emails
+(booking reminders, new booking notices) once it has sent that many in a day.
+Click a row for its last 30 days.
+
+## 16. Learning: Test Center and learning activity
+
+- **Admin → Test Center** (`/admin/test-center`): Zebron's own public content,
+  **Program → Quiz → Topic → Question**. **Delete quiz** is refused while a
+  course uses it as a final exam; make it inactive instead. Organizations link
+  Zebron quizzes into their own programs.
+- **Admin → Learning activity**: live learner data across Zebron and every
+  organization (active learners, courses, tests, certificates), with period,
+  organization, search and **CSV**. It keeps the newest 1,000 progress records,
+  500 test results and 300 certificates.
+
+## 17. Staging and releases
+
+- **Staging** (https://zebron--zebron-staging.us-east4.hosted.app) is a
+  separate copy with fictional data, marked **Staging: test data only** at the
+  bottom left. Use the demo accounts (Douala Supermarket, Douala Beauty Salon,
+  Bright Future Academy); your zebron.org account doesn't exist there.
+- Emails go only to @zebron.org addresses, Stripe is in test mode, Facebook
+  posting is off.
+- Every change goes to staging first, is tested, then released to zebron.org
+  following ZEB-PLT-SOP-001. Each release gets a release note
+  (ZEB-PLT-RN-NNN).
+
+## 18. Questions people ask
+
+**An admin save says "Missing or insufficient permissions".**
+Your sign-in token is stale: sign out and in again (§5).
+
+**The badge is orange.**
+Open **Operational Monitoring** and look at the system health checks; if
+something is broken for users, follow ZEB-OPS-SOP-002.
+
+**A switch I saved doesn't seem to apply.**
+Check **Apps off or in maintenance** on the Overview; saved choices override
+the defaults.
+
+**"Unknown system setting" when saving.**
+The setting isn't in the app's list of known settings yet; a developer must add
+it.
+
+**An organization says it is suspended.**
+Check **Admin → Organizations** for the reason recorded with the suspension.
+
+## 19. Related documents
+
+- ZEB-PLT-UM-001 Organization owner and administrator manual
+- ZEB-OPS-SOP-001 Organization onboarding
+- ZEB-OPS-SOP-002 Incident management
+- ZEB-PLT-SOP-001 Software release and deployment
+- ZEB-PLT-SEC-001 Scaling and security runbook
+- Knowledge Center: "Daily tasks for Zebron platform administrators", "Using
+  the Control Center", "Fixing Security tab warnings", "Backups"
+
+## Revision history
+
+| Version | Date | Author | Change |
+| --- | --- | --- | --- |
+| 1.0 | 2026-12-05 | Zebron platform team (written with Claude) | First version, from the Knowledge Center articles (edition 258) |

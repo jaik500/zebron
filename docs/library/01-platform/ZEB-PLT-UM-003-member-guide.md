@@ -1,0 +1,238 @@
+---
+id: ZEB-PLT-UM-003
+title: "Zebron: Member guide"
+application: Platform
+type: User manual
+version: 1.0
+status: Draft
+owner: Zebron platform team
+approved_by:
+approved_on:
+created: 2026-12-05
+last_reviewed:
+next_review:
+classification: Public
+language: en
+---
+
+# Zebron: Member guide
+
+## 1. Who this guide is for
+
+Everyone who uses Zebron: visitors, people with a Zebron account, and members
+of an organization (a school, business or association) on Zebron. It covers
+finding things, your account, jobs, learning, the community and getting help.
+
+If you run an organization, also read ZEB-PLT-UM-001 (Organization owner and
+administrator manual). The French version of this guide is
+`ZEB-PLT-UM-003-member-guide.fr.md`.
+
+## 2. What you can do
+
+- Search resources, bootcamps, courses, blog posts and help articles
+- Find jobs, save them and get daily job alerts
+- Take courses, quizzes and certifications, and keep your certificates
+- Read your own documents (PDF, EPUB, Word) and fill in PDF forms
+- Post, comment and message in the community
+- Join your organization and use its applications
+- Get help from the assistant or a support ticket
+- Install Zebron on your phone and use it offline
+
+## 3. Before you start
+
+- Many pages are open without an account: the home page, resources, the job
+  board, the blog and the course catalog.
+- To save progress, post, or join an organization, **Create an account** at
+  zebron.org (email and password, or Google).
+- **Country and language.** Zebron serves the United States and Cameroon. Click
+  the button with the country and language at the top of the page (for example
+  **US · EN** or **CM · FR**) to choose your **Country** and **Language**. The
+  country decides which jobs and blog posts you see; the language is separate.
+  Signed in, your choice follows you to every device.
+
+## 4. Finding your way
+
+- **The header menu** (☰, top right): your name opens your profile; **Platform**
+  lists the applications you can open.
+- **All apps** lists every public application. Click the **star** on a card to
+  add it to **Popular** (remembered in this browser).
+- **Search**: type in the home page box ("What do you need help with?") and
+  press Enter. It finds tools and pages, resources, bootcamps, courses, blog
+  posts (the whole text) and help articles. Every word must match; small words
+  such as *help* or *near* are ignored, and accents don't matter. Use the chips
+  to show one kind only. Jobs have their own search (**Search jobs for …**).
+
+## 5. Your account and profile
+
+Press your photo (or the account icon) in the header, or go to `/profile`.
+
+- **Photo**: the **camera** on your picture → **Upload photo** (PNG, JPEG or
+  WebP, up to 5 MB). It saves at once.
+- **Personal Info**: name, contact, location, bio, website → **Save**. Your
+  email, phone and postal code stay private.
+- **Learning**: your courses, certificates, certifications, career path and test
+  results.
+- **Settings**: **Change password** emails you a link; **Support tickets**;
+  **Sign out**. To delete your account, open a support ticket.
+
+## 6. Joining an organization
+
+1. Open the link in the invitation email.
+2. **Sign in** with the email the invitation was sent to (or **Create Account**
+   first).
+3. Choose **Accept Invitation**, then **Go to Partner Portal**.
+
+Your organization's dashboard shows its applications: click the **arrow** on a
+card to open it.
+
+> **If it doesn't work:** "The signed-in account does not match…": sign in with
+> the invited address (**Use Another Account**). "No longer available": ask for
+> a new invitation. "Already been accepted": you are already a member.
+
+## 7. Jobs
+
+- **zebron.org/jobs**: search by title, skill or employer, and by place; filter
+  by work arrangement, job type and category. **Apply** takes you to the
+  employer's site. The board shows the jobs in your country.
+- **Save** a job (signed in); saved jobs are on **My jobs** (`/jobs/my`).
+- **Job alerts**: on My jobs, **New alert** → keywords, state, arrangement, type
+  → **Create alert**. Up to 5 alerts, emailed once a day.
+- **Prepare for this job** suggests free Zebron courses for the job's skills.
+- Jobs close 5 days after their deadline, or 60 days after posting.
+
+## 8. Learning
+
+**Courses** (`/courses`, or Courses in your organization's menu)
+
+1. Open a course and press **Start course** (or **Resume**).
+2. Read, watch or listen, then answer the **quick check**. **Complete and
+   continue** unlocks when every answer is right. Progress is saved.
+3. At the end, take the **final exam** if the course has one. **A certificate
+   needs a passed final exam.**
+
+- **My learning** shows a **Continue** card, your career path, certificates,
+  your week and recommendations. Courses your organization gives you are under
+  **Assigned to you**.
+- Highlight text, add notes and bookmarks in lessons; **Review with flashcards**
+  on a course page.
+- Certificates: **Print or save as PDF**, **Add to LinkedIn**. Anyone can check
+  a certificate code at `/verify`.
+
+**Certifications** (Certifications tab): an ordered path of courses ending in a
+certification exam (75 % to pass, 60 minutes, 3 attempts then a 7-day wait,
+valid 3 years). Courses go in order and can't be skipped.
+
+**Test Center**: open a quiz, choose topics, number of questions, difficulty
+and **Practice** (feedback after each answer) or **Exam simulation**, then
+start. Your organization's quizzes are on its Test Center card; Zebron's public
+quizzes are at `/test-center/quizzes`.
+
+**My documents** (Courses → My documents, or `/courses/documents`): your own
+PDF, EPUB, Word (.docx), text and Markdown files, private to you (up to 50 MB
+each, 100 documents, 500 MB in all).
+
+- Read with themes, text size, contents and **Read aloud**; highlight and add
+  notes.
+- Fill in PDF forms, then **Save**, **Save as a copy** or **Download filled
+  PDF**.
+- **⋮ → Keep on this device** to read without a connection.
+- **Quiz me on this part** writes questions from what you're reading (up to 10
+  quizzes a day).
+
+## 9. The community
+
+- **Public Zebron Community** (`/community`): everyone signed in. Your
+  **organization community** (from your dashboard): only its members; posts
+  never appear in public.
+- **Share something…**: a **Topic**, a **Title** and the text are required.
+  Add photos, tags, a poll or a resource; short posts can use **Big text**.
+- Comment, react, save, and **Report** a post (⋯ → Report) to its moderators.
+- **Messages**: start a chat with the pencil, or **Message** on a profile.
+  Each message's ⋮ has **Copy text**, **Forward**, **Delete for me** and
+  **Delete for everyone**. **Message settings** chooses who can start a chat
+  with you and lists the people you blocked (**⋮ → Block** in a chat).
+- Community works offline: posts, comments and reactions show **Waiting to
+  send** and go out when the connection returns. Signing out deletes anything
+  still waiting.
+
+## 10. The blog
+
+**Blog** in the header menu, or `/blog`. Search or pick a topic; **Read next**
+suggests similar posts. React with **Helpful** or **Learned something**, and
+comment when signed in. Public posts have **Copy link**. Your organization may
+also have its own blog for members.
+
+## 11. Resources
+
+The resources directory lists services (food, housing, health, legal,
+education…). **Verified by Zebron** with a date means Zebron confirmed the
+details then; **Before you go** says who can use it, what to bring and how to
+apply. Something wrong? Press **Report a problem** under the contact buttons
+(no account needed). Zebron is not the provider: contact them for help with
+their service.
+
+## 12. Notifications and the Zebron app
+
+- **Notifications** (the bell → `/notifications`): **Turn on** phone
+  notifications on each device, **Send a test**, and choose what you get
+  (messages, support requests, bookings, learning, community, job alerts).
+  On iPhone and iPad they work only in the installed app.
+- **Install Zebron**: Android and computers: **Install the Zebron app** in the
+  Zebron menu. iPhone/iPad: Safari → **Share → Add to Home Screen**.
+- On phones, the bottom bar has **Back**, **Forward**, **Home**, **Refresh**
+  and **⋯** (share, language).
+- **Offline**: after one visit with a connection, Zebron opens without one and
+  shows what you saw last. Some things still need a connection (new pages,
+  calls, **Ask for help**, payments).
+- **Updates**: when **A new version of Zebron is ready** appears, press
+  **Reload**.
+- **Shared computers**: don't install Zebron or keep documents; sign out before
+  you leave.
+
+## 13. Getting help
+
+- **Ask for help** (bottom right) answers from Zebron's help articles and your
+  organization's, matched to your role, and lists its **sources**. AI answers
+  can be wrong: check the sources.
+- **Support tickets**: **Help & Support** (dashboard or account menu), **Support
+  tickets** on your profile, or `/support` (guests too). Choose a category and
+  urgency and describe the problem. Choose who answers: **Your organization**
+  (courses, access, schedules) or **Zebron Support** (the website, your
+  account, bugs). Follow replies in **My tickets**.
+- Statuses: **Open → In progress → Waiting on requester → Resolved → Closed**.
+  Replying reopens a ticket.
+- Something illegal or a safety risk in the community: report the post **and**
+  open a ticket with the category **Security concern**.
+
+## 14. Questions people ask
+
+**I see English text while French is selected.**
+That screen isn't translated yet. Content people write (posts, articles) stays
+in its own language. Tell us with a ticket (category **Suggestion**) and the
+page address.
+
+**The job board shows the wrong country's jobs.**
+Change the country with the country and language button at the top of the
+page.
+
+**My course doesn't give a certificate.**
+Only courses with a final exam give one, once you pass it.
+
+**I can't start a chat with someone.**
+Their message settings don't allow it, or they blocked you.
+
+**I forgot my password.**
+Profile → **Settings → Change password** while signed in; otherwise open a
+ticket at `/support`.
+
+## 15. Related documents
+
+- ZEB-PLT-UM-001 Organization owner and administrator manual
+- ZEB-POS-UM-001 Zebron POS: Cashier and manager manual
+- The Knowledge Center has an article for each subject in this guide
+
+## Revision history
+
+| Version | Date | Author | Change |
+| --- | --- | --- | --- |
+| 1.0 | 2026-12-05 | Zebron platform team (written with Claude) | First version, from the Knowledge Center articles (edition 258) |
