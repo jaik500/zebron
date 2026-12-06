@@ -7,6 +7,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { Category } from '../../../../core/models/category.model';
 import { Location } from '../../../../core/models/location.model';
 import { Resource } from '../../../../core/models/resource.model';
+import { CountryCode, ResourceCountry, countryInSearch, resourceCountry } from '../../../../core/country/country';
+import { CountryService } from '../../../../core/country/country.service';
 import { ResourceType } from '../../../../core/models/resource-type.model';
 import { CategoryService } from '../../../../core/services/category.service';
 import { LocationService } from '../../../../core/services/location.service';
@@ -438,10 +440,20 @@ const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type
               } @else {
                 <div class="grid min-w-0 grid-cols-1 gap-3 sm:grid-cols-2">
                   @for (resource of visible(); track resource.id) {
+                    <!-- Resources for other countries come after the visitor's own, under a heading that says so. -->
+                    @if (resource.id === firstElsewhereId()) {
+                      <div class="col-span-full mt-2 rounded-xl border border-amber-200 bg-amber-50/60 px-4 py-3">
+                        <p class="text-sm font-bold text-[#032D42]">
+                          {{ noneAtHome() ? 'Nothing in ' + homeCountryName() + ' yet: similar resources in other countries' : 'Similar resources in other countries' }}
+                        </p>
+                        <p class="mt-0.5 text-xs text-gray-600">These are for people in the country shown on each card. Check who can apply before you do.</p>
+                      </div>
+                    }
                     <app-resource-card class="block min-w-0 max-w-full"
                       [resource]="resource"
                       [category]="categoryById().get(resource.categoryId)"
                       [place]="placeOf(resource)"
+                      [countryLabel]="countryLabel(resource)"
                       [programs]="programSummaries().get(resource.id)"
                     />
                   }
@@ -480,6 +492,7 @@ export class ResourceListComponent implements OnInit {
   private readonly resourceService = inject(ResourceService);
   private readonly categoryService = inject(CategoryService);
   private readonly locationService = inject(LocationService);
+  private readonly country = inject(CountryService);
   private readonly resourceTypeService = inject(ResourceTypeService);
   private readonly bootcampService = inject(BootcampService);
   private readonly personalization = inject(PersonalizationService);
@@ -519,7 +532,7 @@ export class ResourceListComponent implements OnInit {
   /** Matching resources: featured first, then the visitor's interests, then verified, then newest. */
   protected readonly results = computed(() => {
     const value = this.filters();
-    const words = value.q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const { rest: words } = countryInSearch(value.q.trim().toLowerCase().split(/\s+/).filter(Boolean));
     const categoryId = this.selectedCategory()?.id ?? (value.category ? '__none__' : '');
     // Resources store the type's id (older ones its slug or name).
     const chosenType = this.resourceTypes().find((type) => type.slug === value.type);
@@ -548,13 +561,57 @@ export class ResourceListComponent implements OnInit {
 
     const score = (resource: Resource) =>
       (resource.featured ? 4 : 0) + (interests.includes(resource.categoryId) ? 2 : 0) + (resource.verified ? 1 : 0);
+    // Country first: the visitor's country (or the one named in the search),
+    // then Worldwide, then other countries (labelled on the card).
+    const home = this.homeCountry();
+    const group = (resource: Resource) => {
+      const where = this.countryOf(resource);
+      return where === home ? 0 : where === 'WORLD' ? 1 : 2;
+    };
     return kept
-      .map((resource, index) => ({ resource, index, score: score(resource) }))
-      .sort((a, b) => b.score - a.score || a.index - b.index)
+      .map((resource, index) => ({ resource, index, group: group(resource), score: score(resource) }))
+      .sort((a, b) => a.group - b.group || b.score - a.score || a.index - b.index)
       .map((item) => item.resource);
   });
 
   protected readonly visible = computed(() => this.results().slice(0, this.limit()));
+
+  /** The country whose resources come first: one named in the search, else the visitor's. */
+  protected readonly homeCountry = computed<CountryCode>(
+    () => countryInSearch(this.filters().q.trim().toLowerCase().split(/\s+/).filter(Boolean)).country ?? this.country.country(),
+  );
+
+  /** The first result from another country: the "other countries" heading goes above it. */
+  protected readonly firstElsewhereId = computed(() => {
+    const home = this.homeCountry();
+    return this.results().find((resource) => {
+      const where = this.countryOf(resource);
+      return where !== home && where !== 'WORLD';
+    })?.id ?? '';
+  });
+
+  /** None of the results is in the visitor's country (or Worldwide). */
+  protected readonly noneAtHome = computed(() => {
+    const first = this.results()[0];
+    return !!first && first.id === this.firstElsewhereId();
+  });
+
+  protected countryOf(resource: Resource): ResourceCountry {
+    return resourceCountry(resource, resource.locationId ? this.locationById().get(resource.locationId) : null);
+  }
+
+  /** The card's country chip: only for another country than the one listed first, or Worldwide. */
+  protected countryLabel(resource: Resource): string {
+    const where = this.countryOf(resource);
+    if (where === this.homeCountry()) return '';
+    if (where === 'WORLD') return 'Worldwide';
+    return this.country.countries.find((item) => item.code === where)?.name ?? where;
+  }
+
+  protected homeCountryName(): string {
+    const code = this.homeCountry();
+    return this.country.countries.find((item) => item.code === code)?.name ?? code;
+  }
 
   // ---------- Show matching / Filter out (shared/list-filter) ----------
   protected readonly listFilter = inject(ListFilter);

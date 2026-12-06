@@ -121,10 +121,22 @@ export const BlogStore = signalStore(
   withComputed((store) => {
     // Public posts are shown in the countries they are set for (header country menu); none set: everywhere.
     const country = inject(CountryService).country;
+    const shown = computed(() =>
+      store.posts().filter((post) => post.section !== 'public' || shownInCountry(post.countries, country())),
+    );
     return {
-      inCountry: computed(() =>
-        store.posts().filter((post) => post.section !== 'public' || shownInCountry(post.countries, country())),
-      ),
+      /** Newest first, as loaded ("Latest posts"). */
+      latestInCountry: shown,
+      /**
+       * The feed: public posts written for the visitor's country (Show in
+       * includes it) come first, then the posts for everyone; newest first
+       * within each (a stable sort keeps the loaded order).
+       */
+      inCountry: computed(() => {
+        const here = country();
+        const forHere = (post: BlogPost) => post.section === 'public' && !!post.countries?.includes(here);
+        return [...shown()].sort((a, b) => Number(forHere(b)) - Number(forHere(a)));
+      }),
     };
   }),
 
@@ -173,7 +185,7 @@ export const BlogStore = signalStore(
   withComputed((store) => ({
     otherPosts: computed(() => store.filteredPosts().filter((post) => post !== store.featuredPost())),
 
-    mostRead: computed(() => store.inCountry().slice(0, 3)),
+    mostRead: computed(() => store.latestInCountry().slice(0, 3)),
 
     /**
      * "Read next" for the open post: up to 4 other published posts from the

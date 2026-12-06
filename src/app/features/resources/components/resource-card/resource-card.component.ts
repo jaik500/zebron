@@ -81,6 +81,13 @@ import { FilterValueDirective } from '../../../../shared/list-filter';
             <span class="truncate">{{ resource().cost?.description }}</span>
           </span>
         }
+        <!-- Another country than the visitor's (or Worldwide): said plainly, so it never looks local. -->
+        @if (countryLabel()) {
+          <span class="inline-flex h-6 items-center gap-1 rounded-full bg-amber-50 px-2 text-xs font-semibold leading-none text-amber-800 ring-1 ring-inset ring-amber-200">
+            <mat-icon aria-hidden="true" class="!h-3.5 !w-3.5 !text-[14px]">public</mat-icon>
+            {{ countryLabel() }}
+          </span>
+        }
         @if (resource().online) {
           <span class="inline-flex h-6 items-center gap-1 rounded-full bg-sky-50 px-2 text-xs font-medium leading-none text-sky-700 ring-1 ring-inset ring-sky-200" [zbFilterValue]="{ field: 'online', fieldLabel: 'Online', value: 'yes', valueLabel: 'Online' }">
             <mat-icon class="!h-3.5 !w-3.5 !text-[14px] !leading-none" aria-hidden="true">language</mat-icon>
@@ -120,6 +127,8 @@ export class ResourceCardComponent {
   readonly category = input<Category | null | undefined>(null);
   /** "City, ST" of the resource's location, when it has one. */
   readonly place = input('');
+  /** Set when the resource is for another country than the visitor's, e.g. "United States", or "Worldwide". */
+  readonly countryLabel = input('');
   /** Full address (street, city, state, ZIP) for Directions; '' when none. */
   readonly address = input('');
   /** Programs of a bootcamp (fields, next class), when it has any. */

@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.2
+version: 1.3
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -234,7 +234,10 @@ run again if older public posts disappear after a rules deploy.
 **Admin → Resources**:
 
 - Fill **How to get help** (who can use it, what to bring, how to apply,
-  application link, languages, area served) and **Source**. Links must start
+  application link, languages, **Country**, area served) and **Source**.
+  **Country** (United States, Cameroon or Worldwide) decides where the
+  resource is listed first; visitors elsewhere see it labelled with its
+  country. Links must start
   with https://.
 - Tick **Verified** and **I checked the details today** after confirming with
   the provider or the official source. Each category sets how often it must be
@@ -343,3 +346,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.0 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |
 | 1.1 | 2026-12-06 | Zebron platform team (written with Claude) | §9: View dropdown in the Jobs ⋮ menu; jobs save without a salary |
 | 1.2 | 2026-12-06 | Zebron platform team (written with Claude) | §9: Monthly pay in FCFA for jobs in Cameroon |
+| 1.3 | 2026-12-06 | Zebron platform team (written with Claude) | Resources: Country field |

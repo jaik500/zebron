@@ -105,6 +105,41 @@ export function shownInCountry(countries: readonly string[] | null | undefined, 
   return !countries?.length || countries.includes(country);
 }
 
+/**
+ * Where a resource is for: a Zebron country, or WORLD for one anyone can use
+ * from anywhere (an online course open to every country).
+ */
+export type ResourceCountry = CountryCode | 'WORLD';
+
+/**
+ * A resource's country: the one saved on it (Admin → Resources → Country);
+ * otherwise its place's country; otherwise the United States, since the
+ * resources listed before countries existed are all in the United States.
+ * Online alone does not make a resource WORLD: most online services only
+ * serve the residents of one country.
+ */
+export function resourceCountry(
+  resource: { country?: string | null },
+  place?: { country?: string | null } | null,
+): ResourceCountry {
+  if (resource.country === 'WORLD') return 'WORLD';
+  if (isCountryCode(resource.country)) return resource.country;
+  return countryCodeFromText(place?.country) ?? 'US';
+}
+
+/**
+ * A country named in a search ("scholarships usa", "formation cameroun"):
+ * the search is about that country, so its resources come first. Returns the
+ * country and the words left to match. "us" is not taken (a common word).
+ */
+export function countryInSearch(words: readonly string[]): { country: CountryCode | null; rest: string[] } {
+  const named = (word: string): CountryCode | null =>
+    word === 'us' ? null : word === 'america' || word === 'american' ? 'US' : countryCodeFromText(word);
+  const index = words.findIndex((word) => named(word) !== null);
+  if (index < 0) return { country: null, rest: [...words] };
+  return { country: named(words[index]), rest: words.filter((_, i) => i !== index) };
+}
+
 /** The country a browser's time zone points to, if Zebron serves it. */
 export function countryFromTimeZone(timeZone: string | null | undefined): CountryCode | null {
   return timeZone === 'Africa/Douala' ? 'CM' : null;

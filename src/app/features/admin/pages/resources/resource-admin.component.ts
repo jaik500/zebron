@@ -38,6 +38,8 @@ import { ResourceReportService } from '../../../resources/resource-report.servic
 import { ResourceReportsPanelComponent } from './resource-reports-panel.component';
 import { ZbSelectComponent, ZbSelectOption } from '../../../../shared/components/zb-select/zb-select.component';
 import { LIST_FILTER, ListFilter } from '../../../../shared/list-filter';
+import { resourceCountry } from '../../../../core/country/country';
+import { CountryService } from '../../../../core/country/country.service';
 type DayKey = 'monday' | 'tuesday' | 'wednesday' | 'thursday' | 'friday' | 'saturday' | 'sunday';
 
 interface DayHours {
@@ -907,6 +909,16 @@ function hoursFrom(availability: Resource['availability']): Record<DayKey, DayHo
                         </mat-form-field>
 
                         <mat-form-field appearance="outline" class="zb-field sm:col-span-2">
+                          <mat-label>Country</mat-label>
+                          <mat-select id="resourceCountry" name="country" [(ngModel)]="form.country">
+                            <mat-option value="US">United States</mat-option>
+                            <mat-option value="CM">Cameroon</mat-option>
+                            <mat-option value="WORLD">Worldwide (anyone, from any country)</mat-option>
+                          </mat-select>
+                          <mat-hint>Who it is for. Visitors see their own country's resources first; others are labelled with their country</mat-hint>
+                        </mat-form-field>
+
+                        <mat-form-field appearance="outline" class="zb-field sm:col-span-2">
                           <mat-label>Area served</mat-label>
                           <input matInput id="serviceArea" name="serviceArea" type="text" maxlength="200" [(ngModel)]="form.serviceArea"
                             placeholder="Prince George's County · Maryland · Anywhere (online)" />
@@ -1667,6 +1679,7 @@ export class ResourceAdminComponent implements OnInit {
     'archived',
   ];
 
+  private readonly countryService = inject(CountryService);
   protected form = this.createEmptyForm();
 
   protected readonly days = DAYS;
@@ -2041,6 +2054,7 @@ export class ResourceAdminComponent implements OnInit {
       languages,
       serviceArea: this.form.serviceArea.trim(),
       sourceUrl,
+      country: this.form.country,
 
       online: this.form.online,
 
@@ -2161,6 +2175,7 @@ export class ResourceAdminComponent implements OnInit {
       languages: (resource.languages ?? []).join(', '),
       serviceArea: resource.serviceArea ?? '',
       sourceUrl: resource.sourceUrl ?? '',
+      country: resourceCountry(resource, this.locations().find((item) => item.id === resource.locationId)) as 'US' | 'CM' | 'WORLD',
 
       checkedToday: false,
     };
@@ -2346,6 +2361,8 @@ export class ResourceAdminComponent implements OnInit {
       languages: '',
       serviceArea: '',
       sourceUrl: '',
+      // New resources start in the admin's own country.
+      country: this.countryService.country() as 'US' | 'CM' | 'WORLD',
 
       checkedToday: false,
     };

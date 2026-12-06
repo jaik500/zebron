@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.4
+version: 1.5
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -47,7 +47,8 @@ administrator manual). The French version of this guide is
 - **Country and language.** Zebron serves the United States and Cameroon. Click
   the button with the country and language at the top of the page (for example
   **US · EN** or **CM · FR**) to choose your **Country** and **Language**. The
-  country decides which jobs and blog posts you see; the language is separate.
+  country decides which jobs and blog posts you see, and puts your country's
+  resources and blog posts first; the language is separate.
   Signed in, your choice follows you to every device.
 - **In Cameroon?** **zebron.org/cm** is Zebron's home page for Cameroon, in
   French, with the applications for businesses and **Register my organization**.
@@ -170,7 +171,10 @@ also have its own blog for members.
 ## 11. Resources
 
 The resources directory lists services (food, housing, health, legal,
-education…). **Verified by Zebron** with a date means Zebron confirmed the
+education…). Resources in your country come first, then those open to anyone
+(**Worldwide**), then **Similar resources in other countries**, each labelled
+with its country: check who can apply. Name a country in your search (for
+example *scholarships usa*) to put its resources first. **Verified by Zebron** with a date means Zebron confirmed the
 details then; **Before you go** says who can use it, what to bring and how to
 apply. Something wrong? Press **Report a problem** under the contact buttons
 (no account needed). Zebron is not the provider: contact them for help with
@@ -248,4 +252,5 @@ ticket at `/support`.
 | 1.2 | 2026-12-06 | Zebron platform team (written with Claude) | §3: the Cameroon home page, zebron.org/cm |
 | 1.3 | 2026-12-06 | Zebron platform team (written with Claude) | §12: Country dropdown in the phone bottom bar's ⋯ menu |
 | 1.4 | 2026-12-06 | Zebron platform team (written with Claude) | §3: visitors in Cameroon open Zebron Cameroon; Zebron international link |
+| 1.5 | 2026-12-06 | Zebron platform team (written with Claude) | §3, §11: your country's resources and blog posts first; other countries labelled |
 | 1.1 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |

@@ -35,6 +35,13 @@ export interface Resource {
 
   online: boolean;
 
+  /**
+   * Where it is for: US, CM, or WORLD (anyone, from anywhere). Unset on
+   * resources listed before countries: resourceCountry() then uses the
+   * place's country, else the United States.
+   */
+  country?: 'US' | 'CM' | 'WORLD';
+
   /** Events only: local date and time, "YYYY-MM-DDTHH:mm". */
   eventStart?: string;
   eventEnd?: string;
