@@ -41,6 +41,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-003 | 2026-12-05: Google-friendly pages, site search, 20 resources (articles 251) | `9d9c69e` | Approved (written after the release) | Internal | `01-platform/release-notes/ZEB-PLT-RN-003-2026-12-05.md` |
 | ZEB-PLT-RN-004 | 2026-12-05: Zebron POS in production (articles 252) | `fe2b571`, zebron-pos `0470ca6` | Approved (written after the release) | Internal | `01-platform/release-notes/ZEB-PLT-RN-004-2026-12-05.md` |
 | ZEB-PLT-RN-005 | 2026-12-05: Read next, visitor country, Contract & Billing on phones (articles 253–256) | `9998b1f` | Approved (written after the release) | Internal | `01-platform/release-notes/ZEB-PLT-RN-005-2026-12-05.md` |
+| ZEB-PLT-RN-006 | 2026-12-06: zoom reset on phones, platform manuals (articles 259) | `759c73c` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-006-2026-12-06.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
