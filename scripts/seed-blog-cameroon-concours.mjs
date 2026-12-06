@@ -14,8 +14,8 @@
  * posts give the 2026 figures as a guide and tell readers to check the next
  * session's arrêté or communiqué. Review them when the 2027 notices come out.
  *
- * The posts link to https://zebron.org/cm/ressources, where the schools are
- * listed as resources; switch to each school's listing once its slug exists.
+ * The posts link to the schools' Zebron resource listings (/resources/{slug},
+ * added in 5512b06) and to /cm/ressources. EMIA has no listing yet.
  *
  * Order: English then French for each subject, overview last, so the French
  * overview is the newest post and comes first in the feed.
@@ -30,6 +30,8 @@
 import { run, seedBlogPosts } from "./lib/seed-blog-posts.mjs";
 
 const RESOURCES = "https://zebron.org/cm/ressources";
+/** A Zebron resource listing (staging and zebron.org share the slugs). */
+const R = (slug) => `https://zebron.org/resources/${slug}`;
 
 const NOTICE_FR = `> **Vérifiez toujours l'arrêté ou le communiqué officiel de l'année.** Les conditions, les dates, les âges limites et les frais changent d'une session à l'autre. Les chiffres ci-dessous sont ceux de la **session 2026**, vérifiés le **6 décembre 2026** : ils servent de repère, pas de règle.`;
 
@@ -124,7 +126,7 @@ ${FRAUD_EN}
 
 # Continue on Zebron
 
-Find the medical faculties, schools and other training in Cameroon in [Zebron's Cameroon resources](${RESOURCES}).
+On Zebron: [FMSB, Faculty of Medicine, Yaoundé](${R("fmsb-medecine-yaounde")}), [MINESUP](${R("minesup-enseignement-superieur")}), the [University of Yaoundé I](${R("universite-de-yaounde-1")}), the [University of Douala](${R("universite-de-douala")}) and the [University of Buea](${R("university-of-buea")}). More schools in [Zebron's Cameroon resources](${RESOURCES}).
 
 # Sources
 ${MED_SOURCES}`,
@@ -166,7 +168,7 @@ ${FRAUD_FR}
 
 # Continuer sur Zebron
 
-Retrouvez les facultés de médecine, les écoles et les autres formations au Cameroun dans les [ressources Cameroun de Zebron](${RESOURCES}).
+Sur Zebron : la [FMSB, Faculté de médecine de Yaoundé](${R("fmsb-medecine-yaounde")}), le [MINESUP](${R("minesup-enseignement-superieur")}), l'[Université de Yaoundé I](${R("universite-de-yaounde-1")}), l'[Université de Douala](${R("universite-de-douala")}) et l'[Université de Buea](${R("university-of-buea")}). D'autres écoles dans les [ressources Cameroun de Zebron](${RESOURCES}).
 
 # Sources
 ${MED_SOURCES}`,
@@ -221,7 +223,7 @@ ${FRAUD_EN}
 
 # Continue on Zebron
 
-See the schools and preparation centres in [Zebron's Cameroon resources](${RESOURCES}).
+On Zebron: [ENAM concours registration](${R("concours-enam-inscription")}) and [MINFOPRA's administrative concours](${R("concours-administratifs-minfopra")}). More schools in [Zebron's Cameroon resources](${RESOURCES}).
 
 # Sources
 ${ENAM_SOURCES}`,
@@ -274,7 +276,7 @@ ${FRAUD_FR}
 
 # Continuer sur Zebron
 
-Retrouvez les écoles et les centres de préparation dans les [ressources Cameroun de Zebron](${RESOURCES}).
+Sur Zebron : [inscription au concours de l'ENAM](${R("concours-enam-inscription")}) et [concours administratifs du MINFOPRA](${R("concours-administratifs-minfopra")}). D'autres écoles dans les [ressources Cameroun de Zebron](${RESOURCES}).
 
 # Sources
 ${ENAM_SOURCES}`,
@@ -412,13 +414,13 @@ Every year, tens of thousands of young Cameroonians sit competitive entrance exa
 
 **Medicine, pharmacy, dentistry.** One national exam (ENAFM) for the state faculties, including FMSB Yaoundé I. [Our medicine guide](https://zebron.org/blog/medical-school-entrance-exam-cameroon).
 
-**ENSPY (National Advanced School of Engineering, Yaoundé).** First year with a **science Baccalauréat** (or equivalent GCE), third year with a science university level (L2, DUT, licence). Registration online at concours.polytechnique.cm. Guide sites give a fee of 38,000 FCFA: **check the year's communiqué**.
+**[ENSPY](${R("enspy-polytechnique-yaounde")}) (National Advanced School of Engineering, Yaoundé).** First year with a **science Baccalauréat** (or equivalent GCE), third year with a science university level (L2, DUT, licence). Registration online at concours.polytechnique.cm. Guide sites give a fee of 38,000 FCFA: **check the year's communiqué**.
 
-**ENS Yaoundé (teacher training).** First cycle and second cycle, for future secondary-school teachers. Orders published in January, registration at concours.ens.cm. Conditions and fees: **check the year's order**.
+**[ENS Yaoundé](${R("ens-yaounde")}) (teacher training).** First cycle and second cycle, for future secondary-school teachers. Orders published in January, registration at concours.ens.cm. Conditions and fees: **check the year's order**.
 
 **ESSEC Douala (business).** **ESC** track (5 years) with the Baccalauréat A, B, C, D or G or GCE A Level with mathematics or economics; **EPA** track (3 years) with a Licence. Registration closed on 27 August 2026.
 
-**ESSTIC (journalism and communication, Yaoundé).** In 2026: 205 places (journalism, corporate communication, advertising, information science, publishing), with the English-language **ASMAC** stream on top; Baccalauréat (any series) or GCE A Level in 2 subjects; **20,000 FCFA**, non-refundable; written exam on 1 September.
+**[ESSTIC](${R("esstic-yaounde")}) (journalism and communication, Yaoundé).** In 2026: 205 places (journalism, corporate communication, advertising, information science, publishing), with the English-language **ASMAC** stream on top; Baccalauréat (any series) or GCE A Level in 2 subjects; **20,000 FCFA**, non-refundable; written exam on 1 September.
 
 **IRIC (international relations, University of Yaoundé II).** Master's-level programmes, with a Licence. We could not read the 2026 notice: **check the year's communiqué** for the fee and age limit.
 
@@ -426,7 +428,7 @@ Every year, tens of thousands of young Cameroonians sit competitive entrance exa
 
 **Gendarmerie.** Trainee gendarmes with the BEPC, non-commissioned officers with the Baccalauréat, officers through EMIA. We could not find the 2026 official notice: **check MINDEF's communiqué** for ages, height and fees.
 
-**MINFOPRA (public service).** The ministry opens many concours each year (ENAM, specialised schools, direct recruitment). The **2026 season opened on 4 June 2026**. Notices are on minfopra.gov.cm and registration is online at concoursonline.minfopra.gov.cm.
+**[MINFOPRA](${R("concours-administratifs-minfopra")}) (public service).** The ministry opens many concours each year (ENAM, specialised schools, direct recruitment). The **2026 season opened on 4 June 2026**. Notices are on minfopra.gov.cm and registration is online at concoursonline.minfopra.gov.cm.
 
 # The usual file
 
@@ -472,13 +474,13 @@ Chaque année, des dizaines de milliers de jeunes Camerounais présentent les co
 
 **Médecine, pharmacie, odontostomatologie.** Un examen national unique (ENAFM) pour les facultés d'État, dont la FMSB de Yaoundé I. [Notre guide médecine](https://zebron.org/blog/concours-medecine-cameroun-enafm).
 
-**ENSPY (École nationale supérieure polytechnique de Yaoundé).** Première année avec un **baccalauréat scientifique** (ou GCE équivalent), troisième année avec un niveau universitaire scientifique (L2, DUT, licence). Inscription en ligne sur concours.polytechnique.cm. Des sites de conseils citent 38 000 FCFA de frais : **vérifiez le communiqué de l'année**.
+**[ENSPY](${R("enspy-polytechnique-yaounde")}) (École nationale supérieure polytechnique de Yaoundé).** Première année avec un **baccalauréat scientifique** (ou GCE équivalent), troisième année avec un niveau universitaire scientifique (L2, DUT, licence). Inscription en ligne sur concours.polytechnique.cm. Des sites de conseils citent 38 000 FCFA de frais : **vérifiez le communiqué de l'année**.
 
-**ENS de Yaoundé (formation des enseignants).** Premier et second cycle, pour les futurs professeurs de lycée et de collège. Arrêtés publiés en janvier, inscription sur concours.ens.cm. Conditions et frais : **vérifiez l'arrêté de l'année**.
+**[ENS de Yaoundé](${R("ens-yaounde")}) (formation des enseignants).** Premier et second cycle, pour les futurs professeurs de lycée et de collège. Arrêtés publiés en janvier, inscription sur concours.ens.cm. Conditions et frais : **vérifiez l'arrêté de l'année**.
 
 **ESSEC Douala (commerce et gestion).** Filière **ESC** (5 ans) avec le baccalauréat A, B, C, D ou G ou le GCE A Level avec mathématiques ou économie ; filière **EPA** (3 ans) avec une licence. Inscriptions closes le 27 août 2026.
 
-**ESSTIC (journalisme et communication, Yaoundé).** En 2026 : 205 places (journalisme, communication des organisations, publicité, information documentaire, édition et arts graphiques), plus la filière anglophone **ASMAC** ; baccalauréat toutes séries ou GCE A Level en 2 matières ; **20 000 FCFA** non remboursables ; écrit le 1er septembre.
+**[ESSTIC](${R("esstic-yaounde")}) (journalisme et communication, Yaoundé).** En 2026 : 205 places (journalisme, communication des organisations, publicité, information documentaire, édition et arts graphiques), plus la filière anglophone **ASMAC** ; baccalauréat toutes séries ou GCE A Level en 2 matières ; **20 000 FCFA** non remboursables ; écrit le 1er septembre.
 
 **IRIC (relations internationales, Université de Yaoundé II).** Formations de niveau master, avec une licence. Nous n'avons pas pu lire l'avis 2026 : **vérifiez le communiqué de l'année** pour les frais et l'âge limite.
 
@@ -486,7 +488,7 @@ Chaque année, des dizaines de milliers de jeunes Camerounais présentent les co
 
 **Gendarmerie.** Élèves gendarmes avec le BEPC, sous-officiers avec le baccalauréat, officiers par l'EMIA. Nous n'avons pas trouvé l'avis officiel 2026 : **vérifiez le communiqué du MINDEF** pour les âges, la taille et les frais.
 
-**MINFOPRA (Fonction publique).** Le ministère ouvre chaque année de nombreux concours (ENAM, écoles spécialisées, recrutements directs). La **saison 2026 s'est ouverte le 4 juin 2026**. Les arrêtés sont sur minfopra.gov.cm et l'inscription se fait en ligne sur concoursonline.minfopra.gov.cm.
+**[MINFOPRA](${R("concours-administratifs-minfopra")}) (Fonction publique).** Le ministère ouvre chaque année de nombreux concours (ENAM, écoles spécialisées, recrutements directs). La **saison 2026 s'est ouverte le 4 juin 2026**. Les arrêtés sont sur minfopra.gov.cm et l'inscription se fait en ligne sur concoursonline.minfopra.gov.cm.
 
 # Le dossier type
 
