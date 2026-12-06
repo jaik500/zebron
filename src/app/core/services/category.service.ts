@@ -26,6 +26,22 @@ export class CategoryService {
   );
 
   /**
+   * Categories a route resolver already loaded, so a page can use them at
+   * once. The resource page needs its category before the server sends the
+   * HTML (a bootcamp says so in its title).
+   */
+  private readonly resolved = new Map<string, Category | null>();
+
+  rememberCategory(categoryId: string, category: Category | null): void {
+    this.resolved.set(categoryId, category);
+  }
+
+  /** The category a resolver loaded for this visit, or undefined. */
+  resolvedCategory(categoryId: string): Category | null | undefined {
+    return this.resolved.get(categoryId);
+  }
+
+  /**
    * Get active categories for the public resource filters.
    */
   async getActiveCategories(): Promise<Category[]> {

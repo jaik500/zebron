@@ -15,6 +15,8 @@ import { leaveDashboardsGuard } from './features/dashboards/leave-dashboards.gua
 import { leaveDocumentReaderGuard } from './features/documents/leave-document-reader.guard';
 import { legacyJobSearch } from './features/jobs/job-search-params';
 import { jobResolver } from './features/jobs/resolvers/job.resolver';
+import { publicBlogFeedResolver, publicBlogPostResolver } from './features/blog/blog-public.resolvers';
+import { publicCourseCatalogResolver, publicCourseResolver } from './features/courses/course-public.resolvers';
 export const routes: Routes = [
     // =====================================================
     // PUBLIC
@@ -73,6 +75,8 @@ export const routes: Routes = [
             {
                 path: '',
                 pathMatch: 'full',
+                data: { blogPreloaded: true },
+                resolve: { blogFeed: publicBlogFeedResolver },
                 loadComponent: () => import('./features/blog/pages/blog-feed.component').then((m) => m.BlogFeedComponent),
             },
             {
@@ -92,6 +96,8 @@ export const routes: Routes = [
             },
             {
                 path: ':postId',
+                data: { blogPreloaded: true },
+                resolve: { blogPost: publicBlogPostResolver },
                 loadComponent: () => import('./features/blog/pages/blog-post.component').then((m) => m.BlogPostComponent),
             },
         ],
@@ -136,6 +142,7 @@ export const routes: Routes = [
             {
                 path: 'catalog',
                 data: { title: 'Zebron | Course catalog' },
+                resolve: { catalog: publicCourseCatalogResolver },
                 loadComponent: () => import('./features/courses/pages/course-catalog.component').then((m) => m.CourseCatalogComponent),
             },
             {
@@ -189,6 +196,7 @@ export const routes: Routes = [
             },
             {
                 path: ':courseId',
+                resolve: { course: publicCourseResolver },
                 loadComponent: () => import('./features/courses/pages/course-page.component').then((m) => m.CoursePageComponent),
             },
             {
@@ -385,6 +393,17 @@ export const routes: Routes = [
         },
         loadComponent: () =>
             import('./features/about/pages/about/about.component').then((m) => m.AboutComponent),
+    },
+    // -----------------------------------------------------
+    // SITE SEARCH: everything public (home page search opens it)
+    // -----------------------------------------------------
+    {
+        path: 'search',
+        data: {
+            title: 'Zebron | Search',
+            header: 'Search',
+        },
+        loadComponent: () => import('./features/search/site-search.component').then((m) => m.SiteSearchComponent),
     },
     // -----------------------------------------------------
     // TAX & PAY CALCULATOR

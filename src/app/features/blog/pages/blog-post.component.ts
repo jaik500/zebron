@@ -21,6 +21,7 @@ import { I18nService } from '../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { AuthService } from '../../../core/services/auth.service';
 import { PageTitleService } from '../../../core/services/page-title.service';
+import { SeoService, ZEBRON_ORGANIZATION, shorten } from '../../../core/services/seo.service';
 import { renderKnowledgeContent, youTubeId } from '../../partner/knowledge/knowledge-content.util';
 
 import { BlogAccessService, blogContextFromRoute } from '../blog-access.service';
@@ -395,9 +396,44 @@ export class BlogPostComponent implements OnInit {
     }
   });
 
+  /** Public posts: title, description, picture and BlogPosting data for search engines. */
+  private readonly seo = inject(SeoService);
+  private readonly seoTags = effect(() => {
+    const post = this.store.post();
+    if (!post || this.context.section !== 'public' || post.status !== 'published') {
+      return;
+    }
+    const path = `/blog/${encodeURIComponent(post.id)}`;
+    const published = isoDate(post.publishedAt);
+    this.seo.setPage({
+      title: `${post.title} | Zebron Blog`,
+      description: post.excerpt || shorten(post.content, 300),
+      path,
+      image: post.coverImage,
+      type: 'article',
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@type': 'BlogPosting',
+        headline: post.title,
+        description: shorten(post.excerpt || post.content, 300),
+        image: post.coverImage ? [post.coverImage] : undefined,
+        datePublished: published,
+        dateModified: isoDate(post.updatedAt) ?? published,
+        articleSection: post.topic,
+        author: { '@type': 'Organization', name: post.authorName || 'Zebron' },
+        publisher: ZEBRON_ORGANIZATION,
+        mainEntityOfPage: `https://zebron.org${path}`,
+      },
+    });
+  });
+
   ngOnInit(): void {
     this.store.setContext(this.context);
-    void this.store.openPost(this.route.snapshot.paramMap.get('postId') ?? '');
+    const postId = this.route.snapshot.paramMap.get('postId') ?? '';
+    // Public posts are loaded by the route's resolver (so the server sends the post).
+    if (!this.route.snapshot.data['blogPreloaded'] || this.store.post()?.id !== postId) {
+      void this.store.openPost(postId);
+    }
   }
 
   protected canDeleteComment(authorId: string): boolean {
@@ -491,5 +527,14 @@ export class BlogPostComponent implements OnInit {
     } catch {
       this.toast.info(link);
     }
+  }
+}
+
+/** A Firestore timestamp as an ISO date, or undefined. */
+function isoDate(value: { toDate(): Date } | null | undefined): string | undefined {
+  try {
+    return value?.toDate().toISOString();
+  } catch {
+    return undefined;
   }
 }

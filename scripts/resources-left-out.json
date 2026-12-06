@@ -84,6 +84,24 @@
       "area": "Maryland",
       "reason": "Found only in news coverage; no official page with how to apply.",
       "checked": "2026-11-23"
+    },
+    {
+      "name": "Living Classrooms Foundation workforce development",
+      "area": "Baltimore, MD and Washington, DC",
+      "reason": "Its workforce pages name no programs, eligibility or dates; the application page is only an embedded form.",
+      "checked": "2026-12-05"
+    },
+    {
+      "name": "Martha's Table",
+      "area": "Washington, DC",
+      "reason": "Its website is behind a bot check, so services, hours and phone could not be confirmed on an official page.",
+      "checked": "2026-12-05"
+    },
+    {
+      "name": "Goodwill of Greater Washington job training",
+      "area": "Washington, DC region",
+      "reason": "Its education and training page returns 404; no current job-training program is described on its site.",
+      "checked": "2026-12-05"
     }
   ]
 }

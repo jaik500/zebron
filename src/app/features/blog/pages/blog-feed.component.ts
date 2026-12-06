@@ -5,6 +5,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
+import { SeoService } from '../../../core/services/seo.service';
 import { BlogAccessService, blogContextFromRoute } from '../blog-access.service';
 import { BLOG_SECTION_META } from '../blog.model';
 import { BlogStore } from '../blog.store';
@@ -133,6 +134,7 @@ import { BlogHeaderComponent } from '../components/blog-header.component';
 })
 export class BlogFeedComponent implements OnInit {
   private readonly route = inject(ActivatedRoute);
+  private readonly seo = inject(SeoService);
   private readonly access = inject(BlogAccessService);
   protected readonly store = inject(BlogStore);
 
@@ -146,7 +148,29 @@ export class BlogFeedComponent implements OnInit {
     this.store.setContext(this.context);
     this.store.setQuery('');
     this.store.setTopic('All');
-    void this.store.loadFeed();
+    // The public feed is loaded by the route's resolver (so the server sends it).
+    if (!this.route.snapshot.data['blogPreloaded']) {
+      void this.store.loadFeed();
+    }
+    if (this.context.section === 'public') {
+      this.seo.setPage({
+        title: 'Zebron Blog: careers, tech skills, inspiring stories and community news',
+        description:
+          'Free articles from Zebron: profiles of tech leaders, artists and soccer legends, zero-to-hero stories, career and tech skills advice, health innovations and local news.',
+        path: '/blog',
+        jsonLd: {
+          '@context': 'https://schema.org',
+          '@type': 'Blog',
+          name: 'Zebron Blog',
+          url: 'https://zebron.org/blog',
+          blogPost: this.store.posts().slice(0, 30).map((post) => ({
+            '@type': 'BlogPosting',
+            headline: post.title,
+            url: `https://zebron.org/blog/${encodeURIComponent(post.id)}`,
+          })),
+        },
+      });
+    }
 
     if (this.access.canPublish(this.context)) {
       void this.store.loadManaged();

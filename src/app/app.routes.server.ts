@@ -40,6 +40,26 @@ export const serverRoutes: ServerRoute[] = [
     renderMode: RenderMode.Server,
   },
 
+  // Public blog and Zebron courses: rendered on the server with the post,
+  // feed, course or catalog already loaded (route resolvers), plus their
+  // title, description, canonical link and JSON-LD (SeoService), so Google
+  // reads them. Sign-in-only pages under the same paths stay in the browser.
+  // Free Tax & Pay Calculator: its own page in search results.
+  { path: 'tax-calculator', renderMode: RenderMode.Server },
+  { path: 'blog', renderMode: RenderMode.Server },
+  { path: 'blog/manage', renderMode: RenderMode.Client },
+  { path: 'blog/write', renderMode: RenderMode.Client },
+  { path: 'blog/write/:postId', renderMode: RenderMode.Client },
+  { path: 'blog/:postId', renderMode: RenderMode.Server },
+  { path: 'courses/catalog', renderMode: RenderMode.Server },
+  { path: 'courses/manage', renderMode: RenderMode.Client },
+  { path: 'courses/coding-lab', renderMode: RenderMode.Client },
+  { path: 'courses/documents', renderMode: RenderMode.Client },
+  { path: 'courses/certificates', renderMode: RenderMode.Client },
+  { path: 'courses/certifications', renderMode: RenderMode.Client },
+  { path: 'courses/careers', renderMode: RenderMode.Client },
+  { path: 'courses/:courseId', renderMode: RenderMode.Server },
+
   {
     path: '**',
     renderMode: RenderMode.Client,

@@ -31,6 +31,7 @@ import { OrganizationBrandingService } from './features/partner/branding/organiz
 import { AppInstallService } from './shared/app-install/app-install.service';
 import { PushNotificationService } from './features/notifications/push-notification.service';
 import { ZEBRON_ENVIRONMENT } from './core/environment/environments';
+import { SeoService } from './core/services/seo.service';
 import { ChatCallPanelComponent } from './features/community/chat/components/chat-call-panel/chat-call-panel.component';
 
 @Component({
@@ -148,6 +149,8 @@ export class App {
   );
 
   private readonly auth = inject(AuthService);
+  /** Canonical links and structured data follow each navigation. */
+  private readonly seo = inject(SeoService);
 
   /** Signed in: calls can ring (app-chat-call-panel). */
   protected readonly signedIn = computed(() => !!this.auth.firebaseUser());

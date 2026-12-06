@@ -34,7 +34,7 @@ import {
 } from './blog.model';
 import { sanitizeRelated } from './related-links';
 
-const FEED_LIMIT = 60;
+const FEED_LIMIT = 200;
 const MANAGE_LIMIT = 100;
 const COMMENT_LIMIT = 200;
 

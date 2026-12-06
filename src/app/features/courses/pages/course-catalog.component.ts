@@ -6,6 +6,7 @@ import { MatIconModule } from '@angular/material/icon';
 
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { AuthService } from '../../../core/services/auth.service';
+import { SeoService } from '../../../core/services/seo.service';
 import { useLearningHeaderTitle } from '../../test-center/learner-route';
 
 import { CourseCardComponent } from '../components/course-card.component';
@@ -259,6 +260,26 @@ export class CourseCatalogComponent {
   constructor() {
     this.store.setContext(this.context);
     void this.store.loadCatalog();
+
+    if (!this.context.organizationId) {
+      inject(SeoService).setPage({
+        title: 'Free online courses: tech, careers and life skills | Zebron',
+        description:
+          'Learn for free on Zebron: courses in coding, cybersecurity, cloud, data, careers and everyday skills, with quick checks, final exams and certificates.',
+        path: '/courses/catalog',
+        jsonLd: {
+          '@context': 'https://schema.org',
+          '@type': 'ItemList',
+          name: 'Zebron courses',
+          itemListElement: this.store.catalog().slice(0, 50).map((course, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            url: `https://zebron.org/courses/${encodeURIComponent(course.id)}`,
+            name: course.title,
+          })),
+        },
+      });
+    }
 
     effect(() => {
       this.auth.firebaseUser();

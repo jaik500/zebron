@@ -163,7 +163,7 @@ interface HomeStat {
               {{ t().heroText }}
             </p>
 
-            <!-- Search: goes straight to the resource directory -->
+            <!-- Search: everything public on Zebron (/search) -->
             <form
               role="search"
               (submit)="search($event, searchBox.value)"
@@ -901,7 +901,7 @@ export class HomeComponent {
   protected search(event: Event, text: string): void {
     event.preventDefault();
     const q = text.trim();
-    void this.router.navigate(['/resources'], { queryParams: q ? { q, all: '1' } : {} });
+    void this.router.navigate(['/search'], { queryParams: q ? { q } : {} });
   }
 
   // =========================================================

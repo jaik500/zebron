@@ -772,9 +772,15 @@ export class ResourceDetailComponent {
         return;
       }
       untracked(() => {
+        // The resolver usually loaded the category, so the title can say
+        // "bootcamp" in the HTML the server sends.
+        const resolved = resource.categoryId ? this.categoryService.resolvedCategory(resource.categoryId) : undefined;
+        if (resolved !== undefined) {
+          this.category.set(resolved);
+        }
         this.updateSeoMetadata(resource);
         this.updateStructuredData(resource);
-        void this.loadCategory(resource.categoryId);
+        void this.loadCategory(resource.categoryId).then(() => this.updateSeoMetadata(resource));
         void this.loadLocation(resource.locationId);
         void this.loadPrograms(resource);
         if (resource.categoryId && resource.id) {
@@ -1189,7 +1195,8 @@ export class ResourceDetailComponent {
   private updateSeoMetadata(resource: Resource): void {
     const name = resource.name?.trim() || 'Resource';
     const description = this.createSeoDescription(resource.description?.trim() || `Learn more about ${name} on Zebron.`);
-    const pageTitle = `${name} | Zebron`;
+    // Bootcamps say so in the title, so a search for the bootcamp's name finds this page.
+    const pageTitle = this.kind().kind === 'bootcamp' ? `${name}: tech bootcamp, programs and costs | Zebron` : `${name} | Zebron`;
     const url = `https://zebron.org/resources/${resource.slug}`;
 
     this.title.setTitle(pageTitle);

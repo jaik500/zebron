@@ -1,8 +1,8 @@
 # Resources registry
 
-Generated 2026-11-24 11:19 UTC from Firestore project `zebron-2b49f` by `node scripts/export-resources-registry.mjs`. Do not edit by hand: change the listings (seed scripts or Admin → Resources), or `scripts/resources-left-out.json`, and run the export again.
+Generated 2026-12-05 23:25 UTC from Firestore project `zebron-2b49f` by `node scripts/export-resources-registry.mjs`. Do not edit by hand: change the listings (seed scripts or Admin → Resources), or `scripts/resources-left-out.json`, and run the export again.
 
-**86 listings**: 81 published, 5 draft. 5 added by seed scripts, 81 by admins.
+**106 listings**: 106 published. 20 added by seed scripts, 86 by admins.
 
 ## Before adding resources
 
@@ -13,35 +13,40 @@ Generated 2026-11-24 11:19 UTC from Firestore project `zebron-2b49f` by `node sc
 
 ## Listings by category
 
-### Basic needs (2)
+### Basic needs (4)
 
 | Name | Slug | Type | Area served | Phone | Website | Address | Status | Verified | Added by |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | A Wider Circle | `a-wider-circle` | Organization | Washington, DC region | 301-608-3504 | awidercircle.org | 9159 Brookville Rd, Silver Spring, MD 20910 | published | 2026-11-23 | admin |
+| Bread for the City | `bread-for-the-city` | Organization | Washington, DC | 202-265-2400 | breadforthecity.org | 1525 7th St NW, Washington, DC 20001 | published | 2026-11-23 | seed script |
 | Greater DC Diaper Bank | `greater-dc-diaper-bank` | Program | Washington, DC, Maryland and Virginia | 202-702-4001 | greaterdcdiaperbank.org | — | published | 2026-11-23 | admin |
+| So Others Might Eat (SOME) | `so-others-might-eat-some` | Organization | Washington, DC | 202-797-8806 | some.org | 71 O St NW, Washington, DC 20001 | published | 2026-11-23 | seed script |
 
 ### Bootcamps (11)
 
 | Name | Slug | Type | Area served | Phone | Website | Address | Status | Verified | Added by |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| CareerWise DC | `careerwise-dc` | Program | Washington, DC | — | careerwiseusa.org/dc | — | draft | 2026-11-23 | seed script |
+| CareerWise DC | `careerwise-dc` | Program | Washington, DC | — | careerwiseusa.org/dc | — | published | 2026-11-23 | admin |
 | FDM Group | `fdm-group` | Program | Nationwide: on-site client assignments (listed hubs include New York, Texas, Florida, North Carolina, Georgia, Chicago and Boston) | — | careers.fdmgroup.com | — | published | 2026-11-23 | admin |
-| Howard Community College IT Apprenticeship | `howard-community-college-it-apprenticeship` | Organization | Central Maryland (Howard County and nearby) | 443-518-1000 | howardcc.edu/programs-courses/academics/apprenticeships/it-apprenticeship | 10901 Little Patuxent Pkwy, Columbia, MD 21044 | draft | 2026-11-23 | seed script |
-| Montgomery College Cyber Workforce Accelerator | `montgomery-college-cyber-workforce-accelerator` | Organization | Maryland residents | 240-567-5000 | montgomerycollege.edu/academics/programs/cybersecurity/cyber-workforce-accelerator.html | 20200 Observation Dr, Germantown, MD 20876 | draft | 2026-11-23 | seed script |
-| NOVA Workforce (Northern Virginia Community College) | `nova-workforce-it` | Program | Northern Virginia (FastForward pricing needs at least a year of Virginia domicile) | 703-503-6300 | nvcc.edu/workforce | — | draft | 2026-11-23 | seed script |
-| NPower Maryland | `npower-maryland` | Program | Baltimore and Central Maryland; Cybersecurity and Cloud Computing are also listed for DC and Virginia | 443-863-7252 | npower.org/locations/Maryland | Online | draft | 2026-11-23 | seed script |
+| Howard Community College IT Apprenticeship | `howard-community-college-it-apprenticeship` | Organization | Central Maryland (Howard County and nearby) | 443-518-1000 | howardcc.edu/programs-courses/academics/apprenticeships/it-apprenticeship | 10901 Little Patuxent Pkwy, Columbia, MD 21044 | published | 2026-11-23 | admin |
+| Montgomery College Cyber Workforce Accelerator | `montgomery-college-cyber-workforce-accelerator` | Organization | Maryland residents | 240-567-5000 | montgomerycollege.edu/academics/programs/cybersecurity/cyber-workforce-accelerator.html | 20200 Observation Dr, Germantown, MD 20876 | published | 2026-11-23 | admin |
+| NOVA Workforce (Northern Virginia Community College) | `nova-workforce-it` | Program | Northern Virginia (FastForward pricing needs at least a year of Virginia domicile) | 703-503-6300 | nvcc.edu/workforce | — | published | 2026-11-23 | admin |
+| NPower Maryland | `npower-maryland` | Program | Baltimore and Central Maryland; Cybersecurity and Cloud Computing are also listed for DC and Virginia | 443-863-7252 | npower.org/locations/Maryland | Online | published | 2026-11-23 | admin |
 | Per Scholas National Capital Region | `per-scholas-national-capital-region` | Organization | National Capital Region (must live within commuting distance for campus classes) | 301-557-9200 | perscholas.org/locations/national-capital-region | 1400 Spring St, Suite 501, Silver Spring, MD 20910 | published | 2026-11-23 | admin |
 | Revature | `revature` | Program | Nationwide: train remotely, then work on site at client offices (relocation required) | — | revature.com/get-hired | Online | published | 2026-11-23 | admin |
 | Smoothstack | `smoothstack` | Program | Client projects with Fortune 500 companies (locations not published) | — | smoothstack.com/careers | — | published | 2026-11-23 | admin |
 | Washington Tech Solutions | `washington-tech-solutions` | Organization | Washington, DC area | 1-866-648-1152 | washingtontechsolutions.com | 6301 Ivy Ln, Suite 105, Greenbelt, MD 20770 | published | 2026-11-23 | admin |
 | Year Up United (National Capital Region) | `year-up-united-national-capital-region` | Program | Washington, DC metro area (must live within commuting distance) | — | yearup.org/locations/national-capital-region | — | published | 2026-11-23 | admin |
 
-### Business & Entrepreneurship (2)
+### Business & Entrepreneurship (5)
 
 | Name | Slug | Type | Area served | Phone | Website | Address | Status | Verified | Added by |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| DC Small Business Development Center (Howard University) | `dc-small-business-development-center` | Program | Washington, DC | 202-806-1550 | dcsbdc.org | 2600 6th St NW, Room 128, Washington, DC 20059 | published | 2026-11-23 | seed script |
+| Kiva U.S. 0% small business loans | `kiva-us-small-business-loans` | Online tool | United States (except businesses in Nevada and North Dakota) | — | kiva.org/borrow | Online | published | 2026-11-23 | seed script |
 | Maryland Small Business Development Center (SBDC) | `maryland-sbdc` | Online tool | Maryland | — | marylandsbdc.org | Online | published | 2026-11-23 | admin |
 | SCORE free business mentoring | `score-business-mentoring` | Online tool | Anywhere in the United States | — | score.org/find-mentor | Online | published | 2026-11-23 | admin |
+| Virginia Small Business Development Center (SBDC) | `virginia-sbdc` | Program | Virginia | 703-277-7703 | virginiasbdc.org | Online | published | 2026-11-23 | seed script |
 
 ### Child care and families (4)
 
@@ -52,21 +57,24 @@ Generated 2026-11-24 11:19 UTC from Firestore project `zebron-2b49f` by `node sc
 | Maryland Child Care Scholarship Program | `maryland-child-care-scholarship` | Program | Maryland | 877-227-0125 | earlychildhood.marylandpublicschools.org/node/620 | Online | published | 2026-11-23 | admin |
 | Virginia Child Care Subsidy Program | `virginia-child-care-subsidy-program` | Program | Virginia | 1-855-635-4370 | childcare.virginia.gov/families/paying-for-child-care | Online | published | 2026-11-23 | admin |
 
-### Crisis hotlines (4)
+### Crisis hotlines (5)
 
 | Name | Slug | Type | Area served | Phone | Website | Address | Status | Verified | Added by |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 988 Suicide & Crisis Lifeline | `988-suicide-crisis-lifeline` | Hotline | Anywhere in the United States | 988 | 988lifeline.org | — | published | 2026-11-23 | admin |
+| Crisis Text Line | `crisis-text-line` | Hotline | United States | 741741 | crisistextline.org | Online | published | 2026-11-23 | seed script |
 | DC Victim Hotline | `dc-victim-hotline` | Hotline | Washington, DC | 1-844-443-5732 | dcvictim.org | — | published | 2026-11-23 | admin |
 | Montgomery County 24-Hour Crisis Center | `montgomery-county-crisis-center` | Organization | Montgomery County, MD | 240-777-4000 | montgomerycountymd.gov/HHS-Program/BHCS/CrisisCentermain.html | 1301 Piccard Dr, Rockville, MD 20850 | published | 2026-11-23 | admin |
 | National Domestic Violence Hotline | `national-domestic-violence-hotline` | Hotline | Anywhere in the United States | 1-800-799-7233 | thehotline.org | — | published | 2026-11-23 | admin |
 
-### Education & Language (2)
+### Education & Language (4)
 
 | Name | Slug | Type | Area served | Phone | Website | Address | Status | Verified | Added by |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Carlos Rosario International Public Charter School | `carlos-rosario-school` | Program | Washington, DC (some programs open to MD and VA residents) | 202-797-4700 | carlosrosario.org | 1100 Harvard St NW, Washington, DC 20009 | published | 2026-11-23 | admin |
 | English Empowerment Center | `english-empowerment-center` | Program | Northern Virginia | 703-237-0866 | englishempowermentcenter.org | 2855 Annandale Rd, Falls Church, VA 22042 | published | 2026-11-23 | admin |
+| Khan Academy | `khan-academy` | Online tool | Online, available everywhere | — | khanacademy.org | Online | published | 2026-11-23 | seed script |
+| Washington English Center | `washington-english-center` | Program | Washington, DC area and online | 202-387-2222 | washingtonenglish.org | 1100 G St NW, Suite 200, Washington, DC 20005 | published | 2026-11-23 | seed script |
 
 ### Employment (5)
 
@@ -92,13 +100,14 @@ Generated 2026-11-24 11:19 UTC from Firestore project `zebron-2b49f` by `node sc
 | Maryland WIC | `maryland-wic` | Program | Maryland | 1-800-242-4942 | health.maryland.gov/phpa/wic/Pages/Home.aspx | — | published | 2026-11-23 | admin |
 | Virginia WIC | `virginia-wic` | Program | Virginia | 1-888-942-3663 | vdh.virginia.gov/wic | — | published | 2026-11-23 | admin |
 
-### Government and public services (3)
+### Government and public services (4)
 
 | Name | Slug | Type | Area served | Phone | Website | Address | Status | Verified | Added by |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | 211 Maryland | `211-maryland` | Hotline | Maryland | 211 | 211md.org | — | published | 2026-11-23 | admin |
 | 211 Virginia | `211-virginia` | Hotline | Virginia | 211 | 211virginia.org | — | published | 2026-11-23 | admin |
 | DC 211 Warmline | `dc-211-warmline` | Hotline | Washington, DC | 211 | 211warmline.dc.gov | — | published | 2026-11-23 | admin |
+| DC 311 | `dc-311` | Hotline | Washington, DC | 311 | 311.dc.gov | Online | published | 2026-11-23 | seed script |
 
 ### Healthcare (10)
 
@@ -135,13 +144,14 @@ Generated 2026-11-24 11:19 UTC from Firestore project `zebron-2b49f` by `node sc
 | Legal Services of Northern Virginia | `legal-services-northern-virginia` | Program | Northern Virginia | 703-778-6800 | lsnv.org | — | published | 2026-11-23 | admin |
 | Maryland Legal Aid | `maryland-legal-aid` | Program | Maryland | 410-951-7750 | mdlab.org | — | published | 2026-11-23 | admin |
 
-### Mental health (3)
+### Mental health (4)
 
 | Name | Slug | Type | Area served | Phone | Website | Address | Status | Verified | Added by |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | DC Access HelpLine (Department of Behavioral Health) | `dc-access-helpline` | Hotline | Washington, DC | 1-888-793-4357 | dbh.dc.gov/service/access-helpline | — | published | 2026-11-23 | admin |
 | EveryMind Montgomery County Hotline | `everymind-montgomery-hotline` | Hotline | Montgomery County, MD | 301-738-2255 | every-mind.org | — | published | 2026-11-23 | admin |
 | Fairfax-Falls Church Community Services Board (CSB) | `fairfax-falls-church-csb` | Organization | Fairfax County, City of Fairfax and City of Falls Church, VA | 703-383-8500 | fairfaxcounty.gov/community-services-board | — | published | 2026-11-23 | admin |
+| NAMI Maryland HelpLine | `nami-maryland-helpline` | Hotline | Maryland | 1-877-878-2371 | namimd.org | — | published | 2026-11-23 | seed script |
 
 ### Money and taxes (5)
 
@@ -153,19 +163,23 @@ Generated 2026-11-24 11:19 UTC from Firestore project `zebron-2b49f` by `node sc
 | Maryland benefits: SNAP, cash assistance and Medical Assistance | `maryland-benefits-snap-tca-medical-assistance` | Online tool | Maryland | 1-800-332-6347 | dhs.maryland.gov | Online | published | 2026-11-23 | admin |
 | Virginia CommonHelp: SNAP, TANF, Medicaid and more | `virginia-commonhelp-benefits` | Online tool | Virginia | 1-855-635-4370 | dss.virginia.gov/relief/tanf/apply | Online | published | 2026-11-23 | admin |
 
-### Older adults (3)
+### Older adults (5)
 
 | Name | Slug | Type | Area served | Phone | Website | Address | Status | Verified | Added by |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Arlington County Aging and Disability Services | `arlington-aging-disability-services` | Organization | Arlington County, VA | 703-228-1700 | arlingtonva.us/Government/Departments/DHS/Aging-Disability | 2100 Washington Blvd, 4th Floor, Arlington, VA 22204 | published | 2026-11-23 | seed script |
 | DC Department of Aging and Community Living (DACL) | `dc-department-of-aging-and-community-living` | Organization | Washington, DC | 202-724-5626 | dacl.dc.gov | 500 K St NE, Washington, DC 20002 | published | 2026-11-23 | admin |
 | Fairfax Area Agency on Aging: Aging, Disability & Caregiver Resources Line | `fairfax-aging-disability-caregiver-line` | Hotline | Fairfax County, City of Fairfax and City of Falls Church, VA | 703-324-7948 | fairfaxcounty.gov/familyservices/older-adults | — | published | 2026-11-23 | admin |
+| Iona Senior Services Helpline | `iona-senior-services-helpline` | Hotline | Washington, DC region | 202-895-9448 | iona.org/get-help | — | published | 2026-11-23 | seed script |
 | Maryland Access Point (Maryland Department of Aging) | `maryland-access-point` | Hotline | Maryland | 1-800-243-3425 | aging.maryland.gov/Pages/maryland-access-point.aspx | — | published | 2026-11-23 | admin |
 
-### Re-entry (2)
+### Re-entry (4)
 
 | Name | Slug | Type | Area served | Phone | Website | Address | Status | Verified | Added by |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | DC Mayor's Office on Returning Citizen Affairs (MORCA) | `dc-mayors-office-returning-citizen-affairs` | Organization | Washington, DC | 202-715-7670 | communityaffairs.dc.gov/morca | 2100 Martin Luther King Jr Ave SE, Suite 100, Washington, DC 20020 | published | 2026-11-23 | admin |
+| Free Minds Book Club & Writing Workshop | `free-minds-book-club` | Program | Washington, DC | 202-758-0829 | freemindsbookclub.org | — | published | 2026-11-23 | seed script |
+| Friends of Guest House (women's reentry) | `friends-of-guest-house` | Program | Northern Virginia | 703-549-8072 | friendsofguesthouse.org | 1 E Luray Ave, Alexandria, VA 22301 | published | 2026-11-23 | seed script |
 | OAR (Offender Aid and Restoration) of Arlington | `oar-arlington` | Program | Arlington, Alexandria and Falls Church, VA | 703-745-5441 | oaronline.org | 1400 N Uhle St, Suite 704, Arlington, VA 22201 | published | 2026-11-23 | admin |
 
 ### Substance use (4)
@@ -177,27 +191,33 @@ Generated 2026-11-24 11:19 UTC from Firestore project `zebron-2b49f` by `node sc
 | Prince George's County Local Behavioral Health Authority | `prince-georges-behavioral-health-authority` | Hotline | Prince George's County, MD | 301-856-9500 | princegeorgescountymd.gov/departments-offices/health/local-behavioral-health-authority-lbha | — | published | 2026-11-23 | admin |
 | SAMHSA National Helpline | `samhsa-national-helpline` | Hotline | Anywhere in the United States | 1-800-662-4357 | samhsa.gov/find-help/helplines/national-helpline | — | published | 2026-11-23 | admin |
 
-### Transportation (2)
+### Transportation (4)
 
 | Name | Slug | Type | Area served | Phone | Website | Address | Status | Verified | Added by |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Capital Bikeshare for All ($5 a year) | `capital-bikeshare-for-all` | Program | DC; Arlington, Alexandria, Fairfax County, Falls Church and Fairfax City, VA; Montgomery and Prince George's counties, MD | — | capitalbikeshare.com/pricing/for-all | Online | published | 2026-11-23 | seed script |
+| Kids Ride Free (DC students) | `dc-kids-ride-free` | Program | Washington, DC | 202-673-1740 | ddot.dc.gov/page/kids-ride-free-program | — | published | 2026-11-23 | seed script |
 | Metro Lift reduced fares (SNAP) | `metro-lift-reduced-fares` | Online tool | Washington, DC, Maryland and Virginia | — | wmata.com/fares/Reduced-Fare-Programs/MetroLift | Online | published | 2026-11-23 | admin |
 | MetroAccess paratransit | `metroaccess-paratransit` | Program | Washington, DC, Maryland and Virginia (Metro service area) | 202-962-2700 | wmata.com/ride/accessibility/metro-access/registering-for-metroaccess.html | 655 Virginia Ave SW, Washington, DC 20024 | published | 2026-11-23 | admin |
 
-### Utility assistance (3)
+### Utility assistance (4)
 
 | Name | Slug | Type | Area served | Phone | Website | Address | Status | Verified | Added by |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | DC Energy Assistance (LIHEAP and Utility Discount Program) | `dc-energy-assistance` | Program | Washington, DC | 202-535-2600 | doee.dc.gov/service/energy-assistance | — | published | 2026-11-23 | admin |
+| Lifeline phone and internet discount | `lifeline-phone-internet-discount` | Program | United States (Oregon and Texas run their own Lifeline sign-up) | 1-800-234-9473 | lifelinesupport.org | Online | published | 2026-11-23 | seed script |
 | Maryland Office of Home Energy Programs (OHEP) | `maryland-office-of-home-energy-programs` | Program | Maryland | 1-800-332-6347 | dhs.maryland.gov/office-of-home-energy-programs | — | published | 2026-11-23 | admin |
 | Virginia Energy Assistance Program | `virginia-energy-assistance-program` | Program | Virginia | 1-855-635-4370 | dss.virginia.gov/benefit/ea | — | published | 2026-11-23 | admin |
 
-### Youth programs (2)
+### Youth programs (5)
 
 | Name | Slug | Type | Area served | Phone | Website | Address | Status | Verified | Added by |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Boys & Girls Clubs of Greater Washington | `boys-girls-clubs-greater-washington` | Program | Washington, DC; Maryland (Germantown and Drew-Freeman); Northern Virginia; online | 202-540-2300 | bgcgw.org | — | published | 2026-11-23 | seed script |
+| Code in the Schools (Baltimore) | `code-in-the-schools` | Program | Baltimore City, MD | 410-982-0706 | codeintheschools.org | 21 E North Ave, 2nd Floor, Baltimore, MD 21202 | published | 2026-11-23 | seed script |
 | Identity, Inc. | `identity-inc` | Program | Montgomery County, MD | — | identity-youth.org | — | published | 2026-11-23 | admin |
 | Latin American Youth Center (LAYC) | `latin-american-youth-center` | Program | Washington, DC, Montgomery and Prince George's counties (MD) | 202-319-2225 | layc-dc.org | 1419 Columbia Rd NW, Washington, DC 20009 | published | 2026-11-23 | admin |
+| Marion Barry Summer Youth Employment Program (MBSYEP) | `marion-barry-summer-youth-employment-program` | Program | Washington, DC | 202-698-3492 | summerjobs.dc.gov/page/mbsyep | 4058 Minnesota Ave NE, 2nd Floor, Washington, DC 20019 | published | 2026-11-23 | seed script |
 
 ## Possible duplicates already in the directory
 
@@ -223,3 +243,6 @@ Researched but not added. Don't research these again unless the reason no longer
 | Montgomery College TechMAP | Montgomery County, MD | Its page says it is no longer accepting applicants; Montgomery College's Cyber Workforce Accelerator is listed instead. | 2026-11-23 |
 | Apprenticeship DC (DC Department of Employment Services) | Washington, DC | A directory of registered apprenticeship sponsors, not a training program with its own application; individual sponsors would need checking one by one. | 2026-11-23 |
 | Maryland Workforce Association: Cybersecurity Support Technician Registered Apprenticeship | Maryland | Found only in news coverage; no official page with how to apply. | 2026-11-23 |
+| Living Classrooms Foundation workforce development | Baltimore, MD and Washington, DC | Its workforce pages name no programs, eligibility or dates; the application page is only an embedded form. | 2026-12-05 |
+| Martha's Table | Washington, DC | Its website is behind a bot check, so services, hours and phone could not be confirmed on an official page. | 2026-12-05 |
+| Goodwill of Greater Washington job training | Washington, DC region | Its education and training page returns 404; no current job-training program is described on its site. | 2026-12-05 |

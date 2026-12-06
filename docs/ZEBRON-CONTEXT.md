@@ -4,7 +4,7 @@ Give this file to an AI assistant (or a new developer) at the start of any
 work on Zebron. It explains what Zebron is, how it is built, where things
 live, the rules every change follows, and how we work together.
 
-- **Last updated:** 5 December 2026 (guide edition 250)
+- **Last updated:** 5 December 2026 (guide edition 251)
 - **Also in the Knowledge Center** as "Zebron platform overview for the team" (support and developers), and introduced on the Internal Blog in "How Zebron works: one page for the whole team" (`scripts/seed-blog-zebron-context.mjs`).
 - **Keep it current:** when a change makes anything here wrong (a new
   application, folder, collection, function, rule or way of working), update
@@ -37,7 +37,7 @@ organizations, with one role in each.
 | Part | Technology |
 | --- | --- |
 | Web app | Angular 21 (standalone components, signals, OnPush, native control flow), Angular Material, Tailwind CSS 4, @ngrx/signals in some stores; font Inter (Google Fonts, set in `styles.scss` mat.theme typography) |
-| Rendering and hosting | Angular SSR (`src/server.ts`, Express 5) on **Firebase App Hosting**, backend `zebron-web` (Cloud Run, us-east4). Most routes render on the client; `resources/:slug`, `jobs/:id` and `bootcamps` render on the server for SEO. |
+| Rendering and hosting | Angular SSR (`src/server.ts`, Express 5) on **Firebase App Hosting**, backend `zebron-web` (Cloud Run, us-east4). Most routes render on the client; the public SEO pages render on the server with resolvers preloading their data: `resources/:slug`, `jobs/:id`, `bootcamps`, `blog`, `blog/:postId`, `courses/catalog`, `courses/:courseId` and `tax-calculator` (`app.routes.server.ts`; titles, canonical and JSON-LD via `SeoService`). `/sitemap.xml` lists resources, blog posts, courses and jobs. Site search: `/search` (`SiteSearchService`). |
 | Backend | **Cloud Functions v2**, Node 24, firebase-admin 14, firebase-functions 7, region us-central1, TypeScript in `functions/src`, compiled to `functions/lib` |
 | Database | Cloud Firestore (default database, nam5) with `firestore.rules` and `firestore.indexes.json` |
 | Files | Cloud Storage with `storage.rules` |

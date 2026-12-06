@@ -35,6 +35,7 @@ import { CountyOption, US_COUNTIES_BY_STATE } from '../../data/us-counties.data'
  
 import { TaxCalculatorService } from '../../services/tax-calculator.service';
 import { PageTitleService } from '../../../../core/services/page-title.service';
+import { SeoService, ZEBRON_ORGANIZATION } from '../../../../core/services/seo.service';
 import { LoggerService } from '../../../../core/services/logger.service';
  
 @Component({
@@ -1169,6 +1170,27 @@ export class TaxPayCalculatorComponent {
  
   constructor() {
     this.pageTitleService.setTitle('Tax & Pay Calculator');
+
+    // Free for everyone, guests included: its own page in search results.
+    inject(SeoService).setPage({
+      title: 'Free Tax & Pay Calculator: estimate your take-home pay | Zebron',
+      description:
+        'Free take-home pay calculator for W-2, 1099 and mixed income: estimate federal, state and local taxes, Social Security and Medicare, and your net pay. No sign-in needed.',
+      path: '/tax-calculator',
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@type': 'WebApplication',
+        name: 'Zebron Tax & Pay Calculator',
+        url: 'https://zebron.org/tax-calculator',
+        applicationCategory: 'FinanceApplication',
+        operatingSystem: 'Any',
+        isAccessibleForFree: true,
+        offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' },
+        description:
+          'Estimate take-home pay after federal, state and local taxes for W-2, 1099 and mixed income.',
+        provider: ZEBRON_ORGANIZATION,
+      },
+    });
   }
  
   /*

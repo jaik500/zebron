@@ -8,6 +8,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { AuthService } from '../../../core/services/auth.service';
 import { PageTitleService } from '../../../core/services/page-title.service';
+import { SeoService, ZEBRON_ORGANIZATION, shorten } from '../../../core/services/seo.service';
 import { renderKnowledgeContent } from '../../partner/knowledge/knowledge-content.util';
 import { useLearningHeaderTitle } from '../../test-center/learner-route';
 
@@ -327,6 +328,39 @@ export class CoursePageComponent {
     if (title) {
       this.pageTitle.setDocumentTitle(title);
     }
+  });
+
+  /** Zebron courses: title, description and Course data for search engines. */
+  private readonly seo = inject(SeoService);
+  private readonly seoTags = effect(() => {
+    const course = this.store.course();
+    if (!course || this.context.organizationId || course.organizationId || course.status !== 'published') {
+      return;
+    }
+    const path = `/courses/${encodeURIComponent(course.id)}`;
+    const description = course.summary || shorten(course.description, 300);
+    this.seo.setPage({
+      title: `${course.title}: free online course | Zebron`,
+      description,
+      path,
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@type': 'Course',
+        name: course.title,
+        description: shorten(description, 300),
+        url: `https://zebron.org${path}`,
+        provider: ZEBRON_ORGANIZATION,
+        inLanguage: 'en',
+        isAccessibleForFree: true,
+        teaches: course.skills?.length ? course.skills : undefined,
+        offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD', category: 'Free' },
+        hasCourseInstance: {
+          '@type': 'CourseInstance',
+          courseMode: 'Online',
+          courseWorkload: course.estimatedMinutes ? `PT${course.estimatedMinutes}M` : undefined,
+        },
+      },
+    });
   });
 
   constructor() {

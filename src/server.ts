@@ -488,6 +488,59 @@ async function sitemapXml(): Promise<string> {
   }
 }
 
+/**
+ * Published public blog posts and published Zebron courses for the sitemap,
+ * so Google finds every post and course page (both render on the server).
+ * A failure leaves them out; the rest of the sitemap still works.
+ */
+async function contentSitemapUrls(): Promise<string> {
+  const entry = (path: string, lastModified: string | null) => `
+  <url>
+    <loc>https://zebron.org${path}</loc>${lastModified ? `
+    <lastmod>${lastModified}</lastmod>` : ''}
+  </url>`;
+
+  const [posts, courses] = await Promise.all([
+    adminFirestore
+      .collection('blogPosts')
+      .where('section', '==', 'public')
+      .where('status', '==', 'published')
+      .get()
+      .then((snapshot) =>
+        snapshot.docs.map((document) => {
+          const data = document.data();
+          return entry(
+            `/blog/${encodeURIComponent(document.id)}`,
+            toIsoString(data['updatedAt']) ?? toIsoString(data['publishedAt']) ?? null,
+          );
+        }),
+      )
+      .catch((error) => {
+        console.error('Failed to list blog posts for the sitemap:', error instanceof Error ? error.message : String(error));
+        return [] as string[];
+      }),
+    adminFirestore
+      .collection('courses')
+      .where('status', '==', 'published')
+      .get()
+      .then((snapshot) =>
+        snapshot.docs.map((document) => {
+          const data = document.data();
+          return entry(
+            `/courses/${encodeURIComponent(document.id)}`,
+            toIsoString(data['updatedAt']) ?? toIsoString(data['publishedAt']) ?? null,
+          );
+        }),
+      )
+      .catch((error) => {
+        console.error('Failed to list courses for the sitemap:', error instanceof Error ? error.message : String(error));
+        return [] as string[];
+      }),
+  ]);
+
+  return [...posts, ...courses].join('');
+}
+
 async function buildSitemap(): Promise<string> {
     const snapshot = await adminFirestore
       .collection('resources')
@@ -521,7 +574,7 @@ async function buildSitemap(): Promise<string> {
       .filter(Boolean)
       .join('');
 
-    const jobUrls = await jobSitemapUrls();
+    const [jobUrls, contentUrls] = await Promise.all([jobSitemapUrls(), contentSitemapUrls()]);
 
     const staticUrls = `
   <url>
@@ -533,6 +586,23 @@ async function buildSitemap(): Promise<string> {
   <url>
     <loc>https://zebron.org/bootcamps</loc>
     <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://zebron.org/blog</loc>
+    <changefreq>daily</changefreq>
+  </url>
+  <url>
+    <loc>https://zebron.org/courses/catalog</loc>
+    <changefreq>weekly</changefreq>
+  </url>
+  <url>
+    <loc>https://zebron.org/about</loc>
+  </url>
+  <url>
+    <loc>https://zebron.org/tax-calculator</loc>
+  </url>
+  <url>
+    <loc>https://zebron.org/apps</loc>
   </url>
   <url>
     <loc>https://zebron.org/contact</loc>
@@ -565,7 +635,7 @@ async function buildSitemap(): Promise<string> {
 
     return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset
-  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${staticUrls}${resourceUrls}${jobUrls}
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${staticUrls}${resourceUrls}${contentUrls}${jobUrls}
 </urlset>`;
 }
 
