@@ -165,7 +165,7 @@ export class LanguageSwitcherComponent {
       return;
     }
 
-    this.localization.setLanguage(
+    this.localization.chooseLanguage(
       languageCode,
     );
   }

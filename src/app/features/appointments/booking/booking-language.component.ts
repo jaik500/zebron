@@ -22,6 +22,6 @@ export class BookingLanguageComponent {
   private readonly localization = inject(LocalizationService);
 
   protected set(code: string): void {
-    this.localization.setLanguage(code);
+    this.localization.chooseLanguage(code);
   }
 }

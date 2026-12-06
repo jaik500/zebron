@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.0
+version: 1.1
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -70,7 +70,9 @@ ZEB-PLT-UM-003 (Guide du membre). La version anglaise de ce manuel est
 **Déposer la demande**
 
 1. Sur la page d’accueil de Zebron, choisissez **Demande d’organisation** (ou
-   allez sur zebron.org/organizations/apply).
+   allez sur zebron.org/organizations/apply). Au Cameroun, **zebron.org/cm**
+   présente les applications pour les entreprises avec le bouton **Inscrire
+   mon organisation**.
 2. Remplissez les informations de l’organisation, le **Contact principal** et
    les applications voulues (par exemple Communauté, Test Center, Centre de
    connaissances).
@@ -422,3 +424,4 @@ voient la raison sur cette page ; contactez Zebron.
 | --- | --- | --- | --- |
 | 1.0 | 2026-12-05 | Zebron platform team (rédigé avec Claude) | Première version, à partir des articles du Centre de connaissances (édition 258) |
 | 1.0 | 2026-12-06 | Zebron owner | Approuvé (« Yes, approve them ») |
+| 1.1 | 2026-12-06 | Zebron platform team (rédigé avec Claude) | §4 : la page d’accueil pour le Cameroun, zebron.org/cm |

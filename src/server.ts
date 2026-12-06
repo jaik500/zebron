@@ -607,6 +607,9 @@ async function buildSitemap(): Promise<string> {
     <loc>https://zebron.org/apps</loc>
   </url>
   <url>
+    <loc>https://zebron.org/cm</loc>
+  </url>
+  <url>
     <loc>https://zebron.org/contact</loc>
   </url>
   <url>

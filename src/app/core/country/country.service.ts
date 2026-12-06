@@ -23,7 +23,7 @@ const STORAGE_KEY = 'zebron.country';
 const IP_STORAGE_KEY = 'zebron.ipCountry';
 
 /** Where the visitor's country came from. */
-export type CountrySource = 'profile' | 'device' | 'ip' | 'timeZone' | 'default';
+export type CountrySource = 'profile' | 'device' | 'ip' | 'timeZone' | 'default' | 'frontDoor';
 
 /**
  * The visitor's country: which jobs and blog posts they see.
@@ -80,6 +80,16 @@ export class CountryService {
     if (!isCountryCode(code)) return;
     this.use(code, 'device');
     this.save(code);
+  }
+
+  /**
+   * The visitor came in through a country's front door (the Cameroon home
+   * page, /cm): use that country for this visit, unless the person chose
+   * one themselves. Not saved, so the next visit starts as usual.
+   */
+  useForVisit(code: CountryCode): void {
+    if (!isCountryCode(code) || this.chosen()) return;
+    this.use(code, 'frontDoor');
   }
 
   /**

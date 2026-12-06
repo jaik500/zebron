@@ -343,7 +343,7 @@ export class AppNavBarComponent {
   }
 
   protected chooseLanguage(code: string): void {
-    if (this.localization.isLanguageEnabled(code)) this.localization.setLanguage(code);
+    this.localization.chooseLanguage(code);
   }
 }
 

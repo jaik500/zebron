@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.0
+version: 1.1
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -206,7 +206,8 @@ reply reopens them.
 ## 9. Jobs
 
 **Admin → Jobs** (`/admin/jobs`): **Add job**, **Import CSV**, filters and
-status chips. Each job has a **Country** (United States or Cameroon), which
+status chips; **⋮ → View** chooses List, Cards or Split. A job can be saved
+without a salary. Each job has a **Country** (United States or Cameroon), which
 decides the board it shows on. **⋮ → Job providers**: **Test Connection**
 checks the USAJOBS key; **Sync** imports federal jobs now (it also runs every
 12 hours).
@@ -339,3 +340,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | --- | --- | --- | --- |
 | 1.0 | 2026-12-05 | Zebron platform team (written with Claude) | First version, from the Knowledge Center articles (edition 258) |
 | 1.0 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |
+| 1.1 | 2026-12-06 | Zebron platform team (written with Claude) | §9: View dropdown in the Jobs ⋮ menu; jobs save without a salary |

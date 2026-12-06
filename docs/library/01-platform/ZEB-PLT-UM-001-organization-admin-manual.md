@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.0
+version: 1.1
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -63,7 +63,8 @@ ZEB-PLT-UM-003 (Member guide). The French version of this manual is
 **Apply**
 
 1. On the Zebron home page choose **Organization Application** (or go to
-   zebron.org/organizations/apply).
+   zebron.org/organizations/apply). In Cameroon, **zebron.org/cm** presents
+   the business applications with a **Register my organization** button.
 2. Fill in the organization information, the **Primary Contact** and the
    applications you want (for example Community, Test Center, Knowledge
    Center).
@@ -384,3 +385,4 @@ reason on that page; contact Zebron.
 | --- | --- | --- | --- |
 | 1.0 | 2026-12-05 | Zebron platform team (written with Claude) | First version, from the Knowledge Center articles (edition 258) |
 | 1.0 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |
+| 1.1 | 2026-12-06 | Zebron platform team (written with Claude) | §4: the Cameroon home page, zebron.org/cm |

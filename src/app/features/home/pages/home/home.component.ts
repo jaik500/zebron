@@ -10,6 +10,7 @@ import { collection, doc, getCountFromServer, getDoc, getDocs, limit, onSnapshot
 
 import { firestore } from '../../../../core/services/firebase-config';
 import { LocalizationService } from '../../../../core/services/localization.service';
+import { CountryService } from '../../../../core/country/country.service';
 import { AuthService } from '../../../../core/services/auth.service';
 import { RevealDirective } from '../../../../shared/directives/reveal.directive';
 
@@ -137,6 +138,23 @@ interface HomeStat {
                   {{ t().blogNew }}
                 </span>
                 <span class="truncate">{{ post.title }}</span>
+                <mat-icon aria-hidden="true" class="!m-0 !h-4 !w-4 shrink-0 !text-[16px] transition-transform group-hover:translate-x-0.5">arrow_forward</mat-icon>
+              </a>
+            }
+
+            <!-- Visitors in Cameroon: the Cameroon front door (/cm) -->
+            @if (inCameroon()) {
+              <a
+                routerLink="/cm"
+                class="home-rise group mb-6 flex w-fit max-w-full items-center gap-2 rounded-full border border-white/15 bg-white/10 py-1 pl-1 pr-3 text-xs text-white/85 backdrop-blur transition hover:border-[#12BFC3]/60 hover:bg-white/15"
+                style="--rise-delay: 30ms"
+              >
+                <span aria-hidden="true" class="flex h-5 w-7 shrink-0 overflow-hidden rounded-full">
+                  <span class="flex-1 bg-[#007A5E]"></span>
+                  <span class="flex-1 bg-[#CE1126]"></span>
+                  <span class="flex-1 bg-[#FCD116]"></span>
+                </span>
+                <span class="truncate font-semibold">{{ t().cameroonLink }}</span>
                 <mat-icon aria-hidden="true" class="!m-0 !h-4 !w-4 shrink-0 !text-[16px] transition-transform group-hover:translate-x-0.5">arrow_forward</mat-icon>
               </a>
             }
@@ -817,6 +835,7 @@ export class HomeComponent {
   // =========================================================
 
   private readonly localization = inject(LocalizationService);
+  private readonly country = inject(CountryService);
   private readonly auth = inject(AuthService);
 
   /** Show Create account / Sign in only to visitors who aren't signed in. */
@@ -856,6 +875,9 @@ export class HomeComponent {
 
   /** Page text in the selected language (English fallback). */
   protected readonly t = computed(() => homeText(this.localization.language()));
+
+  /** The visitor's country is Cameroon: shows the link to the Cameroon front door (/cm). */
+  protected readonly inCameroon = computed(() => this.country.country() === 'CM');
 
   // =========================================================
   // HERO

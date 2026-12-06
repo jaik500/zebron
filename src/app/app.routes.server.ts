@@ -46,6 +46,8 @@ export const serverRoutes: ServerRoute[] = [
   // reads them. Sign-in-only pages under the same paths stay in the browser.
   // Free Tax & Pay Calculator: its own page in search results.
   { path: 'tax-calculator', renderMode: RenderMode.Server },
+  // Cameroon front door: rendered on the server in French, so Google reads it.
+  { path: 'cm', renderMode: RenderMode.Server },
   { path: 'blog', renderMode: RenderMode.Server },
   { path: 'blog/manage', renderMode: RenderMode.Client },
   { path: 'blog/write', renderMode: RenderMode.Client },

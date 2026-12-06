@@ -14,6 +14,9 @@ import { SupportedLanguage } from '../models/supported-language.model';
 
 const DEFAULT_LANGUAGE = 'en-US';
 
+/** Set when the person picks a language in a language menu (not by detection). */
+const LANGUAGE_CHOSEN_KEY = 'zebron.languageChosen';
+
 @Injectable({
   providedIn: 'root',
 })
@@ -106,6 +109,43 @@ export class LocalizationService {
 
     this.saveLanguage(language.code);
 
+    this.applyDocumentLanguage(language);
+  }
+
+  /**
+   * The person picked a language themselves (language menus): used now and
+   * remembered as their choice, so pages that start in another language
+   * (the Cameroon home page starts in French) leave it alone.
+   */
+  chooseLanguage(languageCode: string): void {
+    if (!this.isLanguageEnabled(languageCode)) return;
+    this.setLanguage(languageCode);
+    try {
+      localStorage.setItem(LANGUAGE_CHOSEN_KEY, '1');
+    } catch {
+      // Ignore storage failures.
+    }
+  }
+
+  /** true when the person picked a language in a language menu on this device. */
+  isLanguageChosen(): boolean {
+    try {
+      return typeof localStorage !== 'undefined' && localStorage.getItem(LANGUAGE_CHOSEN_KEY) === '1';
+    } catch {
+      return false;
+    }
+  }
+
+  /**
+   * A page that has its own language (the Cameroon home page: French) uses
+   * it for this visit, unless the person chose a language themselves.
+   * Nothing is saved: the next visit starts as usual.
+   */
+  useLanguageForVisit(languageCode: string): void {
+    if (this.isLanguageChosen()) return;
+    const language = SUPPORTED_LANGUAGES.find((item) => item.code === languageCode);
+    if (!language || !language.enabled || this.languageState() === language.code) return;
+    this.languageState.set(language.code);
     this.applyDocumentLanguage(language);
   }
 

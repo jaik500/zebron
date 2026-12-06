@@ -134,9 +134,11 @@ addresses can come later.
       payments and their webhooks in platform functions only
 - [ ] **Notifications**: an SMS provider for Cameroon; WhatsApp stays links
       until the WhatsApp Business API is worth it
-- [ ] **Cameroon front door**: domain, French-first home page with the
-      business applications and the organization application; visitors
-      there start in Cameroon
+- [x] **Cameroon front door** page (6 Dec 2026): zebron.org/cm, French
+      first, the business applications and the organization application;
+      visitors there start in Cameroon and French for the visit; linked from
+      the home page for Cameroon visitors
+- [ ] **Cameroon front door domain**: point the chosen domain at /cm
 
 ### Phase 2: POS integration (multi-tenant Zebron POS)
 - [x] `pos` in the application catalogue, provisioning and contracts

@@ -30,6 +30,15 @@ export const routes: Routes = [
         loadComponent: () => import('./features/home/pages/home/home.component').then((m) => m.HomeComponent),
     },
     // -----------------------------------------------------
+    // CAMEROON FRONT DOOR (French first; a Cameroon domain can point here later)
+    // -----------------------------------------------------
+    {
+        path: 'cm',
+        loadComponent: () => import('./features/cameroon/cameroon-home.component').then((m) => m.CameroonHomeComponent),
+    },
+    { path: 'cameroun', redirectTo: 'cm', pathMatch: 'full' },
+    { path: 'cameroon', redirectTo: 'cm', pathMatch: 'full' },
+    // -----------------------------------------------------
     // LOGIN
     // -----------------------------------------------------
     {
