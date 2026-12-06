@@ -172,6 +172,8 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
                DESKTOP CURRENT PAGE TITLE
                ================================================= -->
  
+          <!-- Tablets (md to lg) have no section links, so the title takes
+               the free space and keeps the buttons at the right. -->
           <div
             class="
               hidden
@@ -182,6 +184,8 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
               border-l
               border-white/20
               md:flex
+              md:flex-1
+              lg:flex-initial
             "
           >
             <span
