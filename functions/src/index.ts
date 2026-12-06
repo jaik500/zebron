@@ -2888,3 +2888,5 @@ export {
   deleteExpiredOrganizationExports,
   exportOrganizationData,
 } from "./organization-data-export";
+
+export {posDataDeletion, runDueDataDeletions} from "./organization-data-deletion";

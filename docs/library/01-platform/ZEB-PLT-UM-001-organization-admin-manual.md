@@ -343,6 +343,17 @@ personal data about your staff and customers: keep it safe. Each export
 appears in the audit log, and Zebron deletes its copy of the file after 7
 days. Exports of the other applications will follow.
 
+### Deleting the POS data (owners)
+
+When you stop using Zebron POS, an owner can ask for all its data to be
+deleted: **Administration → Your data → Delete the POS data…**, then type
+the organization's name to confirm and press **Delete in 30 days**. The POS
+is switched off at once for every till. The data is kept 30 days so you can
+still export it, or press **Cancel the deletion** (the POS comes back on).
+After 30 days Zebron deletes the data for good, with any exports it still
+keeps; the card then shows the date and how many records were deleted. Each
+step appears in the audit log.
+
 ## 15. Your organization's own app
 
 1. On your dashboard, open **⋮** at the top right and choose **Install app**.
@@ -397,4 +408,4 @@ reason on that page; contact Zebron.
 | 1.0 | 2026-12-05 | Zebron platform team (written with Claude) | First version, from the Knowledge Center articles (edition 258) |
 | 1.0 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |
 | 1.1 | 2026-12-06 | Zebron platform team (written with Claude) | §4: the Cameroon home page, zebron.org/cm |
-| 1.2 | 2026-12-06 | Zebron platform team (written with Claude) | §14: exporting your data (Administration → Your data) |
+| 1.2 | 2026-12-06 | Zebron platform team (written with Claude) | §14: exporting your data and deleting the POS data (Administration → Your data) |

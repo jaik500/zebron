@@ -379,6 +379,19 @@ sur votre personnel et vos clients : conservez-le en lieu sûr. Chaque export
 apparaît dans le journal d’audit, et Zebron supprime sa copie du fichier après
 7 jours. Les exports des autres applications suivront.
 
+### Supprimer les données du POS (propriétaires)
+
+Quand vous arrêtez d’utiliser Zebron POS, un propriétaire peut demander la
+suppression de toutes ses données : **Administration → Vos données →
+Supprimer les données du POS…**, puis tapez le nom de l’organisation pour
+confirmer et appuyez sur **Supprimer dans 30 jours**. Le POS est désactivé
+tout de suite sur toutes les caisses. Les données sont gardées 30 jours pour
+que vous puissiez encore les exporter, ou appuyer sur **Annuler la
+suppression** (le POS revient). Après 30 jours, Zebron supprime les données
+définitivement, avec les exports qu’il conserve encore ; la carte affiche
+alors la date et le nombre d’enregistrements supprimés. Chaque étape
+apparaît dans le journal d’audit.
+
 ## 15. L’application de votre organisation
 
 1. Sur votre tableau de bord, ouvrez **⋮** en haut à droite et choisissez
@@ -437,4 +450,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.0 | 2026-12-05 | Zebron platform team (rédigé avec Claude) | Première version, à partir des articles du Centre de connaissances (édition 258) |
 | 1.0 | 2026-12-06 | Zebron owner | Approuvé (« Yes, approve them ») |
 | 1.1 | 2026-12-06 | Zebron platform team (rédigé avec Claude) | §4 : la page d’accueil pour le Cameroun, zebron.org/cm |
-| 1.2 | 2026-12-06 | Zebron platform team (rédigé avec Claude) | §14 : exporter vos données (Administration → Vos données) |
+| 1.2 | 2026-12-06 | Zebron platform team (rédigé avec Claude) | §14 : exporter vos données et supprimer les données du POS (Administration → Vos données) |

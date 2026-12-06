@@ -163,8 +163,12 @@ For Zebron (controller of platform data):
       for each new application from the start.
 - [ ] **4 Export, deletion and access log** for organizations. Export of
       Zebron POS data done 6 Dec 2026 (`exportOrganizationData`,
-      `functions/src/organization-data-export.ts`; Administration → Your data);
-      next: the other applications' data, deletion, the support access log.
+      `functions/src/organization-data-export.ts`; Administration → Your data).
+      Deletion of Zebron POS data by an owner, after 30 days
+      (`posDataDeletion`, `runDueDataDeletions`,
+      `functions/src/organization-data-deletion.ts`) done 6 Dec 2026.
+      Next: the support access log; export and deletion for the other
+      applications.
 - [ ] **5 Later, on need:** a second region for an application (POS first;
       Appointments and Mailbox when they move off the platform database).
 - [ ] **6 Later, paid:** dedicated database plan: creation by a function

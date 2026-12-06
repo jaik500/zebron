@@ -22,70 +22,20 @@
 import {FieldValue, Firestore, Timestamp, getFirestore} from "firebase-admin/firestore";
 import {getStorage} from "firebase-admin/storage";
 import * as logger from "firebase-functions/logger";
-import {CallableRequest, HttpsError, onCall} from "firebase-functions/v2/https";
+import {HttpsError, onCall} from "firebase-functions/v2/https";
 import {onSchedule} from "firebase-functions/v2/scheduler";
 import {strToU8, zipSync} from "fflate";
 import {applicationDatabaseFor} from "./organization-data-home";
 import {ExportedDocument, exportFiles} from "./organization-data-export-files";
-import {isPlatformAdministrator} from "./platform-admin-authorization";
+import {loadOrganizationCaller, recordOrganizationEvent} from "./organization-caller";
 
 const REGION = "us-central1";
 const EXPORT_DAYS = 7;
 const ADMIN_RANK = 4;
-const AUDIT_RETENTION_DAYS = 730;
-const ROLE_RANK: Record<string, number> = {
-  org_member: 1,
-  org_staff: 2,
-  org_manager: 3,
-  org_admin: 4,
-  org_owner: 5,
-};
 /** Collections whose documents hold more collections (the POS's stores). */
 const CONTAINER_COLLECTIONS = new Set(["stores"]);
 /** Refuse a new export while one from the last few minutes is still running. */
 const RUNNING_WINDOW_MS = 10 * 60 * 1000;
-
-interface Caller {
-  uid: string;
-  name: string;
-  email: string;
-  role: string;
-  isPlatformAdmin: boolean;
-}
-
-/**
- * The signed-in caller, refused unless an owner or administrator of the
- * organization, or a Zebron platform administrator.
- *
- * @param {CallableRequest<unknown>} request The call.
- * @param {string} organizationId The organization.
- * @return {Promise<Caller>} The caller.
- */
-async function loadCaller(request: CallableRequest<unknown>, organizationId: string): Promise<Caller> {
-  const uid = request.auth?.uid;
-  if (!uid) throw new HttpsError("unauthenticated", "You must be signed in.");
-  const db = getFirestore();
-  const [isPlatformAdmin, profile, membership] = await Promise.all([
-    isPlatformAdministrator(request),
-    db.collection("users").doc(uid).get(),
-    db.collection("organizationMemberships").doc(`${uid}_${organizationId}`).get(),
-  ]);
-  const member = membership.data();
-  const role = membership.exists && member?.active === true && typeof member.role === "string" ? member.role : "";
-  if (!isPlatformAdmin && (ROLE_RANK[role] ?? 0) < ADMIN_RANK) {
-    throw new HttpsError("permission-denied", "Only the organization's owners and administrators can export its data.");
-  }
-  const data = profile.data() ?? {};
-  const name = [data.displayName, [data.firstName, data.lastName].filter(Boolean).join(" ")]
-    .find((value) => typeof value === "string" && value.trim()) as string | undefined;
-  return {
-    uid,
-    name: name?.trim() || String(request.auth?.token.name ?? ""),
-    email: String(data.email ?? request.auth?.token.email ?? "").toLowerCase(),
-    role,
-    isPlatformAdmin,
-  };
-}
 
 /** Every document of a collection, and of the collections inside container documents. */
 async function readCollection(
@@ -129,7 +79,7 @@ export const exportOrganizationData = onCall(
       throw new HttpsError("invalid-argument", "Only Zebron POS data can be exported for now.");
     }
 
-    const caller = await loadCaller(request, organizationId);
+    const caller = await loadOrganizationCaller(request, organizationId, ADMIN_RANK, "Only the organization's owners and administrators can export its data.");
     const platform = getFirestore();
     const organizationRef = platform.collection("organizations").doc(organizationId);
     const organizationSnapshot = await organizationRef.get();
@@ -179,26 +129,14 @@ export const exportOrganizationData = onCall(
       }
       await exportRef.set({status: "ready", path, fileName, size: zip.length, counts, documents: documents.length, readyAt: FieldValue.serverTimestamp()}, {merge: true});
 
-      await organizationRef.collection("auditLogs").doc(`export_${exportRef.id}`).set({
-        organizationId,
-        eventId: `export_${exportRef.id}`,
-        occurredAt: Timestamp.fromDate(now),
-        recordedAt: FieldValue.serverTimestamp(),
-        expireAt: Timestamp.fromMillis(now.getTime() + AUDIT_RETENTION_DAYS * 24 * 60 * 60 * 1000),
+      await recordOrganizationEvent(organizationId, caller, {
+        id: `export_${exportRef.id}`,
         action: "exported",
         entityType: "data_export",
         entityId: exportRef.id,
         entityPath: exportRef.path,
         entityLabel: fileName,
         summary: `Zebron POS data exported (${documents.length} records)`,
-        source: caller.isPlatformAdmin && !caller.role ? "platform" : "organization",
-        actorType: "user",
-        actorId: caller.uid,
-        actorName: caller.name,
-        actorEmail: caller.email,
-        actorRole: caller.role || (caller.isPlatformAdmin ? "platform_admin" : ""),
-        changedFields: [],
-        changes: [],
         severity: "notice",
       });
 

@@ -73,7 +73,7 @@ facts to confirm in the Google Cloud console before the record is approved.
 | Application | Personal data | Store | Kept for |
 | --- | --- | --- | --- |
 | Organization accounts (`organizations`, `organizationMemberships`, `organizationInvitations`, `organizationSettings`, `organizationOnboarding`) | Staff names, emails, roles; the organization's NIU and RCCM if given | `(default)`, US | While the organization uses Zebron, then deleted on its request (phase 4) |
-| Zebron POS (`stores`, `registers`, `products`, `sales`, `stockMovements`, `dayCloses`, `tillEvents`) | Cashier names; customer name or phone if the cashier records them on a sale | `zebron-pos`, Paris | As the organization decides (phase 4: settings, export and deletion) |
+| Zebron POS (`stores`, `registers`, `products`, `sales`, `stockMovements`, `dayCloses`, `tillEvents`) | Cashier names; customer name or phone if the cashier records them on a sale | `zebron-pos`, Paris | Until an owner asks for deletion (Administration → Your data), then 30 days; export files 7 days. The deletion record (who, when, how many) is kept as proof |
 | Appointments, Mailbox and business records (`requests`, `registrations`, `businesses`, `businessTransactions`, `businessDocuments`, `businessCompliance`, mail) | Customers' names, contact details, appointment and message contents, documents | `(default)`, US, and Storage | As the organization decides (phase 4) |
 
 ## 4. Processors (sub-processors for organization data)

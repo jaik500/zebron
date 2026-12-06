@@ -23,8 +23,10 @@ import {isPosTenantActive} from "./pos-tenant-policy";
  * database, then opens that database. An organization created before
  * dataRegion existed gets it here, once, from its country.
  *
- * active is true only while the organization is active (or onboarding)
- * and its applications/pos entitlement is active. Roles are not copied:
+ * active is true only while the organization is active (or onboarding),
+ * its applications/pos entitlement is active, and no deletion of its
+ * POS data is pending (dataDeletions/pos,
+ * organization-data-deletion.ts). Roles are not copied:
  * the POS rules read them from the sign-in token (zorg).
  */
 
@@ -40,9 +42,10 @@ export const POS_DATABASE_ID = "zebron-pos";
 export async function syncPosTenant(organizationId: string): Promise<void> {
   const platform = getFirestore();
   const pos = getFirestore(POS_DATABASE_ID);
-  const [organization, entitlement] = await Promise.all([
+  const [organization, entitlement, deletion] = await Promise.all([
     platform.doc(`organizations/${organizationId}`).get(),
     platform.doc(`organizations/${organizationId}/applications/pos`).get(),
+    platform.doc(`organizations/${organizationId}/dataDeletions/pos`).get(),
   ]);
   const tenantRef = pos.doc(`tenants/${organizationId}`);
 
@@ -52,7 +55,8 @@ export async function syncPosTenant(organizationId: string): Promise<void> {
     if (!tenant.exists || tenant.get("active") === false) return;
   }
 
-  const active = isPosTenantActive(organization.data(), entitlement.data());
+  const active = isPosTenantActive(organization.data(), entitlement.data(),
+    {status: deletion.get("status")});
   let dataRegion = savedDataRegion(organization.get("dataRegion"));
   if (organization.exists && !dataRegion) {
     // Older organization: set its region once (the write trigger below

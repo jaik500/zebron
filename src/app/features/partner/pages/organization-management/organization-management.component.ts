@@ -23,6 +23,7 @@ import {
 import { OrganizationMembershipService } from '../../../../core/services/organization-membership.service';
 import { OrganizationContextStore } from '../../../organizations/stores/organization-context.store';
 import { PartnerAccessService } from '../../../../core/services/partner-access.service';
+import { AuthService } from '../../../../core/services/auth.service';
 import { PageTitleService } from '../../../../core/services/page-title.service';
 import { firebaseFunctions } from '../../../../core/services/firebase-config';
 
@@ -1228,7 +1229,7 @@ interface PageSearchItem {
                   <span class="mt-1 block text-sm text-gray-600">{{ 'Download a copy of the data your organization keeps in Zebron.' | t }}</span>
                 </span>
               </div>
-              <app-organization-data-export [organizationId]="organizationId"></app-organization-data-export>
+              <app-organization-data-export [organizationId]="organizationId" [organizationName]="organizationStore.selectedOrganization()?.name ?? ''" [canDelete]="canDeleteData()"></app-organization-data-export>
             </section>
           }
         }
@@ -1240,6 +1241,7 @@ export class OrganizationManagementComponent implements OnInit {
   protected readonly organizationStore = inject(OrganizationContextStore);
 
   private readonly access = inject(PartnerAccessService);
+  private readonly auth = inject(AuthService);
   private readonly route = inject(ActivatedRoute);
   private readonly pageTitleService = inject(PageTitleService);
 
@@ -1252,6 +1254,9 @@ export class OrganizationManagementComponent implements OnInit {
 
   /** Audit log: admins and owners. */
   protected readonly canViewAudit = computed(() => this.access.can('audit.view'));
+  /** Asking for the organization's data to be deleted: owners (and platform administrators). */
+  protected readonly canDeleteData = computed(() =>
+    this.organizationStore.organizationRole() === 'org_owner' || this.auth.isAdmin);
   protected readonly auditExpanded = signal(false);
 
   /** Contract & Billing: managers and above. */
