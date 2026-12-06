@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.0
+version: 1.1
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -207,6 +207,10 @@ Zebron n’est pas le prestataire : contactez-le directement pour son service.
   connexion et montre ce que vous avez vu en dernier. Certaines choses
   demandent une connexion (pages jamais ouvertes, appels, **Demander de
   l’aide**, paiements).
+- **Zoom** : si vous agrandissez la page sur un téléphone (deux doigts, ou le
+  navigateur qui zoome sur un champ de formulaire) et que l’écran reste
+  immobile 20 secondes, la page reprend sa taille normale pour que le
+  formulaire tienne à l’écran. Vous pouvez zoomer à nouveau à tout moment.
 - **Mises à jour** : quand le message de nouvelle version apparaît, appuyez sur
   recharger.
 - **Ordinateur partagé** : n’installez pas Zebron et ne gardez pas de
@@ -260,3 +264,4 @@ sinon ouvrez une demande sur `/support`.
 | Version | Date | Auteur | Modification |
 | --- | --- | --- | --- |
 | 1.0 | 2026-12-05 | Zebron platform team (rédigé avec Claude) | Première version, à partir des articles du Centre de connaissances (édition 258) |
+| 1.1 | 2026-12-06 | Zebron platform team (rédigé avec Claude) | §12 : un écran de téléphone agrandi reprend sa taille normale après 20 secondes sans mouvement |

@@ -45,6 +45,21 @@ messages people can meet get an error ID (`ZPOS-SYNC-001` style) shown in the
 message and an entry in the application's error catalogue. Never put
 internals in Public documents, and never secrets in any document.
 
+**Keep the manuals and SOPs current with every change.** In the same change,
+update the document for the area touched, add a revision-history line and bump
+its version (an Approved document goes back to the owner for approval):
+
+| Change touches | Update |
+| --- | --- |
+| Organization owner/admin/manager features (Administration, roles, branding, Contract & Billing, banners, dashboards, mailbox, learning admin, moderation, audit log) | `ZEB-PLT-UM-001` (en and fr) |
+| Platform admin tools (`/admin/...`, Control Center, backups, usage, reviews, jobs admin) | `ZEB-PLT-UM-002` |
+| Member features (search, profile, jobs, courses, Test Center, My documents, community, blog, notifications, the app, support, behavior on phones) | `ZEB-PLT-UM-003` (en and fr) |
+| Zebron POS | `ZEB-POS-UM-001` (en and fr) |
+| Organization application, review, provisioning or onboarding | `ZEB-OPS-SOP-001` |
+| Monitoring, rollback, backups and restore, outside services, security events | `ZEB-OPS-SOP-002` |
+| Release or deploy process | `ZEB-PLT-SOP-001` |
+| Every move of `production` | A new release note `ZEB-PLT-RN-NNN` |
+
 ## Every change updates the knowledge articles
 
 The help assistant (Ask for help) answers from the Knowledge Center, and the

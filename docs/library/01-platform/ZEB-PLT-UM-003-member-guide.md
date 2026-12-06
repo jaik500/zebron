@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.0
+version: 1.1
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -184,6 +184,9 @@ their service.
 - **Offline**: after one visit with a connection, Zebron opens without one and
   shows what you saw last. Some things still need a connection (new pages,
   calls, **Ask for help**, payments).
+- **Zooming in**: if you zoom in on a phone (two fingers, or the browser zooming
+  into a form field) and leave the screen still for 20 seconds, the page goes
+  back to its normal size so the form fits the screen. Zoom in again any time.
 - **Updates**: when **A new version of Zebron is ready** appears, press
   **Reload**.
 - **Shared computers**: don't install Zebron or keep documents; sign out before
@@ -236,3 +239,4 @@ ticket at `/support`.
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 1.0 | 2026-12-05 | Zebron platform team (written with Claude) | First version, from the Knowledge Center articles (edition 258) |
+| 1.1 | 2026-12-06 | Zebron platform team (written with Claude) | §12: a zoomed-in phone screen goes back to normal size after 20 seconds without movement |

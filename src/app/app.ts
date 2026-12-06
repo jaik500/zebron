@@ -32,6 +32,7 @@ import { AppInstallService } from './shared/app-install/app-install.service';
 import { PushNotificationService } from './features/notifications/push-notification.service';
 import { ZEBRON_ENVIRONMENT } from './core/environment/environments';
 import { SeoService } from './core/services/seo.service';
+import { resetZoomWhenIdle } from './core/services/idle-zoom-reset';
 import { ChatCallPanelComponent } from './features/community/chat/components/chat-call-panel/chat-call-panel.component';
 
 @Component({
@@ -178,6 +179,9 @@ export class App {
 
     // Keep roles on the sign-in token current (browser only).
     this.claimsSync.start();
+
+    // Phones: a zoomed-in screen left still for 20 seconds goes back to normal size.
+    resetZoomWhenIdle();
 
     // Organization pages use the organization's color and background
     // (Settings > Appearance); every other page keeps Zebron's look.
