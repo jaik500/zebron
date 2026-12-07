@@ -57,6 +57,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-016 | 2026-12-06: top bar on tablets | `985031d` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-016-2026-12-06.md` |
 | ZEB-PLT-RN-017 | 2026-12-06: export of Zebron POS data (articles 273) | `2c32f1c` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-017-2026-12-06.md` |
 | ZEB-PLT-RN-018 | 2026-12-06: deleting Zebron POS data (articles 274) | `6cce543` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-018-2026-12-06.md` |
+| ZEB-PLT-RN-019 | 2026-12-06: Zebron Kids, first educational games (articles 275) | `04a2506` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-019-2026-12-06.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
