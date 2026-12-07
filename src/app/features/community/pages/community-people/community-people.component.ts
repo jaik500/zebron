@@ -1,9 +1,10 @@
-import { ChangeDetectionStrategy, Component, computed, inject, OnInit, signal } from '@angular/core';
-import { NgTemplateOutlet } from '@angular/common';
+import { ChangeDetectionStrategy, Component, ElementRef, computed, inject, OnInit, signal, viewChild } from '@angular/core';
+import { NgClass, NgTemplateOutlet } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { HotToastService } from '@ngxpert/hot-toast';
 import { QueryDocumentSnapshot } from 'firebase/firestore';
@@ -44,7 +45,7 @@ function readView(): 'grid' | 'list' {
 @Component({
   selector: 'app-community-people',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormsModule, NgTemplateOutlet, RouterLink, MatButtonModule, MatIconModule, MatProgressSpinnerModule, TranslatePipe],
+  imports: [FormsModule, NgClass, NgTemplateOutlet, RouterLink, MatButtonModule, MatIconModule, MatMenuModule, MatProgressSpinnerModule, TranslatePipe],
   template: `
     <!-- pt-16 / lg:pt-14: below Zebron's fixed top bar, which hid the breadcrumb and the title. -->
     <div class="min-h-screen bg-[#F7FAFA] pt-16 lg:pt-14">
@@ -58,15 +59,48 @@ function readView(): 'grid' | 'list' {
             <h1 class="text-base font-semibold" aria-current="page">{{ 'People' | t }}</h1>
           </nav>
 
-          <form class="order-last flex w-full min-w-0 gap-2 md:order-none md:w-auto md:flex-1" role="search" (ngSubmit)="search()">
+          <!-- Phones: search shows or hides the search bar; ⋮ holds the view and the country. -->
+          <div class="flex shrink-0 items-center gap-1 md:hidden">
+            <button type="button" (click)="toggleSearch()" [attr.aria-expanded]="searchOpen()" aria-controls="people-search"
+              [attr.aria-label]="(searchOpen() ? 'Hide search' : 'Search') | t"
+              class="inline-flex h-9 w-9 items-center justify-center rounded-full text-white hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+              [class.bg-white/20]="searchOpen()">
+              <mat-icon aria-hidden="true">{{ searchOpen() ? 'search_off' : 'search' }}</mat-icon>
+            </button>
+            <button type="button" [matMenuTriggerFor]="phoneMenu" [attr.aria-label]="'More options' | t"
+              class="inline-flex h-9 w-9 items-center justify-center rounded-full text-white hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70">
+              <mat-icon aria-hidden="true">more_vert</mat-icon>
+            </button>
+            <mat-menu #phoneMenu="matMenu" xPosition="before">
+              <p class="px-4 pb-1 pt-2 text-xs font-semibold uppercase tracking-wide text-[#6B7D84]">{{ 'View' | t }}</p>
+              <button mat-menu-item type="button" (click)="setView('grid')" [attr.aria-checked]="view() === 'grid'" role="menuitemradio">
+                <mat-icon>grid_view</mat-icon><span class="flex-1">{{ 'Cards' | t }}</span>
+                @if (view() === 'grid') { <mat-icon class="!ml-2 !mr-0 !text-[#007979]">check</mat-icon> }
+              </button>
+              <button mat-menu-item type="button" (click)="setView('list')" [attr.aria-checked]="view() === 'list'" role="menuitemradio">
+                <mat-icon>view_list</mat-icon><span class="flex-1">{{ 'List' | t }}</span>
+                @if (view() === 'list') { <mat-icon class="!ml-2 !mr-0 !text-[#007979]">check</mat-icon> }
+              </button>
+              <p class="mt-1 border-t border-[#E3EEEF] px-4 pb-1 pt-2 text-xs font-semibold uppercase tracking-wide text-[#6B7D84]">{{ 'Country' | t }}</p>
+              @for (option of countryOptions(); track option.code) {
+                <button mat-menu-item type="button" (click)="chooseCountry(option.code)" [attr.aria-checked]="country() === option.code" role="menuitemradio">
+                  <mat-icon>{{ option.code ? 'flag' : 'public' }}</mat-icon><span class="flex-1">{{ option.label }}</span>
+                  @if (country() === option.code) { <mat-icon class="!ml-2 !mr-0 !text-[#007979]">check</mat-icon> }
+                </button>
+              }
+            </mat-menu>
+          </div>
+
+          <form id="people-search" class="order-last flex w-full min-w-0 gap-2 md:order-none md:w-auto md:flex-1" role="search" (ngSubmit)="search()"
+            [ngClass]="{ 'max-md:hidden': !searchOpen() }">
             <label class="relative min-w-0 flex-1">
               <span class="sr-only">{{ 'Search people' | t }}</span>
               <mat-icon aria-hidden="true" class="pointer-events-none absolute left-2.5 top-1/2 !h-5 !w-5 -translate-y-1/2 !text-[20px] !text-[#6B7D84]">search</mat-icon>
-              <input type="search" name="text" [(ngModel)]="text" autocomplete="off"
+              <input #searchInput type="search" name="text" [(ngModel)]="text" autocomplete="off"
                 class="h-9 w-full rounded-lg border-0 bg-white py-1.5 pl-9 pr-3 text-sm text-[#032D42] placeholder:text-[#6B7D84] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
                 [placeholder]="'Name, skill or city' | t" />
             </label>
-            <button type="submit" class="inline-flex h-9 shrink-0 items-center gap-1 rounded-lg bg-[#032D42] px-3 text-sm font-semibold text-white hover:bg-[#04425f] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+            <button type="submit" class="inline-flex h-9 shrink-0 items-center gap-1 rounded-lg bg-[#032D42] max-md:hidden px-3 text-sm font-semibold text-white hover:bg-[#04425f] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
               [attr.aria-label]="'Search' | t">
               <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px]">search</mat-icon>
               <span class="hidden sm:inline">{{ 'Search' | t }}</span>
@@ -75,7 +109,7 @@ function readView(): 'grid' | 'list' {
 
           <div class="flex flex-wrap items-center gap-1.5 max-md:order-2 max-md:w-full">
             <label class="sr-only" for="people-country">{{ 'Country' | t }}</label>
-            <span class="relative inline-flex items-center">
+            <span class="relative inline-flex items-center max-md:hidden">
               <mat-icon aria-hidden="true" class="pointer-events-none absolute left-2 !h-4 !w-4 !text-[16px] !text-white">public</mat-icon>
               <select id="people-country" name="country" [ngModel]="country()" (ngModelChange)="country.set($event); search()"
                 class="h-8 cursor-pointer appearance-none rounded-full border border-white/50 bg-white/15 py-1 pl-7 pr-7 text-sm font-semibold text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 [&>option]:text-[#032D42]">
@@ -95,7 +129,7 @@ function readView(): 'grid' | 'list' {
             }
           </div>
 
-          <div class="ml-auto flex shrink-0 rounded-lg bg-white/15 p-0.5" role="group" [attr.aria-label]="'View' | t">
+          <div class="ml-auto flex shrink-0 rounded-lg bg-white/15 p-0.5 max-md:hidden" role="group" [attr.aria-label]="'View' | t">
             <button type="button" (click)="setView('grid')" [attr.aria-pressed]="view() === 'grid'" [attr.aria-label]="'Cards' | t" [title]="'Cards' | t"
               class="inline-flex h-7 w-8 items-center justify-center rounded-md transition focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
               [class]="view() === 'grid' ? 'bg-white text-[#007979]' : 'text-white hover:bg-white/20'">
@@ -297,6 +331,10 @@ export class CommunityPeopleComponent implements OnInit {
   /** The filters of the search on screen (results and its title). */
   protected readonly shown = signal<PeopleFilters>({ text: '', country: this.countryService.country(), freelance: false, jobs: false });
 
+  /** Phones: the search bar shows only when opened (or while it holds words). */
+  protected readonly searchOpen = signal(false);
+  private readonly searchInput = viewChild<ElementRef<HTMLInputElement>>('searchInput');
+
   /** Cards or a list, remembered on this device. */
   protected readonly view = signal<'grid' | 'list'>(readView());
 
@@ -371,6 +409,18 @@ export class CommunityPeopleComponent implements OnInit {
     this.pageTitle.setDocumentTitle('People');
     void this.search();
     void this.loadSuggestions();
+  }
+
+  /** Phones: show the search bar with the cursor in it, or hide it. */
+  protected toggleSearch(): void {
+    const open = !this.searchOpen();
+    this.searchOpen.set(open);
+    if (open) setTimeout(() => this.searchInput()?.nativeElement.focus());
+  }
+
+  protected chooseCountry(code: string): void {
+    this.country.set(code);
+    void this.search();
   }
 
   protected setView(view: 'grid' | 'list'): void {
