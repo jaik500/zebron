@@ -72,6 +72,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-028 | 2026-12-07: Business Operations: Partnerships (articles 284) | on staging | Draft (not released) | Internal | `01-platform/release-notes/ZEB-PLT-RN-028-2026-12-07.md` |
 | ZEB-PLT-RN-029 | 2026-12-07: People page, every country, Back to top, admin dashboard, policy acceptance | `fbc3dd9` (production `e6f4f36`) | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-029-2026-12-07.md` |
 | ZEB-PLT-RN-030 | 2026-12-07: RondConnect Community Standards page | `597e292` (production `63846e4`) | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-030-2026-12-07.md` |
+| ZEB-PLT-RN-031 | 2026-12-07: Policies within reach (⋯ menu and footer) | `4bce6e8` (production `6b6b22a`) | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-031-2026-12-07.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
