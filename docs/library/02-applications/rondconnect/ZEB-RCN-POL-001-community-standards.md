@@ -3,11 +3,11 @@ id: ZEB-RCN-POL-001
 title: "RondConnect Community Standards and Acceptable Use Policy"
 application: RondConnect
 type: Policy
-version: 0.1
-status: Draft
+version: 1.0
+status: Approved
 owner: Zebron platform team
-approved_by:
-approved_on:
+approved_by: Zebron owner
+approved_on: 2026-12-07
 created: 2026-12-07
 last_reviewed:
 next_review:
@@ -15,31 +15,31 @@ classification: Public
 language: en
 ---
 
-# RondConnect Community Standards: draft
+# RondConnect Community Standards
 
-**Draft for review by Zebron's owner and a lawyer.** Not legal advice. Text in
-[brackets] is to be completed. Written from the owner's first draft (7
-December 2026), with three additions: the general-audience rule (section 5),
-misleading information (section 7, because "Misinformation" is already a
-report reason in RondConnect) and the feature rules table (section 15). Once
-approved it is published at /community/standards in English and French as
-version 1.0, and members accept it the first time they use RondConnect
-(ZEB-GOV-POL-001 section 5).
+**In effect since 7 December 2026.** The owner published and required
+version 1.0 in Control Center → Policies; members accept it the first time
+they use RondConnect (ZEB-GOV-POL-001 section 5). Not legal advice: a
+lawyer's review may lead to a later version.
 
-**On the site (7 December 2026):** the text below is shown at
-/community/standards in English and French, marked "Version 1.0 · Draft,
-under review" (`src/app/features/community/pages/community-standards/
-community-standards.content.ts`; keep it in step with this document).
-Bracketed items were reworded for members (reporting: posts and comments
-today, more coming; regulated products: rules to come in the Marketplace
-Policy; appeals: through the contact page). It is not required until the
-owner publishes and requires version 1.0 in Control Center → Policies.
+Written from the owner's first draft (7 December 2026), with three
+additions: the general-audience rule (section 5), misleading information
+(section 7, because "Misinformation" is already a report reason in
+RondConnect) and the feature rules table (section 15).
+
+**On the site:** /community/standards in English and French, marked
+"Version 1.0 · In effect since 7 December 2026"
+(`src/app/features/community/pages/community-standards/community-standards.content.ts`;
+keep it in step with this document). The items in [brackets] below were
+reworded for members: reporting (posts and comments today, more coming),
+regulated products (rules to come in the Marketplace Policy), appeals
+(through the contact page).
 
 ---
 
 ## RondConnect Community Standards and Acceptable Use Policy
 
-**Version 1.0 · Effective [date] · Operated by Zebron**
+**Version 1.0 · Effective 7 December 2026 · Operated by Zebron**
 
 ### 1. Purpose
 
@@ -238,3 +238,4 @@ noted in the change history.
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-07 | Zebron owner and platform team (written with Claude) | First draft from the owner's text; general-audience rule, misleading information and feature table added |
+| 1.0 | 2026-12-07 | Zebron owner | Published and required in Control Center → Policies; in effect |
