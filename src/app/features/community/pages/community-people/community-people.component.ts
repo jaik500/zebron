@@ -1,0 +1,400 @@
+import { ChangeDetectionStrategy, Component, computed, inject, OnInit, signal } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
+import { MatButtonModule } from '@angular/material/button';
+import { MatIconModule } from '@angular/material/icon';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+import { HotToastService } from '@ngxpert/hot-toast';
+import { QueryDocumentSnapshot } from 'firebase/firestore';
+import { httpsCallable } from 'firebase/functions';
+
+import { CommunityUser } from '../../models/community-user.model';
+import { OPEN_TO_LABELS } from '../../models/professional-profile';
+import { PeopleFilters } from '../../models/people-directory';
+import { CommunityUserService } from '../../services/community-user.service';
+import { CommunityFollowStore } from '../../store/community-follow.store';
+import { AuthService } from '../../../../core/services/auth.service';
+import { CountryService } from '../../../../core/country/country.service';
+import { ZEBRON_COUNTRIES } from '../../../../core/country/country';
+import { firebaseFunctions } from '../../../../core/services/firebase-config';
+import { I18nService } from '../../../../core/i18n/i18n.service';
+import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
+import { PageTitleService } from '../../../../core/services/page-title.service';
+
+/**
+ * The people directory (/community/people, step 1c of
+ * docs/PROFESSIONAL-NETWORK-PLAN.md): signed-in members find each other by
+ * name, skill, city and country, the visitor's country first, with "open to
+ * freelance work" and "open to jobs" filters, and suggestions (same city,
+ * same skills). Search runs on communityProfiles/{uid}.directory, written by
+ * Zebron's server (functions/src/people-directory.ts).
+ */
+@Component({
+  selector: 'app-community-people',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [FormsModule, NgTemplateOutlet, RouterLink, MatButtonModule, MatIconModule, MatProgressSpinnerModule, TranslatePipe],
+  template: `
+    <div class="min-h-screen bg-[#F7FAFA]">
+      <section class="border-b border-[#D6E6E7] bg-white">
+        <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+          <nav class="mb-2 flex items-center gap-1 text-sm text-[#6B7D84]" aria-label="Breadcrumb">
+            <a routerLink="/community" class="hover:text-[#007979]">{{ 'Community' | t }}</a>
+            <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-base">chevron_right</mat-icon>
+            <span>{{ 'People' | t }}</span>
+          </nav>
+          <h1 class="text-2xl font-bold tracking-tight text-[#032D42] sm:text-3xl">{{ 'People' | t }}</h1>
+          <p class="mt-1 text-sm text-[#6B7D84] sm:text-base">{{ 'Find members by name, skill, city or country.' | t }}</p>
+
+          <form class="mt-4 flex flex-col gap-3" role="search" (ngSubmit)="search()">
+            <div class="flex gap-2">
+              <label class="relative min-w-0 flex-1">
+                <span class="sr-only">{{ 'Search people' | t }}</span>
+                <mat-icon aria-hidden="true" class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 !text-[#6B7D84]">search</mat-icon>
+                <input type="search" name="text" [(ngModel)]="text" autocomplete="off"
+                  class="w-full rounded-xl border border-[#B8D1D3] bg-white py-2.5 pl-10 pr-3 text-base focus:border-[#007979] focus:outline-none"
+                  [placeholder]="'For example: Angular, comptable, Douala' | t" />
+              </label>
+              <button mat-flat-button type="submit" class="!h-auto !rounded-xl">{{ 'Search' | t }}</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="sr-only" for="people-country">{{ 'Country' | t }}</label>
+              <select id="people-country" name="country" [ngModel]="country()" (ngModelChange)="country.set($event); search()"
+                class="rounded-full border border-[#B8D1D3] bg-white px-3 py-1.5 text-sm font-semibold text-[#032D42]">
+                @for (option of countryOptions(); track option.code) {
+                  <option [value]="option.code">{{ option.label }}</option>
+                }
+              </select>
+              @for (chip of openChips; track chip.key) {
+                <button type="button" (click)="toggleOpen(chip.key)" [attr.aria-pressed]="isOpen(chip.key)"
+                  class="inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-sm font-semibold transition"
+                  [class]="isOpen(chip.key) ? 'border-[#007979] bg-[#E5F4F4] text-[#007979]' : 'border-[#B8D1D3] bg-white text-[#475D66] hover:border-[#007979]'">
+                  @if (isOpen(chip.key)) { <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-[16px]">check</mat-icon> }
+                  {{ chip.label | t }}
+                </button>
+              }
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+        @if (showSuggestions()) {
+          @for (group of suggestionGroups(); track group.title) {
+            <section class="mb-8" [attr.aria-label]="group.title | t">
+              <h2 class="mb-3 text-lg font-semibold text-[#032D42]">{{ group.title | t: group.params }}</h2>
+              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+                @for (person of group.people; track person.id) {
+                  <ng-container *ngTemplateOutlet="card; context: { $implicit: person }" />
+                }
+              </div>
+            </section>
+          }
+        }
+
+        <h2 class="mb-3 text-lg font-semibold text-[#032D42]">{{ resultsTitle() | t: resultsParams() }}</h2>
+
+        @if (loading()) {
+          <div class="flex min-h-[240px] items-center justify-center"><mat-spinner diameter="40" /></div>
+        } @else if (error()) {
+          <div class="rounded-2xl border border-red-100 bg-white px-6 py-10 text-center">
+            <p class="text-[#032D42]">{{ 'We could not load the people directory. Please try again.' | t }}</p>
+            <button mat-stroked-button type="button" class="mt-4" (click)="search()">{{ 'Try again' | t }}</button>
+          </div>
+        } @else if (results().length) {
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+            @for (person of results(); track person.id) {
+              <ng-container *ngTemplateOutlet="card; context: { $implicit: person }" />
+            }
+          </div>
+          @if (next()) {
+            <div class="mt-6 text-center">
+              <button mat-stroked-button type="button" [disabled]="loadingMore()" (click)="loadMore()">
+                {{ loadingMore() ? ('Loading…' | t) : ('Show more' | t) }}
+              </button>
+            </div>
+          }
+        } @else {
+          <div class="rounded-2xl border border-[#D6E6E7] bg-white px-6 py-12 text-center">
+            <mat-icon aria-hidden="true" class="!h-12 !w-12 !text-5xl !text-[#007979]">person_search</mat-icon>
+            <p class="mt-3 font-semibold text-[#032D42]">{{ 'No one matches yet.' | t }}</p>
+            <p class="mt-1 text-sm text-[#6B7D84]">
+              @if (next()) {
+                {{ 'No one on this page matches every word.' | t }}
+                <button type="button" class="font-semibold text-[#007979] underline" (click)="loadMore()">{{ 'Look further' | t }}</button>
+              } @else {
+                {{ 'Try fewer words, another country, or every country.' | t }}
+              }
+            </p>
+          </div>
+        }
+
+        <p class="mt-8 text-center text-sm text-[#6B7D84]">
+          {{ 'Want to be found? Add your headline, skills and city to your profile.' | t }}
+          <a routerLink="/community/profile/edit" class="font-semibold text-[#007979] underline">{{ 'Edit my profile' | t }}</a>
+        </p>
+
+        @if (isAdmin) {
+          <p class="mt-4 text-center text-xs text-[#6B7D84]">
+            {{ 'Administrators:' | t }}
+            <button type="button" class="font-semibold text-[#007979] underline" [disabled]="rebuilding()" (click)="rebuild()">
+              {{ rebuilding() ? ('Rebuilding…' | t) : ('Rebuild the directory' | t) }}
+            </button>
+          </p>
+        }
+      </main>
+    </div>
+
+    <ng-template #card let-person>
+      <article class="flex flex-col rounded-2xl border border-[#D6E6E7] bg-white p-4 transition hover:border-[#B8D1D3] hover:shadow-sm">
+        <a [routerLink]="['/community/users', person.id]" class="flex items-center gap-3">
+          <span class="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#E5F4F4] text-lg font-semibold text-[#007979]">
+            @if (person.photoUrl) {
+              <img [src]="person.photoUrl" alt="" loading="lazy" decoding="async" class="h-full w-full object-cover" />
+            } @else {
+              {{ initials(person.displayName) }}
+            }
+          </span>
+          <span class="min-w-0">
+            <span class="block truncate font-semibold text-[#032D42] hover:text-[#007979]">{{ person.displayName }}</span>
+            @if (person.professional?.headline) {
+              <span class="line-clamp-2 block text-sm text-[#475D66]">{{ person.professional.headline }}</span>
+            }
+          </span>
+        </a>
+        @if (place(person)) {
+          <p class="mt-2 flex items-center gap-1 text-xs text-[#6B7D84]">
+            <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-base">location_on</mat-icon>
+            <span class="truncate">{{ place(person) }}</span>
+          </p>
+        }
+        @if (person.professional?.skills?.length) {
+          <ul class="mt-2 flex flex-wrap gap-1" [attr.aria-label]="'Skills' | t">
+            @for (skill of person.professional.skills.slice(0, 4); track skill) {
+              <li class="rounded-full bg-[#F1F6F6] px-2 py-0.5 text-xs text-[#475D66]">{{ skill }}</li>
+            }
+          </ul>
+        }
+        @if (person.directory?.freelance || person.directory?.jobs) {
+          <p class="mt-2 flex flex-wrap gap-1">
+            @if (person.directory?.freelance) {
+              <span class="rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-800">{{ openToLabels.freelance | t }}</span>
+            }
+            @if (person.directory?.jobs) {
+              <span class="rounded-full bg-sky-50 px-2 py-0.5 text-xs font-semibold text-sky-800">{{ openToLabels.jobs | t }}</span>
+            }
+          </p>
+        }
+        <div class="mt-auto flex gap-2 pt-4">
+          <a mat-stroked-button class="!min-w-0 !flex-1 !rounded-xl" routerLink="/community/chat" [queryParams]="{ to: person.id }"
+            [attr.aria-label]="'Message {name}' | t: { name: person.displayName }">
+            <mat-icon>chat</mat-icon>{{ 'Message' | t }}
+          </a>
+          <button mat-flat-button type="button" class="!min-w-0 !flex-1 !rounded-xl" [disabled]="toggling() === person.id" (click)="toggleFollow(person)">
+            <mat-icon>{{ isFollowing(person.id) ? 'how_to_reg' : 'person_add' }}</mat-icon>
+            {{ (isFollowing(person.id) ? 'Following' : 'Follow') | t }}
+          </button>
+        </div>
+      </article>
+    </ng-template>
+  `,
+})
+export class CommunityPeopleComponent implements OnInit {
+  private readonly users = inject(CommunityUserService);
+  private readonly follows = inject(CommunityFollowStore);
+  private readonly auth = inject(AuthService);
+  private readonly countryService = inject(CountryService);
+  private readonly i18n = inject(I18nService);
+  private readonly toast = inject(HotToastService);
+  private readonly pageTitle = inject(PageTitleService);
+
+  protected readonly openToLabels = OPEN_TO_LABELS;
+  protected readonly openChips = [
+    { key: 'freelance' as const, label: OPEN_TO_LABELS.freelance },
+    { key: 'jobs' as const, label: OPEN_TO_LABELS.jobs },
+  ];
+
+  protected text = '';
+  protected readonly country = signal<string>(this.countryService.country());
+  protected readonly open = signal<{ freelance: boolean; jobs: boolean }>({ freelance: false, jobs: false });
+  /** The filters of the search on screen (results and its title). */
+  private readonly shown = signal<PeopleFilters>({ text: '', country: this.countryService.country(), freelance: false, jobs: false });
+
+  protected readonly results = signal<CommunityUser[]>([]);
+  protected readonly next = signal<QueryDocumentSnapshot | null>(null);
+  protected readonly loading = signal(false);
+  protected readonly loadingMore = signal(false);
+  protected readonly error = signal(false);
+  protected readonly toggling = signal<string | null>(null);
+  protected readonly rebuilding = signal(false);
+
+  private readonly me = signal<CommunityUser | null>(null);
+  private readonly inCity = signal<CommunityUser[]>([]);
+  private readonly sameSkills = signal<CommunityUser[]>([]);
+
+  protected readonly countryOptions = computed(() => {
+    const french = this.i18n.language() === 'fr';
+    const visitor = this.countryService.country();
+    const countries = [...ZEBRON_COUNTRIES].sort((a, b) => (a.code === visitor ? -1 : b.code === visitor ? 1 : 0));
+    return [
+      ...countries.map((country) => ({ code: country.code as string, label: french ? country.nameFr : country.name })),
+      { code: '', label: this.i18n.t('Every country') },
+    ];
+  });
+
+  protected readonly showSuggestions = computed(() => {
+    const filters = this.shown();
+    return !filters.text.trim() && !filters.freelance && !filters.jobs && this.suggestionGroups().length > 0;
+  });
+
+  protected readonly suggestionGroups = computed(() => {
+    const groups: { title: string; params?: Record<string, string>; people: CommunityUser[] }[] = [];
+    const city = this.me()?.city;
+    if (city && this.inCity().length) groups.push({ title: 'People in {city}', params: { city }, people: this.inCity() });
+    if (this.sameSkills().length) groups.push({ title: 'People with your skills', people: this.sameSkills() });
+    return groups;
+  });
+
+  protected readonly resultsTitle = computed(() => {
+    const filters = this.shown();
+    if (filters.text.trim()) return filters.country ? 'Results in {country}' : 'Results in every country';
+    return filters.country ? 'People in {country}' : 'People in every country';
+  });
+
+  protected readonly resultsParams = computed(() => {
+    const code = this.shown().country;
+    const country = ZEBRON_COUNTRIES.find((item) => item.code === code);
+    const name = country ? (this.i18n.language() === 'fr' ? country.nameFr : country.name) : '';
+    return { country: name };
+  });
+
+  /** Platform administrators see "Rebuild the directory". */
+  protected get isAdmin(): boolean {
+    return this.auth.isAdmin;
+  }
+
+  ngOnInit(): void {
+    this.pageTitle.setTitle('Community');
+    this.pageTitle.setDocumentTitle('People');
+    void this.search();
+    void this.loadSuggestions();
+  }
+
+  protected isOpen(key: 'freelance' | 'jobs'): boolean {
+    return this.open()[key];
+  }
+
+  protected toggleOpen(key: 'freelance' | 'jobs'): void {
+    this.open.update((value) => ({ ...value, [key]: !value[key] }));
+    void this.search();
+  }
+
+  async search(): Promise<void> {
+    const filters: PeopleFilters = { text: this.text, country: this.country(), ...this.open() };
+    this.shown.set(filters);
+    this.loading.set(true);
+    this.error.set(false);
+    try {
+      const page = await this.users.searchPeople(filters);
+      this.results.set(this.withoutMe(page.people));
+      this.next.set(page.next);
+    } catch (error) {
+      console.error('[People] Search failed:', error);
+      this.error.set(true);
+    } finally {
+      this.loading.set(false);
+    }
+  }
+
+  protected async loadMore(): Promise<void> {
+    const after = this.next();
+    if (!after || this.loadingMore()) return;
+    this.loadingMore.set(true);
+    try {
+      const page = await this.users.searchPeople(this.shown(), after);
+      const known = new Set(this.results().map((person) => person.id));
+      this.results.update((people) => [...people, ...this.withoutMe(page.people).filter((person) => !known.has(person.id))]);
+      this.next.set(page.next);
+    } catch (error) {
+      console.error('[People] Next page failed:', error);
+      this.toast.error(this.i18n.t('We could not load the people directory. Please try again.'));
+    } finally {
+      this.loadingMore.set(false);
+    }
+  }
+
+  private async loadSuggestions(): Promise<void> {
+    const uid = this.myId();
+    if (!uid) return;
+    try {
+      const [me] = await Promise.all([this.users.getUserById(uid), this.follows.loadFollowing(uid)]);
+      this.me.set(me);
+      if (!me) return;
+      const [inCity, sameSkills] = await Promise.all([
+        me.city ? this.users.peopleInCity(me.city, 9) : Promise.resolve([]),
+        this.users.peopleWithSkills(me.professional?.skills ?? [], 9),
+      ]);
+      this.inCity.set(this.withoutMe(inCity).slice(0, 8));
+      const shownInCity = new Set(this.inCity().map((person) => person.id));
+      this.sameSkills.set(this.withoutMe(sameSkills).filter((person) => !shownInCity.has(person.id)).slice(0, 8));
+    } catch (error) {
+      // Suggestions are a bonus: the directory works without them.
+      console.error('[People] Suggestions failed:', error);
+    }
+  }
+
+  protected isFollowing(userId: string): boolean {
+    return this.follows.following().some((follow) => follow.followingId === userId);
+  }
+
+  protected async toggleFollow(person: CommunityUser): Promise<void> {
+    const uid = this.myId();
+    if (!uid || this.toggling()) return;
+    this.toggling.set(person.id);
+    try {
+      const following = await this.follows.toggleFollow(uid, person.id);
+      this.toast.success(this.i18n.t(following ? 'You are now following {name}.' : 'You unfollowed {name}.', { name: person.displayName }));
+    } catch (error) {
+      console.error('[People] Follow failed:', error);
+      this.toast.error(this.i18n.t('Unable to update the follow status. Please try again.'));
+    } finally {
+      this.toggling.set(null);
+    }
+  }
+
+  protected async rebuild(): Promise<void> {
+    if (this.rebuilding()) return;
+    this.rebuilding.set(true);
+    try {
+      const result = await httpsCallable<void, { read: number; changed: number }>(firebaseFunctions, 'rebuildPeopleDirectory', {
+        timeout: 540_000,
+      })();
+      this.toast.success(this.i18n.t('Directory rebuilt: {read} profiles read, {changed} updated.', result.data));
+      await this.search();
+    } catch (error) {
+      const message = error instanceof Error ? error.message : '';
+      this.toast.error(message || this.i18n.t('Something went wrong. Please try again.'));
+    } finally {
+      this.rebuilding.set(false);
+    }
+  }
+
+  protected place(person: CommunityUser): string {
+    return [person.city, person.currentCountry].filter(Boolean).join(', ');
+  }
+
+  protected initials(name: string): string {
+    const parts = (name ?? '').trim().split(/\s+/).filter(Boolean);
+    if (!parts.length) return '?';
+    return parts.length === 1 ? parts[0].slice(0, 2).toUpperCase() : (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+  }
+
+  private withoutMe(people: CommunityUser[]): CommunityUser[] {
+    const uid = this.myId();
+    return people.filter((person) => person.id !== uid);
+  }
+
+  private myId(): string | null {
+    return this.auth.user()?.id ?? this.auth.firebaseUser()?.uid ?? null;
+  }
+}

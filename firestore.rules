@@ -1477,7 +1477,8 @@ service cloud.firestore {
           "languages",
           "portfolio",
           "interests",
-          "credentials"
+          "credentials",
+          "hiddenFromPeople"
         ];
       }
 
@@ -1491,7 +1492,8 @@ service cloud.firestore {
         && data.get("languages", []) is list && data.get("languages", []).size() <= 10
         && data.get("portfolio", []) is list && data.get("portfolio", []).size() <= 12
         && data.get("interests", []) is list && data.get("interests", []).size() <= 20
-        && data.get("credentials", []) is list && data.get("credentials", []).size() <= 20;
+        && data.get("credentials", []) is list && data.get("credentials", []).size() <= 20
+        && data.get("hiddenFromPeople", false) is bool;
       }
 
       function validCommunityProfile(data) {
@@ -1508,7 +1510,10 @@ service cloud.firestore {
           "website",
           "photoUrl",
           "createdAt",
-          "updatedAt"
+          "updatedAt",
+          // Written only by Zebron's server (functions/src/people-directory.ts):
+          // allowed to stay on the document, never in the owner's changes.
+          "directory"
         ].concat(professionalKeys()))
         && data.get("displayName", "") is string
         && data.get("firstName", "") is string
@@ -1532,6 +1537,7 @@ service cloud.firestore {
       // intentionally not allowed in this collection.
       allow create: if isCurrentUser(userId)
         && validCommunityProfile(request.resource.data)
+        && !("directory" in request.resource.data)
         && request.resource.data.keys().hasAll([
           "displayName",
           "createdAt",

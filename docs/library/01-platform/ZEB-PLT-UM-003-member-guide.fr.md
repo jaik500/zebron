@@ -3,13 +3,13 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.7
+version: 1.8
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-06
 created: 2026-12-05
-last_reviewed: 2026-12-06
+last_reviewed: 2026-12-07
 next_review: 2027-06-06
 classification: Public
 language: fr
@@ -187,6 +187,12 @@ fichiers PDF, EPUB, Word (.docx), texte et Markdown, visibles par vous seul
   vos réalisations, vos centres d’intérêt et les certificats Zebron à afficher
   (les membres les voient comme **Vérifié**). Seuls les membres connectés le
   voient. Le profil indique son niveau de complétude et la prochaine étape.
+- **Personnes** : le bouton **Trouver des personnes** de la Communauté (ou
+  /community/people) trouve des membres par nom, compétence, ville ou pays,
+  votre pays d’abord. Des filtres montrent les personnes ouvertes aux
+  missions en freelance ou aux emplois, et la page propose des personnes de
+  votre ville et des personnes avec vos compétences. Pour ne pas y figurer,
+  décochez **M’afficher dans l’annuaire** dans votre profil professionnel.
 - La communauté fonctionne hors connexion : publications, commentaires et
   réactions affichent **Waiting to send** et partent au retour de la
   connexion. Se déconnecter supprime ce qui attend encore.
@@ -292,4 +298,5 @@ sinon ouvrez une demande sur `/support`.
 | 1.5 | 2026-12-06 | Zebron platform team (rédigé avec Claude) | §3, §11 : ressources et articles de votre pays d’abord ; autres pays signalés |
 | 1.6 | 2026-12-06 | Zebron platform team (rédigé avec Claude) | §3 : la page d’accueil pour le Cameroun présente toutes les lignes de produits (Explorer, Entreprises, Aide et contact) |
 | 1.7 | 2026-12-06 | Zebron platform team (rédigé avec Claude) | §9 : le profil professionnel |
+| 1.8 | 2026-12-07 | Zebron platform team (rédigé avec Claude) | §9 : l’annuaire des personnes |
 | 1.1 | 2026-12-06 | Zebron owner | Approuvé (« Yes, approve them ») |

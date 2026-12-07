@@ -7,15 +7,27 @@ import {
   getDocs,
   limit,
   query,
+  QueryConstraint,
+  QueryDocumentSnapshot,
   serverTimestamp,
+  startAfter,
   Timestamp,
   updateDoc,
+  where,
 } from 'firebase/firestore';
 
 import { firestore } from '../../../core/services/firebase-config';
 
 import { CommunityUser } from '../models/community-user.model';
 import { ProfessionalProfile, cleanProfessionalProfile } from '../models/professional-profile';
+import { PeopleFilters, matchesWords, normaliseText, readDirectoryEntry, searchPlan, suggestionSkills } from '../models/people-directory';
+
+/** A page of the people directory. */
+export interface PeoplePage {
+  people: CommunityUser[];
+  /** Pass back to load the next page; null when there is none. */
+  next: QueryDocumentSnapshot | null;
+}
 
 @Injectable({
   providedIn: 'root',
@@ -252,7 +264,65 @@ export class CommunityUserService {
 
       professional:
         cleanProfessionalProfile(data),
+
+      directory:
+        readDirectoryEntry(data['directory']),
     };
+  }
+
+  // =============================================================
+  // PEOPLE DIRECTORY (/community/people)
+  // =============================================================
+
+  /**
+   * Members listed in the people directory that match the filters
+   * (models/people-directory.ts). Firestore matches the longest search word
+   * and the filters; the other words are checked here, so a page can hold
+   * fewer than pageSize people while more pages remain.
+   */
+  async searchPeople(
+    filters: PeopleFilters,
+    after: QueryDocumentSnapshot | null = null,
+    pageSize = 24,
+  ): Promise<PeoplePage> {
+    const plan = searchPlan(filters.text);
+    const constraints: QueryConstraint[] = [where('directory.listed', '==', true)];
+    if (filters.country) constraints.push(where('directory.country', '==', filters.country));
+    if (filters.freelance) constraints.push(where('directory.freelance', '==', true));
+    if (filters.jobs) constraints.push(where('directory.jobs', '==', true));
+    if (plan.queryWord) constraints.push(where('directory.words', 'array-contains', plan.queryWord));
+    if (after) constraints.push(startAfter(after));
+    constraints.push(limit(pageSize));
+
+    const snapshot = await getDocs(query(collection(firestore, this.profilesCollection), ...constraints));
+    const people = snapshot.docs
+      .map((profileDoc) => this.mapUser(profileDoc.id, profileDoc.data()))
+      .filter((person) => matchesWords(person.directory, plan.words));
+    return {
+      people,
+      next: snapshot.size === pageSize ? snapshot.docs[snapshot.docs.length - 1] : null,
+    };
+  }
+
+  /** Listed members in a city (normalised as the directory stores it). */
+  async peopleInCity(city: string, max = 12): Promise<CommunityUser[]> {
+    const place = normaliseText(city);
+    if (!place) return [];
+    return this.listPeople([where('directory.city', '==', place)], max);
+  }
+
+  /** Listed members who share at least one of these skills. */
+  async peopleWithSkills(skills: readonly string[], max = 12): Promise<CommunityUser[]> {
+    const wanted = suggestionSkills(skills);
+    if (!wanted.length) return [];
+    return this.listPeople([where('directory.skills', 'array-contains-any', wanted)], max);
+  }
+
+  private async listPeople(filters: QueryConstraint[], max: number): Promise<CommunityUser[]> {
+    const snapshot = await getDocs(
+      query(collection(firestore, this.profilesCollection), where('directory.listed', '==', true), ...filters, limit(max)),
+    );
+    return snapshot.docs.map((profileDoc) => this.mapUser(profileDoc.id, profileDoc.data()));
   }
 
 

@@ -93,7 +93,7 @@ back.
 - [ ] **1b Country on people and posts.** `country` on profiles and posts
       (from the author's country). The feed and lists show the visitor's
       country first, then the rest (same rule as resources).
-- [ ] **1c People directory.** /community/people: search by name, skill,
+- [x] **1c People directory** (7 Dec 2026, staging; signed-in members only, a member can hide from it; the old /community/members redirects). /community/people: search by name, skill,
       city and country; filters "open to freelance work", "open to jobs".
       Suggestions: same city, same skills, same communities.
 - [ ] **1d Joinable communities.** Communities people join (name,

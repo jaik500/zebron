@@ -4,7 +4,7 @@ Give this file to an AI assistant (or a new developer) at the start of any
 work on Zebron. It explains what Zebron is, how it is built, where things
 live, the rules every change follows, and how we work together.
 
-- **Last updated:** 6 December 2026 (guide edition 276)
+- **Last updated:** 7 December 2026 (guide edition 277)
 - **Also in the Knowledge Center** as "Zebron platform overview for the team" (support and developers), and introduced on the Internal Blog in "How Zebron works: one page for the whole team" (`scripts/seed-blog-zebron-context.mjs`).
 - **Keep it current:** when a change makes anything here wrong (a new
   application, folder, collection, function, rule or way of working), update
@@ -226,7 +226,9 @@ role on the server (`requirePlatformAdministrator` and similar helpers).
   getTeamLearningProgress, training group functions (members, courses,
   assignments, enrollment, requests, summaries)
 - **Community:** recordCommunityPostView, trending scores, castPollVote,
-  backfillCommunityPostScope; Messages: getOrganizationMessaging,
+  backfillCommunityPostScope; people directory: syncPeopleDirectory
+  (writes `communityProfiles/{uid}.directory`) and rebuildPeopleDirectory
+  (platform admins); Messages: getOrganizationMessaging,
   startOrganizationConversation, setOrganizationMessagingMode,
   deleteChatMessage and forwardChatMessage (`chat-message-actions.ts`)
 - **AI tools:** aiAssist, draftTopicContent (platform admins; monthly and

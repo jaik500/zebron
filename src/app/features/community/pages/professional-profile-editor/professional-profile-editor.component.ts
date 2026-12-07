@@ -105,6 +105,15 @@ const FIELD =
               </button>
             }
           </div>
+
+          <label class="mt-4 flex items-start gap-2 text-sm text-gray-700">
+            <input type="checkbox" class="mt-0.5 h-4 w-4 accent-[#007979]" name="listedInPeople"
+              [ngModel]="!model.hiddenFromPeople" (ngModelChange)="model.hiddenFromPeople = !$event; touch()" />
+            <span>
+              <span class="font-semibold text-[#032D42]">{{ 'Show me in the people directory' | t }}</span>
+              <span class="block text-xs text-gray-500">{{ 'Signed-in members can find you by name, skill, city and country. Your profile stays open to people who have its link.' | t }}</span>
+            </span>
+          </label>
         </section>
 
         <!-- Experience -->

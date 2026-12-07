@@ -3,13 +3,13 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.7
+version: 1.8
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-06
 created: 2026-12-05
-last_reviewed: 2026-12-06
+last_reviewed: 2026-12-07
 next_review: 2027-06-06
 classification: Public
 language: en
@@ -168,6 +168,12 @@ each, 100 documents, 500 MB in all).
   portfolio links, interests and the Zebron certificates to show (members see
   them as **Verified**). Only signed-in members see it. The profile shows how
   complete it is and what to add next.
+- **People**: the **Find people** button on Community (or /community/people)
+  finds members by name, skill, city or country, your own country first.
+  Filters show people open to freelance work or to jobs, and the page
+  suggests people in your city and people with your skills. To stay out of
+  it, untick **Show me in the people directory** in your professional
+  profile.
 - Community works offline: posts, comments and reactions show **Waiting to
   send** and go out when the connection returns. Signing out deletes anything
   still waiting.
@@ -266,4 +272,5 @@ ticket at `/support`.
 | 1.5 | 2026-12-06 | Zebron platform team (written with Claude) | §3, §11: your country's resources and blog posts first; other countries labelled |
 | 1.6 | 2026-12-06 | Zebron platform team (written with Claude) | §3: the Cameroon home page presents every product line (Explore, For businesses, Help and contact) |
 | 1.7 | 2026-12-06 | Zebron platform team (written with Claude) | §9: the professional profile |
+| 1.8 | 2026-12-07 | Zebron platform team (written with Claude) | §9: the people directory |
 | 1.1 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |

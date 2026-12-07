@@ -97,6 +97,7 @@ import {
 
 import { CommunityModerationService } from '../../services/community-moderation.service';
 import { CommunityScopeService } from '../../services/community-scope.service';
+import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
 @Component({
   selector: 'app-community-home',
@@ -119,6 +120,7 @@ import { CommunityScopeService } from '../../services/community-scope.service';
     CommunitySidebarComponent,
     CommunityFeedComponent,
     CommunityTrendingComponent,
+    TranslatePipe,
   ],
 
   template: `
@@ -705,6 +707,18 @@ import { CommunityScopeService } from '../../services/community-scope.service';
 
             </mat-menu>
 
+
+            <!-- PEOPLE DIRECTORY (/community/people) -->
+
+            <a
+              mat-icon-button
+              routerLink="/community/people"
+              [attr.aria-label]="'Find people' | t"
+              [matTooltip]="'Find people' | t"
+              class="!text-white hover:!bg-white/10"
+            >
+              <mat-icon>person_search</mat-icon>
+            </a>
 
             <!-- ====================================================
                  NOTIFICATIONS

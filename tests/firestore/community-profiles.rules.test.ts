@@ -111,6 +111,46 @@ describe('Zebron Firestore Security Rules - community profiles', () => {
     await assertFails(updateDoc(doc(owner, PATH), { verified: true }));
   });
 
+  // People directory (step 1c): `directory` is written only by Zebron's
+  // server (functions/src/people-directory.ts).
+  const directory = { listed: true, country: 'CM', city: 'douala', words: ['amara'], skills: [], jobs: false, freelance: false };
+
+  async function seedWithDirectory(): Promise<void> {
+    await testEnv.withSecurityRulesDisabled(async (context) => {
+      await setDoc(doc(context.firestore(), PATH), {
+        displayName: 'Amara K.',
+        directory,
+        createdAt: serverTimestamp(),
+        updatedAt: serverTimestamp(),
+      });
+    });
+  }
+
+  it('keeps every save working once the server has written the directory entry', async () => {
+    await seedWithDirectory();
+    const owner = testEnv.authenticatedContext(OWNER).firestore();
+    await assertSucceeds(updateDoc(doc(owner, PATH), { ...professional, hiddenFromPeople: true, updatedAt: serverTimestamp() }));
+    await assertSucceeds(setDoc(doc(owner, PATH), { displayName: 'Amara Kemajou', updatedAt: serverTimestamp() }, { merge: true }));
+  });
+
+  it('refuses a directory entry written by the member', async () => {
+    await seedWithDirectory();
+    const owner = testEnv.authenticatedContext(OWNER).firestore();
+    await assertFails(updateDoc(doc(owner, PATH), { 'directory.words': ['ceo', 'expert'] }));
+    await assertFails(updateDoc(doc(owner, PATH), { directory: { ...directory, listed: false } }));
+    await testEnv.clearFirestore();
+    await assertFails(
+      setDoc(doc(owner, PATH), { displayName: 'Amara K.', directory, createdAt: serverTimestamp(), updatedAt: serverTimestamp() }),
+    );
+  });
+
+  it('takes "hide me from the directory" as true or false only', async () => {
+    await seed();
+    const owner = testEnv.authenticatedContext(OWNER).firestore();
+    await assertSucceeds(updateDoc(doc(owner, PATH), { hiddenFromPeople: true }));
+    await assertFails(updateDoc(doc(owner, PATH), { hiddenFromPeople: 'yes' }));
+  });
+
   it('shows profiles to signed-in members only', async () => {
     await seed();
     await assertSucceeds(getDoc(doc(testEnv.authenticatedContext(OTHER).firestore(), PATH)));

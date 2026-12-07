@@ -800,18 +800,19 @@ export const routes: Routes = [
         loadComponent: () => import('./features/community/pages/community-post-detail/community-post-detail.component').then((m) => m.CommunityPostDetailComponent),
     },
     // -----------------------------------------------------
-    // COMMUNITY MEMBERS
+    // PEOPLE DIRECTORY (network plan step 1c; signed-in members)
     // -----------------------------------------------------
     {
-        path: 'community/members',
+        path: 'community/people',
         canActivate: [authGuard, featureGuard],
         data: {
             featureKey: 'community',
-            title: 'Zebron | Community members',
+            title: 'Zebron | People',
             header: 'Community',
         },
-        loadComponent: () => import('./features/community/pages/community-members/community-members.component').then((m) => m.CommunityMembersComponent),
+        loadComponent: () => import('./features/community/pages/community-people/community-people.component').then((m) => m.CommunityPeopleComponent),
     },
+    { path: 'community/members', redirectTo: 'community/people', pathMatch: 'full' },
     // -----------------------------------------------------
     // COMMUNITY NOTIFICATIONS
     // -----------------------------------------------------

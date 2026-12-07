@@ -93,6 +93,8 @@ export interface ProfessionalProfile {
   interests: string[];
   /** Codes of Zebron certificates (certificates/{code}) the member shows. */
   credentials: string[];
+  /** Left out of the people directory (/community/people) when true. */
+  hiddenFromPeople: boolean;
 }
 
 /** The Firestore fields this file owns (also listed in firestore.rules). */
@@ -106,6 +108,7 @@ export const PROFESSIONAL_FIELDS: (keyof ProfessionalProfile)[] = [
   'portfolio',
   'interests',
   'credentials',
+  'hiddenFromPeople',
 ];
 
 export function emptyProfessionalProfile(): ProfessionalProfile {
@@ -119,6 +122,7 @@ export function emptyProfessionalProfile(): ProfessionalProfile {
     portfolio: [],
     interests: [],
     credentials: [],
+    hiddenFromPeople: false,
   };
 }
 
@@ -291,6 +295,7 @@ export function cleanProfessionalProfile(input: unknown): ProfessionalProfile {
     portfolio,
     interests: distinct(list(data['interests']).map((value) => line(value, PROFILE_LIMITS.interest)), PROFILE_LIMITS.interests),
     credentials: distinct(list(data['credentials']).map(cleanCertificateCode), PROFILE_LIMITS.credentials),
+    hiddenFromPeople: data['hiddenFromPeople'] === true,
   };
 }
 
