@@ -244,7 +244,8 @@ describe('Kids games', () => {
       expect(en[0].prompt).toMatch(/^You buy .+ and .+\. How much do you pay\?$/);
       expect(fr[9].prompt).toMatch(/Combien de monnaie te rend-on \?$/);
       expect(en[9].prompt).toMatch(/How much change do you get\?$/);
-      for (const round of fr) expect(round.answer).toMatch(/^[\d\u202f\u00a0 ]+FCFA$/);
+      // Full-width no-break space between thousands, easy for children to see.
+      for (const round of fr) expect(round.answer).toMatch(/^\d{1,3}(\u00a0\d{3})*\u00a0FCFA$/);
       for (const round of en) expect(round.answer).toMatch(/^FCFA[\u00a0 ][\d,]+$/);
       expect(formatMoney(1500, 'XAF', 'fr')).toBe('1\u202f500\u00a0FCFA');
       expect(fr[0].pictures).toHaveLength(2);

@@ -424,7 +424,9 @@ function listWords(words: string[], and: string): string {
 }
 
 export function makeMarketRounds(language: KidsLanguage, random: Random): KidsRound[] {
-  const money = (amount: number) => formatMoney(amount, 'XAF', language);
+  // The site's format, with a full-width no-break space between thousands:
+  // the narrow French one (U+202F) is too thin for children to see.
+  const money = (amount: number) => formatMoney(amount, 'XAF', language).replace(/\u202f/g, '\u00a0');
   return MARKET_LEVELS.map((level) => {
     const question = makeMarketQuestion(level, random);
     const goods = question.items.map((entry) => {
