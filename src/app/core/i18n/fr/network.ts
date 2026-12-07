@@ -136,4 +136,7 @@ export const FR_NETWORK: Readonly<Record<string, string>> = {
   'Shown on my profile': 'Affiché sur mon profil',
   'Show my city and country': 'Afficher ma ville et mon pays',
   'Under your name on your profile. When hidden, members cannot find you by place either.': 'Sous votre nom sur votre profil. Masqués, les membres ne peuvent pas non plus vous trouver par lieu.',
+  'Search every country': 'Chercher dans tous les pays',
+  'Clear the search': 'Effacer la recherche',
+  'Zebron member': 'Membre de Zebron',
 };

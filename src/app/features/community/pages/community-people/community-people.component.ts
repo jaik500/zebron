@@ -35,7 +35,8 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FormsModule, NgTemplateOutlet, RouterLink, MatButtonModule, MatIconModule, MatProgressSpinnerModule, TranslatePipe],
   template: `
-    <div class="min-h-screen bg-[#F7FAFA]">
+    <!-- pt-16 / lg:pt-14: below Zebron's fixed top bar, which hid the breadcrumb and the title. -->
+    <div class="min-h-screen bg-[#F7FAFA] pt-16 lg:pt-14">
       <section class="border-b border-[#D6E6E7] bg-white">
         <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
           <nav class="mb-2 flex items-center gap-1 text-sm text-[#6B7D84]" aria-label="Breadcrumb">
@@ -55,16 +56,23 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                   class="w-full rounded-xl border border-[#B8D1D3] bg-white py-2.5 pl-10 pr-3 text-base focus:border-[#007979] focus:outline-none"
                   [placeholder]="'For example: Angular, comptable, Douala' | t" />
               </label>
-              <button mat-flat-button type="submit" class="!h-auto !rounded-xl">{{ 'Search' | t }}</button>
+              <button mat-flat-button type="submit" class="!h-auto !min-w-0 !rounded-xl !px-3 sm:!px-5" [attr.aria-label]="'Search' | t">
+                <mat-icon aria-hidden="true" class="sm:!hidden">search</mat-icon>
+                <span class="hidden sm:inline">{{ 'Search' | t }}</span>
+              </button>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <label class="sr-only" for="people-country">{{ 'Country' | t }}</label>
-              <select id="people-country" name="country" [ngModel]="country()" (ngModelChange)="country.set($event); search()"
-                class="rounded-full border border-[#B8D1D3] bg-white px-3 py-1.5 text-sm font-semibold text-[#032D42]">
-                @for (option of countryOptions(); track option.code) {
-                  <option [value]="option.code">{{ option.label }}</option>
-                }
-              </select>
+              <span class="relative inline-flex items-center">
+                <mat-icon aria-hidden="true" class="pointer-events-none absolute left-2.5 !h-4 !w-4 !text-[16px] !text-[#007979]">public</mat-icon>
+                <select id="people-country" name="country" [ngModel]="country()" (ngModelChange)="country.set($event); search()"
+                  class="cursor-pointer appearance-none rounded-full border border-[#007979] bg-[#E5F4F4] py-1.5 pl-8 pr-8 text-sm font-semibold text-[#032D42] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#007979] focus-visible:ring-offset-1">
+                  @for (option of countryOptions(); track option.code) {
+                    <option [value]="option.code">{{ option.label }}</option>
+                  }
+                </select>
+                <mat-icon aria-hidden="true" class="pointer-events-none absolute right-2 !h-4 !w-4 !text-[16px] !text-[#032D42]">expand_more</mat-icon>
+              </span>
               @for (chip of openChips; track chip.key) {
                 <button type="button" (click)="toggleOpen(chip.key)" [attr.aria-pressed]="isOpen(chip.key)"
                   class="inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-sm font-semibold transition"
@@ -126,6 +134,18 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                 {{ 'Try fewer words, another country, or every country.' | t }}
               }
             </p>
+            @if (!next() && (shown().country || filtered())) {
+              <div class="mt-5 flex flex-wrap justify-center gap-2">
+                @if (shown().country) {
+                  <button mat-flat-button type="button" class="!rounded-xl" (click)="everyCountry()">
+                    <mat-icon>public</mat-icon>{{ 'Search every country' | t }}
+                  </button>
+                }
+                @if (filtered()) {
+                  <button mat-stroked-button type="button" class="!rounded-xl" (click)="clearFilters()">{{ 'Clear the search' | t }}</button>
+                }
+              </div>
+            }
           </div>
         }
 
@@ -159,6 +179,8 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
             <span class="block truncate font-semibold text-[#032D42] hover:text-[#007979]">{{ person.displayName }}</span>
             @if (person.professional?.headline) {
               <span class="line-clamp-2 block text-sm text-[#475D66]">{{ person.professional.headline }}</span>
+            } @else {
+              <span class="block text-sm text-[#8A9BA1]">{{ 'Zebron member' | t }}</span>
             }
           </span>
         </a>
@@ -218,7 +240,7 @@ export class CommunityPeopleComponent implements OnInit {
   protected readonly country = signal<string>(this.countryService.country());
   protected readonly open = signal<{ freelance: boolean; jobs: boolean }>({ freelance: false, jobs: false });
   /** The filters of the search on screen (results and its title). */
-  private readonly shown = signal<PeopleFilters>({ text: '', country: this.countryService.country(), freelance: false, jobs: false });
+  protected readonly shown = signal<PeopleFilters>({ text: '', country: this.countryService.country(), freelance: false, jobs: false });
 
   protected readonly results = signal<CommunityUser[]>([]);
   protected readonly next = signal<QueryDocumentSnapshot | null>(null);
@@ -253,6 +275,12 @@ export class CommunityPeopleComponent implements OnInit {
     if (city && this.inCity().length) groups.push({ title: 'People in {city}', params: { city }, people: this.inCity() });
     if (this.sameSkills().length) groups.push({ title: 'People with your skills', people: this.sameSkills() });
     return groups;
+  });
+
+  /** Words or an "open to" chip narrow the search on screen. */
+  protected readonly filtered = computed(() => {
+    const filters = this.shown();
+    return !!filters.text.trim() || filters.freelance || filters.jobs;
   });
 
   protected readonly resultsTitle = computed(() => {
@@ -304,6 +332,17 @@ export class CommunityPeopleComponent implements OnInit {
     } finally {
       this.loading.set(false);
     }
+  }
+
+  protected everyCountry(): void {
+    this.country.set('');
+    void this.search();
+  }
+
+  protected clearFilters(): void {
+    this.text = '';
+    this.open.set({ freelance: false, jobs: false });
+    void this.search();
   }
 
   protected async loadMore(): Promise<void> {
