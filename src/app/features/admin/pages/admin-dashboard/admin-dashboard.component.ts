@@ -853,14 +853,17 @@ function cardRoutes(card: AdminDashboardCard): string[] {
 
                 <!-- =================================================
                      LINKS (cards that group several tools). Above the
-                     card's own link, so each opens its own page.
+                     card's own link, so each opens its own page. Two equal
+                     columns fill the card; a lone last link takes the row.
                      ================================================= -->
                 @if (card.links?.length) {
-                  <div class="relative z-10 mt-1.5 flex flex-wrap gap-1 sm:mt-2.5 sm:gap-1.5">
+                  <div class="relative z-10 mt-1.5 grid grid-cols-2 gap-1 sm:mt-2.5 sm:gap-1.5">
                     @for (link of card.links; track link.route) {
                       <a
                         [routerLink]="link.route"
-                        class="rounded-full border px-2 py-0.5 text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-200 sm:px-2.5"
+                        class="min-w-0 truncate rounded-full border px-2 py-0.5 text-center text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-200 sm:px-2.5 sm:py-1"
+                        [class.col-span-2]="$last && $even"
+                        [title]="link.label"
                         [class]="matchesLink(link) ? 'border-amber-300 bg-white text-[#007979]' : 'border-white/40 bg-white/10 text-white hover:bg-white hover:text-[#007979]'"
                       >{{ link.label }}</a>
                     }
