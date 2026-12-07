@@ -30,6 +30,17 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
  * same skills). Search runs on communityProfiles/{uid}.directory, written by
  * Zebron's server (functions/src/people-directory.ts).
  */
+const VIEW_KEY = 'zebron.peopleView';
+
+/** The saved view (not on the server, where there is no storage). */
+function readView(): 'grid' | 'list' {
+  try {
+    return typeof localStorage !== 'undefined' && localStorage.getItem(VIEW_KEY) === 'list' ? 'list' : 'grid';
+  } catch {
+    return 'grid';
+  }
+}
+
 @Component({
   selector: 'app-community-people',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -37,61 +48,74 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
   template: `
     <!-- pt-16 / lg:pt-14: below Zebron's fixed top bar, which hid the breadcrumb and the title. -->
     <div class="min-h-screen bg-[#F7FAFA] pt-16 lg:pt-14">
-      <section class="border-b border-[#D6E6E7] bg-white">
-        <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-          <nav class="mb-2 flex items-center gap-1 text-sm text-[#6B7D84]" aria-label="Breadcrumb">
-            <a routerLink="/community" class="hover:text-[#007979]">RondConnect</a>
-            <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-base">chevron_right</mat-icon>
-            <span>{{ 'People' | t }}</span>
+      <!-- Compact teal header, like Zebron's other pages: breadcrumb (the h1),
+           search, filters and the grid or list switch. Wraps on phones. -->
+      <header class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">
+        <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2.5 sm:px-6 lg:px-8">
+          <nav class="flex shrink-0 items-center gap-1 text-sm" aria-label="Breadcrumb">
+            <a routerLink="/community" class="text-white/80 hover:text-white hover:underline">{{ 'RondConnect' | t }}</a>
+            <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-base text-white/60">chevron_right</mat-icon>
+            <h1 class="text-base font-semibold" aria-current="page">{{ 'People' | t }}</h1>
           </nav>
-          <h1 class="text-2xl font-bold tracking-tight text-[#032D42] sm:text-3xl">{{ 'People' | t }}</h1>
-          <p class="mt-1 text-sm text-[#6B7D84] sm:text-base">{{ 'Find members by name, skill, city or country.' | t }}</p>
 
-          <form class="mt-4 flex flex-col gap-3" role="search" (ngSubmit)="search()">
-            <div class="flex gap-2">
-              <label class="relative min-w-0 flex-1">
-                <span class="sr-only">{{ 'Search people' | t }}</span>
-                <mat-icon aria-hidden="true" class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 !text-[#6B7D84]">search</mat-icon>
-                <input type="search" name="text" [(ngModel)]="text" autocomplete="off"
-                  class="w-full rounded-xl border border-[#B8D1D3] bg-white py-2.5 pl-10 pr-3 text-base focus:border-[#007979] focus:outline-none"
-                  [placeholder]="'For example: Angular, comptable, Douala' | t" />
-              </label>
-              <button mat-flat-button type="submit" class="!h-auto !min-w-0 !rounded-xl !px-3 sm:!px-5" [attr.aria-label]="'Search' | t">
-                <mat-icon aria-hidden="true" class="sm:!hidden">search</mat-icon>
-                <span class="hidden sm:inline">{{ 'Search' | t }}</span>
-              </button>
-            </div>
-            <div class="flex flex-wrap items-center gap-2">
-              <label class="sr-only" for="people-country">{{ 'Country' | t }}</label>
-              <span class="relative inline-flex items-center">
-                <mat-icon aria-hidden="true" class="pointer-events-none absolute left-2.5 !h-4 !w-4 !text-[16px] !text-[#007979]">public</mat-icon>
-                <select id="people-country" name="country" [ngModel]="country()" (ngModelChange)="country.set($event); search()"
-                  class="cursor-pointer appearance-none rounded-full border border-[#007979] bg-[#E5F4F4] py-1.5 pl-8 pr-8 text-sm font-semibold text-[#032D42] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#007979] focus-visible:ring-offset-1">
-                  @for (option of countryOptions(); track option.code) {
-                    <option [value]="option.code">{{ option.label }}</option>
-                  }
-                </select>
-                <mat-icon aria-hidden="true" class="pointer-events-none absolute right-2 !h-4 !w-4 !text-[16px] !text-[#032D42]">expand_more</mat-icon>
-              </span>
-              @for (chip of openChips; track chip.key) {
-                <button type="button" (click)="toggleOpen(chip.key)" [attr.aria-pressed]="isOpen(chip.key)"
-                  class="inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-sm font-semibold transition"
-                  [class]="isOpen(chip.key) ? 'border-[#007979] bg-[#E5F4F4] text-[#007979]' : 'border-[#B8D1D3] bg-white text-[#475D66] hover:border-[#007979]'">
-                  @if (isOpen(chip.key)) { <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-[16px]">check</mat-icon> }
-                  {{ chip.label | t }}
-                </button>
-              }
-            </div>
+          <form class="order-last flex w-full min-w-0 gap-2 md:order-none md:w-auto md:flex-1" role="search" (ngSubmit)="search()">
+            <label class="relative min-w-0 flex-1">
+              <span class="sr-only">{{ 'Search people' | t }}</span>
+              <mat-icon aria-hidden="true" class="pointer-events-none absolute left-2.5 top-1/2 !h-5 !w-5 -translate-y-1/2 !text-[20px] !text-[#6B7D84]">search</mat-icon>
+              <input type="search" name="text" [(ngModel)]="text" autocomplete="off"
+                class="h-9 w-full rounded-lg border-0 bg-white py-1.5 pl-9 pr-3 text-sm text-[#032D42] placeholder:text-[#6B7D84] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+                [placeholder]="'Name, skill or city' | t" />
+            </label>
+            <button type="submit" class="inline-flex h-9 shrink-0 items-center gap-1 rounded-lg bg-[#032D42] px-3 text-sm font-semibold text-white hover:bg-[#04425f] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+              [attr.aria-label]="'Search' | t">
+              <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px]">search</mat-icon>
+              <span class="hidden sm:inline">{{ 'Search' | t }}</span>
+            </button>
           </form>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <label class="sr-only" for="people-country">{{ 'Country' | t }}</label>
+            <span class="relative inline-flex items-center">
+              <mat-icon aria-hidden="true" class="pointer-events-none absolute left-2 !h-4 !w-4 !text-[16px] !text-white">public</mat-icon>
+              <select id="people-country" name="country" [ngModel]="country()" (ngModelChange)="country.set($event); search()"
+                class="h-8 cursor-pointer appearance-none rounded-full border border-white/50 bg-white/15 py-1 pl-7 pr-7 text-sm font-semibold text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 [&>option]:text-[#032D42]">
+                @for (option of countryOptions(); track option.code) {
+                  <option [value]="option.code">{{ option.label }}</option>
+                }
+              </select>
+              <mat-icon aria-hidden="true" class="pointer-events-none absolute right-1.5 !h-4 !w-4 !text-[16px] !text-white">expand_more</mat-icon>
+            </span>
+            @for (chip of openChips; track chip.key) {
+              <button type="button" (click)="toggleOpen(chip.key)" [attr.aria-pressed]="isOpen(chip.key)"
+                class="inline-flex h-8 items-center gap-1 rounded-full border px-3 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+                [class]="isOpen(chip.key) ? 'border-white bg-white text-[#007979]' : 'border-white/50 bg-white/10 text-white hover:bg-white/20'">
+                @if (isOpen(chip.key)) { <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-[16px]">check</mat-icon> }
+                {{ chip.label | t }}
+              </button>
+            }
+          </div>
+
+          <div class="ml-auto flex shrink-0 rounded-lg bg-white/15 p-0.5" role="group" [attr.aria-label]="'View' | t">
+            <button type="button" (click)="setView('grid')" [attr.aria-pressed]="view() === 'grid'" [attr.aria-label]="'Cards' | t" [title]="'Cards' | t"
+              class="inline-flex h-7 w-8 items-center justify-center rounded-md transition focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+              [class]="view() === 'grid' ? 'bg-white text-[#007979]' : 'text-white hover:bg-white/20'">
+              <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px]">grid_view</mat-icon>
+            </button>
+            <button type="button" (click)="setView('list')" [attr.aria-pressed]="view() === 'list'" [attr.aria-label]="'List' | t" [title]="'List' | t"
+              class="inline-flex h-7 w-8 items-center justify-center rounded-md transition focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+              [class]="view() === 'list' ? 'bg-white text-[#007979]' : 'text-white hover:bg-white/20'">
+              <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px]">view_list</mat-icon>
+            </button>
+          </div>
         </div>
-      </section>
+      </header>
 
       <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
         @if (showSuggestions()) {
           @for (group of suggestionGroups(); track group.title) {
             <section class="mb-8" [attr.aria-label]="group.title | t">
               <h2 class="mb-3 text-lg font-semibold text-[#032D42]">{{ group.title | t: group.params }}</h2>
-              <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              <div [class]="listClass()">
                 @for (person of group.people; track person.id) {
                   <ng-container *ngTemplateOutlet="card; context: { $implicit: person }" />
                 }
@@ -110,7 +134,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
             <button mat-stroked-button type="button" class="mt-4" (click)="search()">{{ 'Try again' | t }}</button>
           </div>
         } @else if (results().length) {
-          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div [class]="listClass()">
             @for (person of results(); track person.id) {
               <ng-container *ngTemplateOutlet="card; context: { $implicit: person }" />
             }
@@ -166,6 +190,35 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
     </div>
 
     <ng-template #card let-person>
+      @if (view() === 'list') {
+        <article class="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 sm:flex-nowrap">
+          <a [routerLink]="['/community/users', person.id]" class="flex min-w-0 flex-1 items-center gap-3">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#E5F4F4] text-sm font-semibold text-[#007979]">
+              @if (person.photoUrl) {
+                <img [src]="person.photoUrl" alt="" loading="lazy" decoding="async" class="h-full w-full object-cover" />
+              } @else {
+                {{ initials(person.displayName) }}
+              }
+            </span>
+            <span class="min-w-0">
+              <span class="block truncate font-semibold text-[#032D42] hover:text-[#007979]">{{ person.displayName }}</span>
+              <span class="block truncate text-sm text-[#475D66]">{{ person.professional?.headline || ('Zebron member' | t) }}</span>
+            </span>
+          </a>
+          <span class="hidden w-40 shrink-0 truncate text-sm text-[#6B7D84] md:block">{{ place(person) }}</span>
+          <span class="hidden w-56 shrink-0 truncate text-xs text-[#475D66] lg:block">{{ (person.professional?.skills ?? []).slice(0, 3).join(' · ') }}</span>
+          <div class="flex shrink-0 gap-2">
+            <a mat-stroked-button class="!h-9 !min-w-0 !rounded-xl !px-3" routerLink="/community/chat" [queryParams]="{ to: person.id }"
+              [attr.aria-label]="'Message {name}' | t: { name: person.displayName }" [title]="'Message' | t">
+              <mat-icon class="!mr-0">chat</mat-icon>
+            </a>
+            <button mat-flat-button type="button" class="!h-9 !min-w-0 !rounded-xl !px-3" [disabled]="toggling() === person.id" (click)="toggleFollow(person)">
+              <mat-icon>{{ isFollowing(person.id) ? 'how_to_reg' : 'person_add' }}</mat-icon>
+              {{ (isFollowing(person.id) ? 'Following' : 'Follow') | t }}
+            </button>
+          </div>
+        </article>
+      } @else {
       <article class="flex flex-col rounded-2xl border border-[#D6E6E7] bg-white p-4 transition hover:border-[#B8D1D3] hover:shadow-sm">
         <a [routerLink]="['/community/users', person.id]" class="flex items-center gap-3">
           <span class="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#E5F4F4] text-lg font-semibold text-[#007979]">
@@ -218,6 +271,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
           </button>
         </div>
       </article>
+      }
     </ng-template>
   `,
 })
@@ -241,6 +295,16 @@ export class CommunityPeopleComponent implements OnInit {
   protected readonly open = signal<{ freelance: boolean; jobs: boolean }>({ freelance: false, jobs: false });
   /** The filters of the search on screen (results and its title). */
   protected readonly shown = signal<PeopleFilters>({ text: '', country: this.countryService.country(), freelance: false, jobs: false });
+
+  /** Cards or a list, remembered on this device. */
+  protected readonly view = signal<'grid' | 'list'>(readView());
+
+  /** Grid: 4 cards a row from lg. List: rows in one white box. */
+  protected readonly listClass = computed(() =>
+    this.view() === 'list'
+      ? 'divide-y divide-[#E3EEEF] overflow-hidden rounded-2xl border border-[#D6E6E7] bg-white'
+      : 'grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4',
+  );
 
   protected readonly results = signal<CommunityUser[]>([]);
   protected readonly next = signal<QueryDocumentSnapshot | null>(null);
@@ -306,6 +370,15 @@ export class CommunityPeopleComponent implements OnInit {
     this.pageTitle.setDocumentTitle('People');
     void this.search();
     void this.loadSuggestions();
+  }
+
+  protected setView(view: 'grid' | 'list'): void {
+    this.view.set(view);
+    try {
+      localStorage.setItem(VIEW_KEY, view);
+    } catch {
+      // Private mode or no storage: the choice lasts for this visit.
+    }
   }
 
   protected isOpen(key: 'freelance' | 'jobs'): boolean {
