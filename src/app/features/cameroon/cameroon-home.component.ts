@@ -1,6 +1,8 @@
 import { Component, DOCUMENT, afterNextRender, computed, effect, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
+import { BlogPost, inReaderLanguage } from '../blog/blog.model';
+import { I18nService } from '../../core/i18n/i18n.service';
 
 import { AuthService } from '../../core/services/auth.service';
 import { LocalizationService } from '../../core/services/localization.service';
@@ -406,9 +408,18 @@ export class CameroonHomeComponent {
   protected readonly jobCount = signal(0);
   protected readonly resourceCount = signal(0);
   protected readonly employers = signal<{ name: string; count: number }[]>([]);
-  protected readonly posts = signal<{ id: string; title: string }[]>([]);
+  /** Public posts as loaded, every language. */
+  private readonly allPosts = signal<BlogPost[]>([]);
+  private readonly i18n = inject(I18nService);
+  /** Articles for Cameroon (otherwise the latest for everyone), each once in the reader's language. */
+  private readonly chosenPosts = computed(() => {
+    const posts = inReaderLanguage(this.allPosts(), this.i18n.language());
+    const forCameroon = posts.filter((post) => post.countries?.includes('CM'));
+    return forCameroon.length ? { forCameroon: true, posts: forCameroon } : { forCameroon: false, posts: posts.filter((post) => !post.countries?.length) };
+  });
+  protected readonly posts = computed(() => this.chosenPosts().posts.slice(0, POSTS_SHOWN).map((post) => ({ id: post.id, title: post.title })));
   /** The posts are set for Cameroon (otherwise they are the latest for everyone). */
-  protected readonly postsForCameroon = signal(false);
+  protected readonly postsForCameroon = computed(() => this.chosenPosts().forCameroon);
 
   /** The section in view, underlined in the section bar. */
   protected readonly active = signal('explorer');
@@ -537,11 +548,7 @@ export class CameroonHomeComponent {
     }
 
     if (posts.status === 'fulfilled') {
-      const forCameroon = posts.value.filter((post) => post.countries?.includes('CM'));
-      const forEveryone = posts.value.filter((post) => !post.countries?.length);
-      const chosen = forCameroon.length ? forCameroon : forEveryone;
-      this.postsForCameroon.set(forCameroon.length > 0);
-      this.posts.set(chosen.slice(0, POSTS_SHOWN).map((post) => ({ id: post.id, title: post.title })));
+      this.allPosts.set(posts.value);
     }
 
     this.discoverLoading.set(false);

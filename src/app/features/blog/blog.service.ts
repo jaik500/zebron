@@ -31,6 +31,7 @@ import {
   BlogPost,
   BlogReactionType,
   BLOG_REACTIONS,
+  blogLanguage,
 } from './blog.model';
 import { sanitizeRelated } from './related-links';
 
@@ -76,6 +77,8 @@ export class BlogService {
       publishAt: (data['publishAt'] as Timestamp | null) ?? null,
       related: sanitizeRelated(data['related']),
       countries: Array.isArray(data['countries']) ? (data['countries'] as unknown[]).filter((c): c is string => typeof c === 'string') : [],
+      language: blogLanguage(data['language']),
+      translationOf: typeof data['translationOf'] === 'string' && data['translationOf'] ? (data['translationOf'] as string) : null,
     };
   }
 

@@ -36,6 +36,7 @@ import {
   blogDate,
   initialsOf,
   isBlogImageSource,
+  translationGroup,
 } from '../blog.model';
 import { BlogStore } from '../blog.store';
 import { ContinueOnZebronComponent } from '../components/continue-on-zebron.component';
@@ -136,6 +137,13 @@ import { ContinueOnZebronComponent } from '../components/continue-on-zebron.comp
               </div>
 
               <h1 class="mt-2 text-3xl font-bold leading-tight text-[#032D42] sm:text-4xl">{{ post.title }}</h1>
+
+              @if (translation(); as other) {
+                <a [routerLink]="[context.basePath, other.id]" class="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-[#007979] hover:underline" [attr.lang]="other.language">
+                  <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-[16px]">translate</mat-icon>
+                  {{ other.language === 'fr' ? 'Lire en français' : 'Read in English' }}
+                </a>
+              }
 
               @if (post.excerpt) {
                 <p class="mt-3 text-lg text-slate-600">{{ post.excerpt }}</p>
@@ -425,6 +433,18 @@ export class BlogPostComponent implements OnInit {
   protected readonly statusMeta = computed(() => BLOG_STATUS_META[this.store.post()?.status ?? 'draft']);
   protected readonly initials = computed(() => initialsOf(this.store.post()?.authorName ?? ''));
   protected readonly date = computed(() => blogDate(this.store.post()?.publishedAt ?? this.store.post()?.updatedAt));
+
+  /** The same article in the other language, from the loaded feed (blog.model.ts translationGroup). */
+  protected readonly translation = computed(() => {
+    const post = this.store.post();
+    if (!post?.language) return null;
+    const group = translationGroup(post);
+    return (
+      this.store
+        .posts()
+        .find((other) => other.id !== post.id && !!other.language && other.language !== post.language && translationGroup(other) === group) ?? null
+    );
+  });
 
   /** Other published posts to read next (BlogStore.similarPosts); only for published posts. */
   protected readonly similar = computed(() =>

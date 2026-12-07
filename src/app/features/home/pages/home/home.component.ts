@@ -20,7 +20,8 @@ import { BrandEDecorationComponent } from '../../../../shared/components/brand-e
 import { BrandOrnamentComponent } from '../../../../shared/components/brand-e/brand-ornament.component';
 import { BRAND_MARK_SETTING, BrandMark, brandMarkFor, customLook, isBuiltInLook, letterStyle } from '../../../../core/config/brand-marks';
 import { BlogService } from '../../../blog/blog.service';
-import { BLOG_COVERS, BlogCover, BlogPost, blogDate, isBlogImageSource } from '../../../blog/blog.model';
+import { BLOG_COVERS, BlogCover, BlogPost, blogDate, inReaderLanguage, isBlogImageSource } from '../../../blog/blog.model';
+import { I18nService } from '../../../../core/i18n/i18n.service';
 import { POPULAR_SEARCHES, RESOURCE_NEEDS } from '../../../resources/resource-needs';
 
 /** How many blog posts the home page shows. */
@@ -1144,11 +1145,20 @@ export class HomeComponent {
 
   private readonly blog = inject(BlogService);
 
-  protected readonly blogPosts = signal<BlogPost[]>([]);
+  /** The newest public posts as loaded, every language. */
+  private readonly allBlogPosts = signal<BlogPost[]>([]);
+  /** Each article once, in the reader's language (French and English versions of one article). */
+  private readonly readerBlogPosts = computed(() => inReaderLanguage(this.allBlogPosts(), this.i18n.language()));
+  /** Pinned posts first, then the newest. */
+  protected readonly blogPosts = computed(() => {
+    const posts = this.readerBlogPosts();
+    return [...posts.filter((post) => post.pinned), ...posts.filter((post) => !post.pinned)].slice(0, HOME_BLOG_POSTS);
+  });
   protected readonly blogLoading = signal(true);
+  private readonly i18n = inject(I18nService);
 
   /** Newest post by date, for the ticker in the hero. */
-  protected readonly latestPost = signal<BlogPost | null>(null);
+  protected readonly latestPost = computed(() => this.readerBlogPosts()[0] ?? null);
 
   /** The look of the "e" (Admin → Home page look); updates as soon as an admin changes it. */
   protected readonly brandMark = signal<BrandMark>(brandMarkFor('standard'));
@@ -1243,13 +1253,12 @@ export class HomeComponent {
       { section: 'public', organizationId: null, basePath: '/blog' },
       BLOG_FEED_SIZE,
       (posts) => {
-        this.latestPost.set(posts[0] ?? null);
-        this.blogPosts.set([...posts.filter((post) => post.pinned), ...posts.filter((post) => !post.pinned)].slice(0, HOME_BLOG_POSTS));
+        this.allBlogPosts.set(posts);
         this.blogLoading.set(false);
       },
       () => {
         // The section stays hidden if the blog can't be reached.
-        this.blogPosts.set([]);
+        this.allBlogPosts.set([]);
         this.blogLoading.set(false);
       },
     );

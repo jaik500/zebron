@@ -77,11 +77,15 @@ export interface BlogPost {
   related: RelatedLink[];
   /** Public posts: the countries it is shown in (core/country codes, e.g. CM). Empty: every country. */
   countries: string[];
+  /** The language it is written in; empty: not set (shown in every language). */
+  language: BlogLanguage;
+  /** The id of the same article in another language (set on one of the two), or null. */
+  translationOf: string | null;
 }
 
 export type BlogPostDraft = Pick<
   BlogPost,
-  'title' | 'excerpt' | 'content' | 'topic' | 'cover' | 'coverImage' | 'coverImageAlt' | 'pinned' | 'related' | 'countries'
+  'title' | 'excerpt' | 'content' | 'topic' | 'cover' | 'coverImage' | 'coverImageAlt' | 'pinned' | 'related' | 'countries' | 'language' | 'translationOf'
 >;
 
 export interface BlogComment {
@@ -184,4 +188,48 @@ export const BLOG_VIDEO_MAX_BYTES = 50 * 1024 * 1024;
 /** A cover or inline image source the app will show: https or the site's /images/ folder. */
 export function isBlogImageSource(value: string | null | undefined): value is string {
   return !!value && /^(https:\/\/|\/images\/)\S+$/.test(value.trim());
+}
+
+// ---------------------------------------------------------------
+// Languages: one article, a French and an English post
+// ---------------------------------------------------------------
+
+export type BlogLanguage = 'en' | 'fr' | '';
+
+export const BLOG_LANGUAGES: { code: BlogLanguage; label: string }[] = [
+  { code: '', label: 'Not set' },
+  { code: 'en', label: 'English' },
+  { code: 'fr', label: 'French' },
+];
+
+/** A language read from Firestore ('en', 'fr' or ''). */
+export function blogLanguage(value: unknown): BlogLanguage {
+  return value === 'en' || value === 'fr' ? value : '';
+}
+
+/** Posts that are the same article: the id of the original (translationOf), or the post's own id. */
+export function translationGroup(post: Pick<BlogPost, 'id' | 'translationOf'>): string {
+  return post.translationOf || post.id;
+}
+
+/**
+ * Each article once, in the reader's language: a post in another language
+ * is left out when the same article exists in the reader's language. Posts
+ * without a language, and articles that have no version in the reader's
+ * language, stay. The order is kept.
+ */
+export function inReaderLanguage<T extends Pick<BlogPost, 'id' | 'translationOf' | 'language'>>(posts: readonly T[], language: string): T[] {
+  const available = new Set(posts.filter((post) => post.language === language).map(translationGroup));
+  return posts.filter((post) => !post.language || post.language === language || !available.has(translationGroup(post)));
+}
+
+/** The same article in another language among these posts, or null. */
+export function translationIn<T extends Pick<BlogPost, 'id' | 'translationOf' | 'language'>>(
+  post: Pick<BlogPost, 'id' | 'translationOf' | 'language'>,
+  posts: readonly T[],
+  language: string,
+): T | null {
+  if (!language || post.language === language) return null;
+  const group = translationGroup(post);
+  return posts.find((other) => other.id !== post.id && other.language === language && translationGroup(other) === group) ?? null;
 }

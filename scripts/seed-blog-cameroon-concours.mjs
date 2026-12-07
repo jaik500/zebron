@@ -100,6 +100,7 @@ const POSTS = [
   // ---------------- Medicine ----------------
   {
     id: "medical-school-entrance-exam-cameroon",
+    language: "en",
     title: "Getting into medical school in Cameroon: the national exam (ENAFM)",
     topic: "Education",
     cover: "teal",
@@ -146,6 +147,8 @@ ${MED_SOURCES}`,
   },
   {
     id: "concours-medecine-cameroun-enafm",
+    language: "fr",
+    translationOf: "medical-school-entrance-exam-cameroon",
     title: "Entrer en médecine au Cameroun : l'examen national (ENAFM)",
     topic: "Education",
     cover: "teal",
@@ -194,6 +197,7 @@ ${MED_SOURCES}`,
   // ---------------- ENAM ----------------
   {
     id: "enam-entrance-exam-cameroon",
+    language: "en",
     title: "The ENAM concours: conditions, file and calendar",
     topic: "Education",
     cover: "violet",
@@ -251,6 +255,8 @@ ${ENAM_SOURCES}`,
   },
   {
     id: "concours-enam-cameroun",
+    language: "fr",
+    translationOf: "enam-entrance-exam-cameroon",
     title: "Le concours de l'ENAM : conditions, dossier et calendrier",
     topic: "Education",
     cover: "violet",
@@ -310,6 +316,7 @@ ${ENAM_SOURCES}`,
   // ---------------- EMIA ----------------
   {
     id: "emia-entrance-exam-cameroon",
+    language: "en",
     title: "Becoming an officer: the EMIA concours in Yaoundé",
     topic: "Education",
     cover: "slate",
@@ -365,6 +372,8 @@ ${EMIA_SOURCES}`,
   },
   {
     id: "concours-emia-cameroun",
+    language: "fr",
+    translationOf: "emia-entrance-exam-cameroon",
     title: "Devenir officier : le concours de l'EMIA à Yaoundé",
     topic: "Education",
     cover: "slate",
@@ -422,6 +431,7 @@ ${EMIA_SOURCES}`,
   // ---------------- Overview ----------------
   {
     id: "competitive-entrance-exams-cameroon-guide",
+    language: "en",
     title: "Cameroon's major concours: calendar, conditions and application file",
     topic: "Education",
     cover: "sunrise",
@@ -488,6 +498,8 @@ ${OVERVIEW_SOURCES}`,
   },
   {
     id: "grands-concours-cameroun-calendrier-conditions-dossier",
+    language: "fr",
+    translationOf: "competitive-entrance-exams-cameroon-guide",
     title: "Les grands concours au Cameroun : calendrier, conditions, dossier",
     topic: "Education",
     cover: "sunrise",

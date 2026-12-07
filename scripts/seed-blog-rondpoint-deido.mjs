@@ -46,6 +46,7 @@ const SOURCES = `
 const POSTS = [
   {
     id: "rond-point-deido-la-nouvelle-liberte-douala",
+    language: "en",
     title: "Rond-point Deido and La Nouvelle Liberté: the giant made of scrap that became Douala's symbol",
     topic: "Stories",
     cover: "sunrise",
@@ -103,6 +104,8 @@ ${SOURCES}`,
   },
   {
     id: "rond-point-deido-la-nouvelle-liberte",
+    language: "fr",
+    translationOf: "rond-point-deido-la-nouvelle-liberte-douala",
     title: "Le rond-point Deido et la Nouvelle Liberté : le géant de ferraille devenu symbole de Douala",
     topic: "Stories",
     cover: "sunrise",

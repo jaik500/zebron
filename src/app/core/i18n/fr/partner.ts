@@ -736,4 +736,8 @@ export const FR_PARTNER: Readonly<Record<string, string>> = {
   "The deletion is cancelled.": "La suppression est annulée.",
   "Data deletion": "Suppression de données",
   "requested": "demandé",
+  "English": "Anglais",
+  "French": "Français",
+  "Same article in another language": "Même article dans une autre langue",
+  "Readers see the version in their language, with a link to the other.": "Les lecteurs voient la version dans leur langue, avec un lien vers l’autre.",
 };

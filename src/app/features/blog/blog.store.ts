@@ -18,7 +18,9 @@ import {
   BlogPost,
   BlogPostDraft,
   BlogReactionType,
+  blogLanguage,
   blogPostId,
+  inReaderLanguage,
   readingMinutes,
   sameBlogContext,
 } from './blog.model';
@@ -26,6 +28,7 @@ import { sanitizeRelated } from './related-links';
 import { BlogService } from './blog.service';
 import { CountryService } from '../../core/country/country.service';
 import { isCountryCode, shownInCountry } from '../../core/country/country';
+import { I18nService } from '../../core/i18n/i18n.service';
 
 /** What the editor's main button does. */
 export type BlogSaveAction = 'draft' | 'submit' | 'publish' | 'schedule';
@@ -120,9 +123,14 @@ export const BlogStore = signalStore(
 
   withComputed((store) => {
     // Public posts are shown in the countries they are set for (header country menu); none set: everywhere.
+    // An article written in French and in English shows once, in the reader's language.
     const country = inject(CountryService).country;
+    const language = inject(I18nService).language;
     const shown = computed(() =>
-      store.posts().filter((post) => post.section !== 'public' || shownInCountry(post.countries, country())),
+      inReaderLanguage(
+        store.posts().filter((post) => post.section !== 'public' || shownInCountry(post.countries, country())),
+        language(),
+      ),
     );
     return {
       /** Newest first, as loaded ("Latest posts"). */
@@ -442,6 +450,8 @@ export const BlogStore = signalStore(
               pinned: draft.pinned,
               related: sanitizeRelated(draft.related),
               countries: draft.countries.filter((code) => isCountryCode(code)),
+              language: blogLanguage(draft.language),
+              translationOf: draft.translationOf || null,
               readingMinutes: readingMinutes(draft.content),
               status,
               reviewNote: null,

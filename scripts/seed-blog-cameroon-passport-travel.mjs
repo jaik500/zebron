@@ -56,6 +56,7 @@ const POSTS = [
   // English first: the French post is published a second later, so it is the newer one and comes first.
   {
     id: "travelling-with-a-cameroonian-passport-2026",
+    language: "en",
     title: "Travelling with a Cameroonian passport: visas, passport and practical tips (December 2026)",
     topic: "Immigration",
     cover: "navy",
@@ -149,6 +150,8 @@ ${SOURCES}`,
   },
   {
     id: "voyager-avec-un-passeport-camerounais-2026",
+    language: "fr",
+    translationOf: "travelling-with-a-cameroonian-passport-2026",
     title: "Voyager avec un passeport camerounais : visas, passeport et conseils pratiques (décembre 2026)",
     topic: "Immigration",
     cover: "navy",

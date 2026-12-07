@@ -34,6 +34,8 @@ import {
   BlogCover,
   BlogPost,
   BlogPostDraft,
+  BLOG_LANGUAGES,
+  BlogLanguage,
   isBlogImageSource,
 } from '../blog.model';
 import { BlogService } from '../blog.service';
@@ -323,6 +325,26 @@ interface FormatTool {
                   </mat-form-field>
                 }
 
+                <!-- Language, and the same article in the other language: readers see one of the two. -->
+                <mat-form-field appearance="outline" class="zb-field zb-field--dense" subscriptSizing="dynamic">
+                  <mat-label>{{ 'Language' | t }}</mat-label>
+                  <mat-select [(ngModel)]="language" name="language">
+                    @for (option of blogLanguages; track option.code) {
+                      <mat-option [value]="option.code">{{ option.label | t }}</mat-option>
+                    }
+                  </mat-select>
+                </mat-form-field>
+                <mat-form-field appearance="outline" class="zb-field zb-field--dense" subscriptSizing="dynamic">
+                  <mat-label>{{ 'Same article in another language' | t }}</mat-label>
+                  <mat-select [(ngModel)]="translationOf" name="translationOf">
+                    <mat-option value="">{{ 'None' | t }}</mat-option>
+                    @for (option of translationOptions(); track option.id) {
+                      <mat-option [value]="option.id">{{ option.title }}</mat-option>
+                    }
+                  </mat-select>
+                  <mat-hint>{{ 'Readers see the version in their language, with a link to the other.' | t }}</mat-hint>
+                </mat-form-field>
+
                 @if (canPublish()) {
                   <div class="mb-3 space-y-2" role="radiogroup" [attr.aria-label]="'When to publish' | t">
                     <label class="flex items-center gap-2 text-sm">
@@ -461,6 +483,11 @@ export class BlogEditorComponent implements OnInit {
   protected topic = this.topics[0];
   protected pinned = false;
   protected countries: string[] = [];
+  protected language: BlogLanguage = '';
+  protected translationOf = '';
+  protected readonly blogLanguages = BLOG_LANGUAGES;
+  /** Published posts of this section that can be the other-language version. */
+  protected readonly translationOptions = signal<{ id: string; title: string }[]>([]);
   protected readonly zebronCountries = ZEBRON_COUNTRIES;
   protected related: RelatedLink[] = [];
   protected when: 'now' | 'later' = 'now';
@@ -498,6 +525,12 @@ export class BlogEditorComponent implements OnInit {
 
   async ngOnInit(): Promise<void> {
     this.store.setContext(this.context);
+    void this.blog
+      .listPublished(this.context)
+      .then((posts) =>
+        this.translationOptions.set(posts.filter((post) => post.id !== this.postId).map((post) => ({ id: post.id, title: post.title }))),
+      )
+      .catch(() => this.translationOptions.set([]));
 
     if (!this.postId) {
       return;
@@ -520,6 +553,8 @@ export class BlogEditorComponent implements OnInit {
     this.topic = post.topic || this.topics[0];
     this.pinned = post.pinned;
     this.countries = [...post.countries];
+    this.language = post.language;
+    this.translationOf = post.translationOf ?? '';
     this.related = post.related;
     this.cover.set(post.cover);
     this.coverImage.set(post.coverImage ?? '');
@@ -577,6 +612,8 @@ export class BlogEditorComponent implements OnInit {
       pinned: this.canPublish() ? this.pinned : (this.existing()?.pinned ?? false),
       related: this.related,
       countries: this.context.section === 'public' ? this.countries : [],
+      language: this.language,
+      translationOf: this.translationOf || null,
     };
 
     const id = await this.store.savePost(this.postId, draft, action, scheduledFor);

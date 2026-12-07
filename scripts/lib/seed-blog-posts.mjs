@@ -96,6 +96,8 @@ export async function seedBlogPosts(posts) {
       authorName: "Zebron Editorial Team",
       related: post.related ?? [],
       countries: post.countries ?? [],
+      ...(post.language ? { language: post.language } : {}),
+      ...(post.translationOf ? { translationOf: post.translationOf } : {}),
       updatedAt: FieldValue.serverTimestamp(),
       publishedAt: DRAFT ? null : keptDate ?? Timestamp.fromMillis(now + index * 1000),
       publishAt: null,
