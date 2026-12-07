@@ -1877,5 +1877,7 @@ export class UserProfileComponent implements OnInit {
 
 /** Profile tabs a link can open with ?tab=…; anything else opens Personal Info. */
 function initialTab(value: string | null): 'personal' | 'learning' | 'followers' | 'following' | 'organizations' | 'settings' {
-  return value === 'learning' || value === 'settings' || value === 'organizations' ? value : 'personal';
+  return value === 'learning' || value === 'settings' || value === 'organizations' || value === 'followers' || value === 'following'
+    ? value
+    : 'personal';
 }

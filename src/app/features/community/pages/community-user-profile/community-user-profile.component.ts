@@ -46,7 +46,7 @@ import { AuthService } from '../../../../core/services/auth.service';
          Phones: the profile card runs edge to edge (no side margin,
          border or rounding); from sm up it is a rounded card. -->
     <main
-      class="mx-auto mt-16 max-w-5xl pb-2 sm:px-6 sm:py-4"
+      class="mx-auto mt-15 max-w-5xl pb-2 sm:px-6 sm:py-3"
     >
 
       <!-- =========================================================
@@ -221,7 +221,7 @@ import { AuthService } from '../../../../core/services/auth.service';
                Profile header
                ======================================================= -->
           <div
-            class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] px-3 py-3 text-white sm:px-5 sm:py-4"
+            class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] px-3 py-2 text-white sm:px-5 sm:py-3"
           >
 
             <!-- One row at every width: on phones the buttons show only
@@ -260,14 +260,8 @@ import { AuthService } from '../../../../core/services/auth.service';
                   class="min-w-0"
                 >
 
-                  <p
-                    class="hidden text-[11px] font-semibold uppercase tracking-wide text-white/75 sm:block"
-                  >
-                    Community member
-                  </p>
-
                   <h1
-                    class="truncate text-lg font-bold tracking-tight sm:mt-0.5 sm:text-2xl"
+                    class="truncate text-lg font-bold tracking-tight sm:text-2xl"
                   >
                     {{ communityUserName(communityUser) }}
                   </h1>
@@ -299,8 +293,9 @@ import { AuthService } from '../../../../core/services/auth.service';
 
 
               <!-- =================================================
-                   Follow action
+                   Follow action, with "Community member" under it
                    ================================================= -->
+              <div class="flex shrink-0 flex-col items-end gap-1.5">
               @if (!isCurrentUser(communityUser.id)) {
 
                 <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
@@ -379,6 +374,11 @@ import { AuthService } from '../../../../core/services/auth.service';
 
               }
 
+                <p class="hidden text-[11px] font-semibold uppercase tracking-wide text-white/75 sm:block">
+                  Community member
+                </p>
+              </div>
+
             </div>
 
           </div>
@@ -396,38 +396,26 @@ import { AuthService } from '../../../../core/services/auth.service';
                    border-gray-200"
           >
 
-            <div
-              class="px-3 py-2 text-center"
-            >
-              <p
-                class="text-lg font-bold leading-6 text-[#032D42]"
-              >
-                {{ followCounts()?.followers ?? '–' }}
-              </p>
-
-              <p
-                class="text-[11px] font-semibold uppercase tracking-wide text-gray-500"
-              >
-                Followers
-              </p>
-            </div>
-
-
-            <div
-              class="px-3 py-2 text-center"
-            >
-              <p
-                class="text-lg font-bold leading-6 text-[#032D42]"
-              >
-                {{ followCounts()?.following ?? '–' }}
-              </p>
-
-              <p
-                class="text-[11px] font-semibold uppercase tracking-wide text-gray-500"
-              >
-                Following
-              </p>
-            </div>
+            <!-- The owner opens the lists on My Profile (/profile?tab=…);
+                 other members see the numbers only. -->
+            @for (count of followStats; track count.tab) {
+              @if (isCurrentUser(communityUser.id)) {
+                <a
+                  routerLink="/profile"
+                  [queryParams]="{ tab: count.tab }"
+                  class="block px-3 py-2 text-center transition hover:bg-[#F3FAFA] focus:outline-none focus-visible:bg-[#F3FAFA]"
+                  [attr.aria-label]="'See your ' + count.label.toLowerCase()"
+                >
+                  <span class="block text-lg font-bold leading-6 text-[#007979]">{{ followCount(count.tab) }}</span>
+                  <span class="block text-[11px] font-semibold uppercase tracking-wide text-gray-500">{{ count.label }}</span>
+                </a>
+              } @else {
+                <div class="px-3 py-2 text-center">
+                  <p class="text-lg font-bold leading-6 text-[#032D42]">{{ followCount(count.tab) }}</p>
+                  <p class="text-[11px] font-semibold uppercase tracking-wide text-gray-500">{{ count.label }}</p>
+                </div>
+              }
+            }
 
           </div>
 
@@ -590,6 +578,15 @@ export class CommunityUserProfileComponent implements OnInit {
   // =============================================================
   // Current follow state
   // =============================================================
+
+  protected readonly followStats = [
+    { tab: 'followers' as const, label: 'Followers' },
+    { tab: 'following' as const, label: 'Following' },
+  ];
+
+  protected followCount(tab: 'followers' | 'following'): number | string {
+    return this.followCounts()?.[tab] ?? '–';
+  }
 
   protected readonly isFollowing =
     signal(false);
