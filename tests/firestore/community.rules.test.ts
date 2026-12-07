@@ -489,6 +489,21 @@ describe('Zebron Firestore Security Rules - Community', () => {
       await assertSucceeds(setDoc(doc(db(MEMBER), 'communityConversations/c1'), conversation([MEMBER, OUTSIDER])));
     });
 
+    // Restricted Network: restricted members (token claim networkRestricted)
+    // do not start chats with each other; everyone else is unaffected.
+    it('a restricted member does not start a chat with another restricted member', async () => {
+      await testEnv.withSecurityRulesDisabled(async (context) => {
+        const store = context.firestore();
+        await setDoc(doc(store, `communityProfiles/${OUTSIDER}`), { displayName: OUTSIDER, directory: { restricted: true } });
+        await setDoc(doc(store, `communityProfiles/${MANAGER}`), { displayName: MANAGER, directory: { restricted: false } });
+      });
+      const restricted = testEnv.authenticatedContext(MEMBER, { networkRestricted: true }).firestore();
+      await assertFails(setDoc(doc(restricted, 'communityConversations/c1'), conversation([MEMBER, OUTSIDER])));
+      await assertSucceeds(setDoc(doc(restricted, 'communityConversations/c2'), conversation([MEMBER, MANAGER])));
+      // Not restricted: may start a chat with a restricted member.
+      await assertSucceeds(setDoc(doc(db(MANAGER), 'communityConversations/c3'), conversation([MANAGER, OUTSIDER])));
+    });
+
     it('denies conversations that exclude you or have more than two people', async () => {
       await assertFails(setDoc(doc(db(MEMBER), 'communityConversations/c1'), conversation([OUTSIDER, MANAGER])));
       await assertFails(setDoc(doc(db(MEMBER), 'communityConversations/c1'), conversation([MEMBER, OUTSIDER, MANAGER])));

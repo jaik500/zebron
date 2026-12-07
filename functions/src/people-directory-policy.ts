@@ -171,7 +171,7 @@ export function sameEntry(stored: unknown, entry: DirectoryEntry): boolean {
     old.city === entry.city &&
     old.jobs === entry.jobs &&
     old.freelance === entry.freelance &&
-    (old.restricted === true) === entry.restricted &&
+    old.restricted === entry.restricted &&
     JSON.stringify(old.words) === JSON.stringify(entry.words) &&
     JSON.stringify(old.skills) === JSON.stringify(entry.skills);
 }

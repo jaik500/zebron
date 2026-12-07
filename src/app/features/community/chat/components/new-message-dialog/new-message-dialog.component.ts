@@ -190,11 +190,12 @@ export class NewMessageDialogComponent implements OnInit {
     const run = ++this.searchRun;
     const uid = firebaseAuth.currentUser?.uid;
     const variants = [...new Set([text, text.charAt(0).toUpperCase() + text.slice(1), text.toLowerCase()])];
+    const restriction = await this.userService.restrictionFilter();
     try {
       const snapshots = await Promise.all(
         variants.map((prefix) =>
           getDocs(
-            query(collection(firestore, 'communityProfiles'), orderBy('displayName'), startAt(prefix), endAt(prefix + ''), limit(20)),
+            query(collection(firestore, 'communityProfiles'), ...restriction, orderBy('displayName'), startAt(prefix), endAt(prefix + ''), limit(20)),
           ),
         ),
       );

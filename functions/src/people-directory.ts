@@ -1,5 +1,6 @@
 import "./firebase-admin";
 
+import {getAuth} from "firebase-admin/auth";
 import {FieldPath, FieldValue, getFirestore} from "firebase-admin/firestore";
 import * as logger from "firebase-functions/logger";
 import {HttpsError, onCall} from "firebase-functions/v2/https";
@@ -152,6 +153,18 @@ export const setNetworkRestriction = onCall(async (request) => {
     restricted,
     updatedAt: FieldValue.serverTimestamp(),
     updatedBy: request.auth?.uid ?? "",
+  });
+  // The token claim the security rules read (firestore.rules,
+  // communityProfiles and canStartChatWith); other claims are kept.
+  const auth = getAuth();
+  const claims = {...((await auth.getUser(userId)).customClaims ?? {})};
+  if (restricted) claims.networkRestricted = true;
+  else delete claims.networkRestricted;
+  await auth.setCustomUserClaims(userId, claims);
+  // Tells the member's signed-in app to refresh its token now.
+  await db.doc(`userClaims/${userId}`).set({
+    updatedAt: FieldValue.serverTimestamp(),
+    reason: "network-restriction",
   });
   const profile = db.doc(`communityProfiles/${userId}`);
   const snapshot = await profile.get();

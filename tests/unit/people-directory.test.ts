@@ -114,11 +114,11 @@ describe('People directory', () => {
     expect(hiddenFromViewer(true, 'me', { id: 'other', directory: regular })).toBe(false);
     expect(hiddenFromViewer(false, 'me', { id: 'other', directory: restricted })).toBe(false);
     expect(hiddenFromViewer(true, 'me', { id: 'other', directory: null })).toBe(false);
-    // The server keeps the flag, and an old entry without it counts as not restricted.
+    // The server keeps the flag; an old entry without it is written again, so queries can filter on it.
     expect(directoryEntry(profile, true).restricted).toBe(true);
     expect(directoryEntry(profile).restricted).toBe(false);
     const { restricted: _flag, ...old } = directoryEntry(profile);
-    expect(sameEntry(old, directoryEntry(profile))).toBe(true);
+    expect(sameEntry(old, directoryEntry(profile))).toBe(false); // written once with restricted: false
     expect(sameEntry(old, directoryEntry(profile, true))).toBe(false);
   });
 });

@@ -69,7 +69,14 @@ export class CommunityUserService {
       id,
     );
 
-    const snapshot = await getDoc(profileRef);
+    let snapshot;
+    try {
+      snapshot = await getDoc(profileRef);
+    } catch (error) {
+      // Restricted Network: another restricted member's profile is refused.
+      if ((error as { code?: string })?.code === 'permission-denied') return null;
+      throw error;
+    }
 
     if (!snapshot.exists()) {
       return null;
@@ -306,7 +313,7 @@ export class CommunityUserService {
     pageSize = 24,
   ): Promise<PeoplePage> {
     const plan = searchPlan(filters.text);
-    const constraints: QueryConstraint[] = [where('directory.listed', '==', true)];
+    const constraints: QueryConstraint[] = [where('directory.listed', '==', true), ...(await this.restrictionFilter())];
     if (filters.country) constraints.push(where('directory.country', '==', filters.country));
     if (filters.freelance) constraints.push(where('directory.freelance', '==', true));
     if (filters.jobs) constraints.push(where('directory.jobs', '==', true));
@@ -342,7 +349,13 @@ export class CommunityUserService {
 
   private async listPeople(filters: QueryConstraint[], max: number): Promise<CommunityUser[]> {
     const snapshot = await getDocs(
-      query(collection(firestore, this.profilesCollection), where('directory.listed', '==', true), ...filters, limit(max)),
+      query(
+        collection(firestore, this.profilesCollection),
+        where('directory.listed', '==', true),
+        ...(await this.restrictionFilter()),
+        ...filters,
+        limit(max),
+      ),
     );
     const viewer = await this.viewerRestriction();
     return snapshot.docs
@@ -354,24 +367,26 @@ export class CommunityUserService {
   // RESTRICTED NETWORK
   // =============================================================
 
-  private viewerCache: { id: string; restricted: Promise<boolean> } | null = null;
-
   /**
-   * Whether the signed-in member is in the Restricted Network (their own
-   * profile's directory.restricted), read once per member.
+   * Whether the signed-in member is in the Restricted Network: the token
+   * claim networkRestricted, which the security rules read too (the app
+   * refreshes the token when an administrator changes it, userClaims).
    */
   async viewerRestriction(): Promise<{ id: string; restricted: boolean }> {
-    const id = firebaseAuth.currentUser?.uid ?? '';
-    if (!id) return { id, restricted: false };
-    if (this.viewerCache?.id !== id) {
-      this.viewerCache = {
-        id,
-        restricted: getDoc(doc(firestore, this.profilesCollection, id))
-          .then((snapshot) => readDirectoryEntry(snapshot.data()?.['directory'])?.restricted === true)
-          .catch(() => false),
-      };
+    const user = firebaseAuth.currentUser;
+    if (!user) return { id: '', restricted: false };
+    try {
+      const token = await user.getIdTokenResult();
+      return { id: user.uid, restricted: token.claims['networkRestricted'] === true };
+    } catch {
+      return { id: user.uid, restricted: false };
     }
-    return { id, restricted: await this.viewerCache.restricted };
+  }
+
+  /** The filter a restricted member's profile queries need (the rules require it). */
+  async restrictionFilter(): Promise<QueryConstraint[]> {
+    const viewer = await this.viewerRestriction();
+    return viewer.restricted ? [where('directory.restricted', '==', false)] : [];
   }
 
   /**
@@ -392,7 +407,6 @@ export class CommunityUserService {
   /** Platform administrators: put a member in the Restricted Network or take them out. */
   async setNetworkRestriction(userId: string, restricted: boolean): Promise<void> {
     await httpsCallable(firebaseFunctions, 'setNetworkRestriction')({ userId, restricted });
-    if (this.viewerCache?.id === userId) this.viewerCache = null;
   }
 
 

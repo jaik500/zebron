@@ -7,7 +7,7 @@ import {
   RulesTestEnvironment,
 } from '@firebase/rules-unit-testing';
 
-import { doc, getDoc, serverTimestamp, setDoc, updateDoc } from 'firebase/firestore';
+import { collection, doc, getDoc, getDocs, query, serverTimestamp, setDoc, updateDoc, where } from 'firebase/firestore';
 
 import fs from 'node:fs';
 
@@ -157,5 +157,51 @@ describe('Zebron Firestore Security Rules - community profiles', () => {
     await seed();
     await assertSucceeds(getDoc(doc(testEnv.authenticatedContext(OTHER).firestore(), PATH)));
     await assertFails(getDoc(doc(testEnv.unauthenticatedContext().firestore(), PATH)));
+  });
+
+  // Restricted Network: members an administrator restricts (token claim
+  // networkRestricted, setNetworkRestriction) do not read each other.
+  describe('Restricted Network', () => {
+    const RESTRICTED = 'restricted-a';
+    const RESTRICTED_OTHER = 'restricted-b';
+    const REGULAR = 'regular-c';
+    const claims = { networkRestricted: true };
+
+    async function seedNetwork(): Promise<void> {
+      await testEnv.withSecurityRulesDisabled(async (context) => {
+        const db = context.firestore();
+        for (const [uid, restricted] of [[RESTRICTED, true], [RESTRICTED_OTHER, true], [REGULAR, false]] as const) {
+          await setDoc(doc(db, `communityProfiles/${uid}`), {
+            displayName: uid,
+            directory: { ...directory, restricted },
+            createdAt: serverTimestamp(),
+            updatedAt: serverTimestamp(),
+          });
+        }
+      });
+    }
+
+    it('a restricted member does not read another restricted member', async () => {
+      await seedNetwork();
+      const db = testEnv.authenticatedContext(RESTRICTED, claims).firestore();
+      await assertFails(getDoc(doc(db, `communityProfiles/${RESTRICTED_OTHER}`)));
+      await assertSucceeds(getDoc(doc(db, `communityProfiles/${REGULAR}`)));
+      await assertSucceeds(getDoc(doc(db, `communityProfiles/${RESTRICTED}`)));
+    });
+
+    it('a restricted member lists profiles only without restricted members', async () => {
+      await seedNetwork();
+      const db = testEnv.authenticatedContext(RESTRICTED, claims).firestore();
+      const profiles = collection(db, 'communityProfiles');
+      await assertSucceeds(getDocs(query(profiles, where('directory.restricted', '==', false))));
+      await assertFails(getDocs(query(profiles, where('directory.listed', '==', true))));
+    });
+
+    it('everyone else still reads and lists restricted members', async () => {
+      await seedNetwork();
+      const db = testEnv.authenticatedContext(REGULAR).firestore();
+      await assertSucceeds(getDoc(doc(db, `communityProfiles/${RESTRICTED}`)));
+      await assertSucceeds(getDocs(query(collection(db, 'communityProfiles'), where('directory.listed', '==', true))));
+    });
   });
 });

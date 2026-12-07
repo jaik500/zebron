@@ -1595,7 +1595,14 @@ service cloud.firestore {
       }
 
       // Community profiles are visible to authenticated users only.
-      allow get, list: if isAuthenticated();
+      // Restricted Network: a restricted member (token claim
+      // networkRestricted, set by setNetworkRestriction) does not read other
+      // restricted members' profiles; their queries filter
+      // directory.restricted == false.
+      allow get, list: if isAuthenticated()
+        && (request.auth.token.get("networkRestricted", false) != true
+          || userId == request.auth.uid
+          || resource.data.directory.restricted != true);
 
       // A user may create only their own public profile, and only with
       // the approved public fields. Roles, email, and private fields are
@@ -3553,6 +3560,9 @@ service cloud.firestore {
         let settings = exists(settingsPath) ? get(settingsPath).data : {};
         let allowFrom = settings.get("allowFrom", "everyone");
         return !(request.auth.uid in settings.get("blocked", []))
+          // Restricted Network: restricted members do not message each other.
+          && (request.auth.token.get("networkRestricted", false) != true
+            || get(/databases/$(database)/documents/communityProfiles/$(otherId)).data.get("directory", {}).get("restricted", false) != true)
           && (
             allowFrom == "everyone"
             || (

@@ -1107,7 +1107,10 @@ return data.keys().hasOnly([
 && data.get("photoUrl", "") is string
 && validProfessional(data);
 }
-allow get, list: if isAuthenticated();
+allow get, list: if isAuthenticated()
+&& (request.auth.token.get("networkRestricted", false) != true
+|| userId == request.auth.uid
+|| resource.data.directory.restricted != true);
 allow create: if isCurrentUser(userId)
 && validCommunityProfile(request.resource.data)
 && !("directory" in request.resource.data)
@@ -2573,6 +2576,8 @@ let settingsPath = /databases/$(database)/documents/chatSettings/$(otherId);
 let settings = exists(settingsPath) ? get(settingsPath).data : {};
 let allowFrom = settings.get("allowFrom", "everyone");
 return !(request.auth.uid in settings.get("blocked", []))
+&& (request.auth.token.get("networkRestricted", false) != true
+|| get(/databases/$(database)/documents/communityProfiles/$(otherId)).data.get("directory", {}).get("restricted", false) != true)
 && (
 allowFrom == "everyone"
 || (
