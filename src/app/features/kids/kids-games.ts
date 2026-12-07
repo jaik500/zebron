@@ -10,8 +10,10 @@
  * kept in localStorage only (PROGRESS_KEY).
  */
 
+import { formatMoney } from '../../core/country/money';
+
 export type KidsLanguage = 'fr' | 'en';
-export type KidsGameKey = 'count' | 'letters' | 'cameroon';
+export type KidsGameKey = 'count' | 'letters' | 'cameroon' | 'market';
 export type KidsAges = '4-7' | '8-12';
 /** Where the games are opened: /kids (site language) or /cm/jeux (French first). */
 export type KidsArea = 'kids' | 'cm';
@@ -33,6 +35,7 @@ export const KIDS_GAMES: readonly KidsGame[] = [
   { key: 'count', slugEn: 'count', slugFr: 'compter', ages: '4-7', emoji: '🥭' },
   { key: 'letters', slugEn: 'letters', slugFr: 'lettres', ages: '4-7', emoji: '🔤' },
   { key: 'cameroon', slugEn: 'cameroon', slugFr: 'cameroun', ages: '8-12', emoji: '🗺️' },
+  { key: 'market', slugEn: 'market', slugFr: 'marche', ages: '8-12', emoji: '🧺' },
 ];
 
 /** Questions in one game. */
@@ -47,6 +50,8 @@ export interface KidsRound {
   /** The picture (an emoji), shown `pictureCount` times (counting) or once. */
   picture: string;
   pictureCount: number;
+  /** Several different pictures side by side (market game); replaces `picture`. */
+  pictures?: string[];
   /** Text alternative for the picture (screen readers). */
   pictureLabel: string;
   /** A word shown under the picture (letters game: first letter hidden). */
@@ -342,7 +347,118 @@ export function makeRounds(key: KidsGameKey, language: KidsLanguage, random: Ran
       return makeLetterRounds(language, random);
     case 'cameroon':
       return makeCameroonRounds(language, random);
+    case 'market':
+      return makeMarketRounds(language, random);
   }
+}
+
+// ---------------------------------------------------------------------------
+// Game 4: At the market, sums in FCFA (8–12)
+// ---------------------------------------------------------------------------
+
+/** Every price, total and change is a multiple of this (FCFA has no cents). */
+export const MARKET_STEP = 25;
+/** Coins and banknotes the child pays with (500 is a coin). */
+export const MARKET_NOTES = [500, 1000, 2000, 5000] as const;
+
+/** Market goods with realistic prices in FCFA (all multiples of 25). */
+export const MARKET_ITEMS: { key: string; emoji: string; fr: string; en: string; prices: number[] }[] = [
+  { key: 'plantains', emoji: '🍌', fr: 'des plantains', en: 'some plantains', prices: [200, 250, 300, 500] },
+  { key: 'tomatoes', emoji: '🍅', fr: 'un tas de tomates', en: 'a pile of tomatoes', prices: [100, 150, 200, 250] },
+  { key: 'bread', emoji: '🥖', fr: 'un pain', en: 'a loaf of bread', prices: [125, 150, 200, 250] },
+  { key: 'beignets', emoji: '🍩', fr: 'des beignets', en: 'some beignets', prices: [50, 100, 150, 200] },
+  { key: 'avocado', emoji: '🥑', fr: 'un avocat', en: 'an avocado', prices: [100, 150, 200, 250] },
+  { key: 'fish', emoji: '🐟', fr: 'un poisson', en: 'a fish', prices: [500, 750, 1000] },
+  { key: 'egg', emoji: '🥚', fr: 'un œuf', en: 'an egg', prices: [75, 100] },
+  { key: 'peanuts', emoji: '🥜', fr: 'des arachides', en: 'some peanuts', prices: [50, 100, 150] },
+];
+
+export type MarketLevel = 'sum2' | 'change2' | 'change3';
+
+/** The level of each of the 10 questions: easy first (two items), then change, then three items and change. */
+export const MARKET_LEVELS: readonly MarketLevel[] = [
+  'sum2', 'sum2', 'sum2', 'sum2', 'change2', 'change2', 'change2', 'change3', 'change3', 'change3',
+];
+
+/** One market question, in numbers. */
+export interface MarketQuestion {
+  level: MarketLevel;
+  items: { key: string; price: number }[];
+  total: number;
+  /** The coin or note given (change questions only). */
+  paid?: number;
+  /** What the child must find: the total, or the change. */
+  answer: number;
+  choices: number[];
+}
+
+/** Wrong answers close to the right one: multiples of 25, never negative (never 0 for a total). */
+export function marketChoices(answer: number, allowZero: boolean, random: Random): number[] {
+  const near = [-100, -50, -25, 25, 50, 100]
+    .map((step) => answer + step)
+    .filter((value) => (allowZero ? value >= 0 : value > 0));
+  const wrong = pickDistinct(near, CHOICES_PER_ROUND - 1, random);
+  return shuffle([answer, ...wrong], random);
+}
+
+export function makeMarketQuestion(level: MarketLevel, random: Random): MarketQuestion {
+  const count = level === 'change3' ? 3 : 2;
+  const items = pickDistinct(MARKET_ITEMS, count, random).map((item) => ({
+    key: item.key,
+    price: item.prices[Math.floor(random() * item.prices.length)],
+  }));
+  const total = items.reduce((sum, item) => sum + item.price, 0);
+  if (level === 'sum2') {
+    return { level, items, total, answer: total, choices: marketChoices(total, false, random) };
+  }
+  // The smallest coin or note above the total, sometimes the next one up.
+  const above = MARKET_NOTES.filter((note) => note > total);
+  const paid = above[Math.min(above.length - 1, random() < 0.7 ? 0 : 1)] ?? MARKET_NOTES[MARKET_NOTES.length - 1];
+  const change = paid - total;
+  return { level, items, total, paid, answer: change, choices: marketChoices(change, true, random) };
+}
+
+/** "A", "A et B", "A, B et C". */
+function listWords(words: string[], and: string): string {
+  return words.length <= 1 ? words.join('') : `${words.slice(0, -1).join(', ')} ${and} ${words[words.length - 1]}`;
+}
+
+export function makeMarketRounds(language: KidsLanguage, random: Random): KidsRound[] {
+  const money = (amount: number) => formatMoney(amount, 'XAF', language);
+  return MARKET_LEVELS.map((level) => {
+    const question = makeMarketQuestion(level, random);
+    const goods = question.items.map((entry) => {
+      const item = MARKET_ITEMS.find((candidate) => candidate.key === entry.key)!;
+      return { item, price: entry.price };
+    });
+    const bought = listWords(
+      goods.map(({ item, price }) => `${language === 'fr' ? item.fr : item.en} (${money(price)})`),
+      language === 'fr' ? 'et' : 'and',
+    );
+    let prompt: string;
+    if (question.paid === undefined) {
+      prompt = language === 'fr' ? `Tu achètes ${bought}. Combien payes-tu ?` : `You buy ${bought}. How much do you pay?`;
+    } else {
+      const coin = question.paid === 500;
+      const given =
+        language === 'fr'
+          ? `${coin ? 'une pièce' : 'un billet'} de ${money(question.paid)}`
+          : `a ${money(question.paid)} ${coin ? 'coin' : 'note'}`;
+      prompt =
+        language === 'fr'
+          ? `Tu achètes ${bought}. Tu paies avec ${given}. Combien de monnaie te rend-on ?`
+          : `You buy ${bought}. You pay with ${given}. How much change do you get?`;
+    }
+    return {
+      prompt,
+      picture: goods[0].item.emoji,
+      pictures: goods.map(({ item }) => item.emoji),
+      pictureCount: 1,
+      pictureLabel: goods.map(({ item }) => (language === 'fr' ? item.fr : item.en)).join(', '),
+      choices: question.choices.map(money),
+      answer: money(question.answer),
+    };
+  });
 }
 
 // ---------------------------------------------------------------------------

@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import { formatMoney } from '../../src/app/core/country/money';
 import {
   CAMEROON_FACTS,
   CAMEROON_REGIONS,
@@ -9,6 +10,10 @@ import {
   KidsGameKey,
   KidsStorage,
   LETTER_WORDS,
+  MARKET_ITEMS,
+  MARKET_LEVELS,
+  MARKET_NOTES,
+  MARKET_STEP,
   PROGRESS_KEY,
   REGION_ROUNDS,
   ROUNDS_PER_GAME,
@@ -19,7 +24,9 @@ import {
   hideFirstLetter,
   isKidsRoute,
   kidsLanguage,
+  makeMarketQuestion,
   makeRounds,
+  marketChoices,
   readProgress,
   recordScore,
   shuffle,
@@ -51,7 +58,7 @@ function memoryStorage(initial: Record<string, string> = {}): KidsStorage & { da
   };
 }
 
-const KEYS: KidsGameKey[] = ['count', 'letters', 'cameroon'];
+const KEYS: KidsGameKey[] = ['count', 'letters', 'cameroon', 'market'];
 
 /** Zebron Kids games (/kids, /cm/jeux): rounds, addresses and on-device progress. */
 describe('Kids games', () => {
@@ -177,6 +184,71 @@ describe('Kids games', () => {
       }
       expect(prompts).toContain('Quelle ville est la capitale de la région du Littoral ?');
       expect(prompts).toContain('Quelle ville est la capitale de la région de l’Extrême-Nord ?');
+    });
+  });
+
+  describe('At the market (FCFA)', () => {
+    it('prices every item in multiples of 25 FCFA', () => {
+      for (const item of MARKET_ITEMS) {
+        for (const price of item.prices) {
+          expect(price % MARKET_STEP).toBe(0);
+          expect(price).toBeGreaterThan(0);
+        }
+      }
+    });
+
+    it('starts with two-item sums, then change, then three items and change', () => {
+      expect(MARKET_LEVELS).toHaveLength(ROUNDS_PER_GAME);
+      expect(MARKET_LEVELS[0]).toBe('sum2');
+      expect(MARKET_LEVELS[ROUNDS_PER_GAME - 1]).toBe('change3');
+    });
+
+    it('adds up correctly, gives change that is never negative, all in multiples of 25', () => {
+      for (const level of ['sum2', 'change2', 'change3'] as const) {
+        for (let seed = 1; seed <= 300; seed++) {
+          const q = makeMarketQuestion(level, seeded(seed));
+          expect(q.items).toHaveLength(level === 'change3' ? 3 : 2);
+          expect(new Set(q.items.map((i) => i.key)).size).toBe(q.items.length);
+          expect(q.total).toBe(q.items.reduce((sum, i) => sum + i.price, 0));
+          if (level === 'sum2') {
+            expect(q.paid).toBeUndefined();
+            expect(q.answer).toBe(q.total);
+          } else {
+            expect(MARKET_NOTES).toContain(q.paid);
+            expect(q.paid!).toBeGreaterThan(q.total);
+            expect(q.answer).toBe(q.paid! - q.total);
+            expect(q.answer).toBeGreaterThan(0);
+          }
+          expect(q.choices).toContain(q.answer);
+          expect(new Set(q.choices).size).toBe(3);
+          for (const value of [q.total, q.answer, ...q.choices, ...q.items.map((i) => i.price)]) {
+            expect(value % MARKET_STEP).toBe(0);
+            expect(value).toBeGreaterThanOrEqual(0);
+          }
+        }
+      }
+    });
+
+    it('never offers a negative amount, and no zero for a total', () => {
+      expect(Math.min(...marketChoices(25, true, seeded(1)))).toBeGreaterThanOrEqual(0);
+      for (let seed = 1; seed <= 50; seed++) {
+        expect(marketChoices(50, false, seeded(seed)).every((v) => v > 0)).toBe(true);
+        expect(marketChoices(25, true, seeded(seed)).every((v) => v >= 0)).toBe(true);
+      }
+    });
+
+    it('shows amounts with the site’s FCFA format in each language', () => {
+      const fr = makeRounds('market', 'fr', seeded(4));
+      const en = makeRounds('market', 'en', seeded(4));
+      expect(fr[0].prompt).toMatch(/^Tu achètes .+ et .+\. Combien payes-tu \?$/);
+      expect(en[0].prompt).toMatch(/^You buy .+ and .+\. How much do you pay\?$/);
+      expect(fr[9].prompt).toMatch(/Combien de monnaie te rend-on \?$/);
+      expect(en[9].prompt).toMatch(/How much change do you get\?$/);
+      for (const round of fr) expect(round.answer).toMatch(/^[\d\u202f\u00a0 ]+FCFA$/);
+      for (const round of en) expect(round.answer).toMatch(/^FCFA[\u00a0 ][\d,]+$/);
+      expect(formatMoney(1500, 'XAF', 'fr')).toBe('1\u202f500\u00a0FCFA');
+      expect(fr[0].pictures).toHaveLength(2);
+      expect(fr[9].pictures).toHaveLength(3);
     });
   });
 

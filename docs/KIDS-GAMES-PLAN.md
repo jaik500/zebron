@@ -1,6 +1,6 @@
 # Zebron Kids: educational games plan
 
-- **Status:** first version live on staging (3 games). Written 6 December 2026.
+- **Status:** on staging with 4 games (Market sums added 6 December 2026). Written 6 December 2026.
 - **Owner decisions pending:** see "Open questions" at the end. Everything
   else below is a default chosen while the owner was away; change it freely.
 
@@ -41,9 +41,9 @@ Each game card shows its age band. Nothing asks the child's age.
 | Address | What |
 | --- | --- |
 | `/kids` | Games landing page (site language) |
-| `/kids/<game>` | A game, English address (`count`, `letters`, `cameroon`) |
+| `/kids/<game>` | A game, English address (`count`, `letters`, `cameroon`, `market`) |
 | `/cm/jeux` | Same landing page, French first, for Cameroon |
-| `/cm/jeux/<jeu>` | A game, French address (`compter`, `lettres`, `cameroun`) |
+| `/cm/jeux/<jeu>` | A game, French address (`compter`, `lettres`, `cameroun`, `marche`) |
 | `/jeux`, `/games` | Redirect to `/cm/jeux` and `/kids` |
 
 Linked from the global home page (a band under "Explore Zebron"), the Cameroon
@@ -107,7 +107,7 @@ taken from any existing game.
 | 1 | **Compte les fruits / Count the fruit**: how many mangoes, bananas, avocados…? Tap the number. | 4–7 | Numbers | **Built** |
 | 2 | **La première lettre / First letter**: a picture and its word with the first letter hidden; tap the letter. | 4–7 | Letters | **Built** |
 | 3 | **Tour du Cameroun / Cameroon tour**: the 10 regions and their capitals, the flag, the languages, Mount Cameroon. | 8–12 | Geography and culture | **Built** |
-| 4 | **Au marché / At the market**: add and take away with FCFA coins and dollar coins at a market stall. | 8–12 | Arithmetic | Idea |
+| 4 | **Au marché / Market sums**: add up market prices in FCFA (plantains, tomatoes, bread, beignets…), then work out the change from a 500 coin or a 1 000, 2 000 or 5 000 note. Questions 1–4: two items; 5–7: two items and change; 8–10: three items and change. Prices are multiples of 25 FCFA, shown in the site's FCFA format (`formatMoney`). | 8–12 | Arithmetic | **Built** |
 | 5 | **Mots jumeaux / Word twins**: match a French word to its English twin (pairs of cards). | 8–12 | Vocabulary | Idea |
 | 6 | **Les formes / Shapes**: find the circle, triangle, square in a simple picture. | 4–7 | Shapes, words | Idea |
 | 7 | **La carte / The map**: tap the region on a drawn map of Cameroon (and of the 50 US states). | 8–12 | Geography | Idea |
@@ -124,7 +124,8 @@ taken from any existing game.
   `kids-game.component.ts`.
 - A game is a `KidsGame` entry (slugs, age band, icon) plus a round maker
   `(language, random) => KidsRound`: a prompt, a picture, 3 choices and the
-  answer. Each game is 10 rounds.
+  answer (`pictures` for several different pictures). Each game is 10 rounds.
+  Money uses the site's `formatMoney` (`core/country/money.ts`).
 - Add a game: add it to `KIDS_GAMES`, write its round maker and tests, add its
   title and text in both languages. The landing page and routes pick it up.
 
@@ -144,8 +145,10 @@ taken from any existing game.
 5. **Production:** the games are on staging only until you say so.
 6. **Sound and read-aloud:** wanted for the 4–7 games? (Needs recorded or
    browser voices in both languages.)
-7. **Next games:** which of ideas 4–10 first? Suggested: 4 (market, FCFA) and
-   5 (word twins).
+7. **Next games:** which of ideas 5–10 next? (4, Market sums, was chosen and
+   built.) Suggested: 5 (word twins). A dollar version of the market for /kids?
+   Prices are typical, not checked market by market: adjust them if they look
+   wrong for your town (`MARKET_ITEMS` in kids-games.ts).
 8. **US content:** a US geography game (states and capitals) to match the
    Cameroon one?
 9. **Schools:** do teachers want a printable sheet or a "class mode" later?

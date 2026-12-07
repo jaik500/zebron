@@ -80,8 +80,14 @@ import { deviceStorage } from './kids-home.component';
                   role="img"
                   [attr.aria-label]="r.pictureLabel"
                 >
-                  @for (i of pictureSlots(); track i) {
-                    <span aria-hidden="true" class="leading-none" [class.text-5xl]="r.pictureCount > 1" [class.text-7xl]="r.pictureCount === 1">{{ r.picture }}</span>
+                  @if (r.pictures) {
+                    @for (p of r.pictures; track $index) {
+                      <span aria-hidden="true" class="text-6xl leading-none">{{ p }}</span>
+                    }
+                  } @else {
+                    @for (i of pictureSlots(); track i) {
+                      <span aria-hidden="true" class="leading-none" [class.text-5xl]="r.pictureCount > 1" [class.text-7xl]="r.pictureCount === 1">{{ r.picture }}</span>
+                    }
                   }
                 </div>
                 @if (r.word) {

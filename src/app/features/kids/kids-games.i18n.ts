@@ -8,7 +8,7 @@ import { KidsAges, KidsGameKey, KidsLanguage } from './kids-games';
 const FR = {
   eyebrow: 'Jeux Zebron',
   title: 'Apprendre en jouant',
-  intro: 'Des petits jeux gratuits pour compter, lire et découvrir le Cameroun. En français et en anglais, sur le téléphone, même sans connexion.',
+  intro: 'Des petits jeux gratuits pour compter, lire, calculer et découvrir le Cameroun. En français et en anglais, sur le téléphone, même sans connexion.',
   promiseNoAccount: 'Sans compte',
   promiseNoAds: 'Sans publicité',
   promiseNothingSent: 'Rien n’est envoyé',
@@ -18,6 +18,7 @@ const FR = {
     count: { title: 'Compte les fruits', text: 'Combien de mangues ? Compte et touche le bon nombre.' },
     letters: { title: 'La première lettre', text: 'Regarde l’image et trouve la lettre qui manque au début du mot.' },
     cameroon: { title: 'Tour du Cameroun', text: 'Les 10 régions et leurs capitales, le drapeau, les langues et le mont Cameroun.' },
+    market: { title: 'Au marché', text: 'Plantains, tomates, beignets… Additionne les prix en FCFA et rends la monnaie.' },
   } as Record<KidsGameKey, { title: string; text: string }>,
   play: 'Jouer',
   best: 'Meilleur score',
@@ -52,7 +53,7 @@ export type KidsText = typeof FR;
 const EN: KidsText = {
   eyebrow: 'Zebron Kids',
   title: 'Learn by playing',
-  intro: 'Small free games to count, read and discover Cameroon. In English and French, on the phone, even without a connection.',
+  intro: 'Small free games to count, read, do sums and discover Cameroon. In English and French, on the phone, even without a connection.',
   promiseNoAccount: 'No account',
   promiseNoAds: 'No ads',
   promiseNothingSent: 'Nothing is sent',
@@ -62,6 +63,7 @@ const EN: KidsText = {
     count: { title: 'Count the fruit', text: 'How many mangoes? Count and tap the right number.' },
     letters: { title: 'First letter', text: 'Look at the picture and find the letter missing at the start of the word.' },
     cameroon: { title: 'Cameroon tour', text: 'The 10 regions and their capitals, the flag, the languages and Mount Cameroon.' },
+    market: { title: 'Market sums', text: 'Plantains, tomatoes, beignets… Add up the prices in FCFA and work out the change.' },
   },
   play: 'Play',
   best: 'Best score',

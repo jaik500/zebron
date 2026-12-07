@@ -4,7 +4,7 @@ Give this file to an AI assistant (or a new developer) at the start of any
 work on Zebron. It explains what Zebron is, how it is built, where things
 live, the rules every change follows, and how we work together.
 
-- **Last updated:** 6 December 2026 (guide edition 275)
+- **Last updated:** 6 December 2026 (guide edition 276)
 - **Also in the Knowledge Center** as "Zebron platform overview for the team" (support and developers), and introduced on the Internal Blog in "How Zebron works: one page for the whole team" (`scripts/seed-blog-zebron-context.mjs`).
 - **Keep it current:** when a change makes anything here wrong (a new
   application, folder, collection, function, rule or way of working), update
@@ -260,7 +260,7 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
 
 - **Zebron Kids (educational games):** free games for children at `/kids`
   (site language) and `/cm/jeux` (French first): Count the fruit and First
-  letter (ages 4–7), Cameroon tour (8–12). Children's privacy rule: no
+  letter (ages 4–7), Cameroon tour and Market sums in FCFA (8–12). Children's privacy rule: no
   accounts, no typing, no server calls, no ads or trackers, the help
   assistant hidden on these pages (`isKidsRoute` in `app.ts`); the best
   score of each game stays in `localStorage` (`zebron.kids.progress`).
