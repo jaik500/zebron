@@ -107,6 +107,15 @@ const FIELD =
           </div>
 
           <label class="mt-4 flex items-start gap-2 text-sm text-gray-700">
+            <input type="checkbox" class="mt-0.5 h-4 w-4 accent-[#007979]" name="locationShown"
+              [ngModel]="!model.hideLocation" (ngModelChange)="model.hideLocation = !$event; touch()" />
+            <span>
+              <span class="font-semibold text-[#032D42]">{{ 'Show my city and country' | t }}</span>
+              <span class="block text-xs text-gray-500">{{ 'Under your name on your profile. When hidden, members cannot find you by place either.' | t }}</span>
+            </span>
+          </label>
+
+          <label class="mt-3 flex items-start gap-2 text-sm text-gray-700">
             <input type="checkbox" class="mt-0.5 h-4 w-4 accent-[#007979]" name="listedInPeople"
               [ngModel]="!model.hiddenFromPeople" (ngModelChange)="model.hiddenFromPeople = !$event; touch()" />
             <span>
@@ -152,9 +161,16 @@ const FIELD =
               <label class="mt-2 block text-sm text-gray-700">{{ 'What you did' | t }}
                 <textarea [class]="field" rows="3" [(ngModel)]="item.description" (ngModelChange)="touch()" [name]="'exp-desc-' + i" [maxlength]="limits.description"></textarea>
               </label>
-              <button type="button" (click)="remove(model.experience, i)" class="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-red-700 hover:underline">
+              <div class="mt-2 flex flex-wrap items-center justify-between gap-2">
+              <button type="button" (click)="remove(model.experience, i)" class="inline-flex items-center gap-1 text-sm font-semibold text-red-700 hover:underline">
                 <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-[16px]">delete</mat-icon>{{ 'Remove' | t }}
               </button>
+              <label class="inline-flex cursor-pointer items-center gap-2 text-sm text-gray-700">
+                <span>{{ (item.hidden ? 'Hidden from others' : 'Shown on my profile') | t }}</span>
+                <input type="checkbox" role="switch" class="peer sr-only" [ngModel]="!item.hidden" (ngModelChange)="item.hidden = !$event; touch()" [name]="'exp-shown-' + i" />
+                <span aria-hidden="true" class="relative h-6 w-11 rounded-full bg-gray-300 transition after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow after:transition peer-checked:bg-[#007979] peer-checked:after:translate-x-5 peer-focus-visible:ring-2 peer-focus-visible:ring-[#007979] peer-focus-visible:ring-offset-2"></span>
+              </label>
+              </div>
             </fieldset>
           } @empty {
             <p class="mt-2 text-sm text-gray-500">{{ 'Add the jobs, internships or volunteering you have done.' | t }}</p>
@@ -193,9 +209,16 @@ const FIELD =
                   </label>
                 </div>
               </div>
-              <button type="button" (click)="remove(model.education, i)" class="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-red-700 hover:underline">
+              <div class="mt-2 flex flex-wrap items-center justify-between gap-2">
+              <button type="button" (click)="remove(model.education, i)" class="inline-flex items-center gap-1 text-sm font-semibold text-red-700 hover:underline">
                 <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-[16px]">delete</mat-icon>{{ 'Remove' | t }}
               </button>
+              <label class="inline-flex cursor-pointer items-center gap-2 text-sm text-gray-700">
+                <span>{{ (item.hidden ? 'Hidden from others' : 'Shown on my profile') | t }}</span>
+                <input type="checkbox" role="switch" class="peer sr-only" [ngModel]="!item.hidden" (ngModelChange)="item.hidden = !$event; touch()" [name]="'edu-shown-' + i" />
+                <span aria-hidden="true" class="relative h-6 w-11 rounded-full bg-gray-300 transition after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow after:transition peer-checked:bg-[#007979] peer-checked:after:translate-x-5 peer-focus-visible:ring-2 peer-focus-visible:ring-[#007979] peer-focus-visible:ring-offset-2"></span>
+              </label>
+              </div>
             </fieldset>
           } @empty {
             <p class="mt-2 text-sm text-gray-500">{{ 'Add your schools, universities and training.' | t }}</p>

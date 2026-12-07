@@ -82,7 +82,9 @@ interface ShownCertificate {
             <li class="flex gap-3">
               <span class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gray-100 text-gray-500"><mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px]">work</mat-icon></span>
               <div class="min-w-0">
-                <p class="font-semibold text-[#032D42]">{{ item.title || item.organization }}</p>
+                <p class="font-semibold text-[#032D42]">{{ item.title || item.organization }}
+                  @if (item.hidden) { <span class="ml-1 rounded-full bg-gray-100 px-2 py-0.5 align-middle text-[11px] font-semibold text-gray-600">{{ 'Hidden' | t }}</span> }
+                </p>
                 @if (item.title && item.organization) { <p class="text-sm text-gray-700">{{ item.organization }}</p> }
                 <p class="text-xs text-gray-500">
                   {{ period(item.start, item.end) }}@if (item.place) { · {{ item.place }} }
@@ -103,7 +105,9 @@ interface ShownCertificate {
             <li class="flex gap-3">
               <span class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gray-100 text-gray-500"><mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px]">school</mat-icon></span>
               <div class="min-w-0">
-                <p class="font-semibold text-[#032D42]">{{ item.school || item.degree }}</p>
+                <p class="font-semibold text-[#032D42]">{{ item.school || item.degree }}
+                  @if (item.hidden) { <span class="ml-1 rounded-full bg-gray-100 px-2 py-0.5 align-middle text-[11px] font-semibold text-gray-600">{{ 'Hidden' | t }}</span> }
+                </p>
                 @if (item.school && (item.degree || item.field)) {
                   <p class="text-sm text-gray-700">{{ joined([item.degree, item.field], ', ') }}</p>
                 }
@@ -204,8 +208,9 @@ export class ProfessionalSectionsComponent {
   protected readonly levelLabels = LANGUAGE_LEVEL_LABELS;
 
   protected readonly profile = computed(() => this.user().professional ?? emptyProfessionalProfile());
-  protected readonly experience = computed(() => sortExperience(this.profile().experience));
-  protected readonly education = computed(() => sortEducation(this.profile().education));
+  /** Hidden entries are shown to the member only (marked Hidden). */
+  protected readonly experience = computed(() => sortExperience(this.profile().experience.filter((item) => this.own() || !item.hidden)));
+  protected readonly education = computed(() => sortEducation(this.profile().education.filter((item) => this.own() || !item.hidden)));
   protected readonly completeness = computed(() => profileCompleteness(this.profile(), this.user()));
   protected readonly nextStep = computed(() => this.completeness().steps.find((step) => !step.done) ?? null);
   protected readonly certificates = signal<ShownCertificate[]>([]);

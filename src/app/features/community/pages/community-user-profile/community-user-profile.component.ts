@@ -270,7 +270,7 @@ import { AuthService } from '../../../../core/services/auth.service';
                     <p class="truncate text-xs font-medium text-white/90 sm:text-sm">{{ communityUser.professional?.headline }}</p>
                   }
 
-                  @if (communityUserLocation(communityUser); as location) {
+                  @if ((!communityUser.professional?.hideLocation || isCurrentUser(communityUser.id)) && communityUserLocation(communityUser); as location) {
 
                     <p
                       class="mt-0.5 flex items-center gap-1 truncate text-xs text-white/85 sm:text-sm"

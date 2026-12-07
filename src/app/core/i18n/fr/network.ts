@@ -132,4 +132,8 @@ export const FR_NETWORK: Readonly<Record<string, string>> = {
   'Signed-in members can find you by name, skill, city and country. Your profile stays open to people who have its link.': 'Les membres connectés peuvent vous trouver par nom, compétence, ville et pays. Votre profil reste ouvert à ceux qui ont son lien.',
   'Write a little more in About (at least 30 characters)': 'Écrivez un peu plus dans À propos (au moins 30 caractères)',
   'in My Profile': 'dans Mon profil',
+  'Hidden from others': 'Masqué aux autres',
+  'Shown on my profile': 'Affiché sur mon profil',
+  'Show my city and country': 'Afficher ma ville et mon pays',
+  'Under your name on your profile. When hidden, members cannot find you by place either.': 'Sous votre nom sur votre profil. Masqués, les membres ne peuvent pas non plus vous trouver par lieu.',
 };

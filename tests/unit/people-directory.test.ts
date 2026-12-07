@@ -65,6 +65,13 @@ describe('People directory', () => {
     expect(directoryEntry({}).listed).toBe(false);
   });
 
+  it('does not let members find someone by a place they hid', () => {
+    const entry = directoryEntry({ ...profile, hideLocation: true });
+    expect(entry).toMatchObject({ country: '', city: '' });
+    for (const word of ['douala', 'cameroun', 'cm']) expect(entry.words).not.toContain(word);
+    expect(entry.words).toContain('angular');
+  });
+
   it('keeps the word list within bounds', () => {
     const many = directoryEntry({ ...profile, skills: Array.from({ length: 50 }, (_, i) => `competence${i} longuement${i}`) });
     expect(many.words.length).toBeLessThanOrEqual(MAX_DIRECTORY_WORDS);

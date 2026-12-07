@@ -193,6 +193,11 @@ fichiers PDF, EPUB, Word (.docx), texte et Markdown, visibles par vous seul
   missions en freelance ou aux emplois, et la page propose des personnes de
   votre ville et des personnes avec vos compétences. Pour ne pas y figurer,
   décochez **M’afficher dans l’annuaire** dans votre profil professionnel.
+- **Masquer sans supprimer** : dans l’éditeur du profil professionnel,
+  l’interrupteur à côté de **Retirer** masque un poste ou une formation aux
+  autres membres (vous le voyez toujours, marqué **Masquée**). **Afficher ma
+  ville et mon pays** masque votre lieu sous votre nom, et les membres ne
+  peuvent plus vous trouver par lui.
 - La communauté fonctionne hors connexion : publications, commentaires et
   réactions affichent **Waiting to send** et partent au retour de la
   connexion. Se déconnecter supprime ce qui attend encore.

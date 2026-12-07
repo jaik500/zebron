@@ -1478,7 +1478,8 @@ service cloud.firestore {
           "portfolio",
           "interests",
           "credentials",
-          "hiddenFromPeople"
+          "hiddenFromPeople",
+          "hideLocation"
         ];
       }
 
@@ -1493,7 +1494,8 @@ service cloud.firestore {
         && data.get("portfolio", []) is list && data.get("portfolio", []).size() <= 12
         && data.get("interests", []) is list && data.get("interests", []).size() <= 20
         && data.get("credentials", []) is list && data.get("credentials", []).size() <= 20
-        && data.get("hiddenFromPeople", false) is bool;
+        && data.get("hiddenFromPeople", false) is bool
+        && data.get("hideLocation", false) is bool;
       }
 
       function validCommunityProfile(data) {

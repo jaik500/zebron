@@ -109,6 +109,18 @@ describe('professional profile', () => {
     expect(result.steps.every((step) => step.done)).toBe(true);
   });
 
+  it('keeps hidden entries and the hidden place as true or false', () => {
+    const profile = cleanProfessionalProfile({
+      experience: [{ title: 'Cashier', hidden: true }, { title: 'Manager', hidden: 'yes' }],
+      education: [{ school: 'Lycée de Deido', hidden: true }],
+      hideLocation: true,
+    });
+    expect(profile.experience.map((item) => item.hidden)).toEqual([true, false]);
+    expect(profile.education[0].hidden).toBe(true);
+    expect(profile.hideLocation).toBe(true);
+    expect(cleanProfessionalProfile({}).hideLocation).toBe(false);
+  });
+
   it('says why a short About does not count yet, and where to change it', () => {
     const about = (bio: string) => profileCompleteness(emptyProfessionalProfile(), { bio }).steps.find((step) => step.key === 'about')!;
     expect(about('')).toMatchObject({ done: false, label: 'Say who you are (About)', link: '/profile' });

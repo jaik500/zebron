@@ -107,7 +107,9 @@ export function directoryEntry(data: Record<string, unknown>): DirectoryEntry {
   const displayName = typeof data.displayName === "string" ?
     data.displayName.trim() :
     "";
-  const country = directoryCountry(data.currentCountry);
+  // A member who hides their place is not found by it either.
+  const placeShown = data.hideLocation !== true;
+  const country = placeShown ? directoryCountry(data.currentCountry) : "";
   const skills = Array.from(new Set(
     stringList(data.skills).map(normaliseText).filter(Boolean),
   )).slice(0, 50);
@@ -125,7 +127,7 @@ export function directoryEntry(data: Record<string, unknown>): DirectoryEntry {
   for (const field of ["displayName", "preferredName", "firstName", "lastName"]) {
     for (const word of searchWords(data[field])) add(wordStarts(word, 2));
   }
-  for (const field of ["city", "state", "currentCountry"]) {
+  for (const field of placeShown ? ["city", "state", "currentCountry"] : []) {
     for (const word of searchWords(data[field])) add(wordStarts(word, 3));
   }
   add(COUNTRY_WORDS[country] ?? []);
@@ -138,7 +140,7 @@ export function directoryEntry(data: Record<string, unknown>): DirectoryEntry {
   return {
     listed: displayName.length > 0 && data.hiddenFromPeople !== true,
     country,
-    city: normaliseText(data.city),
+    city: placeShown ? normaliseText(data.city) : "",
     words,
     skills,
     jobs: openTo.includes("jobs"),

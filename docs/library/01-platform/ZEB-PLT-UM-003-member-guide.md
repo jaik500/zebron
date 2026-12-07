@@ -174,6 +174,10 @@ each, 100 documents, 500 MB in all).
   suggests people in your city and people with your skills. To stay out of
   it, untick **Show me in the people directory** in your professional
   profile.
+- **Hiding without deleting**: in the professional profile editor, the
+  switch next to **Remove** hides one job or one school from other members
+  (you still see it, marked **Hidden**). **Show my city and country** hides
+  your place under your name, and members can no longer find you by it.
 - Community works offline: posts, comments and reactions show **Waiting to
   send** and go out when the connection returns. Signing out deletes anything
   still waiting.

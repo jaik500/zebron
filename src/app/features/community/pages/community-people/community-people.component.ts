@@ -380,6 +380,7 @@ export class CommunityPeopleComponent implements OnInit {
   }
 
   protected place(person: CommunityUser): string {
+    if (person.professional?.hideLocation) return '';
     return [person.city, person.currentCountry].filter(Boolean).join(', ');
   }
 

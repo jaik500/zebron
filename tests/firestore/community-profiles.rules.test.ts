@@ -149,6 +149,8 @@ describe('Zebron Firestore Security Rules - community profiles', () => {
     const owner = testEnv.authenticatedContext(OWNER).firestore();
     await assertSucceeds(updateDoc(doc(owner, PATH), { hiddenFromPeople: true }));
     await assertFails(updateDoc(doc(owner, PATH), { hiddenFromPeople: 'yes' }));
+    await assertSucceeds(updateDoc(doc(owner, PATH), { hideLocation: true }));
+    await assertFails(updateDoc(doc(owner, PATH), { hideLocation: 1 }));
   });
 
   it('shows profiles to signed-in members only', async () => {

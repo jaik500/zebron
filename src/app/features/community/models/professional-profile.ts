@@ -58,6 +58,8 @@ export interface ExperienceItem {
   start: string;
   end: string;
   description: string;
+  /** Kept, but shown only to the member (not to other members). */
+  hidden: boolean;
 }
 
 /** A school or training. Years are "YYYY". */
@@ -68,6 +70,8 @@ export interface EducationItem {
   startYear: string;
   endYear: string;
   description: string;
+  /** Kept, but shown only to the member (not to other members). */
+  hidden: boolean;
 }
 
 export interface LanguageItem {
@@ -95,6 +99,8 @@ export interface ProfessionalProfile {
   credentials: string[];
   /** Left out of the people directory (/community/people) when true. */
   hiddenFromPeople: boolean;
+  /** City, region and country not shown to other members (nor searchable) when true. */
+  hideLocation: boolean;
 }
 
 /** The Firestore fields this file owns (also listed in firestore.rules). */
@@ -109,6 +115,7 @@ export const PROFESSIONAL_FIELDS: (keyof ProfessionalProfile)[] = [
   'interests',
   'credentials',
   'hiddenFromPeople',
+  'hideLocation',
 ];
 
 export function emptyProfessionalProfile(): ProfessionalProfile {
@@ -123,15 +130,16 @@ export function emptyProfessionalProfile(): ProfessionalProfile {
     interests: [],
     credentials: [],
     hiddenFromPeople: false,
+    hideLocation: false,
   };
 }
 
 export function emptyExperience(): ExperienceItem {
-  return { title: '', organization: '', place: '', start: '', end: '', description: '' };
+  return { title: '', organization: '', place: '', start: '', end: '', description: '', hidden: false };
 }
 
 export function emptyEducation(): EducationItem {
-  return { school: '', degree: '', field: '', startYear: '', endYear: '', description: '' };
+  return { school: '', degree: '', field: '', startYear: '', endYear: '', description: '', hidden: false };
 }
 
 export function emptyPortfolioItem(): PortfolioItem {
@@ -236,6 +244,7 @@ export function cleanProfessionalProfile(input: unknown): ProfessionalProfile {
         // An end before the start is dropped (read as "current").
         end: end && start && end < start ? '' : end,
         description: paragraph(item['description'], PROFILE_LIMITS.description),
+        hidden: item['hidden'] === true,
       };
     })
     .filter((item) => item.title || item.organization)
@@ -253,6 +262,7 @@ export function cleanProfessionalProfile(input: unknown): ProfessionalProfile {
         startYear,
         endYear: endYear && startYear && endYear < startYear ? '' : endYear,
         description: paragraph(item['description'], PROFILE_LIMITS.description),
+        hidden: item['hidden'] === true,
       };
     })
     .filter((item) => item.school || item.degree)
@@ -296,6 +306,7 @@ export function cleanProfessionalProfile(input: unknown): ProfessionalProfile {
     interests: distinct(list(data['interests']).map((value) => line(value, PROFILE_LIMITS.interest)), PROFILE_LIMITS.interests),
     credentials: distinct(list(data['credentials']).map(cleanCertificateCode), PROFILE_LIMITS.credentials),
     hiddenFromPeople: data['hiddenFromPeople'] === true,
+    hideLocation: data['hideLocation'] === true,
   };
 }
 
