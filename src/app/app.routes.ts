@@ -48,7 +48,7 @@ export const routes: Routes = [
         },
         loadComponent: () => import('./features/cameroon/cameroon-resources.component').then((m) => m.CameroonResourcesComponent),
     },
-    { path: 'cm/resources', redirectTo: 'cm/ressources', pathMatch: 'full' },
+    { path: 'cm/resources', redirectTo: '/cm/ressources', pathMatch: 'full' },
     { path: 'cameroun', redirectTo: 'cm', pathMatch: 'full' },
     // -----------------------------------------------------
     // ZEBRON KIDS: educational games (no account, nothing sent;
@@ -812,7 +812,7 @@ export const routes: Routes = [
         },
         loadComponent: () => import('./features/community/pages/community-people/community-people.component').then((m) => m.CommunityPeopleComponent),
     },
-    { path: 'community/members', redirectTo: 'community/people', pathMatch: 'full' },
+    { path: 'community/members', redirectTo: '/community/people', pathMatch: 'full' },
     // -----------------------------------------------------
     // COMMUNITY NOTIFICATIONS
     // -----------------------------------------------------
@@ -1592,7 +1592,7 @@ export const routes: Routes = [
     {
         // Programs are now created in the Test Center Structure view.
         path: 'partner/org/:organizationId/programs',
-        redirectTo: 'partner/org/:organizationId/test-center',
+        redirectTo: '/partner/org/:organizationId/test-center',
         pathMatch: 'full',
     },
     // -----------------------------------------------------
@@ -1843,12 +1843,12 @@ export const routes: Routes = [
     {
         path: 'admin/test-center/courses',
         pathMatch: 'full',
-        redirectTo: 'admin/test-center',
+        redirectTo: '/admin/test-center',
     },
     {
         path: 'admin/test-center/topics',
         pathMatch: 'full',
-        redirectTo: 'admin/test-center',
+        redirectTo: '/admin/test-center',
     },
     // -----------------------------------------------------
     // ADMIN COMMUNITY
