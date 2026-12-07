@@ -73,6 +73,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-029 | 2026-12-07: People page, every country, Back to top, admin dashboard, policy acceptance | `fbc3dd9` (production `e6f4f36`) | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-029-2026-12-07.md` |
 | ZEB-PLT-RN-030 | 2026-12-07: RondConnect Community Standards page | `597e292` (production `63846e4`) | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-030-2026-12-07.md` |
 | ZEB-PLT-RN-031 | 2026-12-07: Policies within reach (⋯ menu and footer) | `4bce6e8` (production `6b6b22a`) | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-031-2026-12-07.md` |
+| ZEB-PLT-RN-032 | 2026-12-07: Community Standards in effect | `84132bd` (production `5135f0e`) | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-032-2026-12-07.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
@@ -91,7 +92,7 @@ The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 
 | ID | Title | Version | Status | Class. | Lang. | Next review | File |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| ZEB-RCN-POL-001 | Community Standards and Acceptable Use Policy | 0.1 | Draft (for the lawyer's review; French after approval) | Public | en | — | `02-applications/rondconnect/ZEB-RCN-POL-001-community-standards.md` |
+| ZEB-RCN-POL-001 | Community Standards and Acceptable Use Policy | 1.0 | Approved 2026-12-07, in effect (French on the site) | Public | en | — | `02-applications/rondconnect/ZEB-RCN-POL-001-community-standards.md` |
 
 ### Appointments
 
