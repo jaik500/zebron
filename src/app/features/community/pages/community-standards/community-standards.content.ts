@@ -29,7 +29,7 @@ export const STANDARDS_VERSION = '1.0';
 
 const EN: StandardsText = {
   title: 'RondConnect Community Standards',
-  status: 'Version 1.0 · Draft, under review',
+  status: 'Version 1.0 · In effect since 7 December 2026',
   summary:
     'How everyone on RondConnect, Zebron’s social and professional network, is expected to behave. These standards add to the Zebron Terms of Use, which also apply.',
   sections: [
@@ -192,7 +192,7 @@ const EN: StandardsText = {
 
 const FR: StandardsText = {
   title: 'Règles de la communauté RondConnect',
-  status: 'Version 1.0 · Projet, en cours de relecture',
+  status: 'Version 1.0 · En vigueur depuis le 7 décembre 2026',
   summary:
     'Comment chacun est censé se comporter sur RondConnect, le réseau social et professionnel de Zebron. Ces règles s’ajoutent aux Conditions d’utilisation de Zebron, qui s’appliquent aussi.',
   sections: [
