@@ -444,4 +444,5 @@ export const FR_COMMON: Readonly<Record<string, string>> = {
   "Your role here:": "Votre rôle ici :",
   "Cashier": "Caissier",
   "Members and roles": "Membres et rôles",
+  "Back to top": "Haut de page",
 };

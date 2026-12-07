@@ -280,6 +280,25 @@ export class CommunityUserService {
    * and the filters; the other words are checked here, so a page can hold
    * fewer than pageSize people while more pages remain.
    */
+  /**
+   * How many listed members each country has (directoryMeta/countries,
+   * kept by Zebron's server), for the People page's country menu.
+   */
+  async directoryCountries(): Promise<Record<string, number>> {
+    try {
+      const snapshot = await getDoc(doc(firestore, 'directoryMeta', 'countries'));
+      const counts = snapshot.data()?.['counts'];
+      if (!counts || typeof counts !== 'object') return {};
+      return Object.fromEntries(
+        Object.entries(counts as Record<string, unknown>).filter(
+          (entry): entry is [string, number] => /^[A-Z]{2}$/.test(entry[0]) && typeof entry[1] === 'number' && entry[1] > 0,
+        ),
+      );
+    } catch {
+      return {};
+    }
+  }
+
   async searchPeople(
     filters: PeopleFilters,
     after: QueryDocumentSnapshot | null = null,

@@ -1,4 +1,6 @@
 /* eslint-disable max-len */
+
+import {worldCountryCode} from "./world-countries";
 /**
  * The people directory (step 1c of docs/PROFESSIONAL-NETWORK-PLAN.md).
  * Pure functions, tested in tests/unit/people-directory.test.ts; the
@@ -85,10 +87,14 @@ export function wordStarts(word: string, shortest: number): string[] {
   return starts;
 }
 
-/** "CM", "US" or "" for a country typed as text. */
+/**
+ * The country code for a country typed or picked as text: Zebron's own
+ * spellings first ("cmr", "usa"), then any country name in English or
+ * French ("Canada", "Côte d'Ivoire"); "" when it is not a country.
+ */
 export function directoryCountry(value: unknown): string {
   const key = normaliseText(value).replace(/\.$/, "");
-  return COUNTRY_CODES[key] ?? "";
+  return COUNTRY_CODES[key] ?? worldCountryCode(value);
 }
 
 /**

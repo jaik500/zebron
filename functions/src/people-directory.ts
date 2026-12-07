@@ -1,11 +1,30 @@
 import "./firebase-admin";
 
-import {FieldPath, getFirestore} from "firebase-admin/firestore";
+import {FieldPath, FieldValue, getFirestore} from "firebase-admin/firestore";
 import * as logger from "firebase-functions/logger";
 import {onCall} from "firebase-functions/v2/https";
 import {onDocumentWritten} from "firebase-functions/v2/firestore";
 
 import {directoryEntry, sameEntry} from "./people-directory-policy";
+
+/**
+ * How many listed members each country has (directoryMeta/countries
+ * .counts.{code}), so the People page's country menu lists every country
+ * with members. Kept by syncPeopleDirectory, recounted by
+ * rebuildPeopleDirectory.
+ */
+const COUNTRIES_DOC = "directoryMeta/countries";
+
+/**
+ * The country an entry counts for: its country when listed, else "".
+ * @param {unknown} entry A stored or new directory entry.
+ * @return {string} The country code or "".
+ */
+function countedCountry(entry: unknown): string {
+  const value = entry as {listed?: unknown; country?: unknown} | undefined;
+  return value?.listed === true && typeof value.country === "string" ?
+    value.country : "";
+}
 import {requirePlatformAdministrator} from "./platform-admin-authorization";
 
 /**
@@ -17,11 +36,30 @@ export const syncPeopleDirectory = onDocumentWritten(
   "communityProfiles/{userId}",
   async (event) => {
     const after = event.data?.after;
-    if (!after?.exists) return;
+    const db = getFirestore();
+    if (!after?.exists) {
+      // Profile deleted: it no longer counts for its country.
+      const gone = countedCountry(event.data?.before?.data()?.directory);
+      if (gone) {
+        await db.doc(COUNTRIES_DOC).set(
+          {counts: {[gone]: FieldValue.increment(-1)}}, {merge: true});
+      }
+      return;
+    }
     const data = after.data() ?? {};
     const entry = directoryEntry(data);
     if (sameEntry(data.directory, entry)) return;
-    await after.ref.update({directory: entry});
+    const before = countedCountry(data.directory);
+    const now = countedCountry(entry);
+    const batch = db.batch();
+    batch.update(after.ref, {directory: entry});
+    if (before !== now) {
+      const counts: Record<string, FieldValue> = {};
+      if (before) counts[before] = FieldValue.increment(-1);
+      if (now) counts[now] = FieldValue.increment(1);
+      batch.set(db.doc(COUNTRIES_DOC), {counts}, {merge: true});
+    }
+    await batch.commit();
   },
 );
 
@@ -37,6 +75,7 @@ export const rebuildPeopleDirectory = onCall(
     const db = getFirestore();
     let read = 0;
     let changed = 0;
+    const counts: Record<string, number> = {};
     let last: string | null = null;
     for (;;) {
       let page = db.collection("communityProfiles")
@@ -51,6 +90,8 @@ export const rebuildPeopleDirectory = onCall(
         read++;
         const data = doc.data();
         const entry = directoryEntry(data);
+        const country = countedCountry(entry);
+        if (country) counts[country] = (counts[country] ?? 0) + 1;
         if (sameEntry(data.directory, entry)) continue;
         batch.update(doc.ref, {directory: entry});
         writes++;
@@ -59,6 +100,8 @@ export const rebuildPeopleDirectory = onCall(
       changed += writes;
       last = snapshot.docs[snapshot.docs.length - 1].id;
     }
+    // Exact counts replace the running ones.
+    await db.doc(COUNTRIES_DOC).set({counts});
     logger.info("People directory rebuilt", {read, changed});
     return {read, changed};
   },

@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, effect, inject, OnInit, signal, untracked } from '@angular/core';
+import { Component, computed, effect, inject, OnInit, signal, untracked } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
@@ -17,6 +17,8 @@ import {
 import { MatIconModule } from '@angular/material/icon';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { countryChoices } from '../../../../core/country/world';
+import { I18nService } from '../../../../core/i18n/i18n.service';
 
 import { AuthService } from '../../../../core/services/auth.service';
 import { PageTitleService } from '../../../../core/services/page-title.service';
@@ -596,15 +598,24 @@ Mobile: Save icon only
                     <div>
                       <mat-form-field appearance="outline" class="tax-field w-full">
                         <mat-label>Current country</mat-label>
-                        <input
-                          matInput
+                        <!-- A list of every country (the English name is saved, as before), so
+                             RondConnect's People page can list and filter by it. An older typed
+                             value that isn't in the list stays as its own choice. -->
+                        <select
+                          matNativeControl
                           id="currentCountry"
                           name="currentCountry"
-                          type="text"
                           [(ngModel)]="currentCountry"
-                          placeholder="Current country"
                           class="block w-full"
-                        />
+                        >
+                          <option value="">—</option>
+                          @if (currentCountry && !isListedCountry(currentCountry)) {
+                            <option [value]="currentCountry">{{ currentCountry }}</option>
+                          }
+                          @for (choice of countryChoices(); track choice.value) {
+                            <option [value]="choice.value">{{ choice.label }}</option>
+                          }
+                        </select>
                       </mat-form-field>
                     </div>
                   </div>
@@ -1407,6 +1418,14 @@ export class UserProfileComponent implements OnInit {
 
   protected countryOfOrigin = '';
   protected currentCountry = '';
+
+  /** Every country for the Current country list, in the reader's language. */
+  protected readonly countryChoices = computed(() => countryChoices(this.i18nForCountries.language()));
+  private readonly i18nForCountries = inject(I18nService);
+
+  protected isListedCountry(value: string): boolean {
+    return this.countryChoices().some((choice) => choice.value === value);
+  }
   protected city = '';
   protected state = '';
   protected postalCode = '';

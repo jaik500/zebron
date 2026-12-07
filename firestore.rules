@@ -1463,6 +1463,16 @@ service cloud.firestore {
      * Public-facing profile fields only. Private account fields and
      * authorization fields must remain in users/{userId}.
      */
+    /*
+     * People directory: how many listed members each country has, for the
+     * People page country menu (functions/src/people-directory.ts). Written
+     * only by Zebron's server.
+     */
+    match /directoryMeta/{docId} {
+      allow read: if isAuthenticated();
+      allow write: if false;
+    }
+
     match /communityProfiles/{userId} {
       // The professional fields (features/community/models/professional-profile.ts,
       // PROFESSIONAL_FIELDS). Rules can't look inside list items, so the

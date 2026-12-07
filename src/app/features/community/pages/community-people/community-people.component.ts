@@ -18,6 +18,7 @@ import { CommunityFollowStore } from '../../store/community-follow.store';
 import { AuthService } from '../../../../core/services/auth.service';
 import { CountryService } from '../../../../core/country/country.service';
 import { ZEBRON_COUNTRIES } from '../../../../core/country/country';
+import { countryName } from '../../../../core/country/world';
 import { firebaseFunctions } from '../../../../core/services/firebase-config';
 import { I18nService } from '../../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
@@ -371,12 +372,26 @@ export class CommunityPeopleComponent implements OnInit {
   private readonly inCity = signal<CommunityUser[]>([]);
   private readonly sameSkills = signal<CommunityUser[]>([]);
 
+  /** Countries that have listed members (directoryMeta/countries). */
+  private readonly memberCountries = signal<Record<string, number>>({});
+
+  /**
+   * The country menu: your country, Zebron's countries, then every other
+   * country with members (Canada once a Canadian member is listed), then
+   * Every country.
+   */
   protected readonly countryOptions = computed(() => {
-    const french = this.i18n.language() === 'fr';
+    const language = this.i18n.language();
     const visitor = this.countryService.country();
-    const countries = [...ZEBRON_COUNTRIES].sort((a, b) => (a.code === visitor ? -1 : b.code === visitor ? 1 : 0));
+    const first = [visitor, ...ZEBRON_COUNTRIES.map((country) => country.code as string).filter((code) => code !== visitor)];
+    const collator = new Intl.Collator(language === 'fr' ? 'fr' : 'en');
+    const others = Object.keys(this.memberCountries())
+      .filter((code) => !first.includes(code))
+      .map((code) => ({ code, label: countryName(code, language) }))
+      .sort((a, b) => collator.compare(a.label, b.label));
     return [
-      ...countries.map((country) => ({ code: country.code as string, label: french ? country.nameFr : country.name })),
+      ...first.map((code) => ({ code, label: countryName(code, language) })),
+      ...others,
       { code: '', label: this.i18n.t('Every country') },
     ];
   });
@@ -407,10 +422,7 @@ export class CommunityPeopleComponent implements OnInit {
   });
 
   protected readonly resultsParams = computed(() => {
-    const code = this.shown().country;
-    const country = ZEBRON_COUNTRIES.find((item) => item.code === code);
-    const name = country ? (this.i18n.language() === 'fr' ? country.nameFr : country.name) : '';
-    return { country: name };
+    return { country: countryName(this.shown().country, this.i18n.language()) };
   });
 
   /** Platform administrators see "Rebuild the directory". */
@@ -423,6 +435,7 @@ export class CommunityPeopleComponent implements OnInit {
     this.pageTitle.setDocumentTitle('People');
     void this.search();
     void this.loadSuggestions();
+    void this.users.directoryCountries().then((counts) => this.memberCountries.set(counts));
   }
 
   /** Phones: show the search bar with the cursor in it, or hide it. */

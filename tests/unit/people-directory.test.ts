@@ -56,7 +56,7 @@ describe('People directory', () => {
     expect(entry.skills).toEqual(['angular', 'c++', 'node.js', 'comptabilite']);
     expect(directoryCountry('United States')).toBe('US');
     expect(directoryCountry('Republique du Cameroun')).toBe('CM');
-    expect(directoryCountry('France')).toBe('');
+    expect(directoryCountry('France')).toBe('FR');
   });
 
   it('leaves out members with no name or who hid themselves', () => {

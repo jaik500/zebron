@@ -1008,6 +1008,10 @@ resource.data.keys().hasAny(["platformRole"])
 );
 allow delete: if isPlatformAdmin();
 }
+match /directoryMeta/{docId} {
+allow read: if isAuthenticated();
+allow write: if false;
+}
 match /communityProfiles/{userId} {
 function professionalKeys() {
 return [

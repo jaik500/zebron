@@ -26,6 +26,7 @@ import { AuthService } from './core/services/auth.service';
 import { SupportAssistantComponent } from './features/support/assistant/support-assistant.component';
 import { AppStatusComponent } from './shared/components/app-status/app-status.component';
 import { AppNavBarComponent } from './shared/components/app-nav-bar/app-nav-bar.component';
+import { BackToTopComponent } from './shared/components/back-to-top/back-to-top.component';
 import { PullToRefreshComponent } from './shared/components/pull-to-refresh/pull-to-refresh.component';
 import { OrganizationBrandingService } from './features/partner/branding/organization-branding';
 import { AppInstallService } from './shared/app-install/app-install.service';
@@ -47,6 +48,7 @@ import { isKidsRoute } from './features/kids/kids-games';
     SupportAssistantComponent,
     AppStatusComponent,
     AppNavBarComponent,
+    BackToTopComponent,
     PullToRefreshComponent,
     ChatCallPanelComponent,
   ],
@@ -110,6 +112,11 @@ import { isKidsRoute } from './features/kids/kids-games';
         @defer (on idle) {
           <app-chat-call-panel />
         }
+      }
+
+      <!-- Back to top: on every page once it has scrolled well down (long lists). -->
+      @if (!bookingPage()) {
+        <app-back-to-top />
       }
 
       <!-- New version ready / offline notices (installable app). -->
