@@ -28,6 +28,7 @@ import { MemberActivityComponent } from '../../components/member-activity/member
 import { ProfessionalSectionsComponent } from '../../components/professional-sections/professional-sections.component';
 import { CommunityUserService } from '../../services/community-user.service';
 import { AuthService } from '../../../../core/services/auth.service';
+import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
 
 
@@ -39,6 +40,7 @@ import { AuthService } from '../../../../core/services/auth.service';
   imports: [MemberActivityComponent, ProfessionalSectionsComponent,
     RouterLink,
     MatIconModule,
+    TranslatePipe,
   ],
 
   template: `
@@ -283,6 +285,13 @@ import { AuthService } from '../../../../core/services/auth.service';
                       </mat-icon>
 
                       {{ location }}
+                      <!-- The owner still sees a hidden place, marked, so they know others don't. -->
+                      @if (communityUser.professional?.hideLocation) {
+                        <span class="ml-1 inline-flex shrink-0 items-center gap-0.5 rounded-full bg-white/20 px-2 py-0.5 text-[11px] font-semibold text-white">
+                          <mat-icon class="!m-0 !h-3.5 !w-3.5 !text-[14px]" aria-hidden="true">visibility_off</mat-icon>
+                          {{ 'Hidden from others' | t }}
+                        </span>
+                      }
                     </p>
 
                   }
