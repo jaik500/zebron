@@ -18,9 +18,24 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
 interface AdminDashboardCard {
   title: string;
   description: string;
+  /** The card opens this page (the first of its links when it has several). */
   route: string;
   actionLabel: string;
   icon: string;
+  /** A card that groups several tools: one link for each, shown on the card. */
+  links?: AdminDashboardLink[];
+}
+
+interface AdminDashboardLink {
+  label: string;
+  route: string;
+  /** Words the search also matches (the tool's old card title). */
+  keywords?: string;
+}
+
+/** Every page a card leads to: its own route and its links. */
+function cardRoutes(card: AdminDashboardCard): string[] {
+  return [card.route, ...(card.links ?? []).map((link) => link.route)];
 }
 
 // ============================================================
@@ -837,8 +852,25 @@ interface AdminDashboardCard {
                 </div>
 
                 <!-- =================================================
+                     LINKS (cards that group several tools). Above the
+                     card's own link, so each opens its own page.
+                     ================================================= -->
+                @if (card.links?.length) {
+                  <div class="relative z-10 mt-1.5 flex flex-wrap gap-1 sm:mt-2.5 sm:gap-1.5">
+                    @for (link of card.links; track link.route) {
+                      <a
+                        [routerLink]="link.route"
+                        class="rounded-full border px-2 py-0.5 text-xs font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-200 sm:px-2.5"
+                        [class]="matchesLink(link) ? 'border-amber-300 bg-white text-[#007979]' : 'border-white/40 bg-white/10 text-white hover:bg-white hover:text-[#007979]'"
+                      >{{ link.label }}</a>
+                    }
+                  </div>
+                }
+
+                <!-- =================================================
                      ACTION
                      ================================================= -->
+                @if (!card.links?.length) {
                 <div
                   class="mt-1.5
                          text-md
@@ -853,6 +885,7 @@ interface AdminDashboardCard {
                 >
                   {{ card.actionLabel }} →
                 </div>
+                }
               </div>
               </div>
             }
@@ -979,12 +1012,14 @@ export class AdminDashboardComponent {
   });
 
   protected isFavorite(card: AdminDashboardCard): boolean {
-    return this.favoriteRoutes().includes(card.route);
+    const favorites = this.favoriteRoutes();
+    return cardRoutes(card).some((route) => favorites.includes(route));
   }
 
   protected async toggleFavorite(card: AdminDashboardCard): Promise<void> {
+    const mine = cardRoutes(card);
     const routes = this.isFavorite(card)
-      ? this.favoriteRoutes().filter((route) => route !== card.route)
+      ? this.favoriteRoutes().filter((route) => !mine.includes(route))
       : [...this.favoriteRoutes(), card.route];
 
     this.favoriteRoutes.set(routes);
@@ -1024,10 +1059,12 @@ export class AdminDashboardComponent {
   /** Favorites first (in pinned order), then the rest in their usual order. */
   private readonly orderedCards = computed(() => {
     const favorites = this.favoriteRoutes();
-    const pinned = favorites
-      .map((route) => this.managementCards.find((card) => card.route === route))
-      .filter((card): card is AdminDashboardCard => !!card);
-    return [...pinned, ...this.managementCards.filter((card) => !favorites.includes(card.route))];
+    const pinned: AdminDashboardCard[] = [];
+    for (const route of favorites) {
+      const card = this.managementCards.find((candidate) => cardRoutes(candidate).includes(route));
+      if (card && !pinned.includes(card)) pinned.push(card);
+    }
+    return [...pinned, ...this.managementCards.filter((card) => !pinned.includes(card))];
   });
 
   /** Management cards matching every word of the search (title, description, action). */
@@ -1037,66 +1074,56 @@ export class AdminDashboardComponent {
       return this.orderedCards();
     }
     return this.orderedCards().filter((card) => {
-      const text = `${card.title} ${card.description} ${card.actionLabel} ${card.route}`.toLowerCase();
+      const links = (card.links ?? []).map((link) => `${link.label} ${link.keywords ?? ''} ${link.route}`).join(' ');
+      const text = `${card.title} ${card.description} ${card.actionLabel} ${card.route} ${links}`.toLowerCase();
       return words.every((word) => text.includes(word));
     });
   });
 
+  /** While searching, the link that matches the search stands out on its card. */
+  protected matchesLink(link: AdminDashboardLink): boolean {
+    const words = this.cardSearch().trim().toLowerCase().split(/\s+/).filter(Boolean);
+    if (!words.length) return false;
+    const text = `${link.label} ${link.keywords ?? ''}`.toLowerCase();
+    return words.every((word) => text.includes(word));
+  }
+
   protected readonly managementCards: AdminDashboardCard[] = [
     {
-      title: 'Categories',
-      description: 'Create and manage resource categories.',
-      route: '/admin/categories',
-      actionLabel: 'Manage',
-      icon: 'category',
-    },
-
-    {
-      title: 'Home page look',
-      description: 'Dress up the "e" in the Zebron name for the season: Santa hat, party hat, graduation cap or the standard look.',
-      route: '/admin/appearance',
-      actionLabel: 'Choose a look',
-      icon: 'category',
-    },
-
-    {
-      title: 'AI and content checks',
-      description: 'AI usage and limits, plus weekly checks for broken links, out-of-date listings and duplicates.',
-      route: '/admin/ai-content',
-      actionLabel: 'Open',
-      icon: 'category',
-    },
-
-    {
-      title: 'Topics',
-      description: 'The "Search by Category" topics on Resources, with an introduction, tips and helpful links for each.',
-      route: '/admin/topics',
-      actionLabel: 'Manage topics',
-      icon: 'category',
-    },
-
-    {
       title: 'Resources',
-      description: 'Create, edit, publish, and manage resources.',
+      description: 'Resources and everything that classifies them: submissions to review, categories, resource types, topics and locations.',
       route: '/admin/resources',
-      actionLabel: 'Manage',
+      actionLabel: 'Manage resources',
       icon: 'resources',
+      links: [
+        { label: 'Resources', route: '/admin/resources' },
+        { label: 'Submissions', route: '/admin/submissions', keywords: 'submitted resources review' },
+        { label: 'Categories', route: '/admin/categories' },
+        { label: 'Types', route: '/admin/resource-types', keywords: 'resource types' },
+        { label: 'Topics', route: '/admin/topics', keywords: 'search by category' },
+        { label: 'Locations', route: '/admin/locations' },
+      ],
     },
 
     {
-      title: 'Organizations',
-      description: 'Manage organizations associated with resources.',
+      title: 'Organizations & requests',
+      description: 'Organizations, partner requests (apps, suspensions, terminations, ownership transfers, partner agreement) and requests for platform apps.',
       route: '/admin/organizations',
-      actionLabel: 'Manage',
+      actionLabel: 'Manage organizations',
       icon: 'organization',
+      links: [
+        { label: 'Organizations', route: '/admin/organizations' },
+        { label: 'Partner requests', route: '/admin/organizations/requests', keywords: 'partner agreement suspensions terminations' },
+        { label: 'App requests', route: '/admin/organizations/applications', keywords: 'platform apps requests' },
+      ],
     },
 
     {
-      title: 'Submissions',
-      description: 'Review and manage submitted resources.',
-      route: '/admin/submissions',
-      actionLabel: 'Manage',
-      icon: 'submission',
+      title: 'Users',
+      description: 'Manage user accounts, profiles, roles, and permissions.',
+      route: '/admin/users',
+      actionLabel: 'Manage users',
+      icon: 'users',
     },
 
     {
@@ -1109,74 +1136,95 @@ export class AdminDashboardComponent {
 
     {
       title: 'RondConnect',
-      description: 'Manage community posts, topics, comments, and moderation.',
-      route: '/community',
-      actionLabel: 'Manage community',
+      description: 'Moderate reported posts and comments, manage the public topics, or open the feed.',
+      route: '/admin/community/moderation',
+      actionLabel: 'Moderate',
       icon: 'community',
+      links: [
+        { label: 'Moderation', route: '/admin/community/moderation', keywords: 'reports community' },
+        { label: 'Topics', route: '/admin/community/topics', keywords: 'community topics' },
+        { label: 'Feed', route: '/community', keywords: 'community posts' },
+      ],
     },
 
     {
-      title: 'Users',
-      description: 'Manage user accounts, profiles, roles, and permissions.',
-      route: '/admin/users',
-      actionLabel: 'Manage users',
-      icon: 'users',
+      title: 'Support & mailbox',
+      description: 'Support tickets from users and partner organizations, and messages sent through the contact form.',
+      route: '/admin/support',
+      actionLabel: 'Open support',
+      icon: 'support_agent',
+      links: [
+        { label: 'Tickets', route: '/admin/support', keywords: 'support' },
+        { label: 'Contact mailbox', route: '/admin/contact', keywords: 'contact form messages' },
+      ],
     },
 
     {
-      title: 'Resource Types',
-      description: 'Manage the types used to classify resources across Zebron.',
-      route: '/admin/resource-types',
-      actionLabel: 'Manage resource types',
-      icon: 'resource-types',
+      title: 'Reviews',
+      description: 'Approve or reject reviews of Zebron before they appear on the home page.',
+      route: '/admin/reviews',
+      actionLabel: 'Moderate Reviews',
+      icon: 'reviews',
     },
 
     {
-      title: 'Locations',
-      description: 'Manage locations used by resources and location-based personalization.',
-      route: '/admin/locations',
-      actionLabel: 'Manage locations',
-      icon: 'locations',
+      title: 'Blog',
+      description: 'The public Zebron blog (write, review, schedule, pin) and the internal blog for staff: release notes, runbooks and updates.',
+      route: '/blog/manage',
+      actionLabel: 'Manage Blog',
+      icon: 'article',
+      links: [
+        { label: 'Public blog', route: '/blog/manage' },
+        { label: 'Internal (staff)', route: '/admin/blog', keywords: 'internal blog release notes runbooks' },
+      ],
+    },
+
+    {
+      title: 'Learning',
+      description: 'Create and edit Zebron courses, and see live who is learning: course progress, tests and exams, certificates.',
+      route: '/courses/manage',
+      actionLabel: 'Manage Courses',
+      icon: 'school',
+      links: [
+        { label: 'Courses', route: '/courses/manage' },
+        { label: 'Activity', route: '/admin/learning-activity', keywords: 'learning activity progress certificates' },
+      ],
     },
 
     {
       title: 'Test Center',
-      description: 'Zebron\'s public quizzes, their topics and questions.',
+      description: "Zebron's public quizzes, their topics and questions, and the programs organizations run themselves.",
       route: '/admin/test-center',
       actionLabel: 'Open Test Center',
       icon: 'test-center',
+      links: [
+        { label: 'Zebron quizzes', route: '/admin/test-center' },
+        { label: 'Partner programs', route: '/partner/dashboard', keywords: 'partner test center' },
+      ],
     },
 
     {
-      title: 'Partner Test Center',
-      description: 'Organizations manage their own programs, quizzes and questions.',
-      route: '/partner/dashboard',
-      actionLabel: 'Open Test Center',
-      icon: 'test-center',
-    },
-    {
-      title: 'Contact Mailbox',
-      description: 'Review and manage messages submitted through the contact form.',
-      route: '/admin/contact',
-      actionLabel: 'Open mailbox',
-      icon: 'contact',
+      title: 'Knowledge',
+      description: 'Create, manage, publish, and maintain Zebron knowledge articles.',
+      route: '/admin/knowledge',
+      actionLabel: 'Manage Knowledge',
+      icon: 'menu_book',
     },
 
     {
       title: 'Business Operations',
-      description:
-        'Manage business finances, revenue, expenses, compliance, activities, documents, and reports.',
+      description: 'Manage business finances, revenue, expenses, compliance, activities, documents, and reports.',
       route: '/admin/business',
       actionLabel: 'Open Business Operations',
       icon: 'business',
     },
 
     {
-      title: 'Configuration',
-      description: 'Manage system settings, platform configuration, and administrative options.',
-      route: '/admin/configuration',
-      actionLabel: 'Manage configuration',
-      icon: 'configuration',
+      title: 'Online booking',
+      description: 'Organizations taking appointments (Zebron included): booking pages, bookings, daily email use. Review new businesses and suspend spam.',
+      route: '/admin/appointments',
+      actionLabel: 'View online booking',
+      icon: 'event_available',
     },
 
     {
@@ -1188,102 +1236,29 @@ export class AdminDashboardComponent {
     },
 
     {
-      title: 'Knowledge',
-      description: 'Create, manage, publish, and maintain Zebron knowledge articles.',
-      route: '/admin/knowledge',
-      actionLabel: 'Manage Knowledge',
-      icon: 'menu_book',
+      title: 'Settings',
+      description: 'The Control Center (applications, security, settings), the Help Assistant, the home page look, and AI and content checks.',
+      route: '/admin/configuration',
+      actionLabel: 'Open Control Center',
+      icon: 'configuration',
+      links: [
+        { label: 'Control Center', route: '/admin/configuration', keywords: 'configuration' },
+        { label: 'Help Assistant', route: '/admin/configuration/help-assistant', keywords: 'ask for help chat' },
+        { label: 'Home page look', route: '/admin/appearance', keywords: 'appearance season hat' },
+        { label: 'AI checks', route: '/admin/ai-content', keywords: 'ai and content checks broken links duplicates' },
+      ],
     },
+
     {
-      title: 'Usage and costs',
-      description: 'Email, AI and file storage used by each organization and by Zebron: today, this month and the last 30 days. Set a daily email share per organization.',
+      title: 'Usage, costs & backups',
+      description: 'Email, AI and file storage used by each organization and by Zebron, and backups of every record, sign-in account and file list.',
       route: '/admin/usage',
       actionLabel: 'View usage',
       icon: 'data_usage',
-    },
-    {
-      title: 'Online booking',
-      description: 'Organizations taking appointments (Zebron included): booking pages, bookings, daily email use. Review new businesses and suspend spam.',
-      route: '/admin/appointments',
-      actionLabel: 'View online booking',
-      icon: 'event_available',
-    },
-    {
-      title: 'Learning activity',
-      description: 'Live: who is learning across Zebron and every organization. Course progress, tests and exams, certificates.',
-      route: '/admin/learning-activity',
-      actionLabel: 'View activity',
-      icon: 'insights',
-    },
-    {
-      title: 'Courses',
-      description: 'Create and edit Zebron courses: modules, lessons, videos, audio, slides and quick checks. Publish when ready.',
-      route: '/courses/manage',
-      actionLabel: 'Manage Courses',
-      icon: 'school',
-    },
-    {
-      title: 'Blog',
-      description: 'Write, review, schedule and pin posts on the public Zebron blog.',
-      route: '/blog/manage',
-      actionLabel: 'Manage Blog',
-      icon: 'article',
-    },
-    {
-      title: 'Internal Blog',
-      description: 'Release notes, runbooks and updates for Zebron staff and platform administrators only.',
-      route: '/admin/blog',
-      actionLabel: 'Open Internal Blog',
-      icon: 'shield_person',
-    },
-    {
-      title: 'Backups',
-      description: 'Back up every record, sign-in account and file list, download the files, and set up Google Cloud backups.',
-      route: '/admin/backups',
-      actionLabel: 'Open Backups',
-      icon: 'backup',
-    },
-    {
-      title: 'Help Assistant',
-      description: 'Switch the Ask for help chat on or off, choose the AI model and limits, edit its welcome text and sources, and try it.',
-      route: '/admin/configuration/help-assistant',
-      actionLabel: 'Configure Assistant',
-      icon: 'forum',
-    },
-    {
-      title: 'All Zebron Apps',
-      description: 'The public directory of every Zebron app (resources, jobs, training, Test Center, Community, tools), as visitors see it.',
-      route: '/apps',
-      actionLabel: 'View Public Apps',
-      icon: 'apps',
-    },
-    {
-      title: 'Support',
-      description: 'Answer support tickets from users and partner organizations, assign them and track their status.',
-      route: '/admin/support',
-      actionLabel: 'Open Support',
-      icon: 'support_agent',
-    },
-    {
-      title: 'Reviews',
-      description: 'Approve or reject reviews of Zebron before they appear on the home page.',
-      route: '/admin/reviews',
-      actionLabel: 'Moderate Reviews',
-      icon: 'reviews',
-    },
-    {
-      title: 'Partner Requests',
-      description: 'Review partner requests for apps, suspensions, terminations and ownership transfers, and edit the partner agreement.',
-      route: '/admin/organizations/requests',
-      actionLabel: 'Review Requests',
-      icon: 'assignment',
-    },
-     {
-      title: 'Platform Apps Requests',
-      description: 'Manage Requests for access to the platform resources and tools',
-      route: '/admin/organizations/applications',
-      actionLabel: 'Manage Requests',
-      icon: 'business',
+      links: [
+        { label: 'Usage and costs', route: '/admin/usage', keywords: 'email ai storage' },
+        { label: 'Backups', route: '/admin/backups' },
+      ],
     },
   ];
 
