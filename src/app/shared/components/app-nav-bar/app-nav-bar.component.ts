@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, PLATFORM_ID, afterNextRender, effect, inject, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -41,7 +41,7 @@ export const NAV_BAR_HIDE_MS = 5000;
  */
 @Component({
   selector: 'app-nav-bar',
-  imports: [MatIconModule, MatMenuModule, TranslatePipe],
+  imports: [MatIconModule, MatMenuModule, RouterLink, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
       <nav
@@ -134,7 +134,7 @@ export const NAV_BAR_HIDE_MS = 5000;
           mat-menu-item
           type="button"
           [attr.aria-expanded]="countryOpen()"
-          (click)="$event.stopPropagation(); countryOpen.set(!countryOpen()); languageOpen.set(false)"
+          (click)="$event.stopPropagation(); countryOpen.set(!countryOpen()); languageOpen.set(false); policiesOpen.set(false)"
         >
           <mat-icon aria-hidden="true">public</mat-icon>
           <span class="flex w-full items-center gap-2">
@@ -163,7 +163,7 @@ export const NAV_BAR_HIDE_MS = 5000;
           mat-menu-item
           type="button"
           [attr.aria-expanded]="languageOpen()"
-          (click)="$event.stopPropagation(); languageOpen.set(!languageOpen()); countryOpen.set(false)"
+          (click)="$event.stopPropagation(); languageOpen.set(!languageOpen()); countryOpen.set(false); policiesOpen.set(false)"
         >
           <mat-icon aria-hidden="true">translate</mat-icon>
           <span class="flex w-full items-center gap-2">
@@ -186,6 +186,26 @@ export const NAV_BAR_HIDE_MS = 5000;
                   }
                 </span>
               </button>
+            }
+          </div>
+        }
+        <!-- Policies: always within reach, to read again what was accepted. -->
+        <button
+          mat-menu-item
+          type="button"
+          [attr.aria-expanded]="policiesOpen()"
+          (click)="$event.stopPropagation(); policiesOpen.set(!policiesOpen()); countryOpen.set(false); languageOpen.set(false)"
+        >
+          <mat-icon aria-hidden="true">gavel</mat-icon>
+          <span class="flex w-full items-center gap-2">
+            <span>{{ 'Policies' | t }}</span>
+            <mat-icon aria-hidden="true" class="!m-0 ml-auto text-gray-500">{{ policiesOpen() ? 'expand_less' : 'expand_more' }}</mat-icon>
+          </span>
+        </button>
+        @if (policiesOpen()) {
+          <div class="bg-gray-50" role="group" [attr.aria-label]="'Policies' | t">
+            @for (policy of policyLinks; track policy.url) {
+              <a mat-menu-item class="!pl-14" [routerLink]="policy.url">{{ policy.label | t }}</a>
             }
           </div>
         }
@@ -251,6 +271,13 @@ export class AppNavBarComponent {
   protected readonly countryOpen = signal(false);
   /** The page's View dropdown inside the ⋯ menu. */
   protected readonly viewOpen = signal(false);
+  /** The Policies list inside the ⋯ menu is open. */
+  protected readonly policiesOpen = signal(false);
+  protected readonly policyLinks = [
+    { label: 'Terms of Use', url: '/terms' },
+    { label: 'Privacy Policy', url: '/privacy' },
+    { label: 'Community Standards', url: '/community/standards' },
+  ] as const;
 
   protected currentViewOption(view: PageViewOffer): PageViewOption | undefined {
     return view.options.find((option) => option.value === view.value());
@@ -314,6 +341,7 @@ export class AppNavBarComponent {
     this.languageOpen.set(false);
     this.countryOpen.set(false);
     this.viewOpen.set(false);
+    this.policiesOpen.set(false);
     this.restartTimer();
   }
 
