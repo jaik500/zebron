@@ -16,6 +16,7 @@ import type { Unsubscribe } from 'firebase/firestore';
 import { AuthService } from '../../../../core/services/auth.service';
 import { LoggerService } from '../../../../core/services/logger.service';
 import { CommunityScopeService } from '../../services/community-scope.service';
+import { CommunityUserService } from '../../services/community-user.service';
 
 import {
   ChatConversation,
@@ -153,6 +154,7 @@ export const ChatStore = signalStore(
     const authService = inject(AuthService);
     const logger = inject(LoggerService);
     const scope = inject(CommunityScopeService);
+    const communityUsers = inject(CommunityUserService);
 
     let messageSubscription: Unsubscribe | null = null;
 
@@ -279,8 +281,20 @@ export const ChatStore = signalStore(
   try {
     // Use the Firebase Authentication UID because Firestore
     // rules validate access using request.auth.uid.
-    const conversations =
+    let conversations =
       await chatService.getConversations(firebaseUid);
+
+    // Restricted Network: a restricted member does not see conversations
+    // with other restricted members (public RondConnect only).
+    if (!scope.organizationId()) {
+      const others = conversations.flatMap((conversation) =>
+        conversation.participantIds.filter((id) => id !== firebaseUid));
+      const unreachable = await communityUsers.unreachableIds(others).catch(() => new Set<string>());
+      if (unreachable.size) {
+        conversations = conversations.filter((conversation) =>
+          !conversation.participantIds.some((id) => unreachable.has(id)));
+      }
+    }
 
     patchState(store, {
       conversations,

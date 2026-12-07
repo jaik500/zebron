@@ -140,7 +140,10 @@ export class NewMessageDialogComponent implements OnInit {
       if (uid) {
         const follows = await this.followService.getFollowing(uid);
         const users = await this.userService.getUsersByIds(follows.map((follow) => follow.followingId).slice(0, 50));
-        this.following.set(users.filter((user) => user.id !== uid).sort((a, b) => a.displayName.localeCompare(b.displayName)));
+        const unreachable = await this.userService.unreachableIds(users.map((user) => user.id)).catch(() => new Set<string>());
+        this.following.set(
+          users.filter((user) => user.id !== uid && !unreachable.has(user.id)).sort((a, b) => a.displayName.localeCompare(b.displayName)),
+        );
       }
     } catch {
       this.following.set([]);
@@ -211,6 +214,10 @@ export class NewMessageDialogComponent implements OnInit {
           });
         }
       }
+      // Restricted Network: restricted members do not find each other.
+      const unreachable = await this.userService.unreachableIds([...seen.keys()]).catch(() => new Set<string>());
+      if (run !== this.searchRun) return;
+      unreachable.forEach((id) => seen.delete(id));
       // People you follow who match come first.
       const followed = new Set(this.following().map((user) => user.id));
       const words = text.toLowerCase();

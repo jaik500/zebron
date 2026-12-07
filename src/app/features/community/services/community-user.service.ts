@@ -374,6 +374,21 @@ export class CommunityUserService {
     return { id, restricted: await this.viewerCache.restricted };
   }
 
+  /**
+   * Of these member ids, the ones the signed-in member must not reach:
+   * other Restricted Network members, when the signed-in member is
+   * restricted too (empty otherwise).
+   */
+  async unreachableIds(userIds: readonly string[]): Promise<Set<string>> {
+    const viewer = await this.viewerRestriction();
+    const others = [...new Set(userIds)].filter((id) => id && id !== viewer.id);
+    if (!viewer.restricted || !others.length) return new Set();
+    const people = await this.getUsersByIds(others);
+    return new Set(
+      people.filter((person) => hiddenFromViewer(true, viewer.id, person)).map((person) => person.id),
+    );
+  }
+
   /** Platform administrators: put a member in the Restricted Network or take them out. */
   async setNetworkRestriction(userId: string, restricted: boolean): Promise<void> {
     await httpsCallable(firebaseFunctions, 'setNetworkRestriction')({ userId, restricted });

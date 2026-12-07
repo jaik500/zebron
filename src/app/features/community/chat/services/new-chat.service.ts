@@ -84,6 +84,13 @@ export class NewChatService {
       return;
     }
 
+    // Restricted Network: restricted members do not message each other.
+    const unreachable = await this.users.unreachableIds([person.userId]).catch(() => new Set<string>());
+    if (unreachable.has(person.userId)) {
+      this.toast.error('That member could not be found.');
+      return;
+    }
+
     const conversationId = await this.store.startDirectConversation(person);
     if (conversationId) {
       await this.goToMessages();
