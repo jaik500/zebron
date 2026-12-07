@@ -72,22 +72,32 @@ function readView(): 'grid' | 'list' {
               <mat-icon aria-hidden="true">more_vert</mat-icon>
             </button>
             <mat-menu #phoneMenu="matMenu" xPosition="before">
-              <p class="px-4 pb-1 pt-2 text-xs font-semibold uppercase tracking-wide text-[#6B7D84]">{{ 'View' | t }}</p>
-              <button mat-menu-item type="button" (click)="setView('grid')" [attr.aria-checked]="view() === 'grid'" role="menuitemradio">
-                <mat-icon>grid_view</mat-icon><span class="flex-1">{{ 'Cards' | t }}</span>
-                @if (view() === 'grid') { <mat-icon class="!ml-2 !mr-0 !text-[#007979]">check</mat-icon> }
-              </button>
-              <button mat-menu-item type="button" (click)="setView('list')" [attr.aria-checked]="view() === 'list'" role="menuitemradio">
-                <mat-icon>view_list</mat-icon><span class="flex-1">{{ 'List' | t }}</span>
-                @if (view() === 'list') { <mat-icon class="!ml-2 !mr-0 !text-[#007979]">check</mat-icon> }
-              </button>
-              <p class="mt-1 border-t border-[#E3EEEF] px-4 pb-1 pt-2 text-xs font-semibold uppercase tracking-wide text-[#6B7D84]">{{ 'Country' | t }}</p>
-              @for (option of countryOptions(); track option.code) {
-                <button mat-menu-item type="button" (click)="chooseCountry(option.code)" [attr.aria-checked]="country() === option.code" role="menuitemradio">
-                  <mat-icon>{{ option.code ? 'flag' : 'public' }}</mat-icon><span class="flex-1">{{ option.label }}</span>
-                  @if (country() === option.code) { <mat-icon class="!ml-2 !mr-0 !text-[#007979]">check</mat-icon> }
-                </button>
-              }
+              <!-- Two dropdowns; clicks and keys stay inside so the menu stays open while choosing. -->
+              <div class="flex w-64 flex-col gap-3 px-4 py-3" (click)="$event.stopPropagation()" (keydown)="$event.stopPropagation()">
+                <label class="flex flex-col gap-1 text-xs font-semibold uppercase tracking-wide text-[#6B7D84]">
+                  {{ 'View' | t }}
+                  <span class="relative">
+                    <select [ngModel]="view()" (ngModelChange)="setView($event)" name="phoneView"
+                      class="h-10 w-full cursor-pointer appearance-none rounded-lg border border-[#B8D1D3] bg-white pl-3 pr-8 text-sm font-semibold normal-case tracking-normal text-[#032D42] focus:border-[#007979] focus:outline-none">
+                      <option value="grid">{{ 'Cards' | t }}</option>
+                      <option value="list">{{ 'List' | t }}</option>
+                    </select>
+                    <mat-icon aria-hidden="true" class="pointer-events-none absolute right-2 top-1/2 !h-5 !w-5 -translate-y-1/2 !text-[20px] !text-[#032D42]">expand_more</mat-icon>
+                  </span>
+                </label>
+                <label class="flex flex-col gap-1 text-xs font-semibold uppercase tracking-wide text-[#6B7D84]">
+                  {{ 'Country' | t }}
+                  <span class="relative">
+                    <select [ngModel]="country()" (ngModelChange)="chooseCountry($event)" name="phoneCountry"
+                      class="h-10 w-full cursor-pointer appearance-none rounded-lg border border-[#B8D1D3] bg-white pl-3 pr-8 text-sm font-semibold normal-case tracking-normal text-[#032D42] focus:border-[#007979] focus:outline-none">
+                      @for (option of countryOptions(); track option.code) {
+                        <option [value]="option.code">{{ option.label }}</option>
+                      }
+                    </select>
+                    <mat-icon aria-hidden="true" class="pointer-events-none absolute right-2 top-1/2 !h-5 !w-5 -translate-y-1/2 !text-[20px] !text-[#032D42]">expand_more</mat-icon>
+                  </span>
+                </label>
+              </div>
             </mat-menu>
           </div>
 
@@ -243,13 +253,16 @@ function readView(): 'grid' | 'list' {
           <span class="hidden w-40 shrink-0 truncate text-sm text-[#6B7D84] md:block">{{ place(person) }}</span>
           <span class="hidden w-56 shrink-0 truncate text-xs text-[#475D66] lg:block">{{ (person.professional?.skills ?? []).slice(0, 3).join(' · ') }}</span>
           <div class="flex shrink-0 gap-2">
-            <a mat-stroked-button class="!h-9 !min-w-0 !rounded-xl !px-3" routerLink="/community/chat" [queryParams]="{ to: person.id }"
-              [attr.aria-label]="'Message {name}' | t: { name: person.displayName }" [title]="'Message' | t">
-              <mat-icon class="!mr-0">chat</mat-icon>
+            <!-- Plain buttons so the icon sits in the middle (Material's button icon has side margins). -->
+            <a routerLink="/community/chat" [queryParams]="{ to: person.id }"
+              [attr.aria-label]="'Message {name}' | t: { name: person.displayName }" [title]="'Message' | t"
+              class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#B8D1D3] text-[#007979] hover:bg-[#E5F4F4] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#007979]">
+              <mat-icon aria-hidden="true" class="!m-0 !h-5 !w-5 !text-[20px]">chat</mat-icon>
             </a>
-            <button mat-flat-button type="button" class="!h-9 !min-w-0 !rounded-xl !px-3" [disabled]="toggling() === person.id" (click)="toggleFollow(person)"
-              [attr.aria-label]="(isFollowing(person.id) ? 'Following' : 'Follow') | t">
-              <mat-icon class="max-sm:!mr-0">{{ isFollowing(person.id) ? 'how_to_reg' : 'person_add' }}</mat-icon>
+            <button type="button" [disabled]="toggling() === person.id" (click)="toggleFollow(person)"
+              [attr.aria-label]="(isFollowing(person.id) ? 'Following' : 'Follow') | t" [title]="(isFollowing(person.id) ? 'Following' : 'Follow') | t"
+              class="inline-flex h-9 min-w-9 items-center justify-center gap-1.5 rounded-xl bg-[#007979] px-2 text-sm font-semibold text-white hover:bg-[#006666] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#007979] focus-visible:ring-offset-1 disabled:opacity-60 sm:px-3">
+              <mat-icon aria-hidden="true" class="!m-0 !h-5 !w-5 !text-[20px]">{{ isFollowing(person.id) ? 'how_to_reg' : 'person_add' }}</mat-icon>
               <span class="hidden sm:inline">{{ (isFollowing(person.id) ? 'Following' : 'Follow') | t }}</span>
             </button>
           </div>
