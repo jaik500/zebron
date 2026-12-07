@@ -62,6 +62,7 @@ import { ZEBRON_SOCIAL_LINKS } from '../../config/social-links';
             <br />
             <a routerLink="/privacy" class="hover:text-white">Privacy</a><span class="mx-1.5 text-white/30" aria-hidden="true">·</span>
             <a routerLink="/terms" class="hover:text-white">Terms</a><span class="mx-1.5 text-white/30" aria-hidden="true">·</span>
+            <a routerLink="/community/standards" class="hover:text-white">Community Standards</a><span class="mx-1.5 text-white/30" aria-hidden="true">·</span>
             <a routerLink="/accessibility" class="hover:text-white">Accessibility</a><span class="mx-1.5 text-white/30" aria-hidden="true">·</span>
             <a routerLink="/faq" class="hover:text-white">FAQ</a>
           </nav>
@@ -269,6 +270,17 @@ import { ZEBRON_SOCIAL_LINKS } from '../../config/social-links';
                          hover:text-white"
                 >
                   Terms of Use
+                </a>
+              </li>
+              <li>
+                <a
+                  routerLink="/community/standards"
+                  class="text-sm
+                         text-white/70
+                         transition
+                         hover:text-white"
+                >
+                  Community Standards
                 </a>
               </li>
               <li>

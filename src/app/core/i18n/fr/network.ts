@@ -42,6 +42,7 @@ export const FR_NETWORK: Readonly<Record<string, string>> = {
   'Separate several with commas.': 'Séparez-les par des virgules.',
   'Languages': 'Langues',
   'Language': 'Langue',
+  'Policies': 'Politiques',
   'Level': 'Niveau',
   'Français': 'Français',
   'French, English, Pidgin, Duala, Ewondo…': 'Français, anglais, pidgin, duala, ewondo…',
