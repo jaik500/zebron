@@ -7,6 +7,17 @@ service cloud.firestore {
     // COMMON HELPERS
     // ============================================================
 
+    // Length checks shared by many validators (one call compiles much smaller
+    // than the same checks written out; Firestore limits compiled rules to
+    // 256,000 bytes).
+    function isText(value, minSize, maxSize) {
+      return value is string && value.size() >= minSize && value.size() <= maxSize;
+    }
+
+    function isShortList(value, maxSize) {
+      return value is list && value.size() <= maxSize;
+    }
+
     function isAuthenticated() {
       return request.auth != null;
     }
@@ -367,18 +378,22 @@ service cloud.firestore {
       // CREATE
       // ----------------------------------------------------------
 
-      allow create: if isOrganizationApplicationRequestOwnerForCreate()
-        && request.resource.data.get("status", "") in [
+      function createRule1() {
+        let rd = request.resource.data;
+        return isOrganizationApplicationRequestOwnerForCreate()
+        && rd.get("status", "") in [
           "draft",
           "submitted"
         ]
-        && request.resource.data.get("organizationName", "") is string
-        && request.resource.data.get("organizationName", "") != ""
-        && request.resource.data.get("contactName", "") is string
-        && request.resource.data.get("contactName", "") != ""
-        && request.resource.data.get("contactEmail", "") is string
-        && request.resource.data.get("contactEmail", "") != ""
-        && request.resource.data.get("requestedApplications", []) is list;
+        && rd.get("organizationName", "") is string
+        && rd.get("organizationName", "") != ""
+        && rd.get("contactName", "") is string
+        && rd.get("contactName", "") != ""
+        && rd.get("contactEmail", "") is string
+        && rd.get("contactEmail", "") != ""
+        && rd.get("requestedApplications", []) is list;
+      }
+      allow create: if createRule1();
 
       // ----------------------------------------------------------
       // UPDATE
@@ -481,20 +496,22 @@ service cloud.firestore {
           ]
         );
 
-      allow update: if isPlatformAdmin()
+      function updateRule2() {
+        let rd = request.resource.data;
+        return isPlatformAdmin()
         || (
           isOrganizationConfigurable(organizationId)
           && isOrganizationAdmin(organizationId)
           && resource.data.organizationId == organizationId
-          && request.resource.data.organizationId == organizationId
-          && request.resource.data.applicationId == applicationId
-          && request.resource.data.applicationId
+          && rd.organizationId == organizationId
+          && rd.applicationId == applicationId
+          && rd.applicationId
             == resource.data.applicationId
-          && request.resource.data.status != "active"
+          && rd.status != "active"
 
           // Prevent organization admins from changing fields
           // controlled by trusted provisioning operations.
-          && !request.resource.data.diff(resource.data)
+          && !rd.diff(resource.data)
             .affectedKeys()
             .hasAny([
               "provisioningStrategy",
@@ -504,6 +521,8 @@ service cloud.firestore {
               "activatedAt"
             ])
         );
+      }
+      allow update: if updateRule2();
 
       allow delete: if isPlatformAdmin()
         || (
@@ -630,18 +649,22 @@ service cloud.firestore {
           && isOrganizationManagerOrAbove(resource.data.get("organizationId", ""))
         );
 
-      allow list: if isPlatformAdmin()
+      function listRule3() {
+        let rs = resource.data;
+        return isPlatformAdmin()
         || (
           isAuthenticated()
-          && resource.data.keys().hasAll(["userId"])
-          && resource.data.get("userId", "") == request.auth.uid
+          && rs.keys().hasAll(["userId"])
+          && rs.get("userId", "") == request.auth.uid
         )
         || (
           isAuthenticated()
-          && resource.data.keys().hasAll(["organizationId"])
-          && isOrganizationOperational(resource.data.get("organizationId", ""))
-          && isOrganizationManagerOrAbove(resource.data.get("organizationId", ""))
+          && rs.keys().hasAll(["organizationId"])
+          && isOrganizationOperational(rs.get("organizationId", ""))
+          && isOrganizationManagerOrAbove(rs.get("organizationId", ""))
         );
+      }
+      allow list: if listRule3();
 
       /*
        * The document ID must be {userId}_{organizationId}, matching the
@@ -650,54 +673,62 @@ service cloud.firestore {
        * ID would grant access to that organization.
        */
       function hasMatchingMembershipId() {
-        return request.resource.data.get("userId", "") is string
-          && request.resource.data.get("organizationId", "") is string
-          && request.resource.data.get("userId", "") != ""
-          && request.resource.data.get("organizationId", "") != ""
-          && membershipId == request.resource.data.get("userId", "")
-            + "_" + request.resource.data.get("organizationId", "");
+        let rd = request.resource.data;
+        return rd.get("userId", "") is string
+          && rd.get("organizationId", "") is string
+          && rd.get("userId", "") != ""
+          && rd.get("organizationId", "") != ""
+          && membershipId == rd.get("userId", "")
+            + "_" + rd.get("organizationId", "");
       }
 
       /*
        * New memberships can only carry a role below the creator's.
        */
-      allow create: if hasMatchingMembershipId()
+      function createRule4() {
+        let rd = request.resource.data;
+        return hasMatchingMembershipId()
         && (
         isPlatformAdmin()
         || (
-          request.resource.data.get("organizationId", "") != ""
-          && isOrganizationOperational(request.resource.data.get("organizationId", ""))
-          && request.resource.data.get("userId", "") != request.auth.uid
+          rd.get("organizationId", "") != ""
+          && isOrganizationOperational(rd.get("organizationId", ""))
+          && rd.get("userId", "") != request.auth.uid
           && canManageOrganizationRole(
-            request.resource.data.get("organizationId", ""),
-            request.resource.data.get("role", "")
+            rd.get("organizationId", ""),
+            rd.get("role", "")
           )
         )
         );
+      }
+      allow create: if createRule4();
 
       // Updates must keep the ID and the fields in step as well.
-      allow update: if hasMatchingMembershipId()
+      function updateRule5() {
+        let rd = request.resource.data;
+        let rs = resource.data;
+        return hasMatchingMembershipId()
         && (
         isPlatformAdmin()
 
         // Change role or status of someone below you, to a role
         // that is still below you. Never your own membership.
         || (
-          isOrganizationOperational(resource.data.get("organizationId", ""))
-          && request.auth.uid != resource.data.get("userId", "")
-          && request.resource.data.get("userId", "")
-            == resource.data.get("userId", "")
-          && request.resource.data.get("organizationId", "")
-            == resource.data.get("organizationId", "")
+          isOrganizationOperational(rs.get("organizationId", ""))
+          && request.auth.uid != rs.get("userId", "")
+          && rd.get("userId", "")
+            == rs.get("userId", "")
+          && rd.get("organizationId", "")
+            == rs.get("organizationId", "")
           && canManageOrganizationRole(
-            resource.data.get("organizationId", ""),
-            resource.data.get("role", "")
+            rs.get("organizationId", ""),
+            rs.get("role", "")
           )
           && canManageOrganizationRole(
-            resource.data.get("organizationId", ""),
-            request.resource.data.get("role", "")
+            rs.get("organizationId", ""),
+            rd.get("role", "")
           )
-          && request.resource.data.diff(resource.data)
+          && rd.diff(rs)
             .affectedKeys()
             .hasOnly([
               "role",
@@ -713,10 +744,10 @@ service cloud.firestore {
         // Admins and owners may update their own directory details,
         // but never their own role or status.
         || (
-          isOrganizationOperational(resource.data.get("organizationId", ""))
-          && request.auth.uid == resource.data.get("userId", "")
-          && isOrganizationAdmin(resource.data.get("organizationId", ""))
-          && request.resource.data.diff(resource.data)
+          isOrganizationOperational(rs.get("organizationId", ""))
+          && request.auth.uid == rs.get("userId", "")
+          && isOrganizationAdmin(rs.get("organizationId", ""))
+          && rd.diff(rs)
             .affectedKeys()
             .hasOnly([
               "displayName",
@@ -727,6 +758,8 @@ service cloud.firestore {
             ])
         )
         );
+      }
+      allow update: if updateRule5();
 
       allow delete: if isPlatformAdmin()
         || (
@@ -1042,7 +1075,7 @@ service cloud.firestore {
       function validBrandFile(url, path) {
         return (url == null && path == null)
           || (
-            url is string && url.size() <= 2048
+            isText(url, 0, 2048)
             && url.matches('(https://firebasestorage[.]googleapis[.]com|http://(127[.]0[.]0[.]1|localhost):[0-9]+)/.*')
             && path is string
             && path.matches('organizations/' + organizationId + '/branding/[^/]+')
@@ -1050,13 +1083,14 @@ service cloud.firestore {
       }
 
       function validBranding() {
-        return request.resource.data.keys().hasOnly(['accent', 'background', 'logoUrl', 'logoPath', 'appIconUrl', 'appIconPath', 'updatedAt', 'updatedBy'])
-          && request.resource.data.accent in ['teal', 'blue', 'cyan', 'purple', 'rose', 'orange', 'green', 'brown']
-          && request.resource.data.get('background', 'plain') in ['plain', 'tinted', 'gray', 'dark-gray']
-          && validBrandFile(request.resource.data.get('logoUrl', null), request.resource.data.get('logoPath', null))
-          && validBrandFile(request.resource.data.get('appIconUrl', null), request.resource.data.get('appIconPath', null))
-          && request.resource.data.updatedAt == request.time
-          && request.resource.data.updatedBy == request.auth.uid;
+        let rd = request.resource.data;
+        return rd.keys().hasOnly(['accent', 'background', 'logoUrl', 'logoPath', 'appIconUrl', 'appIconPath', 'updatedAt', 'updatedBy'])
+          && rd.accent in ['teal', 'blue', 'cyan', 'purple', 'rose', 'orange', 'green', 'brown']
+          && rd.get('background', 'plain') in ['plain', 'tinted', 'gray', 'dark-gray']
+          && validBrandFile(rd.get('logoUrl', null), rd.get('logoPath', null))
+          && validBrandFile(rd.get('appIconUrl', null), rd.get('appIconPath', null))
+          && rd.updatedAt == request.time
+          && rd.updatedBy == request.auth.uid;
       }
 
       allow get: if isPlatformAdmin() || isOrganizationMember(organizationId);
@@ -1342,7 +1376,8 @@ service cloud.firestore {
     // ============================================================
 
     function isValidKnowledgeArticle() {
-      return request.resource.data.keys().hasAll([
+      let rd = request.resource.data;
+      return rd.keys().hasAll([
         'id',
         'applicationKey',
         'title',
@@ -1358,28 +1393,29 @@ service cloud.firestore {
         'updatedAt',
         'downloadable'
       ])
-      && request.resource.data.id is string
-      && request.resource.data.applicationKey is string
-      && request.resource.data.title is string
-      && request.resource.data.content is string
-      && request.resource.data.contentType is string
-      && request.resource.data.category is string
-      && request.resource.data.tags is list
-      && request.resource.data.audience is list
-      && request.resource.data.status in [
+      && rd.id is string
+      && rd.applicationKey is string
+      && rd.title is string
+      && rd.content is string
+      && rd.contentType is string
+      && rd.category is string
+      && rd.tags is list
+      && rd.audience is list
+      && rd.status in [
         'draft',
         'published',
         'archived'
       ]
-      && request.resource.data.version is int
-      && request.resource.data.authorId is string
-      && request.resource.data.createdAt is string
-      && request.resource.data.updatedAt is string
-      && request.resource.data.downloadable is bool;
+      && rd.version is int
+      && rd.authorId is string
+      && rd.createdAt is string
+      && rd.updatedAt is string
+      && rd.downloadable is bool;
     }
 
     function isValidKnowledgeArticleVersion() {
-      return request.resource.data.keys().hasAll([
+      let rd = request.resource.data;
+      return rd.keys().hasAll([
         'id',
         'articleId',
         'version',
@@ -1392,17 +1428,17 @@ service cloud.firestore {
         'createdBy',
         'createdAt'
       ])
-      && request.resource.data.id is string
-      && request.resource.data.articleId is string
-      && request.resource.data.version is int
-      && request.resource.data.title is string
-      && request.resource.data.content is string
-      && request.resource.data.contentType is string
-      && request.resource.data.category is string
-      && request.resource.data.tags is list
-      && request.resource.data.audience is list
-      && request.resource.data.createdBy is string
-      && request.resource.data.createdAt is string;
+      && rd.id is string
+      && rd.articleId is string
+      && rd.version is int
+      && rd.title is string
+      && rd.content is string
+      && rd.contentType is string
+      && rd.category is string
+      && rd.tags is list
+      && rd.audience is list
+      && rd.createdBy is string
+      && rd.createdAt is string;
     }
 
     // ============================================================
@@ -1512,16 +1548,15 @@ service cloud.firestore {
       }
 
       function validProfessional(data) {
-        return data.get("headline", "") is string
-        && data.get("headline", "").size() <= 120
-        && data.get("openTo", []) is list && data.get("openTo", []).size() <= 4
-        && data.get("experience", []) is list && data.get("experience", []).size() <= 20
-        && data.get("education", []) is list && data.get("education", []).size() <= 10
-        && data.get("skills", []) is list && data.get("skills", []).size() <= 50
-        && data.get("languages", []) is list && data.get("languages", []).size() <= 10
-        && data.get("portfolio", []) is list && data.get("portfolio", []).size() <= 12
-        && data.get("interests", []) is list && data.get("interests", []).size() <= 20
-        && data.get("credentials", []) is list && data.get("credentials", []).size() <= 20
+        return isText(data.get("headline", ""), 0, 120)
+        && isShortList(data.get("openTo", []), 4)
+        && isShortList(data.get("experience", []), 20)
+        && isShortList(data.get("education", []), 10)
+        && isShortList(data.get("skills", []), 50)
+        && isShortList(data.get("languages", []), 10)
+        && isShortList(data.get("portfolio", []), 12)
+        && isShortList(data.get("interests", []), 20)
+        && isShortList(data.get("credentials", []), 20)
         && data.get("hiddenFromPeople", false) is bool
         && data.get("hideLocation", false) is bool;
       }
@@ -1854,25 +1889,27 @@ service cloud.firestore {
     // ============================================================
 
     function canCreatePlatformTestAttempt() {
+      let rd = request.resource.data;
       return isAuthenticated()
-        && request.resource.data.get("organizationId", "missing") == null
-        && request.resource.data.get("userId", "") == request.auth.uid
-        && request.resource.data.get("quizId", "") is string
+        && rd.get("organizationId", "missing") == null
+        && rd.get("userId", "") == request.auth.uid
+        && rd.get("quizId", "") is string
         && isActivePublicPlatformQuiz(
-          request.resource.data.quizId
+          rd.quizId
         );
     }
 
     function canCreatePlatformTestResult() {
-      let attemptId = request.resource.data.get("attemptId", "");
-      let quizId = request.resource.data.get("quizId", "");
+      let rd = request.resource.data;
+      let attemptId = rd.get("attemptId", "");
+      let quizId = rd.get("quizId", "");
 
       let attemptPath =
         /databases/$(database)/documents/quizAttempts/$(attemptId);
 
       return isAuthenticated()
-        && request.resource.data.get("organizationId", "missing") == null
-        && request.resource.data.get("userId", "") == request.auth.uid
+        && rd.get("organizationId", "missing") == null
+        && rd.get("userId", "") == request.auth.uid
         && quizId is string
         && isActivePublicPlatformQuiz(quizId)
         && attemptId is string
@@ -2001,29 +2038,33 @@ service cloud.firestore {
           || isOrganizationMember(resource.data.organizationId)
         );
 
-      allow create: if isAuthenticated()
-        && request.resource.data.keys().hasOnly([
+      function createRule6() {
+        let rd = request.resource.data;
+        return isAuthenticated()
+        && rd.keys().hasOnly([
           "articleKey", "articleId", "source", "organizationId", "userId", "createdAt"
         ])
-        && request.resource.data.userId == request.auth.uid
-        && likeId == request.resource.data.articleKey + "_" + request.auth.uid
-        && request.resource.data.articleKey is string
-        && request.resource.data.articleId is string
-        && request.resource.data.createdAt == request.time
+        && rd.userId == request.auth.uid
+        && likeId == rd.articleKey + "_" + request.auth.uid
+        && rd.articleKey is string
+        && rd.articleId is string
+        && rd.createdAt == request.time
         && (
           (
-            request.resource.data.source == "zebron"
-            && request.resource.data.organizationId == null
-            && request.resource.data.articleKey == "zebron_" + request.resource.data.articleId
+            rd.source == "zebron"
+            && rd.organizationId == null
+            && rd.articleKey == "zebron_" + rd.articleId
           )
           || (
-            request.resource.data.source == "organization"
-            && request.resource.data.organizationId is string
-            && request.resource.data.articleKey
-              == "org_" + request.resource.data.organizationId + "_" + request.resource.data.articleId
-            && isOrganizationMember(request.resource.data.organizationId)
+            rd.source == "organization"
+            && rd.organizationId is string
+            && rd.articleKey
+              == "org_" + rd.organizationId + "_" + rd.articleId
+            && isOrganizationMember(rd.organizationId)
           )
         );
+      }
+      allow create: if createRule6();
 
       allow update: if false;
 
@@ -2047,31 +2088,33 @@ service cloud.firestore {
           && isOrganizationStaffOrAbove(resource.data.organizationId)
         );
 
-      allow create: if isAuthenticated()
-        && request.resource.data.keys().hasOnly([
+      function createRule7() {
+        let rd = request.resource.data;
+        return isAuthenticated()
+        && rd.keys().hasOnly([
           "articleKey", "articleId", "articleTitle", "source", "organizationId",
           "reason", "details", "reporterId", "reporterName", "status", "createdAt"
         ])
-        && request.resource.data.reporterId == request.auth.uid
-        && reportId == request.auth.uid + "_" + request.resource.data.articleKey
-        && request.resource.data.status == "open"
-        && request.resource.data.createdAt == request.time
-        && request.resource.data.reason in ["incorrect", "outdated", "inappropriate", "spam", "broken", "other"]
-        && request.resource.data.details is string
-        && request.resource.data.details.size() <= 1000
-        && request.resource.data.articleTitle is string
-        && request.resource.data.articleTitle.size() <= 200
+        && rd.reporterId == request.auth.uid
+        && reportId == request.auth.uid + "_" + rd.articleKey
+        && rd.status == "open"
+        && rd.createdAt == request.time
+        && rd.reason in ["incorrect", "outdated", "inappropriate", "spam", "broken", "other"]
+        && isText(rd.details, 0, 1000)
+        && isText(rd.articleTitle, 0, 200)
         && (
           (
-            request.resource.data.source == "zebron"
-            && request.resource.data.organizationId == null
+            rd.source == "zebron"
+            && rd.organizationId == null
           )
           || (
-            request.resource.data.source == "organization"
-            && request.resource.data.organizationId is string
-            && isOrganizationMember(request.resource.data.organizationId)
+            rd.source == "organization"
+            && rd.organizationId is string
+            && isOrganizationMember(rd.organizationId)
           )
         );
+      }
+      allow create: if createRule7();
 
       // Reviewers mark reports resolved; nothing else changes.
       allow update: if (
@@ -2116,7 +2159,7 @@ service cloud.firestore {
       // Zebron quizzes an organization links to its program: optional list of up to 50 IDs.
       function validProgramPlatformQuizIds(data) {
         return !('platformQuizIds' in data)
-          || (data.platformQuizIds is list && data.platformQuizIds.size() <= 50);
+          || (isShortList(data.platformQuizIds, 50));
       }
 
       allow get: if isPlatformAdmin()
@@ -2135,17 +2178,21 @@ service cloud.firestore {
           )
         );
 
-      allow create: if isPlatformAdmin()
+      function createRule8() {
+        let rd = request.resource.data;
+        return isPlatformAdmin()
         || (
           isAuthenticated()
-          && request.resource.data.organizationId is string
-          && request.resource.data.organizationId != ""
+          && rd.organizationId is string
+          && rd.organizationId != ""
           && isTestCenterAdmin(
-            request.resource.data.organizationId
+            rd.organizationId
           )
-          && request.resource.data.quizCount == 0
-          && validProgramPlatformQuizIds(request.resource.data)
+          && rd.quizCount == 0
+          && validProgramPlatformQuizIds(rd)
         );
+      }
+      allow create: if createRule8();
 
       allow update: if isPlatformAdmin()
         || (
@@ -2174,60 +2221,72 @@ service cloud.firestore {
 
     match /quizzes/{quizId} {
 
-      allow get: if isPlatformAdmin()
+      function getRule9() {
+        let rs = resource.data;
+        return isPlatformAdmin()
         || (
           isAuthenticated()
-          && resource.data.scope == 'platform'
-          && resource.data.accessType == 'public'
-          && resource.data.organizationId == null
-          && resource.data.active == true
+          && rs.scope == 'platform'
+          && rs.accessType == 'public'
+          && rs.organizationId == null
+          && rs.active == true
         )
         || (
-          resource.data.scope == 'organization'
-          && resource.data.accessType == 'organization-members'
-          && resource.data.organizationId != null
+          rs.scope == 'organization'
+          && rs.accessType == 'organization-members'
+          && rs.organizationId != null
           && isTestCenterMember(
-            resource.data.organizationId
+            rs.organizationId
           )
-          && resource.data.active == true
+          && rs.active == true
         );
+      }
+      allow get: if getRule9();
 
-      allow list: if isPlatformAdmin()
+      function listRule10() {
+        let rs = resource.data;
+        return isPlatformAdmin()
         || (
           isAuthenticated()
           && (
             (
-              resource.data.scope == 'platform'
-              && resource.data.accessType == 'public'
-              && resource.data.active == true
+              rs.scope == 'platform'
+              && rs.accessType == 'public'
+              && rs.active == true
             )
             ||
             (
-              resource.data.scope == 'organization'
-              && resource.data.accessType == 'organization-members'
-              && resource.data.organizationId != null
+              rs.scope == 'organization'
+              && rs.accessType == 'organization-members'
+              && rs.organizationId != null
               && isTestCenterMember(
-                resource.data.organizationId
+                rs.organizationId
               )
-              && resource.data.active == true
+              && rs.active == true
             )
           )
         );
+      }
+      allow list: if listRule10();
 
-      allow create: if
-        request.resource.data.scope == 'organization'
-        && request.resource.data.accessType
+      function createRule11() {
+        let rd = request.resource.data;
+        return
+        rd.scope == 'organization'
+        && rd.accessType
           == 'organization-members'
-        && request.resource.data.organizationId is string
-        && request.resource.data.programId is string
-        && request.resource.data.programId != ""
+        && rd.organizationId is string
+        && rd.programId is string
+        && rd.programId != ""
         && canCreateTestCenterDocument(
-          request.resource.data.organizationId
+          rd.organizationId
         )
         && quizProgramBelongsToOrganization(
-          request.resource.data.programId,
-          request.resource.data.organizationId
+          rd.programId,
+          rd.organizationId
         );
+      }
+      allow create: if createRule11();
 
       allow create: if
         isPlatformAdmin()
@@ -2235,25 +2294,30 @@ service cloud.firestore {
         && request.resource.data.accessType == 'public'
         && request.resource.data.organizationId == null;
 
-      allow update: if isPlatformAdmin()
+      function updateRule12() {
+        let rd = request.resource.data;
+        let rs = resource.data;
+        return isPlatformAdmin()
         || (
-          resource.data.scope == 'organization'
-          && resource.data.organizationId is string
-          && request.resource.data.scope == 'organization'
-          && request.resource.data.organizationId
-            == resource.data.organizationId
-          && request.resource.data.accessType
+          rs.scope == 'organization'
+          && rs.organizationId is string
+          && rd.scope == 'organization'
+          && rd.organizationId
+            == rs.organizationId
+          && rd.accessType
             == 'organization-members'
-          && request.resource.data.programId is string
-          && request.resource.data.programId != ""
+          && rd.programId is string
+          && rd.programId != ""
           && canCreateTestCenterDocument(
-            resource.data.organizationId
+            rs.organizationId
           )
           && quizProgramBelongsToOrganization(
-            request.resource.data.programId,
-            resource.data.organizationId
+            rd.programId,
+            rs.organizationId
           )
         );
+      }
+      allow update: if updateRule12();
 
       allow delete: if isPlatformAdmin()
         || (
@@ -2285,36 +2349,44 @@ service cloud.firestore {
      */
     match /quizTopics/{topicId} {
 
-      allow get, list: if isPlatformAdmin()
+      function getRule13() {
+        let rs = resource.data;
+        return isPlatformAdmin()
         || (
           isAuthenticated()
-          && resource.data.get("scope", "") == "platform"
-          && resource.data.get("organizationId", null) == null
-          && resource.data.get("active", false) == true
+          && rs.get("scope", "") == "platform"
+          && rs.get("organizationId", null) == null
+          && rs.get("active", false) == true
           && isActivePublicPlatformQuiz(
-            resource.data.get("quizId", "")
+            rs.get("quizId", "")
           )
         )
         || (
-          resource.data.get("organizationId", null) != null
-          && isTestCenterMember(resource.data.organizationId)
-          && resource.data.get("active", false) == true
+          rs.get("organizationId", null) != null
+          && isTestCenterMember(rs.organizationId)
+          && rs.get("active", false) == true
         )
         || (
-          resource.data.get("organizationId", null) != null
-          && isTestCenterAdmin(resource.data.organizationId)
+          rs.get("organizationId", null) != null
+          && isTestCenterAdmin(rs.organizationId)
         );
+      }
+      allow get, list: if getRule13();
 
-      allow create: if
+      function createRule14() {
+        let rd = request.resource.data;
+        return
         (
-          request.resource.data.organizationId is string
-          && request.resource.data.quizId is string
+          rd.organizationId is string
+          && rd.quizId is string
           && canCreateTestCenterTopic(
-            request.resource.data.organizationId,
-            request.resource.data.quizId
+            rd.organizationId,
+            rd.quizId
           )
         )
-        || canCreatePlatformTopic(request.resource.data);
+        || canCreatePlatformTopic(rd);
+      }
+      allow create: if createRule14();
 
       allow update: if
         isTestCenterAdmin(resource.data.organizationId)
@@ -2355,61 +2427,73 @@ service cloud.firestore {
 
     match /quizQuestions/{questionId} {
 
-      allow get: if isPlatformAdmin()
+      function getRule15() {
+        let rs = resource.data;
+        return isPlatformAdmin()
         || (
           isAuthenticated()
-          && resource.data.get("scope", "") == "platform"
-          && resource.data.get("organizationId", null) == null
+          && rs.get("scope", "") == "platform"
+          && rs.get("organizationId", null) == null
           && isPublishedPlatformQuestion(questionId)
-          && quizAllowsBrowserAnswers(resource.data.get("quizId", ""))
+          && quizAllowsBrowserAnswers(rs.get("quizId", ""))
         )
         || (
-          resource.data.get("organizationId", null) != null
-          && isTestCenterMember(resource.data.organizationId)
-          && resource.data.get("status", "") == "published"
-          && quizAllowsBrowserAnswers(resource.data.get("quizId", ""))
+          rs.get("organizationId", null) != null
+          && isTestCenterMember(rs.organizationId)
+          && rs.get("status", "") == "published"
+          && quizAllowsBrowserAnswers(rs.get("quizId", ""))
         )
         || (
-          resource.data.get("organizationId", null) != null
-          && isTestCenterAdmin(resource.data.organizationId)
+          rs.get("organizationId", null) != null
+          && isTestCenterAdmin(rs.organizationId)
         );
+      }
+      allow get: if getRule15();
 
-      allow list: if isPlatformAdmin()
+      function listRule16() {
+        let rs = resource.data;
+        return isPlatformAdmin()
         || (
           isAuthenticated()
-          && resource.data.get("scope", "") == "platform"
-          && resource.data.get("organizationId", null) == null
-          && resource.data.get("status", "") == "published"
+          && rs.get("scope", "") == "platform"
+          && rs.get("organizationId", null) == null
+          && rs.get("status", "") == "published"
           && isActivePublicPlatformQuiz(
-            resource.data.get("quizId", "")
+            rs.get("quizId", "")
           )
-          && quizAllowsBrowserAnswers(resource.data.get("quizId", ""))
+          && quizAllowsBrowserAnswers(rs.get("quizId", ""))
         )
         || (
           isAuthenticated()
-          && resource.data.get("organizationId", null) != null
-          && isTestCenterMember(resource.data.organizationId)
-          && resource.data.get("status", "") == "published"
-          && quizAllowsBrowserAnswers(resource.data.get("quizId", ""))
+          && rs.get("organizationId", null) != null
+          && isTestCenterMember(rs.organizationId)
+          && rs.get("status", "") == "published"
+          && quizAllowsBrowserAnswers(rs.get("quizId", ""))
         )
         || (
           isAuthenticated()
-          && resource.data.get("organizationId", null) != null
-          && isTestCenterAdmin(resource.data.organizationId)
+          && rs.get("organizationId", null) != null
+          && isTestCenterAdmin(rs.organizationId)
         );
+      }
+      allow list: if listRule16();
 
-      allow create: if
+      function createRule17() {
+        let rd = request.resource.data;
+        return
         (
-          request.resource.data.organizationId is string
-          && request.resource.data.quizId is string
-          && request.resource.data.topicId is string
+          rd.organizationId is string
+          && rd.quizId is string
+          && rd.topicId is string
           && canCreateTestCenterQuestion(
-            request.resource.data.organizationId,
-            request.resource.data.quizId,
-            request.resource.data.topicId
+            rd.organizationId,
+            rd.quizId,
+            rd.topicId
           )
         )
-        || canCreatePlatformQuestion(request.resource.data);
+        || canCreatePlatformQuestion(rd);
+      }
+      allow create: if createRule17();
 
       allow update: if
         isTestCenterAdmin(resource.data.organizationId)
@@ -2431,39 +2515,47 @@ service cloud.firestore {
     // Zebron (platform) records (organizationId null): learners read their own.
     match /quizAttempts/{attemptId} {
 
-      allow get: if isPlatformAdmin()
+      function getRule18() {
+        let rs = resource.data;
+        return isPlatformAdmin()
         || (
-          resource.data.organizationId != null
-          && isTestCenterMember(resource.data.organizationId)
-          && resource.data.get("userId", "") == request.auth.uid
+          rs.organizationId != null
+          && isTestCenterMember(rs.organizationId)
+          && rs.get("userId", "") == request.auth.uid
         )
         || (
-          resource.data.organizationId != null
-          && canReviewTestCenterResults(resource.data.organizationId)
+          rs.organizationId != null
+          && canReviewTestCenterResults(rs.organizationId)
         )
         || (
           isAuthenticated()
-          && resource.data.organizationId == null
-          && resource.data.get("userId", "") == request.auth.uid
+          && rs.organizationId == null
+          && rs.get("userId", "") == request.auth.uid
         );
+      }
+      allow get: if getRule18();
 
-      allow list: if isPlatformAdmin()
+      function listRule19() {
+        let rs = resource.data;
+        return isPlatformAdmin()
         || (
           isAuthenticated()
-          && resource.data.organizationId != null
-          && isTestCenterMember(resource.data.organizationId)
-          && resource.data.get("userId", "") == request.auth.uid
+          && rs.organizationId != null
+          && isTestCenterMember(rs.organizationId)
+          && rs.get("userId", "") == request.auth.uid
         )
         || (
           isAuthenticated()
-          && resource.data.organizationId != null
-          && canReviewTestCenterResults(resource.data.organizationId)
+          && rs.organizationId != null
+          && canReviewTestCenterResults(rs.organizationId)
         )
         || (
           isAuthenticated()
-          && resource.data.organizationId == null
-          && resource.data.get("userId", "") == request.auth.uid
+          && rs.organizationId == null
+          && rs.get("userId", "") == request.auth.uid
         );
+      }
+      allow list: if listRule19();
 
       // Browsers save practice only. Exam attempts and results are written
       // by the server (quiz-exams.ts, course-exams.ts) with the Admin SDK.
@@ -2502,39 +2594,47 @@ service cloud.firestore {
     // Zebron (platform) records (organizationId null): learners read their own.
     match /quizResults/{resultId} {
 
-      allow get: if isPlatformAdmin()
+      function getRule20() {
+        let rs = resource.data;
+        return isPlatformAdmin()
         || (
-          resource.data.organizationId != null
-          && isTestCenterMember(resource.data.organizationId)
-          && resource.data.get("userId", "") == request.auth.uid
+          rs.organizationId != null
+          && isTestCenterMember(rs.organizationId)
+          && rs.get("userId", "") == request.auth.uid
         )
         || (
-          resource.data.organizationId != null
-          && canReviewTestCenterResults(resource.data.organizationId)
+          rs.organizationId != null
+          && canReviewTestCenterResults(rs.organizationId)
         )
         || (
           isAuthenticated()
-          && resource.data.organizationId == null
-          && resource.data.get("userId", "") == request.auth.uid
+          && rs.organizationId == null
+          && rs.get("userId", "") == request.auth.uid
         );
+      }
+      allow get: if getRule20();
 
-      allow list: if isPlatformAdmin()
+      function listRule21() {
+        let rs = resource.data;
+        return isPlatformAdmin()
         || (
           isAuthenticated()
-          && resource.data.organizationId != null
-          && isTestCenterMember(resource.data.organizationId)
-          && resource.data.get("userId", "") == request.auth.uid
+          && rs.organizationId != null
+          && isTestCenterMember(rs.organizationId)
+          && rs.get("userId", "") == request.auth.uid
         )
         || (
           isAuthenticated()
-          && resource.data.organizationId != null
-          && canReviewTestCenterResults(resource.data.organizationId)
+          && rs.organizationId != null
+          && canReviewTestCenterResults(rs.organizationId)
         )
         || (
           isAuthenticated()
-          && resource.data.organizationId == null
-          && resource.data.get("userId", "") == request.auth.uid
+          && rs.organizationId == null
+          && rs.get("userId", "") == request.auth.uid
         );
+      }
+      allow list: if listRule21();
 
       // Browsers save practice only. Exam attempts and results are written
       // by the server (quiz-exams.ts, course-exams.ts) with the Admin SDK.
@@ -2648,18 +2748,12 @@ service cloud.firestore {
       }
 
       function validPostText(data) {
-        return data.title is string
-          && data.title.size() > 0
-          && data.title.size() <= 200
-          && data.content is string
-          && data.content.size() > 0
-          && data.content.size() <= 10000
+        return isText(data.title, 1, 200)
+          && isText(data.content, 1, 10000)
           && data.topicId is string
           && data.topicId.size() > 0
-          && data.get("tags", []) is list
-          && data.get("tags", []).size() <= 20
-          && data.get("mediaUrls", []) is list
-          && data.get("mediaUrls", []).size() <= 10;
+          && isShortList(data.get("tags", []), 20)
+          && isShortList(data.get("mediaUrls", []), 10);
       }
 
       /*
@@ -2681,8 +2775,7 @@ service cloud.firestore {
       function validPostAttachments(data) {
         let images = data.get("images", []);
         let resource = data.get("resource", null);
-        return images is list
-          && images.size() <= 4
+        return isShortList(images, 4)
           && okPostImage(images, 0)
           && okPostImage(images, 1)
           && okPostImage(images, 2)
@@ -2692,8 +2785,7 @@ service cloud.firestore {
             || (
               resource.keys().hasOnly(["kind", "title", "url", "description", "refId"])
               && resource.kind in ["resource", "course", "link"]
-              && resource.title is string
-              && resource.title.size() <= 200
+              && isText(resource.title, 0, 200)
               && resource.url.matches('https://[^/@ ]+[.][^/@ ]+(/.*)?|/(resources|courses|partner/org/[A-Za-z0-9_-]+/courses)/[A-Za-z0-9_/-]+')
             )
           );
@@ -2780,11 +2872,12 @@ service cloud.firestore {
 
       /* Authors edit the text of their own published posts. */
       function isAuthorEditingPost() {
+        let rs = resource.data;
         return isAuthenticated()
-          && resource.data.get("authorId", "") == request.auth.uid
-          && resource.data.get("status", "") == "published"
+          && rs.get("authorId", "") == request.auth.uid
+          && rs.get("status", "") == "published"
           && canSeeCommunityScope(postScope())
-          && request.resource.data.diff(resource.data).affectedKeys()
+          && request.resource.data.diff(rs).affectedKeys()
             .hasOnly([
               "title",
               "content",
@@ -2800,11 +2893,12 @@ service cloud.firestore {
 
       /* Authors delete (soft) their own posts. */
       function isAuthorDeletingPost() {
+        let rs = resource.data;
         return isAuthenticated()
-          && resource.data.get("authorId", "") == request.auth.uid
-          && resource.data.get("status", "") in ["published", "hidden"]
+          && rs.get("authorId", "") == request.auth.uid
+          && rs.get("status", "") in ["published", "hidden"]
           && request.resource.data.get("status", "") == "deleted"
-          && request.resource.data.diff(resource.data).affectedKeys()
+          && request.resource.data.diff(rs).affectedKeys()
             .hasOnly(["status", "deletedAt", "updatedAt"]);
       }
 
@@ -2814,9 +2908,10 @@ service cloud.firestore {
        * platform administrators moderate everything.
        */
       function isModeratingPost() {
+        let rd = request.resource.data;
         return isAuthenticated()
           && canModerateCommunityScope(postScope())
-          && request.resource.data.diff(resource.data).affectedKeys()
+          && rd.diff(resource.data).affectedKeys()
             .hasOnly([
               "status",
               "moderationStatus",
@@ -2825,11 +2920,11 @@ service cloud.firestore {
               "moderationReason",
               "updatedAt"
             ])
-          && request.resource.data.get("status", "")
+          && rd.get("status", "")
             in ["published", "hidden", "deleted"]
-          && request.resource.data.get("moderationStatus", "")
+          && rd.get("moderationStatus", "")
             in ["approved", "flagged", "rejected", "pending"]
-          && request.resource.data.get("moderatedBy", "") == request.auth.uid;
+          && rd.get("moderatedBy", "") == request.auth.uid;
       }
 
       function isPublishedAndApprovedPost() {
@@ -2911,20 +3006,21 @@ service cloud.firestore {
        * increase commentCount independently of creating a comment.
        */
       function isValidCommentCountUpdate() {
-        let newCommentId = request.resource.data.get("lastCommentId", "");
+        let rd = request.resource.data;
+        let newCommentId = rd.get("lastCommentId", "");
 
         return isAuthenticated()
           && isPublishedAndApprovedPost()
           && canSeeCommunityScope(postScope())
           && newCommentId is string
           && newCommentId.size() > 0
-          && request.resource.data.diff(resource.data)
+          && rd.diff(resource.data)
             .affectedKeys().hasOnly([
               "commentCount",
               "lastCommentId",
               "updatedAt"
             ])
-          && request.resource.data.get("commentCount", 0)
+          && rd.get("commentCount", 0)
             == resource.data.get("commentCount", 0) + 1
           && !exists(
             /databases/$(database)/documents/communityPosts/$(postId)/comments/$(newCommentId)
@@ -3056,6 +3152,8 @@ service cloud.firestore {
         }
 
         function isValidCommentReactionCountUpdate() {
+          let rd = request.resource.data;
+          let rs = resource.data;
           let reactionPath = /databases/$(database)/documents/communityPosts/$(postId)/comments/$(commentId)/reactions/$(request.auth.uid);
           let reactionExistsBefore = exists(reactionPath);
           let reactionExistsAfter = existsAfter(reactionPath);
@@ -3065,14 +3163,14 @@ service cloud.firestore {
           let typeAfter = reactionExistsAfter
             ? getAfter(reactionPath).data.get("type", "")
             : "";
-          let countsBefore = resource.data.get("reactionCounts", {});
-          let countsAfter = request.resource.data.get("reactionCounts", {});
+          let countsBefore = rs.get("reactionCounts", {});
+          let countsAfter = rd.get("reactionCounts", {});
 
           return isAuthenticated()
             && parentPostIsPublished()
-            && resource.data.get("status", "") == "published"
-            && request.resource.data.get("status", "") == "published"
-            && request.resource.data.diff(resource.data).affectedKeys()
+            && rs.get("status", "") == "published"
+            && rd.get("status", "") == "published"
+            && rd.diff(rs).affectedKeys()
               .hasOnly(["reactionCounts", "updatedAt"])
             && (reactionExistsBefore != reactionExistsAfter
               || typeBefore != typeAfter)
@@ -3082,21 +3180,23 @@ service cloud.firestore {
         }
 
         function isAuthorSoftDeletingComment() {
+          let rd = request.resource.data;
+          let rs = resource.data;
           return isAuthenticated()
             && (
-              resource.data.get("authorId", "") == request.auth.uid
+              rs.get("authorId", "") == request.auth.uid
               || canModerateCommunityScope(
                 communityScopeOf(get(communityPostPath(postId)).data)
               )
             )
-            && request.resource.data.diff(resource.data).affectedKeys()
+            && rd.diff(rs).affectedKeys()
               .hasOnly(["content", "status", "deletedAt", "updatedAt"])
-            && request.resource.data.get("postId", "")
-              == resource.data.get("postId", "")
-            && request.resource.data.get("authorId", "")
-              == resource.data.get("authorId", "")
-            && request.resource.data.get("status", "") == "deleted"
-            && request.resource.data.get("content", "") == "";
+            && rd.get("postId", "")
+              == rs.get("postId", "")
+            && rd.get("authorId", "")
+              == rs.get("authorId", "")
+            && rd.get("status", "") == "deleted"
+            && rd.get("content", "") == "";
         }
 
         // The feed/detail page may read published and soft-deleted comments.
@@ -3106,9 +3206,11 @@ service cloud.firestore {
 
         // Comments must be authored by the signed-in user, and their
         // creation must atomically update the parent post's count.
-        allow create: if isAuthenticated()
+        function createRule22() {
+          let rd = request.resource.data;
+          return isAuthenticated()
           && parentPostIsPublished()
-          && request.resource.data.keys().hasAll([
+          && rd.keys().hasAll([
             "postId",
             "parentCommentId",
             "authorId",
@@ -3119,19 +3221,17 @@ service cloud.firestore {
             "createdAt",
             "updatedAt"
           ])
-          && request.resource.data.get("postId", "") == postId
-          && request.resource.data.get("authorId", "") == request.auth.uid
-          && request.resource.data.get("author", {}) is map
-          && request.resource.data.get("author", {}).get("id", "")
+          && rd.get("postId", "") == postId
+          && rd.get("authorId", "") == request.auth.uid
+          && rd.get("author", {}) is map
+          && rd.get("author", {}).get("id", "")
             == request.auth.uid
-          && request.resource.data.get("content", "") is string
-          && request.resource.data.get("content", "").size() > 0
-          && request.resource.data.get("content", "").size() <= 2000
-          && request.resource.data.get("status", "") == "published"
-          && request.resource.data.get("reactionCounts", {}) is map
+          && isText(rd.get("content", ""), 1, 2000)
+          && rd.get("status", "") == "published"
+          && rd.get("reactionCounts", {}) is map
           && (
-            request.resource.data.get("parentCommentId", null) == null
-            || request.resource.data.get("parentCommentId", null) is string
+            rd.get("parentCommentId", null) == null
+            || rd.get("parentCommentId", null) is string
           )
           && getAfter(
             /databases/$(database)/documents/communityPosts/$(postId)
@@ -3142,6 +3242,8 @@ service cloud.firestore {
             == get(
               /databases/$(database)/documents/communityPosts/$(postId)
             ).data.get("commentCount", 0) + 1;
+        }
+        allow create: if createRule22();
 
         // Aggregate reaction updates are allowed only when an associated
         // reaction document changes in the same atomic batch.
@@ -3263,16 +3365,20 @@ service cloud.firestore {
           || resource.data.get("followingId", "") == request.auth.uid
         );
 
-      allow create: if isAuthenticated()
-        && request.resource.data.keys().hasAll([
+      function createRule23() {
+        let rd = request.resource.data;
+        return isAuthenticated()
+        && rd.keys().hasAll([
           "followerId", "followingId", "createdAt"
         ])
-        && request.resource.data.get("followerId", "") == request.auth.uid
-        && request.resource.data.get("followingId", "") is string
-        && request.resource.data.get("followingId", "") != request.auth.uid
+        && rd.get("followerId", "") == request.auth.uid
+        && rd.get("followingId", "") is string
+        && rd.get("followingId", "") != request.auth.uid
         && followId == request.auth.uid
           + "_"
-          + request.resource.data.get("followingId", "");
+          + rd.get("followingId", "");
+      }
+      allow create: if createRule23();
 
       allow update: if false;
 
@@ -3288,12 +3394,8 @@ service cloud.firestore {
     // ============================================================
 
     function isValidCommunityTopic(data) {
-      return data.name is string
-        && data.name.size() > 0
-        && data.name.size() <= 80
-        && data.slug is string
-        && data.slug.size() > 0
-        && data.slug.size() <= 80
+      return isText(data.name, 1, 80)
+        && isText(data.slug, 1, 80)
         && data.active is bool
         && data.get("sortOrder", 0) is number;
     }
@@ -3332,8 +3434,10 @@ service cloud.firestore {
           || canModerateCommunityScope(resource.data.organizationId)
         );
 
-      allow create: if isAuthenticated()
-        && request.resource.data.keys().hasAll([
+      function createRule24() {
+        let rd = request.resource.data;
+        return isAuthenticated()
+        && rd.keys().hasAll([
           "postId",
           "organizationId",
           "reason",
@@ -3341,7 +3445,7 @@ service cloud.firestore {
           "status",
           "createdAt"
         ])
-        && request.resource.data.keys().hasOnly([
+        && rd.keys().hasOnly([
           "postId",
           "commentId",
           "organizationId",
@@ -3353,24 +3457,25 @@ service cloud.firestore {
           "status",
           "createdAt"
         ])
-        && request.resource.data.reporterId == request.auth.uid
-        && request.resource.data.postId is string
-        && reportId == request.auth.uid + "_" + request.resource.data.postId
-        && request.resource.data.reason in [
+        && rd.reporterId == request.auth.uid
+        && rd.postId is string
+        && reportId == request.auth.uid + "_" + rd.postId
+        && rd.reason in [
           "spam",
           "harassment",
           "inappropriate",
           "misinformation",
           "other"
         ]
-        && request.resource.data.get("details", "") is string
-        && request.resource.data.get("details", "").size() <= 1000
-        && request.resource.data.status == "open"
-        && request.resource.data.createdAt == request.time
-        && exists(communityPostPath(request.resource.data.postId))
-        && request.resource.data.organizationId
-          == communityScopeOf(get(communityPostPath(request.resource.data.postId)).data)
-        && canSeeCommunityScope(request.resource.data.organizationId);
+        && isText(rd.get("details", ""), 0, 1000)
+        && rd.status == "open"
+        && rd.createdAt == request.time
+        && exists(communityPostPath(rd.postId))
+        && rd.organizationId
+          == communityScopeOf(get(communityPostPath(rd.postId)).data)
+        && canSeeCommunityScope(rd.organizationId);
+      }
+      allow create: if createRule24();
 
       allow update: if isAuthenticated()
         && canModerateCommunityScope(resource.data.organizationId)
@@ -3425,8 +3530,7 @@ service cloud.firestore {
       allow create, update: if isCurrentUser(userId)
         && request.resource.data.keys().hasOnly(["allowFrom", "blocked", "updatedAt"])
         && request.resource.data.allowFrom in ["everyone", "following", "nobody"]
-        && request.resource.data.blocked is list
-        && request.resource.data.blocked.size() <= 500
+        && isShortList(request.resource.data.blocked, 500)
         && request.resource.data.updatedAt == request.time;
       allow delete: if isCurrentUser(userId);
     }
@@ -3468,8 +3572,10 @@ service cloud.firestore {
         && request.auth.uid in resource.data.participantIds;
 
       // Start a direct conversation between yourself and one other person.
-      allow create: if isAuthenticated()
-        && request.resource.data.keys().hasAll([
+      function createRule25() {
+        let rd = request.resource.data;
+        return isAuthenticated()
+        && rd.keys().hasAll([
           "type",
           "participantIds",
           "participantInfo",
@@ -3477,30 +3583,34 @@ service cloud.firestore {
           "createdAt",
           "updatedAt"
         ])
-        && request.resource.data.type == "direct"
+        && rd.type == "direct"
         // Organization conversations are created by startOrganizationConversation.
-        && request.resource.data.get("organizationId", null) == null
-        && request.resource.data.participantIds is list
-        && request.resource.data.participantIds.size() == 2
-        && request.auth.uid in request.resource.data.participantIds
-        && request.resource.data.participantIds[0]
-          != request.resource.data.participantIds[1]
+        && rd.get("organizationId", null) == null
+        && rd.participantIds is list
+        && rd.participantIds.size() == 2
+        && request.auth.uid in rd.participantIds
+        && rd.participantIds[0]
+          != rd.participantIds[1]
         && canStartChatWith(
-          request.resource.data.participantIds[0] == request.auth.uid
-            ? request.resource.data.participantIds[1]
-            : request.resource.data.participantIds[0]
+          rd.participantIds[0] == request.auth.uid
+            ? rd.participantIds[1]
+            : rd.participantIds[0]
         )
-        && request.resource.data.participantInfo is list
-        && request.resource.data.participantInfo.size() == 2
-        && request.resource.data.unreadCounts is map
-        && request.resource.data.get("lastMessage", "") == ""
-        && request.resource.data.createdAt == request.time;
+        && rd.participantInfo is list
+        && rd.participantInfo.size() == 2
+        && rd.unreadCounts is map
+        && rd.get("lastMessage", "") == ""
+        && rd.createdAt == request.time;
+      }
+      allow create: if createRule25();
 
       // Sending a message updates the conversation summary in the same
       // transaction. The sender's own unread count never increases.
       function isSenderUpdatingSummary() {
+        let rd = request.resource.data;
+        let rs = resource.data;
         return isConversationParticipant()
-          && request.resource.data.diff(resource.data).affectedKeys()
+          && rd.diff(rs).affectedKeys()
             .hasOnly([
               "lastMessage",
               "lastMessageSenderId",
@@ -3508,28 +3618,29 @@ service cloud.firestore {
               "unreadCounts",
               "updatedAt"
             ])
-          && request.resource.data.lastMessageSenderId == request.auth.uid
-          && request.resource.data.lastMessage is string
-          && request.resource.data.lastMessage.size() <= 5000
-          && request.resource.data.unreadCounts is map
-          && request.resource.data.unreadCounts.get(request.auth.uid, 0)
-            <= resource.data.get("unreadCounts", {}).get(request.auth.uid, 0)
-          && request.resource.data.participantIds == resource.data.participantIds;
+          && rd.lastMessageSenderId == request.auth.uid
+          && isText(rd.lastMessage, 0, 5000)
+          && rd.unreadCounts is map
+          && rd.unreadCounts.get(request.auth.uid, 0)
+            <= rs.get("unreadCounts", {}).get(request.auth.uid, 0)
+          && rd.participantIds == rs.participantIds;
       }
 
       // Reading one message lowers your own unread count by one.
       function isReaderLoweringOwnCount() {
+        let rd = request.resource.data;
+        let rs = resource.data;
         return isConversationParticipant()
-          && request.resource.data.diff(resource.data).affectedKeys()
+          && rd.diff(rs).affectedKeys()
             .hasOnly(["unreadCounts", "updatedAt"])
-          && request.resource.data.unreadCounts is map
-          && request.resource.data.unreadCounts.get(request.auth.uid, -1) >= 0
-          && request.resource.data.unreadCounts.get(request.auth.uid, 0)
-            <= resource.data.get("unreadCounts", {}).get(request.auth.uid, 0)
+          && rd.unreadCounts is map
+          && rd.unreadCounts.get(request.auth.uid, -1) >= 0
+          && rd.unreadCounts.get(request.auth.uid, 0)
+            <= rs.get("unreadCounts", {}).get(request.auth.uid, 0)
           && (
-            !resource.data.keys().hasAny(["unreadCounts"])
-            || request.resource.data.unreadCounts
-              .diff(resource.data.unreadCounts)
+            !rs.keys().hasAny(["unreadCounts"])
+            || rd.unreadCounts
+              .diff(rs.unreadCounts)
               .affectedKeys()
               .hasOnly([request.auth.uid])
           );
@@ -3542,20 +3653,22 @@ service cloud.firestore {
       // - updatedAt
       //
       // The participant can change only their own unread-count entry.
-      allow update: if isSenderUpdatingSummary()
+      function updateRule26() {
+        let rd = request.resource.data;
+        return isSenderUpdatingSummary()
         || isReaderLoweringOwnCount()
         || isConversationParticipant()
-        && request.resource.data.diff(resource.data)
+        && rd.diff(resource.data)
           .affectedKeys()
           .hasOnly(['unreadCounts', 'updatedAt'])
-        && request.resource.data.unreadCounts is map
-        && request.resource.data.unreadCounts
+        && rd.unreadCounts is map
+        && rd.unreadCounts
           .get(request.auth.uid, -1) == 0
         && (
           // Support older conversations with no unreadCounts map.
           (
             !resource.data.keys().hasAny(['unreadCounts'])
-            && request.resource.data.unreadCounts.keys()
+            && rd.unreadCounts.keys()
               .hasOnly([request.auth.uid])
           )
 
@@ -3564,12 +3677,14 @@ service cloud.firestore {
           // Otherwise, only this participant's entry may change.
           (
             resource.data.unreadCounts is map
-            && request.resource.data.unreadCounts
+            && rd.unreadCounts
               .diff(resource.data.unreadCounts)
               .affectedKeys()
               .hasOnly([request.auth.uid])
           )
         );
+      }
+      allow update: if updateRule26();
 
       // ==========================================================
       // COMMUNITY CHAT MESSAGES
@@ -3600,34 +3715,41 @@ service cloud.firestore {
         }
 
         // Participants send messages as themselves (unless the other person blocked them).
-        allow create: if isParentConversationParticipant()
+        function createRule27() {
+          let rd = request.resource.data;
+          return isParentConversationParticipant()
           && notBlockedByOtherParticipant()
-          && request.resource.data.senderId == request.auth.uid
-          && request.resource.data.conversationId == conversationId
-          && request.resource.data.content is string
-          && request.resource.data.content.size() <= 5000
-          && request.resource.data.type
+          && rd.senderId == request.auth.uid
+          && rd.conversationId == conversationId
+          && isText(rd.content, 0, 5000)
+          && rd.type
             in ["text", "image", "video", "audio", "file"]
-          && request.resource.data.status == "sent"
-          && request.resource.data.readBy == [request.auth.uid]
+          && rd.status == "sent"
+          && rd.readBy == [request.auth.uid]
           && (
-            request.resource.data.get("attachment", null) == null
-            || request.resource.data.attachment is map
+            rd.get("attachment", null) == null
+            || rd.attachment is map
           )
-          && request.resource.data.createdAt == request.time;
+          && rd.createdAt == request.time;
+        }
+        allow create: if createRule27();
 
         // Other participants mark a message read (adds themselves to readBy).
-        allow update: if isParentConversationParticipant()
+        function updateRule28() {
+          let rd = request.resource.data;
+          return isParentConversationParticipant()
           && resource.data.get("senderId", "") != request.auth.uid
-          && request.resource.data.diff(resource.data).affectedKeys()
+          && rd.diff(resource.data).affectedKeys()
             .hasOnly(["readBy", "status", "updatedAt"])
-          && request.resource.data.status == "read"
-          && request.resource.data.readBy is list
-          && request.resource.data.readBy.toSet()
+          && rd.status == "read"
+          && rd.readBy is list
+          && rd.readBy.toSet()
             .difference(resource.data.get("readBy", []).toSet())
             == [request.auth.uid].toSet()
-          && request.resource.data.readBy.toSet()
+          && rd.readBy.toSet()
             .hasAll(resource.data.get("readBy", []).toSet());
+        }
+        allow update: if updateRule28();
 
         allow delete: if false;
       }
@@ -3672,8 +3794,10 @@ service cloud.firestore {
 
       // Only a conversation participant can initiate a call,
       // and the call must identify both participants correctly.
-      allow create: if isAuthenticated()
-        && request.resource.data.keys().hasAll([
+      function createRule29() {
+        let rd = request.resource.data;
+        return isAuthenticated()
+        && rd.keys().hasAll([
           'conversationId',
           'callerId',
           'calleeId',
@@ -3684,47 +3808,52 @@ service cloud.firestore {
           'createdAt',
           'updatedAt'
         ])
-        && request.resource.data.get('callerId', '') == request.auth.uid
-        && request.resource.data.get('calleeId', '') is string
-        && request.resource.data.get('calleeId', '') != request.auth.uid
-        && request.resource.data.get('conversationId', '') is string
-        && request.resource.data.get('type', '') in ['voice', 'video']
-        && request.resource.data.get('status', '') == 'ringing'
-        && request.resource.data.get('offer', null) == null
-        && request.resource.data.get('answer', null) == null
+        && rd.get('callerId', '') == request.auth.uid
+        && rd.get('calleeId', '') is string
+        && rd.get('calleeId', '') != request.auth.uid
+        && rd.get('conversationId', '') is string
+        && rd.get('type', '') in ['voice', 'video']
+        && rd.get('status', '') == 'ringing'
+        && rd.get('offer', null) == null
+        && rd.get('answer', null) == null
         && conversationContainsBothParticipants(
-          request.resource.data.conversationId,
-          request.resource.data.callerId,
-          request.resource.data.calleeId
+          rd.conversationId,
+          rd.callerId,
+          rd.calleeId
         )
         // Not blocked by the person being called (chatSettings blocked list).
         && (
-          !exists(/databases/$(database)/documents/chatSettings/$(request.resource.data.calleeId))
-          || !(request.auth.uid in get(/databases/$(database)/documents/chatSettings/$(request.resource.data.calleeId)).data.get("blocked", []))
+          !exists(/databases/$(database)/documents/chatSettings/$(rd.calleeId))
+          || !(request.auth.uid in get(/databases/$(database)/documents/chatSettings/$(rd.calleeId)).data.get("blocked", []))
         );
+      }
+      allow create: if createRule29();
 
       // Allow only the defined call-signaling transitions.
       // Call participants, conversation identity, and creation time
       // cannot be changed after creation.
-      allow update: if isCallParticipant()
-        && request.resource.data.get('conversationId', '')
-          == resource.data.get('conversationId', '')
-        && request.resource.data.get('callerId', '')
-          == resource.data.get('callerId', '')
-        && request.resource.data.get('calleeId', '')
-          == resource.data.get('calleeId', '')
-        && request.resource.data.get('type', '')
-          == resource.data.get('type', '')
-        && request.resource.data.get('createdAt', null)
-          == resource.data.get('createdAt', null)
+      function updateRule30() {
+        let rd = request.resource.data;
+        let rs = resource.data;
+        return isCallParticipant()
+        && rd.get('conversationId', '')
+          == rs.get('conversationId', '')
+        && rd.get('callerId', '')
+          == rs.get('callerId', '')
+        && rd.get('calleeId', '')
+          == rs.get('calleeId', '')
+        && rd.get('type', '')
+          == rs.get('type', '')
+        && rd.get('createdAt', null)
+          == rs.get('createdAt', null)
         && (
           // Caller publishes the WebRTC offer.
           (
-            request.auth.uid == resource.data.get('callerId', '')
-            && resource.data.get('status', '') == 'ringing'
-            && request.resource.data.get('status', '') == 'ringing'
-            && request.resource.data.get('offer', null) is map
-            && request.resource.data.diff(resource.data)
+            request.auth.uid == rs.get('callerId', '')
+            && rs.get('status', '') == 'ringing'
+            && rd.get('status', '') == 'ringing'
+            && rd.get('offer', null) is map
+            && rd.diff(rs)
               .affectedKeys()
               .hasOnly(['offer', 'updatedAt'])
           )
@@ -3733,11 +3862,11 @@ service cloud.firestore {
 
           // Recipient accepts and supplies the answer.
           (
-            request.auth.uid == resource.data.get('calleeId', '')
-            && resource.data.get('status', '') == 'ringing'
-            && request.resource.data.get('status', '') == 'accepted'
-            && request.resource.data.get('answer', null) is map
-            && request.resource.data.diff(resource.data)
+            request.auth.uid == rs.get('calleeId', '')
+            && rs.get('status', '') == 'ringing'
+            && rd.get('status', '') == 'accepted'
+            && rd.get('answer', null) is map
+            && rd.diff(rs)
               .affectedKeys()
               .hasOnly(['status', 'answer', 'updatedAt'])
           )
@@ -3746,10 +3875,10 @@ service cloud.firestore {
 
           // Recipient declines a ringing call.
           (
-            request.auth.uid == resource.data.get('calleeId', '')
-            && resource.data.get('status', '') == 'ringing'
-            && request.resource.data.get('status', '') == 'declined'
-            && request.resource.data.diff(resource.data)
+            request.auth.uid == rs.get('calleeId', '')
+            && rs.get('status', '') == 'ringing'
+            && rd.get('status', '') == 'declined'
+            && rd.diff(rs)
               .affectedKeys()
               .hasOnly(['status', 'updatedAt'])
           )
@@ -3759,13 +3888,15 @@ service cloud.firestore {
           // Either participant can end an active or ringing call.
           // The caller can also mark a ringing call as missed.
           (
-            resource.data.get('status', '') in ['ringing', 'accepted']
-            && request.resource.data.get('status', '') in ['ended', 'missed']
-            && request.resource.data.diff(resource.data)
+            rs.get('status', '') in ['ringing', 'accepted']
+            && rd.get('status', '') in ['ended', 'missed']
+            && rd.diff(rs)
               .affectedKeys()
               .hasOnly(['status', 'updatedAt'])
           )
         );
+      }
+      allow update: if updateRule30();
 
       // ==========================================================
       // WEBRTC ICE CANDIDATES
@@ -3842,9 +3973,7 @@ service cloud.firestore {
             "source",
             "createdAt"
           ])
-          && data.action is string
-          && data.action.size() > 0
-          && data.action.size() <= 200
+          && isText(data.action, 1, 200)
           && data.entityType is string
           && data.entityType.size() > 0
           && (data.get("entityId", null) == null
@@ -3963,8 +4092,7 @@ service cloud.firestore {
       function isOptionalHttpsUrl(data, field) {
         return data.get(field, null) == null
           || (
-            data[field] is string
-            && data[field].size() <= 1000
+            isText(data[field], 0, 1000)
             && data[field].matches("^https://.+")
           );
       }
@@ -4000,11 +4128,8 @@ service cloud.firestore {
           ])
           && data.organizationId == organizationId
           && data.type in ["event", "cohort", "graduation", "shoutout", "general"]
-          && data.title is string
-          && data.title.size() > 0
-          && data.title.size() <= 120
-          && data.message is string
-          && data.message.size() <= 500
+          && isText(data.title, 1, 120)
+          && isText(data.message, 0, 500)
           && data.theme in ["zebron", "sunrise", "royal", "midnight", "forest", "sky", "confetti", "gold"]
           && data.font in ["default", "serif", "rounded", "display", "mono"]
           && data.artwork in ["calendar", "celebration", "graduation", "trophy", "star", "groups", "rocket", "campaign", "school", "none"]
@@ -4158,13 +4283,9 @@ service cloud.firestore {
         && mailboxId.matches("^[a-z0-9][a-z0-9-]{0,39}$")
         && mailboxId != "main"
         && data.key == mailboxId
-        && data.name is string
-        && data.name.size() > 0
-        && data.name.size() <= 60
-        && data.get("description", "") is string
-        && data.get("description", "").size() <= 200
-        && data.memberIds is list
-        && data.memberIds.size() <= 50
+        && isText(data.name, 1, 60)
+        && isText(data.get("description", ""), 0, 200)
+        && isShortList(data.memberIds, 50)
         && data.active is bool;
     }
 
@@ -4237,20 +4358,20 @@ service cloud.firestore {
     match /platformMailboxes/{mailboxId} {
       allow get, list: if isPlatformAdmin();
 
-      allow create, update: if isPlatformAdmin()
+      function createRule31() {
+        let rd = request.resource.data;
+        return isPlatformAdmin()
         && mailboxId.matches("^[a-z][a-z-]{1,29}$")
-        && request.resource.data.keys().hasOnly([
+        && rd.keys().hasOnly([
           "name", "description", "forwardTo", "active",
           "createdAt", "createdBy", "updatedAt", "updatedBy"
         ])
-        && request.resource.data.name is string
-        && request.resource.data.name.size() > 0
-        && request.resource.data.name.size() <= 60
-        && request.resource.data.get("description", "") is string
-        && request.resource.data.get("description", "").size() <= 200
-        && request.resource.data.get("forwardTo", "") is string
-        && request.resource.data.get("forwardTo", "").size() <= 254
-        && request.resource.data.active is bool;
+        && isText(rd.name, 1, 60)
+        && isText(rd.get("description", ""), 0, 200)
+        && isText(rd.get("forwardTo", ""), 0, 254)
+        && rd.active is bool;
+      }
+      allow create, update: if createRule31();
 
       allow delete: if isPlatformAdmin();
     }
@@ -4345,12 +4466,11 @@ service cloud.firestore {
     }
 
     function isValidResource() {
-      return request.resource.data.name is string
-        && request.resource.data.name.size() > 0
-        && request.resource.data.name.size() <= 200
-        && request.resource.data.slug is string
-        && request.resource.data.slug.size() > 0
-        && request.resource.data.status in ["draft", "pending", "published", "archived"];
+      let rd = request.resource.data;
+      return isText(rd.name, 1, 200)
+        && rd.slug is string
+        && rd.slug.size() > 0
+        && rd.status in ["draft", "pending", "published", "archived"];
     }
 
     // ============================================================
@@ -4399,8 +4519,10 @@ service cloud.firestore {
           && resource.data.submittedBy == request.auth.uid
         );
 
-      allow create: if isAuthenticated()
-        && request.resource.data.keys().hasOnly([
+      function createRule32() {
+        let rd = request.resource.data;
+        return isAuthenticated()
+        && rd.keys().hasOnly([
           "submittedBy",
           "resourceName",
           "description",
@@ -4412,14 +4534,13 @@ service cloud.firestore {
           "status",
           "createdAt"
         ])
-        && request.resource.data.submittedBy == request.auth.uid
-        && request.resource.data.status == "pending"
-        && request.resource.data.createdAt == request.time
-        && request.resource.data.resourceName is string
-        && request.resource.data.resourceName.size() > 0
-        && request.resource.data.resourceName.size() <= 200
-        && request.resource.data.description is string
-        && request.resource.data.description.size() <= 5000;
+        && rd.submittedBy == request.auth.uid
+        && rd.status == "pending"
+        && rd.createdAt == request.time
+        && isText(rd.resourceName, 1, 200)
+        && isText(rd.description, 0, 5000);
+      }
+      allow create: if createRule32();
 
       allow update, delete: if isPlatformAdmin();
     }
@@ -4467,22 +4588,25 @@ service cloud.firestore {
       allow get: if isPlatformAdmin();
       allow list: if false;
 
-      allow create, update: if isPlatformAdmin()
+      function createRule33() {
+        let rd = request.resource.data;
+        return isPlatformAdmin()
         && configId == "settings"
-        && request.resource.data.keys().hasOnly([
+        && rd.keys().hasOnly([
           "enabled", "monthlyCallLimit", "userDailyLimit", "model",
           "inputCostPerMillion", "outputCostPerMillion",
           "learnerDailyLimit", "learnerMonthlyLimit", "updatedAt"
         ])
-        && request.resource.data.get("learnerDailyLimit", 0) is int
-        && request.resource.data.get("learnerMonthlyLimit", 0) is int
-        && request.resource.data.enabled is bool
-        && request.resource.data.monthlyCallLimit is int
-        && request.resource.data.userDailyLimit is int
-        && request.resource.data.model is string
-        && request.resource.data.model.size() <= 70
-        && request.resource.data.inputCostPerMillion is number
-        && request.resource.data.outputCostPerMillion is number;
+        && rd.get("learnerDailyLimit", 0) is int
+        && rd.get("learnerMonthlyLimit", 0) is int
+        && rd.enabled is bool
+        && rd.monthlyCallLimit is int
+        && rd.userDailyLimit is int
+        && isText(rd.model, 0, 70)
+        && rd.inputCostPerMillion is number
+        && rd.outputCostPerMillion is number;
+      }
+      allow create, update: if createRule33();
 
       allow delete: if false;
     }
@@ -4532,14 +4656,18 @@ service cloud.firestore {
 
       allow read, delete: if isPlatformAdmin();
 
-      allow create: if request.resource.data.keys().hasOnly(["bootcampId", "programId", "views", "applyClicks"])
-        && request.resource.data.bootcampId is string
-        && request.resource.data.programId is string
-        && statId == request.resource.data.bootcampId + "__" + request.resource.data.programId
-        && request.resource.data.views in [0, 1]
-        && request.resource.data.applyClicks in [0, 1]
-        && request.resource.data.views + request.resource.data.applyClicks == 1
-        && exists(/databases/$(database)/documents/resources/$(request.resource.data.bootcampId));
+      function createRule34() {
+        let rd = request.resource.data;
+        return rd.keys().hasOnly(["bootcampId", "programId", "views", "applyClicks"])
+        && rd.bootcampId is string
+        && rd.programId is string
+        && statId == rd.bootcampId + "__" + rd.programId
+        && rd.views in [0, 1]
+        && rd.applyClicks in [0, 1]
+        && rd.views + rd.applyClicks == 1
+        && exists(/databases/$(database)/documents/resources/$(rd.bootcampId));
+      }
+      allow create: if createRule34();
 
       allow update: if addsOne("views") || addsOne("applyClicks");
     }
@@ -4564,31 +4692,35 @@ service cloud.firestore {
     match /users/{userId}/codeLabProjects/{projectId} {
       allow read, delete: if isCurrentUser(userId);
 
-      allow create, update: if isCurrentUser(userId)
-        && request.resource.data.keys().hasOnly(["name", "language", "code", "archived", "updatedAt"])
-        && request.resource.data.get("archived", false) is bool
-        && request.resource.data.name is string
-        && request.resource.data.name.size() <= 80
-        && request.resource.data.language in ["javascript", "python", "web"]
-        && request.resource.data.code is string
-        && request.resource.data.code.size() <= 50000
-        && request.resource.data.updatedAt == request.time;
+      function createRule35() {
+        let rd = request.resource.data;
+        return isCurrentUser(userId)
+        && rd.keys().hasOnly(["name", "language", "code", "archived", "updatedAt"])
+        && rd.get("archived", false) is bool
+        && isText(rd.name, 0, 80)
+        && rd.language in ["javascript", "python", "web"]
+        && isText(rd.code, 0, 50000)
+        && rd.updatedAt == request.time;
+      }
+      allow create, update: if createRule35();
     }
 
     // Work on exercises (lesson exercises and the Coding Lab page's).
     match /users/{userId}/codeLabExercises/{exerciseId} {
       allow read, delete: if isCurrentUser(userId);
 
-      allow create, update: if isCurrentUser(userId)
-        && request.resource.data.keys().hasOnly(["key", "language", "code", "passed", "passedAt", "updatedAt"])
-        && request.resource.data.key is string
-        && request.resource.data.key.size() <= 300
-        && request.resource.data.language in ["javascript", "python", "web"]
-        && request.resource.data.code is string
-        && request.resource.data.code.size() <= 50000
-        && request.resource.data.passed is bool
-        && (!("passedAt" in request.resource.data) || request.resource.data.passedAt is timestamp)
-        && request.resource.data.updatedAt == request.time;
+      function createRule36() {
+        let rd = request.resource.data;
+        return isCurrentUser(userId)
+        && rd.keys().hasOnly(["key", "language", "code", "passed", "passedAt", "updatedAt"])
+        && isText(rd.key, 0, 300)
+        && rd.language in ["javascript", "python", "web"]
+        && isText(rd.code, 0, 50000)
+        && rd.passed is bool
+        && (!("passedAt" in rd) || rd.passedAt is timestamp)
+        && rd.updatedAt == request.time;
+      }
+      allow create, update: if createRule36();
     }
 
     // ============================================================
@@ -4609,16 +4741,16 @@ service cloud.firestore {
           "outlook", "jobKeywords", "skills", "stages", "status", "order",
           "createdAt", "updatedAt"
         ])
-        && data.title is string && data.title.size() > 0 && data.title.size() <= 120
-        && data.summary is string && data.summary.size() <= 240
-        && data.description is string && data.description.size() <= 3000
-        && data.field is string && data.field.size() <= 60
+        && isText(data.title, 1, 120)
+        && isText(data.summary, 0, 240)
+        && isText(data.description, 0, 3000)
+        && isText(data.field, 0, 60)
         && data.level in ["entry", "mid", "senior"]
-        && data.salaryRange is string && data.salaryRange.size() <= 120
-        && data.outlook is string && data.outlook.size() <= 400
-        && data.jobKeywords is string && data.jobKeywords.size() <= 100
-        && data.skills is list && data.skills.size() <= 20
-        && data.stages is list && data.stages.size() <= 10
+        && isText(data.salaryRange, 0, 120)
+        && isText(data.outlook, 0, 400)
+        && isText(data.jobKeywords, 0, 100)
+        && isShortList(data.skills, 20)
+        && isShortList(data.stages, 10)
         && data.status in ["draft", "published"]
         && data.order is int && data.order >= 0 && data.order <= 10000
         && data.updatedAt == request.time;
@@ -4643,31 +4775,31 @@ service cloud.firestore {
     match /users/{userId}/careerPlans/{pathId} {
       allow read, delete: if isCurrentUser(userId);
 
-      allow create: if isCurrentUser(userId)
-        && request.resource.data.keys().hasOnly(["pathId", "pathTitle", "completedStepIds", "startedAt", "updatedAt"])
-        && request.resource.data.pathId == pathId
-        && request.resource.data.pathTitle is string
-        && request.resource.data.pathTitle.size() <= 200
-        && request.resource.data.completedStepIds is list
-        && request.resource.data.completedStepIds.size() <= 200
-        && request.resource.data.startedAt == request.time
-        && request.resource.data.updatedAt == request.time
+      function createRule37() {
+        let rd = request.resource.data;
+        return isCurrentUser(userId)
+        && rd.keys().hasOnly(["pathId", "pathTitle", "completedStepIds", "startedAt", "updatedAt"])
+        && rd.pathId == pathId
+        && isText(rd.pathTitle, 0, 200)
+        && isShortList(rd.completedStepIds, 200)
+        && rd.startedAt == request.time
+        && rd.updatedAt == request.time
         && exists(/databases/$(database)/documents/careerPaths/$(pathId));
+      }
+      allow create: if createRule37();
 
       allow update: if isCurrentUser(userId)
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["pathTitle", "completedStepIds", "updatedAt"])
-        && request.resource.data.pathTitle is string
-        && request.resource.data.pathTitle.size() <= 200
-        && request.resource.data.completedStepIds is list
-        && request.resource.data.completedStepIds.size() <= 200
+        && isText(request.resource.data.pathTitle, 0, 200)
+        && isShortList(request.resource.data.completedStepIds, 200)
         && request.resource.data.updatedAt == request.time;
     }
 
     function validCareerProjectWork(data) {
       return data.url is string
         && data.url.matches('^https://.{1,490}$')
-        && data.notes is string && data.notes.size() <= 2000
-        && data.learnerName is string && data.learnerName.size() <= 120;
+        && isText(data.notes, 0, 2000)
+        && isText(data.learnerName, 0, 120);
     }
 
     match /careerProjects/{projectId} {
@@ -4675,26 +4807,30 @@ service cloud.firestore {
         || (isAuthenticated() && resource.data.userId == request.auth.uid);
 
       // The learner submits their work.
-      allow create: if isAuthenticated()
-        && request.resource.data.keys().hasOnly([
+      function createRule38() {
+        let rd = request.resource.data;
+        return isAuthenticated()
+        && rd.keys().hasOnly([
           "userId", "learnerName", "pathId", "pathTitle", "stepId", "stepTitle",
           "url", "notes", "status", "feedback", "reviewerId", "reviewedAt",
           "submittedAt", "updatedAt"
         ])
-        && request.resource.data.userId == request.auth.uid
-        && request.resource.data.pathId is string
-        && request.resource.data.stepId is string
-        && projectId == request.auth.uid + "__" + request.resource.data.pathId + "__" + request.resource.data.stepId
-        && request.resource.data.pathTitle is string && request.resource.data.pathTitle.size() <= 200
-        && request.resource.data.stepTitle is string && request.resource.data.stepTitle.size() <= 160
-        && validCareerProjectWork(request.resource.data)
-        && request.resource.data.status == "submitted"
-        && request.resource.data.feedback == ""
-        && request.resource.data.reviewerId == null
-        && request.resource.data.reviewedAt == null
-        && request.resource.data.submittedAt == request.time
-        && request.resource.data.updatedAt == request.time
-        && exists(/databases/$(database)/documents/careerPaths/$(request.resource.data.pathId));
+        && rd.userId == request.auth.uid
+        && rd.pathId is string
+        && rd.stepId is string
+        && projectId == request.auth.uid + "__" + rd.pathId + "__" + rd.stepId
+        && isText(rd.pathTitle, 0, 200)
+        && isText(rd.stepTitle, 0, 160)
+        && validCareerProjectWork(rd)
+        && rd.status == "submitted"
+        && rd.feedback == ""
+        && rd.reviewerId == null
+        && rd.reviewedAt == null
+        && rd.submittedAt == request.time
+        && rd.updatedAt == request.time
+        && exists(/databases/$(database)/documents/careerPaths/$(rd.pathId));
+      }
+      allow create: if createRule38();
 
       // The learner resubmits (not after it is verified): only their work changes.
       allow update: if isAuthenticated()
@@ -4706,13 +4842,16 @@ service cloud.firestore {
         && request.resource.data.updatedAt == request.time;
 
       // A platform administrator verifies it or asks for more work.
-      allow update: if isPlatformAdmin()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["status", "feedback", "reviewerId", "reviewedAt"])
-        && request.resource.data.status in ["verified", "needs-work"]
-        && request.resource.data.feedback is string
-        && request.resource.data.feedback.size() <= 2000
-        && request.resource.data.reviewerId == request.auth.uid
-        && request.resource.data.reviewedAt == request.time;
+      function updateRule39() {
+        let rd = request.resource.data;
+        return isPlatformAdmin()
+        && rd.diff(resource.data).affectedKeys().hasOnly(["status", "feedback", "reviewerId", "reviewedAt"])
+        && rd.status in ["verified", "needs-work"]
+        && isText(rd.feedback, 0, 2000)
+        && rd.reviewerId == request.auth.uid
+        && rd.reviewedAt == request.time;
+      }
+      allow update: if updateRule39();
 
       allow delete: if isPlatformAdmin()
         || (isAuthenticated()
@@ -4742,17 +4881,21 @@ service cloud.firestore {
     match /users/{userId}/preferences/{preferenceId} {
       allow read: if isCurrentUser(userId);
 
-      allow create, update: if isCurrentUser(userId)
-        && request.resource.data.updatedAt == request.time
+      function createRule40() {
+        let rd = request.resource.data;
+        return isCurrentUser(userId)
+        && rd.updatedAt == request.time
         && (
           (preferenceId == "notifications"
-            && request.resource.data.keys().hasOnly(["learningEmails", "updatedAt"])
-            && request.resource.data.learningEmails is bool)
+            && rd.keys().hasOnly(["learningEmails", "updatedAt"])
+            && rd.learningEmails is bool)
           // Study tools (features/courses/annotations): ask before removing from My learning.
           || (preferenceId == "study"
-            && request.resource.data.keys().hasOnly(["confirmRemoveFromMyLearning", "updatedAt"])
-            && request.resource.data.confirmRemoveFromMyLearning is bool)
+            && rd.keys().hasOnly(["confirmRemoveFromMyLearning", "updatedAt"])
+            && rd.confirmRemoveFromMyLearning is bool)
         );
+      }
+      allow create, update: if createRule40();
     }
 
     // Course flashcards: a learner's spaced-repetition boxes per course
@@ -4760,14 +4903,17 @@ service cloud.firestore {
     match /users/{userId}/flashcards/{progressId} {
       allow read, delete: if isCurrentUser(userId);
 
-      allow create, update: if isCurrentUser(userId)
-        && request.resource.data.keys().hasOnly(["courseId", "organizationId", "cards", "updatedAt"])
-        && request.resource.data.courseId is string
-        && request.resource.data.courseId.size() <= 200
-        && (request.resource.data.organizationId == null || request.resource.data.organizationId is string)
-        && request.resource.data.cards is map
-        && request.resource.data.cards.size() <= 500
-        && request.resource.data.updatedAt == request.time;
+      function createRule41() {
+        let rd = request.resource.data;
+        return isCurrentUser(userId)
+        && rd.keys().hasOnly(["courseId", "organizationId", "cards", "updatedAt"])
+        && isText(rd.courseId, 0, 200)
+        && (rd.organizationId == null || rd.organizationId is string)
+        && rd.cards is map
+        && rd.cards.size() <= 500
+        && rd.updatedAt == request.time;
+      }
+      allow create, update: if createRule41();
     }
 
     // Highlights, notes and lesson bookmarks in courses
@@ -4779,10 +4925,10 @@ service cloud.firestore {
       function validDocument(d) {
         return d.keys().hasOnly(["title", "fileName", "format", "contentType", "size",
             "storagePath", "position", "progress", "createdAt", "updatedAt", "openedAt"])
-          && d.title is string && d.title.size() > 0 && d.title.size() <= 200
-          && d.fileName is string && d.fileName.size() > 0 && d.fileName.size() <= 160
+          && isText(d.title, 1, 200)
+          && isText(d.fileName, 1, 160)
           && d.format in ["pdf", "epub", "docx", "txt", "md"]
-          && d.contentType is string && d.contentType.size() <= 120
+          && isText(d.contentType, 0, 120)
           && d.size is int && d.size > 0 && d.size <= 52428800
           && d.storagePath == "users/" + userId + "/documents/" + documentId + "/" + d.fileName
           && d.position is map && d.position.keys().hasOnly(["page", "chapter", "scroll"])
@@ -4812,13 +4958,13 @@ service cloud.firestore {
         return data.keys().hasOnly(["kind", "documentId", "documentTitle", "blockIndex",
             "quote", "prefix", "suffix", "color", "note", "createdAt", "updatedAt"])
           && data.kind in ["highlight", "note"]
-          && data.documentId is string && data.documentId.size() > 0 && data.documentId.size() <= 100
-          && data.documentTitle is string && data.documentTitle.size() <= 200
+          && isText(data.documentId, 1, 100)
+          && isText(data.documentTitle, 0, 200)
           && data.blockIndex is int && data.blockIndex >= 0 && data.blockIndex <= 100000
-          && data.quote is string && data.quote.size() > 0 && data.quote.size() <= 1000
-          && data.prefix is string && data.prefix.size() <= 64
-          && data.suffix is string && data.suffix.size() <= 64
-          && data.note is string && data.note.size() <= 2000
+          && isText(data.quote, 1, 1000)
+          && isText(data.prefix, 0, 64)
+          && isText(data.suffix, 0, 64)
+          && isText(data.note, 0, 2000)
           && (data.kind == "highlight" ? data.color in ["yellow", "green", "blue", "pink"] : data.color == null)
           && data.updatedAt == request.time;
       }
@@ -4850,17 +4996,17 @@ service cloud.firestore {
             "color", "note", "createdAt", "updatedAt"
           ])
           && data.kind in ["highlight", "note", "bookmark"]
-          && data.courseKey is string && data.courseKey.size() > 0 && data.courseKey.size() <= 300
-          && data.courseId is string && data.courseId.size() > 0 && data.courseId.size() <= 200
+          && isText(data.courseKey, 1, 300)
+          && isText(data.courseId, 1, 200)
           && (data.organizationId == null || data.organizationId is string)
-          && data.courseTitle is string && data.courseTitle.size() <= 200
-          && data.lessonId is string && data.lessonId.size() > 0 && data.lessonId.size() <= 200
-          && data.lessonTitle is string && data.lessonTitle.size() <= 200
+          && isText(data.courseTitle, 0, 200)
+          && isText(data.lessonId, 1, 200)
+          && isText(data.lessonTitle, 0, 200)
           && data.blockIndex is int && data.blockIndex >= -1 && data.blockIndex <= 500
-          && data.quote is string && data.quote.size() <= 1000
-          && data.prefix is string && data.prefix.size() <= 64
-          && data.suffix is string && data.suffix.size() <= 64
-          && data.note is string && data.note.size() <= 2000
+          && isText(data.quote, 0, 1000)
+          && isText(data.prefix, 0, 64)
+          && isText(data.suffix, 0, 64)
+          && isText(data.note, 0, 2000)
           && (data.kind == "highlight"
             ? data.color in ["yellow", "green", "blue", "pink"] && data.quote.size() > 0
             : data.color == null)
@@ -4897,11 +5043,11 @@ service cloud.firestore {
             "moderatorNote", "reviewedAt", "reviewedBy", "createdAt", "updatedAt"
           ])
           && data.userId == reviewerId
-          && data.displayName is string && data.displayName.size() > 0 && data.displayName.size() <= 60
-          && data.about is string && data.about.size() <= 80
+          && isText(data.displayName, 1, 60)
+          && isText(data.about, 0, 80)
           && data.rating is int && data.rating >= 1 && data.rating <= 5
           && data.text is string && data.text.size() >= 20 && data.text.size() <= 800
-          && data.moderatorNote is string && data.moderatorNote.size() <= 300
+          && isText(data.moderatorNote, 0, 300)
           && data.updatedAt == request.time;
       }
 
@@ -4911,34 +5057,41 @@ service cloud.firestore {
       allow list: if resource.data.status == "approved" || isPlatformAdmin();
 
       // The author writes the review; it always waits for approval.
-      allow create: if isCurrentUser(reviewerId)
-        && validReviewContent(request.resource.data)
-        && request.resource.data.status == "pending"
-        && request.resource.data.moderatorNote == ""
-        && request.resource.data.reviewedAt == null
-        && request.resource.data.reviewedBy == null
-        && request.resource.data.createdAt == request.time;
+      function createRule42() {
+        let rd = request.resource.data;
+        return isCurrentUser(reviewerId)
+        && validReviewContent(rd)
+        && rd.status == "pending"
+        && rd.moderatorNote == ""
+        && rd.reviewedAt == null
+        && rd.reviewedBy == null
+        && rd.createdAt == request.time;
+      }
+      allow create: if createRule42();
 
-      allow update: if (
+      function updateRule43() {
+        let rd = request.resource.data;
+        return (
           isCurrentUser(reviewerId)
-          && validReviewContent(request.resource.data)
-          && request.resource.data.createdAt == resource.data.createdAt
-          && request.resource.data.status == "pending"
-          && request.resource.data.moderatorNote == ""
-          && request.resource.data.reviewedAt == null
-          && request.resource.data.reviewedBy == null
+          && validReviewContent(rd)
+          && rd.createdAt == resource.data.createdAt
+          && rd.status == "pending"
+          && rd.moderatorNote == ""
+          && rd.reviewedAt == null
+          && rd.reviewedBy == null
         )
         || (
           isPlatformAdmin()
-          && request.resource.data.diff(resource.data).affectedKeys()
+          && rd.diff(resource.data).affectedKeys()
             .hasOnly(["status", "moderatorNote", "reviewedAt", "reviewedBy", "updatedAt"])
-          && request.resource.data.status in ["pending", "approved", "rejected"]
-          && request.resource.data.moderatorNote is string
-          && request.resource.data.moderatorNote.size() <= 300
-          && request.resource.data.reviewedBy == request.auth.uid
-          && request.resource.data.reviewedAt == request.time
-          && request.resource.data.updatedAt == request.time
+          && rd.status in ["pending", "approved", "rejected"]
+          && isText(rd.moderatorNote, 0, 300)
+          && rd.reviewedBy == request.auth.uid
+          && rd.reviewedAt == request.time
+          && rd.updatedAt == request.time
         );
+      }
+      allow update: if updateRule43();
 
       allow delete: if isCurrentUser(reviewerId) || isPlatformAdmin();
     }
@@ -4946,41 +5099,45 @@ service cloud.firestore {
     match /users/{userId}/savedJobs/{jobId} {
       allow read, delete: if isCurrentUser(userId);
 
-      allow create, update: if isCurrentUser(userId)
-        && request.resource.data.keys().hasOnly(["jobId", "title", "organizationName", "savedAt"])
-        && request.resource.data.jobId == jobId
-        && request.resource.data.title is string
-        && request.resource.data.title.size() <= 200
-        && request.resource.data.organizationName is string
-        && request.resource.data.organizationName.size() <= 200
-        && request.resource.data.savedAt == request.time
+      function createRule44() {
+        let rd = request.resource.data;
+        return isCurrentUser(userId)
+        && rd.keys().hasOnly(["jobId", "title", "organizationName", "savedAt"])
+        && rd.jobId == jobId
+        && isText(rd.title, 0, 200)
+        && isText(rd.organizationName, 0, 200)
+        && rd.savedAt == request.time
         && exists(/databases/$(database)/documents/jobs/$(jobId));
+      }
+      allow create, update: if createRule44();
     }
 
     match /users/{userId}/jobAlerts/{alertId} {
       allow read, delete: if isCurrentUser(userId);
 
-      allow create, update: if isCurrentUser(userId)
+      function createRule45() {
+        let rd = request.resource.data;
+        return isCurrentUser(userId)
         && alertId in ["alert-1", "alert-2", "alert-3", "alert-4", "alert-5"]
-        && request.resource.data.keys().hasOnly([
+        && rd.keys().hasOnly([
           "id", "keywords", "state", "workArrangement", "employmentType",
           "active", "createdAt", "lastSentAt"
         ])
-        && request.resource.data.id == alertId
-        && request.resource.data.keywords is string
-        && request.resource.data.keywords.size() <= 100
-        && request.resource.data.state is string
-        && request.resource.data.state.size() <= 2
-        && request.resource.data.workArrangement in ["", "on-site", "hybrid", "remote"]
-        && request.resource.data.employmentType in ["", "full-time", "part-time", "contract", "internship", "temporary"]
-        && request.resource.data.active is bool
+        && rd.id == alertId
+        && isText(rd.keywords, 0, 100)
+        && isText(rd.state, 0, 2)
+        && rd.workArrangement in ["", "on-site", "hybrid", "remote"]
+        && rd.employmentType in ["", "full-time", "part-time", "contract", "internship", "temporary"]
+        && rd.active is bool
         // lastSentAt belongs to sendJobAlerts: kept as it is.
-        && request.resource.data.get("lastSentAt", null) == (resource == null ? null : resource.data.get("lastSentAt", null))
+        && rd.get("lastSentAt", null) == (resource == null ? null : resource.data.get("lastSentAt", null))
         && (
           resource == null
-            ? request.resource.data.createdAt == request.time
-            : request.resource.data.createdAt == resource.data.createdAt
+            ? rd.createdAt == request.time
+            : rd.createdAt == resource.data.createdAt
         );
+      }
+      allow create, update: if createRule45();
     }
 
         // ============================================================
@@ -5093,10 +5250,10 @@ service cloud.firestore {
           "label", "occasion", "description", "imageUrl", "imagePath", "placement", "circle", "letter",
           "createdAt", "createdBy", "updatedAt", "updatedBy"
         ])
-        && data.label is string && data.label.size() > 0 && data.label.size() <= 40
-        && data.occasion is string && data.occasion.size() <= 60
-        && data.description is string && data.description.size() <= 200
-        && data.imageUrl is string && data.imageUrl.size() <= 2000
+        && isText(data.label, 1, 40)
+        && isText(data.occasion, 0, 60)
+        && isText(data.description, 0, 200)
+        && isText(data.imageUrl, 0, 2000)
         && data.imageUrl.matches('^https://firebasestorage[.]googleapis[.]com/.+')
         && data.imagePath is string
         && data.imagePath.matches('^home-looks/' + lookId + '/[^/]{1,120}$')
@@ -5108,18 +5265,26 @@ service cloud.firestore {
 
     match /homeLooks/{lookId} {
       allow get, list: if true;
-      allow create: if isPlatformAdmin()
-        && isValidHomeLook(lookId, request.resource.data)
-        && request.resource.data.createdAt == request.time
-        && request.resource.data.createdBy == request.auth.uid
-        && request.resource.data.updatedAt == request.time
-        && request.resource.data.updatedBy == request.auth.uid;
-      allow update: if isPlatformAdmin()
-        && isValidHomeLook(lookId, request.resource.data)
-        && request.resource.data.createdAt == resource.data.createdAt
-        && request.resource.data.createdBy == resource.data.createdBy
-        && request.resource.data.updatedAt == request.time
-        && request.resource.data.updatedBy == request.auth.uid;
+      function createRule46() {
+        let rd = request.resource.data;
+        return isPlatformAdmin()
+        && isValidHomeLook(lookId, rd)
+        && rd.createdAt == request.time
+        && rd.createdBy == request.auth.uid
+        && rd.updatedAt == request.time
+        && rd.updatedBy == request.auth.uid;
+      }
+      allow create: if createRule46();
+      function updateRule47() {
+        let rd = request.resource.data;
+        return isPlatformAdmin()
+        && isValidHomeLook(lookId, rd)
+        && rd.createdAt == resource.data.createdAt
+        && rd.createdBy == resource.data.createdBy
+        && rd.updatedAt == request.time
+        && rd.updatedBy == request.auth.uid;
+      }
+      allow update: if updateRule47();
       allow delete: if isPlatformAdmin();
     }
 
@@ -5132,11 +5297,8 @@ service cloud.firestore {
      * Platform administrators only. Links can be added, edited and removed.
      */
     function isValidAdminLink(data) {
-      return data.label is string
-        && data.label.size() > 0
-        && data.label.size() <= 60
-        && data.url is string
-        && data.url.size() <= 2000
+      return isText(data.label, 1, 60)
+        && isText(data.url, 0, 2000)
         && data.url.matches('^https?://.+')
         && data.get("order", 0) is number;
     }
@@ -5205,15 +5367,10 @@ service cloud.firestore {
     function isValidBlogPost(organizationId) {
       let data = request.resource.data;
 
-      return data.title is string
-        && data.title.size() > 0
-        && data.title.size() <= 160
-        && data.excerpt is string
-        && data.excerpt.size() <= 300
-        && data.content is string
-        && data.content.size() <= 100000
-        && data.topic is string
-        && data.topic.size() <= 60
+      return isText(data.title, 1, 160)
+        && isText(data.excerpt, 0, 300)
+        && isText(data.content, 0, 100000)
+        && isText(data.topic, 0, 60)
         && data.status in ["draft", "in_review", "changes_requested", "scheduled", "published"]
         && data.section in ["public", "organization", "internal"]
         && data.organizationId == organizationId
@@ -5227,11 +5384,8 @@ service cloud.firestore {
 
       return data.keys().hasOnly(["authorId", "authorName", "text", "createdAt"])
         && data.authorId == request.auth.uid
-        && data.authorName is string
-        && data.authorName.size() <= 120
-        && data.text is string
-        && data.text.size() > 0
-        && data.text.size() <= 2000
+        && isText(data.authorName, 0, 120)
+        && isText(data.text, 1, 2000)
         && data.createdAt == request.time;
     }
 
@@ -5525,28 +5679,20 @@ service cloud.firestore {
       let data = request.resource.data;
 
       return (data.get("review", null) == null || data.review is map)
-        && data.title is string
-        && data.title.size() > 0
-        && data.title.size() <= 200
-        && data.get("program", "") is string
-        && data.get("program", "").size() <= 80
+        && isText(data.title, 1, 200)
+        && isText(data.get("program", ""), 0, 80)
         && (
           data.get("programOrder", null) == null
           || data.programOrder is int
           || (data.programOrder is float && data.programOrder == math.floor(data.programOrder))
         )
-        && data.get("summary", "") is string
-        && data.get("summary", "").size() <= 400
-        && data.get("description", "") is string
-        && data.get("description", "").size() <= 20000
+        && isText(data.get("summary", ""), 0, 400)
+        && isText(data.get("description", ""), 0, 20000)
         && data.status in ["draft", "in_review", "published", "archived"]
         && data.get("organizationId", null) == organizationId
-        && data.get("modules", []) is list
-        && data.get("modules", []).size() <= 60
-        && data.get("outcomes", []) is list
-        && data.get("outcomes", []).size() <= 30
-        && data.get("skills", []) is list
-        && data.get("skills", []).size() <= 30
+        && isShortList(data.get("modules", []), 60)
+        && isShortList(data.get("outcomes", []), 30)
+        && isShortList(data.get("skills", []), 30)
         && (
           data.get("finalExam", null) == null
           || (
@@ -5584,10 +5730,8 @@ service cloud.firestore {
     function isValidCourseLessonContent() {
       let data = request.resource.data;
 
-      return data.title is string
-        && data.title.size() <= 300
-        && data.blocks is list
-        && data.blocks.size() <= 60
+      return isText(data.title, 0, 300)
+        && isShortList(data.blocks, 60)
         && data.minutes is number;
     }
 
@@ -5709,20 +5853,15 @@ service cloud.firestore {
             && assignmentId == data.userId + "__" + data.courseId + "__" + data.lessonId
           )
         )
-        && data.userName is string
-        && data.userName.size() <= 120
-        && data.courseTitle is string
-        && data.courseTitle.size() <= 200
-        && data.cover is string
-        && data.cover.size() <= 20
-        && (data.lessonTitle == null || (data.lessonTitle is string && data.lessonTitle.size() <= 200))
+        && isText(data.userName, 0, 120)
+        && isText(data.courseTitle, 0, 200)
+        && isText(data.cover, 0, 20)
+        && (data.lessonTitle == null || (isText(data.lessonTitle, 0, 200)))
         && (data.dueAt == null || data.dueAt is timestamp)
         && data.required is bool
-        && data.note is string
-        && data.note.size() <= 500
+        && isText(data.note, 0, 500)
         && data.assignedBy == request.auth.uid
-        && data.assignedByName is string
-        && data.assignedByName.size() <= 120
+        && isText(data.assignedByName, 0, 120)
         && data.assignedAt == request.time;
     }
 
@@ -5750,8 +5889,7 @@ service cloud.firestore {
             "updatedAt",
             "updatedBy"
           ])
-          && data.get("enabledPlatformCourseIds", []) is list
-          && data.get("enabledPlatformCourseIds", []).size() <= 500
+          && isShortList(data.get("enabledPlatformCourseIds", []), 500)
           && data.get("zebronCertifications", false) is bool
           && data.get("externalCertifications", false) is bool
           && data.updatedAt == request.time
@@ -5840,11 +5978,8 @@ service cloud.firestore {
           "status", "registeredCount", "createdBy", "createdAt", "updatedAt"
         ])
         && data.organizationId == organizationId
-        && data.title is string
-        && data.title.size() > 0
-        && data.title.size() <= 200
-        && data.get("description", "") is string
-        && data.get("description", "").size() <= 5000
+        && isText(data.title, 1, 200)
+        && isText(data.get("description", ""), 0, 5000)
         && data.startAt is timestamp
         && data.durationMinutes is int
         && data.durationMinutes >= 5
@@ -5853,10 +5988,8 @@ service cloud.firestore {
         && data.capacity >= 0
         && data.capacity <= 10000
         && data.provider in ["jitsi", "meet", "zoom", "teams", "other"]
-        && data.get("meetingUrl", "") is string
-        && data.get("meetingUrl", "").size() <= 500
-        && data.get("recordingUrl", "") is string
-        && data.get("recordingUrl", "").size() <= 500
+        && isText(data.get("meetingUrl", ""), 0, 500)
+        && isText(data.get("recordingUrl", ""), 0, 500)
         && data.status in ["scheduled", "cancelled"]
         && data.registeredCount is int;
     }
@@ -5964,26 +6097,19 @@ service cloud.firestore {
           "createdAt", "createdBy", "updatedAt", "updatedBy"
         ])
         && data.organizationId == organizationId
-        && data.name is string
-        && data.name.size() > 0
-        && data.name.size() <= 150
+        && isText(data.name, 1, 150)
         && data.type in ["cohort"]
-        && data.get("description", "") is string
-        && data.get("description", "").size() <= 5000
-        && data.get("programName", "") is string
-        && data.get("programName", "").size() <= 150
+        && isText(data.get("description", ""), 0, 5000)
+        && isText(data.get("programName", ""), 0, 150)
         && (data.get("startDate", null) == null || data.get("startDate", null) is timestamp)
         && (data.get("endDate", null) == null || data.get("endDate", null) is timestamp)
         && data.capacity is int
         && data.capacity >= 0
         && data.capacity <= 10000
         && data.deliveryMode in ["online", "in_person", "hybrid"]
-        && data.get("location", "") is string
-        && data.get("location", "").size() <= 300
-        && data.leadIds is list
-        && data.leadIds.size() <= 20
-        && data.instructorIds is list
-        && data.instructorIds.size() <= 50
+        && isText(data.get("location", ""), 0, 300)
+        && isShortList(data.leadIds, 20)
+        && isShortList(data.instructorIds, 50)
         && (data.get("manualStatus", null) == null || data.get("manualStatus", null) in ["draft", "cancelled"])
         && data.memberCount is int
         && data.get("reopened", false) is bool
@@ -5992,8 +6118,7 @@ service cloud.firestore {
         && (data.get("enrollmentClosesAt", null) == null || data.get("enrollmentClosesAt", null) is timestamp)
         && data.get("waitlistEnabled", false) is bool
         && data.get("autoApprove", false) is bool
-        && data.get("applicationQuestions", []) is list
-        && data.get("applicationQuestions", []).size() <= 5
+        && isShortList(data.get("applicationQuestions", []), 5)
         && data.updatedAt == request.time
         && data.updatedBy == request.auth.uid;
     }
@@ -6018,7 +6143,9 @@ service cloud.firestore {
         );
 
       // Managers create groups they lead; owners and admins any group.
-      allow create: if (
+      function createRule48() {
+        let rd = request.resource.data;
+        return (
           isPlatformAdmin()
           || (
             trainingGroupsOpen(organizationId)
@@ -6026,20 +6153,25 @@ service cloud.firestore {
               isOrganizationAdmin(organizationId)
               || (
                 isOrganizationManagerOrAbove(organizationId)
-                && request.resource.data.leadIds.hasAny([request.auth.uid])
+                && rd.leadIds.hasAny([request.auth.uid])
               )
             )
           )
         )
         && isValidTrainingGroup(organizationId)
-        && request.resource.data.memberCount == 0
-        && request.resource.data.get("pendingRequests", 0) == 0
-        && request.resource.data.get("waitlistCount", 0) == 0
-        && request.resource.data.createdBy == request.auth.uid
-        && request.resource.data.createdAt == request.time;
+        && rd.memberCount == 0
+        && rd.get("pendingRequests", 0) == 0
+        && rd.get("waitlistCount", 0) == 0
+        && rd.createdBy == request.auth.uid
+        && rd.createdAt == request.time;
+      }
+      allow create: if createRule48();
 
       // memberCount is kept by manageTrainingGroupMembers.
-      allow update: if (
+      function updateRule49() {
+        let rd = request.resource.data;
+        let rs = resource.data;
+        return (
           isPlatformAdmin()
           || (
             trainingGroupsOpen(organizationId)
@@ -6047,20 +6179,22 @@ service cloud.firestore {
               isOrganizationAdmin(organizationId)
               || (
                 isOrganizationManagerOrAbove(organizationId)
-                && resource.data.get("leadIds", []).hasAny([request.auth.uid])
-                && !isTrainingGroupLocked(resource.data)
-                && request.resource.data.get("reopened", false) == resource.data.get("reopened", false)
+                && rs.get("leadIds", []).hasAny([request.auth.uid])
+                && !isTrainingGroupLocked(rs)
+                && rd.get("reopened", false) == rs.get("reopened", false)
               )
             )
           )
         )
         && isValidTrainingGroup(organizationId)
-        && request.resource.data.get("summaryAt", null) == resource.data.get("summaryAt", null)
-        && request.resource.data.get("pendingRequests", 0) == resource.data.get("pendingRequests", 0)
-        && request.resource.data.get("waitlistCount", 0) == resource.data.get("waitlistCount", 0)
-        && request.resource.data.memberCount == resource.data.memberCount
-        && request.resource.data.createdBy == resource.data.createdBy
-        && request.resource.data.createdAt == resource.data.createdAt;
+        && rd.get("summaryAt", null) == rs.get("summaryAt", null)
+        && rd.get("pendingRequests", 0) == rs.get("pendingRequests", 0)
+        && rd.get("waitlistCount", 0) == rs.get("waitlistCount", 0)
+        && rd.memberCount == rs.memberCount
+        && rd.createdBy == rs.createdBy
+        && rd.createdAt == rs.createdAt;
+      }
+      allow update: if updateRule49();
 
       // Withdraw everyone first, so no roster is left behind.
       allow delete: if (
@@ -6281,12 +6415,8 @@ service cloud.firestore {
         || (
           options[i] is map
           && options[i].keys().hasOnly(["id", "text"])
-          && options[i].id is string
-          && options[i].id.size() > 0
-          && options[i].id.size() <= 8
-          && options[i].text is string
-          && options[i].text.size() > 0
-          && options[i].text.size() <= 120
+          && isText(options[i].id, 1, 8)
+          && isText(options[i].text, 1, 120)
         );
     }
 
@@ -6299,12 +6429,8 @@ service cloud.firestore {
         ])
         && data.contextType in ["community", "live"]
         && (data.organizationId == null || data.organizationId is string)
-        && data.parentId is string
-        && data.parentId.size() > 0
-        && data.parentId.size() <= 128
-        && data.question is string
-        && data.question.size() > 0
-        && data.question.size() <= 300
+        && isText(data.parentId, 1, 128)
+        && isText(data.question, 1, 300)
         && data.options is list
         && data.options.size() >= 2
         && data.options.size() <= 10
@@ -6328,8 +6454,7 @@ service cloud.firestore {
         && data.showResults is bool
         && (data.closesAt == null || data.closesAt is timestamp)
         && data.createdBy is string
-        && data.createdByName is string
-        && data.createdByName.size() <= 120;
+        && isText(data.createdByName, 0, 120);
     }
 
     match /polls/{pollId} {
@@ -6341,39 +6466,47 @@ service cloud.firestore {
       allow list: if pollIsVisibleScope(resource.data)
         && (resource.data.status in ["open", "closed"] || canRunPoll(resource.data));
 
-      allow create: if isAuthenticated()
-        && isValidPoll(request.resource.data)
-        && request.resource.data.createdBy == request.auth.uid
-        && request.resource.data.createdAt == request.time
-        && request.resource.data.updatedAt == request.time
-        && request.resource.data.showResults == false
+      function createRule50() {
+        let rd = request.resource.data;
+        return isAuthenticated()
+        && isValidPoll(rd)
+        && rd.createdBy == request.auth.uid
+        && rd.createdAt == request.time
+        && rd.updatedAt == request.time
+        && rd.showResults == false
         && (
-          request.resource.data.contextType == "community"
+          rd.contextType == "community"
             ? (
-              request.resource.data.status == "open"
-              && request.resource.data.resultsVisibility == "afterVote"
-              && canSeeCommunityScope(request.resource.data.organizationId)
+              rd.status == "open"
+              && rd.resultsVisibility == "afterVote"
+              && canSeeCommunityScope(rd.organizationId)
             )
             : (
-              request.resource.data.status in ["draft", "open"]
-              && request.resource.data.resultsVisibility == "host"
-              && request.resource.data.organizationId is string
-              && canRunLiveSessions(request.resource.data.organizationId)
+              rd.status in ["draft", "open"]
+              && rd.resultsVisibility == "host"
+              && rd.organizationId is string
+              && canRunLiveSessions(rd.organizationId)
             )
         );
+      }
+      allow create: if createRule50();
 
       // Open, close, reveal the totals or change the closing time. The
       // question and answers can't change once people may have voted.
-      allow update: if canRunPoll(resource.data)
-        && request.resource.data.diff(resource.data).affectedKeys()
+      function updateRule51() {
+        let rd = request.resource.data;
+        return canRunPoll(resource.data)
+        && rd.diff(resource.data).affectedKeys()
           .hasOnly(["status", "showResults", "closesAt", "updatedAt"])
         && (
-          request.resource.data.status == resource.data.status
-          || request.resource.data.status in ["open", "closed"]
+          rd.status == resource.data.status
+          || rd.status in ["open", "closed"]
         )
-        && request.resource.data.showResults is bool
-        && (request.resource.data.closesAt == null || request.resource.data.closesAt is timestamp)
-        && request.resource.data.updatedAt == request.time;
+        && rd.showResults is bool
+        && (rd.closesAt == null || rd.closesAt is timestamp)
+        && rd.updatedAt == request.time;
+      }
+      allow update: if updateRule51();
 
       allow delete: if canRunPoll(resource.data);
 
