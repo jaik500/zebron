@@ -463,72 +463,13 @@ import { AuthService } from '../../../../core/services/auth.service';
             }
 
 
-            <!-- Additional information (left out when there is none) -->
-            @if (communityUser.currentCountry || communityUser.city || communityUser.state || communityUser.countryOfOrigin || communityUser.website) {
+            <!-- Website (the place is shown under the name; countries are used for
+                 search and country-first lists, not shown again here) -->
+            @if (communityUser.website) {
             <div
               class="grid grid-cols-2 gap-2 sm:grid-cols-4 sm:gap-3"
               [class.mt-3]="!!communityUser.bio"
             >
-
-              @if (communityUser.currentCountry) {
-
-                <div
-                  class="min-w-0 rounded-lg border border-gray-200 bg-gray-50 px-3 py-2"
-                >
-                  <p
-                    class="text-[11px] font-semibold uppercase tracking-wide text-gray-500">
-                    Current country
-                  </p>
-
-                  <p
-                    class="truncate text-sm font-semibold text-[#032D42]"
-                  >
-                    {{ communityUser.currentCountry }}
-                  </p>
-                </div>
-
-              }
-
-
-              @if (communityUser.city || communityUser.state) {
-
-                <div
-                  class="min-w-0 rounded-lg border border-gray-200 bg-gray-50 px-3 py-2"
-                >
-                  <p
-                    class="text-[11px] font-semibold uppercase tracking-wide text-gray-500">
-                    Location
-                  </p>
-
-                  <p
-                    class="truncate text-sm font-semibold text-[#032D42]"
-                  >
-                    {{ communityUserLocation(communityUser) }}
-                  </p>
-                </div>
-
-              }
-
-
-              @if (communityUser.countryOfOrigin) {
-
-                <div
-                  class="min-w-0 rounded-lg border border-gray-200 bg-gray-50 px-3 py-2"
-                >
-                  <p
-                    class="text-[11px] font-semibold uppercase tracking-wide text-gray-500">
-                    Country of origin
-                  </p>
-
-                  <p
-                    class="truncate text-sm font-semibold text-[#032D42]"
-                  >
-                    {{ communityUser.countryOfOrigin }}
-                  </p>
-                </div>
-
-              }
-
 
               @if (communityUser.website) {
 
@@ -586,7 +527,7 @@ import { AuthService } from '../../../../core/services/auth.service';
                  ===================================================== -->
             <section
               class="border-gray-200"
-              [class]="communityUser.bio || communityUser.currentCountry || communityUser.city || communityUser.state || communityUser.countryOfOrigin || communityUser.website ? 'mt-4 border-t pt-3' : ''"
+              [class]="communityUser.bio || communityUser.website ? 'mt-4 border-t pt-3' : ''"
               aria-labelledby="member-activity-title"
             >
               <h2 id="member-activity-title" class="text-base font-semibold text-[#032D42]">Community activity</h2>

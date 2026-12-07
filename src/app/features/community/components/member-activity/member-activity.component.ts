@@ -120,13 +120,14 @@ interface MemberCommentsPage {
             <p class="mt-2 text-sm text-gray-500">{{ name() || 'This member' }} hasn't commented in the Community yet.</p>
           </div>
         } @else {
-          <ul class="divide-y divide-slate-100 overflow-hidden rounded-xl border border-slate-200 bg-white">
+          <!-- Cards like the posts: one per row on phones, two on tablets, three from lg. -->
+          <ul class="grid grid-cols-1 items-stretch gap-3 sm:grid-cols-2 lg:grid-cols-3">
             @for (comment of comments(); track comment.commentId) {
-              <li>
+              <li class="min-w-0">
                 <a
                   [routerLink]="['/community/post', comment.postId]"
                   [fragment]="'comment-' + comment.commentId"
-                  class="block px-4 py-3 transition hover:bg-[#F3FAFA] focus:outline-none focus-visible:bg-[#F3FAFA]"
+                  class="flex h-full flex-col rounded-xl border border-slate-200 bg-white px-4 py-3 transition hover:border-[#B8D1D3] hover:bg-[#F3FAFA] hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#007979]"
                 >
                   <span class="flex items-center gap-1.5 text-xs text-slate-500">
                     <mat-icon class="!h-4 !w-4 !text-[16px] text-[#007979]" aria-hidden="true">{{ comment.isReply ? 'reply' : 'chat_bubble_outline' }}</mat-icon>
@@ -134,7 +135,7 @@ interface MemberCommentsPage {
                     <span class="min-w-0 truncate font-semibold text-[#032D42]">{{ comment.postTitle }}</span>
                   </span>
                   <span class="mt-1 line-clamp-3 block whitespace-pre-line text-sm leading-6 text-slate-700">{{ comment.content }}</span>
-                  <span class="mt-1 flex items-center gap-3 text-xs text-slate-500">
+                  <span class="mt-auto flex items-center gap-3 pt-2 text-xs text-slate-500">
                     @if (comment.createdAt) {
                       <span>{{ comment.createdAt | date: 'mediumDate' }}</span>
                     }

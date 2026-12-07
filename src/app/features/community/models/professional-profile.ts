@@ -315,7 +315,12 @@ export interface CompletenessStep {
   key: 'photo' | 'headline' | 'about' | 'location' | 'experience' | 'education' | 'skills' | 'languages';
   label: string;
   done: boolean;
+  /** Where it is edited: My Profile (/profile) or the professional profile editor. */
+  link: '/profile' | '/community/profile/edit';
 }
+
+/** An About text counts once it has at least this many characters. */
+export const ABOUT_MIN_LENGTH = 30;
 
 /**
  * The profile's completeness: the share of these steps done, and the steps.
@@ -326,15 +331,24 @@ export function profileCompleteness(
   profile: ProfessionalProfile,
   basics: { photoUrl?: string; bio?: string; city?: string; currentCountry?: string },
 ): { percent: number; steps: CompletenessStep[] } {
+  const account = '/profile' as const;
+  const editor = '/community/profile/edit' as const;
+  const about = (basics.bio ?? '').trim();
   const steps: CompletenessStep[] = [
-    { key: 'photo', label: 'Add a photo', done: !!basics.photoUrl },
-    { key: 'headline', label: 'Write a headline', done: !!profile.headline },
-    { key: 'about', label: 'Say who you are (About)', done: (basics.bio ?? '').trim().length >= 30 },
-    { key: 'location', label: 'Add your city and country', done: !!basics.city && !!basics.currentCountry },
-    { key: 'experience', label: 'Add your experience', done: profile.experience.length > 0 },
-    { key: 'education', label: 'Add your education', done: profile.education.length > 0 },
-    { key: 'skills', label: 'Add at least 3 skills', done: profile.skills.length >= 3 },
-    { key: 'languages', label: 'Add the languages you speak', done: profile.languages.length > 0 },
+    { key: 'photo', label: 'Add a photo', done: !!basics.photoUrl, link: account },
+    { key: 'headline', label: 'Write a headline', done: !!profile.headline, link: editor },
+    {
+      key: 'about',
+      // A short About is saved but does not count yet: say so, not "missing".
+      label: about ? 'Write a little more in About (at least 30 characters)' : 'Say who you are (About)',
+      done: about.length >= ABOUT_MIN_LENGTH,
+      link: account,
+    },
+    { key: 'location', label: 'Add your city and country', done: !!basics.city && !!basics.currentCountry, link: account },
+    { key: 'experience', label: 'Add your experience', done: profile.experience.length > 0, link: editor },
+    { key: 'education', label: 'Add your education', done: profile.education.length > 0, link: editor },
+    { key: 'skills', label: 'Add at least 3 skills', done: profile.skills.length >= 3, link: editor },
+    { key: 'languages', label: 'Add the languages you speak', done: profile.languages.length > 0, link: editor },
   ];
   const done = steps.filter((step) => step.done).length;
   return { percent: Math.round((done / steps.length) * 100), steps };

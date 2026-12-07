@@ -51,7 +51,12 @@ interface ShownCertificate {
           <div class="h-full rounded-full bg-[#007979]" [style.width.%]="completeness().percent"></div>
         </div>
         @if (nextStep(); as step) {
-          <p class="mt-2 text-xs text-gray-600">{{ 'Next: {0}' | t: [(step | t)] }}</p>
+          <p class="mt-2 text-xs text-gray-600">
+            <a [routerLink]="step.link" class="font-semibold text-[#007979] hover:underline">{{ 'Next: {0}' | t: [(step.label | t)] }}</a>
+            @if (step.link === '/profile') {
+              <span> · {{ 'in My Profile' | t }}</span>
+            }
+          </p>
         }
       </section>
     }
@@ -202,7 +207,7 @@ export class ProfessionalSectionsComponent {
   protected readonly experience = computed(() => sortExperience(this.profile().experience));
   protected readonly education = computed(() => sortEducation(this.profile().education));
   protected readonly completeness = computed(() => profileCompleteness(this.profile(), this.user()));
-  protected readonly nextStep = computed(() => this.completeness().steps.find((step) => !step.done)?.label ?? '');
+  protected readonly nextStep = computed(() => this.completeness().steps.find((step) => !step.done) ?? null);
   protected readonly certificates = signal<ShownCertificate[]>([]);
 
   private readonly locale = computed(() => (this.localization.language()?.startsWith('en') ? 'en-US' : 'fr-FR'));

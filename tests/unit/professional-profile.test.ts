@@ -109,6 +109,15 @@ describe('professional profile', () => {
     expect(result.steps.every((step) => step.done)).toBe(true);
   });
 
+  it('says why a short About does not count yet, and where to change it', () => {
+    const about = (bio: string) => profileCompleteness(emptyProfessionalProfile(), { bio }).steps.find((step) => step.key === 'about')!;
+    expect(about('')).toMatchObject({ done: false, label: 'Say who you are (About)', link: '/profile' });
+    expect(about('I’m a businessman')).toMatchObject({ done: false, label: 'Write a little more in About (at least 30 characters)' });
+    expect(about('I run a hardware shop in Akwa, Douala.').done).toBe(true);
+    const steps = profileCompleteness(emptyProfessionalProfile(), {}).steps;
+    expect(steps.find((step) => step.key === 'skills')!.link).toBe('/community/profile/edit');
+  });
+
   it('lists current jobs first, then the most recent', () => {
     const sorted = sortExperience([
       { title: 'Old', organization: '', place: '', start: '2015-01', end: '2018-01', description: '' },

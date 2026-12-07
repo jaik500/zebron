@@ -130,4 +130,6 @@ export const FR_NETWORK: Readonly<Record<string, string>> = {
   'Find people': 'Trouver des personnes',
   'Show me in the people directory': 'M’afficher dans l’annuaire',
   'Signed-in members can find you by name, skill, city and country. Your profile stays open to people who have its link.': 'Les membres connectés peuvent vous trouver par nom, compétence, ville et pays. Votre profil reste ouvert à ceux qui ont son lien.',
+  'Write a little more in About (at least 30 characters)': 'Écrivez un peu plus dans À propos (au moins 30 caractères)',
+  'in My Profile': 'dans Mon profil',
 };

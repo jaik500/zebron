@@ -77,7 +77,7 @@ const FIELD =
             <ul class="mt-3 flex flex-wrap gap-2">
               @for (step of completeness().steps; track step.key) {
                 @if (!step.done) {
-                  <li class="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-800">{{ step.label | t }}</li>
+                  <li><a [routerLink]="step.link" class="block rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-800 hover:bg-amber-100">{{ step.label | t }}</a></li>
                 }
               }
             </ul>
