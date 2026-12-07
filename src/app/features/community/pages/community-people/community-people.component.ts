@@ -52,7 +52,7 @@ function readView(): 'grid' | 'list' {
            search, filters and the grid or list switch. Wraps on phones. -->
       <header class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">
         <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2.5 sm:px-6 lg:px-8">
-          <nav class="flex shrink-0 items-center gap-1 text-sm" aria-label="Breadcrumb">
+          <nav class="flex shrink-0 items-center gap-1 text-sm max-md:flex-1" aria-label="Breadcrumb">
             <a routerLink="/community" class="text-white/80 hover:text-white hover:underline">{{ 'RondConnect' | t }}</a>
             <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-base text-white/60">chevron_right</mat-icon>
             <h1 class="text-base font-semibold" aria-current="page">{{ 'People' | t }}</h1>
@@ -73,7 +73,7 @@ function readView(): 'grid' | 'list' {
             </button>
           </form>
 
-          <div class="flex flex-wrap items-center gap-1.5">
+          <div class="flex flex-wrap items-center gap-1.5 max-md:order-2 max-md:w-full">
             <label class="sr-only" for="people-country">{{ 'Country' | t }}</label>
             <span class="relative inline-flex items-center">
               <mat-icon aria-hidden="true" class="pointer-events-none absolute left-2 !h-4 !w-4 !text-[16px] !text-white">public</mat-icon>
@@ -212,9 +212,10 @@ function readView(): 'grid' | 'list' {
               [attr.aria-label]="'Message {name}' | t: { name: person.displayName }" [title]="'Message' | t">
               <mat-icon class="!mr-0">chat</mat-icon>
             </a>
-            <button mat-flat-button type="button" class="!h-9 !min-w-0 !rounded-xl !px-3" [disabled]="toggling() === person.id" (click)="toggleFollow(person)">
-              <mat-icon>{{ isFollowing(person.id) ? 'how_to_reg' : 'person_add' }}</mat-icon>
-              {{ (isFollowing(person.id) ? 'Following' : 'Follow') | t }}
+            <button mat-flat-button type="button" class="!h-9 !min-w-0 !rounded-xl !px-3" [disabled]="toggling() === person.id" (click)="toggleFollow(person)"
+              [attr.aria-label]="(isFollowing(person.id) ? 'Following' : 'Follow') | t">
+              <mat-icon class="max-sm:!mr-0">{{ isFollowing(person.id) ? 'how_to_reg' : 'person_add' }}</mat-icon>
+              <span class="hidden sm:inline">{{ (isFollowing(person.id) ? 'Following' : 'Follow') | t }}</span>
             </button>
           </div>
         </article>
