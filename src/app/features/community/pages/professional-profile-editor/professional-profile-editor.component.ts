@@ -1,4 +1,4 @@
-import { Component, computed, effect, inject, signal, untracked } from '@angular/core';
+import { Component, ElementRef, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
@@ -46,13 +46,13 @@ const FIELD =
   imports: [FormsModule, RouterLink, MatIconModule, TranslatePipe],
   template: `
     <main class="mx-auto mt-16 max-w-3xl px-3 pb-28 pt-4 sm:px-6">
-      <div class="flex flex-wrap items-start justify-between gap-3">
+      <div #top class="flex scroll-mt-24 flex-wrap items-start justify-between gap-3">
         <div>
           <h1 class="text-2xl font-black text-[#032D42]">{{ 'Your professional profile' | t }}</h1>
           <p class="mt-1 text-sm text-gray-600">{{ 'What members see on your Community profile: your work, studies, skills and languages.' | t }}</p>
         </div>
         @if (userId()) {
-          <a [routerLink]="['/community/users', userId()]" class="inline-flex items-center gap-1.5 rounded-lg border border-gray-300 px-3 py-2 text-sm font-semibold text-[#032D42] hover:border-[#007979] hover:text-[#007979]">
+          <a #viewProfile [routerLink]="['/community/users', userId()]" class="inline-flex items-center gap-1.5 rounded-lg border border-gray-300 px-3 py-2 text-sm font-semibold text-[#032D42] hover:border-[#007979] hover:text-[#007979]">
             <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px]">visibility</mat-icon>
             {{ 'View my profile' | t }}
           </a>
@@ -362,6 +362,9 @@ export class ProfessionalProfileEditorComponent {
   private readonly users = inject(CommunityUserService);
   private readonly courses = inject(CourseStore);
   private readonly toast = inject(HotToastService);
+  /** The page title and "View my profile": shown again after a save. */
+  private readonly top = viewChild<ElementRef<HTMLElement>>('top');
+  private readonly viewProfile = viewChild<ElementRef<HTMLAnchorElement>>('viewProfile');
   private readonly i18n = inject(I18nService);
 
   protected readonly field = FIELD;
@@ -504,12 +507,20 @@ export class ProfessionalProfileEditorComponent {
       this.version.update((value) => value + 1);
       this.toast.success(this.i18n.t('Your professional profile is saved.'));
       if (dropped) this.toast.info(this.i18n.t(dropped));
+      this.showTop();
     } catch (error) {
       console.error('[ProfessionalProfileEditor] Save failed:', error);
       this.toast.error(this.i18n.t('Your profile could not be saved. Check your connection and try again.'));
     } finally {
       this.saving.set(false);
     }
+  }
+
+  /** Back to the top after a save, with "View my profile" focused (keyboard and screen readers). */
+  private showTop(): void {
+    const reduceMotion = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    this.top()?.nativeElement.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    this.viewProfile()?.nativeElement.focus({ preventScroll: true });
   }
 
   /** Why some items will not be kept (cleanProfessionalProfile drops them). */
