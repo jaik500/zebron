@@ -7,7 +7,9 @@
 export const POLICY_IDS = ["terms", "privacy", "rondconnect-standards"];
 
 /** Policies whose page is published; others cannot be published yet. */
-export const PUBLISHED_POLICY_IDS = ["terms", "privacy"];
+export const PUBLISHED_POLICY_IDS = [
+  "terms", "privacy", "rondconnect-standards",
+];
 
 /** Accepting it for the first time confirms the minimum age. */
 export const CONFIRMS_AGE = "terms";

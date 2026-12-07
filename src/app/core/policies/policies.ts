@@ -42,7 +42,7 @@ export const POLICY_DEFINITIONS: readonly PolicyDefinition[] = [
     title: 'RondConnect Community Standards',
     scope: 'rondconnect',
     url: '/community/standards',
-    published: false,
+    published: true,
     confirmsAge: false,
   },
 ];

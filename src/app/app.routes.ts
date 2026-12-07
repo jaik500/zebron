@@ -821,6 +821,13 @@ export const routes: Routes = [
         loadComponent: () => import('./features/community/pages/community-people/community-people.component').then((m) => m.CommunityPeopleComponent),
     },
     { path: 'community/members', redirectTo: '/community/people', pathMatch: 'full' },
+    {
+        // The RondConnect Community Standards (ZEB-RCN-POL-001). Public, so
+        // people can read them before accepting them.
+        path: 'community/standards',
+        data: { title: 'RondConnect Community Standards' },
+        loadComponent: () => import('./features/community/pages/community-standards/community-standards.component').then((m) => m.CommunityStandardsComponent),
+    },
     // -----------------------------------------------------
     // COMMUNITY NOTIFICATIONS
     // -----------------------------------------------------
