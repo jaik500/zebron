@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.9
+version: 1.10
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -174,6 +174,11 @@ fichiers PDF, EPUB, Word (.docx), texte et Markdown, visibles par vous seul
 - **Share something…** : un **Sujet**, un **Titre** et le texte sont
   obligatoires. Ajoutez des photos, étiquettes, un sondage ou une ressource ;
   les messages courts peuvent s’afficher en grand texte (**Big text**).
+- **Publications de votre pays** : RondConnect affiche d’abord les
+  publications de votre pays. Changez-le avec **Publications :** au-dessus du
+  fil, ou choisissez **Tous les pays** ; **Voir les publications de tous les
+  pays** apparaît quand celles de votre pays sont épuisées. Une publication
+  appartient au pays de son auteur.
 - Commentez, réagissez, enregistrez, et signalez une publication (⋯ → Report)
   à ses modérateurs.
 - **Messages** : démarrez une discussion avec le crayon, ou **Message** sur un
@@ -306,4 +311,5 @@ sinon ouvrez une demande sur `/support`.
 | 1.7 | 2026-12-06 | Zebron platform team (rédigé avec Claude) | §9 : le profil professionnel |
 | 1.8 | 2026-12-07 | Zebron platform team (rédigé avec Claude) | §9 : l’annuaire des personnes |
 | 1.9 | 2026-12-07 | Zebron platform team (rédigé avec Claude) | §9 : la communauté publique s’appelle désormais RondConnect |
+| 1.10 | 2026-12-07 | Zebron platform team (rédigé avec Claude) | §9 : d’abord les publications de votre pays |
 | 1.1 | 2026-12-06 | Zebron owner | Approuvé (« Yes, approve them ») |

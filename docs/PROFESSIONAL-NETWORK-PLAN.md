@@ -90,7 +90,7 @@ back.
       automatically as **verified credentials** (from `certificates`). A
       profile completeness meter. Profile page and editor redesigned around
       these sections; public view for visitors (no contact details).
-- [ ] **1b Country on people and posts.** `country` on profiles and posts
+- [x] **1b Country on people and posts** (7 Dec 2026, staging; people via the directory (1c); posts carry `country`, the public feed has **Posts from** with your country first and **Every country**; `scripts/backfill-post-country.mjs` for older posts). `country` on profiles and posts
       (from the author's country). The feed and lists show the visitor's
       country first, then the rest (same rule as resources).
 - [x] **1c People directory** (7 Dec 2026, staging; signed-in members only, a member can hide from it; the old /community/members redirects). /community/people: search by name, skill,
