@@ -7,7 +7,7 @@ version: 1.10
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-06
+approved_on: 2026-12-07
 created: 2026-12-05
 last_reviewed: 2026-12-07
 next_review: 2027-06-06
@@ -313,3 +313,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.9 | 2026-12-07 | Zebron platform team (rédigé avec Claude) | §9 : la communauté publique s’appelle désormais RondConnect |
 | 1.10 | 2026-12-07 | Zebron platform team (rédigé avec Claude) | §9 : d’abord les publications de votre pays |
 | 1.1 | 2026-12-06 | Zebron owner | Approuvé (« Yes, approve them ») |
+| 1.10 | 2026-12-07 | Zebron owner | Approuvé de 1.7 à 1.10 (« i approve ») |

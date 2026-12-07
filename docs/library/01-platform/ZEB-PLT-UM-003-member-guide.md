@@ -7,7 +7,7 @@ version: 1.10
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-06
+approved_on: 2026-12-07
 created: 2026-12-05
 last_reviewed: 2026-12-07
 next_review: 2027-06-06
@@ -285,3 +285,4 @@ ticket at `/support`.
 | 1.9 | 2026-12-07 | Zebron platform team (written with Claude) | §9: the public community is now called RondConnect |
 | 1.10 | 2026-12-07 | Zebron platform team (written with Claude) | §9: posts from your country first |
 | 1.1 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |
+| 1.10 | 2026-12-07 | Zebron owner | Approved 1.7 to 1.10 ("i approve") |
