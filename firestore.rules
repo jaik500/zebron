@@ -1468,9 +1468,27 @@ service cloud.firestore {
      * People page country menu (functions/src/people-directory.ts). Written
      * only by Zebron's server.
      */
+    // ============================================================
+    // POLICIES AND ACCEPTANCES (ZEB-GOV-POL-001; src/app/core/policies)
+    // Written only by functions/src/policies.ts (acceptPolicies,
+    // publishPolicyVersion, setPolicyRequired): acceptances carry the
+    // server's time and are never changed.
+    // ============================================================
+
+    // Rules are close to Firestore's size limit: keep these minimal
+    // (no write rules = no writes; administrators read acceptances
+    // through functions when they need to).
+    match /policies/{document=**} {
+      allow read: if true;
+    }
+
+    match /policyAcceptances/{acceptanceId} {
+      // Signed out: request.auth is null, so the comparison fails.
+      allow read: if resource.data.uid == request.auth.uid;
+    }
+
     match /directoryMeta/{docId} {
       allow read: if isAuthenticated();
-      allow write: if false;
     }
 
     match /communityProfiles/{userId} {

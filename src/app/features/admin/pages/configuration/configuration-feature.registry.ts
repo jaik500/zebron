@@ -23,6 +23,17 @@ const CARDS: Omit<ConfigurationFeature, 'applicationName'>[] = [
     keywords: ['kill switch', 'enable', 'disable', 'availability', 'applications'],
   },
   {
+    key: 'policies',
+    applicationKey: 'core',
+    name: 'Policies',
+    description:
+      'Publish versions of the Terms of Use, Privacy Policy and RondConnect Community Standards, and choose which must be accepted.',
+    icon: 'gavel',
+    type: 'settings',
+    route: '/admin/policies',
+    keywords: ['policies', 'terms', 'privacy', 'community standards', 'acceptance', 'consent', 'versions'],
+  },
+  {
     key: 'organizations',
     applicationKey: 'core',
     name: 'Organizations',

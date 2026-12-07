@@ -1237,7 +1237,7 @@ export class AdminDashboardComponent {
 
     {
       title: 'Settings',
-      description: 'The Control Center (applications, security, settings), the Help Assistant, the home page look, and AI and content checks.',
+      description: 'The Control Center (applications, security, settings), the Help Assistant, the home page look, AI and content checks, and the policies people accept.',
       route: '/admin/configuration',
       actionLabel: 'Open Control Center',
       icon: 'configuration',
@@ -1246,6 +1246,7 @@ export class AdminDashboardComponent {
         { label: 'Help Assistant', route: '/admin/configuration/help-assistant', keywords: 'ask for help chat' },
         { label: 'Home page look', route: '/admin/appearance', keywords: 'appearance season hat' },
         { label: 'AI checks', route: '/admin/ai-content', keywords: 'ai and content checks broken links duplicates' },
+        { label: 'Policies', route: '/admin/policies', keywords: 'terms privacy community standards acceptance' },
       ],
     },
 

@@ -2891,3 +2891,4 @@ export {
 
 export {posDataDeletion, runDueDataDeletions} from "./organization-data-deletion";
 export {rebuildPeopleDirectory, syncPeopleDirectory} from "./people-directory";
+export {acceptPolicies, publishPolicyVersion, setPolicyRequired} from "./policies";

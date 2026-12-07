@@ -1,6 +1,7 @@
 import { inject } from '@angular/core';
 import { Router, Routes } from '@angular/router';
 import { authGuard } from './core/guards/auth.guard';
+import { policyGuard } from './core/policies/policy.guard';
 import { adminGuard } from './core/guards/admin.guard';
 import { featureGuard } from './core/guards/feature.guard';
 import { partnerAdminGuard } from './core/guards/partner-admin.guard';
@@ -512,6 +513,13 @@ export const routes: Routes = [
         loadComponent: () => import('./features/terms/pages/terms/terms.component').then((m) => m.TermsComponent),
     },
     {
+        // "Accept to continue": required policies (ZEB-GOV-POL-001). No guard:
+        // the guards send people here, and it handles signed-out visitors.
+        path: 'policies/accept',
+        data: { title: 'Accept to continue' },
+        loadComponent: () => import('./features/policies/accept-policies.component').then((m) => m.AcceptPoliciesComponent),
+    },
+    {
         path: 'faq',
         data: { title: 'Frequently Asked Questions' },
         loadComponent: () => import('./features/faq/pages/faq/faq.component').then((m) => m.FaqComponent),
@@ -745,7 +753,7 @@ export const routes: Routes = [
     // -----------------------------------------------------
     {
         path: 'community',
-        canActivate: [authGuard, featureGuard],
+        canActivate: [authGuard, featureGuard, policyGuard('rondconnect')],
         data: {
             featureKey: 'community',
             title: 'Zebron | RondConnect',
@@ -758,7 +766,7 @@ export const routes: Routes = [
     {
         // The signed-in member's professional profile (docs/PROFESSIONAL-NETWORK-PLAN.md, 1a).
         path: 'community/profile/edit',
-        canActivate: [authGuard, featureGuard],
+        canActivate: [authGuard, featureGuard, policyGuard('rondconnect')],
         data: {
             featureKey: 'community',
             title: 'Zebron | Professional profile',
@@ -767,7 +775,7 @@ export const routes: Routes = [
     },
     {
         path: 'community/users/:userId',
-        canActivate: [authGuard, featureGuard],
+        canActivate: [authGuard, featureGuard, policyGuard('rondconnect')],
         data: {
             featureKey: 'community',
             title: 'Zebron | RondConnect member',
@@ -779,7 +787,7 @@ export const routes: Routes = [
     // -----------------------------------------------------
     {
         path: 'community/post/:postId',
-        canActivate: [authGuard, featureGuard],
+        canActivate: [authGuard, featureGuard, policyGuard('rondconnect')],
         data: {
             featureKey: 'community',
             title: 'Zebron | RondConnect post',
@@ -804,7 +812,7 @@ export const routes: Routes = [
     // -----------------------------------------------------
     {
         path: 'community/people',
-        canActivate: [authGuard, featureGuard],
+        canActivate: [authGuard, featureGuard, policyGuard('rondconnect')],
         data: {
             featureKey: 'community',
             title: 'Zebron | People',
@@ -818,7 +826,7 @@ export const routes: Routes = [
     // -----------------------------------------------------
     {
         path: 'community/notifications',
-        canActivate: [authGuard, featureGuard],
+        canActivate: [authGuard, featureGuard, policyGuard('rondconnect')],
         data: {
             featureKey: 'community',
             title: 'Zebron | RondConnect notifications',
@@ -831,7 +839,7 @@ export const routes: Routes = [
     // -----------------------------------------------------
     {
         path: 'community/chat',
-        canActivate: [authGuard, featureGuard],
+        canActivate: [authGuard, featureGuard, policyGuard('rondconnect')],
         data: {
             featureKey: 'community',
             title: 'Zebron | RondConnect chat',
@@ -1861,6 +1869,14 @@ export const routes: Routes = [
             title: 'Admin | Community | Topics',
         },
         loadComponent: () => import('./features/admin/pages/community/topics/community-topics-admin').then((m) => m.CommunityTopicsAdminComponent),
+    },
+    {
+        path: 'admin/policies',
+        canActivate: [adminGuard],
+        data: {
+            title: 'Admin | Policies',
+        },
+        loadComponent: () => import('./features/admin/pages/policies/policies-admin.component').then((m) => m.PoliciesAdminComponent),
     },
     {
         path: 'admin/community/moderation',

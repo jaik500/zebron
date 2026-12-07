@@ -1008,9 +1008,14 @@ resource.data.keys().hasAny(["platformRole"])
 );
 allow delete: if isPlatformAdmin();
 }
+match /policies/{document=**} {
+allow read: if true;
+}
+match /policyAcceptances/{acceptanceId} {
+allow read: if resource.data.uid == request.auth.uid;
+}
 match /directoryMeta/{docId} {
 allow read: if isAuthenticated();
-allow write: if false;
 }
 match /communityProfiles/{userId} {
 function professionalKeys() {

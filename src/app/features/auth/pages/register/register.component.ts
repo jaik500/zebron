@@ -6,6 +6,9 @@ import { Location } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
  
 import { AuthService } from '../../../../core/services/auth.service';
+import { I18nService } from '../../../../core/i18n/i18n.service';
+import { MINIMUM_AGE } from '../../../../core/policies/policies';
+import { PolicyService } from '../../../../core/policies/policy.service';
  
 @Component({
   selector: 'app-register',
@@ -234,6 +237,23 @@ import { AuthService } from '../../../../core/services/auth.service';
               </mat-form-field>
               
  
+              <!-- Terms: ticked by the person, never in advance (ZEB-GOV-POL-001). -->
+              <label class="flex cursor-pointer items-start gap-3 text-sm leading-5 text-gray-700">
+                <input
+                  type="checkbox"
+                  name="agreeToPolicies"
+                  [(ngModel)]="agreeToPolicies"
+                  class="mt-0.5 h-5 w-5 shrink-0 accent-[#007979]"
+                />
+                <span>
+                  I agree to the Zebron
+                  <a routerLink="/terms" target="_blank" class="font-semibold text-[#007979] hover:underline">Terms of Use</a>
+                  and
+                  <a routerLink="/privacy" target="_blank" class="font-semibold text-[#007979] hover:underline">Privacy Policy</a>,
+                  and I confirm I am at least {{ minimumAge }} years old.
+                </span>
+              </label>
+
               <!-- Error -->
               @if (error()) {
                 <div
@@ -334,6 +354,11 @@ export class RegisterComponent {
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
   private readonly location = inject(Location);
+  private readonly policies = inject(PolicyService);
+  private readonly i18n = inject(I18nService);
+
+  protected readonly minimumAge = MINIMUM_AGE;
+  protected agreeToPolicies = false;
 
   /**
    * Cancel (×): return to the page the person came from, or the home
@@ -392,11 +417,22 @@ export class RegisterComponent {
       this.error.set('Passwords do not match.');
       return;
     }
+
+    if (!this.agreeToPolicies) {
+      this.error.set('Please agree to the Terms of Use and Privacy Policy and confirm your age.');
+      return;
+    }
  
     this.loading.set(true);
  
     try {
       await this.authService.register(email, this.password, displayName);
+
+      // Record the acceptance of the published platform policies. If it
+      // fails, the account still exists and they are asked again later.
+      await this.policies.acceptAtSignUp(this.i18n.language()).catch((error) => {
+        console.warn('Policy acceptance at sign-up was not recorded:', error);
+      });
  
       // New users are regular users, not administrators.
       await this.router.navigate(['/']);
