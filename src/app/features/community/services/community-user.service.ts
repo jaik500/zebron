@@ -16,11 +16,12 @@ import {
   where,
 } from 'firebase/firestore';
 
-import { firestore } from '../../../core/services/firebase-config';
+import { firebaseAuth, firebaseFunctions, firestore } from '../../../core/services/firebase-config';
+import { httpsCallable } from 'firebase/functions';
 
 import { CommunityUser } from '../models/community-user.model';
 import { ProfessionalProfile, cleanProfessionalProfile } from '../models/professional-profile';
-import { PeopleFilters, matchesWords, normaliseText, readDirectoryEntry, searchPlan, suggestionSkills } from '../models/people-directory';
+import { PeopleFilters, hiddenFromViewer, matchesWords, normaliseText, readDirectoryEntry, searchPlan, suggestionSkills } from '../models/people-directory';
 
 /** A page of the people directory. */
 export interface PeoplePage {
@@ -314,9 +315,11 @@ export class CommunityUserService {
     constraints.push(limit(pageSize));
 
     const snapshot = await getDocs(query(collection(firestore, this.profilesCollection), ...constraints));
+    const viewer = await this.viewerRestriction();
     const people = snapshot.docs
       .map((profileDoc) => this.mapUser(profileDoc.id, profileDoc.data()))
-      .filter((person) => matchesWords(person.directory, plan.words));
+      .filter((person) => matchesWords(person.directory, plan.words))
+      .filter((person) => !hiddenFromViewer(viewer.restricted, viewer.id, person));
     return {
       people,
       next: snapshot.size === pageSize ? snapshot.docs[snapshot.docs.length - 1] : null,
@@ -341,7 +344,40 @@ export class CommunityUserService {
     const snapshot = await getDocs(
       query(collection(firestore, this.profilesCollection), where('directory.listed', '==', true), ...filters, limit(max)),
     );
-    return snapshot.docs.map((profileDoc) => this.mapUser(profileDoc.id, profileDoc.data()));
+    const viewer = await this.viewerRestriction();
+    return snapshot.docs
+      .map((profileDoc) => this.mapUser(profileDoc.id, profileDoc.data()))
+      .filter((person) => !hiddenFromViewer(viewer.restricted, viewer.id, person));
+  }
+
+  // =============================================================
+  // RESTRICTED NETWORK
+  // =============================================================
+
+  private viewerCache: { id: string; restricted: Promise<boolean> } | null = null;
+
+  /**
+   * Whether the signed-in member is in the Restricted Network (their own
+   * profile's directory.restricted), read once per member.
+   */
+  async viewerRestriction(): Promise<{ id: string; restricted: boolean }> {
+    const id = firebaseAuth.currentUser?.uid ?? '';
+    if (!id) return { id, restricted: false };
+    if (this.viewerCache?.id !== id) {
+      this.viewerCache = {
+        id,
+        restricted: getDoc(doc(firestore, this.profilesCollection, id))
+          .then((snapshot) => readDirectoryEntry(snapshot.data()?.['directory'])?.restricted === true)
+          .catch(() => false),
+      };
+    }
+    return { id, restricted: await this.viewerCache.restricted };
+  }
+
+  /** Platform administrators: put a member in the Restricted Network or take them out. */
+  async setNetworkRestriction(userId: string, restricted: boolean): Promise<void> {
+    await httpsCallable(firebaseFunctions, 'setNetworkRestriction')({ userId, restricted });
+    if (this.viewerCache?.id === userId) this.viewerCache = null;
   }
 
 

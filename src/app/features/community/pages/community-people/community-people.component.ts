@@ -249,6 +249,7 @@ function readView(): 'grid' | 'list' {
             <span class="min-w-0">
               <span class="block truncate font-semibold text-[#032D42] hover:text-[#007979]">{{ person.displayName }}</span>
               <span class="block truncate text-sm text-[#475D66]">{{ person.professional?.headline || ('Zebron member' | t) }}</span>
+              @if (isAdmin && person.directory?.restricted) {<span class="mt-0.5 inline-block rounded-full bg-[#B26A00] px-2 py-0.5 text-[10px] font-semibold text-white">{{ 'Restricted Network' | t }}</span>}
             </span>
           </a>
           <span class="hidden w-40 shrink-0 truncate text-sm text-[#6B7D84] md:block">{{ place(person) }}</span>
@@ -280,6 +281,7 @@ function readView(): 'grid' | 'list' {
           </span>
           <span class="min-w-0">
             <span class="block truncate font-semibold text-[#032D42] hover:text-[#007979]">{{ person.displayName }}</span>
+            @if (isAdmin && person.directory?.restricted) {<span class="mt-0.5 inline-block rounded-full bg-[#B26A00] px-2 py-0.5 text-[10px] font-semibold text-white">{{ 'Restricted Network' | t }}</span>}
             @if (person.professional?.headline) {
               <span class="line-clamp-2 block text-sm text-[#475D66]">{{ person.professional.headline }}</span>
             } @else {
@@ -425,7 +427,7 @@ export class CommunityPeopleComponent implements OnInit {
     return { country: countryName(this.shown().country, this.i18n.language()) };
   });
 
-  /** Platform administrators see "Rebuild the directory". */
+  /** Platform administrators see "Rebuild the directory" and the Restricted Network badge. */
   protected get isAdmin(): boolean {
     return this.auth.isAdmin;
   }

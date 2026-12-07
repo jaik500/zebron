@@ -17,6 +17,8 @@ export interface PeopleDirectoryEntry {
   skills: string[];
   jobs: boolean;
   freelance: boolean;
+  /** In the Restricted Network (set by platform administrators). */
+  restricted: boolean;
 }
 
 export interface PeopleFilters {
@@ -77,7 +79,21 @@ export function readDirectoryEntry(value: unknown): PeopleDirectoryEntry | null 
     skills: strings(data['skills']),
     jobs: data['jobs'] === true,
     freelance: data['freelance'] === true,
+    restricted: data['restricted'] === true,
   };
+}
+
+/**
+ * The Restricted Network: a restricted member does not find other
+ * restricted members (they still find everyone else, and everyone else
+ * finds them). Platform administrators set it (setNetworkRestriction).
+ */
+export function hiddenFromViewer(
+  viewerRestricted: boolean,
+  viewerId: string,
+  person: { id: string; directory?: PeopleDirectoryEntry | null },
+): boolean {
+  return viewerRestricted && person.id !== viewerId && person.directory?.restricted === true;
 }
 
 /** Skills to look for in "people with your skills": normalised, at most 10 (array-contains-any). */

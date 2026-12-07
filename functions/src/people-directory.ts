@@ -2,7 +2,7 @@ import "./firebase-admin";
 
 import {FieldPath, FieldValue, getFirestore} from "firebase-admin/firestore";
 import * as logger from "firebase-functions/logger";
-import {onCall} from "firebase-functions/v2/https";
+import {HttpsError, onCall} from "firebase-functions/v2/https";
 import {onDocumentWritten} from "firebase-functions/v2/firestore";
 
 import {directoryEntry, sameEntry} from "./people-directory-policy";
@@ -14,6 +14,25 @@ import {directoryEntry, sameEntry} from "./people-directory-policy";
  * rebuildPeopleDirectory.
  */
 const COUNTRIES_DOC = "directoryMeta/countries";
+
+/**
+ * The Restricted Network: networkRestrictions/{uid} = {restricted,
+ * updatedAt, updatedBy}, written only here (no client rules, so the app
+ * cannot read or write it). Restricted members stay in the directory and
+ * regular members find them, but they do not find each other: the flag is
+ * copied to communityProfiles/{uid}.directory.restricted for the app.
+ */
+const RESTRICTIONS = "networkRestrictions";
+
+/**
+ * Whether a member is in the Restricted Network.
+ * @param {string} userId The member's uid.
+ * @return {Promise<boolean>} True when restricted.
+ */
+async function isRestricted(userId: string): Promise<boolean> {
+  const snapshot = await getFirestore().doc(`${RESTRICTIONS}/${userId}`).get();
+  return snapshot.get("restricted") === true;
+}
 
 /**
  * The country an entry counts for: its country when listed, else "".
@@ -47,7 +66,7 @@ export const syncPeopleDirectory = onDocumentWritten(
       return;
     }
     const data = after.data() ?? {};
-    const entry = directoryEntry(data);
+    const entry = directoryEntry(data, await isRestricted(after.id));
     if (sameEntry(data.directory, entry)) return;
     const before = countedCountry(data.directory);
     const now = countedCountry(entry);
@@ -76,6 +95,9 @@ export const rebuildPeopleDirectory = onCall(
     let read = 0;
     let changed = 0;
     const counts: Record<string, number> = {};
+    const restricted = new Set(
+      (await db.collection(RESTRICTIONS).where("restricted", "==", true).get())
+        .docs.map((doc) => doc.id));
     let last: string | null = null;
     for (;;) {
       let page = db.collection("communityProfiles")
@@ -89,7 +111,7 @@ export const rebuildPeopleDirectory = onCall(
       for (const doc of snapshot.docs) {
         read++;
         const data = doc.data();
-        const entry = directoryEntry(data);
+        const entry = directoryEntry(data, restricted.has(doc.id));
         const country = countedCountry(entry);
         if (country) counts[country] = (counts[country] ?? 0) + 1;
         if (sameEntry(data.directory, entry)) continue;
@@ -106,3 +128,36 @@ export const rebuildPeopleDirectory = onCall(
     return {read, changed};
   },
 );
+
+/**
+ * Platform administrators: puts a member in the Restricted Network or
+ * takes them out ({userId, restricted}). Updates the member's directory
+ * entry at once when they have a RondConnect profile; a profile made later
+ * picks it up in syncPeopleDirectory.
+ */
+export const setNetworkRestriction = onCall(async (request) => {
+  await requirePlatformAdministrator(request);
+  const data = (request.data ?? {}) as {
+    userId?: unknown; restricted?: unknown;
+  };
+  const userId = typeof data.userId === "string" ? data.userId.trim() : "";
+  if (!/^[A-Za-z0-9]{1,128}$/.test(userId) ||
+    typeof data.restricted !== "boolean") {
+    throw new HttpsError(
+      "invalid-argument", "Give a member and true or false.");
+  }
+  const restricted = data.restricted;
+  const db = getFirestore();
+  await db.doc(`${RESTRICTIONS}/${userId}`).set({
+    restricted,
+    updatedAt: FieldValue.serverTimestamp(),
+    updatedBy: request.auth?.uid ?? "",
+  });
+  const profile = db.doc(`communityProfiles/${userId}`);
+  const snapshot = await profile.get();
+  if (snapshot.exists) {
+    await profile.update({"directory.restricted": restricted});
+  }
+  logger.info("Network restriction set", {userId, restricted});
+  return {restricted, profile: snapshot.exists};
+});

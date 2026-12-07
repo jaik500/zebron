@@ -27,6 +27,7 @@ import { CommunityUser } from '../../models/community-user.model';
 import { MemberActivityComponent } from '../../components/member-activity/member-activity.component';
 import { ProfessionalSectionsComponent } from '../../components/professional-sections/professional-sections.component';
 import { CommunityUserService } from '../../services/community-user.service';
+import { hiddenFromViewer } from '../../models/people-directory';
 import { AuthService } from '../../../../core/services/auth.service';
 import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
@@ -429,6 +430,28 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
           </div>
 
 
+          <!-- Restricted Network: platform administrators only. -->
+          @if (authService.isAdmin) {
+            @let restricted = communityUser.directory?.restricted === true;
+            <div class="flex flex-wrap items-center gap-2 border-b border-gray-200 bg-[#FFF8EC] px-3 py-2 text-sm sm:px-5">
+              <mat-icon class="!h-5 !w-5 !text-[20px] text-[#B26A00]" aria-hidden="true">shield_person</mat-icon>
+              @if (restricted) {
+                <span class="rounded-full bg-[#B26A00] px-2 py-0.5 text-xs font-semibold text-white">{{ 'Restricted Network' | t }}</span>
+                <span class="text-xs text-gray-600">{{ 'Does not find other Restricted Network members.' | t }}</span>
+              } @else {
+                <span class="text-xs text-gray-600">{{ 'Not in the Restricted Network.' | t }}</span>
+              }
+              <button
+                type="button"
+                class="ml-auto rounded-lg border border-[#B26A00]/40 bg-white px-3 py-1 text-xs font-semibold text-[#8A5200] transition hover:bg-[#FFF1D6] disabled:opacity-60"
+                [disabled]="restrictionSaving()"
+                (click)="setRestriction(communityUser, !restricted)"
+              >
+                {{ (restricted ? 'Remove from the Restricted Network' : 'Add to the Restricted Network') | t }}
+              </button>
+            </div>
+          }
+
           <!-- =======================================================
                Profile information
                ======================================================= -->
@@ -583,6 +606,25 @@ export class CommunityUserProfileComponent implements OnInit {
   protected readonly followLoading =
     signal(false);
 
+  protected readonly restrictionSaving =
+    signal(false);
+
+  /** Platform administrators: put this member in the Restricted Network or take them out. */
+  protected async setRestriction(member: CommunityUser, restricted: boolean): Promise<void> {
+    this.restrictionSaving.set(true);
+    try {
+      await this.userService.setNetworkRestriction(member.id, restricted);
+      // Read it back: the server wrote the directory entry.
+      this.user.set((await this.userService.getUserById(member.id)) ?? member);
+      this.toast.success(restricted ? 'Added to the Restricted Network.' : 'Removed from the Restricted Network.');
+    } catch (error) {
+      console.error('[CommunityUserProfile] Restriction failed:', error);
+      this.toast.error('This did not save. Try again.');
+    } finally {
+      this.restrictionSaving.set(false);
+    }
+  }
+
 
   // =============================================================
   // Current follow state
@@ -692,6 +734,19 @@ export class CommunityUserProfileComponent implements OnInit {
 
     // A successfully loaded profile should remain visible even if a
     // follower/following query is denied by Firestore rules.
+    // Restricted Network: a restricted member does not see other
+    // restricted members (administrators always do).
+    if (!this.authService.isAdmin) {
+      const viewer = await this.userService.viewerRestriction();
+      if (hiddenFromViewer(viewer.restricted, viewer.id, communityUser)) {
+        this.error.set(
+          'This community member does not exist or is no longer available.',
+        );
+        this.loading.set(false);
+        return;
+      }
+    }
+
     this.user.set(communityUser);
 
     try {

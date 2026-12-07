@@ -2890,7 +2890,11 @@ export {
 } from "./organization-data-export";
 
 export {posDataDeletion, runDueDataDeletions} from "./organization-data-deletion";
-export {rebuildPeopleDirectory, syncPeopleDirectory} from "./people-directory";
+export {
+  rebuildPeopleDirectory,
+  setNetworkRestriction,
+  syncPeopleDirectory,
+} from "./people-directory";
 export {acceptPolicies, publishPolicyVersion, setPolicyRequired} from "./policies";
 export {
   deletePartnershipAgreement,

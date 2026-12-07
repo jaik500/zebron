@@ -16,6 +16,7 @@ import {
   searchPlan,
   searchWords,
   suggestionSkills,
+  hiddenFromViewer,
 } from '../../src/app/features/community/models/people-directory';
 
 /** The people directory (network plan step 1c): the server's index and the app's search. */
@@ -100,8 +101,24 @@ describe('People directory', () => {
   it('reads the stored entry safely', () => {
     expect(readDirectoryEntry(undefined)).toBeNull();
     expect(readDirectoryEntry({ listed: true, words: ['a', 3], country: 7 })).toEqual({
-      listed: true, country: '', city: '', words: ['a'], skills: [], jobs: false, freelance: false,
+      listed: true, country: '', city: '', words: ['a'], skills: [], jobs: false, freelance: false, restricted: false,
     });
     expect(suggestionSkills(['Angular', 'angular', 'Comptabilité', ...Array.from({ length: 20 }, (_, i) => `s${i}`)])).toHaveLength(10);
+  });
+
+  it('Restricted Network: restricted members do not find each other', () => {
+    const restricted = { listed: true, country: '', city: '', words: [], skills: [], jobs: false, freelance: false, restricted: true };
+    const regular = { ...restricted, restricted: false };
+    expect(hiddenFromViewer(true, 'me', { id: 'other', directory: restricted })).toBe(true);
+    expect(hiddenFromViewer(true, 'me', { id: 'me', directory: restricted })).toBe(false);
+    expect(hiddenFromViewer(true, 'me', { id: 'other', directory: regular })).toBe(false);
+    expect(hiddenFromViewer(false, 'me', { id: 'other', directory: restricted })).toBe(false);
+    expect(hiddenFromViewer(true, 'me', { id: 'other', directory: null })).toBe(false);
+    // The server keeps the flag, and an old entry without it counts as not restricted.
+    expect(directoryEntry(profile, true).restricted).toBe(true);
+    expect(directoryEntry(profile).restricted).toBe(false);
+    const { restricted: _flag, ...old } = directoryEntry(profile);
+    expect(sameEntry(old, directoryEntry(profile))).toBe(true);
+    expect(sameEntry(old, directoryEntry(profile, true))).toBe(false);
   });
 });

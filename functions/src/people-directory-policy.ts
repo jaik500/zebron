@@ -19,6 +19,9 @@ import {worldCountryCode} from "./world-countries";
  *   skills     whole skills, normalised ("people with your skills")
  *   jobs       open to jobs
  *   freelance  open to freelance work
+ *   restricted in the Restricted Network (networkRestrictions/{uid}, set
+ *              by platform administrators): restricted members do not
+ *              find each other
  *
  * The app normalises what people type the same way
  * (features/community/models/people-directory.ts, same tests).
@@ -32,6 +35,7 @@ export interface DirectoryEntry {
   skills: string[];
   jobs: boolean;
   freelance: boolean;
+  restricted: boolean;
 }
 
 /** At most this many search words per member (each is an index entry). */
@@ -109,7 +113,10 @@ function stringList(value: unknown): string[] {
 }
 
 /** The directory entry for a communityProfiles document. */
-export function directoryEntry(data: Record<string, unknown>): DirectoryEntry {
+export function directoryEntry(
+  data: Record<string, unknown>,
+  restricted = false,
+): DirectoryEntry {
   const displayName = typeof data.displayName === "string" ?
     data.displayName.trim() :
     "";
@@ -151,6 +158,7 @@ export function directoryEntry(data: Record<string, unknown>): DirectoryEntry {
     skills,
     jobs: openTo.includes("jobs"),
     freelance: openTo.includes("freelance"),
+    restricted,
   };
 }
 
@@ -163,6 +171,7 @@ export function sameEntry(stored: unknown, entry: DirectoryEntry): boolean {
     old.city === entry.city &&
     old.jobs === entry.jobs &&
     old.freelance === entry.freelance &&
+    (old.restricted === true) === entry.restricted &&
     JSON.stringify(old.words) === JSON.stringify(entry.words) &&
     JSON.stringify(old.skills) === JSON.stringify(entry.skills);
 }
