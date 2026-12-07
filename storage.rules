@@ -12,6 +12,7 @@ rules_version = '2';
 //   organizations/{organizationId}/business-documents/{businessId}/{file}
 //                                                       an organization's Business Operations documents
 //   business-documents/{businessId}/{file}              Zebron's own Business Operations documents
+//   partnership-agreements/{agreementId}/{file}         signed partnership agreements (Business Operations → Partnerships)
 //   blog-images/{file}                                  photos in public and staff blog posts
 //   organizations/{organizationId}/blog-images/{file}   photos in an organization's blog posts
 //   organizations/{organizationId}/trainingGroups/{groupId}/assignments/{assignmentId}/materials/{file}
@@ -173,6 +174,33 @@ service firebase.storage {
       allow create, update: if isPlatformAdmin()
         && request.resource.size > 0
         && request.resource.size <= 25 * 1024 * 1024;
+    }
+
+    // Partnerships: the signed file of an executed agreement. The same
+    // people as its Firestore record (partnershipAgreements/{agreementId}):
+    // platform administrators, and for a restricted agreement only those
+    // named in accessUids. The record is created first, then the file.
+    // PDF, images or Word, up to 25 MB.
+    function canSeePartnershipAgreementFile(agreementId) {
+      let agreementPath = /databases/(default)/documents/partnershipAgreements/$(agreementId);
+
+      return isPlatformAdmin()
+        && firestore.exists(agreementPath)
+        && (
+          firestore.get(agreementPath).data.get("restricted", true) == false
+          || request.auth.uid in firestore.get(agreementPath).data.get("accessUids", [])
+        );
+    }
+
+    match /partnership-agreements/{agreementId}/{fileName} {
+      allow read, delete: if canSeePartnershipAgreementFile(agreementId);
+
+      allow create, update: if canSeePartnershipAgreementFile(agreementId)
+        && request.resource.size > 0
+        && request.resource.size <= 25 * 1024 * 1024
+        && request.resource.contentType.matches(
+          'application/pdf|image/.*|application/vnd[.]openxmlformats-officedocument[.]wordprocessingml[.]document|application/msword'
+        );
     }
 
     // ------------------------------------------------------------

@@ -11,7 +11,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 
 | ID | Title | Version | Status | Class. | Lang. | Next review | File |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| ZEB-GOV-STD-001 | Documentation Governance Standard | 1.0 | Approved | Internal | en | 2027-12-05 | `00-governance/ZEB-GOV-STD-001-documentation-governance.md` |
+| ZEB-GOV-STD-001 | Documentation Governance Standard | 1.1 | Approved (1.1 awaiting approval) | Internal | en | 2027-12-05 | `00-governance/ZEB-GOV-STD-001-documentation-governance.md` |
 | ZEB-GOV-TPL-001 | Template: general document | 1.0 | Approved | Internal | en | 2027-12-05 | `00-governance/templates/ZEB-GOV-TPL-001-document.md` |
 | ZEB-GOV-TPL-002 | Template: SOP | 1.0 | Approved | Internal | en | 2027-12-05 | `00-governance/templates/ZEB-GOV-TPL-002-sop.md` |
 | ZEB-GOV-TPL-003 | Template: user manual or training workbook | 1.0 | Approved | Internal | en | 2027-12-05 | `00-governance/templates/ZEB-GOV-TPL-003-manual.md` |
@@ -26,7 +26,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-ARC-001 | Platform Architecture | 1.1 | Approved | Internal | en | 2027-12-05 | `01-platform/ZEB-PLT-ARC-001-platform-architecture.md` |
 | ZEB-PLT-SOP-001 | Software Release and Deployment SOP | 1.0 | Approved | Internal | en | 2027-06-05 | `01-platform/ZEB-PLT-SOP-001-release-and-deployment.md` |
 | ZEB-PLT-UM-001 | Organization owner and administrator manual | 1.2 | Approved (1.1 and 1.2 awaiting approval) | Public | en, fr | 2027-06-06 | `01-platform/ZEB-PLT-UM-001-organization-admin-manual.md`, `.fr.md` |
-| ZEB-PLT-UM-002 | Platform administrator manual | 1.3 | Approved (1.3 awaiting approval) | Internal | en | 2027-06-06 | `01-platform/ZEB-PLT-UM-002-platform-admin-manual.md` |
+| ZEB-PLT-UM-002 | Platform administrator manual | 1.4 | Approved (1.3 and 1.4 awaiting approval) | Internal | en | 2027-06-06 | `01-platform/ZEB-PLT-UM-002-platform-admin-manual.md` |
 | ZEB-PLT-UM-003 | Member guide | 1.10 | Approved (1.7 to 1.10 awaiting approval) | Public | en, fr | 2027-06-06 | `01-platform/ZEB-PLT-UM-003-member-guide.md`, `.fr.md` |
 | ZEB-PLT-STR-001 | Cameroon business software platform: strategy and roadmap | — | Existing, not yet in the standard format | Internal | en | — | `docs/CAMEROON-PLATFORM-PLAN.md` |
 | ZEB-PLT-ENV-001 | Environments (development, staging, production) | — | Existing, not yet in the standard format | Internal | en | — | `docs/ENVIRONMENTS.md` |
@@ -69,7 +69,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-025 | 2026-12-07: People page layout | `57f4658` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-025-2026-12-07.md` |
 | ZEB-PLT-RN-026 | 2026-12-07: Hidden place marked on your own profile | `fe4805e` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-026-2026-12-07.md` |
 | ZEB-PLT-RN-027 | 2026-12-07: RondConnect; posts from your country (articles 282) | `a952b92` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-027-2026-12-07.md` |
-| ZEB-PLT-RN-029 | 2026-12-07: People page, every country, Back to top, admin dashboard, policy acceptance | `fbc3dd9` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-029-2026-12-07.md` |
+| ZEB-PLT-RN-028 | 2026-12-07: Business Operations: Partnerships (articles 284) | on staging | Draft (not released) | Internal | `01-platform/release-notes/ZEB-PLT-RN-028-2026-12-07.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
@@ -102,6 +102,80 @@ The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | ZEB-OPS-SOP-001 | Organization onboarding | 1.0 | Approved | Internal | en | 2027-06-06 | `03-business-operations/ZEB-OPS-SOP-001-organization-onboarding.md` |
 | ZEB-OPS-SOP-002 | Incident management | 1.0 | Approved | Internal | en | 2027-06-06 | `03-business-operations/ZEB-OPS-SOP-002-incident-management.md` |
+
+### Partnerships: agreement and outreach templates
+
+Used from Business Operations → Partnerships (/admin/business), which fills them in.
+Every template is a working draft until the lawyers approve it. Rebuild the app's
+copy after any change: `node scripts/build-partnership-templates.mjs`.
+
+**Content partnerships**
+
+| ID | Title | Version | Status | Class. | Lang. | Next review | File |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| ZEB-OPS-AGR-001 | Content distribution license | 0.1 | Draft (for the lawyers' review, US and Cameroon; French after approval) | Internal | en | — | `03-business-operations/partnerships/ZEB-OPS-AGR-001-content-distribution-license.md` |
+| ZEB-OPS-AGR-002 | Content collaboration agreement | 0.1 | Draft (for the lawyers' review, US and Cameroon; French after approval) | Internal | en | — | `03-business-operations/partnerships/ZEB-OPS-AGR-002-content-collaboration-agreement.md` |
+| ZEB-OPS-AGR-003 | Educational content partnership | 0.1 | Draft (for the lawyers' review, US and Cameroon; French after approval) | Internal | en | — | `03-business-operations/partnerships/ZEB-OPS-AGR-003-educational-content-partnership.md` |
+| ZEB-OPS-AGR-004 | Content submission and authorization form | 0.1 | Draft (for the lawyers' review, US and Cameroon; French after approval) | Internal | en | — | `03-business-operations/partnerships/ZEB-OPS-AGR-004-content-submission-authorization.md` |
+
+**Media and interviews**
+
+| ID | Title | Version | Status | Class. | Lang. | Next review | File |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| ZEB-OPS-AGR-005 | Interview invitation letter | 0.1 | Draft (for the lawyers' review, US and Cameroon; French after approval) | Internal | en | — | `03-business-operations/partnerships/ZEB-OPS-AGR-005-interview-invitation-letter.md` |
+| ZEB-OPS-AGR-006 | Interview consent and release | 0.1 | Draft (for the lawyers' review, US and Cameroon; French after approval) | Internal | en | — | `03-business-operations/partnerships/ZEB-OPS-AGR-006-interview-consent-release.md` |
+| ZEB-OPS-AGR-007 | Executive interview agreement | 0.1 | Draft (for the lawyers' review, US and Cameroon; French after approval) | Internal | en | — | `03-business-operations/partnerships/ZEB-OPS-AGR-007-executive-interview-agreement.md` |
+| ZEB-OPS-AGR-008 | Photography and video release | 0.1 | Draft (for the lawyers' review, US and Cameroon; French after approval) | Internal | en | — | `03-business-operations/partnerships/ZEB-OPS-AGR-008-photography-video-release.md` |
+| ZEB-OPS-AGR-009 | Interview preparation questionnaire | 0.1 | Draft (for the lawyers' review, US and Cameroon; French after approval) | Internal | en | — | `03-business-operations/partnerships/ZEB-OPS-AGR-009-interview-preparation-questionnaire.md` |
+
+**Corporate and institutional partnerships**
+
+| ID | Title | Version | Status | Class. | Lang. | Next review | File |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| ZEB-OPS-AGR-010 | Partnership proposal | 0.1 | Draft (for the lawyers' review, US and Cameroon; French after approval) | Internal | en | — | `03-business-operations/partnerships/ZEB-OPS-AGR-010-partnership-proposal.md` |
+| ZEB-OPS-AGR-011 | Memorandum of understanding (MOU) | 0.1 | Draft (for the lawyers' review, US and Cameroon; French after approval) | Internal | en | — | `03-business-operations/partnerships/ZEB-OPS-AGR-011-memorandum-of-understanding.md` |
+| ZEB-OPS-AGR-012 | Strategic partnership agreement | 0.1 | Draft (for the lawyers' review, US and Cameroon; French after approval) | Internal | en | — | `03-business-operations/partnerships/ZEB-OPS-AGR-012-strategic-partnership-agreement.md` |
+| ZEB-OPS-AGR-013 | Data sharing agreement | 0.1 | Draft (for the lawyers' review, US and Cameroon; French after approval) | Internal | en | — | `03-business-operations/partnerships/ZEB-OPS-AGR-013-data-sharing-agreement.md` |
+| ZEB-OPS-AGR-014 | Joint marketing agreement | 0.1 | Draft (for the lawyers' review, US and Cameroon; French after approval) | Internal | en | — | `03-business-operations/partnerships/ZEB-OPS-AGR-014-joint-marketing-agreement.md` |
+
+**Sponsorships and advertising**
+
+| ID | Title | Version | Status | Class. | Lang. | Next review | File |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| ZEB-OPS-AGR-015 | Sponsorship proposal | 0.1 | Draft (for the lawyers' review, US and Cameroon; French after approval) | Internal | en | — | `03-business-operations/partnerships/ZEB-OPS-AGR-015-sponsorship-proposal.md` |
+| ZEB-OPS-AGR-016 | Sponsorship agreement | 0.1 | Draft (for the lawyers' review, US and Cameroon; French after approval) | Internal | en | — | `03-business-operations/partnerships/ZEB-OPS-AGR-016-sponsorship-agreement.md` |
+| ZEB-OPS-AGR-017 | Advertising agreement | 0.1 | Draft (for the lawyers' review, US and Cameroon; French after approval) | Internal | en | — | `03-business-operations/partnerships/ZEB-OPS-AGR-017-advertising-agreement.md` |
+| ZEB-OPS-AGR-018 | Brand placement authorization | 0.1 | Draft (for the lawyers' review, US and Cameroon; French after approval) | Internal | en | — | `03-business-operations/partnerships/ZEB-OPS-AGR-018-brand-placement-authorization.md` |
+| ZEB-OPS-AGR-019 | Sponsored content disclosure | 0.1 | Draft (for the lawyers' review, US and Cameroon; French after approval) | Internal | en | — | `03-business-operations/partnerships/ZEB-OPS-AGR-019-sponsored-content-disclosure.md` |
+
+**Contributors**
+
+| ID | Title | Version | Status | Class. | Lang. | Next review | File |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| ZEB-OPS-AGR-020 | Contributor agreement | 0.1 | Draft (for the lawyers' review, US and Cameroon; French after approval) | Internal | en | — | `03-business-operations/partnerships/ZEB-OPS-AGR-020-contributor-agreement.md` |
+| ZEB-OPS-AGR-021 | Guest author agreement | 0.1 | Draft (for the lawyers' review, US and Cameroon; French after approval) | Internal | en | — | `03-business-operations/partnerships/ZEB-OPS-AGR-021-guest-author-agreement.md` |
+| ZEB-OPS-AGR-022 | Article publication authorization | 0.1 | Draft (for the lawyers' review, US and Cameroon; French after approval) | Internal | en | — | `03-business-operations/partnerships/ZEB-OPS-AGR-022-article-publication-authorization.md` |
+| ZEB-OPS-AGR-023 | Photography submission release | 0.1 | Draft (for the lawyers' review, US and Cameroon; French after approval) | Internal | en | — | `03-business-operations/partnerships/ZEB-OPS-AGR-023-photography-submission-release.md` |
+| ZEB-OPS-AGR-024 | Volunteer agreement | 0.1 | Draft (for the lawyers' review, US and Cameroon; French after approval) | Internal | en | — | `03-business-operations/partnerships/ZEB-OPS-AGR-024-volunteer-agreement.md` |
+
+**Technology partnerships**
+
+| ID | Title | Version | Status | Class. | Lang. | Next review | File |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| ZEB-OPS-AGR-025 | Technology partnership agreement | 0.1 | Draft (for the lawyers' review, US and Cameroon; French after approval) | Internal | en | — | `03-business-operations/partnerships/ZEB-OPS-AGR-025-technology-partnership-agreement.md` |
+| ZEB-OPS-AGR-026 | API integration agreement | 0.1 | Draft (for the lawyers' review, US and Cameroon; French after approval) | Internal | en | — | `03-business-operations/partnerships/ZEB-OPS-AGR-026-api-integration-agreement.md` |
+| ZEB-OPS-AGR-027 | Service provider agreement | 0.1 | Draft (for the lawyers' review, US and Cameroon; French after approval) | Internal | en | — | `03-business-operations/partnerships/ZEB-OPS-AGR-027-service-provider-agreement.md` |
+| ZEB-OPS-AGR-028 | Software licensing agreement | 0.1 | Draft (for the lawyers' review, US and Cameroon; French after approval) | Internal | en | — | `03-business-operations/partnerships/ZEB-OPS-AGR-028-software-licensing-agreement.md` |
+| ZEB-OPS-AGR-029 | Data processing agreement (technology partners) | 0.1 | Draft (for the lawyers' review, US and Cameroon; French after approval) | Internal | en | — | `03-business-operations/partnerships/ZEB-OPS-AGR-029-data-processing-agreement-partners.md` |
+
+**Partnership Outreach Kit**
+
+| ID | Title | Version | Status | Class. | Lang. | Next review | File |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| ZEB-OPS-COM-001 | Introductory company profile | 0.1 | Draft (for the lawyers' review, US and Cameroon; French after approval) | Internal | en | — | `03-business-operations/partnerships/ZEB-OPS-COM-001-company-profile.md` |
+| ZEB-OPS-COM-002 | Partnership proposal (outreach) | 0.1 | Draft (for the lawyers' review, US and Cameroon; French after approval) | Internal | en | — | `03-business-operations/partnerships/ZEB-OPS-COM-002-partnership-proposal.md` |
+| ZEB-OPS-COM-003 | Invitation letter (outreach) | 0.1 | Draft (for the lawyers' review, US and Cameroon; French after approval) | Internal | en | — | `03-business-operations/partnerships/ZEB-OPS-COM-003-invitation-letter.md` |
+| ZEB-OPS-COM-004 | Follow-up email | 0.1 | Draft (for the lawyers' review, US and Cameroon; French after approval) | Internal | en | — | `03-business-operations/partnerships/ZEB-OPS-COM-004-follow-up-email.md` |
 
 ## Archived
 

@@ -44,6 +44,7 @@ import { CollapsibleRecord } from '../../../../shared/components/collapsible-rec
 import { BusinessDocumentsComponent } from '../business-documents/business-documents.component';
 
 import { BusinessReportsComponent } from '../business-reports/business-reports.component';
+import { PartnershipsWorkspaceComponent } from '../../partnerships/partnerships-workspace.component';
 import { PageTitleService } from '../../../../core/services/page-title.service';
 
 @Component({
@@ -75,6 +76,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
     CollapsibleRecord,
     BusinessDocumentsComponent,
     BusinessReportsComponent,
+    PartnershipsWorkspaceComponent,
   ],
 
   template: `
@@ -2129,6 +2131,30 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                   <app-business-reports />
                 </div>
               </mat-tab>
+
+              <!-- =================================================
+                   PARTNERSHIPS (Zebron's own business only)
+                   ================================================= -->
+
+              @if (!organizationId) {
+                <mat-tab>
+                  <ng-template mat-tab-label>
+                    <mat-icon class="mr-2"> handshake </mat-icon>
+
+                    Partnerships
+                  </ng-template>
+
+                  <ng-template matTabContent>
+                    <div class="p-4 sm:p-6">
+                      @defer {
+                        <app-partnerships-workspace />
+                      } @loading {
+                        <mat-progress-bar mode="indeterminate" />
+                      }
+                    </div>
+                  </ng-template>
+                </mat-tab>
+              }
               <!-- =================================================
                    SETTINGS
                    ================================================= -->

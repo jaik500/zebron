@@ -3,7 +3,7 @@ id: ZEB-GOV-STD-001
 title: Zebron Documentation Governance Standard
 application: Platform
 type: Standard
-version: 1.0
+version: 1.1
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -83,7 +83,8 @@ docs/library/
 │   ├── appointments/              troubleshooting (one folder per application)
 │   └── <application>/
 └── 03-business-operations/        onboarding, support, sales, subscriptions,
-                                   vendors, business continuity
+    │                              vendors, business continuity
+    └── partnerships/              agreement and outreach templates (AGR, COM)
 ```
 
 Existing documents outside the library (`docs/ZEBRON-CONTEXT.md`,
@@ -116,6 +117,8 @@ standard format.
 | | | TS | Troubleshooting handbook |
 | | | ERR | Error catalogue |
 | | | RN | Release notes |
+| | | AGR | Agreement template for outside parties: contracts, releases, consent forms, and the letters, proposals and questionnaires that go with them (always reviewed by a lawyer before approval) |
+| | | COM | External communication template: company profile, outreach proposal, invitation letter, follow-up email |
 
 New applications get a new area code here first. IDs are never reused, even
 after a document is archived.
@@ -243,3 +246,4 @@ read in the repository and summarised into articles.
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 1.0 | 2026-12-05 | Zebron platform team | First version, approved by the Zebron owner |
+| 1.1 | 2026-12-07 | Zebron platform team | Section 7: document types AGR (agreement templates) and COM (external communication templates), for the Partnerships library in `03-business-operations/partnerships/` |

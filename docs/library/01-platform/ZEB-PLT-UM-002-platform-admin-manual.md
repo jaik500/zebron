@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.3
+version: 1.4
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -308,7 +308,52 @@ Click a row for its last 30 days.
   following ZEB-PLT-SOP-001. Each release gets a release note
   (ZEB-PLT-RN-NNN).
 
-## 18. Questions people ask
+## 18. Business Operations: Partnerships
+
+**Where:** Admin → Business Operations (/admin/business) → **Partnerships** tab.
+Zebron's own business only; organizations' Business Operations do not have it.
+
+It has three parts:
+
+- **New engagement:** choose Interview, Executive interview, YouTube creator
+  or publisher, University or institution, Sponsor, Contributor or
+  Technology partner. Answer the questions (for an interview: the
+  participant's name and organization, the topic, the recording format, where
+  it will be published, whether there is compensation, whether the
+  participant reviews it before publication, whether excerpts are allowed).
+  The **Draft** on the right fills in as you type. Buttons above it switch to
+  the documents usually sent with it (for an interview: the invitation
+  letter, the preparation questionnaire, the photo and video release) and
+  keep your answers. **Copy**, **Download (.md)** or **Download PDF**, or
+  **Save as agreement record**.
+- **Templates:** the 33 templates in seven groups (content partnerships,
+  media and interviews, corporate and institutional, sponsorships and
+  advertising, contributors, technology, and the Partnership Outreach Kit).
+  **Use template** opens the same generator. Anything you leave empty stays
+  in [brackets]; "Not decided yet" keeps every option in the text.
+- **Agreements:** the record of each agreement: document ID (suggested as
+  ZEB-PA-year-number), agreement type, person or organization, application
+  or project, signature, effective and expiry dates, status (Draft, Sent for
+  signature, Signed, Active, Expired, Terminated, Archived), linked content,
+  renewal requirements, notes, the generated draft, and the **signed file**
+  (PDF, Word or a photo, up to 25 MB). Filter by status, application or
+  **Renewal due (60 days)**; the Agreements button shows how many are due.
+
+**Restricted agreements.** Interview releases, photo releases, data
+agreements, volunteer agreements and the interview questionnaire start as
+**Restricted**. A restricted record and its signed file can be seen only by the
+platform administrators named in **People who can see it**; you are always
+included and cannot remove yourself. Other administrators do not see it in
+the list at all. To give someone access, a person already named adds them.
+
+**Limits.** Every template is a working draft for the lawyers' review (United
+States and Cameroon): do not send a generated document for signature until
+its template is approved. Electronic signatures and signature tracking are
+planned for a later phase: for now, send the document, then attach the signed
+file to the record. The templates are in English; French versions follow the
+lawyers' approval.
+
+## 19. Questions people ask
 
 **An admin save says "Missing or insufficient permissions".**
 Your sign-in token is stale: sign out and in again (§5).
@@ -328,11 +373,12 @@ it.
 **An organization says it is suspended.**
 Check **Admin → Organizations** for the reason recorded with the suspension.
 
-## 19. Related documents
+## 20. Related documents
 
 - ZEB-PLT-UM-001 Organization owner and administrator manual
 - ZEB-OPS-SOP-001 Organization onboarding
 - ZEB-OPS-SOP-002 Incident management
+- ZEB-OPS-AGR-001 to 029 and ZEB-OPS-COM-001 to 004: the Partnerships templates
 - ZEB-PLT-SOP-001 Software release and deployment
 - ZEB-PLT-SEC-001 Scaling and security runbook
 - Knowledge Center: "Daily tasks for Zebron platform administrators", "Using
@@ -347,3 +393,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.1 | 2026-12-06 | Zebron platform team (written with Claude) | §9: View dropdown in the Jobs ⋮ menu; jobs save without a salary |
 | 1.2 | 2026-12-06 | Zebron platform team (written with Claude) | §9: Monthly pay in FCFA for jobs in Cameroon |
 | 1.3 | 2026-12-06 | Zebron platform team (written with Claude) | Resources: Country field |
+| 1.4 | 2026-12-07 | Zebron platform team (written with Claude) | §18: Business Operations → Partnerships (templates, generator, agreement records, restricted access) |
