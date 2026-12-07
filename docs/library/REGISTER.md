@@ -60,6 +60,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-019 | 2026-12-06: Zebron Kids, first educational games (articles 275) | `04a2506` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-019-2026-12-06.md` |
 | ZEB-PLT-RN-020 | 2026-12-06: Zebron Kids, Market sums in FCFA (articles 276) | `3a145de` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-020-2026-12-06.md` |
 | ZEB-PLT-RN-021 | 2026-12-06: Au marché, thousands space in prices | `18f5020` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-021-2026-12-06.md` |
+| ZEB-PLT-RN-022 | 2026-12-07: People directory (articles 277) | `343f671` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-022-2026-12-07.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
