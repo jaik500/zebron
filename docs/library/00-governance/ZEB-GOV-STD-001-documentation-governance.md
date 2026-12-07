@@ -103,6 +103,7 @@ standard format.
 | POS | Zebron POS | STR | Strategy or roadmap |
 | APT | Appointments | PRD | Product requirements or overview |
 | OPS | Business operations | FS | Functional specification |
+| RCN | RondConnect | POL | Policy (terms, standards, rules people accept) |
 | | | ARC | Architecture |
 | | | DB | Data model |
 | | | API | API and integration reference |

@@ -17,6 +17,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-GOV-TPL-003 | Template: user manual or training workbook | 1.0 | Approved | Internal | en | 2027-12-05 | `00-governance/templates/ZEB-GOV-TPL-003-manual.md` |
 | ZEB-GOV-TPL-004 | Template: error catalogue | 1.0 | Approved | Internal | en | 2027-12-05 | `00-governance/templates/ZEB-GOV-TPL-004-error-catalogue.md` |
 | ZEB-GOV-TPL-005 | Template: release notes | 1.0 | Approved | Internal | en | 2027-12-05 | `00-governance/templates/ZEB-GOV-TPL-005-release-notes.md` |
+| ZEB-GOV-POL-001 | Platform Governance and User Policy Framework | 0.1 | Draft (for the owner's review) | Internal | en | — | `00-governance/ZEB-GOV-POL-001-governance-and-user-policy-framework.md` |
 
 ## 01. Platform
 
@@ -33,6 +34,8 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-SEC-002 | Record of processing: what Zebron stores, where, why and for how long | 0.1 | Draft (for the lawyer's review) | Internal | en | — | `01-platform/ZEB-PLT-SEC-002-record-of-processing.md` |
 | ZEB-PLT-SEC-003 | Data processing agreement (organizations) | 0.1 | Draft (for the lawyer's review; French after approval) | Public | en | — | `01-platform/ZEB-PLT-SEC-003-data-processing-agreement.md` |
 | ZEB-PLT-SEC-004 | Privacy policy (proposed new text for zebron.org/privacy) | 0.1 | Draft (for the lawyer's review; French after approval) | Public | en | — | `01-platform/ZEB-PLT-SEC-004-privacy-policy.md` |
+| ZEB-PLT-POL-001 | Terms of Use (proposed new text for zebron.org/terms) | 0.1 | Draft (for the lawyer's review; French after approval) | Public | en | — | `01-platform/ZEB-PLT-POL-001-terms-of-use.md` |
+| ZEB-PLT-SOP-002 | Trust, safety and moderation SOP | 0.1 | Draft (for the owner's review) | Internal | en | — | `01-platform/ZEB-PLT-SOP-002-trust-safety-and-moderation.md` |
 | — | Project context for developers and AI assistants | — | Existing (working document, kept current with every change) | Internal | en | — | `docs/ZEBRON-CONTEXT.md` |
 
 ### Release notes (platform)
@@ -79,6 +82,12 @@ The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 | ZEB-POS-UM-001 | Cashier and manager manual | 1.0 | Approved | Public | en, fr | 2027-06-05 | `02-applications/pos/ZEB-POS-UM-001-user-manual.md`, `.fr.md` |
 | ZEB-POS-ERR-001 | Error catalogue (including offline synchronization) | — | Planned (with the POS move onto the platform) | Internal | en | — | — |
 | ZEB-POS-SOP-001 | Opening a store for the day | — | Planned | Public | fr, en | — | — |
+
+### RondConnect
+
+| ID | Title | Version | Status | Class. | Lang. | Next review | File |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| ZEB-RCN-POL-001 | Community Standards and Acceptable Use Policy | 0.1 | Draft (for the lawyer's review; French after approval) | Public | en | — | `02-applications/rondconnect/ZEB-RCN-POL-001-community-standards.md` |
 
 ### Appointments
 
