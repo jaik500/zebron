@@ -398,10 +398,18 @@ export class CommunityUserService {
     const viewer = await this.viewerRestriction();
     const others = [...new Set(userIds)].filter((id) => id && id !== viewer.id);
     if (!viewer.restricted || !others.length) return new Set();
-    const people = await this.getUsersByIds(others);
-    return new Set(
-      people.filter((person) => hiddenFromViewer(true, viewer.id, person)).map((person) => person.id),
-    );
+    // The rules refuse another restricted member's profile to a restricted
+    // viewer, so a refusal means unreachable; a readable profile is checked too.
+    const unreachable = new Set<string>();
+    await Promise.all(others.map(async (id) => {
+      try {
+        const snapshot = await getDoc(doc(firestore, this.profilesCollection, id));
+        if (snapshot.exists() && snapshot.get('directory.restricted') === true) unreachable.add(id);
+      } catch (error) {
+        if ((error as { code?: string })?.code === 'permission-denied') unreachable.add(id);
+      }
+    }));
+    return unreachable;
   }
 
   /** Platform administrators: put a member in the Restricted Network or take them out. */
