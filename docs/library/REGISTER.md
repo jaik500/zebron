@@ -70,6 +70,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-026 | 2026-12-07: Hidden place marked on your own profile | `fe4805e` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-026-2026-12-07.md` |
 | ZEB-PLT-RN-027 | 2026-12-07: RondConnect; posts from your country (articles 282) | `a952b92` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-027-2026-12-07.md` |
 | ZEB-PLT-RN-028 | 2026-12-07: Business Operations: Partnerships (articles 284) | on staging | Draft (not released) | Internal | `01-platform/release-notes/ZEB-PLT-RN-028-2026-12-07.md` |
+| ZEB-PLT-RN-029 | 2026-12-07: People page, every country, Back to top, admin dashboard, policy acceptance | `fbc3dd9` (production `e6f4f36`) | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-029-2026-12-07.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
