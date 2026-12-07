@@ -63,6 +63,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-022 | 2026-12-07: People directory (articles 277) | `343f671` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-022-2026-12-07.md` |
 | ZEB-PLT-RN-023 | 2026-12-07: Redirects; back to the top after saving the profile | `484f17d` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-023-2026-12-07.md` |
 | ZEB-PLT-RN-024 | 2026-12-07: Profile page, hiding entries, blog languages (articles 280) | `7b456be` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-024-2026-12-07.md` |
+| ZEB-PLT-RN-025 | 2026-12-07: People page layout | `57f4658` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-025-2026-12-07.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
