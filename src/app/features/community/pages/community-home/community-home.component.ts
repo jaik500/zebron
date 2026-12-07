@@ -161,7 +161,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
                    font-semibold
                    text-[#032D42]"
           >
-            Community
+            {{ communityName() | t }}
           </h2>
 
 
@@ -1210,6 +1210,11 @@ export class CommunityHomeComponent
     return this.communityModeration.canModerate();
   }
 
+  /** The public Community is called RondConnect; an organization's stays "Community". */
+  communityName(): string {
+    return this.communityScope.isOrganizationCommunity() ? 'Community' : 'RondConnect';
+  }
+
   communityTopicsRoute(): string[] {
     return this.communityScope.isOrganizationCommunity()
       ? [...this.communityScope.homeRoute(), 'topics']
@@ -1317,7 +1322,7 @@ export class CommunityHomeComponent
   constructor() {
 
     this.pageTitleService.setTitle(
-      'Community',
+      this.communityName(),
     );
   }
 

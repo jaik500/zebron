@@ -73,7 +73,7 @@ import { MatSelectModule } from '@angular/material/select';
                      text-xs font-semibold
                      text-[#7DD3D3]"
             >
-              Zebron Community
+              RondConnect
             </div>
 
           </div>

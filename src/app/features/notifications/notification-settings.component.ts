@@ -109,7 +109,7 @@ export class NotificationSettingsComponent implements OnInit {
     { key: 'support', icon: 'support_agent', label: 'Support requests', hint: 'Replies and status changes on your requests.' },
     { key: 'bookings', icon: 'event', label: 'Bookings', hint: 'New, cancelled or moved appointments (staff).' },
     { key: 'learning', icon: 'school', label: 'Learning', hint: 'Courses assigned, assignments, feedback, due dates and group invitations.' },
-    { key: 'community', icon: 'forum', label: 'Community', hint: 'Comments, replies and mentions.' },
+    { key: 'community', icon: 'forum', label: 'RondConnect', hint: 'Comments, replies and mentions.' },
     { key: 'jobs', icon: 'work', label: 'Job alerts', hint: 'New jobs matching your saved alerts, once a day.' },
     { key: 'admin', icon: 'admin_panel_settings', label: 'Zebron administration', hint: 'New support tickets, partner requests and contact messages.' },
   ];

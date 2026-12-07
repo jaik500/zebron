@@ -474,8 +474,8 @@ export class CommunityNotificationsComponent implements OnInit {
   // =============================================================
 
   ngOnInit(): void {
-    this.pageTitle.setTitle('Community');
-    this.pageTitle.setDocumentTitle('Community Notifications');
+    this.pageTitle.setTitle('RondConnect');
+    this.pageTitle.setDocumentTitle('RondConnect notifications');
 
     this.loadNotifications();
   }

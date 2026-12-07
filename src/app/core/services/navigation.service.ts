@@ -83,7 +83,7 @@ icon: 'work',
 },
 {
 key: 'community',
-label: 'Community',
+label: 'RondConnect',
 route: '/community',
 icon: 'groups',
 featureKey: 'community',
@@ -163,7 +163,7 @@ resources: [
 community: [
   {
     key: 'community',
-    label: 'Community',
+    label: 'RondConnect',
     route: '/community',
     icon: 'groups',
     featureKey: 'community',

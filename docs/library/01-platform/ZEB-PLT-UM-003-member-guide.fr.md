@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.8
+version: 1.9
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -165,9 +165,10 @@ fichiers PDF, EPUB, Word (.docx), texte et Markdown, visibles par vous seul
 - Le bouton quiz écrit des questions à partir de ce que vous lisez (jusqu’à 10
   quiz par jour).
 
-## 9. La communauté
+## 9. La communauté (RondConnect)
 
-- **Communauté publique Zebron** (`/community`) : toute personne connectée.
+- **RondConnect** (`/community`), la communauté publique de Zebron (appelée
+  Communauté jusqu’en décembre 2026) : toute personne connectée.
   La **communauté de votre organisation** (depuis votre tableau de bord) :
   seulement ses membres ; les publications n’apparaissent jamais en public.
 - **Share something…** : un **Sujet**, un **Titre** et le texte sont
@@ -187,7 +188,7 @@ fichiers PDF, EPUB, Word (.docx), texte et Markdown, visibles par vous seul
   vos réalisations, vos centres d’intérêt et les certificats Zebron à afficher
   (les membres les voient comme **Vérifié**). Seuls les membres connectés le
   voient. Le profil indique son niveau de complétude et la prochaine étape.
-- **Personnes** : le bouton **Trouver des personnes** de la Communauté (ou
+- **Personnes** : le bouton **Trouver des personnes** de RondConnect (ou
   /community/people) trouve des membres par nom, compétence, ville ou pays,
   votre pays d’abord. Des filtres montrent les personnes ouvertes aux
   missions en freelance ou aux emplois, et la page propose des personnes de
@@ -304,4 +305,5 @@ sinon ouvrez une demande sur `/support`.
 | 1.6 | 2026-12-06 | Zebron platform team (rédigé avec Claude) | §3 : la page d’accueil pour le Cameroun présente toutes les lignes de produits (Explorer, Entreprises, Aide et contact) |
 | 1.7 | 2026-12-06 | Zebron platform team (rédigé avec Claude) | §9 : le profil professionnel |
 | 1.8 | 2026-12-07 | Zebron platform team (rédigé avec Claude) | §9 : l’annuaire des personnes |
+| 1.9 | 2026-12-07 | Zebron platform team (rédigé avec Claude) | §9 : la communauté publique s’appelle désormais RondConnect |
 | 1.1 | 2026-12-06 | Zebron owner | Approuvé (« Yes, approve them ») |

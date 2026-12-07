@@ -37,7 +37,7 @@ import { CommunityScopeService } from '../../services/community-scope.service';
           <div>
             <h1 class="text-2xl font-bold text-white">Moderation</h1>
             <p class="text-sm text-white/85">
-              {{ isOrganization ? 'Your organization’s private community' : 'Public Zebron Community' }}
+              {{ isOrganization ? 'Your organization’s private community' : 'RondConnect (public)' }}
             </p>
           </div>
           <a mat-stroked-button class="zb-back-nav !border-white/40 !text-white" [routerLink]="homeRoute">

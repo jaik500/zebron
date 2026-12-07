@@ -1008,7 +1008,7 @@ export class CommunityPostDetailComponent implements OnInit, OnDestroy {
   }
 
   constructor() {
-    this.pageTitleService.setTitle('Community | Post');
+    this.pageTitleService.setTitle('RondConnect');
   }
 
   // ==============================================================

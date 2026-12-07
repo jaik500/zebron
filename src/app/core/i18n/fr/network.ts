@@ -139,4 +139,5 @@ export const FR_NETWORK: Readonly<Record<string, string>> = {
   'Search every country': 'Chercher dans tous les pays',
   'Clear the search': 'Effacer la recherche',
   'Zebron member': 'Membre de Zebron',
+  'Welcome to RondConnect': 'Bienvenue sur RondConnect',
 };

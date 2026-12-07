@@ -15,6 +15,7 @@ import { CommunityPostAuthor } from '../../models/community-post.model';
 import { CommunityStore } from '../../store/community.store';
 
 import { AuthService } from '../../../../core/services/auth.service';
+import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
 @Component({
   selector: 'app-community-trending',
@@ -25,6 +26,7 @@ import { AuthService } from '../../../../core/services/auth.service';
     MatButtonModule,
     MatCardModule,
     MatIconModule,
+    TranslatePipe,
   ],
 
   template: `
@@ -365,7 +367,7 @@ import { AuthService } from '../../../../core/services/auth.service';
               class="text-base font-semibold
                      text-[#032D42]"
             >
-              Welcome to Zebron Community
+              {{ 'Welcome to RondConnect' | t }}
             </h2>
 
             <p

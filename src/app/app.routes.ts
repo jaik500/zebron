@@ -748,7 +748,7 @@ export const routes: Routes = [
         canActivate: [authGuard, featureGuard],
         data: {
             featureKey: 'community',
-            title: 'Zebron | Community',
+            title: 'Zebron | RondConnect',
         },
         loadComponent: () => import('./features/community/pages/community-home/community-home.component').then((m) => m.CommunityHomeComponent),
     },
@@ -770,7 +770,7 @@ export const routes: Routes = [
         canActivate: [authGuard, featureGuard],
         data: {
             featureKey: 'community',
-            title: 'Zebron | Community user',
+            title: 'Zebron | RondConnect member',
         },
         loadComponent: () => import('./features/community/pages/community-user-profile/community-user-profile.component').then((m) => m.CommunityUserProfileComponent),
     },
@@ -782,7 +782,7 @@ export const routes: Routes = [
         canActivate: [authGuard, featureGuard],
         data: {
             featureKey: 'community',
-            title: 'Zebron | Community post detail',
+            title: 'Zebron | RondConnect post',
         },
         loadComponent: () => import('./features/community/pages/community-post-detail/community-post-detail.component').then((m) => m.CommunityPostDetailComponent),
     },
@@ -808,7 +808,7 @@ export const routes: Routes = [
         data: {
             featureKey: 'community',
             title: 'Zebron | People',
-            header: 'Community',
+            header: 'RondConnect',
         },
         loadComponent: () => import('./features/community/pages/community-people/community-people.component').then((m) => m.CommunityPeopleComponent),
     },
@@ -821,8 +821,8 @@ export const routes: Routes = [
         canActivate: [authGuard, featureGuard],
         data: {
             featureKey: 'community',
-            title: 'Zebron | Community notifications',
-            header: 'Community',
+            title: 'Zebron | RondConnect notifications',
+            header: 'RondConnect',
         },
         loadComponent: () => import('./features/community/pages/community-notifications/community-notifications.component').then((m) => m.CommunityNotificationsComponent),
     },
@@ -834,8 +834,8 @@ export const routes: Routes = [
         canActivate: [authGuard, featureGuard],
         data: {
             featureKey: 'community',
-            title: 'Zebron | Community chat',
-            header: 'Community',
+            title: 'Zebron | RondConnect chat',
+            header: 'RondConnect',
         },
         loadComponent: () => import('./features/community/chat/pages/community-chat/community-chat.component').then((m) => m.CommunityChatComponent),
     },

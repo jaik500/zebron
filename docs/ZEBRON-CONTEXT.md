@@ -4,7 +4,7 @@ Give this file to an AI assistant (or a new developer) at the start of any
 work on Zebron. It explains what Zebron is, how it is built, where things
 live, the rules every change follows, and how we work together.
 
-- **Last updated:** 7 December 2026 (guide edition 280)
+- **Last updated:** 7 December 2026 (guide edition 281)
 - **Also in the Knowledge Center** as "Zebron platform overview for the team" (support and developers), and introduced on the Internal Blog in "How Zebron works: one page for the whole team" (`scripts/seed-blog-zebron-context.mjs`).
 - **Keep it current:** when a change makes anything here wrong (a new
   application, folder, collection, function, rule or way of working), update
@@ -21,7 +21,9 @@ and community services. It has two sides:
 - **Zebron's public platform**, run by Zebron staff ("platform
   administrators"): resources directory, job board, training search, Zebron
   courses, programs and certifications, Test Center quizzes, Coding Lab,
-  career paths and skills, public Community, blog, Knowledge Center, Tax &
+  career paths and skills, RondConnect (the public Community, label only:
+  routes and code still say community; organization communities keep the
+  name Community), blog, Knowledge Center, Tax &
   Pay calculator, donations, support and the help assistant.
 - **Partner organizations** (tenants): businesses, schools and bootcamps that
   apply to join, are approved and provisioned by Zebron, and then run their

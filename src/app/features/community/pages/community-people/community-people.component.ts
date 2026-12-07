@@ -40,7 +40,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
       <section class="border-b border-[#D6E6E7] bg-white">
         <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
           <nav class="mb-2 flex items-center gap-1 text-sm text-[#6B7D84]" aria-label="Breadcrumb">
-            <a routerLink="/community" class="hover:text-[#007979]">{{ 'Community' | t }}</a>
+            <a routerLink="/community" class="hover:text-[#007979]">RondConnect</a>
             <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-base">chevron_right</mat-icon>
             <span>{{ 'People' | t }}</span>
           </nav>
@@ -302,7 +302,7 @@ export class CommunityPeopleComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    this.pageTitle.setTitle('Community');
+    this.pageTitle.setTitle('RondConnect');
     this.pageTitle.setDocumentTitle('People');
     void this.search();
     void this.loadSuggestions();

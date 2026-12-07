@@ -153,7 +153,7 @@ export const PUBLIC_APPS: PublicApp[] = [
   {
     key: "community",
     group: "connect",
-    title: "Community",
+    title: "RondConnect",
     description: "Ask questions, share updates and connect with people and organizations on Zebron.",
     audience: "For everyone on Zebron",
     action: "Join the conversation",

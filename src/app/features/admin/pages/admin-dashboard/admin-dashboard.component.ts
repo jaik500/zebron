@@ -1108,7 +1108,7 @@ export class AdminDashboardComponent {
     },
 
     {
-      title: 'Community',
+      title: 'RondConnect',
       description: 'Manage community posts, topics, comments, and moderation.',
       route: '/community',
       actionLabel: 'Manage community',

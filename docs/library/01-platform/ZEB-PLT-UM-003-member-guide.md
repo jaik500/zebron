@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.8
+version: 1.9
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -150,9 +150,10 @@ each, 100 documents, 500 MB in all).
 - **Quiz me on this part** writes questions from what you're reading (up to 10
   quizzes a day).
 
-## 9. The community
+## 9. The community (RondConnect)
 
-- **Public Zebron Community** (`/community`): everyone signed in. Your
+- **RondConnect** (`/community`), Zebron's public community (called
+  Community until December 2026): everyone signed in. Your
   **organization community** (from your dashboard): only its members; posts
   never appear in public.
 - **Share something…**: a **Topic**, a **Title** and the text are required.
@@ -168,7 +169,7 @@ each, 100 documents, 500 MB in all).
   portfolio links, interests and the Zebron certificates to show (members see
   them as **Verified**). Only signed-in members see it. The profile shows how
   complete it is and what to add next.
-- **People**: the **Find people** button on Community (or /community/people)
+- **People**: the **Find people** button on RondConnect (or /community/people)
   finds members by name, skill, city or country, your own country first.
   Filters show people open to freelance work or to jobs, and the page
   suggests people in your city and people with your skills. To stay out of
@@ -277,4 +278,5 @@ ticket at `/support`.
 | 1.6 | 2026-12-06 | Zebron platform team (written with Claude) | §3: the Cameroon home page presents every product line (Explore, For businesses, Help and contact) |
 | 1.7 | 2026-12-06 | Zebron platform team (written with Claude) | §9: the professional profile |
 | 1.8 | 2026-12-07 | Zebron platform team (written with Claude) | §9: the people directory |
+| 1.9 | 2026-12-07 | Zebron platform team (written with Claude) | §9: the public community is now called RondConnect |
 | 1.1 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |

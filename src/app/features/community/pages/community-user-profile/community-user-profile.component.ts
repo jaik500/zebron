@@ -624,7 +624,7 @@ export class CommunityUserProfileComponent implements OnInit {
   constructor() {
 
     this.pageTitleService.setTitle(
-      'Community Profile',
+      'RondConnect',
     );
 
   }
