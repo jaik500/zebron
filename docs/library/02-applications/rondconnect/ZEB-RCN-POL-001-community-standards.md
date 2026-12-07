@@ -26,6 +26,15 @@ approved it is published at /community/standards in English and French as
 version 1.0, and members accept it the first time they use RondConnect
 (ZEB-GOV-POL-001 section 5).
 
+**On the site (7 December 2026):** the text below is shown at
+/community/standards in English and French, marked "Version 1.0 · Draft,
+under review" (`src/app/features/community/pages/community-standards/
+community-standards.content.ts`; keep it in step with this document).
+Bracketed items were reworded for members (reporting: posts and comments
+today, more coming; regulated products: rules to come in the Marketplace
+Policy; appeals: through the contact page). It is not required until the
+owner publishes and requires version 1.0 in Control Center → Policies.
+
 ---
 
 ## RondConnect Community Standards and Acceptable Use Policy

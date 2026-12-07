@@ -145,4 +145,7 @@ export const FR_NETWORK: Readonly<Record<string, string>> = {
   'See posts from every country': 'Voir les publications de tous les pays',
   'That’s all the posts from {country}.': 'Fin des publications ({country}).',
   'Name, skill or city': 'Nom, compétence ou ville',
+  'Community Standards': 'Règles de la communauté',
+  'Questions about these standards?': 'Des questions sur ces règles ?',
+  'Contact Zebron': 'Contacter Zebron',
 };

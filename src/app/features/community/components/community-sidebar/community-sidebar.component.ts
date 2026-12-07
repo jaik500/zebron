@@ -17,6 +17,7 @@ import { AuthService } from '../../../../core/services/auth.service';
 
 import { CommunityStore } from '../../store/community.store';
 import { CommunityModerationService } from '../../services/community-moderation.service';
+import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 import { CommunityScopeService } from '../../services/community-scope.service';
 
 @Component({
@@ -30,6 +31,7 @@ import { CommunityScopeService } from '../../services/community-scope.service';
     MatButtonModule,
     MatIconModule,
     MatListModule,
+    TranslatePipe,
   ],
 
   template: `
@@ -372,6 +374,15 @@ import { CommunityScopeService } from '../../services/community-scope.service';
         </div>
 
       </section>
+
+      <!-- The rules everyone on RondConnect follows. -->
+      <a
+        routerLink="/community/standards"
+        class="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-[#475D66] hover:bg-[#E5F4F4] hover:text-[#007979]"
+      >
+        <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px]">gavel</mat-icon>
+        {{ 'Community Standards' | t }}
+      </a>
 
     </div>
   `,
