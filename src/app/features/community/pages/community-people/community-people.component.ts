@@ -52,7 +52,7 @@ function readView(): 'grid' | 'list' {
       <!-- Compact teal header, like Zebron's other pages: breadcrumb (the h1),
            search, filters and the grid or list switch. Wraps on phones. -->
       <header class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">
-        <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2.5 sm:px-6 lg:px-8">
+        <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-x-4 gap-y-2 px-2 py-2.5 sm:px-6 lg:px-8">
           <nav class="flex shrink-0 items-center gap-1 text-sm max-md:flex-1" aria-label="Breadcrumb">
             <a routerLink="/community" class="text-white/80 hover:text-white hover:underline">{{ 'RondConnect' | t }}</a>
             <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-base text-white/60">chevron_right</mat-icon>
@@ -144,11 +144,12 @@ function readView(): 'grid' | 'list' {
         </div>
       </header>
 
-      <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+      <!-- Phones: the lists run edge to edge (minimal side padding). -->
+      <main class="mx-auto max-w-7xl px-0 py-4 sm:px-6 sm:py-6 lg:px-8">
         @if (showSuggestions()) {
           @for (group of suggestionGroups(); track group.title) {
             <section class="mb-8" [attr.aria-label]="group.title | t">
-              <h2 class="mb-3 text-lg font-semibold text-[#032D42]">{{ group.title | t: group.params }}</h2>
+              <h2 class="mb-3 px-2 text-lg font-semibold text-[#032D42] sm:px-0">{{ group.title | t: group.params }}</h2>
               <div [class]="listClass()">
                 @for (person of group.people; track person.id) {
                   <ng-container *ngTemplateOutlet="card; context: { $implicit: person }" />
@@ -158,7 +159,7 @@ function readView(): 'grid' | 'list' {
           }
         }
 
-        <h2 class="mb-3 text-lg font-semibold text-[#032D42]">{{ resultsTitle() | t: resultsParams() }}</h2>
+        <h2 class="mb-3 px-2 text-lg font-semibold text-[#032D42] sm:px-0">{{ resultsTitle() | t: resultsParams() }}</h2>
 
         @if (loading()) {
           <div class="flex min-h-[240px] items-center justify-center"><mat-spinner diameter="40" /></div>
@@ -207,7 +208,7 @@ function readView(): 'grid' | 'list' {
           </div>
         }
 
-        <p class="mt-8 text-center text-sm text-[#6B7D84]">
+        <p class="mt-8 px-3 text-center text-sm text-[#6B7D84]">
           {{ 'Want to be found? Add your headline, skills and city to your profile.' | t }}
           <a routerLink="/community/profile/edit" class="font-semibold text-[#007979] underline">{{ 'Edit my profile' | t }}</a>
         </p>
@@ -225,7 +226,7 @@ function readView(): 'grid' | 'list' {
 
     <ng-template #card let-person>
       @if (view() === 'list') {
-        <article class="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-3 sm:flex-nowrap">
+        <article class="flex items-center gap-x-3 px-2 py-2.5 sm:gap-x-4 sm:px-4 sm:py-3">
           <a [routerLink]="['/community/users', person.id]" class="flex min-w-0 flex-1 items-center gap-3">
             <span class="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#E5F4F4] text-sm font-semibold text-[#007979]">
               @if (person.photoUrl) {
@@ -341,8 +342,8 @@ export class CommunityPeopleComponent implements OnInit {
   /** Grid: 4 cards a row from lg. List: rows in one white box. */
   protected readonly listClass = computed(() =>
     this.view() === 'list'
-      ? 'divide-y divide-[#E3EEEF] overflow-hidden rounded-2xl border border-[#D6E6E7] bg-white'
-      : 'grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4',
+      ? 'divide-y divide-[#E3EEEF] overflow-hidden border-y border-[#D6E6E7] bg-white sm:rounded-2xl sm:border'
+      : 'grid grid-cols-1 gap-2 px-1 sm:grid-cols-2 sm:gap-4 sm:px-0 md:grid-cols-3 lg:grid-cols-4',
   );
 
   protected readonly results = signal<CommunityUser[]>([]);
