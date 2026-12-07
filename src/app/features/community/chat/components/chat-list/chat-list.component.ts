@@ -78,9 +78,9 @@ import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-
 
       @if (store.loading()) {
         <!-- LOADING: three placeholder rows, the shape of the list. -->
-        <div class="flex-1 space-y-1 px-2 py-2" aria-busy="true" [attr.aria-label]="'Loading conversations…' | t">
+        <div class="flex-1 py-0.5" aria-busy="true" [attr.aria-label]="'Loading conversations…' | t">
           @for (row of [1, 2, 3]; track row) {
-            <div class="flex items-center gap-3 rounded-xl px-2 py-2">
+            <div class="flex items-center gap-3 px-3 py-2 sm:px-4">
               <div class="h-11 w-11 shrink-0 animate-pulse rounded-full bg-gray-100"></div>
               <div class="min-w-0 flex-1 space-y-2">
                 <div class="h-3 w-2/5 animate-pulse rounded bg-gray-100"></div>
@@ -111,7 +111,7 @@ import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-
       } @else {
         <!-- SEARCH: filters the loaded conversations by name or message. -->
         @if (store.conversations().length > 4) {
-          <div class="shrink-0 px-3 pb-1 pt-2">
+          <div class="shrink-0 px-3 pb-1 pt-2 sm:px-4">
             <label class="flex h-9 items-center gap-2 rounded-full bg-gray-100 px-3 text-sm text-gray-500 focus-within:bg-white focus-within:ring-2 focus-within:ring-[#007979]/30">
               <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">search</mat-icon>
               <input
@@ -127,7 +127,9 @@ import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-
         }
 
         <!-- CONVERSATIONS -->
-        <ul class="flex-1 overflow-y-auto px-1.5 py-1.5" role="list">
+        <!-- Edge to edge: rows span the whole width; a thin divider, inset
+             after the avatar, separates them. -->
+        <ul class="flex-1 overflow-y-auto py-0.5" role="list">
           @for (conversation of shown(); track conversation.id) {
             @let other = otherParticipant(conversation);
             @let unread = unreadFor(conversation);
@@ -135,13 +137,13 @@ import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-
             <li>
               <button
                 type="button"
-                class="group flex w-full items-center gap-3 rounded-xl px-2 py-2 text-left transition hover:bg-[#F3FAFA] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#007979]/40"
+                class="group flex w-full items-center gap-3 px-3 text-left transition hover:bg-[#F3FAFA] focus:outline-none focus-visible:bg-[#F3FAFA] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#007979]/40 sm:px-4"
                 [class.bg-[#E8F4F4]]="active"
                 [attr.aria-current]="active ? 'true' : null"
                 (click)="selectConversation(conversation)"
               >
                 <!-- AVATAR: photo, or initials on a colour from the name. -->
-                <span class="relative shrink-0">
+                <span class="relative shrink-0 py-2">
                   @if (other?.photoUrl) {
                     <img loading="lazy" decoding="async" class="h-11 w-11 rounded-full object-cover" [src]="other?.photoUrl" alt="" />
                   } @else {
@@ -153,7 +155,7 @@ import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-
                   }
                 </span>
 
-                <span class="min-w-0 flex-1">
+                <span class="flex min-w-0 flex-1 flex-col justify-center self-stretch border-b border-gray-100 py-2.5" [class.border-b-0]="$last">
                   <span class="flex items-baseline gap-2">
                     <span class="min-w-0 flex-1 truncate text-sm text-[#032D42]" [class.font-semibold]="unread > 0" [class.font-medium]="unread === 0">
                       {{ other?.displayName || ('Zebron Community Member' | t) }}
