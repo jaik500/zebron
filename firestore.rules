@@ -2714,6 +2714,7 @@ service cloud.firestore {
             "viewCount",
             "trendingScore",
             "organizationId",
+            "country",
             "pollId",
             "images",
             "resource",
@@ -2744,6 +2745,8 @@ service cloud.firestore {
           && data.get("trendingScore", 0) == 0
           && data.createdAt == request.time
           && (organizationId == null || organizationId is string)
+          // Network plan 1b: public posts carry a Zebron country code.
+          && (!("country" in data) || (organizationId == null && data.country is string && data.country.matches('[A-Z]{2}')))
           && canSeeCommunityScope(organizationId);
       }
 

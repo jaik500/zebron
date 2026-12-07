@@ -1,5 +1,6 @@
 import { computed, inject } from '@angular/core';
 
+import { CountryCode } from '../../../core/country/country';
 import {
   DocumentData,
   DocumentSnapshot,
@@ -831,6 +832,7 @@ export const CommunityStore = signalStore(
         store.feedMode(),
         store.sortMode(),
         store.selectedTopicId() ?? '',
+        postService.feedCountry(),
       ].join('|');
 
     /**
@@ -2822,6 +2824,18 @@ const selectFeedMode =
 
 
     // ========================================================
+    // FEED COUNTRY (network plan 1b)
+    // ========================================================
+
+    /** Show one country's posts, or every country's (''). Reloads the feed. */
+    const setFeedCountry =
+      async (country: CountryCode | ''): Promise<void> => {
+        postService.feedCountryChoice.set(country);
+        await loadInitialData();
+      };
+
+
+    // ========================================================
     // CLEAR FILTERS
     // ========================================================
 
@@ -2973,6 +2987,8 @@ const selectFeedMode =
       setSortMode,
 
       clearFilters,
+
+      setFeedCountry,
 
       createPost,
 

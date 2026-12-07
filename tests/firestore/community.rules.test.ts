@@ -163,6 +163,12 @@ describe('Zebron Firestore Security Rules - Community', () => {
       delete withoutScope['organizationId'];
       await assertFails(setDoc(doc(db(MEMBER), 'communityPosts/new'), withoutScope));
     });
+    it('lets public posts carry a country code (network plan 1b), and only public ones', async () => {
+      await assertSucceeds(setDoc(doc(db(MEMBER), 'communityPosts/new'), post({ country: 'CM' })));
+      await assertFails(setDoc(doc(db(MEMBER), 'communityPosts/new2'), post({ country: 'Cameroon' })));
+      await assertFails(setDoc(doc(db(MEMBER), 'communityPosts/new3'), post({ country: 7 })));
+      await assertFails(setDoc(doc(db(MEMBER), 'communityPosts/new4'), post({ organizationId: ORG, country: 'CM' })));
+    });
   });
 
   describe('reading posts', () => {

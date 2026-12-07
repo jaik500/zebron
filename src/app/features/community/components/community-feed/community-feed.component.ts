@@ -2,6 +2,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   inject,
 } from '@angular/core';
 
@@ -22,6 +23,12 @@ import { CommunityPostCardComponent } from '../community-post-card/community-pos
 import { ShareService } from '../../../../core/services/share.service';
 import { LoggerService } from '../../../../core/services/logger.service';
 import { CommunityOutboxComponent } from '../community-outbox/community-outbox.component';
+import { CommunityPostService } from '../../services/community-post.service';
+import { CommunityScopeService } from '../../services/community-scope.service';
+import { CountryService } from '../../../../core/country/country.service';
+import { CountryCode, ZEBRON_COUNTRIES } from '../../../../core/country/country';
+import { I18nService } from '../../../../core/i18n/i18n.service';
+import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
 @Component({
   selector: 'app-community-feed',
@@ -34,6 +41,7 @@ import { CommunityOutboxComponent } from '../community-outbox/community-outbox.c
     MatProgressSpinnerModule,
     CommunityPostCardComponent,
     CommunityOutboxComponent,
+    TranslatePipe,
   ],
 
   template: `
@@ -41,6 +49,25 @@ import { CommunityOutboxComponent } from '../community-outbox/community-outbox.c
 
       <!-- Posts with photos made offline, waiting to be sent. -->
       <app-community-outbox />
+
+      <!-- Network plan 1b: the public feed shows one country (the visitor's
+           by default) or every country. Not in organization communities,
+           the Following feed or Saved. -->
+      @if (showCountryBar()) {
+        <div class="flex items-center gap-2">
+          <label class="text-sm text-slate-600" for="feed-country">{{ 'Posts from' | t }}</label>
+          <span class="relative inline-flex items-center">
+            <mat-icon aria-hidden="true" class="pointer-events-none absolute left-2.5 !h-4 !w-4 !text-[16px] !text-[#007979]">public</mat-icon>
+            <select id="feed-country" [value]="feedCountry()" (change)="chooseCountry($any($event.target).value)"
+              class="cursor-pointer appearance-none rounded-full border border-[#007979] bg-[#E5F4F4] py-1.5 pl-8 pr-8 text-sm font-semibold text-[#032D42] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#007979] focus-visible:ring-offset-1">
+              @for (option of countryOptions(); track option.code) {
+                <option [value]="option.code" [selected]="option.code === feedCountry()">{{ option.label }}</option>
+              }
+            </select>
+            <mat-icon aria-hidden="true" class="pointer-events-none absolute right-2 !h-4 !w-4 !text-[16px] !text-[#032D42]">expand_more</mat-icon>
+          </span>
+        </div>
+      }
 
       <!-- ============================================================
            REFRESHING: a small floating pill over the top of the feed,
@@ -211,6 +238,13 @@ import { CommunityOutboxComponent } from '../community-outbox/community-outbox.c
               </button>
             }
 
+            @if (countryName()) {
+              <p class="mt-4 text-sm text-slate-600">{{ 'No posts from {country} here yet.' | t: { country: countryName() } }}</p>
+              <button mat-flat-button type="button" class="mt-3 !rounded-xl" (click)="chooseCountry('')">
+                <mat-icon>public</mat-icon>{{ 'See posts from every country' | t }}
+              </button>
+            }
+
           </div>
         </mat-card>
       }
@@ -300,6 +334,13 @@ import { CommunityOutboxComponent } from '../community-outbox/community-outbox.c
             }
 
           </div>
+        } @else if (countryName()) {
+          <div class="flex flex-col items-center gap-2 py-5 text-center">
+            <p class="text-sm text-slate-600">{{ 'That’s all the posts from {country}.' | t: { country: countryName() } }}</p>
+            <button mat-stroked-button type="button" class="!rounded-xl" (click)="chooseCountry('')">
+              <mat-icon>public</mat-icon>{{ 'See posts from every country' | t }}
+            </button>
+          </div>
         }
       }
 
@@ -312,6 +353,43 @@ import { CommunityOutboxComponent } from '../community-outbox/community-outbox.c
 export class CommunityFeedComponent {
   readonly store =
     inject(CommunityStore);
+
+  private readonly postService = inject(CommunityPostService);
+  private readonly countryService = inject(CountryService);
+  private readonly i18n = inject(I18nService);
+  private readonly scope = inject(CommunityScopeService);
+
+  /** The country the public feed shows ('' = every country). */
+  protected readonly feedCountry = this.postService.feedCountry;
+
+  /** Organization communities have no country; Following and Saved aren't filtered. */
+  protected readonly showCountryBar = computed(() => {
+    const mode = this.store.feedMode();
+    return !this.scope.organizationId() && (mode === 'home' || mode === 'trending');
+  });
+
+  protected readonly countryOptions = computed(() => {
+    const french = this.i18n.language() === 'fr';
+    const visitor = this.countryService.country();
+    const countries = [...ZEBRON_COUNTRIES].sort((a, b) => (a.code === visitor ? -1 : b.code === visitor ? 1 : 0));
+    return [
+      ...countries.map((country) => ({ code: country.code as string, label: french ? country.nameFr : country.name })),
+      { code: '', label: this.i18n.t('Every country') },
+    ];
+  });
+
+  /** The shown country's name, or '' for every country (and in organization communities). */
+  protected readonly countryName = computed(() => {
+    const mode = this.store.feedMode();
+    if (mode !== 'home' && mode !== 'trending') return '';
+    const country = ZEBRON_COUNTRIES.find((item) => item.code === this.feedCountry());
+    return country ? (this.i18n.language() === 'fr' ? country.nameFr : country.name) : '';
+  });
+
+  protected chooseCountry(code: string): void {
+    const country = ZEBRON_COUNTRIES.find((item) => item.code === code);
+    void this.store.setFeedCountry(country ? (country.code as CountryCode) : '');
+  }
 
   private readonly shareService =
     inject(ShareService);

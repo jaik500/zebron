@@ -88,6 +88,15 @@ export function countryCodeFromText(text: string | null | undefined): CountryCod
 }
 
 /**
+ * The country a public Community post belongs to (network plan 1b): the
+ * author's current country when Zebron serves it, otherwise the country
+ * Zebron uses for them (CountryService: profile choice, device, IP).
+ */
+export function postCountry(currentCountry: string | null | undefined, visitorCountry: CountryCode): CountryCode {
+  return countryCodeFromText(currentCountry) ?? visitorCountry;
+}
+
+/**
  * Which Zebron country a job belongs to. Jobs store their country as text
  * (location.country). Jobs in Cameroon belong to Cameroon; every other job
  * (the United States, and USAJOBS posts abroad such as Germany or Japan)

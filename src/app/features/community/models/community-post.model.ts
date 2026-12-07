@@ -175,6 +175,14 @@ trendingScore?: number;
    */
   organizationId?: string | null;
 
+  /**
+   * Public posts: the Zebron country the post belongs to ('CM', 'US'),
+   * from the author (postCountry). The feed shows the visitor's country
+   * first. Missing on organization posts and on posts made before 1b
+   * until scripts/backfill-post-country.mjs runs.
+   */
+  country?: string;
+
   /** A poll attached to the post (polls/{pollId}). */
   pollId?: string;
 

@@ -1,4 +1,4 @@
-import { Injectable, inject } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
 
 import {
   collection,
@@ -22,6 +22,8 @@ import { firestore } from '../../../core/services/firebase-config';
 import { LoggerService } from '../../../core/services/logger.service';
 import { PendingWritesService, readDoc, readDocs } from '../../../core/services/pending-writes.service';
 import { CommunityScopeService } from './community-scope.service';
+import { CountryService } from '../../../core/country/country.service';
+import { CountryCode, postCountry } from '../../../core/country/country';
 
 import {
   CommunityPost,
@@ -219,6 +221,24 @@ export class CommunityPostService {
   private readonly scope =
     inject(CommunityScopeService);
 
+  private readonly countryService =
+    inject(CountryService);
+
+  /**
+   * The country the public feed shows (network plan 1b): null until the
+   * member picks one, which means the visitor's country; '' means every
+   * country. Organization communities are never filtered by country.
+   */
+  readonly feedCountryChoice =
+    signal<CountryCode | '' | null>(null);
+
+  readonly feedCountry =
+    computed<CountryCode | ''>(() => {
+      if (this.scope.organizationId()) return '';
+      const choice = this.feedCountryChoice();
+      return choice === null ? this.countryService.country() : choice;
+    });
+
 
   // ============================================================
   // GET POSTS
@@ -386,6 +406,12 @@ export class CommunityPostService {
       const constraints = [
         ...baseConstraints,
       ];
+
+      // Public feed: one country, unless the member chose every country.
+      const country = this.feedCountry();
+      if (country) {
+        constraints.push(where('country', '==', country));
+      }
 
 
       // --------------------------------------------------------
@@ -1830,6 +1856,12 @@ private findDocumentSnapshot(
       // private community (members only).
       organizationId:
         this.scope.organizationId(),
+
+      // Public posts carry their country, so the feed can show the
+      // visitor's country first (network plan 1b).
+      ...(this.scope.organizationId()
+        ? {}
+        : { country: postCountry(input.author.currentCountry, this.countryService.country()) }),
 
       ...(input.pollId
         ? { pollId: input.pollId }
