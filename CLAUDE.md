@@ -8,14 +8,21 @@
 which is generated), then run `npm run rules:build` and commit both files.
 Keep new rules short. The binding limit is Firebase's **compiled** size,
 256,000 bytes, which is far smaller than the text limit: about 1.65 bytes
-compiled per byte of `firestore.deploy.rules`, so roughly 155 KB of compact
-text. Over it, deploys fail with "Total size of compiled executables must be
-smaller than 256000 bytes" (the CLI then shows a misleading 409 "Release
-... already exists"; run with `--debug` to see the real error). Each call to
-a helper such as `isPlatformAdmin()` is compiled in full, so prefer one
-`allow read` / `allow create, update` statement over several, and put
-complex validation in a Cloud Function. The text size is checked by
-`tests/unit/firestore-rules-build.test.ts`.
+compiled per byte of `firestore.deploy.rules`. Over it, deploys fail with
+"Total size of compiled executables must be smaller than 256000 bytes" (the
+CLI then shows a misleading 409 "Release ... already exists"; run with
+`--debug` to see the real error). Measured 7 December 2026 (ZEB-PLT-ARC-002):
+about 233,000 bytes compiled, so roughly 23,000 bytes of room. A helper call
+compiles small (about 80 bytes, against 280 for the same three checks
+written out), so use the shared `isText(value, min, max)` and
+`isShortList(value, max)` rather than writing length checks out; in a
+function, name `request.resource.data` / `resource.data` once with `let`
+(lets are evaluated lazily). Where a helper is declared makes no difference.
+Prefer one `allow read` / `allow create, update` statement over several, and
+put complex validation in a Cloud Function. Mind the second limit: one
+request may evaluate at most 1,000 expressions; the rules tests (no role
+claims, so the slowest path) catch it, and organization dashboards are close
+to it. The text size is checked by `tests/unit/firestore-rules-build.test.ts`.
 
 **Read `docs/ZEBRON-CONTEXT.md` first.** It explains what Zebron is, the
 stack, repository layout, applications, roles, data model, functions,
