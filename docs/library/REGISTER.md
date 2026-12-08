@@ -76,6 +76,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-031 | 2026-12-07: Policies within reach (⋯ menu and footer) | `4bce6e8` (production `6b6b22a`) | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-031-2026-12-07.md` |
 | ZEB-PLT-RN-032 | 2026-12-07: Community Standards in effect | `84132bd` (production `5135f0e`) | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-032-2026-12-07.md` |
 | ZEB-PLT-RN-033 | 2026-12-07: Partnerships, Restricted Network, Messages list | `3a8634d` (production `b7d9db6`) | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-033-2026-12-07.md` |
+| ZEB-PLT-RN-034 | 2026-12-07: Slimmer global header (56 px everywhere) | `146d7f7` (production `1c9512d`) | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-034-2026-12-07.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
