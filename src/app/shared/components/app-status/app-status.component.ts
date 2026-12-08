@@ -22,7 +22,7 @@ import { PwaService } from '../../../core/services/pwa.service';
   imports: [RouterLink, MatIconModule, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="pointer-events-none fixed inset-x-3 top-[72px] z-40 flex flex-col items-center gap-2 sm:inset-x-auto sm:bottom-5 sm:left-5 sm:top-auto sm:items-start" aria-live="polite">
+    <div class="pointer-events-none fixed inset-x-3 top-[64px] z-40 flex flex-col items-center gap-2 sm:inset-x-auto sm:bottom-5 sm:left-5 sm:top-auto sm:items-start" aria-live="polite">
       @if ((pwa.needsReload() || pwa.updateReady()) && !updateClosed()) {
         <div class="pointer-events-auto flex max-w-md items-center gap-3 rounded-2xl bg-[#032D42] py-2 pl-4 pr-2 text-sm text-white shadow-lg" role="status">
           <mat-icon class="shrink-0 text-amber-300" aria-hidden="true">system_update</mat-icon>

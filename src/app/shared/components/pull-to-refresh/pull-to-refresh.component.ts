@@ -44,7 +44,7 @@ const MAX_PULL = 110;
     }
   `,
   styles: `
-    .zb-pull { top: calc(env(safe-area-inset-top, 0px) + 64px); }
+    .zb-pull { top: calc(env(safe-area-inset-top, 0px) + 56px); }
     .zb-pull__spin { animation: zb-pull-spin 0.8s linear infinite; }
     @keyframes zb-pull-spin { to { transform: rotate(360deg); } }
     @media (prefers-reduced-motion: reduce) { .zb-pull__spin { animation: none; } }

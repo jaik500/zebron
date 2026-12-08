@@ -69,7 +69,7 @@ import { ContinueOnZebronComponent } from '../components/continue-on-zebron.comp
   ],
   template: `
     <main class="mt-16 min-h-screen bg-slate-50">
-      <header class="sticky top-16 z-40 bg-gradient-to-r lg:top-14 from-[#007979] via-[#00706f] to-[#2a835f] text-white">
+      <header class="sticky top-14 z-40 bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">
         <div class="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2 sm:px-6 lg:px-8">
           <a
             [routerLink]="context.basePath"

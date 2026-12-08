@@ -161,8 +161,8 @@ const NAV: { id: string; label: TextKey }[] = [
       </section>
 
       <!-- ======================= SECTION BAR =======================
-           Stays under the site header (64px; 56px on large screens) while scrolling. -->
-      <nav class="sticky top-16 z-30 border-b border-slate-200 bg-white/95 backdrop-blur lg:top-14" [attr.aria-label]="t().navLabel">
+           Stays under the site header (56px) while scrolling. -->
+      <nav class="sticky top-14 z-30 border-b border-slate-200 bg-white/95 backdrop-blur" [attr.aria-label]="t().navLabel">
         <div class="mx-auto flex max-w-6xl gap-1 overflow-x-auto px-3 sm:px-4 lg:px-6 [scrollbar-width:none]">
           @for (item of nav; track item.id) {
             <a

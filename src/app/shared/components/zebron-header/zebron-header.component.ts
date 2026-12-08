@@ -104,8 +104,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
         inset-x-0
         top-0
         z-50
-        h-16
-        lg:h-14
+        h-14
         w-full
         border-b
         border-[#0A4058]
@@ -120,8 +119,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
         <div
           class="
             flex
-            h-16
-            lg:h-14
+            h-14
             items-center
             gap-2
           "

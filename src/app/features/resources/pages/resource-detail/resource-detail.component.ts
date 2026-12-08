@@ -75,7 +75,7 @@ const DAYS: { key: keyof Availability; label: string }[] = [
   template: `
     <main class="mt-16 min-h-screen overflow-x-clip bg-gray-50">
       <!-- ===================== Action bar (the universal header shows "Resources" or "Bootcamps") ===================== -->
-      <div class="sticky top-16 z-40 lg:top-14 bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white shadow-sm">
+      <div class="sticky top-14 z-40 bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white shadow-sm">
         <div class="zb-page flex items-center gap-2 py-2">
           <button
             type="button"

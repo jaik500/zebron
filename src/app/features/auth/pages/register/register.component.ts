@@ -15,7 +15,7 @@ import { PolicyService } from '../../../../core/policies/policy.service';
   standalone: true,
   imports: [FormsModule, RouterLink, MatFormFieldModule, MatInputModule],
   template: `
-    <main class="min-h-[calc(100vh-4rem)] bg-gray-50 px-4 py-4 sm:px-6 lg:px-8 mt-14">
+    <main class="min-h-[calc(100vh-4rem)] bg-gray-50 px-4 py-4 sm:px-6 lg:px-8 mt-16">
       <div class="mx-auto max-w-md">
         <!-- Back to resources -->
         <a

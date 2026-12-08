@@ -92,7 +92,7 @@ import { TestStore } from '../../store/test.store';
           <div class="grid gap-5 lg:grid-cols-[1fr_250px]">
             <div class="min-w-0">
               <!-- Where you are -->
-              <div class="sticky top-16 z-10 lg:top-14 -mx-1 bg-slate-50/95 px-1 pb-3 pt-1 backdrop-blur">
+              <div class="sticky top-14 z-10 -mx-1 bg-slate-50/95 px-1 pb-3 pt-1 backdrop-blur">
                 <div class="flex items-center justify-between gap-2 text-sm text-slate-600">
                   <span>{{ 'Question {0} of {1}' | t: [questionNumber(), totalQuestions()] }}</span>
                   <span>

@@ -130,9 +130,9 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
          side columns from lg up. -->
     <mat-sidenav-container
       class="zb-community-shell
-             min-h-[calc(100vh-64px)]
+             min-h-[calc(100vh-56px)]
              bg-[#F6FAFA]
-             mt-15"
+             mt-16"
     >
 
       <!-- ==========================================================
@@ -196,14 +196,13 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
              ======================================================== -->
 
         <!-- Sticky on every screen, just below Zebron's fixed top bar
-             (top-16, 64 px; lg:top-14, 56 px), so the Messages and
+             (top-14, 64 px;, 56 px), so the Messages and
              notification buttons stay visible while scrolling. The bar is
              h-10 (40 px); the side columns stick below it. -->
         <div
           class="sticky
-                 top-16
+                 top-14
                  z-20
-                 lg:top-14
                  border-b
                  border-[#032D42]
                  bg-[#007979]

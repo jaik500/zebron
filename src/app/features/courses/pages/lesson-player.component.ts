@@ -165,7 +165,7 @@ type ViewBlock =
           <!-- Where you are -->
           <div
             class="lesson-progress-sticky sticky z-10 -mx-1 bg-slate-50/95 px-2 pb-3 pt-1 backdrop-blur"
-            [class]="focusMode() ? 'top-0' : 'top-16'"
+            [class]="focusMode() ? 'top-0' : 'top-14'"
           >
             <div class="flex items-center justify-between gap-3 text-xs font-medium text-slate-600">
               @if (focusMode()) {

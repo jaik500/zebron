@@ -75,9 +75,9 @@ import { isKidsRoute } from './features/kids/kids-games';
            PAGE CONTENT
            ======================================================== -->
 
-      <!-- On large screens the header is 56px instead of 64px: pages still
-           leave 64px (mt-16), so pull them up by the 8px difference. -->
-      <main class="flex-1" [class.lg:-mt-2]="showHeader() && !bookingPage()">
+      <!-- The header is 56px (h-14); pages still leave 64px (mt-16 / pt-16),
+           so pull them up by the 8px difference. -->
+      <main class="flex-1" [class.-mt-2]="showHeader() && !bookingPage()">
         <router-outlet />
       </main>
 

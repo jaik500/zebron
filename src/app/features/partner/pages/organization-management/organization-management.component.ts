@@ -109,7 +109,7 @@ interface PageSearchItem {
     TranslatePipe,RouterLink, FormsModule, MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule, MatSelectModule, AnnouncementManagerComponent, OrganizationAuditLogComponent, OrganizationDataExportComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <main class="min-h-screen bg-gray-50 pt-14" [style]="accentStyle()">
+    <main class="min-h-screen bg-gray-50 pt-16" [style]="accentStyle()">
       <header class="border-b border-white/10 bg-gradient-to-r from-[color:var(--zb-accent,#007979)] via-[color:var(--zb-accent-dark,#00706f)] to-[color:var(--zb-accent-end,#2a835f)]">
         <div class="mx-auto max-w-7xl px-4 py-1 sm:px-6 lg:px-8">
           <div class="flex flex-wrap items-center gap-x-3 gap-y-2 py-1">

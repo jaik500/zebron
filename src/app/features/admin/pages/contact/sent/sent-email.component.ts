@@ -56,7 +56,7 @@ import { MailDraftService } from '../shared/mail-draft.service';
       <!-- =======================================================
            HEADER (matches the Inbox)
            ======================================================= -->
-      <header class="sticky top-16 z-30 shadow-sm lg:top-14 bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">
+      <header class="sticky top-14 z-30 shadow-sm bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">
         <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-x-3 gap-y-2 px-3 py-2.5 sm:flex-nowrap sm:px-6 lg:px-8">
           <div class="min-w-0 flex-1 sm:flex-none">
             <h1 class="truncate text-lg font-semibold">{{ 'Sent' | t }}</h1>

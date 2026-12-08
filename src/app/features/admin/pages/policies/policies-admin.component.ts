@@ -31,7 +31,7 @@ interface PublishForm {
   imports: [DatePipe, FormsModule, RouterLink, MatIconModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="mt-14 min-h-screen bg-gray-50">
+    <div class="mt-16 min-h-screen bg-gray-50">
       <header class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">
         <div class="mx-auto flex max-w-5xl items-center gap-2 px-4 py-3 text-sm sm:px-6">
           <a routerLink="/admin" class="text-white/80 hover:text-white hover:underline">Admin</a>

@@ -86,7 +86,7 @@ const GROUPS: SkillGroupMeta[] = [
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink, MatIconModule, TranslatePipe],
   template: `
-    <main class="mt-14 min-h-screen bg-slate-50">
+    <main class="mt-16 min-h-screen bg-slate-50">
       <!-- Header (compact): breadcrumb, title, counts and search -->
       <header class="relative overflow-hidden bg-gradient-to-br from-[#032d42] via-[#00575a] to-[#007979] text-white">
         <div class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#12bfc3]/25 blur-3xl" aria-hidden="true"></div>

@@ -15,7 +15,7 @@ const ADMIN_TOAST_ID = 'admin-login-prompt';
   standalone: true,
   imports: [FormsModule, RouterLink, MatFormFieldModule, MatInputModule],
   template: `
-    <main class="min-h-[calc(100vh-4rem)] bg-gray-50 px-4 py-4 sm:px-6 lg:px-8 mt-14">
+    <main class="min-h-[calc(100vh-4rem)] bg-gray-50 px-4 py-4 sm:px-6 lg:px-8 mt-16">
       <div class="mx-auto max-w-md">
         <!-- Back navigation -->
         <a

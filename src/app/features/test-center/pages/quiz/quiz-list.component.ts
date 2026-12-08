@@ -51,7 +51,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
   imports: [
     TranslatePipe,CommonModule, RouterLink, MatFormFieldModule, MatInputModule, MatSelectModule, MatIconModule],
   template: `
-    <main class="mt-14 min-h-screen bg-slate-50">
+    <main class="mt-16 min-h-screen bg-slate-50">
 
       <!-- Page header: search and filters -->
       <header class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">

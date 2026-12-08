@@ -25,7 +25,7 @@ interface PolicyToAccept extends MissingPolicy {
   imports: [FormsModule, RouterLink, MatIconModule, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <main class="mt-14 min-h-[calc(100vh-4rem)] bg-[#F4F8F8] px-4 py-8 sm:px-6">
+    <main class="mt-16 min-h-[calc(100vh-4rem)] bg-[#F4F8F8] px-4 py-8 sm:px-6">
       <section class="mx-auto max-w-xl overflow-hidden rounded-2xl border border-[#D6E6E7] bg-white shadow-sm">
         <header class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] px-5 py-4 text-white">
           <h1 class="flex items-center gap-2 text-lg font-semibold">

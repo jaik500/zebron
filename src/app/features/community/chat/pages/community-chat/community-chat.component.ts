@@ -36,14 +36,14 @@ import {
   changeDetection:
     ChangeDetectionStrategy.OnPush,
   template: `
-    <!-- Pinned between Zebron's top bar (64px, 56px from lg) and the bottom of
+    <!-- Pinned between Zebron's top bar (56px) and the bottom of
          the screen, so the page itself never scrolls: only the messages scroll,
          and the conversation header and message box always stay visible.
          Phones and tablets: while the bottom app bar (Back, Home…) shows, the chat
          gets shorter by its height (--zb-app-nav-offset, 0 when hidden or on computers),
          so the message box sits just above it instead of under it. -->
     <main
-      class="fixed inset-x-0 bottom-0 top-16 z-10 mx-auto flex max-w-7xl flex-col bg-[var(--mat-sys-surface)] pb-[var(--zb-app-nav-offset,0px)] transition-[padding] duration-300 ease-out motion-reduce:transition-none md:px-4 md:pt-3 md:pb-[calc(0.75rem+var(--zb-app-nav-offset,0px))] lg:top-14 lg:px-6"
+      class="fixed inset-x-0 bottom-0 top-14 z-10 mx-auto flex max-w-7xl flex-col bg-[var(--mat-sys-surface)] pb-[var(--zb-app-nav-offset,0px)] transition-[padding] duration-300 ease-out motion-reduce:transition-none md:px-4 md:pt-3 md:pb-[calc(0.75rem+var(--zb-app-nav-offset,0px))] lg:px-6"
     >
       <!-- ======================================================
            PAGE HEADER

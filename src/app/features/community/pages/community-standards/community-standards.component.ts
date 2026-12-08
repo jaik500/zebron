@@ -16,7 +16,7 @@ import { standardsText } from './community-standards.content';
   imports: [RouterLink, MatIconModule, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <main class="min-h-screen bg-gray-50 pt-14">
+    <main class="min-h-screen bg-gray-50 pt-16">
       <header class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">
         <div class="mx-auto flex max-w-4xl items-center gap-1 px-4 py-2.5 text-sm sm:px-6">
           <a routerLink="/community" class="text-white/80 hover:text-white hover:underline">{{ 'RondConnect' | t }}</a>

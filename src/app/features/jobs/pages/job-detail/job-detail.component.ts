@@ -36,7 +36,7 @@ import { CourseService } from '../../../courses/course.service';
            ACTION BAR (the universal header shows "Job board")
            ======================================================= -->
       <!-- top-14 on large screens: the global header is 56px there, so the bar touches it. -->
-      <div class="sticky top-16 z-40 lg:top-14 bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white shadow-sm">
+      <div class="sticky top-14 z-40 bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white shadow-sm">
         <div class="mx-auto flex max-w-6xl items-center gap-2 px-4 py-2 sm:px-6 lg:px-8">
           <button
             type="button"
