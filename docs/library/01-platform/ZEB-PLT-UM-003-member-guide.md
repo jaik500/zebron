@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.12
+version: 1.13
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -197,6 +197,12 @@ suggests similar posts. React with **Helpful** or **Learned something**, and
 comment when signed in. Public posts have **Copy link**. Your organization may
 also have its own blog for members.
 
+On the international home page (zebron.org), **From the Zebron Blog** shows
+posts for the United States and for every country first, and posts written for
+Cameroon last. On Zebron Cameroon (zebron.org/cm), posts written for Cameroon
+come first. Posts are set for the United States, Cameroon or every country;
+there is no Canada or Europe setting.
+
 ## 11. Resources
 
 The resources directory lists services (food, housing, health, legal,
@@ -289,5 +295,6 @@ ticket at `/support`.
 | 1.10 | 2026-12-07 | Zebron platform team (written with Claude) | §9: posts from your country first |
 | 1.11 | 2026-12-12 | Zebron platform team (written with Claude) | §3: Country and Language rows in the header menu, each opening its list |
 | 1.12 | 2026-12-12 | Zebron platform team (written with Claude) | §8: share a course from the icon on its banner |
+| 1.13 | 2026-12-12 | Zebron platform team (written with Claude) | §10: blog order on the two home pages (Cameroon posts last on zebron.org, first on /cm) |
 | 1.1 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |
 | 1.10 | 2026-12-07 | Zebron owner | Approved 1.7 to 1.10 ("i approve") |

@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.12
+version: 1.13
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -220,6 +220,13 @@ quelque chose**, et commentez une fois connecté. Les articles publics ont
 **Copier le lien**. Votre organisation peut aussi avoir son propre blog pour
 ses membres.
 
+Sur la page d’accueil internationale (zebron.org), **Sur le blog Zebron** montre
+d’abord les articles pour les États-Unis et pour tous les pays, et en dernier
+les articles écrits pour le Cameroun. Sur Zebron Cameroun (zebron.org/cm), les
+articles écrits pour le Cameroun viennent en premier. Un article est destiné
+aux États-Unis, au Cameroun ou à tous les pays ; il n’y a pas de réglage pour
+le Canada ou l’Europe.
+
 ## 11. Ressources
 
 L’annuaire des ressources liste des services (alimentation, logement, santé,
@@ -318,5 +325,6 @@ sinon ouvrez une demande sur `/support`.
 | 1.10 | 2026-12-07 | Zebron platform team (rédigé avec Claude) | §9 : d’abord les publications de votre pays |
 | 1.11 | 2026-12-12 | Zebron platform team (rédigé avec Claude) | §3 : lignes Pays et Langue dans le menu de l’en-tête, chacune ouvre sa liste |
 | 1.12 | 2026-12-12 | Zebron platform team (rédigé avec Claude) | §8 : partager un cours depuis l’icône de sa bannière |
+| 1.13 | 2026-12-12 | Zebron platform team (rédigé avec Claude) | §10 : ordre du blog sur les deux pages d’accueil (Cameroun en dernier sur zebron.org, en premier sur /cm) |
 | 1.1 | 2026-12-06 | Zebron owner | Approuvé (« Yes, approve them ») |
 | 1.10 | 2026-12-07 | Zebron owner | Approuvé de 1.7 à 1.10 (« i approve ») |

@@ -223,6 +223,39 @@ export function inReaderLanguage<T extends Pick<BlogPost, 'id' | 'translationOf'
   return posts.filter((post) => !post.language || post.language === language || !available.has(translationGroup(post)));
 }
 
+/** Which front door lists the posts: the standard home page (/) or the Cameroon front door (/cm). */
+export type BlogFrontDoor = 'home' | 'cm';
+
+/** Set for Cameroon alone: its Show in list names Cameroon and not the United States. */
+export function forCameroonOnly(post: Pick<BlogPost, 'countries'>): boolean {
+  const countries = post.countries ?? [];
+  return countries.includes('CM') && !countries.includes('US');
+}
+
+/**
+ * The posts a front door lists, in its order. A post's country is its
+ * "Show in" list (`countries`, core/country codes US and CM; empty: every
+ * country). Posts carry no other region, so "United States, Canada or
+ * Europe" means every post that is not set for Cameroon alone.
+ *
+ * - `home`: posts for the United States or every country first; posts set
+ *   for Cameroon alone (Show in: Cameroon) last.
+ * - `cm`: only posts shown in Cameroon; those set for Cameroon first, then
+ *   the posts for every country (posts for the United States alone are left out).
+ *
+ * Within each group pinned posts come first, then the order given (newest
+ * first, as loaded).
+ */
+export function orderForFrontDoor<T extends Pick<BlogPost, 'countries' | 'pinned'>>(posts: readonly T[], door: BlogFrontDoor): T[] {
+  const countries = (post: T) => post.countries ?? [];
+  const listed = door === 'cm' ? posts.filter((post) => !countries(post).length || countries(post).includes('CM')) : [...posts];
+  const group = (post: T) => (door === 'cm' ? (countries(post).includes('CM') ? 0 : 1) : forCameroonOnly(post) ? 1 : 0);
+  return listed
+    .map((post, index) => ({ post, index }))
+    .sort((a, b) => group(a.post) - group(b.post) || Number(!!b.post.pinned) - Number(!!a.post.pinned) || a.index - b.index)
+    .map(({ post }) => post);
+}
+
 /** The same article in another language among these posts, or null. */
 export function translationIn<T extends Pick<BlogPost, 'id' | 'translationOf' | 'language'>>(
   post: Pick<BlogPost, 'id' | 'translationOf' | 'language'>,

@@ -1,7 +1,7 @@
 import { Component, DOCUMENT, DestroyRef, afterNextRender, computed, effect, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
-import { BlogPost, inReaderLanguage } from '../blog/blog.model';
+import { BlogPost, inReaderLanguage, orderForFrontDoor } from '../blog/blog.model';
 import { I18nService } from '../../core/i18n/i18n.service';
 
 import { AuthService } from '../../core/services/auth.service';
@@ -437,15 +437,14 @@ export class CameroonHomeComponent {
   /** Public posts as loaded, every language. */
   private readonly allPosts = signal<BlogPost[]>([]);
   private readonly i18n = inject(I18nService);
-  /** Articles for Cameroon (otherwise the latest for everyone), each once in the reader's language. */
-  private readonly chosenPosts = computed(() => {
-    const posts = inReaderLanguage(this.allPosts(), this.i18n.language());
-    const forCameroon = posts.filter((post) => post.countries?.includes('CM'));
-    return forCameroon.length ? { forCameroon: true, posts: forCameroon } : { forCameroon: false, posts: posts.filter((post) => !post.countries?.length) };
-  });
-  protected readonly posts = computed(() => this.chosenPosts().posts.slice(0, POSTS_SHOWN).map((post) => ({ id: post.id, title: post.title })));
-  /** The posts are set for Cameroon (otherwise they are the latest for everyone). */
-  protected readonly postsForCameroon = computed(() => this.chosenPosts().forCameroon);
+  /**
+   * Posts shown in Cameroon, each once in the reader's language: those set
+   * for Cameroon first, then the latest for everyone (orderForFrontDoor).
+   */
+  private readonly chosenPosts = computed(() => orderForFrontDoor(inReaderLanguage(this.allPosts(), this.i18n.language()), 'cm'));
+  protected readonly posts = computed(() => this.chosenPosts().slice(0, POSTS_SHOWN).map((post) => ({ id: post.id, title: post.title })));
+  /** The first post is set for Cameroon (otherwise there are none, and these are the latest for everyone). */
+  protected readonly postsForCameroon = computed(() => !!this.chosenPosts()[0]?.countries?.includes('CM'));
 
   /** The section in view, underlined in the section bar. */
   protected readonly active = signal('explorer');
