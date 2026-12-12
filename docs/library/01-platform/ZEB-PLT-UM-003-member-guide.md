@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.15
+version: 1.16
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -173,7 +173,8 @@ each, 100 documents, 500 MB in all).
   moderators, Settings): United
   States, Cameroon, your profile's **Current country** when it is another
   one (for example Canada), or **Every country**. **See posts from every
-  country** appears when a country's posts run out. A post belongs to its
+  country** appears when a country's posts run out. Your choice is saved on
+  your account, so it stays until you choose another. A post belongs to its
   author's profile country.
 - Comment, react, save, and **Report** a post (⋯ → Report) to its moderators.
 - **Messages**: start a chat with the pencil, or **Message** on a profile.
@@ -308,5 +309,6 @@ ticket at `/support`.
 | 1.13 | 2026-12-12 | Zebron platform team (written with Claude) | §10: blog order on the two home pages (Cameroon posts last on zebron.org, first on /cm) |
 | 1.14 | 2026-12-12 | Zebron platform team (written with Claude) | §9: Posts from moved to the teal RondConnect bar; your profile's country is a choice; on phones in the bar's ⋮ menu with Communities, Find people and Settings |
 | 1.15 | 2026-12-12 | Zebron platform team (written with Claude) | §9: For you and Latest tabs on RondConnect's Home |
+| 1.16 | 2026-12-12 | Zebron platform team (written with Claude) | §9: the Posts from choice is saved on your account; the phone bar's Back shows in browser tabs too |
 | 1.1 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |
 | 1.10 | 2026-12-07 | Zebron owner | Approved 1.7 to 1.10 ("i approve") |

@@ -24,6 +24,8 @@ import { PendingWritesService, readDoc, readDocs } from '../../../core/services/
 import { CommunityScopeService } from './community-scope.service';
 import { CountryService } from '../../../core/country/country.service';
 import { postCountry } from '../../../core/country/country';
+import { AuthService } from '../../../core/services/auth.service';
+import { resolveFeedCountry } from '../feed-country-options';
 
 import {
   CommunityPost,
@@ -228,9 +230,13 @@ export class CommunityPostService {
   private readonly communityGroups =
     inject(CommunityGroupService);
 
+  private readonly auth =
+    inject(AuthService);
+
   /**
    * The country the public feed shows (network plan 1b): null until the
-   * member picks one, which means the visitor's country; '' means every
+   * member picks one on this page, which means the one saved on their
+   * profile (feedCountry), else the visitor's country; '' means every
    * country. Organization communities are never filtered by country.
    */
   readonly feedCountryChoice =
@@ -241,7 +247,7 @@ export class CommunityPostService {
       // A community's feed (network plan 1d) shows every country.
       if (this.scope.organizationId() || this.scope.communityId()) return '';
       const choice = this.feedCountryChoice();
-      return choice === null ? this.countryService.country() : choice;
+      return resolveFeedCountry(choice, this.auth.user()?.feedCountry, this.countryService.country());
     });
 
 

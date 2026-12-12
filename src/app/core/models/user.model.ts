@@ -42,6 +42,13 @@ export interface User {
    */
   country?: 'US' | 'CM';
 
+  /**
+   * RondConnect's "Posts from" choice, kept across visits and devices: a
+   * two-letter country code, or '' for every country. Absent: the feed
+   * shows their Zebron country.
+   */
+  feedCountry?: string;
+
   // Optional profile information.
   bio?: string;
   website?: string;

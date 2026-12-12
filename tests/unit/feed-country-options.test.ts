@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { feedCountryOptions, profileCountryCode } from '../../src/app/features/community/feed-country-options';
+import { feedCountryOptions, profileCountryCode, resolveFeedCountry } from '../../src/app/features/community/feed-country-options';
 
 const codes = (options: { code: string }[]) => options.map((option) => option.code);
 
@@ -47,6 +47,24 @@ describe('feedCountryOptions', () => {
   it('names countries in French on French screens', () => {
     const options = feedCountryOptions({ language: 'fr', everyCountryLabel: 'Tous les pays', visitor: 'CM', profileCountry: 'Canada' });
     expect(options.map((option) => option.label)).toEqual(['Cameroun', 'États-Unis', 'Canada', 'Tous les pays']);
+  });
+});
+
+describe('resolveFeedCountry', () => {
+  it('uses the choice made on the page first', () => {
+    expect(resolveFeedCountry('CA', 'CM', 'US')).toBe('CA');
+    expect(resolveFeedCountry('', 'CM', 'US')).toBe('');
+  });
+
+  it('then the country saved on the profile, including every country', () => {
+    expect(resolveFeedCountry(null, 'CA', 'US')).toBe('CA');
+    expect(resolveFeedCountry(null, '', 'US')).toBe('');
+  });
+
+  it('else the visitor’s country, ignoring a bad saved value', () => {
+    expect(resolveFeedCountry(null, undefined, 'CM')).toBe('CM');
+    expect(resolveFeedCountry(null, 'canada', 'US')).toBe('US');
+    expect(resolveFeedCountry(null, 42, 'US')).toBe('US');
   });
 });
 

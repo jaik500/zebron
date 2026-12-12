@@ -13,6 +13,17 @@ export function profileCountryCode(currentCountry: string | null | undefined): s
 }
 
 /**
+ * The country RondConnect's feed shows ('' = every country): the choice made
+ * on this page, else the one saved on the member's profile (users/{uid}
+ * feedCountry), else their Zebron country.
+ */
+export function resolveFeedCountry(choice: string | null, saved: unknown, visitor: string): string {
+  if (choice !== null) return choice;
+  if (typeof saved === 'string' && (saved === '' || /^[A-Z]{2}$/.test(saved))) return saved;
+  return visitor;
+}
+
+/**
  * The "Posts from" menu in RondConnect's header: Zebron's countries (the
  * visitor's first), the member's profile country when it is another one
  * (Canada), the country being shown if it is none of these, then Every

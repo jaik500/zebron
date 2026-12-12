@@ -56,10 +56,12 @@ body {
 /* You can add global styles to this file, and also import other style files */
 
 // Back arrows. One per screen: the global one in the top bar (computers) or
-// the bottom navigation bar (phones and tablets), class "zb-global-back",
-// shown only in the installed app: a browser tab has its own back button.
+// the bottom navigation bar (phones and tablets), class "zb-global-back".
+// The top bar's arrow shows only in the installed app (a computer's browser
+// has its own back button, next to the address). The bottom bar's Back
+// (.zb-app-nav__button) shows in browser tabs too, beside its Forward.
 // <html class="zb-installed"> is set by index.html and AppInstallService.
-html:not(.zb-installed) .zb-global-back {
+html:not(.zb-installed) .zb-global-back:not(.zb-app-nav__button) {
   display: none !important;
 }
 

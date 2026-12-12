@@ -875,6 +875,21 @@ export class AuthService {
    * Save the signed-in person's country (US or CM) on their profile, so it
    * follows them to other devices. Does nothing when signed out.
    */
+  /** Saves RondConnect's Posts from choice (a country code, or '' for every country) on the profile. */
+  async saveFeedCountry(code: string): Promise<void> {
+    const uid = this.authenticatedUser()?.uid;
+    if (!uid || !(code === '' || /^[A-Z]{2}$/.test(code))) return;
+    const user = this.currentUser();
+    if (user?.id === uid && user.feedCountry === code) return;
+    try {
+      await updateDoc(doc(firestore, 'users', uid), { feedCountry: code });
+      const latest = this.currentUser();
+      if (latest?.id === uid) this.currentUser.set({ ...latest, feedCountry: code });
+    } catch (error) {
+      this.logger.warn('AuthService', 'Could not save the Posts from country.', { userId: uid, reason: error instanceof Error ? error.message : String(error) });
+    }
+  }
+
   async saveCountry(code: CountryCode): Promise<void> {
     const uid = this.authenticatedUser()?.uid;
     if (!uid || !isCountryCode(code)) return;

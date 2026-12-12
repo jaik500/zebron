@@ -2925,6 +2925,8 @@ const selectFeedMode =
     const setFeedCountry =
       async (country: string): Promise<void> => {
         postService.feedCountryChoice.set(country);
+        // Kept on the profile, so it lasts across visits and devices.
+        void authService.saveFeedCountry(country);
         await loadInitialData();
       };
 

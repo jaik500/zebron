@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.15
+version: 1.16
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -193,8 +193,9 @@ fichiers PDF, EPUB, Word (.docx), texte et Markdown, visibles par vous seul
   modérateurs, Paramètres) : États-Unis, Cameroun, le **pays
   actuel** de votre profil s’il est autre (par exemple le Canada), ou
   **Tous les pays** ; **Voir les publications de tous les
-  pays** apparaît quand celles de votre pays sont épuisées. Une publication
-  appartient au pays de son auteur.
+  pays** apparaît quand celles de votre pays sont épuisées. Votre choix est
+  enregistré sur votre compte et reste jusqu’à ce que vous en changiez. Une
+  publication appartient au pays de son auteur.
 - Commentez, réagissez, enregistrez, et signalez une publication (⋯ → Report)
   à ses modérateurs.
 - **Messages** : démarrez une discussion avec le crayon, ou **Message** sur un
@@ -340,5 +341,6 @@ sinon ouvrez une demande sur `/support`.
 | 1.13 | 2026-12-12 | Zebron platform team (rédigé avec Claude) | §10 : ordre du blog sur les deux pages d’accueil (Cameroun en dernier sur zebron.org, en premier sur /cm) |
 | 1.14 | 2026-12-12 | Zebron platform team (rédigé avec Claude) | §9 : le choix « Publications : » passe dans la barre turquoise de RondConnect ; le pays de votre profil est proposé ; sur téléphone dans le menu ⋮ de la barre, avec Communautés, Trouver des personnes et Paramètres |
 | 1.15 | 2026-12-12 | Zebron platform team (rédigé avec Claude) | §9 : onglets Pour vous et Récents sur l’Accueil de RondConnect |
+| 1.16 | 2026-12-12 | Zebron platform team (rédigé avec Claude) | §9 : le choix « Publications » est enregistré sur votre compte ; le bouton Retour de la barre du bas s’affiche aussi dans le navigateur |
 | 1.1 | 2026-12-06 | Zebron owner | Approuvé (« Yes, approve them ») |
 | 1.10 | 2026-12-07 | Zebron owner | Approuvé de 1.7 à 1.10 (« i approve ») |
