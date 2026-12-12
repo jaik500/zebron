@@ -49,6 +49,14 @@ export interface User {
    */
   feedCountry?: string;
 
+  /**
+   * RondConnect Home: people whose posts the member hid ("Hide posts
+   * from …") and topics they are not interested in (For you only).
+   * `{ id, name }` entries, newest first, at most 100 (feed-hidden.ts).
+   */
+  feedHiddenPeople?: { id: string; name: string }[];
+  feedHiddenTopics?: { id: string; name: string }[];
+
   // Optional profile information.
   bio?: string;
   website?: string;

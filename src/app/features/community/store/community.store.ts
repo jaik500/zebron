@@ -40,6 +40,7 @@ import { CommunitySortMode, CommunityFeedMode } from '../models/community-feed.m
 import { CommunityFollowService } from '../services/community-follow.service';
 import { ForYouService } from '../services/for-you.service';
 import { mergePosts, rankForYou } from '../for-you-ranking';
+import { HiddenEntry, cleanHidden, filterHidden, withHidden, withoutHidden } from '../feed-hidden';
 
 
 
@@ -864,7 +865,7 @@ export const CommunityStore = signalStore(
      * from followed people (same country and topic as the feed); later
      * pages skip posts already shown. Latest and other feeds pass through.
      */
-    const forYouOrder = async (posts: CommunityPost[], firstPage: boolean): Promise<CommunityPost[]> => {
+    const rankedPage = async (posts: CommunityPost[], firstPage: boolean): Promise<CommunityPost[]> => {
       if (!forYouActive()) return posts;
       try {
         const followingIds = await cachedFollowingIds();
@@ -896,6 +897,24 @@ export const CommunityStore = signalStore(
         return posts;
       }
     };
+
+    /**
+     * What the member hid (feed-hidden.ts), on RondConnect's Home and
+     * Trending only: people everywhere there, topics in For you only.
+     * Read from the profile already loaded at sign-in: no extra reads.
+     */
+    const withoutHiddenPosts = (posts: CommunityPost[]): CommunityPost[] => {
+      const user = authService.user();
+      const mode = store.feedMode();
+      if (!user?.id || scope.organizationId() || scope.communityId() || (mode !== 'home' && mode !== 'trending')) return posts;
+      const people = new Set(cleanHidden(user.feedHiddenPeople).map((entry) => entry.id));
+      const topics = new Set(forYouActive() ? cleanHidden(user.feedHiddenTopics).map((entry) => entry.id) : []);
+      return people.size || topics.size ? filterHidden(posts, people, topics) : posts;
+    };
+
+    /** A page as shown: For you order when it applies, without hidden posts. */
+    const forYouOrder = async (posts: CommunityPost[], firstPage: boolean): Promise<CommunityPost[]> =>
+      withoutHiddenPosts(await rankedPage(posts, firstPage));
 
     const currentFeedKey = (): string =>
       [
@@ -2913,6 +2932,28 @@ const selectFeedMode =
     // FEED COUNTRY (network plan 1b)
     // ========================================================
 
+    /**
+     * Hide a person's posts ("Hide posts from …") or a topic ("Not
+     * interested in …", For you only) on the member's profile. The posts
+     * leave the feed at once. Returns whether it saved.
+     */
+    const hideFromFeed =
+      async (kind: 'person' | 'topic', entry: HiddenEntry): Promise<boolean> => {
+        const field = kind === 'person' ? 'feedHiddenPeople' : 'feedHiddenTopics';
+        const saved = await authService.saveFeedHidden(field, withHidden(cleanHidden(authService.user()?.[field]), entry));
+        if (saved) patchState(store, { posts: withoutHiddenPosts(store.posts()) });
+        return saved;
+      };
+
+    /** Show a hidden person's posts or a topic again. Reloads the feed. */
+    const showInFeedAgain =
+      async (kind: 'person' | 'topic', id: string): Promise<void> => {
+        const field = kind === 'person' ? 'feedHiddenPeople' : 'feedHiddenTopics';
+        if (await authService.saveFeedHidden(field, withoutHidden(cleanHidden(authService.user()?.[field]), id))) {
+          await loadInitialData();
+        }
+      };
+
     /** Home's For you or Latest tab. Reloads the feed. */
     const setHomeView =
       async (homeView: 'for-you' | 'latest'): Promise<void> => {
@@ -3087,6 +3128,8 @@ const selectFeedMode =
       setFeedCountry,
       setHomeView,
       forYouActive,
+      hideFromFeed,
+      showInFeedAgain,
       markPostSeen: (postId: string | undefined) => forYou.markSeen(postId),
 
       createPost,

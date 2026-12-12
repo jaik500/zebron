@@ -15,6 +15,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
+import { MatSnackBar } from '@angular/material/snack-bar';
 import { MatTooltipModule } from '@angular/material/tooltip';
 
 import { CommunityPost } from '../../models/community-post.model';
@@ -25,6 +26,8 @@ import { CommunityPostActionsService } from '../../services/community-post-actio
 import { CommunityGroupService } from '../../services/community-group.service';
 
 import { AuthService } from '../../../../core/services/auth.service';
+import { CommunityScopeService } from '../../services/community-scope.service';
+import { I18nService } from '../../../../core/i18n/i18n.service';
 import { PollCardComponent } from '../../../../shared/polls/poll-card.component';
 import { PostImagesComponent } from '../post-attachments/post-images.component';
 import { PostResourceCardComponent } from '../post-attachments/post-resource-card.component';
@@ -273,6 +276,20 @@ import { PostBigTextComponent, bigTextStyle } from '../post-attachments/post-big
               <mat-icon>flag</mat-icon>
               <span>Report post</span>
             </button>
+          }
+
+          @if (canHideForMe()) {
+            <!-- For you phase 2 (feed-hidden.ts): only for this member. -->
+            <button mat-menu-item type="button" data-testid="hide-person" (click)="hideForMe('person', $event)">
+              <mat-icon>person_off</mat-icon>
+              <span>{{ 'Hide posts from {name}' | t: { name: post().author.displayName || ('this person' | t) } }}</span>
+            </button>
+            @if (post().topicId && post().topicName && communityStore.forYouActive()) {
+              <button mat-menu-item type="button" data-testid="hide-topic" (click)="hideForMe('topic', $event)">
+                <mat-icon>do_not_disturb_on</mat-icon>
+                <span>{{ 'Not interested in {topic}' | t: { topic: post().topicName } }}</span>
+              </button>
+            }
           }
 
           @if (!canModerate() && moderatesGroupOf()) {
@@ -533,6 +550,12 @@ export class CommunityPostCardComponent {
 
   private readonly authService = inject(AuthService);
 
+  private readonly scope = inject(CommunityScopeService);
+
+  private readonly snackBar = inject(MatSnackBar);
+
+  private readonly i18n = inject(I18nService);
+
   private readonly logger = inject(LoggerService);
 
   /** Posts saved on this device and not yet sent show "Waiting to send". */
@@ -540,7 +563,7 @@ export class CommunityPostCardComponent {
 
   private readonly postActions = inject(CommunityPostActionsService);
 
-  private readonly communityStore = inject(CommunityStore);
+  protected readonly communityStore = inject(CommunityStore);
 
   private readonly communityGroups = inject(CommunityGroupService);
 
@@ -853,6 +876,43 @@ export class CommunityPostCardComponent {
   moderatesGroupOf(): boolean {
     const current = this.communityGroups.current();
     return !!current && current.moderator && current.group.id === this.post().communityId;
+  }
+
+  /** Hide posts from / Not interested in: someone else's post on RondConnect's Home or Trending. */
+  canHideForMe(): boolean {
+    const mode = this.communityStore.feedMode();
+    return (
+      !!this.authService.user()?.id &&
+      !this.isAuthor() &&
+      !!this.post().authorId &&
+      !this.scope.organizationId() &&
+      !this.scope.communityId() &&
+      (mode === 'home' || mode === 'trending')
+    );
+  }
+
+  async hideForMe(kind: 'person' | 'topic', event: MouseEvent): Promise<void> {
+    event.stopPropagation();
+    const post = this.post();
+    const entry =
+      kind === 'person'
+        ? { id: post.authorId, name: post.author.displayName || '' }
+        : { id: post.topicId ?? '', name: post.topicName ?? '' };
+    if (!entry.id) return;
+    const saved = await this.communityStore.hideFromFeed(kind, entry);
+    const t = (text: string, params?: Record<string, string>) => this.i18n.t(text, params);
+    if (!saved) {
+      this.snackBar.open(t('Could not save. Try again.'), undefined, { duration: 3000 });
+      return;
+    }
+    const message =
+      kind === 'person'
+        ? t('You won’t see posts from {name} on Home.', { name: entry.name || t('this person') })
+        : t('You’ll see fewer posts about {topic} in For you.', { topic: entry.name });
+    this.snackBar
+      .open(message, t('Undo'), { duration: 6000 })
+      .onAction()
+      .subscribe(() => void this.communityStore.showInFeedAgain(kind, entry.id));
   }
 
   async hideFromGroup(event: MouseEvent): Promise<void> {

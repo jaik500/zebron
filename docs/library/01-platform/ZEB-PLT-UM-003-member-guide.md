@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.16
+version: 1.17
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -166,6 +166,11 @@ each, 100 documents, 500 MB in all).
   with those from people you follow, your communities and topics you react
   to, comment on or save higher; posts you opened come lower. It learns
   only from RondConnect, privately, and forgets after a few weeks.
+  On someone else's post, **⋯ → Hide posts from <name>** hides their posts
+  from For you, Latest and Trending, and (in For you) **⋯ → Not interested
+  in <topic>** hides that topic from For you. Both are private and have
+  **Undo**; **Hidden (n)** under the tabs lists them, tap one to show it
+  again.
 - **Posts from your country**: RondConnect shows posts from your country
   first. Change it with the country pill (globe and country name, tooltip
   **Posts from**) in the teal RondConnect bar, left of Messages (on phones,
@@ -310,5 +315,6 @@ ticket at `/support`.
 | 1.14 | 2026-12-12 | Zebron platform team (written with Claude) | §9: Posts from moved to the teal RondConnect bar; your profile's country is a choice; on phones in the bar's ⋮ menu with Communities, Find people and Settings |
 | 1.15 | 2026-12-12 | Zebron platform team (written with Claude) | §9: For you and Latest tabs on RondConnect's Home |
 | 1.16 | 2026-12-12 | Zebron platform team (written with Claude) | §9: the Posts from choice is saved on your account; the phone bar's Back shows in browser tabs too |
+| 1.17 | 2026-12-12 | Zebron platform team (written with Claude) | §9: Hide posts from a person, Not interested in a topic, the Hidden list |
 | 1.1 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |
 | 1.10 | 2026-12-07 | Zebron owner | Approved 1.7 to 1.10 ("i approve") |

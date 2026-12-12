@@ -890,6 +890,27 @@ export class AuthService {
     }
   }
 
+  /**
+   * Saves what the member hides from RondConnect's Home (feed-hidden.ts).
+   * Shown at once; put back if the write fails. Returns whether it saved.
+   */
+  async saveFeedHidden(field: 'feedHiddenPeople' | 'feedHiddenTopics', list: { id: string; name: string }[]): Promise<boolean> {
+    const uid = this.authenticatedUser()?.uid;
+    const user = this.currentUser();
+    if (!uid || user?.id !== uid) return false;
+    const before = user[field];
+    this.currentUser.set({ ...user, [field]: list });
+    try {
+      await updateDoc(doc(firestore, 'users', uid), { [field]: list });
+      return true;
+    } catch (error) {
+      const latest = this.currentUser();
+      if (latest?.id === uid) this.currentUser.set({ ...latest, [field]: before });
+      this.logger.warn('AuthService', 'Could not save what is hidden from the feed.', { userId: uid, field, reason: error instanceof Error ? error.message : String(error) });
+      return false;
+    }
+  }
+
   async saveCountry(code: CountryCode): Promise<void> {
     const uid = this.authenticatedUser()?.uid;
     if (!uid || !isCountryCode(code)) return;

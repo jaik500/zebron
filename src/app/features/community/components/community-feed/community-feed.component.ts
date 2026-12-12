@@ -9,6 +9,8 @@ import {
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
+import { cleanHidden } from '../../feed-hidden';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 
 import { ActivatedRoute, Router } from '@angular/router';
@@ -38,6 +40,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
     MatButtonModule,
     MatCardModule,
     MatIconModule,
+    MatMenuModule,
     MatProgressSpinnerModule,
     CommunityPostCardComponent,
     CommunityOutboxComponent,
@@ -72,6 +75,31 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
           }
         </div>
       }
+
+      <!-- What the member hid from Home (feed-hidden.ts): tap one to show it again. -->
+      @if (hiddenCount() > 0) {
+        <div class="-mt-2 flex justify-end px-2">
+          <button type="button" data-testid="feed-hidden" [matMenuTriggerFor]="hiddenMenu" class="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-[#032D42]">
+            <mat-icon class="!h-4 !w-4 !text-base">visibility_off</mat-icon>
+            {{ 'Hidden ({count})' | t: { count: hiddenCount() } }}
+          </button>
+        </div>
+      }
+      <mat-menu #hiddenMenu="matMenu">
+        <div class="px-4 pb-1 pt-2 text-xs text-slate-500">{{ 'Tap to show again' | t }}</div>
+        @for (person of hiddenPeople(); track person.id) {
+          <button mat-menu-item type="button" (click)="store.showInFeedAgain('person', person.id)">
+            <mat-icon>person_off</mat-icon>
+            <span>{{ person.name || ('Someone' | t) }}</span>
+          </button>
+        }
+        @for (topic of hiddenTopics(); track topic.id) {
+          <button mat-menu-item type="button" (click)="store.showInFeedAgain('topic', topic.id)">
+            <mat-icon>do_not_disturb_on</mat-icon>
+            <span>{{ topic.name || ('A topic' | t) }}</span>
+          </button>
+        }
+      </mat-menu>
 
       <!-- ============================================================
            REFRESHING: a small floating pill over the top of the feed,
@@ -384,6 +412,15 @@ export class CommunityFeedComponent {
   protected readonly showHomeTabs = computed(
     () => this.store.feedMode() === 'home' && !this.scope.organizationId() && !this.scope.communityId() && !!this.auth.user()?.id,
   );
+
+  /** Hidden people and topics, on RondConnect's Home and Trending (signed in). */
+  private readonly hiddenShown = computed(() => {
+    const mode = this.store.feedMode();
+    return (mode === 'home' || mode === 'trending') && !this.scope.organizationId() && !this.scope.communityId() && !!this.auth.user()?.id;
+  });
+  protected readonly hiddenPeople = computed(() => (this.hiddenShown() ? cleanHidden(this.auth.user()?.feedHiddenPeople) : []));
+  protected readonly hiddenTopics = computed(() => (this.hiddenShown() ? cleanHidden(this.auth.user()?.feedHiddenTopics) : []));
+  protected readonly hiddenCount = computed(() => this.hiddenPeople().length + this.hiddenTopics().length);
 
   /** "See posts from every country" (''), as in the header's Posts from menu. */
   protected chooseCountry(code: string): void {
