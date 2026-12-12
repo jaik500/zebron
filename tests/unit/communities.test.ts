@@ -85,3 +85,42 @@ describe('communities in the app', () => {
     expect(communityOrganizationIdFromUrl('/community/communities/x')).toBeNull();
   });
 });
+
+// ---------------------------------------------------------------
+// Skill endorsements (network plan 1e)
+// ---------------------------------------------------------------
+import { readSkillEndorsement, skillKey, tallyEndorsements, toggleSkill } from '../../src/app/features/community/models/skill-endorsements';
+import { newlyEndorsed } from '../../functions/src/skill-endorsements';
+
+describe('skill endorsements', () => {
+  const e = (id: string, skills: string[]) => readSkillEndorsement(id, { skills, displayName: id });
+
+  it('counts one endorsement per person per skill, for skills on the profile', () => {
+    const tally = tallyEndorsements(['Angular', 'Accounting'], [
+      e('a', ['angular', 'Angular ', 'Cooking']),
+      e('b', ['ANGULAR']),
+      e('owner', ['Accounting']),
+    ], 'owner');
+    expect(tally.get('angular')?.count).toBe(2);
+    expect(tally.get('angular')?.endorsers.map((x) => x.endorserId)).toEqual(['a', 'b']);
+    expect(tally.get('accounting')?.count).toBe(0);
+    expect(tally.has('cooking')).toBe(false);
+  });
+
+  it('endorses and takes back', () => {
+    expect(toggleSkill([], 'Angular')).toEqual(['Angular']);
+    expect(toggleSkill(['angular', 'SQL'], 'Angular ')).toEqual(['SQL']);
+    expect(toggleSkill(Array.from({ length: 50 }, (_, i) => `s${i}`), 'new')).toHaveLength(50);
+    expect(skillKey('  Project   Management ')).toBe('project management');
+  });
+
+  it('reads documents safely', () => {
+    expect(readSkillEndorsement('x', { skills: ['a', 3], displayName: '' })).toEqual({ endorserId: 'x', skills: ['a'], displayName: 'Member', photoUrl: '' });
+  });
+
+  it('notifies only about newly endorsed skills', () => {
+    expect(newlyEndorsed(['Angular'], ['angular', 'SQL', 'sql'])).toEqual(['SQL']);
+    expect(newlyEndorsed(undefined, ['Go'])).toEqual(['Go']);
+    expect(newlyEndorsed(['Go'], [])).toEqual([]);
+  });
+});

@@ -2467,6 +2467,16 @@ allow delete: if isAuthenticated()
 + "_"
 + resource.data.get("followingId", "");
 }
+match /communityProfiles/{userId}/endorsements/{endorserId} {
+allow read: if isAuthenticated();
+allow create, update: if isCurrentUser(endorserId) && userId != endorserId
+&& request.resource.data.keys().hasOnly(["skills", "displayName", "photoUrl", "updatedAt"])
+&& isShortList(request.resource.data.skills, 50)
+&& isText(request.resource.data.displayName, 1, 120)
+&& isText(request.resource.data.get("photoUrl", ""), 0, 1000)
+&& request.resource.data.updatedAt == request.time;
+allow delete: if isCurrentUser(endorserId);
+}
 match /communities/{communityId} {
 allow read: if isAuthenticated();
 }

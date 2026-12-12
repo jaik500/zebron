@@ -8,6 +8,10 @@ import { I18nService } from '../../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 import { LocalizationService } from '../../../../core/services/localization.service';
 import { CommunityUser } from '../../models/community-user.model';
+import { SkillEndorsement, skillKey, tallyEndorsements, toggleSkill } from '../../models/skill-endorsements';
+import { SkillEndorsementService } from '../../services/skill-endorsement.service';
+import { AuthService } from '../../../../core/services/auth.service';
+import { HotToastService } from '@ngxpert/hot-toast';
 import {
   LANGUAGE_LEVEL_LABELS,
   OPEN_TO_LABELS,
@@ -146,11 +150,44 @@ interface ShownCertificate {
     @if (profile().skills.length) {
       <section class="mt-4 border-t border-gray-200 pt-3" aria-labelledby="pp-skills">
         <h2 id="pp-skills" class="text-base font-semibold text-[#032D42]">{{ 'Skills' | t }}</h2>
+        <!-- Endorsements (network plan 1e): the count, who, and Endorse for other members. -->
         <ul class="mt-2 flex flex-wrap gap-2">
           @for (skill of profile().skills; track skill) {
-            <li class="rounded-full bg-[#E5F4F4] px-3 py-1 text-sm font-semibold text-[#032D42]">{{ skill }}</li>
+            <li class="inline-flex items-center overflow-hidden rounded-full bg-[#E5F4F4] text-sm font-semibold text-[#032D42]">
+              <span class="py-1 pl-3" [class.pr-3]="!countOf(skill) && !canEndorse()">{{ skill }}</span>
+              @if (countOf(skill)) {
+                <button type="button" class="ml-1.5 rounded-full bg-white/70 px-1.5 text-xs font-bold text-[#007979] hover:bg-white"
+                  [class.mr-2]="!canEndorse()"
+                  [attr.aria-expanded]="shownSkill() === skill"
+                  [attr.aria-label]="(countOf(skill) === 1 ? '{n} endorsement for {skill}' : '{n} endorsements for {skill}') | t: { n: countOf(skill), skill: skill }"
+                  (click)="shownSkill.set(shownSkill() === skill ? null : skill)">{{ countOf(skill) }}</button>
+              }
+              @if (canEndorse()) {
+                <button type="button" class="ml-1.5 flex h-full items-center border-l border-[#C9E5E5] px-2 py-1 hover:bg-[#D3ECEC] disabled:opacity-50"
+                  [disabled]="saving()"
+                  [attr.aria-pressed]="endorsedByMe(skill)"
+                  [attr.aria-label]="(endorsedByMe(skill) ? 'Take back your endorsement of {skill}' : 'Endorse {skill}') | t: { skill: skill }"
+                  [title]="(endorsedByMe(skill) ? 'Endorsed' : 'Endorse') | t"
+                  (click)="toggleEndorsement(skill)">
+                  <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-base" [class]="endorsedByMe(skill) ? 'text-[#007979]' : ''">{{ endorsedByMe(skill) ? 'check_circle' : 'add' }}</mat-icon>
+                </button>
+              }
+            </li>
           }
         </ul>
+        @if (shownSkill(); as skill) {
+          <div class="mt-2 rounded-xl bg-[#F6FAFA] px-3 py-2 text-sm">
+            <p class="font-semibold text-[#032D42]">{{ 'Endorsed for {skill} by' | t: { skill: skill } }}</p>
+            <ul class="mt-1 flex flex-wrap gap-x-3 gap-y-1">
+              @for (person of endorsersOf(skill); track person.endorserId) {
+                <li><a class="text-[#007979] hover:underline" [routerLink]="['/community/users', person.endorserId]">{{ person.displayName }}</a></li>
+              }
+            </ul>
+          </div>
+        }
+        @if (canEndorse() && !endorsements().length) {
+          <p class="mt-2 text-xs text-gray-500">{{ 'Know their work? Endorse a skill with +.' | t }}</p>
+        }
       </section>
     }
 
@@ -199,6 +236,7 @@ interface ShownCertificate {
 export class ProfessionalSectionsComponent {
   private readonly localization = inject(LocalizationService);
   private readonly i18n = inject(I18nService);
+  private readonly toast = inject(HotToastService);
 
   readonly user = input.required<CommunityUser>();
   /** The signed-in member is looking at their own profile. */
@@ -215,6 +253,19 @@ export class ProfessionalSectionsComponent {
   protected readonly nextStep = computed(() => this.completeness().steps.find((step) => !step.done) ?? null);
   protected readonly certificates = signal<ShownCertificate[]>([]);
 
+  // Skill endorsements (network plan 1e)
+  private readonly endorsementService = inject(SkillEndorsementService);
+  private readonly auth = inject(AuthService);
+  protected readonly endorsements = signal<SkillEndorsement[]>([]);
+  protected readonly shownSkill = signal<string | null>(null);
+  protected readonly saving = signal(false);
+  private readonly tally = computed(() => tallyEndorsements(this.profile().skills, this.endorsements(), this.user().id));
+  private readonly viewerId = computed(() => this.auth.user()?.id ?? '');
+  /** Signed in, and not the member's own profile. */
+  protected readonly canEndorse = computed(() => !this.own() && !!this.viewerId() && this.viewerId() !== this.user().id);
+  private readonly mySkills = computed(() =>
+    this.endorsements().find((e) => e.endorserId === this.viewerId())?.skills ?? []);
+
   private readonly locale = computed(() => (this.localization.language()?.startsWith('en') ? 'en-US' : 'fr-FR'));
 
   constructor() {
@@ -222,6 +273,48 @@ export class ProfessionalSectionsComponent {
       const user = this.user();
       untracked(() => void this.loadCertificates(user.id, user.professional?.credentials ?? []));
     });
+    effect(() => {
+      const userId = this.user().id;
+      untracked(() => void this.loadEndorsements(userId));
+    });
+  }
+
+  private async loadEndorsements(userId: string): Promise<void> {
+    this.shownSkill.set(null);
+    try {
+      const list = await this.endorsementService.list(userId);
+      if (this.user().id === userId) this.endorsements.set(list);
+    } catch {
+      this.endorsements.set([]);
+    }
+  }
+
+  protected countOf(skill: string): number {
+    return this.tally().get(skillKey(skill))?.count ?? 0;
+  }
+
+  protected endorsersOf(skill: string): SkillEndorsement[] {
+    return this.tally().get(skillKey(skill))?.endorsers ?? [];
+  }
+
+  protected endorsedByMe(skill: string): boolean {
+    const key = skillKey(skill);
+    return this.mySkills().some((s) => skillKey(s) === key);
+  }
+
+  /** Endorse a skill, or take the endorsement back. */
+  protected async toggleEndorsement(skill: string): Promise<void> {
+    const userId = this.user().id;
+    const skills = toggleSkill(this.mySkills(), skill);
+    this.saving.set(true);
+    try {
+      await this.endorsementService.save(userId, skills);
+      await this.loadEndorsements(userId);
+    } catch {
+      this.toast.error(this.i18n.t('Your endorsement could not be saved. Please try again.'));
+    } finally {
+      this.saving.set(false);
+    }
   }
 
   /**

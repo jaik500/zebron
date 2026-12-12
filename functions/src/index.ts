@@ -2905,6 +2905,9 @@ export {
   saveCommunity,
   seedCommunities,
 } from "./communities";
+
+// Skill endorsements (network plan 1e).
+export {notifyOnSkillEndorsement} from "./skill-endorsements";
 export {acceptPolicies, publishPolicyVersion, setPolicyRequired} from "./policies";
 export {
   deletePartnershipAgreement,

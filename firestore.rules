@@ -3401,6 +3401,19 @@ service cloud.firestore {
           + resource.data.get("followingId", "");
     }
 
+    // Skill endorsements (network plan 1e): one document per endorser on a
+    // member's profile, written by that endorser only, never on their own.
+    match /communityProfiles/{userId}/endorsements/{endorserId} {
+      allow read: if isAuthenticated();
+      allow create, update: if isCurrentUser(endorserId) && userId != endorserId
+        && request.resource.data.keys().hasOnly(["skills", "displayName", "photoUrl", "updatedAt"])
+        && isShortList(request.resource.data.skills, 50)
+        && isText(request.resource.data.displayName, 1, 120)
+        && isText(request.resource.data.get("photoUrl", ""), 0, 1000)
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if isCurrentUser(endorserId);
+    }
+
     // Joinable communities (network plan 1d): read by members; changed only
     // by Zebron's server (functions/src/communities.ts).
     match /communities/{communityId} {

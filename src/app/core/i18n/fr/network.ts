@@ -170,4 +170,14 @@ export const FR_NETWORK: Readonly<Record<string, string>> = {
   'Community Standards': 'Règles de la communauté',
   'Questions about these standards?': 'Des questions sur ces règles ?',
   'Contact Zebron': 'Contacter Zebron',
+  // Skill endorsements (network plan 1e)
+  '{n} endorsement for {skill}': '{n} recommandation pour {skill}',
+  '{n} endorsements for {skill}': '{n} recommandations pour {skill}',
+  'Endorse {skill}': 'Recommander {skill}',
+  'Take back your endorsement of {skill}': 'Retirer votre recommandation de {skill}',
+  'Endorse': 'Recommander',
+  'Endorsed': 'Recommandée',
+  'Endorsed for {skill} by': 'Recommandé pour {skill} par',
+  'Know their work? Endorse a skill with +.': 'Vous connaissez son travail ? Recommandez une compétence avec +.',
+  'Your endorsement could not be saved. Please try again.': 'Votre recommandation n’a pas pu être enregistrée. Veuillez réessayer.',
 };
