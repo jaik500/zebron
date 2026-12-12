@@ -48,8 +48,8 @@ function readView(): 'grid' | 'list' {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FormsModule, NgClass, NgTemplateOutlet, RouterLink, MatButtonModule, MatIconModule, MatMenuModule, MatProgressSpinnerModule, TranslatePipe],
   template: `
-    <!-- pt-16 / lg:pt-14: below Zebron's fixed top bar, which hid the breadcrumb and the title. -->
-    <div class="min-h-screen bg-[#F7FAFA] pt-16 lg:pt-14">
+    <!-- pt-16: below Zebron's fixed top bar, which hid the breadcrumb and the title. -->
+    <div class="min-h-screen bg-[#F7FAFA] pt-16">
       <!-- Compact teal header, like Zebron's other pages: breadcrumb (the h1),
            search, filters and the grid or list switch. Wraps on phones. -->
       <header class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">

@@ -54,7 +54,7 @@ const EMPTY: BoardFilters = { q: '', location: '', category: '', type: '', arran
   providers: [ListFilter],
   imports: [RouterLink, MatIconModule, SaveJobButtonComponent, TranslatePipe, ...LIST_FILTER],
   template: `
-    <main class="min-h-screen overflow-x-clip bg-gray-50 mt-16 lg:mt-14">
+    <main class="min-h-screen overflow-x-clip bg-gray-50 mt-16">
       <!-- Search and filters stay in view below the universal header (fixed; h-14, 56 px). -->
       <div class="sticky top-14 z-40 shadow-sm">
       <!-- Search band under the universal header -->
