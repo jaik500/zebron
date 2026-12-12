@@ -1,16 +1,28 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  DestroyRef,
   OnInit,
   computed,
   inject,
+  signal,
   ViewEncapsulation,
 } from '@angular/core';
 
 import {
+  ActivatedRoute,
   Router,
   RouterLink,
 } from '@angular/router';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { HotToastService } from '@ngxpert/hot-toast';
+
+import {
+  CommunityGroupHeaderComponent,
+  CommunityGroupTab,
+} from '../../components/community-group-header/community-group-header.component';
+import { CommunityGroupService } from '../../services/community-group.service';
+import { I18nService } from '../../../../core/i18n/i18n.service';
 
 import {
   MatButtonModule,
@@ -106,6 +118,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
   imports: [
     RouterLink,
+    CommunityGroupHeaderComponent,
 
     MatButtonModule,
     MatCardModule,
@@ -707,6 +720,20 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
             </mat-menu>
 
 
+            <!-- COMMUNITIES MEMBERS JOIN (/community/communities, plan 1d) -->
+
+            @if (!isOrganizationCommunity()) {
+              <a
+                mat-icon-button
+                routerLink="/community/communities"
+                [attr.aria-label]="'Communities' | t"
+                [matTooltip]="'Communities' | t"
+                class="!text-white hover:!bg-white/10"
+              >
+                <mat-icon>groups</mat-icon>
+              </a>
+            }
+
             <!-- PEOPLE DIRECTORY (/community/people) -->
 
             <a
@@ -863,7 +890,14 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
               class="min-w-0"
             >
 
+              <!-- A joinable community's page (network plan 1d): its header and
+                   tabs; members post, the feed shows its posts only. -->
+              @if (groupPage) {
+                <app-community-group-header [(tab)]="groupTab" />
+              }
+
               <!-- COMPOSER -->
+              @if (!groupPage || (groups.current()?.status === 'member' && groupTab() === 'posts')) {
 
               <mat-card
                 class="mb-5
@@ -970,6 +1004,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
                 </div>
 
               </mat-card>
+              }
 
 
               <!-- ==================================================
@@ -1025,7 +1060,9 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
               <!-- COMMUNITY FEED -->
 
-              <app-community-feed />
+              @if (!groupPage || groupTab() === 'posts') {
+                <app-community-feed />
+              }
 
             </section>
 
@@ -1204,6 +1241,29 @@ export class CommunityHomeComponent
   private readonly communityScope =
     inject(CommunityScopeService);
 
+  /** Joinable communities (network plan 1d). */
+  protected readonly groups =
+    inject(CommunityGroupService);
+
+  private readonly route =
+    inject(ActivatedRoute);
+
+  private readonly destroyRef =
+    inject(DestroyRef);
+
+  private readonly toastService =
+    inject(HotToastService);
+
+  private readonly i18nService =
+    inject(I18nService);
+
+  /** This page is a community's page (/community/communities/:communityId). */
+  protected readonly groupPage =
+    !!this.communityScope.communityId();
+
+  protected readonly groupTab =
+    signal<CommunityGroupTab>('posts');
+
   /** Settings gear: platform admins, or organization managers+ in their community. */
   canModerateCommunity(): boolean {
     return this.communityModeration.canModerate();
@@ -1212,6 +1272,10 @@ export class CommunityHomeComponent
   /** The public Community is called RondConnect; an organization's stays "Community". */
   communityName(): string {
     return this.communityScope.isOrganizationCommunity() ? 'Community' : 'RondConnect';
+  }
+
+  isOrganizationCommunity(): boolean {
+    return this.communityScope.isOrganizationCommunity();
   }
 
   communityTopicsRoute(): string[] {
@@ -1305,7 +1369,16 @@ export class CommunityHomeComponent
 
   ngOnInit(): void {
 
-    void this.store.loadInitialData();
+    if (this.groupPage) {
+      // One page for every community: open the one in the address, again
+      // when it changes, then load its feed.
+      this.route.paramMap
+        .pipe(takeUntilDestroyed(this.destroyRef))
+        .subscribe((params) => void this.openGroup(params.get('communityId') ?? ''));
+      this.destroyRef.onDestroy(() => this.groups.current.set(null));
+    } else {
+      void this.store.loadInitialData();
+    }
 
 
     this.openSharedContent();
@@ -1323,6 +1396,19 @@ export class CommunityHomeComponent
     this.pageTitleService.setTitle(
       this.communityName(),
     );
+  }
+
+
+  private async openGroup(communityId: string): Promise<void> {
+    this.groupTab.set('posts');
+    const current = await this.groups.open(communityId).catch(() => null);
+    if (!current) {
+      this.toastService.error(this.i18nService.t('This community does not exist.'));
+      void this.router.navigate(['/community/communities']);
+      return;
+    }
+    this.pageTitleService.setTitle(current.group.name);
+    await this.store.loadInitialData();
   }
 
 

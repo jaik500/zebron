@@ -17,3 +17,14 @@ export function communityOrganizationIdFromUrl(url: string | null | undefined): 
     return match[1];
   }
 }
+
+/**
+ * Extracts a joinable community (network plan 1d) from a public Community URL.
+ *
+ *   /community/communities/cameroon-entrepreneurs  -> "cameroon-entrepreneurs"
+ *   /community/communities, /community             -> null
+ */
+export function communityGroupIdFromUrl(url: string | null | undefined): string | null {
+  const match = /^\/community\/communities\/([a-z0-9-]{1,64})(?:[/?#]|$)/.exec(url ?? '');
+  return match ? match[1] : null;
+}

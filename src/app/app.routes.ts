@@ -821,6 +821,30 @@ export const routes: Routes = [
         loadComponent: () => import('./features/community/pages/community-people/community-people.component').then((m) => m.CommunityPeopleComponent),
     },
     { path: 'community/members', redirectTo: '/community/people', pathMatch: 'full' },
+    // -----------------------------------------------------
+    // COMMUNITIES MEMBERS JOIN (network plan step 1d)
+    // -----------------------------------------------------
+    {
+        path: 'community/communities',
+        canActivate: [authGuard, featureGuard, policyGuard('rondconnect')],
+        data: {
+            featureKey: 'community',
+            title: 'Zebron | Communities',
+            header: 'RondConnect',
+        },
+        loadComponent: () => import('./features/community/pages/community-groups/community-groups.component').then((m) => m.CommunityGroupsComponent),
+    },
+    {
+        // A community's page: the RondConnect page with its header and feed
+        // (CommunityScopeService.communityId reads the id from the address).
+        path: 'community/communities/:communityId',
+        canActivate: [authGuard, featureGuard, policyGuard('rondconnect')],
+        data: {
+            featureKey: 'community',
+            title: 'Zebron | Community',
+        },
+        loadComponent: () => import('./features/community/pages/community-home/community-home.component').then((m) => m.CommunityHomeComponent),
+    },
     {
         // The RondConnect Community Standards (ZEB-RCN-POL-001). Public, so
         // people can read them before accepting them.

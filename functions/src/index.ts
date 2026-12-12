@@ -2895,6 +2895,16 @@ export {
   setNetworkRestriction,
   syncPeopleDirectory,
 } from "./people-directory";
+
+// Joinable communities (network plan 1d).
+export {
+  joinCommunity,
+  leaveCommunity,
+  manageCommunityMember,
+  moderateCommunityGroupPost,
+  saveCommunity,
+  seedCommunities,
+} from "./communities";
 export {acceptPolicies, publishPolicyVersion, setPolicyRequired} from "./policies";
 export {
   deletePartnershipAgreement,

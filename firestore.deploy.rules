@@ -2018,6 +2018,8 @@ return isAuthenticated()
 "images",
 "resource",
 "textStyle",
+"communityId",
+"communityName",
 "createdAt",
 "updatedAt"
 ])
@@ -2045,6 +2047,8 @@ data.pollId is string
 && data.createdAt == request.time
 && (organizationId == null || organizationId is string)
 && (!("country" in data) || (organizationId == null && data.country is string && data.country.matches('[A-Z]{2}')))
+&& (!("communityId" in data) || (organizationId == null && isText(data.get("communityName", ""), 1, 80)
+&& get(/databases/$(database)/documents/communityMembers/$(data.communityId + "_" + request.auth.uid)).data.status == "member"))
 && canSeeCommunityScope(organizationId);
 }
 function isAuthorEditingPost() {
@@ -2462,6 +2466,12 @@ allow delete: if isAuthenticated()
 && followId == request.auth.uid
 + "_"
 + resource.data.get("followingId", "");
+}
+match /communities/{communityId} {
+allow read: if isAuthenticated();
+}
+match /communityMembers/{memberId} {
+allow read: if isAuthenticated();
 }
 function isValidCommunityTopic(data) {
 return isText(data.name, 1, 80)

@@ -8,6 +8,7 @@ import { FR_APPOINTMENTS } from './appointments';
 import { FR_APPS } from './apps';
 import { FR_BLOG } from './blog';
 import { FR_COMMON } from './common';
+import { FR_COMMUNITIES } from './communities';
 import { FR_COURSES } from './courses';
 import { FR_DOCUMENTS } from './documents';
 import { FR_MAILBOX } from './mailbox';
@@ -25,6 +26,7 @@ export const FRENCH: Readonly<Record<string, string>> = {
   ...FR_APPS,
   ...FR_BLOG,
   ...FR_COMMON,
+  ...FR_COMMUNITIES,
   ...FR_COURSES,
   ...FR_DOCUMENTS,
   ...FR_MAILBOX,

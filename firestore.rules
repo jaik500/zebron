@@ -2846,6 +2846,8 @@ service cloud.firestore {
             "images",
             "resource",
             "textStyle",
+            "communityId",
+            "communityName",
             "createdAt",
             "updatedAt"
           ])
@@ -2874,6 +2876,9 @@ service cloud.firestore {
           && (organizationId == null || organizationId is string)
           // Network plan 1b: public posts carry a Zebron country code.
           && (!("country" in data) || (organizationId == null && data.country is string && data.country.matches('[A-Z]{2}')))
+          // Network plan 1d: a post in a joinable community, by one of its members.
+          && (!("communityId" in data) || (organizationId == null && isText(data.get("communityName", ""), 1, 80)
+            && get(/databases/$(database)/documents/communityMembers/$(data.communityId + "_" + request.auth.uid)).data.status == "member"))
           && canSeeCommunityScope(organizationId);
       }
 
@@ -3394,6 +3399,15 @@ service cloud.firestore {
         && followId == request.auth.uid
           + "_"
           + resource.data.get("followingId", "");
+    }
+
+    // Joinable communities (network plan 1d): read by members; changed only
+    // by Zebron's server (functions/src/communities.ts).
+    match /communities/{communityId} {
+      allow read: if isAuthenticated();
+    }
+    match /communityMembers/{memberId} {
+      allow read: if isAuthenticated();
     }
 
     // ============================================================

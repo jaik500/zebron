@@ -32,6 +32,7 @@ import {
   CommunityPostResource,
 } from '../models/community-post.model';
 import { MAX_POST_IMAGES, cleanResource } from '../components/post-attachments/post-attachments';
+import { CommunityGroupService } from './community-group.service';
 
 import {
   CommunitySortMode,
@@ -224,6 +225,9 @@ export class CommunityPostService {
   private readonly countryService =
     inject(CountryService);
 
+  private readonly communityGroups =
+    inject(CommunityGroupService);
+
   /**
    * The country the public feed shows (network plan 1b): null until the
    * member picks one, which means the visitor's country; '' means every
@@ -234,7 +238,8 @@ export class CommunityPostService {
 
   readonly feedCountry =
     computed<CountryCode | ''>(() => {
-      if (this.scope.organizationId()) return '';
+      // A community's feed (network plan 1d) shows every country.
+      if (this.scope.organizationId() || this.scope.communityId()) return '';
       const choice = this.feedCountryChoice();
       return choice === null ? this.countryService.country() : choice;
     });
@@ -384,10 +389,20 @@ export class CommunityPostService {
 
 
       // --------------------------------------------------------
-      // FOLLOWING FEED
+      // JOINABLE COMMUNITY (network plan 1d): only its posts.
       // --------------------------------------------------------
 
-      if (authorIds.length > 0) {
+      const communityId = this.scope.communityId();
+      if (communityId) {
+        baseConstraints.push(where('communityId', '==', communityId));
+      }
+
+
+      // --------------------------------------------------------
+      // FOLLOWING FEED (not inside a community)
+      // --------------------------------------------------------
+
+      if (authorIds.length > 0 && !communityId) {
 
         return await this.getPostsForAuthors(
           baseConstraints,
@@ -1550,6 +1565,14 @@ private findDocumentSnapshot(
     return doc(this.postsCollection).id;
   }
 
+  /** The community a new post belongs to, when posted on its page. */
+  private postCommunity(): { communityId: string; communityName: string } | Record<string, never> {
+    const communityId = this.scope.communityId();
+    const current = this.communityGroups.current();
+    if (!communityId || this.scope.organizationId() || current?.group.id !== communityId) return {};
+    return { communityId, communityName: current.group.name.slice(0, 80) };
+  }
+
   async createPost(
     input: CreateCommunityPostInput,
   ): Promise<string> {
@@ -1862,6 +1885,10 @@ private findDocumentSnapshot(
       ...(this.scope.organizationId()
         ? {}
         : { country: postCountry(input.author.currentCountry, this.countryService.country()) }),
+
+      // Posted on a community's page (network plan 1d): it belongs to that
+      // community (firestore.rules checks the author is a member).
+      ...(this.postCommunity()),
 
       ...(input.pollId
         ? { pollId: input.pollId }

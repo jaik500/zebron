@@ -22,6 +22,7 @@ import { CommunityFollowStore } from '../../store/community-follow.store';
 import { CommunityStore } from '../../store/community.store';
 import { CommunityPostDialogMode } from '../community-post-dialog/community-post-dialog.component';
 import { CommunityPostActionsService } from '../../services/community-post-actions.service';
+import { CommunityGroupService } from '../../services/community-group.service';
 
 import { AuthService } from '../../../../core/services/auth.service';
 import { PollCardComponent } from '../../../../shared/polls/poll-card.component';
@@ -123,6 +124,20 @@ import { PostBigTextComponent, bigTextStyle } from '../post-attachments/post-big
             class="mt-0.5 flex flex-wrap items-center gap-1.5
                    text-xs text-slate-500"
           >
+            <!-- Posted in a joinable community (network plan 1d) -->
+            @if (post().communityId && post().communityName && !onGroupPage(post().communityId)) {
+              <a
+                class="inline-flex items-center gap-0.5 font-semibold text-[#032D42] hover:underline"
+                [routerLink]="['/community/communities', post().communityId]"
+                (click)="$event.stopPropagation()"
+              >
+                <mat-icon aria-hidden="true" class="!h-3.5 !w-3.5 !text-[14px]">groups</mat-icon>
+                {{ post().communityName }}
+              </a>
+
+              <span aria-hidden="true"> • </span>
+            }
+
             @if (post().topicName) {
               <button
                 type="button"
@@ -257,6 +272,14 @@ import { PostBigTextComponent, bigTextStyle } from '../post-attachments/post-big
             <button mat-menu-item type="button" (click)="runAction('report', $event)">
               <mat-icon>flag</mat-icon>
               <span>Report post</span>
+            </button>
+          }
+
+          @if (!canModerate() && moderatesGroupOf()) {
+            <!-- The moderators of the post's joinable community (network plan 1d) -->
+            <button mat-menu-item type="button" (click)="hideFromGroup($event)">
+              <mat-icon>visibility_off</mat-icon>
+              <span>{{ 'Hide from the community' | t }}</span>
             </button>
           }
 
@@ -518,6 +541,8 @@ export class CommunityPostCardComponent {
   private readonly postActions = inject(CommunityPostActionsService);
 
   private readonly communityStore = inject(CommunityStore);
+
+  private readonly communityGroups = inject(CommunityGroupService);
 
   // ============================================================
   // INPUTS
@@ -817,6 +842,27 @@ export class CommunityPostCardComponent {
 
   canModerate(): boolean {
     return this.postActions.canModerate();
+  }
+
+  /** On this community's own page the community link is left out. */
+  onGroupPage(communityId: string | undefined): boolean {
+    return !!communityId && this.communityGroups.current()?.group.id === communityId;
+  }
+
+  /** The viewer moderates the community the post is in (its page is open). */
+  moderatesGroupOf(): boolean {
+    const current = this.communityGroups.current();
+    return !!current && current.moderator && current.group.id === this.post().communityId;
+  }
+
+  async hideFromGroup(event: MouseEvent): Promise<void> {
+    event.stopPropagation();
+    try {
+      await this.communityGroups.moderatePost(this.post().id, true);
+      this.communityStore.removePost(this.post().id);
+    } catch (error) {
+      this.logger.error('CommunityPostCard', 'Could not hide the post from the community.', error);
+    }
   }
 
   async runAction(mode: CommunityPostDialogMode, event: MouseEvent): Promise<void> {

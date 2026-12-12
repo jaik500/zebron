@@ -828,6 +828,7 @@ export const CommunityStore = signalStore(
     const currentFeedKey = (): string =>
       [
         scope.organizationId() ?? 'public',
+        scope.communityId() ?? '',
         authService.user()?.id ?? '',
         store.feedMode(),
         store.sortMode(),
@@ -871,8 +872,12 @@ export const CommunityStore = signalStore(
 
         try {
 
+          // A community's page (network plan 1d) shows its own posts:
+          // Following and Saved apply to the whole Community.
           const currentFeedMode =
-            store.feedMode();
+            scope.communityId() && (store.feedMode() === 'following' || store.feedMode() === 'saved')
+              ? 'home'
+              : store.feedMode();
 
           const currentSortMode =
             currentFeedMode === 'trending'
@@ -1106,8 +1111,12 @@ export const CommunityStore = signalStore(
 
         try {
 
+          // A community's page (network plan 1d) shows its own posts:
+          // Following and Saved apply to the whole Community.
           const currentFeedMode =
-            store.feedMode();
+            scope.communityId() && (store.feedMode() === 'following' || store.feedMode() === 'saved')
+              ? 'home'
+              : store.feedMode();
 
           const currentSortMode =
             currentFeedMode === 'trending'
@@ -1294,8 +1303,12 @@ export const CommunityStore = signalStore(
 
         try {
 
+          // A community's page (network plan 1d) shows its own posts:
+          // Following and Saved apply to the whole Community.
           const currentFeedMode =
-            store.feedMode();
+            scope.communityId() && (store.feedMode() === 'following' || store.feedMode() === 'saved')
+              ? 'home'
+              : store.feedMode();
 
           // --------------------------------------------------------
           // SAVED

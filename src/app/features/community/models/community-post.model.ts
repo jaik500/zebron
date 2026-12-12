@@ -183,6 +183,13 @@ trendingScore?: number;
    */
   country?: string;
 
+  /**
+   * Posted in a joinable community (network plan 1d): communities/{id} and
+   * its name when posted. Such posts also show in the public feed.
+   */
+  communityId?: string;
+  communityName?: string;
+
   /** A poll attached to the post (polls/{pollId}). */
   pollId?: string;
 

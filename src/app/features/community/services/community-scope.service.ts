@@ -1,9 +1,9 @@
 import { Injectable, inject } from '@angular/core';
 import { Router } from '@angular/router';
 
-import { communityOrganizationIdFromUrl } from './community-scope.util';
+import { communityGroupIdFromUrl, communityOrganizationIdFromUrl } from './community-scope.util';
 
-export { communityOrganizationIdFromUrl };
+export { communityGroupIdFromUrl, communityOrganizationIdFromUrl };
 
 /**
  * Which Community the user is in.
@@ -24,12 +24,23 @@ export class CommunityScopeService {
   private readonly router = inject(Router);
 
   organizationId(): string | null {
+    return communityOrganizationIdFromUrl(this.url());
+  }
+
+  /**
+   * The joinable community being viewed (/community/communities/:id, network
+   * plan 1d), inside the public Community; null elsewhere. Its feed shows
+   * only its posts, and new posts there belong to it.
+   */
+  communityId(): string | null {
+    return communityGroupIdFromUrl(this.url());
+  }
+
+  private url(): string {
     const navigation = this.router.getCurrentNavigation();
-    const url = navigation?.finalUrl
+    return navigation?.finalUrl
       ? this.router.serializeUrl(navigation.finalUrl)
       : this.router.url;
-
-    return communityOrganizationIdFromUrl(url);
   }
 
   isOrganizationCommunity(): boolean {
