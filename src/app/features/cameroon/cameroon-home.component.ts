@@ -1,4 +1,4 @@
-import { Component, DOCUMENT, afterNextRender, computed, effect, inject, signal } from '@angular/core';
+import { Component, DOCUMENT, DestroyRef, afterNextRender, computed, effect, inject, signal } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { BlogPost, inReaderLanguage } from '../blog/blog.model';
@@ -133,6 +133,31 @@ const NAV: { id: string; label: TextKey }[] = [
           </div>
           <h1 class="mt-5 max-w-3xl text-3xl font-black leading-tight sm:text-5xl">{{ t().heroTitle }}</h1>
           <p class="mt-5 max-w-2xl text-base leading-relaxed text-white/80 sm:text-lg">{{ t().heroText }}</p>
+
+          <!-- Search: everything public on Zebron (/search), as on the home page. -->
+          <form
+            role="search"
+            (submit)="search($event, cmSearchBox.value)"
+            class="mt-8 flex max-w-2xl items-center gap-2 rounded-2xl bg-white p-1.5 shadow-xl shadow-black/20 ring-1 ring-white/10 focus-within:ring-4 focus-within:ring-[#12BFC3]/40"
+          >
+            <mat-icon aria-hidden="true" class="ml-2 shrink-0 !h-5 !w-5 !text-[20px] text-gray-400">search</mat-icon>
+            <label for="cm-search" class="sr-only">{{ t().searchLabel }}</label>
+            <input
+              #cmSearchBox
+              id="cm-search"
+              type="search"
+              autocomplete="off"
+              [placeholder]="t().searchTry + ' « ' + example() + ' »'"
+              class="min-w-0 flex-1 bg-transparent py-2 text-base text-[#032D42] placeholder:text-gray-400 focus:outline-none"
+            />
+            <button
+              type="submit"
+              class="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#007979] px-4 py-2 text-sm font-bold text-white transition hover:bg-[#008989]"
+            >
+              <span class="hidden sm:inline">{{ t().searchButton }}</span>
+              <mat-icon aria-hidden="true" class="!m-0 !h-5 !w-5 !text-[18px]">arrow_forward</mat-icon>
+            </button>
+          </form>
 
           <div class="mt-8 flex flex-wrap items-center gap-3">
             <a
@@ -397,6 +422,7 @@ export class CameroonHomeComponent {
   private readonly seo = inject(SeoService);
   private readonly country = inject(CountryService);
   private readonly router = inject(Router);
+  private readonly destroyRef = inject(DestroyRef);
   private readonly document = inject(DOCUMENT);
   private readonly jobService = inject(JobService);
   private readonly resourceService = inject(ResourceService);
@@ -433,6 +459,20 @@ export class CameroonHomeComponent {
 
   /** French unless the person chose English. */
   protected readonly t = computed(() => cameroonHomeText(this.localization.language()));
+
+  private readonly exampleIndex = signal(0);
+  /** The search box's current example, in the reader's language. */
+  protected readonly example = computed(() => {
+    const examples = this.t().searchExamples.split('|');
+    return examples[this.exampleIndex() % examples.length];
+  });
+
+  /** Search: the same as the home page (/search?q=…). */
+  protected search(event: Event, text: string): void {
+    event.preventDefault();
+    const q = text.trim();
+    void this.router.navigate(['/search'], { queryParams: q ? { q } : {} });
+  }
   protected readonly forWho = computed(() => this.t().forWho.split('|'));
   protected readonly signedIn = computed(() => !!this.auth.firebaseUser());
 
@@ -445,6 +485,14 @@ export class CameroonHomeComponent {
     afterNextRender(() => {
       void this.loadDiscover();
       this.watchSections();
+
+      // The search box's example changes every few seconds (as on the home page).
+      let index = 0;
+      const timer = window.setInterval(() => {
+        index++;
+        this.exampleIndex.set(index);
+      }, 2800);
+      this.destroyRef.onDestroy(() => window.clearInterval(timer));
     });
 
     effect(() => {
