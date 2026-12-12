@@ -96,13 +96,13 @@ back.
 - [x] **1c People directory** (7 Dec 2026, staging; signed-in members only, a member can hide from it; the old /community/members redirects). /community/people: search by name, skill,
       city and country; filters "open to freelance work", "open to jobs".
       Suggestions: same city, same skills, same communities.
-- [ ] **1d Joinable communities.** Communities people join (name,
+- [x] **1d Joinable communities** (12 Dec 2026, production RN-035; /community/communities, each community at /community/communities/{id} with Posts, About and Members; platform administrators create them, "Add them" seeds the six below). Communities people join (name,
       description, country, city, rules, moderators, public or approval),
       each with its own feed. Topics stay as labels inside a community.
       Seed: Cameroon Entrepreneurs, Cameroon Software Developers, Women in
       Technology Cameroon, Douala Business Network, Cameroon Job Seekers,
       African Freelancers.
-- [ ] **1e Skill endorsements.** Members endorse a skill on someone's
+- [x] **1e Skill endorsements** (12 Dec 2026, production RN-035; + beside each skill on a profile, the count lists who; the member is notified). Members endorse a skill on someone's
       profile (one per person per skill, shown as a count and who).
       Recommendations (written) later.
 - [ ] **1f Navigation.** Rename the public Community to the network
