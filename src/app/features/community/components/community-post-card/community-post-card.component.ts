@@ -72,7 +72,7 @@ import { PostBigTextComponent, bigTextStyle } from '../post-attachments/post-big
 
       <div
         class="flex items-start bg-[#E5F4F4]/80"
-        [class]="compact() ? 'gap-2 px-3 py-1.5' : 'gap-3 px-5 py-2'"
+        [class]="compact() ? 'gap-2 px-3 py-1.5' : 'gap-3 px-3 py-2 sm:px-5'"
       >
 
         <!-- ==========================================================
@@ -308,7 +308,7 @@ import { PostBigTextComponent, bigTextStyle } from '../post-attachments/post-big
         class="block w-full cursor-pointer text-left"
         (click)="onPostClick()"
       >
-        <div [class]="compact() ? 'px-3 pb-3 pt-2.5' : 'px-5 pb-4 pt-4'">
+        <div [class]="compact() ? 'px-3 pb-3 pt-2.5' : 'px-3 pb-4 pt-4 sm:px-5'">
 
           <!-- Title -->
 
@@ -358,7 +358,7 @@ import { PostBigTextComponent, bigTextStyle } from '../post-attachments/post-big
 
       <!-- Photos and shared resource (outside the button: they open on their own) -->
       @if (post().images?.length || post().resource) {
-        <div class="flex flex-col gap-3 pb-4" [class]="compact() ? 'px-3' : 'px-5'">
+        <div class="flex flex-col gap-3 pb-4" [class]="compact() ? 'px-3' : 'px-3 sm:px-5'">
           @if (post().images?.length) {
             <app-post-images [images]="post().images!" />
           }
@@ -370,7 +370,7 @@ import { PostBigTextComponent, bigTextStyle } from '../post-attachments/post-big
 
       <!-- Poll (outside the button so voting doesn't open the post) -->
       @if (post().pollId) {
-        <div class="pb-4" [class]="compact() ? 'px-3' : 'px-5'">
+        <div class="pb-4" [class]="compact() ? 'px-3' : 'px-3 sm:px-5'">
           <app-poll-card
             [pollId]="post().pollId"
             [canManage]="isAuthor() || canModerate()"
@@ -384,7 +384,7 @@ import { PostBigTextComponent, bigTextStyle } from '../post-attachments/post-big
 
       <div
         class="border-t border-slate-100"
-        [class]="compact() ? 'mt-auto px-1.5 py-1' : 'px-4 py-2'"
+        [class]="compact() ? 'mt-auto px-1.5 py-1' : 'px-2 py-2 sm:px-4'"
       >
 
         <div class="flex items-center justify-between">

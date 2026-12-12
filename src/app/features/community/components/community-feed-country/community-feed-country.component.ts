@@ -38,8 +38,10 @@ import { CommunityStore } from '../../store/community.store';
         <span class="truncate">{{ currentLabel() }}</span>
         <mat-icon aria-hidden="true" class="!h-4 !w-4 shrink-0 !text-[16px]">expand_more</mat-icon>
       </button>
+    }
 
-      <mat-menu #countryMenu="matMenu" xPosition="before">
+    <!-- The bar's ⋮ menu on phones lists the same options (options(), choose()). -->
+    <mat-menu #countryMenu="matMenu" xPosition="before">
         <p class="px-4 pb-1 pt-2 text-xs font-semibold uppercase tracking-wide text-slate-500">{{ 'Posts from' | t }}</p>
         @for (option of options(); track option.code) {
           <button mat-menu-item type="button" (click)="choose(option.code)" [attr.aria-current]="option.code === feedCountry() ? 'true' : null">
@@ -48,7 +50,6 @@ import { CommunityStore } from '../../store/community.store';
           </button>
         }
       </mat-menu>
-    }
   `,
 })
 export class CommunityFeedCountryComponent {
@@ -60,14 +61,16 @@ export class CommunityFeedCountryComponent {
   private readonly scope = inject(CommunityScopeService);
 
   /** The country the public feed shows ('' = every country). */
-  protected readonly feedCountry = this.postService.feedCountry;
+  readonly feedCountry = this.postService.feedCountry;
 
-  protected readonly visible = computed(() => {
+
+
+  readonly visible = computed(() => {
     const mode = this.store.feedMode();
     return !this.scope.organizationId() && !this.scope.communityId() && (mode === 'home' || mode === 'trending');
   });
 
-  protected readonly options = computed(() =>
+  readonly options = computed(() =>
     feedCountryOptions({
       visitor: this.countryService.country(),
       profileCountry: this.auth.user()?.currentCountry,
@@ -77,11 +80,11 @@ export class CommunityFeedCountryComponent {
     }),
   );
 
-  protected readonly currentLabel = computed(
+  readonly currentLabel = computed(
     () => this.options().find((option) => option.code === this.feedCountry())?.label ?? this.i18n.t('Every country'),
   );
 
-  protected choose(code: string): void {
+  choose(code: string): void {
     if (code === this.feedCountry()) return;
     void this.store.setFeedCountry(code);
   }

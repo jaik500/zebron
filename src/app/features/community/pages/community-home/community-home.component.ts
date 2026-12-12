@@ -230,8 +230,9 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
                    h-10
                    max-w-7xl
                    items-center
-                   gap-3
-                   px-4
+                   gap-1
+                   px-2
+                   sm:gap-3
                    sm:px-6
                    lg:px-8"
           >
@@ -276,7 +277,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
 
             <!-- "Posts from": the public feed's country (Home and Trending). -->
-            <app-community-feed-country />
+            <app-community-feed-country #countryPicker class="max-sm:hidden" />
 
 
             <!-- ====================================================
@@ -734,7 +735,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
                 routerLink="/community/communities"
                 [attr.aria-label]="'Communities' | t"
                 [matTooltip]="'Communities' | t"
-                class="!text-white hover:!bg-white/10"
+                class="!text-white hover:!bg-white/10 max-sm:!hidden"
               >
                 <mat-icon>groups</mat-icon>
               </a>
@@ -747,7 +748,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
               routerLink="/community/people"
               [attr.aria-label]="'Find people' | t"
               [matTooltip]="'Find people' | t"
-              class="!text-white hover:!bg-white/10"
+              class="!text-white hover:!bg-white/10 max-sm:!hidden"
             >
               <mat-icon>person_search</mat-icon>
             </a>
@@ -824,7 +825,8 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
                 aria-label="Settings"
                 matTooltip="Settings"
                 class="!text-white
-                       hover:!bg-white/10"
+                       hover:!bg-white/10
+                       max-sm:!hidden"
               >
 
                 <mat-icon>
@@ -835,6 +837,66 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
             }
 
+
+            <!-- ====================================================
+                 MORE (⋮), phones only: Posts from, Communities,
+                 Find people and Settings, which don't fit in the bar there.
+                 ==================================================== -->
+
+            <button
+              mat-icon-button
+              type="button"
+              data-testid="community-more"
+              [matMenuTriggerFor]="moreMenu"
+              [attr.aria-label]="'More' | t"
+              class="!text-white hover:!bg-white/10 sm:!hidden"
+            >
+              <mat-icon>more_vert</mat-icon>
+            </button>
+
+            <mat-menu #moreMenu="matMenu" xPosition="before">
+              @if (countryPicker.visible()) {
+                <button mat-menu-item type="button" [matMenuTriggerFor]="countrySubmenu">
+                  <mat-icon>public</mat-icon>
+                  <span class="flex flex-col leading-tight">
+                    <span>{{ 'Posts from' | t }}</span>
+                    <span class="text-xs text-slate-500">{{ countryPicker.currentLabel() }}</span>
+                  </span>
+                </button>
+              }
+              @if (!isOrganizationCommunity()) {
+                <a mat-menu-item routerLink="/community/communities">
+                  <mat-icon>groups</mat-icon>
+                  <span>{{ 'Communities' | t }}</span>
+                </a>
+              }
+              <a mat-menu-item routerLink="/community/people">
+                <mat-icon>person_search</mat-icon>
+                <span>{{ 'Find people' | t }}</span>
+              </a>
+              @if (canModerateCommunity()) {
+                <a mat-menu-item [routerLink]="communityTopicsRoute()">
+                  <mat-icon>settings</mat-icon>
+                  <span>{{ 'Settings' | t }}</span>
+                </a>
+              }
+            </mat-menu>
+
+            <!-- Posts from, inside the ⋮ menu: the same options as the pill. -->
+            <mat-menu #countrySubmenu="matMenu">
+              @for (option of countryPicker.options(); track option.code) {
+                <button
+                  mat-menu-item
+                  type="button"
+                  (click)="countryPicker.choose(option.code)"
+                  [attr.aria-current]="option.code === countryPicker.feedCountry() ? 'true' : null"
+                >
+                  <mat-icon [style.color]="option.code === countryPicker.feedCountry() ? '#007979' : null">{{ option.code === countryPicker.feedCountry() ? 'check' : (option.code ? 'flag' : 'public') }}</mat-icon>
+                  <span [class.font-semibold]="option.code === countryPicker.feedCountry()">{{ option.label }}</span>
+                </button>
+              }
+            </mat-menu>
+
           </div>
 
         </div>
@@ -844,11 +906,13 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
              MAIN LAYOUT
              ======================================================== -->
 
+        <!-- Phones: 4 px at the sides, so post cards use the whole width. -->
         <main
           class="mx-auto
                  max-w-7xl
-                 px-4
-                 py-6
+                 px-1
+                 py-4
+                 sm:py-6
                  sm:px-6
                  lg:px-8"
         >
@@ -1113,9 +1177,12 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
     `
       /* Let the page scroll (not Material's sidenav elements), so the
          Community bar (phones, tablets) and the side columns (lg up) can
-         stick. */
+         stick. Sideways, clip: anything wider than a phone (a long word, a
+         wide bar) can't make the page slide left and right. clip, unlike
+         hidden, doesn't create a scroll box, so sticky still works. */
       .zb-community-shell {
-        overflow: visible !important;
+        overflow-y: visible !important;
+        overflow-x: clip !important;
       }
 
       /* Side columns: a thin scrollbar when they scroll on their own. */

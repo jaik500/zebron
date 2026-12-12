@@ -163,6 +163,7 @@ export const FR_NETWORK: Readonly<Record<string, string>> = {
   'Zebron member': 'Membre de Zebron',
   'Welcome to RondConnect': 'Bienvenue sur RondConnect',
   'Posts from': 'Publications :',
+  'More': 'Plus',
   'No posts from {country} here yet.': 'Aucune publication pour l’instant ({country}).',
   'See posts from every country': 'Voir les publications de tous les pays',
   'That’s all the posts from {country}.': 'Fin des publications ({country}).',
