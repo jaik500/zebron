@@ -61,7 +61,13 @@ import { CourseStore } from '../course.store';
           <div class="grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
             <!-- About the course -->
             <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white">
-              <div class="h-20" [style.background]="cover()" aria-hidden="true"></div>
+              <!-- Cover band; Zebron's published courses are public, so anyone can share
+                   them from its top-right corner. -->
+              <div class="flex h-20 items-start justify-end p-2" [style.background]="cover()">
+                @if (!context.organizationId && course.status === 'published') {
+                  <app-share-menu variant="icon-light" [url]="'/courses/' + course.id" [title]="course.title" [text]="course.summary" />
+                }
+              </div>
               <div class="p-5 sm:p-6">
                 <p class="text-[11px] font-bold uppercase tracking-wide text-[#007979]">
                   {{ course.topic }}{{ course.topic && course.providerName ? ' · ' : '' }}{{ course.providerName }}
@@ -69,10 +75,6 @@ import { CourseStore } from '../course.store';
                 <h1 class="mt-1 break-words text-2xl font-bold leading-tight text-slate-900 sm:text-3xl">{{ course.title }}</h1>
                 @if (course.summary) {
                   <p class="mt-2 text-base text-slate-600">{{ course.summary }}</p>
-                }
-                <!-- Zebron's published courses are public: anyone can share them. -->
-                @if (!context.organizationId && course.status === 'published') {
-                  <div class="mt-3"><app-share-menu [url]="'/courses/' + course.id" [title]="course.title" [text]="course.summary" /></div>
                 }
                 <p class="mt-3 flex flex-wrap gap-x-3 gap-y-1 text-sm text-slate-500">
                   <span>{{ levelLabel() | t }}</span>

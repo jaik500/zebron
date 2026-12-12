@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   inject,
+  signal,
 } from '@angular/core';
 
 import { MatIconModule } from '@angular/material/icon';
@@ -16,7 +17,9 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 
 /**
  * Country and language picker in the global header. The country decides
- * which jobs and blog posts are shown (CountryService).
+ * which jobs and blog posts are shown (CountryService). The menu has a
+ * Country row and a Language row showing the current choice; each opens its
+ * list in place (the same pattern as the bottom app bar's ⋯ menu).
  *
  * The menu renders in an overlay outside this component, so its styles
  * use Tailwind utility classes (global) rather than component styles.
@@ -48,81 +51,67 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
       <mat-icon aria-hidden="true" class="!h-[18px] !w-[18px] !text-[18px] opacity-80">expand_more</mat-icon>
     </button>
 
-    <mat-menu #languageMenu="matMenu" xPosition="before" class="!min-w-[220px] !rounded-xl">
-      <div class="flex items-center gap-2 border-b border-gray-100 px-4 pb-2 pt-1 text-xs font-semibold uppercase tracking-wider text-gray-500">
-        <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-base">public</mat-icon>
-        {{ 'Country' | t }}
-      </div>
-
-      @for (item of country.countries; track item.code) {
-        @let selected = item.code === country.country();
-        <button
-          mat-menu-item
-          type="button"
-          [attr.aria-current]="selected ? 'true' : null"
-          (click)="selectCountry(item.code)"
-        >
-          <span class="flex w-full items-center gap-3">
-            <span
-              [class]="
-                'flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold ' +
-                (selected ? 'bg-[#007979] text-white' : 'bg-gray-100 text-gray-600')
-              "
-            >
-              {{ item.code }}
-            </span>
-            <span [class]="'min-w-0 flex-1 text-sm ' + (selected ? 'font-semibold text-[#007979]' : 'text-gray-900')">
-              {{ countryName(item.code) }}
-            </span>
-            @if (selected) {
-              <mat-icon aria-hidden="true" class="!m-0 !text-[#007979]">check</mat-icon>
-            }
-          </span>
-        </button>
+    <!-- Country and Language: one row each, opening its list in place,
+         like the ⋯ menu of the bottom app bar. One list is open at a time. -->
+    <mat-menu #languageMenu="matMenu" xPosition="before" class="!min-w-[260px] !rounded-xl" (closed)="closeLists()">
+      <button
+        mat-menu-item
+        type="button"
+        [attr.aria-expanded]="countryOpen()"
+        (click)="$event.stopPropagation(); countryOpen.set(!countryOpen()); languageOpen.set(false)"
+      >
+        <mat-icon aria-hidden="true">public</mat-icon>
+        <span class="flex w-full items-center gap-2">
+          <span>{{ 'Country' | t }}</span>
+          <span class="ml-auto whitespace-nowrap font-semibold text-[#007979]">{{ countryName(country.country()) }}</span>
+          <mat-icon aria-hidden="true" class="!m-0 text-gray-500">{{ countryOpen() ? 'expand_less' : 'expand_more' }}</mat-icon>
+        </span>
+      </button>
+      @if (countryOpen()) {
+        <div class="bg-gray-50" role="group" [attr.aria-label]="'Country' | t">
+          @for (item of country.countries; track item.code) {
+            @let selected = item.code === country.country();
+            <button mat-menu-item type="button" class="!pl-14" [attr.aria-current]="selected ? 'true' : null" (click)="selectCountry(item.code)">
+              <span class="flex w-full items-center gap-2">
+                <span class="min-w-0 flex-1" [class]="selected ? 'font-semibold text-[#007979]' : 'text-gray-900'">{{ countryName(item.code) }}</span>
+                @if (selected) {
+                  <mat-icon aria-hidden="true" class="!m-0 !text-[#007979]">check</mat-icon>
+                }
+              </span>
+            </button>
+          }
+        </div>
       }
 
-      <div class="mt-1 flex items-center gap-2 border-b border-t border-gray-100 px-4 pb-2 pt-3 text-xs font-semibold uppercase tracking-wider text-gray-500">
-        <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-base">translate</mat-icon>
-        {{ 'Language' | t }}
-      </div>
-
-      @for (language of localization.languages(); track language.code) {
-        @let selected = language.code === localization.language();
-        <button
-          mat-menu-item
-          type="button"
-          [disabled]="!language.enabled"
-          [attr.aria-current]="selected ? 'true' : null"
-          (click)="selectLanguage(language.code)"
-        >
-          <span class="flex w-full items-center gap-3">
-            <span
-              [class]="
-                'flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold ' +
-                (selected ? 'bg-[#007979] text-white' : 'bg-gray-100 text-gray-600')
-              "
-            >
-              {{ shortCode(language.code) }}
-            </span>
-
-            <span class="min-w-0 flex-1">
-              <span [class]="'block text-sm ' + (selected ? 'font-semibold text-[#007979]' : 'text-gray-900')">
-                {{ language.nativeName }}
+      <button
+        mat-menu-item
+        type="button"
+        [attr.aria-expanded]="languageOpen()"
+        (click)="$event.stopPropagation(); languageOpen.set(!languageOpen()); countryOpen.set(false)"
+      >
+        <mat-icon aria-hidden="true">translate</mat-icon>
+        <span class="flex w-full items-center gap-2">
+          <span>{{ 'Language' | t }}</span>
+          <span class="ml-auto whitespace-nowrap font-semibold text-[#007979]">{{ localization.currentLanguage().nativeName }}</span>
+          <mat-icon aria-hidden="true" class="!m-0 text-gray-500">{{ languageOpen() ? 'expand_less' : 'expand_more' }}</mat-icon>
+        </span>
+      </button>
+      @if (languageOpen()) {
+        <div class="bg-gray-50" role="group" [attr.aria-label]="'Language' | t">
+          @for (language of localization.languages(); track language.code) {
+            @let selected = language.code === localization.language();
+            <button mat-menu-item type="button" class="!pl-14" [disabled]="!language.enabled" [attr.aria-current]="selected ? 'true' : null" (click)="selectLanguage(language.code)">
+              <span class="flex w-full items-center gap-2">
+                <span class="min-w-0 flex-1" [class]="selected ? 'font-semibold text-[#007979]' : 'text-gray-900'">{{ language.nativeName }}</span>
+                @if (!language.enabled) {
+                  <span class="rounded-full bg-gray-200 px-2 py-0.5 text-[11px] font-semibold text-gray-500">{{ 'Soon' | t }}</span>
+                } @else if (selected) {
+                  <mat-icon aria-hidden="true" class="!m-0 !text-[#007979]">check</mat-icon>
+                }
               </span>
-              @if (language.nativeName !== language.name) {
-                <span class="block text-xs text-gray-500">{{ language.name }}</span>
-              }
-            </span>
-
-            @if (!language.enabled) {
-              <span class="rounded-full bg-gray-100 px-2 py-0.5 text-[11px] font-semibold text-gray-500">
-                {{ 'Soon' | t }}
-              </span>
-            } @else if (selected) {
-              <mat-icon aria-hidden="true" class="!m-0 !text-[#007979]">check</mat-icon>
-            }
-          </span>
-        </button>
+            </button>
+          }
+        </div>
       }
     </mat-menu>
   `,
@@ -134,6 +123,15 @@ export class LanguageSwitcherComponent {
   protected readonly country = inject(CountryService);
   private readonly i18n = inject(I18nService);
   private readonly auth = inject(AuthService);
+
+  /** Which list is open inside the menu (Country or Language); both start closed. */
+  protected readonly countryOpen = signal(false);
+  protected readonly languageOpen = signal(false);
+
+  protected closeLists(): void {
+    this.countryOpen.set(false);
+    this.languageOpen.set(false);
+  }
 
   /** Chosen here: kept on this device and, when signed in, on the profile. */
   protected selectCountry(code: CountryCode): void {

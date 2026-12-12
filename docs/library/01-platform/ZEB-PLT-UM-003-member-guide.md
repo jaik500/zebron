@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.10
+version: 1.12
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -46,7 +46,9 @@ administrator manual). The French version of this guide is
   zebron.org (email and password, or Google).
 - **Country and language.** Zebron serves the United States and Cameroon. Click
   the button with the country and language at the top of the page (for example
-  **US · EN** or **CM · FR**) to choose your **Country** and **Language**. The
+  **US · EN** or **CM · FR**). The menu has a **Country** row and a
+  **Language** row showing your current choice; click a row to open its list and
+  choose. The
   country decides which jobs and blog posts you see, and puts your country's
   resources and blog posts first; the language is separate.
   Signed in, your choice follows you to every device.
@@ -115,7 +117,8 @@ card to open it.
 
 **Courses** (`/courses`, or Courses in your organization's menu)
 
-1. Open a course and press **Start course** (or **Resume**).
+1. Open a course and press **Start course** (or **Resume**). To share a Zebron
+   course, use the **share** icon at the top right of its coloured banner.
 2. Read, watch or listen, then answer the **quick check**. **Complete and
    continue** unlocks when every answer is right. Progress is saved.
 3. At the end, take the **final exam** if the course has one. **A certificate
@@ -284,5 +287,7 @@ ticket at `/support`.
 | 1.8 | 2026-12-07 | Zebron platform team (written with Claude) | §9: the people directory |
 | 1.9 | 2026-12-07 | Zebron platform team (written with Claude) | §9: the public community is now called RondConnect |
 | 1.10 | 2026-12-07 | Zebron platform team (written with Claude) | §9: posts from your country first |
+| 1.11 | 2026-12-12 | Zebron platform team (written with Claude) | §3: Country and Language rows in the header menu, each opening its list |
+| 1.12 | 2026-12-12 | Zebron platform team (written with Claude) | §8: share a course from the icon on its banner |
 | 1.1 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |
 | 1.10 | 2026-12-07 | Zebron owner | Approved 1.7 to 1.10 ("i approve") |

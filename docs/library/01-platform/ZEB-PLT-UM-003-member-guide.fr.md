@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.10
+version: 1.12
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -51,7 +51,9 @@ guide est `ZEB-PLT-UM-003-member-guide.md`.
   **Créer un compte** sur zebron.org (e-mail et mot de passe, ou Google).
 - **Pays et langue.** Zebron couvre les États-Unis et le Cameroun. Cliquez sur
   le bouton du pays et de la langue en haut de la page (par exemple **US · EN**
-  ou **CM · FR**) pour choisir votre **Pays** et votre **Langue**. Le pays
+  ou **CM · FR**). Le menu a une ligne **Pays** et une ligne **Langue** qui
+  affichent votre choix actuel ; cliquez sur une ligne pour ouvrir sa liste et
+  choisir. Le pays
   décide des emplois et des articles de blog affichés, et met d’abord les
   ressources et articles de votre pays ; la langue est
   indépendante. Une fois connecté, votre choix vous suit sur tous vos
@@ -127,7 +129,9 @@ la **flèche** d’une carte pour l’ouvrir.
 
 **Cours** (`/courses`, ou Cours dans le menu de votre organisation)
 
-1. Ouvrez un cours et appuyez sur **Start course** (ou **Reprendre**).
+1. Ouvrez un cours et appuyez sur **Start course** (ou **Reprendre**). Pour
+   partager un cours Zebron, utilisez l’icône **partager** en haut à droite de
+   sa bannière colorée.
 2. Lisez, regardez ou écoutez, puis répondez à la vérification rapide
    (*quick check*). **Complete and continue** se débloque quand toutes les
    réponses sont justes. La progression est enregistrée.
@@ -312,5 +316,7 @@ sinon ouvrez une demande sur `/support`.
 | 1.8 | 2026-12-07 | Zebron platform team (rédigé avec Claude) | §9 : l’annuaire des personnes |
 | 1.9 | 2026-12-07 | Zebron platform team (rédigé avec Claude) | §9 : la communauté publique s’appelle désormais RondConnect |
 | 1.10 | 2026-12-07 | Zebron platform team (rédigé avec Claude) | §9 : d’abord les publications de votre pays |
+| 1.11 | 2026-12-12 | Zebron platform team (rédigé avec Claude) | §3 : lignes Pays et Langue dans le menu de l’en-tête, chacune ouvre sa liste |
+| 1.12 | 2026-12-12 | Zebron platform team (rédigé avec Claude) | §8 : partager un cours depuis l’icône de sa bannière |
 | 1.1 | 2026-12-06 | Zebron owner | Approuvé (« Yes, approve them ») |
 | 1.10 | 2026-12-07 | Zebron owner | Approuvé de 1.7 à 1.10 (« i approve ») |
