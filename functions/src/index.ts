@@ -1755,6 +1755,12 @@ export {
 } from "./community-ranking-scheduler";
 
 export {
+  feedProfileOnReaction,
+  feedProfileOnComment,
+  feedProfileOnSave,
+} from "./feed-profile";
+
+export {
   publishScheduledBlogPosts,
 } from "./blog-scheduler";
 

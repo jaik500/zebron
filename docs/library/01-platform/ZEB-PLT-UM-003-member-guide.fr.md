@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.14
+version: 1.15
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -178,6 +178,13 @@ fichiers PDF, EPUB, Word (.docx), texte et Markdown, visibles par vous seul
 - **Share something…** : un **Sujet**, un **Titre** et le texte sont
   obligatoires. Ajoutez des photos, étiquettes, un sondage ou une ressource ;
   les messages courts peuvent s’afficher en grand texte (**Big text**).
+- **Pour vous et Récents** : une fois connecté, l’Accueil de RondConnect a
+  deux onglets. **Récents** montre les plus récentes d’abord. **Pour vous**
+  (par défaut) montre les mêmes publications, avec plus haut celles des
+  personnes que vous suivez, de vos communautés et des sujets auxquels vous
+  réagissez, que vous commentez ou enregistrez ; celles déjà ouvertes
+  descendent. Il n’apprend que de RondConnect, en privé, et oublie après
+  quelques semaines.
 - **Publications de votre pays** : RondConnect affiche d’abord les
   publications de votre pays. Changez-le avec la pastille du pays (globe et nom
   du pays, info-bulle **Publications :**) dans la barre turquoise de
@@ -332,5 +339,6 @@ sinon ouvrez une demande sur `/support`.
 | 1.12 | 2026-12-12 | Zebron platform team (rédigé avec Claude) | §8 : partager un cours depuis l’icône de sa bannière |
 | 1.13 | 2026-12-12 | Zebron platform team (rédigé avec Claude) | §10 : ordre du blog sur les deux pages d’accueil (Cameroun en dernier sur zebron.org, en premier sur /cm) |
 | 1.14 | 2026-12-12 | Zebron platform team (rédigé avec Claude) | §9 : le choix « Publications : » passe dans la barre turquoise de RondConnect ; le pays de votre profil est proposé ; sur téléphone dans le menu ⋮ de la barre, avec Communautés, Trouver des personnes et Paramètres |
+| 1.15 | 2026-12-12 | Zebron platform team (rédigé avec Claude) | §9 : onglets Pour vous et Récents sur l’Accueil de RondConnect |
 | 1.1 | 2026-12-06 | Zebron owner | Approuvé (« Yes, approve them ») |
 | 1.10 | 2026-12-07 | Zebron owner | Approuvé de 1.7 à 1.10 (« i approve ») |

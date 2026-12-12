@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.14
+version: 1.15
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -161,6 +161,11 @@ each, 100 documents, 500 MB in all).
   never appear in public.
 - **Share something…**: a **Topic**, a **Title** and the text are required.
   Add photos, tags, a poll or a resource; short posts can use **Big text**.
+- **For you and Latest**: signed in, RondConnect's Home has two tabs.
+  **Latest** is newest first. **For you** (the default) shows the same posts
+  with those from people you follow, your communities and topics you react
+  to, comment on or save higher; posts you opened come lower. It learns
+  only from RondConnect, privately, and forgets after a few weeks.
 - **Posts from your country**: RondConnect shows posts from your country
   first. Change it with the country pill (globe and country name, tooltip
   **Posts from**) in the teal RondConnect bar, left of Messages (on phones,
@@ -302,5 +307,6 @@ ticket at `/support`.
 | 1.12 | 2026-12-12 | Zebron platform team (written with Claude) | §8: share a course from the icon on its banner |
 | 1.13 | 2026-12-12 | Zebron platform team (written with Claude) | §10: blog order on the two home pages (Cameroon posts last on zebron.org, first on /cm) |
 | 1.14 | 2026-12-12 | Zebron platform team (written with Claude) | §9: Posts from moved to the teal RondConnect bar; your profile's country is a choice; on phones in the bar's ⋮ menu with Communities, Find people and Settings |
+| 1.15 | 2026-12-12 | Zebron platform team (written with Claude) | §9: For you and Latest tabs on RondConnect's Home |
 | 1.1 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |
 | 1.10 | 2026-12-07 | Zebron owner | Approved 1.7 to 1.10 ("i approve") |

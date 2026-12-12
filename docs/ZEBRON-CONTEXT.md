@@ -228,6 +228,8 @@ role on the server (`requirePlatformAdministrator` and similar helpers).
   getTeamLearningProgress, training group functions (members, courses,
   assignments, enrollment, requests, summaries)
 - **Community:** recordCommunityPostView, trending scores, castPollVote,
+  For you interest profile (feedProfileOnReaction / OnComment / OnSave write
+  `users/{uid}/feedProfile/main`),
   backfillCommunityPostScope; people directory: syncPeopleDirectory
   (writes `communityProfiles/{uid}.directory`) and rebuildPeopleDirectory
   (platform admins); Messages: getOrganizationMessaging,

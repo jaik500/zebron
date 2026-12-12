@@ -3356,6 +3356,11 @@ service cloud.firestore {
         && request.auth.uid == userId;
     }
 
+    // For you feed: the member's topic interests (functions/src/feed-profile.ts writes it).
+    match /users/{userId}/feedProfile/{docId} {
+      allow read: if isCurrentUser(userId);
+    }
+
     // ============================================================
     // COMMUNITY FOLLOW RELATIONSHIPS
     // ============================================================

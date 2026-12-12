@@ -38,6 +38,8 @@ import { CommunityScopeService } from '../services/community-scope.service';
 import { CommunityBookmarkService } from '../services/community-bookmark.service';
 import { CommunitySortMode, CommunityFeedMode } from '../models/community-feed.model';
 import { CommunityFollowService } from '../services/community-follow.service';
+import { ForYouService } from '../services/for-you.service';
+import { mergePosts, rankForYou } from '../for-you-ranking';
 
 
 
@@ -137,6 +139,12 @@ followingUserIds: string[];
 savedCursor:
     DocumentSnapshot<DocumentData> | null;
 
+  /**
+   * Home's two tabs on RondConnect: For you (ranked for the member,
+   * for-you-ranking.ts) or Latest (newest first).
+   */
+  homeView: 'for-you' | 'latest';
+
 }
 
 
@@ -188,6 +196,8 @@ const initialState: CommunityState = {
   followingCursors: {},
 
   savedCursor: null,
+
+  homeView: 'for-you',
 
 };
 
@@ -450,6 +460,9 @@ export const CommunityStore = signalStore(
 
     const followService =
       inject(CommunityFollowService);
+
+    const forYou =
+      inject(ForYouService);
 
   
 
@@ -824,6 +837,66 @@ export const CommunityStore = signalStore(
     // LOAD INITIAL DATA
     // ========================================================
 
+    // ========================================================
+    // FOR YOU (RondConnect Home, signed in)
+    // ========================================================
+
+    /** For you applies: RondConnect's Home feed, signed in, For you tab. */
+    const forYouActive = (): boolean =>
+      store.homeView() === 'for-you' &&
+      store.feedMode() === 'home' &&
+      !scope.organizationId() &&
+      !scope.communityId() &&
+      !!authService.user()?.id;
+
+    /** Followed people, read once per member for 5 minutes (one query). */
+    let followingCache: { userId: string; at: number; ids: Promise<string[]> } | null = null;
+    const cachedFollowingIds = (): Promise<string[]> => {
+      const userId = authService.user()?.id ?? '';
+      if (!followingCache || followingCache.userId !== userId || Date.now() - followingCache.at > 5 * 60 * 1000) {
+        followingCache = { userId, at: Date.now(), ids: getFollowingUserIds() };
+      }
+      return followingCache.ids;
+    };
+
+    /**
+     * A page in For you order. The first page also gets the newest posts
+     * from followed people (same country and topic as the feed); later
+     * pages skip posts already shown. Latest and other feeds pass through.
+     */
+    const forYouOrder = async (posts: CommunityPost[], firstPage: boolean): Promise<CommunityPost[]> => {
+      if (!forYouActive()) return posts;
+      try {
+        const followingIds = await cachedFollowingIds();
+        let pool = posts;
+        if (firstPage && followingIds.length > 0) {
+          const country = postService.feedCountry();
+          const topicId = store.selectedTopicId();
+          const followed = await postService.getPosts({ topicId: null, sortMode: 'latest', authorIds: followingIds, followingCursors: {} });
+          pool = mergePosts(posts, followed.posts.filter((post) => (!country || post.country === country) && (!topicId || post.topicId === topicId)));
+        } else if (!firstPage) {
+          pool = mergePosts([], posts, new Set(store.posts().map((post) => post.id).filter((id): id is string => !!id)));
+        }
+        const context = await forYou.context(followingIds);
+        return rankForYou(
+          pool.map((post) => ({
+            post,
+            id: post.id,
+            authorId: post.authorId,
+            topicId: post.topicId,
+            communityId: post.communityId,
+            trendingScore: post.trendingScore,
+            createdAtMs: post.createdAt?.toMillis?.() ?? null,
+            author: { city: post.author?.city },
+          })),
+          context,
+        ).map((entry) => entry.post);
+      } catch (error) {
+        logger.warn('CommunityStore', 'For you order failed; showing Latest order.', { error: String(error) });
+        return posts;
+      }
+    };
+
     const currentFeedKey = (): string =>
       [
         scope.organizationId() ?? 'public',
@@ -833,6 +906,7 @@ export const CommunityStore = signalStore(
         store.sortMode(),
         store.selectedTopicId() ?? '',
         postService.feedCountry(),
+        forYouActive() ? 'for-you' : '',
       ].join('|');
 
     /**
@@ -1037,7 +1111,7 @@ export const CommunityStore = signalStore(
 
           const hydratedPosts =
             await hydrateViewerState(
-              postPage.posts,
+              await forYouOrder(postPage.posts, true),
               userId,
             );
 
@@ -1222,7 +1296,7 @@ export const CommunityStore = signalStore(
 
           const hydratedPosts =
             await hydrateViewerState(
-              postPage.posts,
+              await forYouOrder(postPage.posts, false),
               userId,
             );
 
@@ -1457,7 +1531,7 @@ export const CommunityStore = signalStore(
 
           const hydratedPosts =
             await hydrateViewerState(
-              postPage.posts,
+              await forYouOrder(postPage.posts, true),
               userId,
             );
 
@@ -1826,7 +1900,7 @@ const selectFeedMode =
 
       const hydratedPosts =
         await hydrateViewerState(
-          postPage.posts,
+          await forYouOrder(postPage.posts, true),
           userId,
         );
 
@@ -2839,6 +2913,14 @@ const selectFeedMode =
     // FEED COUNTRY (network plan 1b)
     // ========================================================
 
+    /** Home's For you or Latest tab. Reloads the feed. */
+    const setHomeView =
+      async (homeView: 'for-you' | 'latest'): Promise<void> => {
+        if (store.homeView() === homeView) return;
+        patchState(store, { homeView });
+        await loadInitialData();
+      };
+
     /** Show one country's posts, or every country's (''). Reloads the feed. */
     const setFeedCountry =
       async (country: string): Promise<void> => {
@@ -3001,6 +3083,9 @@ const selectFeedMode =
       clearFilters,
 
       setFeedCountry,
+      setHomeView,
+      forYouActive,
+      markPostSeen: (postId: string | undefined) => forYou.markSeen(postId),
 
       createPost,
 

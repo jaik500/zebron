@@ -2432,6 +2432,9 @@ allow update: if false;
 allow delete: if isAuthenticated()
 && request.auth.uid == userId;
 }
+match /users/{userId}/feedProfile/{docId} {
+allow read: if isCurrentUser(userId);
+}
 match /userFollows/{followId} {
 allow get: if isAuthenticated()
 && (

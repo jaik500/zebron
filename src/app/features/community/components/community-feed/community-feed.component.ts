@@ -25,6 +25,8 @@ import { LoggerService } from '../../../../core/services/logger.service';
 import { CommunityOutboxComponent } from '../community-outbox/community-outbox.component';
 import { CommunityPostService } from '../../services/community-post.service';
 import { countryName } from '../../../../core/country/world';
+import { CommunityScopeService } from '../../services/community-scope.service';
+import { AuthService } from '../../../../core/services/auth.service';
 import { I18nService } from '../../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
@@ -51,6 +53,25 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
       <!-- Network plan 1b: the public feed shows one country (the visitor's
            by default) or every country. The "Posts from" menu is in the
            teal Community header (CommunityFeedCountryComponent). -->
+
+      <!-- Home on RondConnect, signed in: For you (ranked for the member,
+           for-you-ranking.ts) or Latest (newest first). -->
+      @if (showHomeTabs()) {
+        <div role="tablist" [attr.aria-label]="'Home feed' | t" class="flex gap-1 rounded-full bg-[#E5F4F4] p-1 text-sm font-semibold">
+          @for (tab of homeTabs; track tab.value) {
+            <button
+              type="button"
+              role="tab"
+              [attr.aria-selected]="store.homeView() === tab.value"
+              (click)="store.setHomeView(tab.value)"
+              class="flex-1 rounded-full px-3 py-1.5 transition"
+              [class]="store.homeView() === tab.value ? 'bg-white text-[#032D42] shadow-sm' : 'text-slate-600 hover:text-[#032D42]'"
+            >
+              {{ tab.label | t }}
+            </button>
+          }
+        </div>
+      }
 
       <!-- ============================================================
            REFRESHING: a small floating pill over the top of the feed,
@@ -351,6 +372,19 @@ export class CommunityFeedComponent {
     return code ? countryName(code, this.i18n.language()) : '';
   });
 
+  private readonly scope = inject(CommunityScopeService);
+  private readonly auth = inject(AuthService);
+
+  protected readonly homeTabs = [
+    { value: 'for-you', label: 'For you' },
+    { value: 'latest', label: 'Latest' },
+  ] as const;
+
+  /** For you / Latest: RondConnect's Home feed, signed in (not organization or community pages). */
+  protected readonly showHomeTabs = computed(
+    () => this.store.feedMode() === 'home' && !this.scope.organizationId() && !this.scope.communityId() && !!this.auth.user()?.id,
+  );
+
   /** "See posts from every country" (''), as in the header's Posts from menu. */
   protected chooseCountry(code: string): void {
     void this.store.setFeedCountry(code);
@@ -380,6 +414,9 @@ export class CommunityFeedComponent {
 
     return;
   }
+
+  // For you shows opened posts lower next time (kept on this device only).
+  this.store.markPostSeen(postId);
 
   void this.router.navigate(
     this.getPostDetailRoute(postId),
