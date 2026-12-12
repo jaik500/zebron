@@ -10,9 +10,14 @@ describe('postCountry', () => {
     expect(postCountry('United States', 'CM')).toBe('US');
   });
 
+  it('uses any other country in the world, so "Posts from" can show it', () => {
+    expect(postCountry('Canada', 'US')).toBe('CA');
+    expect(postCountry('France', 'CM')).toBe('FR');
+  });
+
   it('falls back to the country Zebron uses for the author', () => {
     expect(postCountry('', 'CM')).toBe('CM');
     expect(postCountry(undefined, 'US')).toBe('US');
-    expect(postCountry('France', 'CM')).toBe('CM');
+    expect(postCountry('Atlantis', 'CM')).toBe('CM');
   });
 });

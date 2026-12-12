@@ -73,6 +73,7 @@ import {
 import {
   CommunityFeedComponent,
 } from '../../components/community-feed/community-feed.component';
+import { CommunityFeedCountryComponent } from '../../components/community-feed-country/community-feed-country.component';
 
 import {
   CommunitySidebarComponent,
@@ -132,6 +133,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
     CommunitySidebarComponent,
     CommunityFeedComponent,
+    CommunityFeedCountryComponent,
     CommunityTrendingComponent,
     TranslatePipe,
   ],
@@ -271,6 +273,10 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
               </p>
 
             </div>
+
+
+            <!-- "Posts from": the public feed's country (Home and Trending). -->
+            <app-community-feed-country />
 
 
             <!-- ====================================================

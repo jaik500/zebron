@@ -24,9 +24,7 @@ import { ShareService } from '../../../../core/services/share.service';
 import { LoggerService } from '../../../../core/services/logger.service';
 import { CommunityOutboxComponent } from '../community-outbox/community-outbox.component';
 import { CommunityPostService } from '../../services/community-post.service';
-import { CommunityScopeService } from '../../services/community-scope.service';
-import { CountryService } from '../../../../core/country/country.service';
-import { CountryCode, ZEBRON_COUNTRIES } from '../../../../core/country/country';
+import { countryName } from '../../../../core/country/world';
 import { I18nService } from '../../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
@@ -51,23 +49,8 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
       <app-community-outbox />
 
       <!-- Network plan 1b: the public feed shows one country (the visitor's
-           by default) or every country. Not in organization communities,
-           the Following feed or Saved. -->
-      @if (showCountryBar()) {
-        <div class="flex items-center gap-2">
-          <label class="text-sm text-slate-600" for="feed-country">{{ 'Posts from' | t }}</label>
-          <span class="relative inline-flex items-center">
-            <mat-icon aria-hidden="true" class="pointer-events-none absolute left-2.5 !h-4 !w-4 !text-[16px] !text-[#007979]">public</mat-icon>
-            <select id="feed-country" [value]="feedCountry()" (change)="chooseCountry($any($event.target).value)"
-              class="cursor-pointer appearance-none rounded-full border border-[#007979] bg-[#E5F4F4] py-1.5 pl-8 pr-8 text-sm font-semibold text-[#032D42] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#007979] focus-visible:ring-offset-1">
-              @for (option of countryOptions(); track option.code) {
-                <option [value]="option.code" [selected]="option.code === feedCountry()">{{ option.label }}</option>
-              }
-            </select>
-            <mat-icon aria-hidden="true" class="pointer-events-none absolute right-2 !h-4 !w-4 !text-[16px] !text-[#032D42]">expand_more</mat-icon>
-          </span>
-        </div>
-      }
+           by default) or every country. The "Posts from" menu is in the
+           teal Community header (CommunityFeedCountryComponent). -->
 
       <!-- ============================================================
            REFRESHING: a small floating pill over the top of the feed,
@@ -355,40 +338,22 @@ export class CommunityFeedComponent {
     inject(CommunityStore);
 
   private readonly postService = inject(CommunityPostService);
-  private readonly countryService = inject(CountryService);
   private readonly i18n = inject(I18nService);
-  private readonly scope = inject(CommunityScopeService);
 
   /** The country the public feed shows ('' = every country). */
   protected readonly feedCountry = this.postService.feedCountry;
 
-  /** Organization communities have no country; Following and Saved aren't filtered. */
-  protected readonly showCountryBar = computed(() => {
-    const mode = this.store.feedMode();
-    return !this.scope.organizationId() && (mode === 'home' || mode === 'trending');
-  });
-
-  protected readonly countryOptions = computed(() => {
-    const french = this.i18n.language() === 'fr';
-    const visitor = this.countryService.country();
-    const countries = [...ZEBRON_COUNTRIES].sort((a, b) => (a.code === visitor ? -1 : b.code === visitor ? 1 : 0));
-    return [
-      ...countries.map((country) => ({ code: country.code as string, label: french ? country.nameFr : country.name })),
-      { code: '', label: this.i18n.t('Every country') },
-    ];
-  });
-
-  /** The shown country's name, or '' for every country (and in organization communities). */
+  /** The shown country's name (any country, Canada too), or '' for every country (and in organization communities). */
   protected readonly countryName = computed(() => {
     const mode = this.store.feedMode();
     if (mode !== 'home' && mode !== 'trending') return '';
-    const country = ZEBRON_COUNTRIES.find((item) => item.code === this.feedCountry());
-    return country ? (this.i18n.language() === 'fr' ? country.nameFr : country.name) : '';
+    const code = this.feedCountry();
+    return code ? countryName(code, this.i18n.language()) : '';
   });
 
+  /** "See posts from every country" (''), as in the header's Posts from menu. */
   protected chooseCountry(code: string): void {
-    const country = ZEBRON_COUNTRIES.find((item) => item.code === code);
-    void this.store.setFeedCountry(country ? (country.code as CountryCode) : '');
+    void this.store.setFeedCountry(code);
   }
 
   private readonly shareService =

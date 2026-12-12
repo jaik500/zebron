@@ -5,6 +5,8 @@
  *
  * Codes are ISO 3166-1 alpha-2. Add a country here to open Zebron in it.
  */
+import { worldCountryCode } from './world';
+
 export interface ZebronCountry {
   code: CountryCode;
   name: string;
@@ -89,11 +91,13 @@ export function countryCodeFromText(text: string | null | undefined): CountryCod
 
 /**
  * The country a public Community post belongs to (network plan 1b): the
- * author's current country when Zebron serves it, otherwise the country
- * Zebron uses for them (CountryService: profile choice, device, IP).
+ * author's current country (their profile), any country in the world
+ * ('CA' for Canada), so RondConnect's "Posts from" menu can show it;
+ * otherwise the country Zebron uses for them (CountryService: profile
+ * choice, device, IP).
  */
-export function postCountry(currentCountry: string | null | undefined, visitorCountry: CountryCode): CountryCode {
-  return countryCodeFromText(currentCountry) ?? visitorCountry;
+export function postCountry(currentCountry: string | null | undefined, visitorCountry: CountryCode): string {
+  return countryCodeFromText(currentCountry) ?? (worldCountryCode(currentCountry) || visitorCountry);
 }
 
 /**

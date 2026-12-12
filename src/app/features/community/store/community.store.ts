@@ -1,6 +1,5 @@
 import { computed, inject } from '@angular/core';
 
-import { CountryCode } from '../../../core/country/country';
 import {
   DocumentData,
   DocumentSnapshot,
@@ -2842,7 +2841,7 @@ const selectFeedMode =
 
     /** Show one country's posts, or every country's (''). Reloads the feed. */
     const setFeedCountry =
-      async (country: CountryCode | ''): Promise<void> => {
+      async (country: string): Promise<void> => {
         postService.feedCountryChoice.set(country);
         await loadInitialData();
       };

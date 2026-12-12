@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.13
+version: 1.14
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -162,9 +162,12 @@ each, 100 documents, 500 MB in all).
 - **Share something…**: a **Topic**, a **Title** and the text are required.
   Add photos, tags, a poll or a resource; short posts can use **Big text**.
 - **Posts from your country**: RondConnect shows posts from your country
-  first. Change it with **Posts from** above the feed, or choose **Every
-  country**; **See posts from every country** appears when your country's
-  posts run out. A post belongs to its author's country.
+  first. Change it with the country pill (globe and country name, tooltip
+  **Posts from**) in the teal RondConnect bar, left of Messages: United
+  States, Cameroon, your profile's **Current country** when it is another
+  one (for example Canada), or **Every country**. **See posts from every
+  country** appears when a country's posts run out. A post belongs to its
+  author's profile country.
 - Comment, react, save, and **Report** a post (⋯ → Report) to its moderators.
 - **Messages**: start a chat with the pencil, or **Message** on a profile.
   Each message's ⋮ has **Copy text**, **Forward**, **Delete for me** and
@@ -296,5 +299,6 @@ ticket at `/support`.
 | 1.11 | 2026-12-12 | Zebron platform team (written with Claude) | §3: Country and Language rows in the header menu, each opening its list |
 | 1.12 | 2026-12-12 | Zebron platform team (written with Claude) | §8: share a course from the icon on its banner |
 | 1.13 | 2026-12-12 | Zebron platform team (written with Claude) | §10: blog order on the two home pages (Cameroon posts last on zebron.org, first on /cm) |
+| 1.14 | 2026-12-12 | Zebron platform team (written with Claude) | §9: Posts from moved to the teal RondConnect bar; your profile's country is a choice |
 | 1.1 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |
 | 1.10 | 2026-12-07 | Zebron owner | Approved 1.7 to 1.10 ("i approve") |

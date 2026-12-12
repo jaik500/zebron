@@ -43,3 +43,37 @@ export function countryChoices(language: string): { value: string; label: string
     collator.compare(a.label, b.label),
   );
 }
+
+/** A country name as compared: no accents, lower case, straight apostrophes, single spaces. */
+function countryKey(value: string): string {
+  return value
+    .normalize('NFD')
+    .replace(/[̀-ͯ]/g, '')
+    .replace(/[’ʼ]/g, "'")
+    .toLowerCase()
+    .replace(/\s+/g, ' ')
+    .trim()
+    .replace(/\.$/, '');
+}
+
+let byName: Map<string, string> | null = null;
+
+/**
+ * The country code for a name in English or French ("Canada", "Allemagne"),
+ * as the profile's Current country saves it; '' when it is not a country.
+ * Same as worldCountryCode in functions/src/world-countries.ts.
+ */
+export function worldCountryCode(value: string | null | undefined): string {
+  if (!value) return '';
+  if (!byName) {
+    byName = new Map();
+    for (const lang of ['en', 'fr']) {
+      const names = new Intl.DisplayNames([lang], { type: 'region' });
+      for (const code of WORLD_COUNTRY_CODES) {
+        const name = names.of(code);
+        if (name && name !== code) byName.set(countryKey(name), code);
+      }
+    }
+  }
+  return byName.get(countryKey(value)) ?? '';
+}

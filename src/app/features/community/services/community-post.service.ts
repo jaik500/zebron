@@ -23,7 +23,7 @@ import { LoggerService } from '../../../core/services/logger.service';
 import { PendingWritesService, readDoc, readDocs } from '../../../core/services/pending-writes.service';
 import { CommunityScopeService } from './community-scope.service';
 import { CountryService } from '../../../core/country/country.service';
-import { CountryCode, postCountry } from '../../../core/country/country';
+import { postCountry } from '../../../core/country/country';
 
 import {
   CommunityPost,
@@ -234,10 +234,10 @@ export class CommunityPostService {
    * country. Organization communities are never filtered by country.
    */
   readonly feedCountryChoice =
-    signal<CountryCode | '' | null>(null);
+    signal<string | null>(null);
 
   readonly feedCountry =
-    computed<CountryCode | ''>(() => {
+    computed<string>(() => {
       // A community's feed (network plan 1d) shows every country.
       if (this.scope.organizationId() || this.scope.communityId()) return '';
       const choice = this.feedCountryChoice();
