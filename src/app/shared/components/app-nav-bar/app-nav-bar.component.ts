@@ -15,7 +15,7 @@ import { LocalizationService } from '../../../core/services/localization.service
 import { PwaService } from '../../../core/services/pwa.service';
 import { PageViewOffer, PageViewOption, PageViewOptionsService } from '../../page-view/page-view-options.service';
 import { NetworkBadgesService } from '../../../core/services/network-badges.service';
-import { NetworkDestination, activeNetworkDestination, badgeText, isNetworkRoute, networkNavItems } from './network-nav';
+import { NetworkDestination, activeNetworkDestination, badgeText, isNetworkRoute, networkMeItem, networkNavItems } from './network-nav';
 
 /** The bar slides away this long after scrolling stops (or the last touch on it). */
 export const NAV_BAR_HIDE_MS = 5000;
@@ -39,7 +39,7 @@ export const NAV_BAR_HIDE_MS = 5000;
  *   reduced transparency, so the icons stay readable.
  * - On RondConnect pages (/community, /jobs, /companies; network-nav.ts),
  *   signed-in members get the network bar instead: Back, Home (the feed),
- *   Network, Jobs, Messages, Me and ⋯, with unread badges the app already
+ *   Network, Jobs, Messages and ⋯ (whose menu starts with Me, their profile), with unread badges the app already
  *   knows (NetworkBadgesService). It also shows on arriving at such a page.
  * - While it shows, --zb-app-nav-offset on <html> is its height, so
  *   floating buttons (the Help assistant) move up out of its way, and
@@ -64,8 +64,9 @@ export const NAV_BAR_HIDE_MS = 5000;
           <span class="zb-app-nav__label" aria-hidden="true">{{ 'Back' | t }}</span>
         </button>
         @if (networkItems(); as items) {
-          <!-- RondConnect pages (network plan 1f): the five network destinations
-               between Back and ⋯; the page's own destination in the teal pill. -->
+          <!-- RondConnect pages (network plan 1f): four network destinations
+               between Back and ⋯; the page's own destination in the teal pill.
+               Me is the first item of the ⋯ menu. -->
           @for (item of items; track item.key) {
             @let active = activeDestination() === item.key;
             @let badge = badgeFor(item.key);
@@ -103,22 +104,32 @@ export const NAV_BAR_HIDE_MS = 5000;
           <span class="zb-app-nav__label" aria-hidden="true">{{ 'Refresh' | t }}</span>
         </button>
         }
+        @let onMe = activeDestination() === 'me' && networkItems() !== null;
         <button
           type="button"
           class="zb-app-nav__button"
+          [class.zb-app-nav__button--active]="onMe"
           [attr.tabindex]="shown() ? null : -1"
           [matMenuTriggerFor]="moreMenu"
           (menuOpened)="menuOpen.set(true)"
           (menuClosed)="menuClosed()"
           [attr.aria-label]="'More' | t"
           [title]="'More' | t"
+          data-testid="app-nav-more"
         >
-          <mat-icon aria-hidden="true">more_horiz</mat-icon>
+          <span class="zb-app-nav__icon" [class.zb-app-nav__pill]="onMe"><mat-icon aria-hidden="true">more_horiz</mat-icon></span>
           <span class="zb-app-nav__label" aria-hidden="true">{{ 'More' | t }}</span>
         </button>
       </nav>
 
       <mat-menu #moreMenu="matMenu" xPosition="before" yPosition="above" class="!min-w-[230px] !rounded-xl">
+        <!-- Network pages: Me (the member's profile) first. -->
+        @if (meItem(); as me) {
+          <a mat-menu-item [routerLink]="me.url" data-testid="network-nav-me" [attr.aria-current]="activeDestination() === 'me' ? 'page' : null">
+            <mat-icon aria-hidden="true">{{ me.icon }}</mat-icon>
+            <span>{{ me.label | t }}</span>
+          </a>
+        }
         <!-- View choices of the open page (PageViewOptionsService), e.g. Cards / List:
              a dropdown inside the menu, like Language. -->
         @if (pageView.current(); as view) {
@@ -284,7 +295,7 @@ export const NAV_BAR_HIDE_MS = 5000;
     .zb-app-nav__button--home { color: #007979; }
     .zb-app-nav__button:active:not(:disabled) { background: rgb(0 121 121 / 0.12); }
     .zb-app-nav__button:disabled { opacity: 0.35; }
-    /* Network bar: seven buttons share the width (360 px phones included). */
+    /* Network bar: six buttons share the width (360 px phones included). */
     .zb-app-nav--network .zb-app-nav__button { flex: 1 1 0; min-width: 0; padding: 0; }
     .zb-app-nav--network .zb-app-nav__label { font-size: 10px; letter-spacing: -0.2px; white-space: nowrap; }
     .zb-app-nav__icon { position: relative; display: inline-flex; align-items: center; justify-content: center; padding: 1px 10px; border-radius: 9999px; }
@@ -314,8 +325,10 @@ export class AppNavBarComponent {
   /** The network destinations on RondConnect pages for signed-in members; null elsewhere. */
   protected readonly networkItems = computed(() => {
     const userId = this.userId();
-    return userId && isNetworkRoute(this.url()) ? networkNavItems(userId) : null;
+    return userId && isNetworkRoute(this.url()) ? networkNavItems() : null;
   });
+  /** Me in the ⋯ menu, on the same pages as the network bar. */
+  protected readonly meItem = computed(() => (this.networkItems() ? networkMeItem(this.userId()) : null));
   protected readonly activeDestination = computed(() => activeNetworkDestination(this.url(), this.userId()));
 
   protected badgeFor(key: NetworkDestination): string {

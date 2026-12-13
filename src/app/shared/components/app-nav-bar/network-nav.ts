@@ -1,8 +1,9 @@
 /**
  * RondConnect navigation on phones and tablets (network plan 1f,
  * docs/PROFESSIONAL-NETWORK-PLAN.md): on the network's own pages the bottom
- * bar (app-nav-bar) swaps Forward, Home and Refresh for the five network
- * destinations, keeping Back first and ⋯ last. Pure functions, so they are
+ * bar (app-nav-bar) swaps Forward, Home and Refresh for four network
+ * destinations, keeping Back first and ⋯ last; Me (the member's profile) is
+ * the first item of the ⋯ menu. Pure functions, so they are
  * unit tested (tests/unit/network-nav.test.ts).
  */
 
@@ -32,15 +33,19 @@ export function isNetworkRoute(url: string): boolean {
   return /^\/(community|jobs|companies)(\/|$)/.test(path);
 }
 
-/** The five destinations; Me needs the signed-in member's id. */
-export function networkNavItems(userId: string): NetworkNavItem[] {
+/** The four destinations in the bar. */
+export function networkNavItems(): NetworkNavItem[] {
   return [
     { key: 'home', label: 'Home', icon: 'home', url: '/community' },
     { key: 'network', label: 'Network', icon: 'group', url: '/community/network' },
     { key: 'jobs', label: 'Jobs', icon: 'work', url: '/jobs' },
     { key: 'messages', label: 'Messages', icon: 'chat', url: '/community/chat' },
-    { key: 'me', label: 'Me', icon: 'account_circle', url: `/community/users/${encodeURIComponent(userId)}` },
   ];
+}
+
+/** Me, the first item of the ⋯ menu on network pages: the signed-in member's profile. */
+export function networkMeItem(userId: string): NetworkNavItem {
+  return { key: 'me', label: 'Me', icon: 'account_circle', url: `/community/users/${encodeURIComponent(userId)}` };
 }
 
 /** Which destination the page belongs to (null: none of them, e.g. a community page). */

@@ -4,6 +4,7 @@ import {
   activeNetworkDestination,
   badgeText,
   isNetworkRoute,
+  networkMeItem,
   networkNavItems,
 } from '../../src/app/shared/components/app-nav-bar/network-nav';
 
@@ -22,10 +23,10 @@ describe('Network navigation', () => {
     }
   });
 
-  it('lists five destinations, Me pointing at the member', () => {
-    const items = networkNavItems('u 1');
-    expect(items.map((i) => i.key)).toEqual(['home', 'network', 'jobs', 'messages', 'me']);
-    expect(items[4].url).toBe('/community/users/u%201');
+  it('lists four destinations in the bar, and Me (for the ⋯ menu) pointing at the member', () => {
+    const items = networkNavItems();
+    expect(items.map((i) => i.key)).toEqual(['home', 'network', 'jobs', 'messages']);
+    expect(networkMeItem('u 1').url).toBe('/community/users/u%201');
   });
 
   it('marks the destination of the page', () => {

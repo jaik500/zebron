@@ -111,6 +111,7 @@ import {
 import { CommunityModerationService } from '../../services/community-moderation.service';
 import { CommunityScopeService } from '../../services/community-scope.service';
 import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
+import { NetworkNavItem, networkMeItem, networkNavItems } from '../../../../shared/components/app-nav-bar/network-nav';
 
 @Component({
   selector: 'app-community-home',
@@ -767,6 +768,16 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
             </button>
 
             <mat-menu #moreMenu="matMenu" xPosition="before">
+              <!-- The phone network bar's destinations (Network, Jobs, Messages, Me), for the public feed. -->
+              @if (networkMenuItems(); as items) {
+                @for (item of items; track item.key) {
+                  <a mat-menu-item [routerLink]="item.url" [attr.data-testid]="'feed-menu-' + item.key">
+                    <mat-icon>{{ item.icon }}</mat-icon>
+                    <span>{{ item.label | t }}</span>
+                  </a>
+                }
+                <mat-divider></mat-divider>
+              }
               <a mat-menu-item routerLink="/community/notifications">
                 <mat-icon>{{ hasUnreadNotifications() ? 'notifications' : 'notifications_none' }}</mat-icon>
                 <span>{{ 'Notifications' | t }}</span>
@@ -1484,6 +1495,16 @@ export class CommunityHomeComponent
   // =============================================================
   // CURRENT USER
   // =============================================================
+
+  /**
+   * The phone network bar's destinations, in the header's ⋮ menu: Network,
+   * Jobs, Messages and Me (Home is this page). Public feed, signed in only.
+   */
+  networkMenuItems(): NetworkNavItem[] | null {
+    const userId = this.currentUserId();
+    if (!userId || this.isOrganizationCommunity()) return null;
+    return [...networkNavItems().filter((item) => item.key !== 'home'), networkMeItem(userId)];
+  }
 
   currentUserId(): string | null {
 
