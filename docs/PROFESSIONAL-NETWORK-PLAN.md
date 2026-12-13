@@ -144,8 +144,12 @@ are.
       the one list query; jobs and the /cm chips link to company pages) /companies with country-first search; jobs
       link to the company page (today the /cm "companies hiring" chips
       search the job board).
-- [ ] **2d Claim a page.** Companies seen only as job employers can be
-      claimed by applying as an organization.
+- [x] **2d Claim a page.** Companies seen only as job employers can be
+      claimed by applying as an organization. (Done 13 December 2026: **Is
+      this your company? Claim its page** on a job whose employer has no
+      page, and on **Company not found**; it opens /organizations/apply with
+      `?name=` filled in. Still to come: linking the copied jobs to the new
+      organization.)
 
 ### Phase 3: freelance services marketplace
 

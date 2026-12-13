@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.24
+version: 1.25
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -122,6 +122,12 @@ card to open it.
   country first), and **Search companies** looks for a name. When your
   search also matches companies elsewhere, the page says how many, with a
   link to **Every country**.
+- **Claim a company page:** when a job's employer has no page on Zebron,
+  the job shows **Is this your company? Claim its page**. It opens the
+  organization application with the company's name filled in; once Zebron
+  approves it, the company has its page. **Company not found** offers the
+  same (**Apply to bring it onto Zebron**). Jobs copied from other sites
+  stay as they are; the company posts its own jobs from Zebron.
 - **Follow** a company on its page (signed in) to keep up with it: the page
   shows how many followers it has, and **Following** when you follow it (tap
   again to stop). Signed-in members also see the company's **Posts**: the
@@ -370,5 +376,6 @@ ticket at `/support`.
 | 1.22 | 2026-12-12 | Zebron platform team (written with Claude) | §9: written recommendations |
 | 1.23 | 2026-12-13 | Zebron platform team (written with Claude) | §7: following companies and company posts |
 | 1.24 | 2026-12-13 | Zebron platform team (written with Claude) | §7: the Country menu on Companies |
+| 1.25 | 2026-12-13 | Zebron platform team (written with Claude) | §7: claiming a company page |
 | 1.1 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |
 | 1.10 | 2026-12-07 | Zebron owner | Approved 1.7 to 1.10 ("i approve") |

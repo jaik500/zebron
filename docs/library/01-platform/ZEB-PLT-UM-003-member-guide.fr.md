@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.24
+version: 1.25
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -135,6 +135,14 @@ la **flèche** d’une carte pour l’ouvrir.
   entreprises** cherche un nom. Quand votre recherche trouve aussi des
   entreprises ailleurs, la page indique combien, avec un lien vers **Tous
   les pays**.
+- **Revendiquer une page entreprise :** quand l’employeur d’une offre n’a
+  pas de page sur Zebron, l’offre affiche **C’est votre entreprise ?
+  Revendiquez sa page**. Le lien ouvre la demande d’inscription d’une
+  organisation avec le nom de l’entreprise déjà rempli ; une fois la demande
+  approuvée par Zebron, l’entreprise a sa page. **Entreprise introuvable**
+  propose la même chose (**Demandez à l’inscrire sur Zebron**). Les offres
+  copiées d’autres sites restent telles quelles ; l’entreprise publie ses
+  propres offres depuis Zebron.
 - **Suivre** une entreprise sur sa page (connecté) permet de garder le
   contact : la page indique son nombre d’abonnés, et **Abonné** quand vous la
   suivez (touchez à nouveau pour arrêter). Les membres connectés voient aussi
@@ -409,5 +417,6 @@ sinon ouvrez une demande sur `/support`.
 | 1.22 | 2026-12-12 | Zebron platform team (rédigé avec Claude) | §9 : les recommandations écrites |
 | 1.23 | 2026-12-13 | Zebron platform team (rédigé avec Claude) | §7 : suivre une entreprise et les publications d’entreprise |
 | 1.24 | 2026-12-13 | Zebron platform team (rédigé avec Claude) | §7 : le menu Pays de la page Entreprises |
+| 1.25 | 2026-12-13 | Zebron platform team (rédigé avec Claude) | §7 : revendiquer une page entreprise |
 | 1.1 | 2026-12-06 | Zebron owner | Approuvé (« Yes, approve them ») |
 | 1.10 | 2026-12-07 | Zebron owner | Approuvé de 1.7 à 1.10 (« i approve ») |

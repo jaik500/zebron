@@ -307,4 +307,7 @@ export const FR_NETWORK: Readonly<Record<string, string>> = {
   'Myself': 'Moi-même',
   '1 more company in other countries.': '1 autre entreprise dans d’autres pays.',
   '{n} more companies in other countries.': '{n} autres entreprises dans d’autres pays.',
+  'Is this your company? Claim its page': 'C’est votre entreprise ? Revendiquez sa page',
+  'Is this your company?': 'C’est votre entreprise ?',
+  'Apply to bring it onto Zebron': 'Demandez à l’inscrire sur Zebron',
 };

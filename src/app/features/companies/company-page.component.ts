@@ -129,6 +129,10 @@ import { CompanyFollowService, CompanyPage, CompanyPageService, companyInitials 
           <h1 class="text-lg font-semibold text-[#032D42]">{{ 'Company not found' | t }}</h1>
           <p class="mt-1 text-sm text-slate-500">{{ 'This company has no page on Zebron, or it is not public.' | t }}</p>
           <a routerLink="/companies" class="mt-3 inline-block text-sm font-semibold text-[#007979] hover:underline">{{ 'See all companies' | t }}</a>
+          <p class="mt-4 text-sm text-slate-500">
+            {{ 'Is this your company?' | t }}
+            <a routerLink="/organizations/apply" class="font-semibold text-[#007979] hover:underline" data-testid="company-claim">{{ 'Apply to bring it onto Zebron' | t }}</a>
+          </p>
         </section>
       }
     </div>

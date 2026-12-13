@@ -688,6 +688,9 @@ export class OrganizationApplicationFormComponent
       this.route.snapshot.paramMap.get('id');
 
     if (!requestId) {
+      // Network plan 2d: "Claim its page" on a job passes the employer's name.
+      const claimed = (this.route.snapshot.queryParamMap.get('name') ?? '').trim().slice(0, 160);
+      if (claimed) this.form.controls.organizationName.setValue(claimed);
       return;
     }
 

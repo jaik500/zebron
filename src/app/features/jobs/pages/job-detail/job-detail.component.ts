@@ -8,6 +8,7 @@ import { CommonModule, DOCUMENT, Location, isPlatformBrowser } from '@angular/co
 import { MatIconModule } from '@angular/material/icon';
 
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
 import { Job, EmploymentType, WorkArrangement, jobExpiresAtMillis } from '../../../../core/models/job.model';
 
@@ -22,7 +23,7 @@ import { CourseService } from '../../../courses/course.service';
 
   standalone: true,
 
-  imports: [CommonModule, RouterLink, MatIconModule, SaveJobButtonComponent, ShareMenuComponent],
+  imports: [CommonModule, RouterLink, MatIconModule, SaveJobButtonComponent, ShareMenuComponent, TranslatePipe],
 
   template: `
     <!-- =========================================================
@@ -259,6 +260,11 @@ import { CourseService } from '../../../courses/course.service';
                     {{ currentJob.organizationName }}
                   }
                 </p>
+                <!-- Network plan 2d: an employer with no company page can claim one by applying. -->
+                @if (!currentJob.organizationId && currentJob.organizationName) {
+                  <a routerLink="/organizations/apply" [queryParams]="{ name: currentJob.organizationName }" data-testid="job-claim-company"
+                    class="mt-1 inline-block text-xs font-semibold text-[#007979] hover:underline">{{ 'Is this your company? Claim its page' | t }}</a>
+                }
 
                 @if (currentJob.sourceName || currentJob.postedAt || currentJob.createdAt) {
                   <p class="mt-1 text-sm text-gray-500">

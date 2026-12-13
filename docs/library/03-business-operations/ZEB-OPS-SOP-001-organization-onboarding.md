@@ -3,8 +3,8 @@ id: ZEB-OPS-SOP-001
 title: "SOP: Organization onboarding"
 application: Business operations
 type: Standard operating procedure
-version: 1.0
-status: Approved
+version: 1.1
+status: Draft
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-06
@@ -80,6 +80,7 @@ organization whose owner has finished setup and whose team can sign in.
 | Provisioning failed or stopped (application stays **Approved** or **Provisioning**, or shows an error) | Open the application again and use **Recover Provisioning** (shown once the organization exists). It re-runs the missing steps and is safe to repeat. If it still fails, follow ZEB-OPS-SOP-002 and give the application ID. |
 | The applicant wants to change the application after submitting | Only Zebron can change it. Reject with a reason asking them to submit a new one, or make the change with them on a call and note it in the contact mailbox. |
 | The primary contact has left, or the wrong person is the owner | After approval, use **Transfer ownership** (the owner requests it in **Contract & Billing**, or you approve it in **Admin → Partner Requests**). |
+| The application claims a company seen on the job board (it came from **Claim its page** on a job, so the name matches an employer of jobs copied from other sites) | Check the applicant really represents that company: the primary contact's email is on the company's own domain, or the website or phone confirms it. If not, reject with the reason. After approval, the copied jobs stay as they are (they are not linked to the new organization); the organization posts its own jobs. |
 | The organization is a duplicate of one that exists | Reject with the reason and tell them which organization to join (an owner there can invite them). |
 | An application they asked for is switched off platform-wide | Approve with what is available and tell them; they request the rest from **Contract & Billing** later. |
 | The organization is in a country Zebron does not support yet | Approve if the applications they need work without local payment or tax rules; otherwise reject with the reason and keep their contact. |
@@ -107,3 +108,4 @@ organization whose owner has finished setup and whose team can sign in.
 | --- | --- | --- | --- |
 | 1.0 | 2026-12-05 | Zebron platform team (written with Claude) | First version, from the application review page and the Knowledge Center articles (edition 258) |
 | 1.0 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |
+| 1.1 | 2026-12-13 | Zebron platform team (written with Claude) | §7: applications that claim a company seen on the job board (network plan 2d) |
