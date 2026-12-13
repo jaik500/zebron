@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.23
+version: 1.24
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -129,8 +129,12 @@ la **flèche** d’une carte pour l’ouvrir.
   Zebron l’a vérifiée, son pays, **Site web**, **À propos** et **Offres
   ouvertes**. Sur une offre, le nom de l’employeur ouvre sa page quand
   l’employeur est sur Zebron ; sur zebron.org/cm, les puces des **entreprises
-  qui recrutent** aussi. **Entreprises** les liste toutes, avec une recherche
-  par nom.
+  qui recrutent** aussi. **Entreprises** les liste, en commençant par les
+  entreprises de votre pays (s’il en a) ; le menu **Pays** montre un autre
+  pays ou **Tous les pays** (votre pays d’abord), et **Rechercher des
+  entreprises** cherche un nom. Quand votre recherche trouve aussi des
+  entreprises ailleurs, la page indique combien, avec un lien vers **Tous
+  les pays**.
 - **Suivre** une entreprise sur sa page (connecté) permet de garder le
   contact : la page indique son nombre d’abonnés, et **Abonné** quand vous la
   suivez (touchez à nouveau pour arrêter). Les membres connectés voient aussi
@@ -404,5 +408,6 @@ sinon ouvrez une demande sur `/support`.
 | 1.21 | 2026-12-12 | Zebron platform team (rédigé avec Claude) | §9 : les relations (Se connecter, invitations, Mon réseau) ; §12 : le bouton Réseau ouvre Mon réseau |
 | 1.22 | 2026-12-12 | Zebron platform team (rédigé avec Claude) | §9 : les recommandations écrites |
 | 1.23 | 2026-12-13 | Zebron platform team (rédigé avec Claude) | §7 : suivre une entreprise et les publications d’entreprise |
+| 1.24 | 2026-12-13 | Zebron platform team (rédigé avec Claude) | §7 : le menu Pays de la page Entreprises |
 | 1.1 | 2026-12-06 | Zebron owner | Approuvé (« Yes, approve them ») |
 | 1.10 | 2026-12-07 | Zebron owner | Approuvé de 1.7 à 1.10 (« i approve ») |

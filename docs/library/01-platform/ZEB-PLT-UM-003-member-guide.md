@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.23
+version: 1.24
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -117,7 +117,11 @@ card to open it.
   has checked it, country, **Website**, **About** and **Open jobs**. On a job,
   the employer's name opens its page when the employer is on Zebron; on
   zebron.org/cm, the **companies hiring** chips do too. **Companies** lists
-  them all, with a search by name.
+  them, opening on the companies of your country (when it has some); the
+  **Country** menu shows another country or **Every country** (your
+  country first), and **Search companies** looks for a name. When your
+  search also matches companies elsewhere, the page says how many, with a
+  link to **Every country**.
 - **Follow** a company on its page (signed in) to keep up with it: the page
   shows how many followers it has, and **Following** when you follow it (tap
   again to stop). Signed-in members also see the company's **Posts**: the
@@ -365,5 +369,6 @@ ticket at `/support`.
 | 1.21 | 2026-12-12 | Zebron platform team (written with Claude) | §9: connections (Connect, invitations, My network); §12: the Network button opens My network |
 | 1.22 | 2026-12-12 | Zebron platform team (written with Claude) | §9: written recommendations |
 | 1.23 | 2026-12-13 | Zebron platform team (written with Claude) | §7: following companies and company posts |
+| 1.24 | 2026-12-13 | Zebron platform team (written with Claude) | §7: the Country menu on Companies |
 | 1.1 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |
 | 1.10 | 2026-12-07 | Zebron owner | Approved 1.7 to 1.10 ("i approve") |

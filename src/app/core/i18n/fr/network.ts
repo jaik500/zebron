@@ -305,4 +305,6 @@ export const FR_NETWORK: Readonly<Record<string, string>> = {
   'No posts yet.': 'Aucune publication pour l’instant.',
   'Post as': 'Publier en tant que',
   'Myself': 'Moi-même',
+  '1 more company in other countries.': '1 autre entreprise dans d’autres pays.',
+  '{n} more companies in other countries.': '{n} autres entreprises dans d’autres pays.',
 };

@@ -138,9 +138,10 @@ are.
       administrators, `communityPosts.company`; the company page lists its
       last 10 posts. Still to come: notifying followers, a "companies you
       follow" list, and ranking followed companies first in the feed.)
-- [ ] **2c Company directory** (started: /companies lists every company
-      with a name search; jobs and the /cm chips link to company pages;
-      still to come: country-first search) /companies with country-first search; jobs
+- [x] **2c Company directory** (done 13 December 2026: /companies opens
+      on the visitor's country, a **Country** menu with **Every country**
+      (visitor's country first) and a name search, all in the browser from
+      the one list query; jobs and the /cm chips link to company pages) /companies with country-first search; jobs
       link to the company page (today the /cm "companies hiring" chips
       search the job board).
 - [ ] **2d Claim a page.** Companies seen only as job employers can be
