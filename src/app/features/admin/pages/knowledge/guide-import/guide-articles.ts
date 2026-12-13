@@ -22,7 +22,7 @@ export interface GuideArticle {
   content: string;
 }
 
-export const GUIDE_EDITION = 293;
+export const GUIDE_EDITION = 294;
 
 export const GUIDE_ARTICLES: GuideArticle[] = [
   {
@@ -1409,7 +1409,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     category: "Community",
     audience: ["all"],
     tags: ["communities", "community", "rondconnect", "join", "ask to join", "requested", "new community", "discover", "your communities", "open community", "groups"],
-    content: "# Where\n\nIn RondConnect, tap **⋮** (More) at the right end of the teal bar, then **Communities**, or open /community/communities.\n\n# The list\n\n- **Your communities** first, then **Discover** (the others, your country first). **Search communities** filters both.\n- Each community is one compact row: its initials, name, place and member count (a **lock** means you must ask to join; **Closed** means it no longer takes members), and the first two lines of its description.\n- Tap anywhere on a row to open the community (its **Posts**, **About** and **Members**). A **›** at the right marks the ones you can open; there is no separate Open button.\n- Communities you haven't joined show **Join**, or **Ask to join** for those that need approval. **Requested** means your request is waiting for a moderator.\n\n# New community\n\nZebron platform administrators create communities: **New community** next to the search box. On phones it is the round **+** at the top right of the green header, beside **RondConnect › Communities**.\n\n> Members cannot create communities yet.",
+    content: "# Where\n\nIn RondConnect, tap **⋮** (More) at the right end of the teal bar, then **Communities**, or open /community/communities.\n\n# The list\n\n- **Your communities** first, then **Discover** (the others, your country first). **Search communities** filters both.\n- Each community is one compact row: its initials, name, place and member count (a **lock** means you must ask to join; **Closed** means it no longer takes members), and the first two lines of its description.\n- Tap anywhere on a row to open the community (its **Posts**, **About** and **Members**). A **›** at the right marks the ones you can open; there is no separate Open button.\n- Communities you haven't joined show **Join**, or **Ask to join** for those that need approval. **Requested** means your request is waiting for a moderator.\n\n# A community's page\n\nAt the top: **← Communities**, the name, place and members, the description, and the **Posts**, **About** and **Members** tabs. **Edit** (moderators) and **Leave** (or **Withdraw request**) are beside the name; on phones they are small round icons (a pencil, and an arrow out of a door) on the same line as **← Communities**. Hold or hover an icon to see its name.\n\n# New community\n\nZebron platform administrators create communities: **New community** next to the search box. On phones it is the round **+** at the top right of the green header, beside **RondConnect › Communities**.\n\n> Members cannot create communities yet.",
   },
   {
     slug: "dev-community-for-you",

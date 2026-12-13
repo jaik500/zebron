@@ -32,9 +32,38 @@ export type CommunityGroupTab = 'posts' | 'about' | 'members';
       <section class="mb-4 overflow-hidden rounded-2xl border border-[#D6E6E7] bg-white">
         <div class="h-2 bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f]" aria-hidden="true"></div>
         <div class="p-4">
-          <a routerLink="/community/communities" class="inline-flex items-center gap-1 text-xs font-semibold text-[#007979] hover:underline">
-            <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-base">arrow_back</mat-icon>{{ 'Communities' | t }}
-          </a>
+          <div class="flex items-center gap-2">
+            <a routerLink="/community/communities" class="inline-flex flex-1 items-center gap-1 text-xs font-semibold text-[#007979] hover:underline">
+              <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-base !leading-none">arrow_back</mat-icon>{{ 'Communities' | t }}
+            </a>
+            <!-- Phones: Edit, Leave… as small round icons on this line. -->
+            <div class="flex shrink-0 items-center gap-1.5 sm:hidden">
+              @if (current.moderator) {
+                <button type="button" [class]="iconButton" [attr.aria-label]="'Edit' | t" [title]="'Edit' | t" (click)="edit(current.group)">
+                  <mat-icon aria-hidden="true" class="!h-[18px] !w-[18px] !text-[18px] !leading-none">edit</mat-icon>
+                </button>
+              }
+              @switch (current.status) {
+                @case ('member') {
+                  <button type="button" [class]="iconButton" [disabled]="busy()" [attr.aria-label]="'Leave' | t" [title]="'Leave' | t" (click)="leave(current.group)">
+                    <mat-icon aria-hidden="true" class="!h-[18px] !w-[18px] !text-[18px] !leading-none">logout</mat-icon>
+                  </button>
+                }
+                @case ('pending') {
+                  <button type="button" [class]="iconButton" [disabled]="busy()" [attr.aria-label]="'Withdraw request' | t" [title]="'Withdraw request' | t" (click)="leave(current.group)">
+                    <mat-icon aria-hidden="true" class="!h-[18px] !w-[18px] !text-[18px] !leading-none">undo</mat-icon>
+                  </button>
+                }
+                @default {
+                  @if (current.group.active) {
+                    <button type="button" class="h-8 rounded-full bg-[#007979] px-3 text-xs font-semibold text-white hover:bg-[#006b6b] disabled:opacity-60" [disabled]="busy()" (click)="join(current.group)">
+                      {{ (current.group.visibility === 'approval' ? 'Ask to join' : 'Join') | t }}
+                    </button>
+                  }
+                }
+              }
+            </div>
+          </div>
           <div class="mt-2 flex flex-wrap items-start gap-3">
             <span aria-hidden="true" class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#E5F4F4] text-lg font-bold text-[#007979]">{{ initials(current.group.name) }}</span>
             <div class="min-w-0 flex-1">
@@ -53,7 +82,7 @@ export type CommunityGroupTab = 'posts' | 'about' | 'members';
                 }
               </p>
             </div>
-            <div class="flex shrink-0 items-center gap-2">
+            <div class="flex shrink-0 items-center gap-2 max-sm:hidden">
               @if (current.moderator) {
                 <button mat-stroked-button type="button" class="!rounded-xl" (click)="edit(current.group)">
                   <mat-icon>edit</mat-icon>{{ 'Edit' | t }}
@@ -191,6 +220,10 @@ export type CommunityGroupTab = 'posts' | 'about' | 'members';
   `,
 })
 export class CommunityGroupHeaderComponent {
+  /** Phones: Edit / Leave / Withdraw as 32 px round outlined icon buttons. */
+  protected readonly iconButton =
+    'inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-300 text-teal-700 hover:bg-teal-50 disabled:opacity-50';
+
   protected readonly service = inject(CommunityGroupService);
   private readonly auth = inject(AuthService);
   private readonly i18n = inject(I18nService);
