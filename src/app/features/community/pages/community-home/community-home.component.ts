@@ -766,8 +766,8 @@ import { NetworkNavItem, networkMeItem, networkNavItems } from '../../../../shar
             <mat-menu #moreMenu="matMenu" xPosition="before">
               <!-- The phone network bar's destinations (Network, Jobs, Messages, Me), for the public feed. -->
               @if (networkMenuItems(); as items) {
-                @for (item of items; track item.key) {
-                  <a mat-menu-item [routerLink]="item.url" [attr.data-testid]="'feed-menu-' + item.key">
+                @for (item of items; track item.url) {
+                  <a mat-menu-item [routerLink]="item.url" [attr.data-testid]="'feed-menu-' + item.label.toLowerCase()">
                     <mat-icon>{{ item.icon }}</mat-icon>
                     <span>{{ item.label | t }}</span>
                   </a>
@@ -1507,12 +1507,15 @@ export class CommunityHomeComponent
 
   /**
    * The phone network bar's destinations, in the header's ⋮ menu: Network,
-   * Jobs, Messages and Me (Home is this page). Public feed, signed in only.
+   * Jobs, Companies, Messages and Me (Home is this page). Public feed,
+   * signed in only.
    */
   networkMenuItems(): NetworkNavItem[] | null {
     const userId = this.currentUserId();
     if (!userId || this.isOrganizationCommunity()) return null;
-    return [...networkNavItems().filter((item) => item.key !== 'home'), networkMeItem(userId)];
+    const [, network, jobs, messages] = networkNavItems();
+    const companies: NetworkNavItem = { key: 'jobs', label: 'Companies', icon: 'business', url: '/companies' };
+    return [network, jobs, companies, messages, networkMeItem(userId)];
   }
 
   currentUserId(): string | null {

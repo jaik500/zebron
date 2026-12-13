@@ -216,6 +216,26 @@ import { CommunityScopeService } from '../../services/community-scope.service';
             </a>
           }
 
+          <!-- COMPANIES: the company directory (/companies), public RondConnect only -->
+          @if (!scope.isOrganizationCommunity()) {
+            <a
+              mat-button
+              class="!w-full !justify-start
+                     !rounded-xl
+                     !text-[#032D42]
+                     hover:!bg-[#E5F4F4]
+                     hover:!text-[#007979]"
+              routerLink="/companies"
+              routerLinkActive="!bg-[#E5F4F4] !text-[#007979]"
+              data-testid="sidebar-companies"
+            >
+              <mat-icon>business</mat-icon>
+              <span class="ml-2">
+                {{ 'Companies' | t }}
+              </span>
+            </a>
+          }
+
         </div>
 
       </section>
@@ -416,7 +436,7 @@ export class CommunitySidebarComponent {
   private readonly moderation =
     inject(CommunityModerationService);
 
-  private readonly scope =
+  protected readonly scope =
     inject(CommunityScopeService);
 
   /**
