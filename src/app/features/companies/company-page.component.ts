@@ -1,5 +1,7 @@
-import { ChangeDetectionStrategy, Component, effect, inject, input, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
+import { DatePipe } from '@angular/common';
+import { Router, RouterLink } from '@angular/router';
+import { HotToastService } from '@ngxpert/hot-toast';
 import { MatIconModule } from '@angular/material/icon';
 
 import { Job } from '../../core/models/job.model';
@@ -7,7 +9,9 @@ import { countryName } from '../../core/country/world';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { PageTitleService } from '../../core/services/page-title.service';
-import { CompanyPage, CompanyPageService, companyInitials } from './company-page.service';
+import { AuthService } from '../../core/services/auth.service';
+import { CommunityPost } from '../community/models/community-post.model';
+import { CompanyFollowService, CompanyPage, CompanyPageService, companyInitials } from './company-page.service';
 
 /**
  * /companies/:key (network plan phase 2a): a company's public page, from
@@ -18,7 +22,7 @@ import { CompanyPage, CompanyPageService, companyInitials } from './company-page
 @Component({
   selector: 'app-company-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, MatIconModule, TranslatePipe],
+  imports: [RouterLink, DatePipe, MatIconModule, TranslatePipe],
   template: `
     <div class="mx-auto w-full max-w-4xl px-3 py-4 sm:px-6 sm:py-6">
       <a routerLink="/companies" class="inline-flex items-center gap-1 text-sm font-semibold text-[#007979] hover:underline">
@@ -52,13 +56,21 @@ import { CompanyPage, CompanyPageService, companyInitials } from './company-page
                 <span aria-hidden="true">·</span>
               }
               <span>{{ (jobs().length === 1 ? '{n} open job' : '{n} open jobs') | t: { n: jobs().length } }}</span>
+              <span aria-hidden="true">·</span>
+              <span data-testid="company-followers">{{ (followers() === 1 ? '{n} follower' : '{n} followers') | t: { n: followers() } }}</span>
             </p>
-            @if (current.website) {
-              <a [href]="current.website" target="_blank" rel="noopener noreferrer nofollow"
-                class="mt-3 inline-flex h-9 items-center gap-1.5 rounded-full border border-slate-300 px-4 text-sm font-semibold text-[#007979] hover:bg-teal-50">
-                <mat-icon aria-hidden="true" class="!h-[18px] !w-[18px] !text-[18px] !leading-none">language</mat-icon>{{ 'Website' | t }}
-              </a>
-            }
+            <div class="mt-3 flex flex-wrap gap-2">
+              <button type="button" (click)="toggleFollow(current)" [disabled]="following() === null || saving()" data-testid="company-follow"
+                [class]="following() ? 'inline-flex h-9 items-center gap-1.5 rounded-full border border-[#007979] px-4 text-sm font-semibold text-[#007979] hover:bg-teal-50 disabled:opacity-60' : 'inline-flex h-9 items-center gap-1.5 rounded-full bg-[#007979] px-4 text-sm font-semibold text-white hover:bg-[#00686A] disabled:opacity-60'">
+                <mat-icon aria-hidden="true" class="!h-[18px] !w-[18px] !text-[18px] !leading-none">{{ following() ? 'check' : 'add' }}</mat-icon>{{ (following() ? 'Following' : 'Follow') | t }}
+              </button>
+              @if (current.website) {
+                <a [href]="current.website" target="_blank" rel="noopener noreferrer nofollow"
+                  class="inline-flex h-9 items-center gap-1.5 rounded-full border border-slate-300 px-4 text-sm font-semibold text-[#007979] hover:bg-teal-50">
+                  <mat-icon aria-hidden="true" class="!h-[18px] !w-[18px] !text-[18px] !leading-none">language</mat-icon>{{ 'Website' | t }}
+                </a>
+              }
+            </div>
           </div>
         </section>
 
@@ -66,6 +78,29 @@ import { CompanyPage, CompanyPageService, companyInitials } from './company-page
           <section class="mt-4 rounded-2xl border border-[#D6E6E7] bg-white p-4 sm:p-6">
             <h2 class="text-base font-semibold text-[#032D42]">{{ 'About' | t }}</h2>
             <p class="mt-2 whitespace-pre-line text-sm text-[#32505A]">{{ current.description }}</p>
+          </section>
+        }
+
+        @if (signedIn()) {
+          <section class="mt-4 rounded-2xl border border-[#D6E6E7] bg-white p-4 sm:p-6" data-testid="company-posts">
+            <h2 class="text-base font-semibold text-[#032D42]">{{ 'Posts' | t }}</h2>
+            @if (posts().length) {
+              <ul class="mt-2 divide-y divide-slate-100">
+                @for (post of posts(); track post.id) {
+                  <li>
+                    <a [routerLink]="['/community/post', post.id]" class="block py-3 hover:text-[#007979]">
+                      <span class="block font-semibold text-[#032D42]">{{ post.title }}</span>
+                      <span class="mt-0.5 line-clamp-2 block text-sm text-[#32505A]">{{ post.content }}</span>
+                      @if (post.createdAt) {
+                        <span class="mt-0.5 block text-xs text-slate-500">{{ post.createdAt.toDate() | date: 'mediumDate' }}</span>
+                      }
+                    </a>
+                  </li>
+                }
+              </ul>
+            } @else {
+              <p class="mt-2 text-sm text-slate-500">{{ 'No posts yet.' | t }}</p>
+            }
           </section>
         }
 
@@ -106,14 +141,70 @@ export class CompanyPageComponent {
   private readonly service = inject(CompanyPageService);
   private readonly i18n = inject(I18nService);
   private readonly pageTitle = inject(PageTitleService);
+  private readonly follows = inject(CompanyFollowService);
+  private readonly auth = inject(AuthService);
+  private readonly router = inject(Router);
+  private readonly toast = inject(HotToastService);
 
   protected readonly loading = signal(true);
   protected readonly company = signal<CompanyPage | null>(null);
   protected readonly jobs = signal<Job[]>([]);
   protected readonly initials = companyInitials;
+  protected readonly followers = signal(0);
+  /** null while unknown. */
+  protected readonly following = signal<boolean | null>(null);
+  protected readonly saving = signal(false);
+  protected readonly posts = signal<CommunityPost[]>([]);
+  private readonly uid = computed(() => this.auth.firebaseUser()?.uid ?? null);
+  protected readonly signedIn = computed(() => this.uid() !== null);
 
   constructor() {
     effect(() => void this.load(this.key()));
+    // Follow state and posts need the sign-in, which may come after the page.
+    effect(() => {
+      const uid = this.uid();
+      const company = this.company();
+      untracked(() => void this.loadMine(uid, company));
+    });
+  }
+
+  private async loadMine(uid: string | null, company: CompanyPage | null): Promise<void> {
+    if (!company) return;
+    if (!uid) {
+      this.following.set(false);
+      this.posts.set([]);
+      return;
+    }
+    const [following, posts] = await Promise.all([
+      this.follows.isFollowing(uid, company.slug),
+      this.follows.posts(company.slug).catch((error) => {
+        console.error('[Company page] Posts failed:', error);
+        return [] as CommunityPost[];
+      }),
+    ]);
+    this.following.set(following);
+    this.posts.set(posts);
+  }
+
+  protected async toggleFollow(company: CompanyPage): Promise<void> {
+    const uid = this.uid();
+    if (!uid) {
+      await this.router.navigate(['/login']);
+      return;
+    }
+    const follow = !this.following();
+    this.saving.set(true);
+    try {
+      await this.follows.setFollowing(uid, company.slug, follow);
+      this.following.set(follow);
+      // The stored count catches up a moment later; show it at once.
+      this.followers.update((n) => Math.max(0, n + (follow ? 1 : -1)));
+    } catch (error) {
+      console.error('[Company page] Follow failed:', error);
+      this.toast.error(this.i18n.t('Something went wrong. Please try again.'));
+    } finally {
+      this.saving.set(false);
+    }
   }
 
   private async load(key: string): Promise<void> {
@@ -121,7 +212,14 @@ export class CompanyPageComponent {
     try {
       const company = await this.service.find(key);
       this.company.set(company);
-      this.jobs.set(company ? await this.service.openJobs(company.organizationIds) : []);
+      const [jobs, followers] = company
+        ? await Promise.all([
+            this.service.openJobs(company.organizationIds),
+            this.follows.followers(company.slug).catch(() => 0),
+          ])
+        : [[] as Job[], 0];
+      this.jobs.set(jobs);
+      this.followers.set(followers);
       if (company) this.pageTitle.setDocumentTitle(company.name);
     } catch (error) {
       console.error('[Company page] Load failed:', error);

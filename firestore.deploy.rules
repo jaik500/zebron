@@ -1052,6 +1052,18 @@ match /companyPages/{organizationId} {
 allow read: if resource.data.listed == true || isPlatformAdmin();
 allow write: if false;
 }
+match /companyFollows/{followId} {
+allow read, delete: if isAuthenticated() && resource.data.userId == request.auth.uid;
+allow create: if isAuthenticated()
+&& request.resource.data.keys().hasOnly(["userId", "slug", "createdAt"])
+&& request.resource.data.userId == request.auth.uid
+&& isText(request.resource.data.slug, 1, 128)
+&& followId == request.auth.uid + "_" + request.resource.data.slug
+&& request.resource.data.createdAt == request.time;
+}
+match /companyStats/{slug} {
+allow read: if true;
+}
 match /communityProfiles/{userId} {
 function professionalKeys() {
 return [
@@ -2024,10 +2036,12 @@ return isAuthenticated()
 "textStyle",
 "communityId",
 "communityName",
+"company",
 "createdAt",
 "updatedAt"
 ])
 && data.authorId == request.auth.uid
+&& (!("company" in data) || isCompanyPost(data, organizationId))
 && validPostAttachments(data)
 && (
 data.get("pollId", null) == null
@@ -2054,6 +2068,15 @@ data.pollId is string
 && (!("communityId" in data) || (organizationId == null && isText(data.get("communityName", ""), 1, 80)
 && get(/databases/$(database)/documents/communityMembers/$(data.communityId + "_" + request.auth.uid)).data.status == "member"))
 && canSeeCommunityScope(organizationId);
+}
+function isCompanyPost(data, organizationId) {
+let c = data.company;
+let page = get(/databases/$(database)/documents/companyPages/$(c.id)).data;
+return organizationId == null && !("communityId" in data)
+&& c.keys().hasOnly(["id", "name", "slug", "logoUrl"])
+&& page.listed == true && c.name == page.name
+&& c.slug == page.slug && c.logoUrl == page.logoUrl
+&& isOrganizationAdmin(c.id);
 }
 function isAuthorEditingPost() {
 let rs = resource.data;

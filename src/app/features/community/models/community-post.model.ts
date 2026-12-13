@@ -190,6 +190,13 @@ trendingScore?: number;
   communityId?: string;
   communityName?: string;
 
+  /**
+   * Posted as a company (network plan 2b) by one of its administrators:
+   * the feed shows the company, not the person. firestore.rules checks
+   * the fields against companyPages/{id}. Public posts only.
+   */
+  company?: PostCompany;
+
   /** A poll attached to the post (polls/{pollId}). */
   pollId?: string;
 
@@ -216,6 +223,15 @@ trendingScore?: number;
 // ============================================================
 // COMMUNITY POST AUTHOR
 // ============================================================
+
+/** The company a post was made as (companyPages/{id}). */
+export interface PostCompany {
+  /** The organization id (companyPages/{id}). */
+  id: string;
+  name: string;
+  slug: string;
+  logoUrl: string;
+}
 
 export interface CommunityPostAuthor {
 

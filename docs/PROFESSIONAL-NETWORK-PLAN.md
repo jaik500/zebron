@@ -131,8 +131,13 @@ are.
       type, website, **business verified** (from `verified` plus NIU or
       RCCM), open jobs (jobs with `organizationId`), posts by the company,
       people who list it in their experience, followers.
-- [ ] **2b Follow companies; companies post** (as the organization, by its
-      administrators) in the feed.
+- [x] **2b Follow companies; companies post** (as the organization, by its
+      administrators) in the feed. (Done 13 December 2026: Follow and the
+      follower count on the company page, `companyFollows` and
+      `companyStats`; **Post as** the company in the composer for owners and
+      administrators, `communityPosts.company`; the company page lists its
+      last 10 posts. Still to come: notifying followers, a "companies you
+      follow" list, and ranking followed companies first in the feed.)
 - [ ] **2c Company directory** (started: /companies lists every company
       with a name search; jobs and the /cm chips link to company pages;
       still to come: country-first search) /companies with country-first search; jobs

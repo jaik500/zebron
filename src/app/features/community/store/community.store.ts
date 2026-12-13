@@ -18,6 +18,7 @@ import { AuthService } from '../../../core/services/auth.service';
 import {
   CommunityPost,
   CommunityPostAuthor,
+  PostCompany,
   CommunityPostImage,
   CommunityPostResource,
 } from '../models/community-post.model';
@@ -2337,6 +2338,9 @@ const selectFeedMode =
         /** Big text style key. */
         textStyle?: string;
 
+        /** Posted as a company (network plan 2b). */
+        company?: PostCompany;
+
       }): Promise<string | null> => {
 
         const currentUser =
@@ -2461,6 +2465,7 @@ const selectFeedMode =
               ...(input.images?.length ? { images: input.images } : {}),
               ...(input.resource ? { resource: input.resource } : {}),
               ...(input.textStyle ? { textStyle: input.textStyle } : {}),
+              ...(input.company ? { company: input.company } : {}),
 
             });
 

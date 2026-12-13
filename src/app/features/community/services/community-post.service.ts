@@ -30,6 +30,7 @@ import { resolveFeedCountry } from '../feed-country-options';
 import {
   CommunityPost,
   CommunityPostAuthor,
+  PostCompany,
   CommunityPostImage,
   CommunityPostResource,
 } from '../models/community-post.model';
@@ -123,6 +124,9 @@ export interface CreateCommunityPostInput {
 
   /** Big text style key (only for short posts without photos). */
   textStyle?: string;
+
+  /** Posted as a company (network plan 2b); firestore.rules checks it. */
+  company?: PostCompany;
 }
 
 
@@ -1895,6 +1899,11 @@ private findDocumentSnapshot(
       // Posted on a community's page (network plan 1d): it belongs to that
       // community (firestore.rules checks the author is a member).
       ...(this.postCommunity()),
+
+      // Network plan 2b: as a company, public feed only.
+      ...(input.company && !this.scope.organizationId() && !this.scope.communityId()
+        ? { company: input.company }
+        : {}),
 
       ...(input.pollId
         ? { pollId: input.pollId }

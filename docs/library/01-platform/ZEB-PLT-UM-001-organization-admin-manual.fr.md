@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.2
+version: 1.3
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -196,6 +196,17 @@ Seules ces couleurs sont proposées, car chacune garde le texte lisible.
 > **En cas de problème :** si l’apparence ou le logo ne s’enregistre pas, c’est
 > en général que vous n’êtes pas propriétaire ou administrateur de cette
 > organisation. Sinon, contactez le support Zebron.
+
+**Publier au nom de votre entreprise.** Une organisation active a une page
+entreprise publique (zebron.org/companies). Les propriétaires et
+administrateurs peuvent publier dans le fil RondConnect au nom de l’entreprise :
+dans **Créer une publication**, choisissez l’entreprise sous **Publier en tant
+que** (proposé seulement pour les organisations que vous administrez, dans le
+fil public, pas dans la communauté propre à votre organisation). La
+publication montre le logo et le nom de l’entreprise et figure sous
+**Publications** sur la page entreprise. Les membres peuvent y **Suivre**
+l’entreprise. Hors connexion, une publication au nom de l’entreprise n’est pas
+gardée pour plus tard : publiez-la avec une connexion.
 
 ## 8. Contrat et facturation, et demandes à Zebron
 
@@ -451,3 +462,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.0 | 2026-12-06 | Zebron owner | Approuvé (« Yes, approve them ») |
 | 1.1 | 2026-12-06 | Zebron platform team (rédigé avec Claude) | §4 : la page d’accueil pour le Cameroun, zebron.org/cm |
 | 1.2 | 2026-12-06 | Zebron platform team (rédigé avec Claude) | §14 : exporter vos données et supprimer les données du POS (Administration → Vos données) |
+| 1.3 | 2026-12-13 | Zebron platform team (rédigé avec Claude) | §7 : publier au nom de votre entreprise ; abonnés de l’entreprise |

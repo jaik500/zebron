@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.22
+version: 1.23
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -118,6 +118,11 @@ card to open it.
   the employer's name opens its page when the employer is on Zebron; on
   zebron.org/cm, the **companies hiring** chips do too. **Companies** lists
   them all, with a search by name.
+- **Follow** a company on its page (signed in) to keep up with it: the page
+  shows how many followers it has, and **Following** when you follow it (tap
+  again to stop). Signed-in members also see the company's **Posts**: the
+  last 10 posts its administrators made as the company. Those posts show in
+  the RondConnect feed for everyone, with the company's logo and name.
 
 ## 8. Learning
 
@@ -359,5 +364,6 @@ ticket at `/support`.
 | 1.20 | 2026-12-12 | Zebron platform team (written with Claude) | §12: the network bar on phones (Home, Network, Jobs, Messages, Me) |
 | 1.21 | 2026-12-12 | Zebron platform team (written with Claude) | §9: connections (Connect, invitations, My network); §12: the Network button opens My network |
 | 1.22 | 2026-12-12 | Zebron platform team (written with Claude) | §9: written recommendations |
+| 1.23 | 2026-12-13 | Zebron platform team (written with Claude) | §7: following companies and company posts |
 | 1.1 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |
 | 1.10 | 2026-12-07 | Zebron owner | Approved 1.7 to 1.10 ("i approve") |

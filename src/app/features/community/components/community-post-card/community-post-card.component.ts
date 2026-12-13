@@ -82,6 +82,22 @@ import { PostBigTextComponent, bigTextStyle } from '../post-attachments/post-big
              AUTHOR AVATAR
              ========================================================== -->
 
+        @if (post().company; as company) {
+          <!-- Posted as a company (network plan 2b) -->
+          <a
+            [routerLink]="['/companies', company.slug]"
+            class="flex shrink-0 items-center justify-center overflow-hidden rounded-lg bg-[#087F80]/10 font-semibold text-[#087F80] hover:ring-2 hover:ring-[#087F80]/30"
+            [class]="compact() ? 'h-8 w-8 text-xs' : 'h-11 w-11 text-sm'"
+            (click)="$event.stopPropagation()"
+            data-testid="post-company-avatar"
+          >
+            @if (company.logoUrl) {
+              <img loading="lazy" decoding="async" [src]="company.logoUrl" [alt]="company.name" class="h-full w-full bg-white object-contain" />
+            } @else {
+              {{ getInitials(company.name) }}
+            }
+          </a>
+        } @else {
         <a
           [routerLink]="['/community/users', post().author.id]"
           class="flex shrink-0 items-center justify-center
@@ -103,6 +119,7 @@ import { PostBigTextComponent, bigTextStyle } from '../post-attachments/post-big
             {{ getInitials(post().author.displayName) }}
           }
         </a>
+        }
 
         <!-- ==========================================================
              AUTHOR INFORMATION
@@ -112,6 +129,16 @@ import { PostBigTextComponent, bigTextStyle } from '../post-attachments/post-big
 
           <!-- Author Name -->
 
+          @if (post().company; as company) {
+            <a
+              [routerLink]="['/companies', company.slug]"
+              class="block truncate text-md font-semibold text-slate-900 transition-colors hover:text-[#087F80] hover:underline"
+              (click)="$event.stopPropagation()"
+              data-testid="post-company-name"
+            >
+              {{ company.name }}
+            </a>
+          } @else {
           <a
             [routerLink]="['/community/users', post().author.id]"
             class="block truncate text-md font-semibold text-slate-900
@@ -120,6 +147,7 @@ import { PostBigTextComponent, bigTextStyle } from '../post-attachments/post-big
           >
             {{ post().author.displayName }}
           </a>
+          }
 
           <!-- Topic / Date -->
 
@@ -172,7 +200,7 @@ import { PostBigTextComponent, bigTextStyle } from '../post-attachments/post-big
                FOLLOW BUTTON
                ======================================================== -->
 
-          @if (canFollowAuthor() && !compact()) {
+          @if (canFollowAuthor() && !compact() && !post().company) {
             <div class="">
               <button
                 mat-stroked-button

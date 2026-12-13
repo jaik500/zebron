@@ -56,7 +56,7 @@ import {
 
 import { HotToastService } from '@ngxpert/hot-toast';
 
-import { CommunityPostAuthor } from '../../models/community-post.model';
+import { CommunityPostAuthor, PostCompany } from '../../models/community-post.model';
 import { CommunityStore } from '../../store/community.store';
 
 import { CommunityUserService } from '../../services/community-user.service';
@@ -68,6 +68,8 @@ import { PollDraft, emptyPollDraft, pollDraftProblems } from '../../../../shared
 import { PollService } from '../../../../shared/polls/poll.service';
 import { CommunityPostService } from '../../services/community-post.service';
 import { CommunityScopeService } from '../../services/community-scope.service';
+import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
+import { CompanyFollowService } from '../../../companies/company-page.service';
 import { CommunityPostImage, CommunityPostResource } from '../../models/community-post.model';
 import { CommunityPostImageService } from '../post-attachments/community-post-image.service';
 import { CommunityOutboxService, isConnectionError } from '../../services/community-outbox.service';
@@ -108,6 +110,7 @@ interface DraftPhoto {
     PollEditorComponent,
     PostResourceCardComponent,
     PostBigTextComponent,
+    TranslatePipe,
   ],
 
   template: `
@@ -227,6 +230,19 @@ interface DraftPhoto {
                  flex-col
                  gap-2.5"
         >
+
+          <!-- Post as a company (network plan 2b): administrators only. -->
+          @if (companies().length) {
+            <mat-form-field appearance="outline" class="compact-field w-full" data-testid="composer-post-as">
+              <mat-label>{{ 'Post as' | t }}</mat-label>
+              <mat-select [(ngModel)]="postAs" name="postAs">
+                <mat-option value="">{{ 'Myself' | t }}</mat-option>
+                @for (company of companies(); track company.id) {
+                  <mat-option [value]="company.id">{{ company.name }}</mat-option>
+                }
+              </mat-select>
+            </mat-form-field>
+          }
 
           <!-- ================================================== -->
           <!-- TOPIC -->
@@ -941,7 +957,16 @@ export class CommunityPostComposerComponent implements AfterViewInit {
   readonly resource = signal<CommunityPostResource | null>(null);
   private photoKey = 0;
 
+  /** Companies this person may post as (public feed only). */
+  readonly companies = signal<PostCompany[]>([]);
+  /** '' = as themselves; otherwise a company id. */
+  postAs = '';
+
   constructor() {
+    // Public posts only: not in an organization's or a community's feed.
+    if (!this.scope.organizationId() && !this.scope.communityId()) {
+      void inject(CompanyFollowService).companiesToPostAs().then((companies) => this.companies.set(companies));
+    }
     // Free the photo previews when the composer closes.
     inject(DestroyRef).onDestroy(() => this.photos().forEach((photo) => URL.revokeObjectURL(photo.previewUrl)));
   }
@@ -953,6 +978,11 @@ export class CommunityPostComposerComponent implements AfterViewInit {
     } else if (this.startingText?.startWith === 'resource') {
       setTimeout(() => this.openResourcePicker());
     }
+  }
+
+  /** The chosen company, if any. */
+  private postCompany(): PostCompany | null {
+    return this.companies().find((company) => company.id === this.postAs) ?? null;
   }
 
   choosePhotos(): void {
@@ -1285,7 +1315,8 @@ export class CommunityPostComposerComponent implements AfterViewInit {
             photos,
           );
         } catch (error) {
-          if (!isConnectionError(error) || !this.outbox.available) throw error;
+          // A company post is never queued (the queue posts as the person).
+          if (!isConnectionError(error) || !this.outbox.available || this.postCompany()) throw error;
 
           await this.outbox.queue({
             id: newPostId,
@@ -1347,6 +1378,10 @@ export class CommunityPostComposerComponent implements AfterViewInit {
 
           ...(this.textStyle && this.bigTextAvailable()
             ? { textStyle: this.textStyle }
+            : {}),
+
+          ...(this.postCompany()
+            ? { company: this.postCompany()! }
             : {}),
 
         });

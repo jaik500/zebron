@@ -1,8 +1,23 @@
 import { Injectable } from '@angular/core';
-import { collection, doc, getDoc, getDocs, limit, query, where } from 'firebase/firestore';
+import { User } from 'firebase/auth';
+import {
+  collection,
+  deleteDoc,
+  doc,
+  getDoc,
+  getDocs,
+  limit,
+  orderBy,
+  query,
+  serverTimestamp,
+  setDoc,
+  where,
+} from 'firebase/firestore';
 
-import { firestore } from '../../core/services/firebase-config';
+import { firebaseAuth, firestore } from '../../core/services/firebase-config';
 import { Job, isJobOpen } from '../../core/models/job.model';
+import { CommunityPost, PostCompany } from '../community/models/community-post.model';
+import { administeredOrganizations } from './company-posters';
 
 /**
  * A company page (/companies/:slug): the public copy of an organization,
@@ -111,6 +126,89 @@ export class CompanyPageService {
       .map((job) => ({ ...(job.data() as Job), id: job.id }))
       .filter((job) => isJobOpen(job))
       .sort((a, b) => millis(b.postedAt ?? b.createdAt) - millis(a.postedAt ?? a.createdAt));
+  }
+}
+
+/** Company posts shown on a company page. */
+const POSTS_SHOWN = 10;
+
+/**
+ * Following companies and posting as one (network plan 2b).
+ * companyFollows/{uid}_{slug} is written by the member; the count is
+ * companyStats/{slug}.followers, kept by functions/src/company-follows.ts.
+ */
+@Injectable({ providedIn: 'root' })
+export class CompanyFollowService {
+  private readonly posters = new Map<string, Promise<PostCompany[]>>();
+
+  async followers(slug: string): Promise<number> {
+    const stats = await getDoc(doc(firestore, 'companyStats', slug));
+    const count = stats.data()?.['followers'];
+    return typeof count === 'number' ? count : 0;
+  }
+
+  async isFollowing(userId: string, slug: string): Promise<boolean> {
+    try {
+      return (await getDoc(doc(firestore, 'companyFollows', `${userId}_${slug}`))).exists();
+    } catch {
+      // Not readable: not following.
+      return false;
+    }
+  }
+
+  async setFollowing(userId: string, slug: string, follow: boolean): Promise<void> {
+    const ref = doc(firestore, 'companyFollows', `${userId}_${slug}`);
+    if (follow) await setDoc(ref, { userId, slug, createdAt: serverTimestamp() });
+    else await deleteDoc(ref);
+  }
+
+  /** The company's public posts, newest first (signed-in members). */
+  async posts(slug: string): Promise<CommunityPost[]> {
+    const snapshot = await getDocs(
+      query(
+        collection(firestore, 'communityPosts'),
+        where('company.slug', '==', slug),
+        where('organizationId', '==', null),
+        where('status', '==', 'published'),
+        where('moderationStatus', '==', 'approved'),
+        orderBy('createdAt', 'desc'),
+        limit(POSTS_SHOWN),
+      ),
+    );
+    return snapshot.docs.map((post) => ({ ...(post.data() as CommunityPost), id: post.id }));
+  }
+
+  /**
+   * Companies the signed-in person may post as: organizations they
+   * administer (from the sign-in token) that have a listed page. Read once
+   * per visit, and only for administrators.
+   */
+  companiesToPostAs(): Promise<PostCompany[]> {
+    const user = firebaseAuth.currentUser;
+    if (!user) return Promise.resolve([]);
+    let found = this.posters.get(user.uid);
+    if (!found) {
+      found = this.loadPosters(user).catch(() => {
+        this.posters.delete(user.uid);
+        return [];
+      });
+      this.posters.set(user.uid, found);
+    }
+    return found;
+  }
+
+  private async loadPosters(user: User): Promise<PostCompany[]> {
+    const ids = administeredOrganizations((await user.getIdTokenResult()).claims);
+    const pages = await Promise.all(
+      ids.map((id) =>
+        getDoc(doc(firestore, 'companyPages', id))
+          .then((page) => ({ id, data: page.data() as StoredPage | undefined }))
+          .catch(() => ({ id, data: undefined })),
+      ),
+    );
+    return pages
+      .filter((page) => page.data?.listed)
+      .map(({ id, data }) => ({ id, name: data!.name, slug: data!.slug, logoUrl: data!.logoUrl ?? '' }));
   }
 }
 

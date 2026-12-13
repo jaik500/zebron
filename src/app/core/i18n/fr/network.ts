@@ -300,4 +300,9 @@ export const FR_NETWORK: Readonly<Record<string, string>> = {
   "You can't recommend this member.": 'Vous ne pouvez pas recommander ce membre.',
   "You can't recommend yourself.": 'Vous ne pouvez pas vous recommander vous-même.',
   'This recommendation no longer exists.': 'Cette recommandation n’existe plus.',
+  '{n} follower': '{n} abonné',
+  '{n} followers': '{n} abonnés',
+  'No posts yet.': 'Aucune publication pour l’instant.',
+  'Post as': 'Publier en tant que',
+  'Myself': 'Moi-même',
 };

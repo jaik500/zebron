@@ -183,6 +183,10 @@ security.
   by `recommendationAction`
 - `companyPages/{organizationId}`: public copy of an active organization
   (company pages, /companies); written only by functions
+- `companyFollows/{uid}_{slug}`: a member follows a company (written by the
+  member); `companyStats/{slug}.followers`: read by all, written only by
+  `companyFollowCount`. Posts made as a company carry
+  `communityPosts.company` = {id, name, slug, logoUrl}
 - `organizations/{id}` (+ applications, announcements, auditLogs,
   knowledgeArticles, inboundMessages, sentMessages, mailboxes, mailboxUsage,
   contract, stats, groups, trainingGroups)
@@ -247,7 +251,8 @@ role on the server (`requirePlatformAdministrator` and similar helpers).
   startOrganizationConversation, setOrganizationMessagingMode,
   deleteChatMessage and forwardChatMessage (`chat-message-actions.ts`);
   connections: connectionAction (`connections.ts`); written
-  recommendations: recommendationAction (`recommendations.ts`)
+  recommendations: recommendationAction (`recommendations.ts`); company
+  followers: companyFollowCount (trigger, `company-follows.ts`)
 - **AI tools:** aiAssist, draftTopicContent (platform admins; monthly and
   daily limits in settings)
 - **Jobs:** syncUsajobsJobs, triggerUsajobsSync, verifyUsajobsCredentials (callable, platform admins; Admin → Jobs → ⋮ → Job providers). USAJOBS imports only IT, healthcare, finance/accounting and management series (one search per field, `usajobs-sectors.ts`) at entry, mid or senior level (`usajobs-levels.ts`: no executive pay plans, no GS-15-only, no director/chief titles); listings that stop qualifying are closed on the next sync
@@ -434,6 +439,7 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
 - Community follow counts: callable `getFollowCounts` (functions/src/follow-counts.ts) returns a member's Followers/Following numbers, their number of connections and the viewer's own connection with them; the rules keep the lists private.
 - Connections: callable `connectionAction` ({action: request|accept|ignore|withdraw|remove, userId}; `functions/src/connections.ts`, decisions in `connections-policy.ts`) checks Messages blocks, the Restricted Network, 50 pending invitations sent and a 3-week wait after an ignored or withdrawn invitation, and writes `communityNotifications` type `connection`. App: `ConnectionService`, `app-connect-button`, My network `/community/network`. Indexes: connections (userIds CONTAINS, status, updatedAt desc) and (requesterId, status). Article `dev-rondconnect-connections`.
 - Written recommendations: callable `recommendationAction` (write | accept | hide | show | delete; `functions/src/recommendations.ts`, checks in `recommendations-policy.ts`): only connections write (one per author, 20–1,000 characters, a relationship), a new or changed one waits for the member (pending), notifications type `recommendation`. App: `RecommendationService`, `app-profile-recommendations` on the profile. Article `dev-rondconnect-recommendations`. Article `dev-community-follows`.
+- Company follows and posts (network plan 2b): members write `companyFollows/{uid}_{slug}` themselves (rules: own id, fields userId, slug, createdAt); the trigger `companyFollowCount` (`functions/src/company-follows.ts`) counts them with one count query per change into `companyStats/{slug}.followers` (read by everyone). Owners and administrators post as the company with `communityPosts.company` = {id, name, slug, logoUrl}; the rules (`isCompanyPost`) check it matches `companyPages/{id}` (listed), that the post is public (no organizationId or communityId) and that the author is an organization admin. The composer offers **Post as** from the `zorg` claim (`company-posters.ts`, no reads) plus one `companyPages` read per administered organization. `CompanyFollowService` (`features/companies/company-page.service.ts`). Index: communityPosts (company.slug, organizationId, status, moderationStatus, createdAt desc). Article `dev-company-pages`.
 - Mailbox reading (`shared/mail-popups.ts`): HTML email in a sandboxed frame (links open in a new tab), full screen, Important stars (`contactMessages.starred`, `outboundMessages.starred`), received attachments opened via `getMailAttachmentUrl`; composer with formatting toolbar, attachments (≤ 5 files, 7 MB; `functions/src/mail-content.ts`, sanitize-html) and drafts (`mailDrafts`, owner only). Article `dev-mailbox-reading`.
 - Community member Activity on profiles: `member-activity.component.ts` (Posts via the public feed query; Comments via callable `getMemberCommunityComments`, public posts only, collection-group index on comments authorId+status+createdAt). Post page scrolls to `#comment-{id}`. Article `community-member-activity`.
 - Business Operations → Partnerships (/admin/business, Zebron only, platform admins): templates in `docs/library/03-business-operations/partnerships` (ZEB-OPS-AGR-001…029, ZEB-OPS-COM-001…004; built into `features/business/partnerships/partnership-templates.generated.ts` by `node scripts/build-partnership-templates.mjs`), generator (`partnership-template.engine.ts`: `[Label]` placeholders, `<!-- if key=value -->` options), agreement records `partnershipAgreements/{id}` (no Firestore rules, server only: callables in `functions/src/partnerships.ts`, checks in `partnerships-policy.ts`; restricted ones only for uids in `accessUids`) and signed files in Storage `partnership-agreements/{id}/` (rules read the record). Tests: tests/firestore/partnership-agreements.rules.test.ts, tests/storage/ (needs firestore,storage emulators), tests/unit/partnership-templates.test.ts. E-signatures: later phase. Article `dev-business-operations-partnerships`.

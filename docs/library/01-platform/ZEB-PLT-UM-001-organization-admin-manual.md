@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.2
+version: 1.3
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -180,6 +180,15 @@ Only these colors are offered because each keeps text readable.
 > **If something goes wrong:** "The appearance could not be saved" or "The
 > logo could not be uploaded" usually means you are not an owner or
 > administrator of this organization. Otherwise contact Zebron support.
+
+**Posting as your company.** An active organization has a public company page
+(zebron.org/companies). Owners and administrators can post in the RondConnect
+feed as the company: in **Create a post**, choose the company under **Post
+as** (it shows only for organizations you administer, in the public feed, not
+in your organization's own community). The post shows the company's logo and
+name and is listed under **Posts** on the company page. Members can **Follow**
+the company there. Posts as a company are not saved for later when you are
+offline: publish them with a connection.
 
 ## 8. Contract & Billing and requests to Zebron
 
@@ -409,3 +418,4 @@ reason on that page; contact Zebron.
 | 1.0 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |
 | 1.1 | 2026-12-06 | Zebron platform team (written with Claude) | §4: the Cameroon home page, zebron.org/cm |
 | 1.2 | 2026-12-06 | Zebron platform team (written with Claude) | §14: exporting your data and deleting the POS data (Administration → Your data) |
+| 1.3 | 2026-12-13 | Zebron platform team (written with Claude) | §7: posting as your company; company followers |

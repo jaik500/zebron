@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.22
+version: 1.23
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -131,6 +131,12 @@ la **flèche** d’une carte pour l’ouvrir.
   l’employeur est sur Zebron ; sur zebron.org/cm, les puces des **entreprises
   qui recrutent** aussi. **Entreprises** les liste toutes, avec une recherche
   par nom.
+- **Suivre** une entreprise sur sa page (connecté) permet de garder le
+  contact : la page indique son nombre d’abonnés, et **Abonné** quand vous la
+  suivez (touchez à nouveau pour arrêter). Les membres connectés voient aussi
+  ses **Publications** : les 10 dernières publiées au nom de l’entreprise par
+  ses administrateurs. Ces publications apparaissent pour tous dans le fil
+  RondConnect, avec le logo et le nom de l’entreprise.
 
 ## 8. Apprentissage
 
@@ -397,5 +403,6 @@ sinon ouvrez une demande sur `/support`.
 | 1.20 | 2026-12-12 | Zebron platform team (rédigé avec Claude) | §12 : la barre du réseau sur téléphone (Accueil, Réseau, Emplois, Messages, Moi) |
 | 1.21 | 2026-12-12 | Zebron platform team (rédigé avec Claude) | §9 : les relations (Se connecter, invitations, Mon réseau) ; §12 : le bouton Réseau ouvre Mon réseau |
 | 1.22 | 2026-12-12 | Zebron platform team (rédigé avec Claude) | §9 : les recommandations écrites |
+| 1.23 | 2026-12-13 | Zebron platform team (rédigé avec Claude) | §7 : suivre une entreprise et les publications d’entreprise |
 | 1.1 | 2026-12-06 | Zebron owner | Approuvé (« Yes, approve them ») |
 | 1.10 | 2026-12-07 | Zebron owner | Approuvé de 1.7 à 1.10 (« i approve ») |
