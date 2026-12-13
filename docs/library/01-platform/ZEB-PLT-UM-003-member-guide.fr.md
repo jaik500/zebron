@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.21
+version: 1.22
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -245,6 +245,16 @@ fichiers PDF, EPUB, Word (.docx), texte et Markdown, visibles par vous seul
   réactions affichent **Waiting to send** et partent au retour de la
   connexion. Se déconnecter supprime ce qui attend encore.
 
+- **Recommandations** : une de vos relations peut toucher **Écrire une
+  recommandation** sur votre profil, indiquer comment elle vous connaît (par
+  exemple **Nous avons travaillé ensemble**) et écrire jusqu’à 1 000
+  caractères. Elle n’apparaît sur votre profil qu’après votre **Accepter**
+  (vous recevez une notification ; elle attend sous **En attente de votre
+  réponse** sur votre profil). Ensuite, **⋮** sur une recommandation la
+  masque (**Masquer de mon profil**, listée sous **Masquées**) ou la
+  supprime. L’auteur peut modifier la sienne (**Modifier votre
+  recommandation**, qui attend de nouveau votre accord) ou la supprimer.
+  Les membres connectés voient les recommandations que vous avez acceptées.
 - **Relations** : **Se connecter** sur un profil ou une carte de la page
   Personnes envoie une invitation ; le membre reçoit une notification et
   peut **Accepter** ou **Ignorer** (sans que vous soyez prévenu). Le bouton
@@ -386,5 +396,6 @@ sinon ouvrez une demande sur `/support`.
 | 1.19 | 2026-12-12 | Zebron platform team (rédigé avec Claude) | §7 : pages entreprises (/companies) |
 | 1.20 | 2026-12-12 | Zebron platform team (rédigé avec Claude) | §12 : la barre du réseau sur téléphone (Accueil, Réseau, Emplois, Messages, Moi) |
 | 1.21 | 2026-12-12 | Zebron platform team (rédigé avec Claude) | §9 : les relations (Se connecter, invitations, Mon réseau) ; §12 : le bouton Réseau ouvre Mon réseau |
+| 1.22 | 2026-12-12 | Zebron platform team (rédigé avec Claude) | §9 : les recommandations écrites |
 | 1.1 | 2026-12-06 | Zebron owner | Approuvé (« Yes, approve them ») |
 | 1.10 | 2026-12-07 | Zebron owner | Approuvé de 1.7 à 1.10 (« i approve ») |

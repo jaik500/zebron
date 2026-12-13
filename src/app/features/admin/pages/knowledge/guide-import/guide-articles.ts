@@ -22,7 +22,7 @@ export interface GuideArticle {
   content: string;
 }
 
-export const GUIDE_EDITION = 297;
+export const GUIDE_EDITION = 298;
 
 export const GUIDE_ARTICLES: GuideArticle[] = [
   {
@@ -1681,7 +1681,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
       "remove connection",
       "rondconnect"
     ],
-    content: "# Connections and follows\n\nA **connection** is two-way: you invite, the other member accepts. **Follow** stays one-way and separate: following someone shows you their posts and needs nobody's agreement.\n\n# Sending an invitation\n\nPress **Connect** on a member's profile (next to **Message**) or on their card on **People** (/community/people). The member gets a notification (\"... invited you to connect.\"). Your button now shows **Pending**.\n\n# Answering an invitation\n\nOpen **My network** (the **Network** button in the phone bar, the notification, or /community/network). **Invitations** lists who invited you: **Accept** or **Ignore**. Ignoring is silent: the other member is not told. A profile of someone who invited you shows **Accept** too. When you accept, the member who invited you is notified.\n\n# Pending and withdrawing\n\nTap **Pending** on the profile or card, or **Withdraw** under **Sent** on My network, then confirm **Withdraw invitation**.\n\n# My network\n\n| Tab | Shows |\n| --- | --- |\n| **Invitations** | Invitations waiting for your answer (also the red number on **Network** in the phone bar) |\n| **Sent** | Your invitations waiting for an answer |\n| **Connections** | Your connections, newest first: **Message**, or **⋮ → Remove connection** (the other member is not told) |\n\nA profile shows how many **Connections** the member has, next to Followers and Following. Who your connections are is visible only to you.\n\n# Limits and messages\n\n- **You have 50 invitations waiting for an answer. Withdraw some before sending more.**: withdraw old ones under **Sent**.\n- **You can invite this member again later.**: after an invitation is ignored or withdrawn, the same person can invite again after 3 weeks (the other member can invite you at any time).\n- **You can't connect with this member. If you blocked them in Messages, unblock them first.**: either of you has blocked the other in Messages.\n- **This invitation is no longer open.**: it was withdrawn, ignored or answered already.\n- My network shows your 300 newest connections."
+    content: "# Connections and follows\n\nA **connection** is two-way: you invite, the other member accepts. **Follow** stays one-way and separate: following someone shows you their posts and needs nobody's agreement.\n\n# Sending an invitation\n\nPress **Connect** on a member's profile (next to **Message**) or on their card on **People** (/community/people). The member gets a notification (\"... invited you to connect.\"). Your button now shows **Pending**.\n\n# Answering an invitation\n\nOpen **My network** (the **Network** button in the phone bar, the notification, or /community/network). **Invitations** lists who invited you: **Accept** or **Ignore**. Ignoring is silent: the other member is not told. A profile of someone who invited you shows **Accept** too. When you accept, the member who invited you is notified.\n\n# Pending and withdrawing\n\nTap **Pending** on the profile or card, or **Withdraw** under **Sent** on My network, then confirm **Withdraw invitation**.\n\n# My network\n\n| Tab | Shows |\n| --- | --- |\n| **Invitations** | Invitations waiting for your answer (also the red number on **Network** in the phone bar) |\n| **Sent** | Your invitations waiting for an answer |\n| **Connections** | Your connections, newest first: **Message**, or **⋮ → Remove connection** (the other member is not told) |\n\nA profile shows how many **Connections** the member has, next to Followers and Following. Who your connections are is visible only to you.\n\n# Limits and messages\n\n- **You have 50 invitations waiting for an answer. Withdraw some before sending more.**: withdraw old ones under **Sent**.\n- **You can invite this member again later.**: after an invitation is ignored or withdrawn, the same person can invite again after 3 weeks (the other member can invite you at any time).\n- **You can't connect with this member. If you blocked them in Messages, unblock them first.**: either of you has blocked the other in Messages.\n- **This invitation is no longer open.**: it was withdrawn, ignored or answered already.\n- My network shows your 300 newest connections.\n\nConnections can also write you a recommendation: see \"Recommendations on your profile\"."
   },
   {
     slug: "dev-rondconnect-connections",
@@ -1704,5 +1704,48 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
       "getFollowCounts"
     ],
     content: "# Data\n\n`connections/{pairId}`, pairId = the two uids sorted, joined with `_` (`pairId()` in `functions/src/connections-policy.ts`): `userIds` [2, sorted], `requesterId`, `recipientId`, `status` (pending | accepted | ignored | withdrawn), `people` `{uid: {displayName, photoUrl (https only), headline}}` for both (`personCard`), `createdAt`, `updatedAt`, `acceptedAt`, `closedAt`. Ignored and withdrawn documents are kept for the 21-day wait; remove deletes the document.\n\n# Rules\n\n`match /connections/{connectionId} { allow read: if isAuthenticated() && request.auth.uid in resource.data.userIds; }`. No writes. Every client query must filter `userIds array-contains <uid>` or it is refused. Tests: `tests/firestore/connections.rules.test.ts`.\n\n# Callable connectionAction\n\n`functions/src/connections.ts`, `{action, userId}`. Decisions are pure (`decideConnection`, tested in `tests/unit/connections-policy.test.ts`): request (invite, or accept when the other invited first; refused when already connected or pending, or within `INVITE_COOLDOWN_DAYS` = 21 after the caller's own ignored or withdrawn invitation), accept and ignore (recipient only), withdraw (requester only), remove (accepted only). Before an invite or accept it checks `chatSettings/{uid}.blocked` both ways, that `communityProfiles/{userId}` exists, and the Restricted Network (caller's `networkRestricted` claim and `networkRestrictions/{userId}`: refused as not found), and counts the caller's pending invitations (`MAX_PENDING_SENT` = 50, a count() on requesterId + status). It writes `communityNotifications` type `connection` for an invite (route `/community/network?tab=invitations`) and an accept (route to the accepter's profile).\n\n# Indexes\n\n`connections`: (userIds CONTAINS, status ASC, updatedAt DESC) for the app's lists, and (requesterId ASC, status ASC) for the pending count. `getFollowCounts` also counts `userIds array-contains + status == accepted`.\n\n# App\n\n- `features/community/models/connections.ts`: `readConnection` (viewer's side), `connectionState` (none | sent | received | connected).\n- `services/connection.service.ts` (`ConnectionService`, root): `loadPending()` (once per visit, 120 newest), `loadConnections()` (300 newest), `received`/`sent` computed, `stateWith(uid)`, `act(action, uid)` (calls the function and updates the lists locally), `connectionErrorMessage`. Feeds `NetworkBadgesService.pendingInvitations`.\n- `components/connect-button/connect-button.component.ts` (`app-connect-button`, looks header | card | row; `known` input from the profile's getFollowCounts result).\n- `pages/community-network/community-network.component.ts`: My network at `/community/network` (`?tab=invitations|sent|connections`).\n- Profile: Connections count (owner: link to My network) and the Connect button; People page: Connect on cards and rows (loads the lists once per visit).\n- French in `core/i18n/fr/network.ts`, server messages included.\n\n# Deploy\n\nFunctions `connectionAction` and `getFollowCounts`, the Firestore rules and the two indexes, before the website."
+  },
+  {
+    slug: "rondconnect-recommendations",
+    title: "Recommendations on your profile",
+    summary: "Your connections can write you a recommendation; it shows on your RondConnect profile only after you accept it, and you can hide or delete it later.",
+    applicationKey: "community",
+    contentType: "how-to",
+    category: "Community",
+    audience: [
+      "all"
+    ],
+    tags: [
+      "recommendation",
+      "recommendations",
+      "write a recommendation",
+      "testimonial",
+      "reference",
+      "accept",
+      "hide",
+      "profile",
+      "rondconnect",
+      "connections"
+    ],
+    content: "# Recommendations and endorsements\n\nAn **endorsement** is a + on one skill. A **recommendation** is a few lines a connection writes about you, with how they know you. Only your **connections** (see \"Connections: Connect, invitations and My network\") can write one, and only one each.\n\n# Writing one\n\nOn a connection's profile, under **Recommendations**, press **Write a recommendation**. Choose **How do you know <name>?** (We worked together, I managed them, They managed me, I was their client, I taught them, We studied together, Other), write at least 20 and up to 1,000 characters, and press **Send**. The member must accept it before it shows: until then the profile tells you **Your recommendation is waiting for <name> to accept it.** **Edit your recommendation** changes it (it waits for their acceptance again); **Delete** removes it.\n\n# Receiving one\n\nYou get a notification (\"<name> wrote you a recommendation.\"). On your profile, **Recommendations → Waiting for you** shows it with **Accept** and **Delete**. Accepted ones show to every signed-in member, newest first, with the author's name, headline and relationship (for example \"Worked with <you>\"). On one you accepted, **⋮** offers **Hide from my profile** (it moves under **Hidden (n)**, where **⋮ → Show on my profile** brings it back) and **Delete**. Deleting cannot be undone.\n\n# Messages\n\n- **You can recommend only your connections.**: connect first, and the member must have accepted.\n- **You can't recommend this member.**: one of you has blocked the other in Messages.\n- **Write at least 20 characters.** / **Keep it to 1000 characters.**\n- Removing a connection does not delete recommendations already written."
+  },
+  {
+    slug: "dev-rondconnect-recommendations",
+    title: "Written recommendations: data, callable and rules",
+    summary: "How recommendations are stored under communityProfiles/{uid}/recommendations, changed by recommendationAction and shown on profiles.",
+    applicationKey: "community",
+    contentType: "documentation",
+    category: "Developer Reference",
+    audience: [
+      "developer"
+    ],
+    tags: [
+      "recommendations",
+      "recommendationAction",
+      "RecommendationService",
+      "profile-recommendations",
+      "firestore rules"
+    ],
+    content: "# Data\n\n`communityProfiles/{userId}/recommendations/{authorId}` (one per author): `authorId`, `authorName`, `authorPhotoUrl` (https only), `authorHeadline`, `relationship` (colleague | managed | reported | client | teacher | studied | other; `RELATIONSHIPS` in `functions/src/recommendations-policy.ts`, labels in `features/community/models/recommendations.ts`), `text` (20 to 1,000 characters, line breaks kept, at most one blank line), `status` (pending | shown | hidden), `createdAt`, `updatedAt`.\n\n# Rules\n\n`allow read: if isAuthenticated() && (request.auth.uid == userId || resource.data.status == \"shown\" || request.auth.uid == authorId);`. The owner check comes first and the author check last because a list query has no `authorId` (referencing it there is a null-value error). Visitors' queries must filter `status == \"shown\"`. No writes. Tests: `tests/firestore/recommendations.rules.test.ts`.\n\n# Callable recommendationAction\n\n`functions/src/recommendations.ts`: `write` ({userId, relationship, text}: needs `connections/{pairId}` accepted and no Messages block (`blockedBetween` from connections.ts); always sets status pending, keeps `createdAt`; notifies the member), `accept` / `hide` / `show` (member only; `nextStatus` allows pending→shown, shown→hidden, hidden→shown; accept notifies the author), `delete` (member or author). Notifications: `communityNotifications` type `recommendation` (`notifyMember`). Pure checks tested in `tests/unit/recommendations-policy.test.ts`.\n\n# App\n\n- `services/recommendation.service.ts`: `list(userId, own)` (own: all; others: `where status == shown`, Restricted Network filtered with `unreachableIds`), `mine(userId)` (the viewer's own one, any status), `write`, `decide`.\n- `components/profile-recommendations/profile-recommendations.component.ts` (`app-profile-recommendations`, `#recommendations`) under the professional sections on `community-user-profile`; `connected` comes from getFollowCounts' `connection`. The section is hidden when there is nothing to show and the viewer can't write one.\n- French in `core/i18n/fr/network.ts`.\n\n# Limits\n\nNo daily limit (one per author per member, connections only). Removing a connection leaves recommendations in place. Not shown to signed-out visitors (profiles are members only)."
   },
 ];

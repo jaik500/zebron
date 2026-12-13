@@ -599,6 +599,9 @@ private getNotificationRoute(
       case 'connection':
         return 'group_add';
 
+      case 'recommendation':
+        return 'rate_review';
+
       case 'system':
         return 'info';
 

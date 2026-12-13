@@ -28,6 +28,7 @@ import { CommunityUser } from '../../models/community-user.model';
 import { MemberActivityComponent } from '../../components/member-activity/member-activity.component';
 import { ProfessionalSectionsComponent } from '../../components/professional-sections/professional-sections.component';
 import { ConnectButtonComponent } from '../../components/connect-button/connect-button.component';
+import { ProfileRecommendationsComponent } from '../../components/profile-recommendations/profile-recommendations.component';
 import { ConnectionState, connectionState } from '../../models/connections';
 import { CommunityUserService } from '../../services/community-user.service';
 import { hiddenFromViewer } from '../../models/people-directory';
@@ -49,7 +50,7 @@ interface FollowCounts {
 
   standalone: true,
 
-  imports: [MemberActivityComponent, ProfessionalSectionsComponent, ConnectButtonComponent,
+  imports: [MemberActivityComponent, ProfessionalSectionsComponent, ConnectButtonComponent, ProfileRecommendationsComponent,
     RouterLink,
     MatIconModule,
     TranslatePipe,
@@ -576,6 +577,14 @@ interface FollowCounts {
             <!-- Professional profile: open to, experience, education,
                  certificates, skills, languages, portfolio, interests -->
             <app-professional-sections [user]="communityUser" [own]="isCurrentUser(communityUser.id)" />
+
+            <!-- Written recommendations (accepted by the member before they show) -->
+            <app-profile-recommendations
+              [userId]="communityUser.id"
+              [name]="communityUser.displayName"
+              [own]="isCurrentUser(communityUser.id)"
+              [connected]="connectionKnown() === 'connected'"
+            />
 
 
             <!-- =====================================================

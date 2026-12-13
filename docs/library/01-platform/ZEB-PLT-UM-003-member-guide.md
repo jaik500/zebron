@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.21
+version: 1.22
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -222,6 +222,15 @@ each, 100 documents, 500 MB in all).
   ignored or withdrawn, you can send it again after 3 weeks. You cannot
   connect with someone either of you blocked in Messages. Follows are
   separate and stay as they are.
+- **Recommendations**: a connection can press **Write a recommendation**
+  on your profile, choose how they know you (for example **We worked
+  together**) and write up to 1,000 characters. It shows on your profile
+  only after you **Accept** it (you get a notification; it waits under
+  **Waiting for you** on your profile). Later, **⋮** on a recommendation
+  hides it (**Hide from my profile**, listed under **Hidden**) or deletes
+  it. The author can change theirs (**Edit your recommendation**, which
+  waits for you again) or delete it. Signed-in members see the
+  recommendations you accepted.
 - **Hiding without deleting**: in the professional profile editor, the
   switch next to **Remove** hides one job or one school from other members
   (you still see it, marked **Hidden**). **Show my city and country** hides
@@ -349,5 +358,6 @@ ticket at `/support`.
 | 1.19 | 2026-12-12 | Zebron platform team (written with Claude) | §7: company pages (/companies) |
 | 1.20 | 2026-12-12 | Zebron platform team (written with Claude) | §12: the network bar on phones (Home, Network, Jobs, Messages, Me) |
 | 1.21 | 2026-12-12 | Zebron platform team (written with Claude) | §9: connections (Connect, invitations, My network); §12: the Network button opens My network |
+| 1.22 | 2026-12-12 | Zebron platform team (written with Claude) | §9: written recommendations |
 | 1.1 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |
 | 1.10 | 2026-12-07 | Zebron owner | Approved 1.7 to 1.10 ("i approve") |

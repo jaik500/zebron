@@ -104,7 +104,9 @@ back.
       African Freelancers.
 - [x] **1e Skill endorsements** (12 Dec 2026, production RN-035; + beside each skill on a profile, the count lists who; the member is notified). Members endorse a skill on someone's
       profile (one per person per skill, shown as a count and who).
-      Recommendations (written) later.
+      Written recommendations followed on 12 Dec 2026: a connection writes
+      one (relationship and up to 1,000 characters), and it shows once the
+      member accepts it (`recommendationAction`).
 - [x] **1f Navigation** (12 Dec 2026: the phone bottom bar shows Back,
       Home, Network, Jobs, Messages, Me and ⋯ on RondConnect, job and company
       pages for signed-in members (`network-nav.ts`); still to come: the

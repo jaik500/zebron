@@ -48,7 +48,7 @@ interface Card {
  * @param {string} b The other uid.
  * @return {Promise<boolean>} True when either blocked the other.
  */
-async function blockedBetween(a: string, b: string): Promise<boolean> {
+export async function blockedBetween(a: string, b: string): Promise<boolean> {
   const db = getFirestore();
   const [sa, sb] = await db.getAll(
     db.doc(`chatSettings/${a}`), db.doc(`chatSettings/${b}`));
@@ -61,6 +61,7 @@ async function blockedBetween(a: string, b: string): Promise<boolean> {
 
 /**
  * A RondConnect notification (Notifications page).
+ * @param {string} type "connection" or "recommendation".
  * @param {string} recipientId Who is told.
  * @param {string} actorId Who acted.
  * @param {Card} actor Their name and photo.
@@ -68,7 +69,8 @@ async function blockedBetween(a: string, b: string): Promise<boolean> {
  * @param {string} route Where tapping it goes.
  * @return {Promise<void>} Done.
  */
-async function notify(
+export async function notifyMember(
+  type: "connection" | "recommendation",
   recipientId: string,
   actorId: string,
   actor: Card,
@@ -80,7 +82,7 @@ async function notify(
     actorId,
     actorDisplayName: actor.displayName,
     actorPhotoUrl: actor.photoUrl,
-    type: "connection",
+    type,
     message,
     route,
     read: false,
@@ -157,7 +159,7 @@ export const connectionAction = onCall({region: REGION}, async (request) => {
     const requesterId = stored?.requesterId === callerId ? callerId : userId;
     await ref.update({status: "accepted", people, acceptedAt: now,
       updatedAt: now});
-    await notify(requesterId, callerId, me,
+    await notifyMember("connection", requesterId, callerId, me,
       `${me.displayName} accepted your invitation to connect.`,
       `/community/users/${callerId}`);
     return {status: "accepted"};
@@ -181,7 +183,7 @@ export const connectionAction = onCall({region: REGION}, async (request) => {
     createdAt: now,
     updatedAt: now,
   });
-  await notify(userId, callerId, me,
+  await notifyMember("connection", userId, callerId, me,
     `${me.displayName} invited you to connect.`,
     "/community/network?tab=invitations");
   return {status: "pending"};

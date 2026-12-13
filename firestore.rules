@@ -3433,6 +3433,15 @@ service cloud.firestore {
       allow read: if isAuthenticated() && request.auth.uid in resource.data.userIds;
     }
 
+    // Written recommendations: members read the shown ones; the member and
+    // the author read theirs (pending, hidden). Changed only by
+    // recommendationAction (functions/src/recommendations.ts).
+    match /communityProfiles/{userId}/recommendations/{authorId} {
+      // Owner first and author last: a list query has no authorId.
+      allow read: if isAuthenticated() && (request.auth.uid == userId
+        || resource.data.status == "shown" || request.auth.uid == authorId);
+    }
+
     // Joinable communities (network plan 1d): read by members; changed only
     // by Zebron's server (functions/src/communities.ts).
     match /communities/{communityId} {

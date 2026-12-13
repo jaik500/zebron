@@ -9,6 +9,7 @@ export type CommunityNotificationType =
   | 'mention'
   | 'moderation'
   | 'connection'
+  | 'recommendation'
   | 'system';
 
 export interface CommunityNotification {

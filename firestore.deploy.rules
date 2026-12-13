@@ -2487,6 +2487,10 @@ allow delete: if isCurrentUser(endorserId);
 match /connections/{connectionId} {
 allow read: if isAuthenticated() && request.auth.uid in resource.data.userIds;
 }
+match /communityProfiles/{userId}/recommendations/{authorId} {
+allow read: if isAuthenticated() && (request.auth.uid == userId
+|| resource.data.status == "shown" || request.auth.uid == authorId);
+}
 match /communities/{communityId} {
 allow read: if isAuthenticated();
 }
