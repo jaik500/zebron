@@ -1,6 +1,6 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, PLATFORM_ID, afterNextRender, effect, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, PLATFORM_ID, afterNextRender, computed, effect, inject, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { Router, RouterLink } from '@angular/router';
+import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatSnackBar } from '@angular/material/snack-bar';
@@ -14,6 +14,8 @@ import { BackNavigationService } from '../../../core/services/back-navigation.se
 import { LocalizationService } from '../../../core/services/localization.service';
 import { PwaService } from '../../../core/services/pwa.service';
 import { PageViewOffer, PageViewOption, PageViewOptionsService } from '../../page-view/page-view-options.service';
+import { NetworkBadgesService } from '../../../core/services/network-badges.service';
+import { NetworkDestination, activeNetworkDestination, badgeText, isNetworkRoute, networkNavItems } from './network-nav';
 
 /** The bar slides away this long after scrolling stops (or the last touch on it). */
 export const NAV_BAR_HIDE_MS = 5000;
@@ -35,6 +37,10 @@ export const NAV_BAR_HIDE_MS = 5000;
  *   two faint cloud patches, dark icons with labels, Home in a teal pill.
  *   Nearly solid where the blur isn't supported or the person asked for
  *   reduced transparency, so the icons stay readable.
+ * - On RondConnect pages (/community, /jobs, /companies; network-nav.ts),
+ *   signed-in members get the network bar instead: Back, Home (the feed),
+ *   Network, Jobs, Messages, Me and ⋯, with unread badges the app already
+ *   knows (NetworkBadgesService). It also shows on arriving at such a page.
  * - While it shows, --zb-app-nav-offset on <html> is its height, so
  *   floating buttons (the Help assistant) move up out of its way, and
  *   Messages (/community/chat) shortens the chat so its message box sits above it.
@@ -47,6 +53,7 @@ export const NAV_BAR_HIDE_MS = 5000;
       <nav
         class="zb-app-nav fixed inset-x-0 bottom-0 z-40 flex items-start justify-around transition-transform duration-300 ease-out motion-reduce:transition-none lg:hidden"
         [class.zb-app-nav--hidden]="!shown()"
+        [class.zb-app-nav--network]="networkItems() !== null"
         [attr.aria-label]="'App navigation' | t"
         [attr.aria-hidden]="shown() ? null : 'true'"
         (pointerdown)="keepOpen()"
@@ -56,6 +63,33 @@ export const NAV_BAR_HIDE_MS = 5000;
           <mat-icon aria-hidden="true">chevron_left</mat-icon>
           <span class="zb-app-nav__label" aria-hidden="true">{{ 'Back' | t }}</span>
         </button>
+        @if (networkItems(); as items) {
+          <!-- RondConnect pages (network plan 1f): the five network destinations
+               between Back and ⋯; the page's own destination in the teal pill. -->
+          @for (item of items; track item.key) {
+            @let active = activeDestination() === item.key;
+            @let badge = badgeFor(item.key);
+            <a
+              class="zb-app-nav__button zb-app-nav__button--network"
+              [class.zb-app-nav__button--active]="active"
+              [routerLink]="item.url"
+              [attr.tabindex]="shown() ? null : -1"
+              [attr.aria-current]="active ? 'page' : null"
+              [attr.aria-label]="badge ? (item.label | t) + ', ' + badge : (item.label | t)"
+              [title]="item.label | t"
+              [attr.data-testid]="'network-nav-' + item.key"
+              (click)="restartTimer()"
+            >
+              <span class="zb-app-nav__icon" [class.zb-app-nav__pill]="active">
+                <mat-icon aria-hidden="true">{{ item.icon }}</mat-icon>
+                @if (badge) {
+                  <span class="zb-app-nav__badge" aria-hidden="true">{{ badge }}</span>
+                }
+              </span>
+              <span class="zb-app-nav__label" aria-hidden="true">{{ item.label | t }}</span>
+            </a>
+          }
+        } @else {
         <button type="button" class="zb-app-nav__button" [disabled]="!back.canGoForward()" [attr.tabindex]="shown() ? null : -1" (click)="goForward()" [attr.aria-label]="'Forward' | t" [title]="'Forward' | t">
           <mat-icon aria-hidden="true">chevron_right</mat-icon>
           <span class="zb-app-nav__label" aria-hidden="true">{{ 'Forward' | t }}</span>
@@ -68,6 +102,7 @@ export const NAV_BAR_HIDE_MS = 5000;
           <mat-icon aria-hidden="true">refresh</mat-icon>
           <span class="zb-app-nav__label" aria-hidden="true">{{ 'Refresh' | t }}</span>
         </button>
+        }
         <button
           type="button"
           class="zb-app-nav__button"
@@ -249,6 +284,15 @@ export const NAV_BAR_HIDE_MS = 5000;
     .zb-app-nav__button--home { color: #007979; }
     .zb-app-nav__button:active:not(:disabled) { background: rgb(0 121 121 / 0.12); }
     .zb-app-nav__button:disabled { opacity: 0.35; }
+    /* Network bar: seven buttons share the width (360 px phones included). */
+    .zb-app-nav--network .zb-app-nav__button { flex: 1 1 0; min-width: 0; padding: 0; }
+    .zb-app-nav--network .zb-app-nav__label { font-size: 10px; letter-spacing: -0.2px; white-space: nowrap; }
+    .zb-app-nav__icon { position: relative; display: inline-flex; align-items: center; justify-content: center; padding: 1px 10px; border-radius: 9999px; }
+    .zb-app-nav__button--active { color: #007979; }
+    .zb-app-nav__badge {
+      position: absolute; top: -3px; right: 2px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9999px;
+      background: #be123c; color: #fff; font-size: 10px; font-weight: 700; line-height: 17px; text-align: center; text-shadow: none;
+    }
     .zb-app-nav__button:focus-visible { outline: 2px solid #007979; outline-offset: -2px; }
   `,
 })
@@ -262,6 +306,22 @@ export class AppNavBarComponent {
   private readonly router = inject(Router);
   private readonly i18n = inject(I18nService);
   private readonly snackBar = inject(MatSnackBar);
+  private readonly badges = inject(NetworkBadgesService);
+
+  /** The page's address, kept current on every navigation. */
+  private readonly url = signal('');
+  private readonly userId = computed(() => this.auth.firebaseUser()?.uid ?? '');
+  /** The network destinations on RondConnect pages for signed-in members; null elsewhere. */
+  protected readonly networkItems = computed(() => {
+    const userId = this.userId();
+    return userId && isNetworkRoute(this.url()) ? networkNavItems(userId) : null;
+  });
+  protected readonly activeDestination = computed(() => activeNetworkDestination(this.url(), this.userId()));
+
+  protected badgeFor(key: NetworkDestination): string {
+    if (key === 'messages') return badgeText(this.badges.unreadMessages());
+    return '';
+  }
 
   protected readonly shown = signal(false);
   protected readonly menuOpen = signal(false);
@@ -294,13 +354,25 @@ export class AppNavBarComponent {
       document.documentElement.style.setProperty('--zb-app-nav-offset', lift ? 'calc(76px + env(safe-area-inset-bottom, 0px))' : '0px');
     });
 
+    this.url.set(this.router.url);
+    const navigation = this.router.events.subscribe((event) => {
+      if (!(event instanceof NavigationEnd)) return;
+      const wasNetwork = isNetworkRoute(this.url());
+      this.url.set(event.urlAfterRedirects);
+      // Arriving on the network: show its destinations for a moment.
+      if (this.userId() && !wasNetwork && isNetworkRoute(event.urlAfterRedirects) && !typingInField()) this.show();
+    });
+
     afterNextRender(() => {
+      // The first navigation can end before this bar exists (server-rendered pages).
+      this.url.set(this.router.url);
       // Capture phase: scroll events don't bubble, so this also catches
       // scrolling inside panels, not only the page.
       document.addEventListener('scroll', this.onScroll, { passive: true, capture: true });
       document.addEventListener('focusin', this.onFocusChange);
     });
     destroyRef.onDestroy(() => {
+      navigation.unsubscribe();
       document.removeEventListener('scroll', this.onScroll, { capture: true });
       document.removeEventListener('focusin', this.onFocusChange);
       this.clearTimer();
@@ -345,7 +417,7 @@ export class AppNavBarComponent {
     this.restartTimer();
   }
 
-  private restartTimer(): void {
+  protected restartTimer(): void {
     this.clearTimer();
     this.hideTimer = setTimeout(() => {
       this.hideTimer = null;

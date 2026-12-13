@@ -336,7 +336,10 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
   computers (`lg` up) only. On phones and tablets (installed app and
   browser) a navigation bar (`app-nav-bar`: Back, Forward, Home, Refresh, ⋯ share this page and language;
   76 px, light frosted glass about 35% opaque, labelled buttons, nearly solid
-  under reduced transparency) slides up on any scroll (page or panel) and hides 5 s later, and pulling the page down
+  under reduced transparency; for signed-in members on /community, /jobs and
+  /companies it becomes the network bar: Back, Home (feed), Network, Jobs,
+  Messages, Me, ⋯, from `app-nav-bar/network-nav.ts`, with badges from
+  `NetworkBadgesService`, which pages fill so the bar reads nothing) slides up on any scroll (page or panel) and hides 5 s later, and pulling the page down
   at the top refreshes it (`app-pull-to-refresh`); and on
   phones and tablets signed-in people pick the language in the bottom bar's ⋯
   menu (not the ☰ menu).

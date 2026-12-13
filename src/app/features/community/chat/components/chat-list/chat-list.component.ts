@@ -2,6 +2,7 @@ import {
   ChangeDetectionStrategy,
   Component,
   computed,
+  effect,
   inject,
   output,
   signal,
@@ -22,6 +23,7 @@ import {
 
 import { MatDialog } from '@angular/material/dialog';
 import { NewChatService } from '../../services/new-chat.service';
+import { NetworkBadgesService } from '../../../../../core/services/network-badges.service';
 import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-dialog.component';
 
 
@@ -219,6 +221,13 @@ export class ChatListComponent {
   /** How many conversations have unread messages for you. */
   readonly unreadTotal = computed(() =>
     this.store.conversations().filter((conversation) => this.unreadFor(conversation) > 0).length);
+
+  /** The phone network bar shows the same number on Messages (RondConnect only, not organization chats). */
+  private readonly badges = inject(NetworkBadgesService);
+  private readonly syncBadge = effect(() => {
+    const key = this.store.conversationsKey();
+    if (key?.endsWith('|public')) this.badges.unreadMessages.set(this.unreadTotal());
+  });
 
   unreadFor(conversation: ChatConversation): number {
     const id = this.store.currentUser()?.id;

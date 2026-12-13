@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.19
+version: 1.20
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -284,7 +284,12 @@ Zebron n’est pas le prestataire : contactez-le directement pour son service.
   dans le menu Zebron. iPhone/iPad : Safari → **Partager → Sur l’écran
   d’accueil**.
 - Sur téléphone, la barre du bas propose **Retour**, **Suivant**, **Accueil**,
-  **Actualiser** et **⋯** (partager, pays, langue).
+  **Actualiser** et **⋯** (partager, pays, langue). Une fois connecté, sur
+  RondConnect, les offres d’emploi et les pages entreprises, elle affiche le
+  réseau : **Retour**, **Accueil** (le fil RondConnect), **Réseau**
+  (personnes), **Emplois**, **Messages**, **Moi** (votre profil) et **⋯**. La
+  page ouverte est mise en évidence, et Messages indique le nombre de
+  conversations non lues une fois Messages ouvert.
 - **Hors connexion** : après une visite connectée, Zebron s’ouvre sans
   connexion et montre ce que vous avez vu en dernier. Certaines choses
   demandent une connexion (pages jamais ouvertes, appels, **Demander de
@@ -365,5 +370,6 @@ sinon ouvrez une demande sur `/support`.
 | 1.17 | 2026-12-12 | Zebron platform team (rédigé avec Claude) | §9 : masquer les publications d’une personne, Pas intéressé par un sujet, la liste Masqués |
 | 1.18 | 2026-12-12 | Zebron platform team (rédigé avec Claude) | §9 : sur téléphone, la barre turquoise de RondConnect affiche le nom du fil ; Notifications, Communautés et Paramètres dans son menu ⋮ sur tous les écrans ; liste des communautés compacte (touchez une ligne pour l’ouvrir) |
 | 1.19 | 2026-12-12 | Zebron platform team (rédigé avec Claude) | §7 : pages entreprises (/companies) |
+| 1.20 | 2026-12-12 | Zebron platform team (rédigé avec Claude) | §12 : la barre du réseau sur téléphone (Accueil, Réseau, Emplois, Messages, Moi) |
 | 1.1 | 2026-12-06 | Zebron owner | Approuvé (« Yes, approve them ») |
 | 1.10 | 2026-12-07 | Zebron owner | Approuvé de 1.7 à 1.10 (« i approve ») |

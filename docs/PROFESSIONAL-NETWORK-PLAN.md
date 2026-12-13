@@ -105,7 +105,10 @@ back.
 - [x] **1e Skill endorsements** (12 Dec 2026, production RN-035; + beside each skill on a profile, the count lists who; the member is notified). Members endorse a skill on someone's
       profile (one per person per skill, shown as a count and who).
       Recommendations (written) later.
-- [ ] **1f Navigation.** Rename the public Community to the network
+- [x] **1f Navigation** (12 Dec 2026: the phone bottom bar shows Back,
+      Home, Network, Jobs, Messages, Me and ⋯ on RondConnect, job and company
+      pages for signed-in members (`network-nav.ts`); still to come: the
+      Réseau name and the /cm Explorer card). Rename the public Community to the network
       (**Réseau** / **Network**); bottom bar on phones: Home (feed),
       Network, Jobs, Messages, Me. /cm Explorer: "Réseau professionnel"
       card.

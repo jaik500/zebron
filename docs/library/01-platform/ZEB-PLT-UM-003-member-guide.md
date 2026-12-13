@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.19
+version: 1.20
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -252,7 +252,11 @@ their service.
 - **Install Zebron**: Android and computers: **Install the Zebron app** in the
   Zebron menu. iPhone/iPad: Safari → **Share → Add to Home Screen**.
 - On phones, the bottom bar has **Back**, **Forward**, **Home**, **Refresh**
-  and **⋯** (share, country, language).
+  and **⋯** (share, country, language). Signed in, on RondConnect, the job
+  board and company pages it shows the network instead: **Back**, **Home**
+  (the RondConnect feed), **Network** (people), **Jobs**, **Messages**, **Me**
+  (your profile) and **⋯**. The page you are on is highlighted, and Messages
+  shows how many conversations are unread once you have opened Messages.
 - **Offline**: after one visit with a connection, Zebron opens without one and
   shows what you saw last. Some things still need a connection (new pages,
   calls, **Ask for help**, payments).
@@ -330,5 +334,6 @@ ticket at `/support`.
 | 1.17 | 2026-12-12 | Zebron platform team (written with Claude) | §9: Hide posts from a person, Not interested in a topic, the Hidden list |
 | 1.18 | 2026-12-12 | Zebron platform team (written with Claude) | §9: the teal RondConnect bar shows the feed's name on phones; Notifications, Communities and Settings in its ⋮ menu on every screen; compact Communities list (tap a row to open) |
 | 1.19 | 2026-12-12 | Zebron platform team (written with Claude) | §7: company pages (/companies) |
+| 1.20 | 2026-12-12 | Zebron platform team (written with Claude) | §12: the network bar on phones (Home, Network, Jobs, Messages, Me) |
 | 1.1 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |
 | 1.10 | 2026-12-07 | Zebron owner | Approved 1.7 to 1.10 ("i approve") |

@@ -217,4 +217,6 @@ export const FR_NETWORK: Readonly<Record<string, string>> = {
   'Platform administrators:': 'Administrateurs de la plateforme :',
   'Rebuild company pages': 'Reconstruire les pages entreprises',
   'Company pages rebuilt: {read} organizations read, {changed} updated.': 'Pages entreprises reconstruites : {read} organisations lues, {changed} mises à jour.',
+  // Phone network bar (network plan 1f, app-nav-bar)
+  'Network': 'Réseau',
 };
