@@ -84,6 +84,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-039 | 2026-12-12: Back in the bottom bar, Posts from remembered, hide people and topics | `955cd00`, `029ccfd` (production `abeb421`) | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-039-2026-12-12.md` |
 | ZEB-PLT-RN-040 | 2026-12-12: RondConnect bar and ⋮ menu, compact Communities | `317a548`, `a39d043` (production `b7c887e`, built with RN-041) | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-040-2026-12-12.md` |
 | ZEB-PLT-RN-041 | 2026-12-12: Community page actions on phones | `683b0b3` (production `aaba154`) | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-041-2026-12-12.md` |
+| ZEB-PLT-RN-042 | 2026-12-12: Company pages | `d33e5c9` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-042-2026-12-12.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
