@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.26
+version: 1.27
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -294,8 +294,10 @@ their service.
   and **⋯** (share, country, language). Signed in, on RondConnect, the job
   board and company pages it shows the network instead: **Back**, **Home**
   (the RondConnect feed), **Network** (My network, with the number of
-  invitations waiting), **Jobs**, **Messages**, **Me**
-  (your profile) and **⋯**. The page you are on is highlighted, and Messages
+  invitations waiting), **Jobs**, **Messages** and **⋯**, whose menu starts
+  with **Me** (your profile; ⋯ is highlighted on it). RondConnect's **⋮**
+  menu at the top of the feed has **Network**, **Jobs**, **Messages** and
+  **Me** too. The page you are on is highlighted, and Messages
   shows how many conversations are unread once you have opened Messages.
 - **Offline**: after one visit with a connection, Zebron opens without one and
   shows what you saw last. Some things still need a connection (new pages,
@@ -381,5 +383,6 @@ ticket at `/support`.
 | 1.24 | 2026-12-13 | Zebron platform team (written with Claude) | §7: the Country menu on Companies |
 | 1.25 | 2026-12-13 | Zebron platform team (written with Claude) | §7: claiming a company page |
 | 1.26 | 2026-12-13 | Zebron platform team (written with Claude) | §7: job pages open at once; loading bar |
+| 1.27 | 2026-12-13 | Zebron platform team (written with Claude) | §12: Me moves to the ⋯ menu; network links in RondConnect's ⋮ menu |
 | 1.1 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |
 | 1.10 | 2026-12-07 | Zebron owner | Approved 1.7 to 1.10 ("i approve") |

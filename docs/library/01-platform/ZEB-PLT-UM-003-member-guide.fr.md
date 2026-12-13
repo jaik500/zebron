@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.26
+version: 1.27
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -333,7 +333,7 @@ Zebron n’est pas le prestataire : contactez-le directement pour son service.
   **Actualiser** et **⋯** (partager, pays, langue). Une fois connecté, sur
   RondConnect, les offres d’emploi et les pages entreprises, elle affiche le
   réseau : **Retour**, **Accueil** (le fil RondConnect), **Réseau**
-  (Mon réseau, avec le nombre d’invitations en attente), **Emplois**, **Messages**, **Moi** (votre profil) et **⋯**. La
+  (Mon réseau, avec le nombre d’invitations en attente), **Emplois**, **Messages** et **⋯**, dont le menu commence par **Moi** (votre profil ; ⋯ est mis en évidence quand vous y êtes). Le menu **⋮** en haut du fil RondConnect propose aussi **Réseau**, **Emplois**, **Messages** et **Moi**. La
   page ouverte est mise en évidence, et Messages indique le nombre de
   conversations non lues une fois Messages ouvert.
 - **Hors connexion** : après une visite connectée, Zebron s’ouvre sans
@@ -423,5 +423,6 @@ sinon ouvrez une demande sur `/support`.
 | 1.24 | 2026-12-13 | Zebron platform team (rédigé avec Claude) | §7 : le menu Pays de la page Entreprises |
 | 1.25 | 2026-12-13 | Zebron platform team (rédigé avec Claude) | §7 : revendiquer une page entreprise |
 | 1.26 | 2026-12-13 | Zebron platform team (rédigé avec Claude) | §7 : les offres s’ouvrent tout de suite ; barre de chargement |
+| 1.27 | 2026-12-13 | Zebron platform team (rédigé avec Claude) | §12 : Moi passe dans le menu ⋯ ; liens du réseau dans le menu ⋮ de RondConnect |
 | 1.1 | 2026-12-06 | Zebron owner | Approuvé (« Yes, approve them ») |
 | 1.10 | 2026-12-07 | Zebron owner | Approuvé de 1.7 à 1.10 (« i approve ») |
