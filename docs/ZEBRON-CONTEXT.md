@@ -173,6 +173,10 @@ security.
   careerPlans, savedJobs, jobAlerts, flashcards, communityBookmarks, documents,
   documentAnnotations)
 - `communityProfiles/{uid}`: public profile fields only
+- `connections/{uidA_uidB}` (sorted uids): two-way connections, status
+  pending | accepted | ignored | withdrawn, requesterId, recipientId,
+  people (name, photo, headline of both); read by the two members, written
+  only by `connectionAction`
 - `companyPages/{organizationId}`: public copy of an active organization
   (company pages, /companies); written only by functions
 - `organizations/{id}` (+ applications, announcements, auditLogs,
@@ -237,7 +241,8 @@ role on the server (`requirePlatformAdministrator` and similar helpers).
   (platform admins); company pages: companyPageOnOrganization,
   companyPageOnBranding and rebuildCompanyPages (platform admins); Messages: getOrganizationMessaging,
   startOrganizationConversation, setOrganizationMessagingMode,
-  deleteChatMessage and forwardChatMessage (`chat-message-actions.ts`)
+  deleteChatMessage and forwardChatMessage (`chat-message-actions.ts`);
+  connections: connectionAction (`connections.ts`)
 - **AI tools:** aiAssist, draftTopicContent (platform admins; monthly and
   daily limits in settings)
 - **Jobs:** syncUsajobsJobs, triggerUsajobsSync, verifyUsajobsCredentials (callable, platform admins; Admin → Jobs → ⋮ → Job providers). USAJOBS imports only IT, healthcare, finance/accounting and management series (one search per field, `usajobs-sectors.ts`) at entry, mid or senior level (`usajobs-levels.ts`: no executive pay plans, no GS-15-only, no director/chief titles); listings that stop qualifying are closed on the next sync
@@ -421,7 +426,8 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
 - Community post photos and resources: `features/community/components/post-attachments/` (up to 4 photos in Storage `communityPosts/{uid}/{postId}/`, shrunk in the browser; one `resource` card: Zebron resource, course or https link). Rules `validPostAttachments()` (firestore) and the `communityPosts` storage match. Article `community-photos-and-resources`.
 - Community messages: start chats with `NewChatService` (pencil → New message dialog; profile and Members "Message" → `/community/chat?to={uid}`). `chatSettings/{uid}` (allowFrom everyone|following|nobody, blocked list) checked by firestore.rules on conversation create (`canStartChatWith`) and message create (`notBlockedByOtherParticipant`); blocked callers can't create `communityChatCalls`. Voice and video calls: WebRTC with Firestore signalling (`communityChatCalls`, `ChatCallService`); the call panel sits in the app shell so calls ring on every page; STUN only (article `dev-community-calls`). Each message's menu (Copy text, Forward, Delete for me, Delete for everyone) goes through `deleteChatMessage` / `forwardChatMessage`; messages gain `forwarded`, `hiddenFor` and `status: "deleted"`. Article `community-messages`.
 - Organization Messages: `/partner/org/{id}/community/chat`; mode per organization (`organizations/{id}/settings/messaging`: everyone | staff (default) | off) set by org admins via `setOrganizationMessagingMode`; people list and conversation creation through `getOrganizationMessaging` / `startOrganizationConversation` (functions/src/organization-messages.ts). Conversations carry `organizationId`; browsers can't create them; `ChatService` filters by scope.
-- Community follow counts: callable `getFollowCounts` (functions/src/follow-counts.ts) returns a member's Followers/Following numbers; the rules keep the lists private. Article `dev-community-follows`.
+- Community follow counts: callable `getFollowCounts` (functions/src/follow-counts.ts) returns a member's Followers/Following numbers, their number of connections and the viewer's own connection with them; the rules keep the lists private.
+- Connections: callable `connectionAction` ({action: request|accept|ignore|withdraw|remove, userId}; `functions/src/connections.ts`, decisions in `connections-policy.ts`) checks Messages blocks, the Restricted Network, 50 pending invitations sent and a 3-week wait after an ignored or withdrawn invitation, and writes `communityNotifications` type `connection`. App: `ConnectionService`, `app-connect-button`, My network `/community/network`. Indexes: connections (userIds CONTAINS, status, updatedAt desc) and (requesterId, status). Article `dev-rondconnect-connections`. Article `dev-community-follows`.
 - Mailbox reading (`shared/mail-popups.ts`): HTML email in a sandboxed frame (links open in a new tab), full screen, Important stars (`contactMessages.starred`, `outboundMessages.starred`), received attachments opened via `getMailAttachmentUrl`; composer with formatting toolbar, attachments (≤ 5 files, 7 MB; `functions/src/mail-content.ts`, sanitize-html) and drafts (`mailDrafts`, owner only). Article `dev-mailbox-reading`.
 - Community member Activity on profiles: `member-activity.component.ts` (Posts via the public feed query; Comments via callable `getMemberCommunityComments`, public posts only, collection-group index on comments authorId+status+createdAt). Post page scrolls to `#comment-{id}`. Article `community-member-activity`.
 - Business Operations → Partnerships (/admin/business, Zebron only, platform admins): templates in `docs/library/03-business-operations/partnerships` (ZEB-OPS-AGR-001…029, ZEB-OPS-COM-001…004; built into `features/business/partnerships/partnership-templates.generated.ts` by `node scripts/build-partnership-templates.mjs`), generator (`partnership-template.engine.ts`: `[Label]` placeholders, `<!-- if key=value -->` options), agreement records `partnershipAgreements/{id}` (no Firestore rules, server only: callables in `functions/src/partnerships.ts`, checks in `partnerships-policy.ts`; restricted ones only for uids in `accessUids`) and signed files in Storage `partnership-agreements/{id}/` (rules read the record). Tests: tests/firestore/partnership-agreements.rules.test.ts, tests/storage/ (needs firestore,storage emulators), tests/unit/partnership-templates.test.ts. E-signatures: later phase. Article `dev-business-operations-partnerships`.

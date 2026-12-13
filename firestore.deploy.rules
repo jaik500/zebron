@@ -2484,6 +2484,9 @@ allow create, update: if isCurrentUser(endorserId) && userId != endorserId
 && request.resource.data.updatedAt == request.time;
 allow delete: if isCurrentUser(endorserId);
 }
+match /connections/{connectionId} {
+allow read: if isAuthenticated() && request.auth.uid in resource.data.userIds;
+}
 match /communities/{communityId} {
 allow read: if isAuthenticated();
 }

@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.20
+version: 1.21
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -210,6 +210,18 @@ each, 100 documents, 500 MB in all).
   suggests people in your city and people with your skills. To stay out of
   it, untick **Show me in the people directory** in your professional
   profile.
+- **Connections**: **Connect** on a profile or a People card sends an
+  invitation; the member gets a notification and can **Accept** or
+  **Ignore** it (ignoring is silent). The button then shows **Pending**
+  (tap it to withdraw the invitation) and **Connected** once accepted.
+  **My network** (the **Network** button in the phone bar, or
+  /community/network) lists your **Invitations**, the invitations you
+  **Sent** and your **Connections** (**⋮ → Remove connection**; the other
+  person is not told). A profile shows how many connections the member
+  has. You can have 50 invitations waiting at once; after an invitation is
+  ignored or withdrawn, you can send it again after 3 weeks. You cannot
+  connect with someone either of you blocked in Messages. Follows are
+  separate and stay as they are.
 - **Hiding without deleting**: in the professional profile editor, the
   switch next to **Remove** hides one job or one school from other members
   (you still see it, marked **Hidden**). **Show my city and country** hides
@@ -254,7 +266,8 @@ their service.
 - On phones, the bottom bar has **Back**, **Forward**, **Home**, **Refresh**
   and **⋯** (share, country, language). Signed in, on RondConnect, the job
   board and company pages it shows the network instead: **Back**, **Home**
-  (the RondConnect feed), **Network** (people), **Jobs**, **Messages**, **Me**
+  (the RondConnect feed), **Network** (My network, with the number of
+  invitations waiting), **Jobs**, **Messages**, **Me**
   (your profile) and **⋯**. The page you are on is highlighted, and Messages
   shows how many conversations are unread once you have opened Messages.
 - **Offline**: after one visit with a connection, Zebron opens without one and
@@ -335,5 +348,6 @@ ticket at `/support`.
 | 1.18 | 2026-12-12 | Zebron platform team (written with Claude) | §9: the teal RondConnect bar shows the feed's name on phones; Notifications, Communities and Settings in its ⋮ menu on every screen; compact Communities list (tap a row to open) |
 | 1.19 | 2026-12-12 | Zebron platform team (written with Claude) | §7: company pages (/companies) |
 | 1.20 | 2026-12-12 | Zebron platform team (written with Claude) | §12: the network bar on phones (Home, Network, Jobs, Messages, Me) |
+| 1.21 | 2026-12-12 | Zebron platform team (written with Claude) | §9: connections (Connect, invitations, My network); §12: the Network button opens My network |
 | 1.1 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |
 | 1.10 | 2026-12-07 | Zebron owner | Approved 1.7 to 1.10 ("i approve") |

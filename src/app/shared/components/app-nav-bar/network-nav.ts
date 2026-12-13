@@ -36,7 +36,7 @@ export function isNetworkRoute(url: string): boolean {
 export function networkNavItems(userId: string): NetworkNavItem[] {
   return [
     { key: 'home', label: 'Home', icon: 'home', url: '/community' },
-    { key: 'network', label: 'Network', icon: 'group', url: '/community/people' },
+    { key: 'network', label: 'Network', icon: 'group', url: '/community/network' },
     { key: 'jobs', label: 'Jobs', icon: 'work', url: '/jobs' },
     { key: 'messages', label: 'Messages', icon: 'chat', url: '/community/chat' },
     { key: 'me', label: 'Me', icon: 'account_circle', url: `/community/users/${encodeURIComponent(userId)}` },

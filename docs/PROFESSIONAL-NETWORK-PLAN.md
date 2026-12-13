@@ -113,9 +113,11 @@ back.
       Network, Jobs, Messages, Me. /cm Explorer: "Réseau professionnel"
       card.
 
-Connections (two-way, accepted) are deliberately **not** in phase 1: follows
-already work, and connections add requests, privacy rules and a second
-graph. Add them when members ask for them.
+Connections (two-way, accepted) were first left out of phase 1. Since 12 Dec
+2026 they exist: **Connect** on profiles and People cards, invitations
+accepted or ignored, My network at /community/network, through the
+`connectionAction` callable (`connections/{pairId}`). Follows stay as they
+are.
 
 ### Phase 2: company pages
 

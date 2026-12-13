@@ -15,6 +15,8 @@ import { OPEN_TO_LABELS } from '../../models/professional-profile';
 import { PeopleFilters } from '../../models/people-directory';
 import { CommunityUserService } from '../../services/community-user.service';
 import { CommunityFollowStore } from '../../store/community-follow.store';
+import { ConnectButtonComponent } from '../../components/connect-button/connect-button.component';
+import { ConnectionService } from '../../services/connection.service';
 import { AuthService } from '../../../../core/services/auth.service';
 import { CountryService } from '../../../../core/country/country.service';
 import { ZEBRON_COUNTRIES } from '../../../../core/country/country';
@@ -46,7 +48,7 @@ function readView(): 'grid' | 'list' {
 @Component({
   selector: 'app-community-people',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormsModule, NgClass, NgTemplateOutlet, RouterLink, MatButtonModule, MatIconModule, MatMenuModule, MatProgressSpinnerModule, TranslatePipe],
+  imports: [FormsModule, NgClass, NgTemplateOutlet, RouterLink, ConnectButtonComponent, MatButtonModule, MatIconModule, MatMenuModule, MatProgressSpinnerModule, TranslatePipe],
   template: `
     <!-- pt-16: below Zebron's fixed top bar, which hid the breadcrumb and the title. -->
     <div class="min-h-screen bg-[#F7FAFA] pt-16">
@@ -255,6 +257,7 @@ function readView(): 'grid' | 'list' {
           <span class="hidden w-40 shrink-0 truncate text-sm text-[#6B7D84] md:block">{{ place(person) }}</span>
           <span class="hidden w-56 shrink-0 truncate text-xs text-[#475D66] lg:block">{{ (person.professional?.skills ?? []).slice(0, 3).join(' · ') }}</span>
           <div class="flex shrink-0 gap-2">
+            <app-connect-button look="row" [userId]="person.id" [name]="person.displayName" />
             <!-- Plain buttons so the icon sits in the middle (Material's button icon has side margins). -->
             <a routerLink="/community/chat" [queryParams]="{ to: person.id }"
               [attr.aria-label]="'Message {name}' | t: { name: person.displayName }" [title]="'Message' | t"
@@ -312,7 +315,10 @@ function readView(): 'grid' | 'list' {
             }
           </p>
         }
-        <div class="mt-auto flex gap-2 pt-4">
+        <div class="mt-auto pt-4">
+          <app-connect-button look="card" [userId]="person.id" [name]="person.displayName" />
+        </div>
+        <div class="flex gap-2 pt-2">
           <a mat-stroked-button class="!min-w-0 !flex-1 !rounded-xl" routerLink="/community/chat" [queryParams]="{ to: person.id }"
             [attr.aria-label]="'Message {name}' | t: { name: person.displayName }">
             <mat-icon>chat</mat-icon>{{ 'Message' | t }}
@@ -330,6 +336,8 @@ function readView(): 'grid' | 'list' {
 export class CommunityPeopleComponent implements OnInit {
   private readonly users = inject(CommunityUserService);
   private readonly follows = inject(CommunityFollowStore);
+  /** Connect buttons read the member's connections and invitations (loaded once per visit). */
+  private readonly connectionLists = inject(ConnectionService);
   private readonly auth = inject(AuthService);
   private readonly countryService = inject(CountryService);
   private readonly i18n = inject(I18nService);
@@ -519,6 +527,8 @@ export class CommunityPeopleComponent implements OnInit {
     const uid = this.myId();
     if (!uid) return;
     try {
+      void this.connectionLists.loadPending().catch((error) => console.error('[People] Invitations failed:', error));
+      if (!this.connectionLists.connectionsLoaded()) void this.connectionLists.loadConnections().catch((error) => console.error('[People] Connections failed:', error));
       const [me] = await Promise.all([this.users.getUserById(uid), this.follows.loadFollowing(uid)]);
       this.me.set(me);
       if (!me) return;

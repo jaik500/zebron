@@ -1,5 +1,6 @@
 import {
   Component,
+  computed,
   inject,
   OnInit,
   signal,
@@ -26,6 +27,8 @@ import { CommunityUser } from '../../models/community-user.model';
 
 import { MemberActivityComponent } from '../../components/member-activity/member-activity.component';
 import { ProfessionalSectionsComponent } from '../../components/professional-sections/professional-sections.component';
+import { ConnectButtonComponent } from '../../components/connect-button/connect-button.component';
+import { ConnectionState, connectionState } from '../../models/connections';
 import { CommunityUserService } from '../../services/community-user.service';
 import { hiddenFromViewer } from '../../models/people-directory';
 import { AuthService } from '../../../../core/services/auth.service';
@@ -33,12 +36,20 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
 
 
+/** getFollowCounts (functions/src/follow-counts.ts): counts and the viewer's connection. */
+interface FollowCounts {
+  followers: number;
+  following: number;
+  connections: number;
+  connection: { status: string; requesterId: string } | null;
+}
+
 @Component({
   selector: 'app-community-user-profile',
 
   standalone: true,
 
-  imports: [MemberActivityComponent, ProfessionalSectionsComponent,
+  imports: [MemberActivityComponent, ProfessionalSectionsComponent, ConnectButtonComponent,
     RouterLink,
     MatIconModule,
     TranslatePipe,
@@ -321,6 +332,17 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
                   <span class="hidden sm:inline">Message</span>
                 </a>
 
+                <!-- Connect (two-way connections): Connect, Pending, Accept or Connected -->
+                @if (followCounts()) {
+                  <app-connect-button
+                    look="header"
+                    [userId]="communityUser.id"
+                    [name]="communityUser.displayName"
+                    [known]="connectionKnown()"
+                    (changed)="connectionChanged($event)"
+                  />
+                }
+
                 <button
                   type="button"
                   (click)="toggleFollow(communityUser.id)"
@@ -399,12 +421,27 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
                ======================================================= -->
           <div
             class="grid
-                   grid-cols-2
+                   grid-cols-3
                    divide-x
                    divide-gray-200
                    border-b
                    border-gray-200"
           >
+
+            <!-- Connections: the owner opens My network; others see the number. -->
+            @if (isCurrentUser(communityUser.id)) {
+              <a routerLink="/community/network" [queryParams]="{ tab: 'connections' }"
+                class="block px-3 py-2 text-center transition hover:bg-[#F3FAFA] focus:outline-none focus-visible:bg-[#F3FAFA]"
+                [attr.aria-label]="'See your connections' | t" data-testid="profile-connections">
+                <span class="block text-lg font-bold leading-6 text-[#007979]">{{ followCounts()?.connections ?? '–' }}</span>
+                <span class="block text-[11px] font-semibold uppercase tracking-wide text-gray-500">{{ 'Connections' | t }}</span>
+              </a>
+            } @else {
+              <div class="px-3 py-2 text-center" data-testid="profile-connections">
+                <p class="text-lg font-bold leading-6 text-[#032D42]">{{ followCounts()?.connections ?? '–' }}</p>
+                <p class="text-[11px] font-semibold uppercase tracking-wide text-gray-500">{{ 'Connections' | t }}</p>
+              </div>
+            }
 
             <!-- The owner opens the lists on My Profile (/profile?tab=…);
                  other members see the numbers only. -->
@@ -649,7 +686,23 @@ export class CommunityUserProfileComponent implements OnInit {
    * as a dash) until loaded or if it fails.
    */
   protected readonly followCounts =
-    signal<{ followers: number; following: number } | null>(null);
+    signal<FollowCounts | null>(null);
+
+  /** The viewer's connection with this member (from getFollowCounts). */
+  protected readonly connectionKnown = computed<ConnectionState | null>(() => {
+    const counts = this.followCounts();
+    return counts ? connectionState(this.authService.firebaseUser()?.uid ?? '', counts.connection) : null;
+  });
+
+  /** Connect pressed: keep the count in step. */
+  protected connectionChanged(state: ConnectionState): void {
+    this.followCounts.update((counts) => counts && {
+      ...counts,
+      connections: counts.connections + (state === 'connected' ? 1 : 0),
+      connection: state === 'connected' ? { status: 'accepted', requesterId: '' } :
+        state === 'sent' ? { status: 'pending', requesterId: this.authService.firebaseUser()?.uid ?? '' } : null,
+    });
+  }
 
 
   // =============================================================
@@ -803,7 +856,7 @@ export class CommunityUserProfileComponent implements OnInit {
   // =============================================================
 
   private async loadFollowCounts(userId: string): Promise<void> {
-    const call = httpsCallable<{ userId: string }, { followers: number; following: number }>(
+    const call = httpsCallable<{ userId: string }, FollowCounts>(
       firebaseFunctions,
       'getFollowCounts',
     );

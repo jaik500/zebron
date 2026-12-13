@@ -9,6 +9,9 @@ import { AuthService } from './auth.service';
  * - unreadMessages: conversations with unread messages in RondConnect
  *   Messages, set by the conversation list (chat-list.component.ts) once
  *   Messages has been opened in this visit.
+ * - pendingInvitations: connection invitations waiting for the member's
+ *   answer, set by ConnectionService (features/community/services), which
+ *   the bar loads once per visit on the first network page.
  *
  * Cleared when the signed-in person changes.
  */
@@ -17,6 +20,7 @@ export class NetworkBadgesService {
   private readonly auth = inject(AuthService);
 
   readonly unreadMessages = signal(0);
+  readonly pendingInvitations = signal(0);
 
   private readonly uid = computed(() => this.auth.firebaseUser()?.uid ?? null);
 
@@ -24,6 +28,7 @@ export class NetworkBadgesService {
     effect(() => {
       this.uid();
       this.unreadMessages.set(0);
+      this.pendingInvitations.set(0);
     });
   }
 }

@@ -3426,6 +3426,13 @@ service cloud.firestore {
       allow delete: if isCurrentUser(endorserId);
     }
 
+    // Connections (two-way, invite and accept): the two members read it;
+    // changed only by connectionAction (functions/src/connections.ts).
+    // Queries must filter userIds array-contains the member.
+    match /connections/{connectionId} {
+      allow read: if isAuthenticated() && request.auth.uid in resource.data.userIds;
+    }
+
     // Joinable communities (network plan 1d): read by members; changed only
     // by Zebron's server (functions/src/communities.ts).
     match /communities/{communityId} {

@@ -596,6 +596,9 @@ private getNotificationRoute(
       case 'moderation':
         return 'admin_panel_settings';
 
+      case 'connection':
+        return 'group_add';
+
       case 'system':
         return 'info';
 

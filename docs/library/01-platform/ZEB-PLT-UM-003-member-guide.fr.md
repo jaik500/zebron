@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.20
+version: 1.21
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -245,6 +245,20 @@ fichiers PDF, EPUB, Word (.docx), texte et Markdown, visibles par vous seul
   réactions affichent **Waiting to send** et partent au retour de la
   connexion. Se déconnecter supprime ce qui attend encore.
 
+- **Relations** : **Se connecter** sur un profil ou une carte de la page
+  Personnes envoie une invitation ; le membre reçoit une notification et
+  peut **Accepter** ou **Ignorer** (sans que vous soyez prévenu). Le bouton
+  affiche ensuite **En attente** (touchez-le pour retirer l’invitation), puis
+  **En relation** une fois acceptée. **Mon réseau** (bouton **Réseau** de la
+  barre du bas sur téléphone, ou /community/network) liste vos
+  **Invitations**, les invitations **Envoyées** et vos **Relations**
+  (**⋮ → Retirer la relation** ; l’autre personne n’est pas prévenue). Un
+  profil indique le nombre de relations du membre. 50 invitations au plus
+  peuvent attendre une réponse ; après une invitation ignorée ou retirée,
+  vous pourrez la renvoyer dans 3 semaines. Impossible de se connecter avec
+  une personne que l’un de vous a bloquée dans Messages. Les abonnements
+  (suivre) restent séparés.
+
 ## 10. Le blog
 
 **Blog** dans le menu, ou `/blog`. Cherchez ou choisissez un sujet ; **Read
@@ -287,7 +301,7 @@ Zebron n’est pas le prestataire : contactez-le directement pour son service.
   **Actualiser** et **⋯** (partager, pays, langue). Une fois connecté, sur
   RondConnect, les offres d’emploi et les pages entreprises, elle affiche le
   réseau : **Retour**, **Accueil** (le fil RondConnect), **Réseau**
-  (personnes), **Emplois**, **Messages**, **Moi** (votre profil) et **⋯**. La
+  (Mon réseau, avec le nombre d’invitations en attente), **Emplois**, **Messages**, **Moi** (votre profil) et **⋯**. La
   page ouverte est mise en évidence, et Messages indique le nombre de
   conversations non lues une fois Messages ouvert.
 - **Hors connexion** : après une visite connectée, Zebron s’ouvre sans
@@ -371,5 +385,6 @@ sinon ouvrez une demande sur `/support`.
 | 1.18 | 2026-12-12 | Zebron platform team (rédigé avec Claude) | §9 : sur téléphone, la barre turquoise de RondConnect affiche le nom du fil ; Notifications, Communautés et Paramètres dans son menu ⋮ sur tous les écrans ; liste des communautés compacte (touchez une ligne pour l’ouvrir) |
 | 1.19 | 2026-12-12 | Zebron platform team (rédigé avec Claude) | §7 : pages entreprises (/companies) |
 | 1.20 | 2026-12-12 | Zebron platform team (rédigé avec Claude) | §12 : la barre du réseau sur téléphone (Accueil, Réseau, Emplois, Messages, Moi) |
+| 1.21 | 2026-12-12 | Zebron platform team (rédigé avec Claude) | §9 : les relations (Se connecter, invitations, Mon réseau) ; §12 : le bouton Réseau ouvre Mon réseau |
 | 1.1 | 2026-12-06 | Zebron owner | Approuvé (« Yes, approve them ») |
 | 1.10 | 2026-12-07 | Zebron owner | Approuvé de 1.7 à 1.10 (« i approve ») |

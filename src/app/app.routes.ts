@@ -836,6 +836,19 @@ export const routes: Routes = [
     },
     { path: 'community/members', redirectTo: '/community/people', pathMatch: 'full' },
     // -----------------------------------------------------
+    // MY NETWORK: connections and invitations (signed-in members)
+    // -----------------------------------------------------
+    {
+        path: 'community/network',
+        canActivate: [authGuard, featureGuard, policyGuard('rondconnect')],
+        data: {
+            featureKey: 'community',
+            title: 'Zebron | My network',
+            header: 'RondConnect',
+        },
+        loadComponent: () => import('./features/community/pages/community-network/community-network.component').then((m) => m.CommunityNetworkComponent),
+    },
+    // -----------------------------------------------------
     // COMMUNITIES MEMBERS JOIN (network plan step 1d)
     // -----------------------------------------------------
     {

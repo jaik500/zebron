@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, PLATFORM_ID, afterNextRender, computed, effect, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, Injector, PLATFORM_ID, afterNextRender, computed, effect, inject, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
@@ -320,6 +320,7 @@ export class AppNavBarComponent {
 
   protected badgeFor(key: NetworkDestination): string {
     if (key === 'messages') return badgeText(this.badges.unreadMessages());
+    if (key === 'network') return badgeText(this.badges.pendingInvitations());
     return '';
   }
 
@@ -355,6 +356,17 @@ export class AppNavBarComponent {
     });
 
     this.url.set(this.router.url);
+    // First network page of the visit: load pending invitations for the
+    // Network badge (one small query; the service is loaded only then).
+    const injector = inject(Injector);
+    let invitationsLoaded = false;
+    effect(() => {
+      if (!this.networkItems() || invitationsLoaded) return;
+      invitationsLoaded = true;
+      void import('../../../features/community/services/connection.service')
+        .then(({ ConnectionService }) => injector.get(ConnectionService).loadPending())
+        .catch((error) => console.warn('[NavBar] Could not load invitations', error));
+    });
     const navigation = this.router.events.subscribe((event) => {
       if (!(event instanceof NavigationEnd)) return;
       const wasNetwork = isNetworkRoute(this.url());
