@@ -20,7 +20,7 @@ import { standardsText } from './community-standards.content';
       <header class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">
         <div class="mx-auto flex max-w-4xl items-center gap-1 px-4 py-2.5 text-sm sm:px-6">
           <a routerLink="/community" class="text-white/80 hover:text-white hover:underline">{{ 'RondConnect' | t }}</a>
-          <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-base text-white/60">chevron_right</mat-icon>
+          <mat-icon aria-hidden="true" class="!h-4 !w-4 shrink-0 !text-base !leading-none text-white/60">chevron_right</mat-icon>
           <span class="font-semibold" aria-current="page">{{ 'Community Standards' | t }}</span>
         </div>
       </header>
