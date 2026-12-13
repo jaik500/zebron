@@ -83,6 +83,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-038 | 2026-12-12: RondConnect on phones (⋮ menu, no sideways shake, wider posts), For you feed | `3de7121`, `3211308` (production `87eea20`) | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-038-2026-12-12.md` |
 | ZEB-PLT-RN-039 | 2026-12-12: Back in the bottom bar, Posts from remembered, hide people and topics | `955cd00`, `029ccfd` (production `abeb421`) | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-039-2026-12-12.md` |
 | ZEB-PLT-RN-040 | 2026-12-12: RondConnect bar and ⋮ menu, compact Communities | `317a548`, `a39d043` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-040-2026-12-12.md` |
+| ZEB-PLT-RN-041 | 2026-12-12: Community page actions on phones | `683b0b3` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-041-2026-12-12.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
