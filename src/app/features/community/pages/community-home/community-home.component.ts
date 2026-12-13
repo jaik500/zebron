@@ -215,13 +215,17 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
              notification buttons stay visible while scrolling. The bar is
              h-10 (40 px); the side columns stick below it. -->
         <div
-          class="sticky
+          class="zb-community-bar
+                 sticky
                  top-14
                  z-20
                  border-b
-                 border-[#032D42]
-                 bg-[#007979]
-                 shadow-sm"
+                 border-black/10
+                 bg-linear-to-r
+                 from-[#00686A]
+                 via-[#007979]
+                 to-[#0A8C86]
+                 shadow-[0_2px_8px_rgba(3,45,66,0.18)]"
         >
 
           <div
@@ -264,13 +268,14 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
                      flex-1"
             >
 
-              <p
-                class="hidden
-                       text-sm
-                       text-white/80
-                       sm:block"
-              >
-                Connect, share and grow together.
+              <!-- Phones: which feed this is (the side menu is behind ☰). -->
+              <p class="truncate text-[15px] font-semibold tracking-tight text-white sm:hidden">
+                {{ sectionTitle() | t }}
+              </p>
+
+              <p class="hidden items-center gap-1.5 text-[13px] font-medium text-white/85 sm:flex">
+                <mat-icon aria-hidden="true" class="!h-4 !w-4 shrink-0 !text-[16px] text-white/70">diversity_3</mat-icon>
+                <span class="truncate">{{ 'Connect, share and grow together.' | t }}</span>
               </p>
 
             </div>
@@ -278,6 +283,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
             <!-- "Posts from": the public feed's country (Home and Trending). -->
             <app-community-feed-country #countryPicker class="max-sm:hidden" />
+            <span aria-hidden="true" class="mx-1 hidden h-5 w-px bg-white/25 sm:block"></span>
 
 
             <!-- ====================================================
@@ -330,7 +336,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
          leading-none
          text-white
          ring-2
-         ring-[#032D42]"
+         ring-[#007979]"
 >
     {{
       unreadChatCount() > 99
@@ -727,20 +733,6 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
             </mat-menu>
 
 
-            <!-- COMMUNITIES MEMBERS JOIN (/community/communities, plan 1d) -->
-
-            @if (!isOrganizationCommunity()) {
-              <a
-                mat-icon-button
-                routerLink="/community/communities"
-                [attr.aria-label]="'Communities' | t"
-                [matTooltip]="'Communities' | t"
-                class="!text-white hover:!bg-white/10 max-sm:!hidden"
-              >
-                <mat-icon>groups</mat-icon>
-              </a>
-            }
-
             <!-- PEOPLE DIRECTORY (/community/people) -->
 
             <a
@@ -754,93 +746,9 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
             </a>
 
             <!-- ====================================================
-                 NOTIFICATIONS
-                 ==================================================== -->
-
-            <a
-              mat-icon-button
-              routerLink="/community/notifications"
-              aria-label="Notifications"
-              matTooltip="Notifications"
-              class="relative
-                     !text-white
-                     hover:!bg-white/10"
-            >
-
-              <mat-icon>
-                {{
-                  hasUnreadNotifications()
-                    ? 'notifications'
-                    : 'notifications_none'
-                }}
-              </mat-icon>
-
-
-              <!-- UNREAD NOTIFICATION BADGE -->
-
-              @if (
-                hasUnreadNotifications()
-              ) {
-
-                <span
-                  class="absolute
-                         right-0.5
-                         top-0.5
-                         flex
-                         h-4
-                         min-w-4
-                         items-center
-                         justify-center
-                         rounded-full
-                         bg-red-500
-                         px-1
-                         text-[10px]
-                         font-bold
-                         leading-none
-                         text-white
-                         ring-2
-                         ring-[#032D42]"
-                >
-                  {{
-                    unreadNotificationCount() > 99
-                      ? '99+'
-                      : unreadNotificationCount()
-                  }}
-                </span>
-
-              }
-
-            </a>
-
-
-            <!-- ====================================================
-                 SETTINGS
-                 ==================================================== -->
-
-            @if (canModerateCommunity()) {
-
-              <a
-                mat-icon-button
-                [routerLink]="communityTopicsRoute()"
-                aria-label="Settings"
-                matTooltip="Settings"
-                class="!text-white
-                       hover:!bg-white/10
-                       max-sm:!hidden"
-              >
-
-                <mat-icon>
-                  settings
-                </mat-icon>
-
-              </a>
-
-            }
-
-
-            <!-- ====================================================
-                 MORE (⋮), phones only: Posts from, Communities,
-                 Find people and Settings, which don't fit in the bar there.
+                 MORE (⋮), every screen size: Notifications, Communities
+                 and Settings; on phones also Posts from and Find people,
+                 which are in the bar from 640 px.
                  ==================================================== -->
 
             <button
@@ -848,15 +756,28 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
               type="button"
               data-testid="community-more"
               [matMenuTriggerFor]="moreMenu"
-              [attr.aria-label]="'More' | t"
-              class="!text-white hover:!bg-white/10 sm:!hidden"
+              [attr.aria-label]="hasUnreadNotifications() ? ('More, unread notifications' | t) : ('More' | t)"
+              [matTooltip]="'More' | t"
+              class="relative !text-white hover:!bg-white/10"
             >
               <mat-icon>more_vert</mat-icon>
+              @if (hasUnreadNotifications()) {
+                <span aria-hidden="true" class="pointer-events-none absolute right-1.5 top-1.5 h-2.5 w-2.5 rounded-full bg-red-500 ring-2 ring-[#007979]"></span>
+              }
             </button>
 
             <mat-menu #moreMenu="matMenu" xPosition="before">
+              <a mat-menu-item routerLink="/community/notifications">
+                <mat-icon>{{ hasUnreadNotifications() ? 'notifications' : 'notifications_none' }}</mat-icon>
+                <span>{{ 'Notifications' | t }}</span>
+                @if (hasUnreadNotifications()) {
+                  <span class="ml-2 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1.5 text-[11px] font-bold leading-none text-white">
+                    {{ unreadNotificationCount() > 99 ? '99+' : unreadNotificationCount() }}
+                  </span>
+                }
+              </a>
               @if (countryPicker.visible()) {
-                <button mat-menu-item type="button" [matMenuTriggerFor]="countrySubmenu">
+                <button mat-menu-item type="button" class="sm:!hidden" [matMenuTriggerFor]="countrySubmenu">
                   <mat-icon>public</mat-icon>
                   <span class="flex flex-col leading-tight">
                     <span>{{ 'Posts from' | t }}</span>
@@ -870,7 +791,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
                   <span>{{ 'Communities' | t }}</span>
                 </a>
               }
-              <a mat-menu-item routerLink="/community/people">
+              <a mat-menu-item class="sm:!hidden" routerLink="/community/people">
                 <mat-icon>person_search</mat-icon>
                 <span>{{ 'Find people' | t }}</span>
               </a>
@@ -1185,6 +1106,32 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
         overflow-x: clip !important;
       }
 
+      /* RondConnect's teal bar: compact round buttons (36 px in a 40 px
+         bar) with a soft hover and press. */
+      .zb-community-bar {
+        --mat-icon-button-state-layer-size: 36px;
+      }
+      .zb-community-bar .mat-mdc-icon-button {
+        /* Icons centred in their circle (Material's padding left them 3 px low here). */
+        display: inline-flex !important;
+        align-items: center;
+        justify-content: center;
+        padding: 0 !important;
+        line-height: 1;
+        border-radius: 9999px;
+        transition: background-color 150ms ease, transform 100ms ease;
+      }
+      .zb-community-bar .mat-mdc-icon-button:hover {
+        background-color: rgb(255 255 255 / 0.14);
+      }
+      .zb-community-bar .mat-mdc-icon-button:active {
+        transform: scale(0.94);
+      }
+      .zb-community-bar .mat-mdc-icon-button:focus-visible {
+        outline: 2px solid rgb(255 255 255 / 0.85);
+        outline-offset: 1px;
+      }
+
       /* Side columns: a thin scrollbar when they scroll on their own. */
       .zb-side-column {
         scrollbar-width: thin;
@@ -1289,6 +1236,12 @@ export class CommunityHomeComponent
 
   readonly store =
     inject(CommunityStore);
+
+  /** The feed's name, shown in the teal bar on phones. */
+  protected readonly sectionTitle = computed(() => {
+    const titles = { home: 'Home', trending: 'Trending', following: 'Following', saved: 'Saved' } as const;
+    return titles[this.store.feedMode()] ?? 'Home';
+  });
 
 
   readonly notificationStore =

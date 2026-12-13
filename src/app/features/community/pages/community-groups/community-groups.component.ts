@@ -36,17 +36,25 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
             <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-base text-white/60">chevron_right</mat-icon>
             <h1 class="text-base font-semibold" aria-current="page">{{ 'Communities' | t }}</h1>
           </nav>
+          @if (isAdmin) {
+            <!-- Phones: an icon at the top right, beside the breadcrumb. -->
+            <button
+              type="button"
+              class="inline-flex h-9 shrink-0 items-center justify-center gap-1 rounded-full bg-white text-sm font-semibold text-[#007979] hover:bg-teal-50 max-sm:w-9 sm:px-3 md:order-last"
+              [attr.aria-label]="'New community' | t"
+              [title]="'New community' | t"
+              (click)="create()"
+            >
+              <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px]">add</mat-icon>
+              <span class="max-sm:hidden">{{ 'New community' | t }}</span>
+            </button>
+          }
           <label class="relative min-w-0 flex-1 basis-56">
             <span class="sr-only">{{ 'Search communities' | t }}</span>
             <mat-icon aria-hidden="true" class="pointer-events-none absolute left-2.5 top-1/2 !h-5 !w-5 -translate-y-1/2 !text-[20px] text-slate-400">search</mat-icon>
             <input type="search" class="h-9 w-full rounded-full border-0 bg-white pl-9 pr-3 text-sm text-[#032D42] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-white/70"
               [placeholder]="'Search communities' | t" [ngModel]="search()" (ngModelChange)="search.set($event)" />
           </label>
-          @if (isAdmin) {
-            <button type="button" class="inline-flex h-9 items-center gap-1 rounded-full bg-white px-3 text-sm font-semibold text-[#007979] hover:bg-teal-50" (click)="create()">
-              <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px]">add</mat-icon>{{ 'New community' | t }}
-            </button>
-          }
         </div>
       </header>
 
@@ -63,7 +71,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
 
           @if (mine().length) {
             <h2 class="mb-2 text-sm font-semibold uppercase tracking-wide text-[#5C7780]">{{ 'Your communities' | t }}</h2>
-            <ul class="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <ul class="mb-5 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
               @for (group of mine(); track group.id) {
                 <ng-container *ngTemplateOutlet="card; context: { $implicit: group }" />
               }
@@ -72,7 +80,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
 
           <h2 class="mb-2 text-sm font-semibold uppercase tracking-wide text-[#5C7780]">{{ (mine().length ? 'Discover' : 'All communities') | t }}</h2>
           @if (others().length) {
-            <ul class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            <ul class="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
               @for (group of others(); track group.id) {
                 <ng-container *ngTemplateOutlet="card; context: { $implicit: group }" />
               }
@@ -87,45 +95,45 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
     </div>
 
     <ng-template #card let-group>
-      <li class="flex flex-col rounded-2xl border border-[#D6E6E7] bg-white p-4">
-        <div class="flex items-start gap-3">
-          <span aria-hidden="true" class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E5F4F4] text-base font-bold text-[#007979]">{{ initials(group.name) }}</span>
-          <div class="min-w-0 flex-1">
-            <a class="block truncate font-semibold text-[#032D42] hover:underline" [routerLink]="['/community/communities', group.id]">{{ group.name }}</a>
-            <p class="truncate text-xs text-slate-500">
-              {{ place(group) }} · {{ (group.memberCount === 1 ? '{n} member' : '{n} members') | t: { n: group.memberCount } }}
-            </p>
-          </div>
+      <li class="relative flex items-center gap-3 rounded-xl border border-[#D6E6E7] bg-white px-3 py-2.5 transition hover:border-[#9fd3d3] hover:shadow-sm">
+        <span aria-hidden="true" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#E5F4F4] text-sm font-bold text-[#007979]">{{ initials(group.name) }}</span>
+        <div class="min-w-0 flex-1">
+          <a class="block truncate text-[15px] font-semibold leading-snug text-[#032D42] after:absolute after:inset-0 after:rounded-xl after:content-['']" [routerLink]="['/community/communities', group.id]">{{ group.name }}</a>
+          <p class="flex items-center gap-1 truncate text-xs text-slate-500">
+            @if (group.visibility === 'approval') {
+              <mat-icon class="!h-3.5 !w-3.5 shrink-0 !text-[14px] text-amber-700" [attr.aria-label]="'Approval to join' | t">lock</mat-icon>
+            }
+            <span class="truncate">{{ place(group) }} · {{ (group.memberCount === 1 ? '{n} member' : '{n} members') | t: { n: group.memberCount } }}</span>
+            @if (!group.active) {
+              <span class="shrink-0 rounded-full bg-slate-100 px-1.5 text-[11px] font-semibold text-slate-600">{{ 'Closed' | t }}</span>
+            }
+          </p>
+          @if (group.description) {
+            <p class="mt-0.5 line-clamp-2 text-[13px] leading-snug text-[#32505A]">{{ group.description }}</p>
+          }
         </div>
-        @if (group.description) {
-          <p class="mt-2 line-clamp-3 text-sm text-[#32505A]">{{ group.description }}</p>
+        @switch (statusOf(group.id)) {
+          @case ('member') {
+            <mat-icon aria-hidden="true" class="shrink-0 text-slate-400">chevron_right</mat-icon>
+          }
+          @case ('pending') {
+            <span class="shrink-0 text-xs font-medium text-slate-500">{{ 'Requested' | t }}</span>
+          }
+          @default {
+            @if (group.active) {
+              <button
+                type="button"
+                class="relative z-10 h-8 shrink-0 rounded-full bg-[#007979] px-3 text-xs font-semibold text-white hover:bg-[#006b6b] disabled:opacity-60"
+                [disabled]="busy() === group.id"
+                (click)="join(group)"
+              >
+                {{ (group.visibility === 'approval' ? 'Ask to join' : 'Join') | t }}
+              </button>
+            } @else {
+              <mat-icon aria-hidden="true" class="shrink-0 text-slate-400">chevron_right</mat-icon>
+            }
+          }
         }
-        <div class="mt-auto flex items-center gap-2 pt-3">
-          @if (group.visibility === 'approval') {
-            <span class="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-800">
-              <mat-icon aria-hidden="true" class="!h-3.5 !w-3.5 !text-[14px]">lock</mat-icon>{{ 'Approval to join' | t }}
-            </span>
-          }
-          @if (!group.active) {
-            <span class="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600">{{ 'Closed' | t }}</span>
-          }
-          <span class="flex-1"></span>
-          @switch (statusOf(group.id)) {
-            @case ('member') {
-              <a mat-stroked-button class="!rounded-xl" [routerLink]="['/community/communities', group.id]">{{ 'Open' | t }}</a>
-            }
-            @case ('pending') {
-              <span class="text-sm font-medium text-slate-500">{{ 'Requested' | t }}</span>
-            }
-            @default {
-              @if (group.active) {
-                <button mat-flat-button type="button" class="!rounded-xl" [disabled]="busy() === group.id" (click)="join(group)">
-                  {{ (group.visibility === 'approval' ? 'Ask to join' : 'Join') | t }}
-                </button>
-              }
-            }
-          }
-        </div>
       </li>
     </ng-template>
   `,

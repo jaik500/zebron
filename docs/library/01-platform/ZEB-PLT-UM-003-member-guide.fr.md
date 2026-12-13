@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.17
+version: 1.18
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -190,6 +190,14 @@ fichiers PDF, EPUB, Word (.docx), texte et Markdown, visibles par vous seul
   ce sujet de Pour vous. Les deux sont privés et ont **Annuler** ;
   **Masqués (n)** sous les onglets les liste, touchez-en un pour le
   réafficher.
+- **La barre turquoise de RondConnect** : Messages, Trouver des personnes
+  et **⋮** (Plus). **⋮** contient **Notifications** (un point rouge sur ⋮
+  signale des notifications non lues), **Communautés** et, pour les
+  modérateurs, **Paramètres** ; sur téléphone aussi **Publications** et
+  **Trouver des personnes**.
+- **Communautés** (⋮ → Communautés) : les vôtres d’abord, puis les autres à
+  découvrir, une ligne compacte chacune. Touchez une ligne pour ouvrir la
+  communauté ; **Rejoindre** ou **Demander à rejoindre** pour les autres.
 - **Publications de votre pays** : RondConnect affiche d’abord les
   publications de votre pays. Changez-le avec la pastille du pays (globe et nom
   du pays, info-bulle **Publications :**) dans la barre turquoise de
@@ -348,5 +356,6 @@ sinon ouvrez une demande sur `/support`.
 | 1.15 | 2026-12-12 | Zebron platform team (rédigé avec Claude) | §9 : onglets Pour vous et Récents sur l’Accueil de RondConnect |
 | 1.16 | 2026-12-12 | Zebron platform team (rédigé avec Claude) | §9 : le choix « Publications » est enregistré sur votre compte ; le bouton Retour de la barre du bas s’affiche aussi dans le navigateur |
 | 1.17 | 2026-12-12 | Zebron platform team (rédigé avec Claude) | §9 : masquer les publications d’une personne, Pas intéressé par un sujet, la liste Masqués |
+| 1.18 | 2026-12-12 | Zebron platform team (rédigé avec Claude) | §9 : sur téléphone, la barre turquoise de RondConnect affiche le nom du fil ; Notifications, Communautés et Paramètres dans son menu ⋮ sur tous les écrans ; liste des communautés compacte (touchez une ligne pour l’ouvrir) |
 | 1.1 | 2026-12-06 | Zebron owner | Approuvé (« Yes, approve them ») |
 | 1.10 | 2026-12-07 | Zebron owner | Approuvé de 1.7 à 1.10 (« i approve ») |

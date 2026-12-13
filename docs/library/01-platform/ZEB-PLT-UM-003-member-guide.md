@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.17
+version: 1.18
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -171,11 +171,17 @@ each, 100 documents, 500 MB in all).
   in <topic>** hides that topic from For you. Both are private and have
   **Undo**; **Hidden (n)** under the tabs lists them, tap one to show it
   again.
+- **The teal RondConnect bar**: Messages, Find people and **⋮** (More).
+  **⋮** holds **Notifications** (a red dot on ⋮ means unread ones),
+  **Communities** and, for moderators, **Settings**; on phones also
+  **Posts from** and **Find people**.
+- **Communities** (⋮ → Communities): yours first, then others to
+  discover, one compact row each. Tap a row to open the community; **Join**
+  or **Ask to join** on those you aren't in.
 - **Posts from your country**: RondConnect shows posts from your country
   first. Change it with the country pill (globe and country name, tooltip
   **Posts from**) in the teal RondConnect bar, left of Messages (on phones,
-  in the bar's **⋮** menu with Communities, Find people and, for
-  moderators, Settings): United
+  in the bar's **⋮** menu): United
   States, Cameroon, your profile's **Current country** when it is another
   one (for example Canada), or **Every country**. **See posts from every
   country** appears when a country's posts run out. Your choice is saved on
@@ -316,5 +322,6 @@ ticket at `/support`.
 | 1.15 | 2026-12-12 | Zebron platform team (written with Claude) | §9: For you and Latest tabs on RondConnect's Home |
 | 1.16 | 2026-12-12 | Zebron platform team (written with Claude) | §9: the Posts from choice is saved on your account; the phone bar's Back shows in browser tabs too |
 | 1.17 | 2026-12-12 | Zebron platform team (written with Claude) | §9: Hide posts from a person, Not interested in a topic, the Hidden list |
+| 1.18 | 2026-12-12 | Zebron platform team (written with Claude) | §9: the teal RondConnect bar shows the feed's name on phones; Notifications, Communities and Settings in its ⋮ menu on every screen; compact Communities list (tap a row to open) |
 | 1.1 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |
 | 1.10 | 2026-12-07 | Zebron owner | Approved 1.7 to 1.10 ("i approve") |
