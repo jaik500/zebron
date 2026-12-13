@@ -277,6 +277,23 @@ export class CourseService {
       .sort((a, b) => (b.publishedAt?.toMillis() ?? 0) - (a.publishedAt?.toMillis() ?? 0));
   }
 
+  private platformCatalog: { at: number; courses: Promise<Course[]> } | null = null;
+
+  /**
+   * Zebron's published courses, read at most once per 10 minutes of a
+   * visit. For suggestions shown beside other content (the job page's
+   * "Prepare for this job"), where a slightly old list is fine: opening ten
+   * jobs reads the catalog once, not ten times.
+   */
+  listPlatformCatalogCached(): Promise<Course[]> {
+    if (!this.platformCatalog || Date.now() - this.platformCatalog.at > 10 * 60 * 1000) {
+      const courses = this.listPublished(null);
+      this.platformCatalog = { at: Date.now(), courses };
+      courses.catch(() => (this.platformCatalog = null));
+    }
+    return this.platformCatalog.courses;
+  }
+
   /**
    * The published course whose final exam uses this Test Center quiz, or
    * null. Looks in the organization's courses first (they may use their own

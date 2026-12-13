@@ -24,6 +24,18 @@ export class LocationService {
     'locations'
   );
 
+  /** Places a list page already read this visit (for example /bootcamps). */
+  private readonly remembered = new Map<string, Location>();
+
+  remember(locations: Location[]): void {
+    locations.forEach((location) => location.id && this.remembered.set(location.id, location));
+  }
+
+  /** For public pages: a place read this visit, otherwise one read. */
+  async getLocationByIdForPage(locationId: string): Promise<Location | null> {
+    return this.remembered.get(locationId) ?? this.getLocationById(locationId);
+  }
+
   /**
    * Get a location by its Firestore document ID.
    */

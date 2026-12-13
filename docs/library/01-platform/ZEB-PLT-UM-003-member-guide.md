@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.25
+version: 1.26
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -111,6 +111,9 @@ card to open it.
 - **Job alerts**: on My jobs, **New alert** → keywords, state, arrangement, type
   → **Create alert**. Up to 5 alerts, emailed once a day.
 - **Prepare for this job** suggests free Zebron courses for the job's skills.
+- A job opened from the board shows at once; for a moment the description is
+  a grey placeholder while the full text loads. When any page takes a moment
+  to load, a thin teal bar shows at the top of the screen.
 - Jobs close 5 days after their deadline, or 60 days after posting.
 - **Company pages** (`zebron.org/companies`): every active organization on
   Zebron has a public page with its logo, **Verified by Zebron** when Zebron
@@ -377,5 +380,6 @@ ticket at `/support`.
 | 1.23 | 2026-12-13 | Zebron platform team (written with Claude) | §7: following companies and company posts |
 | 1.24 | 2026-12-13 | Zebron platform team (written with Claude) | §7: the Country menu on Companies |
 | 1.25 | 2026-12-13 | Zebron platform team (written with Claude) | §7: claiming a company page |
+| 1.26 | 2026-12-13 | Zebron platform team (written with Claude) | §7: job pages open at once; loading bar |
 | 1.1 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |
 | 1.10 | 2026-12-07 | Zebron owner | Approved 1.7 to 1.10 ("i approve") |

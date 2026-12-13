@@ -23,6 +23,12 @@ type JobState = {
 
   selectedJob: Job | null;
 
+  /**
+   * True while selectedJob is the job board's compact copy (description cut
+   * to an excerpt) and the full job is still being read.
+   */
+  selectedJobPreview: boolean;
+
   loading: boolean;
 
   error: string | null;
@@ -47,6 +53,8 @@ const initialState: JobState = {
   jobs: [],
 
   selectedJob: null,
+
+  selectedJobPreview: false,
 
   loading: false,
 
@@ -727,52 +735,78 @@ export const JobStore = signalStore(
 
       // ========================================================
       // LOAD PUBLIC JOB
-       async loadPublicJob(
+      // ========================================================
+
+      /**
+       * Loads the full job for /jobs/:id. With a preview (the job board's
+       * compact copy of the same job), the page shows the preview at once
+       * and the full job replaces it when it arrives: the same single read,
+       * without the wait.
+       */
+      async loadPublicJob(
         id: string,
+        preview?: Job,
       ): Promise<void> {
-        patchState(store, {
-          loading: true,
-          error: null,
-          selectedJob: null,
-        });
-      
+        patchState(store, preview
+          ? { loading: false, error: null, selectedJob: preview, selectedJobPreview: true }
+          : { loading: true, error: null, selectedJob: null, selectedJobPreview: false });
+
+        // The visitor may open another job before this one arrives.
+        const stillWanted = () => !preview || store.selectedJob()?.id === id;
+
         try {
           const job =
             await jobService.getJob(id);
-      
+
+          if (!stillWanted()) {
+            return;
+          }
+
           if (!job) {
             patchState(store, {
               loading: false,
               selectedJob: null,
+              selectedJobPreview: false,
               error: 'This job opportunity no longer exists.',
             });
-      
+
             return;
           }
-      
+
           if (!isJobOpen(job)) {
             patchState(store, {
               loading: false,
               selectedJob: null,
+              selectedJobPreview: false,
               error: 'This job opportunity is no longer available.',
             });
-      
+
             return;
           }
-      
+
           patchState(store, {
             loading: false,
             selectedJob: job,
+            selectedJobPreview: false,
             error: null,
           });
-      
+
         } catch (error) {
-      
+
           console.error(
             'Failed to load public job:',
             error,
           );
-      
+
+          if (preview) {
+            // Offline or a network error: keep what the board showed (its
+            // description is an excerpt ending in "…").
+            if (stillWanted()) {
+              patchState(store, { selectedJobPreview: false });
+            }
+            return;
+          }
+
           patchState(store, {
             loading: false,
             selectedJob: null,

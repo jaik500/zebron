@@ -792,6 +792,11 @@ export class ResourceListComponent implements OnInit {
       this.locationService.getAllLocations().catch(() => [] as Location[]),
       this.resourceTypeService.getActiveResourceTypes().catch(() => [] as ResourceType[]),
     ]);
+    // A resource opened from this list renders at once (no reads of its own
+    // for the resource, category or place).
+    this.resourceService.remember(resources);
+    categories.forEach((category) => this.categoryService.rememberCategory(category.id, category));
+    this.locationService.remember(locations);
     this.resources.set(resources);
     this.categories.set(categories);
     this.locations.set(

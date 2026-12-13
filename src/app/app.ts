@@ -55,6 +55,12 @@ import { isKidsRoute } from './features/kids/kids-games';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="flex min-h-screen flex-col">
+      <!-- A page still loading its data after a click: a thin bar at the top,
+           shown only when it takes longer than 150 ms. -->
+      @if (navigating()) {
+        <div class="zb-nav-progress" role="progressbar" aria-label="Loading page"></div>
+      }
+
       @if (environmentLabel) {
         <!-- Not production: a badge on every page (core/environment). -->
         <div class="pointer-events-none fixed bottom-2 left-2 z-[1000] rounded-md bg-amber-500 px-2.5 py-1 text-xs font-bold uppercase tracking-wide text-black shadow-lg" role="status">{{ environmentLabel }}</div>
@@ -130,12 +136,25 @@ import { isKidsRoute } from './features/kids/kids-games';
 
     </div>
   `,
-  styles: [],
+  styles: [`
+    .zb-nav-progress {
+      position: fixed; top: 0; left: 0; z-index: 1100; height: 3px; width: 0;
+      background: #007979; pointer-events: none;
+      animation: zb-nav-progress 8s cubic-bezier(0.1, 0.7, 0.3, 1) 150ms both;
+    }
+    @keyframes zb-nav-progress { from { width: 0; } 10% { width: 30%; } to { width: 90%; } }
+    @media (prefers-reduced-motion: reduce) {
+      .zb-nav-progress { width: 100%; animation: zb-nav-show 1ms linear 150ms both; }
+    }
+    @keyframes zb-nav-show { from { opacity: 0; } to { opacity: 0.6; } }
+  `],
 })
 export class App {
   /** Staging badge text; empty in production. */
   protected readonly environmentLabel = ZEBRON_ENVIRONMENT.label;
   private readonly router = inject(Router);
+  /** A navigation is under way (lazy page code or a route resolver still loading). */
+  protected readonly navigating = computed(() => !!this.router.currentNavigation());
   private readonly destroyRef = inject(DestroyRef);
   private readonly localization = inject(LocalizationService);
   private readonly claimsSync = inject(ClaimsSyncService);

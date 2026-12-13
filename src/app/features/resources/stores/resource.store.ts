@@ -462,6 +462,16 @@ export const ResourceStore = signalStore(
     // LOAD RESOURCE BY SLUG
     // ======================================================
 
+    /** Shows a resource a list page already read (no Firestore read). */
+    showResource(resource: Resource): void {
+      patchState(store, {
+        loading: false,
+        error: null,
+        selectedResource: resource,
+        relatedResources: [],
+      });
+    },
+
     async loadResourceBySlug(slug: string): Promise<Resource | null> {
       patchState(store, {
         loading: true,

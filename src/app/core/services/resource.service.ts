@@ -22,6 +22,19 @@ export class ResourceService {
       FirestoreResourceRepository,
     );
 
+  /** Published resources a list page already read this visit, by slug. */
+  private readonly rememberedBySlug = new Map<string, Resource>();
+
+  /** Lets a list page hand its resources to the resource page (no second read). */
+  remember(resources: Resource[]): void {
+    resources.forEach((resource) => resource.slug && this.rememberedBySlug.set(resource.slug, resource));
+  }
+
+  /** A published resource read this visit, or undefined. */
+  remembered(slug: string): Resource | undefined {
+    return this.rememberedBySlug.get(slug);
+  }
+
 
   // =========================================================
   // PUBLIC RESOURCES

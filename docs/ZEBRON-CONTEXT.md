@@ -455,6 +455,15 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
 - Text on phones: `src/styles/_mobile-type.scss` makes text larger below 768 px everywhere (text-xs 13 px, text-sm 15 px, body and form fields 16 px). Use `text-xs`/`text-sm`, not `text-[11px]`.
 - Page titles via `PageTitleService` (route data `header`, or
   `setTitle()`; set data-dependent titles in an `effect()`).
+- Detail pages opened from a list must not wait on Firestore for data the
+  list already read: the list hands it over (`ResourceService.remember`,
+  `CategoryService.rememberCategory`, `LocationService.remember`, the job
+  board's `JobStore.jobs`) and the resolver returns it at once in the
+  browser; a partial copy shows with a skeleton while the full document
+  loads behind it (`JobStore.loadPublicJob(id, preview)`). `/bootcamps`
+  keeps its list for 5 minutes (`BootcampDirectoryCache`). A thin bar
+  (`zb-nav-progress`, app.ts) shows when a navigation takes over 150 ms.
+  Article `dev-detail-page-loading`.
 - New user-facing text goes through the `t` pipe, with French added.
 - Logging through `LoggerService`; audit records through `AuditService`
   (browser) or audit triggers (server).

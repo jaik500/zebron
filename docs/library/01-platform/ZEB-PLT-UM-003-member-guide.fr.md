@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.25
+version: 1.26
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -122,6 +122,10 @@ la **flèche** d’une carte pour l’ouvrir.
   **Create alert**. Jusqu’à 5 alertes, envoyées une fois par jour.
 - **Prepare for this job** propose des cours Zebron gratuits pour les
   compétences de l’offre.
+- Une offre ouverte depuis le tableau s’affiche tout de suite ; pendant un
+  instant, la description est remplacée par des lignes grises, le temps que le
+  texte complet arrive. Quand une page met un moment à se charger, une fine
+  barre turquoise apparaît en haut de l’écran.
 - Une offre se ferme 5 jours après sa date limite, ou 60 jours après sa
   publication.
 - **Pages entreprises** (`zebron.org/companies`) : chaque organisation active
@@ -418,5 +422,6 @@ sinon ouvrez une demande sur `/support`.
 | 1.23 | 2026-12-13 | Zebron platform team (rédigé avec Claude) | §7 : suivre une entreprise et les publications d’entreprise |
 | 1.24 | 2026-12-13 | Zebron platform team (rédigé avec Claude) | §7 : le menu Pays de la page Entreprises |
 | 1.25 | 2026-12-13 | Zebron platform team (rédigé avec Claude) | §7 : revendiquer une page entreprise |
+| 1.26 | 2026-12-13 | Zebron platform team (rédigé avec Claude) | §7 : les offres s’ouvrent tout de suite ; barre de chargement |
 | 1.1 | 2026-12-06 | Zebron owner | Approuvé (« Yes, approve them ») |
 | 1.10 | 2026-12-07 | Zebron owner | Approuvé de 1.7 à 1.10 (« i approve ») |

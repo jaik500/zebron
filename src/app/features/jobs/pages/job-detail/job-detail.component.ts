@@ -1,4 +1,4 @@
-import { Component, DestroyRef, OnInit, PLATFORM_ID, inject, signal } from '@angular/core';
+import { Component, DestroyRef, OnInit, PLATFORM_ID, effect, inject, signal, untracked } from '@angular/core';
 import { ShareMenuComponent } from '../../../../shared/components/share-menu/share-menu.component';
 
 import { Meta, Title } from '@angular/platform-browser';
@@ -364,15 +364,26 @@ import { CourseService } from '../../../courses/course.service';
                     Job Description
                   </h3>
 
-                  <div
-                    class="mt-4
-                           whitespace-pre-line
-                           text-sm
-                           leading-7
-                           text-gray-700"
-                  >
-                    {{ currentJob.description }}
-                  </div>
+                  @if (jobPreview()) {
+                    <!-- The board's copy is shown; the full description is on its way. -->
+                    <div class="mt-4 space-y-3" aria-busy="true" aria-label="Loading the job description">
+                      <div class="h-3 w-full animate-pulse rounded bg-gray-100"></div>
+                      <div class="h-3 w-11/12 animate-pulse rounded bg-gray-100"></div>
+                      <div class="h-3 w-full animate-pulse rounded bg-gray-100"></div>
+                      <div class="h-3 w-4/5 animate-pulse rounded bg-gray-100"></div>
+                      <div class="h-3 w-2/3 animate-pulse rounded bg-gray-100"></div>
+                    </div>
+                  } @else {
+                    <div
+                      class="mt-4
+                             whitespace-pre-line
+                             text-sm
+                             leading-7
+                             text-gray-700"
+                    >
+                      {{ currentJob.description }}
+                    </div>
+                  }
                 </section>
 
                 <!-- =================================================
@@ -788,6 +799,9 @@ export class JobDetailComponent implements OnInit {
 
   protected readonly loading = this.jobStore.loading;
 
+  /** Showing the job board's copy while the full description loads. */
+  protected readonly jobPreview = this.jobStore.selectedJobPreview;
+
   protected readonly error = this.jobStore.error;
 
   // =========================================================
@@ -828,7 +842,8 @@ export class JobDetailComponent implements OnInit {
       return;
     }
 
-    // jobResolver has usually loaded it already (always on the server).
+    // jobResolver has usually loaded it already (always on the server), or
+    // shows the job board's copy while the full job loads.
     if (this.jobStore.selectedJob()?.id !== id) {
       await this.jobStore.loadPublicJob(id);
     }
@@ -837,18 +852,53 @@ export class JobDetailComponent implements OnInit {
 
     if (job) {
       this.updateSeoMetadata(job);
-      this.setStructuredData(job);
-      this.setRobots('index, follow');
+      if (this.jobStore.selectedJobPreview()) {
+        this.awaitingFullJob = true;
+      } else {
+        this.applyFullJob(job);
+      }
       // Course suggestions are for people, not search engines: browser only.
+      // They need only the skills, which the board's copy has.
       if (this.isBrowser) {
         void this.loadPreparation(job);
       }
     } else {
-      // Closed, expired or missing: keep it out of search results.
-      this.removeStructuredData();
-      this.setRobots('noindex');
+      this.applyUnavailable();
     }
   }
+
+  /** Search data needs the full description: set it when the full job is in. */
+  private applyFullJob(job: Job): void {
+    this.updateSeoMetadata(job);
+    this.setStructuredData(job);
+    this.setRobots('index, follow');
+  }
+
+  /** Closed, expired or missing: keep it out of search results. */
+  private applyUnavailable(): void {
+    this.removeStructuredData();
+    this.setRobots('noindex');
+  }
+
+  /** The full job replacing the board's copy (or the job going away meanwhile). */
+  private readonly afterPreview = effect(() => {
+    const preview = this.jobStore.selectedJobPreview();
+    const job = this.job();
+    untracked(() => {
+      if (!this.awaitingFullJob || preview) {
+        return;
+      }
+      this.awaitingFullJob = false;
+      if (job) {
+        this.applyFullJob(job);
+      } else {
+        this.applyUnavailable();
+      }
+    });
+  });
+
+  /** Set by loadJob() when it found the board's copy. */
+  private awaitingFullJob = false;
 
   // =========================================================
   // Google job listings (schema.org JobPosting)
@@ -1009,7 +1059,7 @@ export class JobDetailComponent implements OnInit {
     }
 
     try {
-      const catalog = await this.courses.listPublished(null);
+      const catalog = await this.courses.listPlatformCatalogCached();
       const matches = catalog
         .map((course) => ({
           id: course.id,

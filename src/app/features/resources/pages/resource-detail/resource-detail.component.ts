@@ -1071,6 +1071,12 @@ export class ResourceDetailComponent {
       this.category.set(null);
       return;
     }
+    // Usually the resolver or the list page already has it: no second read.
+    const known = this.categoryService.resolvedCategory(categoryId);
+    if (known !== undefined) {
+      this.category.set(known);
+      return;
+    }
     try {
       this.category.set(await this.categoryService.getCategoryById(categoryId));
     } catch (error) {
@@ -1085,7 +1091,7 @@ export class ResourceDetailComponent {
       return;
     }
     try {
-      this.location.set(await this.locationService.getLocationById(locationId));
+      this.location.set(await this.locationService.getLocationByIdForPage(locationId));
     } catch (error) {
       console.error('Failed to load resource location:', error);
       this.location.set(null);
@@ -1096,7 +1102,7 @@ export class ResourceDetailComponent {
   private async loadPrograms(resource: Resource): Promise<void> {
     this.programList.set([]);
     try {
-      const details = await this.bootcampService.get(resource.id);
+      const details = await this.bootcampService.getForPage(resource.id);
       this.programList.set(details?.programs ?? []);
       if (details?.programs.length) {
         this.updateStructuredData(resource);

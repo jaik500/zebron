@@ -27,9 +27,50 @@ export class BootcampService {
   readonly summaries = signal<Map<string, BootcampSummary>>(new Map());
   private summariesLoad: Promise<void> | null = null;
 
+  /** Every bootcamp's programs, read once per visit for public pages; see listAllCached(). */
+  private allLoad: Promise<BootcampDetails[]> | null = null;
+
+  /** Every bootcamp's programs once they are read, by resource id. */
+  private readonly loaded = new Map<string, BootcampDetails>();
+
+  /**
+   * Every bootcamp's programs, read once per visit and shared by /bootcamps,
+   * the program summaries and the resource page (which then needs no read
+   * of its own). Admin pages use listAll().
+   */
+  listAllCached(): Promise<BootcampDetails[]> {
+    this.allLoad ??= this.listAll()
+      .then((all) => {
+        this.loaded.clear();
+        all.forEach((details) => this.loaded.set(details.resourceId, details));
+        return all;
+      })
+      .catch((error) => {
+        this.allLoad = null;
+        throw error;
+      });
+    return this.allLoad;
+  }
+
+  /**
+   * The programs of one bootcamp resource for the public page: from the list
+   * this visit already read, otherwise one read.
+   */
+  async getForPage(resourceId: string): Promise<BootcampDetails | null> {
+    if (this.allLoad) {
+      try {
+        await this.allLoad;
+        return this.loaded.get(resourceId) ?? null;
+      } catch {
+        // Read it on its own below.
+      }
+    }
+    return this.get(resourceId);
+  }
+
   /** Loads every bootcamp's program summary once per visit (one small query). */
   loadSummaries(): Promise<void> {
-    this.summariesLoad ??= this.listAll()
+    this.summariesLoad ??= this.listAllCached()
       .then((all) => {
         const map = new Map<string, BootcampSummary>();
         for (const details of all) {
@@ -67,6 +108,7 @@ export class BootcampService {
       updatedAt: serverTimestamp(),
     });
     this.summariesLoad = null;
+    this.allLoad = null;
   }
 
   // ----------------------------------------------------------
