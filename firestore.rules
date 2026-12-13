@@ -1527,6 +1527,13 @@ service cloud.firestore {
       allow read: if isAuthenticated();
     }
 
+    // Company pages (/companies): the public copy of an organization,
+    // written only by functions/src/company-pages.ts.
+    match /companyPages/{organizationId} {
+      allow read: if resource.data.listed == true || isPlatformAdmin();
+      allow write: if false;
+    }
+
     match /communityProfiles/{userId} {
       // The professional fields (features/community/models/professional-profile.ts,
       // PROFESSIONAL_FIELDS). Rules can't look inside list items, so the

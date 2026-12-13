@@ -2902,6 +2902,13 @@ export {
   syncPeopleDirectory,
 } from "./people-directory";
 
+// Company pages (network plan phase 2a).
+export {
+  companyPageOnBranding,
+  companyPageOnOrganization,
+  rebuildCompanyPages,
+} from "./company-pages";
+
 // Joinable communities (network plan 1d).
 export {
   joinCommunity,

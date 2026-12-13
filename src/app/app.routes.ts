@@ -414,6 +414,20 @@ export const routes: Routes = [
         loadComponent: () => import('./features/jobs/pages/job-detail/job-detail.component').then((m) => m.JobDetailComponent),
     },
     // -----------------------------------------------------
+    // COMPANY PAGES (network plan phase 2a)
+    // -----------------------------------------------------
+    {
+        path: 'companies',
+        pathMatch: 'full',
+        data: { title: 'Zebron | Companies', header: 'Companies' },
+        loadComponent: () => import('./features/companies/companies.component').then((m) => m.CompaniesComponent),
+    },
+    {
+        path: 'companies/:key',
+        data: { title: 'Zebron | Company', header: 'Companies' },
+        loadComponent: () => import('./features/companies/company-page.component').then((m) => m.CompanyPageComponent),
+    },
+    // -----------------------------------------------------
     // CONTACT
     // -----------------------------------------------------
     {

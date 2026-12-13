@@ -253,7 +253,11 @@ import { CourseService } from '../../../courses/course.service';
                          font-medium
                          text-gray-600"
                 >
-                  {{ currentJob.organizationName }}
+                  @if (currentJob.organizationId) {
+                    <a [routerLink]="['/companies', currentJob.organizationId]" class="text-[#007979] hover:underline" data-testid="job-company-link">{{ currentJob.organizationName }}</a>
+                  } @else {
+                    {{ currentJob.organizationName }}
+                  }
                 </p>
 
                 @if (currentJob.sourceName || currentJob.postedAt || currentJob.createdAt) {
@@ -574,7 +578,11 @@ import { CourseService } from '../../../courses/course.service';
                              font-medium
                              text-gray-700"
                     >
-                      {{ currentJob.organizationName }}
+                      @if (currentJob.organizationId) {
+                        <a [routerLink]="['/companies', currentJob.organizationId]" class="text-[#007979] hover:underline">{{ currentJob.organizationName }}</a>
+                      } @else {
+                        {{ currentJob.organizationName }}
+                      }
                     </dd>
                   </div>
 

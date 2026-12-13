@@ -305,10 +305,10 @@ const NAV: { id: string; label: TextKey }[] = [
             @if (discoverLoading()) {
               <p class="mt-3 text-sm text-slate-600">{{ t().loading }}</p>
             } @else if (employers().length) {
-              <!-- Each opens the job board searched for that employer. -->
+              <!-- Each opens the employer's company page, or the job board searched for it. -->
               <div class="mt-3 flex flex-wrap gap-2">
                 @for (employer of employers(); track employer.name) {
-                  <a routerLink="/jobs" [queryParams]="{ q: employer.name }" class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-sm font-semibold text-[#032D42] transition hover:border-[#007979] hover:text-[#007979]">
+                  <a [routerLink]="employer.organizationId ? ['/companies', employer.organizationId] : '/jobs'" [queryParams]="employer.organizationId ? null : { q: employer.name }" class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-sm font-semibold text-[#032D42] transition hover:border-[#007979] hover:text-[#007979]">
                     {{ employer.name }}
                     <span class="rounded-full bg-[#E5F4F4] px-1.5 text-xs font-bold tabular-nums text-[#007979]">{{ employer.count }}</span>
                   </a>
@@ -433,7 +433,7 @@ export class CameroonHomeComponent {
   protected readonly discoverLoading = signal(true);
   protected readonly jobCount = signal(0);
   protected readonly resourceCount = signal(0);
-  protected readonly employers = signal<{ name: string; count: number }[]>([]);
+  protected readonly employers = signal<{ name: string; count: number; organizationId?: string }[]>([]);
   /** Public posts as loaded, every language. */
   private readonly allPosts = signal<BlogPost[]>([]);
   private readonly i18n = inject(I18nService);
@@ -572,14 +572,18 @@ export class CameroonHomeComponent {
     if (jobs.status === 'fulfilled') {
       const inCameroon = jobs.value.filter((job) => jobCountryCode(job.location) === 'CM');
       this.jobCount.set(inCameroon.length);
-      const byEmployer = new Map<string, number>();
+      const byEmployer = new Map<string, { count: number; organizationId?: string }>();
       for (const job of inCameroon) {
         const name = job.organizationName?.trim();
-        if (name) byEmployer.set(name, (byEmployer.get(name) ?? 0) + 1);
+        if (!name) continue;
+        const entry = byEmployer.get(name) ?? { count: 0 };
+        entry.count++;
+        entry.organizationId ??= job.organizationId || undefined;
+        byEmployer.set(name, entry);
       }
       this.employers.set(
         [...byEmployer.entries()]
-          .map(([name, count]) => ({ name, count }))
+          .map(([name, entry]) => ({ name, ...entry }))
           .sort((a, b) => b.count - a.count || a.name.localeCompare(b.name))
           .slice(0, EMPLOYERS_SHOWN),
       );

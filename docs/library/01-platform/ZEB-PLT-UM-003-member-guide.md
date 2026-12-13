@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.18
+version: 1.19
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -112,6 +112,12 @@ card to open it.
   → **Create alert**. Up to 5 alerts, emailed once a day.
 - **Prepare for this job** suggests free Zebron courses for the job's skills.
 - Jobs close 5 days after their deadline, or 60 days after posting.
+- **Company pages** (`zebron.org/companies`): every active organization on
+  Zebron has a public page with its logo, **Verified by Zebron** when Zebron
+  has checked it, country, **Website**, **About** and **Open jobs**. On a job,
+  the employer's name opens its page when the employer is on Zebron; on
+  zebron.org/cm, the **companies hiring** chips do too. **Companies** lists
+  them all, with a search by name.
 
 ## 8. Learning
 
@@ -323,5 +329,6 @@ ticket at `/support`.
 | 1.16 | 2026-12-12 | Zebron platform team (written with Claude) | §9: the Posts from choice is saved on your account; the phone bar's Back shows in browser tabs too |
 | 1.17 | 2026-12-12 | Zebron platform team (written with Claude) | §9: Hide posts from a person, Not interested in a topic, the Hidden list |
 | 1.18 | 2026-12-12 | Zebron platform team (written with Claude) | §9: the teal RondConnect bar shows the feed's name on phones; Notifications, Communities and Settings in its ⋮ menu on every screen; compact Communities list (tap a row to open) |
+| 1.19 | 2026-12-12 | Zebron platform team (written with Claude) | §7: company pages (/companies) |
 | 1.1 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |
 | 1.10 | 2026-12-07 | Zebron owner | Approved 1.7 to 1.10 ("i approve") |

@@ -173,6 +173,8 @@ security.
   careerPlans, savedJobs, jobAlerts, flashcards, communityBookmarks, documents,
   documentAnnotations)
 - `communityProfiles/{uid}`: public profile fields only
+- `companyPages/{organizationId}`: public copy of an active organization
+  (company pages, /companies); written only by functions
 - `organizations/{id}` (+ applications, announcements, auditLogs,
   knowledgeArticles, inboundMessages, sentMessages, mailboxes, mailboxUsage,
   contract, stats, groups, trainingGroups)
@@ -232,7 +234,8 @@ role on the server (`requirePlatformAdministrator` and similar helpers).
   `users/{uid}/feedProfile/main`),
   backfillCommunityPostScope; people directory: syncPeopleDirectory
   (writes `communityProfiles/{uid}.directory`) and rebuildPeopleDirectory
-  (platform admins); Messages: getOrganizationMessaging,
+  (platform admins); company pages: companyPageOnOrganization,
+  companyPageOnBranding and rebuildCompanyPages (platform admins); Messages: getOrganizationMessaging,
   startOrganizationConversation, setOrganizationMessagingMode,
   deleteChatMessage and forwardChatMessage (`chat-message-actions.ts`)
 - **AI tools:** aiAssist, draftTopicContent (platform admins; monthly and

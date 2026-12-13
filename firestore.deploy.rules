@@ -1048,6 +1048,10 @@ allow read: if resource.data.uid == request.auth.uid;
 match /directoryMeta/{docId} {
 allow read: if isAuthenticated();
 }
+match /companyPages/{organizationId} {
+allow read: if resource.data.listed == true || isPlatformAdmin();
+allow write: if false;
+}
 match /communityProfiles/{userId} {
 function professionalKeys() {
 return [
