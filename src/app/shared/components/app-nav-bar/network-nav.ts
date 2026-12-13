@@ -39,7 +39,7 @@ export function networkNavItems(): NetworkNavItem[] {
     { key: 'home', label: 'Home', icon: 'home', url: '/community' },
     { key: 'network', label: 'Network', icon: 'group', url: '/community/network' },
     { key: 'jobs', label: 'Jobs', icon: 'work', url: '/jobs' },
-    { key: 'messages', label: 'Messages', icon: 'chat', url: '/community/chat' },
+    { key: 'messages', label: 'Messages', icon: 'forum', url: '/community/chat' },
   ];
 }
 

@@ -148,20 +148,20 @@ import { NetworkNavItem, networkMeItem, networkNavItems } from '../../../../shar
       class="zb-community-shell
              min-h-[calc(100vh-56px)]
              bg-[#F6FAFA]
-             mt-16"
+             mt-14"
     >
 
       <!-- ==========================================================
            MOBILE NAVIGATION
            ========================================================== -->
 
-      <!-- Fixed to the screen below the top bar (fixedTopGap 64), so opening
+      <!-- Fixed to the screen below the top bar (fixedTopGap 56, its height), so opening
            it after scrolling doesn't jump back to the top of the page. -->
       <mat-sidenav
         #mobileNav
         mode="over"
         [fixedInViewport]="true"
-        [fixedTopGap]="64"
+        [fixedTopGap]="56"
         class="w-72 bg-white p-5"
       >
 
@@ -212,7 +212,7 @@ import { NetworkNavItem, networkMeItem, networkNavItems } from '../../../../shar
              ======================================================== -->
 
         <!-- Sticky on every screen, just below Zebron's fixed top bar
-             (top-14, 64 px;, 56 px), so the Messages and
+             (top-14, 56 px; the page starts at mt-14), so the Messages and
              notification buttons stay visible while scrolling. The bar is
              h-10 (40 px); the side columns stick below it. -->
         <div
@@ -303,11 +303,7 @@ import { NetworkNavItem, networkMeItem, networkNavItems } from '../../../../shar
             >
 
               <mat-icon>
-                {{
-                  hasUnreadChats()
-                    ? 'chat'
-                    : 'chat_bubble_outline'
-                }}
+                forum
               </mat-icon>
 
 
@@ -1121,6 +1117,19 @@ import { NetworkNavItem, networkMeItem, networkNavItems } from '../../../../shar
          bar) with a soft hover and press. */
       .zb-community-bar {
         --mat-icon-button-state-layer-size: 36px;
+      }
+      /* A strip in the global header's colour, tucked behind it (z-50 over
+         this bar's z-20): while a phone's browser bar slides during scrolling,
+         the fixed header and this sticky bar can part by a pixel for a frame;
+         the gap then shows dark blue, not a flickering white line. */
+      .zb-community-bar::before {
+        content: "";
+        position: absolute;
+        inset-inline: 0;
+        bottom: 100%;
+        height: 8px;
+        background: #032d42;
+        pointer-events: none;
       }
       .zb-community-bar .mat-mdc-icon-button {
         /* Icons centred in their circle (Material's padding left them 3 px low here). */
