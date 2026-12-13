@@ -121,7 +121,7 @@ export class CompanyPageComponent {
     try {
       const company = await this.service.find(key);
       this.company.set(company);
-      this.jobs.set(company ? await this.service.openJobs(company.id) : []);
+      this.jobs.set(company ? await this.service.openJobs(company.organizationIds) : []);
       if (company) this.pageTitle.setDocumentTitle(company.name);
     } catch (error) {
       console.error('[Company page] Load failed:', error);

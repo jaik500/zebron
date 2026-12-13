@@ -20,6 +20,35 @@ export interface CompanyPage {
   country: string;
   verified: boolean;
   listed: boolean;
+  /**
+   * Every organization with this slug (the same company entered more than
+   * once): its open jobs come from all of them. At most 10.
+   */
+  organizationIds: string[];
+}
+
+type StoredPage = Omit<CompanyPage, 'id' | 'organizationIds'>;
+
+/** How complete a page is, to pick which of several with one slug to show. */
+const score = (page: StoredPage): number =>
+  (page.verified ? 8 : 0) + (page.logoUrl ? 4 : 0) + (page.description ? 2 : 0) + (page.website ? 1 : 0);
+
+/**
+ * Pages that share a slug are one company: the most complete one shows,
+ * with every organization id (so their jobs are listed together).
+ */
+export function mergeBySlug(pages: { id: string; data: StoredPage }[]): CompanyPage[] {
+  const bySlug = new Map<string, { best: { id: string; data: StoredPage }; ids: string[] }>();
+  for (const page of pages) {
+    const entry = bySlug.get(page.data.slug);
+    if (!entry) {
+      bySlug.set(page.data.slug, { best: page, ids: [page.id] });
+      continue;
+    }
+    entry.ids.push(page.id);
+    if (score(page.data) > score(entry.best.data)) entry.best = page;
+  }
+  return [...bySlug.values()].map(({ best, ids }) => ({ ...best.data, id: best.id, organizationIds: ids.slice(0, 10) }));
 }
 
 /** Companies listed on /companies (sorted by name in the app). */
@@ -41,34 +70,39 @@ export class CompanyPageService {
   async find(key: string): Promise<CompanyPage | null> {
     const clean = key.trim();
     if (!/^[A-Za-z0-9_-]{1,128}$/.test(clean)) return null;
-    const bySlug = await getDocs(
-      query(this.pages, where('slug', '==', clean.toLowerCase()), where('listed', '==', true), limit(1)),
-    );
-    if (!bySlug.empty) return { ...(bySlug.docs[0].data() as Omit<CompanyPage, 'id'>), id: bySlug.docs[0].id };
+    const bySlug = await this.withSlug(clean.toLowerCase());
+    if (bySlug) return bySlug;
     try {
       const byId = await getDoc(doc(this.pages, clean));
-      const data = byId.data() as Omit<CompanyPage, 'id'> | undefined;
-      return data?.listed ? { ...data, id: byId.id } : null;
+      const data = byId.data() as StoredPage | undefined;
+      // By id (a job's link): show the company it belongs to, with its twins.
+      return data?.listed ? await this.withSlug(data.slug) : null;
     } catch {
       // Not readable: no page, or not listed.
       return null;
     }
   }
 
+  private async withSlug(slug: string): Promise<CompanyPage | null> {
+    const snapshot = await getDocs(query(this.pages, where('slug', '==', slug), where('listed', '==', true), limit(10)));
+    return mergeBySlug(snapshot.docs.map((page) => ({ id: page.id, data: page.data() as StoredPage })))[0] ?? null;
+  }
+
   /** Every listed company, by name. */
   async list(): Promise<CompanyPage[]> {
     const snapshot = await getDocs(query(this.pages, where('listed', '==', true), limit(COMPANIES_SHOWN)));
-    return snapshot.docs
-      .map((page) => ({ ...(page.data() as Omit<CompanyPage, 'id'>), id: page.id }))
-      .sort((a, b) => a.name.localeCompare(b.name));
+    return mergeBySlug(snapshot.docs.map((page) => ({ id: page.id, data: page.data() as StoredPage }))).sort((a, b) =>
+      a.name.localeCompare(b.name),
+    );
   }
 
-  /** The company's open jobs, newest first. */
-  async openJobs(organizationId: string): Promise<Job[]> {
+  /** The company's open jobs (from all its organization ids), newest first. */
+  async openJobs(organizationIds: string[]): Promise<Job[]> {
+    if (!organizationIds.length) return [];
     const snapshot = await getDocs(
       query(
         collection(firestore, 'jobs'),
-        where('organizationId', '==', organizationId),
+        where('organizationId', 'in', organizationIds.slice(0, 10)),
         where('status', '==', 'active'),
         limit(JOBS_SHOWN),
       ),
