@@ -129,6 +129,11 @@ export const NAV_BAR_HIDE_MS = 5000;
             <mat-icon aria-hidden="true">{{ me.icon }}</mat-icon>
             <span>{{ me.label | t }}</span>
           </a>
+          <!-- Market (plan 6a): goods for sale, reached from the network pages. -->
+          <a mat-menu-item routerLink="/market" data-testid="network-nav-market">
+            <mat-icon aria-hidden="true">sell</mat-icon>
+            <span>{{ 'Market' | t }}</span>
+          </a>
         }
         <!-- View choices of the open page (PageViewOptionsService), e.g. Cards / List:
              a dropdown inside the menu, like Language. -->

@@ -19,6 +19,7 @@ import { ZEBRON_ENVIRONMENT } from './app/core/environment/environments';
 import { CountryCode, IP_COUNTRY_META, ZebronRequestContext } from './app/core/country/country';
 import { countryOfIp } from './server/ip-country';
 import { plainValue } from './server/plain-value';
+import { formatMoney } from './app/core/country/money';
 
 /**
  * Initialize Firebase Admin for server-side operations.
@@ -500,6 +501,102 @@ app.get('/api/directory', async (req, res) => {
 });
 
 // ------------------------------------------------------------------
+// MARKET ITEMS (/api/market)
+// ------------------------------------------------------------------
+
+/**
+ * /market (network plan 6a) filters, searches and pages every active item
+ * in the browser. This endpoint reads the newest MARKET_ITEMS_MAX active
+ * items once per 5 minutes per server instance (stale-while-revalidate, as
+ * /api/jobs/open) and sends only what the photo grid needs: the first
+ * photo, no description, dates in ms. Items past their expiry are left out
+ * (expireMarketItems marks them the next night). The item page reads the
+ * full document. Client: features/market/market.service.ts.
+ * Past MARKET_ITEMS_MAX items this needs a query per country or city.
+ */
+const MARKET_CACHE_MS = 5 * 60 * 1000;
+const MARKET_ITEMS_MAX = 3000;
+
+let marketCache: OpenJobsPayload | null = null;
+let marketLoading: Promise<OpenJobsPayload> | null = null;
+
+async function buildMarket(): Promise<OpenJobsPayload> {
+  const snapshot = await adminFirestore
+    .collection('marketItems')
+    .where('status', '==', 'active')
+    .orderBy('listedAt', 'desc')
+    .limit(MARKET_ITEMS_MAX)
+    .get();
+  const now = Date.now();
+  const items = [];
+  for (const document of snapshot.docs) {
+    const data = document.data();
+    const expires = millis(data['expiresAt']);
+    if (expires !== null && now >= expires) continue;
+    const photo = Array.isArray(data['photos']) ? data['photos'][0] : null;
+    const company = data['company'] as Record<string, unknown> | undefined;
+    items.push({
+      id: document.id,
+      title: data['title'] ?? '',
+      category: data['category'] ?? '',
+      price: data['price'] ?? 0,
+      negotiable: data['negotiable'] === true,
+      currency: data['currency'] ?? 'XAF',
+      condition: data['condition'] ?? 'used',
+      country: data['country'] ?? '',
+      city: data['city'] ?? '',
+      neighbourhood: data['neighbourhood'] ?? '',
+      delivery: data['delivery'] === true,
+      photos: photo ? [{ url: photo.url, path: '', width: photo.width, height: photo.height }] : [],
+      sellerId: data['sellerId'] ?? '',
+      sellerName: data['sellerName'] ?? '',
+      company: company ? { id: company['id'], name: company['name'], slug: company['slug'], logoUrl: '', verified: company['verified'] === true } : null,
+      status: 'active',
+      words: Array.isArray(data['words']) ? data['words'] : [],
+      listedAt: millis(data['listedAt']),
+      expiresAt: expires,
+    });
+  }
+  const json = JSON.stringify({ generatedAt: now, count: items.length, items });
+  return { json, gzip: gzipSync(json), createdAt: now };
+}
+
+async function marketItems(): Promise<OpenJobsPayload> {
+  if (marketCache && Date.now() - marketCache.createdAt < MARKET_CACHE_MS) {
+    return marketCache;
+  }
+  marketLoading ??= buildMarket()
+    .then((payload) => (marketCache = payload))
+    .finally(() => (marketLoading = null));
+  if (marketCache) {
+    marketLoading.catch((error: unknown) =>
+      console.error('Failed to refresh Market items:', error instanceof Error ? error.message : String(error)),
+    );
+    return marketCache;
+  }
+  return marketLoading;
+}
+
+app.get('/api/market', async (req, res) => {
+  try {
+    const payload = await marketItems();
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=300, stale-while-revalidate=600');
+    res.setHeader('Vary', 'Accept-Encoding');
+    if (/\bgzip\b/.test(req.get('accept-encoding') ?? '')) {
+      res.setHeader('Content-Encoding', 'gzip');
+      res.send(payload.gzip);
+    } else {
+      res.send(payload.json);
+    }
+  } catch (error: unknown) {
+    console.error('Failed to list Market items:', error instanceof Error ? error.message : String(error));
+    res.setHeader('Cache-Control', 'no-store');
+    res.status(503).json({ error: 'Market is not available right now.' });
+  }
+});
+
+// ------------------------------------------------------------------
 // ALL JOBS FOR ADMIN → JOBS (/api/admin/jobs)
 // ------------------------------------------------------------------
 
@@ -839,7 +936,8 @@ app.get('/sitemap.xml', async (_req, res) => {
 });
 
 /**
- * Link previews for pages the browser builds (blog posts, Zebron courses).
+ * Link previews for pages the browser builds (blog posts, Zebron courses,
+ * Market items: WhatsApp shows the item's photo, title and price).
  *
  * Facebook, LinkedIn, WhatsApp and similar read a shared link's HTML
  * without running the app, so they would see only the home page's title.
@@ -935,6 +1033,31 @@ async function coursePreview(courseId: string): Promise<LinkPreview | null> {
   };
 }
 
+/** A Market item (active or sold): title and price, condition and place, first photo. */
+async function marketItemPreview(itemId: string): Promise<LinkPreview | null> {
+  const snapshot = await adminFirestore.collection('marketItems').doc(itemId).get();
+  const data = snapshot.data();
+  if (!data || (data['status'] !== 'active' && data['status'] !== 'sold')) return null;
+  const currency = typeof data['currency'] === 'string' ? data['currency'] : 'XAF';
+  const amount = typeof data['price'] === 'number' ? data['price'] : 0;
+  const price =
+    data['category'] === 'free' || (amount === 0 && data['negotiable'] !== true)
+      ? 'Free'
+      : amount === 0
+        ? 'Negotiable'
+        : formatMoney(amount, currency, currency === 'XAF' ? 'fr' : 'en');
+  const place = [data['neighbourhood'], data['city']].filter((part) => typeof part === 'string' && part).join(', ');
+  const condition = data['condition'] === 'new' ? 'New' : 'Used';
+  const photo = Array.isArray(data['photos']) ? data['photos'][0]?.url : undefined;
+  return {
+    title: `${shortText(data['title'], 100) || 'Item'} · ${price}${data['status'] === 'sold' ? ' (sold)' : ''}`,
+    description: [condition, place, 'Zebron Market'].filter(Boolean).join(' · '),
+    url: `${SITE}/market/${encodeURIComponent(itemId)}`,
+    image: previewImage(photo),
+    type: 'website',
+  };
+}
+
 /**
  * Installable organization apps (see src/app/shared/app-install/installable-apps.ts):
  * the manifest of one organization's app, e.g. /apps/{organizationId}/partner/manifest.webmanifest.
@@ -977,7 +1100,7 @@ app.get('/apps/:organizationId/:appKey/manifest.webmanifest', async (req, res) =
   }
 });
 
-app.get(['/blog/:postId', '/courses/:courseId'], async (req, res, next) => {
+app.get(['/blog/:postId', '/courses/:courseId', '/market/:itemId'], async (req, res, next) => {
   if (!LINK_PREVIEW_BOTS.test(req.get('user-agent') ?? '')) {
     next();
     return;
@@ -987,12 +1110,13 @@ app.get(['/blog/:postId', '/courses/:courseId'], async (req, res, next) => {
     const param = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value);
     const postId = param(req.params['postId']);
     const courseId = param(req.params['courseId']);
-    const id = postId ?? courseId ?? '';
+    const itemId = param(req.params['itemId']);
+    const id = postId ?? courseId ?? itemId ?? '';
     if (!/^[A-Za-z0-9_-]{1,200}$/.test(id)) {
       next();
       return;
     }
-    const preview = postId ? await blogPostPreview(id) : await coursePreview(id);
+    const preview = postId ? await blogPostPreview(id) : itemId ? await marketItemPreview(id) : await coursePreview(id);
     if (!preview) {
       next();
       return;

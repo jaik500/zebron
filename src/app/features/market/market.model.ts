@@ -83,7 +83,7 @@ export const MARKET_CATEGORIES: readonly { key: string; label: string; icon: str
 ];
 
 export const MARKET_CONDITIONS: readonly { key: MarketCondition; label: string }[] = [
-  { key: 'new', label: 'New' },
+  { key: 'new', label: 'Brand new' },
   { key: 'used', label: 'Used' },
 ];
 

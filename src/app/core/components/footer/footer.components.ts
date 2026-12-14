@@ -228,6 +228,17 @@ import { ZEBRON_SOCIAL_LINKS } from '../../config/social-links';
               </li>
               <li>
                 <a
+                  routerLink="/market"
+                  class="text-sm
+                         text-white/70
+                         transition
+                         hover:text-white"
+                >
+                  Market
+                </a>
+              </li>
+              <li>
+                <a
                   routerLink="/donate"
                   class="text-sm
                font-medium

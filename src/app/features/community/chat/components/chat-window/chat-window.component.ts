@@ -1509,13 +1509,20 @@ export class ChatWindowComponent
 
 
   constructor() {
-    // A first message prepared by /community/chat?text= (service Contact).
+    // A first message prepared by /community/chat?text= (service Contact),
+    // or sent at once with &send=1 (Market's Is this still available?).
     effect(() => {
       const draft = this.newChat.pendingDraft();
       if (!draft || !this.store.activeConversationId()) return;
       untracked(() => {
-        if (!this.messageContent().trim()) this.messageContent.set(draft);
+        const send = this.newChat.pendingSend();
         this.newChat.pendingDraft.set('');
+        this.newChat.pendingSend.set(false);
+        if (send) {
+          void this.store.sendMessage(draft);
+        } else if (!this.messageContent().trim()) {
+          this.messageContent.set(draft);
+        }
       });
     });
 

@@ -460,6 +460,44 @@ export const routes: Routes = [
         loadComponent: () => import('./features/services/service-detail.component').then((m) => m.ServiceDetailComponent),
     },
     // -----------------------------------------------------
+    // MARKET (network plan phase 6a): goods, contact through Messages
+    // -----------------------------------------------------
+    {
+        path: 'market',
+        pathMatch: 'full',
+        data: { title: 'Zebron | Market', header: 'Market' },
+        loadComponent: () => import('./features/market/market.component').then((m) => m.MarketComponent),
+    },
+    {
+        path: 'market/sell',
+        canActivate: [authGuard],
+        data: { title: 'Zebron | Sell on Market', header: 'Market' },
+        loadComponent: () => import('./features/market/market-sell.component').then((m) => m.MarketSellComponent),
+    },
+    {
+        path: 'market/mine',
+        canActivate: [authGuard],
+        data: { title: 'Zebron | My items', header: 'Market' },
+        loadComponent: () => import('./features/market/market-mine.component').then((m) => m.MarketMineComponent),
+    },
+    {
+        path: 'market/saved',
+        canActivate: [authGuard],
+        data: { title: 'Zebron | Saved items', header: 'Market' },
+        loadComponent: () => import('./features/market/market-saved.component').then((m) => m.MarketSavedComponent),
+    },
+    {
+        path: 'market/:id/edit',
+        canActivate: [authGuard],
+        data: { title: 'Zebron | Edit item', header: 'Market' },
+        loadComponent: () => import('./features/market/market-sell.component').then((m) => m.MarketSellComponent),
+    },
+    {
+        path: 'market/:id',
+        data: { title: 'Zebron | Market', header: 'Market' },
+        loadComponent: () => import('./features/market/market-item.component').then((m) => m.MarketItemComponent),
+    },
+    // -----------------------------------------------------
     // CONTACT
     // -----------------------------------------------------
     {
@@ -678,6 +716,12 @@ export const routes: Routes = [
         canActivate: [adminGuard],
         data: { title: 'Admin | Services' },
         loadComponent: () => import('./features/admin/pages/services/service-admin.component').then((m) => m.ServiceAdminComponent),
+    },
+    {
+        path: 'admin/market',
+        canActivate: [adminGuard],
+        data: { title: 'Admin | Market' },
+        loadComponent: () => import('./features/admin/pages/market/market-admin.component').then((m) => m.MarketAdminComponent),
     },
     {
         path: 'admin/reviews',

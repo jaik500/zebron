@@ -251,6 +251,23 @@ import { CommunityScopeService } from '../../services/community-scope.service';
                 {{ 'Services' | t }}
               </span>
             </a>
+            <!-- MARKET: goods for sale (/market, plan 6a) -->
+            <a
+              mat-button
+              class="!w-full !justify-start
+                     !rounded-xl
+                     !text-[#032D42]
+                     hover:!bg-[#E5F4F4]
+                     hover:!text-[#007979]"
+              routerLink="/market"
+              routerLinkActive="!bg-[#E5F4F4] !text-[#007979]"
+              data-testid="sidebar-market"
+            >
+              <mat-icon>sell</mat-icon>
+              <span class="ml-2">
+                {{ 'Market' | t }}
+              </span>
+            </a>
           }
 
         </div>

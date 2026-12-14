@@ -89,6 +89,17 @@ const CARDS: Omit<ConfigurationFeature, 'applicationName'>[] = [
     keywords: ['services', 'marketplace', 'reports', 'reported', 'moderation', 'hide', 'freelance'],
   },
   {
+    key: 'market-moderation',
+    applicationKey: 'core',
+    name: 'Market',
+    description:
+      'Review items members reported on Market: hide, restore or delete them.',
+    icon: 'sell',
+    type: 'settings',
+    route: '/admin/market',
+    keywords: ['market', 'marche', 'goods', 'items', 'for sale', 'reports', 'reported', 'moderation', 'prohibited'],
+  },
+  {
     key: 'users',
     applicationKey: 'core',
     name: 'Users',

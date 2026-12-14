@@ -32,6 +32,12 @@ export class NewChatService {
    * The chat window takes it once and clears it.
    */
   readonly pendingDraft = signal('');
+  /**
+   * Send pendingDraft at once instead of leaving it in the box
+   * (/community/chat?…&send=1: Market's "Is this still available?" and
+   * "Make an offer", which the buyer tapped on purpose).
+   */
+  readonly pendingSend = signal(false);
 
   private readonly dialog = inject(MatDialog);
   private readonly store = inject(ChatStore);

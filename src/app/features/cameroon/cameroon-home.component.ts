@@ -46,6 +46,7 @@ const LINES: ProductLine[] = [
   { key: 'learning', icon: 'school', title: 'lineLearningTitle', text: 'lineLearningText', link: '/courses' },
   { key: 'news', icon: 'article', title: 'lineNewsTitle', text: 'lineNewsText', link: '/blog' },
   { key: 'community', icon: 'forum', title: 'lineCommunityTitle', text: 'lineCommunityText', link: '/community' },
+  { key: 'market', icon: 'sell', title: 'lineMarketTitle', text: 'lineMarketText', link: '/market' },
 ];
 
 const APPS: { icon: string; title: TextKey; text: TextKey }[] = [

@@ -1171,6 +1171,14 @@ export class AdminDashboardComponent {
     },
 
     {
+      title: 'Market',
+      description: 'Review items members reported on Market: hide, restore or delete them.',
+      route: '/admin/market',
+      actionLabel: 'Review Market',
+      icon: 'sell',
+    },
+
+    {
       title: 'Reviews',
       description: 'Approve or reject reviews of Zebron before they appear on the home page.',
       route: '/admin/reviews',

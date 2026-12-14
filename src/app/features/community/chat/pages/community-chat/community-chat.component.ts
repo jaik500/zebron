@@ -139,15 +139,20 @@ export class CommunityChatComponent
       .loadConversations();
 
     // /community/chat?to={userId}: a member's Message button; &text= puts a
-    // first message in the box (a service listing's Contact), not sent.
+    // first message in the box (a service listing's Contact), not sent;
+    // &send=1 sends it at once (Market: Is this still available?, Make an offer).
     const to = this.route.snapshot.queryParamMap.get('to');
     const text = (this.route.snapshot.queryParamMap.get('text') ?? '').slice(0, 1000);
     if (to && /^[A-Za-z0-9_-]{1,128}$/.test(to)) {
+      this.newChat.pendingSend.set(!!text && this.route.snapshot.queryParamMap.get('send') === '1');
       this.newChat.pendingDraft.set(text);
       await this.router.navigate([], { relativeTo: this.route, queryParams: {}, replaceUrl: true });
       await this.newChat.withUser(to);
       // Not used (the member could not be reached): do not carry it to another chat.
-      setTimeout(() => this.newChat.pendingDraft.set(''), 3000);
+      setTimeout(() => {
+        this.newChat.pendingDraft.set('');
+        this.newChat.pendingSend.set(false);
+      }, 3000);
     }
   }
 
