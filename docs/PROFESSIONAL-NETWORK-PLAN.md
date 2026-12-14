@@ -172,6 +172,14 @@ Its own application (domain `services`).
 Payment in this phase happens off Zebron; the listing says so, with safety
 advice.
 
+Decided 13 December 2026 (owner): sellers in Cameroon may be **15 or older**
+(elsewhere 18 or older until decided per country). Sellers aged 15 to 17:
+remote services only (no on-site work or visits), contact only through Zebron
+Messages (no phone or address shown), and buyers see a note that the seller
+is under 18 (not the age). Proposed by Claude, not yet confirmed by the
+owner: listings are public (indexed; contacting a seller needs sign-in);
+Cameroon and XAF first, US sellers may list in USD.
+
 ### Phase 4: reviews and reputation
 
 - [ ] **4a Reviews** only after a request marked done by both sides
@@ -240,7 +248,8 @@ sent and marked done, jobs applied to from Zebron.
 
 ## Open questions for the owner
 
-1. Minimum age for a profile (students under 18?).
+1. Minimum age for a profile (students under 18?). For selling services:
+   decided, 15 in Cameroon (phase 3).
 2. Name of the network in French and English (**Réseau Zebron** /
    **Zebron Network**?).
 3. Which communities to seed, and who moderates them at launch.
