@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.35
+version: 1.36
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -213,6 +213,10 @@ price range, **Brand new** or **Used**, and **Delivery possible**.
   deposit before you have seen it. Zebron never asks you for payment.
   **Report this item** asks what is wrong; an item is hidden after 3
   reports, or at once when a young person's safety is at risk.
+- **Buttons at the top:** on computers, **Saved**, **My items** and **Sell**
+  are under the **Market** heading. On phones, a heart (**Saved**) and a
+  **⋮** menu with **My items**, **Sell** and **Saved** sit at the top right,
+  on the same line as **Market**.
 - **Sell:** tap **Sell**. You must be **18 or older** (the date of birth
   given for Services is used, or you give it here) and accept the list of
   items not allowed: weapons, drugs, medicines and medical devices,
@@ -509,5 +513,6 @@ ticket at `/support`.
 | 1.33 | 2026-12-14 | Zebron platform team (written with Claude) | §7: Market messages show the item (card, About this item, Mark as sold in the chat). Owner approval needed |
 | 1.34 | 2026-12-14 | Zebron platform team (written with Claude) | §7: Market search (typos, everyday words, suggestions, Sort) and vehicle details and filters. Owner approval needed |
 | 1.35 | 2026-12-14 | Zebron platform team (written with Claude) | §7: sellers' shops, Follow a seller, From sellers you follow, Items for sale on profiles and company pages. Owner approval needed |
+| 1.36 | 2026-12-14 | Zebron platform team (written with Claude) | §7: on phones, Saved and a ⋮ menu (My items, Sell, Saved) beside the Market heading. Owner approval needed |
 | 1.1 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |
 | 1.10 | 2026-12-07 | Zebron owner | Approved 1.7 to 1.10 ("i approve") |

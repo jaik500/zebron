@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, effect, inject, signal, u
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
 import { HotToastService } from '@ngxpert/hot-toast';
 
 import { CountryService } from '../../core/country/country.service';
@@ -49,15 +50,39 @@ const RECENT_KEY = 'zebron.market.recent';
 @Component({
   selector: 'app-market',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormsModule, RouterLink, MatIconModule, TranslatePipe, MarketCardComponent],
+  imports: [FormsModule, RouterLink, MatIconModule, MatMenuModule, TranslatePipe, MarketCardComponent],
   template: `
     <div class="zb-page mt-16 py-4 sm:py-6">
-      <div class="flex flex-wrap items-end justify-between gap-3">
-        <div class="min-w-0">
-          <h1 class="text-2xl font-semibold text-[#032D42]">{{ 'Market' | t }}</h1>
+      <div class="flex items-end justify-between gap-3">
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center justify-between gap-2">
+            <h1 class="text-2xl font-semibold text-[#032D42]">{{ 'Market' | t }}</h1>
+            <!-- Phones: Saved beside a ⋮ menu with My items, Sell and Saved. -->
+            <div class="flex shrink-0 items-center gap-1 sm:hidden">
+              <a [routerLink]="signedIn() ? '/market/saved' : '/login'" [attr.aria-label]="'Saved' | t" [title]="'Saved' | t"
+                class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#B8D1D3] bg-white text-[#007979] hover:bg-[#E5F4F4]" data-testid="market-saved-icon">
+                <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px] !leading-none">favorite_border</mat-icon>
+              </a>
+              <button type="button" [matMenuTriggerFor]="marketMenu" [attr.aria-label]="'More' | t" [title]="'More' | t"
+                class="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#032D42] hover:bg-[#E5F4F4]" data-testid="market-more">
+                <mat-icon aria-hidden="true">more_vert</mat-icon>
+              </button>
+              <mat-menu #marketMenu="matMenu" xPosition="before">
+                <a mat-menu-item [routerLink]="signedIn() ? '/market/mine' : '/login'">
+                  <mat-icon aria-hidden="true">inventory_2</mat-icon><span>{{ 'My items' | t }}</span>
+                </a>
+                <a mat-menu-item [routerLink]="signedIn() ? '/market/sell' : '/login'">
+                  <mat-icon aria-hidden="true">add</mat-icon><span>{{ 'Sell' | t }}</span>
+                </a>
+                <a mat-menu-item [routerLink]="signedIn() ? '/market/saved' : '/login'">
+                  <mat-icon aria-hidden="true">favorite_border</mat-icon><span>{{ 'Saved' | t }}</span>
+                </a>
+              </mat-menu>
+            </div>
+          </div>
           <p class="mt-1 text-sm text-slate-500">{{ 'Buy and sell near you. You deal directly with the seller.' | t }}</p>
         </div>
-        <div class="flex flex-wrap gap-2">
+        <div class="hidden flex-wrap gap-2 sm:flex">
           @if (signedIn()) {
             <a routerLink="/market/saved" class="inline-flex h-10 items-center gap-1 rounded-full border border-[#B8D1D3] bg-white px-3 text-sm font-semibold text-[#007979] hover:bg-[#E5F4F4]" data-testid="market-saved-link">
               <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px] !leading-none">favorite_border</mat-icon>{{ 'Saved' | t }}
