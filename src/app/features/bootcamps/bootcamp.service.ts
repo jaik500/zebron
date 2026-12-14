@@ -53,6 +53,18 @@ export class BootcampService {
   }
 
   /**
+   * Takes every bootcamp's programs from /api/directory (raw documents with
+   * their id), so listAllCached() and getForPage() read nothing.
+   */
+  adoptAll(documents: ({ id: string } & Record<string, unknown>)[]): BootcampDetails[] {
+    const all = documents.map((item) => this.toDetails(item.id, item));
+    this.loaded.clear();
+    all.forEach((details) => this.loaded.set(details.resourceId, details));
+    this.allLoad = Promise.resolve(all);
+    return all;
+  }
+
+  /**
    * The programs of one bootcamp resource for the public page: from the list
    * this visit already read, otherwise one read.
    */

@@ -334,6 +334,14 @@ export const CourseStore = signalStore(
           return;
         }
 
+        // In the catalog already (same document, same context): no read, and
+        // the page shows at once (the resolver sees store.course() set).
+        const listed = store.catalog().find((course) => course.id === courseId);
+        if (listed) {
+          patchState(store, { course: listed, courseLoading: false, courseError: null, lesson: null });
+          return;
+        }
+
         patchState(store, { course: null, courseLoading: true, courseError: null, lesson: null });
 
         try {

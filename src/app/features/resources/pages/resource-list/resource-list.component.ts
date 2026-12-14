@@ -16,6 +16,7 @@ import { PersonalizationService } from '../../../../core/services/personalizatio
 import { ResourceService } from '../../../../core/services/resource.service';
 import { ResourceTypeService } from '../../../../core/services/resource-type.service';
 import { BootcampService } from '../../../bootcamps/bootcamp.service';
+import { DirectoryService } from '../../directory.service';
 import { ResourceCardComponent } from '../../components/resource-card/resource-card.component';
 import { LIST_FILTER, ListFilter } from '../../../../shared/list-filter';
 import { LocationPickerComponent } from '../../components/location-picker/location-picker.component';
@@ -495,6 +496,7 @@ export class ResourceListComponent implements OnInit {
   private readonly country = inject(CountryService);
   private readonly resourceTypeService = inject(ResourceTypeService);
   private readonly bootcampService = inject(BootcampService);
+  private readonly directoryService = inject(DirectoryService);
   private readonly personalization = inject(PersonalizationService);
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
@@ -780,23 +782,21 @@ export class ResourceListComponent implements OnInit {
   protected async load(): Promise<void> {
     this.loading.set(true);
     this.error.set('');
-    void this.bootcampService.loadSummaries();
     void this.topicService.load();
-    const [resources, categories, locations, types] = await Promise.all([
-      this.resourceService.getPublishedResources().catch((error) => {
-        console.error('Failed to load resources:', error);
-        this.error.set('Unable to load resources. Please try again.');
-        return [] as Resource[];
-      }),
-      this.categoryService.getActiveCategories().catch(() => [] as Category[]),
-      this.locationService.getAllLocations().catch(() => [] as Location[]),
-      this.resourceTypeService.getActiveResourceTypes().catch(() => [] as ResourceType[]),
-    ]);
-    // A resource opened from this list renders at once (no reads of its own
-    // for the resource, category or place).
-    this.resourceService.remember(resources);
-    categories.forEach((category) => this.categoryService.rememberCategory(category.id, category));
-    this.locationService.remember(locations);
+    // One download per visit (/api/directory, kept 5 minutes), shared with
+    // /bootcamps; it also hands everything to the resource page, so a
+    // resource opened from this list renders at once with no reads.
+    const directory = await this.directoryService.load().catch((error) => {
+      console.error('Failed to load resources:', error);
+      this.error.set('Unable to load resources. Please try again.');
+      return null;
+    });
+    // Program summaries come from the same download (no reads).
+    void this.bootcampService.loadSummaries();
+    const resources: Resource[] = directory?.resources ?? [];
+    const categories: Category[] = directory?.categories ?? [];
+    const locations: Location[] = directory?.locations ?? [];
+    const types: ResourceType[] = (directory?.resourceTypes ?? []).filter((type) => type.active);
     this.resources.set(resources);
     this.categories.set(categories);
     this.locations.set(

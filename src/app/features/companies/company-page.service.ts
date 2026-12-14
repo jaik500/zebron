@@ -70,6 +70,8 @@ export function mergeBySlug(pages: { id: string; data: StoredPage }[]): CompanyP
 const COMPANIES_SHOWN = 200;
 /** Open jobs shown on a company page. */
 const JOBS_SHOWN = 50;
+/** How long a visit keeps the /companies list. */
+const LIST_KEPT_MS = 5 * 60 * 1000;
 
 const millis = (value: unknown): number =>
   value && typeof (value as { toMillis?: unknown }).toMillis === 'function' ? (value as { toMillis(): number }).toMillis() : 0;
@@ -85,6 +87,9 @@ export class CompanyPageService {
   async find(key: string): Promise<CompanyPage | null> {
     const clean = key.trim();
     if (!/^[A-Za-z0-9_-]{1,128}$/.test(clean)) return null;
+    // Opened from /companies: the list already has it (no query).
+    const listed = this.listedBySlug.get(clean.toLowerCase());
+    if (listed) return listed;
     const bySlug = await this.withSlug(clean.toLowerCase());
     if (bySlug) return bySlug;
     try {
@@ -103,12 +108,37 @@ export class CompanyPageService {
     return mergeBySlug(snapshot.docs.map((page) => ({ id: page.id, data: page.data() as StoredPage })))[0] ?? null;
   }
 
-  /** Every listed company, by name. */
-  async list(): Promise<CompanyPage[]> {
+  /** The /companies list for this visit; see list(). */
+  private listRead: { at: number; companies: Promise<CompanyPage[]> } | null = null;
+
+  /** Companies from a complete list read this visit, by slug (for find()). */
+  private readonly listedBySlug = new Map<string, CompanyPage>();
+
+  /**
+   * Every listed company, by name. Kept for 5 minutes of a visit, so Back
+   * to /companies reads nothing; when the list is complete (under the
+   * limit) a company opened from it needs no query of its own.
+   */
+  list(): Promise<CompanyPage[]> {
+    if (!this.listRead || Date.now() - this.listRead.at > LIST_KEPT_MS) {
+      const companies = this.readList();
+      this.listRead = { at: Date.now(), companies };
+      companies.catch(() => (this.listRead = null));
+    }
+    return this.listRead.companies;
+  }
+
+  private async readList(): Promise<CompanyPage[]> {
     const snapshot = await getDocs(query(this.pages, where('listed', '==', true), limit(COMPANIES_SHOWN)));
-    return mergeBySlug(snapshot.docs.map((page) => ({ id: page.id, data: page.data() as StoredPage }))).sort((a, b) =>
+    const companies = mergeBySlug(snapshot.docs.map((page) => ({ id: page.id, data: page.data() as StoredPage }))).sort((a, b) =>
       a.name.localeCompare(b.name),
     );
+    this.listedBySlug.clear();
+    // Only a complete list has every organization id of each company.
+    if (snapshot.size < COMPANIES_SHOWN) {
+      companies.forEach((company) => this.listedBySlug.set(company.slug, company));
+    }
+    return companies;
   }
 
   /** The company's open jobs (from all its organization ids), newest first. */

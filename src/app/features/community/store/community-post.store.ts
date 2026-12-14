@@ -70,8 +70,14 @@ export const CommunityPostStore = signalStore(
       // LOAD POST
       // ============================================================
 
+      /**
+       * Loads a post. With a preview (the feed's copy of the same post), it
+       * shows at once and the post read replaces it when it arrives; a
+       * failed read then keeps the preview.
+       */
       async loadPost(
         postId: string,
+        preview?: CommunityPost,
       ): Promise<void> {
 
         const id =
@@ -89,10 +95,11 @@ export const CommunityPostStore = signalStore(
           return;
         }
 
-        patchState(store, {
-          loading: true,
-          error: null,
-        });
+        const shown = preview?.id === id ? preview : null;
+
+        patchState(store, shown
+          ? { post: shown, loading: false, error: null }
+          : { loading: true, error: null });
 
         try {
 
@@ -100,6 +107,11 @@ export const CommunityPostStore = signalStore(
             await postService.getPostById(
               id,
             );
+
+          // The reader may have opened another post meanwhile.
+          if (shown && store.post()?.id !== id) {
+            return;
+          }
 
           if (!post) {
 
@@ -117,8 +129,9 @@ export const CommunityPostStore = signalStore(
           // Hydrate the current user's reaction.
           // --------------------------------------------------------
 
+          // The feed's copy knows the reader's own reaction; keep it.
           const currentUserReaction =
-            post.currentUserReaction ?? null;
+            post.currentUserReaction ?? shown?.currentUserReaction ?? null;
 
           patchState(store, {
             post: {
@@ -142,6 +155,11 @@ export const CommunityPostStore = signalStore(
                   : String(error),
             },
           );
+
+          if (shown) {
+            // Offline or a network error: keep the feed's copy.
+            return;
+          }
 
           patchState(store, {
             post: null,

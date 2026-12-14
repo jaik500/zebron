@@ -19,6 +19,13 @@ export const publicBlogFeedResolver: ResolveFn<boolean> = async (route) => {
 export const publicBlogPostResolver: ResolveFn<boolean> = async (route) => {
   const store = inject(BlogStore);
   store.setContext(blogContextFromRoute({ snapshot: route } as ActivatedRoute));
-  await store.openPost(route.paramMap.get('postId') ?? '');
+  const postId = route.paramMap.get('postId') ?? '';
+  const opening = store.openPost(postId);
+  // Opened from the feed: the post is already showing (comments load after).
+  if (store.post()?.id === postId) {
+    void opening;
+    return true;
+  }
+  await opening;
   return true;
 };

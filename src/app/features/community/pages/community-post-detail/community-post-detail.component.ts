@@ -1021,8 +1021,11 @@ export class CommunityPostDetailComponent implements OnInit, OnDestroy {
     }
 
     try {
-      await this.store.loadPost(this.postId);
-      await this.recordPostView();
+      // Opened from the feed: its copy shows at once while the post is read.
+      const fromFeed = this.communityStore.posts().find((post) => post.id === this.postId);
+      await this.store.loadPost(this.postId, fromFeed);
+      // A Cloud Function call (can take seconds when cold): never waited for.
+      void this.recordPostView();
 
       /*
        * The feed navigates to:

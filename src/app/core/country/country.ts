@@ -56,6 +56,12 @@ export const IP_COUNTRY_META = 'zebron-ip-country';
 export interface ZebronRequestContext {
   /** Country of the visitor's IP address, when Zebron serves it; null for robots. */
   ipCountry?: CountryCode | null;
+  /**
+   * The /api/directory JSON (published resources, categories, places,
+   * resource types, bootcamps), from server.ts's 5-minute copy, so
+   * server-rendered /bootcamps reads nothing itself (DirectoryService).
+   */
+  directoryJson?: () => Promise<string>;
 }
 
 export function isCountryCode(value: unknown): value is CountryCode {

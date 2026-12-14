@@ -89,6 +89,9 @@ const REVIEW_ORDER: Record<BlogPost['status'], number> = {
 
 const SIMILAR_COUNT = 4;
 
+/** How long a visit keeps the feed before reading it again. */
+const FEED_KEPT_MS = 5 * 60 * 1000;
+
 /** Words too common to make two titles look alike. */
 const STOP_WORDS = new Set(
   'about after also and are but can for from have how into its more new not now our out that the their them they this was what when where who why will with you your'.split(' '),
@@ -238,6 +241,9 @@ export const BlogStore = signalStore(
         return current;
       };
 
+      // When and where the feed was last read (loadFeed keeps it 5 minutes).
+      let feedRead: { context: BlogContext | null; at: number } | null = null;
+
       const currentUser = () => {
         const firebaseUser = auth.firebaseUser();
         if (!firebaseUser) {
@@ -285,11 +291,22 @@ export const BlogStore = signalStore(
         // FEED
         // ==========================================================
 
-        async loadFeed(): Promise<void> {
+        /**
+         * The published posts (up to 200, full text). Kept for 5 minutes of
+         * a visit: Back from a post, or opening the blog again, reads
+         * nothing. force reads again.
+         */
+        async loadFeed(force = false): Promise<void> {
+          const ctx = context();
+          if (!force && feedRead && sameBlogContext(feedRead.context, ctx) && Date.now() - feedRead.at < FEED_KEPT_MS) {
+            return;
+          }
+
           patchState(store, { loading: true, error: null });
 
           try {
-            const posts = await blog.listPublished(context());
+            const posts = await blog.listPublished(ctx);
+            feedRead = { context: ctx, at: Date.now() };
             patchState(store, { posts, loading: false });
           } catch (error) {
             logger.error('BlogStore', 'Feed failed to load.', error);
@@ -305,11 +322,17 @@ export const BlogStore = signalStore(
         // READER
         // ==========================================================
 
+        /**
+         * Opens a post. One already in the feed (full text) shows at once
+         * with no read: store.post() is set before this first waits, so
+         * the resolver need not wait. Comments and reactions load after.
+         */
         async openPost(postId: string): Promise<void> {
+          const listed = store.posts().find((item) => item.id === postId) ?? null;
           patchState(store, {
-            postLoading: true,
+            postLoading: !listed,
             postError: null,
-            post: null,
+            post: listed,
             comments: [],
             reactionCounts: { helpful: 0, insightful: 0 },
             myReaction: null,
@@ -317,7 +340,7 @@ export const BlogStore = signalStore(
 
           try {
             const ctx = context();
-            const post = await blog.getPost(ctx, postId);
+            const post = listed ?? (await blog.getPost(ctx, postId));
 
             if (!post) {
               patchState(store, { postLoading: false, postError: 'This post was not found or is not available to you.' });
@@ -337,6 +360,10 @@ export const BlogStore = signalStore(
               uid ? blog.myReaction(ctx, postId, uid) : Promise.resolve(null),
             ]);
 
+            // The reader may have opened another post meanwhile.
+            if (store.post()?.id !== postId) {
+              return;
+            }
             patchState(store, { comments, reactionCounts, myReaction });
           } catch (error) {
             logger.error('BlogStore', 'Post failed to load.', error);

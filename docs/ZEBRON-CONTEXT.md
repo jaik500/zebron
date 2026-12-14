@@ -63,7 +63,7 @@ branch `master`).
 
 ```
 src/
-  server.ts                 SSR server: security headers, CSP (report-only), sitemap.xml (1 h cache), /api/jobs/open (compact job board list, 5 min cache), /api/admin/jobs (compact admin job list, platform admins)
+  server.ts                 SSR server: security headers, CSP (report-only), sitemap.xml (1 h cache), /api/jobs/open (compact job board list, 5 min cache), /api/directory (published resources, categories, places, resource types, bootcamps for /resources and /bootcamps, 5 min cache), /api/admin/jobs (compact admin job list, platform admins)
   app/
     app.routes.ts           all routes (large, lazy-loaded)
     app.routes.server.ts    which routes render on the server
@@ -460,8 +460,11 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
   `CategoryService.rememberCategory`, `LocationService.remember`, the job
   board's `JobStore.jobs`) and the resolver returns it at once in the
   browser; a partial copy shows with a skeleton while the full document
-  loads behind it (`JobStore.loadPublicJob(id, preview)`). `/bootcamps`
-  keeps its list for 5 minutes (`BootcampDirectoryCache`). A thin bar
+  loads behind it (`JobStore.loadPublicJob(id, preview)`; blog posts,
+  courses, community posts and companies the same way). Public lists every
+  visitor reads come from a server.ts endpoint with a 5-minute copy
+  (`/api/jobs/open`, `/api/directory` via `DirectoryService`); the blog
+  feed and /companies are kept 5 minutes of a visit. A thin bar
   (`zb-nav-progress`, app.ts) shows when a navigation takes over 150 ms.
   Article `dev-detail-page-loading`.
 - New user-facing text goes through the `t` pipe, with French added.

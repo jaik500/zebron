@@ -13,11 +13,12 @@ import { gzipSync } from 'node:zlib';
 import { getApps, initializeApp } from 'firebase-admin/app';
 
 import { getAuth } from 'firebase-admin/auth';
-import { Timestamp, getFirestore } from 'firebase-admin/firestore';
+import { QuerySnapshot, Timestamp, getFirestore } from 'firebase-admin/firestore';
 import { buildAppManifest, installableApp, isSafeOrganizationId } from './app/shared/app-install/installable-apps';
 import { ZEBRON_ENVIRONMENT } from './app/core/environment/environments';
 import { CountryCode, IP_COUNTRY_META, ZebronRequestContext } from './app/core/country/country';
 import { countryOfIp } from './server/ip-country';
+import { plainValue } from './server/plain-value';
 
 /**
  * Initialize Firebase Admin for server-side operations.
@@ -416,6 +417,85 @@ app.get('/api/jobs/open', async (req, res) => {
     console.error('Failed to list open jobs:', error instanceof Error ? error.message : String(error));
     res.setHeader('Cache-Control', 'no-store');
     res.status(503).json({ error: 'Open jobs are not available right now.' });
+  }
+});
+
+// ------------------------------------------------------------------
+// RESOURCES DIRECTORY AND BOOTCAMPS (/api/directory)
+// ------------------------------------------------------------------
+
+/**
+ * /resources and /bootcamps need every published resource, the active
+ * categories, the places, the resource types and the bootcamp programs:
+ * about 250 documents, which each visitor used to read from Firestore
+ * (3 to 4 seconds on the first visit). This endpoint reads them once per
+ * 5 minutes per server instance (stale-while-revalidate, like
+ * /api/jobs/open) and sends them gzip compressed. Every collection here is
+ * public to read in firestore.rules (resources only when published).
+ * Firestore Timestamps travel as {"__ts": millis}. Server-side rendering
+ * gets the same copy through the request context (directoryJson).
+ * Client: features/resources/directory.service.ts.
+ */
+const DIRECTORY_CACHE_MS = 5 * 60 * 1000;
+
+let directoryCache: OpenJobsPayload | null = null;
+let directoryLoading: Promise<OpenJobsPayload> | null = null;
+
+async function buildDirectory(): Promise<OpenJobsPayload> {
+  const docs = (snapshot: QuerySnapshot) =>
+    snapshot.docs.map((document) => ({ id: document.id, ...(plainValue(document.data()) as object) }));
+  const [resources, categories, locations, resourceTypes, bootcamps] = await Promise.all([
+    adminFirestore.collection('resources').where('status', '==', 'published').orderBy('createdAt', 'desc').get(),
+    adminFirestore.collection('categories').where('active', '==', true).orderBy('sortOrder').get(),
+    adminFirestore.collection('locations').orderBy('city').get(),
+    adminFirestore.collection('resourceTypes').orderBy('sortOrder').get(),
+    adminFirestore.collection('bootcamps').get(),
+  ]);
+  const now = Date.now();
+  const json = JSON.stringify({
+    generatedAt: now,
+    resources: docs(resources),
+    categories: docs(categories),
+    locations: docs(locations),
+    resourceTypes: docs(resourceTypes),
+    bootcamps: docs(bootcamps),
+  });
+  return { json, gzip: gzipSync(json), createdAt: now };
+}
+
+/** The directory: the saved copy at once, refreshed behind it after 5 minutes. */
+async function directory(): Promise<OpenJobsPayload> {
+  if (directoryCache && Date.now() - directoryCache.createdAt < DIRECTORY_CACHE_MS) {
+    return directoryCache;
+  }
+  directoryLoading ??= buildDirectory()
+    .then((payload) => (directoryCache = payload))
+    .finally(() => (directoryLoading = null));
+  if (directoryCache) {
+    directoryLoading.catch((error: unknown) =>
+      console.error('Failed to refresh the directory:', error instanceof Error ? error.message : String(error)),
+    );
+    return directoryCache;
+  }
+  return directoryLoading;
+}
+
+app.get('/api/directory', async (req, res) => {
+  try {
+    const payload = await directory();
+    res.setHeader('Content-Type', 'application/json; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=300, s-maxage=300, stale-while-revalidate=600');
+    res.setHeader('Vary', 'Accept-Encoding');
+    if (/\bgzip\b/.test(req.get('accept-encoding') ?? '')) {
+      res.setHeader('Content-Encoding', 'gzip');
+      res.send(payload.gzip);
+    } else {
+      res.send(payload.json);
+    }
+  } catch (error: unknown) {
+    console.error('Failed to build the directory:', error instanceof Error ? error.message : String(error));
+    res.setHeader('Cache-Control', 'no-store');
+    res.status(503).json({ error: 'The directory is not available right now.' });
   }
 });
 
@@ -1033,7 +1113,7 @@ async function withIpCountry(response: Response, country: CountryCode | null): P
  */
 app.use((req, res, next) => {
   const ipCountry = requestIpCountry(req);
-  const context: ZebronRequestContext = { ipCountry };
+  const context: ZebronRequestContext = { ipCountry, directoryJson: () => directory().then((payload) => payload.json) };
   angularApp
     .handle(req, context)
     .then(async (response) =>

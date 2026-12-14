@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.5
+version: 1.6
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -258,6 +258,11 @@ run again if older public posts disappear after a rules deploy.
 - For immigration, benefits, health and crisis listings, confirm with the
   official source, never only a third-party site or an AI summary. **Find with
   AI** suggestions are drafts.
+- A saved change to a resource, category, place, resource type or bootcamp
+  programs shows on the public lists (/resources, /bootcamps) within about
+  10 minutes: the server keeps those lists for 5 minutes so they open fast
+  and cost fewer reads. The resource's own page, opened from a link, shows
+  the change at once.
 
 ## 13. Publishing the guide articles
 
@@ -404,3 +409,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.3 | 2026-12-06 | Zebron platform team (written with Claude) | Resources: Country field |
 | 1.4 | 2026-12-07 | Zebron platform team (written with Claude) | §18: Business Operations → Partnerships (templates, generator, agreement records, restricted access) |
 | 1.5 | 2026-12-12 | Zebron platform team (written with Claude) | §9: company pages and Rebuild company pages |
+| 1.6 | 2026-12-14 | Zebron platform team (written with Claude) | Admin → Resources: when a change shows on the public lists |
