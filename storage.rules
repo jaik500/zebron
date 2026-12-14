@@ -8,6 +8,7 @@ rules_version = '2';
 //
 // Paths in use:
 //   communityPosts/{authorId}/{postId}/{file}           photos in Community posts
+//   marketItems/{sellerId}/{itemId}/{file}             Market item photos (public)
 //   communityChat/{conversationId}/attachments/{file}   chat attachments
 //   organizations/{organizationId}/business-documents/{businessId}/{file}
 //                                                       an organization's Business Operations documents
@@ -76,6 +77,27 @@ service firebase.storage {
       allow update: if false;
 
       allow delete: if signedIn() && (request.auth.uid == authorId || isPlatformAdmin());
+    }
+
+    // ------------------------------------------------------------
+    // MARKET PHOTOS
+    // ------------------------------------------------------------
+    // marketItems/{sellerId}/{itemId}/{file}: up to 5 photos per item,
+    // shrunk in the browser to about 150 KB (MarketPhotoService). Public
+    // (items show them to everyone). Only the seller uploads (images up
+    // to 400 KB); marketItemAction deletes them with the item.
+    match /marketItems/{sellerId}/{itemId}/{fileName} {
+      allow read: if true;
+
+      allow create: if signedIn()
+        && request.auth.uid == sellerId
+        && request.resource.size > 0
+        && request.resource.size <= 400 * 1024
+        && request.resource.contentType.matches('image/(jpeg|webp)');
+
+      allow update: if false;
+
+      allow delete: if signedIn() && (request.auth.uid == sellerId || isPlatformAdmin());
     }
 
     // ------------------------------------------------------------

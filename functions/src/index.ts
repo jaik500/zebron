@@ -2838,6 +2838,7 @@ export { getMemberCommunityComments } from "./member-activity";
 export { getFollowCounts } from "./follow-counts";
 export {connectionAction} from "./connections";
 export {moderateServiceListing, reportServiceListing, serviceListingAction} from "./service-listings";
+export {expireMarketItems, marketItemAction, moderateMarketItem, reportMarketItem} from "./market-items";
 export {recommendationAction} from "./recommendations";
 export {companyFollowCount} from "./company-follows";
 export { getMailAttachmentUrl } from "./mail-attachments";

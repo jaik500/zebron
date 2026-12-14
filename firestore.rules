@@ -1555,6 +1555,13 @@ service cloud.firestore {
     match /serviceSellers/{uid} {
       allow read: if isAuthenticated() && request.auth.uid == uid;
     }
+    // Market (plan 6a): written only by marketItemAction (functions/src/market-items.ts).
+    match /marketItems/{id} {
+      allow read: if resource.data.status in ["active", "sold"] || (isAuthenticated() && resource.data.sellerId == request.auth.uid) || isPlatformAdmin();
+    }
+    match /marketReports/{id} {
+      allow read: if isPlatformAdmin();
+    }
     match /companyStats/{slug} {
       allow read: if true;
     }
@@ -4997,6 +5004,10 @@ service cloud.firestore {
           || (preferenceId == "study"
             && rd.keys().hasOnly(["confirmRemoveFromMyLearning", "updatedAt"])
             && rd.confirmRemoveFromMyLearning is bool)
+          // Market saved items (features/market): ids only, at most 100.
+          || (preferenceId == "market"
+            && rd.keys().hasOnly(["saved", "updatedAt"])
+            && isShortList(rd.saved, 100))
         );
       }
       allow create, update: if createRule40();

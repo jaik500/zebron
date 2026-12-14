@@ -1070,6 +1070,12 @@ allow read: if isPlatformAdmin();
 match /serviceSellers/{uid} {
 allow read: if isAuthenticated() && request.auth.uid == uid;
 }
+match /marketItems/{id} {
+allow read: if resource.data.status in ["active", "sold"] || (isAuthenticated() && resource.data.sellerId == request.auth.uid) || isPlatformAdmin();
+}
+match /marketReports/{id} {
+allow read: if isPlatformAdmin();
+}
 match /companyStats/{slug} {
 allow read: if true;
 }
@@ -3555,6 +3561,9 @@ return isCurrentUser(userId)
 || (preferenceId == "study"
 && rd.keys().hasOnly(["confirmRemoveFromMyLearning", "updatedAt"])
 && rd.confirmRemoveFromMyLearning is bool)
+|| (preferenceId == "market"
+&& rd.keys().hasOnly(["saved", "updatedAt"])
+&& isShortList(rd.saved, 100))
 );
 }
 allow create, update: if createRule40();
