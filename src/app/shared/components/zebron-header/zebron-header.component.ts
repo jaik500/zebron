@@ -72,6 +72,7 @@ import { PartnerOrganizationContextService } from '../../../core/services/partne
 import { PwaService } from '../../../core/services/pwa.service';
 import { BackNavigationService } from '../../../core/services/back-navigation.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
+import { isNetworkRoute } from '../app-nav-bar/network-nav';
  
 @Component({
   selector: 'app-zebron-header',
@@ -216,7 +217,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
           >
             <div
               class="
-                max-w-[calc(100vw-170px)]
+                max-w-[calc(100vw-210px)]
                 whitespace-normal
                 break-words
                 font-semibold
@@ -327,6 +328,24 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
                 "
               >
                 <mat-icon>space_dashboard</mat-icon>
+              </a>
+            }
+
+            <!-- =================================================
+                 RONDCONNECT (every page outside the network: one tap to
+                 the feed; a labelled pill from tablets up, an icon on phones)
+                 ================================================= -->
+
+            @if (showRondConnectLink()) {
+              <a
+                routerLink="/community"
+                [matTooltip]="'Open RondConnect' | t"
+                [attr.aria-label]="'Open RondConnect' | t"
+                data-testid="header-rondconnect"
+                class="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-full text-white transition hover:bg-white/10 max-sm:w-10 sm:h-9 sm:bg-[#007979] sm:px-3 sm:text-sm sm:font-semibold sm:hover:bg-[#008c8c]"
+              >
+                <mat-icon aria-hidden="true" class="!h-[22px] !w-[22px] !text-[22px] sm:!h-[18px] sm:!w-[18px] sm:!text-[18px]">diversity_3</mat-icon>
+                <span class="max-sm:hidden">RondConnect</span>
               </a>
             }
 
@@ -817,6 +836,9 @@ export class ZebronHeaderComponent {
    * (/partner/org/:id/...), for the header button. Null elsewhere and on
    * the dashboard itself.
    */
+  /** The RondConnect button: on every page except RondConnect, jobs, companies and Market (they have their own bar). */
+  protected readonly showRondConnectLink = computed(() => !isNetworkRoute(this.currentUrl()));
+
   protected readonly organizationDashboardLink = computed(() => {
     const url = this.currentUrl().split(/[?#]/)[0];
     const match = /^\/partner\/org\/([^/]+)(\/.*)?$/.exec(url);

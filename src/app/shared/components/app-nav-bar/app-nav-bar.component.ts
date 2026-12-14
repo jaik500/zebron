@@ -130,6 +130,13 @@ export const NAV_BAR_HIDE_MS = 5000;
       </nav>
 
       <mat-menu #moreMenu="matMenu" xPosition="before" yPosition="above" class="!min-w-[230px] !rounded-xl">
+        <!-- Other pages: RondConnect first, one tap to the network. -->
+        @if (networkItems() === null) {
+          <a mat-menu-item routerLink="/community" data-testid="app-nav-rondconnect">
+            <mat-icon aria-hidden="true">diversity_3</mat-icon>
+            <span>RondConnect</span>
+          </a>
+        }
         <!-- Network pages: Me (the member's profile) first. -->
         @if (meItem(); as me) {
           <a mat-menu-item [routerLink]="me.url" data-testid="network-nav-me" [attr.aria-current]="activeDestination() === 'me' ? 'page' : null">

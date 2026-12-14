@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.38
+version: 1.39
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -413,7 +413,9 @@ their service.
 - **Install Zebron**: Android and computers: **Install the Zebron app** in the
   Zebron menu. iPhone/iPad: Safari → **Share → Add to Home Screen**.
 - On phones, the bottom bar has **Back**, **Forward**, **Home**, **Refresh**
-  and **⋯** (share, country, language). Signed in, on RondConnect, the job
+  and **⋯** (RondConnect, share, country, language). Outside RondConnect the
+  top bar also has a **RondConnect** button (an icon on phones) that opens
+  the RondConnect feed from any page. Signed in, on RondConnect, the job
   board, company pages and Market it shows the network instead: **Back**,
   **Home** (the RondConnect feed), **Network** (My network, with the number
   of invitations waiting), **Jobs**, **Market** and **⋯**, whose menu starts
@@ -519,5 +521,6 @@ ticket at `/support`.
 | 1.36 | 2026-12-14 | Zebron platform team (written with Claude) | §7: on phones, Saved and a ⋮ menu (My items, Sell, Saved) beside the Market heading. Owner approval needed |
 | 1.37 | 2026-12-14 | Zebron platform team (written with Claude) | §12: phone bottom bar on network pages: Market in the bar, Messages in the ⋯ menu. Owner approval needed |
 | 1.38 | 2026-12-14 | Zebron platform team (written with Claude) | §7: Sell fills a generic title from the category. Owner approval needed |
+| 1.39 | 2026-12-14 | Zebron platform team (written with Claude) | §12: RondConnect button in the top bar and in the bottom bar's ⋯ menu. Owner approval needed |
 | 1.1 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |
 | 1.10 | 2026-12-07 | Zebron owner | Approved 1.7 to 1.10 ("i approve") |

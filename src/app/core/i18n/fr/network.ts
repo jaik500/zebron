@@ -310,4 +310,5 @@ export const FR_NETWORK: Readonly<Record<string, string>> = {
   'Is this your company? Claim its page': 'C’est votre entreprise ? Revendiquez sa page',
   'Is this your company?': 'C’est votre entreprise ?',
   'Apply to bring it onto Zebron': 'Demandez à l’inscrire sur Zebron',
+  'Open RondConnect': 'Ouvrir RondConnect',
 };

@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.38
+version: 1.39
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -469,7 +469,9 @@ Zebron n’est pas le prestataire : contactez-le directement pour son service.
   dans le menu Zebron. iPhone/iPad : Safari → **Partager → Sur l’écran
   d’accueil**.
 - Sur téléphone, la barre du bas propose **Retour**, **Suivant**, **Accueil**,
-  **Actualiser** et **⋯** (partager, pays, langue). Une fois connecté, sur
+  **Actualiser** et **⋯** (RondConnect, partager, pays, langue). En dehors de
+  RondConnect, la barre du haut a aussi un bouton **RondConnect** (une icône
+  sur téléphone) qui ouvre le fil RondConnect depuis n’importe quelle page. Une fois connecté, sur
   RondConnect, les offres d’emploi, les pages entreprises et le Marché, elle affiche le
   réseau : **Retour**, **Accueil** (le fil RondConnect), **Réseau**
   (Mon réseau, avec le nombre d’invitations en attente), **Emplois**, **Marché** et **⋯**, dont le menu commence par **Moi** (votre profil) et **Messages** (⋯ est mis en évidence quand vous y êtes, et indique le nombre de conversations non lues). Le menu **⋮** en haut du fil RondConnect propose aussi **Réseau**, **Emplois**, **Entreprises**, **Messages** et **Moi** ; sur ordinateur, **Entreprises** est aussi dans la colonne de gauche, sous **My profile**. La
@@ -574,5 +576,6 @@ sinon ouvrez une demande sur `/support`.
 | 1.36 | 2026-12-14 | Zebron platform team (rédigé avec Claude) | §7 : sur téléphone, Enregistré et un menu ⋮ (Mes articles, Vendre, Enregistré) à côté du titre Marché. Approbation du propriétaire nécessaire |
 | 1.37 | 2026-12-14 | Zebron platform team (rédigé avec Claude) | §12 : barre du bas sur téléphone dans le réseau : le Marché dans la barre, Messages dans le menu ⋯. Approbation du propriétaire nécessaire |
 | 1.38 | 2026-12-14 | Zebron platform team (rédigé avec Claude) | §7 : Vendre remplit un titre générique selon la catégorie. Approbation du propriétaire nécessaire |
+| 1.39 | 2026-12-14 | Zebron platform team (rédigé avec Claude) | §12 : bouton RondConnect dans la barre du haut et dans le menu ⋯ de la barre du bas. Approbation du propriétaire nécessaire |
 | 1.1 | 2026-12-06 | Zebron owner | Approuvé (« Yes, approve them ») |
 | 1.10 | 2026-12-07 | Zebron owner | Approuvé de 1.7 à 1.10 (« i approve ») |
