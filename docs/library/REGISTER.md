@@ -89,6 +89,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-044 | 2026-12-13: company directory by country, claim a company page | `12021e4`, `b36c70d` (production: the commit of these notes) | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-044-2026-12-13.md` |
 | ZEB-PLT-RN-045 | 2026-12-13: faster detail pages, network menus, Companies link, RondConnect header on phones | `05e52d8`, `544ddf5`, `c7c65ed`, `64c8f2e`, `bfa59c1` (production: the commit of these notes) | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-045-2026-12-13.md` |
 | ZEB-PLT-RN-046 | 2026-12-13: Services marketplace (3a), faster lists and pages | `1074f89`, `4268eca`, `57ea6e0` (production: the commit of these notes) | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-046-2026-12-13.md` |
+| ZEB-PLT-RN-047 | 2026-12-13: pages no longer hidden under the top bar | `2f7c50f`, `7174bb8` (production: the commit of these notes) | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-047-2026-12-13.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
