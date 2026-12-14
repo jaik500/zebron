@@ -112,7 +112,7 @@ import {
 import { CommunityModerationService } from '../../services/community-moderation.service';
 import { CommunityScopeService } from '../../services/community-scope.service';
 import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
-import { NetworkNavItem, networkMeItem, networkNavItems } from '../../../../shared/components/app-nav-bar/network-nav';
+import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } from '../../../../shared/components/app-nav-bar/network-nav';
 
 @Component({
   selector: 'app-community-home',
@@ -1535,7 +1535,8 @@ export class CommunityHomeComponent
   networkMenuItems(): NetworkNavItem[] | null {
     const userId = this.currentUserId();
     if (!userId || this.isOrganizationCommunity()) return null;
-    const [, network, jobs, messages] = networkNavItems();
+    const [, network, jobs] = networkNavItems();
+    const messages = networkMessagesItem();
     const companies: NetworkNavItem = { key: 'jobs', label: 'Companies', icon: 'business', url: '/companies' };
     const services: NetworkNavItem = { key: 'jobs', label: 'Services', icon: 'storefront', url: '/services' };
     const market: NetworkNavItem = { key: 'jobs', label: 'Market', icon: 'sell', url: '/market' };

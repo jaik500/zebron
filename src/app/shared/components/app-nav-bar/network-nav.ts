@@ -2,12 +2,12 @@
  * RondConnect navigation on phones and tablets (network plan 1f,
  * docs/PROFESSIONAL-NETWORK-PLAN.md): on the network's own pages the bottom
  * bar (app-nav-bar) swaps Forward, Home and Refresh for four network
- * destinations, keeping Back first and ⋯ last; Me (the member's profile) is
- * the first item of the ⋯ menu. Pure functions, so they are
+ * destinations (Home, Network, Jobs, Market), keeping Back first and ⋯ last;
+ * Me (the member's profile) and Messages are the first items of the ⋯ menu. Pure functions, so they are
  * unit tested (tests/unit/network-nav.test.ts).
  */
 
-export type NetworkDestination = 'home' | 'network' | 'jobs' | 'messages' | 'me';
+export type NetworkDestination = 'home' | 'network' | 'jobs' | 'market' | 'messages' | 'me';
 
 export interface NetworkNavItem {
   key: NetworkDestination;
@@ -25,12 +25,13 @@ function pathOf(url: string): string {
  * Pages that show the network bar: the public RondConnect (/community and
  * everything under it, organization communities live under /partner and
  * keep the usual bar), the job board and company pages. The Community
- * Standards page is public reading and keeps the usual bar.
+ * Standards page is public reading and keeps the usual bar. Market
+ * (/market) is in the bar, so its pages show it too.
  */
 export function isNetworkRoute(url: string): boolean {
   const path = pathOf(url);
   if (path === '/community/standards') return false;
-  return /^\/(community|jobs|companies)(\/|$)/.test(path);
+  return /^\/(community|jobs|companies|market)(\/|$)/.test(path);
 }
 
 /** The four destinations in the bar. */
@@ -39,8 +40,13 @@ export function networkNavItems(): NetworkNavItem[] {
     { key: 'home', label: 'Home', icon: 'home', url: '/community' },
     { key: 'network', label: 'Network', icon: 'group', url: '/community/network' },
     { key: 'jobs', label: 'Jobs', icon: 'work', url: '/jobs' },
-    { key: 'messages', label: 'Messages', icon: 'forum', url: '/community/chat' },
+    { key: 'market', label: 'Market', icon: 'sell', url: '/market' },
   ];
+}
+
+/** Messages, in the ⋯ menu on network pages (with its unread badge). */
+export function networkMessagesItem(): NetworkNavItem {
+  return { key: 'messages', label: 'Messages', icon: 'forum', url: '/community/chat' };
 }
 
 /** Me, the first item of the ⋯ menu on network pages: the signed-in member's profile. */
@@ -54,6 +60,7 @@ export function activeNetworkDestination(url: string, userId: string): NetworkDe
   if (path === '/community' || path.startsWith('/community/post/')) return 'home';
   if (path === '/community/network' || path === '/community/people') return 'network';
   if (/^\/(jobs|companies)(\/|$)/.test(path)) return 'jobs';
+  if (/^\/market(\/|$)/.test(path)) return 'market';
   if (path === '/community/chat') return 'messages';
   if (path === '/community/profile/edit') return 'me';
   if (userId && path === `/community/users/${encodeURIComponent(userId)}`) return 'me';

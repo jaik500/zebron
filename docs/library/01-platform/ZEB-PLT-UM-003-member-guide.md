@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.36
+version: 1.37
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -412,10 +412,11 @@ their service.
   Zebron menu. iPhone/iPad: Safari → **Share → Add to Home Screen**.
 - On phones, the bottom bar has **Back**, **Forward**, **Home**, **Refresh**
   and **⋯** (share, country, language). Signed in, on RondConnect, the job
-  board and company pages it shows the network instead: **Back**, **Home**
-  (the RondConnect feed), **Network** (My network, with the number of
-  invitations waiting), **Jobs**, **Messages** and **⋯**, whose menu starts
-  with **Me** (your profile; ⋯ is highlighted on it). RondConnect's **⋮**
+  board, company pages and Market it shows the network instead: **Back**,
+  **Home** (the RondConnect feed), **Network** (My network, with the number
+  of invitations waiting), **Jobs**, **Market** and **⋯**, whose menu starts
+  with **Me** (your profile) and **Messages** (⋯ is highlighted on them, and
+  shows the number of unread conversations). RondConnect's **⋮**
   menu at the top of the feed has **Network**, **Jobs**, **Companies**,
   **Messages** and **Me** too; on a computer, **Companies** is also in the
   left column under **My profile**. The page you are on is highlighted, and Messages
@@ -514,5 +515,6 @@ ticket at `/support`.
 | 1.34 | 2026-12-14 | Zebron platform team (written with Claude) | §7: Market search (typos, everyday words, suggestions, Sort) and vehicle details and filters. Owner approval needed |
 | 1.35 | 2026-12-14 | Zebron platform team (written with Claude) | §7: sellers' shops, Follow a seller, From sellers you follow, Items for sale on profiles and company pages. Owner approval needed |
 | 1.36 | 2026-12-14 | Zebron platform team (written with Claude) | §7: on phones, Saved and a ⋮ menu (My items, Sell, Saved) beside the Market heading. Owner approval needed |
+| 1.37 | 2026-12-14 | Zebron platform team (written with Claude) | §12: phone bottom bar on network pages: Market in the bar, Messages in the ⋯ menu. Owner approval needed |
 | 1.1 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |
 | 1.10 | 2026-12-07 | Zebron owner | Approved 1.7 to 1.10 ("i approve") |

@@ -15,7 +15,7 @@ import { LocalizationService } from '../../../core/services/localization.service
 import { PwaService } from '../../../core/services/pwa.service';
 import { PageViewOffer, PageViewOption, PageViewOptionsService } from '../../page-view/page-view-options.service';
 import { NetworkBadgesService } from '../../../core/services/network-badges.service';
-import { NetworkDestination, activeNetworkDestination, badgeText, isNetworkRoute, networkMeItem, networkNavItems } from './network-nav';
+import { NetworkDestination, activeNetworkDestination, badgeText, isNetworkRoute, networkMeItem, networkMessagesItem, networkNavItems } from './network-nav';
 
 /** The bar slides away this long after scrolling stops (or the last touch on it). */
 export const NAV_BAR_HIDE_MS = 5000;
@@ -39,7 +39,7 @@ export const NAV_BAR_HIDE_MS = 5000;
  *   reduced transparency, so the icons stay readable.
  * - On RondConnect pages (/community, /jobs, /companies; network-nav.ts),
  *   signed-in members get the network bar instead: Back, Home (the feed),
- *   Network, Jobs, Messages and ⋯ (whose menu starts with Me, their profile), with unread badges the app already
+ *   Network, Jobs, Market and ⋯ (whose menu starts with Me, their profile, and Messages), with unread badges the app already
  *   knows (NetworkBadgesService). It also shows on arriving at such a page.
  * - While it shows, --zb-app-nav-offset on <html> is its height, so
  *   floating buttons (the Help assistant) move up out of its way, and
@@ -104,20 +104,27 @@ export const NAV_BAR_HIDE_MS = 5000;
           <span class="zb-app-nav__label" aria-hidden="true">{{ 'Refresh' | t }}</span>
         </button>
         }
-        @let onMe = activeDestination() === 'me' && networkItems() !== null;
+        @let inMenu = networkItems() !== null && (activeDestination() === 'me' || activeDestination() === 'messages');
+        <!-- Unread messages show on ⋯, since Messages is in its menu. -->
+        @let moreBadge = networkItems() !== null ? badgeFor('messages') : '';
         <button
           type="button"
           class="zb-app-nav__button"
-          [class.zb-app-nav__button--active]="onMe"
+          [class.zb-app-nav__button--active]="inMenu"
           [attr.tabindex]="shown() ? null : -1"
           [matMenuTriggerFor]="moreMenu"
           (menuOpened)="menuOpen.set(true)"
           (menuClosed)="menuClosed()"
-          [attr.aria-label]="'More' | t"
+          [attr.aria-label]="moreBadge ? ('More' | t) + ', ' + moreBadge : ('More' | t)"
           [title]="'More' | t"
           data-testid="app-nav-more"
         >
-          <span class="zb-app-nav__icon" [class.zb-app-nav__pill]="onMe"><mat-icon aria-hidden="true">more_horiz</mat-icon></span>
+          <span class="zb-app-nav__icon" [class.zb-app-nav__pill]="inMenu">
+            <mat-icon aria-hidden="true">more_horiz</mat-icon>
+            @if (moreBadge) {
+              <span class="zb-app-nav__badge" aria-hidden="true">{{ moreBadge }}</span>
+            }
+          </span>
           <span class="zb-app-nav__label" aria-hidden="true">{{ 'More' | t }}</span>
         </button>
       </nav>
@@ -129,10 +136,16 @@ export const NAV_BAR_HIDE_MS = 5000;
             <mat-icon aria-hidden="true">{{ me.icon }}</mat-icon>
             <span>{{ me.label | t }}</span>
           </a>
-          <!-- Market (plan 6a): goods for sale, reached from the network pages. -->
-          <a mat-menu-item routerLink="/market" data-testid="network-nav-market">
-            <mat-icon aria-hidden="true">sell</mat-icon>
-            <span>{{ 'Market' | t }}</span>
+          <!-- Messages (Market took its place in the bar), with the unread badge. -->
+          @let messagesBadge = badgeFor('messages');
+          <a mat-menu-item [routerLink]="messagesItem.url" data-testid="network-nav-messages" [attr.aria-current]="activeDestination() === 'messages' ? 'page' : null">
+            <mat-icon aria-hidden="true">{{ messagesItem.icon }}</mat-icon>
+            <span class="flex w-full items-center gap-2">
+              <span>{{ messagesItem.label | t }}</span>
+              @if (messagesBadge) {
+                <span class="ml-auto rounded-full bg-[#D92D20] px-1.5 text-xs font-semibold leading-5 text-white">{{ messagesBadge }}</span>
+              }
+            </span>
           </a>
         }
         <!-- View choices of the open page (PageViewOptionsService), e.g. Cards / List:
@@ -333,6 +346,7 @@ export class AppNavBarComponent {
     return userId && isNetworkRoute(this.url()) ? networkNavItems() : null;
   });
   /** Me in the ⋯ menu, on the same pages as the network bar. */
+  protected readonly messagesItem = networkMessagesItem();
   protected readonly meItem = computed(() => (this.networkItems() ? networkMeItem(this.userId()) : null));
   protected readonly activeDestination = computed(() => activeNetworkDestination(this.url(), this.userId()));
 

@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.36
+version: 1.37
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -469,9 +469,9 @@ Zebron n’est pas le prestataire : contactez-le directement pour son service.
   d’accueil**.
 - Sur téléphone, la barre du bas propose **Retour**, **Suivant**, **Accueil**,
   **Actualiser** et **⋯** (partager, pays, langue). Une fois connecté, sur
-  RondConnect, les offres d’emploi et les pages entreprises, elle affiche le
+  RondConnect, les offres d’emploi, les pages entreprises et le Marché, elle affiche le
   réseau : **Retour**, **Accueil** (le fil RondConnect), **Réseau**
-  (Mon réseau, avec le nombre d’invitations en attente), **Emplois**, **Messages** et **⋯**, dont le menu commence par **Moi** (votre profil ; ⋯ est mis en évidence quand vous y êtes). Le menu **⋮** en haut du fil RondConnect propose aussi **Réseau**, **Emplois**, **Entreprises**, **Messages** et **Moi** ; sur ordinateur, **Entreprises** est aussi dans la colonne de gauche, sous **My profile**. La
+  (Mon réseau, avec le nombre d’invitations en attente), **Emplois**, **Marché** et **⋯**, dont le menu commence par **Moi** (votre profil) et **Messages** (⋯ est mis en évidence quand vous y êtes, et indique le nombre de conversations non lues). Le menu **⋮** en haut du fil RondConnect propose aussi **Réseau**, **Emplois**, **Entreprises**, **Messages** et **Moi** ; sur ordinateur, **Entreprises** est aussi dans la colonne de gauche, sous **My profile**. La
   page ouverte est mise en évidence, et Messages indique le nombre de
   conversations non lues une fois Messages ouvert.
 - **Hors connexion** : après une visite connectée, Zebron s’ouvre sans
@@ -571,5 +571,6 @@ sinon ouvrez une demande sur `/support`.
 | 1.34 | 2026-12-14 | Zebron platform team (rédigé avec Claude) | §7 : recherche du Marché (fautes, mots courants, suggestions, Trier) et détails et filtres des véhicules. Approbation du propriétaire nécessaire |
 | 1.35 | 2026-12-14 | Zebron platform team (rédigé avec Claude) | §7 : boutiques des vendeurs, suivre un vendeur, Des vendeurs que vous suivez, Articles en vente sur les profils et pages entreprise. Approbation du propriétaire nécessaire |
 | 1.36 | 2026-12-14 | Zebron platform team (rédigé avec Claude) | §7 : sur téléphone, Enregistré et un menu ⋮ (Mes articles, Vendre, Enregistré) à côté du titre Marché. Approbation du propriétaire nécessaire |
+| 1.37 | 2026-12-14 | Zebron platform team (rédigé avec Claude) | §12 : barre du bas sur téléphone dans le réseau : le Marché dans la barre, Messages dans le menu ⋯. Approbation du propriétaire nécessaire |
 | 1.1 | 2026-12-06 | Zebron owner | Approuvé (« Yes, approve them ») |
 | 1.10 | 2026-12-07 | Zebron owner | Approuvé de 1.7 à 1.10 (« i approve ») |
