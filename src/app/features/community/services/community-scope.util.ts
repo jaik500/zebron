@@ -19,12 +19,14 @@ export function communityOrganizationIdFromUrl(url: string | null | undefined): 
 }
 
 /**
- * Extracts a joinable community (network plan 1d) from a public Community URL.
+ * Extracts a joinable community (network plan 1d) or a member-made group
+ * from a public Community URL.
  *
  *   /community/communities/cameroon-entrepreneurs  -> "cameroon-entrepreneurs"
- *   /community/communities, /community             -> null
+ *   /community/groups/douala-alumni?invite=…       -> "douala-alumni"
+ *   /community/communities, /community/groups      -> null
  */
 export function communityGroupIdFromUrl(url: string | null | undefined): string | null {
-  const match = /^\/community\/communities\/([a-z0-9-]{1,64})(?:[/?#]|$)/.exec(url ?? '');
+  const match = /^\/community\/(?:communities|groups)\/([a-z0-9-]{1,64})(?:[/?#]|$)/.exec(url ?? '');
   return match ? match[1] : null;
 }

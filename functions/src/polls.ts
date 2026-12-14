@@ -4,6 +4,7 @@ import { logger } from "firebase-functions";
 import { HttpsError, onCall } from "firebase-functions/v2/https";
 
 import { isPlatformAdministrator } from "./platform-admin-authorization";
+import { groupIdFromScope } from "./member-groups-policy";
 
 /**
  * Shared polls (community posts and live sessions): cast or change a vote.
@@ -132,6 +133,15 @@ async function requireAccess(
   }
 
   const db = getFirestore();
+  // A private group's post (scope "group:<id>"): its members only.
+  const groupId = contextType === "community" ? groupIdFromScope(organizationId) : null;
+  if (groupId) {
+    const member = await db.doc(`communityMembers/${groupId}_${uid}`).get();
+    if (member.get("status") !== "member") {
+      throw new HttpsError("permission-denied", "Only members of this group can vote.");
+    }
+    return;
+  }
   const organizationRef = db.collection("organizations").doc(organizationId);
   const [organization, membership, entitlement] = await Promise.all([
     organizationRef.get(),

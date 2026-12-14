@@ -10,6 +10,7 @@ import {
   onCall,
 } from "firebase-functions/v2/https";
 import {isPlatformAdministrator} from "./platform-admin-authorization";
+import {groupIdFromScope} from "./member-groups-policy";
 
 const db = getFirestore();
 
@@ -77,9 +78,22 @@ export const recordCommunityPostView = onCall(
 
       const post = postSnapshot.data() ?? {};
 
-      // Organization community posts: active members only.
+      // Organization community posts: active members only; private
+      // group posts (scope "group:<id>"): the group's members only.
       const organizationId = post["organizationId"];
-      if (typeof organizationId === "string" && organizationId) {
+      const groupId = groupIdFromScope(organizationId);
+      if (groupId) {
+        const member = await transaction.get(
+          db.collection("communityMembers").doc(`${groupId}_${userId}`),
+        );
+        if (member.get("status") !== "member" &&
+          !(await isPlatformAdministrator(request))) {
+          throw new HttpsError(
+            "permission-denied",
+            "This post belongs to a private group.",
+          );
+        }
+      } else if (typeof organizationId === "string" && organizationId) {
         const [membership, organization] = await Promise.all([
           transaction.get(
             db.collection("organizationMemberships")

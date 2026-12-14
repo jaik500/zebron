@@ -2924,6 +2924,15 @@ export {
   seedCommunities,
 } from "./communities";
 
+// Member-made Groups in RondConnect (communities with kind "group").
+export {
+  adminGroupAction,
+  getGroupAllowance,
+  groupInvite,
+  reportGroup,
+  saveGroup,
+} from "./member-groups";
+
 // Skill endorsements (network plan 1e).
 export {notifyOnSkillEndorsement} from "./skill-endorsements";
 export {acceptPolicies, publishPolicyVersion, setPolicyRequired} from "./policies";
