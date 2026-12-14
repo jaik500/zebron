@@ -21,6 +21,14 @@ import { ServiceListing, ServiceStatus } from './service-listing.model';
 /** How many listings /services loads (3b adds search and paging). */
 export const SERVICES_SHOWN = 60;
 
+export interface ServiceReport {
+  id: string;
+  reason: string;
+  details: string;
+  reporterId: string;
+  createdAt: Date | null;
+}
+
 export interface ListingInput {
   id?: string;
   title: string;
@@ -61,6 +69,7 @@ function fromSnapshot(snapshot: DocumentSnapshot<DocumentData> | QueryDocumentSn
     languages: list(data['languages']),
     portfolio: list(data['portfolio']),
     status: (data['status'] ?? 'paused') as ServiceStatus,
+    reportCount: Number(data['reportCount'] ?? 0),
     createdAt: toDate(data['createdAt']),
     updatedAt: toDate(data['updatedAt']),
   };
@@ -126,6 +135,42 @@ export class ServiceListingService {
 
   async remove(id: string): Promise<void> {
     await this.call({ action: 'delete', id });
+  }
+
+  /** Report this service (signed in): true when it is now hidden until review. */
+  async report(id: string, reason: string, details: string): Promise<boolean> {
+    const call = httpsCallable<Record<string, unknown>, { hidden: boolean }>(firebaseFunctions, 'reportServiceListing');
+    return (await call({ id, reason, details })).data.hidden;
+  }
+
+  // ----- Platform administrators (Admin → Services) -----
+
+  /** Listings with open reports, then hidden ones (two queries, 50 each). */
+  async forReview(): Promise<ServiceListing[]> {
+    const [reported, hidden] = await Promise.all([
+      getDocs(query(this.listings, where('reportCount', '>', 0), orderBy('reportCount', 'desc'), limit(50))),
+      getDocs(query(this.listings, where('status', '==', 'hidden'), limit(50))),
+    ]);
+    const seen = new Set<string>();
+    return [...reported.docs, ...hidden.docs].map(fromSnapshot).filter((l) => !seen.has(l.id) && !!seen.add(l.id));
+  }
+
+  /** A listing's open reports. */
+  async reports(listingId: string): Promise<ServiceReport[]> {
+    const snapshot = await getDocs(
+      query(collection(firestore, 'serviceReports'), where('listingId', '==', listingId), where('status', '==', 'open'), limit(50)),
+    );
+    return snapshot.docs.map((d) => ({
+      id: d.id,
+      reason: String(d.get('reason') ?? ''),
+      details: String(d.get('details') ?? ''),
+      reporterId: String(d.get('reporterId') ?? ''),
+      createdAt: toDate(d.get('createdAt')),
+    }));
+  }
+
+  async moderate(id: string, action: 'hide' | 'restore' | 'dismiss' | 'delete'): Promise<void> {
+    await httpsCallable(firebaseFunctions, 'moderateServiceListing')({ id, action });
   }
 
   private call<T = unknown>(data: Record<string, unknown>) {

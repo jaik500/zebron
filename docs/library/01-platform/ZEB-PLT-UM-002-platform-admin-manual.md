@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.6
+version: 1.7
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -56,7 +56,7 @@ change is recorded in the audit trail.
    (ZEB-OPS-SOP-001).
 4. **Contact Mailbox** (§7).
 5. **Reviews** waiting for the home page (§10), community reports (§11),
-   resource problem reports (§12).
+   resource problem reports (§12), reported services (§11).
 
 **Every week**
 
@@ -238,6 +238,22 @@ approve a review in someone else's name.
 administrators manage the public topics. **Prepare older posts** is safe to
 run again if older public posts disappear after a rules deploy.
 
+**Admin → Services** (/admin/services) for the services marketplace lists
+services members reported and services Zebron has hidden, with how many
+open reports each has and whether the seller is under 18. **Reports** shows
+each report's reason (scam or fraud, inappropriate, safety of a young
+person, spam, something else) and details.
+
+- A service is hidden automatically, until you review it, on its third
+  open report or at once on a **Safety of a young person** report. Buyers
+  no longer see it; the seller sees "Hidden by Zebron" and cannot publish it
+  again.
+- **Restore**: published again, reports closed. **Hide**: hide it yourself.
+  **Dismiss reports**: close the reports and leave it published.
+  **Delete**: deleted for good, reports closed.
+- The seller is not notified; if they contact support, review the service
+  here. Treat young-person safety reports first.
+
 ## 12. Resource listings
 
 **Admin → Resources**:
@@ -410,3 +426,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.4 | 2026-12-07 | Zebron platform team (written with Claude) | §18: Business Operations → Partnerships (templates, generator, agreement records, restricted access) |
 | 1.5 | 2026-12-12 | Zebron platform team (written with Claude) | §9: company pages and Rebuild company pages |
 | 1.6 | 2026-12-14 | Zebron platform team (written with Claude) | Admin → Resources: when a change shows on the public lists |
+| 1.7 | 2026-12-14 | Zebron platform team (written with Claude) | §11: Admin → Services (reported and hidden services) |

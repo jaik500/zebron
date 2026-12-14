@@ -674,6 +674,12 @@ export const routes: Routes = [
         loadComponent: () => import('./features/admin/pages/support/support-queue.component').then((m) => m.SupportQueueComponent),
     },
     {
+        path: 'admin/services',
+        canActivate: [adminGuard],
+        data: { title: 'Admin | Services' },
+        loadComponent: () => import('./features/admin/pages/services/service-admin.component').then((m) => m.ServiceAdminComponent),
+    },
+    {
         path: 'admin/reviews',
         canActivate: [adminGuard],
         data: {

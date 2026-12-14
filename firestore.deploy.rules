@@ -1062,7 +1062,10 @@ allow create: if isAuthenticated()
 && request.resource.data.createdAt == request.time;
 }
 match /serviceListings/{id} {
-allow read: if resource.data.status == "published" || (isAuthenticated() && resource.data.sellerId == request.auth.uid);
+allow read: if resource.data.status == "published" || (isAuthenticated() && resource.data.sellerId == request.auth.uid) || isPlatformAdmin();
+}
+match /serviceReports/{id} {
+allow read: if isPlatformAdmin();
 }
 match /serviceSellers/{uid} {
 allow read: if isAuthenticated() && request.auth.uid == uid;

@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.29
+version: 1.30
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -149,14 +149,18 @@ about the service ready to send.
 - **Payment happens outside Zebron.** Agree on the work, price and dates in
   Messages; Zebron does not hold the money or guarantee the work. Pay in
   stages for larger jobs and never pay everything in advance to someone you
-  do not know. **Report this service** opens the contact page.
+  do not know. **Report this service** (signed in) asks what is wrong;
+  Zebron reviews reported services and hides a service at once when a young
+  person's safety is at risk.
 - **Offer a service:** tap **Offer a service**. The first time, give your
   date of birth and country (never shown; only support can correct them).
   You can sell from **15 in Cameroon** and from **18 elsewhere**. Then fill
   in the title, category, description, where you work, price (FCFA or US
   dollars), delivery time, languages and portfolio links, and **Publish**.
   **My services** lists yours; on your service you can **Edit**, **Pause**,
-  **Publish** again or **Delete**. Up to 20 services.
+  **Publish** again or **Delete**. Up to 20 services. A service marked
+  **Hidden by Zebron** was hidden after reports: buyers cannot see it; to ask
+  for a review, contact Zebron support.
 - **Sellers under 18** offer remote services only, are contacted only
   through Zebron Messages, and their service shows that the seller is under
   18 (not the age). Never share your phone number or address.
@@ -413,5 +417,6 @@ ticket at `/support`.
 | 1.27 | 2026-12-13 | Zebron platform team (written with Claude) | §12: Me moves to the ⋯ menu; network links in RondConnect's ⋮ menu |
 | 1.28 | 2026-12-13 | Zebron platform team (written with Claude) | §12: Companies in RondConnect's left column and ⋮ menu |
 | 1.29 | 2026-12-13 | Zebron platform team (written with Claude) | §7: Services (find a service, offer one, sellers under 18) |
+| 1.30 | 2026-12-14 | Zebron platform team (written with Claude) | §7: reporting a service; Hidden by Zebron |
 | 1.1 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |
 | 1.10 | 2026-12-07 | Zebron owner | Approved 1.7 to 1.10 ("i approve") |

@@ -2837,7 +2837,7 @@ export { deleteChatMessage, forwardChatMessage } from "./chat-message-actions";
 export { getMemberCommunityComments } from "./member-activity";
 export { getFollowCounts } from "./follow-counts";
 export {connectionAction} from "./connections";
-export {serviceListingAction} from "./service-listings";
+export {moderateServiceListing, reportServiceListing, serviceListingAction} from "./service-listings";
 export {recommendationAction} from "./recommendations";
 export {companyFollowCount} from "./company-follows";
 export { getMailAttachmentUrl } from "./mail-attachments";

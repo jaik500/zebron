@@ -21,6 +21,8 @@ export type ServiceMode = typeof SERVICE_MODES[number];
 
 export const SERVICE_CURRENCIES = ["XAF", "USD"] as const;
 export const SERVICE_STATUSES = ["published", "paused"] as const;
+/** Set only by Zebron (reports or an administrator); the seller cannot change it. */
+export const HIDDEN_STATUS = "hidden";
 export type ServiceStatus = typeof SERVICE_STATUSES[number];
 
 export const MAX_LISTINGS_PER_SELLER = 20;
@@ -159,3 +161,22 @@ export function checkListing(
   };
 }
 
+
+/** Statuses: the seller publishes or pauses; Zebron hides (only an administrator restores). */
+export const SERVICE_REPORT_REASONS = ["scam", "inappropriate", "minor-safety", "spam", "other"] as const;
+export type ServiceReportReason = typeof SERVICE_REPORT_REASONS[number];
+
+/** Open reports from different members that hide a listing until review. */
+export const AUTO_HIDE_REPORTS = 3;
+
+/**
+ * Whether a new report hides the listing until an administrator reviews it:
+ * the third open report, or at once for a report about a young person's
+ * safety.
+ * @param {ServiceReportReason} reason The new report's reason.
+ * @param {number} openReports Open reports including the new one.
+ * @return {boolean} True to hide.
+ */
+export function hidesListing(reason: ServiceReportReason, openReports: number): boolean {
+  return reason === "minor-safety" || openReports >= AUTO_HIDE_REPORTS;
+}

@@ -4,6 +4,7 @@ import {
   ageInYears,
   checkListing,
   checkSeller,
+  hidesListing,
   isUnder18,
   minimumSellerAge,
 } from '../../functions/src/service-listings-policy';
@@ -103,5 +104,14 @@ describe('service directory helpers', () => {
     expect(contactMessage({ id: 'x1', title: 'Logo design' }, 'https://zebron.org')).toBe(
       'Hello, I\'m interested in your service "Logo design": https://zebron.org/services/x1',
     );
+  });
+});
+
+describe('service reports', () => {
+  it('hides on the third open report, or at once for a young person\'s safety', () => {
+    expect(hidesListing('scam', 1)).toBe(false);
+    expect(hidesListing('spam', 2)).toBe(false);
+    expect(hidesListing('other', 3)).toBe(true);
+    expect(hidesListing('minor-safety', 1)).toBe(true);
   });
 });

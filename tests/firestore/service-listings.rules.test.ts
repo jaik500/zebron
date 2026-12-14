@@ -66,6 +66,21 @@ describe('Zebron Firestore Security Rules - Service listings', () => {
     await assertFails(getDoc(doc(anon(), 'serviceSellers', SELLER)));
   });
 
+  it('lets platform administrators read hidden listings and reports; no one else reads reports', async () => {
+    const admin = testEnv.authenticatedContext('admin-uid', { zv: 1, zpa: true }).firestore();
+    await testEnv.withSecurityRulesDisabled(async (ctx) => {
+      await setDoc(doc(ctx.firestore(), 'serviceListings', 'hidden'), { ...listing, status: 'hidden' });
+      await setDoc(doc(ctx.firestore(), 'serviceReports', 'hidden_other-uid'), { listingId: 'hidden', reporterId: OTHER, status: 'open' });
+    });
+    await assertFails(getDoc(doc(db(OTHER), 'serviceListings', 'hidden')));
+    await assertSucceeds(getDoc(doc(db(SELLER), 'serviceListings', 'hidden')));
+    await assertFails(getDoc(doc(db(OTHER), 'serviceReports', 'hidden_other-uid')));
+    await assertFails(getDoc(doc(db(SELLER), 'serviceReports', 'hidden_other-uid')));
+    await assertFails(setDoc(doc(db(OTHER), 'serviceReports', 'x_other-uid'), { listingId: 'x', status: 'open' }));
+    await assertSucceeds(getDoc(doc(admin, 'serviceListings', 'hidden')));
+    await assertSucceeds(getDoc(doc(admin, 'serviceReports', 'hidden_other-uid')));
+  });
+
   it('refuses every browser write, even by the seller', async () => {
     await assertFails(setDoc(doc(db(SELLER), 'serviceListings', 'new'), listing));
     await assertFails(setDoc(doc(db(SELLER), 'serviceSellers', SELLER), { birthDate: new Date(2000, 0, 1), country: 'CM' }));

@@ -97,4 +97,23 @@ export const FR_SERVICES: Readonly<Record<string, string>> = {
   'You must be at least 15 to offer services in this country.': 'Vous devez avoir au moins 15 ans pour proposer des services dans ce pays.',
   'You must be at least 18 to offer services in this country.': 'Vous devez avoir au moins 18 ans pour proposer des services dans ce pays.',
   'Sellers under 18 can offer remote services only.': 'Les vendeurs de moins de 18 ans ne peuvent proposer que des services à distance.',
+
+  // Reports
+  'Hidden by Zebron after reports: buyers cannot see it. To ask for a review, contact Zebron support.': 'Masqué par Zebron après des signalements : les acheteurs ne le voient pas. Pour demander un réexamen, contactez le support Zebron.',
+  'Hidden by Zebron': 'Masqué par Zebron',
+  'Thank you. Zebron will review this service.': 'Merci. Zebron va examiner ce service.',
+  'What is wrong?': 'Quel est le problème ?',
+  'Choose a reason': 'Choisissez une raison',
+  'Details (optional)': 'Détails (facultatif)',
+  'Send report': 'Envoyer le signalement',
+  'Scam or fraud': 'Arnaque ou fraude',
+  'Inappropriate or offensive': 'Inapproprié ou choquant',
+  'Safety of a young person': 'Sécurité d’un jeune',
+  'Spam or misleading': 'Spam ou trompeur',
+  'Something else': 'Autre chose',
+  'Sign in to report a service.': 'Connectez-vous pour signaler un service.',
+  'Choose what is wrong.': 'Indiquez le problème.',
+  'You cannot report your own service.': 'Vous ne pouvez pas signaler votre propre service.',
+  'You have already reported this service. Zebron will review it.': 'Vous avez déjà signalé ce service. Zebron va l’examiner.',
+  'Zebron has hidden this service after reports. To ask for a review, contact Zebron support.': 'Zebron a masqué ce service après des signalements. Pour demander un réexamen, contactez le support Zebron.',
 };

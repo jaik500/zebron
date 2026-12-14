@@ -37,8 +37,8 @@ import { ServiceListingService } from './service-listing.service';
                 <span class="block truncate text-xs text-slate-500">{{ 'From {price}' | t: { price: price(listing) } }}</span>
               </a>
               <span class="shrink-0 rounded-full px-2 py-0.5 text-xs font-semibold"
-                [class]="listing.status === 'published' ? 'bg-[#E5F4F4] text-[#035B5B]' : 'bg-amber-100 text-amber-800'">
-                {{ (listing.status === 'published' ? 'Published' : 'Paused') | t }}
+                [class]="listing.status === 'published' ? 'bg-[#E5F4F4] text-[#035B5B]' : listing.status === 'hidden' ? 'bg-red-50 text-red-800' : 'bg-amber-100 text-amber-800'">
+                {{ (listing.status === 'published' ? 'Published' : listing.status === 'hidden' ? 'Hidden by Zebron' : 'Paused') | t }}
               </span>
               <a [routerLink]="['/services', listing.id, 'edit']" [attr.aria-label]="'Edit' | t" [title]="'Edit' | t"
                 class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#B8D1D3] text-[#007979] hover:bg-[#E5F4F4]">

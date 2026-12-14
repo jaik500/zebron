@@ -5,8 +5,13 @@ import {FieldValue, Timestamp, getFirestore} from "firebase-admin/firestore";
 import {HttpsError, onCall} from "firebase-functions/v2/https";
 
 import {personCard} from "./connections-policy";
+import {requirePlatformAdministrator} from "./platform-admin-authorization";
 import {
+  HIDDEN_STATUS,
   MAX_LISTINGS_PER_SELLER,
+  SERVICE_REPORT_REASONS,
+  ServiceReportReason,
+  hidesListing,
   SERVICE_STATUSES,
   ServiceStatus,
   checkListing,
@@ -28,8 +33,11 @@ import {
  *   currency, deliveryDays, languages, portfolio}: create (published, at most
  *   MAX_LISTINGS_PER_SELLER) or update the caller's listing; refreshes the
  *   seller's name, photo and under-18 flag.
- * - status {id, status: published | paused}.
+ * - status {id, status: published | paused}; refused while Zebron has
+ *   hidden the listing (status "hidden").
  * - delete {id}.
+ *
+ * reportServiceListing and moderateServiceListing (below) handle reports.
  *
  * Client: features/services/service-listing.service.ts.
  */
@@ -83,6 +91,9 @@ export const serviceListingAction = onCall({region: REGION}, async (request) => 
   if (action === "status") {
     const status = data.status as ServiceStatus;
     if (!SERVICE_STATUSES.includes(status)) throw new HttpsError("invalid-argument", "Unknown status.");
+    if (current?.get("status") === HIDDEN_STATUS) {
+      throw new HttpsError("failed-precondition", "Zebron has hidden this service after reports. To ask for a review, contact Zebron support.");
+    }
     await ref.update({status, updatedAt: FieldValue.serverTimestamp()});
     return {id: ref.id};
   }
@@ -111,4 +122,85 @@ export const serviceListingAction = onCall({region: REGION}, async (request) => 
     updatedAt: FieldValue.serverTimestamp(),
   }, {merge: true});
   return {id: ref.id};
+});
+
+/**
+ * Report this service (signed-in members, not the seller): one report per
+ * member per listing, serviceReports/{listingId}_{uid}. The listing's
+ * reportCount counts open reports; the third one, or one about a young
+ * person's safety, hides the listing (status "hidden") until a platform
+ * administrator reviews it (hidesListing, service-listings-policy.ts).
+ * Platform administrators read serviceReports (firestore.rules).
+ */
+export const reportServiceListing = onCall({region: REGION}, async (request) => {
+  const uid = request.auth?.uid;
+  if (!uid) throw new HttpsError("unauthenticated", "Sign in to report a service.");
+  const data = (request.data ?? {}) as Record<string, unknown>;
+  const id = data.id;
+  const reason = data.reason as ServiceReportReason;
+  const details = typeof data.details === "string" ? data.details.trim().slice(0, 1000) : "";
+  if (!safeId(id)) throw new HttpsError("invalid-argument", "A service is required.");
+  if (!SERVICE_REPORT_REASONS.includes(reason)) throw new HttpsError("invalid-argument", "Choose what is wrong.");
+
+  const db = getFirestore();
+  const listingRef = db.doc(`serviceListings/${id}`);
+  const reportRef = db.doc(`serviceReports/${id}_${uid}`);
+  return db.runTransaction(async (tx) => {
+    const [listing, existing] = await Promise.all([tx.get(listingRef), tx.get(reportRef)]);
+    if (!listing.exists || listing.get("status") !== "published") {
+      throw new HttpsError("not-found", "This service no longer exists.");
+    }
+    if (listing.get("sellerId") === uid) throw new HttpsError("invalid-argument", "You cannot report your own service.");
+    if (existing.exists && existing.get("status") === "open") {
+      throw new HttpsError("already-exists", "You have already reported this service. Zebron will review it.");
+    }
+    const open = Number(listing.get("reportCount") ?? 0) + 1;
+    const hide = hidesListing(reason, open);
+    tx.set(reportRef, {
+      listingId: id,
+      listingTitle: String(listing.get("title") ?? "").slice(0, 120),
+      sellerId: listing.get("sellerId"),
+      reporterId: uid,
+      reason,
+      details,
+      status: "open",
+      createdAt: FieldValue.serverTimestamp(),
+    });
+    tx.update(listingRef, {
+      reportCount: open,
+      ...(hide ? {status: HIDDEN_STATUS, hiddenAt: FieldValue.serverTimestamp()} : {}),
+    });
+    return {hidden: hide};
+  });
+});
+
+const MODERATION = ["hide", "restore", "dismiss", "delete"] as const;
+type Moderation = typeof MODERATION[number];
+
+/**
+ * Platform administrators (Admin → Services): hide, restore (published
+ * again, reports closed), dismiss (reports closed, status unchanged) or
+ * delete a listing (reports closed as resolved).
+ */
+export const moderateServiceListing = onCall({region: REGION}, async (request) => {
+  await requirePlatformAdministrator(request);
+  const data = (request.data ?? {}) as Record<string, unknown>;
+  const id = data.id;
+  const action = data.action as Moderation;
+  if (!safeId(id) || !MODERATION.includes(action)) throw new HttpsError("invalid-argument", "A service and an action are required.");
+
+  const db = getFirestore();
+  const listingRef = db.doc(`serviceListings/${id}`);
+  const listing = await listingRef.get();
+  if (!listing.exists) throw new HttpsError("not-found", "This service no longer exists.");
+  const reports = await db.collection("serviceReports").where("listingId", "==", id).where("status", "==", "open").get();
+  const batch = db.batch();
+  const closed = {status: action === "delete" || action === "hide" ? "resolved" : "dismissed", closedBy: request.auth?.uid, closedAt: FieldValue.serverTimestamp()};
+  if (action !== "hide") reports.docs.forEach((report) => batch.update(report.ref, closed));
+  if (action === "delete") batch.delete(listingRef);
+  if (action === "hide") batch.update(listingRef, {status: HIDDEN_STATUS, hiddenAt: FieldValue.serverTimestamp()});
+  if (action === "restore") batch.update(listingRef, {status: "published", reportCount: 0, hiddenAt: FieldValue.delete()});
+  if (action === "dismiss") batch.update(listingRef, {reportCount: 0});
+  await batch.commit();
+  return {id};
 });

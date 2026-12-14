@@ -8,7 +8,8 @@ import { formatMoney } from '../../core/country/money';
  */
 
 export type ServiceMode = 'remote' | 'onsite' | 'both';
-export type ServiceStatus = 'published' | 'paused';
+/** hidden: set by Zebron (reports or an administrator); only an administrator restores it. */
+export type ServiceStatus = 'published' | 'paused' | 'hidden';
 
 export interface ServiceListing {
   id: string;
@@ -28,6 +29,8 @@ export interface ServiceListing {
   languages: string[];
   portfolio: string[];
   status: ServiceStatus;
+  /** Open reports (reportServiceListing). */
+  reportCount: number;
   createdAt: Date | null;
   updatedAt: Date | null;
 }
@@ -75,4 +78,17 @@ export function contactMessage(listing: Pick<ServiceListing, 'id' | 'title'>, or
  */
 export function countryFirst<T extends Pick<ServiceListing, 'country'>>(listings: readonly T[], country: string): T[] {
   return [...listings.filter((l) => l.country === country), ...listings.filter((l) => l.country !== country)];
+}
+
+/** Report reasons (keep in step with SERVICE_REPORT_REASONS in functions/src/service-listings-policy.ts). */
+export const SERVICE_REPORT_REASONS: readonly { key: string; label: string }[] = [
+  { key: 'scam', label: 'Scam or fraud' },
+  { key: 'inappropriate', label: 'Inappropriate or offensive' },
+  { key: 'minor-safety', label: 'Safety of a young person' },
+  { key: 'spam', label: 'Spam or misleading' },
+  { key: 'other', label: 'Something else' },
+];
+
+export function reportReasonLabel(key: string): string {
+  return SERVICE_REPORT_REASONS.find((reason) => reason.key === key)?.label ?? key;
 }

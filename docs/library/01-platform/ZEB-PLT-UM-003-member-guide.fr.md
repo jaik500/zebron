@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.29
+version: 1.30
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -167,7 +167,9 @@ Messages avec le vendeur et un premier message sur le service prêt à envoyer.
   travail, le prix et les dates dans Messages ; Zebron ne garde pas l’argent
   et ne garantit pas le travail. Payez par étapes pour les gros travaux et ne
   payez jamais tout à l’avance à quelqu’un que vous ne connaissez pas.
-  **Signaler ce service** ouvre la page de contact.
+  **Signaler ce service** (connecté) demande quel est le problème ; Zebron
+  examine les services signalés et masque aussitôt un service quand la
+  sécurité d’un jeune est en jeu.
 - **Proposer un service :** touchez **Proposer un service**. La première
   fois, indiquez votre date de naissance et votre pays (jamais affichés ;
   seul le support peut les corriger). Vous pouvez vendre dès **15 ans au
@@ -176,7 +178,9 @@ Messages avec le vendeur et un premier message sur le service prêt à envoyer.
   US), le délai, les langues et les liens de portfolio, puis **Publier**.
   **Mes services** liste les vôtres ; sur votre service, vous pouvez
   **Modifier**, **Mettre en pause**, **Publier** à nouveau ou **Supprimer**.
-  20 services au maximum.
+  20 services au maximum. Un service marqué **Masqué par Zebron** a été
+  masqué après des signalements : les acheteurs ne le voient pas ; pour
+  demander un réexamen, contactez le support Zebron.
 - **Les vendeurs de moins de 18 ans** ne proposent que des services à
   distance, ne sont contactés que via Messages de Zebron, et leur service
   indique que le vendeur a moins de 18 ans (pas son âge). Ne partagez jamais
@@ -456,5 +460,6 @@ sinon ouvrez une demande sur `/support`.
 | 1.27 | 2026-12-13 | Zebron platform team (rédigé avec Claude) | §12 : Moi passe dans le menu ⋯ ; liens du réseau dans le menu ⋮ de RondConnect |
 | 1.28 | 2026-12-13 | Zebron platform team (rédigé avec Claude) | §12 : Entreprises dans la colonne de gauche et le menu ⋮ de RondConnect |
 | 1.29 | 2026-12-13 | Zebron platform team (rédigé avec Claude) | §7 : Services (trouver un service, en proposer un, vendeurs de moins de 18 ans) |
+| 1.30 | 2026-12-14 | Zebron platform team (rédigé avec Claude) | §7 : signaler un service ; Masqué par Zebron |
 | 1.1 | 2026-12-06 | Zebron owner | Approuvé (« Yes, approve them ») |
 | 1.10 | 2026-12-07 | Zebron owner | Approuvé de 1.7 à 1.10 (« i approve ») |
