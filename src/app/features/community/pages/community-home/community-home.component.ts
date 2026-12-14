@@ -1507,7 +1507,7 @@ export class CommunityHomeComponent
 
   /**
    * The phone network bar's destinations, in the header's ⋮ menu: Network,
-   * Jobs, Companies, Messages and Me (Home is this page). Public feed,
+   * Jobs, Companies, Services, Messages and Me (Home is this page). Public feed,
    * signed in only.
    */
   networkMenuItems(): NetworkNavItem[] | null {
@@ -1515,7 +1515,8 @@ export class CommunityHomeComponent
     if (!userId || this.isOrganizationCommunity()) return null;
     const [, network, jobs, messages] = networkNavItems();
     const companies: NetworkNavItem = { key: 'jobs', label: 'Companies', icon: 'business', url: '/companies' };
-    return [network, jobs, companies, messages, networkMeItem(userId)];
+    const services: NetworkNavItem = { key: 'jobs', label: 'Services', icon: 'storefront', url: '/services' };
+    return [network, jobs, companies, services, messages, networkMeItem(userId)];
   }
 
   currentUserId(): string | null {

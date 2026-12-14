@@ -187,6 +187,10 @@ security.
   member); `companyStats/{slug}.followers`: read by all, written only by
   `companyFollowCount`. Posts made as a company carry
   `communityPosts.company` = {id, name, slug, logoUrl}
+- `serviceListings/{id}`: services marketplace (/services, plan 3a); read
+  by all when published, by the seller always; `serviceSellers/{uid}`: the
+  seller's birth date and country (seller only). Both written only by
+  `serviceListingAction`
 - `organizations/{id}` (+ applications, announcements, auditLogs,
   knowledgeArticles, inboundMessages, sentMessages, mailboxes, mailboxUsage,
   contract, stats, groups, trainingGroups)
@@ -252,7 +256,9 @@ role on the server (`requirePlatformAdministrator` and similar helpers).
   deleteChatMessage and forwardChatMessage (`chat-message-actions.ts`);
   connections: connectionAction (`connections.ts`); written
   recommendations: recommendationAction (`recommendations.ts`); company
-  followers: companyFollowCount (trigger, `company-follows.ts`)
+  followers: companyFollowCount (trigger, `company-follows.ts`); services
+  marketplace: serviceListingAction (`service-listings.ts`; sellers 15+ in
+  Cameroon, 18+ elsewhere; under 18 remote only)
 - **AI tools:** aiAssist, draftTopicContent (platform admins; monthly and
   daily limits in settings)
 - **Jobs:** syncUsajobsJobs, triggerUsajobsSync, verifyUsajobsCredentials (callable, platform admins; Admin → Jobs → ⋮ → Job providers). USAJOBS imports only IT, healthcare, finance/accounting and management series (one search per field, `usajobs-sectors.ts`) at entry, mid or senior level (`usajobs-levels.ts`: no executive pay plans, no GS-15-only, no director/chief titles); listings that stop qualifying are closed on the next sync

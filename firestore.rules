@@ -1545,6 +1545,13 @@ service cloud.firestore {
         && followId == request.auth.uid + "_" + request.resource.data.slug
         && request.resource.data.createdAt == request.time;
     }
+    // Services marketplace (plan 3a): written only by serviceListingAction.
+    match /serviceListings/{id} {
+      allow read: if resource.data.status == "published" || (isAuthenticated() && resource.data.sellerId == request.auth.uid);
+    }
+    match /serviceSellers/{uid} {
+      allow read: if isAuthenticated() && request.auth.uid == uid;
+    }
     match /companyStats/{slug} {
       allow read: if true;
     }

@@ -1,4 +1,4 @@
-import { Injectable, inject } from '@angular/core';
+import { Injectable, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { MatDialog } from '@angular/material/dialog';
 import { HotToastService } from '@ngxpert/hot-toast';
@@ -26,6 +26,13 @@ import { OrganizationMessagingService, callableMessage } from './organization-me
  */
 @Injectable({ providedIn: 'root' })
 export class NewChatService {
+  /**
+   * Text to put in the message box of the next conversation opened (not
+   * sent): /community/chat?to=…&text=… from a service listing's Contact.
+   * The chat window takes it once and clears it.
+   */
+  readonly pendingDraft = signal('');
+
   private readonly dialog = inject(MatDialog);
   private readonly store = inject(ChatStore);
   private readonly router = inject(Router);

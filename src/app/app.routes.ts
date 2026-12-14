@@ -428,6 +428,38 @@ export const routes: Routes = [
         loadComponent: () => import('./features/companies/company-page.component').then((m) => m.CompanyPageComponent),
     },
     // -----------------------------------------------------
+    // SERVICES MARKETPLACE (network plan phase 3a)
+    // -----------------------------------------------------
+    {
+        path: 'services',
+        pathMatch: 'full',
+        data: { title: 'Zebron | Services', header: 'Services' },
+        loadComponent: () => import('./features/services/services.component').then((m) => m.ServicesComponent),
+    },
+    {
+        path: 'services/mine',
+        canActivate: [authGuard],
+        data: { title: 'Zebron | My services', header: 'Services' },
+        loadComponent: () => import('./features/services/my-services.component').then((m) => m.MyServicesComponent),
+    },
+    {
+        path: 'services/new',
+        canActivate: [authGuard],
+        data: { title: 'Zebron | Offer a service', header: 'Services' },
+        loadComponent: () => import('./features/services/service-form.component').then((m) => m.ServiceFormComponent),
+    },
+    {
+        path: 'services/:id/edit',
+        canActivate: [authGuard],
+        data: { title: 'Zebron | Edit service', header: 'Services' },
+        loadComponent: () => import('./features/services/service-form.component').then((m) => m.ServiceFormComponent),
+    },
+    {
+        path: 'services/:id',
+        data: { title: 'Zebron | Service', header: 'Services' },
+        loadComponent: () => import('./features/services/service-detail.component').then((m) => m.ServiceDetailComponent),
+    },
+    // -----------------------------------------------------
     // CONTACT
     // -----------------------------------------------------
     {

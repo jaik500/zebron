@@ -8,6 +8,7 @@ import {
   OnDestroy,
   output,
   signal,
+  untracked,
   ViewChild,
 } from '@angular/core';
 
@@ -1508,6 +1509,16 @@ export class ChatWindowComponent
 
 
   constructor() {
+    // A first message prepared by /community/chat?text= (service Contact).
+    effect(() => {
+      const draft = this.newChat.pendingDraft();
+      if (!draft || !this.store.activeConversationId()) return;
+      untracked(() => {
+        if (!this.messageContent().trim()) this.messageContent.set(draft);
+        this.newChat.pendingDraft.set('');
+      });
+    });
+
     effect(() => {
       this.store.messages();
 

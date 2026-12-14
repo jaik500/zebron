@@ -234,6 +234,23 @@ import { CommunityScopeService } from '../../services/community-scope.service';
                 {{ 'Companies' | t }}
               </span>
             </a>
+            <!-- SERVICES: the services marketplace (/services, plan 3a) -->
+            <a
+              mat-button
+              class="!w-full !justify-start
+                     !rounded-xl
+                     !text-[#032D42]
+                     hover:!bg-[#E5F4F4]
+                     hover:!text-[#007979]"
+              routerLink="/services"
+              routerLinkActive="!bg-[#E5F4F4] !text-[#007979]"
+              data-testid="sidebar-services"
+            >
+              <mat-icon>storefront</mat-icon>
+              <span class="ml-2">
+                {{ 'Services' | t }}
+              </span>
+            </a>
           }
 
         </div>

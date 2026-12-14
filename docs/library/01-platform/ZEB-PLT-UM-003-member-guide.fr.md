@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.28
+version: 1.29
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -153,6 +153,36 @@ la **flèche** d’une carte pour l’ouvrir.
   ses **Publications** : les 10 dernières publiées au nom de l’entreprise par
   ses administrateurs. Ces publications apparaissent pour tous dans le fil
   RondConnect, avec le logo et le nom de l’entreprise.
+
+### Services
+
+**Services** (zebron.org/services ; aussi dans la colonne de gauche et le
+menu ⋮ de RondConnect, et en bas de chaque page) liste les services proposés
+par les membres : logiciel, design, marketing, rédaction, soutien scolaire,
+métiers du bâtiment et plus, ceux de votre pays d’abord. Touchez une
+catégorie pour affiner, puis un service pour l’ouvrir. **Contacter** ouvre
+Messages avec le vendeur et un premier message sur le service prêt à envoyer.
+
+- **Le paiement se fait en dehors de Zebron.** Mettez-vous d’accord sur le
+  travail, le prix et les dates dans Messages ; Zebron ne garde pas l’argent
+  et ne garantit pas le travail. Payez par étapes pour les gros travaux et ne
+  payez jamais tout à l’avance à quelqu’un que vous ne connaissez pas.
+  **Signaler ce service** ouvre la page de contact.
+- **Proposer un service :** touchez **Proposer un service**. La première
+  fois, indiquez votre date de naissance et votre pays (jamais affichés ;
+  seul le support peut les corriger). Vous pouvez vendre dès **15 ans au
+  Cameroun** et dès **18 ans ailleurs**. Remplissez ensuite le titre, la
+  catégorie, la description, où vous travaillez, le prix (FCFA ou dollars
+  US), le délai, les langues et les liens de portfolio, puis **Publier**.
+  **Mes services** liste les vôtres ; sur votre service, vous pouvez
+  **Modifier**, **Mettre en pause**, **Publier** à nouveau ou **Supprimer**.
+  20 services au maximum.
+- **Les vendeurs de moins de 18 ans** ne proposent que des services à
+  distance, ne sont contactés que via Messages de Zebron, et leur service
+  indique que le vendeur a moins de 18 ans (pas son âge). Ne partagez jamais
+  votre numéro de téléphone ni votre adresse.
+- Pas encore : recherche et filtres, demandes de service, forfaits, avis et
+  paiement via Zebron.
 
 ## 8. Apprentissage
 
@@ -425,5 +455,6 @@ sinon ouvrez une demande sur `/support`.
 | 1.26 | 2026-12-13 | Zebron platform team (rédigé avec Claude) | §7 : les offres s’ouvrent tout de suite ; barre de chargement |
 | 1.27 | 2026-12-13 | Zebron platform team (rédigé avec Claude) | §12 : Moi passe dans le menu ⋯ ; liens du réseau dans le menu ⋮ de RondConnect |
 | 1.28 | 2026-12-13 | Zebron platform team (rédigé avec Claude) | §12 : Entreprises dans la colonne de gauche et le menu ⋮ de RondConnect |
+| 1.29 | 2026-12-13 | Zebron platform team (rédigé avec Claude) | §7 : Services (trouver un service, en proposer un, vendeurs de moins de 18 ans) |
 | 1.1 | 2026-12-06 | Zebron owner | Approuvé (« Yes, approve them ») |
 | 1.10 | 2026-12-07 | Zebron owner | Approuvé de 1.7 à 1.10 (« i approve ») |

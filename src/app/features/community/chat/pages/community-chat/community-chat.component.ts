@@ -138,11 +138,16 @@ export class CommunityChatComponent
     await this.chatStore
       .loadConversations();
 
-    // /community/chat?to={userId}: a member's Message button.
+    // /community/chat?to={userId}: a member's Message button; &text= puts a
+    // first message in the box (a service listing's Contact), not sent.
     const to = this.route.snapshot.queryParamMap.get('to');
+    const text = (this.route.snapshot.queryParamMap.get('text') ?? '').slice(0, 1000);
     if (to && /^[A-Za-z0-9_-]{1,128}$/.test(to)) {
+      this.newChat.pendingDraft.set(text);
       await this.router.navigate([], { relativeTo: this.route, queryParams: {}, replaceUrl: true });
       await this.newChat.withUser(to);
+      // Not used (the member could not be reached): do not carry it to another chat.
+      setTimeout(() => this.newChat.pendingDraft.set(''), 3000);
     }
   }
 

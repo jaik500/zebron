@@ -155,7 +155,7 @@ are.
 
 Its own application (domain `services`).
 
-- [ ] **3a Service listings.** Seller (profile, optionally a company),
+- [x] **3a Service listings.** Seller (profile, optionally a company),
       title, category and subcategory, description, country, city, remote
       or on site, starting price and currency (XAF first), delivery time,
       portfolio items, languages, status. Categories: software development,
