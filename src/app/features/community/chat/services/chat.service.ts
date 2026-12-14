@@ -52,6 +52,7 @@ import {
   ChatMessageStatus,
   ChatMessageType,
   SendChatMessageInput,
+  normalizeChatItem,
 } from '../models/chat-message.model';
 
 import {
@@ -283,6 +284,7 @@ async getConversations(
     .map((document) => ({
       id: document.id,
       ...document.data(),
+      item: normalizeChatItem(document.data()['item']),
     }) as ChatConversation);
 }
 
@@ -315,6 +317,7 @@ async getConversations(
     return {
       id: snapshot.id,
       ...snapshot.data(),
+      item: normalizeChatItem(snapshot.data()['item']),
     } as ChatConversation;
   }
 
@@ -413,6 +416,7 @@ async getConversations(
     return {
       id: conversation.id,
       ...conversation.data(),
+      item: normalizeChatItem(conversation.data()['item']),
     } as ChatConversation;
   }
 
@@ -569,6 +573,7 @@ const conversationData = {
     return {
       id: conversation.id,
       ...conversation.data(),
+      item: normalizeChatItem(conversation.data()['item']),
     } as ChatConversation;
   }
 
@@ -903,6 +908,8 @@ async sendMessage(
     );
   }
 
+  const item = normalizeChatItem(input.item);
+
   const conversationRef =
     this.conversationDocument(
       conversationId,
@@ -1071,6 +1078,9 @@ async sendMessage(
         readBy: [
           senderId,
         ],
+
+        // The Market item it is about (a copy: no reads to show it).
+        ...(item ? { item } : {}),
       };
 
       const lastMessage =
@@ -1100,6 +1110,9 @@ async sendMessage(
             serverTimestamp(),
 
           unreadCounts,
+
+          // "About this item" bar and the list thumbnail: the latest item.
+          ...(item ? { item } : {}),
         },
       );
     },
@@ -1630,6 +1643,11 @@ async markMessageAsRead(
       hiddenFor:
         this.normalizeReadBy(
           data['hiddenFor'],
+        ),
+
+      item:
+        normalizeChatItem(
+          data['item'],
         ),
     };
   }

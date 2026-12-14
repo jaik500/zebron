@@ -26,6 +26,7 @@ import {
   ChatAttachment,
   ChatMessage,
   ChatMessageType,
+  ChatItemRef,
 } from '../models/chat-message.model';
 
 import {
@@ -480,6 +481,7 @@ export const ChatStore = signalStore(
 
       async sendMessage(
         content: string,
+        item: ChatItemRef | null = null,
       ): Promise<string | null> {
         const user = authService.user();
         const conversation = store.activeConversation();
@@ -515,10 +517,22 @@ export const ChatStore = signalStore(
             content: text,
             type: 'text',
             attachment: null,
+            item,
           });
 
           patchState(store, {
             sending: false,
+            // The "About this item" bar shows it at once (the list is read once).
+            ...(item
+              ? {
+                  conversations: store.conversations().map((c) =>
+                    c.id === conversation.id ? { ...c, item } : c,
+                  ),
+                  activeConversation: store.activeConversation()?.id === conversation.id
+                    ? { ...conversation, item }
+                    : store.activeConversation(),
+                }
+              : {}),
           });
 
           logger.info(

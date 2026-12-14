@@ -9,6 +9,7 @@ import {
 import { MatIconModule } from '@angular/material/icon';
 import { ActivatedRoute, Router } from '@angular/router';
 import { NewChatService } from '../../services/new-chat.service';
+import { ChatItemHandoffService } from '../../services/chat-item-handoff.service';
 import { CommunityScopeService } from '../../../services/community-scope.service';
 
 import {
@@ -132,6 +133,7 @@ export class CommunityChatComponent
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly newChat = inject(NewChatService);
+  private readonly itemHandoff = inject(ChatItemHandoffService);
   protected readonly organizationScope = !!inject(CommunityScopeService).organizationId();
 
   async ngOnInit(): Promise<void> {
@@ -152,6 +154,7 @@ export class CommunityChatComponent
       setTimeout(() => {
         this.newChat.pendingDraft.set('');
         this.newChat.pendingSend.set(false);
+        this.itemHandoff.pendingItem.set(null);
       }, 3000);
     }
   }

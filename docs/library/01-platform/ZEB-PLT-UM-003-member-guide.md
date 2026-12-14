@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.32
+version: 1.33
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -184,6 +184,10 @@ price range, **Brand new** or **Used**, and **Delivery possible**.
   that question to the seller in Messages at once; **Message** puts a first
   message in the box; **Make an offer** sends "Would you take … ?" with your
   amount. The heart saves it under **Saved**; **WhatsApp** shares it.
+  In Messages these messages carry a **card of the item** (photo, title,
+  price; tap it to open the item), the chat shows **About this item** at
+  the top, and the conversation list shows the item under the person's
+  name. The seller can tap **Mark as sold** there.
 - **Zebron takes no payment and does not deliver.** Meet in a busy public
   place, check the item before you pay, and never send Mobile Money or a
   deposit before you have seen it. Zebron never asks you for payment.
@@ -482,5 +486,6 @@ ticket at `/support`.
 | 1.30 | 2026-12-14 | Zebron platform team (written with Claude) | §7: reporting a service; Hidden by Zebron |
 | 1.31 | 2026-12-14 | Zebron platform team (written with Claude) | §7: Market (browse, item page, sell, My items, Saved, safety, prohibited items, 18 or older) |
 | 1.32 | 2026-12-14 | Zebron platform team (written with Claude) | §9: Groups (create, Public or Private, join, invite, report); Communities in the left column. Owner approval needed |
+| 1.33 | 2026-12-14 | Zebron platform team (written with Claude) | §7: Market messages show the item (card, About this item, Mark as sold in the chat). Owner approval needed |
 | 1.1 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |
 | 1.10 | 2026-12-07 | Zebron owner | Approved 1.7 to 1.10 ("i approve") |

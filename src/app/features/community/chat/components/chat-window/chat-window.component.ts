@@ -5,6 +5,7 @@ import {
   effect,
   HostListener,
   inject,
+  Injector,
   OnDestroy,
   output,
   signal,
@@ -13,6 +14,9 @@ import {
 } from '@angular/core';
 
 import { FormsModule } from '@angular/forms';
+import { RouterLink } from '@angular/router';
+import { formatMoney } from '../../../../../core/country/money';
+import { I18nService } from '../../../../../core/i18n/i18n.service';
 
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -23,6 +27,7 @@ import { ChatCallService } from '../../services/chat-call.service';
 import {
   ChatMessage,
   ChatMessageType,
+  ChatItemRef,
 } from '../../models/chat-message.model';
 
 import {
@@ -44,6 +49,7 @@ import { MatDialog } from '@angular/material/dialog';
 import { HotToastService } from '@ngxpert/hot-toast';
 import { ChatPrivacyService } from '../../services/chat-privacy.service';
 import { NewChatService } from '../../services/new-chat.service';
+import { ChatItemHandoffService } from '../../services/chat-item-handoff.service';
 import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-dialog.component';
 import { MatMenuTrigger } from '@angular/material/menu';
 import {
@@ -55,6 +61,7 @@ import {
   standalone: true,
   imports: [
     FormsModule,
+    RouterLink,
     MatButtonModule,
     MatIconModule,
     MatMenuModule, MatFormFieldModule, MatInputModule],
@@ -213,6 +220,35 @@ import {
             </button>
           </mat-menu>
         </header>
+
+        <!-- About this item: the Market item of the latest message sent from an item. -->
+        @if (store.activeConversation()?.item; as item) {
+          <div class="flex shrink-0 items-center gap-3 border-b border-[#007979]/15 bg-white px-3 py-2 sm:px-4">
+            <a [routerLink]="['/market', item.id]" class="flex min-w-0 flex-1 items-center gap-3 no-underline">
+              @if (item.photoUrl) {
+                <img [src]="item.photoUrl" alt="" class="h-10 w-10 shrink-0 rounded-md object-cover" />
+              } @else {
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-slate-100 text-slate-500">
+                  <mat-icon aria-hidden="true">storefront</mat-icon>
+                </span>
+              }
+              <span class="min-w-0">
+                <span class="block text-[11px] font-semibold uppercase tracking-wide text-slate-500">About this item</span>
+                <span class="block truncate text-sm font-semibold text-slate-900">{{ item.title }}</span>
+                @if (itemPrice(item); as price) {
+                  <span class="block text-xs text-[#007979]">{{ price }}</span>
+                }
+              </span>
+            </a>
+            @if (isCurrentUser(item.sellerId)) {
+              <button mat-stroked-button type="button" class="!shrink-0 !rounded-full !text-xs" [disabled]="markingSold()" (click)="markItemSold(item)">
+                Mark as sold
+              </button>
+            } @else {
+              <a mat-stroked-button [routerLink]="['/market', item.id]" class="!shrink-0 !rounded-full !text-xs">View item</a>
+            }
+          </div>
+        }
 
 
         <!-- =====================================================
@@ -711,6 +747,30 @@ import {
                     }
 
 
+                    <!-- The Market item the message is about. -->
+                    @if (message.item && message.status !== 'deleted') {
+                      <a
+                        [routerLink]="['/market', message.item.id]"
+                        class="mb-1.5 flex max-w-[260px] items-center gap-2 rounded-lg bg-white/90 p-1.5 text-slate-900 no-underline ring-1 ring-black/10 hover:bg-white"
+                        [attr.aria-label]="'Market item: ' + message.item.title"
+                      >
+                        @if (message.item.photoUrl) {
+                          <img [src]="message.item.photoUrl" alt="" loading="lazy" class="h-12 w-12 shrink-0 rounded-md object-cover" />
+                        } @else {
+                          <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-md bg-slate-100 text-slate-500">
+                            <mat-icon aria-hidden="true">storefront</mat-icon>
+                          </span>
+                        }
+                        <span class="min-w-0">
+                          <span class="block truncate text-[13px] font-semibold leading-4">{{ message.item.title }}</span>
+                          @if (itemPrice(message.item); as price) {
+                            <span class="block text-xs text-[#007979]">{{ price }}</span>
+                          }
+                          <span class="block text-[11px] text-slate-500">Market · View item</span>
+                        </span>
+                      </a>
+                    }
+
                     <!-- =================================================
                          TEXT CONTENT
                          ================================================= -->
@@ -824,6 +884,16 @@ import {
           class="shrink-0 border-t border-[#007979]/15 bg-[#E8F4F4] px-2 py-2 sm:p-3"
           (submit)="sendMessage($event)"
         >
+
+          @if (draftItem(); as item) {
+            <div class="mx-auto mb-2 flex max-w-3xl items-center gap-2 rounded-lg bg-white px-2 py-1.5 text-xs text-slate-700 ring-1 ring-[#007979]/20">
+              <mat-icon class="!h-4 !w-4 !text-[16px] text-[#007979]" aria-hidden="true">storefront</mat-icon>
+              <span class="min-w-0 flex-1 truncate">About: <strong>{{ item.title }}</strong></span>
+              <button type="button" class="flex h-6 w-6 items-center justify-center rounded-full hover:bg-slate-100" aria-label="Don't attach the item" (click)="draftItem.set(null)">
+                <mat-icon class="!h-4 !w-4 !text-[16px]" aria-hidden="true">close</mat-icon>
+              </button>
+            </div>
+          }
 
           @if (
             store.messagesError()
@@ -1377,6 +1447,10 @@ export class ChatWindowComponent
   readonly messageContent =
     signal('');
 
+  /** The Market item the next message from the box is about (Market's Message). */
+  readonly draftItem =
+    signal<ChatItemRef | null>(null);
+
 
   readonly showEmojiPicker =
     signal(false);
@@ -1516,12 +1590,16 @@ export class ChatWindowComponent
       if (!draft || !this.store.activeConversationId()) return;
       untracked(() => {
         const send = this.newChat.pendingSend();
+        const item = this.itemHandoff.pendingItem();
         this.newChat.pendingDraft.set('');
         this.newChat.pendingSend.set(false);
+        this.itemHandoff.pendingItem.set(null);
         if (send) {
-          void this.store.sendMessage(draft);
+          void this.store.sendMessage(draft, item);
         } else if (!this.messageContent().trim()) {
           this.messageContent.set(draft);
+          // Market's Message: the item goes with the first message sent from the box.
+          this.draftItem.set(item);
         }
       });
     });
@@ -1694,6 +1772,32 @@ export class ChatWindowComponent
 
   protected readonly privacy = inject(ChatPrivacyService);
   private readonly newChat = inject(NewChatService);
+  private readonly itemHandoff = inject(ChatItemHandoffService);
+  private readonly i18n = inject(I18nService);
+  private readonly injector = inject(Injector);
+
+  /** The seller pressed Mark as sold in the "About this item" bar. */
+  readonly markingSold = signal(false);
+
+  /** "FCFA 15,000", or '' with no price. */
+  itemPrice(item: ChatItemRef): string {
+    return item.price > 0 && item.currency ? formatMoney(item.price, item.currency, this.i18n.language()) : '';
+  }
+
+  /** The seller closes the deal from the chat (Market loads only when used). */
+  async markItemSold(item: ChatItemRef): Promise<void> {
+    if (this.markingSold()) return;
+    this.markingSold.set(true);
+    try {
+      const { MarketService } = await import('../../../../market/market.service');
+      await this.injector.get(MarketService).setStatus(item.id, 'sold');
+      this.toaster.success('Marked as sold.');
+    } catch {
+      this.toaster.error('The item could not be marked as sold. Open it and try again.');
+    } finally {
+      this.markingSold.set(false);
+    }
+  }
   private readonly settingsDialog = inject(MatDialog);
   private readonly toaster = inject(HotToastService);
   private readonly loadPrivacy = void this.privacy.load();
@@ -2019,10 +2123,12 @@ export class ChatWindowComponent
     const messageId =
       await this.store.sendMessage(
         content,
+        this.draftItem(),
       );
 
     if (messageId) {
       this.messageContent.set('');
+      this.draftItem.set(null);
 
       this.resetCursor();
     }

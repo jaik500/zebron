@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.32
+version: 1.33
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -207,7 +207,11 @@ pays**. Cherchez avec des mots, touchez une catégorie, et utilisez
   disponible ?** envoie aussitôt cette question au vendeur dans Messages ;
   **Message** prépare un premier message ; **Faire une offre** envoie
   « Accepteriez-vous … ? » avec votre montant. Le cœur l’enregistre dans
-  **Enregistré** ; **WhatsApp** le partage.
+  **Enregistré** ; **WhatsApp** le partage. Dans Messages, ces messages
+  portent une **fiche de l’article** (photo, titre, prix ; touchez-la pour
+  ouvrir l’article), la discussion affiche **About this item** en haut, et
+  la liste des conversations montre l’article sous le nom de la personne.
+  Le vendeur peut y toucher **Mark as sold**.
 - **Zebron ne prend aucun paiement et ne livre pas.** Rencontrez-vous dans
   un lieu public fréquenté, vérifiez l’article avant de payer, et n’envoyez
   jamais de Mobile Money ni d’acompte avant de l’avoir vu. Zebron ne vous
@@ -536,5 +540,6 @@ sinon ouvrez une demande sur `/support`.
 | 1.30 | 2026-12-14 | Zebron platform team (rédigé avec Claude) | §7 : signaler un service ; Masqué par Zebron |
 | 1.31 | 2026-12-14 | Zebron platform team (rédigé avec Claude) | §7 : le Marché (parcourir, page d’un article, vendre, Mes articles, Enregistré, sécurité, articles interdits, 18 ans ou plus) |
 | 1.32 | 2026-12-14 | Zebron platform team (rédigé avec Claude) | §9 : Groupes (créer, Public ou Privé, rejoindre, inviter, signaler) ; Communautés dans la colonne de gauche. Approbation du propriétaire nécessaire |
+| 1.33 | 2026-12-14 | Zebron platform team (rédigé avec Claude) | §7 : les messages du Marché montrent l’article (fiche, About this item, Mark as sold dans la discussion). Approbation du propriétaire nécessaire |
 | 1.1 | 2026-12-06 | Zebron owner | Approuvé (« Yes, approve them ») |
 | 1.10 | 2026-12-07 | Zebron owner | Approuvé de 1.7 à 1.10 (« i approve ») |

@@ -2707,9 +2707,11 @@ return isConversationParticipant()
 "lastMessageSenderId",
 "lastMessageAt",
 "unreadCounts",
-"updatedAt"
+"updatedAt",
+"item"
 ])
 && rd.lastMessageSenderId == request.auth.uid
+&& rd.get("item", {}) is map
 && isText(rd.lastMessage, 0, 5000)
 && rd.unreadCounts is map
 && rd.unreadCounts.get(request.auth.uid, 0)
@@ -2794,6 +2796,7 @@ in ["text", "image", "video", "audio", "file"]
 rd.get("attachment", null) == null
 || rd.attachment is map
 )
+&& rd.get("item", {}) is map
 && rd.createdAt == request.time;
 }
 allow create: if createRule27();

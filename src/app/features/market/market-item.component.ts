@@ -8,6 +8,7 @@ import { HotToastService } from '@ngxpert/hot-toast';
 import { countryName } from '../../core/country/world';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
+import { ChatItemHandoffService } from '../community/chat/services/chat-item-handoff.service';
 import { AuthService } from '../../core/services/auth.service';
 import { ConfirmationService } from '../../core/services/confirmation.service';
 import { PageTitleService } from '../../core/services/page-title.service';
@@ -17,6 +18,7 @@ import {
   MarketItem,
   SAFETY_TIPS,
   availableMessage,
+  chatItemFrom,
   canRenew,
   contactMessage,
   daysLeft,
@@ -273,6 +275,7 @@ export class MarketItemComponent {
   private readonly auth = inject(AuthService);
   private readonly i18n = inject(I18nService);
   private readonly router = inject(Router);
+  private readonly itemHandoff = inject(ChatItemHandoffService);
   private readonly toast = inject(HotToastService);
   private readonly confirmation = inject(ConfirmationService);
   private readonly pageTitle = inject(PageTitleService);
@@ -389,12 +392,14 @@ export class MarketItemComponent {
   /** One tap: the question is sent in Messages straight away. */
   protected async askAvailable(it: MarketItem): Promise<void> {
     if (!(await this.signedInOrLogin())) return;
+    this.itemHandoff.pendingItem.set(chatItemFrom(it));
     await this.router.navigate(['/community/chat'], { queryParams: { to: it.sellerId, text: availableMessage(it, this.origin, this.t), send: 1 } });
   }
 
   /** A first message in the box, not sent. */
   protected async message(it: MarketItem): Promise<void> {
     if (!(await this.signedInOrLogin())) return;
+    this.itemHandoff.pendingItem.set(chatItemFrom(it));
     await this.router.navigate(['/community/chat'], { queryParams: { to: it.sellerId, text: contactMessage(it, this.origin, this.t) } });
   }
 
@@ -409,6 +414,7 @@ export class MarketItemComponent {
     const amount = Number(this.offer);
     if (!(amount > 0)) return;
     const text = offerMessage(it, amount, this.i18n.language(), this.origin, this.t);
+    this.itemHandoff.pendingItem.set(chatItemFrom(it));
     await this.router.navigate(['/community/chat'], { queryParams: { to: it.sellerId, text, send: 1 } });
   }
 

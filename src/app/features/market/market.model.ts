@@ -1,5 +1,6 @@
 import { formatMoney } from '../../core/country/money';
 import { normaliseText, searchWords } from '../community/models/people-directory';
+import type { ChatItemRef } from '../community/chat/models/chat-message.model';
 
 /**
  * Market (/market, network plan 6a): goods members sell, contact through
@@ -348,5 +349,18 @@ export function readMarketItem(id: string, data: Record<string, unknown>): Marke
     listedAt: num(data['listedAt']) ?? 0,
     expiresAt: num(data['expiresAt']),
     updatedAt: num(data['updatedAt']),
+  };
+}
+
+/** What Messages shows about the item the buyer wrote from (a copy: no reads to show it). */
+export function chatItemFrom(item: Pick<MarketItem, 'id' | 'title' | 'price' | 'currency' | 'photos' | 'sellerId'>): ChatItemRef {
+  return {
+    kind: 'market',
+    id: item.id,
+    title: item.title.slice(0, 200),
+    price: item.price > 0 ? item.price : 0,
+    currency: item.currency,
+    photoUrl: item.photos[0]?.url ?? '',
+    sellerId: item.sellerId,
   };
 }

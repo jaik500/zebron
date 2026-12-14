@@ -550,6 +550,40 @@ describe('Zebron Firestore Security Rules - Community', () => {
       await assertSucceeds(read.commit());
     });
 
+    it('lets a buyer send a message about a Market item (the item card)', async () => {
+      await testEnv.withSecurityRulesDisabled(async (context) => {
+        await setDoc(doc(context.firestore(), 'communityConversations/c1'), { ...conversation([MEMBER, OUTSIDER]), createdAt: new Date(), updatedAt: new Date() });
+      });
+      const item = { kind: 'market', id: 'i1', title: 'Sofa', price: 20000, currency: 'XAF', photoUrl: '', sellerId: OUTSIDER };
+      const send = (itemValue: unknown) => {
+        const sender = db(MEMBER);
+        const batch = writeBatch(sender);
+        batch.set(doc(sender, 'communityConversations/c1/messages/m' + String(Math.random()).slice(2)), {
+          conversationId: 'c1',
+          senderId: MEMBER,
+          content: 'Is this still available?',
+          type: 'text',
+          attachment: null,
+          status: 'sent',
+          createdAt: serverTimestamp(),
+          updatedAt: serverTimestamp(),
+          readBy: [MEMBER],
+          item: itemValue,
+        });
+        batch.update(doc(sender, 'communityConversations/c1'), {
+          lastMessage: 'Is this still available?',
+          lastMessageSenderId: MEMBER,
+          lastMessageAt: serverTimestamp(),
+          updatedAt: serverTimestamp(),
+          unreadCounts: { [MEMBER]: 0, [OUTSIDER]: 1 },
+          item: itemValue,
+        });
+        return batch.commit();
+      };
+      await assertSucceeds(send(item));
+      await assertFails(send('not a map'));
+    });
+
     it('denies non-participants and impersonation', async () => {
       await testEnv.withSecurityRulesDisabled(async (context) => {
         await setDoc(doc(context.firestore(), 'communityConversations/c1'), { ...conversation([MEMBER, OUTSIDER]), createdAt: new Date(), updatedAt: new Date() });

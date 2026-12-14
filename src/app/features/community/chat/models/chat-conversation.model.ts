@@ -1,4 +1,5 @@
 import { Timestamp } from 'firebase/firestore';
+import type { ChatItemRef } from './chat-message.model';
 
 export type ChatConversationType =
   | 'direct'
@@ -59,6 +60,12 @@ export interface ChatConversation {
    * every message from every conversation.
    */
   unreadCounts?: Record<string, number>;
+
+  /**
+   * The Market item of the latest message sent from an item: the
+   * "About this item" bar and the thumbnail in the conversation list.
+   */
+  item?: ChatItemRef | null;
 }
 
 

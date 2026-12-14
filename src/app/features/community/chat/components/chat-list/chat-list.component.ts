@@ -155,6 +155,16 @@ import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-
                       aria-hidden="true"
                     >{{ initials(other?.displayName ?? '') }}</span>
                   }
+                  <!-- The Market item the conversation is about. -->
+                  @if (conversation.item?.photoUrl) {
+                    <img
+                      loading="lazy"
+                      decoding="async"
+                      class="absolute bottom-1 -right-1 h-6 w-6 rounded-md border-2 border-white object-cover"
+                      [src]="conversation.item?.photoUrl"
+                      alt=""
+                    />
+                  }
                 </span>
 
                 <span class="flex min-w-0 flex-1 flex-col justify-center self-stretch border-b border-gray-100 py-2.5" [class.border-b-0]="$last">
@@ -166,6 +176,12 @@ import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-
                       {{ when(conversation) }}
                     </span>
                   </span>
+                  @if (conversation.item; as item) {
+                    <span class="mt-0.5 flex min-w-0 items-center gap-1 text-[11px] text-[#007979]">
+                      <mat-icon class="!h-3.5 !w-3.5 shrink-0 !text-[14px] !leading-none" aria-hidden="true">storefront</mat-icon>
+                      <span class="truncate">{{ item.title }}</span>
+                    </span>
+                  }
                   <span class="mt-0.5 flex items-center gap-2">
                     <span class="min-w-0 flex-1 truncate text-xs" [class.text-gray-900]="unread > 0" [class.text-gray-500]="unread === 0">
                       @if (conversation.lastMessage && conversation.lastMessageSenderId === store.currentUser()?.id) {
@@ -213,7 +229,7 @@ export class ChatListComponent {
     const all = this.store.conversations();
     if (!words) return all;
     return all.filter((conversation) =>
-      `${this.otherParticipant(conversation)?.displayName ?? ''} ${conversation.lastMessage ?? ''}`
+      `${this.otherParticipant(conversation)?.displayName ?? ''} ${conversation.lastMessage ?? ''} ${conversation.item?.title ?? ''}`
         .toLowerCase()
         .includes(words));
   });
