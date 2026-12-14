@@ -100,6 +100,17 @@ const CARDS: Omit<ConfigurationFeature, 'applicationName'>[] = [
     keywords: ['market', 'marche', 'goods', 'items', 'for sale', 'reports', 'reported', 'moderation', 'prohibited'],
   },
   {
+    key: 'groups-moderation',
+    applicationKey: 'core',
+    name: 'Groups',
+    description:
+      'Groups members made in RondConnect: reported groups, close or reopen them, and set a member\'s group limit.',
+    icon: 'diversity_3',
+    type: 'settings',
+    route: '/admin/groups',
+    keywords: ['groups', 'rondconnect', 'reports', 'reported', 'moderation', 'close', 'limit', 'verified'],
+  },
+  {
     key: 'users',
     applicationKey: 'core',
     name: 'Users',

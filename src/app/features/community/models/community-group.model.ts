@@ -23,6 +23,8 @@ export interface CommunityGroup {
   photoUrl: string;
   /** Groups: hidden after reports until Zebron reviews it. */
   hidden: boolean;
+  /** Groups: open reports (Admin → Groups). */
+  reportCount: number;
   createdBy: string;
   name: string;
   description: string;
@@ -71,6 +73,7 @@ export function readCommunityGroup(id: string, data: Record<string, unknown>): C
     kind: data['kind'] === 'group' ? 'group' : 'community',
     photoUrl: text(data['photoUrl']),
     hidden: data['hidden'] === true,
+    reportCount: typeof data['reportCount'] === 'number' ? Math.max(0, data['reportCount']) : 0,
     createdBy: text(data['createdBy']),
     name: text(data['name']) || id,
     description: text(data['description']),

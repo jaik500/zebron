@@ -1179,6 +1179,14 @@ export class AdminDashboardComponent {
     },
 
     {
+      title: 'Groups',
+      description: 'Groups members made in RondConnect: reported groups, close or reopen them, and set a member\'s group limit.',
+      route: '/admin/groups',
+      actionLabel: 'Review Groups',
+      icon: 'diversity_3',
+    },
+
+    {
       title: 'Reviews',
       description: 'Approve or reject reviews of Zebron before they appear on the home page.',
       route: '/admin/reviews',

@@ -724,6 +724,12 @@ export const routes: Routes = [
         loadComponent: () => import('./features/admin/pages/market/market-admin.component').then((m) => m.MarketAdminComponent),
     },
     {
+        path: 'admin/groups',
+        canActivate: [adminGuard],
+        data: { title: 'Admin | Groups' },
+        loadComponent: () => import('./features/admin/pages/groups/group-admin.component').then((m) => m.GroupAdminComponent),
+    },
+    {
         path: 'admin/reviews',
         canActivate: [adminGuard],
         data: {
@@ -951,6 +957,30 @@ export const routes: Routes = [
         data: {
             featureKey: 'community',
             title: 'Zebron | Community',
+        },
+        loadComponent: () => import('./features/community/pages/community-home/community-home.component').then((m) => m.CommunityHomeComponent),
+    },
+    // -----------------------------------------------------
+    // GROUPS MEMBERS MAKE (communities with kind "group")
+    // -----------------------------------------------------
+    {
+        path: 'community/groups',
+        canActivate: [authGuard, featureGuard, policyGuard('rondconnect')],
+        data: {
+            featureKey: 'community',
+            title: 'Zebron | Groups',
+            header: 'RondConnect',
+        },
+        loadComponent: () => import('./features/community/pages/member-groups/member-groups.component').then((m) => m.MemberGroupsComponent),
+    },
+    {
+        // A group's page: the same page as a community's (?invite=code joins
+        // a private group at once).
+        path: 'community/groups/:communityId',
+        canActivate: [authGuard, featureGuard, policyGuard('rondconnect')],
+        data: {
+            featureKey: 'community',
+            title: 'Zebron | Group',
         },
         loadComponent: () => import('./features/community/pages/community-home/community-home.component').then((m) => m.CommunityHomeComponent),
     },

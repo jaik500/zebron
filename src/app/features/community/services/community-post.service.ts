@@ -36,6 +36,7 @@ import {
 } from '../models/community-post.model';
 import { MAX_POST_IMAGES, cleanResource } from '../components/post-attachments/post-attachments';
 import { CommunityGroupService } from './community-group.service';
+import { postScopeFor } from '../models/community-group.model';
 
 import {
   CommunitySortMode,
@@ -364,7 +365,7 @@ export class CommunityPostService {
           where(
             'organizationId',
             '==',
-            this.scope.organizationId(),
+            this.postScope(),
           ),
 
           where(
@@ -1369,7 +1370,7 @@ private findDocumentSnapshot(
                   where(
                     'organizationId',
                     '==',
-                    this.scope.organizationId(),
+                    this.postScope(),
                   ),
 
                   where(
@@ -1573,6 +1574,19 @@ private findDocumentSnapshot(
   /** A new post id, for creating a poll before its post. */
   newPostId(): string {
     return doc(this.postsCollection).id;
+  }
+
+  /**
+   * The post scope (organizationId) of the current Community: the
+   * organization's id, "group:<id>" on a private group's page (only its
+   * members read those posts; firestore.rules), else null (public).
+   */
+  postScope(): string | null {
+    const organizationId = this.scope.organizationId();
+    if (organizationId) return organizationId;
+    const communityId = this.scope.communityId();
+    const current = this.communityGroups.current();
+    return communityId && current?.group.id === communityId ? postScopeFor(current.group) : null;
   }
 
   /** The community a new post belongs to, when posted on its page. */
@@ -1887,12 +1901,13 @@ private findDocumentSnapshot(
         0,
       // null = public Zebron Community; otherwise the organization's
       // private community (members only).
+      // A private group's posts: "group:<id>" (members only).
       organizationId:
-        this.scope.organizationId(),
+        this.postScope(),
 
       // Public posts carry their country, so the feed can show the
       // visitor's country first (network plan 1b).
-      ...(this.scope.organizationId()
+      ...(this.postScope()
         ? {}
         : { country: postCountry(input.author.currentCountry, this.countryService.country()) }),
 
@@ -2087,7 +2102,7 @@ private findDocumentSnapshot(
     const snapshot = await readDocs(
       query(
         this.postsCollection,
-        where('organizationId', '==', this.scope.organizationId()),
+        where('organizationId', '==', this.postScope()),
         where('status', '==', 'hidden'),
         limit(100),
       ),

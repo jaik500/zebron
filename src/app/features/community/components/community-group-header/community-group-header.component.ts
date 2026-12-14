@@ -1,15 +1,18 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, model, signal } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { HotToastService } from '@ngxpert/hot-toast';
 
-import { CommunityGroup, CommunityGroupMember } from '../../models/community-group.model';
+import { CommunityGroup, CommunityGroupMember, isPrivateGroup } from '../../models/community-group.model';
 import { CommunityGroupService } from '../../services/community-group.service';
 import { CommunityGroupEditorComponent } from '../community-group-editor/community-group-editor.component';
+import { GroupEditorComponent } from '../group-editor/group-editor.component';
+import { GroupInviteDialogComponent } from '../group-editor/group-invite-dialog.component';
+import { GroupReportDialogComponent } from '../group-editor/group-report-dialog.component';
 import { AuthService } from '../../../../core/services/auth.service';
 import { countryName } from '../../../../core/country/world';
 import { I18nService } from '../../../../core/i18n/i18n.service';
@@ -19,9 +22,11 @@ export type CommunityGroupTab = 'posts' | 'about' | 'members';
 
 /**
  * The top of a community's page (/community/communities/:id, network plan
- * 1d): name, place, members, Join or Leave, Edit for moderators, and the
- * Posts, About and Members tabs. About and Members are shown here; Posts is
- * the page's feed.
+ * 1d) or a member-made group's (/community/groups/:id): name, place,
+ * members, Join or Leave, Edit for moderators, and the Posts, About and
+ * Members tabs. About and Members are shown here; Posts is the page's feed.
+ * Groups add their photo, a Public or Private label, Invite, Report this
+ * group, and join by invite link (?invite=code).
  */
 @Component({
   selector: 'app-community-group-header',
@@ -33,11 +38,21 @@ export type CommunityGroupTab = 'posts' | 'about' | 'members';
         <div class="h-2 bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f]" aria-hidden="true"></div>
         <div class="p-4">
           <div class="flex items-center gap-2">
-            <a routerLink="/community/communities" class="inline-flex flex-1 items-center gap-1 text-xs font-semibold text-[#007979] hover:underline">
-              <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-base !leading-none">arrow_back</mat-icon>{{ 'Communities' | t }}
+            <a [routerLink]="isGroup(current.group) ? '/community/groups' : '/community/communities'" class="inline-flex flex-1 items-center gap-1 text-xs font-semibold text-[#007979] hover:underline">
+              <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-base !leading-none">arrow_back</mat-icon>{{ (isGroup(current.group) ? 'Groups' : 'Communities') | t }}
             </a>
             <!-- Phones: Edit, Leave… as small round icons on this line. -->
             <div class="flex shrink-0 items-center gap-1.5 sm:hidden">
+              @if (canInvite(current)) {
+                <button type="button" [class]="iconButton" [attr.aria-label]="'Invite' | t" [title]="'Invite' | t" (click)="invite(current.group, current.moderator)">
+                  <mat-icon aria-hidden="true" class="!h-[18px] !w-[18px] !text-[18px] !leading-none">person_add</mat-icon>
+                </button>
+              }
+              @if (isGroup(current.group)) {
+                <button type="button" [class]="iconButton" [matMenuTriggerFor]="groupMenu" [attr.aria-label]="'More' | t" [title]="'More' | t">
+                  <mat-icon aria-hidden="true" class="!h-[18px] !w-[18px] !text-[18px] !leading-none">more_vert</mat-icon>
+                </button>
+              }
               @if (current.moderator) {
                 <button type="button" [class]="iconButton" [attr.aria-label]="'Edit' | t" [title]="'Edit' | t" (click)="edit(current.group)">
                   <mat-icon aria-hidden="true" class="!h-[18px] !w-[18px] !text-[18px] !leading-none">edit</mat-icon>
@@ -55,9 +70,9 @@ export type CommunityGroupTab = 'posts' | 'about' | 'members';
                   </button>
                 }
                 @default {
-                  @if (current.group.active) {
+                  @if (open(current.group)) {
                     <button type="button" class="h-8 rounded-full bg-[#007979] px-3 text-xs font-semibold text-white hover:bg-[#006b6b] disabled:opacity-60" [disabled]="busy()" (click)="join(current.group)">
-                      {{ (current.group.visibility === 'approval' ? 'Ask to join' : 'Join') | t }}
+                      {{ joinLabel(current.group) | t }}
                     </button>
                   }
                 }
@@ -65,14 +80,26 @@ export type CommunityGroupTab = 'posts' | 'about' | 'members';
             </div>
           </div>
           <div class="mt-2 flex flex-wrap items-start gap-3">
-            <span aria-hidden="true" class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#E5F4F4] text-lg font-bold text-[#007979]">{{ initials(current.group.name) }}</span>
+            <span aria-hidden="true" class="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#E5F4F4] text-lg font-bold text-[#007979]">
+              @if (current.group.photoUrl) { <img [src]="current.group.photoUrl" alt="" class="h-full w-full object-cover" /> } @else { {{ initials(current.group.name) }} }
+            </span>
             <div class="min-w-0 flex-1">
               <h1 class="text-lg font-semibold leading-tight text-[#032D42]">{{ current.group.name }}</h1>
               <p class="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-slate-500">
                 <span>{{ place(current.group) }}</span>
                 <span aria-hidden="true">·</span>
                 <span>{{ (current.group.memberCount === 1 ? '{n} member' : '{n} members') | t: { n: current.group.memberCount } }}</span>
-                @if (current.group.visibility === 'approval') {
+                @if (isGroup(current.group)) {
+                  @if (current.group.visibility === 'private') {
+                    <span class="inline-flex items-center gap-0.5 rounded-full bg-amber-50 px-2 py-0.5 font-semibold text-amber-800">
+                      <mat-icon aria-hidden="true" class="!h-3.5 !w-3.5 !text-[14px]">lock</mat-icon>{{ 'Private' | t }}
+                    </span>
+                  } @else {
+                    <span class="inline-flex items-center gap-0.5 rounded-full bg-[#E5F4F4] px-2 py-0.5 font-semibold text-[#007979]">
+                      <mat-icon aria-hidden="true" class="!h-3.5 !w-3.5 !text-[14px]">public</mat-icon>{{ 'Public' | t }}
+                    </span>
+                  }
+                } @else if (current.group.visibility === 'approval') {
                   <span class="inline-flex items-center gap-0.5 rounded-full bg-amber-50 px-2 py-0.5 font-semibold text-amber-800">
                     <mat-icon aria-hidden="true" class="!h-3.5 !w-3.5 !text-[14px]">lock</mat-icon>{{ 'Approval to join' | t }}
                   </span>
@@ -83,6 +110,11 @@ export type CommunityGroupTab = 'posts' | 'about' | 'members';
               </p>
             </div>
             <div class="flex shrink-0 items-center gap-2 max-sm:hidden">
+              @if (canInvite(current)) {
+                <button mat-stroked-button type="button" class="!rounded-xl" (click)="invite(current.group, current.moderator)">
+                  <mat-icon>person_add</mat-icon>{{ 'Invite' | t }}
+                </button>
+              }
               @if (current.moderator) {
                 <button mat-stroked-button type="button" class="!rounded-xl" (click)="edit(current.group)">
                   <mat-icon>edit</mat-icon>{{ 'Edit' | t }}
@@ -96,17 +128,42 @@ export type CommunityGroupTab = 'posts' | 'about' | 'members';
                   <button mat-stroked-button type="button" class="!rounded-xl" [disabled]="busy()" (click)="leave(current.group)">{{ 'Withdraw request' | t }}</button>
                 }
                 @default {
-                  @if (current.group.active) {
+                  @if (open(current.group)) {
                     <button mat-flat-button type="button" class="!rounded-xl" [disabled]="busy()" (click)="join(current.group)">
-                      {{ (current.group.visibility === 'approval' ? 'Ask to join' : 'Join') | t }}
+                      {{ joinLabel(current.group) | t }}
                     </button>
                   }
                 }
               }
+              @if (isGroup(current.group)) {
+                <button mat-icon-button type="button" [matMenuTriggerFor]="groupMenu" [attr.aria-label]="'More' | t">
+                  <mat-icon>more_vert</mat-icon>
+                </button>
+              }
             </div>
           </div>
+          <mat-menu #groupMenu="matMenu">
+            <button mat-menu-item type="button" (click)="share(current.group)">
+              <mat-icon>share</mat-icon><span>{{ 'Copy link to this group' | t }}</span>
+            </button>
+            @if (!current.moderator || isAdmin) {
+              <button mat-menu-item type="button" class="!text-rose-700" (click)="report(current.group)">
+                <mat-icon>flag</mat-icon><span>{{ 'Report this group' | t }}</span>
+              </button>
+            }
+          </mat-menu>
           @if (current.group.description) {
             <p class="mt-3 whitespace-pre-line text-sm text-[#32505A]">{{ current.group.description }}</p>
+          }
+          @if (isGroup(current.group) && !current.group.active) {
+            <p class="mt-3 rounded-xl bg-slate-100 px-3 py-2 text-sm text-slate-700" role="status">{{ 'Zebron closed this group. Members can still read it, but nobody new can join.' | t }}</p>
+          } @else if (isGroup(current.group) && current.group.hidden) {
+            <p class="mt-3 rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900" role="status">{{ 'This group is hidden from lists while Zebron reviews reports about it. Nobody new can join until then.' | t }}</p>
+          } @else if (inviteCode && current.status !== 'member') {
+            <p class="mt-3 flex flex-wrap items-center gap-2 rounded-xl bg-[#E5F4F4] px-3 py-2 text-sm text-[#032D42]" role="status">
+              <span class="flex-1">{{ 'You were invited to join this group.' | t }}</span>
+              <button mat-flat-button type="button" class="!rounded-xl" [disabled]="busy()" (click)="join(current.group)">{{ 'Join' | t }}</button>
+            </p>
           }
         </div>
         <nav class="flex border-t border-[#E3EEEF] px-2" [attr.aria-label]="'Community sections' | t">
@@ -127,8 +184,11 @@ export type CommunityGroupTab = 'posts' | 'about' | 'members';
       </section>
 
       @if (tab() === 'posts' && current.status !== 'member') {
-        <p class="mb-4 rounded-2xl border border-[#D6E6E7] bg-white px-4 py-3 text-sm text-[#32505A]">
-          {{ (current.status === 'pending' ? 'Your request is waiting for a moderator. You can post once you are a member.' : 'Join this community to post in it.') | t }}
+        <p class="mb-4 flex items-start gap-2 rounded-2xl border border-[#D6E6E7] bg-white px-4 py-3 text-sm text-[#32505A]">
+          @if (privateFor(current)) {
+            <mat-icon aria-hidden="true" class="shrink-0 text-amber-700">lock</mat-icon>
+          }
+          <span>{{ postsNotice(current) | t }}</span>
         </p>
       }
 
@@ -148,6 +208,9 @@ export type CommunityGroupTab = 'posts' | 'about' | 'members';
             {{ 'The' | t }} <a routerLink="/community/standards" class="font-semibold text-[#007979] hover:underline">{{ 'RondConnect Community Standards' | t }}</a> {{ 'apply in every community.' | t }}
           </p>
           <h2 class="mt-4 text-sm font-semibold text-[#032D42]">{{ 'Moderators' | t }}</h2>
+          @if (privateFor(current)) {
+            <p class="mt-2 text-sm text-slate-500">{{ 'Only members see who is in this group.' | t }}</p>
+          } @else {
           <ul class="mt-2 flex flex-wrap gap-2">
             @for (member of moderators(); track member.userId) {
               <li>
@@ -162,10 +225,16 @@ export type CommunityGroupTab = 'posts' | 'about' | 'members';
               <li class="text-sm text-slate-500">{{ 'Zebron moderates this community.' | t }}</li>
             }
           </ul>
+          }
         </section>
       }
 
-      @if (tab() === 'members') {
+      @if (tab() === 'members' && privateFor(current)) {
+        <p class="mb-4 flex items-start gap-2 rounded-2xl border border-[#D6E6E7] bg-white px-4 py-3 text-sm text-[#32505A]">
+          <mat-icon aria-hidden="true" class="shrink-0 text-amber-700">lock</mat-icon>
+          <span>{{ 'Only members see who is in this group.' | t }}</span>
+        </p>
+      } @else if (tab() === 'members') {
         <section class="mb-4 rounded-2xl border border-[#D6E6E7] bg-white">
           @if (current.moderator && pending().length) {
             <h2 class="border-b border-[#E3EEEF] px-4 py-2.5 text-sm font-semibold text-[#032D42]">{{ 'Requests to join' | t }}</h2>
@@ -197,7 +266,7 @@ export type CommunityGroupTab = 'posts' | 'about' | 'members';
                     } @else {
                       <button mat-menu-item type="button" (click)="manage(current.group, member, 'moderator')">{{ 'Make moderator' | t }}</button>
                     }
-                    <button mat-menu-item type="button" (click)="manage(current.group, member, 'remove')">{{ 'Remove from community' | t }}</button>
+                    <button mat-menu-item type="button" (click)="manage(current.group, member, 'remove')">{{ (isGroup(current.group) ? 'Remove from group' : 'Remove from community') | t }}</button>
                   </mat-menu>
                 }
               </li>
@@ -226,6 +295,9 @@ export class CommunityGroupHeaderComponent {
 
   protected readonly service = inject(CommunityGroupService);
   private readonly auth = inject(AuthService);
+  protected readonly isAdmin = this.auth.isPlatformAdmin;
+  /** A private group's invite code from the link (?invite=). */
+  protected readonly inviteCode = inject(ActivatedRoute).snapshot.queryParamMap.get('invite') ?? '';
   private readonly i18n = inject(I18nService);
   private readonly toast = inject(HotToastService);
   private readonly dialog = inject(MatDialog);
@@ -246,11 +318,61 @@ export class CommunityGroupHeaderComponent {
   protected readonly moderators = computed(() => this.joined().filter((m) => m.role === 'moderator'));
 
   constructor() {
-    // Members load when a community opens, or after a change on the Members tab.
+    // Members load when a community opens, or after a change on the Members
+    // tab. A private group's list is for its members only.
     effect(() => {
-      const id = this.service.current()?.group.id;
-      if (id) void this.loadMembers(id);
+      const current = this.service.current();
+      if (!current) return;
+      if (this.privateFor(current)) this.members.set([]);
+      else void this.loadMembers(current.group.id);
     });
+  }
+
+  protected isGroup(group: CommunityGroup): boolean {
+    return group.kind === 'group';
+  }
+
+  /** A private group the viewer is not a member of (posts and members are closed). */
+  protected privateFor(current: { group: CommunityGroup; status: string; moderator: boolean }): boolean {
+    return isPrivateGroup(current.group) && current.status !== 'member' && !current.moderator;
+  }
+
+  /** Open to new members: not closed, and (groups) not hidden after reports. */
+  protected open(group: CommunityGroup): boolean {
+    return group.active && !(group.kind === 'group' && group.hidden);
+  }
+
+  protected joinLabel(group: CommunityGroup): string {
+    if (group.visibility === 'private' && this.inviteCode) return 'Join';
+    return group.visibility === 'approval' || group.visibility === 'private' ? 'Ask to join' : 'Join';
+  }
+
+  protected postsNotice(current: { group: CommunityGroup; status: string; moderator: boolean }): string {
+    if (current.status === 'pending') return 'Your request is waiting for a moderator. You can post once you are a member.';
+    if (this.privateFor(current)) return 'This group is private. Only members see its posts.';
+    return this.isGroup(current.group) ? 'Join this group to post in it.' : 'Join this community to post in it.';
+  }
+
+  /** Members invite to a public group; only moderators to a private one. */
+  protected canInvite(current: { group: CommunityGroup; status: string; moderator: boolean }): boolean {
+    if (!this.isGroup(current.group) || !this.open(current.group)) return false;
+    return current.moderator || (current.status === 'member' && current.group.visibility === 'public');
+  }
+
+  protected invite(group: CommunityGroup, moderator: boolean): void {
+    this.dialog.open(GroupInviteDialogComponent, { width: '520px', maxWidth: '95vw', data: { group, moderator } });
+  }
+
+  protected report(group: CommunityGroup): void {
+    this.dialog.open(GroupReportDialogComponent, { width: '480px', maxWidth: '95vw', data: group })
+      .afterClosed().subscribe((sent?: boolean) => {
+        if (sent) void this.refresh(group);
+      });
+  }
+
+  protected async share(group: CommunityGroup): Promise<void> {
+    await navigator.clipboard.writeText(`${location.origin}/community/groups/${group.id}`).catch(() => undefined);
+    this.toast.success(this.i18n.t('Link copied.'));
   }
 
   private async loadMembers(id: string): Promise<void> {
@@ -279,13 +401,14 @@ export class CommunityGroupHeaderComponent {
   }
 
   private fail(error: unknown): void {
-    this.toast.error((error as { message?: string })?.message || this.i18n.t('Something went wrong. Please try again.'));
+    const message = (error as { message?: string })?.message;
+    this.toast.error(message ? this.i18n.t(message) : this.i18n.t('Something went wrong. Please try again.'));
   }
 
   protected async join(group: CommunityGroup): Promise<void> {
     this.busy.set(true);
     try {
-      const status = await this.service.join(group.id);
+      const status = await this.service.join(group.id, this.inviteCode);
       this.toast.success(status === 'member'
         ? this.i18n.t('You joined {name}.', { name: group.name })
         : this.i18n.t('Request sent. A moderator of {name} will answer it.', { name: group.name }));
@@ -329,7 +452,8 @@ export class CommunityGroupHeaderComponent {
   }
 
   protected edit(group: CommunityGroup): void {
-    this.dialog.open(CommunityGroupEditorComponent, { width: '560px', maxWidth: '95vw', data: group })
+    const editor = this.isGroup(group) ? GroupEditorComponent : CommunityGroupEditorComponent;
+    this.dialog.open<unknown, CommunityGroup, string>(editor, { width: '560px', maxWidth: '95vw', data: group })
       .afterClosed().subscribe((id?: string) => {
         if (id) void this.refresh(group);
       });

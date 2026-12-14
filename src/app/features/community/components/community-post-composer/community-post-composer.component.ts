@@ -1288,7 +1288,7 @@ export class CommunityPostComposerComponent implements AfterViewInit {
         pollId = await this.pollService.create(
           {
             type: 'community',
-            organizationId: this.scope.organizationId(),
+            organizationId: this.postService.postScope(),
             parentId: newPostId,
           },
           pollDraft,
@@ -1315,8 +1315,9 @@ export class CommunityPostComposerComponent implements AfterViewInit {
             photos,
           );
         } catch (error) {
-          // A company post is never queued (the queue posts as the person).
-          if (!isConnectionError(error) || !this.outbox.available || this.postCompany()) throw error;
+          // A company post is never queued (the queue posts as the person),
+          // nor a community or group post (the queue posts publicly).
+          if (!isConnectionError(error) || !this.outbox.available || this.postCompany() || this.scope.communityId()) throw error;
 
           await this.outbox.queue({
             id: newPostId,

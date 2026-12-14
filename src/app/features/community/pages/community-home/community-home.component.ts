@@ -22,6 +22,7 @@ import {
   CommunityGroupTab,
 } from '../../components/community-group-header/community-group-header.component';
 import { CommunityGroupService } from '../../services/community-group.service';
+import { groupRoute, isPrivateGroup } from '../../models/community-group.model';
 import { I18nService } from '../../../../core/i18n/i18n.service';
 
 import {
@@ -797,6 +798,10 @@ import { NetworkNavItem, networkMeItem, networkNavItems } from '../../../../shar
                   <mat-icon>groups</mat-icon>
                   <span>{{ 'Communities' | t }}</span>
                 </a>
+                <a mat-menu-item routerLink="/community/groups">
+                  <mat-icon>diversity_3</mat-icon>
+                  <span>{{ 'Groups' | t }}</span>
+                </a>
               }
               <a mat-menu-item class="sm:!hidden" routerLink="/community/people">
                 <mat-icon>person_search</mat-icon>
@@ -1058,7 +1063,7 @@ import { NetworkNavItem, networkMeItem, networkNavItems } from '../../../../shar
 
               <!-- COMMUNITY FEED -->
 
-              @if (!groupPage || groupTab() === 'posts') {
+              @if (!groupPage || (groupTab() === 'posts' && !groupClosedToViewer())) {
                 <app-community-feed />
               }
 
@@ -1310,6 +1315,15 @@ export class CommunityHomeComponent
   protected readonly groupTab =
     signal<CommunityGroupTab>('posts');
 
+  /**
+   * A private group the viewer is not a member of: its posts are for
+   * members only (firestore.rules), so the feed is not shown or read.
+   */
+  protected readonly groupClosedToViewer = computed(() => {
+    const current = this.groups.current();
+    return !current || (isPrivateGroup(current.group) && current.status !== 'member' && !current.moderator);
+  });
+
   /** Settings gear: platform admins, or organization managers+ in their community. */
   canModerateCommunity(): boolean {
     return this.communityModeration.canModerate();
@@ -1447,13 +1461,21 @@ export class CommunityHomeComponent
 
   private async openGroup(communityId: string): Promise<void> {
     this.groupTab.set('posts');
+    const groupsRoute = this.router.url.startsWith('/community/groups');
     const current = await this.groups.open(communityId).catch(() => null);
     if (!current) {
-      this.toastService.error(this.i18nService.t('This community does not exist.'));
-      void this.router.navigate(['/community/communities']);
+      this.toastService.error(this.i18nService.t(groupsRoute ? 'This group does not exist.' : 'This community does not exist.'));
+      void this.router.navigate([groupsRoute ? '/community/groups' : '/community/communities']);
+      return;
+    }
+    // Groups live at /community/groups/:id, communities at
+    // /community/communities/:id (post cards link to the latter).
+    if (groupsRoute !== (current.group.kind === 'group')) {
+      void this.router.navigate(groupRoute(current.group), { replaceUrl: true, queryParamsHandling: 'preserve' });
       return;
     }
     this.pageTitleService.setTitle(current.group.name);
+    if (this.groupClosedToViewer()) return;
     await this.store.loadInitialData();
   }
 
