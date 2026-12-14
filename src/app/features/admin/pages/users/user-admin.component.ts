@@ -19,6 +19,8 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatButtonModule } from '@angular/material/button';
 @Component({
   selector: 'app-user-admin',
+  // Below the fixed global header, like every page (mt-16).
+  host: { class: 'block mt-16' },
   standalone: true,
   imports: [AdminLayoutSwitchComponent, FormsModule, RouterLink, MatIconModule, MatMenuModule, MatDividerModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatButtonModule],
   template: `

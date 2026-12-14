@@ -17,6 +17,8 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 @Component({
   selector: 'app-location-admin',
+  // Below the fixed global header, like every page (mt-16).
+  host: { class: 'block mt-16' },
 
   standalone: true,
 

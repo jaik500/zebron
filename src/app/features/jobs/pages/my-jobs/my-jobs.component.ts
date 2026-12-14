@@ -43,6 +43,8 @@ const EMPLOYMENT_TYPES: { value: EmploymentType | ''; label: string }[] = [
  */
 @Component({
   selector: 'app-my-jobs',
+  // Below the fixed global header, like every page (mt-16).
+  host: { class: 'block mt-16' },
   standalone: true,
   imports: [RouterLink, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatIconModule],
   template: `

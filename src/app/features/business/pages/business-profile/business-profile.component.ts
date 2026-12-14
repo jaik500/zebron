@@ -40,6 +40,8 @@ import { LocationService } from '../../../../core/services/location.service';
 
 @Component({
   selector: 'app-business-profile',
+  // Below the fixed global header, like every page (mt-16).
+  host: { class: 'block mt-16' },
 
   standalone: true,
 

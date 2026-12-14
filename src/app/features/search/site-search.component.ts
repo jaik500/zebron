@@ -33,6 +33,8 @@ const KIND_ORDER: SiteSearchKind[] = ['tool', 'resource', 'bootcamp', 'course', 
  */
 @Component({
   selector: 'app-site-search',
+  // Below the fixed global header, like every page (mt-16).
+  host: { class: 'block mt-16' },
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink, MatIconModule, TranslatePipe],
   template: `

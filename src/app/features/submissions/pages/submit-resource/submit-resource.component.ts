@@ -29,6 +29,8 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 @Component({
   selector: 'app-submit-resource',
+  // Below the fixed global header, like every page (mt-16).
+  host: { class: 'block mt-16' },
   standalone: true,
 
   imports: [

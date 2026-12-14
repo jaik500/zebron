@@ -39,6 +39,8 @@ import { MatSelectModule } from '@angular/material/select';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 @Component({
   selector: 'app-organization-admin',
+  // Below the fixed global header, like every page (mt-16).
+  host: { class: 'block mt-16' },
   standalone: true,
   imports: [CommonModule, FormsModule, RouterLink, MatIconModule, MatExpansionModule, MatButtonModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatCheckboxModule, OrganizationAppsPanelComponent],
   template: `

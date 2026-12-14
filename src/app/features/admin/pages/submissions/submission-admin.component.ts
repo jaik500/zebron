@@ -17,6 +17,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatSelectModule } from '@angular/material/select';
 @Component({
   selector: 'app-submission-admin',
+  // Below the fixed global header, like every page (mt-16).
+  host: { class: 'block mt-16' },
   standalone: true,
   imports: [MatIconModule, AdminLayoutSwitchComponent, CommonModule, FormsModule, RouterLink, MatFormFieldModule, MatInputModule, MatSelectModule],
   template: `

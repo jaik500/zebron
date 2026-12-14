@@ -14,6 +14,8 @@ import { MatInputModule } from '@angular/material/input';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 @Component({
   selector: 'app-resource-type-admin',
+  // Below the fixed global header, like every page (mt-16).
+  host: { class: 'block mt-16' },
 
   standalone: true,
 
