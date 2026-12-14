@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.34
+version: 1.35
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -216,6 +216,13 @@ pays**. Cherchez avec des mots, touchez une catégorie, et utilisez
   **Dédouané**. Vérifiez les papiers avec la pièce d’identité du vendeur,
   faites contrôler le véhicule par un mécanicien, et ne versez jamais
   d’avance pour « réserver » un véhicule que vous n’avez pas vu.
+- **Boutiques des vendeurs :** **Voir tous ses articles**, dans l’encadré
+  Vendeur d’un article, ouvre la boutique du vendeur : tout ce qu’il vend,
+  **Suivre** et **Message**. Suivre un vendeur revient à le suivre dans
+  RondConnect (ou à suivre la page entreprise). Les nouveaux articles des
+  vendeurs que vous suivez apparaissent sous **Des vendeurs que vous
+  suivez** en haut du Marché. Les profils et les pages entreprise montrent
+  **Articles en vente**.
 
 - **Un article** montre jusqu’à 5 photos, le prix en FCFA (ou **À
   débattre** ou **Gratuit**), l’état, quand il a été publié, le quartier et
@@ -558,5 +565,6 @@ sinon ouvrez une demande sur `/support`.
 | 1.32 | 2026-12-14 | Zebron platform team (rédigé avec Claude) | §9 : Groupes (créer, Public ou Privé, rejoindre, inviter, signaler) ; Communautés dans la colonne de gauche. Approbation du propriétaire nécessaire |
 | 1.33 | 2026-12-14 | Zebron platform team (rédigé avec Claude) | §7 : les messages du Marché montrent l’article (fiche, About this item, Mark as sold dans la discussion). Approbation du propriétaire nécessaire |
 | 1.34 | 2026-12-14 | Zebron platform team (rédigé avec Claude) | §7 : recherche du Marché (fautes, mots courants, suggestions, Trier) et détails et filtres des véhicules. Approbation du propriétaire nécessaire |
+| 1.35 | 2026-12-14 | Zebron platform team (rédigé avec Claude) | §7 : boutiques des vendeurs, suivre un vendeur, Des vendeurs que vous suivez, Articles en vente sur les profils et pages entreprise. Approbation du propriétaire nécessaire |
 | 1.1 | 2026-12-06 | Zebron owner | Approuvé (« Yes, approve them ») |
 | 1.10 | 2026-12-07 | Zebron owner | Approuvé de 1.7 à 1.10 (« i approve ») |

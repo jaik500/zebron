@@ -8,6 +8,7 @@ import { Job } from '../../core/models/job.model';
 import { countryName } from '../../core/country/world';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
+import { MarketForSaleComponent } from '../market/market-for-sale.component';
 import { PageTitleService } from '../../core/services/page-title.service';
 import { AuthService } from '../../core/services/auth.service';
 import { CommunityPost } from '../community/models/community-post.model';
@@ -22,7 +23,7 @@ import { CompanyFollowService, CompanyPage, CompanyPageService, companyInitials 
 @Component({
   selector: 'app-company-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, DatePipe, MatIconModule, TranslatePipe],
+  imports: [RouterLink, DatePipe, MatIconModule, TranslatePipe, MarketForSaleComponent],
   template: `
     <div class="mx-auto mt-16 w-full max-w-4xl px-3 py-4 sm:px-6 sm:py-6">
       <a routerLink="/companies" class="inline-flex items-center gap-1 text-sm font-semibold text-[#007979] hover:underline">
@@ -124,6 +125,13 @@ import { CompanyFollowService, CompanyPage, CompanyPageService, companyInitials 
             <p class="mt-2 text-sm text-slate-500">{{ 'No open jobs right now.' | t }}</p>
           }
         </section>
+
+        <!-- Market: items sold under this company page (loads, and reads, only when scrolled to). -->
+        @defer (on viewport) {
+          <app-market-for-sale kind="company" [key]="current.slug" boxClass="mt-4 block rounded-2xl border border-[#D6E6E7] bg-white p-4 sm:p-6" />
+        } @placeholder {
+          <div class="h-px"></div>
+        }
       } @else {
         <section class="mt-4 rounded-2xl border border-[#D6E6E7] bg-white p-6 text-center">
           <h1 class="text-lg font-semibold text-[#032D42]">{{ 'Company not found' | t }}</h1>

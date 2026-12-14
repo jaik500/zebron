@@ -151,6 +151,23 @@ export class MarketService {
     return snapshot.docs.map((d) => readMarketItem(d.id, plain(d.data())));
   }
 
+  /**
+   * Items for sale on a profile or company page: a member's active items
+   * (sold as themselves) or a company page's, newest first. Equality filters
+   * only, so no composite index; at most `max` + 1 reads (the extra tells
+   * whether there are more).
+   */
+  async forSale(kind: 'member' | 'company', key: string, max = 6): Promise<{ items: MarketItem[]; more: boolean }> {
+    const field = kind === 'company' ? 'company.slug' : 'sellerId';
+    const snapshot = await getDocs(query(this.items, where(field, '==', key), where('status', '==', 'active'), limit(kind === 'member' ? 3 * max : max + 1)));
+    const now = Date.now();
+    const items = snapshot.docs
+      .map((d) => readMarketItem(d.id, plain(d.data())))
+      .filter((item) => (kind === 'company' || !item.company) && (!item.expiresAt || item.expiresAt > now))
+      .sort((a, b) => b.listedAt - a.listedAt);
+    return { items: items.slice(0, max), more: items.length > max };
+  }
+
   /** A new item id (photos are uploaded under it before the item is saved). */
   newId(): string {
     return doc(this.items).id;

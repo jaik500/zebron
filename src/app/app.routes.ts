@@ -493,6 +493,16 @@ export const routes: Routes = [
         loadComponent: () => import('./features/market/market-sell.component').then((m) => m.MarketSellComponent),
     },
     {
+        path: 'market/seller/:sellerId',
+        data: { title: 'Zebron | Market seller', header: 'Market' },
+        loadComponent: () => import('./features/market/market-shop.component').then((m) => m.MarketShopComponent),
+    },
+    {
+        path: 'market/company/:slug',
+        data: { title: 'Zebron | Market seller', header: 'Market' },
+        loadComponent: () => import('./features/market/market-shop.component').then((m) => m.MarketShopComponent),
+    },
+    {
         path: 'market/:id',
         data: { title: 'Zebron | Market', header: 'Market' },
         loadComponent: () => import('./features/market/market-item.component').then((m) => m.MarketItemComponent),

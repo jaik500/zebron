@@ -9,6 +9,7 @@ import { countryName } from '../../core/country/world';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { ChatItemHandoffService } from '../community/chat/services/chat-item-handoff.service';
+import { MarketFollowService } from './market-follow.service';
 import { AuthService } from '../../core/services/auth.service';
 import { ConfirmationService } from '../../core/services/confirmation.service';
 import { PageTitleService } from '../../core/services/page-title.service';
@@ -26,6 +27,7 @@ import {
   vehicleLabel,
   availableMessage,
   chatItemFrom,
+  shopRoute,
   canRenew,
   contactMessage,
   daysLeft,
@@ -213,6 +215,20 @@ import { MarketService } from './market.service';
                   <span class="inline-flex items-center gap-1 rounded-full bg-[#F3F8F8] px-2 py-0.5 font-semibold text-slate-700"><mat-icon aria-hidden="true" class="!h-4 !w-4 !text-[16px] !leading-none">mark_email_read</mat-icon>{{ 'Email verified' | t }}</span>
                 }
               </div>
+              <div class="mt-3 flex flex-wrap gap-2">
+                <a [routerLink]="shop()" data-testid="market-shop-link"
+                  class="inline-flex h-9 items-center gap-1 rounded-full border border-[#B8D1D3] bg-white px-3 text-sm font-semibold text-[#007979] hover:bg-[#E5F4F4]">
+                  <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px] !leading-none">storefront</mat-icon>{{ 'See all items' | t }}
+                </a>
+                @if (!isMine()) {
+                  <button type="button" (click)="toggleFollow(it)" [disabled]="following() === null || followBusy()" [attr.aria-pressed]="!!following()" data-testid="market-item-follow"
+                    class="inline-flex h-9 items-center gap-1 rounded-full px-3 text-sm font-semibold disabled:opacity-60"
+                    [class]="following() ? 'border border-[#B8D1D3] bg-white text-[#032D42] hover:bg-[#E5F4F4]' : 'bg-[#007979] text-white hover:bg-[#006666]'">
+                    <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px] !leading-none">{{ following() ? 'check' : 'add' }}</mat-icon>
+                    {{ (following() ? 'Following' : 'Follow') | t }}
+                  </button>
+                }
+              </div>
             </div>
 
             <!-- Safety -->
@@ -263,7 +279,10 @@ import { MarketService } from './market.service';
 
         @if (others().length) {
           <section class="mt-6">
-            <h2 class="text-base font-semibold text-[#032D42]">{{ 'More from this seller' | t }}</h2>
+            <div class="flex items-baseline justify-between gap-2">
+              <h2 class="text-base font-semibold text-[#032D42]">{{ 'More from this seller' | t }}</h2>
+              <a [routerLink]="shop()" class="text-sm font-semibold text-[#007979] hover:underline">{{ 'See all' | t }}</a>
+            </div>
             <ul class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-6">
               @for (other of others(); track other.id) {
                 <li class="min-w-0"><app-market-card [item]="other" /></li>
@@ -294,6 +313,7 @@ export class MarketItemComponent {
   private readonly i18n = inject(I18nService);
   private readonly router = inject(Router);
   private readonly itemHandoff = inject(ChatItemHandoffService);
+  private readonly follows = inject(MarketFollowService);
   private readonly toast = inject(HotToastService);
   private readonly confirmation = inject(ConfirmationService);
   private readonly pageTitle = inject(PageTitleService);
@@ -366,6 +386,36 @@ export class MarketItemComponent {
     const it = this.item();
     return it ? whatsappShareUrl(it.title, this.price(), itemUrl(this.origin, it.id)) : '';
   });
+  /** The seller's shop (/market/seller/:id or /market/company/:slug). */
+  protected readonly shop = computed(() => {
+    const it = this.item();
+    return it ? shopRoute(it) : ['/market'];
+  });
+  /** Whether the member follows the seller (or its company page); null while unknown or signed out. */
+  protected readonly following = computed(() => {
+    const it = this.item();
+    if (!it || !this.uid() || !this.follows.followed()) return this.uid() ? null : false;
+    return it.company?.slug ? this.follows.isFollowing('company', it.company.slug) : this.follows.isFollowing('member', it.sellerId);
+  });
+  protected readonly followBusy = signal(false);
+
+  protected async toggleFollow(it: MarketItem): Promise<void> {
+    if (!(await this.signedInOrLogin())) return;
+    this.followBusy.set(true);
+    try {
+      const kind = it.company?.slug ? 'company' : 'member';
+      const key = it.company?.slug || it.sellerId;
+      const follow = !this.following();
+      await this.follows.set(this.uid(), kind, key, follow);
+      const name = it.company?.name || it.sellerName;
+      this.toast.success(this.i18n.t(follow ? 'You follow {name}. Their new items show at the top of Market.' : 'You no longer follow {name}.', { name }));
+    } catch {
+      this.toast.error(this.i18n.t('Something went wrong. Please try again.'));
+    } finally {
+      this.followBusy.set(false);
+    }
+  }
+
   protected readonly others = computed(() => {
     const it = this.item();
     if (!it) return [];
@@ -383,7 +433,11 @@ export class MarketItemComponent {
     });
     effect(() => {
       const uid = this.uid();
-      if (uid) untracked(() => void this.market.loadSaved(uid));
+      if (uid) untracked(() => {
+        void this.market.loadSaved(uid);
+        // Follow in the Seller box (two small queries per visit, then kept).
+        void this.follows.load(uid);
+      });
     });
     effect(() => {
       const it = this.item();

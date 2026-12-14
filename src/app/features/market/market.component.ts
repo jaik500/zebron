@@ -26,11 +26,13 @@ import {
   browseItems,
   cityOptions,
   countryOptions,
+  followedItems,
   hasVehicleFilters,
   makeOptions,
 } from './market.model';
 import { Suggestion, rememberSearch, suggestions } from './market-search';
 import { MarketService } from './market.service';
+import { MarketFollowService } from './market-follow.service';
 
 /** The place chosen at the top, kept on this device. */
 const PLACE_KEY = 'zebron.market.place';
@@ -217,6 +219,20 @@ const RECENT_KEY = 'zebron.market.recent';
         </div>
       }
 
+      <!-- From sellers you follow: newest items of followed members and company pages (no search or filters). -->
+      @if (fromFollowed().length) {
+        <section class="mt-4" data-testid="market-followed">
+          <h2 class="text-sm font-semibold text-[#032D42]">{{ 'From sellers you follow' | t }}</h2>
+          <ul class="mt-2 flex gap-3 overflow-x-auto pb-2 [scrollbar-width:thin]">
+            @for (item of fromFollowed(); track item.id) {
+              <li class="w-36 shrink-0 sm:w-40">
+                <app-market-card [item]="item" [saved]="savedIds() ? savedIds()!.includes(item.id) : null" (toggleSave)="toggleSave($event)" />
+              </li>
+            }
+          </ul>
+        </section>
+      }
+
       @if (loading()) {
         <ul class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6" aria-hidden="true">
           @for (n of skeleton; track n) {
@@ -265,6 +281,7 @@ export class MarketComponent {
   private readonly router = inject(Router);
   private readonly toast = inject(HotToastService);
   private readonly visitorCountry = inject(CountryService).country;
+  private readonly follows = inject(MarketFollowService);
 
   protected readonly categories = MARKET_CATEGORIES;
   protected readonly skeleton = Array.from({ length: 12 }, (_, i) => i);
@@ -340,6 +357,12 @@ export class MarketComponent {
         }
       : {}),
   }));
+  /** Newest items of sellers the member follows, when nothing is searched or filtered. */
+  protected readonly fromFollowed = computed(() => {
+    const followed = this.follows.followed();
+    if (!followed || !this.uid() || this.text().trim() || this.category() || this.activeFilters()) return [];
+    return followedItems(this.all(), followed, this.country());
+  });
   protected readonly shown = computed(() => browseItems(this.all(), this.filters()));
   protected readonly visible = computed(() => this.shown().items.slice(0, this.pages() * MARKET_PAGE_SIZE));
   protected readonly activeFilters = computed(
@@ -355,7 +378,13 @@ export class MarketComponent {
     // Saved hearts for signed-in members (one read).
     effect(() => {
       const uid = this.uid();
-      if (uid) untracked(() => void this.market.loadSaved(uid));
+      if (uid) {
+        untracked(() => {
+          void this.market.loadSaved(uid);
+          // Sellers the member follows (two small queries per visit, then kept).
+          void this.follows.load(uid);
+        });
+      }
     });
   }
 

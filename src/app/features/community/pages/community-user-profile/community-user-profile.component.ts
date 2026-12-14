@@ -26,6 +26,7 @@ import { CommunityFollowStore } from '../../store/community-follow.store';
 import { CommunityUser } from '../../models/community-user.model';
 
 import { MemberActivityComponent } from '../../components/member-activity/member-activity.component';
+import { MarketForSaleComponent } from '../../../market/market-for-sale.component';
 import { ProfessionalSectionsComponent } from '../../components/professional-sections/professional-sections.component';
 import { ConnectButtonComponent } from '../../components/connect-button/connect-button.component';
 import { ProfileRecommendationsComponent } from '../../components/profile-recommendations/profile-recommendations.component';
@@ -50,7 +51,7 @@ interface FollowCounts {
 
   standalone: true,
 
-  imports: [MemberActivityComponent, ProfessionalSectionsComponent, ConnectButtonComponent, ProfileRecommendationsComponent,
+  imports: [MarketForSaleComponent, MemberActivityComponent, ProfessionalSectionsComponent, ConnectButtonComponent, ProfileRecommendationsComponent,
     RouterLink,
     MatIconModule,
     TranslatePipe,
@@ -601,6 +602,13 @@ interface FollowCounts {
                 <app-member-activity [userId]="communityUser.id" [name]="communityUser.displayName" />
               </div>
             </section>
+
+            <!-- Market: items this member sells (loads, and reads, only when scrolled to). -->
+            @defer (on viewport) {
+              <app-market-for-sale kind="member" [key]="communityUser.id" boxClass="mt-4 block border-t border-gray-200 pt-3" />
+            } @placeholder {
+              <div class="h-px"></div>
+            }
 
           </div>
 

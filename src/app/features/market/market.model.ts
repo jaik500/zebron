@@ -567,3 +567,40 @@ export function chatItemFrom(item: Pick<MarketItem, 'id' | 'title' | 'price' | '
     sellerId: item.sellerId,
   };
 }
+
+/**
+ * A seller's shop: the active items of a member (sold as themselves, not
+ * under a company page) or of a company page (by slug), newest first.
+ */
+export function shopItems<T extends MarketItem>(items: readonly T[], kind: 'member' | 'company', key: string): T[] {
+  return items
+    .filter((item) => item.status === 'active' && (kind === 'company' ? item.company?.slug === key : item.sellerId === key && !item.company))
+    .sort((a, b) => b.listedAt - a.listedAt);
+}
+
+/**
+ * "From sellers you follow": newest active items of followed members and
+ * company pages, in the chosen country ('' = every country), at most `max`.
+ */
+export function followedItems<T extends MarketItem>(
+  items: readonly T[],
+  followed: { members: ReadonlySet<string>; companies: ReadonlySet<string> },
+  country: string,
+  max = 12,
+): T[] {
+  if (!followed.members.size && !followed.companies.size) return [];
+  return items
+    .filter(
+      (item) =>
+        item.status === 'active' &&
+        (!country || item.country === country) &&
+        (item.company ? followed.companies.has(item.company.slug) : followed.members.has(item.sellerId)),
+    )
+    .sort((a, b) => b.listedAt - a.listedAt)
+    .slice(0, max);
+}
+
+/** Where a seller's shop is: the company page's shop, or the member's. */
+export function shopRoute(item: Pick<MarketItem, 'sellerId' | 'company'>): string[] {
+  return item.company?.slug ? ['/market/company', item.company.slug] : ['/market/seller', item.sellerId];
+}
