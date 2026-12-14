@@ -72,6 +72,12 @@ describe('Zebron Firestore Security Rules - Market', () => {
     await assertSucceeds(getDocs(query(collection(admin(), 'marketItems'), where('status', '==', 'hidden'))));
   });
 
+  it('allows Items for sale on profiles and company pages (MarketService.forSale)', async () => {
+    await seed();
+    await assertSucceeds(getDocs(query(collection(anon(), 'marketItems'), where('sellerId', '==', SELLER), where('status', '==', 'active'), limit(18))));
+    await assertSucceeds(getDocs(query(collection(db(OTHER), 'marketItems'), where('company.slug', '==', 'shop-sarl'), where('status', '==', 'active'), limit(7))));
+  });
+
   it('lets nobody write items from the browser', async () => {
     await seed();
     await assertFails(setDoc(doc(db(SELLER), 'marketItems', 'new'), item));
