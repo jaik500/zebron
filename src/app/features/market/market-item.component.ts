@@ -17,6 +17,13 @@ import {
   MARKET_REPORT_REASONS,
   MarketItem,
   SAFETY_TIPS,
+  VEHICLE_FUELS,
+  VEHICLE_ORIGINS,
+  VEHICLE_SAFETY_TIPS,
+  VEHICLE_TRANSMISSIONS,
+  VEHICLE_TYPES,
+  mileageText,
+  vehicleLabel,
   availableMessage,
   chatItemFrom,
   canRenew,
@@ -101,6 +108,14 @@ import { MarketService } from './market.service';
                   {{ (it.delivery ? 'Delivery possible' : 'Pickup only') | t }}
                 </dd></div>
               </dl>
+              @if (vehicleRows().length) {
+                <h2 class="mt-4 text-sm font-semibold text-[#032D42]">{{ 'Vehicle details' | t }}</h2>
+                <dl class="mt-2 grid grid-cols-2 gap-2 text-sm" data-testid="market-vehicle-details">
+                  @for (row of vehicleRows(); track row.label) {
+                    <div class="rounded-xl bg-[#F3F8F8] p-2"><dt class="text-xs text-slate-500">{{ row.label | t }}</dt><dd class="truncate font-semibold text-[#032D42]">{{ row.translate ? (row.value | t) : row.value }}</dd></div>
+                  }
+                </dl>
+              }
 
               @switch (it.status) {
                 @case ('paused') { <p class="mt-3 rounded-xl bg-amber-50 p-3 text-sm text-amber-900">{{ 'Paused: only you can see it.' | t }}</p> }
@@ -205,6 +220,9 @@ import { MarketService } from './market.service';
               <h2 class="flex items-center gap-1 font-semibold"><mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px] !leading-none">shield</mat-icon>{{ 'Stay safe' | t }}</h2>
               <ul class="mt-2 list-disc space-y-1 pl-5">
                 @for (tip of tips; track tip) { <li>{{ tip | t }}</li> }
+                @if (it.category === 'vehicles') {
+                  @for (tip of vehicleTips; track tip) { <li>{{ tip | t }}</li> }
+                }
               </ul>
               @if (!isMine()) {
                 @if (reported()) {
@@ -284,6 +302,27 @@ export class MarketItemComponent {
   private readonly offerInput = viewChild<ElementRef<HTMLInputElement>>('offerInput');
 
   protected readonly tips = SAFETY_TIPS;
+  protected readonly vehicleTips = VEHICLE_SAFETY_TIPS;
+
+  /** The vehicle's details as label / value rows (labels and set values are translation keys). */
+  protected readonly vehicleRows = computed(() => {
+    const v = this.item()?.vehicle;
+    if (!v) return [];
+    const yesNo = (b: boolean | null) => (b === true ? 'Yes' : b === false ? 'No' : '');
+    const rows: { label: string; value: string; translate: boolean }[] = [
+      { label: 'Type', value: vehicleLabel(VEHICLE_TYPES, v.type), translate: true },
+      { label: 'Make', value: v.make, translate: false },
+      { label: 'Model', value: v.model, translate: false },
+      { label: 'Year', value: String(v.year), translate: false },
+      { label: 'Mileage', value: v.mileage === null ? '' : mileageText(v.mileage, this.i18n.language()), translate: false },
+      { label: 'Fuel', value: vehicleLabel(VEHICLE_FUELS, v.fuel), translate: true },
+      { label: 'Gearbox', value: vehicleLabel(VEHICLE_TRANSMISSIONS, v.transmission), translate: true },
+      { label: 'Where it comes from', value: vehicleLabel(VEHICLE_ORIGINS, v.origin), translate: true },
+      { label: 'Customs cleared', value: yesNo(v.customsCleared), translate: true },
+      { label: 'Registration papers in the seller\'s name', value: yesNo(v.papersInName), translate: true },
+    ];
+    return rows.filter((row) => row.value);
+  });
   protected readonly reasons = MARKET_REPORT_REASONS;
   protected readonly loading = signal(true);
   protected readonly busy = signal(false);

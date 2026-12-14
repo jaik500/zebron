@@ -4,7 +4,7 @@ import { MatIconModule } from '@angular/material/icon';
 
 import { I18nService } from '../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
-import { MarketItem, priceText } from './market.model';
+import { MarketItem, priceText, vehicleSummary } from './market.model';
 
 /**
  * One item in a Market photo grid: a square photo, the price in bold, the
@@ -34,6 +34,9 @@ import { MarketItem, priceText } from './market.model';
         <span class="block truncate text-base font-bold text-[#032D42]">{{ price() }}</span>
         <span class="block truncate text-sm text-[#032D42]">{{ it.title }}</span>
       </a>
+      @if (vehicleLine()) {
+        <span class="block truncate text-xs font-medium text-[#035B5B]">{{ vehicleLine() }}</span>
+      }
       <span class="block truncate text-xs text-slate-500">{{ place() }}</span>
       @if (saved() !== null) {
         <button
@@ -59,5 +62,11 @@ export class MarketCardComponent {
   private readonly i18n = inject(I18nService);
 
   protected readonly price = computed(() => this.i18n.t(priceText(this.item(), this.i18n.language())));
+  /** Vehicles: "2012 · 145,000 km · Diesel · Automatic". */
+  protected readonly vehicleLine = computed(() =>
+    vehicleSummary(this.item().vehicle, this.i18n.language())
+      .map((part) => (part.key ? this.i18n.t(part.text) : part.text))
+      .join(' · '),
+  );
   protected readonly place = computed(() => [this.item().neighbourhood, this.item().city].filter(Boolean).join(', '));
 }

@@ -11,19 +11,31 @@ import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { AuthService } from '../../core/services/auth.service';
 import { MarketCardComponent } from './market-card.component';
 import {
+  CATEGORY_SEARCH_WORDS,
   MARKET_CATEGORIES,
   MARKET_PAGE_SIZE,
+  MARKET_SORTS,
   MarketFilters,
   MarketItem,
+  MarketSort,
   NO_FILTERS,
+  VEHICLE_FUELS,
+  VEHICLE_TRANSMISSIONS,
+  VehicleFuel,
+  VehicleTransmission,
   browseItems,
   cityOptions,
   countryOptions,
+  hasVehicleFilters,
+  makeOptions,
 } from './market.model';
+import { Suggestion, rememberSearch, suggestions } from './market-search';
 import { MarketService } from './market.service';
 
 /** The place chosen at the top, kept on this device. */
 const PLACE_KEY = 'zebron.market.place';
+/** Recent searches, kept on this device. */
+const RECENT_KEY = 'zebron.market.recent';
 
 /**
  * /market (network plan 6a): a photo grid of items for sale, the member's
@@ -63,7 +75,25 @@ const PLACE_KEY = 'zebron.market.place';
           <span class="sr-only">{{ 'Search Market' | t }}</span>
           <mat-icon aria-hidden="true" class="pointer-events-none absolute left-3 top-1/2 !h-5 !w-5 -translate-y-1/2 !text-[20px] !leading-none text-slate-400">search</mat-icon>
           <input type="search" [ngModel]="text()" (ngModelChange)="setText($event)" [placeholder]="'Search Market' | t" data-testid="market-search"
+            role="combobox" autocomplete="off" aria-autocomplete="list" aria-controls="market-suggestions" [attr.aria-expanded]="showSuggestions()"
+            [attr.aria-activedescendant]="highlighted() >= 0 ? 'market-suggestion-' + highlighted() : null"
+            (focus)="searchFocused.set(true)" (blur)="searchFocused.set(false); remember()" (keydown)="onSearchKey($event)"
             class="h-11 w-full rounded-full border border-[#B8D1D3] bg-white pl-10 pr-4 text-base outline-none focus:border-[#007979]" />
+          @if (showSuggestions()) {
+            <ul id="market-suggestions" role="listbox" [attr.aria-label]="'Suggestions' | t" data-testid="market-suggestions"
+              class="absolute left-0 right-0 top-12 z-30 overflow-hidden rounded-2xl border border-[#D6E6E7] bg-white py-1 text-sm shadow-lg">
+              @for (s of suggested(); track s.kind + s.text; let i = $index) {
+                <li [id]="'market-suggestion-' + i" role="option" [attr.aria-selected]="highlighted() === i"
+                  (mousedown)="$event.preventDefault(); choose(s)"
+                  class="flex cursor-pointer items-center gap-3 px-4 py-2 text-[#032D42]" [class.bg-[#E5F4F4]]="highlighted() === i">
+                  <mat-icon aria-hidden="true" class="!h-5 !w-5 shrink-0 !text-[20px] !leading-none text-slate-400">{{ s.kind === 'recent' ? 'history' : s.kind === 'category' ? 'category' : 'search' }}</mat-icon>
+                  <span class="min-w-0 flex-1 truncate">{{ s.kind === 'category' ? (s.text | t) : s.text }}</span>
+                  @if (s.kind === 'category') { <span class="shrink-0 text-xs text-slate-500">{{ 'Category' | t }}</span> }
+                  @if (s.count) { <span class="shrink-0 text-xs text-slate-500">{{ s.count }}</span> }
+                </li>
+              }
+            </ul>
+          }
         </label>
         <div class="flex min-w-0 gap-2">
           <label class="min-w-0 flex-1 sm:w-40 sm:flex-none">
@@ -111,7 +141,20 @@ const PLACE_KEY = 'zebron.market.place';
           <button type="button" (click)="clearFilters()" class="h-9 rounded-full px-3 font-semibold text-[#007979] hover:underline">{{ 'Clear filters' | t }}</button>
         }
         <span class="ml-auto text-slate-500">{{ (shown().items.length === 1 ? '1 item' : '{n} items') | t: { n: shown().items.length } }}</span>
+        <label class="inline-flex items-center gap-1 text-slate-600">
+          <span class="sr-only">{{ 'Sort' | t }}</span>
+          <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px] !leading-none">sort</mat-icon>
+          <select [ngModel]="sort()" (ngModelChange)="setSort($event)" data-testid="market-sort"
+            class="h-9 rounded-full border border-[#B8D1D3] bg-white px-2 text-sm text-[#032D42]">
+            @for (s of sorts; track s.key) { <option [value]="s.key">{{ s.label | t }}</option> }
+          </select>
+        </label>
       </div>
+      @if (text().trim() && !shown().exact && shown().items.length) {
+        <p class="mt-2 rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900" data-testid="market-close-matches">
+          {{ 'No exact matches for "{text}". Showing similar items.' | t: { text: text().trim() } }}
+        </p>
+      }
       @if (filtersOpen()) {
         <div class="mt-2 grid gap-3 rounded-2xl border border-[#D6E6E7] bg-white p-4 sm:grid-cols-3">
           <fieldset class="min-w-0">
@@ -135,6 +178,42 @@ const PLACE_KEY = 'zebron.market.place';
           <label class="inline-flex items-center gap-2 self-end text-sm font-semibold text-[#032D42]">
             <input type="checkbox" class="h-5 w-5" [ngModel]="delivery()" (ngModelChange)="setDelivery($event)" />{{ 'Delivery possible' | t }}
           </label>
+          @if (category() === 'vehicles') {
+            <div class="grid gap-3 border-t border-[#D6E6E7] pt-3 sm:col-span-3 sm:grid-cols-3" data-testid="market-vehicle-filters">
+              <label class="block text-sm font-semibold text-[#032D42]">{{ 'Make' | t }}
+                <select [ngModel]="make()" (ngModelChange)="setVehicle('make', $event)" class="mt-1 block h-10 w-full rounded-xl border border-[#B8D1D3] bg-white px-3 font-normal">
+                  <option value="">{{ 'Any' | t }}</option>
+                  @for (m of makes(); track m) { <option [value]="m">{{ m }}</option> }
+                </select>
+              </label>
+              <fieldset class="min-w-0">
+                <legend class="text-sm font-semibold text-[#032D42]">{{ 'Year' | t }}</legend>
+                <div class="mt-1 flex items-center gap-2">
+                  <input type="number" inputmode="numeric" [ngModel]="yearMin()" (ngModelChange)="setVehicle('yearMin', $event)" [attr.aria-label]="'From year' | t" [placeholder]="'From' | t" class="h-10 w-full min-w-0 rounded-xl border border-[#B8D1D3] px-3" />
+                  <span aria-hidden="true">–</span>
+                  <input type="number" inputmode="numeric" [ngModel]="yearMax()" (ngModelChange)="setVehicle('yearMax', $event)" [attr.aria-label]="'To year' | t" [placeholder]="'To' | t" class="h-10 w-full min-w-0 rounded-xl border border-[#B8D1D3] px-3" />
+                </div>
+              </fieldset>
+              <label class="block text-sm font-semibold text-[#032D42]">{{ 'Highest mileage (km)' | t }}
+                <input type="number" min="0" inputmode="numeric" [ngModel]="mileageMax()" (ngModelChange)="setVehicle('mileageMax', $event)" class="mt-1 block h-10 w-full rounded-xl border border-[#B8D1D3] px-3 font-normal" />
+              </label>
+              <label class="block text-sm font-semibold text-[#032D42]">{{ 'Fuel' | t }}
+                <select [ngModel]="fuel()" (ngModelChange)="setVehicle('fuel', $event)" class="mt-1 block h-10 w-full rounded-xl border border-[#B8D1D3] bg-white px-3 font-normal">
+                  <option value="">{{ 'Any' | t }}</option>
+                  @for (f of fuels; track f.key) { <option [value]="f.key">{{ f.label | t }}</option> }
+                </select>
+              </label>
+              <label class="block text-sm font-semibold text-[#032D42]">{{ 'Gearbox' | t }}
+                <select [ngModel]="transmission()" (ngModelChange)="setVehicle('transmission', $event)" class="mt-1 block h-10 w-full rounded-xl border border-[#B8D1D3] bg-white px-3 font-normal">
+                  <option value="">{{ 'Any' | t }}</option>
+                  @for (g of transmissions; track g.key) { <option [value]="g.key">{{ g.label | t }}</option> }
+                </select>
+              </label>
+              <label class="inline-flex items-center gap-2 self-end text-sm font-semibold text-[#032D42]">
+                <input type="checkbox" class="h-5 w-5" [ngModel]="customsCleared()" (ngModelChange)="setVehicle('customsCleared', $event)" />{{ 'Customs cleared' | t }}
+              </label>
+            </div>
+          }
         </div>
       }
 
@@ -203,6 +282,32 @@ export class MarketComponent {
   protected readonly condition = signal<'' | 'new' | 'used'>('');
   protected readonly delivery = signal(false);
   protected readonly filtersOpen = signal(false);
+  protected readonly sort = signal<MarketSort>('best');
+  protected readonly sorts = MARKET_SORTS;
+  // Vehicle filters (shown under Vehicles).
+  protected readonly fuels = VEHICLE_FUELS;
+  protected readonly transmissions = VEHICLE_TRANSMISSIONS;
+  protected readonly make = signal('');
+  protected readonly yearMin = signal<number | null>(null);
+  protected readonly yearMax = signal<number | null>(null);
+  protected readonly mileageMax = signal<number | null>(null);
+  protected readonly fuel = signal<VehicleFuel | ''>('');
+  protected readonly transmission = signal<VehicleTransmission | ''>('');
+  protected readonly customsCleared = signal(false);
+  protected readonly makes = computed(() => makeOptions(this.all()));
+  // Suggestions under the search box.
+  protected readonly searchFocused = signal(false);
+  protected readonly highlighted = signal(-1);
+  private readonly recent = signal<string[]>(this.readRecent());
+  private readonly categoryWords = MARKET_CATEGORIES.map((c) => ({ key: c.key, label: c.label, words: CATEGORY_SEARCH_WORDS[c.key] ?? '' }));
+  protected readonly suggested = computed<Suggestion[]>(() =>
+    this.searchFocused() ? suggestions(this.placeItems(), this.text(), this.recent(), this.categoryWords) : [],
+  );
+  protected readonly showSuggestions = computed(() => this.searchFocused() && this.suggested().length > 0);
+  /** Items of the chosen country (suggestions count what the buyer can see). */
+  private readonly placeItems = computed(() =>
+    this.all().filter((item) => item.status === 'active' && (!this.country() || item.country === this.country())),
+  );
   protected readonly pages = signal(1);
 
   private readonly uid = computed(() => this.auth.firebaseUser()?.uid ?? '');
@@ -222,11 +327,27 @@ export class MarketComponent {
     maxPrice: this.maxPrice(),
     condition: this.condition(),
     delivery: this.delivery(),
+    sort: this.sort(),
+    ...(this.category() === 'vehicles'
+      ? {
+          make: this.make(),
+          yearMin: this.yearMin(),
+          yearMax: this.yearMax(),
+          mileageMax: this.mileageMax(),
+          fuel: this.fuel(),
+          transmission: this.transmission(),
+          customsCleared: this.customsCleared(),
+        }
+      : {}),
   }));
   protected readonly shown = computed(() => browseItems(this.all(), this.filters()));
   protected readonly visible = computed(() => this.shown().items.slice(0, this.pages() * MARKET_PAGE_SIZE));
   protected readonly activeFilters = computed(
-    () => (this.minPrice() !== null || this.maxPrice() !== null ? 1 : 0) + (this.condition() ? 1 : 0) + (this.delivery() ? 1 : 0),
+    () =>
+      (this.minPrice() !== null || this.maxPrice() !== null ? 1 : 0) +
+      (this.condition() ? 1 : 0) +
+      (this.delivery() ? 1 : 0) +
+      (hasVehicleFilters(this.filters()) ? 1 : 0),
   );
 
   constructor() {
@@ -303,7 +424,81 @@ export class MarketComponent {
 
   protected setText(value: string): void {
     this.text.set(value ?? '');
+    this.highlighted.set(-1);
     this.pages.set(1);
+  }
+
+  protected setSort(value: MarketSort): void {
+    this.sort.set(value);
+    this.pages.set(1);
+  }
+
+  protected setVehicle(which: 'make' | 'yearMin' | 'yearMax' | 'mileageMax' | 'fuel' | 'transmission' | 'customsCleared', value: unknown): void {
+    const amount = value === null || value === '' || !Number.isFinite(Number(value)) ? null : Math.max(0, Math.round(Number(value)));
+    if (which === 'make') this.make.set(String(value ?? ''));
+    else if (which === 'yearMin') this.yearMin.set(amount);
+    else if (which === 'yearMax') this.yearMax.set(amount);
+    else if (which === 'mileageMax') this.mileageMax.set(amount);
+    else if (which === 'fuel') this.fuel.set((value as VehicleFuel | '') ?? '');
+    else if (which === 'transmission') this.transmission.set((value as VehicleTransmission | '') ?? '');
+    else this.customsCleared.set(!!value);
+    this.pages.set(1);
+  }
+
+  /** A suggestion picked: a category chip, or the words in the box. */
+  protected choose(s: Suggestion): void {
+    if (s.kind === 'category' && s.category) {
+      this.setCategory(s.category);
+      this.setText('');
+    } else {
+      this.setText(s.text);
+      this.remember();
+    }
+    this.searchFocused.set(false);
+  }
+
+  protected onSearchKey(event: KeyboardEvent): void {
+    const list = this.suggested();
+    if (event.key === 'ArrowDown' && list.length) {
+      event.preventDefault();
+      this.searchFocused.set(true);
+      this.highlighted.set((this.highlighted() + 1) % list.length);
+    } else if (event.key === 'ArrowUp' && list.length) {
+      event.preventDefault();
+      this.highlighted.set(this.highlighted() <= 0 ? list.length - 1 : this.highlighted() - 1);
+    } else if (event.key === 'Enter') {
+      const picked = list[this.highlighted()];
+      if (picked && this.showSuggestions()) {
+        event.preventDefault();
+        this.choose(picked);
+      } else {
+        this.remember();
+        this.searchFocused.set(false);
+      }
+    } else if (event.key === 'Escape') {
+      this.searchFocused.set(false);
+    }
+  }
+
+  /** Keeps the search in Recent searches (on this device only). */
+  protected remember(): void {
+    const next = rememberSearch(this.recent(), this.text());
+    if (next.join('|') === this.recent().join('|')) return;
+    this.recent.set(next);
+    try {
+      localStorage.setItem(RECENT_KEY, JSON.stringify(next));
+    } catch {
+      // Not kept: fine.
+    }
+  }
+
+  private readRecent(): string[] {
+    try {
+      const list = JSON.parse(localStorage.getItem(RECENT_KEY) ?? '[]') as unknown;
+      return Array.isArray(list) ? list.filter((s): s is string => typeof s === 'string').slice(0, 6) : [];
+    } catch {
+      return [];
+    }
   }
 
   protected setPrice(which: 'min' | 'max', value: unknown): void {
@@ -329,6 +524,13 @@ export class MarketComponent {
     this.maxPrice.set(null);
     this.condition.set('');
     this.delivery.set(false);
+    this.make.set('');
+    this.yearMin.set(null);
+    this.yearMax.set(null);
+    this.mileageMax.set(null);
+    this.fuel.set('');
+    this.transmission.set('');
+    this.customsCleared.set(false);
     this.pages.set(1);
   }
 

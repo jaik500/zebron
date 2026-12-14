@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.33
+version: 1.34
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -200,6 +200,22 @@ du pays ; changez le pays et la ville en haut, ou choisissez **Tous les
 pays**. Cherchez avec des mots, touchez une catégorie, et utilisez
 **Filtres** pour une fourchette de prix, **Neuf** ou **Occasion**, et
 **Livraison possible**.
+
+- **La recherche** pardonne les petites fautes de frappe et connaît les
+  mots courants en français et en anglais (« frigo », « portable »,
+  « voiture », « moto »). Pendant la saisie, des suggestions montrent vos
+  recherches récentes, des catégories et des recherches tirées des
+  articles en vente. Les articles qui ont tous les mots viennent d’abord ;
+  si aucun ne les a tous, le Marché indique **Aucun résultat exact** et
+  montre des articles proches. **Trier** par pertinence, date ou prix.
+- **Véhicules :** le vendeur indique le type, la marque, le modèle,
+  l’année, le kilométrage, le carburant, la boîte de vitesses, la
+  provenance (venue d’Europe ou occasion du pays), s’il est dédouané et si
+  la carte grise est à son nom. Sous **Véhicules**, les **Filtres** ajoutent
+  la marque, l’année, le kilométrage maximum, le carburant, la boîte et
+  **Dédouané**. Vérifiez les papiers avec la pièce d’identité du vendeur,
+  faites contrôler le véhicule par un mécanicien, et ne versez jamais
+  d’avance pour « réserver » un véhicule que vous n’avez pas vu.
 
 - **Un article** montre jusqu’à 5 photos, le prix en FCFA (ou **À
   débattre** ou **Gratuit**), l’état, quand il a été publié, le quartier et
@@ -541,5 +557,6 @@ sinon ouvrez une demande sur `/support`.
 | 1.31 | 2026-12-14 | Zebron platform team (rédigé avec Claude) | §7 : le Marché (parcourir, page d’un article, vendre, Mes articles, Enregistré, sécurité, articles interdits, 18 ans ou plus) |
 | 1.32 | 2026-12-14 | Zebron platform team (rédigé avec Claude) | §9 : Groupes (créer, Public ou Privé, rejoindre, inviter, signaler) ; Communautés dans la colonne de gauche. Approbation du propriétaire nécessaire |
 | 1.33 | 2026-12-14 | Zebron platform team (rédigé avec Claude) | §7 : les messages du Marché montrent l’article (fiche, About this item, Mark as sold dans la discussion). Approbation du propriétaire nécessaire |
+| 1.34 | 2026-12-14 | Zebron platform team (rédigé avec Claude) | §7 : recherche du Marché (fautes, mots courants, suggestions, Trier) et détails et filtres des véhicules. Approbation du propriétaire nécessaire |
 | 1.1 | 2026-12-06 | Zebron owner | Approuvé (« Yes, approve them ») |
 | 1.10 | 2026-12-07 | Zebron owner | Approuvé de 1.7 à 1.10 (« i approve ») |

@@ -1,6 +1,7 @@
 import { formatMoney } from '../../core/country/money';
 import { normaliseText, searchWords } from '../community/models/people-directory';
 import type { ChatItemRef } from '../community/chat/models/chat-message.model';
+import { searchItems } from './market-search';
 
 /**
  * Market (/market, network plan 6a): goods members sell, contact through
@@ -45,6 +46,8 @@ export interface MarketItem {
   city: string;
   neighbourhood: string;
   delivery: boolean;
+  /** Category Vehicles: make, model, year, mileage …; null otherwise. */
+  vehicle: MarketVehicle | null;
   /** Only the first one in the list copy. */
   photos: MarketPhoto[];
   sellerId: string;
@@ -62,6 +65,138 @@ export interface MarketItem {
   expiresAt: number | null;
   updatedAt: number | null;
 }
+
+export type VehicleType = 'car' | 'suv' | 'pickup' | 'van' | 'truck' | 'motorbike';
+export type VehicleFuel = 'petrol' | 'diesel' | 'hybrid' | 'electric';
+export type VehicleTransmission = 'manual' | 'automatic';
+export type VehicleOrigin = 'imported' | 'local';
+
+/** A vehicle's details (category Vehicles; checkVehicle in functions/src/market-items-policy.ts). */
+export interface MarketVehicle {
+  type: VehicleType;
+  make: string;
+  model: string;
+  year: number;
+  /** Kilometres, or null when not given. */
+  mileage: number | null;
+  fuel: VehicleFuel | '';
+  transmission: VehicleTransmission | '';
+  /** imported: "venue d'Europe", never driven in the country; local: used in the country. */
+  origin: VehicleOrigin | '';
+  /** Customs cleared (dédouané); null when not said. */
+  customsCleared: boolean | null;
+  /** Registration papers (carte grise) in the seller's name; null when not said. */
+  papersInName: boolean | null;
+}
+
+export const VEHICLE_TYPES: readonly { key: VehicleType; label: string }[] = [
+  { key: 'car', label: 'Car' },
+  { key: 'suv', label: 'SUV or 4×4' },
+  { key: 'pickup', label: 'Pickup' },
+  { key: 'van', label: 'Van or bus' },
+  { key: 'truck', label: 'Truck' },
+  { key: 'motorbike', label: 'Motorbike' },
+];
+export const VEHICLE_FUELS: readonly { key: VehicleFuel; label: string }[] = [
+  { key: 'petrol', label: 'Petrol' },
+  { key: 'diesel', label: 'Diesel' },
+  { key: 'hybrid', label: 'Hybrid' },
+  { key: 'electric', label: 'Electric' },
+];
+export const VEHICLE_TRANSMISSIONS: readonly { key: VehicleTransmission; label: string }[] = [
+  { key: 'manual', label: 'Manual' },
+  { key: 'automatic', label: 'Automatic' },
+];
+export const VEHICLE_ORIGINS: readonly { key: VehicleOrigin; label: string }[] = [
+  { key: 'imported', label: 'Imported, never driven here' },
+  { key: 'local', label: 'Used in the country' },
+];
+
+/** Makes offered on the Sell form (any other can be typed). */
+export const VEHICLE_MAKES: readonly string[] = [
+  'Toyota', 'Hyundai', 'Kia', 'Mercedes-Benz', 'Nissan', 'Honda', 'Peugeot', 'Renault', 'Mitsubishi', 'Suzuki',
+  'Ford', 'Volkswagen', 'BMW', 'Lexus', 'Mazda', 'Isuzu', 'Land Rover', 'Chevrolet', 'Audi', 'Opel', 'Citroën',
+  'Jeep', 'Subaru', 'Dacia', 'Daewoo', 'Geely', 'Chery', 'Great Wall', 'BYD', 'JAC', 'Foton', 'Sinotruk',
+  'Iveco', 'MAN', 'Scania', 'DAF', 'Yamaha', 'TVS', 'Bajaj', 'Haojue', 'Sanya', 'Nanfang', 'Dayun', 'Kymco',
+];
+
+/** Safety tips added on vehicles. */
+export const VEHICLE_SAFETY_TIPS: readonly string[] = [
+  "Check the registration papers (carte grise) and customs papers against the seller's ID.",
+  'See the vehicle at a garage and have a mechanic check it before you pay.',
+  'Never pay a deposit to "hold" a vehicle you have not seen: it is the most common vehicle scam.',
+];
+
+export function vehicleLabel(list: readonly { key: string; label: string }[], key: string): string {
+  return list.find((entry) => entry.key === key)?.label ?? '';
+}
+
+/** A vehicle from stored data, or null when it is missing or malformed. */
+export function readVehicle(value: unknown): MarketVehicle | null {
+  if (!value || typeof value !== 'object') return null;
+  const v = value as Record<string, unknown>;
+  const str = (x: unknown, max: number) => (typeof x === 'string' ? x.slice(0, max) : '');
+  const pick = <T extends string>(list: readonly { key: T }[], x: unknown): T | '' =>
+    (list.find((entry) => entry.key === x)?.key ?? '') as T | '';
+  const type = pick(VEHICLE_TYPES, v['type']);
+  const year = typeof v['year'] === 'number' && Number.isFinite(v['year']) ? Math.round(v['year']) : 0;
+  if (!type || !str(v['make'], 30) || !year) return null;
+  const mileage = typeof v['mileage'] === 'number' && Number.isFinite(v['mileage']) && v['mileage'] >= 0 ? Math.round(v['mileage']) : null;
+  const yesNo = (x: unknown) => (x === true ? true : x === false ? false : null);
+  return {
+    type,
+    make: str(v['make'], 30),
+    model: str(v['model'], 40),
+    year,
+    mileage,
+    fuel: pick(VEHICLE_FUELS, v['fuel']),
+    transmission: pick(VEHICLE_TRANSMISSIONS, v['transmission']),
+    origin: pick(VEHICLE_ORIGINS, v['origin']),
+    customsCleared: yesNo(v['customsCleared']),
+    papersInName: yesNo(v['papersInName']),
+  };
+}
+
+/** "145,000 km" / "145 000 km". */
+export function mileageText(km: number, language: string): string {
+  return `${new Intl.NumberFormat(language === 'fr' ? 'fr-FR' : 'en-US').format(km)} km`;
+}
+
+/**
+ * The short line under a vehicle's title on cards: "2012 · 145,000 km ·
+ * Diesel · Automatic" (labels are translation keys; the caller translates).
+ */
+export function vehicleSummary(vehicle: MarketVehicle | null, language: string): { text: string; key?: boolean }[] {
+  if (!vehicle) return [];
+  const parts: { text: string; key?: boolean }[] = [{ text: String(vehicle.year) }];
+  if (vehicle.mileage !== null) parts.push({ text: mileageText(vehicle.mileage, language) });
+  if (vehicle.fuel) parts.push({ text: vehicleLabel(VEHICLE_FUELS, vehicle.fuel), key: true });
+  if (vehicle.transmission) parts.push({ text: vehicleLabel(VEHICLE_TRANSMISSIONS, vehicle.transmission), key: true });
+  return parts;
+}
+
+export type MarketSort = 'best' | 'newest' | 'price-asc' | 'price-desc';
+export const MARKET_SORTS: readonly { key: MarketSort; label: string }[] = [
+  { key: 'best', label: 'Best match' },
+  { key: 'newest', label: 'Newest' },
+  { key: 'price-asc', label: 'Price: low to high' },
+  { key: 'price-desc', label: 'Price: high to low' },
+];
+
+/** Category words for suggestions (as CATEGORY_WORDS in market-items-policy.ts). */
+export const CATEGORY_SEARCH_WORDS: Record<string, string> = {
+  phones: 'phones phone telephone telephones smartphone portable',
+  electronics: 'electronics electronique',
+  vehicles: 'vehicles vehicle vehicules voiture car moto',
+  clothing: 'clothing clothes shoes vetements chaussures',
+  home: 'home furniture maison meubles',
+  building: 'building materials materiaux construction',
+  agriculture: 'agriculture food alimentation',
+  beauty: 'beauty beaute',
+  books: 'books school livres ecole',
+  business: 'business equipment equipement professionnel',
+  free: 'free gratuit',
+};
 
 /** Items shown at a time; "Show more" adds as many again. */
 export const MARKET_PAGE_SIZE = 24;
@@ -155,6 +290,15 @@ export interface MarketFilters {
   maxPrice: number | null;
   condition: '' | MarketCondition;
   delivery: boolean;
+  sort: MarketSort;
+  /** Vehicle filters: an item without vehicle details does not match them. */
+  make: string;
+  yearMin: number | null;
+  yearMax: number | null;
+  mileageMax: number | null;
+  fuel: VehicleFuel | '';
+  transmission: VehicleTransmission | '';
+  customsCleared: boolean;
 }
 
 export const NO_FILTERS: MarketFilters = {
@@ -166,7 +310,48 @@ export const NO_FILTERS: MarketFilters = {
   maxPrice: null,
   condition: '',
   delivery: false,
+  sort: 'best',
+  make: '',
+  yearMin: null,
+  yearMax: null,
+  mileageMax: null,
+  fuel: '',
+  transmission: '',
+  customsCleared: false,
 };
+
+/** Whether any vehicle filter is set. */
+export function hasVehicleFilters(filters: MarketFilters): boolean {
+  return !!(filters.make || filters.yearMin !== null || filters.yearMax !== null || filters.mileageMax !== null ||
+    filters.fuel || filters.transmission || filters.customsCleared);
+}
+
+function matchesVehicle(item: Pick<MarketItem, 'vehicle'>, filters: MarketFilters): boolean {
+  if (!hasVehicleFilters(filters)) return true;
+  const v = item.vehicle;
+  if (!v) return false;
+  if (filters.make && normaliseText(v.make) !== normaliseText(filters.make)) return false;
+  if (filters.yearMin !== null && v.year < filters.yearMin) return false;
+  if (filters.yearMax !== null && v.year > filters.yearMax) return false;
+  if (filters.mileageMax !== null && (v.mileage === null || v.mileage > filters.mileageMax)) return false;
+  if (filters.fuel && v.fuel !== filters.fuel) return false;
+  if (filters.transmission && v.transmission !== filters.transmission) return false;
+  if (filters.customsCleared && v.customsCleared !== true) return false;
+  return true;
+}
+
+/** Makes of the vehicles listed (for the Make filter), most items first. */
+export function makeOptions(items: readonly MarketItem[]): string[] {
+  const counts = new Map<string, { make: string; count: number }>();
+  for (const item of items) {
+    if (item.status !== 'active' || !item.vehicle) continue;
+    const key = normaliseText(item.vehicle.make);
+    const entry = counts.get(key) ?? { make: item.vehicle.make, count: 0 };
+    entry.count++;
+    counts.set(key, entry);
+  }
+  return [...counts.values()].sort((a, b) => b.count - a.count || a.make.localeCompare(b.make)).map((e) => e.make);
+}
 
 /** Whether every word typed begins one of the item's words ("tel" finds "telephone"). */
 export function matchesText(item: Pick<MarketItem, 'words' | 'title'>, text: string): boolean {
@@ -186,7 +371,10 @@ export function sameCity(a: string, b: string): boolean {
  * country (or every country), newest first within each. Returns where the
  * other places start, so the page can put a heading there.
  */
-export function browseItems<T extends MarketItem>(items: readonly T[], filters: MarketFilters): { items: T[]; elsewhereFrom: number } {
+export function browseItems<T extends MarketItem>(
+  items: readonly T[],
+  filters: MarketFilters,
+): { items: T[]; elsewhereFrom: number; exact: boolean } {
   const minPrice = filters.minPrice ?? 0;
   const maxPrice = filters.maxPrice ?? Infinity;
   const matching = items.filter((item) => {
@@ -196,13 +384,27 @@ export function browseItems<T extends MarketItem>(items: readonly T[], filters: 
     if (filters.condition && item.condition !== filters.condition) return false;
     if (filters.delivery && !item.delivery) return false;
     if ((filters.minPrice !== null || filters.maxPrice !== null) && (item.price < minPrice || item.price > maxPrice)) return false;
-    return matchesText(item, filters.text);
+    return matchesVehicle(item, filters);
   });
-  const ordered = [...matching].sort((a, b) => b.listedAt - a.listedAt);
-  if (!filters.city) return { items: ordered, elsewhereFrom: -1 };
+  // Words typed: every word (or, when no item has them all, the closest), forgiving typos and synonyms.
+  const found = searchItems(matching, filters.text);
+  const score = new Map(found.items.map(({ item, score }) => [item.id, score]));
+  const priceOf = (item: T) => (item.price > 0 ? item.price : isFree(item) ? 0 : Infinity);
+  const order = (a: T, b: T): number => {
+    if (filters.sort === 'price-asc') return priceOf(a) - priceOf(b) || b.listedAt - a.listedAt;
+    if (filters.sort === 'price-desc') {
+      const pa = priceOf(a) === Infinity ? -1 : priceOf(a);
+      const pb = priceOf(b) === Infinity ? -1 : priceOf(b);
+      return pb - pa || b.listedAt - a.listedAt;
+    }
+    if (filters.sort === 'best' && filters.text.trim()) return (score.get(b.id) ?? 0) - (score.get(a.id) ?? 0) || b.listedAt - a.listedAt;
+    return b.listedAt - a.listedAt;
+  };
+  const ordered = found.items.map(({ item }) => item).sort(order);
+  if (!filters.city) return { items: ordered, elsewhereFrom: -1, exact: found.exact };
   const here = ordered.filter((item) => sameCity(item.city, filters.city));
   const elsewhere = ordered.filter((item) => !sameCity(item.city, filters.city));
-  return { items: [...here, ...elsewhere], elsewhereFrom: elsewhere.length ? here.length : -1 };
+  return { items: [...here, ...elsewhere], elsewhereFrom: elsewhere.length ? here.length : -1, exact: found.exact };
 }
 
 /** Cities with active items in a country ('' = all), most items first, in their most used spelling. */
@@ -327,6 +529,7 @@ export function readMarketItem(id: string, data: Record<string, unknown>): Marke
     city: str(data['city']),
     neighbourhood: str(data['neighbourhood']),
     delivery: data['delivery'] === true,
+    vehicle: readVehicle(data['vehicle']),
     photos,
     sellerId: str(data['sellerId']),
     sellerName: str(data['sellerName']),

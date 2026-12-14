@@ -62,6 +62,8 @@ export interface MarketItemInput {
   delivery: boolean;
   photos: MarketPhoto[];
   companyId?: string;
+  /** Category Vehicles. */
+  vehicle?: Record<string, unknown>;
 }
 
 /** Firestore Timestamps to ms, so readMarketItem reads documents and the list copy alike. */

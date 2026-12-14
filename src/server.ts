@@ -547,6 +547,8 @@ async function buildMarket(): Promise<OpenJobsPayload> {
       city: data['city'] ?? '',
       neighbourhood: data['neighbourhood'] ?? '',
       delivery: data['delivery'] === true,
+      // Vehicles: make, model, year, mileage … for the card line and the filters.
+      vehicle: data['vehicle'] && typeof data['vehicle'] === 'object' ? data['vehicle'] : null,
       photos: photo ? [{ url: photo.url, path: '', width: photo.width, height: photo.height }] : [],
       sellerId: data['sellerId'] ?? '',
       sellerName: data['sellerName'] ?? '',

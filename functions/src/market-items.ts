@@ -180,7 +180,7 @@ export const marketItemAction = onCall({region: REGION}, async (request) => {
   if (Number(seller.get("marketRulesVersion") ?? 0) < MARKET_RULES_VERSION) {
     throw new HttpsError("failed-precondition", "Accept the prohibited items list before you sell.");
   }
-  const checked = checkItem(data);
+  const checked = checkItem(data, now);
   if (!checked.ok) throw new HttpsError("invalid-argument", checked.message);
   const photos = checkPhotos(data.photos, uid, id);
   if (!photos.ok) throw new HttpsError("invalid-argument", photos.message);

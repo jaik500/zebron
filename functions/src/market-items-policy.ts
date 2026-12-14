@@ -82,6 +82,80 @@ export function searchWords(value: unknown): string[] {
     .filter((word) => word.length > 0);
 }
 
+export const VEHICLE_TYPES = ["car", "suv", "pickup", "van", "truck", "motorbike"] as const;
+export const VEHICLE_FUELS = ["petrol", "diesel", "hybrid", "electric"] as const;
+export const VEHICLE_TRANSMISSIONS = ["manual", "automatic"] as const;
+/** imported: "venue d'Europe", never driven in the country; local: used in the country. */
+export const VEHICLE_ORIGINS = ["imported", "local"] as const;
+export const MAX_MILEAGE_KM = 2_000_000;
+
+export interface ItemVehicle {
+  type: typeof VEHICLE_TYPES[number];
+  make: string;
+  model: string;
+  year: number;
+  /** Kilometres, or null when not given. */
+  mileage: number | null;
+  fuel: typeof VEHICLE_FUELS[number] | "";
+  transmission: typeof VEHICLE_TRANSMISSIONS[number] | "";
+  origin: typeof VEHICLE_ORIGINS[number] | "";
+  /** Customs cleared (dédouané); null when not said. */
+  customsCleared: boolean | null;
+  /** Registration papers (carte grise) in the seller's name; null when not said. */
+  papersInName: boolean | null;
+}
+
+const yesNo = (value: unknown): boolean | null => (value === true ? true : value === false ? false : null);
+const oneOf = <T extends string>(list: readonly T[], value: unknown): T | "" =>
+  (list as readonly unknown[]).includes(value) ? value as T : "";
+
+/**
+ * A vehicle's details (category Vehicles): type, make and year are needed.
+ * @param {unknown} value From the form.
+ * @param {number} nowMs Now in ms (the latest year allowed is next year).
+ * @return {Checked} The details to store, or why not.
+ */
+export function checkVehicle(value: unknown, nowMs: number): Checked<ItemVehicle> {
+  const v = (value && typeof value === "object" ? value : {}) as Record<string, unknown>;
+  const type = oneOf(VEHICLE_TYPES, v.type);
+  if (!type) return {ok: false, message: "Choose the type of vehicle."};
+  const make = line(v.make, 30);
+  if (make.length < 2) return {ok: false, message: "Enter the make (for example Toyota)."};
+  const model = line(v.model, 40);
+  const year = Math.round(Number(v.year));
+  const latest = new Date(nowMs).getUTCFullYear() + 1;
+  if (!Number.isFinite(year) || year < 1950 || year > latest) return {ok: false, message: "Enter the year (for example 2012)."};
+  const rawMileage = v.mileage === null || v.mileage === undefined || v.mileage === "" ? null : Math.round(Number(v.mileage));
+  if (rawMileage !== null && (!Number.isFinite(rawMileage) || rawMileage < 0 || rawMileage > MAX_MILEAGE_KM)) {
+    return {ok: false, message: "Enter the mileage in kilometres."};
+  }
+  return {
+    ok: true,
+    value: {
+      type, make, model, year, mileage: rawMileage,
+      fuel: oneOf(VEHICLE_FUELS, v.fuel),
+      transmission: oneOf(VEHICLE_TRANSMISSIONS, v.transmission),
+      origin: oneOf(VEHICLE_ORIGINS, v.origin),
+      customsCleared: yesNo(v.customsCleared),
+      papersInName: yesNo(v.papersInName),
+    },
+  };
+}
+
+/** Vehicle words in English and French, so "4x4", "voiture" or "automatique" find it. */
+const VEHICLE_WORDS: Record<string, string> = {
+  car: "car voiture", suv: "suv 4x4 jeep", pickup: "pickup pick-up", van: "van minibus bus", truck: "truck camion",
+  motorbike: "moto motorbike motorcycle", petrol: "petrol essence", diesel: "diesel gasoil", hybrid: "hybrid hybride",
+  electric: "electric electrique", manual: "manual manuelle", automatic: "automatic automatique",
+};
+
+/** Search words of a vehicle: make, model, year, type, fuel and gearbox. */
+export function vehicleWords(vehicle: ItemVehicle | null): string {
+  if (!vehicle) return "";
+  return [vehicle.make, vehicle.model, String(vehicle.year), VEHICLE_WORDS[vehicle.type], VEHICLE_WORDS[vehicle.fuel], VEHICLE_WORDS[vehicle.transmission]]
+    .filter(Boolean).join(" ");
+}
+
 /** Category names in English and French, so "telephone" finds Phones. */
 const CATEGORY_WORDS: Record<MarketCategory, string> = {
   phones: "phones phone telephone telephones smartphone",
@@ -97,10 +171,21 @@ const CATEGORY_WORDS: Record<MarketCategory, string> = {
   free: "free gratuit",
 };
 
-/** Search words for an item: title, category (English and French), neighbourhood and city; at most 60. */
-export function itemWords(item: {title: string; category: MarketCategory; city: string; neighbourhood: string}): string[] {
-  const all = searchWords(`${item.title} ${CATEGORY_WORDS[item.category] ?? ""} ${item.neighbourhood} ${item.city}`);
-  return Array.from(new Set(all.filter((word) => word.length > 1 || /\d/.test(word)))).slice(0, 60);
+export const MAX_ITEM_WORDS = 80;
+
+/**
+ * Search words for an item, at most MAX_ITEM_WORDS: title, category (English
+ * and French), vehicle details, neighbourhood and city first, then the
+ * first words of the description.
+ */
+export function itemWords(item: {
+  title: string; category: MarketCategory; city: string; neighbourhood: string;
+  description?: string; vehicle?: ItemVehicle | null;
+}): string[] {
+  const keep = (text: string) => searchWords(text).filter((word) => word.length > 1 || /\d/.test(word));
+  const main = keep(`${item.title} ${CATEGORY_WORDS[item.category] ?? ""} ${vehicleWords(item.vehicle ?? null)} ${item.neighbourhood} ${item.city}`);
+  const described = keep((item.description ?? "").slice(0, 600)).filter((word) => word.length > 2 || /\d/.test(word));
+  return Array.from(new Set([...main, ...described])).slice(0, MAX_ITEM_WORDS);
 }
 
 /** Whether a title names a prohibited item plainly. */
@@ -171,6 +256,8 @@ export interface ItemFields {
   city: string;
   neighbourhood: string;
   delivery: boolean;
+  /** Category Vehicles only; null otherwise. */
+  vehicle: ItemVehicle | null;
   words: string[];
 }
 
@@ -179,7 +266,7 @@ export interface ItemFields {
  * @param {Record<string, unknown>} input From the form.
  * @return {Checked} The fields to store, or why not.
  */
-export function checkItem(input: Record<string, unknown>): Checked<ItemFields> {
+export function checkItem(input: Record<string, unknown>, nowMs = Date.now()): Checked<ItemFields> {
   const title = line(input.title, 100);
   if (title.length < 3) return {ok: false, message: "Give your item a title (at least 3 characters)."};
   if (hasBlockedWord(title)) return {ok: false, message: "This item is on Market's prohibited list."};
@@ -201,13 +288,19 @@ export function checkItem(input: Record<string, unknown>): Checked<ItemFields> {
   if (city.length < 2) return {ok: false, message: "Enter the city."};
   const neighbourhood = line(input.neighbourhood, 60);
   const delivery = input.delivery === true;
+  let vehicle: ItemVehicle | null = null;
+  if (category === "vehicles") {
+    const checked = checkVehicle(input.vehicle, nowMs);
+    if (!checked.ok) return checked;
+    vehicle = checked.value;
+  }
   return {
     ok: true,
     value: {
       title, category, description,
       price: currency === "XAF" ? Math.round(price) : Math.round(price * 100) / 100,
-      negotiable, currency, condition, country, city, neighbourhood, delivery,
-      words: itemWords({title, category, city, neighbourhood}),
+      negotiable, currency, condition, country, city, neighbourhood, delivery, vehicle,
+      words: itemWords({title, category, city, neighbourhood, description, vehicle}),
     },
   };
 }

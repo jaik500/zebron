@@ -10,7 +10,18 @@ import { I18nService } from '../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { AuthService } from '../../core/services/auth.service';
 import { CompanyFollowService } from '../companies/company-page.service';
-import { MARKET_CATEGORIES, MAX_MARKET_PHOTOS, MarketCondition, MarketPhoto, PROHIBITED_ITEMS } from './market.model';
+import {
+  MARKET_CATEGORIES,
+  MAX_MARKET_PHOTOS,
+  MarketCondition,
+  MarketPhoto,
+  PROHIBITED_ITEMS,
+  VEHICLE_FUELS,
+  VEHICLE_MAKES,
+  VEHICLE_ORIGINS,
+  VEHICLE_TRANSMISSIONS,
+  VEHICLE_TYPES,
+} from './market.model';
 import { MarketSeller, MarketService } from './market.service';
 
 /** Cities offered while typing (any city can be typed). */
@@ -117,7 +128,7 @@ interface PhotoSlot {
           </fieldset>
 
           <label class="block text-sm font-semibold text-[#032D42]">{{ 'Title' | t }}
-            <input name="title" required minlength="3" maxlength="100" [(ngModel)]="title" [placeholder]="'For example: Samsung Galaxy A14, 128 GB' | t" class="mt-1 block h-11 w-full rounded-xl border border-[#B8D1D3] px-3 font-normal" />
+            <input name="title" required minlength="3" maxlength="100" [(ngModel)]="title" [placeholder]="(category === 'vehicles' ? 'For example: Toyota Corolla 2012, clean' : 'For example: Samsung Galaxy A14, 128 GB') | t" class="mt-1 block h-11 w-full rounded-xl border border-[#B8D1D3] px-3 font-normal" />
           </label>
           <label class="block text-sm font-semibold text-[#032D42]">{{ 'Category' | t }}
             <select name="category" required [(ngModel)]="category" class="mt-1 block h-11 w-full rounded-xl border border-[#B8D1D3] bg-white px-3 font-normal">
@@ -125,6 +136,63 @@ interface PhotoSlot {
               @for (c of categories; track c.key) { <option [value]="c.key">{{ c.label | t }}</option> }
             </select>
           </label>
+          <!-- Vehicles: the details buyers ask first (checkVehicle in functions/src/market-items-policy.ts). -->
+          @if (category === 'vehicles') {
+            <fieldset class="grid gap-3 rounded-2xl border border-[#D6E6E7] bg-[#F7FBFB] p-4 sm:grid-cols-2" data-testid="market-vehicle">
+              <legend class="px-1 text-sm font-semibold text-[#032D42]">{{ 'Vehicle details' | t }}</legend>
+              <label class="block text-sm font-semibold text-[#032D42]">{{ 'Type' | t }}
+                <select name="vehicleType" required [(ngModel)]="vehicleType" class="mt-1 block h-11 w-full rounded-xl border border-[#B8D1D3] bg-white px-3 font-normal">
+                  <option value="" disabled>{{ 'Choose' | t }}</option>
+                  @for (v of vehicleTypes; track v.key) { <option [value]="v.key">{{ v.label | t }}</option> }
+                </select>
+              </label>
+              <label class="block text-sm font-semibold text-[#032D42]">{{ 'Make' | t }}
+                <input name="vehicleMake" required minlength="2" maxlength="30" [(ngModel)]="vehicleMake" list="market-makes" [placeholder]="'For example: Toyota' | t" class="mt-1 block h-11 w-full rounded-xl border border-[#B8D1D3] bg-white px-3 font-normal" />
+                <datalist id="market-makes">@for (m of vehicleMakes; track m) { <option [value]="m"></option> }</datalist>
+              </label>
+              <label class="block text-sm font-semibold text-[#032D42]">{{ 'Model' | t }}
+                <input name="vehicleModel" maxlength="40" [(ngModel)]="vehicleModel" [placeholder]="'For example: Corolla' | t" class="mt-1 block h-11 w-full rounded-xl border border-[#B8D1D3] bg-white px-3 font-normal" />
+              </label>
+              <label class="block text-sm font-semibold text-[#032D42]">{{ 'Year' | t }}
+                <input type="number" name="vehicleYear" required min="1950" [max]="latestYear" inputmode="numeric" [(ngModel)]="vehicleYear" [placeholder]="'For example: 2012' | t" class="mt-1 block h-11 w-full rounded-xl border border-[#B8D1D3] bg-white px-3 font-normal" />
+              </label>
+              <label class="block text-sm font-semibold text-[#032D42]">{{ 'Mileage (km)' | t }}
+                <input type="number" name="vehicleMileage" min="0" max="2000000" inputmode="numeric" [(ngModel)]="vehicleMileage" class="mt-1 block h-11 w-full rounded-xl border border-[#B8D1D3] bg-white px-3 font-normal" />
+              </label>
+              <label class="block text-sm font-semibold text-[#032D42]">{{ 'Fuel' | t }}
+                <select name="vehicleFuel" [(ngModel)]="vehicleFuel" class="mt-1 block h-11 w-full rounded-xl border border-[#B8D1D3] bg-white px-3 font-normal">
+                  <option value="">{{ 'Not said' | t }}</option>
+                  @for (v of vehicleFuels; track v.key) { <option [value]="v.key">{{ v.label | t }}</option> }
+                </select>
+              </label>
+              <label class="block text-sm font-semibold text-[#032D42]">{{ 'Gearbox' | t }}
+                <select name="vehicleTransmission" [(ngModel)]="vehicleTransmission" class="mt-1 block h-11 w-full rounded-xl border border-[#B8D1D3] bg-white px-3 font-normal">
+                  <option value="">{{ 'Not said' | t }}</option>
+                  @for (v of vehicleTransmissions; track v.key) { <option [value]="v.key">{{ v.label | t }}</option> }
+                </select>
+              </label>
+              <label class="block text-sm font-semibold text-[#032D42]">{{ 'Where it comes from' | t }}
+                <select name="vehicleOrigin" [(ngModel)]="vehicleOrigin" class="mt-1 block h-11 w-full rounded-xl border border-[#B8D1D3] bg-white px-3 font-normal">
+                  <option value="">{{ 'Not said' | t }}</option>
+                  @for (v of vehicleOrigins; track v.key) { <option [value]="v.key">{{ v.label | t }}</option> }
+                </select>
+              </label>
+              <label class="block text-sm font-semibold text-[#032D42]">{{ 'Customs cleared' | t }}
+                <select name="vehicleCustoms" [(ngModel)]="vehicleCustoms" class="mt-1 block h-11 w-full rounded-xl border border-[#B8D1D3] bg-white px-3 font-normal">
+                  <option value="">{{ 'Not said' | t }}</option>
+                  <option value="yes">{{ 'Yes' | t }}</option>
+                  <option value="no">{{ 'No' | t }}</option>
+                </select>
+              </label>
+              <label class="block text-sm font-semibold text-[#032D42]">{{ 'Registration papers in your name' | t }}
+                <select name="vehiclePapers" [(ngModel)]="vehiclePapers" class="mt-1 block h-11 w-full rounded-xl border border-[#B8D1D3] bg-white px-3 font-normal">
+                  <option value="">{{ 'Not said' | t }}</option>
+                  <option value="yes">{{ 'Yes' | t }}</option>
+                  <option value="no">{{ 'No' | t }}</option>
+                </select>
+              </label>
+            </fieldset>
+          }
 
           @if (category !== 'free') {
             <div class="grid grid-cols-[minmax(0,1fr)_auto] gap-3">
@@ -241,6 +309,24 @@ export class MarketSellComponent implements OnDestroy {
   protected neighbourhood = '';
   protected delivery = false;
   protected companyId = '';
+
+  // Vehicle details (category Vehicles).
+  protected readonly vehicleTypes = VEHICLE_TYPES;
+  protected readonly vehicleFuels = VEHICLE_FUELS;
+  protected readonly vehicleTransmissions = VEHICLE_TRANSMISSIONS;
+  protected readonly vehicleOrigins = VEHICLE_ORIGINS;
+  protected readonly vehicleMakes = VEHICLE_MAKES;
+  protected readonly latestYear = new Date().getFullYear() + 1;
+  protected vehicleType = '';
+  protected vehicleMake = '';
+  protected vehicleModel = '';
+  protected vehicleYear: number | null = null;
+  protected vehicleMileage: number | null = null;
+  protected vehicleFuel = '';
+  protected vehicleTransmission = '';
+  protected vehicleOrigin = '';
+  protected vehicleCustoms: '' | 'yes' | 'no' = '';
+  protected vehiclePapers: '' | 'yes' | 'no' = '';
   /** The id photos are uploaded under (a new id for a new item). */
   private itemId = '';
   private removedStored: MarketPhoto[] = [];
@@ -290,6 +376,20 @@ export class MarketSellComponent implements OnDestroy {
         this.neighbourhood = item.neighbourhood;
         this.delivery = item.delivery;
         this.companyId = item.company?.id ?? '';
+        if (item.vehicle) {
+          const v = item.vehicle;
+          const yesNo = (b: boolean | null) => (b === true ? 'yes' : b === false ? 'no' : '');
+          this.vehicleType = v.type;
+          this.vehicleMake = v.make;
+          this.vehicleModel = v.model;
+          this.vehicleYear = v.year;
+          this.vehicleMileage = v.mileage;
+          this.vehicleFuel = v.fuel;
+          this.vehicleTransmission = v.transmission;
+          this.vehicleOrigin = v.origin;
+          this.vehicleCustoms = yesNo(v.customsCleared);
+          this.vehiclePapers = yesNo(v.papersInName);
+        }
         this.photos.set(item.photos.map((stored) => ({ stored, previewUrl: stored.url })));
       } else {
         this.itemId = this.market.newId();
@@ -374,6 +474,7 @@ export class MarketSellComponent implements OnDestroy {
           delivery: !!this.delivery,
           photos,
           ...(this.companyId ? { companyId: this.companyId } : {}),
+          ...(this.category === 'vehicles' ? { vehicle: this.vehicleInput() } : {}),
         });
         // Stored photos taken out are deleted by the server; the slots now hold what was saved.
         this.photos.set(photos.map((stored) => ({ stored, previewUrl: stored.url })));
@@ -385,6 +486,23 @@ export class MarketSellComponent implements OnDestroy {
         throw error;
       }
     });
+  }
+
+  private vehicleInput(): Record<string, unknown> {
+    const yesNo = (value: string) => (value === 'yes' ? true : value === 'no' ? false : null);
+    const mileage = this.vehicleMileage === null || (this.vehicleMileage as unknown) === '' ? null : Number(this.vehicleMileage);
+    return {
+      type: this.vehicleType,
+      make: this.vehicleMake,
+      model: this.vehicleModel,
+      year: Number(this.vehicleYear ?? 0),
+      mileage,
+      fuel: this.vehicleFuel,
+      transmission: this.vehicleTransmission,
+      origin: this.vehicleOrigin,
+      customsCleared: yesNo(this.vehicleCustoms),
+      papersInName: yesNo(this.vehiclePapers),
+    };
   }
 
   private async run(work: () => Promise<void>): Promise<void> {

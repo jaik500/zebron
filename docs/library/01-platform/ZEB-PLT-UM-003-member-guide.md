@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.33
+version: 1.34
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -177,6 +177,20 @@ city (from your profile, or the place you chose last time), then the rest
 of the country; change the country and city at the top, or choose **Every
 country**. Search with words, tap a category, and use **Filters** for a
 price range, **Brand new** or **Used**, and **Delivery possible**.
+
+- **Search** forgives small spelling mistakes and knows everyday English
+  and French words ("frigo", "portable", "voiture", "moto"). As you type,
+  suggestions show your recent searches, categories and searches from items
+  for sale. Items with every word come first; if none has them all, Market
+  says **No exact matches** and shows similar items. **Sort** by best match,
+  newest, or price.
+- **Vehicles:** the seller gives the type, make, model, year, mileage,
+  fuel, gearbox, where it comes from (imported or used in the country),
+  whether it is customs cleared and whether the registration papers (carte
+  grise) are in their name. Under **Vehicles**, **Filters** add make, year,
+  highest mileage, fuel, gearbox and **Customs cleared**. Check the papers
+  against the seller's ID, have a mechanic check the vehicle, and never pay
+  a deposit to "hold" a vehicle you have not seen.
 
 - **An item** shows up to 5 photos, the price in FCFA (or **Negotiable** or
   **Free**), the condition, when it was posted, the neighbourhood and city
@@ -487,5 +501,6 @@ ticket at `/support`.
 | 1.31 | 2026-12-14 | Zebron platform team (written with Claude) | §7: Market (browse, item page, sell, My items, Saved, safety, prohibited items, 18 or older) |
 | 1.32 | 2026-12-14 | Zebron platform team (written with Claude) | §9: Groups (create, Public or Private, join, invite, report); Communities in the left column. Owner approval needed |
 | 1.33 | 2026-12-14 | Zebron platform team (written with Claude) | §7: Market messages show the item (card, About this item, Mark as sold in the chat). Owner approval needed |
+| 1.34 | 2026-12-14 | Zebron platform team (written with Claude) | §7: Market search (typos, everyday words, suggestions, Sort) and vehicle details and filters. Owner approval needed |
 | 1.1 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |
 | 1.10 | 2026-12-07 | Zebron owner | Approved 1.7 to 1.10 ("i approve") |
