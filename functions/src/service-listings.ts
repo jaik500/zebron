@@ -145,7 +145,7 @@ export const reportServiceListing = onCall({region: REGION}, async (request) => 
   const db = getFirestore();
   const listingRef = db.doc(`serviceListings/${id}`);
   const reportRef = db.doc(`serviceReports/${id}_${uid}`);
-  return db.runTransaction(async (tx) => {
+  const result = await db.runTransaction(async (tx) => {
     const [listing, existing] = await Promise.all([tx.get(listingRef), tx.get(reportRef)]);
     if (!listing.exists || listing.get("status") !== "published") {
       throw new HttpsError("not-found", "This service no longer exists.");
@@ -170,8 +170,10 @@ export const reportServiceListing = onCall({region: REGION}, async (request) => 
       reportCount: open,
       ...(hide ? {status: HIDDEN_STATUS, hiddenAt: FieldValue.serverTimestamp()} : {}),
     });
-    return {hidden: hide};
+    return {hidden: hide, sellerId: String(listing.get("sellerId") ?? ""), title: String(listing.get("title") ?? "")};
   });
+  if (result.hidden) await notifySeller(result.sellerId, "hidden", id, result.title);
+  return {hidden: result.hidden};
 });
 
 const MODERATION = ["hide", "restore", "dismiss", "delete"] as const;
@@ -202,5 +204,43 @@ export const moderateServiceListing = onCall({region: REGION}, async (request) =
   if (action === "restore") batch.update(listingRef, {status: "published", reportCount: 0, hiddenAt: FieldValue.delete()});
   if (action === "dismiss") batch.update(listingRef, {reportCount: 0});
   await batch.commit();
+  if (action !== "dismiss" && !(action === "hide" && listing.get("status") === HIDDEN_STATUS)) {
+    await notifySeller(String(listing.get("sellerId") ?? ""), action, id, String(listing.get("title") ?? ""));
+  }
   return {id};
 });
+
+/**
+ * Tells the seller what Zebron did with their service: a system
+ * notification (no actor) on the Notifications page, opening the service
+ * (or My services after a delete). Never blocks the action it follows.
+ * @param {string} sellerId The seller.
+ * @param {string} what hidden (or hide), restore or delete.
+ * @param {string} id The listing.
+ * @param {string} title The listing's title.
+ * @return {Promise<void>} Done.
+ */
+export async function notifySeller(sellerId: string, what: string, id: string, title: string): Promise<void> {
+  if (!safeId(sellerId)) return;
+  const name = `"${title.slice(0, 80)}"`;
+  const message = what === "restore" ?
+    `Zebron reviewed your service ${name} and published it again.` :
+    what === "delete" ?
+      `Zebron removed your service ${name} after review. To ask about it, contact Zebron support.` :
+      `Zebron has hidden your service ${name} after reports, until it is reviewed. Buyers cannot see it. To ask for a review, contact Zebron support.`;
+  try {
+    await getFirestore().collection("communityNotifications").add({
+      recipientId: sellerId,
+      actorId: null,
+      actorDisplayName: "Zebron",
+      actorPhotoUrl: "",
+      type: "moderation",
+      message,
+      route: what === "delete" ? "/services/mine" : `/services/${id}`,
+      read: false,
+      createdAt: FieldValue.serverTimestamp(),
+    });
+  } catch (error) {
+    console.error("notifySeller failed", error);
+  }
+}

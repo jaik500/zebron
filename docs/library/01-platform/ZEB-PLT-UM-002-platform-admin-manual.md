@@ -251,8 +251,9 @@ person, spam, something else) and details.
 - **Restore**: published again, reports closed. **Hide**: hide it yourself.
   **Dismiss reports**: close the reports and leave it published.
   **Delete**: deleted for good, reports closed.
-- The seller is not notified; if they contact support, review the service
-  here. Treat young-person safety reports first.
+- The seller gets a notification from Zebron when the service is hidden,
+  restored or deleted (not when reports are dismissed); if they contact
+  support, review the service here. Treat young-person safety reports first.
 
 **Admin → Market** (/admin/market) does the same for Market, the goods
 marketplace: items members reported and items Zebron has hidden, with the
