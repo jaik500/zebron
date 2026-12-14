@@ -52,19 +52,20 @@ const RECENT_KEY = 'zebron.market.recent';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FormsModule, RouterLink, MatIconModule, MatMenuModule, TranslatePipe, MarketCardComponent],
   template: `
-    <div class="zb-page mt-16 py-4 sm:py-6">
-      <div class="flex items-end justify-between gap-3">
+    <div class="mt-16">
+     <header class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">
+      <div class="zb-page flex items-end justify-between gap-3 py-2 sm:py-2.5">
         <div class="min-w-0 flex-1">
           <div class="flex items-center justify-between gap-2">
-            <h1 class="text-2xl font-semibold text-[#032D42]">{{ 'Market' | t }}</h1>
+            <h1 class="text-2xl font-semibold text-white">{{ 'Market' | t }}</h1>
             <!-- Phones: Saved beside a ⋮ menu with My items, Sell and Saved. -->
             <div class="flex shrink-0 items-center gap-1 sm:hidden">
               <a [routerLink]="signedIn() ? '/market/saved' : '/login'" [attr.aria-label]="'Saved' | t" [title]="'Saved' | t"
-                class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#B8D1D3] bg-white text-[#007979] hover:bg-[#E5F4F4]" data-testid="market-saved-icon">
+                class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#007979] hover:bg-teal-50" data-testid="market-saved-icon">
                 <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px] !leading-none">favorite_border</mat-icon>
               </a>
               <button type="button" [matMenuTriggerFor]="marketMenu" [attr.aria-label]="'More' | t" [title]="'More' | t"
-                class="inline-flex h-10 w-10 items-center justify-center rounded-full text-[#032D42] hover:bg-[#E5F4F4]" data-testid="market-more">
+                class="inline-flex h-10 w-10 items-center justify-center rounded-full text-white hover:bg-white/15" data-testid="market-more">
                 <mat-icon aria-hidden="true">more_vert</mat-icon>
               </button>
               <mat-menu #marketMenu="matMenu" xPosition="before">
@@ -80,24 +81,26 @@ const RECENT_KEY = 'zebron.market.recent';
               </mat-menu>
             </div>
           </div>
-          <p class="mt-1 text-sm text-slate-500">{{ 'Buy and sell near you. You deal directly with the seller.' | t }}</p>
+          <p class="text-sm text-white/85">{{ 'Buy and sell near you. You deal directly with the seller.' | t }}</p>
         </div>
         <div class="hidden flex-wrap gap-2 sm:flex">
           @if (signedIn()) {
-            <a routerLink="/market/saved" class="inline-flex h-10 items-center gap-1 rounded-full border border-[#B8D1D3] bg-white px-3 text-sm font-semibold text-[#007979] hover:bg-[#E5F4F4]" data-testid="market-saved-link">
+            <a routerLink="/market/saved" class="inline-flex h-10 items-center gap-1 rounded-full border border-white/50 bg-white/10 px-3 text-sm font-semibold text-white hover:bg-white/20" data-testid="market-saved-link">
               <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px] !leading-none">favorite_border</mat-icon>{{ 'Saved' | t }}
             </a>
-            <a routerLink="/market/mine" class="inline-flex h-10 items-center rounded-full border border-[#B8D1D3] bg-white px-3 text-sm font-semibold text-[#007979] hover:bg-[#E5F4F4]">{{ 'My items' | t }}</a>
+            <a routerLink="/market/mine" class="inline-flex h-10 items-center rounded-full border border-white/50 bg-white/10 px-3 text-sm font-semibold text-white hover:bg-white/20">{{ 'My items' | t }}</a>
           }
           <a [routerLink]="signedIn() ? '/market/sell' : '/login'" data-testid="market-sell"
-            class="inline-flex h-10 items-center gap-1 rounded-full bg-[#007979] px-4 text-sm font-semibold text-white hover:bg-[#006666]">
+            class="inline-flex h-10 items-center gap-1 rounded-full bg-white px-4 text-sm font-semibold text-[#007979] hover:bg-teal-50">
             <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px] !leading-none">add</mat-icon>{{ 'Sell' | t }}
           </a>
         </div>
       </div>
+     </header>
 
+     <div class="zb-page py-4 sm:py-6">
       <!-- Place and search -->
-      <div class="mt-4 grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto]">
+      <div class="grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto]">
         <label class="relative block min-w-0">
           <span class="sr-only">{{ 'Search Market' | t }}</span>
           <mat-icon aria-hidden="true" class="pointer-events-none absolute left-3 top-1/2 !h-5 !w-5 -translate-y-1/2 !text-[20px] !leading-none text-slate-400">search</mat-icon>
@@ -296,6 +299,7 @@ const RECENT_KEY = 'zebron.market.recent';
       <p class="mt-8 rounded-2xl bg-[#F3F8F8] p-4 text-xs text-slate-600">
         {{ 'Zebron connects buyers and sellers. It takes no payment and does not deliver: you agree on everything with the seller. Meet in a public place and never send Mobile Money before you have seen the item.' | t }}
       </p>
+     </div>
     </div>
   `,
 })
