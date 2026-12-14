@@ -102,6 +102,21 @@ back.
       Seed: Cameroon Entrepreneurs, Cameroon Software Developers, Women in
       Technology Cameroon, Douala Business Network, Cameroon Job Seekers,
       African Freelancers.
+- [x] **1d+ Member-made groups** (built 14 Dec 2026 on branch
+      `claude/member-groups-dc02e6`, not released yet). Owner's decisions:
+      members create **Groups** (classmates, alumni, associations,
+      churches, *njangi*, teams, study groups, trades), separate from the
+      official Communities but stored with them (`communities`, `kind:
+      "group"`) so posts, members, moderators, requests and reports work the
+      same. **Public** (anyone sees posts; they may appear in For you) or
+      **Private** (anyone finds it; only members see posts and members,
+      enforced by the rules with the post scope `group:<id>`); no Hidden
+      groups yet. Creators need a complete profile and must be 16 or older;
+      3 groups each, 10 for verified members, custom limits in Admin →
+      Groups. Live at once; Report this group hides after 3 reports (or one
+      about a young person's safety); Admin → Groups closes or reopens.
+      Join, Ask to join, an invite link (WhatsApp) and Invite connections.
+      /community/groups; article `dev-rondconnect-groups`.
 - [x] **1e Skill endorsements** (12 Dec 2026, production RN-035; + beside each skill on a profile, the count lists who; the member is notified). Members endorse a skill on someone's
       profile (one per person per skill, shown as a count and who).
       Written recommendations followed on 12 Dec 2026: a connection writes

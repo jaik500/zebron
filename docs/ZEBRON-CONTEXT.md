@@ -4,7 +4,7 @@ Give this file to an AI assistant (or a new developer) at the start of any
 work on Zebron. It explains what Zebron is, how it is built, where things
 live, the rules every change follows, and how we work together.
 
-- **Last updated:** 14 December 2026 (guide edition 311)
+- **Last updated:** 14 December 2026 (guide edition 313)
 - **Also in the Knowledge Center** as "Zebron platform overview for the team" (support and developers), and introduced on the Internal Blog in "How Zebron works: one page for the whole team" (`scripts/seed-blog-zebron-context.mjs`).
 - **Keep it current:** when a change makes anything here wrong (a new
   application, folder, collection, function, rule or way of working), update
@@ -211,7 +211,12 @@ security.
 - Courses and certifications: courses, `certificates/{code}` (public
   verification at /verify)
 - Community: `communityPosts`, `communityReports`, `communityTopics`,
-  `communityConversations` (direct messages), `polls`
+  `communityConversations` (direct messages), `polls`;
+  `communities/{id}` and `communityMembers/{id}_{uid}` hold both the
+  official communities and member-made groups (`kind: "group"`, missing =
+  community); a private group's posts have `organizationId: "group:<id>"`
+  (members only, `canSeeCommunityScope`); server-only `groupLimits/{uid}`,
+  `groupInvites`, `groupReports`
 - Knowledge: `knowledgeArticles`, `knowledgeArticleVersions`
 - Support: `supportTickets` (+ messages; functions only), `contactMessages`,
   `platformMailboxes`
@@ -270,7 +275,12 @@ role on the server (`requirePlatformAdministrator` and similar helpers).
   moderateServiceListing (Admin → Services); Market: marketItemAction
   (`market-items.ts`, checks in `market-items-policy.ts`; sellers 18+,
   30 listed items, 30-day listings), reportMarketItem, moderateMarketItem
-  (Admin → Market) and the daily expireMarketItems
+  (Admin → Market) and the daily expireMarketItems; communities and
+  member-made groups: joinCommunity (invite links), leaveCommunity,
+  manageCommunityMember, saveCommunity, seedCommunities
+  (`communities.ts`), saveGroup, getGroupAllowance, groupInvite,
+  reportGroup, adminGroupAction (Admin → Groups) (`member-groups.ts`,
+  checks in `member-groups-policy.ts`)
 - **AI tools:** aiAssist, draftTopicContent (platform admins; monthly and
   daily limits in settings)
 - **Jobs:** syncUsajobsJobs, triggerUsajobsSync, verifyUsajobsCredentials (callable, platform admins; Admin → Jobs → ⋮ → Job providers). USAJOBS imports only IT, healthcare, finance/accounting and management series (one search per field, `usajobs-sectors.ts`) at entry, mid or senior level (`usajobs-levels.ts`: no executive pay plans, no GS-15-only, no director/chief titles); listings that stop qualifying are closed on the next sync
@@ -456,6 +466,14 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
 - Organization Messages: `/partner/org/{id}/community/chat`; mode per organization (`organizations/{id}/settings/messaging`: everyone | staff (default) | off) set by org admins via `setOrganizationMessagingMode`; people list and conversation creation through `getOrganizationMessaging` / `startOrganizationConversation` (functions/src/organization-messages.ts). Conversations carry `organizationId`; browsers can't create them; `ChatService` filters by scope.
 - Community follow counts: callable `getFollowCounts` (functions/src/follow-counts.ts) returns a member's Followers/Following numbers, their number of connections and the viewer's own connection with them; the rules keep the lists private.
 - Connections: callable `connectionAction` ({action: request|accept|ignore|withdraw|remove, userId}; `functions/src/connections.ts`, decisions in `connections-policy.ts`) checks Messages blocks, the Restricted Network, 50 pending invitations sent and a 3-week wait after an ignored or withdrawn invitation, and writes `communityNotifications` type `connection`. App: `ConnectionService`, `app-connect-button`, My network `/community/network`. Indexes: connections (userIds CONTAINS, status, updatedAt desc) and (requesterId, status). Article `dev-rondconnect-connections`.
+- Member-made groups (/community/groups): stored with communities
+  (`kind: "group"`, Public or Private, fixed at creation). Private groups'
+  posts use the scope `group:<id>` so the existing scope rules keep them to
+  members (rules tests `tests/firestore/member-groups.rules.test.ts`);
+  `CommunityPostService.postScope()` gives it in the app. Creators: complete
+  profile, 16+, limit 3 / 10 verified / custom (`groupLimits`). Group pages
+  reuse the community page at /community/groups/:id. Article
+  `dev-rondconnect-groups`.
 - Written recommendations: callable `recommendationAction` (write | accept | hide | show | delete; `functions/src/recommendations.ts`, checks in `recommendations-policy.ts`): only connections write (one per author, 20–1,000 characters, a relationship), a new or changed one waits for the member (pending), notifications type `recommendation`. App: `RecommendationService`, `app-profile-recommendations` on the profile. Article `dev-rondconnect-recommendations`. Article `dev-community-follows`.
 - Company follows and posts (network plan 2b): members write `companyFollows/{uid}_{slug}` themselves (rules: own id, fields userId, slug, createdAt); the trigger `companyFollowCount` (`functions/src/company-follows.ts`) counts them with one count query per change into `companyStats/{slug}.followers` (read by everyone). Owners and administrators post as the company with `communityPosts.company` = {id, name, slug, logoUrl}; the rules (`isCompanyPost`) check it matches `companyPages/{id}` (listed), that the post is public (no organizationId or communityId) and that the author is an organization admin. The composer offers **Post as** from the `zorg` claim (`company-posters.ts`, no reads) plus one `companyPages` read per administered organization. `CompanyFollowService` (`features/companies/company-page.service.ts`). Index: communityPosts (company.slug, organizationId, status, moderationStatus, createdAt desc). Article `dev-company-pages`.
 - Market (network plan 6a, /market): goods for sale, contact through Messages, no payment or delivery. The grid filters the one `/api/market` download in the browser (city first, categories, word starts, price, condition, delivery; 24 at a time); item pages take the list's copy at once and read the document behind it. **Is this still available?** and **Make an offer** open `/community/chat?to=&text=&send=1`, which sends at once (`NewChatService.pendingSend`). Photos shrunk in the browser to 1080 px WebP (about 150 KB). Code `features/market`, Admin → Market `features/admin/pages/market`. Indexes: marketItems (status, listedAt desc), (sellerId, updatedAt desc), (status, expiresAt), (status, endedAt). Article `dev-market`.

@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.31
+version: 1.32
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -268,9 +268,32 @@ each, 100 documents, 500 MB in all).
   **⋮** holds **Notifications** (a red dot on ⋮ means unread ones),
   **Communities** and, for moderators, **Settings**; on phones also
   **Posts from** and **Find people**.
-- **Communities** (⋮ → Communities): yours first, then others to
-  discover, one compact row each. Tap a row to open the community; **Join**
-  or **Ask to join** on those you aren't in.
+- **Communities** (⋮ → Communities, or the left column on computers):
+  yours first, then others to discover, one compact row each. Tap a row to
+  open the community; **Join** or **Ask to join** on those you aren't in.
+  Communities are official hubs created by Zebron.
+- **Groups** (⋮ → Groups, or the left column; /community/groups): circles
+  members make for classmates, alumni, associations, churches, *njangi*,
+  teams, study groups and trades. **My groups**, **Suggested for you**
+  (open groups in your country, your city first) and **Search groups by
+  name**.
+  - **Public** groups: anyone signed in sees the posts and joins at once;
+    their posts can appear in For you. **Private** groups: anyone finds
+    them, but only members see the posts and the member list; you **Ask to
+    join**, or join at once with an invite. This is chosen when the group
+    is created and cannot be changed.
+  - **Create group**: needs a complete profile (name, photo, headline, city
+    and country) and age 16 or older (your date of birth is asked once and
+    never shown). You can create 3 groups, or 10 as a verified member; ask
+    Zebron support for more. The group is live at once and you are its
+    moderator: **Edit**, approve requests, make other moderators. The last
+    moderator cannot leave while the group has members.
+  - **Invite**: share the link on WhatsApp or copy it (a private group's
+    link lets people join at once; only its moderators see it), or
+    **Invite connections** (up to 20 at a time).
+  - **⋮ → Report this group** sends a report to Zebron. After three
+    reports, or one about a young person's safety, the group is hidden from
+    lists and closed to new members until Zebron reviews it.
 - **Posts from your country**: RondConnect shows posts from your country
   first. Change it with the country pill (globe and country name, tooltip
   **Posts from**) in the teal RondConnect bar, left of Messages (on phones,
@@ -458,5 +481,6 @@ ticket at `/support`.
 | 1.29 | 2026-12-13 | Zebron platform team (written with Claude) | §7: Services (find a service, offer one, sellers under 18) |
 | 1.30 | 2026-12-14 | Zebron platform team (written with Claude) | §7: reporting a service; Hidden by Zebron |
 | 1.31 | 2026-12-14 | Zebron platform team (written with Claude) | §7: Market (browse, item page, sell, My items, Saved, safety, prohibited items, 18 or older) |
+| 1.32 | 2026-12-14 | Zebron platform team (written with Claude) | §9: Groups (create, Public or Private, join, invite, report); Communities in the left column. Owner approval needed |
 | 1.1 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |
 | 1.10 | 2026-12-07 | Zebron owner | Approved 1.7 to 1.10 ("i approve") |

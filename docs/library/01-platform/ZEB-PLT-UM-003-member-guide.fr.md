@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.31
+version: 1.32
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -303,9 +303,37 @@ fichiers PDF, EPUB, Word (.docx), texte et Markdown, visibles par vous seul
   signale des notifications non lues), **Communautés** et, pour les
   modérateurs, **Paramètres** ; sur téléphone aussi **Publications** et
   **Trouver des personnes**.
-- **Communautés** (⋮ → Communautés) : les vôtres d’abord, puis les autres à
-  découvrir, une ligne compacte chacune. Touchez une ligne pour ouvrir la
-  communauté ; **Rejoindre** ou **Demander à rejoindre** pour les autres.
+- **Communautés** (⋮ → Communautés, ou la colonne de gauche sur ordinateur) :
+  les vôtres d’abord, puis les autres à découvrir, une ligne compacte
+  chacune. Touchez une ligne pour ouvrir la communauté ; **Rejoindre** ou
+  **Demander à rejoindre** pour les autres. Les communautés sont des espaces
+  officiels créés par Zebron.
+- **Groupes** (⋮ → Groupes, ou la colonne de gauche ; /community/groups) :
+  des cercles créés par les membres pour les camarades de classe, anciens
+  élèves, associations, églises, *njangi*, équipes, groupes d’étude et corps
+  de métier. **Mes groupes**, **Suggestions pour vous** (groupes ouverts de
+  votre pays, votre ville d’abord) et **Rechercher un groupe par son nom**.
+  - Groupes **publics** : tout membre connecté voit les publications et
+    rejoint tout de suite ; leurs publications peuvent apparaître dans Pour
+    vous. Groupes **privés** : tout le monde les trouve, mais seuls les
+    membres voient les publications et la liste des membres ; vous
+    **demandez à rejoindre**, ou vous rejoignez tout de suite avec une
+    invitation. Ce choix se fait à la création et ne peut plus changer.
+  - **Créer un groupe** : il faut un profil complet (nom, photo, titre
+    professionnel, ville et pays) et avoir au moins 16 ans (votre date de
+    naissance est demandée une seule fois et n’est jamais affichée). Vous
+    pouvez créer 3 groupes, ou 10 en tant que membre vérifié ; demandez-en
+    davantage à l’assistance Zebron. Le groupe est en ligne tout de suite et
+    vous en êtes le modérateur : **Modifier**, approuver les demandes,
+    nommer d’autres modérateurs. Le dernier modérateur ne peut pas partir
+    tant que le groupe a des membres.
+  - **Inviter** : partagez le lien sur WhatsApp ou copiez-le (le lien d’un
+    groupe privé fait entrer tout de suite ; seuls ses modérateurs le
+    voient), ou **Inviter des relations** (jusqu’à 20 à la fois).
+  - **⋮ → Signaler ce groupe** envoie un signalement à Zebron. Après trois
+    signalements, ou un seul sur la sécurité d’un jeune, le groupe est
+    masqué des listes et fermé aux nouveaux membres jusqu’à l’examen par
+    Zebron.
 - **Publications de votre pays** : RondConnect affiche d’abord les
   publications de votre pays. Changez-le avec la pastille du pays (globe et nom
   du pays, info-bulle **Publications :**) dans la barre turquoise de
@@ -507,5 +535,6 @@ sinon ouvrez une demande sur `/support`.
 | 1.29 | 2026-12-13 | Zebron platform team (rédigé avec Claude) | §7 : Services (trouver un service, en proposer un, vendeurs de moins de 18 ans) |
 | 1.30 | 2026-12-14 | Zebron platform team (rédigé avec Claude) | §7 : signaler un service ; Masqué par Zebron |
 | 1.31 | 2026-12-14 | Zebron platform team (rédigé avec Claude) | §7 : le Marché (parcourir, page d’un article, vendre, Mes articles, Enregistré, sécurité, articles interdits, 18 ans ou plus) |
+| 1.32 | 2026-12-14 | Zebron platform team (rédigé avec Claude) | §9 : Groupes (créer, Public ou Privé, rejoindre, inviter, signaler) ; Communautés dans la colonne de gauche. Approbation du propriétaire nécessaire |
 | 1.1 | 2026-12-06 | Zebron owner | Approuvé (« Yes, approve them ») |
 | 1.10 | 2026-12-07 | Zebron owner | Approuvé de 1.7 à 1.10 (« i approve ») |

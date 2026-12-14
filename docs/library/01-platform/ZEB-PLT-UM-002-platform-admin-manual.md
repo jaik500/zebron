@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.8
+version: 1.9
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -273,6 +273,28 @@ description, safety of a young person, spam, something else.
   documents, stolen goods, alcohol and tobacco, live animals, adult
   content).
 
+**Admin → Groups** (/admin/groups) for the groups members make in
+RondConnect. **Reported** lists groups with open reports, most reported
+first; **Newest** the 100 newest groups. Each shows its visibility (public
+or private), place, members, status (open, hidden after reports, closed) and
+open reports. Platform administrators can open any group, private ones
+included.
+
+- **Reports**: each report's reason (scam or fraud, hate or harassment,
+  sexual or violent content, a young person's safety, spam, something else),
+  status, date and details.
+- A group hides itself from lists and stops taking new members on its third
+  open report, or at once on a report about a young person's safety. Treat
+  those first.
+- **Close**: nobody new can join and members see that Zebron closed it; its
+  open reports are closed. **Reopen**: open and listed again, report count
+  back to 0, open reports dismissed.
+- **A member's group limit**: enter an email or user id, then **Find**.
+  Members may create 3 groups; tick **Verified member** for 10, or type a
+  **Custom limit** (0 to 200; empty for the default) for church leaders,
+  teachers or associations, then **Save**. Zebron has no other member
+  verification yet.
+
 ## 12. Resource listings
 
 **Admin → Resources**:
@@ -447,3 +469,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.6 | 2026-12-14 | Zebron platform team (written with Claude) | Admin → Resources: when a change shows on the public lists |
 | 1.7 | 2026-12-14 | Zebron platform team (written with Claude) | §11: Admin → Services (reported and hidden services) |
 | 1.8 | 2026-12-14 | Zebron platform team (written with Claude) | §11: Admin → Market (reported and hidden items) |
+| 1.9 | 2026-12-14 | Zebron platform team (written with Claude) | §11: Admin → Groups (reported groups, close and reopen, group limits). Owner approval needed |
