@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.30
+version: 1.31
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -187,6 +187,51 @@ Messages avec le vendeur et un premier message sur le service prêt à envoyer.
   votre numéro de téléphone ni votre adresse.
 - Pas encore : recherche et filtres, demandes de service, forfaits, avis et
   paiement via Zebron.
+
+### Marché
+
+Le **Marché** (zebron.org/market ; aussi dans la colonne de gauche et le
+menu ⋮ de RondConnect, le menu ⋯ de la barre du téléphone sur RondConnect,
+et en bas de chaque page sur ordinateur) liste les articles que les membres
+vendent : téléphones, électronique, véhicules, vêtements, meubles,
+matériaux de construction, alimentation et plus. Il s’ouvre sur votre ville
+(celle de votre profil, ou le lieu choisi la dernière fois), puis le reste
+du pays ; changez le pays et la ville en haut, ou choisissez **Tous les
+pays**. Cherchez avec des mots, touchez une catégorie, et utilisez
+**Filtres** pour une fourchette de prix, **Neuf** ou **Occasion**, et
+**Livraison possible**.
+
+- **Un article** montre jusqu’à 5 photos, le prix en FCFA (ou **À
+  débattre** ou **Gratuit**), l’état, quand il a été publié, le quartier et
+  la ville (jamais une adresse), et qui le vend. **Est-ce toujours
+  disponible ?** envoie aussitôt cette question au vendeur dans Messages ;
+  **Message** prépare un premier message ; **Faire une offre** envoie
+  « Accepteriez-vous … ? » avec votre montant. Le cœur l’enregistre dans
+  **Enregistré** ; **WhatsApp** le partage.
+- **Zebron ne prend aucun paiement et ne livre pas.** Rencontrez-vous dans
+  un lieu public fréquenté, vérifiez l’article avant de payer, et n’envoyez
+  jamais de Mobile Money ni d’acompte avant de l’avoir vu. Zebron ne vous
+  demande jamais de paiement. **Signaler cet article** demande quel est le
+  problème ; un article est masqué après 3 signalements, ou aussitôt quand
+  la sécurité d’un jeune est en jeu.
+- **Vendre :** touchez **Vendre**. Vous devez avoir **18 ans ou plus** (la
+  date de naissance donnée pour les Services est utilisée, sinon vous
+  l’indiquez ici) et accepter la liste des articles interdits : armes,
+  drogues, médicaments et dispositifs médicaux, contrefaçons, espèces
+  protégées et ivoire, documents faux ou officiels, objets volés, alcool et
+  tabac, animaux vivants, contenus pour adultes. Ajoutez 1 à 5 photos
+  (réduites sur votre téléphone), un titre, une catégorie, un prix ou **À
+  débattre**, l’état, la ville et le quartier, livraison ou retrait, puis
+  **Publier**. Les propriétaires et administrateurs d’une entreprise peuvent
+  **Vendre en tant que** leur entreprise.
+- **Mes articles :** **Modifier**, **Marquer comme vendu**, **Mettre en
+  pause** ou **Republier**, **Renouveler** et **Supprimer**. Un article reste
+  en ligne 30 jours ; **Renouveler** apparaît pendant ses 7 derniers jours et
+  une fois expiré. Jusqu’à 30 articles en ligne à la fois (200 sous une page
+  entreprise vérifiée). Les articles vendus ou expirés sont supprimés 90
+  jours plus tard.
+- Pas encore : paiement, livraison ou protection de l’acheteur via Zebron,
+  notes des vendeurs et mise en avant payante.
 
 ## 8. Apprentissage
 
@@ -461,5 +506,6 @@ sinon ouvrez une demande sur `/support`.
 | 1.28 | 2026-12-13 | Zebron platform team (rédigé avec Claude) | §12 : Entreprises dans la colonne de gauche et le menu ⋮ de RondConnect |
 | 1.29 | 2026-12-13 | Zebron platform team (rédigé avec Claude) | §7 : Services (trouver un service, en proposer un, vendeurs de moins de 18 ans) |
 | 1.30 | 2026-12-14 | Zebron platform team (rédigé avec Claude) | §7 : signaler un service ; Masqué par Zebron |
+| 1.31 | 2026-12-14 | Zebron platform team (rédigé avec Claude) | §7 : le Marché (parcourir, page d’un article, vendre, Mes articles, Enregistré, sécurité, articles interdits, 18 ans ou plus) |
 | 1.1 | 2026-12-06 | Zebron owner | Approuvé (« Yes, approve them ») |
 | 1.10 | 2026-12-07 | Zebron owner | Approuvé de 1.7 à 1.10 (« i approve ») |

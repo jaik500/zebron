@@ -212,6 +212,25 @@ vehicles, building materials, agricultural products, household equipment.
 Each seller has a profile or company page, so buyers see who they deal
 with. Orders, delivery and returns come only after listings show demand.
 
+- [x] **6a Market** (built 14 December 2026, not yet deployed: /market,
+      "Market" / "Marché"; in the main database and functions codebase for
+      now, like Services, not its own application yet). A hub that connects
+      buyers and sellers, with no payments, orders or delivery: a photo grid
+      with the member's city first, category chips, word search, price,
+      condition and delivery filters; item pages with **Is this still
+      available?** (sent at once in Messages), **Message**, **Make an
+      offer**, **Save**, **Share** (WhatsApp first, with a link preview),
+      safety tips and **Report this item**; a quick sell form (5 photos of
+      about 150 KB, shrunk in the browser), **My items** (Mark as sold,
+      Pause, Renew, Delete), 30-day listings, 30 items per member (200 under
+      a verified company page), selling as a company page. Decided by the
+      owner: sellers **18 or older** everywhere; a prohibited items list
+      sellers accept before their first item; automatic hiding after 3
+      reports (or one about a young person's safety) and Admin → Market.
+      Lists come from a 5-minute server copy (`/api/market`).
+- [ ] **6b** Seller ratings, **Boost** (paid promotion, phase 7) and
+      Mobile Money buyer protection (after phase 5's legal and tax review).
+
 ### Phase 7: premium and advertising
 
 Featured profiles, featured listings and products, business plans (company

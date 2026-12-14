@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.30
+version: 1.31
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -166,6 +166,45 @@ about the service ready to send.
   18 (not the age). Never share your phone number or address.
 - Not yet: search and filters, service requests, packages, reviews and
   paying through Zebron.
+
+### Market
+
+**Market** (zebron.org/market; also in RondConnect's left column and ⋮
+menu, the phone bar's ⋯ menu on RondConnect, and at the bottom of every
+page on computers) lists items members sell: phones, electronics, vehicles,
+clothing, furniture, building materials, food and more. It opens on your
+city (from your profile, or the place you chose last time), then the rest
+of the country; change the country and city at the top, or choose **Every
+country**. Search with words, tap a category, and use **Filters** for a
+price range, **Brand new** or **Used**, and **Delivery possible**.
+
+- **An item** shows up to 5 photos, the price in FCFA (or **Negotiable** or
+  **Free**), the condition, when it was posted, the neighbourhood and city
+  (never an address), and who sells it. **Is this still available?** sends
+  that question to the seller in Messages at once; **Message** puts a first
+  message in the box; **Make an offer** sends "Would you take … ?" with your
+  amount. The heart saves it under **Saved**; **WhatsApp** shares it.
+- **Zebron takes no payment and does not deliver.** Meet in a busy public
+  place, check the item before you pay, and never send Mobile Money or a
+  deposit before you have seen it. Zebron never asks you for payment.
+  **Report this item** asks what is wrong; an item is hidden after 3
+  reports, or at once when a young person's safety is at risk.
+- **Sell:** tap **Sell**. You must be **18 or older** (the date of birth
+  given for Services is used, or you give it here) and accept the list of
+  items not allowed: weapons, drugs, medicines and medical devices,
+  counterfeit goods, protected wildlife and ivory, fake or official
+  documents, stolen goods, alcohol and tobacco, live animals, adult content.
+  Add 1 to 5 photos (made smaller on your phone), a title, category, price
+  or **Negotiable**, condition, city and neighbourhood, and delivery or
+  pickup, then **Publish**. Company owners and administrators can **Sell
+  as** their company.
+- **My items:** **Edit**, **Mark as sold**, **Pause** or **List again**,
+  **Renew** and **Delete**. An item is listed for 30 days; **Renew** appears
+  in its last 7 days and once it has expired. Up to 30 items listed at once
+  (200 under a verified company page). Sold and expired items are deleted 90
+  days later.
+- Not yet: payment, delivery or buyer protection through Zebron, seller
+  ratings and paid promotion.
 
 ## 8. Learning
 
@@ -418,5 +457,6 @@ ticket at `/support`.
 | 1.28 | 2026-12-13 | Zebron platform team (written with Claude) | §12: Companies in RondConnect's left column and ⋮ menu |
 | 1.29 | 2026-12-13 | Zebron platform team (written with Claude) | §7: Services (find a service, offer one, sellers under 18) |
 | 1.30 | 2026-12-14 | Zebron platform team (written with Claude) | §7: reporting a service; Hidden by Zebron |
+| 1.31 | 2026-12-14 | Zebron platform team (written with Claude) | §7: Market (browse, item page, sell, My items, Saved, safety, prohibited items, 18 or older) |
 | 1.1 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |
 | 1.10 | 2026-12-07 | Zebron owner | Approved 1.7 to 1.10 ("i approve") |

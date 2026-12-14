@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.7
+version: 1.8
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -254,6 +254,24 @@ person, spam, something else) and details.
 - The seller is not notified; if they contact support, review the service
   here. Treat young-person safety reports first.
 
+**Admin → Market** (/admin/market) does the same for Market, the goods
+marketplace: items members reported and items Zebron has hidden, with the
+category, price, seller (or company), city and open reports. Reasons: scam
+or fraud, prohibited item, counterfeit, looks stolen, wrong price, photos or
+description, safety of a young person, spam, something else.
+
+- An item is hidden automatically on its third open report, or at once on a
+  **Safety of a young person** report.
+- **Restore**: listed again (or expired, if its 30 days are over), reports
+  closed. **Hide**, **Dismiss reports** as for services. **Delete**: the
+  item and its photos are deleted for good.
+- Titles that plainly name a prohibited item (a weapon or a drug, for
+  example) are refused when the seller saves; check the rest against the
+  prohibited list (weapons, drugs, medicines and medical devices,
+  counterfeit goods, protected wildlife and ivory, fake or official
+  documents, stolen goods, alcohol and tobacco, live animals, adult
+  content).
+
 ## 12. Resource listings
 
 **Admin → Resources**:
@@ -427,3 +445,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.5 | 2026-12-12 | Zebron platform team (written with Claude) | §9: company pages and Rebuild company pages |
 | 1.6 | 2026-12-14 | Zebron platform team (written with Claude) | Admin → Resources: when a change shows on the public lists |
 | 1.7 | 2026-12-14 | Zebron platform team (written with Claude) | §11: Admin → Services (reported and hidden services) |
+| 1.8 | 2026-12-14 | Zebron platform team (written with Claude) | §11: Admin → Market (reported and hidden items) |

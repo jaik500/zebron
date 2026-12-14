@@ -4,7 +4,7 @@ Give this file to an AI assistant (or a new developer) at the start of any
 work on Zebron. It explains what Zebron is, how it is built, where things
 live, the rules every change follows, and how we work together.
 
-- **Last updated:** 12 December 2026 (guide edition 286)
+- **Last updated:** 14 December 2026 (guide edition 311)
 - **Also in the Knowledge Center** as "Zebron platform overview for the team" (support and developers), and introduced on the Internal Blog in "How Zebron works: one page for the whole team" (`scripts/seed-blog-zebron-context.mjs`).
 - **Keep it current:** when a change makes anything here wrong (a new
   application, folder, collection, function, rule or way of working), update
@@ -63,7 +63,7 @@ branch `master`).
 
 ```
 src/
-  server.ts                 SSR server: security headers, CSP (report-only), sitemap.xml (1 h cache), /api/jobs/open (compact job board list, 5 min cache), /api/directory (published resources, categories, places, resource types, bootcamps for /resources and /bootcamps, 5 min cache), /api/admin/jobs (compact admin job list, platform admins)
+  server.ts                 SSR server: security headers, CSP (report-only), sitemap.xml (1 h cache), /api/jobs/open (compact job board list, 5 min cache), /api/directory (published resources, categories, places, resource types, bootcamps for /resources and /bootcamps, 5 min cache), /api/market (active Market items for /market, 5 min cache), /api/admin/jobs (compact admin job list, platform admins), link previews for /blog, /courses and /market items
   app/
     app.routes.ts           all routes (large, lazy-loaded)
     app.routes.server.ts    which routes render on the server
@@ -192,6 +192,13 @@ security.
   seller's birth date and country (seller only). Both written only by
   `serviceListingAction`; `serviceReports/{listingId}_{uid}`: reports
   (platform admins read; written by `reportServiceListing`)
+- `marketItems/{id}`: Market, goods for sale (/market, plan 6a); read by
+  all when active or sold, by the seller always; written only by
+  `marketItemAction` (photos in Storage `marketItems/{uid}/{id}/`, public);
+  `marketReports/{itemId}_{uid}` (platform admins read; written by
+  `reportMarketItem`); sellers' age and accepted prohibited items list on
+  `serviceSellers/{uid}` (shared with Services); saved items in
+  `users/{uid}/preferences/market`
 - `organizations/{id}` (+ applications, announcements, auditLogs,
   knowledgeArticles, inboundMessages, sentMessages, mailboxes, mailboxUsage,
   contract, stats, groups, trainingGroups)
@@ -260,7 +267,10 @@ role on the server (`requirePlatformAdministrator` and similar helpers).
   followers: companyFollowCount (trigger, `company-follows.ts`); services
   marketplace: serviceListingAction (`service-listings.ts`; sellers 15+ in
   Cameroon, 18+ elsewhere; under 18 remote only), reportServiceListing and
-  moderateServiceListing (Admin → Services)
+  moderateServiceListing (Admin → Services); Market: marketItemAction
+  (`market-items.ts`, checks in `market-items-policy.ts`; sellers 18+,
+  30 listed items, 30-day listings), reportMarketItem, moderateMarketItem
+  (Admin → Market) and the daily expireMarketItems
 - **AI tools:** aiAssist, draftTopicContent (platform admins; monthly and
   daily limits in settings)
 - **Jobs:** syncUsajobsJobs, triggerUsajobsSync, verifyUsajobsCredentials (callable, platform admins; Admin → Jobs → ⋮ → Job providers). USAJOBS imports only IT, healthcare, finance/accounting and management series (one search per field, `usajobs-sectors.ts`) at entry, mid or senior level (`usajobs-levels.ts`: no executive pay plans, no GS-15-only, no director/chief titles); listings that stop qualifying are closed on the next sync
@@ -448,6 +458,7 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
 - Connections: callable `connectionAction` ({action: request|accept|ignore|withdraw|remove, userId}; `functions/src/connections.ts`, decisions in `connections-policy.ts`) checks Messages blocks, the Restricted Network, 50 pending invitations sent and a 3-week wait after an ignored or withdrawn invitation, and writes `communityNotifications` type `connection`. App: `ConnectionService`, `app-connect-button`, My network `/community/network`. Indexes: connections (userIds CONTAINS, status, updatedAt desc) and (requesterId, status). Article `dev-rondconnect-connections`.
 - Written recommendations: callable `recommendationAction` (write | accept | hide | show | delete; `functions/src/recommendations.ts`, checks in `recommendations-policy.ts`): only connections write (one per author, 20–1,000 characters, a relationship), a new or changed one waits for the member (pending), notifications type `recommendation`. App: `RecommendationService`, `app-profile-recommendations` on the profile. Article `dev-rondconnect-recommendations`. Article `dev-community-follows`.
 - Company follows and posts (network plan 2b): members write `companyFollows/{uid}_{slug}` themselves (rules: own id, fields userId, slug, createdAt); the trigger `companyFollowCount` (`functions/src/company-follows.ts`) counts them with one count query per change into `companyStats/{slug}.followers` (read by everyone). Owners and administrators post as the company with `communityPosts.company` = {id, name, slug, logoUrl}; the rules (`isCompanyPost`) check it matches `companyPages/{id}` (listed), that the post is public (no organizationId or communityId) and that the author is an organization admin. The composer offers **Post as** from the `zorg` claim (`company-posters.ts`, no reads) plus one `companyPages` read per administered organization. `CompanyFollowService` (`features/companies/company-page.service.ts`). Index: communityPosts (company.slug, organizationId, status, moderationStatus, createdAt desc). Article `dev-company-pages`.
+- Market (network plan 6a, /market): goods for sale, contact through Messages, no payment or delivery. The grid filters the one `/api/market` download in the browser (city first, categories, word starts, price, condition, delivery; 24 at a time); item pages take the list's copy at once and read the document behind it. **Is this still available?** and **Make an offer** open `/community/chat?to=&text=&send=1`, which sends at once (`NewChatService.pendingSend`). Photos shrunk in the browser to 1080 px WebP (about 150 KB). Code `features/market`, Admin → Market `features/admin/pages/market`. Indexes: marketItems (status, listedAt desc), (sellerId, updatedAt desc), (status, expiresAt), (status, endedAt). Article `dev-market`.
 - Company directory (network plan 2c): /companies loads up to 200 listed `companyPages` in one query and filters in the browser (`features/companies/company-directory.ts`, tested in `tests/unit/company-directory.test.ts`): it opens on the visitor's `CountryService` country when that has companies, the **Country** menu lists the countries present plus **Every country** (visitor's first). Past 200 companies this needs a country query instead.
 - Claiming a company page (network plan 2d): a job with no `organizationId` shows **Is this your company? Claim its page**, a link to `/organizations/apply?name=<employer>`; the application form fills in the name from `?name=` (new applications only). **Company not found** links to the same form. Nothing links copied jobs to the organization once approved.
 - Mailbox reading (`shared/mail-popups.ts`): HTML email in a sandboxed frame (links open in a new tab), full screen, Important stars (`contactMessages.starred`, `outboundMessages.starred`), received attachments opened via `getMailAttachmentUrl`; composer with formatting toolbar, attachments (≤ 5 files, 7 MB; `functions/src/mail-content.ts`, sanitize-html) and drafts (`mailDrafts`, owner only). Article `dev-mailbox-reading`.
@@ -471,7 +482,8 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
   loads behind it (`JobStore.loadPublicJob(id, preview)`; blog posts,
   courses, community posts and companies the same way). Public lists every
   visitor reads come from a server.ts endpoint with a 5-minute copy
-  (`/api/jobs/open`, `/api/directory` via `DirectoryService`); the blog
+  (`/api/jobs/open`, `/api/directory` via `DirectoryService`, `/api/market`
+  via `MarketService`); the blog
   feed and /companies are kept 5 minutes of a visit. A thin bar
   (`zb-nav-progress`, app.ts) shows when a navigation takes over 150 ms.
   Article `dev-detail-page-loading`.
