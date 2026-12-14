@@ -24,7 +24,7 @@ import { CompanyFollowService, CompanyPage, CompanyPageService, companyInitials 
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink, DatePipe, MatIconModule, TranslatePipe],
   template: `
-    <div class="mx-auto w-full max-w-4xl px-3 py-4 sm:px-6 sm:py-6">
+    <div class="mx-auto mt-16 w-full max-w-4xl px-3 py-4 sm:px-6 sm:py-6">
       <a routerLink="/companies" class="inline-flex items-center gap-1 text-sm font-semibold text-[#007979] hover:underline">
         <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-base !leading-none">arrow_back</mat-icon>{{ 'Companies' | t }}
       </a>

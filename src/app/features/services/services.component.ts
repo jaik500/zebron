@@ -20,7 +20,7 @@ import { ServiceListingService } from './service-listing.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink, MatIconModule, TranslatePipe],
   template: `
-    <div class="mx-auto w-full max-w-5xl px-3 py-4 sm:px-6 sm:py-6">
+    <div class="mx-auto mt-16 w-full max-w-5xl px-3 py-4 sm:px-6 sm:py-6">
       <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
           <h1 class="text-2xl font-semibold text-[#032D42]">{{ 'Services' | t }}</h1>
