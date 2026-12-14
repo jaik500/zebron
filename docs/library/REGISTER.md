@@ -94,7 +94,8 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-049 | 2026-12-14: Market, member Groups, service notices | `128fd9a`…`fc291f7` (production `d702543`) | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-049-2026-12-14.md` |
 | ZEB-PLT-RN-050 | 2026-12-14: Market items in Messages | `5c9ff6d` (production `fc6cc6a`) | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-050-2026-12-14.md` |
 | ZEB-PLT-RN-051 | 2026-12-14: Market search, vehicles, seller shops | `215885f`…`6eb0649` (production `f64357b`) | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-051-2026-12-14.md` |
-| ZEB-PLT-RN-052 | 2026-12-14: Market in the phone network bar | `68e6463` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-052-2026-12-14.md` |
+| ZEB-PLT-RN-052 | 2026-12-14: Market in the phone network bar | `68e6463` (production `ed2bfaf`) | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-052-2026-12-14.md` |
+| ZEB-PLT-RN-053 | 2026-12-14: Market teal header | `a7f8fae` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-053-2026-12-14.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
