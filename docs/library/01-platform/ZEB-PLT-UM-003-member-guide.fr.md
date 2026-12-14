@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.37
+version: 1.38
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -251,7 +251,8 @@ pays**. Cherchez avec des mots, touchez une catégorie, et utilisez
   drogues, médicaments et dispositifs médicaux, contrefaçons, espèces
   protégées et ivoire, documents faux ou officiels, objets volés, alcool et
   tabac, animaux vivants, contenus pour adultes. Ajoutez 1 à 5 photos
-  (réduites sur votre téléphone), un titre, une catégorie, un prix ou **À
+  (réduites sur votre téléphone), un titre (choisir une catégorie remplit un
+  titre générique, comme « Téléphone à vendre », que vous pouvez changer), une catégorie, un prix ou **À
   débattre**, l’état, la ville et le quartier, livraison ou retrait, puis
   **Publier**. Les propriétaires et administrateurs d’une entreprise peuvent
   **Vendre en tant que** leur entreprise.
@@ -572,5 +573,6 @@ sinon ouvrez une demande sur `/support`.
 | 1.35 | 2026-12-14 | Zebron platform team (rédigé avec Claude) | §7 : boutiques des vendeurs, suivre un vendeur, Des vendeurs que vous suivez, Articles en vente sur les profils et pages entreprise. Approbation du propriétaire nécessaire |
 | 1.36 | 2026-12-14 | Zebron platform team (rédigé avec Claude) | §7 : sur téléphone, Enregistré et un menu ⋮ (Mes articles, Vendre, Enregistré) à côté du titre Marché. Approbation du propriétaire nécessaire |
 | 1.37 | 2026-12-14 | Zebron platform team (rédigé avec Claude) | §12 : barre du bas sur téléphone dans le réseau : le Marché dans la barre, Messages dans le menu ⋯. Approbation du propriétaire nécessaire |
+| 1.38 | 2026-12-14 | Zebron platform team (rédigé avec Claude) | §7 : Vendre remplit un titre générique selon la catégorie. Approbation du propriétaire nécessaire |
 | 1.1 | 2026-12-06 | Zebron owner | Approuvé (« Yes, approve them ») |
 | 1.10 | 2026-12-07 | Zebron owner | Approuvé de 1.7 à 1.10 (« i approve ») |

@@ -21,6 +21,7 @@ import {
   VEHICLE_ORIGINS,
   VEHICLE_TRANSMISSIONS,
   VEHICLE_TYPES,
+  titleForCategory,
 } from './market.model';
 import { MarketSeller, MarketService } from './market.service';
 
@@ -131,7 +132,7 @@ interface PhotoSlot {
             <input name="title" required minlength="3" maxlength="100" [(ngModel)]="title" [placeholder]="(category === 'vehicles' ? 'For example: Toyota Corolla 2012, clean' : 'For example: Samsung Galaxy A14, 128 GB') | t" class="mt-1 block h-11 w-full rounded-xl border border-[#B8D1D3] px-3 font-normal" />
           </label>
           <label class="block text-sm font-semibold text-[#032D42]">{{ 'Category' | t }}
-            <select name="category" required [(ngModel)]="category" class="mt-1 block h-11 w-full rounded-xl border border-[#B8D1D3] bg-white px-3 font-normal">
+            <select name="category" required [ngModel]="category" (ngModelChange)="chooseCategory($event)" class="mt-1 block h-11 w-full rounded-xl border border-[#B8D1D3] bg-white px-3 font-normal">
               <option value="" disabled>{{ 'Choose a category' | t }}</option>
               @for (c of categories; track c.key) { <option [value]="c.key">{{ c.label | t }}</option> }
             </select>
@@ -299,6 +300,12 @@ export class MarketSellComponent implements OnDestroy {
   protected agree = false;
   protected title = '';
   protected category = '';
+
+  /** Choosing a category fills a generic title (e.g. "Phone for sale") unless the seller wrote their own. */
+  protected chooseCategory(category: string): void {
+    this.category = category;
+    this.title = titleForCategory(this.title, category, (text) => this.i18n.t(text));
+  }
   protected description = '';
   protected price: number | null = null;
   protected negotiable = false;

@@ -218,6 +218,34 @@ export const MARKET_CATEGORIES: readonly { key: string; label: string; icon: str
   { key: 'free', label: 'Free', icon: 'volunteer_activism' },
 ];
 
+/** A generic title per category, filled in on Sell when the category is chosen (the seller can change it). */
+export const MARKET_DEFAULT_TITLES: Readonly<Record<string, string>> = {
+  phones: 'Phone for sale',
+  electronics: 'Electronics for sale',
+  vehicles: 'Vehicle for sale',
+  clothing: 'Clothes for sale',
+  home: 'Furniture for sale',
+  building: 'Building materials for sale',
+  agriculture: 'Farm produce for sale',
+  beauty: 'Beauty products for sale',
+  books: 'Books for sale',
+  business: 'Business equipment for sale',
+  free: 'Free to give away',
+};
+
+/**
+ * The title after the category changes: the new category's generic title when
+ * the title is empty or still a generic one (in any language), else the
+ * seller's own title unchanged.
+ */
+export function titleForCategory(title: string, category: string, translate: (text: string) => string = (t) => t): string {
+  const current = title.trim();
+  const generic = Object.values(MARKET_DEFAULT_TITLES).flatMap((t) => [t, translate(t)]);
+  if (current && !generic.includes(current)) return title;
+  const next = MARKET_DEFAULT_TITLES[category];
+  return next ? translate(next) : title;
+}
+
 export const MARKET_CONDITIONS: readonly { key: MarketCondition; label: string }[] = [
   { key: 'new', label: 'Brand new' },
   { key: 'used', label: 'Used' },

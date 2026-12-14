@@ -278,4 +278,16 @@ export const FR_MARKET: Readonly<Record<string, string>> = {
   'Nothing for sale right now.': 'Rien en vente pour le moment.',
   'You follow {name}. Their new items show at the top of Market.': 'Vous suivez {name}. Ses nouveaux articles apparaissent en haut du Marché.',
   'You no longer follow {name}.': 'Vous ne suivez plus {name}.',
+  // Generic titles filled in on Sell when a category is chosen.
+  'Phone for sale': 'Téléphone à vendre',
+  'Electronics for sale': 'Appareil électronique à vendre',
+  'Vehicle for sale': 'Véhicule à vendre',
+  'Clothes for sale': 'Vêtements à vendre',
+  'Furniture for sale': 'Meubles à vendre',
+  'Building materials for sale': 'Matériaux de construction à vendre',
+  'Farm produce for sale': 'Produits agricoles à vendre',
+  'Beauty products for sale': 'Produits de beauté à vendre',
+  'Books for sale': 'Livres à vendre',
+  'Business equipment for sale': 'Équipement professionnel à vendre',
+  'Free to give away': 'À donner gratuitement',
 };

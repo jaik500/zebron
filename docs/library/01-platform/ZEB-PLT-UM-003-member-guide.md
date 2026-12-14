@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.37
+version: 1.38
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -222,7 +222,9 @@ price range, **Brand new** or **Used**, and **Delivery possible**.
   items not allowed: weapons, drugs, medicines and medical devices,
   counterfeit goods, protected wildlife and ivory, fake or official
   documents, stolen goods, alcohol and tobacco, live animals, adult content.
-  Add 1 to 5 photos (made smaller on your phone), a title, category, price
+  Add 1 to 5 photos (made smaller on your phone), a title (choosing a
+  category fills a generic one, such as "Phone for sale", which you can
+  change), category, price
   or **Negotiable**, condition, city and neighbourhood, and delivery or
   pickup, then **Publish**. Company owners and administrators can **Sell
   as** their company.
@@ -516,5 +518,6 @@ ticket at `/support`.
 | 1.35 | 2026-12-14 | Zebron platform team (written with Claude) | §7: sellers' shops, Follow a seller, From sellers you follow, Items for sale on profiles and company pages. Owner approval needed |
 | 1.36 | 2026-12-14 | Zebron platform team (written with Claude) | §7: on phones, Saved and a ⋮ menu (My items, Sell, Saved) beside the Market heading. Owner approval needed |
 | 1.37 | 2026-12-14 | Zebron platform team (written with Claude) | §12: phone bottom bar on network pages: Market in the bar, Messages in the ⋯ menu. Owner approval needed |
+| 1.38 | 2026-12-14 | Zebron platform team (written with Claude) | §7: Sell fills a generic title from the category. Owner approval needed |
 | 1.1 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |
 | 1.10 | 2026-12-07 | Zebron owner | Approved 1.7 to 1.10 ("i approve") |

@@ -34,6 +34,9 @@ import {
   readSaved,
   toggleSaved,
   whatsappShareUrl,
+  MARKET_CATEGORIES,
+  MARKET_DEFAULT_TITLES,
+  titleForCategory,
 } from '../../src/app/features/market/market.model';
 
 const NOW = Date.UTC(2026, 11, 14, 12);
@@ -244,5 +247,16 @@ describe('Market (app)', () => {
     expect(toggleSaved(['a'], 'b')).toEqual(['b', 'a']);
     expect(toggleSaved(['a', 'b'], 'a')).toEqual(['b']);
     expect(toggleSaved(Array.from({ length: 100 }, (_, i) => `x${i}`), 'new')).toHaveLength(100);
+  });
+
+  it('fills a generic title from the category, never over the seller\'s own', () => {
+    for (const c of MARKET_CATEGORIES) expect(MARKET_DEFAULT_TITLES[c.key], c.key).toBeTruthy();
+    expect(titleForCategory('', 'phones')).toBe('Phone for sale');
+    expect(titleForCategory('Phone for sale', 'books')).toBe('Books for sale');
+    expect(titleForCategory('Samsung A14', 'phones')).toBe('Samsung A14');
+    const fr = (t: string) => (t === 'Phone for sale' ? 'Téléphone à vendre' : t === 'Books for sale' ? 'Livres à vendre' : t);
+    expect(titleForCategory('', 'phones', fr)).toBe('Téléphone à vendre');
+    expect(titleForCategory('Téléphone à vendre', 'books', fr)).toBe('Livres à vendre');
+    expect(titleForCategory('Old title', 'unknown')).toBe('Old title');
   });
 });
