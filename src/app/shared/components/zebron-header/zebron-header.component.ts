@@ -632,6 +632,10 @@ import { isNetworkRoute } from '../app-nav-bar/network-nav';
             <span class="ml-2 rounded-full bg-amber-400 px-1.5 text-[11px] font-bold text-[#032D42]">{{ learnerNotifications.unreadCount() }}</span>
           }
         </button>
+        <button mat-menu-item type="button" class="!h-9 !min-h-9" (click)="navigateTo('/rewards')">
+          <mat-icon class="!mr-2 !h-[18px] !w-[18px] !text-[18px]">redeem</mat-icon>
+          <span class="text-sm">Rewards</span>
+        </button>
         <button mat-menu-item type="button" class="!h-9 !min-h-9" (click)="signOut()">
           <mat-icon class="!mr-2 !h-[18px] !w-[18px] !text-[18px]">logout</mat-icon>
           <span class="text-sm">Sign out</span>

@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.40
+version: 1.41
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -384,6 +384,41 @@ each, 100 documents, 500 MB in all).
   send** and go out when the connection returns. Signing out deletes anything
   still waiting.
 
+### Zebron rewards (Cameroon)
+
+During a rewards campaign, members in Cameroon earn points for making Zebron
+more useful to others, and receive airtime, data or Mobile Money when they
+reach a tier. Open **Rewards** in the account menu (`/rewards`) for the
+dates, the points and the rules. When no campaign is running, the page says
+**Zebron rewards are not open at the moment.**
+
+- **Joining**: sign in, then under **Join the rewards** enter your own
+  Cameroon Mobile Money number (9 digits starting with 6), choose **MTN** or
+  **Orange**, enter your date of birth, tick that you have read the rules and
+  click **Join now**. You must be 15 or older; from 15 to 17 rewards are
+  airtime or data only. One account per number; to change it later, contact
+  Zebron support. Zebron staff cannot take part.
+- **Points** (values can change per campaign; `/rewards` shows the current
+  ones): a member you invited who becomes active 100 (up to 20), a public
+  post 3 or more different members react to or comment on 20 (3 a day), a
+  different member opening your post 1 (30 a day), your organization's
+  company page approved 150 (once), a course completed 40 and a Test Center
+  exam passed 60 (5 each, each once), an active week with 3 active days 30.
+- **Qualifying**: points count once your account is 7 days old and you have
+  done one real thing (a post, a connection, an item or service listed, a
+  course or an exam).
+- **When**: points are worked out every night (Douala time) and show the
+  next day on **My points** (`/rewards/me`), with your tier, points by
+  action, the last 14 days, active days this week and your invitation link
+  (**Copy link**, **Share on WhatsApp**).
+- **Inviting**: someone who opens your link and creates an account within 3
+  days counts for you after they join the rewards with their own number,
+  qualify and use Zebron on 3 different days within 14 days.
+- **Rewards**: the highest tier you reach, once: Bronze 300 points (1,000
+  FCFA airtime or data), Silver 1,000 (3,000 FCFA), Gold 2,500 (7,500 FCFA
+  Mobile Money); the top 10 after review receive larger prizes. Zebron pays
+  by hand after checking accounts and numbers. Fraud voids all points.
+
 ## 10. The blog
 
 **Blog** in the header menu, or `/blog`. Search or pick a topic; **Read next**
@@ -528,5 +563,6 @@ ticket at `/support`.
 | 1.38 | 2026-12-14 | Zebron platform team (written with Claude) | §7: Sell fills a generic title from the category. Owner approval needed |
 | 1.39 | 2026-12-14 | Zebron platform team (written with Claude) | §12: RondConnect button in the top bar and in the bottom bar's ⋯ menu. Owner approval needed |
 | 1.40 | 2026-12-14 | Zebron platform team (written with Claude) | §9: voice and video calls in Messages, and what to do about echo. Owner approval needed |
+| 1.41 | 2026-12-14 | Zebron platform team (written with Claude) | §9: Zebron rewards (Cameroon): joining with a Mobile Money number, points, qualifying, My points, invitation links, tiers. Owner approval needed |
 | 1.1 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |
 | 1.10 | 2026-12-07 | Zebron owner | Approved 1.7 to 1.10 ("i approve") |

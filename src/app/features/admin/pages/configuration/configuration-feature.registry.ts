@@ -100,6 +100,17 @@ const CARDS: Omit<ConfigurationFeature, 'applicationName'>[] = [
     keywords: ['market', 'marche', 'goods', 'items', 'for sale', 'reports', 'reported', 'moderation', 'prohibited'],
   },
   {
+    key: 'rewards',
+    applicationKey: 'core',
+    name: 'Rewards',
+    description:
+      'The RondConnect rewards campaign: settings, members by points, review, payouts and the payout list.',
+    icon: 'redeem',
+    type: 'settings',
+    route: '/admin/rewards',
+    keywords: ['rewards', 'recompenses', 'points', 'campaign', 'payout', 'mobile money', 'airtime', 'cameroon', 'tiers'],
+  },
+  {
     key: 'groups-moderation',
     applicationKey: 'core',
     name: 'Groups',

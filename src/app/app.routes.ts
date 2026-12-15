@@ -479,6 +479,21 @@ export const routes: Routes = [
         loadComponent: () => import('./features/services/service-detail.component').then((m) => m.ServiceDetailComponent),
     },
     // -----------------------------------------------------
+    // REWARDS (RondConnect campaign; points worked out by functions/src/rewards.ts)
+    // -----------------------------------------------------
+    {
+        path: 'rewards',
+        pathMatch: 'full',
+        data: { title: 'Zebron | Rewards', header: 'Rewards' },
+        loadComponent: () => import('./features/rewards/rewards-page.component').then((m) => m.RewardsPageComponent),
+    },
+    {
+        path: 'rewards/me',
+        canActivate: [authGuard],
+        data: { title: 'Zebron | My points', header: 'Rewards' },
+        loadComponent: () => import('./features/rewards/my-points.component').then((m) => m.MyPointsComponent),
+    },
+    // -----------------------------------------------------
     // MARKET (network plan phase 6a): goods, contact through Messages
     // -----------------------------------------------------
     {
@@ -751,6 +766,12 @@ export const routes: Routes = [
         canActivate: [adminGuard],
         data: { title: 'Admin | Market' },
         loadComponent: () => import('./features/admin/pages/market/market-admin.component').then((m) => m.MarketAdminComponent),
+    },
+    {
+        path: 'admin/rewards',
+        canActivate: [adminGuard],
+        data: { title: 'Admin | Rewards' },
+        loadComponent: () => import('./features/admin/pages/rewards/rewards-admin.component').then((m) => m.RewardsAdminComponent),
     },
     {
         path: 'admin/groups',

@@ -31,6 +31,7 @@ import { PullToRefreshComponent } from './shared/components/pull-to-refresh/pull
 import { OrganizationBrandingService } from './features/partner/branding/organization-branding';
 import { AppInstallService } from './shared/app-install/app-install.service';
 import { PushNotificationService } from './features/notifications/push-notification.service';
+import { RewardsService } from './features/rewards/rewards.service';
 import { ZEBRON_ENVIRONMENT } from './core/environment/environments';
 import { SeoService } from './core/services/seo.service';
 import { resetZoomWhenIdle } from './core/services/idle-zoom-reset';
@@ -162,6 +163,8 @@ export class App {
   private readonly appInstall = inject(AppInstallService);
   /** Keeps this device's phone-notification token current while signed in. */
   private readonly push = inject(PushNotificationService);
+  /** Rewards: keeps an invitation link (?ref=) until sign-up and marks members' active days. */
+  private readonly rewards = inject(RewardsService);
   private readonly branding = inject(OrganizationBrandingService);
 
   /**

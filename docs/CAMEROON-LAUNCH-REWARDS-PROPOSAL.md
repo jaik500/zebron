@@ -1,7 +1,8 @@
 # Cameroon launch rewards: proposal
 
-**Status:** proposal for the owner's decision (14 December 2026). Nothing is
-built. **Market:** Cameroon only (test). **Length:** 6 weeks, once.
+**Status:** phase 1 built on 14 December 2026 (on staging; not released to
+production). See section 10 for what is built and what is not. Open: the
+start date and the legal check (section 9). **Market:** Cameroon only (test). **Length:** 6 weeks, once.
 
 ## 1. Goal
 
@@ -128,3 +129,38 @@ launch.
 3. Start date and length (recommended: 6 weeks).
 4. How payouts are made (operator, agent or partner).
 5. The legal check before launch.
+
+## 10. What is built (phase 1, 14 December 2026)
+
+Owner's decisions (14 December 2026): no SMS phone verification; members
+join with their own Cameroon Mobile Money number, the server allows one
+account per number, and Zebron checks the number by hand before each payout.
+Payouts stay manual. The points, caps and tiers of sections 3 and 5 are the
+defaults, and admins can change them.
+
+| Piece | Status |
+| --- | --- |
+| Phone verification | **Not built** (owner's choice): a Mobile Money number, one account per number (`rewardPayoutNumbers`), checked by hand |
+| Invitation links and "invited by" | Built: `/rewards?ref=CODE`, recorded for accounts created within 3 days (`rewardsAction` attachInvite) |
+| Record of qualifying actions | Built from records Zebron already keeps: posts with their reactions and comments, post views (now with `authorId`), courseProgress, quizResults, and `rewardEvents` for company pages |
+| Daily points job | Built: `computeRewardPoints`, 01:30 Douala time, caps and the rules of section 4 (`functions/src/rewards-policy.ts`) |
+| My points and the rules page | Built: `/rewards/me` and `/rewards`, French and English |
+| Admin → Rewards | Built: settings, members by points, review, exclude or void, mark as paid, payout list (CSV) |
+| Payout | Manual, from the exported list (as planned) |
+
+Actions not counted yet: **a buyer contacts you** (no dated server record of
+Market or Services contacts) and **job posted** (to add with company job
+posting, `companyJobAction`). Engaged reach counts post opens only (not
+services or items), and the 10-second stay is not measured. Reciprocal pairs
+are collapsed simply (a person counts once a day toward the same author's
+helpful posts); rings beyond that are left to the hand review.
+
+Code: `functions/src/rewards.ts`, `functions/src/rewards-policy.ts`,
+`src/app/features/rewards`, `src/app/features/admin/pages/rewards`.
+Tests: `tests/unit/rewards-policy.test.ts`, `tests/unit/rewards-model.test.ts`,
+`tests/firestore/rewards.rules.test.ts`. Knowledge articles:
+`rondconnect-rewards`, `admin-rewards`, `dev-rondconnect-rewards`.
+
+Before launch: deploy the functions, rules and indexes to staging and
+production, set the dates in Admin → Rewards and switch **Campaign on**, test
+a week on staging, and do the legal check.

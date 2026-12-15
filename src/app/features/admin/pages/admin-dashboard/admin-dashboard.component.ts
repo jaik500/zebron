@@ -1179,6 +1179,14 @@ export class AdminDashboardComponent {
     },
 
     {
+      title: 'Rewards',
+      description: 'The RondConnect rewards campaign: settings, members by points, review, payouts and the payout list.',
+      route: '/admin/rewards',
+      actionLabel: 'Open Rewards',
+      icon: 'redeem',
+    },
+
+    {
       title: 'Groups',
       description: 'Groups members made in RondConnect: reported groups, close or reopen them, and set a member\'s group limit.',
       route: '/admin/groups',

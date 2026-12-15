@@ -150,6 +150,9 @@ export const recordCommunityPostView = onCall(
       const viewData: DocumentData = {
         postId,
         userId,
+        // The post's author, so the rewards job (rewards.ts) counts the
+        // distinct people who opened a member's posts with one query.
+        authorId: typeof post["authorId"] === "string" ? post["authorId"] : "",
         lastViewedAt: now,
         updatedAt: now,
         // View records only prevent double counting within a day;

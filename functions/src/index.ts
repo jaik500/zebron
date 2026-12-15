@@ -2944,3 +2944,6 @@ export {
   savePartnershipAgreement,
   setPartnershipAgreementFile,
 } from "./partnerships";
+
+// RondConnect rewards (Cameroon launch campaign, docs/CAMEROON-LAUNCH-REWARDS-PROPOSAL.md).
+export {computeRewardPoints, rewardsAction, rewardsAdminAction} from "./rewards";

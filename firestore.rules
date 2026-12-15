@@ -1565,6 +1565,15 @@ service cloud.firestore {
     match /companyStats/{slug} {
       allow read: if true;
     }
+    // Rewards (functions/src/rewards.ts): written only by functions.
+    // rewardPayoutNumbers, rewardInviteCodes and rewardEvents: server only.
+    match /rewardProgram/{id} {
+      allow read: if true;
+    }
+    // The member's record and its ledger (zero or more segments below).
+    match /rewardMembers/{uid}/{path=**} {
+      allow read: if (isAuthenticated() && request.auth.uid == uid) || isPlatformAdmin();
+    }
 
     match /communityProfiles/{userId} {
       // The professional fields (features/community/models/professional-profile.ts,

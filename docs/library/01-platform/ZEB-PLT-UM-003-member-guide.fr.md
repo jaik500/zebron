@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.40
+version: 1.41
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -436,6 +436,48 @@ fichiers PDF, EPUB, Word (.docx), texte et Markdown, visibles par vous seul
   une personne que l’un de vous a bloquée dans Messages. Les abonnements
   (suivre) restent séparés.
 
+### Récompenses Zebron (Cameroun)
+
+Pendant une campagne de récompenses, les membres au Cameroun gagnent des
+points en rendant Zebron plus utile aux autres, et reçoivent du crédit, des
+données ou du Mobile Money en atteignant un palier. Ouvrez **Récompenses**
+dans le menu du compte (`/rewards`) pour les dates, les points et le
+règlement. Hors campagne, la page indique **Les récompenses Zebron ne sont pas
+ouvertes pour le moment.**
+
+- **Participer** : connectez-vous, puis sous **Participer aux récompenses**
+  saisissez votre propre numéro Mobile Money camerounais (9 chiffres
+  commençant par 6), choisissez **MTN** ou **Orange**, indiquez votre date de
+  naissance, cochez que vous avez lu le règlement et cliquez sur
+  **Participer**. Il faut avoir 15 ans ou plus ; de 15 à 17 ans, les
+  récompenses sont uniquement du crédit ou des données. Un compte par numéro ;
+  pour le changer ensuite, contactez le support Zebron. Le personnel de Zebron
+  ne peut pas participer.
+- **Points** (les valeurs peuvent changer selon la campagne ; `/rewards`
+  affiche les valeurs en vigueur) : un membre invité qui devient actif 100
+  (jusqu’à 20), une publication publique à laquelle 3 membres différents ou
+  plus réagissent ou qu’ils commentent 20 (3 par jour), un autre membre qui
+  ouvre votre publication 1 (30 par jour), la page entreprise de votre
+  organisation approuvée 150 (une fois), un cours terminé 40 et un examen du
+  Test Center réussi 60 (5 chacun, chacun une fois), une semaine active avec
+  3 jours actifs 30.
+- **Qualification** : les points comptent quand votre compte a 7 jours et
+  que vous avez fait une vraie action (une publication, une relation, un
+  article ou un service publié, un cours ou un examen).
+- **Quand** : les points sont calculés chaque nuit (heure de Douala) et
+  apparaissent le lendemain dans **Mes points** (`/rewards/me`), avec votre
+  palier, les points par action, les 14 derniers jours, les jours actifs de
+  la semaine et votre lien d’invitation (**Copier le lien**, **Partager sur
+  WhatsApp**).
+- **Inviter** : une personne qui ouvre votre lien et crée un compte dans les
+  3 jours compte pour vous une fois qu’elle participe avec son propre numéro,
+  se qualifie et utilise Zebron 3 jours différents en 14 jours.
+- **Récompenses** : le palier le plus élevé atteint, une seule fois : Bronze
+  300 points (1 000 FCFA de crédit ou de données), Argent 1 000 (3 000 FCFA),
+  Or 2 500 (7 500 FCFA en Mobile Money) ; le top 10 après vérification reçoit
+  des prix plus élevés. Zebron paie à la main après avoir vérifié les comptes
+  et les numéros. La fraude annule tous les points.
+
 ## 10. Le blog
 
 **Blog** dans le menu, ou `/blog`. Cherchez ou choisissez un sujet ; **Read
@@ -584,5 +626,6 @@ sinon ouvrez une demande sur `/support`.
 | 1.38 | 2026-12-14 | Zebron platform team (rédigé avec Claude) | §7 : Vendre remplit un titre générique selon la catégorie. Approbation du propriétaire nécessaire |
 | 1.39 | 2026-12-14 | Zebron platform team (rédigé avec Claude) | §12 : bouton RondConnect dans la barre du haut et dans le menu ⋯ de la barre du bas. Approbation du propriétaire nécessaire |
 | 1.40 | 2026-12-14 | Zebron platform team (rédigé avec Claude) | §9 : appels vocaux et vidéo dans Messages, et que faire en cas d’écho. Approbation du propriétaire nécessaire |
+| 1.41 | 2026-12-14 | Zebron platform team (rédigé avec Claude) | §9 : récompenses Zebron (Cameroun) : participation avec un numéro Mobile Money, points, qualification, Mes points, liens d’invitation, paliers. Approbation du propriétaire nécessaire |
 | 1.1 | 2026-12-06 | Zebron owner | Approuvé (« Yes, approve them ») |
 | 1.10 | 2026-12-07 | Zebron owner | Approuvé de 1.7 à 1.10 (« i approve ») |

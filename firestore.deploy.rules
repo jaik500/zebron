@@ -1079,6 +1079,12 @@ allow read: if isPlatformAdmin();
 match /companyStats/{slug} {
 allow read: if true;
 }
+match /rewardProgram/{id} {
+allow read: if true;
+}
+match /rewardMembers/{uid}/{path=**} {
+allow read: if (isAuthenticated() && request.auth.uid == uid) || isPlatformAdmin();
+}
 match /communityProfiles/{userId} {
 function professionalKeys() {
 return [

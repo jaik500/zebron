@@ -7,6 +7,7 @@ import {onDocumentWritten} from "firebase-functions/v2/firestore";
 
 import {companyPageFrom, samePage} from "./company-page-policy";
 import {requirePlatformAdministrator} from "./platform-admin-authorization";
+import {recordCompanyPageListed} from "./rewards";
 
 /**
  * Company pages (/companies/:slug): companyPages/{organizationId} is the
@@ -36,6 +37,10 @@ async function syncCompanyPage(organizationId: string): Promise<boolean> {
   }
   if (samePage(stored.data(), page)) return false;
   await stored.ref.set({...page, updatedAt: FieldValue.serverTimestamp()});
+  // Newly listed (approved by Zebron): company-page points for the owner.
+  if (page.listed && stored.get("listed") !== true) {
+    await recordCompanyPageListed(organizationId, organization.get("ownerUserId"), page.country);
+  }
   return true;
 }
 
