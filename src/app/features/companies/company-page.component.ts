@@ -3,6 +3,7 @@ import { DatePipe } from '@angular/common';
 import { Router, RouterLink } from '@angular/router';
 import { HotToastService } from '@ngxpert/hot-toast';
 import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
 
 import { Job } from '../../core/models/job.model';
 import { countryName } from '../../core/country/world';
@@ -23,7 +24,7 @@ import { CompanyFollowService, CompanyPage, CompanyPageService, companyInitials 
 @Component({
   selector: 'app-company-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, DatePipe, MatIconModule, TranslatePipe, MarketForSaleComponent],
+  imports: [RouterLink, DatePipe, MatIconModule, MatMenuModule, TranslatePipe, MarketForSaleComponent],
   template: `
     <div class="mx-auto mt-16 w-full max-w-4xl px-3 py-4 sm:px-6 sm:py-6">
       <a routerLink="/companies" class="inline-flex items-center gap-1 text-sm font-semibold text-[#007979] hover:underline">
@@ -70,6 +71,20 @@ import { CompanyFollowService, CompanyPage, CompanyPageService, companyInitials 
                   class="inline-flex h-9 items-center gap-1.5 rounded-full border border-slate-300 px-4 text-sm font-semibold text-[#007979] hover:bg-teal-50">
                   <mat-icon aria-hidden="true" class="!h-[18px] !w-[18px] !text-[18px] !leading-none">language</mat-icon>{{ 'Website' | t }}
                 </a>
+              }
+              <!-- Owners and administrators of the organization: manage the page and its jobs. -->
+              @if (managedId(); as organizationId) {
+                <button type="button" [matMenuTriggerFor]="manageMenu" data-testid="company-manage"
+                  class="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#007979] bg-[#E5F4F4] px-4 text-sm font-semibold text-[#007979] hover:bg-teal-100">
+                  <mat-icon aria-hidden="true" class="!h-[18px] !w-[18px] !text-[18px] !leading-none">settings</mat-icon>{{ 'Manage page' | t }}
+                </button>
+                <mat-menu #manageMenu="matMenu">
+                  <a mat-menu-item [routerLink]="['/companies', current.slug, 'jobs', 'new']"><mat-icon aria-hidden="true">add</mat-icon><span>{{ 'Post a job' | t }}</span></a>
+                  <a mat-menu-item [routerLink]="['/companies', current.slug, 'jobs']"><mat-icon aria-hidden="true">work</mat-icon><span>{{ 'Manage jobs' | t }}</span></a>
+                  <a mat-menu-item routerLink="/community" [queryParams]="{ postAs: organizationId }"><mat-icon aria-hidden="true">edit_note</mat-icon><span>{{ 'Post as the company' | t }}</span></a>
+                  <a mat-menu-item [routerLink]="['/partner/org', organizationId, 'settings']"><mat-icon aria-hidden="true">edit</mat-icon><span>{{ 'Edit details' | t }}</span></a>
+                  <a mat-menu-item [routerLink]="['/partner/org', organizationId, 'settings']" [queryParams]="{ section: 'appearance' }"><mat-icon aria-hidden="true">image</mat-icon><span>{{ 'Change logo' | t }}</span></a>
+                </mat-menu>
               }
             </div>
           </div>
@@ -167,6 +182,8 @@ export class CompanyPageComponent {
   protected readonly following = signal<boolean | null>(null);
   protected readonly saving = signal(false);
   protected readonly posts = signal<CommunityPost[]>([]);
+  /** The organization the visitor administers for this company (Manage page), or null. */
+  protected readonly managedId = signal<string | null>(null);
   private readonly uid = computed(() => this.auth.firebaseUser()?.uid ?? null);
   protected readonly signedIn = computed(() => this.uid() !== null);
 
@@ -185,8 +202,10 @@ export class CompanyPageComponent {
     if (!uid) {
       this.following.set(false);
       this.posts.set([]);
+      this.managedId.set(null);
       return;
     }
+    void this.follows.managedOrganization(company).then((id: string | null) => this.managedId.set(id)).catch(() => this.managedId.set(null));
     const [following, posts] = await Promise.all([
       this.follows.isFollowing(uid, company.slug),
       this.follows.posts(company.slug).catch((error) => {

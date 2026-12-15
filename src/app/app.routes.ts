@@ -423,6 +423,25 @@ export const routes: Routes = [
         loadComponent: () => import('./features/companies/companies.component').then((m) => m.CompaniesComponent),
     },
     {
+        // Company jobs (network plan 2e): owners and administrators post and manage their jobs.
+        path: 'companies/:key/jobs',
+        canActivate: [authGuard],
+        data: { title: 'Zebron | Manage jobs', header: 'Companies' },
+        loadComponent: () => import('./features/companies/company-jobs.component').then((m) => m.CompanyJobsComponent),
+    },
+    {
+        path: 'companies/:key/jobs/new',
+        canActivate: [authGuard],
+        data: { title: 'Zebron | Post a job', header: 'Companies' },
+        loadComponent: () => import('./features/companies/company-job-form.component').then((m) => m.CompanyJobFormComponent),
+    },
+    {
+        path: 'companies/:key/jobs/:jobId',
+        canActivate: [authGuard],
+        data: { title: 'Zebron | Edit job', header: 'Companies' },
+        loadComponent: () => import('./features/companies/company-job-form.component').then((m) => m.CompanyJobFormComponent),
+    },
+    {
         path: 'companies/:key',
         data: { title: 'Zebron | Company', header: 'Companies' },
         loadComponent: () => import('./features/companies/company-page.component').then((m) => m.CompanyPageComponent),

@@ -269,7 +269,9 @@ role on the server (`requirePlatformAdministrator` and similar helpers).
   deleteChatMessage and forwardChatMessage (`chat-message-actions.ts`);
   connections: connectionAction (`connections.ts`); written
   recommendations: recommendationAction (`recommendations.ts`); company
-  followers: companyFollowCount (trigger, `company-follows.ts`); services
+  followers: companyFollowCount (trigger, `company-follows.ts`); company
+  jobs posted by owners and administrators: companyJobAction
+  (`company-jobs.ts`, checks in `company-jobs-policy.ts`); services
   marketplace: serviceListingAction (`service-listings.ts`; sellers 15+ in
   Cameroon, 18+ elsewhere; under 18 remote only), reportServiceListing and
   moderateServiceListing (Admin → Services); Market: marketItemAction

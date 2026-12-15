@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.3
+version: 1.4
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -207,6 +207,33 @@ publication montre le logo et le nom de l’entreprise et figure sous
 **Publications** sur la page entreprise. Les membres peuvent y **Suivre**
 l’entreprise. Hors connexion, une publication au nom de l’entreprise n’est pas
 gardée pour plus tard : publiez-la avec une connexion.
+
+**Gérer la page et vos offres d’emploi.** Sur la page de votre entreprise,
+les propriétaires et administrateurs voient **Gérer la page** à côté de
+**Suivre** :
+
+- **Publier une offre** : intitulé, type de contrat, lieu de travail (sur
+  place, hybride, à distance), catégorie, pays (Cameroun ou États-Unis) et
+  ville, salaire (facultatif ; en FCFA pour le Cameroun), description,
+  compétences, comment postuler (un lien ou une adresse e-mail) et une date
+  limite facultative. **Publier l’offre** la met directement sur le site
+  d’emplois (en 5 minutes au plus) et sur la page de votre entreprise ;
+  Zebron ne la vérifie pas avant. **Enregistrer comme brouillon** la garde
+  pour plus tard.
+- **Gérer les offres** : toutes les offres de votre organisation (Ouverte,
+  Brouillon, Fermée, Expirée) avec **Modifier**, **Fermer**, **Rouvrir** et
+  **Supprimer**. Les offres **Copiée d’un autre site** ne peuvent pas être
+  modifiées ici.
+- **Publier au nom de l’entreprise** ouvre **Créer une publication** avec
+  votre entreprise choisie ; **Modifier les informations** et **Changer le
+  logo** ouvrent les Paramètres.
+
+Une offre se ferme d’elle-même 5 jours après sa date limite, ou 60 jours
+après sa publication sans date limite. 50 offres au plus peuvent être
+ouvertes à la fois. Les candidats postulent sur votre lien ou par e-mail ;
+Zebron ne recueille pas encore les candidatures. Chaque modification figure
+dans votre journal d’audit. Les gestionnaires et les membres ne peuvent pas
+publier d’offres.
 
 ## 8. Contrat et facturation, et demandes à Zebron
 
@@ -463,3 +490,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.1 | 2026-12-06 | Zebron platform team (rédigé avec Claude) | §4 : la page d’accueil pour le Cameroun, zebron.org/cm |
 | 1.2 | 2026-12-06 | Zebron platform team (rédigé avec Claude) | §14 : exporter vos données et supprimer les données du POS (Administration → Vos données) |
 | 1.3 | 2026-12-13 | Zebron platform team (rédigé avec Claude) | §7 : publier au nom de votre entreprise ; abonnés de l’entreprise |
+| 1.4 | 2026-12-14 | Zebron platform team (rédigé avec Claude) | §7 : Gérer la page sur la page entreprise ; publier et gérer vos offres d’emploi |

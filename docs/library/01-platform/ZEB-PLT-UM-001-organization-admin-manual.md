@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.3
+version: 1.4
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -189,6 +189,26 @@ in your organization's own community). The post shows the company's logo and
 name and is listed under **Posts** on the company page. Members can **Follow**
 the company there. Posts as a company are not saved for later when you are
 offline: publish them with a connection.
+
+**Manage page and your jobs.** On your company page, owners and
+administrators see **Manage page** next to **Follow**:
+
+- **Post a job**: title, job type, workplace (on-site, hybrid, remote),
+  category, country (Cameroon or United States) and city, pay (optional;
+  FCFA for Cameroon), description, skills, how to apply (a link or an email
+  address) and an optional deadline. **Publish job** puts it straight onto
+  the job board (within 5 minutes) and your company page; Zebron does not
+  review it first. **Save as draft** keeps it for later.
+- **Manage jobs**: all your organization's jobs (Open, Draft, Closed,
+  Expired) with **Edit**, **Close**, **Reopen** and **Delete**. Jobs
+  **Copied from another site** cannot be changed here.
+- **Post as the company** opens **Create a post** with your company
+  chosen; **Edit details** and **Change logo** open Settings.
+
+A job closes on its own 5 days after its deadline, or 60 days after it was
+posted without one. At most 50 jobs can be open at once. People apply on
+your link or by email; Zebron does not collect applications yet. Each
+change is in your audit log. Managers and members cannot post jobs.
 
 ## 8. Contract & Billing and requests to Zebron
 
@@ -419,3 +439,4 @@ reason on that page; contact Zebron.
 | 1.1 | 2026-12-06 | Zebron platform team (written with Claude) | §4: the Cameroon home page, zebron.org/cm |
 | 1.2 | 2026-12-06 | Zebron platform team (written with Claude) | §14: exporting your data and deleting the POS data (Administration → Your data) |
 | 1.3 | 2026-12-13 | Zebron platform team (written with Claude) | §7: posting as your company; company followers |
+| 1.4 | 2026-12-14 | Zebron platform team (written with Claude) | §7: Manage page on the company page; posting and managing your jobs |

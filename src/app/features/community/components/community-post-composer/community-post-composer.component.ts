@@ -32,6 +32,8 @@ export interface CommunityPostComposerData {
   withPoll?: boolean;
   /** The feed's Photo or Resource button: open the photo chooser or the resource picker at once. */
   startWith?: 'photo' | 'resource';
+  /** Open with Post as set to this company (organization id), from the company page's Manage page menu. */
+  postAs?: string;
 }
 
 import {
@@ -965,7 +967,11 @@ export class CommunityPostComposerComponent implements AfterViewInit {
   constructor() {
     // Public posts only: not in an organization's or a community's feed.
     if (!this.scope.organizationId() && !this.scope.communityId()) {
-      void inject(CompanyFollowService).companiesToPostAs().then((companies) => this.companies.set(companies));
+      void inject(CompanyFollowService).companiesToPostAs().then((companies) => {
+        this.companies.set(companies);
+        const wanted = this.startingText?.postAs;
+        if (wanted && companies.some((company) => company.id === wanted)) this.postAs = wanted;
+      });
     }
     // Free the photo previews when the composer closes.
     inject(DestroyRef).onDestroy(() => this.photos().forEach((photo) => URL.revokeObjectURL(photo.previewUrl)));

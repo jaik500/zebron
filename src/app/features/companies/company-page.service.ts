@@ -213,6 +213,16 @@ export class CompanyFollowService {
    * administer (from the sign-in token) that have a listed page. Read once
    * per visit, and only for administrators.
    */
+  /**
+   * The organization of this company that the signed-in person administers
+   * (owner or administrator, from the zorg claim; no extra reads after the
+   * first call of the visit), or null.
+   */
+  async managedOrganization(company: Pick<CompanyPage, 'organizationIds'>): Promise<string | null> {
+    const mine = await this.companiesToPostAs();
+    return company.organizationIds.find((id) => mine.some((page) => page.id === id)) ?? null;
+  }
+
   companiesToPostAs(): Promise<PostCompany[]> {
     const user = firebaseAuth.currentUser;
     if (!user) return Promise.resolve([]);

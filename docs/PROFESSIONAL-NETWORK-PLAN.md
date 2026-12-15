@@ -103,7 +103,7 @@ back.
       Technology Cameroon, Douala Business Network, Cameroon Job Seekers,
       African Freelancers.
 - [x] **1d+ Member-made groups** (built 14 Dec 2026 on branch
-      `claude/member-groups-dc02e6`, not released yet). Owner's decisions:
+      `claude/member-groups-dc02e6`, released in ZEB-PLT-RN-049). Owner's decisions:
       members create **Groups** (classmates, alumni, associations,
       churches, *njangi*, teams, study groups, trades), separate from the
       official Communities but stored with them (`communities`, `kind:
@@ -166,6 +166,15 @@ are.
       page, and on **Company not found**; it opens /organizations/apply with
       `?name=` filled in. Still to come: linking the copied jobs to the new
       organization.)
+- [x] **2e Companies post their own jobs** (built 14 December 2026, staging).
+      Owner's decisions: owners and administrators (not managers) post from
+      **Manage page** on the company page; jobs go straight onto the board
+      and the company page, no review; Zebron admins can still edit any job
+      (Admin → Jobs); free; at most 50 open jobs per organization. Written by
+      the callable `companyJobAction` (`company-jobs.ts`, checks in
+      `company-jobs-policy.ts`), so `firestore.rules` did not grow. Manage
+      page also links Post as the company, Edit details and Change logo.
+      Still to come: applying on Zebron, applicants, paid or featured jobs.
 
 ### Phase 3: freelance services marketplace
 

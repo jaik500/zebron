@@ -1963,6 +1963,16 @@ export class CommunityHomeComponent
     const content =
       typeof params['shareText'] === 'string' ? params['shareText'] : '';
 
+    // The company page's Manage page → Post as the company.
+    const postAs =
+      typeof params['postAs'] === 'string' ? params['postAs'] : '';
+
+    if (postAs) {
+      void this.router.navigate([], { queryParams: { postAs: null }, queryParamsHandling: 'merge', replaceUrl: true });
+      this.openPostComposer({ postAs });
+      return;
+    }
+
     if (!title && !content) {
       return;
     }
