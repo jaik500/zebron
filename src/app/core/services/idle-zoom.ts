@@ -1,5 +1,5 @@
 /** How long a zoomed-in phone screen may stay still before it goes back to normal size. */
-export const ZOOM_IDLE_MS = 20_000;
+export const ZOOM_IDLE_MS = 10_000;
 
 /** Zoom above this counts as zoomed in (pinch zoom, or the browser zooming into a form field). */
 const ZOOMED_IN_SCALE = 1.01;
@@ -63,7 +63,7 @@ export function startIdleZoomReset(
     }, RESET_HOLD_MS);
   };
 
-  /** Any movement: start the 20 seconds again while zoomed in; nothing to do at normal size. */
+  /** Any movement: start the 10 seconds again while zoomed in; nothing to do at normal size. */
   const onActivity = () => {
     if (resetting) return;
     host.clearTimeout(idleTimer);

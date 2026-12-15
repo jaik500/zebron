@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.41
+version: 1.42
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -469,7 +469,7 @@ their service.
   shows what you saw last. Some things still need a connection (new pages,
   calls, **Ask for help**, payments).
 - **Zooming in**: if you zoom in on a phone (two fingers, or the browser zooming
-  into a form field) and leave the screen still for 20 seconds, the page goes
+  into a form field) and leave the screen still for 10 seconds, the page goes
   back to its normal size so the form fits the screen. Zoom in again any time.
 - **Updates**: when **A new version of Zebron is ready** appears, press
   **Reload**.
@@ -564,5 +564,6 @@ ticket at `/support`.
 | 1.39 | 2026-12-14 | Zebron platform team (written with Claude) | §12: RondConnect button in the top bar and in the bottom bar's ⋯ menu. Owner approval needed |
 | 1.40 | 2026-12-14 | Zebron platform team (written with Claude) | §9: voice and video calls in Messages, and what to do about echo. Owner approval needed |
 | 1.41 | 2026-12-14 | Zebron platform team (written with Claude) | §9: Zebron rewards (Cameroon): joining with a Mobile Money number, points, qualifying, My points, invitation links, tiers. Owner approval needed |
+| 1.42 | 2026-12-15 | Zebron platform team (written with Claude) | §12: a zoomed-in phone screen goes back to normal size after 10 seconds without movement (was 20). Owner approval needed |
 | 1.1 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |
 | 1.10 | 2026-12-07 | Zebron owner | Approved 1.7 to 1.10 ("i approve") |

@@ -211,7 +211,7 @@ export class App {
     // Keep roles on the sign-in token current (browser only).
     this.claimsSync.start();
 
-    // Phones: a zoomed-in screen left still for 20 seconds goes back to normal size.
+    // Phones: a zoomed-in screen left still for 10 seconds goes back to normal size.
     resetZoomWhenIdle();
 
     // Organization pages use the organization's color and background

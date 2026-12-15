@@ -39,12 +39,12 @@ describe('startIdleZoomReset', () => {
   beforeEach(() => vi.useFakeTimers());
   afterEach(() => vi.useRealTimers());
 
-  it('zooms back out after 20 seconds without movement, then lets people zoom again', () => {
+  it('zooms back out after 10 seconds without movement, then lets people zoom again', () => {
     const t = setup();
     startIdleZoomReset(t.host, t.meta);
     t.viewport.scale = 2.5;
     t.fire('vv:resize');
-    vi.advanceTimersByTime(19_999);
+    vi.advanceTimersByTime(9_999);
     expect(t.history).toEqual([]);
     vi.advanceTimersByTime(1);
     expect(t.content()).toBe(`${ORIGINAL}, maximum-scale=1`);
@@ -52,18 +52,18 @@ describe('startIdleZoomReset', () => {
     expect(t.content()).toBe(ORIGINAL);
   });
 
-  it('starts the 20 seconds again on every touch, scroll or key press', () => {
+  it('starts the 10 seconds again on every touch, scroll or key press', () => {
     const t = setup();
     startIdleZoomReset(t.host, t.meta);
     t.viewport.scale = 2;
     t.fire('vv:resize');
-    vi.advanceTimersByTime(15_000);
+    vi.advanceTimersByTime(7_000);
     t.fire('touchmove');
-    vi.advanceTimersByTime(15_000);
+    vi.advanceTimersByTime(7_000);
     t.fire('keydown');
-    vi.advanceTimersByTime(15_000);
+    vi.advanceTimersByTime(7_000);
     expect(t.history).toEqual([]);
-    vi.advanceTimersByTime(5_000);
+    vi.advanceTimersByTime(3_000);
     expect(t.history).toHaveLength(1);
   });
 
@@ -76,14 +76,14 @@ describe('startIdleZoomReset', () => {
     expect(t.history).toEqual([]);
   });
 
-  it('does nothing when the person zoomed back out before the 20 seconds', () => {
+  it('does nothing when the person zoomed back out before the 10 seconds', () => {
     const t = setup();
     startIdleZoomReset(t.host, t.meta);
     t.viewport.scale = 2;
     t.fire('vv:resize');
-    vi.advanceTimersByTime(10_000);
+    vi.advanceTimersByTime(5_000);
     t.viewport.scale = 1;
-    vi.advanceTimersByTime(10_000);
+    vi.advanceTimersByTime(5_000);
     expect(t.history).toEqual([]);
   });
 

@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.41
+version: 1.42
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -531,7 +531,7 @@ Zebron n’est pas le prestataire : contactez-le directement pour son service.
   l’aide**, paiements).
 - **Zoom** : si vous agrandissez la page sur un téléphone (deux doigts, ou le
   navigateur qui zoome sur un champ de formulaire) et que l’écran reste
-  immobile 20 secondes, la page reprend sa taille normale pour que le
+  immobile 10 secondes, la page reprend sa taille normale pour que le
   formulaire tienne à l’écran. Vous pouvez zoomer à nouveau à tout moment.
 - **Mises à jour** : quand le message de nouvelle version apparaît, appuyez sur
   recharger.
@@ -627,5 +627,6 @@ sinon ouvrez une demande sur `/support`.
 | 1.39 | 2026-12-14 | Zebron platform team (rédigé avec Claude) | §12 : bouton RondConnect dans la barre du haut et dans le menu ⋯ de la barre du bas. Approbation du propriétaire nécessaire |
 | 1.40 | 2026-12-14 | Zebron platform team (rédigé avec Claude) | §9 : appels vocaux et vidéo dans Messages, et que faire en cas d’écho. Approbation du propriétaire nécessaire |
 | 1.41 | 2026-12-14 | Zebron platform team (rédigé avec Claude) | §9 : récompenses Zebron (Cameroun) : participation avec un numéro Mobile Money, points, qualification, Mes points, liens d’invitation, paliers. Approbation du propriétaire nécessaire |
+| 1.42 | 2026-12-15 | Zebron platform team (rédigé avec Claude) | §12 : un écran de téléphone agrandi reprend sa taille normale après 10 secondes sans mouvement (au lieu de 20). Approbation du propriétaire nécessaire |
 | 1.1 | 2026-12-06 | Zebron owner | Approuvé (« Yes, approve them ») |
 | 1.10 | 2026-12-07 | Zebron owner | Approuvé de 1.7 à 1.10 (« i approve ») |
