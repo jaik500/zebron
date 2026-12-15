@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.39
+version: 1.40
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -338,6 +338,11 @@ each, 100 documents, 500 MB in all).
   Each message's ⋮ has **Copy text**, **Forward**, **Delete for me** and
   **Delete for everyone**. **Message settings** chooses who can start a chat
   with you and lists the people you blocked (**⋮ → Block** in a chat).
+- **Calls**: the **phone** (voice) and **camera** (video) buttons at the top
+  of a conversation call that person; calls ring on any Zebron page while you
+  are signed in. Zebron turns on echo cancellation and never plays your own
+  voice back to you. If the other person still hears an echo, lower your
+  speaker volume or use earphones.
 - **Professional profile**: on your Community profile, **Edit professional
   profile** adds a headline, what you are open to (jobs, freelance work,
   partnerships, mentoring), experience, education, skills, languages,
@@ -522,5 +527,6 @@ ticket at `/support`.
 | 1.37 | 2026-12-14 | Zebron platform team (written with Claude) | §12: phone bottom bar on network pages: Market in the bar, Messages in the ⋯ menu. Owner approval needed |
 | 1.38 | 2026-12-14 | Zebron platform team (written with Claude) | §7: Sell fills a generic title from the category. Owner approval needed |
 | 1.39 | 2026-12-14 | Zebron platform team (written with Claude) | §12: RondConnect button in the top bar and in the bottom bar's ⋯ menu. Owner approval needed |
+| 1.40 | 2026-12-14 | Zebron platform team (written with Claude) | §9: voice and video calls in Messages, and what to do about echo. Owner approval needed |
 | 1.1 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |
 | 1.10 | 2026-12-07 | Zebron owner | Approved 1.7 to 1.10 ("i approve") |

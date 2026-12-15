@@ -12,6 +12,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { HotToastService } from '@ngxpert/hot-toast';
 
+import { attachCallStream } from '../../services/chat-call-media';
 import { ChatCallService } from '../../services/chat-call.service';
 
 /**
@@ -76,21 +77,21 @@ import { ChatCallService } from '../../services/chat-call.service';
     <!-- The call you are making or are in -->
     @if (callService.activeCall(); as activeCall) {
       @if (activeCall.type === 'video') {
-        <!-- Their video. Muted: the sound plays through the audio element below. -->
+        <!-- Their video. Muted (by attachCallStream): the sound plays through the audio element below. -->
         <video
           #remoteVideo
           autoplay
-          muted
           playsinline
+          [muted]="true"
           class="fixed inset-0 z-[201] h-full w-full bg-black object-cover"
         ></video>
 
-        <!-- Your own camera -->
+        <!-- Your own camera. Muted (by attachCallStream), or you would hear yourself: echo. -->
         <video
           #localVideo
           autoplay
-          muted
           playsinline
+          [muted]="true"
           class="fixed bottom-24 right-4 z-[202] h-32 w-24 -scale-x-100 rounded-xl bg-black object-cover shadow-xl ring-1 ring-white/20 sm:h-40 sm:w-28"
         ></video>
 
@@ -198,12 +199,14 @@ export class ChatCallPanelComponent implements OnDestroy {
 
   private readonly remoteStreamEffect = effect(() => {
     const stream = this.callService.remoteStream();
-    this.attach(this.remoteAudio()?.nativeElement, stream);
-    this.attach(this.remoteVideo()?.nativeElement, stream);
+    // Their sound plays once, through the audio element; their video is muted.
+    attachCallStream(this.remoteAudio()?.nativeElement, stream, false);
+    attachCallStream(this.remoteVideo()?.nativeElement, stream, true);
   });
 
   private readonly localStreamEffect = effect(() => {
-    this.attach(this.localVideo()?.nativeElement, this.callService.localStream());
+    // Never play your own microphone back to you.
+    attachCallStream(this.localVideo()?.nativeElement, this.callService.localStream(), true);
   });
 
   /** Rings (and vibrates phones) while a call to you is waiting. */
@@ -238,16 +241,6 @@ export class ChatCallPanelComponent implements OnDestroy {
     this.remoteStreamEffect.destroy();
     this.localStreamEffect.destroy();
     this.ringEffect.destroy();
-  }
-
-  private attach(element: HTMLMediaElement | undefined, stream: MediaStream | null): void {
-    if (!element || element.srcObject === stream) return;
-    element.srcObject = stream;
-    if (stream) {
-      void element.play().catch(() => {
-        // The browser may wait for a click before playing sound.
-      });
-    }
   }
 
   /** Plain words for the problems people meet when answering. */

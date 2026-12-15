@@ -33,6 +33,7 @@ import {
   ChatCallStatus,
   ChatCallType,
 } from '../models/chat-call.model';
+import { callMediaConstraints } from './chat-call-media';
 
 /** How long call signalling records are kept before automatic deletion. */
 const CALL_SIGNALLING_RETENTION_MS = 7 * 24 * 60 * 60 * 1000;
@@ -908,10 +909,7 @@ export class ChatCallService {
 
     const stream =
       await navigator.mediaDevices.getUserMedia(
-        {
-          audio: true,
-          video: type === 'video',
-        },
+        callMediaConstraints(type),
       );
 
     this.localStream.set(stream);

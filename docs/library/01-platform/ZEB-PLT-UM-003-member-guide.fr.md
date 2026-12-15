@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.39
+version: 1.40
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -384,6 +384,12 @@ fichiers PDF, EPUB, Word (.docx), texte et Markdown, visibles par vous seul
   **Delete for me** et **Delete for everyone**. **Message settings** choisit qui
   peut vous écrire et liste les personnes bloquées (**⋮ → Block** dans une
   discussion).
+- **Appels** : les boutons **téléphone** (appel vocal) et **caméra** (appel
+  vidéo) en haut d’une discussion appellent cette personne ; les appels sonnent
+  sur toutes les pages de Zebron tant que vous êtes connecté. Zebron active
+  l’annulation d’écho et ne vous fait jamais entendre votre propre voix. Si
+  l’autre personne entend encore un écho, baissez le volume du haut-parleur ou
+  utilisez des écouteurs.
 - **Profil professionnel** : sur votre profil Communauté, **Modifier le
   profil professionnel** ajoute un titre professionnel, ce à quoi vous êtes
   ouvert (emplois, missions en freelance, partenariats, mentorat), votre
@@ -577,5 +583,6 @@ sinon ouvrez une demande sur `/support`.
 | 1.37 | 2026-12-14 | Zebron platform team (rédigé avec Claude) | §12 : barre du bas sur téléphone dans le réseau : le Marché dans la barre, Messages dans le menu ⋯. Approbation du propriétaire nécessaire |
 | 1.38 | 2026-12-14 | Zebron platform team (rédigé avec Claude) | §7 : Vendre remplit un titre générique selon la catégorie. Approbation du propriétaire nécessaire |
 | 1.39 | 2026-12-14 | Zebron platform team (rédigé avec Claude) | §12 : bouton RondConnect dans la barre du haut et dans le menu ⋯ de la barre du bas. Approbation du propriétaire nécessaire |
+| 1.40 | 2026-12-14 | Zebron platform team (rédigé avec Claude) | §9 : appels vocaux et vidéo dans Messages, et que faire en cas d’écho. Approbation du propriétaire nécessaire |
 | 1.1 | 2026-12-06 | Zebron owner | Approuvé (« Yes, approve them ») |
 | 1.10 | 2026-12-07 | Zebron owner | Approuvé de 1.7 à 1.10 (« i approve ») |
