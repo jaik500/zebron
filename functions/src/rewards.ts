@@ -244,8 +244,9 @@ async function activeDay(uid: string) {
 /**
  * Platform admins: saveProgram {program}, setStatus {uid, status, note}
  * (active, excluded or void: fraud voids all points), review {uid, note},
- * markPaid {uid, amountFcfa, method, reference}, runNow (works out the days
- * the nightly job has not done yet).
+ * markPaid {uid, amountFcfa, method, reference, replace} (active, qualified
+ * members, once; replace: true corrects a payment already recorded), runNow
+ * (works out the days the nightly job has not done yet).
  */
 export const rewardsAdminAction = onCall({region: REGION, timeoutSeconds: 540, memory: "512MiB"}, async (request) => {
   await requirePlatformAdministrator(request);
@@ -290,8 +291,21 @@ export const rewardsAdminAction = onCall({region: REGION, timeoutSeconds: 540, m
     const method = typeof data.method === "string" ? data.method.trim().slice(0, 60) : "";
     if (!method) throw new HttpsError("invalid-argument", "Say how it was paid (for example MTN Mobile Money).");
     const reference = typeof data.reference === "string" ? data.reference.trim().slice(0, 120) : "";
-    await memberRef().update({
-      payout: {amountFcfa: amount, method, reference, by, at: FieldValue.serverTimestamp()},
+    const ref = memberRef();
+    await db().runTransaction(async (transaction) => {
+      const member = await transaction.get(ref);
+      if (member.get("enrolled") !== true) {
+        throw new HttpsError("not-found", "This member is not in the rewards.");
+      }
+      if ((member.get("status") ?? "active") !== "active" || member.get("qualified") !== true) {
+        throw new HttpsError("failed-precondition", "An excluded, voided or not yet qualified member cannot be paid.");
+      }
+      if (member.get("payout") && data.replace !== true) {
+        throw new HttpsError("already-exists", "This member is already marked as paid.");
+      }
+      transaction.update(ref, {
+        payout: {amountFcfa: amount, method, reference, by, at: FieldValue.serverTimestamp()},
+      });
     });
     return {saved: true};
   }
@@ -553,10 +567,12 @@ async function processDay(program: RewardProgram, day: string): Promise<void> {
     }
   }
 
-  // Invited members who now count for whoever invited them.
+  // Invited members who now count for whoever invited them. While the
+  // inviter has not qualified, the invitation waits instead of being used up.
   const invitesCounted = new Set<string>();
   for (const member of members.values()) {
-    if (!member.invitedBy || member.inviteCounted || !counting(member.invitedBy)) continue;
+    if (!member.invitedBy || member.inviteCounted || !counting(member.invitedBy) ||
+      !members.get(member.invitedBy)?.qualified) continue;
     if (inviteCounts({...member}, day)) {
       factsOf(member.invitedBy).invitesCounted += 1;
       invitesCounted.add(member.uid);

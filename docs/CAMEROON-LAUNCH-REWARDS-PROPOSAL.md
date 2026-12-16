@@ -158,7 +158,8 @@ helpful posts); rings beyond that are left to the hand review.
 Code: `functions/src/rewards.ts`, `functions/src/rewards-policy.ts`,
 `src/app/features/rewards`, `src/app/features/admin/pages/rewards`.
 Tests: `tests/unit/rewards-policy.test.ts`, `tests/unit/rewards-model.test.ts`,
-`tests/firestore/rewards.rules.test.ts`. Knowledge articles:
+`tests/firestore/rewards.rules.test.ts`, and a whole campaign on the
+emulators, `tests/integration/rewards-campaign.e2e.test.ts`. Knowledge articles:
 `rondconnect-rewards`, `admin-rewards`, `dev-rondconnect-rewards`.
 
 Before launch: deploy the functions, rules and indexes to staging and

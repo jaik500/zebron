@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.10
+version: 1.11
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -319,6 +319,12 @@ included.
   through an operator or agent), and record each payment with **Mark as
   paid**. Pay only rows that are qualified, active and reviewed; members aged
   15 to 17 get airtime or data only.
+- Once a member is marked as paid, nothing more is due for them on the page
+  or in the list, and they keep their rank, so nobody else moves up into
+  their prize. **Mark as paid** again asks before correcting the record.
+  Excluded, voided and not yet qualified members cannot be marked as paid.
+  The budget turns red when **Due if paid now** plus **Already paid** is
+  over it.
 - A member's number cannot be changed from this page yet; ask a developer.
 
 ## 12. Resource listings
@@ -497,3 +503,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.8 | 2026-12-14 | Zebron platform team (written with Claude) | §11: Admin → Market (reported and hidden items) |
 | 1.9 | 2026-12-14 | Zebron platform team (written with Claude) | §11: Admin → Groups (reported groups, close and reopen, group limits). Owner approval needed |
 | 1.10 | 2026-12-14 | Zebron platform team (written with Claude) | §11: Admin → Rewards (campaign settings, members by points, review, payouts, payout list). Owner approval needed |
+| 1.11 | 2026-12-16 | Zebron platform team (written with Claude) | §11: Admin → Rewards: each member is paid once, who can be marked as paid, budget counts payments already made. Owner approval needed |

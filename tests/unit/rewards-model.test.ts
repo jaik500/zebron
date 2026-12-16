@@ -7,6 +7,7 @@ import {
   csvCell,
   inviteLink,
   nextTier,
+  payoutRows,
   readMember,
   readProgram,
   suggestedPayout,
@@ -41,6 +42,16 @@ describe('rewards model (app)', () => {
     expect(suggestedPayout(1, { ...member, status: 'void' }, DEFAULT_PROGRAM)).toBe(0);
     expect(suggestedPayout(1, { ...member, qualified: false }, DEFAULT_PROGRAM)).toBe(0);
     expect(suggestedPayout(3, { ...member, points: 100 }, DEFAULT_PROGRAM)).toBe(0);
+  });
+
+  it('lists what is still due: nothing once paid, and nobody moves up into a paid prize', () => {
+    const member = (uid: string, more = {}) => readMember(uid, { enrolled: true, status: 'active', qualified: true, points: 400, ...more })!;
+    const rows = payoutRows([
+      member('paid', { payout: { amountFcfa: 50000, method: 'MTN' } }),
+      member('fraud', { status: 'void' }),
+      member('second'),
+    ], DEFAULT_PROGRAM);
+    expect(rows.map((row) => row.due)).toEqual([0, 0, 30000]);
   });
 
   it('writes safe CSV cells and invitation links', () => {

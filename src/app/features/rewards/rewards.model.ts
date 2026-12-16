@@ -281,3 +281,30 @@ export function inviteLink(origin: string, code: string): string {
 
 export const REF_STORAGE_KEY = 'zebron.rewards.ref';
 export const TRACK_STORAGE_KEY = 'zebron.rewards.track';
+
+export interface PayoutRow {
+  rank: number;
+  member: RewardMember;
+  tier: RewardTier | null;
+  /** FCFA still to pay (0 when not payable or already paid). */
+  due: number;
+}
+
+/**
+ * The payout list (Admin → Rewards and its CSV), from members ordered by
+ * points. Someone already paid keeps their rank, so nobody else moves up
+ * into their prize, but nothing more is due.
+ */
+export function payoutRows(members: RewardMember[], program: RewardProgram): PayoutRow[] {
+  let payable = 0;
+  return members.map((member, index) => {
+    const eligible = member.status === 'active' && member.qualified;
+    if (eligible) payable++;
+    return {
+      rank: index + 1,
+      member,
+      tier: tierFor(member.points, program.tiers),
+      due: eligible && !member.payout ? suggestedPayout(payable, member, program) : 0,
+    };
+  });
+}

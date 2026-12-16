@@ -16,8 +16,7 @@ import {
   RewardProgram,
   TIER_LABEL,
   csvCell,
-  suggestedPayout,
-  tierFor,
+  payoutRows,
 } from '../../../rewards/rewards.model';
 import { RewardsService } from '../../../rewards/rewards.service';
 
@@ -62,8 +61,8 @@ interface Row {
           <section class="grid grid-cols-2 gap-3 sm:grid-cols-4" data-testid="rewards-admin-summary">
             <div class="rounded-xl border border-gray-200 bg-white p-4"><p class="text-xs text-gray-500">Members joined</p><p class="text-2xl font-bold text-[#032D42]">{{ rows().length }}</p></div>
             <div class="rounded-xl border border-gray-200 bg-white p-4"><p class="text-xs text-gray-500">Qualified</p><p class="text-2xl font-bold text-[#032D42]">{{ qualifiedCount() }}</p></div>
-            <div class="rounded-xl border border-gray-200 bg-white p-4"><p class="text-xs text-gray-500">Due if paid now (FCFA)</p><p class="text-2xl font-bold text-[#032D42]">{{ dueTotal() | number }}</p></div>
-            <div class="rounded-xl border border-gray-200 bg-white p-4"><p class="text-xs text-gray-500">Budget (FCFA)</p><p class="text-2xl font-bold" [style.color]="dueTotal() > form.budgetFcfa ? '#b91c1c' : '#032D42'">{{ form.budgetFcfa | number }}</p></div>
+            <div class="rounded-xl border border-gray-200 bg-white p-4"><p class="text-xs text-gray-500">Due if paid now (FCFA)</p><p class="text-2xl font-bold text-[#032D42]">{{ dueTotal() | number }}</p>@if (paidTotal(); as paid) {<p class="text-xs text-gray-500">Already paid: {{ paid | number }}</p>}</div>
+            <div class="rounded-xl border border-gray-200 bg-white p-4"><p class="text-xs text-gray-500">Budget (FCFA)</p><p class="text-2xl font-bold" [style.color]="dueTotal() + paidTotal() > form.budgetFcfa ? '#b91c1c' : '#032D42'">{{ form.budgetFcfa | number }}</p></div>
           </section>
 
           <!-- Settings -->
@@ -219,18 +218,7 @@ export class RewardsAdminComponent {
 
   protected readonly rows = computed<Row[]>(() => {
     const program = this.stored() ?? DEFAULT_PROGRAM;
-    let payable = 0;
-    return this.members().map((member, index) => {
-      const eligible = member.status === 'active' && member.qualified;
-      if (eligible) payable++;
-      const tier = tierFor(member.points, program.tiers);
-      return {
-        rank: index + 1,
-        member,
-        tier: tier ? TIER_LABEL[tier.key] : '—',
-        due: eligible ? suggestedPayout(payable, member, program) : 0,
-      };
-    });
+    return payoutRows(this.members(), program).map((row) => ({ ...row, tier: row.tier ? TIER_LABEL[row.tier.key] : '—' }));
   });
   protected readonly shown = computed(() => {
     const words = this.filterText().trim().toLowerCase();
@@ -238,7 +226,9 @@ export class RewardsAdminComponent {
     return this.rows().filter((row) => `${row.member.name} ${row.member.payoutNumber} ${row.member.uid}`.toLowerCase().includes(words));
   });
   protected readonly qualifiedCount = computed(() => this.members().filter((m) => m.qualified).length);
+  /** Still to pay; paidTotal is what was already recorded as paid. */
   protected readonly dueTotal = computed(() => this.rows().reduce((sum, row) => sum + row.due, 0));
+  protected readonly paidTotal = computed(() => this.members().reduce((sum, member) => sum + (member.payout?.amountFcfa ?? 0), 0));
 
   constructor() {
     void this.load();
@@ -295,12 +285,14 @@ export class RewardsAdminComponent {
   }
 
   protected markPaid(row: Row): void {
-    const amount = prompt(`Amount paid to ${row.member.name || row.member.uid} in FCFA:`, String(row.due || ''));
+    const paid = row.member.payout;
+    if (paid && !confirm(`Already marked as paid: ${paid.amountFcfa} FCFA (${paid.method} ${paid.reference}). Correct this record? It does not mean a second payment.`)) return;
+    const amount = prompt(`Amount paid to ${row.member.name || row.member.uid} in FCFA:`, String(paid?.amountFcfa || row.due || ''));
     if (amount === null) return;
     const method = prompt('How was it paid? (for example MTN Mobile Money, Orange airtime)', row.member.operator === 'orange' ? 'Orange Money' : 'MTN Mobile Money');
     if (method === null) return;
-    const reference = prompt('Transaction reference (optional):', '') ?? '';
-    void this.run({ action: 'markPaid', uid: row.member.uid, amountFcfa: Math.round(Number(amount)), method, reference }, 'Marked as paid.');
+    const reference = prompt('Transaction reference (optional):', paid?.reference ?? '') ?? '';
+    void this.run({ action: 'markPaid', uid: row.member.uid, amountFcfa: Math.round(Number(amount)), method, reference, replace: !!paid }, 'Marked as paid.');
   }
 
   protected setStatus(member: RewardMember, status: MemberStatus): void {
