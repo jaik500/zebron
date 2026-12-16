@@ -99,6 +99,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-054 | 2026-12-14: RondConnect button, Sell titles | `594870f`, `345b955` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-054-2026-12-14.md` |
 | ZEB-PLT-RN-055 | 2026-12-14: companies post their own jobs | `f2d7646` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-055-2026-12-14.md` |
 | ZEB-PLT-RN-056 | 2026-12-15: Zebron rewards phase 1 (campaign off), echo in video calls | `9649ff9`, `bd2c808` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-056-2026-12-15.md` |
+| ZEB-PLT-RN-057 | 2026-12-15: phone zoom resets after 10 seconds | `b74faa9` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-057-2026-12-15.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
