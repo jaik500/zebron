@@ -35,13 +35,13 @@ import { RewardsService } from './rewards.service';
   imports: [DecimalPipe, RouterLink, MatIconModule, TranslatePipe],
   template: `
     <div class="mt-16">
-      <header class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">
+      <header class="bg-gradient-to-r from-brand via-brand-via to-brand-end text-white">
         <div class="zb-page flex flex-wrap items-end justify-between gap-3 py-4 sm:py-6">
           <div class="min-w-0">
             <h1 class="text-2xl font-semibold">{{ 'My points' | t }}</h1>
-            <p class="mt-1 text-sm text-white/90">{{ (program()?.name ?? 'Zebron rewards') | t }}</p>
+            <p class="mt-1 text-sm text-white">{{ (program()?.name ?? 'Zebron rewards') | t }}</p>
           </div>
-          <a routerLink="/rewards" class="inline-flex h-10 items-center gap-1 rounded-full bg-white px-4 text-sm font-semibold text-[#007979] hover:bg-teal-50">
+          <a routerLink="/rewards" class="inline-flex h-10 items-center gap-1 rounded-full bg-white px-4 text-sm font-semibold text-brand hover:bg-teal-50">
             <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px] !leading-none">rule</mat-icon>{{ 'Campaign rules' | t }}
           </a>
         </div>
@@ -51,9 +51,9 @@ import { RewardsService } from './rewards.service';
         @if (loading()) {
           <p class="text-sm text-slate-500">{{ 'Loading…' | t }}</p>
         } @else if (!member()?.enrolled || !program()) {
-          <div class="rounded-2xl border border-dashed border-[#B8D1D3] bg-white p-6 text-center">
-            <p class="font-semibold text-[#032D42]">{{ 'You have not joined Zebron rewards yet.' | t }}</p>
-            <a routerLink="/rewards" class="mt-2 inline-block text-sm font-semibold text-[#007979] hover:underline">{{ 'See the rules and join' | t }}</a>
+          <div class="rounded-2xl border border-dashed border-brand-line bg-white p-6 text-center">
+            <p class="font-semibold text-navy">{{ 'You have not joined Zebron rewards yet.' | t }}</p>
+            <a routerLink="/rewards" class="mt-2 inline-block text-sm font-semibold text-brand hover:underline">{{ 'See the rules and join' | t }}</a>
           </div>
         } @else {
           @let m = member()!;
@@ -64,17 +64,17 @@ import { RewardsService } from './rewards.service';
             </div>
           }
           <div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
-            <section class="min-w-0 rounded-2xl border border-[#D6E6E7] bg-white p-4 sm:p-6" data-testid="my-points-total">
+            <section class="min-w-0 rounded-2xl border border-brand-line-soft bg-white p-4 sm:p-6" data-testid="my-points-total">
               <p class="text-sm text-slate-500">{{ 'Your points' | t }}</p>
-              <p class="text-4xl font-bold text-[#007979]">{{ m.points | number }}</p>
+              <p class="text-4xl font-bold text-brand">{{ m.points | number }}</p>
               @if (tier(); as t) {
-                <p class="mt-1 inline-flex rounded-full bg-[#E5F4F4] px-3 py-0.5 text-sm font-semibold text-[#035B5B]">{{ tierLabel[t.key] | t }} · {{ t.reward | t }}</p>
+                <p class="mt-1 inline-flex rounded-full bg-brand-soft px-3 py-0.5 text-sm font-semibold text-brand-dark">{{ tierLabel[t.key] | t }} · {{ t.reward | t }}</p>
               }
               @if (next(); as n) {
                 <div class="mt-4">
                   <p class="text-sm text-slate-600">{{ '{n} points to {tier}' | t: { n: (n.missing | number), tier: (tierLabel[n.tier.key] | t) } }}</p>
-                  <div class="mt-1 h-2 overflow-hidden rounded-full bg-[#E5EEEF]" role="progressbar" [attr.aria-valuenow]="n.percent" aria-valuemin="0" aria-valuemax="100">
-                    <div class="h-full rounded-full bg-[#007979]" [style.width.%]="n.percent"></div>
+                  <div class="mt-1 h-2 overflow-hidden rounded-full bg-canvas" role="progressbar" [attr.aria-valuenow]="n.percent" aria-valuemin="0" aria-valuemax="100">
+                    <div class="h-full rounded-full bg-brand" [style.width.%]="n.percent"></div>
                   </div>
                 </div>
               }
@@ -87,52 +87,52 @@ import { RewardsService } from './rewards.service';
                 {{ (p.lastProcessedDay ? 'Points worked out up to {day}. They are updated every night.' : 'Points are worked out every night, from the first day of the campaign.') | t: { day: p.lastProcessedDay } }}
               </p>
               @if (m.payout) {
-                <p class="mt-2 text-sm font-semibold text-[#035B5B]">{{ 'Paid: {amount} FCFA ({method})' | t: { amount: (m.payout.amountFcfa | number), method: m.payout.method } }}</p>
+                <p class="mt-2 text-sm font-semibold text-brand-dark">{{ 'Paid: {amount} FCFA ({method})' | t: { amount: (m.payout.amountFcfa | number), method: m.payout.method } }}</p>
               }
             </section>
 
-            <section class="min-w-0 rounded-2xl border border-[#D6E6E7] bg-white p-4 sm:p-6">
-              <h2 class="text-lg font-semibold text-[#032D42]">{{ 'Invite people' | t }}</h2>
+            <section class="min-w-0 rounded-2xl border border-brand-line-soft bg-white p-4 sm:p-6">
+              <h2 class="text-lg font-semibold text-navy">{{ 'Invite people' | t }}</h2>
               <p class="mt-1 text-sm text-slate-600">{{ 'You earn {points} points for each person who signs up with your link and stays active (up to {cap}).' | t: { points: p.actions.invite.points, cap: p.actions.invite.cap } }}</p>
-              <p class="mt-3 break-all rounded-xl bg-[#F3F8F8] p-3 font-mono text-sm text-[#032D42]" data-testid="my-invite-link">{{ link() }}</p>
+              <p class="mt-3 break-all rounded-xl bg-canvas p-3 font-mono text-sm text-navy" data-testid="my-invite-link">{{ link() }}</p>
               <div class="mt-3 flex flex-wrap gap-2">
-                <button type="button" (click)="copy()" class="inline-flex h-10 items-center gap-1 rounded-full border border-[#B8D1D3] px-4 text-sm font-semibold text-[#007979] hover:bg-[#E5F4F4]">
+                <button type="button" (click)="copy()" class="inline-flex h-10 items-center gap-1 rounded-full border border-brand-line px-4 text-sm font-semibold text-brand hover:bg-brand-soft">
                   <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px] !leading-none">content_copy</mat-icon>{{ 'Copy link' | t }}
                 </button>
-                <a [href]="whatsapp()" target="_blank" rel="noopener" class="inline-flex h-10 items-center gap-1 rounded-full bg-[#007979] px-4 text-sm font-semibold text-white hover:bg-[#006666]">
+                <a [href]="whatsapp()" target="_blank" rel="noopener" class="inline-flex h-10 items-center gap-1 rounded-full bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark">
                   <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px] !leading-none">share</mat-icon>{{ 'Share on WhatsApp' | t }}
                 </a>
               </div>
             </section>
 
-            <section class="min-w-0 rounded-2xl border border-[#D6E6E7] bg-white p-4 sm:p-6">
-              <h2 class="text-lg font-semibold text-[#032D42]">{{ 'This week' | t }}</h2>
+            <section class="min-w-0 rounded-2xl border border-brand-line-soft bg-white p-4 sm:p-6">
+              <h2 class="text-lg font-semibold text-navy">{{ 'This week' | t }}</h2>
               <p class="mt-1 text-sm text-slate-600">{{ 'Active days this week: {n} of 3 needed' | t: { n: activeThisWeek() } }}</p>
               <p class="mt-1 text-xs text-slate-500">{{ 'A day counts when you open Zebron signed in on this device or another.' | t }}</p>
             </section>
           </div>
 
           <div class="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-2">
-            <section class="min-w-0 rounded-2xl border border-[#D6E6E7] bg-white p-4 sm:p-6">
-              <h2 class="text-lg font-semibold text-[#032D42]">{{ 'Points by action' | t }}</h2>
-              <ul class="mt-2 divide-y divide-[#E5EEEF]">
+            <section class="min-w-0 rounded-2xl border border-brand-line-soft bg-white p-4 sm:p-6">
+              <h2 class="text-lg font-semibold text-navy">{{ 'Points by action' | t }}</h2>
+              <ul class="mt-2 divide-y divide-brand-line-soft">
                 @for (key of shownActions(); track key) {
                   <li class="flex items-center justify-between gap-3 py-2 text-sm">
                     <span class="min-w-0 text-slate-700">{{ text[key].label | t }}</span>
-                    <span class="font-semibold text-[#032D42]">{{ (m.byAction[key] ?? 0) | number }}</span>
+                    <span class="font-semibold text-navy">{{ (m.byAction[key] ?? 0) | number }}</span>
                   </li>
                 }
               </ul>
             </section>
-            <section class="min-w-0 rounded-2xl border border-[#D6E6E7] bg-white p-4 sm:p-6">
-              <h2 class="text-lg font-semibold text-[#032D42]">{{ 'Last 14 days' | t }}</h2>
+            <section class="min-w-0 rounded-2xl border border-brand-line-soft bg-white p-4 sm:p-6">
+              <h2 class="text-lg font-semibold text-navy">{{ 'Last 14 days' | t }}</h2>
               @if (ledger().length) {
-                <ul class="mt-2 divide-y divide-[#E5EEEF]" data-testid="my-points-ledger">
+                <ul class="mt-2 divide-y divide-brand-line-soft" data-testid="my-points-ledger">
                   @for (entry of ledger(); track entry.day) {
                     <li class="py-2 text-sm">
                       <div class="flex items-center justify-between gap-3">
-                        <span class="font-semibold text-[#032D42]">{{ entry.day }}</span>
-                        <span class="font-semibold text-[#007979]">+{{ entry.points | number }}</span>
+                        <span class="font-semibold text-navy">{{ entry.day }}</span>
+                        <span class="font-semibold text-brand">+{{ entry.points | number }}</span>
                       </div>
                       <p class="text-xs text-slate-500">{{ itemsText(entry) }}</p>
                     </li>

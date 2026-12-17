@@ -23,16 +23,16 @@ type NetworkTab = 'invitations' | 'sent' | 'connections';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [RouterLink, MatIconModule, MatMenuModule, TranslatePipe],
   template: `
-    <div class="min-h-screen bg-[#F7FAFA] pt-16">
-      <header class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">
+    <div class="min-h-screen bg-canvas pt-16">
+      <header class="bg-gradient-to-r from-brand via-brand-via to-brand-end text-white">
         <div class="zb-page flex flex-wrap items-center gap-x-4 gap-y-2 py-2.5">
           <nav class="flex min-w-0 flex-1 items-center gap-1 text-sm" aria-label="Breadcrumb">
-            <a routerLink="/community" class="text-white/80 hover:text-white hover:underline">{{ 'RondConnect' | t }}</a>
+            <a routerLink="/community" class="text-white hover:text-white hover:underline">{{ 'RondConnect' | t }}</a>
             <mat-icon aria-hidden="true" class="!h-4 !w-4 shrink-0 !text-base !leading-none text-white/60">chevron_right</mat-icon>
             <h1 class="whitespace-nowrap text-base font-semibold" aria-current="page">{{ 'My network' | t }}</h1>
           </nav>
           <a routerLink="/community/people" data-testid="network-find-people"
-            class="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg bg-white/15 px-3 text-sm font-semibold text-white hover:bg-white/25 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70">
+            class="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg bg-always-white/5 border border-white/50 px-3 text-sm font-semibold text-white hover:bg-always-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70">
             <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px]">person_search</mat-icon>
             <span class="max-sm:sr-only">{{ 'Find people' | t }}</span>
           </a>
@@ -41,22 +41,22 @@ type NetworkTab = 'invitations' | 'sent' | 'connections';
 
       <main class="zb-page py-4 sm:py-6">
         <div class="mx-auto max-w-3xl">
-          <div class="mb-4 flex gap-1 rounded-xl bg-[#E5F0F0] p-1" role="tablist" [attr.aria-label]="'My network' | t">
+          <div class="mb-4 flex gap-1 rounded-xl bg-brand-soft p-1" role="tablist" [attr.aria-label]="'My network' | t">
             @for (item of tabs(); track item.key) {
               <button type="button" role="tab" [attr.aria-selected]="tab() === item.key" (click)="tab.set(item.key)"
                 [attr.data-testid]="'network-tab-' + item.key"
                 class="flex min-w-0 flex-1 items-center justify-center gap-1 rounded-lg px-1 py-2 text-xs font-semibold transition sm:gap-1.5 sm:px-2 sm:text-sm"
-                [class]="tab() === item.key ? 'bg-white text-[#032D42] shadow-sm' : 'text-[#475D66] hover:text-[#032D42]'">
+                [class]="tab() === item.key ? 'bg-white text-navy shadow-sm' : 'text-ink-soft hover:text-navy'">
                 <span class="truncate">{{ item.label | t }}</span>
                 @if (item.count !== null) {
-                  <span class="rounded-full px-1.5 text-xs" [class]="item.key === 'invitations' && item.count ? 'bg-[#be123c] text-white' : 'bg-[#D6E6E7] text-[#032D42]'">{{ item.count }}</span>
+                  <span class="rounded-full px-1.5 text-xs" [class]="item.key === 'invitations' && item.count ? 'bg-rose-700 text-white' : 'bg-brand-line-soft text-navy'">{{ item.count }}</span>
                 }
               </button>
             }
           </div>
 
           @if (loading()) {
-            <p class="py-10 text-center text-sm text-[#6B7D84]">{{ 'Loading…' | t }}</p>
+            <p class="py-10 text-center text-sm text-ink-faint">{{ 'Loading…' | t }}</p>
           } @else if (error()) {
             <div class="rounded-2xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800">
               {{ 'We could not load your network. Please try again.' | t }}
@@ -64,11 +64,11 @@ type NetworkTab = 'invitations' | 'sent' | 'connections';
             </div>
           } @else {
             @let list = shown();
-            <section class="overflow-hidden rounded-2xl border border-[#D6E6E7] bg-white" role="tabpanel">
+            <section class="overflow-hidden rounded-2xl border border-brand-line-soft bg-white" role="tabpanel">
               @for (item of list; track item.id) {
-                <article class="flex flex-wrap items-center gap-3 border-b border-[#EEF3F3] px-3 py-3 last:border-b-0 sm:px-4" [attr.data-testid]="'network-row-' + item.other.id">
+                <article class="flex flex-wrap items-center gap-3 border-b border-brand-line-soft px-3 py-3 last:border-b-0 sm:px-4" [attr.data-testid]="'network-row-' + item.other.id">
                   <a [routerLink]="['/community/users', item.other.id]" class="flex min-w-[12rem] flex-1 items-center gap-3">
-                    <span class="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#E5F4F4] text-sm font-semibold text-[#007979]">
+                    <span class="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand-soft text-sm font-semibold text-brand">
                       @if (item.other.photoUrl) {
                         <img [src]="item.other.photoUrl" alt="" loading="lazy" decoding="async" class="h-full w-full object-cover" />
                       } @else {
@@ -76,10 +76,10 @@ type NetworkTab = 'invitations' | 'sent' | 'connections';
                       }
                     </span>
                     <span class="min-w-0">
-                      <span class="block truncate font-semibold text-[#032D42] hover:text-[#007979]">{{ item.other.displayName }}</span>
-                      <span class="block truncate text-sm text-[#475D66]">{{ item.other.headline || ('Zebron member' | t) }}</span>
+                      <span class="block truncate font-semibold text-navy hover:text-brand">{{ item.other.displayName }}</span>
+                      <span class="block truncate text-sm text-ink-soft">{{ item.other.headline || ('Zebron member' | t) }}</span>
                       @if (item.updatedAt) {
-                        <span class="block text-xs text-[#8A9BA1]">{{ when(item) }}</span>
+                        <span class="block text-xs text-ink-faint">{{ when(item) }}</span>
                       }
                     </span>
                   </a>
@@ -87,22 +87,22 @@ type NetworkTab = 'invitations' | 'sent' | 'connections';
                     @switch (tab()) {
                       @case ('invitations') {
                         <button type="button" [disabled]="busy() === item.id" (click)="act('ignore', item)" [attr.data-testid]="'ignore-' + item.other.id"
-                          class="h-9 rounded-xl px-3 text-sm font-semibold text-[#475D66] hover:bg-[#F1F6F6] disabled:opacity-60">{{ 'Ignore' | t }}</button>
+                          class="h-9 rounded-xl px-3 text-sm font-semibold text-ink-soft hover:bg-canvas disabled:opacity-60">{{ 'Ignore' | t }}</button>
                         <button type="button" [disabled]="busy() === item.id" (click)="act('accept', item)" [attr.data-testid]="'accept-' + item.other.id"
-                          class="h-9 rounded-xl bg-[#032D42] px-3 text-sm font-semibold text-white hover:bg-[#04425f] disabled:opacity-60">{{ 'Accept' | t }}</button>
+                          class="h-9 rounded-xl bg-navy px-3 text-sm font-semibold text-white hover:bg-navy-light disabled:opacity-60">{{ 'Accept' | t }}</button>
                       }
                       @case ('sent') {
                         <button type="button" [disabled]="busy() === item.id" (click)="confirmThen('withdraw', item)" [attr.data-testid]="'withdraw-' + item.other.id"
-                          class="h-9 rounded-xl border border-[#B8D1D3] px-3 text-sm font-semibold text-[#007979] hover:bg-[#E5F4F4] disabled:opacity-60">{{ 'Withdraw' | t }}</button>
+                          class="h-9 rounded-xl border border-brand-line px-3 text-sm font-semibold text-brand hover:bg-brand-soft disabled:opacity-60">{{ 'Withdraw' | t }}</button>
                       }
                       @default {
                         <a routerLink="/community/chat" [queryParams]="{ to: item.other.id }"
                           [attr.aria-label]="'Message {name}' | t: { name: item.other.displayName }" [title]="'Message' | t"
-                          class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#B8D1D3] text-[#007979] hover:bg-[#E5F4F4]">
+                          class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-brand-line text-brand hover:bg-brand-soft">
                           <mat-icon aria-hidden="true" class="!m-0 !h-5 !w-5 !text-[20px]">chat</mat-icon>
                         </a>
                         <button type="button" [matMenuTriggerFor]="rowMenu" [attr.aria-label]="'More options' | t"
-                          class="inline-flex h-9 w-9 items-center justify-center rounded-xl text-[#475D66] hover:bg-[#F1F6F6]">
+                          class="inline-flex h-9 w-9 items-center justify-center rounded-xl text-ink-soft hover:bg-canvas">
                           <mat-icon aria-hidden="true">more_vert</mat-icon>
                         </button>
                         <mat-menu #rowMenu="matMenu" xPosition="before">
@@ -118,13 +118,13 @@ type NetworkTab = 'invitations' | 'sent' | 'connections';
               } @empty {
                 <div class="px-4 py-10 text-center">
                   <mat-icon aria-hidden="true" class="!h-10 !w-10 !text-[40px] text-[#B8D1D3]">group</mat-icon>
-                  <p class="mt-2 text-sm text-[#475D66]">{{ emptyText() | t }}</p>
-                  <a routerLink="/community/people" class="mt-3 inline-block text-sm font-semibold text-[#007979] hover:underline">{{ 'Find people to connect with' | t }}</a>
+                  <p class="mt-2 text-sm text-ink-soft">{{ emptyText() | t }}</p>
+                  <a routerLink="/community/people" class="mt-3 inline-block text-sm font-semibold text-brand hover:underline">{{ 'Find people to connect with' | t }}</a>
                 </div>
               }
             </section>
             @if (tab() === 'connections' && connections.connections().length >= 300) {
-              <p class="mt-3 text-center text-xs text-[#6B7D84]">{{ 'Showing your 300 newest connections.' | t }}</p>
+              <p class="mt-3 text-center text-xs text-ink-faint">{{ 'Showing your 300 newest connections.' | t }}</p>
             }
           }
         </div>

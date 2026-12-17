@@ -20,8 +20,8 @@ import { MarketService } from './market.service';
     @if (items().length) {
       <section [class]="boxClass()" data-testid="market-for-sale">
         <div class="flex items-baseline justify-between gap-2">
-          <h2 class="text-base font-semibold text-[#032D42]">{{ 'Items for sale' | t }}</h2>
-          <a [routerLink]="kind() === 'company' ? ['/market/company', key()] : ['/market/seller', key()]" class="text-sm font-semibold text-[#007979] hover:underline">
+          <h2 class="text-base font-semibold text-navy">{{ 'Items for sale' | t }}</h2>
+          <a [routerLink]="kind() === 'company' ? ['/market/company', key()] : ['/market/seller', key()]" class="text-sm font-semibold text-brand hover:underline">
             {{ (more() ? 'See all' : 'Shop') | t }}
           </a>
         </div>
@@ -38,7 +38,7 @@ export class MarketForSaleComponent {
   readonly kind = input.required<'member' | 'company'>();
   /** Member uid or company page slug. */
   readonly key = input.required<string>();
-  readonly boxClass = input('mt-4 block rounded-2xl border border-[#D6E6E7] bg-white p-4');
+  readonly boxClass = input('mt-4 block rounded-2xl border border-brand-line-soft bg-white p-4');
 
   private readonly market = inject(MarketService);
   protected readonly items = signal<MarketItem[]>([]);

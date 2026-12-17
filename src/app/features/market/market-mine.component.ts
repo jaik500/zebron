@@ -30,15 +30,15 @@ const STATUS_LABEL: Record<MarketStatus, string> = {
   imports: [RouterLink, MatIconModule, MatMenuModule, TranslatePipe],
   template: `
     <div class="mx-auto mt-16 w-full max-w-3xl px-3 py-4 sm:px-6 sm:py-6">
-      <a routerLink="/market" class="inline-flex items-center gap-1 text-sm font-semibold text-[#007979] hover:underline">
+      <a routerLink="/market" class="inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline">
         <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-[16px] !leading-none">arrow_back</mat-icon>{{ 'Market' | t }}
       </a>
       <div class="mt-2 flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 class="text-2xl font-semibold text-[#032D42]">{{ 'My items' | t }}</h1>
+          <h1 class="text-2xl font-semibold text-navy">{{ 'My items' | t }}</h1>
           <p class="mt-1 text-sm text-slate-500">{{ limitText | t: { listed: listedCount() } }}</p>
         </div>
-        <a routerLink="/market/sell" class="inline-flex h-10 items-center gap-1 rounded-full bg-[#007979] px-4 text-sm font-semibold text-white hover:bg-[#006666]">
+        <a routerLink="/market/sell" class="inline-flex h-10 items-center gap-1 rounded-full bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark">
           <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px] !leading-none">add</mat-icon>{{ 'Sell' | t }}
         </a>
       </div>
@@ -48,14 +48,14 @@ const STATUS_LABEL: Record<MarketStatus, string> = {
       } @else if (items().length) {
         <ul class="mt-4 space-y-2" data-testid="market-mine-list">
           @for (it of items(); track it.id) {
-            <li class="flex items-center gap-3 rounded-2xl border border-[#D6E6E7] bg-white p-2 pr-1 sm:p-3">
+            <li class="flex items-center gap-3 rounded-2xl border border-brand-line-soft bg-white p-2 pr-1 sm:p-3">
               <a [routerLink]="['/market', it.id]" class="flex min-w-0 flex-1 items-center gap-3">
-                <span class="h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-[#E5F4F4]">
+                <span class="h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-brand-soft">
                   @if (it.photos[0]; as photo) { <img [src]="photo.url" alt="" loading="lazy" class="h-full w-full object-cover" /> }
                 </span>
                 <span class="min-w-0">
-                  <span class="block truncate font-semibold text-[#032D42]">{{ it.title }}</span>
-                  <span class="block truncate text-sm font-bold text-[#032D42]">{{ price(it) }}</span>
+                  <span class="block truncate font-semibold text-navy">{{ it.title }}</span>
+                  <span class="block truncate text-sm font-bold text-navy">{{ price(it) }}</span>
                   <span class="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs">
                     <span class="rounded-full px-2 py-0.5 font-semibold" [class]="statusClass(it.status)">{{ statusLabel(it.status) | t }}</span>
                     @if (it.status === 'active') {
@@ -66,9 +66,9 @@ const STATUS_LABEL: Record<MarketStatus, string> = {
                 </span>
               </a>
               @if (renewable(it)) {
-                <button type="button" [disabled]="busy()" (click)="renew(it)" class="hidden h-9 shrink-0 rounded-full border border-[#B8D1D3] px-3 text-sm font-semibold text-[#007979] hover:bg-[#E5F4F4] disabled:opacity-60 sm:block">{{ 'Renew' | t }}</button>
+                <button type="button" [disabled]="busy()" (click)="renew(it)" class="hidden h-9 shrink-0 rounded-full border border-brand-line px-3 text-sm font-semibold text-brand hover:bg-brand-soft disabled:opacity-60 sm:block">{{ 'Renew' | t }}</button>
               }
-              <button type="button" [matMenuTriggerFor]="menu" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#032D42] hover:bg-[#E5F4F4]" [attr.aria-label]="'Actions for {title}' | t: { title: it.title }">
+              <button type="button" [matMenuTriggerFor]="menu" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-navy hover:bg-brand-soft" [attr.aria-label]="'Actions for {title}' | t: { title: it.title }">
                 <mat-icon aria-hidden="true">more_vert</mat-icon>
               </button>
               <mat-menu #menu="matMenu" xPosition="before">
@@ -91,9 +91,9 @@ const STATUS_LABEL: Record<MarketStatus, string> = {
           }
         </ul>
       } @else {
-        <div class="mt-6 rounded-2xl border border-dashed border-[#B8D1D3] bg-white p-6 text-center">
+        <div class="mt-6 rounded-2xl border border-dashed border-brand-line bg-white p-6 text-center">
           <p class="text-sm text-slate-500">{{ 'You have not listed anything yet.' | t }}</p>
-          <a routerLink="/market/sell" class="mt-2 inline-block text-sm font-semibold text-[#007979] hover:underline">{{ 'Sell your first item' | t }}</a>
+          <a routerLink="/market/sell" class="mt-2 inline-block text-sm font-semibold text-brand hover:underline">{{ 'Sell your first item' | t }}</a>
         </div>
       }
     </div>
@@ -136,7 +136,7 @@ export class MarketMineComponent {
 
   protected statusClass(status: MarketStatus): string {
     return status === 'active'
-      ? 'bg-[#E5F4F4] text-[#035B5B]'
+      ? 'bg-brand-soft text-brand-dark'
       : status === 'hidden'
         ? 'bg-red-50 text-red-800'
         : status === 'expired' || status === 'paused'

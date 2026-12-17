@@ -51,13 +51,13 @@ function readView(): 'grid' | 'list' {
   imports: [FormsModule, NgClass, NgTemplateOutlet, RouterLink, ConnectButtonComponent, MatButtonModule, MatIconModule, MatMenuModule, MatProgressSpinnerModule, TranslatePipe],
   template: `
     <!-- pt-16: below Zebron's fixed top bar, which hid the breadcrumb and the title. -->
-    <div class="min-h-screen bg-[#F7FAFA] pt-16">
+    <div class="min-h-screen bg-canvas pt-16">
       <!-- Compact teal header, like Zebron's other pages: breadcrumb (the h1),
            search, filters and the grid or list switch. Wraps on phones. -->
-      <header class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">
+      <header class="bg-gradient-to-r from-brand via-brand-via to-brand-end text-white">
         <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-x-4 gap-y-2 px-2 py-2.5 sm:px-6 lg:px-8">
           <nav class="flex shrink-0 items-center gap-1 text-sm max-md:flex-1" aria-label="Breadcrumb">
-            <a routerLink="/community" class="text-white/80 hover:text-white hover:underline">{{ 'RondConnect' | t }}</a>
+            <a routerLink="/community" class="text-white hover:text-white hover:underline">{{ 'RondConnect' | t }}</a>
             <mat-icon aria-hidden="true" class="!h-4 !w-4 shrink-0 !text-base !leading-none text-white/60">chevron_right</mat-icon>
             <h1 class="text-base font-semibold" aria-current="page">{{ 'People' | t }}</h1>
           </nav>
@@ -66,38 +66,38 @@ function readView(): 'grid' | 'list' {
           <div class="flex shrink-0 items-center gap-1 md:hidden">
             <button type="button" (click)="toggleSearch()" [attr.aria-expanded]="searchOpen()" aria-controls="people-search"
               [attr.aria-label]="(searchOpen() ? 'Hide search' : 'Search') | t"
-              class="inline-flex h-9 w-9 items-center justify-center rounded-full text-white hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
-              [class.bg-white/20]="searchOpen()">
+              class="inline-flex h-9 w-9 items-center justify-center rounded-full text-white hover:bg-always-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+              [class.bg-always-white/20]="searchOpen()">
               <mat-icon aria-hidden="true">{{ searchOpen() ? 'search_off' : 'search' }}</mat-icon>
             </button>
             <button type="button" [matMenuTriggerFor]="phoneMenu" [attr.aria-label]="'More options' | t"
-              class="inline-flex h-9 w-9 items-center justify-center rounded-full text-white hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70">
+              class="inline-flex h-9 w-9 items-center justify-center rounded-full text-white hover:bg-always-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70">
               <mat-icon aria-hidden="true">more_vert</mat-icon>
             </button>
             <mat-menu #phoneMenu="matMenu" xPosition="before">
               <!-- Two dropdowns; clicks and keys stay inside so the menu stays open while choosing. -->
               <div class="flex w-64 flex-col gap-3 px-4 py-3" (click)="$event.stopPropagation()" (keydown)="$event.stopPropagation()">
-                <label class="flex flex-col gap-1 text-xs font-semibold uppercase tracking-wide text-[#6B7D84]">
+                <label class="flex flex-col gap-1 text-xs font-semibold uppercase tracking-wide text-ink-faint">
                   {{ 'View' | t }}
                   <span class="relative">
                     <select [ngModel]="view()" (ngModelChange)="setView($event)" name="phoneView"
-                      class="h-10 w-full cursor-pointer appearance-none rounded-lg border border-[#B8D1D3] bg-white pl-3 pr-8 text-sm font-semibold normal-case tracking-normal text-[#032D42] focus:border-[#007979] focus:outline-none">
+                      class="h-10 w-full cursor-pointer appearance-none rounded-lg border border-brand-line bg-white pl-3 pr-8 text-sm font-semibold normal-case tracking-normal text-navy focus:border-brand focus:outline-none">
                       <option value="grid">{{ 'Cards' | t }}</option>
                       <option value="list">{{ 'List' | t }}</option>
                     </select>
-                    <mat-icon aria-hidden="true" class="pointer-events-none absolute right-2 top-1/2 !h-5 !w-5 -translate-y-1/2 !text-[20px] !text-[#032D42]">expand_more</mat-icon>
+                    <mat-icon aria-hidden="true" class="pointer-events-none absolute right-2 top-1/2 !h-5 !w-5 -translate-y-1/2 !text-[20px] !text-navy">expand_more</mat-icon>
                   </span>
                 </label>
-                <label class="flex flex-col gap-1 text-xs font-semibold uppercase tracking-wide text-[#6B7D84]">
+                <label class="flex flex-col gap-1 text-xs font-semibold uppercase tracking-wide text-ink-faint">
                   {{ 'Country' | t }}
                   <span class="relative">
                     <select [ngModel]="country()" (ngModelChange)="chooseCountry($event)" name="phoneCountry"
-                      class="h-10 w-full cursor-pointer appearance-none rounded-lg border border-[#B8D1D3] bg-white pl-3 pr-8 text-sm font-semibold normal-case tracking-normal text-[#032D42] focus:border-[#007979] focus:outline-none">
+                      class="h-10 w-full cursor-pointer appearance-none rounded-lg border border-brand-line bg-white pl-3 pr-8 text-sm font-semibold normal-case tracking-normal text-navy focus:border-brand focus:outline-none">
                       @for (option of countryOptions(); track option.code) {
                         <option [value]="option.code">{{ option.label }}</option>
                       }
                     </select>
-                    <mat-icon aria-hidden="true" class="pointer-events-none absolute right-2 top-1/2 !h-5 !w-5 -translate-y-1/2 !text-[20px] !text-[#032D42]">expand_more</mat-icon>
+                    <mat-icon aria-hidden="true" class="pointer-events-none absolute right-2 top-1/2 !h-5 !w-5 -translate-y-1/2 !text-[20px] !text-navy">expand_more</mat-icon>
                   </span>
                 </label>
               </div>
@@ -108,12 +108,12 @@ function readView(): 'grid' | 'list' {
             [ngClass]="{ 'max-md:hidden': !searchOpen() }">
             <label class="relative min-w-0 flex-1">
               <span class="sr-only">{{ 'Search people' | t }}</span>
-              <mat-icon aria-hidden="true" class="pointer-events-none absolute left-2.5 top-1/2 !h-5 !w-5 -translate-y-1/2 !text-[20px] !text-[#6B7D84]">search</mat-icon>
+              <mat-icon aria-hidden="true" class="pointer-events-none absolute left-2.5 top-1/2 !h-5 !w-5 -translate-y-1/2 !text-[20px] !text-ink-faint">search</mat-icon>
               <input #searchInput type="search" name="text" [(ngModel)]="text" autocomplete="off"
-                class="h-9 w-full rounded-lg border-0 bg-white py-1.5 pl-9 pr-3 text-sm text-[#032D42] placeholder:text-[#6B7D84] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+                class="h-9 w-full rounded-lg border-0 bg-white py-1.5 pl-9 pr-3 text-sm text-navy placeholder:text-ink-faint focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
                 [placeholder]="'Name, skill or city' | t" />
             </label>
-            <button type="submit" class="inline-flex h-9 shrink-0 items-center gap-1 rounded-lg bg-[#032D42] max-md:hidden px-3 text-sm font-semibold text-white hover:bg-[#04425f] focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
+            <button type="submit" class="inline-flex h-9 shrink-0 items-center gap-1 rounded-lg bg-navy max-md:hidden px-3 text-sm font-semibold text-white hover:bg-navy-light focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
               [attr.aria-label]="'Search' | t">
               <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px]">search</mat-icon>
               <span class="hidden sm:inline">{{ 'Search' | t }}</span>
@@ -125,7 +125,7 @@ function readView(): 'grid' | 'list' {
             <span class="relative inline-flex items-center max-md:hidden">
               <mat-icon aria-hidden="true" class="pointer-events-none absolute left-2 !h-4 !w-4 !text-[16px] !text-white">public</mat-icon>
               <select id="people-country" name="country" [ngModel]="country()" (ngModelChange)="country.set($event); search()"
-                class="h-8 cursor-pointer appearance-none rounded-full border border-white/50 bg-white/15 py-1 pl-7 pr-7 text-sm font-semibold text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 [&>option]:text-[#032D42]">
+                class="h-8 cursor-pointer appearance-none rounded-full border border-white/50 bg-always-white/5 py-1 pl-7 pr-7 text-sm font-semibold text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 [&>option]:text-navy">
                 @for (option of countryOptions(); track option.code) {
                   <option [value]="option.code">{{ option.label }}</option>
                 }
@@ -135,22 +135,22 @@ function readView(): 'grid' | 'list' {
             @for (chip of openChips; track chip.key) {
               <button type="button" (click)="toggleOpen(chip.key)" [attr.aria-pressed]="isOpen(chip.key)"
                 class="inline-flex h-8 items-center gap-1 rounded-full border px-3 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
-                [class]="isOpen(chip.key) ? 'border-white bg-white text-[#007979]' : 'border-white/50 bg-white/10 text-white hover:bg-white/20'">
+                [class]="isOpen(chip.key) ? 'border-card bg-white text-brand' : 'border-white/50 bg-always-white/5 text-white hover:bg-always-white/20'">
                 @if (isOpen(chip.key)) { <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-[16px]">check</mat-icon> }
                 {{ chip.label | t }}
               </button>
             }
           </div>
 
-          <div class="ml-auto flex shrink-0 rounded-lg bg-white/15 p-0.5 max-md:hidden" role="group" [attr.aria-label]="'View' | t">
+          <div class="ml-auto flex shrink-0 rounded-lg bg-always-white/15 p-0.5 max-md:hidden" role="group" [attr.aria-label]="'View' | t">
             <button type="button" (click)="setView('grid')" [attr.aria-pressed]="view() === 'grid'" [attr.aria-label]="'Cards' | t" [title]="'Cards' | t"
               class="inline-flex h-7 w-8 items-center justify-center rounded-md transition focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
-              [class]="view() === 'grid' ? 'bg-white text-[#007979]' : 'text-white hover:bg-white/20'">
+              [class]="view() === 'grid' ? 'bg-white text-brand' : 'text-white hover:bg-always-white/20'">
               <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px]">grid_view</mat-icon>
             </button>
             <button type="button" (click)="setView('list')" [attr.aria-pressed]="view() === 'list'" [attr.aria-label]="'List' | t" [title]="'List' | t"
               class="inline-flex h-7 w-8 items-center justify-center rounded-md transition focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70"
-              [class]="view() === 'list' ? 'bg-white text-[#007979]' : 'text-white hover:bg-white/20'">
+              [class]="view() === 'list' ? 'bg-white text-brand' : 'text-white hover:bg-always-white/20'">
               <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px]">view_list</mat-icon>
             </button>
           </div>
@@ -162,7 +162,7 @@ function readView(): 'grid' | 'list' {
         @if (showSuggestions()) {
           @for (group of suggestionGroups(); track group.title) {
             <section class="mb-8" [attr.aria-label]="group.title | t">
-              <h2 class="mb-3 px-2 text-lg font-semibold text-[#032D42] sm:px-0">{{ group.title | t: group.params }}</h2>
+              <h2 class="mb-3 px-2 text-lg font-semibold text-navy sm:px-0">{{ group.title | t: group.params }}</h2>
               <div [class]="listClass()">
                 @for (person of group.people; track person.id) {
                   <ng-container *ngTemplateOutlet="card; context: { $implicit: person }" />
@@ -172,13 +172,13 @@ function readView(): 'grid' | 'list' {
           }
         }
 
-        <h2 class="mb-3 px-2 text-lg font-semibold text-[#032D42] sm:px-0">{{ resultsTitle() | t: resultsParams() }}</h2>
+        <h2 class="mb-3 px-2 text-lg font-semibold text-navy sm:px-0">{{ resultsTitle() | t: resultsParams() }}</h2>
 
         @if (loading()) {
           <div class="flex min-h-[240px] items-center justify-center"><mat-spinner diameter="40" /></div>
         } @else if (error()) {
           <div class="rounded-2xl border border-red-100 bg-white px-6 py-10 text-center">
-            <p class="text-[#032D42]">{{ 'We could not load the people directory. Please try again.' | t }}</p>
+            <p class="text-navy">{{ 'We could not load the people directory. Please try again.' | t }}</p>
             <button mat-stroked-button type="button" class="mt-4" (click)="search()">{{ 'Try again' | t }}</button>
           </div>
         } @else if (results().length) {
@@ -195,13 +195,13 @@ function readView(): 'grid' | 'list' {
             </div>
           }
         } @else {
-          <div class="rounded-2xl border border-[#D6E6E7] bg-white px-6 py-12 text-center">
-            <mat-icon aria-hidden="true" class="!h-12 !w-12 !text-5xl !text-[#007979]">person_search</mat-icon>
-            <p class="mt-3 font-semibold text-[#032D42]">{{ 'No one matches yet.' | t }}</p>
-            <p class="mt-1 text-sm text-[#6B7D84]">
+          <div class="rounded-2xl border border-brand-line-soft bg-white px-6 py-12 text-center">
+            <mat-icon aria-hidden="true" class="!h-12 !w-12 !text-5xl !text-brand">person_search</mat-icon>
+            <p class="mt-3 font-semibold text-navy">{{ 'No one matches yet.' | t }}</p>
+            <p class="mt-1 text-sm text-ink-faint">
               @if (next()) {
                 {{ 'No one on this page matches every word.' | t }}
-                <button type="button" class="font-semibold text-[#007979] underline" (click)="loadMore()">{{ 'Look further' | t }}</button>
+                <button type="button" class="font-semibold text-brand underline" (click)="loadMore()">{{ 'Look further' | t }}</button>
               } @else {
                 {{ 'Try fewer words, another country, or every country.' | t }}
               }
@@ -221,15 +221,15 @@ function readView(): 'grid' | 'list' {
           </div>
         }
 
-        <p class="mt-8 px-3 text-center text-sm text-[#6B7D84]">
+        <p class="mt-8 px-3 text-center text-sm text-ink-faint">
           {{ 'Want to be found? Add your headline, skills and city to your profile.' | t }}
-          <a routerLink="/community/profile/edit" class="font-semibold text-[#007979] underline">{{ 'Edit my profile' | t }}</a>
+          <a routerLink="/community/profile/edit" class="font-semibold text-brand underline">{{ 'Edit my profile' | t }}</a>
         </p>
 
         @if (isAdmin) {
-          <p class="mt-4 text-center text-xs text-[#6B7D84]">
+          <p class="mt-4 text-center text-xs text-ink-faint">
             {{ 'Administrators:' | t }}
-            <button type="button" class="font-semibold text-[#007979] underline" [disabled]="rebuilding()" (click)="rebuild()">
+            <button type="button" class="font-semibold text-brand underline" [disabled]="rebuilding()" (click)="rebuild()">
               {{ rebuilding() ? ('Rebuilding…' | t) : ('Rebuild the directory' | t) }}
             </button>
           </p>
@@ -241,7 +241,7 @@ function readView(): 'grid' | 'list' {
       @if (view() === 'list') {
         <article class="flex items-center gap-x-3 px-2 py-2.5 sm:gap-x-4 sm:px-4 sm:py-3">
           <a [routerLink]="['/community/users', person.id]" class="flex min-w-0 flex-1 items-center gap-3">
-            <span class="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#E5F4F4] text-sm font-semibold text-[#007979]">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand-soft text-sm font-semibold text-brand">
               @if (person.photoUrl) {
                 <img [src]="person.photoUrl" alt="" loading="lazy" decoding="async" class="h-full w-full object-cover" />
               } @else {
@@ -249,33 +249,33 @@ function readView(): 'grid' | 'list' {
               }
             </span>
             <span class="min-w-0">
-              <span class="block truncate font-semibold text-[#032D42] hover:text-[#007979]">{{ person.displayName }}</span>
-              <span class="block truncate text-sm text-[#475D66]">{{ person.professional?.headline || ('Zebron member' | t) }}</span>
-              @if (isAdmin && person.directory?.restricted) {<span class="mt-0.5 inline-block rounded-full bg-[#B26A00] px-2 py-0.5 text-[10px] font-semibold text-white">{{ 'Restricted Network' | t }}</span>}
+              <span class="block truncate font-semibold text-navy hover:text-brand">{{ person.displayName }}</span>
+              <span class="block truncate text-sm text-ink-soft">{{ person.professional?.headline || ('Zebron member' | t) }}</span>
+              @if (isAdmin && person.directory?.restricted) {<span class="mt-0.5 inline-block rounded-full bg-amber-700 px-2 py-0.5 text-[10px] font-semibold text-white">{{ 'Restricted Network' | t }}</span>}
             </span>
           </a>
-          <span class="hidden w-40 shrink-0 truncate text-sm text-[#6B7D84] md:block">{{ place(person) }}</span>
-          <span class="hidden w-56 shrink-0 truncate text-xs text-[#475D66] lg:block">{{ (person.professional?.skills ?? []).slice(0, 3).join(' · ') }}</span>
+          <span class="hidden w-40 shrink-0 truncate text-sm text-ink-faint md:block">{{ place(person) }}</span>
+          <span class="hidden w-56 shrink-0 truncate text-xs text-ink-soft lg:block">{{ (person.professional?.skills ?? []).slice(0, 3).join(' · ') }}</span>
           <div class="flex shrink-0 gap-2">
             <app-connect-button look="row" [userId]="person.id" [name]="person.displayName" />
             <!-- Plain buttons so the icon sits in the middle (Material's button icon has side margins). -->
             <a routerLink="/community/chat" [queryParams]="{ to: person.id }"
               [attr.aria-label]="'Message {name}' | t: { name: person.displayName }" [title]="'Message' | t"
-              class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-[#B8D1D3] text-[#007979] hover:bg-[#E5F4F4] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#007979]">
+              class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-brand-line text-brand hover:bg-brand-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-brand">
               <mat-icon aria-hidden="true" class="!m-0 !h-5 !w-5 !text-[20px]">chat</mat-icon>
             </a>
             <button type="button" [disabled]="toggling() === person.id" (click)="toggleFollow(person)"
               [attr.aria-label]="(isFollowing(person.id) ? 'Following' : 'Follow') | t" [title]="(isFollowing(person.id) ? 'Following' : 'Follow') | t"
-              class="inline-flex h-9 min-w-9 items-center justify-center gap-1.5 rounded-xl bg-[#007979] px-2 text-sm font-semibold text-white hover:bg-[#006666] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#007979] focus-visible:ring-offset-1 disabled:opacity-60 sm:px-3">
+              class="inline-flex h-9 min-w-9 items-center justify-center gap-1.5 rounded-xl bg-brand px-2 text-sm font-semibold text-white hover:bg-brand-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-1 disabled:opacity-60 sm:px-3">
               <mat-icon aria-hidden="true" class="!m-0 !h-5 !w-5 !text-[20px]">{{ isFollowing(person.id) ? 'how_to_reg' : 'person_add' }}</mat-icon>
               <span class="hidden sm:inline">{{ (isFollowing(person.id) ? 'Following' : 'Follow') | t }}</span>
             </button>
           </div>
         </article>
       } @else {
-      <article class="flex flex-col rounded-2xl border border-[#D6E6E7] bg-white p-4 transition hover:border-[#B8D1D3] hover:shadow-sm">
+      <article class="flex flex-col rounded-2xl border border-brand-line-soft bg-white p-4 transition hover:border-brand-line hover:shadow-sm">
         <a [routerLink]="['/community/users', person.id]" class="flex items-center gap-3">
-          <span class="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#E5F4F4] text-lg font-semibold text-[#007979]">
+          <span class="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand-soft text-lg font-semibold text-brand">
             @if (person.photoUrl) {
               <img [src]="person.photoUrl" alt="" loading="lazy" decoding="async" class="h-full w-full object-cover" />
             } @else {
@@ -283,17 +283,17 @@ function readView(): 'grid' | 'list' {
             }
           </span>
           <span class="min-w-0">
-            <span class="block truncate font-semibold text-[#032D42] hover:text-[#007979]">{{ person.displayName }}</span>
-            @if (isAdmin && person.directory?.restricted) {<span class="mt-0.5 inline-block rounded-full bg-[#B26A00] px-2 py-0.5 text-[10px] font-semibold text-white">{{ 'Restricted Network' | t }}</span>}
+            <span class="block truncate font-semibold text-navy hover:text-brand">{{ person.displayName }}</span>
+            @if (isAdmin && person.directory?.restricted) {<span class="mt-0.5 inline-block rounded-full bg-amber-700 px-2 py-0.5 text-[10px] font-semibold text-white">{{ 'Restricted Network' | t }}</span>}
             @if (person.professional?.headline) {
-              <span class="line-clamp-2 block text-sm text-[#475D66]">{{ person.professional.headline }}</span>
+              <span class="line-clamp-2 block text-sm text-ink-soft">{{ person.professional.headline }}</span>
             } @else {
-              <span class="block text-sm text-[#8A9BA1]">{{ 'Zebron member' | t }}</span>
+              <span class="block text-sm text-ink-faint">{{ 'Zebron member' | t }}</span>
             }
           </span>
         </a>
         @if (place(person)) {
-          <p class="mt-2 flex items-center gap-1 text-xs text-[#6B7D84]">
+          <p class="mt-2 flex items-center gap-1 text-xs text-ink-faint">
             <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-base">location_on</mat-icon>
             <span class="truncate">{{ place(person) }}</span>
           </p>
@@ -301,7 +301,7 @@ function readView(): 'grid' | 'list' {
         @if (person.professional?.skills?.length) {
           <ul class="mt-2 flex flex-wrap gap-1" [attr.aria-label]="'Skills' | t">
             @for (skill of person.professional.skills.slice(0, 4); track skill) {
-              <li class="rounded-full bg-[#F1F6F6] px-2 py-0.5 text-xs text-[#475D66]">{{ skill }}</li>
+              <li class="rounded-full bg-canvas px-2 py-0.5 text-xs text-ink-soft">{{ skill }}</li>
             }
           </ul>
         }
@@ -366,7 +366,7 @@ export class CommunityPeopleComponent implements OnInit {
   /** Grid: 4 cards a row from lg. List: rows in one white box. */
   protected readonly listClass = computed(() =>
     this.view() === 'list'
-      ? 'divide-y divide-[#E3EEEF] overflow-hidden border-y border-[#D6E6E7] bg-white sm:rounded-2xl sm:border'
+      ? 'divide-y divide-brand-line-soft overflow-hidden border-y border-brand-line-soft bg-white sm:rounded-2xl sm:border'
       : 'grid grid-cols-1 gap-2 px-1 sm:grid-cols-2 sm:gap-4 sm:px-0 md:grid-cols-3 lg:grid-cols-4',
   );
 

@@ -37,14 +37,14 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
   ],
 
   template: `
-    <div class="min-h-screen bg-[#F7FAFA] mt-15">
+    <div class="min-h-screen bg-canvas mt-15">
       <!-- ============================================================
            PAGE HEADER
            ============================================================ -->
 
       <section
-        class="border-b border-[#D6E6E7]
-               bg-[#2a835f] "
+        class="border-b border-brand-line-soft
+               bg-brand-end "
       >
         <div
           class="mx-auto max-w-5xl
@@ -66,7 +66,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
               <div
                 class=" flex items-center
                        gap-3 text-md
-                       text-white/80 sm:col-start-2 sm:row-start-1 sm:gap-1.5 sm:text-sm"
+                       text-white sm:col-start-2 sm:row-start-1 sm:gap-1.5 sm:text-sm"
               >
                 <a routerLink="/community" class="hover:text-white"> Community </a>
 
@@ -85,10 +85,10 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
               <div class="flex items-center gap-2 sm:contents">
                 <!-- Bell: a soft white circle with the icon centred in it. -->
                 <div
-                  class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white/15 ring-1 ring-white/30 sm:col-start-1 sm:row-span-2 sm:row-start-1 sm:h-12 sm:w-12 sm:bg-[#E5F4F4] sm:ring-0"
+                  class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-always-white/15 ring-1 ring-white/30 sm:col-start-1 sm:row-span-2 sm:row-start-1 sm:h-12 sm:w-12 sm:bg-brand-soft sm:ring-0"
                   aria-hidden="true"
                 >
-                  <mat-icon class="!m-0 !flex !h-6 !w-6 items-center justify-center !text-[24px] !leading-none !text-white sm:!text-[#007979]">
+                  <mat-icon class="!m-0 !flex !h-6 !w-6 items-center justify-center !text-[24px] !leading-none !text-white sm:!text-brand">
                     notifications
                   </mat-icon>
                 </div>
@@ -96,7 +96,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                 <div class="max-sm:hidden sm:col-start-2 sm:row-start-2">
                   <p
                     class=" text-sm
-                           text-white/80
+                           text-white
                            sm:text-base"
                   >
                     Stay up to date with activity from the Zebron community.
@@ -116,8 +116,8 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                   mat-stroked-button
                   type="button"
                   class="!rounded-xl
-                         !border-[#B8D1D3]
-                         !text-[#007979]"
+                         !border-white/60
+                         !text-white"
                   [disabled]="notificationStore.markingAllAsRead()"
                   (click)="markAllAsRead()"
                 >
@@ -166,7 +166,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
 
               <p
                 class="text-sm
-                       text-[#6B7D84]"
+                       text-ink-faint"
               >
                 Loading notifications...
               </p>
@@ -210,7 +210,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
               <h2
                 class="mt-4 text-lg
                        font-semibold
-                       text-[#032D42]"
+                       text-navy"
               >
                 Unable to load notifications
               </h2>
@@ -218,7 +218,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
               <p
                 class="mt-2 max-w-md
                        text-sm leading-6
-                       text-[#6B7D84]"
+                       text-ink-faint"
               >
                 We couldn't load your notifications right now. Please try again.
               </p>
@@ -228,7 +228,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                 type="button"
                 class="mt-5
                        !rounded-xl
-                       !bg-[#007979]
+                       !bg-brand
                        !text-white"
                 (click)="loadNotifications()"
               >
@@ -248,7 +248,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
           <mat-card
             class="!rounded-2xl
                    !border
-                   !border-[#D6E6E7]
+                   !border-brand-line-soft
                    !bg-white
                    !shadow-none"
           >
@@ -263,11 +263,11 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                        items-center
                        justify-center
                        rounded-full
-                       bg-[#E5F4F4]"
+                       bg-brand-soft"
               >
                 <mat-icon
                   class="!text-3xl
-                         !text-[#007979]"
+                         !text-brand"
                 >
                   notifications_none
                 </mat-icon>
@@ -276,7 +276,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
               <h2
                 class="mt-5 text-lg
                        font-semibold
-                       text-[#032D42]"
+                       text-navy"
               >
                 No notifications yet
               </h2>
@@ -284,7 +284,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
               <p
                 class="mt-2 max-w-md
                        text-sm leading-6
-                       text-[#6B7D84]"
+                       text-ink-faint"
               >
                 When people interact with you or your Community content, you'll see notifications
                 here.
@@ -295,7 +295,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                 routerLink="/community"
                 class="mt-5
                        !rounded-xl
-                       !bg-[#007979]
+                       !bg-brand
                        !text-white"
               >
                 <mat-icon class="mr-1"> groups </mat-icon>
@@ -315,7 +315,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
             class="overflow-hidden
                    rounded-2xl
                    border
-                   border-[#D6E6E7]
+                   border-brand-line-soft
                    bg-white"
           >
             @for (
@@ -328,10 +328,10 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                 class="group block w-full
                        text-left
                        transition-colors
-                       hover:bg-[#F7FAFA]"
-                [class.bg-[#EAF7F7]]="!notification.read"
+                       hover:bg-canvas"
+                [class.bg-brand-soft]="!notification.read"
                 [class.border-t]="!first"
-                [class.border-[#E8F0F1]]="!first"
+                [class.border-brand-line-soft]="!first"
                 [disabled]="notificationStore.markingAsRead()"
                 (click)="openNotification(notification)"
               >
@@ -352,10 +352,10 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                            justify-center
                            overflow-hidden
                            rounded-full
-                           bg-[#E5F4F4]
+                           bg-brand-soft
                            text-sm
                            font-semibold
-                           text-[#007979]"
+                           text-brand"
                   >
                     @if (notification.actorPhotoUrl) {
                       <img loading="lazy" decoding="async"
@@ -382,7 +382,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                       <p
                         class="text-sm
                                leading-6
-                               text-[#032D42]"
+                               text-navy"
                         [class.font-semibold]="!notification.read"
                       >
                         {{ notification.message }}
@@ -394,7 +394,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                                  w-2.5
                                  shrink-0
                                  rounded-full
-                                 bg-[#007979]"
+                                 bg-brand"
                           aria-label="Unread"
                         ></span>
                       }
@@ -405,7 +405,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                              items-center
                              gap-2
                              text-xs
-                             text-[#8A9AA0]"
+                             text-ink-faint"
                     >
                       <mat-icon
                         class="!h-4
@@ -429,9 +429,9 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                     class="mt-2
                            shrink-0
                            !text-lg
-                           !text-[#8A9AA0]
+                           !text-ink-faint
                            transition
-                           group-hover:!text-[#007979]"
+                           group-hover:!text-brand"
                   >
                     chevron_right
                   </mat-icon>

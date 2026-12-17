@@ -19,6 +19,8 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { countryChoices } from '../../../../core/country/world';
 import { I18nService } from '../../../../core/i18n/i18n.service';
+import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
+import { AppearanceSettingsComponent } from '../../../../shared/components/appearance/appearance-settings.component';
 
 import { AuthService } from '../../../../core/services/auth.service';
 import { PageTitleService } from '../../../../core/services/page-title.service';
@@ -41,6 +43,8 @@ import { PROFILE_PHOTO_TYPES, ProfilePhotoService } from '../../profile-photo.se
     MatFormFieldModule,
     MatInputModule,
     ProfileLearningComponent,
+    AppearanceSettingsComponent,
+    TranslatePipe,
   ],
 
   styles: [
@@ -62,7 +66,7 @@ import { PROFILE_PHOTO_TYPES, ProfilePhotoService } from '../../profile-photo.se
            Profile header: the same full-width teal band as the
            Knowledge Center, Learning and organization pages
            ========================================================= -->
-      <header class="border-b border-white/10 bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">
+      <header class="border-b border-white/10 bg-gradient-to-r from-brand via-brand-via to-brand-end text-white">
         <div
           class="mx-auto flex max-w-7xl flex-col gap-1 px-4 py-1
            sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8"
@@ -73,7 +77,7 @@ import { PROFILE_PHOTO_TYPES, ProfilePhotoService } from '../../profile-photo.se
             <div class="relative shrink-0">
               <div
                 class="flex h-16 w-16 items-center justify-center overflow-hidden
-             rounded-full bg-white/15
+             rounded-full bg-always-white/15
              text-xl font-bold text-white
              ring-2 ring-white/20"
               >
@@ -98,14 +102,14 @@ import { PROFILE_PHOTO_TYPES, ProfilePhotoService } from '../../profile-photo.se
                   [attr.aria-expanded]="photoMenuOpen()"
                   aria-label="Change profile photo"
                   title="Change profile photo"
-                  class="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full bg-white text-[#032D42] shadow ring-2 ring-[#032D42]/10 transition hover:bg-gray-100 disabled:opacity-60"
+                  class="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full bg-white text-navy shadow ring-2 ring-navy/10 transition hover:bg-gray-100 disabled:opacity-60"
                 >
                   <mat-icon class="!h-4 !w-4 !text-[16px]" aria-hidden="true">photo_camera</mat-icon>
                 </button>
                 @if (photoMenuOpen()) {
                   <div class="absolute left-0 top-full z-20 mt-2 w-56 rounded-xl border border-gray-200 bg-white p-1.5 text-sm shadow-lg">
                     <label class="flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 font-medium text-gray-800 hover:bg-gray-50">
-                      <mat-icon class="!h-[18px] !w-[18px] !text-[18px] text-[#007979]" aria-hidden="true">upload</mat-icon>
+                      <mat-icon class="!h-[18px] !w-[18px] !text-[18px] text-brand" aria-hidden="true">upload</mat-icon>
                       {{ authService.user()?.photoUrl ? 'Replace photo' : 'Upload photo' }}
                       <input type="file" class="sr-only" [accept]="photoTypes" (change)="onPhotoPicked($event)" />
                     </label>
@@ -136,7 +140,7 @@ import { PROFILE_PHOTO_TYPES, ProfilePhotoService } from '../../profile-photo.se
 
                 <p
                   class="mt-1 truncate
-               text-sm text-white/80"
+               text-sm text-white"
                 >
                   {{ user.email }}
                 </p>
@@ -157,7 +161,7 @@ import { PROFILE_PHOTO_TYPES, ProfilePhotoService } from '../../profile-photo.se
            p-2
            text-[#7CC242]
            transition
-           hover:bg-white/10
+           hover:bg-always-white/10
            hover:text-[#8ED957]
            focus:outline-none
            focus:ring-2
@@ -186,10 +190,10 @@ Mobile: Save icon only
            items-center justify-center
            gap-2 rounded-lg
            border border-white/30
-           bg-white/10 px-4 py-2.5
+           bg-always-white/5 px-4 py-2.5
            text-sm font-semibold
            text-white
-           transition hover:bg-white/20
+           transition hover:bg-always-white/20
            focus:outline-none
            focus:ring-2
            focus:ring-white/40"
@@ -204,10 +208,10 @@ Mobile: Save icon only
            items-center justify-center
            gap-2 rounded-lg
            border border-white/30
-           bg-white/10 px-4 py-2.5
+           bg-always-white/5 px-4 py-2.5
            text-sm font-semibold
            text-white
-           transition hover:bg-white/20
+           transition hover:bg-always-white/20
            focus:outline-none
            focus:ring-2
            focus:ring-white/40"
@@ -223,10 +227,10 @@ Mobile: Save icon only
            items-center justify-center
            gap-2 rounded-lg
            border border-white/30
-           bg-white/10 px-4 py-2.5
+           bg-always-white/5 px-4 py-2.5
            text-sm font-semibold
            text-white
-           transition hover:bg-white/20
+           transition hover:bg-always-white/20
            focus:outline-none
            focus:ring-2
            focus:ring-white/40"
@@ -257,7 +261,7 @@ Mobile: Save icon only
               class="h-5 w-5 animate-spin
                      rounded-full border-2
                      border-gray-300
-                     border-t-[#007979]"
+                     border-t-brand"
             ></div>
 
             <p class="text-sm text-gray-500">Loading your profile...</p>
@@ -279,12 +283,12 @@ Mobile: Save icon only
                 type="button"
                 (click)="setActiveTab('personal')"
                 [attr.aria-selected]="activeTab() === 'personal'"
-                [class.border-[#007979]]="activeTab() === 'personal'"
-                [class.text-[#032D42]]="activeTab() === 'personal'"
-                [class.bg-[#E6F0F4]]="activeTab() === 'personal'"
+                [class.border-brand]="activeTab() === 'personal'"
+                [class.text-navy]="activeTab() === 'personal'"
+                [class.bg-brand-soft]="activeTab() === 'personal'"
                 [class.border-transparent]="activeTab() !== 'personal'"
                 [class.text-gray-500]="activeTab() !== 'personal'"
-                class="whitespace-nowrap border-b-2 px-4 py-4 text-sm font-semibold transition hover:text-[#032D42] focus:outline-none focus:ring-2 focus:ring-[#007979]/20 sm:px-5"
+                class="whitespace-nowrap border-b-2 px-4 py-4 text-sm font-semibold transition hover:text-navy focus:outline-none focus:ring-2 focus:ring-brand/20 sm:px-5"
               >
                 Personal Info
               </button>
@@ -294,12 +298,12 @@ Mobile: Save icon only
                   type="button"
                   (click)="setActiveTab('learning')"
                   [attr.aria-selected]="activeTab() === 'learning'"
-                  [class.border-[#007979]]="activeTab() === 'learning'"
-                  [class.text-[#032D42]]="activeTab() === 'learning'"
-                  [class.bg-[#E6F0F4]]="activeTab() === 'learning'"
+                  [class.border-brand]="activeTab() === 'learning'"
+                  [class.text-navy]="activeTab() === 'learning'"
+                  [class.bg-brand-soft]="activeTab() === 'learning'"
                   [class.border-transparent]="activeTab() !== 'learning'"
                   [class.text-gray-500]="activeTab() !== 'learning'"
-                  class="whitespace-nowrap border-b-2 px-4 py-4 text-sm font-semibold transition hover:text-[#032D42] focus:outline-none focus:ring-2 focus:ring-[#007979]/20 sm:px-5"
+                  class="whitespace-nowrap border-b-2 px-4 py-4 text-sm font-semibold transition hover:text-navy focus:outline-none focus:ring-2 focus:ring-brand/20 sm:px-5"
                 >
                   Learning
                 </button>
@@ -314,11 +318,11 @@ Mobile: Save icon only
                   role="tab"
                   (click)="setActiveTab('followers')"
                   [attr.aria-selected]="activeTab() === 'followers'"
-                  [class.border-[#007979]]="activeTab() === 'followers'"
-                  [class.bg-[#E6F0F4]]="activeTab() === 'followers'"
+                  [class.border-brand]="activeTab() === 'followers'"
+                  [class.bg-brand-soft]="activeTab() === 'followers'"
                   [class.border-transparent]="activeTab() !== 'followers'"
                   [class.text-gray-500]="activeTab() !== 'followers'"
-                  class="whitespace-nowrap border-b-2 px-4 py-4 text-sm font-semibold transition hover:text-[#032D42] focus:outline-none focus:ring-2 focus:ring-[#007979]/20 sm:px-5"
+                  class="whitespace-nowrap border-b-2 px-4 py-4 text-sm font-semibold transition hover:text-navy focus:outline-none focus:ring-2 focus:ring-brand/20 sm:px-5"
                 >
                   Followers
                   <span class="ml-1 text-xs font-bold">
@@ -336,12 +340,12 @@ Mobile: Save icon only
                   role="tab"
                   (click)="setActiveTab('following')"
                   [attr.aria-selected]="activeTab() === 'following'"
-                  [class.border-[#007979]]="activeTab() === 'following'"
-                  [class.text-[#032D42]]="activeTab() === 'following'"
-                  [class.bg-[#E6F0F4]]="activeTab() === 'following'"
+                  [class.border-brand]="activeTab() === 'following'"
+                  [class.text-navy]="activeTab() === 'following'"
+                  [class.bg-brand-soft]="activeTab() === 'following'"
                   [class.border-transparent]="activeTab() !== 'following'"
                   [class.text-gray-500]="activeTab() !== 'following'"
-                  class="whitespace-nowrap border-b-2 px-4 py-4 text-sm font-semibold transition hover:text-[#032D42] focus:outline-none focus:ring-2 focus:ring-[#007979]/20 sm:px-5"
+                  class="whitespace-nowrap border-b-2 px-4 py-4 text-sm font-semibold transition hover:text-navy focus:outline-none focus:ring-2 focus:ring-brand/20 sm:px-5"
                 >
                   Following
                   <span class="ml-1 text-xs font-bold">
@@ -355,12 +359,12 @@ Mobile: Save icon only
                   type="button"
                   (click)="setActiveTab('organizations')"
                   [attr.aria-selected]="activeTab() === 'organizations'"
-                  [class.border-[#007979]]="activeTab() === 'organizations'"
-                  [class.text-[#032D42]]="activeTab() === 'organizations'"
-                  [class.bg-[#E6F0F4]]="activeTab() === 'organizations'"
+                  [class.border-brand]="activeTab() === 'organizations'"
+                  [class.text-navy]="activeTab() === 'organizations'"
+                  [class.bg-brand-soft]="activeTab() === 'organizations'"
                   [class.border-transparent]="activeTab() !== 'organizations'"
                   [class.text-gray-500]="activeTab() !== 'organizations'"
-                  class="whitespace-nowrap border-b-2 px-4 py-4 text-sm font-semibold transition hover:text-[#032D42] focus:outline-none focus:ring-2 focus:ring-[#007979]/20 sm:px-5"
+                  class="whitespace-nowrap border-b-2 px-4 py-4 text-sm font-semibold transition hover:text-navy focus:outline-none focus:ring-2 focus:ring-brand/20 sm:px-5"
                 >
                   My Organizations
                   <span class="ml-1 text-xs font-bold">{{ organizations().length }}</span>
@@ -371,12 +375,12 @@ Mobile: Save icon only
                 type="button"
                 (click)="setActiveTab('settings')"
                 [attr.aria-selected]="activeTab() === 'settings'"
-                [class.border-[#007979]]="activeTab() === 'settings'"
-                [class.text-[#032D42]]="activeTab() === 'settings'"
-                [class.bg-[#E6F0F4]]="activeTab() === 'settings'"
+                [class.border-brand]="activeTab() === 'settings'"
+                [class.text-navy]="activeTab() === 'settings'"
+                [class.bg-brand-soft]="activeTab() === 'settings'"
                 [class.border-transparent]="activeTab() !== 'settings'"
                 [class.text-gray-500]="activeTab() !== 'settings'"
-                class="whitespace-nowrap border-b-2 px-4 py-4 text-sm font-semibold transition hover:text-[#032D42] focus:outline-none focus:ring-2 focus:ring-[#007979]/20 sm:px-5"
+                class="whitespace-nowrap border-b-2 px-4 py-4 text-sm font-semibold transition hover:text-navy focus:outline-none focus:ring-2 focus:ring-brand/20 sm:px-5"
               >
                 Settings
               </button>
@@ -400,14 +404,14 @@ Mobile: Save icon only
                   <p
                     class="text-xs font-semibold
                        uppercase tracking-wide
-                       text-[#007979]"
+                       text-brand"
                   >
                     Personal information
                   </p>
 
                   <h2
                     class=" text-xl font-semibold
-                       text-[#032D42]"
+                       text-navy"
                   >
                     Account details
                   </h2>
@@ -565,7 +569,7 @@ Mobile: Save icon only
                   >
                     <h3
                       class="text-base font-semibold
-                         text-[#032D42]"
+                         text-navy"
                     >
                       Location
                     </h3>
@@ -804,15 +808,15 @@ Mobile: Save icon only
                       (click)="saveProfile()"
                       [disabled]="saving()"
                       class="rounded-lg
-                         bg-[#032D42]
+                         bg-navy
                          px-5 py-2.5
                          text-sm font-semibold
                          text-white
                          transition
-                         hover:bg-[#032D42]/90
+                         hover:bg-navy/90
                          focus:outline-none
                          focus:ring-2
-                         focus:ring-[#032D42]/20
+                         focus:ring-navy/20
                          disabled:cursor-not-allowed
                          disabled:opacity-50"
                     >
@@ -844,10 +848,10 @@ Mobile: Save icon only
             <div class="p-6 sm:p-8">
               <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                  <p class="text-xs font-semibold uppercase tracking-wide text-[#007979]">
+                  <p class="text-xs font-semibold uppercase tracking-wide text-brand">
                     Community
                   </p>
-                  <h2 class="mt-1 text-2xl font-semibold tracking-tight text-[#032D42]">
+                  <h2 class="mt-1 text-2xl font-semibold tracking-tight text-navy">
                     Followers
                   </h2>
                   <p class="mt-2 text-sm leading-6 text-gray-500">
@@ -855,7 +859,7 @@ Mobile: Save icon only
                   </p>
                 </div>
                 <span
-                  class="inline-flex w-fit rounded-full bg-[#007979]/10 px-3 py-1 text-xs font-semibold text-[#007979]"
+                  class="inline-flex w-fit rounded-full bg-brand/10 px-3 py-1 text-xs font-semibold text-brand"
                 >
                   {{ communityFollowStore.followersCount() }} followers
                 </span>
@@ -866,7 +870,7 @@ Mobile: Save icon only
                   class="mt-6 flex items-center gap-3 rounded-xl border border-gray-200 bg-gray-50 p-5"
                 >
                   <div
-                    class="h-5 w-5 animate-spin rounded-full border-2 border-gray-300 border-t-[#007979]"
+                    class="h-5 w-5 animate-spin rounded-full border-2 border-gray-300 border-t-brand"
                   ></div>
                   <p class="text-sm text-gray-500">Loading followers...</p>
                 </div>
@@ -875,7 +879,7 @@ Mobile: Save icon only
                   class="mt-6 rounded-2xl border border-dashed border-gray-300 bg-gray-50 p-8 text-center"
                 >
                   <div class="text-3xl" aria-hidden="true">👥</div>
-                  <h3 class="mt-3 text-base font-semibold text-[#032D42]">No followers yet</h3>
+                  <h3 class="mt-3 text-base font-semibold text-navy">No followers yet</h3>
                   <p class="mt-1 text-sm text-gray-500">
                     When people follow you, they will appear here.
                   </p>
@@ -885,7 +889,7 @@ Mobile: Save icon only
                   @for (user of communityFollowStore.followerUsers(); track user.id) {
                     <a
                       [routerLink]="['/community/users', user.id]"
-                      class="group flex items-center gap-4 rounded-2xl border border-gray-200 bg-white p-4 transition hover:border-[#007979]/40 hover:bg-gray-50"
+                      class="group flex items-center gap-4 rounded-2xl border border-gray-200 bg-white p-4 transition hover:border-brand/40 hover:bg-gray-50"
                     >
                       @if (user.photoUrl) {
                         <img
@@ -895,14 +899,14 @@ Mobile: Save icon only
                         />
                       } @else {
                         <div
-                          class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#032D42] text-sm font-bold text-white"
+                          class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-navy text-sm font-bold text-white"
                         >
                           {{ initials(communityUserName(user)) }}
                         </div>
                       }
                       <div class="min-w-0 flex-1">
                         <p
-                          class="truncate text-sm font-semibold text-[#032D42] group-hover:text-[#007979]"
+                          class="truncate text-sm font-semibold text-navy group-hover:text-brand"
                         >
                           {{ communityUserName(user) }}
                         </p>
@@ -913,7 +917,7 @@ Mobile: Save icon only
                         }
                       </div>
                       <span
-                        class="text-lg text-gray-400 transition group-hover:translate-x-0.5 group-hover:text-[#007979]"
+                        class="text-lg text-gray-400 transition group-hover:translate-x-0.5 group-hover:text-brand"
                         aria-hidden="true"
                         >→</span
                       >
@@ -931,16 +935,16 @@ Mobile: Save icon only
             <div class="p-6 sm:p-8">
               <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                  <p class="text-xs font-semibold uppercase tracking-wide text-[#007979]">
+                  <p class="text-xs font-semibold uppercase tracking-wide text-brand">
                     Community
                   </p>
-                  <h2 class="mt-1 text-2xl font-semibold tracking-tight text-[#032D42]">
+                  <h2 class="mt-1 text-2xl font-semibold tracking-tight text-navy">
                     Following
                   </h2>
                   <p class="mt-2 text-sm leading-6 text-gray-500">People you follow on Zebron.</p>
                 </div>
                 <span
-                  class="inline-flex w-fit rounded-full bg-[#007979]/10 px-3 py-1 text-xs font-semibold text-[#007979]"
+                  class="inline-flex w-fit rounded-full bg-brand/10 px-3 py-1 text-xs font-semibold text-brand"
                 >
                   {{ communityFollowStore.followingCount() }} following
                 </span>
@@ -951,7 +955,7 @@ Mobile: Save icon only
                   class="mt-6 flex items-center gap-3 rounded-xl border border-gray-200 bg-gray-50 p-5"
                 >
                   <div
-                    class="h-5 w-5 animate-spin rounded-full border-2 border-gray-300 border-t-[#007979]"
+                    class="h-5 w-5 animate-spin rounded-full border-2 border-gray-300 border-t-brand"
                   ></div>
                   <p class="text-sm text-gray-500">Loading following...</p>
                 </div>
@@ -960,7 +964,7 @@ Mobile: Save icon only
                   class="mt-6 rounded-2xl border border-dashed border-gray-300 bg-gray-50 p-8 text-center"
                 >
                   <div class="text-3xl" aria-hidden="true">🔎</div>
-                  <h3 class="mt-3 text-base font-semibold text-[#032D42]">
+                  <h3 class="mt-3 text-base font-semibold text-navy">
                     You are not following anyone yet
                   </h3>
                   <p class="mt-1 text-sm text-gray-500">
@@ -968,7 +972,7 @@ Mobile: Save icon only
                   </p>
                   <a
                     routerLink="/community"
-                    class="mt-4 inline-flex rounded-lg bg-[#032D42] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#032D42]/90"
+                    class="mt-4 inline-flex rounded-lg bg-navy px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-navy/90"
                     >Explore Community</a
                   >
                 </div>
@@ -977,7 +981,7 @@ Mobile: Save icon only
                   @for (user of communityFollowStore.followingUsers(); track user.id) {
                     <a
                       [routerLink]="['/community/users', user.id]"
-                      class="group flex items-center gap-4 rounded-2xl border border-gray-200 bg-white p-4 transition hover:border-[#007979]/40 hover:bg-gray-50"
+                      class="group flex items-center gap-4 rounded-2xl border border-gray-200 bg-white p-4 transition hover:border-brand/40 hover:bg-gray-50"
                     >
                       @if (user.photoUrl) {
                         <img
@@ -987,14 +991,14 @@ Mobile: Save icon only
                         />
                       } @else {
                         <div
-                          class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#032D42] text-sm font-bold text-white"
+                          class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-navy text-sm font-bold text-white"
                         >
                           {{ initials(communityUserName(user)) }}
                         </div>
                       }
                       <div class="min-w-0 flex-1">
                         <p
-                          class="truncate text-sm font-semibold text-[#032D42] group-hover:text-[#007979]"
+                          class="truncate text-sm font-semibold text-navy group-hover:text-brand"
                         >
                           {{ communityUserName(user) }}
                         </p>
@@ -1005,7 +1009,7 @@ Mobile: Save icon only
                         }
                       </div>
                       <span
-                        class="text-lg text-gray-400 transition group-hover:translate-x-0.5 group-hover:text-[#007979]"
+                        class="text-lg text-gray-400 transition group-hover:translate-x-0.5 group-hover:text-brand"
                         aria-hidden="true"
                         >→</span
                       >
@@ -1023,10 +1027,10 @@ Mobile: Save icon only
             <div class="p-6 sm:p-8">
               <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                  <p class="text-xs font-semibold uppercase tracking-wide text-[#007979]">
+                  <p class="text-xs font-semibold uppercase tracking-wide text-brand">
                     Organizations
                   </p>
-                  <h2 class="mt-1 text-2xl font-semibold tracking-tight text-[#032D42]">
+                  <h2 class="mt-1 text-2xl font-semibold tracking-tight text-navy">
                     My Organizations
                   </h2>
                   <p class="mt-2 max-w-2xl text-sm leading-6 text-gray-500">
@@ -1035,7 +1039,7 @@ Mobile: Save icon only
                   </p>
                 </div>
                 <span
-                  class="inline-flex w-fit rounded-full bg-[#007979]/10 px-3 py-1 text-xs font-semibold text-[#007979]"
+                  class="inline-flex w-fit rounded-full bg-brand/10 px-3 py-1 text-xs font-semibold text-brand"
                 >
                   {{ organizations().length }}
                   {{ organizations().length === 1 ? 'organization' : 'organizations' }}
@@ -1047,7 +1051,7 @@ Mobile: Save icon only
                   class="mt-6 flex items-center gap-3 rounded-xl border border-gray-200 bg-gray-50 p-5"
                 >
                   <div
-                    class="h-5 w-5 animate-spin rounded-full border-2 border-gray-300 border-t-[#007979]"
+                    class="h-5 w-5 animate-spin rounded-full border-2 border-gray-300 border-t-brand"
                   ></div>
                   <p class="text-sm text-gray-500">Loading your organizations...</p>
                 </div>
@@ -1070,7 +1074,7 @@ Mobile: Save icon only
                   class="mt-6 rounded-2xl border border-dashed border-gray-300 bg-gray-50 p-8 text-center"
                 >
                   <div class="text-3xl" aria-hidden="true">🏢</div>
-                  <h3 class="mt-3 text-base font-semibold text-[#032D42]">
+                  <h3 class="mt-3 text-base font-semibold text-navy">
                     No organizations found
                   </h3>
                   <p class="mx-auto mt-2 max-w-lg text-sm leading-6 text-gray-500">
@@ -1082,11 +1086,11 @@ Mobile: Save icon only
                 <div class="mt-6 grid gap-4 lg:grid-cols-2">
                   @for (entry of organizations(); track entry.membership.id) {
                     <article
-                      class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition hover:border-[#007979]/40"
+                      class="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition hover:border-brand/40"
                     >
                       <div class="flex items-start justify-between gap-3">
                         <div class="min-w-0">
-                          <h3 class="break-words text-base font-semibold text-[#032D42]">
+                          <h3 class="break-words text-base font-semibold text-navy">
                             {{
                               organizationName(entry.organization, entry.membership.organizationId)
                             }}
@@ -1136,7 +1140,7 @@ Mobile: Save icon only
                               entry.membership.organizationId,
                               'dashboard',
                             ]"
-                            class="inline-flex items-center gap-2 rounded-lg bg-[#032D42] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#06445f]"
+                            class="inline-flex items-center gap-2 rounded-lg bg-navy px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-navy-light"
                           >
                             Open organization workspace <span aria-hidden="true">→</span>
                           </a>
@@ -1155,14 +1159,20 @@ Mobile: Save icon only
           @if (activeTab() === 'settings') {
             <div class="p-6 sm:p-8">
               <div class="max-w-3xl">
-                <p class="text-xs font-semibold uppercase tracking-wide text-[#007979]">Settings</p>
-                <h2 class="mt-1 text-2xl font-semibold tracking-tight text-[#032D42]">
+                <p class="text-xs font-semibold uppercase tracking-wide text-brand">Settings</p>
+                <h2 class="mt-1 text-2xl font-semibold tracking-tight text-navy">
                   Account settings
                 </h2>
                 <p class="mt-2 text-sm leading-6 text-gray-500">
                   Manage your account security, session, and other profile preferences.
                 </p>
               </div>
+
+              <section class="mt-8 max-w-3xl rounded-2xl border border-gray-200 bg-white p-6 shadow-sm" aria-labelledby="appearance-title">
+                <h2 id="appearance-title" class="text-xl font-semibold text-navy">{{ 'Appearance' | t }}</h2>
+                <p class="mb-4 mt-1 text-sm leading-6 text-gray-500">{{ 'Choose how Zebron looks. Your choice follows you to your other devices.' | t }}</p>
+                <app-appearance-settings />
+              </section>
 
               <div class="mt-8 max-w-3xl">
                 <aside
@@ -1179,14 +1189,14 @@ Mobile: Save icon only
                     <p
                       class="text-xs font-semibold
                        uppercase tracking-wide
-                       text-[#007979]"
+                       text-brand"
                     >
                       Account
                     </p>
 
                     <h2
                       class="mt-1 text-xl font-semibold
-                       text-[#032D42]"
+                       text-navy"
                     >
                       Account actions
                     </h2>
@@ -1211,14 +1221,14 @@ Mobile: Save icon only
                         <a
                           routerLink="/support"
                           [queryParams]="{ tab: 'mine' }"
-                          class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-[#007979] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-700 focus:outline-none focus:ring-2 focus:ring-[#007979]/30"
+                          class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-700 focus:outline-none focus:ring-2 focus:ring-brand/30"
                         >
                           <mat-icon class="!h-5 !w-5 !text-xl">confirmation_number</mat-icon>
                           My tickets
                         </a>
                         <a
                           routerLink="/support"
-                          class="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-[#007979]/20"
+                          class="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-brand/20"
                         >
                           <mat-icon class="!h-5 !w-5 !text-xl">add</mat-icon>
                           New request
@@ -1255,7 +1265,7 @@ Mobile: Save icon only
                          hover:bg-gray-50
                          focus:outline-none
                          focus:ring-2
-                         focus:ring-[#007979]/20"
+                         focus:ring-brand/20"
                       >
                         Change password
                       </button>
@@ -1291,7 +1301,7 @@ Mobile: Save icon only
                          hover:bg-gray-50
                          focus:outline-none
                          focus:ring-2
-                         focus:ring-[#007979]/20
+                         focus:ring-brand/20
                          disabled:cursor-not-allowed
                          disabled:opacity-50"
                       >
@@ -1355,7 +1365,7 @@ Mobile: Save icon only
         >
           <h2
             class="text-lg font-semibold
-                   text-[#032D42]"
+                   text-navy"
           >
             Profile unavailable
           </h2>
@@ -1365,11 +1375,11 @@ Mobile: Save icon only
           <a
             routerLink="/login"
             class="mt-5 inline-flex
-                   rounded-lg bg-[#032D42]
+                   rounded-lg bg-navy
                    px-5 py-2.5 text-sm
                    font-semibold text-white
                    transition
-                   hover:bg-[#032D42]/90"
+                   hover:bg-navy/90"
           >
             Sign in
           </a>

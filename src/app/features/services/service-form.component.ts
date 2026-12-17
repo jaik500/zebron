@@ -24,48 +24,48 @@ import { ServiceListingService } from './service-listing.service';
   imports: [FormsModule, RouterLink, MatIconModule, TranslatePipe],
   template: `
     <div class="mx-auto mt-16 w-full max-w-2xl px-3 py-4 sm:px-6 sm:py-6">
-      <a [routerLink]="id() ? ['/services', id()] : '/services/mine'" class="inline-flex items-center gap-1 text-sm font-semibold text-[#007979] hover:underline">
+      <a [routerLink]="id() ? ['/services', id()] : '/services/mine'" class="inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline">
         <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-[16px] !leading-none">arrow_back</mat-icon>{{ 'Back' | t }}
       </a>
-      <h1 class="mt-2 text-2xl font-semibold text-[#032D42]">{{ (id() ? 'Edit your service' : 'Offer a service') | t }}</h1>
+      <h1 class="mt-2 text-2xl font-semibold text-navy">{{ (id() ? 'Edit your service' : 'Offer a service') | t }}</h1>
 
       @if (loading()) {
         <p class="mt-6 text-sm text-slate-500">{{ 'Loading…' | t }}</p>
       } @else if (!seller()) {
         <!-- Step 1: date of birth, once -->
-        <form class="mt-4 space-y-4 rounded-2xl border border-[#D6E6E7] bg-white p-4 sm:p-6" (ngSubmit)="saveSeller()" data-testid="seller-form">
+        <form class="mt-4 space-y-4 rounded-2xl border border-brand-line-soft bg-white p-4 sm:p-6" (ngSubmit)="saveSeller()" data-testid="seller-form">
           <p class="text-sm text-slate-600">{{ 'Before your first service, tell us your date of birth and country. You can offer services from 15 in Cameroon and from 18 elsewhere. Your date of birth is not shown to anyone.' | t }}</p>
-          <label class="block text-sm font-semibold text-[#032D42]">{{ 'Date of birth' | t }}
-            <input type="date" name="birthDate" required [(ngModel)]="birthDate" [max]="today" class="mt-1 block w-full rounded-xl border border-[#B8D1D3] px-3 py-2 font-normal" />
+          <label class="block text-sm font-semibold text-navy">{{ 'Date of birth' | t }}
+            <input type="date" name="birthDate" required [(ngModel)]="birthDate" [max]="today" class="mt-1 block w-full rounded-xl border border-brand-line px-3 py-2 font-normal" />
           </label>
-          <label class="block text-sm font-semibold text-[#032D42]">{{ 'Country' | t }}
-            <select name="sellerCountry" required [(ngModel)]="sellerCountry" class="mt-1 block w-full rounded-xl border border-[#B8D1D3] bg-white px-3 py-2 font-normal">
+          <label class="block text-sm font-semibold text-navy">{{ 'Country' | t }}
+            <select name="sellerCountry" required [(ngModel)]="sellerCountry" class="mt-1 block w-full rounded-xl border border-brand-line bg-white px-3 py-2 font-normal">
               @for (c of countries(); track c.code) { <option [value]="c.code">{{ c.label }}</option> }
             </select>
           </label>
           <p class="text-xs text-slate-500">{{ 'You cannot change these later yourself. To correct them, contact Zebron support.' | t }}</p>
-          <button type="submit" [disabled]="busy() || !birthDate || !sellerCountry" class="h-10 rounded-full bg-[#007979] px-5 text-sm font-semibold text-white hover:bg-[#006666] disabled:opacity-60">{{ 'Continue' | t }}</button>
+          <button type="submit" [disabled]="busy() || !birthDate || !sellerCountry" class="h-10 rounded-full bg-brand px-5 text-sm font-semibold text-white hover:bg-brand-dark disabled:opacity-60">{{ 'Continue' | t }}</button>
         </form>
       } @else {
-        <form class="mt-4 space-y-4 rounded-2xl border border-[#D6E6E7] bg-white p-4 sm:p-6" (ngSubmit)="save()" data-testid="service-form">
+        <form class="mt-4 space-y-4 rounded-2xl border border-brand-line-soft bg-white p-4 sm:p-6" (ngSubmit)="save()" data-testid="service-form">
           @if (seller()?.under18) {
-            <p class="rounded-xl bg-[#E5F4F4] p-3 text-sm text-[#035B5B]" data-testid="under-18-note">{{ 'As you are under 18, you can offer remote services only, and buyers contact you only through Zebron Messages. Never share your phone number or address, and tell a parent or guardian about work you take on.' | t }}</p>
+            <p class="rounded-xl bg-brand-soft p-3 text-sm text-brand-dark" data-testid="under-18-note">{{ 'As you are under 18, you can offer remote services only, and buyers contact you only through Zebron Messages. Never share your phone number or address, and tell a parent or guardian about work you take on.' | t }}</p>
           }
-          <label class="block text-sm font-semibold text-[#032D42]">{{ 'Title' | t }}
-            <input name="title" required minlength="5" maxlength="120" [(ngModel)]="title" [placeholder]="'For example: I build websites for small businesses' | t" class="mt-1 block w-full rounded-xl border border-[#B8D1D3] px-3 py-2 font-normal" />
+          <label class="block text-sm font-semibold text-navy">{{ 'Title' | t }}
+            <input name="title" required minlength="5" maxlength="120" [(ngModel)]="title" [placeholder]="'For example: I build websites for small businesses' | t" class="mt-1 block w-full rounded-xl border border-brand-line px-3 py-2 font-normal" />
           </label>
-          <label class="block text-sm font-semibold text-[#032D42]">{{ 'Category' | t }}
-            <select name="category" required [(ngModel)]="category" class="mt-1 block w-full rounded-xl border border-[#B8D1D3] bg-white px-3 py-2 font-normal">
+          <label class="block text-sm font-semibold text-navy">{{ 'Category' | t }}
+            <select name="category" required [(ngModel)]="category" class="mt-1 block w-full rounded-xl border border-brand-line bg-white px-3 py-2 font-normal">
               <option value="" disabled>{{ 'Choose a category' | t }}</option>
               @for (c of categories; track c.key) { <option [value]="c.key">{{ c.label | t }}</option> }
             </select>
           </label>
-          <label class="block text-sm font-semibold text-[#032D42]">{{ 'Description' | t }}
-            <textarea name="description" required minlength="30" maxlength="5000" rows="7" [(ngModel)]="description" [placeholder]="'What you do, what the buyer gets, what you need from them.' | t" class="mt-1 block w-full rounded-xl border border-[#B8D1D3] px-3 py-2 font-normal"></textarea>
+          <label class="block text-sm font-semibold text-navy">{{ 'Description' | t }}
+            <textarea name="description" required minlength="30" maxlength="5000" rows="7" [(ngModel)]="description" [placeholder]="'What you do, what the buyer gets, what you need from them.' | t" class="mt-1 block w-full rounded-xl border border-brand-line px-3 py-2 font-normal"></textarea>
           </label>
 
           <fieldset>
-            <legend class="text-sm font-semibold text-[#032D42]">{{ 'Where you work' | t }}</legend>
+            <legend class="text-sm font-semibold text-navy">{{ 'Where you work' | t }}</legend>
             <div class="mt-1 flex flex-wrap gap-3 text-sm">
               <!-- Under 18: Remote only (radios sharing a name share one control, so the others are left out, not disabled). -->
               @for (m of modes(); track m.key) {
@@ -76,37 +76,37 @@ import { ServiceListingService } from './service-listing.service';
             </div>
           </fieldset>
           <div class="grid gap-4 sm:grid-cols-2">
-            <label class="block text-sm font-semibold text-[#032D42]">{{ 'Country' | t }}
-              <select name="country" required [(ngModel)]="country" class="mt-1 block w-full rounded-xl border border-[#B8D1D3] bg-white px-3 py-2 font-normal">
+            <label class="block text-sm font-semibold text-navy">{{ 'Country' | t }}
+              <select name="country" required [(ngModel)]="country" class="mt-1 block w-full rounded-xl border border-brand-line bg-white px-3 py-2 font-normal">
                 @for (c of countries(); track c.code) { <option [value]="c.code">{{ c.label }}</option> }
               </select>
             </label>
-            <label class="block text-sm font-semibold text-[#032D42]">{{ (mode === 'remote' ? 'City (optional)' : 'City') | t }}
-              <input name="city" maxlength="80" [required]="mode !== 'remote'" [(ngModel)]="city" class="mt-1 block w-full rounded-xl border border-[#B8D1D3] px-3 py-2 font-normal" />
+            <label class="block text-sm font-semibold text-navy">{{ (mode === 'remote' ? 'City (optional)' : 'City') | t }}
+              <input name="city" maxlength="80" [required]="mode !== 'remote'" [(ngModel)]="city" class="mt-1 block w-full rounded-xl border border-brand-line px-3 py-2 font-normal" />
             </label>
           </div>
           <div class="grid gap-4 sm:grid-cols-3">
-            <label class="block text-sm font-semibold text-[#032D42]">{{ 'Starting price' | t }}
-              <input type="number" name="price" required min="0" [(ngModel)]="price" class="mt-1 block w-full rounded-xl border border-[#B8D1D3] px-3 py-2 font-normal" />
+            <label class="block text-sm font-semibold text-navy">{{ 'Starting price' | t }}
+              <input type="number" name="price" required min="0" [(ngModel)]="price" class="mt-1 block w-full rounded-xl border border-brand-line px-3 py-2 font-normal" />
             </label>
-            <label class="block text-sm font-semibold text-[#032D42]">{{ 'Currency' | t }}
-              <select name="currency" [(ngModel)]="currency" class="mt-1 block w-full rounded-xl border border-[#B8D1D3] bg-white px-3 py-2 font-normal">
+            <label class="block text-sm font-semibold text-navy">{{ 'Currency' | t }}
+              <select name="currency" [(ngModel)]="currency" class="mt-1 block w-full rounded-xl border border-brand-line bg-white px-3 py-2 font-normal">
                 <option value="XAF">FCFA (XAF)</option>
                 <option value="USD">US dollar (USD)</option>
               </select>
             </label>
-            <label class="block text-sm font-semibold text-[#032D42]">{{ 'Delivery time (days)' | t }}
-              <input type="number" name="deliveryDays" required min="1" max="365" step="1" [(ngModel)]="deliveryDays" class="mt-1 block w-full rounded-xl border border-[#B8D1D3] px-3 py-2 font-normal" />
+            <label class="block text-sm font-semibold text-navy">{{ 'Delivery time (days)' | t }}
+              <input type="number" name="deliveryDays" required min="1" max="365" step="1" [(ngModel)]="deliveryDays" class="mt-1 block w-full rounded-xl border border-brand-line px-3 py-2 font-normal" />
             </label>
           </div>
-          <label class="block text-sm font-semibold text-[#032D42]">{{ 'Languages (separated by commas)' | t }}
-            <input name="languages" maxlength="200" [(ngModel)]="languages" [placeholder]="'French, English'" class="mt-1 block w-full rounded-xl border border-[#B8D1D3] px-3 py-2 font-normal" />
+          <label class="block text-sm font-semibold text-navy">{{ 'Languages (separated by commas)' | t }}
+            <input name="languages" maxlength="200" [(ngModel)]="languages" [placeholder]="'French, English'" class="mt-1 block w-full rounded-xl border border-brand-line px-3 py-2 font-normal" />
           </label>
-          <label class="block text-sm font-semibold text-[#032D42]">{{ 'Portfolio links (one per line, up to 6)' | t }}
-            <textarea name="portfolio" rows="3" maxlength="3200" [(ngModel)]="portfolio" placeholder="https://" class="mt-1 block w-full rounded-xl border border-[#B8D1D3] px-3 py-2 font-normal"></textarea>
+          <label class="block text-sm font-semibold text-navy">{{ 'Portfolio links (one per line, up to 6)' | t }}
+            <textarea name="portfolio" rows="3" maxlength="3200" [(ngModel)]="portfolio" placeholder="https://" class="mt-1 block w-full rounded-xl border border-brand-line px-3 py-2 font-normal"></textarea>
           </label>
           <p class="text-xs text-slate-500">{{ 'Payment happens outside Zebron. Your service page says so and gives buyers safety advice.' | t }}</p>
-          <button type="submit" [disabled]="busy()" data-testid="service-save" class="h-10 rounded-full bg-[#007979] px-5 text-sm font-semibold text-white hover:bg-[#006666] disabled:opacity-60">{{ (id() ? 'Save changes' : 'Publish') | t }}</button>
+          <button type="submit" [disabled]="busy()" data-testid="service-save" class="h-10 rounded-full bg-brand px-5 text-sm font-semibold text-white hover:bg-brand-dark disabled:opacity-60">{{ (id() ? 'Save changes' : 'Publish') | t }}</button>
         </form>
       }
     </div>

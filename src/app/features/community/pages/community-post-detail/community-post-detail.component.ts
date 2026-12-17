@@ -192,7 +192,7 @@ import { PostBigTextComponent, bigTextStyle } from '../../components/post-attach
 
             <div
               class="
-                bg-[#2a835f]/80
+                bg-brand-end
                 px-4
                 py-2
                 sm:px-6
@@ -247,7 +247,7 @@ import { PostBigTextComponent, bigTextStyle } from '../../components/post-attach
                       items-center
                       justify-center
                       rounded-full
-                      bg-white/20
+                      bg-black/20
                       text-sm
                       font-semibold
                       text-white
@@ -277,7 +277,7 @@ import { PostBigTextComponent, bigTextStyle } from '../../components/post-attach
                     class="
                       mt-0.5
                       text-xs
-                      text-white/75
+                      text-white
                     "
                   >
                     {{ formatDate(post.createdAt) }}
@@ -294,7 +294,7 @@ import { PostBigTextComponent, bigTextStyle } from '../../components/post-attach
                     !min-w-0
                     !px-2
                     !text-white
-                    hover:!bg-white/10
+                    hover:!bg-always-white/10
                   "
                 >
                   <mat-icon class="!text-white"> arrow_back </mat-icon>
@@ -401,14 +401,14 @@ import { PostBigTextComponent, bigTextStyle } from '../../components/post-attach
                     inline-flex
                     items-center
                     rounded-full
-                    bg-[#087F80]/10
+                    bg-brand/10
                     px-3
                     py-1
                     text-xs
                     font-medium
-                    text-[#087F80]
+                    text-brand-dark
                     transition
-                    hover:bg-[#087F80]/20
+                    hover:bg-brand/20
                   "
                   (click)="selectTopic(post.topicId)"
                 >
@@ -540,7 +540,7 @@ import { PostBigTextComponent, bigTextStyle } from '../../components/post-attach
               <button
                 mat-button
                 type="button"
-                [class.!text-[#087F80]]="!!post.currentUserReaction"
+                [class.!text-brand]="!!post.currentUserReaction"
                 (click)="reactToPost(post.id)"
               >
                 <mat-icon>
@@ -1063,8 +1063,8 @@ export class CommunityPostDetailComponent implements OnInit, OnDestroy {
     const element = document.getElementById(elementId);
     if (element) {
       element.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      element.classList.add('ring-2', 'ring-[#007979]/40', 'rounded-xl', 'bg-[#F3FAFA]');
-      setTimeout(() => element.classList.remove('ring-2', 'ring-[#007979]/40', 'bg-[#F3FAFA]'), 2500);
+      element.classList.add('ring-2', 'ring-brand/40', 'rounded-xl', 'bg-brand-faint');
+      setTimeout(() => element.classList.remove('ring-2', 'ring-brand/40', 'bg-brand-faint'), 2500);
       return;
     }
     if (tries < 25) {

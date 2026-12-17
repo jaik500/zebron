@@ -43,20 +43,20 @@ interface ShownCertificate {
   imports: [RouterLink, MatIconModule, TranslatePipe],
   template: `
     @if (own()) {
-      <section class="mt-3 rounded-xl border border-[#007979]/30 bg-[#F2FAFA] p-3" aria-labelledby="pp-own">
+      <section class="mt-3 rounded-xl border border-brand/30 bg-brand-faint p-3" aria-labelledby="pp-own">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 id="pp-own" class="text-sm font-bold text-[#032D42]">{{ 'Profile {0}% complete' | t: [completeness().percent] }}</h2>
-          <a routerLink="/community/profile/edit" class="inline-flex items-center gap-1.5 rounded-lg bg-[#007979] px-3 py-1.5 text-sm font-semibold text-white hover:bg-[#032D42]">
+          <h2 id="pp-own" class="text-sm font-bold text-navy">{{ 'Profile {0}% complete' | t: [completeness().percent] }}</h2>
+          <a routerLink="/community/profile/edit" class="inline-flex items-center gap-1.5 rounded-lg bg-brand px-3 py-1.5 text-sm font-semibold text-white hover:bg-navy">
             <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-[16px]">edit</mat-icon>
             {{ 'Edit professional profile' | t }}
           </a>
         </div>
         <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-white" aria-hidden="true">
-          <div class="h-full rounded-full bg-[#007979]" [style.width.%]="completeness().percent"></div>
+          <div class="h-full rounded-full bg-brand" [style.width.%]="completeness().percent"></div>
         </div>
         @if (nextStep(); as step) {
           <p class="mt-2 text-xs text-gray-600">
-            <a [routerLink]="step.link" class="font-semibold text-[#007979] hover:underline">{{ 'Next: {0}' | t: [(step.label | t)] }}</a>
+            <a [routerLink]="step.link" class="font-semibold text-brand hover:underline">{{ 'Next: {0}' | t: [(step.label | t)] }}</a>
             @if (step.link === '/profile') {
               <span> · {{ 'in My Profile' | t }}</span>
             }
@@ -67,10 +67,10 @@ interface ShownCertificate {
 
     @if (profile().openTo.length) {
       <section class="mt-3" aria-labelledby="pp-open">
-        <h2 id="pp-open" class="text-xs font-semibold uppercase tracking-wide text-[#007979]">{{ 'Open to' | t }}</h2>
+        <h2 id="pp-open" class="text-xs font-semibold uppercase tracking-wide text-brand">{{ 'Open to' | t }}</h2>
         <ul class="mt-1.5 flex flex-wrap gap-2">
           @for (option of profile().openTo; track option) {
-            <li class="inline-flex items-center gap-1 rounded-full bg-[#E5F4F4] px-3 py-1 text-sm font-semibold text-[#007979]">
+            <li class="inline-flex items-center gap-1 rounded-full bg-brand-soft px-3 py-1 text-sm font-semibold text-brand">
               <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-[16px]">check_circle</mat-icon>{{ openToLabels[option] | t }}
             </li>
           }
@@ -80,13 +80,13 @@ interface ShownCertificate {
 
     @if (experience().length) {
       <section class="mt-4 border-t border-gray-200 pt-3" aria-labelledby="pp-exp">
-        <h2 id="pp-exp" class="text-base font-semibold text-[#032D42]">{{ 'Experience' | t }}</h2>
+        <h2 id="pp-exp" class="text-base font-semibold text-navy">{{ 'Experience' | t }}</h2>
         <ol class="mt-2 space-y-3">
           @for (item of experience(); track $index) {
             <li class="flex gap-3">
               <span class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gray-100 text-gray-500"><mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px]">work</mat-icon></span>
               <div class="min-w-0">
-                <p class="font-semibold text-[#032D42]">{{ item.title || item.organization }}
+                <p class="font-semibold text-navy">{{ item.title || item.organization }}
                   @if (item.hidden) { <span class="ml-1 rounded-full bg-gray-100 px-2 py-0.5 align-middle text-[11px] font-semibold text-gray-600">{{ 'Hidden' | t }}</span> }
                 </p>
                 @if (item.title && item.organization) { <p class="text-sm text-gray-700">{{ item.organization }}</p> }
@@ -103,13 +103,13 @@ interface ShownCertificate {
 
     @if (education().length) {
       <section class="mt-4 border-t border-gray-200 pt-3" aria-labelledby="pp-edu">
-        <h2 id="pp-edu" class="text-base font-semibold text-[#032D42]">{{ 'Education' | t }}</h2>
+        <h2 id="pp-edu" class="text-base font-semibold text-navy">{{ 'Education' | t }}</h2>
         <ol class="mt-2 space-y-3">
           @for (item of education(); track $index) {
             <li class="flex gap-3">
               <span class="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gray-100 text-gray-500"><mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px]">school</mat-icon></span>
               <div class="min-w-0">
-                <p class="font-semibold text-[#032D42]">{{ item.school || item.degree }}
+                <p class="font-semibold text-navy">{{ item.school || item.degree }}
                   @if (item.hidden) { <span class="ml-1 rounded-full bg-gray-100 px-2 py-0.5 align-middle text-[11px] font-semibold text-gray-600">{{ 'Hidden' | t }}</span> }
                 </p>
                 @if (item.school && (item.degree || item.field)) {
@@ -127,18 +127,18 @@ interface ShownCertificate {
 
     @if (certificates().length) {
       <section class="mt-4 border-t border-gray-200 pt-3" aria-labelledby="pp-cert">
-        <h2 id="pp-cert" class="text-base font-semibold text-[#032D42]">{{ 'Zebron certificates' | t }}</h2>
+        <h2 id="pp-cert" class="text-base font-semibold text-navy">{{ 'Zebron certificates' | t }}</h2>
         <ul class="mt-2 grid gap-2 sm:grid-cols-2">
           @for (certificate of certificates(); track certificate.code) {
             <li>
-              <a [routerLink]="['/verify', certificate.code]" class="flex items-start gap-3 rounded-lg border border-gray-200 p-3 hover:border-[#007979]">
-                <mat-icon aria-hidden="true" class="shrink-0 !text-[#007979]">verified</mat-icon>
+              <a [routerLink]="['/verify', certificate.code]" class="flex items-start gap-3 rounded-lg border border-gray-200 p-3 hover:border-brand">
+                <mat-icon aria-hidden="true" class="shrink-0 !text-brand">verified</mat-icon>
                 <span class="min-w-0">
-                  <span class="block font-semibold text-[#032D42]">{{ certificate.courseTitle }}</span>
+                  <span class="block font-semibold text-navy">{{ certificate.courseTitle }}</span>
                   <span class="block text-xs text-gray-500">
                     {{ certificate.providerName }}@if (certificate.issuedAt) { · {{ formatDate(certificate.issuedAt) }} }
                   </span>
-                  <span class="mt-0.5 block text-xs font-semibold text-[#007979]">{{ 'Verified · check it' | t }}</span>
+                  <span class="mt-0.5 block text-xs font-semibold text-brand">{{ 'Verified · check it' | t }}</span>
                 </span>
               </a>
             </li>
@@ -149,38 +149,38 @@ interface ShownCertificate {
 
     @if (profile().skills.length) {
       <section class="mt-4 border-t border-gray-200 pt-3" aria-labelledby="pp-skills">
-        <h2 id="pp-skills" class="text-base font-semibold text-[#032D42]">{{ 'Skills' | t }}</h2>
+        <h2 id="pp-skills" class="text-base font-semibold text-navy">{{ 'Skills' | t }}</h2>
         <!-- Endorsements (network plan 1e): the count, who, and Endorse for other members. -->
         <ul class="mt-2 flex flex-wrap gap-2">
           @for (skill of profile().skills; track skill) {
-            <li class="inline-flex items-center overflow-hidden rounded-full bg-[#E5F4F4] text-sm font-semibold text-[#032D42]">
+            <li class="inline-flex items-center overflow-hidden rounded-full bg-brand-soft text-sm font-semibold text-navy">
               <span class="py-1 pl-3" [class.pr-3]="!countOf(skill) && !canEndorse()">{{ skill }}</span>
               @if (countOf(skill)) {
-                <button type="button" class="ml-1.5 rounded-full bg-white/70 px-1.5 text-xs font-bold text-[#007979] hover:bg-white"
+                <button type="button" class="ml-1.5 rounded-full bg-white/70 px-1.5 text-xs font-bold text-brand hover:bg-white"
                   [class.mr-2]="!canEndorse()"
                   [attr.aria-expanded]="shownSkill() === skill"
                   [attr.aria-label]="(countOf(skill) === 1 ? '{n} endorsement for {skill}' : '{n} endorsements for {skill}') | t: { n: countOf(skill), skill: skill }"
                   (click)="shownSkill.set(shownSkill() === skill ? null : skill)">{{ countOf(skill) }}</button>
               }
               @if (canEndorse()) {
-                <button type="button" class="ml-1.5 flex h-full items-center border-l border-[#C9E5E5] px-2 py-1 hover:bg-[#D3ECEC] disabled:opacity-50"
+                <button type="button" class="ml-1.5 flex h-full items-center border-l border-brand-line px-2 py-1 hover:bg-brand-soft disabled:opacity-50"
                   [disabled]="saving()"
                   [attr.aria-pressed]="endorsedByMe(skill)"
                   [attr.aria-label]="(endorsedByMe(skill) ? 'Take back your endorsement of {skill}' : 'Endorse {skill}') | t: { skill: skill }"
                   [title]="(endorsedByMe(skill) ? 'Endorsed' : 'Endorse') | t"
                   (click)="toggleEndorsement(skill)">
-                  <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-base" [class]="endorsedByMe(skill) ? 'text-[#007979]' : ''">{{ endorsedByMe(skill) ? 'check_circle' : 'add' }}</mat-icon>
+                  <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-base" [class]="endorsedByMe(skill) ? 'text-brand' : ''">{{ endorsedByMe(skill) ? 'check_circle' : 'add' }}</mat-icon>
                 </button>
               }
             </li>
           }
         </ul>
         @if (shownSkill(); as skill) {
-          <div class="mt-2 rounded-xl bg-[#F6FAFA] px-3 py-2 text-sm">
-            <p class="font-semibold text-[#032D42]">{{ 'Endorsed for {skill} by' | t: { skill: skill } }}</p>
+          <div class="mt-2 rounded-xl bg-canvas px-3 py-2 text-sm">
+            <p class="font-semibold text-navy">{{ 'Endorsed for {skill} by' | t: { skill: skill } }}</p>
             <ul class="mt-1 flex flex-wrap gap-x-3 gap-y-1">
               @for (person of endorsersOf(skill); track person.endorserId) {
-                <li><a class="text-[#007979] hover:underline" [routerLink]="['/community/users', person.endorserId]">{{ person.displayName }}</a></li>
+                <li><a class="text-brand hover:underline" [routerLink]="['/community/users', person.endorserId]">{{ person.displayName }}</a></li>
               }
             </ul>
           </div>
@@ -193,10 +193,10 @@ interface ShownCertificate {
 
     @if (profile().languages.length) {
       <section class="mt-4 border-t border-gray-200 pt-3" aria-labelledby="pp-lang">
-        <h2 id="pp-lang" class="text-base font-semibold text-[#032D42]">{{ 'Languages' | t }}</h2>
+        <h2 id="pp-lang" class="text-base font-semibold text-navy">{{ 'Languages' | t }}</h2>
         <ul class="mt-2 flex flex-wrap gap-x-5 gap-y-1">
           @for (language of profile().languages; track language.name) {
-            <li class="text-sm text-[#032D42]"><span class="font-semibold">{{ language.name }}</span><span class="text-gray-500">&nbsp;· {{ levelLabels[language.level] | t }}</span></li>
+            <li class="text-sm text-navy"><span class="font-semibold">{{ language.name }}</span><span class="text-gray-500">&nbsp;· {{ levelLabels[language.level] | t }}</span></li>
           }
         </ul>
       </section>
@@ -204,12 +204,12 @@ interface ShownCertificate {
 
     @if (profile().portfolio.length) {
       <section class="mt-4 border-t border-gray-200 pt-3" aria-labelledby="pp-portfolio">
-        <h2 id="pp-portfolio" class="text-base font-semibold text-[#032D42]">{{ 'Portfolio' | t }}</h2>
+        <h2 id="pp-portfolio" class="text-base font-semibold text-navy">{{ 'Portfolio' | t }}</h2>
         <ul class="mt-2 grid gap-2 sm:grid-cols-2">
           @for (item of profile().portfolio; track $index) {
             <li>
-              <a [href]="item.url" target="_blank" rel="noopener noreferrer nofollow ugc" class="block rounded-lg border border-gray-200 p-3 hover:border-[#007979]">
-                <span class="flex items-center gap-1 font-semibold text-[#032D42]">
+              <a [href]="item.url" target="_blank" rel="noopener noreferrer nofollow ugc" class="block rounded-lg border border-gray-200 p-3 hover:border-brand">
+                <span class="flex items-center gap-1 font-semibold text-navy">
                   {{ item.title }}<mat-icon aria-hidden="true" class="!h-4 !w-4 !text-[16px] text-gray-400">open_in_new</mat-icon>
                 </span>
                 <span class="block truncate text-xs text-gray-500">{{ host(item.url) }}</span>
@@ -223,10 +223,10 @@ interface ShownCertificate {
 
     @if (profile().interests.length) {
       <section class="mt-4 border-t border-gray-200 pt-3" aria-labelledby="pp-interests">
-        <h2 id="pp-interests" class="text-base font-semibold text-[#032D42]">{{ 'Professional interests' | t }}</h2>
+        <h2 id="pp-interests" class="text-base font-semibold text-navy">{{ 'Professional interests' | t }}</h2>
         <ul class="mt-2 flex flex-wrap gap-2">
           @for (interest of profile().interests; track interest) {
-            <li class="rounded-full bg-gray-100 px-3 py-1 text-sm text-[#032D42]">{{ interest }}</li>
+            <li class="rounded-full bg-gray-100 px-3 py-1 text-sm text-navy">{{ interest }}</li>
           }
         </ul>
       </section>

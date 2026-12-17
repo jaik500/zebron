@@ -22,7 +22,7 @@ import { ZEBRON_SOCIAL_LINKS } from '../../config/social-links';
     <footer
       class="border-t
              border-white/10
-             bg-[#032D42]
+             bg-navy
              text-white"
     >
       <!-- =====================================================
@@ -48,7 +48,7 @@ import { ZEBRON_SOCIAL_LINKS } from '../../config/social-links';
               <span class="text-base font-bold tracking-tight">Zebron</span>
             </a>
             <span class="flex items-center gap-3">
-              <a [href]="social.facebook" target="_blank" rel="noopener noreferrer" class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-white/10 text-white/85 hover:bg-[#1877f2] hover:text-white" aria-label="Zebron on Facebook (opens Facebook)" title="Zebron on Facebook">
+              <a [href]="social.facebook" target="_blank" rel="noopener noreferrer" class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-always-white/10 text-white/85 hover:bg-[#1877f2] hover:text-white" aria-label="Zebron on Facebook (opens Facebook)" title="Zebron on Facebook">
                 <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8.1v3h2.5V21h2.9z"/></svg>
               </a>
               <a routerLink="/donate" class="text-sm font-semibold text-[#7ED6D1] hover:text-white">Donate</a>
@@ -66,7 +66,7 @@ import { ZEBRON_SOCIAL_LINKS } from '../../config/social-links';
             <a routerLink="/accessibility" class="hover:text-white">Accessibility</a><span class="mx-1.5 text-white/30" aria-hidden="true">·</span>
             <a routerLink="/faq" class="hover:text-white">FAQ</a>
           </nav>
-          <p class="mt-1.5 text-xs text-white/50">
+          <p class="mt-1.5 text-xs text-white/60">
             © {{ currentYear }} Zebron
             <span class="mx-1 text-white/30" aria-hidden="true">·</span>
             <a href="mailto:support@inbound.zebron.org" class="hover:text-white">contact&#64;zebron.org</a>
@@ -156,7 +156,7 @@ import { ZEBRON_SOCIAL_LINKS } from '../../config/social-links';
           </div>
           <!-- Follow Zebron -->
           <div class="mt-4 flex items-center gap-2">
-            <a [href]="social.facebook" target="_blank" rel="noopener noreferrer" class="inline-flex h-9 items-center gap-2 rounded-full bg-white/10 pl-1 pr-3 text-sm text-white/85 transition hover:bg-[#1877f2] hover:text-white" aria-label="Follow Zebron on Facebook (opens Facebook)">
+            <a [href]="social.facebook" target="_blank" rel="noopener noreferrer" class="inline-flex h-9 items-center gap-2 rounded-full bg-always-white/10 pl-1 pr-3 text-sm text-white/85 transition hover:bg-[#1877f2] hover:text-white" aria-label="Follow Zebron on Facebook (opens Facebook)">
               <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#1877f2] text-white"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8.1v3h2.5V21h2.9z"/></svg></span>
               Facebook
             </a>
@@ -349,7 +349,7 @@ import { ZEBRON_SOCIAL_LINKS } from '../../config/social-links';
         >
           <p
             class="text-xs
-                   text-white/50"
+                   text-white/60"
           >
             © {{ currentYear }} Zebron. All rights reserved.
             <!-- Country of the visitor's IP address (src/server/ip-country.ts): DB-IP Lite, CC BY 4.0. -->
@@ -361,7 +361,7 @@ import { ZEBRON_SOCIAL_LINKS } from '../../config/social-links';
             routerLink="/"
             class="text-xs
                    font-medium
-                   text-white/50
+                   text-white/60
                    transition
                    hover:text-white"
           >

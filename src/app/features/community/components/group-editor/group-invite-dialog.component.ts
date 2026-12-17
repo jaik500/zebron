@@ -30,10 +30,10 @@ export interface GroupInviteData {
   imports: [FormsModule, MatDialogModule, MatButtonModule, MatIconModule, MatProgressSpinnerModule, TranslatePipe],
   template: `
     <h2 mat-dialog-title>{{ 'Invite to {name}' | t: { name: data.group.name } }}</h2>
-    <div mat-dialog-content class="grid gap-4 text-sm text-[#32505A]">
+    <div mat-dialog-content class="grid gap-4 text-sm text-ink">
       @if (canShareLink) {
         <section class="grid gap-2">
-          <h3 class="font-semibold text-[#032D42]">{{ 'Share a link' | t }}</h3>
+          <h3 class="font-semibold text-navy">{{ 'Share a link' | t }}</h3>
           <p>{{ (isPrivate ? 'Anyone with this link joins the group at once. Share it only with people you want in.' : 'Anyone with this link can open the group and join.') | t }}</p>
           @if (loadingLink()) {
             <mat-spinner diameter="24" />
@@ -56,7 +56,7 @@ export interface GroupInviteData {
 
       @if (canShareLink) {
         <section class="grid gap-2">
-          <h3 class="font-semibold text-[#032D42]">{{ 'Invite connections' | t }}</h3>
+          <h3 class="font-semibold text-navy">{{ 'Invite connections' | t }}</h3>
           @if (!connections.connectionsLoaded()) {
             <mat-spinner diameter="24" />
           } @else if (!connections.connections().length) {
@@ -69,11 +69,11 @@ export interface GroupInviteData {
                 <li>
                   <label class="flex cursor-pointer items-center gap-3 border-b border-slate-100 px-3 py-2 last:border-b-0">
                     <input type="checkbox" [checked]="chosen().has(connection.other.id)" (change)="toggle(connection.other.id)" />
-                    <span class="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#007979] text-xs font-bold text-white">
+                    <span class="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand text-xs font-bold text-white">
                       @if (connection.other.photoUrl) { <img [src]="connection.other.photoUrl" alt="" class="h-full w-full object-cover" /> } @else { {{ connection.other.displayName.slice(0, 1) }} }
                     </span>
                     <span class="min-w-0 flex-1">
-                      <span class="block truncate font-medium text-[#032D42]">{{ connection.other.displayName }}</span>
+                      <span class="block truncate font-medium text-navy">{{ connection.other.displayName }}</span>
                       <span class="block truncate text-xs text-slate-500">{{ connection.other.headline }}</span>
                     </span>
                   </label>

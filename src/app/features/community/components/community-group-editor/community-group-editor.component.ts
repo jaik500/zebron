@@ -29,17 +29,17 @@ const DEFAULT_RULES = [
   template: `
     <h2 mat-dialog-title>{{ (editing ? 'Edit community' : 'New community') | t }}</h2>
     <form mat-dialog-content class="grid gap-4 !pt-2" (ngSubmit)="save()" id="community-group-form">
-      <label class="grid gap-1 text-sm font-medium text-[#032D42]">
+      <label class="grid gap-1 text-sm font-medium text-navy">
         {{ 'Name' | t }}
         <input class="zb-field" name="name" required [maxlength]="limits.name" [(ngModel)]="form.name" />
       </label>
-      <label class="grid gap-1 text-sm font-medium text-[#032D42]">
+      <label class="grid gap-1 text-sm font-medium text-navy">
         {{ 'Description' | t }}
         <textarea class="zb-field min-h-24" name="description" [maxlength]="limits.description" [(ngModel)]="form.description"
           [placeholder]="'Who it is for and what members share.' | t"></textarea>
       </label>
       <div class="grid gap-4 sm:grid-cols-2">
-        <label class="grid gap-1 text-sm font-medium text-[#032D42]">
+        <label class="grid gap-1 text-sm font-medium text-navy">
           {{ 'Country' | t }}
           <select class="zb-field" name="country" [(ngModel)]="form.country">
             <option value="">{{ 'Every country' | t }}</option>
@@ -48,13 +48,13 @@ const DEFAULT_RULES = [
             }
           </select>
         </label>
-        <label class="grid gap-1 text-sm font-medium text-[#032D42]">
+        <label class="grid gap-1 text-sm font-medium text-navy">
           {{ 'City (optional)' | t }}
           <input class="zb-field" name="city" [maxlength]="limits.city" [(ngModel)]="form.city" />
         </label>
       </div>
       <fieldset class="grid gap-2">
-        <legend class="mb-1 text-sm font-medium text-[#032D42]">{{ 'Who can join' | t }}</legend>
+        <legend class="mb-1 text-sm font-medium text-navy">{{ 'Who can join' | t }}</legend>
         <label class="flex items-start gap-2 text-sm">
           <input type="radio" name="visibility" value="public" [(ngModel)]="form.visibility" class="mt-1" />
           <span><strong>{{ 'Anyone' | t }}</strong> · {{ 'members join at once.' | t }}</span>
@@ -64,7 +64,7 @@ const DEFAULT_RULES = [
           <span><strong>{{ 'With approval' | t }}</strong> · {{ 'a moderator approves each request.' | t }}</span>
         </label>
       </fieldset>
-      <label class="grid gap-1 text-sm font-medium text-[#032D42]">
+      <label class="grid gap-1 text-sm font-medium text-navy">
         {{ 'Rules' | t }}
         <textarea class="zb-field min-h-28" name="rules" [maxlength]="limits.rules" [(ngModel)]="form.rules"></textarea>
         <span class="text-xs font-normal text-slate-500">{{ 'One rule per line.' | t }}</span>
@@ -87,8 +87,8 @@ const DEFAULT_RULES = [
     </div>
   `,
   styles: `
-    .zb-field { width: 100%; border: 1px solid #cbd5e1; border-radius: 10px; padding: 8px 10px; font-weight: 400; background: #fff; }
-    .zb-field:focus { outline: 2px solid #007979; outline-offset: 0; border-color: #007979; }
+    .zb-field { width: 100%; border: 1px solid var(--color-brand-line); border-radius: 10px; padding: 8px 10px; font-weight: 400; background: var(--color-card); }
+    .zb-field:focus { outline: 2px solid var(--border-color-brand); outline-offset: 0; border-color: var(--border-color-brand); }
   `,
 })
 export class CommunityGroupEditorComponent {

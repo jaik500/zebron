@@ -38,13 +38,13 @@ import { connectionErrorMessage } from '../../services/connection.service';
     @if (loaded() && (groups.shown.length || own() || connected() || mine())) {
       <section id="recommendations" class="mt-4 border-t border-gray-200 pt-3" aria-labelledby="pp-recommendations" data-testid="profile-recommendations">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 id="pp-recommendations" class="text-base font-semibold text-[#032D42]">
+          <h2 id="pp-recommendations" class="text-base font-semibold text-navy">
             {{ 'Recommendations' | t }}
             @if (groups.shown.length) {<span class="ml-1 text-sm font-normal text-gray-500">{{ groups.shown.length }}</span>}
           </h2>
           @if (connected() && !own() && !editing()) {
             <button type="button" (click)="startWriting()" data-testid="recommend-write"
-              class="inline-flex items-center gap-1.5 rounded-lg border border-[#B8D1D3] px-3 py-1.5 text-sm font-semibold text-[#007979] hover:bg-[#E5F4F4]">
+              class="inline-flex items-center gap-1.5 rounded-lg border border-brand-line px-3 py-1.5 text-sm font-semibold text-brand hover:bg-brand-soft">
               <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-[16px]">{{ mine() ? 'edit' : 'rate_review' }}</mat-icon>
               {{ (mine() ? 'Edit your recommendation' : 'Write a recommendation') | t }}
             </button>
@@ -54,7 +54,7 @@ import { connectionErrorMessage } from '../../services/connection.service';
         <!-- The viewer's own recommendation, when not shown yet. -->
         @if (!own() && mine(); as written) {
           @if (written.status !== 'shown' && !editing()) {
-            <p class="mt-2 rounded-lg bg-[#F2FAFA] px-3 py-2 text-sm text-[#475D66]">
+            <p class="mt-2 rounded-lg bg-brand-faint px-3 py-2 text-sm text-ink-soft">
               {{ (written.status === 'pending' ? 'Your recommendation is waiting for {name} to accept it.' : 'Your recommendation is not shown on this profile.') | t: { name: name() } }}
               <button type="button" class="ml-1 font-semibold text-rose-700 hover:underline" (click)="confirmDelete(written)">{{ 'Delete' | t }}</button>
             </p>
@@ -62,33 +62,33 @@ import { connectionErrorMessage } from '../../services/connection.service';
         }
 
         @if (editing()) {
-          <form class="mt-3 rounded-xl border border-[#D6E6E7] bg-white p-3 sm:p-4" (ngSubmit)="send()" data-testid="recommend-form">
-            <label class="block text-sm font-semibold text-[#032D42]" for="rec-relationship">{{ 'How do you know {name}?' | t: { name: name() } }}</label>
+          <form class="mt-3 rounded-xl border border-brand-line-soft bg-white p-3 sm:p-4" (ngSubmit)="send()" data-testid="recommend-form">
+            <label class="block text-sm font-semibold text-navy" for="rec-relationship">{{ 'How do you know {name}?' | t: { name: name() } }}</label>
             <select id="rec-relationship" name="relationship" [(ngModel)]="relationship" required
-              class="mt-1 h-10 w-full rounded-lg border border-[#B8D1D3] bg-white px-3 text-sm text-[#032D42] focus:border-[#007979] focus:outline-none">
+              class="mt-1 h-10 w-full rounded-lg border border-brand-line bg-white px-3 text-sm text-navy focus:border-brand focus:outline-none">
               <option value="" disabled>{{ 'Choose' | t }}</option>
               @for (option of relationships; track option.value) {
                 <option [value]="option.value">{{ option.choice | t }}</option>
               }
             </select>
-            <label class="mt-3 block text-sm font-semibold text-[#032D42]" for="rec-text">{{ 'Your recommendation' | t }}</label>
+            <label class="mt-3 block text-sm font-semibold text-navy" for="rec-text">{{ 'Your recommendation' | t }}</label>
             <textarea id="rec-text" name="text" rows="6" [maxlength]="max" [(ngModel)]="text" required
-              class="mt-1 w-full rounded-lg border border-[#B8D1D3] p-3 text-sm text-[#032D42] focus:border-[#007979] focus:outline-none"
+              class="mt-1 w-full rounded-lg border border-brand-line p-3 text-sm text-navy focus:border-brand focus:outline-none"
               [placeholder]="'What is it like to work or study with them? What are they good at?' | t"></textarea>
             <div class="mt-1 flex flex-wrap items-center justify-between gap-2 text-xs text-gray-500">
               <span>{{ '{name} must accept it before it shows on their profile.' | t: { name: name() } }}</span>
               <span [class.text-rose-700]="text.trim().length > max">{{ text.trim().length }} / {{ max }}</span>
             </div>
             <div class="mt-3 flex justify-end gap-2">
-              <button type="button" class="h-9 rounded-xl px-3 text-sm font-semibold text-[#475D66] hover:bg-[#F1F6F6]" (click)="editing.set(false)">{{ 'Cancel' | t }}</button>
+              <button type="button" class="h-9 rounded-xl px-3 text-sm font-semibold text-ink-soft hover:bg-canvas" (click)="editing.set(false)">{{ 'Cancel' | t }}</button>
               <button type="submit" [disabled]="busy() || !relationship || text.trim().length < min" data-testid="recommend-send"
-                class="h-9 rounded-xl bg-[#032D42] px-4 text-sm font-semibold text-white hover:bg-[#04425f] disabled:opacity-50">{{ 'Send' | t }}</button>
+                class="h-9 rounded-xl bg-navy px-4 text-sm font-semibold text-white hover:bg-navy-light disabled:opacity-50">{{ 'Send' | t }}</button>
             </div>
           </form>
         }
 
         @if (own() && groups.pending.length) {
-          <h3 class="mt-3 text-xs font-semibold uppercase tracking-wide text-[#B26A00]">{{ 'Waiting for you' | t }}</h3>
+          <h3 class="mt-3 text-xs font-semibold uppercase tracking-wide text-amber-700">{{ 'Waiting for you' | t }}</h3>
           @for (item of groups.pending; track item.authorId) {
             <ng-container *ngTemplateOutlet="card; context: { $implicit: item }" />
           }
@@ -105,7 +105,7 @@ import { connectionErrorMessage } from '../../services/connection.service';
         }
 
         @if (own() && groups.hidden.length) {
-          <button type="button" class="mt-3 text-sm font-semibold text-[#007979] hover:underline" [attr.aria-expanded]="showHidden()" (click)="showHidden.set(!showHidden())">
+          <button type="button" class="mt-3 text-sm font-semibold text-brand hover:underline" [attr.aria-expanded]="showHidden()" (click)="showHidden.set(!showHidden())">
             {{ 'Hidden ({n})' | t: { n: groups.hidden.length } }}
           </button>
           @if (showHidden()) {
@@ -118,9 +118,9 @@ import { connectionErrorMessage } from '../../services/connection.service';
     }
 
     <ng-template #card let-item>
-      <article class="mt-3 rounded-xl border p-3" [class]="item.status === 'pending' ? 'border-[#F0D9A8] bg-[#FFF8EC]' : 'border-[#E3EEEE] bg-white'" [attr.data-testid]="'recommendation-' + item.authorId">
+      <article class="mt-3 rounded-xl border p-3" [class]="item.status === 'pending' ? 'border-amber-200 bg-amber-50' : 'border-brand-line-soft bg-white'" [attr.data-testid]="'recommendation-' + item.authorId">
         <div class="flex items-start gap-3">
-          <a [routerLink]="['/community/users', item.authorId]" class="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#E5F4F4] text-sm font-semibold text-[#007979]">
+          <a [routerLink]="['/community/users', item.authorId]" class="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand-soft text-sm font-semibold text-brand">
             @if (item.authorPhotoUrl) {
               <img [src]="item.authorPhotoUrl" alt="" loading="lazy" class="h-full w-full object-cover" />
             } @else {
@@ -128,19 +128,19 @@ import { connectionErrorMessage } from '../../services/connection.service';
             }
           </a>
           <div class="min-w-0 flex-1">
-            <a [routerLink]="['/community/users', item.authorId]" class="font-semibold text-[#032D42] hover:text-[#007979]">{{ item.authorName }}</a>
-            @if (item.authorHeadline) {<p class="truncate text-xs text-[#475D66]">{{ item.authorHeadline }}</p>}
+            <a [routerLink]="['/community/users', item.authorId]" class="font-semibold text-navy hover:text-brand">{{ item.authorName }}</a>
+            @if (item.authorHeadline) {<p class="truncate text-xs text-ink-soft">{{ item.authorHeadline }}</p>}
             @if (line(item); as relation) {<p class="text-xs text-gray-500">{{ relation | t: { name: name() } }}</p>}
           </div>
           @if (own()) {
             @if (item.status === 'pending') {
               <div class="flex shrink-0 gap-1">
-                <button type="button" [disabled]="busy()" (click)="confirmDelete(item)" class="h-8 rounded-lg px-2 text-xs font-semibold text-[#475D66] hover:bg-white">{{ 'Delete' | t }}</button>
+                <button type="button" [disabled]="busy()" (click)="confirmDelete(item)" class="h-8 rounded-lg px-2 text-xs font-semibold text-ink-soft hover:bg-white">{{ 'Delete' | t }}</button>
                 <button type="button" [disabled]="busy()" (click)="decide('accept', item)" [attr.data-testid]="'recommendation-accept-' + item.authorId"
-                  class="h-8 rounded-lg bg-[#032D42] px-3 text-xs font-semibold text-white hover:bg-[#04425f]">{{ 'Accept' | t }}</button>
+                  class="h-8 rounded-lg bg-navy px-3 text-xs font-semibold text-white hover:bg-navy-light">{{ 'Accept' | t }}</button>
               </div>
             } @else {
-              <button type="button" [matMenuTriggerFor]="menu" [attr.aria-label]="'More options' | t" class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-[#475D66] hover:bg-[#F1F6F6]">
+              <button type="button" [matMenuTriggerFor]="menu" [attr.aria-label]="'More options' | t" class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-ink-soft hover:bg-canvas">
                 <mat-icon aria-hidden="true">more_vert</mat-icon>
               </button>
               <mat-menu #menu="matMenu" xPosition="before">
@@ -154,7 +154,7 @@ import { connectionErrorMessage } from '../../services/connection.service';
             }
           }
         </div>
-        <p class="mt-2 whitespace-pre-line text-sm text-[#1F3A44]">{{ item.text }}</p>
+        <p class="mt-2 whitespace-pre-line text-sm text-ink">{{ item.text }}</p>
       </article>
     </ng-template>
   `,

@@ -32,7 +32,7 @@ import { CommunityScopeService } from '../../services/community-scope.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="min-h-screen bg-gray-50 pt-16">
-      <header class="border-b border-white/10 bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f]">
+      <header class="border-b border-white/10 bg-gradient-to-r from-brand via-brand-via to-brand-end">
         <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
           <div>
             <h1 class="text-2xl font-bold text-white">Moderation</h1>
@@ -68,7 +68,7 @@ import { CommunityScopeService } from '../../services/community-scope.service';
                 <li class="px-5 py-4">
                   <div class="flex flex-wrap items-start justify-between gap-3">
                     <div class="min-w-0">
-                      <a class="font-semibold text-gray-900 hover:text-[#007979]" [routerLink]="postRoute(report.postId)">
+                      <a class="font-semibold text-gray-900 hover:text-brand" [routerLink]="postRoute(report.postId)">
                         {{ report.postTitle || 'Post' }}
                       </a>
                       <p class="mt-0.5 text-xs text-gray-500">
@@ -112,7 +112,7 @@ import { CommunityScopeService } from '../../services/community-scope.service';
               @for (post of hidden(); track post.id) {
                 <li class="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
                   <div class="min-w-0">
-                    <a class="font-semibold text-gray-900 hover:text-[#007979]" [routerLink]="postRoute(post.id)">{{ post.title }}</a>
+                    <a class="font-semibold text-gray-900 hover:text-brand" [routerLink]="postRoute(post.id)">{{ post.title }}</a>
                     <p class="mt-0.5 text-xs text-gray-500">
                       by {{ post.author.displayName }}
                       @if (post.moderationReason) {

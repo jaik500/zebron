@@ -52,10 +52,10 @@ import {
       <!-- Phones: no page title, so the whole chat (and the message box) fits the screen. -->
       <!-- Larger screens: a compact teal title bar. -->
       <header
-        class="mb-2 flex items-center gap-3 rounded-xl bg-[#007979] px-3 py-2 max-md:hidden"
+        class="mb-2 flex items-center gap-3 rounded-xl bg-brand px-3 py-2 max-md:hidden"
       >
         <div
-          class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/15 text-white"
+          class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-always-white/15 text-white"
           aria-hidden="true"
         >
           <mat-icon class="!h-5 !w-5 !text-[20px]">
@@ -71,7 +71,7 @@ import {
           </h1>
 
           <p
-            class="truncate text-sm text-white/80"
+            class="truncate text-sm text-white"
           >
             {{ organizationScope ? 'Connect privately with members of your organization.' : 'Connect privately with members of the Zebron community.' }}
           </p>
@@ -84,10 +84,10 @@ import {
            Desktop keeps the existing two-column layout.
            ====================================================== -->
       <section
-        class="hidden min-h-0 flex-1 overflow-hidden rounded-xl border bg-white shadow-sm md:grid md:grid-cols-[300px_minmax(0,1fr)]"
+        class="hidden min-h-0 flex-1 overflow-hidden rounded-xl border border-slate-300 bg-white shadow-sm md:grid md:grid-cols-[300px_minmax(0,1fr)]"
       >
         <aside
-          class="min-h-0 border-r"
+          class="min-h-0 border-r border-slate-300"
         >
           <app-chat-list class="block h-full min-h-0" />
         </aside>

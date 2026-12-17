@@ -79,7 +79,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
     @if (!open()) {
       <button
         type="button"
-        class="fixed bottom-[calc(1.25rem+var(--zb-app-nav-offset,0px))] right-5 z-40 flex h-14 min-w-14 items-center justify-center gap-2 rounded-full bg-gradient-to-br from-[#00857f] to-[#005f66] text-white shadow-lg transition-all duration-300 hover:brightness-110 sm:pl-4 sm:pr-5 focus:outline-none focus:ring-4 focus:ring-[#007979]/30"
+        class="fixed bottom-[calc(1.25rem+var(--zb-app-nav-offset,0px))] right-5 z-40 flex h-14 min-w-14 items-center justify-center gap-2 rounded-full bg-gradient-to-br from-brand to-brand-dark text-white shadow-lg transition-all duration-300 hover:brightness-110 sm:pl-4 sm:pr-5 focus:outline-none focus:ring-4 focus:ring-brand/30"
         [attr.aria-label]="'Open the Zebron help assistant' | t"
         (click)="open.set(true)"
       >
@@ -93,7 +93,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
         [attr.aria-label]="'Zebron help assistant' | t"
       >
         <!-- Header -->
-        <header class="flex items-center justify-between gap-2 bg-gradient-to-r from-[#032D42] to-[#007979] px-4 py-3 text-white">
+        <header class="flex items-center justify-between gap-2 bg-gradient-to-r from-navy to-brand px-4 py-3 text-white">
           <app-assistant-icon class="h-9 w-9" />
           <div class="min-w-0 flex-1">
             <p class="font-semibold">{{ customName() ?? ('Zebron Assistant' | t) }}</p>
@@ -123,7 +123,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
               }
               <div class="mt-3 flex flex-wrap gap-2">
                 @for (suggestion of suggestions(); track suggestion) {
-                  <button type="button" class="rounded-full border border-gray-200 px-3 py-1 text-xs text-gray-700 hover:border-[#007979] hover:text-[#007979]" (click)="ask(suggestion)">
+                  <button type="button" class="rounded-full border border-gray-200 px-3 py-1 text-xs text-gray-700 hover:border-brand hover:text-brand" (click)="ask(suggestion)">
                     {{ suggestion | t }}
                   </button>
                 }
@@ -134,7 +134,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
           @for (message of messages(); track $index; let messageIndex = $index) {
             @if (message.role === 'user') {
               <div class="flex justify-end">
-                <p class="max-w-[85%] whitespace-pre-wrap break-words rounded-2xl rounded-br-sm bg-[#007979] px-3 py-2 text-sm text-white">{{ message.text }}</p>
+                <p class="max-w-[85%] whitespace-pre-wrap break-words rounded-2xl rounded-br-sm bg-brand px-3 py-2 text-sm text-white">{{ message.text }}</p>
               </div>
             } @else {
               <div class="max-w-[95%] rounded-2xl rounded-bl-sm bg-white px-3 py-2 text-sm text-gray-800 shadow-sm">
@@ -145,7 +145,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
                     <ul class="mt-2 space-y-2" [attr.aria-label]="'Suggested places and openings' | t">
                       @for (citation of cards; track citation.id) {
                         <li class="rounded-xl border border-gray-200 bg-gray-50 p-2.5">
-                          <a [routerLink]="citation.link" (click)="open.set(false)" class="block text-sm font-semibold leading-snug text-[#032D42] hover:text-[#007979] hover:underline">
+                          <a [routerLink]="citation.link" (click)="open.set(false)" class="block text-sm font-semibold leading-snug text-navy hover:text-brand hover:underline">
                             {{ citation.title }}
                           </a>
                           @if (citation.card!.place || citation.card!.badges.length) {
@@ -154,27 +154,27 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
                                 <span class="inline-flex items-center gap-0.5"><mat-icon class="!h-3.5 !w-3.5 !text-sm" aria-hidden="true">place</mat-icon>{{ citation.card!.place }}</span>
                               }
                               @for (badge of citation.card!.badges; track badge) {
-                                <span class="rounded-full bg-[#E5F4F4] px-1.5 py-px font-semibold text-[#007979]">{{ badge | t }}</span>
+                                <span class="rounded-full bg-brand-soft px-1.5 py-px font-semibold text-brand">{{ badge | t }}</span>
                               }
                             </p>
                           }
                           <div class="mt-2 flex flex-wrap gap-1.5">
                             @if (citation.card!.phone) {
-                              <a [href]="'tel:' + citation.card!.phone" class="inline-flex items-center gap-1 rounded-lg bg-[#007979] px-2.5 py-1 text-xs font-semibold text-white hover:bg-teal-700">
+                              <a [href]="'tel:' + citation.card!.phone" class="inline-flex items-center gap-1 rounded-lg bg-brand px-2.5 py-1 text-xs font-semibold text-white hover:bg-teal-700">
                                 <mat-icon class="!h-4 !w-4 !text-base" aria-hidden="true">call</mat-icon>{{ 'Call' | t }}
                               </a>
                             }
                             @if (citation.card!.mapsQuery) {
-                              <a [href]="directions(citation.card!.mapsQuery)" target="_blank" rel="noopener" class="inline-flex items-center gap-1 rounded-lg border border-[#007979]/30 bg-white px-2.5 py-1 text-xs font-semibold text-[#007979] hover:bg-teal-50">
+                              <a [href]="directions(citation.card!.mapsQuery)" target="_blank" rel="noopener" class="inline-flex items-center gap-1 rounded-lg border border-brand/30 bg-white px-2.5 py-1 text-xs font-semibold text-brand hover:bg-teal-50">
                                 <mat-icon class="!h-4 !w-4 !text-base" aria-hidden="true">directions</mat-icon>{{ 'Directions' | t }}
                               </a>
                             }
                             @if (citation.card!.applyUrl) {
-                              <a [href]="citation.card!.applyUrl" target="_blank" rel="noopener" class="inline-flex items-center gap-1 rounded-lg border border-[#007979]/30 bg-white px-2.5 py-1 text-xs font-semibold text-[#007979] hover:bg-teal-50">
+                              <a [href]="citation.card!.applyUrl" target="_blank" rel="noopener" class="inline-flex items-center gap-1 rounded-lg border border-brand/30 bg-white px-2.5 py-1 text-xs font-semibold text-brand hover:bg-teal-50">
                                 <mat-icon class="!h-4 !w-4 !text-base" aria-hidden="true">how_to_reg</mat-icon>{{ 'Apply' | t }}
                               </a>
                             } @else if (citation.card!.website) {
-                              <a [href]="citation.card!.website" target="_blank" rel="noopener" class="inline-flex items-center gap-1 rounded-lg border border-[#007979]/30 bg-white px-2.5 py-1 text-xs font-semibold text-[#007979] hover:bg-teal-50">
+                              <a [href]="citation.card!.website" target="_blank" rel="noopener" class="inline-flex items-center gap-1 rounded-lg border border-brand/30 bg-white px-2.5 py-1 text-xs font-semibold text-brand hover:bg-teal-50">
                                 <mat-icon class="!h-4 !w-4 !text-base" aria-hidden="true">language</mat-icon>{{ 'Website' | t }}
                               </a>
                             }
@@ -194,18 +194,18 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
                     <ul class="mt-1 space-y-1">
                       @for (citation of message.reply!.citations; track citation.id) {
                         <li>
-                          <button type="button" class="flex w-full items-start gap-1.5 rounded px-1 py-0.5 text-left text-xs text-[#007979] hover:bg-teal-50"
+                          <button type="button" class="flex w-full items-start gap-1.5 rounded px-1 py-0.5 text-left text-xs text-brand hover:bg-teal-50"
                             [attr.aria-expanded]="expanded() === messageIndex + ':' + citation.id"
                             (click)="toggle(messageIndex + ':' + citation.id)">
                             <span class="font-semibold">[{{ citation.number }}]</span>
                             <span class="flex-1">{{ citation.title }}</span>
-                            <span class="shrink-0 text-gray-400">{{ kindLabel(citation.kind) | t }}</span>
+                            <span class="shrink-0 text-gray-600">{{ kindLabel(citation.kind) | t }}</span>
                           </button>
                           @if (expanded() === messageIndex + ':' + citation.id) {
                             <div class="mt-1 max-h-60 overflow-y-auto rounded-lg bg-gray-50 p-2 text-xs leading-5 text-gray-700">
                               <p class="whitespace-pre-wrap">{{ citation.content || citation.excerpt }}</p>
                               @if (citation.link) {
-                                <a [routerLink]="citation.link.split('?')[0]" [queryParams]="queryOf(citation.link)" class="mt-2 inline-flex items-center gap-1 font-semibold text-[#007979] hover:underline" (click)="open.set(false)">
+                                <a [routerLink]="citation.link.split('?')[0]" [queryParams]="queryOf(citation.link)" class="mt-2 inline-flex items-center gap-1 font-semibold text-brand hover:underline" (click)="open.set(false)">
                                   {{ 'Open page' | t }}
                                   <mat-icon class="!h-3.5 !w-3.5 !text-sm">arrow_forward</mat-icon>
                                 </a>
@@ -219,14 +219,14 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
                 }
 
                 @if (message.reply?.suggestTicket) {
-                  <button type="button" class="mt-2 inline-flex items-center gap-1 rounded-lg border border-[#007979]/30 px-2.5 py-1 text-xs font-semibold text-[#007979] hover:bg-teal-50" (click)="openTicket()">
+                  <button type="button" class="mt-2 inline-flex items-center gap-1 rounded-lg border border-brand/30 px-2.5 py-1 text-xs font-semibold text-brand hover:bg-teal-50" (click)="openTicket()">
                     <mat-icon class="!h-4 !w-4 !text-base">confirmation_number</mat-icon>
                     {{ 'Still stuck? Open a support ticket' | t }}
                   </button>
                 }
 
                 @if (message.reply?.mode === 'search') {
-                  <p class="mt-2 text-[11px] text-gray-400">{{ 'Matched from Zebron.' | t }}</p>
+                  <p class="mt-2 text-[11px] text-gray-600">{{ 'Matched from Zebron.' | t }}</p>
                 }
               </div>
             }
@@ -251,7 +251,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
             #input
             rows="1"
             maxlength="1000"
-            class="max-h-28 min-h-10 flex-1 resize-none rounded-xl border border-gray-300 px-3 py-2 text-base focus:border-[#007979] focus:outline-none focus:ring-2 focus:ring-[#007979]/20 sm:text-sm"
+            class="max-h-28 min-h-10 flex-1 resize-none rounded-xl border border-gray-300 px-3 py-2 text-base focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 sm:text-sm"
             [placeholder]="'Ask a question…' | t"
             [attr.aria-label]="'Your question' | t"
             [ngModel]="draft()"
@@ -259,12 +259,12 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
             name="question"
             (keydown.enter)="onEnter($event)"
           ></textarea>
-          <button mat-icon-button type="submit" class="!bg-[#007979] !text-white" [attr.aria-label]="'Send' | t" [disabled]="thinking() || !draft().trim()">
+          <button mat-icon-button type="submit" class="!bg-brand !text-white" [attr.aria-label]="'Send' | t" [disabled]="thinking() || !draft().trim()">
             <mat-icon>send</mat-icon>
           </button>
         </form>
 
-        <p class="bg-white px-3 pb-2 text-[10px] text-gray-400">
+        <p class="bg-white px-3 pb-2 text-[10px] text-gray-600">
           {{ 'AI answers can be wrong. Check the sources, and open a ticket for anything urgent.' | t }}
         </p>
       </section>

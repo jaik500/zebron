@@ -39,7 +39,7 @@ import { PollService, Unsubscribe } from './poll.service';
         (click)="$event.stopPropagation()"
       >
         <div class="flex min-w-0 items-start gap-2">
-          <mat-icon class="mt-0.5 !h-5 !w-5 shrink-0 !text-xl !leading-none text-[#007979]" aria-hidden="true">poll</mat-icon>
+          <mat-icon class="mt-0.5 !h-5 !w-5 shrink-0 !text-xl !leading-none text-brand" aria-hidden="true">poll</mat-icon>
           <div class="min-w-0 flex-1">
             <h3 [id]="'poll-q-' + poll.id" class="break-words text-base font-semibold leading-snug text-slate-900 [overflow-wrap:anywhere]">
               {{ poll.question }}
@@ -70,11 +70,11 @@ import { PollService, Unsubscribe } from './poll.service';
             @for (option of poll.options; track option.id) {
               <button
                 type="button"
-                class="flex min-h-11 w-full min-w-0 items-center gap-3 rounded-lg border px-3 py-2 text-left text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007979]"
+                class="flex min-h-11 w-full min-w-0 items-center gap-3 rounded-lg border px-3 py-2 text-left text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                 [ngClass]="
                   selection().has(option.id)
-                    ? 'border-[#007979] bg-teal-50 font-semibold text-[#00605f]'
-                    : 'border-slate-200 bg-white text-slate-800 hover:border-[#007979]'
+                    ? 'border-brand bg-teal-50 font-semibold text-brand-dark'
+                    : 'border-slate-200 bg-white text-slate-800 hover:border-brand'
                 "
                 [attr.role]="poll.allowMultiple ? 'checkbox' : 'radio'"
                 [attr.aria-checked]="selection().has(option.id)"
@@ -85,7 +85,7 @@ import { PollService, Unsubscribe } from './poll.service';
                   class="flex h-5 w-5 shrink-0 items-center justify-center border-2"
                   [ngClass]="[
                     poll.allowMultiple ? 'rounded' : 'rounded-full',
-                    selection().has(option.id) ? 'border-[#007979] bg-[#007979] text-white' : 'border-slate-300'
+                    selection().has(option.id) ? 'border-brand bg-brand text-white' : 'border-slate-300'
                   ]"
                   aria-hidden="true"
                 >
@@ -102,7 +102,7 @@ import { PollService, Unsubscribe } from './poll.service';
             @if (signedIn()) {
               <button
                 type="button"
-                class="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#007979] px-4 text-sm font-semibold text-white hover:bg-[#006666] disabled:cursor-not-allowed disabled:opacity-50"
+                class="inline-flex h-9 items-center gap-1.5 rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-50"
                 [disabled]="busy() || selection().size === 0"
                 (click)="submit(poll)"
               >
@@ -124,7 +124,7 @@ import { PollService, Unsubscribe } from './poll.service';
               @for (option of poll.options; track option.id) {
                 <li
                   class="relative min-w-0 overflow-hidden rounded-lg border px-3 py-2 text-sm"
-                  [ngClass]="myVote().includes(option.id) ? 'border-[#007979]' : 'border-slate-200'"
+                  [ngClass]="myVote().includes(option.id) ? 'border-brand' : 'border-slate-200'"
                 >
                   <span
                     class="absolute inset-y-0 left-0 transition-[width] duration-500"
@@ -134,7 +134,7 @@ import { PollService, Unsubscribe } from './poll.service';
                   ></span>
                   <span class="relative flex min-w-0 items-center gap-2">
                     @if (myVote().includes(option.id)) {
-                      <mat-icon class="!h-4 !w-4 shrink-0 !text-base !leading-none text-[#007979]" [attr.aria-label]="'Your answer' | t">check_circle</mat-icon>
+                      <mat-icon class="!h-4 !w-4 shrink-0 !text-base !leading-none text-brand" [attr.aria-label]="'Your answer' | t">check_circle</mat-icon>
                     }
                     <span class="min-w-0 flex-1 break-words [overflow-wrap:anywhere]" [class.font-semibold]="isLeader(option.id)">{{ option.text }}</span>
                     <span class="shrink-0 tabular-nums text-slate-700">
@@ -146,7 +146,7 @@ import { PollService, Unsubscribe } from './poll.service';
               }
             </ul>
           } @else if (myVote().length) {
-            <p class="mt-3 flex items-center gap-2 rounded-lg bg-teal-50 px-3 py-2 text-sm text-[#00605f]">
+            <p class="mt-3 flex items-center gap-2 rounded-lg bg-teal-50 px-3 py-2 text-sm text-brand-dark">
               <mat-icon class="!h-[18px] !w-[18px] shrink-0 !text-[18px] !leading-none" aria-hidden="true">how_to_vote</mat-icon>
               {{ 'Thanks, your vote is in. Results appear when the host shares them.' | t }}
             </p>
@@ -155,7 +155,7 @@ import { PollService, Unsubscribe } from './poll.service';
           }
 
           @if (canChangeVote()) {
-            <button type="button" class="mt-2 text-sm font-semibold text-[#007979] hover:underline" (click)="startChange()">
+            <button type="button" class="mt-2 text-sm font-semibold text-brand hover:underline" (click)="startChange()">
               {{ 'Change vote' | t }}
             </button>
           }
@@ -205,26 +205,26 @@ import { PollService, Unsubscribe } from './poll.service';
         align-items: center;
         gap: 0.375rem;
         border-radius: 0.5rem;
-        border: 1px solid #cbd5e1;
+        border: 1px solid var(--color-brand-line);
         padding: 0 0.75rem;
         font-size: 0.875rem;
         font-weight: 600;
-        color: #334155;
+        color: var(--color-ink);
       }
       .poll-btn:hover:not(:disabled) {
-        background: #f8fafc;
+        background: var(--color-brand-faint);
       }
       .poll-btn:disabled {
         opacity: 0.5;
         cursor: not-allowed;
       }
       .poll-btn--primary {
-        border-color: #007979;
-        background: #007979;
+        border-color: var(--color-brand);
+        background: var(--color-brand);
         color: #fff;
       }
       .poll-btn--primary:hover:not(:disabled) {
-        background: #006666;
+        background: var(--color-brand-dark);
       }
     `,
   ],

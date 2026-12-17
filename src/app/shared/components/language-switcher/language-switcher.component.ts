@@ -43,7 +43,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
       [matMenuTriggerFor]="languageMenu"
       [attr.aria-label]="'Select country and language' | t"
       [title]="'Select country and language' | t"
-      class="inline-flex h-9 items-center gap-0.5 rounded-full border border-white/25 pl-2.5 pr-1.5 text-sm font-semibold text-white transition-colors hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 sm:gap-1 sm:px-2.5"
+      class="inline-flex h-9 items-center gap-0.5 rounded-full border border-white/25 pl-2.5 pr-1.5 text-sm font-semibold text-white transition-colors hover:bg-always-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 sm:gap-1 sm:px-2.5"
     >
       <!-- The globe shows from small screens up; phones get just the code, to save room. -->
       <mat-icon aria-hidden="true" class="!hidden !h-[18px] !w-[18px] !text-[18px] sm:!inline-block">language</mat-icon>
@@ -63,7 +63,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
         <mat-icon aria-hidden="true">public</mat-icon>
         <span class="flex w-full items-center gap-2">
           <span>{{ 'Country' | t }}</span>
-          <span class="ml-auto whitespace-nowrap font-semibold text-[#007979]">{{ countryName(country.country()) }}</span>
+          <span class="ml-auto whitespace-nowrap font-semibold text-brand">{{ countryName(country.country()) }}</span>
           <mat-icon aria-hidden="true" class="!m-0 text-gray-500">{{ countryOpen() ? 'expand_less' : 'expand_more' }}</mat-icon>
         </span>
       </button>
@@ -73,9 +73,9 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
             @let selected = item.code === country.country();
             <button mat-menu-item type="button" class="!pl-14" [attr.aria-current]="selected ? 'true' : null" (click)="selectCountry(item.code)">
               <span class="flex w-full items-center gap-2">
-                <span class="min-w-0 flex-1" [class]="selected ? 'font-semibold text-[#007979]' : 'text-gray-900'">{{ countryName(item.code) }}</span>
+                <span class="min-w-0 flex-1" [class]="selected ? 'font-semibold text-brand' : 'text-gray-900'">{{ countryName(item.code) }}</span>
                 @if (selected) {
-                  <mat-icon aria-hidden="true" class="!m-0 !text-[#007979]">check</mat-icon>
+                  <mat-icon aria-hidden="true" class="!m-0 !text-brand">check</mat-icon>
                 }
               </span>
             </button>
@@ -92,7 +92,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
         <mat-icon aria-hidden="true">translate</mat-icon>
         <span class="flex w-full items-center gap-2">
           <span>{{ 'Language' | t }}</span>
-          <span class="ml-auto whitespace-nowrap font-semibold text-[#007979]">{{ localization.currentLanguage().nativeName }}</span>
+          <span class="ml-auto whitespace-nowrap font-semibold text-brand">{{ localization.currentLanguage().nativeName }}</span>
           <mat-icon aria-hidden="true" class="!m-0 text-gray-500">{{ languageOpen() ? 'expand_less' : 'expand_more' }}</mat-icon>
         </span>
       </button>
@@ -102,11 +102,11 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
             @let selected = language.code === localization.language();
             <button mat-menu-item type="button" class="!pl-14" [disabled]="!language.enabled" [attr.aria-current]="selected ? 'true' : null" (click)="selectLanguage(language.code)">
               <span class="flex w-full items-center gap-2">
-                <span class="min-w-0 flex-1" [class]="selected ? 'font-semibold text-[#007979]' : 'text-gray-900'">{{ language.nativeName }}</span>
+                <span class="min-w-0 flex-1" [class]="selected ? 'font-semibold text-brand' : 'text-gray-900'">{{ language.nativeName }}</span>
                 @if (!language.enabled) {
                   <span class="rounded-full bg-gray-200 px-2 py-0.5 text-[11px] font-semibold text-gray-500">{{ 'Soon' | t }}</span>
                 } @else if (selected) {
-                  <mat-icon aria-hidden="true" class="!m-0 !text-[#007979]">check</mat-icon>
+                  <mat-icon aria-hidden="true" class="!m-0 !text-brand">check</mat-icon>
                 }
               </span>
             </button>

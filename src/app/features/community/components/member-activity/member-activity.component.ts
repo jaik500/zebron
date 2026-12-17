@@ -103,7 +103,7 @@ interface MemberCommentsPage {
           </div>
           @if (postsHasMore()) {
             <div class="mt-3 text-center">
-              <button type="button" (click)="loadPosts(false)" [disabled]="postsLoading()" class="text-sm font-semibold text-[#007979] hover:underline disabled:opacity-50">
+              <button type="button" (click)="loadPosts(false)" [disabled]="postsLoading()" class="text-sm font-semibold text-brand hover:underline disabled:opacity-50">
                 {{ postsLoading() ? 'Loading…' : 'Show more posts' }}
               </button>
             </div>
@@ -127,12 +127,12 @@ interface MemberCommentsPage {
                 <a
                   [routerLink]="['/community/post', comment.postId]"
                   [fragment]="'comment-' + comment.commentId"
-                  class="flex h-full flex-col rounded-xl border border-slate-200 bg-white px-4 py-3 transition hover:border-[#B8D1D3] hover:bg-[#F3FAFA] hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#007979]"
+                  class="flex h-full flex-col rounded-xl border border-slate-200 bg-white px-4 py-3 transition hover:border-brand-line hover:bg-brand-faint hover:shadow-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                 >
                   <span class="flex items-center gap-1.5 text-xs text-slate-500">
-                    <mat-icon class="!h-4 !w-4 !text-[16px] text-[#007979]" aria-hidden="true">{{ comment.isReply ? 'reply' : 'chat_bubble_outline' }}</mat-icon>
+                    <mat-icon class="!h-4 !w-4 !text-[16px] text-brand" aria-hidden="true">{{ comment.isReply ? 'reply' : 'chat_bubble_outline' }}</mat-icon>
                     {{ comment.isReply ? 'Replied on' : 'Commented on' }}
-                    <span class="min-w-0 truncate font-semibold text-[#032D42]">{{ comment.postTitle }}</span>
+                    <span class="min-w-0 truncate font-semibold text-navy">{{ comment.postTitle }}</span>
                   </span>
                   <span class="mt-1 line-clamp-3 block whitespace-pre-line text-sm leading-6 text-slate-700">{{ comment.content }}</span>
                   <span class="mt-auto flex items-center gap-3 pt-2 text-xs text-slate-500">
@@ -152,7 +152,7 @@ interface MemberCommentsPage {
           </ul>
           @if (commentsNext()) {
             <div class="mt-3 text-center">
-              <button type="button" (click)="loadComments(false)" [disabled]="commentsLoading()" class="text-sm font-semibold text-[#007979] hover:underline disabled:opacity-50">
+              <button type="button" (click)="loadComments(false)" [disabled]="commentsLoading()" class="text-sm font-semibold text-brand hover:underline disabled:opacity-50">
                 {{ commentsLoading() ? 'Loading…' : 'Show more comments' }}
               </button>
             </div>

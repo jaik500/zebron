@@ -148,7 +148,7 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
     <mat-sidenav-container
       class="zb-community-shell
              min-h-[calc(100vh-56px)]
-             bg-[#F6FAFA]
+             bg-canvas
              mt-14"
     >
 
@@ -176,7 +176,7 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
           <h2
             class="text-lg
                    font-semibold
-                   text-[#032D42]"
+                   text-navy"
           >
             {{ communityName() | t }}
           </h2>
@@ -186,7 +186,7 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
             mat-icon-button
             type="button"
             aria-label="Close navigation"
-            class="!text-[#032D42]"
+            class="!text-navy"
             (click)="mobileNav.close()"
           >
             <mat-icon>
@@ -224,9 +224,9 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
                  border-b
                  border-black/10
                  bg-linear-to-r
-                 from-[#00686A]
-                 via-[#007979]
-                 to-[#0A8C86]
+                 from-brand-dark
+                 via-brand
+                 to-brand
                  shadow-[0_2px_8px_rgba(3,45,66,0.18)]"
         >
 
@@ -275,7 +275,7 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
                 {{ sectionTitle() | t }}
               </p>
 
-              <p class="hidden items-center gap-1.5 text-[13px] font-medium text-white/85 sm:flex">
+              <p class="hidden items-center gap-1.5 text-[13px] font-medium text-white sm:flex">
                 <mat-icon aria-hidden="true" class="!h-4 !w-4 shrink-0 !text-[16px] text-white/70">diversity_3</mat-icon>
                 <span class="truncate">{{ 'Connect, share and grow together.' | t }}</span>
               </p>
@@ -285,7 +285,7 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
 
             <!-- "Posts from": the public feed's country (Home and Trending). -->
             <app-community-feed-country #countryPicker class="max-sm:hidden" />
-            <span aria-hidden="true" class="mx-1 hidden h-5 w-px bg-white/25 sm:block"></span>
+            <span aria-hidden="true" class="mx-1 hidden h-5 w-px bg-always-white/25 sm:block"></span>
 
 
             <!-- ====================================================
@@ -300,7 +300,7 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
               matTooltip="Messages"
               class="relative
                      !text-white
-                     hover:!bg-white/10"
+                     hover:!bg-always-white/10"
             >
 
               <mat-icon>
@@ -327,14 +327,14 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
          items-center
          justify-center
          rounded-full
-         bg-red-500
+         bg-red-600
          px-1
          text-[10px]
          font-bold
          leading-none
          text-white
          ring-2
-         ring-[#007979]"
+         ring-brand"
 >
     {{
       unreadChatCount() > 99
@@ -380,7 +380,7 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
                 >
 
                   <mat-icon
-                    class="!text-[#2A835F]"
+                    class="!text-brand-end"
                   >
                     chat
                   </mat-icon>
@@ -402,7 +402,7 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
                   <span
                     class="text-xs
                            font-medium
-                           text-[#2A835F]"
+                           text-brand-end"
                   >
                     {{
                       unreadChatCount()
@@ -456,7 +456,7 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
                   <span
                     class="mt-1
                            text-xs
-                           text-slate-400"
+                           text-slate-600"
                   >
                     Your unread conversations will appear here.
                   </span>
@@ -510,7 +510,7 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
                                justify-center
                                overflow-hidden
                                rounded-full
-                               bg-[#E5F4F4]"
+                               bg-brand-soft"
                       >
 
                         @if (
@@ -541,7 +541,7 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
                           <span
                             class="text-xs
                                    font-bold
-                                   text-[#2A835F]"
+                                   text-brand-end"
                           >
                             {{
                               getInitials(
@@ -614,7 +614,7 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
                                      items-center
                                      justify-center
                                      rounded-full
-                                     bg-red-500
+                                     bg-red-600
                                      px-1.5
                                      text-[10px]
                                      font-bold
@@ -675,7 +675,7 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
                                    whitespace-nowrap
                                    text-[10px]
                                    leading-5
-                                   text-slate-400"
+                                   text-slate-600"
                           >
                             {{
                               formatChatDate(
@@ -712,7 +712,7 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
                   class="!justify-center
                          !text-sm
                          !font-medium
-                         !text-[#2A835F]"
+                         !text-brand-end"
                   (click)="openAllMessages()"
                 >
 
@@ -738,7 +738,7 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
               routerLink="/community/people"
               [attr.aria-label]="'Find people' | t"
               [matTooltip]="'Find people' | t"
-              class="!text-white hover:!bg-white/10 max-sm:!hidden"
+              class="!text-white hover:!bg-always-white/10 max-sm:!hidden"
             >
               <mat-icon>person_search</mat-icon>
             </a>
@@ -756,11 +756,11 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
               [matMenuTriggerFor]="moreMenu"
               [attr.aria-label]="hasUnreadNotifications() ? ('More, unread notifications' | t) : ('More' | t)"
               [matTooltip]="'More' | t"
-              class="relative !text-white hover:!bg-white/10"
+              class="relative !text-white hover:!bg-always-white/10"
             >
               <mat-icon>more_vert</mat-icon>
               @if (hasUnreadNotifications()) {
-                <span aria-hidden="true" class="pointer-events-none absolute right-1.5 top-1.5 h-2.5 w-2.5 rounded-full bg-red-500 ring-2 ring-[#007979]"></span>
+                <span aria-hidden="true" class="pointer-events-none absolute right-1.5 top-1.5 h-2.5 w-2.5 rounded-full bg-red-600 ring-2 ring-brand"></span>
               }
             </button>
 
@@ -779,7 +779,7 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
                 <mat-icon>{{ hasUnreadNotifications() ? 'notifications' : 'notifications_none' }}</mat-icon>
                 <span>{{ 'Notifications' | t }}</span>
                 @if (hasUnreadNotifications()) {
-                  <span class="ml-2 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-red-500 px-1.5 text-[11px] font-bold leading-none text-white">
+                  <span class="ml-2 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-red-600 px-1.5 text-[11px] font-bold leading-none text-white">
                     {{ unreadNotificationCount() > 99 ? '99+' : unreadNotificationCount() }}
                   </span>
                 }
@@ -824,7 +824,7 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
                   (click)="countryPicker.choose(option.code)"
                   [attr.aria-current]="option.code === countryPicker.feedCountry() ? 'true' : null"
                 >
-                  <mat-icon [style.color]="option.code === countryPicker.feedCountry() ? '#007979' : null">{{ option.code === countryPicker.feedCountry() ? 'check' : (option.code ? 'flag' : 'public') }}</mat-icon>
+                  <mat-icon [style.color]="option.code === countryPicker.feedCountry() ? 'var(--text-color-brand)' : null">{{ option.code === countryPicker.feedCountry() ? 'check' : (option.code ? 'flag' : 'public') }}</mat-icon>
                   <span [class.font-semibold]="option.code === countryPicker.feedCountry()">{{ option.label }}</span>
                 </button>
               }
@@ -906,7 +906,7 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
                 class="mb-5
                        !rounded-2xl
                        !border
-                       !border-[#D6E6E7]
+                       !border-brand-line-soft
                        !bg-white
                        !shadow-none"
               >
@@ -921,13 +921,13 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
                          !px-4
                          !py-4
                          !text-left
-                         !text-[#6F8B92]
-                         hover:!bg-[#E5F4F4]"
+                         !text-ink-faint
+                         hover:!bg-brand-soft"
                   (click)="openPostComposer()"
                 >
 
                   <mat-icon
-                    class="!text-[#007979]"
+                    class="!text-brand"
                   >
                     edit
                   </mat-icon>
@@ -942,7 +942,7 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
 
 
                 <mat-divider
-                  class="!border-[#D6E6E7]"
+                  class="!border-brand-line-soft"
                 />
 
 
@@ -957,8 +957,8 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
                   <button
                     mat-button
                     type="button"
-                    class="!text-[#007979]
-                           hover:!bg-[#E5F4F4]"
+                    class="!text-brand
+                           hover:!bg-brand-soft"
                     (click)="openPostComposer({ startWith: 'photo' })"
                   >
 
@@ -974,8 +974,8 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
                   <button
                     mat-button
                     type="button"
-                    class="!text-[#007979]
-                           hover:!bg-[#E5F4F4]"
+                    class="!text-brand
+                           hover:!bg-brand-soft"
                     (click)="openPostComposer({ startWith: 'resource' })"
                   >
 
@@ -991,8 +991,8 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
                   <button
                     mat-button
                     type="button"
-                    class="!text-[#007979]
-                           hover:!bg-[#E5F4F4]"
+                    class="!text-brand
+                           hover:!bg-brand-soft"
                     (click)="openPostComposer({ withPoll: true })"
                   >
 
@@ -1027,7 +1027,7 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
 
                     <div
                       class="text-sm
-                             text-[#6F8B92]"
+                             text-ink-faint"
                     >
                       Topic
                     </div>
@@ -1036,7 +1036,7 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
                     <h2
                       class="text-xl
                              font-semibold
-                             text-[#032D42]"
+                             text-navy"
                     >
                       {{
                         store.selectedTopic()?.name
@@ -1049,8 +1049,8 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
                   <button
                     mat-button
                     type="button"
-                    class="!text-[#007979]
-                           hover:!bg-[#E5F4F4]"
+                    class="!text-brand
+                           hover:!bg-brand-soft"
                     (click)="clearTopic()"
                   >
                     Clear
@@ -1133,7 +1133,7 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
         inset-inline: 0;
         bottom: 100%;
         height: 8px;
-        background: #032d42;
+        background: var(--color-navy);
         pointer-events: none;
       }
       .zb-community-bar .mat-mdc-icon-button {
@@ -1160,7 +1160,7 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
       /* Side columns: a thin scrollbar when they scroll on their own. */
       .zb-side-column {
         scrollbar-width: thin;
-        scrollbar-color: rgb(3 45 66 / 0.18) transparent;
+        scrollbar-color: color-mix(in srgb, var(--text-color-navy) 18%, transparent) transparent;
       }
 
       /*

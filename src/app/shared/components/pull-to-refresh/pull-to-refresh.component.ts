@@ -34,7 +34,7 @@ const MAX_PULL = 110;
     @if (pwa.standalone() && (pull() > 0 || refreshing())) {
       <div class="zb-pull pointer-events-none fixed inset-x-0 z-[45] flex justify-center" [style.transform]="'translateY(' + offset() + 'px)'" aria-hidden="true">
         <span
-          class="flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#007979] shadow-[0_2px_10px_rgb(0_0_0/0.25)]"
+          class="flex h-10 w-10 items-center justify-center rounded-full bg-white text-brand shadow-[0_2px_10px_rgb(0_0_0/0.25)]"
           [style.opacity]="refreshing() ? 1 : 0.4 + progress() * 0.6"
         >
           <mat-icon [class.zb-pull__spin]="refreshing()" [style.transform]="refreshing() ? null : 'rotate(' + progress() * 270 + 'deg)'">refresh</mat-icon>

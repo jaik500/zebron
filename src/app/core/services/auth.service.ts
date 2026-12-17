@@ -24,6 +24,8 @@ import { AuditService } from './audit.service';
 import { LoggerService } from './logger.service';
 import { CountryService } from '../country/country.service';
 import { CountryCode, isCountryCode } from '../country/country';
+import { AppearanceService } from '../appearance/appearance.service';
+import { Appearance, cleanAppearance } from '../appearance/appearance';
 
 /** Wait after sign-out before reloading (see protectOfflineData). */
 const SIGN_OUT_RELOAD_DELAY_MS = 400;
@@ -56,6 +58,9 @@ export class AuthService {
   /** The visitor's country (CountryService never injects AuthService). */
   private readonly country =
     inject(CountryService);
+
+  /** Light or dark mode and color (AppearanceService never injects AuthService). */
+  private readonly appearance = inject(AppearanceService);
 
   // ============================================================
   // AUTHENTICATION STATE
@@ -216,6 +221,13 @@ export class AuthService {
         this.country.useProfileCountry(user.country);
       } else if (this.country.chosen()) {
         void this.saveCountry(this.country.country());
+      }
+
+      // The same for light or dark mode and color.
+      if (user.appearance) {
+        this.appearance.useAccountChoice(user.appearance);
+      } else if (this.appearance.chosen()) {
+        void this.saveAppearance(this.appearance.choice());
       }
 
       // Ensure this signed-in user's public Community profile exists.
@@ -908,6 +920,20 @@ export class AuthService {
       if (latest?.id === uid) this.currentUser.set({ ...latest, [field]: before });
       this.logger.warn('AuthService', 'Could not save what is hidden from the feed.', { userId: uid, field, reason: error instanceof Error ? error.message : String(error) });
       return false;
+    }
+  }
+
+  /** Light or dark mode and color, kept on the account. Signed out: only the device keeps it. */
+  async saveAppearance(choice: Appearance): Promise<void> {
+    const uid = this.authenticatedUser()?.uid;
+    if (!uid) return;
+    const appearance = cleanAppearance(choice);
+    try {
+      await updateDoc(doc(firestore, 'users', uid), { appearance });
+      const user = this.currentUser();
+      if (user?.id === uid) this.currentUser.set({ ...user, appearance });
+    } catch (error) {
+      this.logger.warn('AuthService', 'Could not save the appearance on the profile.', { userId: uid, reason: error instanceof Error ? error.message : String(error) });
     }
   }
 

@@ -29,12 +29,12 @@ export interface ForwardMessageDialogData {
   imports: [FormsModule, MatButtonModule, MatCheckboxModule, MatDialogModule, MatIconModule],
   template: `
     <h2 mat-dialog-title class="!flex items-center gap-2">
-      <mat-icon class="text-[#007979]" aria-hidden="true">shortcut</mat-icon>
+      <mat-icon class="text-brand" aria-hidden="true">shortcut</mat-icon>
       Forward message
     </h2>
 
     <mat-dialog-content class="!pt-1">
-      <p class="mb-3 line-clamp-2 rounded-lg bg-[#E8F4F4] px-3 py-2 text-sm text-slate-700">{{ data.preview }}</p>
+      <p class="mb-3 line-clamp-2 rounded-lg bg-brand-soft px-3 py-2 text-sm text-slate-700">{{ data.preview }}</p>
 
       <label class="relative block">
         <span class="sr-only">Search your conversations</span>
@@ -45,7 +45,7 @@ export interface ForwardMessageDialogData {
           (ngModelChange)="search.set($event)"
           placeholder="Search your conversations"
           autocomplete="off"
-          class="h-10 w-full rounded-lg border border-slate-300 pl-9 pr-3 text-sm outline-none focus:border-[#007979] focus:ring-2 focus:ring-[#007979]/20"
+          class="h-10 w-full rounded-lg border border-slate-300 pl-9 pr-3 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
           cdkFocusInitial
         />
       </label>

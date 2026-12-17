@@ -20,9 +20,9 @@ import { RESOURCE_KIND_ICONS, RESOURCE_KIND_LABELS, isZebronPath, linkHost } fro
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgTemplateOutlet, RouterLink, MatIconModule],
   template: `
-    <div class="flex min-w-0 items-stretch overflow-hidden rounded-xl border border-[#087F80]/25 bg-[#F3FAFA]">
+    <div class="flex min-w-0 items-stretch overflow-hidden rounded-xl border border-brand/25 bg-brand-faint">
       @if (internal()) {
-        <a [routerLink]="resource().url" class="flex min-w-0 flex-1 items-start gap-3 p-3 hover:bg-[#E5F4F4] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#087F80]">
+        <a [routerLink]="resource().url" class="flex min-w-0 flex-1 items-start gap-3 p-3 hover:bg-brand-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand">
           <ng-container *ngTemplateOutlet="body" />
         </a>
       } @else {
@@ -30,7 +30,7 @@ import { RESOURCE_KIND_ICONS, RESOURCE_KIND_LABELS, isZebronPath, linkHost } fro
           [href]="resource().url"
           target="_blank"
           rel="noopener noreferrer nofollow ugc"
-          class="flex min-w-0 flex-1 items-start gap-3 p-3 hover:bg-[#E5F4F4] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#087F80]"
+          class="flex min-w-0 flex-1 items-start gap-3 p-3 hover:bg-brand-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand"
         >
           <ng-container *ngTemplateOutlet="body" />
         </a>
@@ -39,7 +39,7 @@ import { RESOURCE_KIND_ICONS, RESOURCE_KIND_LABELS, isZebronPath, linkHost } fro
         <button
           type="button"
           (click)="remove.emit()"
-          class="shrink-0 border-l border-[#087F80]/15 px-3 text-slate-500 hover:bg-rose-50 hover:text-rose-700"
+          class="shrink-0 border-l border-brand/15 px-3 text-slate-500 hover:bg-rose-50 hover:text-rose-700"
           aria-label="Remove resource"
           title="Remove resource"
         >
@@ -49,11 +49,11 @@ import { RESOURCE_KIND_ICONS, RESOURCE_KIND_LABELS, isZebronPath, linkHost } fro
     </div>
 
     <ng-template #body>
-      <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white text-[#087F80] shadow-sm" aria-hidden="true">
+      <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white text-brand shadow-sm" aria-hidden="true">
         <mat-icon>{{ icon() }}</mat-icon>
       </span>
       <span class="min-w-0 flex-1">
-        <span class="block text-[11px] font-semibold uppercase tracking-wide text-[#087F80]">{{ kindLabel() }}</span>
+        <span class="block text-[11px] font-semibold uppercase tracking-wide text-brand">{{ kindLabel() }}</span>
         <span class="mt-0.5 block truncate text-sm font-semibold text-slate-900">{{ resource().title }}</span>
         @if (resource().description) {
           <span class="mt-0.5 line-clamp-2 block text-xs leading-5 text-slate-600">{{ resource().description }}</span>

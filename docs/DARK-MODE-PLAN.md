@@ -1,7 +1,8 @@
 # Dark mode and personal colour: plan
 
-- **Status:** waiting for the owner's agreement. Nothing is built yet.
-- **Date:** 16 December 2026
+- **Status:** agreed by the owner on 16 December 2026 ("Yes, include them").
+  Steps 1 and 1b are built, not released. Steps 2 to 5 are not started.
+- **Date:** 16 December 2026, updated 17 December 2026
 - **Built on:** branch `chat-translation` (`cca42f2`)
 
 ## What people get
@@ -42,8 +43,7 @@ their account and follows them to other devices.
 | 4 | Admin | 60 |
 | 5 | Organization pages, including dark versions of the organizations' colours | 65 |
 
-**Step 1b is an addition to the original request, and I recommend including
-it in the first release.** The RondConnect menu links to Companies and
+**Step 1b is part of the first release.** The RondConnect menu links to Companies and
 Services, and the header links to Notifications. Without 1b, people in dark
 mode would be sent to light pages from inside RondConnect.
 
@@ -62,14 +62,14 @@ Each step can be released on its own.
 3. **Saving.** `localStorage`, plus an `appearance` field on `users/{uid}`.
    That document is already read at sign-in, so there are no extra reads,
    and one write per change. The current rules already allow it.
-4. **Grays.** In dark mode the Tailwind `gray` and `slate` variables change
-   value once, and `bg-white` becomes the dark card colour while
-   `text-white` stays white. This covers most classes without editing pages.
-5. **Teal and navy.** The approach in `_organization-theme.scss` is reused.
-   The converted pages and shared parts contain 160 different fixed-colour
-   classes built from 67 colours; `#007979` and `#032d42` are most of them.
-   Common ones are mapped in one stylesheet. One-off shades are replaced in
-   the page with a mapped one.
+4. **Grays and status colours.** Tailwind lets one shade have a value as text
+   and another as background, so dark mode changes the `gray`, `slate` and
+   status variables once, without editing pages. `bg-white` becomes the dark
+   card colour and `text-white` stays white.
+5. **Teal and navy.** Fixed colours (`text-[#007979]`) become named ones
+   (`text-brand`) with `scripts/convert-colors.mjs`. This replaced the first
+   idea of one override per class: dark mode, the person's colour and the
+   organization's colour now set the same few variables.
 6. **Two accent values.** Buttons keep the strong colour with white text.
    Links and icons on dark use a lighter version of the same colour.
 7. **Material.** `color-scheme: dark` plus dark values for the tokens in
@@ -91,7 +91,8 @@ The last row is fixed by using the darker shade for text on tinted boxes. A
 unit test will check every colour in both modes. The pages themselves will
 then be checked in the browser at phone and computer width.
 
-## Working alongside other sessions
+## Merging with other branches
 
-The post styling session is editing the composer and the post card. Those
-files come last, on top of its finished work.
+A branch that adds fixed colours to a converted page fails
+`tests/unit/appearance.test.ts` after the merge. Run
+`node scripts/convert-colors.mjs <file>` on the files it names.

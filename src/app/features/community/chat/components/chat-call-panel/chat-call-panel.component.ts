@@ -40,7 +40,7 @@ import { ChatCallService } from '../../services/chat-call.service';
         >
           <div class="flex items-center gap-4 px-5 py-4">
             <div
-              class="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#E8F4F4] text-[#007979]"
+              class="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand-soft text-brand"
             >
               @if (callService.incomingCaller()?.photoUrl; as photo) {
                 <img [src]="photo" alt="" class="h-full w-full object-cover" />
@@ -138,7 +138,7 @@ import { ChatCallService } from '../../services/chat-call.service';
           class="fixed bottom-[calc(1rem+var(--zb-app-nav-offset,0px))] left-1/2 z-[200] w-[calc(100%-24px)] max-w-sm -translate-x-1/2 rounded-2xl bg-white p-4 shadow-2xl ring-1 ring-black/10"
         >
           <div class="flex items-center gap-3">
-            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#E8F4F4] text-[#007979]">
+            <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand">
               <mat-icon>call</mat-icon>
             </div>
 

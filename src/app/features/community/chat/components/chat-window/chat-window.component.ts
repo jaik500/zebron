@@ -80,10 +80,10 @@ import {
       >
         <div class="max-w-md text-center">
           <div
-            class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-[#E8F4F4]"
+            class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-brand-soft"
           >
             <mat-icon
-              class="!h-8 !w-8 !text-3xl text-[#007979]"
+              class="!h-8 !w-8 !text-3xl text-brand"
             >
               chat
             </mat-icon>
@@ -96,7 +96,7 @@ import {
           </h2>
 
           <p
-            class="mt-2 text-sm text-gray-500"
+            class="mt-2 text-sm text-gray-600"
           >
             Choose a conversation from the list to start chatting.
           </p>
@@ -112,7 +112,7 @@ import {
              ===================================================== -->
 
         <header
-          class="relative z-50 flex h-12 sm:h-14 shrink-0 items-center gap-2 border-b border-[#007979]/15 bg-[#E8F4F4] px-2 sm:gap-3 sm:px-4"
+          class="relative z-50 flex h-12 sm:h-14 shrink-0 items-center gap-2 border-b border-brand/15 bg-brand-soft px-2 sm:gap-3 sm:px-4"
         >
 
           <!-- =====================================================
@@ -145,7 +145,7 @@ import {
                 class="h-full w-full object-cover"
               />
             } @else {
-              <mat-icon class="text-gray-500">
+              <mat-icon class="text-gray-600">
                 person
               </mat-icon>
             }
@@ -162,7 +162,7 @@ import {
             </h2>
 
             <p
-              class="truncate text-xs text-gray-500"
+              class="truncate text-xs text-gray-600"
             >
               Private conversation
             </p>
@@ -228,7 +228,7 @@ import {
 
         <!-- About this item: the Market item of the latest message sent from an item. -->
         @if (store.activeConversation()?.item; as item) {
-          <div class="flex shrink-0 items-center gap-3 border-b border-[#007979]/15 bg-white px-3 py-2 sm:px-4">
+          <div class="flex shrink-0 items-center gap-3 border-b border-brand/15 bg-white px-3 py-2 sm:px-4">
             <a [routerLink]="['/market', item.id]" class="flex min-w-0 flex-1 items-center gap-3 no-underline">
               @if (item.photoUrl) {
                 <img [src]="item.photoUrl" alt="" class="h-10 w-10 shrink-0 rounded-md object-cover" />
@@ -241,7 +241,7 @@ import {
                 <span class="block text-[11px] font-semibold uppercase tracking-wide text-slate-500">About this item</span>
                 <span class="block truncate text-sm font-semibold text-slate-900">{{ item.title }}</span>
                 @if (itemPrice(item); as price) {
-                  <span class="block text-xs text-[#007979]">{{ price }}</span>
+                  <span class="block text-xs text-brand">{{ price }}</span>
                 }
               </span>
             </a>
@@ -302,7 +302,7 @@ import {
               </mat-icon>
 
               <p
-                class="mt-2 text-xs text-gray-500"
+                class="mt-2 text-xs text-gray-600"
               >
                 No conversations yet
               </p>
@@ -318,7 +318,7 @@ import {
                 mat-menu-item
                 type="button"
                 class="!h-auto !min-h-0 !w-full !px-3 !py-3 !leading-normal"
-                [class.!bg-[#E8F4F4]]="
+                [class.!bg-brand-soft]="
                   conversation.id ===
                   store.activeConversationId()
                 "
@@ -391,7 +391,7 @@ import {
                         getUnreadCount(conversation) > 0
                       ) {
                         <span
-                          class="flex h-4 min-w-4 shrink-0 items-center justify-center rounded-full bg-red-500 px-1 text-[9px] font-bold leading-none text-white"
+                          class="flex h-4 min-w-4 shrink-0 items-center justify-center rounded-full bg-red-600 px-1 text-[9px] font-bold leading-none text-white"
                         >
                           {{
                             getUnreadCount(conversation) > 99
@@ -406,7 +406,7 @@ import {
                       class="mt-0.5 flex min-w-0 items-center gap-2"
                     >
                       <span
-                        class="min-w-0 flex-1 truncate text-[10px] leading-4 text-gray-500"
+                        class="min-w-0 flex-1 truncate text-[10px] leading-4 text-gray-600"
                       >
                         {{
                           latestMessage(conversation)
@@ -414,7 +414,7 @@ import {
                       </span>
 
                       <span
-                        class="shrink-0 whitespace-nowrap text-[9px] leading-4 text-gray-400"
+                        class="shrink-0 whitespace-nowrap text-[9px] leading-4 text-gray-600"
                       >
                         {{
                           formatConversationTime(
@@ -447,13 +447,13 @@ import {
             >
               <div class="text-center">
                 <mat-icon
-                  class="animate-spin text-[#007979]"
+                  class="animate-spin text-brand"
                 >
                   refresh
                 </mat-icon>
 
                 <p
-                  class="mt-2 text-sm text-gray-500"
+                  class="mt-2 text-sm text-gray-600"
                 >
                   Loading messages...
                 </p>
@@ -481,7 +481,7 @@ import {
                 </p>
 
                 <p
-                  class="mt-1 text-xs text-gray-500"
+                  class="mt-1 text-xs text-gray-600"
                 >
                   {{ store.messagesError() }}
                 </p>
@@ -499,7 +499,7 @@ import {
                 class="max-w-sm text-center"
               >
                 <mat-icon
-                  class="!h-10 !w-10 !text-4xl text-gray-400"
+                  class="!h-10 !w-10 !text-4xl text-gray-600"
                 >
                   forum
                 </mat-icon>
@@ -511,7 +511,7 @@ import {
                 </p>
 
                 <p
-                  class="mt-1 text-xs text-gray-500"
+                  class="mt-1 text-xs text-gray-600"
                 >
                   Send the first message to start the conversation.
                 </p>
@@ -571,7 +571,7 @@ import {
                         message.senderId
                       )
                     "
-                    [class.bg-[#007979]]="
+                    [class.bg-brand]="
                       isCurrentUser(
                         message.senderId
                       )
@@ -778,7 +778,7 @@ import {
                         <span class="min-w-0">
                           <span class="block truncate text-[13px] font-semibold leading-4">{{ message.item.title }}</span>
                           @if (itemPrice(message.item); as price) {
-                            <span class="block text-xs text-[#007979]">{{ price }}</span>
+                            <span class="block text-xs text-brand">{{ price }}</span>
                           }
                           <span class="block text-[11px] text-slate-500">Market · View item</span>
                         </span>
@@ -800,7 +800,7 @@ import {
                     @if (translations.of(message); as translation) {
                       <div
                         class="mt-1.5 border-t pt-1.5"
-                        [class]="isCurrentUser(message.senderId) ? 'border-white/30' : 'border-[#007979]/20'"
+                        [class]="isCurrentUser(message.senderId) ? 'border-white/30' : 'border-brand/20'"
                         role="status"
                         data-testid="message-translation"
                       >
@@ -841,12 +841,12 @@ import {
                     >
                       <span
                         class="text-[10px]"
-                        [class.text-[#E8F4F4]]="
+                        [class.text-white]="
                           isCurrentUser(
                             message.senderId
                           )
                         "
-                        [class.text-gray-400]="
+                        [class.text-gray-600]="
                           !isCurrentUser(
                             message.senderId
                           )
@@ -867,7 +867,7 @@ import {
                       ) {
                         <mat-icon
                           class="!h-3 !w-3 !text-[12px]"
-                          [class.text-[#E8F4F4]]="
+                          [class.text-white]="
                             message.status !==
                             'read'
                           "
@@ -938,13 +938,13 @@ import {
              ===================================================== -->
 
         <form
-          class="shrink-0 border-t border-[#007979]/15 bg-[#E8F4F4] px-2 py-2 sm:p-3"
+          class="shrink-0 border-t border-brand/15 bg-brand-soft px-2 py-2 sm:p-3"
           (submit)="sendMessage($event)"
         >
 
           @if (draftItem(); as item) {
-            <div class="mx-auto mb-2 flex max-w-3xl items-center gap-2 rounded-lg bg-white px-2 py-1.5 text-xs text-slate-700 ring-1 ring-[#007979]/20">
-              <mat-icon class="!h-4 !w-4 !text-[16px] text-[#007979]" aria-hidden="true">storefront</mat-icon>
+            <div class="mx-auto mb-2 flex max-w-3xl items-center gap-2 rounded-lg bg-white px-2 py-1.5 text-xs text-slate-700 ring-1 ring-brand/20">
+              <mat-icon class="!h-4 !w-4 !text-[16px] text-brand" aria-hidden="true">storefront</mat-icon>
               <span class="min-w-0 flex-1 truncate">About: <strong>{{ item.title }}</strong></span>
               <button type="button" class="flex h-6 w-6 items-center justify-center rounded-full hover:bg-slate-100" aria-label="Don't attach the item" (click)="draftItem.set(null)">
                 <mat-icon class="!h-4 !w-4 !text-[16px]" aria-hidden="true">close</mat-icon>
@@ -974,7 +974,7 @@ import {
               class="mx-auto mb-3 max-w-3xl"
             >
               <div
-                class="mb-1 flex items-center justify-between text-xs text-gray-500"
+                class="mb-1 flex items-center justify-between text-xs text-gray-600"
               >
                 <span>
                   Uploading attachment...
@@ -989,7 +989,7 @@ import {
                 class="h-1.5 overflow-hidden rounded-full bg-gray-200"
               >
                 <div
-                  class="h-full rounded-full bg-[#007979] transition-all"
+                  class="h-full rounded-full bg-brand transition-all"
                   [style.width.%]="
                     store.uploadProgress()
                   "
@@ -1018,7 +1018,7 @@ import {
                   let index = $index
                 ) {
                   <div
-                    class="relative w-28 shrink-0 overflow-hidden rounded-xl border bg-gray-50"
+                    class="relative w-28 shrink-0 overflow-hidden rounded-xl border border-gray-200 bg-gray-50"
                   >
 
                     @if (
@@ -1063,7 +1063,7 @@ import {
                         class="flex h-24 items-center justify-center bg-gray-100"
                       >
                         <mat-icon
-                          class="!h-8 !w-8 !text-3xl text-[#007979]"
+                          class="!h-8 !w-8 !text-3xl text-brand"
                         >
                           audio_file
                         </mat-icon>
@@ -1075,7 +1075,7 @@ import {
                         class="flex h-24 items-center justify-center bg-gray-100"
                       >
                         <mat-icon
-                          class="!h-8 !w-8 !text-3xl text-gray-500"
+                          class="!h-8 !w-8 !text-3xl text-gray-600"
                         >
                           insert_drive_file
                         </mat-icon>
@@ -1092,7 +1092,7 @@ import {
                       </p>
 
                       <p
-                        class="text-[9px] text-gray-400"
+                        class="text-[9px] text-gray-600"
                       >
                         {{
                           formatFileSize(
@@ -1146,7 +1146,7 @@ import {
                 class="absolute bottom-14 left-0 z-50 w-[300px] overflow-hidden rounded-xl border border-gray-200 bg-white shadow-xl"
               >
                 <div
-                  class="flex items-center justify-between border-b px-3 py-2"
+                  class="flex items-center justify-between border-b border-gray-200 px-3 py-2"
                 >
                   <span
                     class="text-xs font-semibold text-gray-700"
@@ -1172,7 +1172,7 @@ import {
                 </div>
 
                 <!-- Formatting, for phones too: marks go around the selected words. -->
-                <div class="flex items-center gap-1 border-b px-2 py-1" role="group" aria-label="Text format">
+                <div class="flex items-center gap-1 border-b border-gray-200 px-2 py-1" role="group" aria-label="Text format">
                   @for (format of formats; track format.mark) {
                     <button
                       type="button"
@@ -1185,7 +1185,7 @@ import {
                       <mat-icon aria-hidden="true">{{ format.icon }}</mat-icon>
                     </button>
                   }
-                  <span class="ml-auto pr-1 text-[11px] text-gray-500">*bold* _italic_</span>
+                  <span class="ml-auto pr-1 text-[11px] text-gray-600">*bold* _italic_</span>
                 </div>
 
                 <div
@@ -1259,7 +1259,7 @@ import {
                       choosePhotos()
                     "
                   >
-                    <mat-icon class="text-[#007979]">
+                    <mat-icon class="text-brand">
                       image
                     </mat-icon>
 

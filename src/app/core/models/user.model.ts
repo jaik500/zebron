@@ -42,6 +42,9 @@ export interface User {
    */
   country?: 'US' | 'CM';
 
+  /** Light or dark mode and color (AppearanceService). Absent: light and teal. */
+  appearance?: { mode: 'light' | 'dark' | 'system'; accent: string };
+
   /**
    * RondConnect's "Posts from" choice, kept across visits and devices: a
    * two-letter country code, or '' for every country. Absent: the feed

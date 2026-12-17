@@ -22,7 +22,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
     <h2 mat-dialog-title>{{ 'Report this group' | t }}</h2>
     <form mat-dialog-content class="grid gap-3 text-sm" id="group-report-form" (ngSubmit)="send()">
       <fieldset class="grid gap-2">
-        <legend class="mb-1 font-medium text-[#032D42]">{{ 'What is wrong?' | t }}</legend>
+        <legend class="mb-1 font-medium text-navy">{{ 'What is wrong?' | t }}</legend>
         @for (choice of reasons; track choice.value) {
           <label class="flex items-center gap-2">
             <input type="radio" name="reason" [value]="choice.value" [(ngModel)]="reason" />
@@ -30,7 +30,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
           </label>
         }
       </fieldset>
-      <label class="grid gap-1 font-medium text-[#032D42]">
+      <label class="grid gap-1 font-medium text-navy">
         {{ 'Details (optional)' | t }}
         <textarea name="details" maxlength="1000" class="min-h-20 rounded-lg border border-slate-300 px-3 py-2 font-normal" [(ngModel)]="details"></textarea>
       </label>

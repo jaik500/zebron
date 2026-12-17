@@ -8,6 +8,8 @@
 @use './styles/new-input-fields';
 @use './styles/zebron-material';
 @use "tailwindcss";
+// Named colors (text-brand, bg-canvas, ...) that dark mode and the chosen color change.
+@use './styles/appearance-tokens';
 // After Tailwind: organization colors and background on /partner/org/... pages.
 @use './styles/organization-theme';
 // Phones: larger text everywhere (Tailwind text sizes, body text, form fields).
@@ -16,6 +18,9 @@
 @use './styles/page-layout';
 // Native <select> dropdowns: the same look as Material dropdowns (after Tailwind: @layer components).
 @use './styles/select';
+// Dark mode, the person's color and the organization's color: values of the named colors.
+// Last, so it wins over the light values in the files above.
+@use './styles/appearance';
 
 html {
   height: 100%;

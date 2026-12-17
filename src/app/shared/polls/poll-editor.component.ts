@@ -40,7 +40,7 @@ import { POLL_LIMITS, PollDraft } from './poll.model';
               >{{ letter(index) }}</span
             >
             <input
-              class="h-10 min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 text-sm focus:border-[#007979] focus:outline-none focus:ring-2 focus:ring-teal-100"
+              class="h-10 min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-teal-100"
               [maxLength]="limits.optionLength"
               [value]="option"
               [placeholder]="'Answer {0}' | t: [index + 1]"
@@ -59,7 +59,7 @@ import { POLL_LIMITS, PollDraft } from './poll.model';
           </div>
         }
         @if (draft().options.length < limits.maxOptions) {
-          <button type="button" class="self-start text-sm font-semibold text-[#007979] hover:underline" (click)="addOption()">
+          <button type="button" class="self-start text-sm font-semibold text-brand hover:underline" (click)="addOption()">
             + {{ 'Add an answer' | t }}
           </button>
         }
@@ -69,7 +69,7 @@ import { POLL_LIMITS, PollDraft } from './poll.model';
         <label class="flex cursor-pointer items-center gap-2 text-sm text-slate-700">
           <input
             type="checkbox"
-            class="h-4 w-4 accent-[#007979]"
+            class="h-4 w-4 accent-brand"
             [checked]="draft().allowMultiple"
             (change)="patch({ allowMultiple: checked($event) })"
           />

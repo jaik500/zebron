@@ -49,7 +49,7 @@ export interface LearnerNotification {
 }
 
 export const NOTIFICATION_KINDS: Record<LearnerNotificationKind, { icon: string; classes: string }> = {
-  course_assigned: { icon: 'school', classes: 'bg-teal-50 text-[#007979]' },
+  course_assigned: { icon: 'school', classes: 'bg-teal-50 text-brand' },
   assignment_published: { icon: 'assignment', classes: 'bg-sky-50 text-sky-700' },
   work_reviewed: { icon: 'rate_review', classes: 'bg-violet-50 text-violet-700' },
   project_reviewed: { icon: 'verified', classes: 'bg-emerald-50 text-emerald-700' },

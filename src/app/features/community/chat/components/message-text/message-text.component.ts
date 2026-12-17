@@ -21,10 +21,10 @@ import { formatMessage, pathInZebron } from '../../message-format';
   styles: `
     .line { white-space: pre-wrap; overflow-wrap: anywhere; min-height: 1.25rem; margin: 0; font-size: inherit; line-height: inherit; }
     a { color: inherit; text-decoration: underline; text-underline-offset: 2px; }
-    a.theirs { color: #007979; }
+    a.theirs { color: var(--text-color-brand); }
     a:hover { text-decoration-thickness: 2px; }
     a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; border-radius: 2px; }
-    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; background: rgb(0 0 0 / 0.08); border-radius: 4px; }
+    code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; background: color-mix(in srgb, currentColor 10%, transparent); border-radius: 4px; }
     .mine code, .mine pre { background: rgb(0 0 0 / 0.22); }
     code { padding: 1px 4px; }
     pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 6px 8px; margin: 4px 0; }

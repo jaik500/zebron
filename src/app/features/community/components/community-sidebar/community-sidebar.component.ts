@@ -46,7 +46,7 @@ import { CommunityScopeService } from '../../services/community-scope.service';
         <h2
           class="px-3 text-xs font-semibold
                  uppercase tracking-wider
-                 text-[#6F8B92]"
+                 text-ink-faint"
         >
           Community
         </h2>
@@ -63,20 +63,20 @@ import { CommunityScopeService } from '../../services/community-scope.service';
             type="button"
             class="!w-full !justify-start
                    !rounded-xl
-                   !text-[#032D42]
-                   hover:!bg-[#E5F4F4]
-                   hover:!text-[#007979]"
-            [class.!bg-[#E5F4F4]]="
+                   !text-navy
+                   hover:!bg-brand-soft
+                   hover:!text-brand"
+            [class.!bg-brand-soft]="
               store.feedMode() === 'home'
             "
-            [class.!text-[#007979]]="
+            [class.!text-brand]="
               store.feedMode() === 'home'
             "
             (click)="selectHome()"
           >
 
             <mat-icon
-              [class.!text-[#007979]]="
+              [class.!text-brand]="
                 store.feedMode() === 'home'
               "
             >
@@ -99,20 +99,20 @@ import { CommunityScopeService } from '../../services/community-scope.service';
             type="button"
             class="!w-full !justify-start
                    !rounded-xl
-                   !text-[#032D42]
-                   hover:!bg-[#E5F4F4]
-                   hover:!text-[#007979]"
-            [class.!bg-[#E5F4F4]]="
+                   !text-navy
+                   hover:!bg-brand-soft
+                   hover:!text-brand"
+            [class.!bg-brand-soft]="
               store.feedMode() === 'trending'
             "
-            [class.!text-[#007979]]="
+            [class.!text-brand]="
               store.feedMode() === 'trending'
             "
             (click)="selectTrending()"
           >
 
             <mat-icon
-              [class.!text-[#007979]]="
+              [class.!text-brand]="
                 store.feedMode() === 'trending'
               "
             >
@@ -135,20 +135,20 @@ import { CommunityScopeService } from '../../services/community-scope.service';
             type="button"
             class="!w-full !justify-start
                    !rounded-xl
-                   !text-[#032D42]
-                   hover:!bg-[#E5F4F4]
-                   hover:!text-[#007979]"
-            [class.!bg-[#E5F4F4]]="
+                   !text-navy
+                   hover:!bg-brand-soft
+                   hover:!text-brand"
+            [class.!bg-brand-soft]="
               store.feedMode() === 'following'
             "
-            [class.!text-[#007979]]="
+            [class.!text-brand]="
               store.feedMode() === 'following'
             "
             (click)="selectFollowing()"
           >
 
             <mat-icon
-              [class.!text-[#007979]]="
+              [class.!text-brand]="
                 store.feedMode() === 'following'
               "
             >
@@ -171,20 +171,20 @@ import { CommunityScopeService } from '../../services/community-scope.service';
             type="button"
             class="!w-full !justify-start
                    !rounded-xl
-                   !text-[#032D42]
-                   hover:!bg-[#E5F4F4]
-                   hover:!text-[#007979]"
-            [class.!bg-[#E5F4F4]]="
+                   !text-navy
+                   hover:!bg-brand-soft
+                   hover:!text-brand"
+            [class.!bg-brand-soft]="
               store.feedMode() === 'saved'
             "
-            [class.!text-[#007979]]="
+            [class.!text-brand]="
               store.feedMode() === 'saved'
             "
             (click)="selectSaved()"
           >
 
             <mat-icon
-              [class.!text-[#007979]]="
+              [class.!text-brand]="
                 store.feedMode() === 'saved'
               "
             >
@@ -203,11 +203,11 @@ import { CommunityScopeService } from '../../services/community-scope.service';
               mat-button
               class="!w-full !justify-start
                      !rounded-xl
-                     !text-[#032D42]
-                     hover:!bg-[#E5F4F4]
-                     hover:!text-[#007979]"
+                     !text-navy
+                     hover:!bg-brand-soft
+                     hover:!text-brand"
               [routerLink]="['/community/users', uid]"
-              routerLinkActive="!bg-[#E5F4F4] !text-[#007979]"
+              routerLinkActive="!bg-brand-soft !text-brand"
             >
               <mat-icon>account_circle</mat-icon>
               <span class="ml-2">
@@ -222,11 +222,11 @@ import { CommunityScopeService } from '../../services/community-scope.service';
               mat-button
               class="!w-full !justify-start
                      !rounded-xl
-                     !text-[#032D42]
-                     hover:!bg-[#E5F4F4]
-                     hover:!text-[#007979]"
+                     !text-navy
+                     hover:!bg-brand-soft
+                     hover:!text-brand"
               routerLink="/community/communities"
-              routerLinkActive="!bg-[#E5F4F4] !text-[#007979]"
+              routerLinkActive="!bg-brand-soft !text-brand"
               data-testid="sidebar-communities"
             >
               <mat-icon>groups</mat-icon>
@@ -238,11 +238,11 @@ import { CommunityScopeService } from '../../services/community-scope.service';
               mat-button
               class="!w-full !justify-start
                      !rounded-xl
-                     !text-[#032D42]
-                     hover:!bg-[#E5F4F4]
-                     hover:!text-[#007979]"
+                     !text-navy
+                     hover:!bg-brand-soft
+                     hover:!text-brand"
               routerLink="/community/groups"
-              routerLinkActive="!bg-[#E5F4F4] !text-[#007979]"
+              routerLinkActive="!bg-brand-soft !text-brand"
               data-testid="sidebar-groups"
             >
               <mat-icon>diversity_3</mat-icon>
@@ -258,11 +258,11 @@ import { CommunityScopeService } from '../../services/community-scope.service';
               mat-button
               class="!w-full !justify-start
                      !rounded-xl
-                     !text-[#032D42]
-                     hover:!bg-[#E5F4F4]
-                     hover:!text-[#007979]"
+                     !text-navy
+                     hover:!bg-brand-soft
+                     hover:!text-brand"
               routerLink="/companies"
-              routerLinkActive="!bg-[#E5F4F4] !text-[#007979]"
+              routerLinkActive="!bg-brand-soft !text-brand"
               data-testid="sidebar-companies"
             >
               <mat-icon>business</mat-icon>
@@ -275,11 +275,11 @@ import { CommunityScopeService } from '../../services/community-scope.service';
               mat-button
               class="!w-full !justify-start
                      !rounded-xl
-                     !text-[#032D42]
-                     hover:!bg-[#E5F4F4]
-                     hover:!text-[#007979]"
+                     !text-navy
+                     hover:!bg-brand-soft
+                     hover:!text-brand"
               routerLink="/services"
-              routerLinkActive="!bg-[#E5F4F4] !text-[#007979]"
+              routerLinkActive="!bg-brand-soft !text-brand"
               data-testid="sidebar-services"
             >
               <mat-icon>storefront</mat-icon>
@@ -292,11 +292,11 @@ import { CommunityScopeService } from '../../services/community-scope.service';
               mat-button
               class="!w-full !justify-start
                      !rounded-xl
-                     !text-[#032D42]
-                     hover:!bg-[#E5F4F4]
-                     hover:!text-[#007979]"
+                     !text-navy
+                     hover:!bg-brand-soft
+                     hover:!text-brand"
               routerLink="/market"
-              routerLinkActive="!bg-[#E5F4F4] !text-[#007979]"
+              routerLinkActive="!bg-brand-soft !text-brand"
               data-testid="sidebar-market"
             >
               <mat-icon>sell</mat-icon>
@@ -321,13 +321,13 @@ import { CommunityScopeService } from '../../services/community-scope.service';
         <section>
 
           <div
-            class="border-t border-[#D8E5E8] pt-4"
+            class="border-t border-brand-line-soft pt-4"
           >
 
             <h2
               class="px-3 text-xs font-semibold
                      uppercase tracking-wider
-                     text-[#6F8B92]"
+                     text-ink-faint"
             >
               Administration
             </h2>
@@ -338,19 +338,19 @@ import { CommunityScopeService } from '../../services/community-scope.service';
               <a
                 mat-button
                 [routerLink]="topicsRoute()"
-                routerLinkActive="!bg-[#E5F4F4] !text-[#007979]"
+                routerLinkActive="!bg-brand-soft !text-brand"
                 [routerLinkActiveOptions]="{
                   exact: true
                 }"
                 class="!w-full !justify-start
                        !rounded-xl
-                       !text-[#032D42]
-                       hover:!bg-[#E5F4F4]
-                       hover:!text-[#007979]"
+                       !text-navy
+                       hover:!bg-brand-soft
+                       hover:!text-brand"
               >
                 <mat-icon
-                  class="!text-[#032D42]"
-                  routerLinkActive="!text-[#007979]"
+                  class="!text-navy"
+                  routerLinkActive="!text-brand"
                 >
                   settings
                 </mat-icon>
@@ -362,19 +362,19 @@ import { CommunityScopeService } from '../../services/community-scope.service';
               <a
                 mat-button
                 [routerLink]="moderationRoute()"
-                routerLinkActive="!bg-[#E5F4F4] !text-[#007979]"
+                routerLinkActive="!bg-brand-soft !text-brand"
                 [routerLinkActiveOptions]="{
                   exact: true
                 }"
                 class="!w-full !justify-start
                        !rounded-xl
-                       !text-[#032D42]
-                       hover:!bg-[#E5F4F4]
-                       hover:!text-[#007979]"
+                       !text-navy
+                       hover:!bg-brand-soft
+                       hover:!text-brand"
               >
                 <mat-icon
-                  class="!text-[#032D42]"
-                  routerLinkActive="!text-[#007979]"
+                  class="!text-navy"
+                  routerLinkActive="!text-brand"
                 >
                   shield
                 </mat-icon>
@@ -401,7 +401,7 @@ import { CommunityScopeService } from '../../services/community-scope.service';
         <h2
           class="px-3 text-xs font-semibold
                  uppercase tracking-wider
-                 text-[#6F8B92]"
+                 text-ink-faint"
         >
           Topics
         </h2>
@@ -419,13 +419,13 @@ import { CommunityScopeService } from '../../services/community-scope.service';
               type="button"
               class="!w-full !justify-start
                      !rounded-xl
-                     !text-[#032D42]
-                     hover:!bg-[#E5F4F4]
-                     hover:!text-[#007979]"
-              [class.!bg-[#E5F4F4]]="
+                     !text-navy
+                     hover:!bg-brand-soft
+                     hover:!text-brand"
+              [class.!bg-brand-soft]="
                 store.selectedTopicId() === topic.id
               "
-              [class.!text-[#007979]]="
+              [class.!text-brand]="
                 store.selectedTopicId() === topic.id
               "
               (click)="selectTopic(topic.id)"
@@ -443,7 +443,7 @@ import { CommunityScopeService } from '../../services/community-scope.service';
               } @else {
 
                 <mat-icon
-                  [class.!text-[#007979]]="
+                  [class.!text-brand]="
                     store.selectedTopicId() === topic.id
                   "
                 >
@@ -468,7 +468,7 @@ import { CommunityScopeService } from '../../services/community-scope.service';
       <!-- The rules everyone on RondConnect follows. -->
       <a
         routerLink="/community/standards"
-        class="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-[#475D66] hover:bg-[#E5F4F4] hover:text-[#007979]"
+        class="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-ink-soft hover:bg-brand-soft hover:text-brand"
       >
         <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px]">gavel</mat-icon>
         {{ 'Community Standards' | t }}

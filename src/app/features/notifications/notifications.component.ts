@@ -24,11 +24,11 @@ import { NotificationSettingsComponent } from './notification-settings.component
       <div class="mx-auto max-w-3xl px-4 py-8 max-sm:px-3 max-sm:py-4 sm:px-6">
         <div class="flex items-center gap-3">
           <h1 class="flex flex-1 items-center gap-2 text-2xl font-bold text-slate-900 max-sm:text-xl">
-            <mat-icon class="text-[#007979]" aria-hidden="true">notifications</mat-icon>
+            <mat-icon class="text-brand" aria-hidden="true">notifications</mat-icon>
             {{ 'Notifications' | t }}
           </h1>
           @if (service.unreadCount()) {
-            <button type="button" (click)="markAllRead()" [attr.aria-label]="'Mark all as read' | t" [title]="'Mark all as read' | t" class="inline-flex h-9 items-center gap-1 rounded-lg px-3 text-sm font-semibold text-[#007979] hover:bg-teal-50 max-sm:w-9 max-sm:justify-center max-sm:px-0">
+            <button type="button" (click)="markAllRead()" [attr.aria-label]="'Mark all as read' | t" [title]="'Mark all as read' | t" class="inline-flex h-9 items-center gap-1 rounded-lg px-3 text-sm font-semibold text-brand hover:bg-teal-50 max-sm:w-9 max-sm:justify-center max-sm:px-0">
               <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">done_all</mat-icon>
               <span class="max-sm:hidden">{{ 'Mark all as read' | t }}</span>
             </button>
@@ -49,7 +49,7 @@ import { NotificationSettingsComponent } from './notification-settings.component
             <label class="inline-flex cursor-pointer items-center gap-2">
               <span class="sr-only">{{ 'Email me a summary' | t }}</span>
               <input type="checkbox" class="peer sr-only" [checked]="emails()" [disabled]="saving()" (change)="setEmails($any($event.target).checked)" />
-              <span class="relative h-6 w-11 rounded-full bg-slate-300 transition peer-checked:bg-[#007979] peer-focus-visible:ring-2 peer-focus-visible:ring-teal-300 peer-disabled:opacity-60 after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow after:transition peer-checked:after:translate-x-5" aria-hidden="true"></span>
+              <span class="relative h-6 w-11 rounded-full bg-slate-300 transition peer-checked:bg-brand peer-focus-visible:ring-2 peer-focus-visible:ring-teal-300 peer-disabled:opacity-60 after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow after:transition peer-checked:after:translate-x-5" aria-hidden="true"></span>
               <span class="w-8 text-sm font-medium text-slate-700">{{ (emails() ? 'On' : 'Off') | t }}</span>
             </label>
           }
@@ -80,7 +80,7 @@ import { NotificationSettingsComponent } from './notification-settings.component
                 <a [routerLink]="item.link" (click)="open(item, $event)" class="min-w-0 flex-1 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-300">
                   <span [class]="shown ? 'block font-semibold text-slate-900 max-sm:text-sm' : 'block font-semibold text-slate-900 max-sm:truncate max-sm:text-sm'">
                     @if (!item.read) {
-                      <span class="mr-1 inline-block h-2 w-2 rounded-full bg-[#007979] align-middle" aria-hidden="true"></span>
+                      <span class="mr-1 inline-block h-2 w-2 rounded-full bg-brand align-middle" aria-hidden="true"></span>
                       <span class="sr-only">{{ 'New:' | t }}</span>
                     }
                     {{ item.title }}

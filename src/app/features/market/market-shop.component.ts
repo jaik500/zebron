@@ -34,25 +34,25 @@ interface ShopOwner {
   imports: [RouterLink, MatIconModule, TranslatePipe, MarketCardComponent],
   template: `
     <div class="zb-page mt-16 py-4 sm:py-6">
-      <a routerLink="/market" class="inline-flex items-center gap-1 text-sm font-semibold text-[#007979] hover:underline">
+      <a routerLink="/market" class="inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline">
         <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px] !leading-none">arrow_back</mat-icon>{{ 'Market' | t }}
       </a>
 
       @if (owner(); as o) {
-        <header class="mt-3 flex flex-wrap items-center gap-4 rounded-2xl border border-[#D6E6E7] bg-white p-4 sm:p-5" data-testid="market-shop">
-          <span aria-hidden="true" class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#E5F4F4] text-lg font-bold text-[#007979]"
+        <header class="mt-3 flex flex-wrap items-center gap-4 rounded-2xl border border-brand-line-soft bg-white p-4 sm:p-5" data-testid="market-shop">
+          <span aria-hidden="true" class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand-soft text-lg font-bold text-brand"
             [class.rounded-xl]="o.kind === 'company'">
             @if (o.photoUrl) { <img [src]="o.photoUrl" alt="" class="h-full w-full object-cover" /> } @else { {{ initials(o.name) }} }
           </span>
           <div class="min-w-0 flex-1">
-            <h1 class="flex items-center gap-1 text-xl font-semibold text-[#032D42]">
+            <h1 class="flex items-center gap-1 text-xl font-semibold text-navy">
               <span class="truncate">{{ o.name }}</span>
-              @if (o.verified) { <mat-icon class="!h-5 !w-5 shrink-0 !text-[20px] text-[#007979]" [attr.aria-label]="'Verified business' | t">verified</mat-icon> }
+              @if (o.verified) { <mat-icon class="!h-5 !w-5 shrink-0 !text-[20px] text-brand" [attr.aria-label]="'Verified business' | t">verified</mat-icon> }
             </h1>
             <p class="text-sm text-slate-500">
               {{ (items().length === 1 ? '1 item for sale' : '{n} items for sale') | t: { n: items().length } }}
             </p>
-            <a [routerLink]="o.kind === 'company' ? ['/companies', o.key] : ['/community/users', o.key]" class="text-sm font-semibold text-[#007979] hover:underline">
+            <a [routerLink]="o.kind === 'company' ? ['/companies', o.key] : ['/community/users', o.key]" class="text-sm font-semibold text-brand hover:underline">
               {{ (o.kind === 'company' ? 'Company page' : 'Profile') | t }}
             </a>
           </div>
@@ -61,13 +61,13 @@ interface ShopOwner {
               <button type="button" (click)="toggleFollow()" [disabled]="busy()" data-testid="market-follow"
                 [attr.aria-pressed]="following()"
                 class="inline-flex h-10 items-center gap-1 rounded-full px-4 text-sm font-semibold disabled:opacity-60"
-                [class]="following() ? 'border border-[#B8D1D3] bg-white text-[#032D42] hover:bg-[#E5F4F4]' : 'bg-[#007979] text-white hover:bg-[#006666]'">
+                [class]="following() ? 'border border-brand-line bg-white text-navy hover:bg-brand-soft' : 'bg-brand text-white hover:bg-brand-dark'">
                 <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px] !leading-none">{{ following() ? 'check' : 'add' }}</mat-icon>
                 {{ (following() ? 'Following' : 'Follow') | t }}
               </button>
               @if (o.kind === 'member') {
                 <a [routerLink]="signedIn() ? '/community/chat' : '/login'" [queryParams]="signedIn() ? { to: o.key } : {}"
-                  class="inline-flex h-10 items-center gap-1 rounded-full border border-[#B8D1D3] bg-white px-4 text-sm font-semibold text-[#007979] hover:bg-[#E5F4F4]">
+                  class="inline-flex h-10 items-center gap-1 rounded-full border border-brand-line bg-white px-4 text-sm font-semibold text-brand hover:bg-brand-soft">
                   <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px] !leading-none">forum</mat-icon>{{ 'Message' | t }}
                 </a>
               }
@@ -75,12 +75,12 @@ interface ShopOwner {
           }
         </header>
       } @else if (!loading()) {
-        <p class="mt-6 rounded-2xl border border-dashed border-[#B8D1D3] bg-white p-6 text-center text-sm text-slate-600">{{ 'This seller could not be found.' | t }}</p>
+        <p class="mt-6 rounded-2xl border border-dashed border-brand-line bg-white p-6 text-center text-sm text-slate-600">{{ 'This seller could not be found.' | t }}</p>
       }
 
       @if (loading()) {
         <ul class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6" aria-hidden="true">
-          @for (n of skeleton; track n) { <li><div class="aspect-square animate-pulse rounded-xl bg-[#E5F4F4]"></div></li> }
+          @for (n of skeleton; track n) { <li><div class="aspect-square animate-pulse rounded-xl bg-brand-soft"></div></li> }
         </ul>
       } @else if (items().length) {
         <ul class="mt-4 grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6" data-testid="market-shop-grid">
@@ -89,7 +89,7 @@ interface ShopOwner {
           }
         </ul>
       } @else if (owner()) {
-        <p class="mt-6 rounded-2xl border border-dashed border-[#B8D1D3] bg-white p-6 text-center text-sm text-slate-600">{{ 'Nothing for sale right now.' | t }}</p>
+        <p class="mt-6 rounded-2xl border border-dashed border-brand-line bg-white p-6 text-center text-sm text-slate-600">{{ 'Nothing for sale right now.' | t }}</p>
       }
     </div>
   `,

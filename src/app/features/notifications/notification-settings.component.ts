@@ -37,7 +37,7 @@ import { NotificationSettings, PushCategory, PushNotificationService } from './p
           </p>
         </div>
         @if (push.state() === 'off') {
-          <button type="button" (click)="enable()" [disabled]="busy()" class="inline-flex h-9 shrink-0 items-center gap-1 rounded-lg bg-[#007979] px-3 text-sm font-semibold text-white hover:bg-[#006666] disabled:opacity-60">
+          <button type="button" (click)="enable()" [disabled]="busy()" class="inline-flex h-9 shrink-0 items-center gap-1 rounded-lg bg-brand px-3 text-sm font-semibold text-white hover:bg-brand-dark disabled:opacity-60">
             <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">notifications_active</mat-icon>{{ 'Turn on' | t }}
           </button>
         } @else if (push.state() === 'on') {
@@ -73,7 +73,7 @@ import { NotificationSettings, PushCategory, PushNotificationService } from './p
                 <label class="inline-flex cursor-pointer items-center">
                   <span class="sr-only">{{ category.label | t }}</span>
                   <input type="checkbox" class="peer sr-only" [checked]="current.push[category.key]" [disabled]="busy()" (change)="setCategory(category.key, $any($event.target).checked)" />
-                  <span class="relative h-6 w-11 rounded-full bg-slate-300 transition peer-checked:bg-[#007979] peer-focus-visible:ring-2 peer-focus-visible:ring-teal-300 peer-disabled:opacity-60 after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow after:transition peer-checked:after:translate-x-5" aria-hidden="true"></span>
+                  <span class="relative h-6 w-11 rounded-full bg-slate-300 transition peer-checked:bg-brand peer-focus-visible:ring-2 peer-focus-visible:ring-teal-300 peer-disabled:opacity-60 after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow after:transition peer-checked:after:translate-x-5" aria-hidden="true"></span>
                 </label>
               </li>
               }
@@ -86,7 +86,7 @@ import { NotificationSettings, PushCategory, PushNotificationService } from './p
           <p class="text-xs text-slate-500">{{ 'Lets Zebron Support and your organizations’ support teams reply to your requests on WhatsApp. Only they see it.' | t }}</p>
           <form class="mt-2 flex flex-wrap gap-2" (ngSubmit)="saveWhatsApp()">
             <input id="zb-whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" maxlength="30" placeholder="+1 514 555 0101" [(ngModel)]="whatsapp"
-              class="h-10 min-w-0 flex-1 rounded-lg border border-slate-300 px-3 text-sm focus:border-[#007979] focus:outline-none focus:ring-2 focus:ring-teal-200" />
+              class="h-10 min-w-0 flex-1 rounded-lg border border-slate-300 px-3 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-teal-200" />
             <button type="submit" [disabled]="busy()" class="h-10 rounded-lg border border-slate-300 px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-60">{{ 'Save' | t }}</button>
           </form>
         </div>
