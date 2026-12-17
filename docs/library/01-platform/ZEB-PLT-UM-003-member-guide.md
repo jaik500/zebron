@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.48
+version: 1.49
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -326,7 +326,8 @@ each, 100 documents, 500 MB in all).
 - **The teal RondConnect bar**: Messages, Find people and **⋮** (More).
   **⋮** holds **Notifications** (a red dot on ⋮ means unread ones),
   **Communities** and, for moderators, **Settings**; on phones also
-  **Posts from** and **Find people**.
+  **Posts from** and **Find people**. On the Notifications page, **Mark all
+  as read** is at the top; on phones it is in the **⋮** beside the bell.
 - **Communities** (⋮ → Communities, or the left column on computers):
   yours first, then others to discover, one compact row each. Tap a row to
   open the community; **Join** or **Ask to join** on those you aren't in.
@@ -610,3 +611,4 @@ ticket at `/support`.
 | 1.46 | 2026-12-17 | Zebron platform team (written with Claude) | §5: dark mode and your color (Settings → Appearance). Owner approval needed |
 | 1.47 | 2026-12-17 | Zebron platform team (written with Claude) | §5: where All apps is on a small phone for visitors. Owner approval needed |
 | 1.48 | 2026-12-17 | Zebron platform team (written with Claude) | §9: the colours and occasions show when Big text is on. Owner approval needed |
+| 1.49 | 2026-12-17 | Zebron platform team (written with Claude) | §9: Mark all as read is in the ⋮ menu on phones. Owner approval needed |

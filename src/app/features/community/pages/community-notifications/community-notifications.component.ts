@@ -12,6 +12,7 @@ import { Router, RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatCardModule } from '@angular/material/card';
 import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { MatTooltipModule } from '@angular/material/tooltip';
 
@@ -32,6 +33,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
     MatButtonModule,
     MatCardModule,
     MatIconModule,
+    MatMenuModule,
     MatProgressSpinnerModule,
     MatTooltipModule,
   ],
@@ -49,7 +51,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
         <div
           class="mx-auto max-w-5xl
                  px-4 pt-1
-                 sm:px-6 sm:py-4 lg:px-8"
+                 sm:px-6 sm:py-2 lg:px-8"
         >
           <div
             class="flex flex-col
@@ -58,7 +60,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                    sm:items-center
                    sm:justify-between"
           >
-            <!-- Phones: breadcrumb on the left, the bell on the far right, no description.
+            <!-- Phones: breadcrumb on the left, the bell and the ⋮ menu on the far right, no description.
                  Larger screens: the bell on the left, the breadcrumb above the description. -->
             <div class="flex items-center justify-between gap-3 py-1 sm:grid sm:grid-cols-[auto_1fr] sm:gap-x-4 sm:gap-y-0.5 sm:py-0">
               <!-- Breadcrumb -->
@@ -93,23 +95,39 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                   </mat-icon>
                 </div>
 
-                <div class="max-sm:hidden sm:col-start-2 sm:row-start-2">
-                  <p
-                    class=" text-sm
-                           text-white
-                           sm:text-base"
+                
+
+                <!-- Phones: the page's actions (a button of their own on larger screens). -->
+                @if (hasUnread()) {
+                  <button
+                    type="button"
+                    [matMenuTriggerFor]="phoneMenu"
+                    aria-label="More"
+                    data-testid="notifications-more"
+                    class="-mr-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white hover:bg-always-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 sm:hidden"
                   >
-                    Stay up to date with activity from the Zebron community.
-                  </p>
-                </div>
+                    <mat-icon aria-hidden="true">more_vert</mat-icon>
+                  </button>
+                  <mat-menu #phoneMenu="matMenu" xPosition="before">
+                    <button
+                      mat-menu-item
+                      type="button"
+                      [disabled]="notificationStore.markingAllAsRead()"
+                      (click)="markAllAsRead()"
+                    >
+                      <mat-icon aria-hidden="true">done_all</mat-icon>
+                      <span>Mark all as read</span>
+                    </button>
+                  </mat-menu>
+                }
               </div>
             </div>
 
-            <!-- Header Actions -->
+            <!-- Header Actions (phones: the ⋮ menu above) -->
 
             <div
               class="flex items-center
-                     gap-2"
+                     gap-2 max-sm:hidden"
             >
               @if (hasUnread()) {
                 <button

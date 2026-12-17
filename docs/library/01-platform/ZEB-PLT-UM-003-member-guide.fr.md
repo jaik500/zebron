@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.48
+version: 1.49
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -364,7 +364,9 @@ fichiers PDF, EPUB, Word (.docx), texte et Markdown, visibles par vous seul
   et **⋮** (Plus). **⋮** contient **Notifications** (un point rouge sur ⋮
   signale des notifications non lues), **Communautés** et, pour les
   modérateurs, **Paramètres** ; sur téléphone aussi **Publications** et
-  **Trouver des personnes**.
+  **Trouver des personnes**. Sur la page Notifications, **Mark all as read**
+  (tout marquer comme lu) est en haut ; sur téléphone, dans le **⋮** à côté
+  de la cloche.
 - **Communautés** (⋮ → Communautés, ou la colonne de gauche sur ordinateur) :
   les vôtres d’abord, puis les autres à découvrir, une ligne compacte
   chacune. Touchez une ligne pour ouvrir la communauté ; **Rejoindre** ou
@@ -676,3 +678,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.46 | 2026-12-17 | Zebron platform team (rédigé avec Claude) | §5 : mode sombre et couleur (Settings → Apparence). Approbation du propriétaire nécessaire |
 | 1.47 | 2026-12-17 | Zebron platform team (rédigé avec Claude) | §5 : emplacement de All apps sur un petit téléphone pour les visiteurs. Approbation du propriétaire nécessaire |
 | 1.48 | 2026-12-17 | Zebron platform team (rédigé avec Claude) | §9 : les couleurs et les occasions s’affichent quand Big text est activé. Approbation du propriétaire nécessaire |
+| 1.49 | 2026-12-17 | Zebron platform team (rédigé avec Claude) | §9 : Mark all as read est dans le menu ⋮ sur téléphone. Approbation du propriétaire nécessaire |
