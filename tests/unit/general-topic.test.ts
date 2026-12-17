@@ -21,6 +21,10 @@ describe('General topic', () => {
     expect(defaultTopicId([topic('x', ' GENERAL ', 'general-talk')])).toBe('x');
   });
 
+  it('has an emoji as its icon: the topic lists show it as text', () => {
+    expect(GENERAL_TOPIC.icon).toMatch(/^\p{Extended_Pictographic}/u);
+  });
+
   it('chooses nothing until the topics are loaded', () => {
     expect(defaultTopicId([])).toBe('');
   });

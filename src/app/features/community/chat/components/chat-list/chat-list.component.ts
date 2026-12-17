@@ -275,7 +275,7 @@ export class ChatListComponent {
 
   /** A steady colour per name, from Zebron's teal and blue family. */
   avatarColour(name: string): string {
-    const colours = ['#007979', '#2a835f', '#0F6E8C', '#476A76', '#5B6FB5', '#8A5A9E', '#B26A00'];
+    const colours = ['#007979', '#2a835f', '#0F6E8C', '#476A76', '#5B6FB5', '#8A5A9E', '#A35F00'];
     let hash = 0;
     for (const char of name) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
     return colours[hash % colours.length];

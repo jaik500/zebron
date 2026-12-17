@@ -139,4 +139,12 @@ $single: 'select:not([multiple]):not([size]):not(.mat-mdc-input-element)';
       }
     }
   }
+
+  // `block` on a page would undo the inline-flex above and drop the arrow
+  // below the text: such a select is a full line and still a flex box.
+  @layer utilities {
+    #{$single}.block {
+      display: flex;
+    }
+  }
 }

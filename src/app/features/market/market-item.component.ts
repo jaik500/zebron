@@ -81,7 +81,8 @@ import { MarketService } from './market.service';
                 </button>
                 <div class="absolute bottom-2 left-0 right-0 flex justify-center gap-1.5" aria-hidden="true">
                   @for (p of it.photos; track p.url; let i = $index) {
-                    <span class="h-2 w-2 rounded-full" [class]="i === photo() ? 'bg-white' : 'bg-white/50'"></span>
+                    <!-- always-white: the dots lie on the photo, in dark mode too; the ring shows them on pale photos. -->
+                    <span class="h-2 w-2 rounded-full ring-1 ring-black/40" [class]="i === photo() ? 'bg-always-white' : 'bg-always-white/50'"></span>
                   }
                 </div>
                 <span class="sr-only" aria-live="polite">{{ 'Photo {n} of {total}' | t: { n: photo() + 1, total: it.photos.length } }}</span>

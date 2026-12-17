@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.46
+version: 1.47
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -93,7 +93,8 @@ Press your photo (or the account icon) in the header, or go to `/profile`.
 
 **Settings → Appearance**. A choice shows at once and follows you to your other
 devices. Not signed in? On Market, Companies or Services, press the half-filled
-circle in the top bar; only that browser remembers it.
+circle in the top bar; only that browser remembers it. On a small phone,
+**All apps** is then at the bottom of some pages, not in the top bar.
 
 - **Mode**: **Light** (the default), **Dark** or **Same as my device**.
 - **Color**: Zebron teal (the default), blue, cyan, purple, rose, orange, green
@@ -606,3 +607,4 @@ ticket at `/support`.
 | 1.44 | 2026-12-16 | Zebron platform team (written with Claude) | §9: translating a message in Messages; the Big text button says On or Off. Owner approval needed |
 | 1.45 | 2026-12-17 | Zebron platform team (written with Claude) | §9: bold, italic, underline, crossed out, lists and links in RondConnect posts; occasion cards for Big text, which can also be changed in Edit post. Owner approval needed |
 | 1.46 | 2026-12-17 | Zebron platform team (written with Claude) | §5: dark mode and your color (Settings → Appearance). Owner approval needed |
+| 1.47 | 2026-12-17 | Zebron platform team (written with Claude) | §5: where All apps is on a small phone for visitors. Owner approval needed |

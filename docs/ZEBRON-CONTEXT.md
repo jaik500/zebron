@@ -4,7 +4,7 @@ Give this file to an AI assistant (or a new developer) at the start of any
 work on Zebron. It explains what Zebron is, how it is built, where things
 live, the rules every change follows, and how we work together.
 
-- **Last updated:** 17 December 2026 (guide edition 330)
+- **Last updated:** 17 December 2026 (guide edition 331)
 - **Also in the Knowledge Center** as "Zebron platform overview for the team" (support and developers), and introduced on the Internal Blog in "How Zebron works: one page for the whole team" (`scripts/seed-blog-zebron-context.mjs`).
 - **Keep it current:** when a change makes anything here wrong (a new
   application, folder, collection, function, rule or way of working), update
@@ -479,7 +479,7 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
   `[style.color]` for those.
 - Phones: `grid-cols-1` base, `min-w-0` on flex children, 768 px cut-off.
 - Page width and side margins: `.zb-page` (`src/styles/_page-layout.scss`): 8 px sides on phones, 24 px tablets, 32 px computers, max 1280 px. No `px-*`/`max-w-*` beside it. Cards: `p-4 sm:p-6`.
-- Dropdowns: Material dropdowns styled in `_zebron-material.scss`, plain `<select>` in `src/styles/_select.scss` (base-select; Firefox falls back). Filters: shared `zb-select` (label, counts, dots, clear, search over 8 options).
+- Dropdowns: Material dropdowns styled in `_zebron-material.scss`, plain `<select>` in `src/styles/_select.scss` (base-select; Firefox falls back; `block` on a select is handled there). Filters: shared `zb-select` (label, counts, dots, clear, search over 8 options).
 - Menus: every `mat-menu` styled in `_zebron-material.scss` (rounded panel, icon tiles; items with `!text-rose-700` get a red tile). Delete goes last, after a divider.
 - Facebook and sharing: Page link in `core/config/social-links.ts` (footer); `app-share-menu` on public pages; default preview picture `public/og-image.png`; `server.ts` serves link previews for `/blog/:postId` and `/courses/:courseId` to link-preview robots; `postToFacebookPage` (secret `FACEBOOK_PAGE_TOKEN`) posts from Blog → Manage. Article `sharing-on-facebook`.
 - Show matching / Filter out: `shared/list-filter/` (`ListFilter` per page via `providers`, `[zbFilterValue]` adds a filter button after a value and leaves right-click alone, `<zb-filter-chips>`). On in Admin → Resources, Manage courses, /resources, /jobs. Article `list-filters-show-matching`.

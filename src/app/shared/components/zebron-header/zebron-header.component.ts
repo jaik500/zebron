@@ -386,6 +386,7 @@ import { followsAppearance } from '../../../core/appearance/appearance';
               routerLink="/apps"
               matTooltip="All Zebron apps"
               aria-label="All Zebron apps"
+              [class]="crowdedForVisitors() ? 'max-[440px]:!hidden' : ''"
               class="
                 !h-10
                 !w-10
@@ -854,6 +855,12 @@ export class ZebronHeaderComponent {
 
   /** The open page follows dark mode and the person's color. */
   protected readonly showAppearance = computed(() => followsAppearance(this.currentUrl()));
+
+  /**
+   * Visitors get both the RondConnect and the Appearance button here: on a
+   * small phone the title has no room left, so All apps is only in the footer.
+   */
+  protected readonly crowdedForVisitors = computed(() => !this.isSignedIn() && this.showAppearance() && this.showRondConnectLink());
 
   protected readonly organizationDashboardLink = computed(() => {
     const url = this.currentUrl().split(/[?#]/)[0];

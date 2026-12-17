@@ -278,7 +278,7 @@ Mobile: Save icon only
                Horizontal profile tabs
                ======================================================= -->
           <div class="border-b border-gray-200 bg-white px-4 sm:px-6">
-            <nav class="-mb-px flex overflow-x-auto" aria-label="Profile sections">
+            <nav class="-mb-px flex overflow-x-auto [scrollbar-width:none]" aria-label="Profile sections">
               <button
                 type="button"
                 (click)="setActiveTab('personal')"

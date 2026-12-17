@@ -10,7 +10,7 @@ export const GENERAL_TOPIC: CommunityTopic = {
   id: 'general',
   name: 'General',
   slug: 'general',
-  icon: 'forum',
+  icon: '💬', // an emoji, like every topic: the lists show it as text
   active: true,
   sortOrder: 0,
 };

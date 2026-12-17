@@ -37,7 +37,7 @@ import { ServiceListingService } from './service-listing.service';
         </div>
       </div>
 
-      <div class="mt-4 flex gap-2 overflow-x-auto pb-1" role="group" [attr.aria-label]="'Categories' | t">
+      <div class="mt-4 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none] sm:flex-wrap" role="group" [attr.aria-label]="'Categories' | t">
         <button type="button" (click)="category.set('')" [attr.aria-pressed]="!category()"
           class="shrink-0 rounded-full border px-3 py-1 text-sm" [class]="!category() ? activeChip : chip">{{ 'All' | t }}</button>
         @for (item of categories; track item.key) {
