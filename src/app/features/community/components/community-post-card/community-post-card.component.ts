@@ -74,7 +74,7 @@ import { PostBigTextComponent, bigTextStyle } from '../post-attachments/post-big
            ============================================================ -->
 
       <div
-        class="flex items-start bg-[#E5F4F4]/80"
+        class="flex items-start bg-brand-soft"
         [class]="compact() ? 'gap-2 px-3 py-1.5' : 'gap-3 px-3 py-2 sm:px-5'"
       >
 
@@ -86,7 +86,7 @@ import { PostBigTextComponent, bigTextStyle } from '../post-attachments/post-big
           <!-- Posted as a company (network plan 2b) -->
           <a
             [routerLink]="['/companies', company.slug]"
-            class="flex shrink-0 items-center justify-center overflow-hidden rounded-lg bg-[#087F80]/10 font-semibold text-[#087F80] hover:ring-2 hover:ring-[#087F80]/30"
+            class="flex shrink-0 items-center justify-center overflow-hidden rounded-lg bg-white font-semibold text-brand hover:ring-2 hover:ring-brand/30"
             [class]="compact() ? 'h-8 w-8 text-xs' : 'h-11 w-11 text-sm'"
             (click)="$event.stopPropagation()"
             data-testid="post-company-avatar"
@@ -101,10 +101,10 @@ import { PostBigTextComponent, bigTextStyle } from '../post-attachments/post-big
         <a
           [routerLink]="['/community/users', post().author.id]"
           class="flex shrink-0 items-center justify-center
-                 overflow-hidden rounded-full bg-[#087F80]/10
-                 font-semibold text-[#087F80]
+                 overflow-hidden rounded-full bg-white
+                 font-semibold text-brand
                  transition-all duration-200
-                 hover:ring-2 hover:ring-[#087F80]/30"
+                 hover:ring-2 hover:ring-brand/30"
         
           [class]="compact() ? 'h-8 w-8 text-xs' : 'h-11 w-11 text-sm'"
           (click)="$event.stopPropagation()"
@@ -132,7 +132,7 @@ import { PostBigTextComponent, bigTextStyle } from '../post-attachments/post-big
           @if (post().company; as company) {
             <a
               [routerLink]="['/companies', company.slug]"
-              class="block truncate text-md font-semibold text-slate-900 transition-colors hover:text-[#087F80] hover:underline"
+              class="block truncate text-md font-semibold text-slate-900 transition-colors hover:text-brand hover:underline"
               (click)="$event.stopPropagation()"
               data-testid="post-company-name"
             >
@@ -142,7 +142,7 @@ import { PostBigTextComponent, bigTextStyle } from '../post-attachments/post-big
           <a
             [routerLink]="['/community/users', post().author.id]"
             class="block truncate text-md font-semibold text-slate-900
-                   transition-colors hover:text-[#087F80] hover:underline"
+                   transition-colors hover:text-brand hover:underline"
             (click)="$event.stopPropagation()"
           >
             {{ post().author.displayName }}
@@ -153,12 +153,12 @@ import { PostBigTextComponent, bigTextStyle } from '../post-attachments/post-big
 
           <div
             class="mt-0.5 flex flex-wrap items-center gap-1.5
-                   text-xs text-slate-500"
+                   text-xs text-slate-600"
           >
             <!-- Posted in a joinable community (network plan 1d) -->
             @if (post().communityId && post().communityName && !onGroupPage(post().communityId)) {
               <a
-                class="inline-flex items-center gap-0.5 font-semibold text-[#032D42] hover:underline"
+                class="inline-flex items-center gap-0.5 font-semibold text-navy hover:underline"
                 [routerLink]="['/community/communities', post().communityId]"
                 (click)="$event.stopPropagation()"
               >
@@ -172,7 +172,7 @@ import { PostBigTextComponent, bigTextStyle } from '../post-attachments/post-big
             @if (post().topicName) {
               <button
                 type="button"
-                class="font-medium text-[#087F80] hover:underline"
+                class="font-medium text-brand hover:underline"
                 (click)="onTopicClick($event)"
               >
                 {{ post().topicName }}
@@ -205,10 +205,10 @@ import { PostBigTextComponent, bigTextStyle } from '../post-attachments/post-big
               <button
                 type="button"
                 class="inline-flex h-7 items-center rounded-full border border-transparent
-                       px-2.5 text-xs font-medium text-[#087F80] transition-colors
-                       hover:border-[#087F80] hover:bg-white focus-visible:border-[#087F80]
+                       px-2.5 text-xs font-medium text-brand transition-colors
+                       hover:border-brand hover:bg-white focus-visible:border-brand
                        focus-visible:outline-none focus-visible:ring-2
-                       focus-visible:ring-[#087F80]/30 disabled:opacity-60"
+                       focus-visible:ring-brand/30 disabled:opacity-60"
                 [disabled]="
                   followStore.togglingFollow() ||
                   followStore.checkingFollow()
@@ -359,7 +359,7 @@ import { PostBigTextComponent, bigTextStyle } from '../post-attachments/post-big
 
           <h2
             class="font-bold leading-snug text-slate-900
-                   transition-colors group-hover:text-[#087F80]"
+                   transition-colors group-hover:text-brand"
             [class]="compact() ? 'line-clamp-2 text-base' : 'text-lg'"
           >
             {{ post().title }}

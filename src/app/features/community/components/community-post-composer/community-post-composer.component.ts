@@ -132,9 +132,9 @@ interface DraftPhoto {
       <div
         class="relative overflow-hidden
                bg-gradient-to-r
-               from-[#087F80]
-               via-[#167F86]
-               to-[#256B78]
+               from-brand
+               via-brand-via
+               to-brand-end
                px-5 py-3.5
                text-white"
       >
@@ -189,7 +189,7 @@ interface DraftPhoto {
             <p
               class="mt-0.5
                      text-xs
-                     text-white/80"
+                     text-white"
             >
               Share something with the Zebron community
             </p>
@@ -207,7 +207,7 @@ interface DraftPhoto {
                    !w-9
                    !shrink-0
                    !text-white
-                   hover:!bg-white/10"
+                   hover:!bg-always-white/10"
             (click)="close()"
           >
             <mat-icon class="!text-[21px]">
@@ -365,7 +365,7 @@ interface DraftPhoto {
                 aria-label="Big text"
                 data-testid="big-text-switch"
                 class="flex h-7 min-w-14 items-center justify-center gap-1 rounded-full border px-2.5 text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-60"
-                [class]="bigTextOn() ? 'border-[#087F80] bg-[#087F80] text-white' : 'border-slate-300 bg-white text-slate-600'"
+                [class]="bigTextOn() ? 'border-brand bg-brand text-white' : 'border-slate-300 bg-white text-slate-600'"
                 [attr.aria-checked]="bigTextOn()"
                 [disabled]="!textStyle && !bigTextAvailable()"
                 (click)="toggleBigText()"
@@ -381,7 +381,7 @@ interface DraftPhoto {
                   type="button"
                   class="flex h-7 w-7 items-center justify-center rounded-full text-white ring-offset-2 transition disabled:cursor-not-allowed disabled:opacity-40"
                   [class.ring-2]="textStyle === style.key"
-                  [class.ring-[#087F80]]="textStyle === style.key"
+                  [class.ring-brand]="textStyle === style.key"
                   [style.background]="style.background"
                   [disabled]="!bigTextAvailable()"
                   [attr.aria-label]="'Big text, ' + style.label"
@@ -448,7 +448,7 @@ interface DraftPhoto {
                       [attr.maxlength]="altMax"
                       placeholder="Describe it (alt text)"
                       [attr.aria-label]="'Description of photo ' + (index + 1) + ' for screen readers'"
-                      class="mt-1 h-8 w-full rounded-md border border-slate-300 px-2 text-xs outline-none focus:border-[#087F80] focus:ring-2 focus:ring-[#087F80]/20"
+                      class="mt-1 h-8 w-full rounded-md border border-slate-300 px-2 text-xs outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
                     />
                   </li>
                 }
@@ -474,7 +474,7 @@ interface DraftPhoto {
           <div class="flex flex-wrap items-center gap-1">
             <button
               type="button"
-              class="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-sm font-semibold text-[#087F80] hover:bg-[#E5F4F4] disabled:cursor-not-allowed disabled:opacity-50"
+              class="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-sm font-semibold text-brand hover:bg-brand-soft disabled:cursor-not-allowed disabled:opacity-50"
               [disabled]="photos().length >= maxPhotos || saving() || preparingPhotos()"
               (click)="choosePhotos()"
             >
@@ -484,7 +484,7 @@ interface DraftPhoto {
             </button>
             <button
               type="button"
-              class="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-sm font-semibold text-[#087F80] hover:bg-[#E5F4F4] disabled:opacity-50"
+              class="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-sm font-semibold text-brand hover:bg-brand-soft disabled:opacity-50"
               [disabled]="saving()"
               (click)="openResourcePicker()"
             >
@@ -500,12 +500,12 @@ interface DraftPhoto {
 
           @if (pollDraft(); as draft) {
             <section
-              class="min-w-0 rounded-xl border border-[#087F80]/30 bg-[#E5F4F4]/40 p-3"
+              class="min-w-0 rounded-xl border border-brand/30 bg-brand-soft/40 p-3"
               aria-label="Poll"
             >
               <div class="mb-3 flex items-center justify-between gap-2">
                 <span class="flex items-center gap-1.5 text-sm font-semibold text-slate-800">
-                  <mat-icon class="!h-5 !w-5 !text-xl !leading-none !text-[#087F80]">poll</mat-icon>
+                  <mat-icon class="!h-5 !w-5 !text-xl !leading-none !text-brand">poll</mat-icon>
                   Poll
                 </span>
                 <button
@@ -527,7 +527,7 @@ interface DraftPhoto {
           } @else {
             <button
               type="button"
-              class="inline-flex items-center gap-1.5 self-start rounded-lg px-2 py-1 text-sm font-semibold text-[#087F80] hover:bg-[#E5F4F4]"
+              class="inline-flex items-center gap-1.5 self-start rounded-lg px-2 py-1 text-sm font-semibold text-brand hover:bg-brand-soft"
               (click)="addPoll()"
             >
               <mat-icon class="!h-5 !w-5 !text-xl !leading-none">poll</mat-icon>
@@ -638,7 +638,7 @@ interface DraftPhoto {
           mat-button
           type="button"
           [disabled]="saving()"
-          class="!text-[#087F80]"
+          class="!text-brand"
           (click)="close()"
         >
           Cancel
@@ -653,10 +653,10 @@ interface DraftPhoto {
           [disabled]="saving() || !!missingText()"
           [attr.aria-describedby]="missingText() ? 'composer-missing' : null"
           class="!rounded-full
-                 !bg-[#087F80]
+                 !bg-brand
                  !px-5
                  !text-white
-                 hover:!bg-[#066D6E]
+                 hover:!bg-brand-dark
                  disabled:!bg-slate-200
                  disabled:!text-slate-400"
           (click)="publish()"
