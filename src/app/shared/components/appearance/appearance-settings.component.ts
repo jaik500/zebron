@@ -11,7 +11,7 @@ let nextId = 0;
 
 /**
  * Light or dark mode and color. Used in Profile → Settings and, for visitors
- * who aren't signed in, in the top bar (AppearanceButtonComponent). A choice
+ * who aren't signed in, in the site footer on computers (AppearanceButtonComponent). A choice
  * shows at once; there is no Save button.
  */
 @Component({

@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.52
+version: 1.53
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -100,11 +100,9 @@ Appuyez sur votre photo (ou l’icône de compte) en haut, ou allez sur
 
 **Settings → Apparence**. Votre choix s’applique aussitôt et vous suit sur vos
 autres appareils. Pas connecté ? Sur le Marché, Entreprises ou Services, appuyez
-sur le cercle à moitié plein dans la barre du haut ; seul ce navigateur s’en
-souvient. Sur un petit téléphone, **All apps** (toutes les applications) se
-trouve alors en bas de certaines pages, et non dans la barre du haut. Sur
-téléphone et tablette, **Plus → Mode** dans la barre du bas change aussi le mode,
-sur les pages qui ont le mode sombre.
+sur **Mode** en bas de la page sur ordinateur ; seul ce navigateur s’en
+souvient. Sur téléphone et tablette, connecté ou non, changez le mode avec
+**Plus → Mode** dans la barre du bas, sur les pages qui ont le mode sombre.
 
 - **Mode** : **Clair** (par défaut), **Sombre** ou **Comme mon appareil**.
 - **Couleur** : bleu-vert Zebron (par défaut), bleu, cyan, violet, rose, orange,
@@ -574,9 +572,9 @@ Zebron n’est pas le prestataire : contactez-le directement pour son service.
   dans le menu Zebron. iPhone/iPad : Safari → **Partager → Sur l’écran
   d’accueil**.
 - Sur téléphone, la barre du bas propose **Retour**, **Suivant**, **Accueil**,
-  **Actualiser** et **⋯** (RondConnect, partager, pays, langue). En dehors de
-  RondConnect, la barre du haut a aussi un bouton **RondConnect** (une icône
-  sur téléphone) qui ouvre le fil RondConnect depuis n’importe quelle page. Une fois connecté, sur
+  **Actualiser** et **⋯** (RondConnect, partager, pays, langue). Sur
+  ordinateur, ouvrez RondConnect depuis **All Zebron apps** dans la barre du
+  haut ou depuis le pied de page. Une fois connecté, sur
   RondConnect, les offres d’emploi, les pages entreprises et le Marché, elle affiche le
   réseau : **Retour**, **Accueil** (le fil RondConnect), **Réseau**
   (Mon réseau, avec le nombre d’invitations en attente), **Emplois**, **Marché** et **⋯**, dont le menu commence par **Moi** (votre profil) et **Messages** (⋯ est mis en évidence quand vous y êtes, et indique le nombre de conversations non lues). Le menu **⋮** en haut du fil RondConnect propose aussi **Réseau**, **Emplois**, **Entreprises**, **Messages** et **Moi** ; sur ordinateur, **Entreprises** est aussi dans la colonne de gauche, sous **My profile**. La
@@ -698,3 +696,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.50 | 2026-12-17 | Zebron platform team (rédigé avec Claude) | §9 : modifier une photo avant de la publier. Approbation du propriétaire nécessaire |
 | 1.51 | 2026-12-17 | Zebron platform team (rédigé avec Claude) | §5 : Mode dans le menu Plus de la barre du bas ; §9 : + dans la barre de RondConnect crée une publication ; §9, §12 : une seule cloche pour toutes les notifications. Approbation du propriétaire nécessaire |
 | 1.52 | 2026-12-17 | Zebron platform team (rédigé avec Claude) | §9 : ⓘ sur la page Récompenses sur téléphone. Approbation du propriétaire nécessaire |
+| 1.53 | 2026-12-17 | Zebron platform team (rédigé avec Claude) | §5 : le mode clair ou sombre n’est plus dans la barre du haut (barre du bas sur téléphone, pied de page sur ordinateur) ; §12 : plus de bouton RondConnect dans la barre du haut. Approbation du propriétaire nécessaire |

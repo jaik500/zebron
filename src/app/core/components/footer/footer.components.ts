@@ -1,6 +1,11 @@
-import { Component, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Component, computed, inject } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { NavigationEnd, Router, RouterLink } from '@angular/router';
+import { filter, map } from 'rxjs/operators';
 
+import { AppearanceButtonComponent } from '../../../shared/components/appearance/appearance-button.component';
+import { followsAppearance } from '../../appearance/appearance';
+import { AuthService } from '../../services/auth.service';
 import { PwaService } from '../../services/pwa.service';
 import { ZEBRON_SOCIAL_LINKS } from '../../config/social-links';
 
@@ -16,7 +21,7 @@ import { ZEBRON_SOCIAL_LINKS } from '../../config/social-links';
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, AppearanceButtonComponent],
 
   template: `
     <footer
@@ -161,6 +166,11 @@ import { ZEBRON_SOCIAL_LINKS } from '../../config/social-links';
               Facebook
             </a>
           </div>
+          <!-- Visitors on computers: light or dark mode (phones and tablets: bottom bar, More → Mode).
+               On the left, clear of the Ask for help button. -->
+          @if (showMode()) {
+            <app-appearance-button class="mt-4 hidden lg:block" />
+          }
           </div>
 
           <!-- ===================================================
@@ -213,6 +223,17 @@ import { ZEBRON_SOCIAL_LINKS } from '../../config/social-links';
                          hover:text-white"
                 >
                   Job Board
+                </a>
+              </li>
+              <li>
+                <a
+                  routerLink="/community"
+                  class="text-sm
+                         text-white/70
+                         transition
+                         hover:text-white"
+                >
+                  RondConnect
                 </a>
               </li>
               <li>
@@ -374,6 +395,22 @@ import { ZEBRON_SOCIAL_LINKS } from '../../config/social-links';
 })
 export class FooterComponent {
   protected readonly pwa = inject(PwaService);
+  private readonly auth = inject(AuthService);
+  private readonly router = inject(Router);
+
+  private readonly url = toSignal(
+    this.router.events.pipe(
+      filter((event) => event instanceof NavigationEnd),
+      map((event) => event.urlAfterRedirects),
+    ),
+    { initialValue: this.router.url },
+  );
+
+  /** Signed out, on a page with dark mode (signed-in people have it in Settings). */
+  protected readonly showMode = computed(
+    () => !this.auth.isLoading() && !this.auth.user() && followsAppearance(this.url()),
+  );
+
   protected readonly social = ZEBRON_SOCIAL_LINKS;
   readonly currentYear = new Date().getFullYear();
 }

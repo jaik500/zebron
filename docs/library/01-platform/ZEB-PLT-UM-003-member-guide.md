@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.52
+version: 1.53
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -92,11 +92,10 @@ Press your photo (or the account icon) in the header, or go to `/profile`.
 ### Dark mode and your color
 
 **Settings → Appearance**. A choice shows at once and follows you to your other
-devices. Not signed in? On Market, Companies or Services, press the half-filled
-circle in the top bar; only that browser remembers it. On a small phone,
-**All apps** is then at the bottom of some pages, not in the top bar. On phones
-and tablets you can also change the mode with **More → Mode** in the bottom bar,
-on the pages that have dark mode.
+devices. Not signed in? On Market, Companies or Services, press **Mode**
+at the bottom of the page on a computer; only that browser remembers it. On
+phones and tablets, signed in or not, change the mode with **More → Mode** in
+the bottom bar, on the pages that have dark mode.
 
 - **Mode**: **Light** (the default), **Dark** or **Same as my device**.
 - **Color**: Zebron teal (the default), blue, cyan, purple, rose, orange, green
@@ -505,9 +504,9 @@ their service.
 - **Install Zebron**: Android and computers: **Install the Zebron app** in the
   Zebron menu. iPhone/iPad: Safari → **Share → Add to Home Screen**.
 - On phones, the bottom bar has **Back**, **Forward**, **Home**, **Refresh**
-  and **⋯** (RondConnect, share, country, language). Outside RondConnect the
-  top bar also has a **RondConnect** button (an icon on phones) that opens
-  the RondConnect feed from any page. Signed in, on RondConnect, the job
+  and **⋯** (RondConnect, share, country, language). On
+  computers, open RondConnect from **All Zebron apps** in the top bar or from
+  the site footer. Signed in, on RondConnect, the job
   board, company pages and Market it shows the network instead: **Back**,
   **Home** (the RondConnect feed), **Network** (My network, with the number
   of invitations waiting), **Jobs**, **Market** and **⋯**, whose menu starts
@@ -630,3 +629,4 @@ ticket at `/support`.
 | 1.50 | 2026-12-17 | Zebron platform team (written with Claude) | §9: editing a photo before posting it. Owner approval needed |
 | 1.51 | 2026-12-17 | Zebron platform team (written with Claude) | §5: Mode in the bottom bar's More menu; §9: + in the RondConnect bar creates a post; §9, §12: one bell for all notifications. Owner approval needed |
 | 1.52 | 2026-12-17 | Zebron platform team (written with Claude) | §9: ⓘ on the Rewards page on phones. Owner approval needed |
+| 1.53 | 2026-12-17 | Zebron platform team (written with Claude) | §5: light or dark mode left the top bar (bottom bar on phones, site footer on computers); §12: no RondConnect button in the top bar. Owner approval needed |
