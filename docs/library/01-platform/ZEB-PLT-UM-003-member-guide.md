@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.47
+version: 1.48
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -304,6 +304,11 @@ each, 100 documents, 500 MB in all).
 - **Share something…**: a **Topic**, a **Title** and the text are required.
   The topic starts as **General**; choose another if it fits better.
   Add photos, tags, a poll or a resource.
+- **Editing a photo**: in the post form, **Edit** on a chosen photo lets you
+  crop it (any shape, **Square**, **4:5** or **16:9**), **Rotate**, **Flip**
+  and change **Brightness** and **Contrast**. **Reset** goes back to the
+  original; **Done** keeps the changes. Editing never makes the file larger
+  and doesn't change the photo on your device. Not possible after publishing.
 - **Formatting a post**: select words and choose **Bold**, **Italic**,
   **Underline**, **Crossed out** or **List** above the text (Ctrl+B, Ctrl+I,
   Ctrl+U on a computer). **Preview** shows the result. Web addresses, emails
@@ -608,3 +613,4 @@ ticket at `/support`.
 | 1.45 | 2026-12-17 | Zebron platform team (written with Claude) | §9: bold, italic, underline, crossed out, lists and links in RondConnect posts; occasion cards for Big text, which can also be changed in Edit post. Owner approval needed |
 | 1.46 | 2026-12-17 | Zebron platform team (written with Claude) | §5: dark mode and your color (Settings → Appearance). Owner approval needed |
 | 1.47 | 2026-12-17 | Zebron platform team (written with Claude) | §5: where All apps is on a small phone for visitors. Owner approval needed |
+| 1.48 | 2026-12-17 | Zebron platform team (written with Claude) | §9: editing a photo before posting it. Owner approval needed |

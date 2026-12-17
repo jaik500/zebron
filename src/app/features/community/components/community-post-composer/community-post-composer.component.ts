@@ -22,6 +22,7 @@ import {
   MatDialog,
   MatDialogModule,
   MatDialogRef,
+  MatDialogState,
 } from '@angular/material/dialog';
 
 /** Optional starting text, e.g. when sharing a Knowledge Center article. */
@@ -84,10 +85,18 @@ import { PostLookComponent } from '../post-attachments/post-look.component';
 import { TextFormatToolbarComponent } from '../../../../shared/text-format/text-format-toolbar.component';
 import { ResourcePickerDialogComponent } from '../post-attachments/resource-picker-dialog.component';
 import { MAX_POST_IMAGES, POST_IMAGE_ALT_MAX, POST_IMAGE_TYPES } from '../post-attachments/post-attachments';
+import { PhotoEdits, noEdits } from '../post-attachments/photo-edit';
+import type { PhotoEditorData, PhotoEditorResult } from '../post-attachments/photo-editor-dialog.component';
+import { I18nService } from '../../../../core/i18n/i18n.service';
 
 /** A photo picked in the composer, shrunk and waiting to be uploaded on Publish. */
 interface DraftPhoto {
   key: number;
+  /** The picked file: edits always start from it. */
+  file: File;
+  edits: PhotoEdits;
+  /** Size of the shrunk photo without edits; an edited one is never larger. */
+  uneditedBytes: number;
   blob: Blob;
   width: number;
   height: number;
@@ -384,7 +393,7 @@ interface DraftPhoto {
                 @for (photo of photos(); track photo.key; let index = $index) {
                   <li class="min-w-0">
                     <div class="relative overflow-hidden rounded-lg border border-slate-200 bg-slate-50">
-                      <img [src]="photo.previewUrl" alt="" class="aspect-square w-full object-cover" />
+                      <img [src]="photo.previewUrl" alt="" class="aspect-square w-full object-contain" />
                       <button
                         type="button"
                         (click)="removePhoto(photo.key)"
@@ -392,6 +401,17 @@ interface DraftPhoto {
                         [attr.aria-label]="'Remove photo ' + (index + 1)"
                       >
                         <mat-icon class="!h-4 !w-4 !text-[16px]">close</mat-icon>
+                      </button>
+                      <button
+                        type="button"
+                        (click)="editPhoto(photo.key)"
+                        [disabled]="saving()"
+                        class="absolute bottom-1 left-1 inline-flex h-8 items-center gap-1 rounded-full bg-black/60 px-2.5 text-xs font-semibold text-always-white hover:bg-black/80"
+                        [attr.aria-label]="'Edit photo {0}' | t: [index + 1]"
+                        data-testid="edit-photo"
+                      >
+                        <mat-icon class="!h-4 !w-4 !text-[16px]" aria-hidden="true">crop_rotate</mat-icon>
+                        {{ 'Edit' | t }}
                       </button>
                     </div>
                     <input
@@ -912,6 +932,8 @@ export class CommunityPostComposerComponent implements AfterViewInit {
   readonly altMax = POST_IMAGE_ALT_MAX;
   readonly photos = signal<DraftPhoto[]>([]);
   readonly preparingPhotos = signal(false);
+  private openingEditor = false;
+  private readonly i18n = inject(I18nService);
   readonly resource = signal<CommunityPostResource | null>(null);
   private photoKey = 0;
 
@@ -973,7 +995,10 @@ export class CommunityPostComposerComponent implements AfterViewInit {
       for (const file of files.slice(0, room)) {
         try {
           const prepared = await this.imageService.prepare(file);
-          this.photos.update((list) => [...list, { ...prepared, key: ++this.photoKey, alt: '' }]);
+          this.photos.update((list) => [
+            ...list,
+            { ...prepared, key: ++this.photoKey, alt: '', file, edits: noEdits(), uneditedBytes: prepared.blob.size },
+          ]);
         } catch (error) {
           this.toast.error(error instanceof Error ? `${file.name}: ${error.message}` : `${file.name} could not be added.`);
         }
@@ -987,6 +1012,36 @@ export class CommunityPostComposerComponent implements AfterViewInit {
     const photo = this.photos().find((item) => item.key === key);
     if (photo) URL.revokeObjectURL(photo.previewUrl);
     this.photos.update((list) => list.filter((item) => item.key !== key));
+  }
+
+  /** Crop, rotate, flip, brightness and contrast. The editor is downloaded on first use. */
+  async editPhoto(key: number): Promise<void> {
+    const photo = this.photos().find((item) => item.key === key);
+    if (!photo || this.openingEditor) return;
+    this.openingEditor = true;
+    try {
+      const { PhotoEditorDialogComponent } = await import('../post-attachments/photo-editor-dialog.component');
+      if (this.dialogRef.getState() !== MatDialogState.OPEN) return; // the post form was closed meanwhile
+      this.dialog
+        .open<InstanceType<typeof PhotoEditorDialogComponent>, PhotoEditorData, PhotoEditorResult>(PhotoEditorDialogComponent, {
+          data: { file: photo.file, edits: photo.edits, maxBytes: photo.uneditedBytes },
+          width: '40rem',
+          maxWidth: 'calc(100vw - 1rem)',
+          maxHeight: 'calc(100dvh - 1rem)',
+          autoFocus: 'dialog',
+          disableClose: true, // a drag that ends outside must not lose the edits; Cancel and Esc close it
+        })
+        .afterClosed()
+        .subscribe((result) => {
+          if (!result) return;
+          URL.revokeObjectURL(photo.previewUrl);
+          this.photos.update((list) => list.map((item) => (item.key === key ? { ...item, ...result } : item)));
+        });
+    } catch {
+      this.toast.error(this.i18n.t('The photo editor could not be opened. Check your connection and try again.'));
+    } finally {
+      this.openingEditor = false;
+    }
   }
 
   setAlt(key: number, alt: string): void {

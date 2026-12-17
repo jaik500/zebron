@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.47
+version: 1.48
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -337,6 +337,13 @@ fichiers PDF, EPUB, Word (.docx), texte et Markdown, visibles par vous seul
 - **Share something…** : un **Sujet**, un **Titre** et le texte sont
   obligatoires. Le sujet est **General** au départ ; choisissez-en un autre
   s’il convient mieux. Ajoutez des photos, étiquettes, un sondage ou une ressource.
+- **Modifier une photo** : dans le formulaire, **Modifier** sur une photo
+  choisie permet de la recadrer (forme libre, **Carré**, **4:5** ou
+  **16:9**), de la faire **Pivoter**, de la **Retourner** et de régler
+  **Luminosité** et **Contraste**. **Réinitialiser** revient à l’original ;
+  **Terminé** garde les changements. Le fichier n’est jamais plus lourd
+  qu’avant, et la photo sur votre appareil ne change pas. Ce n’est plus
+  possible après la publication.
 - **Mettre en forme une publication** : sélectionnez des mots et choisissez
   **Gras**, **Italique**, **Souligné**, **Barré** ou **Liste** au-dessus du
   texte (Ctrl+B, Ctrl+I, Ctrl+U sur un ordinateur). **Aperçu** montre le
@@ -674,3 +681,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.45 | 2026-12-17 | Zebron platform team (rédigé avec Claude) | §9 : gras, italique, souligné, barré, listes et liens dans les publications de RondConnect ; cartes d’occasion pour Big text, modifiable aussi dans Edit post. Approbation du propriétaire nécessaire |
 | 1.46 | 2026-12-17 | Zebron platform team (rédigé avec Claude) | §5 : mode sombre et couleur (Settings → Apparence). Approbation du propriétaire nécessaire |
 | 1.47 | 2026-12-17 | Zebron platform team (rédigé avec Claude) | §5 : emplacement de All apps sur un petit téléphone pour les visiteurs. Approbation du propriétaire nécessaire |
+| 1.48 | 2026-12-17 | Zebron platform team (rédigé avec Claude) | §9 : modifier une photo avant de la publier. Approbation du propriétaire nécessaire |
