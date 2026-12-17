@@ -107,6 +107,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-062 | 2026-12-17: one notification bell, create post button, light or dark on phones | `4a50069` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-062-2026-12-17.md` |
 | ZEB-PLT-RN-063 | 2026-12-17: Separated members | `e0c4e3e` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-063-2026-12-17.md` |
 | ZEB-PLT-RN-064 | 2026-12-17: simpler top bar, compact Rewards header | `46e784b` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-064-2026-12-17.md` |
+| ZEB-PLT-RN-065 | 2026-12-17: rewards test campaign for staging | `382390c` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-065-2026-12-17.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
