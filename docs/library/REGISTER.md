@@ -103,6 +103,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-058 | 2026-12-16: links and formatting in Messages, General topic, assistant icon, rewards fixes | `0501694` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-058-2026-12-16.md` |
 | ZEB-PLT-RN-059 | 2026-12-17: translate a message, Big text button | `cca42f2` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-059-2026-12-17.md` |
 | ZEB-PLT-RN-060 | 2026-12-17: dark mode and color, formatted posts, occasion cards | `39c5663` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-060-2026-12-17.md` |
+| ZEB-PLT-RN-061 | 2026-12-17: photo editor, notifications menu on phones | `5f5ba1b` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-061-2026-12-17.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
