@@ -50,7 +50,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
           <label class="relative min-w-0 flex-1 basis-56">
             <span class="sr-only">{{ 'Search groups' | t }}</span>
             <mat-icon aria-hidden="true" class="pointer-events-none absolute left-2.5 top-1/2 !h-5 !w-5 -translate-y-1/2 !text-[20px] text-slate-400">search</mat-icon>
-            <input type="search" class="h-9 w-full rounded-full border-0 bg-white pl-9 pr-3 text-sm text-navy placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-white/70"
+            <input type="search" class="h-9 w-full rounded-full border-0 bg-white pl-9 pr-3 text-sm text-navy placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-white/70"
               [placeholder]="'Search groups by name' | t" [ngModel]="search()" (ngModelChange)="onSearch($event)" />
           </label>
         </div>

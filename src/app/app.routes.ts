@@ -683,7 +683,7 @@ export const routes: Routes = [
         loadComponent: () => import('./features/support/pages/support-ticket.component').then((m) => m.SupportTicketComponent),
     },
     // -----------------------------------------------------
-    // NOTIFICATIONS (learning updates; features/notifications)
+    // NOTIFICATIONS (RondConnect and learning; features/notifications)
     // -----------------------------------------------------
     {
         path: 'notifications',
@@ -1045,14 +1045,9 @@ export const routes: Routes = [
     // COMMUNITY NOTIFICATIONS
     // -----------------------------------------------------
     {
+        // Old address (and phone notifications): the one Notifications page.
         path: 'community/notifications',
-        canActivate: [authGuard, featureGuard, policyGuard('rondconnect')],
-        data: {
-            featureKey: 'community',
-            title: 'Zebron | RondConnect notifications',
-            header: 'RondConnect',
-        },
-        loadComponent: () => import('./features/community/pages/community-notifications/community-notifications.component').then((m) => m.CommunityNotificationsComponent),
+        redirectTo: '/notifications?tab=rondconnect',
     },
     // -----------------------------------------------------
     // COMMUNITY CHAT

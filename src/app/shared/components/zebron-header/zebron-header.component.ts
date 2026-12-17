@@ -53,7 +53,7 @@ import {
   AuthService,
 } from '../../../core/services/auth.service';
 
-import { LearnerNotificationService } from '../../../features/notifications/learner-notification.service';
+import { NotificationCenterService } from '../../../features/notifications/notification-center.service';
  
 import {
   LoggerService,
@@ -386,7 +386,7 @@ import { followsAppearance } from '../../../core/appearance/appearance';
               routerLink="/apps"
               matTooltip="All Zebron apps"
               aria-label="All Zebron apps"
-              [class]="crowdedForVisitors() ? 'max-[440px]:!hidden' : ''"
+              [class]="crowded() ? 'max-[440px]:!hidden' : ''"
               class="
                 !h-10
                 !w-10
@@ -418,6 +418,29 @@ import { followsAppearance } from '../../../core/appearance/appearance';
  
  
             <!-- =================================================
+                 NOTIFICATIONS (signed in, every screen size): the only bell
+                 ================================================= -->
+
+            @if (isSignedIn()) {
+              @let unread = notifications.unreadCount();
+              <a
+                routerLink="/notifications"
+                routerLinkActive="!bg-always-white/15 !text-white"
+                data-testid="header-bell"
+                [attr.aria-label]="unread ? ('Notifications: {n} new' | t: { n: unread }) : ('Notifications' | t)"
+                [matTooltip]="'Notifications' | t"
+                class="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white transition hover:bg-always-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+              >
+                <mat-icon aria-hidden="true">{{ unread ? 'notifications_active' : 'notifications' }}</mat-icon>
+                @if (unread) {
+                  <span class="absolute right-0 top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-red-600 px-1 text-[11px] font-bold leading-none text-white ring-2 ring-navy" aria-hidden="true">
+                    {{ unread > 9 ? '9+' : unread }}
+                  </span>
+                }
+              </a>
+            }
+
+            <!-- =================================================
                  DESKTOP PROFILE / SIGN IN
                  ================================================= -->
  
@@ -430,20 +453,6 @@ import { followsAppearance } from '../../../core/appearance/appearance';
               "
             >
               @if (isSignedIn()) {
-                <a
-                  routerLink="/notifications"
-                  [routerLinkActive]="['!bg-always-white/15', '!text-white']"
-                  [attr.aria-label]="learnerNotifications.unreadCount() ? 'Notifications: ' + learnerNotifications.unreadCount() + ' new' : 'Notifications'"
-                  matTooltip="Notifications"
-                  class="relative mr-1 flex h-10 w-10 items-center justify-center rounded-full text-slate-200 transition hover:bg-always-white/10 hover:text-white"
-                >
-                  <mat-icon aria-hidden="true">{{ learnerNotifications.unreadCount() ? 'notifications_active' : 'notifications' }}</mat-icon>
-                  @if (learnerNotifications.unreadCount()) {
-                    <span class="absolute right-0.5 top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-amber-400 px-1 text-[11px] font-bold leading-none text-always-navy" aria-hidden="true">
-                      {{ learnerNotifications.unreadCount() > 9 ? '9+' : learnerNotifications.unreadCount() }}
-                    </span>
-                  }
-                </a>
                 <a
                   routerLink="/profile"
                   [routerLinkActive]="[
@@ -523,7 +532,7 @@ import { followsAppearance } from '../../../core/appearance/appearance';
               mat-icon-button
               type="button"
               [matMenuTriggerFor]="mobileNavigationMenu"
-              [attr.aria-label]="learnerNotifications.unreadCount() ? 'Open Zebron navigation (' + learnerNotifications.unreadCount() + ' new notifications)' : 'Open Zebron navigation'"
+              aria-label="Open Zebron navigation"
               class="
                 !relative
                 !h-10
@@ -537,9 +546,6 @@ import { followsAppearance } from '../../../core/appearance/appearance';
               <mat-icon>
                 menu
               </mat-icon>
-              @if (learnerNotifications.unreadCount()) {
-                <span class="absolute right-1.5 top-1.5 h-2.5 w-2.5 rounded-full bg-amber-400 ring-2 ring-navy" aria-hidden="true"></span>
-              }
             </button>
             } @else if (showSignIn()) {
               <a
@@ -635,13 +641,6 @@ import { followsAppearance } from '../../../core/appearance/appearance';
             </span>
           }
         </button>
-        <button mat-menu-item type="button" class="!h-9 !min-h-9" (click)="navigateTo('/notifications')">
-          <mat-icon class="!mr-2 !h-[18px] !w-[18px] !text-[18px]">notifications</mat-icon>
-          <span class="text-sm">Notifications</span>
-          @if (learnerNotifications.unreadCount()) {
-            <span class="ml-2 rounded-full bg-amber-400 px-1.5 text-[11px] font-bold text-always-navy">{{ learnerNotifications.unreadCount() }}</span>
-          }
-        </button>
         <button mat-menu-item type="button" class="!h-9 !min-h-9" (click)="navigateTo('/rewards')">
           <mat-icon class="!mr-2 !h-[18px] !w-[18px] !text-[18px]">redeem</mat-icon>
           <span class="text-sm">Rewards</span>
@@ -699,9 +698,9 @@ export class ZebronHeaderComponent {
   private readonly authService =
     inject(AuthService);
 
-  /** Learning updates: the bell's unread count (features/notifications). */
-  protected readonly learnerNotifications =
-    inject(LearnerNotificationService);
+  /** The bell: RondConnect and learning together, live (features/notifications). */
+  protected readonly notifications =
+    inject(NotificationCenterService);
  
   private readonly router =
     inject(Router);
@@ -857,10 +856,12 @@ export class ZebronHeaderComponent {
   protected readonly showAppearance = computed(() => followsAppearance(this.currentUrl()));
 
   /**
-   * Visitors get both the RondConnect and the Appearance button here: on a
-   * small phone the title has no room left, so All apps is only in the footer.
+   * Too many icons for a small phone's top bar (440 px or less): All apps
+   * steps aside. Visitors: where RondConnect and Appearance both show (All
+   * apps is also in those pages' footer). Signed in: where RondConnect shows
+   * beside the bell (All apps is then in the ☰ menu).
    */
-  protected readonly crowdedForVisitors = computed(() => !this.isSignedIn() && this.showAppearance() && this.showRondConnectLink());
+  protected readonly crowded = computed(() => this.showRondConnectLink() && (this.isSignedIn() || this.showAppearance()));
 
   protected readonly organizationDashboardLink = computed(() => {
     const url = this.currentUrl().split(/[?#]/)[0];

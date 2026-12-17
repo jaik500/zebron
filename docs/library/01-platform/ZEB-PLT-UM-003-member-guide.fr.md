@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.50
+version: 1.51
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -102,7 +102,9 @@ Appuyez sur votre photo (ou l’icône de compte) en haut, ou allez sur
 autres appareils. Pas connecté ? Sur le Marché, Entreprises ou Services, appuyez
 sur le cercle à moitié plein dans la barre du haut ; seul ce navigateur s’en
 souvient. Sur un petit téléphone, **All apps** (toutes les applications) se
-trouve alors en bas de certaines pages, et non dans la barre du haut.
+trouve alors en bas de certaines pages, et non dans la barre du haut. Sur
+téléphone et tablette, **Plus → Mode** dans la barre du bas change aussi le mode,
+sur les pages qui ont le mode sombre.
 
 - **Mode** : **Clair** (par défaut), **Sombre** ou **Comme mon appareil**.
 - **Couleur** : bleu-vert Zebron (par défaut), bleu, cyan, violet, rose, orange,
@@ -367,13 +369,12 @@ fichiers PDF, EPUB, Word (.docx), texte et Markdown, visibles par vous seul
   ce sujet de Pour vous. Les deux sont privés et ont **Annuler** ;
   **Masqués (n)** sous les onglets les liste, touchez-en un pour le
   réafficher.
-- **La barre turquoise de RondConnect** : Messages, Trouver des personnes
-  et **⋮** (Plus). **⋮** contient **Notifications** (un point rouge sur ⋮
-  signale des notifications non lues), **Communautés** et, pour les
+- **La barre turquoise de RondConnect** : **+** (Créer une publication, à
+  portée pendant que vous faites défiler), Messages, Trouver des personnes
+  et **⋮** (Plus). **⋮** contient **Communautés**, **Groupes** et, pour les
   modérateurs, **Paramètres** ; sur téléphone aussi **Publications** et
-  **Trouver des personnes**. Sur la page Notifications, **Mark all as read**
-  (tout marquer comme lu) est en haut ; sur téléphone, dans le **⋮** à côté
-  de la cloche.
+  **Trouver des personnes**. Les notifications sont sous la
+  cloche de la barre du haut (§12).
 - **Communautés** (⋮ → Communautés, ou la colonne de gauche sur ordinateur) :
   les vôtres d’abord, puis les autres à découvrir, une ligne compacte
   chacune. Touchez une ligne pour ouvrir la communauté ; **Rejoindre** ou
@@ -556,7 +557,13 @@ Zebron n’est pas le prestataire : contactez-le directement pour son service.
 
 ## 12. Notifications et application Zebron
 
-- **Notifications** (la cloche → `/notifications`) : activez les notifications
+- **Notifications** : la **cloche** de la barre du haut, sur chaque page, compte
+  les nouveautés. Elle ouvre une seule liste avec les onglets **Tous**,
+  **RondConnect** (commentaires, réponses, j’aime, abonnements, relations) et
+  **Apprentissage** (cours, devoirs, échéances). **Tout marquer comme lu**
+  vide l’onglet ouvert ; sur téléphone, c’est dans **⋮**.
+- **Réglages des notifications** (la roue dentée de cette page ; sur téléphone
+  **⋮ → Réglages des notifications**) : activez les notifications
   sur chaque appareil (**Turn on**), envoyez un test (**Send a test**), et
   choisissez ce que vous recevez (messages, demandes d’assistance,
   réservations, apprentissage, communauté, alertes emploi). Sur iPhone et
@@ -687,3 +694,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.48 | 2026-12-17 | Zebron platform team (rédigé avec Claude) | §9 : les couleurs et les occasions s’affichent quand Big text est activé. Approbation du propriétaire nécessaire |
 | 1.49 | 2026-12-17 | Zebron platform team (rédigé avec Claude) | §9 : Mark all as read est dans le menu ⋮ sur téléphone. Approbation du propriétaire nécessaire |
 | 1.50 | 2026-12-17 | Zebron platform team (rédigé avec Claude) | §9 : modifier une photo avant de la publier. Approbation du propriétaire nécessaire |
+| 1.51 | 2026-12-17 | Zebron platform team (rédigé avec Claude) | §5 : Mode dans le menu Plus de la barre du bas ; §9 : + dans la barre de RondConnect crée une publication ; §9, §12 : une seule cloche pour toutes les notifications. Approbation du propriétaire nécessaire |

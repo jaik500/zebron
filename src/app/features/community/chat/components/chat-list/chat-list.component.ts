@@ -119,7 +119,7 @@ import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-
               <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">search</mat-icon>
               <input
                 type="search"
-                class="min-w-0 flex-1 bg-transparent text-sm text-gray-900 outline-none placeholder:text-gray-600"
+                class="min-w-0 flex-1 bg-transparent text-sm text-gray-900 outline-none placeholder:text-gray-500"
                 [placeholder]="'Search conversations' | t"
                 [attr.aria-label]="'Search conversations' | t"
                 [value]="search()"

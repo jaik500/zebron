@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.50
+version: 1.51
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -94,7 +94,9 @@ Press your photo (or the account icon) in the header, or go to `/profile`.
 **Settings → Appearance**. A choice shows at once and follows you to your other
 devices. Not signed in? On Market, Companies or Services, press the half-filled
 circle in the top bar; only that browser remembers it. On a small phone,
-**All apps** is then at the bottom of some pages, not in the top bar.
+**All apps** is then at the bottom of some pages, not in the top bar. On phones
+and tablets you can also change the mode with **More → Mode** in the bottom bar,
+on the pages that have dark mode.
 
 - **Mode**: **Light** (the default), **Dark** or **Same as my device**.
 - **Color**: Zebron teal (the default), blue, cyan, purple, rose, orange, green
@@ -328,11 +330,11 @@ each, 100 documents, 500 MB in all).
   in <topic>** hides that topic from For you. Both are private and have
   **Undo**; **Hidden (n)** under the tabs lists them, tap one to show it
   again.
-- **The teal RondConnect bar**: Messages, Find people and **⋮** (More).
-  **⋮** holds **Notifications** (a red dot on ⋮ means unread ones),
-  **Communities** and, for moderators, **Settings**; on phones also
-  **Posts from** and **Find people**. On the Notifications page, **Mark all
-  as read** is at the top; on phones it is in the **⋮** beside the bell.
+- **The teal RondConnect bar**: **+** (Create a post, in reach while you
+  scroll), Messages, Find people and **⋮** (More).
+  **⋮** holds **Communities**, **Groups** and, for moderators, **Settings**; on phones also
+  **Posts from** and **Find people**. Notifications
+  are under the bell in the top bar (§12).
 - **Communities** (⋮ → Communities, or the left column on computers):
   yours first, then others to discover, one compact row each. Tap a row to
   open the community; **Join** or **Ask to join** on those you aren't in.
@@ -488,7 +490,13 @@ their service.
 
 ## 12. Notifications and the Zebron app
 
-- **Notifications** (the bell → `/notifications`): **Turn on** phone
+- **Notifications**: the **bell** in the top bar, on every page, counts what
+  is new. It opens one list with the tabs **All**, **RondConnect** (comments,
+  replies, likes, follows, connections) and **Learning** (courses,
+  assignments, due dates). **Mark all as read** clears the open tab; on
+  phones it is in **⋮**.
+- **Notification settings** (the gear on that page; on phones **⋮ →
+  Notification settings**): **Turn on** phone
   notifications on each device, **Send a test**, and choose what you get
   (messages, support requests, bookings, learning, community, job alerts).
   On iPhone and iPad they work only in the installed app.
@@ -618,3 +626,4 @@ ticket at `/support`.
 | 1.48 | 2026-12-17 | Zebron platform team (written with Claude) | §9: the colours and occasions show when Big text is on. Owner approval needed |
 | 1.49 | 2026-12-17 | Zebron platform team (written with Claude) | §9: Mark all as read is in the ⋮ menu on phones. Owner approval needed |
 | 1.50 | 2026-12-17 | Zebron platform team (written with Claude) | §9: editing a photo before posting it. Owner approval needed |
+| 1.51 | 2026-12-17 | Zebron platform team (written with Claude) | §5: Mode in the bottom bar's More menu; §9: + in the RondConnect bar creates a post; §9, §12: one bell for all notifications. Owner approval needed |

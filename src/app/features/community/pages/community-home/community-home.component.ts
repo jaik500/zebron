@@ -85,10 +85,6 @@ import {
 } from '../../components/community-trending/community-trending.component';
 
 import {
-  CommunityNotificationStore,
-} from '../../store/community-notification.store';
-
-import {
   AuthService,
 } from '../../../../core/services/auth.service';
 
@@ -213,8 +209,8 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
              ======================================================== -->
 
         <!-- Sticky on every screen, just below Zebron's fixed top bar
-             (top-14, 56 px; the page starts at mt-14), so the Messages and
-             notification buttons stay visible while scrolling. The bar is
+             (top-14, 56 px; the page starts at mt-14), so the Create a post
+             and Messages buttons stay visible while scrolling. The bar is
              h-10 (40 px); the side columns stick below it. -->
         <div
           class="zb-community-bar
@@ -286,6 +282,22 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
             <!-- "Posts from": the public feed's country (Home and Trending). -->
             <app-community-feed-country #countryPicker class="max-sm:hidden" />
             <span aria-hidden="true" class="mx-1 hidden h-5 w-px bg-always-white/25 sm:block"></span>
+
+
+            <!-- CREATE A POST: in reach after scrolling past the "Share something" card. -->
+            @if (canCompose()) {
+              <button
+                mat-icon-button
+                type="button"
+                data-testid="header-create-post"
+                [attr.aria-label]="'Create a post' | t"
+                [matTooltip]="'Create a post' | t"
+                class="!text-white hover:!bg-always-white/10"
+                (click)="openPostComposer()"
+              >
+                <mat-icon>add_circle</mat-icon>
+              </button>
+            }
 
 
             <!-- ====================================================
@@ -744,8 +756,8 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
             </a>
 
             <!-- ====================================================
-                 MORE (⋮), every screen size: Notifications, Communities
-                 and Settings; on phones also Posts from and Find people,
+                 MORE (⋮), every screen size: Communities, Groups
+                 and Settings (notifications: the bell in the top bar); on phones also Posts from and Find people,
                  which are in the bar from 640 px.
                  ==================================================== -->
 
@@ -754,14 +766,11 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
               type="button"
               data-testid="community-more"
               [matMenuTriggerFor]="moreMenu"
-              [attr.aria-label]="hasUnreadNotifications() ? ('More, unread notifications' | t) : ('More' | t)"
+              [attr.aria-label]="'More' | t"
               [matTooltip]="'More' | t"
               class="relative !text-white hover:!bg-always-white/10"
             >
               <mat-icon>more_vert</mat-icon>
-              @if (hasUnreadNotifications()) {
-                <span aria-hidden="true" class="pointer-events-none absolute right-1.5 top-1.5 h-2.5 w-2.5 rounded-full bg-red-600 ring-2 ring-brand"></span>
-              }
             </button>
 
             <mat-menu #moreMenu="matMenu" xPosition="before">
@@ -775,15 +784,6 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
                 }
                 <mat-divider></mat-divider>
               }
-              <a mat-menu-item routerLink="/community/notifications">
-                <mat-icon>{{ hasUnreadNotifications() ? 'notifications' : 'notifications_none' }}</mat-icon>
-                <span>{{ 'Notifications' | t }}</span>
-                @if (hasUnreadNotifications()) {
-                  <span class="ml-2 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-red-600 px-1.5 text-[11px] font-bold leading-none text-white">
-                    {{ unreadNotificationCount() > 99 ? '99+' : unreadNotificationCount() }}
-                  </span>
-                }
-              </a>
               @if (countryPicker.visible()) {
                 <button mat-menu-item type="button" class="sm:!hidden" [matMenuTriggerFor]="countrySubmenu">
                   <mat-icon>public</mat-icon>
@@ -900,7 +900,7 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
               }
 
               <!-- COMPOSER -->
-              @if (!groupPage || (groups.current()?.status === 'member' && groupTab() === 'posts')) {
+              @if (canCompose()) {
 
               <mat-card
                 class="mb-5
@@ -1270,12 +1270,6 @@ export class CommunityHomeComponent
   });
 
 
-  readonly notificationStore =
-    inject(
-      CommunityNotificationStore,
-    );
-
-
   readonly chatStore =
     inject(ChatStore);
 
@@ -1315,6 +1309,11 @@ export class CommunityHomeComponent
 
   protected readonly groupTab =
     signal<CommunityGroupTab>('posts');
+
+  /** Posting from here: the feed, or a community's Posts tab for its members. */
+  protected readonly canCompose = computed(
+    () => !this.groupPage || (this.groups.current()?.status === 'member' && this.groupTab() === 'posts'),
+  );
 
   /**
    * A private group the viewer is not a member of: its posts are for
@@ -1445,9 +1444,6 @@ export class CommunityHomeComponent
     this.openSharedContent();
 
 
-    this.loadNotifications();
-
-
     this.loadChatConversations();
   }
 
@@ -1478,29 +1474,6 @@ export class CommunityHomeComponent
     this.pageTitleService.setTitle(current.group.name);
     if (this.groupClosedToViewer()) return;
     await this.store.loadInitialData();
-  }
-
-
-  // =============================================================
-  // LOAD NOTIFICATIONS
-  // =============================================================
-
-  private loadNotifications(): void {
-
-    const currentUserId =
-      this.currentUserId();
-
-
-    if (!currentUserId) {
-      return;
-    }
-
-
-    void this.notificationStore
-      .loadNotifications(
-        currentUserId,
-        50,
-      );
   }
 
 
@@ -1923,24 +1896,6 @@ export class CommunityHomeComponent
         'chat',
       ],
     );
-  }
-
-
-  // =============================================================
-  // NOTIFICATION STATE
-  // =============================================================
-
-  hasUnreadNotifications(): boolean {
-
-    return this.notificationStore
-      .hasUnread();
-  }
-
-
-  unreadNotificationCount(): number {
-
-    return this.notificationStore
-      .unreadCount();
   }
 
 

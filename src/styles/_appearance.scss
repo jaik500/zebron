@@ -94,6 +94,34 @@ html:root[class*='zb-accent-'] {
   --mat-select-focused-arrow-color: var(--zb-accent);
 }
 
+// ---------- Hints in empty fields ----------
+// Placeholders, and Material labels resting inside an empty field: fainter
+// than typed text, so an empty field never looks filled in, but still
+// readable (4.5:1 on the field). Once the field has a value or the focus, the
+// label floats above it and takes its normal color.
+html:root {
+  --zb-hint-color: #64748b;
+  --mat-form-field-outlined-input-text-placeholder-color: var(--zb-hint-color);
+  --mat-form-field-filled-input-text-placeholder-color: var(--zb-hint-color);
+  --mat-select-placeholder-text-color: var(--zb-hint-color);
+}
+
+// Material's own class while the label rests inside the field.
+.mat-mdc-form-field.mat-form-field-hide-placeholder {
+  --mat-form-field-outlined-label-text-color: var(--zb-hint-color);
+  --mat-form-field-outlined-hover-label-text-color: var(--zb-hint-color);
+  --mat-form-field-filled-label-text-color: var(--zb-hint-color);
+  --mat-form-field-filled-hover-label-text-color: var(--zb-hint-color);
+}
+
+// Plain inputs. In the base layer: a page's placeholder: class still wins.
+@layer base {
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--zb-hint-color);
+  }
+}
+
 // ---------- Dark mode ----------
 $dark-page: #0f171c;
 $dark-card: #182329;
@@ -103,6 +131,7 @@ $dark-line-strong: #43555f;
 $dark-text: #e6edf0;
 $dark-text-soft: #b9c5cb;
 $dark-text-faint: #9aaab2;
+$dark-hint: #84949d;
 
 html.zb-dark {
   color-scheme: dark;
@@ -113,6 +142,7 @@ html.zb-dark {
   --zb-card-color: #{$dark-card};
   --zb-raised-color: #{$dark-raised};
   --zb-line-color: #{$dark-line};
+  --zb-hint-color: #{$dark-hint};
 
   body {
     color-scheme: dark;
@@ -268,8 +298,8 @@ html.zb-dark {
 
     .mat-mdc-input-element::placeholder,
     &.mat-form-field-hide-placeholder .mat-mdc-input-element::placeholder {
-      color: $dark-text-faint !important;
-      -webkit-text-fill-color: $dark-text-faint !important;
+      color: $dark-hint !important;
+      -webkit-text-fill-color: $dark-hint !important;
     }
 
     &:hover .mat-mdc-text-field-wrapper {
@@ -297,7 +327,7 @@ html.zb-dark {
   // Plain inputs: a page gives them a border, the browser the rest.
   input::placeholder,
   textarea::placeholder {
-    color: $dark-text-faint;
+    color: $dark-hint;
   }
 
   .kc-table-wrap,

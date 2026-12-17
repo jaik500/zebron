@@ -5,6 +5,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatSnackBar } from '@angular/material/snack-bar';
 
+import { APPEARANCE_MODES, AppearanceMode, followsAppearance } from '../../../core/appearance/appearance';
+import { AppearanceService } from '../../../core/appearance/appearance.service';
 import { CountryCode } from '../../../core/country/country';
 import { CountryService } from '../../../core/country/country.service';
 import { AuthService } from '../../../core/services/auth.service';
@@ -22,7 +24,7 @@ export const NAV_BAR_HIDE_MS = 5000;
 
 /**
  * Navigation bar for phones and tablets: Back, Forward, Home, Refresh and a ⋯
- * menu (share this page, country, language, and installing the app where that is
+ * menu (share this page, light or dark mode, country, language, and installing the app where that is
  * possible). Share opens the phone's share sheet, or copies the link where
  * there is none.
  *
@@ -200,12 +202,45 @@ export const NAV_BAR_HIDE_MS = 5000;
           <mat-icon aria-hidden="true">share</mat-icon>
           <span>{{ 'Share this page' | t }}</span>
         </button>
+        <!-- Light or dark mode: a dropdown inside the menu, on the pages that follow it. -->
+        @if (modeApplies()) {
+          <button
+            mat-menu-item
+            type="button"
+            data-testid="app-nav-mode"
+            [attr.aria-expanded]="modeOpen()"
+            (click)="$event.stopPropagation(); modeOpen.set(!modeOpen()); countryOpen.set(false); languageOpen.set(false); policiesOpen.set(false)"
+          >
+            <mat-icon aria-hidden="true">{{ currentMode().icon }}</mat-icon>
+            <span class="flex w-full items-center gap-2">
+              <span>{{ 'Mode' | t }}</span>
+              <span class="ml-auto whitespace-nowrap font-semibold text-brand">{{ currentMode().label | t }}</span>
+              <mat-icon aria-hidden="true" class="!m-0 text-gray-500">{{ modeOpen() ? 'expand_less' : 'expand_more' }}</mat-icon>
+            </span>
+          </button>
+          @if (modeOpen()) {
+            <div class="bg-gray-50" role="group" [attr.aria-label]="'Mode' | t">
+              @for (mode of modes; track mode.key) {
+                @let chosen = mode.key === currentMode().key;
+                <button mat-menu-item type="button" class="!pl-14" role="menuitemradio" [attr.aria-checked]="chosen" [attr.data-testid]="'app-nav-mode-' + mode.key" (click)="chooseMode(mode.key)">
+                  <span class="flex w-full items-center gap-2">
+                    <mat-icon aria-hidden="true" class="!m-0 !h-5 !w-5 !text-[20px]" [class]="chosen ? '!text-brand' : 'text-gray-500'">{{ mode.icon }}</mat-icon>
+                    <span class="min-w-0 flex-1" [class]="chosen ? 'font-semibold text-brand' : 'text-gray-900'">{{ mode.label | t }}</span>
+                    @if (chosen) {
+                      <mat-icon aria-hidden="true" class="!m-0 !text-brand">check</mat-icon>
+                    }
+                  </span>
+                </button>
+              }
+            </div>
+          }
+        }
         <!-- Country: a dropdown inside the menu, like the header's country menu. -->
         <button
           mat-menu-item
           type="button"
           [attr.aria-expanded]="countryOpen()"
-          (click)="$event.stopPropagation(); countryOpen.set(!countryOpen()); languageOpen.set(false); policiesOpen.set(false)"
+          (click)="$event.stopPropagation(); countryOpen.set(!countryOpen()); modeOpen.set(false); languageOpen.set(false); policiesOpen.set(false)"
         >
           <mat-icon aria-hidden="true">public</mat-icon>
           <span class="flex w-full items-center gap-2">
@@ -234,7 +269,7 @@ export const NAV_BAR_HIDE_MS = 5000;
           mat-menu-item
           type="button"
           [attr.aria-expanded]="languageOpen()"
-          (click)="$event.stopPropagation(); languageOpen.set(!languageOpen()); countryOpen.set(false); policiesOpen.set(false)"
+          (click)="$event.stopPropagation(); languageOpen.set(!languageOpen()); modeOpen.set(false); countryOpen.set(false); policiesOpen.set(false)"
         >
           <mat-icon aria-hidden="true">translate</mat-icon>
           <span class="flex w-full items-center gap-2">
@@ -265,7 +300,7 @@ export const NAV_BAR_HIDE_MS = 5000;
           mat-menu-item
           type="button"
           [attr.aria-expanded]="policiesOpen()"
-          (click)="$event.stopPropagation(); policiesOpen.set(!policiesOpen()); countryOpen.set(false); languageOpen.set(false)"
+          (click)="$event.stopPropagation(); policiesOpen.set(!policiesOpen()); modeOpen.set(false); countryOpen.set(false); languageOpen.set(false)"
         >
           <mat-icon aria-hidden="true">gavel</mat-icon>
           <span class="flex w-full items-center gap-2">
@@ -345,6 +380,7 @@ export class AppNavBarComponent {
   protected readonly back = inject(BackNavigationService);
   protected readonly localization = inject(LocalizationService);
   protected readonly country = inject(CountryService);
+  private readonly appearance = inject(AppearanceService);
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
   private readonly i18n = inject(I18nService);
@@ -376,6 +412,11 @@ export class AppNavBarComponent {
   protected readonly languageOpen = signal(false);
   /** The country list inside the ⋯ menu is open. */
   protected readonly countryOpen = signal(false);
+  /** The Mode list (light or dark) inside the ⋯ menu is open. */
+  protected readonly modeOpen = signal(false);
+  protected readonly modes = APPEARANCE_MODES;
+  protected readonly modeApplies = computed(() => followsAppearance(this.url()));
+  protected readonly currentMode = computed(() => APPEARANCE_MODES.find((mode) => mode.key === this.appearance.choice().mode) ?? APPEARANCE_MODES[0]);
   /** The page's View dropdown inside the ⋯ menu. */
   protected readonly viewOpen = signal(false);
   /** The Policies list inside the ⋯ menu is open. */
@@ -468,6 +509,7 @@ export class AppNavBarComponent {
 
   protected menuClosed(): void {
     this.menuOpen.set(false);
+    this.modeOpen.set(false);
     this.languageOpen.set(false);
     this.countryOpen.set(false);
     this.viewOpen.set(false);
@@ -535,6 +577,11 @@ export class AppNavBarComponent {
       // Clipboard blocked: show the link so it can be copied by hand.
       window.prompt(this.i18n.t('Copy this link'), url);
     }
+  }
+
+  /** Light, dark or the device's: kept on this device and, when signed in, on the account. */
+  protected chooseMode(mode: AppearanceMode): void {
+    void this.auth.saveAppearance(this.appearance.choose({ mode }));
   }
 
   /** Chosen here: kept on this device and, when signed in, on the profile (as in the header menu). */

@@ -1,0 +1,62 @@
+import { describe, expect, it } from 'vitest';
+
+import { communityLink, inTab, initials, listNotifications, timeAgo } from '../../src/app/features/notifications/notification-list';
+
+const at = (iso: string) => ({ toDate: () => new Date(iso) }) as never;
+const community = (id: string, iso: string | null, read = false) =>
+  ({ id, recipientId: 'me', type: 'comment', message: `c-${id}`, read, postId: 'p1', createdAt: iso ? at(iso) : null }) as never;
+const learning = (id: string, iso: string, read = false, link = '/courses/a') =>
+  ({ id, kind: 'due_soon', title: `l-${id}`, body: 'b', link, read, createdAt: new Date(iso) }) as never;
+
+describe('listNotifications', () => {
+  it('puts both kinds in one list, newest first', () => {
+    const list = listNotifications(
+      [community('1', '2026-12-17T10:00:00Z'), community('2', '2026-12-15T10:00:00Z', true)],
+      [learning('1', '2026-12-16T10:00:00Z')],
+      () => 'schedule',
+    );
+    expect(list.map((item) => item.key)).toEqual(['rondconnect:1', 'learning:1', 'rondconnect:2']);
+    expect(list.filter((item) => !item.read)).toHaveLength(2);
+    expect(list.filter((item) => inTab(item, 'learning')).map((item) => item.title)).toEqual(['l-1']);
+    expect(list.filter((item) => inTab(item, 'rondconnect'))).toHaveLength(2);
+  });
+
+  it('shows one without a time yet first', () => {
+    const list = listNotifications([community('old', '2026-12-17T10:00:00Z'), community('new', null)], [], () => '');
+    expect(list[0].id).toBe('new');
+  });
+
+  it('has no link for an update that only points to this page', () => {
+    expect(listNotifications([], [learning('1', '2026-12-16T10:00:00Z', false, '/notifications')], () => '')[0].link).toBeNull();
+  });
+});
+
+describe('communityLink', () => {
+  it('uses the stored address, then the post, then the person', () => {
+    expect(communityLink({ route: '/services/x?y=1', postId: 'p', actorId: 'a' })).toBe('/services/x?y=1');
+    expect(communityLink({ route: null, postId: 'p', actorId: 'a' })).toBe('/community/post/p');
+    expect(communityLink({ route: null, postId: null, actorId: 'a' })).toBe('/community/users/a');
+    expect(communityLink({ route: null, postId: null, actorId: null })).toBeNull();
+  });
+
+  it('never leaves Zebron', () => {
+    for (const route of ['https://evil.example', '//evil.example', '/\\evil.example', 'javascript:alert(1)']) {
+      expect(communityLink({ route, postId: null, actorId: null })).toBeNull();
+    }
+  });
+});
+
+describe('timeAgo and initials', () => {
+  const now = new Date('2026-12-17T12:00:00Z');
+  it('counts minutes, hours and days, then gives way to the date', () => {
+    expect(timeAgo(new Date('2026-12-17T11:59:40Z'), now)?.text).toBe('Just now');
+    expect(timeAgo(new Date('2026-12-17T11:55:00Z'), now)).toEqual({ text: '{n} min ago', n: 5 });
+    expect(timeAgo(new Date('2026-12-17T02:00:00Z'), now)).toEqual({ text: '{n} h ago', n: 10 });
+    expect(timeAgo(new Date('2026-12-16T11:00:00Z'), now)?.text).toBe('Yesterday');
+    expect(timeAgo(new Date('2026-12-14T11:00:00Z'), now)).toEqual({ text: '{n} days ago', n: 3 });
+    expect(timeAgo(new Date('2026-12-01T11:00:00Z'), now)).toBeNull();
+  });
+  it('makes initials', () => {
+    expect([initials('Ada Lovelace'), initials('yuuuu'), initials(' ')]).toEqual(['AL', 'YU', '?']);
+  });
+});

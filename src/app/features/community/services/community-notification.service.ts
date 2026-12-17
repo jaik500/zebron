@@ -4,11 +4,14 @@ import {
   addDoc,
   collection,
   doc,
+  type FirestoreError,
   getDocs,
   limit,
+  onSnapshot,
   orderBy,
   query,
   Timestamp,
+  type Unsubscribe,
   updateDoc,
   where,
   writeBatch,
@@ -93,92 +96,26 @@ export class CommunityNotificationService {
   }
 
   // =============================================================
-  // GET NOTIFICATIONS
+  // WATCH NOTIFICATIONS
   // =============================================================
 
-  async getNotifications(
+  /** The newest notifications, now and on every change. Returns the function that stops it. */
+  watchNotifications(
     recipientId: string,
+    onChange: (notifications: CommunityNotification[]) => void,
+    onError: (error: FirestoreError) => void,
     maxResults: number = 50,
-  ): Promise<CommunityNotification[]> {
-    if (!recipientId) {
-      return [];
-    }
-
-    const notificationsRef = collection(
-      firestore,
-      this.collectionName,
-    );
-
-    const notificationsQuery = query(
-      notificationsRef,
-      where('recipientId', '==', recipientId),
-      orderBy('createdAt', 'desc'),
-      limit(maxResults),
-    );
-
-    const snapshot = await getDocs(
-      notificationsQuery,
-    );
-
-    return snapshot.docs.map((notificationDoc) =>
-      this.mapNotification(
-        notificationDoc.id,
-        notificationDoc.data(),
+  ): Unsubscribe {
+    return onSnapshot(
+      query(
+        collection(firestore, this.collectionName),
+        where('recipientId', '==', recipientId),
+        orderBy('createdAt', 'desc'),
+        limit(maxResults),
       ),
+      (snapshot) => onChange(snapshot.docs.map((item) => this.mapNotification(item.id, item.data()))),
+      onError,
     );
-  }
-
-  // =============================================================
-  // GET UNREAD NOTIFICATIONS
-  // =============================================================
-
-  async getUnreadNotifications(
-    recipientId: string,
-    maxResults: number = 50,
-  ): Promise<CommunityNotification[]> {
-    if (!recipientId) {
-      return [];
-    }
-
-    const notificationsRef = collection(
-      firestore,
-      this.collectionName,
-    );
-
-    const notificationsQuery = query(
-      notificationsRef,
-      where('recipientId', '==', recipientId),
-      where('read', '==', false),
-      orderBy('createdAt', 'desc'),
-      limit(maxResults),
-    );
-
-    const snapshot = await getDocs(
-      notificationsQuery,
-    );
-
-    return snapshot.docs.map((notificationDoc) =>
-      this.mapNotification(
-        notificationDoc.id,
-        notificationDoc.data(),
-      ),
-    );
-  }
-
-  // =============================================================
-  // GET UNREAD COUNT
-  // =============================================================
-
-  async getUnreadCount(
-    recipientId: string,
-  ): Promise<number> {
-    const notifications =
-      await this.getUnreadNotifications(
-        recipientId,
-        100,
-      );
-
-    return notifications.length;
   }
 
   // =============================================================

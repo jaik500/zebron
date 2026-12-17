@@ -1,107 +1,174 @@
-import { ChangeDetectionStrategy, Component, inject, OnInit, signal } from '@angular/core';
-import { DatePipe } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
+import { DatePipe, NgTemplateOutlet } from '@angular/common';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
 
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { NotificationService } from '../../core/services/notification.service';
 
-import { LearnerNotification, LearnerNotificationService, NOTIFICATION_KINDS } from './learner-notification.service';
+import { LearnerNotificationService } from './learner-notification.service';
+import { NotificationCenterService } from './notification-center.service';
+import { ListedNotification, NOTIFICATION_TABS, NotificationTab, inTab, initials, timeAgo } from './notification-list';
 import { NotificationSettingsComponent } from './notification-settings.component';
 
 /**
- * /notifications: the learner's updates (courses assigned, assignments,
- * reviews, due dates), phone notifications (notification-settings) and the
- * switch for the summary email.
+ * /notifications: everything new for the signed-in person, opened from the
+ * header bell. Tabs: All, RondConnect, Learning (?tab=). The settings (phone
+ * notifications, the summary email) open from the gear, or ⋮ on phones.
  */
 @Component({
   selector: 'app-notifications',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, RouterLink, MatIconModule, TranslatePipe, NotificationSettingsComponent],
+  imports: [DatePipe, NgTemplateOutlet, RouterLink, MatIconModule, MatMenuModule, TranslatePipe, NotificationSettingsComponent],
   template: `
-    <main class="mt-16 min-h-screen bg-slate-50">
-      <div class="mx-auto max-w-3xl px-4 py-8 max-sm:px-3 max-sm:py-4 sm:px-6">
-        <div class="flex items-center gap-3">
-          <h1 class="flex flex-1 items-center gap-2 text-2xl font-bold text-slate-900 max-sm:text-xl">
-            <mat-icon class="text-brand" aria-hidden="true">notifications</mat-icon>
+    <main class="mt-14 min-h-screen bg-canvas">
+      <div class="mx-auto max-w-3xl px-4 py-6 max-sm:px-2 max-sm:py-3 sm:px-6">
+        <div class="flex items-center gap-2 max-sm:px-1">
+          <h1 class="flex min-w-0 flex-1 items-center gap-2 text-2xl font-bold text-navy max-sm:text-xl">
+            <mat-icon class="shrink-0 text-brand" aria-hidden="true">notifications</mat-icon>
             {{ 'Notifications' | t }}
           </h1>
-          @if (service.unreadCount()) {
-            <button type="button" (click)="markAllRead()" [attr.aria-label]="'Mark all as read' | t" [title]="'Mark all as read' | t" class="inline-flex h-9 items-center gap-1 rounded-lg px-3 text-sm font-semibold text-brand hover:bg-teal-50 max-sm:w-9 max-sm:justify-center max-sm:px-0">
+          <!-- Larger screens: buttons. Phones: the ⋮ menu. -->
+          @if (unread()) {
+            <button type="button" (click)="markAllRead()" [disabled]="marking()" class="inline-flex h-9 items-center gap-1 rounded-lg px-3 text-sm font-semibold text-brand hover:bg-brand-soft disabled:opacity-50 max-sm:hidden">
               <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">done_all</mat-icon>
-              <span class="max-sm:hidden">{{ 'Mark all as read' | t }}</span>
+              {{ 'Mark all as read' | t }}
+            </button>
+          }
+          <button type="button" (click)="toggleSettings()" [attr.aria-expanded]="settingsOpen()" [attr.aria-label]="'Notification settings' | t" [title]="'Notification settings' | t" data-testid="notification-settings"
+            class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-600 hover:bg-brand-soft max-sm:hidden">
+            <mat-icon aria-hidden="true">settings</mat-icon>
+          </button>
+          <button type="button" [matMenuTriggerFor]="phoneMenu" [attr.aria-label]="'More' | t" data-testid="notifications-more"
+            class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-slate-600 hover:bg-brand-soft sm:hidden">
+            <mat-icon aria-hidden="true">more_vert</mat-icon>
+          </button>
+          <mat-menu #phoneMenu="matMenu" xPosition="before">
+            @if (unread()) {
+              <button mat-menu-item type="button" [disabled]="marking()" (click)="markAllRead()">
+                <mat-icon aria-hidden="true">done_all</mat-icon>
+                <span>{{ 'Mark all as read' | t }}</span>
+              </button>
+            }
+            <button mat-menu-item type="button" (click)="toggleSettings()">
+              <mat-icon aria-hidden="true">settings</mat-icon>
+              <span>{{ 'Notification settings' | t }}</span>
+            </button>
+          </mat-menu>
+        </div>
+
+        @if (settingsOpen()) {
+          <section [attr.aria-label]="'Notification settings' | t">
+            <!-- Phone notifications, what to be notified about, WhatsApp number -->
+            <app-notification-settings />
+
+            <!-- Email summary switch -->
+            <div class="mt-4 flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+              <mat-icon class="text-slate-500" aria-hidden="true">mail</mat-icon>
+              <div class="min-w-0 flex-1">
+                <p class="font-semibold text-slate-900">{{ 'Email me a summary' | t }}</p>
+                <p class="text-sm text-slate-600">{{ 'Only when there is something new, and at most every few days unless something is due.' | t }}</p>
+              </div>
+              @if (emails() !== null) {
+                <label class="inline-flex cursor-pointer items-center gap-2">
+                  <span class="sr-only">{{ 'Email me a summary' | t }}</span>
+                  <input type="checkbox" class="peer sr-only" [checked]="emails()" [disabled]="saving()" (change)="setEmails($any($event.target).checked)" />
+                  <span class="relative h-6 w-11 rounded-full bg-slate-300 transition peer-checked:bg-brand peer-focus-visible:ring-2 peer-focus-visible:ring-teal-300 peer-disabled:opacity-60 after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-always-white after:transition peer-checked:after:translate-x-5" aria-hidden="true"></span>
+                  <span class="w-8 text-sm font-medium text-slate-700">{{ (emails() ? 'On' : 'Off') | t }}</span>
+                </label>
+              }
+            </div>
+          </section>
+        }
+
+        <!-- Tabs -->
+        <div role="group" [attr.aria-label]="'Show' | t" class="mt-4 flex gap-1 rounded-full bg-brand-soft p-1 text-sm font-semibold max-sm:mt-2">
+          @for (item of tabs; track item.key) {
+            @let count = center.unreadIn(item.key);
+            <button type="button" [attr.aria-pressed]="tab() === item.key" [attr.data-testid]="'notifications-tab-' + item.key" (click)="chooseTab(item.key)"
+              class="flex min-w-0 flex-auto items-center justify-center gap-1.5 rounded-full px-2 py-1.5 transition sm:flex-1"
+              [class]="tab() === item.key ? 'bg-white text-navy shadow-sm' : 'text-slate-600 hover:text-navy'">
+              <span class="truncate">{{ item.label | t }}</span>
+              @if (count) {
+                <span class="rounded-full bg-red-600 px-1.5 text-[11px] font-bold leading-[18px] text-white" [attr.aria-label]="'{n} new' | t: { n: count }">{{ count > 99 ? '99+' : count }}</span>
+              }
             </button>
           }
         </div>
 
-        <!-- Phone notifications, what to be notified about, WhatsApp number -->
-        <app-notification-settings />
+        @if (center.failed() && tab() !== 'learning') {
+          <p class="mt-3 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">
+            {{ 'RondConnect notifications could not be loaded. Reload the page to try again.' | t }}
+          </p>
+        }
 
-        <!-- Email summary switch -->
-        <section class="mt-4 flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-          <mat-icon class="text-slate-500" aria-hidden="true">mail</mat-icon>
-          <div class="min-w-0 flex-1">
-            <p class="font-semibold text-slate-900">{{ 'Email me a summary' | t }}</p>
-            <p class="text-sm text-slate-600">{{ 'Only when there is something new, and at most every few days unless something is due.' | t }}</p>
-          </div>
-          @if (emails() !== null) {
-            <label class="inline-flex cursor-pointer items-center gap-2">
-              <span class="sr-only">{{ 'Email me a summary' | t }}</span>
-              <input type="checkbox" class="peer sr-only" [checked]="emails()" [disabled]="saving()" (change)="setEmails($any($event.target).checked)" />
-              <span class="relative h-6 w-11 rounded-full bg-slate-300 transition peer-checked:bg-brand peer-focus-visible:ring-2 peer-focus-visible:ring-teal-300 peer-disabled:opacity-60 after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow after:transition peer-checked:after:translate-x-5" aria-hidden="true"></span>
-              <span class="w-8 text-sm font-medium text-slate-700">{{ (emails() ? 'On' : 'Off') | t }}</span>
-            </label>
-          }
-        </section>
-
-        <!-- Updates -->
-        @if (!service.loaded()) {
-          <div class="mt-4 space-y-2" aria-hidden="true">
+        @if (!center.loaded()) {
+          <div class="mt-3 space-y-2" role="status" [attr.aria-label]="'Loading notifications…' | t">
             @for (item of [1, 2, 3]; track item) {
               <div class="h-20 animate-pulse rounded-2xl bg-slate-200/70"></div>
             }
           </div>
-        } @else if (!service.items().length) {
-          <div class="mt-4 rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
+        } @else if (!shown().length) {
+          <div class="mt-3 rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
             <mat-icon class="!h-10 !w-10 !text-[40px] text-slate-300" aria-hidden="true">notifications_none</mat-icon>
             <p class="mt-2 font-semibold text-slate-900">{{ 'No notifications yet.' | t }}</p>
-            <p class="mt-1 text-sm text-slate-500">{{ 'You will see new courses, assignments, feedback and due dates here.' | t }}</p>
+            <p class="mt-1 text-sm text-slate-500">{{ emptyHint() | t }}</p>
           </div>
         } @else {
-          <ul class="mt-4 space-y-2">
-            @for (item of service.items(); track item.id) {
-              <!-- Phones: compact; the arrow shows the details (hidden by default). -->
-              @let shown = isExpanded(item.id);
-              <li class="flex items-start gap-3 rounded-2xl border bg-white p-4 shadow-sm max-sm:gap-2 max-sm:rounded-xl max-sm:p-2.5" [class]="item.read ? 'border-slate-200' : 'border-teal-200 bg-teal-50/30'">
-                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full max-sm:h-8 max-sm:w-8" [class]="kind(item).classes" aria-hidden="true">
-                  <mat-icon class="!h-5 !w-5 !text-[20px]">{{ kind(item).icon }}</mat-icon>
-                </span>
-                <a [routerLink]="item.link" (click)="open(item, $event)" class="min-w-0 flex-1 rounded focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-300">
-                  <span [class]="shown ? 'block font-semibold text-slate-900 max-sm:text-sm' : 'block font-semibold text-slate-900 max-sm:truncate max-sm:text-sm'">
-                    @if (!item.read) {
-                      <span class="mr-1 inline-block h-2 w-2 rounded-full bg-brand align-middle" aria-hidden="true"></span>
-                      <span class="sr-only">{{ 'New:' | t }}</span>
+          <ul class="mt-3 divide-y divide-brand-line-soft overflow-hidden rounded-2xl border border-brand-line-soft bg-white">
+            @for (item of shown(); track item.key) {
+              <li class="flex items-start" [class.bg-brand-soft]="!item.read">
+                <ng-template #row>
+                  <span class="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand-soft text-sm font-semibold text-brand" aria-hidden="true">
+                    @if (item.source === 'learning') {
+                      <mat-icon class="!h-5 !w-5 !text-[20px]">{{ item.icon }}</mat-icon>
+                    } @else if (item.actorPhotoUrl) {
+                      <img loading="lazy" decoding="async" [src]="item.actorPhotoUrl" alt="" class="h-full w-full object-cover" />
+                    } @else {
+                      {{ initials(item.actorName) }}
                     }
-                    {{ item.title }}
                   </span>
-                  @if (item.body) {
-                    <span [id]="'notification-details-' + item.id" [class]="shown ? 'mt-0.5 block text-sm text-slate-600' : 'mt-0.5 block text-sm text-slate-600 max-sm:hidden'">{{ item.body }}</span>
+                  <span class="min-w-0 flex-1">
+                    <span class="block break-words text-sm leading-6 text-navy" [class.font-semibold]="!item.read">
+                      @if (!item.read) {
+                        <span class="sr-only">{{ 'New:' | t }}</span>
+                      }
+                      {{ item.title }}
+                    </span>
+                    @if (item.body) {
+                      <span class="block break-words text-sm text-ink-soft">{{ item.body }}</span>
+                    }
+                    <span class="mt-0.5 flex items-center gap-1.5 text-xs text-ink-faint">
+                      <mat-icon class="!h-4 !w-4 !text-[16px]" aria-hidden="true">{{ item.source === 'learning' ? 'school' : item.icon }}</mat-icon>
+                      @if (item.createdAt; as date) {
+                        @let ago = timeAgo(date);
+                        {{ ago ? (ago.text | t: { n: ago.n }) : (date | date: 'MMM d, y') }}
+                      }
+                    </span>
+                  </span>
+                  @if (!item.read) {
+                    <span class="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-brand" aria-hidden="true"></span>
                   }
-                  @if (item.createdAt) {
-                    <span [class]="shown ? 'mt-1 block text-xs text-slate-500' : 'mt-1 block text-xs text-slate-500 max-sm:hidden'">{{ item.createdAt | date: 'MMM d, h:mm a' }}</span>
-                  }
-                </a>
-                @if (item.body || item.createdAt) {
-                  <button type="button" (click)="toggleExpanded(item.id)" class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-800 sm:hidden"
-                    [attr.aria-expanded]="shown" [attr.aria-controls]="'notification-details-' + item.id"
-                    [attr.aria-label]="(shown ? 'Hide details' : 'Show details') | t" [title]="(shown ? 'Hide details' : 'Show details') | t">
-                    <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">{{ shown ? 'expand_less' : 'expand_more' }}</mat-icon>
+                </ng-template>
+                @if (item.link; as link) {
+                  <a [routerLink]="path(link)" [queryParams]="query(link)" [fragment]="fragment(link)" (click)="markRead(item)"
+                    class="flex min-w-0 flex-1 items-start gap-3 px-3 py-3 transition-colors hover:bg-brand-faint focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand sm:px-5">
+                    <ng-container [ngTemplateOutlet]="row" />
+                  </a>
+                } @else {
+                  <button type="button" (click)="markRead(item)"
+                    class="flex min-w-0 flex-1 items-start gap-3 px-3 py-3 text-left transition-colors hover:bg-brand-faint focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand sm:px-5">
+                    <ng-container [ngTemplateOutlet]="row" />
                   </button>
                 }
-                <button type="button" (click)="remove(item)" class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700" [attr.aria-label]="'Remove' | t" [title]="'Remove' | t">
-                  <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">close</mat-icon>
-                </button>
+                @if (item.source === 'learning') {
+                  <button type="button" (click)="remove(item)" [attr.aria-label]="'Remove' | t" [title]="'Remove' | t"
+                    class="mr-1 mt-2 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-700">
+                    <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">close</mat-icon>
+                  </button>
+                }
               </li>
             }
           </ul>
@@ -111,56 +178,88 @@ import { NotificationSettingsComponent } from './notification-settings.component
   `,
 })
 export class NotificationsComponent implements OnInit {
-  protected readonly service = inject(LearnerNotificationService);
+  protected readonly center = inject(NotificationCenterService);
+  private readonly learning = inject(LearnerNotificationService);
   private readonly notify = inject(NotificationService);
+  private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
 
+  protected readonly tabs = NOTIFICATION_TABS;
+  protected readonly tab = signal<NotificationTab>(
+    NOTIFICATION_TABS.find((item) => item.key === this.route.snapshot.queryParamMap.get('tab'))?.key ?? 'all',
+  );
+  protected readonly shown = computed(() => this.center.items().filter((item) => inTab(item, this.tab())));
+  protected readonly unread = computed(() => this.center.unreadIn(this.tab()));
+  protected readonly emptyHint = computed(() => {
+    switch (this.tab()) {
+      case 'rondconnect':
+        return 'You will see comments, replies, follows and connections here.';
+      case 'learning':
+        return 'You will see new courses, assignments, feedback and due dates here.';
+      default:
+        return 'You will see RondConnect activity and learning updates here.';
+    }
+  });
+
+  protected readonly settingsOpen = signal(false);
+  protected readonly marking = signal(false);
   protected readonly emails = signal<boolean | null>(null);
   protected readonly saving = signal(false);
-  /** Phones: notifications whose details are shown (all hidden at first). */
-  private readonly expanded = signal<ReadonlySet<string>>(new Set());
 
-  protected isExpanded(id: string): boolean {
-    return this.expanded().has(id);
-  }
-
-  protected toggleExpanded(id: string): void {
-    this.expanded.update((current) => {
-      const next = new Set(current);
-      if (next.has(id)) next.delete(id);
-      else next.add(id);
-      return next;
-    });
-  }
+  protected readonly initials = initials;
 
   async ngOnInit(): Promise<void> {
     try {
-      this.emails.set(await this.service.emailsEnabled());
+      this.emails.set(await this.learning.emailsEnabled());
     } catch {
       this.emails.set(true);
     }
   }
 
-  protected kind(item: LearnerNotification) {
-    return NOTIFICATION_KINDS[item.kind];
+  protected timeAgo(date: Date) {
+    return timeAgo(date, new Date());
   }
 
-  protected open(item: LearnerNotification, event: MouseEvent): void {
-    void this.service.markRead(item).catch(() => undefined);
-    // Same page: nothing to navigate to.
-    if (item.link === '/notifications') event.preventDefault();
+  /** The stored addresses can have ?… and #…, which routerLink takes apart. */
+  protected path(link: string): string {
+    return link.split(/[?#]/)[0];
+  }
+
+  protected query(link: string): Record<string, unknown> {
+    return this.router.parseUrl(link).queryParams;
+  }
+
+  protected fragment(link: string): string | undefined {
+    return this.router.parseUrl(link).fragment ?? undefined;
+  }
+
+  protected chooseTab(tab: NotificationTab): void {
+    this.tab.set(tab);
+    void this.router.navigate([], { relativeTo: this.route, queryParams: { tab: tab === 'all' ? null : tab }, replaceUrl: true });
+  }
+
+  protected toggleSettings(): void {
+    this.settingsOpen.update((open) => !open);
+  }
+
+  protected markRead(item: ListedNotification): void {
+    void this.center.markRead(item).catch(() => undefined);
   }
 
   protected async markAllRead(): Promise<void> {
+    this.marking.set(true);
     try {
-      await this.service.markAllRead();
+      await this.center.markAllRead(this.tab());
     } catch {
       this.notify.error('Could not update. Try again.');
+    } finally {
+      this.marking.set(false);
     }
   }
 
-  protected async remove(item: LearnerNotification): Promise<void> {
+  protected async remove(item: ListedNotification): Promise<void> {
     try {
-      await this.service.remove(item);
+      await this.center.remove(item);
     } catch {
       this.notify.error('Could not remove it. Try again.');
     }
@@ -169,7 +268,7 @@ export class NotificationsComponent implements OnInit {
   protected async setEmails(enabled: boolean): Promise<void> {
     this.saving.set(true);
     try {
-      await this.service.setEmailsEnabled(enabled);
+      await this.learning.setEmailsEnabled(enabled);
       this.emails.set(enabled);
       this.notify.success(enabled ? 'Summary emails are on.' : 'Summary emails are off.');
     } catch {
