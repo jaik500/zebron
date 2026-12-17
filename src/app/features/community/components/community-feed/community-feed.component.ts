@@ -16,6 +16,7 @@ import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { ActivatedRoute, Router } from '@angular/router';
 
 import { CommunityPost } from '../../models/community-post.model';
+import { postExcerpt } from '../../post-text';
 
 import { CommunityStore } from '../../store/community.store';
 
@@ -579,11 +580,7 @@ export class CommunityFeedComponent {
       title: post.title,
 
       text:
-        post.content.length > 180
-          ? `${post.content
-              .substring(0, 180)
-              .trim()}…`
-          : post.content,
+        postExcerpt(post),
 
       url,
     });

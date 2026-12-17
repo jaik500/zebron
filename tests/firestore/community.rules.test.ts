@@ -16,6 +16,7 @@ import {
   query,
   serverTimestamp,
   setDoc,
+  deleteField,
   updateDoc,
   where,
   writeBatch,
@@ -168,6 +169,26 @@ describe('Zebron Firestore Security Rules - Community', () => {
       await assertFails(setDoc(doc(db(MEMBER), 'communityPosts/new2'), post({ country: 'Cameroon' })));
       await assertFails(setDoc(doc(db(MEMBER), 'communityPosts/new3'), post({ country: 7 })));
       await assertFails(setDoc(doc(db(MEMBER), 'communityPosts/new4'), post({ organizationId: ORG, country: 'CM' })));
+    });
+  });
+
+  describe('formatting and big text', () => {
+    it('accepts a big text style and the formatted flag on a new post', async () => {
+      await assertSucceeds(setDoc(doc(db(MEMBER), 'communityPosts/new'), post({ textStyle: 'condolences', formatted: true })));
+    });
+
+    it('denies a style that is not a short key, and a flag that is not true', async () => {
+      await assertFails(setDoc(doc(db(MEMBER), 'communityPosts/new'), post({ textStyle: 'url(https://evil.example)' })));
+      await assertFails(setDoc(doc(db(MEMBER), 'communityPosts/new'), post({ textStyle: 7 })));
+      await assertFails(setDoc(doc(db(MEMBER), 'communityPosts/new'), post({ formatted: 'yes' })));
+    });
+
+    it('lets the author change both when editing, and take big text off', async () => {
+      const mine = doc(db(MEMBER), 'communityPosts/org-post');
+      await assertSucceeds(updateDoc(mine, { content: '*Edited*', formatted: true, textStyle: 'birthday', updatedAt: serverTimestamp() }));
+      await assertSucceeds(updateDoc(mine, { textStyle: deleteField(), updatedAt: serverTimestamp() }));
+      await assertFails(updateDoc(mine, { textStyle: 'Not A Key' }));
+      await assertFails(updateDoc(doc(db(OTHER_MEMBER), 'communityPosts/org-post'), { textStyle: 'birthday' }));
     });
   });
 

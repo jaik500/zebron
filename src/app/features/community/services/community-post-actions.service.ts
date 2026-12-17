@@ -11,6 +11,7 @@ import {
   CommunityPostDialogResult,
 } from '../components/community-post-dialog/community-post-dialog.component';
 import { CommunityPost } from '../models/community-post.model';
+import { usesPostFormatting } from '../post-text';
 import { CommunityModerationService } from './community-moderation.service';
 import { CommunityPostService } from './community-post.service';
 
@@ -79,7 +80,18 @@ export class CommunityPostActionsService {
           await this.posts.updatePost(post.id, result);
           this.notify.success('Post updated.');
           const tags = result.tags.map((tag) => (tag.startsWith('#') ? tag : `#${tag}`));
-          return { kind: 'updated', post: { ...post, title: result.title.trim(), content: result.content.trim(), tags } };
+          const content = result.content.trim();
+          return {
+            kind: 'updated',
+            post: {
+              ...post,
+              title: result.title.trim(),
+              content,
+              tags,
+              formatted: post.formatted || usesPostFormatting(content),
+              ...(result.textStyle !== undefined ? { textStyle: result.textStyle ?? undefined } : {}),
+            },
+          };
         }
         case 'delete':
           await this.posts.deleteOwnPost(post.id);

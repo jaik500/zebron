@@ -22,7 +22,7 @@ import {
 } from '../../store/chat.store';
 
 import { MatDialog } from '@angular/material/dialog';
-import { plainMessage } from '../../message-format';
+import { plainMessage } from '../../../../../shared/text-format/text-format';
 import { NewChatService } from '../../services/new-chat.service';
 import { NetworkBadgesService } from '../../../../../core/services/network-badges.service';
 import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-dialog.component';

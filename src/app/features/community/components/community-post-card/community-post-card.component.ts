@@ -35,7 +35,10 @@ import { LoggerService } from '../../../../core/services/logger.service';
 import { PendingWritesService } from '../../../../core/services/pending-writes.service';
 import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
-import { PostBigTextComponent, bigTextStyle } from '../post-attachments/post-big-text.component';
+import { FormattedTextComponent } from '../../../../shared/text-format/formatted-text.component';
+import { plainPostText } from '../../post-text';
+import { PostBigTextComponent } from '../post-attachments/post-big-text.component';
+import { bigTextStyle } from '../post-attachments/big-text-styles';
 @Component({
   selector: 'app-community-post-card',
   standalone: true,
@@ -52,6 +55,7 @@ import { PostBigTextComponent, bigTextStyle } from '../post-attachments/post-big
     PostImagesComponent,
     PostResourceCardComponent,
     PostBigTextComponent,
+    FormattedTextComponent,
   ],
 
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -348,11 +352,8 @@ import { PostBigTextComponent, bigTextStyle } from '../post-attachments/post-big
            POST CONTENT
            ============================================================ -->
 
-      <button
-        type="button"
-        class="block w-full cursor-pointer text-left"
-        (click)="onPostClick()"
-      >
+      <!-- Not a button: the text can hold links. The title is the button for keyboards. -->
+      <div class="cursor-pointer text-left" (click)="onContentClick($event)">
         <div [class]="compact() ? 'px-3 pb-3 pt-2.5' : 'px-3 pb-4 pt-4 sm:px-5'">
 
           <!-- Title -->
@@ -362,7 +363,11 @@ import { PostBigTextComponent, bigTextStyle } from '../post-attachments/post-big
                    transition-colors group-hover:text-[#087F80]"
             [class]="compact() ? 'line-clamp-2 text-base' : 'text-lg'"
           >
-            {{ post().title }}
+            <button
+              type="button"
+              class="max-w-full break-words text-left font-[inherit] leading-[inherit]
+                     focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#087F80]"
+            >{{ post().title }}</button>
           </h2>
 
           <!-- Content: big text on a coloured card, or the text preview -->
@@ -372,6 +377,14 @@ import { PostBigTextComponent, bigTextStyle } from '../post-attachments/post-big
               class="mt-3 block"
               [text]="post().content"
               [styleKey]="post().textStyle"
+              [formatted]="post().formatted"
+            />
+          } @else if (post().formatted && !compact()) {
+            <app-formatted-text
+              class="mt-2 text-sm leading-6 text-slate-600"
+              [text]="post().content.trim()"
+              [underline]="true"
+              [maxLength]="280"
             />
           } @else {
             <p
@@ -379,7 +392,7 @@ import { PostBigTextComponent, bigTextStyle } from '../post-attachments/post-big
                      text-slate-600"
               [class.line-clamp-3]="compact()"
             >
-              {{ getContentPreview(post().content) }}
+              {{ getContentPreview(plainPostText(post())) }}
             </p>
           }
 
@@ -399,9 +412,9 @@ import { PostBigTextComponent, bigTextStyle } from '../post-attachments/post-big
           }
 
         </div>
-      </button>
+      </div>
 
-      <!-- Photos and shared resource (outside the button: they open on their own) -->
+      <!-- Photos and shared resource (outside the text: they open on their own) -->
       @if (post().images?.length || post().resource) {
         <div class="flex flex-col gap-3 pb-4" [class]="compact() ? 'px-3' : 'px-3 sm:px-5'">
           @if (post().images?.length) {
@@ -413,7 +426,7 @@ import { PostBigTextComponent, bigTextStyle } from '../post-attachments/post-big
         </div>
       }
 
-      <!-- Poll (outside the button so voting doesn't open the post) -->
+      <!-- Poll (outside the text so voting doesn't open the post) -->
       @if (post().pollId) {
         <div class="pb-4" [class]="compact() ? 'px-3' : 'px-3 sm:px-5'">
           <app-poll-card
@@ -564,6 +577,8 @@ import { PostBigTextComponent, bigTextStyle } from '../post-attachments/post-big
   `,
 })
 export class CommunityPostCardComponent {
+  protected readonly plainPostText = plainPostText;
+
   /** Short posts with a big text style (and no photos) show as large text. */
   protected isBigText(post: CommunityPost): boolean {
     return !!bigTextStyle(post.textStyle, post.content, !!post.images?.length);
@@ -825,6 +840,13 @@ export class CommunityPostCardComponent {
 
   onPostClick(): void {
     this.postSelected.emit(this.post());
+  }
+
+  /** The title or text was clicked: opens the post, unless a link was clicked or text selected. */
+  onContentClick(event: MouseEvent): void {
+    if ((event.target as Element).closest('a')) return;
+    if (event.detail > 0 && window.getSelection()?.toString()) return;
+    this.onPostClick();
   }
 
   // ============================================================

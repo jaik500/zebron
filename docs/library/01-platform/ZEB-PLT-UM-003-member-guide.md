@@ -3,13 +3,13 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.44
+version: 1.45
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-16
 created: 2026-12-05
-last_reviewed: 2026-12-16
+last_reviewed: 2026-12-17
 next_review: 2027-06-06
 classification: Public
 language: en
@@ -285,7 +285,15 @@ each, 100 documents, 500 MB in all).
   never appear in public.
 - **Share something…**: a **Topic**, a **Title** and the text are required.
   The topic starts as **General**; choose another if it fits better.
-  Add photos, tags, a poll or a resource; short posts can use **Big text**.
+  Add photos, tags, a poll or a resource.
+- **Formatting a post**: select words and choose **Bold**, **Italic**,
+  **Underline**, **Crossed out** or **List** above the text (Ctrl+B, Ctrl+I,
+  Ctrl+U on a computer). **Preview** shows the result. Web addresses, emails
+  and phone numbers become links. Older posts keep their look.
+- **Big text**: a short post (up to 150 characters, no photos) can show as
+  large text on a colour, or on an occasion card: Christmas, New Year,
+  Birthday, Congratulations, Wedding, Condolences or Thank you. You can
+  change it later with **⋯ → Edit post**.
 - **For you and Latest**: signed in, RondConnect's Home has two tabs.
   **Latest** is newest first. **For you** (the default) shows the same posts
   with those from people you follow, your communities and topics you react
@@ -579,3 +587,4 @@ ticket at `/support`.
 | 1.10 | 2026-12-07 | Zebron owner | Approved 1.7 to 1.10 ("i approve") |
 | 1.43 | 2026-12-16 | Zebron owner | Approved 1.11 to 1.43 ("i approve") |
 | 1.44 | 2026-12-16 | Zebron platform team (written with Claude) | §9: translating a message in Messages; the Big text button says On or Off. Owner approval needed |
+| 1.45 | 2026-12-17 | Zebron platform team (written with Claude) | §9: bold, italic, underline, crossed out, lists and links in RondConnect posts; occasion cards for Big text, which can also be changed in Edit post. Owner approval needed |

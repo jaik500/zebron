@@ -2815,7 +2815,9 @@ service cloud.firestore {
           && data.topicId is string
           && data.topicId.size() > 0
           && isShortList(data.get("tags", []), 20)
-          && isShortList(data.get("mediaUrls", []), 10);
+          && isShortList(data.get("mediaUrls", []), 10)
+          && data.get("textStyle", "a").matches('[a-z]{1,12}')
+          && data.get("formatted", true) == true;
       }
 
       /*
@@ -2901,6 +2903,7 @@ service cloud.firestore {
             "images",
             "resource",
             "textStyle",
+            "formatted",
             "communityId",
             "communityName",
             "company",
@@ -2967,6 +2970,8 @@ service cloud.firestore {
               "topicId",
               "topicName",
               "mediaUrls",
+              "textStyle",
+              "formatted",
               "editedAt",
               "updatedAt"
             ])
