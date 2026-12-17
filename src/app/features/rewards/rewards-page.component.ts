@@ -24,14 +24,27 @@ import { RewardsService } from './rewards.service';
   template: `
     <div class="mt-16">
       <header class="bg-gradient-to-r from-brand via-brand-via to-brand-end text-white">
-        <div class="zb-page py-4 sm:py-6">
-          <p class="text-sm font-semibold uppercase tracking-wide text-white">RondConnect</p>
-          <h1 class="mt-1 text-2xl font-semibold sm:text-3xl">{{ (program()?.name ?? 'Zebron rewards') | t }}</h1>
-          <p class="mt-2 max-w-2xl text-sm text-white sm:text-base">
+        <div class="zb-page py-2 sm:py-6">
+          <div class="flex items-center justify-between gap-2">
+            <h1 class="min-w-0 text-xl font-semibold sm:text-3xl">{{ (program()?.name ?? 'Zebron rewards') | t }}</h1>
+            <!-- Phones: the introduction opens from here. -->
+            <button
+              type="button"
+              class="-mr-2 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white transition hover:bg-always-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:hidden"
+              [attr.aria-label]="'About Zebron rewards' | t"
+              [attr.aria-expanded]="aboutOpen()"
+              aria-controls="rewards-about"
+              data-testid="rewards-about-button"
+              (click)="aboutOpen.set(!aboutOpen())"
+            >
+              <mat-icon aria-hidden="true">{{ aboutOpen() ? 'close' : 'info' }}</mat-icon>
+            </button>
+          </div>
+          <p id="rewards-about" class="max-w-2xl pb-1 text-sm text-white sm:mt-2 sm:block sm:pb-0 sm:text-base" [class.hidden]="!aboutOpen()">
             {{ 'Earn points for making Zebron more useful to the next person: inviting people who stay, posts others engage with, learning and more. Reach a tier and receive airtime, data or Mobile Money.' | t }}
           </p>
           @if (program(); as p) {
-            <p class="mt-3 inline-flex flex-wrap items-center gap-2 rounded-full border border-white/50 bg-always-white/5 px-3 py-1 text-sm">
+            <p class="mb-1 mt-1 inline-flex flex-wrap items-center gap-2 rounded-full sm:mb-0 sm:mt-3 border border-white/50 bg-always-white/5 px-3 py-1 text-sm">
               <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-[16px] !leading-none">event</mat-icon>
               {{ 'From {start} to {end}, in Cameroon' | t: { start: p.startDate, end: p.endDate } }}
             </p>
@@ -168,6 +181,8 @@ export class RewardsPageComponent {
   protected readonly text = ACTION_TEXT;
   protected readonly tierLabel = TIER_LABEL;
   protected readonly loading = signal(true);
+  /** Phones: the introduction under the title is shown. */
+  protected readonly aboutOpen = signal(false);
   protected readonly busy = signal(false);
   protected readonly program = signal<RewardProgram | null>(null);
   protected readonly member = signal<RewardMember | null>(null);

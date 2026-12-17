@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.51
+version: 1.52
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -494,6 +494,8 @@ dans le menu du compte (`/rewards`) pour les dates, les points et le
 règlement. Hors campagne, la page indique **Les récompenses Zebron ne sont pas
 ouvertes pour le moment.**
 
+- Sur un téléphone, touchez le **ⓘ** à côté du titre pour lire la
+  présentation des récompenses.
 - **Participer** : connectez-vous, puis sous **Participer aux récompenses**
   saisissez votre propre numéro Mobile Money camerounais (9 chiffres
   commençant par 6), choisissez **MTN** ou **Orange**, indiquez votre date de
@@ -695,3 +697,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.49 | 2026-12-17 | Zebron platform team (rédigé avec Claude) | §9 : Mark all as read est dans le menu ⋮ sur téléphone. Approbation du propriétaire nécessaire |
 | 1.50 | 2026-12-17 | Zebron platform team (rédigé avec Claude) | §9 : modifier une photo avant de la publier. Approbation du propriétaire nécessaire |
 | 1.51 | 2026-12-17 | Zebron platform team (rédigé avec Claude) | §5 : Mode dans le menu Plus de la barre du bas ; §9 : + dans la barre de RondConnect crée une publication ; §9, §12 : une seule cloche pour toutes les notifications. Approbation du propriétaire nécessaire |
+| 1.52 | 2026-12-17 | Zebron platform team (rédigé avec Claude) | §9 : ⓘ sur la page Récompenses sur téléphone. Approbation du propriétaire nécessaire |

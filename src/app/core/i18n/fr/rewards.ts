@@ -7,6 +7,7 @@ export const FR_REWARDS: Readonly<Record<string, string>> = {
   'Zebron rewards': 'Récompenses Zebron',
   'Cameroon launch rewards': 'Récompenses de lancement au Cameroun',
   Rewards: 'Récompenses',
+  'About Zebron rewards': 'À propos des récompenses Zebron',
   'Earn points for making Zebron more useful to the next person: inviting people who stay, posts others engage with, learning and more. Reach a tier and receive airtime, data or Mobile Money.':
     'Gagnez des points en rendant Zebron plus utile aux autres : inviter des personnes qui restent, publier ce qui fait réagir, apprendre, et plus encore. Atteignez un palier et recevez du crédit, des données ou du Mobile Money.',
   'From {start} to {end}, in Cameroon': 'Du {start} au {end}, au Cameroun',

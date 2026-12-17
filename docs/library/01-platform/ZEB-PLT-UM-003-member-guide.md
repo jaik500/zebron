@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.51
+version: 1.52
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -436,6 +436,8 @@ reach a tier. Open **Rewards** in the account menu (`/rewards`) for the
 dates, the points and the rules. When no campaign is running, the page says
 **Zebron rewards are not open at the moment.**
 
+- On a phone, tap the **ⓘ** beside the title to read what the rewards are
+  about.
 - **Joining**: sign in, then under **Join the rewards** enter your own
   Cameroon Mobile Money number (9 digits starting with 6), choose **MTN** or
   **Orange**, enter your date of birth, tick that you have read the rules and
@@ -627,3 +629,4 @@ ticket at `/support`.
 | 1.49 | 2026-12-17 | Zebron platform team (written with Claude) | §9: Mark all as read is in the ⋮ menu on phones. Owner approval needed |
 | 1.50 | 2026-12-17 | Zebron platform team (written with Claude) | §9: editing a photo before posting it. Owner approval needed |
 | 1.51 | 2026-12-17 | Zebron platform team (written with Claude) | §5: Mode in the bottom bar's More menu; §9: + in the RondConnect bar creates a post; §9, §12: one bell for all notifications. Owner approval needed |
+| 1.52 | 2026-12-17 | Zebron platform team (written with Claude) | §9: ⓘ on the Rewards page on phones. Owner approval needed |
