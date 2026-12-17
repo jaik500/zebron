@@ -917,7 +917,8 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
                   class="!h-auto
                          !w-full
                          !justify-start
-                         !rounded-xl
+                         !rounded-t-2xl
+                         !rounded-b-none
                          !px-4
                          !py-4
                          !text-left
