@@ -478,7 +478,7 @@ interface FollowCounts {
                 <span class="rounded-full bg-amber-700 px-2 py-0.5 text-xs font-semibold text-white">{{ 'Separated member' | t }}</span>
                 <span class="text-xs text-gray-600">{{ 'Separated members cannot find, contact, follow or connect with each other, or see posts by each other. Everyone else is unaffected.' | t }}</span>
               } @else {
-                <span class="text-xs text-gray-600">{{ 'Not a separated member.' | t }}</span>
+                <span class="text-xs text-gray-600">{{ 'Not a separated member.' | t }} {{ 'Separated members cannot find, contact, follow or connect with each other, or see posts by each other. Everyone else is unaffected.' | t }}</span>
               }
               <button
                 type="button"
