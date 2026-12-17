@@ -68,6 +68,15 @@ service cloud.firestore {
         : "";
     }
 
+    // Separated members (token claim networkRestricted, setNetworkRestriction):
+    // a separated member does not reach another one.
+    function canReach(otherId) {
+      let path = /databases/$(database)/documents/networkRestrictions/$(otherId);
+      return request.auth.token.get("networkRestricted", false) != true
+        || !exists(path)
+        || get(path).data.get("restricted", false) != true;
+    }
+
     function isPlatformAdmin() {
       return isAuthenticated()
         && (
@@ -1643,7 +1652,7 @@ service cloud.firestore {
       }
 
       // Community profiles are visible to authenticated users only.
-      // Restricted Network: a restricted member (token claim
+      // Separated members: a restricted member (token claim
       // networkRestricted, set by setNetworkRestriction) does not read other
       // restricted members' profiles; their queries filter
       // directory.restricted == false.
@@ -3468,7 +3477,8 @@ service cloud.firestore {
         && rd.get("followingId", "") != request.auth.uid
         && followId == request.auth.uid
           + "_"
-          + rd.get("followingId", "");
+          + rd.get("followingId", "")
+        && canReach(rd.followingId);
       }
       allow create: if createRule23();
 
@@ -3486,6 +3496,7 @@ service cloud.firestore {
     match /communityProfiles/{userId}/endorsements/{endorserId} {
       allow read: if isAuthenticated();
       allow create, update: if isCurrentUser(endorserId) && userId != endorserId
+        && canReach(userId)
         && request.resource.data.keys().hasOnly(["skills", "displayName", "photoUrl", "updatedAt"])
         && isShortList(request.resource.data.skills, 50)
         && isText(request.resource.data.displayName, 1, 120)
@@ -3686,9 +3697,7 @@ service cloud.firestore {
         let settings = exists(settingsPath) ? get(settingsPath).data : {};
         let allowFrom = settings.get("allowFrom", "everyone");
         return !(request.auth.uid in settings.get("blocked", []))
-          // Restricted Network: restricted members do not message each other.
-          && (request.auth.token.get("networkRestricted", false) != true
-            || get(/databases/$(database)/documents/communityProfiles/$(otherId)).data.get("directory", {}).get("restricted", false) != true)
+          && canReach(otherId)
           && (
             allowFrom == "everyone"
             || (
@@ -3845,11 +3854,14 @@ service cloud.firestore {
 
         // Not blocked by the other person in the conversation.
         function notBlockedByOtherParticipant() {
-          let ids = get(/databases/$(database)/documents/communityConversations/$(conversationId)).data.participantIds;
+          let chat = get(/databases/$(database)/documents/communityConversations/$(conversationId)).data;
+          let ids = chat.participantIds;
           let otherId = ids[0] == request.auth.uid ? ids[1] : ids[0];
           let settingsPath = /databases/$(database)/documents/chatSettings/$(otherId);
-          return !exists(settingsPath)
-            || !(request.auth.uid in get(settingsPath).data.get("blocked", []));
+          return (!exists(settingsPath)
+            || !(request.auth.uid in get(settingsPath).data.get("blocked", [])))
+            // Separated members: public RondConnect chats only.
+            && (chat.get("organizationId", null) != null || canReach(otherId));
         }
 
         // Participants send messages as themselves (unless the other person blocked them).
@@ -3964,6 +3976,10 @@ service cloud.firestore {
         && (
           !exists(/databases/$(database)/documents/chatSettings/$(rd.calleeId))
           || !(request.auth.uid in get(/databases/$(database)/documents/chatSettings/$(rd.calleeId)).data.get("blocked", []))
+        )
+        && (
+          get(/databases/$(database)/documents/communityConversations/$(rd.conversationId)).data.get("organizationId", null) != null
+          || canReach(rd.calleeId)
         );
       }
       allow create: if createRule29();

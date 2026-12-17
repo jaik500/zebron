@@ -15,7 +15,7 @@ export class RecommendationService {
 
   /**
    * The recommendations the viewer may see on this profile: all of them on
-   * their own profile, else the shown ones (Restricted Network applied).
+   * their own profile, else the shown ones (Separated members applied).
    */
   async list(userId: string, own: boolean): Promise<Recommendation[]> {
     const ref = collection(firestore, 'communityProfiles', userId, 'recommendations');

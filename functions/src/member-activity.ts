@@ -1,6 +1,8 @@
 /* eslint-disable max-len */
 import { DocumentSnapshot, getFirestore, Firestore, Timestamp } from "firebase-admin/firestore";
-import { HttpsError, onCall } from "firebase-functions/v2/https";
+import { CallableRequest, HttpsError, onCall } from "firebase-functions/v2/https";
+
+import { separatedFrom } from "./connections";
 
 /**
  * A member's public Community comments, for their profile's Activity
@@ -17,6 +19,7 @@ import { HttpsError, onCall } from "firebase-functions/v2/https";
  *
  * Only signed-in people can call it (Community profiles are for signed-in
  * members only). Each comment carries a short preview, never more.
+ * A separated member gets no comments by, or on the posts of, another one.
  */
 
 const REGION = "us-central1";
@@ -44,14 +47,16 @@ export interface MemberCommentItem {
   isReply: boolean;
 }
 
-/** Post id → whether it is a published, approved post in the public Community (and its title). */
-async function publicPosts(db: Firestore, postIds: string[], cache: Map<string, { ok: boolean; title: string }>): Promise<void> {
+/** Post id → whether it is a published, approved post in the public Community the caller may see (and its title). */
+async function publicPosts(db: Firestore, auth: CallableRequest["auth"], postIds: string[], cache: Map<string, { ok: boolean; title: string }>): Promise<void> {
   const missing = [...new Set(postIds)].filter((id) => !cache.has(id));
   if (!missing.length) return;
   const snapshots = await db.getAll(...missing.map((id) => db.collection("communityPosts").doc(id)));
+  const hidden = await separatedFrom(auth, snapshots.map((snapshot) => clean(snapshot.get("authorId"))));
   snapshots.forEach((snapshot) => {
     const data = snapshot.data();
     const ok = !!data &&
+      !hidden.has(clean(data.authorId)) &&
       (data.organizationId === null || data.organizationId === undefined) &&
       data.status === "published" &&
       data.moderationStatus === "approved";
@@ -72,6 +77,9 @@ export const getMemberCommunityComments = onCall({ region: REGION }, async (requ
   const userId = clean(data.userId);
   if (!safeId(userId)) {
     throw new HttpsError("invalid-argument", "A member is required.");
+  }
+  if ((await separatedFrom(request.auth, [userId])).size) {
+    return { comments: [], next: null, total: 0, totalCapped: false };
   }
   // Cursor: "<createdAt millis>_<comment path>" of the last comment read.
   const after = clean(data.after);
@@ -100,7 +108,7 @@ export const getMemberCommunityComments = onCall({ region: REGION }, async (requ
     if (snapshot.size < BATCH) exhausted = true;
     if (!snapshot.size) break;
     const postIds = snapshot.docs.map((document) => document.ref.parent.parent?.id ?? "").filter(Boolean);
-    await publicPosts(db, postIds, cache);
+    await publicPosts(db, request.auth, postIds, cache);
     for (const document of snapshot.docs) {
       cursor = document;
       const postId = document.ref.parent.parent?.id ?? "";
@@ -130,7 +138,7 @@ export const getMemberCommunityComments = onCall({ region: REGION }, async (requ
     const all = await base.limit(COUNT_CAP).select("createdAt").get();
     const ids = all.docs.map((document) => document.ref.parent.parent?.id ?? "").filter(Boolean);
     for (let index = 0; index < ids.length; index += 100) {
-      await publicPosts(db, ids.slice(index, index + 100), cache);
+      await publicPosts(db, request.auth, ids.slice(index, index + 100), cache);
     }
     total = ids.filter((id) => cache.get(id)?.ok).length;
     totalCapped = all.size >= COUNT_CAP;

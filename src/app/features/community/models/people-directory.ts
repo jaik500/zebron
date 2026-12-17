@@ -17,7 +17,7 @@ export interface PeopleDirectoryEntry {
   skills: string[];
   jobs: boolean;
   freelance: boolean;
-  /** In the Restricted Network (set by platform administrators). */
+  /** In the Separated members (set by platform administrators). */
   restricted: boolean;
 }
 
@@ -84,7 +84,7 @@ export function readDirectoryEntry(value: unknown): PeopleDirectoryEntry | null 
 }
 
 /**
- * The Restricted Network: a restricted member does not find other
+ * Separated members: a restricted member does not find other
  * restricted members (they still find everyone else, and everyone else
  * finds them). Platform administrators set it (setNetworkRestriction).
  */

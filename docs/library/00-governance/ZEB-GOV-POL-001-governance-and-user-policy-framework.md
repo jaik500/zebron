@@ -3,7 +3,7 @@ id: ZEB-GOV-POL-001
 title: "Zebron Platform Governance and User Policy Framework"
 application: Platform
 type: Policy
-version: 0.1
+version: 0.2
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -146,8 +146,9 @@ repetition and evidence decide. Serious safety cases may be restricted at once
 while they are investigated. Every enforcement decision is recorded with who
 decided, why and under which policy version, and can be appealed.
 
-**Network Exclusion Rule:** the admin rule that marks members as Restricted
-Network (they cannot find or see one another) is an administrative visibility
+**Network Exclusion Rule:** the admin rule that marks members as Separated
+members (called Restricted Network before: they cannot find, contact or see
+one another) is an administrative visibility
 setting, not a penalty. It uses the same audit record.
 
 ## 7. Policy administration in the Control Center (to be built)
@@ -177,3 +178,4 @@ violation and acceptance history.
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-07 | Zebron owner and platform team (written with Claude) | First draft, from the owner's proposal |
+| 0.2 | 2026-12-17 | Zebron platform team (written with Claude) | §6: Restricted Network is now called Separated members |

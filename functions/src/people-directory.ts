@@ -17,7 +17,7 @@ import {directoryEntry, sameEntry} from "./people-directory-policy";
 const COUNTRIES_DOC = "directoryMeta/countries";
 
 /**
- * The Restricted Network: networkRestrictions/{uid} = {restricted,
+ * Separated members: networkRestrictions/{uid} = {restricted,
  * updatedAt, updatedBy}, written only here (no client rules, so the app
  * cannot read or write it). Restricted members stay in the directory and
  * regular members find them, but they do not find each other: the flag is
@@ -26,7 +26,7 @@ const COUNTRIES_DOC = "directoryMeta/countries";
 const RESTRICTIONS = "networkRestrictions";
 
 /**
- * Whether a member is in the Restricted Network.
+ * Whether a member is among the separated members.
  * @param {string} userId The member's uid.
  * @return {Promise<boolean>} True when restricted.
  */
@@ -131,7 +131,7 @@ export const rebuildPeopleDirectory = onCall(
 );
 
 /**
- * Platform administrators: puts a member in the Restricted Network or
+ * Platform administrators: puts a member among the separated members or
  * takes them out ({userId, restricted}). Updates the member's directory
  * entry at once when they have a RondConnect profile; a profile made later
  * picks it up in syncPeopleDirectory.

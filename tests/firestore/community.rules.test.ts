@@ -515,14 +515,60 @@ describe('Zebron Firestore Security Rules - Community', () => {
     it('a restricted member does not start a chat with another restricted member', async () => {
       await testEnv.withSecurityRulesDisabled(async (context) => {
         const store = context.firestore();
-        await setDoc(doc(store, `communityProfiles/${OUTSIDER}`), { displayName: OUTSIDER, directory: { restricted: true } });
-        await setDoc(doc(store, `communityProfiles/${MANAGER}`), { displayName: MANAGER, directory: { restricted: false } });
+        await setDoc(doc(store, `networkRestrictions/${OUTSIDER}`), { restricted: true });
+        await setDoc(doc(store, `networkRestrictions/${MANAGER}`), { restricted: false });
       });
       const restricted = testEnv.authenticatedContext(MEMBER, { networkRestricted: true }).firestore();
       await assertFails(setDoc(doc(restricted, 'communityConversations/c1'), conversation([MEMBER, OUTSIDER])));
       await assertSucceeds(setDoc(doc(restricted, 'communityConversations/c2'), conversation([MEMBER, MANAGER])));
       // Not restricted: may start a chat with a restricted member.
       await assertSucceeds(setDoc(doc(db(MANAGER), 'communityConversations/c3'), conversation([MANAGER, OUTSIDER])));
+    });
+
+    // Chats, follows and endorsements from before both were separated.
+    it('separated members do not message, call, follow or endorse each other', async () => {
+      await testEnv.withSecurityRulesDisabled(async (context) => {
+        const store = context.firestore();
+        await setDoc(doc(store, `networkRestrictions/${OUTSIDER}`), { restricted: true });
+        const seeded = (ids: string[]) => ({ ...conversation(ids), createdAt: new Date(), updatedAt: new Date() });
+        await setDoc(doc(store, 'communityConversations/old'), seeded([MEMBER, OUTSIDER]));
+        await setDoc(doc(store, 'communityConversations/other'), seeded([MEMBER, MANAGER]));
+        await setDoc(doc(store, 'communityConversations/work'), { ...seeded([MEMBER, OUTSIDER]), organizationId: ORG });
+      });
+      const separated = testEnv.authenticatedContext(MEMBER, { networkRestricted: true }).firestore();
+      let sent = 0;
+      const message = (store: typeof separated, conversationId: string) =>
+        setDoc(doc(store, `communityConversations/${conversationId}/messages/m${sent++}`), {
+          conversationId, senderId: MEMBER, content: 'Hi', type: 'text', attachment: null, status: 'sent',
+          createdAt: serverTimestamp(), updatedAt: serverTimestamp(), readBy: [MEMBER],
+        });
+      const call = (conversationId: string, calleeId: string) =>
+        setDoc(doc(separated, `communityChatCalls/${conversationId}`), {
+          conversationId, callerId: MEMBER, calleeId, type: 'voice', status: 'ringing', offer: null, answer: null,
+          createdAt: serverTimestamp(), updatedAt: serverTimestamp(),
+        });
+      const follow = (store: typeof separated, id: string) =>
+        setDoc(doc(store, `userFollows/${MEMBER}_${id}`), { followerId: MEMBER, followingId: id, createdAt: serverTimestamp() });
+      const endorse = (id: string) =>
+        setDoc(doc(separated, `communityProfiles/${id}/endorsements/${MEMBER}`), {
+          skills: ['x'], displayName: 'Member', photoUrl: '', updatedAt: serverTimestamp(),
+        });
+
+      await assertFails(message(separated, 'old'));
+      await assertFails(call('old', OUTSIDER));
+      await assertFails(follow(separated, OUTSIDER));
+      await assertFails(endorse(OUTSIDER));
+
+      // Everyone else (no restriction document at all), and an organization's own chats.
+      await assertSucceeds(message(separated, 'other'));
+      await assertSucceeds(call('other', MANAGER));
+      await assertSucceeds(follow(separated, MANAGER));
+      await assertSucceeds(endorse(MANAGER));
+      await assertSucceeds(message(separated, 'work'));
+      await assertSucceeds(call('work', OUTSIDER));
+      // A member who isn't separated reaches a separated one.
+      await assertSucceeds(message(db(MEMBER), 'old'));
+      await assertSucceeds(follow(db(MEMBER), OUTSIDER));
     });
 
     it('denies conversations that exclude you or have more than two people', async () => {

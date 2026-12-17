@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.12
+version: 1.13
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -295,6 +295,25 @@ included.
   teachers or associations, then **Save**. Zebron has no other member
   verification yet.
 
+### Separated members
+
+Two members who are both **separated members** are kept apart in RondConnect:
+they can't find, message, call, follow, connect with, endorse or recommend
+each other, and don't see each other's posts and comments. With everyone else
+nothing changes for them. (This was called Restricted Network before.)
+
+1. Open the member's RondConnect profile.
+2. In the yellow bar, press **Add to separated members** (or **Remove from
+   separated members**).
+
+It is one shared list: each person added is separated from everyone on it.
+The member isn't told, and only platform administrators see the badge
+**Separated member**. Old chats, follows and connections are hidden, not
+deleted, and come back when one of them is removed. It doesn't apply inside an
+organization's own community, and it is not a penalty (ZEB-PLT-SOP-002).
+Posts and comments are hidden by the app only: don't rely on this list alone
+when someone's safety is at risk.
+
 ### Rewards campaign
 
 **Admin → Rewards** (`/admin/rewards`) runs the RondConnect rewards campaign
@@ -508,3 +527,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.11 | 2026-12-16 | Zebron platform team (written with Claude) | §11: Admin → Rewards: each member is paid once, who can be marked as paid, budget counts payments already made. Owner approval needed |
 | 1.11 | 2026-12-16 | Zebron owner | Approved 1.3 to 1.11 ("i approve") |
 | 1.12 | 2026-12-16 | Zebron platform team (written with Claude) | §15: message translation in Usage and costs. Owner approval needed |
+| 1.13 | 2026-12-17 | Zebron platform team (written with Claude) | §11: Separated members (Restricted Network before). Owner approval needed |

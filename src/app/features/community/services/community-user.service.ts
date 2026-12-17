@@ -73,7 +73,7 @@ export class CommunityUserService {
     try {
       snapshot = await getDoc(profileRef);
     } catch (error) {
-      // Restricted Network: another restricted member's profile is refused.
+      // Separated members: another separated member's profile is refused.
       if ((error as { code?: string })?.code === 'permission-denied') return null;
       throw error;
     }
@@ -364,11 +364,11 @@ export class CommunityUserService {
   }
 
   // =============================================================
-  // RESTRICTED NETWORK
+  // SEPARATED MEMBERS (networkRestricted)
   // =============================================================
 
   /**
-   * Whether the signed-in member is in the Restricted Network: the token
+   * Whether the signed-in member is a separated member: the token
    * claim networkRestricted, which the security rules read too (the app
    * refreshes the token when an administrator changes it, userClaims).
    */
@@ -389,10 +389,13 @@ export class CommunityUserService {
     return viewer.restricted ? [where('directory.restricted', '==', false)] : [];
   }
 
+  /** Checked members (id to out of reach), kept five minutes so feeds don't read profiles again and again. */
+  private readonly reachCache = new Map<string, { hidden: boolean; until: number }>();
+
   /**
    * Of these member ids, the ones the signed-in member must not reach:
-   * other Restricted Network members, when the signed-in member is
-   * restricted too (empty otherwise).
+   * other separated members, when the signed-in member is one too (empty
+   * otherwise).
    */
   async unreachableIds(userIds: readonly string[]): Promise<Set<string>> {
     const viewer = await this.viewerRestriction();
@@ -402,17 +405,29 @@ export class CommunityUserService {
     // viewer, so a refusal means unreachable; a readable profile is checked too.
     const unreachable = new Set<string>();
     await Promise.all(others.map(async (id) => {
-      try {
-        const snapshot = await getDoc(doc(firestore, this.profilesCollection, id));
-        if (snapshot.exists() && snapshot.get('directory.restricted') === true) unreachable.add(id);
-      } catch (error) {
-        if ((error as { code?: string })?.code === 'permission-denied') unreachable.add(id);
+      const key = viewer.id + '|' + id;
+      const known = this.reachCache.get(key);
+      let hidden = known?.hidden ?? false;
+      if (!known || known.until < Date.now()) {
+        try {
+          const snapshot = await getDoc(doc(firestore, this.profilesCollection, id));
+          hidden = snapshot.exists() && snapshot.get('directory.restricted') === true;
+        } catch (error) {
+          // Not known (offline, say): keep the last answer and ask again next time.
+          if ((error as { code?: string })?.code !== 'permission-denied') {
+            if (hidden) unreachable.add(id);
+            return;
+          }
+          hidden = true;
+        }
+        this.reachCache.set(key, { hidden, until: Date.now() + 5 * 60_000 });
       }
+      if (hidden) unreachable.add(id);
     }));
     return unreachable;
   }
 
-  /** Platform administrators: put a member in the Restricted Network or take them out. */
+  /** Platform administrators: add a member to the separated members or take them out. */
   async setNetworkRestriction(userId: string, restricted: boolean): Promise<void> {
     await httpsCallable(firebaseFunctions, 'setNetworkRestriction')({ userId, restricted });
   }

@@ -6,6 +6,7 @@ import { AuthService } from '../../../core/services/auth.service';
 import { firebaseFunctions, firestore } from '../../../core/services/firebase-config';
 import { NetworkBadgesService } from '../../../core/services/network-badges.service';
 import { Connection, ConnectionAction, ConnectionState, connectionState, readConnection } from '../models/connections';
+import { CommunityUserService } from './community-user.service';
 
 /** Most connections loaded on My network at once. */
 const CONNECTIONS_SHOWN = 300;
@@ -20,6 +21,7 @@ const CONNECTIONS_SHOWN = 300;
 export class ConnectionService {
   private readonly auth = inject(AuthService);
   private readonly badges = inject(NetworkBadgesService);
+  private readonly users = inject(CommunityUserService);
 
   readonly pending = signal<Connection[]>([]);
   readonly connections = signal<Connection[]>([]);
@@ -103,9 +105,12 @@ export class ConnectionService {
       orderBy('updatedAt', 'desc'),
       limit(max),
     ));
-    return snapshot.docs
+    const list = snapshot.docs
       .map((d) => readConnection(d.id, d.data(), uid))
       .filter((c): c is Connection => c !== null);
+    // Separated members: kept, but not shown while both are separated.
+    const unreachable = await this.users.unreachableIds(list.map((c) => c.other.id));
+    return list.filter((c) => !unreachable.has(c.other.id));
   }
 }
 

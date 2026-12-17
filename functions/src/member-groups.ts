@@ -10,6 +10,7 @@ import {CallableRequest, HttpsError, onCall} from "firebase-functions/v2/https";
 
 import {communitySlug, memberDocId, validCommunityId} from "./communities-policy";
 import {isGroup, memberCard, moderatorMembership, notify} from "./communities";
+import {separatedFrom} from "./connections";
 import {pairId} from "./connections-policy";
 import {
   GROUP_KIND,
@@ -295,12 +296,13 @@ export const groupInvite = onCall({region: REGION}, async (request) => {
   if (userIds.length > MAX_INVITES_PER_CALL) {
     throw new HttpsError("invalid-argument", `Invite at most ${MAX_INVITES_PER_CALL} people at a time.`);
   }
-  const [connections, memberships] = await Promise.all([
+  const [connections, memberships, outOfReach] = await Promise.all([
     db.getAll(...userIds.map((id) => db.doc(`connections/${pairId(uid, id)}`))),
     db.getAll(...userIds.map((id) => db.doc(`${MEMBERS}/${memberDocId(groupId, id)}`))),
+    separatedFrom(request.auth, userIds),
   ]);
   const invited = userIds.filter((id, i) =>
-    connections[i].get("status") === "accepted" && memberships[i].get("status") !== "member");
+    connections[i].get("status") === "accepted" && memberships[i].get("status") !== "member" && !outOfReach.has(id));
   if (isPrivate && invited.length) {
     const batch = db.batch();
     invited.forEach((id) => batch.set(db.doc(`groupInvites/${groupId}_${id}`), {

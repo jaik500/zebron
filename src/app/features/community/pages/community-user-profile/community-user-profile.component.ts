@@ -469,16 +469,16 @@ interface FollowCounts {
           </div>
 
 
-          <!-- Restricted Network: platform administrators only. -->
+          <!-- Separated members: platform administrators only. -->
           @if (authService.isAdmin) {
             @let restricted = communityUser.directory?.restricted === true;
             <div class="flex flex-wrap items-center gap-2 border-b border-gray-200 bg-amber-50 px-3 py-2 text-sm sm:px-5">
               <mat-icon class="!h-5 !w-5 !text-[20px] text-amber-700" aria-hidden="true">shield_person</mat-icon>
               @if (restricted) {
-                <span class="rounded-full bg-amber-700 px-2 py-0.5 text-xs font-semibold text-white">{{ 'Restricted Network' | t }}</span>
-                <span class="text-xs text-gray-600">{{ 'Does not find other Restricted Network members.' | t }}</span>
+                <span class="rounded-full bg-amber-700 px-2 py-0.5 text-xs font-semibold text-white">{{ 'Separated member' | t }}</span>
+                <span class="text-xs text-gray-600">{{ 'Separated members cannot find, contact, follow or connect with each other, or see posts by each other. Everyone else is unaffected.' | t }}</span>
               } @else {
-                <span class="text-xs text-gray-600">{{ 'Not in the Restricted Network.' | t }}</span>
+                <span class="text-xs text-gray-600">{{ 'Not a separated member.' | t }}</span>
               }
               <button
                 type="button"
@@ -486,7 +486,7 @@ interface FollowCounts {
                 [disabled]="restrictionSaving()"
                 (click)="setRestriction(communityUser, !restricted)"
               >
-                {{ (restricted ? 'Remove from the Restricted Network' : 'Add to the Restricted Network') | t }}
+                {{ (restricted ? 'Remove from separated members' : 'Add to separated members') | t }}
               </button>
             </div>
           }
@@ -663,14 +663,14 @@ export class CommunityUserProfileComponent implements OnInit {
   protected readonly restrictionSaving =
     signal(false);
 
-  /** Platform administrators: put this member in the Restricted Network or take them out. */
+  /** Platform administrators: add this member to the separated members or take them out. */
   protected async setRestriction(member: CommunityUser, restricted: boolean): Promise<void> {
     this.restrictionSaving.set(true);
     try {
       await this.userService.setNetworkRestriction(member.id, restricted);
       // Read it back: the server wrote the directory entry.
       this.user.set((await this.userService.getUserById(member.id)) ?? member);
-      this.toast.success(restricted ? 'Added to the Restricted Network.' : 'Removed from the Restricted Network.');
+      this.toast.success(restricted ? 'Added to separated members.' : 'Removed from separated members.');
     } catch (error) {
       console.error('[CommunityUserProfile] Restriction failed:', error);
       this.toast.error('This did not save. Try again.');
@@ -804,8 +804,7 @@ export class CommunityUserProfileComponent implements OnInit {
 
     // A successfully loaded profile should remain visible even if a
     // follower/following query is denied by Firestore rules.
-    // Restricted Network: a restricted member does not see other
-    // restricted members (administrators always do).
+    // Separated members: one does not see another (administrators always do).
     if (!this.authService.isAdmin) {
       const viewer = await this.userService.viewerRestriction();
       if (hiddenFromViewer(viewer.restricted, viewer.id, communityUser)) {

@@ -38,6 +38,8 @@ import {
 import { usesPostFormatting } from '../post-text';
 import { MAX_POST_IMAGES, cleanResource } from '../components/post-attachments/post-attachments';
 import { CommunityGroupService } from './community-group.service';
+import { CommunityUserService } from './community-user.service';
+import { reachablePosts } from '../models/separated-members';
 import { postScopeFor } from '../models/community-group.model';
 
 import {
@@ -240,6 +242,14 @@ export class CommunityPostService {
   private readonly auth =
     inject(AuthService);
 
+  private readonly users =
+    inject(CommunityUserService);
+
+  /** Separated members don't see each other's public posts (nothing is read for anyone else). */
+  async visiblePosts(posts: CommunityPost[]): Promise<CommunityPost[]> {
+    return reachablePosts(posts, await this.users.unreachableIds(posts.map((post) => post.authorId)));
+  }
+
   /**
    * The country the public feed shows (network plan 1b): null until the
    * member picks one on this page, which means the one saved on their
@@ -300,16 +310,36 @@ export class CommunityPostService {
       ),
     );
 
-    return snapshot.docs.map(
+    return this.visiblePosts(snapshot.docs.map(
       (document) =>
         ({
           id: document.id,
           ...this.notePending(document),
         }) as CommunityPost,
-    );
+    ));
   }
 
+  /**
+   * A page of posts the member may see. A page left empty by hidden posts
+   * (separated members) is followed by the next one, at most five.
+   */
   async getPosts(
+    options?: GetCommunityPostsOptions,
+  ): Promise<CommunityPostPage> {
+    let page = await this.loadPage(options);
+    let posts = await this.visiblePosts(page.posts);
+    for (let more = 0; more < 4 && !posts.length && page.posts.length && page.hasMore; more++) {
+      page = await this.loadPage({
+        ...options,
+        lastDocument: page.lastDocument,
+        followingCursors: page.followingCursors,
+      });
+      posts = await this.visiblePosts(page.posts);
+    }
+    return { ...page, posts };
+  }
+
+  private async loadPage(
     options?: GetCommunityPostsOptions,
   ): Promise<CommunityPostPage> {
 
@@ -1445,7 +1475,7 @@ private findDocumentSnapshot(
         },
       );
 
-      return posts;
+      return await this.visiblePosts(posts);
 
     } catch (error) {
 
@@ -1522,7 +1552,7 @@ private findDocumentSnapshot(
 
 
 
-      return {
+      const post = {
 
         id:
           snapshot.id,
@@ -1530,6 +1560,8 @@ private findDocumentSnapshot(
         ...this.notePending(snapshot),
 
       } as CommunityPost;
+
+      return (await this.visiblePosts([post]))[0] ?? null;
 
     } catch (error) {
 

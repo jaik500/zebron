@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { User } from 'firebase/auth';
 import {
   collection,
@@ -17,6 +17,7 @@ import {
 import { firebaseAuth, firestore } from '../../core/services/firebase-config';
 import { Job, isJobOpen } from '../../core/models/job.model';
 import { CommunityPost, PostCompany } from '../community/models/community-post.model';
+import { CommunityPostService } from '../community/services/community-post.service';
 import { administeredOrganizations } from './company-posters';
 
 /**
@@ -169,6 +170,7 @@ const POSTS_SHOWN = 10;
  */
 @Injectable({ providedIn: 'root' })
 export class CompanyFollowService {
+  private readonly postService = inject(CommunityPostService);
   private readonly posters = new Map<string, Promise<PostCompany[]>>();
 
   async followers(slug: string): Promise<number> {
@@ -205,7 +207,7 @@ export class CompanyFollowService {
         limit(POSTS_SHOWN),
       ),
     );
-    return snapshot.docs.map((post) => ({ ...(post.data() as CommunityPost), id: post.id }));
+    return this.postService.visiblePosts(snapshot.docs.map((post) => ({ ...(post.data() as CommunityPost), id: post.id })));
   }
 
   /**

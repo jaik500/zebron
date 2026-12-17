@@ -251,7 +251,7 @@ function readView(): 'grid' | 'list' {
             <span class="min-w-0">
               <span class="block truncate font-semibold text-navy hover:text-brand">{{ person.displayName }}</span>
               <span class="block truncate text-sm text-ink-soft">{{ person.professional?.headline || ('Zebron member' | t) }}</span>
-              @if (isAdmin && person.directory?.restricted) {<span class="mt-0.5 inline-block rounded-full bg-amber-700 px-2 py-0.5 text-[10px] font-semibold text-white">{{ 'Restricted Network' | t }}</span>}
+              @if (isAdmin && person.directory?.restricted) {<span class="mt-0.5 inline-block rounded-full bg-amber-700 px-2 py-0.5 text-[10px] font-semibold text-white">{{ 'Separated member' | t }}</span>}
             </span>
           </a>
           <span class="hidden w-40 shrink-0 truncate text-sm text-ink-faint md:block">{{ place(person) }}</span>
@@ -284,7 +284,7 @@ function readView(): 'grid' | 'list' {
           </span>
           <span class="min-w-0">
             <span class="block truncate font-semibold text-navy hover:text-brand">{{ person.displayName }}</span>
-            @if (isAdmin && person.directory?.restricted) {<span class="mt-0.5 inline-block rounded-full bg-amber-700 px-2 py-0.5 text-[10px] font-semibold text-white">{{ 'Restricted Network' | t }}</span>}
+            @if (isAdmin && person.directory?.restricted) {<span class="mt-0.5 inline-block rounded-full bg-amber-700 px-2 py-0.5 text-[10px] font-semibold text-white">{{ 'Separated member' | t }}</span>}
             @if (person.professional?.headline) {
               <span class="line-clamp-2 block text-sm text-ink-soft">{{ person.professional.headline }}</span>
             } @else {
@@ -435,7 +435,7 @@ export class CommunityPeopleComponent implements OnInit {
     return { country: countryName(this.shown().country, this.i18n.language()) };
   });
 
-  /** Platform administrators see "Rebuild the directory" and the Restricted Network badge. */
+  /** Platform administrators see "Rebuild the directory" and the Separated member badge. */
   protected get isAdmin(): boolean {
     return this.auth.isAdmin;
   }

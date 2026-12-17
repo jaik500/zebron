@@ -17,7 +17,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-GOV-TPL-003 | Template: user manual or training workbook | 1.0 | Approved | Internal | en | 2027-12-05 | `00-governance/templates/ZEB-GOV-TPL-003-manual.md` |
 | ZEB-GOV-TPL-004 | Template: error catalogue | 1.0 | Approved | Internal | en | 2027-12-05 | `00-governance/templates/ZEB-GOV-TPL-004-error-catalogue.md` |
 | ZEB-GOV-TPL-005 | Template: release notes | 1.0 | Approved | Internal | en | 2027-12-05 | `00-governance/templates/ZEB-GOV-TPL-005-release-notes.md` |
-| ZEB-GOV-POL-001 | Platform Governance and User Policy Framework | 0.1 | Draft (for the owner's review) | Internal | en | — | `00-governance/ZEB-GOV-POL-001-governance-and-user-policy-framework.md` |
+| ZEB-GOV-POL-001 | Platform Governance and User Policy Framework | 0.2 | Draft (for the owner's review) | Internal | en | — | `00-governance/ZEB-GOV-POL-001-governance-and-user-policy-framework.md` |
 
 ## 01. Platform
 
@@ -27,7 +27,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-ARC-002 | Separate application databases (design, Community first) | 0.1 | Draft (for the owner's decision) | Internal | en | — | `01-platform/ZEB-PLT-ARC-002-separate-application-databases.md` |
 | ZEB-PLT-SOP-001 | Software Release and Deployment SOP | 1.0 | Approved | Internal | en | 2027-06-05 | `01-platform/ZEB-PLT-SOP-001-release-and-deployment.md` |
 | ZEB-PLT-UM-001 | Organization owner and administrator manual | 1.4 | Approved (1.1 to 1.4 awaiting approval) | Public | en, fr | 2027-06-06 | `01-platform/ZEB-PLT-UM-001-organization-admin-manual.md`, `.fr.md` |
-| ZEB-PLT-UM-002 | Platform administrator manual | 1.12 | Approved (1.12 awaiting approval) | Internal | en | 2027-06-06 | `01-platform/ZEB-PLT-UM-002-platform-admin-manual.md` |
+| ZEB-PLT-UM-002 | Platform administrator manual | 1.13 | Approved (1.12 and 1.13 awaiting approval) | Internal | en | 2027-06-06 | `01-platform/ZEB-PLT-UM-002-platform-admin-manual.md` |
 | ZEB-PLT-UM-003 | Member guide | 1.51 | Approved (1.44 to 1.51 awaiting approval) | Public | en, fr | 2027-06-06 | `01-platform/ZEB-PLT-UM-003-member-guide.md`, `.fr.md` |
 | ZEB-PLT-STR-001 | Cameroon business software platform: strategy and roadmap | — | Existing, not yet in the standard format | Internal | en | — | `docs/CAMEROON-PLATFORM-PLAN.md` |
 | ZEB-PLT-ENV-001 | Environments (development, staging, production) | — | Existing, not yet in the standard format | Internal | en | — | `docs/ENVIRONMENTS.md` |
@@ -36,7 +36,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-SEC-003 | Data processing agreement (organizations) | 0.1 | Draft (for the lawyer's review; French after approval) | Public | en | — | `01-platform/ZEB-PLT-SEC-003-data-processing-agreement.md` |
 | ZEB-PLT-SEC-004 | Privacy policy (proposed new text for zebron.org/privacy) | 0.1 | Draft (for the lawyer's review; French after approval) | Public | en | — | `01-platform/ZEB-PLT-SEC-004-privacy-policy.md` |
 | ZEB-PLT-POL-001 | Terms of Use (proposed new text for zebron.org/terms) | 0.1 | Draft (for the lawyer's review; French after approval) | Public | en | — | `01-platform/ZEB-PLT-POL-001-terms-of-use.md` |
-| ZEB-PLT-SOP-002 | Trust, safety and moderation SOP | 0.1 | Draft (for the owner's review) | Internal | en | — | `01-platform/ZEB-PLT-SOP-002-trust-safety-and-moderation.md` |
+| ZEB-PLT-SOP-002 | Trust, safety and moderation SOP | 0.2 | Draft (for the owner's review) | Internal | en | — | `01-platform/ZEB-PLT-SOP-002-trust-safety-and-moderation.md` |
 | — | Project context for developers and AI assistants | — | Existing (working document, kept current with every change) | Internal | en | — | `docs/ZEBRON-CONTEXT.md` |
 
 ### Release notes (platform)

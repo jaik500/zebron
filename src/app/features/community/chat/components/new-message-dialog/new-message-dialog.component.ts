@@ -215,7 +215,7 @@ export class NewMessageDialogComponent implements OnInit {
           });
         }
       }
-      // Restricted Network: restricted members do not find each other.
+      // Separated members: restricted members do not find each other.
       const unreachable = await this.userService.unreachableIds([...seen.keys()]).catch(() => new Set<string>());
       if (run !== this.searchRun) return;
       unreachable.forEach((id) => seen.delete(id));

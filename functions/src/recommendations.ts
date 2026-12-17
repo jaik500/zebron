@@ -3,7 +3,11 @@ import "./firebase-admin";
 import {FieldValue, getFirestore} from "firebase-admin/firestore";
 import {HttpsError, onCall} from "firebase-functions/v2/https";
 
-import {blockedBetween, notifyMember} from "./connections";
+import {
+  blockedBetween,
+  notifyMember,
+  separatedFrom,
+} from "./connections";
 import {pairId, personCard} from "./connections-policy";
 import {
   RECOMMENDATION_ACTIONS,
@@ -22,8 +26,8 @@ import {
  * recommendationAction({action, userId, authorId?, relationship?, text?}):
  * - write: the caller recommends userId. They must be connected
  *   (connections/{pairId} accepted) and neither may have blocked the other
- *   in Messages. A new or changed recommendation waits for the member
- *   (status pending) and notifies them.
+ *   in Messages; two separated members can't. A new or changed
+ *   recommendation waits for the member (status pending) and notifies them.
  * - accept / hide / show: the member (caller = userId) decides about
  *   authorId's recommendation. Accepting notifies the author.
  * - delete: the member or the author deletes it.
@@ -76,6 +80,9 @@ export const recommendationAction = onCall({region: REGION},
         throw new HttpsError("failed-precondition",
           "You can't recommend this member.");
       }
+      if ((await separatedFrom(request.auth, [userId])).size) {
+        throw new HttpsError("not-found", "This member was not found.");
+      }
       const me = personCard(mine.data(), request.auth?.token.name || "Member");
       const ref = db.doc(
         `communityProfiles/${userId}/recommendations/${callerId}`);
@@ -124,6 +131,8 @@ export const recommendationAction = onCall({region: REGION},
     const status = nextStatus(action,
       current.get("status") as RecommendationStatus);
     if (!status) throw gone;
+    if (action === "accept" &&
+        (await separatedFrom(request.auth, [authorId])).size) throw gone;
     await ref.update({status, updatedAt: now});
     if (action === "accept") {
       const me = personCard(

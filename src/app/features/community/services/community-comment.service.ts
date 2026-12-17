@@ -15,6 +15,9 @@ import {
 
 import { firestore } from '../../../core/services/firebase-config';
 import { PendingWritesService, readDocs } from '../../../core/services/pending-writes.service';
+import { reachableComments } from '../models/separated-members';
+import { CommunityScopeService } from './community-scope.service';
+import { CommunityUserService } from './community-user.service';
 
 import {
   CommunityComment,
@@ -72,6 +75,8 @@ export interface CommunityCommentPage {
 export class CommunityCommentService {
   /** Comments and comment reactions saved on the device while offline. */
   private readonly pendingWrites = inject(PendingWritesService);
+  private readonly scope = inject(CommunityScopeService);
+  private readonly users = inject(CommunityUserService);
 
 
   private readonly pageSize = 30;
@@ -216,8 +221,20 @@ export class CommunityCommentService {
       );
 
 
+    // Separated members don't see each other's comments (public RondConnect).
+    const unreachable = this.scope.organizationId()
+      ? new Set<string>()
+      : await this.users.unreachableIds(comments.map((comment) => comment.authorId));
+
     return {
-      comments,
+      comments: reachableComments(comments, unreachable, (comment) => ({
+        ...comment,
+        authorId: '',
+        author: { id: '', displayName: '' },
+        content: '',
+        reactionCounts: {},
+        status: 'hidden',
+      })),
     };
   }
 

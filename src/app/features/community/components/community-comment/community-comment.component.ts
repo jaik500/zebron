@@ -42,6 +42,7 @@ import {
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { CommunityModerationService } from '../../services/community-moderation.service';
+import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 // ================================================================
 // COMPONENT
 // ================================================================
@@ -58,6 +59,7 @@ import { CommunityModerationService } from '../../services/community-moderation.
   standalone: true,
 
   imports: [
+    TranslatePipe,
     CommonModule,
     MatButtonModule,
     MatIconModule,
@@ -87,7 +89,7 @@ import { CommunityModerationService } from '../../services/community-moderation.
         <div
           class="rounded-lg border border-gray-200 bg-gray-50 px-2.5 py-1.5 sm:px-3 sm:py-2"
           role="status"
-          aria-label="Deleted comment"
+          [attr.aria-label]="comment().status === 'hidden' ? 'Comment not available' : 'Deleted comment'"
         >
 
           <div
@@ -102,7 +104,7 @@ import { CommunityModerationService } from '../../services/community-moderation.
             </mat-icon>
 
             <span>
-              This comment was deleted.
+              {{ (comment().status === 'hidden' ? 'This comment is not available.' : 'This comment was deleted.') | t }}
             </span>
 
           </div>
@@ -599,7 +601,7 @@ readonly commentDeleted = output<string>();
 
   readonly isDeleted =
     computed(() =>
-      this.comment().status === 'deleted',
+      ['deleted', 'hidden'].includes(this.comment().status),
     );
 
 

@@ -12,7 +12,7 @@ export class SkillEndorsementService {
   private readonly auth = inject(AuthService);
   private readonly users = inject(CommunityUserService);
 
-  /** Everyone's endorsements of this member (Restricted Network applied). */
+  /** Everyone's endorsements of this member (Separated members applied). */
   async list(userId: string): Promise<SkillEndorsement[]> {
     const snapshot = await getDocs(collection(firestore, 'communityProfiles', userId, 'endorsements'));
     const endorsements = snapshot.docs.map((d) => readSkillEndorsement(d.id, d.data()));

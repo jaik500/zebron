@@ -143,7 +143,7 @@ export class CommunityGroupService {
   }
 
   /**
-   * Members and requests, moderators first, then by name. Restricted Network:
+   * Members and requests, moderators first, then by name. Separated members:
    * a restricted viewer does not see other restricted members. A private
    * group's list is refused to non-members (firestore.rules).
    */

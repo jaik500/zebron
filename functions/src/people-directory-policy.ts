@@ -19,7 +19,7 @@ import {worldCountryCode} from "./world-countries";
  *   skills     whole skills, normalised ("people with your skills")
  *   jobs       open to jobs
  *   freelance  open to freelance work
- *   restricted in the Restricted Network (networkRestrictions/{uid}, set
+ *   restricted among the separated members (networkRestrictions/{uid}, set
  *              by platform administrators): restricted members do not
  *              find each other
  *

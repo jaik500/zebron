@@ -285,7 +285,7 @@ export const ChatStore = signalStore(
     let conversations =
       await chatService.getConversations(firebaseUid);
 
-    // Restricted Network: a restricted member does not see conversations
+    // Separated members: a restricted member does not see conversations
     // with other restricted members (public RondConnect only).
     if (!scope.organizationId()) {
       const others = conversations.flatMap((conversation) =>

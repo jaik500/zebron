@@ -21,7 +21,7 @@ import {
  * connectionAction({action, userId}):
  * - request: invite userId (or accept, when they invited you first).
  *   Refused when either has blocked the other in Messages
- *   (chatSettings.blocked), when both are in the Restricted Network, with
+ *   (chatSettings.blocked), when both are separated members, with
  *   MAX_PENDING_SENT pending invitations already sent, or again too soon
  *   after an ignored or withdrawn invitation (connections-policy.ts).
  * - accept / ignore: the invited member answers.
@@ -57,6 +57,27 @@ export async function blockedBetween(a: string, b: string): Promise<boolean> {
     return Array.isArray(list) && list.includes(other);
   };
   return blocks(sa, b) || blocks(sb, a);
+}
+
+/**
+ * Which of these members the caller must not reach: other separated
+ * members, when the caller is one too (token claim networkRestricted,
+ * setNetworkRestriction). Reads nothing for everyone else.
+ * @param {object} auth request.auth of the callable.
+ * @param {string[]} userIds The members.
+ * @return {Promise<Set<string>>} Those out of reach.
+ */
+export async function separatedFrom(
+  auth: {uid: string; token: Record<string, unknown>} | undefined,
+  userIds: string[],
+): Promise<Set<string>> {
+  const ids = [...new Set(userIds)].filter((id) => id && id !== auth?.uid);
+  if (auth?.token.networkRestricted !== true || !ids.length) return new Set();
+  const db = getFirestore();
+  const found = await db.getAll(
+    ...ids.map((id) => db.doc(`networkRestrictions/${id}`)));
+  return new Set(found.filter((doc) => doc.get("restricted") === true)
+    .map((doc) => doc.id));
 }
 
 /**
@@ -140,18 +161,13 @@ export const connectionAction = onCall({region: REGION}, async (request) => {
       "You can't connect with this member. " +
       "If you blocked them in Messages, unblock them first.");
   }
-  const [mine, theirs, restriction] = await db.getAll(
+  const [mine, theirs] = await db.getAll(
     db.doc(`communityProfiles/${callerId}`),
     db.doc(`communityProfiles/${userId}`),
-    db.doc(`networkRestrictions/${userId}`),
   );
   const notFound = new HttpsError("not-found", "This member was not found.");
   if (!theirs.exists) throw notFound;
-  // Restricted Network: restricted members do not reach each other.
-  if (request.auth?.token.networkRestricted === true &&
-      restriction.get("restricted") === true) {
-    throw notFound;
-  }
+  if ((await separatedFrom(request.auth, [userId])).size) throw notFound;
   const me = personCard(mine.data(), request.auth?.token.name || "Member");
   const people = {[callerId]: me, [userId]: personCard(theirs.data())};
 

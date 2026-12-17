@@ -3,7 +3,7 @@ id: ZEB-PLT-SOP-002
 title: "SOP: Trust, safety and moderation"
 application: Platform
 type: SOP
-version: 0.1
+version: 0.2
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -45,7 +45,7 @@ becomes an incident.
 
 | Role | Scope | Can do today |
 | --- | --- | --- |
-| Platform administrator | Public RondConnect, and every scope | Moderation page: hide, remove or dismiss reported posts; remove and restore posts; directory rebuild; Network Exclusion Rule [to be built] |
+| Platform administrator | Public RondConnect, and every scope | Moderation page: hide, remove or dismiss reported posts; remove and restore posts; directory rebuild; Network Exclusion Rule (**Add to separated members** on a member's profile; its audit record is [to be built]) |
 | Organization manager or above | Their organization's community | Moderation page for their organization's reports |
 | Community moderator | A joinable community [to be built, plan 1d] | Their community's reports |
 | Owner | Everything | Decides level 5 (permanent closure), appeals of level 4 and 5, and anything involving the law or the police |
@@ -154,7 +154,7 @@ under, and how to appeal. Do not reveal who reported them.
   violations (sections 4 and 5 of the Community Standards, fraud, threats).
 - **Public figures and news:** criticism of public figures is allowed;
   threats and private information are not.
-- **Network Exclusion Rule:** marking a member Restricted Network is an
+- **Network Exclusion Rule:** marking a member as a Separated member is an
   administrative visibility setting, not a penalty; it is recorded the same
   way but is not a violation.
 
@@ -181,3 +181,4 @@ under, and how to appeal. Do not reveal who reported them.
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-07 | Zebron platform team (written with Claude) | First draft |
+| 0.2 | 2026-12-17 | Zebron platform team (written with Claude) | Separated members (Restricted Network before) exists on the profile page |
