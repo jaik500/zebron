@@ -105,6 +105,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-060 | 2026-12-17: dark mode and color, formatted posts, occasion cards | `39c5663` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-060-2026-12-17.md` |
 | ZEB-PLT-RN-061 | 2026-12-17: photo editor, notifications menu on phones | `5f5ba1b` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-061-2026-12-17.md` |
 | ZEB-PLT-RN-062 | 2026-12-17: one notification bell, create post button, light or dark on phones | `4a50069` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-062-2026-12-17.md` |
+| ZEB-PLT-RN-063 | 2026-12-17: Separated members | `e0c4e3e` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-063-2026-12-17.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
