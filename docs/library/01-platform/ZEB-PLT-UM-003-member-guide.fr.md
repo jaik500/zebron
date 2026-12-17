@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.47
+version: 1.48
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -345,7 +345,8 @@ fichiers PDF, EPUB, Word (.docx), texte et Markdown, visibles par vous seul
 - **Big text** (grand texte) : une publication courte (150 caractères au
   plus, sans photo) peut s’afficher en grand sur une couleur ou sur une
   carte d’occasion : Noël, Nouvel An, Anniversaire, Félicitations, Mariage,
-  Condoléances ou Merci. Vous pouvez la changer ensuite avec
+  Condoléances ou Merci. Activez **Big text** pour voir les couleurs et les
+  occasions. Vous pouvez la changer ensuite avec
   **⋯ → Edit post**.
 - **Pour vous et Récents** : une fois connecté, l’Accueil de RondConnect a
   deux onglets. **Récents** montre les plus récentes d’abord. **Pour vous**
@@ -674,3 +675,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.45 | 2026-12-17 | Zebron platform team (rédigé avec Claude) | §9 : gras, italique, souligné, barré, listes et liens dans les publications de RondConnect ; cartes d’occasion pour Big text, modifiable aussi dans Edit post. Approbation du propriétaire nécessaire |
 | 1.46 | 2026-12-17 | Zebron platform team (rédigé avec Claude) | §5 : mode sombre et couleur (Settings → Apparence). Approbation du propriétaire nécessaire |
 | 1.47 | 2026-12-17 | Zebron platform team (rédigé avec Claude) | §5 : emplacement de All apps sur un petit téléphone pour les visiteurs. Approbation du propriétaire nécessaire |
+| 1.48 | 2026-12-17 | Zebron platform team (rédigé avec Claude) | §9 : les couleurs et les occasions s’affichent quand Big text est activé. Approbation du propriétaire nécessaire |

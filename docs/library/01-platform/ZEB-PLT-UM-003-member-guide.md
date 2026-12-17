@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.47
+version: 1.48
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -310,8 +310,9 @@ each, 100 documents, 500 MB in all).
   and phone numbers become links. Older posts keep their look.
 - **Big text**: a short post (up to 150 characters, no photos) can show as
   large text on a colour, or on an occasion card: Christmas, New Year,
-  Birthday, Congratulations, Wedding, Condolences or Thank you. You can
-  change it later with **⋯ → Edit post**.
+  Birthday, Congratulations, Wedding, Condolences or Thank you. Turn **Big
+  text** on to see the colours and occasions. You can change it later with
+  **⋯ → Edit post**.
 - **For you and Latest**: signed in, RondConnect's Home has two tabs.
   **Latest** is newest first. **For you** (the default) shows the same posts
   with those from people you follow, your communities and topics you react
@@ -608,3 +609,4 @@ ticket at `/support`.
 | 1.45 | 2026-12-17 | Zebron platform team (written with Claude) | §9: bold, italic, underline, crossed out, lists and links in RondConnect posts; occasion cards for Big text, which can also be changed in Edit post. Owner approval needed |
 | 1.46 | 2026-12-17 | Zebron platform team (written with Claude) | §5: dark mode and your color (Settings → Appearance). Owner approval needed |
 | 1.47 | 2026-12-17 | Zebron platform team (written with Claude) | §5: where All apps is on a small phone for visitors. Owner approval needed |
+| 1.48 | 2026-12-17 | Zebron platform team (written with Claude) | §9: the colours and occasions show when Big text is on. Owner approval needed |

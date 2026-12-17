@@ -9,8 +9,8 @@ import { PostBigTextComponent } from './post-big-text.component';
 
 /**
  * How a post will look, in Create a post and Edit post: the Big text
- * switch with its colours and occasions, and a preview when the text is
- * big or uses formatting.
+ * switch, its colours and occasions (only while it is on), and a preview
+ * when the text is big or uses formatting.
  */
 @Component({
   selector: 'app-post-look',
@@ -46,50 +46,49 @@ import { PostBigTextComponent } from './post-big-text.component';
         }
       </div>
 
-      <div class="flex flex-wrap items-center gap-2" role="group" [attr.aria-label]="'Colours' | t">
-        <span class="w-20 shrink-0 text-xs text-slate-600">{{ 'Colours' | t }}</span>
-        @for (style of colours; track style.key) {
-          <button
-            type="button"
-            class="flex h-7 w-7 items-center justify-center rounded-full text-white ring-offset-2 transition disabled:cursor-not-allowed disabled:opacity-40"
-            [class.ring-2]="styleKey() === style.key"
-            [class.ring-brand]="styleKey() === style.key"
-            [style.background]="style.background"
-            [disabled]="!fits()"
-            [attr.aria-label]="'Big text, ' + style.label"
-            [attr.aria-pressed]="styleKey() === style.key"
-            [attr.title]="style.label"
-            (click)="styleKey.set(style.key)"
-          >
-            @if (styleKey() === style.key) {
-              <mat-icon class="!h-4 !w-4 !text-[16px] !leading-none" aria-hidden="true">check</mat-icon>
-            }
-          </button>
-        }
-      </div>
-
-      <div class="flex flex-wrap items-center gap-2" role="group" [attr.aria-label]="'Occasions' | t" data-testid="big-text-occasions">
-        <span class="w-20 shrink-0 text-xs text-slate-600">{{ 'Occasions' | t }}</span>
-        @for (style of occasions; track style.key) {
-          <button
-            type="button"
-            class="flex h-7 items-center gap-1 rounded-full px-3 text-xs font-semibold text-white ring-offset-2 transition disabled:cursor-not-allowed disabled:opacity-40"
-            [class.ring-2]="styleKey() === style.key"
-            [class.ring-brand]="styleKey() === style.key"
-            [style.background]="style.background"
-            [disabled]="!fits()"
-            [attr.aria-pressed]="styleKey() === style.key"
-            (click)="styleKey.set(style.key)"
-          >
-            @if (styleKey() === style.key) {
-              <mat-icon class="!h-4 !w-4 !text-[16px] !leading-none" aria-hidden="true">check</mat-icon>
-            }
-            {{ style.label | t }}
-          </button>
-        }
-      </div>
-
       @if (on()) {
+        <!-- Only while Big text is on, so the form stays short. -->
+        <div class="flex flex-wrap items-center gap-2" role="group" [attr.aria-label]="'Colours' | t">
+          <span class="w-20 shrink-0 text-xs text-slate-600">{{ 'Colours' | t }}</span>
+          @for (style of colours; track style.key) {
+            <button
+              type="button"
+              class="flex h-7 w-7 items-center justify-center rounded-full text-white ring-offset-2 transition"
+              [class.ring-2]="styleKey() === style.key"
+              [class.ring-brand]="styleKey() === style.key"
+              [style.background]="style.background"
+              [attr.aria-label]="'Big text, ' + style.label"
+              [attr.aria-pressed]="styleKey() === style.key"
+              [attr.title]="style.label"
+              (click)="styleKey.set(style.key)"
+            >
+              @if (styleKey() === style.key) {
+                <mat-icon class="!h-4 !w-4 !text-[16px] !leading-none" aria-hidden="true">check</mat-icon>
+              }
+            </button>
+          }
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2" role="group" [attr.aria-label]="'Occasions' | t" data-testid="big-text-occasions">
+          <span class="w-20 shrink-0 text-xs text-slate-600">{{ 'Occasions' | t }}</span>
+          @for (style of occasions; track style.key) {
+            <button
+              type="button"
+              class="flex h-7 items-center gap-1 rounded-full px-3 text-xs font-semibold text-white ring-offset-2 transition"
+              [class.ring-2]="styleKey() === style.key"
+              [class.ring-brand]="styleKey() === style.key"
+              [style.background]="style.background"
+              [attr.aria-pressed]="styleKey() === style.key"
+              (click)="styleKey.set(style.key)"
+            >
+              @if (styleKey() === style.key) {
+                <mat-icon class="!h-4 !w-4 !text-[16px] !leading-none" aria-hidden="true">check</mat-icon>
+              }
+              {{ style.label | t }}
+            </button>
+          }
+        </div>
+
         <app-post-big-text [text]="text()" [styleKey]="styleKey()" [formatted]="formatted()" />
       } @else {
         @if (styleKey()) {
