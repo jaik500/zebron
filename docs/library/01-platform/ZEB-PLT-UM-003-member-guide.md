@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.42
+version: 1.43
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -207,7 +207,8 @@ price range, **Brand new** or **Used**, and **Delivery possible**.
   In Messages these messages carry a **card of the item** (photo, title,
   price; tap it to open the item), the chat shows **About this item** at
   the top, and the conversation list shows the item under the person's
-  name. The seller can tap **Mark as sold** there.
+  name. The seller can tap **Mark as sold** there; the chat then shows
+  **Sold** to both of you, or **No longer available** when the item is gone.
 - **Zebron takes no payment and does not deliver.** Meet in a busy public
   place, check the item before you pay, and never send Mobile Money or a
   deposit before you have seen it. Zebron never asks you for payment.
@@ -338,6 +339,11 @@ each, 100 documents, 500 MB in all).
   Each message's ⋮ has **Copy text**, **Forward**, **Delete for me** and
   **Delete for everyone**. **Message settings** chooses who can start a chat
   with you and lists the people you blocked (**⋮ → Block** in a chat).
+  Web addresses, email addresses and phone numbers in messages are links.
+  Format text with `*bold*`, `_italic_`, `~crossed out~`, `- ` lists and
+  `> ` quotes, or select words and use the buttons under the smiley
+  (**Ctrl+B** and **Ctrl+I** on a computer). Open only links from people you
+  trust.
 - **Calls**: the **phone** (voice) and **camera** (video) buttons at the top
   of a conversation call that person; calls ring on any Zebron page while you
   are signed in. Zebron turns on echo cancellation and never plays your own
@@ -565,5 +571,6 @@ ticket at `/support`.
 | 1.40 | 2026-12-14 | Zebron platform team (written with Claude) | §9: voice and video calls in Messages, and what to do about echo. Owner approval needed |
 | 1.41 | 2026-12-14 | Zebron platform team (written with Claude) | §9: Zebron rewards (Cameroon): joining with a Mobile Money number, points, qualifying, My points, invitation links, tiers. Owner approval needed |
 | 1.42 | 2026-12-15 | Zebron platform team (written with Claude) | §12: a zoomed-in phone screen goes back to normal size after 10 seconds without movement (was 20). Owner approval needed |
+| 1.43 | 2026-12-16 | Zebron platform team (written with Claude) | §7: a chat about a Market item shows when it is sold; §9: links and text formatting in Messages. Owner approval needed |
 | 1.1 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |
 | 1.10 | 2026-12-07 | Zebron owner | Approved 1.7 to 1.10 ("i approve") |

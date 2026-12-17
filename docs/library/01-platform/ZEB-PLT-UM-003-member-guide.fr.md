@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.42
+version: 1.43
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -383,7 +383,14 @@ fichiers PDF, EPUB, Word (.docx), texte et Markdown, visibles par vous seul
   profil. Le ⋮ de chaque message propose **Copy text**, **Transférer**,
   **Delete for me** et **Delete for everyone**. **Message settings** choisit qui
   peut vous écrire et liste les personnes bloquées (**⋮ → Block** dans une
-  discussion).
+  discussion). Les adresses web, les adresses e-mail et les numéros de
+  téléphone des messages sont des liens. Mettez en forme avec `*gras*`,
+  `_italique_`, `~barré~`, les listes `- ` et les citations `> `, ou
+  sélectionnez des mots et utilisez les boutons sous le smiley (**Ctrl+B** et
+  **Ctrl+I** sur ordinateur). N’ouvrez que les liens de personnes de
+  confiance. Dans une discussion sur un article du Market, la barre en haut
+  affiche **Sold** (vendu) aux deux personnes une fois l’article vendu, ou
+  **No longer available** s’il n’est plus en ligne.
 - **Appels** : les boutons **téléphone** (appel vocal) et **caméra** (appel
   vidéo) en haut d’une discussion appellent cette personne ; les appels sonnent
   sur toutes les pages de Zebron tant que vous êtes connecté. Zebron active
@@ -628,5 +635,6 @@ sinon ouvrez une demande sur `/support`.
 | 1.40 | 2026-12-14 | Zebron platform team (rédigé avec Claude) | §9 : appels vocaux et vidéo dans Messages, et que faire en cas d’écho. Approbation du propriétaire nécessaire |
 | 1.41 | 2026-12-14 | Zebron platform team (rédigé avec Claude) | §9 : récompenses Zebron (Cameroun) : participation avec un numéro Mobile Money, points, qualification, Mes points, liens d’invitation, paliers. Approbation du propriétaire nécessaire |
 | 1.42 | 2026-12-15 | Zebron platform team (rédigé avec Claude) | §12 : un écran de téléphone agrandi reprend sa taille normale après 10 secondes sans mouvement (au lieu de 20). Approbation du propriétaire nécessaire |
+| 1.43 | 2026-12-16 | Zebron platform team (rédigé avec Claude) | §9 : liens et mise en forme du texte dans Messages ; une discussion sur un article du Market indique quand il est vendu. Approbation du propriétaire nécessaire |
 | 1.1 | 2026-12-06 | Zebron owner | Approuvé (« Yes, approve them ») |
 | 1.10 | 2026-12-07 | Zebron owner | Approuvé de 1.7 à 1.10 (« i approve ») |

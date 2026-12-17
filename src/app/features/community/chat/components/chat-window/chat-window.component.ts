@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  computed,
   ElementRef,
   effect,
   HostListener,
@@ -50,6 +51,8 @@ import { HotToastService } from '@ngxpert/hot-toast';
 import { ChatPrivacyService } from '../../services/chat-privacy.service';
 import { NewChatService } from '../../services/new-chat.service';
 import { ChatItemHandoffService } from '../../services/chat-item-handoff.service';
+import { MessageTextComponent } from '../message-text/message-text.component';
+import { toggleMark } from '../../message-format';
 import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-dialog.component';
 import { MatMenuTrigger } from '@angular/material/menu';
 import {
@@ -62,6 +65,7 @@ import {
   imports: [
     FormsModule,
     RouterLink,
+    MessageTextComponent,
     MatButtonModule,
     MatIconModule,
     MatMenuModule, MatFormFieldModule, MatInputModule],
@@ -157,7 +161,7 @@ import {
             </h2>
 
             <p
-              class="text-xs text-gray-500"
+              class="truncate text-xs text-gray-500"
             >
               Private conversation
             </p>
@@ -240,7 +244,16 @@ import {
                 }
               </span>
             </a>
-            @if (isCurrentUser(item.sellerId)) {
+            @if (itemState() === 'sold') {
+              <span class="flex shrink-0 items-center gap-1 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800" data-testid="chat-item-sold">
+                <mat-icon class="!h-4 !w-4 !text-[16px]" aria-hidden="true">check_circle</mat-icon>
+                Sold
+              </span>
+            } @else if (itemState() === 'gone') {
+              <span class="shrink-0 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">No longer available</span>
+            } @else if (itemState() === 'loading') {
+              <!-- Nothing to press until the item's state is known. -->
+            } @else if (isCurrentUser(item.sellerId)) {
               <button mat-stroked-button type="button" class="!shrink-0 !rounded-full !text-xs" [disabled]="markingSold()" (click)="markItemSold(item)">
                 Mark as sold
               </button>
@@ -780,11 +793,7 @@ import {
                       message.status !== 'deleted'
                     ) {
                       <!-- Compact: 14px on every screen (the phone text size would make it 15px). -->
-                      <p
-                        class="whitespace-pre-wrap break-words !text-[14px] !leading-5"
-                      >
-                        {{ message.content }}
-                      </p>
+                      <app-message-text [text]="message.content" [mine]="isCurrentUser(message.senderId)" />
                     }
 
 
@@ -1114,6 +1123,23 @@ import {
                   </button>
                 </div>
 
+                <!-- Formatting, for phones too: marks go around the selected words. -->
+                <div class="flex items-center gap-1 border-b px-2 py-1" role="group" aria-label="Text format">
+                  @for (format of formats; track format.mark) {
+                    <button
+                      type="button"
+                      class="flex h-9 w-9 items-center justify-center rounded-lg text-gray-700 hover:bg-gray-100"
+                      [attr.aria-label]="format.label"
+                      [attr.title]="format.label"
+                      (mousedown)="preventEmojiBlur($event)"
+                      (click)="applyFormat(format.mark)"
+                    >
+                      <mat-icon aria-hidden="true">{{ format.icon }}</mat-icon>
+                    </button>
+                  }
+                  <span class="ml-auto pr-1 text-[11px] text-gray-500">*bold* _italic_</span>
+                </div>
+
                 <div
                   class="max-h-[240px] overflow-y-auto p-2"
                 >
@@ -1280,7 +1306,7 @@ import {
             <button
               mat-icon-button
               type="button"
-              aria-label="Add emoji"
+              aria-label="Add emoji or format text"
               [attr.aria-expanded]="
                 showEmojiPicker()
               "
@@ -1779,6 +1805,34 @@ export class ChatWindowComponent
   /** The seller pressed Mark as sold in the "About this item" bar. */
   readonly markingSold = signal(false);
 
+  private readonly barItemId = computed(() => this.store.activeConversation()?.item?.id ?? '');
+  private readonly itemStates = signal<Partial<Record<string, 'open' | 'sold' | 'gone'>>>({});
+
+  /**
+   * The item of the "About this item" bar: open, sold, gone (deleted, or no
+   * longer public) or loading. One read each time a conversation opens.
+   */
+  protected readonly itemState = computed(() => this.itemStates()[this.barItemId()] ?? 'loading');
+
+  private readonly watchBarItem = effect(() => {
+    this.store.activeConversationId();
+    const id = this.barItemId();
+    if (id) untracked(() => void this.loadItemState(id));
+  });
+
+  private async loadItemState(id: string): Promise<void> {
+    let state: 'open' | 'sold' | 'gone' = 'open';
+    try {
+      const { MarketService } = await import('../../../../market/market.service');
+      const item = await this.injector.get(MarketService).get(id);
+      if (item === null) state = 'gone';
+      else if (item?.status === 'sold') state = 'sold';
+    } catch {
+      // Offline: the bar works as before; the server still checks.
+    }
+    this.itemStates.update((states) => ({ ...states, [id]: state }));
+  }
+
   /** "FCFA 15,000", or '' with no price. */
   itemPrice(item: ChatItemRef): string {
     return item.price > 0 && item.currency ? formatMoney(item.price, item.currency, this.i18n.language()) : '';
@@ -1791,6 +1845,7 @@ export class ChatWindowComponent
     try {
       const { MarketService } = await import('../../../../market/market.service');
       await this.injector.get(MarketService).setStatus(item.id, 'sold');
+      this.itemStates.update((states) => ({ ...states, [item.id]: 'sold' }));
       this.toaster.success('Marked as sold.');
     } catch {
       this.toaster.error('The item could not be marked as sold. Open it and try again.');
@@ -2142,6 +2197,14 @@ export class ChatWindowComponent
   onKeyDown(
     event: KeyboardEvent,
   ): void {
+    const mark = { b: '*', i: '_' }[event.key.toLowerCase()];
+    if (mark && (event.ctrlKey || event.metaKey) && !event.altKey && !event.shiftKey) {
+      event.preventDefault();
+      this.rememberCursorPosition();
+      this.applyFormat(mark);
+      return;
+    }
+
     if (
       event.key !==
       'Enter'
@@ -2449,6 +2512,34 @@ export class ChatWindowComponent
     this.cursorEnd =
       textarea.selectionEnd ??
       this.cursorStart;
+  }
+
+
+  protected readonly formats = [
+    { mark: '*', icon: 'format_bold', label: 'Bold' },
+    { mark: '_', icon: 'format_italic', label: 'Italic' },
+    { mark: '~', icon: 'strikethrough_s', label: 'Crossed out' },
+    { mark: '`', icon: 'code', label: 'Code' },
+  ];
+
+  /** Puts *, _, ~ or ` around the selected words (Ctrl+B, Ctrl+I). */
+  applyFormat(mark: string): void {
+    const content = this.messageContent();
+    const start = Math.min(this.cursorStart, content.length);
+    const end = Math.max(start, Math.min(this.cursorEnd, content.length));
+    const result = toggleMark(content, start, end, mark);
+    if (result.text.length > 5000) return;
+    this.messageContent.set(result.text);
+    this.cursorStart = result.start;
+    this.cursorEnd = result.end;
+    this.showEmojiPicker.set(false);
+    // Set here as well as through ngModel (a moment later, same text, which
+    // keeps the selection), so the words stay selected.
+    const textarea = this.messageInput?.nativeElement;
+    if (!textarea) return;
+    textarea.value = result.text;
+    textarea.focus();
+    textarea.setSelectionRange(result.start, result.end);
   }
 
 

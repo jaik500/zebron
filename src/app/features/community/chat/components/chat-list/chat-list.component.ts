@@ -22,6 +22,7 @@ import {
 } from '../../store/chat.store';
 
 import { MatDialog } from '@angular/material/dialog';
+import { plainMessage } from '../../message-format';
 import { NewChatService } from '../../services/new-chat.service';
 import { NetworkBadgesService } from '../../../../../core/services/network-badges.service';
 import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-dialog.component';
@@ -187,7 +188,7 @@ import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-
                       @if (conversation.lastMessage && conversation.lastMessageSenderId === store.currentUser()?.id) {
                         <span class="text-gray-400">{{ 'You:' | t }}</span>
                       }
-                      {{ conversation.lastMessage || ('Start a conversation' | t) }}
+                      {{ preview(conversation.lastMessage) || ('Start a conversation' | t) }}
                     </span>
                     @if (unread > 0) {
                       <span class="inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-[#007979] px-1.5 text-[11px] font-semibold text-white">
@@ -290,6 +291,11 @@ export class ChatListComponent {
     this.dialog.open(ChatPrivacyDialogComponent, { width: '30rem', maxWidth: 'calc(100vw - 2rem)' });
   }
 
+
+  /** The latest message without formatting marks. */
+  protected preview(message: string | null | undefined): string {
+    return message ? plainMessage(message.slice(0, 200)) : '';
+  }
 
   otherParticipant(
     conversation: ChatConversation,
