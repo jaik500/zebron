@@ -1,7 +1,7 @@
 # Cameroon launch rewards: proposal
 
-**Status:** phase 1 built on 14 December 2026 (on staging; not released to
-production). See section 10 for what is built and what is not. Open: the
+**Status:** phase 1 built on 14 December 2026 and released to production with
+the campaign off (ZEB-PLT-RN-056, ZEB-PLT-RN-058). See section 10 for what is built and what is not. Open: the
 start date and the legal check (section 9). **Market:** Cameroon only (test). **Length:** 6 weeks, once.
 
 ## 1. Goal
@@ -162,6 +162,20 @@ Tests: `tests/unit/rewards-policy.test.ts`, `tests/unit/rewards-model.test.ts`,
 emulators, `tests/integration/rewards-campaign.e2e.test.ts`. Knowledge articles:
 `rondconnect-rewards`, `admin-rewards`, `dev-rondconnect-rewards`.
 
-Before launch: deploy the functions, rules and indexes to staging and
-production, set the dates in Admin → Rewards and switch **Campaign on**, test
-a week on staging, and do the legal check.
+Before launch: finish the test on staging (section 11), do the legal check,
+then set the dates in Admin → Rewards and switch **Campaign on**.
+
+## 11. Test on staging, 17 to 25 December 2026
+
+Run by `scripts/staging-rewards-test.mjs` with made-up members; the campaign
+runs from 16 to 24 December with the real points, caps and 7-day rule.
+
+| When | What to do | Expected |
+| --- | --- | --- |
+| 17 December | `setup`, `day`, `points` | **Done.** Paul 23 points (helpful post 20, reach 3), Kevin 100 (course 40, exam 60; the failed exam earns nothing), the others 0. A second run adds nothing |
+| 18 and 19 December | `day` each day | Paul, Kevin and the newcomer reach 3 active days |
+| 20 December | `report` | Paul and Kevin have 30 more points for an active week |
+| Any day | Join by hand as Marie on /rewards, open My points | The form works; her points show the next day |
+| Any day, once staging has a platform administrator | Admin → Rewards: review, exclude, mark as paid, CSV | Not tested yet |
+| 25 December | `report` | The newcomer is qualified (7 days old); Paul has 100 points for the invitation |
+| After that | `stop` | Campaign off |
