@@ -35,6 +35,8 @@ interface UsageOverview {
   today: string;
   settings: { emailDailySharePerOrganization: number };
   email: { sentToday: number; receivedToday: number; sentThisMonth: number; receivedThisMonth: number; dailyLimit: number; monthlyLimit: number };
+  /** Missing until the functions that count it are deployed. */
+  translation?: { characters: number; messages: number; monthlyLimit: number };
   organizations: UsageRow[];
 }
 
@@ -127,6 +129,13 @@ const KIND_LABELS: Record<string, string> = {
               <p class="text-lg font-semibold sm:text-2xl">{{ bytes(storageTotal()) }}</p>
               <p class="text-xs text-slate-500">{{ storageMeasured() }}</p>
             </div>
+            @if (usage.translation; as translation) {
+              <div class="col-span-2 rounded-lg border bg-white px-3 py-2 sm:rounded-xl sm:p-4" [class]="translation.characters >= translation.monthlyLimit * 0.8 ? 'border-amber-300' : 'border-slate-200'">
+                <p class="text-[10px] font-semibold uppercase tracking-wide text-slate-500 sm:text-xs">Message translation this month</p>
+                <p class="text-lg font-semibold sm:text-2xl">{{ translation.characters | number }}<span class="text-sm font-normal text-slate-500"> / {{ translation.monthlyLimit | number }} characters</span></p>
+                <p class="text-xs text-slate-500">{{ translation.messages | number }} messages · stops at the limit, so it stays free</p>
+              </div>
+            }
           </section>
 
           <!-- Email share setting -->

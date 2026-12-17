@@ -99,7 +99,8 @@ data and we do not show advertising based on it.
 - **Organizations**, when you deal with them through Zebron (for example an
   appointment).
 - **Service providers** who work for us: Google (hosting, databases,
-  sign-in, files, AI tools, spam protection), Resend (email), Stripe
+  sign-in, files, AI tools, translating a message when someone in the
+  conversation asks for it, spam protection), Resend (email), Stripe
   (payments), Cloudflare (domain name). They may use the data only to
   provide their service to us.
 - **Authorities**, when the law requires it.

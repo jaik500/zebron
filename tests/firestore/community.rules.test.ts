@@ -550,6 +550,18 @@ describe('Zebron Firestore Security Rules - Community', () => {
       await assertSucceeds(read.commit());
     });
 
+    it('keeps saved translations to the server: no reading, no planting a false one', async () => {
+      await testEnv.withSecurityRulesDisabled(async (context) => {
+        await setDoc(doc(context.firestore(), 'communityConversations/c1'), { ...conversation([MEMBER, OUTSIDER]), createdAt: new Date(), updatedAt: new Date() });
+        await setDoc(doc(context.firestore(), 'communityConversations/c1/messages/m1'), { senderId: MEMBER, content: 'Bonjour' });
+        await setDoc(doc(context.firestore(), 'communityConversations/c1/messages/m1/translations/en'), { text: 'Hello', source: 'fr' });
+      });
+      const path = 'communityConversations/c1/messages/m1/translations/en';
+      await assertFails(getDoc(doc(db(MEMBER), path)));
+      await assertFails(setDoc(doc(db(MEMBER), path), { text: 'I paid', source: 'fr' }));
+      await assertFails(setDoc(doc(db(MEMBER), 'translationUsage/2026-12'), { characters: 0 }));
+    });
+
     it('lets a buyer send a message about a Market item (the item card)', async () => {
       await testEnv.withSecurityRulesDisabled(async (context) => {
         await setDoc(doc(context.firestore(), 'communityConversations/c1'), { ...conversation([MEMBER, OUTSIDER]), createdAt: new Date(), updatedAt: new Date() });

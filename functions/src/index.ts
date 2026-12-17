@@ -2834,6 +2834,7 @@ export {
   startOrganizationConversation,
 } from "./organization-messages";
 export { deleteChatMessage, forwardChatMessage } from "./chat-message-actions";
+export { translateChatMessage } from "./chat-translation";
 export { getMemberCommunityComments } from "./member-activity";
 export { getFollowCounts } from "./follow-counts";
 export {connectionAction} from "./connections";

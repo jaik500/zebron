@@ -102,7 +102,7 @@ Zebron uses these sub-processors:
 
 | Company | Service | Location |
 | --- | --- | --- |
-| Google (Google Cloud, Firebase, Gemini API) | Hosting, databases, sign-in, files, AI tools | United States and France |
+| Google (Google Cloud, Firebase, Gemini API, Cloud Translation) | Hosting, databases, sign-in, files, AI tools, translation of messages on request | United States and France |
 | Resend | Email | United States |
 | Stripe | Payments | United States and others |
 | Cloudflare | Domain name and mail routing | Global |

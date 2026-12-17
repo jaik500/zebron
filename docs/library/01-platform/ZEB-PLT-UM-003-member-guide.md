@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.43
+version: 1.44
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -337,7 +337,9 @@ each, 100 documents, 500 MB in all).
   author's profile country.
 - Comment, react, save, and **Report** a post (⋯ → Report) to its moderators.
 - **Messages**: start a chat with the pencil, or **Message** on a profile.
-  Each message's ⋮ has **Copy text**, **Forward**, **Delete for me** and
+  Each message's ⋮ has **Copy text**, **Translate to English** (or French:
+  the language Zebron is shown in; the text is sent to Google, and the
+  original stays visible), **Forward**, **Delete for me** and
   **Delete for everyone**. **Message settings** chooses who can start a chat
   with you and lists the people you blocked (**⋮ → Block** in a chat).
   Web addresses, email addresses and phone numbers in messages are links.
@@ -576,3 +578,4 @@ ticket at `/support`.
 | 1.1 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |
 | 1.10 | 2026-12-07 | Zebron owner | Approved 1.7 to 1.10 ("i approve") |
 | 1.43 | 2026-12-16 | Zebron owner | Approved 1.11 to 1.43 ("i approve") |
+| 1.44 | 2026-12-16 | Zebron platform team (written with Claude) | §9: translating a message in Messages; the Big text button says On or Off. Owner approval needed |

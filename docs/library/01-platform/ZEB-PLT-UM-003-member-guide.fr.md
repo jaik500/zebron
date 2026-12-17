@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.43
+version: 1.44
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -381,7 +381,9 @@ fichiers PDF, EPUB, Word (.docx), texte et Markdown, visibles par vous seul
 - Commentez, réagissez, enregistrez, et signalez une publication (⋯ → Report)
   à ses modérateurs.
 - **Messages** : démarrez une discussion avec le crayon, ou **Message** sur un
-  profil. Le ⋮ de chaque message propose **Copy text**, **Transférer**,
+  profil. Le ⋮ de chaque message propose **Copy text**, **Traduire
+  en français** (ou en anglais : la langue d’affichage de Zebron ; le texte
+  est envoyé à Google et l’original reste visible), **Transférer**,
   **Delete for me** et **Delete for everyone**. **Message settings** choisit qui
   peut vous écrire et liste les personnes bloquées (**⋮ → Block** dans une
   discussion). Les adresses web, les adresses e-mail et les numéros de
@@ -640,3 +642,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.1 | 2026-12-06 | Zebron owner | Approuvé (« Yes, approve them ») |
 | 1.10 | 2026-12-07 | Zebron owner | Approuvé de 1.7 à 1.10 (« i approve ») |
 | 1.43 | 2026-12-16 | Zebron owner | Approuvé de 1.11 à 1.43 (« i approve ») |
+| 1.44 | 2026-12-16 | Zebron platform team (rédigé avec Claude) | §9 : traduire un message dans Messages ; le bouton Big text indique On ou Off. Approbation du propriétaire nécessaire |

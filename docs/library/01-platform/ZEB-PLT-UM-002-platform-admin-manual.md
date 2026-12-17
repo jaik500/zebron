@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.11
+version: 1.12
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -384,6 +384,8 @@ overwritten. Choose whether new articles **Publish** at once or save as
 **Admin → Usage and costs** (`/admin/usage`): emails (free plan 100 a day,
 3,000 a month for all of Zebron), AI calls and estimated cost, and file storage,
 per organization and for Zebron itself. Tiles turn amber at 80 % of a limit.
+**Message translation this month** shows the characters translated in Messages;
+it stops at the limit, below Google's free allowance.
 **Daily email share per organization** stops one organization's optional emails
 (booking reminders, new booking notices) once it has sent that many in a day.
 Click a row for its last 30 days.
@@ -505,3 +507,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.10 | 2026-12-14 | Zebron platform team (written with Claude) | §11: Admin → Rewards (campaign settings, members by points, review, payouts, payout list). Owner approval needed |
 | 1.11 | 2026-12-16 | Zebron platform team (written with Claude) | §11: Admin → Rewards: each member is paid once, who can be marked as paid, budget counts payments already made. Owner approval needed |
 | 1.11 | 2026-12-16 | Zebron owner | Approved 1.3 to 1.11 ("i approve") |
+| 1.12 | 2026-12-16 | Zebron platform team (written with Claude) | §15: message translation in Usage and costs. Owner approval needed |

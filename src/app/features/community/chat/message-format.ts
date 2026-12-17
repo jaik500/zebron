@@ -220,3 +220,8 @@ export function toggleMark(text: string, start: number, end: number, mark: strin
   }
   return { text: text.slice(0, start) + mark + text.slice(start, end) + mark + text.slice(end), start: start + size, end: end + size };
 }
+
+/** Whether there is anything to translate: more than links, numbers and emoji. Same rule as chat-translation-policy.ts. */
+export function hasWords(text: string): boolean {
+  return /\p{L}{2,}/u.test(text.replace(/\S+@\S+|https?:\/\/\S+|www\.\S+/gi, ' '));
+}

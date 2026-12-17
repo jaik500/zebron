@@ -82,6 +82,7 @@ facts to confirm in the Google Cloud console before the record is approved.
 | --- | --- | --- | --- |
 | Google (Google Cloud and Firebase) | Hosting, databases, sign-in, file storage, functions, logs, reCAPTCHA | All stored data | United States and France (see section 2) |
 | Google (Gemini API) | Help assistant and AI tools | The question or text sent to the tool, at the moment it is used | United States (**To check**: the API's data use terms for the plan used) |
+| Google (Cloud Translation) | Translating a chat message when a person in the conversation asks for it | The text of that message, at that moment | United States (**To check**: the data terms) |
 | Resend | Sending and receiving email | Recipients, senders, the content and attachments of mail | United States (**To check**) |
 | Stripe | Donations (and paid plans later) | Payer name, email, card details (Zebron never sees the card) | United States and others |
 | Cloudflare | Domain name (DNS) for zebron.org and its mail routing | No content: only routes visitors and mail | Global |

@@ -361,21 +361,25 @@ interface DraftPhoto {
 
               <button
                 type="button"
-                class="flex h-7 items-center rounded-full border px-2.5 text-xs font-semibold"
-                [class.border-[#087F80]]="!textStyle"
-                [class.text-[#087F80]]="!textStyle"
-                [class.border-slate-300]="!!textStyle"
-                [class.text-slate-600]="!!textStyle"
-                [attr.aria-pressed]="!textStyle"
-                (click)="textStyle = null"
+                role="switch"
+                aria-label="Big text"
+                data-testid="big-text-switch"
+                class="flex h-7 min-w-14 items-center justify-center gap-1 rounded-full border px-2.5 text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-60"
+                [class]="bigTextOn() ? 'border-[#087F80] bg-[#087F80] text-white' : 'border-slate-300 bg-white text-slate-600'"
+                [attr.aria-checked]="bigTextOn()"
+                [disabled]="!textStyle && !bigTextAvailable()"
+                (click)="toggleBigText()"
               >
-                Off
+                @if (bigTextOn()) {
+                  <mat-icon class="!h-4 !w-4 !text-[16px] !leading-none" aria-hidden="true">check</mat-icon>
+                }
+                {{ bigTextOn() ? 'On' : 'Off' }}
               </button>
 
               @for (style of bigTextStyles; track style.key) {
                 <button
                   type="button"
-                  class="h-7 w-7 rounded-full ring-offset-2 transition disabled:cursor-not-allowed disabled:opacity-40"
+                  class="flex h-7 w-7 items-center justify-center rounded-full text-white ring-offset-2 transition disabled:cursor-not-allowed disabled:opacity-40"
                   [class.ring-2]="textStyle === style.key"
                   [class.ring-[#087F80]]="textStyle === style.key"
                   [style.background]="style.background"
@@ -384,7 +388,11 @@ interface DraftPhoto {
                   [attr.aria-pressed]="textStyle === style.key"
                   [attr.title]="style.label"
                   (click)="textStyle = style.key"
-                ></button>
+                >
+                  @if (textStyle === style.key) {
+                    <mat-icon class="!h-4 !w-4 !text-[16px] !leading-none" aria-hidden="true">check</mat-icon>
+                  }
+                </button>
               }
 
               @if (!bigTextAvailable()) {
@@ -889,6 +897,16 @@ export class CommunityPostComposerComponent implements AfterViewInit {
   textStyle: string | null = null;
   protected readonly bigTextStyles = BIG_TEXT_STYLES;
   protected readonly bigTextMax = BIG_TEXT_MAX_LENGTH;
+
+  /** The post will show as big text: a colour is chosen and the text fits. */
+  bigTextOn(): boolean {
+    return !!this.textStyle && this.bigTextAvailable();
+  }
+
+  /** The On/Off switch: on starts with the first colour. */
+  toggleBigText(): void {
+    this.textStyle = this.textStyle ? null : BIG_TEXT_STYLES[0].key;
+  }
 
   /** Big text fits: some text, at most BIG_TEXT_MAX_LENGTH characters, and no photos. */
   bigTextAvailable(): boolean {

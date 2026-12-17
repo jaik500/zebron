@@ -7,6 +7,8 @@ import * as logger from "firebase-functions/logger";
 import { HttpsError, onCall } from "firebase-functions/v2/https";
 import { onSchedule } from "firebase-functions/v2/scheduler";
 
+import { translationMonthlyLimit } from "./chat-translation";
+import { quotaDay } from "./chat-translation-policy";
 import { EMAIL_FREE_DAILY_LIMIT, EMAIL_FREE_MONTHLY_LIMIT } from "./email-usage";
 import { isPlatformAdministrator } from "./platform-admin-authorization";
 import { PLATFORM_KEY, type UsageMetric, cleanText, keyOf, safeKey } from "./usage-record";
@@ -247,6 +249,8 @@ export const getUsageOverview = onCall({ region: REGION, timeoutSeconds: 300, me
     entry.storageMeasuredAt = measured instanceof Timestamp ? measured.toMillis() : null;
   }
 
+  const translation = await db.collection("translationUsage").doc(quotaDay().slice(0, 7)).get();
+
   return {
     month,
     previousMonth: previous,
@@ -259,6 +263,11 @@ export const getUsageOverview = onCall({ region: REGION, timeoutSeconds: 300, me
       receivedThisMonth: Number(emailMonth.get("received") ?? 0),
       dailyLimit: EMAIL_FREE_DAILY_LIMIT,
       monthlyLimit: EMAIL_FREE_MONTHLY_LIMIT,
+    },
+    translation: {
+      characters: Number(translation.get("characters") ?? 0),
+      messages: Number(translation.get("messages") ?? 0),
+      monthlyLimit: translationMonthlyLimit(),
     },
     organizations: [...rows.values()],
   };

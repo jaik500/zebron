@@ -130,6 +130,10 @@ export const deleteChatMessage = onCall({region: REGION}, async (request) => {
     transaction.update(conversationRef, conversationUpdate);
   });
 
+  // Saved translations of the text go too (chat-translation.ts).
+  const translations = await messageRef.collection("translations").listDocuments();
+  await Promise.all(translations.map((document) => document.delete()));
+
   if (attachmentBelongsTo(storagePath, conversationId)) {
     await getStorage().bucket().file(storagePath).delete({ignoreNotFound: true}).catch((error: unknown) =>
       logger.warn("Chat attachment could not be deleted", {conversationId, messageId, error: String(error)}),

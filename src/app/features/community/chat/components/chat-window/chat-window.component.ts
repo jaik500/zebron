@@ -49,10 +49,11 @@ import { MatInputModule } from '@angular/material/input';
 import { MatDialog } from '@angular/material/dialog';
 import { HotToastService } from '@ngxpert/hot-toast';
 import { ChatPrivacyService } from '../../services/chat-privacy.service';
+import { ChatTranslationService } from '../../services/chat-translation.service';
 import { NewChatService } from '../../services/new-chat.service';
 import { ChatItemHandoffService } from '../../services/chat-item-handoff.service';
 import { MessageTextComponent } from '../message-text/message-text.component';
-import { toggleMark } from '../../message-format';
+import { hasWords, toggleMark } from '../../message-format';
 import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-dialog.component';
 import { MatMenuTrigger } from '@angular/material/menu';
 import {
@@ -796,6 +797,40 @@ import {
                       <app-message-text [text]="message.content" [mine]="isCurrentUser(message.senderId)" />
                     }
 
+                    @if (translations.of(message); as translation) {
+                      <div
+                        class="mt-1.5 border-t pt-1.5"
+                        [class]="isCurrentUser(message.senderId) ? 'border-white/30' : 'border-[#007979]/20'"
+                        role="status"
+                        data-testid="message-translation"
+                      >
+                        @switch (translation.state) {
+                          @case ('loading') {
+                            <p class="!m-0 !text-[12px] !leading-4 opacity-80">{{ i18n.t('Translating…') }}</p>
+                          }
+                          @case ('done') {
+                            <app-message-text [text]="translation.text" [mine]="isCurrentUser(message.senderId)" [attr.lang]="translation.target" />
+                          }
+                          @case ('same') {
+                            <p class="!m-0 !text-[12px] !leading-4 opacity-80">{{ i18n.t(translation.target === 'fr' ? 'This message is already in French.' : 'This message is already in English.') }}</p>
+                          }
+                          @default {
+                            <p class="!m-0 !text-[12px] !leading-4 opacity-80">{{ i18n.t(translation.text) }}</p>
+                          }
+                        }
+                        @if (translation.state !== 'loading') {
+                          <p class="!m-0 mt-1 flex flex-wrap items-center gap-x-2 !text-[11px] !leading-4 opacity-80">
+                            @if (translation.state === 'done') {
+                              <span>{{ i18n.t('Translated by Google') }}</span>
+                            }
+                            <button type="button" class="py-1 underline underline-offset-2" (click)="translations.hide(message)">
+                              {{ i18n.t(translation.state === 'done' ? 'Hide translation' : 'Hide') }}
+                            </button>
+                          </p>
+                        }
+                      </div>
+                    }
+
 
                     <!-- =================================================
                          MESSAGE META
@@ -866,6 +901,19 @@ import {
                   <mat-icon>content_copy</mat-icon>
                   <span>Copy text</span>
                 </button>
+                @if (hasWords(message.content)) {
+                  @if (translations.of(message)?.state === 'done') {
+                    <button mat-menu-item type="button" (click)="translations.hide(message)">
+                      <mat-icon>translate</mat-icon>
+                      <span>{{ i18n.t('Hide translation') }}</span>
+                    </button>
+                  } @else {
+                    <button mat-menu-item type="button" (click)="translations.translate(message)">
+                      <mat-icon>translate</mat-icon>
+                      <span>{{ i18n.t(translations.target() === 'fr' ? 'Translate to French' : 'Translate to English') }}</span>
+                    </button>
+                  }
+                }
               }
               <button mat-menu-item type="button" (click)="forwardMessage(message)">
                 <mat-icon>shortcut</mat-icon>
@@ -1799,7 +1847,9 @@ export class ChatWindowComponent
   protected readonly privacy = inject(ChatPrivacyService);
   private readonly newChat = inject(NewChatService);
   private readonly itemHandoff = inject(ChatItemHandoffService);
-  private readonly i18n = inject(I18nService);
+  protected readonly i18n = inject(I18nService);
+  protected readonly translations = inject(ChatTranslationService);
+  protected readonly hasWords = hasWords;
   private readonly injector = inject(Injector);
 
   /** The seller pressed Mark as sold in the "About this item" bar. */
