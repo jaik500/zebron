@@ -73,12 +73,12 @@ interface FollowCounts {
           routerLink="/community"
           class="zb-back-nav inline-flex items-center gap-1.5
                  text-sm font-medium
-                 text-[#007979]
+                 text-brand
                  transition
-                 hover:text-[#032D42]
+                 hover:text-navy
                  focus:outline-none
                  focus:ring-2
-                 focus:ring-[#007979]/20"
+                 focus:ring-brand/20"
         >
           <mat-icon
             class="!m-0 !h-5 !w-5 !text-[20px]"
@@ -117,7 +117,7 @@ interface FollowCounts {
                      rounded-full
                      border-4
                      border-gray-200
-                     border-t-[#007979]"
+                     border-t-brand"
               aria-hidden="true"
             ></div>
 
@@ -171,7 +171,7 @@ interface FollowCounts {
               class="mt-4
                      text-xl
                      font-semibold
-                     text-[#032D42]"
+                     text-navy"
             >
               Profile unavailable
             </h1>
@@ -192,17 +192,17 @@ interface FollowCounts {
                      items-center
                      gap-2
                      rounded-lg
-                     bg-[#032D42]
+                     bg-navy
                      px-5
                      py-2.5
                      text-sm
                      font-semibold
                      text-white
                      transition
-                     hover:bg-[#032D42]/90
+                     hover:bg-navy/90
                      focus:outline-none
                      focus:ring-2
-                     focus:ring-[#032D42]/20"
+                     focus:ring-navy/20"
             >
               <mat-icon
                 class="!m-0 !h-5 !w-5 !text-[20px]"
@@ -237,7 +237,7 @@ interface FollowCounts {
                Profile header
                ======================================================= -->
           <div
-            class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] px-3 py-2 text-white sm:px-5 sm:py-3"
+            class="bg-gradient-to-r from-brand via-brand-via to-brand-end px-3 py-2 text-white sm:px-5 sm:py-3"
           >
 
             <!-- One row at every width: on phones the buttons show only
@@ -263,7 +263,7 @@ interface FollowCounts {
                 } @else {
 
                   <div
-                    class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-white/15 text-base font-bold text-white ring-2 ring-white/30 sm:h-16 sm:w-16 sm:text-xl"
+                    class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-black/20 text-base font-bold text-white ring-2 ring-white/30 sm:h-16 sm:w-16 sm:text-xl"
                   >
                     {{ initials(communityUserName(communityUser)) }}
                   </div>
@@ -283,13 +283,13 @@ interface FollowCounts {
                   </h1>
 
                   @if (communityUser.professional?.headline) {
-                    <p class="truncate text-xs font-medium text-white/90 sm:text-sm">{{ communityUser.professional?.headline }}</p>
+                    <p class="truncate text-xs font-medium text-white sm:text-sm">{{ communityUser.professional?.headline }}</p>
                   }
 
                   @if ((!communityUser.professional?.hideLocation || isCurrentUser(communityUser.id)) && communityUserLocation(communityUser); as location) {
 
                     <p
-                      class="mt-0.5 flex items-center gap-1 truncate text-xs text-white/85 sm:text-sm"
+                      class="mt-0.5 flex items-center gap-1 truncate text-xs text-white sm:text-sm"
                     >
                       <mat-icon
                         class="!m-0 !h-4 !w-4 !text-[16px]"
@@ -301,7 +301,7 @@ interface FollowCounts {
                       {{ location }}
                       <!-- The owner still sees a hidden place, marked, so they know others don't. -->
                       @if (communityUser.professional?.hideLocation) {
-                        <span class="ml-1 inline-flex shrink-0 items-center gap-0.5 rounded-full bg-white/20 px-2 py-0.5 text-[11px] font-semibold text-white">
+                        <span class="ml-1 inline-flex shrink-0 items-center gap-0.5 rounded-full bg-always-white/20 px-2 py-0.5 text-[11px] font-semibold text-white">
                           <mat-icon class="!m-0 !h-3.5 !w-3.5 !text-[14px]" aria-hidden="true">visibility_off</mat-icon>
                           {{ 'Hidden from others' | t }}
                         </span>
@@ -328,7 +328,7 @@ interface FollowCounts {
                   [queryParams]="{ to: communityUser.id }"
                   aria-label="Message"
                   title="Message"
-                  class="inline-flex h-9 w-9 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-white/50 bg-white/10 text-sm font-semibold text-white shadow-sm transition hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white/40 sm:h-auto sm:w-auto sm:px-3 sm:py-1.5"
+                  class="inline-flex h-9 w-9 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-white/50 bg-always-white/5 text-sm font-semibold text-white shadow-sm transition hover:bg-always-white/20 focus:outline-none focus:ring-2 focus:ring-white/40 sm:h-auto sm:w-auto sm:px-3 sm:py-1.5"
                 >
                   <mat-icon class="!m-0 !h-5 !w-5 !text-[20px]" aria-hidden="true">chat</mat-icon>
                   <span class="hidden sm:inline">Message</span>
@@ -353,10 +353,10 @@ interface FollowCounts {
                   [title]="isFollowing() ? 'Following' : 'Follow'"
                   class="inline-flex h-9 w-9 shrink-0 items-center justify-center gap-1.5 rounded-lg text-sm font-semibold shadow-sm transition focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:opacity-60 sm:h-auto sm:w-auto sm:px-4 sm:py-1.5"
                   [class.bg-[#7CC242]]="!isFollowing()"
-                  [class.text-[#032D42]]="!isFollowing()"
+                  [class.text-always-navy]="!isFollowing()"
                   [class.hover:bg-[#8ED957]]="!isFollowing()"
                   [class.bg-white]="isFollowing()"
-                  [class.text-[#032D42]]="isFollowing()"
+                  [class.text-navy]="isFollowing()"
                   [class.hover:bg-gray-100]="isFollowing()"
                   [class.focus:ring-white/40]="true"
                 >
@@ -394,7 +394,7 @@ interface FollowCounts {
               } @else {
 
                 <span
-                  class="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-white/30 bg-white/10 px-2.5 py-1 text-sm font-semibold text-white sm:px-4 sm:py-1.5"
+                  class="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-white/30 bg-always-white/5 px-2.5 py-1 text-sm font-semibold text-white sm:px-4 sm:py-1.5"
                 >
                   <mat-icon
                     class="!m-0 !h-5 !w-5 !text-[20px]"
@@ -408,7 +408,7 @@ interface FollowCounts {
 
               }
 
-                <p class="hidden text-[11px] font-semibold uppercase tracking-wide text-white/75 sm:block">
+                <p class="hidden text-[11px] font-semibold uppercase tracking-wide text-white sm:block">
                   Community member
                 </p>
               </div>
@@ -433,14 +433,14 @@ interface FollowCounts {
             <!-- Connections: the owner opens My network; others see the number. -->
             @if (isCurrentUser(communityUser.id)) {
               <a routerLink="/community/network" [queryParams]="{ tab: 'connections' }"
-                class="block px-3 py-2 text-center transition hover:bg-[#F3FAFA] focus:outline-none focus-visible:bg-[#F3FAFA]"
+                class="block px-3 py-2 text-center transition hover:bg-brand-faint focus:outline-none focus-visible:bg-brand-faint"
                 [attr.aria-label]="'See your connections' | t" data-testid="profile-connections">
-                <span class="block text-lg font-bold leading-6 text-[#007979]">{{ followCounts()?.connections ?? '–' }}</span>
+                <span class="block text-lg font-bold leading-6 text-brand">{{ followCounts()?.connections ?? '–' }}</span>
                 <span class="block text-[11px] font-semibold uppercase tracking-wide text-gray-500">{{ 'Connections' | t }}</span>
               </a>
             } @else {
               <div class="px-3 py-2 text-center" data-testid="profile-connections">
-                <p class="text-lg font-bold leading-6 text-[#032D42]">{{ followCounts()?.connections ?? '–' }}</p>
+                <p class="text-lg font-bold leading-6 text-navy">{{ followCounts()?.connections ?? '–' }}</p>
                 <p class="text-[11px] font-semibold uppercase tracking-wide text-gray-500">{{ 'Connections' | t }}</p>
               </div>
             }
@@ -452,15 +452,15 @@ interface FollowCounts {
                 <a
                   routerLink="/profile"
                   [queryParams]="{ tab: count.tab }"
-                  class="block px-3 py-2 text-center transition hover:bg-[#F3FAFA] focus:outline-none focus-visible:bg-[#F3FAFA]"
+                  class="block px-3 py-2 text-center transition hover:bg-brand-faint focus:outline-none focus-visible:bg-brand-faint"
                   [attr.aria-label]="'See your ' + count.label.toLowerCase()"
                 >
-                  <span class="block text-lg font-bold leading-6 text-[#007979]">{{ followCount(count.tab) }}</span>
+                  <span class="block text-lg font-bold leading-6 text-brand">{{ followCount(count.tab) }}</span>
                   <span class="block text-[11px] font-semibold uppercase tracking-wide text-gray-500">{{ count.label }}</span>
                 </a>
               } @else {
                 <div class="px-3 py-2 text-center">
-                  <p class="text-lg font-bold leading-6 text-[#032D42]">{{ followCount(count.tab) }}</p>
+                  <p class="text-lg font-bold leading-6 text-navy">{{ followCount(count.tab) }}</p>
                   <p class="text-[11px] font-semibold uppercase tracking-wide text-gray-500">{{ count.label }}</p>
                 </div>
               }
@@ -472,17 +472,17 @@ interface FollowCounts {
           <!-- Restricted Network: platform administrators only. -->
           @if (authService.isAdmin) {
             @let restricted = communityUser.directory?.restricted === true;
-            <div class="flex flex-wrap items-center gap-2 border-b border-gray-200 bg-[#FFF8EC] px-3 py-2 text-sm sm:px-5">
-              <mat-icon class="!h-5 !w-5 !text-[20px] text-[#B26A00]" aria-hidden="true">shield_person</mat-icon>
+            <div class="flex flex-wrap items-center gap-2 border-b border-gray-200 bg-amber-50 px-3 py-2 text-sm sm:px-5">
+              <mat-icon class="!h-5 !w-5 !text-[20px] text-amber-700" aria-hidden="true">shield_person</mat-icon>
               @if (restricted) {
-                <span class="rounded-full bg-[#B26A00] px-2 py-0.5 text-xs font-semibold text-white">{{ 'Restricted Network' | t }}</span>
+                <span class="rounded-full bg-amber-700 px-2 py-0.5 text-xs font-semibold text-white">{{ 'Restricted Network' | t }}</span>
                 <span class="text-xs text-gray-600">{{ 'Does not find other Restricted Network members.' | t }}</span>
               } @else {
                 <span class="text-xs text-gray-600">{{ 'Not in the Restricted Network.' | t }}</span>
               }
               <button
                 type="button"
-                class="ml-auto rounded-lg border border-[#B26A00]/40 bg-white px-3 py-1 text-xs font-semibold text-[#8A5200] transition hover:bg-[#FFF1D6] disabled:opacity-60"
+                class="ml-auto rounded-lg border border-amber-700/40 bg-white px-3 py-1 text-xs font-semibold text-amber-800 transition hover:bg-amber-100 disabled:opacity-60"
                 [disabled]="restrictionSaving()"
                 (click)="setRestriction(communityUser, !restricted)"
               >
@@ -507,7 +507,7 @@ interface FollowCounts {
                          font-semibold
                          uppercase
                          tracking-wide
-                         text-[#007979]"
+                         text-brand"
                 >
                   About
                 </p>
@@ -555,8 +555,8 @@ interface FollowCounts {
                            gap-1
                            text-sm
                            font-semibold
-                           text-[#007979]
-                           hover:text-[#032D42]"
+                           text-brand
+                           hover:text-navy"
                   >
                     Visit website
 
@@ -597,7 +597,7 @@ interface FollowCounts {
               [class]="communityUser.bio || communityUser.website ? 'mt-4 border-t pt-3' : ''"
               aria-labelledby="member-activity-title"
             >
-              <h2 id="member-activity-title" class="text-base font-semibold text-[#032D42]">Community activity</h2>
+              <h2 id="member-activity-title" class="text-base font-semibold text-navy">Community activity</h2>
               <div class="mt-2">
                 <app-member-activity [userId]="communityUser.id" [name]="communityUser.displayName" />
               </div>

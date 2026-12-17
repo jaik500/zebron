@@ -44,7 +44,7 @@ const PROFILE_STEPS: Record<string, string> = {
     @if (checking()) {
       <div mat-dialog-content class="flex justify-center py-10"><mat-spinner diameter="32" /></div>
     } @else if (blocked(); as allowance) {
-      <div mat-dialog-content class="grid gap-3 text-sm text-[#32505A]">
+      <div mat-dialog-content class="grid gap-3 text-sm text-ink">
         @switch (allowance.reason) {
           @case ('profile') {
             <p>{{ 'Complete your profile before you create a group. Still missing:' | t }}</p>
@@ -72,7 +72,7 @@ const PROFILE_STEPS: Record<string, string> = {
     } @else {
       <form mat-dialog-content class="grid gap-4 !pt-2" (ngSubmit)="save()" id="group-form">
         <div class="flex items-center gap-3">
-          <span class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#E5F4F4] text-[#007979]">
+          <span class="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-brand-soft text-brand">
             @if (photoPreview()) {
               <img [src]="photoPreview()" alt="" class="h-full w-full object-cover" />
             } @else {
@@ -80,7 +80,7 @@ const PROFILE_STEPS: Record<string, string> = {
             }
           </span>
           <div class="flex flex-wrap gap-2">
-            <label class="inline-flex cursor-pointer items-center gap-1 rounded-full border border-slate-300 px-3 py-1.5 text-sm font-medium text-[#007979] hover:bg-teal-50">
+            <label class="inline-flex cursor-pointer items-center gap-1 rounded-full border border-slate-300 px-3 py-1.5 text-sm font-medium text-brand hover:bg-teal-50">
               <mat-icon aria-hidden="true" class="!h-[18px] !w-[18px] !text-[18px]">photo_camera</mat-icon>
               {{ (photoPreview() ? 'Change photo' : 'Add a photo') | t }}
               <input type="file" accept="image/*" class="sr-only" (change)="pickPhoto($event)" />
@@ -90,19 +90,19 @@ const PROFILE_STEPS: Record<string, string> = {
             }
           </div>
         </div>
-        <label class="grid gap-1 text-sm font-medium text-[#032D42]">
+        <label class="grid gap-1 text-sm font-medium text-navy">
           {{ 'Name' | t }}
           <input class="zb-field" name="name" required [maxlength]="limits.name" [(ngModel)]="form.name"
             [placeholder]="'For example: Lycée Joss class of 2010' | t" />
         </label>
-        <label class="grid gap-1 text-sm font-medium text-[#032D42]">
+        <label class="grid gap-1 text-sm font-medium text-navy">
           {{ 'Description' | t }}
           <textarea class="zb-field min-h-20" name="description" [maxlength]="limits.description" [(ngModel)]="form.description"
             [placeholder]="'Who it is for and what members share.' | t"></textarea>
         </label>
         @if (!editing) {
           <fieldset class="grid gap-2">
-            <legend class="mb-1 text-sm font-medium text-[#032D42]">{{ 'Who can see the posts' | t }}</legend>
+            <legend class="mb-1 text-sm font-medium text-navy">{{ 'Who can see the posts' | t }}</legend>
             <label class="flex items-start gap-2 text-sm">
               <input type="radio" name="visibility" value="public" [(ngModel)]="visibility" class="mt-1" />
               <span><strong>{{ 'Public' | t }}</strong> · {{ 'anyone sees the posts and members join at once.' | t }}</span>
@@ -115,7 +115,7 @@ const PROFILE_STEPS: Record<string, string> = {
           </fieldset>
         }
         <div class="grid gap-4 sm:grid-cols-2">
-          <label class="grid gap-1 text-sm font-medium text-[#032D42]">
+          <label class="grid gap-1 text-sm font-medium text-navy">
             {{ 'Country' | t }}
             <select class="zb-field" name="country" required [(ngModel)]="form.country">
               @for (choice of countries(); track choice.code) {
@@ -123,18 +123,18 @@ const PROFILE_STEPS: Record<string, string> = {
               }
             </select>
           </label>
-          <label class="grid gap-1 text-sm font-medium text-[#032D42]">
+          <label class="grid gap-1 text-sm font-medium text-navy">
             {{ 'City (optional)' | t }}
             <input class="zb-field" name="city" [maxlength]="limits.city" [(ngModel)]="form.city" />
           </label>
         </div>
-        <label class="grid gap-1 text-sm font-medium text-[#032D42]">
+        <label class="grid gap-1 text-sm font-medium text-navy">
           {{ 'Rules' | t }}
           <textarea class="zb-field min-h-24" name="rules" [maxlength]="limits.rules" [(ngModel)]="form.rules"></textarea>
           <span class="text-xs font-normal text-slate-500">{{ 'One rule per line.' | t }}</span>
         </label>
         @if (askBirthDate()) {
-          <label class="grid gap-1 text-sm font-medium text-[#032D42]">
+          <label class="grid gap-1 text-sm font-medium text-navy">
             {{ 'Date of birth' | t }}
             <input class="zb-field" type="date" name="birthDate" required [(ngModel)]="birthDate" />
             <span class="text-xs font-normal text-slate-500">{{ 'Asked once to check you are 16 or older. It is never shown.' | t }}</span>
@@ -153,8 +153,8 @@ const PROFILE_STEPS: Record<string, string> = {
     }
   `,
   styles: `
-    .zb-field { width: 100%; border: 1px solid #cbd5e1; border-radius: 10px; padding: 8px 10px; font-weight: 400; background: #fff; }
-    .zb-field:focus { outline: 2px solid #007979; outline-offset: 0; border-color: #007979; }
+    .zb-field { width: 100%; border: 1px solid var(--color-brand-line); border-radius: 10px; padding: 8px 10px; font-weight: 400; background: var(--color-card); }
+    .zb-field:focus { outline: 2px solid var(--border-color-brand); outline-offset: 0; border-color: var(--border-color-brand); }
   `,
 })
 export class GroupEditorComponent implements OnInit {

@@ -44,10 +44,10 @@ import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-
       <!-- HEADER: same light teal and height as the conversation header
            beside it (h-12 on phones, h-14 from sm), so their bottom lines
            meet. Settings is a quiet icon; New message is the one teal action. -->
-      <header class="flex h-12 shrink-0 items-center gap-2 border-b border-[#007979]/15 bg-[#E8F4F4] px-3 sm:h-14 sm:px-4">
+      <header class="flex h-12 shrink-0 items-center gap-2 border-b border-brand/15 bg-brand-soft px-3 sm:h-14 sm:px-4">
         <div class="min-w-0 flex-1">
-          <h2 class="text-base font-semibold leading-5 text-[#032D42]">{{ 'Messages' | t }}</h2>
-          <p class="truncate text-[11px] leading-4 text-gray-500" aria-live="polite">
+          <h2 class="text-base font-semibold leading-5 text-navy">{{ 'Messages' | t }}</h2>
+          <p class="truncate text-[11px] leading-4 text-gray-600" aria-live="polite">
             <!-- Background refresh: the list stays; only this line changes. -->
             @if (store.refreshing()) {
               {{ 'Updating…' | t }}
@@ -60,7 +60,7 @@ import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-
         </div>
         <button
           type="button"
-          class="inline-flex h-9 w-9 items-center justify-center rounded-full text-[#476A76] transition hover:bg-white hover:text-[#007979] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#007979]/40"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-full text-ink-soft transition hover:bg-white hover:text-brand focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
           [attr.aria-label]="'Message settings' | t"
           [title]="'Message settings' | t"
           (click)="openSettings()"
@@ -69,7 +69,7 @@ import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-
         </button>
         <button
           type="button"
-          class="inline-flex h-9 items-center gap-1.5 rounded-full bg-[#007979] px-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#006464] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#007979]/40"
+          class="inline-flex h-9 items-center gap-1.5 rounded-full bg-brand px-3 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-dark focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
           [attr.aria-label]="'New message' | t"
           [title]="'New message' | t"
           (click)="startNew()"
@@ -97,14 +97,14 @@ import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-
       } @else if (store.isEmpty()) {
         <!-- EMPTY -->
         <div class="flex flex-1 flex-col items-center justify-center px-6 text-center">
-          <div class="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-[#E8F4F4]">
-            <mat-icon class="!h-7 !w-7 !text-[28px] text-[#007979]" aria-hidden="true">forum</mat-icon>
+          <div class="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-brand-soft">
+            <mat-icon class="!h-7 !w-7 !text-[28px] text-brand" aria-hidden="true">forum</mat-icon>
           </div>
-          <h3 class="text-sm font-semibold text-[#032D42]">{{ 'No conversations yet' | t }}</h3>
-          <p class="mt-1 max-w-xs text-xs text-gray-500">{{ 'Start a conversation with someone in the Zebron community.' | t }}</p>
+          <h3 class="text-sm font-semibold text-navy">{{ 'No conversations yet' | t }}</h3>
+          <p class="mt-1 max-w-xs text-xs text-gray-600">{{ 'Start a conversation with someone in the Zebron community.' | t }}</p>
           <button
             type="button"
-            class="mt-4 inline-flex items-center gap-1.5 rounded-full bg-[#007979] px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-[#006464]"
+            class="mt-4 inline-flex items-center gap-1.5 rounded-full bg-brand px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-dark"
             (click)="startNew()"
           >
             <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">edit_square</mat-icon>
@@ -115,11 +115,11 @@ import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-
         <!-- SEARCH: filters the loaded conversations by name or message. -->
         @if (store.conversations().length > 4) {
           <div class="shrink-0 px-3 pb-1 pt-2 sm:px-4">
-            <label class="flex h-9 items-center gap-2 rounded-full bg-gray-100 px-3 text-sm text-gray-500 focus-within:bg-white focus-within:ring-2 focus-within:ring-[#007979]/30">
+            <label class="flex h-9 items-center gap-2 rounded-full bg-gray-100 px-3 text-sm text-gray-600 focus-within:bg-white focus-within:ring-2 focus-within:ring-brand/30">
               <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">search</mat-icon>
               <input
                 type="search"
-                class="min-w-0 flex-1 bg-transparent text-sm text-gray-900 outline-none placeholder:text-gray-500"
+                class="min-w-0 flex-1 bg-transparent text-sm text-gray-900 outline-none placeholder:text-gray-600"
                 [placeholder]="'Search conversations' | t"
                 [attr.aria-label]="'Search conversations' | t"
                 [value]="search()"
@@ -140,8 +140,8 @@ import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-
             <li>
               <button
                 type="button"
-                class="group flex w-full items-center gap-3 px-3 text-left transition hover:bg-[#F3FAFA] focus:outline-none focus-visible:bg-[#F3FAFA] focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#007979]/40 sm:px-4"
-                [class.bg-[#E8F4F4]]="active"
+                class="group flex w-full items-center gap-3 px-3 text-left transition hover:bg-brand-faint focus:outline-none focus-visible:bg-brand-faint focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand/40 sm:px-4"
+                [class.bg-brand-soft]="active"
                 [attr.aria-current]="active ? 'true' : null"
                 (click)="selectConversation(conversation)"
               >
@@ -161,7 +161,7 @@ import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-
                     <img
                       loading="lazy"
                       decoding="async"
-                      class="absolute bottom-1 -right-1 h-6 w-6 rounded-md border-2 border-white object-cover"
+                      class="absolute bottom-1 -right-1 h-6 w-6 rounded-md border-2 border-card object-cover"
                       [src]="conversation.item?.photoUrl"
                       alt=""
                     />
@@ -170,28 +170,28 @@ import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-
 
                 <span class="flex min-w-0 flex-1 flex-col justify-center self-stretch border-b border-gray-100 py-2.5" [class.border-b-0]="$last">
                   <span class="flex items-baseline gap-2">
-                    <span class="min-w-0 flex-1 truncate text-sm text-[#032D42]" [class.font-semibold]="unread > 0" [class.font-medium]="unread === 0">
+                    <span class="min-w-0 flex-1 truncate text-sm text-navy" [class.font-semibold]="unread > 0" [class.font-medium]="unread === 0">
                       {{ other?.displayName || ('Zebron Community Member' | t) }}
                     </span>
-                    <span class="shrink-0 text-[11px]" [class.font-semibold]="unread > 0" [class.text-[#007979]]="unread > 0" [class.text-gray-400]="unread === 0">
+                    <span class="shrink-0 text-[11px]" [class.font-semibold]="unread > 0" [class.text-brand]="unread > 0" [class.text-gray-600]="unread === 0">
                       {{ when(conversation) }}
                     </span>
                   </span>
                   @if (conversation.item; as item) {
-                    <span class="mt-0.5 flex min-w-0 items-center gap-1 text-[11px] text-[#007979]">
+                    <span class="mt-0.5 flex min-w-0 items-center gap-1 text-[11px] text-brand">
                       <mat-icon class="!h-3.5 !w-3.5 shrink-0 !text-[14px] !leading-none" aria-hidden="true">storefront</mat-icon>
                       <span class="truncate">{{ item.title }}</span>
                     </span>
                   }
                   <span class="mt-0.5 flex items-center gap-2">
-                    <span class="min-w-0 flex-1 truncate text-xs" [class.text-gray-900]="unread > 0" [class.text-gray-500]="unread === 0">
+                    <span class="min-w-0 flex-1 truncate text-xs" [class.text-gray-900]="unread > 0" [class.text-gray-600]="unread === 0">
                       @if (conversation.lastMessage && conversation.lastMessageSenderId === store.currentUser()?.id) {
-                        <span class="text-gray-400">{{ 'You:' | t }}</span>
+                        <span class="text-gray-600">{{ 'You:' | t }}</span>
                       }
                       {{ preview(conversation.lastMessage) || ('Start a conversation' | t) }}
                     </span>
                     @if (unread > 0) {
-                      <span class="inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-[#007979] px-1.5 text-[11px] font-semibold text-white">
+                      <span class="inline-flex h-5 min-w-5 shrink-0 items-center justify-center rounded-full bg-brand px-1.5 text-[11px] font-semibold text-white">
                         {{ unread > 99 ? '99+' : unread }}
                       </span>
                     }
@@ -200,7 +200,7 @@ import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-
               </button>
             </li>
           } @empty {
-            <li class="px-4 py-8 text-center text-sm text-gray-500">{{ 'No conversation matches.' | t }}</li>
+            <li class="px-4 py-8 text-center text-sm text-gray-600">{{ 'No conversation matches.' | t }}</li>
           }
         </ul>
       }

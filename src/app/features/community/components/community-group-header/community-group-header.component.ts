@@ -34,11 +34,11 @@ export type CommunityGroupTab = 'posts' | 'about' | 'members';
   imports: [NgTemplateOutlet, RouterLink, MatButtonModule, MatIconModule, MatMenuModule, TranslatePipe],
   template: `
     @if (service.current(); as current) {
-      <section class="mb-4 overflow-hidden rounded-2xl border border-[#D6E6E7] bg-white">
-        <div class="h-2 bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f]" aria-hidden="true"></div>
+      <section class="mb-4 overflow-hidden rounded-2xl border border-brand-line-soft bg-white">
+        <div class="h-2 bg-gradient-to-r from-brand via-brand-via to-brand-end" aria-hidden="true"></div>
         <div class="p-4">
           <div class="flex items-center gap-2">
-            <a [routerLink]="isGroup(current.group) ? '/community/groups' : '/community/communities'" class="inline-flex flex-1 items-center gap-1 text-xs font-semibold text-[#007979] hover:underline">
+            <a [routerLink]="isGroup(current.group) ? '/community/groups' : '/community/communities'" class="inline-flex flex-1 items-center gap-1 text-xs font-semibold text-brand hover:underline">
               <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-base !leading-none">arrow_back</mat-icon>{{ (isGroup(current.group) ? 'Groups' : 'Communities') | t }}
             </a>
             <!-- Phones: Edit, Leave… as small round icons on this line. -->
@@ -71,7 +71,7 @@ export type CommunityGroupTab = 'posts' | 'about' | 'members';
                 }
                 @default {
                   @if (open(current.group)) {
-                    <button type="button" class="h-8 rounded-full bg-[#007979] px-3 text-xs font-semibold text-white hover:bg-[#006b6b] disabled:opacity-60" [disabled]="busy()" (click)="join(current.group)">
+                    <button type="button" class="h-8 rounded-full bg-brand px-3 text-xs font-semibold text-white hover:bg-brand-dark disabled:opacity-60" [disabled]="busy()" (click)="join(current.group)">
                       {{ joinLabel(current.group) | t }}
                     </button>
                   }
@@ -80,11 +80,11 @@ export type CommunityGroupTab = 'posts' | 'about' | 'members';
             </div>
           </div>
           <div class="mt-2 flex flex-wrap items-start gap-3">
-            <span aria-hidden="true" class="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#E5F4F4] text-lg font-bold text-[#007979]">
+            <span aria-hidden="true" class="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-brand-soft text-lg font-bold text-brand">
               @if (current.group.photoUrl) { <img [src]="current.group.photoUrl" alt="" class="h-full w-full object-cover" /> } @else { {{ initials(current.group.name) }} }
             </span>
             <div class="min-w-0 flex-1">
-              <h1 class="text-lg font-semibold leading-tight text-[#032D42]">{{ current.group.name }}</h1>
+              <h1 class="text-lg font-semibold leading-tight text-navy">{{ current.group.name }}</h1>
               <p class="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs text-slate-500">
                 <span>{{ place(current.group) }}</span>
                 <span aria-hidden="true">·</span>
@@ -95,7 +95,7 @@ export type CommunityGroupTab = 'posts' | 'about' | 'members';
                       <mat-icon aria-hidden="true" class="!h-3.5 !w-3.5 !text-[14px]">lock</mat-icon>{{ 'Private' | t }}
                     </span>
                   } @else {
-                    <span class="inline-flex items-center gap-0.5 rounded-full bg-[#E5F4F4] px-2 py-0.5 font-semibold text-[#007979]">
+                    <span class="inline-flex items-center gap-0.5 rounded-full bg-brand-soft px-2 py-0.5 font-semibold text-brand">
                       <mat-icon aria-hidden="true" class="!h-3.5 !w-3.5 !text-[14px]">public</mat-icon>{{ 'Public' | t }}
                     </span>
                   }
@@ -153,30 +153,30 @@ export type CommunityGroupTab = 'posts' | 'about' | 'members';
             }
           </mat-menu>
           @if (current.group.description) {
-            <p class="mt-3 whitespace-pre-line text-sm text-[#32505A]">{{ current.group.description }}</p>
+            <p class="mt-3 whitespace-pre-line text-sm text-ink">{{ current.group.description }}</p>
           }
           @if (isGroup(current.group) && !current.group.active) {
             <p class="mt-3 rounded-xl bg-slate-100 px-3 py-2 text-sm text-slate-700" role="status">{{ 'Zebron closed this group. Members can still read it, but nobody new can join.' | t }}</p>
           } @else if (isGroup(current.group) && current.group.hidden) {
             <p class="mt-3 rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-900" role="status">{{ 'This group is hidden from lists while Zebron reviews reports about it. Nobody new can join until then.' | t }}</p>
           } @else if (inviteCode && current.status !== 'member') {
-            <p class="mt-3 flex flex-wrap items-center gap-2 rounded-xl bg-[#E5F4F4] px-3 py-2 text-sm text-[#032D42]" role="status">
+            <p class="mt-3 flex flex-wrap items-center gap-2 rounded-xl bg-brand-soft px-3 py-2 text-sm text-navy" role="status">
               <span class="flex-1">{{ 'You were invited to join this group.' | t }}</span>
               <button mat-flat-button type="button" class="!rounded-xl" [disabled]="busy()" (click)="join(current.group)">{{ 'Join' | t }}</button>
             </p>
           }
         </div>
-        <nav class="flex border-t border-[#E3EEEF] px-2" [attr.aria-label]="'Community sections' | t">
+        <nav class="flex border-t border-brand-line-soft px-2" [attr.aria-label]="'Community sections' | t">
           @for (item of tabs; track item.key) {
             <button type="button" class="relative px-3 py-2.5 text-sm font-semibold"
-              [class]="tab() === item.key ? 'text-[#007979]' : 'text-slate-500'"
+              [class]="tab() === item.key ? 'text-brand' : 'text-slate-500'"
               [attr.aria-current]="tab() === item.key ? 'page' : null" (click)="tab.set(item.key)">
               {{ item.label | t }}
               @if (item.key === 'members' && current.moderator && current.group.pendingCount > 0) {
-                <span class="ml-1 rounded-full bg-amber-500 px-1.5 text-[11px] text-white">{{ current.group.pendingCount }}</span>
+                <span class="ml-1 rounded-full bg-amber-500 px-1.5 text-[11px] text-always-navy">{{ current.group.pendingCount }}</span>
               }
               @if (tab() === item.key) {
-                <span class="absolute inset-x-2 bottom-0 h-0.5 rounded-full bg-[#007979]" aria-hidden="true"></span>
+                <span class="absolute inset-x-2 bottom-0 h-0.5 rounded-full bg-brand" aria-hidden="true"></span>
               }
             </button>
           }
@@ -184,7 +184,7 @@ export type CommunityGroupTab = 'posts' | 'about' | 'members';
       </section>
 
       @if (tab() === 'posts' && current.status !== 'member') {
-        <p class="mb-4 flex items-start gap-2 rounded-2xl border border-[#D6E6E7] bg-white px-4 py-3 text-sm text-[#32505A]">
+        <p class="mb-4 flex items-start gap-2 rounded-2xl border border-brand-line-soft bg-white px-4 py-3 text-sm text-ink">
           @if (privateFor(current)) {
             <mat-icon aria-hidden="true" class="shrink-0 text-amber-700">lock</mat-icon>
           }
@@ -193,10 +193,10 @@ export type CommunityGroupTab = 'posts' | 'about' | 'members';
       }
 
       @if (tab() === 'about') {
-        <section class="mb-4 rounded-2xl border border-[#D6E6E7] bg-white p-4">
-          <h2 class="text-sm font-semibold text-[#032D42]">{{ 'Rules' | t }}</h2>
+        <section class="mb-4 rounded-2xl border border-brand-line-soft bg-white p-4">
+          <h2 class="text-sm font-semibold text-navy">{{ 'Rules' | t }}</h2>
           @if (rules(current.group).length) {
-            <ol class="mt-2 list-decimal space-y-1 pl-5 text-sm text-[#32505A]">
+            <ol class="mt-2 list-decimal space-y-1 pl-5 text-sm text-ink">
               @for (rule of rules(current.group); track $index) {
                 <li>{{ rule }}</li>
               }
@@ -205,17 +205,17 @@ export type CommunityGroupTab = 'posts' | 'about' | 'members';
             <p class="mt-2 text-sm text-slate-500">{{ 'The RondConnect Community Standards apply.' | t }}</p>
           }
           <p class="mt-3 text-xs text-slate-500">
-            {{ 'The' | t }} <a routerLink="/community/standards" class="font-semibold text-[#007979] hover:underline">{{ 'RondConnect Community Standards' | t }}</a> {{ 'apply in every community.' | t }}
+            {{ 'The' | t }} <a routerLink="/community/standards" class="font-semibold text-brand hover:underline">{{ 'RondConnect Community Standards' | t }}</a> {{ 'apply in every community.' | t }}
           </p>
-          <h2 class="mt-4 text-sm font-semibold text-[#032D42]">{{ 'Moderators' | t }}</h2>
+          <h2 class="mt-4 text-sm font-semibold text-navy">{{ 'Moderators' | t }}</h2>
           @if (privateFor(current)) {
             <p class="mt-2 text-sm text-slate-500">{{ 'Only members see who is in this group.' | t }}</p>
           } @else {
           <ul class="mt-2 flex flex-wrap gap-2">
             @for (member of moderators(); track member.userId) {
               <li>
-                <a class="inline-flex items-center gap-2 rounded-full bg-[#F1F6F6] py-1 pl-1 pr-3 text-sm text-[#032D42] hover:bg-[#E5F4F4]" [routerLink]="['/community/users', member.userId]">
-                  <span class="flex h-6 w-6 items-center justify-center overflow-hidden rounded-full bg-[#007979] text-[11px] font-bold text-white">
+                <a class="inline-flex items-center gap-2 rounded-full bg-canvas py-1 pl-1 pr-3 text-sm text-navy hover:bg-brand-soft" [routerLink]="['/community/users', member.userId]">
+                  <span class="flex h-6 w-6 items-center justify-center overflow-hidden rounded-full bg-brand text-[11px] font-bold text-white">
                     @if (member.photoUrl) { <img [src]="member.photoUrl" alt="" class="h-full w-full object-cover" /> } @else { {{ initials(member.displayName) }} }
                   </span>
                   {{ member.displayName }}
@@ -230,17 +230,17 @@ export type CommunityGroupTab = 'posts' | 'about' | 'members';
       }
 
       @if (tab() === 'members' && privateFor(current)) {
-        <p class="mb-4 flex items-start gap-2 rounded-2xl border border-[#D6E6E7] bg-white px-4 py-3 text-sm text-[#32505A]">
+        <p class="mb-4 flex items-start gap-2 rounded-2xl border border-brand-line-soft bg-white px-4 py-3 text-sm text-ink">
           <mat-icon aria-hidden="true" class="shrink-0 text-amber-700">lock</mat-icon>
           <span>{{ 'Only members see who is in this group.' | t }}</span>
         </p>
       } @else if (tab() === 'members') {
-        <section class="mb-4 rounded-2xl border border-[#D6E6E7] bg-white">
+        <section class="mb-4 rounded-2xl border border-brand-line-soft bg-white">
           @if (current.moderator && pending().length) {
-            <h2 class="border-b border-[#E3EEEF] px-4 py-2.5 text-sm font-semibold text-[#032D42]">{{ 'Requests to join' | t }}</h2>
+            <h2 class="border-b border-brand-line-soft px-4 py-2.5 text-sm font-semibold text-navy">{{ 'Requests to join' | t }}</h2>
             <ul>
               @for (member of pending(); track member.userId) {
-                <li class="flex items-center gap-3 border-b border-[#E3EEEF] px-4 py-2.5">
+                <li class="flex items-center gap-3 border-b border-brand-line-soft px-4 py-2.5">
                   <ng-container [ngTemplateOutlet]="person" [ngTemplateOutletContext]="{ $implicit: member }" />
                   <button mat-flat-button type="button" class="!rounded-xl" [disabled]="busy()" (click)="manage(current.group, member, 'approve')">{{ 'Approve' | t }}</button>
                   <button mat-button type="button" [disabled]="busy()" (click)="manage(current.group, member, 'decline')">{{ 'Decline' | t }}</button>
@@ -248,13 +248,13 @@ export type CommunityGroupTab = 'posts' | 'about' | 'members';
               }
             </ul>
           }
-          <h2 class="px-4 py-2.5 text-sm font-semibold text-[#032D42]">{{ 'Members' | t }}</h2>
+          <h2 class="px-4 py-2.5 text-sm font-semibold text-navy">{{ 'Members' | t }}</h2>
           <ul>
             @for (member of joined(); track member.userId) {
-              <li class="flex items-center gap-3 border-t border-[#E3EEEF] px-4 py-2.5">
+              <li class="flex items-center gap-3 border-t border-brand-line-soft px-4 py-2.5">
                 <ng-container [ngTemplateOutlet]="person" [ngTemplateOutletContext]="{ $implicit: member }" />
                 @if (member.role === 'moderator') {
-                  <span class="rounded-full bg-[#E5F4F4] px-2 py-0.5 text-xs font-semibold text-[#007979]">{{ 'Moderator' | t }}</span>
+                  <span class="rounded-full bg-brand-soft px-2 py-0.5 text-xs font-semibold text-brand">{{ 'Moderator' | t }}</span>
                 }
                 @if (current.moderator && member.userId !== viewerId) {
                   <button mat-icon-button type="button" [matMenuTriggerFor]="memberMenu" [attr.aria-label]="'Manage {name}' | t: { name: member.displayName }">
@@ -271,7 +271,7 @@ export type CommunityGroupTab = 'posts' | 'about' | 'members';
                 }
               </li>
             } @empty {
-              <li class="border-t border-[#E3EEEF] px-4 py-6 text-center text-sm text-slate-500">{{ 'No members yet.' | t }}</li>
+              <li class="border-t border-brand-line-soft px-4 py-6 text-center text-sm text-slate-500">{{ 'No members yet.' | t }}</li>
             }
           </ul>
         </section>
@@ -279,10 +279,10 @@ export type CommunityGroupTab = 'posts' | 'about' | 'members';
 
       <ng-template #person let-member>
         <a class="flex min-w-0 flex-1 items-center gap-3" [routerLink]="['/community/users', member.userId]">
-          <span class="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#007979] text-xs font-bold text-white">
+          <span class="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand text-xs font-bold text-white">
             @if (member.photoUrl) { <img [src]="member.photoUrl" alt="" class="h-full w-full object-cover" /> } @else { {{ initials(member.displayName) }} }
           </span>
-          <span class="truncate text-sm font-medium text-[#032D42]">{{ member.displayName }}</span>
+          <span class="truncate text-sm font-medium text-navy">{{ member.displayName }}</span>
         </a>
       </ng-template>
     }

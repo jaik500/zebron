@@ -99,8 +99,8 @@ export interface ConfirmationDialogResult {
                  items-center
                  justify-center
                  rounded-full
-                 bg-[#007979]/10
-                 text-[#007979]"
+                 bg-brand/10
+                 text-brand"
         >
           <mat-icon>
             {{ data.icon || 'help_outline' }}
@@ -168,7 +168,7 @@ export interface ConfirmationDialogResult {
           <label class="mt-4 flex cursor-pointer items-center gap-2 text-sm text-gray-700">
             <input
               type="checkbox"
-              class="h-4 w-4 shrink-0 accent-[#007979]"
+              class="h-4 w-4 shrink-0 accent-brand"
               [checked]="option()"
               (change)="option.set($any($event.target).checked)"
             />

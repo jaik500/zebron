@@ -32,7 +32,7 @@ import { CommunityStore } from '../../store/community.store';
         [matMenuTriggerFor]="countryMenu"
         [matTooltip]="'Posts from' | t"
         [attr.aria-label]="('Posts from' | t) + ' ' + currentLabel()"
-        class="inline-flex h-8 max-w-[11rem] items-center gap-1 rounded-full border border-white/40 bg-white/10 pl-2 pr-1.5 text-sm font-semibold text-white hover:bg-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+        class="inline-flex h-8 max-w-[11rem] items-center gap-1 rounded-full border border-white/40 bg-always-white/5 pl-2 pr-1.5 text-sm font-semibold text-white hover:bg-always-white/20 focus:outline-none focus-visible:ring-2 focus-visible:ring-card"
       >
         <mat-icon aria-hidden="true" class="!h-4 !w-4 shrink-0 !text-[16px]">public</mat-icon>
         <span class="truncate">{{ currentLabel() }}</span>
@@ -45,7 +45,7 @@ import { CommunityStore } from '../../store/community.store';
         <p class="px-4 pb-1 pt-2 text-xs font-semibold uppercase tracking-wide text-slate-500">{{ 'Posts from' | t }}</p>
         @for (option of options(); track option.code) {
           <button mat-menu-item type="button" (click)="choose(option.code)" [attr.aria-current]="option.code === feedCountry() ? 'true' : null">
-            <mat-icon [style.color]="option.code === feedCountry() ? '#007979' : null">{{ option.code === feedCountry() ? 'check' : (option.code ? 'flag' : 'public') }}</mat-icon>
+            <mat-icon [style.color]="option.code === feedCountry() ? 'var(--text-color-brand)' : null">{{ option.code === feedCountry() ? 'check' : (option.code ? 'flag' : 'public') }}</mat-icon>
             <span [class.font-semibold]="option.code === feedCountry()">{{ option.label }}</span>
           </button>
         }

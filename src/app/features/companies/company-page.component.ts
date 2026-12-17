@@ -28,17 +28,17 @@ import { CompanyFollowService, CompanyPage, CompanyPageService, companyInitials 
   imports: [RouterLink, DatePipe, MatIconModule, MatMenuModule, TranslatePipe, MarketForSaleComponent],
   template: `
     <div class="mx-auto mt-16 w-full max-w-4xl px-3 py-4 sm:px-6 sm:py-6">
-      <a routerLink="/companies" class="inline-flex items-center gap-1 text-sm font-semibold text-[#007979] hover:underline">
+      <a routerLink="/companies" class="inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline">
         <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-base !leading-none">arrow_back</mat-icon>{{ 'Companies' | t }}
       </a>
 
       @if (loading()) {
         <p class="mt-6 text-sm text-slate-500">{{ 'Loading…' | t }}</p>
       } @else if (company(); as current) {
-        <section class="mt-3 overflow-hidden rounded-2xl border border-[#D6E6E7] bg-white">
-          <div class="h-16 bg-linear-to-r from-[#00686A] via-[#007979] to-[#0A8C86] sm:h-24" aria-hidden="true"></div>
+        <section class="mt-3 overflow-hidden rounded-2xl border border-brand-line-soft bg-white">
+          <div class="h-16 bg-linear-to-r from-brand-dark via-brand to-brand sm:h-24" aria-hidden="true"></div>
           <div class="px-4 pb-4 sm:px-6">
-            <div class="-mt-8 flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl border-4 border-white bg-[#E5F4F4] text-xl font-bold text-[#007979] shadow-sm sm:-mt-10 sm:h-20 sm:w-20">
+            <div class="-mt-8 flex h-16 w-16 items-center justify-center overflow-hidden rounded-2xl border-4 border-card bg-brand-soft text-xl font-bold text-brand shadow-sm sm:-mt-10 sm:h-20 sm:w-20">
               @if (current.logoUrl) {
                 <img [src]="current.logoUrl" alt="" class="h-full w-full bg-white object-contain" />
               } @else {
@@ -46,9 +46,9 @@ import { CompanyFollowService, CompanyPage, CompanyPageService, companyInitials 
               }
             </div>
             <div class="mt-2 flex flex-wrap items-center gap-2">
-              <h1 class="text-xl font-semibold text-[#032D42] sm:text-2xl">{{ current.name }}</h1>
+              <h1 class="text-xl font-semibold text-navy sm:text-2xl">{{ current.name }}</h1>
               @if (current.verified) {
-                <span class="inline-flex items-center gap-0.5 rounded-full bg-[#E5F4F4] px-2 py-0.5 text-xs font-semibold text-[#007979]" data-testid="company-verified">
+                <span class="inline-flex items-center gap-0.5 rounded-full bg-brand-soft px-2 py-0.5 text-xs font-semibold text-brand" data-testid="company-verified">
                   <mat-icon aria-hidden="true" class="!h-3.5 !w-3.5 !text-[14px] !leading-none">verified</mat-icon>{{ 'Verified by Zebron' | t }}
                 </span>
               }
@@ -64,19 +64,19 @@ import { CompanyFollowService, CompanyPage, CompanyPageService, companyInitials 
             </p>
             <div class="mt-3 flex flex-wrap gap-2">
               <button type="button" (click)="toggleFollow(current)" [disabled]="following() === null || saving()" data-testid="company-follow"
-                [class]="following() ? 'inline-flex h-9 items-center gap-1.5 rounded-full border border-[#007979] px-4 text-sm font-semibold text-[#007979] hover:bg-teal-50 disabled:opacity-60' : 'inline-flex h-9 items-center gap-1.5 rounded-full bg-[#007979] px-4 text-sm font-semibold text-white hover:bg-[#00686A] disabled:opacity-60'">
+                [class]="following() ? 'inline-flex h-9 items-center gap-1.5 rounded-full border border-brand px-4 text-sm font-semibold text-brand hover:bg-teal-50 disabled:opacity-60' : 'inline-flex h-9 items-center gap-1.5 rounded-full bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark disabled:opacity-60'">
                 <mat-icon aria-hidden="true" class="!h-[18px] !w-[18px] !text-[18px] !leading-none">{{ following() ? 'check' : 'add' }}</mat-icon>{{ (following() ? 'Following' : 'Follow') | t }}
               </button>
               @if (current.website) {
                 <a [href]="current.website" target="_blank" rel="noopener noreferrer nofollow"
-                  class="inline-flex h-9 items-center gap-1.5 rounded-full border border-slate-300 px-4 text-sm font-semibold text-[#007979] hover:bg-teal-50">
+                  class="inline-flex h-9 items-center gap-1.5 rounded-full border border-slate-300 px-4 text-sm font-semibold text-brand hover:bg-teal-50">
                   <mat-icon aria-hidden="true" class="!h-[18px] !w-[18px] !text-[18px] !leading-none">language</mat-icon>{{ 'Website' | t }}
                 </a>
               }
               <!-- Owners and administrators of the organization: manage the page and its jobs. -->
               @if (managedId(); as organizationId) {
                 <button type="button" [matMenuTriggerFor]="manageMenu" data-testid="company-manage"
-                  class="inline-flex h-9 items-center gap-1.5 rounded-full border border-[#007979] bg-[#E5F4F4] px-4 text-sm font-semibold text-[#007979] hover:bg-teal-100">
+                  class="inline-flex h-9 items-center gap-1.5 rounded-full border border-brand bg-brand-soft px-4 text-sm font-semibold text-brand hover:bg-teal-100">
                   <mat-icon aria-hidden="true" class="!h-[18px] !w-[18px] !text-[18px] !leading-none">settings</mat-icon>{{ 'Manage page' | t }}
                 </button>
                 <mat-menu #manageMenu="matMenu">
@@ -92,22 +92,22 @@ import { CompanyFollowService, CompanyPage, CompanyPageService, companyInitials 
         </section>
 
         @if (current.description) {
-          <section class="mt-4 rounded-2xl border border-[#D6E6E7] bg-white p-4 sm:p-6">
-            <h2 class="text-base font-semibold text-[#032D42]">{{ 'About' | t }}</h2>
-            <p class="mt-2 whitespace-pre-line text-sm text-[#32505A]">{{ current.description }}</p>
+          <section class="mt-4 rounded-2xl border border-brand-line-soft bg-white p-4 sm:p-6">
+            <h2 class="text-base font-semibold text-navy">{{ 'About' | t }}</h2>
+            <p class="mt-2 whitespace-pre-line text-sm text-ink">{{ current.description }}</p>
           </section>
         }
 
         @if (signedIn()) {
-          <section class="mt-4 rounded-2xl border border-[#D6E6E7] bg-white p-4 sm:p-6" data-testid="company-posts">
-            <h2 class="text-base font-semibold text-[#032D42]">{{ 'Posts' | t }}</h2>
+          <section class="mt-4 rounded-2xl border border-brand-line-soft bg-white p-4 sm:p-6" data-testid="company-posts">
+            <h2 class="text-base font-semibold text-navy">{{ 'Posts' | t }}</h2>
             @if (posts().length) {
               <ul class="mt-2 divide-y divide-slate-100">
                 @for (post of posts(); track post.id) {
                   <li>
-                    <a [routerLink]="['/community/post', post.id]" class="block py-3 hover:text-[#007979]">
-                      <span class="block font-semibold text-[#032D42]">{{ post.title }}</span>
-                      <span class="mt-0.5 line-clamp-2 block text-sm text-[#32505A]">{{ plainPostText(post) }}</span>
+                    <a [routerLink]="['/community/post', post.id]" class="block py-3 hover:text-brand">
+                      <span class="block font-semibold text-navy">{{ post.title }}</span>
+                      <span class="mt-0.5 line-clamp-2 block text-sm text-ink">{{ plainPostText(post) }}</span>
                       @if (post.createdAt) {
                         <span class="mt-0.5 block text-xs text-slate-500">{{ post.createdAt.toDate() | date: 'mediumDate' }}</span>
                       }
@@ -121,15 +121,15 @@ import { CompanyFollowService, CompanyPage, CompanyPageService, companyInitials 
           </section>
         }
 
-        <section class="mt-4 rounded-2xl border border-[#D6E6E7] bg-white p-4 sm:p-6" data-testid="company-jobs">
-          <h2 class="text-base font-semibold text-[#032D42]">{{ 'Open jobs' | t }}</h2>
+        <section class="mt-4 rounded-2xl border border-brand-line-soft bg-white p-4 sm:p-6" data-testid="company-jobs">
+          <h2 class="text-base font-semibold text-navy">{{ 'Open jobs' | t }}</h2>
           @if (jobs().length) {
             <ul class="mt-2 divide-y divide-slate-100">
               @for (job of jobs(); track job.id) {
                 <li>
-                  <a [routerLink]="['/jobs', job.id]" class="flex items-center gap-3 py-3 hover:text-[#007979]">
+                  <a [routerLink]="['/jobs', job.id]" class="flex items-center gap-3 py-3 hover:text-brand">
                     <span class="min-w-0 flex-1">
-                      <span class="block font-semibold text-[#032D42]">{{ job.title }}</span>
+                      <span class="block font-semibold text-navy">{{ job.title }}</span>
                       <span class="block text-xs text-slate-500">{{ jobLine(job) }}</span>
                     </span>
                     <mat-icon aria-hidden="true" class="!h-5 !w-5 shrink-0 !text-[20px] !leading-none text-slate-400">chevron_right</mat-icon>
@@ -144,18 +144,18 @@ import { CompanyFollowService, CompanyPage, CompanyPageService, companyInitials 
 
         <!-- Market: items sold under this company page (loads, and reads, only when scrolled to). -->
         @defer (on viewport) {
-          <app-market-for-sale kind="company" [key]="current.slug" boxClass="mt-4 block rounded-2xl border border-[#D6E6E7] bg-white p-4 sm:p-6" />
+          <app-market-for-sale kind="company" [key]="current.slug" boxClass="mt-4 block rounded-2xl border border-brand-line-soft bg-white p-4 sm:p-6" />
         } @placeholder {
           <div class="h-px"></div>
         }
       } @else {
-        <section class="mt-4 rounded-2xl border border-[#D6E6E7] bg-white p-6 text-center">
-          <h1 class="text-lg font-semibold text-[#032D42]">{{ 'Company not found' | t }}</h1>
+        <section class="mt-4 rounded-2xl border border-brand-line-soft bg-white p-6 text-center">
+          <h1 class="text-lg font-semibold text-navy">{{ 'Company not found' | t }}</h1>
           <p class="mt-1 text-sm text-slate-500">{{ 'This company has no page on Zebron, or it is not public.' | t }}</p>
-          <a routerLink="/companies" class="mt-3 inline-block text-sm font-semibold text-[#007979] hover:underline">{{ 'See all companies' | t }}</a>
+          <a routerLink="/companies" class="mt-3 inline-block text-sm font-semibold text-brand hover:underline">{{ 'See all companies' | t }}</a>
           <p class="mt-4 text-sm text-slate-500">
             {{ 'Is this your company?' | t }}
-            <a routerLink="/organizations/apply" class="font-semibold text-[#007979] hover:underline" data-testid="company-claim">{{ 'Apply to bring it onto Zebron' | t }}</a>
+            <a routerLink="/organizations/apply" class="font-semibold text-brand hover:underline" data-testid="company-claim">{{ 'Apply to bring it onto Zebron' | t }}</a>
           </p>
         </section>
       }

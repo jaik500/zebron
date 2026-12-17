@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.45
+version: 1.46
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -92,9 +92,27 @@ Appuyez sur votre photo (ou l’icône de compte) en haut, ou allez sur
 - **Informations personnelles** : nom, coordonnées, lieu, présentation, site
   web → **Enregistrer**. Votre e-mail, téléphone et code postal restent privés.
 - **Learning** : vos cours, certificats, certifications, parcours et résultats.
-- **Paramètres** : le changement de mot de passe vous envoie un lien par
-  e-mail ; **Demandes d’assistance** ; **Se déconnecter**. Pour supprimer votre
-  compte, ouvrez une demande d’assistance.
+- **Paramètres** : **Apparence** (ci-dessous) ; le changement de mot de passe
+  vous envoie un lien par e-mail ; **Demandes d’assistance** ; **Se
+  déconnecter**. Pour supprimer votre compte, ouvrez une demande d’assistance.
+
+### Mode sombre et couleur
+
+**Settings → Apparence**. Votre choix s’applique aussitôt et vous suit sur vos
+autres appareils. Pas connecté ? Sur le Marché, Entreprises ou Services, appuyez
+sur le cercle à moitié plein dans la barre du haut ; seul ce navigateur s’en
+souvient.
+
+- **Mode** : **Clair** (par défaut), **Sombre** ou **Comme mon appareil**.
+- **Couleur** : bleu-vert Zebron (par défaut), bleu, cyan, violet, rose, orange,
+  vert ou marron.
+
+Ils s’appliquent à RondConnect (Messages et Groupes compris), au Marché, aux
+Entreprises, aux Services, aux Récompenses, aux Notifications et à votre profil.
+Les autres pages restent claires pour le moment : l’écran redevient donc clair
+quand vous en ouvrez une. La page d’accueil garde les couleurs de Zebron et les
+pages d’une organisation gardent la sienne. Les impressions, PDF et e-mails sont
+toujours clairs.
 
 ## 6. Rejoindre une organisation
 
@@ -653,3 +671,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.43 | 2026-12-16 | Zebron owner | Approuvé de 1.11 à 1.43 (« i approve ») |
 | 1.44 | 2026-12-16 | Zebron platform team (rédigé avec Claude) | §9 : traduire un message dans Messages ; le bouton Big text indique On ou Off. Approbation du propriétaire nécessaire |
 | 1.45 | 2026-12-17 | Zebron platform team (rédigé avec Claude) | §9 : gras, italique, souligné, barré, listes et liens dans les publications de RondConnect ; cartes d’occasion pour Big text, modifiable aussi dans Edit post. Approbation du propriétaire nécessaire |
+| 1.46 | 2026-12-17 | Zebron platform team (rédigé avec Claude) | §5 : mode sombre et couleur (Settings → Apparence). Approbation du propriétaire nécessaire |

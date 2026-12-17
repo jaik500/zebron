@@ -38,24 +38,24 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
       <mat-card
         class="!rounded-2xl
-               !border !border-[#D6E6E7]
+               !border !border-brand-line-soft
                !bg-white
                !shadow-none"
       >
 
         <div
-          class="flex items-center gap-2 p-2 bg-[#E5F4F4]"
+          class="flex items-center gap-2 p-2 bg-brand-soft"
         >
 
           <mat-icon
-            class="!text-[#007979]"
+            class="!text-brand"
           >
             local_fire_department
           </mat-icon>
 
           <h2
             class="text-base font-semibold
-                   text-[#032D42]"
+                   text-navy"
           >
             Trending Topics
           </h2>
@@ -74,9 +74,9 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
               type="button"
               class="!w-full !justify-start
                      !rounded-xl
-                     !text-[#032D42]
-                     hover:!bg-[#E5F4F4]
-                     hover:!text-[#007979]"
+                     !text-navy
+                     hover:!bg-brand-soft
+                     hover:!text-brand"
               (click)="selectTopic(topic.id)"
             >
 
@@ -95,7 +95,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
           @if (store.topics().length === 0) {
             <p
               class="px-2 py-3 text-sm
-                     text-[#6B7D84]"
+                     text-ink-faint"
             >
               No topics available yet.
             </p>
@@ -114,13 +114,13 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
         <mat-card
           class="!rounded-2xl
-                 !border !border-[#D6E6E7]
+                 !border !border-brand-line-soft
                  !bg-white
                  !shadow-none"
         >
 
           <div
-            class="flex items-center justify-between p-2 bg-[#E5F4F4]"
+            class="flex items-center justify-between p-2 bg-brand-soft"
           >
 
             <div
@@ -128,14 +128,14 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
             >
 
               <mat-icon
-                class="!text-[#007979]"
+                class="!text-brand"
               >
                 people
               </mat-icon>
 
               <h2
                 class="text-base font-semibold
-                       text-[#032D42]"
+                       text-navy"
               >
                 Suggested Members
               </h2>
@@ -144,10 +144,10 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
             <span
               class="rounded-full
-                     bg-[#E5F4F4]
+                     bg-brand-soft
                      px-2 py-0.5
                      text-sm font-medium
-                     text-[#007979]"
+                     text-brand"
             >
               {{ suggestedMembers().length }}
             </span>
@@ -166,7 +166,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
                 class="group flex items-center gap-3
                        rounded-xl px-2 py-2
                        transition-colors
-                       hover:bg-[#F4FAFA]"
+                       hover:bg-canvas"
               >
 
                 <!-- ==================================================
@@ -181,12 +181,12 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
                   class="flex h-10 w-10 shrink-0
                          items-center justify-center
                          overflow-hidden rounded-full
-                         bg-[#E5F4F4]
+                         bg-brand-soft
                          text-sm font-semibold
-                         text-[#007979]
+                         text-brand
                          transition-all
                          hover:ring-2
-                         hover:ring-[#007979]/30"
+                         hover:ring-brand/30"
                   [attr.aria-label]="
                     'View ' +
                     member.displayName +
@@ -227,8 +227,8 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
                   <p
                     class="truncate text-sm
                            font-semibold
-                           text-[#032D42]
-                           group-hover:text-[#007979]"
+                           text-navy
+                           group-hover:text-brand"
                   >
                     {{ member.displayName }}
                   </p>
@@ -238,7 +238,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
                     <p
                       class="mt-0.5 truncate
                              text-xs
-                             text-[#6B7D84]"
+                             text-ink-faint"
                     >
                       {{ member.currentCountry }}
                     </p>
@@ -248,7 +248,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
                     <p
                       class="mt-0.5 truncate
                              text-xs
-                             text-[#6B7D84]"
+                             text-ink-faint"
                     >
                       {{ member.city }}
                     </p>
@@ -257,7 +257,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
                     <p
                       class="mt-0.5 text-xs
-                             text-[#6B7D84]"
+                             text-ink-faint"
                     >
                       Community member
                     </p>
@@ -304,7 +304,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
           <div
             class="mt-3 border-t
-                   border-[#E8F0F1]
+                   border-brand-line-soft
                    pt-1"
           >
 
@@ -313,7 +313,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
               routerLink="/community"
               class="!w-full
                      !rounded-xl
-                     !text-[#007979]"
+                     !text-brand"
             >
               <mat-icon class="mr-1">
                 people
@@ -335,7 +335,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
       <mat-card
         class="!rounded-2xl
-               !border !border-[#D6E6E7]
+               !border !border-brand-line-soft
                !bg-white
                !shadow-none"
       >
@@ -350,11 +350,11 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
                    items-center
                    justify-center
                    rounded-xl
-                   bg-[#E5F4F4]"
+                   bg-brand-soft"
           >
 
             <mat-icon
-              class="!text-[#007979]"
+              class="!text-brand"
             >
               groups
             </mat-icon>
@@ -365,14 +365,14 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
             <h2
               class="text-base font-semibold
-                     text-[#032D42]"
+                     text-navy"
             >
               {{ 'Welcome to RondConnect' | t }}
             </h2>
 
             <p
               class="mt-2 text-sm leading-6
-                     text-[#475D66]"
+                     text-ink-soft"
             >
               Connect with people, exchange
               experiences, ask questions and

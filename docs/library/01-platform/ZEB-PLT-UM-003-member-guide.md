@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.45
+version: 1.46
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -85,8 +85,25 @@ Press your photo (or the account icon) in the header, or go to `/profile`.
   email, phone and postal code stay private.
 - **Learning**: your courses, certificates, certifications, career path and test
   results.
-- **Settings**: **Change password** emails you a link; **Support tickets**;
-  **Sign out**. To delete your account, open a support ticket.
+- **Settings**: **Appearance** (below); **Change password** emails you a link;
+  **Support tickets**; **Sign out**. To delete your account, open a support
+  ticket.
+
+### Dark mode and your color
+
+**Settings → Appearance**. A choice shows at once and follows you to your other
+devices. Not signed in? On Market, Companies or Services, press the half-filled
+circle in the top bar; only that browser remembers it.
+
+- **Mode**: **Light** (the default), **Dark** or **Same as my device**.
+- **Color**: Zebron teal (the default), blue, cyan, purple, rose, orange, green
+  or brown.
+
+They apply to RondConnect (Messages and Groups included), Market, Companies,
+Services, Rewards, Notifications and your profile. Other pages stay light for
+now, so the screen turns light when you open one. The home page keeps Zebron's
+colors, and an organization's pages keep the organization's color. Prints,
+PDFs and emails are always light.
 
 ## 6. Joining an organization
 
@@ -588,3 +605,4 @@ ticket at `/support`.
 | 1.43 | 2026-12-16 | Zebron owner | Approved 1.11 to 1.43 ("i approve") |
 | 1.44 | 2026-12-16 | Zebron platform team (written with Claude) | §9: translating a message in Messages; the Big text button says On or Off. Owner approval needed |
 | 1.45 | 2026-12-17 | Zebron platform team (written with Claude) | §9: bold, italic, underline, crossed out, lists and links in RondConnect posts; occasion cards for Big text, which can also be changed in Edit post. Owner approval needed |
+| 1.46 | 2026-12-17 | Zebron platform team (written with Claude) | §5: dark mode and your color (Settings → Appearance). Owner approval needed |

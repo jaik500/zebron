@@ -26,7 +26,7 @@ export const BACK_TO_TOP_SCREENS = 1.5;
         (click)="toTop()"
         [attr.aria-label]="'Back to top' | t"
         [title]="'Back to top' | t"
-        class="fixed bottom-[calc(5.25rem+var(--zb-app-nav-offset,0px))] right-5 z-40 inline-flex h-11 w-11 items-center justify-center rounded-full border border-[#B8D1D3] bg-white text-[#007979] shadow-lg transition hover:bg-[#E5F4F4] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#007979]/40 motion-reduce:transition-none"
+        class="fixed bottom-[calc(5.25rem+var(--zb-app-nav-offset,0px))] right-5 z-40 inline-flex h-11 w-11 items-center justify-center rounded-full border border-brand-line bg-white text-brand shadow-lg transition hover:bg-brand-soft focus:outline-none focus-visible:ring-4 focus-visible:ring-brand/40 motion-reduce:transition-none"
       >
         <mat-icon aria-hidden="true" class="!m-0">arrow_upward</mat-icon>
       </button>

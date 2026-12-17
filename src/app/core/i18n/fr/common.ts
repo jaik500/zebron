@@ -461,4 +461,20 @@ export const FR_COMMON: Readonly<Record<string, string>> = {
   'Accept and continue': 'Accepter et continuer',
   'Your acceptance could not be saved. Reload the page and try again.': 'Votre acceptation n’a pas pu être enregistrée. Rechargez la page et réessayez.',
   'Accept to continue': 'Accepter pour continuer',
+
+  // Appearance: light or dark mode and color
+  'Mode': 'Mode',
+  'Dark': 'Sombre',
+  'Same as my device': 'Comme mon appareil',
+  'Color': 'Couleur',
+  'Zebron teal': 'Bleu-vert Zebron',
+  'Blue': 'Bleu',
+  'Cyan': 'Cyan',
+  'Purple': 'Violet',
+  'Rose': 'Rose',
+  'Orange': 'Orange',
+  'Green': 'Vert',
+  'Brown': 'Marron',
+  'Choose how Zebron looks. Your choice follows you to your other devices.': 'Choisissez l’apparence de Zebron. Votre choix vous suit sur vos autres appareils.',
+  'Used in RondConnect, Market, Companies, Services, Rewards, Notifications and your profile. Other pages stay light for now, and an organization’s pages keep its own color.': 'Utilisé dans RondConnect, le Marché, les Entreprises, les Services, les Récompenses, les Notifications et votre profil. Les autres pages restent claires pour le moment, et les pages d’une organisation gardent sa couleur.',
 };

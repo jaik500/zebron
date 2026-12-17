@@ -21,7 +21,7 @@ import { CommunityPostImage } from '../../models/community-post.model';
         @for (image of images(); track image.path; let index = $index) {
           <button
             type="button"
-            class="group relative block min-w-0 overflow-hidden bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#087F80] focus-visible:ring-offset-2"
+            class="group relative block min-w-0 overflow-hidden bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
             [class.row-span-2]="images().length === 3 && index === 0"
             [attr.aria-label]="image.alt ? 'Open photo: ' + image.alt : 'Open photo ' + (index + 1)"
             (click)="open(index)"
@@ -88,15 +88,15 @@ export class PostImagesComponent {
       </button>
       <img [src]="current().url" [alt]="current().alt ?? ''" class="max-h-[84vh] max-w-full object-contain" />
       @if (current().alt) {
-        <p class="mt-2 max-w-prose text-center text-sm text-white/85">{{ current().alt }}</p>
+        <p class="mt-2 max-w-prose text-center text-sm text-white">{{ current().alt }}</p>
       }
       @if (data.images.length > 1) {
-        <div class="mt-2 flex items-center gap-3 text-sm text-white/85">
-          <button type="button" (click)="step(-1)" class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/10 hover:bg-white/20" aria-label="Previous photo">
+        <div class="mt-2 flex items-center gap-3 text-sm text-white">
+          <button type="button" (click)="step(-1)" class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-always-white/10 hover:bg-always-white/20" aria-label="Previous photo">
             <mat-icon>chevron_left</mat-icon>
           </button>
           <span aria-live="polite">{{ index() + 1 }} / {{ data.images.length }}</span>
-          <button type="button" (click)="step(1)" class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-white/10 hover:bg-white/20" aria-label="Next photo">
+          <button type="button" (click)="step(1)" class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-always-white/10 hover:bg-always-white/20" aria-label="Next photo">
             <mat-icon>chevron_right</mat-icon>
           </button>
         </div>

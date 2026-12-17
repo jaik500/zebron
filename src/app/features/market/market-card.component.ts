@@ -18,7 +18,7 @@ import { MarketItem, priceText, vehicleSummary } from './market.model';
   template: `
     @let it = item();
     <article class="group relative flex min-w-0 flex-col">
-      <div class="relative aspect-square overflow-hidden rounded-xl bg-[#E5F4F4]">
+      <div class="relative aspect-square overflow-hidden rounded-xl bg-brand-soft">
         @if (it.photos[0]; as photo) {
           <img [src]="photo.url" alt="" loading="lazy" decoding="async" class="h-full w-full object-cover transition group-hover:scale-[1.02]" />
         } @else {
@@ -27,22 +27,22 @@ import { MarketItem, priceText, vehicleSummary } from './market.model';
           </span>
         }
         @if (it.status === 'sold') {
-          <span class="absolute left-2 top-2 rounded-full bg-[#032D42] px-2 py-0.5 text-xs font-semibold text-white">{{ 'Sold' | t }}</span>
+          <span class="absolute left-2 top-2 rounded-full bg-navy px-2 py-0.5 text-xs font-semibold text-white">{{ 'Sold' | t }}</span>
         }
       </div>
       <a [routerLink]="['/market', it.id]" class="mt-2 block min-w-0 after:absolute after:inset-0 focus-visible:outline-none" [attr.aria-label]="it.title + ', ' + price()">
-        <span class="block truncate text-base font-bold text-[#032D42]">{{ price() }}</span>
-        <span class="block truncate text-sm text-[#032D42]">{{ it.title }}</span>
+        <span class="block truncate text-base font-bold text-navy">{{ price() }}</span>
+        <span class="block truncate text-sm text-navy">{{ it.title }}</span>
       </a>
       @if (vehicleLine()) {
-        <span class="block truncate text-xs font-medium text-[#035B5B]">{{ vehicleLine() }}</span>
+        <span class="block truncate text-xs font-medium text-brand-dark">{{ vehicleLine() }}</span>
       }
       <span class="block truncate text-xs text-slate-500">{{ place() }}</span>
       @if (saved() !== null) {
         <button
           type="button"
           (click)="toggleSave.emit(it.id)"
-          class="absolute right-2 top-2 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-[#032D42] shadow-sm hover:bg-white"
+          class="absolute right-2 top-2 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-navy shadow-sm hover:bg-white"
           [attr.aria-pressed]="saved()"
           [attr.aria-label]="(saved() ? 'Remove from saved items' : 'Save') | t"
         >

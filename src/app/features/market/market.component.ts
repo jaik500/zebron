@@ -53,7 +53,7 @@ const RECENT_KEY = 'zebron.market.recent';
   imports: [FormsModule, RouterLink, MatIconModule, MatMenuModule, TranslatePipe, MarketCardComponent],
   template: `
     <div class="mt-16">
-     <header class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">
+     <header class="bg-gradient-to-r from-brand via-brand-via to-brand-end text-white">
       <div class="zb-page flex items-end justify-between gap-3 py-2 sm:py-2.5">
         <div class="min-w-0 flex-1">
           <div class="flex items-center justify-between gap-2">
@@ -61,11 +61,11 @@ const RECENT_KEY = 'zebron.market.recent';
             <!-- Phones: Saved beside a ⋮ menu with My items, Sell and Saved. -->
             <div class="flex shrink-0 items-center gap-1 sm:hidden">
               <a [routerLink]="signedIn() ? '/market/saved' : '/login'" [attr.aria-label]="'Saved' | t" [title]="'Saved' | t"
-                class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-[#007979] hover:bg-teal-50" data-testid="market-saved-icon">
+                class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-brand hover:bg-teal-50" data-testid="market-saved-icon">
                 <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px] !leading-none">favorite_border</mat-icon>
               </a>
               <button type="button" [matMenuTriggerFor]="marketMenu" [attr.aria-label]="'More' | t" [title]="'More' | t"
-                class="inline-flex h-10 w-10 items-center justify-center rounded-full text-white hover:bg-white/15" data-testid="market-more">
+                class="inline-flex h-10 w-10 items-center justify-center rounded-full text-white hover:bg-always-white/15" data-testid="market-more">
                 <mat-icon aria-hidden="true">more_vert</mat-icon>
               </button>
               <mat-menu #marketMenu="matMenu" xPosition="before">
@@ -81,17 +81,17 @@ const RECENT_KEY = 'zebron.market.recent';
               </mat-menu>
             </div>
           </div>
-          <p class="text-sm text-white/85">{{ 'Buy and sell near you. You deal directly with the seller.' | t }}</p>
+          <p class="text-sm text-white">{{ 'Buy and sell near you. You deal directly with the seller.' | t }}</p>
         </div>
         <div class="hidden flex-wrap gap-2 sm:flex">
           @if (signedIn()) {
-            <a routerLink="/market/saved" class="inline-flex h-10 items-center gap-1 rounded-full border border-white/50 bg-white/10 px-3 text-sm font-semibold text-white hover:bg-white/20" data-testid="market-saved-link">
+            <a routerLink="/market/saved" class="inline-flex h-10 items-center gap-1 rounded-full border border-white/50 bg-always-white/5 px-3 text-sm font-semibold text-white hover:bg-always-white/20" data-testid="market-saved-link">
               <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px] !leading-none">favorite_border</mat-icon>{{ 'Saved' | t }}
             </a>
-            <a routerLink="/market/mine" class="inline-flex h-10 items-center rounded-full border border-white/50 bg-white/10 px-3 text-sm font-semibold text-white hover:bg-white/20">{{ 'My items' | t }}</a>
+            <a routerLink="/market/mine" class="inline-flex h-10 items-center rounded-full border border-white/50 bg-always-white/5 px-3 text-sm font-semibold text-white hover:bg-always-white/20">{{ 'My items' | t }}</a>
           }
           <a [routerLink]="signedIn() ? '/market/sell' : '/login'" data-testid="market-sell"
-            class="inline-flex h-10 items-center gap-1 rounded-full bg-white px-4 text-sm font-semibold text-[#007979] hover:bg-teal-50">
+            class="inline-flex h-10 items-center gap-1 rounded-full bg-white px-4 text-sm font-semibold text-brand hover:bg-teal-50">
             <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px] !leading-none">add</mat-icon>{{ 'Sell' | t }}
           </a>
         </div>
@@ -108,14 +108,14 @@ const RECENT_KEY = 'zebron.market.recent';
             role="combobox" autocomplete="off" aria-autocomplete="list" aria-controls="market-suggestions" [attr.aria-expanded]="showSuggestions()"
             [attr.aria-activedescendant]="highlighted() >= 0 ? 'market-suggestion-' + highlighted() : null"
             (focus)="searchFocused.set(true)" (blur)="searchFocused.set(false); remember()" (keydown)="onSearchKey($event)"
-            class="h-11 w-full rounded-full border border-[#B8D1D3] bg-white pl-10 pr-4 text-base outline-none focus:border-[#007979]" />
+            class="h-11 w-full rounded-full border border-brand-line bg-white pl-10 pr-4 text-base outline-none focus:border-brand" />
           @if (showSuggestions()) {
             <ul id="market-suggestions" role="listbox" [attr.aria-label]="'Suggestions' | t" data-testid="market-suggestions"
-              class="absolute left-0 right-0 top-12 z-30 overflow-hidden rounded-2xl border border-[#D6E6E7] bg-white py-1 text-sm shadow-lg">
+              class="absolute left-0 right-0 top-12 z-30 overflow-hidden rounded-2xl border border-brand-line-soft bg-white py-1 text-sm shadow-lg">
               @for (s of suggested(); track s.kind + s.text; let i = $index) {
                 <li [id]="'market-suggestion-' + i" role="option" [attr.aria-selected]="highlighted() === i"
                   (mousedown)="$event.preventDefault(); choose(s)"
-                  class="flex cursor-pointer items-center gap-3 px-4 py-2 text-[#032D42]" [class.bg-[#E5F4F4]]="highlighted() === i">
+                  class="flex cursor-pointer items-center gap-3 px-4 py-2 text-navy" [class.bg-brand-soft]="highlighted() === i">
                   <mat-icon aria-hidden="true" class="!h-5 !w-5 shrink-0 !text-[20px] !leading-none text-slate-400">{{ s.kind === 'recent' ? 'history' : s.kind === 'category' ? 'category' : 'search' }}</mat-icon>
                   <span class="min-w-0 flex-1 truncate">{{ s.kind === 'category' ? (s.text | t) : s.text }}</span>
                   @if (s.kind === 'category') { <span class="shrink-0 text-xs text-slate-500">{{ 'Category' | t }}</span> }
@@ -129,7 +129,7 @@ const RECENT_KEY = 'zebron.market.recent';
           <label class="min-w-0 flex-1 sm:w-40 sm:flex-none">
             <span class="sr-only">{{ 'Country' | t }}</span>
             <select [ngModel]="country()" (ngModelChange)="setCountry($event)" data-testid="market-country"
-              class="h-11 w-full rounded-full border border-[#B8D1D3] bg-white px-3 text-sm text-[#032D42]">
+              class="h-11 w-full rounded-full border border-brand-line bg-white px-3 text-sm text-navy">
               @for (c of countries(); track c.country) { <option [value]="c.country">{{ countryLabel(c.country) }}</option> }
               <option value="">{{ 'Every country' | t }}</option>
             </select>
@@ -138,7 +138,7 @@ const RECENT_KEY = 'zebron.market.recent';
             <label class="min-w-0 flex-1 sm:w-44 sm:flex-none">
               <span class="sr-only">{{ 'City' | t }}</span>
               <select [ngModel]="city()" (ngModelChange)="setCity($event)" data-testid="market-city"
-                class="h-11 w-full rounded-full border border-[#B8D1D3] bg-white px-3 text-sm font-semibold text-[#032D42]">
+                class="h-11 w-full rounded-full border border-brand-line bg-white px-3 text-sm font-semibold text-navy">
                 <option value="">{{ 'All of {country}' | t: { country: countryLabel(country()) } }}</option>
                 @for (c of cities(); track c.city) { <option [value]="c.city">{{ c.city }} ({{ c.count }})</option> }
                 @if (city() && !hasCity()) { <option [value]="city()">{{ city() }} (0)</option> }
@@ -163,19 +163,19 @@ const RECENT_KEY = 'zebron.market.recent';
       <!-- Filters -->
       <div class="mt-2 flex flex-wrap items-center gap-2 text-sm">
         <button type="button" (click)="filtersOpen.set(!filtersOpen())" [attr.aria-expanded]="filtersOpen()" data-testid="market-filters"
-          class="inline-flex h-9 items-center gap-1 rounded-full border border-[#B8D1D3] bg-white px-3 font-semibold text-[#032D42] hover:border-[#007979]">
+          class="inline-flex h-9 items-center gap-1 rounded-full border border-brand-line bg-white px-3 font-semibold text-navy hover:border-brand">
           <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px] !leading-none">tune</mat-icon>{{ 'Filters' | t }}
-          @if (activeFilters()) { <span class="rounded-full bg-[#007979] px-1.5 text-xs text-white">{{ activeFilters() }}</span> }
+          @if (activeFilters()) { <span class="rounded-full bg-brand px-1.5 text-xs text-white">{{ activeFilters() }}</span> }
         </button>
         @if (activeFilters() || text() || category()) {
-          <button type="button" (click)="clearFilters()" class="h-9 rounded-full px-3 font-semibold text-[#007979] hover:underline">{{ 'Clear filters' | t }}</button>
+          <button type="button" (click)="clearFilters()" class="h-9 rounded-full px-3 font-semibold text-brand hover:underline">{{ 'Clear filters' | t }}</button>
         }
         <span class="ml-auto text-slate-500">{{ (shown().items.length === 1 ? '1 item' : '{n} items') | t: { n: shown().items.length } }}</span>
         <label class="inline-flex items-center gap-1 text-slate-600">
           <span class="sr-only">{{ 'Sort' | t }}</span>
           <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px] !leading-none">sort</mat-icon>
           <select [ngModel]="sort()" (ngModelChange)="setSort($event)" data-testid="market-sort"
-            class="h-9 rounded-full border border-[#B8D1D3] bg-white px-2 text-sm text-[#032D42]">
+            class="h-9 rounded-full border border-brand-line bg-white px-2 text-sm text-navy">
             @for (s of sorts; track s.key) { <option [value]="s.key">{{ s.label | t }}</option> }
           </select>
         </label>
@@ -186,60 +186,60 @@ const RECENT_KEY = 'zebron.market.recent';
         </p>
       }
       @if (filtersOpen()) {
-        <div class="mt-2 grid gap-3 rounded-2xl border border-[#D6E6E7] bg-white p-4 sm:grid-cols-3">
+        <div class="mt-2 grid gap-3 rounded-2xl border border-brand-line-soft bg-white p-4 sm:grid-cols-3">
           <fieldset class="min-w-0">
-            <legend class="text-sm font-semibold text-[#032D42]">{{ 'Price (FCFA)' | t }}</legend>
+            <legend class="text-sm font-semibold text-navy">{{ 'Price (FCFA)' | t }}</legend>
             <div class="mt-1 flex items-center gap-2">
               <input type="number" min="0" inputmode="numeric" [ngModel]="minPrice()" (ngModelChange)="setPrice('min', $event)" [attr.aria-label]="'Lowest price' | t" [placeholder]="'Min' | t"
-                class="h-10 w-full min-w-0 rounded-xl border border-[#B8D1D3] px-3" />
+                class="h-10 w-full min-w-0 rounded-xl border border-brand-line px-3" />
               <span aria-hidden="true">–</span>
               <input type="number" min="0" inputmode="numeric" [ngModel]="maxPrice()" (ngModelChange)="setPrice('max', $event)" [attr.aria-label]="'Highest price' | t" [placeholder]="'Max' | t"
-                class="h-10 w-full min-w-0 rounded-xl border border-[#B8D1D3] px-3" />
+                class="h-10 w-full min-w-0 rounded-xl border border-brand-line px-3" />
             </div>
           </fieldset>
           <fieldset>
-            <legend class="text-sm font-semibold text-[#032D42]">{{ 'Condition' | t }}</legend>
+            <legend class="text-sm font-semibold text-navy">{{ 'Condition' | t }}</legend>
             <div class="mt-2 flex flex-wrap gap-3 text-sm">
               <label class="inline-flex items-center gap-1"><input type="radio" name="condition" value="" [ngModel]="condition()" (ngModelChange)="setCondition($event)" />{{ 'Any' | t }}</label>
               <label class="inline-flex items-center gap-1"><input type="radio" name="condition" value="new" [ngModel]="condition()" (ngModelChange)="setCondition($event)" />{{ 'Brand new' | t }}</label>
               <label class="inline-flex items-center gap-1"><input type="radio" name="condition" value="used" [ngModel]="condition()" (ngModelChange)="setCondition($event)" />{{ 'Used' | t }}</label>
             </div>
           </fieldset>
-          <label class="inline-flex items-center gap-2 self-end text-sm font-semibold text-[#032D42]">
+          <label class="inline-flex items-center gap-2 self-end text-sm font-semibold text-navy">
             <input type="checkbox" class="h-5 w-5" [ngModel]="delivery()" (ngModelChange)="setDelivery($event)" />{{ 'Delivery possible' | t }}
           </label>
           @if (category() === 'vehicles') {
-            <div class="grid gap-3 border-t border-[#D6E6E7] pt-3 sm:col-span-3 sm:grid-cols-3" data-testid="market-vehicle-filters">
-              <label class="block text-sm font-semibold text-[#032D42]">{{ 'Make' | t }}
-                <select [ngModel]="make()" (ngModelChange)="setVehicle('make', $event)" class="mt-1 block h-10 w-full rounded-xl border border-[#B8D1D3] bg-white px-3 font-normal">
+            <div class="grid gap-3 border-t border-brand-line-soft pt-3 sm:col-span-3 sm:grid-cols-3" data-testid="market-vehicle-filters">
+              <label class="block text-sm font-semibold text-navy">{{ 'Make' | t }}
+                <select [ngModel]="make()" (ngModelChange)="setVehicle('make', $event)" class="mt-1 block h-10 w-full rounded-xl border border-brand-line bg-white px-3 font-normal">
                   <option value="">{{ 'Any' | t }}</option>
                   @for (m of makes(); track m) { <option [value]="m">{{ m }}</option> }
                 </select>
               </label>
               <fieldset class="min-w-0">
-                <legend class="text-sm font-semibold text-[#032D42]">{{ 'Year' | t }}</legend>
+                <legend class="text-sm font-semibold text-navy">{{ 'Year' | t }}</legend>
                 <div class="mt-1 flex items-center gap-2">
-                  <input type="number" inputmode="numeric" [ngModel]="yearMin()" (ngModelChange)="setVehicle('yearMin', $event)" [attr.aria-label]="'From year' | t" [placeholder]="'From' | t" class="h-10 w-full min-w-0 rounded-xl border border-[#B8D1D3] px-3" />
+                  <input type="number" inputmode="numeric" [ngModel]="yearMin()" (ngModelChange)="setVehicle('yearMin', $event)" [attr.aria-label]="'From year' | t" [placeholder]="'From' | t" class="h-10 w-full min-w-0 rounded-xl border border-brand-line px-3" />
                   <span aria-hidden="true">–</span>
-                  <input type="number" inputmode="numeric" [ngModel]="yearMax()" (ngModelChange)="setVehicle('yearMax', $event)" [attr.aria-label]="'To year' | t" [placeholder]="'To' | t" class="h-10 w-full min-w-0 rounded-xl border border-[#B8D1D3] px-3" />
+                  <input type="number" inputmode="numeric" [ngModel]="yearMax()" (ngModelChange)="setVehicle('yearMax', $event)" [attr.aria-label]="'To year' | t" [placeholder]="'To' | t" class="h-10 w-full min-w-0 rounded-xl border border-brand-line px-3" />
                 </div>
               </fieldset>
-              <label class="block text-sm font-semibold text-[#032D42]">{{ 'Highest mileage (km)' | t }}
-                <input type="number" min="0" inputmode="numeric" [ngModel]="mileageMax()" (ngModelChange)="setVehicle('mileageMax', $event)" class="mt-1 block h-10 w-full rounded-xl border border-[#B8D1D3] px-3 font-normal" />
+              <label class="block text-sm font-semibold text-navy">{{ 'Highest mileage (km)' | t }}
+                <input type="number" min="0" inputmode="numeric" [ngModel]="mileageMax()" (ngModelChange)="setVehicle('mileageMax', $event)" class="mt-1 block h-10 w-full rounded-xl border border-brand-line px-3 font-normal" />
               </label>
-              <label class="block text-sm font-semibold text-[#032D42]">{{ 'Fuel' | t }}
-                <select [ngModel]="fuel()" (ngModelChange)="setVehicle('fuel', $event)" class="mt-1 block h-10 w-full rounded-xl border border-[#B8D1D3] bg-white px-3 font-normal">
+              <label class="block text-sm font-semibold text-navy">{{ 'Fuel' | t }}
+                <select [ngModel]="fuel()" (ngModelChange)="setVehicle('fuel', $event)" class="mt-1 block h-10 w-full rounded-xl border border-brand-line bg-white px-3 font-normal">
                   <option value="">{{ 'Any' | t }}</option>
                   @for (f of fuels; track f.key) { <option [value]="f.key">{{ f.label | t }}</option> }
                 </select>
               </label>
-              <label class="block text-sm font-semibold text-[#032D42]">{{ 'Gearbox' | t }}
-                <select [ngModel]="transmission()" (ngModelChange)="setVehicle('transmission', $event)" class="mt-1 block h-10 w-full rounded-xl border border-[#B8D1D3] bg-white px-3 font-normal">
+              <label class="block text-sm font-semibold text-navy">{{ 'Gearbox' | t }}
+                <select [ngModel]="transmission()" (ngModelChange)="setVehicle('transmission', $event)" class="mt-1 block h-10 w-full rounded-xl border border-brand-line bg-white px-3 font-normal">
                   <option value="">{{ 'Any' | t }}</option>
                   @for (g of transmissions; track g.key) { <option [value]="g.key">{{ g.label | t }}</option> }
                 </select>
               </label>
-              <label class="inline-flex items-center gap-2 self-end text-sm font-semibold text-[#032D42]">
+              <label class="inline-flex items-center gap-2 self-end text-sm font-semibold text-navy">
                 <input type="checkbox" class="h-5 w-5" [ngModel]="customsCleared()" (ngModelChange)="setVehicle('customsCleared', $event)" />{{ 'Customs cleared' | t }}
               </label>
             </div>
@@ -250,7 +250,7 @@ const RECENT_KEY = 'zebron.market.recent';
       <!-- From sellers you follow: newest items of followed members and company pages (no search or filters). -->
       @if (fromFollowed().length) {
         <section class="mt-4" data-testid="market-followed">
-          <h2 class="text-sm font-semibold text-[#032D42]">{{ 'From sellers you follow' | t }}</h2>
+          <h2 class="text-sm font-semibold text-navy">{{ 'From sellers you follow' | t }}</h2>
           <ul class="mt-2 flex gap-3 overflow-x-auto pb-2 [scrollbar-width:thin]">
             @for (item of fromFollowed(); track item.id) {
               <li class="w-36 shrink-0 sm:w-40">
@@ -264,14 +264,14 @@ const RECENT_KEY = 'zebron.market.recent';
       @if (loading()) {
         <ul class="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6" aria-hidden="true">
           @for (n of skeleton; track n) {
-            <li><div class="aspect-square animate-pulse rounded-xl bg-[#E5F4F4]"></div><div class="mt-2 h-4 w-2/3 rounded bg-[#E5F4F4]"></div></li>
+            <li><div class="aspect-square animate-pulse rounded-xl bg-brand-soft"></div><div class="mt-2 h-4 w-2/3 rounded bg-brand-soft"></div></li>
           }
         </ul>
       } @else if (visible().length) {
         <ul class="mt-4 grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6" data-testid="market-grid">
           @for (item of visible(); track item.id; let i = $index) {
             @if (i === shown().elsewhereFrom) {
-              <li class="col-span-full border-t border-[#D6E6E7] pt-3 text-sm font-semibold text-[#032D42]" data-testid="market-elsewhere">
+              <li class="col-span-full border-t border-brand-line-soft pt-3 text-sm font-semibold text-navy" data-testid="market-elsewhere">
                 {{ 'Elsewhere in {place}' | t: { place: countryLabel(country()) } }}
               </li>
             }
@@ -282,21 +282,21 @@ const RECENT_KEY = 'zebron.market.recent';
         </ul>
         @if (shown().items.length > visible().length) {
           <div class="mt-6 text-center">
-            <button type="button" (click)="pages.set(pages() + 1)" class="h-11 rounded-full border border-[#B8D1D3] bg-white px-6 text-sm font-semibold text-[#007979] hover:bg-[#E5F4F4]">{{ 'Show more' | t }}</button>
+            <button type="button" (click)="pages.set(pages() + 1)" class="h-11 rounded-full border border-brand-line bg-white px-6 text-sm font-semibold text-brand hover:bg-brand-soft">{{ 'Show more' | t }}</button>
           </div>
         }
       } @else {
-        <div class="mt-6 rounded-2xl border border-dashed border-[#B8D1D3] bg-white p-6 text-center" data-testid="market-empty">
+        <div class="mt-6 rounded-2xl border border-dashed border-brand-line bg-white p-6 text-center" data-testid="market-empty">
           <mat-icon aria-hidden="true" class="!h-10 !w-10 !text-[40px] text-[#7FB8B9]">storefront</mat-icon>
           <p class="mt-2 text-sm text-slate-600">{{ (all().length ? 'No items match. Try another word, category or place.' : 'Nothing for sale yet.') | t }}</p>
           @if (city() || category() || text() || activeFilters()) {
-            <button type="button" (click)="clearFilters(); setCity('')" class="mt-2 text-sm font-semibold text-[#007979] hover:underline">{{ 'See everything in {place}' | t: { place: country() ? countryLabel(country()) : ('every country' | t) } }}</button>
+            <button type="button" (click)="clearFilters(); setCity('')" class="mt-2 text-sm font-semibold text-brand hover:underline">{{ 'See everything in {place}' | t: { place: country() ? countryLabel(country()) : ('every country' | t) } }}</button>
           }
-          <a [routerLink]="signedIn() ? '/market/sell' : '/login'" class="mt-2 block text-sm font-semibold text-[#007979] hover:underline">{{ 'Sell something' | t }}</a>
+          <a [routerLink]="signedIn() ? '/market/sell' : '/login'" class="mt-2 block text-sm font-semibold text-brand hover:underline">{{ 'Sell something' | t }}</a>
         </div>
       }
 
-      <p class="mt-8 rounded-2xl bg-[#F3F8F8] p-4 text-xs text-slate-600">
+      <p class="mt-8 rounded-2xl bg-canvas p-4 text-xs text-slate-600">
         {{ 'Zebron connects buyers and sellers. It takes no payment and does not deliver: you agree on everything with the seller. Meet in a public place and never send Mobile Money before you have seen the item.' | t }}
       </p>
      </div>
@@ -314,8 +314,8 @@ export class MarketComponent {
 
   protected readonly categories = MARKET_CATEGORIES;
   protected readonly skeleton = Array.from({ length: 12 }, (_, i) => i);
-  protected readonly chip = 'border-[#D6E6E7] bg-white text-[#032D42] hover:border-[#007979]';
-  protected readonly activeChip = 'border-[#007979] bg-[#007979] text-white';
+  protected readonly chip = 'border-brand-line-soft bg-white text-navy hover:border-brand';
+  protected readonly activeChip = 'border-brand bg-brand text-white';
 
   protected readonly loading = signal(true);
   protected readonly all = signal<MarketItem[]>([]);

@@ -31,7 +31,7 @@ import { CommunityUserService } from '../../services/community-user.service';
 
 /** Shared input classes. */
 const FIELD =
-  'mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-[#032D42] focus:border-[#007979] focus:outline-none focus:ring-2 focus:ring-[#007979]/20';
+  'mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-navy focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20';
 
 /**
  * The signed-in member edits their professional profile
@@ -48,11 +48,11 @@ const FIELD =
     <main class="mx-auto mt-16 max-w-3xl px-3 pb-28 pt-4 sm:px-6">
       <div #top class="flex scroll-mt-24 flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 class="text-2xl font-black text-[#032D42]">{{ 'Your professional profile' | t }}</h1>
+          <h1 class="text-2xl font-black text-navy">{{ 'Your professional profile' | t }}</h1>
           <p class="mt-1 text-sm text-gray-600">{{ 'What members see on your Community profile: your work, studies, skills and languages.' | t }}</p>
         </div>
         @if (userId()) {
-          <a #viewProfile [routerLink]="['/community/users', userId()]" class="inline-flex items-center gap-1.5 rounded-lg border border-gray-300 px-3 py-2 text-sm font-semibold text-[#032D42] hover:border-[#007979] hover:text-[#007979]">
+          <a #viewProfile [routerLink]="['/community/users', userId()]" class="inline-flex items-center gap-1.5 rounded-lg border border-gray-300 px-3 py-2 text-sm font-semibold text-navy hover:border-brand hover:text-brand">
             <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px]">visibility</mat-icon>
             {{ 'View my profile' | t }}
           </a>
@@ -67,11 +67,11 @@ const FIELD =
         <!-- Completeness -->
         <section class="mt-5 rounded-2xl border border-gray-200 bg-white p-4" aria-labelledby="pp-complete">
           <div class="flex items-center justify-between gap-3">
-            <h2 id="pp-complete" class="text-sm font-bold text-[#032D42]">{{ 'Profile {0}% complete' | t: [completeness().percent] }}</h2>
-            <a routerLink="/profile" class="text-sm font-semibold text-[#007979] hover:underline">{{ 'Photo, About and location' | t }}</a>
+            <h2 id="pp-complete" class="text-sm font-bold text-navy">{{ 'Profile {0}% complete' | t: [completeness().percent] }}</h2>
+            <a routerLink="/profile" class="text-sm font-semibold text-brand hover:underline">{{ 'Photo, About and location' | t }}</a>
           </div>
           <div class="mt-2 h-2 overflow-hidden rounded-full bg-gray-100" role="progressbar" [attr.aria-valuenow]="completeness().percent" aria-valuemin="0" aria-valuemax="100">
-            <div class="h-full rounded-full bg-[#007979] transition-all" [style.width.%]="completeness().percent"></div>
+            <div class="h-full rounded-full bg-brand transition-all" [style.width.%]="completeness().percent"></div>
           </div>
           @if (completeness().percent < 100) {
             <ul class="mt-3 flex flex-wrap gap-2">
@@ -86,7 +86,7 @@ const FIELD =
 
         <!-- Headline and open to -->
         <section class="mt-4 rounded-2xl border border-gray-200 bg-white p-4" aria-labelledby="pp-headline">
-          <h2 id="pp-headline" class="text-base font-bold text-[#032D42]">{{ 'Headline' | t }}</h2>
+          <h2 id="pp-headline" class="text-base font-bold text-navy">{{ 'Headline' | t }}</h2>
           <label class="mt-2 block text-sm text-gray-700">
             <span class="sr-only">{{ 'Headline' | t }}</span>
             <input [class]="field" [(ngModel)]="model.headline" (ngModelChange)="touch()" name="headline" [maxlength]="limits.headline"
@@ -94,12 +94,12 @@ const FIELD =
           </label>
           <p class="mt-1 text-right text-xs text-gray-500">{{ model.headline.length }}/{{ limits.headline }}</p>
 
-          <h3 class="mt-3 text-sm font-semibold text-[#032D42]">{{ 'Open to' | t }}</h3>
+          <h3 class="mt-3 text-sm font-semibold text-navy">{{ 'Open to' | t }}</h3>
           <div class="mt-2 flex flex-wrap gap-2">
             @for (option of openToOptions; track option) {
               <button type="button" (click)="toggleOpenTo(option)" [attr.aria-pressed]="model.openTo.includes(option)"
                 class="inline-flex items-center gap-1 rounded-full border px-3 py-1.5 text-sm font-semibold transition"
-                [class]="model.openTo.includes(option) ? 'border-[#007979] bg-[#E5F4F4] text-[#007979]' : 'border-gray-300 text-gray-700 hover:border-[#007979]'">
+                [class]="model.openTo.includes(option) ? 'border-brand bg-brand-soft text-brand' : 'border-gray-300 text-gray-700 hover:border-brand'">
                 @if (model.openTo.includes(option)) { <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-[16px]">check</mat-icon> }
                 {{ openToLabels[option] | t }}
               </button>
@@ -107,19 +107,19 @@ const FIELD =
           </div>
 
           <label class="mt-4 flex items-start gap-2 text-sm text-gray-700">
-            <input type="checkbox" class="mt-0.5 h-4 w-4 accent-[#007979]" name="locationShown"
+            <input type="checkbox" class="mt-0.5 h-4 w-4 accent-brand" name="locationShown"
               [ngModel]="!model.hideLocation" (ngModelChange)="model.hideLocation = !$event; touch()" />
             <span>
-              <span class="font-semibold text-[#032D42]">{{ 'Show my city and country' | t }}</span>
+              <span class="font-semibold text-navy">{{ 'Show my city and country' | t }}</span>
               <span class="block text-xs text-gray-500">{{ 'Under your name on your profile. When hidden, members cannot find you by place either.' | t }}</span>
             </span>
           </label>
 
           <label class="mt-3 flex items-start gap-2 text-sm text-gray-700">
-            <input type="checkbox" class="mt-0.5 h-4 w-4 accent-[#007979]" name="listedInPeople"
+            <input type="checkbox" class="mt-0.5 h-4 w-4 accent-brand" name="listedInPeople"
               [ngModel]="!model.hiddenFromPeople" (ngModelChange)="model.hiddenFromPeople = !$event; touch()" />
             <span>
-              <span class="font-semibold text-[#032D42]">{{ 'Show me in the people directory' | t }}</span>
+              <span class="font-semibold text-navy">{{ 'Show me in the people directory' | t }}</span>
               <span class="block text-xs text-gray-500">{{ 'Signed-in members can find you by name, skill, city and country. Your profile stays open to people who have its link.' | t }}</span>
             </span>
           </label>
@@ -128,9 +128,9 @@ const FIELD =
         <!-- Experience -->
         <section class="mt-4 rounded-2xl border border-gray-200 bg-white p-4" aria-labelledby="pp-experience">
           <div class="flex items-center justify-between gap-3">
-            <h2 id="pp-experience" class="text-base font-bold text-[#032D42]">{{ 'Experience' | t }}</h2>
+            <h2 id="pp-experience" class="text-base font-bold text-navy">{{ 'Experience' | t }}</h2>
             @if (model.experience.length < limits.experience) {
-              <button type="button" (click)="addExperience()" class="inline-flex items-center gap-1 text-sm font-semibold text-[#007979] hover:underline">
+              <button type="button" (click)="addExperience()" class="inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline">
                 <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px]">add</mat-icon>{{ 'Add' | t }}
               </button>
             }
@@ -168,7 +168,7 @@ const FIELD =
               <label class="inline-flex cursor-pointer items-center gap-2 text-sm text-gray-700">
                 <span>{{ (item.hidden ? 'Hidden from others' : 'Shown on my profile') | t }}</span>
                 <input type="checkbox" role="switch" class="peer sr-only" [ngModel]="!item.hidden" (ngModelChange)="item.hidden = !$event; touch()" [name]="'exp-shown-' + i" />
-                <span aria-hidden="true" class="relative h-6 w-11 rounded-full bg-gray-300 transition after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow after:transition peer-checked:bg-[#007979] peer-checked:after:translate-x-5 peer-focus-visible:ring-2 peer-focus-visible:ring-[#007979] peer-focus-visible:ring-offset-2"></span>
+                <span aria-hidden="true" class="relative h-6 w-11 rounded-full bg-gray-300 transition after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow after:transition peer-checked:bg-brand peer-checked:after:translate-x-5 peer-focus-visible:ring-2 peer-focus-visible:ring-brand peer-focus-visible:ring-offset-2"></span>
               </label>
               </div>
             </fieldset>
@@ -180,9 +180,9 @@ const FIELD =
         <!-- Education -->
         <section class="mt-4 rounded-2xl border border-gray-200 bg-white p-4" aria-labelledby="pp-education">
           <div class="flex items-center justify-between gap-3">
-            <h2 id="pp-education" class="text-base font-bold text-[#032D42]">{{ 'Education' | t }}</h2>
+            <h2 id="pp-education" class="text-base font-bold text-navy">{{ 'Education' | t }}</h2>
             @if (model.education.length < limits.education) {
-              <button type="button" (click)="addEducation()" class="inline-flex items-center gap-1 text-sm font-semibold text-[#007979] hover:underline">
+              <button type="button" (click)="addEducation()" class="inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline">
                 <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px]">add</mat-icon>{{ 'Add' | t }}
               </button>
             }
@@ -216,7 +216,7 @@ const FIELD =
               <label class="inline-flex cursor-pointer items-center gap-2 text-sm text-gray-700">
                 <span>{{ (item.hidden ? 'Hidden from others' : 'Shown on my profile') | t }}</span>
                 <input type="checkbox" role="switch" class="peer sr-only" [ngModel]="!item.hidden" (ngModelChange)="item.hidden = !$event; touch()" [name]="'edu-shown-' + i" />
-                <span aria-hidden="true" class="relative h-6 w-11 rounded-full bg-gray-300 transition after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow after:transition peer-checked:bg-[#007979] peer-checked:after:translate-x-5 peer-focus-visible:ring-2 peer-focus-visible:ring-[#007979] peer-focus-visible:ring-offset-2"></span>
+                <span aria-hidden="true" class="relative h-6 w-11 rounded-full bg-gray-300 transition after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow after:transition peer-checked:bg-brand peer-checked:after:translate-x-5 peer-focus-visible:ring-2 peer-focus-visible:ring-brand peer-focus-visible:ring-offset-2"></span>
               </label>
               </div>
             </fieldset>
@@ -227,10 +227,10 @@ const FIELD =
 
         <!-- Skills -->
         <section class="mt-4 rounded-2xl border border-gray-200 bg-white p-4" aria-labelledby="pp-skills">
-          <h2 id="pp-skills" class="text-base font-bold text-[#032D42]">{{ 'Skills' | t }}</h2>
+          <h2 id="pp-skills" class="text-base font-bold text-navy">{{ 'Skills' | t }}</h2>
           <ul class="mt-2 flex flex-wrap gap-2">
             @for (skill of model.skills; track skill; let i = $index) {
-              <li class="inline-flex items-center gap-1 rounded-full bg-[#E5F4F4] py-1 pl-3 pr-1 text-sm font-semibold text-[#032D42]">
+              <li class="inline-flex items-center gap-1 rounded-full bg-brand-soft py-1 pl-3 pr-1 text-sm font-semibold text-navy">
                 {{ skill }}
                 <button type="button" (click)="remove(model.skills, i)" [attr.aria-label]="'Remove {0}' | t: [skill]" class="flex h-6 w-6 items-center justify-center rounded-full hover:bg-white">
                   <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-[16px]">close</mat-icon>
@@ -245,7 +245,7 @@ const FIELD =
                 <input [class]="field" [(ngModel)]="skillDraft" name="skill-draft" (keydown.enter)="$event.preventDefault(); addTags('skills')"
                   [placeholder]="'Angular, Accounting, Plumbing…' | t" />
               </label>
-              <button type="button" (click)="addTags('skills')" class="mt-1 shrink-0 rounded-lg border border-[#007979] px-3 text-sm font-semibold text-[#007979] hover:bg-[#E5F4F4]">{{ 'Add' | t }}</button>
+              <button type="button" (click)="addTags('skills')" class="mt-1 shrink-0 rounded-lg border border-brand px-3 text-sm font-semibold text-brand hover:bg-brand-soft">{{ 'Add' | t }}</button>
             </div>
             <p class="mt-1 text-xs text-gray-500">{{ 'Separate several with commas.' | t }}</p>
           }
@@ -254,9 +254,9 @@ const FIELD =
         <!-- Languages -->
         <section class="mt-4 rounded-2xl border border-gray-200 bg-white p-4" aria-labelledby="pp-languages">
           <div class="flex items-center justify-between gap-3">
-            <h2 id="pp-languages" class="text-base font-bold text-[#032D42]">{{ 'Languages' | t }}</h2>
+            <h2 id="pp-languages" class="text-base font-bold text-navy">{{ 'Languages' | t }}</h2>
             @if (model.languages.length < limits.languages) {
-              <button type="button" (click)="addLanguage()" class="inline-flex items-center gap-1 text-sm font-semibold text-[#007979] hover:underline">
+              <button type="button" (click)="addLanguage()" class="inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline">
                 <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px]">add</mat-icon>{{ 'Add' | t }}
               </button>
             }
@@ -285,9 +285,9 @@ const FIELD =
         <!-- Portfolio -->
         <section class="mt-4 rounded-2xl border border-gray-200 bg-white p-4" aria-labelledby="pp-portfolio">
           <div class="flex items-center justify-between gap-3">
-            <h2 id="pp-portfolio" class="text-base font-bold text-[#032D42]">{{ 'Portfolio' | t }}</h2>
+            <h2 id="pp-portfolio" class="text-base font-bold text-navy">{{ 'Portfolio' | t }}</h2>
             @if (model.portfolio.length < limits.portfolio) {
-              <button type="button" (click)="addPortfolio()" class="inline-flex items-center gap-1 text-sm font-semibold text-[#007979] hover:underline">
+              <button type="button" (click)="addPortfolio()" class="inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline">
                 <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px]">add</mat-icon>{{ 'Add' | t }}
               </button>
             }
@@ -317,14 +317,14 @@ const FIELD =
 
         <!-- Certificates -->
         <section class="mt-4 rounded-2xl border border-gray-200 bg-white p-4" aria-labelledby="pp-certificates">
-          <h2 id="pp-certificates" class="text-base font-bold text-[#032D42]">{{ 'Zebron certificates' | t }}</h2>
+          <h2 id="pp-certificates" class="text-base font-bold text-navy">{{ 'Zebron certificates' | t }}</h2>
           <p class="mt-1 text-sm text-gray-600">{{ 'Choose the certificates to show. Members can check each one.' | t }}</p>
           @if (myCertificates().length) {
             <ul class="mt-2 divide-y divide-gray-100">
               @for (certificate of myCertificates(); track certificate.code) {
                 <li>
-                  <label class="flex cursor-pointer items-center gap-3 py-2 text-sm text-[#032D42]">
-                    <input type="checkbox" class="h-4 w-4 accent-[#007979]" [checked]="model.credentials.includes(certificate.code)" (change)="toggleCredential(certificate.code)" />
+                  <label class="flex cursor-pointer items-center gap-3 py-2 text-sm text-navy">
+                    <input type="checkbox" class="h-4 w-4 accent-brand" [checked]="model.credentials.includes(certificate.code)" (change)="toggleCredential(certificate.code)" />
                     <span class="min-w-0 flex-1 font-semibold">{{ certificate.title }}</span>
                     <span class="shrink-0 font-mono text-xs text-gray-500">{{ certificate.code }}</span>
                   </label>
@@ -334,17 +334,17 @@ const FIELD =
           } @else {
             <p class="mt-2 text-sm text-gray-500">
               {{ 'Pass the final exam of a course to earn a certificate.' | t }}
-              <a routerLink="/courses" class="font-semibold text-[#007979] hover:underline">{{ 'Browse courses' | t }}</a>
+              <a routerLink="/courses" class="font-semibold text-brand hover:underline">{{ 'Browse courses' | t }}</a>
             </p>
           }
         </section>
 
         <!-- Interests -->
         <section class="mt-4 rounded-2xl border border-gray-200 bg-white p-4" aria-labelledby="pp-interests">
-          <h2 id="pp-interests" class="text-base font-bold text-[#032D42]">{{ 'Professional interests' | t }}</h2>
+          <h2 id="pp-interests" class="text-base font-bold text-navy">{{ 'Professional interests' | t }}</h2>
           <ul class="mt-2 flex flex-wrap gap-2">
             @for (interest of model.interests; track interest; let i = $index) {
-              <li class="inline-flex items-center gap-1 rounded-full bg-gray-100 py-1 pl-3 pr-1 text-sm font-semibold text-[#032D42]">
+              <li class="inline-flex items-center gap-1 rounded-full bg-gray-100 py-1 pl-3 pr-1 text-sm font-semibold text-navy">
                 {{ interest }}
                 <button type="button" (click)="remove(model.interests, i)" [attr.aria-label]="'Remove {0}' | t: [interest]" class="flex h-6 w-6 items-center justify-center rounded-full hover:bg-white">
                   <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-[16px]">close</mat-icon>
@@ -359,7 +359,7 @@ const FIELD =
                 <input [class]="field" [(ngModel)]="interestDraft" name="interest-draft" (keydown.enter)="$event.preventDefault(); addTags('interests')"
                   [placeholder]="'Fintech, Agriculture, Education…' | t" />
               </label>
-              <button type="button" (click)="addTags('interests')" class="mt-1 shrink-0 rounded-lg border border-[#007979] px-3 text-sm font-semibold text-[#007979] hover:bg-[#E5F4F4]">{{ 'Add' | t }}</button>
+              <button type="button" (click)="addTags('interests')" class="mt-1 shrink-0 rounded-lg border border-brand px-3 text-sm font-semibold text-brand hover:bg-brand-soft">{{ 'Add' | t }}</button>
             </div>
           }
         </section>
@@ -369,7 +369,7 @@ const FIELD =
         <div class="fixed inset-x-0 z-30 border-t border-gray-200 bg-white/95 px-3 py-3 backdrop-blur" style="bottom: var(--zb-app-nav-offset, 0px)">
           <div class="mx-auto flex max-w-3xl items-center gap-3">
             <button type="button" (click)="save()" [disabled]="saving() || !dirty()"
-              class="inline-flex shrink-0 items-center gap-2 rounded-xl bg-[#007979] px-5 py-2.5 text-sm font-bold text-white transition hover:bg-[#032D42] disabled:cursor-not-allowed disabled:opacity-50">
+              class="inline-flex shrink-0 items-center gap-2 rounded-xl bg-brand px-5 py-2.5 text-sm font-bold text-white transition hover:bg-navy disabled:cursor-not-allowed disabled:opacity-50">
               <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px]">{{ saving() ? 'hourglass_top' : 'save' }}</mat-icon>
               {{ (saving() ? 'Saving…' : 'Save') | t }}
             </button>

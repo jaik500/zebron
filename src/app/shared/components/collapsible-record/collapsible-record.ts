@@ -84,9 +84,9 @@ import { MatTooltipModule } from '@angular/material/tooltip';
               class="
                 record-drag-handle
                 shrink-0
-                text-gray-400
+                text-gray-600
                 hover:bg-gray-100
-                hover:text-[#007979]
+                hover:text-brand
               "
               cdkDragHandle
               matTooltip="Drag to reorder"
@@ -125,8 +125,8 @@ import { MatTooltipModule } from '@angular/material/tooltip';
                   cursor-pointer
                   text-base
                   font-semibold
-                  text-[#032D42]
-                  hover:text-[#007979]
+                  text-navy
+                  hover:text-brand
                 "
                 role="button"
                 tabindex="0"
@@ -193,7 +193,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
                 record-icon-button
                 text-gray-500
                 hover:bg-gray-100
-                hover:text-[#007979]
+                hover:text-brand
               "
               [matMenuTriggerFor]="recordActionsMenu"
               matTooltip="More actions"
@@ -255,7 +255,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
               record-icon-button
               text-gray-500
               hover:bg-gray-100
-              hover:text-[#007979]
+              hover:text-brand
             "
             matTooltip="Expand / collapse"
             aria-label="Expand or collapse record"

@@ -25,10 +25,10 @@ const MISSING_READS = 12;
   imports: [RouterLink, MatIconModule, TranslatePipe, MarketCardComponent],
   template: `
     <div class="zb-page mt-16 py-4 sm:py-6">
-      <a routerLink="/market" class="inline-flex items-center gap-1 text-sm font-semibold text-[#007979] hover:underline">
+      <a routerLink="/market" class="inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline">
         <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-[16px] !leading-none">arrow_back</mat-icon>{{ 'Market' | t }}
       </a>
-      <h1 class="mt-2 text-2xl font-semibold text-[#032D42]">{{ 'Saved items' | t }}</h1>
+      <h1 class="mt-2 text-2xl font-semibold text-navy">{{ 'Saved items' | t }}</h1>
 
       @if (loading()) {
         <p class="mt-6 text-sm text-slate-500">{{ 'Loading…' | t }}</p>
@@ -44,16 +44,16 @@ const MISSING_READS = 12;
             @for (id of gone(); track id) {
               <li class="flex items-center justify-between gap-2 rounded-xl bg-white px-3 py-2 text-sm text-slate-600">
                 {{ 'An item that was removed or paused' | t }}
-                <button type="button" (click)="toggle(id)" class="font-semibold text-[#007979] hover:underline">{{ 'Remove' | t }}</button>
+                <button type="button" (click)="toggle(id)" class="font-semibold text-brand hover:underline">{{ 'Remove' | t }}</button>
               </li>
             }
           </ul>
         }
       } @else {
-        <div class="mt-6 rounded-2xl border border-dashed border-[#B8D1D3] bg-white p-6 text-center">
+        <div class="mt-6 rounded-2xl border border-dashed border-brand-line bg-white p-6 text-center">
           <mat-icon aria-hidden="true" class="!h-10 !w-10 !text-[40px] text-[#7FB8B9]">favorite_border</mat-icon>
           <p class="mt-2 text-sm text-slate-500">{{ 'Tap the heart on an item to keep it here.' | t }}</p>
-          <a routerLink="/market" class="mt-2 inline-block text-sm font-semibold text-[#007979] hover:underline">{{ 'Browse Market' | t }}</a>
+          <a routerLink="/market" class="mt-2 inline-block text-sm font-semibold text-brand hover:underline">{{ 'Browse Market' | t }}</a>
         </div>
       }
     </div>

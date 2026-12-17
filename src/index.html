@@ -118,6 +118,23 @@
     })();
   </script>
 
+  <!-- Dark mode and the person's color, before the first paint (no flash).
+       Keep the addresses and the rules the same as core/appearance/appearance.ts
+       (tests/unit/appearance.test.ts runs this script and compares). -->
+  <script id="zb-appearance">
+    (function () {
+      try {
+        if (!/^\/(community|market|companies|services|rewards|notifications|profile)(?=[/?#]|$)/.test(location.pathname)) return;
+        var choice = (localStorage.getItem('zebron.appearance') || '').split(':');
+        var root = document.documentElement;
+        if (choice[0] === 'dark' || (choice[0] === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)) root.classList.add('zb-dark');
+        if (/^(blue|cyan|purple|rose|orange|green|brown)$/.test(choice[1])) root.classList.add('zb-accent-' + choice[1]);
+      } catch (e) {}
+    })();
+  </script>
+  <!-- The page's own styles load later: without this the dark page starts white. -->
+  <style>html.zb-dark, html.zb-dark body { background: #0f171c; color-scheme: dark; }</style>
+
   <meta
     name="viewport"
     content="width=device-width, initial-scale=1"

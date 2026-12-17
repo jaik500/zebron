@@ -20,7 +20,7 @@ export interface InstallHelpData {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <h2 mat-dialog-title class="!flex items-center gap-2">
-      <mat-icon class="text-[#007979]" aria-hidden="true">install_mobile</mat-icon>
+      <mat-icon class="text-brand" aria-hidden="true">install_mobile</mat-icon>
       {{ 'Install {0}' | t: [data.name] }}
     </h2>
     <mat-dialog-content class="!text-sm !leading-6 !text-slate-700">

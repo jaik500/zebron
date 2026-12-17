@@ -28,11 +28,11 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FormsModule, NgTemplateOutlet, RouterLink, MatButtonModule, MatIconModule, MatProgressSpinnerModule, TranslatePipe],
   template: `
-    <div class="min-h-screen bg-[#F7FAFA] pt-16">
-      <header class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">
+    <div class="min-h-screen bg-canvas pt-16">
+      <header class="bg-gradient-to-r from-brand via-brand-via to-brand-end text-white">
         <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-x-4 gap-y-2 px-2 py-2.5 sm:px-6 lg:px-8">
           <nav class="flex shrink-0 items-center gap-1 text-sm max-md:flex-1" aria-label="Breadcrumb">
-            <a routerLink="/community" class="text-white/80 hover:text-white hover:underline">{{ 'RondConnect' | t }}</a>
+            <a routerLink="/community" class="text-white hover:text-white hover:underline">{{ 'RondConnect' | t }}</a>
             <mat-icon aria-hidden="true" class="!h-4 !w-4 shrink-0 !text-base !leading-none text-white/60">chevron_right</mat-icon>
             <h1 class="text-base font-semibold" aria-current="page">{{ 'Communities' | t }}</h1>
           </nav>
@@ -40,7 +40,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
             <!-- Phones: an icon at the top right, beside the breadcrumb. -->
             <button
               type="button"
-              class="inline-flex h-9 shrink-0 items-center justify-center gap-1 rounded-full bg-white text-sm font-semibold text-[#007979] hover:bg-teal-50 max-sm:w-9 sm:px-3 md:order-last"
+              class="inline-flex h-9 shrink-0 items-center justify-center gap-1 rounded-full bg-white text-sm font-semibold text-brand hover:bg-teal-50 max-sm:w-9 sm:px-3 md:order-last"
               [attr.aria-label]="'New community' | t"
               [title]="'New community' | t"
               (click)="create()"
@@ -52,7 +52,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
           <label class="relative min-w-0 flex-1 basis-56">
             <span class="sr-only">{{ 'Search communities' | t }}</span>
             <mat-icon aria-hidden="true" class="pointer-events-none absolute left-2.5 top-1/2 !h-5 !w-5 -translate-y-1/2 !text-[20px] text-slate-400">search</mat-icon>
-            <input type="search" class="h-9 w-full rounded-full border-0 bg-white pl-9 pr-3 text-sm text-[#032D42] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-white/70"
+            <input type="search" class="h-9 w-full rounded-full border-0 bg-white pl-9 pr-3 text-sm text-navy placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-white/70"
               [placeholder]="'Search communities' | t" [ngModel]="search()" (ngModelChange)="search.set($event)" />
           </label>
         </div>
@@ -63,14 +63,14 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
           <div class="flex justify-center py-16"><mat-spinner diameter="36" /></div>
         } @else {
           @if (isAdmin && groups().length < 6) {
-            <div class="mb-4 flex flex-wrap items-center gap-3 rounded-2xl border border-dashed border-[#9fd3d3] bg-white px-4 py-3 text-sm text-[#32505A]">
+            <div class="mb-4 flex flex-wrap items-center gap-3 rounded-2xl border border-dashed border-brand-line bg-white px-4 py-3 text-sm text-ink">
               <span class="flex-1">{{ 'Start with the suggested communities: Cameroon Entrepreneurs, Cameroon Software Developers, Women in Technology Cameroon, Douala Business Network, Cameroon Job Seekers and African Freelancers.' | t }}</span>
               <button mat-stroked-button type="button" [disabled]="seeding()" (click)="seed()">{{ 'Add them' | t }}</button>
             </div>
           }
 
           @if (mine().length) {
-            <h2 class="mb-2 text-sm font-semibold uppercase tracking-wide text-[#5C7780]">{{ 'Your communities' | t }}</h2>
+            <h2 class="mb-2 text-sm font-semibold uppercase tracking-wide text-ink-faint">{{ 'Your communities' | t }}</h2>
             <ul class="mb-5 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
               @for (group of mine(); track group.id) {
                 <ng-container *ngTemplateOutlet="card; context: { $implicit: group }" />
@@ -78,7 +78,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
             </ul>
           }
 
-          <h2 class="mb-2 text-sm font-semibold uppercase tracking-wide text-[#5C7780]">{{ (mine().length ? 'Discover' : 'All communities') | t }}</h2>
+          <h2 class="mb-2 text-sm font-semibold uppercase tracking-wide text-ink-faint">{{ (mine().length ? 'Discover' : 'All communities') | t }}</h2>
           @if (others().length) {
             <ul class="grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
               @for (group of others(); track group.id) {
@@ -86,7 +86,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
               }
             </ul>
           } @else {
-            <p class="rounded-2xl border border-[#D6E6E7] bg-white px-4 py-8 text-center text-sm text-slate-600">
+            <p class="rounded-2xl border border-brand-line-soft bg-white px-4 py-8 text-center text-sm text-slate-600">
               {{ (search() ? 'No community matches your search.' : 'No communities yet.') | t }}
             </p>
           }
@@ -95,10 +95,10 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
     </div>
 
     <ng-template #card let-group>
-      <li class="relative flex items-center gap-3 rounded-xl border border-[#D6E6E7] bg-white px-3 py-2.5 transition hover:border-[#9fd3d3] hover:shadow-sm">
-        <span aria-hidden="true" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#E5F4F4] text-sm font-bold text-[#007979]">{{ initials(group.name) }}</span>
+      <li class="relative flex items-center gap-3 rounded-xl border border-brand-line-soft bg-white px-3 py-2.5 transition hover:border-brand-line hover:shadow-sm">
+        <span aria-hidden="true" class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-sm font-bold text-brand">{{ initials(group.name) }}</span>
         <div class="min-w-0 flex-1">
-          <a class="block truncate text-[15px] font-semibold leading-snug text-[#032D42] after:absolute after:inset-0 after:rounded-xl after:content-['']" [routerLink]="['/community/communities', group.id]">{{ group.name }}</a>
+          <a class="block truncate text-[15px] font-semibold leading-snug text-navy after:absolute after:inset-0 after:rounded-xl after:content-['']" [routerLink]="['/community/communities', group.id]">{{ group.name }}</a>
           <p class="flex items-center gap-1 truncate text-xs text-slate-500">
             @if (group.visibility === 'approval') {
               <mat-icon class="!h-3.5 !w-3.5 shrink-0 !text-[14px] text-amber-700" [attr.aria-label]="'Approval to join' | t">lock</mat-icon>
@@ -109,7 +109,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
             }
           </p>
           @if (group.description) {
-            <p class="mt-0.5 line-clamp-2 text-[13px] leading-snug text-[#32505A]">{{ group.description }}</p>
+            <p class="mt-0.5 line-clamp-2 text-[13px] leading-snug text-ink">{{ group.description }}</p>
           }
         </div>
         @switch (statusOf(group.id)) {
@@ -123,7 +123,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
             @if (group.active) {
               <button
                 type="button"
-                class="relative z-10 h-8 shrink-0 rounded-full bg-[#007979] px-3 text-xs font-semibold text-white hover:bg-[#006b6b] disabled:opacity-60"
+                class="relative z-10 h-8 shrink-0 rounded-full bg-brand px-3 text-xs font-semibold text-white hover:bg-brand-dark disabled:opacity-60"
                 [disabled]="busy() === group.id"
                 (click)="join(group)"
               >

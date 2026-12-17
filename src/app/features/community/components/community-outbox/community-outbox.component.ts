@@ -42,7 +42,7 @@ import { plainPostText } from '../../post-text';
         }
         <div class="mt-3 flex justify-end gap-2">
           @if (item.post.failed) {
-            <button type="button" class="rounded-full px-3 py-1.5 text-sm font-semibold text-[#087F80] hover:bg-teal-50" (click)="outbox.retry(item.post.id)">
+            <button type="button" class="rounded-full px-3 py-1.5 text-sm font-semibold text-brand hover:bg-teal-50" (click)="outbox.retry(item.post.id)">
               {{ 'Try again' | t }}
             </button>
           }

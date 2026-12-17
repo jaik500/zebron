@@ -61,7 +61,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
       <!-- Home on RondConnect, signed in: For you (ranked for the member,
            for-you-ranking.ts) or Latest (newest first). -->
       @if (showHomeTabs()) {
-        <div role="tablist" [attr.aria-label]="'Home feed' | t" class="flex gap-1 rounded-full bg-[#E5F4F4] p-1 text-sm font-semibold">
+        <div role="tablist" [attr.aria-label]="'Home feed' | t" class="flex gap-1 rounded-full bg-brand-soft p-1 text-sm font-semibold">
           @for (tab of homeTabs; track tab.value) {
             <button
               type="button"
@@ -69,7 +69,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
               [attr.aria-selected]="store.homeView() === tab.value"
               (click)="store.setHomeView(tab.value)"
               class="flex-1 rounded-full px-3 py-1.5 transition"
-              [class]="store.homeView() === tab.value ? 'bg-white text-[#032D42] shadow-sm' : 'text-slate-600 hover:text-[#032D42]'"
+              [class]="store.homeView() === tab.value ? 'bg-white text-navy shadow-sm' : 'text-slate-600 hover:text-navy'"
             >
               {{ tab.label | t }}
             </button>
@@ -80,7 +80,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
       <!-- What the member hid from Home (feed-hidden.ts): tap one to show it again. -->
       @if (hiddenCount() > 0) {
         <div class="-mt-2 flex justify-end px-2">
-          <button type="button" data-testid="feed-hidden" [matMenuTriggerFor]="hiddenMenu" class="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-[#032D42]">
+          <button type="button" data-testid="feed-hidden" [matMenuTriggerFor]="hiddenMenu" class="inline-flex items-center gap-1 text-xs font-medium text-slate-500 hover:text-navy">
             <mat-icon class="!h-4 !w-4 !text-base">visibility_off</mat-icon>
             {{ 'Hidden ({count})' | t: { count: hiddenCount() } }}
           </button>
@@ -110,7 +110,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
       @if (store.refreshing()) {
         <div
           class="pointer-events-none absolute left-1/2 top-1 z-10 flex -translate-x-1/2 items-center gap-1.5
-                 rounded-full border border-[#D6E6E7] bg-white/95 px-3 py-1 shadow-sm"
+                 rounded-full border border-brand-line-soft bg-white/95 px-3 py-1 shadow-sm"
           role="status"
         >
           <mat-spinner diameter="14" />
@@ -220,12 +220,12 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
               class="mb-4 flex h-16 w-16
                      items-center justify-center
                      rounded-full
-                     bg-[#087F80]/10"
+                     bg-brand/10"
             >
               <mat-icon
                 class="!h-8 !w-8
                        !text-[32px]
-                       !text-[#087F80]"
+                       !text-brand"
               >
                 forum
               </mat-icon>

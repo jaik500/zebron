@@ -37,7 +37,7 @@ export const PUBLIC_SITE = 'https://zebron.org';
         <button
           type="button"
           [matMenuTriggerFor]="shareMenu"
-          class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-700 hover:border-[#007979] hover:text-[#007979]"
+          class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-700 hover:border-brand hover:text-brand"
         >
           <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">share</mat-icon>
           {{ label() | t }}
@@ -47,7 +47,7 @@ export const PUBLIC_SITE = 'https://zebron.org';
         <button
           type="button"
           [matMenuTriggerFor]="shareMenu"
-          class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-white/90 hover:bg-white/15 hover:text-white focus:outline-none focus:ring-2 focus:ring-white/50"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-white/90 hover:bg-always-white/15 hover:text-white focus:outline-none focus:ring-2 focus:ring-white/50"
           [attr.aria-label]="label() | t"
           [title]="label() | t"
         >
@@ -58,7 +58,7 @@ export const PUBLIC_SITE = 'https://zebron.org';
         <button
           type="button"
           [matMenuTriggerFor]="shareMenu"
-          class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-[#007979]"
+          class="inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-brand"
           [attr.aria-label]="label() | t"
           [title]="label() | t"
         >

@@ -22,7 +22,7 @@ import { TextEdit, toggleList, toggleMark } from './text-format';
         <!-- mousedown is stopped so the text box keeps its selection (and the phone its keyboard). -->
         <button
           type="button"
-          class="flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 transition hover:bg-[#E5F4F4] hover:text-[#087F80] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[#087F80]"
+          class="flex h-9 w-9 items-center justify-center rounded-lg text-slate-600 transition hover:bg-brand-soft hover:text-brand focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
           [attr.aria-label]="tool.label | t"
           [attr.title]="(tool.label | t) + (tool.key ? ' (Ctrl+' + tool.key.toUpperCase() + ')' : '')"
           (mousedown)="$event.preventDefault()"

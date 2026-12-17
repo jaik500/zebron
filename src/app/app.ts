@@ -34,6 +34,7 @@ import { PushNotificationService } from './features/notifications/push-notificat
 import { RewardsService } from './features/rewards/rewards.service';
 import { ZEBRON_ENVIRONMENT } from './core/environment/environments';
 import { SeoService } from './core/services/seo.service';
+import { AppearanceService } from './core/appearance/appearance.service';
 import { resetZoomWhenIdle } from './core/services/idle-zoom-reset';
 import { ChatCallPanelComponent } from './features/community/chat/components/chat-call-panel/chat-call-panel.component';
 
@@ -140,7 +141,7 @@ import { isKidsRoute } from './features/kids/kids-games';
   styles: [`
     .zb-nav-progress {
       position: fixed; top: 0; left: 0; z-index: 1100; height: 3px; width: 0;
-      background: #007979; pointer-events: none;
+      background: var(--border-color-brand); pointer-events: none;
       animation: zb-nav-progress 8s cubic-bezier(0.1, 0.7, 0.3, 1) 150ms both;
     }
     @keyframes zb-nav-progress { from { width: 0; } 10% { width: 30%; } to { width: 90%; } }
@@ -166,6 +167,7 @@ export class App {
   /** Rewards: keeps an invitation link (?ref=) until sign-up and marks members' active days. */
   private readonly rewards = inject(RewardsService);
   private readonly branding = inject(OrganizationBrandingService);
+  private readonly appearance = inject(AppearanceService);
 
   /**
    * Controls whether the global header is displayed.
@@ -233,6 +235,9 @@ export class App {
         takeUntilDestroyed(this.destroyRef),
       )
       .subscribe((event) => {
+        // Dark mode and the person's color, on the pages that follow them.
+        this.appearance.setPage(event.urlAfterRedirects);
+
         this.showHeader.set(
           !this.isHomeRoute(event.urlAfterRedirects),
         );

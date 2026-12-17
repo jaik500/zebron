@@ -28,12 +28,12 @@ import {
   imports: [FormsModule, MatButtonModule, MatDialogModule, MatIconModule, MatRadioModule],
   template: `
     <h2 mat-dialog-title class="!flex items-center gap-2">
-      <mat-icon class="text-[#007979]" aria-hidden="true">shield_person</mat-icon>
+      <mat-icon class="text-brand" aria-hidden="true">shield_person</mat-icon>
       Message settings
     </h2>
     <mat-dialog-content class="!pt-1">
       @if (organizationMode(); as mode) {
-        <section class="mb-4 rounded-lg border border-[#007979]/25 bg-[#F3FAFA] p-3" aria-labelledby="org-mode-label">
+        <section class="mb-4 rounded-lg border border-brand/25 bg-brand-faint p-3" aria-labelledby="org-mode-label">
           <p id="org-mode-label" class="text-sm font-semibold text-slate-800">Organization messages (administrators)</p>
           <p class="text-xs text-slate-500">Who can start chats with other members of this organization.</p>
           <mat-radio-group

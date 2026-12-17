@@ -81,13 +81,13 @@ export class ConnectButtonComponent {
     switch (this.look()) {
       case 'header':
         return 'h-9 min-w-9 rounded-lg px-2 text-sm shadow-sm sm:px-4 focus-visible:ring-white/40 ' +
-          (strong ? 'bg-[#7CC242] text-[#032D42] hover:bg-[#8ED957]' : 'border border-white/50 bg-white/10 text-white hover:bg-white/20');
+          (strong ? 'bg-[#7CC242] text-always-navy hover:bg-[#8ED957]' : 'border border-white/50 bg-always-white/5 text-white hover:bg-always-white/20');
       case 'row':
-        return 'h-9 min-w-9 rounded-xl px-2 text-sm sm:px-3 focus-visible:ring-[#007979] ' +
-          (strong ? 'bg-[#032D42] text-white hover:bg-[#04425f]' : 'border border-[#B8D1D3] text-[#007979] hover:bg-[#E5F4F4]');
+        return 'h-9 min-w-9 rounded-xl px-2 text-sm sm:px-3 focus-visible:ring-brand ' +
+          (strong ? 'bg-navy text-white hover:bg-navy-light' : 'border border-brand-line text-brand hover:bg-brand-soft');
       default:
-        return 'h-10 w-full rounded-xl px-3 text-sm focus-visible:ring-[#007979] ' +
-          (strong ? 'bg-[#032D42] text-white hover:bg-[#04425f]' : 'border border-[#B8D1D3] text-[#007979] hover:bg-[#E5F4F4]');
+        return 'h-10 w-full rounded-xl px-3 text-sm focus-visible:ring-brand ' +
+          (strong ? 'bg-navy text-white hover:bg-navy-light' : 'border border-brand-line text-brand hover:bg-brand-soft');
     }
   }
 

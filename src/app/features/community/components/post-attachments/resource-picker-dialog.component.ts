@@ -36,7 +36,7 @@ export interface ResourcePickerData {
   imports: [FormsModule, MatDialogModule, MatButtonModule, MatIconModule],
   template: `
     <h2 mat-dialog-title class="!flex items-center gap-2">
-      <mat-icon class="text-[#087F80]" aria-hidden="true">link</mat-icon>
+      <mat-icon class="text-brand" aria-hidden="true">link</mat-icon>
       Share a resource
     </h2>
 
@@ -68,7 +68,7 @@ export interface ResourcePickerData {
               [(ngModel)]="linkUrl"
               (blur)="suggestTitle()"
               placeholder="https://example.com/article"
-              class="mt-1 h-10 w-full rounded-lg border border-slate-300 px-3 outline-none focus:border-[#087F80] focus:ring-2 focus:ring-[#087F80]/20"
+              class="mt-1 h-10 w-full rounded-lg border border-slate-300 px-3 outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
             />
             @if (linkUrl().trim() && !normalizedLink()) {
               <span class="mt-1 block text-xs text-rose-700">Enter a full https web address.</span>
@@ -80,7 +80,7 @@ export interface ResourcePickerData {
               [(ngModel)]="linkTitle"
               [maxlength]="titleMax"
               placeholder="What is it?"
-              class="mt-1 h-10 w-full rounded-lg border border-slate-300 px-3 outline-none focus:border-[#087F80] focus:ring-2 focus:ring-[#087F80]/20"
+              class="mt-1 h-10 w-full rounded-lg border border-slate-300 px-3 outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
             />
           </label>
           <label class="block text-sm">
@@ -89,7 +89,7 @@ export interface ResourcePickerData {
               [(ngModel)]="linkDescription"
               [maxlength]="descriptionMax"
               rows="3"
-              class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-[#087F80] focus:ring-2 focus:ring-[#087F80]/20"
+              class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
             ></textarea>
           </label>
         </div>
@@ -101,7 +101,7 @@ export interface ResourcePickerData {
             type="search"
             [(ngModel)]="search"
             [placeholder]="tab() === 'resource' ? 'Search resources' : 'Search courses'"
-            class="h-10 w-full rounded-lg border border-slate-300 pl-9 pr-3 text-sm outline-none focus:border-[#087F80] focus:ring-2 focus:ring-[#087F80]/20"
+            class="h-10 w-full rounded-lg border border-slate-300 pl-9 pr-3 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
           />
         </label>
 
@@ -120,10 +120,10 @@ export interface ResourcePickerData {
                   (click)="selectedKey.set(item.key)"
                   (dblclick)="selectedKey.set(item.key); confirm()"
                   [class]="selectedKey() === item.key
-                    ? 'flex w-full items-start gap-2 bg-[#E5F4F4] px-3 py-2 text-left'
+                    ? 'flex w-full items-start gap-2 bg-brand-soft px-3 py-2 text-left'
                     : 'flex w-full items-start gap-2 px-3 py-2 text-left hover:bg-slate-50'"
                 >
-                  <mat-icon class="mt-0.5 !h-5 !w-5 shrink-0 !text-[20px]" [class.text-[#087F80]]="selectedKey() === item.key" [class.text-slate-300]="selectedKey() !== item.key" aria-hidden="true">
+                  <mat-icon class="mt-0.5 !h-5 !w-5 shrink-0 !text-[20px]" [class.text-brand]="selectedKey() === item.key" [class.text-slate-300]="selectedKey() !== item.key" aria-hidden="true">
                     {{ selectedKey() === item.key ? 'radio_button_checked' : 'radio_button_unchecked' }}
                   </mat-icon>
                   <span class="min-w-0">

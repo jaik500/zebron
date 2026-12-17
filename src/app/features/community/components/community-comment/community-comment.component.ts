@@ -256,7 +256,7 @@ import { CommunityModerationService } from '../../services/community-moderation.
               mat-button
               type="button"
               class="zb-comment-action !min-w-0"
-              [class.!text-[#007979]]="hasCurrentUserReaction()"
+              [class.!text-brand]="hasCurrentUserReaction()"
               [disabled]="commentStore.deleting()"
               (click)="onReactionClick()"
               [attr.aria-pressed]="hasCurrentUserReaction()"
@@ -475,7 +475,7 @@ import { CommunityModerationService } from '../../services/community-moderation.
       @if (replies().length > 0) {
 
         <div
-          class="mt-1.5 space-y-1.5 border-l-2 border-[#007979]/20 pl-1.5 sm:mt-2 sm:space-y-2 sm:pl-3"
+          class="mt-1.5 space-y-1.5 border-l-2 border-brand/20 pl-1.5 sm:mt-2 sm:space-y-2 sm:pl-3"
         >
 
           @for (

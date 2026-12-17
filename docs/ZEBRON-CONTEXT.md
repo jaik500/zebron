@@ -4,7 +4,7 @@ Give this file to an AI assistant (or a new developer) at the start of any
 work on Zebron. It explains what Zebron is, how it is built, where things
 live, the rules every change follows, and how we work together.
 
-- **Last updated:** 14 December 2026 (guide edition 323)
+- **Last updated:** 17 December 2026 (guide edition 330)
 - **Also in the Knowledge Center** as "Zebron platform overview for the team" (support and developers), and introduced on the Internal Blog in "How Zebron works: one page for the whole team" (`scripts/seed-blog-zebron-context.mjs`).
 - **Keep it current:** when a change makes anything here wrong (a new
   application, folder, collection, function, rule or way of working), update
@@ -82,7 +82,8 @@ src/
                             coding-lab, community, knowledge, blog, jobs, careers, live,
                             training-groups, support, dashboards, resources, home, auth, ...
     shared/                 shared components, dashboards engine, polls, directives
-  styles/                   global SCSS (_zebron-material.scss, _new-input-fields.scss)
+  styles/                   global SCSS (_zebron-material.scss, _new-input-fields.scss,
+                            _appearance*.scss: dark mode and colors)
 public/                     static files served as-is (coding-lab workers and sandbox, images)
 functions/src/              all Cloud Functions (index.ts exports them)
 tests/
@@ -456,8 +457,22 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
   `inject()`, OnPush, native control flow, class/style bindings (no
   ngClass/ngStyle), no `@HostBinding`/`@HostListener`, AXE and WCAG AA.
 - Pages sit under the fixed global header (`mt-16`). Page headers use the
-  Zebron gradient `bg-gradient-to-r from-[#007979] via-[#00706f]
-  to-[#2a835f]`. Brand teal: `#007979`.
+  Zebron gradient `bg-gradient-to-r from-brand via-brand-via to-brand-end`.
+- **Colors on new pages: named colors, never fixed ones.** Write `text-brand`,
+  `bg-brand`, `bg-brand-soft`, `border-brand-line`, `text-navy`, `bg-canvas`,
+  not `text-[#007979]`, so dark mode, a person's color and an organization's
+  color work (names and light values: `src/styles/_appearance-tokens.scss`;
+  dark and color values: `src/styles/_appearance.scss`). Tailwind's grays,
+  `bg-white` and status colors change by themselves; `text-white` doesn't. White
+  or navy that must not change (photos, colored bands, amber badges):
+  `always-white`, `always-navy`. Component styles: `var(--text-color-brand)`.
+  Only areas in `CONVERTED_PATHS` (`core/appearance/appearance.ts`, and the
+  same list in `src/index.html`) follow the choice: RondConnect, Market,
+  Companies, Services, Rewards, Notifications, Profile. Other pages are fully
+  light; older ones still have fixed colors. To convert an area:
+  `node scripts/convert-colors.mjs <folder>`, then the steps in the
+  `dev-dark-mode` article (order: `docs/DARK-MODE-PLAN.md`). A converted page
+  may open only converted dialogs and shared parts.
 - Tailwind 4 only generates classes that appear literally in source: write
   full class names, never build them from strings. Angular class bindings
   can't contain `[` or `#` (`[class.text-[#164E55]]` breaks); use

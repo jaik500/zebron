@@ -150,7 +150,7 @@ export const NAV_BAR_HIDE_MS = 5000;
             <span class="flex w-full items-center gap-2">
               <span>{{ messagesItem.label | t }}</span>
               @if (messagesBadge) {
-                <span class="ml-auto rounded-full bg-[#D92D20] px-1.5 text-xs font-semibold leading-5 text-white">{{ messagesBadge }}</span>
+                <span class="ml-auto rounded-full bg-red-600 px-1.5 text-xs font-semibold leading-5 text-white">{{ messagesBadge }}</span>
               }
             </span>
           </a>
@@ -168,7 +168,7 @@ export const NAV_BAR_HIDE_MS = 5000;
             <mat-icon aria-hidden="true">{{ current?.icon ?? 'view_agenda' }}</mat-icon>
             <span class="flex w-full items-center gap-2">
               <span>{{ (view.heading ?? 'View') | t }}</span>
-              <span class="ml-auto font-semibold text-[#007979]">{{ (current?.label ?? '') | t }}</span>
+              <span class="ml-auto font-semibold text-brand">{{ (current?.label ?? '') | t }}</span>
               <mat-icon aria-hidden="true" class="!m-0 text-gray-500">{{ viewOpen() ? 'expand_less' : 'expand_more' }}</mat-icon>
             </span>
           </button>
@@ -178,10 +178,10 @@ export const NAV_BAR_HIDE_MS = 5000;
                 @let chosen = view.value() === option.value;
                 <button mat-menu-item type="button" class="!pl-14" role="menuitemradio" [attr.aria-checked]="chosen" (click)="view.select(option.value)">
                   <span class="flex w-full items-center gap-2">
-                    <mat-icon aria-hidden="true" class="!m-0 !h-5 !w-5 !text-[20px]" [class]="chosen ? '!text-[#007979]' : 'text-gray-500'">{{ option.icon }}</mat-icon>
-                    <span class="min-w-0 flex-1" [class]="chosen ? 'font-semibold text-[#007979]' : 'text-gray-900'">{{ option.label | t }}</span>
+                    <mat-icon aria-hidden="true" class="!m-0 !h-5 !w-5 !text-[20px]" [class]="chosen ? '!text-brand' : 'text-gray-500'">{{ option.icon }}</mat-icon>
+                    <span class="min-w-0 flex-1" [class]="chosen ? 'font-semibold text-brand' : 'text-gray-900'">{{ option.label | t }}</span>
                     @if (chosen) {
-                      <mat-icon aria-hidden="true" class="!m-0 !text-[#007979]">check</mat-icon>
+                      <mat-icon aria-hidden="true" class="!m-0 !text-brand">check</mat-icon>
                     }
                   </span>
                 </button>
@@ -210,7 +210,7 @@ export const NAV_BAR_HIDE_MS = 5000;
           <mat-icon aria-hidden="true">public</mat-icon>
           <span class="flex w-full items-center gap-2">
             <span>{{ 'Country' | t }}</span>
-            <span class="ml-auto whitespace-nowrap font-semibold text-[#007979]">{{ countryName(country.country()) }}</span>
+            <span class="ml-auto whitespace-nowrap font-semibold text-brand">{{ countryName(country.country()) }}</span>
             <mat-icon aria-hidden="true" class="!m-0 text-gray-500">{{ countryOpen() ? 'expand_less' : 'expand_more' }}</mat-icon>
           </span>
         </button>
@@ -220,9 +220,9 @@ export const NAV_BAR_HIDE_MS = 5000;
               @let selected = item.code === country.country();
               <button mat-menu-item type="button" class="!pl-14" [attr.aria-current]="selected ? 'true' : null" (click)="chooseCountry(item.code)">
                 <span class="flex w-full items-center gap-2">
-                  <span class="min-w-0 flex-1" [class]="selected ? 'font-semibold text-[#007979]' : 'text-gray-900'">{{ countryName(item.code) }}</span>
+                  <span class="min-w-0 flex-1" [class]="selected ? 'font-semibold text-brand' : 'text-gray-900'">{{ countryName(item.code) }}</span>
                   @if (selected) {
-                    <mat-icon aria-hidden="true" class="!m-0 !text-[#007979]">check</mat-icon>
+                    <mat-icon aria-hidden="true" class="!m-0 !text-brand">check</mat-icon>
                   }
                 </span>
               </button>
@@ -239,7 +239,7 @@ export const NAV_BAR_HIDE_MS = 5000;
           <mat-icon aria-hidden="true">translate</mat-icon>
           <span class="flex w-full items-center gap-2">
             <span>{{ 'Language' | t }}</span>
-            <span class="ml-auto font-semibold text-[#007979]">{{ localization.currentLanguage().nativeName }}</span>
+            <span class="ml-auto font-semibold text-brand">{{ localization.currentLanguage().nativeName }}</span>
             <mat-icon aria-hidden="true" class="!m-0 text-gray-500">{{ languageOpen() ? 'expand_less' : 'expand_more' }}</mat-icon>
           </span>
         </button>
@@ -249,11 +249,11 @@ export const NAV_BAR_HIDE_MS = 5000;
               @let selected = language.code === localization.language();
               <button mat-menu-item type="button" class="!pl-14" [disabled]="!language.enabled" [attr.aria-current]="selected ? 'true' : null" (click)="chooseLanguage(language.code)">
                 <span class="flex w-full items-center gap-2">
-                  <span class="min-w-0 flex-1" [class]="selected ? 'font-semibold text-[#007979]' : 'text-gray-900'">{{ language.nativeName }}</span>
+                  <span class="min-w-0 flex-1" [class]="selected ? 'font-semibold text-brand' : 'text-gray-900'">{{ language.nativeName }}</span>
                   @if (!language.enabled) {
                     <span class="rounded-full bg-gray-200 px-2 py-0.5 text-[11px] font-semibold text-gray-500">{{ 'Soon' | t }}</span>
                   } @else if (selected) {
-                    <mat-icon aria-hidden="true" class="!m-0 !text-[#007979]">check</mat-icon>
+                    <mat-icon aria-hidden="true" class="!m-0 !text-brand">check</mat-icon>
                   }
                 </span>
               </button>
@@ -305,6 +305,13 @@ export const NAV_BAR_HIDE_MS = 5000;
     @media (prefers-reduced-transparency: reduce) {
       .zb-app-nav { background: rgb(232 244 244 / 0.96); }
     }
+    /* Dark mode: dark glass, nearly solid so the labels stay readable over photos. */
+    :host-context(html.zb-dark) .zb-app-nav {
+      color: #d5e0e4;
+      background: rgb(24 35 41 / 0.88);
+      border-top-color: #2c3b44;
+    }
+    :host-context(html.zb-dark) .zb-app-nav__button { text-shadow: none; }
     .zb-app-nav--hidden {
       transform: translateY(100%);
       pointer-events: none;
@@ -316,20 +323,20 @@ export const NAV_BAR_HIDE_MS = 5000;
     }
     .zb-app-nav__button .mat-icon { height: 26px; width: 26px; font-size: 26px; }
     .zb-app-nav__label { font-size: 11px; font-weight: 600; line-height: 1; }
-    .zb-app-nav__pill { display: inline-flex; align-items: center; justify-content: center; padding: 1px 14px; border-radius: 9999px; background: rgb(0 121 121 / 0.16); }
-    .zb-app-nav__button--home { color: #007979; }
-    .zb-app-nav__button:active:not(:disabled) { background: rgb(0 121 121 / 0.12); }
+    .zb-app-nav__pill { display: inline-flex; align-items: center; justify-content: center; padding: 1px 14px; border-radius: 9999px; background: color-mix(in srgb, var(--border-color-brand) 16%, transparent); }
+    .zb-app-nav__button--home { color: var(--text-color-brand); }
+    .zb-app-nav__button:active:not(:disabled) { background: color-mix(in srgb, var(--border-color-brand) 12%, transparent); }
     .zb-app-nav__button:disabled { opacity: 0.35; }
     /* Network bar: six buttons share the width (360 px phones included). */
     .zb-app-nav--network .zb-app-nav__button { flex: 1 1 0; min-width: 0; padding: 0; }
     .zb-app-nav--network .zb-app-nav__label { font-size: 10px; letter-spacing: -0.2px; white-space: nowrap; }
     .zb-app-nav__icon { position: relative; display: inline-flex; align-items: center; justify-content: center; padding: 1px 10px; border-radius: 9999px; }
-    .zb-app-nav__button--active { color: #007979; }
+    .zb-app-nav__button--active { color: var(--text-color-brand); }
     .zb-app-nav__badge {
       position: absolute; top: -3px; right: 2px; min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9999px;
       background: #be123c; color: #fff; font-size: 10px; font-weight: 700; line-height: 17px; text-align: center; text-shadow: none;
     }
-    .zb-app-nav__button:focus-visible { outline: 2px solid #007979; outline-offset: -2px; }
+    .zb-app-nav__button:focus-visible { outline: 2px solid var(--border-color-brand); outline-offset: -2px; }
   `,
 })
 export class AppNavBarComponent {

@@ -1,0 +1,443 @@
+// ============================================================
+// DARK MODE AND COLOR: values of the named colors
+// (names and light values: _appearance-tokens.scss)
+//
+// Classes on <html>, set before the first paint by src/index.html and kept
+// current by AppearanceService, only on converted pages:
+//
+//   zb-dark              dark mode
+//   zb-accent-<key>      the person's color (none for Zebron teal)
+//
+// zb-org-theme (organization pages, _organization-theme.scss) sets the same
+// color names from the organization's color. It is never together with the
+// two above: organization pages aren't converted yet.
+//
+// Unlayered on purpose: it wins over Tailwind's theme layer.
+// ============================================================
+
+@use 'sass:list';
+
+// ---------- The person's color ----------
+// The same colors as organizations (ACCENT_PRESETS, organization-branding.ts;
+// tests/unit/appearance.test.ts keeps them equal and checks the contrast).
+//   base, dark, end: as there. text: links and icons on light pages, readable
+//   on tinted boxes too. light: links and icons in dark mode.
+$accents: (
+  'teal': (#007979, #00706f, #2a835f, #007979, #5cc9c1),
+  'blue': (#1d4ed8, #1e40af, #1e3a8a, #1d4ed8, #93b4fd),
+  'cyan': (#0e7490, #155e75, #164e63, #0e7490, #67d0e6),
+  'purple': (#7e22ce, #6b21a8, #581c87, #7e22ce, #d0a5fb),
+  'rose': (#be123c, #9f1239, #881337, #be123c, #fda0b0),
+  'orange': (#c2410c, #9a3412, #7c2d12, #9a3412, #fdb17a),
+  'green': (#15803d, #166534, #14532d, #166534, #7ddc9f),
+  'brown': (#8b4513, #6b3f1d, #4a2a12, #8b4513, #e0b088),
+);
+
+@each $key, $shades in $accents {
+  html.zb-accent-#{$key} {
+    --zb-accent: #{list.nth($shades, 1)};
+    --zb-accent-dark: #{list.nth($shades, 2)};
+    --zb-accent-end: #{list.nth($shades, 3)};
+    --zb-accent-text: #{list.nth($shades, 4)};
+    --zb-accent-light: #{list.nth($shades, 5)};
+  }
+}
+
+html.zb-org-theme,
+html[class*='zb-accent-'] {
+  --color-brand: var(--zb-accent);
+  --text-color-brand: var(--zb-accent-text, var(--zb-accent));
+  --border-color-brand: var(--zb-accent);
+  --ring-color-brand: var(--zb-accent);
+  --accent-color-brand: var(--zb-accent);
+  --color-brand-dark: var(--zb-accent-dark);
+  --text-color-brand-dark: var(--zb-accent-dark);
+  --color-brand-via: var(--zb-accent-dark);
+  --color-brand-end: var(--zb-accent-end);
+  --text-color-brand-end: var(--zb-accent-dark);
+  --color-brand-soft: color-mix(in oklab, var(--zb-accent) 10%, white);
+  --color-brand-faint: color-mix(in oklab, var(--zb-accent) 5%, white);
+  --color-brand-line: color-mix(in oklab, var(--zb-accent) 28%, white);
+  --color-brand-line-soft: color-mix(in oklab, var(--zb-accent) 16%, white);
+}
+
+html[class*='zb-accent-'] {
+  --color-canvas: color-mix(in oklab, var(--zb-accent) 4%, #f8fafb);
+
+  // Tailwind's own teal, on pages that use it for the brand.
+  --text-color-teal-600: var(--zb-accent-text);
+  --text-color-teal-700: var(--zb-accent-text);
+  --text-color-teal-800: var(--zb-accent-dark);
+  --text-color-teal-900: var(--zb-accent-dark);
+  --color-teal-600: var(--zb-accent);
+  --color-teal-700: var(--zb-accent);
+  --color-teal-800: var(--zb-accent-dark);
+  --background-color-teal-50: var(--color-brand-soft);
+  --background-color-teal-100: color-mix(in oklab, var(--zb-accent) 16%, white);
+  --border-color-teal-100: var(--color-brand-line-soft);
+  --border-color-teal-200: var(--color-brand-line);
+  --border-color-teal-300: var(--color-brand-line);
+  --ring-color-teal-100: var(--color-brand-line-soft);
+  --ring-color-teal-200: var(--color-brand-line);
+  --ring-color-teal-300: var(--color-brand-line);
+}
+
+// Angular Material follows the color (buttons, fields, checkboxes, tabs).
+html:root[class*='zb-accent-'] {
+  --mat-sys-primary: var(--zb-accent);
+  --mat-sys-surface-tint: var(--zb-accent);
+  --mat-sys-primary-container: var(--color-brand-soft);
+  --mat-sys-on-primary-container: var(--zb-accent-end);
+  --mat-option-selected-state-layer-color: var(--color-brand-soft);
+  --mat-option-selected-state-label-text-color: var(--zb-accent-dark);
+  --mat-pseudo-checkbox-minimal-selected-checkmark-color: var(--zb-accent);
+  --mat-select-focused-arrow-color: var(--zb-accent);
+}
+
+// ---------- Dark mode ----------
+$dark-page: #0f171c;
+$dark-card: #182329;
+$dark-raised: #223038;
+$dark-line: #2c3b44;
+$dark-line-strong: #43555f;
+$dark-text: #e6edf0;
+$dark-text-soft: #b9c5cb;
+$dark-text-faint: #9aaab2;
+
+html.zb-dark {
+  color-scheme: dark;
+  // Teal unless another color is chosen.
+  --zb-tone: var(--zb-accent, #007979);
+  --zb-tone-light: var(--zb-accent-light, #5cc9c1);
+  --zb-page-color: #{$dark-page};
+  --zb-card-color: #{$dark-card};
+  --zb-raised-color: #{$dark-raised};
+  --zb-line-color: #{$dark-line};
+
+  body {
+    color-scheme: dark;
+    background-color: $dark-page;
+  }
+
+  // The color.
+  --color-brand: var(--zb-tone);
+  --text-color-brand: var(--zb-tone-light);
+  --border-color-brand: var(--zb-tone-light);
+  --ring-color-brand: var(--zb-tone-light);
+  --accent-color-brand: var(--zb-tone-light);
+  --text-color-brand-dark: var(--zb-tone-light);
+  --text-color-brand-end: var(--zb-tone-light);
+  --color-brand-soft: color-mix(in oklab, var(--zb-tone-light) 16%, #{$dark-card});
+  --color-brand-faint: color-mix(in oklab, var(--zb-tone-light) 7%, #{$dark-card});
+  --color-brand-line: color-mix(in oklab, var(--zb-tone-light) 18%, #{$dark-line});
+  --color-brand-line-soft: #{$dark-line};
+
+  // Surfaces and text.
+  --color-canvas: #{$dark-page};
+  --color-card: #{$dark-card};
+  --background-color-white: #{$dark-card};
+  --text-color-navy: #{$dark-text};
+  --color-navy: #0b3a52; // a little lighter than in light mode, to show on the dark page
+  --color-navy-light: #14506f;
+  --color-ink: #{$dark-text-soft};
+  --color-ink-soft: #{$dark-text-soft};
+  --color-ink-faint: #{$dark-text-faint};
+
+  @each $family in 'gray', 'slate' {
+    --text-color-#{$family}-900: #{$dark-text};
+    --text-color-#{$family}-800: #{$dark-text};
+    --text-color-#{$family}-700: #cfd9dd;
+    --text-color-#{$family}-600: #{$dark-text-soft};
+    --text-color-#{$family}-500: #{$dark-text-faint};
+    --text-color-#{$family}-400: #{$dark-text-faint};
+    --background-color-#{$family}-50: #131d22;
+    --background-color-#{$family}-100: #{$dark-raised};
+    --background-color-#{$family}-200: #{$dark-line};
+    --background-color-#{$family}-300: #3a4a54;
+    --background-color-#{$family}-400: #566873;
+    --border-color-#{$family}-100: #{$dark-raised};
+    --border-color-#{$family}-200: #{$dark-line};
+    --border-color-#{$family}-300: #{$dark-line-strong};
+    --border-color-#{$family}-400: #566873;
+    --ring-color-#{$family}-200: #{$dark-line};
+  }
+
+  // Status colors keep their meaning: pale boxes become deep ones, and dark
+  // text on them becomes pale. Solid ones (bg-red-600) stay as they are.
+  $status: (
+    'red': (#fca5a5, #3a1d20, #4d2327, #6f3136),
+    'rose': (#fda4af, #3a1c24, #4d222d, #6f3040),
+    'amber': (#fcd34d, #332812, #453512, #66501b),
+    'orange': (#fdba74, #38241a, #4b2d1c, #6b4226),
+    'emerald': (#6ee7b7, #12302a, #164036, #235c4d),
+    'green': (#86efac, #15301f, #1a4028, #285c3b),
+    'sky': (#7dd3fc, #112d3d, #153b50, #22556f),
+    'blue': (#93c5fd, #182b47, #1e375c, #2c4e80),
+    'violet': (#c4b5fd, #2a2445, #372e5c, #4d4180),
+    'purple': (#d8b4fe, #2f2345, #3f2d5c, #573f80),
+  );
+
+  @each $family, $tones in $status {
+    @each $step in 500, 600, 700, 800, 900, 950 {
+      --text-color-#{$family}-#{$step}: #{list.nth($tones, 1)};
+    }
+    --background-color-#{$family}-50: #{list.nth($tones, 2)};
+    --background-color-#{$family}-100: #{list.nth($tones, 3)};
+    @each $step in 100, 200, 300 {
+      --border-color-#{$family}-#{$step}: #{list.nth($tones, 4)};
+      --ring-color-#{$family}-#{$step}: #{list.nth($tones, 4)};
+    }
+  }
+
+  // Tailwind's own teal is the brand.
+  @each $step in 500, 600, 700, 800, 900, 950 {
+    --text-color-teal-#{$step}: var(--zb-tone-light);
+  }
+  --background-color-teal-50: var(--color-brand-soft);
+  --background-color-teal-100: color-mix(in oklab, var(--zb-tone-light) 24%, #{$dark-card});
+  @each $step in 100, 200, 300 {
+    --border-color-teal-#{$step}: var(--color-brand-line);
+    --ring-color-teal-#{$step}: var(--color-brand-line);
+  }
+
+  // ---------- Parts drawn by this folder's other files ----------
+
+  .zb-dialog {
+    .mat-mdc-dialog-surface > * > .mat-mdc-dialog-title {
+      border-bottom-color: $dark-line;
+      background: color-mix(in oklab, var(--zb-tone-light) 12%, #{$dark-card});
+    }
+
+    .mat-mdc-dialog-actions {
+      border-top-color: $dark-line;
+      background: #131d22;
+    }
+  }
+
+  div.mat-mdc-select-panel,
+  div.mat-mdc-autocomplete-panel,
+  div.mat-mdc-menu-panel {
+    border-color: $dark-line;
+  }
+
+  div.mat-mdc-menu-panel .mat-mdc-menu-item {
+    > .mat-icon:not(.mat-mdc-menu-submenu-icon) {
+      background: $dark-line;
+      box-shadow: 0 0 0 5px $dark-line;
+    }
+
+    &:hover > .mat-icon:not(.mat-mdc-menu-submenu-icon),
+    &.cdk-keyboard-focused > .mat-icon:not(.mat-mdc-menu-submenu-icon) {
+      background: $dark-line-strong;
+      box-shadow: 0 0 0 5px $dark-line-strong;
+    }
+
+    &[class*='text-rose'],
+    &[class*='text-red'] {
+      > .mat-icon {
+        background: #4d2327;
+        box-shadow: 0 0 0 5px #4d2327;
+      }
+
+      &:hover {
+        background: #3a1d20;
+      }
+    }
+  }
+
+  div.mat-mdc-select-panel .mat-mdc-optgroup-label {
+    color: $dark-text-faint;
+  }
+
+  mat-form-field.zb-search,
+  .mat-mdc-form-field.zb-search {
+    .mat-mdc-text-field-wrapper {
+      background: $dark-raised;
+      border-color: $dark-line-strong;
+    }
+
+    .mat-mdc-form-field-icon-prefix .mat-icon,
+    .mat-mdc-form-field-icon-suffix .mat-icon {
+      color: $dark-text-faint !important;
+    }
+
+    .mat-mdc-input-element {
+      color: $dark-text;
+      caret-color: var(--zb-tone-light);
+    }
+
+    .mat-mdc-input-element::placeholder,
+    &.mat-form-field-hide-placeholder .mat-mdc-input-element::placeholder {
+      color: $dark-text-faint !important;
+      -webkit-text-fill-color: $dark-text-faint !important;
+    }
+
+    &:hover .mat-mdc-text-field-wrapper {
+      border-color: #566873;
+    }
+
+    &.mat-focused .mat-mdc-text-field-wrapper {
+      border-color: var(--zb-tone-light);
+      box-shadow: 0 0 0 3px color-mix(in oklab, var(--zb-tone-light) 25%, transparent);
+    }
+  }
+
+  .zb-field--on-dark .mdc-text-field--outlined,
+  .zb-field--on-teal .mdc-text-field--outlined {
+    background-color: $dark-raised;
+  }
+
+  .zb-field--on-teal {
+    --mat-form-field-outlined-outline-color: #{$dark-line-strong};
+    --mat-form-field-outlined-hover-outline-color: var(--zb-tone-light);
+    --mat-form-field-outlined-focus-outline-color: var(--zb-tone-light);
+    --mat-form-field-outlined-caret-color: var(--zb-tone-light);
+  }
+
+  // Plain inputs: a page gives them a border, the browser the rest.
+  input::placeholder,
+  textarea::placeholder {
+    color: $dark-text-faint;
+  }
+
+  .kc-table-wrap,
+  .kc-table th,
+  .kc-table td {
+    border-color: $dark-line;
+  }
+
+  .kc-table th {
+    background: $dark-raised;
+    color: $dark-text;
+  }
+
+  .kc-table tbody tr:nth-child(even) td {
+    background: #131d22;
+  }
+
+  .kc-figure img,
+  .kc-figure video {
+    background: $dark-raised;
+  }
+
+  .kc-figure figcaption {
+    color: $dark-text-faint;
+  }
+}
+
+// Native <select> lists (_select.scss): the same layer, so a page's own
+// classes still win.
+@layer components {
+  html.zb-dark select:not([multiple]):not([size]):not(.mat-mdc-input-element) {
+    border-color: $dark-line-strong;
+    background-color: $dark-raised;
+    color: $dark-text;
+
+    &:hover:not(:disabled) {
+      border-color: #566873;
+    }
+
+    &:focus-visible {
+      border-color: var(--zb-tone-light);
+      box-shadow: 0 0 0 3px color-mix(in oklab, var(--zb-tone-light) 25%, transparent);
+    }
+  }
+
+  html[class*='zb-accent-']:not(.zb-dark) select:not([multiple]):not([size]):not(.mat-mdc-input-element):focus-visible {
+    border-color: var(--zb-accent);
+    box-shadow: 0 0 0 3px color-mix(in oklab, var(--zb-accent) 15%, transparent);
+  }
+}
+
+@supports (appearance: base-select) {
+  @layer components {
+    html.zb-dark select:not([multiple]):not([size]):not(.mat-mdc-input-element) {
+      &::picker(select) {
+        border-color: $dark-line;
+        background: $dark-card;
+      }
+
+      option {
+        color: $dark-text;
+
+        &::checkmark {
+          color: var(--zb-tone-light);
+        }
+
+        &:hover,
+        &:focus-visible {
+          background: $dark-raised;
+        }
+
+        &:checked {
+          background: var(--color-brand-soft);
+          color: var(--zb-tone-light);
+        }
+
+        &:disabled {
+          color: $dark-text-faint;
+        }
+      }
+
+      optgroup {
+        color: $dark-text-faint;
+      }
+    }
+
+    html[class*='zb-accent-']:not(.zb-dark) select:not([multiple]):not([size]):not(.mat-mdc-input-element) {
+      option::checkmark {
+        color: var(--zb-accent);
+      }
+
+      option:checked {
+        background: var(--color-brand-soft);
+        color: var(--zb-accent-dark);
+      }
+    }
+  }
+}
+
+// Angular Material's own tokens. html:root… so it wins over _zebron-material.scss.
+html:root.zb-dark {
+  --mat-sys-primary: var(--zb-tone-light);
+  --mat-sys-on-primary: #0b1a20;
+  --mat-sys-primary-container: var(--color-brand-soft);
+  --mat-sys-on-primary-container: #{$dark-text};
+  --mat-sys-surface-tint: var(--zb-tone-light);
+  --mat-sys-background: #{$dark-page};
+  --mat-sys-surface: #{$dark-card};
+  --mat-sys-surface-container-lowest: #{$dark-page};
+  --mat-sys-surface-container-low: #{$dark-card};
+  --mat-sys-surface-container: #{$dark-card};
+  --mat-sys-surface-container-high: #{$dark-raised};
+  --mat-sys-surface-container-highest: #{$dark-raised};
+  --mat-sys-surface-variant: #{$dark-raised};
+  --mat-sys-on-surface: #{$dark-text};
+  --mat-sys-on-surface-variant: #{$dark-text-soft};
+  --mat-sys-outline: #6b7d87;
+  --mat-sys-outline-variant: #{$dark-line-strong};
+
+  --mat-dialog-container-color: #{$dark-card};
+  --mat-dialog-subhead-color: #{$dark-text};
+  --mat-dialog-supporting-text-color: #{$dark-text-soft};
+
+  --mat-select-panel-background-color: #{$dark-card};
+  --mat-autocomplete-background-color: #{$dark-card};
+  --mat-option-label-text-color: #{$dark-text};
+  --mat-option-hover-state-layer-color: #{$dark-raised};
+  --mat-option-focus-state-layer-color: #{$dark-raised};
+  --mat-option-selected-state-layer-color: var(--color-brand-soft);
+  --mat-option-selected-state-label-text-color: var(--zb-tone-light);
+  --mat-pseudo-checkbox-minimal-selected-checkmark-color: var(--zb-tone-light);
+  --mat-select-enabled-arrow-color: #{$dark-text-faint};
+  --mat-select-focused-arrow-color: var(--zb-tone-light);
+
+  --mat-menu-container-color: #{$dark-card};
+  --mat-menu-item-label-text-color: #{$dark-text};
+  --mat-menu-item-icon-color: #{$dark-text-soft};
+  --mat-menu-item-hover-state-layer-color: #{$dark-raised};
+  --mat-menu-item-focus-state-layer-color: #{$dark-raised};
+  --mat-menu-divider-color: #{$dark-line};
+}
+
+// Printing: AppearanceService takes these classes off while the print dialog is open.

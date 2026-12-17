@@ -26,19 +26,19 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
       @if (data.ios) {
         <ol class="mt-4 space-y-3 text-sm text-slate-800">
           <li class="flex items-start gap-3">
-            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#007979] text-xs font-bold text-white">1</span>
+            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand text-xs font-bold text-white">1</span>
             <span>
               {{ 'Open zebron.org in Safari and tap the Share button' | t }}
-              <mat-icon class="!h-5 !w-5 align-middle !text-[20px] text-[#007979]" aria-hidden="true">ios_share</mat-icon>
+              <mat-icon class="!h-5 !w-5 align-middle !text-[20px] text-brand" aria-hidden="true">ios_share</mat-icon>
               {{ '(at the bottom of the screen on iPhone, at the top on iPad).' | t }}
             </span>
           </li>
           <li class="flex items-start gap-3">
-            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#007979] text-xs font-bold text-white">2</span>
+            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand text-xs font-bold text-white">2</span>
             <span>{{ 'Scroll down and tap Add to Home Screen.' | t }}</span>
           </li>
           <li class="flex items-start gap-3">
-            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#007979] text-xs font-bold text-white">3</span>
+            <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand text-xs font-bold text-white">3</span>
             <span>{{ 'Tap Add. Zebron appears on your Home Screen.' | t }}</span>
           </li>
         </ol>

@@ -23,15 +23,15 @@ import { RewardsService } from './rewards.service';
   imports: [DecimalPipe, FormsModule, RouterLink, MatIconModule, TranslatePipe],
   template: `
     <div class="mt-16">
-      <header class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">
+      <header class="bg-gradient-to-r from-brand via-brand-via to-brand-end text-white">
         <div class="zb-page py-4 sm:py-6">
-          <p class="text-sm font-semibold uppercase tracking-wide text-white/80">RondConnect</p>
+          <p class="text-sm font-semibold uppercase tracking-wide text-white">RondConnect</p>
           <h1 class="mt-1 text-2xl font-semibold sm:text-3xl">{{ (program()?.name ?? 'Zebron rewards') | t }}</h1>
-          <p class="mt-2 max-w-2xl text-sm text-white/90 sm:text-base">
+          <p class="mt-2 max-w-2xl text-sm text-white sm:text-base">
             {{ 'Earn points for making Zebron more useful to the next person: inviting people who stay, posts others engage with, learning and more. Reach a tier and receive airtime, data or Mobile Money.' | t }}
           </p>
           @if (program(); as p) {
-            <p class="mt-3 inline-flex flex-wrap items-center gap-2 rounded-full bg-white/15 px-3 py-1 text-sm">
+            <p class="mt-3 inline-flex flex-wrap items-center gap-2 rounded-full border border-white/50 bg-always-white/5 px-3 py-1 text-sm">
               <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-[16px] !leading-none">event</mat-icon>
               {{ 'From {start} to {end}, in Cameroon' | t: { start: p.startDate, end: p.endDate } }}
             </p>
@@ -43,23 +43,23 @@ import { RewardsService } from './rewards.service';
         @if (loading()) {
           <p class="text-sm text-slate-500">{{ 'Loading…' | t }}</p>
         } @else if (!program() || !program()!.active) {
-          <div class="rounded-2xl border border-dashed border-[#B8D1D3] bg-white p-6 text-center" data-testid="rewards-closed">
-            <p class="font-semibold text-[#032D42]">{{ 'Zebron rewards are not open at the moment.' | t }}</p>
+          <div class="rounded-2xl border border-dashed border-brand-line bg-white p-6 text-center" data-testid="rewards-closed">
+            <p class="font-semibold text-navy">{{ 'Zebron rewards are not open at the moment.' | t }}</p>
             <p class="mt-1 text-sm text-slate-500">{{ 'Come back soon: the rules will be published here before the campaign starts.' | t }}</p>
           </div>
         } @else {
           <div class="grid grid-cols-1 gap-4 lg:grid-cols-3">
             <div class="min-w-0 space-y-4 lg:col-span-2">
               <!-- How points are earned -->
-              <section class="rounded-2xl border border-[#D6E6E7] bg-white p-4 sm:p-6">
-                <h2 class="text-lg font-semibold text-[#032D42]">{{ 'How you earn points' | t }}</h2>
+              <section class="rounded-2xl border border-brand-line-soft bg-white p-4 sm:p-6">
+                <h2 class="text-lg font-semibold text-navy">{{ 'How you earn points' | t }}</h2>
                 <p class="mt-1 text-sm text-slate-500">{{ 'Everything counts distinct people, never clicks. Caps stop any one source from dominating.' | t }}</p>
-                <ul class="mt-3 divide-y divide-[#E5EEEF]">
+                <ul class="mt-3 divide-y divide-brand-line-soft">
                   @for (key of actions(); track key) {
                     <li class="flex items-start gap-3 py-3">
-                      <span class="mt-0.5 inline-flex min-w-14 justify-center rounded-full bg-[#E5F4F4] px-2 py-0.5 text-sm font-bold text-[#035B5B]">+{{ program()!.actions[key].points }}</span>
+                      <span class="mt-0.5 inline-flex min-w-14 justify-center rounded-full bg-brand-soft px-2 py-0.5 text-sm font-bold text-brand-dark">+{{ program()!.actions[key].points }}</span>
                       <span class="min-w-0">
-                        <span class="block font-semibold text-[#032D42]">{{ text[key].label | t }}</span>
+                        <span class="block font-semibold text-navy">{{ text[key].label | t }}</span>
                         <span class="block text-sm text-slate-600">{{ text[key].detail | t }}</span>
                         <span class="block text-xs text-slate-500">{{ capText(key) | t: { n: program()!.actions[key].cap } }}</span>
                       </span>
@@ -69,14 +69,14 @@ import { RewardsService } from './rewards.service';
               </section>
 
               <!-- Rewards -->
-              <section class="rounded-2xl border border-[#D6E6E7] bg-white p-4 sm:p-6">
-                <h2 class="text-lg font-semibold text-[#032D42]">{{ 'Rewards' | t }}</h2>
+              <section class="rounded-2xl border border-brand-line-soft bg-white p-4 sm:p-6">
+                <h2 class="text-lg font-semibold text-navy">{{ 'Rewards' | t }}</h2>
                 <p class="mt-1 text-sm text-slate-500">{{ 'You receive the reward of the highest tier you reach, once.' | t }}</p>
                 <ul class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
                   @for (tier of program()!.tiers; track tier.key) {
-                    <li class="rounded-xl border border-[#D6E6E7] p-3">
-                      <span class="block font-semibold text-[#032D42]">{{ tierLabel[tier.key] | t }}</span>
-                      <span class="block text-sm font-bold text-[#007979]">{{ '{n} points' | t: { n: (tier.points | number) } }}</span>
+                    <li class="rounded-xl border border-brand-line-soft p-3">
+                      <span class="block font-semibold text-navy">{{ tierLabel[tier.key] | t }}</span>
+                      <span class="block text-sm font-bold text-brand">{{ '{n} points' | t: { n: (tier.points | number) } }}</span>
                       <span class="mt-1 block text-sm text-slate-600">{{ tier.reward | t }}</span>
                     </li>
                   }
@@ -89,8 +89,8 @@ import { RewardsService } from './rewards.service';
               </section>
 
               <!-- Rules -->
-              <section class="rounded-2xl border border-[#D6E6E7] bg-white p-4 sm:p-6" data-testid="rewards-rules">
-                <h2 class="text-lg font-semibold text-[#032D42]">{{ 'Campaign rules' | t }}</h2>
+              <section class="rounded-2xl border border-brand-line-soft bg-white p-4 sm:p-6" data-testid="rewards-rules">
+                <h2 class="text-lg font-semibold text-navy">{{ 'Campaign rules' | t }}</h2>
                 <ul class="mt-2 list-disc space-y-1.5 pl-5 text-sm text-slate-700">
                   <li>{{ 'Open to members in Cameroon aged 15 or older. Members aged 15 to 17 receive airtime or data only.' | t }}</li>
                   <li>{{ 'You join with your own Cameroon Mobile Money number. One account per number and one number per person.' | t }}</li>
@@ -106,24 +106,24 @@ import { RewardsService } from './rewards.service';
 
             <!-- Join / my points -->
             <aside class="min-w-0">
-              <section class="rounded-2xl border border-[#D6E6E7] bg-white p-4 sm:p-6 lg:sticky lg:top-20">
+              <section class="rounded-2xl border border-brand-line-soft bg-white p-4 sm:p-6 lg:sticky lg:top-20">
                 @if (!signedIn()) {
-                  <h2 class="text-lg font-semibold text-[#032D42]">{{ 'Take part' | t }}</h2>
+                  <h2 class="text-lg font-semibold text-navy">{{ 'Take part' | t }}</h2>
                   <p class="mt-1 text-sm text-slate-600">{{ 'Create a free Zebron account or sign in, then join with your Mobile Money number.' | t }}</p>
                   <div class="mt-3 flex flex-wrap gap-2">
-                    <a routerLink="/register" class="inline-flex h-10 items-center rounded-full bg-[#007979] px-4 text-sm font-semibold text-white hover:bg-[#006666]">{{ 'Create an account' | t }}</a>
-                    <a routerLink="/login" [queryParams]="{ returnUrl: '/rewards' }" class="inline-flex h-10 items-center rounded-full border border-[#B8D1D3] px-4 text-sm font-semibold text-[#007979] hover:bg-[#E5F4F4]">{{ 'Sign in' | t }}</a>
+                    <a routerLink="/register" class="inline-flex h-10 items-center rounded-full bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark">{{ 'Create an account' | t }}</a>
+                    <a routerLink="/login" [queryParams]="{ returnUrl: '/rewards' }" class="inline-flex h-10 items-center rounded-full border border-brand-line px-4 text-sm font-semibold text-brand hover:bg-brand-soft">{{ 'Sign in' | t }}</a>
                   </div>
                 } @else if (member()?.enrolled) {
-                  <h2 class="text-lg font-semibold text-[#032D42]">{{ 'You are taking part' | t }}</h2>
-                  <p class="mt-1 text-3xl font-bold text-[#007979]">{{ '{n} points' | t: { n: (member()!.points | number) } }}</p>
-                  <a routerLink="/rewards/me" class="mt-3 inline-flex h-10 items-center rounded-full bg-[#007979] px-4 text-sm font-semibold text-white hover:bg-[#006666]" data-testid="rewards-my-points">{{ 'My points' | t }}</a>
+                  <h2 class="text-lg font-semibold text-navy">{{ 'You are taking part' | t }}</h2>
+                  <p class="mt-1 text-3xl font-bold text-brand">{{ '{n} points' | t: { n: (member()!.points | number) } }}</p>
+                  <a routerLink="/rewards/me" class="mt-3 inline-flex h-10 items-center rounded-full bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark" data-testid="rewards-my-points">{{ 'My points' | t }}</a>
                 } @else {
-                  <h2 class="text-lg font-semibold text-[#032D42]">{{ 'Join the rewards' | t }}</h2>
+                  <h2 class="text-lg font-semibold text-navy">{{ 'Join the rewards' | t }}</h2>
                   <form class="mt-3 space-y-3" (ngSubmit)="join()" data-testid="rewards-join">
                     <label class="block text-sm">
-                      <span class="font-semibold text-[#032D42]">{{ 'Mobile Money number' | t }}</span>
-                      <span class="mt-1 flex items-center rounded-xl border border-[#B8D1D3] focus-within:border-[#007979]">
+                      <span class="font-semibold text-navy">{{ 'Mobile Money number' | t }}</span>
+                      <span class="mt-1 flex items-center rounded-xl border border-brand-line focus-within:border-brand">
                         <span class="pl-3 text-slate-500">+237</span>
                         <input name="payoutNumber" [(ngModel)]="payoutNumber" inputmode="tel" autocomplete="tel-national" required maxlength="20"
                           class="h-11 min-w-0 flex-1 rounded-xl bg-transparent px-2 outline-none" placeholder="6XX XX XX XX" />
@@ -131,21 +131,21 @@ import { RewardsService } from './rewards.service';
                       <span class="mt-1 block text-xs text-slate-500">{{ 'Rewards are sent to this number. You cannot change it yourself later.' | t }}</span>
                     </label>
                     <fieldset class="text-sm">
-                      <legend class="font-semibold text-[#032D42]">{{ 'Operator' | t }}</legend>
+                      <legend class="font-semibold text-navy">{{ 'Operator' | t }}</legend>
                       <div class="mt-1 flex gap-4">
                         <label class="inline-flex items-center gap-2"><input type="radio" name="operator" value="mtn" [(ngModel)]="operator" /> MTN</label>
                         <label class="inline-flex items-center gap-2"><input type="radio" name="operator" value="orange" [(ngModel)]="operator" /> Orange</label>
                       </div>
                     </fieldset>
                     <label class="block text-sm">
-                      <span class="font-semibold text-[#032D42]">{{ 'Date of birth' | t }}</span>
-                      <input type="date" name="birthDate" [(ngModel)]="birthDate" required class="mt-1 h-11 w-full rounded-xl border border-[#B8D1D3] px-3" />
+                      <span class="font-semibold text-navy">{{ 'Date of birth' | t }}</span>
+                      <input type="date" name="birthDate" [(ngModel)]="birthDate" required class="mt-1 h-11 w-full rounded-xl border border-brand-line px-3" />
                     </label>
                     <label class="flex items-start gap-2 text-sm">
                       <input type="checkbox" name="acceptRules" [(ngModel)]="acceptRules" class="mt-1" />
                       <span>{{ 'I have read the rules and I take part once, with my own number.' | t }}</span>
                     </label>
-                    <button type="submit" [disabled]="busy()" class="inline-flex h-10 w-full items-center justify-center rounded-full bg-[#007979] px-4 text-sm font-semibold text-white hover:bg-[#006666] disabled:opacity-60">
+                    <button type="submit" [disabled]="busy()" class="inline-flex h-10 w-full items-center justify-center rounded-full bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark disabled:opacity-60">
                       {{ (busy() ? 'Joining…' : 'Join now') | t }}
                     </button>
                   </form>

@@ -32,7 +32,7 @@ export interface NewMessageDialogData {
   imports: [FormsModule, MatButtonModule, MatDialogModule, MatIconModule],
   template: `
     <h2 mat-dialog-title class="!flex items-center gap-2">
-      <mat-icon class="text-[#007979]" aria-hidden="true">edit_square</mat-icon>
+      <mat-icon class="text-brand" aria-hidden="true">edit_square</mat-icon>
       New message
     </h2>
 
@@ -46,7 +46,7 @@ export interface NewMessageDialogData {
           (ngModelChange)="onSearch($event)"
           placeholder="Search members by name"
           autocomplete="off"
-          class="h-10 w-full rounded-lg border border-slate-300 pl-9 pr-3 text-sm outline-none focus:border-[#007979] focus:ring-2 focus:ring-[#007979]/20"
+          class="h-10 w-full rounded-lg border border-slate-300 pl-9 pr-3 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
           cdkFocusInitial
         />
       </label>
@@ -78,7 +78,7 @@ export interface NewMessageDialogData {
               <button
                 type="button"
                 (click)="choose(person)"
-                class="flex w-full items-center gap-3 px-3 py-2 text-left hover:bg-[#E8F4F4] focus:bg-[#E8F4F4] focus:outline-none"
+                class="flex w-full items-center gap-3 px-3 py-2 text-left hover:bg-brand-soft focus:bg-brand-soft focus:outline-none"
               >
                 <span class="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-slate-100 text-xs font-bold text-slate-600">
                   @if (person.photoUrl) {

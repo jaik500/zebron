@@ -23,15 +23,15 @@ import { ServiceListingService } from './service-listing.service';
     <div class="mx-auto mt-16 w-full max-w-5xl px-3 py-4 sm:px-6 sm:py-6">
       <div class="flex flex-wrap items-end justify-between gap-3">
         <div>
-          <h1 class="text-2xl font-semibold text-[#032D42]">{{ 'Services' | t }}</h1>
+          <h1 class="text-2xl font-semibold text-navy">{{ 'Services' | t }}</h1>
           <p class="mt-1 text-sm text-slate-500">{{ 'Find people and companies who can do the work.' | t }}</p>
         </div>
         <div class="flex gap-2">
           @if (signedIn()) {
-            <a routerLink="/services/mine" class="inline-flex h-10 items-center rounded-full border border-[#B8D1D3] bg-white px-4 text-sm font-semibold text-[#007979] hover:bg-[#E5F4F4]">{{ 'My services' | t }}</a>
+            <a routerLink="/services/mine" class="inline-flex h-10 items-center rounded-full border border-brand-line bg-white px-4 text-sm font-semibold text-brand hover:bg-brand-soft">{{ 'My services' | t }}</a>
           }
           <a [routerLink]="signedIn() ? '/services/new' : '/login'" data-testid="offer-service"
-            class="inline-flex h-10 items-center gap-1 rounded-full bg-[#007979] px-4 text-sm font-semibold text-white hover:bg-[#006666]">
+            class="inline-flex h-10 items-center gap-1 rounded-full bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark">
             <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px] !leading-none">add</mat-icon>{{ 'Offer a service' | t }}
           </a>
         </div>
@@ -51,24 +51,24 @@ import { ServiceListingService } from './service-listing.service';
       } @else if (shown().length) {
         <ul class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3" data-testid="service-list">
           @for (listing of shown(); track listing.id) {
-            <li class="relative flex flex-col rounded-xl border border-[#D6E6E7] bg-white p-4 hover:border-[#007979]">
-              <span class="flex items-center gap-1 text-xs font-semibold text-[#007979]">
+            <li class="relative flex flex-col rounded-xl border border-brand-line-soft bg-white p-4 hover:border-brand">
+              <span class="flex items-center gap-1 text-xs font-semibold text-brand">
                 <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-[16px] !leading-none">{{ categoryOf(listing.category).icon }}</mat-icon>
                 {{ categoryOf(listing.category).label | t }}
               </span>
-              <a [routerLink]="['/services', listing.id]" class="mt-1 line-clamp-2 font-semibold text-[#032D42] after:absolute after:inset-0">{{ listing.title }}</a>
+              <a [routerLink]="['/services', listing.id]" class="mt-1 line-clamp-2 font-semibold text-navy after:absolute after:inset-0">{{ listing.title }}</a>
               <span class="mt-1 truncate text-sm text-slate-500">{{ listing.sellerName }}</span>
               <span class="mt-auto pt-3 flex items-center justify-between gap-2 text-sm">
                 <span class="truncate text-slate-500">{{ place(listing) }}</span>
-                <span class="shrink-0 font-semibold text-[#032D42]">{{ 'From {price}' | t: { price: price(listing) } }}</span>
+                <span class="shrink-0 font-semibold text-navy">{{ 'From {price}' | t: { price: price(listing) } }}</span>
               </span>
             </li>
           }
         </ul>
       } @else {
-        <div class="mt-6 rounded-xl border border-dashed border-[#B8D1D3] bg-white p-6 text-center">
+        <div class="mt-6 rounded-xl border border-dashed border-brand-line bg-white p-6 text-center">
           <p class="text-sm text-slate-500">{{ (category() ? 'No services in this category yet.' : 'No services yet.') | t }}</p>
-          <a [routerLink]="signedIn() ? '/services/new' : '/login'" class="mt-2 inline-block text-sm font-semibold text-[#007979] hover:underline">{{ 'Be the first to offer one' | t }}</a>
+          <a [routerLink]="signedIn() ? '/services/new' : '/login'" class="mt-2 inline-block text-sm font-semibold text-brand hover:underline">{{ 'Be the first to offer one' | t }}</a>
         </div>
       }
     </div>
@@ -82,8 +82,8 @@ export class ServicesComponent {
 
   protected readonly categories = SERVICE_CATEGORIES;
   protected readonly categoryOf = categoryOf;
-  protected readonly chip = 'border-[#D6E6E7] bg-white text-[#032D42] hover:border-[#007979]';
-  protected readonly activeChip = 'border-[#007979] bg-[#007979] text-white';
+  protected readonly chip = 'border-brand-line-soft bg-white text-navy hover:border-brand';
+  protected readonly activeChip = 'border-brand bg-brand text-white';
   protected readonly loading = signal(true);
   protected readonly category = signal('');
   private readonly listings = signal<ServiceListing[]>([]);

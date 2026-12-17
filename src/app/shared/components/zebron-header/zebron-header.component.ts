@@ -73,6 +73,8 @@ import { PwaService } from '../../../core/services/pwa.service';
 import { BackNavigationService } from '../../../core/services/back-navigation.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { isNetworkRoute } from '../app-nav-bar/network-nav';
+import { AppearanceButtonComponent } from '../appearance/appearance-button.component';
+import { followsAppearance } from '../../../core/appearance/appearance';
  
 @Component({
   selector: 'app-zebron-header',
@@ -89,6 +91,7 @@ import { isNetworkRoute } from '../app-nav-bar/network-nav';
     MatTooltipModule,
  
     LanguageSwitcherComponent,
+    AppearanceButtonComponent,
     TranslatePipe,
   ],
  
@@ -109,7 +112,7 @@ import { isNetworkRoute } from '../app-nav-bar/network-nav';
         w-full
         border-b
         border-[#0A4058]
-        bg-[#032D42]
+        bg-navy
         text-white
         shadow-sm
       "
@@ -135,7 +138,7 @@ import { isNetworkRoute } from '../app-nav-bar/network-nav';
           @if (back.visible()) {
             <button
               type="button"
-              class="zb-global-back -ml-1 hidden h-8 w-8 shrink-0 lg:flex items-center justify-center rounded-full text-white transition hover:bg-white/10 focus:outline-none focus-visible:bg-white/10 focus-visible:ring-2 focus-visible:ring-white/60"
+              class="zb-global-back -ml-1 hidden h-8 w-8 shrink-0 lg:flex items-center justify-center rounded-full text-white transition hover:bg-always-white/10 focus:outline-none focus-visible:bg-always-white/10 focus-visible:ring-2 focus-visible:ring-white/60"
               [attr.aria-label]="'Back' | t"
               [title]="'Back' | t"
               (click)="back.back()"
@@ -255,7 +258,7 @@ import { isNetworkRoute } from '../app-nav-bar/network-nav';
               <a
                 [routerLink]="item.route"
                 [routerLinkActive]="[
-                  '!bg-white/15',
+                  '!bg-always-white/15',
                   '!text-white'
                 ]"
                 [routerLinkActiveOptions]="{
@@ -272,7 +275,7 @@ import { isNetworkRoute } from '../app-nav-bar/network-nav';
                   font-medium
                   text-slate-200
                   transition
-                  hover:bg-white/10
+                  hover:bg-always-white/10
                   hover:text-white
                 "
               >
@@ -324,7 +327,7 @@ import { isNetworkRoute } from '../app-nav-bar/network-nav';
                   !w-10
                   !shrink-0
                   !text-white
-                  hover:!bg-white/10
+                  hover:!bg-always-white/10
                 "
               >
                 <mat-icon>space_dashboard</mat-icon>
@@ -342,7 +345,7 @@ import { isNetworkRoute } from '../app-nav-bar/network-nav';
                 [matTooltip]="'Open RondConnect' | t"
                 [attr.aria-label]="'Open RondConnect' | t"
                 data-testid="header-rondconnect"
-                class="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-full text-white transition hover:bg-white/10 max-sm:w-10 sm:h-9 sm:bg-[#007979] sm:px-3 sm:text-sm sm:font-semibold sm:hover:bg-[#008c8c]"
+                class="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-full text-white transition hover:bg-always-white/10 max-sm:w-10 sm:h-9 sm:bg-brand sm:px-3 sm:text-sm sm:font-semibold sm:hover:bg-brand"
               >
                 <mat-icon aria-hidden="true" class="!h-[22px] !w-[22px] !text-[22px] sm:!h-[18px] sm:!w-[18px] sm:!text-[18px]">diversity_3</mat-icon>
                 <span class="max-sm:hidden">RondConnect</span>
@@ -366,7 +369,7 @@ import { isNetworkRoute } from '../app-nav-bar/network-nav';
                   !w-10
                   !shrink-0
                   !text-white
-                  hover:!bg-white/10
+                  hover:!bg-always-white/10
                 "
                 (click)="refresh()"
               >
@@ -388,7 +391,7 @@ import { isNetworkRoute } from '../app-nav-bar/network-nav';
                 !w-10
                 !shrink-0
                 !text-white
-                hover:!bg-white/10
+                hover:!bg-always-white/10
               "
             >
               <mat-icon>apps</mat-icon>
@@ -402,6 +405,12 @@ import { isNetworkRoute } from '../app-nav-bar/network-nav';
             <!-- Phones: signed-in people choose the language in the bottom
                  navigation bar's ⋯ menu (app-nav-bar); tablets and computers
                  have room for it here. -->
+            <!-- Visitors: light or dark mode and color, on pages that follow it.
+                 Signed-in people have it in Profile → Settings. -->
+            @if (!isSignedIn() && showAppearance()) {
+              <app-appearance-button />
+            }
+
             <div [class]="isSignedIn() ? 'hidden md:block' : 'block'">
               <app-language-switcher />
             </div>
@@ -422,14 +431,14 @@ import { isNetworkRoute } from '../app-nav-bar/network-nav';
               @if (isSignedIn()) {
                 <a
                   routerLink="/notifications"
-                  [routerLinkActive]="['!bg-white/15', '!text-white']"
+                  [routerLinkActive]="['!bg-always-white/15', '!text-white']"
                   [attr.aria-label]="learnerNotifications.unreadCount() ? 'Notifications: ' + learnerNotifications.unreadCount() + ' new' : 'Notifications'"
                   matTooltip="Notifications"
-                  class="relative mr-1 flex h-10 w-10 items-center justify-center rounded-full text-slate-200 transition hover:bg-white/10 hover:text-white"
+                  class="relative mr-1 flex h-10 w-10 items-center justify-center rounded-full text-slate-200 transition hover:bg-always-white/10 hover:text-white"
                 >
                   <mat-icon aria-hidden="true">{{ learnerNotifications.unreadCount() ? 'notifications_active' : 'notifications' }}</mat-icon>
                   @if (learnerNotifications.unreadCount()) {
-                    <span class="absolute right-0.5 top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-amber-400 px-1 text-[11px] font-bold leading-none text-[#032D42]" aria-hidden="true">
+                    <span class="absolute right-0.5 top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-amber-400 px-1 text-[11px] font-bold leading-none text-always-navy" aria-hidden="true">
                       {{ learnerNotifications.unreadCount() > 9 ? '9+' : learnerNotifications.unreadCount() }}
                     </span>
                   }
@@ -437,7 +446,7 @@ import { isNetworkRoute } from '../app-nav-bar/network-nav';
                 <a
                   routerLink="/profile"
                   [routerLinkActive]="[
-                    '!bg-white/15',
+                    '!bg-always-white/15',
                     '!text-white'
                   ]"
                   aria-label="Profile"
@@ -451,7 +460,7 @@ import { isNetworkRoute } from '../app-nav-bar/network-nav';
                     rounded-full
                     text-slate-200
                     transition
-                    hover:bg-white/10
+                    hover:bg-always-white/10
                     hover:text-white
                   "
                 >
@@ -477,7 +486,7 @@ import { isNetworkRoute } from '../app-nav-bar/network-nav';
                     font-medium
                     text-slate-200
                     transition
-                    hover:bg-white/10
+                    hover:bg-always-white/10
                     hover:text-white
                   "
                 >
@@ -520,7 +529,7 @@ import { isNetworkRoute } from '../app-nav-bar/network-nav';
                 !w-10
                 !shrink-0
                 !text-white
-                hover:!bg-white/10
+                hover:!bg-always-white/10
                 lg:hidden
               "
             >
@@ -528,14 +537,14 @@ import { isNetworkRoute } from '../app-nav-bar/network-nav';
                 menu
               </mat-icon>
               @if (learnerNotifications.unreadCount()) {
-                <span class="absolute right-1.5 top-1.5 h-2.5 w-2.5 rounded-full bg-amber-400 ring-2 ring-[#032D42]" aria-hidden="true"></span>
+                <span class="absolute right-1.5 top-1.5 h-2.5 w-2.5 rounded-full bg-amber-400 ring-2 ring-navy" aria-hidden="true"></span>
               }
             </button>
             } @else if (showSignIn()) {
               <a
                 routerLink="/login"
                 aria-label="Sign in"
-                class="inline-flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-2 text-sm font-semibold text-white transition hover:bg-white/10 lg:hidden"
+                class="inline-flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-2 text-sm font-semibold text-white transition hover:bg-always-white/10 lg:hidden"
               >
                 <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">login</mat-icon>
                 <span class="hidden sm:inline">Sign in</span>
@@ -558,7 +567,7 @@ import { isNetworkRoute } from '../app-nav-bar/network-nav';
       class="!min-w-[210px]"
     >
  
-      <div class="px-4 pb-1 pt-2 text-[10px] font-bold uppercase tracking-wider text-gray-400" (click)="$event.stopPropagation()">Zebron</div>
+      <div class="px-4 pb-1 pt-2 text-[10px] font-bold uppercase tracking-wider text-gray-600" (click)="$event.stopPropagation()">Zebron</div>
 
       <!-- Zebron (platform) apps -->
       @for (item of platformMenuItems(); track item.key) {
@@ -571,7 +580,7 @@ import { isNetworkRoute } from '../app-nav-bar/network-nav';
       <!-- Your organization's apps -->
       @if (currentOrganization(); as org) {
         <mat-divider></mat-divider>
-        <div class="truncate px-4 pb-1 pt-2 text-[10px] font-bold uppercase tracking-wider text-gray-400" [attr.title]="org.name" (click)="$event.stopPropagation()">
+        <div class="truncate px-4 pb-1 pt-2 text-[10px] font-bold uppercase tracking-wider text-gray-600" [attr.title]="org.name" (click)="$event.stopPropagation()">
           {{ org.name }}
         </div>
         @for (app of organizationApps(); track app.key) {
@@ -629,7 +638,7 @@ import { isNetworkRoute } from '../app-nav-bar/network-nav';
           <mat-icon class="!mr-2 !h-[18px] !w-[18px] !text-[18px]">notifications</mat-icon>
           <span class="text-sm">Notifications</span>
           @if (learnerNotifications.unreadCount()) {
-            <span class="ml-2 rounded-full bg-amber-400 px-1.5 text-[11px] font-bold text-[#032D42]">{{ learnerNotifications.unreadCount() }}</span>
+            <span class="ml-2 rounded-full bg-amber-400 px-1.5 text-[11px] font-bold text-always-navy">{{ learnerNotifications.unreadCount() }}</span>
           }
         </button>
         <button mat-menu-item type="button" class="!h-9 !min-h-9" (click)="navigateTo('/rewards')">
@@ -842,6 +851,9 @@ export class ZebronHeaderComponent {
    */
   /** The RondConnect button: on every page except RondConnect, jobs, companies and Market (they have their own bar). */
   protected readonly showRondConnectLink = computed(() => !isNetworkRoute(this.currentUrl()));
+
+  /** The open page follows dark mode and the person's color. */
+  protected readonly showAppearance = computed(() => followsAppearance(this.currentUrl()));
 
   protected readonly organizationDashboardLink = computed(() => {
     const url = this.currentUrl().split(/[?#]/)[0];

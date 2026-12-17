@@ -28,7 +28,7 @@ import { PollService } from './poll.service';
     <div class="flex min-w-0 flex-col gap-3">
       @if (canManage()) {
         @if (draft(); as current) {
-          <section class="min-w-0 rounded-xl border border-[#007979]/30 bg-teal-50/40 p-3 sm:p-4">
+          <section class="min-w-0 rounded-xl border border-brand/30 bg-teal-50/40 p-3 sm:p-4">
             <h3 class="mb-3 text-sm font-semibold text-slate-900">{{ 'New poll' | t }}</h3>
             <app-poll-editor [draft]="current" (draftChange)="draft.set($event)" [showClosingTime]="false" />
             @if (formError()) {
@@ -48,7 +48,7 @@ import { PollService } from './poll.service';
               </button>
               <button
                 type="button"
-                class="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#007979] px-4 text-sm font-semibold text-white hover:bg-[#006666] disabled:opacity-50"
+                class="inline-flex h-9 items-center gap-1.5 rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark disabled:opacity-50"
                 [disabled]="saving()"
                 (click)="save('open')"
               >
@@ -60,7 +60,7 @@ import { PollService } from './poll.service';
         } @else {
           <button
             type="button"
-            class="inline-flex h-10 items-center justify-center gap-1.5 self-start rounded-lg border border-dashed border-[#007979]/50 px-4 text-sm font-semibold text-[#007979] hover:bg-teal-50"
+            class="inline-flex h-10 items-center justify-center gap-1.5 self-start rounded-lg border border-dashed border-brand/50 px-4 text-sm font-semibold text-brand hover:bg-teal-50"
             (click)="startPoll()"
           >
             <mat-icon class="!h-5 !w-5 !text-xl !leading-none" aria-hidden="true">add_chart</mat-icon>
