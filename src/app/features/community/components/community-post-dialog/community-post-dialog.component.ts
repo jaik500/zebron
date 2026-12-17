@@ -6,6 +6,8 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatRadioModule } from '@angular/material/radio';
 
+import { TextFormatToolbarComponent } from '../../../../shared/text-format/text-format-toolbar.component';
+import { PostLookComponent } from '../post-attachments/post-look.component';
 import { CommunityPost } from '../../models/community-post.model';
 import { COMMUNITY_REPORT_REASONS, CommunityReportReason } from '../../services/community-moderation.service';
 
@@ -17,7 +19,7 @@ export interface CommunityPostDialogData {
 }
 
 export type CommunityPostDialogResult =
-  | { mode: 'edit'; title: string; content: string; tags: string[] }
+  | { mode: 'edit'; title: string; content: string; tags: string[]; /** Big text style, only when changed (null: normal text). */ textStyle?: string | null }
   | { mode: 'report'; reason: CommunityReportReason; details: string }
   | { mode: 'delete' }
   | { mode: 'hide' | 'remove'; reason: string };
@@ -29,7 +31,7 @@ export type CommunityPostDialogResult =
 @Component({
   selector: 'app-community-post-dialog',
   standalone: true,
-  imports: [FormsModule, MatDialogModule, MatButtonModule, MatFormFieldModule, MatInputModule, MatRadioModule],
+  imports: [FormsModule, MatDialogModule, MatButtonModule, MatFormFieldModule, MatInputModule, MatRadioModule, PostLookComponent, TextFormatToolbarComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <h2 mat-dialog-title>{{ heading }}</h2>
@@ -44,10 +46,12 @@ export type CommunityPostDialogResult =
             <mat-label>Title</mat-label>
             <input matInput maxlength="200" required [ngModel]="title()" (ngModelChange)="title.set($event)" />
           </mat-form-field>
+          <app-text-format-toolbar #formatTools [field]="postBox" class="-my-2 block" />
           <mat-form-field appearance="outline" class="w-full">
             <mat-label>Post</mat-label>
-            <textarea matInput rows="8" maxlength="10000" required [ngModel]="content()" (ngModelChange)="content.set($event)"></textarea>
+            <textarea #postBox (keydown)="formatTools.shortcut($event)" matInput rows="8" maxlength="10000" required [ngModel]="content()" (ngModelChange)="content.set($event)"></textarea>
           </mat-form-field>
+          <app-post-look [text]="content()" [hasPhotos]="!!data.post.images?.length" [(styleKey)]="textStyle" />
           <mat-form-field appearance="outline" class="w-full">
             <mat-label>Tags</mat-label>
             <input matInput [ngModel]="tags()" (ngModelChange)="tags.set($event)" />
@@ -111,6 +115,7 @@ export class CommunityPostDialogComponent {
 
   protected readonly title = signal(this.data.post.title ?? '');
   protected readonly content = signal(this.data.post.content ?? '');
+  protected readonly textStyle = signal<string | null>(this.data.post.textStyle ?? null);
   protected readonly tags = signal((this.data.post.tags ?? []).map((tag) => tag.replace(/^#/, '')).join(', '));
   protected readonly reason = signal<CommunityReportReason>('spam');
   protected readonly details = signal('');
@@ -146,6 +151,7 @@ export class CommunityPostDialogComponent {
           title: this.title(),
           content: this.content(),
           tags: this.tags().split(',').map((tag) => tag.trim()).filter(Boolean),
+          ...(this.textStyle() !== (this.data.post.textStyle ?? null) ? { textStyle: this.textStyle() } : {}),
         });
         return;
       case 'report':

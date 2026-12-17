@@ -3,13 +3,13 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.44
+version: 1.45
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-16
 created: 2026-12-05
-last_reviewed: 2026-12-16
+last_reviewed: 2026-12-17
 next_review: 2027-06-06
 classification: Public
 language: fr
@@ -317,8 +317,17 @@ fichiers PDF, EPUB, Word (.docx), texte et Markdown, visibles par vous seul
   seulement ses membres ; les publications n’apparaissent jamais en public.
 - **Share something…** : un **Sujet**, un **Titre** et le texte sont
   obligatoires. Le sujet est **General** au départ ; choisissez-en un autre
-  s’il convient mieux. Ajoutez des photos, étiquettes, un sondage ou une ressource ;
-  les messages courts peuvent s’afficher en grand texte (**Big text**).
+  s’il convient mieux. Ajoutez des photos, étiquettes, un sondage ou une ressource.
+- **Mettre en forme une publication** : sélectionnez des mots et choisissez
+  **Gras**, **Italique**, **Souligné**, **Barré** ou **Liste** au-dessus du
+  texte (Ctrl+B, Ctrl+I, Ctrl+U sur un ordinateur). **Aperçu** montre le
+  résultat. Les adresses web, les e-mails et les numéros de téléphone
+  deviennent des liens. Les anciennes publications gardent leur apparence.
+- **Big text** (grand texte) : une publication courte (150 caractères au
+  plus, sans photo) peut s’afficher en grand sur une couleur ou sur une
+  carte d’occasion : Noël, Nouvel An, Anniversaire, Félicitations, Mariage,
+  Condoléances ou Merci. Vous pouvez la changer ensuite avec
+  **⋯ → Edit post**.
 - **Pour vous et Récents** : une fois connecté, l’Accueil de RondConnect a
   deux onglets. **Récents** montre les plus récentes d’abord. **Pour vous**
   (par défaut) montre les mêmes publications, avec plus haut celles des
@@ -643,3 +652,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.10 | 2026-12-07 | Zebron owner | Approuvé de 1.7 à 1.10 (« i approve ») |
 | 1.43 | 2026-12-16 | Zebron owner | Approuvé de 1.11 à 1.43 (« i approve ») |
 | 1.44 | 2026-12-16 | Zebron platform team (rédigé avec Claude) | §9 : traduire un message dans Messages ; le bouton Big text indique On ou Off. Approbation du propriétaire nécessaire |
+| 1.45 | 2026-12-17 | Zebron platform team (rédigé avec Claude) | §9 : gras, italique, souligné, barré, listes et liens dans les publications de RondConnect ; cartes d’occasion pour Big text, modifiable aussi dans Edit post. Approbation du propriétaire nécessaire |

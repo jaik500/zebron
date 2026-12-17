@@ -90,10 +90,16 @@ export interface CommunityPost {
 
   /**
    * Big text: a short post (up to 150 characters, no photos) shown as large
-   * text on a coloured card. A key of BIG_TEXT_STYLES
-   * (components/post-attachments/post-big-text.component.ts).
+   * text on a coloured or occasion card. A key of BIG_TEXT_STYLES
+   * (components/post-attachments/big-text-styles.ts).
    */
   textStyle?: string;
+
+  /**
+   * The text uses formatting marks or links (post-text.ts). Posts without it
+   * show exactly as typed, so older posts never change.
+   */
+  formatted?: boolean;
 
 
   // ==========================================================

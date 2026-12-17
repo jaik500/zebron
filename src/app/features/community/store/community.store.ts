@@ -22,6 +22,7 @@ import {
   CommunityPostImage,
   CommunityPostResource,
 } from '../models/community-post.model';
+import { plainPostText } from '../post-text';
 
 import { CommunityTopic } from '../models/community-topic.model';
 
@@ -260,7 +261,7 @@ export const CommunityStore = signalStore(
             post.title?.toLowerCase() ?? '';
 
           const content =
-            post.content?.toLowerCase() ?? '';
+            plainPostText(post).toLowerCase();
 
           const topicName =
             post.topicName?.toLowerCase() ?? '';
@@ -368,7 +369,7 @@ export const CommunityStore = signalStore(
             post.title?.toLowerCase() ?? '';
 
           const content =
-            post.content?.toLowerCase() ?? '';
+            plainPostText(post).toLowerCase();
 
           const topicName =
             post.topicName?.toLowerCase() ?? '';

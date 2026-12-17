@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 
-import { formatMessage, pathInZebron, plainMessage, toggleMark, type MessagePart } from '../../src/app/features/community/chat/message-format';
+import { formatMessage, pathInZebron, plainMessage, toggleMark, type MessagePart } from '../../src/app/shared/text-format/text-format';
 
-/** Links and formatting in chat messages (features/community/chat/message-format.ts). */
+/** Links and formatting in chat messages (shared/text-format/text-format.ts). */
 const parts = (text: string): MessagePart[] => formatMessage(text).flatMap((block) => block.parts);
 const links = (text: string) => parts(text).filter((part) => part.href).map((part) => [part.text, part.href]);
 
