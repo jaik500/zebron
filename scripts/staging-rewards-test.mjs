@@ -5,12 +5,15 @@
 //   node scripts/staging-rewards-test.mjs points   run the nightly points job now
 //   node scripts/staging-rewards-test.mjs report   show everybody's points
 //   node scripts/staging-rewards-test.mjs stop     switch the test campaign off
+//   node scripts/staging-rewards-test.mjs admin      make Grace a platform administrator of staging
+//   node scripts/staging-rewards-test.mjs admin-off  take the role away again
 //
 // Needs the demo people of scripts/seed-staging-demo.mjs and the same gcloud
 // sign-in. Joining, invitations, active days and post views go through the
 // real functions, signed in as each demo person. Posts, reactions, a course
 // and an exam are written directly. `setup` also writes the campaign, with
-// the fields Admin -> Rewards saves, because staging has no platform admin.
+// the fields Admin -> Rewards saves, because staging starts with no platform
+// admin. seed-staging-demo.mjs also takes Grace's role away when it runs.
 //
 // Marie (owner@douala-supermarket.test) is left out on purpose: join with her
 // account to try the form by hand.
@@ -34,6 +37,8 @@ const MEMBERS = {
   kevin: { email: 'student@bright-future-academy.test', number: '600000404', operator: 'orange' },
   newcomer: { email: NEWCOMER, number: '600000405', operator: 'mtn' },
 };
+/** Not a member of the campaign: staff cannot take part. */
+const ADMIN = 'owner@douala-beauty-salon.test';
 /** Not in the program: they only read and react. */
 const READERS = ['staff@douala-beauty-salon.test', 'owner@douala-beauty-salon.test', 'owner@bright-future-academy.test'];
 
@@ -229,10 +234,18 @@ async function stop() {
   console.log('Campaign off');
 }
 
-const steps = { setup, day, points, report, stop };
+async function setAdmin(on) {
+  const { uid } = await signIn(ADMIN);
+  const user = await read(`users/${uid}`);
+  if (user?.email !== ADMIN || user.demo !== true) throw new Error('Not the demo account. Nothing was changed.');
+  await write(`users/${uid}`, { platformRole: on ? 'platform-admin' : 'user', updatedAt: new Date() });
+  console.log(`${ADMIN} is ${on ? 'now' : 'no longer'} a platform administrator of ${PROJECT_ID}`);
+}
+
+const steps = { setup, day, points, report, stop, admin: () => setAdmin(true), 'admin-off': () => setAdmin(false) };
 const step = steps[process.argv[2]];
 if (!step) {
-  console.log('Use: setup, day, points, report or stop');
+  console.log('Use: setup, day, points, report, stop, admin or admin-off');
   process.exit(1);
 }
 await step();

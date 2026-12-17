@@ -176,6 +176,7 @@ runs from 16 to 24 December with the real points, caps and 7-day rule.
 | 18 and 19 December | `day` each day | Paul, Kevin and the newcomer reach 3 active days |
 | 20 December | `report` | Paul and Kevin have 30 more points for an active week |
 | Any day | Join by hand as Marie on /rewards, open My points | The form works; her points show the next day |
-| Any day, once staging has a platform administrator | Admin → Rewards: review, exclude, mark as paid, CSV | Not tested yet |
+| 17 December | `admin` (Grace becomes a platform administrator of staging), then each action of Admin → Rewards through the real function | **Done.** Save settings, work out points, review, exclude, void, take part again and mark as paid work. Refused as they should be: a member using an admin action, wrong dates, paying an excluded member, paying twice, staff joining, a member reading the list. Kevin is marked as paid 1,000 FCFA (a record only) |
+| Any day | Admin → Rewards by hand as Grace: the page, its buttons and the payout list (CSV) | Not tested yet |
 | 25 December | `report` | The newcomer is qualified (7 days old); Paul has 100 points for the invitation |
-| After that | `stop` | Campaign off |
+| After that | `stop`, then `admin-off` | Campaign off; Grace is an ordinary member again |
