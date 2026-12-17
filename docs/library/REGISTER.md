@@ -49,57 +49,57 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-004 | 2026-12-05: Zebron POS in production (articles 252) | `fe2b571`, zebron-pos `0470ca6` | Approved (written after the release) | Internal | `01-platform/release-notes/ZEB-PLT-RN-004-2026-12-05.md` |
 | ZEB-PLT-RN-005 | 2026-12-05: Read next, visitor country, Contract & Billing on phones (articles 253–256) | `9998b1f` | Approved (written after the release) | Internal | `01-platform/release-notes/ZEB-PLT-RN-005-2026-12-05.md` |
 | ZEB-PLT-RN-006 | 2026-12-06: zoom reset on phones, platform manuals (articles 259) | `759c73c` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-006-2026-12-06.md` |
-| ZEB-PLT-RN-007 | 2026-12-06: Cameroon front door, job fixes (articles 260) | `0485061` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-007-2026-12-06.md` |
-| ZEB-PLT-RN-008 | 2026-12-06: monthly pay for jobs in Cameroon (articles 261) | `1fa4d6d` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-008-2026-12-06.md` |
-| ZEB-PLT-RN-009 | 2026-12-06: country on the phone bar, job page (articles 262) | `e1f6846` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-009-2026-12-06.md` |
-| ZEB-PLT-RN-010 | 2026-12-06: Cameroon switch, country-first resources, donation pages, faster job lists (articles 266) | `6c813a0` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-010-2026-12-06.md` |
-| ZEB-PLT-RN-011 | 2026-12-06: Zebron Cameroon front door for every product line (articles 267) | `453aacd` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-011-2026-12-06.md` |
-| ZEB-PLT-RN-012 | 2026-12-06: no more empty page after a release (articles 268) | `0749501` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-012-2026-12-06.md` |
-| ZEB-PLT-RN-013 | 2026-12-06: professional profile (articles 269) | `60c1681` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-013-2026-12-06.md` |
-| ZEB-PLT-RN-014 | 2026-12-06: resources in Cameroon (articles 270) | `2bfb551` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-014-2026-12-06.md` |
-| ZEB-PLT-RN-015 | 2026-12-06: schools and concours in Cameroon, Cameroon blog posts, data home (articles 272) | `780d229` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-015-2026-12-06.md` |
-| ZEB-PLT-RN-016 | 2026-12-06: top bar on tablets | `985031d` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-016-2026-12-06.md` |
-| ZEB-PLT-RN-017 | 2026-12-06: export of Zebron POS data (articles 273) | `2c32f1c` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-017-2026-12-06.md` |
-| ZEB-PLT-RN-018 | 2026-12-06: deleting Zebron POS data (articles 274) | `6cce543` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-018-2026-12-06.md` |
-| ZEB-PLT-RN-019 | 2026-12-06: Zebron Kids, first educational games (articles 275) | `04a2506` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-019-2026-12-06.md` |
-| ZEB-PLT-RN-020 | 2026-12-06: Zebron Kids, Market sums in FCFA (articles 276) | `3a145de` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-020-2026-12-06.md` |
-| ZEB-PLT-RN-021 | 2026-12-06: Au marché, thousands space in prices | `18f5020` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-021-2026-12-06.md` |
-| ZEB-PLT-RN-022 | 2026-12-07: People directory (articles 277) | `343f671` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-022-2026-12-07.md` |
-| ZEB-PLT-RN-023 | 2026-12-07: Redirects; back to the top after saving the profile | `484f17d` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-023-2026-12-07.md` |
-| ZEB-PLT-RN-024 | 2026-12-07: Profile page, hiding entries, blog languages (articles 280) | `7b456be` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-024-2026-12-07.md` |
-| ZEB-PLT-RN-025 | 2026-12-07: People page layout | `57f4658` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-025-2026-12-07.md` |
-| ZEB-PLT-RN-026 | 2026-12-07: Hidden place marked on your own profile | `fe4805e` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-026-2026-12-07.md` |
-| ZEB-PLT-RN-027 | 2026-12-07: RondConnect; posts from your country (articles 282) | `a952b92` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-027-2026-12-07.md` |
-| ZEB-PLT-RN-028 | 2026-12-07: Business Operations: Partnerships (articles 284) | `7f22338` (released with RN-033) | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-028-2026-12-07.md` |
-| ZEB-PLT-RN-029 | 2026-12-07: People page, every country, Back to top, admin dashboard, policy acceptance | `fbc3dd9` (production `e6f4f36`) | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-029-2026-12-07.md` |
-| ZEB-PLT-RN-030 | 2026-12-07: RondConnect Community Standards page | `597e292` (production `63846e4`) | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-030-2026-12-07.md` |
-| ZEB-PLT-RN-031 | 2026-12-07: Policies within reach (⋯ menu and footer) | `4bce6e8` (production `6b6b22a`) | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-031-2026-12-07.md` |
-| ZEB-PLT-RN-032 | 2026-12-07: Community Standards in effect | `84132bd` (production `5135f0e`) | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-032-2026-12-07.md` |
-| ZEB-PLT-RN-033 | 2026-12-07: Partnerships, Restricted Network, Messages list | `3a8634d` (production `b7d9db6`) | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-033-2026-12-07.md` |
-| ZEB-PLT-RN-034 | 2026-12-07: Slimmer global header (56 px everywhere) | `146d7f7` (production `1c9512d`) | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-034-2026-12-07.md` |
-| ZEB-PLT-RN-035 | 2026-12-12: Communities members join, skill endorsements, search on /cm | `ffde65b`, `4afc3fa`, `bbdde87` (production `662ed1e`) | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-035-2026-12-12.md` |
-| ZEB-PLT-RN-036 | 2026-12-12: Header country and language rows, course share icon | `974f12e` (production `edab808`) | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-036-2026-12-12.md` |
-| ZEB-PLT-RN-037 | 2026-12-12: Blog order by front door, RondConnect Posts from in the teal bar | `9a008fe`, `8ed3fe1` (production `a857f55`) | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-037-2026-12-12.md` |
-| ZEB-PLT-RN-038 | 2026-12-12: RondConnect on phones (⋮ menu, no sideways shake, wider posts), For you feed | `3de7121`, `3211308` (production `87eea20`) | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-038-2026-12-12.md` |
-| ZEB-PLT-RN-039 | 2026-12-12: Back in the bottom bar, Posts from remembered, hide people and topics | `955cd00`, `029ccfd` (production `abeb421`) | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-039-2026-12-12.md` |
-| ZEB-PLT-RN-040 | 2026-12-12: RondConnect bar and ⋮ menu, compact Communities | `317a548`, `a39d043` (production `b7c887e`, built with RN-041) | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-040-2026-12-12.md` |
-| ZEB-PLT-RN-041 | 2026-12-12: Community page actions on phones | `683b0b3` (production `aaba154`) | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-041-2026-12-12.md` |
-| ZEB-PLT-RN-042 | 2026-12-12: Company pages | `d33e5c9`, `112517c` (production `112517c`) | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-042-2026-12-12.md` |
-| ZEB-PLT-RN-043 | 2026-12-13: RondConnect network bar, connections, recommendations, company follows | `22c93fc`, `9d20287`, `4338db3`, `0f10522` (production: the commit of these notes) | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-043-2026-12-13.md` |
-| ZEB-PLT-RN-044 | 2026-12-13: company directory by country, claim a company page | `12021e4`, `b36c70d` (production: the commit of these notes) | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-044-2026-12-13.md` |
-| ZEB-PLT-RN-045 | 2026-12-13: faster detail pages, network menus, Companies link, RondConnect header on phones | `05e52d8`, `544ddf5`, `c7c65ed`, `64c8f2e`, `bfa59c1` (production: the commit of these notes) | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-045-2026-12-13.md` |
-| ZEB-PLT-RN-046 | 2026-12-13: Services marketplace (3a), faster lists and pages | `1074f89`, `4268eca`, `57ea6e0` (production: the commit of these notes) | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-046-2026-12-13.md` |
-| ZEB-PLT-RN-047 | 2026-12-13: pages no longer hidden under the top bar | `2f7c50f`, `7174bb8` (production: the commit of these notes) | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-047-2026-12-13.md` |
-| ZEB-PLT-RN-048 | 2026-12-14: reporting and moderation of services | `1d9dd41` (production: the commit of these notes) | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-048-2026-12-14.md` |
-| ZEB-PLT-RN-049 | 2026-12-14: Market, member Groups, service notices | `128fd9a`…`fc291f7` (production `d702543`) | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-049-2026-12-14.md` |
-| ZEB-PLT-RN-050 | 2026-12-14: Market items in Messages | `5c9ff6d` (production `fc6cc6a`) | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-050-2026-12-14.md` |
-| ZEB-PLT-RN-051 | 2026-12-14: Market search, vehicles, seller shops | `215885f`…`6eb0649` (production `f64357b`) | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-051-2026-12-14.md` |
-| ZEB-PLT-RN-052 | 2026-12-14: Market in the phone network bar | `68e6463` (production `ed2bfaf`) | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-052-2026-12-14.md` |
-| ZEB-PLT-RN-053 | 2026-12-14: Market teal header | `a7f8fae` (production `e45c355`) | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-053-2026-12-14.md` |
-| ZEB-PLT-RN-054 | 2026-12-14: RondConnect button, Sell titles | `594870f`, `345b955` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-054-2026-12-14.md` |
-| ZEB-PLT-RN-055 | 2026-12-14: companies post their own jobs | `f2d7646` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-055-2026-12-14.md` |
-| ZEB-PLT-RN-056 | 2026-12-15: Zebron rewards phase 1 (campaign off), echo in video calls | `9649ff9`, `bd2c808` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-056-2026-12-15.md` |
-| ZEB-PLT-RN-057 | 2026-12-15: phone zoom resets after 10 seconds | `b74faa9` | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-057-2026-12-15.md` |
+| ZEB-PLT-RN-007 | 2026-12-06: Cameroon front door, job fixes (articles 260) | `0485061` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-007-2026-12-06.md` |
+| ZEB-PLT-RN-008 | 2026-12-06: monthly pay for jobs in Cameroon (articles 261) | `1fa4d6d` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-008-2026-12-06.md` |
+| ZEB-PLT-RN-009 | 2026-12-06: country on the phone bar, job page (articles 262) | `e1f6846` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-009-2026-12-06.md` |
+| ZEB-PLT-RN-010 | 2026-12-06: Cameroon switch, country-first resources, donation pages, faster job lists (articles 266) | `6c813a0` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-010-2026-12-06.md` |
+| ZEB-PLT-RN-011 | 2026-12-06: Zebron Cameroon front door for every product line (articles 267) | `453aacd` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-011-2026-12-06.md` |
+| ZEB-PLT-RN-012 | 2026-12-06: no more empty page after a release (articles 268) | `0749501` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-012-2026-12-06.md` |
+| ZEB-PLT-RN-013 | 2026-12-06: professional profile (articles 269) | `60c1681` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-013-2026-12-06.md` |
+| ZEB-PLT-RN-014 | 2026-12-06: resources in Cameroon (articles 270) | `2bfb551` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-014-2026-12-06.md` |
+| ZEB-PLT-RN-015 | 2026-12-06: schools and concours in Cameroon, Cameroon blog posts, data home (articles 272) | `780d229` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-015-2026-12-06.md` |
+| ZEB-PLT-RN-016 | 2026-12-06: top bar on tablets | `985031d` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-016-2026-12-06.md` |
+| ZEB-PLT-RN-017 | 2026-12-06: export of Zebron POS data (articles 273) | `2c32f1c` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-017-2026-12-06.md` |
+| ZEB-PLT-RN-018 | 2026-12-06: deleting Zebron POS data (articles 274) | `6cce543` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-018-2026-12-06.md` |
+| ZEB-PLT-RN-019 | 2026-12-06: Zebron Kids, first educational games (articles 275) | `04a2506` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-019-2026-12-06.md` |
+| ZEB-PLT-RN-020 | 2026-12-06: Zebron Kids, Market sums in FCFA (articles 276) | `3a145de` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-020-2026-12-06.md` |
+| ZEB-PLT-RN-021 | 2026-12-06: Au marché, thousands space in prices | `18f5020` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-021-2026-12-06.md` |
+| ZEB-PLT-RN-022 | 2026-12-07: People directory (articles 277) | `343f671` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-022-2026-12-07.md` |
+| ZEB-PLT-RN-023 | 2026-12-07: Redirects; back to the top after saving the profile | `484f17d` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-023-2026-12-07.md` |
+| ZEB-PLT-RN-024 | 2026-12-07: Profile page, hiding entries, blog languages (articles 280) | `7b456be` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-024-2026-12-07.md` |
+| ZEB-PLT-RN-025 | 2026-12-07: People page layout | `57f4658` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-025-2026-12-07.md` |
+| ZEB-PLT-RN-026 | 2026-12-07: Hidden place marked on your own profile | `fe4805e` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-026-2026-12-07.md` |
+| ZEB-PLT-RN-027 | 2026-12-07: RondConnect; posts from your country (articles 282) | `a952b92` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-027-2026-12-07.md` |
+| ZEB-PLT-RN-028 | 2026-12-07: Business Operations: Partnerships (articles 284) | `7f22338` (released with RN-033) | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-028-2026-12-07.md` |
+| ZEB-PLT-RN-029 | 2026-12-07: People page, every country, Back to top, admin dashboard, policy acceptance | `fbc3dd9` (production `e6f4f36`) | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-029-2026-12-07.md` |
+| ZEB-PLT-RN-030 | 2026-12-07: RondConnect Community Standards page | `597e292` (production `63846e4`) | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-030-2026-12-07.md` |
+| ZEB-PLT-RN-031 | 2026-12-07: Policies within reach (⋯ menu and footer) | `4bce6e8` (production `6b6b22a`) | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-031-2026-12-07.md` |
+| ZEB-PLT-RN-032 | 2026-12-07: Community Standards in effect | `84132bd` (production `5135f0e`) | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-032-2026-12-07.md` |
+| ZEB-PLT-RN-033 | 2026-12-07: Partnerships, Restricted Network, Messages list | `3a8634d` (production `b7d9db6`) | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-033-2026-12-07.md` |
+| ZEB-PLT-RN-034 | 2026-12-07: Slimmer global header (56 px everywhere) | `146d7f7` (production `1c9512d`) | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-034-2026-12-07.md` |
+| ZEB-PLT-RN-035 | 2026-12-12: Communities members join, skill endorsements, search on /cm | `ffde65b`, `4afc3fa`, `bbdde87` (production `662ed1e`) | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-035-2026-12-12.md` |
+| ZEB-PLT-RN-036 | 2026-12-12: Header country and language rows, course share icon | `974f12e` (production `edab808`) | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-036-2026-12-12.md` |
+| ZEB-PLT-RN-037 | 2026-12-12: Blog order by front door, RondConnect Posts from in the teal bar | `9a008fe`, `8ed3fe1` (production `a857f55`) | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-037-2026-12-12.md` |
+| ZEB-PLT-RN-038 | 2026-12-12: RondConnect on phones (⋮ menu, no sideways shake, wider posts), For you feed | `3de7121`, `3211308` (production `87eea20`) | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-038-2026-12-12.md` |
+| ZEB-PLT-RN-039 | 2026-12-12: Back in the bottom bar, Posts from remembered, hide people and topics | `955cd00`, `029ccfd` (production `abeb421`) | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-039-2026-12-12.md` |
+| ZEB-PLT-RN-040 | 2026-12-12: RondConnect bar and ⋮ menu, compact Communities | `317a548`, `a39d043` (production `b7c887e`, built with RN-041) | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-040-2026-12-12.md` |
+| ZEB-PLT-RN-041 | 2026-12-12: Community page actions on phones | `683b0b3` (production `aaba154`) | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-041-2026-12-12.md` |
+| ZEB-PLT-RN-042 | 2026-12-12: Company pages | `d33e5c9`, `112517c` (production `112517c`) | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-042-2026-12-12.md` |
+| ZEB-PLT-RN-043 | 2026-12-13: RondConnect network bar, connections, recommendations, company follows | `22c93fc`, `9d20287`, `4338db3`, `0f10522` (production: the commit of these notes) | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-043-2026-12-13.md` |
+| ZEB-PLT-RN-044 | 2026-12-13: company directory by country, claim a company page | `12021e4`, `b36c70d` (production: the commit of these notes) | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-044-2026-12-13.md` |
+| ZEB-PLT-RN-045 | 2026-12-13: faster detail pages, network menus, Companies link, RondConnect header on phones | `05e52d8`, `544ddf5`, `c7c65ed`, `64c8f2e`, `bfa59c1` (production: the commit of these notes) | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-045-2026-12-13.md` |
+| ZEB-PLT-RN-046 | 2026-12-13: Services marketplace (3a), faster lists and pages | `1074f89`, `4268eca`, `57ea6e0` (production: the commit of these notes) | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-046-2026-12-13.md` |
+| ZEB-PLT-RN-047 | 2026-12-13: pages no longer hidden under the top bar | `2f7c50f`, `7174bb8` (production: the commit of these notes) | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-047-2026-12-13.md` |
+| ZEB-PLT-RN-048 | 2026-12-14: reporting and moderation of services | `1d9dd41` (production: the commit of these notes) | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-048-2026-12-14.md` |
+| ZEB-PLT-RN-049 | 2026-12-14: Market, member Groups, service notices | `128fd9a`…`fc291f7` (production `d702543`) | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-049-2026-12-14.md` |
+| ZEB-PLT-RN-050 | 2026-12-14: Market items in Messages | `5c9ff6d` (production `fc6cc6a`) | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-050-2026-12-14.md` |
+| ZEB-PLT-RN-051 | 2026-12-14: Market search, vehicles, seller shops | `215885f`…`6eb0649` (production `f64357b`) | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-051-2026-12-14.md` |
+| ZEB-PLT-RN-052 | 2026-12-14: Market in the phone network bar | `68e6463` (production `ed2bfaf`) | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-052-2026-12-14.md` |
+| ZEB-PLT-RN-053 | 2026-12-14: Market teal header | `a7f8fae` (production `e45c355`) | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-053-2026-12-14.md` |
+| ZEB-PLT-RN-054 | 2026-12-14: RondConnect button, Sell titles | `594870f`, `345b955` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-054-2026-12-14.md` |
+| ZEB-PLT-RN-055 | 2026-12-14: companies post their own jobs | `f2d7646` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-055-2026-12-14.md` |
+| ZEB-PLT-RN-056 | 2026-12-15: Zebron rewards phase 1 (campaign off), echo in video calls | `9649ff9`, `bd2c808` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-056-2026-12-15.md` |
+| ZEB-PLT-RN-057 | 2026-12-15: phone zoom resets after 10 seconds | `b74faa9` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-057-2026-12-15.md` |
 | ZEB-PLT-RN-058 | 2026-12-16: links and formatting in Messages, General topic, assistant icon, rewards fixes | `0501694` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-058-2026-12-16.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
