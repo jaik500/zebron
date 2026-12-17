@@ -5,6 +5,7 @@ import {
   Component,
   DestroyRef,
   ElementRef,
+  effect,
   inject,
   signal,
   viewChild,
@@ -59,6 +60,7 @@ import {
 import { HotToastService } from '@ngxpert/hot-toast';
 
 import { CommunityPostAuthor, PostCompany } from '../../models/community-post.model';
+import { defaultTopicId } from '../../general-topic';
 import { CommunityStore } from '../../store/community.store';
 
 import { CommunityUserService } from '../../services/community-user.service';
@@ -880,6 +882,7 @@ export class CommunityPostComposerComponent implements AfterViewInit {
 
   content = (this.startingText?.content ?? '').slice(0, 10000);
 
+  /** Starts as General (general-topic.ts); the person can choose another. */
   topicId = '';
 
   /** Big text style key (BIG_TEXT_STYLES), or null for normal text. */
@@ -965,6 +968,14 @@ export class CommunityPostComposerComponent implements AfterViewInit {
   postAs = '';
 
   constructor() {
+    // Topics may still be loading when the composer opens.
+    effect(() => {
+      const general = defaultTopicId(this.store.topics());
+      if (general && !this.topicId) {
+        this.topicId = general;
+        this.changeDetector.markForCheck();
+      }
+    });
     // Public posts only: not in an organization's or a community's feed.
     if (!this.scope.organizationId() && !this.scope.communityId()) {
       void inject(CompanyFollowService).companiesToPostAs().then((companies) => {

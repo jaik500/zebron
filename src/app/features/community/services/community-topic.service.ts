@@ -1,13 +1,14 @@
 import { Injectable, inject } from '@angular/core';
 
 import {
-  addDoc,
   collection,
   deleteDoc,
   doc,
+  getDoc,
   getDocs,
   query,
   serverTimestamp,
+  setDoc,
   updateDoc,
   where,
 } from 'firebase/firestore';
@@ -16,6 +17,7 @@ import { firestore } from '../../../core/services/firebase-config';
 import { LoggerService } from '../../../core/services/logger.service';
 
 import { CommunityTopic } from '../models/community-topic.model';
+import { GENERAL_TOPIC, withGeneralTopic } from '../general-topic';
 import { CommunityScopeService } from './community-scope.service';
 
 export interface CreateCommunityTopicInput {
@@ -62,6 +64,7 @@ export class CommunityTopicService {
    * Organization communities show their own topics first, followed
    * by Zebron's public topics, so members can post before managers
    * create any. Sorting is in memory (no composite index needed).
+   * General is always there: new posts start with it (general-topic.ts).
    */
   async getActiveTopics(): Promise<CommunityTopic[]> {
     const organizationId = this.scope.organizationId();
@@ -75,7 +78,7 @@ export class CommunityTopicService {
     const publicTopics = active(collection(firestore, 'communityTopics'));
 
     if (!organizationId) {
-      return publicTopics;
+      return withGeneralTopic(await publicTopics);
     }
 
     const [ownTopics, sharedTopics] = await Promise.all([
@@ -84,7 +87,7 @@ export class CommunityTopicService {
     ]);
     const ownSlugs = new Set(ownTopics.map((topic) => topic.slug));
 
-    return [...ownTopics, ...sharedTopics.filter((topic) => !ownSlugs.has(topic.slug))];
+    return withGeneralTopic([...ownTopics, ...sharedTopics.filter((topic) => !ownSlugs.has(topic.slug))]);
   }
 
   /**
@@ -154,11 +157,13 @@ export class CommunityTopicService {
         serverTimestamp(),
     };
 
-    const reference =
-      await addDoc(
-        this.topicsCollection,
-        topicData,
-      );
+    // General keeps the id posts already use for it.
+    const general = slug === GENERAL_TOPIC.slug ? this.topicDocument(GENERAL_TOPIC.id) : null;
+    if (general && (await getDoc(general)).exists()) {
+      throw new Error('A General topic already exists.');
+    }
+    const reference = general ?? doc(this.topicsCollection);
+    await setDoc(reference, topicData);
 
     this.logger.info(
       'CommunityTopicService',

@@ -203,12 +203,12 @@ import { PostBigTextComponent, bigTextStyle } from '../post-attachments/post-big
           @if (canFollowAuthor() && !compact() && !post().company) {
             <div class="">
               <button
-                mat-stroked-button
                 type="button"
-                class="!min-h-8 !rounded-full !px-3 !py-0
-                       !text-xs !font-medium"
-                [class.!border-[#087F80]]="isFollowingAuthor()"
-                [class.!text-[#087F80]]="isFollowingAuthor()"
+                class="inline-flex h-7 items-center rounded-full border border-transparent
+                       px-2.5 text-xs font-medium text-[#087F80] transition-colors
+                       hover:border-[#087F80] hover:bg-white focus-visible:border-[#087F80]
+                       focus-visible:outline-none focus-visible:ring-2
+                       focus-visible:ring-[#087F80]/30 disabled:opacity-60"
                 [disabled]="
                   followStore.togglingFollow() ||
                   followStore.checkingFollow()

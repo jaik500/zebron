@@ -16,6 +16,7 @@ import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { AuthService } from '../../../../core/services/auth.service';
 import { firebaseFunctions } from '../../../../core/services/firebase-config';
 import { HelpAssistantSettingsService } from '../../../../core/services/help-assistant-settings.service';
+import { AssistantIconComponent } from '../../../support/assistant/assistant-icon.component';
 import { LoggerService } from '../../../../core/services/logger.service';
 import {
   DEFAULT_HELP_ASSISTANT_SETTINGS,
@@ -44,6 +45,7 @@ const CUSTOM_MODEL = '__custom__';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    AssistantIconComponent,
     DatePipe,
     FormsModule,
     RouterLink,
@@ -69,7 +71,7 @@ const CUSTOM_MODEL = '__custom__';
           </nav>
           <div class="mt-3 flex items-center gap-3">
             <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#007979] text-white shadow-sm">
-              <mat-icon aria-hidden="true">forum</mat-icon>
+              <app-assistant-icon class="h-8 w-8" />
             </div>
             <div class="min-w-0">
               <h1 class="text-2xl font-semibold tracking-tight text-slate-900">Help assistant</h1>

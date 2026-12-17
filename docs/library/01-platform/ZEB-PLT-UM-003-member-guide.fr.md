@@ -316,7 +316,8 @@ fichiers PDF, EPUB, Word (.docx), texte et Markdown, visibles par vous seul
   La **communauté de votre organisation** (depuis votre tableau de bord) :
   seulement ses membres ; les publications n’apparaissent jamais en public.
 - **Share something…** : un **Sujet**, un **Titre** et le texte sont
-  obligatoires. Ajoutez des photos, étiquettes, un sondage ou une ressource ;
+  obligatoires. Le sujet est **General** au départ ; choisissez-en un autre
+  s’il convient mieux. Ajoutez des photos, étiquettes, un sondage ou une ressource ;
   les messages courts peuvent s’afficher en grand texte (**Big text**).
 - **Pour vous et Récents** : une fois connecté, l’Accueil de RondConnect a
   deux onglets. **Récents** montre les plus récentes d’abord. **Pour vous**
@@ -547,7 +548,7 @@ Zebron n’est pas le prestataire : contactez-le directement pour son service.
 
 ## 13. Obtenir de l’aide
 
-- **Demander de l’aide** (en bas à droite) répond à partir des articles d’aide
+- **Demander de l’aide** (le robot, en bas à droite) répond à partir des articles d’aide
   de Zebron et de votre organisation, selon votre rôle, et cite ses sources.
   Les réponses de l’IA peuvent être fausses : vérifiez les sources.
 - **Demandes d’assistance** : **Aide et assistance** (tableau de bord ou menu
@@ -635,6 +636,6 @@ sinon ouvrez une demande sur `/support`.
 | 1.40 | 2026-12-14 | Zebron platform team (rédigé avec Claude) | §9 : appels vocaux et vidéo dans Messages, et que faire en cas d’écho. Approbation du propriétaire nécessaire |
 | 1.41 | 2026-12-14 | Zebron platform team (rédigé avec Claude) | §9 : récompenses Zebron (Cameroun) : participation avec un numéro Mobile Money, points, qualification, Mes points, liens d’invitation, paliers. Approbation du propriétaire nécessaire |
 | 1.42 | 2026-12-15 | Zebron platform team (rédigé avec Claude) | §12 : un écran de téléphone agrandi reprend sa taille normale après 10 secondes sans mouvement (au lieu de 20). Approbation du propriétaire nécessaire |
-| 1.43 | 2026-12-16 | Zebron platform team (rédigé avec Claude) | §9 : liens et mise en forme du texte dans Messages ; une discussion sur un article du Market indique quand il est vendu. Approbation du propriétaire nécessaire |
+| 1.43 | 2026-12-16 | Zebron platform team (rédigé avec Claude) | §9 : liens et mise en forme du texte dans Messages ; une discussion sur un article du Market indique quand il est vendu ; une nouvelle publication a d’abord le sujet General ; l’assistant a sa propre icône, un robot ; bouton Follow plus fin sur les publications. Approbation du propriétaire nécessaire |
 | 1.1 | 2026-12-06 | Zebron owner | Approuvé (« Yes, approve them ») |
 | 1.10 | 2026-12-07 | Zebron owner | Approuvé de 1.7 à 1.10 (« i approve ») |

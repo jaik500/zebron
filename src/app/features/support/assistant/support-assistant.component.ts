@@ -19,6 +19,7 @@ import { firebaseFunctions } from '../../../core/services/firebase-config';
 import { HelpAssistantSettingsService } from '../../../core/services/help-assistant-settings.service';
 import { DEFAULT_HELP_ASSISTANT_SETTINGS } from '../../../core/models/help-assistant-settings.model';
 import { PersonalizationService } from '../../../core/services/personalization.service';
+import { AssistantIconComponent } from './assistant-icon.component';
 
 /** Call / Directions / Website / Apply buttons for a resource, program or job. */
 interface AssistantCard {
@@ -71,18 +72,18 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
   selector: 'app-support-assistant',
   standalone: true,
   imports: [
-    TranslatePipe,FormsModule, RouterLink, MatButtonModule, MatIconModule],
+    AssistantIconComponent, TranslatePipe, FormsModule, RouterLink, MatButtonModule, MatIconModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (settings().enabled) {
     @if (!open()) {
       <button
         type="button"
-        class="fixed bottom-[calc(1.25rem+var(--zb-app-nav-offset,0px))] right-5 z-40 flex h-14 items-center gap-2 rounded-full bg-[#007979] px-5 text-white shadow-lg transition-all duration-300 hover:bg-teal-700 focus:outline-none focus:ring-4 focus:ring-[#007979]/30"
+        class="fixed bottom-[calc(1.25rem+var(--zb-app-nav-offset,0px))] right-5 z-40 flex h-14 min-w-14 items-center justify-center gap-2 rounded-full bg-gradient-to-br from-[#00857f] to-[#005f66] text-white shadow-lg transition-all duration-300 hover:brightness-110 sm:pl-4 sm:pr-5 focus:outline-none focus:ring-4 focus:ring-[#007979]/30"
         [attr.aria-label]="'Open the Zebron help assistant' | t"
         (click)="open.set(true)"
       >
-        <mat-icon>forum</mat-icon>
+        <app-assistant-icon class="h-9 w-9 sm:h-8 sm:w-8" />
         <span class="hidden font-semibold sm:inline">{{ 'Ask for help' | t }}</span>
       </button>
     } @else {
@@ -93,7 +94,8 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
       >
         <!-- Header -->
         <header class="flex items-center justify-between gap-2 bg-gradient-to-r from-[#032D42] to-[#007979] px-4 py-3 text-white">
-          <div class="min-w-0">
+          <app-assistant-icon class="h-9 w-9" />
+          <div class="min-w-0 flex-1">
             <p class="font-semibold">{{ customName() ?? ('Zebron Assistant' | t) }}</p>
             <p class="truncate text-xs text-white/75">
               {{ scopeLabel() | t }}

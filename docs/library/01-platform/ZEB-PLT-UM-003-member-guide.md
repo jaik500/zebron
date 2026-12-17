@@ -284,6 +284,7 @@ each, 100 documents, 500 MB in all).
   **organization community** (from your dashboard): only its members; posts
   never appear in public.
 - **Share something…**: a **Topic**, a **Title** and the text are required.
+  The topic starts as **General**; choose another if it fits better.
   Add photos, tags, a poll or a resource; short posts can use **Big text**.
 - **For you and Latest**: signed in, RondConnect's Home has two tabs.
   **Latest** is newest first. **For you** (the default) shows the same posts
@@ -484,7 +485,7 @@ their service.
 
 ## 13. Getting help
 
-- **Ask for help** (bottom right) answers from Zebron's help articles and your
+- **Ask for help** (the robot, bottom right) answers from Zebron's help articles and your
   organization's, matched to your role, and lists its **sources**. AI answers
   can be wrong: check the sources.
 - **Support tickets**: **Help & Support** (dashboard or account menu), **Support
@@ -571,6 +572,6 @@ ticket at `/support`.
 | 1.40 | 2026-12-14 | Zebron platform team (written with Claude) | §9: voice and video calls in Messages, and what to do about echo. Owner approval needed |
 | 1.41 | 2026-12-14 | Zebron platform team (written with Claude) | §9: Zebron rewards (Cameroon): joining with a Mobile Money number, points, qualifying, My points, invitation links, tiers. Owner approval needed |
 | 1.42 | 2026-12-15 | Zebron platform team (written with Claude) | §12: a zoomed-in phone screen goes back to normal size after 10 seconds without movement (was 20). Owner approval needed |
-| 1.43 | 2026-12-16 | Zebron platform team (written with Claude) | §7: a chat about a Market item shows when it is sold; §9: links and text formatting in Messages. Owner approval needed |
+| 1.43 | 2026-12-16 | Zebron platform team (written with Claude) | §7: a chat about a Market item shows when it is sold; §9: links and text formatting in Messages, new posts start with the topic General; the help assistant has its own icon, a robot; slimmer Follow button on posts. Owner approval needed |
 | 1.1 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |
 | 1.10 | 2026-12-07 | Zebron owner | Approved 1.7 to 1.10 ("i approve") |
