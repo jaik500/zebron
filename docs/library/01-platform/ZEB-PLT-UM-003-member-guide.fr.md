@@ -7,9 +7,9 @@ version: 1.43
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-07
+approved_on: 2026-12-16
 created: 2026-12-05
-last_reviewed: 2026-12-07
+last_reviewed: 2026-12-16
 next_review: 2027-06-06
 classification: Public
 language: fr
@@ -639,3 +639,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.43 | 2026-12-16 | Zebron platform team (rédigé avec Claude) | §9 : liens et mise en forme du texte dans Messages ; une discussion sur un article du Market indique quand il est vendu ; une nouvelle publication a d’abord le sujet General ; l’assistant a sa propre icône, un robot ; bouton Follow plus fin sur les publications. Approbation du propriétaire nécessaire |
 | 1.1 | 2026-12-06 | Zebron owner | Approuvé (« Yes, approve them ») |
 | 1.10 | 2026-12-07 | Zebron owner | Approuvé de 1.7 à 1.10 (« i approve ») |
+| 1.43 | 2026-12-16 | Zebron owner | Approuvé de 1.11 à 1.43 (« i approve ») |

@@ -7,9 +7,9 @@ version: 1.43
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-07
+approved_on: 2026-12-16
 created: 2026-12-05
-last_reviewed: 2026-12-07
+last_reviewed: 2026-12-16
 next_review: 2027-06-06
 classification: Public
 language: en
@@ -575,3 +575,4 @@ ticket at `/support`.
 | 1.43 | 2026-12-16 | Zebron platform team (written with Claude) | §7: a chat about a Market item shows when it is sold; §9: links and text formatting in Messages, new posts start with the topic General; the help assistant has its own icon, a robot; slimmer Follow button on posts. Owner approval needed |
 | 1.1 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |
 | 1.10 | 2026-12-07 | Zebron owner | Approved 1.7 to 1.10 ("i approve") |
+| 1.43 | 2026-12-16 | Zebron owner | Approved 1.11 to 1.43 ("i approve") |

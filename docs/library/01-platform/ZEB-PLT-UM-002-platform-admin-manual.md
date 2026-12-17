@@ -7,9 +7,9 @@ version: 1.11
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-06
+approved_on: 2026-12-16
 created: 2026-12-05
-last_reviewed: 2026-12-06
+last_reviewed: 2026-12-16
 next_review: 2027-06-06
 classification: Internal
 language: en
@@ -504,3 +504,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.9 | 2026-12-14 | Zebron platform team (written with Claude) | §11: Admin → Groups (reported groups, close and reopen, group limits). Owner approval needed |
 | 1.10 | 2026-12-14 | Zebron platform team (written with Claude) | §11: Admin → Rewards (campaign settings, members by points, review, payouts, payout list). Owner approval needed |
 | 1.11 | 2026-12-16 | Zebron platform team (written with Claude) | §11: Admin → Rewards: each member is paid once, who can be marked as paid, budget counts payments already made. Owner approval needed |
+| 1.11 | 2026-12-16 | Zebron owner | Approved 1.3 to 1.11 ("i approve") |
