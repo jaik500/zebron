@@ -6,8 +6,9 @@
 
 ## What people get
 
-In **Profile → Settings**, a new **Appearance** section, with a short version
-in the top bar menu so visitors who aren't signed in have it too:
+In **Profile → Settings**, a new **Appearance** section. Visitors who aren't
+signed in have no ☰ menu, so they get a small button beside the language
+button in the top bar:
 
 - **Light** (the default), **Dark**, or **Same as my device**.
 - **Colour**: Zebron teal (the default), blue, cyan, purple, rose, orange,
