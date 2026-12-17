@@ -16,6 +16,7 @@ import {
   startAfter,
   updateDoc,
   where,
+  deleteField,
 } from 'firebase/firestore';
 
 import { firestore } from '../../../core/services/firebase-config';
@@ -34,6 +35,7 @@ import {
   CommunityPostImage,
   CommunityPostResource,
 } from '../models/community-post.model';
+import { usesPostFormatting } from '../post-text';
 import { MAX_POST_IMAGES, cleanResource } from '../components/post-attachments/post-attachments';
 import { CommunityGroupService } from './community-group.service';
 import { postScopeFor } from '../models/community-group.model';
@@ -1935,6 +1937,9 @@ private findDocumentSnapshot(
         ? { textStyle: input.textStyle }
         : {}),
 
+      // Only posts that use formatting are read for marks (post-text.ts).
+      ...(usesPostFormatting(content) ? { formatted: true } : {}),
+
       createdAt:
         serverTimestamp(),
 
@@ -2015,8 +2020,8 @@ private findDocumentSnapshot(
   // ============================================================
 
   /**
-   * Authors change the title, text and tags of their own published
-   * post. Engagement and moderation fields are untouched.
+   * Authors change the title, text, tags and big text style of their own
+   * published post. Engagement and moderation fields are untouched.
    */
   async updatePost(
     postId: string,
@@ -2024,6 +2029,8 @@ private findDocumentSnapshot(
       title: string;
       content: string;
       tags?: string[];
+      /** Only when it changed; null takes big text off. */
+      textStyle?: string | null;
     },
   ): Promise<void> {
     const title = input.title.trim();
@@ -2047,6 +2054,8 @@ private findDocumentSnapshot(
       title,
       content,
       tags,
+      ...(usesPostFormatting(content) ? { formatted: true } : {}),
+      ...(input.textStyle !== undefined ? { textStyle: input.textStyle ?? deleteField() } : {}),
       editedAt: serverTimestamp(),
       updatedAt: serverTimestamp(),
     });

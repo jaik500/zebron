@@ -13,6 +13,7 @@ import { MarketForSaleComponent } from '../market/market-for-sale.component';
 import { PageTitleService } from '../../core/services/page-title.service';
 import { AuthService } from '../../core/services/auth.service';
 import { CommunityPost } from '../community/models/community-post.model';
+import { plainPostText } from '../community/post-text';
 import { CompanyFollowService, CompanyPage, CompanyPageService, companyInitials } from './company-page.service';
 
 /**
@@ -106,7 +107,7 @@ import { CompanyFollowService, CompanyPage, CompanyPageService, companyInitials 
                   <li>
                     <a [routerLink]="['/community/post', post.id]" class="block py-3 hover:text-[#007979]">
                       <span class="block font-semibold text-[#032D42]">{{ post.title }}</span>
-                      <span class="mt-0.5 line-clamp-2 block text-sm text-[#32505A]">{{ post.content }}</span>
+                      <span class="mt-0.5 line-clamp-2 block text-sm text-[#32505A]">{{ plainPostText(post) }}</span>
                       @if (post.createdAt) {
                         <span class="mt-0.5 block text-xs text-slate-500">{{ post.createdAt.toDate() | date: 'mediumDate' }}</span>
                       }
@@ -182,6 +183,7 @@ export class CompanyPageComponent {
   protected readonly following = signal<boolean | null>(null);
   protected readonly saving = signal(false);
   protected readonly posts = signal<CommunityPost[]>([]);
+  protected readonly plainPostText = plainPostText;
   /** The organization the visitor administers for this company (Manage page), or null. */
   protected readonly managedId = signal<string | null>(null);
   private readonly uid = computed(() => this.auth.firebaseUser()?.uid ?? null);

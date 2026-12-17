@@ -14,7 +14,7 @@ import {
   targetLanguage,
 } from '../../functions/src/chat-translation-policy';
 import { FR_MESSAGES } from '../../src/app/core/i18n/fr/messages';
-import { hasWords as hasWordsInBrowser } from '../../src/app/features/community/chat/message-format';
+import { hasWords as hasWordsInBrowser } from '../../src/app/shared/text-format/text-format';
 
 /** Translating a message in Messages: limits and what can be translated. */
 describe('chat translation policy', () => {

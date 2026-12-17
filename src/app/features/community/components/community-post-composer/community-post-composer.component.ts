@@ -79,11 +79,9 @@ import { CommunityPostImageService } from '../post-attachments/community-post-im
 import { CommunityOutboxService, isConnectionError } from '../../services/community-outbox.service';
 import { isDeviceOffline } from '../../../../core/services/pending-writes.service';
 import { PostResourceCardComponent } from '../post-attachments/post-resource-card.component';
-import {
-  BIG_TEXT_MAX_LENGTH,
-  BIG_TEXT_STYLES,
-  PostBigTextComponent,
-} from '../post-attachments/post-big-text.component';
+import { fitsBigText } from '../post-attachments/big-text-styles';
+import { PostLookComponent } from '../post-attachments/post-look.component';
+import { TextFormatToolbarComponent } from '../../../../shared/text-format/text-format-toolbar.component';
 import { ResourcePickerDialogComponent } from '../post-attachments/resource-picker-dialog.component';
 import { MAX_POST_IMAGES, POST_IMAGE_ALT_MAX, POST_IMAGE_TYPES } from '../post-attachments/post-attachments';
 
@@ -113,7 +111,8 @@ interface DraftPhoto {
     MatSelectModule,
     PollEditorComponent,
     PostResourceCardComponent,
-    PostBigTextComponent,
+    PostLookComponent,
+    TextFormatToolbarComponent,
     TranslatePipe,
   ],
 
@@ -323,6 +322,8 @@ interface DraftPhoto {
             crossing through "What's on your mind?".
           -->
 
+          <app-text-format-toolbar #formatTools [field]="postBox" class="-mb-1.5 block" />
+
           <mat-form-field
             appearance="outline"
             floatLabel="always"
@@ -336,7 +337,9 @@ interface DraftPhoto {
             </mat-label>
 
             <textarea
+              #postBox
               matInput
+              (keydown)="formatTools.shortcut($event)"
               [(ngModel)]="content"
               required
               rows="4"
@@ -352,64 +355,14 @@ interface DraftPhoto {
 
 
           <!-- ================================================== -->
-          <!-- BIG TEXT: short posts as large text on a coloured card -->
+          <!-- HOW IT LOOKS: big text (colours, occasions) and a preview -->
           <!-- ================================================== -->
 
-          <div class="space-y-2">
-            <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Big text">
-              <span class="mr-1 text-xs font-semibold text-slate-600">Big text</span>
-
-              <button
-                type="button"
-                role="switch"
-                aria-label="Big text"
-                data-testid="big-text-switch"
-                class="flex h-7 min-w-14 items-center justify-center gap-1 rounded-full border px-2.5 text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-60"
-                [class]="bigTextOn() ? 'border-[#087F80] bg-[#087F80] text-white' : 'border-slate-300 bg-white text-slate-600'"
-                [attr.aria-checked]="bigTextOn()"
-                [disabled]="!textStyle && !bigTextAvailable()"
-                (click)="toggleBigText()"
-              >
-                @if (bigTextOn()) {
-                  <mat-icon class="!h-4 !w-4 !text-[16px] !leading-none" aria-hidden="true">check</mat-icon>
-                }
-                {{ bigTextOn() ? 'On' : 'Off' }}
-              </button>
-
-              @for (style of bigTextStyles; track style.key) {
-                <button
-                  type="button"
-                  class="flex h-7 w-7 items-center justify-center rounded-full text-white ring-offset-2 transition disabled:cursor-not-allowed disabled:opacity-40"
-                  [class.ring-2]="textStyle === style.key"
-                  [class.ring-[#087F80]]="textStyle === style.key"
-                  [style.background]="style.background"
-                  [disabled]="!bigTextAvailable()"
-                  [attr.aria-label]="'Big text, ' + style.label"
-                  [attr.aria-pressed]="textStyle === style.key"
-                  [attr.title]="style.label"
-                  (click)="textStyle = style.key"
-                >
-                  @if (textStyle === style.key) {
-                    <mat-icon class="!h-4 !w-4 !text-[16px] !leading-none" aria-hidden="true">check</mat-icon>
-                  }
-                </button>
-              }
-
-              @if (!bigTextAvailable()) {
-                <span class="text-xs text-slate-500">
-                  For short posts: up to {{ bigTextMax }} characters, no photos.
-                </span>
-              }
-            </div>
-
-            @if (textStyle && bigTextAvailable()) {
-              <app-post-big-text [text]="content" [styleKey]="textStyle" />
-            } @else if (textStyle) {
-              <p class="text-xs text-amber-800" role="status">
-                This post is too long for big text{{ photos().length ? ' or has photos' : '' }}, so it will show as normal text.
-              </p>
-            }
-          </div>
+          <app-post-look
+            [text]="content"
+            [hasPhotos]="photos().length > 0"
+            [(styleKey)]="textStyle"
+          />
 
 
           <!-- ================================================== -->
@@ -895,24 +848,6 @@ export class CommunityPostComposerComponent implements AfterViewInit {
 
   /** Big text style key (BIG_TEXT_STYLES), or null for normal text. */
   textStyle: string | null = null;
-  protected readonly bigTextStyles = BIG_TEXT_STYLES;
-  protected readonly bigTextMax = BIG_TEXT_MAX_LENGTH;
-
-  /** The post will show as big text: a colour is chosen and the text fits. */
-  bigTextOn(): boolean {
-    return !!this.textStyle && this.bigTextAvailable();
-  }
-
-  /** The On/Off switch: on starts with the first colour. */
-  toggleBigText(): void {
-    this.textStyle = this.textStyle ? null : BIG_TEXT_STYLES[0].key;
-  }
-
-  /** Big text fits: some text, at most BIG_TEXT_MAX_LENGTH characters, and no photos. */
-  bigTextAvailable(): boolean {
-    const length = this.content.trim().length;
-    return length > 0 && length <= BIG_TEXT_MAX_LENGTH && this.photos().length === 0;
-  }
 
   /** The same limits as editing a post and as firestore.rules (communityPosts). */
   readonly titleLimit = 200;
@@ -1412,7 +1347,7 @@ export class CommunityPostComposerComponent implements AfterViewInit {
             ? { resource: this.resource()! }
             : {}),
 
-          ...(this.textStyle && this.bigTextAvailable()
+          ...(this.textStyle && fitsBigText(this.content, photos.length > 0)
             ? { textStyle: this.textStyle }
             : {}),
 

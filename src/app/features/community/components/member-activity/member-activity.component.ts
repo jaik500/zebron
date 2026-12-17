@@ -8,6 +8,7 @@ import { httpsCallable } from 'firebase/functions';
 import { firebaseFunctions, firestore } from '../../../../core/services/firebase-config';
 import { ShareService } from '../../../../core/services/share.service';
 import { CommunityPost } from '../../models/community-post.model';
+import { postExcerpt } from '../../post-text';
 import { CommunityPostService } from '../../services/community-post.service';
 import { CommunityStore } from '../../store/community.store';
 import { CommunityPostCardComponent } from '../community-post-card/community-post-card.component';
@@ -321,7 +322,7 @@ export class MemberActivityComponent {
     if (!url) return;
     await this.shareService.share({
       title: post.title,
-      text: post.content.length > 180 ? `${post.content.substring(0, 180).trim()}…` : post.content,
+      text: postExcerpt(post),
       url,
     });
   }

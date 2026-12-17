@@ -34,7 +34,10 @@ import { PollCardComponent } from '../../../../shared/polls/poll-card.component'
 import { PostImagesComponent } from '../../components/post-attachments/post-images.component';
 import { PostResourceCardComponent } from '../../components/post-attachments/post-resource-card.component';
 
-import { PostBigTextComponent, bigTextStyle } from '../../components/post-attachments/post-big-text.component';
+import { FormattedTextComponent } from '../../../../shared/text-format/formatted-text.component';
+import { postExcerpt } from '../../post-text';
+import { PostBigTextComponent } from '../../components/post-attachments/post-big-text.component';
+import { bigTextStyle } from '../../components/post-attachments/big-text-styles';
 @Component({
   selector: 'app-community-post-detail',
   standalone: true,
@@ -54,6 +57,7 @@ import { PostBigTextComponent, bigTextStyle } from '../../components/post-attach
 
     CommunityCommentComponent,
     PostBigTextComponent,
+    FormattedTextComponent,
     PollCardComponent,
     PostImagesComponent,
     PostResourceCardComponent,
@@ -448,6 +452,13 @@ import { PostBigTextComponent, bigTextStyle } from '../../components/post-attach
                   class="mt-4 block"
                   [text]="post.content"
                   [styleKey]="post.textStyle"
+                  [formatted]="post.formatted"
+                />
+              } @else if (post.formatted) {
+                <app-formatted-text
+                  class="mt-4 text-base leading-7 text-slate-700"
+                  [text]="post.content"
+                  [underline]="true"
                 />
               } @else {
                 <div
@@ -1275,7 +1286,7 @@ export class CommunityPostDetailComponent implements OnInit, OnDestroy {
         title: post.title,
 
         text:
-          post.content.length > 180 ? `${post.content.substring(0, 180).trim()}…` : post.content,
+          postExcerpt(post),
 
         url,
       });

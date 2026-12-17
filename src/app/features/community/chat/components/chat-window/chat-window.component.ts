@@ -53,7 +53,7 @@ import { ChatTranslationService } from '../../services/chat-translation.service'
 import { NewChatService } from '../../services/new-chat.service';
 import { ChatItemHandoffService } from '../../services/chat-item-handoff.service';
 import { MessageTextComponent } from '../message-text/message-text.component';
-import { hasWords, toggleMark } from '../../message-format';
+import { hasWords, toggleMark } from '../../../../../shared/text-format/text-format';
 import { ChatPrivacyDialogComponent } from '../chat-privacy-dialog/chat-privacy-dialog.component';
 import { MatMenuTrigger } from '@angular/material/menu';
 import {

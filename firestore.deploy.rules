@@ -1992,7 +1992,9 @@ return isText(data.title, 1, 200)
 && data.topicId is string
 && data.topicId.size() > 0
 && isShortList(data.get("tags", []), 20)
-&& isShortList(data.get("mediaUrls", []), 10);
+&& isShortList(data.get("mediaUrls", []), 10)
+&& data.get("textStyle", "a").matches('[a-z]{1,12}')
+&& data.get("formatted", true) == true;
 }
 function okPostImage(images, i) {
 return images.size() <= i
@@ -2059,6 +2061,7 @@ return isAuthenticated()
 "images",
 "resource",
 "textStyle",
+"formatted",
 "communityId",
 "communityName",
 "company",
@@ -2117,6 +2120,8 @@ return isAuthenticated()
 "topicId",
 "topicName",
 "mediaUrls",
+"textStyle",
+"formatted",
 "editedAt",
 "updatedAt"
 ])

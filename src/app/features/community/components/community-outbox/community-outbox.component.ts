@@ -5,6 +5,7 @@ import { AuthService } from '../../../../core/services/auth.service';
 import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 import { CommunityOutboxService, OutboxPost } from '../../services/community-outbox.service';
 import { CommunityStore } from '../../store/community.store';
+import { plainPostText } from '../../post-text';
 
 /**
  * Posts with photos made with no connection, shown at the top of the feed
@@ -28,7 +29,7 @@ import { CommunityStore } from '../../store/community.store';
           }
         </div>
         <h3 class="font-semibold text-slate-900">{{ item.post.title }}</h3>
-        <p class="mt-1 line-clamp-3 whitespace-pre-line text-slate-700">{{ item.post.content }}</p>
+        <p class="mt-1 line-clamp-3 whitespace-pre-line text-slate-700">{{ plainText(item.post.content) }}</p>
         @if (item.previews.length) {
           <div class="mt-3 flex gap-2 overflow-x-auto">
             @for (preview of item.previews; track $index) {
@@ -57,6 +58,11 @@ export class CommunityOutboxComponent {
   protected readonly outbox = inject(CommunityOutboxService);
   private readonly auth = inject(AuthService);
   private readonly store = inject(CommunityStore);
+
+  /** Without formatting marks, as the feed will show it. */
+  protected plainText(content: string): string {
+    return plainPostText({ content, formatted: true });
+  }
 
   /** Object URLs for the photos, made once per post and released with it. */
   private readonly previewUrls = new Map<string, string[]>();
