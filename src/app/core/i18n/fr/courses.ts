@@ -51,6 +51,7 @@ export const FR_COURSES: Readonly<Record<string, string>> = {
   'Not quite.': 'Pas tout à fait.',
   'Not started': 'Pas commencé',
   'Pick up where you left off': 'Reprenez là où vous vous êtes arrêté',
+  'Progress is kept separately for each language': 'La progression est enregistrée séparément pour chaque langue',
   'Print or save as PDF': 'Imprimer ou enregistrer en PDF',
   'Quick check': 'Contrôle rapide',
   'Recommended for you': 'Recommandés pour vous',

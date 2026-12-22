@@ -456,8 +456,12 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
   French lives in `core/i18n/fr`. Missing French falls back to English.
   Every page but Platform admin (/admin) is translated. `node
   scripts/i18n-untranslated.mjs` lists untranslated text;
-  `tests/unit/i18n-coverage.test.ts` stops new gaps. Courses have no
-  language yet: `docs/FRENCH-COURSES-PROPOSAL.md`. Article `dev-adding-french`.
+  `tests/unit/i18n-coverage.test.ts` stops new gaps. Seeded programs
+  can be bilingual: French twin courses (`language`, `translations`,
+  `translationOf`), a language badge in the catalog and a Lire en français /
+  Read in English link (article `dev-bilingual-programs`; first one
+  `scripts/seed-sales-bd-program.mjs`). Course authoring has no language yet:
+  `docs/FRENCH-COURSES-PROPOSAL.md`. Article `dev-adding-french`.
 - **Dashboards:** shared dashboard engine in `shared/dashboards`.
 
 ## 9. Conventions
