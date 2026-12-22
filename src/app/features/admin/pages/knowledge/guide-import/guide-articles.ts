@@ -22,7 +22,7 @@ export interface GuideArticle {
   content: string;
 }
 
-export const GUIDE_EDITION = 351;
+export const GUIDE_EDITION = 352;
 
 export const GUIDE_ARTICLES: GuideArticle[] = [
   {
@@ -2039,5 +2039,30 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
           "compact header"
       ],
       "content": "# What it is\n\n`src/app/shared/components/page-bar/page-bar.component.ts` (`<app-page-bar>`): the slim brand-gradient bar under the Zebron header, modelled on RondConnect's. The page title is already in the Zebron header, so the bar shows an icon and **one line** saying what the page is for, and the page's actions on the right.\n\n# Use\n\n```\n<app-page-bar back=\"/admin\" backLabel=\"Admin dashboard\" icon=\"event_available\" title=\"Online booking\" text=\"What this page is for.\">\n  <button class=\"zb-bar-action-primary\">…</button>\n  <a class=\"zb-bar-action\" routerLink=\"…\">…</a>\n</app-page-bar>\n```\n\n| Input | What |\n| --- | --- |\n| `text` | One line, truncated on small screens |\n| `icon` | Material icon before the text |\n| `title` | The page h1, visually hidden (for screen readers) |\n| `back`, `backLabel` | Optional back arrow |\n\nActions: `zb-bar-action` (outlined) and `zb-bar-action-primary` (white), 32 px high. On phones, keep labels in `<span class=\"max-sm:hidden\">` and give the button an `aria-label`.\n\n# Where it is used\n\n`<app-page-bar>`: Admin dashboard, Admin → Online booking, Market, FAQ, Accessibility, Contact. Public pages no longer have a second bar with the Zebron logo and links (About, FAQ, Accessibility): the Zebron header has them. The blog header uses the same colours and spacing. The Zebron header shows the route's page name (`data.title` / `data.header`, PageTitleService) also when a page is opened directly. RondConnect has its own bar with the same look (`zb-community-bar`).\n\nAbout 30 more pages keep their own `<header>` markup with the same look (the bar's classes, the h1 `sr-only`, the first paragraph on one line, 32 px buttons): admin Groups, Market, Service requests, Services, Support queue, Rewards, Test questions, Reviews, Usage, Submissions, Categories, Import guide, Policies; Support, a ticket, organization support; partner knowledge editor and manager, member profile, learning admin, team progress, contract, partner portal; blog editor, POS, rewards pages, Online booking setup and bookings, training groups, quiz details, live sessions, RondConnect moderation. Move them to `<app-page-bar>` when they are touched.\n\nNot changed on purpose: dialog and card headers (h2), and full toolbars (mailboxes, course builder, course header, profile, Test Center lists, knowledge article pages, blog header).\n\n# Chip rows\n\n`src/app/shared/components/chip-scroller/chip-scroller.component.ts` (`<app-chip-scroller label=\"…\">`): filter chips that scroll sideways with ‹ › arrows when chips are hidden; the chip with the `chipFixed` attribute (\"All\") stays in view. Used by Market categories and blog topics."
+  },
+  {
+      "slug": "dev-rondconnect-pwa-plan",
+      "title": "RondConnect PWA plan (proposed)",
+      "summary": "The proposed plan to make RondConnect an exceptionally optimized PWA for slow, expensive mobile data: what exists, measured gaps, phases. Nothing in it is built yet.",
+      "applicationKey": "community",
+      "contentType": "documentation",
+      "category": "Developer Reference",
+      "audience": [
+          "developer",
+          "support"
+      ],
+      "tags": [
+          "PWA",
+          "RondConnect",
+          "install",
+          "offline",
+          "data saver",
+          "performance",
+          "Web Vitals",
+          "Play Store",
+          "TWA",
+          "ZEB-RCN-STR-001"
+      ],
+      "content": "# Status\n\n**Proposed, not built.** ZEB-RCN-STR-001 (docs/library/02-applications/rondconnect) is a draft for the owner's decision. Don't tell members these features exist.\n\n# What already exists\n\nInstallable app, offline app shell (service worker), offline Firestore data, offline posting in RondConnect, push notifications (Messages, comments, RondConnect notifications), photos shrunk to 1280 px WebP before upload. See **dev-pwa** and **dev-community-offline**.\n\n# Measured gaps (22 December 2026)\n\n| Gap | Measured |\n| --- | --- |\n| First visit code | 530 KB compressed (2.21 MB raw); Firestore about 570 KB raw |\n| Feed photos | One 1280 px size, no small version for phones |\n| Data saving | No Save-Data check, no Data saver |\n| Cold start | minInstances 0 |\n| Speed on real phones | Not measured |\n| Install invite | Menu item only |\n\n# Proposed phases\n\n1. Measure (Web Vitals, sampled). 2. Lighter first visit (target under 400 KB). 3. Two photo sizes, Data saver, small offline feed. 4. Install invite and notifications that bring people back. 5. Optional Play Store listing as a Trusted Web Activity.\n\nDecisions waiting: minInstances 1, Data saver default, Play Store, where speed numbers are kept."
   },
 ];
