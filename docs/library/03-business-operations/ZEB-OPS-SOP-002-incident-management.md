@@ -7,7 +7,7 @@ version: 1.1
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-06
+approved_on: 2026-12-22
 created: 2026-12-05
 last_reviewed: 2026-12-06
 next_review: 2027-06-06
@@ -129,3 +129,4 @@ an incident: handle it in **Admin → Support**.
 | 1.0 | 2026-12-05 | Zebron platform team (written with Claude) | First version, from the release SOP, the security runbook and the Knowledge Center articles (edition 258) |
 | 1.0 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |
 | 1.1 | 2026-12-22 | Zebron platform team (written with Claude) | Step 10 and troubleshooting: full database export bucket, setup and errors. Owner approval needed |
+| 1.1 | 2026-12-22 | Zebron owner | Approved 1.1 ("Where do i approve. if it is here, then I approve!") |

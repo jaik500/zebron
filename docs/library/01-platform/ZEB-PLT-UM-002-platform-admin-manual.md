@@ -554,3 +554,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.14 | 2026-12-22 | Zebron platform team (written with Claude) | §4: Country profiles. Owner approval needed |
 | 1.14 | 2026-12-22 | Zebron owner | Approved 1.12 to 1.14 ("approve manuals") |
 | 1.15 | 2026-12-22 | Zebron platform team (written with Claude) | §14: full database export goes to its own bucket in us-central1; one-time setup and its errors. Owner approval needed |
+| 1.15 | 2026-12-22 | Zebron owner | Approved 1.15 ("Where do i approve. if it is here, then I approve!") |

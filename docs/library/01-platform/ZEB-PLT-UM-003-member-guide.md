@@ -655,3 +655,4 @@ ticket at `/support`.
 | 1.59 | 2026-12-22 | Zebron platform team (written with Claude) | §11: emergency numbers by country on Resources. Owner approval needed |
 | 1.59 | 2026-12-22 | Zebron owner | Approved 1.44 to 1.59 ("approve manuals") |
 | 1.60 | 2026-12-22 | Zebron platform team (written with Claude) | §7: Market buttons on the green bar, category arrows; blog topic arrows. Owner approval needed |
+| 1.60 | 2026-12-22 | Zebron owner | Approved 1.60 ("Where do i approve. if it is here, then I approve!") |
