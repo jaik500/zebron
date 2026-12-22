@@ -607,4 +607,5 @@ export const FR_MEMBER: Readonly<Record<string, string>> = {
   "Your file didn't finish uploading. Please choose it again.": "Votre fichier n’a pas fini de s’envoyer. Choisissez-le à nouveau.",
   "Files must be PDF or Word documents up to 5 MB.": "Les fichiers doivent être des documents PDF ou Word de 5 Mo maximum.",
   "Sign in to apply.": "Connectez-vous pour postuler.",
+  "Submit your application": "Envoyer votre candidature",
 };

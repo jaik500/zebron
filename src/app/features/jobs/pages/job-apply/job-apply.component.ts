@@ -27,19 +27,12 @@ type Slot = 'cv' | 'coverLetterFile';
   imports: [RouterLink, DatePipe, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatCheckboxModule, MatIconModule, TranslatePipe],
   template: `
     <main class="min-h-screen overflow-x-clip bg-gray-50">
-      <h1 class="sr-only">{{ 'Apply for this job' | t }}</h1>
       <div class="bg-gradient-to-r from-brand via-brand-via to-brand-end text-white shadow-sm">
         <div class="mx-auto flex max-w-3xl items-center gap-2 px-4 py-2 sm:px-6">
-          <a
-            [routerLink]="['/jobs', jobId]"
-            class="zb-back-nav inline-flex h-9 items-center gap-1 rounded-lg px-2 text-sm font-medium text-white/90 transition hover:bg-always-white/15 hover:text-white"
-          >
-            <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">arrow_back</mat-icon>
-            {{ 'Back to the job' | t }}
-          </a>
+          <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">assignment_ind</mat-icon>
+          <h1 class="text-base font-semibold" data-testid="apply-title">{{ 'Submit your application' | t }}</h1>
         </div>
       </div>
-
       <div class="mx-auto max-w-3xl space-y-4 px-4 py-6 sm:px-6">
         @if (loading() || auth.isLoading()) {
           <p class="text-sm text-gray-500" role="status">{{ 'Loading…' | t }}</p>
@@ -57,6 +50,7 @@ type Slot = 'cv' | 'coverLetterFile';
               {{ currentJob.organizationName }}
               @if (place()) { · {{ place() }} }
             </p>
+            <a [routerLink]="['/jobs', jobId]" class="mt-2 inline-block text-sm font-medium text-brand hover:underline">{{ 'Back to the job' | t }}</a>
           </section>
 
           @if (!currentJob.applyOnZebron || !open()) {
@@ -100,33 +94,34 @@ type Slot = 'cv' | 'coverLetterFile';
             <form [formGroup]="form" (ngSubmit)="send()" class="space-y-4 rounded-xl border border-gray-200 bg-white p-5 shadow-sm" novalidate>
               <h2 class="text-base font-bold text-navy">{{ 'Your details' | t }}</h2>
               <div class="grid gap-x-4 sm:grid-cols-2">
-                <mat-form-field appearance="outline">
+                <mat-form-field appearance="outline" class="zb-field">
                   <mat-label>{{ 'Full name' | t }}</mat-label>
                   <input matInput formControlName="name" autocomplete="name" maxlength="120" />
                   @if (form.controls.name.invalid && form.controls.name.touched) {
                     <mat-error>{{ 'Enter your full name.' | t }}</mat-error>
                   }
                 </mat-form-field>
-                <mat-form-field appearance="outline">
+                <mat-form-field appearance="outline" class="zb-field">
                   <mat-label>{{ 'Email' | t }}</mat-label>
                   <input matInput type="email" formControlName="email" autocomplete="email" maxlength="254" />
                   @if (form.controls.email.invalid && form.controls.email.touched) {
                     <mat-error>{{ 'Enter a valid email address.' | t }}</mat-error>
                   }
                 </mat-form-field>
-                <mat-form-field appearance="outline">
+                <mat-form-field appearance="outline" class="zb-field">
                   <mat-label>{{ 'Phone or WhatsApp (optional)' | t }}</mat-label>
                   <input matInput type="tel" formControlName="phone" autocomplete="tel" maxlength="30" />
                 </mat-form-field>
-                <mat-form-field appearance="outline">
+                <mat-form-field appearance="outline" class="zb-field">
                   <mat-label>{{ 'City (optional)' | t }}</mat-label>
                   <input matInput formControlName="city" autocomplete="address-level2" maxlength="80" />
                 </mat-form-field>
               </div>
 
               <h2 class="text-base font-bold text-navy">{{ 'CV and cover letter' | t }}</h2>
+              <div class="grid gap-4 sm:grid-cols-2">
               @for (slot of slots; track slot) {
-                <div class="rounded-lg border border-dashed border-gray-300 p-4">
+                <div class="min-w-0 rounded-lg border border-dashed border-gray-300 p-4">
                   <p class="text-sm font-semibold text-navy">
                     {{ (slot === 'cv' ? 'CV (résumé)' : 'Cover letter file (optional)') | t }}
                     @if (slot === 'cv') { <span class="text-red-600" aria-hidden="true">*</span> }
@@ -148,8 +143,9 @@ type Slot = 'cv' | 'coverLetterFile';
                   }
                 </div>
               }
+              </div>
 
-              <mat-form-field appearance="outline" class="w-full">
+              <mat-form-field appearance="outline" class="zb-field">
                 <mat-label>{{ 'Cover letter or message (optional)' | t }}</mat-label>
                 <textarea matInput formControlName="coverLetter" rows="7" maxlength="5000"></textarea>
                 <mat-hint align="end">{{ form.controls.coverLetter.value.length }} / 5000</mat-hint>
