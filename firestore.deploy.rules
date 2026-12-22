@@ -3809,6 +3809,9 @@ allow create, update: if isPlatformAdmin()
 && request.resource.data.active is bool;
 allow delete: if isPlatformAdmin();
 }
+match /countryProfiles/{countryCode} {
+allow get: if true;
+}
 match /platformConfig/{configId} {
 allow get: if configId == "helpAssistant";
 allow list: if false;

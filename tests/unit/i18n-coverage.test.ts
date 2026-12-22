@@ -16,7 +16,8 @@ type Row = { file: string; area: string; hardCoded: Item[]; missing: Item[] };
  * translated yet, so it has its own ceiling.
  */
 const MAX_HARD_CODED_OUTSIDE_ADMIN = 19;
-const MAX_UNTRANSLATED_IN_ADMIN = 2331;
+// 2350: +19 for Admin → Country profiles (22 December 2026), English like the other admin pages.
+const MAX_UNTRANSLATED_IN_ADMIN = 2350;
 
 const { rows } = scanApp(process.cwd()) as { rows: Row[] };
 const isAdmin = (row: Row) => row.area === 'Platform admin';

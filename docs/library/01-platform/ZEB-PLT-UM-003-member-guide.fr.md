@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.58
+version: 1.59
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -557,6 +557,10 @@ le Canada ou l’Europe.
 
 ## 11. Ressources
 
+**Besoin d’aide maintenant ?** en haut de Ressources affiche les numéros
+d’urgence de votre pays (au Cameroun : police 117, SAMU 119, sapeurs-pompiers
+118, gendarmerie 113 ; aux États-Unis : 911 et 988). Touchez un numéro pour l’appeler.
+
 L’annuaire des ressources liste des services (alimentation, logement, santé,
 juridique, éducation…). Les ressources de votre pays viennent d’abord, puis
 celles ouvertes à tous (**Worldwide**), puis **Similar resources in other
@@ -717,3 +721,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.56 | 2026-12-22 | Zebron platform team (rédigé avec Claude) | §13 : les liens des réponses et des sources de l’assistant s’ouvrent. Approbation du propriétaire requise |
 | 1.57 | 2026-12-22 | Zebron platform team (rédigé avec Claude) | §2 : les cartes de chiffres de l’onglet Formation affichent leur liste. Approbation du propriétaire requise |
 | 1.58 | 2026-12-22 | Zebron platform team (rédigé avec Claude) | §13 : masquer le bouton Demander de l’aide et le retrouver. Approbation du propriétaire requise |
+| 1.59 | 2026-12-22 | Zebron platform team (rédigé avec Claude) | §11 : numéros d’urgence par pays sur Ressources. Approbation du propriétaire requise |

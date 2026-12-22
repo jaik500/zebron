@@ -166,6 +166,17 @@ const CARDS: Omit<ConfigurationFeature, 'applicationName'>[] = [
     keywords: ['maintenance', 'downtime', 'links', 'resend', 'stripe', 'cloudflare'],
   },
   {
+    key: 'country-profiles',
+    applicationKey: 'core',
+    name: 'Country profiles',
+    description:
+      'Emergency numbers, local helpline and how the assistant describes Zebron, for each country.',
+    icon: 'public',
+    type: 'settings',
+    route: '/admin/configuration/countries',
+    keywords: ['country', 'countries', 'cameroon', 'emergency', 'numbers', 'helpline', '911', '117', 'profile'],
+  },
+  {
     key: 'help-assistant',
     applicationKey: 'core',
     name: 'Help assistant',

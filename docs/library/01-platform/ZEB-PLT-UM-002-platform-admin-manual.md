@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.13
+version: 1.14
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -104,6 +104,22 @@ address that you can bookmark.
   (links to production, staging, staging POS and both Firebase consoles), and
   **quick links** to outside services (**Add link**, pencil to edit, × to
   remove).
+
+**Country profiles** (`/admin/configuration/countries`, also a card under
+Settings): what changes by country. Pick a country, change a setting and
+**Save**; **Use the default** removes your change. Each save gets a version
+and is recorded in the audit log with the old and new values. Changes reach
+everyone within about 5 minutes.
+
+| Setting | Used by |
+| --- | --- |
+| Where Zebron works (assistant) | How the help assistant describes Zebron to people in that country |
+| Emergency numbers | The "Need help now?" line on Resources and the assistant's urgent help; most urgent first, labels in English and French |
+| Local helpline | "Dial …" on Resources (211 in the United States); leave empty when there is none |
+| More urgent help | Extra hotlines added to the assistant's urgent help |
+
+Check a number on an official page before saving it: people in danger rely
+on it.
 
 > Maintenance mode today marks the platform as in maintenance in the Control
 > Center but does **not** block visitors. To take an application offline, set
@@ -528,3 +544,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.11 | 2026-12-16 | Zebron owner | Approved 1.3 to 1.11 ("i approve") |
 | 1.12 | 2026-12-16 | Zebron platform team (written with Claude) | §15: message translation in Usage and costs. Owner approval needed |
 | 1.13 | 2026-12-17 | Zebron platform team (written with Claude) | §11: Separated members (Restricted Network before). Owner approval needed |
+| 1.14 | 2026-12-22 | Zebron platform team (written with Claude) | §4: Country profiles. Owner approval needed |

@@ -2785,6 +2785,7 @@ export {
   updateSupportTicket,
 } from "./support-tickets";
 export { askSupportAssistant } from "./support-assistant";
+export { updateCountryProfile } from "./country-profiles";
 export { registerForLiveSession } from "./live-sessions";
 export {
   manageTrainingGroupCourses,

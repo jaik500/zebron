@@ -2198,6 +2198,17 @@ export const routes: Routes = [
         loadComponent: () => import('./features/admin/pages/backups/platform-backups.component').then((m) => m.PlatformBackupsComponent),
     },
     // -----------------------------------------------------
+    // ADMIN COUNTRY PROFILES (ZEB-PLT-ARC-003)
+    // -----------------------------------------------------
+    {
+        path: 'admin/configuration/countries',
+        canActivate: [adminGuard],
+        data: {
+            title: 'Admin | Country profiles',
+        },
+        loadComponent: () => import('./features/admin/pages/country-profiles/country-profiles.component').then((m) => m.CountryProfilesComponent),
+    },
+    // -----------------------------------------------------
     // ADMIN HELP ASSISTANT SETTINGS
     // -----------------------------------------------------
     {

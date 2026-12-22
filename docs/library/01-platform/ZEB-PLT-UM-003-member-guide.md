@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.58
+version: 1.59
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -489,6 +489,10 @@ there is no Canada or Europe setting.
 
 ## 11. Resources
 
+**Need help now?** at the top of Resources shows the emergency numbers of your
+country (in Cameroon: police 117, SAMU 119, firefighters 118, gendarmerie 113;
+in the United States: 911 and 988). Press a number to call it.
+
 The resources directory lists services (food, housing, health, legal,
 education…). Resources in your country come first, then those open to anyone
 (**Worldwide**), then **Similar resources in other countries**, each labelled
@@ -647,3 +651,4 @@ ticket at `/support`.
 | 1.56 | 2026-12-22 | Zebron platform team (written with Claude) | §13: links in the help assistant's answers and sources open. Owner approval needed |
 | 1.57 | 2026-12-22 | Zebron platform team (written with Claude) | §2: the Learning tab's figure cards show their list when pressed. Owner approval needed |
 | 1.58 | 2026-12-22 | Zebron platform team (written with Claude) | §13: hiding the Ask for help button and bringing it back. Owner approval needed |
+| 1.59 | 2026-12-22 | Zebron platform team (written with Claude) | §11: emergency numbers by country on Resources. Owner approval needed |

@@ -4,7 +4,7 @@ Give this file to an AI assistant (or a new developer) at the start of any
 work on Zebron. It explains what Zebron is, how it is built, where things
 live, the rules every change follows, and how we work together.
 
-- **Last updated:** 22 December 2026 (guide edition 347)
+- **Last updated:** 22 December 2026 (guide edition 348)
 - **Also in the Knowledge Center** as "Zebron platform overview for the team" (support and developers), and introduced on the Internal Blog in "How Zebron works: one page for the whole team" (`scripts/seed-blog-zebron-context.mjs`).
 - **Keep it current:** when a change makes anything here wrong (a new
   application, folder, collection, function, rule or way of working), update
@@ -55,7 +55,7 @@ Firebase projects: **zebron-2b49f** (production) and **zebron-staging**
 (staging; see section 10). The local app (`ng serve`, http://localhost:4200)
 talks to the **live** production project unless built for staging. New rules
 and functions must be deployed before they work locally.
-Architecture: `docs/library/01-platform/ZEB-PLT-ARC-001-platform-architecture.md`. Proposed, not built: separate application databases (ZEB-PLT-ARC-002) and the configuration and automation foundation, country profiles and a settings resolver (ZEB-PLT-ARC-003); both wait for the owner's decision.
+Architecture: `docs/library/01-platform/ZEB-PLT-ARC-001-platform-architecture.md`. Proposed, not built: separate application databases (ZEB-PLT-ARC-002). Approved and partly built: the configuration and automation foundation (ZEB-PLT-ARC-003): settings register and resolver, country profiles (Admin → Configuration → Country profiles). ARC-002 waits for the owner's decision.
 
 ## 3. Repository layout
 
@@ -174,6 +174,7 @@ security.
   courseExams, certifications, courseAnnotations, codeLabProjects, codeLabExercises,
   careerPlans, savedJobs, jobAlerts, flashcards, communityBookmarks, documents,
   documentAnnotations)
+- `countryProfiles/{countryCode}`: a country's changes to its settings (ZEB-PLT-ARC-003): `settings`, `version`, `updatedAt`, `updatedBy`; public read, written only by updateCountryProfile. Defaults and the resolver: `core/configuration/settings-register.ts`
 - `communityProfiles/{uid}`: public profile fields only
 - `connections/{uidA_uidB}` (sorted uids): two-way connections, status
   pending | accepted | ignored | withdrawn, requesterId, recipientId,
@@ -259,7 +260,8 @@ role on the server (`requirePlatformAdministrator` and similar helpers).
   getMailAttachmentUrl (fresh Resend link for a received attachment; mail-attachments.ts)
 - **Support:** createSupportTicket (guests allowed), list…SupportTickets,
   getSupportTicket, addSupportTicketMessage, updateSupportTicket,
-  askSupportAssistant (Gemini)
+  askSupportAssistant (Gemini; emergency numbers and service area from the country profile)
+- **Configuration:** updateCountryProfile (platform administrators; country-profiles.ts)
 - **Learning:** startCourseExam, submitCourseExam, completeCourseLesson,
   startQuizExam, submitQuizExam, certification enroll/start/submit,
   getTeamLearningProgress, training group functions (members, courses,

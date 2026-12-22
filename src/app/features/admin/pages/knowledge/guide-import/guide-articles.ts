@@ -22,7 +22,7 @@ export interface GuideArticle {
   content: string;
 }
 
-export const GUIDE_EDITION = 347;
+export const GUIDE_EDITION = 348;
 
 export const GUIDE_ARTICLES: GuideArticle[] = [
   {
@@ -672,7 +672,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     category: "Support",
     audience: ["all"],
     tags: ["assistant", "AI", "help", "links", "sources", "hide", "close", "remove button"],
-    content: "# Where\n\nLook for the small robot with a gold spark (the speech bubbles at the top of RondConnect are Messages, your chats with people). The **Ask for help** button (bottom right) on partner pages and the Help & Support pages.\n\n# How it answers\n\n- It answers only from Zebron's help articles, your organization's published articles and built-in partner portal guides, matched to **your role**.\n- Each answer lists its **sources**; open a source to read it in the chat, or **Open page** for the full page.\n- Web addresses, email addresses, phone numbers and named links in answers and sources are links: Zebron pages open in place (the assistant closes), other websites open in a new tab.\n- If it can't find an answer, or your question looks like a problem, it offers **Open a support ticket** with your question filled in.\n\n# Hiding the button\n\nDon't want the button on screen? Press the small **×** on its corner (**Hide Ask for help**). It stays hidden on that phone or computer until you bring it back: **More → Show Ask for help** in the bottom bar on phones and tablets, or **Show Ask for help** in the footer on computers. Bringing it back also opens it.\n\n# Good to know\n\n- AI answers can be wrong. Check the sources, and open a ticket for anything urgent.\n- Up to 40 questions per person per hour.\n- Newly published articles are picked up within about 5 minutes.",
+    content: "# Where\n\nLook for the small robot with a gold spark (the speech bubbles at the top of RondConnect are Messages, your chats with people). The **Ask for help** button (bottom right) on partner pages and the Help & Support pages.\n\n# How it answers\n\n- It answers only from Zebron's help articles, your organization's published articles and built-in partner portal guides, matched to **your role**.\n- Each answer lists its **sources**; open a source to read it in the chat, or **Open page** for the full page.\n- Web addresses, email addresses, phone numbers and named links in answers and sources are links: Zebron pages open in place (the assistant closes), other websites open in a new tab.\n- Anyone who may be in danger gets the emergency numbers of **their country** first (Cameroon: police 117, SAMU 119, firefighters 118, gendarmerie 113; United States: 911 and 988), in their language.\n- If it can't find an answer, or your question looks like a problem, it offers **Open a support ticket** with your question filled in.\n\n# Hiding the button\n\nDon't want the button on screen? Press the small **×** on its corner (**Hide Ask for help**). It stays hidden on that phone or computer until you bring it back: **More → Show Ask for help** in the bottom bar on phones and tablets, or **Show Ask for help** in the footer on computers. Bringing it back also opens it.\n\n# Good to know\n\n- AI answers can be wrong. Check the sources, and open a ticket for anything urgent.\n- Up to 40 questions per person per hour.\n- Newly published articles are picked up within about 5 minutes.",
   },
   {
     slug: "knowledge-center-authoring",
@@ -1961,8 +1961,8 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
   },
   {
       "slug": "dev-configuration-foundation",
-      "title": "Configuration and automation foundation (design, not built)",
-      "summary": "The plan for one configuration register (platform, country, organization) with a resolver, permissions kept in the rules, and automation built from shared steps: ZEB-PLT-ARC-003, a draft not yet built.",
+      "title": "Configuration foundation: settings register, resolver and country profiles",
+      "summary": "How Zebron settings are defined once and combined by layer (platform, country, later organization), where country profiles live, and how to add a setting or a country (ZEB-PLT-ARC-003).",
       "applicationKey": "platform",
       "contentType": "documentation",
       "category": "Developer Reference",
@@ -1974,18 +1974,44 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
           "configuration",
           "ZEF",
           "Zebron Ecosystem Foundation",
+          "settings register",
+          "resolveSettings",
           "country profile",
           "countryProfiles",
-          "resolver",
-          "automation",
-          "Automation Studio",
-          "events",
-          "policy",
-          "industry template",
+          "updateCountryProfile",
+          "ConfigurationService",
+          "emergency numbers",
           "ZEB-PLT-ARC-003",
-          "multi-country",
-          "Ghana"
+          "Ghana",
+          "new country"
       ],
-      "content": "> **Status:** design only (ZEB-PLT-ARC-003, version 0.1, draft for the owner's decision, 22 December 2026). Nothing below is built yet; don't describe it as available.\n\n# The idea\n\nZebron should adapt to new countries, industries and organizations mostly by configuration. Three things stay separate:\n\n| Idea | Question | Where |\n| --- | --- | --- |\n| Configuration | What is available? | Configuration register and resolver |\n| Policy | What is allowed? | Firestore rules and Cloud Functions (no separate policy engine) |\n| Automation | What should happen? | Shared automation steps, later Automation Studio |\n\n# Phase 1 (proposed)\n\n- Layers: platform → country → organization (industry templates apply once at setup; user preferences stay where they are).\n- Each setting has a default in code and a behavior: **inherited**, **overridable** or **mandatory**.\n- Changes in Firestore: `platformConfig/{area}`, `countryProfiles/{countryCode}`, `organizations/{id}/configuration/current`. A Cloud Function writes the resolved `organizations/{id}/configuration/effective`, so pages read one document.\n- First users: the help assistant's description of Zebron and emergency numbers by country, emergency numbers on Resources, job country and currency, applications and features by country and organization.\n\n# What exists today\n\n`ZEBRON_COUNTRIES` (core/country/country.ts), `organizations/{id}.country`, the application catalogue (core/registries) and `organizations/{id}/applications/{applicationId}`, and one settings document per feature (`platformConfig/helpAssistant`, `aiEngineConfig/settings`, `rewardProgram/current`, `contentChecks/latest`).\n\n# Later phases\n\nApplications and features by country with a `canUse` helper (shows or hides only; the server still checks), change history with versions, shared automation steps (course completed, organization approved, member joins, job application, order placed), industry templates, an event log only where several applications must react (course completed first), approval of country changes, Automation Studio, and outside developers only when paying organizations ask.\n\n# Limits it respects\n\nRules size (about 23,000 bytes left; phase 1 adds under 1,500), one read per page for settings, security only on the server."
+      "content": "# Status\n\nZEB-PLT-ARC-003 was approved on 22 December 2026. Built: the settings register and resolver, country profiles and their first users. Not built yet: settings an organization may change (phase 2), shared automation steps, an event log, Automation Studio.\n\n# Files\n\n| File | What |\n| --- | --- |\n| `src/app/core/configuration/settings-register.ts` | `SETTING_DEFINITIONS` (key, label, kind, `changeableAt`, max length), `PLATFORM_DEFAULTS`, `COUNTRY_DEFAULTS`, `validSettingValue`, `resolveSettings`, `behaviorOf`, `emergencyLine`, `urgentHelpText` |\n| `functions/src/settings-register.ts` | Copy for Cloud Functions; `tests/unit/settings-register.test.ts` fails if the two differ |\n| `src/app/core/configuration/configuration.service.ts` | `ConfigurationService.settings()` for the visitor's country: code defaults at once (also on the server), then `countryProfiles/{code}` read once per country per visit |\n| `functions/src/country-profiles.ts` | `countrySettings(country)` (5-minute cache) and the callable `updateCountryProfile` |\n| `src/app/features/admin/pages/country-profiles/` | Admin → Configuration → Country profiles |\n\n# How layers combine\n\nPlatform defaults → the country's defaults in code → the country's saved changes (`countryProfiles/{code}.settings`) → (later) the organization's changes. A value counts only when the setting lists that layer in `changeableAt` and the value passes `validSettingValue`; otherwise the layer above stays. Behaviors: **mandatory** (platform only), **inherited** (set per country, organizations inherit), **overridable** (organizations may change it). Applications never combine layers themselves.\n\n# Data and rules\n\n`countryProfiles/{code}`: `{ settings, version, updatedAt, updatedBy }`. Rule: `allow get: if true` only. `updateCountryProfile` (platform administrators) checks every key and value, merges, bumps `version`, and writes an `auditLogs` entry `COUNTRY_PROFILE_UPDATED` with `before` and `after`. `null` for a key removes the change.\n\n# Settings today\n\n`assistant.serviceArea`, `safety.emergencyNumbers` (label, labelFr, number), `safety.localHelpLine`, `safety.moreHelp`, all per country. Used by Resources (\"Need help now?\" line, \"Dial …\" lines) and `askSupportAssistant` (the browser sends `country` and `language`; the prompt's description of Zebron, the urgent help source and the crisis answer come from the country).\n\n# Adding a setting\n\n1. Add it to `ZebronSettings`, `SETTING_DEFINITIONS` and the defaults in **both** register files.\n2. Read it through `ConfigurationService` or `countrySettings`, never from Firestore directly.\n3. Add tests, a knowledge article and the admin manual (ZEB-PLT-UM-002 §4).\n\n# Adding a country\n\nAdd it to `ZEBRON_COUNTRIES` (core/country/country.ts) and `ORGANIZATION_COUNTRIES` (functions), then a `COUNTRY_DEFAULTS` entry with official emergency numbers (the register test fails without one). Its profile then appears in Admin."
+  },
+  {
+      "slug": "country-profiles",
+      "title": "Country profiles: emergency numbers and country settings",
+      "summary": "Where platform administrators change what differs by country (emergency numbers, local helpline, how the assistant describes Zebron), and how changes are recorded.",
+      "applicationKey": "platform",
+      "contentType": "how-to",
+      "category": "Platform Administration",
+      "audience": [
+          "support"
+      ],
+      "tags": [
+          "country profile",
+          "country profiles",
+          "emergency numbers",
+          "117",
+          "119",
+          "911",
+          "988",
+          "211",
+          "helpline",
+          "Cameroon",
+          "United States",
+          "configuration",
+          "settings by country"
+      ],
+      "content": "# Where\n\n**Admin → Configuration → Country profiles** (/admin/configuration/countries), also a card on the Control Center **Settings** tab. Zebron platform administrators only.\n\n# What you can change\n\n| Setting | Where people see it |\n| --- | --- |\n| **Where Zebron works (assistant)** | How the help assistant describes Zebron to people in that country |\n| **Emergency numbers** | **Need help now?** on Resources, and the first thing the assistant gives someone who may be in danger. Most urgent first; each has an English and a French label |\n| **Local helpline** | **Dial …** on Resources (211 in the United States). Empty means none, and Resources says to ask the assistant instead |\n| **More urgent help** | Extra hotlines added to the assistant's urgent help |\n\n# How to change one\n\n1. Choose the country at the top.\n2. Edit the setting and press **Save**. The badge changes to **Changed for this country**.\n3. **Use the default** removes your change; Zebron's default for that country applies again.\n\nChanges reach everyone within about 5 minutes. Each save gets a version number and an audit log entry (**COUNTRY_PROFILE_UPDATED**) with the old and new values, so it can be checked and undone.\n\n# Good to know\n\n- Check every number on an official page before saving: people in danger rely on it.\n- Numbers use digits only (2 to 15, an optional +); every emergency number needs both labels, or **Save** stays off and the page says the value isn't valid.\n- Defaults today: Cameroon police 117, SAMU 119, firefighters 118, gendarmerie 113, no local helpline; United States 911, 988 and 211.\n- Organizations can't change these settings; they follow their country."
   },
 ];

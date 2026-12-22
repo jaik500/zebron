@@ -9,6 +9,8 @@ import { Location } from '../../../../core/models/location.model';
 import { Resource } from '../../../../core/models/resource.model';
 import { CountryCode, ResourceCountry, countryInSearch, resourceCountry } from '../../../../core/country/country';
 import { CountryService } from '../../../../core/country/country.service';
+import { ConfigurationService } from '../../../../core/configuration/configuration.service';
+import { I18nService } from '../../../../core/i18n/i18n.service';
 import { ResourceType } from '../../../../core/models/resource-type.model';
 import { CategoryService } from '../../../../core/services/category.service';
 import { LocationService } from '../../../../core/services/location.service';
@@ -102,9 +104,18 @@ const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type
                 </button>
               </form>
 
-              <p class="mt-5 text-sm leading-6 text-white/85">
-                {{ 'Need help now? Emergency' | t }} <a href="tel:911" class="font-semibold text-white underline">911</a> {{ '· Crisis' | t }} <a href="tel:988" class="font-semibold text-white underline">988</a> {{ '· Outside our area?' | t }} <a href="https://www.211.org" target="_blank" rel="noopener noreferrer" class="font-semibold text-white underline">{{ 'Find your local 211' | t }}</a>.
-              </p>
+              <!-- The visitor's country's emergency numbers (country profiles, Admin → Country profiles). -->
+              @if (config.emergencyNumbers().length) {
+                <p class="mt-5 text-sm leading-6 text-white/85" data-testid="emergency-numbers">
+                  {{ 'Need help now?' | t }}
+                  @for (item of config.emergencyNumbers(); track item.number; let last = $last) {
+                    {{ language() === 'fr' ? item.labelFr : item.label }} <a [href]="'tel:' + item.number" class="font-semibold text-white underline">{{ item.number }}</a>@if (!last) {<span aria-hidden="true"> ·</span>}
+                  }
+                  @if (config.localHelpLine() === '211') {
+                    {{ '· Outside our area?' | t }} <a href="https://www.211.org" target="_blank" rel="noopener noreferrer" class="font-semibold text-white underline">{{ 'Find your local 211' | t }}</a>
+                  }
+                </p>
+              }
             </div>
           </div>
         </section>
@@ -168,7 +179,11 @@ const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type
           <div class="rounded-2xl border border-gray-200 bg-white p-4 sm:p-5 shadow-sm">
             <mat-icon class="text-brand" aria-hidden="true">support_agent</mat-icon>
             <h2 class="mt-2 text-base font-bold text-navy">{{ 'Can\\'t find what you need?' | t }}</h2>
-            <p class="mt-1 text-sm text-gray-600">{{ 'Dial' | t }} <a href="tel:211" class="font-semibold text-brand hover:underline">211</a> {{ 'to talk to someone near you, or ask our assistant (bottom right).' | t }}</p>
+            @if (config.localHelpLine(); as line) {
+              <p class="mt-1 text-sm text-gray-600">{{ 'Dial' | t }} <a [href]="'tel:' + line" class="font-semibold text-brand hover:underline">{{ line }}</a> {{ 'to talk to someone near you, or ask our assistant (bottom right).' | t }}</p>
+            } @else {
+              <p class="mt-1 text-sm text-gray-600">{{ 'Ask our assistant (bottom right), or tell us what is missing.' | t }}</p>
+            }
           </div>
           <div class="rounded-2xl border border-gray-200 bg-white p-4 sm:p-5 shadow-sm">
             <mat-icon class="text-brand" aria-hidden="true">add_business</mat-icon>
@@ -424,9 +439,13 @@ const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type
                     @if (refined()) {
                       {{ 'Try removing a filter.' | t }}
                     } @else {
-                      {{ 'We\\'re still adding services. Dial' | t }}
-                      <a href="tel:211" class="font-semibold text-brand hover:underline">211</a>
-                      {{ 'to talk to someone near you, or ask our assistant.' | t }}
+                      @if (config.localHelpLine(); as line) {
+                        {{ 'We\\'re still adding services. Dial' | t }}
+                        <a [href]="'tel:' + line" class="font-semibold text-brand hover:underline">{{ line }}</a>
+                        {{ 'to talk to someone near you, or ask our assistant.' | t }}
+                      } @else {
+                        {{ 'We\\'re still adding services. Ask our assistant (bottom right).' | t }}
+                      }
                     }
                   </p>
                   <div class="mt-4 flex flex-wrap justify-center gap-2">
@@ -493,6 +512,8 @@ export class ResourceListComponent implements OnInit {
   private readonly categoryService = inject(CategoryService);
   private readonly locationService = inject(LocationService);
   private readonly country = inject(CountryService);
+  protected readonly config = inject(ConfigurationService);
+  protected readonly language = inject(I18nService).language;
   private readonly resourceTypeService = inject(ResourceTypeService);
   private readonly bootcampService = inject(BootcampService);
   private readonly directoryService = inject(DirectoryService);

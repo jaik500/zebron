@@ -20,6 +20,8 @@ import { firebaseFunctions } from '../../../core/services/firebase-config';
 import { HelpAssistantSettingsService } from '../../../core/services/help-assistant-settings.service';
 import { DEFAULT_HELP_ASSISTANT_SETTINGS } from '../../../core/models/help-assistant-settings.model';
 import { PersonalizationService } from '../../../core/services/personalization.service';
+import { CountryService } from '../../../core/country/country.service';
+import { I18nService } from '../../../core/i18n/i18n.service';
 import { AssistantVisibilityService } from '../../../core/services/assistant-visibility.service';
 import { AssistantIconComponent } from './assistant-icon.component';
 import { FormattedTextComponent } from '../../../shared/text-format/formatted-text.component';
@@ -300,6 +302,8 @@ export class SupportAssistantComponent {
 
   private readonly router = inject(Router);
   private readonly personalization = inject(PersonalizationService);
+  private readonly country = inject(CountryService);
+  private readonly i18n = inject(I18nService);
   protected readonly visibility = inject(AssistantVisibilityService);
   /** The note after hiding shows for a few seconds. */
   protected readonly justHidden = signal(false);
@@ -417,6 +421,8 @@ export class SupportAssistantComponent {
           history: Array<{ role: string; text: string }>;
           locationId: string | null;
           page: string;
+          country: string;
+          language: string;
         },
         AssistantReply
       >(firebaseFunctions, 'askSupportAssistant');
@@ -428,6 +434,9 @@ export class SupportAssistantComponent {
         // The area chosen in the location picker, to favour nearby results.
         locationId: this.personalization.preferences().locationId ?? null,
         page: this.router.url.split('?')[0].slice(0, 200),
+        // Emergency numbers and how Zebron is described follow the country (country profiles).
+        country: this.country.country(),
+        language: this.i18n.language(),
       });
 
       this.lastScope.set(result.data.scope);

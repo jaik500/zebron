@@ -5344,6 +5344,12 @@ service cloud.firestore {
      * secret). Only platform administrators save, with every field
      * checked. The askSupportAssistant function clamps the values again.
      */
+    // Country profiles (ZEB-PLT-ARC-003): public emergency numbers and
+    // country settings; written only by updateCountryProfile.
+    match /countryProfiles/{countryCode} {
+      allow get: if true;
+    }
+
     match /platformConfig/{configId} {
       allow get: if configId == "helpAssistant";
       allow list: if false;

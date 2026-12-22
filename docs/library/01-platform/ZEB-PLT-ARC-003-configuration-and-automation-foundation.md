@@ -3,22 +3,23 @@ id: ZEB-PLT-ARC-003
 title: "Platform: Configuration and automation foundation (design)"
 application: Platform
 type: Architecture
-version: 0.1
-status: Draft
+version: 1.1
+status: Approved
 owner: Zebron platform team
-approved_by:
-approved_on:
+approved_by: Zebron owner
+approved_on: 2026-12-22
 created: 2026-12-22
-last_reviewed:
-next_review:
+last_reviewed: 2026-12-22
+next_review: 2027-06-22
 classification: Internal
 language: en
 ---
 
 # Configuration and automation foundation: design
 
-**Draft for the owner's decision.** Nothing in this document is built yet.
-It answers the owner's proposal of 22 December 2026 for a "Zebron
+**Approved by the owner on 22 December 2026** ("Approve, start phase 1"),
+with the name Zebron Ecosystem Foundation (ZEF). Phase 1 is partly built:
+see section 13. This document answers the owner's proposal of 22 December 2026 for a "Zebron
 Configuration & Automation Ecosystem" (working name **Zebron Ecosystem
 Foundation**, ZEF). It keeps that proposal's goals and principles and sets an
 order of work that fits Zebron's code, costs and security model as they are
@@ -308,8 +309,34 @@ Each phase is released on its own, with its knowledge articles and manuals.
 5. Name: keep **Zebron Ecosystem Foundation (ZEF)** as the name for this
    work, or choose another.
 
+## 13. What is built
+
+Phase 1, first part (22 December 2026):
+
+| Part | Where |
+| --- | --- |
+| Settings register and resolver | `src/app/core/configuration/settings-register.ts` (copy for functions: `functions/src/settings-register.ts`; `tests/unit/settings-register.test.ts` keeps them equal) |
+| Settings | `assistant.serviceArea`, `safety.emergencyNumbers`, `safety.localHelpLine`, `safety.moreHelp`, all set per country (inherited by organizations) |
+| Country profiles | Defaults for US and CM in the register; changes in `countryProfiles/{code}` (anyone may read; only `updateCountryProfile` writes, for platform administrators, with an audit log entry holding the previous and new values and a version) |
+| Admin page | **Admin → Configuration → Country profiles** (`/admin/configuration/countries`) |
+| Browser | `ConfigurationService` (core/configuration): code defaults at once, the country's saved changes read once per visit |
+| First users | Resources shows the visitor's country's emergency numbers and local helpline; the help assistant describes Zebron by country and gives that country's emergency numbers first (`countrySettings()`, functions/src/country-profiles.ts, kept 5 minutes) |
+
+Not built yet, and why: the **organization layer** (`configuration/current`
+and the `effective` document, section 4.3) waits for the first setting an
+organization may change; today every setting is set per country, so pages
+read the country profile directly. It comes with phase 2 (applications and
+features by organization).
+
+Cameroon's emergency numbers come from official government travel advice
+(Canada: police 117, firefighters 118, medical help 119; France: gendarmerie
+113). Cameroon has no national crisis or 211-style line in the defaults;
+add one in Country profiles when an official number is confirmed.
+
 ## Revision history
 
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-22 | Zebron platform team (written with Claude) | First draft, from the owner's proposal of 22 December 2026 and the code as of commit `278b8bd` |
+| 1.0 | 2026-12-22 | Zebron owner | Approved ("Approve, start phase 1") |
+| 1.1 | 2026-12-22 | Zebron platform team (written with Claude) | §13: what phase 1 built (register, resolver, country profiles, first users); organization layer moved to phase 2 |
