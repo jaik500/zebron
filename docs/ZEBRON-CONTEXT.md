@@ -4,7 +4,7 @@ Give this file to an AI assistant (or a new developer) at the start of any
 work on Zebron. It explains what Zebron is, how it is built, where things
 live, the rules every change follows, and how we work together.
 
-- **Last updated:** 22 December 2026 (guide edition 368)
+- **Last updated:** 22 December 2026 (guide edition 370)
 - **Also in the Knowledge Center** as "Zebron platform overview for the team" (support and developers), and introduced on the Internal Blog in "How Zebron works: one page for the whole team" (`scripts/seed-blog-zebron-context.mjs`).
 - **Keep it current:** when a change makes anything here wrong (a new
   application, folder, collection, function, rule or way of working), update
@@ -465,9 +465,9 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
   `tests/unit/i18n-coverage.test.ts` stops new gaps. Seeded programs
   can be bilingual: French twin courses (`language`, `translations`,
   `translationOf`), a language badge in the catalog and a Lire en français /
-  Read in English link (article `dev-bilingual-programs`; first one
-  `scripts/seed-sales-bd-program.mjs`). Course authoring has no language yet:
-  `docs/FRENCH-COURSES-PROPOSAL.md`. Article `dev-adding-french`.
+  Read in English link (article `dev-bilingual-programs`; programs
+  `scripts/seed-sales-bd-program.mjs`, `scripts/seed-marketing-program.mjs`).
+  Course authoring has no language yet: `docs/FRENCH-COURSES-PROPOSAL.md`. Article `dev-adding-french`.
 - **Dashboards:** shared dashboard engine in `shared/dashboards`.
 - **Management dashboard (/admin/insights, platform admins):** anonymous visit counts and speed without cookies or Google Analytics. `InsightsService` (core/insights, started in app.ts) sends one small beacon per hidden page to `POST /api/insights` (no id, no account; localStorage keeps only the last visit date); `/api/vitals` records also feed it. `src/server/insights-collector.ts` adds them up in memory and writes `insightsDaily/{yyyy-mm-dd}` (UTC, map `d` per country US/CM/OT, not indexed) with `FieldValue.increment` at most once a minute per instance. `GET /api/admin/insights` (`src/server/insights-routes.ts`) reads the day documents (cached) plus cached `count()` outcomes. It also counts channels (utm_source or referrer reduced to a name) and landing page groups, and gives comparisons with the previous period and last year and a 6-month view. The page is a personal widget dashboard: registry `features/admin/pages/insights/insights-widgets.ts` (pure TS, data through `InsightsDataSource`, meant to be reused by organization dashboards later), layouts in `users/{uid}/preferences/insightsDashboards` (owner only); each distinct period and country is loaded once. Admin dashboard cards **Visitors this week** and **Speed (7 days)**. Article `dev-management-dashboard`.
 
