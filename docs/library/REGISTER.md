@@ -25,6 +25,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | ZEB-PLT-ARC-001 | Platform Architecture | 1.1 | Approved | Internal | en | 2027-12-05 | `01-platform/ZEB-PLT-ARC-001-platform-architecture.md` |
 | ZEB-PLT-ARC-002 | Separate application databases (design, Community first) | 0.1 | Draft (for the owner's decision) | Internal | en | — | `01-platform/ZEB-PLT-ARC-002-separate-application-databases.md` |
+| ZEB-PLT-ARC-003 | Configuration and automation foundation (design) | 0.1 | Draft (for the owner's decision) | Internal | en | — | `01-platform/ZEB-PLT-ARC-003-configuration-and-automation-foundation.md` |
 | ZEB-PLT-SOP-001 | Software Release and Deployment SOP | 1.0 | Approved | Internal | en | 2027-06-05 | `01-platform/ZEB-PLT-SOP-001-release-and-deployment.md` |
 | ZEB-PLT-UM-001 | Organization owner and administrator manual | 1.5 | Approved (1.1 to 1.5 awaiting approval) | Public | en, fr | 2027-06-06 | `01-platform/ZEB-PLT-UM-001-organization-admin-manual.md`, `.fr.md` |
 | ZEB-PLT-UM-002 | Platform administrator manual | 1.13 | Approved (1.12 and 1.13 awaiting approval) | Internal | en | 2027-06-06 | `01-platform/ZEB-PLT-UM-002-platform-admin-manual.md` |

@@ -4,7 +4,7 @@ Give this file to an AI assistant (or a new developer) at the start of any
 work on Zebron. It explains what Zebron is, how it is built, where things
 live, the rules every change follows, and how we work together.
 
-- **Last updated:** 22 December 2026 (guide edition 346)
+- **Last updated:** 22 December 2026 (guide edition 347)
 - **Also in the Knowledge Center** as "Zebron platform overview for the team" (support and developers), and introduced on the Internal Blog in "How Zebron works: one page for the whole team" (`scripts/seed-blog-zebron-context.mjs`).
 - **Keep it current:** when a change makes anything here wrong (a new
   application, folder, collection, function, rule or way of working), update
@@ -55,7 +55,7 @@ Firebase projects: **zebron-2b49f** (production) and **zebron-staging**
 (staging; see section 10). The local app (`ng serve`, http://localhost:4200)
 talks to the **live** production project unless built for staging. New rules
 and functions must be deployed before they work locally.
-Architecture: `docs/library/01-platform/ZEB-PLT-ARC-001-platform-architecture.md`.
+Architecture: `docs/library/01-platform/ZEB-PLT-ARC-001-platform-architecture.md`. Proposed, not built: separate application databases (ZEB-PLT-ARC-002) and the configuration and automation foundation, country profiles and a settings resolver (ZEB-PLT-ARC-003); both wait for the owner's decision.
 
 ## 3. Repository layout
 
