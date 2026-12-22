@@ -22,8 +22,8 @@ import { BlogTab } from '../blog-access.service';
   imports: [NgClass, RouterLink, MatFormFieldModule, MatIconModule, MatInputModule, TranslatePipe],
   template: `
     <header class="border-b border-black/10 bg-linear-to-r from-brand-dark via-brand to-brand text-white shadow-[0_2px_8px_rgba(3,45,66,0.18)]">
-      <div class="mx-auto max-w-7xl px-4 pt-1.5 sm:px-6 lg:px-8">
-        <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5">
+      <div class="mx-auto max-w-7xl px-4 pt-1 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1">
           <div class="min-w-0 flex-1">
             <!-- The Zebron header shows the page name: the title is for screen readers. -->
             <h1 class="sr-only">{{ title() | t }}</h1>
@@ -39,7 +39,7 @@ import { BlogTab } from '../blog-access.service';
             <mat-form-field
               appearance="outline"
               class="zb-field zb-field--flush zb-search"
-              style="--mat-form-field-container-height: 34px; --mat-form-field-container-vertical-padding: 5px"
+              style="--mat-form-field-container-height: 32px; --mat-form-field-container-vertical-padding: 4px"
               subscriptSizing="dynamic"
             >
               <mat-label>{{ 'Search posts' | t }}</mat-label>
@@ -84,11 +84,11 @@ import { BlogTab } from '../blog-access.service';
           }
         </div>
 
-        <nav class="-mx-1 mt-1.5 flex gap-1 overflow-x-auto px-1 [scrollbar-width:none]" [attr.aria-label]="'Blog sections' | t">
+        <nav class="-mx-1 mt-1 flex gap-1 overflow-x-auto px-1 [scrollbar-width:none]" [attr.aria-label]="'Blog sections' | t">
           @for (tab of tabs(); track tab.key) {
             <a
               [routerLink]="tab.link"
-              class="inline-flex shrink-0 items-center gap-1.5 rounded-t-lg px-3 py-1.5 text-sm transition focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white/50"
+              class="inline-flex shrink-0 items-center gap-1.5 rounded-t-lg px-3 py-1 text-sm transition focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white/50"
               [ngClass]="
                 tab.key === active()
                   ? 'bg-slate-50 font-bold text-brand'
