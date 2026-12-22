@@ -22,6 +22,7 @@ import { reviewableOrganization } from './company-posters';
   template: `
     <div class="mx-auto max-w-5xl px-4 py-8 sm:px-6">
       <a [routerLink]="['/companies', key(), 'jobs']" class="text-sm font-semibold text-brand hover:underline">← {{ 'Manage jobs' | t }}</a>
+      <a [routerLink]="['/companies', key(), 'employees']" class="ml-4 text-sm font-semibold text-brand hover:underline">{{ 'Employees' | t }}</a>
       <h1 class="mt-2 text-2xl font-bold text-navy dark:text-slate-100">
         {{ 'Applications' | t }}@if (company(); as page) { · {{ page.name }} }
       </h1>

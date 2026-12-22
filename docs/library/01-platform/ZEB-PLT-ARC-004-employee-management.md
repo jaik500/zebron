@@ -3,21 +3,21 @@ id: ZEB-PLT-ARC-004
 title: "Platform: Employee management after hiring (design)"
 application: Platform
 type: Architecture
-version: 0.1
-status: Draft
+version: 1.0
+status: Approved
 owner: Zebron platform team
-approved_by:
-approved_on:
+approved_by: Zebron owner
+approved_on: 2026-12-22
 created: 2026-12-22
-last_reviewed:
-next_review:
+last_reviewed: 2026-12-22
+next_review: 2027-06-22
 classification: Internal
 language: en
 ---
 
 # Employee management after hiring: design
 
-**Draft for the owner's decision.** None of this is built. The only part
+**Approved by the owner on 22 December 2026** (decisions in section 9). Phase 1 (employee record) is being built; see section 7. The only part
 that exists is the **Hired** status on an application (Apply on Zebron,
 December 2026). This document proposes what happens after someone is
 hired: an employee record, onboarding, contracts and documents and,
@@ -135,17 +135,21 @@ Phase 1 and 2 add reads only when an owner, admin or manager opens the
 employee pages (one query per organization page view), and a few writes per
 hire. No scheduled jobs except the yearly retention clean-up.
 
-## 9. Decisions for the owner
+## 9. Decisions (owner, 22 December 2026)
 
-1. Create the **Zebron (internal)** organization for Zebron's own hiring?
-2. May **managers** see pay and ID documents, or owners and admins only
-   (proposal: owners and admins only)?
-3. Retention after employment ends (proposal: 5 years, per country)?
-4. Phase 3 offer letter by email: yes or no?
-5. Start phase 1 now, or after the first hires through Apply on Zebron?
+1. **Zebron (internal):** yes. Zebron's own hires go to an internal
+   organization, created through the normal organization application and
+   named in `platformConfig/employer` (`scripts/set-zebron-employer.mjs`).
+2. **Pay and ID documents:** owners and administrators only; managers see
+   the rest of the record.
+3. **Retention:** 5 years after employment ends (`deleteAfter` on the
+   record). The clean-up job comes with phase 2.
+4. **Offer letter by email (phase 3):** decide later.
+5. **Start:** phase 1 now.
 
 ## Revision history
 
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-22 | Zebron platform team (written with Claude) | First draft, after Apply on Zebron, organization applications and interviews were built |
+| 1.0 | 2026-12-22 | Zebron platform team (written with Claude) | Approved by the owner; decisions recorded in section 9 |

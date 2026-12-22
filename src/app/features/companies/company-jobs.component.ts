@@ -45,6 +45,10 @@ import { CompanyJobsService, ManagedJob } from './company-jobs.service';
             class="inline-flex h-10 items-center gap-1 rounded-full border border-brand px-4 text-sm font-semibold text-brand hover:bg-brand/5">
             <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px] !leading-none">assignment_ind</mat-icon>{{ 'Applications' | t }}
           </a>
+          <a [routerLink]="['/companies', key(), 'employees']" data-testid="company-employees"
+            class="inline-flex h-10 items-center gap-1 rounded-full border border-brand px-4 text-sm font-semibold text-brand hover:bg-brand/5">
+            <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px] !leading-none">badge</mat-icon>{{ 'Employees' | t }}
+          </a>
           <a [routerLink]="['/companies', key(), 'jobs', 'new']" data-testid="company-post-job"
             class="inline-flex h-10 items-center gap-1 rounded-full bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark">
             <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px] !leading-none">add</mat-icon>{{ 'Post a job' | t }}
