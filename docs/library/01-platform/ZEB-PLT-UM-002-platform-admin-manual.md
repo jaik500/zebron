@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.18
+version: 1.19
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -248,6 +248,13 @@ company's job, that organization's managers and above).
 Applicants get a confirmation email and follow their applications on **My
 applications** (simple status, no email when it changes, except interviews).
 Employee records after hiring: design ZEB-PLT-ARC-004 (Draft).
+
+**Post a job to Facebook:** on an open job, **⋮ → Post to Facebook** opens
+**Post to Zebron's Facebook Page**: edit the suggested text (English, and
+French for jobs in Cameroon) beside a live **Preview**, then **Post to
+Facebook**. It is published on Zebron's Page straight away, as **Zebron**,
+with the job's link card; no personal profile is shown. It works only on
+zebron.org (setup: knowledge article "Sharing on Facebook").
 
 **Company pages** (`/companies`): each active organization gets a public page
 built from its profile (name, description, website, country, logo,
@@ -577,4 +584,5 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.15 | 2026-12-22 | Zebron owner | Approved 1.15 ("Where do i approve. if it is here, then I approve!") |
 | 1.16 | 2026-12-22 | Zebron platform team (written with Claude) | §9: Apply on Zebron and Applications. Owner approval needed |
 | 1.17 | 2026-12-22 | Zebron platform team (written with Claude) | §9: no email to Zebron per application. Owner approval needed |
-| 1.18 | 2026-12-22 | Zebron platform team (written with Claude) | §9: interviews, organizations' applications, My applications, staff notes kept apart. Owner approval needed |
+| 1.18 | 2026-12-22 | Zebron platform team (written with Claude) | §9: Post a job to Facebook from Admin → Jobs. Owner approval needed |
+| 1.19 | 2026-12-22 | Zebron platform team (written with Claude) | §9: interviews, organizations' applications, My applications, staff notes kept apart. Owner approval needed |

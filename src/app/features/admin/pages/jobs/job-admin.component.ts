@@ -35,6 +35,12 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
 
 import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
+import { MatDialog } from '@angular/material/dialog';
+import {
+  FacebookPostDialogComponent,
+  FacebookPostDialogData,
+  jobFacebookMessage,
+} from '../../../../shared/components/facebook-post-dialog/facebook-post-dialog.component';
 
 /** Jobs drawn per page in Admin → Jobs (Show more adds as many again). */
 const JOBS_PAGE_SIZE = 100;
@@ -770,6 +776,10 @@ const JOBS_PAGE_SIZE = 100;
               <mat-icon>open_in_new</mat-icon>
               <span>View on the job board</span>
             </a>
+            <button mat-menu-item type="button" (click)="postToFacebook(job)" data-testid="admin-job-facebook">
+              <mat-icon class="!text-[#1877f2]">campaign</mat-icon>
+              <span>Post to Facebook</span>
+            </button>
           }
 
           <mat-divider></mat-divider>
@@ -795,6 +805,8 @@ export class JobAdminComponent implements OnInit {
   private readonly authService = inject(AuthService);
 
   private readonly toast = inject(HotToastService);
+
+  private readonly dialog = inject(MatDialog);
 
   private readonly pageTitleService = inject(PageTitleService);
 
@@ -1349,6 +1361,23 @@ export class JobAdminComponent implements OnInit {
   // =========================================================
   // Delete Job
   // =========================================================
+
+  /** Post an open job to Zebron's Facebook Page, after editing the text (shared dialog). */
+  protected postToFacebook(job: Job): void {
+    if (!job.id) return;
+    const place = [job.location?.city, job.location?.country].filter(Boolean).join(', ');
+    this.dialog.open<FacebookPostDialogComponent, FacebookPostDialogData>(FacebookPostDialogComponent, {
+      width: '920px',
+      maxWidth: '96vw',
+      autoFocus: 'first-tabbable',
+      data: {
+        link: `https://zebron.org/jobs/${encodeURIComponent(job.id)}`,
+        message: jobFacebookMessage(job),
+        cardTitle: job.title,
+        cardSubtitle: [job.organizationName, place].filter(Boolean).join(' · '),
+      },
+    });
+  }
 
   protected async deleteJob(job: Job): Promise<void> {
     if (!job.id) {

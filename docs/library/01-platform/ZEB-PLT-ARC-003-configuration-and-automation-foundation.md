@@ -3,7 +3,7 @@ id: ZEB-PLT-ARC-003
 title: "Platform: Configuration and automation foundation (design)"
 application: Platform
 type: Architecture
-version: 1.1
+version: 1.2
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -209,6 +209,10 @@ application switched on. The foundation adds:
   Cloud Functions** that read the effective configuration and refuse when a
   feature is off or a role is missing.
 
+The detailed design for narrowing roles, switching tasks off per role or
+person and delegating tasks is ZEB-PLT-ARC-005 (access switches and
+delegation).
+
 There is no separate policy engine service: it would duplicate the rules,
 and anything only the browser checks can be bypassed.
 
@@ -340,3 +344,4 @@ add one in Country profiles when an official number is confirmed.
 | 0.1 | 2026-12-22 | Zebron platform team (written with Claude) | First draft, from the owner's proposal of 22 December 2026 and the code as of commit `278b8bd` |
 | 1.0 | 2026-12-22 | Zebron owner | Approved ("Approve, start phase 1") |
 | 1.1 | 2026-12-22 | Zebron platform team (written with Claude) | §13: what phase 1 built (register, resolver, country profiles, first users); organization layer moved to phase 2 |
+| 1.2 | 2026-12-22 | Zebron platform team (written with Claude) | §6: points to ZEB-PLT-ARC-005 for the access switches and delegation design. Owner approval needed |

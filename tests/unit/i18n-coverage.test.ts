@@ -18,7 +18,8 @@ type Row = { file: string; area: string; hardCoded: Item[]; missing: Item[] };
 const MAX_HARD_CODED_OUTSIDE_ADMIN = 19;
 // 2350: +19 for Admin → Country profiles (22 December 2026), English like the other admin pages.
 // 2358: +8 for Admin → Jobs → Applications and the job form's Apply on Zebron switch (22 December 2026).
-const MAX_UNTRANSLATED_IN_ADMIN = 2358;
+// 2359: +1 for Admin → Jobs → ⋮ Post to Facebook (22 December 2026).
+const MAX_UNTRANSLATED_IN_ADMIN = 2359;
 
 const { rows } = scanApp(process.cwd()) as { rows: Row[] };
 const isAdmin = (row: Row) => row.area === 'Platform admin';
