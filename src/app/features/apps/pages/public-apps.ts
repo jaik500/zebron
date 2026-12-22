@@ -30,7 +30,7 @@ export interface PublicApp {
 }
 
 export const PUBLIC_APP_GROUPS: PublicAppGroup[] = [
-  { key: "find-help", title: "Find help", description: "Services and programs near you or online.", icon: "volunteer_activism", tone: "bg-teal-50 text-[#007979]" },
+  { key: "find-help", title: "Find help", description: "Services and programs near you or online.", icon: "volunteer_activism", tone: "bg-teal-50 text-brand" },
   { key: "work-learning", title: "Work and learning", description: "Jobs, training and exam practice.", icon: "school", tone: "bg-sky-50 text-sky-700" },
   { key: "connect", title: "Connect and get support", description: "Talk with others and reach the Zebron team.", icon: "forum", tone: "bg-violet-50 text-violet-700" },
   { key: "tools", title: "Free tools", description: "Quick calculators and helpers.", icon: "calculate", tone: "bg-amber-50 text-amber-700" },

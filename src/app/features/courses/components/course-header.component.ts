@@ -43,13 +43,13 @@ export type CourseTab = 'learning' | 'catalog' | 'careers' | 'certifications' | 
   template: `
     <!-- The ::before strip carries the header colours upward, so the space above it (seen when
          the page is pulled down on a phone, under the fixed top bar) is the header's colour, not the page's. -->
-    <header class="relative bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-[100vh] before:bg-gradient-to-r before:from-[#007979] before:via-[#00706f] before:to-[#2a835f] before:content-['']">
+    <header class="relative bg-gradient-to-r from-brand via-brand-via to-brand-end text-white before:pointer-events-none before:absolute before:inset-x-0 before:bottom-full before:h-[100vh] before:bg-gradient-to-r before:from-brand before:via-brand-via before:to-brand-end before:content-['']">
       <div class="mx-auto max-w-7xl px-4 sm:px-2 lg:px-8" [ngClass]="showTabs() ? 'pt-3' : 'py-2'">
         <div class="flex flex-wrap items-center gap-x-3 gap-y-2">
           @if (backLink()) {
             <a
               [routerLink]="backLink()"
-              class="zb-back-nav hidden h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/85 transition hover:bg-white/15 hover:text-white focus:outline-none focus:ring-2 focus:ring-white/50 md:inline-flex"
+              class="zb-back-nav hidden h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/85 transition hover:bg-always-white/15 hover:text-white focus:outline-none focus:ring-2 focus:ring-white/50 md:inline-flex"
               [attr.aria-label]="'Back' | t"
               [title]="'Back' | t"
             >
@@ -94,7 +94,7 @@ export type CourseTab = 'learning' | 'catalog' | 'careers' | 'certifications' | 
             <button
               #searchToggle
               type="button"
-              class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/85 transition hover:bg-white/15 hover:text-white sm:hidden"
+              class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/85 transition hover:bg-always-white/15 hover:text-white sm:hidden"
               (click)="toggleMobileSearch(searchInput)"
               [attr.aria-expanded]="mobileSearchOpen()"
               aria-controls="course-search"
@@ -138,8 +138,8 @@ export type CourseTab = 'learning' | 'catalog' | 'careers' | 'certifications' | 
                 class="inline-flex shrink-0 items-center gap-1.5 rounded-t-lg px-3 py-2 text-sm font-medium transition"
                 [ngClass]="[
                   tab.key === activeTab()
-                    ? 'bg-slate-50 font-semibold text-[#007979]'
-                    : 'text-white/85 hover:bg-white/10 hover:text-white',
+                    ? 'bg-slate-50 font-semibold text-brand'
+                    : 'text-white/85 hover:bg-always-white/10 hover:text-white',
                   isSecondary(tab.key) && tab.key !== activeTab() ? 'max-md:hidden' : ''
                 ]"
                 [attr.aria-current]="tab.key === activeTab() ? 'page' : null"
@@ -153,7 +153,7 @@ export type CourseTab = 'learning' | 'catalog' | 'careers' | 'certifications' | 
             <!-- Phones: every tab, in a menu at the far right. -->
             <button
               type="button"
-              class="mb-1 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/85 transition hover:bg-white/15 hover:text-white focus:outline-none focus:ring-2 focus:ring-white/50 md:hidden"
+              class="mb-1 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/85 transition hover:bg-always-white/15 hover:text-white focus:outline-none focus:ring-2 focus:ring-white/50 md:hidden"
               [matMenuTriggerFor]="tabMenu"
               [attr.aria-label]="'More' | t"
               [title]="'More' | t"
@@ -166,9 +166,9 @@ export type CourseTab = 'learning' | 'catalog' | 'careers' | 'certifications' | 
                   mat-menu-item
                   [routerLink]="tab.link"
                   [attr.aria-current]="tab.key === activeTab() ? 'page' : null"
-                  [ngClass]="tab.key === activeTab() ? '!bg-teal-50 !font-semibold !text-[#007979]' : ''"
+                  [ngClass]="tab.key === activeTab() ? '!bg-teal-50 !font-semibold !text-brand' : ''"
                 >
-                  <mat-icon aria-hidden="true" [ngClass]="tab.key === activeTab() ? '!text-[#007979]' : ''">{{ tab.icon }}</mat-icon>
+                  <mat-icon aria-hidden="true" [ngClass]="tab.key === activeTab() ? '!text-brand' : ''">{{ tab.icon }}</mat-icon>
                   <span>{{ tab.label | t }}</span>
                 </a>
               }
@@ -191,10 +191,10 @@ export type CourseTab = 'learning' | 'catalog' | 'careers' | 'certifications' | 
             <ng-template #actionItems>
               @for (action of menuActions(); track action.key) {
                 <button mat-menu-item type="button" (click)="menuAction.emit(action.key)" [attr.aria-pressed]="action.active ?? null">
-                  <mat-icon aria-hidden="true" [ngClass]="action.active ? '!text-[#007979]' : ''">{{ action.icon }}</mat-icon>
-                  <span [ngClass]="action.active ? 'font-semibold text-[#007979]' : ''">{{ action.label | t }}</span>
+                  <mat-icon aria-hidden="true" [ngClass]="action.active ? '!text-brand' : ''">{{ action.icon }}</mat-icon>
+                  <span [ngClass]="action.active ? 'font-semibold text-brand' : ''">{{ action.label | t }}</span>
                   @if (action.active) {
-                    <mat-icon class="!ml-2 !mr-0 !text-[#007979]" aria-hidden="true">check</mat-icon>
+                    <mat-icon class="!ml-2 !mr-0 !text-brand" aria-hidden="true">check</mat-icon>
                   }
                 </button>
               }

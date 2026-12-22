@@ -68,7 +68,7 @@ import { CourseCrumb, CourseHeaderComponent } from '../../../courses/components/
 
         <div>
           <div class="mb-4">
-            <h2 class="text-xl font-bold text-[#032D42]">
+            <h2 class="text-xl font-bold text-navy">
               {{ 'Browse the Test Center' | t }}
             </h2>
 
@@ -82,16 +82,16 @@ import { CourseCrumb, CourseHeaderComponent } from '../../../courses/components/
             <a
               [routerLink]="certificationsRoute()"
               [queryParams]="{ type: 'certification' }"
-              class="group rounded-xl border border-gray-200 bg-white p-2 sm:p-4 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-[#12BFC3] hover:bg-[#E5F4F4] hover:shadow-md"
+              class="group rounded-xl border border-gray-200 bg-white p-2 sm:p-4 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-[#12BFC3] hover:bg-brand-soft hover:shadow-md"
             >
               <div
-                class="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg bg-[#E5F4F4] text-[#007979]"
+                class="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg bg-brand-soft text-brand"
               >
                 <mat-icon aria-hidden="true"> workspace_premium </mat-icon>
               </div>
 
               <h3
-                class="mt-1 text-[16px] text-center leading-tight sm:mt-2 sm:text-md font-bold text-[#032D42]"
+                class="mt-1 text-[16px] text-center leading-tight sm:mt-2 sm:text-md font-bold text-navy"
               >
                 {{ 'Certifications' | t }}
               </h3>
@@ -105,16 +105,16 @@ import { CourseCrumb, CourseHeaderComponent } from '../../../courses/components/
             @if (coursesAvailable()) {
               <a
                 [routerLink]="coursesCatalogRoute()"
-                class="group rounded-xl border border-gray-200 bg-white p-2 sm:p-4 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-[#12BFC3] hover:bg-[#E5F4F4] hover:shadow-md"
+                class="group rounded-xl border border-gray-200 bg-white p-2 sm:p-4 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-[#12BFC3] hover:bg-brand-soft hover:shadow-md"
               >
                 <div
-                  class="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg bg-[#E5F4F4] text-[#007979]"
+                  class="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg bg-brand-soft text-brand"
                 >
                   <mat-icon aria-hidden="true"> menu_book </mat-icon>
                 </div>
 
                 <h3
-                  class="mt-1 text-[16px] text-center leading-tight sm:mt-2 sm:text-md font-bold text-[#032D42]"
+                  class="mt-1 text-[16px] text-center leading-tight sm:mt-2 sm:text-md font-bold text-navy"
                 >
                   {{ 'Courses' | t }}
                 </h3>
@@ -129,16 +129,16 @@ import { CourseCrumb, CourseHeaderComponent } from '../../../courses/components/
             @if (liveAvailable()) {
               <a
                 [routerLink]="liveSessionsRoute()"
-                class="group rounded-xl border border-gray-200 bg-white p-2 sm:p-4 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-[#12BFC3] hover:bg-[#E5F4F4] hover:shadow-md"
+                class="group rounded-xl border border-gray-200 bg-white p-2 sm:p-4 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-[#12BFC3] hover:bg-brand-soft hover:shadow-md"
               >
                 <div
-                  class="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg bg-[#E5F4F4] text-[#007979]"
+                  class="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg bg-brand-soft text-brand"
                 >
                   <mat-icon aria-hidden="true">live_tv</mat-icon>
                 </div>
 
                 <h3
-                  class="mt-1 text-[16px] text-center leading-tight sm:mt-2 sm:text-md font-bold text-[#032D42]"
+                  class="mt-1 text-[16px] text-center leading-tight sm:mt-2 sm:text-md font-bold text-navy"
                 >
                   {{ 'Live sessions' | t }}
                 </h3>
@@ -152,16 +152,16 @@ import { CourseCrumb, CourseHeaderComponent } from '../../../courses/components/
             <!-- Quizzes -->
             <a
               [routerLink]="[learnerBaseRoute(), 'quizzes']"
-              class="group rounded-xl border border-gray-200 bg-white p-2 sm:p-4 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-[#12BFC3] hover:bg-[#E5F4F4] hover:shadow-md"
+              class="group rounded-xl border border-gray-200 bg-white p-2 sm:p-4 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-[#12BFC3] hover:bg-brand-soft hover:shadow-md"
             >
               <div
-                class="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg bg-[#E5F4F4] text-[#007979]"
+                class="flex h-8 w-8 sm:h-9 sm:w-9 items-center justify-center rounded-lg bg-brand-soft text-brand"
               >
                 <mat-icon aria-hidden="true">quiz</mat-icon>
               </div>
 
               <h3
-                class="mt-1 text-[16px] text-center leading-tight sm:mt-2 sm:text-md font-bold text-[#032D42]"
+                class="mt-1 text-[16px] text-center leading-tight sm:mt-2 sm:text-md font-bold text-navy"
               >
                 {{ 'Quizzes' | t }}
               </h3>
@@ -174,16 +174,16 @@ import { CourseCrumb, CourseHeaderComponent } from '../../../courses/components/
             <!-- Skills -->
             <a
               [routerLink]="[learnerBaseRoute(), 'skills']"
-              class="group rounded-xl border border-gray-200 bg-white p-2 sm:p-4 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-[#12BFC3] hover:bg-[#E5F4F4] hover:shadow-md"
+              class="group rounded-xl border border-gray-200 bg-white p-2 sm:p-4 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-[#12BFC3] hover:bg-brand-soft hover:shadow-md"
             >
               <div
-                class="flex h-9 w-9 items-center justify-center rounded-lg bg-[#E5F4F4] text-[#007979]"
+                class="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-soft text-brand"
               >
                 <mat-icon aria-hidden="true"> psychology </mat-icon>
               </div>
 
               <h3
-                class="mt-1 text-[16px] text-center leading-tight sm:mt-2 sm:text-md font-bold text-[#032D42]"
+                class="mt-1 text-[16px] text-center leading-tight sm:mt-2 sm:text-md font-bold text-navy"
               >
                 {{ 'Skills' | t }}
               </h3>
@@ -202,7 +202,7 @@ import { CourseCrumb, CourseHeaderComponent } from '../../../courses/components/
         <div class="mt-8">
           <div class="flex items-end justify-between gap-4">
             <div>
-              <h2 class="text-xl font-bold text-[#032D42]">
+              <h2 class="text-xl font-bold text-navy">
                 {{ 'Popular Practice' | t }}
               </h2>
 
@@ -213,7 +213,7 @@ import { CourseCrumb, CourseHeaderComponent } from '../../../courses/components/
 
             <a
               [routerLink]="[learnerBaseRoute(), 'quizzes']"
-              class="text-sm font-semibold text-[#007979] transition hover:text-[#032D42]"
+              class="text-sm font-semibold text-brand transition hover:text-navy"
             >
               {{ 'View all →' | t }}
             </a>
@@ -254,21 +254,21 @@ import { CourseCrumb, CourseHeaderComponent } from '../../../courses/components/
                   <button
                     type="button"
                     (click)="startQuiz(quiz)"
-                    class="group rounded-xl border border-gray-200 bg-white p-5 text-left shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-[#12BFC3] hover:bg-[#E5F4F4] hover:shadow-md"
+                    class="group rounded-xl border border-gray-200 bg-white p-5 text-left shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-[#12BFC3] hover:bg-brand-soft hover:shadow-md"
                   >
                     <!-- Icon, then the title and its provider on the same line -->
                     <div class="flex items-center gap-3">
                       <div
-                        class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#E5F4F4] text-[#007979]"
+                        class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-brand"
                       >
                         <mat-icon aria-hidden="true">quiz</mat-icon>
                       </div>
                       <div class="min-w-0 flex-1">
-                        <h3 class="line-clamp-2 break-words text-base font-bold leading-5 text-[#032D42] group-hover:text-[#007979]">
+                        <h3 class="line-clamp-2 break-words text-base font-bold leading-5 text-navy group-hover:text-brand">
                           {{ quiz.title }}
                         </h3>
                         @if (quiz.courseName) {
-                          <p class="mt-0.5 truncate text-xs font-medium text-[#007979]">
+                          <p class="mt-0.5 truncate text-xs font-medium text-brand">
                             {{ quiz.courseName }}
                           </p>
                         }
@@ -288,7 +288,7 @@ import { CourseCrumb, CourseHeaderComponent } from '../../../courses/components/
                       <span class="text-xs text-gray-500">
                         {{ '{0} questions' | t: [quizQuestionCount(quiz)] }}
                       </span>
-                      <span class="text-xs font-semibold text-[#007979]">
+                      <span class="text-xs font-semibold text-brand">
                         {{ 'Practice →' | t }}
                       </span>
                     </div>
@@ -299,23 +299,23 @@ import { CourseCrumb, CourseHeaderComponent } from '../../../courses/components/
                 @for (course of popularCourses(); track course.id) {
                   <a
                     [routerLink]="practiceRoute(course)"
-                    class="group rounded-xl border border-gray-200 bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-[#12BFC3] hover:bg-[#E5F4F4] hover:shadow-md"
+                    class="group rounded-xl border border-gray-200 bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-[#12BFC3] hover:bg-brand-soft hover:shadow-md"
                   >
                     <!-- Icon, then the title and its provider on the same line -->
                     <div class="flex items-center gap-3">
                       <div
-                        class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#E5F4F4] text-[#007979]"
+                        class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-brand"
                       >
                         <mat-icon aria-hidden="true"> school </mat-icon>
                       </div>
 
                       <div class="min-w-0 flex-1">
-                        <h3 class="line-clamp-2 break-words text-base font-bold leading-5 text-[#032D42] group-hover:text-[#007979]">
+                        <h3 class="line-clamp-2 break-words text-base font-bold leading-5 text-navy group-hover:text-brand">
                           {{ course.name }}
                         </h3>
 
                         @if (course.provider) {
-                          <p class="mt-0.5 truncate text-xs font-medium text-[#007979]">
+                          <p class="mt-0.5 truncate text-xs font-medium text-brand">
                             {{ course.provider }}
                           </p>
                         }
@@ -323,7 +323,7 @@ import { CourseCrumb, CourseHeaderComponent } from '../../../courses/components/
 
                       @if (course.type === 'certification') {
                         <span
-                          class="shrink-0 self-start rounded-full bg-[#E5F4F4] px-2 py-1 text-[10px] font-semibold text-[#007979]"
+                          class="shrink-0 self-start rounded-full bg-brand-soft px-2 py-1 text-[10px] font-semibold text-brand"
                         >
                           {{ 'Certification' | t }}
                         </span>
@@ -341,7 +341,7 @@ import { CourseCrumb, CourseHeaderComponent } from '../../../courses/components/
                         {{ '{0} questions' | t: [courseQuestionCount(course)] }}
                       </span>
 
-                      <span class="text-xs font-semibold text-[#007979]">
+                      <span class="text-xs font-semibold text-brand">
                         {{ 'Practice →' | t }}
                       </span>
                     </div>
@@ -356,12 +356,12 @@ import { CourseCrumb, CourseHeaderComponent } from '../../../courses/components/
                 class="mt-4 rounded-xl border border-dashed border-gray-300 bg-white px-6 py-10 text-center"
               >
                 <div
-                  class="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-[#E5F4F4] text-[#007979]"
+                  class="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-brand-soft text-brand"
                 >
                   <mat-icon aria-hidden="true"> search_off </mat-icon>
                 </div>
 
-                <h3 class="mt-3 text-sm font-bold text-[#032D42]">
+                <h3 class="mt-3 text-sm font-bold text-navy">
                   {{ 'No practice items found' | t }}
                 </h3>
 

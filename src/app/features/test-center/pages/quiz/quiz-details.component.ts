@@ -46,7 +46,7 @@ import { learnerBaseRoute, routeOrganizationId } from '../../learner-route';
       @if (loading()) {
         <section class="mx-auto max-w-5xl px-5 py-8 text-center sm:px-6 lg:px-8">
           <div
-            class="mx-auto h-8 w-8 animate-spin rounded-full border-4 border-[#E5F4F4] border-t-[#007979]"
+            class="mx-auto h-8 w-8 animate-spin rounded-full border-4 border-brand-line-soft border-t-brand"
             [attr.aria-label]="'Loading' | t"
           ></div>
 
@@ -75,7 +75,7 @@ import { learnerBaseRoute, routeOrganizationId } from '../../learner-route';
 
             <a
               [routerLink]="learnerBaseRoute()"
-              class="mt-4 inline-flex rounded-lg bg-[#007979] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#006666]"
+              class="mt-4 inline-flex rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-dark"
             >
               {{ 'Back to Test Center' | t }}
             </a>
@@ -92,11 +92,11 @@ import { learnerBaseRoute, routeOrganizationId } from '../../learner-route';
              QUIZ DETAILS HERO
              ================================================ -->
 
-        <header class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">
+        <header class="bg-gradient-to-r from-brand via-brand-via to-brand-end text-white">
           <div class="mx-auto flex max-w-5xl items-center gap-3 px-4 py-1 sm:px-6 lg:px-8">
             <a
               [routerLink]="[learnerBaseRoute(), 'quizzes']"
-              class="zb-back-nav inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/85 transition hover:bg-white/15 hover:text-white focus:outline-none focus:ring-2 focus:ring-white/50"
+              class="zb-back-nav inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/85 transition hover:bg-always-white/15 hover:text-white focus:outline-none focus:ring-2 focus:ring-white/50"
               [attr.aria-label]="'Back to quiz list' | t"
               [title]="'Back to quiz list' | t"
             >
@@ -138,11 +138,11 @@ import { learnerBaseRoute, routeOrganizationId } from '../../learner-route';
               }
 
               <div class="flex items-center justify-between gap-3">
-                <h2 class="text-base font-bold text-[#032D42]">{{ 'Choose topics' | t }}</h2>
+                <h2 class="text-base font-bold text-navy">{{ 'Choose topics' | t }}</h2>
                 @if (topics().length > 0) {
                   <button
                     type="button"
-                    class="shrink-0 rounded-md px-2 py-1 text-xs font-semibold text-[#007979] transition hover:bg-[#E5F4F4]"
+                    class="shrink-0 rounded-md px-2 py-1 text-xs font-semibold text-brand transition hover:bg-brand-soft"
                     (click)="toggleAllTopics()"
                   >
                     {{ allTopicsSelected() ? ('Clear all' | t) : ('Select all' | t) }}
@@ -154,7 +154,7 @@ import { learnerBaseRoute, routeOrganizationId } from '../../learner-route';
               @if (topicsLoading()) {
                 <div class="mt-2 rounded-lg border border-gray-200 bg-white p-6 text-center">
                   <div
-                    class="mx-auto h-7 w-7 animate-spin rounded-full border-4 border-[#E5F4F4] border-t-[#007979]"
+                    class="mx-auto h-7 w-7 animate-spin rounded-full border-4 border-brand-line-soft border-t-brand"
                     [attr.aria-label]="'Loading topics' | t"
                   ></div>
 
@@ -179,18 +179,18 @@ import { learnerBaseRoute, routeOrganizationId } from '../../learner-route';
                       type="button"
                       class="flex w-full items-center gap-3 rounded-lg border px-3 py-2 text-left transition-all duration-200"
                       [class.border-[#12BFC3]]="isSelected(topic.id)"
-                      [class.bg-[#E5F4F4]]="isSelected(topic.id)"
+                      [class.bg-brand-soft]="isSelected(topic.id)"
                       [class.border-gray-200]="!isSelected(topic.id)"
                       [class.bg-white]="!isSelected(topic.id)"
                       [class.hover:border-[#12BFC3]]="!isSelected(topic.id)"
-                      [class.hover:bg-[#E5F4F4]]="!isSelected(topic.id)"
+                      [class.hover:bg-brand-soft]="!isSelected(topic.id)"
                       (click)="toggleTopic(topic.id)"
                     >
                       <!-- Selection indicator -->
                       <span
                         class="flex h-5 w-5 shrink-0 items-center justify-center rounded border transition"
-                        [class.border-[#007979]]="isSelected(topic.id)"
-                        [class.bg-[#007979]]="isSelected(topic.id)"
+                        [class.border-brand]="isSelected(topic.id)"
+                        [class.bg-brand]="isSelected(topic.id)"
                         [class.border-gray-300]="!isSelected(topic.id)"
                       >
                         @if (isSelected(topic.id)) {
@@ -205,7 +205,7 @@ import { learnerBaseRoute, routeOrganizationId } from '../../learner-route';
 
                       <!-- Topic -->
                       <span class="min-w-0 flex-1">
-                        <span class="block break-words text-sm font-semibold text-[#032D42] [overflow-wrap:anywhere]">
+                        <span class="block break-words text-sm font-semibold text-navy [overflow-wrap:anywhere]">
                           {{ topic.name }}
                         </span>
 
@@ -231,12 +231,12 @@ import { learnerBaseRoute, routeOrganizationId } from '../../learner-route';
                   class="mt-2 rounded-lg border border-dashed border-gray-300 bg-white p-6 text-center"
                 >
                   <div
-                    class="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-[#E5F4F4] text-[#007979]"
+                    class="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-brand-soft text-brand"
                   >
                     <mat-icon aria-hidden="true"> topic </mat-icon>
                   </div>
 
-                  <h3 class="mt-3 text-sm font-bold text-[#032D42]">
+                  <h3 class="mt-3 text-sm font-bold text-navy">
                     {{ 'Quiz topics are not available yet' | t }}
                   </h3>
 
@@ -254,7 +254,7 @@ import { learnerBaseRoute, routeOrganizationId } from '../../learner-route';
             <aside>
               <div class="sticky top-4 rounded-lg border border-gray-200 bg-white p-4 shadow-sm">
                 <div class="flex items-baseline justify-between gap-2">
-                  <h2 class="text-base font-bold text-[#032D42]">{{ 'Quiz setup' | t }}</h2>
+                  <h2 class="text-base font-bold text-navy">{{ 'Quiz setup' | t }}</h2>
                   <p class="text-xs text-gray-500">
                     {{ '{0} topics · {1} questions' | t: [selectedTopicCount(), selectedQuestionCount()] }}
                   </p>
@@ -315,7 +315,7 @@ import { learnerBaseRoute, routeOrganizationId } from '../../learner-route';
 
                 <button
                   type="button"
-                  class="mt-3 w-full rounded-lg bg-[#007979] px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#006666] disabled:cursor-not-allowed disabled:bg-gray-300"
+                  class="mt-3 w-full rounded-lg bg-brand px-4 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-brand-dark disabled:cursor-not-allowed disabled:bg-gray-300"
                   [disabled]="!canStart() || starting()"
                   (click)="startQuiz()"
                 >

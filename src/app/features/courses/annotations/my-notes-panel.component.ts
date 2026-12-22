@@ -58,7 +58,7 @@ interface LessonGroup {
         aria-modal="true"
         aria-labelledby="zb-my-notes-title"
       >
-        <header class="flex items-center gap-2 bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] px-4 py-3 text-white">
+        <header class="flex items-center gap-2 bg-gradient-to-r from-brand via-brand-via to-brand-end px-4 py-3 text-white">
           <mat-icon aria-hidden="true">sticky_note_2</mat-icon>
           <div class="min-w-0 flex-1">
             <h2 id="zb-my-notes-title" class="text-base font-semibold">{{ 'My notes' | t }}</h2>
@@ -67,7 +67,7 @@ interface LessonGroup {
           <button
             #closeButton
             type="button"
-            class="flex h-9 w-9 items-center justify-center rounded-lg hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            class="flex h-9 w-9 items-center justify-center rounded-lg hover:bg-always-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-card"
             [attr.aria-label]="'Close' | t"
             (click)="closed.emit()"
           >
@@ -80,7 +80,7 @@ interface LessonGroup {
           @for (chip of chips(); track chip.key) {
             <button
               type="button"
-              class="inline-flex h-8 items-center gap-1 rounded-full border px-2.5 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007979] disabled:opacity-40"
+              class="inline-flex h-8 items-center gap-1 rounded-full border px-2.5 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand disabled:opacity-40"
               [style.background-color]="filter() === chip.key ? (chip.background ?? '#e6f4f4') : '#ffffff'"
               [style.border-color]="filter() === chip.key ? (chip.accent ?? '#007979') : '#e2e8f0'"
               [style.color]="chip.accent ?? '#334155'"
@@ -121,10 +121,10 @@ interface LessonGroup {
 
           @for (group of groups(); track group.lessonId) {
             <section class="mb-4">
-              <h3 class="mb-2 flex items-center gap-1 px-1 text-xs font-bold uppercase tracking-wide text-[#007979]">
+              <h3 class="mb-2 flex items-center gap-1 px-1 text-xs font-bold uppercase tracking-wide text-brand">
                 <span class="min-w-0 flex-1 truncate">{{ group.title }}</span>
                 @if (group.lessonId === currentLessonId()) {
-                  <span class="shrink-0 rounded-full bg-teal-50 px-2 py-0.5 text-[10px] normal-case tracking-normal text-[#007979]">{{ 'This lesson' | t }}</span>
+                  <span class="shrink-0 rounded-full bg-teal-50 px-2 py-0.5 text-[10px] normal-case tracking-normal text-brand">{{ 'This lesson' | t }}</span>
                 }
               </h3>
               <ul class="space-y-2">
@@ -154,7 +154,7 @@ interface LessonGroup {
                       <textarea
                         #noteEditor
                         rows="3"
-                        class="mt-1 w-full resize-y rounded-lg border border-slate-300 px-2 py-1.5 text-sm focus:border-[#007979] focus:outline-none focus:ring-2 focus:ring-[#007979]/30"
+                        class="mt-1 w-full resize-y rounded-lg border border-slate-300 px-2 py-1.5 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"
                         [id]="'zb-note-' + item.id"
                         [maxLength]="noteLimit"
                         [value]="draft()"
@@ -162,7 +162,7 @@ interface LessonGroup {
                       ></textarea>
                       <div class="mt-1 flex justify-end gap-2">
                         <button type="button" class="h-8 rounded-lg px-3 text-sm text-slate-700 hover:bg-slate-100" (click)="editingId.set(null)">{{ 'Cancel' | t }}</button>
-                        <button type="button" class="h-8 rounded-lg bg-[#007979] px-3 text-sm font-semibold text-white hover:bg-[#006666] disabled:opacity-50" [disabled]="busy()" (click)="saveNote(item)">{{ 'Save note' | t }}</button>
+                        <button type="button" class="h-8 rounded-lg bg-brand px-3 text-sm font-semibold text-white hover:bg-brand-dark disabled:opacity-50" [disabled]="busy()" (click)="saveNote(item)">{{ 'Save note' | t }}</button>
                       </div>
                     } @else if (item.note) {
                       <p class="mt-2 whitespace-pre-wrap break-words text-sm text-slate-700">{{ item.note }}</p>
@@ -173,7 +173,7 @@ interface LessonGroup {
                         @for (option of colors; track option.color) {
                           <button
                             type="button"
-                            class="flex h-7 w-7 items-center justify-center rounded-full border-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007979] disabled:opacity-50"
+                            class="flex h-7 w-7 items-center justify-center rounded-full border-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand disabled:opacity-50"
                             [style.background-color]="option.background"
                             [style.border-color]="item.color === option.color ? '#0f172a' : option.accent"
                             [style.color]="option.accent"
@@ -191,7 +191,7 @@ interface LessonGroup {
 
                     @if (editingId() !== item.id) {
                       <div class="mt-2 flex flex-wrap gap-1 text-sm">
-                        <button type="button" class="inline-flex h-8 items-center gap-1 rounded-lg px-2 font-medium text-[#007979] hover:bg-teal-50" (click)="goTo.emit({ lessonId: item.lessonId, annotationId: item.kind === 'bookmark' ? null : item.id })">
+                        <button type="button" class="inline-flex h-8 items-center gap-1 rounded-lg px-2 font-medium text-brand hover:bg-teal-50" (click)="goTo.emit({ lessonId: item.lessonId, annotationId: item.kind === 'bookmark' ? null : item.id })">
                           <mat-icon class="!h-4 !w-4 !text-[16px] !leading-none" aria-hidden="true">{{ item.kind === 'bookmark' ? 'menu_book' : 'my_location' }}</mat-icon>
                           {{ (item.kind === 'bookmark' ? 'Open lesson' : 'Show in lesson') | t }}
                         </button>

@@ -75,12 +75,12 @@ const DAYS: { key: keyof Availability; label: string }[] = [
   template: `
     <main class="mt-16 min-h-screen overflow-x-clip bg-gray-50">
       <!-- ===================== Action bar (the universal header shows "Resources" or "Bootcamps") ===================== -->
-      <div class="sticky top-14 z-40 bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white shadow-sm">
+      <div class="sticky top-14 z-40 bg-gradient-to-r from-brand via-brand-via to-brand-end text-white shadow-sm">
         <div class="zb-page flex items-center gap-2 py-2">
           <button
             type="button"
             (click)="back()"
-            class="zb-back-nav inline-flex h-9 shrink-0 items-center gap-1 rounded-lg px-2 text-sm font-medium text-white/90 transition hover:bg-white/15 hover:text-white focus:outline-none focus:ring-2 focus:ring-white/50"
+            class="zb-back-nav inline-flex h-9 shrink-0 items-center gap-1 rounded-lg px-2 text-sm font-medium text-white/90 transition hover:bg-always-white/15 hover:text-white focus:outline-none focus:ring-2 focus:ring-white/50"
           >
             <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">arrow_back</mat-icon>
             {{ section() }}
@@ -104,7 +104,7 @@ const DAYS: { key: keyof Availability; label: string }[] = [
                   [attr.target]="action.external ? '_blank' : null"
                   [attr.rel]="action.external ? 'noopener noreferrer' : null"
                   (click)="onAction(action)"
-                  class="inline-flex h-9 items-center gap-1 rounded-lg bg-white px-3 text-sm font-semibold text-[#007979] shadow-sm hover:bg-gray-100"
+                  class="inline-flex h-9 items-center gap-1 rounded-lg bg-white px-3 text-sm font-semibold text-brand shadow-sm hover:bg-gray-100"
                 >
                   <mat-icon class="!h-4 !w-4 !text-base" aria-hidden="true">{{ action.icon }}</mat-icon>
                   {{ action.label }}
@@ -118,7 +118,7 @@ const DAYS: { key: keyof Availability; label: string }[] = [
       <div class="zb-page py-5 sm:py-8">
         @if (loading()) {
           <section class="rounded-2xl border border-gray-200 bg-white px-6 py-16 text-center shadow-sm">
-            <div class="mx-auto h-10 w-10 animate-spin rounded-full border-2 border-gray-200 border-t-[#007979]"></div>
+            <div class="mx-auto h-10 w-10 animate-spin rounded-full border-2 border-gray-200 border-t-brand"></div>
             <p class="mt-4 text-sm text-gray-500">Loading resource…</p>
           </section>
         } @else if (error() || !resource()) {
@@ -126,9 +126,9 @@ const DAYS: { key: keyof Availability; label: string }[] = [
             <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-gray-100">
               <mat-icon class="text-gray-500" aria-hidden="true">search_off</mat-icon>
             </span>
-            <h1 class="mt-4 text-lg font-bold text-[#032D42]">We couldn't find this resource</h1>
+            <h1 class="mt-4 text-lg font-bold text-navy">We couldn't find this resource</h1>
             <p class="mt-1 text-sm text-gray-600">It may have moved or no longer be listed.</p>
-            <a routerLink="/resources" class="mt-5 inline-flex h-10 items-center rounded-lg bg-[#007979] px-4 text-sm font-semibold text-white hover:bg-[#006666]">
+            <a routerLink="/resources" class="mt-5 inline-flex h-10 items-center rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark">
               Browse resources
             </a>
           </section>
@@ -137,7 +137,7 @@ const DAYS: { key: keyof Availability; label: string }[] = [
 
           <!-- ===================== Header card ===================== -->
           <header class="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
-            <div class="h-1.5 bg-gradient-to-r from-[#007979] via-[#12BFC3] to-[#2a835f]"></div>
+            <div class="h-1.5 bg-gradient-to-r from-brand via-[#12BFC3] to-brand-end"></div>
             <div class="flex flex-col gap-3 p-2 sm:p-6">
               <div class="flex items-start justify-between gap-3">
                 <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl {{ kind().tint }}">
@@ -149,7 +149,7 @@ const DAYS: { key: keyof Availability; label: string }[] = [
                     <a
                       [routerLink]="listLink()"
                       [queryParams]="listQuery()"
-                      class="rounded-full bg-[#E8F4F4] px-2.5 py-1 text-xs font-semibold text-[#007979] hover:bg-[#d5ecec]"
+                      class="rounded-full bg-brand-soft px-2.5 py-1 text-xs font-semibold text-brand hover:bg-brand-line-soft"
                     >
                       {{ itemCategory.name }}
                     </a>
@@ -158,7 +158,7 @@ const DAYS: { key: keyof Availability; label: string }[] = [
                     <span class="rounded-full bg-amber-100 px-2.5 py-1 text-xs font-semibold text-amber-800">Featured</span>
                   }
                   @if (hasRecommended()) {
-                    <span class="inline-flex items-center gap-1 rounded-full bg-[#007979] px-2.5 py-1 text-xs font-semibold text-white">
+                    <span class="inline-flex items-center gap-1 rounded-full bg-brand px-2.5 py-1 text-xs font-semibold text-white">
                       <mat-icon class="!h-3.5 !w-3.5 !text-[14px]" aria-hidden="true">verified</mat-icon>
                       Recommended by Zebron
                     </span>
@@ -167,7 +167,7 @@ const DAYS: { key: keyof Availability; label: string }[] = [
               </div>
 
               <div class="min-w-0 flex-1">
-                <h1 class="text-2xl font-bold tracking-tight text-[#032D42] [overflow-wrap:anywhere] sm:text-3xl">{{ item.name }}</h1>
+                <h1 class="text-2xl font-bold tracking-tight text-navy [overflow-wrap:anywhere] sm:text-3xl">{{ item.name }}</h1>
 
                 <p class="mt-1 flex flex-wrap items-center gap-x-1.5 text-sm">
                   @if (item.verified) {
@@ -178,7 +178,7 @@ const DAYS: { key: keyof Availability; label: string }[] = [
                     }
                     @if (item.sourceUrl) {
                       <span class="text-gray-500">·</span>
-                      <a [href]="item.sourceUrl" target="_blank" rel="noopener noreferrer" class="font-medium text-[#007979] hover:underline">Source<span class="sr-only"> (opens another site)</span></a>
+                      <a [href]="item.sourceUrl" target="_blank" rel="noopener noreferrer" class="font-medium text-brand hover:underline">Source<span class="sr-only"> (opens another site)</span></a>
                     }
                   } @else {
                     <mat-icon class="!h-4 !w-4 !text-base text-gray-400" aria-hidden="true">help</mat-icon>
@@ -189,7 +189,7 @@ const DAYS: { key: keyof Availability; label: string }[] = [
                 <!-- Quick facts -->
                 <ul class="mt-4 flex flex-wrap gap-2 text-sm" aria-label="Quick facts">
                   @if (item.eventStart) {
-                    <li class="inline-flex items-center gap-1.5 rounded-lg border border-[#007979]/30 bg-[#E8F4F4] px-2.5 py-1 font-semibold text-[#035e5e]">
+                    <li class="inline-flex items-center gap-1.5 rounded-lg border border-brand/30 bg-brand-soft px-2.5 py-1 font-semibold text-brand-dark">
                       <mat-icon class="!h-4 !w-4 !text-base" aria-hidden="true">event</mat-icon>
                       {{ item.eventStart | date: 'EEE, MMM d, y · h:mm a' }}{{ item.eventEnd ? ' – ' + (item.eventEnd | date: (sameDay(item.eventStart, item.eventEnd) ? 'h:mm a' : 'EEE, MMM d · h:mm a')) : '' }}
                     </li>
@@ -232,7 +232,7 @@ const DAYS: { key: keyof Availability; label: string }[] = [
           <div class="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px] lg:grid-rows-[auto_1fr]">
             <!-- ===================== How to get this help ===================== -->
             <section class="rounded-2xl border border-gray-200 bg-white p-4 sm:p-5 shadow-sm lg:col-start-2 lg:row-start-1" aria-labelledby="actions-title">
-              <h2 id="actions-title" class="text-lg font-bold text-[#032D42]">{{ kind().actionsTitle }}</h2>
+              <h2 id="actions-title" class="text-lg font-bold text-navy">{{ kind().actionsTitle }}</h2>
               @if (actions().length) {
                 <ul class="mt-3 space-y-2">
                   @for (action of actions(); track action.type + (action.programId ?? ''); let first = $first) {
@@ -243,10 +243,10 @@ const DAYS: { key: keyof Availability; label: string }[] = [
                         [attr.rel]="action.external ? 'noopener noreferrer' : null"
                         (click)="onAction(action)"
                         class="group flex items-center gap-3 rounded-xl border px-3 py-2.5 transition {{
-                          first ? 'border-[#007979] bg-[#007979] text-white hover:bg-[#006666]' : 'border-gray-200 text-[#032D42] hover:border-[#007979] hover:bg-[#E8F4F4]'
+                          first ? 'border-brand bg-brand text-white hover:bg-brand-dark' : 'border-gray-200 text-navy hover:border-brand hover:bg-brand-soft'
                         }}"
                       >
-                        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg {{ first ? 'bg-white/15' : 'bg-[#E8F4F4] text-[#007979]' }}">
+                        <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg {{ first ? 'bg-always-white/15' : 'bg-brand-soft text-brand' }}">
                           <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">{{ action.icon }}</mat-icon>
                         </span>
                         <span class="min-w-0 flex-1">
@@ -268,7 +268,7 @@ const DAYS: { key: keyof Availability; label: string }[] = [
                 <p>
                   Zebron lists this resource to help you; we are not the provider.
                   @if (reportState() === 'idle') {
-                    <button type="button" (click)="reportState.set('open')" class="font-medium text-[#007979] hover:underline">Report a problem</button>
+                    <button type="button" (click)="reportState.set('open')" class="font-medium text-brand hover:underline">Report a problem</button>
                   }
                 </p>
                 @if (reportState() === 'open' || reportState() === 'sending') {
@@ -276,7 +276,7 @@ const DAYS: { key: keyof Availability; label: string }[] = [
                     <label class="block">
                       <span class="block text-sm font-semibold text-gray-700">What is wrong?</span>
                       <select name="reportReason" [(ngModel)]="reportReason" required
-                        class="mt-1 w-full rounded-lg border border-gray-300 bg-white px-2.5 py-2 text-sm text-gray-800 focus:border-[#007979] focus:outline-none">
+                        class="mt-1 w-full rounded-lg border border-gray-300 bg-white px-2.5 py-2 text-sm text-gray-800 focus:border-brand focus:outline-none">
                         @for (reason of reportReasons; track reason.value) {
                           <option [ngValue]="reason.value">{{ reason.label }}</option>
                         }
@@ -286,16 +286,16 @@ const DAYS: { key: keyof Availability; label: string }[] = [
                       <span class="block text-sm font-semibold text-gray-700">Details <span class="font-normal text-gray-500">(optional)</span></span>
                       <textarea name="reportDetails" [(ngModel)]="reportDetails" rows="3" [maxlength]="reportMax"
                         placeholder="For example: the new number is 301-555-0100"
-                        class="mt-1 w-full rounded-lg border border-gray-300 px-2.5 py-2 text-sm text-gray-800 focus:border-[#007979] focus:outline-none"></textarea>
+                        class="mt-1 w-full rounded-lg border border-gray-300 px-2.5 py-2 text-sm text-gray-800 focus:border-brand focus:outline-none"></textarea>
                     </label>
                     <label class="block">
                       <span class="block text-sm font-semibold text-gray-700">Your email <span class="font-normal text-gray-500">(optional, if we may ask you about it)</span></span>
                       <input name="reportEmail" type="email" [(ngModel)]="reportEmail" maxlength="200" autocomplete="email"
-                        class="mt-1 w-full rounded-lg border border-gray-300 px-2.5 py-2 text-sm text-gray-800 focus:border-[#007979] focus:outline-none" />
+                        class="mt-1 w-full rounded-lg border border-gray-300 px-2.5 py-2 text-sm text-gray-800 focus:border-brand focus:outline-none" />
                     </label>
                     <div class="flex gap-2">
                       <button type="submit" [disabled]="reportState() === 'sending'"
-                        class="inline-flex min-h-11 items-center rounded-lg bg-[#007979] px-3 text-sm font-semibold text-white hover:bg-[#006666] disabled:opacity-60">
+                        class="inline-flex min-h-11 items-center rounded-lg bg-brand px-3 text-sm font-semibold text-white hover:bg-brand-dark disabled:opacity-60">
                         {{ reportState() === 'sending' ? 'Sending…' : 'Send report' }}
                       </button>
                       <button type="button" (click)="reportState.set('idle')" class="inline-flex min-h-11 items-center rounded-lg px-3 text-sm font-medium text-gray-600 hover:bg-gray-100">Cancel</button>
@@ -315,7 +315,7 @@ const DAYS: { key: keyof Availability; label: string }[] = [
             <div class="min-w-0 space-y-5 lg:col-start-1 lg:row-span-2 lg:row-start-1">
               <section class="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-6" aria-labelledby="about-title">
 
-  <h2 id="about-title" class="text-lg font-bold text-[#032D42]">
+  <h2 id="about-title" class="text-lg font-bold text-navy">
     About
   </h2>
 
@@ -338,17 +338,17 @@ const DAYS: { key: keyof Availability; label: string }[] = [
               <!-- Before you go: eligibility, documents, how to apply, languages, area -->
               @if (item.eligibility || item.documentsNeeded || item.howToApply || item.languages?.length || item.serviceArea) {
                 <section class="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-6" aria-labelledby="before-title">
-                  <h2 id="before-title" class="text-lg font-bold text-[#032D42]">Before you go</h2>
+                  <h2 id="before-title" class="text-lg font-bold text-navy">Before you go</h2>
                   <dl class="mt-3 space-y-4 text-sm leading-6 text-gray-700">
                     @if (item.eligibility) {
                       <div>
-                        <dt class="flex items-center gap-1.5 font-semibold text-[#032D42]"><mat-icon class="!h-4 !w-4 !text-base text-[#007979]" aria-hidden="true">how_to_reg</mat-icon>Who can use it</dt>
+                        <dt class="flex items-center gap-1.5 font-semibold text-navy"><mat-icon class="!h-4 !w-4 !text-base text-brand" aria-hidden="true">how_to_reg</mat-icon>Who can use it</dt>
                         <dd class="mt-0.5 whitespace-pre-line [overflow-wrap:anywhere]">{{ item.eligibility }}</dd>
                       </div>
                     }
                     @if (documentLines().length) {
                       <div>
-                        <dt class="flex items-center gap-1.5 font-semibold text-[#032D42]"><mat-icon class="!h-4 !w-4 !text-base text-[#007979]" aria-hidden="true">description</mat-icon>What to bring</dt>
+                        <dt class="flex items-center gap-1.5 font-semibold text-navy"><mat-icon class="!h-4 !w-4 !text-base text-brand" aria-hidden="true">description</mat-icon>What to bring</dt>
                         <dd class="mt-0.5">
                           <ul class="list-disc space-y-0.5 pl-5">
                             @for (line of documentLines(); track $index) {
@@ -360,19 +360,19 @@ const DAYS: { key: keyof Availability; label: string }[] = [
                     }
                     @if (item.howToApply) {
                       <div>
-                        <dt class="flex items-center gap-1.5 font-semibold text-[#032D42]"><mat-icon class="!h-4 !w-4 !text-base text-[#007979]" aria-hidden="true">checklist</mat-icon>How to apply</dt>
+                        <dt class="flex items-center gap-1.5 font-semibold text-navy"><mat-icon class="!h-4 !w-4 !text-base text-brand" aria-hidden="true">checklist</mat-icon>How to apply</dt>
                         <dd class="mt-0.5 whitespace-pre-line [overflow-wrap:anywhere]">{{ item.howToApply }}</dd>
                       </div>
                     }
                     @if (item.languages?.length) {
                       <div>
-                        <dt class="flex items-center gap-1.5 font-semibold text-[#032D42]"><mat-icon class="!h-4 !w-4 !text-base text-[#007979]" aria-hidden="true">translate</mat-icon>Languages</dt>
+                        <dt class="flex items-center gap-1.5 font-semibold text-navy"><mat-icon class="!h-4 !w-4 !text-base text-brand" aria-hidden="true">translate</mat-icon>Languages</dt>
                         <dd class="mt-0.5">{{ item.languages!.join(', ') }}</dd>
                       </div>
                     }
                     @if (item.serviceArea) {
                       <div>
-                        <dt class="flex items-center gap-1.5 font-semibold text-[#032D42]"><mat-icon class="!h-4 !w-4 !text-base text-[#007979]" aria-hidden="true">map</mat-icon>Area served</dt>
+                        <dt class="flex items-center gap-1.5 font-semibold text-navy"><mat-icon class="!h-4 !w-4 !text-base text-brand" aria-hidden="true">map</mat-icon>Area served</dt>
                         <dd class="mt-0.5 [overflow-wrap:anywhere]">{{ item.serviceArea }}</dd>
                       </div>
                     }
@@ -383,17 +383,17 @@ const DAYS: { key: keyof Availability; label: string }[] = [
               <!-- Programs (bootcamps and any resource with programs) -->
               @if (programs().length) {
                 <section id="programs" class="scroll-mt-32 space-y-3" aria-labelledby="programs-title">
-                  <h2 id="programs-title" class="px-1 text-lg font-bold text-[#032D42]">Programs</h2>
+                  <h2 id="programs-title" class="px-1 text-lg font-bold text-navy">Programs</h2>
                   @for (program of programs(); track program.id) {
-                    <article class="overflow-hidden rounded-2xl border bg-white shadow-sm {{ program.recommended ? 'border-[#007979]/40' : 'border-gray-200' }}">
+                    <article class="overflow-hidden rounded-2xl border bg-white shadow-sm {{ program.recommended ? 'border-brand/40' : 'border-gray-200' }}">
                       <div class="p-2 sm:p-6">
                         <div class="flex flex-wrap items-start gap-2">
                           <div class="min-w-0 flex-1">
-                            <p class="text-xs font-semibold uppercase tracking-wide text-[#007979]">{{ fieldName(program) }}</p>
-                            <h3 class="mt-0.5 text-lg font-bold text-[#032D42]">{{ program.title }}</h3>
+                            <p class="text-xs font-semibold uppercase tracking-wide text-brand">{{ fieldName(program) }}</p>
+                            <h3 class="mt-0.5 text-lg font-bold text-navy">{{ program.title }}</h3>
                           </div>
                           @if (program.recommended) {
-                            <span class="inline-flex items-center gap-1 rounded-full bg-[#007979] px-2.5 py-1 text-xs font-semibold text-white">
+                            <span class="inline-flex items-center gap-1 rounded-full bg-brand px-2.5 py-1 text-xs font-semibold text-white">
                               <mat-icon class="!h-3.5 !w-3.5 !text-[14px]" aria-hidden="true">verified</mat-icon>
                               Recommended
                             </span>
@@ -403,19 +403,19 @@ const DAYS: { key: keyof Availability; label: string }[] = [
                         <dl class="mt-4 grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
                           <div class="rounded-xl bg-gray-50 px-3 py-2">
                             <dt class="text-sm text-gray-600">Cost</dt>
-                            <dd class="font-semibold {{ cost(program) === 'Free' ? 'text-green-700' : 'text-[#032D42]' }}">{{ cost(program) }}</dd>
+                            <dd class="font-semibold {{ cost(program) === 'Free' ? 'text-green-700' : 'text-navy' }}">{{ cost(program) }}</dd>
                           </div>
                           <div class="rounded-xl bg-gray-50 px-3 py-2">
                             <dt class="text-sm text-gray-600">Format</dt>
-                            <dd class="font-semibold text-[#032D42]">{{ format(program) }}</dd>
+                            <dd class="font-semibold text-navy">{{ format(program) }}</dd>
                           </div>
                           <div class="rounded-xl bg-gray-50 px-3 py-2">
                             <dt class="text-sm text-gray-600">Schedule</dt>
-                            <dd class="font-semibold text-[#032D42]">{{ schedule(program) }}</dd>
+                            <dd class="font-semibold text-navy">{{ schedule(program) }}</dd>
                           </div>
                           <div class="rounded-xl bg-gray-50 px-3 py-2">
                             <dt class="text-sm text-gray-600">Length</dt>
-                            <dd class="font-semibold text-[#032D42]">{{ length(program) || 'Ask them' }}</dd>
+                            <dd class="font-semibold text-navy">{{ length(program) || 'Ask them' }}</dd>
                           </div>
                         </dl>
 
@@ -425,7 +425,7 @@ const DAYS: { key: keyof Availability; label: string }[] = [
 
                         @if (program.costNote || program.financing.length) {
                           <p class="mt-3 text-sm text-gray-700">
-                            <span class="font-semibold text-[#032D42]">Paying for it:</span>
+                            <span class="font-semibold text-navy">Paying for it:</span>
                             {{ financingText(program) }}
                           </p>
                         }
@@ -435,14 +435,14 @@ const DAYS: { key: keyof Availability; label: string }[] = [
                             <h4 class="text-sm font-semibold text-gray-600">You'll learn</h4>
                             <ul class="mt-1.5 flex flex-wrap gap-1.5">
                               @for (skill of program.skills; track skill) {
-                                <li class="rounded-full bg-[#E8F4F4] px-2.5 py-0.5 text-xs font-medium text-[#035e5e]">{{ skill }}</li>
+                                <li class="rounded-full bg-brand-soft px-2.5 py-0.5 text-xs font-medium text-brand-dark">{{ skill }}</li>
                               }
                             </ul>
                           </div>
                         }
                         @if (program.certifications.length) {
                           <p class="mt-3 text-sm text-gray-700">
-                            <span class="font-semibold text-[#032D42]">Prepares you for:</span>
+                            <span class="font-semibold text-navy">Prepares you for:</span>
                             {{ program.certifications.join(', ') }}
                           </p>
                         }
@@ -452,7 +452,7 @@ const DAYS: { key: keyof Availability; label: string }[] = [
                           @if (program.prerequisites) {
                             <li class="flex gap-2">
                               <mat-icon class="!h-5 !w-5 shrink-0 !text-[18px] text-gray-400" aria-hidden="true">checklist</mat-icon>
-                              <span><span class="font-medium text-[#032D42]">Before you start:</span> {{ program.prerequisites }}</span>
+                              <span><span class="font-medium text-navy">Before you start:</span> {{ program.prerequisites }}</span>
                             </li>
                           }
                           <li class="flex gap-2">
@@ -468,7 +468,7 @@ const DAYS: { key: keyof Availability; label: string }[] = [
                           @if (program.workAuthorization) {
                             <li class="flex gap-2">
                               <mat-icon class="!h-5 !w-5 shrink-0 !text-[18px] text-gray-400" aria-hidden="true">badge</mat-icon>
-                              <span><span class="font-medium text-[#032D42]">Eligibility:</span> {{ program.workAuthorization }}</span>
+                              <span><span class="font-medium text-navy">Eligibility:</span> {{ program.workAuthorization }}</span>
                             </li>
                           }
                           @if (program.placementRate !== null) {
@@ -488,7 +488,7 @@ const DAYS: { key: keyof Availability; label: string }[] = [
                             <ul class="mt-1.5 flex flex-wrap gap-2">
                               @for (start of starts(program); track start.date) {
                                 <li class="rounded-lg border border-gray-200 px-2.5 py-1 text-sm">
-                                  <span class="font-semibold text-[#032D42]">{{ day(start.date) }}</span>
+                                  <span class="font-semibold text-navy">{{ day(start.date) }}</span>
                                   @if (start.deadline) {
                                     <span class="text-xs text-gray-500"> · apply by {{ day(start.deadline) }}</span>
                                   }
@@ -506,7 +506,7 @@ const DAYS: { key: keyof Availability; label: string }[] = [
                             target="_blank"
                             rel="noopener noreferrer"
                             (click)="countApply(program.id)"
-                            class="mt-5 inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-[#007979] px-4 text-sm font-semibold text-white hover:bg-[#006666]"
+                            class="mt-5 inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark"
                           >
                             Apply to {{ program.title }}
                             <mat-icon class="!h-4 !w-4 !text-base" aria-hidden="true">open_in_new</mat-icon>
@@ -516,10 +516,10 @@ const DAYS: { key: keyof Availability; label: string }[] = [
                       </div>
 
                       @if (program.zebronTake) {
-                        <div class="flex gap-3 border-t border-[#007979]/20 bg-[#E8F4F4] px-5 py-4 sm:px-6">
+                        <div class="flex gap-3 border-t border-brand/20 bg-brand-soft px-5 py-4 sm:px-6">
                           <img src="/zebron-favicon.svg" alt="" class="mt-0.5 h-6 w-6 shrink-0" />
                           <div>
-                            <h4 class="text-sm font-bold text-[#032D42]">Zebron's take</h4>
+                            <h4 class="text-sm font-bold text-navy">Zebron's take</h4>
                             <p class="mt-1 whitespace-pre-line text-sm leading-6 text-gray-700">{{ program.zebronTake }}</p>
                           </div>
                         </div>
@@ -533,7 +533,7 @@ const DAYS: { key: keyof Availability; label: string }[] = [
               @if (item.availability; as availability) {
                 <section class="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-6" aria-labelledby="hours-title">
                   <div class="flex items-center gap-2">
-                    <h2 id="hours-title" class="text-lg font-bold text-[#032D42]">Hours</h2>
+                    <h2 id="hours-title" class="text-lg font-bold text-navy">Hours</h2>
                     @if (openNow() !== null) {
                       <span class="rounded-full px-2 py-0.5 text-xs font-semibold {{ openNow() ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600' }}">
                         {{ openNow() ? 'Open now' : 'Closed now' }}
@@ -544,12 +544,12 @@ const DAYS: { key: keyof Availability; label: string }[] = [
                     <p class="mt-2 text-sm font-medium text-green-700">Open 24 hours, every day.</p>
                   }
                   @if (availability.byAppointment) {
-                    <p class="mt-2 text-sm font-medium text-[#007979]">By appointment. Contact them to book a time.</p>
+                    <p class="mt-2 text-sm font-medium text-brand">By appointment. Contact them to book a time.</p>
                   }
                   @if (hours().length) {
                     <dl class="mt-3 divide-y divide-gray-100 text-sm">
                       @for (row of hours(); track row.day) {
-                        <div class="flex justify-between gap-4 py-1.5 {{ row.today ? 'font-semibold text-[#032D42]' : 'text-gray-700' }}">
+                        <div class="flex justify-between gap-4 py-1.5 {{ row.today ? 'font-semibold text-navy' : 'text-gray-700' }}">
                           <dt>{{ row.day }}{{ row.today ? ' (today)' : '' }}</dt>
                           <dd class="{{ row.text === 'Closed' ? 'text-gray-400' : '' }}">{{ row.text }}</dd>
                         </div>
@@ -563,10 +563,10 @@ const DAYS: { key: keyof Availability; label: string }[] = [
               @if (location(); as place) {
                 @if (addressLines().length) {
                   <section class="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-6" aria-labelledby="location-title">
-                    <h2 id="location-title" class="text-lg font-bold text-[#032D42]">Location</h2>
+                    <h2 id="location-title" class="text-lg font-bold text-navy">Location</h2>
                     <div class="mt-3 flex flex-wrap items-start gap-4">
                       <address class="flex min-w-0 flex-1 gap-2 text-sm not-italic leading-6 text-gray-700">
-                        <mat-icon class="!h-5 !w-5 shrink-0 !text-[20px] text-[#007979]" aria-hidden="true">location_on</mat-icon>
+                        <mat-icon class="!h-5 !w-5 shrink-0 !text-[20px] text-brand" aria-hidden="true">location_on</mat-icon>
                         <span>
                           @for (line of addressLines(); track line) {
                             <span class="block">{{ line }}</span>
@@ -578,7 +578,7 @@ const DAYS: { key: keyof Availability; label: string }[] = [
                           [href]="mapsUrl()"
                           target="_blank"
                           rel="noopener noreferrer"
-                          class="inline-flex h-9 items-center gap-1 rounded-lg border border-gray-300 px-3 text-sm font-semibold text-[#007979] hover:border-[#007979]"
+                          class="inline-flex h-9 items-center gap-1 rounded-lg border border-gray-300 px-3 text-sm font-semibold text-brand hover:border-brand"
                         >
                           <mat-icon class="!h-4 !w-4 !text-base" aria-hidden="true">directions</mat-icon>
                           Directions
@@ -592,7 +592,7 @@ const DAYS: { key: keyof Availability; label: string }[] = [
               <!-- Checklist for this kind of help -->
               @if (kind().tips.length) {
                 <section class="rounded-2xl border border-amber-200 bg-amber-50/60 p-4 sm:p-6" aria-labelledby="tips-title">
-                  <h2 id="tips-title" class="flex items-center gap-2 text-base font-bold text-[#032D42]">
+                  <h2 id="tips-title" class="flex items-center gap-2 text-base font-bold text-navy">
                     <mat-icon class="!h-5 !w-5 !text-[20px] text-amber-600" aria-hidden="true">lightbulb</mat-icon>
                     Before you reach out
                   </h2>
@@ -606,15 +606,15 @@ const DAYS: { key: keyof Availability; label: string }[] = [
                   </ul>
                   @if (kind().kind === 'bootcamp') {
                     <div class="mt-4 flex flex-wrap gap-2">
-                      <a routerLink="/courses" class="inline-flex h-9 items-center gap-1 rounded-lg bg-white px-3 text-sm font-semibold text-[#007979] shadow-sm hover:bg-gray-50">
+                      <a routerLink="/courses" class="inline-flex h-9 items-center gap-1 rounded-lg bg-white px-3 text-sm font-semibold text-brand shadow-sm hover:bg-gray-50">
                         <mat-icon class="!h-4 !w-4 !text-base" aria-hidden="true">play_lesson</mat-icon>
                         Free courses
                       </a>
-                      <a routerLink="/test-center" class="inline-flex h-9 items-center gap-1 rounded-lg bg-white px-3 text-sm font-semibold text-[#007979] shadow-sm hover:bg-gray-50">
+                      <a routerLink="/test-center" class="inline-flex h-9 items-center gap-1 rounded-lg bg-white px-3 text-sm font-semibold text-brand shadow-sm hover:bg-gray-50">
                         <mat-icon class="!h-4 !w-4 !text-base" aria-hidden="true">quiz</mat-icon>
                         Practice tests
                       </a>
-                      <a routerLink="/jobs" class="inline-flex h-9 items-center gap-1 rounded-lg bg-white px-3 text-sm font-semibold text-[#007979] shadow-sm hover:bg-gray-50">
+                      <a routerLink="/jobs" class="inline-flex h-9 items-center gap-1 rounded-lg bg-white px-3 text-sm font-semibold text-brand shadow-sm hover:bg-gray-50">
                         <mat-icon class="!h-4 !w-4 !text-base" aria-hidden="true">work</mat-icon>
                         Tech jobs
                       </a>
@@ -627,13 +627,13 @@ const DAYS: { key: keyof Availability; label: string }[] = [
             <!-- ===================== Related ===================== -->
             @if (relatedResources().length) {
               <aside class="self-start rounded-2xl border border-gray-200 bg-white p-4 sm:p-5 shadow-sm lg:col-start-2 lg:row-start-2" aria-labelledby="related-title">
-                <h2 id="related-title" class="text-lg font-bold text-[#032D42]">More {{ category()?.name ? 'in ' + category()!.name : 'like this' }}</h2>
+                <h2 id="related-title" class="text-lg font-bold text-navy">More {{ category()?.name ? 'in ' + category()!.name : 'like this' }}</h2>
                 <ul class="mt-3 divide-y divide-gray-100">
                   @for (related of relatedResources(); track related.id) {
                     <li>
                       <a [routerLink]="['/resources', related.slug]" class="block rounded-lg py-3 transition hover:bg-gray-50">
                         <span class="flex items-start justify-between gap-2">
-                          <span class="text-sm font-semibold leading-5 text-[#032D42]">{{ related.name }}</span>
+                          <span class="text-sm font-semibold leading-5 text-navy">{{ related.name }}</span>
                           @if (related.cost?.free) {
                             <span class="shrink-0 text-xs font-semibold text-green-700">Free</span>
                           }
@@ -653,7 +653,7 @@ const DAYS: { key: keyof Availability; label: string }[] = [
                 <a
                   [routerLink]="listLink()"
                   [queryParams]="listQuery()"
-                  class="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-[#007979] hover:underline"
+                  class="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline"
                 >
                   See all
                   <mat-icon class="!h-4 !w-4 !text-base" aria-hidden="true">arrow_forward</mat-icon>

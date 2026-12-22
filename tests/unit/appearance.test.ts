@@ -78,7 +78,7 @@ describe('colors', () => {
       for (const surface of ['page', 'card', 'raised']) expect(contrast(dark[text], dark[surface]), `${text} on ${surface}`).toBeGreaterThanOrEqual(4.5);
     }
     const status = [...scss.matchAll(/'(\w+)': \((#\w{6}), (#\w{6}), (#\w{6}), (#\w{6})\)/g)];
-    expect(status.length).toBe(10);
+    expect(status.length).toBe(15);
     for (const [, name, text, box, strongBox] of status) {
       for (const surface of [box, strongBox, dark['card'], dark['raised']]) expect(contrast(text, surface), `${name} on ${surface}`).toBeGreaterThanOrEqual(4.5);
     }
@@ -93,10 +93,10 @@ describe('choice', () => {
   });
 
   it('applies only on converted pages', () => {
-    for (const url of ['/community', '/community/post/abc', '/community?tab=following', '/market/123', '/companies/acme/jobs', '/services', '/rewards/me', '/notifications', '/profile#settings']) {
+    for (const url of ['/community', '/community/post/abc', '/community?tab=following', '/market/123', '/companies/acme/jobs', '/services', '/rewards/me', '/notifications', '/profile#settings', '/courses/abc/lesson/1', '/test-center/practice', '/jobs', '/jobs/123', '/resources?type=x', '/blog/post', '/knowledge', '/cm', '/cm/jeux', '/login', '/organizations/apply', '/support/tickets/1', '/verify/ABC']) {
       expect(followsAppearance(url), url).toBe(true);
     }
-    for (const url of ['/', '', '/jobs', '/admin/market', '/partner/org/acme/community', '/communitys', '/cm', '/login']) {
+    for (const url of ['/', '', '/admin/market', '/admin/jobs', '/partner/org/acme/community', '/partner/org/acme/courses', '/communitys', '/cmx', '/jobsite', '/book/zebron', '/dashboard']) {
       expect(followsAppearance(url), url).toBe(false);
     }
   });
@@ -118,7 +118,7 @@ describe('script in index.html', () => {
 
   it('sets the same classes as the service', () => {
     expect(script).not.toBe('');
-    for (const path of ['/', '/community', '/community/chat', '/market', '/companies', '/services', '/rewards', '/notifications', '/profile', '/jobs', '/communitys', '/partner/org/x/community']) {
+    for (const path of ['/', '/community', '/community/chat', '/market', '/companies', '/services', '/rewards', '/notifications', '/profile', '/jobs', '/courses', '/cm', '/login', '/communitys', '/book/zebron', '/admin', '/partner/org/x/community']) {
       for (const mode of ['light', 'dark', 'system', 'wrong']) {
         for (const accent of [...APPEARANCE_ACCENTS.map((item) => item.key), 'pink']) {
           for (const deviceIsDark of [false, true]) {
@@ -132,10 +132,19 @@ describe('script in index.html', () => {
 });
 
 describe('converted pages', () => {
-  const FOLDERS = ['community', 'market', 'companies', 'services', 'rewards', 'notifications', 'profile'].map((name) => `src/app/features/${name}`);
-  const SHARED = ['src/app/shared/components', 'src/app/core/components', 'src/app/shared/polls', 'src/app/shared/text-format', 'src/app/features/support/assistant'];
-  /** The same in both modes on purpose: logos, and pale text on the navy bars. */
-  const ALLOWED = ['#ef9f27', '#ba7517', '#1877f2', '#7cc242', '#8ed957', '#0a4058', '#7ed6d1', '#e8f4f4', '#7fb8b9', '#b8d1d3'];
+  const FOLDERS = ['community', 'market', 'companies', 'services', 'rewards', 'notifications', 'profile', 'courses', 'coding-lab', 'documents', 'careers', 'test-center', 'jobs', 'resources', 'bootcamps', 'submissions', 'knowledge', 'blog', 'support', 'contact', 'tax-pay-calculator', 'kids', 'cameroon', 'apps', 'about', 'donate', 'search', 'faq', 'privacy', 'terms', 'policies', 'accessibility', 'auth', 'organizations'].map((name) => `src/app/features/${name}`);
+  const SHARED = ['src/app/shared/components', 'src/app/core/components', 'src/app/shared/polls', 'src/app/shared/text-format', 'src/app/features/support/assistant', 'src/app/shared/list-filter'];
+  /**
+   * The same in both modes on purpose: logos (Facebook, WhatsApp, the
+   * Cameroon flag), pale text and bright accents on the navy and dark teal
+   * bands, the bands themselves, and the code editor.
+   */
+  const ALLOWED = [
+    '#ef9f27', '#ba7517', '#1877f2', '#166fe0', '#25d366', '#128c7e', '#ce1126', '#fcd116', '#007a5e',
+    '#7cc242', '#8ed957', '#0a4058', '#7ed6d1', '#e8f4f4', '#7fb8b9', '#b8d1d3',
+    '#12bfc3', '#3fd3d6', '#89d7b7', '#55c7c7', '#7dd3d3', '#004242', '#00575a',
+    '#06141c', '#081822', '#0b1f2a', '#0f2b38',
+  ];
 
   const files = (path: string): string[] => (statSync(path).isFile() ? [path] : readdirSync(path).flatMap((name) => files(`${path}/${name}`))).filter((file) => file.endsWith('.ts'));
 

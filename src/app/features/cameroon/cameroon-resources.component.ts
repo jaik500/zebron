@@ -43,14 +43,14 @@ import { groupByType, plain } from './cameroon-resources';
     <!-- mt-16: room for the fixed site header, as on other pages -->
     <div class="mt-16 min-h-screen overflow-x-clip bg-slate-50">
       <!-- ======================= HEADER ======================= -->
-      <section class="relative overflow-hidden bg-[#032D42] text-white">
+      <section class="relative overflow-hidden bg-navy text-white">
         <div aria-hidden="true" class="flex h-1.5">
           <span class="flex-1 bg-[#007A5E]"></span>
           <span class="flex-1 bg-[#CE1126]"></span>
           <span class="flex-1 bg-[#FCD116]"></span>
         </div>
         <div aria-hidden="true" class="pointer-events-none absolute inset-0">
-          <div class="absolute -right-24 -top-16 h-72 w-72 rounded-full border-[40px] border-[#007979]/20"></div>
+          <div class="absolute -right-24 -top-16 h-72 w-72 rounded-full border-[40px] border-brand/20"></div>
         </div>
         <div class="relative mx-auto max-w-6xl px-5 py-10 sm:px-6 sm:py-12 lg:px-8">
           <nav [attr.aria-label]="t().breadcrumbHere" class="flex items-center gap-1.5 text-xs font-semibold text-white/70">
@@ -79,7 +79,7 @@ import { groupByType, plain } from './cameroon-resources';
       <div class="mx-auto max-w-6xl px-5 py-8 sm:px-6 lg:px-8">
         <!-- ======================= TYPES ======================= -->
         <section aria-labelledby="cmTypesTitle">
-          <h2 id="cmTypesTitle" class="text-xl font-black text-[#032D42]">{{ t().typesTitle }}</h2>
+          <h2 id="cmTypesTitle" class="text-xl font-black text-navy">{{ t().typesTitle }}</h2>
           <p class="mt-1 text-sm text-gray-600">{{ t().typesText }}</p>
 
           @if (loading()) {
@@ -96,8 +96,8 @@ import { groupByType, plain } from './cameroon-resources';
                 [attr.aria-pressed]="selectedType() === null"
                 [class]="typeCard(selectedType() === null, true)"
               >
-                <mat-icon aria-hidden="true" class="text-[#007979]">apps</mat-icon>
-                <span class="mt-2 block font-bold text-[#032D42]">{{ t().allTypes }}</span>
+                <mat-icon aria-hidden="true" class="text-brand">apps</mat-icon>
+                <span class="mt-2 block font-bold text-navy">{{ t().allTypes }}</span>
                 <span class="mt-0.5 block text-xs text-gray-600">{{ count(cameroonResources().length) }}</span>
               </button>
               @for (group of groups(); track group.id) {
@@ -108,8 +108,8 @@ import { groupByType, plain } from './cameroon-resources';
                   [disabled]="!group.resources.length"
                   [class]="typeCard(selectedType() === group.id, group.resources.length > 0)"
                 >
-                  <mat-icon aria-hidden="true" [class]="group.resources.length ? 'text-[#007979]' : 'text-gray-400'">{{ group.icon }}</mat-icon>
-                  <span class="mt-2 block font-bold text-[#032D42]">{{ group.name }}</span>
+                  <mat-icon aria-hidden="true" [class]="group.resources.length ? 'text-brand' : 'text-gray-400'">{{ group.icon }}</mat-icon>
+                  <span class="mt-2 block font-bold text-navy">{{ group.name }}</span>
                   @if (group.resources.length) {
                     <span class="mt-0.5 block text-xs text-gray-600">{{ count(group.resources.length) }}</span>
                   } @else {
@@ -125,7 +125,7 @@ import { groupByType, plain } from './cameroon-resources';
         <!-- ======================= RESOURCES ======================= -->
         <section aria-labelledby="cmResourcesTitle" class="mt-10">
           <div class="flex flex-wrap items-end justify-between gap-3">
-            <h2 id="cmResourcesTitle" class="text-xl font-black text-[#032D42]">{{ t().resourcesTitle }}</h2>
+            <h2 id="cmResourcesTitle" class="text-xl font-black text-navy">{{ t().resourcesTitle }}</h2>
             @if (areas().length > 1) {
               <div class="flex flex-wrap items-center gap-1.5" role="group" [attr.aria-label]="t().areasLabel">
                 <span class="mr-1 text-xs font-bold uppercase tracking-wider text-gray-500">{{ t().areasLabel }}</span>
@@ -153,15 +153,15 @@ import { groupByType, plain } from './cameroon-resources';
           } @else if (!shownGroups().length) {
             <div class="mt-6 rounded-2xl bg-white p-6 text-sm text-gray-700 shadow-sm" role="status">
               {{ t().empty }}
-              <button type="button" (click)="clearFilters()" class="ml-2 font-bold text-[#007979] underline">{{ t().clear }}</button>
+              <button type="button" (click)="clearFilters()" class="ml-2 font-bold text-brand underline">{{ t().clear }}</button>
             </div>
           } @else {
             @for (group of shownGroups(); track group.id) {
               <div class="mt-6">
-                <h3 class="flex items-center gap-2 text-base font-black text-[#032D42]">
-                  <mat-icon aria-hidden="true" class="text-[#007979]">{{ group.icon }}</mat-icon>
+                <h3 class="flex items-center gap-2 text-base font-black text-navy">
+                  <mat-icon aria-hidden="true" class="text-brand">{{ group.icon }}</mat-icon>
                   {{ group.name }}
-                  <span class="rounded-full bg-[#007979]/10 px-2 py-0.5 text-xs font-bold text-[#007979]">{{ group.resources.length }}</span>
+                  <span class="rounded-full bg-brand/10 px-2 py-0.5 text-xs font-bold text-brand">{{ group.resources.length }}</span>
                 </h3>
                 <!-- The same card as /resources (ResourceCardComponent), in the page's language. -->
                 <div class="mt-3 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -182,9 +182,9 @@ import { groupByType, plain } from './cameroon-resources';
 
         <p class="mt-10 flex flex-wrap items-center gap-x-3 gap-y-1 border-t border-gray-200 pt-5 text-xs text-gray-600">
           <span class="inline-flex items-center gap-1">
-            <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-[16px] text-[#007979]">verified</mat-icon>{{ t().verifiedNote }}
+            <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-[16px] text-brand">verified</mat-icon>{{ t().verifiedNote }}
           </span>
-          <a routerLink="/resources" class="font-bold text-[#007979] hover:underline">{{ t().allResources }}</a>
+          <a routerLink="/resources" class="font-bold text-brand hover:underline">{{ t().allResources }}</a>
         </p>
       </div>
     </div>
@@ -351,16 +351,16 @@ export class CameroonResourcesComponent {
   }
 
   protected typeCard(active: boolean, enabled: boolean): string {
-    const base = 'flex h-full flex-col items-start rounded-2xl border p-4 text-left text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007979]/50';
+    const base = 'flex h-full flex-col items-start rounded-2xl border p-4 text-left text-sm transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/50';
     if (!enabled) return `${base} cursor-default border-dashed border-gray-200 bg-white/60`;
     return active
-      ? `${base} border-[#007979] bg-[#007979]/5 shadow-md ring-1 ring-[#007979]`
-      : `${base} border-gray-200 bg-white shadow-sm hover:-translate-y-0.5 hover:border-[#007979]/50 hover:shadow-md`;
+      ? `${base} border-brand bg-brand/5 shadow-md ring-1 ring-brand`
+      : `${base} border-gray-200 bg-white shadow-sm hover:-translate-y-0.5 hover:border-brand/50 hover:shadow-md`;
   }
 
   protected chip(active: boolean): string {
     const base = 'rounded-full border px-3 py-1 text-xs font-bold transition';
-    return active ? `${base} border-[#007979] bg-[#007979] text-white` : `${base} border-gray-200 bg-white text-gray-700 hover:border-[#007979]`;
+    return active ? `${base} border-brand bg-brand text-white` : `${base} border-gray-200 bg-white text-gray-700 hover:border-brand`;
   }
 
   private describeType(type: ResourceType): { name: string; description: string; icon: string } {

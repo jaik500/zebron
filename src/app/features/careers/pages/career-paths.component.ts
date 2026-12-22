@@ -46,14 +46,14 @@ interface PlanCard {
 
       <div class="mx-auto max-w-7xl space-y-8 px-4 py-6 sm:px-6 lg:px-8">
         <div>
-        <a routerLink="/courses" class="zb-back-nav inline-flex items-center gap-1 text-sm font-semibold text-[#007979] hover:underline">
+        <a routerLink="/courses" class="zb-back-nav inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline">
           <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">arrow_back</mat-icon>{{ 'Back to My learning' | t }}
         </a>
         </div>
         <div class="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h1 class="flex items-center gap-2 text-2xl font-bold text-slate-900">
-              <mat-icon class="text-[#007979]" aria-hidden="true">route</mat-icon>
+              <mat-icon class="text-brand" aria-hidden="true">route</mat-icon>
               {{ 'Where do you want to work?' | t }}
             </h1>
             <p class="mt-1 max-w-2xl text-slate-600">
@@ -61,7 +61,7 @@ interface PlanCard {
             </p>
           </div>
           @if (isAdmin()) {
-            <a routerLink="/courses/careers/manage" class="inline-flex h-10 items-center gap-1 rounded-lg border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-700 hover:border-[#007979] hover:text-[#007979]">
+            <a routerLink="/courses/careers/manage" class="inline-flex h-10 items-center gap-1 rounded-lg border border-slate-300 bg-white px-3 text-sm font-semibold text-slate-700 hover:border-brand hover:text-brand">
               <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">edit_note</mat-icon>
               {{ 'Manage career paths' | t }}
             </a>
@@ -77,16 +77,16 @@ interface PlanCard {
                 <li>
                   <a
                     [routerLink]="['/courses/careers', item.path.id]"
-                    class="flex items-center gap-3 rounded-2xl border border-teal-200 bg-white p-4 shadow-sm transition hover:border-[#007979]"
+                    class="flex items-center gap-3 rounded-2xl border border-teal-200 bg-white p-4 shadow-sm transition hover:border-brand"
                   >
-                    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-sm font-bold text-[#007979]">
+                    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-sm font-bold text-brand">
                       {{ item.percent }}%
                     </span>
                     <span class="min-w-0 flex-1">
                       <span class="block truncate font-semibold text-slate-900">{{ item.path.title }}</span>
                       <span class="block text-sm text-slate-500">{{ '{0} of {1} steps done' | t: [item.done, item.total] }}</span>
                       <span class="mt-1.5 block h-1.5 overflow-hidden rounded-full bg-slate-200" aria-hidden="true">
-                        <span class="block h-full rounded-full bg-[#007979]" [style.width.%]="item.percent"></span>
+                        <span class="block h-full rounded-full bg-brand" [style.width.%]="item.percent"></span>
                       </span>
                     </span>
                     <mat-icon class="shrink-0 text-slate-300" aria-hidden="true">chevron_right</mat-icon>
@@ -135,8 +135,8 @@ interface PlanCard {
               {{ 'Meanwhile, browse courses or look at open jobs.' | t }}
             </p>
             <div class="mt-4 flex flex-wrap justify-center gap-2">
-              <a routerLink="/courses/catalog" class="inline-flex h-10 items-center rounded-lg bg-[#007979] px-4 text-sm font-semibold text-white hover:bg-[#006666]">{{ 'Browse courses' | t }}</a>
-              <a routerLink="/jobs" class="inline-flex h-10 items-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 hover:border-[#007979]">{{ 'See jobs' | t }}</a>
+              <a routerLink="/courses/catalog" class="inline-flex h-10 items-center rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark">{{ 'Browse courses' | t }}</a>
+              <a routerLink="/jobs" class="inline-flex h-10 items-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 hover:border-brand">{{ 'See jobs' | t }}</a>
             </div>
           </div>
         } @else {
@@ -149,11 +149,11 @@ interface PlanCard {
                 <li>
                   <a
                     [routerLink]="['/courses/careers', path.id]"
-                    class="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-[#007979] hover:shadow-md"
+                    class="flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-brand hover:shadow-md"
                   >
                     <span class="flex flex-wrap items-center gap-2 text-xs font-semibold">
                       @if (path.field) {
-                        <span class="rounded-full bg-teal-50 px-2 py-0.5 text-[#006666]">{{ path.field }}</span>
+                        <span class="rounded-full bg-teal-50 px-2 py-0.5 text-brand-dark">{{ path.field }}</span>
                       }
                       <span class="rounded-full bg-slate-100 px-2 py-0.5 text-slate-700">{{ levelLabel(path) | t }}</span>
                       @if (planIds().has(path.id)) {

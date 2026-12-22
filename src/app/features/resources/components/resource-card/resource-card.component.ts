@@ -30,14 +30,14 @@ import { I18nService } from '../../../../core/i18n/i18n.service';
   host: { class: 'block' },
   template: `
     <article
-      class="group relative flex h-full flex-col rounded-2xl border border-gray-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-[#007979]/40 hover:shadow-md focus-within:ring-2 focus-within:ring-[#007979]/40"
+      class="group relative flex h-full flex-col rounded-2xl border border-gray-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-md focus-within:ring-2 focus-within:ring-brand/40"
     >
       <div class="flex items-start gap-3">
         <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl {{ kind().tint }}">
           <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">{{ kind().icon }}</mat-icon>
         </span>
         <div class="min-w-0 flex-1">
-          <h2 class="line-clamp-2 text-[15px] font-semibold leading-5 text-[#032D42] group-hover:text-[#007979]">
+          <h2 class="line-clamp-2 text-[15px] font-semibold leading-5 text-navy group-hover:text-brand">
             <!-- This link covers the whole card. -->
             <a [routerLink]="['/resources', resource().slug]" class="after:absolute after:inset-0 after:rounded-2xl focus:outline-none">
               {{ resource().name }}
@@ -114,7 +114,7 @@ import { I18nService } from '../../../../core/i18n/i18n.service';
               [attr.target]="action.external ? '_blank' : null"
               [attr.rel]="action.external ? 'noopener noreferrer' : null"
               [attr.aria-label]="(action.label | t) + ': ' + resource().name"
-              class="inline-flex h-9 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-lg border border-gray-200 px-2 text-sm font-semibold text-[#007979] transition hover:border-[#007979] hover:bg-[#E8F4F4] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#007979]/50"
+              class="inline-flex h-9 min-w-0 flex-1 items-center justify-center gap-1.5 rounded-lg border border-gray-200 px-2 text-sm font-semibold text-brand transition hover:border-brand hover:bg-brand-soft focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/50"
             >
               <mat-icon class="!h-[18px] !w-[18px] shrink-0 !text-[18px] !leading-none" aria-hidden="true">{{ action.icon }}</mat-icon>
               <span class="truncate">{{ action.label | t }}</span>

@@ -16,11 +16,11 @@ import { Course, COURSE_COVERS, COURSE_LEVEL_LABELS, CourseExamRecord, CoursePro
   template: `
     <a
       [routerLink]="link()"
-      class="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#007979]/50"
+      class="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition hover:-translate-y-0.5 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-brand/50"
     >
       <div class="relative h-20 shrink-0" [style.background]="cover()">
         <span
-          class="absolute left-3 top-3 max-w-[85%] truncate rounded-full bg-white/90 px-2 py-0.5 text-xs font-bold text-[#007979]"
+          class="absolute left-3 top-3 max-w-[85%] truncate rounded-full bg-white/90 px-2 py-0.5 text-xs font-bold text-brand"
         >
           {{ course().providerName || ('Organization' | t) }}
         </span>
@@ -43,7 +43,7 @@ import { Course, COURSE_COVERS, COURSE_LEVEL_LABELS, CourseExamRecord, CoursePro
       </div>
 
       <div class="flex min-w-0 flex-1 flex-col gap-1.5 p-4">
-        <h3 class="break-words text-base font-semibold leading-snug text-slate-900 [overflow-wrap:anywhere] group-hover:text-[#007979]">{{ course().title }}</h3>
+        <h3 class="break-words text-base font-semibold leading-snug text-slate-900 [overflow-wrap:anywhere] group-hover:text-brand">{{ course().title }}</h3>
         <p class="text-xs text-slate-500">
           {{ levelLabel() | t }} · {{ duration() }} · {{ course().lessonCount }} {{ (course().lessonCount === 1 ? 'lesson' : 'lessons') | t }}
         </p>
@@ -51,7 +51,7 @@ import { Course, COURSE_COVERS, COURSE_LEVEL_LABELS, CourseExamRecord, CoursePro
         @if (course().skills.length) {
           <div class="flex flex-wrap gap-1">
             @for (skill of course().skills.slice(0, 3); track skill) {
-              <span class="rounded-md bg-teal-50 px-1.5 py-0.5 text-[11px] text-[#007979]">{{ skill }}</span>
+              <span class="rounded-md bg-teal-50 px-1.5 py-0.5 text-[11px] text-brand">{{ skill }}</span>
             }
           </div>
         }
@@ -59,7 +59,7 @@ import { Course, COURSE_COVERS, COURSE_LEVEL_LABELS, CourseExamRecord, CoursePro
         @if (progress(); as record) {
           <div class="mt-auto pt-2">
             <div class="h-1.5 overflow-hidden rounded-full bg-slate-200" role="progressbar" [attr.aria-valuenow]="record.percent" aria-valuemin="0" aria-valuemax="100">
-              <div class="h-full rounded-full bg-gradient-to-r from-[#007979] to-[#2a835f]" [style.width.%]="record.percent"></div>
+              <div class="h-full rounded-full bg-gradient-to-r from-brand to-brand-end" [style.width.%]="record.percent"></div>
             </div>
             <p class="mt-1 text-xs text-slate-500">
               {{ statusText() | t: { percent: record.percent } }}

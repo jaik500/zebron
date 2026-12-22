@@ -47,7 +47,7 @@ import { CodeRunnerService } from './code-runner.service';
       <div [class]="sideTopClass()">
       @if (mode() === 'exercise') {
         <header class="order-1 flex flex-wrap items-center gap-2 border-b border-slate-100 px-4 py-3">
-          <mat-icon class="text-[#007979]" aria-hidden="true">terminal</mat-icon>
+          <mat-icon class="text-brand" aria-hidden="true">terminal</mat-icon>
           <h3 class="min-w-0 flex-1 text-base font-semibold text-slate-900">{{ exercise().title || ('Coding exercise' | t) }}</h3>
           @if (passed()) {
             <span class="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-xs font-semibold text-emerald-800">
@@ -70,12 +70,12 @@ import { CodeRunnerService } from './code-runner.service';
       <div [class]="mainClass()">
       <!-- Toolbar -->
       <div class="order-3 flex flex-wrap items-center gap-1.5 border-b border-slate-800 bg-[#0f2b38] px-2 py-1.5">
-        <button type="button" (click)="runCode()" [disabled]="running() && !isWeb()" class="inline-flex h-8 items-center gap-1 rounded-md bg-[#12bfc3] px-3 text-sm font-semibold text-[#032d42] hover:bg-[#3fd3d6] disabled:opacity-60" [title]="'Run (Ctrl+Enter)' | t">
+        <button type="button" (click)="runCode()" [disabled]="running() && !isWeb()" class="inline-flex h-8 items-center gap-1 rounded-md bg-[#12bfc3] px-3 text-sm font-semibold text-always-navy hover:bg-[#3fd3d6] disabled:opacity-60" [title]="'Run (Ctrl+Enter)' | t">
           <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">{{ running() && !isWeb() ? 'hourglass_empty' : 'play_arrow' }}</mat-icon>
           {{ (running() && !isWeb() ? 'Running…' : 'Run') | t }}
         </button>
         @if (exercise().tests.length) {
-          <button type="button" (click)="check()" [disabled]="running() && !isWeb()" class="inline-flex h-8 items-center gap-1 rounded-md border border-teal-300/60 px-3 text-sm font-semibold text-teal-100 hover:bg-white/10 disabled:opacity-60">
+          <button type="button" (click)="check()" [disabled]="running() && !isWeb()" class="inline-flex h-8 items-center gap-1 rounded-md border border-teal-300/60 px-3 text-sm font-semibold text-teal-100 hover:bg-always-white/10 disabled:opacity-60">
             <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">fact_check</mat-icon>
             {{ 'Check my code' | t }}
           </button>
@@ -85,21 +85,21 @@ import { CodeRunnerService } from './code-runner.service';
           <span class="hidden px-1 text-xs text-slate-400 sm:inline" role="status">{{ state | t }}</span>
         }
         @if (exercise().hints.length && mode() === 'exercise') {
-          <button type="button" (click)="nextHint()" [disabled]="hintsShown() >= exercise().hints.length" class="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-300 hover:bg-white/10 disabled:opacity-40 sm:w-auto sm:gap-1 sm:px-2" [attr.aria-label]="'Show a hint' | t" [title]="'Show a hint' | t">
+          <button type="button" (click)="nextHint()" [disabled]="hintsShown() >= exercise().hints.length" class="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-300 hover:bg-always-white/10 disabled:opacity-40 sm:w-auto sm:gap-1 sm:px-2" [attr.aria-label]="'Show a hint' | t" [title]="'Show a hint' | t">
             <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">lightbulb</mat-icon>
             <span class="hidden text-sm sm:inline">{{ 'Hint' | t }}</span>
           </button>
         }
-        <button type="button" (click)="reset()" [disabled]="code() === exercise().starter" class="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-300 hover:bg-white/10 disabled:opacity-40 sm:w-auto sm:gap-1 sm:px-2" [attr.aria-label]="'Reset to the starting code' | t" [title]="'Reset to the starting code' | t">
+        <button type="button" (click)="reset()" [disabled]="code() === exercise().starter" class="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-300 hover:bg-always-white/10 disabled:opacity-40 sm:w-auto sm:gap-1 sm:px-2" [attr.aria-label]="'Reset to the starting code' | t" [title]="'Reset to the starting code' | t">
           <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">restart_alt</mat-icon>
           <span class="hidden text-sm sm:inline">{{ 'Reset' | t }}</span>
         </button>
         @if (allowOpenInLab() && !fullscreen()) {
-          <button type="button" (click)="openInLab()" class="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-300 hover:bg-white/10" [attr.aria-label]="'Open in the Coding Lab' | t" [title]="'Open in the Coding Lab' | t">
+          <button type="button" (click)="openInLab()" class="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-300 hover:bg-always-white/10" [attr.aria-label]="'Open in the Coding Lab' | t" [title]="'Open in the Coding Lab' | t">
             <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">open_in_new</mat-icon>
           </button>
         }
-        <button type="button" (click)="toggleFullscreen()" class="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-300 hover:bg-white/10 sm:w-auto sm:gap-1 sm:px-2" [attr.aria-label]="(fullscreen() ? 'Exit full screen' : 'Full screen') | t" [title]="(fullscreen() ? 'Exit full screen (Esc)' : 'Full screen') | t" [attr.aria-pressed]="fullscreen()">
+        <button type="button" (click)="toggleFullscreen()" class="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-300 hover:bg-always-white/10 sm:w-auto sm:gap-1 sm:px-2" [attr.aria-label]="(fullscreen() ? 'Exit full screen' : 'Full screen') | t" [title]="(fullscreen() ? 'Exit full screen (Esc)' : 'Full screen') | t" [attr.aria-pressed]="fullscreen()">
           <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">{{ fullscreen() ? 'fullscreen_exit' : 'fullscreen' }}</mat-icon>
           <span class="hidden text-sm sm:inline">{{ (fullscreen() ? 'Exit' : 'Full screen') | t }}</span>
         </button>
@@ -115,7 +115,7 @@ import { CodeRunnerService } from './code-runner.service';
               [attr.aria-selected]="activeTab() === tab.value"
               (click)="activeTab.set(tab.value)"
               class="rounded-t-md px-3 py-1.5 text-xs font-semibold"
-              [class]="activeTab() === tab.value ? 'bg-[#0f2b38] text-teal-200' : 'text-slate-400 hover:bg-white/5 hover:text-slate-200'"
+              [class]="activeTab() === tab.value ? 'bg-[#0f2b38] text-teal-200' : 'text-slate-400 hover:bg-always-white/5 hover:text-slate-200'"
             >{{ tab.label }}</button>
           }
           <span class="flex-1"></span>
@@ -133,7 +133,7 @@ import { CodeRunnerService } from './code-runner.service';
           <div class="flex items-center gap-2 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
             <mat-icon class="!h-4 !w-4 !text-[16px]" aria-hidden="true">web</mat-icon>
             <span class="flex-1">{{ 'Preview' | t }}</span>
-            <button type="button" (click)="runCode()" class="inline-flex items-center rounded px-1.5 py-0.5 text-slate-300 hover:bg-white/10 hover:text-white" [attr.aria-label]="'Reload the preview' | t" [title]="'Reload the preview' | t">
+            <button type="button" (click)="runCode()" class="inline-flex items-center rounded px-1.5 py-0.5 text-slate-300 hover:bg-always-white/10 hover:text-white" [attr.aria-label]="'Reload the preview' | t" [title]="'Reload the preview' | t">
               <mat-icon class="!h-4 !w-4 !text-[16px]" aria-hidden="true">refresh</mat-icon>
             </button>
           </div>
@@ -199,7 +199,7 @@ import { CodeRunnerService } from './code-runner.service';
               <div>
                 <p class="mb-1 font-semibold">{{ 'One possible solution' | t }}</p>
                 <pre class="m-0 overflow-auto rounded-lg bg-[#0b1f2a] p-3 font-mono text-xs text-slate-100">{{ exercise().solution }}</pre>
-                <button type="button" (click)="useSolution()" class="mt-2 text-xs font-semibold text-[#007979] underline">{{ 'Put it in the editor' | t }}</button>
+                <button type="button" (click)="useSolution()" class="mt-2 text-xs font-semibold text-brand underline">{{ 'Put it in the editor' | t }}</button>
               </div>
             } @else {
               <button type="button" (click)="showSolution.set(true)" class="text-xs font-semibold text-amber-800 underline">{{ 'Show a solution' | t }}</button>

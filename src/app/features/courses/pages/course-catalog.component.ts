@@ -76,7 +76,7 @@ const LEVEL_ORDER: Record<CourseLevel, number> = { beginner: 0, intermediate: 1,
             {{ (store.filteredCatalog().length === 1 ? '{0} course' : '{0} courses') | t: [store.filteredCatalog().length] }}
           </h2>
           @if (store.query() || store.topic() !== 'All') {
-            <button type="button" class="text-sm font-semibold text-[#007979] hover:underline" (click)="clear()">
+            <button type="button" class="text-sm font-semibold text-brand hover:underline" (click)="clear()">
               {{ 'Clear filters' | t }}
             </button>
           } @else if (context.organizationId) {
@@ -99,7 +99,7 @@ const LEVEL_ORDER: Record<CourseLevel, number> = { beginner: 0, intermediate: 1,
           <!-- ================= PROGRAMS: ordered learning paths ================= -->
           <section aria-labelledby="programs-title">
             <h2 id="programs-title" class="mb-3 flex items-center gap-2 text-base font-semibold text-slate-900">
-              <mat-icon class="text-[#007979]" aria-hidden="true">route</mat-icon>
+              <mat-icon class="text-brand" aria-hidden="true">route</mat-icon>
               {{ 'Programs' | t }}
               <span class="font-normal tabular-nums text-slate-500">({{ programs().length }})</span>
             </h2>
@@ -124,7 +124,7 @@ const LEVEL_ORDER: Record<CourseLevel, number> = { beginner: 0, intermediate: 1,
                       @if (program.done > 0) {
                         <div class="mt-2 flex items-center gap-2">
                           <span class="h-1.5 w-40 max-w-full overflow-hidden rounded-full bg-slate-200">
-                            <span class="block h-full rounded-full bg-gradient-to-r from-[#007979] to-[#2a835f]" [style.width.%]="(program.done / program.courses.length) * 100"></span>
+                            <span class="block h-full rounded-full bg-gradient-to-r from-brand to-brand-end" [style.width.%]="(program.done / program.courses.length) * 100"></span>
                           </span>
                           <span class="text-xs text-slate-500">{{ '{0} of {1} completed' | t: [program.done, program.courses.length] }}</span>
                         </div>
@@ -133,7 +133,7 @@ const LEVEL_ORDER: Record<CourseLevel, number> = { beginner: 0, intermediate: 1,
                     @if (program.next; as next) {
                     <a
   [routerLink]="context.basePath + '/' + next.course.id"
-  class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#007979] text-white hover:bg-[#006666] md:w-auto md:justify-start md:gap-1 md:px-4"
+  class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand text-white hover:bg-brand-dark md:w-auto md:justify-start md:gap-1 md:px-4"
   [attr.aria-label]="
     (program.done || program.started ? 'Continue: step {0}' : 'Start with step {0}')
       | t: [next.step]
@@ -207,7 +207,7 @@ const LEVEL_ORDER: Record<CourseLevel, number> = { beginner: 0, intermediate: 1,
           @if (standalone().length) {
             <section class="mt-8" aria-labelledby="more-courses-title">
               <h2 id="more-courses-title" class="mb-3 flex items-center gap-2 text-base font-semibold text-slate-900">
-                <mat-icon class="text-[#007979]" aria-hidden="true">menu_book</mat-icon>
+                <mat-icon class="text-brand" aria-hidden="true">menu_book</mat-icon>
                 {{ 'More courses' | t }}
               </h2>
               <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">

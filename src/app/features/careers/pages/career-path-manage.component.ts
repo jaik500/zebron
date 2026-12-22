@@ -81,13 +81,13 @@ const splitSkills = (value: string, max: number) =>
         <div class="mb-4 flex flex-wrap items-center gap-2" role="tablist" aria-label="Manage career paths">
           <button type="button" role="tab" [attr.aria-selected]="tab() === 'paths'" (click)="tab.set('paths')"
             class="inline-flex h-10 items-center gap-1.5 rounded-lg px-4 text-sm font-semibold"
-            [class]="tab() === 'paths' ? 'bg-[#032D42] text-white' : 'bg-white text-slate-700 border border-slate-200 hover:border-slate-300'">
+            [class]="tab() === 'paths' ? 'bg-navy text-white' : 'bg-white text-slate-700 border border-slate-200 hover:border-slate-300'">
             <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">route</mat-icon>
             Career paths
           </button>
           <button type="button" role="tab" [attr.aria-selected]="tab() === 'reviews'" (click)="tab.set('reviews'); loadReviews()"
             class="inline-flex h-10 items-center gap-1.5 rounded-lg px-4 text-sm font-semibold"
-            [class]="tab() === 'reviews' ? 'bg-[#032D42] text-white' : 'bg-white text-slate-700 border border-slate-200 hover:border-slate-300'">
+            [class]="tab() === 'reviews' ? 'bg-navy text-white' : 'bg-white text-slate-700 border border-slate-200 hover:border-slate-300'">
             <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">fact_check</mat-icon>
             Project reviews
             @if (reviews().length) {
@@ -118,7 +118,7 @@ const splitSkills = (value: string, max: number) =>
                       <h3 class="font-semibold text-slate-900">{{ project.stepTitle }}</h3>
                       <p class="text-sm text-slate-600">by {{ project.learnerName || 'a learner' }}@if (project.updatedAt) { · {{ project.updatedAt.toDate().toLocaleDateString() }} }</p>
                     </div>
-                    <a [href]="project.url" target="_blank" rel="noopener noreferrer" class="inline-flex h-9 items-center gap-1 rounded-lg border border-slate-300 px-3 text-sm font-semibold text-slate-700 hover:border-[#007979] hover:text-[#007979]">
+                    <a [href]="project.url" target="_blank" rel="noopener noreferrer" class="inline-flex h-9 items-center gap-1 rounded-lg border border-slate-300 px-3 text-sm font-semibold text-slate-700 hover:border-brand hover:text-brand">
                       Open the work
                       <mat-icon class="!h-4 !w-4 !text-base" aria-hidden="true">open_in_new</mat-icon>
                     </a>
@@ -153,7 +153,7 @@ const splitSkills = (value: string, max: number) =>
           <!-- ================= Paths ================= -->
           <div class="grid gap-6 lg:grid-cols-[300px_minmax(0,1fr)]">
             <aside class="space-y-2">
-              <button type="button" (click)="startNew()" class="inline-flex h-10 w-full items-center justify-center gap-1 rounded-lg bg-[#007979] px-4 text-sm font-semibold text-white hover:bg-[#006666]">
+              <button type="button" (click)="startNew()" class="inline-flex h-10 w-full items-center justify-center gap-1 rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark">
                 <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">add</mat-icon>
                 New career path
               </button>
@@ -165,7 +165,7 @@ const splitSkills = (value: string, max: number) =>
                   <li>
                     <button type="button" (click)="edit(path)"
                       class="flex w-full items-center gap-2 rounded-xl border px-3 py-2 text-left text-sm"
-                      [class]="editing()?.id === path.id && !isNew() ? 'border-[#007979] bg-teal-50' : 'border-slate-200 bg-white hover:border-slate-300'">
+                      [class]="editing()?.id === path.id && !isNew() ? 'border-brand bg-teal-50' : 'border-slate-200 bg-white hover:border-slate-300'">
                       <span class="min-w-0 flex-1">
                         <span class="block truncate font-semibold text-slate-900">{{ path.title || 'Untitled' }}</span>
                         <span class="block text-xs text-slate-500">{{ path.stages.length }} stages · {{ stepCount(path) }} steps</span>
@@ -188,9 +188,9 @@ const splitSkills = (value: string, max: number) =>
                 <!-- Basics -->
                 <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
                   <div class="mb-3 flex flex-wrap items-center gap-2">
-                    <h2 class="text-base font-semibold text-[#032D42]">{{ isNew() ? 'New career path' : 'Edit career path' }}</h2>
+                    <h2 class="text-base font-semibold text-navy">{{ isNew() ? 'New career path' : 'Edit career path' }}</h2>
                     @if (!isNew()) {
-                      <a [routerLink]="['/courses/careers', path.id]" target="_blank" class="ml-auto text-sm font-medium text-[#007979] hover:underline">View page</a>
+                      <a [routerLink]="['/courses/careers', path.id]" target="_blank" class="ml-auto text-sm font-medium text-brand hover:underline">View page</a>
                     }
                   </div>
                   <div class="grid gap-x-3 sm:grid-cols-2">
@@ -218,20 +218,20 @@ const splitSkills = (value: string, max: number) =>
                   </div>
 
                   <!-- AI first draft -->
-                  <div class="mb-4 rounded-xl border border-[#007979]/30 bg-[#E8F4F4]/60 p-3">
+                  <div class="mb-4 rounded-xl border border-brand/30 bg-brand-soft/60 p-3">
                     <div class="flex flex-wrap items-center gap-2">
                       <p class="min-w-0 flex-1 text-sm text-slate-700">
                         Let AI draft the description, stages, required skills, courses, assessments and projects. It uses Zebron's published courses and certifications. Review everything before you publish.
                       </p>
                       <button type="button" (click)="draftWithAi()" [disabled]="drafting() || !path.title.trim()"
-                        class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-[#007979]/40 bg-white px-3 text-sm font-semibold text-[#007979] hover:border-[#007979] disabled:opacity-50">
+                        class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-brand/40 bg-white px-3 text-sm font-semibold text-brand hover:border-brand disabled:opacity-50">
                         <mat-icon class="!h-[18px] !w-[18px] !text-[18px] {{ drafting() ? 'animate-spin' : '' }}" aria-hidden="true">{{ drafting() ? 'autorenew' : 'auto_awesome' }}</mat-icon>
                         {{ drafting() ? 'Drafting…' : 'Draft with AI' }}
                       </button>
                     </div>
                     <label class="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-600">
                       Area (for pay and outlook)
-                      <input type="text" name="area" [(ngModel)]="area" class="h-8 min-w-0 flex-1 rounded-lg border border-slate-300 px-2 text-xs focus:border-[#007979] focus:outline-none focus:ring-2 focus:ring-[#007979]/20" />
+                      <input type="text" name="area" [(ngModel)]="area" class="h-8 min-w-0 flex-1 rounded-lg border border-slate-300 px-2 text-xs focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20" />
                     </label>
                   </div>
 
@@ -281,7 +281,7 @@ const splitSkills = (value: string, max: number) =>
 
                 <!-- Roadmap -->
                 <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-                  <h3 class="text-sm font-semibold text-[#032D42]">Roadmap</h3>
+                  <h3 class="text-sm font-semibold text-navy">Roadmap</h3>
                   <p class="mt-1 text-xs text-slate-500">
                     Each stage: the skills it requires, the learning that builds them, and an assessment or project that proves them.
                     Without an assessment or project a stage can only reach "Learned", never "Verified".
@@ -291,7 +291,7 @@ const splitSkills = (value: string, max: number) =>
                     @for (stage of path.stages; track stage.id; let stageIndex = $index; let firstStage = $first; let lastStage = $last) {
                       <li class="rounded-xl border border-slate-200 p-4">
                         <div class="flex flex-wrap items-center gap-2">
-                          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-[#032D42] text-sm font-bold text-white">{{ stageIndex + 1 }}</span>
+                          <span class="flex h-8 w-8 items-center justify-center rounded-full bg-navy text-sm font-bold text-white">{{ stageIndex + 1 }}</span>
                           <span class="flex-1 text-sm font-semibold text-slate-700">Stage {{ stageIndex + 1 }}</span>
                           <button type="button" (click)="moveStage(stageIndex, -1)" [disabled]="firstStage" class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 disabled:opacity-30" aria-label="Move stage up"><mat-icon aria-hidden="true">arrow_upward</mat-icon></button>
                           <button type="button" (click)="moveStage(stageIndex, 1)" [disabled]="lastStage" class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 disabled:opacity-30" aria-label="Move stage down"><mat-icon aria-hidden="true">arrow_downward</mat-icon></button>
@@ -386,7 +386,7 @@ const splitSkills = (value: string, max: number) =>
                           }
                         </ul>
                         <div class="mt-2 flex flex-wrap gap-2">
-                          <button type="button" (click)="addStep(stage, 'course')" [disabled]="stage.steps.length >= limits.stepsPerStage" class="inline-flex h-8 items-center gap-1 rounded-lg px-2 text-sm font-medium text-[#007979] hover:bg-[#007979]/10 disabled:opacity-40">
+                          <button type="button" (click)="addStep(stage, 'course')" [disabled]="stage.steps.length >= limits.stepsPerStage" class="inline-flex h-8 items-center gap-1 rounded-lg px-2 text-sm font-medium text-brand hover:bg-brand/10 disabled:opacity-40">
                             <mat-icon class="!h-4 !w-4 !text-base" aria-hidden="true">add</mat-icon> Learning
                           </button>
                           <button type="button" (click)="addStep(stage, 'certification')" [disabled]="stage.steps.length >= limits.stepsPerStage" class="inline-flex h-8 items-center gap-1 rounded-lg px-2 text-sm font-medium text-emerald-700 hover:bg-emerald-50 disabled:opacity-40">
@@ -399,14 +399,14 @@ const splitSkills = (value: string, max: number) =>
                       </li>
                     }
                   </ol>
-                  <button type="button" (click)="path.stages.push(newStage())" [disabled]="path.stages.length >= limits.stages" class="mt-3 inline-flex h-9 items-center gap-1 rounded-lg border border-dashed border-slate-300 px-3 text-sm font-semibold text-slate-700 hover:border-[#007979] hover:text-[#007979] disabled:opacity-40">
+                  <button type="button" (click)="path.stages.push(newStage())" [disabled]="path.stages.length >= limits.stages" class="mt-3 inline-flex h-9 items-center gap-1 rounded-lg border border-dashed border-slate-300 px-3 text-sm font-semibold text-slate-700 hover:border-brand hover:text-brand disabled:opacity-40">
                     <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">add</mat-icon>
                     Add a stage
                   </button>
                 </section>
 
                 <div class="flex flex-wrap items-center gap-2">
-                  <button type="submit" [disabled]="busy()" class="inline-flex h-10 items-center rounded-lg bg-[#007979] px-5 text-sm font-semibold text-white hover:bg-[#006666] disabled:opacity-50">
+                  <button type="submit" [disabled]="busy()" class="inline-flex h-10 items-center rounded-lg bg-brand px-5 text-sm font-semibold text-white hover:bg-brand-dark disabled:opacity-50">
                     {{ busy() ? 'Saving…' : isNew() ? 'Create career path' : 'Save career path' }}
                   </button>
                   <button type="button" (click)="editing.set(null)" class="inline-flex h-10 items-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50">Cancel</button>

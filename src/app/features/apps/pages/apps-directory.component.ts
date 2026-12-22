@@ -60,8 +60,8 @@ interface AppCard extends PublicApp {
   imports: [NgClass, RouterLink, MatIconModule, TranslatePipe],
   template: `
     <!-- Hero -->
-    <section class="relative mt-16 overflow-hidden bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">
-      <div class="pointer-events-none absolute -right-16 -top-24 h-48 w-48 rounded-full bg-white/10 blur-3xl" aria-hidden="true"></div>
+    <section class="relative mt-16 overflow-hidden bg-gradient-to-r from-brand via-brand-via to-brand-end text-white">
+      <div class="pointer-events-none absolute -right-16 -top-24 h-48 w-48 rounded-full bg-always-white/10 blur-3xl" aria-hidden="true"></div>
       <div class="pointer-events-none absolute -bottom-24 -left-16 h-48 w-48 rounded-full bg-[#89D7B7]/25 blur-3xl" aria-hidden="true"></div>
 
       <div class="relative mx-auto max-w-7xl px-4 pb-3 pt-3 sm:px-6 lg:px-8">
@@ -74,8 +74,8 @@ interface AppCard extends PublicApp {
             (click)="mobileSearchOpen.set(!mobileSearchOpen())"
             aria-controls="apps-search"
             [attr.aria-expanded]="mobileSearchOpen()"
-            class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/90 transition hover:bg-white/15 hover:text-white sm:hidden"
-            [ngClass]="{ 'bg-white/15': mobileSearchOpen() }"
+            class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/90 transition hover:bg-always-white/15 hover:text-white sm:hidden"
+            [ngClass]="{ 'bg-always-white/15': mobileSearchOpen() }"
             [attr.aria-label]="(mobileSearchOpen() ? 'Hide search' : 'Search') | t"
             [title]="(mobileSearchOpen() ? 'Hide search' : 'Search') | t"
           >
@@ -109,7 +109,7 @@ interface AppCard extends PublicApp {
               <a
                 [href]="'#' + group.key"
                 (click)="jumpTo($event, group.key)"
-                class="whitespace-nowrap rounded-full border border-white/30 bg-white/10 px-2.5 py-1 text-xs text-white transition hover:border-white/60 hover:bg-white/20"
+                class="whitespace-nowrap rounded-full border border-white/30 bg-always-white/10 px-2.5 py-1 text-xs text-white transition hover:border-white/60 hover:bg-always-white/20"
               >
                 {{ group.title | t }}
               </a>
@@ -121,7 +121,7 @@ interface AppCard extends PublicApp {
               type="button"
               (click)="groupsExpanded.set(!groupsExpanded())"
               [attr.aria-expanded]="groupsExpanded()"
-              class="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-[#007979] shadow-sm transition hover:bg-teal-50"
+              class="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-brand shadow-sm transition hover:bg-teal-50"
             >
               {{ (groupsExpanded() ? 'Hide' : 'More') | t }}
               <mat-icon class="!h-4 !w-4 !text-[16px]" aria-hidden="true">{{ groupsExpanded() ? 'expand_less' : 'expand_more' }}</mat-icon>
@@ -138,7 +138,7 @@ interface AppCard extends PublicApp {
           <div class="flex min-h-48 flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white px-6 text-center">
             <mat-icon class="text-slate-400" aria-hidden="true">search_off</mat-icon>
             <p class="mt-3 font-semibold text-slate-900">{{ 'No apps match your search.' | t }}</p>
-            <button type="button" class="mt-3 text-sm font-semibold text-[#007979] hover:underline" (click)="search.set('')">
+            <button type="button" class="mt-3 text-sm font-semibold text-brand hover:underline" (click)="search.set('')">
               {{ 'Show all apps' | t }}
             </button>
           </div>
@@ -152,7 +152,7 @@ interface AppCard extends PublicApp {
                 <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">{{ favoriteKeys().length ? 'star' : 'trending_up' }}</mat-icon>
               </span>
               <div class="min-w-0">
-                <h2 id="popular-apps-title" class="text-xl font-bold tracking-tight text-[#032D42]">{{ 'Popular' | t }}</h2>
+                <h2 id="popular-apps-title" class="text-xl font-bold tracking-tight text-navy">{{ 'Popular' | t }}</h2>
                 <p class="text-sm text-slate-600">{{ popularHint() | t }}</p>
               </div>
             </div>
@@ -163,13 +163,13 @@ interface AppCard extends PublicApp {
                   <a
                     [routerLink]="app.route"
                     (click)="recordOpen(app)"
-                    class="group flex h-full min-h-[3.25rem] min-w-0 items-center gap-3 rounded-xl border border-slate-200 bg-white py-2 pl-2.5 pr-8 shadow-sm transition hover:-translate-y-0.5 hover:border-[#007979]/40 hover:shadow-md focus:outline-none focus-visible:ring-4 focus-visible:ring-[#007979]/25 sm:py-3 sm:pl-3 sm:pr-12"
+                    class="group flex h-full min-h-[3.25rem] min-w-0 items-center gap-3 rounded-xl border border-slate-200 bg-white py-2 pl-2.5 pr-8 shadow-sm transition hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-md focus:outline-none focus-visible:ring-4 focus-visible:ring-brand/25 sm:py-3 sm:pl-3 sm:pr-12"
                   >
                     <span [class]="'hidden h-9 w-9 shrink-0 items-center justify-center rounded-lg sm:flex ' + toneFor(app)">
                       <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">{{ app.icon }}</mat-icon>
                     </span>
                     <span class="min-w-0 flex-1">
-                      <span class="line-clamp-2 text-xs font-bold leading-snug text-[#032D42] group-hover:text-[#007979] sm:block sm:truncate sm:text-base">{{ app.title | t }}</span>
+                      <span class="line-clamp-2 text-xs font-bold leading-snug text-navy group-hover:text-brand sm:block sm:truncate sm:text-base">{{ app.title | t }}</span>
                       <span class="hidden truncate text-xs text-slate-500 sm:block">{{ app.action | t }}</span>
                     </span>
                   </a>
@@ -196,7 +196,7 @@ interface AppCard extends PublicApp {
                 <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">{{ group.icon }}</mat-icon>
               </span>
               <div class="min-w-0">
-                <h2 class="text-xl font-bold tracking-tight text-[#032D42]">{{ group.title | t }}</h2>
+                <h2 class="text-xl font-bold tracking-tight text-navy">{{ group.title | t }}</h2>
                 <p class="text-sm text-slate-600">{{ group.description | t }}</p>
               </div>
             </div>
@@ -207,14 +207,14 @@ interface AppCard extends PublicApp {
                 <a
                   [routerLink]="app.route"
                   (click)="recordOpen(app)"
-                  class="group flex w-full min-w-0 flex-col rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-[#007979]/40 hover:shadow-md focus:outline-none focus-visible:ring-4 focus-visible:ring-[#007979]/25"
+                  class="group flex w-full min-w-0 flex-col rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-md focus:outline-none focus-visible:ring-4 focus-visible:ring-brand/25"
                 >
                   <!-- Icon and title on one row -->
                   <div class="flex items-center gap-3">
                     <span [class]="'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl ' + group.tone">
                       <mat-icon aria-hidden="true">{{ app.icon }}</mat-icon>
                     </span>
-                    <h3 class="min-w-0 flex-1 text-lg font-bold leading-tight text-[#032D42] group-hover:text-[#007979]">{{ app.title | t }}</h3>
+                    <h3 class="min-w-0 flex-1 text-lg font-bold leading-tight text-navy group-hover:text-brand">{{ app.title | t }}</h3>
                     <div class="flex shrink-0 flex-wrap justify-end gap-1.5 pr-8">
                       @if (app.maintenance) {
                         <span class="inline-flex items-center gap-1 rounded-full bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-800 ring-1 ring-inset ring-amber-600/20">
@@ -234,7 +234,7 @@ interface AppCard extends PublicApp {
                   <p class="mt-3 flex-1 text-sm leading-6 text-slate-600">{{ app.description | t }}</p>
                   <p class="mt-2 text-xs text-slate-500">{{ app.audience | t }}</p>
 
-                  <span class="mt-3 inline-flex items-center gap-1 text-sm font-bold text-[#007979]">
+                  <span class="mt-3 inline-flex items-center gap-1 text-sm font-bold text-brand">
                     {{ app.action | t }}
                     <mat-icon class="!m-0 !h-5 !w-5 !text-[17px] transition-transform group-hover:translate-x-1" aria-hidden="true">arrow_forward</mat-icon>
                   </span>
@@ -262,11 +262,11 @@ interface AppCard extends PublicApp {
     <section class="bg-white">
       <div class="mx-auto flex max-w-7xl flex-col items-start justify-between gap-4 px-5 py-10 sm:flex-row sm:items-center sm:px-6 lg:px-8">
         <div>
-          <h2 class="text-lg font-bold text-[#032D42]">{{ 'Not sure where to start?' | t }}</h2>
+          <h2 class="text-lg font-bold text-navy">{{ 'Not sure where to start?' | t }}</h2>
           <p class="mt-1 text-sm text-slate-600">{{ 'Pick a career path to see what to learn, or ask us for help.' | t }}</p>
         </div>
         <div class="flex flex-wrap gap-2">
-          <a routerLink="/courses/careers" class="inline-flex items-center gap-2 rounded-xl bg-[#007979] px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-teal-700">
+          <a routerLink="/courses/careers" class="inline-flex items-center gap-2 rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-teal-700">
             <mat-icon class="!h-5 !w-5 !text-[18px]" aria-hidden="true">route</mat-icon>
             {{ 'Explore career paths' | t }}
           </a>

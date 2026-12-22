@@ -15,7 +15,7 @@ import { BLOG_COVERS, BLOG_SECTION_META, BlogPost, blogDate, initialsOf, isBlogI
   template: `
     <a
       [routerLink]="[basePath(), post().id]"
-      class="group flex h-full overflow-hidden rounded-xl border border-slate-200 bg-white transition hover:-translate-y-px hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#007979]/40"
+      class="group flex h-full overflow-hidden rounded-xl border border-slate-200 bg-white transition hover:-translate-y-px hover:shadow-md focus:outline-none focus:ring-2 focus:ring-brand/40"
       [class]="featured() ? 'flex-col sm:flex-row' : 'flex-col'"
     >
       <div
@@ -37,7 +37,7 @@ import { BLOG_COVERS, BLOG_SECTION_META, BlogPost, blogDate, initialsOf, isBlogI
 
       <div class="flex min-w-0 flex-1 flex-col gap-2 p-4" [class]="featured() ? 'sm:p-6' : ''">
         <div class="flex items-center justify-between gap-2">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-[#007979]">{{ post().topic | t }}</span>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-brand">{{ post().topic | t }}</span>
           @if (post().pinned) {
             <span class="inline-flex items-center gap-0.5 text-xs font-bold text-amber-700">
               <mat-icon class="!h-4 !w-4 !text-[16px]" aria-hidden="true">push_pin</mat-icon>{{ 'Pinned' | t }}
@@ -50,7 +50,7 @@ import { BLOG_COVERS, BLOG_SECTION_META, BlogPost, blogDate, initialsOf, isBlogI
         </div>
 
         <h3
-          class="font-bold leading-snug text-[#032D42] group-hover:text-[#007979]"
+          class="font-bold leading-snug text-navy group-hover:text-brand"
           [class]="featured() ? 'text-xl sm:text-2xl' : 'text-base'"
         >
           {{ post().title }}
@@ -61,7 +61,7 @@ import { BLOG_COVERS, BLOG_SECTION_META, BlogPost, blogDate, initialsOf, isBlogI
         }
 
         <div class="mt-auto flex items-center gap-2 pt-1 text-xs text-slate-500">
-          <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#007979] text-[10px] font-bold text-white" aria-hidden="true">
+          <span class="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-brand text-[10px] font-bold text-white" aria-hidden="true">
             {{ initials() }}
           </span>
           <span class="truncate">{{ post().authorName }} · {{ date() }} · {{ '{0} min read' | t: [post().readingMinutes] }}</span>

@@ -19,7 +19,7 @@ const group = (token, ...hexes) => hexes.map((hex) => [hex, token]);
 /** Named color for each fixed color, whatever it paints. */
 const ANY = Object.fromEntries([
   ...group('brand', '#007979', '#087f80', '#0a8c86', '#008c8c', '#00857f', '#008989'),
-  ...group('brand-dark', '#006666', '#00686a', '#006b6b', '#006464', '#066d6e', '#035b5b', '#00605f', '#005f66'),
+  ...group('brand-dark', '#006666', '#00686a', '#006b6b', '#006464', '#066d6e', '#035b5b', '#00605f', '#005f66', '#035e5e', '#236f50'),
   ...group('brand-via', '#00706f', '#167f86'),
   ...group('brand-end', '#2a835f', '#256b78'),
   ...group('navy', '#032d42'),
@@ -29,10 +29,11 @@ const ANY = Object.fromEntries([
 /** Pale colors: only as backgrounds. As text they sit on a dark band and stay. */
 const BACKGROUND = Object.fromEntries([
   ...group('brand-soft', '#e5f4f4', '#e8f4f4', '#e5f0f0', '#e6f0f4', '#d3ecec', '#eaf7f7', '#e6f4f4'),
+  ...group('brand-line-soft', '#d5ecec'),
   ...group('brand-faint', '#f3fafa', '#f2fafa'),
-  ...group('canvas', '#f1f6f6', '#f3f8f8', '#f7fafa', '#f6fafa', '#f4fafa', '#f7fbfb', '#e5eeef'),
+  ...group('canvas', '#f1f6f6', '#f3f8f8', '#f7fafa', '#f6fafa', '#f4fafa', '#f7fbfb', '#e5eeef', '#f4f8f8'),
   ...group('brand-line-soft', '#d6e6e7'),
-  ...group('amber-50', '#fff8ec', '#fff7ed'),
+  ...group('amber-50', '#fff8ec', '#fff7ed', '#fffbef'),
   ...group('amber-100', '#fff1d6'),
   ...group('amber-700', '#b26a00'),
   ...group('green-700', '#1f7a43'),
@@ -43,12 +44,13 @@ const BACKGROUND = Object.fromEntries([
 
 const BORDER = Object.fromEntries([
   ...group('brand-line', '#b8d1d3', '#9fd3d3', '#c9e5e5'),
-  ...group('brand-line-soft', '#d6e6e7', '#e3eeef', '#e5eeef', '#e3eeee', '#d8e5e8', '#e8f0f1', '#eef3f3'),
+  ...group('brand-line-soft', '#d6e6e7', '#e5f4f4', '#e3eeef', '#e5eeef', '#e3eeee', '#d8e5e8', '#e8f0f1', '#eef3f3'),
   ...group('amber-200', '#f0d9a8'),
   ...group('amber-700', '#b26a00'),
 ]);
 
 const TEXT = Object.fromEntries([
+  ...group('navy', '#043b3b'),
   ...group('ink', '#32505a', '#1f3a44'),
   ...group('ink-soft', '#475d66', '#476a76'),
   ...group('ink-faint', '#6b7d84', '#6f8b92', '#5c7780', '#8a9ba1', '#8a9aa0'),

@@ -40,7 +40,7 @@ type ManageFilter = 'all' | BlogPostStatus;
 
       <div class="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
         <p class="mb-3 flex items-center gap-2 text-sm text-slate-600">
-          <mat-icon class="!h-5 !w-5 !text-[20px] text-[#007979]" aria-hidden="true">{{ sectionMeta.icon }}</mat-icon>
+          <mat-icon class="!h-5 !w-5 !text-[20px] text-brand" aria-hidden="true">{{ sectionMeta.icon }}</mat-icon>
           {{ sectionMeta.hint | t }}
         </p>
 
@@ -52,8 +52,8 @@ type ManageFilter = 'all' | BlogPostStatus;
               class="shrink-0 rounded-full border px-3 py-1 text-sm transition"
               [ngClass]="
                 filter() === option.key
-                  ? 'border-[#032D42] bg-[#032D42] text-white'
-                  : 'border-slate-200 bg-white text-slate-700 hover:border-[#007979]'
+                  ? 'border-navy bg-navy text-white'
+                  : 'border-slate-200 bg-white text-slate-700 hover:border-brand'
               "
               [attr.aria-pressed]="filter() === option.key"
             >
@@ -86,7 +86,7 @@ type ManageFilter = 'all' | BlogPostStatus;
                     }
                     <span class="text-xs text-slate-500">{{ post.topic | t }}</span>
                   </div>
-                  <a [routerLink]="[context.basePath, post.id]" class="mt-1 block truncate font-semibold text-[#032D42] hover:text-[#007979]">
+                  <a [routerLink]="[context.basePath, post.id]" class="mt-1 block truncate font-semibold text-navy hover:text-brand">
                     {{ post.title }}
                   </a>
                   <p class="text-xs text-slate-500">
@@ -129,10 +129,10 @@ type ManageFilter = 'all' | BlogPostStatus;
                         name="note"
                         maxlength="500"
                         [placeholder]="'What should the author change?' | t"
-                        class="h-9 min-w-0 flex-1 rounded-lg border border-slate-200 px-3 text-sm outline-none focus:border-[#007979]"
+                        class="h-9 min-w-0 flex-1 rounded-lg border border-slate-200 px-3 text-sm outline-none focus:border-brand"
                       />
                       <div class="flex gap-2">
-                        <button type="button" (click)="review(post, 'request-changes')" class="h-9 rounded-lg bg-[#032D42] px-3 text-xs font-semibold text-white">
+                        <button type="button" (click)="review(post, 'request-changes')" class="h-9 rounded-lg bg-navy px-3 text-xs font-semibold text-white">
                           {{ 'Send back' | t }}
                         </button>
                         <button type="button" (click)="noteFor.set(null)" class="h-9 rounded-lg border border-slate-200 px-3 text-xs font-semibold">
@@ -145,15 +145,15 @@ type ManageFilter = 'all' | BlogPostStatus;
 
                 <div class="flex shrink-0 flex-wrap gap-1.5">
                   @if (post.status === 'in_review') {
-                    <button type="button" (click)="review(post, 'approve')" class="h-8 rounded-lg bg-[#007979] px-3 text-xs font-semibold text-white hover:bg-[#006666]">
+                    <button type="button" (click)="review(post, 'approve')" class="h-8 rounded-lg bg-brand px-3 text-xs font-semibold text-white hover:bg-brand-dark">
                       {{ (isFuture(post) ? 'Approve and schedule' : 'Approve and publish') | t }}
                     </button>
-                    <button type="button" (click)="startNote(post)" class="h-8 rounded-lg border border-slate-200 px-3 text-xs font-semibold hover:border-[#007979]">
+                    <button type="button" (click)="startNote(post)" class="h-8 rounded-lg border border-slate-200 px-3 text-xs font-semibold hover:border-brand">
                       {{ 'Request changes' | t }}
                     </button>
                   }
                   @if (post.status === 'published') {
-                    <button type="button" (click)="togglePin(post)" class="h-8 rounded-lg border border-slate-200 px-3 text-xs font-semibold hover:border-[#007979]">
+                    <button type="button" (click)="togglePin(post)" class="h-8 rounded-lg border border-slate-200 px-3 text-xs font-semibold hover:border-brand">
                       {{ (post.pinned ? 'Unpin' : 'Pin') | t }}
                     </button>
                     @if (canPostToFacebook()) {
@@ -164,11 +164,11 @@ type ManageFilter = 'all' | BlogPostStatus;
                     }
                   }
                   @if (post.status === 'published' || post.status === 'scheduled') {
-                    <button type="button" (click)="review(post, 'unpublish')" class="h-8 rounded-lg border border-slate-200 px-3 text-xs font-semibold hover:border-[#007979]">
+                    <button type="button" (click)="review(post, 'unpublish')" class="h-8 rounded-lg border border-slate-200 px-3 text-xs font-semibold hover:border-brand">
                       {{ 'Unpublish' | t }}
                     </button>
                   }
-                  <a [routerLink]="[context.basePath, 'write', post.id]" class="inline-flex h-8 items-center rounded-lg border border-slate-200 px-3 text-xs font-semibold hover:border-[#007979]">
+                  <a [routerLink]="[context.basePath, 'write', post.id]" class="inline-flex h-8 items-center rounded-lg border border-slate-200 px-3 text-xs font-semibold hover:border-brand">
                     {{ 'Edit' | t }}
                   </a>
                   <button

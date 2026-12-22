@@ -25,11 +25,11 @@ const WEAK_TOPIC = 70;
   imports: [NgClass, RouterLink, MatIconModule, TranslatePipe, ProgressRingComponent],
   template: `
     <main class="mt-16 min-h-screen bg-slate-50">
-      <header class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">
+      <header class="bg-gradient-to-r from-brand via-brand-via to-brand-end text-white">
         <div class="mx-auto flex max-w-4xl items-center gap-2 px-4 py-2 sm:px-6">
           <a
             [routerLink]="[baseRoute, 'quizzes']"
-            class="zb-back-nav inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/85 hover:bg-white/15 hover:text-white"
+            class="zb-back-nav inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/85 hover:bg-always-white/15 hover:text-white"
             [attr.aria-label]="'Back to quizzes' | t"
             [title]="'Back to quizzes' | t"
           >
@@ -66,7 +66,7 @@ const WEAK_TOPIC = 70;
               @if (weakTopics().length) {
                 <button
                   type="button"
-                  class="inline-flex h-11 items-center gap-1 rounded-lg bg-[#007979] px-5 font-semibold text-white hover:bg-[#006666] disabled:opacity-50"
+                  class="inline-flex h-11 items-center gap-1 rounded-lg bg-brand px-5 font-semibold text-white hover:bg-brand-dark disabled:opacity-50"
                   [disabled]="testStore.loading()"
                   (click)="practiseWeakTopics()"
                 >
@@ -77,7 +77,7 @@ const WEAK_TOPIC = 70;
               <button
                 type="button"
                 class="inline-flex h-11 items-center gap-1 rounded-lg px-5 font-semibold"
-                [ngClass]="weakTopics().length ? 'border border-slate-200 text-slate-700 hover:bg-slate-50' : 'bg-[#007979] text-white hover:bg-[#006666]'"
+                [ngClass]="weakTopics().length ? 'border border-slate-200 text-slate-700 hover:bg-slate-50' : 'bg-brand text-white hover:bg-brand-dark'"
                 (click)="takeAnotherTest()"
               >
                 <mat-icon aria-hidden="true">replay</mat-icon>{{ 'Practise again' | t }}
@@ -181,7 +181,7 @@ const WEAK_TOPIC = 70;
             <p class="mt-1 text-sm text-slate-600">{{ 'Finish a quiz to see your score and review your answers.' | t }}</p>
             <a
               [routerLink]="[baseRoute, 'quizzes']"
-              class="mt-4 inline-flex h-10 items-center gap-1 rounded-lg bg-[#007979] px-4 text-sm font-semibold text-white hover:bg-[#006666]"
+              class="mt-4 inline-flex h-10 items-center gap-1 rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark"
             >
               {{ 'Browse quizzes' | t }}
             </a>

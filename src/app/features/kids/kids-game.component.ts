@@ -35,14 +35,14 @@ import { deviceStorage } from './kids-home.component';
   imports: [RouterLink, MatIconModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="mt-16 min-h-[calc(100vh-4rem)] bg-[#FFFBEF]">
+    <div class="mt-16 min-h-[calc(100vh-4rem)] bg-amber-50">
       @if (game(); as g) {
         <div class="zb-page max-w-3xl py-4 sm:py-6">
           <!-- Top bar: back to the games, title, question number -->
           <div class="flex items-center justify-between gap-3">
             <a
               [routerLink]="homePath"
-              class="inline-flex min-h-11 items-center gap-1 rounded-full px-2 text-sm font-bold text-[#007979] hover:bg-white hover:underline"
+              class="inline-flex min-h-11 items-center gap-1 rounded-full px-2 text-sm font-bold text-brand hover:bg-white hover:underline"
             >
               <mat-icon aria-hidden="true">arrow_back</mat-icon>
               {{ t().backToGames }}
@@ -51,7 +51,7 @@ import { deviceStorage } from './kids-home.component';
               <p class="text-sm font-bold text-slate-600">{{ questionLabel() }}</p>
             }
           </div>
-          <h1 class="mt-2 flex items-center gap-2 text-2xl font-black text-[#032D42] sm:text-3xl">
+          <h1 class="mt-2 flex items-center gap-2 text-2xl font-black text-navy sm:text-3xl">
             <span aria-hidden="true">{{ g.emoji }}</span>
             {{ t().games[g.key].title }}
           </h1>
@@ -72,7 +72,7 @@ import { deviceStorage } from './kids-home.component';
           @if (!finished()) {
             @if (round(); as r) {
               <section class="mt-5 rounded-3xl border-2 border-slate-200 bg-white p-4 shadow-sm sm:p-6">
-                <h2 class="text-center text-xl font-black leading-snug text-[#032D42] sm:text-2xl">{{ r.prompt }}</h2>
+                <h2 class="text-center text-xl font-black leading-snug text-navy sm:text-2xl">{{ r.prompt }}</h2>
 
                 <!-- The picture: repeated for counting, once otherwise -->
                 <div
@@ -91,7 +91,7 @@ import { deviceStorage } from './kids-home.component';
                   }
                 </div>
                 @if (r.word) {
-                  <p class="mt-4 text-center text-4xl font-black tracking-[0.2em] text-[#032D42]" aria-hidden="true">{{ r.word }}</p>
+                  <p class="mt-4 text-center text-4xl font-black tracking-[0.2em] text-navy" aria-hidden="true">{{ r.word }}</p>
                 }
 
                 <!-- The answers -->
@@ -135,7 +135,7 @@ import { deviceStorage } from './kids-home.component';
                       #nextButton
                       type="button"
                       (click)="next()"
-                      class="inline-flex min-h-14 items-center gap-2 rounded-full bg-[#032D42] px-6 text-lg font-bold text-white transition hover:bg-[#007979]"
+                      class="inline-flex min-h-14 items-center gap-2 rounded-full bg-navy px-6 text-lg font-bold text-white transition hover:bg-brand"
                     >
                       {{ index() + 1 < rounds().length ? t().next : t().seeScore }}
                       <mat-icon aria-hidden="true">arrow_forward</mat-icon>
@@ -148,7 +148,7 @@ import { deviceStorage } from './kids-home.component';
             <!-- End of the game -->
             <section class="mt-5 rounded-3xl border-2 border-slate-200 bg-white p-6 text-center shadow-sm sm:p-8" aria-live="polite">
               <p class="text-6xl" aria-hidden="true">🎉</p>
-              <h2 class="mt-3 text-3xl font-black text-[#032D42]">{{ t().doneTitle }}</h2>
+              <h2 class="mt-3 text-3xl font-black text-navy">{{ t().doneTitle }}</h2>
               <p class="mt-2 text-lg text-slate-700">{{ doneText() }}</p>
               <p class="mt-4 flex justify-center" role="img" [attr.aria-label]="finalStarsLabel()">
                 @for (i of [0, 1, 2]; track i) {
@@ -162,14 +162,14 @@ import { deviceStorage } from './kids-home.component';
                 <button
                   type="button"
                   (click)="start()"
-                  class="inline-flex min-h-14 items-center gap-2 rounded-full bg-[#007979] px-6 text-lg font-bold text-white transition hover:bg-[#032D42]"
+                  class="inline-flex min-h-14 items-center gap-2 rounded-full bg-brand px-6 text-lg font-bold text-white transition hover:bg-navy"
                 >
                   <mat-icon aria-hidden="true">replay</mat-icon>
                   {{ t().playAgain }}
                 </button>
                 <a
                   [routerLink]="homePath"
-                  class="inline-flex min-h-14 items-center gap-2 rounded-full border-2 border-[#007979] px-6 text-lg font-bold text-[#007979] transition hover:bg-[#E5F4F4]"
+                  class="inline-flex min-h-14 items-center gap-2 rounded-full border-2 border-brand px-6 text-lg font-bold text-brand transition hover:bg-brand-soft"
                 >
                   <mat-icon aria-hidden="true">apps</mat-icon>
                   {{ t().otherGames }}

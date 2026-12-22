@@ -25,8 +25,8 @@ export type DonateOutcome = 'success' | 'cancel';
     <main class="mt-16 flex min-h-[calc(100vh-4rem)] items-start justify-center bg-gray-50 px-4 py-12 sm:py-20">
       <section class="w-full max-w-xl overflow-hidden rounded-2xl border border-gray-200 bg-white text-center shadow-lg">
         @if (outcome() === 'success') {
-          <div class="bg-[#2A835F] px-6 py-8 text-white">
-            <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-white/15">
+          <div class="bg-brand-end px-6 py-8 text-white">
+            <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-always-white/15">
               <mat-icon aria-hidden="true" class="!h-8 !w-8 !text-[32px]">favorite</mat-icon>
             </span>
             <h1 class="mt-4 text-2xl font-bold sm:text-3xl">Thank you for your donation</h1>
@@ -40,11 +40,11 @@ export type DonateOutcome = 'success' | 'cancel';
               Stripe emails your receipt to the address you gave. Keep it for your records.
             </p>
             <div class="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-              <a routerLink="/" class="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-[#007979] px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#006666]">
+              <a routerLink="/" class="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-brand px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-dark">
                 <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px]">home</mat-icon>
                 Back to Zebron
               </a>
-              <a routerLink="/resources" class="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-gray-300 px-5 text-sm font-semibold text-gray-800 transition hover:border-[#007979] hover:text-[#007979]">
+              <a routerLink="/resources" class="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-gray-300 px-5 text-sm font-semibold text-gray-800 transition hover:border-brand hover:text-brand">
                 Explore resources
               </a>
             </div>
@@ -54,14 +54,14 @@ export type DonateOutcome = 'success' | 'cancel';
             <span class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-gray-100 text-gray-500">
               <mat-icon aria-hidden="true" class="!h-8 !w-8 !text-[32px]">undo</mat-icon>
             </span>
-            <h1 class="mt-4 text-2xl font-bold text-[#032D42] sm:text-3xl">Your donation was cancelled</h1>
+            <h1 class="mt-4 text-2xl font-bold text-navy sm:text-3xl">Your donation was cancelled</h1>
             <p class="mt-3 text-base leading-7 text-gray-700">No payment was made. You can give whenever you like.</p>
             <div class="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
-              <a routerLink="/donate" class="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-[#2A835F] px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-[#236f50]">
+              <a routerLink="/donate" class="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-brand-end px-5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-dark">
                 <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px]">favorite</mat-icon>
                 Try again
               </a>
-              <a routerLink="/" class="inline-flex h-11 items-center justify-center rounded-lg border border-gray-300 px-5 text-sm font-semibold text-gray-800 transition hover:border-[#007979] hover:text-[#007979]">
+              <a routerLink="/" class="inline-flex h-11 items-center justify-center rounded-lg border border-gray-300 px-5 text-sm font-semibold text-gray-800 transition hover:border-brand hover:text-brand">
                 Back to Zebron
               </a>
             </div>

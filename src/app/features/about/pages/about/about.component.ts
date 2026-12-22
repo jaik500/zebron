@@ -60,7 +60,7 @@ import {
           class="flex
                  items-center
                  gap-2
-                 text-[#032D42]"
+                 text-navy"
           aria-label="Zebron home"
         >
 
@@ -96,9 +96,9 @@ import {
             routerLink="/resources"
             class="text-sm
                    font-medium
-                   text-[#032D42]
+                   text-navy
                    transition
-                   hover:text-[#007979]"
+                   hover:text-brand"
           >
             Resources
           </a>
@@ -107,9 +107,9 @@ import {
             routerLink="/jobs"
             class="text-sm
                    font-medium
-                   text-[#032D42]
+                   text-navy
                    transition
-                   hover:text-[#007979]"
+                   hover:text-brand"
           >
             Find Jobs
           </a>
@@ -119,7 +119,7 @@ import {
             aria-current="page"
             class="text-sm
                    font-semibold
-                   text-[#007979]"
+                   text-brand"
           >
             About
           </a>
@@ -128,9 +128,9 @@ import {
             routerLink="/contact"
             class="text-sm
                    font-medium
-                   text-[#032D42]
+                   text-navy
                    transition
-                   hover:text-[#007979]"
+                   hover:text-brand"
           >
             Contact
           </a>
@@ -138,7 +138,7 @@ import {
           <a
             routerLink="/submit"
             class="rounded-lg
-                   bg-[#007979]
+                   bg-brand
                    px-4
                    py-2
                    text-sm
@@ -146,7 +146,7 @@ import {
                    text-white
                    shadow-sm
                    transition
-                   hover:bg-[#006666]"
+                   hover:bg-brand-dark"
           >
             Add Resource
           </a>
@@ -169,7 +169,7 @@ import {
            ======================================================= -->
 
       <section
-        class="bg-[#032D42]"
+        class="bg-navy"
       >
 
         <div
@@ -193,7 +193,7 @@ import {
                      rounded-full
                      border
                      border-white/20
-                     bg-white/10
+                     bg-always-white/10
                      px-3
                      py-1
                      text-xs
@@ -248,7 +248,7 @@ import {
               <a
                 routerLink="/resources"
                 class="rounded-lg
-                       bg-[#007979]
+                       bg-brand
                        px-5
                        py-3
                        text-sm
@@ -256,7 +256,7 @@ import {
                        text-white
                        shadow-sm
                        transition
-                       hover:bg-[#006666]"
+                       hover:bg-brand-dark"
               >
                 Explore resources
               </a>
@@ -267,14 +267,14 @@ import {
                 class="rounded-lg
                        border
                        border-white/30
-                       bg-white/5
+                       bg-always-white/5
                        px-5
                        py-3
                        text-sm
                        font-semibold
                        text-white
                        transition
-                       hover:bg-white/10"
+                       hover:bg-always-white/10"
               >
                 Get in touch
               </a>
@@ -322,7 +322,7 @@ import {
                        font-bold
                        uppercase
                        tracking-wider
-                       text-[#007979]"
+                       text-brand"
               >
                 What is Zebron?
               </p>
@@ -332,7 +332,7 @@ import {
                        text-3xl
                        font-bold
                        tracking-tight
-                       text-[#032D42]
+                       text-navy
                        sm:text-4xl"
               >
                 One place to discover
@@ -415,12 +415,12 @@ import {
                      items-center
                      justify-center
                      rounded-full
-                     bg-[#E5F4F4]"
+                     bg-brand-soft"
             >
 
               <mat-icon
                 aria-hidden="true"
-                class="!text-[#007979]"
+                class="!text-brand"
               >
                 explore
               </mat-icon>
@@ -434,7 +434,7 @@ import {
                      font-bold
                      uppercase
                      tracking-wider
-                     text-[#007979]"
+                     text-brand"
             >
               Our mission
             </p>
@@ -445,7 +445,7 @@ import {
                      text-3xl
                      font-bold
                      tracking-tight
-                     text-[#032D42]
+                     text-navy
                      sm:text-4xl"
             >
               Make opportunity easier to find.
@@ -501,7 +501,7 @@ import {
                      font-bold
                      uppercase
                      tracking-wider
-                     text-[#007979]"
+                     text-brand"
             >
               What you'll find
             </p>
@@ -511,7 +511,7 @@ import {
                      text-3xl
                      font-bold
                      tracking-tight
-                     text-[#032D42]"
+                     text-navy"
             >
               Resources for real-world needs.
             </h2>
@@ -562,12 +562,12 @@ import {
                        items-center
                        justify-center
                        rounded-lg
-                       bg-[#E5F4F4]"
+                       bg-brand-soft"
               >
 
                 <mat-icon
                   aria-hidden="true"
-                  class="!text-[#007979]"
+                  class="!text-brand"
                 >
                   library_books
                 </mat-icon>
@@ -577,7 +577,7 @@ import {
               <h3
                 class="mt-4
                        font-bold
-                       text-[#032D42]"
+                       text-navy"
               >
                 Resources
               </h3>
@@ -616,12 +616,12 @@ import {
                        items-center
                        justify-center
                        rounded-lg
-                       bg-[#E5F4F4]"
+                       bg-brand-soft"
               >
 
                 <mat-icon
                   aria-hidden="true"
-                  class="!text-[#007979]"
+                  class="!text-brand"
                 >
                   work_outline
                 </mat-icon>
@@ -631,7 +631,7 @@ import {
               <h3
                 class="mt-4
                        font-bold
-                       text-[#032D42]"
+                       text-navy"
               >
                 Jobs & Careers
               </h3>
@@ -670,12 +670,12 @@ import {
                        items-center
                        justify-center
                        rounded-lg
-                       bg-[#E5F4F4]"
+                       bg-brand-soft"
               >
 
                 <mat-icon
                   aria-hidden="true"
-                  class="!text-[#007979]"
+                  class="!text-brand"
                 >
                   school
                 </mat-icon>
@@ -685,7 +685,7 @@ import {
               <h3
                 class="mt-4
                        font-bold
-                       text-[#032D42]"
+                       text-navy"
               >
                 Education
               </h3>
@@ -724,12 +724,12 @@ import {
                        items-center
                        justify-center
                        rounded-lg
-                       bg-[#E5F4F4]"
+                       bg-brand-soft"
               >
 
                 <mat-icon
                   aria-hidden="true"
-                  class="!text-[#007979]"
+                  class="!text-brand"
                 >
                   groups
                 </mat-icon>
@@ -739,7 +739,7 @@ import {
               <h3
                 class="mt-4
                        font-bold
-                       text-[#032D42]"
+                       text-navy"
               >
                 Community
               </h3>
@@ -768,7 +768,7 @@ import {
            ======================================================= -->
 
       <section
-        class="bg-[#032D42]"
+        class="bg-navy"
       >
 
         <div
@@ -827,7 +827,7 @@ import {
                        items-center
                        justify-center
                        rounded-full
-                       bg-[#007979]
+                       bg-brand
                        text-sm
                        font-bold
                        text-white"
@@ -868,7 +868,7 @@ import {
                        items-center
                        justify-center
                        rounded-full
-                       bg-[#007979]
+                       bg-brand
                        text-sm
                        font-bold
                        text-white"
@@ -909,7 +909,7 @@ import {
                        items-center
                        justify-center
                        rounded-full
-                       bg-[#007979]
+                       bg-brand
                        text-sm
                        font-bold
                        text-white"
@@ -977,7 +977,7 @@ import {
                        font-bold
                        uppercase
                        tracking-wider
-                       text-[#007979]"
+                       text-brand"
               >
                 Looking ahead
               </p>
@@ -987,7 +987,7 @@ import {
                        text-3xl
                        font-bold
                        tracking-tight
-                       text-[#032D42]
+                       text-navy
                        sm:text-4xl"
               >
                 More than a directory.
@@ -1052,7 +1052,7 @@ import {
 
           <div
             class="rounded-2xl
-                   bg-[#007979]
+                   bg-brand
                    px-6
                    py-10
                    text-center
@@ -1098,7 +1098,7 @@ import {
                        py-3
                        text-sm
                        font-bold
-                       text-[#032D42]
+                       text-navy
                        shadow-sm
                        transition
                        hover:bg-gray-100"

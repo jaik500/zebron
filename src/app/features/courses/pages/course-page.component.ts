@@ -53,7 +53,7 @@ import { CourseStore } from '../course.store';
           <div class="rounded-2xl border border-slate-200 bg-white p-8 text-center" role="alert">
             <mat-icon class="!h-10 !w-10 !text-[40px] text-slate-400" aria-hidden="true">menu_book</mat-icon>
             <p class="mt-2 text-slate-700">{{ store.courseError()! | t }}</p>
-            <a [routerLink]="context.basePath + '/catalog'" class="mt-3 inline-block font-semibold text-[#007979] hover:underline">
+            <a [routerLink]="context.basePath + '/catalog'" class="mt-3 inline-block font-semibold text-brand hover:underline">
               {{ 'Browse courses' | t }}
             </a>
           </div>
@@ -69,7 +69,7 @@ import { CourseStore } from '../course.store';
                 }
               </div>
               <div class="p-5 sm:p-6">
-                <p class="text-[11px] font-bold uppercase tracking-wide text-[#007979]">
+                <p class="text-[11px] font-bold uppercase tracking-wide text-brand">
                   {{ course.topic }}{{ course.topic && course.providerName ? ' · ' : '' }}{{ course.providerName }}
                 </p>
                 <h1 class="mt-1 break-words text-2xl font-bold leading-tight text-slate-900 sm:text-3xl">{{ course.title }}</h1>
@@ -93,7 +93,7 @@ import { CourseStore } from '../course.store';
                   <ul class="mt-2 grid grid-cols-1 gap-2 sm:grid-cols-2">
                     @for (outcome of course.outcomes; track $index) {
                       <li class="flex gap-2 text-slate-700">
-                        <mat-icon class="shrink-0 text-[#007979]" aria-hidden="true">check_circle</mat-icon>
+                        <mat-icon class="shrink-0 text-brand" aria-hidden="true">check_circle</mat-icon>
                         <span>{{ outcome }}</span>
                       </li>
                     }
@@ -120,21 +120,21 @@ import { CourseStore } from '../course.store';
                 <a
                   routerLink="/login"
                   [queryParams]="{ returnUrl: coursePath() }"
-                  class="inline-flex h-11 items-center justify-center gap-1 rounded-lg bg-[#007979] px-4 font-semibold text-white hover:bg-[#006666]"
+                  class="inline-flex h-11 items-center justify-center gap-1 rounded-lg bg-brand px-4 font-semibold text-white hover:bg-brand-dark"
                 >
                   <mat-icon aria-hidden="true">login</mat-icon>{{ 'Sign in to start' | t }}
                 </a>
               } @else if (examNext()) {
                 <a
                   [routerLink]="[coursePath(), 'exam']"
-                  class="inline-flex h-11 items-center justify-center gap-1 rounded-lg bg-[#007979] px-4 font-semibold text-white hover:bg-[#006666]"
+                  class="inline-flex h-11 items-center justify-center gap-1 rounded-lg bg-brand px-4 font-semibold text-white hover:bg-brand-dark"
                 >
                   <mat-icon aria-hidden="true">assignment</mat-icon>{{ 'Take the final exam' | t }}
                 </a>
               } @else if (store.resumeLesson(); as lesson) {
                 <a
                   [routerLink]="[coursePath(), 'lessons', lesson.id]"
-                  class="inline-flex h-11 items-center justify-center gap-1 rounded-lg bg-[#007979] px-4 font-semibold text-white hover:bg-[#006666]"
+                  class="inline-flex h-11 items-center justify-center gap-1 rounded-lg bg-brand px-4 font-semibold text-white hover:bg-brand-dark"
                 >
                   <mat-icon aria-hidden="true">{{ completed() ? 'replay' : 'play_arrow' }}</mat-icon>
                   {{ (completed() ? 'Review the course' : doneCount() ? 'Resume' : 'Start course') | t }}
@@ -164,7 +164,7 @@ import { CourseStore } from '../course.store';
               @if (certificate()) {
                 <a
                   [routerLink]="[coursePath(), 'certificate']"
-                  class="inline-flex h-10 items-center justify-center gap-1 rounded-lg border border-[#007979] px-4 text-sm font-semibold text-[#007979] hover:bg-teal-50"
+                  class="inline-flex h-10 items-center justify-center gap-1 rounded-lg border border-brand px-4 text-sm font-semibold text-brand hover:bg-teal-50"
                 >
                   <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">workspace_premium</mat-icon>
                   {{ 'View certificate' | t }}
@@ -176,7 +176,7 @@ import { CourseStore } from '../course.store';
                   <p class="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-500">{{ 'Skills' | t }}</p>
                   <div class="flex flex-wrap gap-1">
                     @for (skill of course.skills; track skill) {
-                      <span class="rounded-md bg-teal-50 px-2 py-0.5 text-xs text-[#007979]">{{ skill }}</span>
+                      <span class="rounded-md bg-teal-50 px-2 py-0.5 text-xs text-brand">{{ skill }}</span>
                     }
                   </div>
                 </div>
@@ -205,9 +205,9 @@ import { CourseStore } from '../course.store';
                       class="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2"
                       [ngClass]="
                         store.completedIds().has(lesson.id)
-                          ? 'border-[#007979] bg-[#007979] text-white'
+                          ? 'border-brand bg-brand text-white'
                           : lesson.id === store.resumeLesson()?.id && signedIn()
-                            ? 'border-[#007979] text-[#007979]'
+                            ? 'border-brand text-brand'
                             : 'border-slate-200 text-slate-300'
                       "
                       aria-hidden="true"
@@ -241,7 +241,7 @@ import { CourseStore } from '../course.store';
                 <div class="flex flex-wrap items-center gap-4 p-4">
                   <span
                     class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl"
-                    [ngClass]="examPassed() ? 'bg-emerald-100 text-emerald-700' : lessonsDone() ? 'bg-teal-50 text-[#007979]' : 'bg-slate-100 text-slate-400'"
+                    [ngClass]="examPassed() ? 'bg-emerald-100 text-emerald-700' : lessonsDone() ? 'bg-teal-50 text-brand' : 'bg-slate-100 text-slate-400'"
                     aria-hidden="true"
                   >
                     <mat-icon>{{ examPassed() ? 'verified' : lessonsDone() ? 'assignment' : 'lock' }}</mat-icon>
@@ -272,7 +272,7 @@ import { CourseStore } from '../course.store';
                   @if (signedIn() && lessonsDone() && !examPassed()) {
                     <a
                       [routerLink]="[coursePath(), 'exam']"
-                      class="inline-flex h-10 items-center gap-1 rounded-lg bg-[#007979] px-4 text-sm font-semibold text-white hover:bg-[#006666]"
+                      class="inline-flex h-10 items-center gap-1 rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark"
                     >
                       {{ 'Start' | t }}<mat-icon aria-hidden="true">arrow_forward</mat-icon>
                     </a>

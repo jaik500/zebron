@@ -58,19 +58,19 @@ function shuffle<T>(items: T[]): T[] {
             <mat-icon class="!h-10 !w-10 !text-[40px] text-slate-300" aria-hidden="true">style</mat-icon>
             <p class="mt-2 font-semibold text-slate-900">{{ 'This course has no flashcards yet.' | t }}</p>
             <p class="mt-1 text-sm text-slate-500">{{ 'Cards are made from the Quick Check questions in its lessons.' | t }}</p>
-            <a [routerLink]="coursePath()" class="mt-4 inline-flex h-10 items-center rounded-lg bg-[#007979] px-4 text-sm font-semibold text-white hover:bg-[#006666]">{{ 'Back to the course' | t }}</a>
+            <a [routerLink]="coursePath()" class="mt-4 inline-flex h-10 items-center rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark">{{ 'Back to the course' | t }}</a>
           </div>
         } @else {
           <!-- Summary and scope -->
           <div class="flex flex-wrap items-center gap-2">
             <h1 class="flex flex-1 items-center gap-2 text-xl font-bold text-slate-900">
-              <mat-icon class="text-[#007979]" aria-hidden="true">style</mat-icon>
+              <mat-icon class="text-brand" aria-hidden="true">style</mat-icon>
               {{ 'Flashcards' | t }}
             </h1>
             @if (hasStudied()) {
               <div class="inline-flex rounded-lg border border-slate-200 bg-white p-0.5 text-sm" role="group" [attr.aria-label]="'Which cards' | t">
-                <button type="button" (click)="setScope('studied')" class="rounded-md px-3 py-1.5 font-medium" [class]="scope() === 'studied' ? 'bg-[#007979] text-white' : 'text-slate-600 hover:bg-slate-50'" [attr.aria-pressed]="scope() === 'studied'">{{ 'Lessons I finished' | t }}</button>
-                <button type="button" (click)="setScope('all')" class="rounded-md px-3 py-1.5 font-medium" [class]="scope() === 'all' ? 'bg-[#007979] text-white' : 'text-slate-600 hover:bg-slate-50'" [attr.aria-pressed]="scope() === 'all'">{{ 'Whole course' | t }}</button>
+                <button type="button" (click)="setScope('studied')" class="rounded-md px-3 py-1.5 font-medium" [class]="scope() === 'studied' ? 'bg-brand text-white' : 'text-slate-600 hover:bg-slate-50'" [attr.aria-pressed]="scope() === 'studied'">{{ 'Lessons I finished' | t }}</button>
+                <button type="button" (click)="setScope('all')" class="rounded-md px-3 py-1.5 font-medium" [class]="scope() === 'all' ? 'bg-brand text-white' : 'text-slate-600 hover:bg-slate-50'" [attr.aria-pressed]="scope() === 'all'">{{ 'Whole course' | t }}</button>
               </div>
             }
           </div>
@@ -84,7 +84,7 @@ function shuffle<T>(items: T[]): T[] {
             <!-- The card -->
             <p class="mt-5 text-sm text-slate-500" aria-live="polite">{{ 'Card {0} of {1}' | t: [position(), sessionTotal()] }}</p>
             <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-200" aria-hidden="true">
-              <div class="h-full rounded-full bg-[#007979] transition-all" [style.width.%]="(position() - 1) / sessionTotal() * 100"></div>
+              <div class="h-full rounded-full bg-brand transition-all" [style.width.%]="(position() - 1) / sessionTotal() * 100"></div>
             </div>
 
             <section class="mt-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm" aria-live="polite">
@@ -98,7 +98,7 @@ function shuffle<T>(items: T[]): T[] {
                   @if (card.explanation) {
                     <p class="mt-2 text-sm text-slate-600">{{ card.explanation }}</p>
                   }
-                  <a [routerLink]="[coursePath(), 'lessons', card.lessonId]" class="mt-3 inline-flex items-center gap-1 text-sm font-medium text-[#007979] hover:underline">
+                  <a [routerLink]="[coursePath(), 'lessons', card.lessonId]" class="mt-3 inline-flex items-center gap-1 text-sm font-medium text-brand hover:underline">
                     {{ 'Open the lesson' | t }}<mat-icon class="!h-4 !w-4 !text-base" aria-hidden="true">arrow_forward</mat-icon>
                   </a>
                 </div>
@@ -109,7 +109,7 @@ function shuffle<T>(items: T[]): T[] {
 
             <div class="mt-4 flex flex-wrap gap-2">
               @if (!flipped()) {
-                <button type="button" (click)="flip()" class="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-[#007979] px-5 font-semibold text-white hover:bg-[#006666]">
+                <button type="button" (click)="flip()" class="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-xl bg-brand px-5 font-semibold text-white hover:bg-brand-dark">
                   <mat-icon aria-hidden="true">visibility</mat-icon>{{ 'Show answer' | t }}
                 </button>
               } @else {
@@ -134,9 +134,9 @@ function shuffle<T>(items: T[]): T[] {
               }
               <div class="mt-4 flex flex-wrap justify-center gap-2">
                 @if (dueCount()) {
-                  <button type="button" (click)="start()" class="inline-flex h-10 items-center rounded-lg bg-[#007979] px-4 text-sm font-semibold text-white hover:bg-[#006666]">{{ 'Review due cards' | t }}</button>
+                  <button type="button" (click)="start()" class="inline-flex h-10 items-center rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark">{{ 'Review due cards' | t }}</button>
                 }
-                <button type="button" (click)="start(true)" class="inline-flex h-10 items-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 hover:border-[#007979]">{{ 'Practice anyway' | t }}</button>
+                <button type="button" (click)="start(true)" class="inline-flex h-10 items-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 hover:border-brand">{{ 'Practice anyway' | t }}</button>
                 <a [routerLink]="coursePath()" class="inline-flex h-10 items-center rounded-lg px-4 text-sm font-semibold text-slate-600 hover:bg-white">{{ 'Back to the course' | t }}</a>
               </div>
             </section>

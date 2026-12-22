@@ -61,7 +61,7 @@ interface RecipientOption {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="min-h-screen bg-gray-50 pt-16">
-      <header class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f]">
+      <header class="bg-gradient-to-r from-brand via-brand-via to-brand-end">
         <div class="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
           <h1 class="text-3xl font-bold text-white">How can we help?</h1>
           <p class="mt-2 max-w-2xl text-white/85">
@@ -84,7 +84,7 @@ interface RecipientOption {
               (click)="openMine()">
               My tickets
               @if (activeCount() > 0) {
-                <span class="ml-1 rounded-full bg-[#007979] px-1.5 text-[11px] font-bold text-white">{{ activeCount() }}</span>
+                <span class="ml-1 rounded-full bg-brand px-1.5 text-[11px] font-bold text-white">{{ activeCount() }}</span>
               }
             </button>
           </div>
@@ -119,12 +119,12 @@ interface RecipientOption {
 
               <div class="mt-5 flex flex-wrap justify-center gap-2">
                 @if (signedIn() && done.id) {
-                  <a mat-flat-button class="!bg-[#007979] !text-white" [routerLink]="['/support/tickets', done.id]">
+                  <a mat-flat-button class="!bg-brand !text-white" [routerLink]="['/support/tickets', done.id]">
                     <mat-icon>visibility</mat-icon>
                     View ticket
                   </a>
                 } @else {
-                  <a mat-flat-button class="!bg-[#007979] !text-white" routerLink="/login">
+                  <a mat-flat-button class="!bg-brand !text-white" routerLink="/login">
                     Sign in to track it
                   </a>
                 }
@@ -145,7 +145,7 @@ interface RecipientOption {
                 @for (option of categories; track option.value) {
                   <button
                     type="button"
-                    class="rounded-xl border-2 p-3 text-left transition focus:outline-none focus:ring-2 focus:ring-[#007979]"
+                    class="rounded-xl border-2 p-3 text-left transition focus:outline-none focus:ring-2 focus:ring-brand"
                     [class]="category === option.value ? 'border-teal-700 bg-teal-50' : 'border-gray-200 hover:bg-gray-50'"
                     [attr.aria-pressed]="category === option.value"
                     (click)="category = option.value"
@@ -176,11 +176,11 @@ interface RecipientOption {
                   <div class="grid gap-2 sm:grid-cols-2">
                     @for (option of recipientOptions(); track option.key) {
                       <label
-                        class="flex cursor-pointer gap-3 rounded-xl border-2 p-3 transition focus-within:ring-2 focus-within:ring-[#007979]"
+                        class="flex cursor-pointer gap-3 rounded-xl border-2 p-3 transition focus-within:ring-2 focus-within:ring-brand"
                         [class]="recipient() === option.key ? 'border-teal-700 bg-teal-50' : 'border-gray-200 hover:bg-gray-50'"
                       >
                         <input type="radio" name="recipient" class="sr-only" [checked]="recipient() === option.key" (change)="recipient.set(option.key)" />
-                        <mat-icon class="mt-0.5 shrink-0 text-[#007979]">{{ option.icon }}</mat-icon>
+                        <mat-icon class="mt-0.5 shrink-0 text-brand">{{ option.icon }}</mat-icon>
                         <span class="min-w-0">
                           <span class="block text-sm font-semibold text-gray-900">{{ option.title }}</span>
                           <span class="block text-xs text-gray-500">{{ option.hint }}</span>
@@ -223,7 +223,7 @@ interface RecipientOption {
                 <p class="text-xs text-gray-500">
                   Please don't include passwords or payment card numbers.
                 </p>
-                <button mat-flat-button type="submit" class="!bg-[#007979] !text-white" [disabled]="submitting() || !formValid()">
+                <button mat-flat-button type="submit" class="!bg-brand !text-white" [disabled]="submitting() || !formValid()">
                   <mat-icon>send</mat-icon>
                   {{ submitting() ? 'Sending…' : 'Submit request' }}
                 </button>
@@ -232,7 +232,7 @@ interface RecipientOption {
 
             @if (!signedIn()) {
               <p class="mt-4 text-center text-sm text-gray-600">
-                Have an account? <a routerLink="/login" class="font-semibold text-[#007979] hover:underline">Sign in</a> to track your requests online.
+                Have an account? <a routerLink="/login" class="font-semibold text-brand hover:underline">Sign in</a> to track your requests online.
               </p>
             }
           }
@@ -260,7 +260,7 @@ interface RecipientOption {
           } @else if (filteredTickets().length === 0) {
             <section class="rounded-xl border border-dashed border-gray-300 bg-white p-8 text-center text-sm text-gray-500">
               No tickets here.
-              <button mat-button type="button" class="!text-[#007979]" (click)="tab.set('new')">Open a request</button>
+              <button mat-button type="button" class="!text-brand" (click)="tab.set('new')">Open a request</button>
             </section>
           } @else {
             <ul class="divide-y divide-gray-100 overflow-hidden rounded-xl border border-gray-200 bg-white">

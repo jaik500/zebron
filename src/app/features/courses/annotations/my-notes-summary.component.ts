@@ -44,7 +44,7 @@ const FIRST_PAGE = 6;
       <section class="mt-8" aria-labelledby="my-notes-summary-title">
         <div class="mb-3 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
           <h2 id="my-notes-summary-title" class="flex items-center gap-2 text-lg font-semibold text-slate-900">
-            <mat-icon class="text-[#007979]" aria-hidden="true">sticky_note_2</mat-icon>
+            <mat-icon class="text-brand" aria-hidden="true">sticky_note_2</mat-icon>
             {{ 'Highlights, notes and bookmarks' | t }}
           </h2>
           <span class="text-sm text-slate-500">{{ 'From all your courses. Only you can see them.' | t }}</span>
@@ -56,7 +56,7 @@ const FIRST_PAGE = 6;
             <button
               #undoButton
               type="button"
-              class="h-8 rounded-lg px-3 font-semibold text-teal-200 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white disabled:opacity-50"
+              class="h-8 rounded-lg px-3 font-semibold text-teal-200 hover:bg-always-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-card disabled:opacity-50"
               [disabled]="busy()"
               (click)="undo()"
             >
@@ -64,7 +64,7 @@ const FIRST_PAGE = 6;
             </button>
             <button
               type="button"
-              class="flex h-8 w-8 items-center justify-center rounded-lg hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              class="flex h-8 w-8 items-center justify-center rounded-lg hover:bg-always-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-card"
               [attr.aria-label]="'Dismiss' | t"
               (click)="removed.set(null)"
             >
@@ -81,7 +81,7 @@ const FIRST_PAGE = 6;
           @for (chip of chips(); track chip.key) {
             <button
               type="button"
-              class="inline-flex h-8 items-center gap-1 rounded-full border px-2.5 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007979] disabled:opacity-40"
+              class="inline-flex h-8 items-center gap-1 rounded-full border px-2.5 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand disabled:opacity-40"
               [style.background-color]="filter() === chip.key ? (chip.background ?? '#e6f4f4') : '#ffffff'"
               [style.border-color]="filter() === chip.key ? (chip.accent ?? '#007979') : '#e2e8f0'"
               [style.color]="chip.accent ?? '#334155'"
@@ -105,7 +105,7 @@ const FIRST_PAGE = 6;
             <li class="relative flex min-w-0 flex-col rounded-2xl border border-slate-200 bg-white p-3">
               <button
                 type="button"
-                class="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007979] disabled:opacity-50"
+                class="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand disabled:opacity-50"
                 [attr.aria-label]="removeLabel(item)"
                 [title]="removeTitle(item) | t"
                 [disabled]="busy()"
@@ -143,7 +143,7 @@ const FIRST_PAGE = 6;
                 <a
                   [routerLink]="lessonLink(item)"
                   [queryParams]="item.kind === 'bookmark' ? null : { annotation: item.id }"
-                  class="inline-flex h-8 shrink-0 items-center gap-1 rounded-lg px-2 text-sm font-semibold text-[#007979] hover:bg-teal-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007979]"
+                  class="inline-flex h-8 shrink-0 items-center gap-1 rounded-lg px-2 text-sm font-semibold text-brand hover:bg-teal-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                   [attr.aria-label]="linkLabel(item)"
                 >
                   <mat-icon class="!h-4 !w-4 !text-[16px] !leading-none" aria-hidden="true">{{ item.kind === 'bookmark' ? 'menu_book' : 'my_location' }}</mat-icon>
@@ -158,7 +158,7 @@ const FIRST_PAGE = 6;
         @if (filtered().length > firstPage) {
           <button
             type="button"
-            class="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-[#007979]"
+            class="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-brand"
             [attr.aria-expanded]="showAll()"
             (click)="showAll.set(!showAll())"
           >
@@ -169,7 +169,7 @@ const FIRST_PAGE = 6;
         @if (!confirmRemoval()) {
           <button
             type="button"
-            class="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-[#007979]"
+            class="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-brand"
             [title]="'Show a warning before a highlight, note or bookmark is removed' | t"
             (click)="askAgain()"
           >

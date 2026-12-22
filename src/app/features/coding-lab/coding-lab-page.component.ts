@@ -44,7 +44,7 @@ type Selection = { kind: 'project'; id: string } | { kind: 'exercise'; id: strin
           <section class="rounded-2xl border border-slate-200 bg-white" aria-labelledby="projects-title">
             <div class="flex items-center gap-2 border-b border-slate-100 px-4 py-2.5">
               <h2 id="projects-title" class="flex-1 text-sm font-semibold text-slate-900">{{ 'My projects' | t }}</h2>
-              <button type="button" [matMenuTriggerFor]="newMenu" class="inline-flex h-8 items-center gap-1 rounded-lg bg-[#007979] px-2.5 text-xs font-semibold text-white hover:bg-[#006666]">
+              <button type="button" [matMenuTriggerFor]="newMenu" class="inline-flex h-8 items-center gap-1 rounded-lg bg-brand px-2.5 text-xs font-semibold text-white hover:bg-brand-dark">
                 <mat-icon class="!h-4 !w-4 !text-[16px]" aria-hidden="true">add</mat-icon>{{ 'New' | t }}
               </button>
               <mat-menu #newMenu="matMenu" xPosition="before">
@@ -65,7 +65,7 @@ type Selection = { kind: 'project'; id: string } | { kind: 'exercise'; id: strin
               <ul class="max-h-64 overflow-y-auto py-1 lg:max-h-72">
                 @for (project of activeProjects(); track project.id) {
                   <li>
-                    <button type="button" (click)="select({ kind: 'project', id: project.id })" class="flex w-full items-center gap-2 px-4 py-2 text-left text-sm hover:bg-slate-50" [class]="isSelected('project', project.id) ? 'bg-teal-50 font-semibold text-[#00605f]' : 'text-slate-700'" [attr.aria-current]="isSelected('project', project.id) ? 'true' : null">
+                    <button type="button" (click)="select({ kind: 'project', id: project.id })" class="flex w-full items-center gap-2 px-4 py-2 text-left text-sm hover:bg-slate-50" [class]="isSelected('project', project.id) ? 'bg-teal-50 font-semibold text-brand-dark' : 'text-slate-700'" [attr.aria-current]="isSelected('project', project.id) ? 'true' : null">
                       <mat-icon class="!h-[18px] !w-[18px] shrink-0 !text-[18px] text-slate-400" aria-hidden="true">{{ project.language === 'web' ? 'web' : 'code' }}</mat-icon>
                       <span class="min-w-0 flex-1 truncate">{{ project.name }}</span>
                       <span class="shrink-0 rounded px-1 text-[10px] font-bold" [class]="project.language === 'python' ? 'bg-sky-100 text-sky-800' : project.language === 'web' ? 'bg-violet-100 text-violet-800' : 'bg-amber-100 text-amber-800'">{{ badgeOf(project.language) }}</span>
@@ -109,13 +109,13 @@ type Selection = { kind: 'project'; id: string } | { kind: 'exercise'; id: strin
             </div>
             <div class="flex gap-1 border-b border-slate-100 px-3 py-2" role="group" [attr.aria-label]="'Language' | t">
               @for (language of languages; track language.value) {
-                <button type="button" (click)="exerciseLanguage.set(language.value)" [attr.aria-pressed]="exerciseLanguage() === language.value" class="h-7 rounded-md px-2.5 text-xs font-semibold" [class]="exerciseLanguage() === language.value ? 'bg-[#007979] text-white' : 'text-slate-600 hover:bg-slate-100'">{{ language.label }}</button>
+                <button type="button" (click)="exerciseLanguage.set(language.value)" [attr.aria-pressed]="exerciseLanguage() === language.value" class="h-7 rounded-md px-2.5 text-xs font-semibold" [class]="exerciseLanguage() === language.value ? 'bg-brand text-white' : 'text-slate-600 hover:bg-slate-100'">{{ language.label }}</button>
               }
             </div>
             <ul class="max-h-80 overflow-y-auto py-1">
               @for (exercise of shownExercises(); track exercise.id) {
                 <li>
-                  <button type="button" (click)="select({ kind: 'exercise', id: exercise.id })" class="flex w-full items-center gap-2 px-4 py-2 text-left text-sm hover:bg-slate-50" [class]="isSelected('exercise', exercise.id) ? 'bg-teal-50 font-semibold text-[#00605f]' : 'text-slate-700'" [attr.aria-current]="isSelected('exercise', exercise.id) ? 'true' : null">
+                  <button type="button" (click)="select({ kind: 'exercise', id: exercise.id })" class="flex w-full items-center gap-2 px-4 py-2 text-left text-sm hover:bg-slate-50" [class]="isSelected('exercise', exercise.id) ? 'bg-teal-50 font-semibold text-brand-dark' : 'text-slate-700'" [attr.aria-current]="isSelected('exercise', exercise.id) ? 'true' : null">
                     <mat-icon class="!h-[18px] !w-[18px] shrink-0 !text-[18px]" [class]="passed().has('lab__' + exercise.id) ? 'text-emerald-600' : 'text-slate-300'" aria-hidden="true">{{ passed().has('lab__' + exercise.id) ? 'check_circle' : 'radio_button_unchecked' }}</mat-icon>
                     <span class="min-w-0 flex-1 truncate">{{ exercise.title }}</span>
                     <span class="shrink-0 rounded-full bg-slate-100 px-1.5 text-[10px] font-semibold uppercase text-slate-500">{{ exercise.level | t }}</span>
@@ -137,11 +137,11 @@ type Selection = { kind: 'project'; id: string } | { kind: 'exercise'; id: strin
           @if (currentProject(); as project) {
             <div class="mb-3 flex flex-wrap items-center gap-2">
               <input type="text" maxlength="80" class="h-10 min-w-0 flex-1 rounded-lg border border-slate-300 bg-white px-3 text-base font-semibold text-slate-900" [value]="project.name" (change)="rename($any($event.target).value)" [attr.aria-label]="'Project name' | t" />
-              <button type="button" (click)="saveProject()" [disabled]="saving() || !dirtyIds().has(project.id)" class="inline-flex h-10 items-center gap-1 rounded-lg bg-[#007979] px-3 text-sm font-semibold text-white hover:bg-[#006666] disabled:opacity-50">
+              <button type="button" (click)="saveProject()" [disabled]="saving() || !dirtyIds().has(project.id)" class="inline-flex h-10 items-center gap-1 rounded-lg bg-brand px-3 text-sm font-semibold text-white hover:bg-brand-dark disabled:opacity-50">
                 <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">save</mat-icon>
                 {{ (saving() ? 'Saving…' : dirtyIds().has(project.id) ? 'Save' : 'Saved') | t }}
               </button>
-              <button type="button" [matMenuTriggerFor]="projectMenu" class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-300 bg-white text-slate-600 hover:border-[#007979] hover:bg-teal-50 hover:text-[#007979]" [attr.aria-label]="'Project actions' | t" [title]="'More actions' | t">
+              <button type="button" [matMenuTriggerFor]="projectMenu" class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-slate-300 bg-white text-slate-600 hover:border-brand hover:bg-teal-50 hover:text-brand" [attr.aria-label]="'Project actions' | t" [title]="'More actions' | t">
                 <mat-icon aria-hidden="true">more_vert</mat-icon>
               </button>
               <mat-menu #projectMenu="matMenu" xPosition="before">
@@ -171,7 +171,7 @@ type Selection = { kind: 'project'; id: string } | { kind: 'exercise'; id: strin
               <p class="mb-2 flex flex-wrap items-center gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
                 <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">inventory_2</mat-icon>
                 <span class="flex-1">{{ 'This project is archived: it stays saved, under Archived.' | t }}</span>
-                <button type="button" (click)="archiveProject(false)" class="font-semibold text-[#007979] underline">{{ 'Restore' | t }}</button>
+                <button type="button" (click)="archiveProject(false)" class="font-semibold text-brand underline">{{ 'Restore' | t }}</button>
               </p>
             }
             @if (project.updatedAt) {
@@ -182,14 +182,14 @@ type Selection = { kind: 'project'; id: string } | { kind: 'exercise'; id: strin
             <app-code-lab [exercise]="exercise" [instanceKey]="'exercise:' + exercise.id" [saveKey]="'lab__' + exercise.id" editorHeight="20rem" [allowOpenInLab]="false" (passedChange)="markPassed(exercise.id)" />
           } @else {
             <div class="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
-              <mat-icon class="!h-10 !w-10 !text-[40px] text-[#007979]" aria-hidden="true">terminal</mat-icon>
+              <mat-icon class="!h-10 !w-10 !text-[40px] text-brand" aria-hidden="true">terminal</mat-icon>
               <h1 class="mt-2 text-lg font-semibold text-slate-900">{{ 'Zebron Coding Lab' | t }}</h1>
               <p class="mx-auto mt-1 max-w-md text-sm text-slate-600">{{ 'Write and run JavaScript or Python, or build web pages with HTML and CSS, right here. Start a project, or pick an exercise: it checks your code and tells you what to fix.' | t }}</p>
               <div class="mt-4 flex flex-wrap justify-center gap-2">
-                <button type="button" (click)="newProject('My first project', templates[0].code, 'javascript')" class="h-10 rounded-lg bg-[#007979] px-4 text-sm font-semibold text-white hover:bg-[#006666]">{{ 'Start a JavaScript project' | t }}</button>
-                <button type="button" (click)="newProject('My first Python project', pythonTemplates[0].code, 'python')" class="h-10 rounded-lg bg-[#007979] px-4 text-sm font-semibold text-white hover:bg-[#006666]">{{ 'Start a Python project' | t }}</button>
-                <button type="button" (click)="newProject('My first web page', webTemplates[0].code, 'web')" class="h-10 rounded-lg bg-[#007979] px-4 text-sm font-semibold text-white hover:bg-[#006666]">{{ 'Start a web page' | t }}</button>
-                <button type="button" (click)="select({ kind: 'exercise', id: shownExercises()[0].id })" class="h-10 rounded-lg border border-[#007979] px-4 text-sm font-semibold text-[#007979] hover:bg-teal-50">{{ 'Try the first exercise' | t }}</button>
+                <button type="button" (click)="newProject('My first project', templates[0].code, 'javascript')" class="h-10 rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark">{{ 'Start a JavaScript project' | t }}</button>
+                <button type="button" (click)="newProject('My first Python project', pythonTemplates[0].code, 'python')" class="h-10 rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark">{{ 'Start a Python project' | t }}</button>
+                <button type="button" (click)="newProject('My first web page', webTemplates[0].code, 'web')" class="h-10 rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark">{{ 'Start a web page' | t }}</button>
+                <button type="button" (click)="select({ kind: 'exercise', id: shownExercises()[0].id })" class="h-10 rounded-lg border border-brand px-4 text-sm font-semibold text-brand hover:bg-teal-50">{{ 'Try the first exercise' | t }}</button>
               </div>
             </div>
           }

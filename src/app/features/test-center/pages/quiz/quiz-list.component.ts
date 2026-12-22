@@ -54,7 +54,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
     <main class="mt-16 min-h-screen bg-slate-50">
 
       <!-- Page header: search and filters -->
-      <header class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">
+      <header class="bg-gradient-to-r from-brand via-brand-via to-brand-end text-white">
         <div class="mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8">
           <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:gap-6">
             <div class="min-w-0 lg:shrink-0">
@@ -75,7 +75,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
        
        <button
                   type="button"
-                  class="mt-1 inline-flex items-center gap-1 rounded-full bg-white/20 px-2.5 py-0.5 text-xs font-semibold hover:bg-white/30"
+                  class="mt-1 inline-flex items-center gap-1 rounded-full bg-always-white/20 px-2.5 py-0.5 text-xs font-semibold hover:bg-always-white/30"
                   (click)="typeFilter.set(null)"
                   [attr.aria-label]="'Show all quizzes' | t"
                 >
@@ -159,7 +159,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                 type="button"
                 (click)="clearFilters()"
                 [disabled]="!hasActiveFilters()"
-                class="col-span-2 h-10 rounded-lg border border-white/30 px-4 text-sm font-semibold text-white transition hover:bg-white/15 focus:outline-none focus:ring-2 focus:ring-white/50 disabled:cursor-default disabled:opacity-50 disabled:hover:bg-transparent sm:col-span-1"
+                class="col-span-2 h-10 rounded-lg border border-white/30 px-4 text-sm font-semibold text-white transition hover:bg-always-white/15 focus:outline-none focus:ring-2 focus:ring-white/50 disabled:cursor-default disabled:opacity-50 disabled:hover:bg-transparent sm:col-span-1"
               >
                 {{ 'Clear' | t }}
               </button>
@@ -180,8 +180,8 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                   class="shrink-0 cursor-pointer rounded-full px-3 py-1 text-xs font-semibold transition-colors focus:outline-none focus:ring-2 focus:ring-white/60"
                   [ngClass]="
                     categoryFilter() === category
-                      ? 'bg-white text-[#007979] shadow-sm'
-                      : 'bg-white/10 text-white/90 hover:bg-white/20 hover:text-white'
+                      ? 'bg-white text-brand shadow-sm'
+                      : 'bg-always-white/10 text-white/90 hover:bg-always-white/20 hover:text-white'
                   "
                   [attr.aria-pressed]="categoryFilter() === category"
                 >
@@ -197,7 +197,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
               </p>
             }
 
-            <div class="inline-flex shrink-0 rounded-lg bg-white/10 p-0.5" role="group" [attr.aria-label]="'View' | t">
+            <div class="inline-flex shrink-0 rounded-lg bg-always-white/10 p-0.5" role="group" [attr.aria-label]="'View' | t">
               <button
                 type="button"
                 (click)="setView('grid')"
@@ -205,7 +205,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                 [attr.aria-label]="'Card view' | t"
                 [title]="'Card view' | t"
                 class="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md transition focus:outline-none focus:ring-2 focus:ring-white/60"
-                [ngClass]="view() === 'grid' ? 'bg-white text-[#007979]' : 'text-white/85 hover:bg-white/20'"
+                [ngClass]="view() === 'grid' ? 'bg-white text-brand' : 'text-white/85 hover:bg-always-white/20'"
               >
                 <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">grid_view</mat-icon>
               </button>
@@ -216,7 +216,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                 [attr.aria-label]="'List view' | t"
                 [title]="'List view' | t"
                 class="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-md transition focus:outline-none focus:ring-2 focus:ring-white/60"
-                [ngClass]="view() === 'list' ? 'bg-white text-[#007979]' : 'text-white/85 hover:bg-white/20'"
+                [ngClass]="view() === 'list' ? 'bg-white text-brand' : 'text-white/85 hover:bg-always-white/20'"
               >
                 <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">view_list</mat-icon>
               </button>
@@ -348,21 +348,21 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
               <ul class="divide-y divide-slate-100">
                 @for (quiz of filteredQuizzes(); track quiz.id) {
                   <li
-                    class="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 border-l-4 px-4 py-3 transition hover:bg-[#E5F4F4]/40 md:grid-cols-[minmax(0,1fr)_7rem_6rem_6rem_7rem_auto] md:gap-4"
+                    class="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-2 border-l-4 px-4 py-3 transition hover:bg-brand-soft/40 md:grid-cols-[minmax(0,1fr)_7rem_6rem_6rem_7rem_auto] md:gap-4"
                     [ngClass]="difficultyBorder(quiz.difficulty)"
                   >
                     <!-- Title -->
                     <div class="flex min-w-0 items-center gap-3">
                       <div
-                        class="hidden h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#E5F4F4] text-lg text-[#007979] sm:flex"
+                        class="hidden h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-soft text-lg text-brand sm:flex"
                         aria-hidden="true"
                       >
                         {{ getCategoryIcon(quiz.category) }}
                       </div>
                       <div class="min-w-0">
-                        <p class="truncate font-semibold text-slate-900 group-hover:text-[#007979]">{{ quiz.title }}</p>
+                        <p class="truncate font-semibold text-slate-900 group-hover:text-brand">{{ quiz.title }}</p>
                         <p class="truncate text-xs text-slate-500">
-                          <span class="font-semibold uppercase tracking-wide text-[#007979]">{{ quiz.category | t }}</span>
+                          <span class="font-semibold uppercase tracking-wide text-brand">{{ quiz.category | t }}</span>
                           @if (quiz.provider) {
                             · {{ quiz.provider }}
                           }
@@ -395,7 +395,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                         [attr.aria-pressed]="quiz.isFavorite"
                         [attr.aria-label]="(quiz.isFavorite ? 'Remove {0} from Popular Practice' : 'Add {0} to Popular Practice') | t: [quiz.title]"
                         [attr.title]="(quiz.isFavorite ? 'Remove from Popular Practice' : 'Add to Popular Practice') | t"
-                        class="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border transition focus:outline-none focus:ring-2 focus:ring-[#007979]"
+                        class="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border transition focus:outline-none focus:ring-2 focus:ring-brand"
                         [ngClass]="quiz.isFavorite ? 'border-amber-300 bg-amber-50 text-amber-500' : 'border-slate-200 bg-white text-slate-400 hover:border-amber-300 hover:text-amber-500'"
                       >
                         <svg class="h-4 w-4" viewBox="0 0 24 24" [attr.fill]="quiz.isFavorite ? 'currentColor' : 'none'" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
@@ -416,7 +416,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                       <button
                         type="button"
                         (click)="startQuiz(quiz)"
-                        class="inline-flex h-9 min-w-[6.5rem] cursor-pointer items-center justify-center gap-1 rounded-lg bg-[#007979] px-3 text-xs font-semibold text-white transition hover:bg-[#006666] focus:outline-none focus:ring-2 focus:ring-teal-200"
+                        class="inline-flex h-9 min-w-[6.5rem] cursor-pointer items-center justify-center gap-1 rounded-lg bg-brand px-3 text-xs font-semibold text-white transition hover:bg-brand-dark focus:outline-none focus:ring-2 focus:ring-teal-200"
                       >
                         @if (quiz.status === 'In progress') {
                           {{ 'Continue' | t }} <span aria-hidden="true">→</span>
@@ -446,14 +446,14 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                     [class.bg-blue-600]="quiz.difficulty === 'Beginner'"
                     [class.bg-amber-500]="quiz.difficulty === 'Intermediate'"
                     [class.bg-violet-600]="quiz.difficulty === 'Advanced'"
-                    [class.bg-[#007979]]="!quiz.difficulty"
+                    [class.bg-brand]="!quiz.difficulty"
                   ></div>
 
                   <div class="flex flex-1 flex-col p-5 sm:p-6">
                     <div class="flex items-start justify-between gap-4">
                       <div class="flex min-w-0 items-start gap-3">
                         <div
-                          class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#E5F4F4] text-xl text-[#007979]"
+                          class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-xl text-brand"
                           aria-hidden="true"
                         >
                           {{ getCategoryIcon(quiz.category) }}
@@ -461,19 +461,19 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
 
                         <div class="min-w-0">
                           <p
-                            class="text-xs font-semibold uppercase tracking-wider text-[#007979]"
+                            class="text-xs font-semibold uppercase tracking-wider text-brand"
                           >
                             {{ quiz.category | t }}
                           </p>
 
                           <h2
-                            class="mt-1 text-lg font-bold text-slate-900 transition group-hover:text-[#007979]"
+                            class="mt-1 text-lg font-bold text-slate-900 transition group-hover:text-brand"
                           >
                             {{ quiz.title }}
                           </h2>
 
                           @if (quiz.provider) {
-                            <p class="mt-1 text-xs font-medium text-[#007979]">
+                            <p class="mt-1 text-xs font-medium text-brand">
                               {{ quiz.provider }}
                             </p>
                           }
@@ -499,7 +499,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                           [attr.aria-pressed]="quiz.isFavorite"
                           [attr.aria-label]="(quiz.isFavorite ? 'Remove {0} from Popular Practice' : 'Add {0} to Popular Practice') | t: [quiz.title]"
                           [attr.title]="(quiz.isFavorite ? 'Remove from Popular Practice' : 'Add to Popular Practice') | t"
-                          class="cursor-pointer inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition focus:outline-none focus:ring-2 focus:ring-[#007979] focus:ring-offset-2"
+                          class="cursor-pointer inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border transition focus:outline-none focus:ring-2 focus:ring-brand focus:ring-offset-2"
                           [class.border-amber-300]="quiz.isFavorite"
                           [class.bg-amber-50]="quiz.isFavorite"
                           [class.text-amber-500]="quiz.isFavorite"
@@ -579,7 +579,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                       <button
                         type="button"
                         (click)="startQuiz(quiz)"
-                        class="cursor-pointer inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-[#007979] px-4 py-3 text-sm font-semibold text-white transition hover:bg-[#006666] focus:outline-none focus:ring-4 focus:ring-teal-200"
+                        class="cursor-pointer inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-brand px-4 py-3 text-sm font-semibold text-white transition hover:bg-brand-dark focus:outline-none focus:ring-4 focus:ring-teal-200"
                       >
                         @if (quiz.status === 'In progress') {
                           {{ 'Continue practice' | t }} <span aria-hidden="true">→</span>
@@ -609,7 +609,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
               class="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center"
             >
               <div
-                class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#E5F4F4] text-2xl text-[#007979]"
+                class="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-soft text-2xl text-brand"
                 aria-hidden="true"
               >
                 ⌕
@@ -626,7 +626,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
               <button
                 type="button"
                 (click)="clearFilters()"
-                class="mt-5 rounded-xl bg-[#007979] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#006666]"
+                class="mt-5 rounded-xl bg-brand px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-brand-dark"
               >
                 {{ 'Clear search and filters' | t }}
               </button>
@@ -709,7 +709,7 @@ export class QuizListComponent implements OnInit {
       case 'Advanced':
         return 'border-l-violet-600';
       default:
-        return 'border-l-[#007979]';
+        return 'border-l-brand';
     }
   }
 

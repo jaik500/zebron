@@ -35,7 +35,7 @@ import {
    <header
   class="border-b
          border-white/10
-         bg-[#032D42]"
+         bg-navy"
 >
   <div
     class="mx-auto
@@ -150,12 +150,12 @@ import {
 
           <div
             class="mx-auto flex h-12 w-12 items-center justify-center
-                   rounded-full bg-[#E5F4F4]"
+                   rounded-full bg-brand-soft"
           >
 
             <mat-icon
               aria-hidden="true"
-              class="!text-[#007979]"
+              class="!text-brand"
             >
               help_outline
             </mat-icon>
@@ -165,7 +165,7 @@ import {
 
           <p
             class="mt-5 text-sm font-bold uppercase
-                   tracking-wider text-[#007979]"
+                   tracking-wider text-brand"
           >
             Help Center
           </p>
@@ -173,7 +173,7 @@ import {
 
           <h1
             class="mt-2 text-3xl font-bold tracking-tight
-                   text-[#032D42] sm:text-4xl"
+                   text-navy sm:text-4xl"
           >
             Frequently Asked Questions
           </h1>
@@ -200,7 +200,7 @@ import {
                    p-5 shadow-sm"
           >
 
-            <h2 class="text-base font-bold text-[#032D42]">
+            <h2 class="text-base font-bold text-navy">
               What is Zebron?
             </h2>
 
@@ -218,7 +218,7 @@ import {
                    p-5 shadow-sm"
           >
 
-            <h2 class="text-base font-bold text-[#032D42]">
+            <h2 class="text-base font-bold text-navy">
               How do I find a resource?
             </h2>
 
@@ -236,7 +236,7 @@ import {
                    p-5 shadow-sm"
           >
 
-            <h2 class="text-base font-bold text-[#032D42]">
+            <h2 class="text-base font-bold text-navy">
               Can I submit a resource?
             </h2>
 
@@ -250,7 +250,7 @@ import {
             <a
               routerLink="/submit"
               class="mt-3 inline-flex text-sm font-semibold
-                     text-[#007979] hover:underline"
+                     text-brand hover:underline"
             >
               Submit a resource →
             </a>
@@ -263,7 +263,7 @@ import {
                    p-5 shadow-sm"
           >
 
-            <h2 class="text-base font-bold text-[#032D42]">
+            <h2 class="text-base font-bold text-navy">
               What does a verified resource mean?
             </h2>
 
@@ -282,7 +282,7 @@ import {
                    p-5 shadow-sm"
           >
 
-            <h2 class="text-base font-bold text-[#032D42]">
+            <h2 class="text-base font-bold text-navy">
               Can organizations be listed on Zebron?
             </h2>
 
@@ -300,7 +300,7 @@ import {
                    p-5 shadow-sm"
           >
 
-            <h2 class="text-base font-bold text-[#032D42]">
+            <h2 class="text-base font-bold text-navy">
               Can I find jobs on Zebron?
             </h2>
 
@@ -314,7 +314,7 @@ import {
             <a
               routerLink="/jobs"
               class="mt-3 inline-flex text-sm font-semibold
-                     text-[#007979] hover:underline"
+                     text-brand hover:underline"
             >
               Find jobs →
             </a>
@@ -327,7 +327,7 @@ import {
                    p-5 shadow-sm"
           >
 
-            <h2 class="text-base font-bold text-[#032D42]">
+            <h2 class="text-base font-bold text-navy">
               Is all information on Zebron provided by Zebron?
             </h2>
 
@@ -346,7 +346,7 @@ import {
                    p-5 shadow-sm"
           >
 
-            <h2 class="text-base font-bold text-[#032D42]">
+            <h2 class="text-base font-bold text-navy">
               How can I report incorrect information?
             </h2>
 
@@ -360,7 +360,7 @@ import {
             <a
               routerLink="/contact"
               class="mt-3 inline-flex text-sm font-semibold
-                     text-[#007979] hover:underline"
+                     text-brand hover:underline"
             >
               Contact Zebron →
             </a>
@@ -373,7 +373,7 @@ import {
                    p-5 shadow-sm"
           >
 
-            <h2 class="text-base font-bold text-[#032D42]">
+            <h2 class="text-base font-bold text-navy">
               How can I contact Zebron?
             </h2>
 

@@ -83,22 +83,22 @@ type StepState = 'done' | 'current' | 'retake' | 'locked';
                 }
               </div>
               <ul class="flex flex-col gap-2 text-sm text-slate-700">
-                <li class="flex items-center gap-2"><mat-icon class="text-[#007979]" aria-hidden="true">format_list_numbered</mat-icon>{{ '{0} courses, in order' | t: [cert.courses.length] }}</li>
+                <li class="flex items-center gap-2"><mat-icon class="text-brand" aria-hidden="true">format_list_numbered</mat-icon>{{ '{0} courses, in order' | t: [cert.courses.length] }}</li>
                 @if (cert.kind === 'exam-prep') {
-                  <li class="flex items-center gap-2"><mat-icon class="text-[#007979]" aria-hidden="true">checklist</mat-icon>{{ '{0} exam objectives mapped' | t: [cert.objectives.length] }}</li>
-                  <li class="flex items-center gap-2"><mat-icon class="text-[#007979]" aria-hidden="true">quiz</mat-icon>{{ '{0}-question practice exam' | t: [cert.exam.questionCount] }}</li>
-                  <li class="flex items-center gap-2"><mat-icon class="text-[#007979]" aria-hidden="true">all_inclusive</mat-icon>{{ 'Unlimited practice' | t }}</li>
+                  <li class="flex items-center gap-2"><mat-icon class="text-brand" aria-hidden="true">checklist</mat-icon>{{ '{0} exam objectives mapped' | t: [cert.objectives.length] }}</li>
+                  <li class="flex items-center gap-2"><mat-icon class="text-brand" aria-hidden="true">quiz</mat-icon>{{ '{0}-question practice exam' | t: [cert.exam.questionCount] }}</li>
+                  <li class="flex items-center gap-2"><mat-icon class="text-brand" aria-hidden="true">all_inclusive</mat-icon>{{ 'Unlimited practice' | t }}</li>
                 } @else {
-                  <li class="flex items-center gap-2"><mat-icon class="text-[#007979]" aria-hidden="true">quiz</mat-icon>{{ '{0} exam questions' | t: [cert.exam.questionsPerCourse * cert.courses.length] }}</li>
-                  <li class="flex items-center gap-2"><mat-icon class="text-[#007979]" aria-hidden="true">flag</mat-icon>{{ '{0}% to pass' | t: [cert.exam.passMark] }}</li>
-                  <li class="flex items-center gap-2"><mat-icon class="text-[#007979]" aria-hidden="true">event_available</mat-icon>{{ 'Valid {0} years' | t: [cert.validityYears] }}</li>
+                  <li class="flex items-center gap-2"><mat-icon class="text-brand" aria-hidden="true">quiz</mat-icon>{{ '{0} exam questions' | t: [cert.exam.questionsPerCourse * cert.courses.length] }}</li>
+                  <li class="flex items-center gap-2"><mat-icon class="text-brand" aria-hidden="true">flag</mat-icon>{{ '{0}% to pass' | t: [cert.exam.passMark] }}</li>
+                  <li class="flex items-center gap-2"><mat-icon class="text-brand" aria-hidden="true">event_available</mat-icon>{{ 'Valid {0} years' | t: [cert.validityYears] }}</li>
                 }
               </ul>
             </div>
 
             @if (!signedIn()) {
               <div class="border-t border-slate-100 bg-slate-50 px-6 py-4">
-                <a routerLink="/login" [queryParams]="{ returnUrl: here }" class="inline-flex h-10 items-center gap-1 rounded-lg bg-[#007979] px-4 text-sm font-semibold text-white hover:bg-[#006666]">
+                <a routerLink="/login" [queryParams]="{ returnUrl: here }" class="inline-flex h-10 items-center gap-1 rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark">
                   <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">login</mat-icon>{{ 'Sign in to start' | t }}
                 </a>
               </div>
@@ -108,7 +108,7 @@ type StepState = 'done' | 'current' | 'retake' | 'locked';
                   type="button"
                   (click)="enroll()"
                   [disabled]="busy()"
-                  class="inline-flex h-10 items-center gap-1 rounded-lg bg-[#007979] px-4 text-sm font-semibold text-white hover:bg-[#006666] disabled:opacity-50"
+                  class="inline-flex h-10 items-center gap-1 rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark disabled:opacity-50"
                 >
                   <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">flag</mat-icon>
                   {{ (busy() ? 'Starting...' : cert.kind === 'exam-prep' ? 'Start preparing' : 'Start this certification') | t }}
@@ -125,7 +125,7 @@ type StepState = 'done' | 'current' | 'retake' | 'locked';
             <!-- ================= THE REAL EXAM ================= -->
             <section class="mt-6 rounded-2xl border border-slate-200 bg-white p-6" aria-labelledby="vendor-title">
               <h2 id="vendor-title" class="flex items-center gap-2 text-lg font-semibold text-slate-900">
-                <mat-icon class="text-[#007979]" aria-hidden="true">event</mat-icon>{{ 'The real exam' | t }}: {{ vendor.name }} {{ vendor.exam }} ({{ vendor.code }})
+                <mat-icon class="text-brand" aria-hidden="true">event</mat-icon>{{ 'The real exam' | t }}: {{ vendor.name }} {{ vendor.exam }} ({{ vendor.code }})
               </h2>
               <p class="mt-1 text-sm text-slate-600">{{ 'The real exam is not taken on Zebron. When you are ready, book it with the vendor.' | t }}</p>
               @if (vendor.format) {
@@ -135,7 +135,7 @@ type StepState = 'done' | 'current' | 'retake' | 'locked';
                 <p class="mt-2 text-sm text-slate-700">{{ vendor.objectivesNote }}</p>
               }
               @if (vendor.bookingUrl) {
-                <a [href]="vendor.bookingUrl" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-[#007979] hover:underline">
+                <a [href]="vendor.bookingUrl" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline">
                   <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">open_in_new</mat-icon>{{ 'Book the exam with {0}' | t: [vendor.name] }}
                 </a>
               }
@@ -154,7 +154,7 @@ type StepState = 'done' | 'current' | 'retake' | 'locked';
                 @for (domain of objectiveGroups(); track domain.code) {
                   <details class="group rounded-2xl border border-slate-200 bg-white">
                     <summary class="flex cursor-pointer list-none items-center gap-3 p-4">
-                      <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#007979]/10 text-sm font-bold text-[#007979]">{{ domain.code }}</span>
+                      <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-brand/10 text-sm font-bold text-brand">{{ domain.code }}</span>
                       <span class="min-w-0 flex-1 font-semibold text-slate-900">{{ domain.name }}</span>
                       <span class="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-bold text-slate-700">{{ domain.weight }}%</span>
                       <mat-icon class="text-slate-400 transition group-open:rotate-180" aria-hidden="true">keyboard_arrow_down</mat-icon>
@@ -165,7 +165,7 @@ type StepState = 'done' | 'current' | 'retake' | 'locked';
                           <p class="text-sm text-slate-800"><span class="font-mono font-semibold text-slate-500">{{ objective.code }}</span> {{ objective.text }}</p>
                           <div class="mt-1 flex flex-wrap gap-1.5">
                             @for (ref of objective.refs; track ref.course + ref.topic) {
-                              <a [routerLink]="[context.basePath, ref.course, 'lessons', ref.topic]" class="rounded-full border border-slate-200 px-2 py-0.5 text-xs text-slate-700 hover:border-[#007979] hover:text-[#007979]">{{ ref.title }}</a>
+                              <a [routerLink]="[context.basePath, ref.course, 'lessons', ref.topic]" class="rounded-full border border-slate-200 px-2 py-0.5 text-xs text-slate-700 hover:border-brand hover:text-brand">{{ ref.title }}</a>
                             }
                           </div>
                         </li>
@@ -190,14 +190,14 @@ type StepState = 'done' | 'current' | 'retake' | 'locked';
               @for (step of steps(); track step.key; let index = $index) {
                 <li
                   class="flex flex-wrap items-center gap-3 rounded-2xl border bg-white p-4"
-                  [ngClass]="step.state === 'current' || step.state === 'retake' ? 'border-[#007979] ring-1 ring-[#007979]/30' : 'border-slate-200'"
+                  [ngClass]="step.state === 'current' || step.state === 'retake' ? 'border-brand ring-1 ring-brand/30' : 'border-slate-200'"
                 >
                   <span
                     class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-sm font-bold"
                     [ngClass]="
                       step.state === 'done' ? 'bg-emerald-500 text-white'
                       : step.state === 'locked' ? 'bg-slate-100 text-slate-400'
-                      : 'bg-[#007979] text-white'
+                      : 'bg-brand text-white'
                     "
                     aria-hidden="true"
                   >
@@ -231,17 +231,17 @@ type StepState = 'done' | 'current' | 'retake' | 'locked';
                   </div>
                   @switch (step.state) {
                     @case ('current') {
-                      <a [routerLink]="step.link" class="inline-flex h-10 items-center gap-1 rounded-lg bg-[#007979] px-4 text-sm font-semibold text-white hover:bg-[#006666]">
+                      <a [routerLink]="step.link" class="inline-flex h-10 items-center gap-1 rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark">
                         {{ (step.percent > 0 ? 'Continue' : 'Start course') | t }}<mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">arrow_forward</mat-icon>
                       </a>
                     }
                     @case ('retake') {
-                      <a [routerLink]="step.link + '/exam'" [queryParams]="{ certification: cert.key }" class="inline-flex h-10 items-center gap-1 rounded-lg bg-[#007979] px-4 text-sm font-semibold text-white hover:bg-[#006666]">
+                      <a [routerLink]="step.link + '/exam'" [queryParams]="{ certification: cert.key }" class="inline-flex h-10 items-center gap-1 rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark">
                         <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">replay</mat-icon>{{ 'Retake the final exam' | t }}
                       </a>
                     }
                     @case ('done') {
-                      <a [routerLink]="step.link" class="text-sm font-semibold text-[#007979] hover:underline">{{ 'Review' | t }}</a>
+                      <a [routerLink]="step.link" class="text-sm font-semibold text-brand hover:underline">{{ 'Review' | t }}</a>
                     }
                   }
                 </li>
@@ -252,7 +252,7 @@ type StepState = 'done' | 'current' | 'retake' | 'locked';
           <!-- ================= EXAM AND CREDENTIAL ================= -->
           <section class="mt-6 rounded-2xl border border-slate-200 bg-white p-6" aria-labelledby="exam-title">
             <h2 id="exam-title" class="flex items-center gap-2 text-lg font-semibold text-slate-900">
-              <mat-icon class="text-[#007979]" aria-hidden="true">assignment</mat-icon>{{ (cert.kind === 'exam-prep' ? 'Practice exam' : 'Certification exam') | t }}
+              <mat-icon class="text-brand" aria-hidden="true">assignment</mat-icon>{{ (cert.kind === 'exam-prep' ? 'Practice exam' : 'Certification exam') | t }}
             </h2>
             <p class="mt-1 text-sm text-slate-600">
               @if (cert.kind === 'exam-prep') {
@@ -282,11 +282,11 @@ type StepState = 'done' | 'current' | 'retake' | 'locked';
                   </p>
                   <div class="mt-3 flex flex-wrap items-center gap-3">
                     @if (cert.vendor?.bookingUrl) {
-                      <a [href]="cert.vendor!.bookingUrl" target="_blank" rel="noopener noreferrer" class="inline-flex h-10 items-center gap-1 rounded-lg bg-[#007979] px-4 text-sm font-semibold text-white hover:bg-[#006666]">
+                      <a [href]="cert.vendor!.bookingUrl" target="_blank" rel="noopener noreferrer" class="inline-flex h-10 items-center gap-1 rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark">
                         {{ 'Book the exam with {0}' | t: [cert.vendor!.name] }}<mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">open_in_new</mat-icon>
                       </a>
                     }
-                    <a [routerLink]="[context.basePath, 'certifications', cert.key, 'exam']" class="text-sm font-semibold text-[#007979] hover:underline">
+                    <a [routerLink]="[context.basePath, 'certifications', cert.key, 'exam']" class="text-sm font-semibold text-brand hover:underline">
                       {{ (enrollment()?.exam?.openAttemptId ? 'Continue the practice exam' : 'Practice again') | t }}
                     </a>
                   </div>
@@ -304,7 +304,7 @@ type StepState = 'done' | 'current' | 'retake' | 'locked';
                       <div><dt class="text-xs text-slate-500">{{ 'Valid until' | t }}</dt><dd class="text-slate-900">{{ dateLabel(credential.expiresAt) }}</dd></div>
                     </dl>
                     <div class="mt-3 flex flex-wrap items-center gap-3">
-                      <a [routerLink]="['/verify', credential.code]" class="inline-flex items-center gap-1 text-sm font-semibold text-[#007979] hover:underline">
+                      <a [routerLink]="['/verify', credential.code]" class="inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline">
                         <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">open_in_new</mat-icon>{{ 'Public verification page' | t }}
                       </a>
                       <app-share-link-button [url]="verifyLink(credential.code)" [title]="cert.credentialName" />
@@ -319,7 +319,7 @@ type StepState = 'done' | 'current' | 'retake' | 'locked';
               }
               @case ('exam-ready') {
                 <div class="mt-4 flex flex-wrap items-center gap-3">
-                  <a [routerLink]="[context.basePath, 'certifications', cert.key, 'exam']" class="inline-flex h-11 items-center gap-1 rounded-lg bg-[#007979] px-5 font-semibold text-white hover:bg-[#006666]">
+                  <a [routerLink]="[context.basePath, 'certifications', cert.key, 'exam']" class="inline-flex h-11 items-center gap-1 rounded-lg bg-brand px-5 font-semibold text-white hover:bg-brand-dark">
                     {{ (enrollment()?.exam?.openAttemptId ? 'Continue the exam' : cert.kind === 'exam-prep' ? 'Take the practice exam' : 'Take the certification exam') | t }}<mat-icon aria-hidden="true">arrow_forward</mat-icon>
                   </a>
                   @if (enrollment()?.exam?.attempts && cert.exam.maxAttempts > 0) {
@@ -330,7 +330,7 @@ type StepState = 'done' | 'current' | 'retake' | 'locked';
               @case ('expired') {
                 <div class="mt-4 rounded-xl bg-amber-50 p-4">
                   <p class="text-sm text-amber-900">{{ 'Your certification expired on {0}. Pass the exam again to renew it.' | t: [dateLabel(enrollment()?.credential?.expiresAt ?? null)] }}</p>
-                  <a [routerLink]="[context.basePath, 'certifications', cert.key, 'exam']" class="mt-3 inline-flex h-10 items-center gap-1 rounded-lg bg-[#007979] px-4 text-sm font-semibold text-white hover:bg-[#006666]">
+                  <a [routerLink]="[context.basePath, 'certifications', cert.key, 'exam']" class="mt-3 inline-flex h-10 items-center gap-1 rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark">
                     {{ 'Renew' | t }}<mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">arrow_forward</mat-icon>
                   </a>
                 </div>

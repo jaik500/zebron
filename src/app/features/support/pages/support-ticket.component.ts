@@ -60,7 +60,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="min-h-screen bg-gray-50 pt-16">
-      <header class="border-b border-white/10 bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f]">
+      <header class="border-b border-white/10 bg-gradient-to-r from-brand via-brand-via to-brand-end">
         <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6 lg:px-8">
           <div class="min-w-0">
             <p class="font-mono text-sm text-white/70">{{ ticket()?.number || ('Ticket' | t) }}</p>
@@ -97,7 +97,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
                       <div class="mb-2 flex flex-wrap items-center justify-between gap-2">
                         <span class="flex items-center gap-2 text-sm font-semibold text-gray-900">
                           <span class="flex h-7 w-7 items-center justify-center rounded-full text-xs"
-                            [class]="message.authorRole === 'staff' ? 'bg-[#007979] text-white' : message.authorRole === 'organization' ? 'bg-violet-600 text-white' : 'bg-gray-200 text-gray-700'">
+                            [class]="message.authorRole === 'staff' ? 'bg-brand text-white' : message.authorRole === 'organization' ? 'bg-violet-600 text-white' : 'bg-gray-200 text-gray-700'">
                             <mat-icon class="!h-4 !w-4 !text-base">{{ message.authorRole === 'staff' ? 'support_agent' : message.authorRole === 'organization' ? 'groups' : 'person' }}</mat-icon>
                           </span>
                           {{ message.authorName }}
@@ -128,7 +128,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
                       <span class="text-xs text-gray-500">{{ 'Replying to a resolved ticket reopens it.' | t }}</span>
                     }
 
-                    <button mat-flat-button type="button" class="!bg-[#007979] !text-white" [disabled]="busy() || !replyText.trim()" (click)="sendReply()">
+                    <button mat-flat-button type="button" class="!bg-brand !text-white" [disabled]="busy() || !replyText.trim()" (click)="sendReply()">
                       <mat-icon>{{ internal ? 'lock' : 'send' }}</mat-icon>
                       {{ busy() ? ('Sending…' | t) : internal ? ('Add note' | t) : ('Send reply' | t) }}
                     </button>
@@ -137,8 +137,8 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
               } @else {
                 <div class="mt-5 rounded-xl border border-gray-200 bg-white p-4 text-sm text-gray-600">
                   {{ 'This ticket is closed.' | t }}
-                  <button mat-button type="button" class="!text-[#007979]" [disabled]="busy()" (click)="setStatus('open')">{{ 'Reopen it' | t }}</button>
-                  {{ 'or' | t }} <a routerLink="/support" class="font-semibold text-[#007979] hover:underline">{{ 'open a new request' | t }}</a>.
+                  <button mat-button type="button" class="!text-brand" [disabled]="busy()" (click)="setStatus('open')">{{ 'Reopen it' | t }}</button>
+                  {{ 'or' | t }} <a routerLink="/support" class="font-semibold text-brand hover:underline">{{ 'open a new request' | t }}</a>.
                 </div>
               }
             </section>
@@ -239,7 +239,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
                         <mat-hint>{{ 'The requester doesn’t see this note.' | t }}</mat-hint>
                       </mat-form-field>
                       <div class="mt-3 flex flex-wrap gap-2">
-                        <button mat-flat-button type="button" class="!bg-[#007979] !text-white" [disabled]="busy()" (click)="escalate()">
+                        <button mat-flat-button type="button" class="!bg-brand !text-white" [disabled]="busy()" (click)="escalate()">
                           <mat-icon>forward_to_inbox</mat-icon>
                           {{ 'Send to Zebron' | t }}
                         </button>

@@ -205,6 +205,11 @@ html.zb-dark {
     'blue': (#93c5fd, #182b47, #1e375c, #2c4e80),
     'violet': (#c4b5fd, #2a2445, #372e5c, #4d4180),
     'purple': (#d8b4fe, #2f2345, #3f2d5c, #573f80),
+    'indigo': (#a5b4fc, #1f2547, #283060, #3b4585),
+    'cyan': (#67e8f9, #0f2e35, #133c45, #1f5865),
+    'lime': (#bef264, #1f2a12, #283816, #3d5420),
+    'yellow': (#fde047, #302a10, #423a12, #615419),
+    'pink': (#f9a8d4, #3a1b2e, #4d223d, #6f3058),
   );
 
   @each $family, $tones in $status {

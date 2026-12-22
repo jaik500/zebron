@@ -18,7 +18,7 @@ import { MatInputModule } from '@angular/material/input';
     <!-- Header -->
     <!-- Header -->
     <div
-      class="bg-[#2A835F]
+      class="bg-brand-end
          px-8
          text-white
          sm:px-10 sm:py-2"
@@ -67,8 +67,8 @@ import { MatInputModule } from '@angular/material/input';
                   <button
                     type="button"
                     (click)="selectAmount(amount)"
-                    [class.border-[#007979]]="selectedAmount() === amount"
-                    [class.bg-[#007979]/5]="selectedAmount() === amount"
+                    [class.border-brand]="selectedAmount() === amount"
+                    [class.bg-brand/5]="selectedAmount() === amount"
                     class="rounded-xl
                            border border-gray-200
                            px-4 py-3
@@ -76,8 +76,8 @@ import { MatInputModule } from '@angular/material/input';
                            text-base font-semibold
                            text-gray-900
                            transition
-                           hover:border-[#007979]
-                           hover:bg-[#007979]/5"
+                           hover:border-brand
+                           hover:bg-brand/5"
                   >
                     {{ formatCurrency(amount) }}
                   </button>
@@ -150,13 +150,13 @@ import { MatInputModule } from '@angular/material/input';
                      items-center
                      justify-center
                      rounded-xl
-                     bg-[#007979]
+                     bg-brand
                      px-5 py-3.5
                      text-sm font-semibold
                      text-white
                      shadow-sm
                      transition
-                     hover:bg-[#006666]
+                     hover:bg-brand-dark
                      disabled:cursor-not-allowed
                      disabled:opacity-60"
             >

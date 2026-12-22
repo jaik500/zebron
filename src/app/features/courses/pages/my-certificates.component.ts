@@ -32,14 +32,14 @@ import { CourseStore } from '../course.store';
 
       <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
         <div class="mb-4">
-        <a [routerLink]="context.basePath" class="zb-back-nav inline-flex items-center gap-1 text-sm font-semibold text-[#007979] hover:underline">
+        <a [routerLink]="context.basePath" class="zb-back-nav inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline">
           <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">arrow_back</mat-icon>{{ 'Back to My learning' | t }}
         </a>
         </div>
         @if (!signedIn()) {
           <div class="rounded-2xl border border-slate-200 bg-white p-8 text-center">
             <p class="text-slate-700">{{ 'Sign in to see your certificates.' | t }}</p>
-            <a routerLink="/login" class="mt-3 inline-block font-semibold text-[#007979] hover:underline">{{ 'Sign in' | t }}</a>
+            <a routerLink="/login" class="mt-3 inline-block font-semibold text-brand hover:underline">{{ 'Sign in' | t }}</a>
           </div>
         } @else if (!store.progressLoaded()) {
           <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" aria-hidden="true">
@@ -81,7 +81,7 @@ import { CourseStore } from '../course.store';
               </p>
               <a
                 [routerLink]="store.continueRecord() ? linkFor(store.continueRecord()!) : context.basePath + '/catalog'"
-                class="mt-2 text-sm font-semibold text-[#007979] hover:underline"
+                class="mt-2 text-sm font-semibold text-brand hover:underline"
               >
                 {{ (store.continueRecord() ? 'Continue learning' : 'Browse courses') | t }}
               </a>

@@ -106,7 +106,7 @@ const WEEKLY_GOAL_MINUTES = 60;
       <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
         @if (!signedIn()) {
           <section class="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-6 sm:flex-row sm:items-center">
-            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-[#007979]">
+            <div class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-brand">
               <mat-icon aria-hidden="true">school</mat-icon>
             </div>
             <div class="min-w-0 flex-1">
@@ -116,7 +116,7 @@ const WEEKLY_GOAL_MINUTES = 60;
             <a
               routerLink="/login"
               [queryParams]="{ returnUrl: context.basePath }"
-              class="inline-flex h-10 items-center justify-center gap-1 rounded-lg bg-[#007979] px-4 text-sm font-semibold text-white hover:bg-[#006666]"
+              class="inline-flex h-10 items-center justify-center gap-1 rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark"
             >
               <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">login</mat-icon>{{ 'Sign in' | t }}
             </a>
@@ -133,11 +133,11 @@ const WEEKLY_GOAL_MINUTES = 60;
               </div>
             </div>
             <div class="flex min-w-0 flex-col justify-center gap-1 p-3 md:gap-2 md:p-5">
-              <span class="text-[11px] font-bold uppercase tracking-wide text-[#007979]">{{ 'Continue learning' | t }}</span>
+              <span class="text-[11px] font-bold uppercase tracking-wide text-brand">{{ 'Continue learning' | t }}</span>
               <h2 class="break-words text-base font-semibold leading-snug text-slate-900 [overflow-wrap:anywhere] md:text-xl">{{ record.courseTitle }}</h2>
               @if (nextLessonTitle(); as title) {
                 <p class="flex min-w-0 items-start gap-1 text-xs text-slate-600 md:text-sm">
-                  <mat-icon class="!h-4 !w-4 shrink-0 !text-[16px] text-[#007979] md:!h-[18px] md:!w-[18px] md:!text-[18px]" aria-hidden="true">play_circle</mat-icon>
+                  <mat-icon class="!h-4 !w-4 shrink-0 !text-[16px] text-brand md:!h-[18px] md:!w-[18px] md:!text-[18px]" aria-hidden="true">play_circle</mat-icon>
                   <span class="min-w-0 truncate md:whitespace-normal md:break-words md:[overflow-wrap:anywhere]">{{ 'Next: {0}' | t: [title] }}</span>
                 </p>
               }
@@ -147,7 +147,7 @@ const WEEKLY_GOAL_MINUTES = 60;
               <div class="mt-1 flex flex-wrap items-center gap-1.5 md:gap-2">
                 <a
                   [routerLink]="resumeLink()"
-                  class="inline-flex h-8 items-center gap-1 rounded-lg bg-[#007979] px-3 text-sm font-semibold text-white hover:bg-[#006666] md:h-10 md:px-4"
+                  class="inline-flex h-8 items-center gap-1 rounded-lg bg-brand px-3 text-sm font-semibold text-white hover:bg-brand-dark md:h-10 md:px-4"
                 >
                   <mat-icon class="!h-[18px] !w-[18px] !text-[18px] md:!h-6 md:!w-6 md:!text-[24px]" aria-hidden="true">play_arrow</mat-icon>{{ 'Resume' | t }}
                 </a>
@@ -175,7 +175,7 @@ const WEEKLY_GOAL_MINUTES = 60;
           </section>
         } @else if (store.progressLoaded()) {
           <section class="rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-center">
-            <mat-icon class="!h-10 !w-10 !text-[40px] text-[#007979]" aria-hidden="true">rocket_launch</mat-icon>
+            <mat-icon class="!h-10 !w-10 !text-[40px] text-brand" aria-hidden="true">rocket_launch</mat-icon>
             <h2 class="mt-2 text-lg font-semibold text-slate-900">{{ 'Start your first course' | t }}</h2>
             <p class="mx-auto mt-1 max-w-md text-sm text-slate-600">
               {{ 'Short lessons, quick checks and a certificate at the end. Pick a course below to begin.' | t }}
@@ -194,21 +194,21 @@ const WEEKLY_GOAL_MINUTES = 60;
             @if (showCareerCard()) {
               <!-- Career path: the learner's own, or an invitation to pick one (Zebron Learning only) -->
               <section class="flex h-full items-center gap-3 bg-white px-4 py-3 md:items-start md:rounded-2xl md:border md:border-slate-200 md:p-4" aria-labelledby="career-card-title">
-                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#007979]/10 text-[#007979]" aria-hidden="true">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand/10 text-brand" aria-hidden="true">
                   <mat-icon>route</mat-icon>
                 </span>
                 <!-- Phones: icon and buttons only; titles stay for screen readers, descriptions are hidden. -->
                 <div class="flex min-w-0 flex-1 flex-col md:gap-2">
                   @if (careerPlan(); as plan) {
                     <div>
-                      <span class="hidden text-[11px] font-bold uppercase tracking-wide text-[#007979] md:inline">{{ 'Your career path' | t }}</span>
+                      <span class="hidden text-[11px] font-bold uppercase tracking-wide text-brand md:inline">{{ 'Your career path' | t }}</span>
                       <h2 id="career-card-title" class="sr-only truncate text-base font-semibold text-slate-900 md:not-sr-only">{{ plan.pathTitle }}</h2>
                       <p class="hidden text-sm text-slate-600 md:block">{{ 'See where you stand, what to learn next and the jobs it leads to.' | t }}</p>
                     </div>
                     <div class="mt-auto flex flex-wrap gap-2">
                       <a
                         [routerLink]="['/courses/careers', plan.pathId]"
-                        class="inline-flex h-9 items-center gap-1 rounded-lg bg-[#007979] px-3 text-sm font-semibold text-white hover:bg-[#006666]"
+                        class="inline-flex h-9 items-center gap-1 rounded-lg bg-brand px-3 text-sm font-semibold text-white hover:bg-brand-dark"
                       >
                         {{ 'Open my path' | t }}<mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">arrow_forward</mat-icon>
                       </a>
@@ -227,7 +227,7 @@ const WEEKLY_GOAL_MINUTES = 60;
                     <div class="mt-auto">
                       <a
                         routerLink="/courses/careers"
-                        class="inline-flex h-9 items-center gap-1 rounded-lg bg-[#007979] px-3 text-sm font-semibold text-white hover:bg-[#006666]"
+                        class="inline-flex h-9 items-center gap-1 rounded-lg bg-brand px-3 text-sm font-semibold text-white hover:bg-brand-dark"
                       >
                         {{ 'Explore career paths' | t }}<mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">arrow_forward</mat-icon>
                       </a>
@@ -241,7 +241,7 @@ const WEEKLY_GOAL_MINUTES = 60;
               <!-- Certificates (was its own tab) -->
               <a
                 [routerLink]="context.basePath + '/certificates'"
-                class="flex h-full items-center gap-3 bg-white px-4 py-3 transition hover:bg-slate-50 md:items-start md:rounded-2xl md:border md:border-slate-200 md:p-4 md:hover:border-[#007979]/40 md:hover:bg-white md:hover:shadow-sm"
+                class="flex h-full items-center gap-3 bg-white px-4 py-3 transition hover:bg-slate-50 md:items-start md:rounded-2xl md:border md:border-slate-200 md:p-4 md:hover:border-brand/40 md:hover:bg-white md:hover:shadow-sm"
               >
                 <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-600" aria-hidden="true">
                   <mat-icon>workspace_premium</mat-icon>
@@ -275,7 +275,7 @@ const WEEKLY_GOAL_MINUTES = 60;
           <section class="mt-4 rounded-2xl border border-slate-200 bg-white p-4" aria-labelledby="assigned-title">
             <div class="flex flex-wrap items-baseline justify-between gap-2">
               <h2 id="assigned-title" class="flex items-center gap-2 text-lg font-semibold text-slate-900">
-                <mat-icon class="text-[#007979]" aria-hidden="true">assignment_ind</mat-icon>
+                <mat-icon class="text-brand" aria-hidden="true">assignment_ind</mat-icon>
                 {{ 'Assigned to you' | t }}
               </h2>
               @if (assignedOpenCount()) {
@@ -302,7 +302,7 @@ const WEEKLY_GOAL_MINUTES = 60;
                           <span class="truncate">{{ 'Lesson in {0}' | t: [item.assignment.courseTitle] }}</span>
                         }
                         @if (item.assignment.required) {
-                          <span class="rounded-full bg-[#007979]/10 px-2 py-0.5 font-semibold text-[#007979]">{{ 'Required' | t }}</span>
+                          <span class="rounded-full bg-brand/10 px-2 py-0.5 font-semibold text-brand">{{ 'Required' | t }}</span>
                         }
                         @if (item.done) {
                           <span class="font-semibold text-emerald-700">{{ 'Done' | t }}</span>
@@ -331,7 +331,7 @@ const WEEKLY_GOAL_MINUTES = 60;
           <!-- Training groups (cohorts) this learner belongs to -->
           <section class="mt-4 rounded-2xl border border-slate-200 bg-white p-4" aria-labelledby="my-groups-title">
             <h2 id="my-groups-title" class="flex items-center gap-2 text-lg font-semibold text-slate-900">
-              <mat-icon class="text-[#007979]" aria-hidden="true">groups</mat-icon>
+              <mat-icon class="text-brand" aria-hidden="true">groups</mat-icon>
               {{ (myGroups().length === 1 ? 'Your training group' : 'Your training groups') | t }}
             </h2>
             <ul class="mt-3 grid gap-2 sm:grid-cols-2">
@@ -339,7 +339,7 @@ const WEEKLY_GOAL_MINUTES = 60;
                 <li>
                   <a
                     [routerLink]="['/partner/org', group.organizationId, 'training-groups', group.id]"
-                    class="flex items-center gap-3 rounded-xl border border-slate-200 p-3 transition hover:border-[#007979]/40 hover:shadow-sm"
+                    class="flex items-center gap-3 rounded-xl border border-slate-200 p-3 transition hover:border-brand/40 hover:shadow-sm"
                   >
                     <span class="min-w-0 flex-1">
                       <span class="block truncate text-sm font-semibold text-slate-900">{{ group.name }}</span>
@@ -357,7 +357,7 @@ const WEEKLY_GOAL_MINUTES = 60;
             @if (openWork().length) {
               <!-- Assignments and projects still to do or waiting for review -->
               <h3 class="mt-4 flex items-center gap-2 text-sm font-semibold text-slate-900">
-                <mat-icon class="!h-5 !w-5 !text-[20px] text-[#007979]" aria-hidden="true">assignment</mat-icon>
+                <mat-icon class="!h-5 !w-5 !text-[20px] text-brand" aria-hidden="true">assignment</mat-icon>
                 {{ 'Assignments and projects' | t }}
               </h3>
               <ul class="mt-2 divide-y divide-slate-100 rounded-xl border border-slate-200">
@@ -395,24 +395,24 @@ const WEEKLY_GOAL_MINUTES = 60;
             [attr.aria-label]="'Your learning this week' | t"
           >
             <div class="rounded-2xl border border-slate-200 bg-white p-2 text-center sm:p-4">
-              <mat-icon class="max-sm:!hidden text-[#007979]" aria-hidden="true">local_fire_department</mat-icon>
+              <mat-icon class="max-sm:!hidden text-brand" aria-hidden="true">local_fire_department</mat-icon>
               <p class="text-lg font-bold tabular-nums text-slate-900 sm:text-2xl">{{ store.streakWeeks() }}</p>
               <p class="text-[10px] text-slate-500 sm:text-xs">{{ 'Week streak' | t }}</p>
               <div class="mt-1 flex justify-center gap-0.5 sm:gap-1" aria-hidden="true">
                 @for (active of store.weekDays(); track $index) {
-                  <span class="h-1.5 w-1.5 rounded-sm sm:h-2.5 sm:w-2.5" [class]="active ? 'bg-[#007979]' : 'bg-slate-200'"></span>
+                  <span class="h-1.5 w-1.5 rounded-sm sm:h-2.5 sm:w-2.5" [class]="active ? 'bg-brand' : 'bg-slate-200'"></span>
                 }
               </div>
             </div>
             <div class="rounded-2xl border border-slate-200 bg-white p-2 text-center max-md:hidden sm:p-4">
-              <mat-icon class="max-sm:!hidden text-[#007979]" aria-hidden="true">schedule</mat-icon>
+              <mat-icon class="max-sm:!hidden text-brand" aria-hidden="true">schedule</mat-icon>
               <p class="text-lg font-bold tabular-nums text-slate-900 sm:text-2xl">{{ store.weekMinutes() }}</p>
               <p class="text-[10px] text-slate-500 sm:text-xs">{{ 'of {0} min this week' | t: [weeklyGoal] }}</p>
             </div>
             <!-- Completed and Skills earned open a list below the stats -->
             <button
               type="button"
-              class="rounded-2xl border bg-white p-2 text-center transition hover:border-[#007979]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007979] disabled:cursor-default disabled:hover:border-slate-200 sm:p-4"
+              class="rounded-2xl border bg-white p-2 text-center transition hover:border-brand/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand disabled:cursor-default disabled:hover:border-slate-200 sm:p-4"
               [style.border-color]="statPanel() === 'completed' ? '#007979' : '#e2e8f0'"
               [style.background-color]="statPanel() === 'completed' ? '#f0f9f9' : '#ffffff'"
               [attr.aria-expanded]="statPanel() === 'completed'"
@@ -421,7 +421,7 @@ const WEEKLY_GOAL_MINUTES = 60;
               [title]="'Show completed courses' | t"
               (click)="toggleStatPanel('completed')"
             >
-              <mat-icon class="max-sm:!hidden text-[#007979]" aria-hidden="true">task_alt</mat-icon>
+              <mat-icon class="max-sm:!hidden text-brand" aria-hidden="true">task_alt</mat-icon>
               <span class="block text-lg font-bold tabular-nums text-slate-900 sm:text-2xl">{{ store.completed().length }}</span>
               <span class="flex items-center justify-center text-[10px] text-slate-500 sm:text-xs">
                 {{ 'Completed' | t }}
@@ -432,7 +432,7 @@ const WEEKLY_GOAL_MINUTES = 60;
             </button>
             <button
               type="button"
-              class="rounded-2xl border bg-white p-2 text-center transition hover:border-[#007979]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007979] disabled:cursor-default disabled:hover:border-slate-200 sm:p-4"
+              class="rounded-2xl border bg-white p-2 text-center transition hover:border-brand/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand disabled:cursor-default disabled:hover:border-slate-200 sm:p-4"
               [style.border-color]="statPanel() === 'skills' ? '#007979' : '#e2e8f0'"
               [style.background-color]="statPanel() === 'skills' ? '#f0f9f9' : '#ffffff'"
               [attr.aria-expanded]="statPanel() === 'skills'"
@@ -441,7 +441,7 @@ const WEEKLY_GOAL_MINUTES = 60;
               [title]="'Show skills earned' | t"
               (click)="toggleStatPanel('skills')"
             >
-              <mat-icon class="max-sm:!hidden text-[#007979]" aria-hidden="true">military_tech</mat-icon>
+              <mat-icon class="max-sm:!hidden text-brand" aria-hidden="true">military_tech</mat-icon>
               <span class="block text-lg font-bold tabular-nums text-slate-900 sm:text-2xl">{{ store.skillsEarned() }}</span>
               <span class="flex items-center justify-center text-[10px] text-slate-500 sm:text-xs">
                 {{ 'Skills earned' | t }}
@@ -453,7 +453,7 @@ const WEEKLY_GOAL_MINUTES = 60;
             @if (quizzesAvailable()) {
               <button
                 type="button"
-                class="rounded-2xl border bg-white p-2 text-center transition hover:border-[#007979]/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007979] disabled:cursor-default disabled:hover:border-slate-200 sm:p-4"
+                class="rounded-2xl border bg-white p-2 text-center transition hover:border-brand/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand disabled:cursor-default disabled:hover:border-slate-200 sm:p-4"
                 [style.border-color]="statPanel() === 'quizzes' ? '#007979' : '#e2e8f0'"
                 [style.background-color]="statPanel() === 'quizzes' ? '#f0f9f9' : '#ffffff'"
                 [attr.aria-expanded]="statPanel() === 'quizzes'"
@@ -462,7 +462,7 @@ const WEEKLY_GOAL_MINUTES = 60;
                 [title]="'Show your quizzes' | t"
                 (click)="toggleStatPanel('quizzes')"
               >
-                <mat-icon class="max-sm:!hidden text-[#007979]" aria-hidden="true">quiz</mat-icon>
+                <mat-icon class="max-sm:!hidden text-brand" aria-hidden="true">quiz</mat-icon>
                 <span class="block text-lg font-bold tabular-nums text-slate-900 sm:text-2xl">{{ quizOverview().quizzes }}</span>
                 <span class="flex items-center justify-center text-[10px] text-slate-500 sm:text-xs">
                   {{ 'Quizzes' | t }}
@@ -478,7 +478,7 @@ const WEEKLY_GOAL_MINUTES = 60;
           </section>
 
           @if (statPanel(); as panel) {
-            <section id="stat-panel" class="mt-2 rounded-2xl border border-[#007979]/30 bg-white p-4" [attr.aria-label]="(panel === 'skills' ? 'Skills earned' : panel === 'quizzes' ? 'Quizzes' : 'Completed courses') | t">
+            <section id="stat-panel" class="mt-2 rounded-2xl border border-brand/30 bg-white p-4" [attr.aria-label]="(panel === 'skills' ? 'Skills earned' : panel === 'quizzes' ? 'Quizzes' : 'Completed courses') | t">
               <div class="mb-3 flex items-center justify-between gap-3">
                 <h2 class="font-semibold text-slate-900">
                   @if (panel === 'skills') {
@@ -491,7 +491,7 @@ const WEEKLY_GOAL_MINUTES = 60;
                 </h2>
                 <button
                   type="button"
-                  class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007979]"
+                  class="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                   [attr.aria-label]="'Close' | t"
                   (click)="statPanel.set(null)"
                 >
@@ -506,7 +506,7 @@ const WEEKLY_GOAL_MINUTES = 60;
                     <li>
                       <button
                         type="button"
-                        class="inline-flex h-8 items-center gap-1 rounded-full border px-3 text-xs font-medium text-[#00605f] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007979]"
+                        class="inline-flex h-8 items-center gap-1 rounded-full border px-3 text-xs font-medium text-brand-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                         [style.background-color]="openSkill() === skill.name ? '#ccebea' : '#f0f9f9'"
                         [style.border-color]="openSkill() === skill.name ? '#007979' : '#cfe9e8'"
                         [attr.aria-expanded]="openSkill() === skill.name"
@@ -526,7 +526,7 @@ const WEEKLY_GOAL_MINUTES = 60;
                     <ul class="mt-1 flex flex-col gap-1">
                       @for (record of detail.courses; track record.id) {
                         <li>
-                          <a [routerLink]="linkFor(record)" class="break-words text-sm font-medium text-[#007979] hover:underline [overflow-wrap:anywhere]">{{ record.courseTitle }}</a>
+                          <a [routerLink]="linkFor(record)" class="break-words text-sm font-medium text-brand hover:underline [overflow-wrap:anywhere]">{{ record.courseTitle }}</a>
                         </li>
                       }
                     </ul>
@@ -550,7 +550,7 @@ const WEEKLY_GOAL_MINUTES = 60;
                           } @else if (quiz.source === 'certification') {
                             <span class="rounded-full bg-amber-50 px-2 py-0.5 text-[10px] font-semibold text-amber-800">{{ 'Certification exam' | t }}</span>
                           } @else if (quiz.source === 'document') {
-                            <span class="rounded-full bg-teal-50 px-2 py-0.5 text-[10px] font-semibold text-[#00605f]">{{ 'My document' | t }}</span>
+                            <span class="rounded-full bg-teal-50 px-2 py-0.5 text-[10px] font-semibold text-brand-dark">{{ 'My document' | t }}</span>
                           } @else if (quiz.hasExam) {
                             <span class="rounded-full bg-slate-100 px-2 py-0.5 text-[10px] font-semibold text-slate-700">{{ 'Exam' | t }}</span>
                           }
@@ -577,21 +577,21 @@ const WEEKLY_GOAL_MINUTES = 60;
                       @if (quizPracticeLink(quiz.quizId); as link) {
                         <a
                           [routerLink]="link"
-                          class="inline-flex h-9 shrink-0 items-center gap-1 self-start rounded-lg border border-slate-200 px-3 text-sm font-semibold text-[#007979] hover:bg-teal-50 sm:self-auto"
+                          class="inline-flex h-9 shrink-0 items-center gap-1 self-start rounded-lg border border-slate-200 px-3 text-sm font-semibold text-brand hover:bg-teal-50 sm:self-auto"
                         >
                           {{ 'Practice again' | t }}<mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">arrow_forward</mat-icon>
                         </a>
                       } @else if (quiz.documentId) {
                         <a
                           [routerLink]="['/courses/documents', quiz.documentId]"
-                          class="inline-flex h-9 shrink-0 items-center gap-1 self-start rounded-lg border border-slate-200 px-3 text-sm font-semibold text-[#007979] hover:bg-teal-50 sm:self-auto"
+                          class="inline-flex h-9 shrink-0 items-center gap-1 self-start rounded-lg border border-slate-200 px-3 text-sm font-semibold text-brand hover:bg-teal-50 sm:self-auto"
                         >
                           {{ 'Open document' | t }}<mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">arrow_forward</mat-icon>
                         </a>
                       } @else if (quiz.courseId) {
                         <a
                           [routerLink]="context.basePath + '/' + quiz.courseId"
-                          class="inline-flex h-9 shrink-0 items-center gap-1 self-start rounded-lg border border-slate-200 px-3 text-sm font-semibold text-[#007979] hover:bg-teal-50 sm:self-auto"
+                          class="inline-flex h-9 shrink-0 items-center gap-1 self-start rounded-lg border border-slate-200 px-3 text-sm font-semibold text-brand hover:bg-teal-50 sm:self-auto"
                         >
                           {{ 'Open course' | t }}<mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">arrow_forward</mat-icon>
                         </a>
@@ -602,7 +602,7 @@ const WEEKLY_GOAL_MINUTES = 60;
                 @if (quizSummaries().length > quizFirstPage) {
                   <button
                     type="button"
-                    class="mt-2 text-sm font-semibold text-[#007979] hover:underline"
+                    class="mt-2 text-sm font-semibold text-brand hover:underline"
                     (click)="showAllQuizzes.set(!showAllQuizzes())"
                   >
                     {{ (showAllQuizzes() ? 'Show fewer' : 'Show all ({0})') | t: [quizSummaries().length] }}
@@ -627,7 +627,7 @@ const WEEKLY_GOAL_MINUTES = 60;
                           @if (quizPracticeLink(topic.quizId); as link) {
                             <a
                               [routerLink]="link"
-                              class="shrink-0 text-xs font-semibold text-[#007979] hover:underline"
+                              class="shrink-0 text-xs font-semibold text-brand hover:underline"
                               [attr.aria-label]="'Practice {0}' | t: [topic.topicName]"
                             >
                               {{ 'Practice' | t }}
@@ -642,7 +642,7 @@ const WEEKLY_GOAL_MINUTES = 60;
                 <ul class="grid grid-cols-1 gap-2 sm:grid-cols-2">
                   @for (record of completedSorted(); track record.id) {
                     <li>
-                      <a [routerLink]="linkFor(record)" class="flex min-w-0 items-start gap-3 rounded-xl border border-slate-200 p-2.5 transition hover:border-[#007979] hover:bg-teal-50/40">
+                      <a [routerLink]="linkFor(record)" class="flex min-w-0 items-start gap-3 rounded-xl border border-slate-200 p-2.5 transition hover:border-brand hover:bg-teal-50/40">
                         <span class="mt-0.5 h-10 w-10 shrink-0 rounded-lg" [style.background]="coverOf(record)" aria-hidden="true"></span>
                         <span class="min-w-0 flex-1">
                           <span class="block break-words text-sm font-semibold leading-snug text-slate-900 [overflow-wrap:anywhere]">{{ record.courseTitle }}</span>
@@ -652,7 +652,7 @@ const WEEKLY_GOAL_MINUTES = 60;
                           @if (record.skills.length) {
                             <span class="mt-1 flex flex-wrap gap-1">
                               @for (skill of record.skills.slice(0, 4); track skill) {
-                                <span class="rounded-full bg-teal-50 px-2 py-0.5 text-[11px] text-[#00605f]">{{ skill }}</span>
+                                <span class="rounded-full bg-teal-50 px-2 py-0.5 text-[11px] text-brand-dark">{{ skill }}</span>
                               }
                               @if (record.skills.length > 4) {
                                 <span class="px-1 text-[11px] text-slate-500">+{{ record.skills.length - 4 }}</span>
@@ -684,7 +684,7 @@ const WEEKLY_GOAL_MINUTES = 60;
                   <span class="min-w-0 flex-1">
                     <span class="block truncate font-semibold text-slate-900">{{ record.courseTitle }}</span>
                     <span class="mt-1 block h-1.5 overflow-hidden rounded-full bg-slate-200">
-                      <span class="block h-full rounded-full bg-gradient-to-r from-[#007979] to-[#2a835f]" [style.width.%]="record.percent"></span>
+                      <span class="block h-full rounded-full bg-gradient-to-r from-brand to-brand-end" [style.width.%]="record.percent"></span>
                     </span>
                     <span class="mt-1 block text-xs text-slate-500">{{ '{percent}% complete' | t: { percent: record.percent } }}</span>
                   </span>
@@ -718,7 +718,7 @@ const WEEKLY_GOAL_MINUTES = 60;
               <button
                 type="button"
                 (click)="showRemoved.set(!showRemoved())"
-                class="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-[#007979]"
+                class="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-brand"
                 [attr.aria-expanded]="showRemoved()"
               >
                 <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">{{ showRemoved() ? 'expand_less' : 'expand_more' }}</mat-icon>
@@ -733,7 +733,7 @@ const WEEKLY_GOAL_MINUTES = 60;
                         <span class="block truncate text-sm font-semibold text-slate-700">{{ record.courseTitle }}</span>
                         <span class="block text-xs text-slate-500">{{ '{percent}% complete' | t: { percent: record.percent } }}</span>
                       </span>
-                      <button type="button" (click)="restore(record)" class="h-9 rounded-lg border border-slate-300 px-3 text-xs font-semibold text-[#007979] hover:bg-teal-50">
+                      <button type="button" (click)="restore(record)" class="h-9 rounded-lg border border-slate-300 px-3 text-xs font-semibold text-brand hover:bg-teal-50">
                         {{ 'Put back' | t }}
                       </button>
                     </li>
@@ -749,7 +749,7 @@ const WEEKLY_GOAL_MINUTES = 60;
 
         <div class="mb-3 mt-8 flex items-baseline justify-between gap-3">
           <h2 class="text-lg font-semibold text-slate-900">{{ 'Recommended for you' | t }}</h2>
-          <a [routerLink]="context.basePath + '/catalog'" class="text-sm font-semibold text-[#007979] hover:underline">{{ 'See all courses' | t }}</a>
+          <a [routerLink]="context.basePath + '/catalog'" class="text-sm font-semibold text-brand hover:underline">{{ 'See all courses' | t }}</a>
         </div>
 
         @if (store.catalogLoading() && !store.catalog().length) {
@@ -770,7 +770,7 @@ const WEEKLY_GOAL_MINUTES = 60;
                   <button
                     type="button"
                     (click)="dismissRecommendation(course)"
-                    class="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-slate-600 shadow-sm transition hover:bg-white hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-[#007979]/50"
+                    class="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-slate-600 shadow-sm transition hover:bg-white hover:text-slate-900 focus:outline-none focus:ring-2 focus:ring-brand/50"
                     [attr.aria-label]="'Not interested in {0}' | t: [course.title]"
                     [title]="'Not interested' | t"
                   >
@@ -801,7 +801,7 @@ const WEEKLY_GOAL_MINUTES = 60;
             <button
               type="button"
               (click)="showDismissed.set(!showDismissed())"
-              class="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-[#007979]"
+              class="inline-flex items-center gap-1 text-sm font-semibold text-slate-600 hover:text-brand"
               [attr.aria-expanded]="showDismissed()"
             >
               <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">{{ showDismissed() ? 'expand_less' : 'expand_more' }}</mat-icon>
@@ -813,7 +813,7 @@ const WEEKLY_GOAL_MINUTES = 60;
                   <li class="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-3">
                     <span class="h-10 w-10 shrink-0 rounded-lg opacity-60" [style.background]="coverName(course.cover)" aria-hidden="true"></span>
                     <span class="min-w-0 flex-1 truncate text-sm font-semibold text-slate-700">{{ course.title }}</span>
-                    <button type="button" (click)="restoreRecommendation(course)" class="h-9 rounded-lg border border-slate-300 px-3 text-xs font-semibold text-[#007979] hover:bg-teal-50">
+                    <button type="button" (click)="restoreRecommendation(course)" class="h-9 rounded-lg border border-slate-300 px-3 text-xs font-semibold text-brand hover:bg-teal-50">
                       {{ 'Show again' | t }}
                     </button>
                   </li>

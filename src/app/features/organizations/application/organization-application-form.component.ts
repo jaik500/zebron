@@ -118,7 +118,7 @@ import { BUSINESS_TYPES } from '../../../core/country/business-types';
   class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
 >
   <!-- Full-width section header -->
-  <div class="bg-[#007979]/60 px-4 py-2 sm:px-6 sm:py-3 lg:px-8">
+  <div class="bg-brand/60 px-4 py-2 sm:px-6 sm:py-3 lg:px-8">
     <h2 class="text-lg font-semibold text-[slate-900]">
       {{ 'Organization Information' | t }}
     </h2>
@@ -212,7 +212,7 @@ import { BUSINESS_TYPES } from '../../../core/country/business-types';
   class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
 >
   <!-- Full-width section header -->
-  <div class="bg-[#007979]/60 px-4 py-2 sm:px-6 sm:py-3 lg:px-8">
+  <div class="bg-brand/60 px-4 py-2 sm:px-6 sm:py-3 lg:px-8">
     <h2 class="text-lg font-semibold text-slate-900">
                     {{ 'Primary Contact' | t }}
                   </h2>
@@ -360,7 +360,7 @@ import { BUSINESS_TYPES } from '../../../core/country/business-types';
   class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
 >
   <!-- Full-width section header -->
-  <div class="bg-[#007979]/60 px-4 py-2 sm:px-6 sm:py-3 lg:px-8">
+  <div class="bg-brand/60 px-4 py-2 sm:px-6 sm:py-3 lg:px-8">
     <h2 class="text-lg font-semibold text-slate-900">
                     {{ 'Zebron Applications' | t }}
                   </h2>
@@ -430,7 +430,7 @@ import { BUSINESS_TYPES } from '../../../core/country/business-types';
                     aria-labelledby="learning-picker-title"
                     (click)="$event.stopPropagation()"
                   >
-                    <header class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] px-5 py-4">
+                    <header class="bg-gradient-to-r from-brand via-brand-via to-brand-end px-5 py-4">
                       <h2 id="learning-picker-title" class="text-lg font-semibold text-white">{{ 'Learning' | t }}</h2>
                       <p class="text-sm text-white/85">{{ 'Choose what your organization needs.' | t }}</p>
                     </header>
@@ -439,7 +439,7 @@ import { BUSINESS_TYPES } from '../../../core/country/business-types';
                       <label class="flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition" [class.border-slate-900]="picker.courses" [class.border-slate-200]="!picker.courses">
                         <input
                           type="checkbox"
-                          class="mt-1 h-4 w-4 cursor-pointer accent-[#007979]"
+                          class="mt-1 h-4 w-4 cursor-pointer accent-brand"
                           [checked]="picker.courses"
                           (change)="setLearningCourses(!picker.courses)"
                         />
@@ -452,7 +452,7 @@ import { BUSINESS_TYPES } from '../../../core/country/business-types';
                       <label class="flex items-start gap-3 rounded-xl border p-4 transition" [class.cursor-pointer]="!picker.courses" [class.border-slate-900]="picker.testCenter" [class.border-slate-200]="!picker.testCenter">
                         <input
                           type="checkbox"
-                          class="mt-1 h-4 w-4 cursor-pointer accent-[#007979] disabled:cursor-not-allowed"
+                          class="mt-1 h-4 w-4 cursor-pointer accent-brand disabled:cursor-not-allowed"
                           [checked]="picker.testCenter"
                           [disabled]="picker.courses"
                           (change)="learningPicker.set({ courses: picker.courses, testCenter: !picker.testCenter, live: picker.live })"
@@ -461,7 +461,7 @@ import { BUSINESS_TYPES } from '../../../core/country/business-types';
                           <span class="block font-semibold text-slate-900">{{ 'Test Center' | t }}</span>
                           <span class="block text-sm text-slate-500">{{ 'Quizzes and exams for your students: question banks, practice tests, results and retakes.' | t }}</span>
                           @if (picker.courses) {
-                            <span class="mt-1 block text-xs text-[#007979]">{{ 'Included with Courses: course final exams use the Test Center.' | t }}</span>
+                            <span class="mt-1 block text-xs text-brand">{{ 'Included with Courses: course final exams use the Test Center.' | t }}</span>
                           }
                         </span>
                       </label>
@@ -469,7 +469,7 @@ import { BUSINESS_TYPES } from '../../../core/country/business-types';
                       <label class="flex cursor-pointer items-start gap-3 rounded-xl border p-4 transition" [class.border-slate-900]="picker.live" [class.border-slate-200]="!picker.live">
                         <input
                           type="checkbox"
-                          class="mt-1 h-4 w-4 cursor-pointer accent-[#007979]"
+                          class="mt-1 h-4 w-4 cursor-pointer accent-brand"
                           [checked]="picker.live"
                           (change)="learningPicker.set({ courses: picker.courses, testCenter: picker.testCenter, live: !picker.live })"
                         />

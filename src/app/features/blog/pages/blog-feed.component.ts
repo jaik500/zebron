@@ -39,11 +39,11 @@ import { BlogHeaderComponent } from '../components/blog-header.component';
               <button
                 type="button"
                 (click)="store.setTopic(topic)"
-                class="shrink-0 rounded-full border px-3 py-1 text-sm transition focus:outline-none focus:ring-2 focus:ring-[#007979]/30"
+                class="shrink-0 rounded-full border px-3 py-1 text-sm transition focus:outline-none focus:ring-2 focus:ring-brand/30"
                 [ngClass]="
                   store.topic() === topic
-                    ? 'border-[#032D42] bg-[#032D42] text-white'
-                    : 'border-slate-200 bg-white text-slate-700 hover:border-[#007979]'
+                    ? 'border-navy bg-navy text-white'
+                    : 'border-slate-200 bg-white text-slate-700 hover:border-brand'
                 "
                 [attr.aria-pressed]="store.topic() === topic"
               >
@@ -84,13 +84,13 @@ import { BlogHeaderComponent } from '../components/blog-header.component';
                   <mat-icon class="!h-10 !w-10 !text-[40px] text-slate-300" aria-hidden="true">article</mat-icon>
                   @if (store.query() || store.topic() !== 'All') {
                     <p class="mt-2 font-semibold text-slate-800">{{ 'No posts match your search.' | t }}</p>
-                    <button type="button" (click)="clearFilters()" class="mt-3 text-sm font-semibold text-[#007979] underline">
+                    <button type="button" (click)="clearFilters()" class="mt-3 text-sm font-semibold text-brand underline">
                       {{ 'Clear search and filters' | t }}
                     </button>
                   } @else {
                     <p class="mt-2 font-semibold text-slate-800">{{ 'No posts yet' | t }}</p>
                     @if (canWrite()) {
-                      <a [routerLink]="context.basePath + '/write'" class="mt-3 inline-flex rounded-lg bg-[#007979] px-4 py-2 text-sm font-semibold text-white hover:bg-[#006666]">
+                      <a [routerLink]="context.basePath + '/write'" class="mt-3 inline-flex rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-dark">
                         {{ 'Write the first post' | t }}
                       </a>
                     }
@@ -104,12 +104,12 @@ import { BlogHeaderComponent } from '../components/blog-header.component';
               <section class="rounded-xl border border-slate-200 bg-white p-4">
                 <h2 class="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">{{ 'Who can read this' | t }}</h2>
                 <p class="flex gap-2 text-sm text-slate-700">
-                  <mat-icon class="shrink-0 !h-5 !w-5 !text-[20px] text-[#007979]" aria-hidden="true">{{ meta().icon }}</mat-icon>
+                  <mat-icon class="shrink-0 !h-5 !w-5 !text-[20px] text-brand" aria-hidden="true">{{ meta().icon }}</mat-icon>
                   {{ meta().hint | t }}
                 </p>
                 @if (context.section === 'organization') {
                   <p class="mt-2 flex gap-2 text-sm text-slate-700">
-                    <mat-icon class="shrink-0 !h-5 !w-5 !text-[20px] text-[#007979]" aria-hidden="true">edit</mat-icon>
+                    <mat-icon class="shrink-0 !h-5 !w-5 !text-[20px] text-brand" aria-hidden="true">edit</mat-icon>
                     {{ 'Staff and above write posts; managers approve and publish them.' | t }}
                   </p>
                 }
@@ -120,7 +120,7 @@ import { BlogHeaderComponent } from '../components/blog-header.component';
                   <h2 class="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-500">{{ 'Latest posts' | t }}</h2>
                   <ol class="list-decimal space-y-2 pl-5 text-sm">
                     @for (post of store.mostRead(); track post.id) {
-                      <li><a [routerLink]="[context.basePath, post.id]" class="text-[#032D42] hover:text-[#007979] hover:underline">{{ post.title }}</a></li>
+                      <li><a [routerLink]="[context.basePath, post.id]" class="text-navy hover:text-brand hover:underline">{{ post.title }}</a></li>
                     }
                   </ol>
                 </section>

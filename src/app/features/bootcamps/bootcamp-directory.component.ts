@@ -63,10 +63,10 @@ interface Result {
        <main class="mt-16 min-h-screen overflow-x-clip bg-gray-50">
       <div class="sticky top-14 z-40 shadow-sm">
         <!-- Search band (the universal header shows "Bootcamps") -->
-        <header class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">
+        <header class="bg-gradient-to-r from-brand via-brand-via to-brand-end text-white">
           <div class="zb-page py-2">
             <form class="flex items-center overflow-hidden rounded-xl bg-white text-gray-900 shadow-sm" role="search" (submit)="$event.preventDefault()">
-              <label class="flex min-w-0 flex-1 items-center gap-2 px-3 focus-within:bg-[#007979]/5">
+              <label class="flex min-w-0 flex-1 items-center gap-2 px-3 focus-within:bg-brand/5">
                 <mat-icon class="shrink-0 text-gray-400" aria-hidden="true">search</mat-icon>
                 <span class="sr-only">Search bootcamps</span>
                 <input
@@ -130,7 +130,7 @@ interface Result {
 
       <div class="zb-page py-4 sm:py-5">
         <!-- Intro -->
-        <section class="overflow-hidden rounded-2xl bg-gradient-to-br from-[#032D42] to-[#035e5e] p-4 text-white shadow-sm sm:p-6">
+        <section class="overflow-hidden rounded-2xl bg-gradient-to-br from-navy to-brand-dark p-4 text-white shadow-sm sm:p-6">
           <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">Find a tech bootcamp</h1>
           <p class="mt-1 max-w-2xl text-sm text-white/80 sm:text-base">
             Short, hands-on programs that lead to tech jobs. Compare what they teach, what they cost and when the next class starts.
@@ -179,7 +179,7 @@ interface Result {
           <section aria-labelledby="bc-results" class="min-w-0">
             <h2 id="bc-results" class="sr-only">Bootcamps</h2>
             <p class="mb-3 text-sm text-gray-600" aria-live="polite">
-              <strong class="text-[#032D42]">{{ results().length }}</strong>
+              <strong class="text-navy">{{ results().length }}</strong>
               {{ results().length === 1 ? 'bootcamp' : 'bootcamps' }}{{ anyFilter() ? ' match' : '' }}
             </p>
 
@@ -188,14 +188,14 @@ interface Result {
                 <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-gray-100">
                   <mat-icon class="text-gray-500" aria-hidden="true">search_off</mat-icon>
                 </span>
-                <h3 class="mt-3 text-base font-semibold text-[#032D42]">{{ bootcamps().length ? 'No bootcamp matches all of that' : 'Bootcamps are coming soon' }}</h3>
+                <h3 class="mt-3 text-base font-semibold text-navy">{{ bootcamps().length ? 'No bootcamp matches all of that' : 'Bootcamps are coming soon' }}</h3>
                 <p class="mt-1 text-sm text-gray-600">
                   {{ bootcamps().length ? 'Try fewer filters.' : 'Meanwhile, start learning with our free courses.' }}
                 </p>
                 @if (anyFilter()) {
-                  <button type="button" (click)="clear()" class="mt-4 inline-flex min-h-11 items-center rounded-lg bg-[#007979] px-3 text-sm font-semibold text-white hover:bg-[#006666]">Clear filters</button>
+                  <button type="button" (click)="clear()" class="mt-4 inline-flex min-h-11 items-center rounded-lg bg-brand px-3 text-sm font-semibold text-white hover:bg-brand-dark">Clear filters</button>
                 } @else {
-                  <a routerLink="/courses" class="mt-4 inline-flex min-h-11 items-center rounded-lg bg-[#007979] px-3 text-sm font-semibold text-white hover:bg-[#006666]">Free courses</a>
+                  <a routerLink="/courses" class="mt-4 inline-flex min-h-11 items-center rounded-lg bg-brand px-3 text-sm font-semibold text-white hover:bg-brand-dark">Free courses</a>
                 }
               </div>
             } @else {
@@ -203,15 +203,15 @@ interface Result {
                 @for (result of visible(); track result.entry.resource.id) {
                   @let bootcamp = result.entry.resource;
                   <li>
-                    <article class="overflow-hidden rounded-2xl border bg-white shadow-sm transition hover:shadow-md {{ result.recommended ? 'border-[#007979]/40' : 'border-gray-200' }}">
+                    <article class="overflow-hidden rounded-2xl border bg-white shadow-sm transition hover:shadow-md {{ result.recommended ? 'border-brand/40' : 'border-gray-200' }}">
                       <div class="p-3 sm:p-5">
                         <div class="flex items-start gap-3">
                           <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-indigo-50 text-indigo-700">
                             <mat-icon aria-hidden="true">rocket_launch</mat-icon>
                           </span>
                           <div class="min-w-0 flex-1">
-                            <h3 class="text-base font-bold leading-6 text-[#032D42]">
-                              <a [routerLink]="['/resources', bootcamp.slug]" class="hover:text-[#007979]">{{ bootcamp.name }}</a>
+                            <h3 class="text-base font-bold leading-6 text-navy">
+                              <a [routerLink]="['/resources', bootcamp.slug]" class="hover:text-brand">{{ bootcamp.name }}</a>
                               @if (bootcamp.verified) {
                                 <mat-icon class="!h-4 !w-4 align-[-2px] !text-base text-green-600" aria-label="Verified">check_circle</mat-icon>
                               }
@@ -236,7 +236,7 @@ interface Result {
                           </div>
                           <div class="flex shrink-0 flex-col items-end gap-1">
                             @if (result.recommended) {
-                              <span class="inline-flex items-center gap-1 rounded-full bg-[#007979] px-2 py-0.5 text-[11px] font-semibold text-white">
+                              <span class="inline-flex items-center gap-1 rounded-full bg-brand px-2 py-0.5 text-[11px] font-semibold text-white">
                                 <mat-icon class="!h-3.5 !w-3.5 !text-[14px]" aria-hidden="true">verified</mat-icon>
                                 Recommended
                               </span>
@@ -250,7 +250,7 @@ interface Result {
                         @if (!result.programs.length) {
                           <p class="mt-3 line-clamp-3 text-sm leading-6 text-gray-600">{{ bootcamp.description }}</p>
                           @if (bootcamp.cost?.free || bootcamp.cost?.description) {
-                            <p class="mt-2 text-sm font-semibold {{ bootcamp.cost?.free ? 'text-green-700' : 'text-[#032D42]' }}">
+                            <p class="mt-2 text-sm font-semibold {{ bootcamp.cost?.free ? 'text-green-700' : 'text-navy' }}">
                               {{ bootcamp.cost?.free ? 'Free' : bootcamp.cost?.description }}
                             </p>
                           }
@@ -260,17 +260,17 @@ interface Result {
                               <li>
                                 <a [routerLink]="['/resources', bootcamp.slug]" fragment="programs" class="flex flex-wrap items-center gap-x-4 gap-y-1 px-3 py-2.5 hover:bg-gray-50">
                                   <span class="min-w-0 flex-1 basis-56">
-                                    <span class="block text-xs font-semibold uppercase tracking-wide text-[#007979]">{{ field(program) }}</span>
-                                    <span class="block text-sm font-semibold text-[#032D42]">
+                                    <span class="block text-xs font-semibold uppercase tracking-wide text-brand">{{ field(program) }}</span>
+                                    <span class="block text-sm font-semibold text-navy">
                                       {{ program.title }}
                                       @if (program.recommended) {
-                                        <mat-icon class="!h-4 !w-4 align-[-3px] !text-base text-[#007979]" aria-label="Recommended by Zebron">verified</mat-icon>
+                                        <mat-icon class="!h-4 !w-4 align-[-3px] !text-base text-brand" aria-label="Recommended by Zebron">verified</mat-icon>
                                       }
                                     </span>
                                     <span class="block text-sm leading-5 text-gray-600">{{ facts(program) }}</span>
                                   </span>
                                   <span class="text-right text-sm">
-                                    <span class="block font-semibold {{ cost(program) === 'Free' ? 'text-green-700' : 'text-[#032D42]' }}">{{ cost(program) }}</span>
+                                    <span class="block font-semibold {{ cost(program) === 'Free' ? 'text-green-700' : 'text-navy' }}">{{ cost(program) }}</span>
                                     <span class="block text-sm leading-5 text-gray-600">{{ next(program) }}</span>
                                   </span>
                                 </a>
@@ -283,7 +283,7 @@ interface Result {
                         }
 
                         <div class="mt-4 flex flex-wrap items-center gap-2">
-                          <a [routerLink]="['/resources', bootcamp.slug]" class="inline-flex min-h-11 items-center gap-1 rounded-lg bg-[#007979] px-3 text-sm font-semibold text-white hover:bg-[#006666]">
+                          <a [routerLink]="['/resources', bootcamp.slug]" class="inline-flex min-h-11 items-center gap-1 rounded-lg bg-brand px-3 text-sm font-semibold text-white hover:bg-brand-dark">
                             View bootcamp
                             <mat-icon class="!h-4 !w-4 !text-base" aria-hidden="true">arrow_forward</mat-icon>
                           </a>
@@ -301,7 +301,7 @@ interface Result {
               </ul>
               @if (results().length > visible().length) {
                 <div class="mt-5 text-center">
-                  <button type="button" (click)="limit.set(limit() + pageSize)" class="inline-flex min-h-11 items-center rounded-lg border border-gray-300 bg-white px-4 text-sm font-semibold text-[#032D42] hover:border-[#007979] hover:text-[#007979]">
+                  <button type="button" (click)="limit.set(limit() + pageSize)" class="inline-flex min-h-11 items-center rounded-lg border border-gray-300 bg-white px-4 text-sm font-semibold text-navy hover:border-brand hover:text-brand">
                     Show more ({{ results().length - visible().length }})
                   </button>
                 </div>
@@ -311,7 +311,7 @@ interface Result {
 
           <aside class="space-y-4">
             <section class="rounded-2xl border border-amber-200 bg-amber-50/60 p-4 sm:p-5">
-              <h2 class="flex items-center gap-2 text-base font-bold text-[#032D42]">
+              <h2 class="flex items-center gap-2 text-base font-bold text-navy">
                 <mat-icon class="!h-5 !w-5 !text-[20px] text-amber-600" aria-hidden="true">lightbulb</mat-icon>
                 Choosing a bootcamp
               </h2>
@@ -323,18 +323,18 @@ interface Result {
               </ul>
             </section>
             <nav class="rounded-2xl border border-gray-200 bg-white p-4 sm:p-5 shadow-sm" aria-label="Get ready">
-              <h2 class="text-base font-bold text-[#032D42]">Get ready for free</h2>
+              <h2 class="text-base font-bold text-navy">Get ready for free</h2>
               <ul class="mt-2 space-y-1 text-sm">
-                <li><a routerLink="/courses" class="flex items-center gap-2 rounded-lg px-2 py-2 font-medium text-[#007979] hover:bg-[#E8F4F4]"><mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">play_lesson</mat-icon>Free courses</a></li>
-                <li><a routerLink="/test-center" class="flex items-center gap-2 rounded-lg px-2 py-2 font-medium text-[#007979] hover:bg-[#E8F4F4]"><mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">quiz</mat-icon>Practice tests</a></li>
-                <li><a routerLink="/jobs" class="flex items-center gap-2 rounded-lg px-2 py-2 font-medium text-[#007979] hover:bg-[#E8F4F4]"><mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">work</mat-icon>Tech jobs</a></li>
-                <li><a routerLink="/resources" class="flex items-center gap-2 rounded-lg px-2 py-2 font-medium text-[#007979] hover:bg-[#E8F4F4]"><mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">volunteer_activism</mat-icon>Other help</a></li>
+                <li><a routerLink="/courses" class="flex items-center gap-2 rounded-lg px-2 py-2 font-medium text-brand hover:bg-brand-soft"><mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">play_lesson</mat-icon>Free courses</a></li>
+                <li><a routerLink="/test-center" class="flex items-center gap-2 rounded-lg px-2 py-2 font-medium text-brand hover:bg-brand-soft"><mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">quiz</mat-icon>Practice tests</a></li>
+                <li><a routerLink="/jobs" class="flex items-center gap-2 rounded-lg px-2 py-2 font-medium text-brand hover:bg-brand-soft"><mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">work</mat-icon>Tech jobs</a></li>
+                <li><a routerLink="/resources" class="flex items-center gap-2 rounded-lg px-2 py-2 font-medium text-brand hover:bg-brand-soft"><mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">volunteer_activism</mat-icon>Other help</a></li>
               </ul>
             </nav>
             <section class="rounded-2xl border border-gray-200 bg-white p-4 sm:p-5 text-sm text-gray-700 shadow-sm">
-              <h2 class="text-base font-bold text-[#032D42]">Run a bootcamp?</h2>
+              <h2 class="text-base font-bold text-navy">Run a bootcamp?</h2>
               <p class="mt-1">Tell us about your programs and we'll list them for free.</p>
-              <a routerLink="/contact" class="mt-2 inline-flex items-center gap-1 font-semibold text-[#007979] hover:underline">
+              <a routerLink="/contact" class="mt-2 inline-flex items-center gap-1 font-semibold text-brand hover:underline">
                 Contact us
                 <mat-icon class="!h-4 !w-4 !text-base" aria-hidden="true">arrow_forward</mat-icon>
               </a>
@@ -561,22 +561,22 @@ export class BootcampDirectoryComponent implements OnInit {
 
   protected pill(active: boolean): string {
     return (
-      'inline-flex h-8 shrink-0 items-center gap-1 whitespace-nowrap rounded-full border px-3 text-sm transition focus:outline-none focus:ring-2 focus:ring-[#007979]/40 ' +
-      (active ? 'border-[#007979] bg-[#007979]/10 font-medium text-[#007979]' : 'border-gray-300 bg-white text-gray-700 hover:border-gray-400')
+      'inline-flex h-8 shrink-0 items-center gap-1 whitespace-nowrap rounded-full border px-3 text-sm transition focus:outline-none focus:ring-2 focus:ring-brand/40 ' +
+      (active ? 'border-brand bg-brand/10 font-medium text-brand' : 'border-gray-300 bg-white text-gray-700 hover:border-gray-400')
     );
   }
 
   protected selectPill(value: string): string {
     return (
-      'h-8 shrink-0 cursor-pointer rounded-full border py-0 pl-3 pr-8 text-sm focus:outline-none focus:ring-2 focus:ring-[#007979]/40 ' +
-      (value ? 'border-[#007979] bg-[#007979]/10 font-medium text-[#007979]' : 'border-gray-300 bg-white text-gray-700 hover:border-gray-400')
+      'h-8 shrink-0 cursor-pointer rounded-full border py-0 pl-3 pr-8 text-sm focus:outline-none focus:ring-2 focus:ring-brand/40 ' +
+      (value ? 'border-brand bg-brand/10 font-medium text-brand' : 'border-gray-300 bg-white text-gray-700 hover:border-gray-400')
     );
   }
 
   protected fieldChip(active: boolean): string {
     return (
-      'inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-[#007979]/40 ' +
-      (active ? 'border-[#007979] bg-[#007979] text-white shadow-sm' : 'border-gray-200 bg-white text-gray-700 hover:border-[#007979] hover:text-[#007979]')
+      'inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-brand/40 ' +
+      (active ? 'border-brand bg-brand text-white shadow-sm' : 'border-gray-200 bg-white text-gray-700 hover:border-brand hover:text-brand')
     );
   }
 

@@ -63,7 +63,7 @@
     --ring-color-#{$family}-200: var(--color-#{$family}-200);
   }
 
-  @each $family in 'red', 'rose', 'amber', 'orange', 'emerald', 'green', 'teal', 'sky', 'blue', 'violet', 'purple' {
+  @each $family in 'red', 'rose', 'amber', 'orange', 'emerald', 'green', 'teal', 'sky', 'blue', 'violet', 'purple', 'indigo', 'cyan', 'lime', 'yellow', 'pink' {
     @each $step in 500, 600, 700, 800, 900, 950 {
       --text-color-#{$family}-#{$step}: var(--color-#{$family}-#{$step});
     }

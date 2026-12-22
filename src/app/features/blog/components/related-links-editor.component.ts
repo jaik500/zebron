@@ -47,7 +47,7 @@ import {
         <ul class="mt-3 divide-y divide-slate-100 rounded-lg border border-slate-200">
           @for (link of links(); track link.path + (link.query ?? ''); let i = $index; let last = $last) {
             <li class="flex min-w-0 items-center gap-2 px-3 py-2">
-              <mat-icon class="!h-5 !w-5 shrink-0 !text-[20px] text-[#007979]" aria-hidden="true">{{ kinds[link.kind].icon }}</mat-icon>
+              <mat-icon class="!h-5 !w-5 shrink-0 !text-[20px] text-brand" aria-hidden="true">{{ kinds[link.kind].icon }}</mat-icon>
               <span class="min-w-0 flex-1">
                 <span class="block truncate text-sm font-semibold text-slate-800">{{ link.title }}</span>
                 <span class="block truncate text-xs text-slate-500">{{ kinds[link.kind].label | t }}{{ link.note ? ' · ' + link.note : '' }}</span>
@@ -78,10 +78,10 @@ import {
           <p class="mt-4 text-xs font-semibold text-slate-600">{{ 'Suggested for this post' | t }}</p>
           <div class="mt-1.5 flex flex-wrap gap-1.5">
             @for (item of suggestions(); track item.path) {
-              <button type="button" (click)="add(item)" class="inline-flex max-w-full items-center gap-1 rounded-full border border-[#007979]/30 bg-[#e5f4f4] px-2.5 py-1 text-xs font-semibold text-[#035e5e] hover:border-[#007979]">
+              <button type="button" (click)="add(item)" class="inline-flex max-w-full items-center gap-1 rounded-full border border-brand/30 bg-brand-soft px-2.5 py-1 text-xs font-semibold text-brand-dark hover:border-brand">
                 <mat-icon class="!h-4 !w-4 shrink-0 !text-base" aria-hidden="true">add</mat-icon>
                 <span class="truncate">{{ item.title }}</span>
-                <span class="shrink-0 font-normal text-[#035e5e]/70">· {{ kinds[item.kind].label | t }}</span>
+                <span class="shrink-0 font-normal text-brand-dark/70">· {{ kinds[item.kind].label | t }}</span>
               </button>
             }
           </div>
@@ -92,7 +92,7 @@ import {
           <span class="text-xs font-semibold text-slate-600">{{ 'Find a course, certification, bootcamp or resource' | t }}</span>
           <input type="search" name="relatedSearch" [ngModel]="search()" (ngModelChange)="search.set($event)" autocomplete="off"
             [placeholder]="'Search by name or skill' | t"
-            class="mt-1 h-10 w-full rounded-lg border border-slate-200 px-3 text-sm outline-none focus:border-[#007979]" />
+            class="mt-1 h-10 w-full rounded-lg border border-slate-200 px-3 text-sm outline-none focus:border-brand" />
         </label>
         @if (search().trim().length >= 2) {
           @if (results().length) {
@@ -119,8 +119,8 @@ import {
           <span class="text-xs font-semibold text-slate-600">{{ 'Job search' | t }}</span>
           <div class="mt-1 flex gap-2">
             <input type="text" name="relatedJobs" [(ngModel)]="jobWords" maxlength="80" [placeholder]="jobPlaceholder()"
-              class="h-10 min-w-0 flex-1 rounded-lg border border-slate-200 px-3 text-sm outline-none focus:border-[#007979]" />
-            <button type="button" (click)="addJobs()" class="h-10 shrink-0 rounded-lg border border-slate-200 px-3 text-sm font-semibold text-[#007979] hover:border-[#007979]">{{ 'Add' | t }}</button>
+              class="h-10 min-w-0 flex-1 rounded-lg border border-slate-200 px-3 text-sm outline-none focus:border-brand" />
+            <button type="button" (click)="addJobs()" class="h-10 shrink-0 rounded-lg border border-slate-200 px-3 text-sm font-semibold text-brand hover:border-brand">{{ 'Add' | t }}</button>
           </div>
           <p class="mt-1 text-xs text-slate-500">{{ 'Opens the job board searching for these words, so it never shows an expired job.' | t }}</p>
         </div>
@@ -130,10 +130,10 @@ import {
           <summary class="cursor-pointer text-xs font-semibold text-slate-600">{{ 'Another Zebron page' | t }}</summary>
           <div class="mt-2 grid gap-2">
             <input type="text" name="relatedPageTitle" [(ngModel)]="pageTitle" maxlength="120" [placeholder]="'Link text, e.g. Practice tests' | t"
-              class="h-10 min-w-0 rounded-lg border border-slate-200 px-3 text-sm outline-none focus:border-[#007979]" />
+              class="h-10 min-w-0 rounded-lg border border-slate-200 px-3 text-sm outline-none focus:border-brand" />
             <input type="text" name="relatedPagePath" [(ngModel)]="pagePath" maxlength="200" placeholder="/test-center"
-              class="h-10 min-w-0 rounded-lg border border-slate-200 px-3 text-sm outline-none focus:border-[#007979]" />
-            <button type="button" (click)="addPage()" class="h-10 rounded-lg border border-slate-200 px-3 text-sm font-semibold text-[#007979] hover:border-[#007979]">{{ 'Add' | t }}</button>
+              class="h-10 min-w-0 rounded-lg border border-slate-200 px-3 text-sm outline-none focus:border-brand" />
+            <button type="button" (click)="addPage()" class="h-10 rounded-lg border border-slate-200 px-3 text-sm font-semibold text-brand hover:border-brand">{{ 'Add' | t }}</button>
           </div>
           @if (pageError()) {
             <p class="mt-1 text-xs text-red-600" role="alert">{{ pageError() | t }}</p>

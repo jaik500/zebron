@@ -4,7 +4,7 @@ Give this file to an AI assistant (or a new developer) at the start of any
 work on Zebron. It explains what Zebron is, how it is built, where things
 live, the rules every change follows, and how we work together.
 
-- **Last updated:** 17 December 2026 (guide edition 340)
+- **Last updated:** 17 December 2026 (guide edition 341)
 - **Also in the Knowledge Center** as "Zebron platform overview for the team" (support and developers), and introduced on the Internal Blog in "How Zebron works: one page for the whole team" (`scripts/seed-blog-zebron-context.mjs`).
 - **Keep it current:** when a change makes anything here wrong (a new
   application, folder, collection, function, rule or way of working), update
@@ -468,8 +468,11 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
   `always-white`, `always-navy`. Component styles: `var(--text-color-brand)`.
   Only areas in `CONVERTED_PATHS` (`core/appearance/appearance.ts`, and the
   same list in `src/index.html`) follow the choice: RondConnect, Market,
-  Companies, Services, Rewards, Notifications, Profile. Other pages are fully
-  light; older ones still have fixed colors. To convert an area:
+  Companies, Services, Rewards, Notifications, Profile, Learning (Courses, Test
+  Center, Coding Lab, documents, career paths) and the public apps (Jobs,
+  Resources, Blog, Knowledge, Support, legal pages, sign-in, ...). The home page,
+  Admin, booking and organization pages are fully light; older ones still have
+  fixed colors. To convert an area:
   `node scripts/convert-colors.mjs <folder>`, then the steps in the
   `dev-dark-mode` article (order: `docs/DARK-MODE-PLAN.md`). A converted page
   may open only converted dialogs and shared parts.

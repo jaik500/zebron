@@ -105,20 +105,20 @@ const NAV: { id: string; label: TextKey }[] = [
     <!-- mt-16: room for the fixed site header, as on other pages -->
     <div class="mt-16 overflow-x-clip bg-white">
       <!-- ======================= HERO ======================= -->
-      <section class="relative overflow-hidden bg-[#032D42] text-white">
+      <section class="relative overflow-hidden bg-navy text-white">
         <div aria-hidden="true" class="flex h-1.5">
           <span class="flex-1 bg-[#007A5E]"></span>
           <span class="flex-1 bg-[#CE1126]"></span>
           <span class="flex-1 bg-[#FCD116]"></span>
         </div>
         <div aria-hidden="true" class="pointer-events-none absolute inset-0">
-          <div class="absolute -right-24 -top-16 h-72 w-72 rounded-full border-[40px] border-[#007979]/20"></div>
-          <div class="absolute -bottom-32 -left-24 h-80 w-80 rounded-full border-[50px] border-[#007979]/10"></div>
+          <div class="absolute -right-24 -top-16 h-72 w-72 rounded-full border-[40px] border-brand/20"></div>
+          <div class="absolute -bottom-32 -left-24 h-80 w-80 rounded-full border-[50px] border-brand/10"></div>
         </div>
 
         <div class="relative mx-auto max-w-6xl px-5 py-12 sm:px-6 sm:py-16 lg:px-8">
           <div class="flex flex-wrap items-center justify-between gap-3">
-            <p class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#12BFC3]">
+            <p class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-always-white/10 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#12BFC3]">
               <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-[16px]">location_on</mat-icon>
               {{ t().eyebrow }}
             </p>
@@ -126,7 +126,7 @@ const NAV: { id: string; label: TextKey }[] = [
             <a
               href="/"
               (click)="goGlobal($event)"
-              class="inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-xs font-semibold text-white/75 transition hover:bg-white/10 hover:text-white"
+              class="inline-flex items-center gap-1.5 rounded-full px-2 py-1 text-xs font-semibold text-white/75 transition hover:bg-always-white/10 hover:text-white"
             >
               <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-[16px]">public</mat-icon>
               {{ t().globalLink }}
@@ -149,11 +149,11 @@ const NAV: { id: string; label: TextKey }[] = [
               type="search"
               autocomplete="off"
               [placeholder]="t().searchTry + ' « ' + example() + ' »'"
-              class="min-w-0 flex-1 bg-transparent py-2 text-base text-[#032D42] placeholder:text-gray-400 focus:outline-none"
+              class="min-w-0 flex-1 bg-transparent py-2 text-base text-navy placeholder:text-gray-400 focus:outline-none"
             />
             <button
               type="submit"
-              class="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-[#007979] px-4 py-2 text-sm font-bold text-white transition hover:bg-[#008989]"
+              class="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-brand px-4 py-2 text-sm font-bold text-white transition hover:bg-brand"
             >
               <span class="hidden sm:inline">{{ t().searchButton }}</span>
               <mat-icon aria-hidden="true" class="!m-0 !h-5 !w-5 !text-[18px]">arrow_forward</mat-icon>
@@ -164,7 +164,7 @@ const NAV: { id: string; label: TextKey }[] = [
             <a
               href="#explorer"
               (click)="jump($event, 'explorer')"
-              class="inline-flex items-center gap-2 rounded-xl bg-[#12BFC3] px-5 py-3 text-sm font-bold text-[#032D42] shadow-lg transition hover:bg-white"
+              class="inline-flex items-center gap-2 rounded-xl bg-[#12BFC3] px-5 py-3 text-sm font-bold text-always-navy shadow-lg transition hover:bg-always-white"
             >
               <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px]">explore</mat-icon>
               {{ t().exploreCta }}
@@ -172,7 +172,7 @@ const NAV: { id: string; label: TextKey }[] = [
             <a
               href="#entreprises"
               (click)="jump($event, 'entreprises')"
-              class="inline-flex items-center gap-2 rounded-xl border border-white/30 px-5 py-3 text-sm font-bold text-white transition hover:bg-white/10"
+              class="inline-flex items-center gap-2 rounded-xl border border-white/30 px-5 py-3 text-sm font-bold text-white transition hover:bg-always-white/10"
             >
               <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px]">storefront</mat-icon>
               {{ t().businessCta }}
@@ -195,7 +195,7 @@ const NAV: { id: string; label: TextKey }[] = [
               [href]="'#' + item.id"
               (click)="jump($event, item.id)"
               class="shrink-0 border-b-2 px-3 py-3 text-sm font-semibold transition"
-              [class]="active() === item.id ? 'border-[#007979] text-[#007979]' : 'border-transparent text-slate-600 hover:text-[#032D42]'"
+              [class]="active() === item.id ? 'border-brand text-brand' : 'border-transparent text-slate-600 hover:text-navy'"
               [attr.aria-current]="active() === item.id ? 'true' : null"
             >{{ t()[item.label] }}</a>
           }
@@ -204,8 +204,8 @@ const NAV: { id: string; label: TextKey }[] = [
 
       <!-- ======================= EXPLORER: every product line ======================= -->
       <section id="explorer" class="scroll-mt-32 mx-auto max-w-6xl px-5 py-12 sm:px-6 lg:px-8" aria-labelledby="cm-explore-title">
-        <p class="text-xs font-bold uppercase tracking-wider text-[#007979]">{{ t().exploreEyebrow }}</p>
-        <h2 id="cm-explore-title" class="mt-2 text-2xl font-black text-[#032D42] sm:text-3xl">{{ t().exploreTitle }}</h2>
+        <p class="text-xs font-bold uppercase tracking-wider text-brand">{{ t().exploreEyebrow }}</p>
+        <h2 id="cm-explore-title" class="mt-2 text-2xl font-black text-navy sm:text-3xl">{{ t().exploreTitle }}</h2>
         <p class="mt-2 max-w-2xl text-slate-600">{{ t().exploreText }}</p>
 
         <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -215,40 +215,40 @@ const NAV: { id: string; label: TextKey }[] = [
               [queryParams]="line.queryParams ?? null"
               [attr.href]="line.section ? '#' + line.section : null"
               (click)="line.section && jump($event, line.section)"
-              class="group flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-[#007979] hover:shadow-md"
+              class="group flex flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-brand hover:shadow-md"
             >
               <span class="flex items-center gap-3">
-                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#E5F4F4] text-[#007979] transition group-hover:bg-[#007979] group-hover:text-white">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand transition group-hover:bg-brand group-hover:text-white">
                   <mat-icon aria-hidden="true">{{ line.icon }}</mat-icon>
                 </span>
-                <span class="text-lg font-black leading-tight text-[#032D42]">{{ t()[line.title] }}</span>
+                <span class="text-lg font-black leading-tight text-navy">{{ t()[line.title] }}</span>
               </span>
               <span class="mt-3 text-sm leading-relaxed text-slate-600">{{ t()[line.text] }}</span>
               <span class="mt-auto flex items-end justify-between gap-2 pt-4">
                 <span class="text-sm text-slate-600">
                   @switch (line.stat) {
                     @case ('business') {
-                      <span class="font-bold text-[#032D42]">{{ t().lineBusinessStat }}</span>
+                      <span class="font-bold text-navy">{{ t().lineBusinessStat }}</span>
                     }
                     @case ('jobs') {
                       @if (discoverLoading()) {
                         {{ t().loading }}
                       } @else if (jobCount()) {
-                        <span class="text-xl font-black tabular-nums text-[#032D42]">{{ formatNumber(jobCount()) }}</span> {{ jobCount() === 1 ? t().jobUnit : t().jobsUnit }}
+                        <span class="text-xl font-black tabular-nums text-navy">{{ formatNumber(jobCount()) }}</span> {{ jobCount() === 1 ? t().jobUnit : t().jobsUnit }}
                       }
                     }
                     @case ('resources') {
                       @if (discoverLoading()) {
                         {{ t().loading }}
                       } @else if (resourceCount()) {
-                        <span class="text-xl font-black tabular-nums text-[#032D42]">{{ formatNumber(resourceCount()) }}</span> {{ t().resourcesUnit }}
+                        <span class="text-xl font-black tabular-nums text-navy">{{ formatNumber(resourceCount()) }}</span> {{ t().resourcesUnit }}
                       } @else {
                         <span class="rounded-full bg-amber-100 px-2 py-0.5 text-xs font-bold text-amber-800">{{ t().soon }} {{ t().resourcesUnit }}</span>
                       }
                     }
                   }
                 </span>
-                <span class="inline-flex shrink-0 items-center gap-1 text-sm font-bold text-[#007979]">
+                <span class="inline-flex shrink-0 items-center gap-1 text-sm font-bold text-brand">
                   {{ t().open }}
                   <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-[16px] transition-transform group-hover:translate-x-0.5">arrow_forward</mat-icon>
                 </span>
@@ -260,14 +260,14 @@ const NAV: { id: string; label: TextKey }[] = [
         <!-- Zebron Kids: the children's games (/kids, /cm/jeux). -->
         <a
           routerLink="/cm/jeux"
-          class="group mt-4 flex flex-col gap-4 rounded-2xl border-2 border-amber-200 bg-[#FFFBEF] p-5 transition hover:border-[#007979] sm:flex-row sm:items-center"
+          class="group mt-4 flex flex-col gap-4 rounded-2xl border-2 border-amber-200 bg-amber-50 p-5 transition hover:border-brand sm:flex-row sm:items-center"
         >
           <span aria-hidden="true" class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-amber-100 text-3xl">🥭</span>
           <span class="min-w-0 flex-1">
-            <span class="block text-lg font-black text-[#032D42]">{{ t().kidsTitle }}</span>
+            <span class="block text-lg font-black text-navy">{{ t().kidsTitle }}</span>
             <span class="mt-1 block text-sm leading-relaxed text-slate-600">{{ t().kidsText }}</span>
           </span>
-          <span class="inline-flex shrink-0 items-center gap-1 self-start rounded-full bg-[#007979] px-4 py-2 text-sm font-bold text-white transition group-hover:bg-[#032D42] sm:self-auto">
+          <span class="inline-flex shrink-0 items-center gap-1 self-start rounded-full bg-brand px-4 py-2 text-sm font-bold text-white transition group-hover:bg-navy sm:self-auto">
             {{ t().kidsLink }}
             <mat-icon aria-hidden="true" class="!m-0 !h-5 !w-5 !text-[18px]">arrow_forward</mat-icon>
           </span>
@@ -277,8 +277,8 @@ const NAV: { id: string; label: TextKey }[] = [
         <div class="mt-6 grid gap-4 lg:grid-cols-2">
           <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
             <div class="flex items-center justify-between gap-3">
-              <h3 class="font-black text-[#032D42]">{{ postsForCameroon() ? t().readTitleCameroon : t().readTitleLatest }}</h3>
-              <a routerLink="/blog" class="text-sm font-bold text-[#007979] hover:underline">{{ t().seeAll }}</a>
+              <h3 class="font-black text-navy">{{ postsForCameroon() ? t().readTitleCameroon : t().readTitleLatest }}</h3>
+              <a routerLink="/blog" class="text-sm font-bold text-brand hover:underline">{{ t().seeAll }}</a>
             </div>
             @if (discoverLoading()) {
               <p class="mt-3 text-sm text-slate-600">{{ t().loading }}</p>
@@ -286,7 +286,7 @@ const NAV: { id: string; label: TextKey }[] = [
               <ul class="mt-2 divide-y divide-slate-200">
                 @for (post of posts(); track post.id) {
                   <li>
-                    <a [routerLink]="['/blog', post.id]" class="flex items-center justify-between gap-3 py-2.5 text-sm font-semibold text-[#032D42] hover:text-[#007979]">
+                    <a [routerLink]="['/blog', post.id]" class="flex items-center justify-between gap-3 py-2.5 text-sm font-semibold text-navy hover:text-brand">
                       <span class="min-w-0">{{ post.title }}</span>
                       <mat-icon aria-hidden="true" class="!h-4 !w-4 shrink-0 !text-[16px] text-slate-400">chevron_right</mat-icon>
                     </a>
@@ -300,8 +300,8 @@ const NAV: { id: string; label: TextKey }[] = [
 
           <div class="rounded-2xl border border-slate-200 bg-slate-50 p-5">
             <div class="flex items-center justify-between gap-3">
-              <h3 class="font-black text-[#032D42]">{{ t().employersTitle }}</h3>
-              <a routerLink="/jobs" class="text-sm font-bold text-[#007979] hover:underline">{{ t().seeAll }}</a>
+              <h3 class="font-black text-navy">{{ t().employersTitle }}</h3>
+              <a routerLink="/jobs" class="text-sm font-bold text-brand hover:underline">{{ t().seeAll }}</a>
             </div>
             @if (discoverLoading()) {
               <p class="mt-3 text-sm text-slate-600">{{ t().loading }}</p>
@@ -309,9 +309,9 @@ const NAV: { id: string; label: TextKey }[] = [
               <!-- Each opens the employer's company page, or the job board searched for it. -->
               <div class="mt-3 flex flex-wrap gap-2">
                 @for (employer of employers(); track employer.name) {
-                  <a [routerLink]="employer.organizationId ? ['/companies', employer.organizationId] : '/jobs'" [queryParams]="employer.organizationId ? null : { q: employer.name }" class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-sm font-semibold text-[#032D42] transition hover:border-[#007979] hover:text-[#007979]">
+                  <a [routerLink]="employer.organizationId ? ['/companies', employer.organizationId] : '/jobs'" [queryParams]="employer.organizationId ? null : { q: employer.name }" class="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3 py-1 text-sm font-semibold text-navy transition hover:border-brand hover:text-brand">
                     {{ employer.name }}
-                    <span class="rounded-full bg-[#E5F4F4] px-1.5 text-xs font-bold tabular-nums text-[#007979]">{{ employer.count }}</span>
+                    <span class="rounded-full bg-brand-soft px-1.5 text-xs font-bold tabular-nums text-brand">{{ employer.count }}</span>
                   </a>
                 }
               </div>
@@ -323,15 +323,15 @@ const NAV: { id: string; label: TextKey }[] = [
       </section>
 
       <!-- ======================= ZEBRON POUR LES ENTREPRISES (one product line) ======================= -->
-      <section id="entreprises" class="scroll-mt-32 border-t border-slate-200 bg-[#E5F4F4]/50" aria-labelledby="cm-business-title">
+      <section id="entreprises" class="scroll-mt-32 border-t border-slate-200 bg-brand-soft/50" aria-labelledby="cm-business-title">
         <div class="mx-auto max-w-6xl px-5 py-12 sm:px-6 lg:px-8">
           <div class="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
             <div>
-              <p class="text-xs font-bold uppercase tracking-wider text-[#007979]">{{ t().businessEyebrow }}</p>
-              <h2 id="cm-business-title" class="mt-2 text-2xl font-black text-[#032D42] sm:text-3xl">{{ t().businessTitle }}</h2>
+              <p class="text-xs font-bold uppercase tracking-wider text-brand">{{ t().businessEyebrow }}</p>
+              <h2 id="cm-business-title" class="mt-2 text-2xl font-black text-navy sm:text-3xl">{{ t().businessTitle }}</h2>
               <p class="mt-2 max-w-2xl text-slate-600">{{ t().businessText }}</p>
             </div>
-            <a routerLink="/organizations/apply" class="inline-flex shrink-0 items-center gap-2 self-start rounded-xl bg-[#007979] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#032D42] md:self-auto">
+            <a routerLink="/organizations/apply" class="inline-flex shrink-0 items-center gap-2 self-start rounded-xl bg-brand px-5 py-3 text-sm font-bold text-white transition hover:bg-navy md:self-auto">
               {{ t().apply }}
               <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px]">arrow_forward</mat-icon>
             </a>
@@ -340,11 +340,11 @@ const NAV: { id: string; label: TextKey }[] = [
           <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             @for (app of apps; track app.title) {
               <article class="flex gap-4 rounded-2xl border border-slate-200 bg-white p-5">
-                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#007979] text-white">
+                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand text-white">
                   <mat-icon aria-hidden="true">{{ app.icon }}</mat-icon>
                 </span>
                 <div class="min-w-0">
-                  <h3 class="font-bold text-[#032D42]">{{ t()[app.title] }}</h3>
+                  <h3 class="font-bold text-navy">{{ t()[app.title] }}</h3>
                   <p class="mt-1 text-sm leading-relaxed text-slate-600">{{ t()[app.text] }}</p>
                 </div>
               </article>
@@ -360,13 +360,13 @@ const NAV: { id: string; label: TextKey }[] = [
 
           <!-- How it works -->
           <div id="comment-ca-marche" class="scroll-mt-32 mt-12">
-            <p class="text-xs font-bold uppercase tracking-wider text-[#007979]">{{ t().stepsEyebrow }}</p>
-            <h3 class="mt-2 text-xl font-black text-[#032D42] sm:text-2xl">{{ t().stepsTitle }}</h3>
+            <p class="text-xs font-bold uppercase tracking-wider text-brand">{{ t().stepsEyebrow }}</p>
+            <h3 class="mt-2 text-xl font-black text-navy sm:text-2xl">{{ t().stepsTitle }}</h3>
             <ol class="mt-6 grid gap-4 md:grid-cols-3">
               @for (step of steps; track step.title; let i = $index) {
                 <li class="rounded-2xl border border-slate-200 bg-white p-5">
-                  <span class="flex h-9 w-9 items-center justify-center rounded-full bg-[#032D42] text-sm font-black text-white">{{ i + 1 }}</span>
-                  <h4 class="mt-3 font-bold text-[#032D42]">{{ t()[step.title] }}</h4>
+                  <span class="flex h-9 w-9 items-center justify-center rounded-full bg-navy text-sm font-black text-white">{{ i + 1 }}</span>
+                  <h4 class="mt-3 font-bold text-navy">{{ t()[step.title] }}</h4>
                   <p class="mt-1 text-sm leading-relaxed text-slate-600">{{ t()[step.text] }}</p>
                 </li>
               }
@@ -376,12 +376,12 @@ const NAV: { id: string; label: TextKey }[] = [
 
           <!-- Made for Cameroon -->
           <div class="mt-12">
-            <h3 class="text-xl font-black text-[#032D42] sm:text-2xl">{{ t().madeForTitle }}</h3>
+            <h3 class="text-xl font-black text-navy sm:text-2xl">{{ t().madeForTitle }}</h3>
             <div class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
               @for (item of madeFor; track item.title) {
                 <div>
-                  <mat-icon aria-hidden="true" class="!text-[#007979]">{{ item.icon }}</mat-icon>
-                  <h4 class="mt-2 font-bold text-[#032D42]">{{ t()[item.title] }}</h4>
+                  <mat-icon aria-hidden="true" class="!text-brand">{{ item.icon }}</mat-icon>
+                  <h4 class="mt-2 font-bold text-navy">{{ t()[item.title] }}</h4>
                   <p class="mt-1 text-sm leading-relaxed text-slate-600">{{ t()[item.text] }}</p>
                 </div>
               }
@@ -392,14 +392,14 @@ const NAV: { id: string; label: TextKey }[] = [
 
       <!-- ======================= HELP AND CONTACT (global pages) ======================= -->
       <section id="aide" class="scroll-mt-32 mx-auto max-w-6xl px-5 py-12 sm:px-6 lg:px-8" aria-labelledby="cm-help-title">
-        <p class="text-xs font-bold uppercase tracking-wider text-[#007979]">{{ t().helpEyebrow }}</p>
-        <h2 id="cm-help-title" class="mt-2 text-2xl font-black text-[#032D42] sm:text-3xl">{{ t().helpTitle }}</h2>
+        <p class="text-xs font-bold uppercase tracking-wider text-brand">{{ t().helpEyebrow }}</p>
+        <h2 id="cm-help-title" class="mt-2 text-2xl font-black text-navy sm:text-3xl">{{ t().helpTitle }}</h2>
         <div class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
           @for (item of help; track item.link) {
-            <a [routerLink]="item.link" class="group flex gap-3 rounded-xl border border-slate-200 p-4 transition hover:border-[#007979] hover:bg-[#F2FAFA] lg:flex-col">
-              <mat-icon aria-hidden="true" class="shrink-0 !text-[#007979]">{{ item.icon }}</mat-icon>
+            <a [routerLink]="item.link" class="group flex gap-3 rounded-xl border border-slate-200 p-4 transition hover:border-brand hover:bg-brand-faint lg:flex-col">
+              <mat-icon aria-hidden="true" class="shrink-0 !text-brand">{{ item.icon }}</mat-icon>
               <span class="min-w-0">
-                <span class="block font-bold text-[#032D42] group-hover:text-[#007979]">{{ t()[item.title] }}</span>
+                <span class="block font-bold text-navy group-hover:text-brand">{{ t()[item.title] }}</span>
                 <span class="mt-0.5 block text-sm text-slate-600">{{ t()[item.text] }}</span>
               </span>
             </a>
@@ -408,7 +408,7 @@ const NAV: { id: string; label: TextKey }[] = [
         <a
           href="/"
           (click)="goGlobal($event)"
-          class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-[#007979] hover:underline"
+          class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-slate-600 hover:text-brand hover:underline"
         >
           <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-[16px]">public</mat-icon>
           {{ t().globalLink }}

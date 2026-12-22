@@ -127,7 +127,7 @@ type ViewBlock =
             track module.id;
             let moduleIndex = $index
           ) {
-            <p class="px-2 pb-1 pt-2 text-[12px] font-bold uppercase tracking-wide text-[#007979]">
+            <p class="px-2 pb-1 pt-2 text-[12px] font-bold uppercase tracking-wide text-brand">
               {{ 'Module {0}' | t: [moduleIndex + 1] }}
             </p>
             @for (item of module.lessons; track item.id) {
@@ -136,7 +136,7 @@ type ViewBlock =
                 class="flex items-center gap-2 rounded-lg px-1 py-1.5 text-sm"
                 [ngClass]="
                   item.id === store.lesson()?.id
-                    ? 'bg-teal-50 font-semibold text-[#007979]'
+                    ? 'bg-teal-50 font-semibold text-brand'
                     : 'text-slate-700 hover:bg-slate-50'
                 "
                 [attr.aria-current]="item.id === store.lesson()?.id ? 'page' : null"
@@ -145,7 +145,7 @@ type ViewBlock =
                   class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2"
                   [ngClass]="
                     store.completedIds().has(item.id)
-                      ? 'border-[#007979] bg-[#007979] text-white'
+                      ? 'border-brand bg-brand text-white'
                       : 'border-slate-200'
                   "
                   aria-hidden="true"
@@ -172,7 +172,7 @@ type ViewBlock =
                 <a
                   [routerLink]="coursePath()"
                   (click)="exitFocusMode()"
-                  class="hidden min-w-0 max-w-[40%] truncate font-semibold text-[#007979] hover:underline sm:block"
+                  class="hidden min-w-0 max-w-[40%] truncate font-semibold text-brand hover:underline sm:block"
                   >{{ store.course()?.title }}</a
                 >
               }
@@ -189,7 +189,7 @@ type ViewBlock =
                 <button
                   type="button"
                   (click)="toggleBookmark()"
-                  class="-my-1 inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007979]"
+                  class="-my-1 inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                   [attr.aria-pressed]="bookmarked()"
                   [attr.aria-label]="(bookmarked() ? 'Remove bookmark' : 'Bookmark this lesson') | t"
                   [title]="(bookmarked() ? 'Remove bookmark' : 'Bookmark this lesson') | t"
@@ -200,21 +200,21 @@ type ViewBlock =
                 <button
                   type="button"
                   (click)="notesOpen.set(true)"
-                  class="-my-1 inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007979]"
+                  class="-my-1 inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                   [attr.aria-label]="'My notes ({0})' | t: [annotations.annotations().length]"
                   [title]="'My notes: highlights, notes and bookmarks in this course' | t"
                 >
                   <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">sticky_note_2</mat-icon>
                   <span class="hidden md:inline">{{ 'My notes' | t }}</span>
                   @if (annotations.annotations().length) {
-                    <span class="rounded-full bg-teal-50 px-1.5 tabular-nums text-[#007979]">{{ annotations.annotations().length }}</span>
+                    <span class="rounded-full bg-teal-50 px-1.5 tabular-nums text-brand">{{ annotations.annotations().length }}</span>
                   }
                 </button>
               }
               <button
                 type="button"
                 (click)="toggleFocusMode()"
-                class="-my-1 inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007979]"
+                class="-my-1 inline-flex h-8 shrink-0 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 text-xs font-semibold text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                 [attr.aria-pressed]="focusMode()"
                 [attr.aria-label]="(focusMode() ? 'Exit full screen' : 'Full screen') | t"
                 [title]="(focusMode() ? 'Exit full screen (Esc)' : 'Full screen: hide the menus and use the whole screen') | t"
@@ -232,7 +232,7 @@ type ViewBlock =
               aria-valuemax="100"
             >
               <div
-                class="h-full rounded-full bg-gradient-to-r from-[#007979] to-[#2a835f] transition-[width] duration-500"
+                class="h-full rounded-full bg-gradient-to-r from-brand to-brand-end transition-[width] duration-500"
                 [style.width.%]="coursePercent()"
               ></div>
             </div>
@@ -251,7 +251,7 @@ type ViewBlock =
               <p class="text-slate-700">{{ (store.courseError() || store.lessonError())! | t }}</p>
               <a
                 [routerLink]="coursePath()"
-                class="mt-3 inline-block font-semibold text-[#007979] hover:underline"
+                class="mt-3 inline-block font-semibold text-brand hover:underline"
                 >{{ 'Back to the course' | t }}</a
               >
             </div>
@@ -262,7 +262,7 @@ type ViewBlock =
               [class]="focusMode() ? 'max-w-7xl' : 'max-w-5xl'"
             >
               @if (moduleTitle()) {
-                <p class="break-words px-4 text-[11px] font-bold uppercase tracking-wide text-[#007979] sm:px-6">
+                <p class="break-words px-4 text-[11px] font-bold uppercase tracking-wide text-brand sm:px-6">
                   {{ moduleTitle() }}
                 </p>
               }
@@ -280,7 +280,7 @@ type ViewBlock =
                       class="!m-0 !w-full !min-w-0 !scroll-mt-32 !overflow-hidden !rounded-none !border-0 !border-t !border-slate-200 !bg-white !shadow-none transition-colors last:!border-b [&_.mat-expansion-panel-body]:!p-0"
                       [ngClass]="
                         focusedBlock() === $index
-                          ? '!ring-2 !ring-inset !ring-[#007979]/40'
+                          ? '!ring-2 !ring-inset !ring-brand/40'
                           : ''
                       "
                       [expanded]="expandedBlocks().has($index)"
@@ -300,9 +300,9 @@ type ViewBlock =
                             class="flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full text-[11px] font-bold tabular-nums transition-colors sm:h-[22px] sm:w-[22px] sm:text-xs"
                             [ngClass]="
                               isBlockDone(block, $index)
-                                ? 'bg-[#007979] text-white'
+                                ? 'bg-brand text-white'
                                 : expandedBlocks().has($index)
-                                  ? 'bg-[#007979] text-white ring-4 ring-teal-100'
+                                  ? 'bg-brand text-white ring-4 ring-teal-100'
                                   : 'border-[1.5px] border-slate-300 bg-white text-slate-500'
                             "
                             aria-hidden="true"
@@ -317,7 +317,7 @@ type ViewBlock =
                             class="block min-w-0 flex-1 whitespace-normal break-words text-left text-base font-bold [overflow-wrap:anywhere] leading-snug sm:text-lg"
                             [ngClass]="
                               expandedBlocks().has($index)
-                                ? 'whitespace-normal break-words text-[#043b3b]'
+                                ? 'whitespace-normal break-words text-navy'
                                 : 'line-clamp-2 text-slate-800'
                             "
                           >
@@ -343,8 +343,8 @@ type ViewBlock =
                               [&_.kc-table_th:last-child]:!pr-4 [&_.kc-table_td:last-child]:!pr-4
                               sm:[&_.kc-table_th:first-child]:!pl-3 sm:[&_.kc-table_td:first-child]:!pl-3
                               sm:[&_.kc-table_th:last-child]:!pr-6 sm:[&_.kc-table_td:last-child]:!pr-6
-                              [&_h2]:mb-2 [&_h2]:mt-6 [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:leading-snug [&_h2]:text-[#00605f]
-                              [&_h3]:mb-1.5 [&_h3]:mt-5 [&_h3]:text-base [&_h3]:font-semibold [&_h3]:leading-snug [&_h3]:text-[#00605f]
+                              [&_h2]:mb-2 [&_h2]:mt-6 [&_h2]:text-lg [&_h2]:font-semibold [&_h2]:leading-snug [&_h2]:text-brand-dark
+                              [&_h3]:mb-1.5 [&_h3]:mt-5 [&_h3]:text-base [&_h3]:font-semibold [&_h3]:leading-snug [&_h3]:text-brand-dark
                               [&_p]:mb-4 [&_ul]:mb-4 [&_ul]:ml-6 [&_ul]:list-disc
                               [&_ol]:mb-4 [&_ol]:ml-6 [&_ol]:list-decimal [&_li]:my-1
                               [&_a]:text-teal-700 [&_a]:underline
@@ -366,7 +366,7 @@ type ViewBlock =
                               } @else {
                                 <div class="group relative mb-4 -ml-2 -mr-4 bg-slate-900 sm:-ml-3 sm:-mr-6">
                                   <pre class="m-0 overflow-x-auto py-3 pl-2 pr-24 text-[0.9rem] leading-6 text-slate-50 sm:pl-3"><code>{{ part.exercise.starter }}</code></pre>
-                                  <button type="button" (click)="openExample(blockIndex, partIndex)" class="absolute right-2 top-2 inline-flex h-8 items-center gap-1 rounded-md bg-[#12bfc3] px-2.5 text-xs font-bold text-[#032d42] shadow hover:bg-[#3fd3d6] sm:right-4" [attr.aria-label]="'Run this example' | t">
+                                  <button type="button" (click)="openExample(blockIndex, partIndex)" class="absolute right-2 top-2 inline-flex h-8 items-center gap-1 rounded-md bg-[#12bfc3] px-2.5 text-xs font-bold text-always-navy shadow hover:bg-[#3fd3d6] sm:right-4" [attr.aria-label]="'Run this example' | t">
                                     <mat-icon class="!h-4 !w-4 !text-[16px]" aria-hidden="true">play_arrow</mat-icon>{{ 'Run' | t }}
                                   </button>
                                 </div>
@@ -430,7 +430,7 @@ type ViewBlock =
                               [id]="'check-' + block.index"
                               class="flex items-center gap-2 text-sm font-semibold text-slate-900"
                             >
-                              <mat-icon class="text-[#007979]" aria-hidden="true">quiz</mat-icon>
+                              <mat-icon class="text-brand" aria-hidden="true">quiz</mat-icon>
                               {{ 'Quick check' | t }}
                             </h2>
 
@@ -458,7 +458,7 @@ type ViewBlock =
                                     ) {
                                       <button
                                         type="button"
-                                        class="min-h-12 w-full min-w-0 whitespace-normal break-words rounded-xl border px-3 py-3 text-left text-sm leading-6 transition [overflow-wrap:anywhere] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007979] focus-visible:ring-offset-2"
+                                        class="min-h-12 w-full min-w-0 whitespace-normal break-words rounded-xl border px-3 py-3 text-left text-sm leading-6 transition [overflow-wrap:anywhere] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
                                         [ngClass]="
                                           optionClass(
                                             checkAnswerKey(block.index, questionIndex),
@@ -498,7 +498,7 @@ type ViewBlock =
                                         selected()[checkAnswerKey(block.index, questionIndex)] ===
                                         question.answer
                                       ) {
-                                        <p class="text-[#007979]">
+                                        <p class="text-brand">
                                           <strong>{{ 'Correct.' | t }}</strong>
                                           {{ question.explanation }}
                                         </p>
@@ -527,7 +527,7 @@ type ViewBlock =
                 @if (store.previousLesson(); as previous) {
                   <a
                     [routerLink]="[coursePath(), 'lessons', previous.id]"
-                    class="inline-flex h-11 w-full items-center justify-center gap-1 rounded-xl border border-slate-200 px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007979] sm:w-auto"
+                    class="inline-flex h-11 w-full items-center justify-center gap-1 rounded-xl border border-slate-200 px-4 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand sm:w-auto"
                   >
                     <mat-icon aria-hidden="true">arrow_back</mat-icon>{{ 'Previous' | t }}
                   </a>
@@ -537,7 +537,7 @@ type ViewBlock =
 
                 <button
                   type="button"
-                  class="cursor-pointer inline-flex h-11 w-full max-w-full items-center justify-center gap-2 rounded-xl bg-[#007979] px-5 font-semibold text-white shadow-sm transition hover:bg-[#006666] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007979] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+                  class="cursor-pointer inline-flex h-11 w-full max-w-full items-center justify-center gap-2 rounded-xl bg-brand px-5 font-semibold text-white shadow-sm transition hover:bg-brand-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
                   [disabled]="!canContinue() || store.saving()"
                   (click)="complete()"
                 >
@@ -1126,13 +1126,13 @@ export class LessonPlayerComponent {
 
     if (chosen === option) {
       return option === answer
-        ? 'border-[#007979] bg-teal-50 font-semibold text-[#00605f]'
+        ? 'border-brand bg-teal-50 font-semibold text-brand-dark'
         : 'border-rose-300 bg-rose-50 text-rose-800';
     }
 
     return chosen === answer
       ? 'border-slate-200 text-slate-400'
-      : 'border-slate-200 bg-white text-slate-800 hover:border-[#007979] hover:bg-teal-50/50';
+      : 'border-slate-200 bg-white text-slate-800 hover:border-brand hover:bg-teal-50/50';
   }
 
   protected async complete(): Promise<void> {

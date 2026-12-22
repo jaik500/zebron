@@ -80,7 +80,7 @@ function normalize(value: string): string {
           </div>
           <a
             [routerLink]="context.basePath + '/manage/new'"
-            class="inline-flex h-10 items-center gap-1 rounded-lg bg-[#007979] px-4 text-sm font-semibold text-white hover:bg-[#006666]"
+            class="inline-flex h-10 items-center gap-1 rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark"
           >
             <mat-icon aria-hidden="true">add</mat-icon>{{ 'New course' | t }}
           </a>
@@ -88,7 +88,7 @@ function normalize(value: string): string {
 
         @if (context.organizationId) {
           <section class="mb-4 flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200 bg-white p-4" aria-labelledby="zebron-courses-title">
-            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-[#007979]" aria-hidden="true">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-brand" aria-hidden="true">
               <mat-icon>library_add_check</mat-icon>
             </span>
             <div class="min-w-0 flex-1">
@@ -107,7 +107,7 @@ function normalize(value: string): string {
               <button
                 type="button"
                 (click)="openZebronCourses()"
-                class="inline-flex h-10 items-center gap-1.5 rounded-lg border border-[#007979] px-4 text-sm font-semibold text-[#007979] hover:bg-teal-50"
+                class="inline-flex h-10 items-center gap-1.5 rounded-lg border border-brand px-4 text-sm font-semibold text-brand hover:bg-teal-50"
               >
                 <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">checklist</mat-icon>
                 {{ 'Choose Zebron courses' | t }}
@@ -129,7 +129,7 @@ function normalize(value: string): string {
           @if (selectedProgram(); as program) {
             @if (canPublish()) {
               <section class="mb-4 flex flex-wrap items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3" [attr.aria-label]="'Program actions' | t">
-                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-[#007979]" aria-hidden="true"><mat-icon>route</mat-icon></span>
+                <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-brand" aria-hidden="true"><mat-icon>route</mat-icon></span>
                 <div class="min-w-0 flex-1">
                   <p class="break-words font-semibold text-slate-900">{{ program.name }}</p>
                   <p class="text-xs text-slate-500">{{ '{0} courses · {1} published · {2} retired' | t: [program.courses.length, program.published, program.archived] }}</p>
@@ -155,7 +155,7 @@ function normalize(value: string): string {
           @if (filtering()) {
             <p class="mb-2 text-xs text-slate-500" role="status" aria-live="polite">
               {{ '{0} of {1} courses' | t: [shownCourses().length, courses().length] }}
-              · <button type="button" (click)="clearSearch()" class="font-semibold text-[#007979] underline">{{ 'Clear' | t }}</button>
+              · <button type="button" (click)="clearSearch()" class="font-semibold text-brand underline">{{ 'Clear' | t }}</button>
             </p>
           }
         }
@@ -180,7 +180,7 @@ function normalize(value: string): string {
                   <li>
                     <a
                       [routerLink]="[context.basePath, 'manage', course.id]"
-                      class="flex items-center gap-3 rounded-xl border border-amber-200 bg-white p-3 transition hover:border-[#007979] hover:shadow-sm"
+                      class="flex items-center gap-3 rounded-xl border border-amber-200 bg-white p-3 transition hover:border-brand hover:shadow-sm"
                     >
                       <span class="h-10 w-10 shrink-0 rounded-lg" [style.background]="cover(course)" aria-hidden="true"></span>
                       <span class="min-w-0 flex-1">
@@ -192,7 +192,7 @@ function normalize(value: string): string {
                           }
                         </span>
                       </span>
-                      <span class="shrink-0 text-sm font-semibold text-[#007979]">{{ 'Review' | t }}</span>
+                      <span class="shrink-0 text-sm font-semibold text-brand">{{ 'Review' | t }}</span>
                     </a>
                   </li>
                 }
@@ -212,7 +212,7 @@ function normalize(value: string): string {
               <li class="flex items-stretch gap-2">
                 <a
                   [routerLink]="[context.basePath, 'manage', course.id]"
-                  class="flex min-w-0 flex-1 items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3 transition hover:border-[#007979] hover:shadow-sm"
+                  class="flex min-w-0 flex-1 items-center gap-3 rounded-2xl border border-slate-200 bg-white p-3 transition hover:border-brand hover:shadow-sm"
                 >
                   <span class="hidden h-14 w-14 shrink-0 rounded-xl sm:block" [style.background]="cover(course)" aria-hidden="true"></span>
                   <span class="min-w-0 flex-1">
@@ -245,7 +245,7 @@ function normalize(value: string): string {
                 <!-- Actions: one ⋮ menu beside the card (edit, duplicate, assign, share link, delete) -->
                 <button
                   type="button"
-                  class="inline-flex w-11 shrink-0 items-center justify-center rounded-2xl border border-slate-200 bg-white text-slate-600 transition hover:border-[#007979] hover:bg-teal-50 hover:text-[#007979] disabled:opacity-50 sm:w-12"
+                  class="inline-flex w-11 shrink-0 items-center justify-center rounded-2xl border border-slate-200 bg-white text-slate-600 transition hover:border-brand hover:bg-teal-50 hover:text-brand disabled:opacity-50 sm:w-12"
                   [matMenuTriggerFor]="courseMenu"
                   [disabled]="deletingId() === course.id || duplicatingId() === course.id"
                   [attr.aria-label]="'Actions for {0}' | t: [course.title]"
@@ -286,13 +286,13 @@ function normalize(value: string): string {
             } @empty {
               <li class="rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-center text-sm text-slate-600">
                 {{ 'No courses match your search.' | t }}
-                <button type="button" (click)="clearSearch()" class="ml-1 font-semibold text-[#007979] underline">{{ 'Clear search' | t }}</button>
+                <button type="button" (click)="clearSearch()" class="ml-1 font-semibold text-brand underline">{{ 'Clear search' | t }}</button>
               </li>
             }
           </ul>
         } @else {
           <div class="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
-            <mat-icon class="!h-10 !w-10 !text-[40px] text-[#007979]" aria-hidden="true">edit_note</mat-icon>
+            <mat-icon class="!h-10 !w-10 !text-[40px] text-brand" aria-hidden="true">edit_note</mat-icon>
             <p class="mt-2 font-semibold text-slate-900">{{ 'No courses yet' | t }}</p>
             <p class="mt-1 text-sm text-slate-600">{{ 'Create your first course: add modules and lessons, then publish when it is ready.' | t }}</p>
           </div>
@@ -384,7 +384,7 @@ function normalize(value: string): string {
                 <p>{{ 'Certifications that use these courses: {0}.' | t: [certificationNames()] }}</p>
                 @if (action.kind === 'retire') {
                   <label class="mt-1.5 flex items-center gap-2 font-semibold">
-                    <input type="checkbox" class="h-4 w-4 accent-[#007979]" [checked]="alsoRetireCertifications()" (change)="alsoRetireCertifications.set($any($event.target).checked)" />
+                    <input type="checkbox" class="h-4 w-4 accent-brand" [checked]="alsoRetireCertifications()" (change)="alsoRetireCertifications.set($any($event.target).checked)" />
                     {{ 'Also retire these certifications' | t }}
                   </label>
                 } @else {
@@ -447,12 +447,12 @@ function normalize(value: string): string {
           (click)="$event.stopPropagation()"
           (keydown.escape)="closeZebronCourses()"
         >
-          <header class="flex shrink-0 items-center justify-between gap-3 bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] px-5 py-3">
+          <header class="flex shrink-0 items-center justify-between gap-3 bg-gradient-to-r from-brand via-brand-via to-brand-end px-5 py-3">
             <div class="min-w-0">
               <h2 id="zebron-dialog-title" class="truncate text-lg font-semibold text-white">{{ 'Zebron courses for your members' | t }}</h2>
               <p class="truncate text-xs text-white/85">{{ 'Ticked courses appear on your organization\u0027s Courses pages.' | t }}</p>
             </div>
-            <button type="button" (click)="closeZebronCourses()" class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/90 hover:bg-white/15" [attr.aria-label]="'Close' | t">
+            <button type="button" (click)="closeZebronCourses()" class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/90 hover:bg-always-white/15" [attr.aria-label]="'Close' | t">
               <mat-icon>close</mat-icon>
             </button>
           </header>
@@ -485,7 +485,7 @@ function normalize(value: string): string {
                     <label class="flex cursor-pointer items-center gap-3 px-3 py-2 hover:bg-slate-50">
                       <input
                         type="checkbox"
-                        class="h-4 w-4 shrink-0 accent-[#007979]"
+                        class="h-4 w-4 shrink-0 accent-brand"
                         [checked]="zebronSelection().has(course.id)"
                         (change)="toggleZebron(course.id)"
                       />
@@ -519,7 +519,7 @@ function normalize(value: string): string {
                 type="button"
                 (click)="saveZebronCourses()"
                 [disabled]="zebronSaving() || zebronLoading()"
-                class="h-10 rounded-lg bg-[#007979] px-4 text-sm font-semibold text-white hover:bg-[#006666] disabled:cursor-not-allowed disabled:opacity-50"
+                class="h-10 rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-50"
               >
                 {{ (zebronSaving() ? 'Saving…' : 'Save') | t }}
               </button>
@@ -539,12 +539,12 @@ function normalize(value: string): string {
           aria-labelledby="assign-title"
           (click)="$event.stopPropagation()"
         >
-          <header class="flex shrink-0 items-center justify-between gap-3 bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] px-5 py-3">
+          <header class="flex shrink-0 items-center justify-between gap-3 bg-gradient-to-r from-brand via-brand-via to-brand-end px-5 py-3">
             <div class="min-w-0">
               <h2 id="assign-title" class="truncate text-lg font-semibold text-white">{{ 'Assign course' | t }}</h2>
               <p class="truncate text-xs text-white/85">{{ course.title }}</p>
             </div>
-            <button type="button" (click)="closeAssign()" class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/90 hover:bg-white/15" [attr.aria-label]="'Close' | t">
+            <button type="button" (click)="closeAssign()" class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/90 hover:bg-always-white/15" [attr.aria-label]="'Close' | t">
               <mat-icon>close</mat-icon>
             </button>
           </header>
@@ -583,7 +583,7 @@ function normalize(value: string): string {
               </label>
 
               <label class="flex items-center gap-2 self-end pb-2 text-sm text-slate-700">
-                <input type="checkbox" class="h-4 w-4 accent-[#007979]" [checked]="assignRequired()" (change)="assignRequired.set($any($event.target).checked)" />
+                <input type="checkbox" class="h-4 w-4 accent-brand" [checked]="assignRequired()" (change)="assignRequired.set($any($event.target).checked)" />
                 {{ 'Required' | t }}
               </label>
 
@@ -629,7 +629,7 @@ function normalize(value: string): string {
                       <label class="flex cursor-pointer items-center gap-3 px-3 py-2 hover:bg-slate-50">
                         <input
                           type="checkbox"
-                          class="h-4 w-4 accent-[#007979]"
+                          class="h-4 w-4 accent-brand"
                           [checked]="selectedPeople().has(person.userId)"
                           (change)="togglePerson(person.userId)"
                         />
@@ -694,7 +694,7 @@ function normalize(value: string): string {
               type="button"
               (click)="saveAssign(course)"
               [disabled]="assignSaving() || !selectedPeople().size"
-              class="h-10 rounded-lg bg-[#007979] px-4 text-sm font-semibold text-white hover:bg-[#006666] disabled:cursor-not-allowed disabled:opacity-50"
+              class="h-10 rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-50"
             >
               {{ (assignSaving() ? 'Assigning…' : 'Assign to {0}') | t: [selectedPeople().size] }}
             </button>

@@ -1,8 +1,9 @@
 # Dark mode and personal colour: plan
 
 - **Status:** agreed by the owner on 16 December 2026 ("Yes, include them").
-  Steps 1 and 1b are released (ZEB-PLT-RN-060). Steps 2 to 5 are not started.
-- **Date:** 16 December 2026, updated 17 December 2026
+  Steps 1 and 1b are released (ZEB-PLT-RN-060). Steps 2 and 3 are
+  built (21 December 2026). Steps 4 and 5 are not started.
+- **Date:** 16 December 2026, updated 21 December 2026
 - **Built on:** branch `chat-translation` (`cca42f2`)
 
 ## What people get

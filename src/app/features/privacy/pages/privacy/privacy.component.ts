@@ -27,13 +27,13 @@ import { MatIconModule } from '@angular/material/icon';
         >
           <div class="flex items-center gap-3">
             <div
-              class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#E5F4F4]"
+              class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-soft"
             >
-              <mat-icon aria-hidden="true" class="!text-[#007979]"> privacy_tip </mat-icon>
+              <mat-icon aria-hidden="true" class="!text-brand"> privacy_tip </mat-icon>
             </div>
 
             <div class="min-w-0">
-              <h1 class="text-xl font-bold leading-tight tracking-tight text-[#032D42] sm:text-2xl">
+              <h1 class="text-xl font-bold leading-tight tracking-tight text-navy sm:text-2xl">
                 Privacy Policy
               </h1>
 
@@ -45,7 +45,7 @@ import { MatIconModule } from '@angular/material/icon';
             class="mt-4 grid gap-x-8 gap-y-4 text-sm leading-6 text-gray-600 md:grid-cols-2"
           >
             <section>
-              <h2 class="text-[15px] font-semibold text-[#032D42]">1. Overview</h2>
+              <h2 class="text-[15px] font-semibold text-navy">1. Overview</h2>
 
               <p class="mt-1">
                 Zebron is committed to respecting your privacy. This Privacy Policy explains the
@@ -55,7 +55,7 @@ import { MatIconModule } from '@angular/material/icon';
             </section>
 
             <section>
-              <h2 class="text-[15px] font-semibold text-[#032D42]">2. Information You Provide</h2>
+              <h2 class="text-[15px] font-semibold text-navy">2. Information You Provide</h2>
 
               <p class="mt-1">
                 Depending on how you use Zebron, you may provide information such as your name,
@@ -71,7 +71,7 @@ import { MatIconModule } from '@angular/material/icon';
             </section>
 
             <section>
-              <h2 class="text-[15px] font-semibold text-[#032D42]">3. Information Collected Automatically</h2>
+              <h2 class="text-[15px] font-semibold text-navy">3. Information Collected Automatically</h2>
 
               <p class="mt-1">
                 Zebron may collect technical information associated with your use of the platform,
@@ -84,14 +84,14 @@ import { MatIconModule } from '@angular/material/icon';
                 show the jobs and blog posts for your country. The lookup happens on our server with
                 a country list we keep ourselves; your IP address is not stored or sent anywhere for
                 it. The list is
-                <a href="https://db-ip.com" target="_blank" rel="noopener noreferrer" class="text-[#007979] underline">IP Geolocation by DB-IP</a>
+                <a href="https://db-ip.com" target="_blank" rel="noopener noreferrer" class="text-brand underline">IP Geolocation by DB-IP</a>
                 (licensed under
-                <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" class="text-[#007979] underline">CC BY 4.0</a>).
+                <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" class="text-brand underline">CC BY 4.0</a>).
               </p>
             </section>
 
             <section>
-              <h2 class="text-[15px] font-semibold text-[#032D42]">4. How Information Is Used</h2>
+              <h2 class="text-[15px] font-semibold text-navy">4. How Information Is Used</h2>
 
               <p class="mt-1">
                 Information may be used to provide and improve Zebron services, operate user
@@ -101,7 +101,7 @@ import { MatIconModule } from '@angular/material/icon';
             </section>
 
             <section>
-              <h2 class="text-[15px] font-semibold text-[#032D42]">5. Third-Party Services</h2>
+              <h2 class="text-[15px] font-semibold text-navy">5. Third-Party Services</h2>
 
               <p class="mt-1">
                 Zebron may rely on third-party services to provide functionality such as
@@ -111,7 +111,7 @@ import { MatIconModule } from '@angular/material/icon';
             </section>
 
             <section>
-              <h2 class="text-[15px] font-semibold text-[#032D42]">6. External Websites</h2>
+              <h2 class="text-[15px] font-semibold text-navy">6. External Websites</h2>
 
               <p class="mt-1">
                 Zebron contains links to websites operated by third parties. Zebron does not control
@@ -121,7 +121,7 @@ import { MatIconModule } from '@angular/material/icon';
             </section>
 
             <section>
-              <h2 class="text-[15px] font-semibold text-[#032D42]">7. Data Security</h2>
+              <h2 class="text-[15px] font-semibold text-navy">7. Data Security</h2>
 
               <p class="mt-1">
                 We take reasonable measures designed to protect information used by the platform.
@@ -130,7 +130,7 @@ import { MatIconModule } from '@angular/material/icon';
             </section>
 
             <section>
-              <h2 class="text-[15px] font-semibold text-[#032D42]">8. Your Choices</h2>
+              <h2 class="text-[15px] font-semibold text-navy">8. Your Choices</h2>
 
               <p class="mt-1">
                 If you have questions about information associated with your use of Zebron or would
@@ -139,7 +139,7 @@ import { MatIconModule } from '@angular/material/icon';
             </section>
 
             <section>
-              <h2 class="text-[15px] font-semibold text-[#032D42]">9. Changes to This Policy</h2>
+              <h2 class="text-[15px] font-semibold text-navy">9. Changes to This Policy</h2>
 
               <p class="mt-1">
                 This Privacy Policy may be updated as Zebron evolves. When changes are made, the
@@ -148,13 +148,13 @@ import { MatIconModule } from '@angular/material/icon';
             </section>
 
             <section>
-              <h2 class="text-[15px] font-semibold text-[#032D42]">10. Contact</h2>
+              <h2 class="text-[15px] font-semibold text-navy">10. Contact</h2>
 
               <p class="mt-1">
                 Questions about this Privacy Policy can be submitted through our
                 <a
                   routerLink="/contact"
-                  class="font-semibold text-[#007979]
+                  class="font-semibold text-brand
                          hover:underline"
                 >
                   contact page </a

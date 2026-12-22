@@ -47,7 +47,7 @@ interface ProgramDraft extends Omit<BootcampProgram, 'skills' | 'certifications'
           <h3 class="text-base font-semibold text-gray-900">Programs ({{ programs().length }})</h3>
           <p class="mt-1 text-sm text-gray-500">Courses of study this bootcamp offers, with start dates and Zebron's take. Shown on its page.</p>
         </div>
-          <button type="button" (click)="addProgram()" class="ml-auto inline-flex h-9 items-center gap-1 rounded-lg border border-[#007979] px-3 text-sm font-semibold text-[#007979] hover:bg-[#007979]/10">
+          <button type="button" (click)="addProgram()" class="ml-auto inline-flex h-9 items-center gap-1 rounded-lg border border-brand px-3 text-sm font-semibold text-brand hover:bg-brand/10">
             <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">add</mat-icon>
             Add program
           </button>
@@ -64,9 +64,9 @@ interface ProgramDraft extends Omit<BootcampProgram, 'skills' | 'certifications'
             <div class="flex items-center gap-2 border-b border-gray-100 px-4 py-2.5 sm:px-5">
               <button type="button" (click)="toggleProgram(index)" class="flex min-w-0 flex-1 items-center gap-1 text-left">
                 <mat-icon class="!h-5 !w-5 !text-[20px] text-gray-500" aria-hidden="true">{{ openProgram() === index ? 'expand_less' : 'expand_more' }}</mat-icon>
-                <span class="truncate text-sm font-semibold text-[#032D42]">{{ program.title || 'New program' }}</span>
+                <span class="truncate text-sm font-semibold text-navy">{{ program.title || 'New program' }}</span>
                 @if (program.recommended) {
-                  <span class="ml-1 shrink-0 rounded-full bg-[#007979]/10 px-1.5 py-px text-[11px] font-semibold text-[#007979]">Recommended</span>
+                  <span class="ml-1 shrink-0 rounded-full bg-brand/10 px-1.5 py-px text-[11px] font-semibold text-brand">Recommended</span>
                 }
               </button>
               @if (program.id && stats().has(program.id)) {
@@ -212,16 +212,16 @@ interface ProgramDraft extends Omit<BootcampProgram, 'skills' | 'certifications'
                       </button>
                     </div>
                   }
-                  <button type="button" (click)="program.starts.push({ date: '', deadline: '' })" class="inline-flex h-8 items-center gap-1 rounded-lg px-2 text-sm font-medium text-[#007979] hover:bg-[#007979]/10">
+                  <button type="button" (click)="program.starts.push({ date: '', deadline: '' })" class="inline-flex h-8 items-center gap-1 rounded-lg px-2 text-sm font-medium text-brand hover:bg-brand/10">
                     <mat-icon class="!h-4 !w-4 !text-base" aria-hidden="true">add</mat-icon>
                     Add a start date
                   </button>
                 </fieldset>
 
                 <!-- Zebron's take -->
-                <div class="rounded-lg border border-[#007979]/25 bg-[#007979]/5 p-3">
+                <div class="rounded-lg border border-brand/25 bg-brand/5 p-3">
                   <mat-checkbox [name]="'rec' + index" [(ngModel)]="program.recommended">
-                    <span class="text-sm font-semibold text-[#032D42]">Recommended by Zebron</span>
+                    <span class="text-sm font-semibold text-navy">Recommended by Zebron</span>
                   </mat-checkbox>
                   <mat-form-field appearance="outline" class="zb-field mt-2">
                     <mat-label>Zebron's take (shown on the program page)</mat-label>

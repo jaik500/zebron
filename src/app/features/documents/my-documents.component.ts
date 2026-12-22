@@ -69,7 +69,7 @@ const FORMAT_COLORS: Record<string, { background: string; color: string }> = {
           </div>
           <button
             type="button"
-            class="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-[#007979] px-4 font-semibold text-white hover:bg-[#006666] disabled:opacity-50"
+            class="inline-flex h-11 shrink-0 items-center justify-center gap-2 rounded-lg bg-brand px-4 font-semibold text-white hover:bg-brand-dark disabled:opacity-50"
             [disabled]="!service.loaded() || !offline.online()"
             (click)="fileInput.click()"
           >
@@ -82,7 +82,7 @@ const FORMAT_COLORS: Record<string, { background: string; color: string }> = {
           <div class="mt-4 flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900" role="status">
             <mat-icon class="shrink-0 text-amber-700" aria-hidden="true">cloud_off</mat-icon>
             <span>{{ 'You are offline. Documents kept on this device can still be read; adding, renaming and deleting need a connection.' | t }}</span>
-            <button type="button" class="-my-1 -mr-1 ml-auto flex h-8 w-8 shrink-0 items-center justify-center rounded-full hover:bg-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007979]" [attr.aria-label]="'Close' | t" [title]="'Close' | t" (click)="offlineNoticeClosed.set(true)">
+            <button type="button" class="-my-1 -mr-1 ml-auto flex h-8 w-8 shrink-0 items-center justify-center rounded-full hover:bg-amber-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand" [attr.aria-label]="'Close' | t" [title]="'Close' | t" (click)="offlineNoticeClosed.set(true)">
               <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">close</mat-icon>
             </button>
           </div>
@@ -127,7 +127,7 @@ const FORMAT_COLORS: Record<string, { background: string; color: string }> = {
                       {{ row.message | t }}
                     }
                     @if (row.status !== 'uploading') {
-                      <button type="button" class="-my-1 -mr-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007979]" [attr.aria-label]="'Close' | t" [title]="'Close' | t" (click)="dismissUpload(row.key)">
+                      <button type="button" class="-my-1 -mr-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand" [attr.aria-label]="'Close' | t" [title]="'Close' | t" (click)="dismissUpload(row.key)">
                         <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">close</mat-icon>
                       </button>
                     }
@@ -135,7 +135,7 @@ const FORMAT_COLORS: Record<string, { background: string; color: string }> = {
                 </div>
                 @if (row.status === 'uploading') {
                   <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-100" role="progressbar" [attr.aria-valuenow]="row.percent" aria-valuemin="0" aria-valuemax="100" [attr.aria-label]="'Uploading {0}' | t: [row.name]">
-                    <div class="h-full bg-[#007979] transition-[width]" [style.width.%]="row.percent"></div>
+                    <div class="h-full bg-brand transition-[width]" [style.width.%]="row.percent"></div>
                   </div>
                 }
               </li>
@@ -146,7 +146,7 @@ const FORMAT_COLORS: Record<string, { background: string; color: string }> = {
         @if (loadError()) {
           <div class="mt-6 flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 p-4 text-sm text-rose-800" role="alert">
             <span>{{ loadError() | t }}</span>
-            <button type="button" class="-my-1 -mr-1 ml-auto flex h-8 w-8 shrink-0 items-center justify-center rounded-full hover:bg-rose-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007979]" [attr.aria-label]="'Close' | t" [title]="'Close' | t" (click)="loadError.set('')">
+            <button type="button" class="-my-1 -mr-1 ml-auto flex h-8 w-8 shrink-0 items-center justify-center rounded-full hover:bg-rose-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand" [attr.aria-label]="'Close' | t" [title]="'Close' | t" (click)="loadError.set('')">
               <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">close</mat-icon>
             </button>
           </div>
@@ -176,25 +176,25 @@ const FORMAT_COLORS: Record<string, { background: string; color: string }> = {
                     <form class="flex items-center gap-2" (submit)="saveRename($event, item)">
                       <input
                         #renameInput
-                        class="h-9 min-w-0 flex-1 rounded-lg border border-slate-300 px-2 text-sm focus:border-[#007979] focus:outline-none"
+                        class="h-9 min-w-0 flex-1 rounded-lg border border-slate-300 px-2 text-sm focus:border-brand focus:outline-none"
                         maxlength="200"
                         [value]="item.title"
                         [attr.aria-label]="'Document name' | t"
                         (keydown.escape)="renaming.set(null)"
                       />
-                      <button type="submit" class="h-9 rounded-lg bg-[#007979] px-3 text-sm font-semibold text-white">{{ 'Save' | t }}</button>
+                      <button type="submit" class="h-9 rounded-lg bg-brand px-3 text-sm font-semibold text-white">{{ 'Save' | t }}</button>
                     </form>
                   } @else {
                     <a
                       [routerLink]="['/courses/documents', item.id]"
-                      class="block break-words font-semibold leading-snug text-slate-900 hover:text-[#007979] [overflow-wrap:anywhere]"
+                      class="block break-words font-semibold leading-snug text-slate-900 hover:text-brand [overflow-wrap:anywhere]"
                     >
                       {{ item.title }}
                     </a>
                   }
                   <p class="mt-0.5 text-xs text-slate-500">
                     @if (offline.isKept(item.id)) {
-                      <span class="mr-1 inline-flex items-center gap-0.5 font-semibold text-[#007979]">
+                      <span class="mr-1 inline-flex items-center gap-0.5 font-semibold text-brand">
                         <mat-icon class="!h-3.5 !w-3.5 !text-[14px]" aria-hidden="true">offline_pin</mat-icon>{{ 'On this device' | t }}
                       </span>
                       ·
@@ -209,7 +209,7 @@ const FORMAT_COLORS: Record<string, { background: string; color: string }> = {
                   @if (item.progress > 0) {
                     <div class="mt-2 flex items-center gap-2">
                       <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-100" aria-hidden="true">
-                        <div class="h-full bg-[#007979]" [style.width.%]="item.progress"></div>
+                        <div class="h-full bg-brand" [style.width.%]="item.progress"></div>
                       </div>
                       <span class="text-xs tabular-nums text-slate-500">{{ '{0}% read' | t: [item.progress] }}</span>
                     </div>
@@ -218,7 +218,7 @@ const FORMAT_COLORS: Record<string, { background: string; color: string }> = {
 
                 <button
                   type="button"
-                  class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007979]"
+                  class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                   [matMenuTriggerFor]="actions"
                   [attr.aria-label]="'Actions for {0}' | t: [item.title]"
                 >

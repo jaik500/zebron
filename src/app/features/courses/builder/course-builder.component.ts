@@ -66,11 +66,11 @@ import { CourseService } from '../course.service';
   template: `
     <main class="mt-16 min-h-screen overflow-x-clip bg-slate-50">
       <!-- Page header: back and breadcrumbs left, actions right (icons only on phones) -->
-      <header class="sticky top-14 z-20 bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">
+      <header class="sticky top-14 z-20 bg-gradient-to-r from-brand via-brand-via to-brand-end text-white">
         <div class="mx-auto flex max-w-7xl items-center gap-2 px-4 py-2 sm:px-6 lg:px-8">
           <a
             [routerLink]="managePath"
-            class="zb-back-nav inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/85 hover:bg-white/15 hover:text-white"
+            class="zb-back-nav inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/85 hover:bg-always-white/15 hover:text-white"
             [attr.aria-label]="'Back to Manage courses' | t"
             [matTooltip]="'Back to Manage courses' | t"
           >
@@ -91,7 +91,7 @@ import { CourseService } from '../course.service';
             <a
               [routerLink]="link"
               target="_blank"
-              class="inline-flex h-9 shrink-0 items-center gap-1 rounded-lg border border-white/35 px-2 text-sm font-semibold hover:bg-white/15 sm:px-3"
+              class="inline-flex h-9 shrink-0 items-center gap-1 rounded-lg border border-white/35 px-2 text-sm font-semibold hover:bg-always-white/15 sm:px-3"
               [attr.aria-label]="'Preview' | t"
               [matTooltip]="'Preview as a learner (saved version)' | t"
             >
@@ -104,7 +104,7 @@ import { CourseService } from '../course.service';
             @if (canPublish()) {
               <button
                 type="button"
-                class="inline-flex h-9 shrink-0 items-center gap-1 rounded-lg bg-white px-2 text-sm font-bold text-[#007979] hover:bg-teal-50 disabled:opacity-50 sm:px-3"
+                class="inline-flex h-9 shrink-0 items-center gap-1 rounded-lg bg-white px-2 text-sm font-bold text-brand hover:bg-teal-50 disabled:opacity-50 sm:px-3"
                 [disabled]="store.saving() || !store.dirty()"
                 (click)="save('save')"
                 [attr.aria-label]="'Save changes' | t"
@@ -116,7 +116,7 @@ import { CourseService } from '../course.service';
           } @else {
             <button
               type="button"
-              class="inline-flex h-9 shrink-0 items-center gap-1 rounded-lg border border-white/35 px-2 text-sm font-semibold hover:bg-white/15 disabled:opacity-50 sm:px-3"
+              class="inline-flex h-9 shrink-0 items-center gap-1 rounded-lg border border-white/35 px-2 text-sm font-semibold hover:bg-always-white/15 disabled:opacity-50 sm:px-3"
               [disabled]="store.saving() || (!store.dirty() && !store.isNew())"
               (click)="save('save')"
               [attr.aria-label]="(inReview() ? 'Save' : 'Save draft') | t"
@@ -128,7 +128,7 @@ import { CourseService } from '../course.service';
               @if (inReview()) {
                 <button
                   type="button"
-                  class="inline-flex h-9 shrink-0 items-center gap-1 rounded-lg border border-white/35 px-2 text-sm font-semibold hover:bg-white/15 disabled:opacity-50 sm:px-3"
+                  class="inline-flex h-9 shrink-0 items-center gap-1 rounded-lg border border-white/35 px-2 text-sm font-semibold hover:bg-always-white/15 disabled:opacity-50 sm:px-3"
                   [disabled]="store.saving()"
                   (click)="sendBack()"
                   [attr.aria-label]="'Send back' | t"
@@ -138,7 +138,7 @@ import { CourseService } from '../course.service';
               }
               <button
                 type="button"
-                class="inline-flex h-9 shrink-0 items-center gap-1 rounded-lg bg-white px-2 text-sm font-bold text-[#007979] hover:bg-teal-50 disabled:opacity-50 sm:px-3"
+                class="inline-flex h-9 shrink-0 items-center gap-1 rounded-lg bg-white px-2 text-sm font-bold text-brand hover:bg-teal-50 disabled:opacity-50 sm:px-3"
                 [disabled]="store.saving()"
                 (click)="save('publish')"
                 [attr.aria-label]="(inReview() ? 'Approve and publish' : 'Publish') | t"
@@ -148,7 +148,7 @@ import { CourseService } from '../course.service';
             } @else if (!inReview()) {
               <button
                 type="button"
-                class="inline-flex h-9 shrink-0 items-center gap-1 rounded-lg bg-white px-2 text-sm font-bold text-[#007979] hover:bg-teal-50 disabled:opacity-50 sm:px-3"
+                class="inline-flex h-9 shrink-0 items-center gap-1 rounded-lg bg-white px-2 text-sm font-bold text-brand hover:bg-teal-50 disabled:opacity-50 sm:px-3"
                 [disabled]="store.saving()"
                 (click)="save('submit')"
                 [attr.aria-label]="'Submit for review' | t"
@@ -161,7 +161,7 @@ import { CourseService } from '../course.service';
 
           <button
             type="button"
-            class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg hover:bg-white/15"
+            class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg hover:bg-always-white/15"
             [matMenuTriggerFor]="moreMenu"
             [attr.aria-label]="'More actions' | t"
           >
@@ -219,7 +219,7 @@ import { CourseService } from '../course.service';
             <button
               type="button"
               class="mb-2 flex w-full items-center gap-2 rounded-lg px-2 py-2 text-left text-sm font-semibold"
-              [ngClass]="store.selection().kind === 'details' ? 'bg-teal-50 text-[#007979]' : 'text-slate-700 hover:bg-slate-50'"
+              [ngClass]="store.selection().kind === 'details' ? 'bg-teal-50 text-brand' : 'text-slate-700 hover:bg-slate-50'"
               (click)="store.select({ kind: 'details' })"
             >
               <mat-icon aria-hidden="true">tune</mat-icon>{{ 'Course details' | t }}
@@ -228,9 +228,9 @@ import { CourseService } from '../course.service';
             @for (module of store.modules(); track module.id; let moduleIndex = $index; let firstModule = $first; let lastModule = $last) {
               <div class="mt-2 border-t border-slate-100 pt-2">
                 <div class="flex items-center gap-1">
-                  <span class="shrink-0 text-[11px] font-bold uppercase tracking-wide text-[#007979]">{{ moduleIndex + 1 }}</span>
+                  <span class="shrink-0 text-[11px] font-bold uppercase tracking-wide text-brand">{{ moduleIndex + 1 }}</span>
                   <input
-                    class="h-8 min-w-0 flex-1 rounded-md border border-transparent bg-transparent px-1.5 text-sm font-semibold text-slate-900 hover:border-slate-200 focus:border-[#007979] focus:bg-white focus:outline-none"
+                    class="h-8 min-w-0 flex-1 rounded-md border border-transparent bg-transparent px-1.5 text-sm font-semibold text-slate-900 hover:border-slate-200 focus:border-brand focus:bg-white focus:outline-none"
                     [value]="module.title"
                     (input)="store.renameModule(module.id, value($event))"
                     [attr.aria-label]="'Module title' | t"
@@ -255,7 +255,7 @@ import { CourseService } from '../course.service';
                       <button
                         type="button"
                         class="min-w-0 flex-1 truncate py-1.5 text-left text-sm"
-                        [ngClass]="isSelected(lessonId) ? 'font-semibold text-[#007979]' : 'text-slate-700'"
+                        [ngClass]="isSelected(lessonId) ? 'font-semibold text-brand' : 'text-slate-700'"
                         (click)="store.select({ kind: 'lesson', id: lessonId })"
                         [attr.aria-current]="isSelected(lessonId) ? 'true' : null"
                       >
@@ -274,7 +274,7 @@ import { CourseService } from '../course.service';
                   }
                 }
 
-                <button type="button" class="ml-4 mt-1 text-sm font-semibold text-[#007979] hover:underline" (click)="store.addLesson(module.id)">
+                <button type="button" class="ml-4 mt-1 text-sm font-semibold text-brand hover:underline" (click)="store.addLesson(module.id)">
                   + {{ 'Add lesson' | t }}
                 </button>
               </div>
@@ -282,7 +282,7 @@ import { CourseService } from '../course.service';
 
             <button
               type="button"
-              class="mt-3 flex w-full items-center justify-center gap-1 rounded-lg border border-dashed border-slate-300 py-2 text-sm font-semibold text-slate-600 hover:border-[#007979] hover:text-[#007979]"
+              class="mt-3 flex w-full items-center justify-center gap-1 rounded-lg border border-dashed border-slate-300 py-2 text-sm font-semibold text-slate-600 hover:border-brand hover:text-brand"
               (click)="store.addModule()"
             >
               <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">add</mat-icon>{{ 'Add module' | t }}
@@ -314,7 +314,7 @@ import { CourseService } from '../course.service';
           <section class="min-w-0">
             @if (store.selectedLesson(); as lesson) {
               <div class="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
-                <p class="text-[11px] font-bold uppercase tracking-wide text-[#007979]">{{ 'Lesson' | t }}</p>
+                <p class="text-[11px] font-bold uppercase tracking-wide text-brand">{{ 'Lesson' | t }}</p>
                 <div class="mt-2 grid grid-cols-1 gap-3 sm:grid-cols-[minmax(0,1fr)_140px]">
                   <mat-form-field appearance="outline" class="zb-field zb-field--flush" subscriptSizing="dynamic">
                     <mat-label>{{ 'Lesson title' | t }}</mat-label>
@@ -357,7 +357,7 @@ import { CourseService } from '../course.service';
                   @for (type of blockTypes; track type) {
                     <button
                       type="button"
-                      class="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm text-slate-700 hover:border-[#007979] hover:bg-teal-50 hover:text-[#007979]"
+                      class="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-sm text-slate-700 hover:border-brand hover:bg-teal-50 hover:text-brand"
                       (click)="store.addBlock(lesson.id, type)"
                     >
                       <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">{{ blockMeta[type].icon }}</mat-icon>
@@ -369,7 +369,7 @@ import { CourseService } from '../course.service';
             } @else {
               <!-- Course details -->
               <div class="flex flex-col gap-4 rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
-                <p class="text-[11px] font-bold uppercase tracking-wide text-[#007979]">{{ 'Course details' | t }}</p>
+                <p class="text-[11px] font-bold uppercase tracking-wide text-brand">{{ 'Course details' | t }}</p>
 
                 <mat-form-field appearance="outline" class="zb-field zb-field--flush" subscriptSizing="dynamic">
                   <mat-label>{{ 'Title' | t }}</mat-label>
@@ -429,7 +429,7 @@ import { CourseService } from '../course.service';
                       target="_blank"
                       rel="noopener"
                       (click)="programTabOpened = true"
-                      class="inline-flex items-center gap-1 rounded-lg border border-[#007979] px-2.5 py-1 font-semibold text-[#007979] hover:bg-teal-50"
+                      class="inline-flex items-center gap-1 rounded-lg border border-brand px-2.5 py-1 font-semibold text-brand hover:bg-teal-50"
                     >
                       <mat-icon class="!h-4 !w-4 !text-base !leading-none" aria-hidden="true">add</mat-icon>
                       {{ 'New program' | t }}
@@ -490,7 +490,7 @@ import { CourseService } from '../course.service';
                         type="button"
                         class="h-12 w-20 rounded-lg ring-offset-2 transition"
                         [style.background]="coverStyles[cover]"
-                        [ngClass]="store.details().cover === cover ? 'ring-2 ring-[#007979]' : 'hover:ring-2 hover:ring-slate-300'"
+                        [ngClass]="store.details().cover === cover ? 'ring-2 ring-brand' : 'hover:ring-2 hover:ring-slate-300'"
                         [attr.aria-pressed]="store.details().cover === cover"
                         [attr.aria-label]="cover"
                         (click)="store.patchDetails({ cover: cover })"
@@ -505,7 +505,7 @@ import { CourseService } from '../course.service';
                   <label class="flex items-start gap-3 text-sm">
                     <input
                       type="checkbox"
-                      class="mt-0.5 h-4 w-4 accent-[#007979]"
+                      class="mt-0.5 h-4 w-4 accent-brand"
                       [checked]="!!exam()"
                       (change)="toggleExam(checked($event))"
                     />
@@ -533,7 +533,7 @@ import { CourseService } from '../course.service';
                         } @else if (context.organizationId) {
                           <mat-hint>
                             {{ 'Quizzes are created in' | t }}
-                            <a [routerLink]="['/partner/org', context.organizationId, 'test-center']" target="_blank" class="font-semibold text-[#007979] underline">{{ 'Test Center → Structure' | t }}</a>
+                            <a [routerLink]="['/partner/org', context.organizationId, 'test-center']" target="_blank" class="font-semibold text-brand underline">{{ 'Test Center → Structure' | t }}</a>
                           </mat-hint>
                         }
                       </mat-form-field>
@@ -717,7 +717,7 @@ export class CourseBuilderComponent {
   protected readonly duration = computed(() => formatMinutes(this.store.totalMinutes()));
   protected readonly statusLabel = computed(() => (this.published() ? 'Published' : this.inReview() ? 'In review' : 'Draft'));
   protected readonly statusClass = computed(() =>
-    this.published() ? 'bg-emerald-100 text-emerald-800' : this.inReview() ? 'bg-amber-100 text-amber-800' : 'bg-white/20 text-white',
+    this.published() ? 'bg-emerald-100 text-emerald-800' : this.inReview() ? 'bg-amber-100 text-amber-800' : 'bg-always-white/20 text-white',
   );
   protected readonly previewLink = computed(() => {
     const courseId = this.store.courseId();

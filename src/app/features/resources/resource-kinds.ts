@@ -157,7 +157,7 @@ const KINDS: ResourceKindConfig[] = [
 const GENERAL: ResourceKindConfig = {
   kind: 'general',
   icon: 'volunteer_activism',
-  tint: 'bg-[#E8F4F4] text-[#007979]',
+  tint: 'bg-brand-soft text-brand',
   actionsTitle: 'Get this help',
   websiteLabel: 'Visit the website',
   actionOrder: ['website', 'call', 'email', 'directions', 'appointment', 'apply'],

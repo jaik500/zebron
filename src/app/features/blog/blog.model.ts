@@ -147,7 +147,7 @@ export const BLOG_SECTION_META: Record<
   public: {
     badge: 'Public',
     icon: 'public',
-    badgeClass: 'bg-[#e5f4f4] text-[#007979]',
+    badgeClass: 'bg-brand-soft text-brand',
     hint: 'Open to everyone: graduates, professionals, employers and visitors.',
   },
   organization: {
@@ -169,7 +169,7 @@ export const BLOG_STATUS_META: Record<BlogPostStatus, { label: string; badgeClas
   in_review: { label: 'In review', badgeClass: 'bg-amber-50 text-amber-700' },
   changes_requested: { label: 'Changes requested', badgeClass: 'bg-rose-50 text-rose-700' },
   scheduled: { label: 'Scheduled', badgeClass: 'bg-violet-50 text-violet-700' },
-  published: { label: 'Published', badgeClass: 'bg-[#e5f4f4] text-[#007979]' },
+  published: { label: 'Published', badgeClass: 'bg-brand-soft text-brand' },
 };
 
 export function blogDate(value: { toDate(): Date } | null | undefined, locale = 'en-US'): string {

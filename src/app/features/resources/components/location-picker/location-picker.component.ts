@@ -37,7 +37,7 @@ interface PlaceOption {
       [attr.aria-label]="'Where? ' + (selected()?.label ?? 'Anywhere')"
       class="flex w-full min-w-0 items-center gap-2 text-left focus:outline-none {{ size() === 'large' ? 'h-11 rounded-lg bg-white px-3 text-sm focus-visible:ring-2 focus-visible:ring-[#12BFC3]' : 'h-9 px-3 text-sm' }}"
     >
-      <mat-icon class="shrink-0 !h-5 !w-5 !text-[20px] {{ selected() ? 'text-[#007979]' : 'text-gray-400' }}" aria-hidden="true">
+      <mat-icon class="shrink-0 !h-5 !w-5 !text-[20px] {{ selected() ? 'text-brand' : 'text-gray-400' }}" aria-hidden="true">
         {{ selected() ? 'location_on' : 'place' }}
       </mat-icon>
       <span class="min-w-0 flex-1 truncate {{ selected() ? 'font-medium text-gray-900' : 'text-gray-500' }}">
@@ -55,7 +55,7 @@ interface PlaceOption {
       >
         <!-- Filter the list -->
         <div class="border-b border-gray-100 p-2">
-          <label class="flex items-center gap-2 rounded-lg bg-gray-50 px-2.5 focus-within:bg-white focus-within:ring-2 focus-within:ring-[#007979]/30">
+          <label class="flex items-center gap-2 rounded-lg bg-gray-50 px-2.5 focus-within:bg-white focus-within:ring-2 focus-within:ring-brand/30">
             <mat-icon class="!h-4 !w-4 !text-base text-gray-400" aria-hidden="true">search</mat-icon>
             <span class="sr-only">Find a city or state</span>
             <input
@@ -78,17 +78,17 @@ interface PlaceOption {
               [attr.aria-selected]="!value()"
               (click)="pick('')"
               (mouseenter)="active.set(0)"
-              class="mx-1 flex cursor-pointer items-center gap-3 rounded-lg px-2.5 py-2 {{ active() === 0 ? 'bg-[#E8F4F4]' : '' }}"
+              class="mx-1 flex cursor-pointer items-center gap-3 rounded-lg px-2.5 py-2 {{ active() === 0 ? 'bg-brand-soft' : '' }}"
             >
-              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#E8F4F4] text-[#007979]">
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-soft text-brand">
                 <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">public</mat-icon>
               </span>
               <span class="min-w-0 flex-1">
-                <span class="block text-sm font-semibold text-[#032D42]">Anywhere</span>
+                <span class="block text-sm font-semibold text-navy">Anywhere</span>
                 <span class="block text-xs text-gray-500">Every place, plus online services</span>
               </span>
               @if (!value()) {
-                <mat-icon class="!h-5 !w-5 !text-[20px] text-[#007979]" aria-hidden="true">check</mat-icon>
+                <mat-icon class="!h-5 !w-5 !text-[20px] text-brand" aria-hidden="true">check</mat-icon>
               }
             </li>
           }
@@ -101,19 +101,19 @@ interface PlaceOption {
                 [attr.aria-selected]="value() === option.id"
                 (click)="pick(option.id)"
                 (mouseenter)="active.set(indexOf(option))"
-                class="mx-1 flex cursor-pointer items-center gap-3 rounded-lg px-2.5 py-2 {{ active() === indexOf(option) ? 'bg-[#E8F4F4]' : '' }}"
+                class="mx-1 flex cursor-pointer items-center gap-3 rounded-lg px-2.5 py-2 {{ active() === indexOf(option) ? 'bg-brand-soft' : '' }}"
               >
-                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full {{ value() === option.id ? 'bg-[#007979] text-white' : 'bg-gray-100 text-gray-500' }}">
+                <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full {{ value() === option.id ? 'bg-brand text-white' : 'bg-gray-100 text-gray-500' }}">
                   <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">location_on</mat-icon>
                 </span>
                 <span class="min-w-0 flex-1">
-                  <span class="block truncate text-sm font-semibold text-[#032D42]">{{ option.city || option.label }}</span>
+                  <span class="block truncate text-sm font-semibold text-navy">{{ option.city || option.label }}</span>
                   @if (option.count) {
                     <span class="block text-xs text-gray-500">{{ option.count }} {{ option.count === 1 ? 'resource' : 'resources' }}</span>
                   }
                 </span>
                 @if (value() === option.id) {
-                  <mat-icon class="!h-5 !w-5 !text-[20px] text-[#007979]" aria-hidden="true">check</mat-icon>
+                  <mat-icon class="!h-5 !w-5 !text-[20px] text-brand" aria-hidden="true">check</mat-icon>
                 }
               </li>
             }

@@ -39,7 +39,7 @@ interface VerifiedCertificate {
   imports: [FormsModule, MatIconModule, TranslatePipe],
   template: `
     <main class="mt-16 min-h-screen overflow-x-clip bg-slate-50">
-      <header class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">
+      <header class="bg-gradient-to-r from-brand via-brand-via to-brand-end text-white">
         <div class="mx-auto max-w-3xl px-4 py-6 sm:px-6">
           <p class="text-xs font-bold uppercase tracking-[0.15em] text-white/80">{{ 'Zebron Learning' | t }}</p>
           <h1 class="mt-1 text-2xl font-bold">{{ 'Check a certificate' | t }}</h1>
@@ -55,7 +55,7 @@ interface VerifiedCertificate {
               autocomplete="off"
               [(ngModel)]="input"
             />
-            <button type="submit" class="h-11 shrink-0 rounded-lg bg-white px-5 font-bold text-[#007979] hover:bg-teal-50 disabled:opacity-60" [disabled]="loading()">
+            <button type="submit" class="h-11 shrink-0 rounded-lg bg-white px-5 font-bold text-brand hover:bg-teal-50 disabled:opacity-60" [disabled]="loading()">
               {{ (loading() ? 'Checking...' : 'Check') | t }}
             </button>
           </form>
@@ -117,7 +117,7 @@ interface VerifiedCertificate {
               @if (found.skills.length) {
                 <div class="mt-4 flex flex-wrap gap-1">
                   @for (skill of found.skills; track skill) {
-                    <span class="rounded-md bg-teal-50 px-2 py-0.5 text-xs text-[#007979]">{{ skill }}</span>
+                    <span class="rounded-md bg-teal-50 px-2 py-0.5 text-xs text-brand">{{ skill }}</span>
                   }
                 </div>
               }

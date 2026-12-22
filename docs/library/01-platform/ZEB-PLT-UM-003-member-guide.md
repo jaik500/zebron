@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.53
+version: 1.54
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -92,7 +92,7 @@ Press your photo (or the account icon) in the header, or go to `/profile`.
 ### Dark mode and your color
 
 **Settings → Appearance**. A choice shows at once and follows you to your other
-devices. Not signed in? On Market, Companies or Services, press **Mode**
+devices. Not signed in? On a page with dark mode, press **Mode**
 at the bottom of the page on a computer; only that browser remembers it. On
 phones and tablets, signed in or not, change the mode with **More → Mode** in
 the bottom bar, on the pages that have dark mode.
@@ -102,9 +102,12 @@ the bottom bar, on the pages that have dark mode.
   or brown.
 
 They apply to RondConnect (Messages and Groups included), Market, Companies,
-Services, Rewards, Notifications and your profile. Other pages stay light for
-now, so the screen turns light when you open one. The home page keeps Zebron's
-colors, and an organization's pages keep the organization's color. Prints,
+Services, Rewards, Notifications, your profile, Learning (Courses, Career Paths,
+the Coding Lab, My documents, the Test Center), Jobs, Resources, Bootcamps, the
+Knowledge Center, Help & Support, the Blog and the other apps in **All Zebron
+apps**, and Sign in. The home page, Admin, booking pages and organization pages
+stay light, with Zebron's or the organization's color, so the screen turns light
+when you open one. The document reader has its own Light, Sepia and Dark buttons. Prints,
 PDFs and emails are always light.
 
 ## 6. Joining an organization
@@ -630,3 +633,4 @@ ticket at `/support`.
 | 1.51 | 2026-12-17 | Zebron platform team (written with Claude) | §5: Mode in the bottom bar's More menu; §9: + in the RondConnect bar creates a post; §9, §12: one bell for all notifications. Owner approval needed |
 | 1.52 | 2026-12-17 | Zebron platform team (written with Claude) | §9: ⓘ on the Rewards page on phones. Owner approval needed |
 | 1.53 | 2026-12-17 | Zebron platform team (written with Claude) | §5: light or dark mode left the top bar (bottom bar on phones, site footer on computers); §12: no RondConnect button in the top bar. Owner approval needed |
+| 1.54 | 2026-12-21 | Zebron platform team (written with Claude) | §5: dark mode now on Learning, the Test Center, Jobs, Resources, the Blog and the other public apps. Owner approval needed |

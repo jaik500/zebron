@@ -54,13 +54,13 @@ import { resolveMedia } from '../course.model';
             [href]="item.src"
             target="_blank"
             rel="noopener noreferrer"
-            class="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 transition hover:border-[#007979] hover:bg-teal-50"
+            class="flex items-center gap-3 rounded-xl border border-slate-200 bg-white p-4 transition hover:border-brand hover:bg-teal-50"
           >
-            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-teal-50 text-[#007979]">
+            <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-teal-50 text-brand">
               <mat-icon aria-hidden="true">{{ linkIcon() }}</mat-icon>
             </span>
             <span class="min-w-0 flex-1">
-              <span class="block font-semibold text-[#007979]">{{ linkLabel() | t }}</span>
+              <span class="block font-semibold text-brand">{{ linkLabel() | t }}</span>
               <span class="block truncate text-xs text-slate-500">{{ label() || item.provider }}</span>
             </span>
             <mat-icon class="shrink-0 text-slate-400" aria-hidden="true">open_in_new</mat-icon>

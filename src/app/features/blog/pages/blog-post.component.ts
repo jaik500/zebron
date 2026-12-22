@@ -69,11 +69,11 @@ import { ContinueOnZebronComponent } from '../components/continue-on-zebron.comp
   ],
   template: `
     <main class="mt-16 min-h-screen bg-slate-50">
-      <header class="sticky top-14 z-40 bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">
+      <header class="sticky top-14 z-40 bg-gradient-to-r from-brand via-brand-via to-brand-end text-white">
         <div class="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2 sm:px-6 lg:px-8">
           <a
             [routerLink]="context.basePath"
-            class="zb-back-nav inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/85 transition hover:bg-white/15 hover:text-white focus:outline-none focus:ring-2 focus:ring-white/50"
+            class="zb-back-nav inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/85 transition hover:bg-always-white/15 hover:text-white focus:outline-none focus:ring-2 focus:ring-white/50"
             [attr.aria-label]="'Back to the blog' | t"
             [title]="'Back to the blog' | t"
           >
@@ -84,7 +84,7 @@ import { ContinueOnZebronComponent } from '../components/continue-on-zebron.comp
           @if (canEdit()) {
             <a
               [routerLink]="[context.basePath, 'write', store.post()!.id]"
-              class="inline-flex h-9 items-center gap-1 rounded-lg border border-white/30 px-3 text-sm font-semibold transition hover:bg-white/15"
+              class="inline-flex h-9 items-center gap-1 rounded-lg border border-white/30 px-3 text-sm font-semibold transition hover:bg-always-white/15"
             >
               <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">edit</mat-icon>{{ 'Edit' | t }}
             </a>
@@ -93,7 +93,7 @@ import { ContinueOnZebronComponent } from '../components/continue-on-zebron.comp
             <button
               type="button"
               (click)="copyLink()"
-              class="inline-flex h-9 items-center gap-1 rounded-lg border border-white/30 px-3 text-sm font-semibold transition hover:bg-white/15"
+              class="inline-flex h-9 items-center gap-1 rounded-lg border border-white/30 px-3 text-sm font-semibold transition hover:bg-always-white/15"
             >
               <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">link</mat-icon>{{ 'Copy link' | t }}
             </button>
@@ -112,7 +112,7 @@ import { ContinueOnZebronComponent } from '../components/continue-on-zebron.comp
           <div class="mx-auto max-w-3xl rounded-xl border border-slate-200 bg-white p-8 text-center">
             <mat-icon class="!h-10 !w-10 !text-[40px] text-slate-300" aria-hidden="true">article</mat-icon>
             <p class="mt-2 font-semibold text-slate-800">{{ store.postError()! | t }}</p>
-            <a [routerLink]="context.basePath" class="mt-4 inline-flex rounded-lg bg-[#007979] px-4 py-2 text-sm font-semibold text-white">
+            <a [routerLink]="context.basePath" class="mt-4 inline-flex rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white">
               {{ 'Back to the blog' | t }}
             </a>
           </div>
@@ -130,16 +130,16 @@ import { ContinueOnZebronComponent } from '../components/continue-on-zebron.comp
               }
 
               <div class="flex flex-wrap items-center gap-2">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-[#007979]">{{ post.topic | t }}</span>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-brand">{{ post.topic | t }}</span>
                 <span class="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-bold" [class]="sectionMeta().badgeClass">
                   <mat-icon class="!h-3.5 !w-3.5 !text-[14px]" aria-hidden="true">{{ sectionMeta().icon }}</mat-icon>{{ sectionMeta().badge | t }}
                 </span>
               </div>
 
-              <h1 class="mt-2 text-3xl font-bold leading-tight text-[#032D42] sm:text-4xl">{{ post.title }}</h1>
+              <h1 class="mt-2 text-3xl font-bold leading-tight text-navy sm:text-4xl">{{ post.title }}</h1>
 
               @if (translation(); as other) {
-                <a [routerLink]="[context.basePath, other.id]" class="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-[#007979] hover:underline" [attr.lang]="other.language">
+                <a [routerLink]="[context.basePath, other.id]" class="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline" [attr.lang]="other.language">
                   <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-[16px]">translate</mat-icon>
                   {{ other.language === 'fr' ? 'Lire en français' : 'Read in English' }}
                 </a>
@@ -150,7 +150,7 @@ import { ContinueOnZebronComponent } from '../components/continue-on-zebron.comp
               }
 
               <div class="mt-4 flex items-center gap-2 text-sm text-slate-500">
-                <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#007979] text-xs font-bold text-white" aria-hidden="true">{{ initials() }}</span>
+                <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-brand text-xs font-bold text-white" aria-hidden="true">{{ initials() }}</span>
                 <span><b class="text-slate-800">{{ post.authorName }}</b> · {{ date() }} · {{ '{0} min read' | t: [post.readingMinutes] }}</span>
                 @if (post.status === 'published' && post.section === 'public') {
                   <span class="ml-auto"><app-share-menu [url]="'/blog/' + post.id" [title]="post.title" [text]="post.excerpt" /></span>
@@ -162,7 +162,7 @@ import { ContinueOnZebronComponent } from '../components/continue-on-zebron.comp
                 <figure class="my-6">
                   <button
                     type="button"
-                    class="group relative block w-full cursor-zoom-in overflow-hidden rounded-xl bg-slate-900 focus:outline-none focus:ring-2 focus:ring-[#007979]/40"
+                    class="group relative block w-full cursor-zoom-in overflow-hidden rounded-xl bg-slate-900 focus:outline-none focus:ring-2 focus:ring-brand/40"
                     (click)="openPhoto(src, post.coverImageAlt)"
                     [attr.aria-label]="'Show the whole photo' | t"
                   >
@@ -195,13 +195,13 @@ import { ContinueOnZebronComponent } from '../components/continue-on-zebron.comp
               <!-- Read next on phones and tablets (the side column is hidden there). -->
               @if (similar().length) {
                 <section class="mt-8 lg:hidden" aria-labelledby="blog-read-next">
-                  <h2 id="blog-read-next" class="text-lg font-bold text-[#032D42]">{{ 'Read next' | t }}</h2>
+                  <h2 id="blog-read-next" class="text-lg font-bold text-navy">{{ 'Read next' | t }}</h2>
                   <ul class="mt-3 grid gap-3 sm:grid-cols-2">
                     @for (item of similar(); track item.id) {
                       <li>
                         <a
                           [routerLink]="[context.basePath, item.id]"
-                          class="group flex h-full items-center gap-3 rounded-xl border border-slate-200 bg-white p-2 transition hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#007979]/40"
+                          class="group flex h-full items-center gap-3 rounded-xl border border-slate-200 bg-white p-2 transition hover:shadow-md focus:outline-none focus:ring-2 focus:ring-brand/40"
                         >
                           <span class="relative h-16 w-20 shrink-0 overflow-hidden rounded-lg" [style.background]="coverOf(item)" aria-hidden="true">
                             @if (imageOf(item); as src) {
@@ -209,8 +209,8 @@ import { ContinueOnZebronComponent } from '../components/continue-on-zebron.comp
                             }
                           </span>
                           <span class="min-w-0">
-                            <span class="block text-[11px] font-bold uppercase tracking-wider text-[#007979]">{{ item.topic | t }}</span>
-                            <span class="line-clamp-2 text-sm font-semibold leading-snug text-[#032D42] group-hover:text-[#007979]">{{ item.title }}</span>
+                            <span class="block text-[11px] font-bold uppercase tracking-wider text-brand">{{ item.topic | t }}</span>
+                            <span class="line-clamp-2 text-sm font-semibold leading-snug text-navy group-hover:text-brand">{{ item.title }}</span>
                           </span>
                         </a>
                       </li>
@@ -226,11 +226,11 @@ import { ContinueOnZebronComponent } from '../components/continue-on-zebron.comp
                     <button
                       type="button"
                       (click)="react(reaction.type)"
-                      class="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm transition focus:outline-none focus:ring-2 focus:ring-[#007979]/30"
+                      class="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm transition focus:outline-none focus:ring-2 focus:ring-brand/30"
                       [ngClass]="
                         store.myReaction() === reaction.type
-                          ? 'border-[#007979] bg-[#e5f4f4] font-semibold text-[#007979]'
-                          : 'border-slate-200 bg-white text-slate-700 hover:border-[#007979]'
+                          ? 'border-brand bg-brand-soft font-semibold text-brand'
+                          : 'border-slate-200 bg-white text-slate-700 hover:border-brand'
                       "
                       [attr.aria-pressed]="store.myReaction() === reaction.type"
                     >
@@ -242,7 +242,7 @@ import { ContinueOnZebronComponent } from '../components/continue-on-zebron.comp
 
                 <!-- Comments -->
                 <section class="mt-8 border-t border-slate-200 pt-6" [attr.aria-label]="'Comments' | t">
-                  <h2 class="text-lg font-bold text-[#032D42]">{{ 'Comments' | t }} · {{ store.comments().length }}</h2>
+                  <h2 class="text-lg font-bold text-navy">{{ 'Comments' | t }} · {{ store.comments().length }}</h2>
 
                   @if (signedIn()) {
                     <form class="mt-3 flex flex-col gap-2" (ngSubmit)="addComment()">
@@ -254,13 +254,13 @@ import { ContinueOnZebronComponent } from '../components/continue-on-zebron.comp
                         maxlength="2000"
                         [(ngModel)]="commentText"
                         [placeholder]="'Add a comment...' | t"
-                        class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-[#007979] focus:ring-2 focus:ring-[#007979]/15"
+                        class="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/15"
                       ></textarea>
                       <div class="flex justify-end">
                         <button
                           type="submit"
                           [disabled]="!commentText.trim() || posting()"
-                          class="rounded-lg bg-[#007979] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#006666] disabled:cursor-not-allowed disabled:bg-slate-300"
+                          class="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white transition hover:bg-brand-dark disabled:cursor-not-allowed disabled:bg-slate-300"
                         >
                           {{ (posting() ? 'Posting...' : 'Post comment') | t }}
                         </button>
@@ -268,7 +268,7 @@ import { ContinueOnZebronComponent } from '../components/continue-on-zebron.comp
                     </form>
                   } @else {
                     <p class="mt-2 text-sm text-slate-500">
-                      <a routerLink="/login" class="font-semibold text-[#007979] underline">{{ 'Sign in' | t }}</a>
+                      <a routerLink="/login" class="font-semibold text-brand underline">{{ 'Sign in' | t }}</a>
                       {{ 'to react and join the conversation.' | t }}
                     </p>
                   }
@@ -276,7 +276,7 @@ import { ContinueOnZebronComponent } from '../components/continue-on-zebron.comp
                   <ul class="mt-4 space-y-4">
                     @for (comment of store.comments(); track comment.id) {
                       <li class="flex gap-3">
-                        <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#2a835f] text-xs font-bold text-white" aria-hidden="true">
+                        <span class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-end text-xs font-bold text-white" aria-hidden="true">
                           {{ initialsOf(comment.authorName) }}
                         </span>
                         <div class="min-w-0 flex-1">
@@ -316,7 +316,7 @@ import { ContinueOnZebronComponent } from '../components/continue-on-zebron.comp
                       <button
                         type="button"
                         (click)="scrollToHeading($index)"
-                        class="block w-full border-l-2 border-slate-200 py-1 pl-3 text-left text-slate-600 hover:border-[#007979] hover:text-[#007979]"
+                        class="block w-full border-l-2 border-slate-200 py-1 pl-3 text-left text-slate-600 hover:border-brand hover:text-brand"
                       >
                         {{ heading }}
                       </button>
@@ -332,7 +332,7 @@ import { ContinueOnZebronComponent } from '../components/continue-on-zebron.comp
                         <li>
                           <a
                             [routerLink]="[context.basePath, item.id]"
-                            class="group flex items-start gap-2.5 rounded-lg p-1.5 transition hover:bg-white focus:outline-none focus:ring-2 focus:ring-[#007979]/40"
+                            class="group flex items-start gap-2.5 rounded-lg p-1.5 transition hover:bg-white focus:outline-none focus:ring-2 focus:ring-brand/40"
                           >
                             <span class="relative h-12 w-16 shrink-0 overflow-hidden rounded-md" [style.background]="coverOf(item)" aria-hidden="true">
                               @if (imageOf(item); as src) {
@@ -340,7 +340,7 @@ import { ContinueOnZebronComponent } from '../components/continue-on-zebron.comp
                               }
                             </span>
                             <span class="min-w-0">
-                              <span class="line-clamp-3 font-semibold leading-snug text-slate-700 group-hover:text-[#007979]">{{ item.title }}</span>
+                              <span class="line-clamp-3 font-semibold leading-snug text-slate-700 group-hover:text-brand">{{ item.title }}</span>
                               <span class="mt-0.5 block text-[11px] text-slate-500">{{ item.topic | t }}</span>
                             </span>
                           </a>
@@ -366,7 +366,7 @@ import { ContinueOnZebronComponent } from '../components/continue-on-zebron.comp
           <button
             #closePhotoButton
             type="button"
-            class="absolute right-3 top-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-slate-800 hover:bg-white focus:outline-none focus:ring-2 focus:ring-white"
+            class="absolute right-3 top-3 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/90 text-slate-800 hover:bg-white focus:outline-none focus:ring-2 focus:ring-card"
             (click)="closePhoto()"
             [attr.aria-label]="'Close' | t"
           >

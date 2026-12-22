@@ -35,7 +35,7 @@ import {
      <header
   class="border-b
          border-white/10
-         bg-[#032D42]"
+         bg-navy"
 >
   <div
     class="mx-auto
@@ -151,12 +151,12 @@ import {
 
           <div
             class="flex h-11 w-11 items-center justify-center
-                   rounded-lg bg-[#E5F4F4]"
+                   rounded-lg bg-brand-soft"
           >
 
             <mat-icon
               aria-hidden="true"
-              class="!text-[#007979]"
+              class="!text-brand"
             >
               accessibility_new
             </mat-icon>
@@ -166,7 +166,7 @@ import {
 
           <p
             class="mt-6 text-sm font-bold uppercase
-                   tracking-wider text-[#007979]"
+                   tracking-wider text-brand"
           >
             Accessibility
           </p>
@@ -174,7 +174,7 @@ import {
 
           <h1
             class="mt-2 text-3xl font-bold tracking-tight
-                   text-[#032D42] sm:text-4xl"
+                   text-navy sm:text-4xl"
           >
             Accessibility
           </h1>
@@ -196,7 +196,7 @@ import {
 
             <section>
 
-              <h2 class="text-xl font-bold text-[#032D42]">
+              <h2 class="text-xl font-bold text-navy">
                 Our commitment
               </h2>
 
@@ -211,7 +211,7 @@ import {
 
             <section>
 
-              <h2 class="text-xl font-bold text-[#032D42]">
+              <h2 class="text-xl font-bold text-navy">
                 Accessible design
               </h2>
 
@@ -227,7 +227,7 @@ import {
 
             <section>
 
-              <h2 class="text-xl font-bold text-[#032D42]">
+              <h2 class="text-xl font-bold text-navy">
                 Continuing improvement
               </h2>
 
@@ -243,7 +243,7 @@ import {
 
             <section>
 
-              <h2 class="text-xl font-bold text-[#032D42]">
+              <h2 class="text-xl font-bold text-navy">
                 Report an accessibility issue
               </h2>
 
@@ -259,9 +259,9 @@ import {
               <a
                 routerLink="/contact"
                 class="mt-4 inline-flex items-center gap-2
-                       rounded-lg bg-[#007979] px-4 py-2.5
+                       rounded-lg bg-brand px-4 py-2.5
                        text-sm font-semibold text-white
-                       hover:bg-[#006666]"
+                       hover:bg-brand-dark"
               >
 
                 Contact Zebron

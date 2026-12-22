@@ -93,7 +93,7 @@ import { MatInputModule } from '@angular/material/input';
              h-1
              w-12
              rounded-full
-             bg-[#007979]"
+             bg-brand"
           ></div>
         </div>
       </section>
@@ -124,7 +124,7 @@ import { MatInputModule } from '@angular/material/input';
                        font-bold
                        uppercase
                        tracking-wide
-                       text-[#007979]"
+                       text-brand"
               >
                 Connect
               </p>
@@ -133,7 +133,7 @@ import { MatInputModule } from '@angular/material/input';
                 class="mt-1
                        text-xl
                        font-bold
-                       text-[#032D42]"
+                       text-navy"
               >
                 We'd love to hear from you
               </h2>
@@ -153,14 +153,14 @@ import { MatInputModule } from '@angular/material/input';
                 class="mt-6
                        rounded-xl
                        border
-                       border-[#007979]/20
-                       bg-[#007979]/5
+                       border-brand/20
+                       bg-brand/5
                        p-4"
               >
                 <h3
                   class="text-sm
                          font-bold
-                         text-[#032D42]"
+                         text-navy"
                 >
                   Have a resource to share?
                 </h3>
@@ -180,8 +180,8 @@ import { MatInputModule } from '@angular/material/input';
                          inline-flex
                          text-sm
                          font-bold
-                         text-[#007979]
-                         hover:text-[#006666]"
+                         text-brand
+                         hover:text-brand-dark"
                 >
                   Submit a resource →
                 </a>
@@ -199,7 +199,7 @@ import { MatInputModule } from '@angular/material/input';
                 <h3
                   class="text-sm
                          font-bold
-                         text-[#032D42]"
+                         text-navy"
                 >
                   Looking for resources?
                 </h3>
@@ -220,8 +220,8 @@ import { MatInputModule } from '@angular/material/input';
                          inline-flex
                          text-sm
                          font-bold
-                         text-[#007979]
-                         hover:text-[#006666]"
+                         text-brand
+                         hover:text-brand-dark"
                 >
                   Browse resources →
                 </a>
@@ -244,7 +244,7 @@ import { MatInputModule } from '@angular/material/input';
             <div
               class="border-b
                      border-gray-200
-                     bg-[#007979]
+                     bg-brand
                      px-6 py-3
                      text-white
                      sm:px-8"
@@ -412,8 +412,8 @@ import { MatInputModule } from '@angular/material/input';
                 <div
                   class="rounded-xl
                          border
-                         border-[#032D42]/10
-                         bg-[#032D42]/5
+                         border-navy/10
+                         bg-navy/5
                          px-4 py-2"
                 >
                   <p
@@ -445,7 +445,7 @@ import { MatInputModule } from '@angular/material/input';
                            text-center
                            text-sm
                            font-semibold
-                           text-[#032D42]
+                           text-navy
                            transition
                            hover:bg-gray-50"
                   >
@@ -456,16 +456,16 @@ import { MatInputModule } from '@angular/material/input';
                     type="submit"
                     [disabled]="submitting() || form.invalid"
                     class="rounded-xl
-                           bg-[#007979]
+                           bg-brand
                            px-4 py-2
                            text-sm
                            font-bold
                            text-white
                            transition
-                           hover:bg-[#006666]
+                           hover:bg-brand-dark
                            focus:outline-none
                            focus:ring-4
-                           focus:ring-[#007979]/20
+                           focus:ring-brand/20
                            disabled:cursor-not-allowed
                            disabled:opacity-50"
                   >

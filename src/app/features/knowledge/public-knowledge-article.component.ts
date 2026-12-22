@@ -53,13 +53,13 @@ import { PUBLIC_KNOWLEDGE_TYPE_LABELS, PublicKnowledgeService } from './public-k
   ],
   template: `
     <div class="min-h-screen bg-slate-50 pt-16">
-      <header class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f]">
+      <header class="bg-gradient-to-r from-brand via-brand-via to-brand-end">
         <!-- Phones: one row, the back arrow alone on the left; Like and ⋮ on the right
              (Share and PDF move into ⋮). Larger screens: the full buttons. -->
         <div class="mx-auto flex max-w-4xl items-center justify-between gap-3 px-2 py-2 sm:flex-wrap sm:px-6">
           <a
             routerLink="/knowledge"
-            class="zb-back-nav inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 sm:hidden"
+            class="zb-back-nav inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white hover:bg-always-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 sm:hidden"
             [attr.aria-label]="'Back to the Knowledge Center' | t"
             [title]="'Knowledge Center' | t"
           >
@@ -197,7 +197,7 @@ import { PUBLIC_KNOWLEDGE_TYPE_LABELS, PublicKnowledgeService } from './public-k
             @if (current.tags.length) {
               <div class="mt-8 flex flex-wrap gap-2 border-t border-gray-100 pt-4">
                 @for (tag of current.tags; track tag) {
-                  <span class="rounded-full bg-[#007979]/10 px-2.5 py-0.5 text-xs font-medium text-[#007979]">#{{ tag }}</span>
+                  <span class="rounded-full bg-brand/10 px-2.5 py-0.5 text-xs font-medium text-brand">#{{ tag }}</span>
                 }
               </div>
             }
@@ -205,11 +205,11 @@ import { PUBLIC_KNOWLEDGE_TYPE_LABELS, PublicKnowledgeService } from './public-k
             <div class="mt-8 flex flex-col items-start gap-3 rounded-xl bg-slate-50 p-4 sm:flex-row sm:items-center sm:justify-between">
               <p class="text-sm text-slate-600">{{ 'Was this article helpful?' | t }}</p>
               <div class="flex gap-2">
-                <button type="button" class="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:border-[#007979]" (click)="toggleLike()">
+                <button type="button" class="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:border-brand" (click)="toggleLike()">
                   <mat-icon class="!h-4 !w-4 !text-[16px]" aria-hidden="true">{{ liked() ? 'favorite' : 'favorite_border' }}</mat-icon>
                   {{ (liked() ? 'You like this' : 'Yes, I like it') | t }}
                 </button>
-                <a routerLink="/support" class="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:border-[#007979]">
+                <a routerLink="/support" class="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 hover:border-brand">
                   <mat-icon class="!h-4 !w-4 !text-[16px]" aria-hidden="true">support_agent</mat-icon>
                   {{ 'I still need help' | t }}
                 </a>
@@ -222,7 +222,7 @@ import { PUBLIC_KNOWLEDGE_TYPE_LABELS, PublicKnowledgeService } from './public-k
             <p class="mt-1 text-sm text-gray-500">
               {{ 'It may have been archived, or you may need to sign in to read it.' | t }}
             </p>
-            <a routerLink="/knowledge" class="mt-3 inline-block text-sm font-semibold text-[#007979] hover:underline">{{ 'Back to the Knowledge Center' | t }}</a>
+            <a routerLink="/knowledge" class="mt-3 inline-block text-sm font-semibold text-brand hover:underline">{{ 'Back to the Knowledge Center' | t }}</a>
           </div>
         }
       </main>
@@ -262,7 +262,7 @@ import { PUBLIC_KNOWLEDGE_TYPE_LABELS, PublicKnowledgeService } from './public-k
               id="report-details"
               rows="3"
               maxlength="1000"
-              class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-[#007979] focus:ring-4 focus:ring-[#007979]/15"
+              class="mt-1 w-full rounded-lg border border-gray-300 px-3 py-2 text-sm outline-none focus:border-brand focus:ring-4 focus:ring-brand/15"
               [(ngModel)]="reportDetails"
             ></textarea>
 

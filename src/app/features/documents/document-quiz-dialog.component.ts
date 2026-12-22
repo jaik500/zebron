@@ -62,7 +62,7 @@ const LETTERS = ['A', 'B', 'C', 'D'];
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <h2 mat-dialog-title class="!flex items-start gap-2 !pb-1">
-      <mat-icon class="mt-0.5 shrink-0 text-[#007979]" aria-hidden="true">quiz</mat-icon>
+      <mat-icon class="mt-0.5 shrink-0 text-brand" aria-hidden="true">quiz</mat-icon>
       <span class="min-w-0">
         <span class="block">{{ 'Quiz: {0}' | t: [data.section] }}</span>
         <span class="block truncate text-xs font-normal text-slate-500">{{ data.documentTitle }}</span>
@@ -84,10 +84,10 @@ const LETTERS = ['A', 'B', 'C', 'D'];
                 @for (option of [5, 10]; track option) {
                   <button
                     type="button"
-                    class="h-10 rounded-full border px-4 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007979]"
-                    [style.background-color]="count() === option ? '#007979' : '#ffffff'"
-                    [style.color]="count() === option ? '#ffffff' : '#00605f'"
-                    [style.border-color]="count() === option ? '#007979' : '#cbd5e1'"
+                    class="h-10 rounded-full border px-4 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+                    [style.background-color]="count() === option ? '#007979' : 'var(--background-color-white)'"
+                    [style.color]="count() === option ? '#ffffff' : 'var(--text-color-brand-dark)'"
+                    [style.border-color]="count() === option ? '#007979' : 'var(--border-color-slate-300, #cbd5e1)'"
                     [attr.aria-pressed]="count() === option"
                     (click)="count.set(option)"
                   >
@@ -104,7 +104,7 @@ const LETTERS = ['A', 'B', 'C', 'D'];
         }
         @case ('writing') {
           <div class="flex flex-col items-center gap-3 py-10 text-center" role="status">
-            <span class="h-8 w-8 animate-spin rounded-full border-4 border-[#007979]/20 border-t-[#007979]" aria-hidden="true"></span>
+            <span class="h-8 w-8 animate-spin rounded-full border-4 border-brand/20 border-t-brand" aria-hidden="true"></span>
             <p class="text-sm text-slate-700">{{ 'Writing {0} questions from {1}…' | t: [count(), data.section] }}</p>
             <p class="text-xs text-slate-500">{{ 'This takes about 10 to 30 seconds.' | t }}</p>
           </div>
@@ -114,8 +114,8 @@ const LETTERS = ['A', 'B', 'C', 'D'];
         }
         @case ('result') {
           @if (result(); as graded) {
-            <div class="rounded-2xl p-4 text-center" [style.background-color]="graded.scorePercentage >= 70 ? '#ecfdf5' : '#fffbeb'">
-              <p class="text-3xl font-bold tabular-nums" [style.color]="graded.scorePercentage >= 70 ? '#047857' : '#b45309'">{{ graded.scorePercentage }}%</p>
+            <div class="rounded-2xl p-4 text-center" [style.background-color]="graded.scorePercentage >= 70 ? 'var(--background-color-emerald-50, #ecfdf5)' : 'var(--background-color-amber-50, #fffbeb)'">
+              <p class="text-3xl font-bold tabular-nums" [style.color]="graded.scorePercentage >= 70 ? 'var(--text-color-emerald-700, #047857)' : 'var(--text-color-amber-700, #b45309)'">{{ graded.scorePercentage }}%</p>
               <p class="mt-1 text-sm text-slate-700">{{ '{0} of {1} right' | t: [graded.correctAnswers, graded.totalQuestions] }}</p>
               <p class="mt-1 text-xs text-slate-500">
                 {{ (graded.scorePercentage >= 70 ? 'Well done. Your result is saved on My learning.' : 'Read the explanations below, then try new questions. Your result is saved on My learning.') | t }}
@@ -137,7 +137,7 @@ const LETTERS = ['A', 'B', 'C', 'D'];
                   @for (option of question.options; track $index; let choice = $index) {
                     <button
                       type="button"
-                      class="flex min-h-10 items-start gap-2 rounded-xl border px-3 py-2 text-left text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007979]"
+                      class="flex min-h-10 items-start gap-2 rounded-xl border px-3 py-2 text-left text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                       [style.background-color]="optionBackground(index, choice)"
                       [style.border-color]="optionBorder(index, choice)"
                       [attr.aria-pressed]="step() === 'answering' ? answers()[index] === choice : null"
@@ -157,7 +157,7 @@ const LETTERS = ['A', 'B', 'C', 'D'];
                 </div>
                 @if (step() === 'result' && gradedAt(index); as graded) {
                   <p class="mt-2 text-xs text-slate-600">
-                    <span class="font-semibold" [style.color]="graded.correct ? '#047857' : '#be123c'">
+                    <span class="font-semibold" [style.color]="graded.correct ? 'var(--text-color-emerald-700, #047857)' : 'var(--text-color-rose-700, #be123c)'">
                       {{ (graded.correct ? 'Right.' : graded.chosen === null ? 'Not answered.' : 'Not quite.') | t }}
                     </span>
                     {{ graded.explanation }}
@@ -223,9 +223,9 @@ const LETTERS = ['A', 'B', 'C', 'D'];
       opacity: 0.5;
     }
     .zb-quiz-secondary {
-      border: 1px solid #cbd5e1;
-      color: #00605f;
-      background: #fff;
+      border: 1px solid var(--border-color-slate-300, #cbd5e1);
+      color: var(--text-color-brand-dark);
+      background: var(--background-color-white);
     }
     .zb-quiz-secondary:disabled {
       opacity: 0.5;
@@ -343,11 +343,11 @@ export class DocumentQuizDialogComponent {
   protected optionBackground(index: number, choice: number): string {
     if (this.step() === 'result') {
       const graded = this.gradedAt(index);
-      if (graded?.answer === choice) return '#ecfdf5';
-      if (graded?.chosen === choice) return '#fff1f2';
-      return '#ffffff';
+      if (graded?.answer === choice) return 'var(--background-color-emerald-50, #ecfdf5)';
+      if (graded?.chosen === choice) return 'var(--background-color-rose-50, #fff1f2)';
+      return 'var(--background-color-white)';
     }
-    return this.answers()[index] === choice ? '#e6f4f4' : '#ffffff';
+    return this.answers()[index] === choice ? 'var(--color-brand-soft)' : 'var(--background-color-white)';
   }
 
   protected optionBorder(index: number, choice: number): string {
@@ -355,9 +355,9 @@ export class DocumentQuizDialogComponent {
       const graded = this.gradedAt(index);
       if (graded?.answer === choice) return '#10b981';
       if (graded?.chosen === choice) return '#f43f5e';
-      return '#e2e8f0';
+      return 'var(--border-color-slate-200, #e2e8f0)';
     }
-    return this.answers()[index] === choice ? '#007979' : '#e2e8f0';
+    return this.answers()[index] === choice ? '#007979' : 'var(--border-color-slate-200, #e2e8f0)';
   }
 
   /** The server's message when it is one meant for people (limits, not enough text), otherwise `fallback`. */

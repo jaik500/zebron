@@ -23,13 +23,13 @@ import { MatIconModule } from '@angular/material/icon';
         >
           <div class="flex items-center gap-3">
             <div
-              class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#E5F4F4]"
+              class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-brand-soft"
             >
-              <mat-icon aria-hidden="true" class="!text-[#007979]"> description </mat-icon>
+              <mat-icon aria-hidden="true" class="!text-brand"> description </mat-icon>
             </div>
 
             <div class="min-w-0">
-              <h1 class="text-xl font-bold leading-tight tracking-tight text-[#032D42] sm:text-2xl">
+              <h1 class="text-xl font-bold leading-tight tracking-tight text-navy sm:text-2xl">
                 Terms of Use
               </h1>
 
@@ -41,7 +41,7 @@ import { MatIconModule } from '@angular/material/icon';
             class="mt-4 grid gap-x-8 gap-y-4 text-sm leading-6 text-gray-600 md:grid-cols-2"
           >
             <section>
-              <h2 class="text-[15px] font-semibold text-[#032D42]">1. Acceptance of These Terms</h2>
+              <h2 class="text-[15px] font-semibold text-navy">1. Acceptance of These Terms</h2>
 
               <p class="mt-1">
                 By accessing or using Zebron, you agree to use the platform responsibly and in
@@ -50,7 +50,7 @@ import { MatIconModule } from '@angular/material/icon';
             </section>
 
             <section>
-              <h2 class="text-[15px] font-semibold text-[#032D42]">2. About Zebron</h2>
+              <h2 class="text-[15px] font-semibold text-navy">2. About Zebron</h2>
 
               <p class="mt-1">
                 Zebron provides a platform for discovering resources, organizations, services, jobs,
@@ -59,7 +59,7 @@ import { MatIconModule } from '@angular/material/icon';
             </section>
 
             <section>
-              <h2 class="text-[15px] font-semibold text-[#032D42]">3. Third-Party Information</h2>
+              <h2 class="text-[15px] font-semibold text-navy">3. Third-Party Information</h2>
 
               <p class="mt-1">
                 Information displayed on Zebron may be provided by organizations, employers, users,
@@ -69,7 +69,7 @@ import { MatIconModule } from '@angular/material/icon';
             </section>
 
             <section>
-              <h2 class="text-[15px] font-semibold text-[#032D42]">4. External Links</h2>
+              <h2 class="text-[15px] font-semibold text-navy">4. External Links</h2>
 
               <p class="mt-1">
                 Zebron may link to external websites. Zebron does not control external websites and
@@ -78,7 +78,7 @@ import { MatIconModule } from '@angular/material/icon';
             </section>
 
             <section>
-              <h2 class="text-[15px] font-semibold text-[#032D42]">5. User Submissions</h2>
+              <h2 class="text-[15px] font-semibold text-navy">5. User Submissions</h2>
 
               <p class="mt-1">
                 If you submit a resource, organization, opportunity, job, or other information to
@@ -88,7 +88,7 @@ import { MatIconModule } from '@angular/material/icon';
             </section>
 
             <section>
-              <h2 class="text-[15px] font-semibold text-[#032D42]">6. Prohibited Use</h2>
+              <h2 class="text-[15px] font-semibold text-navy">6. Prohibited Use</h2>
 
               <p class="mt-1">
                 You may not use Zebron to submit misleading, fraudulent, unlawful, abusive, harmful,
@@ -97,7 +97,7 @@ import { MatIconModule } from '@angular/material/icon';
             </section>
 
             <section>
-              <h2 class="text-[15px] font-semibold text-[#032D42]">7. Accuracy of Information</h2>
+              <h2 class="text-[15px] font-semibold text-navy">7. Accuracy of Information</h2>
 
               <p class="mt-1">
                 Information can change over time. Users should confirm current eligibility,
@@ -107,7 +107,7 @@ import { MatIconModule } from '@angular/material/icon';
             </section>
 
             <section>
-              <h2 class="text-[15px] font-semibold text-[#032D42]">8. Changes to Zebron</h2>
+              <h2 class="text-[15px] font-semibold text-navy">8. Changes to Zebron</h2>
 
               <p class="mt-1">
                 Zebron may add, modify, suspend, or discontinue features of the platform as it
@@ -116,7 +116,7 @@ import { MatIconModule } from '@angular/material/icon';
             </section>
 
             <section>
-              <h2 class="text-[15px] font-semibold text-[#032D42]">9. Changes to These Terms</h2>
+              <h2 class="text-[15px] font-semibold text-navy">9. Changes to These Terms</h2>
 
               <p class="mt-1">
                 These Terms may be updated from time to time. Updated terms will be published on
@@ -125,13 +125,13 @@ import { MatIconModule } from '@angular/material/icon';
             </section>
 
             <section>
-              <h2 class="text-[15px] font-semibold text-[#032D42]">10. Contact</h2>
+              <h2 class="text-[15px] font-semibold text-navy">10. Contact</h2>
 
               <p class="mt-1">
                 Questions about these Terms can be submitted through the
                 <a
                   routerLink="/contact"
-                  class="font-semibold text-[#007979]
+                  class="font-semibold text-brand
                          hover:underline"
                 >
                   Zebron contact page </a

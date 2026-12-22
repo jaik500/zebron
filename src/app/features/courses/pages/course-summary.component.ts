@@ -101,7 +101,7 @@ interface BootcampSuggestion {
 
           <!-- Next step -->
           <section class="mt-4 flex flex-col gap-4 rounded-2xl border-2 border-teal-100 bg-white p-5 sm:flex-row sm:items-center">
-            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-[#007979]" aria-hidden="true">
+            <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-teal-50 text-brand" aria-hidden="true">
               <mat-icon>{{ certificate() ? 'workspace_premium' : course.finalExam ? 'assignment' : 'flag' }}</mat-icon>
             </span>
             <div class="min-w-0 flex-1">
@@ -129,7 +129,7 @@ interface BootcampSuggestion {
             @if (certificate()) {
               <a
                 [routerLink]="[coursePath(), 'certificate']"
-                class="inline-flex h-11 shrink-0 items-center justify-center gap-1 rounded-lg bg-[#007979] px-5 font-semibold text-white hover:bg-[#006666]"
+                class="inline-flex h-11 shrink-0 items-center justify-center gap-1 rounded-lg bg-brand px-5 font-semibold text-white hover:bg-brand-dark"
               >
                 <mat-icon aria-hidden="true">workspace_premium</mat-icon>{{ 'View certificate' | t }}
               </a>
@@ -137,14 +137,14 @@ interface BootcampSuggestion {
               <a
                 [routerLink]="lessonsDone() ? [coursePath(), 'exam'] : [coursePath()]"
                 class="inline-flex h-11 shrink-0 items-center justify-center gap-1 rounded-lg px-5 font-semibold text-white"
-                [class]="lessonsDone() ? 'bg-[#007979] hover:bg-[#006666]' : 'bg-slate-400'"
+                [class]="lessonsDone() ? 'bg-brand hover:bg-brand-dark' : 'bg-slate-400'"
               >
                 {{ (lessonsDone() ? 'Take test' : 'Back to the lessons') | t }}<mat-icon aria-hidden="true">arrow_forward</mat-icon>
               </a>
             } @else {
               <a
                 [routerLink]="context.basePath + '/catalog'"
-                class="inline-flex h-11 shrink-0 items-center justify-center gap-1 rounded-lg bg-[#007979] px-5 font-semibold text-white hover:bg-[#006666]"
+                class="inline-flex h-11 shrink-0 items-center justify-center gap-1 rounded-lg bg-brand px-5 font-semibold text-white hover:bg-brand-dark"
               >
                 {{ 'Find your next course' | t }}<mat-icon aria-hidden="true">arrow_forward</mat-icon>
               </a>
@@ -158,25 +158,25 @@ interface BootcampSuggestion {
                 <div class="flex flex-col gap-4 p-5 sm:flex-row sm:items-center">
                   <span class="h-16 w-16 shrink-0 rounded-xl" [style.background]="coverOf(next)" aria-hidden="true"></span>
                   <div class="min-w-0 flex-1">
-                    <p class="text-xs font-bold uppercase tracking-wide text-[#007979]">{{ 'Next in {0}' | t: [step.program] }}</p>
+                    <p class="text-xs font-bold uppercase tracking-wide text-brand">{{ 'Next in {0}' | t: [step.program] }}</p>
                     <h2 id="next-in-program-title" class="mt-1 break-words text-lg font-semibold text-slate-900 [overflow-wrap:anywhere]">{{ next.title }}</h2>
                     <p class="mt-0.5 text-sm text-slate-600">
                       {{ 'Course {0} of {1}' | t: [step.position, step.total] }} · {{ levelLabel(next.level) | t }}
                       @if (stateOf(next) === 'in_progress') {
-                        · <span class="font-semibold text-[#007979]">{{ 'In progress' | t }}</span>
+                        · <span class="font-semibold text-brand">{{ 'In progress' | t }}</span>
                       }
                     </p>
                   </div>
                   <a
                     [routerLink]="courseLinkOf(next)"
-                    class="inline-flex h-11 shrink-0 items-center justify-center gap-1 rounded-lg bg-[#007979] px-5 font-semibold text-white hover:bg-[#006666]"
+                    class="inline-flex h-11 shrink-0 items-center justify-center gap-1 rounded-lg bg-brand px-5 font-semibold text-white hover:bg-brand-dark"
                   >
                     {{ (stateOf(next) === 'in_progress' ? 'Continue next course' : 'Start next course') | t }}
                     <mat-icon aria-hidden="true">arrow_forward</mat-icon>
                   </a>
                 </div>
                 <div class="h-1.5 bg-slate-100" role="progressbar" [attr.aria-label]="'{0} of {1} courses done' | t: [step.completed, step.total]" [attr.aria-valuenow]="step.completed" aria-valuemin="0" [attr.aria-valuemax]="step.total">
-                  <div class="h-full bg-gradient-to-r from-[#007979] to-[#2a835f]" [style.width.%]="(step.completed / step.total) * 100"></div>
+                  <div class="h-full bg-gradient-to-r from-brand to-brand-end" [style.width.%]="(step.completed / step.total) * 100"></div>
                 </div>
               } @else {
                 <div class="flex items-center gap-4 p-5">
@@ -200,7 +200,7 @@ interface BootcampSuggestion {
                 <ul class="mt-3 flex flex-col gap-2">
                   @for (outcome of course.outcomes; track $index) {
                     <li class="flex gap-2 text-slate-700">
-                      <mat-icon class="shrink-0 text-[#007979]" aria-hidden="true">check_circle</mat-icon>
+                      <mat-icon class="shrink-0 text-brand" aria-hidden="true">check_circle</mat-icon>
                       <span>{{ outcome }}</span>
                     </li>
                   }
@@ -208,7 +208,7 @@ interface BootcampSuggestion {
                 @if (course.skills.length) {
                   <div class="mt-4 flex flex-wrap gap-1">
                     @for (skill of course.skills; track skill) {
-                      <span class="rounded-md bg-teal-50 px-2 py-0.5 text-xs text-[#007979]">{{ skill }}</span>
+                      <span class="rounded-md bg-teal-50 px-2 py-0.5 text-xs text-brand">{{ skill }}</span>
                     }
                   </div>
                 }
@@ -230,12 +230,12 @@ interface BootcampSuggestion {
                         <li class="flex items-center gap-2 text-sm">
                           <mat-icon
                             class="!h-4 !w-4 shrink-0 !text-base"
-                            [class]="store.completedIds().has(lesson.id) ? 'text-[#007979]' : 'text-slate-300'"
+                            [class]="store.completedIds().has(lesson.id) ? 'text-brand' : 'text-slate-300'"
                             aria-hidden="true"
                           >
                             {{ store.completedIds().has(lesson.id) ? 'check_circle' : 'radio_button_unchecked' }}
                           </mat-icon>
-                          <a [routerLink]="[coursePath(), 'lessons', lesson.id]" class="truncate text-slate-700 hover:text-[#007979] hover:underline">
+                          <a [routerLink]="[coursePath(), 'lessons', lesson.id]" class="truncate text-slate-700 hover:text-brand hover:underline">
                             {{ lesson.title }}
                           </a>
                         </li>
@@ -254,7 +254,7 @@ interface BootcampSuggestion {
               @if (similar().length) {
                 <section class="rounded-2xl border border-slate-200 bg-white p-4" aria-labelledby="keep-learning-title">
                   <h2 id="keep-learning-title" class="flex items-center gap-2 font-semibold text-slate-900">
-                    <mat-icon class="text-[#007979]" aria-hidden="true">auto_stories</mat-icon>
+                    <mat-icon class="text-brand" aria-hidden="true">auto_stories</mat-icon>
                     {{ 'Keep learning' | t }}
                   </h2>
                   <p class="mt-0.5 text-xs text-slate-500">{{ 'Courses like this one' | t }}</p>
@@ -263,7 +263,7 @@ interface BootcampSuggestion {
                       <li>
                         <a
                           [routerLink]="courseLinkOf(item.course)"
-                          class="flex items-start gap-3 rounded-xl border border-slate-200 p-2.5 transition hover:border-[#007979] hover:bg-teal-50/40"
+                          class="flex items-start gap-3 rounded-xl border border-slate-200 p-2.5 transition hover:border-brand hover:bg-teal-50/40"
                         >
                           <span class="mt-0.5 h-10 w-10 shrink-0 rounded-lg" [style.background]="coverOf(item.course)" aria-hidden="true"></span>
                           <span class="min-w-0 flex-1">
@@ -271,13 +271,13 @@ interface BootcampSuggestion {
                             <span class="mt-0.5 block text-xs text-slate-500">
                               {{ levelLabel(item.course.level) | t }}
                               @if (item.state === 'in_progress') {
-                                · <span class="font-semibold text-[#007979]">{{ 'In progress' | t }}</span>
+                                · <span class="font-semibold text-brand">{{ 'In progress' | t }}</span>
                               }
                             </span>
                             @if (item.sharedSkills.length) {
                               <span class="mt-1 flex flex-wrap gap-1">
                                 @for (skill of item.sharedSkills.slice(0, 3); track skill) {
-                                  <span class="rounded-full bg-teal-50 px-2 py-0.5 text-[11px] text-[#00605f]">{{ skill }}</span>
+                                  <span class="rounded-full bg-teal-50 px-2 py-0.5 text-[11px] text-brand-dark">{{ skill }}</span>
                                 }
                               </span>
                             }
@@ -286,7 +286,7 @@ interface BootcampSuggestion {
                       </li>
                     }
                   </ul>
-                  <a [routerLink]="context.basePath + '/catalog'" class="mt-3 inline-block text-sm font-semibold text-[#007979] hover:underline">
+                  <a [routerLink]="context.basePath + '/catalog'" class="mt-3 inline-block text-sm font-semibold text-brand hover:underline">
                     {{ 'See all courses' | t }}
                   </a>
                 </section>
@@ -295,7 +295,7 @@ interface BootcampSuggestion {
               @if (bootcamps().length) {
                 <section class="rounded-2xl border border-slate-200 bg-white p-4" aria-labelledby="bootcamps-next-title">
                   <h2 id="bootcamps-next-title" class="flex items-center gap-2 font-semibold text-slate-900">
-                    <mat-icon class="text-[#007979]" aria-hidden="true">rocket_launch</mat-icon>
+                    <mat-icon class="text-brand" aria-hidden="true">rocket_launch</mat-icon>
                     {{ 'Go further with a bootcamp' | t }}
                   </h2>
                   <p class="mt-0.5 text-xs text-slate-500">{{ 'Bootcamps that teach the same skills' | t }}</p>
@@ -304,7 +304,7 @@ interface BootcampSuggestion {
                       <li>
                         <a
                           [routerLink]="['/resources', item.provider.slug]"
-                          class="block rounded-xl border border-slate-200 p-3 transition hover:border-[#007979] hover:bg-teal-50/40"
+                          class="block rounded-xl border border-slate-200 p-3 transition hover:border-brand hover:bg-teal-50/40"
                         >
                           <span class="flex items-start justify-between gap-2">
                             <span class="min-w-0">
@@ -326,7 +326,7 @@ interface BootcampSuggestion {
                   <p class="mt-3 text-[11px] leading-4 text-slate-500">
                     {{ 'Bootcamps are run by other organizations. Check costs, dates and requirements with them before you apply.' | t }}
                   </p>
-                  <a routerLink="/bootcamps" class="mt-2 inline-block text-sm font-semibold text-[#007979] hover:underline">
+                  <a routerLink="/bootcamps" class="mt-2 inline-block text-sm font-semibold text-brand hover:underline">
                     {{ 'See all bootcamps' | t }}
                   </a>
                 </section>

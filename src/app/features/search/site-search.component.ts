@@ -17,7 +17,7 @@ interface KindInfo {
 
 const KINDS: Record<SiteSearchKind, KindInfo> = {
   tool: { label: 'Tool', plural: 'Tools and pages', icon: 'apps', tone: 'bg-amber-50 text-amber-700' },
-  resource: { label: 'Resource', plural: 'Resources', icon: 'volunteer_activism', tone: 'bg-teal-50 text-[#007979]' },
+  resource: { label: 'Resource', plural: 'Resources', icon: 'volunteer_activism', tone: 'bg-teal-50 text-brand' },
   bootcamp: { label: 'Bootcamp', plural: 'Bootcamps', icon: 'rocket_launch', tone: 'bg-sky-50 text-sky-700' },
   course: { label: 'Course', plural: 'Courses', icon: 'school', tone: 'bg-indigo-50 text-indigo-700' },
   blog: { label: 'Blog post', plural: 'Blog posts', icon: 'article', tone: 'bg-rose-50 text-rose-700' },
@@ -39,7 +39,7 @@ const KIND_ORDER: SiteSearchKind[] = ['tool', 'resource', 'bootcamp', 'course', 
   imports: [RouterLink, MatIconModule, TranslatePipe],
   template: `
     <main class="min-h-screen bg-slate-50">
-      <section class="bg-[#032D42] px-4 pb-8 pt-10 text-white sm:px-6">
+      <section class="bg-navy px-4 pb-8 pt-10 text-white sm:px-6">
         <div class="mx-auto max-w-4xl">
           <h1 class="text-2xl font-bold sm:text-3xl">{{ 'Search Zebron' | t }}</h1>
           <p class="mt-2 text-white/80">{{ 'Resources, bootcamps, courses, blog posts, free tools and help, in one search.' | t }}</p>
@@ -53,9 +53,9 @@ const KIND_ORDER: SiteSearchKind[] = ['tool', 'resource', 'bootcamp', 'course', 
               autocomplete="off"
               [value]="query()"
               [placeholder]="'Try “Messi”, “rent help” or “tax calculator”' | t"
-              class="min-w-0 flex-1 bg-transparent py-2 text-base text-[#032D42] placeholder:text-gray-400 focus:outline-none"
+              class="min-w-0 flex-1 bg-transparent py-2 text-base text-navy placeholder:text-gray-400 focus:outline-none"
             />
-            <button type="submit" class="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-xl bg-[#007979] px-4 text-sm font-bold text-white hover:bg-[#008989]">
+            <button type="submit" class="inline-flex min-h-10 shrink-0 items-center gap-1.5 rounded-xl bg-brand px-4 text-sm font-bold text-white hover:bg-brand">
               {{ 'Search' | t }}
             </button>
           </form>
@@ -79,13 +79,13 @@ const KIND_ORDER: SiteSearchKind[] = ['tool', 'resource', 'bootcamp', 'course', 
             <div class="mt-3 flex flex-wrap gap-2" role="group" [attr.aria-label]="'Show' | t">
               <button type="button" (click)="filter.set(null)" [attr.aria-pressed]="filter() === null"
                 class="min-h-9 rounded-full border px-3 text-sm font-semibold"
-                [class]="filter() === null ? 'border-[#007979] bg-[#007979] text-white' : 'border-slate-300 bg-white text-slate-700 hover:border-slate-400'">
+                [class]="filter() === null ? 'border-brand bg-brand text-white' : 'border-slate-300 bg-white text-slate-700 hover:border-slate-400'">
                 {{ 'All' | t }} ({{ results().length }})
               </button>
               @for (group of groups(); track group.kind) {
                 <button type="button" (click)="filter.set(group.kind)" [attr.aria-pressed]="filter() === group.kind"
                   class="min-h-9 rounded-full border px-3 text-sm font-semibold"
-                  [class]="filter() === group.kind ? 'border-[#007979] bg-[#007979] text-white' : 'border-slate-300 bg-white text-slate-700 hover:border-slate-400'">
+                  [class]="filter() === group.kind ? 'border-brand bg-brand text-white' : 'border-slate-300 bg-white text-slate-700 hover:border-slate-400'">
                   {{ kinds[group.kind].plural | t }} ({{ group.items.length }})
                 </button>
               }
@@ -94,7 +94,7 @@ const KIND_ORDER: SiteSearchKind[] = ['tool', 'resource', 'bootcamp', 'course', 
             <ol class="mt-4 space-y-3">
               @for (result of shown(); track result.route) {
                 <li>
-                  <a [routerLink]="result.route" class="flex gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-[#007979] hover:shadow focus:outline-none focus-visible:ring-2 focus-visible:ring-[#007979]">
+                  <a [routerLink]="result.route" class="flex gap-3 rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition hover:border-brand hover:shadow focus:outline-none focus-visible:ring-2 focus-visible:ring-brand">
                     <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg {{ kinds[result.kind].tone }}">
                       <mat-icon aria-hidden="true">{{ kinds[result.kind].icon }}</mat-icon>
                     </span>
@@ -103,7 +103,7 @@ const KIND_ORDER: SiteSearchKind[] = ['tool', 'resource', 'bootcamp', 'course', 
                       @if (result.note) {
                         <span class="ml-2 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800">{{ result.note | t }}</span>
                       }
-                      <span class="mt-0.5 block font-semibold text-[#032D42]">{{ result.title }}</span>
+                      <span class="mt-0.5 block font-semibold text-navy">{{ result.title }}</span>
                       @if (result.snippet) {
                         <span class="mt-1 block text-sm text-slate-600">{{ result.snippet }}</span>
                       } @else if (result.summary) {
@@ -122,11 +122,11 @@ const KIND_ORDER: SiteSearchKind[] = ['tool', 'resource', 'bootcamp', 'course', 
           }
 
           <div class="mt-6 flex flex-wrap gap-3 text-sm">
-            <a routerLink="/jobs" [queryParams]="{ q: query() }" class="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 font-semibold text-slate-700 hover:border-[#007979]">
+            <a routerLink="/jobs" [queryParams]="{ q: query() }" class="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 font-semibold text-slate-700 hover:border-brand">
               <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[18px]">work</mat-icon>
               {{ 'Search jobs for' | t }} “{{ query() }}”
             </a>
-            <a routerLink="/resources" [queryParams]="{ q: query(), all: '1' }" class="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 font-semibold text-slate-700 hover:border-[#007979]">
+            <a routerLink="/resources" [queryParams]="{ q: query(), all: '1' }" class="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 font-semibold text-slate-700 hover:border-brand">
               <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[18px]">tune</mat-icon>
               {{ 'Filter resources by place and type' | t }}
             </a>

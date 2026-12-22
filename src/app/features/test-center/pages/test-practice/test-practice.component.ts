@@ -50,11 +50,11 @@ import { TestStore } from '../../store/test.store';
   template: `
     <main class="mt-16 min-h-screen bg-slate-50">
       <!-- Page header: exit and breadcrumbs left, mode right -->
-      <header class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">
+      <header class="bg-gradient-to-r from-brand via-brand-via to-brand-end text-white">
         <div class="mx-auto flex max-w-5xl items-center gap-2 px-4 py-2 sm:px-6">
           <button
             type="button"
-            class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/85 hover:bg-white/15 hover:text-white"
+            class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/85 hover:bg-always-white/15 hover:text-white"
             (click)="exit()"
             [attr.aria-label]="'Leave the test' | t"
             [title]="'Leave the test' | t"
@@ -68,7 +68,7 @@ import { TestStore } from '../../store/test.store';
             <mat-icon class="!hidden !h-4 !w-4 shrink-0 !text-base text-white/60 sm:!inline-block" aria-hidden="true">chevron_right</mat-icon>
             <span class="truncate font-semibold">{{ course()?.name || ('Practice test' | t) }}</span>
           </nav>
-          <span class="shrink-0 rounded-full border border-white/25 bg-white/15 px-2.5 py-1 text-xs font-semibold">
+          <span class="shrink-0 rounded-full border border-white/25 bg-always-white/15 px-2.5 py-1 text-xs font-semibold">
             <mat-icon class="!h-3.5 !w-3.5 align-[-2px] !text-[14px]" aria-hidden="true">{{ isExam() ? 'assignment' : 'school' }}</mat-icon>
             {{ (isExam() ? 'Exam mode' : 'Practice mode') | t }}
           </span>
@@ -83,7 +83,7 @@ import { TestStore } from '../../store/test.store';
             <p class="mt-1 text-sm text-slate-600">{{ 'Choose a quiz and press Start to begin.' | t }}</p>
             <a
               [routerLink]="[baseRoute, 'quizzes']"
-              class="mt-4 inline-flex h-10 items-center gap-1 rounded-lg bg-[#007979] px-4 text-sm font-semibold text-white hover:bg-[#006666]"
+              class="mt-4 inline-flex h-10 items-center gap-1 rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark"
             >
               <mat-icon aria-hidden="true">search</mat-icon>{{ 'Browse quizzes' | t }}
             </a>
@@ -103,7 +103,7 @@ import { TestStore } from '../../store/test.store';
                   </span>
                 </div>
                 <div class="mt-1 h-1.5 overflow-hidden rounded-full bg-slate-200" role="progressbar" [attr.aria-valuenow]="answeredPercent()" aria-valuemin="0" aria-valuemax="100">
-                  <div class="h-full rounded-full bg-gradient-to-r from-[#007979] to-[#2a835f] transition-all" [style.width.%]="answeredPercent()"></div>
+                  <div class="h-full rounded-full bg-gradient-to-r from-brand to-brand-end transition-all" [style.width.%]="answeredPercent()"></div>
                 </div>
               </div>
 
@@ -113,7 +113,7 @@ import { TestStore } from '../../store/test.store';
 
               <article class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7">
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class="text-xs font-bold uppercase tracking-wide text-[#007979]">{{ 'Question {0}' | t: [questionNumber()] }}</span>
+                  <span class="text-xs font-bold uppercase tracking-wide text-brand">{{ 'Question {0}' | t: [questionNumber()] }}</span>
                   <span class="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] text-slate-600">{{ difficultyLabel(question.difficulty) | t }}</span>
                   @if (question.type === 'true-false') {
                     <span class="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] text-slate-600">{{ 'True or false' | t }}</span>
@@ -244,7 +244,7 @@ import { TestStore } from '../../store/test.store';
                 @if (!isExam() && !singleClick(question) && !isLocked(question)) {
                   <button
                     type="button"
-                    class="mt-4 inline-flex h-10 items-center gap-1 rounded-lg border border-[#007979] px-4 text-sm font-semibold text-[#007979] hover:bg-teal-50 disabled:opacity-40"
+                    class="mt-4 inline-flex h-10 items-center gap-1 rounded-lg border border-brand px-4 text-sm font-semibold text-brand hover:bg-teal-50 disabled:opacity-40"
                     [disabled]="question.type !== 'ordering' && !hasSelectedAnswer()"
                     (click)="checkAnswer(question)"
                   >
@@ -254,7 +254,7 @@ import { TestStore } from '../../store/test.store';
                 @if (isExam() && question.type === 'ordering' && !hasSelectedAnswer()) {
                   <button
                     type="button"
-                    class="mt-4 inline-flex h-10 items-center gap-1 rounded-lg border border-[#007979] px-4 text-sm font-semibold text-[#007979] hover:bg-teal-50"
+                    class="mt-4 inline-flex h-10 items-center gap-1 rounded-lg border border-brand px-4 text-sm font-semibold text-brand hover:bg-teal-50"
                     (click)="checkAnswer(question)"
                   >
                     <mat-icon aria-hidden="true">done</mat-icon>{{ 'Use this order' | t }}
@@ -291,7 +291,7 @@ import { TestStore } from '../../store/test.store';
                   @if (!isLastQuestion()) {
                     <button
                       type="button"
-                      class="inline-flex h-11 items-center gap-1 rounded-lg bg-[#007979] px-5 font-semibold text-white hover:bg-[#006666] disabled:opacity-50"
+                      class="inline-flex h-11 items-center gap-1 rounded-lg bg-brand px-5 font-semibold text-white hover:bg-brand-dark disabled:opacity-50"
                       [disabled]="!canGoNext()"
                       (click)="nextQuestion()"
                     >
@@ -300,7 +300,7 @@ import { TestStore } from '../../store/test.store';
                   } @else {
                     <button
                       type="button"
-                      class="inline-flex h-11 items-center gap-1 rounded-lg bg-[#007979] px-5 font-semibold text-white hover:bg-[#006666] disabled:opacity-50"
+                      class="inline-flex h-11 items-center gap-1 rounded-lg bg-brand px-5 font-semibold text-white hover:bg-brand-dark disabled:opacity-50"
                       [disabled]="testStore.loading()"
                       (click)="finish()"
                     >
@@ -327,7 +327,7 @@ import { TestStore } from '../../store/test.store';
                   >
                     {{ questionIndex + 1 }}
                     @if (isFlagged(item.id)) {
-                      <span class="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-amber-500 ring-2 ring-white" aria-hidden="true"></span>
+                      <span class="absolute -right-1 -top-1 h-2.5 w-2.5 rounded-full bg-amber-500 ring-2 ring-card" aria-hidden="true"></span>
                     }
                   </button>
                 }
@@ -341,7 +341,7 @@ import { TestStore } from '../../store/test.store';
               </ul>
               <button
                 type="button"
-                class="mt-4 w-full rounded-lg border border-[#007979] py-2 text-sm font-semibold text-[#007979] hover:bg-teal-50 disabled:opacity-50"
+                class="mt-4 w-full rounded-lg border border-brand py-2 text-sm font-semibold text-brand hover:bg-teal-50 disabled:opacity-50"
                 [disabled]="testStore.loading()"
                 (click)="finish()"
               >
@@ -563,7 +563,7 @@ export class TestPracticeComponent {
 
   inputBorder(question: TestQuestion): string {
     if (!this.isLocked(question)) {
-      return 'border-slate-300 bg-white focus:border-[#007979]';
+      return 'border-slate-300 bg-white focus:border-brand';
     }
     return this.isRight(question) ? 'border-emerald-500 bg-white ring-1 ring-emerald-500' : 'border-rose-500 bg-white ring-1 ring-rose-500';
   }
@@ -581,8 +581,8 @@ export class TestPracticeComponent {
     }
 
     return chosen
-      ? 'border-[#007979] bg-teal-50 font-semibold text-[#00605f]'
-      : 'border-slate-200 bg-white text-slate-800 hover:border-[#007979]';
+      ? 'border-brand bg-teal-50 font-semibold text-brand-dark'
+      : 'border-slate-200 bg-white text-slate-800 hover:border-brand';
   }
 
   letterClass(question: TestQuestion, optionId: string): string {
@@ -595,12 +595,12 @@ export class TestPracticeComponent {
       return chosen ? 'border-rose-500 text-rose-700' : 'border-slate-200 text-slate-400';
     }
 
-    return chosen ? 'border-[#007979] bg-[#007979] text-white' : 'border-slate-300 text-slate-500';
+    return chosen ? 'border-brand bg-brand text-white' : 'border-slate-300 text-slate-500';
   }
 
   mapClass(index: number, question: TestQuestion): string {
     if (index === this.currentQuestionIndex()) {
-      return 'bg-[#032d42] text-white';
+      return 'bg-navy text-white';
     }
 
     const answer = this.answerOf(question.id);
@@ -609,7 +609,7 @@ export class TestPracticeComponent {
     }
 
     if (this.isExam() || !this.isLocked(question) || isAnswerCorrect(question, answer)) {
-      return 'bg-teal-100 text-[#00605f] hover:bg-teal-200';
+      return 'bg-teal-100 text-brand-dark hover:bg-teal-200';
     }
 
     return 'bg-rose-100 text-rose-800 hover:bg-rose-200';

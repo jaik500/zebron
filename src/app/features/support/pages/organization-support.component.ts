@@ -27,7 +27,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="min-h-screen bg-gray-50 pt-16">
-      <header class="border-b border-white/10 bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f]">
+      <header class="border-b border-white/10 bg-gradient-to-r from-brand via-brand-via to-brand-end">
         <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
           <div>
             <h1 class="text-2xl font-bold text-white">{{ 'Support Tickets' | t }}</h1>
@@ -38,7 +38,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
               <mat-icon>arrow_back</mat-icon>
               {{ 'Administration' | t }}
             </a>
-            <a mat-flat-button class="!bg-white !text-[#007979]" routerLink="/support" [queryParams]="{ organizationId: organizationId }">
+            <a mat-flat-button class="!bg-white !text-brand" routerLink="/support" [queryParams]="{ organizationId: organizationId }">
               <mat-icon>add</mat-icon>
               {{ 'Ask Zebron' | t }}
             </a>
@@ -53,14 +53,14 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
               type="button"
               role="tab"
               class="-mb-px inline-flex items-center gap-1.5 border-b-2 px-3 py-2 text-sm font-semibold"
-              [class]="tab() === option.key ? 'border-[#007979] text-[#007979]' : 'border-transparent text-gray-600 hover:text-gray-900'"
+              [class]="tab() === option.key ? 'border-brand text-brand' : 'border-transparent text-gray-600 hover:text-gray-900'"
               [attr.aria-selected]="tab() === option.key"
               (click)="tab.set(option.key)"
             >
               <mat-icon class="!h-[18px] !w-[18px] !text-[18px]">{{ option.icon }}</mat-icon>
               {{ option.label | t }}
               @if (waiting(option.key)) {
-                <span class="rounded-full bg-[#007979] px-1.5 text-[11px] font-bold text-white">{{ waiting(option.key) }}</span>
+                <span class="rounded-full bg-brand px-1.5 text-[11px] font-bold text-white">{{ waiting(option.key) }}</span>
               }
             </button>
           }

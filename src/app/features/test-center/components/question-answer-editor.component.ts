@@ -41,7 +41,7 @@ import { AnswerForm, nextOptionId } from '../models/question-answers';
             </div>
           }
         </div>
-        <button type="button" class="mt-2 text-sm font-semibold text-[#007979] hover:underline" (click)="addAccepted()">
+        <button type="button" class="mt-2 text-sm font-semibold text-brand hover:underline" (click)="addAccepted()">
           + {{ 'Add another accepted answer' | t }}
         </button>
       }
@@ -113,7 +113,7 @@ import { AnswerForm, nextOptionId } from '../models/question-answers';
           }
         </div>
         @if (form().type !== 'true-false' && form().options.length < 10) {
-          <button type="button" class="mt-2 text-sm font-semibold text-[#007979] hover:underline" (click)="addOption()">
+          <button type="button" class="mt-2 text-sm font-semibold text-brand hover:underline" (click)="addOption()">
             + {{ (form().type === 'ordering' ? 'Add a step' : 'Add an answer') | t }}
           </button>
         }

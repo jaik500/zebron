@@ -27,7 +27,7 @@ const VIEW_KEY = 'zebron:knowledge-view';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [DatePipe, RouterLink, MatIconModule, TranslatePipe],
   template: `
-    <section class="relative overflow-hidden bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">
+    <section class="relative overflow-hidden bg-gradient-to-r from-brand via-brand-via to-brand-end text-white">
       <div class="relative mx-auto max-w-7xl px-5 pb-2 pt-20 sm:px-6 lg:px-8">
         <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div class="flex min-w-0 items-center justify-between gap-3">
@@ -36,7 +36,7 @@ const VIEW_KEY = 'zebron:knowledge-view';
             <button
               type="button"
               (click)="toggleSearch()"
-              class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-white/90 transition hover:bg-white/15 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 lg:hidden"
+              class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-white/90 transition hover:bg-always-white/15 hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 lg:hidden"
               [attr.aria-label]="(searchOpen() ? 'Close search' : 'Search articles') | t"
               [attr.aria-expanded]="searchOpen()"
               aria-controls="knowledge-search"
@@ -93,7 +93,7 @@ const VIEW_KEY = 'zebron:knowledge-view';
                 type="button"
                 (click)="showAllCategories.set(!showAllCategories())"
                 [attr.aria-expanded]="showAllCategories()"
-                class="inline-flex shrink-0 items-center rounded-full border border-white/40 px-2.5 py-1 text-xs leading-4 text-white hover:bg-white/15 sm:hidden"
+                class="inline-flex shrink-0 items-center rounded-full border border-white/40 px-2.5 py-1 text-xs leading-4 text-white hover:bg-always-white/15 sm:hidden"
               >
                 {{ (showAllCategories() ? 'Less' : 'More') | t }}
               </button>
@@ -115,7 +115,7 @@ const VIEW_KEY = 'zebron:knowledge-view';
             </p>
             @if (!signedIn()) {
               <p class="mt-1 text-sm text-slate-500">
-                <a routerLink="/login" class="font-semibold text-[#007979] hover:underline">{{ 'Sign in' | t }}</a>
+                <a routerLink="/login" class="font-semibold text-brand hover:underline">{{ 'Sign in' | t }}</a>
                 {{ 'to see more articles.' | t }}
               </p>
             }
@@ -147,15 +147,15 @@ const VIEW_KEY = 'zebron:knowledge-view';
                 <li>
                   <a
                     [routerLink]="['/knowledge', article.id]"
-                    class="group flex min-w-0 items-center gap-3 px-4 py-3 transition hover:bg-[#F3FAFA] focus:outline-none focus-visible:bg-[#F3FAFA]"
+                    class="group flex min-w-0 items-center gap-3 px-4 py-3 transition hover:bg-brand-faint focus:outline-none focus-visible:bg-brand-faint"
                   >
                     <span class="min-w-0 flex-1">
-                      <span class="block truncate text-[15px] font-semibold text-[#032D42] group-hover:text-[#007979]">{{ article.title }}</span>
+                      <span class="block truncate text-[15px] font-semibold text-navy group-hover:text-brand">{{ article.title }}</span>
                       @if (article.summary) {
                         <span class="mt-0.5 block truncate text-sm text-slate-600">{{ article.summary }}</span>
                       }
                       <span class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-slate-500">
-                        <span class="font-medium text-[#006666]">{{ typeLabel(article) | t }}</span>
+                        <span class="font-medium text-brand-dark">{{ typeLabel(article) | t }}</span>
                         @if (article.category) {
                           <span aria-hidden="true">·</span>
                           <span>{{ article.category | t }}</span>
@@ -164,7 +164,7 @@ const VIEW_KEY = 'zebron:knowledge-view';
                         <span>{{ (article.updatedAt | date: 'mediumDate') }}</span>
                       </span>
                     </span>
-                    <mat-icon class="shrink-0 !text-slate-300 group-hover:!text-[#007979]" aria-hidden="true">chevron_right</mat-icon>
+                    <mat-icon class="shrink-0 !text-slate-300 group-hover:!text-brand" aria-hidden="true">chevron_right</mat-icon>
                   </a>
                 </li>
               }
@@ -174,15 +174,15 @@ const VIEW_KEY = 'zebron:knowledge-view';
             @for (article of filtered(); track article.id) {
               <a
                 [routerLink]="['/knowledge', article.id]"
-                class="group flex min-w-0 flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-[#007979]/40 hover:shadow-md"
+                class="group flex min-w-0 flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-md"
               >
                 <div class="flex flex-wrap items-center gap-1.5 text-xs">
-                  <span class="rounded-full bg-[#007979]/10 px-2 py-0.5 font-medium text-[#006666]">{{ typeLabel(article) | t }}</span>
+                  <span class="rounded-full bg-brand/10 px-2 py-0.5 font-medium text-brand-dark">{{ typeLabel(article) | t }}</span>
                   @if (article.category) {
                     <span class="rounded-full bg-slate-100 px-2 py-0.5 text-slate-600">{{ article.category | t }}</span>
                   }
                 </div>
-                <h2 class="mt-3 text-lg font-bold text-[#032D42] group-hover:text-[#007979]">{{ article.title }}</h2>
+                <h2 class="mt-3 text-lg font-bold text-navy group-hover:text-brand">{{ article.title }}</h2>
                 @if (article.summary) {
                   <p class="mt-1.5 line-clamp-3 flex-1 text-sm leading-6 text-slate-600">{{ article.summary }}</p>
                 }
@@ -337,8 +337,8 @@ export class PublicKnowledgeComponent {
 
   protected chipClass(active: boolean): string {
     return active
-      ? 'shrink-0 rounded-full border border-white bg-white px-2.5 py-1 text-xs font-semibold leading-4 text-[#006666]'
-      : 'shrink-0 rounded-full border border-white/30 bg-white/10 px-2.5 py-1 text-xs leading-4 text-white hover:bg-white/20';
+      ? 'shrink-0 rounded-full border border-card bg-white px-2.5 py-1 text-xs font-semibold leading-4 text-brand-dark'
+      : 'shrink-0 rounded-full border border-white/30 bg-always-white/10 px-2.5 py-1 text-xs leading-4 text-white hover:bg-always-white/20';
   }
 
   protected typeLabel(article: KnowledgeArticle): string {

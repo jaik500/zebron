@@ -72,11 +72,11 @@ interface FormatTool {
   ],
   template: `
     <main class="mt-16 min-h-screen bg-slate-50">
-      <header class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">
+      <header class="bg-gradient-to-r from-brand via-brand-via to-brand-end text-white">
         <div class="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2 sm:px-6 lg:px-8">
           <a
             [routerLink]="context.basePath"
-            class="zb-back-nav inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/85 transition hover:bg-white/15 hover:text-white focus:outline-none focus:ring-2 focus:ring-white/50"
+            class="zb-back-nav inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/85 transition hover:bg-always-white/15 hover:text-white focus:outline-none focus:ring-2 focus:ring-white/50"
             [attr.aria-label]="'Back to the blog' | t"
             [title]="'Back to the blog' | t"
           >
@@ -113,7 +113,7 @@ interface FormatTool {
                 [(ngModel)]="title"
                 maxlength="160"
                 [placeholder]="'Post title' | t"
-                class="w-full border-0 bg-transparent text-2xl font-bold text-[#032D42] outline-none placeholder:text-slate-300 sm:text-3xl"
+                class="w-full border-0 bg-transparent text-2xl font-bold text-navy outline-none placeholder:text-slate-300 sm:text-3xl"
               />
 
               <label for="blog-excerpt" class="sr-only">{{ 'Summary' | t }}</label>
@@ -135,8 +135,8 @@ interface FormatTool {
                   <button
                     type="button"
                     (click)="cover.set(option.key)"
-                    class="h-8 w-10 shrink-0 rounded-md ring-offset-2 transition focus:outline-none focus:ring-2 focus:ring-[#007979] sm:w-12"
-                    [ngClass]="[cover() === option.key ? 'ring-2 ring-[#032D42]' : '', showAllCovers() || phoneCovers().has(option.key) ? '' : 'hidden sm:block']"
+                    class="h-8 w-10 shrink-0 rounded-md ring-offset-2 transition focus:outline-none focus:ring-2 focus:ring-brand sm:w-12"
+                    [ngClass]="[cover() === option.key ? 'ring-2 ring-navy' : '', showAllCovers() || phoneCovers().has(option.key) ? '' : 'hidden sm:block']"
                     [style.background]="option.value"
                     [attr.aria-pressed]="cover() === option.key"
                     [attr.aria-label]="'Cover {0}' | t: [$index + 1]"
@@ -146,7 +146,7 @@ interface FormatTool {
                   <button
                     type="button"
                     (click)="showAllCovers.set(!showAllCovers())"
-                    class="inline-flex h-8 shrink-0 items-center gap-0.5 rounded-md px-2 text-xs font-semibold text-[#007979] hover:bg-teal-50 sm:hidden"
+                    class="inline-flex h-8 shrink-0 items-center gap-0.5 rounded-md px-2 text-xs font-semibold text-brand hover:bg-teal-50 sm:hidden"
                     [attr.aria-expanded]="showAllCovers()"
                   >
                     {{ (showAllCovers() ? 'Less' : 'More') | t }}
@@ -177,7 +177,7 @@ interface FormatTool {
                       [disabled]="uploading()"
                       [attr.aria-label]="(uploading() === 'cover' ? 'Uploading...' : coverImage() ? 'Change' : 'Upload') | t"
                       [title]="(coverImage() ? 'Change' : 'Upload') | t"
-                      class="inline-flex h-9 w-9 items-center justify-center gap-1 rounded-lg border border-slate-200 bg-white text-sm sm:w-auto sm:px-3 font-semibold text-slate-700 transition hover:border-[#007979] hover:text-[#007979] disabled:opacity-50"
+                      class="inline-flex h-9 w-9 items-center justify-center gap-1 rounded-lg border border-slate-200 bg-white text-sm sm:w-auto sm:px-3 font-semibold text-slate-700 transition hover:border-brand hover:text-brand disabled:opacity-50"
                     >
                       <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">upload</mat-icon>
                       <span class="hidden sm:inline">{{ (uploading() === 'cover' ? 'Uploading...' : coverImage() ? 'Change' : 'Upload') | t }}</span>
@@ -206,7 +206,7 @@ interface FormatTool {
                       [ngModel]="coverImage()"
                       (ngModelChange)="coverImage.set($event)"
                       [placeholder]="'Or paste an image address (https://...)' | t"
-                      class="h-9 w-full rounded-lg border border-slate-200 px-2 text-sm outline-none focus:border-[#007979]"
+                      class="h-9 w-full rounded-lg border border-slate-200 px-2 text-sm outline-none focus:border-brand"
                     />
                   </label>
                   <label class="block">
@@ -216,7 +216,7 @@ interface FormatTool {
                       [(ngModel)]="coverImageAlt"
                       maxlength="200"
                       [placeholder]="'Describe the photo (for screen readers)' | t"
-                      class="h-9 w-full rounded-lg border border-slate-200 px-2 text-sm outline-none focus:border-[#007979]"
+                      class="h-9 w-full rounded-lg border border-slate-200 px-2 text-sm outline-none focus:border-brand"
                     />
                   </label>
                 </div>
@@ -265,7 +265,7 @@ interface FormatTool {
                 <button
                   type="button"
                   (click)="preview.set(!preview())"
-                  class="inline-flex h-8 items-center gap-1 rounded-md px-2 text-sm font-semibold text-[#007979] hover:bg-[#e5f4f4]"
+                  class="inline-flex h-8 items-center gap-1 rounded-md px-2 text-sm font-semibold text-brand hover:bg-brand-soft"
                   [attr.aria-pressed]="preview()"
                 >
                   <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">{{ preview() ? 'edit' : 'visibility' }}</mat-icon>
@@ -297,7 +297,7 @@ interface FormatTool {
 
                 <ol class="mb-4 flex gap-1 text-[11px] font-semibold" [attr.aria-label]="'Status' | t">
                   @for (step of steps(); track step.label) {
-                    <li class="flex-1 rounded-md px-1 py-1.5 text-center" [ngClass]="step.done ? 'bg-[#007979] text-white' : 'bg-slate-100 text-slate-500'">
+                    <li class="flex-1 rounded-md px-1 py-1.5 text-center" [ngClass]="step.done ? 'bg-brand text-white' : 'bg-slate-100 text-slate-500'">
                       {{ step.label | t }}
                     </li>
                   }
@@ -348,11 +348,11 @@ interface FormatTool {
                 @if (canPublish()) {
                   <div class="mb-3 space-y-2" role="radiogroup" [attr.aria-label]="'When to publish' | t">
                     <label class="flex items-center gap-2 text-sm">
-                      <input type="radio" name="when" value="now" [(ngModel)]="when" class="accent-[#007979]" />
+                      <input type="radio" name="when" value="now" [(ngModel)]="when" class="accent-brand" />
                       {{ 'Publish now' | t }}
                     </label>
                     <label class="flex items-center gap-2 text-sm">
-                      <input type="radio" name="when" value="later" [(ngModel)]="when" class="accent-[#007979]" />
+                      <input type="radio" name="when" value="later" [(ngModel)]="when" class="accent-brand" />
                       {{ 'Schedule' | t }}
                     </label>
                     @if (when === 'later') {
@@ -363,7 +363,7 @@ interface FormatTool {
                         name="publishAt"
                         [(ngModel)]="publishAt"
                         [min]="minPublishAt"
-                        class="h-10 w-full rounded-lg border border-slate-200 px-2 text-sm outline-none focus:border-[#007979]"
+                        class="h-10 w-full rounded-lg border border-slate-200 px-2 text-sm outline-none focus:border-brand"
                       />
                     }
                   </div>
@@ -382,7 +382,7 @@ interface FormatTool {
                     type="button"
                     (click)="save(primaryAction())"
                     [disabled]="!canSave() || store.saving()"
-                    class="h-10 rounded-lg bg-[#007979] px-4 text-sm font-bold text-white transition hover:bg-[#006666] disabled:cursor-not-allowed disabled:bg-slate-300"
+                    class="h-10 rounded-lg bg-brand px-4 text-sm font-bold text-white transition hover:bg-brand-dark disabled:cursor-not-allowed disabled:bg-slate-300"
                   >
                     {{ (store.saving() ? 'Saving...' : primaryLabel()) | t }}
                   </button>
@@ -390,7 +390,7 @@ interface FormatTool {
                     type="button"
                     (click)="save('draft')"
                     [disabled]="!title.trim() || store.saving()"
-                    class="h-10 rounded-lg border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 transition hover:border-[#007979] hover:text-[#007979] disabled:opacity-50"
+                    class="h-10 rounded-lg border border-slate-200 bg-white px-4 text-sm font-semibold text-slate-700 transition hover:border-brand hover:text-brand disabled:opacity-50"
                   >
                     {{ 'Save draft' | t }}
                   </button>

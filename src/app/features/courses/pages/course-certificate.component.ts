@@ -51,12 +51,12 @@ import { ShareLinkButtonComponent } from '../../../shared/share-link-button.comp
         @if (store.courseLoading() || (!store.progressLoaded() && signedIn())) {
           <div class="h-96 animate-pulse rounded-2xl bg-slate-200/70" aria-hidden="true"></div>
         } @else if (record(); as progress) {
-          <section class="certificate rounded-2xl border-[6px] border-double border-[#007979] bg-white px-6 py-10 text-center shadow-sm sm:px-12">
-            <mat-icon class="!h-12 !w-12 !text-[48px] text-[#007979]" aria-hidden="true">workspace_premium</mat-icon>
-            <p class="mt-2 text-xs font-bold uppercase tracking-[0.2em] text-[#007979]">{{ 'Certificate of completion' | t }}</p>
+          <section class="certificate rounded-2xl border-[6px] border-double border-brand bg-white px-6 py-10 text-center shadow-sm sm:px-12">
+            <mat-icon class="!h-12 !w-12 !text-[48px] text-brand" aria-hidden="true">workspace_premium</mat-icon>
+            <p class="mt-2 text-xs font-bold uppercase tracking-[0.2em] text-brand">{{ 'Certificate of completion' | t }}</p>
             <h1 class="mt-3 text-2xl font-bold text-slate-900 sm:text-3xl">{{ progress.courseTitle }}</h1>
             <p class="mt-6 text-sm text-slate-500">{{ 'This certifies that' | t }}</p>
-            <p class="mt-1 text-3xl font-semibold text-[#007979]">{{ progress.learnerName }}</p>
+            <p class="mt-1 text-3xl font-semibold text-brand">{{ progress.learnerName }}</p>
             <p class="mx-auto mt-4 max-w-lg text-sm text-slate-600">
               {{ 'completed {0} lessons on {1}.' | t: [progress.lessonCount, completedOn()] }}
             </p>
@@ -67,7 +67,7 @@ import { ShareLinkButtonComponent } from '../../../shared/share-link-button.comp
             @if (progress.skills.length) {
               <div class="mt-5 flex flex-wrap justify-center gap-1.5">
                 @for (skill of progress.skills; track skill) {
-                  <span class="rounded-md bg-teal-50 px-2 py-0.5 text-xs text-[#007979]">{{ skill }}</span>
+                  <span class="rounded-md bg-teal-50 px-2 py-0.5 text-xs text-brand">{{ skill }}</span>
                 }
               </div>
             }
@@ -76,7 +76,7 @@ import { ShareLinkButtonComponent } from '../../../shared/share-link-button.comp
               {{ 'Issued by {0}' | t: [issuer()] }} · {{ 'Certificate {0}' | t: [code()] }}
             </p>
             <p class="mt-1 text-xs text-slate-500">
-              {{ 'Check it at' | t }} <a [routerLink]="['/verify', code()]" class="font-medium text-[#007979] hover:underline">{{ verifyUrl() }}</a>
+              {{ 'Check it at' | t }} <a [routerLink]="['/verify', code()]" class="font-medium text-brand hover:underline">{{ verifyUrl() }}</a>
             </p>
           </section>
 
@@ -84,7 +84,7 @@ import { ShareLinkButtonComponent } from '../../../shared/share-link-button.comp
             <button
               type="button"
               (click)="print()"
-              class="inline-flex h-10 items-center gap-1 rounded-lg bg-[#007979] px-4 text-sm font-semibold text-white hover:bg-[#006666]"
+              class="inline-flex h-10 items-center gap-1 rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark"
             >
               <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">print</mat-icon>{{ 'Print or save as PDF' | t }}
             </button>
@@ -110,7 +110,7 @@ import { ShareLinkButtonComponent } from '../../../shared/share-link-button.comp
           <div class="rounded-2xl border border-slate-200 bg-white p-8 text-center">
             <mat-icon class="!h-10 !w-10 !text-[40px] text-slate-400" aria-hidden="true">workspace_premium</mat-icon>
             <p class="mt-2 text-slate-700">{{ (store.course()?.finalExam ? 'Finish every lesson and pass the final exam to earn the certificate.' : 'This course does not award a certificate.') | t }}</p>
-            <a [routerLink]="coursePath()" class="mt-3 inline-block font-semibold text-[#007979] hover:underline">{{ 'Back to the course' | t }}</a>
+            <a [routerLink]="coursePath()" class="mt-3 inline-block font-semibold text-brand hover:underline">{{ 'Back to the course' | t }}</a>
           </div>
         }
       </div>

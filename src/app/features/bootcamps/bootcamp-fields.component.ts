@@ -16,7 +16,7 @@ import { BootcampSummary, dateLabel, fieldLabel } from './bootcamp.model';
     @if (summary(); as info) {
       <ul class="flex flex-wrap items-center gap-1" aria-label="Programs">
         @for (field of shown(); track field) {
-          <li class="rounded-full bg-white/80 px-2 py-0.5 font-medium text-[#035e5e] ring-1 ring-[#007979]/25 {{ small() ? 'text-[11px]' : 'text-xs' }}">
+          <li class="rounded-full bg-white/80 px-2 py-0.5 font-medium text-brand-dark ring-1 ring-brand/25 {{ small() ? 'text-[11px]' : 'text-xs' }}">
             {{ label(field) }}
           </li>
         }
@@ -33,7 +33,7 @@ import { BootcampSummary, dateLabel, fieldLabel } from './bootcamp.model';
             </span>
           }
           @if (info.recommended) {
-            <span class="inline-flex items-center gap-1 font-semibold text-[#007979]">
+            <span class="inline-flex items-center gap-1 font-semibold text-brand">
               <mat-icon class="!h-3.5 !w-3.5 !text-[14px]" aria-hidden="true">verified</mat-icon>
               Recommended
             </span>

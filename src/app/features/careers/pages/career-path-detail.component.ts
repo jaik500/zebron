@@ -63,7 +63,7 @@ const PROJECT_STATUS: Record<string, { label: string; classes: string }> = {
       <app-course-header basePath="/courses" backLink="/courses" [crumbs]="crumbs()" [activeTab]="'learning'" [canManage]="isAdmin()" />
 
       <div class="mx-auto max-w-6xl px-4 pt-6 sm:px-6">
-        <a routerLink="/courses" class="zb-back-nav inline-flex items-center gap-1 text-sm font-semibold text-[#007979] hover:underline">
+        <a routerLink="/courses" class="zb-back-nav inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline">
           <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">arrow_back</mat-icon>{{ 'Back to My learning' | t }}
         </a>
       </div>
@@ -77,7 +77,7 @@ const PROJECT_STATUS: Record<string, { label: string; classes: string }> = {
         <div class="mx-auto max-w-xl px-4 py-16 text-center">
           <mat-icon class="!h-12 !w-12 !text-[48px] text-slate-300" aria-hidden="true">route</mat-icon>
           <h1 class="mt-2 text-xl font-bold text-slate-900">{{ 'This career path is not available.' | t }}</h1>
-          <a routerLink="/courses/careers" class="mt-4 inline-flex h-10 items-center rounded-lg bg-[#007979] px-4 text-sm font-semibold text-white hover:bg-[#006666]">
+          <a routerLink="/courses/careers" class="mt-4 inline-flex h-10 items-center rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark">
             {{ 'See all career paths' | t }}
           </a>
         </div>
@@ -89,7 +89,7 @@ const PROJECT_STATUS: Record<string, { label: string; classes: string }> = {
           <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
             <div class="flex flex-wrap gap-2 text-xs font-semibold">
               @if (p.field) {
-                <span class="rounded-full bg-teal-50 px-2 py-0.5 text-[#006666]">{{ p.field }}</span>
+                <span class="rounded-full bg-teal-50 px-2 py-0.5 text-brand-dark">{{ p.field }}</span>
               }
               <span class="rounded-full bg-slate-100 px-2 py-0.5 text-slate-700">{{ levelLabel() | t }}</span>
               @if (p.status === 'draft') {
@@ -124,12 +124,12 @@ const PROJECT_STATUS: Record<string, { label: string; classes: string }> = {
 
             <div class="mt-5 flex flex-wrap items-center gap-3">
               @if (!uid()) {
-                <a routerLink="/login" class="inline-flex h-11 items-center gap-2 rounded-lg bg-[#007979] px-5 font-semibold text-white hover:bg-[#006666]">
+                <a routerLink="/login" class="inline-flex h-11 items-center gap-2 rounded-lg bg-brand px-5 font-semibold text-white hover:bg-brand-dark">
                   <mat-icon aria-hidden="true">login</mat-icon>
                   {{ 'Sign in to choose this career' | t }}
                 </a>
               } @else if (!plan()) {
-                <button type="button" (click)="follow()" [disabled]="busy()" class="inline-flex h-11 items-center gap-2 rounded-lg bg-[#007979] px-5 font-semibold text-white hover:bg-[#006666] disabled:opacity-60">
+                <button type="button" (click)="follow()" [disabled]="busy()" class="inline-flex h-11 items-center gap-2 rounded-lg bg-brand px-5 font-semibold text-white hover:bg-brand-dark disabled:opacity-60">
                   <mat-icon aria-hidden="true">flag</mat-icon>
                   {{ 'Choose this career' | t }}
                 </button>
@@ -146,7 +146,7 @@ const PROJECT_STATUS: Record<string, { label: string; classes: string }> = {
           @if (uid()) {
             <section aria-labelledby="standing-title" class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
               <h2 id="standing-title" class="flex items-center gap-2 text-lg font-semibold text-slate-900">
-                <mat-icon class="text-[#007979]" aria-hidden="true">insights</mat-icon>
+                <mat-icon class="text-brand" aria-hidden="true">insights</mat-icon>
                 {{ 'Where you stand' | t }}
               </h2>
 
@@ -195,19 +195,19 @@ const PROJECT_STATUS: Record<string, { label: string; classes: string }> = {
 
               @if (info.next; as next) {
                 <div class="mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-teal-200 bg-teal-50/60 p-4">
-                  <mat-icon class="text-[#007979]" aria-hidden="true">tips_and_updates</mat-icon>
+                  <mat-icon class="text-brand" aria-hidden="true">tips_and_updates</mat-icon>
                   <div class="min-w-0 flex-1">
-                    <p class="text-xs font-semibold uppercase tracking-wide text-[#006666]">{{ 'Recommended next' | t }}</p>
+                    <p class="text-xs font-semibold uppercase tracking-wide text-brand-dark">{{ 'Recommended next' | t }}</p>
                     <p class="font-semibold text-slate-900">{{ next.title }}</p>
                     <p class="text-sm text-slate-600">{{ kindLabel(next) | t }}</p>
                   </div>
                   @if (stepLink(next); as link) {
-                    <a [routerLink]="link" class="inline-flex h-10 items-center gap-1 rounded-lg bg-[#007979] px-4 text-sm font-semibold text-white hover:bg-[#006666]">
+                    <a [routerLink]="link" class="inline-flex h-10 items-center gap-1 rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark">
                       <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">play_arrow</mat-icon>
                       {{ 'Go' | t }}
                     </a>
                   } @else {
-                    <a [href]="'#step-' + next.id" class="inline-flex h-10 items-center gap-1 rounded-lg bg-[#007979] px-4 text-sm font-semibold text-white hover:bg-[#006666]">
+                    <a [href]="'#step-' + next.id" class="inline-flex h-10 items-center gap-1 rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark">
                       {{ 'Show in roadmap' | t }}
                     </a>
                   }
@@ -216,7 +216,7 @@ const PROJECT_STATUS: Record<string, { label: string; classes: string }> = {
 
               @if (info.fromOtherCourses.length) {
                 <p class="mt-3 text-sm text-slate-600">
-                  <mat-icon class="!h-4 !w-4 align-[-3px] !text-base text-[#007979]" aria-hidden="true">info</mat-icon>
+                  <mat-icon class="!h-4 !w-4 align-[-3px] !text-base text-brand" aria-hidden="true">info</mat-icon>
                   {{ 'You studied some of these skills in other courses: {0}. Pass the stage assessment or project to count them as verified.' | t: [info.fromOtherCourses.join(', ')] }}
                 </p>
               }
@@ -227,7 +227,7 @@ const PROJECT_STATUS: Record<string, { label: string; classes: string }> = {
             <!-- ================= Roadmap: Stage | Required skills | Learning & proof ================= -->
             <section aria-labelledby="roadmap-title" class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
               <h2 id="roadmap-title" class="flex items-center gap-2 border-b border-slate-100 px-5 py-4 text-lg font-semibold text-slate-900">
-                <mat-icon class="text-[#007979]" aria-hidden="true">route</mat-icon>
+                <mat-icon class="text-brand" aria-hidden="true">route</mat-icon>
                 {{ 'Career roadmap' | t }}
               </h2>
               <div class="hidden grid-cols-[64px_minmax(0,0.8fr)_minmax(0,1.6fr)] gap-4 border-b border-slate-100 bg-slate-50 px-5 py-2 text-xs font-semibold uppercase tracking-wide text-slate-500 md:grid" aria-hidden="true">
@@ -240,7 +240,7 @@ const PROJECT_STATUS: Record<string, { label: string; classes: string }> = {
                   @let level = competency(stage);
                   <li class="grid gap-3 border-b border-slate-100 px-5 py-4 last:border-b-0 md:grid-cols-[64px_minmax(0,0.8fr)_minmax(0,1.6fr)] md:gap-4">
                     <div class="flex items-center gap-2 md:block">
-                      <span class="flex h-9 w-9 items-center justify-center rounded-full text-sm font-bold text-white" [class]="level === 'verified' ? 'bg-emerald-600' : 'bg-[#032D42]'">
+                      <span class="flex h-9 w-9 items-center justify-center rounded-full text-sm font-bold text-white" [class]="level === 'verified' ? 'bg-emerald-600' : 'bg-navy'">
                         @if (level === 'verified') {
                           <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">verified</mat-icon>
                         } @else {
@@ -266,7 +266,7 @@ const PROJECT_STATUS: Record<string, { label: string; classes: string }> = {
                       @if (stage.skills.length) {
                         <ul class="mt-2 flex flex-wrap gap-1.5" [attr.aria-label]="'Required skills' | t">
                           @for (skill of stage.skills; track skill) {
-                            <li class="rounded-full bg-teal-50 px-2.5 py-0.5 text-xs font-medium text-[#006666]">{{ skill }}</li>
+                            <li class="rounded-full bg-teal-50 px-2.5 py-0.5 text-xs font-medium text-brand-dark">{{ skill }}</li>
                           }
                         </ul>
                       }
@@ -300,7 +300,7 @@ const PROJECT_STATUS: Record<string, { label: string; classes: string }> = {
                               <div class="mt-2 flex flex-wrap items-center gap-2">
                                 @if (step.kind === 'course') {
                                   @if (courseAvailable(step)) {
-                                    <a [routerLink]="['/courses', step.courseId]" class="inline-flex h-8 items-center rounded-lg bg-[#007979] px-3 text-sm font-semibold text-white hover:bg-[#006666]">
+                                    <a [routerLink]="['/courses', step.courseId]" class="inline-flex h-8 items-center rounded-lg bg-brand px-3 text-sm font-semibold text-white hover:bg-brand-dark">
                                       {{ (done(step) ? 'Review course' : courseProgress(step) > 0 ? 'Continue course' : 'Start course') | t }}
                                     </a>
                                   } @else {
@@ -313,7 +313,7 @@ const PROJECT_STATUS: Record<string, { label: string; classes: string }> = {
                                   </a>
                                 }
                                 @if (step.url) {
-                                  <a [href]="step.url" target="_blank" rel="noopener noreferrer" class="inline-flex h-8 items-center gap-1 rounded-lg border border-slate-300 px-3 text-sm font-semibold text-slate-700 hover:border-[#007979] hover:text-[#007979]">
+                                  <a [href]="step.url" target="_blank" rel="noopener noreferrer" class="inline-flex h-8 items-center gap-1 rounded-lg border border-slate-300 px-3 text-sm font-semibold text-slate-700 hover:border-brand hover:text-brand">
                                     {{ (step.kind === 'project' ? 'Project brief' : 'Open link') | t }}
                                     <mat-icon class="!h-4 !w-4 !text-base" aria-hidden="true">open_in_new</mat-icon>
                                     <span class="sr-only">{{ '(opens in a new tab)' | t }}</span>
@@ -325,7 +325,7 @@ const PROJECT_STATUS: Record<string, { label: string; classes: string }> = {
                                     (click)="toggle(step)"
                                     [disabled]="busy()"
                                     class="inline-flex h-8 items-center gap-1 rounded-lg px-2 text-sm font-semibold disabled:opacity-60"
-                                    [class]="done(step) ? 'text-slate-600 hover:bg-slate-100' : 'text-[#007979] hover:bg-teal-50'"
+                                    [class]="done(step) ? 'text-slate-600 hover:bg-slate-100' : 'text-brand hover:bg-teal-50'"
                                     [attr.aria-pressed]="done(step)"
                                   >
                                     <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">{{ done(step) ? 'undo' : 'check_circle' }}</mat-icon>
@@ -341,7 +341,7 @@ const PROJECT_STATUS: Record<string, { label: string; classes: string }> = {
                                   <p class="flex flex-wrap items-center gap-2 text-sm">
                                     <span class="rounded-full px-2 py-0.5 text-xs font-semibold" [class]="projectStatus(project).classes">{{ projectStatus(project).label | t }}</span>
                                     @if (project?.url) {
-                                      <a [href]="project!.url" target="_blank" rel="noopener noreferrer" class="truncate text-[#007979] underline">{{ 'Your submission' | t }}<span class="sr-only"> {{ '(opens in a new tab)' | t }}</span></a>
+                                      <a [href]="project!.url" target="_blank" rel="noopener noreferrer" class="truncate text-brand underline">{{ 'Your submission' | t }}<span class="sr-only"> {{ '(opens in a new tab)' | t }}</span></a>
                                     }
                                   </p>
                                   @if (project?.feedback) {
@@ -356,7 +356,7 @@ const PROJECT_STATUS: Record<string, { label: string; classes: string }> = {
                                           type="url"
                                           required
                                           placeholder="https://"
-                                          class="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm focus:border-[#007979] focus:outline-none focus:ring-2 focus:ring-teal-100"
+                                          class="h-10 w-full rounded-lg border border-slate-300 bg-white px-3 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-teal-100"
                                           [value]="projectUrl()"
                                           (input)="projectUrl.set($any($event.target).value)"
                                         />
@@ -365,7 +365,7 @@ const PROJECT_STATUS: Record<string, { label: string; classes: string }> = {
                                           [id]="'project-notes-' + step.id"
                                           rows="3"
                                           maxlength="2000"
-                                          class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-[#007979] focus:outline-none focus:ring-2 focus:ring-teal-100"
+                                          class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-teal-100"
                                           [value]="projectNotes()"
                                           (input)="projectNotes.set($any($event.target).value)"
                                         ></textarea>
@@ -406,16 +406,16 @@ const PROJECT_STATUS: Record<string, { label: string; classes: string }> = {
               @if (info.courses.length) {
                 <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm" aria-labelledby="courses-title">
                   <h2 id="courses-title" class="flex items-center gap-2 font-semibold text-slate-900">
-                    <mat-icon class="!h-5 !w-5 !text-[20px] text-[#007979]" aria-hidden="true">school</mat-icon>
+                    <mat-icon class="!h-5 !w-5 !text-[20px] text-brand" aria-hidden="true">school</mat-icon>
                     {{ 'Recommended courses' | t }}
                   </h2>
                   <ul class="mt-2 space-y-1.5">
                     @for (step of info.courses.slice(0, 5); track step.id) {
                       <li class="text-sm">
                         @if (stepLink(step); as link) {
-                          <a [routerLink]="link" class="text-[#007979] hover:underline">{{ step.title }}</a>
+                          <a [routerLink]="link" class="text-brand hover:underline">{{ step.title }}</a>
                         } @else if (step.url) {
-                          <a [href]="step.url" target="_blank" rel="noopener noreferrer" class="text-[#007979] hover:underline">{{ step.title }}<span class="sr-only"> {{ '(opens in a new tab)' | t }}</span></a>
+                          <a [href]="step.url" target="_blank" rel="noopener noreferrer" class="text-brand hover:underline">{{ step.title }}<span class="sr-only"> {{ '(opens in a new tab)' | t }}</span></a>
                         } @else {
                           <span class="text-slate-700">{{ step.title }}</span> <span class="text-xs text-slate-500">({{ 'coming soon' | t }})</span>
                         }
@@ -434,7 +434,7 @@ const PROJECT_STATUS: Record<string, { label: string; classes: string }> = {
                   <ul class="mt-2 space-y-1.5">
                     @for (step of info.projects; track step.id) {
                       <li class="flex items-start justify-between gap-2 text-sm">
-                        <a [href]="'#step-' + step.id" class="min-w-0 text-[#007979] hover:underline">{{ step.title }}</a>
+                        <a [href]="'#step-' + step.id" class="min-w-0 text-brand hover:underline">{{ step.title }}</a>
                         <span class="shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold" [class]="projectStatus(projectFor(step)).classes">{{ projectStatus(projectFor(step)).label | t }}</span>
                       </li>
                     }
@@ -450,7 +450,7 @@ const PROJECT_STATUS: Record<string, { label: string; classes: string }> = {
                   </h2>
                   <ul class="mt-2 space-y-1">
                     @for (step of info.certifications; track step.id) {
-                      <li><a [routerLink]="['/courses/certifications', step.certificationKey]" class="text-sm text-[#007979] hover:underline">{{ step.title }}</a></li>
+                      <li><a [routerLink]="['/courses/certifications', step.certificationKey]" class="text-sm text-brand hover:underline">{{ step.title }}</a></li>
                     }
                   </ul>
                 </section>
@@ -458,7 +458,7 @@ const PROJECT_STATUS: Record<string, { label: string; classes: string }> = {
 
               <section class="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm" aria-labelledby="jobs-title">
                 <h2 id="jobs-title" class="flex items-center gap-2 font-semibold text-slate-900">
-                  <mat-icon class="!h-5 !w-5 !text-[20px] text-[#007979]" aria-hidden="true">work</mat-icon>
+                  <mat-icon class="!h-5 !w-5 !text-[20px] text-brand" aria-hidden="true">work</mat-icon>
                   {{ 'Matching jobs' | t }}
                 </h2>
                 @if (jobsLoading()) {
@@ -467,7 +467,7 @@ const PROJECT_STATUS: Record<string, { label: string; classes: string }> = {
                   <ul class="mt-2 divide-y divide-slate-100">
                     @for (match of jobs(); track match.job.id) {
                       <li class="py-2">
-                        <a [routerLink]="['/jobs', match.job.id]" class="block font-medium text-slate-900 hover:text-[#007979] hover:underline">{{ match.job.title }}</a>
+                        <a [routerLink]="['/jobs', match.job.id]" class="block font-medium text-slate-900 hover:text-brand hover:underline">{{ match.job.title }}</a>
                         <p class="text-xs text-slate-500">
                           {{ match.job.organizationName }}@if (match.job.location?.city) { · {{ match.job.location?.city }}, {{ match.job.location?.state }} }
                         </p>
@@ -481,7 +481,7 @@ const PROJECT_STATUS: Record<string, { label: string; classes: string }> = {
                   <p class="mt-2 text-sm text-slate-500">{{ 'No matching jobs on the Job Board right now.' | t }}</p>
                 }
                 @if (p.jobKeywords) {
-                  <a routerLink="/jobs" [queryParams]="{ q: p.jobKeywords.split(',')[0].trim() }" class="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-[#007979] hover:underline">
+                  <a routerLink="/jobs" [queryParams]="{ q: p.jobKeywords.split(',')[0].trim() }" class="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline">
                     {{ 'Search the Job Board' | t }}
                     <mat-icon class="!h-4 !w-4 !text-base" aria-hidden="true">arrow_forward</mat-icon>
                   </a>

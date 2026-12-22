@@ -21,7 +21,7 @@ const ADMIN_TOAST_ID = 'admin-login-prompt';
         <a
           routerLink="/"
           class="inline-flex items-center text-sm font-medium
-                 text-gray-600 transition hover:text-[#032D42]"
+                 text-gray-600 transition hover:text-navy"
         >
           ← Home
         </a>
@@ -32,11 +32,11 @@ const ADMIN_TOAST_ID = 'admin-login-prompt';
                  border-gray-200 bg-white shadow-lg"
         >
           <!-- Header -->
-          <div class="relative bg-[#032D42] px-6 py-6 text-white sm:px-8">
+          <div class="relative bg-navy px-6 py-6 text-white sm:px-8">
             <!-- Cancel: back to the previous page -->
             <button
               type="button"
-              class="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full text-white/80 transition hover:bg-white/10 hover:text-white focus:outline-none focus-visible:ring-4 focus-visible:ring-white/30"
+              class="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full text-white/80 transition hover:bg-always-white/10 hover:text-white focus:outline-none focus-visible:ring-4 focus-visible:ring-white/30"
               aria-label="Cancel and go back"
               title="Cancel"
               (click)="cancel()"
@@ -48,7 +48,7 @@ const ADMIN_TOAST_ID = 'admin-login-prompt';
 
             <div
               class="flex h-12 w-12 items-center justify-center
-                     rounded-xl bg-white/10"
+                     rounded-xl bg-always-white/10"
             >
               <svg
                 xmlns="http://www.w3.org/2000/svg"
@@ -112,7 +112,7 @@ const ADMIN_TOAST_ID = 'admin-login-prompt';
                   type="button"
                   (click)="showPassword.update(value => !value)"
                   matSuffix
-                  class="!mr-1 !rounded-md !px-3 !py-2 !text-gray-500 hover:!text-[#032D42]"
+                  class="!mr-1 !rounded-md !px-3 !py-2 !text-gray-500 hover:!text-navy"
                   [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
                 >
                   @if (showPassword()) {
@@ -201,13 +201,13 @@ const ADMIN_TOAST_ID = 'admin-login-prompt';
                 type="submit"
                 [disabled]="loading()"
                 class="flex w-full items-center justify-center
-                       gap-2 rounded-lg bg-[#007979]
+                       gap-2 rounded-lg bg-brand
                        px-5 py-3 font-semibold text-white
                        shadow-sm transition
-                       hover:bg-[#006666]
+                       hover:bg-brand-dark
                        focus:outline-none
                        focus:ring-2
-                       focus:ring-[#007979]/30
+                       focus:ring-brand/30
                        disabled:cursor-not-allowed
                        disabled:opacity-60"
               >
@@ -245,7 +245,7 @@ const ADMIN_TOAST_ID = 'admin-login-prompt';
             <!-- Register link -->
             <p class="mt-6 text-center text-sm text-gray-600">
               Don't have an account?
-              <a routerLink="/register" class="font-semibold text-[#032D42] hover:underline">
+              <a routerLink="/register" class="font-semibold text-navy hover:underline">
                 Create an account
               </a>
             </p>
@@ -263,7 +263,7 @@ const ADMIN_TOAST_ID = 'admin-login-prompt';
       <!-- Administrator task selection popup (rendered inside a toast). -->
       <ng-template #adminPrompt>
         <div class="w-full">
-          <p class="text-lg font-semibold text-[#032D42]">Administrator Access</p>
+          <p class="text-lg font-semibold text-navy">Administrator Access</p>
 
           <p class="mt-2 text-sm leading-6 text-gray-600">
             You have administrator access to Zebron. Would you like to perform administrative tasks?
@@ -284,10 +284,10 @@ const ADMIN_TOAST_ID = 'admin-login-prompt';
             <button
               type="button"
               (click)="continueToAdmin()"
-              class="rounded-lg bg-[#032D42]
+              class="rounded-lg bg-navy
                      px-4 py-2.5 text-sm
                      font-semibold text-white
-                     transition hover:bg-[#032D42]/90"
+                     transition hover:bg-navy/90"
             >
               Admin Tasks
             </button>

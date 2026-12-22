@@ -109,11 +109,11 @@ function normalize(value: string): string {
             <p class="mt-0.5 text-xs text-slate-500">{{ "Your organization\u0027s own certifications are always shown. Switch on Zebron\u0027s catalogues to offer them too." | t }}</p>
             <div class="mt-3 flex flex-wrap gap-x-6 gap-y-2">
               <label class="inline-flex items-center gap-2 text-sm text-slate-700">
-                <input type="checkbox" class="h-4 w-4 accent-[#007979]" [checked]="current.zebron" [disabled]="savingSettings()" (change)="saveSettings({ zebron: $any($event.target).checked, external: current.external })" />
+                <input type="checkbox" class="h-4 w-4 accent-brand" [checked]="current.zebron" [disabled]="savingSettings()" (change)="saveSettings({ zebron: $any($event.target).checked, external: current.external })" />
                 {{ 'Zebron Certifications' | t }}
               </label>
               <label class="inline-flex items-center gap-2 text-sm text-slate-700">
-                <input type="checkbox" class="h-4 w-4 accent-[#007979]" [checked]="current.external" [disabled]="savingSettings()" (change)="saveSettings({ zebron: current.zebron, external: $any($event.target).checked })" />
+                <input type="checkbox" class="h-4 w-4 accent-brand" [checked]="current.external" [disabled]="savingSettings()" (change)="saveSettings({ zebron: current.zebron, external: $any($event.target).checked })" />
                 {{ 'External Professional Certifications' | t }}
               </label>
             </div>
@@ -136,11 +136,11 @@ function normalize(value: string): string {
               [attr.aria-controls]="'cert-panel-' + group.kind"
               (click)="selectCategory(group.kind)"
               class="inline-flex h-10 items-center gap-2 rounded-lg px-4 text-sm font-semibold transition"
-              [ngClass]="category() === group.kind ? 'bg-[#007979] text-white shadow-sm' : 'text-slate-700 hover:bg-slate-100'"
+              [ngClass]="category() === group.kind ? 'bg-brand text-white shadow-sm' : 'text-slate-700 hover:bg-slate-100'"
             >
               <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">{{ group.icon }}</mat-icon>
               {{ group.title | t }}
-              <span class="rounded-full px-1.5 text-xs" [ngClass]="category() === group.kind ? 'bg-white/20' : 'bg-slate-100 text-slate-600'">{{ group.rows.length }}</span>
+              <span class="rounded-full px-1.5 text-xs" [ngClass]="category() === group.kind ? 'bg-always-white/20' : 'bg-slate-100 text-slate-600'">{{ group.rows.length }}</span>
             </button>
           }
         </div>
@@ -202,7 +202,7 @@ function normalize(value: string): string {
                 <li class="flex flex-wrap items-center gap-3 rounded-xl border border-amber-200 bg-white p-3">
                   <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white" [style.background]="cover(row.definition)" aria-hidden="true"><mat-icon>military_tech</mat-icon></span>
                   <span class="min-w-0 flex-1 break-words text-sm font-semibold text-slate-900">{{ row.definition.credentialName }}</span>
-                  <button type="button" (click)="restore(row.definition)" [disabled]="certWorking()" class="inline-flex h-9 items-center gap-1 rounded-lg border border-[#007979] px-3 text-sm font-semibold text-[#007979] hover:bg-teal-50 disabled:opacity-50">
+                  <button type="button" (click)="restore(row.definition)" [disabled]="certWorking()" class="inline-flex h-9 items-center gap-1 rounded-lg border border-brand px-3 text-sm font-semibold text-brand hover:bg-teal-50 disabled:opacity-50">
                     <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">unarchive</mat-icon>
                     {{ 'Bring back' | t }}
                   </button>
@@ -230,12 +230,12 @@ function normalize(value: string): string {
             <p class="mt-2 text-sm text-slate-600">{{ 'No certifications in this category match your search.' | t }}</p>
             @if (otherGroup(); as other) {
               @if (other.rows.length) {
-                <button type="button" (click)="selectCategory(other.kind)" class="mt-2 text-sm font-semibold text-[#007979] underline">
+                <button type="button" (click)="selectCategory(other.kind)" class="mt-2 text-sm font-semibold text-brand underline">
                   {{ 'Show {0} in {1}' | t: [other.rows.length, (other.title | t)] }}
                 </button>
               }
             }
-            <button type="button" (click)="query.set('')" class="ml-3 mt-2 text-sm font-semibold text-[#007979] underline">{{ 'Clear search' | t }}</button>
+            <button type="button" (click)="query.set('')" class="ml-3 mt-2 text-sm font-semibold text-brand underline">{{ 'Clear search' | t }}</button>
           </div>
         } @else if (!current().rows.length) {
           <div class="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center">
@@ -261,7 +261,7 @@ function normalize(value: string): string {
                       <mat-icon>military_tech</mat-icon>
                     </span>
                     <span class="min-w-0 flex-1">
-                      <span class="block truncate text-sm font-semibold text-slate-900 group-hover:text-[#007979]">{{ row.definition.credentialName }}</span>
+                      <span class="block truncate text-sm font-semibold text-slate-900 group-hover:text-brand">{{ row.definition.credentialName }}</span>
                       <span class="block truncate text-xs text-slate-500">
                         @if (row.definition.vendor; as vendor) {
                           {{ vendor.name }} · {{ 'Exam preparation' | t }}
@@ -306,7 +306,7 @@ function normalize(value: string): string {
             @for (row of group.rows; track row.definition.key) {
               <a
                 [routerLink]="[context.basePath, 'certifications', row.definition.key]"
-                class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-[#007979]/50"
+                class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-brand/50"
               >
                 <div class="pb-3 pl-3 pr-5 pt-1.5 text-white" [style.background]="cover(row.definition)">
                   <!-- Badge, provider and status on one line; the title below lines up with the provider (badge 2.25rem + gap 0.5rem). -->
@@ -326,7 +326,7 @@ function normalize(value: string): string {
                     @if (canRetire(row.definition)) {
                       <button
                         type="button"
-                        class="-mr-3 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-white/90 hover:bg-white/15"
+                        class="-mr-3 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-white/90 hover:bg-always-white/15"
                         [matMenuTriggerFor]="certMenu"
                         [matMenuTriggerData]="{ definition: row.definition }"
                         (click)="$event.preventDefault(); $event.stopPropagation()"
@@ -358,7 +358,7 @@ function normalize(value: string): string {
                         [title]="course.title"
                       >{{ step + 1 }}</span>
                     }
-                    <mat-icon class="!h-5 !w-5 !text-[20px]" [ngClass]="row.done === row.definition.courses.length ? 'text-[#007979]' : 'text-slate-300'" aria-hidden="true">
+                    <mat-icon class="!h-5 !w-5 !text-[20px]" [ngClass]="row.done === row.definition.courses.length ? 'text-brand' : 'text-slate-300'" aria-hidden="true">
                       {{ row.done === row.definition.courses.length ? 'assignment_turned_in' : 'lock' }}
                     </mat-icon>
                   </div>

@@ -775,20 +775,20 @@ import { LoggerService } from '../../../../core/services/logger.service';
                   @for (period of payPeriods; track period.key) {
                     <div
                       [class]="selectedFrequency() === period.key
-                        ? 'relative rounded-xl border-2 border-[#007979] bg-[#E5F4F4] p-4 shadow-sm ring-4 ring-[#007979]/15'
+                        ? 'relative rounded-xl border-2 border-brand bg-brand-soft p-4 shadow-sm ring-4 ring-brand/15'
                         : 'rounded-xl border p-4'"
                       [attr.aria-current]="selectedFrequency() === period.key ? 'true' : null"
                     >
                       <div class="flex items-center justify-between gap-2">
-                        <div [class]="selectedFrequency() === period.key ? 'text-xs font-semibold text-[#006666]' : 'text-xs text-slate-500'">
+                        <div [class]="selectedFrequency() === period.key ? 'text-xs font-semibold text-brand-dark' : 'text-xs text-slate-500'">
                           {{ period.label }}
                         </div>
                         @if (selectedFrequency() === period.key) {
-                          <span class="rounded-full bg-[#007979] px-2 py-0.5 text-[11px] font-semibold text-white">Your pay</span>
+                          <span class="rounded-full bg-brand px-2 py-0.5 text-[11px] font-semibold text-white">Your pay</span>
                         }
                       </div>
 
-                      <div [class]="selectedFrequency() === period.key ? 'mt-1 text-2xl font-bold text-[#032D42]' : 'mt-1 text-lg font-semibold'">
+                      <div [class]="selectedFrequency() === period.key ? 'mt-1 text-2xl font-bold text-navy' : 'mt-1 text-lg font-semibold'">
                         {{ calculation[period.key].netIncome | currency }}
                       </div>
                     </div>
@@ -812,7 +812,7 @@ import { LoggerService } from '../../../../core/services/logger.service';
  
                 <div
                   [class]="selectedFrequency() === 'annually'
-                    ? 'mx-auto mt-2 inline-block rounded-xl bg-[#E5F4F4] px-4 py-1 text-4xl font-bold text-[#006666] ring-2 ring-[#007979]'
+                    ? 'mx-auto mt-2 inline-block rounded-xl bg-brand-soft px-4 py-1 text-4xl font-bold text-brand-dark ring-2 ring-brand'
                     : 'mt-2 text-4xl font-bold text-slate-900'"
                 >
                   {{ calculation.netIncome | currency }}

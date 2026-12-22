@@ -21,7 +21,7 @@ import { BlogTab } from '../blog-access.service';
   host: { class: 'sticky top-14 z-40 block' },
   imports: [NgClass, RouterLink, MatFormFieldModule, MatIconModule, MatInputModule, TranslatePipe],
   template: `
-    <header class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">
+    <header class="bg-gradient-to-r from-brand via-brand-via to-brand-end text-white">
       <div class="mx-auto max-w-7xl px-4 pt-3 sm:px-6 lg:px-8">
         <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
           <div class="min-w-0 flex-1">
@@ -62,8 +62,8 @@ import { BlogTab } from '../blog-access.service';
               (click)="mobileSearchOpen.set(!mobileSearchOpen())"
               aria-controls="blog-search"
               [attr.aria-expanded]="mobileSearchOpen()"
-              class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-white/90 transition hover:bg-white/15 hover:text-white focus:outline-none focus:ring-2 focus:ring-white/50 sm:hidden"
-              [ngClass]="{ 'bg-white/15': mobileSearchOpen() }"
+              class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-white/90 transition hover:bg-always-white/15 hover:text-white focus:outline-none focus:ring-2 focus:ring-white/50 sm:hidden"
+              [ngClass]="{ 'bg-always-white/15': mobileSearchOpen() }"
               [attr.aria-label]="(mobileSearchOpen() ? 'Hide search' : 'Search') | t"
               [title]="(mobileSearchOpen() ? 'Hide search' : 'Search') | t"
             >
@@ -74,7 +74,7 @@ import { BlogTab } from '../blog-access.service';
           @if (writeLink(); as link) {
             <a
               [routerLink]="link"
-              class="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-lg bg-white px-3.5 text-sm font-bold text-[#007979] shadow-sm transition hover:bg-teal-50 focus:outline-none focus:ring-2 focus:ring-white/60"
+              class="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-lg bg-white px-3.5 text-sm font-bold text-brand shadow-sm transition hover:bg-teal-50 focus:outline-none focus:ring-2 focus:ring-white/60"
             >
               <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">edit_square</mat-icon>
               {{ 'Write' | t }}
@@ -89,8 +89,8 @@ import { BlogTab } from '../blog-access.service';
               class="inline-flex shrink-0 items-center gap-1.5 rounded-t-lg px-3.5 py-2 text-sm transition focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white/50"
               [ngClass]="
                 tab.key === active()
-                  ? 'bg-slate-50 font-bold text-[#007979]'
-                  : 'font-medium text-white/85 hover:bg-white/10 hover:text-white'
+                  ? 'bg-slate-50 font-bold text-brand'
+                  : 'font-medium text-white/85 hover:bg-always-white/10 hover:text-white'
               "
               [attr.aria-current]="tab.key === active() ? 'page' : null"
             >

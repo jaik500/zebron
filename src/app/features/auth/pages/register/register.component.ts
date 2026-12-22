@@ -21,7 +21,7 @@ import { PolicyService } from '../../../../core/policies/policy.service';
         <a
           routerLink="/"
           class="inline-flex items-center text-sm font-medium
-                 text-gray-600 transition hover:text-[#032D42]"
+                 text-gray-600 transition hover:text-navy"
         >
           ← Home
         </a>
@@ -32,11 +32,11 @@ import { PolicyService } from '../../../../core/policies/policy.service';
                  border-gray-200 bg-white shadow-lg"
         >
           <!-- Header -->
-          <div class="relative bg-[#032D42] px-6 py-6 text-white sm:px-8">
+          <div class="relative bg-navy px-6 py-6 text-white sm:px-8">
             <!-- Cancel: back to the previous page -->
             <button
               type="button"
-              class="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full text-white/80 transition hover:bg-white/10 hover:text-white focus:outline-none focus-visible:ring-4 focus-visible:ring-white/30"
+              class="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full text-white/80 transition hover:bg-always-white/10 hover:text-white focus:outline-none focus-visible:ring-4 focus-visible:ring-white/30"
               aria-label="Cancel and go back"
               title="Cancel"
               (click)="cancel()"
@@ -112,7 +112,7 @@ import { PolicyService } from '../../../../core/policies/policy.service';
                   type="button"
                   (click)="showPassword.update(value => !value)"
                   matSuffix
-                  class="!mr-1 !rounded-md !px-3 !py-2 !text-gray-500 hover:!text-[#032D42]"
+                  class="!mr-1 !rounded-md !px-3 !py-2 !text-gray-500 hover:!text-navy"
                   [attr.aria-label]="showPassword() ? 'Hide passwords' : 'Show passwords'"
                 >
                   @if (showPassword()) {
@@ -183,7 +183,7 @@ import { PolicyService } from '../../../../core/policies/policy.service';
                   type="button"
                   (click)="showConfirmPassword.update(value => !value)"
                   matSuffix
-                  class="!mr-1 !rounded-md !px-3 !py-2 !text-gray-500 hover:!text-[#032D42]"
+                  class="!mr-1 !rounded-md !px-3 !py-2 !text-gray-500 hover:!text-navy"
                   [attr.aria-label]="showConfirmPassword() ? 'Hide passwords' : 'Show passwords'"              >
                   @if (showConfirmPassword()) {
                     <svg
@@ -243,13 +243,13 @@ import { PolicyService } from '../../../../core/policies/policy.service';
                   type="checkbox"
                   name="agreeToPolicies"
                   [(ngModel)]="agreeToPolicies"
-                  class="mt-0.5 h-5 w-5 shrink-0 accent-[#007979]"
+                  class="mt-0.5 h-5 w-5 shrink-0 accent-brand"
                 />
                 <span>
                   I agree to the Zebron
-                  <a routerLink="/terms" target="_blank" class="font-semibold text-[#007979] hover:underline">Terms of Use</a>
+                  <a routerLink="/terms" target="_blank" class="font-semibold text-brand hover:underline">Terms of Use</a>
                   and
-                  <a routerLink="/privacy" target="_blank" class="font-semibold text-[#007979] hover:underline">Privacy Policy</a>,
+                  <a routerLink="/privacy" target="_blank" class="font-semibold text-brand hover:underline">Privacy Policy</a>,
                   and I confirm I am at least {{ minimumAge }} years old.
                 </span>
               </label>
@@ -290,13 +290,13 @@ import { PolicyService } from '../../../../core/policies/policy.service';
                 type="submit"
                 [disabled]="loading()"
                 class="flex w-full items-center justify-center
-                       gap-2 rounded-lg bg-[#007979]
+                       gap-2 rounded-lg bg-brand
                        px-5 py-3 font-semibold text-white
                        shadow-sm transition
-                       hover:bg-[#006666]
+                       hover:bg-brand-dark
                        focus:outline-none
                        focus:ring-2
-                       focus:ring-[#007979]/30
+                       focus:ring-brand/30
                        disabled:cursor-not-allowed
                        disabled:opacity-60"
               >
@@ -334,7 +334,7 @@ import { PolicyService } from '../../../../core/policies/policy.service';
             <!-- Login link -->
             <p class="mt-6 mb-2 text-center text-sm text-gray-600">
               Already have an account?
-              <a routerLink="/login" class="font-semibold text-[#032D42] hover:underline">
+              <a routerLink="/login" class="font-semibold text-navy hover:underline">
                 Sign in
               </a>
             </p>

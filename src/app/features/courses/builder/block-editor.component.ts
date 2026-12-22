@@ -35,9 +35,9 @@ const MAX_QUESTIONS = 20;
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgClass, MatFormFieldModule, MatIconModule, MatInputModule, MatTooltipModule, TranslatePipe, LessonMediaComponent, MarkdownFieldComponent],
   template: `
-    <section class="rounded-2xl border border-slate-200 bg-white p-4 focus-within:border-[#007979] focus-within:ring-2 focus-within:ring-teal-100">
+    <section class="rounded-2xl border border-slate-200 bg-white p-4 focus-within:border-brand focus-within:ring-2 focus-within:ring-teal-100">
       <header class="mb-3 flex items-center gap-2">
-        <mat-icon class="text-[#007979]" aria-hidden="true">{{ meta().icon }}</mat-icon>
+        <mat-icon class="text-brand" aria-hidden="true">{{ meta().icon }}</mat-icon>
         <h3 class="min-w-0 flex-1 break-words text-sm font-bold text-slate-600">{{ meta().label | t }}</h3>
         <button type="button" class="icon-btn" [disabled]="index() === 0" (click)="blockMove.emit(-1)" [attr.aria-label]="'Move up' | t" [matTooltip]="'Move up' | t">
           <mat-icon>arrow_upward</mat-icon>
@@ -86,7 +86,7 @@ const MAX_QUESTIONS = 20;
                     <div class="flex items-center gap-2">
                       <input
                         type="radio"
-                        class="h-4 w-4 shrink-0 accent-[#007979]"
+                        class="h-4 w-4 shrink-0 accent-brand"
                         [name]="'answer-' + uid + '-' + questionIndex"
                         [checked]="question.answer === optionIndex"
                         (change)="setQuestion(questionIndex, { answer: optionIndex })"
@@ -94,7 +94,7 @@ const MAX_QUESTIONS = 20;
                       />
                       <input
                         class="h-10 min-w-0 flex-1 rounded-lg border px-3 text-sm"
-                        [ngClass]="question.answer === optionIndex ? 'border-[#007979] bg-teal-50' : 'border-slate-200 bg-white'"
+                        [ngClass]="question.answer === optionIndex ? 'border-brand bg-teal-50' : 'border-slate-200 bg-white'"
                         [value]="option"
                         [placeholder]="'Answer {0}' | t: [optionIndex + 1]"
                         (input)="setQuestionOption(questionIndex, optionIndex, value($event))"
@@ -111,7 +111,7 @@ const MAX_QUESTIONS = 20;
                     </div>
                   }
                   @if (question.options.length < maxOptions) {
-                    <button type="button" class="self-start text-sm font-semibold text-[#007979] hover:underline" (click)="addOption(questionIndex)">
+                    <button type="button" class="self-start text-sm font-semibold text-brand hover:underline" (click)="addOption(questionIndex)">
                       + {{ 'Add an answer' | t }}
                     </button>
                   }
@@ -127,7 +127,7 @@ const MAX_QUESTIONS = 20;
             @if (check().questions.length < maxQuestions) {
               <button
                 type="button"
-                class="self-start inline-flex items-center gap-2 rounded-lg border border-[#007979]/30 px-3 py-2 text-sm font-semibold text-[#007979] hover:bg-teal-50"
+                class="self-start inline-flex items-center gap-2 rounded-lg border border-brand/30 px-3 py-2 text-sm font-semibold text-brand hover:bg-teal-50"
                 (click)="addQuestion()"
               >
                 <mat-icon class="!h-5 !w-5 !text-xl !leading-none">add</mat-icon>
@@ -146,7 +146,7 @@ const MAX_QUESTIONS = 20;
             <div class="-mt-1 flex flex-wrap items-center gap-2" role="group" [attr.aria-label]="'Language' | t">
               <span class="text-xs font-semibold text-slate-600">{{ 'Language' | t }}</span>
               @for (language of codeLanguages; track language.value) {
-                <button type="button" (click)="setLanguage(language.value)" [attr.aria-pressed]="code().language === language.value" class="h-8 rounded-lg border px-3 text-sm font-semibold" [ngClass]="code().language === language.value ? 'border-[#007979] bg-teal-50 text-[#007979]' : 'border-slate-200 text-slate-600 hover:bg-slate-50'">{{ language.label }}</button>
+                <button type="button" (click)="setLanguage(language.value)" [attr.aria-pressed]="code().language === language.value" class="h-8 rounded-lg border px-3 text-sm font-semibold" [ngClass]="code().language === language.value ? 'border-brand bg-teal-50 text-brand' : 'border-slate-200 text-slate-600 hover:bg-slate-50'">{{ language.label }}</button>
               }
               <span class="text-xs text-slate-500">{{ (code().language === 'web' ? 'Learners build the page in their browser and see it in a live preview.' : 'Learners run it in their browser; it can\\u0027t reach the web page or other websites.') | t }}</span>
             </div>
@@ -182,7 +182,7 @@ const MAX_QUESTIONS = 20;
                   }
                 </div>
               }
-              <button type="button" class="self-start text-sm font-semibold text-[#007979] hover:underline" (click)="addTest()">+ {{ 'Add a check' | t }}</button>
+              <button type="button" class="self-start text-sm font-semibold text-brand hover:underline" (click)="addTest()">+ {{ 'Add a check' | t }}</button>
             </fieldset>
 
             <mat-form-field appearance="outline" class="zb-field zb-field--flush" subscriptSizing="dynamic">
@@ -197,7 +197,7 @@ const MAX_QUESTIONS = 20;
 
             @if (code().tests.length) {
               <div class="flex flex-wrap items-center gap-2">
-                <button type="button" (click)="testSolution()" [disabled]="testing() || !code().solution.trim()" class="inline-flex h-9 items-center gap-1 rounded-lg border border-[#007979] px-3 text-sm font-semibold text-[#007979] hover:bg-teal-50 disabled:opacity-50">
+                <button type="button" (click)="testSolution()" [disabled]="testing() || !code().solution.trim()" class="inline-flex h-9 items-center gap-1 rounded-lg border border-brand px-3 text-sm font-semibold text-brand hover:bg-teal-50 disabled:opacity-50">
                   <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">fact_check</mat-icon>
                   {{ (testing() ? 'Running…' : 'Run the checks on the solution') | t }}
                 </button>
@@ -223,7 +223,7 @@ const MAX_QUESTIONS = 20;
             @if (mediaKind(); as kind) {
               <p
                 class="flex items-start gap-2 rounded-lg px-3 py-2 text-sm"
-                [ngClass]="detection().tone === 'ok' ? 'bg-teal-50 text-[#00605f]' : detection().tone === 'warn' ? 'bg-amber-50 text-amber-800' : 'bg-slate-50 text-slate-600'"
+                [ngClass]="detection().tone === 'ok' ? 'bg-teal-50 text-brand-dark' : detection().tone === 'warn' ? 'bg-amber-50 text-amber-800' : 'bg-slate-50 text-slate-600'"
                 role="status"
               >
                 <mat-icon class="!h-[18px] !w-[18px] shrink-0 !text-[18px]" aria-hidden="true">{{ detection().icon }}</mat-icon>
@@ -233,7 +233,7 @@ const MAX_QUESTIONS = 20;
                 @for (provider of providers()[kind]; track provider) {
                   <span
                     class="rounded-full border px-2 py-0.5 text-[11px]"
-                    [ngClass]="provider === detection().provider ? 'border-[#007979] bg-teal-50 font-bold text-[#007979]' : 'border-slate-200 text-slate-500'"
+                    [ngClass]="provider === detection().provider ? 'border-brand bg-teal-50 font-bold text-brand' : 'border-slate-200 text-slate-500'"
                   >
                     {{ provider | t }}
                   </span>

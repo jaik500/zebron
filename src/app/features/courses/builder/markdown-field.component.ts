@@ -52,7 +52,7 @@ const TOOLS: FormatTool[] = [
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [MatIconModule, TranslatePipe],
   template: `
-    <div class="rounded-xl border border-slate-300 bg-white focus-within:border-[#007979] focus-within:ring-2 focus-within:ring-teal-100">
+    <div class="rounded-xl border border-slate-300 bg-white focus-within:border-brand focus-within:ring-2 focus-within:ring-teal-100">
       <div class="flex flex-wrap items-center gap-0.5 border-b border-slate-100 px-1.5 py-1" role="toolbar" [attr.aria-label]="('Formatting for {0}' | t: [label() | t])">
         @for (tool of tools(); track tool.key) {
           <button
@@ -71,7 +71,7 @@ const TOOLS: FormatTool[] = [
           type="button"
           (click)="preview.set(!preview())"
           [attr.aria-pressed]="preview()"
-          class="inline-flex h-8 items-center gap-1 rounded-md px-2 text-sm font-semibold text-[#007979] hover:bg-teal-50"
+          class="inline-flex h-8 items-center gap-1 rounded-md px-2 text-sm font-semibold text-brand hover:bg-teal-50"
         >
           <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">{{ preview() ? 'edit' : 'visibility' }}</mat-icon>
           {{ (preview() ? 'Write' : 'Preview') | t }}

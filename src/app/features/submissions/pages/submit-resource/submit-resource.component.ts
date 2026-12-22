@@ -44,7 +44,7 @@ import { MatSelectModule } from '@angular/material/select';
            Zebron Header
            ===================================================== -->
       <section
-        class="bg-[#032D42] px-4 py-8
+        class="bg-navy px-4 py-8
                text-white sm:px-6
                lg:px-8"
       >
@@ -70,7 +70,7 @@ import { MatSelectModule } from '@angular/material/select';
             <div
               class="rounded-full
                      border border-white/20
-                     bg-white/10
+                     bg-always-white/10
                      px-3 py-1.5
                      text-xs font-semibold
                      text-[#7DD3D3]"
@@ -116,7 +116,7 @@ import { MatSelectModule } from '@angular/material/select';
             <div
               class="mt-6 h-1 w-16
                      rounded-full
-                     bg-[#007979]"
+                     bg-brand"
             ></div>
 
           </div>
@@ -141,8 +141,8 @@ import { MatSelectModule } from '@angular/material/select';
              =================================================== -->
         <section
           class="rounded-2xl
-                 border border-[#007979]/20
-                 bg-[#007979]/5
+                 border border-brand/20
+                 bg-brand/5
                  p-5 sm:p-6"
         >
 
@@ -156,7 +156,7 @@ import { MatSelectModule } from '@angular/material/select';
                      shrink-0 items-center
                      justify-center
                      rounded-full
-                     bg-[#007979]
+                     bg-brand
                      text-lg font-bold
                      text-white"
             >
@@ -167,7 +167,7 @@ import { MatSelectModule } from '@angular/material/select';
 
               <h2
                 class="text-base font-bold
-                       text-[#032D42]"
+                       text-navy"
               >
                 How submissions work
               </h2>
@@ -184,7 +184,7 @@ import { MatSelectModule } from '@angular/material/select';
               <p
                 class="mt-2 text-sm
                        font-medium
-                       text-[#032D42]"
+                       text-navy"
               >
                 Please provide accurate and useful
                 information about the resource.
@@ -221,14 +221,14 @@ import { MatSelectModule } from '@angular/material/select';
               <p
                 class="text-xs font-bold
                        uppercase tracking-wide
-                       text-[#007979]"
+                       text-brand"
               >
                 Step 1
               </p>
 
               <h2
                 class="mt-1 text-xl font-bold
-                       text-[#032D42]"
+                       text-navy"
               >
                 Resource Information
               </h2>
@@ -421,14 +421,14 @@ import { MatSelectModule } from '@angular/material/select';
             <p
               class="text-xs font-bold
                      uppercase tracking-wide
-                     text-[#007979]"
+                     text-brand"
             >
               Step 2
             </p>
 
             <h2
               class="mt-1 text-xl font-bold
-                     text-[#032D42]"
+                     text-navy"
             >
               Your Information
             </h2>
@@ -461,8 +461,8 @@ import { MatSelectModule } from '@angular/material/select';
 
               <div
                 class="mt-4 rounded-xl
-                       border border-[#032D42]/10
-                       bg-[#032D42]/5
+                       border border-navy/10
+                       bg-navy/5
                        p-4"
               >
 
@@ -493,7 +493,7 @@ import { MatSelectModule } from '@angular/material/select';
 
             <div
               class="rounded-xl
-                     border border-[#007979]/20
+                     border border-brand/20
                      bg-white p-4"
             >
 
@@ -506,7 +506,7 @@ import { MatSelectModule } from '@angular/material/select';
                          shrink-0 items-center
                          justify-center
                          rounded-full
-                         bg-[#007979]
+                         bg-brand
                          text-sm font-bold
                          text-white"
                 >
@@ -517,7 +517,7 @@ import { MatSelectModule } from '@angular/material/select';
 
                   <h3
                     class="text-sm font-bold
-                           text-[#032D42]"
+                           text-navy"
                   >
                     Before you submit
                   </h3>
@@ -561,10 +561,10 @@ import { MatSelectModule } from '@angular/material/select';
                      bg-white px-6 py-3
                      text-center text-sm
                      font-semibold
-                     text-[#032D42]
+                     text-navy
                      transition
-                     hover:border-[#032D42]
-                     hover:bg-[#032D42]/5"
+                     hover:border-navy
+                     hover:bg-navy/5"
             >
               Cancel
             </a>
@@ -577,16 +577,16 @@ import { MatSelectModule } from '@angular/material/select';
                 form.invalid
               "
               class="rounded-xl
-                     bg-[#007979]
+                     bg-brand
                      px-7 py-3
                      text-sm font-bold
                      text-white
                      shadow-sm
                      transition
-                     hover:bg-[#006666]
+                     hover:bg-brand-dark
                      focus:outline-none
                      focus:ring-4
-                     focus:ring-[#007979]/20
+                     focus:ring-brand/20
                      disabled:cursor-not-allowed
                      disabled:opacity-50"
             >
@@ -638,8 +638,8 @@ import { MatSelectModule } from '@angular/material/select';
             <a
               routerLink="/resources"
               class="font-semibold
-                     text-[#007979]
-                     hover:text-[#006666]"
+                     text-brand
+                     hover:text-brand-dark"
             >
               Browse the Resource Directory
             </a>

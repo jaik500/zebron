@@ -62,8 +62,8 @@ const GROUPS: SkillGroupMeta[] = [
     label: 'Leadership & management',
     description: 'Leading people and managing work, with or without a title.',
     icon: 'flag',
-    tile: 'bg-teal-100 text-[#007979]',
-    strip: 'from-[#007979] to-[#2a835f]',
+    tile: 'bg-teal-100 text-brand',
+    strip: 'from-brand to-brand-end',
   },
   {
     key: 'Other skills',
@@ -88,7 +88,7 @@ const GROUPS: SkillGroupMeta[] = [
   template: `
     <main class="mt-16 min-h-screen bg-slate-50">
       <!-- Header (compact): breadcrumb, title, counts and search -->
-      <header class="relative overflow-hidden bg-gradient-to-br from-[#032d42] via-[#00575a] to-[#007979] text-white">
+      <header class="relative overflow-hidden bg-gradient-to-br from-navy via-[#00575a] to-brand text-white">
         <div class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-[#12bfc3]/25 blur-3xl" aria-hidden="true"></div>
         <div class="pointer-events-none absolute -bottom-32 left-10 h-72 w-72 rounded-full bg-emerald-400/15 blur-3xl" aria-hidden="true"></div>
         <div class="relative mx-auto max-w-7xl px-4 py-3 sm:px-6 lg:px-8 lg:py-4">
@@ -113,14 +113,14 @@ const GROUPS: SkillGroupMeta[] = [
                 {{ 'Practise the mindsets and behaviours employers look for, from growth mindset and teamwork to leadership. Each skill has practice questions and a short course.' | t }}
               </p>
               <div class="mt-2 flex flex-wrap gap-2 text-xs font-semibold">
-                <span class="inline-flex items-center gap-1 rounded-full bg-white/15 px-3 py-1">
+                <span class="inline-flex items-center gap-1 rounded-full bg-always-white/15 px-3 py-1">
                   <mat-icon class="!h-4 !w-4 !text-[16px]" aria-hidden="true">psychology</mat-icon>{{ '{0} skills' | t: [skills().length] }}
                 </span>
-                <span class="inline-flex items-center gap-1 rounded-full bg-white/15 px-3 py-1">
+                <span class="inline-flex items-center gap-1 rounded-full bg-always-white/15 px-3 py-1">
                   <mat-icon class="!h-4 !w-4 !text-[16px]" aria-hidden="true">quiz</mat-icon>{{ '{0} practice questions' | t: [totalQuestions()] }}
                 </span>
                 @if (coursesAvailable()) {
-                  <a [routerLink]="certificationsLink" class="inline-flex items-center gap-1 rounded-full bg-[#12bfc3] px-3 py-1 text-[#032d42] hover:bg-[#3fd3d6]">
+                  <a [routerLink]="certificationsLink" class="inline-flex items-center gap-1 rounded-full bg-[#12bfc3] px-3 py-1 text-always-navy hover:bg-[#3fd3d6]">
                     <mat-icon class="!h-4 !w-4 !text-[16px]" aria-hidden="true">workspace_premium</mat-icon>{{ 'Earn a certification' | t }}
                   </a>
                 }
@@ -156,11 +156,11 @@ const GROUPS: SkillGroupMeta[] = [
       <div class="sticky top-14 z-10 border-b border-slate-200 bg-white/95 backdrop-blur">
         <div class="mx-auto flex max-w-7xl items-center gap-2 px-4 py-2.5 sm:px-6 lg:px-8">
         <div class="flex min-w-0 flex-1 gap-2 overflow-x-auto [scrollbar-width:none]" role="group" [attr.aria-label]="'Skill groups' | t">
-          <button type="button" (click)="groupFilter.set(null)" [attr.aria-pressed]="groupFilter() === null" class="h-9 shrink-0 rounded-full px-4 text-sm font-semibold transition" [class]="groupFilter() === null ? 'bg-[#032d42] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'">
+          <button type="button" (click)="groupFilter.set(null)" [attr.aria-pressed]="groupFilter() === null" class="h-9 shrink-0 rounded-full px-4 text-sm font-semibold transition" [class]="groupFilter() === null ? 'bg-navy text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'">
             {{ 'All' | t }}
           </button>
           @for (group of visibleGroups(); track group.meta.key) {
-            <button type="button" (click)="groupFilter.set(group.meta.key)" [attr.aria-pressed]="groupFilter() === group.meta.key" class="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full px-4 text-sm font-semibold transition" [class]="groupFilter() === group.meta.key ? 'bg-[#032d42] text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'">
+            <button type="button" (click)="groupFilter.set(group.meta.key)" [attr.aria-pressed]="groupFilter() === group.meta.key" class="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full px-4 text-sm font-semibold transition" [class]="groupFilter() === group.meta.key ? 'bg-navy text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'">
               <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">{{ group.meta.icon }}</mat-icon>
               {{ group.meta.label | t }}
               <span class="text-xs opacity-70">{{ group.skills.length }}</span>
@@ -174,7 +174,7 @@ const GROUPS: SkillGroupMeta[] = [
             (click)="setView('cards')"
             [attr.aria-pressed]="view() === 'cards'"
             class="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-sm font-semibold transition"
-            [class]="view() === 'cards' ? 'bg-[#032d42] text-white' : 'text-slate-600 hover:bg-slate-100'"
+            [class]="view() === 'cards' ? 'bg-navy text-white' : 'text-slate-600 hover:bg-slate-100'"
             [title]="'Cards' | t"
           >
             <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">grid_view</mat-icon>
@@ -185,7 +185,7 @@ const GROUPS: SkillGroupMeta[] = [
             (click)="setView('list')"
             [attr.aria-pressed]="view() === 'list'"
             class="inline-flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-sm font-semibold transition"
-            [class]="view() === 'list' ? 'bg-[#032d42] text-white' : 'text-slate-600 hover:bg-slate-100'"
+            [class]="view() === 'list' ? 'bg-navy text-white' : 'text-slate-600 hover:bg-slate-100'"
             [title]="'List' | t"
           >
             <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">view_list</mat-icon>
@@ -207,7 +207,7 @@ const GROUPS: SkillGroupMeta[] = [
           <p class="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700" role="alert">{{ error() | t }}</p>
         } @else if (!skills().length) {
           <div class="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
-            <mat-icon class="!h-10 !w-10 !text-[40px] text-[#007979]" aria-hidden="true">psychology</mat-icon>
+            <mat-icon class="!h-10 !w-10 !text-[40px] text-brand" aria-hidden="true">psychology</mat-icon>
             <h2 class="mt-2 text-lg font-semibold text-slate-900">{{ 'No skills yet' | t }}</h2>
             <p class="mx-auto mt-1 max-w-md text-sm text-slate-600">{{ 'Skill quizzes will appear here once they are published.' | t }}</p>
           </div>
@@ -219,7 +219,7 @@ const GROUPS: SkillGroupMeta[] = [
                   <mat-icon aria-hidden="true">{{ group.meta.icon }}</mat-icon>
                 </span>
                 <div class="min-w-0">
-                  <h2 [id]="'group-' + $index" class="text-xl font-bold text-[#032d42]">{{ group.meta.label | t }}</h2>
+                  <h2 [id]="'group-' + $index" class="text-xl font-bold text-navy">{{ group.meta.label | t }}</h2>
                   <p class="text-sm text-slate-600">{{ group.meta.description | t }}</p>
                 </div>
               </div>
@@ -233,7 +233,7 @@ const GROUPS: SkillGroupMeta[] = [
                         <mat-icon class="!h-6 !w-6 !text-[24px]" aria-hidden="true">{{ skill.icon }}</mat-icon>
                       </span>
                       <a [routerLink]="[base, 'quiz-details', skill.slug]" class="min-w-0 flex-1 focus:outline-none focus-visible:underline">
-                        <span class="block truncate text-sm font-bold text-[#032d42] sm:text-base">{{ skill.name }}</span>
+                        <span class="block truncate text-sm font-bold text-navy sm:text-base">{{ skill.name }}</span>
                         <span class="block truncate text-xs text-slate-500">
                           {{ skill.level | t }} · {{ '{0} questions' | t: [skill.questionCount] }}
                           <span class="hidden lg:inline"> · {{ skill.description }}</span>
@@ -242,7 +242,7 @@ const GROUPS: SkillGroupMeta[] = [
                       @if (skill.courseId && coursesAvailable()) {
                         <a
                           [routerLink]="['/courses', skill.courseId]"
-                          class="inline-flex h-9 shrink-0 items-center gap-1 rounded-lg border border-slate-300 px-2.5 text-sm font-semibold text-slate-700 hover:border-[#007979] hover:text-[#007979]"
+                          class="inline-flex h-9 shrink-0 items-center gap-1 rounded-lg border border-slate-300 px-2.5 text-sm font-semibold text-slate-700 hover:border-brand hover:text-brand"
                           [attr.aria-label]="'Take the course: {0}' | t: [skill.name]"
                           [title]="'Take the course' | t"
                         >
@@ -252,7 +252,7 @@ const GROUPS: SkillGroupMeta[] = [
                       }
                       <a
                         [routerLink]="[base, 'quiz-details', skill.slug]"
-                        class="inline-flex h-9 shrink-0 items-center gap-1 rounded-lg bg-[#007979] px-2.5 text-sm font-semibold text-white hover:bg-[#006666]"
+                        class="inline-flex h-9 shrink-0 items-center gap-1 rounded-lg bg-brand px-2.5 text-sm font-semibold text-white hover:bg-brand-dark"
                         [attr.aria-label]="'Practise: {0}' | t: [skill.name]"
                       >
                         <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">play_arrow</mat-icon>
@@ -272,7 +272,7 @@ const GROUPS: SkillGroupMeta[] = [
                           <mat-icon class="!h-7 !w-7 !text-[28px]" aria-hidden="true">{{ skill.icon }}</mat-icon>
                         </span>
                         <div class="min-w-0">
-                          <h3 class="text-base font-bold leading-snug text-[#032d42]">{{ skill.name }}</h3>
+                          <h3 class="text-base font-bold leading-snug text-navy">{{ skill.name }}</h3>
                           <p class="mt-0.5 text-xs text-slate-500">
                             {{ skill.level | t }} · {{ '{0} questions' | t: [skill.questionCount] }}
                           </p>
@@ -280,11 +280,11 @@ const GROUPS: SkillGroupMeta[] = [
                       </div>
                       <p class="mt-3 line-clamp-3 flex-1 text-sm leading-6 text-slate-600">{{ skill.description }}</p>
                       <div class="mt-4 flex flex-wrap gap-2">
-                        <a [routerLink]="[base, 'quiz-details', skill.slug]" class="inline-flex h-9 items-center gap-1 rounded-lg bg-[#007979] px-3 text-sm font-semibold text-white hover:bg-[#006666]">
+                        <a [routerLink]="[base, 'quiz-details', skill.slug]" class="inline-flex h-9 items-center gap-1 rounded-lg bg-brand px-3 text-sm font-semibold text-white hover:bg-brand-dark">
                           <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">play_arrow</mat-icon>{{ 'Practise' | t }}
                         </a>
                         @if (skill.courseId && coursesAvailable()) {
-                          <a [routerLink]="['/courses', skill.courseId]" class="inline-flex h-9 items-center gap-1 rounded-lg border border-slate-300 px-3 text-sm font-semibold text-slate-700 hover:border-[#007979] hover:text-[#007979]">
+                          <a [routerLink]="['/courses', skill.courseId]" class="inline-flex h-9 items-center gap-1 rounded-lg border border-slate-300 px-3 text-sm font-semibold text-slate-700 hover:border-brand hover:text-brand">
                             <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">school</mat-icon>{{ 'Take the course' | t }}
                           </a>
                         }

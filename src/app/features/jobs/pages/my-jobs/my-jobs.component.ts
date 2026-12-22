@@ -51,11 +51,11 @@ const EMPLOYMENT_TYPES: { value: EmploymentType | ''; label: string }[] = [
     <main class="min-h-screen overflow-x-clip bg-gray-50">
       <!-- The universal header shows the page name ("My jobs"). -->
       <h1 class="sr-only">My jobs</h1>
-      <div class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white shadow-sm">
+      <div class="bg-gradient-to-r from-brand via-brand-via to-brand-end text-white shadow-sm">
         <div class="mx-auto flex max-w-5xl items-center gap-2 px-4 py-2 sm:px-6 lg:px-8">
           <a
             routerLink="/jobs"
-            class="zb-back-nav inline-flex h-9 items-center gap-1 rounded-lg px-2 text-sm font-medium text-white/90 transition hover:bg-white/15 hover:text-white"
+            class="zb-back-nav inline-flex h-9 items-center gap-1 rounded-lg px-2 text-sm font-medium text-white/90 transition hover:bg-always-white/15 hover:text-white"
           >
             <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">arrow_back</mat-icon>
             Job board
@@ -68,12 +68,12 @@ const EMPLOYMENT_TYPES: { value: EmploymentType | ''; label: string }[] = [
           <p class="text-sm text-gray-500">Loading…</p>
         } @else if (!seeker.userId()) {
           <section class="rounded-xl border border-gray-200 bg-white p-6 text-center shadow-sm">
-            <h2 class="text-lg font-bold text-[#032D42]">Save jobs and get alerts</h2>
+            <h2 class="text-lg font-bold text-navy">Save jobs and get alerts</h2>
             <p class="mt-1 text-sm text-gray-600">Sign in to keep a list of jobs and get a daily email when new ones match your search. It's free.</p>
             <a
               routerLink="/login"
               [queryParams]="{ returnUrl: '/jobs/my' }"
-              class="mt-4 inline-flex h-10 items-center rounded-lg bg-[#007979] px-4 text-sm font-semibold text-white hover:bg-[#006666]"
+              class="mt-4 inline-flex h-10 items-center rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark"
             >
               Sign in
             </a>
@@ -82,7 +82,7 @@ const EMPLOYMENT_TYPES: { value: EmploymentType | ''; label: string }[] = [
           <!-- Saved jobs -->
           <section class="rounded-xl border border-gray-200 bg-white shadow-sm">
             <div class="flex items-center justify-between gap-3 border-b border-gray-100 px-5 py-3">
-              <h2 class="text-base font-bold text-[#032D42]">Saved jobs</h2>
+              <h2 class="text-base font-bold text-navy">Saved jobs</h2>
               <span class="text-sm text-gray-500">{{ seeker.saved().length }}</span>
             </div>
 
@@ -98,7 +98,7 @@ const EMPLOYMENT_TYPES: { value: EmploymentType | ''; label: string }[] = [
                       @if (stateOf(item) === 'removed') {
                         <p class="truncate text-sm font-semibold text-gray-500">{{ item.title }}</p>
                       } @else {
-                        <a [routerLink]="['/jobs', item.jobId]" class="block truncate text-sm font-semibold text-[#032D42] hover:text-[#007979]">
+                        <a [routerLink]="['/jobs', item.jobId]" class="block truncate text-sm font-semibold text-navy hover:text-brand">
                           {{ item.title }}
                         </a>
                       }
@@ -129,14 +129,14 @@ const EMPLOYMENT_TYPES: { value: EmploymentType | ''; label: string }[] = [
           <section class="rounded-xl border border-gray-200 bg-white shadow-sm">
             <div class="flex items-center justify-between gap-3 border-b border-gray-100 px-5 py-3">
               <div>
-                <h2 class="text-base font-bold text-[#032D42]">Job alerts</h2>
+                <h2 class="text-base font-bold text-navy">Job alerts</h2>
                 <p class="text-xs text-gray-500">A daily email when new jobs match. Up to {{ maxAlerts }}.</p>
               </div>
               @if (!editingId() && seeker.canAddAlert()) {
                 <button
                   type="button"
                   (click)="startNew()"
-                  class="inline-flex h-9 items-center gap-1 rounded-lg bg-[#007979] px-3 text-sm font-semibold text-white hover:bg-[#006666]"
+                  class="inline-flex h-9 items-center gap-1 rounded-lg bg-brand px-3 text-sm font-semibold text-white hover:bg-brand-dark"
                 >
                   <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">add</mat-icon>
                   New alert
@@ -185,7 +185,7 @@ const EMPLOYMENT_TYPES: { value: EmploymentType | ''; label: string }[] = [
                   <button
                     type="submit"
                     [disabled]="form.invalid || busy()"
-                    class="inline-flex h-9 items-center rounded-lg bg-[#007979] px-4 text-sm font-semibold text-white hover:bg-[#006666] disabled:opacity-60"
+                    class="inline-flex h-9 items-center rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark disabled:opacity-60"
                   >
                     {{ editingId() === 'new' ? 'Create alert' : 'Save alert' }}
                   </button>
@@ -200,7 +200,7 @@ const EMPLOYMENT_TYPES: { value: EmploymentType | ''; label: string }[] = [
                 @for (alert of seeker.alerts(); track alert.id) {
                   <li class="flex flex-wrap items-center gap-3 px-5 py-3">
                     <div class="min-w-0 flex-1">
-                      <p class="truncate text-sm font-semibold text-[#032D42]">{{ describe(alert) }}</p>
+                      <p class="truncate text-sm font-semibold text-navy">{{ describe(alert) }}</p>
                       <p class="text-xs text-gray-500">
                         {{ alert.active ? 'Daily email' : 'Paused' }}
                         @if (sentOn(alert); as sent) {

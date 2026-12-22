@@ -58,7 +58,7 @@ const EMPTY: BoardFilters = { q: '', location: '', category: '', type: '', arran
       <!-- Search and filters stay in view below the universal header (fixed; h-14, 56 px). -->
       <div class="sticky top-14 z-40 shadow-sm">
       <!-- Search band under the universal header -->
-      <header class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">
+      <header class="bg-gradient-to-r from-brand via-brand-via to-brand-end text-white">
         <div class="mx-auto max-w-6xl px-4 py-2 sm:px-6 lg:px-8">
           <!-- The universal header shows the page name ("Job board"). -->
           <h1 class="sr-only">Job board</h1>
@@ -71,7 +71,7 @@ const EMPTY: BoardFilters = { q: '', location: '', category: '', type: '', arran
             <!-- Keywords: always on wider screens; on phones, opened with the search icon. -->
             <label
               id="job-keywords"
-              class="min-w-0 flex-1 items-center gap-2 px-3 transition-colors focus-within:bg-[#007979]/5 sm:flex"
+              class="min-w-0 flex-1 items-center gap-2 px-3 transition-colors focus-within:bg-brand/5 sm:flex"
               [class.flex]="searchOpen()"
               [class.hidden]="!searchOpen()"
             >
@@ -92,7 +92,7 @@ const EMPTY: BoardFilters = { q: '', location: '', category: '', type: '', arran
               aria-hidden="true"
             ></span>
             <div class="flex min-w-0 flex-1 items-center">
-            <label class="flex min-w-0 flex-1 items-center gap-2 px-3 transition-colors focus-within:bg-[#007979]/5">
+            <label class="flex min-w-0 flex-1 items-center gap-2 px-3 transition-colors focus-within:bg-brand/5">
               <mat-icon class="shrink-0 text-gray-400" aria-hidden="true">place</mat-icon>
               <span class="sr-only">Location</span>
               <input
@@ -108,7 +108,7 @@ const EMPTY: BoardFilters = { q: '', location: '', category: '', type: '', arran
               type="button"
               (click)="toggleSearch(keywords)"
               class="mr-1 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg transition sm:hidden"
-              [class]="searchOpen() ? 'bg-[#007979]/10 text-[#007979]' : 'text-gray-500 hover:bg-gray-100'"
+              [class]="searchOpen() ? 'bg-brand/10 text-brand' : 'text-gray-500 hover:bg-gray-100'"
               [attr.aria-expanded]="searchOpen()"
               aria-controls="job-keywords"
               [attr.aria-label]="searchOpen() ? 'Hide keyword search' : 'Search by keyword'"
@@ -168,7 +168,7 @@ const EMPTY: BoardFilters = { q: '', location: '', category: '', type: '', arran
           }
           <a
             routerLink="/jobs/my"
-            class="ml-auto inline-flex h-8 items-center gap-1 rounded-full px-2.5 text-sm font-medium text-[#007979] hover:bg-[#007979]/10"
+            class="ml-auto inline-flex h-8 items-center gap-1 rounded-full px-2.5 text-sm font-medium text-brand hover:bg-brand/10"
           >
             <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">bookmark_border</mat-icon>
             Saved jobs and alerts
@@ -188,10 +188,10 @@ const EMPTY: BoardFilters = { q: '', location: '', category: '', type: '', arran
         } @else {
           <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
             <p class="text-sm text-gray-600" aria-live="polite">
-              <strong class="text-[#032D42]">{{ results().length }}</strong>
+              <strong class="text-navy">{{ results().length }}</strong>
               {{ results().length === 1 ? 'job' : 'jobs' }}{{ anyFilter() ? ' match your search' : ' open now' }}
               @if (anyFilter()) {
-                · <a routerLink="/jobs/my" class="font-medium text-[#007979] hover:underline">Set a job alert</a>
+                · <a routerLink="/jobs/my" class="font-medium text-brand hover:underline">Set a job alert</a>
               }
             </p>
             <!-- List or card view, remembered on this device. Computers only:
@@ -203,7 +203,7 @@ const EMPTY: BoardFilters = { q: '', location: '', category: '', type: '', arran
                 [attr.aria-pressed]="view() === 'list'"
                 title="List"
                 class="inline-flex h-8 w-8 items-center justify-center rounded-md transition"
-                [class]="view() === 'list' ? 'bg-[#007979] text-white' : 'text-gray-600 hover:bg-gray-100'"
+                [class]="view() === 'list' ? 'bg-brand text-white' : 'text-gray-600 hover:bg-gray-100'"
               >
                 <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">view_list</mat-icon>
                 <span class="sr-only">List</span>
@@ -214,7 +214,7 @@ const EMPTY: BoardFilters = { q: '', location: '', category: '', type: '', arran
                 [attr.aria-pressed]="view() === 'cards'"
                 title="Cards"
                 class="inline-flex h-8 w-8 items-center justify-center rounded-md transition"
-                [class]="view() === 'cards' ? 'bg-[#007979] text-white' : 'text-gray-600 hover:bg-gray-100'"
+                [class]="view() === 'cards' ? 'bg-brand text-white' : 'text-gray-600 hover:bg-gray-100'"
               >
                 <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">grid_view</mat-icon>
                 <span class="sr-only">Cards</span>
@@ -225,23 +225,23 @@ const EMPTY: BoardFilters = { q: '', location: '', category: '', type: '', arran
           @if (!results().length && !anyFilter() && !store.filteredJobs().length) {
             <!-- No jobs at all in the visitor's country (for example Cameroon, while the board starts there). -->
             <section class="rounded-xl border border-gray-200 bg-white p-8 text-center shadow-sm">
-              <h2 class="text-base font-bold text-[#032D42]">{{ 'No jobs in {country} yet' | t: { country: countryName() } }}</h2>
+              <h2 class="text-base font-bold text-navy">{{ 'No jobs in {country} yet' | t: { country: countryName() } }}</h2>
               <p class="mt-1 text-sm text-gray-600">{{ 'Jobs in {country} will appear here as soon as they are posted. Set a job alert to hear about them.' | t: { country: countryName() } }}</p>
               <div class="mt-4 flex justify-center">
-                <a routerLink="/jobs/my" class="inline-flex h-10 items-center rounded-lg bg-[#007979] px-4 text-sm font-semibold text-white hover:bg-[#006666]">
+                <a routerLink="/jobs/my" class="inline-flex h-10 items-center rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark">
                   {{ 'Set a job alert' | t }}
                 </a>
               </div>
             </section>
           } @else if (!results().length) {
             <section class="rounded-xl border border-gray-200 bg-white p-8 text-center shadow-sm">
-              <h2 class="text-base font-bold text-[#032D42]">No jobs match yet</h2>
+              <h2 class="text-base font-bold text-navy">No jobs match yet</h2>
               <p class="mt-1 text-sm text-gray-600">Try fewer words or another location, or set a job alert to hear when one is posted.</p>
               <div class="mt-4 flex justify-center gap-2">
-                <button type="button" (click)="clear()" class="h-10 rounded-lg border border-gray-300 px-4 text-sm font-semibold text-gray-700 hover:border-[#007979]">
+                <button type="button" (click)="clear()" class="h-10 rounded-lg border border-gray-300 px-4 text-sm font-semibold text-gray-700 hover:border-brand">
                   Clear search
                 </button>
-                <a routerLink="/jobs/my" class="inline-flex h-10 items-center rounded-lg bg-[#007979] px-4 text-sm font-semibold text-white hover:bg-[#006666]">
+                <a routerLink="/jobs/my" class="inline-flex h-10 items-center rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark">
                   Set a job alert
                 </a>
               </div>
@@ -255,9 +255,9 @@ const EMPTY: BoardFilters = { q: '', location: '', category: '', type: '', arran
                   <li class="flex items-center gap-2 px-3 py-2.5 transition hover:bg-gray-50 sm:px-4">
                     <a [routerLink]="['/jobs', job.id]" class="min-w-0 flex-1">
                       <span class="flex min-w-0 items-center gap-1.5">
-                        <span class="truncate text-sm font-semibold text-[#032D42] sm:text-[15px]">{{ job.title }}</span>
+                        <span class="truncate text-sm font-semibold text-navy sm:text-[15px]">{{ job.title }}</span>
                         @if (job.featured) {
-                          <span class="shrink-0 rounded-full bg-[#007979]/10 px-1.5 py-px text-[11px] font-semibold text-[#007979]">Featured</span>
+                          <span class="shrink-0 rounded-full bg-brand/10 px-1.5 py-px text-[11px] font-semibold text-brand">Featured</span>
                         }
                         @if (isNew(job)) {
                           <span class="shrink-0 rounded-full bg-amber-100 px-1.5 py-px text-[11px] font-semibold text-amber-800">New</span>
@@ -277,7 +277,7 @@ const EMPTY: BoardFilters = { q: '', location: '', category: '', type: '', arran
                     <app-save-job-button [job]="job" [iconOnly]="true" />
                     <a
                       [routerLink]="['/jobs', job.id]"
-                      class="hidden h-9 w-9 shrink-0 items-center justify-center rounded-lg text-gray-400 hover:bg-gray-100 hover:text-[#007979] sm:inline-flex"
+                      class="hidden h-9 w-9 shrink-0 items-center justify-center rounded-lg text-gray-400 hover:bg-gray-100 hover:text-brand sm:inline-flex"
                       [attr.aria-label]="'View ' + job.title"
                     >
                       <mat-icon aria-hidden="true">chevron_right</mat-icon>
@@ -293,7 +293,7 @@ const EMPTY: BoardFilters = { q: '', location: '', category: '', type: '', arran
                     <article class="flex h-full flex-col rounded-xl border border-gray-200 bg-white p-3.5 shadow-sm transition hover:border-[#7ED6D1] hover:shadow-md">
                       <div class="flex flex-wrap items-center gap-1">
                         @if (job.featured) {
-                          <span class="rounded-full bg-[#007979]/10 px-1.5 py-px text-[11px] font-semibold text-[#007979]">Featured</span>
+                          <span class="rounded-full bg-brand/10 px-1.5 py-px text-[11px] font-semibold text-brand">Featured</span>
                         }
                         @if (isNew(job)) {
                           <span class="rounded-full bg-amber-100 px-1.5 py-px text-[11px] font-semibold text-amber-800">New</span>
@@ -301,8 +301,8 @@ const EMPTY: BoardFilters = { q: '', location: '', category: '', type: '', arran
                         <span class="rounded-full bg-gray-100 px-1.5 py-px text-[11px] font-medium text-gray-600" [zbFilterValue]="{ field: 'arrangement', fieldLabel: 'Work arrangement', value: job.workArrangement, valueLabel: arrangement(job) }">{{ arrangement(job) }}</span>
                         <span class="rounded-full bg-gray-100 px-1.5 py-px text-[11px] font-medium text-gray-600" [zbFilterValue]="{ field: 'employment', fieldLabel: 'Employment type', value: job.employmentType, valueLabel: employment(job) }">{{ employment(job) }}</span>
                       </div>
-                      <h2 class="mt-1.5 line-clamp-2 text-[15px] font-bold leading-snug text-[#032D42]">
-                        <a [routerLink]="['/jobs', job.id]" class="hover:text-[#007979]">{{ job.title }}</a>
+                      <h2 class="mt-1.5 line-clamp-2 text-[15px] font-bold leading-snug text-navy">
+                        <a [routerLink]="['/jobs', job.id]" class="hover:text-brand">{{ job.title }}</a>
                       </h2>
                       <p class="mt-0.5 flex flex-wrap items-center gap-x-1 text-[13px] text-gray-600">
                         @if (job.organizationName) { <span [zbFilterValue]="{ field: 'company', fieldLabel: 'Company', value: job.organizationName }">{{ job.organizationName }}</span> }
@@ -317,7 +317,7 @@ const EMPTY: BoardFilters = { q: '', location: '', category: '', type: '', arran
                         <app-save-job-button [job]="job" [iconOnly]="true" />
                         <a
                           [routerLink]="['/jobs', job.id]"
-                          class="inline-flex h-9 items-center rounded-lg bg-[#007979] px-3 text-sm font-semibold text-white hover:bg-[#006666]"
+                          class="inline-flex h-9 items-center rounded-lg bg-brand px-3 text-sm font-semibold text-white hover:bg-brand-dark"
                         >
                           View
                         </a>
@@ -333,7 +333,7 @@ const EMPTY: BoardFilters = { q: '', location: '', category: '', type: '', arran
                 <button
                   type="button"
                   (click)="showMore()"
-                  class="h-10 rounded-lg border border-gray-300 bg-white px-5 text-sm font-semibold text-gray-700 hover:border-[#007979] hover:text-[#007979]"
+                  class="h-10 rounded-lg border border-gray-300 bg-white px-5 text-sm font-semibold text-gray-700 hover:border-brand hover:text-brand"
                 >
                   Show more ({{ results().length - shown().length }} left)
                 </button>
@@ -458,8 +458,8 @@ export class JobBoardComponent implements OnInit {
   /** A filter as a pill: tinted when it is set. */
   protected chip(value: string): string {
     return (
-      'h-8 cursor-pointer rounded-full border py-0 pl-3 pr-8 text-sm focus:outline-none focus:ring-2 focus:ring-[#007979]/40 ' +
-      (value ? 'border-[#007979] bg-[#007979]/10 font-medium text-[#007979]' : 'border-gray-300 bg-white text-gray-700 hover:border-gray-400')
+      'h-8 cursor-pointer rounded-full border py-0 pl-3 pr-8 text-sm focus:outline-none focus:ring-2 focus:ring-brand/40 ' +
+      (value ? 'border-brand bg-brand/10 font-medium text-brand' : 'border-gray-300 bg-white text-gray-700 hover:border-gray-400')
     );
   }
 

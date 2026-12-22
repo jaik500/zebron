@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.53
+version: 1.54
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -99,7 +99,7 @@ Appuyez sur votre photo (ou l’icône de compte) en haut, ou allez sur
 ### Mode sombre et couleur
 
 **Settings → Apparence**. Votre choix s’applique aussitôt et vous suit sur vos
-autres appareils. Pas connecté ? Sur le Marché, Entreprises ou Services, appuyez
+autres appareils. Pas connecté ? Sur une page qui a le mode sombre, appuyez
 sur **Mode** en bas de la page sur ordinateur ; seul ce navigateur s’en
 souvient. Sur téléphone et tablette, connecté ou non, changez le mode avec
 **Plus → Mode** dans la barre du bas, sur les pages qui ont le mode sombre.
@@ -109,10 +109,14 @@ souvient. Sur téléphone et tablette, connecté ou non, changez le mode avec
   vert ou marron.
 
 Ils s’appliquent à RondConnect (Messages et Groupes compris), au Marché, aux
-Entreprises, aux Services, aux Récompenses, aux Notifications et à votre profil.
-Les autres pages restent claires pour le moment : l’écran redevient donc clair
-quand vous en ouvrez une. La page d’accueil garde les couleurs de Zebron et les
-pages d’une organisation gardent la sienne. Les impressions, PDF et e-mails sont
+Entreprises, aux Services, aux Récompenses, aux Notifications, à votre profil, à
+l’apprentissage (cours, parcours de carrière, Coding Lab, Mes documents, Test
+Center), aux offres d’emploi, aux ressources, aux bootcamps, au centre de
+connaissances, à l’aide, au blog, aux autres applications de **Toutes les
+applications Zebron** et à la connexion. La page d’accueil, l’administration, les
+pages de réservation et celles d’une organisation restent claires, aux couleurs
+de Zebron ou de l’organisation : l’écran redevient donc clair quand vous en
+ouvrez une. Le lecteur de documents a ses propres boutons Clair, Sépia et Sombre. Les impressions, PDF et e-mails sont
 toujours clairs.
 
 ## 6. Rejoindre une organisation
@@ -696,4 +700,5 @@ sinon ouvrez une demande sur `/support`.
 | 1.50 | 2026-12-17 | Zebron platform team (rédigé avec Claude) | §9 : modifier une photo avant de la publier. Approbation du propriétaire nécessaire |
 | 1.51 | 2026-12-17 | Zebron platform team (rédigé avec Claude) | §5 : Mode dans le menu Plus de la barre du bas ; §9 : + dans la barre de RondConnect crée une publication ; §9, §12 : une seule cloche pour toutes les notifications. Approbation du propriétaire nécessaire |
 | 1.52 | 2026-12-17 | Zebron platform team (rédigé avec Claude) | §9 : ⓘ sur la page Récompenses sur téléphone. Approbation du propriétaire nécessaire |
+| 1.54 | 2026-12-21 | Zebron platform team (rédigé avec Claude) | §5 : le mode sombre s’applique aussi à l’apprentissage, au Test Center, aux offres d’emploi, aux ressources, au blog et aux autres applications publiques. Approbation du propriétaire nécessaire |
 | 1.53 | 2026-12-17 | Zebron platform team (rédigé avec Claude) | §5 : le mode clair ou sombre n’est plus dans la barre du haut (barre du bas sur téléphone, pied de page sur ordinateur) ; §12 : plus de bouton RondConnect dans la barre du haut. Approbation du propriétaire nécessaire |

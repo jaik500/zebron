@@ -126,7 +126,7 @@ interface ReadingRun {
             <h1 class="flex items-center gap-1 text-sm font-semibold sm:text-base">
               <span class="truncate">{{ document()?.title ?? ('Document' | t) }}</span>
               @if (document() && offline.isKept(document()!.id)) {
-                <mat-icon class="!h-4 !w-4 shrink-0 !text-[16px] text-[#007979]" [attr.aria-label]="'Kept on this device' | t" [title]="'Kept on this device' | t">offline_pin</mat-icon>
+                <mat-icon class="!h-4 !w-4 shrink-0 !text-[16px] text-brand" [attr.aria-label]="'Kept on this device' | t" [title]="'Kept on this device' | t">offline_pin</mat-icon>
               }
             </h1>
             @if (positionLabel()) {
@@ -159,7 +159,7 @@ interface ReadingRun {
             >
               <mat-icon aria-hidden="true">border_color</mat-icon>
               @if (highlights().length) {
-                <span class="absolute right-0.5 top-0.5 min-w-4 rounded-full bg-[#007979] px-1 text-center text-[10px] font-bold leading-4 text-white" aria-hidden="true">{{ highlights().length }}</span>
+                <span class="absolute right-0.5 top-0.5 min-w-4 rounded-full bg-brand px-1 text-center text-[10px] font-bold leading-4 text-white" aria-hidden="true">{{ highlights().length }}</span>
               }
             </button>
             @if (speechSupported()) {
@@ -213,7 +213,7 @@ interface ReadingRun {
         @if (hasForm() && state() === 'ready' && document(); as current) {
           <!-- Fillable PDF form: save the answers -->
           <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-x-2 gap-y-1.5 border-t border-black/10 px-3 py-1.5 text-sm sm:px-4" role="region" [attr.aria-label]="'PDF form' | t">
-            <mat-icon class="!h-5 !w-5 shrink-0 !text-[20px] text-[#007979]" aria-hidden="true">edit_note</mat-icon>
+            <mat-icon class="!h-5 !w-5 shrink-0 !text-[20px] text-brand" aria-hidden="true">edit_note</mat-icon>
             <span class="min-w-0 flex-1 basis-48" aria-live="polite">
               @switch (formState()) {
                 @case ('unsaved') { <strong>{{ 'Your answers are not saved yet.' | t }}</strong> }
@@ -239,13 +239,13 @@ interface ReadingRun {
       } @else if (state() === 'missing') {
         <div class="mx-auto max-w-md px-4 py-20 text-center" role="alert">
           <p class="font-semibold">{{ 'This document is not in your documents.' | t }}</p>
-          <a routerLink="/courses/documents" class="mt-3 inline-block font-semibold text-[#007979] hover:underline">{{ 'Back to My documents' | t }}</a>
+          <a routerLink="/courses/documents" class="mt-3 inline-block font-semibold text-brand hover:underline">{{ 'Back to My documents' | t }}</a>
         </div>
       } @else if (state() === 'error') {
         <div class="mx-auto max-w-md px-4 py-20 text-center" role="alert">
           <p class="font-semibold">{{ errorMessage() | t }}</p>
           @if (document(); as current) {
-            <button type="button" class="mt-3 font-semibold text-[#007979] hover:underline" (click)="download(current)">{{ 'Download the file instead' | t }}</button>
+            <button type="button" class="mt-3 font-semibold text-brand hover:underline" (click)="download(current)">{{ 'Download the file instead' | t }}</button>
           }
         </div>
       }

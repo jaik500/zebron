@@ -37,12 +37,12 @@ import { CourseService } from '../../../courses/course.service';
            ACTION BAR (the universal header shows "Job board")
            ======================================================= -->
       <!-- top-14 on large screens: the global header is 56px there, so the bar touches it. -->
-      <div class="sticky top-14 z-40 bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white shadow-sm">
+      <div class="sticky top-14 z-40 bg-gradient-to-r from-brand via-brand-via to-brand-end text-white shadow-sm">
         <div class="mx-auto flex max-w-6xl items-center gap-2 px-4 py-2 sm:px-6 lg:px-8">
           <button
             type="button"
             (click)="back()"
-            class="zb-back-nav inline-flex h-9 shrink-0 items-center gap-1 rounded-lg px-2 text-sm font-medium text-white/90 transition hover:bg-white/15 hover:text-white focus:outline-none focus:ring-2 focus:ring-white/50"
+            class="zb-back-nav inline-flex h-9 shrink-0 items-center gap-1 rounded-lg px-2 text-sm font-medium text-white/90 transition hover:bg-always-white/15 hover:text-white focus:outline-none focus:ring-2 focus:ring-white/50"
           >
             <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">arrow_back</mat-icon>
             Job board
@@ -60,7 +60,7 @@ import { CourseService } from '../../../courses/course.service';
                   [href]="barJob.applicationUrl"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex h-9 items-center gap-1 rounded-lg bg-white px-3 text-sm font-semibold text-[#007979] shadow-sm hover:bg-gray-100"
+                  class="inline-flex h-9 items-center gap-1 rounded-lg bg-white px-3 text-sm font-semibold text-brand shadow-sm hover:bg-gray-100"
                 >
                   Apply
                   <mat-icon class="!h-4 !w-4 !text-base" aria-hidden="true">open_in_new</mat-icon>
@@ -106,7 +106,7 @@ import { CourseService } from '../../../courses/course.service';
                      rounded-full
                      border-2
                      border-gray-200
-                     border-t-[#007979]"
+                     border-t-brand"
             ></div>
 
             <p
@@ -151,7 +151,7 @@ import { CourseService } from '../../../courses/course.service';
               class="mt-4
                      text-lg
                      font-bold
-                     text-[#032D42]"
+                     text-navy"
             >
               Job unavailable
             </h2>
@@ -173,7 +173,7 @@ import { CourseService } from '../../../courses/course.service';
                      inline-flex
                      items-center
                      rounded-lg
-                     bg-[#007979]
+                     bg-brand
                      px-5
                      py-2.5
                      text-sm
@@ -181,7 +181,7 @@ import { CourseService } from '../../../courses/course.service';
                      text-white
                      shadow-sm
                      transition
-                     hover:bg-[#006666]"
+                     hover:bg-brand-dark"
             >
               ← Browse Jobs
             </a>
@@ -241,7 +241,7 @@ import { CourseService } from '../../../courses/course.service';
                          font-bold
                          leading-tight
                          tracking-tight
-                         text-[#032D42]
+                         text-navy
                          sm:text-3xl"
                 >
                   {{ currentJob.title }}
@@ -255,7 +255,7 @@ import { CourseService } from '../../../courses/course.service';
                          text-gray-600"
                 >
                   @if (currentJob.organizationId) {
-                    <a [routerLink]="['/companies', currentJob.organizationId]" class="text-[#007979] hover:underline" data-testid="job-company-link">{{ currentJob.organizationName }}</a>
+                    <a [routerLink]="['/companies', currentJob.organizationId]" class="text-brand hover:underline" data-testid="job-company-link">{{ currentJob.organizationName }}</a>
                   } @else {
                     {{ currentJob.organizationName }}
                   }
@@ -263,7 +263,7 @@ import { CourseService } from '../../../courses/course.service';
                 <!-- Network plan 2d: an employer with no company page can claim one by applying. -->
                 @if (!currentJob.organizationId && currentJob.organizationName) {
                   <a routerLink="/organizations/apply" [queryParams]="{ name: currentJob.organizationName }" data-testid="job-claim-company"
-                    class="mt-1 inline-block text-xs font-semibold text-[#007979] hover:underline">{{ 'Is this your company? Claim its page' | t }}</a>
+                    class="mt-1 inline-block text-xs font-semibold text-brand hover:underline">{{ 'Is this your company? Claim its page' | t }}</a>
                 }
 
                 @if (currentJob.sourceName || currentJob.postedAt || currentJob.createdAt) {
@@ -291,12 +291,12 @@ import { CourseService } from '../../../courses/course.service';
                     class="inline-flex
                            items-center
                            rounded-full
-                           bg-[#007979]/10
+                           bg-brand/10
                            px-3
                            py-1.5
                            text-xs
                            font-medium
-                           text-[#007979]"
+                           text-brand"
                   >
                     {{ formatEmploymentType(currentJob.employmentType) }}
                   </span>
@@ -359,7 +359,7 @@ import { CourseService } from '../../../courses/course.service';
                   <h3
                     class="text-lg
                            font-bold
-                           text-[#032D42]"
+                           text-navy"
                   >
                     Job Description
                   </h3>
@@ -399,7 +399,7 @@ import { CourseService } from '../../../courses/course.service';
                     <h3
                       class="text-lg
                              font-bold
-                             text-[#032D42]"
+                             text-navy"
                     >
                       Skills
                     </h3>
@@ -441,7 +441,7 @@ import { CourseService } from '../../../courses/course.service';
                     <h3
                       class="text-lg
                              font-bold
-                             text-[#032D42]"
+                             text-navy"
                     >
                       Tags
                     </h3>
@@ -455,11 +455,11 @@ import { CourseService } from '../../../courses/course.service';
                       @for (tag of currentJob.tags; track tag) {
                         <span
                           class="rounded-full
-                                 bg-[#007979]/10
+                                 bg-brand/10
                                  px-3
                                  py-1.5
                                  text-sm
-                                 text-[#007979]"
+                                 text-brand"
                         >
                           #{{ tag }}
                         </span>
@@ -473,16 +473,16 @@ import { CourseService } from '../../../courses/course.service';
                      ================================================= -->
                 @if (preparation().length) {
                   <section class="mt-8 border-t border-gray-100 pt-8">
-                    <h3 class="text-lg font-bold text-[#032D42]">Prepare for this job</h3>
+                    <h3 class="text-lg font-bold text-navy">Prepare for this job</h3>
                     <p class="mt-1 text-sm text-gray-500">Free Zebron courses that teach skills this job asks for.</p>
                     <ul class="mt-4 grid gap-3 sm:grid-cols-2">
                       @for (course of preparation(); track course.id) {
                         <li>
                           <a
                             [routerLink]="['/courses', course.id]"
-                            class="block h-full rounded-lg border border-gray-200 p-4 transition hover:border-[#007979] hover:shadow-sm"
+                            class="block h-full rounded-lg border border-gray-200 p-4 transition hover:border-brand hover:shadow-sm"
                           >
-                            <span class="block text-sm font-semibold text-[#032D42]">{{ course.title }}</span>
+                            <span class="block text-sm font-semibold text-navy">{{ course.title }}</span>
                             <span class="mt-1 block text-xs text-gray-500">{{ course.matched.join(', ') }}</span>
                           </a>
                         </li>
@@ -514,7 +514,7 @@ import { CourseService } from '../../../courses/course.service';
                 <h3
                   class="text-base
                          font-bold
-                         text-[#032D42]"
+                         text-navy"
                 >
                   Interested in this opportunity?
                 </h3>
@@ -535,7 +535,7 @@ import { CourseService } from '../../../courses/course.service';
                       [href]="currentJob.applicationUrl"
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="col-span-2 flex h-11 items-center justify-center whitespace-nowrap rounded-lg bg-[#007979] px-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#006666]"
+                      class="col-span-2 flex h-11 items-center justify-center whitespace-nowrap rounded-lg bg-brand px-3 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-dark"
                     >
                       Apply Now →
                     </a>
@@ -549,7 +549,7 @@ import { CourseService } from '../../../courses/course.service';
                   </div>
                 </div>
 
-                <a routerLink="/jobs/my" class="mt-3 block text-center text-sm font-medium text-[#007979] hover:underline">
+                <a routerLink="/jobs/my" class="mt-3 block text-center text-sm font-medium text-brand hover:underline">
                   Saved jobs and alerts
                 </a>
               </section>
@@ -568,7 +568,7 @@ import { CourseService } from '../../../courses/course.service';
                 <h3
                   class="text-base
                          font-bold
-                         text-[#032D42]"
+                         text-navy"
                 >
                   Job Information
                 </h3>
@@ -596,7 +596,7 @@ import { CourseService } from '../../../courses/course.service';
                              text-gray-700"
                     >
                       @if (currentJob.organizationId) {
-                        <a [routerLink]="['/companies', currentJob.organizationId]" class="text-[#007979] hover:underline">{{ currentJob.organizationName }}</a>
+                        <a [routerLink]="['/companies', currentJob.organizationId]" class="text-brand hover:underline">{{ currentJob.organizationName }}</a>
                       } @else {
                         {{ currentJob.organizationName }}
                       }
@@ -756,8 +756,8 @@ import { CourseService } from '../../../courses/course.service';
                        font-semibold
                        text-gray-700
                        transition
-                       hover:border-[#007979]
-                       hover:text-[#007979]"
+                       hover:border-brand
+                       hover:text-brand"
               >
                 ← Browse All Jobs
               </a>

@@ -25,9 +25,9 @@ interface PolicyToAccept extends MissingPolicy {
   imports: [FormsModule, RouterLink, MatIconModule, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <main class="mt-16 min-h-[calc(100vh-4rem)] bg-[#F4F8F8] px-4 py-8 sm:px-6">
-      <section class="mx-auto max-w-xl overflow-hidden rounded-2xl border border-[#D6E6E7] bg-white shadow-sm">
-        <header class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] px-5 py-4 text-white">
+    <main class="mt-16 min-h-[calc(100vh-4rem)] bg-canvas px-4 py-8 sm:px-6">
+      <section class="mx-auto max-w-xl overflow-hidden rounded-2xl border border-brand-line-soft bg-white shadow-sm">
+        <header class="bg-gradient-to-r from-brand via-brand-via to-brand-end px-5 py-4 text-white">
           <h1 class="flex items-center gap-2 text-lg font-semibold">
             <mat-icon aria-hidden="true">gavel</mat-icon>{{ 'Before you continue' | t }}
           </h1>
@@ -35,12 +35,12 @@ interface PolicyToAccept extends MissingPolicy {
 
         <div class="space-y-4 p-5">
           @if (loading()) {
-            <p class="text-sm text-[#475D66]" role="status">{{ 'Loading…' | t }}</p>
+            <p class="text-sm text-ink-soft" role="status">{{ 'Loading…' | t }}</p>
           } @else if (!signedIn()) {
-            <p class="text-sm text-[#475D66]">{{ 'Sign in to continue.' | t }}</p>
-            <a routerLink="/login" class="inline-flex rounded-lg bg-[#007979] px-4 py-2 text-sm font-semibold text-white hover:bg-[#006666]">{{ 'Sign in' | t }}</a>
+            <p class="text-sm text-ink-soft">{{ 'Sign in to continue.' | t }}</p>
+            <a routerLink="/login" class="inline-flex rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-dark">{{ 'Sign in' | t }}</a>
           } @else {
-            <p class="text-sm leading-6 text-[#032D42]">
+            <p class="text-sm leading-6 text-navy">
               @if (anyRenewal()) {
                 {{ 'We have updated these policies. Please read them and accept them to continue.' | t }}
               } @else {
@@ -48,22 +48,22 @@ interface PolicyToAccept extends MissingPolicy {
               }
             </p>
 
-            <ul class="divide-y divide-[#E3EEEF] rounded-xl border border-[#D6E6E7]">
+            <ul class="divide-y divide-brand-line-soft rounded-xl border border-brand-line-soft">
               @for (item of items(); track item.policy.id) {
                 <li class="flex items-start gap-3 px-4 py-3">
-                  <mat-icon aria-hidden="true" class="mt-0.5 shrink-0 !text-[#007979]">description</mat-icon>
+                  <mat-icon aria-hidden="true" class="mt-0.5 shrink-0 !text-brand">description</mat-icon>
                   <div class="min-w-0 flex-1">
-                    <p class="font-semibold text-[#032D42]">
+                    <p class="font-semibold text-navy">
                       {{ item.policy.title | t }}
-                      <span class="ml-1 text-xs font-normal text-[#6B7D84]">{{ 'Version {version}' | t: { version: item.version } }}</span>
+                      <span class="ml-1 text-xs font-normal text-ink-faint">{{ 'Version {version}' | t: { version: item.version } }}</span>
                       @if (item.renewal) {
                         <span class="ml-1 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800">{{ 'Updated' | t }}</span>
                       }
                     </p>
                     @if (item.renewal && item.summary) {
-                      <p class="mt-1 text-sm text-[#475D66]"><span class="font-semibold">{{ 'What changed:' | t }}</span> {{ item.summary }}</p>
+                      <p class="mt-1 text-sm text-ink-soft"><span class="font-semibold">{{ 'What changed:' | t }}</span> {{ item.summary }}</p>
                     }
-                    <a [href]="item.url" target="_blank" rel="noopener" class="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-[#007979] hover:underline">
+                    <a [href]="item.url" target="_blank" rel="noopener" class="mt-1 inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline">
                       {{ 'Read it' | t }} <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-[16px]">open_in_new</mat-icon>
                       <span class="sr-only">({{ 'opens in a new tab' | t }})</span>
                     </a>
@@ -72,8 +72,8 @@ interface PolicyToAccept extends MissingPolicy {
               }
             </ul>
 
-            <label class="flex cursor-pointer items-start gap-3 rounded-xl bg-[#F4F8F8] p-3 text-sm text-[#032D42]">
-              <input type="checkbox" name="agree" [(ngModel)]="agreed" class="mt-0.5 h-5 w-5 shrink-0 accent-[#007979]" />
+            <label class="flex cursor-pointer items-start gap-3 rounded-xl bg-canvas p-3 text-sm text-navy">
+              <input type="checkbox" name="agree" [(ngModel)]="agreed" class="mt-0.5 h-5 w-5 shrink-0 accent-brand" />
               <span>
                 {{ 'I have read and agree to the policies above.' | t }}
                 @if (asksAge()) {
@@ -87,9 +87,9 @@ interface PolicyToAccept extends MissingPolicy {
             }
 
             <div class="flex flex-wrap items-center justify-end gap-2">
-              <a routerLink="/" class="rounded-lg px-4 py-2 text-sm font-semibold text-[#475D66] hover:bg-[#F4F8F8]">{{ 'Not now' | t }}</a>
+              <a routerLink="/" class="rounded-lg px-4 py-2 text-sm font-semibold text-ink-soft hover:bg-canvas">{{ 'Not now' | t }}</a>
               <button type="button" (click)="accept()" [disabled]="!agreed || saving()"
-                class="rounded-lg bg-[#007979] px-4 py-2 text-sm font-semibold text-white hover:bg-[#006666] disabled:cursor-not-allowed disabled:opacity-50">
+                class="rounded-lg bg-brand px-4 py-2 text-sm font-semibold text-white hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-50">
                 {{ (saving() ? 'Saving…' : 'Accept and continue') | t }}
               </button>
             </div>

@@ -57,14 +57,14 @@ type Stage = 'intro' | 'taking' | 'submitting' | 'result';
           @switch (stage()) {
             @case ('intro') {
               <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white">
-                <div class="bg-gradient-to-r from-[#032d42] to-[#007979] px-6 py-6 text-white">
+                <div class="bg-gradient-to-r from-navy to-brand px-6 py-6 text-white">
                   <p class="text-xs font-bold uppercase tracking-[0.15em] text-white/80">{{ (cert.kind === 'exam-prep' ? 'Practice exam' : 'Certification exam') | t }}</p>
                   <h1 class="mt-1 text-2xl font-bold">{{ cert.credentialName }}</h1>
                 </div>
                 <div class="p-6">
                   <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <li class="flex items-center gap-3 rounded-xl bg-slate-50 p-3">
-                      <mat-icon class="text-[#007979]" aria-hidden="true">help</mat-icon>
+                      <mat-icon class="text-brand" aria-hidden="true">help</mat-icon>
                       @if (cert.kind === 'exam-prep') {
                         <span>{{ '{0} questions, weighted by exam domain' | t: [cert.exam.questionCount] }}</span>
                       } @else {
@@ -72,11 +72,11 @@ type Stage = 'intro' | 'taking' | 'submitting' | 'result';
                       }
                     </li>
                     <li class="flex items-center gap-3 rounded-xl bg-slate-50 p-3">
-                      <mat-icon class="text-[#007979]" aria-hidden="true">flag</mat-icon>
+                      <mat-icon class="text-brand" aria-hidden="true">flag</mat-icon>
                       <span>{{ 'Pass mark' | t }} <strong>{{ cert.exam.passMark }}%</strong></span>
                     </li>
                     <li class="flex items-center gap-3 rounded-xl bg-slate-50 p-3">
-                      <mat-icon class="text-[#007979]" aria-hidden="true">timer</mat-icon>
+                      <mat-icon class="text-brand" aria-hidden="true">timer</mat-icon>
                       <span>
                         @if (cert.exam.timeLimitMinutes) {
                           <strong>{{ cert.exam.timeLimitMinutes }} min</strong> · {{ 'submits itself when time is up' | t }}
@@ -86,7 +86,7 @@ type Stage = 'intro' | 'taking' | 'submitting' | 'result';
                       </span>
                     </li>
                     <li class="flex items-center gap-3 rounded-xl bg-slate-50 p-3">
-                      <mat-icon class="text-[#007979]" aria-hidden="true">replay</mat-icon>
+                      <mat-icon class="text-brand" aria-hidden="true">replay</mat-icon>
                       @if (cert.exam.maxAttempts > 0) {
                         <span>{{ '{0} of {1} attempts left, then a {2}-day wait' | t: [attemptsLeft(), cert.exam.maxAttempts, cert.exam.cooldownDays] }}</span>
                       } @else {
@@ -113,7 +113,7 @@ type Stage = 'intro' | 'taking' | 'submitting' | 'result';
                   <div class="mt-5 flex flex-wrap gap-2">
                     <button
                       type="button"
-                      class="inline-flex h-11 items-center gap-1 rounded-lg bg-[#007979] px-5 font-semibold text-white hover:bg-[#006666] disabled:cursor-not-allowed disabled:opacity-50"
+                      class="inline-flex h-11 items-center gap-1 rounded-lg bg-brand px-5 font-semibold text-white hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-50"
                       [disabled]="starting() || !ready()"
                       (click)="start()"
                     >
@@ -149,7 +149,7 @@ type Stage = 'intro' | 'taking' | 'submitting' | 'result';
                     }
                   </div>
                   <div class="mt-1 h-1.5 overflow-hidden rounded-full bg-slate-200">
-                    <div class="h-full rounded-full bg-gradient-to-r from-[#007979] to-[#2a835f] transition-all" [style.width.%]="answeredPercent()"></div>
+                    <div class="h-full rounded-full bg-gradient-to-r from-brand to-brand-end transition-all" [style.width.%]="answeredPercent()"></div>
                   </div>
                 </div>
 
@@ -159,14 +159,14 @@ type Stage = 'intro' | 'taking' | 'submitting' | 'result';
 
                 @if (question(); as item) {
                   <article class="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7">
-                    <p class="text-xs font-bold uppercase tracking-wide text-[#007979]">{{ 'Question {0}' | t: [index() + 1] }}</p>
+                    <p class="text-xs font-bold uppercase tracking-wide text-brand">{{ 'Question {0}' | t: [index() + 1] }}</p>
                     <h2 class="mt-2 text-lg font-semibold leading-snug text-slate-900 sm:text-xl">{{ item.question }}</h2>
 
                     @switch (item.type) {
                       @case ('short-text') {
                         <input
                           type="text"
-                          class="mt-5 h-12 w-full rounded-xl border border-slate-300 px-4 text-base outline-none focus:border-[#007979] focus:ring-2 focus:ring-teal-100"
+                          class="mt-5 h-12 w-full rounded-xl border border-slate-300 px-4 text-base outline-none focus:border-brand focus:ring-2 focus:ring-teal-100"
                           [value]="answers()[item.id] || ''"
                           [placeholder]="'Type your answer' | t"
                           [attr.aria-label]="'Your answer' | t"
@@ -178,7 +178,7 @@ type Stage = 'intro' | 'taking' | 'submitting' | 'result';
                         <input
                           type="text"
                           inputmode="decimal"
-                          class="mt-5 h-12 w-full max-w-xs rounded-xl border border-slate-300 px-4 text-base tabular-nums outline-none focus:border-[#007979] focus:ring-2 focus:ring-teal-100"
+                          class="mt-5 h-12 w-full max-w-xs rounded-xl border border-slate-300 px-4 text-base tabular-nums outline-none focus:border-brand focus:ring-2 focus:ring-teal-100"
                           [value]="answers()[item.id] || ''"
                           [placeholder]="'Type a number' | t"
                           [attr.aria-label]="'Your answer' | t"
@@ -218,7 +218,7 @@ type Stage = 'intro' | 'taking' | 'submitting' | 'result';
                               type="button"
                               [attr.role]="item.type === 'multiple-select' ? 'checkbox' : 'radio'"
                               class="flex items-center gap-3 rounded-xl border px-4 py-3 text-left transition"
-                              [ngClass]="isChosen(item.id, option.id) ? 'border-[#007979] bg-teal-50 font-semibold text-[#00605f]' : 'border-slate-200 bg-white text-slate-800 hover:border-[#007979]'"
+                              [ngClass]="isChosen(item.id, option.id) ? 'border-brand bg-teal-50 font-semibold text-brand-dark' : 'border-slate-200 bg-white text-slate-800 hover:border-brand'"
                               [attr.aria-checked]="isChosen(item.id, option.id)"
                               (click)="item.type === 'multiple-select' ? toggle(item.id, option.id) : choose(item.id, option.id)"
                             >
@@ -226,7 +226,7 @@ type Stage = 'intro' | 'taking' | 'submitting' | 'result';
                                 class="flex h-7 w-7 shrink-0 items-center justify-center border text-xs font-bold"
                                 [ngClass]="[
                                   item.type === 'multiple-select' ? 'rounded-md' : 'rounded-full',
-                                  isChosen(item.id, option.id) ? 'border-[#007979] bg-[#007979] text-white' : 'border-slate-300 text-slate-500'
+                                  isChosen(item.id, option.id) ? 'border-brand bg-brand text-white' : 'border-slate-300 text-slate-500'
                                 ]"
                                 aria-hidden="true"
                               >
@@ -257,7 +257,7 @@ type Stage = 'intro' | 'taking' | 'submitting' | 'result';
                       @if (index() < current.questions.length - 1) {
                         <button
                           type="button"
-                          class="inline-flex h-11 items-center gap-1 rounded-lg bg-[#007979] px-5 font-semibold text-white hover:bg-[#006666]"
+                          class="inline-flex h-11 items-center gap-1 rounded-lg bg-brand px-5 font-semibold text-white hover:bg-brand-dark"
                           (click)="go(index() + 1)"
                         >
                           {{ 'Next' | t }}<mat-icon aria-hidden="true">arrow_forward</mat-icon>
@@ -265,7 +265,7 @@ type Stage = 'intro' | 'taking' | 'submitting' | 'result';
                       } @else {
                         <button
                           type="button"
-                          class="inline-flex h-11 items-center gap-1 rounded-lg bg-[#007979] px-5 font-semibold text-white hover:bg-[#006666]"
+                          class="inline-flex h-11 items-center gap-1 rounded-lg bg-brand px-5 font-semibold text-white hover:bg-brand-dark"
                           (click)="submit()"
                         >
                           {{ 'Submit the exam' | t }}<mat-icon aria-hidden="true">send</mat-icon>
@@ -284,9 +284,9 @@ type Stage = 'intro' | 'taking' | 'submitting' | 'result';
                         class="h-9 w-9 rounded-lg text-sm font-semibold transition"
                         [ngClass]="
                           questionIndex === index()
-                            ? 'bg-[#032d42] text-white'
+                            ? 'bg-navy text-white'
                             : answers()[item.id]
-                              ? 'bg-teal-100 text-[#00605f] hover:bg-teal-200'
+                              ? 'bg-teal-100 text-brand-dark hover:bg-teal-200'
                               : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                         "
                         [attr.aria-label]="('Question {0}' | t: [questionIndex + 1]) + (answers()[item.id] ? ' ✓' : '')"
@@ -297,7 +297,7 @@ type Stage = 'intro' | 'taking' | 'submitting' | 'result';
                       </button>
                     }
                   </div>
-                  <button type="button" class="mt-3 text-sm font-semibold text-[#007979] hover:underline" (click)="submit()">
+                  <button type="button" class="mt-3 text-sm font-semibold text-brand hover:underline" (click)="submit()">
                     {{ 'Submit the exam' | t }}
                   </button>
                 </nav>
@@ -306,7 +306,7 @@ type Stage = 'intro' | 'taking' | 'submitting' | 'result';
 
             @case ('submitting') {
               <div class="rounded-2xl border border-slate-200 bg-white p-10 text-center" role="status">
-                <mat-icon class="!h-10 !w-10 animate-pulse !text-[40px] text-[#007979]" aria-hidden="true">fact_check</mat-icon>
+                <mat-icon class="!h-10 !w-10 animate-pulse !text-[40px] text-brand" aria-hidden="true">fact_check</mat-icon>
                 <p class="mt-2 font-semibold text-slate-800">{{ 'Checking your answers...' | t }}</p>
               </div>
             }
@@ -371,20 +371,20 @@ type Stage = 'intro' | 'taking' | 'submitting' | 'result';
 
                     <div class="mt-6 flex flex-wrap items-center gap-2">
                       @if (outcome.examReady && cert.vendor?.bookingUrl) {
-                        <a [href]="cert.vendor!.bookingUrl" target="_blank" rel="noopener noreferrer" class="inline-flex h-11 items-center gap-1 rounded-lg bg-[#007979] px-5 font-semibold text-white hover:bg-[#006666]">
+                        <a [href]="cert.vendor!.bookingUrl" target="_blank" rel="noopener noreferrer" class="inline-flex h-11 items-center gap-1 rounded-lg bg-brand px-5 font-semibold text-white hover:bg-brand-dark">
                           <mat-icon aria-hidden="true">open_in_new</mat-icon>{{ 'Book the exam with {0}' | t: [cert.vendor!.name] }}
                         </a>
                         <button type="button" class="inline-flex h-11 items-center gap-1 rounded-lg border border-slate-200 px-5 font-semibold text-slate-700 hover:bg-slate-50" (click)="retry()">
                           <mat-icon aria-hidden="true">replay</mat-icon>{{ 'Practice again' | t }}
                         </button>
                       } @else if (outcome.passed && outcome.certificateCode) {
-                        <a [routerLink]="['/verify', outcome.certificateCode]" class="inline-flex h-11 items-center gap-1 rounded-lg bg-[#007979] px-5 font-semibold text-white hover:bg-[#006666]">
+                        <a [routerLink]="['/verify', outcome.certificateCode]" class="inline-flex h-11 items-center gap-1 rounded-lg bg-brand px-5 font-semibold text-white hover:bg-brand-dark">
                           <mat-icon aria-hidden="true">verified</mat-icon>{{ 'View your credential' | t }}
                         </a>
                       } @else if (outcome.lockedUntil) {
                         <p class="text-sm text-slate-700">{{ 'You used all {0} attempts. You can try again on {1}.' | t: [outcome.maxAttempts, dateLabel(outcome.lockedUntil)] }}</p>
                       } @else {
-                        <button type="button" class="inline-flex h-11 items-center gap-1 rounded-lg bg-[#007979] px-5 font-semibold text-white hover:bg-[#006666]" (click)="retry()">
+                        <button type="button" class="inline-flex h-11 items-center gap-1 rounded-lg bg-brand px-5 font-semibold text-white hover:bg-brand-dark" (click)="retry()">
                           <mat-icon aria-hidden="true">replay</mat-icon>{{ 'Try again' | t }}
                         </button>
                       }

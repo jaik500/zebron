@@ -83,14 +83,14 @@ const TOP_LIMIT = 72;
         @if (mode() === 'note') {
           <form class="flex flex-col gap-2" (submit)="$event.preventDefault(); saveNote()">
             @if (quotePreview()) {
-              <p class="line-clamp-2 border-l-2 border-[#007979] pl-2 text-xs italic text-slate-600">{{ quotePreview() }}</p>
+              <p class="line-clamp-2 border-l-2 border-brand pl-2 text-xs italic text-slate-600">{{ quotePreview() }}</p>
             }
             <label for="zb-annotation-note" class="text-xs font-semibold text-slate-700">{{ 'Your note' | t }}</label>
             <textarea
               #noteField
               id="zb-annotation-note"
               rows="4"
-              class="w-full resize-y rounded-lg border border-slate-300 px-2 py-1.5 text-sm text-slate-800 focus:border-[#007979] focus:outline-none focus:ring-2 focus:ring-[#007979]/30"
+              class="w-full resize-y rounded-lg border border-slate-300 px-2 py-1.5 text-sm text-slate-800 focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/30"
               [maxLength]="noteLimit"
               [value]="noteText()"
               (input)="noteText.set(noteField.value)"
@@ -105,7 +105,7 @@ const TOP_LIMIT = 72;
                 </button>
                 <button
                   type="submit"
-                  class="h-8 rounded-lg bg-[#007979] px-3 text-sm font-semibold text-white hover:bg-[#006666] disabled:opacity-50"
+                  class="h-8 rounded-lg bg-brand px-3 text-sm font-semibold text-white hover:bg-brand-dark disabled:opacity-50"
                   [disabled]="saving()"
                 >
                   {{ 'Save note' | t }}
@@ -121,7 +121,7 @@ const TOP_LIMIT = 72;
             @for (option of colors; track option.color) {
               <button
                 type="button"
-                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 transition hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007979] focus-visible:ring-offset-1 disabled:opacity-40 disabled:hover:scale-100"
+                class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 transition hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-1 disabled:opacity-40 disabled:hover:scale-100"
                 [style.background-color]="option.background"
                 [style.border-color]="currentColor() === option.color ? '#0f172a' : option.accent"
                 [style.color]="option.accent"
@@ -137,7 +137,7 @@ const TOP_LIMIT = 72;
             <span class="mx-1 h-6 w-px bg-slate-200" aria-hidden="true"></span>
             <button
               type="button"
-              class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007979] disabled:opacity-40"
+              class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand disabled:opacity-40"
               [attr.aria-label]="(editing()?.note ? 'Edit note' : 'Add a note') | t"
               [title]="(editing()?.note ? 'Edit note' : 'Add a note') | t"
               [disabled]="tooLong() || saving()"
@@ -147,7 +147,7 @@ const TOP_LIMIT = 72;
             </button>
             <button
               type="button"
-              class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007979]"
+              class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-700 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
               [attr.aria-label]="'Copy' | t"
               [title]="'Copy' | t"
               (click)="copy()"
@@ -168,7 +168,7 @@ const TOP_LIMIT = 72;
             }
             <button
               type="button"
-              class="ml-auto flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#007979]"
+              class="ml-auto flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
               [attr.aria-label]="'Close' | t"
               [title]="'Close (Esc)' | t"
               (click)="dismiss()"
