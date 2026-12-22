@@ -232,7 +232,9 @@ security.
   `resourceTypes`, `resourceReports` (Report a problem; written by functions, platform
   admins read), `jobs`, `bootcamps`, `taxPayConfigurations`,
   `userClaims/{uid}`, `aiUsage`, `aiUsageDaily`, `platformBackups` (Admin → Backups;
-  files in Storage under `platform-backups/`)
+  files in Storage under `platform-backups/`; the managed Firestore export in
+  the separate bucket `<project>-firestore-exports`, us-central1, because a nam5
+  database cannot export to the us-east1 default bucket)
 
 Server-only collections (no browser access): supportTickets, counters,
 organizationServiceRequests, contractTerms, organizations/{id}/contract,
