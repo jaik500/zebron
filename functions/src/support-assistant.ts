@@ -69,11 +69,11 @@ const REGION = "us-central1";
 
 /** Shown first to anyone who may be in danger, even without the AI. */
 /** The urgent help source for a country: its emergency numbers first. */
-function safetySource(settings: ZebronSettings): Source {
+function safetySource(settings: ZebronSettings, language: string): Source {
   return {
     ...(SAFETY_SOURCE as Source),
-    summary: emergencyLine(settings, "en") || SAFETY_SOURCE.summary,
-    content: urgentHelpText(settings, "en") + (settings["safety.localHelpLine"] ? "" : " Use the Crisis and Housing topics on Zebron (/resources) for more help."),
+    summary: emergencyLine(settings, language) || SAFETY_SOURCE.summary,
+    content: urgentHelpText(settings, language) + (settings["safety.localHelpLine"] ? "" : language === "fr" ? " Consultez aussi les rubriques Crise et Logement de Zebron (/resources)." : " Use the Crisis and Housing topics on Zebron (/resources) for more help."),
   };
 }
 const GEMINI_BASE_URL = "https://generativelanguage.googleapis.com/v1beta/models";
@@ -330,7 +330,7 @@ export const askSupportAssistant = onCall(
       getHelpAssistantSettings(),
       countrySettings(country),
     ]);
-    const urgent = safetySource(place);
+    const urgent = safetySource(place, language);
 
     // Platform admins can still test the assistant while it is switched off.
     if (!settings.enabled && !scope.isPlatformAdmin) {
