@@ -1,7 +1,8 @@
-import { check, mc, ms, ord, text, tf, tip } from "../../lib/program-helpers.mjs";
-import { balance } from "../balance.mjs";
+import { check, forLanguage, mc, ms, ord, text, tip } from "../../lib/program-helpers.mjs";
 
-export default balance({
+const { tf, scenarioCheck, scn } = forLanguage("fr");
+
+export default {
   order: 6,
   id: "marketing-digital-web-seo-content",
   title: "Les bases du marketing digital : sites web, référencement et contenu",
@@ -56,7 +57,7 @@ export default balance({
             `),
             tip("Demandez à chaque nouveau client où il vous a vu pour la première fois, et notez-le : cela vous dit quel canal lance le parcours."),
             check("L'avis non payé d'un client sur Google est quel type de média ?", ["Détenu", "Gagné", "Payé", "Aucun"], 1, "L'attention que d'autres vous donnent librement, c'est un média gagné."),
-            check("Situation : toutes vos ventes viennent d'une seule page Facebook. Quelle est la meilleure façon de réduire le risque de tout perdre si la page est bloquée ?", ["Ne rien faire", "Construire aussi des actifs détenus : un site simple et une liste de clients avec leur accord", "Ouvrir dix fausses pages", "Arrêter Facebook"], 1, "Les médias détenus que vous contrôlez réduisent le risque lié aux plateformes."),
+            scenarioCheck("toutes vos ventes viennent d'une seule page Facebook.", "Quelle est la meilleure façon de réduire le risque de tout perdre si la page est bloquée ?", ["Ne rien faire", "Construire aussi des actifs détenus : un site simple et une liste de clients avec leur accord", "Ouvrir dix fausses pages", "Arrêter Facebook"], 1, "Les médias détenus que vous contrôlez réduisent le risque lié aux plateformes."),
           ],
         },
         {
@@ -88,7 +89,7 @@ export default balance({
             `),
             tip("Ouvrez votre propre site sur un téléphone bon marché avec des données mobiles. S'il est lent pour vous, il est lent pour vos clients."),
             check("Que doit avoir une page d'atterrissage ?", ["Beaucoup d'objectifs et de menus différents", "Un objectif clair et un seul appel à l'action répété", "Seulement un logo", "De lourdes vidéos en lecture automatique"], 1, "La concentration augmente les conversions."),
-            check("Situation : votre page d'atterrissage met 12 secondes à charger en données mobiles et propose 3 offres et 5 boutons. Les visiteurs partent. Quelle est la meilleure correction ?", ["Ajouter plus de photos", "Compresser les images, garder une seule offre et un seul appel à l'action WhatsApp", "Ajouter une vidéo", "Ajouter plus de menus"], 1, "Des pages rapides avec un seul objectif convertissent mieux."),
+            scenarioCheck("votre page d'atterrissage met 12 secondes à charger en données mobiles et propose 3 offres et 5 boutons. Les visiteurs partent.", "Quelle est la meilleure correction ?", ["Ajouter plus de photos", "Compresser les images, garder une seule offre et un seul appel à l'action WhatsApp", "Ajouter une vidéo", "Ajouter plus de menus"], 1, "Des pages rapides avec un seul objectif convertissent mieux."),
           ],
         },
       ],
@@ -121,7 +122,7 @@ export default balance({
             `),
             tip("Publiez une photo ou une actualité sur votre fiche toutes les une ou deux semaines ; une fiche active et complète paraît plus digne de confiance."),
             check("Qu'est-ce qui aide le plus une fiche Google Business Profile ?", ["Ajouter beaucoup de mots-clés au nom de l'entreprise", "Des informations exactes, un repère correct sur la carte, de vraies photos et des réponses aux avis", "Acheter de faux avis", "Laisser les horaires vides"], 1, "Une fiche exacte, complète et honnête marche le mieux et respecte les règles de Google."),
-            check("Situation : votre pharmacie n'apparaît pas sur Google Maps quand les gens cherchent à proximité. Quelle est la meilleure première action ?", ["Acheter de faux avis", "Créer et compléter une fiche Google Business Profile avec un repère correct, les horaires et des photos", "Ajouter des mots-clés au nom", "Imprimer des prospectus"], 1, "Une fiche complète et exacte vous place sur la carte."),
+            scenarioCheck("votre pharmacie n'apparaît pas sur Google Maps quand les gens cherchent à proximité.", "Quelle est la meilleure première action ?", ["Acheter de faux avis", "Créer et compléter une fiche Google Business Profile avec un repère correct, les horaires et des photos", "Ajouter des mots-clés au nom", "Imprimer des prospectus"], 1, "Une fiche complète et exacte vous place sur la carte."),
           ],
         },
         {
@@ -153,7 +154,7 @@ export default balance({
             `),
             tip("Écrivez une page par service principal et par ville plutôt qu'une page pour tout."),
             check("Lequel est un mot-clé de longue traîne ?", ["nourriture", "traiteur mariage Bonapriso Douala", "boutique", "Cameroun"], 1, "Les mots-clés de longue traîne sont des expressions précises avec une intention claire."),
-            check("Situation : votre site a une seule page pour tous les services à Douala et Yaoundé, uniquement en français. Les recherches en anglais ne vous trouvent jamais. Quel est le meilleur plan ?", ["Répéter les mots-clés beaucoup de fois", "Une page par service principal et par ville, avec des versions française et anglaise", "Supprimer le site", "N'utiliser que des images"], 1, "Des pages précises et les deux langues correspondent aux vraies recherches."),
+            scenarioCheck("votre site a une seule page pour tous les services à Douala et Yaoundé, uniquement en français. Les recherches en anglais ne vous trouvent jamais.", "Quel est le meilleur plan ?", ["Répéter les mots-clés beaucoup de fois", "Une page par service principal et par ville, avec des versions française et anglaise", "Supprimer le site", "N'utiliser que des images"], 1, "Des pages précises et les deux langues correspondent aux vraies recherches."),
           ],
         },
       ],
@@ -189,7 +190,7 @@ export default balance({
             `),
             tip("Regroupez le travail : prenez les photos et les courtes vidéos de deux semaines en un après-midi, puis programmez-les."),
             check("Qu'est-ce qu'un calendrier éditorial ?", ["Seulement une liste des jours fériés", "Un plan de ce qu'on publie, quand, où, sous quel format, dans quelle langue et par qui", "Une liste des anniversaires des clients", "Les horaires de la boutique"], 1, "Il organise tous les contenus prévus."),
-            check("Situation : la page d'une école ne publie que des publicités « Inscrivez-vous » et l'engagement baisse. Quel est le meilleur changement du plan de contenu ?", ["Publier plus de publicités", "Ajouter des publications utiles : conseils d'étude, dates d'examens, histoires d'élèves, autour des piliers de contenu", "Arrêter de publier", "Ne publier que des mèmes"], 1, "Les contenus utiles construisent la confiance ; les publications commerciales marchent ensuite mieux."),
+            scenarioCheck("la page d'une école ne publie que des publicités « Inscrivez-vous » et l'engagement baisse.", "Quel est le meilleur changement du plan de contenu ?", ["Publier plus de publicités", "Ajouter des publications utiles : conseils d'étude, dates d'examens, histoires d'élèves, autour des piliers de contenu", "Arrêter de publier", "Ne publier que des mèmes"], 1, "Les contenus utiles construisent la confiance ; les publications commerciales marchent ensuite mieux."),
           ],
         },
         {
@@ -215,7 +216,7 @@ export default balance({
             `),
             tip("Lisez votre première ligne à voix haute. Si elle ne vous ferait pas arrêter de faire défiler, réécrivez-la."),
             check("Quel choix de contenu convient le mieux à un public à faible connexion ?", ["Une vidéo HD de 10 minutes en lecture automatique", "Une image compressée avec un texte court, ou une courte vidéo sous-titrée", "Une brochure PDF de 50 Mo", "Un site animé très lourd"], 1, "Les formats légers touchent plus de monde à moindre coût pour eux."),
-            check("Situation : pour une publication de la Fête de la Jeunesse, vous voulez utiliser une chanson populaire et une photo d'élèves. Que devez-vous faire ?", ["Les utiliser librement", "Utiliser une musique sous licence de la bibliothèque de la plateforme et obtenir l'accord des parents pour la photo", "Seulement flouter la photo", "Prendre une chanson sur YouTube"], 1, "Respectez le droit d'auteur et la vie privée des enfants."),
+            scenarioCheck("pour une publication de la Fête de la Jeunesse, vous voulez utiliser une chanson populaire et une photo d'élèves.", "Que devez-vous faire ?", ["Les utiliser librement", "Utiliser une musique sous licence de la bibliothèque de la plateforme et obtenir l'accord des parents pour la photo", "Seulement flouter la photo", "Prendre une chanson sur YouTube"], 1, "Respectez le droit d'auteur et la vie privée des enfants."),
           ],
         },
       ],
@@ -247,10 +248,10 @@ export default balance({
     tf("content", "easy", "Vous pouvez utiliser dans vos publicités n'importe quelle photo trouvée sur Google Images.", false, "La plupart des images sont protégées par le droit d'auteur ; utilisez les vôtres, des images sous licence ou autorisées."),
     mc("content", "hard", "Vous voulez publier des photos d'élèves lors d'un événement scolaire. Que devez-vous faire ?", ["Les publier : c'est une bonne publicité", "Obtenir d'abord l'autorisation des parents", "Flouter seulement les enseignants", "Les publier dans un groupe fermé sans demander"], 1, "Les images d'enfants exigent l'autorisation des parents."),
     mc("content", "medium", "Quel équilibre de publications est un repère courant ?", ["Seulement des publications commerciales", "Surtout des contenus utiles ou divertissants, avec une minorité de vente directe", "Jamais de publication sur les produits", "Seulement des mèmes"], 1, "La valeur d'abord construit la confiance ; les publications commerciales marchent ensuite mieux."),
-    mc("digital-basics", "hard", "Situation : une cliente de la diaspora à Paris veut acheter un cadeau pour sa mère à Bafoussam, mais votre seul canal est un étal de marché. Quelle est la meilleure étape digitale ?", ["Rien", "Une page en ligne simple avec commande sur WhatsApp, livraison à Bafoussam et des moyens de paiement internationaux", "Un panneau publicitaire à Bafoussam", "Un SMS à sa mère"], 1, "Les canaux en ligne détenus touchent la diaspora."),
-    mc("seo", "hard", "Situation : le nom de votre fiche est « Meilleure Pharmacie Pas Chère Douala 24h Ouverte Médicaments ». Google peut la suspendre. Que devez-vous faire ?", ["Ajouter plus de mots-clés", "Utiliser le nom exact de l'entreprise et mettre les détails dans la description et les catégories", "Créer une deuxième fiche", "Supprimer l'adresse"], 1, "Le bourrage de mots-clés dans le nom enfreint les règles de Google."),
-    mc("seo", "medium", "Situation : un traiteur veut être trouvé par les couples qui préparent leur mariage à Douala. Quel mot-clé est le meilleur à cibler ?", ["nourriture", "traiteur mariage Douala / wedding caterer Douala", "Cameroun", "restaurant"], 1, "Des mots-clés précis de longue traîne correspondent à l'intention."),
-    mc("content", "hard", "Situation : vos vidéos HD de 3 minutes ont peu de vues ; votre public utilise de petits forfaits de données. Quel est le meilleur changement ?", ["Faire des vidéos de 10 minutes", "De courtes vidéos verticales sous-titrées et des images compressées", "Ne publier que des PDF", "Publier moins"], 1, "Les formats légers touchent les publics à faible connexion."),
-    mc("content", "medium", "Situation : votre calendrier éditorial de septembre est vide. Quel thème convient le mieux à une papeterie ?", ["Les cadeaux de Noël", "La rentrée scolaire : listes de fournitures, packs et conseils de rentrée", "Les vacances d'été à l'étranger", "Rien"], 1, "Planifiez les contenus autour des moments qui comptent pour le public."),
+    scn("digital-basics", "hard", "une cliente de la diaspora à Paris veut acheter un cadeau pour sa mère à Bafoussam, mais votre seul canal est un étal de marché.", "Quelle est la meilleure étape digitale ?", ["Rien", "Une page en ligne simple avec commande sur WhatsApp, livraison à Bafoussam et des moyens de paiement internationaux", "Un panneau publicitaire à Bafoussam", "Un SMS à sa mère"], 1, "Les canaux en ligne détenus touchent la diaspora."),
+    scn("seo", "hard", "le nom de votre fiche est « Meilleure Pharmacie Pas Chère Douala 24h Ouverte Médicaments ». Google peut la suspendre.", "Que devez-vous faire ?", ["Ajouter plus de mots-clés", "Utiliser le nom exact de l'entreprise et mettre les détails dans la description et les catégories", "Créer une deuxième fiche", "Supprimer l'adresse"], 1, "Le bourrage de mots-clés dans le nom enfreint les règles de Google."),
+    scn("seo", "medium", "un traiteur veut être trouvé par les couples qui préparent leur mariage à Douala.", "Quel mot-clé est le meilleur à cibler ?", ["nourriture", "traiteur mariage Douala / wedding caterer Douala", "Cameroun", "restaurant"], 1, "Des mots-clés précis de longue traîne correspondent à l'intention."),
+    scn("content", "hard", "vos vidéos HD de 3 minutes ont peu de vues ; votre public utilise de petits forfaits de données.", "Quel est le meilleur changement ?", ["Faire des vidéos de 10 minutes", "De courtes vidéos verticales sous-titrées et des images compressées", "Ne publier que des PDF", "Publier moins"], 1, "Les formats légers touchent les publics à faible connexion."),
+    scn("content", "medium", "votre calendrier éditorial de septembre est vide.", "Quel thème convient le mieux à une papeterie ?", ["Les cadeaux de Noël", "La rentrée scolaire : listes de fournitures, packs et conseils de rentrée", "Les vacances d'été à l'étranger", "Rien"], 1, "Planifiez les contenus autour des moments qui comptent pour le public."),
   ],
-});
+};

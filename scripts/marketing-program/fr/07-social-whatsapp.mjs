@@ -1,7 +1,8 @@
-import { check, mc, ms, num, ord, text, tf, tip } from "../../lib/program-helpers.mjs";
-import { balance } from "../balance.mjs";
+import { check, forLanguage, mc, ms, num, ord, text, tip } from "../../lib/program-helpers.mjs";
 
-export default balance({
+const { tf, scenarioCheck, scn } = forLanguage("fr");
+
+export default {
   order: 7,
   id: "marketing-social-media-whatsapp",
   title: "Le marketing sur les réseaux sociaux et WhatsApp Business",
@@ -61,7 +62,7 @@ export default balance({
             `),
             tip("Deux plateformes bien tenues valent mieux que cinq mal tenues. N'ajoutez une plateforme que si vous pouvez y publier et répondre régulièrement."),
             check("Une entreprise qui vend un logiciel de comptabilité aux entreprises de Douala doit donner la priorité à…", ["LinkedIn, avec un suivi sur WhatsApp", "Seulement des danses sur TikTok", "Aucun réseau social", "Seulement des panneaux publicitaires"], 0, "LinkedIn touche les professionnels ; WhatsApp poursuit la conversation."),
-            check("Situation : vous vendez un logiciel de comptabilité aux PME et n'avez le temps que pour deux plateformes. Quelle paire est la meilleure ?", ["TikTok et Snapchat", "LinkedIn et WhatsApp Business", "Instagram et TikTok", "Aucune"], 1, "Les professionnels sont sur LinkedIn ; WhatsApp poursuit la conversation."),
+            scenarioCheck("vous vendez un logiciel de comptabilité aux PME et n'avez le temps que pour deux plateformes.", "Quelle paire est la meilleure ?", ["TikTok et Snapchat", "LinkedIn et WhatsApp Business", "Instagram et TikTok", "Aucune"], 1, "Les professionnels sont sur LinkedIn ; WhatsApp poursuit la conversation."),
           ],
         },
         {
@@ -94,7 +95,7 @@ export default balance({
             `),
             tip("Filmez à la verticale, avec une bonne lumière et un son clair. Un téléphone suffit."),
             check("Une publication a touché 2 000 personnes et reçu 80 réactions, 15 commentaires et 5 partages. Quel est son taux d'engagement ?", ["2 %", "5 %", "10 %", "50 %"], 1, "(80 + 15 + 5) ÷ 2 000 × 100 = 5 %."),
-            check("Situation : vos vidéos TikTok commencent par 8 secondes d'animation du logo. Les vues chutent après 2 secondes. Quelle est la meilleure correction ?", ["Allonger le logo", "Commencer par l'accroche : le produit en usage ou le problème qu'il résout", "Publier moins souvent", "Retirer les sous-titres"], 1, "Les premières secondes décident si les gens continuent à regarder."),
+            scenarioCheck("vos vidéos TikTok commencent par 8 secondes d'animation du logo. Les vues chutent après 2 secondes.", "Quelle est la meilleure correction ?", ["Allonger le logo", "Commencer par l'accroche : le produit en usage ou le problème qu'il résout", "Publier moins souvent", "Retirer les sous-titres"], 1, "Les premières secondes décident si les gens continuent à regarder."),
           ],
         },
       ],
@@ -129,7 +130,7 @@ export default balance({
             `),
             tip("Mettez votre lien WhatsApp (wa.me/237…) sur chaque publication, prospectus, reçu et sur la porte de la boutique."),
             check("Qui reçoit vos messages de diffusion WhatsApp ?", ["Toute personne qui a un téléphone au Cameroun", "Les contacts de la liste qui ont enregistré votre numéro", "Seulement vos groupes", "Quiconque cherche votre nom"], 1, "Les diffusions atteignent les membres de la liste qui ont enregistré votre numéro."),
-            check("Situation : les clients posent sans cesse les trois mêmes questions sur WhatsApp : le prix, les frais de livraison et le numéro de paiement. Les réponses prennent des heures. Quelle est la meilleure correction ?", ["Ne plus répondre", "Configurer des réponses rapides, un catalogue et des étiquettes", "Utiliser un compte personnel", "Répondre une fois par jour"], 1, "Les outils de WhatsApp Business accélèrent les réponses."),
+            scenarioCheck("les clients posent sans cesse les trois mêmes questions sur WhatsApp : le prix, les frais de livraison et le numéro de paiement. Les réponses prennent des heures.", "Quelle est la meilleure correction ?", ["Ne plus répondre", "Configurer des réponses rapides, un catalogue et des étiquettes", "Utiliser un compte personnel", "Répondre une fois par jour"], 1, "Les outils de WhatsApp Business accélèrent les réponses."),
           ],
         },
         {
@@ -156,7 +157,7 @@ export default balance({
             `),
             tip("La rapidité de réponse fait vendre. Un client qui attend deux heures a souvent déjà acheté ailleurs."),
             check("400 discussions ont donné 120 commandes confirmées. Quel est le taux de conversion discussion-commande ?", ["12 %", "30 %", "40 %", "83 %"], 1, "120 ÷ 400 = 30 %."),
-            check("Situation : votre tunnel : 500 discussions, 100 commandes, 90 payées. Où travailler en premier ?", ["Le paiement", "La conversation : réponses, prix et signes de confiance entre la discussion et la commande", "La livraison", "Nulle part"], 1, "Discussion-commande est à 20 %, l'étape la plus faible ; commande-paiement est à 90 %."),
+            scenarioCheck("votre tunnel : 500 discussions, 100 commandes, 90 payées.", "Où travailler en premier ?", ["Le paiement", "La conversation : réponses, prix et signes de confiance entre la discussion et la commande", "La livraison", "Nulle part"], 1, "Discussion-commande est à 20 %, l'étape la plus faible ; commande-paiement est à 90 %."),
           ],
         },
       ],
@@ -193,7 +194,7 @@ export default balance({
             `),
             tip("Préparez un court plan de crise avant d'en avoir besoin : qui décide, qui répond, et un message d'attente prêt à adapter."),
             check("Une vidéo montrant un problème avec votre produit se répand. Que faire en premier ?", ["Supprimer tous les commentaires", "Reconnaître vite que vous l'avez vue et que vous vérifiez les faits", "Attendre une semaine", "Attaquer la personne qui l'a publiée"], 1, "Une reconnaissance rapide et calme limite les dégâts pendant que vous établissez les faits."),
-            check("Situation : une fausse page qui utilise votre logo demande aux clients de payer sur un autre numéro MoMo. Quelle est la meilleure réaction ?", ["L'ignorer", "La signaler, et publier vos seules pages officielles et vos numéros de paiement", "Payer la fausse page", "Supprimer votre page"], 1, "Signalez et prévenez les clients."),
+            scenarioCheck("une fausse page qui utilise votre logo demande aux clients de payer sur un autre numéro MoMo.", "Quelle est la meilleure réaction ?", ["L'ignorer", "La signaler, et publier vos seules pages officielles et vos numéros de paiement", "Payer la fausse page", "Supprimer votre page"], 1, "Signalez et prévenez les clients."),
           ],
         },
         {
@@ -220,7 +221,7 @@ export default balance({
             `),
             tip("Commencez par un petit test payé avec deux ou trois micro-influenceurs, puis développez avec ceux qui apportent des ventes."),
             check("Comment mesurer les ventes apportées par un influenceur précis ?", ["Compter ses abonnés", "Lui donner un code promo ou un lien unique", "Lui demander comment il se sent", "Compter vos propres publications"], 1, "Les codes ou liens uniques attribuent les ventes."),
-            check("Situation : deux influenceurs : A a 300 000 abonnés en Europe avec des commentaires faits uniquement d'émojis ; B a 15 000 abonnés à Douala avec de vraies discussions. Vous vendez à Douala. Quel est le meilleur choix ?", ["A", "B, avec un code unique pour mesurer les ventes", "Aucun, jamais", "Les deux sans mesurer"], 1, "L'adéquation du public et un engagement réel l'emportent sur le nombre brut d'abonnés."),
+            scenarioCheck("deux influenceurs : A a 300 000 abonnés en Europe avec des commentaires faits uniquement d'émojis ; B a 15 000 abonnés à Douala avec de vraies discussions. Vous vendez à Douala.", "Quel est le meilleur choix ?", ["A", "B, avec un code unique pour mesurer les ventes", "Aucun, jamais", "Les deux sans mesurer"], 1, "L'adéquation du public et un engagement réel l'emportent sur le nombre brut d'abonnés."),
           ],
         },
       ],
@@ -252,10 +253,10 @@ export default balance({
     tf("community", "medium", "Les publications d'influenceurs payées doivent être clairement indiquées comme partenariats rémunérés.", true, "La transparence est honnête et attendue par les plateformes."),
     mc("community", "hard", "Un influenceur a 200 000 abonnés, mais presque tous les commentaires sont le même émoji venant de comptes sans photo. Que peut-on en penser ?", ["Un excellent engagement", "Un engagement peut-être faux ou de mauvaise qualité", "Un partenaire parfait", "Rien"], 1, "Un engagement réel comprend de vrais commentaires de vrais comptes."),
     mc("community", "medium", "Quand vous répondez à un client dans vos commentaires Facebook, quelle langue utiliser ?", ["Toujours le français", "Toujours l'anglais", "La langue utilisée par le client", "Seulement le pidgin"], 2, "Répondez aux gens dans leur langue."),
-    mc("platforms", "hard", "Situation : une publication a touché 5 000 personnes avec 200 réactions, 40 commentaires et 10 partages. Une autre a touché 2 000 personnes avec 150 réactions, 40 commentaires et 10 partages. Laquelle a le meilleur taux d'engagement ?", ["La première (5 %)", "La seconde (10 %)", "Les deux sont égales", "Aucune"], 1, "Première : 250 ÷ 5 000 = 5 %. Seconde : 200 ÷ 2 000 = 10 %."),
-    mc("whatsapp", "hard", "Situation : vous voulez envoyer une promotion par liste de diffusion WhatsApp, mais beaucoup de clients n'ont jamais enregistré votre numéro. Quelle est la meilleure approche ?", ["Acheter une liste de numéros", "Demander aux clients d'enregistrer votre numéro et de donner leur accord, et utiliser en attendant le statut et votre catalogue", "Ajouter tout le monde à un grand groupe sans demander", "Envoyer depuis plusieurs comptes personnels"], 1, "Les diffusions atteignent ceux qui ont enregistré votre numéro ; construisez une liste avec accord."),
-    mc("whatsapp", "medium", "Situation : des clients contestent souvent ce qu'ils ont commandé. Quelle est la meilleure habitude ?", ["Se fier à la mémoire", "Envoyer une confirmation avec les articles, le total, les frais de livraison, l'adresse ou le repère et l'heure", "Ne plus prendre de commandes sur WhatsApp", "Demander un paiement par chèque"], 1, "Une confirmation écrite évite les litiges."),
-    mc("community", "hard", "Situation : la vidéo d'un client qui trouve un cheveu dans votre plat se répand. Quelle est la meilleure première réponse publique ?", ["Supprimer tous les commentaires", "Reconnaître vite que vous l'avez vue, vous excuser, dire que vous vérifiez et inviter le client à vous écrire", "Dire que c'est faux", "Se taire pendant une semaine"], 1, "Agissez vite, honnêtement, et passez les détails en privé."),
-    mc("community", "medium", "Situation : une influenceuse accepte de promouvoir vos cosmétiques. Elle propose de dire qu'ils « guérissent l'acné en 3 jours ». Que faites-vous ?", ["Accepter : ça fait vendre", "Refuser les fausses affirmations, convenir de messages honnêtes et indiquer le partenariat rémunéré", "Lui demander de cacher que c'est payé", "Ne rien dire"], 1, "Pas de fausses affirmations ; indiquez les partenariats payés."),
+    scn("platforms", "hard", "une publication a touché 5 000 personnes avec 200 réactions, 40 commentaires et 10 partages. Une autre a touché 2 000 personnes avec 150 réactions, 40 commentaires et 10 partages.", "Laquelle a le meilleur taux d'engagement ?", ["La première (5 %)", "La seconde (10 %)", "Les deux sont égales", "Aucune"], 1, "Première : 250 ÷ 5 000 = 5 %. Seconde : 200 ÷ 2 000 = 10 %."),
+    scn("whatsapp", "hard", "vous voulez envoyer une promotion par liste de diffusion WhatsApp, mais beaucoup de clients n'ont jamais enregistré votre numéro.", "Quelle est la meilleure approche ?", ["Acheter une liste de numéros", "Demander aux clients d'enregistrer votre numéro et de donner leur accord, et utiliser en attendant le statut et votre catalogue", "Ajouter tout le monde à un grand groupe sans demander", "Envoyer depuis plusieurs comptes personnels"], 1, "Les diffusions atteignent ceux qui ont enregistré votre numéro ; construisez une liste avec accord."),
+    scn("whatsapp", "medium", "des clients contestent souvent ce qu'ils ont commandé.", "Quelle est la meilleure habitude ?", ["Se fier à la mémoire", "Envoyer une confirmation avec les articles, le total, les frais de livraison, l'adresse ou le repère et l'heure", "Ne plus prendre de commandes sur WhatsApp", "Demander un paiement par chèque"], 1, "Une confirmation écrite évite les litiges."),
+    scn("community", "hard", "la vidéo d'un client qui trouve un cheveu dans votre plat se répand.", "Quelle est la meilleure première réponse publique ?", ["Supprimer tous les commentaires", "Reconnaître vite que vous l'avez vue, vous excuser, dire que vous vérifiez et inviter le client à vous écrire", "Dire que c'est faux", "Se taire pendant une semaine"], 1, "Agissez vite, honnêtement, et passez les détails en privé."),
+    scn("community", "medium", "une influenceuse accepte de promouvoir vos cosmétiques. Elle propose de dire qu'ils « guérissent l'acné en 3 jours ».", "Que faites-vous ?", ["Accepter : ça fait vendre", "Refuser les fausses affirmations, convenir de messages honnêtes et indiquer le partenariat rémunéré", "Lui demander de cacher que c'est payé", "Ne rien dire"], 1, "Pas de fausses affirmations ; indiquez les partenariats payés."),
   ],
-});
+};

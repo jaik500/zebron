@@ -1,7 +1,8 @@
-import { check, mc, ms, num, ord, text, tf, tip } from "../../lib/program-helpers.mjs";
-import { balance } from "../balance.mjs";
+import { check, forLanguage, mc, ms, num, ord, text, tip } from "../../lib/program-helpers.mjs";
 
-export default balance({
+const { tf, scenarioCheck, scn } = forLanguage("fr");
+
+export default {
   order: 8,
   id: "marketing-ads-email-analytics-ecommerce",
   title: "Publicité payante, e-mail et SMS, mesure d'audience et e-commerce",
@@ -60,7 +61,7 @@ export default balance({
             `),
             tip("Booster une publication est le moyen le plus rapide de commencer, mais le Gestionnaire de publicités offre plus de contrôle sur les objectifs, audiences et emplacements."),
             check("Les clients achètent surtout en discutant. Quel objectif publicitaire convient souvent le mieux ?", ["Seulement la notoriété", "Les messages (clic vers WhatsApp)", "Seulement les vues de vidéo", "Les mentions « J'aime » de la page"], 1, "Un objectif messages amène les gens directement dans la conversation de vente."),
-            check("Situation : vos clients décident dans les discussions WhatsApp. Vous avez 30 000 FCFA pour une campagne Facebook. Quel objectif est le meilleur ?", ["Les mentions « J'aime » de la page", "Les messages (clic vers WhatsApp)", "Les vues de vidéo", "La portée dans un autre pays"], 1, "Optimisez pour l'action qui mène aux ventes."),
+            scenarioCheck("vos clients décident dans les discussions WhatsApp. Vous avez 30 000 FCFA pour une campagne Facebook.", "Quel objectif est le meilleur ?", ["Les mentions « J'aime » de la page", "Les messages (clic vers WhatsApp)", "Les vues de vidéo", "La portée dans un autre pays"], 1, "Optimisez pour l'action qui mène aux ventes."),
           ],
         },
         {
@@ -95,7 +96,7 @@ export default balance({
             `),
             tip("Comparez le CPA à votre bénéfice par commande. Si une commande vous rapporte 3 000 FCFA et coûte 4 000 FCFA en publicité, la campagne perd de l'argent, sauf si les clients rachètent."),
             check("Dépense de 30 000 FCFA, 600 clics. Quel est le CPC ?", ["50 FCFA", "500 FCFA", "20 FCFA", "18 000 FCFA"], 0, "CPC = 30 000 ÷ 600 = 50 FCFA."),
-            check("Situation : publicité A : 40 000 FCFA, 20 commandes. Publicité B : 40 000 FCFA, 50 commandes. Le bénéfice par commande est de 1 500 FCFA. Quelle est la meilleure décision ?", ["Garder les deux à égalité", "Mettre le budget sur B (CPA 800 FCFA) ; arrêter ou corriger A (CPA 2 000 FCFA, une perte par commande)", "Garder A pour sa jolie image", "Arrêter toutes les publicités"], 1, "Jugez les publicités au coût par résultat comparé au bénéfice."),
+            scenarioCheck("publicité A : 40 000 FCFA, 20 commandes. Publicité B : 40 000 FCFA, 50 commandes. Le bénéfice par commande est de 1 500 FCFA.", "Quelle est la meilleure décision ?", ["Garder les deux à égalité", "Mettre le budget sur B (CPA 800 FCFA) ; arrêter ou corriger A (CPA 2 000 FCFA, une perte par commande)", "Garder A pour sa jolie image", "Arrêter toutes les publicités"], 1, "Jugez les publicités au coût par résultat comparé au bénéfice."),
           ],
         },
       ],
@@ -132,7 +133,7 @@ export default balance({
             `),
             tip("Avant chaque campagne, envoyez-vous un test sur un téléphone : vérifiez les liens, les images et l'orthographe dans les deux langues."),
             check("Quelle est la meilleure façon de construire une liste d'e-mails ?", ["Acheter une liste de 10 000 adresses", "Un formulaire d'inscription avec un accord clair sur ce que les gens recevront", "Copier les adresses des cartes de visite sans demander", "Aspirer des sites web"], 1, "Les listes avec accord marchent mieux et respectent les gens."),
-            check("Situation : vous avez acheté une liste de 5 000 e-mails. La moitié rebondit et beaucoup vous signalent comme spam. Quelle est la meilleure suite ?", ["Acheter une liste plus grande", "Arrêter de l'utiliser ; construire une liste avec accord grâce à un formulaire d'inscription et un e-mail de bienvenue", "Envoyer plus souvent", "Retirer le lien de désinscription"], 1, "Les listes avec accord sont efficaces et respectent les gens."),
+            scenarioCheck("vous avez acheté une liste de 5 000 e-mails. La moitié rebondit et beaucoup vous signalent comme spam.", "Quelle est la meilleure suite ?", ["Acheter une liste plus grande", "Arrêter de l'utiliser ; construire une liste avec accord grâce à un formulaire d'inscription et un e-mail de bienvenue", "Envoyer plus souvent", "Retirer le lien de désinscription"], 1, "Les listes avec accord sont efficaces et respectent les gens."),
           ],
         },
         {
@@ -159,7 +160,7 @@ export default balance({
             `),
             tip("Suivez les résultats des SMS avec un lien court et précis ou un code que les clients citent en commandant."),
             check("Pourquoi le SMS est-il utile pour les publics ruraux ou plus âgés ?", ["Il faut un smartphone et des données", "Il marche sur tous les téléphones sans internet", "Il est toujours gratuit", "Il permet de longues vidéos"], 1, "Le SMS atteint les téléphones simples sans données."),
-            check("Situation : vous devez rappeler une date d'examen à 800 apprenants en zone rurale. Beaucoup ont des téléphones simples. Quel est le meilleur canal ?", ["L'e-mail", "Un SMS court, envoyé à ceux qui ont accepté, avec un moyen de désinscription", "TikTok", "Une bannière sur un site web"], 1, "Le SMS atteint les téléphones simples sans données."),
+            scenarioCheck("vous devez rappeler une date d'examen à 800 apprenants en zone rurale. Beaucoup ont des téléphones simples.", "Quel est le meilleur canal ?", ["L'e-mail", "Un SMS court, envoyé à ceux qui ont accepté, avec un moyen de désinscription", "TikTok", "Une bannière sur un site web"], 1, "Le SMS atteint les téléphones simples sans données."),
           ],
         },
       ],
@@ -203,7 +204,7 @@ export default balance({
             `),
             tip("Nommez les campagnes de façon cohérente (minuscules, sans espaces) : vous vous remercierez quand vous comparerez les mois."),
             check("Quel paramètre UTM indique le type de canal, comme paid, email ou sms ?", ["utm_source", "utm_medium", "utm_campaign", "utm_content"], 1, "utm_medium est le type de canal."),
-            check("Situation : vous lancez en même temps des prospectus, des publicités Facebook et un e-mail, et vous ne savez pas lequel amène les visiteurs. Quelle est la meilleure solution ?", ["Deviner", "Utiliser un lien UTM par canal et des codes QR sur les prospectus", "Arrêter les trois", "Utiliser le même lien partout"], 1, "Les liens UTM montrent d'où viennent les visiteurs."),
+            scenarioCheck("vous lancez en même temps des prospectus, des publicités Facebook et un e-mail, et vous ne savez pas lequel amène les visiteurs.", "Quelle est la meilleure solution ?", ["Deviner", "Utiliser un lien UTM par canal et des codes QR sur les prospectus", "Arrêter les trois", "Utiliser le même lien partout"], 1, "Les liens UTM montrent d'où viennent les visiteurs."),
           ],
         },
         {
@@ -232,7 +233,7 @@ export default balance({
             `),
             tip("Commencez par le commerce social et le paiement à la livraison ; ajoutez une vraie boutique en ligne quand le volume de commandes le justifie."),
             check("Qu'est-ce qui crée la confiance dans une boutique en ligne ?", ["Aucune politique de retour", "Des prix clairs en FCFA, des délais de livraison, une politique de retour et des coordonnées", "Des photos génériques de produits que vous ne vendez pas", "Des frais de livraison cachés"], 1, "La transparence réduit le risque pour l'acheteur."),
-            check("Situation : beaucoup de visiteurs de votre boutique ajoutent au panier mais peu paient. Le paiement n'accepte que les cartes internationales. Quel est le meilleur changement ?", ["Supprimer le panier", "Ajouter MoMo et Orange Money via un agrégateur, et le paiement à la livraison quand c'est possible", "Augmenter les prix", "Cacher les frais de livraison"], 1, "Proposez les moyens de paiement que les clients utilisent."),
+            scenarioCheck("beaucoup de visiteurs de votre boutique ajoutent au panier mais peu paient. Le paiement n'accepte que les cartes internationales.", "Quel est le meilleur changement ?", ["Supprimer le panier", "Ajouter MoMo et Orange Money via un agrégateur, et le paiement à la livraison quand c'est possible", "Augmenter les prix", "Cacher les frais de livraison"], 1, "Proposez les moyens de paiement que les clients utilisent."),
           ],
         },
       ],
@@ -264,10 +265,10 @@ export default balance({
     ms("analytics-ecommerce", "medium", "Qu'est-ce qui crée la confiance dans une boutique en ligne ? Plusieurs réponses possibles.", ["Une politique de retour et de remboursement", "Des zones et délais de livraison clairs", "Des coordonnées", "Des frais cachés ajoutés après le paiement"], [0, 1, 2], "Les frais cachés détruisent la confiance."),
     tf("analytics-ecommerce", "medium", "Il faut afficher le prix total, livraison comprise, avant que le client paie.", true, "Afficher le total complet est honnête et réduit les litiges."),
     mc("analytics-ecommerce", "hard", "Votre tunnel : 2 000 visites, 800 vues de produits, 100 clics WhatsApp, 60 commandes. Quelle étape a le taux de conversion le plus faible ?", ["Des visites aux vues de produits", "Des vues de produits aux clics WhatsApp", "Des clics WhatsApp aux commandes", "Toutes les étapes sont égales"], 1, "Visites vers vues 40 %, vues vers clics 12,5 %, clics vers commandes 60 % : l'étape vues vers clics est la plus faible."),
-    mc("ads", "hard", "Situation : une campagne a dépensé 80 000 FCFA et apporté 40 commandes de 10 000 FCFA avec une marge brute de 30 %. Est-elle rentable dès la première vente ?", ["Oui : 400 000 FCFA de ventes", "Oui : la marge brute de 120 000 FCFA dépasse les 80 000 FCFA dépensés", "Non : elle a perdu de l'argent", "On ne peut pas savoir"], 1, "40 × 10 000 × 30 % = 120 000 FCFA de marge brute > 80 000 FCFA."),
-    mc("ads", "medium", "Situation : vous voulez savoir si une publicité photo ou vidéo marche mieux. Quel est le meilleur test ?", ["Diffuser la photo en mai et la vidéo en juillet", "Diffuser les deux en même temps avec des budgets proches et la même audience", "Changer l'audience et la création en même temps", "Demander à un ami"], 1, "Un test A/B change une seule chose et diffuse les deux versions ensemble."),
-    mc("email-sms", "hard", "Situation : votre SMS dit « Grande promotion !!! Venez nous voir », sans nom d'expéditeur, envoyé à 23 h. Les résultats sont faibles et des gens se plaignent. Quelle est la meilleure réécriture ?", ["Le renvoyer à 2 h du matin", "Un nom d'expéditeur, une offre et une date précises, un lien court et un moyen de désinscription, envoyé en journée", "Le passer à 500 caractères", "Retirer la désinscription"], 1, "Des SMS clairs, acceptés et bien programmés marchent mieux."),
-    mc("analytics-ecommerce", "hard", "Situation : 3 000 visites, 1 200 vues de produits, 600 clics WhatsApp, 60 commandes. Quelle étape faut-il améliorer d'abord ?", ["Visites vers vues (40 %)", "Vues vers clics (50 %)", "Clics vers commandes (10 %)", "Aucune"], 2, "Clics vers commandes est l'étape la plus faible : améliorez les réponses, les prix ou la confiance dans la discussion."),
-    mc("analytics-ecommerce", "medium", "Situation : une cliente à l'étranger veut payer en ligne une livraison pour sa famille à Bamenda. Que doit proposer votre boutique ?", ["Seulement le paiement en espèces à la livraison", "Des moyens de paiement internationaux et une livraison claire à Bamenda, avec le total affiché avant le paiement", "Rien", "Un virement bancaire avec des frais cachés"], 1, "Servez les acheteurs de la diaspora avec des moyens de paiement adaptés et des totaux clairs."),
+    scn("ads", "hard", "une campagne a dépensé 80 000 FCFA et apporté 40 commandes de 10 000 FCFA avec une marge brute de 30 %.", "Est-elle rentable dès la première vente ?", ["Oui : 400 000 FCFA de ventes", "Oui : la marge brute de 120 000 FCFA dépasse les 80 000 FCFA dépensés", "Non : elle a perdu de l'argent", "On ne peut pas savoir"], 1, "40 × 10 000 × 30 % = 120 000 FCFA de marge brute > 80 000 FCFA."),
+    scn("ads", "medium", "vous voulez savoir si une publicité photo ou vidéo marche mieux.", "Quel est le meilleur test ?", ["Diffuser la photo en mai et la vidéo en juillet", "Diffuser les deux en même temps avec des budgets proches et la même audience", "Changer l'audience et la création en même temps", "Demander à un ami"], 1, "Un test A/B change une seule chose et diffuse les deux versions ensemble."),
+    scn("email-sms", "hard", "votre SMS dit « Grande promotion !!! Venez nous voir », sans nom d'expéditeur, envoyé à 23 h. Les résultats sont faibles et des gens se plaignent.", "Quelle est la meilleure réécriture ?", ["Le renvoyer à 2 h du matin", "Un nom d'expéditeur, une offre et une date précises, un lien court et un moyen de désinscription, envoyé en journée", "Le passer à 500 caractères", "Retirer la désinscription"], 1, "Des SMS clairs, acceptés et bien programmés marchent mieux."),
+    scn("analytics-ecommerce", "hard", "3 000 visites, 1 200 vues de produits, 600 clics WhatsApp, 60 commandes.", "Quelle étape faut-il améliorer d'abord ?", ["Visites vers vues (40 %)", "Vues vers clics (50 %)", "Clics vers commandes (10 %)", "Aucune"], 2, "Clics vers commandes est l'étape la plus faible : améliorez les réponses, les prix ou la confiance dans la discussion."),
+    scn("analytics-ecommerce", "medium", "une cliente à l'étranger veut payer en ligne une livraison pour sa famille à Bamenda.", "Que doit proposer votre boutique ?", ["Seulement le paiement en espèces à la livraison", "Des moyens de paiement internationaux et une livraison claire à Bamenda, avec le total affiché avant le paiement", "Rien", "Un virement bancaire avec des frais cachés"], 1, "Servez les acheteurs de la diaspora avec des moyens de paiement adaptés et des totaux clairs."),
   ],
-});
+};

@@ -1,7 +1,8 @@
-import { check, mc, ms, num, ord, text, tf, tip } from "../lib/program-helpers.mjs";
-import { balance } from "./balance.mjs";
+import { check, forLanguage, mc, ms, num, ord, text, tip } from "../../lib/program-helpers.mjs";
 
-export default balance({
+const { tf, scenarioCheck, scn } = forLanguage("en");
+
+export default {
   order: 5,
   id: "marketing-sales-negotiation-service",
   title: "Sales, Negotiation and Customer Service",
@@ -61,7 +62,7 @@ export default balance({
             `),
             tip("Ask every satisfied customer: \"Who else do you know who could benefit from this?\" Referrals close faster."),
             check("In BANT, the A stands for…", ["Attention", "Authority to decide", "Advertising", "Amount"], 1, "Authority: is this person the decision-maker?"),
-            check("Scenario: You have one day for outreach in Bonanjo. You have 40 contacts: some are interns, some are managers who choose suppliers. Who should you visit first?", ["Whoever is closest","The managers who have the need, budget and authority (BANT)","Only the interns","Nobody: send flyers"], 1, "Qualify leads and spend time where decisions are made."),
+            scenarioCheck("You have one day for outreach in Bonanjo. You have 40 contacts: some are interns, some are managers who choose suppliers.", "Who should you visit first?", ["Whoever is closest","The managers who have the need, budget and authority (BANT)","Only the interns","Nobody: send flyers"], 1, "Qualify leads and spend time where decisions are made."),
           ],
         },
         {
@@ -89,7 +90,7 @@ export default balance({
             `),
             tip("Never argue with a customer. Ask a question instead: \"What would make this the right choice for you?\""),
             check("\"Your children can study after dark without buying kerosene\" is a…", ["Feature", "Advantage", "Benefit", "Objection"], 2, "It states what the product means for this customer."),
-            check("Scenario: A school director says: \"Your app is too expensive.\" What is the best reply?", ["\"OK, I'll cut 30%.\"","\"I understand. Compared with what you use now, what would make it worth it for you?\"","\"No, it's cheap.\"","Leave"], 1, "Acknowledge and explore before responding."),
+            scenarioCheck("A school director says: \"Your app is too expensive.\"", "What is the best reply?", ["\"OK, I'll cut 30%.\"","\"I understand. Compared with what you use now, what would make it worth it for you?\"","\"No, it's cheap.\"","Leave"], 1, "Acknowledge and explore before responding."),
           ],
         },
       ],
@@ -122,7 +123,7 @@ export default balance({
             `),
             tip("Silence is a tool. After stating your price, stop talking and let the other side respond."),
             check("What is your BATNA?", ["Your best alternative if no agreement is reached", "The customer's budget", "The highest possible price", "A type of discount"], 0, "BATNA = best alternative to a negotiated agreement."),
-            check("Scenario: A distributor asks for 10% off on a 30-carton order. Your walk-away is 5%. What is the best response?", ["Give 10% at once","Offer 5% if they order 50 cartons and pay half in advance","Refuse and leave","Give 15% to be liked"], 1, "Trade concessions for something of value, within your limits."),
+            scenarioCheck("A distributor asks for 10% off on a 30-carton order. Your walk-away is 5%.", "What is the best response?", ["Give 10% at once","Offer 5% if they order 50 cartons and pay half in advance","Refuse and leave","Give 15% to be liked"], 1, "Trade concessions for something of value, within your limits."),
           ],
         },
         {
@@ -150,7 +151,7 @@ export default balance({
             `),
             tip("Train every seller and courier: \"No confirmation in our account, no handover.\""),
             check("A customer shows you a screenshot of a mobile money payment. What should you do?", ["Accept it and hand over the goods", "Check that the payment appears in your own account before handing over", "Ask for their PIN to verify", "Refuse all mobile money"], 1, "Screenshots and forwarded SMS can be faked; check your own account."),
-            check("Scenario: A customer says he paid 45,000 FCFA by Orange Money and shows an SMS, but nothing appears in your account. What do you do?", ["Hand over the goods","Politely wait for the payment to appear, and check the number and amount with him","Ask for his PIN","Accuse him of fraud publicly"], 1, "Only your account confirms payment; stay polite."),
+            scenarioCheck("A customer says he paid 45,000 FCFA by Orange Money and shows an SMS, but nothing appears in your account.", "What do you do?", ["Hand over the goods","Politely wait for the payment to appear, and check the number and amount with him","Ask for his PIN","Accuse him of fraud publicly"], 1, "Only your account confirms payment; stay polite."),
           ],
         },
       ],
@@ -187,7 +188,7 @@ export default balance({
             `),
             tip("Track complaints by type each month. The most frequent type shows what to fix first."),
             check("What should you do first when a customer complains?", ["Explain why they are wrong", "Listen without interrupting", "Offer a refund before listening", "Block them"], 1, "Listening first calms the customer and shows the real problem."),
-            check("Scenario: A customer complains on WhatsApp that her order arrived late and cold. What is the best order of actions?", ["Explain it was the traffic's fault","Listen, apologise, offer a fix such as a replacement, thank her, and follow up","Ignore her","Offer a refund before she finishes"], 1, "Listen, apologise, solve, thank, follow up."),
+            scenarioCheck("A customer complains on WhatsApp that her order arrived late and cold.", "What is the best order of actions?", ["Explain it was the traffic's fault","Listen, apologise, offer a fix such as a replacement, thank her, and follow up","Ignore her","Offer a refund before she finishes"], 1, "Listen, apologise, solve, thank, follow up."),
           ],
         },
         {
@@ -213,7 +214,7 @@ export default balance({
             `),
             tip("A customer who buys 5,000 FCFA every week for 3 years is worth far more than one big sale. Treat them that way."),
             check("Which is a simple first CRM for a small business?", ["Nothing: just remember", "A spreadsheet or WhatsApp Business labels with customer details and purchases", "Posting customer lists on Facebook", "A paper with phone numbers on the shop wall"], 1, "Start simple, but keep records organised and private."),
-            check("Scenario: A regular customer buys 3,000 FCFA of bread every day. A new customer offers one 50,000 FCFA order. Which deserves the most care?", ["Only the big order","Both, but the regular customer is worth far more over time","Neither","Only new customers"], 1, "3,000 × 300 days ≈ 900,000 FCFA a year: lifetime value matters."),
+            scenarioCheck("A regular customer buys 3,000 FCFA of bread every day. A new customer offers one 50,000 FCFA order.", "Which deserves the most care?", ["Only the big order","Both, but the regular customer is worth far more over time","Neither","Only new customers"], 1, "3,000 × 300 days ≈ 900,000 FCFA a year: lifetime value matters."),
           ],
         },
       ],
@@ -245,10 +246,10 @@ export default balance({
     mc("service", "medium", "Churn is…", ["The share of customers who stop buying in a period", "The number of new customers", "A kind of discount", "The profit per sale"], 0, "Churn measures customers lost."),
     ms("service", "medium", "Which are good CRM data practices? Select all that apply.", ["Collect only what you need", "Get the customer's agreement", "Keep the records secure with limited access", "Share the list with other companies for money"], [0, 1, 2], "Selling customer data breaks trust and may break the law."),
     tf("service", "medium", "Customers whose problem is solved quickly can become more loyal than before.", true, "Good recovery builds loyalty."),
-    mc("selling", "hard", "Scenario: A parent says \"I'll think about it\" after your presentation of a tutoring offer. What is the best next step?", ["Insist they sign now","Ask what they still need to know, agree a follow-up date, and send a summary on WhatsApp","Never call again","Lower the price immediately"], 1, "Uncover the real concern and set a clear next step."),
-    mc("negotiation", "hard", "Scenario: A company insists on paying only 400,000 FCFA for training priced at 500,000 FCFA because its budget closes in June. What best protects your price?", ["Accept 400,000","Offer to split 500,000 FCFA into two payments, one before and one after June","Refuse to talk","Offer 300,000"], 1, "Meet the interest (the budget timing) without cutting the price."),
-    mc("negotiation", "medium", "Scenario: A customer is ready but hesitates over the day. Which close fits best?", ["\"Buy now or never!\"","\"Would you prefer delivery on Thursday or Saturday?\"","\"Why are you wasting my time?\"","Say nothing"], 1, "The alternative-choice close makes deciding easy."),
-    mc("service", "hard", "Scenario: Your NPS survey gives 40% promoters, 35% passives and 25% detractors. Most detractors mention slow WhatsApp replies. What is the best action?", ["Celebrate an NPS of 40","Set and train a reply-time standard, use quick replies, and measure again","Stop surveying","Remove detractors from the list"], 1, "NPS is 15; fix the main cause the detractors name."),
-    mc("service", "medium", "Scenario: A competitor offers to buy your customer list. What do you do?", ["Sell it","Refuse: customers did not agree to that, and it breaks trust and data protection principles","Sell only the phone numbers","Sell half"], 1, "Customer data is used only for the purposes customers agreed to."),
+    scn("selling", "hard", "A parent says \"I'll think about it\" after your presentation of a tutoring offer.", "What is the best next step?", ["Insist they sign now","Ask what they still need to know, agree a follow-up date, and send a summary on WhatsApp","Never call again","Lower the price immediately"], 1, "Uncover the real concern and set a clear next step."),
+    scn("negotiation", "hard", "A company insists on paying only 400,000 FCFA for training priced at 500,000 FCFA because its budget closes in June.", "What best protects your price?", ["Accept 400,000","Offer to split 500,000 FCFA into two payments, one before and one after June","Refuse to talk","Offer 300,000"], 1, "Meet the interest (the budget timing) without cutting the price."),
+    scn("negotiation", "medium", "A customer is ready but hesitates over the day.", "Which close fits best?", ["\"Buy now or never!\"","\"Would you prefer delivery on Thursday or Saturday?\"","\"Why are you wasting my time?\"","Say nothing"], 1, "The alternative-choice close makes deciding easy."),
+    scn("service", "hard", "Your NPS survey gives 40% promoters, 35% passives and 25% detractors. Most detractors mention slow WhatsApp replies.", "What is the best action?", ["Celebrate an NPS of 40","Set and train a reply-time standard, use quick replies, and measure again","Stop surveying","Remove detractors from the list"], 1, "NPS is 15; fix the main cause the detractors name."),
+    scn("service", "medium", "A competitor offers to buy your customer list.", "What do you do?", ["Sell it","Refuse: customers did not agree to that, and it breaks trust and data protection principles","Sell only the phone numbers","Sell half"], 1, "Customer data is used only for the purposes customers agreed to."),
   ],
-});
+};

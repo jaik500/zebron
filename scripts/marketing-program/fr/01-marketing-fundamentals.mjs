@@ -1,16 +1,19 @@
-import { check, mc, ms, ord, text, tf, tip } from "../../lib/program-helpers.mjs";
-import { balance } from "../balance.mjs";
+import { check, forLanguage, mc, ms, ord, text, tip } from "../../lib/program-helpers.mjs";
+import { scenarioGuideLesson } from "../../lib/scenario-guide.mjs";
 
-export default balance({
+const { tf, scenarioCheck, scn } = forLanguage("fr");
+
+export default {
   order: 1,
   id: "marketing-fundamentals-cameroon",
   title: "Les fondamentaux du marketing et le marché camerounais",
-  summary: "Cours 1 sur 9 du Programme Zebron Marketing et Marketing digital. Ce qu'est le marketing, comment les clients décident, et comment fonctionne le marché camerounais : commerce formel et informel, Douala et Yaoundé, deux langues et le mobile money.",
+  summary: "Cours 1 sur 9 du Programme Zebron Marketing et Marketing digital. Comment répondre aux mises en situation, ce qu'est le marketing, comment les clients décident, et comment fonctionne le marché camerounais : commerce formel et informel, Douala et Yaoundé, deux langues et le mobile money.",
   description:
-    "Commencez ici. Ce cours explique ce qu'est vraiment le marketing (bien plus que la publicité), les idées de base que tout marketeur utilise (besoins, désirs, demande, valeur, échange), comment les gens décident d'acheter, et comment fonctionne le marché au Cameroun : secteurs formel et informel, grands marchés de Douala et de Yaoundé, publics bilingues français et anglais, mobile money et achats sur WhatsApp.\n\nToutes les entreprises et personnes des exemples sont fictives.",
+    "Commencez ici. Ce cours explique ce qu'est vraiment le marketing (bien plus que la publicité), les idées de base que tout marketeur utilise (besoins, désirs, demande, valeur, échange), comment les gens décident d'acheter, et comment fonctionne le marché au Cameroun : secteurs formel et informel, grands marchés de Douala et de Yaoundé, publics bilingues français et anglais, mobile money et achats sur WhatsApp.\n\nIl commence par un court guide sur **la manière de répondre aux mises en situation** : beaucoup de questions de ce programme décrivent une situation réelle avec un objectif, un budget en FCFA et des limites, et demandent la *meilleure* réponse, pas seulement une réponse juste.\n\nToutes les entreprises et personnes des exemples sont fictives.",
   level: "beginner",
   cover: "sunrise",
   outcomes: [
+    "Répondre aux mises en situation avec une méthode claire : objectif, contraintes, élimination, meilleur choix",
     "Expliquer ce qu'est le marketing et en quoi il diffère de la vente et de la publicité",
     "Utiliser les notions de base : besoins, désirs, demande, valeur, satisfaction et échange",
     "Décrire les étapes que traverse un client avant et après l'achat",
@@ -34,6 +37,7 @@ export default balance({
       id: "basics",
       title: "Ce qu'est le marketing",
       lessons: [
+        scenarioGuideLesson("fr"),
         {
           id: "what-is-marketing",
           title: "Le marketing, c'est créer de la valeur pour les clients",
@@ -64,7 +68,7 @@ export default balance({
             `),
             tip("Quand vous présentez votre produit, parlez de l'avantage pour le client (« votre déjeuner au bureau en 30 minutes »), pas seulement de ses caractéristiques (« nous cuisinons du ndolé »)."),
             check("Quelle phrase décrit le mieux le marketing ?", ["Uniquement la publicité à la radio et sur les réseaux sociaux", "Créer, communiquer et livrer de la valeur aux clients de façon rentable", "Vendre le plus possible quels que soient les besoins du client", "Fixer le prix le plus bas du marché"], 1, "La promotion n'est qu'une partie ; le marketing couvre toute la valeur que reçoit le client."),
-            check("Situation : une vendeuse de jus à Bonamoussadi vend des bouteilles à 500 FCFA à son étal. Les employés de bureau voisins disent n'avoir pas le temps de venir. Son budget est faible. Quelle est la meilleure première action ?", ["Baisser le prix à 300 FCFA", "Prendre les commandes sur WhatsApp et livrer les bureaux à midi", "Imprimer des panneaux publicitaires coûteux", "Changer la recette du jus"], 1, "Le problème est le temps et la commodité, pas le prix ni le goût. La livraison ajoute de la valeur pour un faible coût."),
+            scenarioCheck("une vendeuse de jus à Bonamoussadi vend des bouteilles à 500 FCFA à son étal. Les employés de bureau voisins disent n'avoir pas le temps de venir. Son budget est faible.", "Quelle est la meilleure première action ?", ["Baisser le prix à 300 FCFA", "Prendre les commandes sur WhatsApp et livrer les bureaux à midi", "Imprimer des panneaux publicitaires coûteux", "Changer la recette du jus"], 1, "Le problème est le temps et la commodité, pas le prix ni le goût. La livraison ajoute de la valeur pour un faible coût."),
           ],
         },
         {
@@ -89,7 +93,7 @@ export default balance({
             `),
             tip("La vente part de ce que vous avez ; le marketing part de ce dont le client a besoin."),
             check("Une entreprise fabrique un téléphone très avancé sans jamais demander aux clients ce dont ils ont besoin. De quelle orientation s'agit-il ?", ["Marketing", "Produit", "Marketing sociétal", "Vente"], 1, "Se concentrer sur les fonctions du produit sans connaître le client, c'est l'orientation produit."),
-            check("Situation : le patron d'un magasin de chaussures demande à son personnel de pousser chaque client à acheter l'ancien stock, quelle que soit sa pointure. Les ventes montent ce mois-ci, mais les plaintes aussi. Quel est le meilleur conseil ?", ["Continuer à pousser : les ventes montent", "Aider les clients à trouver ce qui correspond à leur besoin, et écouler l'ancien stock avec une offre honnête", "Ne plus jamais vendre l'ancien stock", "Cacher les plaintes"], 1, "L'orientation vente gagne une fois et perd des clients ; répondez aux besoins et écoulez le stock honnêtement."),
+            scenarioCheck("le patron d'un magasin de chaussures demande à son personnel de pousser chaque client à acheter l'ancien stock, quelle que soit sa pointure. Les ventes montent ce mois-ci, mais les plaintes aussi.", "Quel est le meilleur conseil ?", ["Continuer à pousser : les ventes montent", "Aider les clients à trouver ce qui correspond à leur besoin, et écouler l'ancien stock avec une offre honnête", "Ne plus jamais vendre l'ancien stock", "Cacher les plaintes"], 1, "L'orientation vente gagne une fois et perd des clients ; répondez aux besoins et écoulez le stock honnêtement."),
           ],
         },
       ],
@@ -120,7 +124,7 @@ export default balance({
             `),
             tip("Le doute après un gros achat est normal. Un message de remerciement et une prise de nouvelles quelques jours plus tard le réduisent et rapportent des recommandations."),
             check("Un client compare trois marques de lampe solaire selon le prix et la garantie. Quelle étape est-ce ?", ["Reconnaissance du besoin", "Évaluation des solutions", "Comportement après l'achat", "Décision d'achat"], 1, "Comparer les options, c'est l'étape d'évaluation."),
-            check("Situation : des clients s'intéressent à vos kits solaires sur WhatsApp mais ne répondent plus quand on leur demande de payer d'avance les 150 000 FCFA à un numéro qu'ils ne connaissent pas. Quel est le meilleur changement ?", ["Ne plus répondre sur WhatsApp", "Proposer le paiement à la livraison ou un petit acompte, avec l'adresse de la boutique et un reçu", "Augmenter le prix", "Demander un paiement par chèque bancaire"], 1, "L'obstacle est le risque au moment de l'achat ; réduisez-le."),
+            scenarioCheck("des clients s'intéressent à vos kits solaires sur WhatsApp mais ne répondent plus quand on leur demande de payer d'avance les 150 000 FCFA à un numéro qu'ils ne connaissent pas.", "Quel est le meilleur changement ?", ["Ne plus répondre sur WhatsApp", "Proposer le paiement à la livraison ou un petit acompte, avec l'adresse de la boutique et un reçu", "Augmenter le prix", "Demander un paiement par chèque bancaire"], 1, "L'obstacle est le risque au moment de l'achat ; réduisez-le."),
           ],
         },
         {
@@ -142,7 +146,7 @@ export default balance({
             `),
             tip("Demandez aux nouveaux clients : « Comment avez-vous entendu parler de nous ? » La réponse montre quelles influences comptent le plus."),
             check("Une jeune femme achète une crème parce que la responsable de sa chorale la lui recommande. Quelle influence est la plus forte ?", ["Sociale (leader d'opinion)", "Psychologique (mémoire)", "Économique (taux de change)", "Technologique"], 0, "Les recommandations de personnes respectées sont des influences sociales."),
-            check("Situation : vous lancez une crème pour les femmes de 25 à 40 ans à Yaoundé. Votre étude montre qu'elles font plus confiance aux conseils des femmes de leurs groupes d'église qu'aux publicités. Avec 100 000 FCFA, quel est le meilleur usage ?", ["Un seul spot radio", "Des échantillons gratuits et une courte présentation aux groupes de femmes des églises, avec l'accord des responsables", "Des affiches dans une école de garçons", "Une publicité à la télévision"], 1, "L'influence sociale est la plus forte ici ; utilisez-la avec respect."),
+            scenarioCheck("vous lancez une crème pour les femmes de 25 à 40 ans à Yaoundé. Votre étude montre qu'elles font plus confiance aux conseils des femmes de leurs groupes d'église qu'aux publicités.", "Avec 100 000 FCFA, quel est le meilleur usage ?", ["Un seul spot radio", "Des échantillons gratuits et une courte présentation aux groupes de femmes des églises, avec l'accord des responsables", "Des affiches dans une école de garçons", "Une publicité à la télévision"], 1, "L'influence sociale est la plus forte ici ; utilisez-la avec respect."),
           ],
         },
       ],
@@ -182,7 +186,7 @@ export default balance({
             `),
             tip("Prévoyez les deux mondes : un catalogue WhatsApp et le mobile money pour la plupart des clients, une facture et un virement pour les entreprises."),
             check("Pourquoi beaucoup de ventes en ligne au Cameroun se terminent-elles par le mobile money ou le paiement à la livraison ?", ["Le paiement par carte est interdit", "Beaucoup de clients paient par MoMo ou Orange Money et veulent éviter les risques avec des vendeurs inconnus", "Le mobile money est gratuit pour tous", "Les banques refusent les boutiques en ligne"], 1, "Le mobile money est très utilisé, et payer à la livraison réduit le risque pour l'acheteur."),
-            check("Situation : une entreprise de Douala veut vendre des cartables à Bamenda, Buea et Douala en août. Quel plan est le meilleur ?", ["Des publicités uniquement en français", "Des messages en français et en anglais, le mobile money et le paiement à la livraison, lancés avant la rentrée", "Un site uniquement en anglais avec paiement par carte", "Attendre novembre"], 1, "La langue, les habitudes de paiement et le calendrier comptent tous."),
+            scenarioCheck("une entreprise de Douala veut vendre des cartables à Bamenda, Buea et Douala en août.", "Quel plan est le meilleur ?", ["Des publicités uniquement en français", "Des messages en français et en anglais, le mobile money et le paiement à la livraison, lancés avant la rentrée", "Un site uniquement en anglais avec paiement par carte", "Attendre novembre"], 1, "La langue, les habitudes de paiement et le calendrier comptent tous."),
           ],
         },
         {
@@ -207,7 +211,7 @@ export default balance({
             `),
             tip("Tenez un petit journal quotidien : qui vous avez rencontré, ce dont ils avaient besoin, ce que vous avez promis, et la prochaine étape."),
             check("Le rapport d'un chargé de prospection devrait contenir…", ["Uniquement le nombre de prospectus imprimés", "Les personnes touchées, les inscriptions ou ventes, et ce que cela a coûté", "Ses opinions personnelles sur les concurrents", "Les numéros des clients publiés en public"], 1, "Les résultats et le coût montrent si le travail porte ses fruits."),
-            check("Situation : lors d'une foire scolaire, un parent vous donne son numéro pour recevoir l'emploi du temps des formations. Un collègue veut ajouter tous les numéros collectés à un groupe de promotions pour un autre produit. Que faites-vous ?", ["Les ajouter : plus de portée", "N'utiliser les numéros que pour l'emploi du temps, comme promis, et demander avant tout autre usage", "Partager la liste avec les amis du collègue", "Supprimer votre propre fichier"], 1, "Les données personnelles ne servent qu'à l'usage auquel les personnes ont consenti."),
+            scenarioCheck("lors d'une foire scolaire, un parent vous donne son numéro pour recevoir l'emploi du temps des formations. Un collègue veut ajouter tous les numéros collectés à un groupe de promotions pour un autre produit.", "Que faites-vous ?", ["Les ajouter : plus de portée", "N'utiliser les numéros que pour l'emploi du temps, comme promis, et demander avant tout autre usage", "Partager la liste avec les amis du collègue", "Supprimer votre propre fichier"], 1, "Les données personnelles ne servent qu'à l'usage auquel les personnes ont consenti."),
           ],
         },
       ],
@@ -239,10 +243,10 @@ export default balance({
     mc("cameroon", "medium", "Quel canal beaucoup de Camerounais utilisent-ils pour demander des prix à une entreprise et envoyer des notes vocales ?", ["Le fax", "WhatsApp", "Les lettres par la poste", "Les panneaux publicitaires"], 1, "WhatsApp est le principal canal de conversation avec les entreprises."),
     mc("cameroon", "medium", "Une campagne nationale se déroulera à Douala, Yaoundé, Bamenda et Buea. Que faire pour la langue ?", ["Uniquement le français", "Préparer une version française et une version anglaise", "Uniquement l'anglais", "Aucun texte"], 1, "Bamenda et Buea sont surtout anglophones ; une campagne nationale a besoin des deux."),
     mc("cameroon", "hard", "Un chargé de prospection recueille des numéros de téléphone lors d'une foire scolaire. Que doit-il faire ?", ["Les publier dans un groupe public", "Les recueillir avec autorisation, les garder en sécurité et les utiliser uniquement pour l'usage annoncé", "Les vendre à une autre entreprise", "Ajouter tout le monde à une liste de diffusion sans demander"], 1, "Les données personnelles doivent être recueillies avec consentement, protégées et utilisées pour l'usage annoncé."),
-    mc("basics", "hard", "Situation : une boulangerie de Mvog-Mbi a le meilleur pain du quartier, mais les clients font 20 minutes de queue chaque matin et beaucoup repartent. Avec peu d'argent, que doit faire la propriétaire d'abord ?", ["Faire de la publicité à la radio", "Réduire l'attente : précommandes sur WhatsApp et un second point de service aux heures de pointe", "Augmenter les prix", "Changer le pain"], 1, "La valeur inclut le temps ; réglez la queue avant de dépenser en promotion."),
-    mc("buyers", "hard", "Situation : une famille choisit une école privée. Le père lit la brochure, mais l'avis de la grand-mère et du pasteur compte le plus. Vous êtes le chargé de prospection de l'école. Quelle est la meilleure approche ?", ["Envoyer seulement la liste des prix au père", "Inviter toute la famille à une journée portes ouvertes et partager des témoignages de parents respectés", "Offrir une remise seulement s'ils signent aujourd'hui", "Appeler le pasteur et faire pression sur lui"], 1, "Un achat à forte implication avec des influences sociales demande de l'information et de la confiance pour toute la famille."),
-    mc("cameroon", "hard", "Situation : les vidéos de votre boutique de vêtements en ligne durent 4 minutes en HD. Les statistiques montrent que la plupart des spectateurs à Douala arrêtent après 10 secondes. Quel est le meilleur changement ?", ["Faire des vidéos plus longues", "Des vidéos courtes et légères montrant le produit et le prix dès les premières secondes, plus des photos", "Ne plus jamais utiliser la vidéo", "Publier seulement à minuit"], 1, "Les publics à faible connexion ont besoin de contenus courts et légers avec l'essentiel au début."),
-    mc("cameroon", "medium", "Situation : un distributeur de Yaoundé veut toucher les commerçants du marché Mokolo, qui n'ont pas de site web et paient en espèces ou par mobile money. Quel est le meilleur canal ?", ["Des lettres d'information par e-mail", "Des visites au marché et un catalogue WhatsApp, avec MoMo, Orange Money ou espèces", "Une campagne LinkedIn", "Seulement un site web avec paiement par carte"], 1, "Touchez les commerçants informels là où et comme ils achètent déjà."),
-    mc("basics", "medium", "Situation : deux boutiques de la même rue vendent le même téléphone au même prix. L'une transfère vos contacts et donne une garantie de 3 mois. Pourquoi la plupart des clients la choisissent-ils ?", ["Elle a une plus grande enseigne", "Elle donne plus de valeur pour le même coût", "Elle est plus loin", "Les clients choisissent au hasard"], 1, "Un service en plus augmente la valeur pour le client."),
+    scn("basics", "hard", "une boulangerie de Mvog-Mbi a le meilleur pain du quartier, mais les clients font 20 minutes de queue chaque matin et beaucoup repartent.", "Avec peu d'argent, que doit faire la propriétaire d'abord ?", ["Faire de la publicité à la radio", "Réduire l'attente : précommandes sur WhatsApp et un second point de service aux heures de pointe", "Augmenter les prix", "Changer le pain"], 1, "La valeur inclut le temps ; réglez la queue avant de dépenser en promotion."),
+    scn("buyers", "hard", "une famille choisit une école privée. Le père lit la brochure, mais l'avis de la grand-mère et du pasteur compte le plus. Vous êtes le chargé de prospection de l'école.", "Quelle est la meilleure approche ?", ["Envoyer seulement la liste des prix au père", "Inviter toute la famille à une journée portes ouvertes et partager des témoignages de parents respectés", "Offrir une remise seulement s'ils signent aujourd'hui", "Appeler le pasteur et faire pression sur lui"], 1, "Un achat à forte implication avec des influences sociales demande de l'information et de la confiance pour toute la famille."),
+    scn("cameroon", "hard", "les vidéos de votre boutique de vêtements en ligne durent 4 minutes en HD. Les statistiques montrent que la plupart des spectateurs à Douala arrêtent après 10 secondes.", "Quel est le meilleur changement ?", ["Faire des vidéos plus longues", "Des vidéos courtes et légères montrant le produit et le prix dès les premières secondes, plus des photos", "Ne plus jamais utiliser la vidéo", "Publier seulement à minuit"], 1, "Les publics à faible connexion ont besoin de contenus courts et légers avec l'essentiel au début."),
+    scn("cameroon", "medium", "un distributeur de Yaoundé veut toucher les commerçants du marché Mokolo, qui n'ont pas de site web et paient en espèces ou par mobile money.", "Quel est le meilleur canal ?", ["Des lettres d'information par e-mail", "Des visites au marché et un catalogue WhatsApp, avec MoMo, Orange Money ou espèces", "Une campagne LinkedIn", "Seulement un site web avec paiement par carte"], 1, "Touchez les commerçants informels là où et comme ils achètent déjà."),
+    scn("basics", "medium", "deux boutiques de la même rue vendent le même téléphone au même prix. L'une transfère vos contacts et donne une garantie de 3 mois.", "Pourquoi la plupart des clients la choisissent-ils ?", ["Elle a une plus grande enseigne", "Elle donne plus de valeur pour le même coût", "Elle est plus loin", "Les clients choisissent au hasard"], 1, "Un service en plus augmente la valeur pour le client."),
   ],
-});
+};

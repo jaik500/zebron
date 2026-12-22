@@ -1,7 +1,8 @@
-import { check, mc, ms, num, ord, text, tf, tip } from "../../lib/program-helpers.mjs";
-import { balance } from "../balance.mjs";
+import { check, forLanguage, mc, ms, num, ord, text, tip } from "../../lib/program-helpers.mjs";
 
-export default balance({
+const { tf, scenarioCheck, scn } = forLanguage("fr");
+
+export default {
   order: 4,
   id: "marketing-pricing-distribution",
   title: "Fixer les prix en FCFA et la distribution",
@@ -61,7 +62,7 @@ export default balance({
             `),
             tip("Notez tous vos coûts pendant un mois complet avant de fixer vos prix définitifs. Les petits coûts (transport, crédit, sachets) s'additionnent."),
             check("Un produit coûte 2 000 FCFA et se vend 2 500 FCFA. Quelle est la marge ?", ["25 %", "20 %", "50 %", "500 %"], 1, "Marge = 500 ÷ 2 500 = 20 %. (La majoration est de 25 %.)"),
-            check("Situation : un couturier vend ses robes 9 000 FCFA parce que le tissu coûte 6 000 FCFA. En fin de mois, il n'a aucun bénéfice. Qu'a-t-il le plus probablement oublié ?", ["Rien", "Les coûts fixes comme le loyer, l'assistant et l'électricité", "La couleur du tissu", "Le nom des clients"], 1, "Le coût unitaire inclut une part des coûts fixes."),
+            scenarioCheck("un couturier vend ses robes 9 000 FCFA parce que le tissu coûte 6 000 FCFA. En fin de mois, il n'a aucun bénéfice.", "Qu'a-t-il le plus probablement oublié ?", ["Rien", "Les coûts fixes comme le loyer, l'assistant et l'électricité", "La couleur du tissu", "Le nom des clients"], 1, "Le coût unitaire inclut une part des coûts fixes."),
           ],
         },
         {
@@ -88,7 +89,7 @@ export default balance({
             `),
             tip("Avant toute remise, calculez combien de ventes supplémentaires il faut juste pour rester au même niveau."),
             check("Coûts fixes 100 000 FCFA par mois, prix 2 000 FCFA, coût variable 1 500 FCFA. Quel est le seuil de rentabilité ?", ["50 unités", "200 unités", "67 unités", "500 unités"], 1, "100 000 ÷ (2 000 − 1 500) = 200 unités."),
-            check("Situation : coûts fixes 200 000 FCFA par mois, prix 5 000 FCFA, coût variable 3 000 FCFA. Vous pouvez fabriquer au plus 80 unités par mois. Quelle est la meilleure conclusion ?", ["Le plan fonctionne", "Le seuil est de 100 unités, au-dessus de votre capacité : changez le prix, les coûts ou la capacité", "Le seuil est de 40 unités", "Le bénéfice est garanti"], 1, "200 000 ÷ 2 000 = 100 unités, plus que ce que vous pouvez fabriquer."),
+            scenarioCheck("coûts fixes 200 000 FCFA par mois, prix 5 000 FCFA, coût variable 3 000 FCFA. Vous pouvez fabriquer au plus 80 unités par mois.", "Quelle est la meilleure conclusion ?", ["Le plan fonctionne", "Le seuil est de 100 unités, au-dessus de votre capacité : changez le prix, les coûts ou la capacité", "Le seuil est de 40 unités", "Le bénéfice est garanti"], 1, "200 000 ÷ 2 000 = 100 unités, plus que ce que vous pouvez fabriquer."),
           ],
         },
       ],
@@ -122,7 +123,7 @@ export default balance({
             `),
             tip("Si les clients ne négocient jamais et disent toujours oui tout de suite, votre prix est peut-être trop bas."),
             check("Une nouvelle application de données mobiles démarre avec des prix très bas pour gagner vite beaucoup d'utilisateurs. Quelle stratégie est-ce ?", ["L'écrémage", "Le prix de pénétration", "Le coût plus marge", "Le prix premium"], 1, "Commencer bas pour croître vite, c'est le prix de pénétration."),
-            check("Situation : votre livraison est la plus rapide de la ville et les clients l'adorent. Les concurrents facturent 1 000 FCFA ; vous aussi. Quelle est la meilleure approche de prix ?", ["Baisser à 700 FCFA", "Prix selon la valeur : tester un prix un peu plus élevé pour une rapidité garantie", "Copier ce que font les rivaux", "La rendre gratuite"], 1, "Un vrai point de différence justifie un prix selon la valeur."),
+            scenarioCheck("votre livraison est la plus rapide de la ville et les clients l'adorent. Les concurrents facturent 1 000 FCFA ; vous aussi.", "Quelle est la meilleure approche de prix ?", ["Baisser à 700 FCFA", "Prix selon la valeur : tester un prix un peu plus élevé pour une rapidité garantie", "Copier ce que font les rivaux", "La rendre gratuite"], 1, "Un vrai point de différence justifie un prix selon la valeur."),
           ],
         },
         {
@@ -150,7 +151,7 @@ export default balance({
             `),
             tip("Au lieu de baisser le prix, ajoutez de la valeur : livraison gratuite dans votre zone, un petit cadeau, une garantie plus longue."),
             check("Qu'est-ce qui rend un plan de paiement échelonné digne de confiance ?", ["Ne pas mentionner le prix total", "Un total écrit, des dates de paiement et des règles de retard claires", "Changer le montant chaque mois sans prévenir", "Ne l'expliquer qu'après le premier paiement"], 1, "Des conditions claires et écrites créent la confiance."),
-            check("Situation : des parents ne peuvent pas payer 90 000 FCFA d'un coup pour une formation en septembre. Quelle est la meilleure offre ?", ["Une remise permanente de 50 %", "Trois paiements écrits de 30 000 FCFA par MoMo ou Orange Money, à des dates claires", "Paiement seulement en espèces en une fois", "Aucune offre"], 1, "Le paiement échelonné ouvre le marché tout en gardant le prix."),
+            scenarioCheck("des parents ne peuvent pas payer 90 000 FCFA d'un coup pour une formation en septembre.", "Quelle est la meilleure offre ?", ["Une remise permanente de 50 %", "Trois paiements écrits de 30 000 FCFA par MoMo ou Orange Money, à des dates claires", "Paiement seulement en espèces en une fois", "Aucune offre"], 1, "Le paiement échelonné ouvre le marché tout en gardant le prix."),
           ],
         },
       ],
@@ -186,7 +187,7 @@ export default balance({
             `),
             tip("Les petits commerçants choisissent souvent ce qu'ils stockent selon les conditions de crédit et la vitesse de vente du produit, pas selon la publicité."),
             check("Vendre du crédit téléphonique dans le plus grand nombre possible de kiosques et de boutiques, c'est…", ["La distribution exclusive", "La distribution sélective", "La distribution intensive", "La distribution directe"], 2, "Une large disponibilité partout, c'est la distribution intensive."),
-            check("Situation : vous voulez placer votre jus dans beaucoup de petites boutiques de Bafoussam, mais vous ne pouvez pas toutes les visiter. Quel est le meilleur choix de canal ?", ["Vendre seulement depuis votre cuisine de Douala", "Travailler avec un distributeur local, avec un accord écrit", "Une distribution exclusive dans une seule boutique", "Arrêter de vendre là-bas"], 1, "Un intermédiaire apporte une portée que vous ne pouvez pas construire seul."),
+            scenarioCheck("vous voulez placer votre jus dans beaucoup de petites boutiques de Bafoussam, mais vous ne pouvez pas toutes les visiter.", "Quel est le meilleur choix de canal ?", ["Vendre seulement depuis votre cuisine de Douala", "Travailler avec un distributeur local, avec un accord écrit", "Une distribution exclusive dans une seule boutique", "Arrêter de vendre là-bas"], 1, "Un intermédiaire apporte une portée que vous ne pouvez pas construire seul."),
           ],
         },
         {
@@ -214,7 +215,7 @@ export default balance({
             `),
             tip("Suivez votre taux de refus (commandes refusées à la porte). S'il est élevé, améliorez la confirmation des commandes ou demandez des acomptes."),
             check("Qu'est-ce qui réduit les commandes refusées en paiement à la livraison ?", ["Envoyer les commandes sans les confirmer", "Confirmer chaque commande par appel ou WhatsApp avant l'envoi", "Augmenter les frais de livraison sans prévenir", "Changer de livreur chaque jour"], 1, "La confirmation écarte les commandes fantaisistes ou hésitantes."),
-            check("Situation : 30 % de vos commandes payables à la livraison sont refusées à la porte. Quel est le meilleur changement ?", ["Arrêter de livrer", "Confirmer chaque commande par appel ou WhatsApp, et demander un petit acompte pour les zones éloignées", "Doubler les prix", "Changer de livreur chaque jour"], 1, "La confirmation et les acomptes réduisent les refus."),
+            scenarioCheck("30 % de vos commandes payables à la livraison sont refusées à la porte.", "Quel est le meilleur changement ?", ["Arrêter de livrer", "Confirmer chaque commande par appel ou WhatsApp, et demander un petit acompte pour les zones éloignées", "Doubler les prix", "Changer de livreur chaque jour"], 1, "La confirmation et les acomptes réduisent les refus."),
           ],
         },
       ],
@@ -246,10 +247,10 @@ export default balance({
     mc("distribution", "medium", "Pour une commande lointaine ou sur mesure payable à la livraison, qu'est-ce qui réduit le risque du vendeur ?", ["Demander un petit acompte par mobile money", "Envoyer sans aucun contact", "Doubler le prix", "Refuser toutes les commandes"], 0, "Un acompte montre l'engagement et couvre une partie du coût."),
     tf("distribution", "medium", "Enregistrer pour chaque livraison le livreur, l'heure, le montant et la référence du paiement aide à éviter les pertes et les litiges.", true, "Les enregistrements rendent les problèmes traçables."),
     mc("distribution", "hard", "Beaucoup de commandes sont refusées à la porte. Que faut-il vérifier d'abord ?", ["Si les commandes sont confirmées avant l'envoi", "La couleur du logo", "L'âge du livreur", "Le nombre d'abonnés"], 0, "Une confirmation insuffisante est la cause habituelle des refus."),
-    mc("costs", "hard", "Situation : une promotion fait passer votre prix de 2 000 à 1 800 FCFA. Le coût variable est de 1 200 FCFA. Avant, vous vendiez 300 unités. Combien devez-vous en vendre pour garder la même contribution totale ?", ["300", "400", "360", "450"], 1, "Avant : 300 × 800 = 240 000. Après : 600 par unité, donc 240 000 ÷ 600 = 400 unités."),
-    mc("strategies", "hard", "Situation : une nouvelle application d'économie de données arrive sur un marché d'étudiants sensibles au prix, et ses coûts baissent quand le nombre d'utilisateurs augmente. Quelle stratégie de prix de lancement convient le mieux ?", ["L'écrémage", "Le prix de pénétration", "Le prix premium", "Aucun prix"], 1, "Des acheteurs sensibles au prix et des coûts qui baissent favorisent la pénétration."),
-    mc("strategies", "medium", "Situation : votre boutique affiche « -50 % » toute l'année. Les clients refusent maintenant de payer le prix normal. Que s'est-il passé ?", ["Les clients se sont enrichis", "Les remises permanentes ont appris aux clients à attendre et ont abîmé la marque", "Les prix sont trop bas", "Rien"], 1, "Les remises ont besoin d'un but et d'une date limite."),
-    mc("distribution", "hard", "Situation : vous vendez des motos et voulez un bon service après-vente dans chaque ville. Quelle intensité de distribution convient le mieux ?", ["Intensive : chaque kiosque", "Des revendeurs exclusifs ou sélectionnés capables d'assurer le service", "Les vendeurs ambulants", "Seulement en ligne"], 1, "Les produits complexes ont besoin de revendeurs choisis capables d'assurer le service."),
-    mc("distribution", "medium", "Situation : un livreur montre la capture d'écran MoMo d'un client et veut remettre une commande de 60 000 FCFA. Que doit-il faire ?", ["La remettre", "Attendre que le paiement apparaisse sur le compte de l'entreprise", "Prendre des espèces à la place et les garder", "Annuler la commande"], 1, "Les captures d'écran peuvent être falsifiées ; vérifiez le compte."),
+    scn("costs", "hard", "une promotion fait passer votre prix de 2 000 à 1 800 FCFA. Le coût variable est de 1 200 FCFA. Avant, vous vendiez 300 unités.", "Combien devez-vous en vendre pour garder la même contribution totale ?", ["300", "400", "360", "450"], 1, "Avant : 300 × 800 = 240 000. Après : 600 par unité, donc 240 000 ÷ 600 = 400 unités."),
+    scn("strategies", "hard", "une nouvelle application d'économie de données arrive sur un marché d'étudiants sensibles au prix, et ses coûts baissent quand le nombre d'utilisateurs augmente.", "Quelle stratégie de prix de lancement convient le mieux ?", ["L'écrémage", "Le prix de pénétration", "Le prix premium", "Aucun prix"], 1, "Des acheteurs sensibles au prix et des coûts qui baissent favorisent la pénétration."),
+    scn("strategies", "medium", "votre boutique affiche « -50 % » toute l'année. Les clients refusent maintenant de payer le prix normal.", "Que s'est-il passé ?", ["Les clients se sont enrichis", "Les remises permanentes ont appris aux clients à attendre et ont abîmé la marque", "Les prix sont trop bas", "Rien"], 1, "Les remises ont besoin d'un but et d'une date limite."),
+    scn("distribution", "hard", "vous vendez des motos et voulez un bon service après-vente dans chaque ville.", "Quelle intensité de distribution convient le mieux ?", ["Intensive : chaque kiosque", "Des revendeurs exclusifs ou sélectionnés capables d'assurer le service", "Les vendeurs ambulants", "Seulement en ligne"], 1, "Les produits complexes ont besoin de revendeurs choisis capables d'assurer le service."),
+    scn("distribution", "medium", "un livreur montre la capture d'écran MoMo d'un client et veut remettre une commande de 60 000 FCFA.", "Que doit-il faire ?", ["La remettre", "Attendre que le paiement apparaisse sur le compte de l'entreprise", "Prendre des espèces à la place et les garder", "Annuler la commande"], 1, "Les captures d'écran peuvent être falsifiées ; vérifiez le compte."),
   ],
-});
+};

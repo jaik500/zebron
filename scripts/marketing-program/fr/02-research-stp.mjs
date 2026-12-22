@@ -1,7 +1,8 @@
-import { check, mc, ms, num, ord, text, tf, tip } from "../../lib/program-helpers.mjs";
-import { balance } from "../balance.mjs";
+import { check, forLanguage, mc, ms, num, ord, text, tip } from "../../lib/program-helpers.mjs";
 
-export default balance({
+const { tf, scenarioCheck, scn } = forLanguage("fr");
+
+export default {
   order: 2,
   id: "marketing-research-segmentation-positioning",
   title: "Étude des clients, segmentation, ciblage et positionnement",
@@ -66,7 +67,7 @@ export default balance({
             `),
             tip("Demandez « Quand avez-vous acheté… pour la dernière fois ? Où ? Combien avez-vous payé ? » plutôt que « Achèteriez-vous… ? ». Les gens sont gentils sur l'avenir et précis sur le passé."),
             check("Laquelle est une donnée secondaire ?", ["Des entretiens que vous menez avec 12 commerçants", "Un rapport publié par l'Institut national de la statistique", "Un questionnaire que vous envoyez par WhatsApp", "Compter les clients d'un étal de marché"], 1, "Une donnée secondaire existe déjà ; vous ne l'avez pas recueillie vous-même."),
-            check("Situation : vous devez décider dans deux semaines s'il faut livrer Yaoundé depuis Douala. Vous avez 50 000 FCFA pour l'étude. Quel est le meilleur plan ?", ["Un institut de sondage national", "Consulter les données existantes, puis appeler 15 clients probables de Yaoundé et faire une petite livraison test", "Demander seulement à votre famille", "Deviner"], 1, "Données secondaires, quelques entretiens et un test correspondent au budget et à la décision."),
+            scenarioCheck("vous devez décider dans deux semaines s'il faut livrer Yaoundé depuis Douala. Vous avez 50 000 FCFA pour l'étude.", "Quel est le meilleur plan ?", ["Un institut de sondage national", "Consulter les données existantes, puis appeler 15 clients probables de Yaoundé et faire une petite livraison test", "Demander seulement à votre famille", "Deviner"], 1, "Données secondaires, quelques entretiens et un test correspondent au budget et à la décision."),
           ],
         },
         {
@@ -94,7 +95,7 @@ export default balance({
             `),
             tip("Testez votre questionnaire sur trois personnes avant de l'envoyer à 300. Toute question qui les fait hésiter doit être réécrite."),
             check("« Notre service est-il aimable et rapide ? » est une mauvaise question parce que…", ["Elle est trop courte", "Elle demande deux choses à la fois", "Elle est en anglais", "Elle utilise une échelle de notes"], 1, "Une question double mélange deux idées : la réponse n'est pas claire."),
-            check("Situation : votre projet de questionnaire demande : « Ne pensez-vous pas que notre livraison rapide et pas chère est la meilleure de Douala ? » Quelle est la meilleure correction ?", ["La garder", "La diviser en questions neutres : une sur la rapidité, une sur le prix, avec des échelles de notes", "La rallonger", "La poser seulement au personnel"], 1, "Supprimez la formulation orientée et la question double."),
+            scenarioCheck("votre projet de questionnaire demande : « Ne pensez-vous pas que notre livraison rapide et pas chère est la meilleure de Douala ? »", "Quelle est la meilleure correction ?", ["La garder", "La diviser en questions neutres : une sur la rapidité, une sur le prix, avec des échelles de notes", "La rallonger", "La poser seulement au personnel"], 1, "Supprimez la formulation orientée et la question double."),
           ],
         },
       ],
@@ -127,7 +128,7 @@ export default balance({
             `),
             tip("Les segments comportementaux sont souvent les plus utiles : « les parents qui achètent les fournitures en août et septembre » vous dit quoi, quand et comment."),
             check("« Les parents qui préparent la rentrée scolaire » relève surtout de quelle segmentation ?", ["Géographique", "Comportementale (occasion)", "Psychographique uniquement", "B2B"], 1, "Elle repose sur une occasion d'achat."),
-            check("Situation : un centre de soutien scolaire veut de nouveaux élèves. Les données montrent que les parents décident en août-septembre et que la plupart paient par MoMo. Quel segment est le plus utile à cibler ?", ["Tous les habitants du Cameroun", "Les parents d'élèves du secondaire de vos quartiers qui préparent la rentrée et paient par mobile money", "Des adolescents sur TikTok dans d'autres pays", "Les retraités"], 1, "Un segment comportemental et géographique précis que vous pouvez toucher."),
+            scenarioCheck("un centre de soutien scolaire veut de nouveaux élèves. Les données montrent que les parents décident en août-septembre et que la plupart paient par MoMo.", "Quel segment est le plus utile à cibler ?", ["Tous les habitants du Cameroun", "Les parents d'élèves du secondaire de vos quartiers qui préparent la rentrée et paient par mobile money", "Des adolescents sur TikTok dans d'autres pays", "Les retraités"], 1, "Un segment comportemental et géographique précis que vous pouvez toucher."),
           ],
         },
         {
@@ -165,7 +166,7 @@ export default balance({
             `),
             tip("Une nouvelle entreprise qui a peu d'argent réussit souvent mieux en dominant d'abord un petit segment, puis en grandissant."),
             check("Une nouvelle boulangerie décide de ne servir que les bureaux de Bonanjo avec des livraisons le matin. Quelle stratégie de ciblage est-ce ?", ["Indifférenciée", "Concentrée (de niche)", "Différenciée", "Marketing de masse"], 1, "Se concentrer sur un segment, c'est le ciblage concentré."),
-            check("Situation : un nouveau kiosque de réparation de téléphones a 200 000 FCFA par mois pour le marketing. Les grandes chaînes servent tout le monde. Quelle est la meilleure stratégie de ciblage ?", ["Le marketing de masse dans tout le Cameroun", "Se concentrer sur un segment, par exemple les étudiants près de l'université, avec des réparations rapides", "Cinq segments à la fois", "Aucun ciblage"], 1, "Une niche permet à une petite entreprise de gagner avec peu de moyens."),
+            scenarioCheck("un nouveau kiosque de réparation de téléphones a 200 000 FCFA par mois pour le marketing. Les grandes chaînes servent tout le monde.", "Quelle est la meilleure stratégie de ciblage ?", ["Le marketing de masse dans tout le Cameroun", "Se concentrer sur un segment, par exemple les étudiants près de l'université, avec des réparations rapides", "Cinq segments à la fois", "Aucun ciblage"], 1, "Une niche permet à une petite entreprise de gagner avec peu de moyens."),
           ],
         },
       ],
@@ -196,7 +197,7 @@ export default balance({
             `),
             tip("Les points de différence doivent compter pour le client et être difficiles à copier pour les concurrents."),
             check("Quelle est la proposition de valeur la plus forte ?", ["Meilleure qualité, meilleur prix", "Nous sommes les numéros un", "Réparation de téléphone en 1 heure à Ndokoti, avec une garantie de 3 mois", "Excellence et professionnalisme"], 2, "Elle est précise, vérifiable et utile pour le client."),
-            check("Situation : votre déclaration de positionnement dit « qualité et bons prix ». Les clients ne savent pas dire en quoi vous êtes différent. Quelle est la meilleure réécriture ?", ["Ajouter « excellence »", "Indiquer la cible, l'avantage principal et la preuve, par ex. « réparations en 1 heure avec une garantie de 3 mois »", "Un slogan plus long", "Supprimer le positionnement"], 1, "Des avantages précis et prouvables positionnent une marque."),
+            scenarioCheck("votre déclaration de positionnement dit « qualité et bons prix ». Les clients ne savent pas dire en quoi vous êtes différent.", "Quelle est la meilleure réécriture ?", ["Ajouter « excellence »", "Indiquer la cible, l'avantage principal et la preuve, par ex. « réparations en 1 heure avec une garantie de 3 mois »", "Un slogan plus long", "Supprimer le positionnement"], 1, "Des avantages précis et prouvables positionnent une marque."),
           ],
         },
         {
@@ -223,7 +224,7 @@ export default balance({
             `),
             tip("Lisez les avis Facebook et Google de vos concurrents. Les plaintes de leurs clients sont vos occasions."),
             check("Accepter le paiement par MoMo et Orange Money, alors que tous les concurrents le font déjà, est un…", ["Point de différence", "Point de parité", "Déclaration de positionnement", "Segment"], 1, "C'est attendu : sans cela on ne vous considère pas, mais cela ne vous distingue pas."),
-            check("Situation : sur une carte perceptuelle de la livraison de repas à Douala, personne ne propose « sain et rapide ». Que faut-il faire avant de se lancer dans cet espace ?", ["Se lancer tout de suite", "Vérifier auprès des clients cibles qu'ils le veulent et paieront assez", "Copier le concurrent le moins cher", "L'ignorer"], 1, "Un espace vide n'est une occasion que s'il y a une demande."),
+            scenarioCheck("sur une carte perceptuelle de la livraison de repas à Douala, personne ne propose « sain et rapide ».", "Que faut-il faire avant de se lancer dans cet espace ?", ["Se lancer tout de suite", "Vérifier auprès des clients cibles qu'ils le veulent et paieront assez", "Copier le concurrent le moins cher", "L'ignorer"], 1, "Un espace vide n'est une occasion que s'il y a une demande."),
           ],
         },
       ],
@@ -255,10 +256,10 @@ export default balance({
     mc("positioning", "medium", "À quoi sert une carte perceptuelle ?", ["À planifier les tournées de livraison", "À placer les marques sur deux dimensions importantes pour les clients afin de voir les positions et les espaces vides", "À compter le stock", "À dessiner le plan d'une boutique"], 1, "Elle montre comment les marques sont perçues sur des critères clés."),
     mc("positioning", "hard", "Un espace vide apparaît sur votre carte perceptuelle : qualité de luxe au prix le plus bas. Que faire d'abord ?", ["Se lancer immédiatement", "Vérifier si les clients le veulent et si cela peut être rentable", "Ignorer tous les espaces vides", "Copier le leader du marché"], 1, "Un espace vide existe parfois parce que personne ne veut cette position ou qu'elle ne peut pas être rentable."),
     ms("positioning", "medium", "Qu'est-ce qui rend une proposition de valeur forte ? Plusieurs réponses possibles.", ["Précise", "Vraie et prouvable", "Utile pour le client cible", "Des mots vagues comme « excellence »"], [0, 1, 2], "Les mots vagues ne différencient pas."),
-    mc("research", "hard", "Situation : 85 % des personnes de votre sondage WhatsApp disent qu'elles achèteraient votre nouveau jus, mais seules 10 bouteilles sur 200 se vendent pendant la semaine test. Quelle est la meilleure conclusion ?", ["Le sondage a raison ; attendre plus longtemps", "Se fier au comportement d'achat et chercher pourquoi les gens n'ont pas acheté (prix, goût, lieu)", "Arrêter toute étude", "Réinterroger les mêmes personnes"], 1, "Le comportement réel l'emporte sur les intentions déclarées."),
-    mc("segmentation", "hard", "Situation : un quartier compte 10 000 ménages. 20 % ont besoin de soutien scolaire et 40 % d'entre eux peuvent payer 20 000 FCFA par mois pendant 9 mois. Vous pensez en gagner 5 %. Quel est votre objectif annuel réaliste ?", ["7 200 000 FCFA", "144 000 000 FCFA", "720 000 FCFA", "36 000 000 FCFA"], 0, "Marché : 10 000 × 20 % × 40 % = 800 ménages × 20 000 × 9 = 144 000 000 FCFA par an ; 5 % donnent 7 200 000 FCFA."),
-    mc("segmentation", "medium", "Situation : une banque veut toucher à la fois des étudiants et des petits commerçants. Leurs besoins et leurs canaux sont très différents. Quelle est la meilleure stratégie ?", ["Un seul message pour tous", "Différenciée : une offre étudiants et une offre commerçants, avec des canaux différents", "Ignorer les commerçants", "Se concentrer pour toujours sur les étudiants seulement"], 1, "Des segments aux besoins différents reçoivent des offres différentes."),
-    mc("positioning", "hard", "Situation : tous vos concurrents acceptent MoMo, livrent et ont une page Facebook. Vous faites aussi les trois. Qu'est-ce qui fera que les clients vous choisissent ?", ["Accepter MoMo", "Un vrai point de différence qui compte pour eux, comme la livraison le jour même avec garantie", "Avoir une page Facebook", "Une qualité plus basse"], 1, "Les points de parité sont nécessaires ; les points de différence font gagner."),
-    mc("research", "medium", "Situation : vous voulez savoir à quelle fréquence les commerçants du marché se réapprovisionnent et comment ils paient. Beaucoup ne peuvent pas remplir de formulaire en ligne. Quelle est la meilleure méthode ?", ["Un questionnaire par e-mail", "De courts entretiens en personne et de l'observation au marché", "Un sondage LinkedIn", "Un long formulaire en ligne"], 1, "Choisissez une méthode adaptée aux personnes étudiées."),
+    scn("research", "hard", "85 % des personnes de votre sondage WhatsApp disent qu'elles achèteraient votre nouveau jus, mais seules 10 bouteilles sur 200 se vendent pendant la semaine test.", "Quelle est la meilleure conclusion ?", ["Le sondage a raison ; attendre plus longtemps", "Se fier au comportement d'achat et chercher pourquoi les gens n'ont pas acheté (prix, goût, lieu)", "Arrêter toute étude", "Réinterroger les mêmes personnes"], 1, "Le comportement réel l'emporte sur les intentions déclarées."),
+    scn("segmentation", "hard", "un quartier compte 10 000 ménages. 20 % ont besoin de soutien scolaire et 40 % d'entre eux peuvent payer 20 000 FCFA par mois pendant 9 mois. Vous pensez en gagner 5 %.", "Quel est votre objectif annuel réaliste ?", ["7 200 000 FCFA", "144 000 000 FCFA", "720 000 FCFA", "36 000 000 FCFA"], 0, "Marché : 10 000 × 20 % × 40 % = 800 ménages × 20 000 × 9 = 144 000 000 FCFA par an ; 5 % donnent 7 200 000 FCFA."),
+    scn("segmentation", "medium", "une banque veut toucher à la fois des étudiants et des petits commerçants. Leurs besoins et leurs canaux sont très différents.", "Quelle est la meilleure stratégie ?", ["Un seul message pour tous", "Différenciée : une offre étudiants et une offre commerçants, avec des canaux différents", "Ignorer les commerçants", "Se concentrer pour toujours sur les étudiants seulement"], 1, "Des segments aux besoins différents reçoivent des offres différentes."),
+    scn("positioning", "hard", "tous vos concurrents acceptent MoMo, livrent et ont une page Facebook. Vous faites aussi les trois.", "Qu'est-ce qui fera que les clients vous choisissent ?", ["Accepter MoMo", "Un vrai point de différence qui compte pour eux, comme la livraison le jour même avec garantie", "Avoir une page Facebook", "Une qualité plus basse"], 1, "Les points de parité sont nécessaires ; les points de différence font gagner."),
+    scn("research", "medium", "vous voulez savoir à quelle fréquence les commerçants du marché se réapprovisionnent et comment ils paient. Beaucoup ne peuvent pas remplir de formulaire en ligne.", "Quelle est la meilleure méthode ?", ["Un questionnaire par e-mail", "De courts entretiens en personne et de l'observation au marché", "Un sondage LinkedIn", "Un long formulaire en ligne"], 1, "Choisissez une méthode adaptée aux personnes étudiées."),
   ],
-});
+};

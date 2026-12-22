@@ -1,7 +1,8 @@
-import { check, mc, ms, num, ord, text, tf, tip } from "../lib/program-helpers.mjs";
-import { balance } from "./balance.mjs";
+import { check, forLanguage, mc, ms, num, ord, text, tip } from "../../lib/program-helpers.mjs";
 
-export default balance({
+const { tf, scenarioCheck, scn } = forLanguage("en");
+
+export default {
   order: 8,
   id: "marketing-ads-email-analytics-ecommerce",
   title: "Paid Ads, Email and SMS, Analytics and E-commerce",
@@ -60,7 +61,7 @@ export default balance({
             `),
             tip("Boosting a post is the quickest way to start, but Ads Manager gives you more control over objectives, audiences and placements."),
             check("Customers mostly buy by chatting. Which ad objective often fits best?", ["Awareness only", "Messages (click-to-WhatsApp)", "Video views only", "Page likes"], 1, "A messages objective brings people straight into the sales conversation."),
-            check("Scenario: Your customers decide in WhatsApp chats. You have 30,000 FCFA for a Facebook campaign. Which objective is best?", ["Page likes","Messages (click-to-WhatsApp)","Video views","Reach in another country"], 1, "Optimise for the action that leads to sales."),
+            scenarioCheck("Your customers decide in WhatsApp chats. You have 30,000 FCFA for a Facebook campaign.", "Which objective is best?", ["Page likes","Messages (click-to-WhatsApp)","Video views","Reach in another country"], 1, "Optimise for the action that leads to sales."),
           ],
         },
         {
@@ -95,7 +96,7 @@ export default balance({
             `),
             tip("Compare CPA with your profit per order. If an order earns you 3,000 FCFA and costs 4,000 FCFA in ads, the campaign loses money unless customers buy again."),
             check("Spend 30,000 FCFA, 600 clicks. What is the CPC?", ["50 FCFA", "500 FCFA", "20 FCFA", "18,000 FCFA"], 0, "CPC = 30,000 ÷ 600 = 50 FCFA."),
-            check("Scenario: Ad A: 40,000 FCFA, 20 orders. Ad B: 40,000 FCFA, 50 orders. Profit per order is 1,500 FCFA. What is the best decision?", ["Keep both equally","Move budget to B (CPA 800 FCFA); stop or fix A (CPA 2,000 FCFA, a loss per order)","Keep A for its nice picture","Stop all ads"], 1, "Judge ads by cost per result against profit."),
+            scenarioCheck("Ad A: 40,000 FCFA, 20 orders. Ad B: 40,000 FCFA, 50 orders. Profit per order is 1,500 FCFA.", "What is the best decision?", ["Keep both equally","Move budget to B (CPA 800 FCFA); stop or fix A (CPA 2,000 FCFA, a loss per order)","Keep A for its nice picture","Stop all ads"], 1, "Judge ads by cost per result against profit."),
           ],
         },
       ],
@@ -132,7 +133,7 @@ export default balance({
             `),
             tip("Send a test to yourself on a phone before every campaign: check links, images and spelling in both languages."),
             check("Which is the best way to build an email list?", ["Buy a list of 10,000 addresses", "A sign-up form with clear consent about what people will receive", "Copy addresses from business cards without asking", "Scrape websites"], 1, "Permission-based lists perform better and respect people."),
-            check("Scenario: You bought a list of 5,000 emails. Half bounce and many mark you as spam. What is the best way forward?", ["Buy a bigger list","Stop using it; build a permission list with a sign-up form and a welcome email","Send more often","Remove the unsubscribe link"], 1, "Permission lists perform and respect people."),
+            scenarioCheck("You bought a list of 5,000 emails. Half bounce and many mark you as spam.", "What is the best way forward?", ["Buy a bigger list","Stop using it; build a permission list with a sign-up form and a welcome email","Send more often","Remove the unsubscribe link"], 1, "Permission lists perform and respect people."),
           ],
         },
         {
@@ -159,7 +160,7 @@ export default balance({
             `),
             tip("Track SMS results with a short, specific link or a code customers mention when ordering."),
             check("Why is SMS useful for rural or older audiences?", ["It needs a smartphone and data", "It works on every phone without internet", "It is always free", "It allows long videos"], 1, "SMS reaches basic phones without data."),
-            check("Scenario: You need to remind 800 learners in rural areas about an exam date. Many have basic phones. What is the best channel?", ["Email","SMS to those who agreed, short, with an opt-out","TikTok","A website banner"], 1, "SMS reaches basic phones without data."),
+            scenarioCheck("You need to remind 800 learners in rural areas about an exam date. Many have basic phones.", "What is the best channel?", ["Email","SMS to those who agreed, short, with an opt-out","TikTok","A website banner"], 1, "SMS reaches basic phones without data."),
           ],
         },
       ],
@@ -203,7 +204,7 @@ export default balance({
             `),
             tip("Name campaigns consistently (lower case, no spaces): you will thank yourself when you compare months."),
             check("Which UTM parameter tells you the type of channel, such as paid, email or sms?", ["utm_source", "utm_medium", "utm_campaign", "utm_content"], 1, "utm_medium is the channel type."),
-            check("Scenario: You run flyers, Facebook ads and an email at the same time and can't tell which brings visitors. What is the best fix?", ["Guess","Use UTM links for each channel and QR codes on flyers","Stop all three","Use the same link everywhere"], 1, "UTM links show where visitors come from."),
+            scenarioCheck("You run flyers, Facebook ads and an email at the same time and can't tell which brings visitors.", "What is the best fix?", ["Guess","Use UTM links for each channel and QR codes on flyers","Stop all three","Use the same link everywhere"], 1, "UTM links show where visitors come from."),
           ],
         },
         {
@@ -232,7 +233,7 @@ export default balance({
             `),
             tip("Start with social commerce and payment on delivery; add a full online shop when order volume justifies it."),
             check("Which builds trust on an online shop?", ["No return policy", "Clear FCFA prices, delivery times, a return policy and contact details", "Stock photos of products you don't sell", "Hidden delivery fees"], 1, "Transparency reduces the buyer's risk."),
-            check("Scenario: Many visitors add to cart on your shop but few pay. Checkout only accepts international cards. What is the best change?", ["Remove the cart","Add MoMo and Orange Money through an aggregator, and payment on delivery where possible","Raise prices","Hide delivery fees"], 1, "Offer the payment methods customers use."),
+            scenarioCheck("Many visitors add to cart on your shop but few pay. Checkout only accepts international cards.", "What is the best change?", ["Remove the cart","Add MoMo and Orange Money through an aggregator, and payment on delivery where possible","Raise prices","Hide delivery fees"], 1, "Offer the payment methods customers use."),
           ],
         },
       ],
@@ -264,10 +265,10 @@ export default balance({
     ms("analytics-ecommerce", "medium", "Which build trust on an online shop? Select all that apply.", ["A return and refund policy", "Clear delivery zones and times", "Contact details", "Hidden fees added after payment"], [0, 1, 2], "Hidden fees destroy trust."),
     tf("analytics-ecommerce", "medium", "You should show the total price including delivery before the customer pays.", true, "Showing the full total is honest and reduces disputes."),
     mc("analytics-ecommerce", "hard", "Your funnel: 2,000 visits, 800 product views, 100 WhatsApp clicks, 60 orders. Which step has the lowest conversion rate?", ["Visits to product views", "Product views to WhatsApp clicks", "WhatsApp clicks to orders", "All steps are equal"], 1, "Visits to views 40%, views to clicks 12.5%, clicks to orders 60%: views to clicks is the weakest step."),
-    mc("ads", "hard", "Scenario: A campaign spent 80,000 FCFA and brought 40 orders of 10,000 FCFA at a 30% gross margin. Is it profitable on the first sale?", ["Yes: 400,000 FCFA in sales","Yes: gross profit 120,000 FCFA is more than 80,000 FCFA spent","No: it lost money","It cannot be known"], 1, "40 × 10,000 × 30% = 120,000 FCFA gross profit > 80,000 FCFA."),
-    mc("ads", "medium", "Scenario: You want to know whether a photo or a video ad works better. What is the best test?", ["Run the photo in May and the video in July","Run both at the same time with similar budgets and the same audience","Change the audience and the creative together","Ask a friend"], 1, "A/B tests change one thing and run together."),
-    mc("email-sms", "hard", "Scenario: Your SMS reads: \"Grand promotion!!! Visit us\" with no sender name, sent at 11 p.m. Results are poor and people complain. What is the best rewrite?", ["Send it again at 2 a.m.","Sender name, a specific offer and date, a short link and an opt-out, sent in the daytime","Make it 500 characters","Remove the opt-out"], 1, "Clear, consented, timely SMS work better."),
-    mc("analytics-ecommerce", "hard", "Scenario: 3,000 visits, 1,200 product views, 600 WhatsApp clicks, 60 orders. Which step should you improve first?", ["Visits to views (40%)","Views to clicks (50%)","Clicks to orders (10%)","None"], 2, "Clicks to orders is the weakest step: improve replies, prices or trust in the chat."),
-    mc("analytics-ecommerce", "medium", "Scenario: A customer abroad wants to pay online for delivery to her family in Bamenda. What should your shop offer?", ["Only cash on delivery","International payment options and clear delivery to Bamenda, with the total shown before payment","Nothing","Bank transfer with hidden fees"], 1, "Serve diaspora buyers with suitable payment and clear totals."),
+    scn("ads", "hard", "A campaign spent 80,000 FCFA and brought 40 orders of 10,000 FCFA at a 30% gross margin.", "Is it profitable on the first sale?", ["Yes: 400,000 FCFA in sales","Yes: gross profit 120,000 FCFA is more than 80,000 FCFA spent","No: it lost money","It cannot be known"], 1, "40 × 10,000 × 30% = 120,000 FCFA gross profit > 80,000 FCFA."),
+    scn("ads", "medium", "You want to know whether a photo or a video ad works better.", "What is the best test?", ["Run the photo in May and the video in July","Run both at the same time with similar budgets and the same audience","Change the audience and the creative together","Ask a friend"], 1, "A/B tests change one thing and run together."),
+    scn("email-sms", "hard", "Your SMS reads: \"Grand promotion!!! Visit us\" with no sender name, sent at 11 p.m. Results are poor and people complain.", "What is the best rewrite?", ["Send it again at 2 a.m.","Sender name, a specific offer and date, a short link and an opt-out, sent in the daytime","Make it 500 characters","Remove the opt-out"], 1, "Clear, consented, timely SMS work better."),
+    scn("analytics-ecommerce", "hard", "3,000 visits, 1,200 product views, 600 WhatsApp clicks, 60 orders.", "Which step should you improve first?", ["Visits to views (40%)","Views to clicks (50%)","Clicks to orders (10%)","None"], 2, "Clicks to orders is the weakest step: improve replies, prices or trust in the chat."),
+    scn("analytics-ecommerce", "medium", "A customer abroad wants to pay online for delivery to her family in Bamenda.", "What should your shop offer?", ["Only cash on delivery","International payment options and clear delivery to Bamenda, with the total shown before payment","Nothing","Bank transfer with hidden fees"], 1, "Serve diaspora buyers with suitable payment and clear totals."),
   ],
-});
+};

@@ -1,7 +1,8 @@
-import { check, mc, ms, num, ord, text, tf, tip } from "../../lib/program-helpers.mjs";
-import { balance } from "../balance.mjs";
+import { check, forLanguage, mc, ms, num, ord, text, tip } from "../../lib/program-helpers.mjs";
 
-export default balance({
+const { tf, scenarioCheck, scn } = forLanguage("fr");
+
+export default {
   order: 9,
   id: "marketing-plans-budgets-roi",
   title: "Stratégie marketing, plans, budgets et retour sur investissement",
@@ -62,7 +63,7 @@ export default balance({
             `),
             tip("Un SWOT n'est utile que s'il se termine par des décisions. Écrivez trois actions en dessous."),
             check("Un centre de soutien scolaire de Douala ouvre le même programme à Yaoundé. Quelle stratégie d'Ansoff est-ce ?", ["Pénétration du marché", "Développement de marché", "Développement de produits", "Diversification"], 1, "Produit existant, nouveau marché : développement de marché."),
-            check("Situation : votre centre de Douala est fort en enseignement et faible en présence en ligne ; un nouveau concurrent fait beaucoup de publicité sur TikTok. Quelle action SWOT est la meilleure ?", ["Ignorer TikTok", "Corriger la faiblesse que la menace exploite : créer une présence simple sur TikTok et WhatsApp qui montre vos résultats d'enseignement", "Baisser les prix de moitié", "Fermer le centre"], 1, "F–M : corrigez la faiblesse que la menace exploiterait, en vous appuyant sur votre force."),
+            scenarioCheck("votre centre de Douala est fort en enseignement et faible en présence en ligne ; un nouveau concurrent fait beaucoup de publicité sur TikTok.", "Quelle action SWOT est la meilleure ?", ["Ignorer TikTok", "Corriger la faiblesse que la menace exploite : créer une présence simple sur TikTok et WhatsApp qui montre vos résultats d'enseignement", "Baisser les prix de moitié", "Fermer le centre"], 1, "F–M : corrigez la faiblesse que la menace exploiterait, en vous appuyant sur votre force."),
           ],
         },
         {
@@ -95,7 +96,7 @@ export default balance({
             `),
             tip("Un plan est un document vivant : revoyez-le chaque mois et changez les actions qui ne marchent pas, pas les objectifs à la première difficulté."),
             check("Quel objectif est SMART ?", ["Être la meilleure marque du Cameroun", "Avoir plus d'abonnés bientôt", "Atteindre 500 commandes payées à Yaoundé d'ici le 31 mars avec un CPA inférieur à 2 000 FCFA", "Améliorer le marketing"], 2, "Il est précis, mesurable, daté et vérifiable."),
-            check("Situation : l'objectif de votre plan est « grandir beaucoup sur les réseaux sociaux ». Le responsable le refuse. Quelle est la meilleure réécriture ?", ["« Devenir célèbre »", "« Obtenir 400 commandes payées via les réseaux sociaux à Douala d'ici le 31 mai, avec un CPA inférieur à 2 500 FCFA »", "« Publier tous les jours »", "« Grandir plus vite que les autres »"], 1, "SMART : spécifique, mesurable, atteignable, pertinent, daté."),
+            scenarioCheck("l'objectif de votre plan est « grandir beaucoup sur les réseaux sociaux ». Le responsable le refuse.", "Quelle est la meilleure réécriture ?", ["« Devenir célèbre »", "« Obtenir 400 commandes payées via les réseaux sociaux à Douala d'ici le 31 mai, avec un CPA inférieur à 2 500 FCFA »", "« Publier tous les jours »", "« Grandir plus vite que les autres »"], 1, "SMART : spécifique, mesurable, atteignable, pertinent, daté."),
           ],
         },
       ],
@@ -129,7 +130,7 @@ export default balance({
             `),
             tip("Toutes les deux semaines, déplacez de l'argent des canaux au coût par résultat le plus élevé vers ceux au coût le plus bas."),
             check("Quelle méthode budgétaire part des objectifs et des tâches nécessaires pour les atteindre ?", ["Pourcentage des ventes", "Alignement sur la concurrence", "Selon les moyens", "Objectifs et tâches"], 3, "La méthode objectifs et tâches chiffre le travail nécessaire pour chaque objectif."),
-            check("Situation : vous avez 1 000 000 FCFA pour 3 mois et aucune donnée encore sur le canal qui marche. Quelle est la meilleure répartition ?", ["Tout sur un seul canal", "Répartir sur 3 ou 4 canaux, garder une réserve de 10 à 15 %, et déplacer l'argent vers le meilleur CAC toutes les deux semaines", "Tout dépenser la première semaine", "Tout garder en réserve"], 1, "Testez, mesurez, puis soutenez ce qui marche."),
+            scenarioCheck("vous avez 1 000 000 FCFA pour 3 mois et aucune donnée encore sur le canal qui marche.", "Quelle est la meilleure répartition ?", ["Tout sur un seul canal", "Répartir sur 3 ou 4 canaux, garder une réserve de 10 à 15 %, et déplacer l'argent vers le meilleur CAC toutes les deux semaines", "Tout dépenser la première semaine", "Tout garder en réserve"], 1, "Testez, mesurez, puis soutenez ce qui marche."),
           ],
         },
         {
@@ -164,7 +165,7 @@ export default balance({
             `),
             tip("Calculez toujours le ROI sur la marge, pas sur les ventes."),
             check("Dépense de 300 000 FCFA, 100 nouveaux clients. Quel est le CAC ?", ["300 FCFA", "3 000 FCFA", "30 000 FCFA", "3 000 000 FCFA"], 1, "CAC = 300 000 ÷ 100 = 3 000 FCFA."),
-            check("Situation : canal A : CAC 2 000 FCFA, les clients achètent une fois (CLV 1 500 FCFA). Canal B : CAC 4 000 FCFA, les clients restent (CLV 16 000 FCFA). Quel est le meilleur investissement ?", ["A : il est moins cher", "B : le ratio CLV/CAC est de 4 pour 1, alors que A perd de l'argent", "Les deux se valent", "Aucun"], 1, "Comparez la valeur au coût, pas seulement le coût."),
+            scenarioCheck("canal A : CAC 2 000 FCFA, les clients achètent une fois (CLV 1 500 FCFA). Canal B : CAC 4 000 FCFA, les clients restent (CLV 16 000 FCFA).", "Quel est le meilleur investissement ?", ["A : il est moins cher", "B : le ratio CLV/CAC est de 4 pour 1, alors que A perd de l'argent", "Les deux se valent", "Aucun"], 1, "Comparez la valeur au coût, pas seulement le coût."),
           ],
         },
       ],
@@ -205,7 +206,7 @@ export default balance({
             `),
             tip("Avant une campagne, demandez-vous : serais-je à l'aise si un client, un journaliste et un régulateur lisaient tous les messages que nous envoyons ?"),
             check("Quelle est une bonne pratique pour les données personnelles d'une liste marketing ?", ["Acheter des numéros à une autre entreprise", "Obtenir un accord clair, recueillir seulement le nécessaire, protéger les données et permettre de se désinscrire", "Ajouter tout votre répertoire à une liste de diffusion", "Garder les données pour toujours sans le dire à personne"], 1, "Accord, minimisation, sécurité et désinscription sont des principes de base."),
-            check("Situation : un collègue propose la publicité « Emploi garanti après notre formation » pour augmenter les inscriptions, mais le centre ne peut pas garantir d'emploi. Quelle est la meilleure décision ?", ["L'utiliser : ça marche", "Refuser ; dire ce qui est vrai, par exemple « accompagnement dans la recherche d'emploi et entraînement aux entretiens »", "L'utiliser en petits caractères", "L'utiliser seulement en anglais"], 1, "Les affirmations trompeuses trahissent la confiance des consommateurs et les principes de leur protection."),
+            scenarioCheck("un collègue propose la publicité « Emploi garanti après notre formation » pour augmenter les inscriptions, mais le centre ne peut pas garantir d'emploi.", "Quelle est la meilleure décision ?", ["L'utiliser : ça marche", "Refuser ; dire ce qui est vrai, par exemple « accompagnement dans la recherche d'emploi et entraînement aux entretiens »", "L'utiliser en petits caractères", "L'utiliser seulement en anglais"], 1, "Les affirmations trompeuses trahissent la confiance des consommateurs et les principes de leur protection."),
           ],
         },
         {
@@ -248,7 +249,7 @@ export default balance({
             `),
             tip("Dans votre propre plan, écrivez les hypothèses à côté de chaque chiffre pour pouvoir les vérifier quand les vrais résultats arrivent."),
             check("Dans le cas, le budget est de 1 500 000 FCFA pour 300 apprenants. Quel est le CAC visé ?", ["500 FCFA", "5 000 FCFA", "50 000 FCFA", "300 FCFA"], 1, "1 500 000 ÷ 300 = 5 000 FCFA."),
-            check("Situation : à la 4e semaine du cas, la prospection amène des apprenants à 3 500 FCFA chacun et TikTok à 9 000 FCFA, mais les apprenants venus de TikTok paient plus souvent les trois versements. Quelle est la meilleure prochaine étape ?", ["Tout mettre aveuglément sur la prospection", "Comparer le coût par apprenant qui paie en totalité, puis mettre la réserve sur le meilleur canal", "Arrêter de mesurer", "Couper les deux"], 1, "Jugez sur le résultat qui compte : les apprenants qui paient tout."),
+            scenarioCheck("à la 4e semaine du cas, la prospection amène des apprenants à 3 500 FCFA chacun et TikTok à 9 000 FCFA, mais les apprenants venus de TikTok paient plus souvent les trois versements.", "Quelle est la meilleure prochaine étape ?", ["Tout mettre aveuglément sur la prospection", "Comparer le coût par apprenant qui paie en totalité, puis mettre la réserve sur le meilleur canal", "Arrêter de mesurer", "Couper les deux"], 1, "Jugez sur le résultat qui compte : les apprenants qui paient tout."),
           ],
         },
       ],
@@ -280,10 +281,10 @@ export default balance({
     mc("ethics-law", "medium", "Dans le cas final, pourquoi le prix de la formation est-il présenté « dès 25 000 FCFA par mois » ?", ["Pour cacher le total", "Parce qu'il est payé en trois versements sur un total de 75 000 FCFA, ce qui le rend accessible à plus d'apprenants", "Parce que le prix change chaque jour", "C'est une erreur"], 1, "75 000 FCFA en trois versements font 25 000 FCFA par mois ; le total doit quand même être clairement indiqué."),
     num("ethics-law", "hard", "Dans le cas final, 300 apprenants apportent chacun 30 000 FCFA de marge brute et la campagne coûte 1 500 000 FCFA. Quel est le ROI en pourcentage ?", 500, 0.5, "Marge brute 9 000 000 ; ROI = (9 000 000 − 1 500 000) ÷ 1 500 000 × 100 = 500 %."),
     mc("ethics-law", "hard", "À la 4e semaine de la campagne du cas final, la prospection a un CAC de 3 500 FCFA et TikTok de 9 000 FCFA. Que doit faire l'équipe de la réserve ?", ["La mettre sur TikTok", "La déplacer vers la prospection, le canal au CAC le plus bas, en vérifiant la qualité", "Ne plus jamais rien dépenser", "La partager à parts égales sans regarder"], 1, "Soutenez le canal au coût par résultat le plus bas."),
-    mc("strategy", "hard", "Situation : une boulangerie à succès de Douala hésite entre (a) une deuxième boutique à Yaoundé et (b) une activité d'application de mobile money. Laquelle est la moins risquée selon Ansoff, et pourquoi ?", ["(b) : nouveaux marchés et nouveaux produits sont plus sûrs", "(a) : le développement de marché utilise un produit existant, alors que (b) est une diversification", "Les deux se valent", "Aucune n'a de risque"], 1, "La diversification (nouveau produit, nouveau marché) est la plus risquée."),
-    mc("budget-roi", "hard", "Situation : une campagne de 250 000 FCFA apporte 1 500 000 FCFA de ventes avec une marge brute de 20 %. Quel est le ROI ?", ["500 %", "20 %", "-50 %", "100 %"], 1, "Marge brute 300 000 FCFA ; (300 000 − 250 000) ÷ 250 000 = 20 %."),
-    mc("budget-roi", "medium", "Situation : votre responsable juge une campagne uniquement sur le chiffre d'affaires : « Nous avons vendu 2 millions de FCFA ! » Que faut-il ajouter pour bien la juger ?", ["Rien", "La marge brute, le coût de la campagne, le ROI et le CAC", "Le nombre de mentions « J'aime »", "Les couleurs des publicités"], 1, "Le chiffre d'affaires seul surestime le succès."),
-    mc("ethics-law", "hard", "Situation : un partenaire vous propose 3 000 numéros de téléphone « recueillis lors d'événements » pour une campagne SMS. Vous ne savez pas si les gens ont donné leur accord. Que faites-vous ?", ["Les utiliser", "Ne pas les utiliser ; construire votre propre liste avec un accord clair et une désinscription facile", "En utiliser la moitié", "Les utiliser en cachant votre nom"], 1, "Sans accord, la liste trahit la confiance et les principes de protection des données."),
-    mc("ethics-law", "medium", "Situation : vous prévoyez une campagne e-mail vers des clients de la diaspora en France. Quelles règles devez-vous vérifier ?", ["Seulement les règles camerounaises", "Les règles camerounaises et le RGPD de l'Union européenne, plus les politiques de la plateforme d'e-mail", "Aucune", "Seulement les couleurs de la plateforme"], 1, "Les règles du lieu où se trouve le public peuvent aussi s'appliquer."),
+    scn("strategy", "hard", "une boulangerie à succès de Douala hésite entre (a) une deuxième boutique à Yaoundé et (b) une activité d'application de mobile money.", "Laquelle est la moins risquée selon Ansoff, et pourquoi ?", ["(b) : nouveaux marchés et nouveaux produits sont plus sûrs", "(a) : le développement de marché utilise un produit existant, alors que (b) est une diversification", "Les deux se valent", "Aucune n'a de risque"], 1, "La diversification (nouveau produit, nouveau marché) est la plus risquée."),
+    scn("budget-roi", "hard", "une campagne de 250 000 FCFA apporte 1 500 000 FCFA de ventes avec une marge brute de 20 %.", "Quel est le ROI ?", ["500 %", "20 %", "-50 %", "100 %"], 1, "Marge brute 300 000 FCFA ; (300 000 − 250 000) ÷ 250 000 = 20 %."),
+    scn("budget-roi", "medium", "votre responsable juge une campagne uniquement sur le chiffre d'affaires : « Nous avons vendu 2 millions de FCFA ! »", "Que faut-il ajouter pour bien la juger ?", ["Rien", "La marge brute, le coût de la campagne, le ROI et le CAC", "Le nombre de mentions « J'aime »", "Les couleurs des publicités"], 1, "Le chiffre d'affaires seul surestime le succès."),
+    scn("ethics-law", "hard", "un partenaire vous propose 3 000 numéros de téléphone « recueillis lors d'événements » pour une campagne SMS. Vous ne savez pas si les gens ont donné leur accord.", "Que faites-vous ?", ["Les utiliser", "Ne pas les utiliser ; construire votre propre liste avec un accord clair et une désinscription facile", "En utiliser la moitié", "Les utiliser en cachant votre nom"], 1, "Sans accord, la liste trahit la confiance et les principes de protection des données."),
+    scn("ethics-law", "medium", "vous prévoyez une campagne e-mail vers des clients de la diaspora en France.", "Quelles règles devez-vous vérifier ?", ["Seulement les règles camerounaises", "Les règles camerounaises et le RGPD de l'Union européenne, plus les politiques de la plateforme d'e-mail", "Aucune", "Seulement les couleurs de la plateforme"], 1, "Les règles du lieu où se trouve le public peuvent aussi s'appliquer."),
   ],
-});
+};

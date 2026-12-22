@@ -1,7 +1,8 @@
-import { check, mc, ms, num, ord, text, tf, tip } from "../lib/program-helpers.mjs";
-import { balance } from "./balance.mjs";
+import { check, forLanguage, mc, ms, num, ord, text, tip } from "../../lib/program-helpers.mjs";
 
-export default balance({
+const { tf, scenarioCheck, scn } = forLanguage("en");
+
+export default {
   order: 9,
   id: "marketing-plans-budgets-roi",
   title: "Marketing Strategy, Plans, Budgets and ROI",
@@ -62,7 +63,7 @@ export default balance({
             `),
             tip("A SWOT is only useful if it ends with decisions. Write three actions under it."),
             check("A Douala tutoring centre opens the same programme in Yaoundé. Which Ansoff strategy is this?", ["Market penetration", "Market development", "Product development", "Diversification"], 1, "Existing product, new market: market development."),
-            check("Scenario: Your Douala centre is strong in teaching, weak in online presence; a new competitor is advertising heavily on TikTok. Which SWOT action is best?", ["Ignore TikTok","Fix the weakness the threat exploits: build a simple TikTok and WhatsApp presence showing your teaching results","Cut prices by half","Close the centre"], 1, "W–T: fix the weakness the threat would exploit, using your strength."),
+            scenarioCheck("Your Douala centre is strong in teaching, weak in online presence; a new competitor is advertising heavily on TikTok.", "Which SWOT action is best?", ["Ignore TikTok","Fix the weakness the threat exploits: build a simple TikTok and WhatsApp presence showing your teaching results","Cut prices by half","Close the centre"], 1, "W–T: fix the weakness the threat would exploit, using your strength."),
           ],
         },
         {
@@ -95,7 +96,7 @@ export default balance({
             `),
             tip("A plan is a living document: review it every month and change tactics that are not working, not the goals at the first difficulty."),
             check("Which goal is SMART?", ["Be the best brand in Cameroon", "Get more followers soon", "Reach 500 paid orders in Yaoundé by 31 March at a CPA under 2,000 FCFA", "Improve marketing"], 2, "It is specific, measurable, time-bound and realistic to check."),
-            check("Scenario: Your plan's goal is \"grow a lot on social media\". The manager rejects it. What is the best rewrite?", ["\"Be famous\"","\"Get 400 paid orders from social media in Douala by 31 May, at a CPA under 2,500 FCFA\"","\"Post every day\"","\"Grow faster than others\""], 1, "SMART: specific, measurable, achievable, relevant, time-bound."),
+            scenarioCheck("Your plan's goal is \"grow a lot on social media\". The manager rejects it.", "What is the best rewrite?", ["\"Be famous\"","\"Get 400 paid orders from social media in Douala by 31 May, at a CPA under 2,500 FCFA\"","\"Post every day\"","\"Grow faster than others\""], 1, "SMART: specific, measurable, achievable, relevant, time-bound."),
           ],
         },
       ],
@@ -129,7 +130,7 @@ export default balance({
             `),
             tip("Move money every two weeks from the channels with the highest cost per result to those with the lowest."),
             check("Which budget method starts from goals and the tasks needed to reach them?", ["Percentage of sales", "Competitive parity", "Affordable", "Objective and task"], 3, "Objective and task costs the work needed for each goal."),
-            check("Scenario: You have 1,000,000 FCFA for 3 months and no data yet on which channel works. What is the best allocation?", ["All on one channel","Spread across 3–4 channels, keep a 10–15% reserve, and move money to the best CAC every two weeks","Spend it all in week 1","Keep it all in reserve"], 1, "Test, measure, then back what works."),
+            scenarioCheck("You have 1,000,000 FCFA for 3 months and no data yet on which channel works.", "What is the best allocation?", ["All on one channel","Spread across 3–4 channels, keep a 10–15% reserve, and move money to the best CAC every two weeks","Spend it all in week 1","Keep it all in reserve"], 1, "Test, measure, then back what works."),
           ],
         },
         {
@@ -164,7 +165,7 @@ export default balance({
             `),
             tip("Always calculate ROI on profit, not on sales."),
             check("Spend 300,000 FCFA, 100 new customers. What is the CAC?", ["300 FCFA", "3,000 FCFA", "30,000 FCFA", "3,000,000 FCFA"], 1, "CAC = 300,000 ÷ 100 = 3,000 FCFA."),
-            check("Scenario: Channel A: CAC 2,000 FCFA, customers buy once (CLV 1,500 FCFA). Channel B: CAC 4,000 FCFA, customers stay (CLV 16,000 FCFA). Which is the better investment?", ["A: it's cheaper","B: CLV/CAC is 4:1, while A loses money","Both equal","Neither"], 1, "Compare value with cost, not cost alone."),
+            scenarioCheck("Channel A: CAC 2,000 FCFA, customers buy once (CLV 1,500 FCFA). Channel B: CAC 4,000 FCFA, customers stay (CLV 16,000 FCFA).", "Which is the better investment?", ["A: it's cheaper","B: CLV/CAC is 4:1, while A loses money","Both equal","Neither"], 1, "Compare value with cost, not cost alone."),
           ],
         },
       ],
@@ -205,7 +206,7 @@ export default balance({
             `),
             tip("Before a campaign, ask: would I be comfortable if a customer, a journalist and a regulator all read every message we send?"),
             check("Which is good personal data practice for a marketing list?", ["Buy numbers from another company", "Get clear consent, collect only what you need, keep it secure and let people opt out", "Add everyone from your phone to a broadcast list", "Keep data forever without telling anyone"], 1, "Consent, minimisation, security and opt-out are core principles."),
-            check("Scenario: A colleague suggests the advert \"Guaranteed job after our course\" to boost sign-ups, but the centre cannot guarantee jobs. What is the best decision?", ["Use it: it works","Refuse; say what is true, such as \"job-search support and interview practice\"","Use it in small print","Use it only in English"], 1, "Misleading claims break consumer trust and protection principles."),
+            scenarioCheck("A colleague suggests the advert \"Guaranteed job after our course\" to boost sign-ups, but the centre cannot guarantee jobs.", "What is the best decision?", ["Use it: it works","Refuse; say what is true, such as \"job-search support and interview practice\"","Use it in small print","Use it only in English"], 1, "Misleading claims break consumer trust and protection principles."),
           ],
         },
         {
@@ -248,7 +249,7 @@ export default balance({
             `),
             tip("In your own plan, write the assumptions next to every number so you can check them as real results come in."),
             check("In the case, the budget is 1,500,000 FCFA for 300 learners. What is the target CAC?", ["500 FCFA", "5,000 FCFA", "50,000 FCFA", "300 FCFA"], 1, "1,500,000 ÷ 300 = 5,000 FCFA."),
-            check("Scenario: In week 4 of the capstone, outreach brings learners at 3,500 FCFA each and TikTok at 9,000 FCFA, but TikTok learners pay all instalments more often. What is the best next step?", ["Move everything to outreach blindly","Compare cost per learner who pays in full, then move the reserve to the best channel","Stop measuring","Cut both"], 1, "Judge by the result that matters: fully paying learners."),
+            scenarioCheck("In week 4 of the capstone, outreach brings learners at 3,500 FCFA each and TikTok at 9,000 FCFA, but TikTok learners pay all instalments more often.", "What is the best next step?", ["Move everything to outreach blindly","Compare cost per learner who pays in full, then move the reserve to the best channel","Stop measuring","Cut both"], 1, "Judge by the result that matters: fully paying learners."),
           ],
         },
       ],
@@ -280,10 +281,10 @@ export default balance({
     mc("ethics-law", "medium", "In the capstone case, why is the course price shown as \"from 25,000 FCFA a month\"?", ["To hide the total", "Because it is paid in three instalments of a 75,000 FCFA total, which makes it affordable to more learners", "Because the price changes daily", "It is a mistake"], 1, "75,000 FCFA in three instalments is 25,000 FCFA a month; the total must still be shown clearly."),
     num("ethics-law", "hard", "In the capstone, 300 learners each bring 30,000 FCFA of gross profit and the campaign costs 1,500,000 FCFA. What is the ROI in percent?", 500, 0.5, "Gross profit 9,000,000; ROI = (9,000,000 − 1,500,000) ÷ 1,500,000 × 100 = 500%."),
     mc("ethics-law", "hard", "After week 4 of the capstone campaign, outreach has a CAC of 3,500 FCFA and TikTok 9,000 FCFA. What should the team do with the reserve?", ["Put it into TikTok", "Move it to outreach, the channel with the lowest CAC, while checking quality", "Spend nothing ever again", "Split it equally without looking"], 1, "Back the channel with the lowest cost per result."),
-    mc("strategy", "hard", "Scenario: A successful Douala bakery considers (a) a second shop in Yaoundé, or (b) a mobile-money app business. Which is lower risk under Ansoff, and why?", ["(b): new markets and products are safer","(a): market development uses an existing product, while (b) is diversification","Both are equal","Neither has risk"], 1, "Diversification (new product, new market) is the riskiest."),
-    mc("budget-roi", "hard", "Scenario: A 250,000 FCFA campaign brings 1,500,000 FCFA in sales at a 20% gross margin. What is the ROI?", ["500%","20%","-50%","100%"], 1, "Gross profit 300,000 FCFA; (300,000 − 250,000) ÷ 250,000 = 20%."),
-    mc("budget-roi", "medium", "Scenario: Your manager judges a campaign by revenue only: \"We sold 2 million FCFA!\" What should you add to judge it properly?", ["Nothing","Gross profit, campaign cost, ROI and CAC","The number of likes","The ad colours"], 1, "Revenue alone overstates success."),
-    mc("ethics-law", "hard", "Scenario: A partner offers you 3,000 phone numbers \"collected at events\" for an SMS campaign. You don't know if people agreed. What should you do?", ["Use them","Don't use them; build your own list with clear consent and an easy opt-out","Use half","Use them but hide your name"], 1, "Without consent, the list breaks trust and data protection principles."),
-    mc("ethics-law", "medium", "Scenario: You plan an email campaign to diaspora customers in France. Which rules should you check?", ["Only Cameroonian rules","Cameroonian rules and the EU's GDPR, plus the email platform's policies","None","Only the platform's colours"], 1, "Rules of the audience's location can apply too."),
+    scn("strategy", "hard", "A successful Douala bakery considers (a) a second shop in Yaoundé, or (b) a mobile-money app business.", "Which is lower risk under Ansoff, and why?", ["(b): new markets and products are safer","(a): market development uses an existing product, while (b) is diversification","Both are equal","Neither has risk"], 1, "Diversification (new product, new market) is the riskiest."),
+    scn("budget-roi", "hard", "A 250,000 FCFA campaign brings 1,500,000 FCFA in sales at a 20% gross margin.", "What is the ROI?", ["500%","20%","-50%","100%"], 1, "Gross profit 300,000 FCFA; (300,000 − 250,000) ÷ 250,000 = 20%."),
+    scn("budget-roi", "medium", "Your manager judges a campaign by revenue only: \"We sold 2 million FCFA!\"", "What should you add to judge it properly?", ["Nothing","Gross profit, campaign cost, ROI and CAC","The number of likes","The ad colours"], 1, "Revenue alone overstates success."),
+    scn("ethics-law", "hard", "A partner offers you 3,000 phone numbers \"collected at events\" for an SMS campaign. You don't know if people agreed.", "What should you do?", ["Use them","Don't use them; build your own list with clear consent and an easy opt-out","Use half","Use them but hide your name"], 1, "Without consent, the list breaks trust and data protection principles."),
+    scn("ethics-law", "medium", "You plan an email campaign to diaspora customers in France.", "Which rules should you check?", ["Only Cameroonian rules","Cameroonian rules and the EU's GDPR, plus the email platform's policies","None","Only the platform's colours"], 1, "Rules of the audience's location can apply too."),
   ],
-});
+};

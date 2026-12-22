@@ -1,7 +1,8 @@
-import { check, mc, ms, ord, text, tf, tip } from "../../lib/program-helpers.mjs";
-import { balance } from "../balance.mjs";
+import { check, forLanguage, mc, ms, ord, text, tip } from "../../lib/program-helpers.mjs";
 
-export default balance({
+const { tf, scenarioCheck, scn } = forLanguage("fr");
+
+export default {
   order: 3,
   id: "marketing-mix-product-branding",
   title: "Le marketing mix, les produits et la marque",
@@ -59,7 +60,7 @@ export default balance({
             `),
             tip("Écrivez votre déclaration de positionnement en haut de la page, puis vérifiez chaque P par rapport à elle."),
             check("Quel P couvre la possibilité pour un client de payer par Orange Money en plusieurs fois ?", ["Produit", "Prix", "Place (distribution)", "Promotion"], 1, "Les conditions et moyens de paiement font partie du prix."),
-            check("Situation : un nouveau savon « haut de gamme » est vendu 1 500 FCFA, mais dans de simples sachets plastique, à côté d'importations bon marché, sur une table au bord de la route. Les ventes sont faibles. Quelle est la meilleure correction ?", ["Baisser le prix à 300 FCFA", "Rendre le mix cohérent : un emballage de qualité et des boutiques choisies qui correspondent à un prix haut de gamme", "Faire plus de publicité à la radio", "Changer le nom"], 1, "Les P se contredisent ; alignez la distribution et l'emballage sur le prix haut de gamme."),
+            scenarioCheck("un nouveau savon « haut de gamme » est vendu 1 500 FCFA, mais dans de simples sachets plastique, à côté d'importations bon marché, sur une table au bord de la route. Les ventes sont faibles.", "Quelle est la meilleure correction ?", ["Baisser le prix à 300 FCFA", "Rendre le mix cohérent : un emballage de qualité et des boutiques choisies qui correspondent à un prix haut de gamme", "Faire plus de publicité à la radio", "Changer le nom"], 1, "Les P se contredisent ; alignez la distribution et l'emballage sur le prix haut de gamme."),
           ],
         },
         {
@@ -82,7 +83,7 @@ export default balance({
             `),
             tip("Les services étant variables, écrivez des normes de service simples : accueil, délai de réponse, propreté, quoi dire en cas de retard."),
             check("Des photos avant/après et une salle d'attente propre sont des exemples de quel P ?", ["Prix", "Preuves physiques", "Processus", "Place (distribution)"], 1, "Ce sont des preuves tangibles d'un service intangible."),
-            check("Situation : un salon de Yaoundé reçoit des plaintes : les résultats diffèrent selon la personne qui s'occupe de la cliente. Quelle est la meilleure première étape ?", ["Augmenter les prix", "Écrire des normes de service et former chaque coiffeuse à les appliquer", "Embaucher plus de coiffeuses", "Supprimer les plaintes"], 1, "Les services sont variables ; des normes et une formation réduisent les écarts."),
+            scenarioCheck("un salon de Yaoundé reçoit des plaintes : les résultats diffèrent selon la personne qui s'occupe de la cliente.", "Quelle est la meilleure première étape ?", ["Augmenter les prix", "Écrire des normes de service et former chaque coiffeuse à les appliquer", "Embaucher plus de coiffeuses", "Supprimer les plaintes"], 1, "Les services sont variables ; des normes et une formation réduisent les écarts."),
           ],
         },
       ],
@@ -115,7 +116,7 @@ export default balance({
             `),
             tip("Demandez-vous : qu'est-ce qui ferait qu'un client passe devant deux concurrents pour acheter chez vous ? C'est souvent dans le produit augmenté."),
             check("L'installation gratuite et une garantie d'un an sur un kit solaire font partie de quel niveau ?", ["Avantage de base", "Produit réel", "Produit augmenté", "Prix"], 2, "Les services en plus forment le produit augmenté."),
-            check("Situation : deux boutiques vendent le même téléphone à 50 000 FCFA. Vous voulez gagner sans baisser le prix. Quelle est la meilleure action ?", ["Baisser le prix quand même", "Ajouter des services au niveau augmenté : configuration, transfert des contacts, garantie de 3 mois", "Retirer la boîte", "Vendre seulement la nuit"], 1, "La concurrence se gagne souvent sur le produit augmenté."),
+            scenarioCheck("deux boutiques vendent le même téléphone à 50 000 FCFA. Vous voulez gagner sans baisser le prix.", "Quelle est la meilleure action ?", ["Baisser le prix quand même", "Ajouter des services au niveau augmenté : configuration, transfert des contacts, garantie de 3 mois", "Retirer la boîte", "Vendre seulement la nuit"], 1, "La concurrence se gagne souvent sur le produit augmenté."),
           ],
         },
         {
@@ -147,7 +148,7 @@ export default balance({
             `),
             tip("Un produit minimum viable (la version la plus simple que les clients paieront) permet d'apprendre vite avec peu d'argent."),
             check("Les ventes sont stables et au plus haut, et les concurrents sont nombreux. Quelle phase est-ce ?", ["Lancement", "Croissance", "Maturité", "Déclin"], 2, "Maturité : ventes élevées et stables, forte concurrence."),
-            check("Situation : les ventes de votre yaourt sont stables, les concurrents nombreux, et les clients fidèles continuent d'acheter. Quelle est la meilleure priorité ?", ["Lancer des campagnes de notoriété comme pour un nouveau produit", "Défendre la part : se différencier, récompenser la fidélité, trouver de nouveaux usages, maîtriser les coûts", "Retirer le produit immédiatement", "Doubler le prix"], 1, "Des ventes stables avec beaucoup de rivaux, c'est la maturité."),
+            scenarioCheck("les ventes de votre yaourt sont stables, les concurrents nombreux, et les clients fidèles continuent d'acheter.", "Quelle est la meilleure priorité ?", ["Lancer des campagnes de notoriété comme pour un nouveau produit", "Défendre la part : se différencier, récompenser la fidélité, trouver de nouveaux usages, maîtriser les coûts", "Retirer le produit immédiatement", "Doubler le prix"], 1, "Des ventes stables avec beaucoup de rivaux, c'est la maturité."),
           ],
         },
       ],
@@ -183,7 +184,7 @@ export default balance({
             `),
             tip("Avant de choisir un nom, cherchez-le sur Facebook, TikTok et WhatsApp Business pour voir si quelqu'un l'utilise déjà."),
             check("Quelle est la meilleure description d'une marque ?", ["Seulement le logo", "Le nom et l'identité, plus les attentes des clients envers l'offre", "Le compte bancaire de l'entreprise", "Le prix du produit"], 1, "Une marque, c'est l'identité plus la promesse attendue par les clients."),
-            check("Situation : vous avez choisi le nom « Kmer Glow » pour une crème. Avant d'imprimer 5 000 étiquettes, quelle est la meilleure vérification ?", ["Aucune : imprimer maintenant", "Chercher le nom sur les réseaux sociaux et à l'OAPI, et tester comment il sonne en français, en anglais et dans les langues locales", "Demander seulement à votre meilleur ami", "Agrandir le logo"], 1, "Vérifiez la disponibilité, le sens et la protection avant de dépenser en impression."),
+            scenarioCheck("vous avez choisi le nom « Kmer Glow » pour une crème.", "Avant d'imprimer 5 000 étiquettes, quelle est la meilleure vérification ?", ["Aucune : imprimer maintenant", "Chercher le nom sur les réseaux sociaux et à l'OAPI, et tester comment il sonne en français, en anglais et dans les langues locales", "Demander seulement à votre meilleur ami", "Agrandir le logo"], 1, "Vérifiez la disponibilité, le sens et la protection avant de dépenser en impression."),
           ],
         },
         {
@@ -210,7 +211,7 @@ export default balance({
             `),
             tip("Recueillez un court témoignage (texte ou note vocale) auprès de chaque client satisfait, et demandez clairement si vous pouvez le partager."),
             check("Qu'est-ce qui construit la confiance pour une jeune marque ?", ["Utiliser des photos de produits copiées sur un site étranger", "Des prix clairs, un numéro joignable et des promesses tenues", "Cacher l'adresse de la boutique", "Supprimer tous les commentaires négatifs sans répondre"], 1, "Honnêteté, disponibilité et promesses tenues construisent la confiance."),
-            check("Situation : une cliente publie que la photo de votre produit ne correspondait pas à ce qu'elle a reçu. D'autres regardent. Qu'est-ce qui protège le mieux la confiance ?", ["Supprimer sa publication", "S'excuser, proposer une solution et utiliser désormais de vraies photos", "Dire qu'elle ment", "L'ignorer"], 1, "L'honnêteté et la correction de la cause reconstruisent la confiance."),
+            scenarioCheck("une cliente publie que la photo de votre produit ne correspondait pas à ce qu'elle a reçu. D'autres regardent.", "Qu'est-ce qui protège le mieux la confiance ?", ["Supprimer sa publication", "S'excuser, proposer une solution et utiliser désormais de vraies photos", "Dire qu'elle ment", "L'ignorer"], 1, "L'honnêteté et la correction de la cause reconstruisent la confiance."),
           ],
         },
       ],
@@ -242,10 +243,10 @@ export default balance({
     mc("branding", "medium", "La meilleure façon de créer une marque bilingue est de…", ["Traduire mot à mot avec un outil gratuit et publier", "Garder une seule identité et écrire les deux langues selon le sens, relues par des locuteurs natifs", "Utiliser seulement le français partout", "Créer deux marques sans lien"], 1, "Une marque, deux versions linguistiques bien écrites."),
     mc("branding", "hard", "Une marque promet la livraison à Yaoundé le lendemain, mais met souvent quatre jours. Quel est le principal effet à long terme ?", ["Un capital de marque plus élevé", "Une confiance perdue que la publicité ne rachète pas facilement", "Des coûts plus bas", "Rien"], 1, "Les promesses non tenues détruisent la confiance et le capital de marque."),
     ms("branding", "medium", "Qu'est-ce qui construit le capital de marque ? Plusieurs réponses possibles.", ["La notoriété", "Des associations positives", "La qualité perçue", "Des promesses souvent non tenues"], [0, 1, 2], "Les promesses non tenues réduisent le capital de marque."),
-    mc("mix", "hard", "Situation : les publicités d'une auto-école sont excellentes, mais les élèves attendent des semaines pour avoir un créneau et la voiture est sale. Quels P doit-elle corriger d'abord ?", ["Promotion et prix", "Processus et preuves physiques", "Seulement le produit", "Seulement la distribution"], 1, "Les délais de réservation relèvent du processus ; une voiture sale, des preuves physiques."),
-    mc("product", "hard", "Situation : des clients à faible revenu de Garoua disent que votre huile de 1 litre est trop chère à acheter d'un coup. Quelle est la meilleure décision de produit ?", ["Arrêter de vendre là-bas", "Ajouter de petits formats qu'ils peuvent s'offrir aujourd'hui, avec des étiquettes claires", "Augmenter le prix", "Ne vendre que des bidons de 5 litres"], 1, "Les petits formats correspondent à la façon dont beaucoup de clients gagnent et dépensent."),
-    mc("product", "medium", "Situation : vous avez une idée de nouveau snack. Avec un petit budget, quelle est la meilleure prochaine étape ?", ["Un lancement national", "Fabriquer un petit lot et le tester dans un quartier", "Construire une usine", "Se passer de l'avis des clients"], 1, "Testez petit avant de miser gros."),
-    mc("branding", "hard", "Situation : votre marque vend à Douala et à Buea. Les légendes sont traduites en anglais par une machine et contiennent des erreurs. Les clients anglophones commentent que la marque « ne se soucie pas d'eux ». Quelle est la meilleure correction ?", ["N'utiliser que le français", "Faire écrire ou relire les textes anglais par un locuteur natif", "Supprimer les légendes", "Répondre en français"], 1, "Les deux langues méritent la même qualité."),
-    mc("branding", "medium", "Situation : une cliente satisfaite envoie une note vocale qui félicite votre service. Vous voulez l'utiliser dans une publicité. Que faire d'abord ?", ["La publier immédiatement", "Lui demander son autorisation et expliquer où elle sera utilisée", "Changer ses mots", "La publier avec son numéro de téléphone"], 1, "Les témoignages ne s'utilisent qu'avec autorisation."),
+    scn("mix", "hard", "les publicités d'une auto-école sont excellentes, mais les élèves attendent des semaines pour avoir un créneau et la voiture est sale.", "Quels P doit-elle corriger d'abord ?", ["Promotion et prix", "Processus et preuves physiques", "Seulement le produit", "Seulement la distribution"], 1, "Les délais de réservation relèvent du processus ; une voiture sale, des preuves physiques."),
+    scn("product", "hard", "des clients à faible revenu de Garoua disent que votre huile de 1 litre est trop chère à acheter d'un coup.", "Quelle est la meilleure décision de produit ?", ["Arrêter de vendre là-bas", "Ajouter de petits formats qu'ils peuvent s'offrir aujourd'hui, avec des étiquettes claires", "Augmenter le prix", "Ne vendre que des bidons de 5 litres"], 1, "Les petits formats correspondent à la façon dont beaucoup de clients gagnent et dépensent."),
+    scn("product", "medium", "vous avez une idée de nouveau snack.", "Avec un petit budget, quelle est la meilleure prochaine étape ?", ["Un lancement national", "Fabriquer un petit lot et le tester dans un quartier", "Construire une usine", "Se passer de l'avis des clients"], 1, "Testez petit avant de miser gros."),
+    scn("branding", "hard", "votre marque vend à Douala et à Buea. Les légendes sont traduites en anglais par une machine et contiennent des erreurs. Les clients anglophones commentent que la marque « ne se soucie pas d'eux ».", "Quelle est la meilleure correction ?", ["N'utiliser que le français", "Faire écrire ou relire les textes anglais par un locuteur natif", "Supprimer les légendes", "Répondre en français"], 1, "Les deux langues méritent la même qualité."),
+    scn("branding", "medium", "une cliente satisfaite envoie une note vocale qui félicite votre service. Vous voulez l'utiliser dans une publicité.", "Que faire d'abord ?", ["La publier immédiatement", "Lui demander son autorisation et expliquer où elle sera utilisée", "Changer ses mots", "La publier avec son numéro de téléphone"], 1, "Les témoignages ne s'utilisent qu'avec autorisation."),
   ],
-});
+};
