@@ -14,7 +14,8 @@ import { TranslatePipe } from '../../i18n/translate.pipe';
 /**
  * Site footer.
  *
- * - Computers and tablets (md and up): the full footer (brand, Explore, Legal).
+ * - Computers (lg): four columns (brand, Explore, Help & support, Legal).
+ * - Tablets (md): the brand on one row, the three link columns under it.
  * - Phones in a browser: a compact footer (logo and Donate, the links in two
  *   wrapped lines, copyright and email on one line).
  * - Phones in the installed app: one line (copyright, Privacy, Terms, Help);
@@ -25,6 +26,11 @@ import { TranslatePipe } from '../../i18n/translate.pipe';
   standalone: true,
   imports: [RouterLink, AppearanceButtonComponent, TranslatePipe],
 
+  styles: `
+    .zb-footer-link { font-size: 0.875rem; color: rgb(255 255 255 / 0.75); border-radius: 4px; transition: color 0.15s; }
+    .zb-footer-link:hover { color: #fff; }
+    .zb-footer-link:focus-visible { outline: 2px solid rgb(255 255 255 / 0.8); outline-offset: 2px; }
+  `,
   template: `
     <footer
       class="border-t
@@ -84,317 +90,82 @@ import { TranslatePipe } from '../../i18n/translate.pipe';
       }
 
       <!-- =====================================================
-           COMPUTERS AND TABLETS (md and up): the full footer
+           COMPUTERS (lg): four columns, brand | Explore | Help & community | Legal.
+           TABLETS (md): the brand on one row, the three link columns under it.
            ===================================================== -->
-      <div
-        class="mx-auto
-               hidden
-               max-w-7xl
-               px-5
-               py-12
-               sm:px-6
-               md:block
-               lg:px-8"
-      >
-        <!-- =====================================================
-             MAIN FOOTER
-             ===================================================== -->
-
-        <div
-          class="grid
-                 grid-cols-2
-                 gap-x-6
-                 gap-y-10
-                 sm:gap-10
-                 lg:grid-cols-3"
-        >
-          <!-- ===================================================
-               BRAND
-               =================================================== -->
-
-          <div class="col-span-2 sm:col-span-1">
-            <a
-              routerLink="/"
-              [attr.aria-label]="'Zebron home' | t"
-              class="inline-flex
-                     items-center
-                     gap-2"
-            >
-              <img
-                src="/zebron-favicon.svg"
-                alt=""
-                class="h-9
-                       w-9"
-              />
-
-              <span
-                class="text-xl
-                       font-bold
-                       tracking-tight"
-              >
-                Zebron
-              </span>
-            </a>
-
-            <p
-              class="mt-4
-                     max-w-xs
-                     text-sm
-                     leading-6
-                     text-white/70"
-            >
-              {{ 'Discover resources, organizations, training, and opportunities.' | t }}
-            </p>
-             <div>
-                <a
-                  routerLink="/contact"
-                  class="text-sm
-                         text-white/70
-                         transition
-                         hover:text-white"
-                >
-                  {{ 'Message Us' | t }}
-                </a>
+      <div class="mx-auto hidden max-w-7xl px-6 py-8 md:block lg:px-8">
+        <div class="grid gap-x-8 gap-y-6 md:grid-cols-3 lg:grid-cols-4">
+          <!-- Brand, contact and settings -->
+          <div class="flex flex-wrap items-start justify-between gap-4 md:col-span-3 lg:col-span-1 lg:block">
+            <div>
+              <a routerLink="/" [attr.aria-label]="'Zebron home' | t" class="zb-footer-link inline-flex items-center gap-2 !text-white">
+                <img src="/zebron-favicon.svg" alt="" class="h-8 w-8" />
+                <span class="text-lg font-bold tracking-tight">Zebron</span>
+              </a>
+              <p class="mt-2 max-w-xs text-sm leading-6 text-white/70">
+                {{ 'Discover resources, organizations, training, and opportunities.' | t }}
+              </p>
+              <a class="zb-footer-link mt-1 inline-block" href="mailto:support@inbound.zebron.org">contact&#64;zebron.org</a>
             </div>
-           <div>
-            <a class="text-white/70 hover:text-white" href="mailto:support@inbound.zebron.org">
-              contact@zebron.org
-            </a>
-          </div>
-          <!-- Follow Zebron -->
-          <div class="mt-4 flex items-center gap-2">
-            <a [href]="social.facebook" target="_blank" rel="noopener noreferrer" class="inline-flex h-9 items-center gap-2 rounded-full bg-always-white/10 pl-1 pr-3 text-sm text-white/85 transition hover:bg-[#1877f2] hover:text-white" [attr.aria-label]="'Follow Zebron on Facebook (opens Facebook)' | t">
-              <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#1877f2] text-white"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8.1v3h2.5V21h2.9z"/></svg></span>
-              Facebook
-            </a>
-          </div>
-          <!-- Visitors on computers: light or dark mode (phones and tablets: bottom bar, More → Mode).
-               On the left, clear of the Ask for help button. -->
-          @if (showMode()) {
-            <app-appearance-button class="mt-4 hidden lg:block" />
-          }
-          @if (assistant.hidden()) {
-            <button type="button" class="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-white/20 px-3 py-1.5 text-sm text-white/80 transition hover:text-white" (click)="assistant.show()">
-              <span class="material-icons text-base" aria-hidden="true">support_agent</span>{{ 'Show Ask for help' | t }}
-            </button>
-          }
+            <div class="flex flex-wrap items-center gap-2 lg:mt-3">
+              <a [href]="social.facebook" target="_blank" rel="noopener noreferrer" class="inline-flex h-9 items-center gap-2 rounded-full bg-always-white/10 pl-1 pr-3 text-sm text-white/85 transition hover:bg-[#1877f2] hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70" [attr.aria-label]="'Follow Zebron on Facebook (opens Facebook)' | t">
+                <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#1877f2] text-white"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8.1v3h2.5V21h2.9z"/></svg></span>
+                Facebook
+              </a>
+              <!-- Visitors on computers: light or dark mode (phones and tablets: bottom bar, More → Mode). -->
+              @if (showMode()) {
+                <app-appearance-button class="hidden lg:block" />
+              }
+              @if (assistant.hidden()) {
+                <button type="button" class="inline-flex h-9 items-center gap-1.5 rounded-full border border-white/20 px-3 text-sm text-white/80 transition hover:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70" (click)="assistant.show()">
+                  <span class="material-icons text-base" aria-hidden="true">support_agent</span>{{ 'Show Ask for help' | t }}
+                </button>
+              }
+            </div>
           </div>
 
-          <!-- ===================================================
-               EXPLORE
-               =================================================== -->
-
-          <div class="order-1 sm:order-none">
-            <h2
-              class="text-sm
-                     font-semibold
-                     text-white"
-            >
-              {{ 'Explore' | t }}
-            </h2>
-
-            <ul
-              class="mt-4
-                     space-y-3"
-            >
-              <li>
-                <a
-                  routerLink="/apps"
-                  class="text-sm
-                         text-white/70
-                         transition
-                         hover:text-white"
-                >
-                  {{ 'All Zebron apps' | t }}
-                </a>
-              </li>
-
-              <li>
-                <a
-                  routerLink="/about"
-                  class="text-sm
-                         text-white/70
-                         transition
-                         hover:text-white"
-                >
-                  {{ 'About Zebron' | t }}
-                </a>
-              </li>
-
-              <li>
-                <a
-                  routerLink="/jobs"
-                  class="text-sm
-                         text-white/70
-                         transition
-                         hover:text-white"
-                >
-                  {{ 'Job Board' | t }}
-                </a>
-              </li>
-              <li>
-                <a
-                  routerLink="/community"
-                  class="text-sm
-                         text-white/70
-                         transition
-                         hover:text-white"
-                >
-                  RondConnect
-                </a>
-              </li>
-              <li>
-                <a
-                  routerLink="/services"
-                  class="text-sm
-                         text-white/70
-                         transition
-                         hover:text-white"
-                >
-                  Services
-                </a>
-              </li>
-              <li>
-                <a
-                  routerLink="/market"
-                  class="text-sm
-                         text-white/70
-                         transition
-                         hover:text-white"
-                >
-                  {{ 'Market' | t }}
-                </a>
-              </li>
-              <li>
-                <a
-                  routerLink="/donate"
-                  class="text-sm
-               font-medium
-               text-[#7ED6D1]
-               transition
-               hover:text-white"
-                >
-                  {{ 'Donate' | t }}
-                </a>
-              </li>
-
-              
+          <nav [attr.aria-labelledby]="'zb-footer-explore'">
+            <h2 id="zb-footer-explore" class="text-sm font-semibold text-white">{{ 'Explore' | t }}</h2>
+            <ul class="mt-3 space-y-2">
+              <li><a routerLink="/apps" class="zb-footer-link">{{ 'All Zebron apps' | t }}</a></li>
+              <li><a routerLink="/about" class="zb-footer-link">{{ 'About Zebron' | t }}</a></li>
+              <li><a routerLink="/jobs" class="zb-footer-link">{{ 'Job Board' | t }}</a></li>
+              <li><a routerLink="/community" class="zb-footer-link">RondConnect</a></li>
+              <li><a routerLink="/services" class="zb-footer-link">Services</a></li>
+              <li><a routerLink="/market" class="zb-footer-link">{{ 'Market' | t }}</a></li>
             </ul>
-          </div>
+          </nav>
 
-          <!-- ===================================================
-               LEGAL
-               =================================================== -->
-
-          <div class="order-2 sm:order-none">
-            <h2
-              class="text-sm
-                     font-semibold
-                     text-white"
-            >
-              {{ 'Legal' | t }}
-            </h2>
-
-            <ul
-              class="mt-4
-                     space-y-3"
-            >
-              <li>
-                <a
-                  routerLink="/privacy"
-                  class="text-sm
-                         text-white/70
-                         transition
-                         hover:text-white"
-                >
-                  {{ 'Privacy Policy' | t }}
-                </a>
-              </li>
-
-              <li>
-                <a
-                  routerLink="/terms"
-                  class="text-sm
-                         text-white/70
-                         transition
-                         hover:text-white"
-                >
-                  {{ 'Terms of Use' | t }}
-                </a>
-              </li>
-              <li>
-                <a
-                  routerLink="/community/standards"
-                  class="text-sm
-                         text-white/70
-                         transition
-                         hover:text-white"
-                >
-                  {{ 'Community Standards' | t }}
-                </a>
-              </li>
-              <li>
-                <a
-                  routerLink="/accessibility"
-                  class="text-sm
-                         text-white/70
-                         transition
-                         hover:text-white"
-                >
-                  {{ 'Accessibility' | t }}
-                </a>
-              </li>
-             <li>
-                <a
-                  routerLink="/faq"
-                  class="text-sm
-               text-white/70
-               transition
-               hover:text-white"
-                >
-                  {{ 'FAQ' | t }}
-                </a>
-              </li>
+          <nav [attr.aria-labelledby]="'zb-footer-help'">
+            <h2 id="zb-footer-help" class="text-sm font-semibold text-white">{{ 'Help & support' | t }}</h2>
+            <ul class="mt-3 space-y-2">
+              <li><a routerLink="/faq" class="zb-footer-link">{{ 'FAQ' | t }}</a></li>
+              <li><a routerLink="/support" class="zb-footer-link">{{ 'Help & Support' | t }}</a></li>
+              <li><a routerLink="/contact" class="zb-footer-link">{{ 'Message Us' | t }}</a></li>
+              <li><a routerLink="/donate" class="zb-footer-link !font-medium !text-[#7ED6D1] hover:!text-white">{{ 'Donate' | t }}</a></li>
             </ul>
-          </div>
+          </nav>
+
+          <nav [attr.aria-labelledby]="'zb-footer-legal'">
+            <h2 id="zb-footer-legal" class="text-sm font-semibold text-white">{{ 'Legal' | t }}</h2>
+            <ul class="mt-3 space-y-2">
+              <li><a routerLink="/privacy" class="zb-footer-link">{{ 'Privacy Policy' | t }}</a></li>
+              <li><a routerLink="/terms" class="zb-footer-link">{{ 'Terms of Use' | t }}</a></li>
+              <li><a routerLink="/community/standards" class="zb-footer-link">{{ 'Community Standards' | t }}</a></li>
+              <li><a routerLink="/accessibility" class="zb-footer-link">{{ 'Accessibility' | t }}</a></li>
+            </ul>
+          </nav>
         </div>
 
-        <!-- =====================================================
-             BOTTOM BAR
-             ===================================================== -->
-
-        <div
-          class="mt-10
-                 flex
-                 flex-col
-                 gap-3
-                 border-t
-                 border-white/10
-                 pt-6
-                 sm:flex-row
-                 sm:items-center
-                 sm:justify-between"
-        >
-          <p
-            class="text-xs
-                   text-white/60"
-          >
+        <!-- Bottom line -->
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-2 border-t border-white/10 pt-4 text-xs text-white/60">
+          <p>
             {{ '© {0} Zebron. All rights reserved.' | t: [currentYear] }}
             <!-- Country of the visitor's IP address (src/server/ip-country.ts): DB-IP Lite, CC BY 4.0. -->
             <span class="mx-1.5 text-white/30" aria-hidden="true">·</span>
             <a href="https://db-ip.com" target="_blank" rel="noopener noreferrer" class="hover:text-white">{{ 'IP Geolocation by DB-IP' | t }}</a>
           </p>
-
-          <a
-            routerLink="/"
-            class="text-xs
-                   font-medium
-                   text-white/60
-                   transition
-                   hover:text-white"
-          >
-            {{ 'Rondpoint Inc' | t }}
-          </a>
+          <a routerLink="/" class="font-medium transition hover:text-white">{{ 'Rondpoint Inc' | t }}</a>
         </div>
       </div>
     </footer>
