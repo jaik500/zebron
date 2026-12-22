@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.16
+version: 1.17
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -234,8 +234,9 @@ have **Apply Now** open Zebron's application page (CV and cover letter); the
 outside link becomes optional and may be a web or `mailto:` link.
 Applications are in **⋮ → Applications** (`/admin/jobs/applications`):
 filter by job and status, open the CV and cover letter, set a status (New to
-Hired, or Not selected) and keep staff-only notes. Each application also
-emails contact@zebron.org and notifies platform administrators' phones.
+Hired, or Not selected) and keep staff-only notes. Zebron gets no email per
+application: check the page, or turn on phone notifications (each new
+application notifies platform administrators' phones).
 Applicants get a confirmation email, but no email when the status changes
 (not built yet).
 
@@ -566,3 +567,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.15 | 2026-12-22 | Zebron platform team (written with Claude) | §14: full database export goes to its own bucket in us-central1; one-time setup and its errors. Owner approval needed |
 | 1.15 | 2026-12-22 | Zebron owner | Approved 1.15 ("Where do i approve. if it is here, then I approve!") |
 | 1.16 | 2026-12-22 | Zebron platform team (written with Claude) | §9: Apply on Zebron and Applications. Owner approval needed |
+| 1.17 | 2026-12-22 | Zebron platform team (written with Claude) | §9: no email to Zebron per application. Owner approval needed |

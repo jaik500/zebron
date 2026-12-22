@@ -6,8 +6,9 @@
  * Storage under jobApplications/{uid}/{jobId}/, then calls
  * submitJobApplication. This function checks the job and the files, saves
  * jobApplications/{jobId}_{uid} (one application per person per job),
- * emails the applicant a confirmation and the hiring inbox the details,
- * and notifies platform administrators. Administrators review
+ * emails the applicant a confirmation, and notifies platform administrators
+ * on their phones. Zebron gets no email per application: new applications
+ * are in Admin → Jobs → Applications. Administrators review
  * applications in Admin → Jobs → Applications.
  */
 import { FieldValue, getFirestore } from "firebase-admin/firestore";
@@ -23,8 +24,6 @@ import {
 } from "./job-applications-core";
 
 const SITE_URL = "https://zebron.org";
-/** Where Zebron receives applications (the Zebron contact mailbox). */
-const HIRING_INBOX = "contact@zebron.org";
 
 function escapeHtml(value: string): string {
   return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -124,7 +123,6 @@ export const submitJobApplication = onCall(
     }
 
     const title = application.jobTitle;
-    const reviewUrl = `${SITE_URL}/admin/jobs/applications?job=${encodeURIComponent(input.jobId)}`;
     const batch = db.batch();
     batch.create(db.collection("organizationEmailOutbox").doc(), outboxEmail(
       input.email,
@@ -136,25 +134,8 @@ export const submitJobApplication = onCall(
         `Your application and CV reached us. We'll contact you if your profile matches what we need.</p>` +
         `<p><a href="${SITE_URL}/jobs/${encodeURIComponent(input.jobId)}" style="color:#007979">See the job</a></p><p>The Zebron team</p>`,
     ));
-    const details = [
-      `Name: ${input.name}`,
-      `Email: ${input.email}`,
-      input.phone ? `Phone: ${input.phone}` : "",
-      input.city ? `City: ${input.city}` : "",
-      `CV: ${files[0].name}`,
-      files[1] ? `Cover letter file: ${files[1].name}` : "",
-    ].filter(Boolean);
-    batch.create(db.collection("organizationEmailOutbox").doc(), outboxEmail(
-      HIRING_INBOX,
-      `New application: ${title} (${input.name})`,
-      `${details.join("\n")}\n\n${input.coverLetter ? `Cover letter:\n${input.coverLetter}\n\n` : ""}` +
-        `Review it and open the CV: ${reviewUrl}\n`,
-      `<p>${details.map(escapeHtml).join("<br>")}</p>` +
-        (input.coverLetter ? `<p><strong>Cover letter</strong><br>${escapeHtml(input.coverLetter).replace(/\n/g, "<br>")}</p>` : "") +
-        `<p><a href="${escapeHtml(reviewUrl)}" style="color:#007979">Review it and open the CV</a></p>`,
-    ));
     await batch.commit().catch((error) => logger.error("Queuing application emails failed.", { error, jobId: input.jobId }));
-    await pushToPlatformAdmins({ title: "New job application", body: `${title}: ${input.name}`, url: "/admin/jobs/applications", tag: `application-${input.jobId}` });
+    await pushToPlatformAdmins({ title: "New job application", body: `${title}: ${input.name}`, url: `/admin/jobs/applications?job=${encodeURIComponent(input.jobId)}`, tag: `application-${input.jobId}` });
 
     logger.info("Job application received.", { jobId: input.jobId, uid });
     return { id: applicationRef.id };
