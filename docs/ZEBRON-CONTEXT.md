@@ -4,7 +4,7 @@ Give this file to an AI assistant (or a new developer) at the start of any
 work on Zebron. It explains what Zebron is, how it is built, where things
 live, the rules every change follows, and how we work together.
 
-- **Last updated:** 22 December 2026 (guide edition 365)
+- **Last updated:** 22 December 2026 (guide edition 366)
 - **Also in the Knowledge Center** as "Zebron platform overview for the team" (support and developers), and introduced on the Internal Blog in "How Zebron works: one page for the whole team" (`scripts/seed-blog-zebron-context.mjs`).
 - **Keep it current:** when a change makes anything here wrong (a new
   application, folder, collection, function, rule or way of working), update
@@ -64,7 +64,7 @@ branch `master`).
 
 ```
 src/
-  server.ts                 SSR server: security headers, CSP (report-only), sitemap.xml (1 h cache), /api/jobs/open (compact job board list, 5 min cache), /api/directory (published resources, categories, places, resource types, bootcamps for /resources and /bootcamps, 5 min cache), /api/market (active Market items for /market, 5 min cache), /api/admin/jobs (compact admin job list, platform admins), link previews for /blog, /courses and /market items
+  server.ts                 SSR server: security headers, CSP (report-only), sitemap.xml (1 h cache), /api/jobs/open (compact job board list, 5 min cache), /api/directory (published resources, categories, places, resource types, bootcamps for /resources and /bootcamps, 5 min cache), /api/market (active Market items for /market, 5 min cache), /api/admin/jobs (compact admin job list, platform admins), /api/insights and /api/admin/insights (Management dashboard, src/server/insights-*.ts), link previews for /blog, /courses and /market items
   app/
     app.routes.ts           all routes (large, lazy-loaded)
     app.routes.server.ts    which routes render on the server
@@ -240,7 +240,7 @@ security.
   ZEB-PLT-ARC-004; only through `employeeAction`, no browser access; pay for
   owners and admins only), `platformConfig/employer` (Zebron (internal), set by
   `scripts/set-zebron-employer.mjs`), `bootcamps`, `taxPayConfigurations`,
-  `userClaims/{uid}`, `aiUsage`, `aiUsageDaily`, `platformBackups` (Admin → Backups;
+  `userClaims/{uid}`, `aiUsage`, `aiUsageDaily`, `insightsDaily/{yyyy-mm-dd}` (Management dashboard rollups; platform admins read, only the web server writes), `platformBackups` (Admin → Backups;
   files in Storage under `platform-backups/`; the managed Firestore export in
   the separate bucket `<project>-firestore-exports`, us-central1, because a nam5
   database cannot export to the us-east1 default bucket)
@@ -469,6 +469,7 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
   `scripts/seed-sales-bd-program.mjs`). Course authoring has no language yet:
   `docs/FRENCH-COURSES-PROPOSAL.md`. Article `dev-adding-french`.
 - **Dashboards:** shared dashboard engine in `shared/dashboards`.
+- **Management dashboard (/admin/insights, platform admins):** anonymous visit counts and speed without cookies or Google Analytics. `InsightsService` (core/insights, started in app.ts) sends one small beacon per hidden page to `POST /api/insights` (no id, no account; localStorage keeps only the last visit date); `/api/vitals` records also feed it. `src/server/insights-collector.ts` adds them up in memory and writes `insightsDaily/{yyyy-mm-dd}` (UTC, map `d` per country US/CM/OT, not indexed) with `FieldValue.increment` at most once a minute per instance. `GET /api/admin/insights` (`src/server/insights-routes.ts`) reads the day documents (cached) plus cached `count()` outcomes. Admin dashboard cards **Visitors this week** and **Speed (7 days)**. Article `dev-management-dashboard`.
 
 ## 9. Conventions
 

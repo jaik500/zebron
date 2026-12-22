@@ -4556,6 +4556,11 @@ service cloud.firestore {
       allow write: if false;
     }
 
+    // Management dashboard rollups (anonymous daily counts); written only by the web server.
+    match /insightsDaily/{day} {
+      allow read: if isPlatformAdmin();
+    }
+
     // ============================================================
     // ORGANIZATION SENT MESSAGES (mailbox)
     // ============================================================

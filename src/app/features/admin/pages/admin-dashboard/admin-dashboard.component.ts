@@ -11,6 +11,7 @@ import { LocationStore } from '../../../locations/stores/location.store';
 import { Location } from '../../../../core/models/location.model';
 import { HotToastService } from '@ngxpert/hot-toast';
 import { PageTitleService } from '../../../../core/services/page-title.service';
+import { InsightsSummaryComponent } from '../insights/insights-summary.component';
 
 // ============================================================
 // TYPES
@@ -46,7 +47,7 @@ function cardRoutes(card: AdminDashboardCard): string[] {
 @Component({
   selector: 'app-admin-dashboard',
   standalone: true,
-  imports: [RouterLink, FormsModule, MatIconModule, PageBarComponent],
+  imports: [RouterLink, FormsModule, MatIconModule, PageBarComponent, InsightsSummaryComponent],
   template: `
     <div class="min-h-screen bg-gray-50 mt-16">
       <!-- Page bar (same as RondConnect and Market). Sign out is in the account menu. -->
@@ -68,6 +69,11 @@ function cardRoutes(card: AdminDashboardCard): string[] {
                px-3
                sm:p-2"
       >
+        <!-- Management dashboard at a glance: visitors and speed this week -->
+        <section class="mt-2" aria-label="Management dashboard">
+          <zb-insights-summary />
+        </section>
+
         <!-- =======================================================
              MANAGE CONTENT
              ======================================================= -->
@@ -1030,6 +1036,17 @@ export class AdminDashboardComponent {
         { label: 'Home page look', route: '/admin/appearance', keywords: 'appearance season hat' },
         { label: 'AI checks', route: '/admin/ai-content', keywords: 'ai and content checks broken links duplicates' },
         { label: 'Policies', route: '/admin/policies', keywords: 'terms privacy community standards acceptance' },
+      ],
+    },
+
+    {
+      title: 'Management dashboard',
+      description: 'How Zebron is doing: visitors, what they open, sign-ups and other outcomes, and speed against Google\'s benchmark.',
+      route: '/admin/insights',
+      actionLabel: 'Open dashboard',
+      icon: 'insights',
+      links: [
+        { label: 'Management dashboard', route: '/admin/insights', keywords: 'insights analytics visitors traffic performance speed web vitals conversion kpi' },
       ],
     },
 

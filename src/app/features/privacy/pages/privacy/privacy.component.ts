@@ -38,7 +38,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
                 {{ 'Privacy Policy' | t }}
               </h1>
 
-              <p class="text-xs text-gray-500">{{ 'Legal · Last updated: December 5, 2026' | t }}</p>
+              <p class="text-xs text-gray-500">{{ 'Legal · Last updated: December 22, 2026' | t }}</p>
             </div>
           </div>
 
@@ -77,6 +77,10 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
                 <a href="https://db-ip.com" target="_blank" rel="noopener noreferrer" class="text-brand underline">{{ 'IP Geolocation by DB-IP' | t }}</a>
                 {{ '(licensed under' | t }}
                 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" class="text-brand underline">{{ 'CC BY 4.0' | t }}</a>).
+              </p>
+
+              <p class="mt-2">
+                {{ 'To understand how Zebron is used and how fast it is, Zebron counts visits itself, without cookies, advertising trackers or Google Analytics. Your browser keeps only the date of its last visit on your device and sends anonymous counts: whether it is a new visit, the type of device, the pages opened (such as which job or course), whether you were signed in (without saying who you are) and how fast the page loaded. No account, name, identifier or IP address is sent with them or stored; the IP address is only used to find the country, as above. Nothing is counted when your browser has Do Not Track or Global Privacy Control turned on.' | t }}
               </p>
             </section>
 

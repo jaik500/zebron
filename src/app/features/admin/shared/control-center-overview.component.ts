@@ -289,6 +289,14 @@ export class ControlCenterOverviewComponent implements OnInit {
             icon: 'data_usage',
             tone: 'neutral',
           },
+          {
+            label: 'Management dashboard',
+            value: null,
+            hint: 'Visitors, interest, outcomes and speed',
+            link: '/admin/insights',
+            icon: 'insights',
+            tone: 'neutral',
+          },
         ],
       },
     ];

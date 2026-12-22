@@ -3290,6 +3290,9 @@ match /platformBackups/{backupId} {
 allow read: if isPlatformAdmin();
 allow write: if false;
 }
+match /insightsDaily/{day} {
+allow read: if isPlatformAdmin();
+}
 match /organizations/{organizationId}/sentMessages/{messageId} {
 allow get, list: if isPlatformAdmin()
 || (

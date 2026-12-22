@@ -2139,6 +2139,18 @@ export const routes: Routes = [
     // ADMIN KNOWLEDGE CENTER
     // -----------------------------------------------------
     // -----------------------------------------------------
+    // ADMIN → MANAGEMENT DASHBOARD (visitors, interest, outcomes, speed)
+    // -----------------------------------------------------
+    {
+        path: 'admin/insights',
+        canActivate: [adminGuard],
+        data: {
+            title: 'Admin | Management dashboard',
+            header: 'Management dashboard',
+        },
+        loadComponent: () => import('./features/admin/pages/insights/insights-admin.component').then((m) => m.InsightsAdminComponent),
+    },
+    // -----------------------------------------------------
     // ADMIN → USAGE AND COSTS (email, AI, storage by organization)
     // -----------------------------------------------------
     {

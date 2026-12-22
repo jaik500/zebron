@@ -22,6 +22,7 @@ import { countryOfIp } from './server/ip-country';
 import { plainValue } from './server/plain-value';
 import { formatMoney } from './app/core/country/money';
 import { cleanVitalsRecord, VITALS_ENDPOINT } from './app/core/performance/web-vitals';
+import { registerInsightsRoutes } from './server/insights-routes';
 
 /**
  * Initialize Firebase Admin for server-side operations.
@@ -414,13 +415,29 @@ async function openJobs(): Promise<OpenJobsPayload> {
 }
 
 /**
+ * Management dashboard (Admin → Management dashboard): anonymous visit
+ * beacons, speed rollups and the report for platform admins
+ * (src/server/insights-routes.ts). Function declarations below are hoisted.
+ */
+const insights = registerInsightsRoutes(app, {
+  firestore: adminFirestore,
+  ipCountry: (req) => requestIpCountry(req),
+  isPlatformAdmin: (authorization) => isPlatformAdminRequest(authorization),
+  directoryJson: () => directory().then((payload) => payload.json),
+});
+
+/**
  * Speed from real visits (WebVitalsService, sampled). Each valid record becomes
- * one structured log line (message webvitals); scripts/web-vitals-report.mjs
- * summarizes them. Nothing is stored in Firestore.
+ * one structured log line (message webvitals; scripts/web-vitals-report.mjs
+ * summarizes them) and is added to the day's rollup (insightsDaily, histograms
+ * for the Management dashboard).
  */
 app.post(VITALS_ENDPOINT, express.json({ limit: '2kb', type: ['application/json', 'text/plain'] }), (req, res) => {
   const record = cleanVitalsRecord(req.body);
-  if (record) console.log(JSON.stringify({ severity: 'INFO', message: 'webvitals', vitals: record }));
+  if (record) {
+    console.log(JSON.stringify({ severity: 'INFO', message: 'webvitals', vitals: record }));
+    insights.recordVitals(req, record);
+  }
   res.setHeader('Cache-Control', 'no-store');
   res.status(204).end();
 });

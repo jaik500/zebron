@@ -31,6 +31,7 @@ import { PullToRefreshComponent } from './shared/components/pull-to-refresh/pull
 import { OrganizationBrandingService } from './features/partner/branding/organization-branding';
 import { AppInstallService } from './shared/app-install/app-install.service';
 import { WebVitalsService } from './core/performance/web-vitals.service';
+import { InsightsService } from './core/insights/insights.service';
 import { PushNotificationService } from './features/notifications/push-notification.service';
 import { RewardsService } from './features/rewards/rewards.service';
 import { ZEBRON_ENVIRONMENT } from './core/environment/environments';
@@ -225,6 +226,9 @@ export class App {
 
     // Speed from real visits, on a sample of page loads (ZEB-RCN-STR-001).
     inject(WebVitalsService).start();
+
+    // Anonymous visit counts for Admin → Management dashboard (no identifier, no cookie).
+    inject(InsightsService).start();
 
     // Phones: a zoomed-in screen left still for 10 seconds goes back to normal size.
     resetZoomWhenIdle();

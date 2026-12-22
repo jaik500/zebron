@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.20
+version: 1.21
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -477,6 +477,39 @@ it stops at the limit, below Google's free allowance.
 (booking reminders, new booking notices) once it has sent that many in a day.
 Click a row for its last 30 days.
 
+### Management dashboard
+
+**Admin → Management dashboard** (`/admin/insights`; the card on the Admin
+dashboard, the **Visitors this week** and **Speed (7 days)** cards at its top,
+or the tile in Control Center → Overview) shows how Zebron is doing. Choose
+**7**, **30** or **90 days** (UTC days ending today) and **All countries**,
+**United States** or **Cameroon**.
+
+- **Visitors:** visits (tab sessions), page views and pages per visit, unique
+  visitors and active members (signed-in devices), new and returning, visits
+  per day (per week for 90 days), by country (from the network address: US,
+  Cameroon, other or unknown) and by device. Unique visitors and members are
+  device estimates: one person on two devices counts twice.
+- **What people open:** page views by application, and the 10 most viewed
+  jobs, courses, resources, blog posts, Market items and company pages.
+- **Outcomes:** sign-ups (follow the country filter), job applications
+  (Apply on Zebron), course enrolments and completions, Test Center results
+  and passes, organizations provisioned, and visits per sign-up. These are
+  for all countries except sign-ups.
+- **Speed:** the 75th percentile of LCP, INP, CLS, FCP and TTFB on a quarter
+  of real page loads, green, amber or red against Google's thresholds (LCP
+  2.5 s / 4 s, INP 200 / 500 ms, CLS 0.1 / 0.25, FCP 1.8 / 3 s, TTFB 0.8 /
+  1.8 s), the share of good loads, by application and by connection.
+
+Zebron counts visits itself: no cookies, no Google Analytics, no account,
+identifier or IP address stored; robots and browsers with Do Not Track or
+Global Privacy Control are not counted, and Zebron POS is not included.
+Counting started with the release of the page; a visit appears within about
+2 minutes. If the page says "The management dashboard is not available right
+now (ZPLT-INS-001)", refresh after a minute, then see ZEB-PLT-ERR-001.
+Knowledge Center: "Management dashboard: visitors, interest, outcomes and
+speed".
+
 ## 16. Learning: Test Center and learning activity
 
 - **Admin → Test Center** (`/admin/test-center`): Zebron's own public content,
@@ -605,3 +638,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.18 | 2026-12-22 | Zebron platform team (written with Claude) | §9: Post a job to Facebook from Admin → Jobs. Owner approval needed |
 | 1.19 | 2026-12-22 | Zebron platform team (written with Claude) | §9: interviews, organizations' applications, My applications, staff notes kept apart. Owner approval needed |
 | 1.20 | 2026-12-22 | Zebron platform team (written with Claude) | §9: employee records, Create employee, setting up Zebron (internal). Owner approval needed |
+| 1.21 | 2026-12-22 | Zebron platform team (written with Claude) | §15: Management dashboard (visitors, what people open, outcomes, speed). Owner approval needed |
