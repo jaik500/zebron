@@ -7,7 +7,7 @@ version: 1.59
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-16
+approved_on: 2026-12-22
 created: 2026-12-05
 last_reviewed: 2026-12-22
 next_review: 2027-06-06
@@ -722,3 +722,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.57 | 2026-12-22 | Zebron platform team (rédigé avec Claude) | §2 : les cartes de chiffres de l’onglet Formation affichent leur liste. Approbation du propriétaire requise |
 | 1.58 | 2026-12-22 | Zebron platform team (rédigé avec Claude) | §13 : masquer le bouton Demander de l’aide et le retrouver. Approbation du propriétaire requise |
 | 1.59 | 2026-12-22 | Zebron platform team (rédigé avec Claude) | §11 : numéros d’urgence par pays sur Ressources. Approbation du propriétaire requise |
+| 1.59 | 2026-12-22 | Zebron owner | Approuvé 1.44 à 1.59 ("approve manuals") |

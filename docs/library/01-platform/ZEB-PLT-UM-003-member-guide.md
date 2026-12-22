@@ -7,7 +7,7 @@ version: 1.59
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-16
+approved_on: 2026-12-22
 created: 2026-12-05
 last_reviewed: 2026-12-22
 next_review: 2027-06-06
@@ -652,3 +652,4 @@ ticket at `/support`.
 | 1.57 | 2026-12-22 | Zebron platform team (written with Claude) | §2: the Learning tab's figure cards show their list when pressed. Owner approval needed |
 | 1.58 | 2026-12-22 | Zebron platform team (written with Claude) | §13: hiding the Ask for help button and bringing it back. Owner approval needed |
 | 1.59 | 2026-12-22 | Zebron platform team (written with Claude) | §11: emergency numbers by country on Resources. Owner approval needed |
+| 1.59 | 2026-12-22 | Zebron owner | Approved 1.44 to 1.59 ("approve manuals") |

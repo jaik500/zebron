@@ -7,9 +7,9 @@ version: 1.5
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-06
+approved_on: 2026-12-22
 created: 2026-12-05
-last_reviewed: 2026-12-06
+last_reviewed: 2026-12-22
 next_review: 2027-06-06
 classification: Public
 language: en
@@ -448,3 +448,4 @@ reason on that page; contact Zebron.
 | 1.3 | 2026-12-13 | Zebron platform team (written with Claude) | §7: posting as your company; company followers |
 | 1.4 | 2026-12-14 | Zebron platform team (written with Claude) | §7: Manage page on the company page; posting and managing your jobs |
 | 1.5 | 2026-12-22 | Zebron platform team (written with Claude) | Onboarding: organization pages are in French when a person chooses Français; your own content stays as written. Owner approval needed |
+| 1.5 | 2026-12-22 | Zebron owner | Approved 1.1 to 1.5 ("approve manuals") |

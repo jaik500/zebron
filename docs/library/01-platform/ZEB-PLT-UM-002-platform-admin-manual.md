@@ -7,9 +7,9 @@ version: 1.14
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-16
+approved_on: 2026-12-22
 created: 2026-12-05
-last_reviewed: 2026-12-16
+last_reviewed: 2026-12-22
 next_review: 2027-06-06
 classification: Internal
 language: en
@@ -545,3 +545,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.12 | 2026-12-16 | Zebron platform team (written with Claude) | §15: message translation in Usage and costs. Owner approval needed |
 | 1.13 | 2026-12-17 | Zebron platform team (written with Claude) | §11: Separated members (Restricted Network before). Owner approval needed |
 | 1.14 | 2026-12-22 | Zebron platform team (written with Claude) | §4: Country profiles. Owner approval needed |
+| 1.14 | 2026-12-22 | Zebron owner | Approved 1.12 to 1.14 ("approve manuals") |

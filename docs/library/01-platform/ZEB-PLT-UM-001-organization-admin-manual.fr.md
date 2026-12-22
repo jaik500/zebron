@@ -7,9 +7,9 @@ version: 1.5
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-06
+approved_on: 2026-12-22
 created: 2026-12-05
-last_reviewed: 2026-12-06
+last_reviewed: 2026-12-22
 next_review: 2027-06-06
 classification: Public
 language: fr
@@ -500,3 +500,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.3 | 2026-12-13 | Zebron platform team (rédigé avec Claude) | §7 : publier au nom de votre entreprise ; abonnés de l’entreprise |
 | 1.4 | 2026-12-14 | Zebron platform team (rédigé avec Claude) | §7 : Gérer la page sur la page entreprise ; publier et gérer vos offres d’emploi |
 | 1.5 | 2026-12-22 | Zebron platform team (rédigé avec Claude) | Intégration : les pages de l’organisation sont en français quand une personne choisit Français ; votre propre contenu reste tel quel. Approbation du propriétaire nécessaire |
+| 1.5 | 2026-12-22 | Zebron owner | Approuvé 1.1 à 1.5 ("approve manuals") |
