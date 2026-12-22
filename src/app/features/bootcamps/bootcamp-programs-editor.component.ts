@@ -18,6 +18,7 @@ import {
   slugify,
 } from './bootcamp.model';
 import { BootcampService, PAGE_STATS_ID } from './bootcamp.service';
+import { TranslatePipe } from '../../core/i18n/translate.pipe';
 
 /** A program while editing: lists as comma-separated text. */
 interface ProgramDraft extends Omit<BootcampProgram, 'skills' | 'certifications'> {
@@ -33,29 +34,29 @@ interface ProgramDraft extends Omit<BootcampProgram, 'skills' | 'certifications'
 @Component({
   selector: 'app-bootcamp-programs-editor',
   standalone: true,
-  imports: [FormsModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatCheckboxModule, MatIconModule],
+  imports: [FormsModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatCheckboxModule, MatIconModule, TranslatePipe],
   template: `
     @if (pageViews() !== null) {
       <p class="mb-3 text-xs text-gray-500">
         <mat-icon class="!h-3.5 !w-3.5 align-[-2px] !text-[14px]" aria-hidden="true">visibility</mat-icon>
-        {{ pageViews() }} page views since programs were added.
+        {{ '{0} page views since programs were added.' | t: [pageViews()] }}
       </p>
     }
       <section class="space-y-3">
         <div class="flex items-center gap-2">
           <div>
-          <h3 class="text-base font-semibold text-gray-900">Programs ({{ programs().length }})</h3>
-          <p class="mt-1 text-sm text-gray-500">Courses of study this bootcamp offers, with start dates and Zebron's take. Shown on its page.</p>
+          <h3 class="text-base font-semibold text-gray-900">{{ 'Programs ({0})' | t: [programs().length] }}</h3>
+          <p class="mt-1 text-sm text-gray-500">{{ 'Courses of study this bootcamp offers, with start dates and Zebron\\'s take. Shown on its page.' | t }}</p>
         </div>
           <button type="button" (click)="addProgram()" class="ml-auto inline-flex h-9 items-center gap-1 rounded-lg border border-[#007979] px-3 text-sm font-semibold text-[#007979] hover:bg-[#007979]/10">
             <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">add</mat-icon>
-            Add program
+            {{ 'Add program' | t }}
           </button>
         </div>
 
         @if (!programs().length) {
           <p class="rounded-xl border border-dashed border-gray-300 bg-white px-4 py-6 text-center text-sm text-gray-500">
-            No programs yet. A program is one course of study, for example "Cybersecurity, 16 weeks, evenings".
+            {{ 'No programs yet. A program is one course of study, for example "Cybersecurity, 16 weeks, evenings".' | t }}
           </p>
         }
 
@@ -64,16 +65,16 @@ interface ProgramDraft extends Omit<BootcampProgram, 'skills' | 'certifications'
             <div class="flex items-center gap-2 border-b border-gray-100 px-4 py-2.5 sm:px-5">
               <button type="button" (click)="toggleProgram(index)" class="flex min-w-0 flex-1 items-center gap-1 text-left">
                 <mat-icon class="!h-5 !w-5 !text-[20px] text-gray-500" aria-hidden="true">{{ openProgram() === index ? 'expand_less' : 'expand_more' }}</mat-icon>
-                <span class="truncate text-sm font-semibold text-[#032D42]">{{ program.title || 'New program' }}</span>
+                <span class="truncate text-sm font-semibold text-[#032D42]">{{ (program.title || 'New program') | t }}</span>
                 @if (program.recommended) {
-                  <span class="ml-1 shrink-0 rounded-full bg-[#007979]/10 px-1.5 py-px text-[11px] font-semibold text-[#007979]">Recommended</span>
+                  <span class="ml-1 shrink-0 rounded-full bg-[#007979]/10 px-1.5 py-px text-[11px] font-semibold text-[#007979]">{{ 'Recommended' | t }}</span>
                 }
               </button>
               @if (program.id && stats().has(program.id)) {
-            <span class="hidden text-xs text-gray-500 sm:inline" title="Apply clicks">{{ stats().get(program.id) }} Apply clicks</span>
+            <span class="hidden text-xs text-gray-500 sm:inline" [title]="'Apply clicks' | t">{{ '{0} Apply clicks' | t: [stats().get(program.id)] }}</span>
           }
           <button type="button" (click)="removeProgram(index)" class="inline-flex h-8 items-center rounded-lg px-2 text-xs font-medium text-red-600 hover:bg-red-50" [attr.aria-label]="'Remove ' + (program.title || 'program')">
-                Remove
+                {{ 'Remove' | t }}
               </button>
             </div>
 
@@ -81,11 +82,11 @@ interface ProgramDraft extends Omit<BootcampProgram, 'skills' | 'certifications'
               <div class="px-4 py-4 sm:px-5">
                 <div class="grid gap-x-3 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
                   <mat-form-field appearance="outline" class="zb-field">
-                    <mat-label>Program title</mat-label>
+                    <mat-label>{{ 'Program title' | t }}</mat-label>
                     <input matInput [name]="'title' + index" [(ngModel)]="program.title" required maxlength="120" />
                   </mat-form-field>
                   <mat-form-field appearance="outline" class="zb-field">
-                    <mat-label>Field</mat-label>
+                    <mat-label>{{ 'Field' | t }}</mat-label>
                     <mat-select [name]="'field' + index" [(ngModel)]="program.field">
                       @for (option of fields; track option.value) {
                         <mat-option [value]="option.value">{{ option.label }}</mat-option>
@@ -94,7 +95,7 @@ interface ProgramDraft extends Omit<BootcampProgram, 'skills' | 'certifications'
                   </mat-form-field>
                 </div>
                 <mat-form-field appearance="outline" class="zb-field">
-                  <mat-label>Summary</mat-label>
+                  <mat-label>{{ 'Summary' | t }}</mat-label>
                   <textarea matInput [name]="'summary' + index" rows="3" [(ngModel)]="program.summary" maxlength="2000"></textarea>
                 </mat-form-field>
 
@@ -108,7 +109,7 @@ interface ProgramDraft extends Omit<BootcampProgram, 'skills' | 'certifications'
                     </mat-select>
                   </mat-form-field>
                   <mat-form-field appearance="outline" class="zb-field">
-                    <mat-label>Schedule</mat-label>
+                    <mat-label>{{ 'Schedule' | t }}</mat-label>
                     <mat-select [name]="'schedule' + index" [(ngModel)]="program.schedule">
                       @for (option of schedules; track option.value) {
                         <mat-option [value]="option.value">{{ option.label }}</mat-option>
@@ -116,11 +117,11 @@ interface ProgramDraft extends Omit<BootcampProgram, 'skills' | 'certifications'
                     </mat-select>
                   </mat-form-field>
                   <mat-form-field appearance="outline" class="zb-field">
-                    <mat-label>Length (weeks)</mat-label>
+                    <mat-label>{{ 'Length (weeks)' | t }}</mat-label>
                     <input matInput type="number" min="1" [name]="'weeks' + index" [(ngModel)]="program.durationWeeks" />
                   </mat-form-field>
                   <mat-form-field appearance="outline" class="zb-field">
-                    <mat-label>Hours per week</mat-label>
+                    <mat-label>{{ 'Hours per week' | t }}</mat-label>
                     <input matInput type="number" min="1" [name]="'hours' + index" [(ngModel)]="program.hoursPerWeek" />
                   </mat-form-field>
                 </div>
@@ -128,17 +129,17 @@ interface ProgramDraft extends Omit<BootcampProgram, 'skills' | 'certifications'
                 <!-- Cost -->
                 <div class="grid gap-x-3 sm:grid-cols-[180px_minmax(0,1fr)]">
                   <mat-form-field appearance="outline" class="zb-field">
-                    <mat-label>Tuition (USD)</mat-label>
+                    <mat-label>{{ 'Tuition (USD)' | t }}</mat-label>
                     <input matInput type="number" min="0" [name]="'tuition' + index" [(ngModel)]="program.tuition" />
-                    <mat-hint>0 = free; blank = not published</mat-hint>
+                    <mat-hint>{{ '0 = free; blank = not published' | t }}</mat-hint>
                   </mat-form-field>
                   <mat-form-field appearance="outline" class="zb-field">
-                    <mat-label>Cost note</mat-label>
-                    <input matInput [name]="'costNote' + index" [(ngModel)]="program.costNote" placeholder="e.g. Free for Maryland residents through WIOA" />
+                    <mat-label>{{ 'Cost note' | t }}</mat-label>
+                    <input matInput [name]="'costNote' + index" [(ngModel)]="program.costNote" [placeholder]="'e.g. Free for Maryland residents through WIOA' | t" />
                   </mat-form-field>
                 </div>
                 <fieldset class="mb-4">
-                  <legend class="mb-1 text-xs font-semibold text-gray-600">Ways to pay</legend>
+                  <legend class="mb-1 text-xs font-semibold text-gray-600">{{ 'Ways to pay' | t }}</legend>
                   <div class="flex flex-wrap gap-x-4 gap-y-1">
                     @for (option of financing; track option.value) {
                       <mat-checkbox
@@ -154,77 +155,77 @@ interface ProgramDraft extends Omit<BootcampProgram, 'skills' | 'certifications'
 
                 <!-- Who it is for -->
                 <mat-form-field appearance="outline" class="zb-field">
-                  <mat-label>Prerequisites</mat-label>
+                  <mat-label>{{ 'Prerequisites' | t }}</mat-label>
                   <textarea matInput [name]="'prereq' + index" rows="2" [(ngModel)]="program.prerequisites" placeholder="e.g. Basic computer skills; high school diploma or GED"></textarea>
                 </mat-form-field>
                 <mat-form-field appearance="outline" class="zb-field">
-                  <mat-label>Work authorization or residency requirements</mat-label>
-                  <input matInput [name]="'auth' + index" [(ngModel)]="program.workAuthorization" placeholder="As the bootcamp states it, e.g. Open to all; WIOA funding needs work authorization" />
+                  <mat-label>{{ 'Work authorization or residency requirements' | t }}</mat-label>
+                  <input matInput [name]="'auth' + index" [(ngModel)]="program.workAuthorization" [placeholder]="'As the bootcamp states it, e.g. Open to all; WIOA funding needs work authorization' | t" />
                 </mat-form-field>
                 <div class="mb-3 flex flex-wrap gap-x-6 gap-y-1">
-                  <mat-checkbox [name]="'degree' + index" [(ngModel)]="program.requiresDegree">Requires a college degree</mat-checkbox>
-                  <mat-checkbox [name]="'english' + index" [(ngModel)]="program.englishSupport">English support for non-native speakers</mat-checkbox>
+                  <mat-checkbox [name]="'degree' + index" [(ngModel)]="program.requiresDegree">{{ 'Requires a college degree' | t }}</mat-checkbox>
+                  <mat-checkbox [name]="'english' + index" [(ngModel)]="program.englishSupport">{{ 'English support for non-native speakers' | t }}</mat-checkbox>
                 </div>
 
                 <!-- Skills and outcomes -->
                 <div class="grid gap-x-3 sm:grid-cols-2">
                   <mat-form-field appearance="outline" class="zb-field">
-                    <mat-label>Skills taught</mat-label>
-                    <input matInput [name]="'skills' + index" [(ngModel)]="program.skillsText" placeholder="Networking, Linux, Security+" />
-                    <mat-hint>Commas between. Matched with jobs and courses.</mat-hint>
+                    <mat-label>{{ 'Skills taught' | t }}</mat-label>
+                    <input matInput [name]="'skills' + index" [(ngModel)]="program.skillsText" [placeholder]="'Networking, Linux, Security+' | t" />
+                    <mat-hint>{{ 'Commas between. Matched with jobs and courses.' | t }}</mat-hint>
                   </mat-form-field>
                   <mat-form-field appearance="outline" class="zb-field">
-                    <mat-label>Certifications it prepares for</mat-label>
-                    <input matInput [name]="'certs' + index" [(ngModel)]="program.certificationsText" placeholder="CompTIA A+, Security+" />
+                    <mat-label>{{ 'Certifications it prepares for' | t }}</mat-label>
+                    <input matInput [name]="'certs' + index" [(ngModel)]="program.certificationsText" [placeholder]="'CompTIA A+, Security+' | t" />
                   </mat-form-field>
                 </div>
                 <div class="grid gap-x-3 sm:grid-cols-[180px_minmax(0,1fr)]">
                   <mat-form-field appearance="outline" class="zb-field">
-                    <mat-label>Hired within 6 months (%)</mat-label>
+                    <mat-label>{{ 'Hired within 6 months (%)' | t }}</mat-label>
                     <input matInput type="number" min="0" max="100" [name]="'placement' + index" [(ngModel)]="program.placementRate" />
                   </mat-form-field>
                   <mat-form-field appearance="outline" class="zb-field">
-                    <mat-label>Source of that figure</mat-label>
-                    <input matInput [name]="'source' + index" [(ngModel)]="program.outcomesSource" placeholder="e.g. 2025 outcomes report (link)" />
+                    <mat-label>{{ 'Source of that figure' | t }}</mat-label>
+                    <input matInput [name]="'source' + index" [(ngModel)]="program.outcomesSource" [placeholder]="'e.g. 2025 outcomes report (link)' | t" />
                   </mat-form-field>
                 </div>
 
                 <mat-form-field appearance="outline" class="zb-field">
-                  <mat-label>Apply link</mat-label>
+                  <mat-label>{{ 'Apply link' | t }}</mat-label>
                   <input matInput type="url" [name]="'apply' + index" [(ngModel)]="program.applyUrl" placeholder="https://bootcamp.example.com/apply" />
                 </mat-form-field>
 
                 <!-- Start dates -->
                 <fieldset class="mb-4 rounded-lg border border-gray-200 p-3">
-                  <legend class="px-1 text-xs font-semibold text-gray-600">Start dates</legend>
+                  <legend class="px-1 text-xs font-semibold text-gray-600">{{ 'Start dates' | t }}</legend>
                   @for (start of program.starts; track start; let startIndex = $index) {
                     <div class="flex items-start gap-2">
                       <mat-form-field appearance="outline" class="zb-field zb-field--grow">
-                        <mat-label>Class starts</mat-label>
+                        <mat-label>{{ 'Class starts' | t }}</mat-label>
                         <input matInput type="date" [name]="'start' + index + '-' + startIndex" [(ngModel)]="start.date" />
                       </mat-form-field>
                       <mat-form-field appearance="outline" class="zb-field zb-field--grow">
-                        <mat-label>Apply by (optional)</mat-label>
+                        <mat-label>{{ 'Apply by (optional)' | t }}</mat-label>
                         <input matInput type="date" [name]="'deadline' + index + '-' + startIndex" [(ngModel)]="start.deadline" />
                       </mat-form-field>
-                      <button type="button" (click)="program.starts.splice(startIndex, 1)" class="mt-2 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100" aria-label="Remove start date">
+                      <button type="button" (click)="program.starts.splice(startIndex, 1)" class="mt-2 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-gray-500 hover:bg-gray-100" [attr.aria-label]="'Remove start date' | t">
                         <mat-icon aria-hidden="true">close</mat-icon>
                       </button>
                     </div>
                   }
                   <button type="button" (click)="program.starts.push({ date: '', deadline: '' })" class="inline-flex h-8 items-center gap-1 rounded-lg px-2 text-sm font-medium text-[#007979] hover:bg-[#007979]/10">
                     <mat-icon class="!h-4 !w-4 !text-base" aria-hidden="true">add</mat-icon>
-                    Add a start date
+                    {{ 'Add a start date' | t }}
                   </button>
                 </fieldset>
 
                 <!-- Zebron's take -->
                 <div class="rounded-lg border border-[#007979]/25 bg-[#007979]/5 p-3">
                   <mat-checkbox [name]="'rec' + index" [(ngModel)]="program.recommended">
-                    <span class="text-sm font-semibold text-[#032D42]">Recommended by Zebron</span>
+                    <span class="text-sm font-semibold text-[#032D42]">{{ 'Recommended by Zebron' | t }}</span>
                   </mat-checkbox>
                   <mat-form-field appearance="outline" class="zb-field mt-2">
-                    <mat-label>Zebron's take (shown on the program page)</mat-label>
+                    <mat-label>{{ 'Zebron\\'s take (shown on the program page)' | t }}</mat-label>
                     <textarea
                       matInput
                       [name]="'take' + index"

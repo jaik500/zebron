@@ -16,11 +16,12 @@ import { ContactMessageService } from '../../../../core/services/contact-message
 
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 @Component({
   selector: 'app-contact',
   standalone: true,
 
-  imports: [ReactiveFormsModule, RouterLink, MatFormFieldModule, MatInputModule],
+  imports: [ReactiveFormsModule, RouterLink, MatFormFieldModule, MatInputModule, TranslatePipe],
 
   template: `
     <main class="min-h-screen bg-gray-50 pt-16">
@@ -52,7 +53,7 @@ import { MatInputModule } from '@angular/material/input';
                  tracking-[0.18em]
                  text-[#7DD3D3]"
               >
-                Get in touch
+                {{ 'Get in touch' | t }}
               </p>
             </div>
 
@@ -67,7 +68,7 @@ import { MatInputModule } from '@angular/material/input';
                transition
                hover:text-[#12BFC3]"
             >
-              ← Resource Directory
+              {{ '← Resource Directory' | t }}
             </a>
           </div>
 
@@ -82,8 +83,7 @@ import { MatInputModule } from '@angular/material/input';
              sm:text-base
              sm:leading-6"
           >
-            Have a question, suggestion, partnership idea, or need help with something on Zebron?
-            Send us a message.
+            {{ 'Have a question, suggestion, partnership idea, or need help with something on Zebron? Send us a message.' | t }}
           </p>
 
           <!-- Accent -->
@@ -126,7 +126,7 @@ import { MatInputModule } from '@angular/material/input';
                        tracking-wide
                        text-[#007979]"
               >
-                Connect
+                {{ 'Connect' | t }}
               </p>
 
               <h2
@@ -135,7 +135,7 @@ import { MatInputModule } from '@angular/material/input';
                        font-bold
                        text-[#032D42]"
               >
-                We'd love to hear from you
+                {{ 'We\\'d love to hear from you' | t }}
               </h2>
 
               <p
@@ -144,8 +144,7 @@ import { MatInputModule } from '@angular/material/input';
                        leading-6
                        text-gray-600"
               >
-                Whether you're suggesting a resource, reporting an issue, exploring a partnership,
-                or simply have a question, we're here to listen.
+                {{ 'Whether you\\'re suggesting a resource, reporting an issue, exploring a partnership, or simply have a question, we\\'re here to listen.' | t }}
               </p>
 
               <!-- Resource suggestion -->
@@ -162,7 +161,7 @@ import { MatInputModule } from '@angular/material/input';
                          font-bold
                          text-[#032D42]"
                 >
-                  Have a resource to share?
+                  {{ 'Have a resource to share?' | t }}
                 </h3>
 
                 <p
@@ -171,7 +170,7 @@ import { MatInputModule } from '@angular/material/input';
                          leading-5
                          text-gray-600"
                 >
-                  Use our dedicated resource submission form so our team can review it.
+                  {{ 'Use our dedicated resource submission form so our team can review it.' | t }}
                 </p>
 
                 <a
@@ -183,7 +182,7 @@ import { MatInputModule } from '@angular/material/input';
                          text-[#007979]
                          hover:text-[#006666]"
                 >
-                  Submit a resource →
+                  {{ 'Submit a resource →' | t }}
                 </a>
               </div>
 
@@ -201,7 +200,7 @@ import { MatInputModule } from '@angular/material/input';
                          font-bold
                          text-[#032D42]"
                 >
-                  Looking for resources?
+                  {{ 'Looking for resources?' | t }}
                 </h3>
 
                 <p
@@ -210,8 +209,7 @@ import { MatInputModule } from '@angular/material/input';
                          leading-5
                          text-gray-600"
                 >
-                  Browse the Zebron Resource Directory to find organizations, programs, services,
-                  and tools.
+                  {{ 'Browse the Zebron Resource Directory to find organizations, programs, services, and tools.' | t }}
                 </p>
 
                 <a
@@ -223,7 +221,7 @@ import { MatInputModule } from '@angular/material/input';
                          text-[#007979]
                          hover:text-[#006666]"
                 >
-                  Browse resources →
+                  {{ 'Browse resources →' | t }}
                 </a>
               </div>
             </section>
@@ -264,7 +262,7 @@ import { MatInputModule } from '@angular/material/input';
                        text-xl
                        font-bold"
               >
-                Send us a message
+                {{ 'Send us a message' | t }}
               </h2>
 
               <p
@@ -272,9 +270,9 @@ import { MatInputModule } from '@angular/material/input';
                        text-sm
                        text-white/70"
               >
-                Fields marked with
+                {{ 'Fields marked with' | t }}
                 <span class="text-[#7DD3D3]">*</span>
-                are required.
+                {{ 'are required.' | t }}
               </p>
             </div>
 
@@ -285,17 +283,17 @@ import { MatInputModule } from '@angular/material/input';
                      ================================================= -->
                 <div>
                   <mat-form-field appearance="outline" class="zb-field">
-                    <mat-label>Your name</mat-label>
+                    <mat-label>{{ 'Your name' | t }}</mat-label>
                     <input
                       matInput
                       id="name"
                       type="text"
                       formControlName="name"
                       autocomplete="name"
-                      placeholder="Your name"
+                      [placeholder]="'Your name' | t"
                     />
                     @if (invalid('name')) {
-                      <mat-error>Please enter your name.</mat-error>
+                      <mat-error>{{ 'Please enter your name.' | t }}</mat-error>
                     }
                   </mat-form-field>
                 </div>
@@ -305,7 +303,7 @@ import { MatInputModule } from '@angular/material/input';
                      ================================================= -->
                 <div>
                   <mat-form-field appearance="outline" class="zb-field">
-                    <mat-label>Email address</mat-label>
+                    <mat-label>{{ 'Email address' | t }}</mat-label>
                     <input
                       matInput
                       id="email"
@@ -315,7 +313,7 @@ import { MatInputModule } from '@angular/material/input';
                       placeholder="you@example.com"
                     />
                     @if (invalid('email')) {
-                      <mat-error>Please enter a valid email address.</mat-error>
+                      <mat-error>{{ 'Please enter a valid email address.' | t }}</mat-error>
                     }
                   </mat-form-field>
                 </div>
@@ -325,16 +323,16 @@ import { MatInputModule } from '@angular/material/input';
                      ================================================= -->
                 <div>
                   <mat-form-field appearance="outline" class="zb-field">
-                    <mat-label>Subject</mat-label>
+                    <mat-label>{{ 'Subject' | t }}</mat-label>
                     <input
                       matInput
                       id="subject"
                       type="text"
                       formControlName="subject"
-                      placeholder="How can we help?"
+                      [placeholder]="'How can we help?' | t"
                     />
                     @if (invalid('subject')) {
-                      <mat-error>Please enter a subject.</mat-error>
+                      <mat-error>{{ 'Please enter a subject.' | t }}</mat-error>
                     }
                   </mat-form-field>
                 </div>
@@ -344,7 +342,7 @@ import { MatInputModule } from '@angular/material/input';
                      ================================================= -->
                 <div>
                   <mat-form-field appearance="outline" class="zb-field">
-                    <mat-label>WhatsApp number (optional)</mat-label>
+                    <mat-label>{{ 'WhatsApp number (optional)' | t }}</mat-label>
                     <input
                       matInput
                       id="whatsapp"
@@ -356,9 +354,9 @@ import { MatInputModule } from '@angular/material/input';
                       placeholder="+1 514 555 0101"
                     />
                     @if (invalid('whatsapp')) {
-                      <mat-error>Enter your number with its country code, for example +1 514 555 0101.</mat-error>
+                      <mat-error>{{ 'Enter your number with its country code, for example +1 514 555 0101.' | t }}</mat-error>
                     } @else {
-                      <mat-hint>Add it if you'd like us to reply on WhatsApp. We always reply by email too.</mat-hint>
+                      <mat-hint>{{ 'Add it if you\\'d like us to reply on WhatsApp. We always reply by email too.' | t }}</mat-hint>
                     }
                   </mat-form-field>
                 </div>
@@ -378,7 +376,7 @@ import { MatInputModule } from '@angular/material/input';
                       placeholder="Tell us how we can help..."
                     ></textarea>
                     @if (invalid('message')) {
-                      <mat-error>Please enter a message.</mat-error>
+                      <mat-error>{{ 'Please enter a message.' | t }}</mat-error>
                     }
                     <mat-hint align="end">{{ form.controls.message.value.length }}/5000</mat-hint>
                   </mat-form-field>
@@ -395,7 +393,7 @@ import { MatInputModule } from '@angular/material/input';
                          overflow-hidden"
                   aria-hidden="true"
                 >
-                  <label for="website"> Website </label>
+                  <label for="website"> {{ 'Website' | t }} </label>
 
                   <input
                     id="website"
@@ -421,8 +419,7 @@ import { MatInputModule } from '@angular/material/input';
                            leading-6
                            text-gray-600"
                   >
-                    Your message will be securely received by Zebron and used only to respond to
-                    your inquiry.
+                    {{ 'Your message will be securely received by Zebron and used only to respond to your inquiry.' | t }}
                   </p>
                 </div>
 
@@ -449,7 +446,7 @@ import { MatInputModule } from '@angular/material/input';
                            transition
                            hover:bg-gray-50"
                   >
-                    Cancel
+                    {{ 'Cancel' | t }}
                   </a>
 
                   <button
@@ -485,10 +482,10 @@ import { MatInputModule } from '@angular/material/input';
                                  border-t-white"
                         ></span>
 
-                        Sending...
+                        {{ 'Sending...' | t }}
                       </span>
                     } @else {
-                      Send Message
+                      {{ 'Send Message' | t }}
                     }
                   </button>
                 </div>

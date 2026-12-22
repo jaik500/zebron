@@ -10,10 +10,11 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
 
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
+import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 @Component({
   selector: 'app-donate',
   standalone: true,
-  imports: [FormsModule, MatFormFieldModule, MatInputModule],
+  imports: [FormsModule, MatFormFieldModule, MatInputModule, TranslatePipe],
   template: `
     <!-- Header -->
     <!-- Header -->
@@ -29,8 +30,7 @@ import { MatInputModule } from '@angular/material/input';
            text-blue-100
            sm:text-base"
       >
-        Your support helps Zebron connect people with trusted resources, services, organizations,
-        and opportunities.
+        {{ 'Your support helps Zebron connect people with trusted resources, services, organizations, and opportunities.' | t }}
       </p>
     </div>
 
@@ -56,7 +56,7 @@ import { MatInputModule } from '@angular/material/input';
                 class="text-lg font-semibold
                        text-gray-900"
               >
-                Choose a donation amount
+                {{ 'Choose a donation amount' | t }}
               </h2>
 
               <div
@@ -89,7 +89,7 @@ import { MatInputModule } from '@angular/material/input';
             <div class="mt-6">
 
               <mat-form-field appearance="outline" class="zb-field">
-                  <mat-label>Or enter a custom amount</mat-label>
+                  <mat-label>{{ 'Or enter a custom amount' | t }}</mat-label>
                   <input matInput
                   id="customAmount"
                   name="customAmount"
@@ -109,7 +109,7 @@ import { MatInputModule } from '@angular/material/input';
             <div class="mt-6">
 
               <mat-form-field appearance="outline" class="zb-field">
-                <mat-label>Email (optional)</mat-label>
+                <mat-label>{{ 'Email (optional)' | t }}</mat-label>
                 <input matInput
                 id="email"
                 name="email"
@@ -124,7 +124,7 @@ import { MatInputModule } from '@angular/material/input';
                 class="mt-2 text-xs
                        text-gray-500"
               >
-                Your email can be used to send a donation receipt.
+                {{ 'Your email can be used to send a donation receipt.' | t }}
               </p>
             </div>
 
@@ -161,9 +161,9 @@ import { MatInputModule } from '@angular/material/input';
                      disabled:opacity-60"
             >
               @if (processing()) {
-                Processing...
+                {{ 'Processing...' | t }}
               } @else {
-                Donate
+                {{ 'Donate' | t }}
                 @if (selectedAmount() > 0) {
                   {{ formatCurrency(selectedAmount()) }}
                 }
@@ -175,7 +175,7 @@ import { MatInputModule } from '@angular/material/input';
                      text-xs leading-5
                      text-gray-500"
             >
-              Secure payment powered by Stripe. Zebron does not store your card information.
+              {{ 'Secure payment powered by Stripe. Zebron does not store your card information.' | t }}
             </p>
           </div>
         </section>

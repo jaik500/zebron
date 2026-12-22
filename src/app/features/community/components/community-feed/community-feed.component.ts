@@ -116,7 +116,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
           <mat-spinner diameter="14" />
 
           <span class="text-xs text-slate-600">
-            Updating…
+            {{ 'Updating…' | t }}
           </span>
         </div>
       }
@@ -140,7 +140,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
             <mat-spinner diameter="36" />
 
             <p class="text-sm text-slate-500">
-              Loading community posts…
+              {{ 'Loading community posts…' | t }}
             </p>
           </div>
         </mat-card>
@@ -169,7 +169,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
               <h3
                 class="font-semibold text-red-900"
               >
-                Unable to load community posts
+                {{ 'Unable to load community posts' | t }}
               </h3>
 
               <p
@@ -189,7 +189,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
                   refresh
                 </mat-icon>
 
-                Try again
+                {{ 'Try again' | t }}
               </button>
 
             </div>
@@ -236,7 +236,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
                      font-semibold
                      text-slate-900"
             >
-              No posts found
+              {{ 'No posts found' | t }}
             </h2>
 
             <p
@@ -245,14 +245,9 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
                      text-slate-500"
             >
               @if (store.hasActiveFilters()) {
-                There are no posts matching your
-                current filters. Try selecting
-                another topic or clearing your
-                filters.
+                {{ 'There are no posts matching your current filters. Try selecting another topic or clearing your filters.' | t }}
               } @else {
-                Be the first person to start a
-                conversation with the Zebron
-                community.
+                {{ 'Be the first person to start a conversation with the Zebron community.' | t }}
               }
             </p>
 
@@ -267,7 +262,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
                   filter_alt_off
                 </mat-icon>
 
-                Clear filters
+                {{ 'Clear filters' | t }}
               </button>
             }
 
@@ -348,7 +343,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
                   class="mr-2"
                 />
 
-                Loading…
+                {{ 'Loading…' | t }}
               </button>
             }
 
@@ -362,7 +357,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
                   expand_more
                 </mat-icon>
 
-                Load more posts
+                {{ 'Load more posts' | t }}
               </button>
             }
 

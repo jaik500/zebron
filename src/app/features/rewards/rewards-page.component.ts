@@ -139,7 +139,7 @@ import { RewardsService } from './rewards.service';
                       <span class="mt-1 flex items-center rounded-xl border border-brand-line focus-within:border-brand">
                         <span class="pl-3 text-slate-500">+237</span>
                         <input name="payoutNumber" [(ngModel)]="payoutNumber" inputmode="tel" autocomplete="tel-national" required maxlength="20"
-                          class="h-11 min-w-0 flex-1 rounded-xl bg-transparent px-2 outline-none" placeholder="6XX XX XX XX" />
+                          class="h-11 min-w-0 flex-1 rounded-xl bg-transparent px-2 outline-none" [placeholder]="'6XX XX XX XX' | t" />
                       </span>
                       <span class="mt-1 block text-xs text-slate-500">{{ 'Rewards are sent to this number. You cannot change it yourself later.' | t }}</span>
                     </label>

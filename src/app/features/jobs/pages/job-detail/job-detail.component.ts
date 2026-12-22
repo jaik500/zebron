@@ -45,7 +45,7 @@ import { CourseService } from '../../../courses/course.service';
             class="zb-back-nav inline-flex h-9 shrink-0 items-center gap-1 rounded-lg px-2 text-sm font-medium text-white/90 transition hover:bg-white/15 hover:text-white focus:outline-none focus:ring-2 focus:ring-white/50"
           >
             <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">arrow_back</mat-icon>
-            Job board
+            {{ 'Job board' | t }}
           </button>
 
           @if (job(); as barJob) {
@@ -53,7 +53,7 @@ import { CourseService } from '../../../courses/course.service';
               {{ barJob.title }}
             </span>
             <div class="ml-auto flex shrink-0 items-center gap-1">
-              <app-share-menu variant="icon-light" label="Share" [url]="'/jobs/' + barJob.id" [title]="barJob.title" />
+              <app-share-menu variant="icon-light" [label]="'Share' | t" [url]="'/jobs/' + barJob.id" [title]="barJob.title" />
               <app-save-job-button [job]="barJob" [iconOnly]="true" [onDark]="true" />
               @if (barJob.applicationUrl) {
                 <a
@@ -62,9 +62,9 @@ import { CourseService } from '../../../courses/course.service';
                   rel="noopener noreferrer"
                   class="inline-flex h-9 items-center gap-1 rounded-lg bg-white px-3 text-sm font-semibold text-[#007979] shadow-sm hover:bg-gray-100"
                 >
-                  Apply
+                  {{ 'Apply' | t }}
                   <mat-icon class="!h-4 !w-4 !text-base" aria-hidden="true">open_in_new</mat-icon>
-                  <span class="sr-only">(opens the employer's site)</span>
+                  <span class="sr-only">{{ '(opens the employer\\'s site)' | t }}</span>
                 </a>
               }
             </div>
@@ -114,7 +114,7 @@ import { CourseService } from '../../../courses/course.service';
                      text-sm
                      text-gray-500"
             >
-              Loading job details...
+              {{ 'Loading job details...' | t }}
             </p>
           </section>
         }
@@ -153,7 +153,7 @@ import { CourseService } from '../../../courses/course.service';
                      font-bold
                      text-[#032D42]"
             >
-              Job unavailable
+              {{ 'Job unavailable' | t }}
             </h2>
 
             <p
@@ -183,7 +183,7 @@ import { CourseService } from '../../../courses/course.service';
                      transition
                      hover:bg-[#006666]"
             >
-              ← Browse Jobs
+              {{ '← Browse Jobs' | t }}
             </a>
           </section>
         }
@@ -230,7 +230,7 @@ import { CourseService } from '../../../courses/course.service';
                            font-semibold
                            text-yellow-700"
                   >
-                    ⭐ Featured Opportunity
+                    {{ '⭐ Featured Opportunity' | t }}
                   </span>
                 }
 
@@ -269,13 +269,13 @@ import { CourseService } from '../../../courses/course.service';
                 @if (currentJob.sourceName || currentJob.postedAt || currentJob.createdAt) {
                   <p class="mt-1 text-sm text-gray-500">
                     @if (currentJob.sourceName) {
-                      Listed on {{ currentJob.sourceName }}
+                      {{ 'Listed on {0}' | t: [currentJob.sourceName] }}
                     }
                     @if (currentJob.postedAt ?? currentJob.createdAt; as postedOn) {
                       @if (currentJob.sourceName) {
                         ·
                       }
-                      Posted {{ formatDeadline(postedOn) }}
+                      {{ 'Posted {0}' | t: [formatDeadline(postedOn)] }}
                     }
                   </p>
                 }
@@ -361,12 +361,12 @@ import { CourseService } from '../../../courses/course.service';
                            font-bold
                            text-[#032D42]"
                   >
-                    Job Description
+                    {{ 'Job Description' | t }}
                   </h3>
 
                   @if (jobPreview()) {
                     <!-- The board's copy is shown; the full description is on its way. -->
-                    <div class="mt-4 space-y-3" aria-busy="true" aria-label="Loading the job description">
+                    <div class="mt-4 space-y-3" aria-busy="true" [attr.aria-label]="'Loading the job description' | t">
                       <div class="h-3 w-full animate-pulse rounded bg-gray-100"></div>
                       <div class="h-3 w-11/12 animate-pulse rounded bg-gray-100"></div>
                       <div class="h-3 w-full animate-pulse rounded bg-gray-100"></div>
@@ -401,7 +401,7 @@ import { CourseService } from '../../../courses/course.service';
                              font-bold
                              text-[#032D42]"
                     >
-                      Skills
+                      {{ 'Skills' | t }}
                     </h3>
 
                     <div
@@ -443,7 +443,7 @@ import { CourseService } from '../../../courses/course.service';
                              font-bold
                              text-[#032D42]"
                     >
-                      Tags
+                      {{ 'Tags' | t }}
                     </h3>
 
                     <div
@@ -473,8 +473,8 @@ import { CourseService } from '../../../courses/course.service';
                      ================================================= -->
                 @if (preparation().length) {
                   <section class="mt-8 border-t border-gray-100 pt-8">
-                    <h3 class="text-lg font-bold text-[#032D42]">Prepare for this job</h3>
-                    <p class="mt-1 text-sm text-gray-500">Free Zebron courses that teach skills this job asks for.</p>
+                    <h3 class="text-lg font-bold text-[#032D42]">{{ 'Prepare for this job' | t }}</h3>
+                    <p class="mt-1 text-sm text-gray-500">{{ 'Free Zebron courses that teach skills this job asks for.' | t }}</p>
                     <ul class="mt-4 grid gap-3 sm:grid-cols-2">
                       @for (course of preparation(); track course.id) {
                         <li>
@@ -516,7 +516,7 @@ import { CourseService } from '../../../courses/course.service';
                          font-bold
                          text-[#032D42]"
                 >
-                  Interested in this opportunity?
+                  {{ 'Interested in this opportunity?' | t }}
                 </h3>
 
                 <p
@@ -525,7 +525,7 @@ import { CourseService } from '../../../courses/course.service';
                          leading-6
                          text-gray-500"
                 >
-                  Review the requirements and submit your application through the employer.
+                  {{ 'Review the requirements and submit your application through the employer.' | t }}
                 </p>
 
                 <!-- Apply (two thirds) and Save (one third) on one line. -->
@@ -537,11 +537,11 @@ import { CourseService } from '../../../courses/course.service';
                       rel="noopener noreferrer"
                       class="col-span-2 flex h-11 items-center justify-center whitespace-nowrap rounded-lg bg-[#007979] px-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#006666]"
                     >
-                      Apply Now →
+                      {{ 'Apply Now →' | t }}
                     </a>
                   } @else {
                     <div class="col-span-2 flex min-h-11 items-center justify-center rounded-lg bg-gray-50 p-2 text-center text-xs text-gray-500">
-                      No application link provided.
+                      {{ 'No application link provided.' | t }}
                     </div>
                   }
                   <div class="col-span-1">
@@ -550,7 +550,7 @@ import { CourseService } from '../../../courses/course.service';
                 </div>
 
                 <a routerLink="/jobs/my" class="mt-3 block text-center text-sm font-medium text-[#007979] hover:underline">
-                  Saved jobs and alerts
+                  {{ 'Saved jobs and alerts' | t }}
                 </a>
               </section>
 
@@ -570,7 +570,7 @@ import { CourseService } from '../../../courses/course.service';
                          font-bold
                          text-[#032D42]"
                 >
-                  Job Information
+                  {{ 'Job Information' | t }}
                 </h3>
 
                 <dl
@@ -633,7 +633,7 @@ import { CourseService } from '../../../courses/course.service';
                              tracking-wide
                              text-gray-400"
                     >
-                      Employment
+                      {{ 'Employment' | t }}
                     </dt>
 
                     <dd
@@ -654,7 +654,7 @@ import { CourseService } from '../../../courses/course.service';
                              tracking-wide
                              text-gray-400"
                     >
-                      Work Arrangement
+                      {{ 'Work Arrangement' | t }}
                     </dt>
 
                     <dd
@@ -676,7 +676,7 @@ import { CourseService } from '../../../courses/course.service';
                                tracking-wide
                                text-gray-400"
                       >
-                        Category
+                        {{ 'Category' | t }}
                       </dt>
 
                       <dd
@@ -699,7 +699,7 @@ import { CourseService } from '../../../courses/course.service';
                                tracking-wide
                                text-gray-400"
                       >
-                        Compensation
+                        {{ 'Compensation' | t }}
                       </dt>
 
                       <dd
@@ -723,7 +723,7 @@ import { CourseService } from '../../../courses/course.service';
                                tracking-wide
                                text-gray-400"
                       >
-                        Application Deadline
+                        {{ 'Application Deadline' | t }}
                       </dt>
 
                       <dd
@@ -759,7 +759,7 @@ import { CourseService } from '../../../courses/course.service';
                        hover:border-[#007979]
                        hover:text-[#007979]"
               >
-                ← Browse All Jobs
+                {{ '← Browse All Jobs' | t }}
               </a>
             </aside>
           </div>

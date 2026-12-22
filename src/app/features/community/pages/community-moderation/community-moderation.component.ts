@@ -17,6 +17,7 @@ import {
 } from '../../services/community-moderation.service';
 import { CommunityPostService } from '../../services/community-post.service';
 import { CommunityScopeService } from '../../services/community-scope.service';
+import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
 /**
  * Community moderation: open reports and hidden posts.
@@ -28,21 +29,21 @@ import { CommunityScopeService } from '../../services/community-scope.service';
 @Component({
   selector: 'app-community-moderation',
   standalone: true,
-  imports: [DatePipe, RouterLink, MatButtonModule, MatIconModule],
+  imports: [DatePipe, RouterLink, MatButtonModule, MatIconModule, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="min-h-screen bg-gray-50 pt-16">
       <header class="border-b border-white/10 bg-gradient-to-r from-brand via-brand-via to-brand-end">
         <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
           <div>
-            <h1 class="text-2xl font-bold text-white">Moderation</h1>
+            <h1 class="text-2xl font-bold text-white">{{ 'Moderation' | t }}</h1>
             <p class="text-sm text-white/85">
-              {{ isOrganization ? 'Your organization’s private community' : 'RondConnect (public)' }}
+              {{ (isOrganization ? 'Your organization’s private community' : 'RondConnect (public)') | t }}
             </p>
           </div>
           <a mat-stroked-button class="zb-back-nav !border-white/40 !text-white" [routerLink]="homeRoute">
             <mat-icon>arrow_back</mat-icon>
-            Community
+            {{ 'Community' | t }}
           </a>
         </div>
       </header>
@@ -55,13 +56,13 @@ import { CommunityScopeService } from '../../services/community-scope.service';
         <!-- REPORTS -->
         <section class="rounded-xl border border-gray-200 bg-white shadow-sm">
           <div class="flex items-center justify-between border-b border-gray-100 px-5 py-3">
-            <h2 class="font-bold text-gray-900">Open reports</h2>
+            <h2 class="font-bold text-gray-900">{{ 'Open reports' | t }}</h2>
             <span class="rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-semibold text-gray-700">{{ reports().length }}</span>
           </div>
           @if (loading()) {
-            <p class="p-5 text-sm text-gray-500">Loading…</p>
+            <p class="p-5 text-sm text-gray-500">{{ 'Loading…' | t }}</p>
           } @else if (reports().length === 0) {
-            <p class="p-5 text-sm text-gray-500">No open reports.</p>
+            <p class="p-5 text-sm text-gray-500">{{ 'No open reports.' | t }}</p>
           } @else {
             <ul class="divide-y divide-gray-100">
               @for (report of reports(); track report.id) {
@@ -69,10 +70,10 @@ import { CommunityScopeService } from '../../services/community-scope.service';
                   <div class="flex flex-wrap items-start justify-between gap-3">
                     <div class="min-w-0">
                       <a class="font-semibold text-gray-900 hover:text-brand" [routerLink]="postRoute(report.postId)">
-                        {{ report.postTitle || 'Post' }}
+                        {{ (report.postTitle || 'Post') | t }}
                       </a>
                       <p class="mt-0.5 text-xs text-gray-500">
-                        {{ reasonLabel(report.reason) }} · reported by {{ report.reporterName || 'a member' }}
+                        {{ '{0} · reported by {1}' | t: [reasonLabel(report.reason), ((report.reporterName || 'a member') | t)] }}
                         @if (report.createdAt) {
                           · {{ report.createdAt.toDate() | date: 'medium' }}
                         }
@@ -84,13 +85,13 @@ import { CommunityScopeService } from '../../services/community-scope.service';
                     <div class="flex flex-wrap gap-2">
                       <button mat-stroked-button type="button" [disabled]="busy() === report.id" (click)="act(report, 'hide')">
                         <mat-icon>visibility_off</mat-icon>
-                        Hide
+                        {{ 'Hide' | t }}
                       </button>
                       <button mat-stroked-button type="button" class="!text-red-700" [disabled]="busy() === report.id" (click)="act(report, 'remove')">
                         <mat-icon>block</mat-icon>
-                        Remove
+                        {{ 'Remove' | t }}
                       </button>
-                      <button mat-button type="button" [disabled]="busy() === report.id" (click)="dismiss(report)">Dismiss</button>
+                      <button mat-button type="button" [disabled]="busy() === report.id" (click)="dismiss(report)">{{ 'Dismiss' | t }}</button>
                     </div>
                   </div>
                 </li>
@@ -102,11 +103,11 @@ import { CommunityScopeService } from '../../services/community-scope.service';
         <!-- HIDDEN POSTS -->
         <section class="rounded-xl border border-gray-200 bg-white shadow-sm">
           <div class="flex items-center justify-between border-b border-gray-100 px-5 py-3">
-            <h2 class="font-bold text-gray-900">Hidden posts</h2>
+            <h2 class="font-bold text-gray-900">{{ 'Hidden posts' | t }}</h2>
             <span class="rounded-full bg-gray-100 px-2.5 py-0.5 text-xs font-semibold text-gray-700">{{ hidden().length }}</span>
           </div>
           @if (!loading() && hidden().length === 0) {
-            <p class="p-5 text-sm text-gray-500">No hidden posts.</p>
+            <p class="p-5 text-sm text-gray-500">{{ 'No hidden posts.' | t }}</p>
           } @else {
             <ul class="divide-y divide-gray-100">
               @for (post of hidden(); track post.id) {
@@ -123,11 +124,11 @@ import { CommunityScopeService } from '../../services/community-scope.service';
                   <div class="flex gap-2">
                     <button mat-stroked-button type="button" [disabled]="busy() === post.id" (click)="restore(post)">
                       <mat-icon>visibility</mat-icon>
-                      Restore
+                      {{ 'Restore' | t }}
                     </button>
                     <button mat-stroked-button type="button" class="!text-red-700" [disabled]="busy() === post.id" (click)="remove(post)">
                       <mat-icon>block</mat-icon>
-                      Remove
+                      {{ 'Remove' | t }}
                     </button>
                   </div>
                 </li>
@@ -138,14 +139,13 @@ import { CommunityScopeService } from '../../services/community-scope.service';
 
         @if (!isOrganization && isPlatformAdmin()) {
           <section class="rounded-xl border border-sky-200 bg-sky-50 p-5">
-            <h2 class="font-bold text-sky-900">Organization communities: prepare older posts</h2>
+            <h2 class="font-bold text-sky-900">{{ 'Organization communities: prepare older posts' | t }}</h2>
             <p class="mt-1 text-sm text-sky-900">
-              Posts created before organization communities need to be marked as public so they keep showing in the
-              public feed. Run this once after deploying (safe to run again).
+              {{ 'Posts created before organization communities need to be marked as public so they keep showing in the public feed. Run this once after deploying (safe to run again).' | t }}
             </p>
             <button mat-flat-button type="button" class="mt-3" [disabled]="migrating()" (click)="prepareOlderPosts()">
               <mat-icon>sync</mat-icon>
-              {{ migrating() ? 'Preparing…' : 'Prepare older posts' }}
+              {{ (migrating() ? 'Preparing…' : 'Prepare older posts') | t }}
             </button>
             @if (migrationResult()) {
               <p class="mt-2 text-sm text-sky-900" role="status">{{ migrationResult() }}</p>
@@ -154,11 +154,11 @@ import { CommunityScopeService } from '../../services/community-scope.service';
         }
 
         <p class="text-xs text-gray-500">
-          Hidden posts disappear from the feed but can be restored. Removed posts are kept for records and never shown again.
+          {{ 'Hidden posts disappear from the feed but can be restored. Removed posts are kept for records and never shown again.' | t }}
           @if (isOrganization) {
-            Organization managers, admins and owners moderate this community.
+            {{ 'Organization managers, admins and owners moderate this community.' | t }}
           } @else {
-            Zebron platform administrators moderate the public Community.
+            {{ 'Zebron platform administrators moderate the public Community.' | t }}
           }
         </p>
       </main>

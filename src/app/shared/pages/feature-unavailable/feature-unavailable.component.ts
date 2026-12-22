@@ -33,6 +33,7 @@ import {
 import {
   LoggerService,
 } from '../../../core/services/logger.service';
+import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 
 @Component({
   selector:
@@ -45,7 +46,7 @@ import {
     MatButtonModule,
     MatCardModule,
     MatIconModule,
-    MatDividerModule,
+    MatDividerModule, TranslatePipe,
   ],
 
   changeDetection:
@@ -100,7 +101,7 @@ import {
                 home
               </mat-icon>
 
-              Return Home
+              {{ 'Return Home' | t }}
             </a>
 
             <button
@@ -112,7 +113,7 @@ import {
                 arrow_back
               </mat-icon>
 
-              Go Back
+              {{ 'Go Back' | t }}
             </button>
           </div>
 

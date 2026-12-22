@@ -12,6 +12,7 @@ import { postExcerpt } from '../../post-text';
 import { CommunityPostService } from '../../services/community-post.service';
 import { CommunityStore } from '../../store/community.store';
 import { CommunityPostCardComponent } from '../community-post-card/community-post-card.component';
+import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
 type ActivityTab = 'posts' | 'comments';
 
@@ -52,9 +53,9 @@ interface MemberCommentsPage {
   selector: 'app-member-activity',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, RouterLink, MatIconModule, CommunityPostCardComponent],
+  imports: [DatePipe, RouterLink, MatIconModule, CommunityPostCardComponent, TranslatePipe],
   template: `
-    <div class="flex max-w-full overflow-x-auto rounded-lg bg-slate-100 p-1" role="tablist" aria-label="Community activity">
+    <div class="flex max-w-full overflow-x-auto rounded-lg bg-slate-100 p-1" role="tablist" [attr.aria-label]="'Community activity' | t">
       @for (item of tabs; track item.key) {
         <button
           type="button"
@@ -77,13 +78,13 @@ interface MemberCommentsPage {
     <div class="mt-3" role="tabpanel">
       @if (tab() === 'posts') {
         @if (postsLoading() && !posts().length) {
-          <p class="py-8 text-center text-sm text-slate-500" role="status">Loading posts…</p>
+          <p class="py-8 text-center text-sm text-slate-500" role="status">{{ 'Loading posts…' | t }}</p>
         } @else if (postsError()) {
           <p class="rounded-lg bg-rose-50 p-3 text-sm text-rose-800" role="alert">{{ postsError() }}</p>
         } @else if (!posts().length) {
           <div class="rounded-xl border border-dashed border-gray-300 bg-gray-50 p-6 text-center">
             <mat-icon class="!h-8 !w-8 !text-[32px] text-gray-400" aria-hidden="true">article</mat-icon>
-            <p class="mt-2 text-sm text-gray-500">{{ name() || 'This member' }} hasn't posted in the Community yet.</p>
+            <p class="mt-2 text-sm text-gray-500">{{ '{0} hasn\\'t posted in the Community yet.' | t: [((name() || 'This member') | t)] }}</p>
           </div>
         } @else {
           <!-- Small cards: one per row on phones, two on tablets, three from lg. -->
@@ -105,20 +106,20 @@ interface MemberCommentsPage {
           @if (postsHasMore()) {
             <div class="mt-3 text-center">
               <button type="button" (click)="loadPosts(false)" [disabled]="postsLoading()" class="text-sm font-semibold text-brand hover:underline disabled:opacity-50">
-                {{ postsLoading() ? 'Loading…' : 'Show more posts' }}
+                {{ (postsLoading() ? 'Loading…' : 'Show more posts') | t }}
               </button>
             </div>
           }
         }
       } @else {
         @if (commentsLoading() && !comments().length) {
-          <p class="py-8 text-center text-sm text-slate-500" role="status">Loading comments…</p>
+          <p class="py-8 text-center text-sm text-slate-500" role="status">{{ 'Loading comments…' | t }}</p>
         } @else if (commentsError()) {
           <p class="rounded-lg bg-rose-50 p-3 text-sm text-rose-800" role="alert">{{ commentsError() }}</p>
         } @else if (!comments().length) {
           <div class="rounded-xl border border-dashed border-gray-300 bg-gray-50 p-6 text-center">
             <mat-icon class="!h-8 !w-8 !text-[32px] text-gray-400" aria-hidden="true">chat_bubble_outline</mat-icon>
-            <p class="mt-2 text-sm text-gray-500">{{ name() || 'This member' }} hasn't commented in the Community yet.</p>
+            <p class="mt-2 text-sm text-gray-500">{{ '{0} hasn\\'t commented in the Community yet.' | t: [((name() || 'This member') | t)] }}</p>
           </div>
         } @else {
           <!-- Cards like the posts: one per row on phones, two on tablets, three from lg. -->
@@ -132,7 +133,7 @@ interface MemberCommentsPage {
                 >
                   <span class="flex items-center gap-1.5 text-xs text-slate-500">
                     <mat-icon class="!h-4 !w-4 !text-[16px] text-brand" aria-hidden="true">{{ comment.isReply ? 'reply' : 'chat_bubble_outline' }}</mat-icon>
-                    {{ comment.isReply ? 'Replied on' : 'Commented on' }}
+                    {{ (comment.isReply ? 'Replied on' : 'Commented on') | t }}
                     <span class="min-w-0 truncate font-semibold text-navy">{{ comment.postTitle }}</span>
                   </span>
                   <span class="mt-1 line-clamp-3 block whitespace-pre-line text-sm leading-6 text-slate-700">{{ comment.content }}</span>
@@ -154,7 +155,7 @@ interface MemberCommentsPage {
           @if (commentsNext()) {
             <div class="mt-3 text-center">
               <button type="button" (click)="loadComments(false)" [disabled]="commentsLoading()" class="text-sm font-semibold text-brand hover:underline disabled:opacity-50">
-                {{ commentsLoading() ? 'Loading…' : 'Show more comments' }}
+                {{ (commentsLoading() ? 'Loading…' : 'Show more comments') | t }}
               </button>
             </div>
           }

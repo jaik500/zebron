@@ -14,6 +14,7 @@ import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 
 @Component({
   selector: 'app-collapsible-record',
@@ -24,7 +25,7 @@ import { MatTooltipModule } from '@angular/material/tooltip';
     MatButtonModule,
     MatIconModule,
     MatMenuModule,
-    MatTooltipModule,
+    MatTooltipModule, TranslatePipe,
   ],
   template: `
     <section
@@ -89,8 +90,8 @@ import { MatTooltipModule } from '@angular/material/tooltip';
                 hover:text-brand
               "
               cdkDragHandle
-              matTooltip="Drag to reorder"
-              aria-label="Drag to reorder"
+              [matTooltip]="'Drag to reorder' | t"
+              [attr.aria-label]="'Drag to reorder' | t"
               (click)="$event.stopPropagation()"
             >
               <mat-icon class="record-drag-icon">
@@ -196,8 +197,8 @@ import { MatTooltipModule } from '@angular/material/tooltip';
                 hover:text-brand
               "
               [matMenuTriggerFor]="recordActionsMenu"
-              matTooltip="More actions"
-              aria-label="More actions"
+              [matTooltip]="'More actions' | t"
+              [attr.aria-label]="'More actions' | t"
               (click)="$event.stopPropagation()"
             >
               <mat-icon class="record-icon">
@@ -257,8 +258,8 @@ import { MatTooltipModule } from '@angular/material/tooltip';
               hover:bg-gray-100
               hover:text-brand
             "
-            matTooltip="Expand / collapse"
-            aria-label="Expand or collapse record"
+            [matTooltip]="'Expand / collapse' | t"
+            [attr.aria-label]="'Expand or collapse record' | t"
             [attr.aria-expanded]="expanded"
             (click)="toggle($event)"
           >

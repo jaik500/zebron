@@ -46,6 +46,7 @@ import { BusinessDocumentsComponent } from '../business-documents/business-docum
 import { BusinessReportsComponent } from '../business-reports/business-reports.component';
 import { PartnershipsWorkspaceComponent } from '../../partnerships/partnerships-workspace.component';
 import { PageTitleService } from '../../../../core/services/page-title.service';
+import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
 @Component({
   selector: 'app-business-dashboard',
@@ -76,7 +77,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
     CollapsibleRecord,
     BusinessDocumentsComponent,
     BusinessReportsComponent,
-    PartnershipsWorkspaceComponent,
+    PartnershipsWorkspaceComponent, TranslatePipe,
   ],
 
   template: `
@@ -111,7 +112,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                        tracking-wider
                        text-[#7ED6D1]"
               >
-                {{ organizationId ? 'Business Operations' : 'Administration' }}
+                {{ (organizationId ? 'Business Operations' : 'Administration') | t }}
               </p>
 
               
@@ -123,11 +124,9 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                        text-gray-200"
               >
                 @if (organizationId) {
-                  Manage your organization's business activities, finances, compliance records, and supporting
-                  documents.
+                  {{ 'Manage your organization\\'s business activities, finances, compliance records, and supporting documents.' | t }}
                 } @else {
-                  Manage Zebron's business activities, finances, compliance records, and supporting
-                  documents.
+                  {{ 'Manage Zebron\\'s business activities, finances, compliance records, and supporting documents.' | t }}
                 }
               </p>
             </div>
@@ -135,7 +134,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
             <a [routerLink]="backLink" matButton class="zb-back-nav !border-white !text-white">
               <mat-icon> arrow_back </mat-icon>
 
-              {{ organizationId ? 'Partner dashboard' : 'Admin Dashboard' }}
+              {{ (organizationId ? 'Partner dashboard' : 'Admin Dashboard') | t }}
             </a>
           </div>
         </div>
@@ -209,7 +208,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                        justify-between"
               >
                 <div>
-                  <p class="text-sm text-gray-500">Total Revenue</p>
+                  <p class="text-sm text-gray-500">{{ 'Total Revenue' | t }}</p>
 
                   <p
                     class="mt-1
@@ -241,7 +240,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                        justify-between"
               >
                 <div>
-                  <p class="text-sm text-gray-500">Total Expenses</p>
+                  <p class="text-sm text-gray-500">{{ 'Total Expenses' | t }}</p>
 
                   <p
                     class="mt-1
@@ -273,7 +272,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                        justify-between"
               >
                 <div>
-                  <p class="text-sm text-gray-500">Net Income</p>
+                  <p class="text-sm text-gray-500">{{ 'Net Income' | t }}</p>
 
                   <p
                     class="mt-1
@@ -305,7 +304,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                        justify-between"
               >
                 <div>
-                  <p class="text-sm text-gray-500">Current Compliance</p>
+                  <p class="text-sm text-gray-500">{{ 'Current Compliance' | t }}</p>
 
                   <p
                     class="mt-1
@@ -342,7 +341,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
               <mat-tab>
                 <ng-template mat-tab-label>
                   <mat-icon class="mr-2">dashboard</mat-icon>
-                  Overview 
+                  {{ 'Overview' | t }} 
                 </ng-template>
 
                 <div class="p-4 sm:p-6">
@@ -357,14 +356,14 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                         <div class="flex items-start justify-between gap-3">
                           <div>
                             <p class="text-xs font-medium uppercase tracking-wide text-gray-500">
-                              Revenue
+                              {{ 'Revenue' | t }}
                             </p>
 
                             <p class="mt-1 text-2xl font-bold text-[#032D42]">
                               {{ store.totalRevenue() | currency: 'USD' }}
                             </p>
 
-                            <p class="mt-1 text-xs text-gray-500">Total recorded revenue</p>
+                            <p class="mt-1 text-xs text-gray-500">{{ 'Total recorded revenue' | t }}</p>
                           </div>
 
                           <div
@@ -382,14 +381,14 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                         <div class="flex items-start justify-between gap-3">
                           <div>
                             <p class="text-xs font-medium uppercase tracking-wide text-gray-500">
-                              Expenses
+                              {{ 'Expenses' | t }}
                             </p>
 
                             <p class="mt-1 text-2xl font-bold text-[#032D42]">
                               {{ store.totalExpenses() | currency: 'USD' }}
                             </p>
 
-                            <p class="mt-1 text-xs text-gray-500">Total recorded expenses</p>
+                            <p class="mt-1 text-xs text-gray-500">{{ 'Total recorded expenses' | t }}</p>
                           </div>
 
                           <div
@@ -407,7 +406,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                         <div class="flex items-start justify-between gap-3">
                           <div>
                             <p class="text-xs font-medium uppercase tracking-wide text-gray-500">
-                              Net Income
+                              {{ 'Net Income' | t }}
                             </p>
 
                             <p
@@ -418,7 +417,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                               {{ store.netIncome() | currency: 'USD' }}
                             </p>
 
-                            <p class="mt-1 text-xs text-gray-500">Revenue less expenses</p>
+                            <p class="mt-1 text-xs text-gray-500">{{ 'Revenue less expenses' | t }}</p>
                           </div>
 
                           <div
@@ -443,7 +442,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                         <div class="flex items-start justify-between gap-3">
                           <div>
                             <p class="text-xs font-medium uppercase tracking-wide text-gray-500">
-                              Compliance
+                              {{ 'Compliance' | t }}
                             </p>
 
                             <p class="mt-1 text-2xl font-bold text-[#032D42]">
@@ -473,16 +472,16 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                     <!-- Financial Health -->
                     <mat-card class="!border !shadow-none">
                       <mat-card-header>
-                        <mat-card-title> Financial Health </mat-card-title>
+                        <mat-card-title> {{ 'Financial Health' | t }} </mat-card-title>
 
-                        <mat-card-subtitle> Current business financial position </mat-card-subtitle>
+                        <mat-card-subtitle> {{ 'Current business financial position' | t }} </mat-card-subtitle>
                       </mat-card-header>
 
                       <mat-card-content class="mt-4">
                         <div class="space-y-4">
                           <div>
                             <div class="mb-1 flex items-center justify-between text-sm">
-                              <span class="text-gray-600"> Revenue </span>
+                              <span class="text-gray-600"> {{ 'Revenue' | t }} </span>
 
                               <strong class="text-gray-800">
                                 {{ store.totalRevenue() | currency: 'USD' }}
@@ -497,7 +496,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
 
                           <div>
                             <div class="mb-1 flex items-center justify-between text-sm">
-                              <span class="text-gray-600"> Expenses </span>
+                              <span class="text-gray-600"> {{ 'Expenses' | t }} </span>
 
                               <strong class="text-gray-800">
                                 {{ store.totalExpenses() | currency: 'USD' }}
@@ -518,9 +517,9 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                             class="flex items-center justify-between border-t border-gray-100 pt-4"
                           >
                             <div>
-                              <p class="text-sm font-semibold text-gray-700">Net Income</p>
+                              <p class="text-sm font-semibold text-gray-700">{{ 'Net Income' | t }}</p>
 
-                              <p class="mt-0.5 text-xs text-gray-500">Current recorded position</p>
+                              <p class="mt-0.5 text-xs text-gray-500">{{ 'Current recorded position' | t }}</p>
                             </div>
 
                             <strong
@@ -538,9 +537,9 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                     <!-- Compliance Health -->
                     <mat-card class="!border !shadow-none">
                       <mat-card-header>
-                        <mat-card-title> Compliance Health </mat-card-title>
+                        <mat-card-title> {{ 'Compliance Health' | t }} </mat-card-title>
 
-                        <mat-card-subtitle> Items requiring attention </mat-card-subtitle>
+                        <mat-card-subtitle> {{ 'Items requiring attention' | t }} </mat-card-subtitle>
                       </mat-card-header>
 
                       <mat-card-content class="mt-4">
@@ -550,7 +549,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                               {{ complianceHealthPercentage() }}%
                             </p>
 
-                            <p class="text-xs text-gray-500">Current compliance rate</p>
+                            <p class="text-xs text-gray-500">{{ 'Current compliance rate' | t }}</p>
                           </div>
 
                           <div class="text-right">
@@ -558,7 +557,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                               {{ store.overdueCompliance() }}
                             </p>
 
-                            <p class="text-xs text-gray-500">Overdue</p>
+                            <p class="text-xs text-gray-500">{{ 'Overdue' | t }}</p>
                           </div>
                         </div>
 
@@ -573,7 +572,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                               {{ complianceCurrentCount() }}
                             </p>
 
-                            <p class="text-[11px] text-gray-600">Current</p>
+                            <p class="text-[11px] text-gray-600">{{ 'Current' | t }}</p>
                           </div>
 
                           <div class="rounded-lg bg-amber-50 p-3">
@@ -581,7 +580,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                               {{ store.upcomingCompliance() }}
                             </p>
 
-                            <p class="text-[11px] text-gray-600">Upcoming</p>
+                            <p class="text-[11px] text-gray-600">{{ 'Upcoming' | t }}</p>
                           </div>
 
                           <div class="rounded-lg bg-red-50 p-3">
@@ -589,7 +588,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                               {{ store.overdueCompliance() }}
                             </p>
 
-                            <p class="text-[11px] text-gray-600">Overdue</p>
+                            <p class="text-[11px] text-gray-600">{{ 'Overdue' | t }}</p>
                           </div>
                         </div>
                       </mat-card-content>
@@ -603,9 +602,9 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                   <section class="mt-4">
                     <mat-card class="!border !shadow-none">
                       <mat-card-header>
-                        <mat-card-title> Quick Actions </mat-card-title>
+                        <mat-card-title> {{ 'Quick Actions' | t }} </mat-card-title>
 
-                        <mat-card-subtitle> Common business operations </mat-card-subtitle>
+                        <mat-card-subtitle> {{ 'Common business operations' | t }} </mat-card-subtitle>
                       </mat-card-header>
 
                       <mat-card-content class="mt-4">
@@ -617,7 +616,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                             (click)="openAddTransaction()"
                           >
                             <mat-icon>add_card</mat-icon>
-                            Add Transaction
+                            {{ 'Add Transaction' | t }}
                           </button>
 
                           <button
@@ -627,7 +626,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                             (click)="openAddActivity()"
                           >
                             <mat-icon>business_center</mat-icon>
-                            Add Activity
+                            {{ 'Add Activity' | t }}
                           </button>
 
                           <button
@@ -637,7 +636,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                             (click)="openAddCompliance()"
                           >
                             <mat-icon>verified_user</mat-icon>
-                            Add Compliance Requirement
+                            {{ 'Add Compliance Requirement' | t }}
                           </button>
                         </div>
                       </mat-card-content>
@@ -653,28 +652,28 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                       <div class="flex w-full items-start justify-between gap-4">
                         <div>
                           <mat-card-title class="!text-base !font-semibold !text-slate-900">
-                            Financial Trend
+                            {{ 'Financial Trend' | t }}
                           </mat-card-title>
 
                           <mat-card-subtitle class="!mt-1 !text-xs !text-slate-500">
-                            Revenue, expenses, and net income over the last six months.
+                            {{ 'Revenue, expenses, and net income over the last six months.' | t }}
                           </mat-card-subtitle>
                         </div>
 
                         <div class="hidden items-center gap-4 sm:flex">
                           <div class="flex items-center gap-1.5">
                             <span class="h-2.5 w-2.5 rounded-full bg-emerald-500"></span>
-                            <span class="text-[11px] text-slate-500">Revenue</span>
+                            <span class="text-[11px] text-slate-500">{{ 'Revenue' | t }}</span>
                           </div>
 
                           <div class="flex items-center gap-1.5">
                             <span class="h-2.5 w-2.5 rounded-full bg-amber-500"></span>
-                            <span class="text-[11px] text-slate-500">Expenses</span>
+                            <span class="text-[11px] text-slate-500">{{ 'Expenses' | t }}</span>
                           </div>
 
                           <div class="flex items-center gap-1.5">
                             <span class="h-2.5 w-2.5 rounded-full bg-blue-500"></span>
-                            <span class="text-[11px] text-slate-500">Net Income</span>
+                            <span class="text-[11px] text-slate-500">{{ 'Net Income' | t }}</span>
                           </div>
                         </div>
                       </div>
@@ -719,7 +718,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
 
                               <!-- Revenue -->
                               <div class="mb-1 flex items-center gap-2">
-                                <span class="w-10 text-[10px] text-slate-400"> Rev </span>
+                                <span class="w-10 text-[10px] text-slate-400"> {{ 'Rev' | t }} </span>
 
                                 <div class="h-2 flex-1 overflow-hidden rounded-full bg-slate-100">
                                   <div
@@ -731,7 +730,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
 
                               <!-- Expenses -->
                               <div class="mb-1 flex items-center gap-2">
-                                <span class="w-10 text-[10px] text-slate-400"> Exp </span>
+                                <span class="w-10 text-[10px] text-slate-400"> {{ 'Exp' | t }} </span>
 
                                 <div class="h-2 flex-1 overflow-hidden rounded-full bg-slate-100">
                                   <div
@@ -743,7 +742,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
 
                               <!-- Net Income -->
                               <div class="flex items-center gap-2">
-                                <span class="w-10 text-[10px] text-slate-400"> Net </span>
+                                <span class="w-10 text-[10px] text-slate-400"> {{ 'Net' | t }} </span>
 
                                 <div class="h-2 flex-1 overflow-hidden rounded-full bg-slate-100">
                                   @if (month.netIncome >= 0) {
@@ -768,11 +767,10 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                             show_chart
                           </mat-icon>
 
-                          <p class="text-sm font-medium text-slate-700">No financial data yet</p>
+                          <p class="text-sm font-medium text-slate-700">{{ 'No financial data yet' | t }}</p>
 
                           <p class="mt-1 max-w-sm text-xs text-slate-500">
-                            Add revenue or expense transactions to start tracking your financial
-                            trend.
+                            {{ 'Add revenue or expense transactions to start tracking your financial trend.' | t }}
                           </p>
 
                           <button
@@ -782,7 +780,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                             (click)="openAddTransaction()"
                           >
                             <mat-icon class="mr-1">add</mat-icon>
-                            Add Transaction
+                            {{ 'Add Transaction' | t }}
                           </button>
                         </div>
                       }
@@ -799,20 +797,17 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                       class="mb-4 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between"
                     >
                       <div>
-                        <h3 class="text-base font-semibold text-slate-900">Month-over-Month</h3>
+                        <h3 class="text-base font-semibold text-slate-900">{{ 'Month-over-Month' | t }}</h3>
 
                         <p class="text-xs text-slate-500">
-                          Comparing
-                          {{ monthComparison().currentMonthLabel }}
-                          with
-                          {{ monthComparison().previousMonthLabel }}
+                          {{ 'Comparing {0} with {1}' | t: [monthComparison().currentMonthLabel, monthComparison().previousMonthLabel] }}
                         </p>
                       </div>
 
                       <div class="flex items-center gap-1 text-xs text-slate-500">
                         <mat-icon class="!h-4 !w-4 !text-[16px]"> compare_arrows </mat-icon>
 
-                        <span>Current vs previous month</span>
+                        <span>{{ 'Current vs previous month' | t }}</span>
                       </div>
                     </div>
 
@@ -823,7 +818,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                         <div class="flex items-start justify-between gap-3">
                           <div>
                             <p class="text-xs font-medium uppercase tracking-wide text-slate-500">
-                              Revenue
+                              {{ 'Revenue' | t }}
                             </p>
 
                             <p class="mt-1 text-xl font-semibold text-slate-900">
@@ -831,8 +826,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                             </p>
 
                             <p class="mt-1 text-xs text-slate-500">
-                              Previous:
-                              {{ formatCurrency(monthComparison().previous.revenue) }}
+                              {{ 'Previous: {0}' | t: [formatCurrency(monthComparison().previous.revenue)] }}
                             </p>
                           </div>
 
@@ -868,7 +862,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                             {{ comparisonChangeLabel(monthComparison().revenueChange) }}
                           </span>
 
-                          <span class="text-xs text-slate-500"> vs previous month </span>
+                          <span class="text-xs text-slate-500"> {{ 'vs previous month' | t }} </span>
                         </div>
                       </div>
 
@@ -877,7 +871,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                         <div class="flex items-start justify-between gap-3">
                           <div>
                             <p class="text-xs font-medium uppercase tracking-wide text-slate-500">
-                              Expenses
+                              {{ 'Expenses' | t }}
                             </p>
 
                             <p class="mt-1 text-xl font-semibold text-slate-900">
@@ -885,8 +879,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                             </p>
 
                             <p class="mt-1 text-xs text-slate-500">
-                              Previous:
-                              {{ formatCurrency(monthComparison().previous.expenses) }}
+                              {{ 'Previous: {0}' | t: [formatCurrency(monthComparison().previous.expenses)] }}
                             </p>
                           </div>
 
@@ -922,7 +915,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                             {{ comparisonChangeLabel(monthComparison().expensesChange) }}
                           </span>
 
-                          <span class="text-xs text-slate-500"> vs previous month </span>
+                          <span class="text-xs text-slate-500"> {{ 'vs previous month' | t }} </span>
                         </div>
                       </div>
 
@@ -931,7 +924,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                         <div class="flex items-start justify-between gap-3">
                           <div>
                             <p class="text-xs font-medium uppercase tracking-wide text-slate-500">
-                              Net Income
+                              {{ 'Net Income' | t }}
                             </p>
 
                             <p
@@ -943,8 +936,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                             </p>
 
                             <p class="mt-1 text-xs text-slate-500">
-                              Previous:
-                              {{ formatCurrency(monthComparison().previous.netIncome) }}
+                              {{ 'Previous: {0}' | t: [formatCurrency(monthComparison().previous.netIncome)] }}
                             </p>
                           </div>
 
@@ -986,7 +978,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                             {{ comparisonChangeLabel(monthComparison().netIncomeChange) }}
                           </span>
 
-                          <span class="text-xs text-slate-500"> vs previous month </span>
+                          <span class="text-xs text-slate-500"> {{ 'vs previous month' | t }} </span>
                         </div>
                       </div>
                     </div>
@@ -1002,9 +994,9 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                       <mat-card-header>
                         <div class="flex w-full items-start justify-between gap-4">
                           <div>
-                            <mat-card-title> Recent Transactions </mat-card-title>
+                            <mat-card-title> {{ 'Recent Transactions' | t }} </mat-card-title>
 
-                            <mat-card-subtitle> Latest financial activity </mat-card-subtitle>
+                            <mat-card-subtitle> {{ 'Latest financial activity' | t }} </mat-card-subtitle>
                           </div>
 
                           <span class="rounded-full bg-gray-100 px-2 py-1 text-xs text-gray-600">
@@ -1020,13 +1012,13 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                               <div class="flex items-center justify-between gap-3 py-3">
                                 <div class="min-w-0">
                                   <p class="truncate text-sm font-medium text-gray-800">
-                                    {{ transaction.description || 'Transaction' }}
+                                    {{ (transaction.description || 'Transaction') | t }}
                                   </p>
 
                                   <p class="mt-0.5 text-xs text-gray-500">
                                     {{ transaction.date.toDate() | date: 'MMM d, yyyy' }}
                                     ·
-                                    {{ transaction.categoryId || 'Uncategorized' }}
+                                    {{ (transaction.categoryId || 'Uncategorized') | t }}
                                   </p>
                                 </div>
 
@@ -1045,7 +1037,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                           <div class="py-8 text-center">
                             <mat-icon class="!text-4xl !text-gray-300"> receipt_long </mat-icon>
 
-                            <p class="mt-2 text-sm text-gray-500">No transactions recorded yet.</p>
+                            <p class="mt-2 text-sm text-gray-500">{{ 'No transactions recorded yet.' | t }}</p>
                           </div>
                         }
                       </mat-card-content>
@@ -1054,9 +1046,9 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                     <!-- Compliance Attention -->
                     <mat-card class="!border !shadow-none">
                       <mat-card-header>
-                        <mat-card-title> Compliance Attention </mat-card-title>
+                        <mat-card-title> {{ 'Compliance Attention' | t }} </mat-card-title>
 
-                        <mat-card-subtitle> Requirements that may need action </mat-card-subtitle>
+                        <mat-card-subtitle> {{ 'Requirements that may need action' | t }} </mat-card-subtitle>
                       </mat-card-header>
 
                       <mat-card-content class="mt-4">
@@ -1097,11 +1089,11 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                             <mat-icon class="!text-4xl !text-emerald-500"> verified </mat-icon>
 
                             <p class="mt-2 text-sm font-medium text-gray-700">
-                              No compliance items require immediate attention.
+                              {{ 'No compliance items require immediate attention.' | t }}
                             </p>
 
                             <p class="mt-1 text-xs text-gray-500">
-                              Your current compliance records look good.
+                              {{ 'Your current compliance records look good.' | t }}
                             </p>
                           </div>
                         }
@@ -1117,9 +1109,9 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                     <!-- Recent Activities -->
                     <mat-card class="!border !shadow-none">
                       <mat-card-header>
-                        <mat-card-title> Recent Activities </mat-card-title>
+                        <mat-card-title> {{ 'Recent Activities' | t }} </mat-card-title>
 
-                        <mat-card-subtitle> Latest business operations </mat-card-subtitle>
+                        <mat-card-subtitle> {{ 'Latest business operations' | t }} </mat-card-subtitle>
                       </mat-card-header>
 
                       <mat-card-content class="mt-4">
@@ -1148,7 +1140,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                             <mat-icon class="!text-4xl !text-gray-300"> business_center </mat-icon>
 
                             <p class="mt-2 text-sm text-gray-500">
-                              No business activities recorded yet.
+                              {{ 'No business activities recorded yet.' | t }}
                             </p>
                           </div>
                         }
@@ -1158,9 +1150,9 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                     <!-- Recent Documents -->
                     <mat-card class="!border !shadow-none">
                       <mat-card-header>
-                        <mat-card-title> Recent Documents </mat-card-title>
+                        <mat-card-title> {{ 'Recent Documents' | t }} </mat-card-title>
 
-                        <mat-card-subtitle> Latest uploaded business documents </mat-card-subtitle>
+                        <mat-card-subtitle> {{ 'Latest uploaded business documents' | t }} </mat-card-subtitle>
                       </mat-card-header>
 
                       <mat-card-content class="mt-4">
@@ -1205,7 +1197,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                             <mat-icon class="!text-4xl !text-gray-300"> folder </mat-icon>
 
                             <p class="mt-2 text-sm text-gray-500">
-                              No business documents uploaded yet.
+                              {{ 'No business documents uploaded yet.' | t }}
                             </p>
                           </div>
                         }
@@ -1222,7 +1214,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                 <ng-template mat-tab-label>
                   <mat-icon class="mr-2"> receipt_long </mat-icon>
 
-                  Transactions
+                  {{ 'Transactions' | t }}
                 </ng-template>
 
                 <div class="p-4 sm:p-6">
@@ -1241,7 +1233,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                                font-semibold
                                text-[#032D42]"
                       >
-                        Transaction Ledger
+                        {{ 'Transaction Ledger' | t }}
                       </h2>
 
                       <p class="mt-1 text-sm text-gray-500">
@@ -1258,14 +1250,14 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                              sm:items-center"
                     >
                       <mat-form-field appearance="outline" class="w-full sm:w-72 zb-search">
-                        <mat-label> Search transactions </mat-label>
+                        <mat-label> {{ 'Search transactions' | t }} </mat-label>
 
                         <mat-icon matPrefix aria-hidden="true">search</mat-icon>
 
                         <input
                           matInput
                           type="text"
-                          placeholder="Description, vendor, reference..."
+                          [placeholder]="'Description, vendor, reference...' | t"
                           (input)="store.setTransactionSearch($any($event.target).value)"
                         />
 
@@ -1274,7 +1266,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                             mat-icon-button
                             matSuffix
                             type="button"
-                            aria-label="Clear search"
+                            [attr.aria-label]="'Clear search' | t"
                             (click)="store.setTransactionSearch('')"
                           >
                             <mat-icon> close </mat-icon>
@@ -1297,7 +1289,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                           [class.!text-white]="store.transactionType() === 'all'"
                           (click)="store.setTransactionType('all')"
                         >
-                          All
+                          {{ 'All' | t }}
                         </button>
 
                         <button
@@ -1307,7 +1299,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                           [class.!text-white]="store.transactionType() === 'revenue'"
                           (click)="store.setTransactionType('revenue')"
                         >
-                          Revenue
+                          {{ 'Revenue' | t }}
                         </button>
 
                         <button
@@ -1317,7 +1309,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                           [class.!text-white]="store.transactionType() === 'expense'"
                           (click)="store.setTransactionType('expense')"
                         >
-                          Expenses
+                          {{ 'Expenses' | t }}
                         </button>
                       </div>
 
@@ -1329,7 +1321,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                       >
                         <mat-icon> add </mat-icon>
 
-                        Add Transaction
+                        {{ 'Add Transaction' | t }}
                       </button>
                     </div>
                   </div>
@@ -1354,7 +1346,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                                font-semibold
                                text-gray-700"
                       >
-                        No transactions yet
+                        {{ 'No transactions yet' | t }}
                       </h3>
 
                       <p
@@ -1362,7 +1354,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                                text-sm
                                text-gray-500"
                       >
-                        Revenue and expenses will appear here.
+                        {{ 'Revenue and expenses will appear here.' | t }}
                       </p>
                     </div>
                   } @else {
@@ -1408,7 +1400,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
 
                               @if (transaction.referenceNumber) {
                                 <p class="text-xs text-gray-500">
-                                  Ref: {{ transaction.referenceNumber }}
+                                  {{ 'Ref: {0}' | t: [transaction.referenceNumber] }}
                                 </p>
                               }
                             </div>
@@ -1416,7 +1408,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                         </ng-container>
 
                         <ng-container matColumnDef="category">
-                          <th mat-header-cell *matHeaderCellDef>Category</th>
+                          <th mat-header-cell *matHeaderCellDef>{{ 'Category' | t }}</th>
 
                           <td mat-cell *matCellDef="let transaction">
                             {{ transaction.categoryId || '—' }}
@@ -1424,7 +1416,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                         </ng-container>
 
                         <ng-container matColumnDef="payment">
-                          <th mat-header-cell *matHeaderCellDef>Payment</th>
+                          <th mat-header-cell *matHeaderCellDef>{{ 'Payment' | t }}</th>
 
                           <td mat-cell *matCellDef="let transaction">
                             {{ transaction.paymentMethod || '—' }}
@@ -1432,7 +1424,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                         </ng-container>
 
                         <ng-container matColumnDef="status">
-                          <th mat-header-cell *matHeaderCellDef>Status</th>
+                          <th mat-header-cell *matHeaderCellDef>{{ 'Status' | t }}</th>
 
                           <td mat-cell *matCellDef="let transaction">
                             <mat-chip>
@@ -1442,7 +1434,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                         </ng-container>
 
                         <ng-container matColumnDef="amount">
-                          <th mat-header-cell *matHeaderCellDef class="text-right">Amount</th>
+                          <th mat-header-cell *matHeaderCellDef class="text-right">{{ 'Amount' | t }}</th>
 
                           <td mat-cell *matCellDef="let transaction" class="text-right">
                             <span
@@ -1462,7 +1454,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                           <td mat-cell *matCellDef="let transaction">
                             <button
                               mat-icon-button
-                              matTooltip="Edit transaction"
+                              [matTooltip]="'Edit transaction' | t"
                               type="button"
                               (click)="openEditTransaction(transaction)"
                             >
@@ -1471,7 +1463,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
 
                             <button
                               mat-icon-button
-                              matTooltip="Delete transaction"
+                              [matTooltip]="'Delete transaction' | t"
                               type="button"
                               (click)="deleteTransaction(transaction)"
                             >
@@ -1497,7 +1489,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                 <ng-template mat-tab-label>
                   <mat-icon class="mr-2"> business_center </mat-icon>
 
-                  Activities
+                  {{ 'Activities' | t }}
                 </ng-template>
 
                 <div class="p-4 sm:p-6">
@@ -1518,11 +1510,11 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                                font-semibold
                                text-[#032D42]"
                       >
-                        Business Activities
+                        {{ 'Business Activities' | t }}
                       </h2>
 
                       <p class="mt-1 text-sm text-gray-500">
-                        Track ongoing and planned business operations.
+                        {{ 'Track ongoing and planned business operations.' | t }}
                       </p>
                     </div>
 
@@ -1535,14 +1527,14 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                     >
                       <!-- Activity Search -->
                       <mat-form-field appearance="outline" class="w-full sm:w-80 zb-search">
-                        <mat-label>Search activities</mat-label>
+                        <mat-label>{{ 'Search activities' | t }}</mat-label>
 
                         <mat-icon matPrefix aria-hidden="true">search</mat-icon>
 
                         <input
                           matInput
                           type="text"
-                          placeholder="Name, category, status..."
+                          [placeholder]="'Name, category, status...' | t"
                           [value]="activitySearch()"
                           (input)="setActivitySearch($any($event.target).value)"
                         />
@@ -1552,8 +1544,8 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                             mat-icon-button
                             matSuffix
                             type="button"
-                            aria-label="Clear activity search"
-                            matTooltip="Clear search"
+                            [attr.aria-label]="'Clear activity search' | t"
+                            [matTooltip]="'Clear search' | t"
                             (click)="clearActivitySearch()"
                           >
                             <mat-icon>close</mat-icon>
@@ -1570,7 +1562,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                       >
                         <mat-icon>add</mat-icon>
 
-                        Add Activity
+                        {{ 'Add Activity' | t }}
                       </button>
                     </div>
                   </div>
@@ -1661,7 +1653,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                                          tracking-wide
                                          text-gray-400"
                                 >
-                                  Start Date
+                                  {{ 'Start Date' | t }}
                                 </p>
 
                                 <p
@@ -1683,7 +1675,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                                          tracking-wide
                                          text-gray-400"
                                 >
-                                  End Date
+                                  {{ 'End Date' | t }}
                                 </p>
 
                                 <p
@@ -1716,9 +1708,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                                  text-lg
                                  font-semibold"
                         >
-                          {{
-                            activitySearch() ? 'No matching activities' : 'No business activities'
-                          }}
+                          {{ (activitySearch() ? 'No matching activities' : 'No business activities') | t }}
                         </h3>
 
                         <p
@@ -1727,9 +1717,9 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                                  text-gray-500"
                         >
                           @if (activitySearch()) {
-                            No business activities match "{{ activitySearch() }}".
+                            {{ 'No business activities match "{0}".' | t: [activitySearch()] }}
                           } @else {
-                            Add your first business activity to begin tracking operations.
+                            {{ 'Add your first business activity to begin tracking operations.' | t }}
                           }
                         </p>
 
@@ -1742,7 +1732,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                         >
                           <mat-icon> add </mat-icon>
 
-                          Add Activity
+                          {{ 'Add Activity' | t }}
                         </button>
                       </mat-card-content>
                     </mat-card>
@@ -1758,7 +1748,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                 <ng-template mat-tab-label>
                   <mat-icon class="mr-2"> verified_user </mat-icon>
 
-                  Compliance
+                  {{ 'Compliance' | t }}
                 </ng-template>
 
                 <div class="p-4 sm:p-6">
@@ -1779,11 +1769,11 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                                font-semibold
                                text-[#032D42]"
                       >
-                        Business Compliance
+                        {{ 'Business Compliance' | t }}
                       </h2>
 
                       <p class="mt-1 text-sm text-gray-500">
-                        Track statutory, tax, licensing, and other compliance requirements.
+                        {{ 'Track statutory, tax, licensing, and other compliance requirements.' | t }}
                       </p>
                     </div>
 
@@ -1799,14 +1789,14 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                       <!-- Compliance Search -->
 
                       <mat-form-field appearance="outline" class="w-full sm:w-80 zb-search">
-                        <mat-label>Search compliance</mat-label>
+                        <mat-label>{{ 'Search compliance' | t }}</mat-label>
 
                         <mat-icon matPrefix aria-hidden="true">search</mat-icon>
 
                         <input
                           matInput
                           type="text"
-                          placeholder="Name, category, authority..."
+                          [placeholder]="'Name, category, authority...' | t"
                           [value]="complianceSearch()"
                           (input)="setComplianceSearch($any($event.target).value)"
                         />
@@ -1816,8 +1806,8 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                             mat-icon-button
                             matSuffix
                             type="button"
-                            aria-label="Clear compliance search"
-                            matTooltip="Clear search"
+                            [attr.aria-label]="'Clear compliance search' | t"
+                            [matTooltip]="'Clear search' | t"
                             (click)="clearComplianceSearch()"
                           >
                             <mat-icon>close</mat-icon>
@@ -1834,7 +1824,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                       >
                         <mat-icon>add</mat-icon>
 
-                        Add Requirement
+                        {{ 'Add Requirement' | t }}
                       </button>
                     </div>
                   </div>
@@ -1893,7 +1883,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                                        tracking-wide
                                        text-gray-400"
                               >
-                                Authority
+                                {{ 'Authority' | t }}
                               </p>
 
                               <p
@@ -1923,7 +1913,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                                          tracking-wide
                                          text-gray-400"
                                 >
-                                  Due Date
+                                  {{ 'Due Date' | t }}
                                 </p>
 
                                 <p
@@ -1945,7 +1935,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                                          tracking-wide
                                          text-gray-400"
                                 >
-                                  Renewal Date
+                                  {{ 'Renewal Date' | t }}
                                 </p>
 
                                 <p
@@ -1967,7 +1957,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                                          tracking-wide
                                          text-gray-400"
                                 >
-                                  Completed Date
+                                  {{ 'Completed Date' | t }}
                                 </p>
 
                                 <p
@@ -1990,7 +1980,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                                        tracking-wide
                                        text-gray-400"
                               >
-                                Automatic Monitoring
+                                {{ 'Automatic Monitoring' | t }}
                               </p>
 
                               <p class="mt-1 text-sm">
@@ -1999,10 +1989,10 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                                     class="font-medium
                                            text-[#007979]"
                                   >
-                                    Enabled
+                                    {{ 'Enabled' | t }}
                                   </span>
                                 } @else {
-                                  <span class="text-gray-500"> Disabled </span>
+                                  <span class="text-gray-500"> {{ 'Disabled' | t }} </span>
                                 }
                               </p>
                             </div>
@@ -2052,11 +2042,9 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                                  text-lg
                                  font-semibold"
                         >
-                          {{
-                            complianceSearch()
+                          {{ (complianceSearch()
                               ? 'No matching requirements'
-                              : 'No compliance requirements'
-                          }}
+                              : 'No compliance requirements') | t }}
                         </h3>
 
                         <p
@@ -2065,9 +2053,9 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                                  text-gray-500"
                         >
                           @if (complianceSearch()) {
-                            No compliance requirements match "{{ complianceSearch() }}".
+                            {{ 'No compliance requirements match "{0}".' | t: [complianceSearch()] }}
                           } @else {
-                            Add your first compliance requirement to begin tracking deadlines.
+                            {{ 'Add your first compliance requirement to begin tracking deadlines.' | t }}
                           }
                         </p>
 
@@ -2079,7 +2067,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                             type="button"
                             (click)="clearComplianceSearch()"
                           >
-                            Clear Search
+                            {{ 'Clear Search' | t }}
                           </button>
                         } @else {
                           <button
@@ -2091,7 +2079,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                           >
                             <mat-icon>add</mat-icon>
 
-                            Add Requirement
+                            {{ 'Add Requirement' | t }}
                           </button>
                         }
                       </mat-card-content>
@@ -2108,7 +2096,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                 <ng-template mat-tab-label>
                   <mat-icon class="mr-2"> folder </mat-icon>
 
-                  Documents
+                  {{ 'Documents' | t }}
                 </ng-template>
 
                 <div class="p-4 sm:p-6">
@@ -2124,7 +2112,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                 <ng-template mat-tab-label>
                   <mat-icon class="mr-2"> assessment </mat-icon>
 
-                  Reports
+                  {{ 'Reports' | t }}
                 </ng-template>
 
                 <div class="p-4 sm:p-6">
@@ -2141,7 +2129,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                   <ng-template mat-tab-label>
                     <mat-icon class="mr-2"> handshake </mat-icon>
 
-                    Partnerships
+                    {{ 'Partnerships' | t }}
                   </ng-template>
 
                   <ng-template matTabContent>
@@ -2163,7 +2151,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                 <ng-template mat-tab-label>
                   <mat-icon class="mr-2"> settings </mat-icon>
 
-                  Settings
+                  {{ 'Settings' | t }}
                 </ng-template>
 
                 <div class="p-4 sm:p-6">
@@ -2172,7 +2160,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                            font-semibold
                            text-[#032D42]"
                   >
-                    Business Settings
+                    {{ 'Business Settings' | t }}
                   </h2>
 
                   <p
@@ -2180,7 +2168,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                            text-sm
                            text-gray-500"
                   >
-                    Business identity and operational configuration.
+                    {{ 'Business identity and operational configuration.' | t }}
                   </p>
 
                   @if (store.selectedBusiness(); as business) {
@@ -2191,11 +2179,11 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                             class="text-2xl
                                    font-semibold"
                           >
-                            Business Profile
+                            {{ 'Business Profile' | t }}
                           </mat-card-title>
 
                           <mat-card-subtitle>
-                            Legal and operational business information
+                            {{ 'Legal and operational business information' | t }}
                           </mat-card-subtitle>
                         </div>
 
@@ -2203,7 +2191,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                           <a
                             [routerLink]="profileLink"
                             matIconButton
-                            matTooltip="Edit Business Profile"
+                            [matTooltip]="'Edit Business Profile' | t"
                           >
                             <mat-icon> edit </mat-icon>
                           </a>
@@ -2213,7 +2201,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                             target="_blank"
                             rel="noopener"
                             matIconButton
-                            matTooltip="Open Google Cloud Scheduler"
+                            [matTooltip]="'Open Google Cloud Scheduler' | t"
                           >
                             <mat-icon> open_in_new </mat-icon>
                           </a>
@@ -2234,7 +2222,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                                  md:grid-cols-2"
                         >
                           <div>
-                            <p class="text-sm text-gray-500">Legal Name</p>
+                            <p class="text-sm text-gray-500">{{ 'Legal Name' | t }}</p>
 
                             <p class="font-medium">
                               {{ business.legalName }}
@@ -2242,7 +2230,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                           </div>
 
                           <div>
-                            <p class="text-sm text-gray-500">Trade Name</p>
+                            <p class="text-sm text-gray-500">{{ 'Trade Name' | t }}</p>
 
                             <p class="font-medium">
                               {{ business.tradeName || '—' }}
@@ -2250,7 +2238,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                           </div>
 
                           <div>
-                            <p class="text-sm text-gray-500">Entity Type</p>
+                            <p class="text-sm text-gray-500">{{ 'Entity Type' | t }}</p>
 
                             <p class="font-medium">
                               {{ business.entityType }}
@@ -2258,7 +2246,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                           </div>
 
                           <div>
-                            <p class="text-sm text-gray-500">State of Formation</p>
+                            <p class="text-sm text-gray-500">{{ 'State of Formation' | t }}</p>
 
                             <p class="font-medium">
                               {{ business.stateOfFormation || '—' }}
@@ -2266,7 +2254,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                           </div>
 
                           <div>
-                            <p class="text-sm text-gray-500">Industry</p>
+                            <p class="text-sm text-gray-500">{{ 'Industry' | t }}</p>
 
                             <p class="font-medium">
                               {{ business.industry || '—' }}
@@ -2274,7 +2262,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                           </div>
 
                           <div>
-                            <p class="text-sm text-gray-500">NAICS Code</p>
+                            <p class="text-sm text-gray-500">{{ 'NAICS Code' | t }}</p>
 
                             <p class="font-medium">
                               {{ business.naicsCode || '—' }}
@@ -2282,7 +2270,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                           </div>
 
                           <div>
-                            <p class="text-sm text-gray-500">Registration Number</p>
+                            <p class="text-sm text-gray-500">{{ 'Registration Number' | t }}</p>
 
                             <p class="font-medium">
                               {{ business.registrationNumber || '—' }}
@@ -2290,7 +2278,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                           </div>
 
                           <div>
-                            <p class="text-sm text-gray-500">Status</p>
+                            <p class="text-sm text-gray-500">{{ 'Status' | t }}</p>
 
                             <mat-chip>
                               {{ business.status | titlecase }}
@@ -2314,7 +2302,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                                  text-lg
                                  font-semibold"
                         >
-                          Business profile not configured
+                          {{ 'Business profile not configured' | t }}
                         </h3>
 
                         <p
@@ -2322,7 +2310,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                                  text-sm
                                  text-gray-500"
                         >
-                          Configure the legal and operational identity of your business.
+                          {{ 'Configure the legal and operational identity of your business.' | t }}
                         </p>
 
                         <a
@@ -2333,7 +2321,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
                         >
                           <mat-icon> edit </mat-icon>
 
-                          Configure Business Profile
+                          {{ 'Configure Business Profile' | t }}
                         </a>
                       </mat-card-content>
                     </mat-card>

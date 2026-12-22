@@ -16,6 +16,7 @@ import {
 import {
   MatIconModule,
 } from '@angular/material/icon';
+import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
 
 @Component({
@@ -27,7 +28,7 @@ import {
 
   imports: [
     RouterLink,
-    MatIconModule,
+    MatIconModule, TranslatePipe,
   ],
 
   template: `
@@ -57,7 +58,7 @@ import {
              items-center
              gap-2
              text-white"
-      aria-label="Zebron home"
+      [attr.aria-label]="'Zebron home' | t"
     >
 
       <img
@@ -84,7 +85,7 @@ import {
              items-center
              gap-6
              md:flex"
-      aria-label="Primary navigation"
+      [attr.aria-label]="'Primary navigation' | t"
     >
 
       <a
@@ -95,7 +96,7 @@ import {
                transition
                hover:text-[#12BFC3]"
       >
-        Resources
+        {{ 'Resources' | t }}
       </a>
 
       <a
@@ -106,7 +107,7 @@ import {
                transition
                hover:text-[#12BFC3]"
       >
-        Find Jobs
+        {{ 'Find Jobs' | t }}
       </a>
 
       <a
@@ -117,7 +118,7 @@ import {
                transition
                hover:text-[#12BFC3]"
       >
-        About
+        {{ 'About' | t }}
       </a>
 
       <a
@@ -167,7 +168,7 @@ import {
             class="mt-5 text-sm font-bold uppercase
                    tracking-wider text-[#007979]"
           >
-            Help Center
+            {{ 'Help Center' | t }}
           </p>
 
 
@@ -175,7 +176,7 @@ import {
             class="mt-2 text-3xl font-bold tracking-tight
                    text-[#032D42] sm:text-4xl"
           >
-            Frequently Asked Questions
+            {{ 'Frequently Asked Questions' | t }}
           </h1>
 
 
@@ -183,8 +184,7 @@ import {
             class="mx-auto mt-4 max-w-2xl text-sm leading-6
                    text-gray-600 sm:text-base"
           >
-            Answers to common questions about finding resources,
-            discovering opportunities, and using Zebron.
+            {{ 'Answers to common questions about finding resources, discovering opportunities, and using Zebron.' | t }}
           </p>
 
         </div>
@@ -201,13 +201,11 @@ import {
           >
 
             <h2 class="text-base font-bold text-[#032D42]">
-              What is Zebron?
+              {{ 'What is Zebron?' | t }}
             </h2>
 
             <p class="mt-2 text-sm leading-6 text-gray-600">
-              Zebron is a platform designed to make resources,
-              organizations, services, jobs, training, and
-              other opportunities easier to discover.
+              {{ 'Zebron is a platform designed to make resources, organizations, services, jobs, training, and other opportunities easier to discover.' | t }}
             </p>
 
           </article>
@@ -219,13 +217,11 @@ import {
           >
 
             <h2 class="text-base font-bold text-[#032D42]">
-              How do I find a resource?
+              {{ 'How do I find a resource?' | t }}
             </h2>
 
             <p class="mt-2 text-sm leading-6 text-gray-600">
-              Visit the Resources section and use search and
-              available filters to find resources relevant to
-              your needs.
+              {{ 'Visit the Resources section and use search and available filters to find resources relevant to your needs.' | t }}
             </p>
 
           </article>
@@ -237,13 +233,11 @@ import {
           >
 
             <h2 class="text-base font-bold text-[#032D42]">
-              Can I submit a resource?
+              {{ 'Can I submit a resource?' | t }}
             </h2>
 
             <p class="mt-2 text-sm leading-6 text-gray-600">
-              Yes. Organizations and individuals can use the
-              resource submission process to suggest information
-              for inclusion on Zebron.
+              {{ 'Yes. Organizations and individuals can use the resource submission process to suggest information for inclusion on Zebron.' | t }}
             </p>
 
 
@@ -252,7 +246,7 @@ import {
               class="mt-3 inline-flex text-sm font-semibold
                      text-[#007979] hover:underline"
             >
-              Submit a resource →
+              {{ 'Submit a resource →' | t }}
             </a>
 
           </article>
@@ -264,14 +258,11 @@ import {
           >
 
             <h2 class="text-base font-bold text-[#032D42]">
-              What does a verified resource mean?
+              {{ 'What does a verified resource mean?' | t }}
             </h2>
 
             <p class="mt-2 text-sm leading-6 text-gray-600">
-              Verification is intended to provide an additional
-              indication that information has been reviewed by
-              Zebron. Users should still confirm important
-              information directly with the organization.
+              {{ 'Verification is intended to provide an additional indication that information has been reviewed by Zebron. Users should still confirm important information directly with the organization.' | t }}
             </p>
 
           </article>
@@ -283,13 +274,11 @@ import {
           >
 
             <h2 class="text-base font-bold text-[#032D42]">
-              Can organizations be listed on Zebron?
+              {{ 'Can organizations be listed on Zebron?' | t }}
             </h2>
 
             <p class="mt-2 text-sm leading-6 text-gray-600">
-              Yes. Zebron is designed to help people discover
-              organizations and the resources and opportunities
-              they provide.
+              {{ 'Yes. Zebron is designed to help people discover organizations and the resources and opportunities they provide.' | t }}
             </p>
 
           </article>
@@ -301,13 +290,11 @@ import {
           >
 
             <h2 class="text-base font-bold text-[#032D42]">
-              Can I find jobs on Zebron?
+              {{ 'Can I find jobs on Zebron?' | t }}
             </h2>
 
             <p class="mt-2 text-sm leading-6 text-gray-600">
-              Yes. The Job Board lists open jobs, including
-              federal jobs in IT, healthcare, the armed forces
-              and finance. Career Paths show what to learn for a role.
+              {{ 'Yes. The Job Board lists open jobs, including federal jobs in IT, healthcare, the armed forces and finance. Career Paths show what to learn for a role.' | t }}
             </p>
 
 
@@ -316,7 +303,7 @@ import {
               class="mt-3 inline-flex text-sm font-semibold
                      text-[#007979] hover:underline"
             >
-              Find jobs →
+              {{ 'Find jobs →' | t }}
             </a>
 
           </article>
@@ -328,14 +315,11 @@ import {
           >
 
             <h2 class="text-base font-bold text-[#032D42]">
-              Is all information on Zebron provided by Zebron?
+              {{ 'Is all information on Zebron provided by Zebron?' | t }}
             </h2>
 
             <p class="mt-2 text-sm leading-6 text-gray-600">
-              No. Some information may be supplied by
-              organizations, employers, users, or other
-              third parties. Always verify important details
-              with the relevant provider.
+              {{ 'No. Some information may be supplied by organizations, employers, users, or other third parties. Always verify important details with the relevant provider.' | t }}
             </p>
 
           </article>
@@ -347,13 +331,11 @@ import {
           >
 
             <h2 class="text-base font-bold text-[#032D42]">
-              How can I report incorrect information?
+              {{ 'How can I report incorrect information?' | t }}
             </h2>
 
             <p class="mt-2 text-sm leading-6 text-gray-600">
-              If you find information that appears incorrect,
-              outdated, or inappropriate, please contact Zebron
-              so it can be reviewed.
+              {{ 'If you find information that appears incorrect, outdated, or inappropriate, please contact Zebron so it can be reviewed.' | t }}
             </p>
 
 
@@ -362,7 +344,7 @@ import {
               class="mt-3 inline-flex text-sm font-semibold
                      text-[#007979] hover:underline"
             >
-              Contact Zebron →
+              {{ 'Contact Zebron →' | t }}
             </a>
 
           </article>
@@ -374,12 +356,11 @@ import {
           >
 
             <h2 class="text-base font-bold text-[#032D42]">
-              How can I contact Zebron?
+              {{ 'How can I contact Zebron?' | t }}
             </h2>
 
             <p class="mt-2 text-sm leading-6 text-gray-600">
-              Visit the Contact page to send a message to the
-              Zebron team.
+              {{ 'Visit the Contact page to send a message to the Zebron team.' | t }}
             </p>
 
           </article>

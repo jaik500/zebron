@@ -20,12 +20,12 @@ import { PostBigTextComponent } from './post-big-text.component';
   template: `
     <div class="space-y-2">
       <div class="flex flex-wrap items-center gap-2">
-        <span class="mr-1 text-xs font-semibold text-slate-600">Big text</span>
+        <span class="mr-1 text-xs font-semibold text-slate-600">{{ 'Big text' | t }}</span>
 
         <button
           type="button"
           role="switch"
-          aria-label="Big text"
+          [attr.aria-label]="'Big text' | t"
           data-testid="big-text-switch"
           class="flex h-7 min-w-14 items-center justify-center gap-1 rounded-full border px-2.5 text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-60"
           [class]="on() ? 'border-brand bg-brand text-white' : 'border-slate-300 bg-white text-slate-600'"
@@ -36,7 +36,7 @@ import { PostBigTextComponent } from './post-big-text.component';
           @if (on()) {
             <mat-icon class="!h-4 !w-4 !text-[16px] !leading-none" aria-hidden="true">check</mat-icon>
           }
-          {{ on() ? 'On' : 'Off' }}
+          {{ (on() ? 'On' : 'Off') | t }}
         </button>
 
         @if (!fits()) {
@@ -93,7 +93,7 @@ import { PostBigTextComponent } from './post-big-text.component';
       } @else {
         @if (styleKey()) {
           <p class="text-xs text-amber-800" role="status">
-            This post is too long for big text{{ hasPhotos() ? ' or has photos' : '' }}, so it will show as normal text.
+            {{ 'This post is too long for big text{0}, so it will show as normal text.' | t: [((hasPhotos() ? ' or has photos' : '') | t)] }}
           </p>
         }
         @if (formatted()) {

@@ -795,11 +795,9 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
                             </span>
  
                             <span class="text-mdtext-gray-500">
-                              {{
-                                question.type === 'multiple-choice'
+                              {{ (question.type === 'multiple-choice'
                                   ? ('Multiple Choice' | t)
-                                  : 'True / False'
-                              }}
+                                  : 'True / False') | t }}
                             </span>
                           </div>
  

@@ -16,6 +16,7 @@ import {
 import {
   MatIconModule,
 } from '@angular/material/icon';
+import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
 
 @Component({
@@ -27,7 +28,7 @@ import {
 
   imports: [
     RouterLink,
-    MatIconModule,
+    MatIconModule, TranslatePipe,
   ],
 
   template: `
@@ -57,7 +58,7 @@ import {
 
         <a
           routerLink="/"
-          aria-label="Zebron home"
+          [attr.aria-label]="'Zebron home' | t"
           class="flex
                  items-center
                  gap-2
@@ -89,7 +90,7 @@ import {
                  items-center
                  gap-7
                  md:flex"
-          aria-label="Primary navigation"
+          [attr.aria-label]="'Primary navigation' | t"
         >
 
           <a
@@ -100,7 +101,7 @@ import {
                    transition
                    hover:text-[#007979]"
           >
-            Resources
+            {{ 'Resources' | t }}
           </a>
 
           <a
@@ -111,7 +112,7 @@ import {
                    transition
                    hover:text-[#007979]"
           >
-            Find Jobs
+            {{ 'Find Jobs' | t }}
           </a>
 
           <a
@@ -122,7 +123,7 @@ import {
                    transition
                    hover:text-[#007979]"
           >
-            About
+            {{ 'About' | t }}
           </a>
 
           <a
@@ -149,7 +150,7 @@ import {
                    transition
                    hover:bg-[#006666]"
           >
-            Add Resource
+            {{ 'Add Resource' | t }}
           </a>
 
         </nav>
@@ -217,7 +218,7 @@ import {
                  text-[#032D42]
                  sm:text-3xl"
         >
-          We couldn't find that page.
+          {{ 'We couldn\\'t find that page.' | t }}
         </h1>
 
 
@@ -233,8 +234,7 @@ import {
                  sm:text-base
                  sm:leading-7"
         >
-          The page you're looking for may have been moved,
-          removed, or the address may be incorrect.
+          {{ 'The page you\\'re looking for may have been moved, removed, or the address may be incorrect.' | t }}
         </p>
 
 
@@ -282,7 +282,7 @@ import {
               home
             </mat-icon>
 
-            Go to homepage
+            {{ 'Go to homepage' | t }}
 
           </a>
 
@@ -321,7 +321,7 @@ import {
               search
             </mat-icon>
 
-            Explore resources
+            {{ 'Explore resources' | t }}
 
           </a>
 
@@ -346,7 +346,7 @@ import {
                    tracking-wider
                    text-gray-400"
           >
-            You might be looking for
+            {{ 'You might be looking for' | t }}
           </p>
 
 
@@ -367,7 +367,7 @@ import {
                      text-[#007979]
                      hover:underline"
             >
-              Resources
+              {{ 'Resources' | t }}
             </a>
 
             <a
@@ -377,7 +377,7 @@ import {
                      text-[#007979]
                      hover:underline"
             >
-              Find Jobs
+              {{ 'Find Jobs' | t }}
             </a>
 
             <a
@@ -387,7 +387,7 @@ import {
                      text-[#007979]
                      hover:underline"
             >
-              About Zebron
+              {{ 'About Zebron' | t }}
             </a>
 
             <a

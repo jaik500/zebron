@@ -38,6 +38,7 @@ import { FormattedTextComponent } from '../../../../shared/text-format/formatted
 import { postExcerpt } from '../../post-text';
 import { PostBigTextComponent } from '../../components/post-attachments/post-big-text.component';
 import { bigTextStyle } from '../../components/post-attachments/big-text-styles';
+import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 @Component({
   selector: 'app-community-post-detail',
   standalone: true,
@@ -60,7 +61,7 @@ import { bigTextStyle } from '../../components/post-attachments/big-text-styles'
     FormattedTextComponent,
     PollCardComponent,
     PostImagesComponent,
-    PostResourceCardComponent,
+    PostResourceCardComponent, TranslatePipe,
   ],
 
   template: `
@@ -104,7 +105,7 @@ import { bigTextStyle } from '../../components/post-attachments/big-text-styles'
             >
               <mat-spinner diameter="42" />
 
-              <p class="text-sm text-slate-500">Loading community post…</p>
+              <p class="text-sm text-slate-500">{{ 'Loading community post…' | t }}</p>
             </div>
           </mat-card>
         }
@@ -150,7 +151,7 @@ import { bigTextStyle } from '../../components/post-attachments/big-text-styles'
                   text-slate-900
                 "
               >
-                Unable to load post
+                {{ 'Unable to load post' | t }}
               </h1>
 
               <p
@@ -167,7 +168,7 @@ import { bigTextStyle } from '../../components/post-attachments/big-text-styles'
 
               <button mat-flat-button type="button" class="mt-6" (click)="reloadPost()">
                 <mat-icon>refresh</mat-icon>
-                Try Again
+                {{ 'Try Again' | t }}
               </button>
             </div>
           </mat-card>
@@ -180,7 +181,7 @@ import { bigTextStyle } from '../../components/post-attachments/big-text-styles'
         @else if (store.post(); as post) {
           @if (post.status === 'hidden') {
             <p class="mb-3 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="status">
-              This post is hidden from the Community. Only moderators and the author can see it.
+              {{ 'This post is hidden from the Community. Only moderators and the author can see it.' | t }}
             </p>
           }
           <mat-card
@@ -303,7 +304,7 @@ import { bigTextStyle } from '../../components/post-attachments/big-text-styles'
                 >
                   <mat-icon class="!text-white"> arrow_back </mat-icon>
 
-                  <span class="text-sm font-medium"> Back to Community </span>
+                  <span class="text-sm font-medium"> {{ 'Back to Community' | t }} </span>
                 </a>
 
                 <!-- Post Menu -->
@@ -311,8 +312,8 @@ import { bigTextStyle } from '../../components/post-attachments/big-text-styles'
                 <button
                   mat-icon-button
                   type="button"
-                  aria-label="Post options"
-                  matTooltip="Post options"
+                  [attr.aria-label]="'Post options' | t"
+                  [matTooltip]="'Post options' | t"
                   [matMenuTriggerFor]="postMenu"
                   class="!text-white"
                 >
@@ -328,7 +329,7 @@ import { bigTextStyle } from '../../components/post-attachments/big-text-styles'
                     </mat-icon>
 
                     <span>
-                      {{ post.bookmarkedByCurrentUser ? 'Remove saved post' : 'Save post' }}
+                      {{ (post.bookmarkedByCurrentUser ? 'Remove saved post' : 'Save post') | t }}
                     </span>
                   </button>
 
@@ -337,24 +338,24 @@ import { bigTextStyle } from '../../components/post-attachments/big-text-styles'
                   <button mat-menu-item type="button" (click)="sharePost(post)">
                     <mat-icon>share</mat-icon>
 
-                    <span> Share post </span>
+                    <span> {{ 'Share post' | t }} </span>
                   </button>
 
                   @if (isAuthor(post)) {
                     <button mat-menu-item type="button" (click)="runPostAction('edit', post)">
                       <mat-icon>edit</mat-icon>
-                      <span> Edit post </span>
+                      <span> {{ 'Edit post' | t }} </span>
                     </button>
 
                     <button mat-menu-item type="button" (click)="runPostAction('delete', post)">
                       <mat-icon>delete</mat-icon>
-                      <span> Delete post </span>
+                      <span> {{ 'Delete post' | t }} </span>
                     </button>
                   } @else {
                     <!-- Report -->
                     <button mat-menu-item type="button" (click)="runPostAction('report', post)">
                       <mat-icon>flag</mat-icon>
-                      <span> Report post </span>
+                      <span> {{ 'Report post' | t }} </span>
                     </button>
                   }
 
@@ -362,18 +363,18 @@ import { bigTextStyle } from '../../components/post-attachments/big-text-styles'
                     @if (post.status === 'hidden') {
                       <button mat-menu-item type="button" (click)="restorePost(post)">
                         <mat-icon>visibility</mat-icon>
-                        <span> Restore post </span>
+                        <span> {{ 'Restore post' | t }} </span>
                       </button>
                     } @else {
                       <button mat-menu-item type="button" (click)="runPostAction('hide', post)">
                         <mat-icon>visibility_off</mat-icon>
-                        <span> Hide post </span>
+                        <span> {{ 'Hide post' | t }} </span>
                       </button>
                     }
 
                     <button mat-menu-item type="button" (click)="runPostAction('remove', post)">
                       <mat-icon>block</mat-icon>
-                      <span> Remove post </span>
+                      <span> {{ 'Remove post' | t }} </span>
                     </button>
                   }
                 </mat-menu>
@@ -578,7 +579,7 @@ import { bigTextStyle } from '../../components/post-attachments/big-text-styles'
               <button mat-button type="button" (click)="sharePost(post)">
                 <mat-icon> share </mat-icon>
 
-                <span> Share </span>
+                <span> {{ 'Share' | t }} </span>
               </button>
 
               <!-- Views -->
@@ -593,7 +594,7 @@ import { bigTextStyle } from '../../components/post-attachments/big-text-styles'
                   text-sm
                   text-slate-500
                 "
-                matTooltip="Views"
+                [matTooltip]="'Views' | t"
               >
                 <mat-icon
                   class="
@@ -649,7 +650,7 @@ import { bigTextStyle } from '../../components/post-attachments/big-text-styles'
                       sm:text-lg
                     "
                   >
-                    Comments
+                    {{ 'Comments' | t }}
                   </h2>
 
                   <p
@@ -661,7 +662,7 @@ import { bigTextStyle } from '../../components/post-attachments/big-text-styles'
                       sm:block
                     "
                   >
-                    Join the conversation.
+                    {{ 'Join the conversation.' | t }}
                   </p>
                 </div>
 
@@ -699,7 +700,7 @@ import { bigTextStyle } from '../../components/post-attachments/big-text-styles'
               >
                 <!-- Compact: two lines on phones, taller from sm up. -->
                 <mat-form-field appearance="outline" class="w-full" floatLabel="always" subscriptSizing="dynamic">
-                  <mat-label> Add a comment </mat-label>
+                  <mat-label> {{ 'Add a comment' | t }} </mat-label>
 
                   <textarea
                     matInput
@@ -753,7 +754,7 @@ import { bigTextStyle } from '../../components/post-attachments/big-text-styles'
                     <button mat-flat-button type="button" class="max-sm:!h-9 max-sm:!text-sm" disabled>
                       <mat-spinner diameter="18" class="mr-2" />
 
-                      Posting…
+                      {{ 'Posting…' | t }}
                     </button>
                   } @else {
                     <button
@@ -765,7 +766,7 @@ import { bigTextStyle } from '../../components/post-attachments/big-text-styles'
                     >
                       <mat-icon> send </mat-icon>
 
-                      Post Comment
+                      {{ 'Post Comment' | t }}
                     </button>
                   }
                 </div>
@@ -819,13 +820,13 @@ import { bigTextStyle } from '../../components/post-attachments/big-text-styles'
                       text-slate-600
                     "
                   >
-                    Unable to load comments.
+                    {{ 'Unable to load comments.' | t }}
                   </p>
 
                   <button mat-stroked-button type="button" class="mt-4" (click)="reloadComments()">
                     <mat-icon> refresh </mat-icon>
 
-                    Try Again
+                    {{ 'Try Again' | t }}
                   </button>
                 </div>
               }
@@ -866,7 +867,7 @@ import { bigTextStyle } from '../../components/post-attachments/big-text-styles'
                       text-slate-900
                     "
                   >
-                    No comments yet
+                    {{ 'No comments yet' | t }}
                   </h3>
 
                   <p
@@ -879,7 +880,7 @@ import { bigTextStyle } from '../../components/post-attachments/big-text-styles'
                       text-slate-500
                     "
                   >
-                    Be the first person to join the conversation.
+                    {{ 'Be the first person to join the conversation.' | t }}
                   </p>
                 </div>
               }

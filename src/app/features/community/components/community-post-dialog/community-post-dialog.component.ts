@@ -10,6 +10,7 @@ import { TextFormatToolbarComponent } from '../../../../shared/text-format/text-
 import { PostLookComponent } from '../post-attachments/post-look.component';
 import { CommunityPost } from '../../models/community-post.model';
 import { COMMUNITY_REPORT_REASONS, CommunityReportReason } from '../../services/community-moderation.service';
+import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
 export type CommunityPostDialogMode = 'edit' | 'report' | 'delete' | 'hide' | 'remove';
 
@@ -31,7 +32,7 @@ export type CommunityPostDialogResult =
 @Component({
   selector: 'app-community-post-dialog',
   standalone: true,
-  imports: [FormsModule, MatDialogModule, MatButtonModule, MatFormFieldModule, MatInputModule, MatRadioModule, PostLookComponent, TextFormatToolbarComponent],
+  imports: [FormsModule, MatDialogModule, MatButtonModule, MatFormFieldModule, MatInputModule, MatRadioModule, PostLookComponent, TextFormatToolbarComponent, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <h2 mat-dialog-title>{{ heading }}</h2>
@@ -43,25 +44,25 @@ export type CommunityPostDialogResult =
         @case ('edit') {
           <div class="flex flex-col gap-4">
           <mat-form-field appearance="outline" class="w-full">
-            <mat-label>Title</mat-label>
+            <mat-label>{{ 'Title' | t }}</mat-label>
             <input matInput maxlength="200" required [ngModel]="title()" (ngModelChange)="title.set($event)" />
           </mat-form-field>
           <app-text-format-toolbar #formatTools [field]="postBox" class="-my-2 block" />
           <mat-form-field appearance="outline" class="w-full">
-            <mat-label>Post</mat-label>
+            <mat-label>{{ 'Post' | t }}</mat-label>
             <textarea #postBox (keydown)="formatTools.shortcut($event)" matInput rows="8" maxlength="10000" required [ngModel]="content()" (ngModelChange)="content.set($event)"></textarea>
           </mat-form-field>
           <app-post-look [text]="content()" [hasPhotos]="!!data.post.images?.length" [(styleKey)]="textStyle" />
           <mat-form-field appearance="outline" class="w-full">
-            <mat-label>Tags</mat-label>
+            <mat-label>{{ 'Tags' | t }}</mat-label>
             <input matInput [ngModel]="tags()" (ngModelChange)="tags.set($event)" />
-            <mat-hint>Separate with commas</mat-hint>
+            <mat-hint>{{ 'Separate with commas' | t }}</mat-hint>
           </mat-form-field>
           </div>
         }
         @case ('report') {
           <p class="mb-3 text-sm text-gray-600">
-            Tell the moderators what is wrong with “{{ data.post.title }}”. Only they see your report.
+            {{ 'Tell the moderators what is wrong with “{0}”. Only they see your report.' | t: [data.post.title] }}
           </p>
           <mat-radio-group class="flex flex-col gap-1" [ngModel]="reason()" (ngModelChange)="reason.set($event)">
             @for (option of reasons; track option.value) {
@@ -69,23 +70,23 @@ export type CommunityPostDialogResult =
             }
           </mat-radio-group>
           <mat-form-field appearance="outline" class="mt-4 w-full">
-            <mat-label>Details (optional)</mat-label>
+            <mat-label>{{ 'Details (optional)' | t }}</mat-label>
             <textarea matInput rows="3" maxlength="1000" [ngModel]="details()" (ngModelChange)="details.set($event)"></textarea>
           </mat-form-field>
         }
         @case ('delete') {
-          <p class="text-sm text-gray-700">Delete “{{ data.post.title }}”? It disappears from the Community. This cannot be undone.</p>
+          <p class="text-sm text-gray-700">{{ 'Delete “{0}”? It disappears from the Community. This cannot be undone.' | t: [data.post.title] }}</p>
         }
         @default {
           <p class="mb-4 text-sm text-gray-700">
             @if (data.mode === 'hide') {
-              Hide “{{ data.post.title }}” from the Community. You can restore it later from Moderation.
+              {{ 'Hide “{0}” from the Community. You can restore it later from Moderation.' | t: [data.post.title] }}
             } @else {
-              Remove “{{ data.post.title }}” permanently from the Community.
+              {{ 'Remove “{0}” permanently from the Community.' | t: [data.post.title] }}
             }
           </p>
           <mat-form-field appearance="outline" class="w-full">
-            <mat-label>Reason (kept with the moderation record)</mat-label>
+            <mat-label>{{ 'Reason (kept with the moderation record)' | t }}</mat-label>
             <input matInput maxlength="500" [ngModel]="details()" (ngModelChange)="details.set($event)" />
           </mat-form-field>
         }
@@ -93,7 +94,7 @@ export type CommunityPostDialogResult =
     </mat-dialog-content>
 
     <mat-dialog-actions align="end">
-      <button mat-button type="button" mat-dialog-close>Cancel</button>
+      <button mat-button type="button" mat-dialog-close>{{ 'Cancel' | t }}</button>
       <button
         mat-flat-button
         type="button"

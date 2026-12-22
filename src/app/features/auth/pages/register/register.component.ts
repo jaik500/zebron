@@ -9,11 +9,12 @@ import { AuthService } from '../../../../core/services/auth.service';
 import { I18nService } from '../../../../core/i18n/i18n.service';
 import { MINIMUM_AGE } from '../../../../core/policies/policies';
 import { PolicyService } from '../../../../core/policies/policy.service';
+import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
  
 @Component({
   selector: 'app-register',
   standalone: true,
-  imports: [FormsModule, RouterLink, MatFormFieldModule, MatInputModule],
+  imports: [FormsModule, RouterLink, MatFormFieldModule, MatInputModule, TranslatePipe],
   template: `
     <main class="min-h-[calc(100vh-4rem)] bg-gray-50 px-4 py-4 sm:px-6 lg:px-8 mt-16">
       <div class="mx-auto max-w-md">
@@ -23,7 +24,7 @@ import { PolicyService } from '../../../../core/policies/policy.service';
           class="inline-flex items-center text-sm font-medium
                  text-gray-600 transition hover:text-[#032D42]"
         >
-          ← Home
+          {{ '← Home' | t }}
         </a>
  
         <!-- Registration card -->
@@ -37,8 +38,8 @@ import { PolicyService } from '../../../../core/policies/policy.service';
             <button
               type="button"
               class="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full text-white/80 transition hover:bg-white/10 hover:text-white focus:outline-none focus-visible:ring-4 focus-visible:ring-white/30"
-              aria-label="Cancel and go back"
-              title="Cancel"
+              [attr.aria-label]="'Cancel and go back' | t"
+              [title]="'Cancel' | t"
               (click)="cancel()"
             >
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="h-5 w-5" aria-hidden="true">
@@ -53,10 +54,10 @@ import { PolicyService } from '../../../../core/policies/policy.service';
               Zebron
             </p>
  
-            <h1 class="mt-2 text-2xl font-bold sm:text-3xl">Create your account</h1>
+            <h1 class="mt-2 text-2xl font-bold sm:text-3xl">{{ 'Create your account' | t }}</h1>
  
             <p class="mt-2 text-sm leading-6 text-blue-100">
-              Create an account to access Zebron services and resources.
+              {{ 'Create an account to access Zebron services and resources.' | t }}
             </p>
           </div>
  
@@ -65,7 +66,7 @@ import { PolicyService } from '../../../../core/policies/policy.service';
             <form class="space-y-4" (ngSubmit)="register()">
               <!-- Display name -->
               <mat-form-field appearance="outline" class="auth-field">
-                <mat-label>Full name</mat-label>
+                <mat-label>{{ 'Full name' | t }}</mat-label>
                 <input
                   matInput
                   id="displayName"
@@ -74,13 +75,13 @@ import { PolicyService } from '../../../../core/policies/policy.service';
                   [(ngModel)]="displayName"
                   required
                   autocomplete="name"
-                  placeholder="Your name"
+                  [placeholder]="'Your name' | t"
                 />
               </mat-form-field>
  
               <!-- Email -->
               <mat-form-field appearance="outline" class="auth-field">
-                <mat-label>Email address</mat-label>
+                <mat-label>{{ 'Email address' | t }}</mat-label>
                 <input
                   matInput
                   id="email"
@@ -95,7 +96,7 @@ import { PolicyService } from '../../../../core/policies/policy.service';
  
               <!-- Password -->
               <mat-form-field appearance="outline" class="auth-field">
-                <mat-label>Password</mat-label>
+                <mat-label>{{ 'Password' | t }}</mat-label>
                 <input
                   matInput
                   id="password"
@@ -105,7 +106,7 @@ import { PolicyService } from '../../../../core/policies/policy.service';
                   required
                   minlength="6"
                   autocomplete="new-password"
-                  placeholder="At least 6 characters"
+                  [placeholder]="'At least 6 characters' | t"
                 />
  
                 <button
@@ -113,7 +114,7 @@ import { PolicyService } from '../../../../core/policies/policy.service';
                   (click)="showPassword.update(value => !value)"
                   matSuffix
                   class="!mr-1 !rounded-md !px-3 !py-2 !text-gray-500 hover:!text-[#032D42]"
-                  [attr.aria-label]="showPassword() ? 'Hide passwords' : 'Show passwords'"
+                  [attr.aria-label]="(showPassword() ? 'Hide passwords' : 'Show passwords') | t"
                 >
                   @if (showPassword()) {
                     <svg
@@ -167,7 +168,7 @@ import { PolicyService } from '../../../../core/policies/policy.service';
  
               <!-- Confirm password (shown or hidden together with the password above) -->
               <mat-form-field appearance="outline" class="auth-field">
-                <mat-label>Confirm password</mat-label>
+                <mat-label>{{ 'Confirm password' | t }}</mat-label>
                 <input
                   matInput
                   id="confirmPassword"
@@ -176,7 +177,7 @@ import { PolicyService } from '../../../../core/policies/policy.service';
                   [(ngModel)]="confirmPassword"
                   required
                   autocomplete="new-password"
-                  placeholder="Enter your password again"
+                  [placeholder]="'Enter your password again' | t"
                 />
 
                 <button
@@ -184,7 +185,7 @@ import { PolicyService } from '../../../../core/policies/policy.service';
                   (click)="showConfirmPassword.update(value => !value)"
                   matSuffix
                   class="!mr-1 !rounded-md !px-3 !py-2 !text-gray-500 hover:!text-[#032D42]"
-                  [attr.aria-label]="showConfirmPassword() ? 'Hide passwords' : 'Show passwords'"              >
+                  [attr.aria-label]="(showConfirmPassword() ? 'Hide passwords' : 'Show passwords') | t"              >
                   @if (showConfirmPassword()) {
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -246,11 +247,10 @@ import { PolicyService } from '../../../../core/policies/policy.service';
                   class="mt-0.5 h-5 w-5 shrink-0 accent-[#007979]"
                 />
                 <span>
-                  I agree to the Zebron
-                  <a routerLink="/terms" target="_blank" class="font-semibold text-[#007979] hover:underline">Terms of Use</a>
+                  {{ 'I agree to the Zebron' | t }}
+                  <a routerLink="/terms" target="_blank" class="font-semibold text-[#007979] hover:underline">{{ 'Terms of Use' | t }}</a>
                   and
-                  <a routerLink="/privacy" target="_blank" class="font-semibold text-[#007979] hover:underline">Privacy Policy</a>,
-                  and I confirm I am at least {{ minimumAge }} years old.
+                  <a routerLink="/privacy" target="_blank" class="font-semibold text-[#007979] hover:underline">{{ 'Privacy Policy' | t }}</a>{{ ', and I confirm I am at least {0} years old.' | t: [minimumAge] }}
                 </span>
               </label>
 
@@ -324,18 +324,18 @@ import { PolicyService } from '../../../../core/policies/policy.service';
                     ></path>
                   </svg>
  
-                  Creating account...
+                  {{ 'Creating account...' | t }}
                 } @else {
-                  Create account
+                  {{ 'Create account' | t }}
                 }
               </button>
             </form>
  
             <!-- Login link -->
             <p class="mt-6 mb-2 text-center text-sm text-gray-600">
-              Already have an account?
+              {{ 'Already have an account?' | t }}
               <a routerLink="/login" class="font-semibold text-[#032D42] hover:underline">
-                Sign in
+                {{ 'Sign in' | t }}
               </a>
             </p>
           </div>

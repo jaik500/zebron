@@ -23,6 +23,7 @@ import {
   BusinessComplianceRequirement,
   BusinessComplianceStatus,
 } from '../../models/business-compliance.model';
+import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
 export interface BusinessComplianceDialogData {
   requirement?: BusinessComplianceRequirement;
@@ -43,7 +44,7 @@ export interface BusinessComplianceDialogData {
     MatInputModule,
     MatNativeDateModule,
     MatSelectModule,
-    MatCheckboxModule,
+    MatCheckboxModule, TranslatePipe,
   ],
 
   template: `
@@ -66,11 +67,11 @@ export interface BusinessComplianceDialogData {
           class="text-xs font-semibold uppercase
              tracking-wider text-[#007979]"
         >
-          Zebron Business Operations
+          {{ 'Zebron Business Operations' | t }}
         </div>
 
         <h2 class="mt-1 m-0 text-xl font-semibold text-slate-900">
-          {{ data.requirement ? 'Edit Compliance Requirement' : 'Add Compliance Requirement' }}
+          {{ (data.requirement ? 'Edit Compliance Requirement' : 'Add Compliance Requirement') | t }}
         </h2>
       </div>
 
@@ -78,7 +79,7 @@ export interface BusinessComplianceDialogData {
       <button
         mat-icon-button
         type="button"
-        aria-label="Close"
+        [attr.aria-label]="'Close' | t"
         matTooltip="Close"
         (click)="cancel()"
         class="!text-slate-500 hover:!bg-white/60"
@@ -95,12 +96,12 @@ export interface BusinessComplianceDialogData {
       <form [formGroup]="form" class="grid grid-cols-1 gap-3">
         <!-- Requirement Name -->
         <mat-form-field appearance="outline" class="!mb-0">
-          <mat-label>Requirement Name</mat-label>
+          <mat-label>{{ 'Requirement Name' | t }}</mat-label>
 
-          <input matInput formControlName="name" placeholder="e.g. Maryland Annual Report" />
+          <input matInput formControlName="name" [placeholder]="'e.g. Maryland Annual Report' | t" />
 
           @if (form.controls.name.touched && form.controls.name.hasError('required')) {
-            <mat-error> Requirement name is required. </mat-error>
+            <mat-error> {{ 'Requirement name is required.' | t }} </mat-error>
           }
         </mat-form-field>
 
@@ -111,7 +112,7 @@ export interface BusinessComplianceDialogData {
         >
           <!-- Category -->
           <mat-form-field appearance="outline">
-            <mat-label>Category</mat-label>
+            <mat-label>{{ 'Category' | t }}</mat-label>
 
             <mat-select formControlName="category">
               @for (category of categories; track category.value) {
@@ -124,7 +125,7 @@ export interface BusinessComplianceDialogData {
 
           <!-- Jurisdiction -->
           <mat-form-field appearance="outline">
-            <mat-label>Jurisdiction</mat-label>
+            <mat-label>{{ 'Jurisdiction' | t }}</mat-label>
 
             <mat-select formControlName="jurisdiction">
               @for (jurisdiction of jurisdictions; track jurisdiction.value) {
@@ -137,7 +138,7 @@ export interface BusinessComplianceDialogData {
 
           <!-- Status -->
           <mat-form-field appearance="outline">
-            <mat-label>Status</mat-label>
+            <mat-label>{{ 'Status' | t }}</mat-label>
 
             <mat-select formControlName="status">
               @for (status of statuses; track status.value) {
@@ -151,12 +152,12 @@ export interface BusinessComplianceDialogData {
 
         <!-- Authority -->
         <mat-form-field appearance="outline">
-          <mat-label>Authority</mat-label>
+          <mat-label>{{ 'Authority' | t }}</mat-label>
 
           <input
             matInput
             formControlName="authority"
-            placeholder="e.g. Maryland Department of Assessments and Taxation"
+            [placeholder]="'e.g. Maryland Department of Assessments and Taxation' | t"
           />
         </mat-form-field>
 
@@ -167,10 +168,10 @@ export interface BusinessComplianceDialogData {
         >
           <!-- Due Date -->
           <mat-form-field appearance="outline">
-            <mat-label>Due Date</mat-label>
+            <mat-label>{{ 'Due Date' | t }}</mat-label>
 
             <input matInput [matDatepicker]="dueDatePicker" formControlName="dueDate" />
-            <mat-hint>MM/DD/YYYY</mat-hint>
+            <mat-hint>{{ 'MM/DD/YYYY' | t }}</mat-hint>
             <mat-datepicker-toggle matIconSuffix [for]="dueDatePicker" />
 
             <mat-datepicker #dueDatePicker />
@@ -178,10 +179,10 @@ export interface BusinessComplianceDialogData {
 
           <!-- Renewal Date -->
           <mat-form-field appearance="outline">
-            <mat-label>Renewal Date</mat-label>
+            <mat-label>{{ 'Renewal Date' | t }}</mat-label>
 
             <input matInput [matDatepicker]="renewalDatePicker" formControlName="renewalDate" />
-              <mat-hint>MM/DD/YYYY</mat-hint>
+              <mat-hint>{{ 'MM/DD/YYYY' | t }}</mat-hint>
             <mat-datepicker-toggle matIconSuffix [for]="renewalDatePicker" />
 
             <mat-datepicker #renewalDatePicker />
@@ -189,10 +190,10 @@ export interface BusinessComplianceDialogData {
 
           <!-- Completed Date -->
           <mat-form-field appearance="outline">
-            <mat-label>Completed Date</mat-label>
+            <mat-label>{{ 'Completed Date' | t }}</mat-label>
 
             <input matInput [matDatepicker]="completedDatePicker" formControlName="completedDate" />
-              <mat-hint>MM/DD/YYYY</mat-hint>
+              <mat-hint>{{ 'MM/DD/YYYY' | t }}</mat-hint>
             <mat-datepicker-toggle matIconSuffix [for]="completedDatePicker" />
 
             <mat-datepicker #completedDatePicker />
@@ -222,13 +223,12 @@ export interface BusinessComplianceDialogData {
         >
           <mat-checkbox formControlName="automaticMonitoring">
             <span class="text-sm font-medium text-gray-900">
-              Enable automatic status monitoring
+              {{ 'Enable automatic status monitoring' | t }}
             </span>
           </mat-checkbox>
 
           <p class="ml-8 -mt-1 text-xs text-gray-500">
-            Automatically evaluates this requirement each day using its due or renewal
-            date.
+            {{ 'Automatically evaluates this requirement each day using its due or renewal date.' | t }}
           </p>
         </div>
 
@@ -240,7 +240,7 @@ export interface BusinessComplianceDialogData {
          ============================================================ -->
 
     <mat-dialog-actions align="end" class="!border-t !border-gray-200 !px-6 !py-2">
-      <button mat-button type="button" (click)="cancel()">Cancel</button>
+      <button mat-button type="button" (click)="cancel()">{{ 'Cancel' | t }}</button>
 
       <button
         mat-flat-button
@@ -252,7 +252,7 @@ export interface BusinessComplianceDialogData {
         <mat-icon>save</mat-icon>
 
         <span class="ml-1">
-          {{ data.requirement ? 'Update Requirement' : 'Save Requirement' }}
+          {{ (data.requirement ? 'Update Requirement' : 'Save Requirement') | t }}
         </span>
       </button>
     </mat-dialog-actions>

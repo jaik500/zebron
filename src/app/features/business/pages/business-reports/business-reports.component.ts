@@ -26,6 +26,7 @@ import { Timestamp } from 'firebase/firestore';
 
 import { BusinessReportExportService } from '../../services/business-report-export.service';
 import { Business } from '../../models/business.model';
+import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
 // ============================================================
 // TYPES
@@ -87,7 +88,7 @@ interface FinancialTrend {
     MatIconModule,
     MatInputModule,
     MatMenuModule,
-    MatNativeDateModule,
+    MatNativeDateModule, TranslatePipe,
   ],
 
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -101,9 +102,9 @@ interface FinancialTrend {
       <div class="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <!-- Title -->
         <div>
-          <h2 class="text-lg font-semibold text-slate-900">Reports</h2>
+          <h2 class="text-lg font-semibold text-slate-900">{{ 'Reports' | t }}</h2>
 
-          <p class="text-sm text-slate-500">Business performance and operational insights.</p>
+          <p class="text-sm text-slate-500">{{ 'Business performance and operational insights.' | t }}</p>
         </div>
 
         <!-- Actions -->
@@ -142,7 +143,7 @@ interface FinancialTrend {
   [matMenuTriggerFor]="exportMenu"
 >
   <mat-icon class="mr-2">download</mat-icon>
-  Export Report
+  {{ 'Export Report' | t }}
 </button>
 
 <mat-menu #exportMenu="matMenu">
@@ -156,9 +157,9 @@ interface FinancialTrend {
   <mat-icon>picture_as_pdf</mat-icon>
 
   @if (exporting() === 'pdf') {
-    <span>Generating PDF...</span>
+    <span>{{ 'Generating PDF...' | t }}</span>
   } @else {
-    <span>Export PDF</span>
+    <span>{{ 'Export PDF' | t }}</span>
   }
 </button>
 
@@ -171,9 +172,9 @@ interface FinancialTrend {
   <mat-icon>table_view</mat-icon>
 
   @if (exporting() === 'excel') {
-    <span>Generating Excel...</span>
+    <span>{{ 'Generating Excel...' | t }}</span>
   } @else {
-    <span>Export Excel</span>
+    <span>{{ 'Export Excel' | t }}</span>
   }
 </button>
 
@@ -191,10 +192,10 @@ interface FinancialTrend {
             <mat-icon class="text-slate-500"> date_range </mat-icon>
 
             <div>
-              <h3 class="text-sm font-semibold text-slate-800">Custom Reporting Range</h3>
+              <h3 class="text-sm font-semibold text-slate-800">{{ 'Custom Reporting Range' | t }}</h3>
 
               <p class="text-xs text-slate-500">
-                Select the dates you want included in the report.
+                {{ 'Select the dates you want included in the report.' | t }}
               </p>
             </div>
           </div>
@@ -202,7 +203,7 @@ interface FinancialTrend {
           <div class="flex flex-col gap-3 sm:flex-row sm:items-center">
             <!-- Start date -->
             <mat-form-field appearance="outline" class="w-full sm:w-52" subscriptSizing="dynamic">
-              <mat-label> Start date </mat-label>
+              <mat-label> {{ 'Start date' | t }} </mat-label>
 
               <input
                 matInput
@@ -221,7 +222,7 @@ interface FinancialTrend {
 
             <!-- End date -->
             <mat-form-field appearance="outline" class="w-full sm:w-52" subscriptSizing="dynamic">
-              <mat-label> End date </mat-label>
+              <mat-label> {{ 'End date' | t }} </mat-label>
 
               <input
                 matInput
@@ -241,7 +242,7 @@ interface FinancialTrend {
               <button mat-button type="button" (click)="clearCustomRange()">
                 <mat-icon class="mr-1"> clear </mat-icon>
 
-                Clear
+                {{ 'Clear' | t }}
               </button>
             }
           </div>
@@ -251,7 +252,7 @@ interface FinancialTrend {
             <div class="mt-2 flex items-center gap-2 text-xs text-red-600">
               <mat-icon class="!h-4 !w-4 !text-[16px]"> error </mat-icon>
 
-              Start date must be before the end date.
+              {{ 'Start date must be before the end date.' | t }}
             </div>
           }
         </div>
@@ -266,7 +267,7 @@ interface FinancialTrend {
       >
         <mat-icon class="text-slate-500"> date_range </mat-icon>
 
-        <span class="text-sm text-slate-600"> Reporting period: </span>
+        <span class="text-sm text-slate-600"> {{ 'Reporting period:' | t }} </span>
 
         <span class="text-sm font-medium text-slate-900">
           {{ selectedPeriodLabel() }}
@@ -281,7 +282,7 @@ interface FinancialTrend {
         }
 
         @if (selectedPeriod() === 'custom' && (!periodStart() || !periodEnd())) {
-          <span class="text-xs text-amber-600"> Select a start and end date. </span>
+          <span class="text-xs text-amber-600"> {{ 'Select a start and end date.' | t }} </span>
         }
       </div>
 
@@ -295,7 +296,7 @@ interface FinancialTrend {
           <mat-card-content class="!p-4">
             <div class="flex items-center justify-between">
               <div>
-                <p class="text-xs font-medium uppercase tracking-wide text-slate-500">Revenue</p>
+                <p class="text-xs font-medium uppercase tracking-wide text-slate-500">{{ 'Revenue' | t }}</p>
 
                 <p class="mt-1 text-2xl font-semibold text-slate-900">
                   {{ formatCurrency(totalRevenue()) }}
@@ -314,7 +315,7 @@ interface FinancialTrend {
           <mat-card-content class="!p-4">
             <div class="flex items-center justify-between">
               <div>
-                <p class="text-xs font-medium uppercase tracking-wide text-slate-500">Expenses</p>
+                <p class="text-xs font-medium uppercase tracking-wide text-slate-500">{{ 'Expenses' | t }}</p>
 
                 <p class="mt-1 text-2xl font-semibold text-slate-900">
                   {{ formatCurrency(totalExpenses()) }}
@@ -333,7 +334,7 @@ interface FinancialTrend {
           <mat-card-content class="!p-4">
             <div class="flex items-center justify-between">
               <div>
-                <p class="text-xs font-medium uppercase tracking-wide text-slate-500">Net Income</p>
+                <p class="text-xs font-medium uppercase tracking-wide text-slate-500">{{ 'Net Income' | t }}</p>
 
                 <p
                   class="mt-1 text-2xl font-semibold"
@@ -357,7 +358,7 @@ interface FinancialTrend {
             <div class="flex items-center justify-between">
               <div>
                 <p class="text-xs font-medium uppercase tracking-wide text-slate-500">
-                  Transactions
+                  {{ 'Transactions' | t }}
                 </p>
 
                 <p class="mt-1 text-2xl font-semibold text-slate-900">
@@ -382,17 +383,17 @@ interface FinancialTrend {
         <mat-card appearance="outlined" class="!rounded-xl">
           <mat-card-content class="!p-5">
             <div class="mb-4">
-              <h3 class="font-semibold text-slate-900">Financial Overview</h3>
+              <h3 class="font-semibold text-slate-900">{{ 'Financial Overview' | t }}</h3>
 
               <p class="text-sm text-slate-500">
-                Financial position for the selected reporting period.
+                {{ 'Financial position for the selected reporting period.' | t }}
               </p>
             </div>
 
             <div class="space-y-3">
               <!-- Revenue -->
               <div class="flex items-center justify-between">
-                <span class="text-sm text-slate-600"> Revenue </span>
+                <span class="text-sm text-slate-600"> {{ 'Revenue' | t }} </span>
 
                 <span class="text-sm font-semibold text-emerald-600">
                   {{ formatCurrency(totalRevenue()) }}
@@ -401,7 +402,7 @@ interface FinancialTrend {
 
               <!-- Expenses -->
               <div class="flex items-center justify-between">
-                <span class="text-sm text-slate-600"> Expenses </span>
+                <span class="text-sm text-slate-600"> {{ 'Expenses' | t }} </span>
 
                 <span class="text-sm font-semibold text-red-600">
                   {{ formatCurrency(totalExpenses()) }}
@@ -411,7 +412,7 @@ interface FinancialTrend {
               <!-- Net income -->
               <div class="border-t border-slate-200 pt-3">
                 <div class="flex items-center justify-between">
-                  <span class="text-sm font-medium text-slate-700"> Net Income </span>
+                  <span class="text-sm font-medium text-slate-700"> {{ 'Net Income' | t }} </span>
 
                   <span
                     class="text-base font-semibold"
@@ -425,7 +426,7 @@ interface FinancialTrend {
 
               <!-- Profit margin -->
               <div class="flex items-center justify-between">
-                <span class="text-sm text-slate-600"> Profit Margin </span>
+                <span class="text-sm text-slate-600"> {{ 'Profit Margin' | t }} </span>
 
                 <span
                   class="text-sm font-semibold"
@@ -443,9 +444,9 @@ interface FinancialTrend {
         <mat-card appearance="outlined" class="!rounded-xl">
           <mat-card-content class="!p-5">
             <div class="mb-4">
-              <h3 class="font-semibold text-slate-900">Business Health</h3>
+              <h3 class="font-semibold text-slate-900">{{ 'Business Health' | t }}</h3>
 
-              <p class="text-sm text-slate-500">Operational status across the business.</p>
+              <p class="text-sm text-slate-500">{{ 'Operational status across the business.' | t }}</p>
             </div>
 
             <div class="space-y-2.5">
@@ -454,7 +455,7 @@ interface FinancialTrend {
                 <div class="flex items-center gap-2">
                   <mat-icon class="text-slate-500"> verified_user </mat-icon>
 
-                  <span class="text-sm text-slate-700"> Compliance </span>
+                  <span class="text-sm text-slate-700"> {{ 'Compliance' | t }} </span>
                 </div>
 
                 @if (store.overdueCompliance() > 0) {
@@ -464,11 +465,10 @@ interface FinancialTrend {
                   </span>
                 } @else if (store.actionRequiredCompliance() > 0) {
                   <span class="text-sm font-semibold text-amber-600">
-                    {{ store.actionRequiredCompliance() }}
-                    action required
+                    {{ '{0} action required' | t: [store.actionRequiredCompliance()] }}
                   </span>
                 } @else {
-                  <span class="text-sm font-semibold text-emerald-600"> Current </span>
+                  <span class="text-sm font-semibold text-emerald-600"> {{ 'Current' | t }} </span>
                 }
               </div>
 
@@ -477,7 +477,7 @@ interface FinancialTrend {
                 <div class="flex items-center gap-2">
                   <mat-icon class="text-slate-500"> event </mat-icon>
 
-                  <span class="text-sm text-slate-700"> Upcoming Compliance </span>
+                  <span class="text-sm text-slate-700"> {{ 'Upcoming Compliance' | t }} </span>
                 </div>
 
                 <span class="text-sm font-semibold text-slate-800">
@@ -490,7 +490,7 @@ interface FinancialTrend {
                 <div class="flex items-center gap-2">
                   <mat-icon class="text-slate-500"> folder </mat-icon>
 
-                  <span class="text-sm text-slate-700"> Documents </span>
+                  <span class="text-sm text-slate-700"> {{ 'Documents' | t }} </span>
                 </div>
 
                 <span class="text-sm font-semibold text-slate-800">
@@ -503,7 +503,7 @@ interface FinancialTrend {
                 <div class="flex items-center gap-2">
                   <mat-icon class="text-slate-500"> checklist </mat-icon>
 
-                  <span class="text-sm text-slate-700"> Activities </span>
+                  <span class="text-sm text-slate-700"> {{ 'Activities' | t }} </span>
                 </div>
 
                 <span class="text-sm font-semibold text-slate-800">
@@ -523,9 +523,9 @@ interface FinancialTrend {
         <mat-card-content class="!p-5">
           <div class="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h3 class="font-semibold text-slate-900">Financial Trend</h3>
+              <h3 class="font-semibold text-slate-900">{{ 'Financial Trend' | t }}</h3>
 
-              <p class="text-sm text-slate-500">Revenue, expenses, and net income over time.</p>
+              <p class="text-sm text-slate-500">{{ 'Revenue, expenses, and net income over time.' | t }}</p>
             </div>
 
             <!-- Legend -->
@@ -533,19 +533,19 @@ interface FinancialTrend {
               <div class="flex items-center gap-1.5">
                 <span class="h-2.5 w-2.5 rounded-full bg-emerald-500"></span>
 
-                <span class="text-slate-500"> Revenue </span>
+                <span class="text-slate-500"> {{ 'Revenue' | t }} </span>
               </div>
 
               <div class="flex items-center gap-1.5">
                 <span class="h-2.5 w-2.5 rounded-full bg-red-500"></span>
 
-                <span class="text-slate-500"> Expenses </span>
+                <span class="text-slate-500"> {{ 'Expenses' | t }} </span>
               </div>
 
               <div class="flex items-center gap-1.5">
                 <span class="h-2.5 w-2.5 rounded-full bg-blue-500"></span>
 
-                <span class="text-slate-500"> Net </span>
+                <span class="text-slate-500"> {{ 'Net' | t }} </span>
               </div>
             </div>
           </div>
@@ -565,15 +565,14 @@ interface FinancialTrend {
                       [class.text-emerald-600]="period.netIncome >= 0"
                       [class.text-red-600]="period.netIncome < 0"
                     >
-                      Net:
-                      {{ formatCurrency(period.netIncome) }}
+                      {{ 'Net: {0}' | t: [formatCurrency(period.netIncome)] }}
                     </span>
                   </div>
 
                   <!-- Revenue -->
                   <div class="mb-1.5 flex items-center gap-2">
                     <span class="w-16 shrink-0 text-right text-[10px] text-slate-400">
-                      Revenue
+                      {{ 'Revenue' | t }}
                     </span>
 
                     <div class="h-2 flex-1 overflow-hidden rounded-full bg-slate-100">
@@ -591,7 +590,7 @@ interface FinancialTrend {
                   <!-- Expenses -->
                   <div class="mb-1.5 flex items-center gap-2">
                     <span class="w-16 shrink-0 text-right text-[10px] text-slate-400">
-                      Expenses
+                      {{ 'Expenses' | t }}
                     </span>
 
                     <div class="h-2 flex-1 overflow-hidden rounded-full bg-slate-100">
@@ -608,7 +607,7 @@ interface FinancialTrend {
 
                   <!-- Net income -->
                   <div class="flex items-center gap-2">
-                    <span class="w-16 shrink-0 text-right text-[10px] text-slate-400"> Net </span>
+                    <span class="w-16 shrink-0 text-right text-[10px] text-slate-400"> {{ 'Net' | t }} </span>
 
                     <div class="h-2 flex-1 overflow-hidden rounded-full bg-slate-100">
                       <div
@@ -638,7 +637,7 @@ interface FinancialTrend {
               <mat-icon class="text-3xl text-slate-400"> show_chart </mat-icon>
 
               <p class="mt-2 text-sm text-slate-500">
-                No financial activity is available for this period.
+                {{ 'No financial activity is available for this period.' | t }}
               </p>
             </div>
           }
@@ -652,10 +651,10 @@ interface FinancialTrend {
       <mat-card appearance="outlined" class="!rounded-xl">
         <mat-card-content class="!p-5">
           <div class="mb-4">
-            <h3 class="font-semibold text-slate-900">Transaction Breakdown</h3>
+            <h3 class="font-semibold text-slate-900">{{ 'Transaction Breakdown' | t }}</h3>
 
             <p class="text-sm text-slate-500">
-              Revenue and expense activity for the selected period.
+              {{ 'Revenue and expense activity for the selected period.' | t }}
             </p>
           </div>
 
@@ -665,7 +664,7 @@ interface FinancialTrend {
               <div class="flex items-center justify-between">
                 <div>
                   <p class="text-xs font-medium uppercase tracking-wide text-emerald-700">
-                    Revenue Transactions
+                    {{ 'Revenue Transactions' | t }}
                   </p>
 
                   <p class="mt-1 text-2xl font-semibold text-emerald-800">
@@ -682,7 +681,7 @@ interface FinancialTrend {
               <div class="flex items-center justify-between">
                 <div>
                   <p class="text-xs font-medium uppercase tracking-wide text-red-700">
-                    Expense Transactions
+                    {{ 'Expense Transactions' | t }}
                   </p>
 
                   <p class="mt-1 text-2xl font-semibold text-red-800">
@@ -704,16 +703,16 @@ interface FinancialTrend {
       <mat-card appearance="outlined" class="!rounded-xl">
         <mat-card-content class="!p-5">
           <div class="mb-4">
-            <h3 class="font-semibold text-slate-900">Category Breakdown</h3>
+            <h3 class="font-semibold text-slate-900">{{ 'Category Breakdown' | t }}</h3>
 
-            <p class="text-sm text-slate-500">Revenue and expenses grouped by category.</p>
+            <p class="text-sm text-slate-500">{{ 'Revenue and expenses grouped by category.' | t }}</p>
           </div>
 
           @if (categoryBreakdown().length > 0) {
             <div class="grid grid-cols-1 gap-6 lg:grid-cols-2">
               <!-- Revenue categories -->
               <div>
-                <h4 class="mb-2 text-sm font-medium text-emerald-700">Revenue Categories</h4>
+                <h4 class="mb-2 text-sm font-medium text-emerald-700">{{ 'Revenue Categories' | t }}</h4>
 
                 <div class="divide-y divide-slate-100">
                   @for (category of revenueCategories(); track category.name) {
@@ -735,14 +734,14 @@ interface FinancialTrend {
                   }
 
                   @if (revenueCategories().length === 0) {
-                    <p class="py-3 text-sm text-slate-400">No revenue categories.</p>
+                    <p class="py-3 text-sm text-slate-400">{{ 'No revenue categories.' | t }}</p>
                   }
                 </div>
               </div>
 
               <!-- Expense categories -->
               <div>
-                <h4 class="mb-2 text-sm font-medium text-red-700">Expense Categories</h4>
+                <h4 class="mb-2 text-sm font-medium text-red-700">{{ 'Expense Categories' | t }}</h4>
 
                 <div class="divide-y divide-slate-100">
                   @for (category of expenseCategories(); track category.name) {
@@ -764,7 +763,7 @@ interface FinancialTrend {
                   }
 
                   @if (expenseCategories().length === 0) {
-                    <p class="py-3 text-sm text-slate-400">No expense categories.</p>
+                    <p class="py-3 text-sm text-slate-400">{{ 'No expense categories.' | t }}</p>
                   }
                 </div>
               </div>
@@ -774,7 +773,7 @@ interface FinancialTrend {
               <mat-icon class="text-3xl text-slate-400"> receipt_long </mat-icon>
 
               <p class="mt-2 text-sm text-slate-500">
-                No transactions available for this reporting period.
+                {{ 'No transactions available for this reporting period.' | t }}
               </p>
             </div>
           }

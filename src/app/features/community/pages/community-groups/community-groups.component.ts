@@ -31,7 +31,7 @@ import { PageTitleService } from '../../../../core/services/page-title.service';
     <div class="min-h-screen bg-canvas pt-16">
       <header class="bg-gradient-to-r from-brand via-brand-via to-brand-end text-white">
         <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-x-4 gap-y-2 px-2 py-2.5 sm:px-6 lg:px-8">
-          <nav class="flex shrink-0 items-center gap-1 text-sm max-md:flex-1" aria-label="Breadcrumb">
+          <nav class="flex shrink-0 items-center gap-1 text-sm max-md:flex-1" [attr.aria-label]="'Breadcrumb' | t">
             <a routerLink="/community" class="text-white hover:text-white hover:underline">{{ 'RondConnect' | t }}</a>
             <mat-icon aria-hidden="true" class="!h-4 !w-4 shrink-0 !text-base !leading-none text-white/60">chevron_right</mat-icon>
             <h1 class="text-base font-semibold" aria-current="page">{{ 'Communities' | t }}</h1>

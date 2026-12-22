@@ -82,7 +82,7 @@ import { PROFILE_PHOTO_TYPES, ProfilePhotoService } from '../../profile-photo.se
              ring-2 ring-white/20"
               >
                 @if (authService.user()?.photoUrl; as photo) {
-                  <img [src]="photo" alt="Your profile photo" class="h-full w-full object-cover" referrerpolicy="no-referrer" />
+                  <img [src]="photo" [alt]="'Your profile photo' | t" class="h-full w-full object-cover" referrerpolicy="no-referrer" />
                 } @else if (authService.user(); as user) {
                   {{ initials(user.preferredName || user.displayName || user.email) }}
                 } @else {
@@ -100,8 +100,8 @@ import { PROFILE_PHOTO_TYPES, ProfilePhotoService } from '../../profile-photo.se
                   (click)="photoMenuOpen.set(!photoMenuOpen())"
                   [disabled]="photoBusy()"
                   [attr.aria-expanded]="photoMenuOpen()"
-                  aria-label="Change profile photo"
-                  title="Change profile photo"
+                  [attr.aria-label]="'Change profile photo' | t"
+                  [title]="'Change profile photo' | t"
                   class="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full bg-white text-navy shadow ring-2 ring-navy/10 transition hover:bg-gray-100 disabled:opacity-60"
                 >
                   <mat-icon class="!h-4 !w-4 !text-[16px]" aria-hidden="true">photo_camera</mat-icon>
@@ -110,16 +110,16 @@ import { PROFILE_PHOTO_TYPES, ProfilePhotoService } from '../../profile-photo.se
                   <div class="absolute left-0 top-full z-20 mt-2 w-56 rounded-xl border border-gray-200 bg-white p-1.5 text-sm shadow-lg">
                     <label class="flex cursor-pointer items-center gap-2 rounded-lg px-3 py-2 font-medium text-gray-800 hover:bg-gray-50">
                       <mat-icon class="!h-[18px] !w-[18px] !text-[18px] text-brand" aria-hidden="true">upload</mat-icon>
-                      {{ authService.user()?.photoUrl ? 'Replace photo' : 'Upload photo' }}
+                      {{ (authService.user()?.photoUrl ? 'Replace photo' : 'Upload photo') | t }}
                       <input type="file" class="sr-only" [accept]="photoTypes" (change)="onPhotoPicked($event)" />
                     </label>
                     @if (authService.user()?.photoUrl) {
                       <button type="button" (click)="removePhoto()" class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left font-medium text-rose-700 hover:bg-rose-50">
                         <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">delete</mat-icon>
-                        Remove photo
+                        {{ 'Remove photo' | t }}
                       </button>
                     }
-                    <p class="px-3 pb-1 pt-1 text-xs text-gray-500">PNG, JPEG or WebP, up to 5 MB. Cropped to a square.</p>
+                    <p class="px-3 pb-1 pt-1 text-xs text-gray-500">{{ 'PNG, JPEG or WebP, up to 5 MB. Cropped to a square.' | t }}</p>
                   </div>
                 }
               }
@@ -152,8 +152,8 @@ import { PROFILE_PHOTO_TYPES, ProfilePhotoService } from '../../profile-photo.se
               type="button"
               (click)="saveProfile()"
               [disabled]="saving()"
-              aria-label="Save profile"
-              title="Save profile"
+              [attr.aria-label]="'Save profile' | t"
+              [title]="'Save profile' | t"
               class="inline-flex shrink-0
            items-center justify-center
            rounded-lg
@@ -198,7 +198,7 @@ Mobile: Save icon only
            focus:ring-2
            focus:ring-white/40"
             >
-              My learning
+              {{ 'My learning' | t }}
             </a>
 
             <!-- Home - desktop only -->
@@ -217,7 +217,7 @@ Mobile: Save icon only
            focus:ring-white/40"
             >
               <span aria-hidden="true">⌂</span>
-              Home
+              {{ 'Home' | t }}
             </a>
             <button
               type="button"
@@ -236,9 +236,9 @@ Mobile: Save icon only
            focus:ring-white/40"
             >
               @if (saving()) {
-                Saving...
+                {{ 'Saving...' | t }}
               } @else {
-                Save
+                {{ 'Save' | t }}
               }
             </button>
           </div>
@@ -264,7 +264,7 @@ Mobile: Save icon only
                      border-t-brand"
             ></div>
 
-            <p class="text-sm text-gray-500">Loading your profile...</p>
+            <p class="text-sm text-gray-500">{{ 'Loading your profile...' | t }}</p>
           </div>
         </section>
       }
@@ -278,7 +278,7 @@ Mobile: Save icon only
                Horizontal profile tabs
                ======================================================= -->
           <div class="border-b border-gray-200 bg-white px-4 sm:px-6">
-            <nav class="-mb-px flex overflow-x-auto [scrollbar-width:none]" aria-label="Profile sections">
+            <nav class="-mb-px flex overflow-x-auto [scrollbar-width:none]" [attr.aria-label]="'Profile sections' | t">
               <button
                 type="button"
                 (click)="setActiveTab('personal')"
@@ -290,7 +290,7 @@ Mobile: Save icon only
                 [class.text-gray-500]="activeTab() !== 'personal'"
                 class="whitespace-nowrap border-b-2 px-4 py-4 text-sm font-semibold transition hover:text-navy focus:outline-none focus:ring-2 focus:ring-brand/20 sm:px-5"
               >
-                Personal Info
+                {{ 'Personal Info' | t }}
               </button>
 
               @if (authService.user()) {
@@ -305,7 +305,7 @@ Mobile: Save icon only
                   [class.text-gray-500]="activeTab() !== 'learning'"
                   class="whitespace-nowrap border-b-2 px-4 py-4 text-sm font-semibold transition hover:text-navy focus:outline-none focus:ring-2 focus:ring-brand/20 sm:px-5"
                 >
-                  Learning
+                  {{ 'Learning' | t }}
                 </button>
               }
 
@@ -324,7 +324,7 @@ Mobile: Save icon only
                   [class.text-gray-500]="activeTab() !== 'followers'"
                   class="whitespace-nowrap border-b-2 px-4 py-4 text-sm font-semibold transition hover:text-navy focus:outline-none focus:ring-2 focus:ring-brand/20 sm:px-5"
                 >
-                  Followers
+                  {{ 'Followers' | t }}
                   <span class="ml-1 text-xs font-bold">
                     {{ communityFollowStore.followersCount() }}
                   </span>
@@ -347,7 +347,7 @@ Mobile: Save icon only
                   [class.text-gray-500]="activeTab() !== 'following'"
                   class="whitespace-nowrap border-b-2 px-4 py-4 text-sm font-semibold transition hover:text-navy focus:outline-none focus:ring-2 focus:ring-brand/20 sm:px-5"
                 >
-                  Following
+                  {{ 'Following' | t }}
                   <span class="ml-1 text-xs font-bold">
                     {{ communityFollowStore.followingCount() }}
                   </span>
@@ -366,7 +366,7 @@ Mobile: Save icon only
                   [class.text-gray-500]="activeTab() !== 'organizations'"
                   class="whitespace-nowrap border-b-2 px-4 py-4 text-sm font-semibold transition hover:text-navy focus:outline-none focus:ring-2 focus:ring-brand/20 sm:px-5"
                 >
-                  My Organizations
+                  {{ 'My Organizations' | t }}
                   <span class="ml-1 text-xs font-bold">{{ organizations().length }}</span>
                 </button>
               }
@@ -382,7 +382,7 @@ Mobile: Save icon only
                 [class.text-gray-500]="activeTab() !== 'settings'"
                 class="whitespace-nowrap border-b-2 px-4 py-4 text-sm font-semibold transition hover:text-navy focus:outline-none focus:ring-2 focus:ring-brand/20 sm:px-5"
               >
-                Settings
+                {{ 'Settings' | t }}
               </button>
             </nav>
           </div>
@@ -406,22 +406,21 @@ Mobile: Save icon only
                        uppercase tracking-wide
                        text-brand"
                   >
-                    Personal information
+                    {{ 'Personal information' | t }}
                   </p>
 
                   <h2
                     class=" text-xl font-semibold
                        text-navy"
                   >
-                    Account details
+                    {{ 'Account details' | t }}
                   </h2>
 
                   <p
                     class="mt-2 text-sm leading-6
                        text-gray-500"
                   >
-                    Keep your Zebron profile information up to date. Optional fields can be left
-                    blank.
+                    {{ 'Keep your Zebron profile information up to date. Optional fields can be left blank.' | t }}
                   </p>
                 </div>
 
@@ -434,7 +433,7 @@ Mobile: Save icon only
                    ================================================= -->
                   <div>
                     <mat-form-field appearance="outline" class="tax-field w-full">
-                      <mat-label>Display name</mat-label>
+                      <mat-label>{{ 'Display name' | t }}</mat-label>
                       <input
                         matInput
                         id="displayName"
@@ -443,7 +442,7 @@ Mobile: Save icon only
                         [(ngModel)]="displayName"
                         required
                         autocomplete="name"
-                        placeholder="Your name"
+                        [placeholder]="'Your name' | t"
                         class="block w-full"
                       />
                     </mat-form-field>
@@ -452,7 +451,7 @@ Mobile: Save icon only
                       class="mt-1.5 text-xs
                          text-gray-500"
                     >
-                      This name will be displayed throughout your Zebron account.
+                      {{ 'This name will be displayed throughout your Zebron account.' | t }}
                     </p>
                   </div>
 
@@ -465,7 +464,7 @@ Mobile: Save icon only
                   >
                     <div>
                       <mat-form-field appearance="outline" class="tax-field w-full">
-                        <mat-label>First name</mat-label>
+                        <mat-label>{{ 'First name' | t }}</mat-label>
                         <input
                           matInput
                           id="firstName"
@@ -473,7 +472,7 @@ Mobile: Save icon only
                           type="text"
                           [(ngModel)]="firstName"
                           autocomplete="given-name"
-                          placeholder="First name"
+                          [placeholder]="'First name' | t"
                           class="block w-full"
                         />
                       </mat-form-field>
@@ -481,7 +480,7 @@ Mobile: Save icon only
 
                     <div>
                       <mat-form-field appearance="outline" class="tax-field w-full">
-                        <mat-label>Last name</mat-label>
+                        <mat-label>{{ 'Last name' | t }}</mat-label>
                         <input
                           matInput
                           id="lastName"
@@ -489,7 +488,7 @@ Mobile: Save icon only
                           type="text"
                           [(ngModel)]="lastName"
                           autocomplete="family-name"
-                          placeholder="Last name"
+                          [placeholder]="'Last name' | t"
                           class="block w-full"
                         />
                       </mat-form-field>
@@ -505,14 +504,14 @@ Mobile: Save icon only
                   >
                     <div>
                       <mat-form-field appearance="outline" class="tax-field w-full">
-                        <mat-label>Preferred name (optional)</mat-label>
+                        <mat-label>{{ 'Preferred name (optional)' | t }}</mat-label>
                         <input
                           matInput
                           id="preferredName"
                           name="preferredName"
                           type="text"
                           [(ngModel)]="preferredName"
-                          placeholder="What should we call you?"
+                          [placeholder]="'What should we call you?' | t"
                           class="block w-full"
                         />
                       </mat-form-field>
@@ -520,7 +519,7 @@ Mobile: Save icon only
 
                     <div>
                       <mat-form-field appearance="outline" class="tax-field w-full">
-                        <mat-label>Phone number (optional)</mat-label>
+                        <mat-label>{{ 'Phone number (optional)' | t }}</mat-label>
                         <input
                           matInput
                           id="phone"
@@ -540,7 +539,7 @@ Mobile: Save icon only
                    ================================================= -->
                   <div>
                     <mat-form-field appearance="outline" class="tax-field w-full">
-                      <mat-label>Email address</mat-label>
+                      <mat-label>{{ 'Email address' | t }}</mat-label>
                       <input
                         matInput
                         id="email"
@@ -556,7 +555,7 @@ Mobile: Save icon only
                       class="mt-1.5 text-xs
                          text-gray-500"
                     >
-                      Your email address is managed through your authentication account.
+                      {{ 'Your email address is managed through your authentication account.' | t }}
                     </p>
                   </div>
 
@@ -574,7 +573,7 @@ Mobile: Save icon only
                       Location
                     </h3>
 
-                    <p class="mt-1 text-sm text-gray-500">Location information is optional.</p>
+                    <p class="mt-1 text-sm text-gray-500">{{ 'Location information is optional.' | t }}</p>
                   </div>
 
                   <!-- =================================================
@@ -586,14 +585,14 @@ Mobile: Save icon only
                   >
                     <div>
                       <mat-form-field appearance="outline" class="tax-field w-full">
-                        <mat-label>Country of origin</mat-label>
+                        <mat-label>{{ 'Country of origin' | t }}</mat-label>
                         <input
                           matInput
                           id="countryOfOrigin"
                           name="countryOfOrigin"
                           type="text"
                           [(ngModel)]="countryOfOrigin"
-                          placeholder="Country of origin"
+                          [placeholder]="'Country of origin' | t"
                           class="block w-full"
                         />
                       </mat-form-field>
@@ -601,7 +600,7 @@ Mobile: Save icon only
 
                     <div>
                       <mat-form-field appearance="outline" class="tax-field w-full">
-                        <mat-label>Current country</mat-label>
+                        <mat-label>{{ 'Current country' | t }}</mat-label>
                         <!-- A list of every country (the English name is saved, as before), so
                              RondConnect's People page can list and filter by it. An older typed
                              value that isn't in the list stays as its own choice. -->
@@ -633,7 +632,7 @@ Mobile: Save icon only
                   >
                     <div>
                       <mat-form-field appearance="outline" class="tax-field w-full">
-                        <mat-label>City</mat-label>
+                        <mat-label>{{ 'City' | t }}</mat-label>
                         <input
                           matInput
                           id="city"
@@ -641,7 +640,7 @@ Mobile: Save icon only
                           type="text"
                           [(ngModel)]="city"
                           autocomplete="address-level2"
-                          placeholder="City"
+                          [placeholder]="'City' | t"
                           class="block w-full"
                         />
                       </mat-form-field>
@@ -649,7 +648,7 @@ Mobile: Save icon only
 
                     <div>
                       <mat-form-field appearance="outline" class="tax-field w-full">
-                        <mat-label>State / Province</mat-label>
+                        <mat-label>{{ 'State / Province' | t }}</mat-label>
                         <input
                           matInput
                           id="state"
@@ -657,7 +656,7 @@ Mobile: Save icon only
                           type="text"
                           [(ngModel)]="state"
                           autocomplete="address-level1"
-                          placeholder="State or province"
+                          [placeholder]="'State or province' | t"
                           class="block w-full"
                         />
                       </mat-form-field>
@@ -673,7 +672,7 @@ Mobile: Save icon only
                   >
                     <div>
                       <mat-form-field appearance="outline" class="tax-field w-full">
-                        <mat-label>ZIP / Postal code</mat-label>
+                        <mat-label>{{ 'ZIP / Postal code' | t }}</mat-label>
                         <input
                           matInput
                           id="postalCode"
@@ -681,7 +680,7 @@ Mobile: Save icon only
                           type="text"
                           [(ngModel)]="postalCode"
                           autocomplete="postal-code"
-                          placeholder="ZIP or postal code"
+                          [placeholder]="'ZIP or postal code' | t"
                           class="block w-full"
                         />
                       </mat-form-field>
@@ -689,14 +688,14 @@ Mobile: Save icon only
 
                     <div>
                       <mat-form-field appearance="outline" class="tax-field w-full">
-                        <mat-label>Preferred language</mat-label>
+                        <mat-label>{{ 'Preferred language' | t }}</mat-label>
                         <input
                           matInput
                           id="preferredLanguage"
                           name="preferredLanguage"
                           type="text"
                           [(ngModel)]="preferredLanguage"
-                          placeholder="English, French, etc."
+                          [placeholder]="'English, French, etc.' | t"
                           class="block w-full"
                         />
                       </mat-form-field>
@@ -711,7 +710,7 @@ Mobile: Save icon only
                        pt-7"
                   >
                     <mat-form-field appearance="outline" class="tax-field w-full">
-                      <mat-label>About me (optional)</mat-label>
+                      <mat-label>{{ 'About me (optional)' | t }}</mat-label>
                       <textarea
                         matInput
                         id="bio"
@@ -728,7 +727,7 @@ Mobile: Save icon only
                       class="mt-1.5 text-xs
                          text-gray-500"
                     >
-                      Maximum 500 characters.
+                      {{ 'Maximum 500 characters.' | t }}
                     </p>
                   </div>
 
@@ -737,7 +736,7 @@ Mobile: Save icon only
                    ================================================= -->
                   <div>
                     <mat-form-field appearance="outline" class="tax-field w-full">
-                      <mat-label>Website / LinkedIn (optional)</mat-label>
+                      <mat-label>{{ 'Website / LinkedIn (optional)' | t }}</mat-label>
                       <input
                         matInput
                         id="website"
@@ -759,7 +758,7 @@ Mobile: Save icon only
      pt-7"
                   >
                     <mat-form-field appearance="outline" class="tax-field w-full">
-                      <mat-label>Platform role</mat-label>
+                      <mat-label>{{ 'Platform role' | t }}</mat-label>
                       <input
                         matInput
                         id="platformRole"
@@ -775,7 +774,7 @@ Mobile: Save icon only
                       class="mt-1.5 text-xs
        text-gray-500"
                     >
-                      Platform roles are managed by Zebron administrators.
+                      {{ 'Platform roles are managed by Zebron administrators.' | t }}
                     </p>
                   </div>
 
@@ -821,9 +820,9 @@ Mobile: Save icon only
                          disabled:opacity-50"
                     >
                       @if (saving()) {
-                        Saving...
+                        {{ 'Saving...' | t }}
                       } @else {
-                        Save changes
+                        {{ 'Save changes' | t }}
                       }
                     </button>
                   </div>
@@ -849,13 +848,13 @@ Mobile: Save icon only
               <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                 <div>
                   <p class="text-xs font-semibold uppercase tracking-wide text-brand">
-                    Community
+                    {{ 'Community' | t }}
                   </p>
                   <h2 class="mt-1 text-2xl font-semibold tracking-tight text-navy">
-                    Followers
+                    {{ 'Followers' | t }}
                   </h2>
                   <p class="mt-2 text-sm leading-6 text-gray-500">
-                    People who follow your community activity.
+                    {{ 'People who follow your community activity.' | t }}
                   </p>
                 </div>
                 <span
@@ -872,16 +871,16 @@ Mobile: Save icon only
                   <div
                     class="h-5 w-5 animate-spin rounded-full border-2 border-gray-300 border-t-brand"
                   ></div>
-                  <p class="text-sm text-gray-500">Loading followers...</p>
+                  <p class="text-sm text-gray-500">{{ 'Loading followers...' | t }}</p>
                 </div>
               } @else if (communityFollowStore.followerUsers().length === 0) {
                 <div
                   class="mt-6 rounded-2xl border border-dashed border-gray-300 bg-gray-50 p-8 text-center"
                 >
                   <div class="text-3xl" aria-hidden="true">👥</div>
-                  <h3 class="mt-3 text-base font-semibold text-navy">No followers yet</h3>
+                  <h3 class="mt-3 text-base font-semibold text-navy">{{ 'No followers yet' | t }}</h3>
                   <p class="mt-1 text-sm text-gray-500">
-                    When people follow you, they will appear here.
+                    {{ 'When people follow you, they will appear here.' | t }}
                   </p>
                 </div>
               } @else {
@@ -936,12 +935,12 @@ Mobile: Save icon only
               <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
                 <div>
                   <p class="text-xs font-semibold uppercase tracking-wide text-brand">
-                    Community
+                    {{ 'Community' | t }}
                   </p>
                   <h2 class="mt-1 text-2xl font-semibold tracking-tight text-navy">
-                    Following
+                    {{ 'Following' | t }}
                   </h2>
-                  <p class="mt-2 text-sm leading-6 text-gray-500">People you follow on Zebron.</p>
+                  <p class="mt-2 text-sm leading-6 text-gray-500">{{ 'People you follow on Zebron.' | t }}</p>
                 </div>
                 <span
                   class="inline-flex w-fit rounded-full bg-brand/10 px-3 py-1 text-xs font-semibold text-brand"
@@ -957,7 +956,7 @@ Mobile: Save icon only
                   <div
                     class="h-5 w-5 animate-spin rounded-full border-2 border-gray-300 border-t-brand"
                   ></div>
-                  <p class="text-sm text-gray-500">Loading following...</p>
+                  <p class="text-sm text-gray-500">{{ 'Loading following...' | t }}</p>
                 </div>
               } @else if (communityFollowStore.followingUsers().length === 0) {
                 <div
@@ -965,15 +964,15 @@ Mobile: Save icon only
                 >
                   <div class="text-3xl" aria-hidden="true">🔎</div>
                   <h3 class="mt-3 text-base font-semibold text-navy">
-                    You are not following anyone yet
+                    {{ 'You are not following anyone yet' | t }}
                   </h3>
                   <p class="mt-1 text-sm text-gray-500">
-                    Discover community members and follow people whose activity interests you.
+                    {{ 'Discover community members and follow people whose activity interests you.' | t }}
                   </p>
                   <a
                     routerLink="/community"
                     class="mt-4 inline-flex rounded-lg bg-navy px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-navy/90"
-                    >Explore Community</a
+                    >{{ 'Explore Community' | t }}</a
                   >
                 </div>
               } @else {
@@ -1028,14 +1027,13 @@ Mobile: Save icon only
               <div class="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                 <div>
                   <p class="text-xs font-semibold uppercase tracking-wide text-brand">
-                    Organizations
+                    {{ 'Organizations' | t }}
                   </p>
                   <h2 class="mt-1 text-2xl font-semibold tracking-tight text-navy">
-                    My Organizations
+                    {{ 'My Organizations' | t }}
                   </h2>
                   <p class="mt-2 max-w-2xl text-sm leading-6 text-gray-500">
-                    View the organizations you belong to, your role in each organization, and
-                    membership status.
+                    {{ 'View the organizations you belong to, your role in each organization, and membership status.' | t }}
                   </p>
                 </div>
                 <span
@@ -1053,7 +1051,7 @@ Mobile: Save icon only
                   <div
                     class="h-5 w-5 animate-spin rounded-full border-2 border-gray-300 border-t-brand"
                   ></div>
-                  <p class="text-sm text-gray-500">Loading your organizations...</p>
+                  <p class="text-sm text-gray-500">{{ 'Loading your organizations...' | t }}</p>
                 </div>
               } @else if (organizationError()) {
                 <div
@@ -1066,7 +1064,7 @@ Mobile: Save icon only
                     (click)="loadOrganizationData()"
                     class="ml-2 font-semibold underline"
                   >
-                    Try again
+                    {{ 'Try again' | t }}
                   </button>
                 </div>
               } @else if (organizations().length === 0) {
@@ -1075,11 +1073,10 @@ Mobile: Save icon only
                 >
                   <div class="text-3xl" aria-hidden="true">🏢</div>
                   <h3 class="mt-3 text-base font-semibold text-navy">
-                    No organizations found
+                    {{ 'No organizations found' | t }}
                   </h3>
                   <p class="mx-auto mt-2 max-w-lg text-sm leading-6 text-gray-500">
-                    When you join an organization, its name, your assigned role, and your membership
-                    status will appear here.
+                    {{ 'When you join an organization, its name, your assigned role, and your membership status will appear here.' | t }}
                   </p>
                 </div>
               } @else {
@@ -1096,7 +1093,7 @@ Mobile: Save icon only
                             }}
                           </h3>
                           <p class="mt-1 break-all text-xs text-gray-500">
-                            ID: {{ entry.membership.organizationId }}
+                            {{ 'ID: {0}' | t: [entry.membership.organizationId] }}
                           </p>
                         </div>
                         <span
@@ -1107,16 +1104,14 @@ Mobile: Save icon only
                               : 'bg-gray-100 text-gray-700'
                           "
                         >
-                          {{
-                            entry.membership.active ? 'Active membership' : 'Inactive membership'
-                          }}
+                          {{ (entry.membership.active ? 'Active membership' : 'Inactive membership') | t }}
                         </span>
                       </div>
 
                       <dl class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <div class="rounded-xl bg-gray-50 p-3">
                           <dt class="text-xs font-medium uppercase tracking-wide text-gray-500">
-                            Your role
+                            {{ 'Your role' | t }}
                           </dt>
                           <dd class="mt-1 text-sm font-semibold text-gray-800">
                             {{ organizationRoleLabel(entry.membership.role) }}
@@ -1124,7 +1119,7 @@ Mobile: Save icon only
                         </div>
                         <div class="rounded-xl bg-gray-50 p-3">
                           <dt class="text-xs font-medium uppercase tracking-wide text-gray-500">
-                            Organization status
+                            {{ 'Organization status' | t }}
                           </dt>
                           <dd class="mt-1 text-sm font-semibold text-gray-800">
                             {{ organizationStatus(entry.organization) }}
@@ -1142,7 +1137,7 @@ Mobile: Save icon only
                             ]"
                             class="inline-flex items-center gap-2 rounded-lg bg-navy px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-navy-light"
                           >
-                            Open organization workspace <span aria-hidden="true">→</span>
+                            {{ 'Open organization workspace' | t }} <span aria-hidden="true">→</span>
                           </a>
                         </div>
                       }
@@ -1159,12 +1154,12 @@ Mobile: Save icon only
           @if (activeTab() === 'settings') {
             <div class="p-6 sm:p-8">
               <div class="max-w-3xl">
-                <p class="text-xs font-semibold uppercase tracking-wide text-brand">Settings</p>
+                <p class="text-xs font-semibold uppercase tracking-wide text-brand">{{ 'Settings' | t }}</p>
                 <h2 class="mt-1 text-2xl font-semibold tracking-tight text-navy">
-                  Account settings
+                  {{ 'Account settings' | t }}
                 </h2>
                 <p class="mt-2 text-sm leading-6 text-gray-500">
-                  Manage your account security, session, and other profile preferences.
+                  {{ 'Manage your account security, session, and other profile preferences.' | t }}
                 </p>
               </div>
 
@@ -1191,21 +1186,21 @@ Mobile: Save icon only
                        uppercase tracking-wide
                        text-brand"
                     >
-                      Account
+                      {{ 'Account' | t }}
                     </p>
 
                     <h2
                       class="mt-1 text-xl font-semibold
                        text-navy"
                     >
-                      Account actions
+                      {{ 'Account actions' | t }}
                     </h2>
 
                     <p
                       class="mt-2 text-sm leading-6
                        text-gray-500"
                     >
-                      Manage your Zebron account.
+                      {{ 'Manage your Zebron account.' | t }}
                     </p>
                   </div>
 
@@ -1213,9 +1208,9 @@ Mobile: Save icon only
                   <div class="divide-y divide-gray-200">
                     <!-- Support tickets -->
                     <div class="p-6">
-                      <p class="text-sm font-semibold text-gray-900">Support tickets</p>
+                      <p class="text-sm font-semibold text-gray-900">{{ 'Support tickets' | t }}</p>
                       <p class="mt-1 text-sm leading-6 text-gray-500">
-                        Follow the issues and requests you've sent to Zebron, or open a new one.
+                        {{ 'Follow the issues and requests you\\'ve sent to Zebron, or open a new one.' | t }}
                       </p>
                       <div class="mt-4 flex flex-col gap-2 sm:flex-row">
                         <a
@@ -1224,14 +1219,14 @@ Mobile: Save icon only
                           class="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-brand px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-teal-700 focus:outline-none focus:ring-2 focus:ring-brand/30"
                         >
                           <mat-icon class="!h-5 !w-5 !text-xl">confirmation_number</mat-icon>
-                          My tickets
+                          {{ 'My tickets' | t }}
                         </a>
                         <a
                           routerLink="/support"
                           class="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-brand/20"
                         >
                           <mat-icon class="!h-5 !w-5 !text-xl">add</mat-icon>
-                          New request
+                          {{ 'New request' | t }}
                         </a>
                       </div>
                     </div>
@@ -1242,14 +1237,14 @@ Mobile: Save icon only
                         class="text-sm font-semibold
                          text-gray-900"
                       >
-                        Password
+                        {{ 'Password' | t }}
                       </p>
 
                       <p
                         class="mt-1 text-sm leading-6
                          text-gray-500"
                       >
-                        Update your account password.
+                        {{ 'Update your account password.' | t }}
                       </p>
 
                       <button
@@ -1267,7 +1262,7 @@ Mobile: Save icon only
                          focus:ring-2
                          focus:ring-brand/20"
                       >
-                        Change password
+                        {{ 'Change password' | t }}
                       </button>
                     </div>
 
@@ -1277,14 +1272,14 @@ Mobile: Save icon only
                         class="text-sm font-semibold
                          text-gray-900"
                       >
-                        Sign out
+                        {{ 'Sign out' | t }}
                       </p>
 
                       <p
                         class="mt-1 text-sm leading-6
                          text-gray-500"
                       >
-                        End your current Zebron session.
+                        {{ 'End your current Zebron session.' | t }}
                       </p>
 
                       <button
@@ -1306,9 +1301,9 @@ Mobile: Save icon only
                          disabled:opacity-50"
                       >
                         @if (signingOut()) {
-                          Signing out...
+                          {{ 'Signing out...' | t }}
                         } @else {
-                          Sign out
+                          {{ 'Sign out' | t }}
                         }
                       </button>
                     </div>
@@ -1319,14 +1314,14 @@ Mobile: Save icon only
                         class="text-sm font-semibold
                          text-red-700"
                       >
-                        Delete account
+                        {{ 'Delete account' | t }}
                       </p>
 
                       <p
                         class="mt-1 text-sm leading-6
                          text-gray-500"
                       >
-                        Permanently remove your Zebron account.
+                        {{ 'Permanently remove your Zebron account.' | t }}
                       </p>
 
                       <button
@@ -1344,7 +1339,7 @@ Mobile: Save icon only
                          focus:ring-2
                          focus:ring-red-500/20"
                       >
-                        Delete account
+                        {{ 'Delete account' | t }}
                       </button>
                     </div>
                   </div>
@@ -1367,10 +1362,10 @@ Mobile: Save icon only
             class="text-lg font-semibold
                    text-navy"
           >
-            Profile unavailable
+            {{ 'Profile unavailable' | t }}
           </h2>
 
-          <p class="mt-2 text-sm text-gray-600">Please sign in to view your profile.</p>
+          <p class="mt-2 text-sm text-gray-600">{{ 'Please sign in to view your profile.' | t }}</p>
 
           <a
             routerLink="/login"
@@ -1381,7 +1376,7 @@ Mobile: Save icon only
                    transition
                    hover:bg-navy/90"
           >
-            Sign in
+            {{ 'Sign in' | t }}
           </a>
         </section>
       }

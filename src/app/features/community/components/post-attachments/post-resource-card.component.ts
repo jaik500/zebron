@@ -5,6 +5,7 @@ import { MatIconModule } from '@angular/material/icon';
 
 import { CommunityPostResource } from '../../models/community-post.model';
 import { RESOURCE_KIND_ICONS, RESOURCE_KIND_LABELS, isZebronPath, linkHost } from './post-attachments';
+import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
 /**
  * A shared resource in a post: kind, title, a short description and where
@@ -18,7 +19,7 @@ import { RESOURCE_KIND_ICONS, RESOURCE_KIND_LABELS, isZebronPath, linkHost } fro
   selector: 'app-post-resource-card',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgTemplateOutlet, RouterLink, MatIconModule],
+  imports: [NgTemplateOutlet, RouterLink, MatIconModule, TranslatePipe],
   template: `
     <div class="flex min-w-0 items-stretch overflow-hidden rounded-xl border border-brand/25 bg-brand-faint">
       @if (internal()) {
@@ -40,8 +41,8 @@ import { RESOURCE_KIND_ICONS, RESOURCE_KIND_LABELS, isZebronPath, linkHost } fro
           type="button"
           (click)="remove.emit()"
           class="shrink-0 border-l border-brand/15 px-3 text-slate-500 hover:bg-rose-50 hover:text-rose-700"
-          aria-label="Remove resource"
-          title="Remove resource"
+          [attr.aria-label]="'Remove resource' | t"
+          [title]="'Remove resource' | t"
         >
           <mat-icon class="!h-5 !w-5 !text-[20px]">close</mat-icon>
         </button>
@@ -60,11 +61,11 @@ import { RESOURCE_KIND_ICONS, RESOURCE_KIND_LABELS, isZebronPath, linkHost } fro
         }
         <span class="mt-1 flex items-center gap-1 text-xs text-slate-500">
           @if (internal()) {
-            Open in Zebron
+            {{ 'Open in Zebron' | t }}
           } @else {
             {{ host() }}
             <mat-icon class="!h-3.5 !w-3.5 !text-[14px]" aria-hidden="true">open_in_new</mat-icon>
-            <span class="sr-only">(opens in a new tab)</span>
+            <span class="sr-only">{{ '(opens in a new tab)' | t }}</span>
           }
         </span>
       </span>

@@ -7,13 +7,14 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { AuthService } from '../../../../core/services/auth.service';
 import { HotToastService } from '@ngxpert/hot-toast';
+import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
 const ADMIN_TOAST_ID = 'admin-login-prompt';
 
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [FormsModule, RouterLink, MatFormFieldModule, MatInputModule],
+  imports: [FormsModule, RouterLink, MatFormFieldModule, MatInputModule, TranslatePipe],
   template: `
     <main class="min-h-[calc(100vh-4rem)] bg-gray-50 px-4 py-4 sm:px-6 lg:px-8 mt-16">
       <div class="mx-auto max-w-md">
@@ -23,7 +24,7 @@ const ADMIN_TOAST_ID = 'admin-login-prompt';
           class="inline-flex items-center text-sm font-medium
                  text-gray-600 transition hover:text-[#032D42]"
         >
-          ← Home
+          {{ '← Home' | t }}
         </a>
 
         <!-- Login card -->
@@ -37,8 +38,8 @@ const ADMIN_TOAST_ID = 'admin-login-prompt';
             <button
               type="button"
               class="absolute right-3 top-3 flex h-9 w-9 items-center justify-center rounded-full text-white/80 transition hover:bg-white/10 hover:text-white focus:outline-none focus-visible:ring-4 focus-visible:ring-white/30"
-              aria-label="Cancel and go back"
-              title="Cancel"
+              [attr.aria-label]="'Cancel and go back' | t"
+              [title]="'Cancel' | t"
               (click)="cancel()"
             >
               <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" class="h-5 w-5" aria-hidden="true">
@@ -68,10 +69,10 @@ const ADMIN_TOAST_ID = 'admin-login-prompt';
               </svg>
             </div>
 
-            <h1 class="mt-5 text-2xl font-bold sm:text-3xl">Sign in to Zebron</h1>
+            <h1 class="mt-5 text-2xl font-bold sm:text-3xl">{{ 'Sign in to Zebron' | t }}</h1>
 
             <p class="mt-2 text-sm leading-6 text-blue-100">
-              Sign in to access your Zebron account.
+              {{ 'Sign in to access your Zebron account.' | t }}
             </p>
           </div>
 
@@ -80,7 +81,7 @@ const ADMIN_TOAST_ID = 'admin-login-prompt';
             <form class="space-y-4" (ngSubmit)="login()">
               <!-- Email -->
               <mat-form-field appearance="outline" class="auth-field">
-                <mat-label>Email address</mat-label>
+                <mat-label>{{ 'Email address' | t }}</mat-label>
                 <input
                   matInput
                   id="email"
@@ -96,7 +97,7 @@ const ADMIN_TOAST_ID = 'admin-login-prompt';
 
               <!-- Password -->
               <mat-form-field appearance="outline" class="auth-field">
-                <mat-label>Password</mat-label>
+                <mat-label>{{ 'Password' | t }}</mat-label>
                 <input
                   matInput
                   id="password"
@@ -105,7 +106,7 @@ const ADMIN_TOAST_ID = 'admin-login-prompt';
                   [(ngModel)]="password"
                   required
                   autocomplete="current-password"
-                  placeholder="Enter your password"
+                  [placeholder]="'Enter your password' | t"
                 />
 
                 <button
@@ -113,7 +114,7 @@ const ADMIN_TOAST_ID = 'admin-login-prompt';
                   (click)="showPassword.update(value => !value)"
                   matSuffix
                   class="!mr-1 !rounded-md !px-3 !py-2 !text-gray-500 hover:!text-[#032D42]"
-                  [attr.aria-label]="showPassword() ? 'Hide password' : 'Show password'"
+                  [attr.aria-label]="(showPassword() ? 'Hide password' : 'Show password') | t"
                 >
                   @if (showPassword()) {
                     <svg
@@ -235,25 +236,25 @@ const ADMIN_TOAST_ID = 'admin-login-prompt';
                     ></path>
                   </svg>
 
-                  Signing in...
+                  {{ 'Signing in...' | t }}
                 } @else {
-                  Sign in
+                  {{ 'Sign in' | t }}
                 }
               </button>
             </form>
 
             <!-- Register link -->
             <p class="mt-6 text-center text-sm text-gray-600">
-              Don't have an account?
+              {{ 'Don\\'t have an account?' | t }}
               <a routerLink="/register" class="font-semibold text-[#032D42] hover:underline">
-                Create an account
+                {{ 'Create an account' | t }}
               </a>
             </p>
 
             <!-- Security note -->
             <div class="mt-6 border-t border-gray-100 pt-5">
               <p class="text-center text-xs leading-5 text-gray-500">
-                Your credentials are securely handled by Firebase Authentication.
+                {{ 'Your credentials are securely handled by Firebase Authentication.' | t }}
               </p>
             </div>
           </div>
@@ -263,10 +264,10 @@ const ADMIN_TOAST_ID = 'admin-login-prompt';
       <!-- Administrator task selection popup (rendered inside a toast). -->
       <ng-template #adminPrompt>
         <div class="w-full">
-          <p class="text-lg font-semibold text-[#032D42]">Administrator Access</p>
+          <p class="text-lg font-semibold text-[#032D42]">{{ 'Administrator Access' | t }}</p>
 
           <p class="mt-2 text-sm leading-6 text-gray-600">
-            You have administrator access to Zebron. Would you like to perform administrative tasks?
+            {{ 'You have administrator access to Zebron. Would you like to perform administrative tasks?' | t }}
           </p>
 
           <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-end">
@@ -278,7 +279,7 @@ const ADMIN_TOAST_ID = 'admin-login-prompt';
                      font-semibold text-gray-700
                      transition hover:bg-gray-50"
             >
-              Go to Resources
+              {{ 'Go to Resources' | t }}
             </button>
 
             <button
@@ -289,7 +290,7 @@ const ADMIN_TOAST_ID = 'admin-login-prompt';
                      font-semibold text-white
                      transition hover:bg-[#032D42]/90"
             >
-              Admin Tasks
+              {{ 'Admin Tasks' | t }}
             </button>
           </div>
         </div>

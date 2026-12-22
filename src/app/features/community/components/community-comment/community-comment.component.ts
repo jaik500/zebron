@@ -89,7 +89,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
         <div
           class="rounded-lg border border-gray-200 bg-gray-50 px-2.5 py-1.5 sm:px-3 sm:py-2"
           role="status"
-          [attr.aria-label]="comment().status === 'hidden' ? 'Comment not available' : 'Deleted comment'"
+          [attr.aria-label]="(comment().status === 'hidden' ? 'Comment not available' : 'Deleted comment') | t"
         >
 
           <div
@@ -199,8 +199,8 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
                 type="button"
                 class="!-my-1 !-mr-1.5 !h-8 !w-8 !p-1"
                 [matMenuTriggerFor]="commentMenu"
-                aria-label="Comment actions"
-                matTooltip="Comment actions"
+                [attr.aria-label]="'Comment actions' | t"
+                [matTooltip]="'Comment actions' | t"
               >
                 <mat-icon>
                   more_vert
@@ -221,7 +221,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
                   </mat-icon>
 
                   <span>
-                    Delete
+                    {{ 'Delete' | t }}
                   </span>
 
                 </button>
@@ -263,11 +263,10 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
               (click)="onReactionClick()"
               [attr.aria-pressed]="hasCurrentUserReaction()"
               [attr.aria-label]="
-                hasCurrentUserReaction()
+                (hasCurrentUserReaction()
                   ? 'Remove like'
-                  : 'Like comment'
-              "
-              matTooltip="Like"
+                  : 'Like comment') | t"
+              [matTooltip]="'Like' | t"
             >
 
               <mat-icon
@@ -281,7 +280,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
               </mat-icon>
 
               <span>
-                Like
+                {{ 'Like' | t }}
               </span>
 
               @if (reactionCount() > 0) {
@@ -306,8 +305,8 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
                 type="button"
                 class="zb-comment-action !min-w-0"
                 (click)="startReply()"
-                aria-label="Reply to comment"
-                matTooltip="Reply"
+                [attr.aria-label]="'Reply to comment' | t"
+                [matTooltip]="'Reply' | t"
               >
 
                 <mat-icon
@@ -317,7 +316,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
                 </mat-icon>
 
                 <span>
-                  Reply
+                  {{ 'Reply' | t }}
                 </span>
 
               </button>
@@ -387,8 +386,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
                   <div
                     class="mb-1.5 truncate text-xs font-semibold text-gray-900"
                   >
-                    Reply to
-                    {{ comment().author.displayName }}
+                    {{ 'Reply to {0}' | t: [comment().author.displayName] }}
                   </div>
 
 
@@ -422,7 +420,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
                       [disabled]="commentStore.saving()"
                       (click)="cancelReply()"
                     >
-                      Cancel
+                      {{ 'Cancel' | t }}
                     </button>
 
 
@@ -451,7 +449,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
                       }
 
-                      Reply
+                      {{ 'Reply' | t }}
 
                     </button>
 

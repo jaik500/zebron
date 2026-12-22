@@ -11,6 +11,7 @@ import { CommunityFollowService } from '../../../services/community-follow.servi
 import { CommunityUserService } from '../../../services/community-user.service';
 import { ChatParticipant } from '../../models/chat-participant.model';
 import { OrganizationMessagingService, callableMessage } from '../../services/organization-messaging.service';
+import { TranslatePipe } from '../../../../../core/i18n/translate.pipe';
 
 /** organizationId: an organization's Messages (its members only); none: the public Community. */
 export interface NewMessageDialogData {
@@ -29,22 +30,22 @@ export interface NewMessageDialogData {
   selector: 'app-new-message-dialog',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormsModule, MatButtonModule, MatDialogModule, MatIconModule],
+  imports: [FormsModule, MatButtonModule, MatDialogModule, MatIconModule, TranslatePipe],
   template: `
     <h2 mat-dialog-title class="!flex items-center gap-2">
       <mat-icon class="text-brand" aria-hidden="true">edit_square</mat-icon>
-      New message
+      {{ 'New message' | t }}
     </h2>
 
     <mat-dialog-content class="!pt-1">
       <label class="relative block">
-        <span class="sr-only">Search members by name</span>
+        <span class="sr-only">{{ 'Search members by name' | t }}</span>
         <mat-icon class="pointer-events-none absolute left-2.5 top-1/2 !h-5 !w-5 -translate-y-1/2 !text-[20px] text-slate-400" aria-hidden="true">search</mat-icon>
         <input
           type="search"
           [ngModel]="search()"
           (ngModelChange)="onSearch($event)"
-          placeholder="Search members by name"
+          [placeholder]="'Search members by name' | t"
           autocomplete="off"
           class="h-10 w-full rounded-lg border border-slate-300 pl-9 pr-3 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
           cdkFocusInitial
@@ -56,20 +57,18 @@ export interface NewMessageDialogData {
       }
 
       <p class="mb-1 mt-3 text-xs font-semibold uppercase tracking-wide text-slate-500">
-        {{ organizationId ? 'Members of your organization' : search().trim() ? 'Members' : 'People you follow' }}
+        {{ (organizationId ? 'Members of your organization' : search().trim() ? 'Members' : 'People you follow') | t }}
       </p>
 
       @if (loading()) {
-        <p class="py-6 text-center text-sm text-slate-500" role="status">Searching…</p>
+        <p class="py-6 text-center text-sm text-slate-500" role="status">{{ 'Searching…' | t }}</p>
       } @else if (!people().length) {
         <p class="py-6 text-center text-sm text-slate-500">
-          {{
-            organizationId
+          {{ (organizationId
               ? (search().trim() ? 'No members match.' : 'No one to show.')
               : search().trim()
                 ? 'No members found. Names are matched from the start, e.g. "Ama" finds "Amara".'
-                : 'Follow people to see them here, or search by name.'
-          }}
+                : 'Follow people to see them here, or search by name.') | t }}
         </p>
       } @else {
         <ul class="max-h-[50vh] divide-y divide-slate-100 overflow-y-auto rounded-lg border border-slate-200">
@@ -101,7 +100,7 @@ export interface NewMessageDialogData {
     </mat-dialog-content>
 
     <mat-dialog-actions align="end">
-      <button mat-button type="button" mat-dialog-close>Cancel</button>
+      <button mat-button type="button" mat-dialog-close>{{ 'Cancel' | t }}</button>
     </mat-dialog-actions>
   `,
 })

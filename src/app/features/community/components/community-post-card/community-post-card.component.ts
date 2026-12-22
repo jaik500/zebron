@@ -245,7 +245,7 @@ import { bigTextStyle } from '../post-attachments/big-text-styles';
                   </mat-icon>
                 }
 
-                {{ isFollowingAuthor() ? 'Following' : 'Follow' }}
+                {{ (isFollowingAuthor() ? 'Following' : 'Follow') | t }}
               </button>
             </div>
           }
@@ -257,8 +257,8 @@ import { bigTextStyle } from '../post-attachments/big-text-styles';
         <button
           mat-icon-button
           type="button"
-          aria-label="Post actions"
-          matTooltip="Post actions"
+          [attr.aria-label]="'Post actions' | t"
+          [matTooltip]="'Post actions' | t"
           [matMenuTriggerFor]="postMenu"
           (click)="$event.stopPropagation()"
         >
@@ -283,11 +283,9 @@ import { bigTextStyle } from '../post-attachments/big-text-styles';
             </mat-icon>
 
             <span>
-              {{
-                post().bookmarkedByCurrentUser
+              {{ (post().bookmarkedByCurrentUser
                   ? 'Remove saved post'
-                  : 'Save post'
-              }}
+                  : 'Save post') | t }}
             </span>
           </button>
 
@@ -295,18 +293,18 @@ import { bigTextStyle } from '../post-attachments/big-text-styles';
             <!-- Author -->
             <button mat-menu-item type="button" (click)="runAction('edit', $event)">
               <mat-icon>edit</mat-icon>
-              <span>Edit post</span>
+              <span>{{ 'Edit post' | t }}</span>
             </button>
 
             <button mat-menu-item type="button" (click)="runAction('delete', $event)">
               <mat-icon>delete</mat-icon>
-              <span>Delete post</span>
+              <span>{{ 'Delete post' | t }}</span>
             </button>
           } @else {
             <!-- Report -->
             <button mat-menu-item type="button" (click)="runAction('report', $event)">
               <mat-icon>flag</mat-icon>
-              <span>Report post</span>
+              <span>{{ 'Report post' | t }}</span>
             </button>
           }
 
@@ -336,12 +334,12 @@ import { bigTextStyle } from '../post-attachments/big-text-styles';
             <!-- Moderators: platform admins, organization managers+ -->
             <button mat-menu-item type="button" (click)="runAction('hide', $event)">
               <mat-icon>visibility_off</mat-icon>
-              <span>Hide post</span>
+              <span>{{ 'Hide post' | t }}</span>
             </button>
 
             <button mat-menu-item type="button" (click)="runAction('remove', $event)">
               <mat-icon>block</mat-icon>
-              <span>Remove post</span>
+              <span>{{ 'Remove post' | t }}</span>
             </button>
           }
 
@@ -496,7 +494,7 @@ import { bigTextStyle } from '../post-attachments/big-text-styles';
 
             <span
               class="flex items-center px-2 text-xs text-slate-500"
-              matTooltip="Views"
+              [matTooltip]="'Views' | t"
             >
               <mat-icon class="mr-1 !text-[18px]">
                 visibility
@@ -521,15 +519,13 @@ import { bigTextStyle } from '../post-attachments/big-text-styles';
     class="!min-w-0 !px-2"
     [class.text-teal-700]="post().bookmarkedByCurrentUser"
     [matTooltip]="
-      post().bookmarkedByCurrentUser
+      (post().bookmarkedByCurrentUser
         ? 'Remove saved post'
-        : 'Save post'
-    "
+        : 'Save post') | t"
     [attr.aria-label]="
-      post().bookmarkedByCurrentUser
+      (post().bookmarkedByCurrentUser
         ? 'Remove saved post'
-        : 'Save post'
-    "
+        : 'Save post') | t"
     (click)="onBookmarkClick($event)"
   >
     <mat-icon class="mr-1 !text-[19px]">
@@ -542,11 +538,9 @@ import { bigTextStyle } from '../post-attachments/big-text-styles';
 
     @if (!compact()) {
       <span class="text-xs">
-        {{
-          post().bookmarkedByCurrentUser
+        {{ (post().bookmarkedByCurrentUser
             ? 'Saved'
-            : 'Save'
-        }}
+            : 'Save') | t }}
       </span>
     }
   </button>
@@ -557,7 +551,7 @@ import { bigTextStyle } from '../post-attachments/big-text-styles';
     mat-button
     type="button"
     class="!min-w-0 !px-2"
-    aria-label="Share post"
+    [attr.aria-label]="'Share post' | t"
     (click)="onShareClick($event)"
   >
     <mat-icon class="mr-1 !text-[19px]">

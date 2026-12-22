@@ -52,10 +52,10 @@ const MAX_QUESTIONS = 20;
 
       @switch (block().type) {
         @case ('text') {
-          <app-markdown-field label="Text" [rows]="8" [value]="textOf()" placeholder="Write the lesson text here." (valueChange)="set({ text: $event })" />
+          <app-markdown-field [label]="'Text' | t" [rows]="8" [value]="textOf()" [placeholder]="'Write the lesson text here.' | t" (valueChange)="set({ text: $event })" />
         }
         @case ('tip') {
-          <app-markdown-field label="Tip" [rows]="3" [compact]="true" [value]="textOf()" placeholder="A key takeaway or a helpful tip." (valueChange)="set({ text: $event })" />
+          <app-markdown-field [label]="'Tip' | t" [rows]="3" [compact]="true" [value]="textOf()" [placeholder]="'A key takeaway or a helpful tip.' | t" (valueChange)="set({ text: $event })" />
         }
         @case ('check') {
           <div class="flex flex-col gap-5">
@@ -142,7 +142,7 @@ const MAX_QUESTIONS = 20;
               <mat-label>{{ 'Exercise title' | t }}</mat-label>
               <input matInput maxlength="120" [value]="code().title" (input)="set({ title: value($event) })" />
             </mat-form-field>
-            <app-markdown-field label="Instructions" [rows]="3" [compact]="true" [value]="code().instructions" placeholder="What should learners do?" (valueChange)="set({ instructions: $event })" />
+            <app-markdown-field label="Instructions" [rows]="3" [compact]="true" [value]="code().instructions" [placeholder]="'What should learners do?' | t" (valueChange)="set({ instructions: $event })" />
             <div class="-mt-1 flex flex-wrap items-center gap-2" role="group" [attr.aria-label]="'Language' | t">
               <span class="text-xs font-semibold text-slate-600">{{ 'Language' | t }}</span>
               @for (language of codeLanguages; track language.value) {

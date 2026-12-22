@@ -57,7 +57,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
             class="text-base font-semibold
                    text-navy"
           >
-            Trending Topics
+            {{ 'Trending Topics' | t }}
           </h2>
 
         </div>
@@ -97,7 +97,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
               class="px-2 py-3 text-sm
                      text-ink-faint"
             >
-              No topics available yet.
+              {{ 'No topics available yet.' | t }}
             </p>
           }
 
@@ -137,7 +137,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
                 class="text-base font-semibold
                        text-navy"
               >
-                Suggested Members
+                {{ 'Suggested Members' | t }}
               </h2>
 
             </div>
@@ -259,7 +259,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
                       class="mt-0.5 text-xs
                              text-ink-faint"
                     >
-                      Community member
+                      {{ 'Community member' | t }}
                     </p>
 
                   }
@@ -319,7 +319,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
                 people
               </mat-icon>
 
-              Discover more members
+              {{ 'Discover more members' | t }}
             </a>
 
           </div>
@@ -374,9 +374,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
               class="mt-2 text-sm leading-6
                      text-ink-soft"
             >
-              Connect with people, exchange
-              experiences, ask questions and
-              discover helpful resources.
+              {{ 'Connect with people, exchange experiences, ask questions and discover helpful resources.' | t }}
             </p>
 
           </div>

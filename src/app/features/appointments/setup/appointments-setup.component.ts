@@ -152,8 +152,8 @@ import { WeeklyHoursEditorComponent } from './weekly-hours-editor.component';
                 <mat-form-field appearance="outline">
                   <mat-label>{{ 'Language of your notices' | t }}</mat-label>
                   <mat-select [ngModel]="settings().language" (ngModelChange)="patch({ language: $event })">
-                    <mat-option value="en">English</mat-option>
-                    <mat-option value="fr">Français</mat-option>
+                    <mat-option value="en">{{ 'English' | t }}</mat-option>
+                    <mat-option value="fr">{{ 'Français' | t }}</mat-option>
                   </mat-select>
                 </mat-form-field>
                 <mat-form-field appearance="outline" class="col-span-2">

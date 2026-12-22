@@ -7,6 +7,7 @@ import {
 import {
   HotToastRef,
 } from '@ngxpert/hot-toast';
+import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 
 
 export interface DeleteConfirmationData {
@@ -17,6 +18,7 @@ export interface DeleteConfirmationData {
 
 
 @Component({
+  imports: [TranslatePipe],
   selector: 'app-delete-confirmation',
   standalone: true,
 
@@ -60,7 +62,7 @@ export interface DeleteConfirmationData {
                  disabled:cursor-not-allowed
                  disabled:opacity-50"
         >
-          Cancel
+          {{ 'Cancel' | t }}
         </button>
 
 
@@ -78,11 +80,9 @@ export interface DeleteConfirmationData {
                  disabled:cursor-not-allowed
                  disabled:opacity-50"
         >
-          {{
-            deleting
+          {{ (deleting
               ? 'Deleting...'
-              : 'Delete'
-          }}
+              : 'Delete') | t }}
         </button>
 
       </div>

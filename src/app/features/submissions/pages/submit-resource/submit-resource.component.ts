@@ -27,6 +27,7 @@ import { Category } from '../../../../core/models/category.model';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
+import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 @Component({
   selector: 'app-submit-resource',
   // Below the fixed global header, like every page (mt-16).
@@ -35,7 +36,7 @@ import { MatSelectModule } from '@angular/material/select';
 
   imports: [
     ReactiveFormsModule,
-    RouterLink, MatFormFieldModule, MatInputModule, MatSelectModule],
+    RouterLink, MatFormFieldModule, MatInputModule, MatSelectModule, TranslatePipe],
 
   template: `
     <main class="min-h-screen bg-gray-50">
@@ -64,7 +65,7 @@ import { MatSelectModule } from '@angular/material/select';
                      transition
                      hover:text-white"
             >
-              ← Resource Directory
+              {{ '← Resource Directory' | t }}
             </a>
 
             <div
@@ -90,7 +91,7 @@ import { MatSelectModule } from '@angular/material/select';
                      text-[#7DD3D3]
                      sm:text-sm"
             >
-              Help grow the directory
+              {{ 'Help grow the directory' | t }}
             </p>
 
             <h1
@@ -98,7 +99,7 @@ import { MatSelectModule } from '@angular/material/select';
                      tracking-tight text-white
                      sm:text-4xl lg:text-5xl"
             >
-              Submit a Resource
+              {{ 'Submit a Resource' | t }}
             </h1>
 
             <p
@@ -107,9 +108,7 @@ import { MatSelectModule } from '@angular/material/select';
                      text-blue-100
                      sm:text-lg sm:leading-7"
             >
-              Know about a helpful organization,
-              service, program, or tool? Share it
-              with the Zebron community.
+              {{ 'Know about a helpful organization, service, program, or tool? Share it with the Zebron community.' | t }}
             </p>
 
             <!-- Brand accent -->
@@ -169,16 +168,14 @@ import { MatSelectModule } from '@angular/material/select';
                 class="text-base font-bold
                        text-[#032D42]"
               >
-                How submissions work
+                {{ 'How submissions work' | t }}
               </h2>
 
               <p
                 class="mt-1 text-sm
                        leading-6 text-gray-600"
               >
-                Your submission will be reviewed by
-                the Zebron team before it appears in
-                the public resource directory.
+                {{ 'Your submission will be reviewed by the Zebron team before it appears in the public resource directory.' | t }}
               </p>
 
               <p
@@ -186,8 +183,7 @@ import { MatSelectModule } from '@angular/material/select';
                        font-medium
                        text-[#032D42]"
               >
-                Please provide accurate and useful
-                information about the resource.
+                {{ 'Please provide accurate and useful information about the resource.' | t }}
               </p>
 
             </div>
@@ -223,22 +219,21 @@ import { MatSelectModule } from '@angular/material/select';
                        uppercase tracking-wide
                        text-[#007979]"
               >
-                Step 1
+                {{ 'Step 1' | t }}
               </p>
 
               <h2
                 class="mt-1 text-xl font-bold
                        text-[#032D42]"
               >
-                Resource Information
+                {{ 'Resource Information' | t }}
               </h2>
 
               <p
                 class="mt-1 text-sm
                        text-gray-500"
               >
-                Tell us about the resource you
-                would like to recommend.
+                {{ 'Tell us about the resource you would like to recommend.' | t }}
               </p>
             </div>
 
@@ -254,16 +249,16 @@ import { MatSelectModule } from '@angular/material/select';
 
 
                 <mat-form-field appearance="outline" class="zb-field">
-                  <mat-label>Resource Name</mat-label>
+                  <mat-label>{{ 'Resource Name' | t }}</mat-label>
                   <input matInput
                   id="resourceName"
                   type="text"
                   formControlName="resourceName"
-                  placeholder="Example: Community Food Bank"
+                  [placeholder]="'Example: Community Food Bank' | t"
                   autocomplete="organization"
                 />
                   @if (isInvalid('resourceName')) {
-                    <mat-error>Resource name is required.</mat-error>
+                    <mat-error>{{ 'Resource name is required.' | t }}</mat-error>
                   }
                 </mat-form-field>
 
@@ -298,16 +293,14 @@ import { MatSelectModule } from '@angular/material/select';
                       class="text-sm
                              text-red-600"
                     >
-                      Description is required.
+                      {{ 'Description is required.' | t }}
                     </p>
                   } @else {
                     <p
                       class="text-xs
                              text-gray-500"
                     >
-                      Provide enough detail to help
-                      someone decide whether this
-                      resource is right for them.
+                      {{ 'Provide enough detail to help someone decide whether this resource is right for them.' | t }}
                     </p>
                   }
 
@@ -330,7 +323,7 @@ import { MatSelectModule } from '@angular/material/select';
 
 
                 <mat-form-field appearance="outline" class="zb-field">
-                  <mat-label>Website</mat-label>
+                  <mat-label>{{ 'Website' | t }}</mat-label>
                   <input matInput
                   id="website"
                   type="url"
@@ -339,7 +332,7 @@ import { MatSelectModule } from '@angular/material/select';
                   autocomplete="url"
                 />
                   @if (isInvalid('website')) {
-                    <mat-error>Please enter a valid website beginning with http:// or https://.</mat-error>
+                    <mat-error>{{ 'Please enter a valid website beginning with http:// or https://.' | t }}</mat-error>
                   }
                 </mat-form-field>
 
@@ -359,14 +352,14 @@ import { MatSelectModule } from '@angular/material/select';
 
 
                   <mat-form-field appearance="outline" class="zb-field">
-                    <mat-label>Category</mat-label>
+                    <mat-label>{{ 'Category' | t }}</mat-label>
                     <mat-select
                     id="categoryId"
                     formControlName="categoryId"
                   >
 
                     <mat-option value="">
-                      Select a category
+                      {{ 'Select a category' | t }}
                     </mat-option>
 
                     @for (
@@ -391,12 +384,12 @@ import { MatSelectModule } from '@angular/material/select';
 
 
                   <mat-form-field appearance="outline" class="zb-field">
-                    <mat-label>Organization Name</mat-label>
+                    <mat-label>{{ 'Organization Name' | t }}</mat-label>
                     <input matInput
                     id="organizationName"
                     type="text"
                     formControlName="organizationName"
-                    placeholder="Organization or provider"
+                    [placeholder]="'Organization or provider' | t"
                     autocomplete="organization"
                   />
                   </mat-form-field>
@@ -423,22 +416,21 @@ import { MatSelectModule } from '@angular/material/select';
                      uppercase tracking-wide
                      text-[#007979]"
             >
-              Step 2
+              {{ 'Step 2' | t }}
             </p>
 
             <h2
               class="mt-1 text-xl font-bold
                      text-[#032D42]"
             >
-              Your Information
+              {{ 'Your Information' | t }}
             </h2>
 
             <p
               class="mt-1 text-sm
                      text-gray-500"
             >
-              We'll associate your submission with
-              your Zebron account.
+              {{ 'We\\'ll associate your submission with your Zebron account.' | t }}
             </p>
 
 
@@ -455,7 +447,7 @@ import { MatSelectModule } from '@angular/material/select';
                 autocomplete="email"
               />
                     @if (isInvalid('submitterEmail')) {
-                      <mat-error>Please enter a valid email address.</mat-error>
+                      <mat-error>{{ 'Please enter a valid email address.' | t }}</mat-error>
                     }
                   </mat-form-field>
 
@@ -470,10 +462,7 @@ import { MatSelectModule } from '@angular/material/select';
                   class="text-sm leading-6
                          text-gray-600"
                 >
-                  Your account information is used
-                  only to associate you with this
-                  submission and allow our team to
-                  follow up if necessary.
+                  {{ 'Your account information is used only to associate you with this submission and allow our team to follow up if necessary.' | t }}
                 </p>
 
               </div>
@@ -519,7 +508,7 @@ import { MatSelectModule } from '@angular/material/select';
                     class="text-sm font-bold
                            text-[#032D42]"
                   >
-                    Before you submit
+                    {{ 'Before you submit' | t }}
                   </h3>
 
                   <p
@@ -527,11 +516,7 @@ import { MatSelectModule } from '@angular/material/select';
                            leading-6
                            text-gray-600"
                   >
-                    Please make sure the resource
-                    information is accurate. Your
-                    submission will be marked as
-                    pending until an administrator
-                    reviews it.
+                    {{ 'Please make sure the resource information is accurate. Your submission will be marked as pending until an administrator reviews it.' | t }}
                   </p>
 
                 </div>
@@ -566,7 +551,7 @@ import { MatSelectModule } from '@angular/material/select';
                      hover:border-[#032D42]
                      hover:bg-[#032D42]/5"
             >
-              Cancel
+              {{ 'Cancel' | t }}
             </a>
 
 
@@ -607,13 +592,13 @@ import { MatSelectModule } from '@angular/material/select';
                            border-t-white"
                   ></span>
 
-                  Submitting...
+                  {{ 'Submitting...' | t }}
 
                 </span>
 
               } @else {
 
-                Submit Resource
+                {{ 'Submit Resource' | t }}
 
               }
 
@@ -634,14 +619,14 @@ import { MatSelectModule } from '@angular/material/select';
           <p
             class="text-sm text-gray-500"
           >
-            Looking for resources instead?
+            {{ 'Looking for resources instead?' | t }}
             <a
               routerLink="/resources"
               class="font-semibold
                      text-[#007979]
                      hover:text-[#006666]"
             >
-              Browse the Resource Directory
+              {{ 'Browse the Resource Directory' | t }}
             </a>
           </p>
 

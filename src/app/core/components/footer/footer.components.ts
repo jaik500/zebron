@@ -8,6 +8,7 @@ import { followsAppearance } from '../../appearance/appearance';
 import { AuthService } from '../../services/auth.service';
 import { PwaService } from '../../services/pwa.service';
 import { ZEBRON_SOCIAL_LINKS } from '../../config/social-links';
+import { TranslatePipe } from '../../i18n/translate.pipe';
 
 /**
  * Site footer.
@@ -21,7 +22,7 @@ import { ZEBRON_SOCIAL_LINKS } from '../../config/social-links';
 @Component({
   selector: 'app-footer',
   standalone: true,
-  imports: [RouterLink, AppearanceButtonComponent],
+  imports: [RouterLink, AppearanceButtonComponent, TranslatePipe],
 
   template: `
     <footer
@@ -38,45 +39,45 @@ import { ZEBRON_SOCIAL_LINKS } from '../../config/social-links';
         <p class="px-4 py-2.5 text-center text-xs text-white/60 md:hidden">
           © {{ currentYear }} Zebron
           <span class="mx-1.5 text-white/30" aria-hidden="true">·</span>
-          <a routerLink="/privacy" class="text-white/85 hover:text-white">Privacy</a>
+          <a routerLink="/privacy" class="text-white/85 hover:text-white">{{ 'Privacy' | t }}</a>
           <span class="mx-1.5 text-white/30" aria-hidden="true">·</span>
-          <a routerLink="/terms" class="text-white/85 hover:text-white">Terms</a>
+          <a routerLink="/terms" class="text-white/85 hover:text-white">{{ 'Terms' | t }}</a>
           <span class="mx-1.5 text-white/30" aria-hidden="true">·</span>
-          <a routerLink="/faq" class="text-white/85 hover:text-white">Help</a>
+          <a routerLink="/faq" class="text-white/85 hover:text-white">{{ 'Help' | t }}</a>
         </p>
       } @else {
         <!-- Browser: compact -->
         <div class="px-4 py-3.5 md:hidden">
           <div class="flex items-center justify-between gap-3">
-            <a routerLink="/" aria-label="Zebron home" class="inline-flex items-center gap-1.5">
+            <a routerLink="/" [attr.aria-label]="'Zebron home' | t" class="inline-flex items-center gap-1.5">
               <img src="/zebron-favicon.svg" alt="" class="h-6 w-6" />
               <span class="text-base font-bold tracking-tight">Zebron</span>
             </a>
             <span class="flex items-center gap-3">
-              <a [href]="social.facebook" target="_blank" rel="noopener noreferrer" class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-always-white/10 text-white/85 hover:bg-[#1877f2] hover:text-white" aria-label="Zebron on Facebook (opens Facebook)" title="Zebron on Facebook">
+              <a [href]="social.facebook" target="_blank" rel="noopener noreferrer" class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-always-white/10 text-white/85 hover:bg-[#1877f2] hover:text-white" [attr.aria-label]="'Zebron on Facebook (opens Facebook)' | t" [title]="'Zebron on Facebook' | t">
                 <svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8.1v3h2.5V21h2.9z"/></svg>
               </a>
-              <a routerLink="/donate" class="text-sm font-semibold text-[#7ED6D1] hover:text-white">Donate</a>
+              <a routerLink="/donate" class="text-sm font-semibold text-[#7ED6D1] hover:text-white">{{ 'Donate' | t }}</a>
             </span>
           </div>
-          <nav class="mt-2 text-sm leading-7 text-white/75" aria-label="Footer">
-            <a routerLink="/apps" class="hover:text-white">All apps</a><span class="mx-1.5 text-white/30" aria-hidden="true">·</span>
-            <a routerLink="/about" class="hover:text-white">About</a><span class="mx-1.5 text-white/30" aria-hidden="true">·</span>
-            <a routerLink="/jobs" class="hover:text-white">Jobs</a><span class="mx-1.5 text-white/30" aria-hidden="true">·</span>
+          <nav class="mt-2 text-sm leading-7 text-white/75" [attr.aria-label]="'Footer' | t">
+            <a routerLink="/apps" class="hover:text-white">{{ 'All apps' | t }}</a><span class="mx-1.5 text-white/30" aria-hidden="true">·</span>
+            <a routerLink="/about" class="hover:text-white">{{ 'About' | t }}</a><span class="mx-1.5 text-white/30" aria-hidden="true">·</span>
+            <a routerLink="/jobs" class="hover:text-white">{{ 'Jobs' | t }}</a><span class="mx-1.5 text-white/30" aria-hidden="true">·</span>
             <a routerLink="/contact" class="hover:text-white">Contact</a>
             <br />
-            <a routerLink="/privacy" class="hover:text-white">Privacy</a><span class="mx-1.5 text-white/30" aria-hidden="true">·</span>
-            <a routerLink="/terms" class="hover:text-white">Terms</a><span class="mx-1.5 text-white/30" aria-hidden="true">·</span>
-            <a routerLink="/community/standards" class="hover:text-white">Community Standards</a><span class="mx-1.5 text-white/30" aria-hidden="true">·</span>
-            <a routerLink="/accessibility" class="hover:text-white">Accessibility</a><span class="mx-1.5 text-white/30" aria-hidden="true">·</span>
-            <a routerLink="/faq" class="hover:text-white">FAQ</a>
+            <a routerLink="/privacy" class="hover:text-white">{{ 'Privacy' | t }}</a><span class="mx-1.5 text-white/30" aria-hidden="true">·</span>
+            <a routerLink="/terms" class="hover:text-white">{{ 'Terms' | t }}</a><span class="mx-1.5 text-white/30" aria-hidden="true">·</span>
+            <a routerLink="/community/standards" class="hover:text-white">{{ 'Community Standards' | t }}</a><span class="mx-1.5 text-white/30" aria-hidden="true">·</span>
+            <a routerLink="/accessibility" class="hover:text-white">{{ 'Accessibility' | t }}</a><span class="mx-1.5 text-white/30" aria-hidden="true">·</span>
+            <a routerLink="/faq" class="hover:text-white">{{ 'FAQ' | t }}</a>
           </nav>
           <p class="mt-1.5 text-xs text-white/60">
             © {{ currentYear }} Zebron
             <span class="mx-1 text-white/30" aria-hidden="true">·</span>
             <a href="mailto:support@inbound.zebron.org" class="hover:text-white">contact&#64;zebron.org</a>
             <span class="mx-1 text-white/30" aria-hidden="true">·</span>
-            <a href="https://db-ip.com" target="_blank" rel="noopener noreferrer" class="hover:text-white">IP Geolocation by DB-IP</a>
+            <a href="https://db-ip.com" target="_blank" rel="noopener noreferrer" class="hover:text-white">{{ 'IP Geolocation by DB-IP' | t }}</a>
           </p>
         </div>
       }
@@ -113,7 +114,7 @@ import { ZEBRON_SOCIAL_LINKS } from '../../config/social-links';
           <div class="col-span-2 sm:col-span-1">
             <a
               routerLink="/"
-              aria-label="Zebron home"
+              [attr.aria-label]="'Zebron home' | t"
               class="inline-flex
                      items-center
                      gap-2"
@@ -141,7 +142,7 @@ import { ZEBRON_SOCIAL_LINKS } from '../../config/social-links';
                      leading-6
                      text-white/70"
             >
-              Discover resources, organizations, training, and opportunities.
+              {{ 'Discover resources, organizations, training, and opportunities.' | t }}
             </p>
              <div>
                 <a
@@ -151,7 +152,7 @@ import { ZEBRON_SOCIAL_LINKS } from '../../config/social-links';
                          transition
                          hover:text-white"
                 >
-                  Message Us
+                  {{ 'Message Us' | t }}
                 </a>
             </div>
            <div>
@@ -161,7 +162,7 @@ import { ZEBRON_SOCIAL_LINKS } from '../../config/social-links';
           </div>
           <!-- Follow Zebron -->
           <div class="mt-4 flex items-center gap-2">
-            <a [href]="social.facebook" target="_blank" rel="noopener noreferrer" class="inline-flex h-9 items-center gap-2 rounded-full bg-always-white/10 pl-1 pr-3 text-sm text-white/85 transition hover:bg-[#1877f2] hover:text-white" aria-label="Follow Zebron on Facebook (opens Facebook)">
+            <a [href]="social.facebook" target="_blank" rel="noopener noreferrer" class="inline-flex h-9 items-center gap-2 rounded-full bg-always-white/10 pl-1 pr-3 text-sm text-white/85 transition hover:bg-[#1877f2] hover:text-white" [attr.aria-label]="'Follow Zebron on Facebook (opens Facebook)' | t">
               <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#1877f2] text-white"><svg viewBox="0 0 24 24" class="h-4 w-4" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8.1v3h2.5V21h2.9z"/></svg></span>
               Facebook
             </a>
@@ -183,7 +184,7 @@ import { ZEBRON_SOCIAL_LINKS } from '../../config/social-links';
                      font-semibold
                      text-white"
             >
-              Explore
+              {{ 'Explore' | t }}
             </h2>
 
             <ul
@@ -198,7 +199,7 @@ import { ZEBRON_SOCIAL_LINKS } from '../../config/social-links';
                          transition
                          hover:text-white"
                 >
-                  All Zebron apps
+                  {{ 'All Zebron apps' | t }}
                 </a>
               </li>
 
@@ -210,7 +211,7 @@ import { ZEBRON_SOCIAL_LINKS } from '../../config/social-links';
                          transition
                          hover:text-white"
                 >
-                  About Zebron
+                  {{ 'About Zebron' | t }}
                 </a>
               </li>
 
@@ -222,7 +223,7 @@ import { ZEBRON_SOCIAL_LINKS } from '../../config/social-links';
                          transition
                          hover:text-white"
                 >
-                  Job Board
+                  {{ 'Job Board' | t }}
                 </a>
               </li>
               <li>
@@ -255,7 +256,7 @@ import { ZEBRON_SOCIAL_LINKS } from '../../config/social-links';
                          transition
                          hover:text-white"
                 >
-                  Market
+                  {{ 'Market' | t }}
                 </a>
               </li>
               <li>
@@ -267,7 +268,7 @@ import { ZEBRON_SOCIAL_LINKS } from '../../config/social-links';
                transition
                hover:text-white"
                 >
-                  Donate
+                  {{ 'Donate' | t }}
                 </a>
               </li>
 
@@ -285,7 +286,7 @@ import { ZEBRON_SOCIAL_LINKS } from '../../config/social-links';
                      font-semibold
                      text-white"
             >
-              Legal
+              {{ 'Legal' | t }}
             </h2>
 
             <ul
@@ -300,7 +301,7 @@ import { ZEBRON_SOCIAL_LINKS } from '../../config/social-links';
                          transition
                          hover:text-white"
                 >
-                  Privacy Policy
+                  {{ 'Privacy Policy' | t }}
                 </a>
               </li>
 
@@ -312,7 +313,7 @@ import { ZEBRON_SOCIAL_LINKS } from '../../config/social-links';
                          transition
                          hover:text-white"
                 >
-                  Terms of Use
+                  {{ 'Terms of Use' | t }}
                 </a>
               </li>
               <li>
@@ -323,7 +324,7 @@ import { ZEBRON_SOCIAL_LINKS } from '../../config/social-links';
                          transition
                          hover:text-white"
                 >
-                  Community Standards
+                  {{ 'Community Standards' | t }}
                 </a>
               </li>
               <li>
@@ -334,7 +335,7 @@ import { ZEBRON_SOCIAL_LINKS } from '../../config/social-links';
                          transition
                          hover:text-white"
                 >
-                  Accessibility
+                  {{ 'Accessibility' | t }}
                 </a>
               </li>
              <li>
@@ -345,7 +346,7 @@ import { ZEBRON_SOCIAL_LINKS } from '../../config/social-links';
                transition
                hover:text-white"
                 >
-                  FAQ
+                  {{ 'FAQ' | t }}
                 </a>
               </li>
             </ul>
@@ -372,10 +373,10 @@ import { ZEBRON_SOCIAL_LINKS } from '../../config/social-links';
             class="text-xs
                    text-white/60"
           >
-            © {{ currentYear }} Zebron. All rights reserved.
+            {{ '© {0} Zebron. All rights reserved.' | t: [currentYear] }}
             <!-- Country of the visitor's IP address (src/server/ip-country.ts): DB-IP Lite, CC BY 4.0. -->
             <span class="mx-1.5 text-white/30" aria-hidden="true">·</span>
-            <a href="https://db-ip.com" target="_blank" rel="noopener noreferrer" class="hover:text-white">IP Geolocation by DB-IP</a>
+            <a href="https://db-ip.com" target="_blank" rel="noopener noreferrer" class="hover:text-white">{{ 'IP Geolocation by DB-IP' | t }}</a>
           </p>
 
           <a
@@ -386,7 +387,7 @@ import { ZEBRON_SOCIAL_LINKS } from '../../config/social-links';
                    transition
                    hover:text-white"
           >
-            Rondpoint Inc
+            {{ 'Rondpoint Inc' | t }}
           </a>
         </div>
       </div>

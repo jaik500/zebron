@@ -359,8 +359,8 @@ import { BUSINESS_TYPES } from '../../../../core/country/business-types';
                           <mat-form-field appearance="outline" class="zb-field">
                             <mat-label>{{ 'Default language' | t }}</mat-label>
                             <mat-select [(ngModel)]="profileLanguage" name="profileLanguage" [disabled]="!canEditCountry()">
-                              <mat-option value="fr">Français</mat-option>
-                              <mat-option value="en">English</mat-option>
+                              <mat-option value="fr">{{ 'Français' | t }}</mat-option>
+                              <mat-option value="en">{{ 'English' | t }}</mat-option>
                             </mat-select>
                           </mat-form-field>
 

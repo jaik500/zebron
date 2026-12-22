@@ -23,6 +23,7 @@ import {
 import {
   ChatStore,
 } from '../../store/chat.store';
+import { TranslatePipe } from '../../../../../core/i18n/translate.pipe';
 
 
 
@@ -32,7 +33,7 @@ import {
   imports: [
     ChatListComponent,
     ChatWindowComponent,
-    MatIconModule,
+    MatIconModule, TranslatePipe,
   ],
   changeDetection:
     ChangeDetectionStrategy.OnPush,
@@ -73,7 +74,7 @@ import {
           <p
             class="truncate text-sm text-white"
           >
-            {{ organizationScope ? 'Connect privately with members of your organization.' : 'Connect privately with members of the Zebron community.' }}
+            {{ (organizationScope ? 'Connect privately with members of your organization.' : 'Connect privately with members of the Zebron community.') | t }}
           </p>
         </div>
       </header>

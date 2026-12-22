@@ -20,6 +20,7 @@ import {
   todayKey,
 } from './bootcamp.model';
 import { BootcampEntry } from './bootcamp-directory.resolver';
+import { TranslatePipe } from '../../core/i18n/translate.pipe';
 
 const PAGE_SIZE = 20;
 const SOON_DAYS = 60;
@@ -58,7 +59,7 @@ interface Result {
 @Component({
   selector: 'app-bootcamp-directory',
   standalone: true,
-  imports: [RouterLink, MatIconModule],
+  imports: [RouterLink, MatIconModule, TranslatePipe],
   template: `
        <main class="mt-16 min-h-screen overflow-x-clip bg-gray-50">
       <div class="sticky top-14 z-40 shadow-sm">
@@ -68,19 +69,19 @@ interface Result {
             <form class="flex items-center overflow-hidden rounded-xl bg-white text-gray-900 shadow-sm" role="search" (submit)="$event.preventDefault()">
               <label class="flex min-w-0 flex-1 items-center gap-2 px-3 focus-within:bg-[#007979]/5">
                 <mat-icon class="shrink-0 text-gray-400" aria-hidden="true">search</mat-icon>
-                <span class="sr-only">Search bootcamps</span>
+                <span class="sr-only">{{ 'Search bootcamps' | t }}</span>
                 <input
                   type="search"
                   [value]="filters().q"
                   (input)="set('q', $any($event.target).value)"
-                  placeholder="Skill, certification or bootcamp"
+                  [placeholder]="'Skill, certification or bootcamp' | t"
                   class="h-11 w-full min-w-0 appearance-none border-0 bg-transparent p-0 text-base shadow-none !outline-none placeholder:text-gray-500 focus:ring-0"
                 />
               </label>
               <span class="h-6 w-px bg-gray-200" aria-hidden="true"></span>
               <label class="flex min-h-11 shrink-0 items-center gap-1 px-2 text-sm text-gray-600">
                 <mat-icon class="!h-5 !w-5 !text-[20px] text-gray-400" aria-hidden="true">sort</mat-icon>
-                <span class="sr-only">Sort by</span>
+                <span class="sr-only">{{ 'Sort by' | t }}</span>
                 <select (change)="set('sort', $any($event.target).value)" class="h-11 cursor-pointer appearance-none border-0 bg-transparent p-0 pr-1 text-base !outline-none focus:ring-0">
                   @for (option of sorts; track option.value) {
                     <option [value]="option.value" [selected]="filters().sort === option.value">{{ option.label }}</option>
@@ -94,34 +95,34 @@ interface Result {
         <!-- Program filters -->
         <div class="border-b border-gray-200 bg-white">
           <div class="zb-page flex items-center gap-2 overflow-x-auto py-2 sm:flex-wrap [scrollbar-width:none]">
-            <label class="sr-only" for="bc-cost">Cost</label>
+            <label class="sr-only" for="bc-cost">{{ 'Cost' | t }}</label>
             <select id="bc-cost" (change)="set('cost', $any($event.target).value)" [class]="selectPill(filters().cost)">
-              <option value="" [selected]="!filters().cost">Any cost</option>
-              <option value="free" [selected]="filters().cost === 'free'">Free</option>
-              <option value="funded" [selected]="filters().cost === 'funded'">Free or funded</option>
+              <option value="" [selected]="!filters().cost">{{ 'Any cost' | t }}</option>
+              <option value="free" [selected]="filters().cost === 'free'">{{ 'Free' | t }}</option>
+              <option value="funded" [selected]="filters().cost === 'funded'">{{ 'Free or funded' | t }}</option>
             </select>
             <label class="sr-only" for="bc-format">Format</label>
             <select id="bc-format" (change)="set('format', $any($event.target).value)" [class]="selectPill(filters().format)">
-              <option value="" [selected]="!filters().format">Online or in person</option>
-              <option value="online" [selected]="filters().format === 'online'">Online</option>
-              <option value="in-person" [selected]="filters().format === 'in-person'">In person</option>
+              <option value="" [selected]="!filters().format">{{ 'Online or in person' | t }}</option>
+              <option value="online" [selected]="filters().format === 'online'">{{ 'Online' | t }}</option>
+              <option value="in-person" [selected]="filters().format === 'in-person'">{{ 'In person' | t }}</option>
             </select>
-            <label class="sr-only" for="bc-schedule">Schedule</label>
+            <label class="sr-only" for="bc-schedule">{{ 'Schedule' | t }}</label>
             <select id="bc-schedule" (change)="set('schedule', $any($event.target).value)" [class]="selectPill(filters().schedule)">
-              <option value="" [selected]="!filters().schedule">Any schedule</option>
-              <option value="flexible" [selected]="filters().schedule === 'flexible'">Part-time, evenings or weekends</option>
-              <option value="full-time" [selected]="filters().schedule === 'full-time'">Full-time</option>
+              <option value="" [selected]="!filters().schedule">{{ 'Any schedule' | t }}</option>
+              <option value="flexible" [selected]="filters().schedule === 'flexible'">{{ 'Part-time, evenings or weekends' | t }}</option>
+              <option value="full-time" [selected]="filters().schedule === 'full-time'">{{ 'Full-time' | t }}</option>
             </select>
             <button type="button" (click)="toggle('soon')" [attr.aria-pressed]="filters().soon" [class]="pill(filters().soon)">
               <mat-icon class="!h-4 !w-4 !text-base" aria-hidden="true">event</mat-icon>
-              Starts within 2 months
+              {{ 'Starts within 2 months' | t }}
             </button>
-            <button type="button" (click)="toggle('noDegree')" [attr.aria-pressed]="filters().noDegree" [class]="pill(filters().noDegree)">No degree needed</button>
-            <button type="button" (click)="toggle('english')" [attr.aria-pressed]="filters().english" [class]="pill(filters().english)">English support</button>
+            <button type="button" (click)="toggle('noDegree')" [attr.aria-pressed]="filters().noDegree" [class]="pill(filters().noDegree)">{{ 'No degree needed' | t }}</button>
+            <button type="button" (click)="toggle('english')" [attr.aria-pressed]="filters().english" [class]="pill(filters().english)">{{ 'English support' | t }}</button>
             @if (anyFilter()) {
               <button type="button" (click)="clear()" class="inline-flex h-8 shrink-0 items-center gap-1 rounded-full px-2.5 text-sm font-medium text-gray-600 hover:bg-gray-100 hover:text-gray-900">
                 <mat-icon class="!h-4 !w-4 !text-base" aria-hidden="true">close</mat-icon>
-                Clear all
+                {{ 'Clear all' | t }}
               </button>
             }
           </div>
@@ -131,32 +132,32 @@ interface Result {
       <div class="zb-page py-4 sm:py-5">
         <!-- Intro -->
         <section class="overflow-hidden rounded-2xl bg-gradient-to-br from-[#032D42] to-[#035e5e] p-4 text-white shadow-sm sm:p-6">
-          <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">Find a tech bootcamp</h1>
+          <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">{{ 'Find a tech bootcamp' | t }}</h1>
           <p class="mt-1 max-w-2xl text-sm text-white/80 sm:text-base">
-            Short, hands-on programs that lead to tech jobs. Compare what they teach, what they cost and when the next class starts.
+            {{ 'Short, hands-on programs that lead to tech jobs. Compare what they teach, what they cost and when the next class starts.' | t }}
           </p>
           <ul class="mt-4 hidden gap-3 text-sm sm:grid sm:grid-cols-3">
             <li class="flex gap-2">
               <mat-icon class="!h-5 !w-5 shrink-0 !text-[20px] text-[#12BFC3]" aria-hidden="true">verified</mat-icon>
-              <span><strong>Recommended by Zebron</strong> marks programs we know well, with our honest take.</span>
+              <span><strong>{{ 'Recommended by Zebron' | t }}</strong> {{ 'marks programs we know well, with our honest take.' | t }}</span>
             </li>
             <li class="flex gap-2">
               <mat-icon class="!h-5 !w-5 shrink-0 !text-[20px] text-[#12BFC3]" aria-hidden="true">savings</mat-icon>
-              <span>Many seats are <strong>free or grant-funded</strong>. Filter by cost to find them.</span>
+              <span>{{ 'Many seats are' | t }} <strong>{{ 'free or grant-funded' | t }}</strong>{{ '. Filter by cost to find them.' | t }}</span>
             </li>
             <li class="flex gap-2">
               <mat-icon class="!h-5 !w-5 shrink-0 !text-[20px] text-[#12BFC3]" aria-hidden="true">play_lesson</mat-icon>
-              <span><a routerLink="/courses" class="font-semibold underline">Prepare for free</a> with our courses and practice tests.</span>
+              <span><a routerLink="/courses" class="font-semibold underline">{{ 'Prepare for free' | t }}</a> {{ 'with our courses and practice tests.' | t }}</span>
             </li>
           </ul>
         </section>
 
         <!-- Fields -->
         @if (fieldsInUse().length) {
-          <nav aria-label="Fields" class="-mx-4 mt-4 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0 [scrollbar-width:none]">
+          <nav [attr.aria-label]="'Fields' | t" class="-mx-4 mt-4 overflow-x-auto px-4 pb-1 sm:mx-0 sm:px-0 [scrollbar-width:none]">
             <ul class="flex gap-2 sm:flex-wrap">
               <li>
-                <button type="button" (click)="set('field', '')" [attr.aria-pressed]="!filters().field" [class]="fieldChip(!filters().field)">All fields</button>
+                <button type="button" (click)="set('field', '')" [attr.aria-pressed]="!filters().field" [class]="fieldChip(!filters().field)">{{ 'All fields' | t }}</button>
               </li>
               @for (field of fieldsInUse(); track field.value) {
                 <li>
@@ -177,7 +178,7 @@ interface Result {
 
         <div class="mt-4 grid gap-6 lg:grid-cols-[minmax(0,1fr)_300px]">
           <section aria-labelledby="bc-results" class="min-w-0">
-            <h2 id="bc-results" class="sr-only">Bootcamps</h2>
+            <h2 id="bc-results" class="sr-only">{{ 'Bootcamps' | t }}</h2>
             <p class="mb-3 text-sm text-gray-600" aria-live="polite">
               <strong class="text-[#032D42]">{{ results().length }}</strong>
               {{ results().length === 1 ? 'bootcamp' : 'bootcamps' }}{{ anyFilter() ? ' match' : '' }}
@@ -188,14 +189,14 @@ interface Result {
                 <span class="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-gray-100">
                   <mat-icon class="text-gray-500" aria-hidden="true">search_off</mat-icon>
                 </span>
-                <h3 class="mt-3 text-base font-semibold text-[#032D42]">{{ bootcamps().length ? 'No bootcamp matches all of that' : 'Bootcamps are coming soon' }}</h3>
+                <h3 class="mt-3 text-base font-semibold text-[#032D42]">{{ (bootcamps().length ? 'No bootcamp matches all of that' : 'Bootcamps are coming soon') | t }}</h3>
                 <p class="mt-1 text-sm text-gray-600">
-                  {{ bootcamps().length ? 'Try fewer filters.' : 'Meanwhile, start learning with our free courses.' }}
+                  {{ (bootcamps().length ? 'Try fewer filters.' : 'Meanwhile, start learning with our free courses.') | t }}
                 </p>
                 @if (anyFilter()) {
-                  <button type="button" (click)="clear()" class="mt-4 inline-flex min-h-11 items-center rounded-lg bg-[#007979] px-3 text-sm font-semibold text-white hover:bg-[#006666]">Clear filters</button>
+                  <button type="button" (click)="clear()" class="mt-4 inline-flex min-h-11 items-center rounded-lg bg-[#007979] px-3 text-sm font-semibold text-white hover:bg-[#006666]">{{ 'Clear filters' | t }}</button>
                 } @else {
-                  <a routerLink="/courses" class="mt-4 inline-flex min-h-11 items-center rounded-lg bg-[#007979] px-3 text-sm font-semibold text-white hover:bg-[#006666]">Free courses</a>
+                  <a routerLink="/courses" class="mt-4 inline-flex min-h-11 items-center rounded-lg bg-[#007979] px-3 text-sm font-semibold text-white hover:bg-[#006666]">{{ 'Free courses' | t }}</a>
                 }
               </div>
             } @else {
@@ -226,7 +227,7 @@ interface Result {
                               @if (bootcamp.online) {
                                 <span class="inline-flex items-center gap-0.5">
                                   <mat-icon class="!h-3.5 !w-3.5 !text-[14px]" aria-hidden="true">laptop</mat-icon>
-                                  Online
+                                  {{ 'Online' | t }}
                                 </span>
                               }
                               @if (result.entry.programs.length) {
@@ -238,11 +239,11 @@ interface Result {
                             @if (result.recommended) {
                               <span class="inline-flex items-center gap-1 rounded-full bg-[#007979] px-2 py-0.5 text-[11px] font-semibold text-white">
                                 <mat-icon class="!h-3.5 !w-3.5 !text-[14px]" aria-hidden="true">verified</mat-icon>
-                                Recommended
+                                {{ 'Recommended' | t }}
                               </span>
                             }
                             @if (bootcamp.featured) {
-                              <span class="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800">Featured</span>
+                              <span class="rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800">{{ 'Featured' | t }}</span>
                             }
                           </div>
                         </div>
@@ -251,7 +252,7 @@ interface Result {
                           <p class="mt-3 line-clamp-3 text-sm leading-6 text-gray-600">{{ bootcamp.description }}</p>
                           @if (bootcamp.cost?.free || bootcamp.cost?.description) {
                             <p class="mt-2 text-sm font-semibold {{ bootcamp.cost?.free ? 'text-green-700' : 'text-[#032D42]' }}">
-                              {{ bootcamp.cost?.free ? 'Free' : bootcamp.cost?.description }}
+                              {{ (bootcamp.cost?.free ? 'Free' : bootcamp.cost?.description) | t }}
                             </p>
                           }
                         } @else {
@@ -278,19 +279,19 @@ interface Result {
                             }
                           </ul>
                           @if (result.programs.length > 3) {
-                            <p class="mt-2 text-xs text-gray-500">+{{ result.programs.length - 3 }} more matching programs</p>
+                            <p class="mt-2 text-xs text-gray-500">{{ '+{0} more matching programs' | t: [result.programs.length - 3] }}</p>
                           }
                         }
 
                         <div class="mt-4 flex flex-wrap items-center gap-2">
                           <a [routerLink]="['/resources', bootcamp.slug]" class="inline-flex min-h-11 items-center gap-1 rounded-lg bg-[#007979] px-3 text-sm font-semibold text-white hover:bg-[#006666]">
-                            View bootcamp
+                            {{ 'View bootcamp' | t }}
                             <mat-icon class="!h-4 !w-4 !text-base" aria-hidden="true">arrow_forward</mat-icon>
                           </a>
                           @if (result.nextStart) {
                             <span class="inline-flex min-h-10 items-center gap-1 text-sm text-gray-600">
                               <mat-icon class="!h-4 !w-4 !text-base text-gray-400" aria-hidden="true">event</mat-icon>
-                              Next class {{ day(result.nextStart) }}
+                              {{ 'Next class {0}' | t: [day(result.nextStart)] }}
                             </span>
                           }
                         </div>
@@ -302,7 +303,7 @@ interface Result {
               @if (results().length > visible().length) {
                 <div class="mt-5 text-center">
                   <button type="button" (click)="limit.set(limit() + pageSize)" class="inline-flex min-h-11 items-center rounded-lg border border-gray-300 bg-white px-4 text-sm font-semibold text-[#032D42] hover:border-[#007979] hover:text-[#007979]">
-                    Show more ({{ results().length - visible().length }})
+                    {{ 'Show more ({0})' | t: [results().length - visible().length] }}
                   </button>
                 </div>
               }
@@ -313,29 +314,29 @@ interface Result {
             <section class="rounded-2xl border border-amber-200 bg-amber-50/60 p-4 sm:p-5">
               <h2 class="flex items-center gap-2 text-base font-bold text-[#032D42]">
                 <mat-icon class="!h-5 !w-5 !text-[20px] text-amber-600" aria-hidden="true">lightbulb</mat-icon>
-                Choosing a bootcamp
+                {{ 'Choosing a bootcamp' | t }}
               </h2>
               <ul class="mt-3 space-y-2 text-sm leading-6 text-gray-700">
-                <li>Ask what share of graduates found a job in the field, and when.</li>
-                <li>Check the total cost and whether you qualify for a free or funded seat (WIOA, employers, scholarships).</li>
-                <li>Pick a schedule you can keep for the whole program.</li>
-                <li>Try a free course in the field first to see if you enjoy it.</li>
+                <li>{{ 'Ask what share of graduates found a job in the field, and when.' | t }}</li>
+                <li>{{ 'Check the total cost and whether you qualify for a free or funded seat (WIOA, employers, scholarships).' | t }}</li>
+                <li>{{ 'Pick a schedule you can keep for the whole program.' | t }}</li>
+                <li>{{ 'Try a free course in the field first to see if you enjoy it.' | t }}</li>
               </ul>
             </section>
-            <nav class="rounded-2xl border border-gray-200 bg-white p-4 sm:p-5 shadow-sm" aria-label="Get ready">
-              <h2 class="text-base font-bold text-[#032D42]">Get ready for free</h2>
+            <nav class="rounded-2xl border border-gray-200 bg-white p-4 sm:p-5 shadow-sm" [attr.aria-label]="'Get ready' | t">
+              <h2 class="text-base font-bold text-[#032D42]">{{ 'Get ready for free' | t }}</h2>
               <ul class="mt-2 space-y-1 text-sm">
-                <li><a routerLink="/courses" class="flex items-center gap-2 rounded-lg px-2 py-2 font-medium text-[#007979] hover:bg-[#E8F4F4]"><mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">play_lesson</mat-icon>Free courses</a></li>
-                <li><a routerLink="/test-center" class="flex items-center gap-2 rounded-lg px-2 py-2 font-medium text-[#007979] hover:bg-[#E8F4F4]"><mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">quiz</mat-icon>Practice tests</a></li>
-                <li><a routerLink="/jobs" class="flex items-center gap-2 rounded-lg px-2 py-2 font-medium text-[#007979] hover:bg-[#E8F4F4]"><mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">work</mat-icon>Tech jobs</a></li>
-                <li><a routerLink="/resources" class="flex items-center gap-2 rounded-lg px-2 py-2 font-medium text-[#007979] hover:bg-[#E8F4F4]"><mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">volunteer_activism</mat-icon>Other help</a></li>
+                <li><a routerLink="/courses" class="flex items-center gap-2 rounded-lg px-2 py-2 font-medium text-[#007979] hover:bg-[#E8F4F4]"><mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">play_lesson</mat-icon>{{ 'Free courses' | t }}</a></li>
+                <li><a routerLink="/test-center" class="flex items-center gap-2 rounded-lg px-2 py-2 font-medium text-[#007979] hover:bg-[#E8F4F4]"><mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">quiz</mat-icon>{{ 'Practice tests' | t }}</a></li>
+                <li><a routerLink="/jobs" class="flex items-center gap-2 rounded-lg px-2 py-2 font-medium text-[#007979] hover:bg-[#E8F4F4]"><mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">work</mat-icon>{{ 'Tech jobs' | t }}</a></li>
+                <li><a routerLink="/resources" class="flex items-center gap-2 rounded-lg px-2 py-2 font-medium text-[#007979] hover:bg-[#E8F4F4]"><mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">volunteer_activism</mat-icon>{{ 'Other help' | t }}</a></li>
               </ul>
             </nav>
             <section class="rounded-2xl border border-gray-200 bg-white p-4 sm:p-5 text-sm text-gray-700 shadow-sm">
-              <h2 class="text-base font-bold text-[#032D42]">Run a bootcamp?</h2>
-              <p class="mt-1">Tell us about your programs and we'll list them for free.</p>
+              <h2 class="text-base font-bold text-[#032D42]">{{ 'Run a bootcamp?' | t }}</h2>
+              <p class="mt-1">{{ 'Tell us about your programs and we\\'ll list them for free.' | t }}</p>
               <a routerLink="/contact" class="mt-2 inline-flex items-center gap-1 font-semibold text-[#007979] hover:underline">
-                Contact us
+                {{ 'Contact us' | t }}
                 <mat-icon class="!h-4 !w-4 !text-base" aria-hidden="true">arrow_forward</mat-icon>
               </a>
             </section>

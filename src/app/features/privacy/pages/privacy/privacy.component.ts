@@ -5,13 +5,14 @@ import { Meta, Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 
 import { MatIconModule } from '@angular/material/icon';
+import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
 @Component({
   selector: 'app-privacy',
 
   standalone: true,
 
-  imports: [RouterLink, MatIconModule],
+  imports: [RouterLink, MatIconModule, TranslatePipe],
 
   template: `
 <!-- =========================================================
@@ -34,10 +35,10 @@ import { MatIconModule } from '@angular/material/icon';
 
             <div class="min-w-0">
               <h1 class="text-xl font-bold leading-tight tracking-tight text-[#032D42] sm:text-2xl">
-                Privacy Policy
+                {{ 'Privacy Policy' | t }}
               </h1>
 
-              <p class="text-xs text-gray-500">Legal · Last updated: December 5, 2026</p>
+              <p class="text-xs text-gray-500">{{ 'Legal · Last updated: December 5, 2026' | t }}</p>
             </div>
           </div>
 
@@ -45,119 +46,99 @@ import { MatIconModule } from '@angular/material/icon';
             class="mt-4 grid gap-x-8 gap-y-4 text-sm leading-6 text-gray-600 md:grid-cols-2"
           >
             <section>
-              <h2 class="text-[15px] font-semibold text-[#032D42]">1. Overview</h2>
+              <h2 class="text-[15px] font-semibold text-[#032D42]">{{ '1. Overview' | t }}</h2>
 
               <p class="mt-1">
-                Zebron is committed to respecting your privacy. This Privacy Policy explains the
-                types of information that may be collected when you use the Zebron platform and how
-                that information may be used.
+                {{ 'Zebron is committed to respecting your privacy. This Privacy Policy explains the types of information that may be collected when you use the Zebron platform and how that information may be used.' | t }}
               </p>
             </section>
 
             <section>
-              <h2 class="text-[15px] font-semibold text-[#032D42]">2. Information You Provide</h2>
+              <h2 class="text-[15px] font-semibold text-[#032D42]">{{ '2. Information You Provide' | t }}</h2>
 
               <p class="mt-1">
-                Depending on how you use Zebron, you may provide information such as your name,
-                email address, account information, organization information, resource submissions,
-                job information, or messages submitted through contact forms.
+                {{ 'Depending on how you use Zebron, you may provide information such as your name, email address, account information, organization information, resource submissions, job information, or messages submitted through contact forms.' | t }}
               </p>
 
               <p class="mt-2">
-                Your account also keeps your Zebron country (United States or Cameroon), which
-                decides the jobs and blog posts you see. It is set when you sign up and changes when
-                you pick another country in the header menu.
+                {{ 'Your account also keeps your Zebron country (United States or Cameroon), which decides the jobs and blog posts you see. It is set when you sign up and changes when you pick another country in the header menu.' | t }}
               </p>
             </section>
 
             <section>
-              <h2 class="text-[15px] font-semibold text-[#032D42]">3. Information Collected Automatically</h2>
+              <h2 class="text-[15px] font-semibold text-[#032D42]">{{ '3. Information Collected Automatically' | t }}</h2>
 
               <p class="mt-1">
-                Zebron may collect technical information associated with your use of the platform,
-                such as browser, device, network, and usage information. This information may be
-                used to operate, secure, maintain, and improve the platform.
+                {{ 'Zebron may collect technical information associated with your use of the platform, such as browser, device, network, and usage information. This information may be used to operate, secure, maintain, and improve the platform.' | t }}
               </p>
 
               <p class="mt-2">
-                When you open a page, Zebron looks up which country your IP address belongs to, to
-                show the jobs and blog posts for your country. The lookup happens on our server with
-                a country list we keep ourselves; your IP address is not stored or sent anywhere for
-                it. The list is
-                <a href="https://db-ip.com" target="_blank" rel="noopener noreferrer" class="text-[#007979] underline">IP Geolocation by DB-IP</a>
-                (licensed under
-                <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" class="text-[#007979] underline">CC BY 4.0</a>).
+                {{ 'When you open a page, Zebron looks up which country your IP address belongs to, to show the jobs and blog posts for your country. The lookup happens on our server with a country list we keep ourselves; your IP address is not stored or sent anywhere for it. The list is' | t }}
+                <a href="https://db-ip.com" target="_blank" rel="noopener noreferrer" class="text-[#007979] underline">{{ 'IP Geolocation by DB-IP' | t }}</a>
+                {{ '(licensed under' | t }}
+                <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" class="text-[#007979] underline">{{ 'CC BY 4.0' | t }}</a>).
               </p>
             </section>
 
             <section>
-              <h2 class="text-[15px] font-semibold text-[#032D42]">4. How Information Is Used</h2>
+              <h2 class="text-[15px] font-semibold text-[#032D42]">{{ '4. How Information Is Used' | t }}</h2>
 
               <p class="mt-1">
-                Information may be used to provide and improve Zebron services, operate user
-                accounts, process submissions, communicate with users, respond to inquiries,
-                maintain security, and understand how the platform is being used.
+                {{ 'Information may be used to provide and improve Zebron services, operate user accounts, process submissions, communicate with users, respond to inquiries, maintain security, and understand how the platform is being used.' | t }}
               </p>
             </section>
 
             <section>
-              <h2 class="text-[15px] font-semibold text-[#032D42]">5. Third-Party Services</h2>
+              <h2 class="text-[15px] font-semibold text-[#032D42]">{{ '5. Third-Party Services' | t }}</h2>
 
               <p class="mt-1">
-                Zebron may rely on third-party services to provide functionality such as
-                authentication, data storage, hosting, communications, and analytics. Those services
-                may process information according to their own privacy policies and terms.
+                {{ 'Zebron may rely on third-party services to provide functionality such as authentication, data storage, hosting, communications, and analytics. Those services may process information according to their own privacy policies and terms.' | t }}
               </p>
             </section>
 
             <section>
-              <h2 class="text-[15px] font-semibold text-[#032D42]">6. External Websites</h2>
+              <h2 class="text-[15px] font-semibold text-[#032D42]">{{ '6. External Websites' | t }}</h2>
 
               <p class="mt-1">
-                Zebron contains links to websites operated by third parties. Zebron does not control
-                those websites and their privacy practices may differ from ours. Users should review
-                the privacy policies of external websites they visit.
+                {{ 'Zebron contains links to websites operated by third parties. Zebron does not control those websites and their privacy practices may differ from ours. Users should review the privacy policies of external websites they visit.' | t }}
               </p>
             </section>
 
             <section>
-              <h2 class="text-[15px] font-semibold text-[#032D42]">7. Data Security</h2>
+              <h2 class="text-[15px] font-semibold text-[#032D42]">{{ '7. Data Security' | t }}</h2>
 
               <p class="mt-1">
-                We take reasonable measures designed to protect information used by the platform.
-                However, no internet-based service can guarantee absolute security.
+                {{ 'We take reasonable measures designed to protect information used by the platform. However, no internet-based service can guarantee absolute security.' | t }}
               </p>
             </section>
 
             <section>
-              <h2 class="text-[15px] font-semibold text-[#032D42]">8. Your Choices</h2>
+              <h2 class="text-[15px] font-semibold text-[#032D42]">{{ '8. Your Choices' | t }}</h2>
 
               <p class="mt-1">
-                If you have questions about information associated with your use of Zebron or would
-                like to contact us regarding privacy, please use the Zebron contact page.
+                {{ 'If you have questions about information associated with your use of Zebron or would like to contact us regarding privacy, please use the Zebron contact page.' | t }}
               </p>
             </section>
 
             <section>
-              <h2 class="text-[15px] font-semibold text-[#032D42]">9. Changes to This Policy</h2>
+              <h2 class="text-[15px] font-semibold text-[#032D42]">{{ '9. Changes to This Policy' | t }}</h2>
 
               <p class="mt-1">
-                This Privacy Policy may be updated as Zebron evolves. When changes are made, the
-                updated version will be published on this page.
+                {{ 'This Privacy Policy may be updated as Zebron evolves. When changes are made, the updated version will be published on this page.' | t }}
               </p>
             </section>
 
             <section>
-              <h2 class="text-[15px] font-semibold text-[#032D42]">10. Contact</h2>
+              <h2 class="text-[15px] font-semibold text-[#032D42]">{{ '10. Contact' | t }}</h2>
 
               <p class="mt-1">
-                Questions about this Privacy Policy can be submitted through our
+                {{ 'Questions about this Privacy Policy can be submitted through our' | t }}
                 <a
                   routerLink="/contact"
                   class="font-semibold text-[#007979]
                          hover:underline"
                 >
-                  contact page </a
+                  {{ 'contact page' | t }} </a
                 >.
               </p>
             </section>

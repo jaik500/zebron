@@ -121,9 +121,9 @@ function normalize(value: string): string {
         @if (!loading() && !error() && courses().length) {
           <div class="mb-4 flex flex-wrap items-center justify-end gap-2">
             @if (programs().length) {
-              <zb-select label="Program" [options]="programOptions()" [(value)]="programFilter" clearValue="" searchPlaceholder="Search programs" />
+              <zb-select [label]="'Program' | t" [options]="programOptions()" [(value)]="programFilter" clearValue="" searchPlaceholder="Search programs" />
             }
-            <zb-select label="Status" [options]="statusOptions()" [(value)]="statusFilter" clearValue="" />
+            <zb-select [label]="'Status' | t" [options]="statusOptions()" [(value)]="statusFilter" clearValue="" />
           </div>
           <!-- One program selected: retire or delete all its courses (managers and above) -->
           @if (selectedProgram(); as program) {

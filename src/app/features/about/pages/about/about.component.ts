@@ -16,6 +16,7 @@ import {
 import {
   MatIconModule,
 } from '@angular/material/icon';
+import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
 
 @Component({
@@ -27,7 +28,7 @@ import {
 
   imports: [
     RouterLink,
-    MatIconModule,
+    MatIconModule, TranslatePipe,
   ],
 
   template: `
@@ -61,7 +62,7 @@ import {
                  items-center
                  gap-2
                  text-[#032D42]"
-          aria-label="Zebron home"
+          [attr.aria-label]="'Zebron home' | t"
         >
 
           <img
@@ -89,7 +90,7 @@ import {
                  items-center
                  gap-7
                  md:flex"
-          aria-label="Primary navigation"
+          [attr.aria-label]="'Primary navigation' | t"
         >
 
           <a
@@ -100,7 +101,7 @@ import {
                    transition
                    hover:text-[#007979]"
           >
-            Resources
+            {{ 'Resources' | t }}
           </a>
 
           <a
@@ -111,7 +112,7 @@ import {
                    transition
                    hover:text-[#007979]"
           >
-            Find Jobs
+            {{ 'Find Jobs' | t }}
           </a>
 
           <a
@@ -121,7 +122,7 @@ import {
                    font-semibold
                    text-[#007979]"
           >
-            About
+            {{ 'About' | t }}
           </a>
 
           <a
@@ -148,7 +149,7 @@ import {
                    transition
                    hover:bg-[#006666]"
           >
-            Add Resource
+            {{ 'Add Resource' | t }}
           </a>
 
         </nav>
@@ -202,7 +203,7 @@ import {
                      tracking-wide
                      text-white/90"
             >
-              About Zebron
+              {{ 'About Zebron' | t }}
             </span>
 
 
@@ -215,11 +216,11 @@ import {
                      sm:text-5xl
                      lg:text-6xl"
             >
-              Helping people find
+              {{ 'Helping people find' | t }}
               <span class="text-[#55C7C7]">
                 opportunities
               </span>
-              and resources.
+              {{ 'and resources.' | t }}
             </h1>
 
 
@@ -232,9 +233,7 @@ import {
                      sm:text-lg
                      sm:leading-8"
             >
-              Zebron is a resource and opportunity platform
-              designed to make useful information easier to
-              discover, understand, and access.
+              {{ 'Zebron is a resource and opportunity platform designed to make useful information easier to discover, understand, and access.' | t }}
             </p>
 
 
@@ -258,7 +257,7 @@ import {
                        transition
                        hover:bg-[#006666]"
               >
-                Explore resources
+                {{ 'Explore resources' | t }}
               </a>
 
 
@@ -276,7 +275,7 @@ import {
                        transition
                        hover:bg-white/10"
               >
-                Get in touch
+                {{ 'Get in touch' | t }}
               </a>
 
             </div>
@@ -324,7 +323,7 @@ import {
                        tracking-wider
                        text-[#007979]"
               >
-                What is Zebron?
+                {{ 'What is Zebron?' | t }}
               </p>
 
               <h2
@@ -335,8 +334,7 @@ import {
                        text-[#032D42]
                        sm:text-4xl"
               >
-                One place to discover
-                what can help you move forward.
+                {{ 'One place to discover what can help you move forward.' | t }}
               </h2>
 
             </div>
@@ -353,25 +351,15 @@ import {
             >
 
               <p>
-                Finding the right opportunity, service,
-                organization, or source of information can
-                be difficult when useful resources are spread
-                across countless websites and organizations.
+                {{ 'Finding the right opportunity, service, organization, or source of information can be difficult when useful resources are spread across countless websites and organizations.' | t }}
               </p>
 
               <p>
-                Zebron brings those resources together into
-                one searchable platform so people can spend
-                less time looking for information and more
-                time acting on it.
+                {{ 'Zebron brings those resources together into one searchable platform so people can spend less time looking for information and more time acting on it.' | t }}
               </p>
 
               <p>
-                The platform is built around discovery,
-                accessibility, and practical usefulness —
-                connecting people with resources that can
-                support education, employment, community,
-                business, settlement, and everyday needs.
+                {{ 'The platform is built around discovery, accessibility, and practical usefulness — connecting people with resources that can support education, employment, community, business, settlement, and everyday needs.' | t }}
               </p>
 
             </div>
@@ -436,7 +424,7 @@ import {
                      tracking-wider
                      text-[#007979]"
             >
-              Our mission
+              {{ 'Our mission' | t }}
             </p>
 
 
@@ -448,7 +436,7 @@ import {
                      text-[#032D42]
                      sm:text-4xl"
             >
-              Make opportunity easier to find.
+              {{ 'Make opportunity easier to find.' | t }}
             </h2>
 
 
@@ -460,11 +448,7 @@ import {
                      sm:text-lg
                      sm:leading-8"
             >
-              Zebron's mission is to make trustworthy,
-              relevant resources easier to discover and
-              access — especially for people navigating
-              unfamiliar systems, new communities, and
-              new opportunities.
+              {{ 'Zebron\\'s mission is to make trustworthy, relevant resources easier to discover and access — especially for people navigating unfamiliar systems, new communities, and new opportunities.' | t }}
             </p>
 
           </div>
@@ -503,7 +487,7 @@ import {
                      tracking-wider
                      text-[#007979]"
             >
-              What you'll find
+              {{ 'What you\\'ll find' | t }}
             </p>
 
             <h2
@@ -513,7 +497,7 @@ import {
                      tracking-tight
                      text-[#032D42]"
             >
-              Resources for real-world needs.
+              {{ 'Resources for real-world needs.' | t }}
             </h2>
 
             <p
@@ -523,8 +507,7 @@ import {
                      text-gray-600
                      sm:text-base"
             >
-              Zebron is designed to grow into a broad
-              ecosystem of resources and opportunities.
+              {{ 'Zebron is designed to grow into a broad ecosystem of resources and opportunities.' | t }}
             </p>
 
           </div>
@@ -579,7 +562,7 @@ import {
                        font-bold
                        text-[#032D42]"
               >
-                Resources
+                {{ 'Resources' | t }}
               </h3>
 
               <p
@@ -588,8 +571,7 @@ import {
                        leading-6
                        text-gray-600"
               >
-                Discover organizations, services,
-                programs, tools, and useful information.
+                {{ 'Discover organizations, services, programs, tools, and useful information.' | t }}
               </p>
 
             </article>
@@ -633,7 +615,7 @@ import {
                        font-bold
                        text-[#032D42]"
               >
-                Jobs & Careers
+                {{ 'Jobs & Careers' | t }}
               </h3>
 
               <p
@@ -642,8 +624,7 @@ import {
                        leading-6
                        text-gray-600"
               >
-                Find employment opportunities and
-                career-related resources.
+                {{ 'Find employment opportunities and career-related resources.' | t }}
               </p>
 
             </article>
@@ -687,7 +668,7 @@ import {
                        font-bold
                        text-[#032D42]"
               >
-                Education
+                {{ 'Education' | t }}
               </h3>
 
               <p
@@ -696,8 +677,7 @@ import {
                        leading-6
                        text-gray-600"
               >
-                Explore education, training, bootcamps,
-                scholarships, and learning opportunities.
+                {{ 'Explore education, training, bootcamps, scholarships, and learning opportunities.' | t }}
               </p>
 
             </article>
@@ -741,7 +721,7 @@ import {
                        font-bold
                        text-[#032D42]"
               >
-                Community
+                {{ 'Community' | t }}
               </h3>
 
               <p
@@ -750,8 +730,7 @@ import {
                        leading-6
                        text-gray-600"
               >
-                Connect with community services,
-                organizations, and opportunities.
+                {{ 'Connect with community services, organizations, and opportunities.' | t }}
               </p>
 
             </article>
@@ -792,7 +771,7 @@ import {
                      tracking-wider
                      text-[#55C7C7]"
             >
-              How it works
+              {{ 'How it works' | t }}
             </p>
 
             <h2
@@ -803,7 +782,7 @@ import {
                      text-white
                      sm:text-4xl"
             >
-              Simple discovery.
+              {{ 'Simple discovery.' | t }}
             </h2>
 
           </div>
@@ -841,7 +820,7 @@ import {
                        font-bold
                        text-white"
               >
-                Search
+                {{ 'Search' | t }}
               </h3>
 
               <p
@@ -850,8 +829,7 @@ import {
                        leading-6
                        text-white/70"
               >
-                Search for resources and opportunities
-                based on what you need.
+                {{ 'Search for resources and opportunities based on what you need.' | t }}
               </p>
 
             </div>
@@ -882,7 +860,7 @@ import {
                        font-bold
                        text-white"
               >
-                Explore
+                {{ 'Explore' | t }}
               </h3>
 
               <p
@@ -891,8 +869,7 @@ import {
                        leading-6
                        text-white/70"
               >
-                Review organizations, services,
-                programs, and opportunities.
+                {{ 'Review organizations, services, programs, and opportunities.' | t }}
               </p>
 
             </div>
@@ -923,7 +900,7 @@ import {
                        font-bold
                        text-white"
               >
-                Take action
+                {{ 'Take action' | t }}
               </h3>
 
               <p
@@ -932,8 +909,7 @@ import {
                        leading-6
                        text-white/70"
               >
-                Connect directly with the organization,
-                service, or opportunity that can help.
+                {{ 'Connect directly with the organization, service, or opportunity that can help.' | t }}
               </p>
 
             </div>
@@ -979,7 +955,7 @@ import {
                        tracking-wider
                        text-[#007979]"
               >
-                Looking ahead
+                {{ 'Looking ahead' | t }}
               </p>
 
               <h2
@@ -990,7 +966,7 @@ import {
                        text-[#032D42]
                        sm:text-4xl"
               >
-                More than a directory.
+                {{ 'More than a directory.' | t }}
               </h2>
 
             </div>
@@ -1005,22 +981,15 @@ import {
             >
 
               <p>
-                Zebron is being built as a platform that can
-                grow with the needs of the communities it serves.
+                {{ 'Zebron is being built as a platform that can grow with the needs of the communities it serves.' | t }}
               </p>
 
               <p>
-                Over time, the platform can support jobs,
-                training, scholarships, community services,
-                events, mentorship, business resources,
-                immigration and settlement resources,
-                organization profiles, and more.
+                {{ 'Over time, the platform can support jobs, training, scholarships, community services, events, mentorship, business resources, immigration and settlement resources, organization profiles, and more.' | t }}
               </p>
 
               <p>
-                The goal is simple: create a dependable place
-                where people can discover possibilities and
-                take the next step.
+                {{ 'The goal is simple: create a dependable place where people can discover possibilities and take the next step.' | t }}
               </p>
 
             </div>
@@ -1067,7 +1036,7 @@ import {
                      text-white
                      sm:text-3xl"
             >
-              Have a resource to share?
+              {{ 'Have a resource to share?' | t }}
             </h2>
 
             <p
@@ -1079,8 +1048,7 @@ import {
                      text-white/80
                      sm:text-base"
             >
-              Help make useful opportunities easier to
-              discover by adding a resource to Zebron.
+              {{ 'Help make useful opportunities easier to discover by adding a resource to Zebron.' | t }}
             </p>
 
             <div
@@ -1104,7 +1072,7 @@ import {
                        hover:bg-gray-100"
               >
 
-                Add a resource
+                {{ 'Add a resource' | t }}
 
                 <mat-icon
                   aria-hidden="true"
