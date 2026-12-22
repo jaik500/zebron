@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.17
+version: 1.18
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -239,6 +239,13 @@ application: check the page, or turn on phone notifications (each new
 application notifies platform administrators' phones).
 Applicants get a confirmation email, but no email when the status changes
 (not built yet).
+
+**Post a job to Facebook:** on an open job, **⋮ → Post to Facebook** opens
+**Post to Zebron's Facebook Page**: edit the suggested text (English, and
+French for jobs in Cameroon) beside a live **Preview**, then **Post to
+Facebook**. It is published on Zebron's Page straight away, as **Zebron**,
+with the job's link card; no personal profile is shown. It works only on
+zebron.org (setup: knowledge article "Sharing on Facebook").
 
 **Company pages** (`/companies`): each active organization gets a public page
 built from its profile (name, description, website, country, logo,
@@ -568,3 +575,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.15 | 2026-12-22 | Zebron owner | Approved 1.15 ("Where do i approve. if it is here, then I approve!") |
 | 1.16 | 2026-12-22 | Zebron platform team (written with Claude) | §9: Apply on Zebron and Applications. Owner approval needed |
 | 1.17 | 2026-12-22 | Zebron platform team (written with Claude) | §9: no email to Zebron per application. Owner approval needed |
+| 1.18 | 2026-12-22 | Zebron platform team (written with Claude) | §9: Post a job to Facebook from Admin → Jobs. Owner approval needed |
