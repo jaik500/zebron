@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.19
+version: 1.20
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -247,7 +247,25 @@ application to a Zebron job notifies platform administrators' phones; to a
 company's job, that organization's managers and above).
 Applicants get a confirmation email and follow their applications on **My
 applications** (simple status, no email when it changes, except interviews).
-Employee records after hiring: design ZEB-PLT-ARC-004 (Draft).
+**Employee records** (ZEB-PLT-ARC-004): on a **Hired** application,
+**Create employee** opens the employee form filled from the application and
+records the person in the employer's **Employees** list
+(`/companies/{company}/employees`). For an organization's job that is the
+organization. For Zebron's own jobs it is **Zebron (internal)**, and only
+platform administrators can create them. Until it is set up, Create employee
+says "Zebron's own organization (Zebron (internal)) isn't set up yet, so
+hires for Zebron's jobs can't be recorded." To set it up once:
+
+1. Create the organization the normal way: apply as an organization named
+   "Zebron (internal)", then approve and provision it in **Admin →
+   Organization Applications** (the Zebron owner as its owner).
+2. Run `node scripts/set-zebron-employer.mjs <organizationId>` (a dry run),
+   then again with `--apply`. It writes `platformConfig/employer` and refuses
+   an organization that doesn't exist.
+
+Pay and ending employment are for owners and administrators of the employer
+(and platform administrators); managers see and edit the rest. Records are
+kept 5 years after the last day. Documents and onboarding come in phase 2.
 
 **Post a job to Facebook:** on an open job, **⋮ → Post to Facebook** opens
 **Post to Zebron's Facebook Page**: edit the suggested text (English, and
@@ -586,3 +604,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.17 | 2026-12-22 | Zebron platform team (written with Claude) | §9: no email to Zebron per application. Owner approval needed |
 | 1.18 | 2026-12-22 | Zebron platform team (written with Claude) | §9: Post a job to Facebook from Admin → Jobs. Owner approval needed |
 | 1.19 | 2026-12-22 | Zebron platform team (written with Claude) | §9: interviews, organizations' applications, My applications, staff notes kept apart. Owner approval needed |
+| 1.20 | 2026-12-22 | Zebron platform team (written with Claude) | §9: employee records, Create employee, setting up Zebron (internal). Owner approval needed |

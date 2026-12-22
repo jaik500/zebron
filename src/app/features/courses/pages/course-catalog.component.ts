@@ -4,6 +4,7 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 
 import { MatIconModule } from '@angular/material/icon';
 
+import { I18nService } from '../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { AuthService } from '../../../core/services/auth.service';
 import { SeoService } from '../../../core/services/seo.service';
@@ -14,6 +15,7 @@ import { CourseHeaderComponent } from '../components/course-header.component';
 import {
   Course,
   COURSE_COVERS,
+  COURSE_LANGUAGE_NAMES,
   COURSE_LEVEL_LABELS,
   courseContextFromRoute,
   CourseLevel,
@@ -114,7 +116,12 @@ const LEVEL_ORDER: Record<CourseLevel, number> = { beginner: 0, intermediate: 1,
   aria-hidden="true"
 ></span>
                     <div class="min-w-0 flex-1">
-                      <h3 class="text-lg font-semibold text-slate-900">{{ program.name }}</h3>
+                      <h3 class="text-lg font-semibold text-slate-900">
+                        {{ program.name }}
+                        @if (program.language) {
+                          <span class="ml-1 inline-block rounded-full bg-teal-50 px-2 py-0.5 align-middle text-xs font-semibold text-teal-800" [attr.lang]="program.language">{{ languageName(program.language) }}</span>
+                        }
+                      </h3>
                       <p class="text-sm text-slate-500">
                         {{ '{0} courses' | t: [program.courses.length] }} · {{ program.duration }} ·
                         @for (level of program.levels; track level; let last = $last) {
@@ -248,6 +255,7 @@ const LEVEL_ORDER: Record<CourseLevel, number> = { beginner: 0, intermediate: 1,
 export class CourseCatalogComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly auth = inject(AuthService);
+  private readonly i18n = inject(I18nService);
   protected readonly store = inject(CourseStore);
 
   protected readonly context = courseContextFromRoute(this.route);
@@ -331,6 +339,8 @@ export class CourseCatalogComponent {
 
         return {
           name,
+          /** Bilingual programs: the language its courses are written in ('' = not set). */
+          language: items[0]?.course.language ?? '',
           courses: items,
           done: items.filter((item) => item.done).length,
           started: items.some((item) => item.percent > 0),
@@ -341,8 +351,21 @@ export class CourseCatalogComponent {
           cover: COURSE_COVERS[items[0]?.course.cover ?? 'teal'] ?? COURSE_COVERS.teal,
         };
       })
-      .sort((a, b) => a.name.localeCompare(b.name));
+      .sort((a, b) => this.languageRank(a.language) - this.languageRank(b.language) || a.name.localeCompare(b.name));
   });
+
+  /**
+   * Programs in the site's language first (French programs lead when the site is in French), then the others.
+   * A program with no language set is English.
+   */
+  private languageRank(language: string): number {
+    const site = this.i18n.language();
+    return (language || 'en') === site ? (site === 'en' ? 1 : 0) : 2;
+  }
+
+  protected languageName(language: string): string {
+    return COURSE_LANGUAGE_NAMES[language as 'en' | 'fr'] ?? language;
+  }
 
   /** Courses that are not part of a program. */
   protected readonly standalone = computed(() => this.store.catalog().filter((course) => !course.program));

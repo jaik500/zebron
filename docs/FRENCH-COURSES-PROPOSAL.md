@@ -1,7 +1,12 @@
 # Offering Zebron courses in French: proposal
 
-- **Status:** proposal, waiting for the owner's decision. Nothing in this
-  document is built yet.
+- **Status:** proposal, waiting for the owner's decision. Partly built for
+  **seeded** programs (22 December 2026): `language` and `translations` on
+  courses, French twin courses with `translationOf`, a language badge in the
+  catalog and a Lire en français / Read in English link on the course page
+  (option A1; see the article `dev-bilingual-programs`). First program: Sales
+  and Business Development. Authoring in French in the course builder is not
+  built.
 - **Date:** 22 December 2026
 - **Related:** the site itself is now in French (all member, public,
   Learning, Test Center and organization pages; Platform admin is not yet).

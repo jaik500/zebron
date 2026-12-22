@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.6
+version: 1.7
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -260,8 +260,20 @@ et une notification. **Modifier l’entretien** envoie un nouvel e-mail ;
 Les nouvelles candidatures sont signalées sur le téléphone des propriétaires,
 administrateurs et gestionnaires (si les notifications sont activées) ; pas
 d’e-mail. Les changements de statut et les entretiens figurent dans votre
-journal d’audit. Les lettres d’offre et les fiches d’employé ne sont pas
-encore disponibles.
+journal d’audit. Les lettres d’offre ne sont pas encore disponibles.
+
+**Employés** (propriétaires, administrateurs et gestionnaires) : **Gérer les
+offres → Employés** (`/companies/{votre entreprise}/employees`) garde une fiche
+pour votre personnel, vos prestataires, stagiaires et bénévoles. Sur une
+candidature marquée **Embauché**, **Créer l’employé** ouvre la fiche remplie à
+partir de la candidature ; **Ajouter un employé** ajoute quelqu’un à la main.
+Chaque fiche contient le poste, le type, la date de début, les coordonnées, le
+responsable et, pour les propriétaires et administrateurs uniquement, la
+rémunération. Les filtres montrent **Actif**, **Arrive bientôt** et **Terminée**.
+Les propriétaires et administrateurs peuvent **Mettre fin à l’emploi** (dernier
+jour et motif) et **Rétablir l’emploi**. Les fiches sont conservées 5 ans après
+le dernier jour, puis supprimées. Les modifications figurent dans votre journal
+d’audit. Les documents et les listes d’intégration viendront plus tard.
 
 ## 8. Contrat et facturation, et demandes à Zebron
 
@@ -522,3 +534,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.5 | 2026-12-22 | Zebron platform team (rédigé avec Claude) | Intégration : les pages de l’organisation sont en français quand une personne choisit Français ; votre propre contenu reste tel quel. Approbation du propriétaire nécessaire |
 | 1.5 | 2026-12-22 | Zebron owner | Approuvé 1.1 à 1.5 ("approve manuals") |
 | 1.6 | 2026-12-22 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : Recevoir les candidatures sur Zebron, Candidatures et entretiens (gestionnaires compris). Approbation du propriétaire nécessaire |
+| 1.7 | 2026-12-22 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : Employés (fiches d’employé, Créer l’employé sur les candidatures Embauché). Approbation du propriétaire nécessaire |
