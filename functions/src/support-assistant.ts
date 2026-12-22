@@ -17,6 +17,7 @@ import { createHash } from "node:crypto";
 import { DEFAULT_SETTINGS, HelpAssistantSettings, getHelpAssistantSettings } from "./help-assistant-settings";
 import { DirectoryCard, SAFETY_SOURCE, expandQuery, intentBoost, isCrisis, loadDirectory } from "./assistant-directory";
 import { countrySettings } from "./country-profiles";
+import { countryInQuestion, countryWeight } from "./assistant-country";
 import { ZebronSettings, emergencyLine, urgentHelpText } from "./settings-register";
 import { isPlatformAdministrator } from "./platform-admin-authorization";
 import { getAiEngineSettings } from "./ai-engine";
@@ -115,6 +116,8 @@ interface Source {
   /** Resource location id, to favour results in the person's area. */
   locationId?: string | null;
   online?: boolean;
+  /** The country it is for ("US", "CM", "WORLD"; null: everywhere). */
+  country?: string | null;
 }
 
 interface MembershipSummary {
@@ -364,8 +367,11 @@ export const askSupportAssistant = onCall(
     // Results in the person's chosen area (or online) come first when equally relevant.
     // Jobs rank higher for job questions, programs for training questions.
     const wants = intentBoost(question);
+    // The person's country, or the one their question names ("jobs in Douala"),
+    // comes first; other countries' listings rank far lower (assistant-country.ts).
+    const wantedCountry = countryInQuestion(question) ?? (country === "US" || country === "CM" ? country : null);
     const boost = (source: Source) =>
-      (locationId && source.locationId === locationId ? 1.6 : source.online ? 1.1 : 1) * wants(source.kind);
+      (locationId && source.locationId === locationId ? 1.6 : source.online ? 1.1 : 1) * wants(source.kind) * countryWeight(source.country, wantedCountry);
 
     // Someone who may be in danger always gets urgent help first.
     const crisis = isCrisis(question);

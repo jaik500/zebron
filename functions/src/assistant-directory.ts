@@ -2,6 +2,8 @@
 import { DocumentData, QuerySnapshot, getFirestore } from "firebase-admin/firestore";
 import * as logger from "firebase-functions/logger";
 
+import { countryCodeFromText } from "./organization-country";
+
 /**
  * Directory knowledge for the help assistant.
  *
@@ -44,6 +46,8 @@ export interface DirectorySource {
   /** Resource location id, to favour results in the person's area. */
   locationId?: string | null;
   online?: boolean;
+  /** The country it is for: "US", "CM", "WORLD", or null when not tied to one (assistant-country.ts). */
+  country?: string | null;
 }
 
 const CACHE_MS = 5 * 60 * 1000;
@@ -141,6 +145,17 @@ export async function loadDirectory(): Promise<{ sources: DirectorySource[]; loc
       return [item.id, label] as [string, string];
     }),
   );
+  const locationCountry = new Map(
+    locations.docs.map((item) => [item.id, countryCodeFromText(item.data().country)] as [string, string | null]),
+  );
+  // Same rule as the website's resourceCountry(): saved country, else its place's, else the United States.
+  const resourceCountryOf = (data: DocumentData): string => {
+    if (data.country === "WORLD") return "WORLD";
+    const saved = countryCodeFromText(data.country);
+    if (saved === "US" || saved === "CM") return saved;
+    const placeCountry = locationCountry.get(text(data.locationId));
+    return placeCountry === "CM" ? "CM" : "US";
+  };
   const locationAddress = new Map(
     locations.docs.map((item) => {
       const data = item.data();
@@ -168,6 +183,7 @@ export async function loadDirectory(): Promise<{ sources: DirectorySource[]; loc
     const badges = [free ? "Free" : "", data.online ? "Online" : "", data.verified ? "Verified" : ""].filter(Boolean);
 
     sources.push({
+      country: resourceCountryOf(data),
       id: `resource:${item.id}`,
       kind: "resource",
       title: name,
@@ -210,6 +226,7 @@ export async function loadDirectory(): Promise<{ sources: DirectorySource[]; loc
     const locationId = text(listing.locationId) || null;
     const place = locationId ? locationNames.get(locationId) ?? "" : "";
     const programs = Array.isArray(item.data().programs) ? (item.data().programs as DocumentData[]) : [];
+    const schoolCountry = resourceCountryOf(listing);
 
     for (const program of programs) {
       const title = text(program.title, 200);
@@ -222,6 +239,7 @@ export async function loadDirectory(): Promise<{ sources: DirectorySource[]; loc
       const field = FIELD_LABELS[text(program.field)] ?? "";
 
       sources.push({
+        country: schoolCountry,
         id: `program:${item.id}:${text(program.id) || title}`,
         kind: "program",
         title: `${title} (${school})`,
@@ -271,6 +289,8 @@ export async function loadDirectory(): Promise<{ sources: DirectorySource[]; loc
       "";
 
     sources.push({
+      // Same rule as the website's jobCountryCode(): Cameroon, else the United States board.
+      country: countryCodeFromText(data.location?.country) === "CM" ? "CM" : "US",
       id: `job:${item.id}`,
       kind: "job",
       title: `${title} at ${text(data.organizationName, 160) || "an employer"}`,
@@ -329,6 +349,7 @@ export async function loadDirectory(): Promise<{ sources: DirectorySource[]; loc
     const body = text(String(data.content ?? "").replace(/!\[[^\]]*\]\([^)]*\)/g, " ").replace(/[#*`>|]/g, " "), 2500);
 
     sources.push({
+      country: Array.isArray(item.data().countries) && item.data().countries.length === 1 ? text(item.data().countries[0], 5) : null,
       id: `blog:${item.id}`,
       kind: "blog",
       title,
