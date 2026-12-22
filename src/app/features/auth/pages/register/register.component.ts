@@ -3,7 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { Location } from '@angular/common';
-import { Router, RouterLink } from '@angular/router';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
  
 import { AuthService } from '../../../../core/services/auth.service';
 import { I18nService } from '../../../../core/i18n/i18n.service';
@@ -334,7 +334,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
             <!-- Login link -->
             <p class="mt-6 mb-2 text-center text-sm text-gray-600">
               {{ 'Already have an account?' | t }}
-              <a routerLink="/login" class="font-semibold text-navy hover:underline">
+              <a routerLink="/login" [queryParams]="returnParams()" class="font-semibold text-navy hover:underline">
                 {{ 'Sign in' | t }}
               </a>
             </p>
@@ -353,6 +353,19 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 export class RegisterComponent {
   private readonly authService = inject(AuthService);
   private readonly router = inject(Router);
+  private readonly route = inject(ActivatedRoute);
+
+  /** ?returnUrl=/jobs/.../apply: where to go after signing up (paths inside Zebron only, as on the sign-in page). */
+  /** Keeps ?returnUrl when switching between sign-in and sign-up. */
+  protected returnParams(): Record<string, string> {
+    const url = this.returnUrl();
+    return url ? { returnUrl: url } : {};
+  }
+
+  private returnUrl(): string | null {
+    const value = this.route.snapshot.queryParamMap.get('returnUrl') ?? '';
+    return value.startsWith('/') && !value.startsWith('//') && !value.includes('\\') ? value : null;
+  }
   private readonly location = inject(Location);
   private readonly policies = inject(PolicyService);
   private readonly i18n = inject(I18nService);
@@ -435,7 +448,7 @@ export class RegisterComponent {
       });
  
       // New users are regular users, not administrators.
-      await this.router.navigate(['/']);
+      await this.router.navigateByUrl(this.returnUrl() ?? '/');
     } catch (error) {
       console.error('Registration failed:', error);
  

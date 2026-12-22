@@ -4,7 +4,7 @@ Give this file to an AI assistant (or a new developer) at the start of any
 work on Zebron. It explains what Zebron is, how it is built, where things
 live, the rules every change follows, and how we work together.
 
-- **Last updated:** 22 December 2026 (guide edition 355)
+- **Last updated:** 22 December 2026 (guide edition 356)
 - **Also in the Knowledge Center** as "Zebron platform overview for the team" (support and developers), and introduced on the Internal Blog in "How Zebron works: one page for the whole team" (`scripts/seed-blog-zebron-context.mjs`).
 - **Keep it current:** when a change makes anything here wrong (a new
   application, folder, collection, function, rule or way of working), update
@@ -230,7 +230,8 @@ security.
 - Platform: `systemSettings` (public read, platform-admin write),
   `featureConfigurations`, `siteReviews` (home page reviews), `categories`, `locations`, `resources`,
   `resourceTypes`, `resourceReports` (Report a problem; written by functions, platform
-  admins read), `jobs`, `bootcamps`, `taxPayConfigurations`,
+  admins read), `jobs`, `jobApplications` (Apply on Zebron; written by
+  `submitJobApplication`, CVs in Storage `jobApplications/{uid}/{jobId}/`), `bootcamps`, `taxPayConfigurations`,
   `userClaims/{uid}`, `aiUsage`, `aiUsageDaily`, `platformBackups` (Admin → Backups;
   files in Storage under `platform-backups/`; the managed Firestore export in
   the separate bucket `<project>-firestore-exports`, us-central1, because a nam5

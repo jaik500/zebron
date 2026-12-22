@@ -2823,6 +2823,7 @@ export {
   unregisterPushDevice,
 } from "./push-notifications";
 export { expireJobListings, sendJobAlerts } from "./job-board";
+export { submitJobApplication } from "./job-applications";
 export { aiAssist, draftTopicContent } from "./ai-engine";
 export { createDocumentQuiz, gradeDocumentQuiz, cleanUpDocumentQuizzes } from "./document-quiz";
 export { runContentChecksNow, weeklyContentChecks } from "./content-checks";

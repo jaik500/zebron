@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.60
+version: 1.61
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -148,6 +148,13 @@ la **flèche** d’une carte pour l’ouvrir.
   lieu ; filtrez par mode de travail, type de contrat et catégorie. **Apply**
   vous mène au site de l’employeur. Le tableau montre les emplois de votre
   pays.
+- **Postuler sur Zebron :** certaines offres (par exemple celles de Zebron)
+  acceptent les candidatures ici. **Postuler** ouvre une page de candidature :
+  connectez-vous, vérifiez vos coordonnées, ajoutez votre CV (PDF ou Word,
+  5 Mo maximum) et une lettre de motivation (fichier, texte, ou les deux),
+  cochez l’accord et appuyez sur **Envoyer ma candidature**. Vous recevez une
+  confirmation par e-mail, et l’offre affiche ensuite **Vous avez postulé à
+  cette offre**. Une candidature par offre.
 - **Save** enregistre une offre (connecté) ; vos offres sont dans **My jobs**
   (`/jobs/my`).
 - **Alertes** : dans My jobs, **New alert** → mots-clés, région, mode, type →
@@ -726,3 +733,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.59 | 2026-12-22 | Zebron owner | Approuvé 1.44 à 1.59 ("approve manuals") |
 | 1.60 | 2026-12-22 | Zebron platform team (rédigé avec Claude) | §7 : boutons du Marché sur la barre verte, flèches des catégories ; flèches des sujets du blog. Approbation du propriétaire requise |
 | 1.60 | 2026-12-22 | Zebron owner | Approuvé 1.60 ("Where do i approve. if it is here, then I approve!") |
+| 1.61 | 2026-12-22 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : postuler sur Zebron (CV et lettre de motivation). Approbation du propriétaire requise |

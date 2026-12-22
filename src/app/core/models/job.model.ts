@@ -48,6 +48,12 @@ export interface Job {
   tags: string[];
 
   applicationUrl: string;
+  /**
+   * Apply on Zebron: Apply Now opens /jobs/{id}/apply, where signed-in people
+   * send a CV and cover letter (jobApplications, functions/src/job-applications.ts).
+   * applicationUrl stays as the fallback shown in the description.
+   */
+  applyOnZebron?: boolean;
 
   applicationDeadline?: Timestamp | null;
 
@@ -188,3 +194,44 @@ export interface JobSource {
   lastVerifiedAt?: Timestamp | null;
   status: JobSourceStatus;
 }
+
+// ============================================================
+// Apply on Zebron (jobApplications/{jobId}_{uid})
+// ============================================================
+
+export const JOB_APPLICATION_STATUSES = ['new', 'reviewing', 'shortlisted', 'interview', 'offer', 'hired', 'rejected'] as const;
+export type JobApplicationStatus = (typeof JOB_APPLICATION_STATUSES)[number];
+
+export interface JobApplicationFile {
+  path: string;
+  name: string;
+  contentType: string;
+  size: number;
+}
+
+export interface JobApplication {
+  id: string;
+  jobId: string;
+  jobTitle: string;
+  organizationName: string;
+  userId: string;
+  name: string;
+  email: string;
+  phone: string;
+  city: string;
+  coverLetter: string;
+  cv: JobApplicationFile;
+  coverLetterFile: JobApplicationFile | null;
+  status: JobApplicationStatus;
+  notes: string;
+  createdAt?: Timestamp;
+  updatedAt?: Timestamp;
+}
+
+/** PDF and Word, up to 5 MB (keep in step with storage.rules and job-applications-core.ts). */
+export const APPLICATION_FILE_TYPES: Record<string, string> = {
+  pdf: 'application/pdf',
+  docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+  doc: 'application/msword',
+};
+export const MAX_APPLICATION_FILE_BYTES = 5 * 1024 * 1024;

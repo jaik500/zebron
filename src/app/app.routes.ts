@@ -402,6 +402,12 @@ export const routes: Routes = [
         loadComponent: () => import('./features/jobs/pages/my-jobs/my-jobs.component').then((m) => m.MyJobsComponent),
     },
     {
+        // Apply on Zebron: CV and cover letter for jobs with applyOnZebron (signed-in people; the page asks to sign in).
+        path: 'jobs/:id/apply',
+        data: { title: 'Zebron | Apply for a job', header: 'Job board' },
+        loadComponent: () => import('./features/jobs/pages/job-apply/job-apply.component').then((m) => m.JobApplyComponent),
+    },
+    {
         path: 'jobs/:id',
         data: {
             title: 'Zebron | Job detail',
@@ -2012,6 +2018,12 @@ export const routes: Routes = [
             title: 'Admin | Jobs',
         },
         loadComponent: () => import('./features/admin/pages/jobs/job-admin.component').then((m) => m.JobAdminComponent),
+    },
+    {
+        path: 'admin/jobs/applications',
+        canActivate: [adminGuard],
+        data: { title: 'Admin | Job applications' },
+        loadComponent: () => import('./features/admin/pages/jobs/job-applications.component').then((m) => m.JobApplicationsComponent),
     },
     {
         path: 'admin/jobs/new',

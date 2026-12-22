@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.15
+version: 1.16
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -228,6 +228,16 @@ decides the board it shows on. For **Cameroon**, **Pay period** offers
 **Monthly** (chosen for you) and the pay is in FCFA. **⋮ → Job providers**: **Test Connection**
 checks the USAJOBS key; **Sync** imports federal jobs now (it also runs every
 12 hours).
+
+**Apply on Zebron:** tick **Take applications on Zebron** in the job form to
+have **Apply Now** open Zebron's application page (CV and cover letter); the
+outside link becomes optional and may be a web or `mailto:` link.
+Applications are in **⋮ → Applications** (`/admin/jobs/applications`):
+filter by job and status, open the CV and cover letter, set a status (New to
+Hired, or Not selected) and keep staff-only notes. Each application also
+emails contact@zebron.org and notifies platform administrators' phones.
+Applicants get a confirmation email, but no email when the status changes
+(not built yet).
 
 **Company pages** (`/companies`): each active organization gets a public page
 built from its profile (name, description, website, country, logo,
@@ -555,3 +565,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.14 | 2026-12-22 | Zebron owner | Approved 1.12 to 1.14 ("approve manuals") |
 | 1.15 | 2026-12-22 | Zebron platform team (written with Claude) | §14: full database export goes to its own bucket in us-central1; one-time setup and its errors. Owner approval needed |
 | 1.15 | 2026-12-22 | Zebron owner | Approved 1.15 ("Where do i approve. if it is here, then I approve!") |
+| 1.16 | 2026-12-22 | Zebron platform team (written with Claude) | §9: Apply on Zebron and Applications. Owner approval needed |

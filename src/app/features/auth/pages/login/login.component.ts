@@ -246,7 +246,7 @@ const ADMIN_TOAST_ID = 'admin-login-prompt';
             <!-- Register link -->
             <p class="mt-6 text-center text-sm text-gray-600">
               {{ 'Don\\'t have an account?' | t }}
-              <a routerLink="/register" class="font-semibold text-navy hover:underline">
+              <a routerLink="/register" [queryParams]="returnParams()" class="font-semibold text-navy hover:underline">
                 {{ 'Create an account' | t }}
               </a>
             </p>
@@ -314,6 +314,12 @@ export class LoginComponent implements OnDestroy {
    * Where to go after signing in: ?returnUrl=/join/... from pages that
    * need a signed-in user. Only paths inside Zebron are accepted.
    */
+  /** Keeps ?returnUrl when switching between sign-in and sign-up. */
+  protected returnParams(): Record<string, string> {
+    const url = this.returnUrl();
+    return url ? { returnUrl: url } : {};
+  }
+
   private returnUrl(): string | null {
     const value = this.route.snapshot.queryParamMap.get('returnUrl') ?? '';
     return value.startsWith('/') && !value.startsWith('//') && !value.includes('\\') ? value : null;

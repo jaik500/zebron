@@ -158,6 +158,11 @@ const JOBS_PAGE_SIZE = 100;
                 <span>Import jobs (CSV)</span>
               </button>
 
+              <a mat-menu-item routerLink="/admin/jobs/applications" data-testid="admin-job-applications">
+                <mat-icon>assignment_ind</mat-icon>
+                <span>Applications</span>
+              </a>
+
               <a mat-menu-item routerLink="/jobs" target="_blank">
                 <mat-icon>open_in_new</mat-icon>
                 <span>View the job board</span>

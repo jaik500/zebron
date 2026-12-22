@@ -4731,6 +4731,18 @@ service cloud.firestore {
       allow create, update, delete: if isPlatformAdmin();
     }
 
+    // Apply on Zebron: {jobId}_{uid}, written by submitJobApplication.
+    // The applicant and platform admins read; admins change the status
+    // and notes only.
+    match /jobApplications/{applicationId} {
+      allow read: if isPlatformAdmin()
+        || (request.auth != null && (resource == null || resource.data.userId == request.auth.uid));
+      allow update: if isPlatformAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["status", "notes", "updatedAt"])
+        && request.resource.data.status in ["new", "reviewing", "shortlisted", "interview", "offer", "hired", "rejected"]
+        && isText(request.resource.data.notes, 0, 4000);
+    }
+
     // ============================================================
     // BOOTCAMPS
     // ============================================================

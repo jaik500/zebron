@@ -37,6 +37,9 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatCheckboxModule } from '@angular/material/checkbox';
 import { MatIconModule } from '@angular/material/icon';
+/** A web link or an email link (mailto:). */
+const APPLICATION_LINK = /^(https?:\/\/|mailto:).+/i;
+
 @Component({
   selector: 'app-job-form',
 
@@ -373,9 +376,18 @@ import { MatIconModule } from '@angular/material/icon';
                   <h2 class="text-sm font-semibold text-[#032D42]">Application, source and dates</h2>
                 </div>
                 <div class="px-4 py-4 sm:px-5">
+                  <mat-checkbox class="zb-checkbox--top mb-3" formControlName="applyOnZebron" data-testid="job-apply-on-zebron">
+                    <span>
+                      <span class="block text-sm font-medium text-gray-800">Take applications on Zebron</span>
+                      <span class="block text-xs text-gray-500">Apply Now opens a Zebron page where signed-in people send a CV and cover letter. You review them in Admin → Jobs → Applications. The link below becomes optional.</span>
+                    </span>
+                  </mat-checkbox>
                   <mat-form-field appearance="outline" class="zb-field">
-                    <mat-label>Application link</mat-label>
-                    <input matInput id="applicationUrl" type="url" formControlName="applicationUrl" placeholder="https://example.com/apply" />
+                    <mat-label>{{ jobForm.controls.applyOnZebron.value ? 'Application link (optional)' : 'Application link' }}</mat-label>
+                    <input matInput id="applicationUrl" type="url" formControlName="applicationUrl" placeholder="https://example.com/apply or mailto:jobs@example.com" />
+                    @if (jobForm.controls.applicationUrl.invalid) {
+                      <mat-error>Enter a web link (https://…) or an email link (mailto:…).</mat-error>
+                    }
                   </mat-form-field>
 
                   @if (duplicates().length) {
@@ -598,7 +610,9 @@ export class JobFormComponent implements OnInit {
 
     tags: [''],
 
-    applicationUrl: ['', [Validators.required, Validators.pattern(/^https?:\/\/.+/i)]],
+    applicationUrl: ['', [Validators.required, Validators.pattern(APPLICATION_LINK)]],
+
+    applyOnZebron: [false],
 
     applicationDeadline: [''],
 
@@ -625,6 +639,7 @@ export class JobFormComponent implements OnInit {
     const id = this.embedded() ? this.editJobId() : this.route.snapshot.paramMap.get('id');
 
     this.watchDuplicateLinks();
+    this.watchApplyOnZebron();
     this.watchClosingDate();
 
     if (!id) {
@@ -708,6 +723,17 @@ export class JobFormComponent implements OnInit {
     };
     update();
     this.jobForm.valueChanges.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(update);
+  }
+
+  /** With Apply on Zebron the outside link is optional. */
+  private watchApplyOnZebron(): void {
+    const link = this.jobForm.controls.applicationUrl;
+    const apply = (onZebron: boolean) => {
+      link.setValidators(onZebron ? [Validators.pattern(APPLICATION_LINK)] : [Validators.required, Validators.pattern(APPLICATION_LINK)]);
+      link.updateValueAndValidity({ emitEvent: false });
+    };
+    apply(this.jobForm.controls.applyOnZebron.value);
+    this.jobForm.controls.applyOnZebron.valueChanges.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(apply);
   }
 
   /** Warns when the application link is already used by another job. */
@@ -809,6 +835,8 @@ export class JobFormComponent implements OnInit {
         status: job.status ?? 'draft',
 
         featured: job.featured ?? false,
+
+        applyOnZebron: job.applyOnZebron === true,
       });
 
       /*
@@ -1112,6 +1140,8 @@ export class JobFormComponent implements OnInit {
           status: formValue.status as JobStatus,
 
           featured: formValue.featured,
+
+          applyOnZebron: formValue.applyOnZebron || undefined,
         };
 
         /*
@@ -1212,6 +1242,8 @@ const organization =
         status: formValue.status as JobStatus,
 
         featured: formValue.featured,
+
+        applyOnZebron: formValue.applyOnZebron || undefined,
 
         createdBy: firebaseUser.uid,
       };

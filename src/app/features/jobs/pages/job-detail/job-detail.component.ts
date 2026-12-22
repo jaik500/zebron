@@ -55,7 +55,15 @@ import { CourseService } from '../../../courses/course.service';
             <div class="ml-auto flex shrink-0 items-center gap-1">
               <app-share-menu variant="icon-light" [label]="'Share' | t" [url]="'/jobs/' + barJob.id" [title]="barJob.title" />
               <app-save-job-button [job]="barJob" [iconOnly]="true" [onDark]="true" />
-              @if (barJob.applicationUrl) {
+              @if (barJob.applyOnZebron) {
+                <a
+                  [routerLink]="['/jobs', barJob.id, 'apply']"
+                  data-testid="job-apply-bar"
+                  class="inline-flex h-9 items-center gap-1 rounded-lg bg-white px-3 text-sm font-semibold text-brand shadow-sm hover:bg-gray-100"
+                >
+                  {{ 'Apply' | t }}
+                </a>
+              } @else if (barJob.applicationUrl) {
                 <a
                   [href]="barJob.applicationUrl"
                   target="_blank"
@@ -525,12 +533,22 @@ import { CourseService } from '../../../courses/course.service';
                          leading-6
                          text-gray-500"
                 >
-                  {{ 'Review the requirements and submit your application through the employer.' | t }}
+                  {{ (currentJob.applyOnZebron
+                    ? 'Apply right here on Zebron: send your CV and a cover letter in a few minutes.'
+                    : 'Review the requirements and submit your application through the employer.') | t }}
                 </p>
 
                 <!-- Apply (two thirds) and Save (one third) on one line. -->
                 <div class="mt-5 grid grid-cols-3 items-start gap-3">
-                  @if (currentJob.applicationUrl) {
+                  @if (currentJob.applyOnZebron) {
+                    <a
+                      [routerLink]="['/jobs', currentJob.id, 'apply']"
+                      data-testid="job-apply"
+                      class="col-span-2 flex h-11 items-center justify-center whitespace-nowrap rounded-lg bg-brand px-3 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-dark"
+                    >
+                      {{ 'Apply Now →' | t }}
+                    </a>
+                  } @else if (currentJob.applicationUrl) {
                     <a
                       [href]="currentJob.applicationUrl"
                       target="_blank"
@@ -977,7 +995,8 @@ export class JobDetailComponent implements OnInit {
         name: job.organizationName,
       },
       url: `https://zebron.org/jobs/${encodeURIComponent(job.id ?? '')}`,
-      directApply: false,
+      // Apply on Zebron jobs are applied for on this site.
+      directApply: job.applyOnZebron === true,
     };
 
     if (expires) {

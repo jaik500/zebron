@@ -362,6 +362,7 @@ function compactJob(id: string, data: Record<string, unknown>) {
       applicationUrl: data['applicationUrl'] ?? '',
       sourceName: data['sourceName'] ?? undefined,
       jobOrigin: data['jobOrigin'] ?? undefined,
+      applyOnZebron: data['applyOnZebron'] === true ? true : undefined,
       status: data['status'] ?? 'draft',
       closedReason: data['closedReason'] ?? undefined,
       featured: data['featured'] === true,

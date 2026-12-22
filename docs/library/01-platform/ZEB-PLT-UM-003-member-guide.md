@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.60
+version: 1.61
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -136,6 +136,12 @@ card to open it.
 - **zebron.org/jobs**: search by title, skill or employer, and by place; filter
   by work arrangement, job type and category. **Apply** takes you to the
   employer's site. The board shows the jobs in your country.
+- **Apply on Zebron:** some jobs (for example Zebron's own) take applications
+  here. **Apply Now** opens an application page: sign in, check your details,
+  add your CV (PDF or Word, up to 5 MB) and a cover letter (a file, written,
+  or both), tick the agreement and press **Send application**. You get a
+  confirmation email, and the job's Apply Now then shows **You applied for
+  this job**. One application per job.
 - **Save** a job (signed in); saved jobs are on **My jobs** (`/jobs/my`).
 - **Job alerts**: on My jobs, **New alert** → keywords, state, arrangement, type
   → **Create alert**. Up to 5 alerts, emailed once a day.
@@ -656,3 +662,4 @@ ticket at `/support`.
 | 1.59 | 2026-12-22 | Zebron owner | Approved 1.44 to 1.59 ("approve manuals") |
 | 1.60 | 2026-12-22 | Zebron platform team (written with Claude) | §7: Market buttons on the green bar, category arrows; blog topic arrows. Owner approval needed |
 | 1.60 | 2026-12-22 | Zebron owner | Approved 1.60 ("Where do i approve. if it is here, then I approve!") |
+| 1.61 | 2026-12-22 | Zebron platform team (written with Claude) | §7: Apply on Zebron (CV and cover letter). Owner approval needed |

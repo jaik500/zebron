@@ -317,6 +317,23 @@ service firebase.storage {
     }
 
     // ------------------------------------------------------------
+    // JOB APPLICATIONS (Apply on Zebron)
+    // ------------------------------------------------------------
+    // CV and cover letter for one job: the applicant uploads into their
+    // own folder (PDF or Word, up to 5 MB; keep in step with
+    // functions/src/job-applications-core.ts); they and platform
+    // administrators open them. Never overwritten in place.
+    match /jobApplications/{userId}/{jobId}/{fileName} {
+      allow read: if signedIn() && (request.auth.uid == userId || isPlatformAdmin());
+      allow create: if signedIn()
+        && request.auth.uid == userId
+        && request.resource.size > 0
+        && request.resource.size <= 5 * 1024 * 1024
+        && request.resource.contentType.matches('application/pdf|application/vnd[.]openxmlformats-officedocument[.]wordprocessingml[.]document|application/msword');
+      allow delete: if signedIn() && request.auth.uid == userId;
+    }
+
+    // ------------------------------------------------------------
     // ORGANIZATION LOGO
     // ------------------------------------------------------------
     // Shown on the organization dashboard. Members can see it; owners,
