@@ -1,4 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, untracked } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { map } from 'rxjs';
 import { ShareMenuComponent } from '../../../shared/components/share-menu/share-menu.component';
 import { NgClass } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
@@ -73,6 +75,18 @@ import { CourseStore } from '../course.store';
                   {{ course.topic }}{{ course.topic && course.providerName ? ' · ' : '' }}{{ course.providerName }}
                 </p>
                 <h1 class="mt-1 break-words text-2xl font-bold leading-tight text-slate-900 sm:text-3xl">{{ course.title }}</h1>
+                @if (otherLanguage(); as other) {
+                  <!-- Bilingual courses: the same course in the other language (its own progress). -->
+                  <a
+                    [routerLink]="context.basePath + '/' + other.id"
+                    class="mt-2 inline-flex items-center gap-1 rounded-full border border-teal-200 bg-teal-50 px-3 py-1 text-sm font-semibold text-teal-800 hover:bg-teal-100"
+                    [attr.lang]="other.language"
+                    [title]="'Progress is kept separately for each language' | t"
+                  >
+                    <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">translate</mat-icon>
+                    {{ other.label }}
+                  </a>
+                }
                 @if (course.summary) {
                   <p class="mt-2 text-base text-slate-600">{{ course.summary }}</p>
                 }
@@ -300,10 +314,13 @@ export class CoursePageComponent {
   protected readonly store = inject(CourseStore);
 
   protected readonly context = courseContextFromRoute(this.route);
-  private readonly courseId = this.route.snapshot.paramMap.get('courseId') ?? '';
+  /** A signal: the page stays open when the learner switches to the course in the other language. */
+  private readonly courseId = toSignal(this.route.paramMap.pipe(map((params) => params.get('courseId') ?? '')), {
+    initialValue: this.route.snapshot.paramMap.get('courseId') ?? '',
+  });
 
   protected readonly signedIn = computed(() => this.auth.firebaseUser() !== null);
-  protected readonly coursePath = computed(() => `${this.context.basePath}/${this.store.course()?.id ?? this.courseId}`);
+  protected readonly coursePath = computed(() => `${this.context.basePath}/${this.store.course()?.id ?? this.courseId()}`);
   protected readonly progress = computed(() => this.store.courseProgress());
   protected readonly doneCount = computed(() => this.store.completedIds().size);
   /** Every lesson done. */
@@ -314,6 +331,15 @@ export class CoursePageComponent {
   protected readonly completed = computed(() => isCourseComplete(this.progress(), this.store.courseExam()));
   protected readonly certificate = computed(() => hasCertificate(this.progress(), this.store.courseExam()));
   protected readonly cover = computed(() => COURSE_COVERS[this.store.course()?.cover ?? 'teal']);
+  /** "Lire en français" / "Read in English" when the course has a copy in the other language. */
+  protected readonly otherLanguage = computed(() => {
+    const course = this.store.course();
+    const fr = course?.translations?.fr;
+    const en = course?.translations?.en;
+    if (course?.language !== 'fr' && fr) return { id: fr, language: 'fr', label: 'Lire en français' };
+    if (course?.language === 'fr' && en) return { id: en, language: 'en', label: 'Read in English' };
+    return null;
+  });
   protected readonly levelLabel = computed(() => COURSE_LEVEL_LABELS[this.store.course()?.level ?? 'all']);
   protected readonly duration = computed(() => formatMinutes(this.store.course()?.estimatedMinutes ?? 0));
   protected readonly checkCount = computed(() => this.store.outline().filter((lesson) => lesson.hasCheck).length);
@@ -367,7 +393,10 @@ export class CoursePageComponent {
 
   constructor() {
     this.store.setContext(this.context);
-    void this.store.openCourse(this.courseId);
+    effect(() => {
+      const courseId = this.courseId();
+      untracked(() => void this.store.openCourse(courseId));
+    });
 
     effect(() => {
       this.auth.firebaseUser();

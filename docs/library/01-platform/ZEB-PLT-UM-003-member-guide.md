@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.62
+version: 1.63
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -56,7 +56,7 @@ administrator manual). The French version of this guide is
   French: menus, buttons, forms, messages, page titles, and the public,
   member, Learning, Test Center and organization pages. What people write
   (posts, messages, job ads, listings) stays as written, and **course lessons
-  are in English** for now. A page can show English for a moment while the
+  are in English**, except programs offered in both languages (see §8). A page can show English for a moment while the
   French loads.
 - **In Cameroon?** **zebron.org/cm** is Zebron's home page for Cameroon, in
   French. **Explore** lists everything Zebron offers in Cameroon (business
@@ -297,6 +297,13 @@ price range, **Brand new** or **Used**, and **Delivery possible**.
   **Assigned to you**.
 - Highlight text, add notes and bookmarks in lessons; **Review with flashcards**
   on a course page.
+- Some programs (for example **Sales and Business Development**) come in
+  English and French. In Courses each shows a language badge (**English** or
+  **Français**); on a course page press **Lire en français** or **Read in
+  English**. Progress is kept separately for each language.
+- **Scenario questions** give a short situation and ask what to do. Read the
+  whole situation, find the goal, list the constraints (budget, time, rules),
+  eliminate, then choose the best answer.
 - Certificates: **Print or save as PDF**, **Add to LinkedIn**. Anyone can check
   a certificate code at `/verify`.
 
@@ -672,3 +679,4 @@ ticket at `/support`.
 | 1.60 | 2026-12-22 | Zebron owner | Approved 1.60 ("Where do i approve. if it is here, then I approve!") |
 | 1.61 | 2026-12-22 | Zebron platform team (written with Claude) | §7: Apply on Zebron (CV and cover letter). Owner approval needed |
 | 1.62 | 2026-12-22 | Zebron platform team (written with Claude) | §7: My applications (statuses, interviews, Add to calendar). Owner approval needed |
+| 1.63 | 2026-12-22 | Zebron platform team (written with Claude) | §3, §8: courses in English or French (language badge, Lire en français / Read in English), scenario questions. Owner approval needed |

@@ -4,7 +4,7 @@ Give this file to an AI assistant (or a new developer) at the start of any
 work on Zebron. It explains what Zebron is, how it is built, where things
 live, the rules every change follows, and how we work together.
 
-- **Last updated:** 22 December 2026 (guide edition 364)
+- **Last updated:** 22 December 2026 (guide edition 365)
 - **Also in the Knowledge Center** as "Zebron platform overview for the team" (support and developers), and introduced on the Internal Blog in "How Zebron works: one page for the whole team" (`scripts/seed-blog-zebron-context.mjs`).
 - **Keep it current:** when a change makes anything here wrong (a new
   application, folder, collection, function, rule or way of working), update
@@ -462,8 +462,12 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
   French lives in `core/i18n/fr`. Missing French falls back to English.
   Every page but Platform admin (/admin) is translated. `node
   scripts/i18n-untranslated.mjs` lists untranslated text;
-  `tests/unit/i18n-coverage.test.ts` stops new gaps. Courses have no
-  language yet: `docs/FRENCH-COURSES-PROPOSAL.md`. Article `dev-adding-french`.
+  `tests/unit/i18n-coverage.test.ts` stops new gaps. Seeded programs
+  can be bilingual: French twin courses (`language`, `translations`,
+  `translationOf`), a language badge in the catalog and a Lire en français /
+  Read in English link (article `dev-bilingual-programs`; first one
+  `scripts/seed-sales-bd-program.mjs`). Course authoring has no language yet:
+  `docs/FRENCH-COURSES-PROPOSAL.md`. Article `dev-adding-french`.
 - **Dashboards:** shared dashboard engine in `shared/dashboards`.
 
 ## 9. Conventions

@@ -1,7 +1,8 @@
-import { check, mc, ms, num, ord, text, tf, tip } from "../lib/program-helpers.mjs";
-import { balance } from "./balance.mjs";
+import { check, forLanguage, mc, ms, num, ord, text, tip } from "../../lib/program-helpers.mjs";
 
-export default balance({
+const { tf, scenarioCheck, scn } = forLanguage("en");
+
+export default {
   order: 7,
   id: "marketing-social-media-whatsapp",
   title: "Social Media and WhatsApp Business Marketing",
@@ -61,6 +62,7 @@ export default balance({
             `),
             tip("Two platforms done well beat five done badly. Add a platform only when you can post and reply there consistently."),
             check("A company selling accounting software to businesses in Douala should give priority to…", ["LinkedIn and WhatsApp follow-up", "Only TikTok dances", "No social media", "Billboards only"], 0, "LinkedIn reaches professionals; WhatsApp continues the conversation."),
+            scenarioCheck("You sell accounting software to SMEs and have time for only two platforms.", "Which pair is best?", ["TikTok and Snapchat","LinkedIn and WhatsApp Business","Instagram and TikTok","None"], 1, "Professionals are on LinkedIn; WhatsApp continues the conversation."),
           ],
         },
         {
@@ -93,6 +95,7 @@ export default balance({
             `),
             tip("Film vertically, in good light, with clear sound. A phone is enough."),
             check("A post reached 2,000 people and got 80 reactions, 15 comments and 5 shares. What is its engagement rate?", ["2%", "5%", "10%", "50%"], 1, "(80 + 15 + 5) ÷ 2,000 × 100 = 5%."),
+            scenarioCheck("Your TikTok videos start with 8 seconds of logo animation. Views drop after 2 seconds.", "What is the best fix?", ["Make the logo longer","Start with the hook: the product in use or the problem it solves","Post less often","Remove captions"], 1, "The first seconds decide whether people keep watching."),
           ],
         },
       ],
@@ -127,6 +130,7 @@ export default balance({
             `),
             tip("Put your WhatsApp link (wa.me/237…) on every post, flyer, receipt and the shop door."),
             check("Who receives your WhatsApp broadcast messages?", ["Everyone with a phone in Cameroon", "Contacts on the list who have saved your number", "Only your groups", "Anyone who searches your name"], 1, "Broadcasts reach list members who have saved your number."),
+            scenarioCheck("Customers keep asking the same three questions on WhatsApp: price, delivery fee and payment number. Replies take hours.", "What is the best fix?", ["Stop answering","Set up quick replies, a catalogue and labels","Use a personal account","Answer once a day"], 1, "WhatsApp Business tools speed up replies."),
           ],
         },
         {
@@ -153,6 +157,7 @@ export default balance({
             `),
             tip("Reply speed sells. A customer who waits two hours has often already bought elsewhere."),
             check("400 chats produced 120 confirmed orders. What is the chat-to-order conversion rate?", ["12%", "30%", "40%", "83%"], 1, "120 ÷ 400 = 30%."),
+            scenarioCheck("Your funnel: 500 chats, 100 orders, 90 paid.", "Where should you work first?", ["Payment","The conversation: answers, prices and trust signals between chat and order","Delivery","Nothing"], 1, "Chat-to-order is 20%, the weakest step; order-to-payment is 90%."),
           ],
         },
       ],
@@ -189,6 +194,7 @@ export default balance({
             `),
             tip("Prepare a short crisis plan before you need it: who decides, who replies, and a holding message ready to adapt."),
             check("A video showing a problem with your product is spreading. What should you do first?", ["Delete all comments", "Acknowledge quickly that you have seen it and are checking the facts", "Wait a week", "Attack the person who posted it"], 1, "A fast, calm acknowledgement limits damage while you get the facts."),
+            scenarioCheck("A fake page using your logo asks customers to pay to a different MoMo number.", "What is the best response?", ["Ignore it","Report it, and post your only official pages and payment numbers","Pay the fake page","Delete your page"], 1, "Report and warn customers."),
           ],
         },
         {
@@ -215,6 +221,7 @@ export default balance({
             `),
             tip("Start with a small paid test with two or three micro-influencers, then scale those that bring sales."),
             check("How can you measure sales from a specific influencer?", ["Count their followers", "Give them a unique promo code or link", "Ask them how they feel", "Count your own posts"], 1, "Unique codes or links attribute sales."),
+            scenarioCheck("Two influencers: A has 300,000 followers in Europe with emoji-only comments; B has 15,000 followers in Douala with real discussions. You sell in Douala.", "Which is the best choice?", ["A","B, with a unique code to measure sales","Neither ever","Both without measuring"], 1, "Audience fit and real engagement beat raw follower counts."),
           ],
         },
       ],
@@ -246,5 +253,10 @@ export default balance({
     tf("community", "medium", "Paid influencer posts should be clearly shown as paid partnerships.", true, "Disclosure is honest and expected by platforms."),
     mc("community", "hard", "An influencer has 200,000 followers but almost every comment is the same emoji from accounts with no photos. What does this suggest?", ["Excellent engagement", "Possibly fake or low-quality engagement", "A perfect partner", "Nothing"], 1, "Real engagement includes genuine comments from real accounts."),
     mc("community", "medium", "When you reply to a customer in your Facebook comments, which language should you use?", ["Always French", "Always English", "The language the customer used", "Pidgin only"], 2, "Answer people in their language."),
+    scn("platforms", "hard", "A post reached 5,000 people and got 200 reactions, 40 comments and 10 shares. Another reached 2,000 people with 150 reactions, 40 comments and 10 shares.", "Which has the better engagement rate?", ["The first (5%)","The second (10%)","Both are equal","Neither"], 1, "First: 250 ÷ 5,000 = 5%. Second: 200 ÷ 2,000 = 10%."),
+    scn("whatsapp", "hard", "You want to send a promotion by WhatsApp broadcast, but many customers never saved your number.", "What is the best approach?", ["Buy a list of numbers","Ask customers to save your number and opt in, and use Status and your catalogue meanwhile","Add everyone to a large group without asking","Send from many personal accounts"], 1, "Broadcasts reach people who saved your number; build an opt-in list."),
+    scn("whatsapp", "medium", "Customers often dispute what they ordered.", "What is the best habit?", ["Rely on memory","Send an order confirmation with items, total, delivery fee, address or landmark and time","Stop taking WhatsApp orders","Ask for payment by cheque"], 1, "A written confirmation prevents disputes."),
+    scn("community", "hard", "A video of a customer finding a hair in your food is spreading.", "What is the best first public response?", ["Delete all comments","Quickly acknowledge you have seen it, apologise, say you are checking and invite the customer to message you","Say it's fake","Stay silent for a week"], 1, "Act fast, honestly and move details to private."),
+    scn("community", "medium", "An influencer agrees to promote your cosmetics. She suggests saying they \"cure acne in 3 days\".", "What should you do?", ["Accept: it sells","Refuse false claims, agree honest messages and mark the post as a paid partnership","Ask her to hide that it is paid","Say nothing"], 1, "No false claims; disclose paid partnerships."),
   ],
-});
+};

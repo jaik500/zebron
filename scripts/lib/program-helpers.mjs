@@ -115,3 +115,66 @@ function dedent(value) {
   const indent = Math.min(...lines.filter((line) => line.trim()).map((line) => line.match(/^ */)[0].length));
   return lines.map((line) => line.slice(indent)).join("\n").trim();
 }
+
+// ------------------------------------------------------------------
+// Bilingual programs and scenario questions (Sales and BD, Marketing, …)
+// ------------------------------------------------------------------
+
+/**
+ * Builders in one language ("en" or "fr") for bilingual programs, where a
+ * program's French course files mirror its English ones (see
+ * seedProgram's translations option in seed-program.mjs).
+ *
+ * - tf: true / false with "Vrai" / "Faux" in French.
+ * - scenarioCheck: a scenario Quick Check in a lesson. Quick Checks also
+ *   become the course's flashcards, so these are the scenario cards.
+ * - scn: a scenario question for the Test Center bank (multiple choice;
+ *   tagged "scenario" by the seed engine).
+ * - scnMs: a scenario question with several right answers.
+ * - exercise: the real-problem exercise that ends a module (diagnose,
+ *   plan, act, measure).
+ *
+ * Scenario text is one paragraph: the course and Test Center pages show
+ * the question as a single heading.
+ */
+export function forLanguage(language) {
+  const fr = language === "fr";
+  const label = fr ? "Situation :" : "Scenario:";
+  const scenarioText = (situation, ask) => `${label} ${situation.trim()} ${ask.trim()}`;
+  return {
+    tf: (topic, difficulty, statement, answer, explanation, hint = null) => ({
+      ...tf(topic, difficulty, statement, answer, explanation, hint),
+      options: [
+        { id: "true", text: fr ? "Vrai" : "True" },
+        { id: "false", text: fr ? "Faux" : "False" },
+      ],
+    }),
+    scenarioCheck: (situation, ask, options, answer, explanation) => check(scenarioText(situation, ask), options, answer, explanation),
+    scn: (topic, difficulty, situation, ask, options, answer, explanation, hint = null) => ({
+      ...mc(topic, difficulty, scenarioText(situation, ask), options, answer, explanation, hint),
+      scenario: true,
+    }),
+    scnMs: (topic, difficulty, situation, ask, options, answers, explanation, hint = null) => ({
+      ...ms(topic, difficulty, scenarioText(situation, ask), options, answers, explanation, hint),
+      scenario: true,
+    }),
+    exercise: ({ title, situation, diagnose, plan, act, measure }) => {
+      const h = fr
+        ? { head: "Exercice sur un problème réel", s: "La situation", d: "1. Diagnostiquer", p: "2. Planifier", a: "3. Agir", m: "4. Mesurer", note: "Faites-le pour votre propre activité ou celle d'une personne que vous connaissez. Notez vos réponses : elles vous serviront dans les modules suivants." }
+        : { head: "Real-problem exercise", s: "The situation", d: "1. Diagnose", p: "2. Plan", a: "3. Act", m: "4. Measure", note: "Do it for your own business or one you know. Write your answers down: you will use them in later modules." };
+      const list = (items) => items.map((item) => `- ${item}`).join("\n");
+      return {
+        type: "text",
+        text: [
+          `## ${h.head}: ${title}`.replace(": ", fr ? " : " : ": "),
+          `**${h.s}.** ${dedent(situation)}`,
+          `### ${h.d}\n\n${list(diagnose)}`,
+          `### ${h.p}\n\n${list(plan)}`,
+          `### ${h.a}\n\n${list(act)}`,
+          `### ${h.m}\n\n${list(measure)}`,
+          `> ${h.note}`,
+        ].join("\n\n"),
+      };
+    },
+  };
+}

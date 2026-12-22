@@ -1,7 +1,8 @@
-import { check, mc, ms, num, ord, text, tf, tip } from "../lib/program-helpers.mjs";
-import { balance } from "./balance.mjs";
+import { check, forLanguage, mc, ms, num, ord, text, tip } from "../../lib/program-helpers.mjs";
 
-export default balance({
+const { tf, scenarioCheck, scn } = forLanguage("en");
+
+export default {
   order: 4,
   id: "marketing-pricing-distribution",
   title: "Pricing in FCFA and Distribution",
@@ -61,6 +62,7 @@ export default balance({
             `),
             tip("Write every cost down for one full month before setting final prices. Small costs (transport, airtime, bags) add up."),
             check("A product costs 2,000 FCFA and sells for 2,500 FCFA. What is the margin?", ["25%", "20%", "50%", "500%"], 1, "Margin = 500 ÷ 2,500 = 20%. (The markup is 25%.)"),
+            scenarioCheck("A tailor prices dresses at 9,000 FCFA because material costs 6,000 FCFA. At month's end he has no profit.", "What did he most likely forget?", ["Nothing","Fixed costs such as rent, the assistant and electricity","The colour of the fabric","Customers' names"], 1, "Unit cost includes a share of fixed costs."),
           ],
         },
         {
@@ -87,6 +89,7 @@ export default balance({
             `),
             tip("Before any discount, calculate how many extra sales you need just to stay where you are."),
             check("Fixed costs are 100,000 FCFA a month, price 2,000 FCFA, variable cost 1,500 FCFA. What is the break-even point?", ["50 units", "200 units", "67 units", "500 units"], 1, "100,000 ÷ (2,000 − 1,500) = 200 units."),
+            scenarioCheck("Fixed costs are 200,000 FCFA a month, price 5,000 FCFA, variable cost 3,000 FCFA. You can make at most 80 units a month.", "What is the best conclusion?", ["The plan works","Break-even is 100 units, above your capacity: change price, costs or capacity","Break-even is 40 units","Profit is guaranteed"], 1, "200,000 ÷ 2,000 = 100 units, more than you can make."),
           ],
         },
       ],
@@ -120,6 +123,7 @@ export default balance({
             `),
             tip("If customers never negotiate and always say yes immediately, your price may be too low."),
             check("A new mobile data app starts with very low prices to win many users quickly. Which strategy is this?", ["Skimming", "Penetration pricing", "Cost-plus", "Premium pricing"], 1, "Starting low to grow fast is penetration pricing."),
+            scenarioCheck("Your delivery is the fastest in town and customers love it. Competitors charge 1,000 FCFA; you charge 1,000 FCFA too.", "What is the best pricing approach?", ["Cut to 700 FCFA","Value-based: test a slightly higher price for guaranteed speed","Copy whatever rivals do","Make it free"], 1, "A real point of difference supports value-based pricing."),
           ],
         },
         {
@@ -147,6 +151,7 @@ export default balance({
             `),
             tip("Instead of cutting price, add value: free delivery in your zone, a small gift, a longer guarantee."),
             check("Which makes an instalment plan trustworthy?", ["Not mentioning the total price", "Clear written total, payment dates and late-payment rules", "Changing the amount each month without notice", "Only explaining it after the first payment"], 1, "Clear, written terms build trust."),
+            scenarioCheck("Parents can't pay 90,000 FCFA in one go for a training course in September.", "What is the best offer?", ["A permanent 50% discount","Three written instalments of 30,000 FCFA by MoMo or Orange Money, with clear dates","Payment only in cash at once","No offer"], 1, "Instalments open the market while keeping the price."),
           ],
         },
       ],
@@ -182,6 +187,7 @@ export default balance({
             `),
             tip("Small traders often decide what to stock based on credit terms and how fast a product sells, not on advertising."),
             check("Selling airtime in as many kiosks and shops as possible is…", ["Exclusive distribution", "Selective distribution", "Intensive distribution", "Direct distribution"], 2, "Wide availability everywhere is intensive distribution."),
+            scenarioCheck("You want your juice in many small shops in Bafoussam, but you can't visit them all.", "What is the best channel choice?", ["Only sell from your Douala kitchen","Work with a local distributor under a written agreement","Exclusive distribution in one shop","Stop selling there"], 1, "An intermediary adds reach you cannot build alone."),
           ],
         },
         {
@@ -209,6 +215,7 @@ export default balance({
             `),
             tip("Track your refusal rate (orders refused at the door). If it is high, improve order confirmation or ask for deposits."),
             check("What reduces refused payment-on-delivery orders?", ["Sending orders without confirming them", "Confirming each order by call or WhatsApp before dispatch", "Raising delivery fees without notice", "Using a different courier every day"], 1, "Confirmation filters out fake or hesitant orders."),
+            scenarioCheck("30% of your payment-on-delivery orders are refused at the door.", "What is the best change?", ["Stop delivering","Confirm every order by call or WhatsApp, and ask a small deposit for far zones","Double prices","Change courier daily"], 1, "Confirmation and deposits cut refusals."),
           ],
         },
       ],
@@ -240,5 +247,10 @@ export default balance({
     mc("distribution", "medium", "For a distant or custom order with payment on delivery, which reduces the seller's risk?", ["Asking for a small mobile money deposit", "Sending without any contact", "Doubling the price", "Refusing all orders"], 0, "A deposit shows commitment and covers part of the cost."),
     tf("distribution", "medium", "Recording each delivery's courier, time, amount and payment reference helps prevent losses and disputes.", true, "Records make problems traceable."),
     mc("distribution", "hard", "Many orders are refused at the door. What should you check first?", ["Whether orders are confirmed before dispatch", "The colour of the logo", "The courier's age", "The number of followers"], 0, "Weak confirmation is the usual cause of refusals."),
+    scn("costs", "hard", "A promotion cuts your price from 2,000 to 1,800 FCFA. Variable cost is 1,200 FCFA. Before, you sold 300 units.", "How many must you sell to earn the same total contribution?", ["300","400","360","450"], 1, "Before: 300 × 800 = 240,000. After: 600 per unit, so 240,000 ÷ 600 = 400 units."),
+    scn("strategies", "hard", "A new data-saving app enters a market of price-sensitive students, and costs fall as users grow.", "Which launch price strategy fits best?", ["Skimming","Penetration pricing","Premium pricing","No price"], 1, "Price-sensitive buyers and falling costs favour penetration."),
+    scn("strategies", "medium", "Your shop has had \"-50%\" signs all year. Customers now refuse to pay full price.", "What happened?", ["Customers became richer","Constant discounts taught customers to wait and damaged the brand","Prices are too low","Nothing"], 1, "Discounts need a purpose and a deadline."),
+    scn("distribution", "hard", "You sell motorbikes and want strong after-sales service in each town.", "Which distribution intensity fits best?", ["Intensive: every kiosk","Exclusive or selective dealers who can provide service","Street sellers","Online only"], 1, "Complex products need chosen dealers able to give service."),
+    scn("distribution", "medium", "A courier shows a customer's MoMo screenshot and wants to hand over a 60,000 FCFA order.", "What should he do?", ["Hand it over","Wait until the payment shows in the business account","Take cash instead and keep it","Cancel the order"], 1, "Screenshots can be faked; check the account."),
   ],
-});
+};

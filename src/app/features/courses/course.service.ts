@@ -116,7 +116,25 @@ export class CourseService {
       publishedAt: (data['publishedAt'] as Timestamp | null) ?? null,
       updatedAt: (data['updatedAt'] as Timestamp | null) ?? null,
       review: this.toReview(data['review']),
+      language: text(data['language']) === 'fr' ? 'fr' : text(data['language']) === 'en' ? 'en' : '',
+      translations: this.toTranslations(data['translations']),
     };
+  }
+
+  /** { en?: courseId, fr?: courseId }: the same course in another language. */
+  private toTranslations(value: unknown): Course['translations'] {
+    if (!value || typeof value !== 'object') {
+      return {};
+    }
+    const map = value as Record<string, unknown>;
+    const result: Course['translations'] = {};
+    for (const language of ['en', 'fr'] as const) {
+      const id = text(map[language]).trim();
+      if (/^[A-Za-z0-9_-]{1,120}$/.test(id)) {
+        result[language] = id;
+      }
+    }
+    return result;
   }
 
   private toReview(value: unknown): Course['review'] {
