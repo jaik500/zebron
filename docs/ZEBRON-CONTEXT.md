@@ -4,7 +4,7 @@ Give this file to an AI assistant (or a new developer) at the start of any
 work on Zebron. It explains what Zebron is, how it is built, where things
 live, the rules every change follows, and how we work together.
 
-- **Last updated:** 22 December 2026 (guide edition 353)
+- **Last updated:** 22 December 2026 (guide edition 354)
 - **Also in the Knowledge Center** as "Zebron platform overview for the team" (support and developers), and introduced on the Internal Blog in "How Zebron works: one page for the whole team" (`scripts/seed-blog-zebron-context.mjs`).
 - **Keep it current:** when a change makes anything here wrong (a new
   application, folder, collection, function, rule or way of working), update
@@ -668,10 +668,7 @@ status badge. Still open:
 | Priority | Issue | Where |
 | --- | --- | --- |
 | High | Firestore rules are close to Firebase's compiled-size limit (256,000 bytes; on 23 November 2026 a deploy went 918 bytes over and the rules were trimmed back under it). New rules must be small or go through a function; see CLAUDE.md | firestore.rules |
-| High | Guests can make Zebron email any address (support ticket confirmation includes their text); no CAPTCHA or App Check | `createSupportTicket` in functions/src/support-tickets.ts |
-| Medium | Invitation acceptance doesn't require a verified email | organization-invitation-acceptance.ts |
-| Medium | Direct-message `participantInfo` (names and photos) isn't validated: people can pose as someone else | firestore.rules, communityConversations |
-| Medium | Contact form has no rate limit or bot check | `submitContactMessage` |
+| Medium | App Check is initialized but not enforced on public callables (support tickets, contact form). They have a honeypot, a minimum fill time and per-email and per-network limits, and guest confirmations repeat none of the guest's text (fixed 22 Dec 2026) | `createSupportTicket`, `submitContactMessage` |
 | Medium | Messages calls use STUN only, no TURN relay: calls fail between some networks (strict firewalls, some mobile networks). Needs a TURN provider and a callable issuing short-lived credentials | chat-call.service.ts |
 | Medium | Maintenance mode doesn't block visitors yet | MaintenanceService, guards |
 | Medium | Startup code is about 2.03 MB (over the 1.8 MB budget): about 570 KB is Firestore (with `re2js`), needed by AuthService and the home page; About and the help assistant already load later. `minInstances: 0` gives cold starts (`minInstances: 1` costs a steady monthly amount) | angular.json, apphosting.yaml |

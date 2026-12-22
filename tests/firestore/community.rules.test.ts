@@ -492,6 +492,15 @@ describe('Zebron Firestore Security Rules - Community', () => {
   // ==========================================================
 
   describe('chat', () => {
+    // Profiles: Messages checks your own name and photo against them.
+    beforeEach(async () => {
+      await testEnv.withSecurityRulesDisabled(async (context) => {
+        for (const id of [MEMBER, MANAGER, OUTSIDER]) {
+          await setDoc(doc(context.firestore(), `users/${id}`), { displayName: id }, { merge: true });
+        }
+      });
+    });
+
     function conversation(ids: string[]) {
       return {
         type: 'direct',
@@ -569,6 +578,15 @@ describe('Zebron Firestore Security Rules - Community', () => {
       // A member who isn't separated reaches a separated one.
       await assertSucceeds(message(db(MEMBER), 'old'));
       await assertSucceeds(follow(db(MEMBER), OUTSIDER));
+    });
+
+    it('refuses a conversation where you pose as someone else', async () => {
+      const withInfo = (info: Array<Record<string, string>>) => ({ ...conversation([MEMBER, OUTSIDER]), participantInfo: info });
+      const other = { userId: OUTSIDER, displayName: OUTSIDER };
+      await assertFails(setDoc(doc(db(MEMBER), 'communityConversations/p1'), withInfo([{ userId: MEMBER, displayName: 'Zebron Support' }, other])));
+      await assertFails(setDoc(doc(db(MEMBER), 'communityConversations/p2'), withInfo([{ userId: MEMBER, displayName: MEMBER, photoUrl: 'https://example.com/a.jpg' }, other])));
+      await assertFails(setDoc(doc(db(MEMBER), 'communityConversations/p3'), withInfo([{ userId: MEMBER, displayName: MEMBER }, { userId: MANAGER, displayName: MANAGER }])));
+      await assertSucceeds(setDoc(doc(db(MEMBER), 'communityConversations/p4'), withInfo([{ userId: MEMBER, displayName: 'Zebron Community Member' }, other])));
     });
 
     it('denies conversations that exclude you or have more than two people', async () => {

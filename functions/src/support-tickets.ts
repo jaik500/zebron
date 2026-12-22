@@ -466,10 +466,17 @@ export const createSupportTicket = onCall(
     await Promise.all([
       notify(
         [email],
-        `[${ticketNumber}] We received your request: ${subject}`,
-        `Hi ${name},\n\nThanks for contacting Zebron. Your ticket number is ${ticketNumber}.\n\n` +
-          `We'll reply by email. ${caller.uid ? `You can follow it at ${SITE_URL}/support/tickets/${ticketRef.id}` : `To follow it online, sign in or create an account at ${SITE_URL} with ${email}.`}\n\n` +
-          `Your message:\n${description}`,
+        // Guests type any address: their confirmation repeats none of their own
+        // text (name, subject, message), so the form can't send someone else
+        // a message written by a stranger (spam through Zebron's address).
+        caller.uid ? `[${ticketNumber}] We received your request: ${subject}` : `[${ticketNumber}] We received your request`,
+        caller.uid ?
+          `Hi ${name},\n\nThanks for contacting Zebron. Your ticket number is ${ticketNumber}.\n\n` +
+            `We'll reply by email. You can follow it at ${SITE_URL}/support/tickets/${ticketRef.id}\n\n` +
+            `Your message:\n${description}` :
+          `Hello,\n\nThanks for contacting Zebron. Your ticket number is ${ticketNumber}.\n\n` +
+            `We'll reply by email. To follow it online, sign in or create an account at ${SITE_URL} with this email address.\n\n` +
+            `If you didn't contact Zebron, you can ignore this email.`,
       ),
       notify(
         [SUPPORT_INBOX],

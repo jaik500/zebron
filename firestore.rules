@@ -3716,6 +3716,17 @@ service cloud.firestore {
       allow list: if isAuthenticated()
         && request.auth.uid in resource.data.participantIds;
 
+      // One entry per participant; yours is your profile's name (or the
+      // default) and photo, so nobody starts a chat posing as someone else.
+      function chatInfoOk(info, ids) {
+        let mine = info[0].userId == request.auth.uid ? info[0] : info[1];
+        let me = get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+        return info[0].userId in ids && info[1].userId in ids
+          && mine.userId == request.auth.uid
+          && mine.displayName in [me.get("displayName", ""), "Zebron Community Member"]
+          && mine.get("photoUrl", "") == me.get("photoUrl", "");
+      }
+
       // Start a direct conversation between yourself and one other person.
       function createRule25() {
         let rd = request.resource.data;
@@ -3743,6 +3754,7 @@ service cloud.firestore {
         )
         && rd.participantInfo is list
         && rd.participantInfo.size() == 2
+        && chatInfoOk(rd.participantInfo, rd.participantIds)
         && rd.unreadCounts is map
         && rd.get("lastMessage", "") == ""
         && rd.createdAt == request.time;

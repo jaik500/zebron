@@ -2685,6 +2685,14 @@ allowFrom == "following"
 allow get: if isConversationParticipant();
 allow list: if isAuthenticated()
 && request.auth.uid in resource.data.participantIds;
+function chatInfoOk(info, ids) {
+let mine = info[0].userId == request.auth.uid ? info[0] : info[1];
+let me = get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+return info[0].userId in ids && info[1].userId in ids
+&& mine.userId == request.auth.uid
+&& mine.displayName in [me.get("displayName", ""), "Zebron Community Member"]
+&& mine.get("photoUrl", "") == me.get("photoUrl", "");
+}
 function createRule25() {
 let rd = request.resource.data;
 return isAuthenticated()
@@ -2710,6 +2718,7 @@ rd.participantIds[0] == request.auth.uid
 )
 && rd.participantInfo is list
 && rd.participantInfo.size() == 2
+&& chatInfoOk(rd.participantInfo, rd.participantIds)
 && rd.unreadCounts is map
 && rd.get("lastMessage", "") == ""
 && rd.createdAt == request.time;
