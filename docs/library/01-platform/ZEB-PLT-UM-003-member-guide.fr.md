@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.62
+version: 1.63
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -63,7 +63,7 @@ guide est `ZEB-PLT-UM-003-member-guide.md`.
   pages publiques, membres, Apprentissage, centre d’évaluation et
   organisations. Ce que les gens écrivent (publications, messages, offres
   d’emploi, fiches) reste tel quel, et **les leçons des cours sont en
-  anglais** pour l’instant. Une page peut s’afficher en anglais un court
+  anglais**, sauf les programmes proposés dans les deux langues (voir §8). Une page peut s’afficher en anglais un court
   instant, le temps de charger le français.
 - **Au Cameroun ?** **zebron.org/cm** est la page d’accueil de Zebron pour le
   Cameroun, en français. **Explorer** présente tout ce que Zebron propose au
@@ -332,6 +332,15 @@ pays**. Cherchez avec des mots, touchez une catégorie, et utilisez
   organisation sont dans **Assigné à vous**.
 - Surlignez, prenez des notes et ajoutez des signets dans les leçons ; révisez
   avec les cartes mémoire depuis la page du cours.
+- Certains programmes (par exemple **Vente et Développement commercial**)
+  existent en anglais et en français. Dans Cours, chacun porte un badge de
+  langue (**English** ou **Français**) ; sur la page d’un cours, appuyez sur
+  **Lire en français** ou **Read in English**. La progression est enregistrée
+  séparément pour chaque langue.
+- Les **questions de mise en situation** décrivent une situation et demandent
+  quoi faire. Lisez toute la situation, trouvez l’objectif, listez les
+  contraintes (budget, délai, règles), éliminez, puis choisissez la meilleure
+  réponse.
 - Certificats : imprimez ou enregistrez en PDF, ajoutez-les à LinkedIn.
   N’importe qui peut vérifier un code de certificat sur `/verify`.
 
@@ -744,3 +753,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.60 | 2026-12-22 | Zebron owner | Approuvé 1.60 ("Where do i approve. if it is here, then I approve!") |
 | 1.61 | 2026-12-22 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : postuler sur Zebron (CV et lettre de motivation). Approbation du propriétaire requise |
 | 1.62 | 2026-12-22 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : Mes candidatures (statuts, entretiens, ajout à l’agenda). Approbation du propriétaire nécessaire |
+| 1.63 | 2026-12-22 | Équipe plateforme Zebron (rédigé avec Claude) | §3, §8 : cours en anglais ou en français (badge de langue, Lire en français / Read in English), questions de mise en situation. Approbation du propriétaire nécessaire |

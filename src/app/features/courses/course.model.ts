@@ -18,6 +18,11 @@ import type { CodeLanguage, CodeTest } from '../coding-lab/code-lab.model';
 export type CourseLevel = 'beginner' | 'intermediate' | 'advanced' | 'all';
 export type CourseStatus = 'draft' | 'in_review' | 'published' | 'archived';
 export type CourseCover = 'teal' | 'navy' | 'sunrise' | 'violet' | 'sky' | 'slate';
+/** The language a course is written in; '' = not set (read as English). */
+export type CourseLanguage = 'en' | 'fr' | '';
+
+/** Native names, shown as they are in either site language. */
+export const COURSE_LANGUAGE_NAMES: Record<'en' | 'fr', string> = { en: 'English', fr: 'Français' };
 
 export const COURSE_COVERS: Record<CourseCover, string> = {
   teal: 'linear-gradient(135deg, #007979, #2a835f)',
@@ -104,6 +109,10 @@ export interface Course {
   updatedAt: Timestamp | null;
   /** Organization courses written by staff go through a manager's review. */
   review: CourseReview | null;
+  /** Bilingual courses (seeded): the language this copy is in. */
+  language?: CourseLanguage;
+  /** Bilingual courses: the same course in the other language, e.g. { fr: 'sales-bd-foundations-fr' }. */
+  translations?: Partial<Record<'en' | 'fr', string>>;
 }
 
 /**
