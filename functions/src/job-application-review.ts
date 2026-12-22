@@ -60,6 +60,8 @@ function toReviewed(id: string, data: DocumentData, notes: string): Data {
     cv: data.cv ? { name: (data.cv as Data).name ?? "" } : null,
     coverLetterFile: data.coverLetterFile ? { name: (data.coverLetterFile as Data).name ?? "" } : null,
     status: data.status ?? "new",
+    employeeId: data.employeeId ?? null,
+    employerOrganizationId: data.employerOrganizationId ?? null,
     notes,
     interview: interview ? { ...interview, startsAt: millis(interview.startsAt), scheduledAt: millis(interview.scheduledAt) } : null,
     createdAt: millis(data.createdAt),

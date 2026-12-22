@@ -2825,6 +2825,8 @@ export {
 export { expireJobListings, sendJobAlerts } from "./job-board";
 export { submitJobApplication } from "./job-applications";
 export { jobApplicationAction } from "./job-application-review";
+export { employeeAction } from "./employees";
+export { notifyGoogleOfJobChange } from "./job-indexing";
 export { aiAssist, draftTopicContent } from "./ai-engine";
 export { createDocumentQuiz, gradeDocumentQuiz, cleanUpDocumentQuizzes } from "./document-quiz";
 export { runContentChecksNow, weeklyContentChecks } from "./content-checks";

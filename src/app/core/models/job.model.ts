@@ -263,6 +263,9 @@ export interface ReviewedApplication {
   status: JobApplicationStatus;
   notes: string;
   interview: JobInterview | null;
+  /** Set once an employee record was created from this Hired application. */
+  employeeId?: string | null;
+  employerOrganizationId?: string | null;
   createdAt: number | null;
   updatedAt: number | null;
 }

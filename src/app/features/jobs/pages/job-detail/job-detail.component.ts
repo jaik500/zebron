@@ -993,7 +993,12 @@ export class JobDetailComponent implements OnInit {
       hiringOrganization: {
         '@type': 'Organization',
         name: job.organizationName,
+        // Zebron's own jobs: Google shows the logo next to the listing.
+        ...(!job.organizationId && /^zebron$/i.test(job.organizationName?.trim() ?? '')
+          ? { sameAs: 'https://zebron.org', logo: 'https://zebron.org/icons/icon-512.png' }
+          : {}),
       },
+      identifier: { '@type': 'PropertyValue', name: job.organizationName || 'Zebron', value: job.id ?? '' },
       url: `https://zebron.org/jobs/${encodeURIComponent(job.id ?? '')}`,
       // Apply on Zebron jobs are applied for on this site.
       directApply: job.applyOnZebron === true,
@@ -1058,6 +1063,9 @@ export class JobDetailComponent implements OnInit {
     const value = (country ?? '').trim();
     if (!value || /^(us|usa|united states( of america)?)$/i.test(value)) {
       return 'US';
+    }
+    if (/^(cameroon|cameroun)$/i.test(value)) {
+      return 'CM';
     }
     return value.length === 2 ? value.toUpperCase() : value;
   }
