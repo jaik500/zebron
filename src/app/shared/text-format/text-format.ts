@@ -32,6 +32,8 @@ export interface MessageBlock {
 export interface TextFormatOptions {
   /** Read ++text++ as underlined (posts only). */
   underline?: boolean;
+  /** Read [label](https://…) as a link named label (the help assistant's answers and sources). */
+  markdownLinks?: boolean;
 }
 
 type Style = Pick<MessagePart, 'bold' | 'italic' | 'strike' | 'underline'>;
@@ -47,6 +49,9 @@ const PHONE = /(?:(?:\+|00)[1-9](?:[ .()-]{0,2}\d){7,14}|6\d{8}|6\d{2}(?:[ .-]\d
 
 const WORD = /[\p{L}\p{N}]/u;
 const isWord = (char: string | undefined) => !!char && WORD.test(char);
+
+/** [label](https://address), the address allowed one level of brackets (Wikipedia pages). */
+const MARKDOWN_LINK = /\[([^\[\]\n]{1,200})\]\(((?:https?:\/\/)[^\s()<>]+(?:\([^\s()<>]*\)[^\s()<>]*)*)\)/iy;
 
 /** The match of a sticky pattern exactly at a place, or ''. */
 function matchAt(pattern: RegExp, text: string, index: number): string {
@@ -145,6 +150,18 @@ function inline(text: string, style: Style, options: TextFormatOptions): Message
         flush();
         parts.push(...inline(text.slice(index + mark.length, end), { ...style, [key]: true }, options));
         index = end + mark.length;
+        continue;
+      }
+    }
+
+    if (options.markdownLinks && char === '[') {
+      MARKDOWN_LINK.lastIndex = index;
+      const found = MARKDOWN_LINK.exec(text);
+      const href = found ? webAddress(found[2]) : null;
+      if (found && href) {
+        flush();
+        parts.push({ text: found[1].trim() || found[2], href, ...style });
+        index += found[0].length;
         continue;
       }
     }

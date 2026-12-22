@@ -14,7 +14,7 @@ import {
 
 import { createHash } from "node:crypto";
 
-import { HelpAssistantSettings, getHelpAssistantSettings } from "./help-assistant-settings";
+import { DEFAULT_SETTINGS, HelpAssistantSettings, getHelpAssistantSettings } from "./help-assistant-settings";
 import { DirectoryCard, SAFETY_SOURCE, expandQuery, intentBoost, isCrisis, loadDirectory } from "./assistant-directory";
 import { isPlatformAdministrator } from "./platform-admin-authorization";
 import { getAiEngineSettings } from "./ai-engine";
@@ -807,9 +807,7 @@ async function generate(
       "") +
     `SOURCES:\n${sourceText}`;
 
-  const url = `${GEMINI_BASE_URL}/${encodeURIComponent(settings.model)}:generateContent`;
-
-  const response = await fetch(url, {
+  const call = (model: string) => fetch(`${GEMINI_BASE_URL}/${encodeURIComponent(model)}:generateContent`, {
     method: "POST",
     headers: { "Content-Type": "application/json", "x-goog-api-key": apiKey },
     body: JSON.stringify({
@@ -821,11 +819,20 @@ async function generate(
       generationConfig: {
         temperature: 0.2,
         // Larger models spend part of the budget on "thinking" before answering.
-        maxOutputTokens: Math.ceil(settings.maxAnswerWords * 2.5) + 150 + (settings.model.includes("lite") ? 1024 : 2048),
+        maxOutputTokens: Math.ceil(settings.maxAnswerWords * 2.5) + 150 + (model.includes("lite") ? 1024 : 2048),
       },
     }),
     signal: AbortSignal.timeout(25_000),
   });
+
+  let response = await call(settings.model);
+
+  // Google retires models (404). Answer with the default model instead of
+  // falling back to a plain list, and say in the logs which setting to change.
+  if (response.status === 404 && settings.model !== DEFAULT_SETTINGS.model) {
+    logger.warn(`Help assistant model "${settings.model}" is not available; used "${DEFAULT_SETTINGS.model}". Change it in Admin → Configuration → Help assistant.`);
+    response = await call(DEFAULT_SETTINGS.model);
+  }
 
   if (!response.ok) {
     // Google's short reason (e.g. "API key not valid") makes key problems easy to spot in the logs.

@@ -20,6 +20,7 @@ import { HelpAssistantSettingsService } from '../../../core/services/help-assist
 import { DEFAULT_HELP_ASSISTANT_SETTINGS } from '../../../core/models/help-assistant-settings.model';
 import { PersonalizationService } from '../../../core/services/personalization.service';
 import { AssistantIconComponent } from './assistant-icon.component';
+import { FormattedTextComponent } from '../../../shared/text-format/formatted-text.component';
 
 /** Call / Directions / Website / Apply buttons for a resource, program or job. */
 interface AssistantCard {
@@ -72,7 +73,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
   selector: 'app-support-assistant',
   standalone: true,
   imports: [
-    AssistantIconComponent, TranslatePipe, FormsModule, RouterLink, MatButtonModule, MatIconModule],
+    AssistantIconComponent, FormattedTextComponent, TranslatePipe, FormsModule, RouterLink, MatButtonModule, MatIconModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (settings().enabled) {
@@ -138,7 +139,8 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
               </div>
             } @else {
               <div class="max-w-[95%] rounded-2xl rounded-bl-sm bg-white px-3 py-2 text-sm text-gray-800 shadow-sm">
-                <p class="whitespace-pre-wrap break-words leading-6">{{ display(message.text) }}</p>
+                <!-- Links: Zebron pages open in the app (and close the assistant), other sites in a new tab. -->
+                <app-formatted-text class="break-words leading-6" [text]="display(message.text)" [markdownLinks]="true" (click)="closeForLink($event)" />
 
                 @if (cardsOf(message.reply); as cards) {
                   @if (cards.length) {
@@ -203,7 +205,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
                           </button>
                           @if (expanded() === messageIndex + ':' + citation.id) {
                             <div class="mt-1 max-h-60 overflow-y-auto rounded-lg bg-gray-50 p-2 text-xs leading-5 text-gray-700">
-                              <p class="whitespace-pre-wrap">{{ citation.content || citation.excerpt }}</p>
+                              <app-formatted-text [text]="citation.content || citation.excerpt" [markdownLinks]="true" (click)="closeForLink($event)" />
                               @if (citation.link) {
                                 <a [routerLink]="citation.link.split('?')[0]" [queryParams]="queryOf(citation.link)" class="mt-2 inline-flex items-center gap-1 font-semibold text-brand hover:underline" (click)="open.set(false)">
                                   {{ 'Open page' | t }}
@@ -423,6 +425,12 @@ export class SupportAssistantComponent {
   }
 
   /** Light cleanup of model formatting for plain-text display. */
+  /** A link to a Zebron page was clicked: the page opens, so the assistant gets out of the way. */
+  protected closeForLink(event: MouseEvent): void {
+    const link = (event.target as HTMLElement | null)?.closest('a');
+    if (link && !link.target && !link.href.startsWith('mailto:') && !link.href.startsWith('tel:')) this.open.set(false);
+  }
+
   protected display(text: string): string {
     return text.replace(/\*\*(.+?)\*\*/g, '$1').replace(/^\s*[*-]\s+/gm, '• ').replace(/^#+\s*/gm, '');
   }

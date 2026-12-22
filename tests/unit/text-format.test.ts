@@ -104,3 +104,29 @@ describe('formatting in messages', () => {
     expect(toggleMark('', 0, 0, '_')).toEqual({ text: '__', start: 1, end: 1 });
   });
 });
+
+describe('markdown links (help assistant)', () => {
+  const links = (text: string, markdownLinks = true) =>
+    formatMessage(text, { markdownLinks }).flatMap((block) => block.parts).filter((part) => part.href);
+
+  it('shows [label](address) as a link named label', () => {
+    expect(links('Photo: Black Lyn, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0), via [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cameroon_market_in_Yaound%C3%A9.jpg). For most')).toEqual([
+      { text: 'CC BY-SA 4.0', href: 'https://creativecommons.org/licenses/by-sa/4.0' },
+      { text: 'Wikimedia Commons', href: 'https://commons.wikimedia.org/wiki/File:Cameroon_market_in_Yaound%C3%A9.jpg' },
+    ]);
+  });
+
+  it('keeps brackets that are part of the address', () => {
+    expect(links('[Douala](https://en.wikipedia.org/wiki/Douala_(city))')[0].href).toBe('https://en.wikipedia.org/wiki/Douala_(city)');
+  });
+
+  it('refuses anything but web addresses', () => {
+    expect(links('[click](javascript:alert(1))')).toEqual([]);
+    expect(links('[x](https://zebron.org@evil.example)').filter((part) => part.href?.startsWith('http'))).toEqual([]);
+  });
+
+  it('still finds plain addresses, and is off unless asked', () => {
+    expect(links('See https://zebron.org/jobs.')).toEqual([{ text: 'https://zebron.org/jobs', href: 'https://zebron.org/jobs' }]);
+    expect(links('[a](https://example.com)', false).map((part) => part.text)).toEqual(['https://example.com']);
+  });
+});

@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.55
+version: 1.56
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -607,8 +607,8 @@ Zebron n’est pas le prestataire : contactez-le directement pour son service.
 ## 13. Obtenir de l’aide
 
 - **Demander de l’aide** (le robot, en bas à droite) répond à partir des articles d’aide
-  de Zebron et de votre organisation, selon votre rôle, et cite ses sources.
-  Les réponses de l’IA peuvent être fausses : vérifiez les sources.
+  de Zebron et de votre organisation, selon votre rôle, et cite ses sources. Les liens des réponses et des sources s’ouvrent : les pages
+  de Zebron sur place, les autres sites dans un nouvel onglet. Les réponses de l’IA peuvent être fausses : vérifiez les sources.
 - **Demandes d’assistance** : **Aide et assistance** (tableau de bord ou menu
   du compte), **Demandes d’assistance** sur votre profil, ou `/support` (aussi
   pour les visiteurs). Choisissez une catégorie et une urgence, et décrivez le
@@ -710,3 +710,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.53 | 2026-12-17 | Zebron platform team (rédigé avec Claude) | §5 : le mode clair ou sombre n’est plus dans la barre du haut (barre du bas sur téléphone, pied de page sur ordinateur) ; §12 : plus de bouton RondConnect dans la barre du haut. Approbation du propriétaire nécessaire |
 | 1.54 | 2026-12-21 | Zebron platform team (rédigé avec Claude) | §5 : le mode sombre s’applique aussi à l’apprentissage, au Test Center, aux offres d’emploi, aux ressources, au blog et aux autres applications publiques. Approbation du propriétaire nécessaire |
 | 1.55 | 2026-12-22 | Zebron platform team (rédigé avec Claude) | §2 : ce qui est en français avec Français (toutes les pages sauf l’administration de la plateforme ; les leçons des cours restent en anglais). Approbation du propriétaire nécessaire |
+| 1.56 | 2026-12-22 | Zebron platform team (rédigé avec Claude) | §13 : les liens des réponses et des sources de l’assistant s’ouvrent. Approbation du propriétaire requise |

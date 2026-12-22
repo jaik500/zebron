@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.55
+version: 1.56
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -539,8 +539,8 @@ their service.
 ## 13. Getting help
 
 - **Ask for help** (the robot, bottom right) answers from Zebron's help articles and your
-  organization's, matched to your role, and lists its **sources**. AI answers
-  can be wrong: check the sources.
+  organization's, matched to your role, and lists its **sources**. Links in answers and sources open: Zebron pages
+  in place, other websites in a new tab. AI answers can be wrong: check the sources.
 - **Support tickets**: **Help & Support** (dashboard or account menu), **Support
   tickets** on your profile, or `/support` (guests too). Choose a category and
   urgency and describe the problem. Choose who answers: **Your organization**
@@ -641,3 +641,4 @@ ticket at `/support`.
 | 1.53 | 2026-12-17 | Zebron platform team (written with Claude) | §5: light or dark mode left the top bar (bottom bar on phones, site footer on computers); §12: no RondConnect button in the top bar. Owner approval needed |
 | 1.54 | 2026-12-21 | Zebron platform team (written with Claude) | §5: dark mode now on Learning, the Test Center, Jobs, Resources, the Blog and the other public apps. Owner approval needed |
 | 1.55 | 2026-12-22 | Zebron platform team (written with Claude) | §2: what is in French when Français is chosen (every page but Platform admin; course lessons stay in English). Owner approval needed |
+| 1.56 | 2026-12-22 | Zebron platform team (written with Claude) | §13: links in the help assistant's answers and sources open. Owner approval needed |

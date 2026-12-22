@@ -64,11 +64,13 @@ export class FormattedTextComponent {
   readonly onColour = input(false);
   /** Read ++text++ as underlined (posts). */
   readonly underline = input(false);
+  /** Read [label](https://…) as a link (the help assistant). */
+  readonly markdownLinks = input(false);
   /** Cut after this many visible characters (the feed's preview); 0 shows all. */
   readonly maxLength = input(0);
 
   protected readonly blocks = computed(() => {
-    const blocks = formatMessage(this.text(), { underline: this.underline() });
+    const blocks = formatMessage(this.text(), { underline: this.underline(), markdownLinks: this.markdownLinks() });
     return this.maxLength() > 0 ? cutBlocks(blocks, this.maxLength()) : blocks;
   });
 
