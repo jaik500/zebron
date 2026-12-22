@@ -98,17 +98,26 @@ interface ResultEntry {
       } @else {
         <!-- Key figures -->
         <div class="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
-          <div class="rounded-xl border border-gray-200 bg-gray-50 p-4">
+          <button type="button" class="rounded-xl border p-4 text-left transition hover:border-brand/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
+            [class]="focus() === 'in-progress' ? 'border-brand bg-brand-faint' : 'border-gray-200 bg-gray-50'"
+            [attr.aria-pressed]="focus() === 'in-progress'" [title]="(focus() === 'in-progress' ? 'Show everything' : 'Show only these') | t"
+            (click)="toggleFocus('in-progress')">
             <p class="text-sm font-medium text-gray-500">{{ 'In progress' | t }}</p>
             <p class="mt-1 text-3xl font-bold text-navy">{{ store.inProgress().length }}</p>
             <p class="mt-1 text-xs text-gray-500">{{ 'Courses you are taking' | t }}</p>
-          </div>
-          <div class="rounded-xl border border-gray-200 bg-gray-50 p-4">
+          </button>
+          <button type="button" class="rounded-xl border p-4 text-left transition hover:border-brand/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
+            [class]="focus() === 'completed' ? 'border-brand bg-brand-faint' : 'border-gray-200 bg-gray-50'"
+            [attr.aria-pressed]="focus() === 'completed'" [title]="(focus() === 'completed' ? 'Show everything' : 'Show only these') | t"
+            (click)="toggleFocus('completed')">
             <p class="text-sm font-medium text-gray-500">{{ 'Completed' | t }}</p>
             <p class="mt-1 text-3xl font-bold text-navy">{{ store.completed().length }}</p>
             <p class="mt-1 text-xs text-gray-500">{{ '{0} with a certificate' | t: [certificates().length] }}</p>
-          </div>
-          <div class="rounded-xl border border-gray-200 bg-gray-50 p-4">
+          </button>
+          <button type="button" class="rounded-xl border p-4 text-left transition hover:border-brand/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
+            [class]="focus() === 'tests' ? 'border-brand bg-brand-faint' : 'border-gray-200 bg-gray-50'"
+            [attr.aria-pressed]="focus() === 'tests'" [title]="(focus() === 'tests' ? 'Show everything' : 'Show only these') | t"
+            (click)="toggleFocus('tests')">
             <p class="text-sm font-medium text-gray-500">{{ 'Tests taken' | t }}</p>
             <p class="mt-1 text-3xl font-bold text-navy">{{ resultsLoaded() ? resultCountLabel() : '…' }}</p>
             <p class="mt-1 text-xs text-gray-500">
@@ -118,7 +127,7 @@ interface ResultEntry {
                 {{ 'Zebron Test Center' | t }}
               }
             </p>
-          </div>
+          </button>
           <div class="rounded-xl border border-gray-200 bg-gray-50 p-4">
             <p class="text-sm font-medium text-gray-500">{{ 'Week streak' | t }}</p>
             <p class="mt-1 text-3xl font-bold text-navy">{{ store.streakWeeks() }}</p>
@@ -126,13 +135,24 @@ interface ResultEntry {
           </div>
         </div>
 
-        <div class="mt-6 grid gap-6 lg:grid-cols-2">
+        @if (focus()) {
+          <div class="mt-4 flex flex-wrap items-center justify-between gap-2 rounded-xl bg-brand-faint px-4 py-2 text-sm text-navy" role="status">
+            <span>{{ 'Showing only: {0}' | t: [(focusLabel() | t)] }}</span>
+            <button type="button" class="inline-flex items-center gap-1 font-semibold text-brand hover:underline" (click)="focus.set(null)">
+              <mat-icon class="!h-4 !w-4 !text-base" aria-hidden="true">close</mat-icon>{{ 'Show everything' | t }}
+            </button>
+          </div>
+        }
+
+        @if (focus() !== 'tests') {
+        <div class="mt-6 grid gap-6" [class]="focus() ? '' : 'lg:grid-cols-2'">
           <!-- Courses in progress -->
+          @if (!focus() || focus() === 'in-progress') {
           <section class="rounded-2xl border border-gray-200 bg-white p-5" aria-labelledby="profile-in-progress">
             <h3 id="profile-in-progress" class="text-base font-semibold text-navy">{{ 'Courses in progress' | t }}</h3>
             @if (store.inProgress().length) {
               <ul class="mt-3 flex flex-col gap-2">
-                @for (record of store.inProgress().slice(0, 5); track record.id) {
+                @for (record of store.inProgress().slice(0, focus() ? 100 : 5); track record.id) {
                   <li>
                     <a [routerLink]="link(record)" class="flex items-center gap-3 rounded-xl border border-gray-200 p-3 transition hover:border-brand/40 hover:bg-gray-50">
                       <span class="h-10 w-10 shrink-0 rounded-lg" [style.background]="cover(record)" aria-hidden="true"></span>
@@ -150,7 +170,7 @@ interface ResultEntry {
                   </li>
                 }
               </ul>
-              @if (store.inProgress().length > 5) {
+              @if (!focus() && store.inProgress().length > 5) {
                 <a routerLink="/courses" class="mt-2 inline-block text-sm font-semibold text-brand hover:underline">
                   {{ 'See all {0} in My learning' | t: [store.inProgress().length] }}
                 </a>
@@ -162,7 +182,34 @@ interface ResultEntry {
               </div>
             }
           </section>
+          }
 
+          <!-- Completed courses (only when the Completed card is chosen) -->
+          @if (focus() === 'completed') {
+            <section class="rounded-2xl border border-gray-200 bg-white p-5" aria-labelledby="profile-completed">
+              <h3 id="profile-completed" class="text-base font-semibold text-navy">{{ 'Completed courses' | t }}</h3>
+              @if (store.completed().length) {
+                <ul class="mt-3 flex flex-col gap-2">
+                  @for (record of store.completed(); track record.id) {
+                    <li>
+                      <a [routerLink]="link(record)" class="flex items-center gap-3 rounded-xl border border-gray-200 p-3 transition hover:border-brand/40 hover:bg-gray-50">
+                        <span class="h-10 w-10 shrink-0 rounded-lg" [style.background]="cover(record)" aria-hidden="true"></span>
+                        <span class="min-w-0 flex-1 truncate text-sm font-semibold text-navy">{{ record.courseTitle }}</span>
+                        @if (certificates().includes(record)) {
+                          <span class="shrink-0 rounded-full bg-emerald-50 px-2 py-0.5 text-xs font-semibold text-emerald-700">{{ 'Certificate' | t }}</span>
+                        }
+                        <mat-icon class="shrink-0 text-gray-400" aria-hidden="true">chevron_right</mat-icon>
+                      </a>
+                    </li>
+                  }
+                </ul>
+              } @else {
+                <p class="mt-3 rounded-xl border border-dashed border-gray-300 bg-gray-50 p-4 text-sm text-gray-500">{{ 'No completed course yet.' | t }}</p>
+              }
+            </section>
+          }
+
+          @if (!focus()) {
           <!-- Career path -->
           <section class="rounded-2xl border border-gray-200 bg-white p-5" aria-labelledby="profile-career">
             <h3 id="profile-career" class="text-base font-semibold text-navy">{{ 'Career path' | t }}</h3>
@@ -250,9 +297,12 @@ interface ResultEntry {
               </p>
             }
           </section>
+          }
         </div>
+        }
 
         <!-- Recent test results -->
+        @if (!focus() || focus() === 'tests') {
         <section class="mt-6 rounded-2xl border border-gray-200 bg-white p-5" aria-labelledby="profile-results">
           <div class="flex items-baseline justify-between gap-2">
             <h3 id="profile-results" class="text-base font-semibold text-navy">{{ 'Recent test results' | t }}</h3>
@@ -272,7 +322,7 @@ interface ResultEntry {
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-gray-100">
-                  @for (result of results().slice(0, 6); track result.id) {
+                  @for (result of results().slice(0, focus() ? 100 : 6); track result.id) {
                     <tr>
                       <td class="max-w-[16rem] truncate py-2 pr-3 font-medium text-navy">{{ result.quizName }}</td>
                       <td class="py-2 pr-3 text-gray-600">{{ (result.mode === 'exam' ? 'Exam' : 'Practice') | t }}</td>
@@ -291,6 +341,7 @@ interface ResultEntry {
             </p>
           }
         </section>
+        }
       }
     </div>
   `,
@@ -307,6 +358,16 @@ export class ProfileLearningComponent {
   protected readonly skills = computed(() =>
     [...new Set(this.store.completed().flatMap((record) => record.skills))].sort((a, b) => a.localeCompare(b)).slice(0, 24),
   );
+
+  /** The card chosen above: only its list shows below. */
+  protected readonly focus = signal<'in-progress' | 'completed' | 'tests' | null>(null);
+  protected readonly focusLabel = computed(() =>
+    ({ 'in-progress': 'Courses in progress', completed: 'Completed courses', tests: 'Recent test results' } as const)[this.focus() ?? 'tests'],
+  );
+
+  protected toggleFocus(card: 'in-progress' | 'completed' | 'tests'): void {
+    this.focus.update((current) => (current === card ? null : card));
+  }
 
   protected readonly careerPlan = signal<CareerPlan | null>(null);
   protected readonly certifications = signal<CertificationEntry[]>([]);

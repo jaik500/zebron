@@ -5,6 +5,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatSnackBar } from '@angular/material/snack-bar';
 
+import { AssistantVisibilityService } from '../../../core/services/assistant-visibility.service';
 import { APPEARANCE_MODES, AppearanceMode, followsAppearance } from '../../../core/appearance/appearance';
 import { AppearanceService } from '../../../core/appearance/appearance.service';
 import { CountryCode } from '../../../core/country/country';
@@ -197,6 +198,12 @@ export const NAV_BAR_HIDE_MS = 5000;
             <span>{{ 'Install the Zebron app' | t }}</span>
           </button>
         }
+        @if (assistant.hidden()) {
+          <button mat-menu-item type="button" (click)="assistant.show()">
+            <mat-icon aria-hidden="true">support_agent</mat-icon>
+            <span>{{ 'Show Ask for help' | t }}</span>
+          </button>
+        }
         <!-- Share this page: the phone's share sheet, or copy the link. -->
         <button mat-menu-item type="button" (click)="sharePage()">
           <mat-icon aria-hidden="true">share</mat-icon>
@@ -381,6 +388,7 @@ export class AppNavBarComponent {
   protected readonly localization = inject(LocalizationService);
   protected readonly country = inject(CountryService);
   private readonly appearance = inject(AppearanceService);
+  protected readonly assistant = inject(AssistantVisibilityService);
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
   private readonly i18n = inject(I18nService);

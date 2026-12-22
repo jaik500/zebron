@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.56
+version: 1.58
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -90,7 +90,8 @@ Press your photo (or the account icon) in the header, or go to `/profile`.
 - **Personal Info**: name, contact, location, bio, website → **Save**. Your
   email, phone and postal code stay private.
 - **Learning**: your courses, certificates, certifications, career path and test
-  results.
+  results. Press **In progress**, **Completed** or **Tests taken** to see only that
+  list; **Show everything** brings the rest back.
 - **Settings**: **Appearance** (below); **Change password** emails you a link;
   **Support tickets**; **Sign out**. To delete your account, open a support
   ticket.
@@ -541,6 +542,8 @@ their service.
 - **Ask for help** (the robot, bottom right) answers from Zebron's help articles and your
   organization's, matched to your role, and lists its **sources**. Links in answers and sources open: Zebron pages
   in place, other websites in a new tab. AI answers can be wrong: check the sources.
+  To hide the button, press the **×** on its corner; bring it back with **More →
+  Show Ask for help** (phones) or **Show Ask for help** in the footer (computers).
 - **Support tickets**: **Help & Support** (dashboard or account menu), **Support
   tickets** on your profile, or `/support` (guests too). Choose a category and
   urgency and describe the problem. Choose who answers: **Your organization**
@@ -642,3 +645,5 @@ ticket at `/support`.
 | 1.54 | 2026-12-21 | Zebron platform team (written with Claude) | §5: dark mode now on Learning, the Test Center, Jobs, Resources, the Blog and the other public apps. Owner approval needed |
 | 1.55 | 2026-12-22 | Zebron platform team (written with Claude) | §2: what is in French when Français is chosen (every page but Platform admin; course lessons stay in English). Owner approval needed |
 | 1.56 | 2026-12-22 | Zebron platform team (written with Claude) | §13: links in the help assistant's answers and sources open. Owner approval needed |
+| 1.57 | 2026-12-22 | Zebron platform team (written with Claude) | §2: the Learning tab's figure cards show their list when pressed. Owner approval needed |
+| 1.58 | 2026-12-22 | Zebron platform team (written with Claude) | §13: hiding the Ask for help button and bringing it back. Owner approval needed |

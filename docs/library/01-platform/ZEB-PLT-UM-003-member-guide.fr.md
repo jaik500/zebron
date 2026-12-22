@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.56
+version: 1.58
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -99,6 +99,8 @@ Appuyez sur votre photo (ou l’icône de compte) en haut, ou allez sur
 - **Informations personnelles** : nom, coordonnées, lieu, présentation, site
   web → **Enregistrer**. Votre e-mail, téléphone et code postal restent privés.
 - **Learning** : vos cours, certificats, certifications, parcours et résultats.
+  Touchez **En cours**, **Terminé** ou **Tests passés** pour ne voir que cette liste ;
+  **Tout afficher** rétablit le reste.
 - **Paramètres** : **Apparence** (ci-dessous) ; le changement de mot de passe
   vous envoie un lien par e-mail ; **Demandes d’assistance** ; **Se
   déconnecter**. Pour supprimer votre compte, ouvrez une demande d’assistance.
@@ -608,7 +610,9 @@ Zebron n’est pas le prestataire : contactez-le directement pour son service.
 
 - **Demander de l’aide** (le robot, en bas à droite) répond à partir des articles d’aide
   de Zebron et de votre organisation, selon votre rôle, et cite ses sources. Les liens des réponses et des sources s’ouvrent : les pages
-  de Zebron sur place, les autres sites dans un nouvel onglet. Les réponses de l’IA peuvent être fausses : vérifiez les sources.
+  de Zebron sur place, les autres sites dans un nouvel onglet. Pour masquer le bouton,
+  touchez le **×** dans son coin ; pour le retrouver : **Plus → Afficher Demander de
+  l’aide** (téléphone) ou **Afficher Demander de l’aide** dans le pied de page (ordinateur). Les réponses de l’IA peuvent être fausses : vérifiez les sources.
 - **Demandes d’assistance** : **Aide et assistance** (tableau de bord ou menu
   du compte), **Demandes d’assistance** sur votre profil, ou `/support` (aussi
   pour les visiteurs). Choisissez une catégorie et une urgence, et décrivez le
@@ -711,3 +715,5 @@ sinon ouvrez une demande sur `/support`.
 | 1.54 | 2026-12-21 | Zebron platform team (rédigé avec Claude) | §5 : le mode sombre s’applique aussi à l’apprentissage, au Test Center, aux offres d’emploi, aux ressources, au blog et aux autres applications publiques. Approbation du propriétaire nécessaire |
 | 1.55 | 2026-12-22 | Zebron platform team (rédigé avec Claude) | §2 : ce qui est en français avec Français (toutes les pages sauf l’administration de la plateforme ; les leçons des cours restent en anglais). Approbation du propriétaire nécessaire |
 | 1.56 | 2026-12-22 | Zebron platform team (rédigé avec Claude) | §13 : les liens des réponses et des sources de l’assistant s’ouvrent. Approbation du propriétaire requise |
+| 1.57 | 2026-12-22 | Zebron platform team (rédigé avec Claude) | §2 : les cartes de chiffres de l’onglet Formation affichent leur liste. Approbation du propriétaire requise |
+| 1.58 | 2026-12-22 | Zebron platform team (rédigé avec Claude) | §13 : masquer le bouton Demander de l’aide et le retrouver. Approbation du propriétaire requise |

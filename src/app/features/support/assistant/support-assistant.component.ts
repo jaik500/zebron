@@ -8,6 +8,7 @@ import {
   input,
   signal,
   viewChild,
+  untracked,
 } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
@@ -19,6 +20,7 @@ import { firebaseFunctions } from '../../../core/services/firebase-config';
 import { HelpAssistantSettingsService } from '../../../core/services/help-assistant-settings.service';
 import { DEFAULT_HELP_ASSISTANT_SETTINGS } from '../../../core/models/help-assistant-settings.model';
 import { PersonalizationService } from '../../../core/services/personalization.service';
+import { AssistantVisibilityService } from '../../../core/services/assistant-visibility.service';
 import { AssistantIconComponent } from './assistant-icon.component';
 import { FormattedTextComponent } from '../../../shared/text-format/formatted-text.component';
 
@@ -77,16 +79,33 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     @if (settings().enabled) {
-    @if (!open()) {
+    @if (!open() && visibility.hidden()) {
+      @if (justHidden()) {
+        <p class="fixed bottom-[calc(1.25rem+var(--zb-app-nav-offset,0px))] right-5 z-40 max-w-[16rem] rounded-xl bg-navy px-3 py-2 text-xs text-white shadow-lg" role="status">
+          {{ 'Ask for help is hidden. To bring it back: More in the bottom bar on phones, or the footer on computers.' | t }}
+        </p>
+      }
+    } @else if (!open()) {
+      <div class="fixed bottom-[calc(1.25rem+var(--zb-app-nav-offset,0px))] right-5 z-40">
       <button
         type="button"
-        class="fixed bottom-[calc(1.25rem+var(--zb-app-nav-offset,0px))] right-5 z-40 flex h-14 min-w-14 items-center justify-center gap-2 rounded-full bg-gradient-to-br from-brand to-brand-dark text-white shadow-lg transition-all duration-300 hover:brightness-110 sm:pl-4 sm:pr-5 focus:outline-none focus:ring-4 focus:ring-brand/30"
+        class="absolute -left-2 -top-2 z-10 flex h-6 w-6 items-center justify-center rounded-full border border-gray-200 bg-white text-gray-600 shadow hover:text-navy focus:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
+        [attr.aria-label]="'Hide Ask for help' | t"
+        [title]="'Hide Ask for help' | t"
+        (click)="hideLauncher()"
+      >
+        <mat-icon class="!h-4 !w-4 !text-base" aria-hidden="true">close</mat-icon>
+      </button>
+      <button
+        type="button"
+        class="flex h-14 min-w-14 items-center justify-center gap-2 rounded-full bg-gradient-to-br from-brand to-brand-dark text-white shadow-lg transition-all duration-300 hover:brightness-110 sm:pl-4 sm:pr-5 focus:outline-none focus:ring-4 focus:ring-brand/30"
         [attr.aria-label]="'Open the Zebron help assistant' | t"
         (click)="open.set(true)"
       >
         <app-assistant-icon class="h-9 w-9 sm:h-8 sm:w-8" />
         <span class="hidden font-semibold sm:inline">{{ 'Ask for help' | t }}</span>
       </button>
+      </div>
     } @else {
       <section
         class="fixed inset-x-0 bottom-0 z-50 flex h-[85vh] flex-col overflow-hidden rounded-t-2xl border border-gray-200 bg-white shadow-2xl sm:inset-x-auto sm:bottom-5 sm:right-5 sm:h-[36rem] sm:w-[24rem] sm:rounded-2xl"
@@ -281,6 +300,18 @@ export class SupportAssistantComponent {
 
   private readonly router = inject(Router);
   private readonly personalization = inject(PersonalizationService);
+  protected readonly visibility = inject(AssistantVisibilityService);
+  /** The note after hiding shows for a few seconds. */
+  protected readonly justHidden = signal(false);
+  private readonly openWhenShown = effect(() => {
+    if (this.visibility.openRequested() > 0) untracked(() => this.open.set(true));
+  });
+
+  protected hideLauncher(): void {
+    this.visibility.hide();
+    this.justHidden.set(true);
+    setTimeout(() => this.justHidden.set(false), 8000);
+  }
   private readonly scroller = viewChild<ElementRef<HTMLElement>>('scroller');
 
   private readonly assistantSettings = inject(HelpAssistantSettingsService);

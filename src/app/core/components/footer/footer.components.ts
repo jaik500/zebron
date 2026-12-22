@@ -7,6 +7,7 @@ import { AppearanceButtonComponent } from '../../../shared/components/appearance
 import { followsAppearance } from '../../appearance/appearance';
 import { AuthService } from '../../services/auth.service';
 import { PwaService } from '../../services/pwa.service';
+import { AssistantVisibilityService } from '../../services/assistant-visibility.service';
 import { ZEBRON_SOCIAL_LINKS } from '../../config/social-links';
 import { TranslatePipe } from '../../i18n/translate.pipe';
 
@@ -171,6 +172,11 @@ import { TranslatePipe } from '../../i18n/translate.pipe';
                On the left, clear of the Ask for help button. -->
           @if (showMode()) {
             <app-appearance-button class="mt-4 hidden lg:block" />
+          }
+          @if (assistant.hidden()) {
+            <button type="button" class="mt-4 inline-flex items-center gap-1.5 rounded-lg border border-white/20 px-3 py-1.5 text-sm text-white/80 transition hover:text-white" (click)="assistant.show()">
+              <span class="material-icons text-base" aria-hidden="true">support_agent</span>{{ 'Show Ask for help' | t }}
+            </button>
           }
           </div>
 
@@ -398,6 +404,7 @@ export class FooterComponent {
   protected readonly pwa = inject(PwaService);
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
+  protected readonly assistant = inject(AssistantVisibilityService);
 
   private readonly url = toSignal(
     this.router.events.pipe(

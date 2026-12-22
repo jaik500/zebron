@@ -551,4 +551,11 @@ export const FR_MEMBER: Readonly<Record<string, string>> = {
   "Part-time": "Temps partiel",
   "Hybrid": "Hybride",
   "Zebron Test Center": "Centre d’évaluation Zebron",
+  'Show only these': 'Afficher uniquement ceux-ci',
+  'Show everything': 'Tout afficher',
+  'Showing only: {0}': 'Affichage limité : {0}',
+  'No completed course yet.': 'Aucun cours terminé pour l’instant.',
+  'Hide Ask for help': 'Masquer Demander de l’aide',
+  'Show Ask for help': 'Afficher Demander de l’aide',
+  'Ask for help is hidden. To bring it back: More in the bottom bar on phones, or the footer on computers.': 'Demander de l’aide est masqué. Pour le retrouver : Plus dans la barre du bas sur téléphone, ou le pied de page sur ordinateur.',
 };
