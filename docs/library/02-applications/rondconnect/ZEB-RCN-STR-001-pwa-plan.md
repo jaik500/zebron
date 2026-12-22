@@ -3,11 +3,11 @@ id: ZEB-RCN-STR-001
 title: "RondConnect: an exceptionally optimized PWA (plan)"
 application: Platform
 type: Strategy
-version: 0.1
-status: Draft
+version: 1.0
+status: Approved
 owner: Zebron platform team
-approved_by:
-approved_on:
+approved_by: Zebron owner
+approved_on: 2026-12-22
 created: 2026-12-22
 last_reviewed:
 next_review:
@@ -17,7 +17,7 @@ language: en
 
 # RondConnect: an exceptionally optimized PWA (plan)
 
-**Draft for the owner's decision.** Measurements are from the code and the
+**Approved 22 December 2026; phase 1 in progress.** Measurements are from the code and the
 production build of 22 December 2026 (commit `c093e95`).
 
 ## 1. Purpose
@@ -85,10 +85,15 @@ paid services; phase 4 has a small monthly cost (section 8).
 
 ### Phase 1: measure (1 week)
 
+**Built (22 December 2026).** `WebVitalsService` (src/app/core/performance) measures LCP, INP, CLS, FCP and TTFB on 1 page load in 4 (`VITALS_SAMPLE_RATE`), loading the `web-vitals` library only on those, when the page is idle. When the page is hidden it sends one record to `POST /api/vitals` (src/server.ts), which checks it (`cleanVitalsRecord`) and writes one structured log line (`message: webvitals`). No Firestore writes, no personal data: route group without ids, country setting, language, connection type, device memory, installed or not, first or returning visit. `node scripts/web-vitals-report.mjs [--prod] [--days N] [--route /community]` prints the 75th percentile and share of good visits overall and by country, connection, first or returning visit, installed, device memory and page. Decision 5 (where numbers are kept) taken: server logs, no new service.
+
+**Baseline (Lighthouse, slow 4G phone, zebron.org home, 22 December 2026):** performance score 23, first content 7.8 s, LCP 15.0 s, blocking time 750 ms, CLS 0.29, **2.7 MB downloaded** (2.1 MB JavaScript, 317 KB styles). RondConnect (`/community`) sends signed-out visitors to sign-in, so it has no separate signed-out number. **Cause found:** zebron.org sent every file uncompressed (no gzip or Brotli). Fixed in `src/server.ts` with the `compression` middleware, which brings the code to about 530 KB; the remaining startup size is phase 2. CLS 0.3–0.6 on several pages (Market, Jobs, RondConnect) is also to fix in phase 2. Every release now records these numbers (ZEB-PLT-SOP-001 step 17).
+
+As planned:
+
+
 - Record Core Web Vitals (LCP, INP, CLS) and the connection type from real
-  visits with the small `web-vitals` library, sampled (for example 10 % of
-  visits), into a cheap store (a daily-rolled Firestore document per country,
-  or Google Analytics if it is already used). No personal data.
+  visits with the small `web-vitals` library, sampled, with no personal data.
 - One Lighthouse run per release on a throttled "slow 4G, low-end phone"
   profile for `/community`, kept in the release note.
 - **Target set from it:** for example "LCP under 2.5 s for 75 % of visits in
@@ -162,11 +167,11 @@ same Firebase backend, rules and functions.
 
 ## 10. Decisions for the owner
 
-1. Approve the plan and the order of phases.
+1. ~~Approve the plan and the order of phases.~~ Approved 22 December 2026.
 2. `minInstances: 1` on production (cost against faster first visits).
 3. Data saver **on by default** on slow connections in Cameroon?
 4. Play Store listing (phase 5): yes or later?
-5. Where speed numbers are kept (Firestore summary or Google Analytics).
+5. ~~Where speed numbers are kept.~~ Server logs (phase 1).
 
 ## 11. Risks
 
@@ -182,3 +187,5 @@ same Firebase backend, rules and functions.
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-22 | Zebron platform team (written with Claude) | First draft, from the owner's request and measurements of commit `c093e95` |
+| 1.0 | 2026-12-22 | Zebron owner | Approved ("Approve, start phase 1") |
+| 1.0 | 2026-12-22 | Zebron platform team (written with Claude) | Phase 1 built: speed from real visits, report script; decision 5 taken (server logs) |

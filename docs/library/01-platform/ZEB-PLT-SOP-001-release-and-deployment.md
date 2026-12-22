@@ -3,7 +3,7 @@ id: ZEB-PLT-SOP-001
 title: "SOP: Software release and deployment"
 application: Platform
 type: Standard operating procedure
-version: 1.0
+version: 1.1
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -86,14 +86,15 @@ conversation.
 | 14 | Move production to master: `git push origin master:production` | Release operator | Fast-forward; GitHub shows `production` at the same commit as `master` | "non-fast-forward": `production` has commits `master` lacks (for example after a rollback). Stop and ask; never force-push without the approver |
 | 15 | Wait for the production build (zebron-2b49f → App Hosting → zebron-web → Rollouts), then open https://zebron.org | Release operator | Rollout finished; the change is live; **no** staging badge | Build failed or the site is broken: roll back (Exceptions) and tell the approver |
 | 16 | Import the knowledge articles in production: **Admin → Knowledge Center → Import guide** (/admin/knowledge/import-guide) → **Import** | Platform administrator | "Imported" with the new guide edition; the help assistant uses them within about 5 minutes | Import errors: fix the article in `guide-articles.ts` and release again |
-| 17 | Write the release notes (template ZEB-GOV-TPL-005) and add them to the register | Release operator | Notes list what changed, what was deployed and the rollback build | — |
+| 17 | Measure speed on a slow phone: `npx -y lighthouse@12 https://zebron.org/ --only-categories=performance --form-factor=mobile --throttling-method=simulate --quiet --chrome-flags="--headless=new"` (and any page the release changed). For the last 7 days of real visits: `node scripts/web-vitals-report.mjs --prod` in PowerShell | Release operator | Score, LCP and bytes downloaded, to put in the release notes; no big step back from the last release | LCP or bytes clearly worse: find the cause (a new library at startup, a large image) and fix it in the next release |
+| 18 | Write the release notes (template ZEB-GOV-TPL-005), including the speed numbers from step 17, and add them to the register | Release operator | Notes list what changed, what was deployed, the speed and the rollback build | — |
 
 ## 6. Done when
 
 - zebron.org runs the released commit (`production` = `master`), with
   functions, rules and indexes deployed to both projects.
 - The articles are imported in production.
-- The release notes are written.
+- The speed is measured and the release notes are written.
 
 ## 7. Exceptions
 
@@ -130,3 +131,4 @@ conversation.
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-05 | Zebron platform team | First draft, from the release process set up with staging on 5 December 2026 |
 | 1.0 | 2026-12-05 | Zebron platform team | Approved by the Zebron owner |
+| 1.1 | 2026-12-22 | Zebron platform team (written with Claude) | Step 17: speed on a slow phone (Lighthouse) and from real visits, in the release notes (ZEB-RCN-STR-001 phase 1). Owner approval needed |

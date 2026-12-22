@@ -30,6 +30,7 @@ import { BackToTopComponent } from './shared/components/back-to-top/back-to-top.
 import { PullToRefreshComponent } from './shared/components/pull-to-refresh/pull-to-refresh.component';
 import { OrganizationBrandingService } from './features/partner/branding/organization-branding';
 import { AppInstallService } from './shared/app-install/app-install.service';
+import { WebVitalsService } from './core/performance/web-vitals.service';
 import { PushNotificationService } from './features/notifications/push-notification.service';
 import { RewardsService } from './features/rewards/rewards.service';
 import { ZEBRON_ENVIRONMENT } from './core/environment/environments';
@@ -213,6 +214,9 @@ export class App {
 
     // Keep roles on the sign-in token current (browser only).
     this.claimsSync.start();
+
+    // Speed from real visits, on a sample of page loads (ZEB-RCN-STR-001).
+    inject(WebVitalsService).start();
 
     // Phones: a zoomed-in screen left still for 10 seconds goes back to normal size.
     resetZoomWhenIdle();

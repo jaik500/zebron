@@ -5,6 +5,7 @@ import {
   writeResponseToNodeResponse,
 } from '@angular/ssr/node';
 
+import compression from 'compression';
 import express from 'express';
 
 import { join } from 'node:path';
@@ -20,6 +21,7 @@ import { CountryCode, IP_COUNTRY_META, ZebronRequestContext } from './app/core/c
 import { countryOfIp } from './server/ip-country';
 import { plainValue } from './server/plain-value';
 import { formatMoney } from './app/core/country/money';
+import { cleanVitalsRecord, VITALS_ENDPOINT } from './app/core/performance/web-vitals';
 
 /**
  * Initialize Firebase Admin for server-side operations.
@@ -154,6 +156,14 @@ const CODING_LAB_PYTHON_POLICY = [
   "script-src 'self' 'unsafe-eval' 'wasm-unsafe-eval' https://cdn.jsdelivr.net",
   "connect-src https://cdn.jsdelivr.net",
 ].join('; ');
+
+/**
+ * Compress responses (Brotli or gzip, as the browser accepts): the app's code,
+ * styles and pages are 3 to 4 times smaller on the wire. Responses that already
+ * set Content-Encoding (/api/jobs/open) are left alone. Measured 22 December
+ * 2026 (ZEB-RCN-STR-001): without it zebron.org sent 2.7 MB on a first visit.
+ */
+app.use(compression({ threshold: 1024 }));
 
 app.use((_req, res, next) => {
   res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
@@ -401,6 +411,22 @@ async function openJobs(): Promise<OpenJobsPayload> {
   }
   return openJobsLoading;
 }
+
+/**
+ * Speed from real visits (WebVitalsService, sampled). Each valid record becomes
+ * one structured log line (message webvitals); scripts/web-vitals-report.mjs
+ * summarizes them. Nothing is stored in Firestore.
+ */
+app.post(VITALS_ENDPOINT, express.json({ limit: '2kb', type: ['application/json', 'text/plain'] }), (req, res) => {
+  const record = cleanVitalsRecord(req.body);
+  if (record) console.log(JSON.stringify({ severity: 'INFO', message: 'webvitals', vitals: record }));
+  res.setHeader('Cache-Control', 'no-store');
+  res.status(204).end();
+});
+// Malformed or oversized records: answer 400 without logging an error.
+app.use(VITALS_ENDPOINT, (_error: unknown, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
+  res.status(400).end();
+});
 
 app.get('/api/jobs/open', async (req, res) => {
   try {
