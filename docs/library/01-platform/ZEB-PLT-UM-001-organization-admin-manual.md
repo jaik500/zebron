@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.6
+version: 1.7
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -232,7 +232,18 @@ notification. **Change interview** sends one more email; **Cancel
 interview** sends none (tell the candidate yourself). New applications
 notify your owners, administrators and managers on their phones (if
 notifications are on); no email. Status changes and interviews are in your
-audit log. Offer letters and employee records are not built yet.
+audit log. Offer letters are not built yet.
+
+**Employees** (owners, administrators and managers): **Manage jobs →
+Employees** (`/companies/{your company}/employees`) keeps a record of your
+staff, contractors, interns and volunteers. On an application marked
+**Hired**, **Create employee** opens the employee form filled from the
+application; **Add employee** adds someone by hand. Each record has the job
+title, type, start date, contact, manager and, for owners and administrators
+only, pay. Filters show **Active**, **Starting soon** and **Ended**. Owners and
+administrators can **End employment** (last day and reason) and **Restore
+employment**. Records are kept 5 years after the last day, then deleted.
+Changes are in your audit log. Documents and onboarding checklists come later.
 
 ## 8. Contract & Billing and requests to Zebron
 
@@ -467,3 +478,4 @@ reason on that page; contact Zebron.
 | 1.5 | 2026-12-22 | Zebron platform team (written with Claude) | Onboarding: organization pages are in French when a person chooses Français; your own content stays as written. Owner approval needed |
 | 1.5 | 2026-12-22 | Zebron owner | Approved 1.1 to 1.5 ("approve manuals") |
 | 1.6 | 2026-12-22 | Zebron platform team (written with Claude) | §7: Take applications on Zebron, Applications and interviews (managers included). Owner approval needed |
+| 1.7 | 2026-12-22 | Zebron platform team (written with Claude) | §7: Employees (employee records, Create employee on Hired applications). Owner approval needed |

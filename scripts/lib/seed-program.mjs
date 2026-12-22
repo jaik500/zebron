@@ -21,6 +21,9 @@
  *                 (learner progress and results are kept)
  *   --update-programs  only set program and step on existing courses, and
  *                 write the program's certification (add --apply to write)
+ *
+ * Project: GCLOUD_PROJECT, default production (zebron-2b49f). For staging run
+ * with GCLOUD_PROJECT=zebron-staging (gcloud sign-in, see openFirestore).
  */
 import { readdir } from "node:fs/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";

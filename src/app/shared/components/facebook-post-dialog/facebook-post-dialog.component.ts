@@ -93,7 +93,7 @@ export const FACEBOOK_MESSAGE_MAX = 2000;
         }
         <span class="flex-1 text-xs text-slate-500 dark:text-slate-400">{{ 'Posts as Zebron, straight away. Your personal profile isn\\u0027t shown.' | t }}</span>
         <button type="button" (click)="close()" [disabled]="posting()" class="h-9 rounded-lg border border-slate-300 px-4 text-sm font-semibold dark:border-slate-600">{{ 'Cancel' | t }}</button>
-        <button type="button" data-testid="facebook-post-submit" (click)="post()" [disabled]="posting()" class="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#1877f2] px-4 text-sm font-semibold text-white hover:bg-[#166fe5] disabled:opacity-60">
+        <button type="button" data-testid="facebook-post-submit" (click)="post()" [disabled]="posting()" class="inline-flex h-9 items-center gap-1.5 rounded-lg bg-[#1877f2] px-4 text-sm font-semibold text-white hover:opacity-90 disabled:opacity-60">
           <mat-icon class="!h-4 !w-4 !text-[16px]" aria-hidden="true">send</mat-icon>
           {{ (posting() ? 'Posting…' : 'Post to Facebook') | t }}
         </button>

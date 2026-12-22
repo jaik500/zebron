@@ -449,6 +449,13 @@ export const routes: Routes = [
         loadComponent: () => import('./features/companies/company-job-applications.component').then((m) => m.CompanyJobApplicationsComponent),
     },
     {
+        // Employee records (ZEB-PLT-ARC-004): owners, administrators and managers.
+        path: 'companies/:key/employees',
+        canActivate: [authGuard],
+        data: { title: 'Zebron | Employees', header: 'Companies' },
+        loadComponent: () => import('./features/companies/company-employees.component').then((m) => m.CompanyEmployeesComponent),
+    },
+    {
         path: 'companies/:key/jobs/new',
         canActivate: [authGuard],
         data: { title: 'Zebron | Post a job', header: 'Companies' },

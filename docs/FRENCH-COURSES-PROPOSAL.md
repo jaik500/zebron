@@ -41,6 +41,7 @@ and do not prepare for exams that are only given in English.
 | 1 | **Job Interview Essentials** | Useful to everyone looking for work; short, so a good pilot. | 4 lessons, 29 min |
 | 1 | **Zebron Application** (how to use Zebron) | New Cameroonian members need it first. | 1 course, 1.8 h |
 | 2 | **Professional Skills Program** | Communication, teamwork, workplace habits: what Cameroonian employers ask for. Can go course by course. | 17 courses, 12.8 h |
+| 2 | **Marketing and Digital Marketing Program** (added 22 December 2026) | Written for Cameroon (FCFA, MoMo and Orange Money, WhatsApp selling); most of its learners read French first. A French copy should follow the English one closely. | 9 courses, 7.3 h |
 | 2 | **Introduction to Cybersecurity** | Phishing and Mobile Money fraud are real risks; general, not US-specific. | 7 lessons, 1.1 h |
 | 3 | **Web Foundations Program** (first courses) | Entry into tech jobs and freelancing. Code stays in English; only the explanations change. | 7 courses, 11.3 h |
 | Later | ServiceNow, AWS, Security+, Angular | Certification exams and job ads are in English; learners need the English terms. Keep in English. |

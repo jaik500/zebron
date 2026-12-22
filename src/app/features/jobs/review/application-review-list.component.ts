@@ -3,6 +3,11 @@ import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
+import { MatDialog } from '@angular/material/dialog';
+import { HotToastService } from '@ngxpert/hot-toast';
+import { firebaseAuth } from '../../../core/services/firebase-config';
+import { EmployeeFormDialogComponent, EmployeeFormData } from '../../companies/employee-form-dialog.component';
+import { EmployeesService } from '../../companies/employees.service';
 
 import { I18nService } from '../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
@@ -119,6 +124,17 @@ function pad(value: number): string {
                 <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">event</mat-icon>
                 {{ (application.interview ? 'Change interview' : 'Schedule interview') | t }}
               </button>
+              @if (application.employeeId) {
+                <a [routerLink]="['/companies', application.employerOrganizationId || application.organizationId, 'employees']"
+                  class="inline-flex h-9 items-center gap-1 rounded-lg border border-emerald-600 px-3 text-sm font-semibold text-emerald-700 hover:bg-emerald-50 dark:text-emerald-300 dark:hover:bg-emerald-950" data-testid="application-employee-link">
+                  <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">badge</mat-icon> {{ 'Employee record' | t }}
+                </a>
+              } @else if (application.status === 'hired') {
+                <button type="button" class="inline-flex h-9 items-center gap-1 rounded-lg bg-brand px-3 text-sm font-semibold text-white hover:bg-brand-dark"
+                  (click)="createEmployee(application)" data-testid="application-create-employee">
+                  <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">person_add</mat-icon> {{ 'Create employee' | t }}
+                </button>
+              }
             </div>
 
             @if (application.interview; as interview) {
@@ -215,6 +231,9 @@ export class ApplicationReviewListComponent {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly i18n = inject(I18nService);
+  private readonly dialog = inject(MatDialog);
+  private readonly toast = inject(HotToastService);
+  private readonly employees = inject(EmployeesService);
 
   /** The organization whose applications to show; null: every application (Zebron administrators). */
   readonly organizationId = input<string | null>(null);
@@ -373,6 +392,38 @@ export class ApplicationReviewListComponent {
       console.error('Cancelling the interview failed:', error);
       this.error.set('The change could not be saved. Reload the page and try again.');
     }
+  }
+
+  /** Create an employee record from a Hired application (ZEB-PLT-ARC-004); pay fields for owners, administrators and Zebron administrators. */
+  protected async createEmployee(application: ReviewedApplication): Promise<void> {
+    const token = await firebaseAuth.currentUser?.getIdTokenResult().catch(() => null);
+    const claims = (token?.claims ?? {}) as Record<string, unknown>;
+    const roles = (claims['zorg'] ?? {}) as Record<string, string>;
+    const role = application.organizationId ? roles[application.organizationId] : '';
+    const canSeePay = claims['zpa'] === true || role === 'org_owner' || role === 'org_admin';
+    this.dialog.open<EmployeeFormDialogComponent, EmployeeFormData>(EmployeeFormDialogComponent, {
+      width: '720px',
+      maxWidth: '96vw',
+      autoFocus: 'first-tabbable',
+      data: {
+        title: 'Create employee',
+        canSeePay,
+        employee: {
+          name: application.name,
+          email: application.email,
+          phone: application.phone,
+          city: application.city,
+          jobTitle: application.jobTitle,
+          type: 'contractor',
+          startDate: Date.now(),
+        },
+        save: async (employee) => {
+          const result = await this.employees.create(employee, { applicationId: application.id });
+          this.patch(application.id, { employeeId: result.employeeId, employerOrganizationId: result.organizationId });
+          this.toast.success(this.i18n.t('Employee record created.'));
+        },
+      },
+    });
   }
 
   private patch(id: string, change: Partial<ReviewedApplication>): void {
