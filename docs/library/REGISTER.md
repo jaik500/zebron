@@ -114,6 +114,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-068 | 2026-12-22: help assistant links and hiding, Learning cards, footer | `d7eb1e6` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-068-2026-12-22.md` |
 | ZEB-PLT-RN-069 | 2026-12-22: country profiles, ZEF phase 1 | `3ba5fe4` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-069-2026-12-22.md` |
 | ZEB-PLT-RN-070 | 2026-12-22: assistant favours the person's country | `d04a4de` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-070-2026-12-22.md` |
+| ZEB-PLT-RN-071 | 2026-12-22: compressed site, speed measurement, page headers, backups | `57b3987` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-071-2026-12-22.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
