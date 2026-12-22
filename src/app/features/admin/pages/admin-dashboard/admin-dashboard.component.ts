@@ -1,6 +1,7 @@
 import { Component, computed, effect, inject, signal } from '@angular/core';
 import { doc, getDoc, updateDoc } from 'firebase/firestore';
 import { FormsModule } from '@angular/forms';
+import { PageBarComponent } from '../../../../shared/components/page-bar/page-bar.component';
 import { Router, RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 
@@ -45,262 +46,18 @@ function cardRoutes(card: AdminDashboardCard): string[] {
 @Component({
   selector: 'app-admin-dashboard',
   standalone: true,
-  imports: [RouterLink, FormsModule, MatIconModule],
+  imports: [RouterLink, FormsModule, MatIconModule, PageBarComponent],
   template: `
     <div class="min-h-screen bg-gray-50 mt-16">
-      <!-- =========================================================
-           ADMIN DASHBOARD HEADER
-           ========================================================= -->
-      <header
-        class="hidden sm:block
-               border-b border-gray-200
-               bg-[#2a835f]
-               text-white"
-      >
-        <div
-          class="mx-auto flex max-w-7xl
-                 items-center justify-between
-                 gap-4 px-5
-                 sm:px-6 lg:px-8"
-        >
-          <!-- =====================================================
-               DASHBOARD TITLE
-               ===================================================== -->
-          <div class="min-w-0">
-            <p class="text-sm text-white/80">Manage Zebron resources and database content.</p>
-          </div>
-
-          <!-- =====================================================
-               DASHBOARD HEADER ACTIONS
-               ===================================================== -->
-          <div class="flex items-center">
-            <!-- ===================================================
-                 DESKTOP ACTIONS
-                 =================================================== -->
-            <div
-              class="hidden
-                     items-center
-                     gap-3
-                     sm:flex"
-            >
-              <!-- Mailbox -->
-              <a
-                routerLink="/admin/contact"
-                class="shrink-0
-                       rounded-lg
-                       border border-white/30
-                       bg-white/10
-                       px-3 py-1
-                       text-sm font-semibold
-                       text-white
-                       transition
-                       hover:bg-white/20"
-              >
-                Mailbox
-              </a>
-
-              <!-- Public site -->
-              <a
-                routerLink="/resources"
-                class="shrink-0
-                       rounded-md
-                       border border-white/30
-                       bg-white/10
-                       px-3 py-1
-                       text-sm font-semibold
-                       text-white
-                       transition
-                       hover:bg-white/20"
-              >
-                View site
-              </a>
-
-              <!-- Sign out -->
-              <button
-                type="button"
-                (click)="signOut()"
-                [disabled]="signingOut()"
-                class="shrink-0
-                       rounded-lg
-                       border border-white/30
-                       bg-white/10
-                       px-3 py-1
-                       text-sm font-semibold
-                       text-white
-                       transition
-                       hover:bg-white/20
-                       disabled:cursor-not-allowed
-                       disabled:opacity-50"
-              >
-                @if (signingOut()) {
-                  Signing out...
-                } @else {
-                  Sign out
-                }
-              </button>
-            </div>
-
-            <!-- ===================================================
-                 MOBILE THREE-DOT MENU
-                 =================================================== -->
-            <div class="relative sm:hidden">
-              <!-- Three vertical dots -->
-              <button
-                type="button"
-                (click)="toggleMoreMenu()"
-                class="flex h-10 w-10
-                       items-center justify-center
-                       rounded-lg
-                       border border-white/30
-                       bg-white/10
-                       text-2xl font-bold
-                       leading-none text-white
-                       transition
-                       hover:bg-white/20
-                       focus:outline-none
-                       focus:ring-2
-                       focus:ring-white/40"
-                aria-label="Open dashboard menu"
-                aria-haspopup="menu"
-                [attr.aria-expanded]="moreMenuOpen()"
-              >
-                ⋮
-              </button>
-
-              <!-- =================================================
-                   MOBILE MENU
-                   ================================================= -->
-              @if (moreMenuOpen()) {
-                <div
-                  class="absolute right-0 top-12 z-50
-                         w-52 overflow-hidden
-                         rounded-xl border
-                         border-gray-200
-                         bg-white shadow-xl"
-                  role="menu"
-                >
-                  <!-- Mailbox -->
-                  <a
-                    routerLink="/admin/contact"
-                    (click)="closeMoreMenu()"
-                    class="flex items-center gap-3
-                           px-4 py-3
-                           text-sm font-medium
-                           text-gray-700
-                           transition
-                           hover:bg-gray-50"
-                    role="menuitem"
-                  >
-                    <span aria-hidden="true" class="text-base"> 📥 </span>
-
-                    <span> Mailbox </span>
-                  </a>
-
-                  <!-- Resources -->
-                  <a
-                    routerLink="/resources"
-                    (click)="closeMoreMenu()"
-                    class="flex items-center gap-3
-                           px-4 py-3
-                           text-sm font-medium
-                           text-gray-700
-                           transition
-                           hover:bg-gray-50"
-                    role="menuitem"
-                  >
-                    <span aria-hidden="true" class="text-base"> 🌐 </span>
-
-                    <span> Resources </span>
-                  </a>
-
-                  <!-- Home -->
-                  <a
-                    routerLink="/"
-                    (click)="closeMoreMenu()"
-                    class="flex items-center gap-3
-                           px-4 py-3
-                           text-sm font-medium
-                           text-gray-700
-                           transition
-                           hover:bg-gray-50"
-                    role="menuitem"
-                  >
-                    <span aria-hidden="true" class="text-base"> 🏠 </span>
-
-                    <span> Home </span>
-                  </a>
-
-                  <!-- Sign out -->
-                  <button
-                    type="button"
-                    (click)="signOut(); closeMoreMenu()"
-                    [disabled]="signingOut()"
-                    class="flex w-full
-                           items-center gap-3
-                           px-4 py-3
-                           text-left text-sm
-                           font-medium
-                           text-gray-700
-                           transition
-                           hover:bg-gray-50
-                           disabled:cursor-not-allowed
-                           disabled:opacity-50"
-                    role="menuitem"
-                  >
-                    <span aria-hidden="true" class="text-base"> ↪ </span>
-
-                    @if (signingOut()) {
-                      <span> Signing out... </span>
-                    } @else {
-                      <span> Sign out </span>
-                    }
-                  </button>
-                </div>
-              }
-            </div>
-          </div>
-        </div>
-      </header>
-
-      <!-- =========================================================
-           ADMINISTRATOR INFORMATION
-           ========================================================= -->
-      @if (authService.user(); as user) {
-        <section
-          class="hidden sm:block
-                 bg-[#032D42]/5
-                 px-4 py-1
-                 sm:px-6"
-        >
-          <div
-            class="flex w-full
-                   items-center
-                   justify-between
-                   gap-3
-                   whitespace-nowrap"
-          >
-            <!-- Administrator information -->
-            <div
-              class="min-w-0 truncate
-                     text-sm font-semibold
-                     uppercase
-                     tracking-wide
-                     text-[#007979]"
-            >
-              {{ user.displayName || user.email }}
-            </div>
-
-            <!-- Administrator label -->
-            <p
-              class="shrink-0
-                     text-sm
-                     text-gray-600"
-            >
-              Administrator
-            </p>
-          </div>
-        </section>
-      }
+      <!-- Page bar (same as RondConnect and Market). Sign out is in the account menu. -->
+      <app-page-bar icon="admin_panel_settings" title="Admin dashboard" text="Manage Zebron resources and database content.">
+        <a routerLink="/admin/contact" class="zb-bar-action" aria-label="Mailbox" data-testid="admin-mailbox">
+          <mat-icon aria-hidden="true">mail</mat-icon><span class="max-sm:hidden">Mailbox</span>
+        </a>
+        <a routerLink="/resources" class="zb-bar-action" aria-label="View site" data-testid="admin-view-site">
+          <mat-icon aria-hidden="true">open_in_new</mat-icon><span class="max-sm:hidden">View site</span>
+        </a>
+      </app-page-bar>
 
       <!-- =========================================================
            MAIN CONTENT
@@ -316,15 +73,6 @@ function cardRoutes(card: AdminDashboardCard): string[] {
              ======================================================= -->
         <section class="mt-1">
           <div class="w-full">
-            <p
-              class="text-xs
-                     font-semibold
-                     uppercase
-                     tracking-wider
-                     text-[#7ED6D1]"
-            >
-              Zebron Administration
-            </p>
 
             <div class="flex w-full flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <h2

@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject, signal, untracked } from '@angular/core';
+import { PageBarComponent } from '../../shared/components/page-bar/page-bar.component';
+import { ChangeDetectionStrategy, Component, ElementRef, afterNextRender, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
@@ -50,53 +51,32 @@ const RECENT_KEY = 'zebron.market.recent';
 @Component({
   selector: 'app-market',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormsModule, RouterLink, MatIconModule, MatMenuModule, TranslatePipe, MarketCardComponent],
+  imports: [PageBarComponent, FormsModule, RouterLink, MatIconModule, MatMenuModule, TranslatePipe, MarketCardComponent],
   template: `
     <div class="mt-16">
-     <header class="bg-gradient-to-r from-brand via-brand-via to-brand-end text-white">
-      <div class="zb-page flex items-end justify-between gap-3 py-2 sm:py-2.5">
-        <div class="min-w-0 flex-1">
-          <div class="flex items-center justify-between gap-2">
-            <h1 class="text-2xl font-semibold text-white">{{ 'Market' | t }}</h1>
-            <!-- Phones: Saved beside a ⋮ menu with My items, Sell and Saved. -->
-            <div class="flex shrink-0 items-center gap-1 sm:hidden">
-              <a [routerLink]="signedIn() ? '/market/saved' : '/login'" [attr.aria-label]="'Saved' | t" [title]="'Saved' | t"
-                class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-white text-brand hover:bg-teal-50" data-testid="market-saved-icon">
-                <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px] !leading-none">favorite_border</mat-icon>
-              </a>
-              <button type="button" [matMenuTriggerFor]="marketMenu" [attr.aria-label]="'More' | t" [title]="'More' | t"
-                class="inline-flex h-10 w-10 items-center justify-center rounded-full text-white hover:bg-always-white/15" data-testid="market-more">
-                <mat-icon aria-hidden="true">more_vert</mat-icon>
-              </button>
-              <mat-menu #marketMenu="matMenu" xPosition="before">
-                <a mat-menu-item [routerLink]="signedIn() ? '/market/mine' : '/login'">
-                  <mat-icon aria-hidden="true">inventory_2</mat-icon><span>{{ 'My items' | t }}</span>
-                </a>
-                <a mat-menu-item [routerLink]="signedIn() ? '/market/sell' : '/login'">
-                  <mat-icon aria-hidden="true">add</mat-icon><span>{{ 'Sell' | t }}</span>
-                </a>
-                <a mat-menu-item [routerLink]="signedIn() ? '/market/saved' : '/login'">
-                  <mat-icon aria-hidden="true">favorite_border</mat-icon><span>{{ 'Saved' | t }}</span>
-                </a>
-              </mat-menu>
-            </div>
-          </div>
-          <p class="text-sm text-white">{{ 'Buy and sell near you. You deal directly with the seller.' | t }}</p>
-        </div>
-        <div class="hidden flex-wrap gap-2 sm:flex">
-          @if (signedIn()) {
-            <a routerLink="/market/saved" class="inline-flex h-10 items-center gap-1 rounded-full border border-white/50 bg-always-white/5 px-3 text-sm font-semibold text-white hover:bg-always-white/20" data-testid="market-saved-link">
-              <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px] !leading-none">favorite_border</mat-icon>{{ 'Saved' | t }}
-            </a>
-            <a routerLink="/market/mine" class="inline-flex h-10 items-center rounded-full border border-white/50 bg-always-white/5 px-3 text-sm font-semibold text-white hover:bg-always-white/20">{{ 'My items' | t }}</a>
-          }
-          <a [routerLink]="signedIn() ? '/market/sell' : '/login'" data-testid="market-sell"
-            class="inline-flex h-10 items-center gap-1 rounded-full bg-white px-4 text-sm font-semibold text-brand hover:bg-teal-50">
-            <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px] !leading-none">add</mat-icon>{{ 'Sell' | t }}
-          </a>
-        </div>
-      </div>
-     </header>
+     <app-page-bar icon="storefront" [title]="'Market' | t" [text]="'Buy and sell near you. You deal directly with the seller.' | t">
+       @if (signedIn()) {
+         <a routerLink="/market/saved" class="zb-bar-action" [attr.aria-label]="'Saved' | t" data-testid="market-saved-link">
+           <mat-icon aria-hidden="true">favorite_border</mat-icon><span class="max-sm:hidden">{{ 'Saved' | t }}</span>
+         </a>
+         <a routerLink="/market/mine" class="zb-bar-action max-sm:!hidden">{{ 'My items' | t }}</a>
+       }
+       <a [routerLink]="signedIn() ? '/market/sell' : '/login'" data-testid="market-sell" class="zb-bar-action-primary">
+         <mat-icon aria-hidden="true">add</mat-icon>{{ 'Sell' | t }}
+       </a>
+       @if (signedIn()) {
+         <!-- Phones: My items in the ⋮ menu. -->
+         <button type="button" [matMenuTriggerFor]="marketMenu" [attr.aria-label]="'More' | t" [title]="'More' | t"
+           class="inline-flex h-8 w-8 items-center justify-center rounded-full text-white hover:bg-always-white/15 sm:hidden" data-testid="market-more">
+           <mat-icon aria-hidden="true">more_vert</mat-icon>
+         </button>
+         <mat-menu #marketMenu="matMenu" xPosition="before">
+           <a mat-menu-item routerLink="/market/mine">
+             <mat-icon aria-hidden="true">inventory_2</mat-icon><span>{{ 'My items' | t }}</span>
+           </a>
+         </mat-menu>
+       }
+     </app-page-bar>
 
      <div class="zb-page py-4 sm:py-6">
       <!-- Place and search -->
@@ -149,15 +129,32 @@ const RECENT_KEY = 'zebron.market.recent';
       </div>
 
       <!-- Categories -->
-      <div class="mt-3 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]" role="group" [attr.aria-label]="'Categories' | t">
+      <!-- All stays in view; the other chips scroll beside it. -->
+      <div class="mt-3 flex items-start gap-2">
         <button type="button" (click)="setCategory('')" [attr.aria-pressed]="!category()"
-          class="shrink-0 rounded-full border px-3 py-1.5 text-sm" [class]="!category() ? activeChip : chip">{{ 'All' | t }}</button>
+          data-testid="market-chip-all" class="shrink-0 rounded-full border px-3 py-1.5 text-sm" [class]="!category() ? activeChip : chip">{{ 'All' | t }}</button>
+      <div class="relative min-w-0 flex-1">
+      @if (chipsLeft()) {
+        <button type="button" (click)="scrollChips(-1)" [attr.aria-label]="'Previous categories' | t" data-testid="market-chips-left"
+          class="absolute left-0 top-0 z-10 inline-flex h-8 w-8 items-center justify-center rounded-full border border-brand-line-soft bg-white text-navy shadow-md hover:border-brand">
+          <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px] !leading-none">chevron_left</mat-icon>
+        </button>
+      }
+      <div #chips (scroll)="updateChipArrows()" class="flex gap-2 overflow-x-auto scroll-smooth pb-1 [scrollbar-width:none]" role="group" [attr.aria-label]="'Categories' | t">
         @for (c of categories; track c.key) {
           <button type="button" (click)="setCategory(c.key)" [attr.aria-pressed]="category() === c.key"
             class="inline-flex shrink-0 items-center gap-1 rounded-full border px-3 py-1.5 text-sm" [class]="category() === c.key ? activeChip : chip">
             <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-[16px] !leading-none">{{ c.icon }}</mat-icon>{{ c.label | t }}
           </button>
         }
+      </div>
+      @if (chipsRight()) {
+        <button type="button" (click)="scrollChips(1)" [attr.aria-label]="'More categories' | t" data-testid="market-chips-right"
+          class="absolute right-0 top-0 z-10 inline-flex h-8 w-8 items-center justify-center rounded-full border border-brand-line-soft bg-white text-navy shadow-md hover:border-brand">
+          <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px] !leading-none">chevron_right</mat-icon>
+        </button>
+      }
+      </div>
       </div>
 
       <!-- Filters -->
@@ -315,6 +312,28 @@ export class MarketComponent {
   protected readonly categories = MARKET_CATEGORIES;
   protected readonly skeleton = Array.from({ length: 12 }, (_, i) => i);
   protected readonly chip = 'border-brand-line-soft bg-white text-navy hover:border-brand';
+
+  // Category chips scroll sideways; the arrows show when more chips are hidden.
+  private readonly chipRow = viewChild<ElementRef<HTMLElement>>('chips');
+  protected readonly chipsLeft = signal(false);
+  protected readonly chipsRight = signal(false);
+  private readonly chipArrows = afterNextRender(() => {
+    this.updateChipArrows();
+    const row = this.chipRow()?.nativeElement;
+    if (row && typeof ResizeObserver !== 'undefined') new ResizeObserver(() => this.updateChipArrows()).observe(row);
+  });
+
+  protected updateChipArrows(): void {
+    const row = this.chipRow()?.nativeElement;
+    if (!row) return;
+    this.chipsLeft.set(row.scrollLeft > 4);
+    this.chipsRight.set(row.scrollLeft + row.clientWidth < row.scrollWidth - 4);
+  }
+
+  protected scrollChips(direction: 1 | -1): void {
+    const row = this.chipRow()?.nativeElement;
+    row?.scrollBy({ left: direction * Math.max(160, row.clientWidth * 0.7), behavior: 'smooth' });
+  }
   protected readonly activeChip = 'border-brand bg-brand text-white';
 
   protected readonly loading = signal(true);

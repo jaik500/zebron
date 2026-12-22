@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.59
+version: 1.60
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -243,10 +243,11 @@ price range, **Brand new** or **Used**, and **Delivery possible**.
   deposit before you have seen it. Zebron never asks you for payment.
   **Report this item** asks what is wrong; an item is hidden after 3
   reports, or at once when a young person's safety is at risk.
-- **Buttons at the top:** on computers, **Saved**, **My items** and **Sell**
-  are under the **Market** heading. On phones, a heart (**Saved**) and a
-  **⋮** menu with **My items**, **Sell** and **Saved** sit at the top right,
-  on the same line as **Market**.
+- **Buttons at the top:** **Saved**, **My items** and **Sell** are on the
+  green bar at the top of Market. On phones the bar shows the heart
+  (**Saved**), **Sell** and a **⋮** menu with **My items**.
+- **Categories:** **All** stays at the start; the other categories scroll
+  sideways. Press **›** (or **‹**) to see more.
 - **Sell:** tap **Sell**. You must be **18 or older** (the date of birth
   given for Services is used, or you give it here) and accept the list of
   items not allowed: weapons, drugs, medicines and medical devices,
@@ -653,3 +654,4 @@ ticket at `/support`.
 | 1.58 | 2026-12-22 | Zebron platform team (written with Claude) | §13: hiding the Ask for help button and bringing it back. Owner approval needed |
 | 1.59 | 2026-12-22 | Zebron platform team (written with Claude) | §11: emergency numbers by country on Resources. Owner approval needed |
 | 1.59 | 2026-12-22 | Zebron owner | Approved 1.44 to 1.59 ("approve manuals") |
+| 1.60 | 2026-12-22 | Zebron platform team (written with Claude) | §7: Market buttons on the green bar, category arrows. Owner approval needed |

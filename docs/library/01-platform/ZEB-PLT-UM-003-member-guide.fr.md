@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.59
+version: 1.60
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -273,10 +273,11 @@ pays**. Cherchez avec des mots, touchez une catégorie, et utilisez
   demande jamais de paiement. **Signaler cet article** demande quel est le
   problème ; un article est masqué après 3 signalements, ou aussitôt quand
   la sécurité d’un jeune est en jeu.
-- **Boutons en haut :** sur ordinateur, **Enregistré**, **Mes articles** et
-  **Vendre** sont sous le titre **Marché**. Sur téléphone, un cœur
-  (**Enregistré**) et un menu **⋮** avec **Mes articles**, **Vendre** et
-  **Enregistré** sont en haut à droite, sur la même ligne que **Marché**.
+- **Boutons en haut :** **Enregistré**, **Mes articles** et **Vendre** sont
+  sur la barre verte en haut du Marché. Sur téléphone, la barre affiche le
+  cœur (**Enregistré**), **Vendre** et un menu **⋮** avec **Mes articles**.
+- **Catégories :** **Tous** reste au début ; les autres catégories défilent
+  sur le côté. Touchez **›** (ou **‹**) pour en voir plus.
 - **Vendre :** touchez **Vendre**. Vous devez avoir **18 ans ou plus** (la
   date de naissance donnée pour les Services est utilisée, sinon vous
   l’indiquez ici) et accepter la liste des articles interdits : armes,
@@ -723,3 +724,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.58 | 2026-12-22 | Zebron platform team (rédigé avec Claude) | §13 : masquer le bouton Demander de l’aide et le retrouver. Approbation du propriétaire requise |
 | 1.59 | 2026-12-22 | Zebron platform team (rédigé avec Claude) | §11 : numéros d’urgence par pays sur Ressources. Approbation du propriétaire requise |
 | 1.59 | 2026-12-22 | Zebron owner | Approuvé 1.44 à 1.59 ("approve manuals") |
+| 1.60 | 2026-12-22 | Zebron platform team (rédigé avec Claude) | §7 : boutons du Marché sur la barre verte, flèches des catégories. Approbation du propriétaire requise |

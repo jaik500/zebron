@@ -11,6 +11,7 @@ import { collection, doc, getCountFromServer, getDoc, getDocs, limit, onSnapshot
 import { firestore } from '../../../../core/services/firebase-config';
 import { LocalizationService } from '../../../../core/services/localization.service';
 import { CountryService } from '../../../../core/country/country.service';
+import { jobCountryCode, resourceCountry } from '../../../../core/country/country';
 import { AuthService } from '../../../../core/services/auth.service';
 import { RevealDirective } from '../../../../shared/directives/reveal.directive';
 
@@ -104,6 +105,8 @@ interface RondpointItem {
 
 /** How many lines each Le RondPoint column shows. */
 const RONDPOINT_ROWS = 4;
+/** How many newest resources and jobs are read to find the visitor's country's first. */
+const RONDPOINT_PICK = 12;
 
 interface HomeStat {
   label: keyof HomeText;
@@ -1066,11 +1069,20 @@ export class HomeComponent {
     const locale = this.localization.language() === 'fr' ? 'fr-FR' : 'en-US';
     const day = (value: Date) => value.toLocaleDateString(locale, { month: 'short', day: 'numeric' });
 
+    // The newest few, the visitor's country first (then for anyone, then elsewhere).
+    const here = this.country.country();
+    const preferCountry = <T extends { data: () => Record<string, unknown> }>(docs: T[], countryOf: (data: Record<string, unknown>) => string) =>
+      docs
+        .map((document, index) => { const where = countryOf(document.data()); return { document, index, rank: where === here ? 0 : where === 'WORLD' ? 1 : 2 }; })
+        .sort((a, b) => a.rank - b.rank || a.index - b.index)
+        .slice(0, RONDPOINT_ROWS)
+        .map(({ document }) => document);
+
     const resources = async (): Promise<RondpointItem[]> => {
       const snapshot = await getDocs(
-        query(collection(firestore, 'resources'), where('status', '==', 'published'), orderBy('createdAt', 'desc'), limit(RONDPOINT_ROWS)),
+        query(collection(firestore, 'resources'), where('status', '==', 'published'), orderBy('createdAt', 'desc'), limit(RONDPOINT_PICK)),
       );
-      return snapshot.docs.map((document) => {
+      return preferCountry(snapshot.docs, (data) => resourceCountry(data)).map((document) => {
         const data = document.data();
         const added = (data['createdAt'] as { toDate?: () => Date } | undefined)?.toDate?.();
         const free = (data['cost'] as { free?: boolean } | undefined)?.free === true;
@@ -1125,9 +1137,9 @@ export class HomeComponent {
 
     const jobs = async (): Promise<RondpointItem[]> => {
       const snapshot = await getDocs(
-        query(collection(firestore, 'jobs'), where('status', '==', 'active'), orderBy('createdAt', 'desc'), limit(RONDPOINT_ROWS)),
+        query(collection(firestore, 'jobs'), where('status', '==', 'active'), orderBy('createdAt', 'desc'), limit(RONDPOINT_PICK)),
       );
-      return snapshot.docs.map((document) => {
+      return preferCountry(snapshot.docs, (data) => jobCountryCode(data['location'] as { country?: string } | undefined)).map((document) => {
         const data = document.data();
         const place = (data['location'] as { city?: string; state?: string } | undefined) ?? {};
         const area = [place.city, place.state].filter(Boolean).join(', ');

@@ -9,6 +9,9 @@ import { CourseService } from '../../../courses/course.service';
 import { CommunityPostResource } from '../../models/community-post.model';
 import { RESOURCE_DESCRIPTION_MAX, RESOURCE_TITLE_MAX, cleanResource, linkHost, normalizeLink } from './post-attachments';
 import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
+import { CountryService } from '../../../../core/country/country.service';
+import { isCountryCode, resourceCountry } from '../../../../core/country/country';
+import { LocationService } from '../../../../core/services/location.service';
 
 type PickerTab = 'resource' | 'course' | 'link';
 
@@ -155,6 +158,8 @@ export class ResourcePickerDialogComponent implements OnInit {
   private readonly data = inject<ResourcePickerData | null>(MAT_DIALOG_DATA, { optional: true });
   private readonly resourceService = inject(ResourceService);
   private readonly courseService = inject(CourseService);
+  private readonly locationService = inject(LocationService);
+  private readonly country = inject(CountryService).country;
 
   protected readonly titleMax = RESOURCE_TITLE_MAX;
   protected readonly descriptionMax = RESOURCE_DESCRIPTION_MAX;
@@ -185,9 +190,23 @@ export class ResourcePickerDialogComponent implements OnInit {
         this.courseService.listPublished(null),
         organizationId ? this.courseService.listPublished(organizationId).catch(() => []) : Promise.resolve([]),
       ]);
+      // The person's country first, then resources for anyone (WORLD), then other
+      // countries; same rule as /resources (resourceCountry). Places are read only
+      // when some resource has no saved country.
+      const needPlaces = resources.some((item) => item.country !== 'WORLD' && !isCountryCode(item.country) && item.locationId);
+      const places = needPlaces ? await this.locationService.getAllLocations().catch(() => []) : [];
+      const placeById = new Map(places.map((place) => [place.id ?? '', place]));
+      const here = this.country();
+      const rank = (item: (typeof resources)[number]) => {
+        const where = resourceCountry(item, item.locationId ? placeById.get(item.locationId) : null);
+        return where === here ? 0 : where === 'WORLD' ? 1 : 2;
+      };
       this.resources.set(
         resources
           .filter((item) => item.slug && item.name)
+          .map((item) => ({ item, rank: rank(item) }))
+          .sort((a, b) => a.rank - b.rank || a.item.name.localeCompare(b.item.name))
+          .map(({ item }) => item)
           .map((item) => ({
             key: `resource:${item.id ?? item.slug}`,
             title: item.name,
@@ -199,8 +218,7 @@ export class ResourcePickerDialogComponent implements OnInit {
               description: (item.description ?? '').slice(0, RESOURCE_DESCRIPTION_MAX),
               ...(item.id ? { refId: item.id } : {}),
             },
-          }))
-          .sort((a, b) => a.title.localeCompare(b.title)),
+          })),
       );
       const courseItem = (course: { id: string; title: string; summary?: string }, org: string | null): PickerItem => ({
         key: `course:${org ?? 'zebron'}:${course.id}`,

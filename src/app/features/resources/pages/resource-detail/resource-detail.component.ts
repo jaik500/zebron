@@ -32,6 +32,9 @@ import { ResourceActionType, resourceKind } from '../../resource-kinds';
 import { ResourceStore } from '../../stores/resource.store';
 import { REPORT_DETAILS_MAX, REPORT_REASONS, ResourceReportReason, ResourceReportService } from '../../resource-report.service';
 import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
+import { I18nService } from '../../../../core/i18n/i18n.service';
+import { resourceCountry } from '../../../../core/country/country';
+import { emergencyLine, resolveSettings } from '../../../../core/configuration/settings-register';
 
 /** One way to get help, shown in the "how to get this help" card. */
 interface ResourceAction {
@@ -598,7 +601,7 @@ const DAYS: { key: keyof Availability; label: string }[] = [
                     {{ 'Before you reach out' | t }}
                   </h2>
                   <ul class="mt-3 space-y-2 text-sm leading-6 text-gray-700">
-                    @for (tip of kind().tips; track tip) {
+                    @for (tip of tips(); track tip) {
                       <li class="flex gap-2">
                         <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-500" aria-hidden="true"></span>
                         <span>{{ tip }}</span>
@@ -728,7 +731,13 @@ export class ResourceDetailComponent {
   readonly slug = input<string>();
 
   protected readonly resource = this.resourceStore.selectedResource;
-  protected readonly relatedResources = this.resourceStore.relatedResources;
+  /** Same category, the resource's own country first, then resources for anyone, then other countries. */
+  protected readonly relatedResources = computed(() => {
+    const resource = this.resource();
+    const here = resource ? resourceCountry(resource, this.location()) : 'US';
+    const rank = (item: { country?: string | null }) => { const where = resourceCountry(item); return where === here ? 0 : where === 'WORLD' ? 1 : 2; };
+    return [...this.resourceStore.relatedResources()].sort((a, b) => rank(a) - rank(b)).slice(0, 4);
+  });
   protected readonly loading = this.resourceStore.loading;
   protected readonly error = this.resourceStore.error;
 
@@ -738,6 +747,16 @@ export class ResourceDetailComponent {
 
   /** Presentation and action order for this kind of resource. */
   protected readonly kind = computed(() => resourceKind(this.category()));
+  private readonly language = inject(I18nService).language;
+  /** The kind's tips; "call 911" becomes the emergency numbers of the resource's country. */
+  protected readonly tips = computed(() => {
+    const resource = this.resource();
+    const where = resource ? resourceCountry(resource, this.location()) : 'US';
+    const line = emergencyLine(resolveSettings({ country: where === 'WORLD' ? 'US' : where }), this.language());
+    return this.kind().tips.map((tip) =>
+      tip === 'In an emergency, call 911.' ? (this.language() === 'fr' ? 'En cas d’urgence : ' + line + '.' : 'In an emergency, call ' + line + '.') : tip,
+    );
+  });
 
   /** Recommended programs first. */
   protected readonly programs = computed(() =>
@@ -785,7 +804,8 @@ export class ResourceDetailComponent {
         void this.loadLocation(resource.locationId);
         void this.loadPrograms(resource);
         if (resource.categoryId && resource.id) {
-          void this.resourceStore.loadRelatedResources(resource.categoryId, resource.id, 4).catch(() => undefined);
+          // 12 read, 4 shown: the resource's own country first (relatedResources).
+          void this.resourceStore.loadRelatedResources(resource.categoryId, resource.id, 12).catch(() => undefined);
         }
       });
     });

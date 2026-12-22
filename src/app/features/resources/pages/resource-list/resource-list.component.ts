@@ -345,7 +345,8 @@ const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type
 
               <!-- About this topic (Admin → Topics) -->
               @if (currentNeed(); as topic) {
-                @if (topic.intro || topic.tips.length || topic.links.length) {
+                <!-- Topic guides (tips, SNAP, 988, state links) are written for the United States. -->
+                @if (country.country() === 'US' && (topic.intro || topic.tips.length || topic.links.length)) {
                   <section class="mb-4 overflow-hidden rounded-2xl border border-brand/25 bg-white shadow-sm" aria-labelledby="topic-info-title">
                     <button
                       type="button"
@@ -511,7 +512,7 @@ export class ResourceListComponent implements OnInit {
   private readonly resourceService = inject(ResourceService);
   private readonly categoryService = inject(CategoryService);
   private readonly locationService = inject(LocationService);
-  private readonly country = inject(CountryService);
+  protected readonly country = inject(CountryService);
   protected readonly config = inject(ConfigurationService);
   protected readonly language = inject(I18nService).language;
   private readonly resourceTypeService = inject(ResourceTypeService);

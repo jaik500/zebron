@@ -6,6 +6,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { RouterLink } from '@angular/router';
+import { PageBarComponent } from '../../../../shared/components/page-bar/page-bar.component';
 
 import { LIST_FILTER, ListFilter } from '../../../../shared/list-filter';
 
@@ -25,29 +26,18 @@ type StatusKey = 'live' | 'not_set_up' | 'page_off' | 'booking_off' | 'suspended
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
   providers: [ListFilter],
-  imports: [DatePipe, FormsModule, MatButtonModule, MatIconModule, MatMenuModule, MatProgressSpinnerModule, RouterLink, ...LIST_FILTER],
+  imports: [DatePipe, FormsModule, MatButtonModule, MatIconModule, MatMenuModule, MatProgressSpinnerModule, RouterLink, PageBarComponent, ...LIST_FILTER],
   template: `
     <main class="mt-16 min-h-screen bg-slate-50 pb-12">
-      <header class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">
-        <div class="mx-auto flex max-w-6xl items-center gap-2 px-3 py-2.5 sm:flex-wrap sm:gap-3 sm:px-6 sm:py-4">
-          <a routerLink="/admin" class="zb-back-nav hidden h-9 w-9 sm:inline-flex shrink-0 items-center justify-center rounded-lg text-white/90 hover:bg-white/15" aria-label="Admin dashboard" title="Admin dashboard">
-            <mat-icon aria-hidden="true">arrow_back</mat-icon>
-          </a>
-          <div class="min-w-0 flex-1">
-            <h1 class="truncate text-lg font-semibold sm:text-xl">Online booking</h1>
-            <p class="hidden text-sm text-white/85 sm:block">Organizations using Appointments, their booking pages and bookings. Review new businesses and suspend spam.</p>
-          </div>
-          <!-- On phones: icons only (the labels stay for screen readers) -->
-          <button type="button" (click)="openAdd()" aria-label="Add online booking" title="Add online booking"
-            class="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg bg-white px-2 text-sm font-semibold text-teal-900 hover:bg-teal-50 sm:px-3">
-            <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">add</mat-icon><span class="max-sm:hidden">Add online booking</span>
-          </button>
-          <button type="button" (click)="load()" aria-label="Refresh" title="Refresh"
-            class="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-white/40 px-2 text-sm font-semibold hover:bg-white/15 sm:px-3">
-            <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">refresh</mat-icon><span class="max-sm:hidden">Refresh</span>
-          </button>
-        </div>
-      </header>
+      <app-page-bar back="/admin" backLabel="Admin dashboard" icon="event_available" title="Online booking"
+        text="Organizations using Appointments, their booking pages and bookings. Review new businesses and suspend spam.">
+        <button type="button" (click)="openAdd()" class="zb-bar-action-primary" aria-label="Add online booking" title="Add online booking">
+          <mat-icon aria-hidden="true">add</mat-icon><span class="max-sm:hidden">Add online booking</span>
+        </button>
+        <button type="button" (click)="load()" class="zb-bar-action" aria-label="Refresh" title="Refresh">
+          <mat-icon aria-hidden="true">refresh</mat-icon><span class="max-sm:hidden">Refresh</span>
+        </button>
+      </app-page-bar>
 
       <div class="mx-auto max-w-6xl px-3 py-4 sm:px-6">
         @if (loading()) {
