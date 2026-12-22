@@ -298,7 +298,7 @@ export interface BusinessActivityDialogData {
             matInput
             rows="2"
             formControlName="description"
-            placeholder="Describe the business activity..."
+            [placeholder]="'Describe the business activity...' | t"
           ></textarea>
         </mat-form-field>
 

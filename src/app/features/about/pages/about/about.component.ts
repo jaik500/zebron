@@ -218,7 +218,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
             >
               {{ 'Helping people find' | t }}
               <span class="text-[#55C7C7]">
-                opportunities
+                {{ 'opportunities' | t }}
               </span>
               {{ 'and resources.' | t }}
             </h1>

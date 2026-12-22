@@ -115,7 +115,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
                   <div class="min-w-0">
                     <a class="font-semibold text-gray-900 hover:text-brand" [routerLink]="postRoute(post.id)">{{ post.title }}</a>
                     <p class="mt-0.5 text-xs text-gray-500">
-                      by {{ post.author.displayName }}
+                      {{ 'by {0}' | t: [post.author.displayName] }}
                       @if (post.moderationReason) {
                         · {{ post.moderationReason }}
                       }

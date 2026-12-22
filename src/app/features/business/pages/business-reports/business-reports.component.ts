@@ -460,8 +460,7 @@ interface FinancialTrend {
 
                 @if (store.overdueCompliance() > 0) {
                   <span class="text-sm font-semibold text-red-600">
-                    {{ store.overdueCompliance() }}
-                    overdue
+                    {{ '{0} overdue' | t: [store.overdueCompliance()] }}
                   </span>
                 } @else if (store.actionRequiredCompliance() > 0) {
                   <span class="text-sm font-semibold text-amber-600">

@@ -453,7 +453,7 @@ interface FollowCounts {
                   routerLink="/profile"
                   [queryParams]="{ tab: count.tab }"
                   class="block px-3 py-2 text-center transition hover:bg-brand-faint focus:outline-none focus-visible:bg-brand-faint"
-                  [attr.aria-label]="'See your ' + count.label.toLowerCase()"
+                  [attr.aria-label]="'See your {0}' | t: [(count.label | t).toLowerCase()]"
                 >
                   <span class="block text-lg font-bold leading-6 text-brand">{{ followCount(count.tab) }}</span>
                   <span class="block text-[11px] font-semibold uppercase tracking-wide text-gray-500">{{ count.label }}</span>

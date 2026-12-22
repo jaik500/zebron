@@ -277,7 +277,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
                   id="description"
                   formControlName="description"
                   rows="6"
-                  placeholder="Describe what this resource provides, who it helps, and any important details users should know."
+                  [placeholder]="'Describe what this resource provides, who it helps, and any important details users should know.' | t"
                 ></textarea>
                 </mat-form-field>
 

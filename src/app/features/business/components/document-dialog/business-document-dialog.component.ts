@@ -416,7 +416,7 @@ export interface BusinessDocumentDialogResult {
             matInput
             rows="2"
             formControlName="description"
-            placeholder="Brief description..."
+            [placeholder]="'Brief description...' | t"
           ></textarea>
 
         </mat-form-field>
@@ -487,7 +487,7 @@ export interface BusinessDocumentDialogResult {
             matInput
             rows="2"
             formControlName="notes"
-            placeholder="Additional document notes..."
+            [placeholder]="'Additional document notes...' | t"
           ></textarea>
 
         </mat-form-field>

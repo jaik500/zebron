@@ -353,7 +353,7 @@ interface DraftPhoto {
               required
               rows="4"
               [maxlength]="contentLimit"
-              placeholder="Share your question, experience, advice, or idea..."
+              [placeholder]="'Share your question, experience, advice, or idea...' | t"
             ></textarea>
 
             <mat-hint align="end">
@@ -398,7 +398,7 @@ interface DraftPhoto {
                         type="button"
                         (click)="removePhoto(photo.key)"
                         class="absolute right-1 top-1 inline-flex h-7 w-7 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/80"
-                        [attr.aria-label]="'Remove photo ' + (index + 1)"
+                        [attr.aria-label]="'Remove photo {0}' | t: [index + 1]"
                       >
                         <mat-icon class="!h-4 !w-4 !text-[16px]">close</mat-icon>
                       </button>
@@ -420,7 +420,7 @@ interface DraftPhoto {
                       (input)="setAlt(photo.key, $any($event.target).value)"
                       [attr.maxlength]="altMax"
                       [placeholder]="'Describe it (alt text)' | t"
-                      [attr.aria-label]="'Description of photo ' + (index + 1) + ' for screen readers'"
+                      [attr.aria-label]="'Description of photo {0} for screen readers' | t: [index + 1]"
                       class="mt-1 h-8 w-full rounded-md border border-slate-300 px-2 text-xs outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
                     />
                   </li>

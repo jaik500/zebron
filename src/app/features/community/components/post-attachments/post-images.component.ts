@@ -15,7 +15,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
   selector: 'app-post-images',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [MatIconModule],
+  imports: [MatIconModule, TranslatePipe],
   template: `
     @if (images().length) {
       <div class="grid gap-1 overflow-hidden rounded-xl" [class]="gridClass()">
@@ -24,7 +24,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
             type="button"
             class="group relative block min-w-0 overflow-hidden bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
             [class.row-span-2]="images().length === 3 && index === 0"
-            [attr.aria-label]="image.alt ? 'Open photo: ' + image.alt : 'Open photo ' + (index + 1)"
+            [attr.aria-label]="(image.alt ? 'Open photo: {0}' : 'Open photo {1}') | t: [image.alt, index + 1]"
             (click)="open(index)"
           >
             <img

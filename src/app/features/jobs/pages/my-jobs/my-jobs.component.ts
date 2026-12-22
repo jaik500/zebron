@@ -116,7 +116,7 @@ const EMPLOYMENT_TYPES: { value: EmploymentType | ''; label: string }[] = [
                       type="button"
                       (click)="unsave(item)"
                       class="inline-flex h-9 items-center rounded-lg px-2 text-sm font-medium text-gray-600 hover:bg-gray-100 hover:text-red-700"
-                      [attr.aria-label]="'Remove ' + item.title"
+                      [attr.aria-label]="'Remove {0}' | t: [item.title]"
                     >
                       {{ 'Remove' | t }}
                     </button>

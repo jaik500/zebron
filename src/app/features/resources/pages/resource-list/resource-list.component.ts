@@ -216,7 +216,7 @@ const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type
                   type="search"
                   [value]="filters().q"
                   (input)="set('q', $any($event.target).value)"
-                  [placeholder]="currentNeed() ? 'Search within ' + currentNeed()!.title : 'Search services or programs'"
+                  [placeholder]="currentNeed() ? ('Search within {0}' | t: [currentNeed()!.title]) : ('Search services or programs' | t)"
                   class="h-11 w-full min-w-0 appearance-none border-0 bg-transparent p-0 text-base !outline-none placeholder:text-gray-500 focus:ring-0"
                 />
               </label>
@@ -310,7 +310,7 @@ const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type
                     {{ 'Loading…' | t }}
                   } @else {
                     <strong class="text-[#032D42]">{{ results().length }}</strong>
-                    {{ results().length === 1 ? 'result' : 'results' }}
+                    {{ (results().length === 1 ? 'result' : 'results') | t }}
                     @if (nearName()) {
                       {{ 'in {0} or online' | t: [nearName()] }}
                     }
@@ -389,7 +389,7 @@ const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type
                         type="button"
                         (click)="chip.remove()"
                         class="inline-flex h-8 items-center gap-1 rounded-full border border-[#007979]/30 bg-[#E8F4F4] pl-3 pr-2 text-sm font-medium text-[#035e5e] hover:border-[#007979]"
-                        [attr.aria-label]="'Remove filter: ' + chip.label"
+                        [attr.aria-label]="'Remove filter: {0}' | t: [chip.label]"
                       >
                         {{ chip.label }}
                         <mat-icon class="!h-4 !w-4 !text-base" aria-hidden="true">close</mat-icon>
@@ -418,7 +418,7 @@ const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type
                     <mat-icon class="text-gray-500" aria-hidden="true">search_off</mat-icon>
                   </span>
                   <h2 class="mt-3 text-base font-semibold text-[#032D42]">
-                    {{ currentNeed() ? 'No ' + currentNeed()!.title.toLowerCase() + ' listings yet' : 'Nothing matches' }}{{ nearName() ? ' in ' + nearName() : '' }}
+                    {{ currentNeed() ? ('No {0} listings yet' | t: [currentNeed()!.title.toLowerCase()]) : ('Nothing matches' | t) }}{{ nearName() ? (' in {0}' | t: [nearName()]) : '' }}
                   </h2>
                   <p class="mx-auto mt-1 max-w-md text-sm text-gray-600">
                     @if (refined()) {
@@ -444,7 +444,7 @@ const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type
                     @if (resource.id === firstElsewhereId()) {
                       <div class="col-span-full mt-2 rounded-xl border border-amber-200 bg-amber-50/60 px-4 py-3">
                         <p class="text-sm font-bold text-[#032D42]">
-                          {{ noneAtHome() ? 'Nothing in ' + homeCountryName() + ' yet: similar resources in other countries' : 'Similar resources in other countries' }}
+                          {{ (noneAtHome() ? 'Nothing in {0} yet: similar resources in other countries' : 'Similar resources in other countries') | t: [homeCountryName()] }}
                         </p>
                         <p class="mt-0.5 text-xs text-gray-600">{{ 'These are for people in the country shown on each card. Check who can apply before you do.' | t }}</p>
                       </div>

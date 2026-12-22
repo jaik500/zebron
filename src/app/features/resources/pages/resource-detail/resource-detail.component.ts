@@ -222,7 +222,7 @@ const DAYS: { key: keyof Availability; label: string }[] = [
                   @if (programs().length) {
                     <li class="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 bg-gray-50 px-2.5 py-1 text-gray-700">
                       <mat-icon class="!h-4 !w-4 !text-base" aria-hidden="true">menu_book</mat-icon>
-                      {{ programs().length }} {{ programs().length === 1 ? 'program' : 'programs' }}
+                      {{ programs().length }} {{ (programs().length === 1 ? 'program' : 'programs') | t }}
                     </li>
                   }
                 </ul>
@@ -286,7 +286,7 @@ const DAYS: { key: keyof Availability; label: string }[] = [
                     <label class="block">
                       <span class="block text-sm font-semibold text-gray-700">{{ 'Details' | t }} <span class="font-normal text-gray-500">{{ '(optional)' | t }}</span></span>
                       <textarea name="reportDetails" [(ngModel)]="reportDetails" rows="3" [maxlength]="reportMax"
-                        placeholder="For example: the new number is 301-555-0100"
+                        [placeholder]="'For example: the new number is 301-555-0100' | t"
                         class="mt-1 w-full rounded-lg border border-gray-300 px-2.5 py-2 text-sm text-gray-800 focus:border-[#007979] focus:outline-none"></textarea>
                     </label>
                     <label class="block">

@@ -35,6 +35,8 @@ const SAME_IN_FRENCH = new Set([
   'Bafoussam', 'Maroua', 'Ngaound\u00e9r\u00e9', 'Bertoua', 'Ebolowa', 'Kribi', 'Kumba', 'Dschang', 'Nkongsamba', 'Edea', 'Kousseri',
 ]);
 
+const WORD_PIECES = new Set(['bron', 'px', 'ms', 'kb', 'mb', 'min', 'h', 'x']);
+
 const IGNORED_DIRS = new Set(['node_modules', 'i18n']);
 
 function walkFiles(dir, out = []) {
@@ -85,8 +87,10 @@ export function looksLikeWords(text) {
   if (SAME_IN_FRENCH.has(clean)) return null;
   if (/^[\w.+-]+@[\w-]+\.[\w.]+$/.test(clean) || /^(https?:\/\/|www\.)/.test(clean) || /^[\w-]+\.(org|com|app|net)$/.test(clean)) return null;
   if (/^[+\d\s()-]+$/.test(clean)) return null;
-  // Single lower-case tokens are icon names, codes or word pieces ("arrow_forward", "bron").
-  if (/^[a-z0-9_.:/-]+$/.test(clean)) return null;
+  // Single lower-case tokens with _ . : / - or digits are icon names or codes ("arrow_forward", "md:flex").
+  if (/^[a-z0-9_.:/-]+$/.test(clean) && /[_\d.:/-]/.test(clean)) return null;
+  // Word pieces split by markup (the "bron" of Ze-bron) and units.
+  if (WORD_PIECES.has(clean)) return null;
   return clean;
 }
 
@@ -217,7 +221,7 @@ export function scanFile(file) {
         // Code samples and icons are not translated.
         if (['code', 'pre', 'script', 'style', 'svg', 'kbd', 'samp', 'mat-icon'].includes(node.name) || node.name.startsWith(':svg:')) return;
         const classes = (node.attributes ?? []).find((a) => a.name === 'class')?.value ?? '';
-        if (/material-(icons|symbols)/.test(classes)) return;
+        if (/material-(icons|symbols)|\bmat-icon\b/.test(classes)) return;
         if ((node.attributes ?? []).some((a) => a.name === 'translate' && a.value === 'no')) skipText = true;
       }
       if (kind === 'Text' || kind === 'Text$3' || /^Text(\$\d+)?$/.test(kind)) {
@@ -242,7 +246,7 @@ export function scanFile(file) {
         return;
       }
       if (/^TextAttribute/.test(kind)) {
-        if (VISIBLE_ATTRIBUTES.has(node.name)) {
+        if (VISIBLE_ATTRIBUTES.has(node.name) && (node.name !== 'matTooltip' || /MatTooltip/.test(text))) {
           const words = looksLikeWords(node.value ?? '');
           if (words) hardCoded.push({ text: words, line: lineAt(node.sourceSpan), kind: `[${node.name}]` });
         }

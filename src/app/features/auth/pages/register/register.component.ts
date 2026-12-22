@@ -249,7 +249,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
                 <span>
                   {{ 'I agree to the Zebron' | t }}
                   <a routerLink="/terms" target="_blank" class="font-semibold text-[#007979] hover:underline">{{ 'Terms of Use' | t }}</a>
-                  and
+                  {{ 'and' | t }}
                   <a routerLink="/privacy" target="_blank" class="font-semibold text-[#007979] hover:underline">{{ 'Privacy Policy' | t }}</a>{{ ', and I confirm I am at least {0} years old.' | t: [minimumAge] }}
                 </span>
               </label>

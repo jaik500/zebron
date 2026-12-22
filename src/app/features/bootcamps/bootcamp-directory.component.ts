@@ -181,7 +181,7 @@ interface Result {
             <h2 id="bc-results" class="sr-only">{{ 'Bootcamps' | t }}</h2>
             <p class="mb-3 text-sm text-gray-600" aria-live="polite">
               <strong class="text-[#032D42]">{{ results().length }}</strong>
-              {{ results().length === 1 ? 'bootcamp' : 'bootcamps' }}{{ anyFilter() ? ' match' : '' }}
+              {{ (results().length === 1 ? 'bootcamp' : 'bootcamps') | t }}{{ (anyFilter() ? ' match' : '') | t }}
             </p>
 
             @if (!results().length) {
@@ -231,7 +231,7 @@ interface Result {
                                 </span>
                               }
                               @if (result.entry.programs.length) {
-                                <span>{{ result.entry.programs.length }} {{ result.entry.programs.length === 1 ? 'program' : 'programs' }}</span>
+                                <span>{{ result.entry.programs.length }} {{ (result.entry.programs.length === 1 ? 'program' : 'programs') | t }}</span>
                               }
                             </p>
                           </div>

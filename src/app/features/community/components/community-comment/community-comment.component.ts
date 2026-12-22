@@ -397,10 +397,10 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
                       matInput
                       rows="2"
                       maxlength="2000"
-                      placeholder="Write a reply..."
+                      [placeholder]="'Write a reply...' | t"
                       [value]="replyContent()"
                       [disabled]="commentStore.saving()"
-                      aria-label="Write a reply"
+                      [attr.aria-label]="'Write a reply' | t"
                       (input)="onReplyInput($event)"
                       (keydown)="onReplyKeydown($event)"
                     ></textarea>

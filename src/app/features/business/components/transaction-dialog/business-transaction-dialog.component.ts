@@ -463,7 +463,7 @@ export interface BusinessTransactionDialogData {
             matInput
             rows="2"
             formControlName="notes"
-            placeholder="Additional transaction notes..."
+            [placeholder]="'Additional transaction notes...' | t"
           ></textarea>
 
         </mat-form-field>

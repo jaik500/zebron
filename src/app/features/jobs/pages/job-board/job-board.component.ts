@@ -189,7 +189,7 @@ const EMPTY: BoardFilters = { q: '', location: '', category: '', type: '', arran
           <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
             <p class="text-sm text-gray-600" aria-live="polite">
               <strong class="text-[#032D42]">{{ results().length }}</strong>
-              {{ results().length === 1 ? 'job' : 'jobs' }}{{ (anyFilter() ? ' match your search' : ' open now') | t }}
+              {{ (results().length === 1 ? 'job' : 'jobs') | t }}{{ (anyFilter() ? ' match your search' : ' open now') | t }}
               @if (anyFilter()) {
                 · <a routerLink="/jobs/my" class="font-medium text-[#007979] hover:underline">{{ 'Set a job alert' | t }}</a>
               }
@@ -278,7 +278,7 @@ const EMPTY: BoardFilters = { q: '', location: '', category: '', type: '', arran
                     <a
                       [routerLink]="['/jobs', job.id]"
                       class="hidden h-9 w-9 shrink-0 items-center justify-center rounded-lg text-gray-400 hover:bg-gray-100 hover:text-[#007979] sm:inline-flex"
-                      [attr.aria-label]="'View ' + job.title"
+                      [attr.aria-label]="'View {0}' | t: [job.title]"
                     >
                       <mat-icon aria-hidden="true">chevron_right</mat-icon>
                     </a>

@@ -73,7 +73,7 @@ interface ProgramDraft extends Omit<BootcampProgram, 'skills' | 'certifications'
               @if (program.id && stats().has(program.id)) {
             <span class="hidden text-xs text-gray-500 sm:inline" [title]="'Apply clicks' | t">{{ '{0} Apply clicks' | t: [stats().get(program.id)] }}</span>
           }
-          <button type="button" (click)="removeProgram(index)" class="inline-flex h-8 items-center rounded-lg px-2 text-xs font-medium text-red-600 hover:bg-red-50" [attr.aria-label]="'Remove ' + (program.title || 'program')">
+          <button type="button" (click)="removeProgram(index)" class="inline-flex h-8 items-center rounded-lg px-2 text-xs font-medium text-red-600 hover:bg-red-50" [attr.aria-label]="'Remove {0}' | t: [program.title || ('program' | t)]">
                 {{ 'Remove' | t }}
               </button>
             </div>
@@ -156,7 +156,7 @@ interface ProgramDraft extends Omit<BootcampProgram, 'skills' | 'certifications'
                 <!-- Who it is for -->
                 <mat-form-field appearance="outline" class="zb-field">
                   <mat-label>{{ 'Prerequisites' | t }}</mat-label>
-                  <textarea matInput [name]="'prereq' + index" rows="2" [(ngModel)]="program.prerequisites" placeholder="e.g. Basic computer skills; high school diploma or GED"></textarea>
+                  <textarea matInput [name]="'prereq' + index" rows="2" [(ngModel)]="program.prerequisites" [placeholder]="'e.g. Basic computer skills; high school diploma or GED' | t"></textarea>
                 </mat-form-field>
                 <mat-form-field appearance="outline" class="zb-field">
                   <mat-label>{{ 'Work authorization or residency requirements' | t }}</mat-label>
@@ -232,7 +232,7 @@ interface ProgramDraft extends Omit<BootcampProgram, 'skills' | 'certifications'
                       rows="3"
                       [(ngModel)]="program.zebronTake"
                       maxlength="1500"
-                      placeholder="Why you recommend it, who it suits best, what to know before applying."
+                      [placeholder]="'Why you recommend it, who it suits best, what to know before applying.' | t"
                     ></textarea>
                   </mat-form-field>
                 </div>

@@ -416,10 +416,7 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
                            font-medium
                            text-brand-end"
                   >
-                    {{
-                      unreadChatCount()
-                    }}
-                    unread
+                    {{ '{0} unread' | t: [unreadChatCount()] }}
                   </span>
 
                 }

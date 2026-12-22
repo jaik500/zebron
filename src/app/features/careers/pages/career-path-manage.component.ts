@@ -117,7 +117,7 @@ const splitSkills = (value: string, max: number) =>
                     <div class="min-w-0 flex-1">
                       <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">{{ project.pathTitle }}</p>
                       <h3 class="font-semibold text-slate-900">{{ project.stepTitle }}</h3>
-                      <p class="text-sm text-slate-600">by {{ (project.learnerName || 'a learner') | t }}@if (project.updatedAt) { · {{ project.updatedAt.toDate().toLocaleDateString() }} }</p>
+                      <p class="text-sm text-slate-600">{{ 'by {0}' | t: [((project.learnerName || 'a learner') | t)] }}@if (project.updatedAt) { · {{ project.updatedAt.toDate().toLocaleDateString() }} }</p>
                     </div>
                     <a [href]="project.url" target="_blank" rel="noopener noreferrer" class="inline-flex h-9 items-center gap-1 rounded-lg border border-slate-300 px-3 text-sm font-semibold text-slate-700 hover:border-[#007979] hover:text-[#007979]">
                       {{ 'Open the work' | t }}
@@ -133,7 +133,7 @@ const splitSkills = (value: string, max: number) =>
                   <mat-form-field appearance="outline" class="zb-field mt-3">
                     <mat-label>{{ 'Feedback to the learner' | t }}</mat-label>
                     <textarea matInput rows="2" maxlength="2000" [ngModel]="feedback()[project.id] || ''" (ngModelChange)="setFeedback(project.id, $event)"
-                      placeholder="What works, and what to change if it needs more work."></textarea>
+                      [placeholder]="'What works, and what to change if it needs more work.' | t"></textarea>
                   </mat-form-field>
                   <div class="flex flex-wrap gap-2">
                     <button type="button" (click)="review(project, 'verified')" [disabled]="busy()" class="inline-flex h-10 items-center gap-1 rounded-lg bg-emerald-600 px-4 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-50">
@@ -328,7 +328,7 @@ const splitSkills = (value: string, max: number) =>
                                   <mat-label>Type</mat-label>
                                   <mat-select [name]="'kind' + step.id" [(ngModel)]="step.kind">
                                     @for (kind of kinds; track kind) {
-                                      <mat-option [value]="kind">{{ kindLabel(kind) }} ({{ role(kind) === 'verify' ? 'proves' : 'learns' }})</mat-option>
+                                      <mat-option [value]="kind">{{ kindLabel(kind) }} ({{ (role(kind) === 'verify' ? 'proves' : 'learns') | t }})</mat-option>
                                     }
                                   </mat-select>
                                 </mat-form-field>

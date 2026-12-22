@@ -57,7 +57,7 @@ import { PostBigTextComponent } from './post-big-text.component';
               [class.ring-2]="styleKey() === style.key"
               [class.ring-brand]="styleKey() === style.key"
               [style.background]="style.background"
-              [attr.aria-label]="'Big text, ' + style.label"
+              [attr.aria-label]="'Big text, {0}' | t: [(style.label | t)]"
               [attr.aria-pressed]="styleKey() === style.key"
               [attr.title]="style.label"
               (click)="styleKey.set(style.key)"

@@ -373,7 +373,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
                       formControlName="message"
                       rows="8"
                       maxlength="5000"
-                      placeholder="Tell us how we can help..."
+                      [placeholder]="'Tell us how we can help...' | t"
                     ></textarea>
                     @if (invalid('message')) {
                       <mat-error>{{ 'Please enter a message.' | t }}</mat-error>

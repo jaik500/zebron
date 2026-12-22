@@ -188,9 +188,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
                          hover:ring-2
                          hover:ring-brand/30"
                   [attr.aria-label]="
-                    'View ' +
-                    member.displayName +
-                    ' profile'
+                    'View {0} profile' | t: [member.displayName]
                   "
                 >
 
@@ -279,9 +277,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
                   ]"
                   matTooltip="View profile"
                   [attr.aria-label]="
-                    'View ' +
-                    member.displayName +
-                    ' profile'
+                    'View {0} profile' | t: [member.displayName]
                   "
                 >
 

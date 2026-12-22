@@ -22,7 +22,7 @@ import { TranslatePipe } from '../../core/i18n/translate.pipe';
           </li>
         }
         @if (more()) {
-          <li class="text-xs font-medium text-gray-500">+{{ more() }} more</li>
+          <li class="text-xs font-medium text-gray-500">{{ '+{0} more' | t: [more()] }}</li>
         }
       </ul>
       @if (info.nextStart || info.recommended) {

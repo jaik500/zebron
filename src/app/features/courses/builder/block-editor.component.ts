@@ -174,7 +174,7 @@ const MAX_QUESTIONS = 20;
                     <input class="h-9 min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-3 text-sm" [value]="test.name" [placeholder]="'What it checks, e.g. sum([1, 2]) returns 3' | t" (input)="setTest(testIndex, { name: value($event) })" [attr.aria-label]="'Check description' | t" />
                     <button type="button" class="icon-btn hover:!text-rose-600" (click)="removeTest(testIndex)" [attr.aria-label]="'Remove check' | t" [matTooltip]="'Remove check' | t"><mat-icon>delete</mat-icon></button>
                   </div>
-                  <textarea class="code-input" rows="2" spellcheck="false" [value]="test.code" [placeholder]="code().language === 'python' ? 'assert total([1, 2]) == 3' : code().language === 'web' ? 'assertEqual(text(\\u0027h1\\u0027), \\u0027Hello\\u0027);' : 'assertEqual(sum([1, 2]), 3);'" (input)="setTest(testIndex, { code: value($event) })" [attr.aria-label]="'Check code' | t"></textarea>
+                  <textarea class="code-input" rows="2" spellcheck="false" [value]="test.code" [placeholder]="(code().language === 'python' ? 'assert total([1, 2]) == 3' : code().language === 'web' ? 'assertEqual(text(\\u0027h1\\u0027), \\u0027Hello\\u0027);' : 'assertEqual(sum([1, 2]), 3);') | t" (input)="setTest(testIndex, { code: value($event) })" [attr.aria-label]="'Check code' | t"></textarea>
                   @if (testResults()[testIndex]; as result) {
                     <p class="text-xs font-semibold" [class]="result.passed ? 'text-emerald-700' : 'text-rose-700'">
                       {{ (result.passed ? 'The solution passes this check.' : 'The solution fails this check:') | t }} {{ result.passed ? '' : result.message }}

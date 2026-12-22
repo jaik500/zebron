@@ -219,9 +219,7 @@ import { bigTextStyle } from '../post-attachments/big-text-styles';
                 "
                 (click)="onFollowClick($event)"
                 [attr.aria-label]="
-                  isFollowingAuthor()
-                    ? 'Unfollow ' + post().author.displayName
-                    : 'Follow ' + post().author.displayName
+                  (isFollowingAuthor() ? 'Unfollow {0}' : 'Follow {0}') | t: [post().author.displayName]
                 "
               >
                 @if (
@@ -559,7 +557,7 @@ import { bigTextStyle } from '../post-attachments/big-text-styles';
     </mat-icon>
 
     @if (!compact()) {
-      <span class="text-xs">share</span>
+      <span class="text-xs">{{ 'share' | t }}</span>
     }
   </button>
 

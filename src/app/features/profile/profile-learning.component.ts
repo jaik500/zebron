@@ -142,7 +142,7 @@ interface ResultEntry {
                           <span class="block h-full rounded-full bg-brand" [style.width.%]="record.percent"></span>
                         </span>
                         <span class="mt-0.5 block text-xs text-gray-500">
-                          {{ record.status === 'completed' ? 'Lessons done · final exam next' : record.percent + '% complete' }}
+                          {{ (record.status === 'completed' ? 'Lessons done · final exam next' : '{0}% complete') | t: [record.percent] }}
                         </span>
                       </span>
                       <mat-icon class="shrink-0 text-gray-400" aria-hidden="true">chevron_right</mat-icon>
@@ -237,7 +237,7 @@ interface ResultEntry {
                       <mat-icon class="shrink-0 text-brand" aria-hidden="true">military_tech</mat-icon>
                       <span class="min-w-0 flex-1">
                         <span class="block truncate text-sm font-semibold text-navy">{{ entry.title }}</span>
-                        <span class="block text-xs text-gray-500">{{ entry.done }} of {{ entry.total }} courses</span>
+                        <span class="block text-xs text-gray-500">{{ '{0} of {1} courses' | t: [entry.done, entry.total] }}</span>
                       </span>
                       <span class="shrink-0 rounded-full px-2 py-0.5 text-xs font-bold" [class]="stageOf(entry.stage).classes">{{ stageOf(entry.stage).label }}</span>
                     </a>

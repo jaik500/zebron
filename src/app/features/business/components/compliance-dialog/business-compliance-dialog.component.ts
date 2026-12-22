@@ -210,7 +210,7 @@ export interface BusinessComplianceDialogData {
             matInput
             rows="2"
             formControlName="notes"
-            placeholder="Additional compliance notes..."
+            [placeholder]="'Additional compliance notes...' | t"
           ></textarea>
         </mat-form-field>
 

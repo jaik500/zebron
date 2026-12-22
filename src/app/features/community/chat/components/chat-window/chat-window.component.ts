@@ -623,8 +623,7 @@ import { TranslatePipe } from '../../../../../core/i18n/translate.pipe';
                             type="button"
                             class="block max-w-full overflow-hidden rounded-xl"
                             [attr.aria-label]="
-                              'Open image ' +
-                              message.attachment.name
+                              'Open image {0}' | t: [message.attachment.name]
                             "
                             (click)="
                               openAttachment(
@@ -761,7 +760,7 @@ import { TranslatePipe } from '../../../../../core/i18n/translate.pipe';
                       <a
                         [routerLink]="['/market', message.item.id]"
                         class="mb-1.5 flex max-w-[260px] items-center gap-2 rounded-lg bg-white/90 p-1.5 text-slate-900 no-underline ring-1 ring-black/10 hover:bg-white"
-                        [attr.aria-label]="'Market item: ' + message.item.title"
+                        [attr.aria-label]="'Market item: {0}' | t: [message.item.title]"
                       >
                         @if (message.item.photoUrl) {
                           <img [src]="message.item.photoUrl" alt="" loading="lazy" class="h-12 w-12 shrink-0 rounded-md object-cover" />
@@ -1194,7 +1193,7 @@ import { TranslatePipe } from '../../../../../core/i18n/translate.pipe';
                       type="button"
                       class="inline-flex h-10 w-10 items-center justify-center rounded-lg text-2xl transition hover:bg-gray-100 active:bg-gray-200"
                       [attr.aria-label]="
-                        'Insert ' + emoji
+                        'Insert {0}' | t: [emoji]
                       "
                       [attr.title]="emoji"
                       (mousedown)="
@@ -1381,7 +1380,7 @@ import { TranslatePipe } from '../../../../../core/i18n/translate.pipe';
                 name="message"
                 rows="1"
                 maxlength="5000"
-                placeholder="Write a message..."
+                [placeholder]="'Write a message...' | t"
                 [(ngModel)]="messageContent"
                 [disabled]="
                   store.isBusy()

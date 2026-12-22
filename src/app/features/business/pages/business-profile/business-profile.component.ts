@@ -363,7 +363,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
                          text-gray-500"
                 >
                   {{ 'This address is stored in Zebron\\'s centralized' | t }}
-                  <strong>locations</strong> {{ 'collection. The business record stores only the associated location ID.' | t }}
+                  <strong>{{ 'locations' | t }}</strong> {{ 'collection. The business record stores only the associated location ID.' | t }}
                 </p>
               }
 

@@ -196,7 +196,7 @@ interface RecipientOption {
               <mat-form-field appearance="outline" class="zb-field">
                 <mat-label>{{ 'Details' | t }}</mat-label>
                 <textarea matInput rows="6" maxlength="10000" [(ngModel)]="description" name="description" required
-                  placeholder="What happened? What did you expect? Steps to reproduce, error messages, and when it started."></textarea>
+                  [placeholder]="'What happened? What did you expect? Steps to reproduce, error messages, and when it started.' | t"></textarea>
               </mat-form-field>
 
               <mat-form-field appearance="outline" class="zb-field sm:max-w-xs">

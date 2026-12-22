@@ -30,6 +30,8 @@ const VISIBLE = new Set(['matTooltip', 'placeholder', 'title', 'aria-label', 'al
 const ATTR_ONLY = new Set(['aria-label', 'aria-description']);
 const args = process.argv.slice(2);
 const dry = args.includes('--dry');
+// A static matTooltip on a component without MatTooltip does nothing; binding it would not compile.
+let fileHasTooltip = false;
 
 function files(path, out = []) {
   const info = statSync(path);
@@ -105,9 +107,14 @@ function rewriteTemplate(raw, file) {
     const kind = node.constructor?.name ?? '';
     if (/^Comment/.test(kind)) return;
     if (/^Element/.test(kind)) {
-      if (['code', 'pre', 'script', 'style', 'svg', 'kbd', 'samp', 'mat-icon', 'textarea'].includes(node.name) || node.name.startsWith(':svg:')) return;
+      if (['code', 'pre', 'script', 'style', 'svg', 'kbd', 'samp', 'mat-icon'].includes(node.name) || node.name.startsWith(':svg:')) return;
+      // A textarea's content is its value; only its attributes are translated.
+      if (node.name === 'textarea') {
+        [...(node.attributes ?? []), ...(node.inputs ?? [])].forEach((attribute) => walk(attribute, skip));
+        return;
+      }
       const classes = (node.attributes ?? []).find((a) => a.name === 'class')?.value ?? '';
-      if (/material-(icons|symbols)/.test(classes)) return;
+      if (/material-(icons|symbols)|\bmat-icon\b/.test(classes)) return;
       if ((node.attributes ?? []).some((a) => a.name === 'translate' && a.value === 'no')) skip = true;
     }
     if (/^Text(\$\d+)?$/.test(kind)) {
@@ -158,6 +165,7 @@ function rewriteTemplate(raw, file) {
     }
     if (/^TextAttribute/.test(kind)) {
       if (!VISIBLE.has(node.name) || !node.valueSpan) return;
+      if (node.name === 'matTooltip' && !fileHasTooltip) return;
       const words = looksLikeWords(node.value ?? '');
       if (!words || unsafe(words) || words.includes('"')) return;
       const name = ATTR_ONLY.has(node.name) ? `attr.${node.name}` : node.name;
@@ -168,7 +176,22 @@ function rewriteTemplate(raw, file) {
       const plain = node.name.replace(/^attr\./, '');
       if (!VISIBLE.has(plain) || !node.valueSpan) return;
       const value = node.value?.ast;
-      if (!value || value.constructor?.name === 'Interpolation') return;
+      if (!value) return;
+      if (value.constructor?.name === 'Interpolation') {
+        // aria-label="View {{ name }} profile"  ->  [attr.aria-label]="'View {0} profile' | t: [name]"
+        if (plain === 'matTooltip' && !fileHasTooltip) return;
+        const strings = value.strings ?? [];
+        if (!strings.some((piece) => looksLikeWords(piece))) return;
+        const key = collapse(strings.map((piece, i) => piece + (i < value.expressions.length ? `{${i}}` : '')).join(''));
+        if (unsafe(key.replace(/\{\d+\}/g, '')) || key.includes('"')) return;
+        const source = raw.slice(node.valueSpan.start.offset, node.valueSpan.end.offset);
+        const bodies = [...source.matchAll(/\{\{([\s\S]*?)\}\}/g)].map((m) => m[1].trim());
+        if (bodies.length !== value.expressions.length || bodies.some((body) => body.includes('"'))) return;
+        const params = bodies.map((body) => (/[|?:]/.test(body) ? `(${body})` : body));
+        const name = ATTR_ONLY.has(plain) ? `attr.${plain}` : plain;
+        edits.push({ start: node.sourceSpan.start.offset, end: node.sourceSpan.end.offset, text: `[${name}]="${quote(key)} | t: [${params.join(', ')}]"` });
+        return;
+      }
       const needs = untranslatedLiterals(node.value);
       if (!needs) return;
       const start = node.valueSpan.start.offset;
@@ -251,6 +274,7 @@ for (const target of args.filter((a) => !a.startsWith('--'))) {
   for (const file of files(resolve(target))) {
     const text = readFileSync(file, 'utf8');
     if (!text.includes('template')) continue;
+    fileHasTooltip = /MatTooltip/.test(text);
     const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true);
     const literals = [];
     const visit = (node) => {

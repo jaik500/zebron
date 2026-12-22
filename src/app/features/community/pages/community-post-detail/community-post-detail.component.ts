@@ -708,7 +708,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
                     maxlength="2000"
                     class="sm:!min-h-20"
                     [(ngModel)]="commentText"
-                    placeholder="Share your thoughts..."
+                    [placeholder]="'Share your thoughts...' | t"
                   ></textarea>
 
                   <mat-hint align="end"> {{ commentText.length }}/2000 </mat-hint>

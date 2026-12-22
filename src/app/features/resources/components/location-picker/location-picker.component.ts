@@ -35,7 +35,7 @@ interface PlaceOption {
       (keydown.arrowDown)="$event.preventDefault(); openAndFocus()"
       [attr.aria-expanded]="open()"
       aria-haspopup="listbox"
-      [attr.aria-label]="'Where? ' + (selected()?.label ?? 'Anywhere')"
+      [attr.aria-label]="'Where? {0}' | t: [selected()?.label ?? ('Anywhere' | t)]"
       class="flex w-full min-w-0 items-center gap-2 text-left focus:outline-none {{ size() === 'large' ? 'h-11 rounded-lg bg-white px-3 text-sm focus-visible:ring-2 focus-visible:ring-[#12BFC3]' : 'h-9 px-3 text-sm' }}"
     >
       <mat-icon class="shrink-0 !h-5 !w-5 !text-[20px] {{ selected() ? 'text-[#007979]' : 'text-gray-400' }}" aria-hidden="true">
@@ -110,7 +110,7 @@ interface PlaceOption {
                 <span class="min-w-0 flex-1">
                   <span class="block truncate text-sm font-semibold text-[#032D42]">{{ option.city || option.label }}</span>
                   @if (option.count) {
-                    <span class="block text-xs text-gray-500">{{ option.count }} {{ option.count === 1 ? 'resource' : 'resources' }}</span>
+                    <span class="block text-xs text-gray-500">{{ option.count }} {{ (option.count === 1 ? 'resource' : 'resources') | t }}</span>
                   }
                 </span>
                 @if (value() === option.id) {

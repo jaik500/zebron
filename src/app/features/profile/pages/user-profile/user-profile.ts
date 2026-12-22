@@ -718,7 +718,7 @@ Mobile: Save icon only
                         rows="4"
                         [(ngModel)]="bio"
                         maxlength="500"
-                        placeholder="Tell us a little about yourself..."
+                        [placeholder]="'Tell us a little about yourself...' | t"
                         class="block w-full"
                       ></textarea>
                     </mat-form-field>
@@ -860,7 +860,7 @@ Mobile: Save icon only
                 <span
                   class="inline-flex w-fit rounded-full bg-brand/10 px-3 py-1 text-xs font-semibold text-brand"
                 >
-                  {{ communityFollowStore.followersCount() }} followers
+                  {{ '{0} followers' | t: [communityFollowStore.followersCount()] }}
                 </span>
               </div>
 
@@ -945,7 +945,7 @@ Mobile: Save icon only
                 <span
                   class="inline-flex w-fit rounded-full bg-brand/10 px-3 py-1 text-xs font-semibold text-brand"
                 >
-                  {{ communityFollowStore.followingCount() }} following
+                  {{ '{0} following' | t: [communityFollowStore.followingCount()] }}
                 </span>
               </div>
 
@@ -1040,7 +1040,7 @@ Mobile: Save icon only
                   class="inline-flex w-fit rounded-full bg-brand/10 px-3 py-1 text-xs font-semibold text-brand"
                 >
                   {{ organizations().length }}
-                  {{ organizations().length === 1 ? 'organization' : 'organizations' }}
+                  {{ (organizations().length === 1 ? 'organization' : 'organizations') | t }}
                 </span>
               </div>
 

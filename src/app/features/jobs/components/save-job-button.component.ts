@@ -23,7 +23,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
       [disabled]="busy()"
       [attr.aria-pressed]="saved()"
       [attr.title]="(iconOnly() ? (saved() ? 'Saved' : 'Save job') : null) | t"
-      [attr.aria-label]="saved() ? 'Remove ' + job().title + ' from saved jobs' : 'Save ' + job().title"
+      [attr.aria-label]="(saved() ? 'Remove {0} from saved jobs' : 'Save {0}') | t: [job().title]"
       [class]="
         'inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border text-sm font-semibold transition disabled:opacity-60 ' +
         (iconOnly() ? 'h-9 w-9 p-0 !border-transparent !bg-transparent hover:!bg-gray-100 ' : full() ? 'h-11 w-full px-3 ' : 'h-10 px-3 ') +
