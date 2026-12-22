@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.4
+version: 1.5
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -83,6 +83,13 @@ Zebron can change it.
 The country sets your currency (FCFA in Cameroon, US dollars in the United
 States), time zone and default language. Owners and administrators can change
 them later in **Settings → Organization → Country and business**.
+
+Each person can also choose **Français** or **English** in the country and
+language menu at the top of the page. In French, all organization pages
+(dashboard, Administration, training groups, assignments, dashboards,
+Business Operations, Knowledge Center, mailbox) show Zebron's own text in
+French. What your organization writes (course lessons, posts, articles,
+emails) stays in the language it was written in.
 
 **Complete onboarding** (the primary contact, now the **Owner**)
 
@@ -440,3 +447,4 @@ reason on that page; contact Zebron.
 | 1.2 | 2026-12-06 | Zebron platform team (written with Claude) | §14: exporting your data and deleting the POS data (Administration → Your data) |
 | 1.3 | 2026-12-13 | Zebron platform team (written with Claude) | §7: posting as your company; company followers |
 | 1.4 | 2026-12-14 | Zebron platform team (written with Claude) | §7: Manage page on the company page; posting and managing your jobs |
+| 1.5 | 2026-12-22 | Zebron platform team (written with Claude) | Onboarding: organization pages are in French when a person chooses Français; your own content stays as written. Owner approval needed |

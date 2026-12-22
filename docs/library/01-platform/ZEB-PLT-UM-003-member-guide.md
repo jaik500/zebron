@@ -3,13 +3,13 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.53
+version: 1.54
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-16
 created: 2026-12-05
-last_reviewed: 2026-12-17
+last_reviewed: 2026-12-22
 next_review: 2027-06-06
 classification: Public
 language: en
@@ -52,6 +52,12 @@ administrator manual). The French version of this guide is
   country decides which jobs and blog posts you see, and puts your country's
   resources and blog posts first; the language is separate.
   Signed in, your choice follows you to every device.
+- **In French.** With **Français** chosen, all of Zebron's own text is in
+  French: menus, buttons, forms, messages, page titles, and the public,
+  member, Learning, Test Center and organization pages. What people write
+  (posts, messages, job ads, listings) stays as written, and **course lessons
+  are in English** for now. A page can show English for a moment while the
+  French loads.
 - **In Cameroon?** **zebron.org/cm** is Zebron's home page for Cameroon, in
   French. **Explore** lists everything Zebron offers in Cameroon (business
   tools, jobs, resources, training, news, the community), with the latest
@@ -630,3 +636,4 @@ ticket at `/support`.
 | 1.51 | 2026-12-17 | Zebron platform team (written with Claude) | §5: Mode in the bottom bar's More menu; §9: + in the RondConnect bar creates a post; §9, §12: one bell for all notifications. Owner approval needed |
 | 1.52 | 2026-12-17 | Zebron platform team (written with Claude) | §9: ⓘ on the Rewards page on phones. Owner approval needed |
 | 1.53 | 2026-12-17 | Zebron platform team (written with Claude) | §5: light or dark mode left the top bar (bottom bar on phones, site footer on computers); §12: no RondConnect button in the top bar. Owner approval needed |
+| 1.54 | 2026-12-22 | Zebron platform team (written with Claude) | §2: what is in French when Français is chosen (every page but Platform admin; course lessons stay in English). Owner approval needed |

@@ -3,13 +3,13 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.53
+version: 1.54
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-16
 created: 2026-12-05
-last_reviewed: 2026-12-17
+last_reviewed: 2026-12-22
 next_review: 2027-06-06
 classification: Public
 language: fr
@@ -58,6 +58,13 @@ guide est `ZEB-PLT-UM-003-member-guide.md`.
   ressources et articles de votre pays ; la langue est
   indépendante. Une fois connecté, votre choix vous suit sur tous vos
   appareils.
+- **En français.** Avec **Français**, tout le texte propre à Zebron est en
+  français : menus, boutons, formulaires, messages, titres des pages, et les
+  pages publiques, membres, Apprentissage, centre d’évaluation et
+  organisations. Ce que les gens écrivent (publications, messages, offres
+  d’emploi, fiches) reste tel quel, et **les leçons des cours sont en
+  anglais** pour l’instant. Une page peut s’afficher en anglais un court
+  instant, le temps de charger le français.
 - **Au Cameroun ?** **zebron.org/cm** est la page d’accueil de Zebron pour le
   Cameroun, en français. **Explorer** présente tout ce que Zebron propose au
   Cameroun (outils pour les entreprises, emplois, ressources, formation,
@@ -697,3 +704,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.51 | 2026-12-17 | Zebron platform team (rédigé avec Claude) | §5 : Mode dans le menu Plus de la barre du bas ; §9 : + dans la barre de RondConnect crée une publication ; §9, §12 : une seule cloche pour toutes les notifications. Approbation du propriétaire nécessaire |
 | 1.52 | 2026-12-17 | Zebron platform team (rédigé avec Claude) | §9 : ⓘ sur la page Récompenses sur téléphone. Approbation du propriétaire nécessaire |
 | 1.53 | 2026-12-17 | Zebron platform team (rédigé avec Claude) | §5 : le mode clair ou sombre n’est plus dans la barre du haut (barre du bas sur téléphone, pied de page sur ordinateur) ; §12 : plus de bouton RondConnect dans la barre du haut. Approbation du propriétaire nécessaire |
+| 1.54 | 2026-12-22 | Zebron platform team (rédigé avec Claude) | §2 : ce qui est en français avec Français (toutes les pages sauf l’administration de la plateforme ; les leçons des cours restent en anglais). Approbation du propriétaire nécessaire |

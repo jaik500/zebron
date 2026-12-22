@@ -119,11 +119,11 @@ const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type
               @for (need of needs(); track need.need.key) {
                 <li>
                   <a [routerLink]="need.link" [queryParams]="need.query" class="group block focus:outline-none">
-                    <span class="text-lg font-bold text-[#007979] group-hover:underline group-focus-visible:underline">{{ need.need.title }}</span>
+                    <span class="text-lg font-bold text-[#007979] group-hover:underline group-focus-visible:underline">{{ need.need.title | t }}</span>
                     @if (need.count) {
                       <span class="ml-1 text-xs font-semibold text-gray-400">{{ need.count }}</span>
                     }
-                    <span class="mt-0.5 block text-sm leading-5 text-gray-600">{{ need.need.text }}</span>
+                    <span class="mt-0.5 block text-sm leading-5 text-gray-600">{{ need.need.text | t }}</span>
                   </a>
                 </li>
               }
@@ -200,7 +200,7 @@ const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type
               >
                 <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">arrow_back</mat-icon>
               </button>
-              <h1 class="min-w-0 truncate text-lg font-bold leading-tight" [attr.title]="heading().text || null">{{ heading().title }}</h1>
+              <h1 class="min-w-0 truncate text-lg font-bold leading-tight" [attr.title]="heading().text || null">{{ heading().title | t }}</h1>
             </div> -->
 
             <!-- Search within -->
@@ -284,7 +284,7 @@ const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type
                           }}"
                           [attr.aria-current]="currentNeed()?.key === need.need.key ? 'page' : null"
                         >
-                          <span class="truncate">{{ need.need.title }}</span>
+                          <span class="truncate">{{ need.need.title | t }}</span>
                           @if (need.count) {
                             <span class="text-xs {{ currentNeed()?.key === need.need.key ? 'text-white/80' : 'text-gray-400' }}">{{ need.count }}</span>
                           }
