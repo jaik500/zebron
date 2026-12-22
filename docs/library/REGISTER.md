@@ -133,7 +133,7 @@ The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 | ID | Title | Version | Status | Class. | Lang. | Next review | File |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | ZEB-RCN-POL-001 | Community Standards and Acceptable Use Policy | 1.0 | Approved 2026-12-07, in effect (French on the site) | Public | en | — | `02-applications/rondconnect/ZEB-RCN-POL-001-community-standards.md` |
-| ZEB-RCN-STR-001 | RondConnect: an exceptionally optimized PWA (plan) | 1.0 | Approved 2026-12-22, phase 1 in progress | Internal | en | — | `02-applications/rondconnect/ZEB-RCN-STR-001-pwa-plan.md` |
+| ZEB-RCN-STR-001 | RondConnect: an exceptionally optimized PWA (plan) | 1.1 | Approved 2026-12-22, phase 1 in progress | Internal | en | — | `02-applications/rondconnect/ZEB-RCN-STR-001-pwa-plan.md` |
 
 ### Appointments
 

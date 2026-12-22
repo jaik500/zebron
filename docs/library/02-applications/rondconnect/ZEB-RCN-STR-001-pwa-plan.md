@@ -3,7 +3,7 @@ id: ZEB-RCN-STR-001
 title: "RondConnect: an exceptionally optimized PWA (plan)"
 application: Platform
 type: Strategy
-version: 1.0
+version: 1.1
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -149,6 +149,18 @@ As planned:
 - Apple's App Store does not accept a plain wrapper; an iPhone app would be
   native work (section 9).
 
+## 7a. Owner's additions (22 December 2026)
+
+Five improvements from the owner, folded into the phases above. Notes say what the web allows today.
+
+| # | Addition | Where it goes | Notes |
+| --- | --- | --- | --- |
+| A | **Data Saver as a platform capability** (Zebron Data Management: network detection, preferences, bandwidth, media loading policies, sync policies, usage monitoring), part of the Zebron Ecosystem Foundation (ZEB-PLT-ARC-003) | Phase 3: build one `DataSaverService` in `core/`, with the preference in the person's settings and a setting in the settings register; RondConnect first, then Learning, Market and blog declare their own media policy | Network detection is partial: Android Chrome reports connection type and Save-Data; iPhone Safari reports neither, so there the person's own choice decides |
+| B | **Adaptive media quality**: 320 px thumbnails, 480 px previews, 1280 px large, original on demand | Phase 3: create the sizes at upload (photos are already redrawn in the browser), `srcset` and `sizes` so the browser picks; Data Saver caps the size | Zebron keeps no originals today (photos are reduced to 1280 px before upload). Keeping originals costs storage for every photo; propose 1280 px as the largest and originals only for chosen cases (for example Market listings). Existing photos keep one size unless a one-time job makes the others |
+| C | **Smart synchronization**: order text posts, comments and reactions, messages, notifications, images, videos; large uploads can wait for Wi-Fi | Phase 3 | Firestore sends its own queued writes (text, reactions, comments) in order and they are small; the order to control is Zebron's upload queue (photos, videos, files). "Wait for Wi-Fi" works where the browser reports Wi-Fi (Android Chrome); elsewhere "Upload large files only when I choose" |
+| D | **Measure data used**: bytes per feed session, image size and count, video, Firestore reads, sync data | Phase 1b (next): add to the speed record from the browser's Resource Timing | Zebron's own files are measured exactly. Photos from Firebase Storage are cross-origin without a Timing-Allow-Origin header, so the browser hides their size: count them and estimate from the stored size. Firestore reads can be counted from documents received (an estimate; cached documents cost nothing) |
+| E | **Low-end device testing, mandatory for every RondConnect release**: entry-level Android, limited RAM, slow 3G, intermittent connection, costly data | Release SOP (ZEB-PLT-SOP-001), now | Lighthouse already simulates a mid-range phone on slow 4G. Add: Chrome DevTools "Slow 3G" and offline toggling, the real-visit report filtered to Cameroon and 1–2 GB devices, and at least one real entry-level Android phone (about 2 GB RAM) kept for testing |
+
 ## 8. Costs
 
 | Item | Cost |
@@ -189,3 +201,4 @@ same Firebase backend, rules and functions.
 | 0.1 | 2026-12-22 | Zebron platform team (written with Claude) | First draft, from the owner's request and measurements of commit `c093e95` |
 | 1.0 | 2026-12-22 | Zebron owner | Approved ("Approve, start phase 1") |
 | 1.0 | 2026-12-22 | Zebron platform team (written with Claude) | Phase 1 built: speed from real visits, report script; decision 5 taken (server logs) |
+| 1.1 | 2026-12-22 | Zebron owner, written up with Claude | Section 7a: the owner's five additions (platform Data Saver, adaptive media, smart sync, data-use measurement, low-end device testing) |
