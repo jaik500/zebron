@@ -116,7 +116,7 @@ import { CodeRunnerService } from './code-runner.service';
               (click)="activeTab.set(tab.value)"
               class="rounded-t-md px-3 py-1.5 text-xs font-semibold"
               [class]="activeTab() === tab.value ? 'bg-[#0f2b38] text-teal-200' : 'text-slate-400 hover:bg-always-white/5 hover:text-slate-200'"
-            >{{ tab.label }}</button>
+            >{{ tab.label | t }}</button>
           }
           <span class="flex-1"></span>
           <span class="hidden pb-1.5 text-[11px] text-slate-500 sm:inline">{{ 'The preview updates as you type.' | t }}</span>

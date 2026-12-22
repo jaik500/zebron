@@ -37,7 +37,7 @@ import { CompanyPage, CompanyPageService, companyInitials } from './company-page
           <select [value]="country()" (change)="choose($any($event.target).value)" data-testid="company-country"
             class="h-10 w-full rounded-full border border-slate-300 bg-white px-4 text-sm outline-none focus:border-brand">
             @for (option of countryOptions(); track option.code) {
-              <option [value]="option.code" [selected]="option.code === country()">{{ option.label }}</option>
+              <option [value]="option.code" [selected]="option.code === country()">{{ option.label | t }}</option>
             }
           </select>
         </label>

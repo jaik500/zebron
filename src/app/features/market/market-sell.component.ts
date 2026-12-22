@@ -75,7 +75,7 @@ interface PhotoSlot {
               </label>
               <label class="block text-sm font-semibold text-navy">{{ 'Country' | t }}
                 <select name="sellerCountry" required [(ngModel)]="sellerCountry" class="mt-1 block h-11 w-full rounded-xl border border-brand-line bg-white px-3 font-normal">
-                  @for (c of countries(); track c.code) { <option [value]="c.code">{{ c.label }}</option> }
+                  @for (c of countries(); track c.code) { <option [value]="c.code">{{ c.label | t }}</option> }
                 </select>
               </label>
             </div>
@@ -223,7 +223,7 @@ interface PhotoSlot {
           <div class="grid gap-3 sm:grid-cols-3">
             <label class="block text-sm font-semibold text-navy">{{ 'Country' | t }}
               <select name="country" required [(ngModel)]="country" class="mt-1 block h-11 w-full rounded-xl border border-brand-line bg-white px-3 font-normal">
-                @for (c of countries(); track c.code) { <option [value]="c.code">{{ c.label }}</option> }
+                @for (c of countries(); track c.code) { <option [value]="c.code">{{ c.label | t }}</option> }
               </select>
             </label>
             <label class="block text-sm font-semibold text-navy">{{ 'City' | t }}

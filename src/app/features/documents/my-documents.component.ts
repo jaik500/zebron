@@ -118,7 +118,7 @@ const FORMAT_COLORS: Record<string, { background: string; color: string }> = {
               <li class="rounded-xl border border-slate-200 bg-white p-3">
                 <div class="flex items-center justify-between gap-3 text-sm">
                   <span class="min-w-0 truncate font-medium text-slate-800">{{ row.name }}</span>
-                  <span class="flex shrink-0 items-center gap-1 text-xs" [style.color]="row.status === 'error' ? '#be123c' : '#475569'">
+                  <span class="flex shrink-0 items-center gap-1 text-xs" [style.color]="row.status === 'error' ? 'var(--text-color-rose-700, #be123c)' : 'var(--text-color-slate-600, #475569)'">
                     @if (row.status === 'uploading') {
                       {{ row.percent }}%
                     } @else if (row.status === 'done') {

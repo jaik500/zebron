@@ -18,6 +18,7 @@ import {
   WorkArrangement,
 } from '../../../../core/models/job.model';
 import { JobSeekerService } from '../../job-seeker.service';
+import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
 type SavedState = 'open' | 'closed' | 'removed' | 'checking';
 
@@ -46,11 +47,11 @@ const EMPLOYMENT_TYPES: { value: EmploymentType | ''; label: string }[] = [
   // Below the fixed global header, like every page (mt-16).
   host: { class: 'block mt-16' },
   standalone: true,
-  imports: [RouterLink, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatIconModule],
+  imports: [RouterLink, ReactiveFormsModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatIconModule, TranslatePipe],
   template: `
     <main class="min-h-screen overflow-x-clip bg-gray-50">
       <!-- The universal header shows the page name ("My jobs"). -->
-      <h1 class="sr-only">My jobs</h1>
+      <h1 class="sr-only">{{ 'My jobs' | t }}</h1>
       <div class="bg-gradient-to-r from-brand via-brand-via to-brand-end text-white shadow-sm">
         <div class="mx-auto flex max-w-5xl items-center gap-2 px-4 py-2 sm:px-6 lg:px-8">
           <a
@@ -58,37 +59,37 @@ const EMPLOYMENT_TYPES: { value: EmploymentType | ''; label: string }[] = [
             class="zb-back-nav inline-flex h-9 items-center gap-1 rounded-lg px-2 text-sm font-medium text-white/90 transition hover:bg-always-white/15 hover:text-white"
           >
             <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">arrow_back</mat-icon>
-            Job board
+            {{ 'Job board' | t }}
           </a>
         </div>
       </div>
 
       <div class="mx-auto max-w-5xl space-y-6 px-4 py-6 sm:px-6 lg:px-8">
         @if (auth.isLoading()) {
-          <p class="text-sm text-gray-500">Loading…</p>
+          <p class="text-sm text-gray-500">{{ 'Loading…' | t }}</p>
         } @else if (!seeker.userId()) {
           <section class="rounded-xl border border-gray-200 bg-white p-6 text-center shadow-sm">
-            <h2 class="text-lg font-bold text-navy">Save jobs and get alerts</h2>
-            <p class="mt-1 text-sm text-gray-600">Sign in to keep a list of jobs and get a daily email when new ones match your search. It's free.</p>
+            <h2 class="text-lg font-bold text-navy">{{ 'Save jobs and get alerts' | t }}</h2>
+            <p class="mt-1 text-sm text-gray-600">{{ 'Sign in to keep a list of jobs and get a daily email when new ones match your search. It\\'s free.' | t }}</p>
             <a
               routerLink="/login"
               [queryParams]="{ returnUrl: '/jobs/my' }"
               class="mt-4 inline-flex h-10 items-center rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark"
             >
-              Sign in
+              {{ 'Sign in' | t }}
             </a>
           </section>
         } @else {
           <!-- Saved jobs -->
           <section class="rounded-xl border border-gray-200 bg-white shadow-sm">
             <div class="flex items-center justify-between gap-3 border-b border-gray-100 px-5 py-3">
-              <h2 class="text-base font-bold text-navy">Saved jobs</h2>
+              <h2 class="text-base font-bold text-navy">{{ 'Saved jobs' | t }}</h2>
               <span class="text-sm text-gray-500">{{ seeker.saved().length }}</span>
             </div>
 
             @if (seeker.saved().length === 0) {
               <p class="px-5 py-6 text-sm text-gray-500">
-                No saved jobs yet. Use <strong>Save</strong> on any job to keep it here.
+                {{ 'No saved jobs yet. Use' | t }} <strong>{{ 'Save' | t }}</strong> {{ 'on any job to keep it here.' | t }}
               </p>
             } @else {
               <ul class="divide-y divide-gray-100">
@@ -105,9 +106,9 @@ const EMPLOYMENT_TYPES: { value: EmploymentType | ''; label: string }[] = [
                       <p class="truncate text-xs text-gray-500">
                         {{ item.organizationName }}
                         @if (stateOf(item) === 'closed') {
-                          · <span class="font-medium text-amber-700">No longer open</span>
+                          · <span class="font-medium text-amber-700">{{ 'No longer open' | t }}</span>
                         } @else if (stateOf(item) === 'removed') {
-                          · <span class="font-medium text-gray-500">Removed from the board</span>
+                          · <span class="font-medium text-gray-500">{{ 'Removed from the board' | t }}</span>
                         }
                       </p>
                     </div>
@@ -115,9 +116,9 @@ const EMPLOYMENT_TYPES: { value: EmploymentType | ''; label: string }[] = [
                       type="button"
                       (click)="unsave(item)"
                       class="inline-flex h-9 items-center rounded-lg px-2 text-sm font-medium text-gray-600 hover:bg-gray-100 hover:text-red-700"
-                      [attr.aria-label]="'Remove ' + item.title"
+                      [attr.aria-label]="'Remove {0}' | t: [item.title]"
                     >
-                      Remove
+                      {{ 'Remove' | t }}
                     </button>
                   </li>
                 }
@@ -129,8 +130,8 @@ const EMPLOYMENT_TYPES: { value: EmploymentType | ''; label: string }[] = [
           <section class="rounded-xl border border-gray-200 bg-white shadow-sm">
             <div class="flex items-center justify-between gap-3 border-b border-gray-100 px-5 py-3">
               <div>
-                <h2 class="text-base font-bold text-navy">Job alerts</h2>
-                <p class="text-xs text-gray-500">A daily email when new jobs match. Up to {{ maxAlerts }}.</p>
+                <h2 class="text-base font-bold text-navy">{{ 'Job alerts' | t }}</h2>
+                <p class="text-xs text-gray-500">{{ 'A daily email when new jobs match. Up to {0}.' | t: [maxAlerts] }}</p>
               </div>
               @if (!editingId() && seeker.canAddAlert()) {
                 <button
@@ -139,7 +140,7 @@ const EMPLOYMENT_TYPES: { value: EmploymentType | ''; label: string }[] = [
                   class="inline-flex h-9 items-center gap-1 rounded-lg bg-brand px-3 text-sm font-semibold text-white hover:bg-brand-dark"
                 >
                   <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">add</mat-icon>
-                  New alert
+                  {{ 'New alert' | t }}
                 </button>
               }
             </div>
@@ -148,29 +149,29 @@ const EMPLOYMENT_TYPES: { value: EmploymentType | ''; label: string }[] = [
               <form [formGroup]="form" (ngSubmit)="saveAlert()" class="space-y-3 border-b border-gray-100 bg-gray-50 px-5 py-4">
                 <div class="grid gap-3 sm:grid-cols-2">
                   <mat-form-field appearance="outline" class="zb-field">
-                    <mat-label>Keywords</mat-label>
-                    <input matInput formControlName="keywords" placeholder="e.g. help desk" maxlength="100" />
+                    <mat-label>{{ 'Keywords' | t }}</mat-label>
+                    <input matInput formControlName="keywords" [placeholder]="'e.g. help desk' | t" maxlength="100" />
                   </mat-form-field>
                   <mat-form-field appearance="outline" class="zb-field">
-                    <mat-label>State</mat-label>
-                    <input matInput formControlName="state" placeholder="e.g. VA (blank for any)" maxlength="2" />
+                    <mat-label>{{ 'State' | t }}</mat-label>
+                    <input matInput formControlName="state" [placeholder]="'e.g. VA (blank for any)' | t" maxlength="2" />
                     @if (form.controls.state.invalid) {
-                      <mat-error>Use the two-letter state code, or leave it blank.</mat-error>
+                      <mat-error>{{ 'Use the two-letter state code, or leave it blank.' | t }}</mat-error>
                     }
                   </mat-form-field>
                   <mat-form-field appearance="outline" class="zb-field">
-                    <mat-label>Work arrangement</mat-label>
+                    <mat-label>{{ 'Work arrangement' | t }}</mat-label>
                     <mat-select formControlName="workArrangement">
                       @for (option of arrangements; track option.value) {
-                        <mat-option [value]="option.value">{{ option.label }}</mat-option>
+                        <mat-option [value]="option.value">{{ option.label | t }}</mat-option>
                       }
                     </mat-select>
                   </mat-form-field>
                   <mat-form-field appearance="outline" class="zb-field">
-                    <mat-label>Job type</mat-label>
+                    <mat-label>{{ 'Job type' | t }}</mat-label>
                     <mat-select formControlName="employmentType">
                       @for (option of employmentTypes; track option.value) {
-                        <mat-option [value]="option.value">{{ option.label }}</mat-option>
+                        <mat-option [value]="option.value">{{ option.label | t }}</mat-option>
                       }
                     </mat-select>
                   </mat-form-field>
@@ -180,21 +181,21 @@ const EMPLOYMENT_TYPES: { value: EmploymentType | ''; label: string }[] = [
                 }
                 <div class="flex justify-end gap-2">
                   <button type="button" (click)="cancel()" class="inline-flex h-9 items-center rounded-lg px-3 text-sm font-medium text-gray-600 hover:bg-gray-200">
-                    Cancel
+                    {{ 'Cancel' | t }}
                   </button>
                   <button
                     type="submit"
                     [disabled]="form.invalid || busy()"
                     class="inline-flex h-9 items-center rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark disabled:opacity-60"
                   >
-                    {{ editingId() === 'new' ? 'Create alert' : 'Save alert' }}
+                    {{ (editingId() === 'new' ? 'Create alert' : 'Save alert') | t }}
                   </button>
                 </div>
               </form>
             }
 
             @if (seeker.alerts().length === 0 && !editingId()) {
-              <p class="px-5 py-6 text-sm text-gray-500">No alerts yet. Create one to hear about new jobs by email.</p>
+              <p class="px-5 py-6 text-sm text-gray-500">{{ 'No alerts yet. Create one to hear about new jobs by email.' | t }}</p>
             } @else {
               <ul class="divide-y divide-gray-100">
                 @for (alert of seeker.alerts(); track alert.id) {
@@ -202,20 +203,20 @@ const EMPLOYMENT_TYPES: { value: EmploymentType | ''; label: string }[] = [
                     <div class="min-w-0 flex-1">
                       <p class="truncate text-sm font-semibold text-navy">{{ describe(alert) }}</p>
                       <p class="text-xs text-gray-500">
-                        {{ alert.active ? 'Daily email' : 'Paused' }}
+                        {{ (alert.active ? 'Daily email' : 'Paused') | t }}
                         @if (sentOn(alert); as sent) {
-                          · last sent {{ sent }}
+                          {{ '· last sent {0}' | t: [sent] }}
                         }
                       </p>
                     </div>
                     <button type="button" (click)="togglePaused(alert)" class="inline-flex h-9 items-center rounded-lg px-2 text-sm font-medium text-gray-600 hover:bg-gray-100">
-                      {{ alert.active ? 'Pause' : 'Resume' }}
+                      {{ (alert.active ? 'Pause' : 'Resume') | t }}
                     </button>
                     <button type="button" (click)="edit(alert)" class="inline-flex h-9 items-center rounded-lg px-2 text-sm font-medium text-gray-600 hover:bg-gray-100">
-                      Edit
+                      {{ 'Edit' | t }}
                     </button>
                     <button type="button" (click)="remove(alert)" class="inline-flex h-9 items-center rounded-lg px-2 text-sm font-medium text-gray-600 hover:bg-gray-100 hover:text-red-700">
-                      Delete
+                      {{ 'Delete' | t }}
                     </button>
                   </li>
                 }

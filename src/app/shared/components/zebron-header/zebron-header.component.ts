@@ -149,7 +149,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
  
           <a
             routerLink="/"
-            aria-label="Zebron home"
+            [attr.aria-label]="'Zebron home' | t"
             class="
               flex
               shrink-0
@@ -245,7 +245,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
               gap-1
               lg:flex
             "
-            aria-label="Section navigation"
+            [attr.aria-label]="'Section navigation' | t"
           >
             @for (
               item of contextItems();
@@ -287,7 +287,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
                 </mat-icon>
  
                 <span>
-                  {{ item.label }}
+                  {{ item.label | t }}
                 </span>
               </a>
             }
@@ -316,8 +316,8 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
               <a
                 mat-icon-button
                 [routerLink]="dashboardLink"
-                matTooltip="Organization dashboard"
-                aria-label="Organization dashboard"
+                [matTooltip]="'Organization dashboard' | t"
+                [attr.aria-label]="'Organization dashboard' | t"
                 class="
                   !h-10
                   !w-10
@@ -362,8 +362,8 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
             <a
               mat-icon-button
               routerLink="/apps"
-              matTooltip="All Zebron apps"
-              aria-label="All Zebron apps"
+              [matTooltip]="'All Zebron apps' | t"
+              [attr.aria-label]="'All Zebron apps' | t"
               class="
                 !h-10
                 !w-10
@@ -430,8 +430,8 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
                     '!bg-always-white/15',
                     '!text-white'
                   ]"
-                  aria-label="Profile"
-                  matTooltip="Profile"
+                  [attr.aria-label]="'Profile' | t"
+                  [matTooltip]="'Profile' | t"
                   class="
                     flex
                     h-10
@@ -483,7 +483,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
                   </mat-icon>
  
                   <span>
-                    Sign in
+                    {{ 'Sign in' | t }}
                   </span>
                 </a>
               }
@@ -503,7 +503,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
               mat-icon-button
               type="button"
               [matMenuTriggerFor]="mobileNavigationMenu"
-              aria-label="Open Zebron navigation"
+              [attr.aria-label]="'Open Zebron navigation' | t"
               class="
                 !relative
                 !h-10
@@ -521,11 +521,11 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
             } @else if (showSignIn()) {
               <a
                 routerLink="/login"
-                aria-label="Sign in"
+                [attr.aria-label]="'Sign in' | t"
                 class="inline-flex shrink-0 items-center gap-1 rounded-lg px-2.5 py-2 text-sm font-semibold text-white transition hover:bg-always-white/10 lg:hidden"
               >
                 <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">login</mat-icon>
-                <span class="hidden sm:inline">Sign in</span>
+                <span class="hidden sm:inline">{{ 'Sign in' | t }}</span>
               </a>
             }
  
@@ -551,7 +551,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
       @for (item of platformMenuItems(); track item.key) {
           <button mat-menu-item type="button" class="!h-9 !min-h-9" (click)="navigateTo(item.route)">
             <mat-icon class="!mr-2 !h-[18px] !w-[18px] !text-[18px]">{{ item.icon }}</mat-icon>
-            <span class="text-sm">{{ item.label }}</span>
+            <span class="text-sm">{{ item.label | t }}</span>
           </button>
       }
 
@@ -564,13 +564,13 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
         @for (app of organizationApps(); track app.key) {
           <button mat-menu-item type="button" class="!h-9 !min-h-9" (click)="navigateTo(app.route)">
             <mat-icon class="!mr-2 !h-[18px] !w-[18px] !text-[18px]">{{ app.icon }}</mat-icon>
-            <span class="text-sm">{{ app.label }}</span>
+            <span class="text-sm">{{ app.label | t }}</span>
           </button>
         }
         @if (organizationChoices().length > 1) {
           <button mat-menu-item type="button" class="!h-9 !min-h-9" [matMenuTriggerFor]="switchOrganizationMenu">
             <mat-icon class="!mr-2 !h-[18px] !w-[18px] !text-[18px]">swap_horiz</mat-icon>
-            <span class="text-sm">Switch organization</span>
+            <span class="text-sm">{{ 'Switch organization' | t }}</span>
           </button>
         }
       }
@@ -596,7 +596,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
           class="!h-9 !min-h-9"
           (click)="navigateTo('/profile')"
           [attr.aria-label]="'Profile: ' + accountName()"
-          title="View your profile"
+          [title]="'View your profile' | t"
         >
           @if (photoUrl(); as photo) {
             <!-- Photo and name on one line (a picture isn't a mat-icon, so it shares the text slot). -->
@@ -614,16 +614,16 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
         </button>
         <button mat-menu-item type="button" class="!h-9 !min-h-9" (click)="navigateTo('/rewards')">
           <mat-icon class="!mr-2 !h-[18px] !w-[18px] !text-[18px]">redeem</mat-icon>
-          <span class="text-sm">Rewards</span>
+          <span class="text-sm">{{ 'Rewards' | t }}</span>
         </button>
         <button mat-menu-item type="button" class="!h-9 !min-h-9" (click)="signOut()">
           <mat-icon class="!mr-2 !h-[18px] !w-[18px] !text-[18px]">logout</mat-icon>
-          <span class="text-sm">Sign out</span>
+          <span class="text-sm">{{ 'Sign out' | t }}</span>
         </button>
       } @else if (showSignIn()) {
         <button mat-menu-item type="button" class="!h-9 !min-h-9" (click)="navigateTo('/login')">
           <mat-icon class="!mr-2 !h-[18px] !w-[18px] !text-[18px]">login</mat-icon>
-          <span class="text-sm">Sign in</span>
+          <span class="text-sm">{{ 'Sign in' | t }}</span>
         </button>
       }
     </mat-menu>

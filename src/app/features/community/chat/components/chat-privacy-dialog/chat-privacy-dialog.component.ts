@@ -15,6 +15,7 @@ import {
   OrganizationMessagingService,
   callableMessage,
 } from '../../services/organization-messaging.service';
+import { TranslatePipe } from '../../../../../core/i18n/translate.pipe';
 
 /**
  * Message settings: who can start a chat with you, and the people you
@@ -25,17 +26,17 @@ import {
   selector: 'app-chat-privacy-dialog',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormsModule, MatButtonModule, MatDialogModule, MatIconModule, MatRadioModule],
+  imports: [FormsModule, MatButtonModule, MatDialogModule, MatIconModule, MatRadioModule, TranslatePipe],
   template: `
     <h2 mat-dialog-title class="!flex items-center gap-2">
       <mat-icon class="text-brand" aria-hidden="true">shield_person</mat-icon>
-      Message settings
+      {{ 'Message settings' | t }}
     </h2>
     <mat-dialog-content class="!pt-1">
       @if (organizationMode(); as mode) {
         <section class="mb-4 rounded-lg border border-brand/25 bg-brand-faint p-3" aria-labelledby="org-mode-label">
-          <p id="org-mode-label" class="text-sm font-semibold text-slate-800">Organization messages (administrators)</p>
-          <p class="text-xs text-slate-500">Who can start chats with other members of this organization.</p>
+          <p id="org-mode-label" class="text-sm font-semibold text-slate-800">{{ 'Organization messages (administrators)' | t }}</p>
+          <p class="text-xs text-slate-500">{{ 'Who can start chats with other members of this organization.' | t }}</p>
           <mat-radio-group
             class="mt-1 flex flex-col"
             aria-labelledby="org-mode-label"
@@ -45,7 +46,7 @@ import {
           >
             @for (option of organizationModes; track option.value) {
               <mat-radio-button [value]="option.value" class="!items-start">
-                <span class="block text-sm font-medium text-slate-900">{{ option.label }}</span>
+                <span class="block text-sm font-medium text-slate-900">{{ option.label | t }}</span>
                 <span class="block text-xs text-slate-500">{{ option.hint }}</span>
               </mat-radio-button>
             }
@@ -53,7 +54,7 @@ import {
         </section>
       }
 
-      <p id="allow-from-label" class="text-sm font-semibold text-slate-800">Who can start a chat with you</p>
+      <p id="allow-from-label" class="text-sm font-semibold text-slate-800">{{ 'Who can start a chat with you' | t }}</p>
       <mat-radio-group
         class="mt-1 flex flex-col"
         aria-labelledby="allow-from-label"
@@ -63,29 +64,29 @@ import {
       >
         @for (option of options; track option.value) {
           <mat-radio-button [value]="option.value" class="!items-start">
-            <span class="block text-sm font-medium text-slate-900">{{ option.label }}</span>
+            <span class="block text-sm font-medium text-slate-900">{{ option.label | t }}</span>
             <span class="block text-xs text-slate-500">{{ option.hint }}</span>
           </mat-radio-button>
         }
       </mat-radio-group>
 
-      <p class="mt-4 text-sm font-semibold text-slate-800">Blocked</p>
-      <p class="text-xs text-slate-500">Blocked people can't start a chat with you or send you messages. They aren't told.</p>
+      <p class="mt-4 text-sm font-semibold text-slate-800">{{ 'Blocked' | t }}</p>
+      <p class="text-xs text-slate-500">{{ 'Blocked people can\\'t start a chat with you or send you messages. They aren\\'t told.' | t }}</p>
       @if (!privacy.settings().blocked.length) {
-        <p class="mt-2 rounded-lg bg-slate-50 p-3 text-sm text-slate-500">You haven't blocked anyone. Block someone from the ⋮ menu in your chat with them.</p>
+        <p class="mt-2 rounded-lg bg-slate-50 p-3 text-sm text-slate-500">{{ 'You haven\\'t blocked anyone. Block someone from the ⋮ menu in your chat with them.' | t }}</p>
       } @else {
         <ul class="mt-2 divide-y divide-slate-100 rounded-lg border border-slate-200">
           @for (id of privacy.settings().blocked; track id) {
             <li class="flex items-center justify-between gap-2 px-3 py-2">
-              <span class="min-w-0 truncate text-sm text-slate-800">{{ names().get(id) ?? 'Community member' }}</span>
-              <button mat-button type="button" [disabled]="saving()" (click)="unblock(id)">Unblock</button>
+              <span class="min-w-0 truncate text-sm text-slate-800">{{ (names().get(id) ?? 'Community member') | t }}</span>
+              <button mat-button type="button" [disabled]="saving()" (click)="unblock(id)">{{ 'Unblock' | t }}</button>
             </li>
           }
         </ul>
       }
     </mat-dialog-content>
     <mat-dialog-actions align="end">
-      <button mat-flat-button type="button" mat-dialog-close>Done</button>
+      <button mat-flat-button type="button" mat-dialog-close>{{ 'Done' | t }}</button>
     </mat-dialog-actions>
   `,
 })

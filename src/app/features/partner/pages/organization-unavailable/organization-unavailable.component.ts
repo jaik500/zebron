@@ -6,6 +6,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { httpsCallable } from 'firebase/functions';
 
 import { firebaseFunctions } from '../../../../core/services/firebase-config';
+import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
 /** Answer from the getOrganizationAccessStatus function. */
 interface OrganizationAccessStatus {
@@ -26,13 +27,13 @@ interface OrganizationAccessStatus {
 @Component({
   selector: 'app-organization-unavailable',
   standalone: true,
-  imports: [DatePipe, RouterLink, MatButtonModule, MatIconModule],
+  imports: [DatePipe, RouterLink, MatButtonModule, MatIconModule, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="flex min-h-[70vh] items-center justify-center p-6">
       <div class="w-full max-w-xl rounded-2xl border border-gray-200 bg-white p-8 text-center shadow-sm">
         @if (loading()) {
-          <p class="text-sm text-gray-500">Checking your organization…</p>
+          <p class="text-sm text-gray-500">{{ 'Checking your organization…' | t }}</p>
         } @else {
           <div class="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full bg-amber-100">
             <mat-icon class="!h-8 !w-8 !text-[32px] !text-amber-700" aria-hidden="true">{{ icon() }}</mat-icon>
@@ -44,22 +45,22 @@ interface OrganizationAccessStatus {
 
           @if (info()?.reason) {
             <div class="mt-5 rounded-xl bg-amber-50 p-4 text-left text-sm text-amber-900">
-              <p class="font-semibold">Reason from Zebron</p>
+              <p class="font-semibold">{{ 'Reason from Zebron' | t }}</p>
               <p class="mt-1">{{ info()!.reason }}</p>
             </div>
           }
 
           @if (info()?.since) {
-            <p class="mt-3 text-xs text-gray-500">Since {{ info()!.since | date: 'longDate' }}</p>
+            <p class="mt-3 text-xs text-gray-500">{{ 'Since {0}' | t: [(info()!.since | date: 'longDate')] }}</p>
           }
 
           <div class="mt-7 flex flex-wrap justify-center gap-3">
             <a mat-flat-button class="!bg-[#032D42] !text-white" [href]="mailto()">
               <mat-icon>mail</mat-icon>
-              Contact Zebron
+              {{ 'Contact Zebron' | t }}
             </a>
-            <a mat-stroked-button routerLink="/partner">Your organizations</a>
-            <a mat-button routerLink="/">Zebron home</a>
+            <a mat-stroked-button routerLink="/partner">{{ 'Your organizations' | t }}</a>
+            <a mat-button routerLink="/">{{ 'Zebron home' | t }}</a>
           </div>
         }
       </div>

@@ -3,6 +3,7 @@ import { Component, ElementRef, computed, inject, input, output, signal } from '
 import { MatIconModule } from '@angular/material/icon';
 
 import { Location } from '../../../../core/models/location.model';
+import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
 interface PlaceOption {
   id: string;
@@ -20,7 +21,7 @@ interface PlaceOption {
 @Component({
   selector: 'app-location-picker',
   standalone: true,
-  imports: [MatIconModule],
+  imports: [MatIconModule, TranslatePipe],
   host: {
     class: 'relative block min-w-0',
     '(document:click)': 'onDocumentClick($event)',
@@ -34,14 +35,14 @@ interface PlaceOption {
       (keydown.arrowDown)="$event.preventDefault(); openAndFocus()"
       [attr.aria-expanded]="open()"
       aria-haspopup="listbox"
-      [attr.aria-label]="'Where? ' + (selected()?.label ?? 'Anywhere')"
+      [attr.aria-label]="'Where? {0}' | t: [selected()?.label ?? ('Anywhere' | t)]"
       class="flex w-full min-w-0 items-center gap-2 text-left focus:outline-none {{ size() === 'large' ? 'h-11 rounded-lg bg-white px-3 text-sm focus-visible:ring-2 focus-visible:ring-[#12BFC3]' : 'h-9 px-3 text-sm' }}"
     >
       <mat-icon class="shrink-0 !h-5 !w-5 !text-[20px] {{ selected() ? 'text-brand' : 'text-gray-400' }}" aria-hidden="true">
         {{ selected() ? 'location_on' : 'place' }}
       </mat-icon>
       <span class="min-w-0 flex-1 truncate {{ selected() ? 'font-medium text-gray-900' : 'text-gray-500' }}">
-        {{ selected()?.label ?? (size() === 'large' ? 'City or area: anywhere' : 'Anywhere') }}
+        {{ (selected()?.label ?? (size() === 'large' ? 'City or area: anywhere' : 'Anywhere')) | t }}
       </span>
       <mat-icon class="shrink-0 !h-5 !w-5 !text-[20px] text-gray-400 transition-transform {{ open() ? 'rotate-180' : '' }}" aria-hidden="true">expand_more</mat-icon>
     </button>
@@ -57,20 +58,20 @@ interface PlaceOption {
         <div class="border-b border-gray-100 p-2">
           <label class="flex items-center gap-2 rounded-lg bg-gray-50 px-2.5 focus-within:bg-white focus-within:ring-2 focus-within:ring-brand/30">
             <mat-icon class="!h-4 !w-4 !text-base text-gray-400" aria-hidden="true">search</mat-icon>
-            <span class="sr-only">Find a city or state</span>
+            <span class="sr-only">{{ 'Find a city or state' | t }}</span>
             <input
               #filterBox
               type="text"
               [value]="query()"
               (input)="query.set($any($event.target).value); active.set(0)"
-              placeholder="Find a city or state"
+              [placeholder]="'Find a city or state' | t"
               autocomplete="off"
               class="h-9 w-full border-0 bg-transparent p-0 text-sm !outline-none placeholder:text-gray-400 focus:ring-0"
             />
           </label>
         </div>
 
-        <ul role="listbox" aria-label="Places" class="max-h-72 overflow-y-auto py-1">
+        <ul role="listbox" [attr.aria-label]="'Places' | t" class="max-h-72 overflow-y-auto py-1">
           <!-- Anywhere -->
           @if (!query()) {
             <li
@@ -84,8 +85,8 @@ interface PlaceOption {
                 <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">public</mat-icon>
               </span>
               <span class="min-w-0 flex-1">
-                <span class="block text-sm font-semibold text-navy">Anywhere</span>
-                <span class="block text-xs text-gray-500">Every place, plus online services</span>
+                <span class="block text-sm font-semibold text-navy">{{ 'Anywhere' | t }}</span>
+                <span class="block text-xs text-gray-500">{{ 'Every place, plus online services' | t }}</span>
               </span>
               @if (!value()) {
                 <mat-icon class="!h-5 !w-5 !text-[20px] text-brand" aria-hidden="true">check</mat-icon>
@@ -94,7 +95,7 @@ interface PlaceOption {
           }
 
           @for (group of groups(); track group.state) {
-            <li role="presentation" class="px-3.5 pb-1 pt-3 text-[11px] font-bold uppercase tracking-wider text-gray-400">{{ group.state || 'Other places' }}</li>
+            <li role="presentation" class="px-3.5 pb-1 pt-3 text-[11px] font-bold uppercase tracking-wider text-gray-400">{{ (group.state || 'Other places') | t }}</li>
             @for (option of group.options; track option.id) {
               <li
                 role="option"
@@ -109,7 +110,7 @@ interface PlaceOption {
                 <span class="min-w-0 flex-1">
                   <span class="block truncate text-sm font-semibold text-navy">{{ option.city || option.label }}</span>
                   @if (option.count) {
-                    <span class="block text-xs text-gray-500">{{ option.count }} {{ option.count === 1 ? 'resource' : 'resources' }}</span>
+                    <span class="block text-xs text-gray-500">{{ option.count }} {{ (option.count === 1 ? 'resource' : 'resources') | t }}</span>
                   }
                 </span>
                 @if (value() === option.id) {
@@ -119,7 +120,7 @@ interface PlaceOption {
             }
           } @empty {
             @if (query()) {
-              <li class="px-4 py-6 text-center text-sm text-gray-500">No place matches “{{ query() }}”.</li>
+              <li class="px-4 py-6 text-center text-sm text-gray-500">{{ 'No place matches “{0}”.' | t: [query()] }}</li>
             }
           }
         </ul>

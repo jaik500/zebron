@@ -4,6 +4,7 @@ import { Router } from '@angular/router';
 
 import { Job } from '../../../core/models/job.model';
 import { JobSeekerService } from '../job-seeker.service';
+import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 
 /**
  * Save / Saved toggle for a job board listing. Visitors are sent to sign
@@ -12,7 +13,7 @@ import { JobSeekerService } from '../job-seeker.service';
 @Component({
   selector: 'app-save-job-button',
   standalone: true,
-  imports: [MatIconModule],
+  imports: [MatIconModule, TranslatePipe],
   // A flex item that never shrinks, so the button is never cut off in tight rows.
   host: { class: 'inline-flex shrink-0 flex-col items-center' },
   template: `
@@ -21,8 +22,8 @@ import { JobSeekerService } from '../job-seeker.service';
       (click)="toggle()"
       [disabled]="busy()"
       [attr.aria-pressed]="saved()"
-      [attr.title]="iconOnly() ? (saved() ? 'Saved' : 'Save job') : null"
-      [attr.aria-label]="saved() ? 'Remove ' + job().title + ' from saved jobs' : 'Save ' + job().title"
+      [attr.title]="(iconOnly() ? (saved() ? 'Saved' : 'Save job') : null) | t"
+      [attr.aria-label]="(saved() ? 'Remove {0} from saved jobs' : 'Save {0}') | t: [job().title]"
       [class]="
         'inline-flex shrink-0 items-center justify-center gap-1.5 rounded-lg border text-sm font-semibold transition disabled:opacity-60 ' +
         (iconOnly() ? 'h-9 w-9 p-0 !border-transparent !bg-transparent hover:!bg-gray-100 ' : full() ? 'h-11 w-full px-3 ' : 'h-10 px-3 ') +
@@ -35,7 +36,7 @@ import { JobSeekerService } from '../job-seeker.service';
     >
       <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">{{ saved() ? 'bookmark' : 'bookmark_border' }}</mat-icon>
       @if (!iconOnly()) {
-        {{ saved() ? 'Saved' : 'Save' }}
+        {{ (saved() ? 'Saved' : 'Save') | t }}
       }
     </button>
     @if (error()) {

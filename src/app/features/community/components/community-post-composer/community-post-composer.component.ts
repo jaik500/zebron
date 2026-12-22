@@ -191,7 +191,7 @@ interface DraftPhoto {
                      tracking-tight
                      text-white"
             >
-              Create a post
+              {{ 'Create a post' | t }}
             </h2>
 
             <p
@@ -199,7 +199,7 @@ interface DraftPhoto {
                      text-xs
                      text-white"
             >
-              Share something with the Zebron community
+              {{ 'Share something with the Zebron community' | t }}
             </p>
 
           </div>
@@ -209,7 +209,7 @@ interface DraftPhoto {
           <button
             mat-icon-button
             type="button"
-            aria-label="Close"
+            [attr.aria-label]="'Close' | t"
             class="!ml-3
                    !h-9
                    !w-9
@@ -266,13 +266,13 @@ interface DraftPhoto {
           >
 
             <mat-label>
-              Topic
+              {{ 'Topic' | t }}
             </mat-label>
 
             <mat-select
               [(ngModel)]="topicId"
               required
-              placeholder="Select a topic"
+              [placeholder]="'Select a topic' | t"
             >
 
               @for (
@@ -301,7 +301,7 @@ interface DraftPhoto {
           >
 
             <mat-label>
-              Title
+              {{ 'Title' | t }}
             </mat-label>
 
             <input
@@ -309,7 +309,7 @@ interface DraftPhoto {
               [(ngModel)]="title"
               required
               [maxlength]="titleLimit"
-              placeholder="What would you like to discuss?"
+              [placeholder]="'What would you like to discuss?' | t"
             />
 
             <mat-hint align="end">
@@ -342,7 +342,7 @@ interface DraftPhoto {
           >
 
             <mat-label>
-              What's on your mind?
+              {{ 'What\\'s on your mind?' | t }}
             </mat-label>
 
             <textarea
@@ -353,7 +353,7 @@ interface DraftPhoto {
               required
               rows="4"
               [maxlength]="contentLimit"
-              placeholder="Share your question, experience, advice, or idea..."
+              [placeholder]="'Share your question, experience, advice, or idea...' | t"
             ></textarea>
 
             <mat-hint align="end">
@@ -398,7 +398,7 @@ interface DraftPhoto {
                         type="button"
                         (click)="removePhoto(photo.key)"
                         class="absolute right-1 top-1 inline-flex h-7 w-7 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/80"
-                        [attr.aria-label]="'Remove photo ' + (index + 1)"
+                        [attr.aria-label]="'Remove photo {0}' | t: [index + 1]"
                       >
                         <mat-icon class="!h-4 !w-4 !text-[16px]">close</mat-icon>
                       </button>
@@ -419,8 +419,8 @@ interface DraftPhoto {
                       [value]="photo.alt"
                       (input)="setAlt(photo.key, $any($event.target).value)"
                       [attr.maxlength]="altMax"
-                      placeholder="Describe it (alt text)"
-                      [attr.aria-label]="'Description of photo ' + (index + 1) + ' for screen readers'"
+                      [placeholder]="'Describe it (alt text)' | t"
+                      [attr.aria-label]="'Description of photo {0} for screen readers' | t: [index + 1]"
                       class="mt-1 h-8 w-full rounded-md border border-slate-300 px-2 text-xs outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
                     />
                   </li>
@@ -432,7 +432,7 @@ interface DraftPhoto {
           @if (preparingPhotos()) {
             <p class="flex items-center gap-2 text-xs text-slate-500" role="status">
               <mat-spinner diameter="14"></mat-spinner>
-              Preparing photos…
+              {{ 'Preparing photos…' | t }}
             </p>
           }
 
@@ -452,7 +452,7 @@ interface DraftPhoto {
               (click)="choosePhotos()"
             >
               <mat-icon class="!h-5 !w-5 !text-xl !leading-none">image</mat-icon>
-              {{ photos().length ? 'Add more photos' : 'Add photos' }}
+              {{ (photos().length ? 'Add more photos' : 'Add photos') | t }}
               <span class="text-xs font-normal text-slate-500">({{ photos().length }}/{{ maxPhotos }})</span>
             </button>
             <button
@@ -462,7 +462,7 @@ interface DraftPhoto {
               (click)="openResourcePicker()"
             >
               <mat-icon class="!h-5 !w-5 !text-xl !leading-none">link</mat-icon>
-              {{ resource() ? 'Change resource' : 'Share a resource' }}
+              {{ (resource() ? 'Change resource' : 'Share a resource') | t }}
             </button>
           </div>
 
@@ -474,19 +474,19 @@ interface DraftPhoto {
           @if (pollDraft(); as draft) {
             <section
               class="min-w-0 rounded-xl border border-brand/30 bg-brand-soft/40 p-3"
-              aria-label="Poll"
+              [attr.aria-label]="'Poll' | t"
             >
               <div class="mb-3 flex items-center justify-between gap-2">
                 <span class="flex items-center gap-1.5 text-sm font-semibold text-slate-800">
                   <mat-icon class="!h-5 !w-5 !text-xl !leading-none !text-brand">poll</mat-icon>
-                  Poll
+                  {{ 'Poll' | t }}
                 </span>
                 <button
                   type="button"
                   class="text-sm font-semibold text-slate-500 hover:text-rose-700 hover:underline"
                   (click)="pollDraft.set(null)"
                 >
-                  Remove poll
+                  {{ 'Remove poll' | t }}
                 </button>
               </div>
               <app-poll-editor
@@ -494,7 +494,7 @@ interface DraftPhoto {
                 (draftChange)="pollDraft.set($event)"
               />
               <p class="mt-2 text-xs text-slate-500">
-                Votes are private. People see the totals after they vote, and everyone sees them once the poll closes.
+                {{ 'Votes are private. People see the totals after they vote, and everyone sees them once the poll closes.' | t }}
               </p>
             </section>
           } @else {
@@ -504,7 +504,7 @@ interface DraftPhoto {
               (click)="addPoll()"
             >
               <mat-icon class="!h-5 !w-5 !text-xl !leading-none">poll</mat-icon>
-              Add a poll
+              {{ 'Add a poll' | t }}
             </button>
           }
 
@@ -519,17 +519,17 @@ interface DraftPhoto {
           >
 
             <mat-label>
-              Tags
+              {{ 'Tags' | t }}
             </mat-label>
 
             <input
               matInput
               [(ngModel)]="tagsText"
-              placeholder="jobs, career, employment"
+              [placeholder]="'jobs, career, employment' | t"
             />
 
             <mat-hint>
-              Separate tags with commas
+              {{ 'Separate tags with commas' | t }}
             </mat-hint>
 
           </mat-form-field>
@@ -614,7 +614,7 @@ interface DraftPhoto {
           class="!text-brand"
           (click)="close()"
         >
-          Cancel
+          {{ 'Cancel' | t }}
         </button>
 
 
@@ -647,7 +647,7 @@ interface DraftPhoto {
                 diameter="16"
               ></mat-spinner>
 
-              Publishing...
+              {{ 'Publishing...' | t }}
 
             </span>
 
@@ -663,7 +663,7 @@ interface DraftPhoto {
                 send
               </mat-icon>
 
-              Publish
+              {{ 'Publish' | t }}
 
             </span>
 

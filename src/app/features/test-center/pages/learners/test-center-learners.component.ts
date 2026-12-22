@@ -413,11 +413,9 @@ import { GroupFilter, TrainingGroupService } from '../../../training-groups/trai
                         </p>
 
                         <p class="mt-2 text-base font-bold text-slate-900">
-                          {{
-                            learner.lastAssessmentAt
+                          {{ (learner.lastAssessmentAt
                               ? (learner.lastAssessmentAt | date:'mediumDate')
-                              : 'No activity yet'
-                          }}
+                              : 'No activity yet') | t }}
                         </p>
                       </div>
 

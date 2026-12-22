@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.4
+version: 1.5
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -93,6 +93,14 @@ Le pays fixe la devise (FCFA au Cameroun, dollars américains aux États-Unis),
 le fuseau horaire et la langue par défaut. Propriétaires et administrateurs
 peuvent les changer plus tard dans **Paramètres → Organisation → Pays et
 activité**.
+
+Chaque personne peut aussi choisir **Français** ou **English** dans le menu du
+pays et de la langue en haut de la page. En français, toutes les pages de
+l’organisation (tableau de bord, Administration, groupes de formation,
+devoirs, tableaux de bord, Opérations commerciales, centre de connaissances,
+messagerie) affichent le texte de Zebron en français. Ce que votre
+organisation écrit (leçons, publications, articles, e-mails) reste dans sa
+langue d’origine.
 
 **Terminer l’intégration** (le contact principal, devenu **Propriétaire**)
 
@@ -491,3 +499,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.2 | 2026-12-06 | Zebron platform team (rédigé avec Claude) | §14 : exporter vos données et supprimer les données du POS (Administration → Vos données) |
 | 1.3 | 2026-12-13 | Zebron platform team (rédigé avec Claude) | §7 : publier au nom de votre entreprise ; abonnés de l’entreprise |
 | 1.4 | 2026-12-14 | Zebron platform team (rédigé avec Claude) | §7 : Gérer la page sur la page entreprise ; publier et gérer vos offres d’emploi |
+| 1.5 | 2026-12-22 | Zebron platform team (rédigé avec Claude) | Intégration : les pages de l’organisation sont en français quand une personne choisit Français ; votre propre contenu reste tel quel. Approbation du propriétaire nécessaire |

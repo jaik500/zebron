@@ -39,6 +39,7 @@ import { resetZoomWhenIdle } from './core/services/idle-zoom-reset';
 import { ChatCallPanelComponent } from './features/community/chat/components/chat-call-panel/chat-call-panel.component';
 
 import { isKidsRoute } from './features/kids/kids-games';
+import { TranslatePipe } from './core/i18n/translate.pipe';
 
 @Component({
   selector: 'app-root',
@@ -52,7 +53,7 @@ import { isKidsRoute } from './features/kids/kids-games';
     AppNavBarComponent,
     BackToTopComponent,
     PullToRefreshComponent,
-    ChatCallPanelComponent,
+    ChatCallPanelComponent, TranslatePipe,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -60,7 +61,7 @@ import { isKidsRoute } from './features/kids/kids-games';
       <!-- A page still loading its data after a click: a thin bar at the top,
            shown only when it takes longer than 150 ms. -->
       @if (navigating()) {
-        <div class="zb-nav-progress" role="progressbar" aria-label="Loading page"></div>
+        <div class="zb-nav-progress" role="progressbar" [attr.aria-label]="'Loading page' | t"></div>
       }
 
       @if (environmentLabel) {

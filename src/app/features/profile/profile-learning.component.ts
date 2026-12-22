@@ -21,6 +21,7 @@ import {
 } from '../courses/certification.service';
 import { CareerPathService } from '../careers/career-path.service';
 import { CareerPlan } from '../careers/career-path.model';
+import { TranslatePipe } from '../../core/i18n/translate.pipe';
 
 /** Most quiz results read for the profile. */
 const RESULT_LIMIT = 50;
@@ -68,22 +69,22 @@ interface ResultEntry {
   selector: 'app-profile-learning',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, MatIconModule],
+  imports: [RouterLink, MatIconModule, TranslatePipe],
   template: `
     <div class="p-6 sm:p-8">
       <div class="flex flex-wrap items-end justify-between gap-3">
         <div class="max-w-3xl">
-          <p class="text-xs font-semibold uppercase tracking-wide text-brand">Learning</p>
-          <h2 class="mt-1 text-2xl font-semibold tracking-tight text-navy">Your learning journey</h2>
+          <p class="text-xs font-semibold uppercase tracking-wide text-brand">{{ 'Learning' | t }}</p>
+          <h2 class="mt-1 text-2xl font-semibold tracking-tight text-navy">{{ 'Your learning journey' | t }}</h2>
           <p class="mt-2 text-sm leading-6 text-gray-500">
-            Courses, certificates, certifications, your career path and test results, in one place.
+            {{ 'Courses, certificates, certifications, your career path and test results, in one place.' | t }}
           </p>
         </div>
         <a
           routerLink="/courses"
           class="inline-flex h-10 items-center gap-1 rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark"
         >
-          Open My learning
+          {{ 'Open My learning' | t }}
           <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">arrow_forward</mat-icon>
         </a>
       </div>
@@ -98,37 +99,37 @@ interface ResultEntry {
         <!-- Key figures -->
         <div class="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
           <div class="rounded-xl border border-gray-200 bg-gray-50 p-4">
-            <p class="text-sm font-medium text-gray-500">In progress</p>
+            <p class="text-sm font-medium text-gray-500">{{ 'In progress' | t }}</p>
             <p class="mt-1 text-3xl font-bold text-navy">{{ store.inProgress().length }}</p>
-            <p class="mt-1 text-xs text-gray-500">Courses you are taking</p>
+            <p class="mt-1 text-xs text-gray-500">{{ 'Courses you are taking' | t }}</p>
           </div>
           <div class="rounded-xl border border-gray-200 bg-gray-50 p-4">
-            <p class="text-sm font-medium text-gray-500">Completed</p>
+            <p class="text-sm font-medium text-gray-500">{{ 'Completed' | t }}</p>
             <p class="mt-1 text-3xl font-bold text-navy">{{ store.completed().length }}</p>
-            <p class="mt-1 text-xs text-gray-500">{{ certificates().length }} with a certificate</p>
+            <p class="mt-1 text-xs text-gray-500">{{ '{0} with a certificate' | t: [certificates().length] }}</p>
           </div>
           <div class="rounded-xl border border-gray-200 bg-gray-50 p-4">
-            <p class="text-sm font-medium text-gray-500">Tests taken</p>
+            <p class="text-sm font-medium text-gray-500">{{ 'Tests taken' | t }}</p>
             <p class="mt-1 text-3xl font-bold text-navy">{{ resultsLoaded() ? resultCountLabel() : '…' }}</p>
             <p class="mt-1 text-xs text-gray-500">
               @if (averageScore() !== null) {
-                Average score {{ averageScore() }}%
+                {{ 'Average score {0}%' | t: [averageScore()] }}
               } @else {
-                Zebron Test Center
+                {{ 'Zebron Test Center' | t }}
               }
             </p>
           </div>
           <div class="rounded-xl border border-gray-200 bg-gray-50 p-4">
-            <p class="text-sm font-medium text-gray-500">Week streak</p>
+            <p class="text-sm font-medium text-gray-500">{{ 'Week streak' | t }}</p>
             <p class="mt-1 text-3xl font-bold text-navy">{{ store.streakWeeks() }}</p>
-            <p class="mt-1 text-xs text-gray-500">{{ store.weekMinutes() }} min this week</p>
+            <p class="mt-1 text-xs text-gray-500">{{ '{0} min this week' | t: [store.weekMinutes()] }}</p>
           </div>
         </div>
 
         <div class="mt-6 grid gap-6 lg:grid-cols-2">
           <!-- Courses in progress -->
           <section class="rounded-2xl border border-gray-200 bg-white p-5" aria-labelledby="profile-in-progress">
-            <h3 id="profile-in-progress" class="text-base font-semibold text-navy">Courses in progress</h3>
+            <h3 id="profile-in-progress" class="text-base font-semibold text-navy">{{ 'Courses in progress' | t }}</h3>
             @if (store.inProgress().length) {
               <ul class="mt-3 flex flex-col gap-2">
                 @for (record of store.inProgress().slice(0, 5); track record.id) {
@@ -141,7 +142,7 @@ interface ResultEntry {
                           <span class="block h-full rounded-full bg-brand" [style.width.%]="record.percent"></span>
                         </span>
                         <span class="mt-0.5 block text-xs text-gray-500">
-                          {{ record.status === 'completed' ? 'Lessons done · final exam next' : record.percent + '% complete' }}
+                          {{ (record.status === 'completed' ? 'Lessons done · final exam next' : '{0}% complete') | t: [record.percent] }}
                         </span>
                       </span>
                       <mat-icon class="shrink-0 text-gray-400" aria-hidden="true">chevron_right</mat-icon>
@@ -151,20 +152,20 @@ interface ResultEntry {
               </ul>
               @if (store.inProgress().length > 5) {
                 <a routerLink="/courses" class="mt-2 inline-block text-sm font-semibold text-brand hover:underline">
-                  See all {{ store.inProgress().length }} in My learning
+                  {{ 'See all {0} in My learning' | t: [store.inProgress().length] }}
                 </a>
               }
             } @else {
               <div class="mt-3 rounded-xl border border-dashed border-gray-300 bg-gray-50 p-4 text-sm text-gray-500">
-                No course in progress.
-                <a routerLink="/courses/catalog" class="font-semibold text-brand hover:underline">Browse the catalog</a>
+                {{ 'No course in progress.' | t }}
+                <a routerLink="/courses/catalog" class="font-semibold text-brand hover:underline">{{ 'Browse the catalog' | t }}</a>
               </div>
             }
           </section>
 
           <!-- Career path -->
           <section class="rounded-2xl border border-gray-200 bg-white p-5" aria-labelledby="profile-career">
-            <h3 id="profile-career" class="text-base font-semibold text-navy">Career path</h3>
+            <h3 id="profile-career" class="text-base font-semibold text-navy">{{ 'Career path' | t }}</h3>
             @if (careerPlan(); as plan) {
               <a [routerLink]="['/courses/careers', plan.pathId]" class="mt-3 flex items-center gap-3 rounded-xl border border-gray-200 p-3 transition hover:border-brand/40 hover:bg-gray-50">
                 <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand/10 text-brand" aria-hidden="true">
@@ -172,19 +173,19 @@ interface ResultEntry {
                 </span>
                 <span class="min-w-0 flex-1">
                   <span class="block truncate text-sm font-semibold text-navy">{{ plan.pathTitle }}</span>
-                  <span class="block text-xs text-gray-500">See where you stand and what to learn next</span>
+                  <span class="block text-xs text-gray-500">{{ 'See where you stand and what to learn next' | t }}</span>
                 </span>
                 <mat-icon class="shrink-0 text-gray-400" aria-hidden="true">chevron_right</mat-icon>
               </a>
             } @else {
               <div class="mt-3 rounded-xl border border-dashed border-gray-300 bg-gray-50 p-4 text-sm text-gray-500">
-                Not following a career path yet.
-                <a routerLink="/courses/careers" class="font-semibold text-brand hover:underline">Explore career paths</a>
+                {{ 'Not following a career path yet.' | t }}
+                <a routerLink="/courses/careers" class="font-semibold text-brand hover:underline">{{ 'Explore career paths' | t }}</a>
               </div>
             }
 
             @if (skills().length) {
-              <h4 class="mt-5 text-sm font-semibold text-navy">Skills from completed courses</h4>
+              <h4 class="mt-5 text-sm font-semibold text-navy">{{ 'Skills from completed courses' | t }}</h4>
               <div class="mt-2 flex flex-wrap gap-1.5">
                 @for (skill of skills(); track skill) {
                   <span class="rounded-md bg-teal-50 px-2 py-0.5 text-xs text-brand">{{ skill }}</span>
@@ -196,9 +197,9 @@ interface ResultEntry {
           <!-- Certificates -->
           <section class="rounded-2xl border border-gray-200 bg-white p-5" aria-labelledby="profile-certificates">
             <div class="flex items-baseline justify-between gap-2">
-              <h3 id="profile-certificates" class="text-base font-semibold text-navy">Certificates</h3>
+              <h3 id="profile-certificates" class="text-base font-semibold text-navy">{{ 'Certificates' | t }}</h3>
               @if (certificates().length) {
-                <a routerLink="/courses/certificates" class="text-sm font-semibold text-brand hover:underline">View all</a>
+                <a routerLink="/courses/certificates" class="text-sm font-semibold text-brand hover:underline">{{ 'View all' | t }}</a>
               }
             </div>
             @if (certificates().length) {
@@ -215,7 +216,7 @@ interface ResultEntry {
               </ul>
             } @else {
               <p class="mt-3 rounded-xl border border-dashed border-gray-300 bg-gray-50 p-4 text-sm text-gray-500">
-                Pass the final exam of a course to earn a certificate.
+                {{ 'Pass the final exam of a course to earn a certificate.' | t }}
               </p>
             }
           </section>
@@ -224,7 +225,7 @@ interface ResultEntry {
           <section class="rounded-2xl border border-gray-200 bg-white p-5" aria-labelledby="profile-certifications">
             <div class="flex items-baseline justify-between gap-2">
               <h3 id="profile-certifications" class="text-base font-semibold text-navy">Certifications</h3>
-              <a routerLink="/courses/certifications" class="text-sm font-semibold text-brand hover:underline">Browse</a>
+              <a routerLink="/courses/certifications" class="text-sm font-semibold text-brand hover:underline">{{ 'Browse' | t }}</a>
             </div>
             @if (!certificationsLoaded()) {
               <div class="mt-3 h-16 animate-pulse rounded-xl bg-gray-100" aria-hidden="true"></div>
@@ -236,7 +237,7 @@ interface ResultEntry {
                       <mat-icon class="shrink-0 text-brand" aria-hidden="true">military_tech</mat-icon>
                       <span class="min-w-0 flex-1">
                         <span class="block truncate text-sm font-semibold text-navy">{{ entry.title }}</span>
-                        <span class="block text-xs text-gray-500">{{ entry.done }} of {{ entry.total }} courses</span>
+                        <span class="block text-xs text-gray-500">{{ '{0} of {1} courses' | t: [entry.done, entry.total] }}</span>
                       </span>
                       <span class="shrink-0 rounded-full px-2 py-0.5 text-xs font-bold" [class]="stageOf(entry.stage).classes">{{ stageOf(entry.stage).label }}</span>
                     </a>
@@ -245,7 +246,7 @@ interface ResultEntry {
               </ul>
             } @else {
               <p class="mt-3 rounded-xl border border-dashed border-gray-300 bg-gray-50 p-4 text-sm text-gray-500">
-                You haven't started a certification.
+                {{ 'You haven\\'t started a certification.' | t }}
               </p>
             }
           </section>
@@ -254,8 +255,8 @@ interface ResultEntry {
         <!-- Recent test results -->
         <section class="mt-6 rounded-2xl border border-gray-200 bg-white p-5" aria-labelledby="profile-results">
           <div class="flex items-baseline justify-between gap-2">
-            <h3 id="profile-results" class="text-base font-semibold text-navy">Recent test results</h3>
-            <a routerLink="/test-center" class="text-sm font-semibold text-brand hover:underline">Test Center</a>
+            <h3 id="profile-results" class="text-base font-semibold text-navy">{{ 'Recent test results' | t }}</h3>
+            <a routerLink="/test-center" class="text-sm font-semibold text-brand hover:underline">{{ 'Test Center' | t }}</a>
           </div>
           @if (!resultsLoaded()) {
             <div class="mt-3 h-16 animate-pulse rounded-xl bg-gray-100" aria-hidden="true"></div>
@@ -264,8 +265,8 @@ interface ResultEntry {
               <table class="w-full text-left text-sm">
                 <thead class="text-xs uppercase tracking-wide text-gray-500">
                   <tr>
-                    <th class="py-2 pr-3 font-semibold">Quiz or exam</th>
-                    <th class="py-2 pr-3 font-semibold">Mode</th>
+                    <th class="py-2 pr-3 font-semibold">{{ 'Quiz or exam' | t }}</th>
+                    <th class="py-2 pr-3 font-semibold">{{ 'Mode' | t }}</th>
                     <th class="py-2 pr-3 text-right font-semibold">Score</th>
                     <th class="py-2 text-right font-semibold">Date</th>
                   </tr>
@@ -274,7 +275,7 @@ interface ResultEntry {
                   @for (result of results().slice(0, 6); track result.id) {
                     <tr>
                       <td class="max-w-[16rem] truncate py-2 pr-3 font-medium text-navy">{{ result.quizName }}</td>
-                      <td class="py-2 pr-3 text-gray-600">{{ result.mode === 'exam' ? 'Exam' : 'Practice' }}</td>
+                      <td class="py-2 pr-3 text-gray-600">{{ (result.mode === 'exam' ? 'Exam' : 'Practice') | t }}</td>
                       <td class="py-2 pr-3 text-right font-semibold" [class]="result.score >= 70 ? 'text-emerald-700' : 'text-gray-700'">{{ result.score }}%</td>
                       <td class="py-2 text-right text-gray-500">{{ shortDate(result.completedAt) }}</td>
                     </tr>
@@ -282,11 +283,11 @@ interface ResultEntry {
                 </tbody>
               </table>
             </div>
-            <p class="mt-2 text-xs text-gray-500">Zebron Test Center, course and certification exams. Your organization's own tests are in its Test Center.</p>
+            <p class="mt-2 text-xs text-gray-500">{{ 'Zebron Test Center, course and certification exams. Your organization\\'s own tests are in its Test Center.' | t }}</p>
           } @else {
             <p class="mt-3 rounded-xl border border-dashed border-gray-300 bg-gray-50 p-4 text-sm text-gray-500">
-              No test results yet.
-              <a routerLink="/test-center" class="font-semibold text-brand hover:underline">Practise in the Test Center</a>
+              {{ 'No test results yet.' | t }}
+              <a routerLink="/test-center" class="font-semibold text-brand hover:underline">{{ 'Practise in the Test Center' | t }}</a>
             </p>
           }
         </section>

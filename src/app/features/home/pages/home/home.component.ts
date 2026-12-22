@@ -32,6 +32,7 @@ import {
 } from '../../../blog/blog.model';
 import { I18nService } from '../../../../core/i18n/i18n.service';
 import { POPULAR_SEARCHES, RESOURCE_NEEDS } from '../../../resources/resource-needs';
+import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
 /** How many blog posts the home page shows. */
 const HOME_BLOG_POSTS = 3;
@@ -115,7 +116,7 @@ interface HomeStat {
   selector: 'app-home',
   standalone: true,
 
-  imports: [RouterLink, MatIconModule, RevealDirective, HomeReviewsComponent, BrandEDecorationComponent, BrandOrnamentComponent],
+  imports: [RouterLink, MatIconModule, RevealDirective, HomeReviewsComponent, BrandEDecorationComponent, BrandOrnamentComponent, TranslatePipe],
 
   template: `
     <main class="overflow-x-clip">
@@ -563,7 +564,7 @@ interface HomeStat {
                   <circle cx="12" cy="12" r="5" />
                   <path d="M12 2v5M12 17v5M2 12h5M17 12h5" />
                 </svg>
-                Le RondPoint
+                {{ 'Le RondPoint' | t }}
                 <span class="inline-flex items-center gap-1 rounded-full bg-[#007979]/10 px-2 py-0.5 text-[10px] tracking-wider">
                   <span class="relative flex h-1.5 w-1.5">
                     <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#007979] opacity-60 motion-reduce:animate-none"></span>

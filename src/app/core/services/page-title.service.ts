@@ -66,7 +66,7 @@ export class PageTitleService {
       );
 
       if (routeTitle) {
-        this.documentTitle.setTitle(this.i18n.t(routeTitle));
+        this.documentTitle.setTitle(this.translateTitle(routeTitle));
       }
     });
   }
@@ -116,6 +116,16 @@ export class PageTitleService {
   }
 
   /** "Admin | Test Center Topics" -> "Test Center Topics". */
+  /**
+   * Titles are set in English ("Partner | Training Groups"). A title with a
+   * French entry of its own uses it; otherwise each part is translated.
+   */
+  private translateTitle(title: string): string {
+    const whole = this.i18n.t(title);
+    if (whole !== title || !title.includes(' | ')) return whole;
+    return title.split(' | ').map((part) => this.i18n.t(part)).join(' | ');
+  }
+
   private headerTitle(routeTitle: string): string {
     return routeTitle.replace(/^(admin|zebron)\s*\|\s*/i, '').trim() || DEFAULT_PAGE_TITLE;
   }
@@ -127,7 +137,7 @@ export class PageTitleService {
   readonly title = computed(() =>
     this.organizationHeaderId()
       ? (this.organizationHeaderName() ?? this.i18n.t('Partner Portal'))
-      : this.i18n.t(this.titleState()),
+      : this.translateTitle(this.titleState()),
   );
  
   /**

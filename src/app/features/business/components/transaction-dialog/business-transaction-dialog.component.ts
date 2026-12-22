@@ -60,6 +60,7 @@ import {
   BusinessTransaction,
   BusinessTransactionType,
 } from '../../models/business-transaction.model';
+import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
 
 export interface BusinessTransactionDialogData {
@@ -85,7 +86,7 @@ export interface BusinessTransactionDialogData {
     MatInputModule,
     MatNativeDateModule,
     MatSelectModule,
-    MatTooltipModule,
+    MatTooltipModule, TranslatePipe,
   ],
 
   template: `
@@ -118,7 +119,7 @@ export interface BusinessTransactionDialogData {
             text-[#007979]
           "
         >
-          Zebron Business Operations
+          {{ 'Zebron Business Operations' | t }}
         </div>
 
         <h2
@@ -130,11 +131,9 @@ export interface BusinessTransactionDialogData {
             text-slate-900
           "
         >
-          {{
-            isEditMode
+          {{ (isEditMode
               ? 'Edit Transaction'
-              : 'Add Transaction'
-          }}
+              : 'Add Transaction') | t }}
         </h2>
 
       </div>
@@ -147,8 +146,8 @@ export interface BusinessTransactionDialogData {
       <button
         mat-icon-button
         type="button"
-        aria-label="Close"
-        matTooltip="Close"
+        [attr.aria-label]="'Close' | t"
+        [matTooltip]="'Close' | t"
         (click)="cancel()"
         class="
           !ml-4
@@ -204,7 +203,7 @@ export interface BusinessTransactionDialogData {
 
           <mat-form-field appearance="outline">
             <mat-label>
-              Transaction Type
+              {{ 'Transaction Type' | t }}
             </mat-label>
 
             <mat-select
@@ -212,11 +211,11 @@ export interface BusinessTransactionDialogData {
             >
 
               <mat-option value="revenue">
-                Revenue
+                {{ 'Revenue' | t }}
               </mat-option>
 
               <mat-option value="expense">
-                Expense
+                {{ 'Expense' | t }}
               </mat-option>
 
             </mat-select>
@@ -255,7 +254,7 @@ export interface BusinessTransactionDialogData {
           <mat-form-field appearance="outline">
 
             <mat-label>
-              Amount
+              {{ 'Amount' | t }}
             </mat-label>
 
             <span
@@ -296,7 +295,7 @@ export interface BusinessTransactionDialogData {
           <mat-form-field appearance="outline">
 
             <mat-label>
-              Category
+              {{ 'Category' | t }}
             </mat-label>
 
             <mat-select
@@ -326,7 +325,7 @@ export interface BusinessTransactionDialogData {
           <mat-form-field appearance="outline">
 
             <mat-label>
-              Payment Method
+              {{ 'Payment Method' | t }}
             </mat-label>
 
             <mat-select
@@ -375,13 +374,13 @@ export interface BusinessTransactionDialogData {
             <mat-form-field appearance="outline">
 
               <mat-label>
-                Customer / Payer
+                {{ 'Customer / Payer' | t }}
               </mat-label>
 
               <input
                 matInput
                 formControlName="customerId"
-                placeholder="Customer or payer"
+                [placeholder]="'Customer or payer' | t"
               />
 
             </mat-form-field>
@@ -398,13 +397,13 @@ export interface BusinessTransactionDialogData {
             <mat-form-field appearance="outline">
 
               <mat-label>
-                Vendor / Payee
+                {{ 'Vendor / Payee' | t }}
               </mat-label>
 
               <input
                 matInput
                 formControlName="vendorId"
-                placeholder="Vendor or payee"
+                [placeholder]="'Vendor or payee' | t"
               />
 
             </mat-form-field>
@@ -417,13 +416,13 @@ export interface BusinessTransactionDialogData {
           <mat-form-field appearance="outline">
 
             <mat-label>
-              Reference Number
+              {{ 'Reference Number' | t }}
             </mat-label>
 
             <input
               matInput
               formControlName="referenceNumber"
-              placeholder="Invoice, receipt, check, etc."
+              [placeholder]="'Invoice, receipt, check, etc.' | t"
             />
 
           </mat-form-field>
@@ -444,7 +443,7 @@ export interface BusinessTransactionDialogData {
           <input
             matInput
             formControlName="description"
-            placeholder="Transaction description"
+            [placeholder]="'Transaction description' | t"
           />
 
         </mat-form-field>
@@ -464,7 +463,7 @@ export interface BusinessTransactionDialogData {
             matInput
             rows="2"
             formControlName="notes"
-            placeholder="Additional transaction notes..."
+            [placeholder]="'Additional transaction notes...' | t"
           ></textarea>
 
         </mat-form-field>
@@ -501,7 +500,7 @@ export interface BusinessTransactionDialogData {
               formControlName="recurring"
             >
               <span class="text-sm">
-                Recurring transaction
+                {{ 'Recurring transaction' | t }}
               </span>
             </mat-checkbox>
 
@@ -516,7 +515,7 @@ export interface BusinessTransactionDialogData {
                 formControlName="taxDeductible"
               >
                 <span class="text-sm">
-                  Potentially tax deductible
+                  {{ 'Potentially tax deductible' | t }}
                 </span>
               </mat-checkbox>
 
@@ -550,7 +549,7 @@ export interface BusinessTransactionDialogData {
         type="button"
         (click)="cancel()"
       >
-        Cancel
+        {{ 'Cancel' | t }}
       </button>
 
 
@@ -566,11 +565,9 @@ export interface BusinessTransactionDialogData {
         </mat-icon>
 
         <span class="ml-1">
-          {{
-            isEditMode
+          {{ (isEditMode
               ? 'Update'
-              : 'Save'
-          }}
+              : 'Save') | t }}
         </span>
 
       </button>

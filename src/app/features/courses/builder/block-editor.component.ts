@@ -52,10 +52,10 @@ const MAX_QUESTIONS = 20;
 
       @switch (block().type) {
         @case ('text') {
-          <app-markdown-field label="Text" [rows]="8" [value]="textOf()" placeholder="Write the lesson text here." (valueChange)="set({ text: $event })" />
+          <app-markdown-field [label]="'Text' | t" [rows]="8" [value]="textOf()" [placeholder]="'Write the lesson text here.' | t" (valueChange)="set({ text: $event })" />
         }
         @case ('tip') {
-          <app-markdown-field label="Tip" [rows]="3" [compact]="true" [value]="textOf()" placeholder="A key takeaway or a helpful tip." (valueChange)="set({ text: $event })" />
+          <app-markdown-field [label]="'Tip' | t" [rows]="3" [compact]="true" [value]="textOf()" [placeholder]="'A key takeaway or a helpful tip.' | t" (valueChange)="set({ text: $event })" />
         }
         @case ('check') {
           <div class="flex flex-col gap-5">
@@ -142,11 +142,11 @@ const MAX_QUESTIONS = 20;
               <mat-label>{{ 'Exercise title' | t }}</mat-label>
               <input matInput maxlength="120" [value]="code().title" (input)="set({ title: value($event) })" />
             </mat-form-field>
-            <app-markdown-field label="Instructions" [rows]="3" [compact]="true" [value]="code().instructions" placeholder="What should learners do?" (valueChange)="set({ instructions: $event })" />
+            <app-markdown-field label="Instructions" [rows]="3" [compact]="true" [value]="code().instructions" [placeholder]="'What should learners do?' | t" (valueChange)="set({ instructions: $event })" />
             <div class="-mt-1 flex flex-wrap items-center gap-2" role="group" [attr.aria-label]="'Language' | t">
               <span class="text-xs font-semibold text-slate-600">{{ 'Language' | t }}</span>
               @for (language of codeLanguages; track language.value) {
-                <button type="button" (click)="setLanguage(language.value)" [attr.aria-pressed]="code().language === language.value" class="h-8 rounded-lg border px-3 text-sm font-semibold" [ngClass]="code().language === language.value ? 'border-brand bg-teal-50 text-brand' : 'border-slate-200 text-slate-600 hover:bg-slate-50'">{{ language.label }}</button>
+                <button type="button" (click)="setLanguage(language.value)" [attr.aria-pressed]="code().language === language.value" class="h-8 rounded-lg border px-3 text-sm font-semibold" [ngClass]="code().language === language.value ? 'border-brand bg-teal-50 text-brand' : 'border-slate-200 text-slate-600 hover:bg-slate-50'">{{ language.label | t }}</button>
               }
               <span class="text-xs text-slate-500">{{ (code().language === 'web' ? 'Learners build the page in their browser and see it in a live preview.' : 'Learners run it in their browser; it can\\u0027t reach the web page or other websites.') | t }}</span>
             </div>
@@ -174,7 +174,7 @@ const MAX_QUESTIONS = 20;
                     <input class="h-9 min-w-0 flex-1 rounded-lg border border-slate-200 bg-white px-3 text-sm" [value]="test.name" [placeholder]="'What it checks, e.g. sum([1, 2]) returns 3' | t" (input)="setTest(testIndex, { name: value($event) })" [attr.aria-label]="'Check description' | t" />
                     <button type="button" class="icon-btn hover:!text-rose-600" (click)="removeTest(testIndex)" [attr.aria-label]="'Remove check' | t" [matTooltip]="'Remove check' | t"><mat-icon>delete</mat-icon></button>
                   </div>
-                  <textarea class="code-input" rows="2" spellcheck="false" [value]="test.code" [placeholder]="code().language === 'python' ? 'assert total([1, 2]) == 3' : code().language === 'web' ? 'assertEqual(text(\\u0027h1\\u0027), \\u0027Hello\\u0027);' : 'assertEqual(sum([1, 2]), 3);'" (input)="setTest(testIndex, { code: value($event) })" [attr.aria-label]="'Check code' | t"></textarea>
+                  <textarea class="code-input" rows="2" spellcheck="false" [value]="test.code" [placeholder]="(code().language === 'python' ? 'assert total([1, 2]) == 3' : code().language === 'web' ? 'assertEqual(text(\\u0027h1\\u0027), \\u0027Hello\\u0027);' : 'assertEqual(sum([1, 2]), 3);') | t" (input)="setTest(testIndex, { code: value($event) })" [attr.aria-label]="'Check code' | t"></textarea>
                   @if (testResults()[testIndex]; as result) {
                     <p class="text-xs font-semibold" [class]="result.passed ? 'text-emerald-700' : 'text-rose-700'">
                       {{ (result.passed ? 'The solution passes this check.' : 'The solution fails this check:') | t }} {{ result.passed ? '' : result.message }}

@@ -181,7 +181,7 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
           <button
             mat-icon-button
             type="button"
-            aria-label="Close navigation"
+            [attr.aria-label]="'Close navigation' | t"
             class="!text-navy"
             (click)="mobileNav.close()"
           >
@@ -248,7 +248,7 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
               type="button"
               class="lg:!hidden
                      !text-white"
-              aria-label="Open community navigation"
+              [attr.aria-label]="'Open community navigation' | t"
               (click)="mobileNav.open()"
             >
               <mat-icon>
@@ -416,10 +416,7 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
                            font-medium
                            text-brand-end"
                   >
-                    {{
-                      unreadChatCount()
-                    }}
-                    unread
+                    {{ '{0} unread' | t: [unreadChatCount()] }}
                   </span>
 
                 }
@@ -461,7 +458,7 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
                            font-medium
                            text-slate-600"
                   >
-                    No unread messages
+                    {{ 'No unread messages' | t }}
                   </span>
 
 
@@ -470,7 +467,7 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
                            text-xs
                            text-slate-600"
                   >
-                    Your unread conversations will appear here.
+                    {{ 'Your unread conversations will appear here.' | t }}
                   </span>
 
                 </div>
@@ -538,11 +535,10 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
                               )?.photoUrl
                             "
                             [alt]="
-                              getOtherParticipant(
+                              (getOtherParticipant(
                                 conversation
                               )?.displayName ??
-                              'Community member'
-                            "
+                              'Community member') | t"
                             class="h-full
                                    w-full
                                    object-cover"
@@ -601,12 +597,10 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
                                    font-bold
                                    text-slate-900"
                           >
-                            {{
-                              getOtherParticipant(
+                            {{ (getOtherParticipant(
                                 conversation
                               )?.displayName ??
-                              'Community member'
-                            }}
+                              'Community member') | t }}
                           </span>
 
 
@@ -733,7 +727,7 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
                   </mat-icon>
 
                   <span>
-                    View all messages
+                    {{ 'View all messages' | t }}
                   </span>
 
                 </button>
@@ -825,7 +819,7 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
                   [attr.aria-current]="option.code === countryPicker.feedCountry() ? 'true' : null"
                 >
                   <mat-icon [style.color]="option.code === countryPicker.feedCountry() ? 'var(--text-color-brand)' : null">{{ option.code === countryPicker.feedCountry() ? 'check' : (option.code ? 'flag' : 'public') }}</mat-icon>
-                  <span [class.font-semibold]="option.code === countryPicker.feedCountry()">{{ option.label }}</span>
+                  <span [class.font-semibold]="option.code === countryPicker.feedCountry()">{{ option.label | t }}</span>
                 </button>
               }
             </mat-menu>
@@ -936,7 +930,7 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
                   <span
                     class="ml-2"
                   >
-                    Share something with the community...
+                    {{ 'Share something with the community...' | t }}
                   </span>
 
                 </button>
@@ -984,7 +978,7 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
                       link
                     </mat-icon>
 
-                    Resource
+                    {{ 'Resource' | t }}
 
                   </button>
 
@@ -1001,7 +995,7 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
                       poll
                     </mat-icon>
 
-                    Poll
+                    {{ 'Poll' | t }}
 
                   </button>
 
@@ -1030,7 +1024,7 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
                       class="text-sm
                              text-ink-faint"
                     >
-                      Topic
+                      {{ 'Topic' | t }}
                     </div>
 
 
@@ -1054,7 +1048,7 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
                            hover:!bg-brand-soft"
                     (click)="clearTopic()"
                   >
-                    Clear
+                    {{ 'Clear' | t }}
                   </button>
 
                 </div>

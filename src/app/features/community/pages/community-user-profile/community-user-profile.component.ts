@@ -87,7 +87,7 @@ interface FollowCounts {
             arrow_back
           </mat-icon>
 
-          Back to Community
+          {{ 'Back to Community' | t }}
         </a>
       </div>
 
@@ -127,7 +127,7 @@ interface FollowCounts {
                      font-medium
                      text-gray-600"
             >
-              Loading community profile...
+              {{ 'Loading community profile...' | t }}
             </p>
 
           </div>
@@ -173,7 +173,7 @@ interface FollowCounts {
                      font-semibold
                      text-navy"
             >
-              Profile unavailable
+              {{ 'Profile unavailable' | t }}
             </h1>
 
             <p
@@ -211,7 +211,7 @@ interface FollowCounts {
                 groups
               </mat-icon>
 
-              Go to Community
+              {{ 'Go to Community' | t }}
             </a>
 
           </div>
@@ -349,8 +349,8 @@ interface FollowCounts {
                   type="button"
                   (click)="toggleFollow(communityUser.id)"
                   [disabled]="followLoading()"
-                  [attr.aria-label]="isFollowing() ? 'Following (unfollow)' : 'Follow'"
-                  [title]="isFollowing() ? 'Following' : 'Follow'"
+                  [attr.aria-label]="(isFollowing() ? 'Following (unfollow)' : 'Follow') | t"
+                  [title]="(isFollowing() ? 'Following' : 'Follow') | t"
                   class="inline-flex h-9 w-9 shrink-0 items-center justify-center gap-1.5 rounded-lg text-sm font-semibold shadow-sm transition focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:opacity-60 sm:h-auto sm:w-auto sm:px-4 sm:py-1.5"
                   [class.bg-[#7CC242]]="!isFollowing()"
                   [class.text-always-navy]="!isFollowing()"
@@ -373,7 +373,7 @@ interface FollowCounts {
                       aria-hidden="true"
                     ></span>
 
-                    <span class="hidden sm:inline">Updating...</span>
+                    <span class="hidden sm:inline">{{ 'Updating...' | t }}</span>
 
                   } @else {
 
@@ -384,7 +384,7 @@ interface FollowCounts {
                       {{ isFollowing() ? 'person_remove' : 'person_add' }}
                     </mat-icon>
 
-                    <span class="hidden sm:inline">{{ isFollowing() ? 'Following' : 'Follow' }}</span>
+                    <span class="hidden sm:inline">{{ (isFollowing() ? 'Following' : 'Follow') | t }}</span>
 
                   }
 
@@ -403,13 +403,13 @@ interface FollowCounts {
                     person
                   </mat-icon>
 
-                  You
+                  {{ 'You' | t }}
                 </span>
 
               }
 
                 <p class="hidden text-[11px] font-semibold uppercase tracking-wide text-white sm:block">
-                  Community member
+                  {{ 'Community member' | t }}
                 </p>
               </div>
 
@@ -453,15 +453,15 @@ interface FollowCounts {
                   routerLink="/profile"
                   [queryParams]="{ tab: count.tab }"
                   class="block px-3 py-2 text-center transition hover:bg-brand-faint focus:outline-none focus-visible:bg-brand-faint"
-                  [attr.aria-label]="'See your ' + count.label.toLowerCase()"
+                  [attr.aria-label]="'See your {0}' | t: [(count.label | t).toLowerCase()]"
                 >
                   <span class="block text-lg font-bold leading-6 text-brand">{{ followCount(count.tab) }}</span>
-                  <span class="block text-[11px] font-semibold uppercase tracking-wide text-gray-500">{{ count.label }}</span>
+                  <span class="block text-[11px] font-semibold uppercase tracking-wide text-gray-500">{{ count.label | t }}</span>
                 </a>
               } @else {
                 <div class="px-3 py-2 text-center">
                   <p class="text-lg font-bold leading-6 text-navy">{{ followCount(count.tab) }}</p>
-                  <p class="text-[11px] font-semibold uppercase tracking-wide text-gray-500">{{ count.label }}</p>
+                  <p class="text-[11px] font-semibold uppercase tracking-wide text-gray-500">{{ count.label | t }}</p>
                 </div>
               }
             }
@@ -509,7 +509,7 @@ interface FollowCounts {
                          tracking-wide
                          text-brand"
                 >
-                  About
+                  {{ 'About' | t }}
                 </p>
 
                 <p
@@ -542,7 +542,7 @@ interface FollowCounts {
                            tracking-wide
                            text-gray-500"
                   >
-                    Website
+                    {{ 'Website' | t }}
                   </p>
 
                   <a
@@ -558,7 +558,7 @@ interface FollowCounts {
                            text-brand
                            hover:text-navy"
                   >
-                    Visit website
+                    {{ 'Visit website' | t }}
 
                     <mat-icon
                       class="!m-0 !h-4 !w-4 !text-[16px]"
@@ -597,7 +597,7 @@ interface FollowCounts {
               [class]="communityUser.bio || communityUser.website ? 'mt-4 border-t pt-3' : ''"
               aria-labelledby="member-activity-title"
             >
-              <h2 id="member-activity-title" class="text-base font-semibold text-navy">Community activity</h2>
+              <h2 id="member-activity-title" class="text-base font-semibold text-navy">{{ 'Community activity' | t }}</h2>
               <div class="mt-2">
                 <app-member-activity [userId]="communityUser.id" [name]="communityUser.displayName" />
               </div>

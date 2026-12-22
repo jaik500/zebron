@@ -413,8 +413,8 @@ const WEEKLY_GOAL_MINUTES = 60;
             <button
               type="button"
               class="rounded-2xl border bg-white p-2 text-center transition hover:border-brand/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand disabled:cursor-default disabled:hover:border-slate-200 sm:p-4"
-              [style.border-color]="statPanel() === 'completed' ? '#007979' : '#e2e8f0'"
-              [style.background-color]="statPanel() === 'completed' ? '#f0f9f9' : '#ffffff'"
+              [style.border-color]="statPanel() === 'completed' ? 'var(--color-brand)' : 'var(--border-color-slate-200, #e2e8f0)'"
+              [style.background-color]="statPanel() === 'completed' ? 'var(--color-brand-faint)' : 'var(--background-color-white)'"
               [attr.aria-expanded]="statPanel() === 'completed'"
               aria-controls="stat-panel"
               [disabled]="store.completed().length === 0"
@@ -433,8 +433,8 @@ const WEEKLY_GOAL_MINUTES = 60;
             <button
               type="button"
               class="rounded-2xl border bg-white p-2 text-center transition hover:border-brand/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand disabled:cursor-default disabled:hover:border-slate-200 sm:p-4"
-              [style.border-color]="statPanel() === 'skills' ? '#007979' : '#e2e8f0'"
-              [style.background-color]="statPanel() === 'skills' ? '#f0f9f9' : '#ffffff'"
+              [style.border-color]="statPanel() === 'skills' ? 'var(--color-brand)' : 'var(--border-color-slate-200, #e2e8f0)'"
+              [style.background-color]="statPanel() === 'skills' ? 'var(--color-brand-faint)' : 'var(--background-color-white)'"
               [attr.aria-expanded]="statPanel() === 'skills'"
               aria-controls="stat-panel"
               [disabled]="store.skillsEarned() === 0"
@@ -454,8 +454,8 @@ const WEEKLY_GOAL_MINUTES = 60;
               <button
                 type="button"
                 class="rounded-2xl border bg-white p-2 text-center transition hover:border-brand/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand disabled:cursor-default disabled:hover:border-slate-200 sm:p-4"
-                [style.border-color]="statPanel() === 'quizzes' ? '#007979' : '#e2e8f0'"
-                [style.background-color]="statPanel() === 'quizzes' ? '#f0f9f9' : '#ffffff'"
+                [style.border-color]="statPanel() === 'quizzes' ? 'var(--color-brand)' : 'var(--border-color-slate-200, #e2e8f0)'"
+                [style.background-color]="statPanel() === 'quizzes' ? 'var(--color-brand-faint)' : 'var(--background-color-white)'"
                 [attr.aria-expanded]="statPanel() === 'quizzes'"
                 aria-controls="stat-panel"
                 [disabled]="quizOverview().attempts === 0"
@@ -507,8 +507,8 @@ const WEEKLY_GOAL_MINUTES = 60;
                       <button
                         type="button"
                         class="inline-flex h-8 items-center gap-1 rounded-full border px-3 text-xs font-medium text-brand-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
-                        [style.background-color]="openSkill() === skill.name ? '#ccebea' : '#f0f9f9'"
-                        [style.border-color]="openSkill() === skill.name ? '#007979' : '#cfe9e8'"
+                        [style.background-color]="openSkill() === skill.name ? 'var(--color-brand-soft)' : 'var(--color-brand-faint)'"
+                        [style.border-color]="openSkill() === skill.name ? 'var(--color-brand)' : 'var(--color-brand-line)'"
                         [attr.aria-expanded]="openSkill() === skill.name"
                         (click)="openSkill.set(openSkill() === skill.name ? null : skill.name)"
                       >
@@ -623,7 +623,7 @@ const WEEKLY_GOAL_MINUTES = 60;
                             <span class="block break-words text-sm font-medium text-slate-800 [overflow-wrap:anywhere]">{{ topic.topicName }}</span>
                             <span class="block truncate text-xs text-slate-500">{{ topic.quizName }} · {{ '{0} of {1} right' | t: [topic.correct, topic.answered] }}</span>
                           </span>
-                          <span class="shrink-0 text-sm font-bold tabular-nums" [style.color]="topic.percentage < 50 ? '#be123c' : '#b45309'">{{ topic.percentage }}%</span>
+                          <span class="shrink-0 text-sm font-bold tabular-nums" [style.color]="topic.percentage < 50 ? 'var(--text-color-rose-700, #be123c)' : 'var(--text-color-amber-700, #b45309)'">{{ topic.percentage }}%</span>
                           @if (quizPracticeLink(topic.quizId); as link) {
                             <a
                               [routerLink]="link"

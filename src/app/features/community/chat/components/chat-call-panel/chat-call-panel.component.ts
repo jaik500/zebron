@@ -14,6 +14,7 @@ import { HotToastService } from '@ngxpert/hot-toast';
 
 import { attachCallStream } from '../../services/chat-call-media';
 import { ChatCallService } from '../../services/chat-call.service';
+import { TranslatePipe } from '../../../../../core/i18n/translate.pipe';
 
 /**
  * Voice and video calls from Messages: the incoming-call card (with the
@@ -24,7 +25,7 @@ import { ChatCallService } from '../../services/chat-call.service';
 @Component({
   selector: 'app-chat-call-panel',
   standalone: true,
-  imports: [MatButtonModule, MatIconModule],
+  imports: [MatButtonModule, MatIconModule, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <!-- Incoming call -->
@@ -51,10 +52,10 @@ import { ChatCallService } from '../../services/chat-call.service';
 
             <div class="min-w-0 flex-1">
               <div id="incoming-call-title" class="text-sm font-semibold text-gray-900">
-                {{ incomingCall.type === 'video' ? 'Incoming video call' : 'Incoming voice call' }}
+                {{ (incomingCall.type === 'video' ? 'Incoming video call' : 'Incoming voice call') | t }}
               </div>
               <div id="incoming-call-name" class="mt-0.5 truncate text-sm text-gray-600">
-                {{ callService.incomingCaller()?.name ?? 'Someone' }} is calling you
+                {{ '{0} is calling you' | t: [((callService.incomingCaller()?.name ?? 'Someone') | t)] }}
               </div>
             </div>
           </div>
@@ -62,12 +63,12 @@ import { ChatCallService } from '../../services/chat-call.service';
           <div class="flex items-center gap-3 border-t border-gray-100 px-5 py-4">
             <button mat-stroked-button type="button" class="flex-1" (click)="decline()">
               <mat-icon>call_end</mat-icon>
-              Decline
+              {{ 'Decline' | t }}
             </button>
 
             <button mat-flat-button type="button" class="flex-1" (click)="accept()">
               <mat-icon>{{ incomingCall.type === 'video' ? 'videocam' : 'call' }}</mat-icon>
-              Accept
+              {{ 'Accept' | t }}
             </button>
           </div>
         </div>
@@ -102,8 +103,8 @@ import { ChatCallService } from '../../services/chat-call.service';
             mat-icon-button
             type="button"
             class="!text-white"
-            [attr.aria-label]="callService.muted() ? 'Unmute microphone' : 'Mute microphone'"
-            [attr.title]="callService.muted() ? 'Unmute microphone' : 'Mute microphone'"
+            [attr.aria-label]="(callService.muted() ? 'Unmute microphone' : 'Mute microphone') | t"
+            [attr.title]="(callService.muted() ? 'Unmute microphone' : 'Mute microphone') | t"
             (click)="toggleMute()"
           >
             <mat-icon>{{ callService.muted() ? 'mic_off' : 'mic' }}</mat-icon>
@@ -113,8 +114,8 @@ import { ChatCallService } from '../../services/chat-call.service';
             mat-icon-button
             type="button"
             class="!bg-red-600 !text-white hover:!bg-red-700"
-            aria-label="End call"
-            title="End call"
+            [attr.aria-label]="'End call' | t"
+            [title]="'End call' | t"
             (click)="end()"
           >
             <mat-icon>call_end</mat-icon>
@@ -127,9 +128,9 @@ import { ChatCallService } from '../../services/chat-call.service';
             role="status"
           >
             @switch (callService.state()) {
-              @case ('outgoing') { Calling… }
-              @case ('connecting') { Connecting… }
-              @default { Video call }
+              @case ('outgoing') { {{ 'Calling…' | t }} }
+              @case ('connecting') { {{ 'Connecting…' | t }} }
+              @default { {{ 'Video call' | t }} }
             }
           </div>
         }
@@ -143,13 +144,13 @@ import { ChatCallService } from '../../services/chat-call.service';
             </div>
 
             <div class="min-w-0 flex-1">
-              <div class="truncate text-sm font-semibold text-gray-900">Voice call</div>
+              <div class="truncate text-sm font-semibold text-gray-900">{{ 'Voice call' | t }}</div>
               <div class="mt-0.5 text-xs text-gray-500" role="status">
                 @switch (callService.state()) {
-                  @case ('outgoing') { Calling… }
-                  @case ('connecting') { Connecting… }
-                  @case ('connected') { Connected }
-                  @default { Voice call }
+                  @case ('outgoing') { {{ 'Calling…' | t }} }
+                  @case ('connecting') { {{ 'Connecting…' | t }} }
+                  @case ('connected') { {{ 'Connected' | t }} }
+                  @default { {{ 'Voice call' | t }} }
                 }
               </div>
             </div>
@@ -158,8 +159,8 @@ import { ChatCallService } from '../../services/chat-call.service';
               <button
                 mat-icon-button
                 type="button"
-                [attr.aria-label]="callService.muted() ? 'Unmute microphone' : 'Mute microphone'"
-                [attr.title]="callService.muted() ? 'Unmute microphone' : 'Mute microphone'"
+                [attr.aria-label]="(callService.muted() ? 'Unmute microphone' : 'Mute microphone') | t"
+                [attr.title]="(callService.muted() ? 'Unmute microphone' : 'Mute microphone') | t"
                 (click)="toggleMute()"
               >
                 <mat-icon>{{ callService.muted() ? 'mic_off' : 'mic' }}</mat-icon>
@@ -169,8 +170,8 @@ import { ChatCallService } from '../../services/chat-call.service';
                 mat-icon-button
                 type="button"
                 class="!text-red-600"
-                aria-label="End call"
-                title="End call"
+                [attr.aria-label]="'End call' | t"
+                [title]="'End call' | t"
                 (click)="end()"
               >
                 <mat-icon>call_end</mat-icon>

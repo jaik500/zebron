@@ -82,9 +82,9 @@ const FIRST_PAGE = 6;
             <button
               type="button"
               class="inline-flex h-8 items-center gap-1 rounded-full border px-2.5 text-xs font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand disabled:opacity-40"
-              [style.background-color]="filter() === chip.key ? (chip.background ?? '#e6f4f4') : '#ffffff'"
-              [style.border-color]="filter() === chip.key ? (chip.accent ?? '#007979') : '#e2e8f0'"
-              [style.color]="chip.accent ?? '#334155'"
+              [style.background-color]="filter() === chip.key ? (chip.background ?? 'var(--color-brand-soft)') : 'var(--background-color-white)'"
+              [style.border-color]="filter() === chip.key ? (chip.accent ?? 'var(--color-brand)') : 'var(--border-color-slate-200, #e2e8f0)'"
+              [style.color]="chip.accent ?? 'var(--text-color-slate-700, #334155)'"
               [attr.aria-pressed]="filter() === chip.key"
               [disabled]="chip.count === 0 && chip.key !== 'all'"
               [title]="chip.label | t"

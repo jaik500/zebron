@@ -30,6 +30,7 @@ import {
   stepRole,
 } from '../career-path.model';
 import { CareerPathService } from '../career-path.service';
+import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 
 type Tab = 'paths' | 'reviews';
 
@@ -66,7 +67,7 @@ const splitSkills = (value: string, max: number) =>
 @Component({
   selector: 'app-career-path-manage',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormsModule, RouterLink, MatFormFieldModule, MatIconModule, MatInputModule, MatSelectModule, CourseHeaderComponent],
+  imports: [FormsModule, RouterLink, MatFormFieldModule, MatIconModule, MatInputModule, MatSelectModule, CourseHeaderComponent, TranslatePipe],
   template: `
     <main class="mt-16 min-h-screen overflow-x-clip bg-slate-50">
       <app-course-header
@@ -78,18 +79,18 @@ const splitSkills = (value: string, max: number) =>
       />
 
       <div class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-        <div class="mb-4 flex flex-wrap items-center gap-2" role="tablist" aria-label="Manage career paths">
+        <div class="mb-4 flex flex-wrap items-center gap-2" role="tablist" [attr.aria-label]="'Manage career paths' | t">
           <button type="button" role="tab" [attr.aria-selected]="tab() === 'paths'" (click)="tab.set('paths')"
             class="inline-flex h-10 items-center gap-1.5 rounded-lg px-4 text-sm font-semibold"
             [class]="tab() === 'paths' ? 'bg-navy text-white' : 'bg-white text-slate-700 border border-slate-200 hover:border-slate-300'">
             <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">route</mat-icon>
-            Career paths
+            {{ 'Career paths' | t }}
           </button>
           <button type="button" role="tab" [attr.aria-selected]="tab() === 'reviews'" (click)="tab.set('reviews'); loadReviews()"
             class="inline-flex h-10 items-center gap-1.5 rounded-lg px-4 text-sm font-semibold"
             [class]="tab() === 'reviews' ? 'bg-navy text-white' : 'bg-white text-slate-700 border border-slate-200 hover:border-slate-300'">
             <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">fact_check</mat-icon>
-            Project reviews
+            {{ 'Project reviews' | t }}
             @if (reviews().length) {
               <span class="rounded-full bg-amber-400 px-2 text-xs text-amber-950">{{ reviews().length }}</span>
             }
@@ -100,14 +101,14 @@ const splitSkills = (value: string, max: number) =>
           <!-- ================= Project reviews ================= -->
           <section class="space-y-3">
             <p class="text-sm text-slate-600">
-              Projects learners submitted for a career roadmap. Verifying a project is what proves the skill: a finished course alone only counts as "Learned".
+              {{ 'Projects learners submitted for a career roadmap. Verifying a project is what proves the skill: a finished course alone only counts as "Learned".' | t }}
             </p>
             @if (reviewsLoading()) {
               <div class="h-32 animate-pulse rounded-2xl bg-slate-200/70" aria-hidden="true"></div>
             } @else if (!reviews().length) {
               <div class="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center text-sm text-slate-500">
                 <mat-icon class="text-slate-400" aria-hidden="true">task_alt</mat-icon>
-                <p class="mt-1">No projects are waiting for review.</p>
+                <p class="mt-1">{{ 'No projects are waiting for review.' | t }}</p>
               </div>
             } @else {
               @for (project of reviews(); track project.id) {
@@ -116,10 +117,10 @@ const splitSkills = (value: string, max: number) =>
                     <div class="min-w-0 flex-1">
                       <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">{{ project.pathTitle }}</p>
                       <h3 class="font-semibold text-slate-900">{{ project.stepTitle }}</h3>
-                      <p class="text-sm text-slate-600">by {{ project.learnerName || 'a learner' }}@if (project.updatedAt) { · {{ project.updatedAt.toDate().toLocaleDateString() }} }</p>
+                      <p class="text-sm text-slate-600">{{ 'by {0}' | t: [((project.learnerName || 'a learner') | t)] }}@if (project.updatedAt) { · {{ project.updatedAt.toDate().toLocaleDateString() }} }</p>
                     </div>
                     <a [href]="project.url" target="_blank" rel="noopener noreferrer" class="inline-flex h-9 items-center gap-1 rounded-lg border border-slate-300 px-3 text-sm font-semibold text-slate-700 hover:border-brand hover:text-brand">
-                      Open the work
+                      {{ 'Open the work' | t }}
                       <mat-icon class="!h-4 !w-4 !text-base" aria-hidden="true">open_in_new</mat-icon>
                     </a>
                   </div>
@@ -127,22 +128,22 @@ const splitSkills = (value: string, max: number) =>
                     <p class="mt-3 whitespace-pre-line rounded-lg bg-slate-50 p-3 text-sm text-slate-700">{{ project.notes }}</p>
                   }
                   @if (project.feedback) {
-                    <p class="mt-2 text-xs text-slate-500">Earlier feedback: {{ project.feedback }}</p>
+                    <p class="mt-2 text-xs text-slate-500">{{ 'Earlier feedback: {0}' | t: [project.feedback] }}</p>
                   }
                   <mat-form-field appearance="outline" class="zb-field mt-3">
-                    <mat-label>Feedback to the learner</mat-label>
+                    <mat-label>{{ 'Feedback to the learner' | t }}</mat-label>
                     <textarea matInput rows="2" maxlength="2000" [ngModel]="feedback()[project.id] || ''" (ngModelChange)="setFeedback(project.id, $event)"
-                      placeholder="What works, and what to change if it needs more work."></textarea>
+                      [placeholder]="'What works, and what to change if it needs more work.' | t"></textarea>
                   </mat-form-field>
                   <div class="flex flex-wrap gap-2">
                     <button type="button" (click)="review(project, 'verified')" [disabled]="busy()" class="inline-flex h-10 items-center gap-1 rounded-lg bg-emerald-600 px-4 text-sm font-semibold text-white hover:bg-emerald-700 disabled:opacity-50">
                       <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">verified</mat-icon>
-                      Verify
+                      {{ 'Verify' | t }}
                     </button>
                     <button type="button" (click)="review(project, 'needs-work')" [disabled]="busy() || !(feedback()[project.id] || '').trim()" class="inline-flex h-10 items-center gap-1 rounded-lg border border-amber-300 bg-amber-50 px-4 text-sm font-semibold text-amber-900 hover:bg-amber-100 disabled:opacity-50"
-                      [title]="(feedback()[project.id] || '').trim() ? '' : 'Write feedback first'">
+                      [title]="((feedback()[project.id] || '').trim() ? '' : 'Write feedback first') | t">
                       <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">replay</mat-icon>
-                      Needs more work
+                      {{ 'Needs more work' | t }}
                     </button>
                   </div>
                 </article>
@@ -155,7 +156,7 @@ const splitSkills = (value: string, max: number) =>
             <aside class="space-y-2">
               <button type="button" (click)="startNew()" class="inline-flex h-10 w-full items-center justify-center gap-1 rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark">
                 <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">add</mat-icon>
-                New career path
+                {{ 'New career path' | t }}
               </button>
               @if (loading()) {
                 <div class="h-40 animate-pulse rounded-xl bg-slate-200/70" aria-hidden="true"></div>
@@ -167,17 +168,17 @@ const splitSkills = (value: string, max: number) =>
                       class="flex w-full items-center gap-2 rounded-xl border px-3 py-2 text-left text-sm"
                       [class]="editing()?.id === path.id && !isNew() ? 'border-brand bg-teal-50' : 'border-slate-200 bg-white hover:border-slate-300'">
                       <span class="min-w-0 flex-1">
-                        <span class="block truncate font-semibold text-slate-900">{{ path.title || 'Untitled' }}</span>
-                        <span class="block text-xs text-slate-500">{{ path.stages.length }} stages · {{ stepCount(path) }} steps</span>
+                        <span class="block truncate font-semibold text-slate-900">{{ (path.title || 'Untitled') | t }}</span>
+                        <span class="block text-xs text-slate-500">{{ '{0} stages · {1} steps' | t: [path.stages.length, stepCount(path)] }}</span>
                       </span>
                       <span class="rounded-full px-2 py-0.5 text-xs font-semibold" [class]="path.status === 'published' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-900'">
-                        {{ path.status === 'published' ? 'Live' : 'Draft' }}
+                        {{ (path.status === 'published' ? 'Live' : 'Draft') | t }}
                       </span>
                     </button>
                   </li>
                 } @empty {
                   @if (!loading()) {
-                    <li class="rounded-xl border border-dashed border-slate-300 bg-white p-4 text-sm text-slate-500">No career paths yet.</li>
+                    <li class="rounded-xl border border-dashed border-slate-300 bg-white p-4 text-sm text-slate-500">{{ 'No career paths yet.' | t }}</li>
                   }
                 }
               </ul>
@@ -188,31 +189,31 @@ const splitSkills = (value: string, max: number) =>
                 <!-- Basics -->
                 <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
                   <div class="mb-3 flex flex-wrap items-center gap-2">
-                    <h2 class="text-base font-semibold text-navy">{{ isNew() ? 'New career path' : 'Edit career path' }}</h2>
+                    <h2 class="text-base font-semibold text-navy">{{ (isNew() ? 'New career path' : 'Edit career path') | t }}</h2>
                     @if (!isNew()) {
-                      <a [routerLink]="['/courses/careers', path.id]" target="_blank" class="ml-auto text-sm font-medium text-brand hover:underline">View page</a>
+                      <a [routerLink]="['/courses/careers', path.id]" target="_blank" class="ml-auto text-sm font-medium text-brand hover:underline">{{ 'View page' | t }}</a>
                     }
                   </div>
                   <div class="grid gap-x-3 sm:grid-cols-2">
                     <mat-form-field appearance="outline" class="zb-field">
-                      <mat-label>Career (job title)</mat-label>
-                      <input matInput name="title" [(ngModel)]="path.title" (ngModelChange)="onTitle()" required maxlength="120" placeholder="Cybersecurity Analyst" />
+                      <mat-label>{{ 'Career (job title)' | t }}</mat-label>
+                      <input matInput name="title" [(ngModel)]="path.title" (ngModelChange)="onTitle()" required maxlength="120" [placeholder]="'Cybersecurity Analyst' | t" />
                     </mat-form-field>
                     <mat-form-field appearance="outline" class="zb-field">
-                      <mat-label>Address key</mat-label>
+                      <mat-label>{{ 'Address key' | t }}</mat-label>
                       <input matInput name="id" [(ngModel)]="path.id" [disabled]="!isNew()" required pattern="[a-z0-9-]+" maxlength="60" />
                       <mat-hint>/courses/careers/{{ path.id || '…' }}</mat-hint>
                     </mat-form-field>
                     <mat-form-field appearance="outline" class="zb-field">
-                      <mat-label>Field</mat-label>
-                      <input matInput name="field" [(ngModel)]="path.field" maxlength="60" placeholder="Technology" />
+                      <mat-label>{{ 'Field' | t }}</mat-label>
+                      <input matInput name="field" [(ngModel)]="path.field" maxlength="60" [placeholder]="'Technology' | t" />
                     </mat-form-field>
                     <mat-form-field appearance="outline" class="zb-field">
-                      <mat-label>Level</mat-label>
+                      <mat-label>{{ 'Level' | t }}</mat-label>
                       <mat-select name="level" [(ngModel)]="path.level">
-                        <mat-option value="entry">Entry level</mat-option>
-                        <mat-option value="mid">Mid level</mat-option>
-                        <mat-option value="senior">Senior</mat-option>
+                        <mat-option value="entry">{{ 'Entry level' | t }}</mat-option>
+                        <mat-option value="mid">{{ 'Mid level' | t }}</mat-option>
+                        <mat-option value="senior">{{ 'Senior' | t }}</mat-option>
                       </mat-select>
                     </mat-form-field>
                   </div>
@@ -221,70 +222,69 @@ const splitSkills = (value: string, max: number) =>
                   <div class="mb-4 rounded-xl border border-brand/30 bg-brand-soft/60 p-3">
                     <div class="flex flex-wrap items-center gap-2">
                       <p class="min-w-0 flex-1 text-sm text-slate-700">
-                        Let AI draft the description, stages, required skills, courses, assessments and projects. It uses Zebron's published courses and certifications. Review everything before you publish.
+                        {{ 'Let AI draft the description, stages, required skills, courses, assessments and projects. It uses Zebron\\'s published courses and certifications. Review everything before you publish.' | t }}
                       </p>
                       <button type="button" (click)="draftWithAi()" [disabled]="drafting() || !path.title.trim()"
                         class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-brand/40 bg-white px-3 text-sm font-semibold text-brand hover:border-brand disabled:opacity-50">
                         <mat-icon class="!h-[18px] !w-[18px] !text-[18px] {{ drafting() ? 'animate-spin' : '' }}" aria-hidden="true">{{ drafting() ? 'autorenew' : 'auto_awesome' }}</mat-icon>
-                        {{ drafting() ? 'Drafting…' : 'Draft with AI' }}
+                        {{ (drafting() ? 'Drafting…' : 'Draft with AI') | t }}
                       </button>
                     </div>
                     <label class="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-600">
-                      Area (for pay and outlook)
+                      {{ 'Area (for pay and outlook)' | t }}
                       <input type="text" name="area" [(ngModel)]="area" class="h-8 min-w-0 flex-1 rounded-lg border border-slate-300 px-2 text-xs focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20" />
                     </label>
                   </div>
 
                   <mat-form-field appearance="outline" class="zb-field">
-                    <mat-label>Summary (one line, on the card)</mat-label>
+                    <mat-label>{{ 'Summary (one line, on the card)' | t }}</mat-label>
                     <input matInput name="summary" [(ngModel)]="path.summary" maxlength="240" />
                   </mat-form-field>
                   <mat-form-field appearance="outline" class="zb-field">
-                    <mat-label>About this job</mat-label>
+                    <mat-label>{{ 'About this job' | t }}</mat-label>
                     <textarea matInput name="description" rows="4" [(ngModel)]="path.description" maxlength="3000"></textarea>
                   </mat-form-field>
                   <div class="grid gap-x-3 sm:grid-cols-2">
                     <mat-form-field appearance="outline" class="zb-field">
-                      <mat-label>Typical pay</mat-label>
-                      <input matInput name="salaryRange" [(ngModel)]="path.salaryRange" maxlength="120" placeholder="$70,000–$95,000 a year" />
+                      <mat-label>{{ 'Typical pay' | t }}</mat-label>
+                      <input matInput name="salaryRange" [(ngModel)]="path.salaryRange" maxlength="120" [placeholder]="'$70,000–$95,000 a year' | t" />
                     </mat-form-field>
                     <mat-form-field appearance="outline" class="zb-field">
-                      <mat-label>Job Board search words</mat-label>
-                      <input matInput name="jobKeywords" [(ngModel)]="path.jobKeywords" maxlength="100" placeholder="security analyst, SOC analyst" />
-                      <mat-hint>Commas between. Matches open jobs by title.</mat-hint>
+                      <mat-label>{{ 'Job Board search words' | t }}</mat-label>
+                      <input matInput name="jobKeywords" [(ngModel)]="path.jobKeywords" maxlength="100" [placeholder]="'security analyst, SOC analyst' | t" />
+                      <mat-hint>{{ 'Commas between. Matches open jobs by title.' | t }}</mat-hint>
                     </mat-form-field>
                   </div>
                   <mat-form-field appearance="outline" class="zb-field">
-                    <mat-label>Job outlook</mat-label>
+                    <mat-label>{{ 'Job outlook' | t }}</mat-label>
                     <input matInput name="outlook" [(ngModel)]="path.outlook" maxlength="400" />
                   </mat-form-field>
                   <mat-form-field appearance="outline" class="zb-field">
-                    <mat-label>Other skills (optional)</mat-label>
-                    <input matInput name="skills" [(ngModel)]="path.skillsText" placeholder="Communication, Teamwork" />
-                    <mat-hint>Commas between. Also used to match jobs. Required skills go on each stage below.</mat-hint>
+                    <mat-label>{{ 'Other skills (optional)' | t }}</mat-label>
+                    <input matInput name="skills" [(ngModel)]="path.skillsText" [placeholder]="'Communication, Teamwork' | t" />
+                    <mat-hint>{{ 'Commas between. Also used to match jobs. Required skills go on each stage below.' | t }}</mat-hint>
                   </mat-form-field>
                   <div class="grid gap-x-3 sm:grid-cols-2">
                     <mat-form-field appearance="outline" class="zb-field">
-                      <mat-label>Status</mat-label>
+                      <mat-label>{{ 'Status' | t }}</mat-label>
                       <mat-select name="status" [(ngModel)]="path.status">
-                        <mat-option value="draft">Draft (administrators only)</mat-option>
-                        <mat-option value="published">Published</mat-option>
+                        <mat-option value="draft">{{ 'Draft (administrators only)' | t }}</mat-option>
+                        <mat-option value="published">{{ 'Published' | t }}</mat-option>
                       </mat-select>
                     </mat-form-field>
                     <mat-form-field appearance="outline" class="zb-field">
-                      <mat-label>Order</mat-label>
+                      <mat-label>{{ 'Order' | t }}</mat-label>
                       <input matInput type="number" name="order" [(ngModel)]="path.order" min="0" max="10000" />
-                      <mat-hint>Lower shows first.</mat-hint>
+                      <mat-hint>{{ 'Lower shows first.' | t }}</mat-hint>
                     </mat-form-field>
                   </div>
                 </section>
 
                 <!-- Roadmap -->
                 <section class="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-                  <h3 class="text-sm font-semibold text-navy">Roadmap</h3>
+                  <h3 class="text-sm font-semibold text-navy">{{ 'Roadmap' | t }}</h3>
                   <p class="mt-1 text-xs text-slate-500">
-                    Each stage: the skills it requires, the learning that builds them, and an assessment or project that proves them.
-                    Without an assessment or project a stage can only reach "Learned", never "Verified".
+                    {{ 'Each stage: the skills it requires, the learning that builds them, and an assessment or project that proves them. Without an assessment or project a stage can only reach "Learned", never "Verified".' | t }}
                   </p>
 
                   <ol class="mt-4 space-y-4">
@@ -292,31 +292,31 @@ const splitSkills = (value: string, max: number) =>
                       <li class="rounded-xl border border-slate-200 p-4">
                         <div class="flex flex-wrap items-center gap-2">
                           <span class="flex h-8 w-8 items-center justify-center rounded-full bg-navy text-sm font-bold text-white">{{ stageIndex + 1 }}</span>
-                          <span class="flex-1 text-sm font-semibold text-slate-700">Stage {{ stageIndex + 1 }}</span>
-                          <button type="button" (click)="moveStage(stageIndex, -1)" [disabled]="firstStage" class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 disabled:opacity-30" aria-label="Move stage up"><mat-icon aria-hidden="true">arrow_upward</mat-icon></button>
-                          <button type="button" (click)="moveStage(stageIndex, 1)" [disabled]="lastStage" class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 disabled:opacity-30" aria-label="Move stage down"><mat-icon aria-hidden="true">arrow_downward</mat-icon></button>
-                          <button type="button" (click)="path.stages.splice(stageIndex, 1)" class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-red-50 hover:text-red-600" aria-label="Remove stage"><mat-icon aria-hidden="true">delete</mat-icon></button>
+                          <span class="flex-1 text-sm font-semibold text-slate-700">{{ 'Stage {0}' | t: [stageIndex + 1] }}</span>
+                          <button type="button" (click)="moveStage(stageIndex, -1)" [disabled]="firstStage" class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 disabled:opacity-30" [attr.aria-label]="'Move stage up' | t"><mat-icon aria-hidden="true">arrow_upward</mat-icon></button>
+                          <button type="button" (click)="moveStage(stageIndex, 1)" [disabled]="lastStage" class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 disabled:opacity-30" [attr.aria-label]="'Move stage down' | t"><mat-icon aria-hidden="true">arrow_downward</mat-icon></button>
+                          <button type="button" (click)="path.stages.splice(stageIndex, 1)" class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 hover:bg-red-50 hover:text-red-600" [attr.aria-label]="'Remove stage' | t"><mat-icon aria-hidden="true">delete</mat-icon></button>
                         </div>
                         <div class="mt-3 grid gap-x-3 sm:grid-cols-2">
                           <mat-form-field appearance="outline" class="zb-field">
-                            <mat-label>Stage name</mat-label>
-                            <input matInput [name]="'stageTitle' + stage.id" [(ngModel)]="stage.title" maxlength="120" placeholder="Networking fundamentals" />
+                            <mat-label>{{ 'Stage name' | t }}</mat-label>
+                            <input matInput [name]="'stageTitle' + stage.id" [(ngModel)]="stage.title" maxlength="120" [placeholder]="'Networking fundamentals' | t" />
                           </mat-form-field>
                           <mat-form-field appearance="outline" class="zb-field">
-                            <mat-label>Required skills</mat-label>
-                            <input matInput [name]="'stageSkills' + stage.id" [(ngModel)]="stage.skillsText" placeholder="TCP/IP, DNS, Subnetting" />
-                            <mat-hint>Commas between, up to {{ limits.skillsPerStage }}.</mat-hint>
+                            <mat-label>{{ 'Required skills' | t }}</mat-label>
+                            <input matInput [name]="'stageSkills' + stage.id" [(ngModel)]="stage.skillsText" [placeholder]="'TCP/IP, DNS, Subnetting' | t" />
+                            <mat-hint>{{ 'Commas between, up to {0}.' | t: [limits.skillsPerStage] }}</mat-hint>
                           </mat-form-field>
                         </div>
                         <mat-form-field appearance="outline" class="zb-field">
-                          <mat-label>Stage description (optional)</mat-label>
+                          <mat-label>{{ 'Stage description (optional)' | t }}</mat-label>
                           <input matInput [name]="'stageDescription' + stage.id" [(ngModel)]="stage.description" maxlength="600" />
                         </mat-form-field>
 
                         @if (!hasVerification(stage)) {
                           <p class="mb-3 flex items-center gap-1.5 rounded-lg bg-amber-50 px-3 py-2 text-xs text-amber-900">
                             <mat-icon class="!h-4 !w-4 !text-base" aria-hidden="true">warning</mat-icon>
-                            No assessment or project: learners can't verify these skills yet.
+                            {{ 'No assessment or project: learners can\\'t verify these skills yet.' | t }}
                           </p>
                         }
 
@@ -328,57 +328,57 @@ const splitSkills = (value: string, max: number) =>
                                   <mat-label>Type</mat-label>
                                   <mat-select [name]="'kind' + step.id" [(ngModel)]="step.kind">
                                     @for (kind of kinds; track kind) {
-                                      <mat-option [value]="kind">{{ kindLabel(kind) }} ({{ role(kind) === 'verify' ? 'proves' : 'learns' }})</mat-option>
+                                      <mat-option [value]="kind">{{ kindLabel(kind) }} ({{ (role(kind) === 'verify' ? 'proves' : 'learns') | t }})</mat-option>
                                     }
                                   </mat-select>
                                 </mat-form-field>
                                 <mat-form-field appearance="outline" class="zb-field min-w-0 flex-1">
-                                  <mat-label>Title</mat-label>
+                                  <mat-label>{{ 'Title' | t }}</mat-label>
                                   <input matInput [name]="'stepTitle' + step.id" [(ngModel)]="step.title" maxlength="160" />
                                 </mat-form-field>
-                                <button type="button" (click)="moveStep(stage, stepIndex, -1)" [disabled]="stepIndex === 0" class="mt-2 inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 hover:bg-white disabled:opacity-30" aria-label="Move step up"><mat-icon aria-hidden="true">arrow_upward</mat-icon></button>
-                                <button type="button" (click)="stage.steps.splice(stepIndex, 1)" class="mt-2 inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 hover:bg-red-50 hover:text-red-600" aria-label="Remove step"><mat-icon aria-hidden="true">close</mat-icon></button>
+                                <button type="button" (click)="moveStep(stage, stepIndex, -1)" [disabled]="stepIndex === 0" class="mt-2 inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 hover:bg-white disabled:opacity-30" [attr.aria-label]="'Move step up' | t"><mat-icon aria-hidden="true">arrow_upward</mat-icon></button>
+                                <button type="button" (click)="stage.steps.splice(stepIndex, 1)" class="mt-2 inline-flex h-9 w-9 items-center justify-center rounded-lg text-slate-500 hover:bg-red-50 hover:text-red-600" [attr.aria-label]="'Remove step' | t"><mat-icon aria-hidden="true">close</mat-icon></button>
                               </div>
 
                               @if (step.kind === 'course') {
                                 <mat-form-field appearance="outline" class="zb-field">
-                                  <mat-label>Zebron course</mat-label>
+                                  <mat-label>{{ 'Zebron course' | t }}</mat-label>
                                   <mat-select [name]="'course' + step.id" [(ngModel)]="step.courseId" (ngModelChange)="onCourse(step)">
-                                    <mat-option [value]="null">Not on Zebron yet (coming soon)</mat-option>
+                                    <mat-option [value]="null">{{ 'Not on Zebron yet (coming soon)' | t }}</mat-option>
                                     @for (course of courses(); track course.id) {
                                       <mat-option [value]="course.id">{{ course.title }}</mat-option>
                                     }
                                   </mat-select>
-                                  <mat-hint>Ticks itself when the learner finishes the course (and passes its final exam).</mat-hint>
+                                  <mat-hint>{{ 'Ticks itself when the learner finishes the course (and passes its final exam).' | t }}</mat-hint>
                                 </mat-form-field>
                               }
                               @if (step.kind === 'certification') {
                                 <mat-form-field appearance="outline" class="zb-field">
-                                  <mat-label>Zebron certification</mat-label>
+                                  <mat-label>{{ 'Zebron certification' | t }}</mat-label>
                                   <mat-select [name]="'cert' + step.id" [(ngModel)]="step.certificationKey" (ngModelChange)="onCertification(step)">
-                                    <mat-option [value]="null">None yet</mat-option>
+                                    <mat-option [value]="null">{{ 'None yet' | t }}</mat-option>
                                     @for (certification of certifications(); track certification.key) {
                                       <mat-option [value]="certification.key">{{ certification.title }}</mat-option>
                                     }
                                   </mat-select>
-                                  <mat-hint>Verified when the learner earns the credential.</mat-hint>
+                                  <mat-hint>{{ 'Verified when the learner earns the credential.' | t }}</mat-hint>
                                 </mat-form-field>
                               }
                               @if (step.kind === 'project') {
-                                <p class="mb-2 text-xs text-slate-600">The learner submits a link to their work; you verify it under Project reviews.</p>
+                                <p class="mb-2 text-xs text-slate-600">{{ 'The learner submits a link to their work; you verify it under Project reviews.' | t }}</p>
                               }
 
                               <mat-form-field appearance="outline" class="zb-field">
-                                <mat-label>{{ step.kind === 'project' ? 'Project brief: what to build' : 'Description (optional)' }}</mat-label>
+                                <mat-label>{{ (step.kind === 'project' ? 'Project brief: what to build' : 'Description (optional)') | t }}</mat-label>
                                 <textarea matInput rows="2" [name]="'stepDescription' + step.id" [(ngModel)]="step.description" maxlength="1000"></textarea>
                               </mat-form-field>
                               <div class="grid gap-x-3 sm:grid-cols-[minmax(0,1fr)_140px]">
                                 <mat-form-field appearance="outline" class="zb-field">
-                                  <mat-label>{{ step.kind === 'resource' ? 'Link' : 'Extra link (optional)' }}</mat-label>
+                                  <mat-label>{{ (step.kind === 'resource' ? 'Link' : 'Extra link (optional)') | t }}</mat-label>
                                   <input matInput [name]="'url' + step.id" [(ngModel)]="step.url" placeholder="https://…" maxlength="500" />
                                 </mat-form-field>
                                 <mat-form-field appearance="outline" class="zb-field">
-                                  <mat-label>Hours</mat-label>
+                                  <mat-label>{{ 'Hours' | t }}</mat-label>
                                   <input matInput type="number" [name]="'hours' + step.id" [(ngModel)]="step.hours" min="0" max="2000" />
                                 </mat-form-field>
                               </div>
@@ -387,13 +387,13 @@ const splitSkills = (value: string, max: number) =>
                         </ul>
                         <div class="mt-2 flex flex-wrap gap-2">
                           <button type="button" (click)="addStep(stage, 'course')" [disabled]="stage.steps.length >= limits.stepsPerStage" class="inline-flex h-8 items-center gap-1 rounded-lg px-2 text-sm font-medium text-brand hover:bg-brand/10 disabled:opacity-40">
-                            <mat-icon class="!h-4 !w-4 !text-base" aria-hidden="true">add</mat-icon> Learning
+                            <mat-icon class="!h-4 !w-4 !text-base" aria-hidden="true">add</mat-icon> {{ 'Learning' | t }}
                           </button>
                           <button type="button" (click)="addStep(stage, 'certification')" [disabled]="stage.steps.length >= limits.stepsPerStage" class="inline-flex h-8 items-center gap-1 rounded-lg px-2 text-sm font-medium text-emerald-700 hover:bg-emerald-50 disabled:opacity-40">
-                            <mat-icon class="!h-4 !w-4 !text-base" aria-hidden="true">add</mat-icon> Assessment
+                            <mat-icon class="!h-4 !w-4 !text-base" aria-hidden="true">add</mat-icon> {{ 'Assessment' | t }}
                           </button>
                           <button type="button" (click)="addStep(stage, 'project')" [disabled]="stage.steps.length >= limits.stepsPerStage" class="inline-flex h-8 items-center gap-1 rounded-lg px-2 text-sm font-medium text-emerald-700 hover:bg-emerald-50 disabled:opacity-40">
-                            <mat-icon class="!h-4 !w-4 !text-base" aria-hidden="true">add</mat-icon> Project
+                            <mat-icon class="!h-4 !w-4 !text-base" aria-hidden="true">add</mat-icon> {{ 'Project' | t }}
                           </button>
                         </div>
                       </li>
@@ -401,24 +401,24 @@ const splitSkills = (value: string, max: number) =>
                   </ol>
                   <button type="button" (click)="path.stages.push(newStage())" [disabled]="path.stages.length >= limits.stages" class="mt-3 inline-flex h-9 items-center gap-1 rounded-lg border border-dashed border-slate-300 px-3 text-sm font-semibold text-slate-700 hover:border-brand hover:text-brand disabled:opacity-40">
                     <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">add</mat-icon>
-                    Add a stage
+                    {{ 'Add a stage' | t }}
                   </button>
                 </section>
 
                 <div class="flex flex-wrap items-center gap-2">
                   <button type="submit" [disabled]="busy()" class="inline-flex h-10 items-center rounded-lg bg-brand px-5 text-sm font-semibold text-white hover:bg-brand-dark disabled:opacity-50">
-                    {{ busy() ? 'Saving…' : isNew() ? 'Create career path' : 'Save career path' }}
+                    {{ (busy() ? 'Saving…' : isNew() ? 'Create career path' : 'Save career path') | t }}
                   </button>
-                  <button type="button" (click)="editing.set(null)" class="inline-flex h-10 items-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50">Cancel</button>
+                  <button type="button" (click)="editing.set(null)" class="inline-flex h-10 items-center rounded-lg border border-slate-300 bg-white px-4 text-sm font-semibold text-slate-700 hover:bg-slate-50">{{ 'Cancel' | t }}</button>
                   @if (!isNew()) {
-                    <button type="button" (click)="remove()" class="ml-auto text-sm font-medium text-red-600 hover:underline">Delete career path</button>
+                    <button type="button" (click)="remove()" class="ml-auto text-sm font-medium text-red-600 hover:underline">{{ 'Delete career path' | t }}</button>
                   }
                 </div>
               </form>
             } @else {
               <section class="flex min-h-[240px] flex-col items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-center text-sm text-slate-500">
                 <mat-icon class="text-slate-400" aria-hidden="true">route</mat-icon>
-                <p class="mt-2">Pick a career path to edit, or start a new one.</p>
+                <p class="mt-2">{{ 'Pick a career path to edit, or start a new one.' | t }}</p>
               </section>
             }
           </div>

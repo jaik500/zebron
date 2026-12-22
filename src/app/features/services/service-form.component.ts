@@ -40,7 +40,7 @@ import { ServiceListingService } from './service-listing.service';
           </label>
           <label class="block text-sm font-semibold text-navy">{{ 'Country' | t }}
             <select name="sellerCountry" required [(ngModel)]="sellerCountry" class="mt-1 block w-full rounded-xl border border-brand-line bg-white px-3 py-2 font-normal">
-              @for (c of countries(); track c.code) { <option [value]="c.code">{{ c.label }}</option> }
+              @for (c of countries(); track c.code) { <option [value]="c.code">{{ c.label | t }}</option> }
             </select>
           </label>
           <p class="text-xs text-slate-500">{{ 'You cannot change these later yourself. To correct them, contact Zebron support.' | t }}</p>
@@ -78,7 +78,7 @@ import { ServiceListingService } from './service-listing.service';
           <div class="grid gap-4 sm:grid-cols-2">
             <label class="block text-sm font-semibold text-navy">{{ 'Country' | t }}
               <select name="country" required [(ngModel)]="country" class="mt-1 block w-full rounded-xl border border-brand-line bg-white px-3 py-2 font-normal">
-                @for (c of countries(); track c.code) { <option [value]="c.code">{{ c.label }}</option> }
+                @for (c of countries(); track c.code) { <option [value]="c.code">{{ c.label | t }}</option> }
               </select>
             </label>
             <label class="block text-sm font-semibold text-navy">{{ (mode === 'remote' ? 'City (optional)' : 'City') | t }}
@@ -91,8 +91,8 @@ import { ServiceListingService } from './service-listing.service';
             </label>
             <label class="block text-sm font-semibold text-navy">{{ 'Currency' | t }}
               <select name="currency" [(ngModel)]="currency" class="mt-1 block w-full rounded-xl border border-brand-line bg-white px-3 py-2 font-normal">
-                <option value="XAF">FCFA (XAF)</option>
-                <option value="USD">US dollar (USD)</option>
+                <option value="XAF">{{ 'FCFA (XAF)' | t }}</option>
+                <option value="USD">{{ 'US dollar (USD)' | t }}</option>
               </select>
             </label>
             <label class="block text-sm font-semibold text-navy">{{ 'Delivery time (days)' | t }}
@@ -100,7 +100,7 @@ import { ServiceListingService } from './service-listing.service';
             </label>
           </div>
           <label class="block text-sm font-semibold text-navy">{{ 'Languages (separated by commas)' | t }}
-            <input name="languages" maxlength="200" [(ngModel)]="languages" [placeholder]="'French, English'" class="mt-1 block w-full rounded-xl border border-brand-line px-3 py-2 font-normal" />
+            <input name="languages" maxlength="200" [(ngModel)]="languages" [placeholder]="('French, English') | t" class="mt-1 block w-full rounded-xl border border-brand-line px-3 py-2 font-normal" />
           </label>
           <label class="block text-sm font-semibold text-navy">{{ 'Portfolio links (one per line, up to 6)' | t }}
             <textarea name="portfolio" rows="3" maxlength="3200" [(ngModel)]="portfolio" placeholder="https://" class="mt-1 block w-full rounded-xl border border-brand-line px-3 py-2 font-normal"></textarea>

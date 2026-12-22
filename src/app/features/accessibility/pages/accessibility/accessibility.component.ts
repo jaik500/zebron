@@ -16,6 +16,7 @@ import {
 import {
   MatIconModule,
 } from '@angular/material/icon';
+import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
 
 @Component({
@@ -27,7 +28,7 @@ import {
 
   imports: [
     RouterLink,
-    MatIconModule,
+    MatIconModule, TranslatePipe,
   ],
 
   template: `
@@ -57,7 +58,7 @@ import {
              items-center
              gap-2
              text-white"
-      aria-label="Zebron home"
+      [attr.aria-label]="'Zebron home' | t"
     >
 
       <img
@@ -84,7 +85,7 @@ import {
              items-center
              gap-6
              md:flex"
-      aria-label="Primary navigation"
+      [attr.aria-label]="'Primary navigation' | t"
     >
 
       <a
@@ -95,7 +96,7 @@ import {
                transition
                hover:text-[#12BFC3]"
       >
-        Resources
+        {{ 'Resources' | t }}
       </a>
 
       <a
@@ -106,7 +107,7 @@ import {
                transition
                hover:text-[#12BFC3]"
       >
-        Find Jobs
+        {{ 'Find Jobs' | t }}
       </a>
 
       <a
@@ -117,7 +118,7 @@ import {
                transition
                hover:text-[#12BFC3]"
       >
-        About
+        {{ 'About' | t }}
       </a>
 
       <a
@@ -168,7 +169,7 @@ import {
             class="mt-6 text-sm font-bold uppercase
                    tracking-wider text-brand"
           >
-            Accessibility
+            {{ 'Accessibility' | t }}
           </p>
 
 
@@ -176,7 +177,7 @@ import {
             class="mt-2 text-3xl font-bold tracking-tight
                    text-navy sm:text-4xl"
           >
-            Accessibility
+            {{ 'Accessibility' | t }}
           </h1>
 
 
@@ -184,8 +185,7 @@ import {
             class="mt-4 max-w-2xl text-sm leading-6 text-gray-600
                    sm:text-base sm:leading-7"
           >
-            Zebron is committed to making its platform useful
-            and accessible to as many people as possible.
+            {{ 'Zebron is committed to making its platform useful and accessible to as many people as possible.' | t }}
           </p>
 
 
@@ -197,13 +197,11 @@ import {
             <section>
 
               <h2 class="text-xl font-bold text-navy">
-                Our commitment
+                {{ 'Our commitment' | t }}
               </h2>
 
               <p class="mt-3">
-                We aim to design and maintain Zebron so that
-                people with different abilities can navigate,
-                understand, and use the platform.
+                {{ 'We aim to design and maintain Zebron so that people with different abilities can navigate, understand, and use the platform.' | t }}
               </p>
 
             </section>
@@ -212,14 +210,11 @@ import {
             <section>
 
               <h2 class="text-xl font-bold text-navy">
-                Accessible design
+                {{ 'Accessible design' | t }}
               </h2>
 
               <p class="mt-3">
-                Zebron uses responsive layouts, semantic
-                structure, descriptive labels, keyboard-friendly
-                controls, readable content, and visual
-                contrast to support a broad range of users.
+                {{ 'Zebron uses responsive layouts, semantic structure, descriptive labels, keyboard-friendly controls, readable content, and visual contrast to support a broad range of users.' | t }}
               </p>
 
             </section>
@@ -228,14 +223,11 @@ import {
             <section>
 
               <h2 class="text-xl font-bold text-navy">
-                Continuing improvement
+                {{ 'Continuing improvement' | t }}
               </h2>
 
               <p class="mt-3">
-                Accessibility is an ongoing process. As Zebron
-                develops, we will continue identifying and
-                addressing opportunities to improve the
-                accessibility and usability of the platform.
+                {{ 'Accessibility is an ongoing process. As Zebron develops, we will continue identifying and addressing opportunities to improve the accessibility and usability of the platform.' | t }}
               </p>
 
             </section>
@@ -244,15 +236,11 @@ import {
             <section>
 
               <h2 class="text-xl font-bold text-navy">
-                Report an accessibility issue
+                {{ 'Report an accessibility issue' | t }}
               </h2>
 
               <p class="mt-3">
-                If you encounter an accessibility barrier or
-                have a suggestion for improving the experience,
-                please contact us and describe the issue,
-                including the page where it occurred when
-                possible.
+                {{ 'If you encounter an accessibility barrier or have a suggestion for improving the experience, please contact us and describe the issue, including the page where it occurred when possible.' | t }}
               </p>
 
 
@@ -264,7 +252,7 @@ import {
                        hover:bg-brand-dark"
               >
 
-                Contact Zebron
+                {{ 'Contact Zebron' | t }}
 
                 <mat-icon
                   aria-hidden="true"

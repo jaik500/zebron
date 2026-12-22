@@ -5,13 +5,14 @@ import { Meta, Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 
 import { MatIconModule } from '@angular/material/icon';
+import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
 @Component({
   selector: 'app-terms',
 
   standalone: true,
 
-  imports: [RouterLink, MatIconModule],
+  imports: [RouterLink, MatIconModule, TranslatePipe],
 
   template: `
     <main class="min-h-screen bg-gray-50 pt-16">
@@ -30,10 +31,10 @@ import { MatIconModule } from '@angular/material/icon';
 
             <div class="min-w-0">
               <h1 class="text-xl font-bold leading-tight tracking-tight text-navy sm:text-2xl">
-                Terms of Use
+                {{ 'Terms of Use' | t }}
               </h1>
 
-              <p class="text-xs text-gray-500">Legal · Last updated: August 31, 2026</p>
+              <p class="text-xs text-gray-500">{{ 'Legal · Last updated: August 31, 2026' | t }}</p>
             </div>
           </div>
 
@@ -41,100 +42,88 @@ import { MatIconModule } from '@angular/material/icon';
             class="mt-4 grid gap-x-8 gap-y-4 text-sm leading-6 text-gray-600 md:grid-cols-2"
           >
             <section>
-              <h2 class="text-[15px] font-semibold text-navy">1. Acceptance of These Terms</h2>
+              <h2 class="text-[15px] font-semibold text-navy">{{ '1. Acceptance of These Terms' | t }}</h2>
 
               <p class="mt-1">
-                By accessing or using Zebron, you agree to use the platform responsibly and in
-                accordance with these Terms of Use.
+                {{ 'By accessing or using Zebron, you agree to use the platform responsibly and in accordance with these Terms of Use.' | t }}
               </p>
             </section>
 
             <section>
-              <h2 class="text-[15px] font-semibold text-navy">2. About Zebron</h2>
+              <h2 class="text-[15px] font-semibold text-navy">{{ '2. About Zebron' | t }}</h2>
 
               <p class="mt-1">
-                Zebron provides a platform for discovering resources, organizations, services, jobs,
-                training, and other opportunities.
+                {{ 'Zebron provides a platform for discovering resources, organizations, services, jobs, training, and other opportunities.' | t }}
               </p>
             </section>
 
             <section>
-              <h2 class="text-[15px] font-semibold text-navy">3. Third-Party Information</h2>
+              <h2 class="text-[15px] font-semibold text-navy">{{ '3. Third-Party Information' | t }}</h2>
 
               <p class="mt-1">
-                Information displayed on Zebron may be provided by organizations, employers, users,
-                or other third parties. Users should independently verify important information
-                before relying on it.
+                {{ 'Information displayed on Zebron may be provided by organizations, employers, users, or other third parties. Users should independently verify important information before relying on it.' | t }}
               </p>
             </section>
 
             <section>
-              <h2 class="text-[15px] font-semibold text-navy">4. External Links</h2>
+              <h2 class="text-[15px] font-semibold text-navy">{{ '4. External Links' | t }}</h2>
 
               <p class="mt-1">
-                Zebron may link to external websites. Zebron does not control external websites and
-                is not responsible for their content, policies, or availability.
+                {{ 'Zebron may link to external websites. Zebron does not control external websites and is not responsible for their content, policies, or availability.' | t }}
               </p>
             </section>
 
             <section>
-              <h2 class="text-[15px] font-semibold text-navy">5. User Submissions</h2>
+              <h2 class="text-[15px] font-semibold text-navy">{{ '5. User Submissions' | t }}</h2>
 
               <p class="mt-1">
-                If you submit a resource, organization, opportunity, job, or other information to
-                Zebron, you are responsible for ensuring that the information you provide is
-                accurate and that you have the right to provide it.
+                {{ 'If you submit a resource, organization, opportunity, job, or other information to Zebron, you are responsible for ensuring that the information you provide is accurate and that you have the right to provide it.' | t }}
               </p>
             </section>
 
             <section>
-              <h2 class="text-[15px] font-semibold text-navy">6. Prohibited Use</h2>
+              <h2 class="text-[15px] font-semibold text-navy">{{ '6. Prohibited Use' | t }}</h2>
 
               <p class="mt-1">
-                You may not use Zebron to submit misleading, fraudulent, unlawful, abusive, harmful,
-                or intentionally deceptive information.
+                {{ 'You may not use Zebron to submit misleading, fraudulent, unlawful, abusive, harmful, or intentionally deceptive information.' | t }}
               </p>
             </section>
 
             <section>
-              <h2 class="text-[15px] font-semibold text-navy">7. Accuracy of Information</h2>
+              <h2 class="text-[15px] font-semibold text-navy">{{ '7. Accuracy of Information' | t }}</h2>
 
               <p class="mt-1">
-                Information can change over time. Users should confirm current eligibility,
-                availability, pricing, requirements, deadlines, and other important details directly
-                with the relevant organization or provider.
+                {{ 'Information can change over time. Users should confirm current eligibility, availability, pricing, requirements, deadlines, and other important details directly with the relevant organization or provider.' | t }}
               </p>
             </section>
 
             <section>
-              <h2 class="text-[15px] font-semibold text-navy">8. Changes to Zebron</h2>
+              <h2 class="text-[15px] font-semibold text-navy">{{ '8. Changes to Zebron' | t }}</h2>
 
               <p class="mt-1">
-                Zebron may add, modify, suspend, or discontinue features of the platform as it
-                develops.
+                {{ 'Zebron may add, modify, suspend, or discontinue features of the platform as it develops.' | t }}
               </p>
             </section>
 
             <section>
-              <h2 class="text-[15px] font-semibold text-navy">9. Changes to These Terms</h2>
+              <h2 class="text-[15px] font-semibold text-navy">{{ '9. Changes to These Terms' | t }}</h2>
 
               <p class="mt-1">
-                These Terms may be updated from time to time. Updated terms will be published on
-                this page.
+                {{ 'These Terms may be updated from time to time. Updated terms will be published on this page.' | t }}
               </p>
             </section>
 
             <section>
-              <h2 class="text-[15px] font-semibold text-navy">10. Contact</h2>
+              <h2 class="text-[15px] font-semibold text-navy">{{ '10. Contact' | t }}</h2>
 
               <p class="mt-1">
-                Questions about these Terms can be submitted through the
+                {{ 'Questions about these Terms can be submitted through the' | t }}
                 <a
                   routerLink="/contact"
                   class="font-semibold text-brand
                          hover:underline"
                 >
-                  Zebron contact page </a
+                  {{ 'Zebron contact page' | t }} </a
                 >.
               </p>
             </section>

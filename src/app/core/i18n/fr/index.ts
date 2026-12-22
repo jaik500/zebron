@@ -12,17 +12,22 @@ import { FR_COMMUNITIES } from './communities';
 import { FR_COURSES } from './courses';
 import { FR_DOCUMENTS } from './documents';
 import { FR_GROUPS } from './groups';
+import { FR_LEARNING } from './learning';
 import { FR_MAILBOX } from './mailbox';
 import { FR_MARKET } from './market';
+import { FR_MEMBER } from './member';
 import { FR_MESSAGES } from './messages';
 import { FR_NETWORK } from './network';
 import { FR_ONBOARDING } from './onboarding';
 import { FR_PARTNER } from './partner';
+import { FR_ORGANIZATION } from './organization';
+import { FR_PAGES } from './pages';
 import { FR_PARTNERSHIPS } from './partnerships';
 import { FR_RESOURCES } from './resources';
 import { FR_REVIEWS } from './reviews';
 import { FR_REWARDS } from './rewards';
 import { FR_SERVICES } from './services';
+import { FR_SHARED } from './shared';
 import { FR_TEST_CENTER } from './test-center';
 
 export const FRENCH: Readonly<Record<string, string>> = {
@@ -36,15 +41,20 @@ export const FRENCH: Readonly<Record<string, string>> = {
   ...FR_COURSES,
   ...FR_DOCUMENTS,
   ...FR_GROUPS,
+  ...FR_LEARNING,
   ...FR_MAILBOX,
+  ...FR_MEMBER,
   ...FR_MESSAGES,
   ...FR_NETWORK,
   ...FR_ONBOARDING,
   ...FR_PARTNER,
+  ...FR_ORGANIZATION,
+  ...FR_PAGES,
   ...FR_PARTNERSHIPS,
   ...FR_RESOURCES,
   ...FR_REVIEWS,
   ...FR_REWARDS,
   ...FR_SERVICES,
+  ...FR_SHARED,
   ...FR_TEST_CENTER,
 };

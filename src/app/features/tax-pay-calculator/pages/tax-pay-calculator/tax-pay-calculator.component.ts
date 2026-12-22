@@ -37,6 +37,7 @@ import { TaxCalculatorService } from '../../services/tax-calculator.service';
 import { PageTitleService } from '../../../../core/services/page-title.service';
 import { SeoService, ZEBRON_ORGANIZATION } from '../../../../core/services/seo.service';
 import { LoggerService } from '../../../../core/services/logger.service';
+import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
  
 @Component({
   selector: 'app-tax-pay-calculator',
@@ -51,7 +52,7 @@ import { LoggerService } from '../../../../core/services/logger.service';
     MatFormFieldModule,
     MatIconModule,
     MatInputModule,
-    MatSelectModule,
+    MatSelectModule, TranslatePipe,
   ],
   template: `
     <main class="min-h-screen bg-slate-50 px-4 py-6 md:px-6 mt-10">
@@ -59,7 +60,7 @@ import { LoggerService } from '../../../../core/services/logger.service';
         <!-- Header -->
         <div class="mb-6">
                     <p class="mt-1 text-sm text-slate-600">
-            Estimate your take-home pay or contractor income after taxes and deductions.
+            {{ 'Estimate your take-home pay or contractor income after taxes and deductions.' | t }}
           </p>
         </div>
  
@@ -67,10 +68,10 @@ import { LoggerService } from '../../../../core/services/logger.service';
         <mat-card class="mb-5 !rounded-2xl">
           <div class="p-5">
             <div class="mb-4">
-              <h2 class="text-lg font-semibold text-slate-900">How do you earn income?</h2>
+              <h2 class="text-lg font-semibold text-slate-900">{{ 'How do you earn income?' | t }}</h2>
  
               <p class="text-sm text-slate-500">
-                Select the income type that best describes your situation.
+                {{ 'Select the income type that best describes your situation.' | t }}
               </p>
             </div>
  
@@ -89,9 +90,9 @@ import { LoggerService } from '../../../../core/services/logger.service';
                   <mat-icon>badge</mat-icon>
  
                   <div>
-                    <div class="font-semibold text-slate-900">W-2 Employee</div>
+                    <div class="font-semibold text-slate-900">{{ 'W-2 Employee' | t }}</div>
  
-                    <div class="mt-1 text-xs text-slate-500">Salary or hourly employee</div>
+                    <div class="mt-1 text-xs text-slate-500">{{ 'Salary or hourly employee' | t }}</div>
                   </div>
                 </div>
               </button>
@@ -110,9 +111,9 @@ import { LoggerService } from '../../../../core/services/logger.service';
                   <mat-icon>business_center</mat-icon>
  
                   <div>
-                    <div class="font-semibold text-slate-900">1099 Contractor</div>
+                    <div class="font-semibold text-slate-900">{{ '1099 Contractor' | t }}</div>
  
-                    <div class="mt-1 text-xs text-slate-500">Freelance or self-employed income</div>
+                    <div class="mt-1 text-xs text-slate-500">{{ 'Freelance or self-employed income' | t }}</div>
                   </div>
                 </div>
               </button>
@@ -133,7 +134,7 @@ import { LoggerService } from '../../../../core/services/logger.service';
                   <div>
                     <div class="font-semibold text-slate-900">W-2 + 1099</div>
  
-                    <div class="mt-1 text-xs text-slate-500">Employee and contractor income</div>
+                    <div class="mt-1 text-xs text-slate-500">{{ 'Employee and contractor income' | t }}</div>
                   </div>
                 </div>
               </button>
@@ -147,32 +148,32 @@ import { LoggerService } from '../../../../core/services/logger.service';
           <mat-card class="!rounded-2xl">
             <div class="p-5">
               <div class="mb-5">
-                <h2 class="text-lg font-semibold text-slate-900">Income</h2>
+                <h2 class="text-lg font-semibold text-slate-900">{{ 'Income' | t }}</h2>
  
-                <p class="text-sm text-slate-500">Enter your income information.</p>
+                <p class="text-sm text-slate-500">{{ 'Enter your income information.' | t }}</p>
               </div>
  
               <!-- W-2 Income -->
               @if (workerType() === 'w2' || workerType() === 'mixed') {
                 <div class="mb-6 rounded-xl bg-slate-50 p-4">
-                  <h3 class="mb-4 font-semibold text-slate-800">W-2 Income</h3>
+                  <h3 class="mb-4 font-semibold text-slate-800">{{ 'W-2 Income' | t }}</h3>
  
                   <mat-form-field appearance="outline" class="zb-field">
-                    <mat-label>How are you paid?</mat-label>
+                    <mat-label>{{ 'How are you paid?' | t }}</mat-label>
  
                     <mat-select
                       [ngModel]="w2Income().payType"
                       (ngModelChange)="updateW2PayType($event)"
                     >
-                      <mat-option value="salary"> Salary </mat-option>
+                      <mat-option value="salary"> {{ 'Salary' | t }} </mat-option>
  
-                      <mat-option value="hourly"> Hourly </mat-option>
+                      <mat-option value="hourly"> {{ 'Hourly' | t }} </mat-option>
                     </mat-select>
                   </mat-form-field>
  
                   @if (w2Income().payType === 'salary') {
                     <mat-form-field appearance="outline" class="zb-field">
-                      <mat-label>Annual salary</mat-label>
+                      <mat-label>{{ 'Annual salary' | t }}</mat-label>
  
                       <input
                         matInput
@@ -188,7 +189,7 @@ import { LoggerService } from '../../../../core/services/logger.service';
                   } @else {
                     <div class="grid gap-4 sm:grid-cols-2">
                       <mat-form-field appearance="outline" class="zb-field">
-                        <mat-label>Hourly rate</mat-label>
+                        <mat-label>{{ 'Hourly rate' | t }}</mat-label>
  
                         <input
                           matInput
@@ -203,7 +204,7 @@ import { LoggerService } from '../../../../core/services/logger.service';
                       </mat-form-field>
  
                       <mat-form-field appearance="outline" class="zb-field">
-                        <mat-label>Regular hours</mat-label>
+                        <mat-label>{{ 'Regular hours' | t }}</mat-label>
  
                         <input
                           matInput
@@ -216,7 +217,7 @@ import { LoggerService } from '../../../../core/services/logger.service';
                       </mat-form-field>
  
                       <mat-form-field appearance="outline" class="zb-field">
-                        <mat-label>Overtime hours</mat-label>
+                        <mat-label>{{ 'Overtime hours' | t }}</mat-label>
  
                         <input
                           matInput
@@ -232,7 +233,7 @@ import { LoggerService } from '../../../../core/services/logger.service';
  
                   <div class="grid gap-4 sm:grid-cols-2">
                     <mat-form-field appearance="outline" class="zb-field">
-                      <mat-label>Bonus</mat-label>
+                      <mat-label>{{ 'Bonus' | t }}</mat-label>
  
                       <input
                         matInput
@@ -247,7 +248,7 @@ import { LoggerService } from '../../../../core/services/logger.service';
                     </mat-form-field>
  
                     <mat-form-field appearance="outline" class="zb-field">
-                      <mat-label>Commission</mat-label>
+                      <mat-label>{{ 'Commission' | t }}</mat-label>
  
                       <input
                         matInput
@@ -263,21 +264,21 @@ import { LoggerService } from '../../../../core/services/logger.service';
                   </div>
  
                   <mat-form-field appearance="outline" class="zb-field">
-                    <mat-label>Pay frequency</mat-label>
+                    <mat-label>{{ 'Pay frequency' | t }}</mat-label>
  
                     <mat-select
                       [ngModel]="w2Income().payFrequency"
                       (ngModelChange)="updateW2Field('payFrequency', $event)"
                     >
-                      <mat-option value="weekly"> Weekly </mat-option>
+                      <mat-option value="weekly"> {{ 'Weekly' | t }} </mat-option>
  
-                      <mat-option value="biweekly"> Biweekly </mat-option>
+                      <mat-option value="biweekly"> {{ 'Biweekly' | t }} </mat-option>
  
-                      <mat-option value="semimonthly"> Semimonthly </mat-option>
+                      <mat-option value="semimonthly"> {{ 'Semimonthly' | t }} </mat-option>
  
-                      <mat-option value="monthly"> Monthly </mat-option>
+                      <mat-option value="monthly"> {{ 'Monthly' | t }} </mat-option>
  
-                      <mat-option value="annually"> Annually </mat-option>
+                      <mat-option value="annually"> {{ 'Annually' | t }} </mat-option>
                     </mat-select>
                   </mat-form-field>
                 </div>
@@ -286,10 +287,10 @@ import { LoggerService } from '../../../../core/services/logger.service';
               <!-- 1099 Income -->
               @if (workerType() === '1099' || workerType() === 'mixed') {
                 <div class="rounded-xl bg-slate-50 p-4">
-                  <h3 class="mb-4 font-semibold text-slate-800">1099 Contractor Income</h3>
+                  <h3 class="mb-4 font-semibold text-slate-800">{{ '1099 Contractor Income' | t }}</h3>
  
                   <mat-form-field appearance="outline" class="zb-field">
-                    <mat-label>Gross contract income</mat-label>
+                    <mat-label>{{ 'Gross contract income' | t }}</mat-label>
  
                     <input
                       matInput
@@ -304,7 +305,7 @@ import { LoggerService } from '../../../../core/services/logger.service';
                   </mat-form-field>
  
                   <mat-form-field appearance="outline" class="zb-field">
-                    <mat-label>Estimated tax payments</mat-label>
+                    <mat-label>{{ 'Estimated tax payments' | t }}</mat-label>
  
                     <input
                       matInput
@@ -320,12 +321,12 @@ import { LoggerService } from '../../../../core/services/logger.service';
  
                   <mat-expansion-panel class="!bg-white !shadow-none">
                     <mat-expansion-panel-header>
-                      <mat-panel-title> Business expenses </mat-panel-title>
+                      <mat-panel-title> {{ 'Business expenses' | t }} </mat-panel-title>
                     </mat-expansion-panel-header>
  
                     @if (businessExpenses().length === 0) {
                       <p class="mb-3 text-sm text-slate-500">
-                        Add expenses such as software, equipment, mileage, or office expenses.
+                        {{ 'Add expenses such as software, equipment, mileage, or office expenses.' | t }}
                       </p>
                     } @else {
                       <div class="space-y-3">
@@ -333,7 +334,7 @@ import { LoggerService } from '../../../../core/services/logger.service';
                           <div class="flex items-center gap-2">
                             <mat-form-field appearance="outline" class="zb-field zb-field--grow">
                               <mat-label>
-                                {{ expense.name || 'Expense' }}
+                                {{ (expense.name || 'Expense') | t }}
                               </mat-label>
  
                               <input
@@ -349,7 +350,7 @@ import { LoggerService } from '../../../../core/services/logger.service';
                             <button
                               mat-icon-button
                               type="button"
-                              aria-label="Remove expense"
+                              [attr.aria-label]="'Remove expense' | t"
                               (click)="removeExpense(expense.id)"
                             >
                               <mat-icon>delete</mat-icon>
@@ -361,7 +362,7 @@ import { LoggerService } from '../../../../core/services/logger.service';
  
                     <button mat-stroked-button type="button" (click)="addExpense()">
                       <mat-icon>add</mat-icon>
-                      Add Expense
+                      {{ 'Add Expense' | t }}
                     </button>
                   </mat-expansion-panel>
                 </div>
@@ -373,15 +374,15 @@ import { LoggerService } from '../../../../core/services/logger.service';
           <mat-card class="!rounded-2xl">
             <div class="p-5">
               <div class="mb-5">
-                <h2 class="text-lg font-semibold text-slate-900">Tax Profile</h2>
+                <h2 class="text-lg font-semibold text-slate-900">{{ 'Tax Profile' | t }}</h2>
  
-                <p class="text-sm text-slate-500">Tell us about your tax situation.</p>
+                <p class="text-sm text-slate-500">{{ 'Tell us about your tax situation.' | t }}</p>
               </div>
  
               <div class="grid gap-4 sm:grid-cols-2">
                 <!-- Tax Year -->
                 <mat-form-field appearance="outline" class="zb-field">
-                  <mat-label>Tax year</mat-label>
+                  <mat-label>{{ 'Tax year' | t }}</mat-label>
  
                   <mat-select
                     [ngModel]="taxProfile().taxYear"
@@ -393,33 +394,33 @@ import { LoggerService } from '../../../../core/services/logger.service';
  
                 <!-- Filing Status -->
                 <mat-form-field appearance="outline" class="zb-field">
-                  <mat-label>Filing status</mat-label>
+                  <mat-label>{{ 'Filing status' | t }}</mat-label>
  
                   <mat-select
                     [ngModel]="taxProfile().filingStatus"
                     (ngModelChange)="updateTaxProfile('filingStatus', $event)"
                   >
-                    <mat-option value="single"> Single </mat-option>
+                    <mat-option value="single"> {{ 'Single' | t }} </mat-option>
  
-                    <mat-option value="married-filing-jointly"> Married filing jointly </mat-option>
+                    <mat-option value="married-filing-jointly"> {{ 'Married filing jointly' | t }} </mat-option>
  
                     <mat-option value="married-filing-separately">
-                      Married filing separately
+                      {{ 'Married filing separately' | t }}
                     </mat-option>
  
-                    <mat-option value="head-of-household"> Head of household </mat-option>
+                    <mat-option value="head-of-household"> {{ 'Head of household' | t }} </mat-option>
                   </mat-select>
                 </mat-form-field>
  
                 <!-- State -->
                 <mat-form-field appearance="outline" class="zb-field">
-                  <mat-label>State</mat-label>
+                  <mat-label>{{ 'State' | t }}</mat-label>
  
                   <mat-select
                     [ngModel]="taxProfile().state"
                     (ngModelChange)="updateTaxProfile('state', $event)"
                   >
-                    <mat-option value=""> Select state </mat-option>
+                    <mat-option value=""> {{ 'Select state' | t }} </mat-option>
  
                     @for (state of stateOptions; track state.code) {
                       <mat-option [value]="state.code">
@@ -431,28 +432,28 @@ import { LoggerService } from '../../../../core/services/logger.service';
  
                 <!-- County -->
                 <mat-form-field appearance="outline" class="zb-field">
-                  <mat-label>County</mat-label>
+                  <mat-label>{{ 'County' | t }}</mat-label>
  
                   <mat-select
                     [ngModel]="taxProfile().county"
                     (ngModelChange)="updateTaxProfile('county', $event)"
                     [disabled]="availableCounties().length === 0"
                   >
-                    <mat-option value=""> Select county </mat-option>
+                    <mat-option value=""> {{ 'Select county' | t }} </mat-option>
  
                     @for (county of availableCounties(); track county.fips) {
                       <mat-option [value]="county.fips">
-                        {{ county.label }}
+                        {{ county.label | t }}
                       </mat-option>
                     }
                   </mat-select>
  
-                  <mat-hint> County or county-equivalent jurisdiction </mat-hint>
+                  <mat-hint> {{ 'County or county-equivalent jurisdiction' | t }} </mat-hint>
                 </mat-form-field>
  
                 <!-- Dependents -->
                 <mat-form-field appearance="outline" class="zb-field">
-  <mat-label>Dependents</mat-label>
+  <mat-label>{{ 'Dependents' | t }}</mat-label>
  
   <input
     matInput
@@ -474,7 +475,7 @@ import { LoggerService } from '../../../../core/services/logger.service';
  
       <mat-expansion-panel-header>
         <mat-panel-title>
-          Maryland tax details
+          {{ 'Maryland tax details' | t }}
         </mat-panel-title>
       </mat-expansion-panel-header>
  
@@ -483,7 +484,7 @@ import { LoggerService } from '../../../../core/services/logger.service';
         <!-- Taxpayer -->
         <div>
           <h3 class="text-sm font-semibold text-slate-800">
-            Taxpayer
+            {{ 'Taxpayer' | t }}
           </h3>
  
           <div class="mt-3 space-y-2">
@@ -492,14 +493,14 @@ import { LoggerService } from '../../../../core/services/logger.service';
               [ngModel]="taxProfile().taxpayerAge65OrOlder"
               (ngModelChange)="updateTaxProfile('taxpayerAge65OrOlder', $event)"
             >
-              Age 65 or older
+              {{ 'Age 65 or older' | t }}
             </mat-checkbox>
  
             <mat-checkbox
               [ngModel]="taxProfile().taxpayerBlind"
               (ngModelChange)="updateTaxProfile('taxpayerBlind', $event)"
             >
-              Legally blind
+              {{ 'Legally blind' | t }}
             </mat-checkbox>
  
           </div>
@@ -514,7 +515,7 @@ import { LoggerService } from '../../../../core/services/logger.service';
           <div class="border-t border-slate-200 pt-4">
  
             <h3 class="text-sm font-semibold text-slate-800">
-              Spouse
+              {{ 'Spouse' | t }}
             </h3>
  
             <div class="mt-3 space-y-2">
@@ -523,14 +524,14 @@ import { LoggerService } from '../../../../core/services/logger.service';
               [ngModel]="taxProfile().spouseAge65OrOlder"
               (ngModelChange)="updateTaxProfile('spouseAge65OrOlder', $event)"
             >
-              Age 65 or older
+              {{ 'Age 65 or older' | t }}
             </mat-checkbox>
  
               <mat-checkbox
               [ngModel]="taxProfile().spouseBlind"
               (ngModelChange)="updateTaxProfile('spouseBlind', $event)"
             >
-              Legally blind
+              {{ 'Legally blind' | t }}
             </mat-checkbox>
  
             </div>
@@ -540,9 +541,7 @@ import { LoggerService } from '../../../../core/services/logger.service';
         }
  
         <p class="border-t border-slate-200 pt-4 text-xs text-slate-500">
-          These options are used to estimate Maryland personal
-          exemptions. Actual tax liability may vary based on
-          your complete Maryland tax return.
+          {{ 'These options are used to estimate Maryland personal exemptions. Actual tax liability may vary based on your complete Maryland tax return.' | t }}
         </p>
  
       </div>
@@ -557,11 +556,11 @@ import { LoggerService } from '../../../../core/services/logger.service';
               <!-- Additional Withholding -->
               <mat-expansion-panel class="!bg-slate-50 !shadow-none">
                 <mat-expansion-panel-header>
-                  <mat-panel-title> Additional withholding </mat-panel-title>
+                  <mat-panel-title> {{ 'Additional withholding' | t }} </mat-panel-title>
                 </mat-expansion-panel-header>
  
                 <mat-form-field appearance="outline" class="zb-field">
-                  <mat-label> Additional federal withholding </mat-label>
+                  <mat-label> {{ 'Additional federal withholding' | t }} </mat-label>
  
                   <input
                     matInput
@@ -576,7 +575,7 @@ import { LoggerService } from '../../../../core/services/logger.service';
                 </mat-form-field>
  
                 <mat-form-field appearance="outline" class="zb-field">
-                  <mat-label> Additional state withholding </mat-label>
+                  <mat-label> {{ 'Additional state withholding' | t }} </mat-label>
  
                   <input
                     matInput
@@ -608,14 +607,14 @@ import { LoggerService } from '../../../../core/services/logger.service';
               "
             >
               <div>
-                <h2 class="text-lg font-semibold text-slate-900">Deductions</h2>
+                <h2 class="text-lg font-semibold text-slate-900">{{ 'Deductions' | t }}</h2>
  
-                <p class="text-sm text-slate-500">Add pre-tax or post-tax deductions.</p>
+                <p class="text-sm text-slate-500">{{ 'Add pre-tax or post-tax deductions.' | t }}</p>
               </div>
  
               <button mat-stroked-button type="button" (click)="addDeduction()">
                 <mat-icon>add</mat-icon>
-                Add Deduction
+                {{ 'Add Deduction' | t }}
               </button>
             </div>
  
@@ -630,7 +629,7 @@ import { LoggerService } from '../../../../core/services/logger.service';
                   text-slate-500
                 "
               >
-                No deductions added.
+                {{ 'No deductions added.' | t }}
               </div>
             } @else {
               <div
@@ -658,7 +657,7 @@ import { LoggerService } from '../../../../core/services/logger.service';
                       "
                     >
                       <mat-form-field appearance="outline" class="zb-field">
-                        <mat-label>Name</mat-label>
+                        <mat-label>{{ 'Name' | t }}</mat-label>
  
                         <input
                           matInput
@@ -668,7 +667,7 @@ import { LoggerService } from '../../../../core/services/logger.service';
                       </mat-form-field>
  
                       <mat-form-field appearance="outline" class="zb-field">
-                        <mat-label>Amount</mat-label>
+                        <mat-label>{{ 'Amount' | t }}</mat-label>
  
                         <input
                           matInput
@@ -697,16 +696,16 @@ import { LoggerService } from '../../../../core/services/logger.service';
                           [ngModel]="deduction.type"
                           (ngModelChange)="updateDeduction(deduction.id, 'type', $event)"
                         >
-                          <mat-option value="pre-tax"> Pre-tax </mat-option>
+                          <mat-option value="pre-tax"> {{ 'Pre-tax' | t }} </mat-option>
  
-                          <mat-option value="post-tax"> Post-tax </mat-option>
+                          <mat-option value="post-tax"> {{ 'Post-tax' | t }} </mat-option>
                         </mat-select>
                       </mat-form-field>
  
                       <button
                         mat-icon-button
                         type="button"
-                        aria-label="Remove deduction"
+                        [attr.aria-label]="'Remove deduction' | t"
                         (click)="removeDeduction(deduction.id)"
                       >
                         <mat-icon>delete</mat-icon>
@@ -730,7 +729,7 @@ import { LoggerService } from '../../../../core/services/logger.service';
             sm:justify-end
           "
         >
-          <button mat-stroked-button type="button" (click)="reset()">Reset</button>
+          <button mat-stroked-button type="button" (click)="reset()">{{ 'Reset' | t }}</button>
  
           <button
   mat-flat-button
@@ -743,11 +742,9 @@ import { LoggerService } from '../../../../core/services/logger.service';
     {{ isCalculating() ? 'hourglass_top' : 'calculate' }}
   </mat-icon>
  
-  {{
-    isCalculating()
+  {{ (isCalculating()
       ? 'Calculating...'
-      : 'Calculate Take-Home Pay'
-  }}
+      : 'Calculate Take-Home Pay') | t }}
 </button>
         </div>
  
@@ -757,12 +754,12 @@ import { LoggerService } from '../../../../core/services/logger.service';
             id="tax-results"
             tabindex="-1"
             class="mt-6 scroll-mt-24 !rounded-2xl outline-none"
-            aria-label="Your take-home pay estimate"
+            [attr.aria-label]="'Your take-home pay estimate' | t"
           >
             <div class="p-5 md:p-7">
               <!-- Pay Period Estimates -->
               <div>
-                <h3 class="mb-4 text-lg font-semibold">Pay Period Estimates</h3>
+                <h3 class="mb-4 text-lg font-semibold">{{ 'Pay Period Estimates' | t }}</h3>
  
                 <div
                   class="
@@ -781,10 +778,10 @@ import { LoggerService } from '../../../../core/services/logger.service';
                     >
                       <div class="flex items-center justify-between gap-2">
                         <div [class]="selectedFrequency() === period.key ? 'text-xs font-semibold text-brand-dark' : 'text-xs text-slate-500'">
-                          {{ period.label }}
+                          {{ period.label | t }}
                         </div>
                         @if (selectedFrequency() === period.key) {
-                          <span class="rounded-full bg-brand px-2 py-0.5 text-[11px] font-semibold text-white">Your pay</span>
+                          <span class="rounded-full bg-brand px-2 py-0.5 text-[11px] font-semibold text-white">{{ 'Your pay' | t }}</span>
                         }
                       </div>
 
@@ -825,7 +822,7 @@ import { LoggerService } from '../../../../core/services/logger.service';
                     text-slate-500
                   "
                 >
-                  Estimated annual amount
+                  {{ 'Estimated annual amount' | t }}
                 </p>
               </div>
  
@@ -845,7 +842,7 @@ import { LoggerService } from '../../../../core/services/logger.service';
                     p-4
                   "
                 >
-                  <div class="text-xs text-slate-500">Gross Income</div>
+                  <div class="text-xs text-slate-500">{{ 'Gross Income' | t }}</div>
  
                   <div class="mt-1 text-lg font-semibold">
                     {{ calculation.grossIncome | currency }}
@@ -859,7 +856,7 @@ import { LoggerService } from '../../../../core/services/logger.service';
                     p-4
                   "
                 >
-                  <div class="text-xs text-slate-500">Total Taxes</div>
+                  <div class="text-xs text-slate-500">{{ 'Total Taxes' | t }}</div>
  
                   <div class="mt-1 text-lg font-semibold">
                     {{ calculation.totalTaxes | currency }}
@@ -873,7 +870,7 @@ import { LoggerService } from '../../../../core/services/logger.service';
                     p-4
                   "
                 >
-                  <div class="text-xs text-slate-500">Deductions</div>
+                  <div class="text-xs text-slate-500">{{ 'Deductions' | t }}</div>
  
                   <div class="mt-1 text-lg font-semibold">
                     {{ calculation.totalDeductions | currency }}
@@ -887,7 +884,7 @@ import { LoggerService } from '../../../../core/services/logger.service';
                     p-4
                   "
                 >
-                  <div class="text-xs text-slate-500">Effective Tax Rate</div>
+                  <div class="text-xs text-slate-500">{{ 'Effective Tax Rate' | t }}</div>
  
                   <div class="mt-1 text-lg font-semibold">
                     {{ calculation.effectiveTaxRate | percent: '1.1-1' }}
@@ -897,11 +894,11 @@ import { LoggerService } from '../../../../core/services/logger.service';
  
               <!-- Tax Breakdown -->
               <div class="mt-7 border-t pt-5">
-                <h3 class="mb-4 text-lg font-semibold">Tax Breakdown</h3>
+                <h3 class="mb-4 text-lg font-semibold">{{ 'Tax Breakdown' | t }}</h3>
  
                 <div class="space-y-3">
                   <div class="flex justify-between">
-                    <span> Federal income tax </span>
+                    <span> {{ 'Federal income tax' | t }} </span>
  
                     <span class="font-medium">
                       {{ calculation.federalIncomeTax | currency }}
@@ -909,7 +906,7 @@ import { LoggerService } from '../../../../core/services/logger.service';
                   </div>
  
                   <div class="flex justify-between">
-                    <span> Social Security </span>
+                    <span> {{ 'Social Security' | t }} </span>
  
                     <span class="font-medium">
                       {{ calculation.socialSecurityTax | currency }}
@@ -917,7 +914,7 @@ import { LoggerService } from '../../../../core/services/logger.service';
                   </div>
  
                   <div class="flex justify-between">
-                    <span> Medicare </span>
+                    <span> {{ 'Medicare' | t }} </span>
  
                     <span class="font-medium">
                       {{ calculation.medicareTax | currency }}
@@ -925,7 +922,7 @@ import { LoggerService } from '../../../../core/services/logger.service';
                   </div>
  
                   <div class="flex justify-between">
-                    <span> Self-employment tax </span>
+                    <span> {{ 'Self-employment tax' | t }} </span>
  
                     <span class="font-medium">
                       {{ calculation.selfEmploymentTax | currency }}
@@ -933,7 +930,7 @@ import { LoggerService } from '../../../../core/services/logger.service';
                   </div>
  
                   <div class="flex justify-between">
-                    <span> State tax </span>
+                    <span> {{ 'State tax' | t }} </span>
  
                     <span class="font-medium">
                       {{ calculation.stateTax | currency }}
@@ -941,7 +938,7 @@ import { LoggerService } from '../../../../core/services/logger.service';
                   </div>
  
                   <div class="flex justify-between">
-                    <span> Local tax </span>
+                    <span> {{ 'Local tax' | t }} </span>
  
                     <span class="font-medium">
                       {{ calculation.localTax | currency }}
@@ -960,8 +957,7 @@ import { LoggerService } from '../../../../core/services/logger.service';
                   text-amber-800
                 "
               >
-                This is an estimate. Actual taxes and take-home pay can vary based on applicable
-                federal, state, local, payroll, deduction, and individual tax rules.
+                {{ 'This is an estimate. Actual taxes and take-home pay can vary based on applicable federal, state, local, payroll, deduction, and individual tax rules.' | t }}
               </div>
             </div>
           </mat-card>

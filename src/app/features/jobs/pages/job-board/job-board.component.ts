@@ -61,7 +61,7 @@ const EMPTY: BoardFilters = { q: '', location: '', category: '', type: '', arran
       <header class="bg-gradient-to-r from-brand via-brand-via to-brand-end text-white">
         <div class="mx-auto max-w-6xl px-4 py-2 sm:px-6 lg:px-8">
           <!-- The universal header shows the page name ("Job board"). -->
-          <h1 class="sr-only">Job board</h1>
+          <h1 class="sr-only">{{ 'Job board' | t }}</h1>
 
           <form
             class="flex flex-col overflow-hidden rounded-xl bg-white text-gray-900 shadow-sm sm:flex-row sm:items-center"
@@ -76,13 +76,13 @@ const EMPTY: BoardFilters = { q: '', location: '', category: '', type: '', arran
               [class.hidden]="!searchOpen()"
             >
               <mat-icon class="shrink-0 text-gray-400" aria-hidden="true">search</mat-icon>
-              <span class="sr-only">Keywords</span>
+              <span class="sr-only">{{ 'Keywords' | t }}</span>
               <input
                 #keywords
                 type="search"
                 [value]="filters().q"
                 (input)="type('q', $any($event.target).value)"
-                placeholder="Job title, skill or employer"
+                [placeholder]="'Job title, skill or employer' | t"
                 class="h-9 w-full min-w-0 appearance-none border-0 bg-transparent p-0 text-sm shadow-none !outline-none placeholder:text-gray-500 focus:border-0 focus:shadow-none focus:ring-0 focus-visible:!outline-none"
               />
             </label>
@@ -94,12 +94,12 @@ const EMPTY: BoardFilters = { q: '', location: '', category: '', type: '', arran
             <div class="flex min-w-0 flex-1 items-center">
             <label class="flex min-w-0 flex-1 items-center gap-2 px-3 transition-colors focus-within:bg-brand/5">
               <mat-icon class="shrink-0 text-gray-400" aria-hidden="true">place</mat-icon>
-              <span class="sr-only">Location</span>
+              <span class="sr-only">{{ 'Location' | t }}</span>
               <input
                 type="search"
                 [value]="filters().location"
                 (input)="type('location', $any($event.target).value)"
-                placeholder="City or state"
+                [placeholder]="'City or state' | t"
                 class="h-9 w-full min-w-0 appearance-none border-0 bg-transparent p-0 text-sm shadow-none !outline-none placeholder:text-gray-500 focus:border-0 focus:shadow-none focus:ring-0 focus-visible:!outline-none"
               />
             </label>
@@ -111,7 +111,7 @@ const EMPTY: BoardFilters = { q: '', location: '', category: '', type: '', arran
               [class]="searchOpen() ? 'bg-brand/10 text-brand' : 'text-gray-500 hover:bg-gray-100'"
               [attr.aria-expanded]="searchOpen()"
               aria-controls="job-keywords"
-              [attr.aria-label]="searchOpen() ? 'Hide keyword search' : 'Search by keyword'"
+              [attr.aria-label]="(searchOpen() ? 'Hide keyword search' : 'Search by keyword') | t"
             >
               <mat-icon aria-hidden="true">{{ searchOpen() && !filters().q ? 'search_off' : 'search' }}</mat-icon>
             </button>
@@ -123,35 +123,35 @@ const EMPTY: BoardFilters = { q: '', location: '', category: '', type: '', arran
       <!-- Filters -->
       <div class="border-b border-gray-200 bg-white">
         <div class="mx-auto flex max-w-6xl flex-wrap items-center gap-2 px-4 py-0.5 sm:px-6 lg:px-8">
-          <label class="sr-only" for="job-arrangement">Work arrangement</label>
+          <label class="sr-only" for="job-arrangement">{{ 'Work arrangement' | t }}</label>
           <select
             id="job-arrangement"
             (change)="set('arrangement', $any($event.target).value)"
             [class]="chip(filters().arrangement)"
           >
-            <option value="" [selected]="!filters().arrangement">Any arrangement</option>
+            <option value="" [selected]="!filters().arrangement">{{ 'Any arrangement' | t }}</option>
             @for (option of arrangements; track option.value) {
-              <option [value]="option.value" [selected]="filters().arrangement === option.value">{{ option.label }}</option>
+              <option [value]="option.value" [selected]="filters().arrangement === option.value">{{ option.label | t }}</option>
             }
           </select>
-          <label class="sr-only" for="job-type">Job type</label>
+          <label class="sr-only" for="job-type">{{ 'Job type' | t }}</label>
           <select
             id="job-type"
             (change)="set('type', $any($event.target).value)"
             [class]="chip(filters().type)"
           >
-            <option value="" [selected]="!filters().type">Any job type</option>
+            <option value="" [selected]="!filters().type">{{ 'Any job type' | t }}</option>
             @for (option of employmentTypes; track option.value) {
-              <option [value]="option.value" [selected]="filters().type === option.value">{{ option.label }}</option>
+              <option [value]="option.value" [selected]="filters().type === option.value">{{ option.label | t }}</option>
             }
           </select>
-          <label class="sr-only" for="job-category">Category</label>
+          <label class="sr-only" for="job-category">{{ 'Category' | t }}</label>
           <select
             id="job-category"
             (change)="set('category', $any($event.target).value)"
             [class]="chip(filters().category)"
           >
-            <option value="" [selected]="!filters().category">Any category</option>
+            <option value="" [selected]="!filters().category">{{ 'Any category' | t }}</option>
             @for (category of store.categories(); track category) {
               <option [value]="category" [selected]="filters().category === category">{{ category }}</option>
             }
@@ -163,7 +163,7 @@ const EMPTY: BoardFilters = { q: '', location: '', category: '', type: '', arran
               class="inline-flex h-8 items-center gap-1 rounded-full px-2.5 text-sm font-medium text-gray-600 hover:bg-gray-100 hover:text-gray-900"
             >
               <mat-icon class="!h-4 !w-4 !text-base" aria-hidden="true">close</mat-icon>
-              Clear all
+              {{ 'Clear all' | t }}
             </button>
           }
           <a
@@ -171,7 +171,7 @@ const EMPTY: BoardFilters = { q: '', location: '', category: '', type: '', arran
             class="ml-auto inline-flex h-8 items-center gap-1 rounded-full px-2.5 text-sm font-medium text-brand hover:bg-brand/10"
           >
             <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">bookmark_border</mat-icon>
-            Saved jobs and alerts
+            {{ 'Saved jobs and alerts' | t }}
           </a>
         </div>
       </div>
@@ -179,45 +179,45 @@ const EMPTY: BoardFilters = { q: '', location: '', category: '', type: '', arran
 
       <div class="mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:px-8">
         @if (store.loading() && !store.jobs().length) {
-          <p class="py-16 text-center text-sm text-gray-500">Loading jobs…</p>
+          <p class="py-16 text-center text-sm text-gray-500">{{ 'Loading jobs…' | t }}</p>
         } @else if (store.error()) {
           <div class="rounded-xl border border-red-200 bg-white p-6 text-center text-sm text-red-700">
             {{ store.error() }}
-            <button type="button" (click)="reload()" class="ml-2 font-semibold underline">Try again</button>
+            <button type="button" (click)="reload()" class="ml-2 font-semibold underline">{{ 'Try again' | t }}</button>
           </div>
         } @else {
           <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
             <p class="text-sm text-gray-600" aria-live="polite">
               <strong class="text-navy">{{ results().length }}</strong>
-              {{ results().length === 1 ? 'job' : 'jobs' }}{{ anyFilter() ? ' match your search' : ' open now' }}
+              {{ (results().length === 1 ? 'job' : 'jobs') | t }}{{ (anyFilter() ? ' match your search' : ' open now') | t }}
               @if (anyFilter()) {
-                · <a routerLink="/jobs/my" class="font-medium text-brand hover:underline">Set a job alert</a>
+                · <a routerLink="/jobs/my" class="font-medium text-brand hover:underline">{{ 'Set a job alert' | t }}</a>
               }
             </p>
             <!-- List or card view, remembered on this device. Computers only:
                  phones and tablets choose it in the bottom bar's ⋯ menu. -->
-            <div class="hidden rounded-lg border border-gray-300 bg-white p-0.5 lg:inline-flex" role="group" aria-label="View">
+            <div class="hidden rounded-lg border border-gray-300 bg-white p-0.5 lg:inline-flex" role="group" [attr.aria-label]="'View' | t">
               <button
                 type="button"
                 (click)="setView('list')"
                 [attr.aria-pressed]="view() === 'list'"
-                title="List"
+                [title]="'List' | t"
                 class="inline-flex h-8 w-8 items-center justify-center rounded-md transition"
                 [class]="view() === 'list' ? 'bg-brand text-white' : 'text-gray-600 hover:bg-gray-100'"
               >
                 <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">view_list</mat-icon>
-                <span class="sr-only">List</span>
+                <span class="sr-only">{{ 'List' | t }}</span>
               </button>
               <button
                 type="button"
                 (click)="setView('cards')"
                 [attr.aria-pressed]="view() === 'cards'"
-                title="Cards"
+                [title]="'Cards' | t"
                 class="inline-flex h-8 w-8 items-center justify-center rounded-md transition"
                 [class]="view() === 'cards' ? 'bg-brand text-white' : 'text-gray-600 hover:bg-gray-100'"
               >
                 <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">grid_view</mat-icon>
-                <span class="sr-only">Cards</span>
+                <span class="sr-only">{{ 'Cards' | t }}</span>
               </button>
             </div>
           </div>
@@ -235,14 +235,14 @@ const EMPTY: BoardFilters = { q: '', location: '', category: '', type: '', arran
             </section>
           } @else if (!results().length) {
             <section class="rounded-xl border border-gray-200 bg-white p-8 text-center shadow-sm">
-              <h2 class="text-base font-bold text-navy">No jobs match yet</h2>
-              <p class="mt-1 text-sm text-gray-600">Try fewer words or another location, or set a job alert to hear when one is posted.</p>
+              <h2 class="text-base font-bold text-navy">{{ 'No jobs match yet' | t }}</h2>
+              <p class="mt-1 text-sm text-gray-600">{{ 'Try fewer words or another location, or set a job alert to hear when one is posted.' | t }}</p>
               <div class="mt-4 flex justify-center gap-2">
                 <button type="button" (click)="clear()" class="h-10 rounded-lg border border-gray-300 px-4 text-sm font-semibold text-gray-700 hover:border-brand">
-                  Clear search
+                  {{ 'Clear search' | t }}
                 </button>
                 <a routerLink="/jobs/my" class="inline-flex h-10 items-center rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark">
-                  Set a job alert
+                  {{ 'Set a job alert' | t }}
                 </a>
               </div>
             </section>
@@ -257,17 +257,17 @@ const EMPTY: BoardFilters = { q: '', location: '', category: '', type: '', arran
                       <span class="flex min-w-0 items-center gap-1.5">
                         <span class="truncate text-sm font-semibold text-navy sm:text-[15px]">{{ job.title }}</span>
                         @if (job.featured) {
-                          <span class="shrink-0 rounded-full bg-brand/10 px-1.5 py-px text-[11px] font-semibold text-brand">Featured</span>
+                          <span class="shrink-0 rounded-full bg-brand/10 px-1.5 py-px text-[11px] font-semibold text-brand">{{ 'Featured' | t }}</span>
                         }
                         @if (isNew(job)) {
-                          <span class="shrink-0 rounded-full bg-amber-100 px-1.5 py-px text-[11px] font-semibold text-amber-800">New</span>
+                          <span class="shrink-0 rounded-full bg-amber-100 px-1.5 py-px text-[11px] font-semibold text-amber-800">{{ 'New' | t }}</span>
                         }
                       </span>
                       <span class="mt-0.5 flex flex-wrap items-center gap-x-1 text-xs text-gray-600 sm:text-[13px]">
                         @if (job.organizationName) { <span [zbFilterValue]="{ field: 'company', fieldLabel: 'Company', value: job.organizationName }">{{ job.organizationName }}</span> · }
                         @if (place(job)) { <span [zbFilterValue]="{ field: 'place', fieldLabel: 'Location', value: place(job) }">{{ place(job) }}</span> · }
-                        <span [zbFilterValue]="{ field: 'arrangement', fieldLabel: 'Work arrangement', value: job.workArrangement, valueLabel: arrangement(job) }">{{ arrangement(job) }}</span> ·
-                        <span [zbFilterValue]="{ field: 'employment', fieldLabel: 'Employment type', value: job.employmentType, valueLabel: employment(job) }">{{ employment(job) }}</span>
+                        <span [zbFilterValue]="{ field: 'arrangement', fieldLabel: 'Work arrangement', value: job.workArrangement, valueLabel: arrangement(job) }">{{ arrangement(job) | t }}</span> ·
+                        <span [zbFilterValue]="{ field: 'employment', fieldLabel: 'Employment type', value: job.employmentType, valueLabel: employment(job) }">{{ employment(job) | t }}</span>
                         @if (pay(job)) {
                           · <span class="font-medium text-gray-700">{{ pay(job) }}</span>
                         }
@@ -278,7 +278,7 @@ const EMPTY: BoardFilters = { q: '', location: '', category: '', type: '', arran
                     <a
                       [routerLink]="['/jobs', job.id]"
                       class="hidden h-9 w-9 shrink-0 items-center justify-center rounded-lg text-gray-400 hover:bg-gray-100 hover:text-brand sm:inline-flex"
-                      [attr.aria-label]="'View ' + job.title"
+                      [attr.aria-label]="'View {0}' | t: [job.title]"
                     >
                       <mat-icon aria-hidden="true">chevron_right</mat-icon>
                     </a>
@@ -293,13 +293,13 @@ const EMPTY: BoardFilters = { q: '', location: '', category: '', type: '', arran
                     <article class="flex h-full flex-col rounded-xl border border-gray-200 bg-white p-3.5 shadow-sm transition hover:border-[#7ED6D1] hover:shadow-md">
                       <div class="flex flex-wrap items-center gap-1">
                         @if (job.featured) {
-                          <span class="rounded-full bg-brand/10 px-1.5 py-px text-[11px] font-semibold text-brand">Featured</span>
+                          <span class="rounded-full bg-brand/10 px-1.5 py-px text-[11px] font-semibold text-brand">{{ 'Featured' | t }}</span>
                         }
                         @if (isNew(job)) {
-                          <span class="rounded-full bg-amber-100 px-1.5 py-px text-[11px] font-semibold text-amber-800">New</span>
+                          <span class="rounded-full bg-amber-100 px-1.5 py-px text-[11px] font-semibold text-amber-800">{{ 'New' | t }}</span>
                         }
-                        <span class="rounded-full bg-gray-100 px-1.5 py-px text-[11px] font-medium text-gray-600" [zbFilterValue]="{ field: 'arrangement', fieldLabel: 'Work arrangement', value: job.workArrangement, valueLabel: arrangement(job) }">{{ arrangement(job) }}</span>
-                        <span class="rounded-full bg-gray-100 px-1.5 py-px text-[11px] font-medium text-gray-600" [zbFilterValue]="{ field: 'employment', fieldLabel: 'Employment type', value: job.employmentType, valueLabel: employment(job) }">{{ employment(job) }}</span>
+                        <span class="rounded-full bg-gray-100 px-1.5 py-px text-[11px] font-medium text-gray-600" [zbFilterValue]="{ field: 'arrangement', fieldLabel: 'Work arrangement', value: job.workArrangement, valueLabel: arrangement(job) }">{{ arrangement(job) | t }}</span>
+                        <span class="rounded-full bg-gray-100 px-1.5 py-px text-[11px] font-medium text-gray-600" [zbFilterValue]="{ field: 'employment', fieldLabel: 'Employment type', value: job.employmentType, valueLabel: employment(job) }">{{ employment(job) | t }}</span>
                       </div>
                       <h2 class="mt-1.5 line-clamp-2 text-[15px] font-bold leading-snug text-navy">
                         <a [routerLink]="['/jobs', job.id]" class="hover:text-brand">{{ job.title }}</a>
@@ -319,7 +319,7 @@ const EMPTY: BoardFilters = { q: '', location: '', category: '', type: '', arran
                           [routerLink]="['/jobs', job.id]"
                           class="inline-flex h-9 items-center rounded-lg bg-brand px-3 text-sm font-semibold text-white hover:bg-brand-dark"
                         >
-                          View
+                          {{ 'View' | t }}
                         </a>
                       </div>
                     </article>
@@ -335,14 +335,14 @@ const EMPTY: BoardFilters = { q: '', location: '', category: '', type: '', arran
                   (click)="showMore()"
                   class="h-10 rounded-lg border border-gray-300 bg-white px-5 text-sm font-semibold text-gray-700 hover:border-brand hover:text-brand"
                 >
-                  Show more ({{ results().length - shown().length }} left)
+                  {{ 'Show more ({0} left)' | t: [results().length - shown().length] }}
                 </button>
               </div>
             }
           }
         }
         <p class="mt-8 text-center text-xs text-gray-500">
-          Free to use. Jobs are gathered from employers and job sites by the Zebron team; Apply opens the employer's own site.
+          {{ 'Free to use. Jobs are gathered from employers and job sites by the Zebron team; Apply opens the employer\\'s own site.' | t }}
         </p>
       </div>
     </main>

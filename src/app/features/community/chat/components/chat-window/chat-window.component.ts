@@ -60,6 +60,7 @@ import {
   ForwardMessageDialogComponent,
   ForwardMessageDialogData,
 } from '../forward-message-dialog/forward-message-dialog.component';
+import { TranslatePipe } from '../../../../../core/i18n/translate.pipe';
 @Component({
   selector: 'app-chat-window',
   standalone: true,
@@ -69,7 +70,7 @@ import {
     MessageTextComponent,
     MatButtonModule,
     MatIconModule,
-    MatMenuModule, MatFormFieldModule, MatInputModule],
+    MatMenuModule, MatFormFieldModule, MatInputModule, TranslatePipe],
   changeDetection:
     ChangeDetectionStrategy.OnPush,
 
@@ -92,13 +93,13 @@ import {
           <h2
             class="text-xl font-semibold text-gray-900"
           >
-            Select a conversation
+            {{ 'Select a conversation' | t }}
           </h2>
 
           <p
             class="mt-2 text-sm text-gray-600"
           >
-            Choose a conversation from the list to start chatting.
+            {{ 'Choose a conversation from the list to start chatting.' | t }}
           </p>
         </div>
       </section>
@@ -124,8 +125,8 @@ import {
             type="button"
             class="relative z-50 shrink-0 md:hidden"
             [matMenuTriggerFor]="conversationMenu"
-            aria-label="Open conversations"
-            title="Open conversations"
+            [attr.aria-label]="'Open conversations' | t"
+            [title]="'Open conversations' | t"
           >
             <mat-icon>
               menu
@@ -139,9 +140,8 @@ import {
               <img loading="lazy" decoding="async"
                 [src]="otherParticipant()?.photoUrl"
                 [alt]="
-                  otherParticipant()?.displayName ||
-                  'Community member'
-                "
+                  (otherParticipant()?.displayName ||
+                  'Community member') | t"
                 class="h-full w-full object-cover"
               />
             } @else {
@@ -155,24 +155,22 @@ import {
             <h2
               class="truncate text-sm font-semibold text-gray-900"
             >
-              {{
-                otherParticipant()?.displayName ||
-                  'Zebron Community Member'
-              }}
+              {{ (otherParticipant()?.displayName ||
+                  'Zebron Community Member') | t }}
             </h2>
 
             <p
               class="truncate text-xs text-gray-600"
             >
-              Private conversation
+              {{ 'Private conversation' | t }}
             </p>
           </div>
 
           <button
             mat-icon-button
             type="button"
-            aria-label="Start voice call"
-            title="Start voice call"
+            [attr.aria-label]="'Start voice call' | t"
+            [title]="'Start voice call' | t"
             [disabled]="callService.state() !== 'idle' || !otherParticipant()?.userId"
             class="shrink-0 !text-gray-700 hover:!bg-gray-100"
             (click)="startVoiceCall()"
@@ -183,8 +181,8 @@ import {
           <button
   mat-icon-button
   type="button"
-  aria-label="Start video call"
-  title="Start video call"
+  [attr.aria-label]="'Start video call' | t"
+  [title]="'Start video call' | t"
   [disabled]="
     callService.state() !== 'idle' ||
     !otherParticipant()?.userId
@@ -199,8 +197,8 @@ import {
           <button
             mat-icon-button
             type="button"
-            aria-label="More options"
-            title="More options"
+            [attr.aria-label]="'More options' | t"
+            [title]="'More options' | t"
             class="shrink-0 !text-gray-700 hover:!bg-gray-100"
             [matMenuTriggerFor]="chatOptionsMenu"
           >
@@ -211,17 +209,17 @@ import {
               <button mat-menu-item type="button" (click)="toggleBlock(otherId, otherParticipant()?.displayName ?? 'this person')">
                 <mat-icon [class.text-rose-600]="!privacy.isBlocked(otherId)">{{ privacy.isBlocked(otherId) ? 'lock_open' : 'block' }}</mat-icon>
                 <span [class.text-rose-700]="!privacy.isBlocked(otherId)">
-                  {{ privacy.isBlocked(otherId) ? 'Unblock' : 'Block' }} {{ otherParticipant()?.displayName || 'this person' }}
+                  {{ (privacy.isBlocked(otherId) ? 'Unblock' : 'Block') | t }} {{ (otherParticipant()?.displayName || 'this person') | t }}
                 </span>
               </button>
             }
             <button mat-menu-item type="button" (click)="openMessageSettings()">
               <mat-icon>settings</mat-icon>
-              <span>Message settings</span>
+              <span>{{ 'Message settings' | t }}</span>
             </button>
             <button mat-menu-item type="button" (click)="startNewChat()">
               <mat-icon>edit_square</mat-icon>
-              <span>New message</span>
+              <span>{{ 'New message' | t }}</span>
             </button>
           </mat-menu>
         </header>
@@ -238,7 +236,7 @@ import {
                 </span>
               }
               <span class="min-w-0">
-                <span class="block text-[11px] font-semibold uppercase tracking-wide text-slate-500">About this item</span>
+                <span class="block text-[11px] font-semibold uppercase tracking-wide text-slate-500">{{ 'About this item' | t }}</span>
                 <span class="block truncate text-sm font-semibold text-slate-900">{{ item.title }}</span>
                 @if (itemPrice(item); as price) {
                   <span class="block text-xs text-brand">{{ price }}</span>
@@ -248,18 +246,18 @@ import {
             @if (itemState() === 'sold') {
               <span class="flex shrink-0 items-center gap-1 rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-800" data-testid="chat-item-sold">
                 <mat-icon class="!h-4 !w-4 !text-[16px]" aria-hidden="true">check_circle</mat-icon>
-                Sold
+                {{ 'Sold' | t }}
               </span>
             } @else if (itemState() === 'gone') {
-              <span class="shrink-0 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">No longer available</span>
+              <span class="shrink-0 rounded-full bg-slate-100 px-3 py-1 text-xs font-semibold text-slate-600">{{ 'No longer available' | t }}</span>
             } @else if (itemState() === 'loading') {
               <!-- Nothing to press until the item's state is known. -->
             } @else if (isCurrentUser(item.sellerId)) {
               <button mat-stroked-button type="button" class="!shrink-0 !rounded-full !text-xs" [disabled]="markingSold()" (click)="markItemSold(item)">
-                Mark as sold
+                {{ 'Mark as sold' | t }}
               </button>
             } @else {
-              <a mat-stroked-button [routerLink]="['/market', item.id]" class="!shrink-0 !rounded-full !text-xs">View item</a>
+              <a mat-stroked-button [routerLink]="['/market', item.id]" class="!shrink-0 !rounded-full !text-xs">{{ 'View item' | t }}</a>
             }
           </div>
         }
@@ -286,7 +284,7 @@ import {
             <span
               class="text-sm font-semibold text-gray-900"
             >
-              Chats
+              {{ 'Chats' | t }}
             </span>
           </div>
 
@@ -304,7 +302,7 @@ import {
               <p
                 class="mt-2 text-xs text-gray-600"
               >
-                No conversations yet
+                {{ 'No conversations yet' | t }}
               </p>
             </div>
           } @else {
@@ -344,10 +342,9 @@ import {
                             ?.photoUrl
                         "
                         [alt]="
-                          getParticipant(conversation)
+                          (getParticipant(conversation)
                             ?.displayName ||
-                          'Community member'
-                        "
+                          'Community member') | t"
                         class="h-full w-full object-cover"
                       />
                     } @else {
@@ -380,11 +377,9 @@ import {
                           getUnreadCount(conversation) === 0
                         "
                       >
-                        {{
-                          getParticipant(conversation)
+                        {{ (getParticipant(conversation)
                             ?.displayName ||
-                          'Community Member'
-                        }}
+                          'Community Member') | t }}
                       </span>
 
                       @if (
@@ -455,7 +450,7 @@ import {
                 <p
                   class="mt-2 text-sm text-gray-600"
                 >
-                  Loading messages...
+                  {{ 'Loading messages...' | t }}
                 </p>
               </div>
             </div>
@@ -477,7 +472,7 @@ import {
                 <p
                   class="mt-3 text-sm font-medium text-gray-900"
                 >
-                  Unable to load messages
+                  {{ 'Unable to load messages' | t }}
                 </p>
 
                 <p
@@ -507,13 +502,13 @@ import {
                 <p
                   class="mt-3 text-sm font-medium text-gray-900"
                 >
-                  No messages yet
+                  {{ 'No messages yet' | t }}
                 </p>
 
                 <p
                   class="mt-1 text-xs text-gray-600"
                 >
-                  Send the first message to start the conversation.
+                  {{ 'Send the first message to start the conversation.' | t }}
                 </p>
               </div>
             </div>
@@ -553,7 +548,7 @@ import {
                     [matMenuTriggerFor]="messageMenu"
                     [matMenuTriggerData]="{ message: message }"
                     #messageMenuTrigger="matMenuTrigger"
-                    aria-label="Message options"
+                    [attr.aria-label]="'Message options' | t"
                   >
                     <mat-icon class="!h-5 !w-5 !text-[20px]">more_vert</mat-icon>
                   </button>
@@ -596,14 +591,14 @@ import {
                     @if (message.status === 'deleted') {
                       <p class="flex items-center gap-1 !text-[14px] !leading-5 italic opacity-80">
                         <mat-icon class="!h-4 !w-4 !text-[16px]" aria-hidden="true">block</mat-icon>
-                        {{ isCurrentUser(message.senderId) ? 'You deleted this message' : 'This message was deleted' }}
+                        {{ (isCurrentUser(message.senderId) ? 'You deleted this message' : 'This message was deleted') | t }}
                       </p>
                     }
 
                     @if (message.forwarded && message.status !== 'deleted') {
                       <p class="mb-0.5 flex items-center gap-1 text-[11px] italic opacity-75">
                         <mat-icon class="!h-3.5 !w-3.5 !text-[14px]" aria-hidden="true">shortcut</mat-icon>
-                        Forwarded
+                        {{ 'Forwarded' | t }}
                       </p>
                     }
 
@@ -628,8 +623,7 @@ import {
                             type="button"
                             class="block max-w-full overflow-hidden rounded-xl"
                             [attr.aria-label]="
-                              'Open image ' +
-                              message.attachment.name
+                              'Open image {0}' | t: [message.attachment.name]
                             "
                             (click)="
                               openAttachment(
@@ -664,7 +658,7 @@ import {
                               message.attachment.url
                             "
                           >
-                            Your browser does not support video playback.
+                            {{ 'Your browser does not support video playback.' | t }}
                           </video>
                         }
 
@@ -703,7 +697,7 @@ import {
                                 message.attachment.url
                               "
                             >
-                              Your browser does not support audio playback.
+                              {{ 'Your browser does not support audio playback.' | t }}
                             </audio>
                           </div>
                         }
@@ -766,7 +760,7 @@ import {
                       <a
                         [routerLink]="['/market', message.item.id]"
                         class="mb-1.5 flex max-w-[260px] items-center gap-2 rounded-lg bg-white/90 p-1.5 text-slate-900 no-underline ring-1 ring-black/10 hover:bg-white"
-                        [attr.aria-label]="'Market item: ' + message.item.title"
+                        [attr.aria-label]="'Market item: {0}' | t: [message.item.title]"
                       >
                         @if (message.item.photoUrl) {
                           <img [src]="message.item.photoUrl" alt="" loading="lazy" class="h-12 w-12 shrink-0 rounded-md object-cover" />
@@ -780,7 +774,7 @@ import {
                           @if (itemPrice(message.item); as price) {
                             <span class="block text-xs text-brand">{{ price }}</span>
                           }
-                          <span class="block text-[11px] text-slate-500">Market · View item</span>
+                          <span class="block text-[11px] text-slate-500">{{ 'Market · View item' | t }}</span>
                         </span>
                       </a>
                     }
@@ -899,7 +893,7 @@ import {
               @if (message.content) {
                 <button mat-menu-item type="button" (click)="copyMessage(message)">
                   <mat-icon>content_copy</mat-icon>
-                  <span>Copy text</span>
+                  <span>{{ 'Copy text' | t }}</span>
                 </button>
                 @if (hasWords(message.content)) {
                   @if (translations.of(message)?.state === 'done') {
@@ -917,17 +911,17 @@ import {
               }
               <button mat-menu-item type="button" (click)="forwardMessage(message)">
                 <mat-icon>shortcut</mat-icon>
-                <span>Forward</span>
+                <span>{{ 'Forward' | t }}</span>
               </button>
             }
             <button mat-menu-item type="button" (click)="deleteMessage(message, false)">
               <mat-icon>delete_outline</mat-icon>
-              <span>Delete for me</span>
+              <span>{{ 'Delete for me' | t }}</span>
             </button>
             @if (isCurrentUser(message.senderId) && message.status !== 'deleted') {
               <button mat-menu-item type="button" class="!text-red-700" (click)="deleteMessage(message, true)">
                 <mat-icon class="!text-red-700">delete_forever</mat-icon>
-                <span>Delete for everyone</span>
+                <span>{{ 'Delete for everyone' | t }}</span>
               </button>
             }
           </ng-template>
@@ -945,8 +939,8 @@ import {
           @if (draftItem(); as item) {
             <div class="mx-auto mb-2 flex max-w-3xl items-center gap-2 rounded-lg bg-white px-2 py-1.5 text-xs text-slate-700 ring-1 ring-brand/20">
               <mat-icon class="!h-4 !w-4 !text-[16px] text-brand" aria-hidden="true">storefront</mat-icon>
-              <span class="min-w-0 flex-1 truncate">About: <strong>{{ item.title }}</strong></span>
-              <button type="button" class="flex h-6 w-6 items-center justify-center rounded-full hover:bg-slate-100" aria-label="Don't attach the item" (click)="draftItem.set(null)">
+              <span class="min-w-0 flex-1 truncate">{{ 'About:' | t }} <strong>{{ item.title }}</strong></span>
+              <button type="button" class="flex h-6 w-6 items-center justify-center rounded-full hover:bg-slate-100" [attr.aria-label]="'Don\\'t attach the item' | t" (click)="draftItem.set(null)">
                 <mat-icon class="!h-4 !w-4 !text-[16px]" aria-hidden="true">close</mat-icon>
               </button>
             </div>
@@ -977,7 +971,7 @@ import {
                 class="mb-1 flex items-center justify-between text-xs text-gray-600"
               >
                 <span>
-                  Uploading attachment...
+                  {{ 'Uploading attachment...' | t }}
                 </span>
 
                 <span>
@@ -1106,7 +1100,7 @@ import {
                       mat-icon-button
                       type="button"
                       class="!absolute right-0.5 top-0.5 !h-7 !w-7 !bg-black/60 !text-white"
-                      aria-label="Remove attachment"
+                      [attr.aria-label]="'Remove attachment' | t"
                       [disabled]="
                         store.isBusy()
                       "
@@ -1151,14 +1145,14 @@ import {
                   <span
                     class="text-xs font-semibold text-gray-700"
                   >
-                    Emojis
+                    {{ 'Emojis' | t }}
                   </span>
 
                   <button
                     mat-icon-button
                     type="button"
                     class="!h-7 !w-7"
-                    aria-label="Close emoji picker"
+                    [attr.aria-label]="'Close emoji picker' | t"
                     (click)="
                       closeEmojiPicker()
                     "
@@ -1172,7 +1166,7 @@ import {
                 </div>
 
                 <!-- Formatting, for phones too: marks go around the selected words. -->
-                <div class="flex items-center gap-1 border-b border-gray-200 px-2 py-1" role="group" aria-label="Text format">
+                <div class="flex items-center gap-1 border-b border-gray-200 px-2 py-1" role="group" [attr.aria-label]="'Text format' | t">
                   @for (format of formats; track format.mark) {
                     <button
                       type="button"
@@ -1185,7 +1179,7 @@ import {
                       <mat-icon aria-hidden="true">{{ format.icon }}</mat-icon>
                     </button>
                   }
-                  <span class="ml-auto pr-1 text-[11px] text-gray-600">*bold* _italic_</span>
+                  <span class="ml-auto pr-1 text-[11px] text-gray-600">{{ '*bold* _italic_' | t }}</span>
                 </div>
 
                 <div
@@ -1199,7 +1193,7 @@ import {
                       type="button"
                       class="inline-flex h-10 w-10 items-center justify-center rounded-lg text-2xl transition hover:bg-gray-100 active:bg-gray-200"
                       [attr.aria-label]="
-                        'Insert ' + emoji
+                        'Insert {0}' | t: [emoji]
                       "
                       [attr.title]="emoji"
                       (mousedown)="
@@ -1227,7 +1221,7 @@ import {
               <button
                 mat-icon-button
                 type="button"
-                aria-label="Attach file"
+                [attr.aria-label]="'Attach file' | t"
                 [attr.aria-expanded]="
                   showAttachmentMenu()
                 "
@@ -1280,7 +1274,7 @@ import {
                     </mat-icon>
 
                     <span>
-                      Videos
+                      {{ 'Videos' | t }}
                     </span>
                   </button>
 
@@ -1296,7 +1290,7 @@ import {
                     </mat-icon>
 
                     <span>
-                      Files
+                      {{ 'Files' | t }}
                     </span>
                   </button>
                 </div>
@@ -1354,7 +1348,7 @@ import {
             <button
               mat-icon-button
               type="button"
-              aria-label="Add emoji or format text"
+              [attr.aria-label]="'Add emoji or format text' | t"
               [attr.aria-expanded]="
                 showEmojiPicker()
               "
@@ -1386,7 +1380,7 @@ import {
                 name="message"
                 rows="1"
                 maxlength="5000"
-                placeholder="Write a message..."
+                [placeholder]="'Write a message...' | t"
                 [(ngModel)]="messageContent"
                 [disabled]="
                   store.isBusy()
@@ -1421,7 +1415,7 @@ import {
               <button
                 mat-icon-button
                 type="button"
-                aria-label="Record voice note"
+                [attr.aria-label]="'Record voice note' | t"
                 [disabled]="
                   store.isBusy()
                 "
@@ -1454,7 +1448,7 @@ import {
               <button
                 mat-icon-button
                 type="submit"
-                aria-label="Send message"
+                [attr.aria-label]="'Send message' | t"
                 [disabled]="
                   store.isBusy()
                 "

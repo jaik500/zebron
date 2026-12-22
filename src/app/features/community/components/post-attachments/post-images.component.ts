@@ -3,6 +3,7 @@ import { MAT_DIALOG_DATA, MatDialog, MatDialogModule } from '@angular/material/d
 import { MatIconModule } from '@angular/material/icon';
 
 import { CommunityPostImage } from '../../models/community-post.model';
+import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
 /**
  * A post's photos: one large, or a grid of two to four. Selecting a photo
@@ -14,7 +15,7 @@ import { CommunityPostImage } from '../../models/community-post.model';
   selector: 'app-post-images',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [MatIconModule],
+  imports: [MatIconModule, TranslatePipe],
   template: `
     @if (images().length) {
       <div class="grid gap-1 overflow-hidden rounded-xl" [class]="gridClass()">
@@ -23,7 +24,7 @@ import { CommunityPostImage } from '../../models/community-post.model';
             type="button"
             class="group relative block min-w-0 overflow-hidden bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
             [class.row-span-2]="images().length === 3 && index === 0"
-            [attr.aria-label]="image.alt ? 'Open photo: ' + image.alt : 'Open photo ' + (index + 1)"
+            [attr.aria-label]="(image.alt ? 'Open photo: {0}' : 'Open photo {1}') | t: [image.alt, index + 1]"
             (click)="open(index)"
           >
             <img
@@ -74,7 +75,7 @@ export class PostImagesComponent {
   selector: 'app-photo-viewer',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [MatDialogModule, MatIconModule],
+  imports: [MatDialogModule, MatIconModule, TranslatePipe],
   host: { '(keydown.arrowleft)': 'step(-1)', '(keydown.arrowright)': 'step(1)' },
   template: `
     <div class="relative flex flex-col items-center bg-slate-950 p-2 sm:p-3">
@@ -82,7 +83,7 @@ export class PostImagesComponent {
         type="button"
         mat-dialog-close
         class="absolute right-2 top-2 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full bg-black/60 text-white hover:bg-black/80"
-        aria-label="Close"
+        [attr.aria-label]="'Close' | t"
       >
         <mat-icon>close</mat-icon>
       </button>
@@ -92,11 +93,11 @@ export class PostImagesComponent {
       }
       @if (data.images.length > 1) {
         <div class="mt-2 flex items-center gap-3 text-sm text-white">
-          <button type="button" (click)="step(-1)" class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-always-white/10 hover:bg-always-white/20" aria-label="Previous photo">
+          <button type="button" (click)="step(-1)" class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-always-white/10 hover:bg-always-white/20" [attr.aria-label]="'Previous photo' | t">
             <mat-icon>chevron_left</mat-icon>
           </button>
           <span aria-live="polite">{{ index() + 1 }} / {{ data.images.length }}</span>
-          <button type="button" (click)="step(1)" class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-always-white/10 hover:bg-always-white/20" aria-label="Next photo">
+          <button type="button" (click)="step(1)" class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-always-white/10 hover:bg-always-white/20" [attr.aria-label]="'Next photo' | t">
             <mat-icon>chevron_right</mat-icon>
           </button>
         </div>

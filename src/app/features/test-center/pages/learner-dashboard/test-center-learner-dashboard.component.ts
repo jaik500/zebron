@@ -295,11 +295,9 @@ import { downloadCsv } from '../../../../shared/csv-download';
                         </h3>
 
                         <p class="mt-1 text-sm text-slate-500">
-                          {{
-                            assessment.completedAt
+                          {{ (assessment.completedAt
                               ? (assessment.completedAt | date: 'medium')
-                              : 'Date unavailable'
-                          }}
+                              : 'Date unavailable') | t }}
                         </p>
 
                         <p *ngIf="assessment.quizName" class="mt-1 text-xs text-slate-500">
@@ -384,11 +382,9 @@ import { downloadCsv } from '../../../../shared/csv-download';
                       </dt>
 
                       <dd class="mt-1 text-sm font-medium text-slate-800">
-                        {{
-                          dashboard.learner.lastAssessmentAt
+                        {{ (dashboard.learner.lastAssessmentAt
                             ? (dashboard.learner.lastAssessmentAt | date: 'mediumDate')
-                            : 'No assessment recorded'
-                        }}
+                            : 'No assessment recorded') | t }}
                       </dd>
                     </div>
                   </dl>

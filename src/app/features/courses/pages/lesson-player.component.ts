@@ -194,7 +194,7 @@ type ViewBlock =
                   [attr.aria-label]="(bookmarked() ? 'Remove bookmark' : 'Bookmark this lesson') | t"
                   [title]="(bookmarked() ? 'Remove bookmark' : 'Bookmark this lesson') | t"
                 >
-                  <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" [style.color]="bookmarked() ? '#007979' : null" aria-hidden="true">{{ bookmarked() ? 'bookmark' : 'bookmark_border' }}</mat-icon>
+                  <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" [style.color]="bookmarked() ? 'var(--text-color-brand)' : null" aria-hidden="true">{{ bookmarked() ? 'bookmark' : 'bookmark_border' }}</mat-icon>
                   <span class="hidden md:inline">{{ (bookmarked() ? 'Bookmarked' : 'Bookmark') | t }}</span>
                 </button>
                 <button

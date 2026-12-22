@@ -26,7 +26,7 @@ type NetworkTab = 'invitations' | 'sent' | 'connections';
     <div class="min-h-screen bg-canvas pt-16">
       <header class="bg-gradient-to-r from-brand via-brand-via to-brand-end text-white">
         <div class="zb-page flex flex-wrap items-center gap-x-4 gap-y-2 py-2.5">
-          <nav class="flex min-w-0 flex-1 items-center gap-1 text-sm" aria-label="Breadcrumb">
+          <nav class="flex min-w-0 flex-1 items-center gap-1 text-sm" [attr.aria-label]="'Breadcrumb' | t">
             <a routerLink="/community" class="text-white hover:text-white hover:underline">{{ 'RondConnect' | t }}</a>
             <mat-icon aria-hidden="true" class="!h-4 !w-4 shrink-0 !text-base !leading-none text-white/60">chevron_right</mat-icon>
             <h1 class="whitespace-nowrap text-base font-semibold" aria-current="page">{{ 'My network' | t }}</h1>

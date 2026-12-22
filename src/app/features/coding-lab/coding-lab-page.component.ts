@@ -49,7 +49,7 @@ type Selection = { kind: 'project'; id: string } | { kind: 'exercise'; id: strin
               </button>
               <mat-menu #newMenu="matMenu" xPosition="before">
                 @for (language of languages; track language.value) {
-                  <p class="px-4 pb-1 pt-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">{{ language.label }}</p>
+                  <p class="px-4 pb-1 pt-2 text-[11px] font-bold uppercase tracking-wider text-slate-500">{{ language.label | t }}</p>
                   @for (template of templatesFor(language.value); track template.id) {
                     <button mat-menu-item type="button" (click)="newProject(template.name, template.code, template.language)">
                       <mat-icon aria-hidden="true">{{ template.id.endsWith('blank') ? 'note_add' : 'description' }}</mat-icon>
@@ -109,7 +109,7 @@ type Selection = { kind: 'project'; id: string } | { kind: 'exercise'; id: strin
             </div>
             <div class="flex gap-1 border-b border-slate-100 px-3 py-2" role="group" [attr.aria-label]="'Language' | t">
               @for (language of languages; track language.value) {
-                <button type="button" (click)="exerciseLanguage.set(language.value)" [attr.aria-pressed]="exerciseLanguage() === language.value" class="h-7 rounded-md px-2.5 text-xs font-semibold" [class]="exerciseLanguage() === language.value ? 'bg-brand text-white' : 'text-slate-600 hover:bg-slate-100'">{{ language.label }}</button>
+                <button type="button" (click)="exerciseLanguage.set(language.value)" [attr.aria-pressed]="exerciseLanguage() === language.value" class="h-7 rounded-md px-2.5 text-xs font-semibold" [class]="exerciseLanguage() === language.value ? 'bg-brand text-white' : 'text-slate-600 hover:bg-slate-100'">{{ language.label | t }}</button>
               }
             </div>
             <ul class="max-h-80 overflow-y-auto py-1">

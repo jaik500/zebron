@@ -87,7 +87,7 @@ const LETTERS = ['A', 'B', 'C', 'D'];
                     class="h-10 rounded-full border px-4 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
                     [style.background-color]="count() === option ? '#007979' : 'var(--background-color-white)'"
                     [style.color]="count() === option ? '#ffffff' : 'var(--text-color-brand-dark)'"
-                    [style.border-color]="count() === option ? '#007979' : 'var(--border-color-slate-300, #cbd5e1)'"
+                    [style.border-color]="count() === option ? 'var(--color-brand)' : 'var(--border-color-slate-300, #cbd5e1)'"
                     [attr.aria-pressed]="count() === option"
                     (click)="count.set(option)"
                   >

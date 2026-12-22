@@ -141,7 +141,7 @@ import { ContinueOnZebronComponent } from '../components/continue-on-zebron.comp
               @if (translation(); as other) {
                 <a [routerLink]="[context.basePath, other.id]" class="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline" [attr.lang]="other.language">
                   <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-[16px]">translate</mat-icon>
-                  {{ other.language === 'fr' ? 'Lire en français' : 'Read in English' }}
+                  {{ (other.language === 'fr' ? 'Lire en français' : 'Read in English') | t }}
                 </a>
               }
 

@@ -30,6 +30,7 @@ import {
   supportErrorMessage,
   ticketCategoryLabel,
 } from '../support.service';
+import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 
 type Tab = 'new' | 'mine';
 
@@ -57,16 +58,15 @@ interface RecipientOption {
 @Component({
   selector: 'app-support-home',
   standalone: true,
-  imports: [DatePipe, FormsModule, RouterLink, MatButtonModule, MatFormFieldModule, MatIconModule, MatInputModule, MatSelectModule],
+  imports: [DatePipe, FormsModule, RouterLink, MatButtonModule, MatFormFieldModule, MatIconModule, MatInputModule, MatSelectModule, TranslatePipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="min-h-screen bg-gray-50 pt-16">
       <header class="bg-gradient-to-r from-brand via-brand-via to-brand-end">
         <div class="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
-          <h1 class="text-3xl font-bold text-white">How can we help?</h1>
+          <h1 class="text-3xl font-bold text-white">{{ 'How can we help?' | t }}</h1>
           <p class="mt-2 max-w-2xl text-white/85">
-            Report a problem, ask a question or request a service. We'll reply by email, and you can follow
-            your request here.
+            {{ 'Report a problem, ask a question or request a service. We\\'ll reply by email, and you can follow your request here.' | t }}
           </p>
         </div>
       </header>
@@ -77,12 +77,12 @@ interface RecipientOption {
             <button type="button" class="rounded-full border px-4 py-1.5 text-sm font-medium"
               [class]="tab() === 'new' ? 'border-teal-700 bg-teal-50 text-teal-800' : 'border-gray-200 bg-white text-gray-700'"
               (click)="tab.set('new')">
-              New request
+              {{ 'New request' | t }}
             </button>
             <button type="button" class="rounded-full border px-4 py-1.5 text-sm font-medium"
               [class]="tab() === 'mine' ? 'border-teal-700 bg-teal-50 text-teal-800' : 'border-gray-200 bg-white text-gray-700'"
               (click)="openMine()">
-              My tickets
+              {{ 'My tickets' | t }}
               @if (activeCount() > 0) {
                 <span class="ml-1 rounded-full bg-brand px-1.5 text-[11px] font-bold text-white">{{ activeCount() }}</span>
               }
@@ -100,47 +100,44 @@ interface RecipientOption {
             <section class="rounded-xl border border-emerald-200 bg-white p-6 text-center shadow-sm sm:p-8">
               <mat-icon class="!h-12 !w-12 !text-5xl text-emerald-600">task_alt</mat-icon>
               @if (done.organizationName) {
-                <h2 class="mt-3 text-xl font-bold text-gray-900">Sent to {{ done.organizationName }}</h2>
+                <h2 class="mt-3 text-xl font-bold text-gray-900">{{ 'Sent to {0}' | t: [done.organizationName] }}</h2>
                 <p class="mt-2 text-gray-600">
-                  Your ticket number is <strong class="text-gray-900">{{ done.number }}</strong>.
-                  Your organization's admins and managers will answer it. We've emailed you a copy, and you'll get an
-                  email whenever they reply.
+                  {{ 'Your ticket number is' | t }} <strong class="text-gray-900">{{ done.number }}</strong>{{ '. Your organization\\'s admins and managers will answer it. We\\'ve emailed you a copy, and you\\'ll get an email whenever they reply.' | t }}
                 </p>
               } @else {
-                <h2 class="mt-3 text-xl font-bold text-gray-900">We've received your request</h2>
+                <h2 class="mt-3 text-xl font-bold text-gray-900">{{ 'We\\'ve received your request' | t }}</h2>
                 <p class="mt-2 text-gray-600">
-                  Your ticket number is <strong class="text-gray-900">{{ done.number }}</strong>.
-                  We've emailed you a copy and will reply there.
+                  {{ 'Your ticket number is' | t }} <strong class="text-gray-900">{{ done.number }}</strong>{{ '. We\\'ve emailed you a copy and will reply there.' | t }}
                 </p>
               }
               @if (signedIn()) {
-                <p class="mt-2 text-sm text-gray-600">Follow it any time under <strong>My tickets</strong> on this page.</p>
+                <p class="mt-2 text-sm text-gray-600">{{ 'Follow it any time under' | t }} <strong>{{ 'My tickets' | t }}</strong> {{ 'on this page.' | t }}</p>
               }
 
               <div class="mt-5 flex flex-wrap justify-center gap-2">
                 @if (signedIn() && done.id) {
                   <a mat-flat-button class="!bg-brand !text-white" [routerLink]="['/support/tickets', done.id]">
                     <mat-icon>visibility</mat-icon>
-                    View ticket
+                    {{ 'View ticket' | t }}
                   </a>
                 } @else {
                   <a mat-flat-button class="!bg-brand !text-white" routerLink="/login">
-                    Sign in to track it
+                    {{ 'Sign in to track it' | t }}
                   </a>
                 }
-                <button mat-stroked-button type="button" (click)="startAnother()">Open another request</button>
+                <button mat-stroked-button type="button" (click)="startAnother()">{{ 'Open another request' | t }}</button>
               </div>
 
               @if (!signedIn()) {
                 <p class="mt-4 text-xs text-gray-500">
-                  Sign in or create an account with {{ guestEmail }} to see this ticket online.
+                  {{ 'Sign in or create an account with {0} to see this ticket online.' | t: [guestEmail] }}
                 </p>
               }
             </section>
           } @else {
             <!-- ============ FORM ============ -->
             <form class="rounded-xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6" (ngSubmit)="submit()">
-              <p class="mb-2 text-sm font-semibold text-gray-900">What can we help with?</p>
+              <p class="mb-2 text-sm font-semibold text-gray-900">{{ 'What can we help with?' | t }}</p>
               <div class="mb-5 grid gap-2 sm:grid-cols-2">
                 @for (option of categories; track option.value) {
                   <button
@@ -150,7 +147,7 @@ interface RecipientOption {
                     [attr.aria-pressed]="category === option.value"
                     (click)="category = option.value"
                   >
-                    <span class="block text-sm font-semibold text-gray-900">{{ option.label }}</span>
+                    <span class="block text-sm font-semibold text-gray-900">{{ option.label | t }}</span>
                     <span class="block text-xs text-gray-500">{{ option.hint }}</span>
                   </button>
                 }
@@ -159,20 +156,20 @@ interface RecipientOption {
               @if (!signedIn()) {
                 <div class="grid gap-x-4 sm:grid-cols-2">
                   <mat-form-field appearance="outline" class="zb-field">
-                    <mat-label>Your name</mat-label>
+                    <mat-label>{{ 'Your name' | t }}</mat-label>
                     <input matInput autocomplete="name" [(ngModel)]="guestName" name="guestName" required />
                   </mat-form-field>
                   <mat-form-field appearance="outline" class="zb-field">
-                    <mat-label>Your email</mat-label>
+                    <mat-label>{{ 'Your email' | t }}</mat-label>
                     <input matInput type="email" inputmode="email" autocomplete="email" [(ngModel)]="guestEmail" name="guestEmail" required />
-                    <mat-hint>We'll reply here.</mat-hint>
+                    <mat-hint>{{ 'We\\'ll reply here.' | t }}</mat-hint>
                   </mat-form-field>
                 </div>
               }
 
               @if (recipientOptions().length > 1) {
                 <fieldset class="mb-5">
-                  <legend class="mb-2 text-sm font-semibold text-gray-900">Who should help?</legend>
+                  <legend class="mb-2 text-sm font-semibold text-gray-900">{{ 'Who should help?' | t }}</legend>
                   <div class="grid gap-2 sm:grid-cols-2">
                     @for (option of recipientOptions(); track option.key) {
                       <label
@@ -192,23 +189,23 @@ interface RecipientOption {
               }
 
               <mat-form-field appearance="outline" class="zb-field">
-                <mat-label>Subject</mat-label>
-                <input matInput maxlength="150" [(ngModel)]="subject" name="subject" required placeholder="Short summary, e.g. Can't open the Test Center" />
+                <mat-label>{{ 'Subject' | t }}</mat-label>
+                <input matInput maxlength="150" [(ngModel)]="subject" name="subject" required [placeholder]="'Short summary, e.g. Can\\'t open the Test Center' | t" />
               </mat-form-field>
 
               <mat-form-field appearance="outline" class="zb-field">
-                <mat-label>Details</mat-label>
+                <mat-label>{{ 'Details' | t }}</mat-label>
                 <textarea matInput rows="6" maxlength="10000" [(ngModel)]="description" name="description" required
-                  placeholder="What happened? What did you expect? Steps to reproduce, error messages, and when it started."></textarea>
+                  [placeholder]="'What happened? What did you expect? Steps to reproduce, error messages, and when it started.' | t"></textarea>
               </mat-form-field>
 
               <mat-form-field appearance="outline" class="zb-field sm:max-w-xs">
-                <mat-label>How urgent is it?</mat-label>
+                <mat-label>{{ 'How urgent is it?' | t }}</mat-label>
                 <mat-select [(ngModel)]="priority" name="priority">
-                  <mat-option value="low">Low: whenever you can</mat-option>
-                  <mat-option value="normal">Normal</mat-option>
-                  <mat-option value="high">High: blocking my work</mat-option>
-                  <mat-option value="urgent">Urgent: many people affected</mat-option>
+                  <mat-option value="low">{{ 'Low: whenever you can' | t }}</mat-option>
+                  <mat-option value="normal">{{ 'Normal' | t }}</mat-option>
+                  <mat-option value="high">{{ 'High: blocking my work' | t }}</mat-option>
+                  <mat-option value="urgent">{{ 'Urgent: many people affected' | t }}</mat-option>
                 </mat-select>
               </mat-form-field>
 
@@ -216,51 +213,50 @@ interface RecipientOption {
               <input type="text" name="website" [(ngModel)]="website" tabindex="-1" autocomplete="off" aria-hidden="true" class="absolute -left-[9999px] h-0 w-0 opacity-0" />
 
               @if (fromPage) {
-                <p class="mb-4 break-all text-xs text-gray-500">Page: {{ fromPage }}</p>
+                <p class="mb-4 break-all text-xs text-gray-500">{{ 'Page: {0}' | t: [fromPage] }}</p>
               }
 
               <div class="flex flex-wrap items-center justify-between gap-3">
                 <p class="text-xs text-gray-500">
-                  Please don't include passwords or payment card numbers.
+                  {{ 'Please don\\'t include passwords or payment card numbers.' | t }}
                 </p>
                 <button mat-flat-button type="submit" class="!bg-brand !text-white" [disabled]="submitting() || !formValid()">
                   <mat-icon>send</mat-icon>
-                  {{ submitting() ? 'Sending…' : 'Submit request' }}
+                  {{ (submitting() ? 'Sending…' : 'Submit request') | t }}
                 </button>
               </div>
             </form>
 
             @if (!signedIn()) {
               <p class="mt-4 text-center text-sm text-gray-600">
-                Have an account? <a routerLink="/login" class="font-semibold text-brand hover:underline">Sign in</a> to track your requests online.
+                {{ 'Have an account?' | t }} <a routerLink="/login" class="font-semibold text-brand hover:underline">{{ 'Sign in' | t }}</a> {{ 'to track your requests online.' | t }}
               </p>
             }
           }
         } @else {
           <!-- ============ MY TICKETS ============ -->
           <p class="mb-3 text-sm text-gray-600">
-            Open a ticket to see the conversation and its status, reply, or close it when your issue is solved.
-            You also get an email whenever someone replies.
+            {{ 'Open a ticket to see the conversation and its status, reply, or close it when your issue is solved. You also get an email whenever someone replies.' | t }}
           </p>
           <div class="mb-4 flex flex-wrap items-center gap-2">
             @for (filter of filters; track filter.key) {
               <button type="button" class="rounded-full border px-3 py-1 text-sm"
                 [class]="statusFilter() === filter.key ? 'border-teal-700 bg-teal-50 text-teal-800' : 'border-gray-200 bg-white text-gray-700'"
                 (click)="statusFilter.set(filter.key)">
-                {{ filter.label }}
+                {{ filter.label | t }}
               </button>
             }
-            <button mat-icon-button type="button" class="!ml-auto" aria-label="Refresh" title="Refresh" [disabled]="loading()" (click)="loadMine()">
+            <button mat-icon-button type="button" class="!ml-auto" [attr.aria-label]="'Refresh' | t" [title]="'Refresh' | t" [disabled]="loading()" (click)="loadMine()">
               <mat-icon>refresh</mat-icon>
             </button>
           </div>
 
           @if (loading()) {
-            <p class="text-sm text-gray-500">Loading your tickets…</p>
+            <p class="text-sm text-gray-500">{{ 'Loading your tickets…' | t }}</p>
           } @else if (filteredTickets().length === 0) {
             <section class="rounded-xl border border-dashed border-gray-300 bg-white p-8 text-center text-sm text-gray-500">
-              No tickets here.
-              <button mat-button type="button" class="!text-brand" (click)="tab.set('new')">Open a request</button>
+              {{ 'No tickets here.' | t }}
+              <button mat-button type="button" class="!text-brand" (click)="tab.set('new')">{{ 'Open a request' | t }}</button>
             </section>
           } @else {
             <ul class="divide-y divide-gray-100 overflow-hidden rounded-xl border border-gray-200 bg-white">
@@ -273,13 +269,13 @@ interface RecipientOption {
                         <span class="rounded-full px-2 py-0.5 text-[11px] font-semibold" [class]="statusInfo(ticket.status).classes">{{ statusInfo(ticket.status).requesterLabel }}</span>
                         <span class="rounded-full px-2 py-0.5 text-[11px] font-semibold" [class]="handlerBadge(ticket).classes">{{ handlerBadge(ticket).label }}</span>
                         @if (ticket.lastMessageBy === 'staff' && ticket.status === 'waiting_on_requester') {
-                          <span class="text-[11px] font-semibold text-amber-700">New reply</span>
+                          <span class="text-[11px] font-semibold text-amber-700">{{ 'New reply' | t }}</span>
                         }
                       </span>
                       <span class="mt-0.5 block truncate font-medium text-gray-900">{{ ticket.subject }}</span>
                       <span class="block text-xs text-gray-500">{{ categoryLabel(ticket.category) }} · {{ ticket.requesterName }}</span>
                     </span>
-                    <span class="shrink-0 text-xs text-gray-500">Updated {{ ticket.updatedAt | date: 'MMM d, h:mm a' }}</span>
+                    <span class="shrink-0 text-xs text-gray-500">{{ 'Updated {0}' | t: [(ticket.updatedAt | date: 'MMM d, h:mm a')] }}</span>
                   </a>
                 </li>
               }

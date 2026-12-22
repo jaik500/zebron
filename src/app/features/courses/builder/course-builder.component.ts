@@ -522,7 +522,7 @@ import { CourseService } from '../course.service';
                         <mat-select [value]="finalExam.quizId" (selectionChange)="chooseQuiz($event.value)">
                           @for (quiz of quizzes(); track quiz.id) {
                             <mat-option [value]="quiz.id" [disabled]="!quiz.examOnly && quiz.id !== finalExam.quizId">
-                              {{ quiz.name }} · {{ '{0} questions' | t: [quiz.questionCount] }}{{ quiz.organizationId ? '' : ' · Zebron' }}{{ quiz.examOnly ? '' : (' · ' + ('not Exam only' | t)) }}
+                              {{ quiz.name }} · {{ '{0} questions' | t: [quiz.questionCount] }}{{ (quiz.organizationId ? '' : ' · Zebron') | t }}{{ quiz.examOnly ? '' : (' · ' + ('not Exam only' | t)) }}
                             </mat-option>
                           } @empty {
                             <mat-option disabled>{{ (quizzesLoading() ? 'Loading quizzes...' : 'No active quizzes yet. Create one in the Test Center.') | t }}</mat-option>

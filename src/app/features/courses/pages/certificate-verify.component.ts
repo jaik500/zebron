@@ -51,7 +51,7 @@ interface VerifiedCertificate {
               id="certificate-code"
               name="code"
               class="h-11 min-w-0 flex-1 rounded-lg border-0 px-4 font-mono text-base uppercase tracking-wider text-slate-900 outline-none focus:ring-2 focus:ring-white/60"
-              placeholder="ZB-XXXX-XXXX"
+              [placeholder]="'ZB-XXXX-XXXX' | t"
               autocomplete="off"
               [(ngModel)]="input"
             />

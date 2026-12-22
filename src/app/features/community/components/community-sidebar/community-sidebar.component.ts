@@ -48,7 +48,7 @@ import { CommunityScopeService } from '../../services/community-scope.service';
                  uppercase tracking-wider
                  text-ink-faint"
         >
-          Community
+          {{ 'Community' | t }}
         </h2>
 
 
@@ -84,7 +84,7 @@ import { CommunityScopeService } from '../../services/community-scope.service';
             </mat-icon>
 
             <span class="ml-2">
-              Home
+              {{ 'Home' | t }}
             </span>
 
           </button>
@@ -120,7 +120,7 @@ import { CommunityScopeService } from '../../services/community-scope.service';
             </mat-icon>
 
             <span class="ml-2">
-              Trending
+              {{ 'Trending' | t }}
             </span>
 
           </button>
@@ -156,7 +156,7 @@ import { CommunityScopeService } from '../../services/community-scope.service';
             </mat-icon>
 
             <span class="ml-2">
-              Following
+              {{ 'Following' | t }}
             </span>
 
           </button>
@@ -192,7 +192,7 @@ import { CommunityScopeService } from '../../services/community-scope.service';
             </mat-icon>
 
             <span class="ml-2">
-              Saved
+              {{ 'Saved' | t }}
             </span>
 
           </button>
@@ -211,7 +211,7 @@ import { CommunityScopeService } from '../../services/community-scope.service';
             >
               <mat-icon>account_circle</mat-icon>
               <span class="ml-2">
-                My profile
+                {{ 'My profile' | t }}
               </span>
             </a>
           }
@@ -329,7 +329,7 @@ import { CommunityScopeService } from '../../services/community-scope.service';
                      uppercase tracking-wider
                      text-ink-faint"
             >
-              Administration
+              {{ 'Administration' | t }}
             </h2>
 
 
@@ -355,7 +355,7 @@ import { CommunityScopeService } from '../../services/community-scope.service';
                   settings
                 </mat-icon>
                 <span class="ml-2">
-                  Topics
+                  {{ 'Topics' | t }}
                 </span>
               </a>
 
@@ -379,7 +379,7 @@ import { CommunityScopeService } from '../../services/community-scope.service';
                   shield
                 </mat-icon>
                 <span class="ml-2">
-                  Moderation
+                  {{ 'Moderation' | t }}
                 </span>
               </a>
 
@@ -403,7 +403,7 @@ import { CommunityScopeService } from '../../services/community-scope.service';
                  uppercase tracking-wider
                  text-ink-faint"
         >
-          Topics
+          {{ 'Topics' | t }}
         </h2>
 
 

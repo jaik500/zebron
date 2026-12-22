@@ -7,6 +7,7 @@ import { MatIconModule } from '@angular/material/icon';
 
 import { ChatConversation } from '../../models/chat-conversation.model';
 import { ChatParticipant } from '../../models/chat-participant.model';
+import { TranslatePipe } from '../../../../../core/i18n/translate.pipe';
 
 export const MAX_FORWARD_TARGETS = 5;
 
@@ -26,24 +27,24 @@ export interface ForwardMessageDialogData {
   selector: 'app-forward-message-dialog',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormsModule, MatButtonModule, MatCheckboxModule, MatDialogModule, MatIconModule],
+  imports: [FormsModule, MatButtonModule, MatCheckboxModule, MatDialogModule, MatIconModule, TranslatePipe],
   template: `
     <h2 mat-dialog-title class="!flex items-center gap-2">
       <mat-icon class="text-brand" aria-hidden="true">shortcut</mat-icon>
-      Forward message
+      {{ 'Forward message' | t }}
     </h2>
 
     <mat-dialog-content class="!pt-1">
       <p class="mb-3 line-clamp-2 rounded-lg bg-brand-soft px-3 py-2 text-sm text-slate-700">{{ data.preview }}</p>
 
       <label class="relative block">
-        <span class="sr-only">Search your conversations</span>
+        <span class="sr-only">{{ 'Search your conversations' | t }}</span>
         <mat-icon class="pointer-events-none absolute left-2.5 top-1/2 !h-5 !w-5 -translate-y-1/2 !text-[20px] text-slate-400" aria-hidden="true">search</mat-icon>
         <input
           type="search"
           [ngModel]="search()"
           (ngModelChange)="search.set($event)"
-          placeholder="Search your conversations"
+          [placeholder]="'Search your conversations' | t"
           autocomplete="off"
           class="h-10 w-full rounded-lg border border-slate-300 pl-9 pr-3 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
           cdkFocusInitial
@@ -51,12 +52,12 @@ export interface ForwardMessageDialogData {
       </label>
 
       <p class="mb-1 mt-3 text-xs font-semibold uppercase tracking-wide text-slate-500">
-        Send to (up to {{ max }}) · {{ selected().size }} chosen
+        {{ 'Send to (up to {0}) · {1} chosen' | t: [max, selected().size] }}
       </p>
 
       @if (!rows().length) {
         <p class="py-6 text-center text-sm text-slate-500">
-          {{ search().trim() ? 'No conversations match.' : 'You have no other conversations here yet.' }}
+          {{ (search().trim() ? 'No conversations match.' : 'You have no other conversations here yet.') | t }}
         </p>
       } @else {
         <ul class="max-h-[50vh] divide-y divide-slate-100 overflow-y-auto rounded-lg border border-slate-200">
@@ -86,9 +87,9 @@ export interface ForwardMessageDialogData {
     </mat-dialog-content>
 
     <mat-dialog-actions align="end">
-      <button mat-button type="button" mat-dialog-close>Cancel</button>
+      <button mat-button type="button" mat-dialog-close>{{ 'Cancel' | t }}</button>
       <button mat-flat-button type="button" [disabled]="!selected().size" (click)="forward()">
-        Forward{{ selected().size > 1 ? ' to ' + selected().size : '' }}
+        {{ 'Forward{0}' | t: [(selected().size > 1 ? ' to ' + selected().size : '')] }}
       </button>
     </mat-dialog-actions>
   `,

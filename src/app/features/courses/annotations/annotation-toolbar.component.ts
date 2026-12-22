@@ -123,7 +123,7 @@ const TOP_LIMIT = 72;
                 type="button"
                 class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border-2 transition hover:scale-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-1 disabled:opacity-40 disabled:hover:scale-100"
                 [style.background-color]="option.background"
-                [style.border-color]="currentColor() === option.color ? '#0f172a' : option.accent"
+                [style.border-color]="currentColor() === option.color ? 'var(--text-color-slate-900, #0f172a)' : option.accent"
                 [style.color]="option.accent"
                 [attr.aria-label]="colorLabel(option)"
                 [attr.aria-pressed]="mode() === 'edit' ? currentColor() === option.color : null"

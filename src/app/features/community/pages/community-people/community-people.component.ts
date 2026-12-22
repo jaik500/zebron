@@ -56,7 +56,7 @@ function readView(): 'grid' | 'list' {
            search, filters and the grid or list switch. Wraps on phones. -->
       <header class="bg-gradient-to-r from-brand via-brand-via to-brand-end text-white">
         <div class="mx-auto flex max-w-7xl flex-wrap items-center gap-x-4 gap-y-2 px-2 py-2.5 sm:px-6 lg:px-8">
-          <nav class="flex shrink-0 items-center gap-1 text-sm max-md:flex-1" aria-label="Breadcrumb">
+          <nav class="flex shrink-0 items-center gap-1 text-sm max-md:flex-1" [attr.aria-label]="'Breadcrumb' | t">
             <a routerLink="/community" class="text-white hover:text-white hover:underline">{{ 'RondConnect' | t }}</a>
             <mat-icon aria-hidden="true" class="!h-4 !w-4 shrink-0 !text-base !leading-none text-white/60">chevron_right</mat-icon>
             <h1 class="text-base font-semibold" aria-current="page">{{ 'People' | t }}</h1>
@@ -94,7 +94,7 @@ function readView(): 'grid' | 'list' {
                     <select [ngModel]="country()" (ngModelChange)="chooseCountry($event)" name="phoneCountry"
                       class="h-10 w-full cursor-pointer appearance-none rounded-lg border border-brand-line bg-white pl-3 pr-8 text-sm font-semibold normal-case tracking-normal text-navy focus:border-brand focus:outline-none">
                       @for (option of countryOptions(); track option.code) {
-                        <option [value]="option.code">{{ option.label }}</option>
+                        <option [value]="option.code">{{ option.label | t }}</option>
                       }
                     </select>
                     <mat-icon aria-hidden="true" class="pointer-events-none absolute right-2 top-1/2 !h-5 !w-5 -translate-y-1/2 !text-[20px] !text-navy">expand_more</mat-icon>
@@ -127,7 +127,7 @@ function readView(): 'grid' | 'list' {
               <select id="people-country" name="country" [ngModel]="country()" (ngModelChange)="country.set($event); search()"
                 class="h-8 cursor-pointer appearance-none rounded-full border border-white/50 bg-always-white/5 py-1 pl-7 pr-7 text-sm font-semibold text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 [&>option]:text-navy">
                 @for (option of countryOptions(); track option.code) {
-                  <option [value]="option.code">{{ option.label }}</option>
+                  <option [value]="option.code">{{ option.label | t }}</option>
                 }
               </select>
               <mat-icon aria-hidden="true" class="pointer-events-none absolute right-1.5 !h-4 !w-4 !text-[16px] !text-white">expand_more</mat-icon>

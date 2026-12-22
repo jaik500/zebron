@@ -60,6 +60,7 @@ import {
   BusinessActivity,
   BusinessActivityStatus,
 } from '../../models/business-activity.model';
+import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
 
 export interface BusinessActivityDialogData {
@@ -83,7 +84,7 @@ export interface BusinessActivityDialogData {
     MatInputModule,
     MatNativeDateModule,
     MatSelectModule,
-    MatTooltipModule,
+    MatTooltipModule, TranslatePipe,
   ],
 
   template: `
@@ -116,7 +117,7 @@ export interface BusinessActivityDialogData {
             text-[#007979]
           "
         >
-          Zebron Business Operations
+          {{ 'Zebron Business Operations' | t }}
         </div>
 
         <h2
@@ -128,11 +129,9 @@ export interface BusinessActivityDialogData {
             text-slate-900
           "
         >
-          {{
-            data.activity
+          {{ (data.activity
               ? 'Edit Business Activity'
-              : 'Add Business Activity'
-          }}
+              : 'Add Business Activity') | t }}
         </h2>
 
       </div>
@@ -145,8 +144,8 @@ export interface BusinessActivityDialogData {
       <button
         mat-icon-button
         type="button"
-        aria-label="Close"
-        matTooltip="Close"
+        [attr.aria-label]="'Close' | t"
+        [matTooltip]="'Close' | t"
         (click)="cancel()"
         class="
           !ml-4
@@ -194,13 +193,13 @@ export interface BusinessActivityDialogData {
           class="!mb-0"
         >
           <mat-label>
-            Activity Name
+            {{ 'Activity Name' | t }}
           </mat-label>
 
           <input
             matInput
             formControlName="name"
-            placeholder="e.g. ServiceNow Consulting"
+            [placeholder]="'e.g. ServiceNow Consulting' | t"
           />
 
           @if (
@@ -208,7 +207,7 @@ export interface BusinessActivityDialogData {
             form.controls.name.hasError('required')
           ) {
             <mat-error>
-              Activity name is required.
+              {{ 'Activity name is required.' | t }}
             </mat-error>
           }
         </mat-form-field>
@@ -233,7 +232,7 @@ export interface BusinessActivityDialogData {
             appearance="outline"
           >
             <mat-label>
-              Category
+              {{ 'Category' | t }}
             </mat-label>
 
             <mat-select
@@ -259,7 +258,7 @@ export interface BusinessActivityDialogData {
             appearance="outline"
           >
             <mat-label>
-              Status
+              {{ 'Status' | t }}
             </mat-label>
 
             <mat-select
@@ -267,15 +266,15 @@ export interface BusinessActivityDialogData {
             >
 
               <mat-option value="planned">
-                Planned
+                {{ 'Planned' | t }}
               </mat-option>
 
               <mat-option value="active">
-                Active
+                {{ 'Active' | t }}
               </mat-option>
 
               <mat-option value="inactive">
-                Inactive
+                {{ 'Inactive' | t }}
               </mat-option>
 
             </mat-select>
@@ -299,7 +298,7 @@ export interface BusinessActivityDialogData {
             matInput
             rows="2"
             formControlName="description"
-            placeholder="Describe the business activity..."
+            [placeholder]="'Describe the business activity...' | t"
           ></textarea>
         </mat-form-field>
 
@@ -323,7 +322,7 @@ export interface BusinessActivityDialogData {
             appearance="outline"
           >
             <mat-label>
-              Start Date
+              {{ 'Start Date' | t }}
             </mat-label>
 
             <input
@@ -351,7 +350,7 @@ export interface BusinessActivityDialogData {
             appearance="outline"
           >
             <mat-label>
-              End Date
+              {{ 'End Date' | t }}
             </mat-label>
 
             <input
@@ -398,7 +397,7 @@ export interface BusinessActivityDialogData {
         type="button"
         (click)="cancel()"
       >
-        Cancel
+        {{ 'Cancel' | t }}
       </button>
 
 
@@ -415,11 +414,9 @@ export interface BusinessActivityDialogData {
         </mat-icon>
 
         <span class="ml-1">
-          {{
-            data.activity
+          {{ (data.activity
               ? 'Update Activity'
-              : 'Save Activity'
-          }}
+              : 'Save Activity') | t }}
         </span>
 
       </button>

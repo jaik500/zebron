@@ -8,6 +8,7 @@ import { ResourceService } from '../../../../core/services/resource.service';
 import { CourseService } from '../../../courses/course.service';
 import { CommunityPostResource } from '../../models/community-post.model';
 import { RESOURCE_DESCRIPTION_MAX, RESOURCE_TITLE_MAX, cleanResource, linkHost, normalizeLink } from './post-attachments';
+import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
 type PickerTab = 'resource' | 'course' | 'link';
 
@@ -33,15 +34,15 @@ export interface ResourcePickerData {
   selector: 'app-resource-picker-dialog',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormsModule, MatDialogModule, MatButtonModule, MatIconModule],
+  imports: [FormsModule, MatDialogModule, MatButtonModule, MatIconModule, TranslatePipe],
   template: `
     <h2 mat-dialog-title class="!flex items-center gap-2">
       <mat-icon class="text-brand" aria-hidden="true">link</mat-icon>
-      Share a resource
+      {{ 'Share a resource' | t }}
     </h2>
 
     <mat-dialog-content class="!pt-1">
-      <div class="mb-3 flex max-w-full overflow-x-auto rounded-lg bg-slate-100 p-1" role="tablist" aria-label="What to share">
+      <div class="mb-3 flex max-w-full overflow-x-auto rounded-lg bg-slate-100 p-1" role="tablist" [attr.aria-label]="'What to share' | t">
         @for (item of tabs; track item.key) {
           <button
             type="button"
@@ -53,7 +54,7 @@ export interface ResourcePickerData {
               : 'inline-flex shrink-0 items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium text-slate-600 hover:text-slate-900'"
           >
             <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">{{ item.icon }}</mat-icon>
-            {{ item.label }}
+            {{ item.label | t }}
           </button>
         }
       </div>
@@ -61,7 +62,7 @@ export interface ResourcePickerData {
       @if (tab() === 'link') {
         <div class="flex flex-col gap-3">
           <label class="block text-sm">
-            <span class="font-medium text-slate-700">Web address</span>
+            <span class="font-medium text-slate-700">{{ 'Web address' | t }}</span>
             <input
               type="url"
               inputmode="url"
@@ -71,20 +72,20 @@ export interface ResourcePickerData {
               class="mt-1 h-10 w-full rounded-lg border border-slate-300 px-3 outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
             />
             @if (linkUrl().trim() && !normalizedLink()) {
-              <span class="mt-1 block text-xs text-rose-700">Enter a full https web address.</span>
+              <span class="mt-1 block text-xs text-rose-700">{{ 'Enter a full https web address.' | t }}</span>
             }
           </label>
           <label class="block text-sm">
-            <span class="font-medium text-slate-700">Title</span>
+            <span class="font-medium text-slate-700">{{ 'Title' | t }}</span>
             <input
               [(ngModel)]="linkTitle"
               [maxlength]="titleMax"
-              placeholder="What is it?"
+              [placeholder]="'What is it?' | t"
               class="mt-1 h-10 w-full rounded-lg border border-slate-300 px-3 outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
             />
           </label>
           <label class="block text-sm">
-            <span class="font-medium text-slate-700">Why it's useful <span class="font-normal text-slate-500">(optional)</span></span>
+            <span class="font-medium text-slate-700">{{ 'Why it\\'s useful' | t }} <span class="font-normal text-slate-500">{{ '(optional)' | t }}</span></span>
             <textarea
               [(ngModel)]="linkDescription"
               [maxlength]="descriptionMax"
@@ -95,24 +96,24 @@ export interface ResourcePickerData {
         </div>
       } @else {
         <label class="relative mb-2 block">
-          <span class="sr-only">Search</span>
+          <span class="sr-only">{{ 'Search' | t }}</span>
           <mat-icon class="pointer-events-none absolute left-2.5 top-1/2 !h-5 !w-5 -translate-y-1/2 !text-[20px] text-slate-400" aria-hidden="true">search</mat-icon>
           <input
             type="search"
             [(ngModel)]="search"
-            [placeholder]="tab() === 'resource' ? 'Search resources' : 'Search courses'"
+            [placeholder]="(tab() === 'resource' ? 'Search resources' : 'Search courses') | t"
             class="h-10 w-full rounded-lg border border-slate-300 pl-9 pr-3 text-sm outline-none focus:border-brand focus:ring-2 focus:ring-brand/20"
           />
         </label>
 
         @if (loading()) {
-          <p class="py-6 text-center text-sm text-slate-500">Loading…</p>
+          <p class="py-6 text-center text-sm text-slate-500">{{ 'Loading…' | t }}</p>
         } @else if (error()) {
           <p class="rounded-lg bg-rose-50 p-3 text-sm text-rose-800" role="alert">{{ error() }}</p>
         } @else if (!shown().length) {
-          <p class="py-6 text-center text-sm text-slate-500">Nothing matches.</p>
+          <p class="py-6 text-center text-sm text-slate-500">{{ 'Nothing matches.' | t }}</p>
         } @else {
-          <ul class="max-h-[46vh] divide-y divide-slate-100 overflow-y-auto rounded-lg border border-slate-200" role="listbox" [attr.aria-label]="tab() === 'resource' ? 'Resources' : 'Courses'">
+          <ul class="max-h-[46vh] divide-y divide-slate-100 overflow-y-auto rounded-lg border border-slate-200" role="listbox" [attr.aria-label]="(tab() === 'resource' ? 'Resources' : 'Courses') | t">
             @for (item of shown(); track item.key) {
               <li role="option" [attr.aria-selected]="selectedKey() === item.key">
                 <button
@@ -137,15 +138,15 @@ export interface ResourcePickerData {
             }
           </ul>
           @if (matching().length > shown().length) {
-            <p class="mt-2 text-xs text-slate-500">Showing {{ shown().length }} of {{ matching().length }}. Search to narrow it down.</p>
+            <p class="mt-2 text-xs text-slate-500">{{ 'Showing {0} of {1}. Search to narrow it down.' | t: [shown().length, matching().length] }}</p>
           }
         }
       }
     </mat-dialog-content>
 
     <mat-dialog-actions align="end">
-      <button mat-button type="button" mat-dialog-close>Cancel</button>
-      <button mat-flat-button type="button" [disabled]="!choice()" (click)="confirm()">Add to post</button>
+      <button mat-button type="button" mat-dialog-close>{{ 'Cancel' | t }}</button>
+      <button mat-flat-button type="button" [disabled]="!choice()" (click)="confirm()">{{ 'Add to post' | t }}</button>
     </mat-dialog-actions>
   `,
 })

@@ -51,7 +51,7 @@
 // Grays and status colors, by what they paint. Only the used ones are kept.
 @theme {
   @each $family in 'gray', 'slate' {
-    @each $step in 400, 500, 600, 700, 800, 900 {
+    @each $step in 400, 500, 600, 700, 800, 900, 950 {
       --text-color-#{$family}-#{$step}: var(--color-#{$family}-#{$step});
     }
     @each $step in 50, 100, 200, 300, 400 {

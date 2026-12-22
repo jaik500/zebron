@@ -23,6 +23,7 @@ import { LocationPickerComponent } from '../../components/location-picker/locati
 import { resourceKind } from '../../resource-kinds';
 import { POPULAR_SEARCHES, ResourceTopic, needOf } from '../../resource-needs';
 import { ResourceTopicService } from '../../resource-topic.service';
+import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
 const PAGE_SIZE = 24;
 
@@ -54,7 +55,7 @@ const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type
   standalone: true,
   // Show matching / Filter out (shared/list-filter): filter buttons on the cards' category, cost, online and place.
   providers: [ListFilter],
-  imports: [RouterLink, MatIconModule, ResourceCardComponent, LocationPickerComponent, ...LIST_FILTER],
+  imports: [RouterLink, MatIconModule, ResourceCardComponent, LocationPickerComponent, ...LIST_FILTER, TranslatePipe],
   template: `
     <main class="mt-16 min-h-screen overflow-x-clip bg-gray-50">
       @if (!showResults()) {
@@ -71,16 +72,16 @@ const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type
 
           <div class="zb-page relative flex min-h-[380px] items-center py-8 sm:min-h-[440px]">
             <div class="w-full max-w-2xl rounded-2xl bg-navy/95 p-4 text-white shadow-2xl shadow-black/30 sm:p-8">
-              <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">What do you need help with?</h1>
-              <p class="mt-3 text-lg text-white/85">Search services, programs and places near you</p>
+              <h1 class="text-3xl font-extrabold tracking-tight sm:text-4xl">{{ 'What do you need help with?' | t }}</h1>
+              <p class="mt-3 text-lg text-white/85">{{ 'Search services, programs and places near you' | t }}</p>
 
               <form role="search" (submit)="search($event, heroQuery.value)" class="mt-5 flex flex-col gap-2 sm:flex-row">
                 <label class="min-w-0 flex-[3]">
-                  <span class="sr-only">Search services or programs</span>
+                  <span class="sr-only">{{ 'Search services or programs' | t }}</span>
                   <input
                     #heroQuery
                     type="search"
-                    placeholder="Search services or programs"
+                    [placeholder]="'Search services or programs' | t"
                     class="h-11 w-full min-w-0 rounded-lg border-0 bg-white px-3 text-base text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-[#12BFC3]"
                   />
                 </label>
@@ -96,15 +97,13 @@ const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type
                   type="submit"
                   class="inline-flex h-11 shrink-0 items-center justify-center gap-1 rounded-lg bg-[#12BFC3] px-5 text-sm font-bold text-always-navy transition hover:bg-[#3fd3d6] focus:outline-none focus:ring-2 focus:ring-card"
                 >
-                  Search
+                  {{ 'Search' | t }}
                   <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">search</mat-icon>
                 </button>
               </form>
 
               <p class="mt-5 text-sm leading-6 text-white/85">
-                Need help now? Emergency <a href="tel:911" class="font-semibold text-white underline">911</a> ·
-                Crisis <a href="tel:988" class="font-semibold text-white underline">988</a> ·
-                Outside our area? <a href="https://www.211.org" target="_blank" rel="noopener noreferrer" class="font-semibold text-white underline">Find your local 211</a>.
+                {{ 'Need help now? Emergency' | t }} <a href="tel:911" class="font-semibold text-white underline">911</a> {{ '· Crisis' | t }} <a href="tel:988" class="font-semibold text-white underline">988</a> {{ '· Outside our area?' | t }} <a href="https://www.211.org" target="_blank" rel="noopener noreferrer" class="font-semibold text-white underline">{{ 'Find your local 211' | t }}</a>.
               </p>
             </div>
           </div>
@@ -113,18 +112,18 @@ const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type
         <!-- ===================== Search by category ===================== -->
         <section class="bg-white" aria-labelledby="needs-title">
           <div class="zb-page py-8 sm:py-12">
-            <h2 id="needs-title" class="text-3xl font-bold tracking-tight text-navy">Search by Category</h2>
-            <p class="mt-2 text-sm text-gray-600 sm:text-base">Find resources near you, with hours, costs and how to reach them.</p>
+            <h2 id="needs-title" class="text-3xl font-bold tracking-tight text-navy">{{ 'Search by Category' | t }}</h2>
+            <p class="mt-2 text-sm text-gray-600 sm:text-base">{{ 'Find resources near you, with hours, costs and how to reach them.' | t }}</p>
 
             <ul class="mt-6 grid grid-cols-2 gap-x-3 gap-y-6 sm:mt-8 sm:gap-x-6 sm:gap-y-7 md:grid-cols-3 lg:grid-cols-4">
               @for (need of needs(); track need.need.key) {
                 <li>
                   <a [routerLink]="need.link" [queryParams]="need.query" class="group block focus:outline-none">
-                    <span class="text-lg font-bold text-brand group-hover:underline group-focus-visible:underline">{{ need.need.title }}</span>
+                    <span class="text-lg font-bold text-brand group-hover:underline group-focus-visible:underline">{{ need.need.title | t }}</span>
                     @if (need.count) {
                       <span class="ml-1 text-xs font-semibold text-gray-400">{{ need.count }}</span>
                     }
-                    <span class="mt-0.5 block text-sm leading-5 text-gray-600">{{ need.need.text }}</span>
+                    <span class="mt-0.5 block text-sm leading-5 text-gray-600">{{ need.need.text | t }}</span>
                   </a>
                 </li>
               }
@@ -132,10 +131,10 @@ const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type
 
             <div class="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2 border-t border-gray-100 pt-6 text-sm">
               <button type="button" (click)="browseAll()" class="inline-flex items-center gap-1 font-bold text-brand hover:underline">
-                See all {{ resources().length || '' }} resources
+                {{ 'See all {0} resources' | t: [(resources().length || '')] }}
                 <mat-icon class="!h-5 !w-5 !text-[18px]" aria-hidden="true">arrow_forward</mat-icon>
               </button>
-              <span class="text-gray-500">Popular:</span>
+              <span class="text-gray-500">{{ 'Popular:' | t }}</span>
               @for (term of popular; track term) {
                 <button type="button" (click)="set('q', term)" class="font-medium text-gray-700 hover:text-brand hover:underline">{{ term }}</button>
               }
@@ -147,9 +146,9 @@ const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type
         @if (featured().length) {
           <section class="bg-white" aria-labelledby="featured-title">
             <div class="zb-page py-8 sm:py-10">
-              <p class="text-sm font-bold uppercase tracking-wider text-brand">Featured</p>
-              <h2 id="featured-title" class="mt-1 text-2xl font-bold tracking-tight text-navy">Trusted places to start</h2>
-              <p class="mt-1 text-sm text-gray-600">Verified by Zebron. Check hours and details before you go.</p>
+              <p class="text-sm font-bold uppercase tracking-wider text-brand">{{ 'Featured' | t }}</p>
+              <h2 id="featured-title" class="mt-1 text-2xl font-bold tracking-tight text-navy">{{ 'Trusted places to start' | t }}</h2>
+              <p class="mt-1 text-sm text-gray-600">{{ 'Verified by Zebron. Check hours and details before you go.' | t }}</p>
               <div class="mt-5 grid min-w-0 grid-cols-1 gap-3 sm:mt-6 sm:grid-cols-2 lg:grid-cols-3">
                 @for (resource of featured(); track resource.id) {
                   <app-resource-card class="block min-w-0 max-w-full"
@@ -168,22 +167,22 @@ const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type
         <section class="zb-page grid gap-3 py-8 sm:gap-4 sm:py-10 md:grid-cols-3">
           <div class="rounded-2xl border border-gray-200 bg-white p-4 sm:p-5 shadow-sm">
             <mat-icon class="text-brand" aria-hidden="true">support_agent</mat-icon>
-            <h2 class="mt-2 text-base font-bold text-navy">Can't find what you need?</h2>
-            <p class="mt-1 text-sm text-gray-600">Dial <a href="tel:211" class="font-semibold text-brand hover:underline">211</a> to talk to someone near you, or ask our assistant (bottom right).</p>
+            <h2 class="mt-2 text-base font-bold text-navy">{{ 'Can\\'t find what you need?' | t }}</h2>
+            <p class="mt-1 text-sm text-gray-600">{{ 'Dial' | t }} <a href="tel:211" class="font-semibold text-brand hover:underline">211</a> {{ 'to talk to someone near you, or ask our assistant (bottom right).' | t }}</p>
           </div>
           <div class="rounded-2xl border border-gray-200 bg-white p-4 sm:p-5 shadow-sm">
             <mat-icon class="text-brand" aria-hidden="true">add_business</mat-icon>
-            <h2 class="mt-2 text-base font-bold text-navy">Know a service we're missing?</h2>
-            <p class="mt-1 text-sm text-gray-600">Organizations and neighbors can list services for free.</p>
+            <h2 class="mt-2 text-base font-bold text-navy">{{ 'Know a service we\\'re missing?' | t }}</h2>
+            <p class="mt-1 text-sm text-gray-600">{{ 'Organizations and neighbors can list services for free.' | t }}</p>
             <a routerLink="/submit" class="mt-2 inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline">
-              Suggest a resource
+              {{ 'Suggest a resource' | t }}
               <mat-icon class="!h-4 !w-4 !text-base" aria-hidden="true">arrow_forward</mat-icon>
             </a>
           </div>
           <div class="rounded-2xl bg-gradient-to-br from-navy to-brand-dark p-4 sm:p-5 text-white shadow-sm">
             <mat-icon class="text-[#12BFC3]" aria-hidden="true">verified</mat-icon>
-            <h2 class="mt-2 text-base font-bold">Checked by people</h2>
-            <p class="mt-1 text-sm text-white/80">Zebron verifies listings and shows when they were last checked. Something wrong? Tell us from any resource page.</p>
+            <h2 class="mt-2 text-base font-bold">{{ 'Checked by people' | t }}</h2>
+            <p class="mt-1 text-sm text-white/80">{{ 'Zebron verifies listings and shows when they were last checked. Something wrong? Tell us from any resource page.' | t }}</p>
           </div>
         </section>
       } @else {
@@ -201,7 +200,7 @@ const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type
               >
                 <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">arrow_back</mat-icon>
               </button>
-              <h1 class="min-w-0 truncate text-lg font-bold leading-tight" [attr.title]="heading().text || null">{{ heading().title }}</h1>
+              <h1 class="min-w-0 truncate text-lg font-bold leading-tight" [attr.title]="heading().text || null">{{ heading().title | t }}</h1>
             </div> -->
 
             <!-- Search within -->
@@ -212,12 +211,12 @@ const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type
             >
               <label class="flex min-w-0 flex-[3] items-center gap-2 px-3">
                 <mat-icon class="shrink-0 !h-5 !w-5 !text-[20px] text-gray-400" aria-hidden="true">search</mat-icon>
-                <span class="sr-only">Search</span>
+                <span class="sr-only">{{ 'Search' | t }}</span>
                 <input
                   type="search"
                   [value]="filters().q"
                   (input)="set('q', $any($event.target).value)"
-                  [placeholder]="currentNeed() ? 'Search within ' + currentNeed()!.title : 'Search services or programs'"
+                  [placeholder]="currentNeed() ? ('Search within {0}' | t: [currentNeed()!.title]) : ('Search services or programs' | t)"
                   class="h-11 w-full min-w-0 appearance-none border-0 bg-transparent p-0 text-base !outline-none placeholder:text-gray-500 focus:ring-0"
                 />
               </label>
@@ -236,10 +235,10 @@ const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type
         <div class="zb-page py-4 sm:py-5">
           <div class="grid min-w-0 gap-4 sm:gap-6 lg:grid-cols-[250px_minmax(0,1fr)]">
             <!-- ===================== Refine (sidebar on desktop, panel on phones) ===================== -->
-            <aside class="lg:block" [class.hidden]="!filtersOpen()" id="resource-refine" aria-label="Refine results">
+            <aside class="lg:block" [class.hidden]="!filtersOpen()" id="resource-refine" [attr.aria-label]="'Refine results' | t">
               <div class="space-y-4 rounded-2xl border border-gray-200 bg-white p-3 shadow-sm sm:space-y-5 sm:p-4 lg:sticky lg:top-20">
                 <div>
-                  <h2 class="text-sm font-bold text-navy">Show only</h2>
+                  <h2 class="text-sm font-bold text-navy">{{ 'Show only' | t }}</h2>
                   <div class="mt-2 space-y-1">
                     @for (option of toggles; track option.key) {
                       <label class="flex cursor-pointer items-center gap-2 rounded-lg px-1 py-1.5 text-sm text-gray-700 hover:bg-gray-50">
@@ -250,7 +249,7 @@ const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type
                           class="h-4 w-4 rounded border-gray-300 text-brand focus:ring-brand"
                         />
                         <mat-icon class="!h-4 !w-4 !text-base !leading-none text-gray-400" aria-hidden="true">{{ option.icon }}</mat-icon>
-                        {{ option.label }}
+                        {{ option.label | t }}
                       </label>
                     }
                   </div>
@@ -264,7 +263,7 @@ const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type
                       (change)="set('type', $any($event.target).value)"
                       class="mt-2 h-10 w-full cursor-pointer rounded-lg border border-gray-300 bg-white px-2 text-sm focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20"
                     >
-                      <option value="" [selected]="!filters().type">Any type</option>
+                      <option value="" [selected]="!filters().type">{{ 'Any type' | t }}</option>
                       @for (type of resourceTypes(); track type.id) {
                         <option [value]="type.slug" [selected]="filters().type === type.slug">{{ type.name }}</option>
                       }
@@ -273,7 +272,7 @@ const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type
                 }
 
                 <div>
-                  <h2 class="text-sm font-bold text-navy">Categories</h2>
+                  <h2 class="text-sm font-bold text-navy">{{ 'Categories' | t }}</h2>
                   <ul class="mt-2 max-h-[22rem] space-y-0.5 overflow-y-auto pr-1">
                     @for (need of needs(); track need.need.key) {
                       <li>
@@ -285,7 +284,7 @@ const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type
                           }}"
                           [attr.aria-current]="currentNeed()?.key === need.need.key ? 'page' : null"
                         >
-                          <span class="truncate">{{ need.need.title }}</span>
+                          <span class="truncate">{{ need.need.title | t }}</span>
                           @if (need.count) {
                             <span class="text-xs {{ currentNeed()?.key === need.need.key ? 'text-white/80' : 'text-gray-400' }}">{{ need.count }}</span>
                           }
@@ -297,7 +296,7 @@ const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type
 
                 @if (refined()) {
                   <button type="button" (click)="clearRefine()" class="w-full rounded-lg border border-gray-300 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50">
-                    Clear filters
+                    {{ 'Clear filters' | t }}
                   </button>
                 }
               </div>
@@ -308,12 +307,12 @@ const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type
               <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
                 <p id="results-count" class="text-sm text-gray-600" aria-live="polite">
                   @if (loading()) {
-                    Loading…
+                    {{ 'Loading…' | t }}
                   } @else {
                     <strong class="text-navy">{{ results().length }}</strong>
-                    {{ results().length === 1 ? 'result' : 'results' }}
+                    {{ (results().length === 1 ? 'result' : 'results') | t }}
                     @if (nearName()) {
-                      in {{ nearName() }} or online
+                      {{ 'in {0} or online' | t: [nearName()] }}
                     }
                   }
                 </p>
@@ -325,7 +324,7 @@ const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type
                   aria-controls="resource-refine"
                 >
                   <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">tune</mat-icon>
-                  Filters{{ refinedCount() ? ' (' + refinedCount() + ')' : '' }}
+                  {{ 'Filters{0}' | t: [(refinedCount() ? ' (' + refinedCount() + ')' : '')] }}
                 </button>
               </div>
 
@@ -340,7 +339,7 @@ const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type
                       class="flex min-h-11 w-full items-center gap-2 bg-brand-soft px-3 py-2.5 text-left sm:px-4"
                     >
                       <mat-icon class="!h-5 !w-5 !text-[20px] !leading-none text-brand" aria-hidden="true">info</mat-icon>
-                      <h2 id="topic-info-title" class="flex-1 text-sm font-bold text-navy">About {{ topic.title.toLowerCase() }} help</h2>
+                      <h2 id="topic-info-title" class="flex-1 text-sm font-bold text-navy">{{ 'About {0} help' | t: [topic.title.toLowerCase()] }}</h2>
                       <mat-icon class="!h-5 !w-5 !text-[20px] !leading-none text-gray-500 transition-transform {{ topicInfoOpen() ? 'rotate-180' : '' }}" aria-hidden="true">expand_more</mat-icon>
                     </button>
                     @if (topicInfoOpen()) {
@@ -359,7 +358,7 @@ const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type
                           </ul>
                         }
                         @if (topic.links.length) {
-                          <ul class="flex flex-wrap gap-2" aria-label="Helpful links">
+                          <ul class="flex flex-wrap gap-2" [attr.aria-label]="'Helpful links' | t">
                             @for (link of topic.links; track link.url) {
                               <li>
                                 <a
@@ -369,7 +368,7 @@ const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type
                                   class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-gray-300 px-3 text-sm font-semibold text-brand hover:border-brand hover:bg-brand-soft"
                                 >
                                   <mat-icon class="!h-4 !w-4 !text-base !leading-none" aria-hidden="true">{{ link.url.startsWith('tel:') ? 'call' : link.url.startsWith('mailto:') ? 'mail' : 'open_in_new' }}</mat-icon>
-                                  {{ link.label }}
+                                  {{ link.label | t }}
                                 </a>
                               </li>
                             }
@@ -383,16 +382,16 @@ const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type
 
               <!-- Active filters, each removable -->
               @if (activeChips().length) {
-                <ul class="mb-3 flex flex-wrap gap-2" aria-label="Active filters">
+                <ul class="mb-3 flex flex-wrap gap-2" [attr.aria-label]="'Active filters' | t">
                   @for (chip of activeChips(); track chip.label) {
                     <li>
                       <button
                         type="button"
                         (click)="chip.remove()"
                         class="inline-flex h-8 items-center gap-1 rounded-full border border-brand/30 bg-brand-soft pl-3 pr-2 text-sm font-medium text-brand-dark hover:border-brand"
-                        [attr.aria-label]="'Remove filter: ' + chip.label"
+                        [attr.aria-label]="'Remove filter: {0}' | t: [chip.label]"
                       >
-                        {{ chip.label }}
+                        {{ chip.label | t }}
                         <mat-icon class="!h-4 !w-4 !text-base" aria-hidden="true">close</mat-icon>
                       </button>
                     </li>
@@ -411,7 +410,7 @@ const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type
               } @else if (error()) {
                 <div class="rounded-2xl border border-red-200 bg-white p-6 text-center text-sm text-red-700">
                   {{ error() }}
-                  <button type="button" (click)="load()" class="ml-2 font-semibold underline">Try again</button>
+                  <button type="button" (click)="load()" class="ml-2 font-semibold underline">{{ 'Try again' | t }}</button>
                 </div>
               } @else if (!results().length) {
                 <div class="rounded-2xl border border-gray-200 bg-white px-6 py-10 text-center shadow-sm">
@@ -419,23 +418,23 @@ const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type
                     <mat-icon class="text-gray-500" aria-hidden="true">search_off</mat-icon>
                   </span>
                   <h2 class="mt-3 text-base font-semibold text-navy">
-                    {{ currentNeed() ? 'No ' + currentNeed()!.title.toLowerCase() + ' listings yet' : 'Nothing matches' }}{{ nearName() ? ' in ' + nearName() : '' }}
+                    {{ currentNeed() ? ('No {0} listings yet' | t: [currentNeed()!.title.toLowerCase()]) : ('Nothing matches' | t) }}{{ nearName() ? (' in {0}' | t: [nearName()]) : '' }}
                   </h2>
                   <p class="mx-auto mt-1 max-w-md text-sm text-gray-600">
                     @if (refined()) {
-                      Try removing a filter.
+                      {{ 'Try removing a filter.' | t }}
                     } @else {
-                      We're still adding services. Dial
+                      {{ 'We\\'re still adding services. Dial' | t }}
                       <a href="tel:211" class="font-semibold text-brand hover:underline">211</a>
-                      to talk to someone near you, or ask our assistant.
+                      {{ 'to talk to someone near you, or ask our assistant.' | t }}
                     }
                   </p>
                   <div class="mt-4 flex flex-wrap justify-center gap-2">
                     @if (refined()) {
-                      <button type="button" (click)="clearRefine()" class="inline-flex h-9 items-center rounded-lg bg-brand px-3 text-sm font-semibold text-white hover:bg-brand-dark">Clear filters</button>
+                      <button type="button" (click)="clearRefine()" class="inline-flex h-9 items-center rounded-lg bg-brand px-3 text-sm font-semibold text-white hover:bg-brand-dark">{{ 'Clear filters' | t }}</button>
                     }
-                    <button type="button" (click)="backToTopics()" class="inline-flex h-9 items-center rounded-lg border border-gray-300 px-3 text-sm font-semibold text-gray-700 hover:border-brand hover:text-brand">All categories</button>
-                    <a routerLink="/submit" class="inline-flex h-9 items-center rounded-lg border border-gray-300 px-3 text-sm font-semibold text-gray-700 hover:border-brand hover:text-brand">Suggest a resource</a>
+                    <button type="button" (click)="backToTopics()" class="inline-flex h-9 items-center rounded-lg border border-gray-300 px-3 text-sm font-semibold text-gray-700 hover:border-brand hover:text-brand">{{ 'All categories' | t }}</button>
+                    <a routerLink="/submit" class="inline-flex h-9 items-center rounded-lg border border-gray-300 px-3 text-sm font-semibold text-gray-700 hover:border-brand hover:text-brand">{{ 'Suggest a resource' | t }}</a>
                   </div>
                 </div>
               } @else {
@@ -445,9 +444,9 @@ const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type
                     @if (resource.id === firstElsewhereId()) {
                       <div class="col-span-full mt-2 rounded-xl border border-amber-200 bg-amber-50/60 px-4 py-3">
                         <p class="text-sm font-bold text-navy">
-                          {{ noneAtHome() ? 'Nothing in ' + homeCountryName() + ' yet: similar resources in other countries' : 'Similar resources in other countries' }}
+                          {{ (noneAtHome() ? 'Nothing in {0} yet: similar resources in other countries' : 'Similar resources in other countries') | t: [homeCountryName()] }}
                         </p>
-                        <p class="mt-0.5 text-xs text-gray-600">These are for people in the country shown on each card. Check who can apply before you do.</p>
+                        <p class="mt-0.5 text-xs text-gray-600">{{ 'These are for people in the country shown on each card. Check who can apply before you do.' | t }}</p>
                       </div>
                     }
                     <app-resource-card class="block min-w-0 max-w-full"
@@ -466,7 +465,7 @@ const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type
                       (click)="limit.set(limit() + pageSize)"
                       class="inline-flex min-h-11 items-center gap-1 rounded-lg border border-gray-300 bg-white px-4 text-sm font-semibold text-navy hover:border-brand hover:text-brand"
                     >
-                      Show more ({{ results().length - visible().length }})
+                      {{ 'Show more ({0})' | t: [results().length - visible().length] }}
                     </button>
                   </div>
                 }
@@ -476,8 +475,8 @@ const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type
                 <a routerLink="/bootcamps" class="mt-5 flex items-center gap-3 rounded-2xl bg-gradient-to-br from-navy to-brand-dark p-4 text-white shadow-sm hover:shadow-md">
                   <mat-icon class="text-[#12BFC3]" aria-hidden="true">rocket_launch</mat-icon>
                   <span class="min-w-0 flex-1">
-                    <span class="block text-sm font-bold">Thinking about a tech career?</span>
-                    <span class="block text-xs text-white/80">Compare bootcamps by field, cost, schedule and next class.</span>
+                    <span class="block text-sm font-bold">{{ 'Thinking about a tech career?' | t }}</span>
+                    <span class="block text-xs text-white/80">{{ 'Compare bootcamps by field, cost, schedule and next class.' | t }}</span>
                   </span>
                   <mat-icon aria-hidden="true">arrow_forward</mat-icon>
                 </a>

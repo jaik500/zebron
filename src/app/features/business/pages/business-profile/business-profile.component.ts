@@ -37,6 +37,7 @@ import { Business, BusinessAddress } from '../../models/business.model';
 import { Location } from '../../../../core/models/location.model';
 
 import { LocationService } from '../../../../core/services/location.service';
+import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
 @Component({
   selector: 'app-business-profile',
@@ -58,7 +59,7 @@ import { LocationService } from '../../../../core/services/location.service';
     MatSelectModule,
     MatDatepickerModule,
     MatNativeDateModule,
-    MatProgressBarModule,
+    MatProgressBarModule, TranslatePipe,
   ],
 
   template: `
@@ -89,7 +90,7 @@ import { LocationService } from '../../../../core/services/location.service';
                        tracking-wider
                        text-[#7ED6D1]"
               >
-                Business Operations
+                {{ 'Business Operations' | t }}
               </p>
 
               <h1
@@ -98,7 +99,7 @@ import { LocationService } from '../../../../core/services/location.service';
                        font-bold
                        sm:text-3xl"
               >
-                Business Profile
+                {{ 'Business Profile' | t }}
               </h1>
 
               <p
@@ -108,7 +109,7 @@ import { LocationService } from '../../../../core/services/location.service';
                        leading-6
                        text-gray-200"
               >
-                Maintain the legal and operational identity of the business.
+                {{ 'Maintain the legal and operational identity of the business.' | t }}
               </p>
             </div>
 
@@ -120,7 +121,7 @@ import { LocationService } from '../../../../core/services/location.service';
             >
               <mat-icon> arrow_back </mat-icon>
 
-              Business Operations
+              {{ 'Business Operations' | t }}
             </a>
           </div>
         </div>
@@ -166,9 +167,9 @@ import { LocationService } from '../../../../core/services/location.service';
                 business
               </mat-icon>
 
-              <mat-card-title> Business Identity </mat-card-title>
+              <mat-card-title> {{ 'Business Identity' | t }} </mat-card-title>
 
-              <mat-card-subtitle> Legal and operating information </mat-card-subtitle>
+              <mat-card-subtitle> {{ 'Legal and operating information' | t }} </mat-card-subtitle>
             </mat-card-header>
 
             <mat-card-content class="!pt-6">
@@ -183,14 +184,14 @@ import { LocationService } from '../../../../core/services/location.service';
                      ================================================= -->
 
                 <mat-form-field appearance="outline" class="w-full">
-                  <mat-label> Legal Business Name </mat-label>
+                  <mat-label> {{ 'Legal Business Name' | t }} </mat-label>
 
-                  <input matInput formControlName="legalName" placeholder="Zebron LLC" />
+                  <input matInput formControlName="legalName" [placeholder]="'Zebron LLC' | t" />
 
                   @if (
                     form.controls.legalName.hasError('required') && form.controls.legalName.touched
                   ) {
-                    <mat-error> Legal business name is required. </mat-error>
+                    <mat-error> {{ 'Legal business name is required.' | t }} </mat-error>
                   }
                 </mat-form-field>
 
@@ -199,7 +200,7 @@ import { LocationService } from '../../../../core/services/location.service';
                      ================================================= -->
 
                 <mat-form-field appearance="outline" class="w-full">
-                  <mat-label> Trade Name / DBA </mat-label>
+                  <mat-label> {{ 'Trade Name / DBA' | t }} </mat-label>
 
                   <input matInput formControlName="tradeName" placeholder="Zebron" />
                 </mat-form-field>
@@ -209,7 +210,7 @@ import { LocationService } from '../../../../core/services/location.service';
                      ================================================= -->
 
                 <mat-form-field appearance="outline" class="w-full">
-                  <mat-label> Entity Type </mat-label>
+                  <mat-label> {{ 'Entity Type' | t }} </mat-label>
 
                   <mat-select formControlName="entityType">
                     @for (type of entityTypes; track type) {
@@ -223,7 +224,7 @@ import { LocationService } from '../../../../core/services/location.service';
                     form.controls.entityType.hasError('required') &&
                     form.controls.entityType.touched
                   ) {
-                    <mat-error> Entity type is required. </mat-error>
+                    <mat-error> {{ 'Entity type is required.' | t }} </mat-error>
                   }
                 </mat-form-field>
 
@@ -232,7 +233,7 @@ import { LocationService } from '../../../../core/services/location.service';
                      ================================================= -->
 
                 <mat-form-field appearance="outline" class="w-full">
-                  <mat-label> State of Formation </mat-label>
+                  <mat-label> {{ 'State of Formation' | t }} </mat-label>
 
                   <mat-select formControlName="stateOfFormation">
                     @for (state of states; track state.code) {
@@ -248,7 +249,7 @@ import { LocationService } from '../../../../core/services/location.service';
                      ================================================= -->
 
                 <mat-form-field appearance="outline" class="w-full">
-                  <mat-label> Formation Date </mat-label>
+                  <mat-label> {{ 'Formation Date' | t }} </mat-label>
 
                   <input
                     matInput
@@ -266,14 +267,14 @@ import { LocationService } from '../../../../core/services/location.service';
                      ================================================= -->
 
                 <mat-form-field appearance="outline" class="w-full">
-                  <mat-label> Business Status </mat-label>
+                  <mat-label> {{ 'Business Status' | t }} </mat-label>
 
                   <mat-select formControlName="status">
-                    <mat-option value="active"> Active </mat-option>
+                    <mat-option value="active"> {{ 'Active' | t }} </mat-option>
 
-                    <mat-option value="inactive"> Inactive </mat-option>
+                    <mat-option value="inactive"> {{ 'Inactive' | t }} </mat-option>
 
-                    <mat-option value="closed"> Closed </mat-option>
+                    <mat-option value="closed"> {{ 'Closed' | t }} </mat-option>
                   </mat-select>
                 </mat-form-field>
 
@@ -282,11 +283,11 @@ import { LocationService } from '../../../../core/services/location.service';
                      ================================================= -->
 
                 <mat-form-field appearance="outline" class="w-full">
-                  <mat-label> EIN </mat-label>
+                  <mat-label> {{ 'EIN' | t }} </mat-label>
 
-                  <input matInput formControlName="ein" placeholder="XX-XXXXXXX" />
+                  <input matInput formControlName="ein" [placeholder]="'XX-XXXXXXX' | t" />
 
-                  <mat-hint> Store only if appropriate for your administrative records. </mat-hint>
+                  <mat-hint> {{ 'Store only if appropriate for your administrative records.' | t }} </mat-hint>
                 </mat-form-field>
 
                 <!-- =================================================
@@ -294,7 +295,7 @@ import { LocationService } from '../../../../core/services/location.service';
                      ================================================= -->
 
                 <mat-form-field appearance="outline" class="w-full">
-                  <mat-label> Registration Number </mat-label>
+                  <mat-label> {{ 'Registration Number' | t }} </mat-label>
 
                   <input matInput formControlName="registrationNumber" />
                 </mat-form-field>
@@ -304,9 +305,9 @@ import { LocationService } from '../../../../core/services/location.service';
                      ================================================= -->
 
                 <mat-form-field appearance="outline" class="w-full">
-                  <mat-label> Industry </mat-label>
+                  <mat-label> {{ 'Industry' | t }} </mat-label>
 
-                  <input matInput formControlName="industry" placeholder="Information Technology" />
+                  <input matInput formControlName="industry" [placeholder]="'Information Technology' | t" />
                 </mat-form-field>
 
                 <!-- =================================================
@@ -314,7 +315,7 @@ import { LocationService } from '../../../../core/services/location.service';
                      ================================================= -->
 
                 <mat-form-field appearance="outline" class="w-full">
-                  <mat-label> NAICS Code </mat-label>
+                  <mat-label> {{ 'NAICS Code' | t }} </mat-label>
 
                   <input matInput formControlName="naicsCode" placeholder="541512" />
                 </mat-form-field>
@@ -344,15 +345,15 @@ import { LocationService } from '../../../../core/services/location.service';
                 location_on
               </mat-icon>
 
-              <mat-card-title> Business Address </mat-card-title>
+              <mat-card-title> {{ 'Business Address' | t }} </mat-card-title>
 
-              <mat-card-subtitle> Primary business address </mat-card-subtitle>
+              <mat-card-subtitle> {{ 'Primary business address' | t }} </mat-card-subtitle>
             </mat-card-header>
 
             <mat-card-content class="!pt-6">
               @if (organizationId) {
                 <p class="mb-5 text-sm leading-6 text-gray-500">
-                  This address is kept on your business record, visible only to your organization's managers.
+                  {{ 'This address is kept on your business record, visible only to your organization\\'s managers.' | t }}
                 </p>
               } @else {
                 <p
@@ -361,9 +362,8 @@ import { LocationService } from '../../../../core/services/location.service';
                          leading-6
                          text-gray-500"
                 >
-                  This address is stored in Zebron's centralized
-                  <strong>locations</strong> collection. The business record stores only the
-                  associated location ID.
+                  {{ 'This address is stored in Zebron\\'s centralized' | t }}
+                  <strong>{{ 'locations' | t }}</strong> {{ 'collection. The business record stores only the associated location ID.' | t }}
                 </p>
               }
 
@@ -383,15 +383,15 @@ import { LocationService } from '../../../../core/services/location.service';
                   class="w-full
                          md:col-span-2"
                 >
-                  <mat-label> Street Address </mat-label>
+                  <mat-label> {{ 'Street Address' | t }} </mat-label>
 
-                  <input matInput formControlName="street" placeholder="123 Main Street" />
+                  <input matInput formControlName="street" [placeholder]="'123 Main Street' | t" />
 
                   @if (
                     form.controls.address.controls.street.hasError('required') &&
                     form.controls.address.controls.street.touched
                   ) {
-                    <mat-error> Street address is required. </mat-error>
+                    <mat-error> {{ 'Street address is required.' | t }} </mat-error>
                   }
                 </mat-form-field>
 
@@ -400,15 +400,15 @@ import { LocationService } from '../../../../core/services/location.service';
                      ================================================= -->
 
                 <mat-form-field appearance="outline" class="w-full">
-                  <mat-label> City </mat-label>
+                  <mat-label> {{ 'City' | t }} </mat-label>
 
-                  <input matInput formControlName="city" placeholder="Baltimore" />
+                  <input matInput formControlName="city" [placeholder]="'Baltimore' | t" />
 
                   @if (
                     form.controls.address.controls.city.hasError('required') &&
                     form.controls.address.controls.city.touched
                   ) {
-                    <mat-error> City is required. </mat-error>
+                    <mat-error> {{ 'City is required.' | t }} </mat-error>
                   }
                 </mat-form-field>
 
@@ -417,9 +417,9 @@ import { LocationService } from '../../../../core/services/location.service';
                      ================================================= -->
 
                 <mat-form-field appearance="outline" class="w-full">
-                  <mat-label> County </mat-label>
+                  <mat-label> {{ 'County' | t }} </mat-label>
 
-                  <input matInput formControlName="county" placeholder="Baltimore County" />
+                  <input matInput formControlName="county" [placeholder]="'Baltimore County' | t" />
                 </mat-form-field>
 
                 <!-- =================================================
@@ -427,7 +427,7 @@ import { LocationService } from '../../../../core/services/location.service';
                      ================================================= -->
 
                 <mat-form-field appearance="outline" class="w-full">
-                  <mat-label> State </mat-label>
+                  <mat-label> {{ 'State' | t }} </mat-label>
 
                   <mat-select formControlName="state">
                     @for (state of states; track state.code) {
@@ -441,7 +441,7 @@ import { LocationService } from '../../../../core/services/location.service';
                     form.controls.address.controls.state.hasError('required') &&
                     form.controls.address.controls.state.touched
                   ) {
-                    <mat-error> State is required for U.S. addresses. </mat-error>
+                    <mat-error> {{ 'State is required for U.S. addresses.' | t }} </mat-error>
                   }
                 </mat-form-field>
 
@@ -450,7 +450,7 @@ import { LocationService } from '../../../../core/services/location.service';
                      ================================================= -->
 
                 <mat-form-field appearance="outline" class="w-full">
-                  <mat-label> ZIP / Postal Code </mat-label>
+                  <mat-label> {{ 'ZIP / Postal Code' | t }} </mat-label>
 
                   <input matInput formControlName="postalCode" placeholder="21201" />
 
@@ -458,7 +458,7 @@ import { LocationService } from '../../../../core/services/location.service';
                     form.controls.address.controls.postalCode.hasError('required') &&
                     form.controls.address.controls.postalCode.touched
                   ) {
-                    <mat-error> ZIP / Postal Code is required. </mat-error>
+                    <mat-error> {{ 'ZIP / Postal Code is required.' | t }} </mat-error>
                   }
                 </mat-form-field>
 
@@ -467,15 +467,15 @@ import { LocationService } from '../../../../core/services/location.service';
                      ================================================= -->
 
                 <mat-form-field appearance="outline" class="w-full">
-                  <mat-label> Country </mat-label>
+                  <mat-label> {{ 'Country' | t }} </mat-label>
 
-                  <input matInput formControlName="country" placeholder="United States" />
+                  <input matInput formControlName="country" [placeholder]="'United States' | t" />
 
                   @if (
                     form.controls.address.controls.country.hasError('required') &&
                     form.controls.address.controls.country.touched
                   ) {
-                    <mat-error> Country is required. </mat-error>
+                    <mat-error> {{ 'Country is required.' | t }} </mat-error>
                   }
                 </mat-form-field>
               </div>
@@ -506,7 +506,7 @@ import { LocationService } from '../../../../core/services/location.service';
                                font-semibold
                                text-gray-900"
                       >
-                        Linked to centralized location
+                        {{ 'Linked to centralized location' | t }}
                       </p>
 
                       <p
@@ -515,9 +515,9 @@ import { LocationService } from '../../../../core/services/location.service';
                                leading-5
                                text-gray-600"
                       >
-                        Location ID:
+                        {{ 'Location ID:' | t }}
                         <span class="font-mono">
-                          {{ currentLocation.id || 'existing location' }}
+                          {{ (currentLocation.id || 'existing location') | t }}
                         </span>
                       </p>
                     </div>
@@ -539,12 +539,12 @@ import { LocationService } from '../../../../core/services/location.service';
                    sm:flex-row
                    sm:justify-end"
           >
-            <a [routerLink]="businessHome" mat-stroked-button type="button"> Cancel </a>
+            <a [routerLink]="businessHome" mat-stroked-button type="button"> {{ 'Cancel' | t }} </a>
 
             <button mat-flat-button color="primary" type="submit" [disabled]="store.saving()">
               <mat-icon> save </mat-icon>
 
-              {{ store.saving() ? 'Saving...' : 'Save Business Profile' }}
+              {{ (store.saving() ? 'Saving...' : 'Save Business Profile') | t }}
             </button>
           </div>
         </form>

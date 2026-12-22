@@ -27,6 +27,7 @@ import {
   BusinessDocument,
   BusinessDocumentCategory,
 } from '../../models/business-document.model';
+import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
 
 // ============================================================
@@ -75,7 +76,7 @@ export interface BusinessDocumentDialogResult {
     MatInputModule,
     MatNativeDateModule,
     MatSelectModule,
-    MatTooltipModule,
+    MatTooltipModule, TranslatePipe,
   ],
 
   template: `
@@ -97,11 +98,11 @@ export interface BusinessDocumentDialogResult {
                    tracking-wider
                    text-[#007979]"
           >
-            Zebron Business Operations
+            {{ 'Zebron Business Operations' | t }}
           </p>
 
           <h2 class="mt-0.5 text-lg font-semibold">
-            {{ isEditMode ? 'Edit Document' : 'Upload Document' }}
+            {{ (isEditMode ? 'Edit Document' : 'Upload Document') | t }}
           </h2>
 
         </div>
@@ -109,8 +110,8 @@ export interface BusinessDocumentDialogResult {
         <button
           mat-icon-button
           type="button"
-          aria-label="Close"
-          matTooltip="Close"
+          [attr.aria-label]="'Close' | t"
+          [matTooltip]="'Close' | t"
           class="!h-9 !w-9 !text-slate-500 hover:!bg-white/60"
           (click)="cancel()"
         >
@@ -146,18 +147,18 @@ export interface BusinessDocumentDialogResult {
           class="sm:col-span-1"
         >
 
-          <mat-label>Document Name</mat-label>
+          <mat-label>{{ 'Document Name' | t }}</mat-label>
 
           <input
             matInput
             formControlName="name"
-            placeholder="e.g. Articles of Organization"
+            [placeholder]="'e.g. Articles of Organization' | t"
           />
 
           @if (form.controls.name.hasError('required')) {
 
             <mat-error>
-              Document name is required.
+              {{ 'Document name is required.' | t }}
             </mat-error>
 
           }
@@ -174,7 +175,7 @@ export interface BusinessDocumentDialogResult {
           class="sm:col-span-1"
         >
 
-          <mat-label>Category</mat-label>
+          <mat-label>{{ 'Category' | t }}</mat-label>
 
           <mat-select formControlName="category">
 
@@ -184,7 +185,7 @@ export interface BusinessDocumentDialogResult {
             ) {
 
               <mat-option [value]="category.value">
-                {{ category.label }}
+                {{ category.label | t }}
               </mat-option>
 
             }
@@ -266,11 +267,11 @@ export interface BusinessDocumentDialogResult {
                 } @else {
 
                   <p class="text-sm font-medium text-[#032D42]">
-                    Select a document
+                    {{ 'Select a document' | t }}
                   </p>
 
                   <p class="text-[11px] text-gray-500">
-                    PDF, Word, Excel, images, or other business records
+                    {{ 'PDF, Word, Excel, images, or other business records' | t }}
                   </p>
 
                 }
@@ -292,7 +293,7 @@ export interface BusinessDocumentDialogResult {
                 </mat-icon>
 
                 <span class="text-xs">
-                  Choose File
+                  {{ 'Choose File' | t }}
                 </span>
 
               </button>
@@ -303,7 +304,7 @@ export interface BusinessDocumentDialogResult {
             @if (fileRequiredError) {
 
               <p class="mt-1 text-xs text-red-600">
-                Please select a file to upload.
+                {{ 'Please select a file to upload.' | t }}
               </p>
 
             }
@@ -347,7 +348,7 @@ export interface BusinessDocumentDialogResult {
             <div class="min-w-0 flex-1">
 
               <p class="text-[10px] font-semibold uppercase tracking-wide text-gray-400">
-                Current File
+                {{ 'Current File' | t }}
               </p>
 
               <p
@@ -363,7 +364,7 @@ export interface BusinessDocumentDialogResult {
                   class="truncate text-[11px] text-[#007979]"
                   [matTooltip]="selectedFile.name"
                 >
-                  Replacement: {{ selectedFile.name }}
+                  {{ 'Replacement: {0}' | t: [selectedFile.name] }}
                 </p>
 
               }
@@ -390,7 +391,7 @@ export interface BusinessDocumentDialogResult {
               </mat-icon>
 
               <span class="text-xs">
-                Replace
+                {{ 'Replace' | t }}
               </span>
 
             </button>
@@ -415,7 +416,7 @@ export interface BusinessDocumentDialogResult {
             matInput
             rows="2"
             formControlName="description"
-            placeholder="Brief description..."
+            [placeholder]="'Brief description...' | t"
           ></textarea>
 
         </mat-form-field>
@@ -427,7 +428,7 @@ export interface BusinessDocumentDialogResult {
 
         <mat-form-field appearance="outline">
 
-          <mat-label>Expiration Date</mat-label>
+          <mat-label>{{ 'Expiration Date' | t }}</mat-label>
 
           <input
             matInput
@@ -463,7 +464,7 @@ export interface BusinessDocumentDialogResult {
           <mat-checkbox formControlName="verified">
 
             <span class="text-sm">
-              Document has been verified
+              {{ 'Document has been verified' | t }}
             </span>
 
           </mat-checkbox>
@@ -486,7 +487,7 @@ export interface BusinessDocumentDialogResult {
             matInput
             rows="2"
             formControlName="notes"
-            placeholder="Additional document notes..."
+            [placeholder]="'Additional document notes...' | t"
           ></textarea>
 
         </mat-form-field>
@@ -514,7 +515,7 @@ export interface BusinessDocumentDialogResult {
         class="!text-sm"
         (click)="cancel()"
       >
-        Cancel
+        {{ 'Cancel' | t }}
       </button>
 
       <button
@@ -529,11 +530,9 @@ export interface BusinessDocumentDialogResult {
         </mat-icon>
 
         <span class="text-sm">
-          {{
-            isEditMode
+          {{ (isEditMode
               ? 'Save Changes'
-              : 'Upload Document'
-          }}
+              : 'Upload Document') | t }}
         </span>
 
       </button>
