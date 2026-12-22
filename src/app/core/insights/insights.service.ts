@@ -9,7 +9,10 @@ import {
   InsightsBeacon,
   InsightsDevice,
   InsightsView,
+  InsightsChannel,
   applicationOf,
+  channelOf,
+  landingOf,
   freshness,
   isRobotUserAgent,
   itemOf,
@@ -29,7 +32,9 @@ const SEND_EVERY_MS = 5 * 60 * 1000;
  * Anonymous visit counts for the Management dashboard (/admin/insights).
  * Counts every visit (no sampling) but sends at most one small beacon each
  * time the page is hidden, or every 5 minutes: whether this is a new visit,
- * the device type and the pages opened (application, and the job, course,
+ * where it came from (a channel name such as Search engines or WhatsApp, from
+ * the referrer's domain or utm_source; never the address), the landing page
+ * group, the device type and the pages opened (application, and the job, course,
  * resource, blog post, Market item or company shown). No account, no
  * identifier, no cookie: the browser keeps only the date of its last visit.
  * Nothing is sent for robots or when Do Not Track / Global Privacy Control
@@ -46,6 +51,8 @@ export class InsightsService {
   private views: InsightsView[] = [];
   private visitFlags: string | null = null;
   private lastPath = '';
+  private channel: InsightsChannel | null = null;
+  private landing: string | null = null;
 
   start(): void {
     if (!this.browser || this.started) return;
@@ -54,6 +61,11 @@ export class InsightsService {
     if (!win || typeof navigator.sendBeacon !== 'function' || !this.allowed(win)) return;
 
     this.visitFlags = this.newVisitFlags(win);
+    if (this.visitFlags !== null) {
+      // Only the channel name and the page group are kept, never the addresses.
+      this.channel = channelOf(this.document.referrer ?? '', win.location.search, win.location.hostname);
+      this.landing = landingOf(win.location.pathname);
+    }
     if (this.router.navigated) this.view(this.router.url);
     this.router.events.subscribe((event) => {
       if (event instanceof NavigationEnd) this.view(event.urlAfterRedirects);
@@ -141,6 +153,8 @@ export class InsightsService {
     if (this.visitFlags !== null) {
       beacon.v = this.visitFlags;
       if (this.document.documentElement.classList.contains('zb-installed')) beacon.i = true;
+      if (this.channel) beacon.ch = this.channel;
+      if (this.landing) beacon.e = this.landing;
     }
     if (members) beacon.s = members;
     this.views = [];

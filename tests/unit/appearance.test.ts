@@ -93,7 +93,7 @@ describe('choice', () => {
   });
 
   it('applies only on converted pages', () => {
-    for (const url of ['/community', '/community/post/abc', '/community?tab=following', '/market/123', '/companies/acme/jobs', '/services', '/rewards/me', '/notifications', '/profile#settings', '/courses/abc/lesson/1', '/test-center/practice', '/jobs', '/jobs/123', '/resources?type=x', '/blog/post', '/knowledge', '/cm', '/cm/jeux', '/login', '/organizations/apply', '/support/tickets/1', '/verify/ABC']) {
+    for (const url of ['/community', '/community/post/abc', '/community?tab=following', '/market/123', '/companies/acme/jobs', '/services', '/rewards/me', '/notifications', '/profile#settings', '/courses/abc/lesson/1', '/test-center/practice', '/jobs', '/jobs/123', '/resources?type=x', '/blog/post', '/knowledge', '/cm', '/cm/jeux', '/login', '/organizations/apply', '/support/tickets/1', '/verify/ABC', '/admin/insights']) {
       expect(followsAppearance(url), url).toBe(true);
     }
     for (const url of ['/', '', '/admin/market', '/admin/jobs', '/partner/org/acme/community', '/partner/org/acme/courses', '/communitys', '/cmx', '/jobsite', '/book/zebron', '/dashboard']) {

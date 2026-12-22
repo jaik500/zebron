@@ -12,8 +12,13 @@ import {
   InsightsItemKind,
   InsightsOutcomes,
   InsightsReport,
+  InsightsMonth,
   buildInsightsReport,
   cleanInsightsBeacon,
+  compareTotals,
+  lastMonths,
+  monthDays,
+  monthTotals,
   incrementTree,
   isRobotUserAgent,
   rangeDays,
@@ -37,6 +42,9 @@ const PAST_DAY_CACHE_MS = 6 * 60 * 60 * 1000;
 const RECENT_DAY_CACHE_MS = 60 * 1000;
 const OUTCOMES_CACHE_MS = 15 * 60 * 1000;
 const NAMES_CACHE_MS = 60 * 60 * 1000;
+const MONTHLY_CACHE_MS = 60 * 60 * 1000;
+/** Months shown on the monthly conversions chart. */
+const MONTHS = 6;
 
 const ITEM_COLLECTIONS: Partial<Record<InsightsItemKind, { collection: string; field: string }>> = {
   job: { collection: 'jobs', field: 'title' },
@@ -53,7 +61,8 @@ function clientAddress(req: express.Request): string | undefined {
  * The Management dashboard on the server:
  * - `POST /api/insights`: anonymous visit beacons (InsightsService), added up in memory;
  * - `recordVitals`: the speed records of `POST /api/vitals`, added up the same way;
- * - `GET /api/admin/insights?range=7|30|90&country=all|US|CM`: the report (platform admins).
+ * - `GET /api/admin/insights?range=7|30|90&country=all|US|CM`: the report (platform admins), with the
+ *   previous period and the same days a year earlier; `view=monthly` gives the last 6 months instead.
  * Rollups: insightsDaily/{yyyy-mm-dd} (field `d`, a map per country, not indexed).
  */
 export function registerInsightsRoutes(app: express.Express, deps: InsightsDeps): { recordVitals: (req: express.Request, record: VitalsRecord) => void } {
@@ -118,33 +127,65 @@ export function registerInsightsRoutes(app: express.Express, deps: InsightsDeps)
 
   const outcomesCache = new Map<string, { value: InsightsOutcomes; at: number }>();
 
-  async function outcomes(range: number, country: InsightsCountryFilter, from: string): Promise<InsightsOutcomes> {
-    const key = `${range}:${country}:${from}`;
+  const timestamp = (day: string) => Timestamp.fromMillis(Date.parse(`${day}T00:00:00Z`));
+
+  const count = (query: Query): Promise<number | null> =>
+    query
+      .count()
+      .get()
+      .then((snapshot) => snapshot.data().count)
+      .catch((error: unknown) => {
+        console.warn('Insights count failed:', error instanceof Error ? error.message : String(error));
+        return null;
+      });
+
+  /** Records with `field` from `from` (inclusive) to `to` (exclusive, open when null). */
+  const between = (query: Query, field: string, from: string, to: string | null): Query => {
+    let q = query.where(field, '>=', timestamp(from));
+    if (to) q = q.where(field, '<', timestamp(to));
+    return q;
+  };
+
+  const usersQuery = (country: InsightsCountryFilter): Query =>
+    country === 'all' ? firestore.collection('users') : firestore.collection('users').where('country', '==', country);
+
+  /** Outcomes from `from` to `to` (null: up to now). `short` counts only sign-ups, applications and enrolments. */
+  async function outcomes(country: InsightsCountryFilter, from: string, to: string | null, short = false): Promise<InsightsOutcomes> {
+    const key = `${country}:${from}:${to}:${short}`;
     const cached = outcomesCache.get(key);
     if (cached && Date.now() - cached.at < OUTCOMES_CACHE_MS) return cached.value;
-    const start = Timestamp.fromMillis(Date.parse(`${from}T00:00:00Z`));
-    const count = (query: Query): Promise<number | null> =>
-      query
-        .count()
-        .get()
-        .then((snapshot) => snapshot.data().count)
-        .catch((error: unknown) => {
-          console.warn('Insights count failed:', error instanceof Error ? error.message : String(error));
-          return null;
-        });
-    let users: Query = firestore.collection('users').where('createdAt', '>=', start);
-    if (country !== 'all') users = users.where('country', '==', country);
     const [signUps, jobApplications, enrolments, completions, examsTaken, examsPassed, organizations] = await Promise.all([
-      count(users),
-      count(firestore.collection('jobApplications').where('createdAt', '>=', start)),
-      count(firestore.collectionGroup('courseProgress').where('startedAt', '>=', start)),
-      count(firestore.collectionGroup('courseProgress').where('completedAt', '>=', start)),
-      count(firestore.collection('quizResults').where('createdAt', '>=', start)),
-      count(firestore.collection('quizResults').where('passed', '==', true).where('createdAt', '>=', start)),
-      count(firestore.collection('organizations').where('createdAt', '>=', start)),
+      count(between(usersQuery(country), 'createdAt', from, to)),
+      count(between(firestore.collection('jobApplications'), 'createdAt', from, to)),
+      count(between(firestore.collectionGroup('courseProgress'), 'startedAt', from, to)),
+      short ? null : count(between(firestore.collectionGroup('courseProgress'), 'completedAt', from, to)),
+      short ? null : count(between(firestore.collection('quizResults'), 'createdAt', from, to)),
+      short ? null : count(between(firestore.collection('quizResults').where('passed', '==', true), 'createdAt', from, to)),
+      short ? null : count(between(firestore.collection('organizations'), 'createdAt', from, to)),
     ]);
     const value = { signUps, jobApplications, enrolments, completions, examsTaken, examsPassed, organizations };
+    if (outcomesCache.size > 200) outcomesCache.clear();
     outcomesCache.set(key, { value, at: Date.now() });
+    return value;
+  }
+
+  const monthlyCache = new Map<string, { value: InsightsMonth[]; at: number }>();
+
+  /** The last 6 months: visits and monthly unique visitors from the day documents, and outcome counts. */
+  async function monthly(country: InsightsCountryFilter): Promise<InsightsMonth[]> {
+    const cached = monthlyCache.get(country);
+    if (cached && Date.now() - cached.at < MONTHLY_CACHE_MS) return cached.value;
+    const months = lastMonths(MONTHS);
+    const value = await Promise.all(
+      months.map(async (month, index) => {
+        const days = monthDays(month);
+        const next = months[index + 1] ? `${months[index + 1]}-01` : null;
+        const [docs, counts] = await Promise.all([dayDocs(days), outcomes(country, `${month}-01`, next, true)]);
+        const totals = monthTotals(docs, country);
+        return { month, ...totals, signUps: counts.signUps, jobApplications: counts.jobApplications, enrolments: counts.enrolments };
+      }),
+    );
+    monthlyCache.set(country, { value, at: Date.now() });
     return value;
   }
 
@@ -209,10 +250,32 @@ export function registerInsightsRoutes(app: express.Express, deps: InsightsDeps)
     const country = countryParam as InsightsCountryFilter;
     try {
       await collector.flush();
-      const days = rangeDays(range);
-      const report = buildInsightsReport(await dayDocs(days), range, country);
-      const [counts] = await Promise.all([req.query['outcomes'] === '0' ? Promise.resolve(undefined) : outcomes(range, country, days[0]), addNames(report)]);
+      if (req.query['view'] === 'monthly') {
+        res.json({ country, months: await monthly(country) });
+        return;
+      }
+      const now = Date.now();
+      const today = utcDay(now);
+      const previousEnd = utcDay(now - range * DAY_MS);
+      const yearEnd = utcDay(now - 365 * DAY_MS);
+      const days = rangeDays(range, today);
+      const previousDays = rangeDays(range, previousEnd);
+      const yearDays = rangeDays(range, yearEnd);
+      const [docs, previousDocs, yearDocs] = await Promise.all([dayDocs(days), dayDocs(previousDays), dayDocs(yearDays)]);
+      const report = buildInsightsReport(docs, range, country, today);
+      const previous = compareTotals(buildInsightsReport(previousDocs, range, country, previousEnd));
+      const lastYear = compareTotals(buildInsightsReport(yearDocs, range, country, yearEnd));
+      const withOutcomes = req.query['outcomes'] !== '0';
+      const [counts, previousCounts] = await Promise.all([
+        withOutcomes ? outcomes(country, days[0], null) : Promise.resolve(undefined),
+        withOutcomes ? outcomes(country, previousDays[0], days[0], true) : Promise.resolve(undefined),
+        addNames(report),
+      ]);
       if (counts) report.outcomes = counts;
+      const previousWithCounts = previousCounts
+        ? { ...(previous ?? { visits: 0, views: 0, visitors: 0, members: 0, newVisitors: 0 }), signUps: previousCounts.signUps, jobApplications: previousCounts.jobApplications, enrolments: previousCounts.enrolments }
+        : previous;
+      report.compare = { previous: previousWithCounts, lastYear };
       res.json(report);
     } catch (error: unknown) {
       console.error('Insights report failed:', error instanceof Error ? error.message : String(error));

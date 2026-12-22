@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.21
+version: 1.22
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -496,10 +496,28 @@ or the tile in Control Center → Overview) shows how Zebron is doing. Choose
   (Apply on Zebron), course enrolments and completions, Test Center results
   and passes, organizations provisioned, and visits per sign-up. These are
   for all countries except sign-ups.
+- **Channels and landing pages:** where visits come from (search engines,
+  Facebook and Instagram, WhatsApp, LinkedIn, email, other websites, direct;
+  a `utm_source` tag in a shared link wins), and the page groups visits
+  start on. Only the channel name and page group are kept.
+- **Big numbers and gauges:** a number with mini bars and its change against
+  the previous period and the same days last year; rates on a dial (sign-up
+  rate, good speed, Test Center pass rate, new or signed-in visitors).
+- **Monthly conversions:** the last 6 months, bars for sign-ups, job
+  applications and enrolments, a line for the sign-up rate.
 - **Speed:** the 75th percentile of LCP, INP, CLS, FCP and TTFB on a quarter
   of real page loads, green, amber or red against Google's thresholds (LCP
   2.5 s / 4 s, INP 200 / 500 ms, CLS 0.1 / 0.25, FCP 1.8 / 3 s, TTFB 0.8 /
   1.8 s), the share of good loads, by application and by connection.
+
+**Your own dashboards.** The page is made of widgets each platform
+administrator arranges for themselves (saved for that person only). Click
+**Customize**: **Add widget** (gallery), drag or **↑**/**↓** to reorder,
+the tune button for **Size** and options (number, chart, items, own period
+and country), × to remove; **New dashboard**, **Rename**, **Delete
+dashboard**, **Set as default** and **Reset to default** (the Top management
+layout). Up to 10 dashboards of 24 widgets. Widgets with the same period and
+country share one load.
 
 Zebron counts visits itself: no cookies, no Google Analytics, no account,
 identifier or IP address stored; robots and browsers with Do Not Track or
@@ -639,3 +657,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.19 | 2026-12-22 | Zebron platform team (written with Claude) | §9: interviews, organizations' applications, My applications, staff notes kept apart. Owner approval needed |
 | 1.20 | 2026-12-22 | Zebron platform team (written with Claude) | §9: employee records, Create employee, setting up Zebron (internal). Owner approval needed |
 | 1.21 | 2026-12-22 | Zebron platform team (written with Claude) | §15: Management dashboard (visitors, what people open, outcomes, speed). Owner approval needed |
+| 1.22 | 2026-12-22 | Zebron platform team (written with Claude) | §15 Management dashboard: personal widget dashboards, channels, landing pages, comparisons, gauges, monthly conversions. Owner approval needed |

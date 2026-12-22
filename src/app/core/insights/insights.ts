@@ -11,7 +11,7 @@
  * (insightsDaily/{yyyy-mm-dd}) at most once a minute per server instance.
  */
 
-import { VITALS_METRICS, VITALS_THRESHOLDS, VitalsMetric, VitalsRecord } from '../performance/web-vitals';
+import { VITALS_METRICS, VITALS_THRESHOLDS, VitalsMetric, VitalsRecord, routeGroup } from '../performance/web-vitals';
 
 export const INSIGHTS_ENDPOINT = '/api/insights';
 export const INSIGHTS_ADMIN_ENDPOINT = '/api/admin/insights';
@@ -132,6 +132,90 @@ export function itemOf(path: string): { kind: InsightsItemKind; id: string } | n
 }
 
 // ---------------------------------------------------------------------------
+// Channels (where a visit comes from) and landing pages
+// ---------------------------------------------------------------------------
+
+export const INSIGHTS_CHANNELS = [
+  { key: 'search', label: 'Search engines' },
+  { key: 'facebook', label: 'Facebook and Instagram' },
+  { key: 'whatsapp', label: 'WhatsApp' },
+  { key: 'linkedin', label: 'LinkedIn' },
+  { key: 'email', label: 'Email' },
+  { key: 'other', label: 'Other websites' },
+  { key: 'direct', label: 'Direct or typed' },
+] as const;
+export type InsightsChannel = (typeof INSIGHTS_CHANNELS)[number]['key'];
+const CHANNEL_KEYS: readonly string[] = INSIGHTS_CHANNELS.map((channel) => channel.key);
+
+const CHANNEL_WORDS: [RegExp, InsightsChannel][] = [
+  [/^(google|bing|yahoo|duckduckgo|ecosia|baidu|yandex|qwant|search|googlequicksearchbox)/, 'search'],
+  [/^(facebook|fb|instagram|ig|meta|katana|messenger)/, 'facebook'],
+  [/^(whatsapp|wa)$|^whatsapp/, 'whatsapp'],
+  [/^(linkedin|lnkd)/, 'linkedin'],
+  [/^(email|e-mail|mail|newsletter|gmail|outlook|gm)$|^(newsletter|mail)/, 'email'],
+];
+
+function channelOfWord(word: string): InsightsChannel | null {
+  const clean = word.toLowerCase().replace(/^www\./, '').replace(/^(m|l|lm|web|mobile)\./, '');
+  for (const [pattern, channel] of CHANNEL_WORDS) if (pattern.test(clean)) return channel;
+  return null;
+}
+
+/**
+ * Where a visit comes from, reduced to a channel name: utm_source first, then
+ * the referrer's domain (android-app:// referrers name the app). Only the
+ * channel is kept, never the address.
+ */
+export function channelOf(referrer: string, search: string, ownHost: string): InsightsChannel {
+  const utm = /[?&]utm_source=([^&#]*)/i.exec(search)?.[1];
+  if (utm) {
+    let word = utm;
+    try {
+      word = decodeURIComponent(utm);
+    } catch {
+      // keep it as sent
+    }
+    return channelOfWord(word) ?? 'other';
+  }
+  if (!referrer) return 'direct';
+  let host = '';
+  try {
+    host = new URL(referrer).hostname.toLowerCase();
+  } catch {
+    return 'other';
+  }
+  if (!host) return 'other';
+  if (host === ownHost.toLowerCase()) return 'direct';
+  if (referrer.startsWith('android-app://')) {
+    const app = host.split('.');
+    return channelOfWord(app[app.length - 1] ?? '') ?? channelOfWord(app[1] ?? '') ?? 'other';
+  }
+  if (/(^|\.)(t\.co|x\.com|twitter\.com)$/.test(host)) return 'other';
+  if (/(^|\.)(wa\.me)$/.test(host)) return 'whatsapp';
+  if (/(^|\.)(lnkd\.in)$/.test(host)) return 'linkedin';
+  if (/(^|\.)(fb\.me|fb\.com)$/.test(host)) return 'facebook';
+  if (/(^|\.)(mail\.google\.com|outlook\.live\.com|outlook\.office\.com|mail\.yahoo\.com)$/.test(host)) return 'email';
+  const parts = host.replace(/^www\./, '').split('.');
+  return channelOfWord(parts.length > 2 && parts[0].length <= 3 ? parts[1] : parts[0]) ?? 'other';
+}
+
+const LANDING = /^\/[a-z0-9/:]{0,60}$/;
+
+/** The landing page of a visit: its route group (no ids), as sent in a beacon. */
+export function landingOf(path: string): string {
+  return routeGroup(path);
+}
+
+/** Map key for a landing page (Firestore field names: no slashes). */
+export function landingKey(page: string): string {
+  return page.split('/').join('~');
+}
+
+export function landingPage(key: string): string {
+  return key.split('~').join('/');
+}
+
+// ---------------------------------------------------------------------------
 // Beacons
 // ---------------------------------------------------------------------------
 
@@ -154,6 +238,10 @@ export interface InsightsBeacon {
   s?: string;
   /** The visit is in the installed app (with `v`). */
   i?: boolean;
+  /** Channel of the visit (with `v`). */
+  ch?: InsightsChannel;
+  /** Landing page route group (with `v`), e.g. /jobs/:id. */
+  e?: string;
   p: InsightsView[];
 }
 
@@ -168,7 +256,9 @@ function isObject(value: unknown): value is Record<string, unknown> {
 /** Checks a beacon sent by a browser; null when anything is off. */
 export function cleanInsightsBeacon(input: unknown): InsightsBeacon | null {
   if (!isObject(input)) return null;
-  const { dv, v, s, i, p } = input;
+  const { dv, v, s, i, p, ch, e } = input;
+  if (ch !== undefined && (v === undefined || typeof ch !== 'string' || !CHANNEL_KEYS.includes(ch))) return null;
+  if (e !== undefined && (v === undefined || typeof e !== 'string' || !LANDING.test(e))) return null;
   if (typeof dv !== 'string' || !(INSIGHTS_DEVICES as readonly string[]).includes(dv)) return null;
   if (v !== undefined && (typeof v !== 'string' || !VISIT_FLAGS.test(v))) return null;
   if (s !== undefined && (typeof s !== 'string' || !s || !MEMBER_FLAGS.test(s))) return null;
@@ -191,6 +281,8 @@ export function cleanInsightsBeacon(input: unknown): InsightsBeacon | null {
   if (v !== undefined) beacon.v = v;
   if (s !== undefined) beacon.s = s;
   if (i) beacon.i = true;
+  if (ch !== undefined) beacon.ch = ch as InsightsChannel;
+  if (e !== undefined) beacon.e = e as string;
   return beacon;
 }
 
@@ -314,6 +406,10 @@ export interface InsightsCounters {
   s?: Letters;
   /** Visits by device type. */
   dev?: Partial<Record<InsightsDevice, number>>;
+  /** Visits by channel. */
+  ch?: Record<string, number>;
+  /** Visits by landing page (keys: landingKey). */
+  land?: Record<string, number>;
   /** Page views by application. */
   app?: Record<string, number>;
   /** Page views by item: item.job.{id}. */
@@ -348,6 +444,8 @@ export function addBeacon(counters: InsightsCounters, beacon: InsightsBeacon): v
     if (beacon.i) bump(target, 'installed');
     bump(child(target, 'dev'), beacon.dv);
     addLetters(target, 'u', beacon.v.replace('n', ''));
+    if (beacon.ch) bump(child(target, 'ch'), beacon.ch);
+    if (beacon.e) bump(child(target, 'land'), landingKey(beacon.e));
   }
   if (beacon.s) addLetters(target, 's', beacon.s);
   if (beacon.p.length) {
@@ -441,6 +539,7 @@ export class InsightsBuffer {
     const out = [...this.days.entries()].map(([day, countries]) => {
       const d: Partial<Record<InsightsCountry, InsightsCounters>> = {};
       for (const [country, counters] of countries) {
+        if (counters.land) counters.land = Object.fromEntries(topEntries(counters.land, maxItemsPerKind));
         if (counters.item) {
           for (const kind of Object.keys(counters.item) as InsightsItemKind[]) {
             counters.item[kind] = Object.fromEntries(topEntries(counters.item[kind], maxItemsPerKind));
@@ -489,6 +588,27 @@ export interface InsightsSpeedRow {
   p75: Partial<Record<VitalsMetric, number | null>>;
 }
 
+export interface InsightsCompareTotals {
+  visits: number;
+  views: number;
+  visitors: number;
+  members: number;
+  newVisitors: number;
+  signUps?: number | null;
+  jobApplications?: number | null;
+  enrolments?: number | null;
+}
+
+export interface InsightsMonth {
+  /** yyyy-mm */
+  month: string;
+  visits: number;
+  visitors: number;
+  signUps: number | null;
+  jobApplications: number | null;
+  enrolments: number | null;
+}
+
 export interface InsightsOutcomes {
   signUps: number | null;
   jobApplications: number | null;
@@ -520,6 +640,12 @@ export interface InsightsReport {
     installedVisits: number;
     viewsPerVisit: number;
   };
+  /** Visits by channel, most first. */
+  channels: { key: string; label: string; visits: number }[];
+  /** The 10 most common landing pages. */
+  landing: { page: string; visits: number }[];
+  /** The same totals for the period before and for the same days a year earlier (null: no data). */
+  compare?: { previous: InsightsCompareTotals | null; lastYear: InsightsCompareTotals | null };
   /** Visits by country (only when the filter is all). */
   countries: Partial<Record<InsightsCountry, number>>;
   devices: Partial<Record<InsightsDevice, number>>;
@@ -627,6 +753,11 @@ export function buildInsightsReport(
     .filter((app) => app.views > 0)
     .sort((a, b) => b.views - a.views);
 
+  const channels = INSIGHTS_CHANNELS.map((channel) => ({ key: channel.key, label: channel.label, visits: total.ch?.[channel.key] ?? 0 }))
+    .filter((channel) => channel.visits > 0)
+    .sort((a, b) => b.visits - a.visits);
+  const landing = topEntries(total.land, 10).map(([key, count]) => ({ page: landingPage(key), visits: count }));
+
   const top: InsightsReport['top'] = {};
   for (const kind of INSIGHTS_ITEM_KINDS) {
     const entries = topEntries(total.item?.[kind], 10);
@@ -663,6 +794,8 @@ export function buildInsightsReport(
       installedVisits: total.installed ?? 0,
       viewsPerVisit: visits ? Math.round((views / visits) * 10) / 10 : 0,
     },
+    channels,
+    landing,
     countries,
     devices: total.dev ?? {},
     apps,
@@ -677,3 +810,51 @@ export function buildInsightsReport(
   };
 }
 
+
+/** The totals compared on KPI cards; null when the days hold no data at all. */
+export function compareTotals(report: InsightsReport): InsightsCompareTotals | null {
+  const t = report.totals;
+  if (!t.visits && !t.views) return null;
+  return { visits: t.visits, views: t.views, visitors: t.visitors, members: t.members, newVisitors: t.newVisitors };
+}
+
+/** Change from `before` to `now` (0.25 = +25%); null when there is nothing to compare with. */
+export function change(now: number | null | undefined, before: number | null | undefined): number | null {
+  if (now === null || now === undefined || !before) return null;
+  return (now - before) / before;
+}
+
+/** The last `count` months (yyyy-mm, oldest first) ending with today's month. */
+export function lastMonths(count: number, today = utcDay()): string[] {
+  const [year, month] = today.split('-').map(Number);
+  return Array.from({ length: count }, (_, index) => {
+    const date = new Date(Date.UTC(year, month - 1 - (count - 1 - index), 1));
+    return date.toISOString().slice(0, 7);
+  });
+}
+
+/** Every day of a month (yyyy-mm), up to today. */
+export function monthDays(month: string, today = utcDay()): string[] {
+  const [year, m] = month.split('-').map(Number);
+  const days: string[] = [];
+  for (let day = 1; day <= 31; day++) {
+    const date = new Date(Date.UTC(year, m - 1, day));
+    if (date.getUTCMonth() !== m - 1) break;
+    const key = date.toISOString().slice(0, 10);
+    if (key > today) break;
+    days.push(key);
+  }
+  return days;
+}
+
+/** Visits and monthly unique visitors (letter m) of one month from its day documents. */
+export function monthTotals(docs: readonly InsightsDayDoc[], country: InsightsCountryFilter): { visits: number; visitors: number } {
+  const sum: InsightsCounters = {};
+  for (const doc of docs) {
+    for (const code of INSIGHTS_COUNTRIES) {
+      if (country !== 'all' && code !== country) continue;
+      mergeCounters(sum, doc.d?.[code]);
+    }
+  }
+  return { visits: sum.visits ?? 0, visitors: sum.u?.m ?? 0 };
+}

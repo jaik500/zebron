@@ -124,7 +124,7 @@
   <script id="zb-appearance">
     (function () {
       try {
-        if (!/^\/(community|market|companies|services|rewards|notifications|profile|courses|test-center|verify|jobs|find|resources|bootcamps|submit|knowledge|blog|support|contact|tax-calculator|kids|cm|apps|about|donate|search|faq|privacy|terms|policies|accessibility|login|register|organizations)(?=[/?#]|$)/.test(location.pathname)) return;
+        if (!/^\/(community|market|companies|services|rewards|notifications|profile|courses|test-center|verify|jobs|find|resources|bootcamps|submit|knowledge|blog|support|contact|tax-calculator|kids|cm|apps|about|donate|search|faq|privacy|terms|policies|accessibility|login|register|organizations|admin\/insights)(?=[/?#]|$)/.test(location.pathname)) return;
         var choice = (localStorage.getItem('zebron.appearance') || '').split(':');
         var root = document.documentElement;
         if (choice[0] === 'dark' || (choice[0] === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)) root.classList.add('zb-dark');

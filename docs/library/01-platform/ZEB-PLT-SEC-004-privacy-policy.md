@@ -3,7 +3,7 @@ id: ZEB-PLT-SEC-004
 title: "Privacy policy (proposed new text for zebron.org/privacy)"
 application: Platform
 type: Security
-version: 0.2
+version: 0.3
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -87,8 +87,9 @@ why, where, for how long, and your rights. Contact: the
   we count visits ourselves, without cookies, advertising trackers or Google
   Analytics. Your browser keeps only the date of its last visit on your
   device and sends anonymous counts (a new visit, the device type, the pages
-  opened, whether you were signed in without saying who you are, and page
-  speed). No account, identifier or IP address is sent with them or stored.
+  opened, the channel the visit came from as a name only, such as a search
+  engine or WhatsApp, the kind of page it started on, whether you were
+  signed in without saying who you are, and page speed). No account, identifier or IP address is sent with them or stored.
   Nothing is counted when your browser has Do Not Track or Global Privacy
   Control turned on.
 
@@ -174,3 +175,4 @@ Questions about this policy or your data: the [contact page](/contact) or
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-06 | Zebron platform team (written with Claude) | First draft of the new text, for the owner's and the lawyer's review |
 | 0.2 | 2026-12-22 | Zebron platform team (written with Claude) | §3: anonymous visit counts (Management dashboard), as on the live page |
+| 0.3 | 2026-12-22 | Zebron platform team (written with Claude) | §3 Visit counts: the channel name and the kind of landing page, as on the live page |

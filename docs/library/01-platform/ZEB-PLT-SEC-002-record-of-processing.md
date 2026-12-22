@@ -3,7 +3,7 @@ id: ZEB-PLT-SEC-002
 title: "Record of processing: what Zebron stores, where, why and for how long"
 application: Platform
 type: Security
-version: 0.2
+version: 0.3
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -65,7 +65,7 @@ facts to confirm in the Google Cloud console before the record is approved.
 | Help assistant and AI tools (`aiUsage`, `aiUsageDaily`, `aiUsageLog`, `assistantUsage`) | User id, which tool, token counts and cost; **not the questions or answers** | Limit use and pay for the AI service | Platform administrators | **To decide** (suggested: 13 months) |
 | Abuse protection (`formSubmissionLimits`, reCAPTCHA) | Counters per form; reCAPTCHA signals sent to Google | Stop spam on public forms | Nobody (automatic) | 2 days (automatic) |
 | Country from the IP address | IP address, looked up on Zebron's server and then discarded | Show the jobs and blog posts for the visitor's country | Nobody | Not stored |
-| Visit counts and page speed (`insightsDaily`, Management dashboard) | Anonymous daily totals only: visits, page views, device type, country (from the IP address, then discarded), application and job/course/resource/blog/Market/company ids viewed, speed measurements. **No account, identifier, cookie or IP address.** The browser keeps the date of its last visit in its own storage, never sent. Not counted with Do Not Track or Global Privacy Control | Understand use and speed of the platform | Platform administrators | **To decide** (suggested: 25 months) |
+| Visit counts and page speed (`insightsDaily`, Management dashboard) | Anonymous daily totals only: visits, page views, device type, country (from the IP address, then discarded), application and job/course/resource/blog/Market/company ids viewed, the channel a visit came from (a name such as "Search engines", never the address), the landing page group (such as `/jobs/:id`), speed measurements. **No account, identifier, cookie or IP address.** The browser keeps the date of its last visit in its own storage, never sent. Not counted with Do Not Track or Global Privacy Control | Understand use and speed of the platform | Platform administrators | **To decide** (suggested: 25 months) |
 | Audit logs (`auditLogs`, `organizations/{id}/auditLogs`, `operationalEvents`) | Who did what, when (user id, action) | Security, investigation, the organization's own history | Platform administrators; the organization's administrators for its own log | **To decide** (suggested: 2 years) |
 | Backups (`platformBackups`, Storage `platform-backups/`) | A complete copy of the platform database and of the sign-in accounts (no password hashes) | Restore after a failure or a mistake | Platform administrators | **To decide** (suggested: keep the last 30 days) |
 
@@ -116,3 +116,4 @@ an authorization), and should more of the data move to europe-west9?
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-06 | Zebron platform team (written with Claude) | First draft, from the code and the data tenancy plan |
 | 0.2 | 2026-12-22 | Zebron platform team (written with Claude) | Visit counts and page speed (Management dashboard) |
+| 0.3 | 2026-12-22 | Zebron platform team (written with Claude) | Visit counts: channel names and landing page groups; per-person dashboard layouts (users/{uid}/preferences/insightsDashboards, layout only) |
