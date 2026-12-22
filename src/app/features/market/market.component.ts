@@ -131,7 +131,7 @@ const RECENT_KEY = 'zebron.market.recent';
 
       <!-- Categories -->
       <!-- Categories: All stays in view; the others scroll, with ‹ › arrows. -->
-      <app-chip-scroller class="mt-3 block" label="Categories">
+      <app-chip-scroller class="mt-3 block" [label]="'Categories' | t">
         <button chipFixed type="button" (click)="setCategory('')" [attr.aria-pressed]="!category()"
           data-testid="market-chip-all" class="shrink-0 rounded-full border px-3 py-1.5 text-sm" [class]="!category() ? activeChip : chip">{{ 'All' | t }}</button>
         @for (c of categories; track c.key) {

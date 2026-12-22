@@ -51,24 +51,33 @@ export class PageTitleService {
      * it, and pages that don't no longer keep the previous page's title.
      */
     this.router.events.subscribe((event) => {
-      if (!(event instanceof ResolveEnd)) {
-        return;
+      if (event instanceof ResolveEnd) {
+        this.applyRoute(event.state.root);
       }
+    });
+    // Opened directly on a page: the first navigation may have resolved
+    // before this service existed, so read the current route once too
+    // (header only: the page may already have set the tab title).
+    this.applyRoute(this.router.routerState.snapshot.root, false);
+  }
 
-      const routeTitle = this.routeTitle(event.state.root);
-      const header = this.routeData<string>(event.state.root, 'header');
+  /** Header and tab title from a route's data.title / data.header. */
+  private applyRoute(root: ActivatedRouteSnapshot, setDocumentTitle = true): void {
+    {
+      const routeTitle = this.routeTitle(root);
+      const header = this.routeData<string>(root, 'header');
 
       this.titleState.set(header ?? (routeTitle ? this.headerTitle(routeTitle) : DEFAULT_PAGE_TITLE));
       this.organizationHeaderId.set(
-        this.routeData<boolean>(event.state.root, 'organizationHeader')
-          ? this.routeParam(event.state.root, 'organizationId')
+        this.routeData<boolean>(root, 'organizationHeader')
+          ? this.routeParam(root, 'organizationId')
           : null,
       );
 
-      if (routeTitle) {
+      if (routeTitle && setDocumentTitle) {
         this.documentTitle.setTitle(this.translateTitle(routeTitle));
       }
-    });
+    }
   }
 
   /** Title from the deepest route that declares data.title. */

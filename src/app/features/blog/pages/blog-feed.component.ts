@@ -36,7 +36,7 @@ import { ChipScrollerComponent } from '../../../shared/components/chip-scroller/
         <!-- Topics -->
         @if (store.topics().length > 1) {
           <!-- All stays in view; the other topics scroll, with ‹ › arrows. -->
-          <app-chip-scroller class="mb-5 block" label="Topics">
+          <app-chip-scroller class="mb-5 block" [label]="'Topics' | t">
             <button
               chipFixed type="button"
               (click)="store.setTopic('All')"

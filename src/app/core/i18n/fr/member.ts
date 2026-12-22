@@ -559,6 +559,7 @@ export const FR_MEMBER: Readonly<Record<string, string>> = {
   'Show Ask for help': 'Afficher Demander de l’aide',
   'Ask for help is hidden. To bring it back: More in the bottom bar on phones, or the footer on computers.': 'Demander de l’aide est masqué. Pour le retrouver : Plus dans la barre du bas sur téléphone, ou le pied de page sur ordinateur.',
   'Help & support': 'Aide et assistance',
+  'Resource Directory': 'Annuaire des ressources',
   'More categories': 'Plus de catégories',
   'Previous categories': 'Catégories précédentes',
   'Need help now?': 'Besoin d’aide maintenant ?',

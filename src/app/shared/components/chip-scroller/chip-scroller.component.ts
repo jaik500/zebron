@@ -30,7 +30,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
             <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px] !leading-none">chevron_left</mat-icon>
           </button>
         }
-        <div #row (scroll)="update()" class="flex gap-2 overflow-x-auto scroll-smooth pb-1 [scrollbar-width:none]" role="group" [attr.aria-label]="label() | t">
+        <div #row (scroll)="update()" class="flex gap-2 overflow-x-auto scroll-smooth pb-1 [scrollbar-width:none]" role="group" [attr.aria-label]="label()">
           <ng-content />
         </div>
         @if (canRight()) {

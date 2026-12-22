@@ -17,6 +17,7 @@ import {
   MatIconModule,
 } from '@angular/material/icon';
 import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
+import { PageBarComponent } from '../../../../shared/components/page-bar/page-bar.component';
 
 
 @Component({
@@ -28,114 +29,18 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 
   imports: [
     RouterLink,
-    MatIconModule, TranslatePipe,
+    MatIconModule, TranslatePipe, PageBarComponent,
   ],
 
   template: `
 
-   <header
-  class="border-b
-         border-white/10
-         bg-navy"
->
-  <div
-    class="mx-auto
-           flex
-           max-w-7xl
-           items-center
-           justify-between
-           px-5
-           py-2
-           sm:px-6
-           lg:px-8"
-  >
-
-    <!-- Logo -->
-
-    <a
-      routerLink="/"
-      class="flex
-             items-center
-             gap-2
-             text-white"
-      [attr.aria-label]="'Zebron home' | t"
-    >
-
-      <img
-        src="/zebron-favicon.svg"
-        alt=""
-        class="h-7
-               w-7"
-      />
-
-      <span
-        class="text-lg
-               font-bold
-               tracking-tight"
-      >
-        Zebron
-      </span>
-
-    </a>
-
-    <!-- Desktop navigation -->
-
-    <nav
-      class="hidden
-             items-center
-             gap-6
-             md:flex"
-      [attr.aria-label]="'Primary navigation' | t"
-    >
-
-      <a
-        routerLink="/resources"
-        class="text-sm
-               font-medium
-               text-white
-               transition
-               hover:text-[#12BFC3]"
-      >
-        {{ 'Resources' | t }}
-      </a>
-
-      <a
-        routerLink="/jobs"
-        class="text-sm
-               font-medium
-               text-white
-               transition
-               hover:text-[#12BFC3]"
-      >
-        {{ 'Find Jobs' | t }}
-      </a>
-
-      <a
-        routerLink="/about"
-        class="text-sm
-               font-medium
-               text-white
-               transition
-               hover:text-[#12BFC3]"
-      >
-        {{ 'About' | t }}
-      </a>
-
-      <a
-        routerLink="/contact"
-        class="text-sm
-               font-medium
-               text-white
-               transition
-               hover:text-[#12BFC3]"
-      >
-        Contact
-      </a>
-
-    </nav>
-
-  </div>
-</header>
+   <!-- Page bar (standard). The Zebron header above shows the page name. -->
+   <app-page-bar icon="help_outline" [title]="'Frequently Asked Questions' | t"
+     [text]="'Answers to common questions about finding resources, discovering opportunities, and using Zebron.' | t">
+     <a routerLink="/contact" class="zb-bar-action" [attr.aria-label]="'Contact' | t">
+       <mat-icon aria-hidden="true">mail</mat-icon><span class="max-sm:hidden">{{ 'Contact' | t }}</span>
+     </a>
+   </app-page-bar>
 
 
     <main class="bg-gray-50">
@@ -145,54 +50,9 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
                sm:px-6 sm:py-4 lg:px-8"
       >
 
-        <!-- Intro -->
-
-        <div class="text-center">
-
-          <div
-            class="mx-auto flex h-12 w-12 items-center justify-center
-                   rounded-full bg-brand-soft"
-          >
-
-            <mat-icon
-              aria-hidden="true"
-              class="!text-brand"
-            >
-              help_outline
-            </mat-icon>
-
-          </div>
-
-
-          <p
-            class="mt-5 text-sm font-bold uppercase
-                   tracking-wider text-brand"
-          >
-            {{ 'Help Center' | t }}
-          </p>
-
-
-          <h1
-            class="mt-2 text-3xl font-bold tracking-tight
-                   text-navy sm:text-4xl"
-          >
-            {{ 'Frequently Asked Questions' | t }}
-          </h1>
-
-
-          <p
-            class="mx-auto mt-4 max-w-2xl text-sm leading-6
-                   text-gray-600 sm:text-base"
-          >
-            {{ 'Answers to common questions about finding resources, discovering opportunities, and using Zebron.' | t }}
-          </p>
-
-        </div>
-
-
         <!-- Questions -->
 
-        <div class="mt-10 space-y-4">
+        <div class="space-y-4">
 
 
           <article

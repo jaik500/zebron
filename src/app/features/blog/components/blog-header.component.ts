@@ -21,12 +21,13 @@ import { BlogTab } from '../blog-access.service';
   host: { class: 'sticky top-14 z-40 block' },
   imports: [NgClass, RouterLink, MatFormFieldModule, MatIconModule, MatInputModule, TranslatePipe],
   template: `
-    <header class="bg-gradient-to-r from-brand via-brand-via to-brand-end text-white">
-      <div class="mx-auto max-w-7xl px-4 pt-3 sm:px-6 lg:px-8">
-        <div class="flex flex-wrap items-center gap-x-4 gap-y-2">
+    <header class="border-b border-black/10 bg-linear-to-r from-brand-dark via-brand to-brand text-white shadow-[0_2px_8px_rgba(3,45,66,0.18)]">
+      <div class="mx-auto max-w-7xl px-4 pt-1.5 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5">
           <div class="min-w-0 flex-1">
-            <h1 class="truncate text-lg font-semibold">{{ title() | t }}</h1>
-            <p class="truncate text-xs text-white/80">{{ subtitle() | t }}</p>
+            <!-- The Zebron header shows the page name: the title is for screen readers. -->
+            <h1 class="sr-only">{{ title() | t }}</h1>
+            <p class="truncate text-[13px] font-medium text-white">{{ subtitle() | t }}</p>
           </div>
 
           @if (showSearch()) {
@@ -38,6 +39,7 @@ import { BlogTab } from '../blog-access.service';
             <mat-form-field
               appearance="outline"
               class="zb-field zb-field--flush zb-search"
+              style="--mat-form-field-container-height: 34px; --mat-form-field-container-vertical-padding: 5px"
               subscriptSizing="dynamic"
             >
               <mat-label>{{ 'Search posts' | t }}</mat-label>
@@ -62,7 +64,7 @@ import { BlogTab } from '../blog-access.service';
               (click)="mobileSearchOpen.set(!mobileSearchOpen())"
               aria-controls="blog-search"
               [attr.aria-expanded]="mobileSearchOpen()"
-              class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-white/90 transition hover:bg-always-white/15 hover:text-white focus:outline-none focus:ring-2 focus:ring-white/50 sm:hidden"
+              class="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-white/90 transition hover:bg-always-white/15 hover:text-white focus:outline-none focus:ring-2 focus:ring-white/50 sm:hidden"
               [ngClass]="{ 'bg-always-white/15': mobileSearchOpen() }"
               [attr.aria-label]="(mobileSearchOpen() ? 'Hide search' : 'Search') | t"
               [title]="(mobileSearchOpen() ? 'Hide search' : 'Search') | t"
@@ -74,7 +76,7 @@ import { BlogTab } from '../blog-access.service';
           @if (writeLink(); as link) {
             <a
               [routerLink]="link"
-              class="inline-flex h-10 shrink-0 items-center gap-1.5 rounded-lg bg-white px-3.5 text-sm font-bold text-brand shadow-sm transition hover:bg-teal-50 focus:outline-none focus:ring-2 focus:ring-white/60"
+              class="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg bg-white px-3 text-sm font-bold text-brand shadow-sm transition hover:bg-teal-50 focus:outline-none focus:ring-2 focus:ring-white/60"
             >
               <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">edit_square</mat-icon>
               {{ 'Write' | t }}
@@ -82,11 +84,11 @@ import { BlogTab } from '../blog-access.service';
           }
         </div>
 
-        <nav class="-mx-1 mt-3 flex gap-1 overflow-x-auto px-1 [scrollbar-width:none]" [attr.aria-label]="'Blog sections' | t">
+        <nav class="-mx-1 mt-1.5 flex gap-1 overflow-x-auto px-1 [scrollbar-width:none]" [attr.aria-label]="'Blog sections' | t">
           @for (tab of tabs(); track tab.key) {
             <a
               [routerLink]="tab.link"
-              class="inline-flex shrink-0 items-center gap-1.5 rounded-t-lg px-3.5 py-2 text-sm transition focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white/50"
+              class="inline-flex shrink-0 items-center gap-1.5 rounded-t-lg px-3 py-1.5 text-sm transition focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white/50"
               [ngClass]="
                 tab.key === active()
                   ? 'bg-slate-50 font-bold text-brand'

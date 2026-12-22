@@ -1,3 +1,5 @@
+import { MatIconModule } from '@angular/material/icon';
+import { PageBarComponent } from '../../../../shared/components/page-bar/page-bar.component';
 import { Component, inject, signal } from '@angular/core';
 
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
@@ -21,82 +23,19 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
   selector: 'app-contact',
   standalone: true,
 
-  imports: [ReactiveFormsModule, RouterLink, MatFormFieldModule, MatInputModule, TranslatePipe],
+  imports: [ReactiveFormsModule, RouterLink, MatFormFieldModule, MatInputModule, MatIconModule, TranslatePipe, PageBarComponent],
 
   template: `
     <main class="min-h-screen bg-gray-50 pt-16">
       <!-- =====================================================
            Zebron Contact Header
            ===================================================== -->
-      <section
-        class="bg-[#004242]/90
-         py-1
-         text-white
-         sm:py-2"
-      >
-        <div class="zb-page">
-          <!-- Header row -->
-
-          <div
-            class="flex
-             items-center
-             justify-between
-             gap-4"
-          >
-            <!-- Title -->
-
-            <div class="min-w-0">
-              <p
-                class="text-xs
-                 font-bold
-                 uppercase
-                 tracking-[0.18em]
-                 text-[#7DD3D3]"
-              >
-                {{ 'Get in touch' | t }}
-              </p>
-            </div>
-
-            <!-- Resource Directory -->
-
-            <a
-              routerLink="/resources"
-              class="shrink-0
-               text-sm
-               font-semibold
-               text-white/80
-               transition
-               hover:text-[#12BFC3]"
-            >
-              {{ '← Resource Directory' | t }}
-            </a>
-          </div>
-
-          <!-- Description -->
-
-          <p
-            class="mt-1
-             max-w-3xl
-             text-sm
-             leading-5
-             text-blue-100
-             sm:text-base
-             sm:leading-6"
-          >
-            {{ 'Have a question, suggestion, partnership idea, or need help with something on Zebron? Send us a message.' | t }}
-          </p>
-
-          <!-- Accent -->
-
-          <div
-            class="mt-2
-             h-1
-             w-12
-             rounded-full
-             bg-brand"
-          ></div>
-        </div>
-      </section>
+      <app-page-bar icon="mail" [title]="'Contact us' | t"
+        [text]="'Have a question, suggestion, partnership idea, or need help with something on Zebron? Send us a message.' | t">
+        <a routerLink="/resources" class="zb-bar-action" [attr.aria-label]="'Resource Directory' | t">
+          <mat-icon aria-hidden="true">travel_explore</mat-icon><span class="max-sm:hidden">{{ 'Resource Directory' | t }}</span>
+        </a>
+      </app-page-bar>
 
       <!-- =====================================================
            Main Content
