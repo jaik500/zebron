@@ -22,6 +22,11 @@
 // Last, so it wins over the light values in the files above.
 @use './styles/appearance';
 
+// Tailwind's dark: classes follow Zebron's dark mode (html.zb-dark, set only on
+// converted pages when the person chose dark), never the device setting alone,
+// so a page is never half dark.
+@custom-variant dark (&:where(.zb-dark, .zb-dark *));
+
 html {
   height: 100%;
   @include mat.theme((

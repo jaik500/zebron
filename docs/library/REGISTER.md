@@ -125,6 +125,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-077 | 2026-12-22: jobs in Google search, official logo share picture | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-077-2026-12-22.md` |
 | ZEB-PLT-RN-078 | 2026-12-22: My applications direct link fix | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-078-2026-12-22.md` |
 | ZEB-PLT-RN-079 | 2026-12-22: employee records phase 1 | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-079-2026-12-22.md` |
+| ZEB-PLT-RN-080 | 2026-12-22: dark mode colours on new pages | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-080-2026-12-22.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
