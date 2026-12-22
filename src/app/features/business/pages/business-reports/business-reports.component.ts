@@ -131,7 +131,7 @@ interface FinancialTrend {
                 </mat-icon>
 
                 <span>
-                  {{ option.label }}
+                  {{ option.label | t }}
                 </span>
               </button>
             }
@@ -556,7 +556,7 @@ interface FinancialTrend {
                   <!-- Period heading -->
                   <div class="mb-2 flex items-center justify-between">
                     <span class="text-xs font-medium text-slate-600">
-                      {{ period.label }}
+                      {{ period.label | t }}
                     </span>
 
                     <span

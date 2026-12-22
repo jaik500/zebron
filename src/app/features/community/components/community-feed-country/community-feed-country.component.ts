@@ -46,7 +46,7 @@ import { CommunityStore } from '../../store/community.store';
         @for (option of options(); track option.code) {
           <button mat-menu-item type="button" (click)="choose(option.code)" [attr.aria-current]="option.code === feedCountry() ? 'true' : null">
             <mat-icon [style.color]="option.code === feedCountry() ? 'var(--text-color-brand)' : null">{{ option.code === feedCountry() ? 'check' : (option.code ? 'flag' : 'public') }}</mat-icon>
-            <span [class.font-semibold]="option.code === feedCountry()">{{ option.label }}</span>
+            <span [class.font-semibold]="option.code === feedCountry()">{{ option.label | t }}</span>
           </button>
         }
       </mat-menu>

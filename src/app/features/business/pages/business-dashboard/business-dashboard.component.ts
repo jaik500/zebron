@@ -687,7 +687,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
                               <!-- Month header -->
                               <div class="mb-2 flex items-center justify-between gap-3">
                                 <span class="w-10 text-xs font-semibold text-slate-700">
-                                  {{ month.label }}
+                                  {{ month.label | t }}
                                 </span>
 
                                 <div class="flex flex-1 items-center justify-end gap-3">

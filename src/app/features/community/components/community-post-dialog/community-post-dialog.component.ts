@@ -66,7 +66,7 @@ export type CommunityPostDialogResult =
           </p>
           <mat-radio-group class="flex flex-col gap-1" [ngModel]="reason()" (ngModelChange)="reason.set($event)">
             @for (option of reasons; track option.value) {
-              <mat-radio-button [value]="option.value">{{ option.label }}</mat-radio-button>
+              <mat-radio-button [value]="option.value">{{ option.label | t }}</mat-radio-button>
             }
           </mat-radio-group>
           <mat-form-field appearance="outline" class="mt-4 w-full">

@@ -89,7 +89,7 @@ interface ProgramDraft extends Omit<BootcampProgram, 'skills' | 'certifications'
                     <mat-label>{{ 'Field' | t }}</mat-label>
                     <mat-select [name]="'field' + index" [(ngModel)]="program.field">
                       @for (option of fields; track option.value) {
-                        <mat-option [value]="option.value">{{ option.label }}</mat-option>
+                        <mat-option [value]="option.value">{{ option.label | t }}</mat-option>
                       }
                     </mat-select>
                   </mat-form-field>
@@ -104,7 +104,7 @@ interface ProgramDraft extends Omit<BootcampProgram, 'skills' | 'certifications'
                     <mat-label>Format</mat-label>
                     <mat-select [name]="'format' + index" [(ngModel)]="program.format">
                       @for (option of formats; track option.value) {
-                        <mat-option [value]="option.value">{{ option.label }}</mat-option>
+                        <mat-option [value]="option.value">{{ option.label | t }}</mat-option>
                       }
                     </mat-select>
                   </mat-form-field>
@@ -112,7 +112,7 @@ interface ProgramDraft extends Omit<BootcampProgram, 'skills' | 'certifications'
                     <mat-label>{{ 'Schedule' | t }}</mat-label>
                     <mat-select [name]="'schedule' + index" [(ngModel)]="program.schedule">
                       @for (option of schedules; track option.value) {
-                        <mat-option [value]="option.value">{{ option.label }}</mat-option>
+                        <mat-option [value]="option.value">{{ option.label | t }}</mat-option>
                       }
                     </mat-select>
                   </mat-form-field>
@@ -147,7 +147,7 @@ interface ProgramDraft extends Omit<BootcampProgram, 'skills' | 'certifications'
                         [ngModel]="program.financing.includes(option.value)"
                         (ngModelChange)="toggleFinancing(program, option.value, $event)"
                       >
-                        {{ option.label }}
+                        {{ option.label | t }}
                       </mat-checkbox>
                     }
                   </div>

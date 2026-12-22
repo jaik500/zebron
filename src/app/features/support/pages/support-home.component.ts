@@ -147,7 +147,7 @@ interface RecipientOption {
                     [attr.aria-pressed]="category === option.value"
                     (click)="category = option.value"
                   >
-                    <span class="block text-sm font-semibold text-gray-900">{{ option.label }}</span>
+                    <span class="block text-sm font-semibold text-gray-900">{{ option.label | t }}</span>
                     <span class="block text-xs text-gray-500">{{ option.hint }}</span>
                   </button>
                 }
@@ -243,7 +243,7 @@ interface RecipientOption {
               <button type="button" class="rounded-full border px-3 py-1 text-sm"
                 [class]="statusFilter() === filter.key ? 'border-teal-700 bg-teal-50 text-teal-800' : 'border-gray-200 bg-white text-gray-700'"
                 (click)="statusFilter.set(filter.key)">
-                {{ filter.label }}
+                {{ filter.label | t }}
               </button>
             }
             <button mat-icon-button type="button" class="!ml-auto" [attr.aria-label]="'Refresh' | t" [title]="'Refresh' | t" [disabled]="loading()" (click)="loadMine()">

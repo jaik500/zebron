@@ -298,7 +298,7 @@ import { CourseService } from '../../../courses/course.service';
                            font-medium
                            text-[#007979]"
                   >
-                    {{ formatEmploymentType(currentJob.employmentType) }}
+                    {{ formatEmploymentType(currentJob.employmentType) | t }}
                   </span>
 
                   <span
@@ -312,7 +312,7 @@ import { CourseService } from '../../../courses/course.service';
                            font-medium
                            text-gray-700"
                   >
-                    {{ formatWorkArrangement(currentJob.workArrangement) }}
+                    {{ formatWorkArrangement(currentJob.workArrangement) | t }}
                   </span>
 
                   @if (currentJob.categoryName) {
@@ -586,7 +586,7 @@ import { CourseService } from '../../../courses/course.service';
                              tracking-wide
                              text-gray-400"
                     >
-                      Organization
+                      {{ 'Organization' | t }}
                     </dt>
 
                     <dd
@@ -612,7 +612,7 @@ import { CourseService } from '../../../courses/course.service';
                              tracking-wide
                              text-gray-400"
                     >
-                      Location
+                      {{ 'Location' | t }}
                     </dt>
 
                     <dd
@@ -641,7 +641,7 @@ import { CourseService } from '../../../courses/course.service';
                              text-sm
                              text-gray-700"
                     >
-                      {{ formatEmploymentType(currentJob.employmentType) }}
+                      {{ formatEmploymentType(currentJob.employmentType) | t }}
                     </dd>
                   </div>
 
@@ -662,7 +662,7 @@ import { CourseService } from '../../../courses/course.service';
                              text-sm
                              text-gray-700"
                     >
-                      {{ formatWorkArrangement(currentJob.workArrangement) }}
+                      {{ formatWorkArrangement(currentJob.workArrangement) | t }}
                     </dd>
                   </div>
 

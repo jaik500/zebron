@@ -163,7 +163,7 @@ const EMPLOYMENT_TYPES: { value: EmploymentType | ''; label: string }[] = [
                     <mat-label>{{ 'Work arrangement' | t }}</mat-label>
                     <mat-select formControlName="workArrangement">
                       @for (option of arrangements; track option.value) {
-                        <mat-option [value]="option.value">{{ option.label }}</mat-option>
+                        <mat-option [value]="option.value">{{ option.label | t }}</mat-option>
                       }
                     </mat-select>
                   </mat-form-field>
@@ -171,7 +171,7 @@ const EMPLOYMENT_TYPES: { value: EmploymentType | ''; label: string }[] = [
                     <mat-label>{{ 'Job type' | t }}</mat-label>
                     <mat-select formControlName="employmentType">
                       @for (option of employmentTypes; track option.value) {
-                        <mat-option [value]="option.value">{{ option.label }}</mat-option>
+                        <mat-option [value]="option.value">{{ option.label | t }}</mat-option>
                       }
                     </mat-select>
                   </mat-form-field>

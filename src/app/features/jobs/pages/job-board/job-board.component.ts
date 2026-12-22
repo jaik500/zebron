@@ -94,7 +94,7 @@ const EMPTY: BoardFilters = { q: '', location: '', category: '', type: '', arran
             <div class="flex min-w-0 flex-1 items-center">
             <label class="flex min-w-0 flex-1 items-center gap-2 px-3 transition-colors focus-within:bg-[#007979]/5">
               <mat-icon class="shrink-0 text-gray-400" aria-hidden="true">place</mat-icon>
-              <span class="sr-only">Location</span>
+              <span class="sr-only">{{ 'Location' | t }}</span>
               <input
                 type="search"
                 [value]="filters().location"
@@ -131,7 +131,7 @@ const EMPTY: BoardFilters = { q: '', location: '', category: '', type: '', arran
           >
             <option value="" [selected]="!filters().arrangement">{{ 'Any arrangement' | t }}</option>
             @for (option of arrangements; track option.value) {
-              <option [value]="option.value" [selected]="filters().arrangement === option.value">{{ option.label }}</option>
+              <option [value]="option.value" [selected]="filters().arrangement === option.value">{{ option.label | t }}</option>
             }
           </select>
           <label class="sr-only" for="job-type">{{ 'Job type' | t }}</label>
@@ -142,7 +142,7 @@ const EMPTY: BoardFilters = { q: '', location: '', category: '', type: '', arran
           >
             <option value="" [selected]="!filters().type">{{ 'Any job type' | t }}</option>
             @for (option of employmentTypes; track option.value) {
-              <option [value]="option.value" [selected]="filters().type === option.value">{{ option.label }}</option>
+              <option [value]="option.value" [selected]="filters().type === option.value">{{ option.label | t }}</option>
             }
           </select>
           <label class="sr-only" for="job-category">{{ 'Category' | t }}</label>
@@ -266,8 +266,8 @@ const EMPTY: BoardFilters = { q: '', location: '', category: '', type: '', arran
                       <span class="mt-0.5 flex flex-wrap items-center gap-x-1 text-xs text-gray-600 sm:text-[13px]">
                         @if (job.organizationName) { <span [zbFilterValue]="{ field: 'company', fieldLabel: 'Company', value: job.organizationName }">{{ job.organizationName }}</span> · }
                         @if (place(job)) { <span [zbFilterValue]="{ field: 'place', fieldLabel: 'Location', value: place(job) }">{{ place(job) }}</span> · }
-                        <span [zbFilterValue]="{ field: 'arrangement', fieldLabel: 'Work arrangement', value: job.workArrangement, valueLabel: arrangement(job) }">{{ arrangement(job) }}</span> ·
-                        <span [zbFilterValue]="{ field: 'employment', fieldLabel: 'Employment type', value: job.employmentType, valueLabel: employment(job) }">{{ employment(job) }}</span>
+                        <span [zbFilterValue]="{ field: 'arrangement', fieldLabel: 'Work arrangement', value: job.workArrangement, valueLabel: arrangement(job) }">{{ arrangement(job) | t }}</span> ·
+                        <span [zbFilterValue]="{ field: 'employment', fieldLabel: 'Employment type', value: job.employmentType, valueLabel: employment(job) }">{{ employment(job) | t }}</span>
                         @if (pay(job)) {
                           · <span class="font-medium text-gray-700">{{ pay(job) }}</span>
                         }
@@ -298,8 +298,8 @@ const EMPTY: BoardFilters = { q: '', location: '', category: '', type: '', arran
                         @if (isNew(job)) {
                           <span class="rounded-full bg-amber-100 px-1.5 py-px text-[11px] font-semibold text-amber-800">{{ 'New' | t }}</span>
                         }
-                        <span class="rounded-full bg-gray-100 px-1.5 py-px text-[11px] font-medium text-gray-600" [zbFilterValue]="{ field: 'arrangement', fieldLabel: 'Work arrangement', value: job.workArrangement, valueLabel: arrangement(job) }">{{ arrangement(job) }}</span>
-                        <span class="rounded-full bg-gray-100 px-1.5 py-px text-[11px] font-medium text-gray-600" [zbFilterValue]="{ field: 'employment', fieldLabel: 'Employment type', value: job.employmentType, valueLabel: employment(job) }">{{ employment(job) }}</span>
+                        <span class="rounded-full bg-gray-100 px-1.5 py-px text-[11px] font-medium text-gray-600" [zbFilterValue]="{ field: 'arrangement', fieldLabel: 'Work arrangement', value: job.workArrangement, valueLabel: arrangement(job) }">{{ arrangement(job) | t }}</span>
+                        <span class="rounded-full bg-gray-100 px-1.5 py-px text-[11px] font-medium text-gray-600" [zbFilterValue]="{ field: 'employment', fieldLabel: 'Employment type', value: job.employmentType, valueLabel: employment(job) }">{{ employment(job) | t }}</span>
                       </div>
                       <h2 class="mt-1.5 line-clamp-2 text-[15px] font-bold leading-snug text-[#032D42]">
                         <a [routerLink]="['/jobs', job.id]" class="hover:text-[#007979]">{{ job.title }}</a>

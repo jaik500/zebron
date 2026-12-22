@@ -213,7 +213,7 @@ type RowFilter = 'all' | 'submitted' | 'needs_revision' | 'complete' | 'not_subm
                 {{ 'Language' | t }}
                 <select class="h-9 rounded-lg border border-slate-300 px-2 text-sm" [value]="form.codeLanguage" (change)="patch({ codeLanguage: $any($event.target).value })">
                   @for (language of codeLanguages; track language.value) {
-                    <option [value]="language.value">{{ language.label }}</option>
+                    <option [value]="language.value">{{ language.label | t }}</option>
                   }
                 </select>
               </label>
@@ -326,7 +326,7 @@ type RowFilter = 'all' | 'submitted' | 'needs_revision' | 'complete' | 'not_subm
           @if (item.links.length || item.materials.length) {
             <ul class="mt-3 flex flex-wrap gap-2">
               @for (link of item.links; track $index) {
-                <li><a [href]="link.url" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-semibold text-[#007979] hover:bg-teal-50"><mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">link</mat-icon>{{ link.label }}</a></li>
+                <li><a [href]="link.url" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-semibold text-[#007979] hover:bg-teal-50"><mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">link</mat-icon>{{ link.label | t }}</a></li>
               }
               @for (file of item.materials; track file.path) {
                 <li><button type="button" (click)="openFile(file)" class="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-semibold text-[#007979] hover:bg-teal-50"><mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">download</mat-icon>{{ file.name }}</button></li>
@@ -395,7 +395,7 @@ type RowFilter = 'all' | 'submitted' | 'needs_revision' | 'complete' | 'not_subm
                     @if (work.links.length || work.files.length) {
                       <ul class="flex flex-wrap gap-2">
                         @for (link of work.links; track $index) {
-                          <li><a [href]="link.url" target="_blank" rel="noopener noreferrer" class="inline-flex max-w-full items-center gap-1 truncate rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-semibold text-[#007979] hover:bg-teal-50"><mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">open_in_new</mat-icon>{{ link.label }}</a></li>
+                          <li><a [href]="link.url" target="_blank" rel="noopener noreferrer" class="inline-flex max-w-full items-center gap-1 truncate rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-semibold text-[#007979] hover:bg-teal-50"><mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">open_in_new</mat-icon>{{ link.label | t }}</a></li>
                         }
                         @for (file of work.files; track file.path) {
                           <li><button type="button" (click)="openFile(file)" class="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-sm font-semibold text-[#007979] hover:bg-teal-50"><mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">download</mat-icon>{{ file.name }} <span class="font-normal text-slate-500">{{ fileSize(file.size) }}</span></button></li>

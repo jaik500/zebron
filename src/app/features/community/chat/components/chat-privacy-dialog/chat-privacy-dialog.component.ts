@@ -46,7 +46,7 @@ import { TranslatePipe } from '../../../../../core/i18n/translate.pipe';
           >
             @for (option of organizationModes; track option.value) {
               <mat-radio-button [value]="option.value" class="!items-start">
-                <span class="block text-sm font-medium text-slate-900">{{ option.label }}</span>
+                <span class="block text-sm font-medium text-slate-900">{{ option.label | t }}</span>
                 <span class="block text-xs text-slate-500">{{ option.hint }}</span>
               </mat-radio-button>
             }
@@ -64,7 +64,7 @@ import { TranslatePipe } from '../../../../../core/i18n/translate.pipe';
       >
         @for (option of options; track option.value) {
           <mat-radio-button [value]="option.value" class="!items-start">
-            <span class="block text-sm font-medium text-slate-900">{{ option.label }}</span>
+            <span class="block text-sm font-medium text-slate-900">{{ option.label | t }}</span>
             <span class="block text-xs text-slate-500">{{ option.hint }}</span>
           </mat-radio-button>
         }

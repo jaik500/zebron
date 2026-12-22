@@ -9,6 +9,8 @@
  *
  * "hard-coded" = English in a template that does not go through the `t` pipe.
  * "missing"    = text passed to `t` that has no French entry in core/i18n/fr.
+ * "dynamic"   = a label made in TypeScript shown without t ({{ option.label }}): check it
+ *              and add | t plus French where it is the app's own text (--dynamic lists them).
  * Mark text that must stay as it is (code, names) with translate="no".
  */
 import { dirname, join } from 'node:path';
@@ -29,17 +31,18 @@ if (args.includes('--json')) {
 
 const byArea = new Map();
 for (const row of shown) {
-  const area = byArea.get(row.area) ?? { files: 0, hardCoded: 0, missing: 0, rows: [] };
+  const area = byArea.get(row.area) ?? { files: 0, hardCoded: 0, missing: 0, dynamic: 0, rows: [] };
   area.files++;
   area.hardCoded += row.hardCoded.length;
   area.missing += row.missing.length;
+  area.dynamic += row.dynamic.length;
   area.rows.push(row);
   byArea.set(row.area, area);
 }
 
-console.log('Untranslated text by area (hard-coded English / text sent to t with no French):\n');
+console.log('Untranslated text by area (hard-coded English / text sent to t with no French / labels from TypeScript without t):\n');
 for (const [name, area] of [...byArea].sort((a, b) => b[1].hardCoded + b[1].missing - (a[1].hardCoded + a[1].missing))) {
-  console.log(`${name.padEnd(36)} ${String(area.files).padStart(4)} files  ${String(area.hardCoded).padStart(5)} hard-coded  ${String(area.missing).padStart(5)} missing`);
+  console.log(`${name.padEnd(36)} ${String(area.files).padStart(4)} files  ${String(area.hardCoded).padStart(5)} hard-coded  ${String(area.missing).padStart(5)} missing  ${String(area.dynamic).padStart(5)} dynamic`);
 }
 console.log('');
 for (const [name, area] of byArea) {
@@ -49,6 +52,9 @@ for (const [name, area] of byArea) {
     if (args.includes('--details')) {
       for (const item of row.hardCoded) console.log(`      ${row.file}:${item.line}  ${item.kind}  ${JSON.stringify(item.text)}`);
       for (const item of row.missing) console.log(`      ${row.file}:${item.line}  missing  ${JSON.stringify(item.text)}`);
+    }
+    if (args.includes('--dynamic')) {
+      for (const item of row.dynamic) console.log(`      ${row.file}:${item.line}  dynamic  ${item.text}`);
     }
   }
   console.log('');

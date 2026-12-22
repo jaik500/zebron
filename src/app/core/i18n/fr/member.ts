@@ -545,4 +545,10 @@ export const FR_MEMBER: Readonly<Record<string, string>> = {
   "Write a message...": "Écrivez un message…",
   "Write a reply": "Écrire une réponse",
   "Write a reply...": "Écrivez une réponse…",
+
+  // Job types and work arrangements
+  "Full-time": "Temps plein",
+  "Part-time": "Temps partiel",
+  "Hybrid": "Hybride",
+  "Zebron Test Center": "Centre d’évaluation Zebron",
 };

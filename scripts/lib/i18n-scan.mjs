@@ -24,11 +24,11 @@ const VISIBLE_ATTRIBUTES = new Set(['matTooltip', 'placeholder', 'title', 'aria-
 const SAME_IN_FRENCH = new Set([
   'Zebron', 'RondConnect', 'Zebron POS', 'FCFA', 'XAF', 'USD', 'OK', 'PDF', 'CSV', 'Email', 'E-mail', 'Mobile Money', 'MTN', 'Orange',
   'Orange Money', 'MTN MoMo', 'WhatsApp', 'Facebook', 'LinkedIn', 'Instagram', 'YouTube', 'TikTok', 'Google', 'Apple', 'Android', 'iPhone',
-  'Stripe', 'PayPal', 'GitHub', 'Firebase', 'Zoom', 'Google Meet', 'Microsoft Teams', 'Coding Lab', 'Test Center', 'Zebron Test Center',
-  'EN', 'FR', 'AM', 'PM', 'ID', 'URL', 'SKU', 'Total', 'Dashboard', 'Communication', 'Notifications', 'Navigation', 'Article', 'Articles',
-  'Description', 'Organisation', 'Organization', 'Type', 'Date', 'Message', 'Messages', 'Photo', 'Photos', 'Format', 'Code', 'Minimum',
-  'Maximum', 'Excel', 'Word', 'JSON', 'HTML', 'Markdown', 'Python', 'JavaScript', 'TypeScript', 'SQL', 'Java', 'Kids', 'Blog', 'Contact',
-  'Actions', 'Action', 'Options', 'Version', 'Location', 'Bio', 'Note', 'Notes', 'Instructions', 'Question', 'Questions', 'Section',
+  'Stripe', 'PayPal', 'GitHub', 'Firebase', 'Zoom', 'Google Meet', 'Microsoft Teams', 'Coding Lab',
+  'EN', 'FR', 'AM', 'PM', 'ID', 'URL', 'SKU', 'Total', 'Communication', 'Notifications', 'Navigation', 'Article', 'Articles',
+  'Description', 'Organisation', 'Type', 'Date', 'Message', 'Messages', 'Photo', 'Photos', 'Format', 'Code', 'Minimum',
+  'Maximum', 'Excel', 'Word', 'JSON', 'HTML', 'Markdown', 'Python', 'JavaScript', 'TypeScript', 'SQL', 'Java', 'Blog', 'Contact',
+  'Actions', 'Action', 'Options', 'Version', 'Bio', 'Note', 'Notes', 'Instructions', 'Question', 'Questions', 'Section',
   'Sections', 'Points', 'Score', 'Statut', 'Total', 'Module', 'Modules', 'Badge', 'Badges', 'Certification', 'Certifications', 'Simulation',
   'Simulations', 'Support', 'Portfolio', 'Profil', 'Image', 'Images', 'Lien', 'Logo', 'Collection', 'Service', 'Services', 'Ressources',
   'Programme', 'Transport', 'Accessibilit\u00e9', 'Cameroun', 'Cameroon', 'Douala', 'Yaound\u00e9', 'Bamenda', 'Buea', 'Limbe', 'Garoua',
@@ -167,8 +167,9 @@ function lineOf(source, offset) {
 export function scanFile(file) {
   const text = readFileSync(file, 'utf8');
   const hardCoded = [];
+  const dynamic = [];
   const tKeys = [];
-  if (!text.includes('template')) return { hardCoded, tKeys };
+  if (!text.includes('template')) return { hardCoded, tKeys, dynamic };
   const source = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true);
 
   const templates = [];
@@ -230,6 +231,15 @@ export function scanFile(file) {
         return;
       }
       if (/^BoundText/.test(kind)) {
+        // Labels made in TypeScript and shown without the pipe: {{ option.label }}, {{ statusLabel(x) }}.
+        for (const expression of node.value?.ast?.expressions ?? []) {
+          const name = expression.constructor?.name;
+          const target = name === 'Call' || name === 'SafeCall' ? expression.receiver : expression;
+          const prop = target?.name ?? '';
+          if (!skipText && /^(PropertyRead|SafePropertyRead)$/.test(target?.constructor?.name ?? '') && /(label|Label|caption|Caption|heading|Heading)$/.test(prop)) {
+            dynamic.push({ text: node.value.source?.trim() ?? prop, line: lineAt(node.sourceSpan) });
+          }
+        }
         expressionStrings(node.value, false, (literal, underT) => {
           if (underT) tKeys.push({ text: literal, line: lineAt(node.sourceSpan) });
           else if (!skipText) {
@@ -287,7 +297,7 @@ export function scanFile(file) {
     };
     parsed.nodes.forEach((node) => walk(node, false));
   }
-  return { hardCoded, tKeys };
+  return { hardCoded, tKeys, dynamic };
 }
 
 /** Scans the app. Returns one row per file with its hard-coded text and missing keys. */
@@ -295,11 +305,11 @@ export function scanApp(root) {
   const dictionary = loadFrenchDictionary(root);
   const rows = [];
   for (const file of walkFiles(join(root, 'src/app'))) {
-    const { hardCoded, tKeys } = scanFile(file);
+    const { hardCoded, tKeys, dynamic } = scanFile(file);
     const missing = tKeys.filter((key) => looksLikeWords(key.text) && !dictionary.has(key.text));
-    if (!hardCoded.length && !missing.length) continue;
+    if (!hardCoded.length && !missing.length && !dynamic.length) continue;
     const rel = relative(root, file).split(sep).join('/');
-    rows.push({ file: rel, area: areaOf(rel), hardCoded, missing });
+    rows.push({ file: rel, area: areaOf(rel), hardCoded, missing, dynamic });
   }
   return { dictionary, rows };
 }

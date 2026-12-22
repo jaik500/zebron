@@ -67,7 +67,7 @@ interface MemberCommentsPage {
             : 'inline-flex flex-1 items-center justify-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium text-slate-600 hover:text-slate-900 sm:flex-none'"
         >
           <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">{{ item.icon }}</mat-icon>
-          {{ item.label }}
+          {{ item.label | t }}
           @if (countLabel(item.key); as count) {
             <span class="rounded-full bg-slate-200/80 px-1.5 text-xs tabular-nums text-slate-600">{{ count }}</span>
           }

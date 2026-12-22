@@ -108,7 +108,7 @@ const DAYS: { key: keyof Availability; label: string }[] = [
                   class="inline-flex h-9 items-center gap-1 rounded-lg bg-white px-3 text-sm font-semibold text-[#007979] shadow-sm hover:bg-gray-100"
                 >
                   <mat-icon class="!h-4 !w-4 !text-base" aria-hidden="true">{{ action.icon }}</mat-icon>
-                  {{ action.label }}
+                  {{ action.label | t }}
                 </a>
               }
             </div>
@@ -251,7 +251,7 @@ const DAYS: { key: keyof Availability; label: string }[] = [
                           <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">{{ action.icon }}</mat-icon>
                         </span>
                         <span class="min-w-0 flex-1">
-                          <span class="block text-sm font-semibold">{{ action.label }}</span>
+                          <span class="block text-sm font-semibold">{{ action.label | t }}</span>
                           <span class="block whitespace-normal text-sm leading-5 {{ first ? 'text-white/85' : 'text-gray-600' }}">{{ action.detail }}</span>
                         </span>
                         @if (action.external) {
@@ -279,7 +279,7 @@ const DAYS: { key: keyof Availability; label: string }[] = [
                       <select name="reportReason" [(ngModel)]="reportReason" required
                         class="mt-1 w-full rounded-lg border border-gray-300 bg-white px-2.5 py-2 text-sm text-gray-800 focus:border-[#007979] focus:outline-none">
                         @for (reason of reportReasons; track reason.value) {
-                          <option [ngValue]="reason.value">{{ reason.label }}</option>
+                          <option [ngValue]="reason.value">{{ reason.label | t }}</option>
                         }
                       </select>
                     </label>
@@ -564,7 +564,7 @@ const DAYS: { key: keyof Availability; label: string }[] = [
               @if (location(); as place) {
                 @if (addressLines().length) {
                   <section class="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-6" aria-labelledby="location-title">
-                    <h2 id="location-title" class="text-lg font-bold text-[#032D42]">Location</h2>
+                    <h2 id="location-title" class="text-lg font-bold text-[#032D42]">{{ 'Location' | t }}</h2>
                     <div class="mt-3 flex flex-wrap items-start gap-4">
                       <address class="flex min-w-0 flex-1 gap-2 text-sm not-italic leading-6 text-gray-700">
                         <mat-icon class="!h-5 !w-5 shrink-0 !text-[20px] text-[#007979]" aria-hidden="true">location_on</mat-icon>

@@ -54,7 +54,7 @@ export interface ResourcePickerData {
               : 'inline-flex shrink-0 items-center gap-1.5 rounded-md px-3 py-1.5 text-sm font-medium text-slate-600 hover:text-slate-900'"
           >
             <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">{{ item.icon }}</mat-icon>
-            {{ item.label }}
+            {{ item.label | t }}
           </button>
         }
       </div>

@@ -146,7 +146,7 @@ const MAX_QUESTIONS = 20;
             <div class="-mt-1 flex flex-wrap items-center gap-2" role="group" [attr.aria-label]="'Language' | t">
               <span class="text-xs font-semibold text-slate-600">{{ 'Language' | t }}</span>
               @for (language of codeLanguages; track language.value) {
-                <button type="button" (click)="setLanguage(language.value)" [attr.aria-pressed]="code().language === language.value" class="h-8 rounded-lg border px-3 text-sm font-semibold" [ngClass]="code().language === language.value ? 'border-[#007979] bg-teal-50 text-[#007979]' : 'border-slate-200 text-slate-600 hover:bg-slate-50'">{{ language.label }}</button>
+                <button type="button" (click)="setLanguage(language.value)" [attr.aria-pressed]="code().language === language.value" class="h-8 rounded-lg border px-3 text-sm font-semibold" [ngClass]="code().language === language.value ? 'border-[#007979] bg-teal-50 text-[#007979]' : 'border-slate-200 text-slate-600 hover:bg-slate-50'">{{ language.label | t }}</button>
               }
               <span class="text-xs text-slate-500">{{ (code().language === 'web' ? 'Learners build the page in their browser and see it in a live preview.' : 'Learners run it in their browser; it can\\u0027t reach the web page or other websites.') | t }}</span>
             </div>

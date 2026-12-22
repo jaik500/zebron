@@ -570,7 +570,7 @@ Mobile: Save icon only
                       class="text-base font-semibold
                          text-navy"
                     >
-                      Location
+                      {{ 'Location' | t }}
                     </h3>
 
                     <p class="mt-1 text-sm text-gray-500">{{ 'Location information is optional.' | t }}</p>
@@ -616,7 +616,7 @@ Mobile: Save icon only
                             <option [value]="currentCountry">{{ currentCountry }}</option>
                           }
                           @for (choice of countryChoices(); track choice.value) {
-                            <option [value]="choice.value">{{ choice.label }}</option>
+                            <option [value]="choice.value">{{ choice.label | t }}</option>
                           }
                         </select>
                       </mat-form-field>

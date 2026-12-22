@@ -113,7 +113,7 @@ type View = 'requests' | 'today' | 'upcoming' | 'past' | 'cancelled';
 
           <!-- Bookings by day -->
           @for (day of days(); track day.date) {
-            <h2 class="mb-1 mt-4 text-xs font-semibold uppercase tracking-wide text-slate-500 first:mt-0">{{ day.label }}</h2>
+            <h2 class="mb-1 mt-4 text-xs font-semibold uppercase tracking-wide text-slate-500 first:mt-0">{{ day.label | t }}</h2>
             <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
               @for (item of day.items; track item.appointmentId) {
                 <div class="border-t border-slate-100 first:border-t-0">

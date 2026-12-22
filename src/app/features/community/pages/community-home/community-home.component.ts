@@ -819,7 +819,7 @@ import { NetworkNavItem, networkMeItem, networkMessagesItem, networkNavItems } f
                   [attr.aria-current]="option.code === countryPicker.feedCountry() ? 'true' : null"
                 >
                   <mat-icon [style.color]="option.code === countryPicker.feedCountry() ? 'var(--text-color-brand)' : null">{{ option.code === countryPicker.feedCountry() ? 'check' : (option.code ? 'flag' : 'public') }}</mat-icon>
-                  <span [class.font-semibold]="option.code === countryPicker.feedCountry()">{{ option.label }}</span>
+                  <span [class.font-semibold]="option.code === countryPicker.feedCountry()">{{ option.label | t }}</span>
                 </button>
               }
             </mat-menu>

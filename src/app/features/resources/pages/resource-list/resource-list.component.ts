@@ -249,7 +249,7 @@ const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type
                           class="h-4 w-4 rounded border-gray-300 text-[#007979] focus:ring-[#007979]"
                         />
                         <mat-icon class="!h-4 !w-4 !text-base !leading-none text-gray-400" aria-hidden="true">{{ option.icon }}</mat-icon>
-                        {{ option.label }}
+                        {{ option.label | t }}
                       </label>
                     }
                   </div>
@@ -368,7 +368,7 @@ const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type
                                   class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-gray-300 px-3 text-sm font-semibold text-[#007979] hover:border-[#007979] hover:bg-[#E8F4F4]"
                                 >
                                   <mat-icon class="!h-4 !w-4 !text-base !leading-none" aria-hidden="true">{{ link.url.startsWith('tel:') ? 'call' : link.url.startsWith('mailto:') ? 'mail' : 'open_in_new' }}</mat-icon>
-                                  {{ link.label }}
+                                  {{ link.label | t }}
                                 </a>
                               </li>
                             }
@@ -391,7 +391,7 @@ const EMPTY: DirectoryFilters = { q: '', topic: '', category: '', near: '', type
                         class="inline-flex h-8 items-center gap-1 rounded-full border border-[#007979]/30 bg-[#E8F4F4] pl-3 pr-2 text-sm font-medium text-[#035e5e] hover:border-[#007979]"
                         [attr.aria-label]="'Remove filter: {0}' | t: [chip.label]"
                       >
-                        {{ chip.label }}
+                        {{ chip.label | t }}
                         <mat-icon class="!h-4 !w-4 !text-base" aria-hidden="true">close</mat-icon>
                       </button>
                     </li>

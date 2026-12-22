@@ -287,7 +287,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
                 </mat-icon>
  
                 <span>
-                  {{ item.label }}
+                  {{ item.label | t }}
                 </span>
               </a>
             }
@@ -551,7 +551,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
       @for (item of platformMenuItems(); track item.key) {
           <button mat-menu-item type="button" class="!h-9 !min-h-9" (click)="navigateTo(item.route)">
             <mat-icon class="!mr-2 !h-[18px] !w-[18px] !text-[18px]">{{ item.icon }}</mat-icon>
-            <span class="text-sm">{{ item.label }}</span>
+            <span class="text-sm">{{ item.label | t }}</span>
           </button>
       }
 
@@ -564,7 +564,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
         @for (app of organizationApps(); track app.key) {
           <button mat-menu-item type="button" class="!h-9 !min-h-9" (click)="navigateTo(app.route)">
             <mat-icon class="!mr-2 !h-[18px] !w-[18px] !text-[18px]">{{ app.icon }}</mat-icon>
-            <span class="text-sm">{{ app.label }}</span>
+            <span class="text-sm">{{ app.label | t }}</span>
           </button>
         }
         @if (organizationChoices().length > 1) {

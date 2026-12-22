@@ -84,7 +84,7 @@ interface Result {
                 <span class="sr-only">{{ 'Sort by' | t }}</span>
                 <select (change)="set('sort', $any($event.target).value)" class="h-11 cursor-pointer appearance-none border-0 bg-transparent p-0 pr-1 text-base !outline-none focus:ring-0">
                   @for (option of sorts; track option.value) {
-                    <option [value]="option.value" [selected]="filters().sort === option.value">{{ option.label }}</option>
+                    <option [value]="option.value" [selected]="filters().sort === option.value">{{ option.label | t }}</option>
                   }
                 </select>
               </label>
@@ -167,7 +167,7 @@ interface Result {
                     [attr.aria-pressed]="filters().field === field.value"
                     [class]="fieldChip(filters().field === field.value)"
                   >
-                    {{ field.label }}
+                    {{ field.label | t }}
                     <span class="opacity-70">{{ field.count }}</span>
                   </button>
                 </li>

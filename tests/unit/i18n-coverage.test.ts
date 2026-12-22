@@ -1,0 +1,40 @@
+import { describe, expect, it } from 'vitest';
+
+// @ts-expect-error: plain JavaScript helper shared with scripts/i18n-untranslated.mjs
+import { scanApp } from '../../scripts/lib/i18n-scan.mjs';
+
+type Item = { text: string; line: number };
+type Row = { file: string; area: string; hardCoded: Item[]; missing: Item[] };
+
+/**
+ * Keeps French from slipping back. List the gaps with
+ *   node scripts/i18n-untranslated.mjs --details
+ *
+ * Text that goes through the `t` pipe must have French in core/i18n/fr.
+ * Hard-coded English may only go down: when you translate some, lower the
+ * matching number below. Platform admin (Zebron staff pages) is not
+ * translated yet, so it has its own ceiling.
+ */
+const MAX_HARD_CODED_OUTSIDE_ADMIN = 19;
+const MAX_UNTRANSLATED_IN_ADMIN = 2331;
+
+const { rows } = scanApp(process.cwd()) as { rows: Row[] };
+const isAdmin = (row: Row) => row.area === 'Platform admin';
+const list = (items: Array<[Row, Item]>) => items.map(([row, item]) => `${row.file}:${item.line}  ${item.text}`);
+
+describe('French coverage', () => {
+  it('has French for every text sent to t outside Platform admin', () => {
+    const missing = rows.filter((row) => !isAdmin(row)).flatMap((row) => row.missing.map((item) => [row, item] as [Row, Item]));
+    expect(list(missing)).toEqual([]);
+  });
+
+  it('does not add hard-coded English outside Platform admin', () => {
+    const hardCoded = rows.filter((row) => !isAdmin(row)).flatMap((row) => row.hardCoded.map((item) => [row, item] as [Row, Item]));
+    expect(hardCoded.length, list(hardCoded).join('\n')).toBeLessThanOrEqual(MAX_HARD_CODED_OUTSIDE_ADMIN);
+  });
+
+  it('does not add untranslated text to Platform admin', () => {
+    const count = rows.filter(isAdmin).reduce((sum, row) => sum + row.hardCoded.length + row.missing.length, 0);
+    expect(count).toBeLessThanOrEqual(MAX_UNTRANSLATED_IN_ADMIN);
+  });
+});

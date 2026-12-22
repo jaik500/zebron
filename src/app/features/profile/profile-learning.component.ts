@@ -115,7 +115,7 @@ interface ResultEntry {
               @if (averageScore() !== null) {
                 {{ 'Average score {0}%' | t: [averageScore()] }}
               } @else {
-                Zebron Test Center
+                {{ 'Zebron Test Center' | t }}
               }
             </p>
           </div>
@@ -256,7 +256,7 @@ interface ResultEntry {
         <section class="mt-6 rounded-2xl border border-gray-200 bg-white p-5" aria-labelledby="profile-results">
           <div class="flex items-baseline justify-between gap-2">
             <h3 id="profile-results" class="text-base font-semibold text-navy">{{ 'Recent test results' | t }}</h3>
-            <a routerLink="/test-center" class="text-sm font-semibold text-brand hover:underline">Test Center</a>
+            <a routerLink="/test-center" class="text-sm font-semibold text-brand hover:underline">{{ 'Test Center' | t }}</a>
           </div>
           @if (!resultsLoaded()) {
             <div class="mt-3 h-16 animate-pulse rounded-xl bg-gray-100" aria-hidden="true"></div>

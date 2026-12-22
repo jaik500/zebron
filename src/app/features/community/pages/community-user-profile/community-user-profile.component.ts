@@ -456,12 +456,12 @@ interface FollowCounts {
                   [attr.aria-label]="'See your {0}' | t: [(count.label | t).toLowerCase()]"
                 >
                   <span class="block text-lg font-bold leading-6 text-brand">{{ followCount(count.tab) }}</span>
-                  <span class="block text-[11px] font-semibold uppercase tracking-wide text-gray-500">{{ count.label }}</span>
+                  <span class="block text-[11px] font-semibold uppercase tracking-wide text-gray-500">{{ count.label | t }}</span>
                 </a>
               } @else {
                 <div class="px-3 py-2 text-center">
                   <p class="text-lg font-bold leading-6 text-navy">{{ followCount(count.tab) }}</p>
-                  <p class="text-[11px] font-semibold uppercase tracking-wide text-gray-500">{{ count.label }}</p>
+                  <p class="text-[11px] font-semibold uppercase tracking-wide text-gray-500">{{ count.label | t }}</p>
                 </div>
               }
             }

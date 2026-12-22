@@ -185,7 +185,7 @@ export interface BusinessDocumentDialogResult {
             ) {
 
               <mat-option [value]="category.value">
-                {{ category.label }}
+                {{ category.label | t }}
               </mat-option>
 
             }

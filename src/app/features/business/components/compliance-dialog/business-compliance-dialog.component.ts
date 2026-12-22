@@ -117,7 +117,7 @@ export interface BusinessComplianceDialogData {
             <mat-select formControlName="category">
               @for (category of categories; track category.value) {
                 <mat-option [value]="category.value">
-                  {{ category.label }}
+                  {{ category.label | t }}
                 </mat-option>
               }
             </mat-select>
@@ -130,7 +130,7 @@ export interface BusinessComplianceDialogData {
             <mat-select formControlName="jurisdiction">
               @for (jurisdiction of jurisdictions; track jurisdiction.value) {
                 <mat-option [value]="jurisdiction.value">
-                  {{ jurisdiction.label }}
+                  {{ jurisdiction.label | t }}
                 </mat-option>
               }
             </mat-select>
@@ -143,7 +143,7 @@ export interface BusinessComplianceDialogData {
             <mat-select formControlName="status">
               @for (status of statuses; track status.value) {
                 <mat-option [value]="status.value">
-                  {{ status.label }}
+                  {{ status.label | t }}
                 </mat-option>
               }
             </mat-select>

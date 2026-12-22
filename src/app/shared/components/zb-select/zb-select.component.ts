@@ -91,7 +91,7 @@ export interface ZbSelectOption<T = string> {
               @if (option.dot) {
                 <span class="zb-select__dot" [style.background]="option.dot" aria-hidden="true"></span>
               }
-              <span class="zb-select__text">{{ option.label }}</span>
+              <span class="zb-select__text">{{ option.label | t }}</span>
               @if (option.count != null) {
                 <span class="zb-select__count">{{ option.count }}</span>
               }

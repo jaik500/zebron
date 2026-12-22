@@ -443,7 +443,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
  
                     @for (county of availableCounties(); track county.fips) {
                       <mat-option [value]="county.fips">
-                        {{ county.label }}
+                        {{ county.label | t }}
                       </mat-option>
                     }
                   </mat-select>
@@ -778,7 +778,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
                     >
                       <div class="flex items-center justify-between gap-2">
                         <div [class]="selectedFrequency() === period.key ? 'text-xs font-semibold text-[#006666]' : 'text-xs text-slate-500'">
-                          {{ period.label }}
+                          {{ period.label | t }}
                         </div>
                         @if (selectedFrequency() === period.key) {
                           <span class="rounded-full bg-[#007979] px-2 py-0.5 text-[11px] font-semibold text-white">{{ 'Your pay' | t }}</span>

@@ -94,7 +94,7 @@ function readView(): 'grid' | 'list' {
                     <select [ngModel]="country()" (ngModelChange)="chooseCountry($event)" name="phoneCountry"
                       class="h-10 w-full cursor-pointer appearance-none rounded-lg border border-brand-line bg-white pl-3 pr-8 text-sm font-semibold normal-case tracking-normal text-navy focus:border-brand focus:outline-none">
                       @for (option of countryOptions(); track option.code) {
-                        <option [value]="option.code">{{ option.label }}</option>
+                        <option [value]="option.code">{{ option.label | t }}</option>
                       }
                     </select>
                     <mat-icon aria-hidden="true" class="pointer-events-none absolute right-2 top-1/2 !h-5 !w-5 -translate-y-1/2 !text-[20px] !text-navy">expand_more</mat-icon>
@@ -127,7 +127,7 @@ function readView(): 'grid' | 'list' {
               <select id="people-country" name="country" [ngModel]="country()" (ngModelChange)="country.set($event); search()"
                 class="h-8 cursor-pointer appearance-none rounded-full border border-white/50 bg-always-white/5 py-1 pl-7 pr-7 text-sm font-semibold text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-white/70 [&>option]:text-navy">
                 @for (option of countryOptions(); track option.code) {
-                  <option [value]="option.code">{{ option.label }}</option>
+                  <option [value]="option.code">{{ option.label | t }}</option>
                 }
               </select>
               <mat-icon aria-hidden="true" class="pointer-events-none absolute right-1.5 !h-4 !w-4 !text-[16px] !text-white">expand_more</mat-icon>
