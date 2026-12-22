@@ -209,10 +209,27 @@ export interface JobApplicationFile {
   size: number;
 }
 
+export const INTERVIEW_MODES = ['in-person', 'video', 'phone'] as const;
+export type InterviewMode = (typeof INTERVIEW_MODES)[number];
+
+/** An interview as stored on the application (jobApplicationAction). */
+export interface JobInterview {
+  startsAt: number;
+  minutes: number;
+  mode: InterviewMode;
+  place: string;
+  link: string;
+  message: string;
+  contact: string;
+  timeZone: string;
+}
+
+/** The candidate's own application (jobApplications/{jobId}_{uid}). Staff notes are elsewhere. */
 export interface JobApplication {
   id: string;
   jobId: string;
   jobTitle: string;
+  organizationId?: string | null;
   organizationName: string;
   userId: string;
   name: string;
@@ -223,9 +240,31 @@ export interface JobApplication {
   cv: JobApplicationFile;
   coverLetterFile: JobApplicationFile | null;
   status: JobApplicationStatus;
-  notes: string;
+  interview?: (Omit<JobInterview, 'startsAt'> & { startsAt: Timestamp }) | null;
   createdAt?: Timestamp;
   updatedAt?: Timestamp;
+}
+
+/** An application as reviewers get it from jobApplicationAction (dates in milliseconds). */
+export interface ReviewedApplication {
+  id: string;
+  jobId: string;
+  jobTitle: string;
+  organizationId: string | null;
+  organizationName: string;
+  userId: string;
+  name: string;
+  email: string;
+  phone: string;
+  city: string;
+  coverLetter: string;
+  cv: { name: string } | null;
+  coverLetterFile: { name: string } | null;
+  status: JobApplicationStatus;
+  notes: string;
+  interview: JobInterview | null;
+  createdAt: number | null;
+  updatedAt: number | null;
 }
 
 /** PDF and Word, up to 5 MB (keep in step with storage.rules and job-applications-core.ts). */

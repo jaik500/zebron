@@ -102,9 +102,17 @@ import {
             <input name="skills" maxlength="700" [(ngModel)]="form.skills" [placeholder]="'For example: Sales, Excel, English' | t" class="mt-1 block h-11 w-full rounded-xl border border-brand-line px-3 font-normal" />
           </label>
 
+          <label class="flex items-start gap-2 rounded-xl border border-brand-line p-3 text-sm">
+            <input type="checkbox" name="applyOnZebron" [(ngModel)]="form.applyOnZebron" class="mt-1 h-4 w-4" data-testid="company-job-apply-on-zebron" />
+            <span>
+              <span class="block font-semibold text-navy">{{ 'Take applications on Zebron' | t }}</span>
+              <span class="block text-gray-600">{{ 'Candidates send their CV and cover letter on Zebron. You review them under Manage jobs → Applications and can schedule interviews.' | t }}</span>
+            </span>
+          </label>
+
           <div class="grid gap-3 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-            <label class="block text-sm font-semibold text-navy">{{ 'How to apply: a link or an email address' | t }}
-              <input name="applyTo" required maxlength="500" [(ngModel)]="form.applyTo" [placeholder]="'For example: jobs@yourcompany.cm' | t" class="mt-1 block h-11 w-full rounded-xl border border-brand-line px-3 font-normal" />
+            <label class="block text-sm font-semibold text-navy">{{ (form.applyOnZebron ? 'Other way to apply (optional): a link or an email address' : 'How to apply: a link or an email address') | t }}
+              <input name="applyTo" [required]="!form.applyOnZebron" maxlength="500" [(ngModel)]="form.applyTo" [placeholder]="'For example: jobs@yourcompany.cm' | t" class="mt-1 block h-11 w-full rounded-xl border border-brand-line px-3 font-normal" />
             </label>
             <label class="block text-sm font-semibold text-navy">{{ 'Deadline (optional)' | t }}
               <input type="date" name="deadline" [min]="today" [(ngModel)]="form.deadline" class="mt-1 block h-11 w-full rounded-xl border border-brand-line px-3 font-normal" />
@@ -196,7 +204,7 @@ export class CompanyJobFormComponent {
     if (form.title.trim().length < 3) return this.error.set(this.i18n.t('Give the job a title of 3 to 120 characters.'));
     if (!form.categoryName) return this.error.set(this.i18n.t('Choose a category.'));
     if (form.description.trim().length < 30) return this.error.set(this.i18n.t('Describe the job in 30 to 8,000 characters.'));
-    if (!form.applyTo.trim()) return this.error.set(this.i18n.t('Give a link or an email address where people apply.'));
+    if (!form.applyTo.trim() && !form.applyOnZebron) return this.error.set(this.i18n.t('Give a link or an email address where people apply.'));
     this.error.set('');
     this.saving.set(true);
     try {

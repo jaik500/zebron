@@ -13,8 +13,9 @@ import fs from 'node:fs';
 
 /**
  * Apply on Zebron (firestore.rules, jobApplications): written only by
- * submitJobApplication; the applicant reads their own; platform admins read
- * all and change the status and notes only.
+ * submitJobApplication and jobApplicationAction; the applicant reads their
+ * own; platform admins read all. Staff notes (jobApplicationReviews) are
+ * not readable from any browser.
  */
 describe('Zebron Firestore Security Rules - job applications', () => {
   let testEnv: RulesTestEnvironment;
@@ -43,7 +44,6 @@ describe('Zebron Firestore Security Rules - job applications', () => {
         name: 'Ada',
         email: 'ada@example.com',
         status: 'new',
-        notes: '',
       });
     });
   });
@@ -70,13 +70,26 @@ describe('Zebron Firestore Security Rules - job applications', () => {
     await assertFails(getDocs(query(collection(as(OTHER), 'jobApplications'), where('jobId', '==', 'job-1'))));
   });
 
-  it('lets nobody write from the browser except admins changing status and notes', async () => {
+  it('lets applicants list their own applications (My applications) but no one else\'s', async () => {
+    await assertSucceeds(getDocs(query(collection(as(APPLICANT), 'jobApplications'), where('userId', '==', APPLICANT))));
+    await assertFails(getDocs(query(collection(as(OTHER), 'jobApplications'), where('userId', '==', APPLICANT))));
+  });
+
+  it('lets nobody write from the browser, not even platform admins (jobApplicationAction does)', async () => {
     await assertFails(setDoc(doc(as(OTHER), `jobApplications/job-1_${OTHER}`), { jobId: 'job-1', userId: OTHER, status: 'new' }));
     await assertFails(updateDoc(doc(as(APPLICANT), `jobApplications/${ID}`), { status: 'hired' }));
+    await assertFails(updateDoc(doc(as(APPLICANT), `jobApplications/${ID}`), { interview: null }));
     await assertFails(deleteDoc(doc(as(APPLICANT), `jobApplications/${ID}`)));
-    await assertSucceeds(updateDoc(doc(admin(), `jobApplications/${ID}`), { status: 'shortlisted', notes: 'Call on Monday' }));
-    await assertFails(updateDoc(doc(admin(), `jobApplications/${ID}`), { status: 'maybe' }));
-    await assertFails(updateDoc(doc(admin(), `jobApplications/${ID}`), { email: 'other@example.com' }));
+    await assertFails(updateDoc(doc(admin(), `jobApplications/${ID}`), { status: 'shortlisted' }));
     await assertSucceeds(getDocs(query(collection(admin(), 'jobApplications'), where('jobId', '==', 'job-1'))));
+  });
+
+  it('keeps staff notes out of every browser, the candidate\'s included', async () => {
+    await testEnv.withSecurityRulesDisabled(async (context) => {
+      await setDoc(doc(context.firestore(), `jobApplicationReviews/${ID}`), { notes: 'Strong', organizationId: 'org-1' });
+    });
+    await assertFails(getDoc(doc(as(APPLICANT), `jobApplicationReviews/${ID}`)));
+    await assertFails(getDoc(doc(as('manager-1', { zv: 1, zorg: { 'org-1': 'org_manager' } }), `jobApplicationReviews/${ID}`)));
+    await assertFails(setDoc(doc(admin(), `jobApplicationReviews/${ID}`), { notes: 'x' }));
   });
 });

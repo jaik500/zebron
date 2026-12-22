@@ -6,8 +6,9 @@
  * Storage under jobApplications/{uid}/{jobId}/, then calls
  * submitJobApplication. This function checks the job and the files, saves
  * jobApplications/{jobId}_{uid} (one application per person per job),
- * emails the applicant a confirmation, and notifies platform administrators
- * on their phones. Zebron gets no email per application: new applications
+ * emails the applicant a confirmation, and notifies the posting
+ * organization's owners, administrators and managers (platform
+ * administrators for Zebron's own jobs) on their phones. Zebron gets no email per application: new applications
  * are in Admin → Jobs → Applications. Administrators review
  * applications in Admin → Jobs → Applications.
  */
@@ -15,7 +16,7 @@ import { FieldValue, getFirestore } from "firebase-admin/firestore";
 import { getStorage } from "firebase-admin/storage";
 import * as logger from "firebase-functions/logger";
 import { HttpsError, onCall } from "firebase-functions/v2/https";
-import { pushToPlatformAdmins } from "./push-notifications";
+import { organizationManagerUids, pushToPlatformAdmins, sendPush } from "./push-notifications";
 import {
   APPLICATION_FILE_TYPES,
   MAX_APPLICATION_FILE_BYTES,
@@ -98,6 +99,8 @@ export const submitJobApplication = onCall(
       jobId: input.jobId,
       jobTitle: String(job.title ?? "").slice(0, 200),
       organizationName: String(job.organizationName ?? "").slice(0, 200),
+      // The organization that posted the job (its owners, admins and managers review it); null for Zebron's own jobs.
+      organizationId: typeof job.organizationId === "string" && job.organizationId ? job.organizationId : null,
       userId: uid,
       name: input.name,
       email: input.email,
@@ -107,7 +110,6 @@ export const submitJobApplication = onCall(
       cv: files[0],
       coverLetterFile: files[1] ?? null,
       status: "new",
-      notes: "",
       createdAt: FieldValue.serverTimestamp(),
       updatedAt: FieldValue.serverTimestamp(),
     };
@@ -135,7 +137,17 @@ export const submitJobApplication = onCall(
         `<p><a href="${SITE_URL}/jobs/${encodeURIComponent(input.jobId)}" style="color:#007979">See the job</a></p><p>The Zebron team</p>`,
     ));
     await batch.commit().catch((error) => logger.error("Queuing application emails failed.", { error, jobId: input.jobId }));
-    await pushToPlatformAdmins({ title: "New job application", body: `${title}: ${input.name}`, url: `/admin/jobs/applications?job=${encodeURIComponent(input.jobId)}`, tag: `application-${input.jobId}` });
+    if (application.organizationId) {
+      await sendPush(await organizationManagerUids(application.organizationId), {
+        category: "jobs",
+        title: "New job application",
+        body: `${title}: ${input.name}`,
+        url: `/companies/${encodeURIComponent(application.organizationId)}/jobs/applications?job=${encodeURIComponent(input.jobId)}`,
+        tag: `application-${input.jobId}`,
+      }).catch((error) => logger.warn("Organization notification failed.", { error }));
+    } else {
+      await pushToPlatformAdmins({ title: "New job application", body: `${title}: ${input.name}`, url: `/admin/jobs/applications?job=${encodeURIComponent(input.jobId)}`, tag: `application-${input.jobId}` });
+    }
 
     logger.info("Job application received.", { jobId: input.jobId, uid });
     return { id: applicationRef.id };

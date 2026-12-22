@@ -80,6 +80,16 @@ const EMPLOYMENT_TYPES: { value: EmploymentType | ''; label: string }[] = [
             </a>
           </section>
         } @else {
+          <a routerLink="/jobs/applications" data-testid="my-applications-link"
+            class="flex items-center gap-3 rounded-xl border border-gray-200 bg-white px-5 py-3 shadow-sm hover:border-brand">
+            <mat-icon class="text-brand" aria-hidden="true">assignment_turned_in</mat-icon>
+            <span class="flex-1">
+              <span class="block text-base font-bold text-navy">{{ 'My applications' | t }}</span>
+              <span class="block text-sm text-gray-600">{{ 'Jobs you applied for on Zebron, their status and interviews.' | t }}</span>
+            </span>
+            <mat-icon class="text-gray-400" aria-hidden="true">chevron_right</mat-icon>
+          </a>
+
           <!-- Saved jobs -->
           <section class="rounded-xl border border-gray-200 bg-white shadow-sm">
             <div class="flex items-center justify-between gap-3 border-b border-gray-100 px-5 py-3">

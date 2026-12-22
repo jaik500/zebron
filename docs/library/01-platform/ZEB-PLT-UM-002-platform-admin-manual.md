@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.17
+version: 1.18
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -233,12 +233,21 @@ checks the USAJOBS key; **Sync** imports federal jobs now (it also runs every
 have **Apply Now** open Zebron's application page (CV and cover letter); the
 outside link becomes optional and may be a web or `mailto:` link.
 Applications are in **⋮ → Applications** (`/admin/jobs/applications`):
-filter by job and status, open the CV and cover letter, set a status (New to
-Hired, or Not selected) and keep staff-only notes. Zebron gets no email per
-application: check the page, or turn on phone notifications (each new
-application notifies platform administrators' phones).
-Applicants get a confirmation email, but no email when the status changes
-(not built yet).
+every application, organizations' company jobs included (their owners,
+administrators and managers review those on **Manage jobs → Applications**).
+Filter by job and status, open the CV and cover letter, set a status (New to
+Hired, or Not selected) and keep staff-only notes (kept apart from the
+application, never shown to the candidate). **Schedule interview** (date,
+time in your device's time zone, length, in person / video / phone, optional
+contact and message) sets the status to Interview and sends the candidate
+one email with a Google Calendar link and a phone notification; **Change
+interview** sends one more; **Cancel interview** sends none. Zebron gets no
+email per application: check the page, or turn on phone notifications (a new
+application to a Zebron job notifies platform administrators' phones; to a
+company's job, that organization's managers and above).
+Applicants get a confirmation email and follow their applications on **My
+applications** (simple status, no email when it changes, except interviews).
+Employee records after hiring: design ZEB-PLT-ARC-004 (Draft).
 
 **Company pages** (`/companies`): each active organization gets a public page
 built from its profile (name, description, website, country, logo,
@@ -568,3 +577,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.15 | 2026-12-22 | Zebron owner | Approved 1.15 ("Where do i approve. if it is here, then I approve!") |
 | 1.16 | 2026-12-22 | Zebron platform team (written with Claude) | §9: Apply on Zebron and Applications. Owner approval needed |
 | 1.17 | 2026-12-22 | Zebron platform team (written with Claude) | §9: no email to Zebron per application. Owner approval needed |
+| 1.18 | 2026-12-22 | Zebron platform team (written with Claude) | §9: interviews, organizations' applications, My applications, staff notes kept apart. Owner approval needed |

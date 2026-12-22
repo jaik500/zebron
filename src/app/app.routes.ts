@@ -402,6 +402,13 @@ export const routes: Routes = [
         loadComponent: () => import('./features/jobs/pages/my-jobs/my-jobs.component').then((m) => m.MyJobsComponent),
     },
     {
+        // My applications: the signed-in person's applications and interviews.
+        path: 'jobs/applications',
+        canActivate: [authGuard],
+        data: { title: 'Zebron | My applications', header: 'My jobs' },
+        loadComponent: () => import('./features/jobs/pages/my-applications/my-applications.component').then((m) => m.MyApplicationsComponent),
+    },
+    {
         // Apply on Zebron: CV and cover letter for jobs with applyOnZebron (signed-in people; the page asks to sign in).
         path: 'jobs/:id/apply',
         data: { title: 'Zebron | Apply for a job', header: 'Job board' },
@@ -434,6 +441,12 @@ export const routes: Routes = [
         canActivate: [authGuard],
         data: { title: 'Zebron | Manage jobs', header: 'Companies' },
         loadComponent: () => import('./features/companies/company-jobs.component').then((m) => m.CompanyJobsComponent),
+    },
+    {
+        path: 'companies/:key/jobs/applications',
+        canActivate: [authGuard],
+        data: { title: 'Zebron | Job applications', header: 'Companies' },
+        loadComponent: () => import('./features/companies/company-job-applications.component').then((m) => m.CompanyJobApplicationsComponent),
     },
     {
         path: 'companies/:key/jobs/new',

@@ -3384,10 +3384,6 @@ allow create, update, delete: if isPlatformAdmin();
 match /jobApplications/{applicationId} {
 allow read: if isPlatformAdmin()
 || (request.auth != null && (resource == null || resource.data.userId == request.auth.uid));
-allow update: if isPlatformAdmin()
-&& request.resource.data.diff(resource.data).affectedKeys().hasOnly(["status", "notes", "updatedAt"])
-&& request.resource.data.status in ["new", "reviewing", "shortlisted", "interview", "offer", "hired", "rejected"]
-&& isText(request.resource.data.notes, 0, 4000);
 }
 match /aiEngineConfig/{configId} {
 allow get: if isPlatformAdmin();

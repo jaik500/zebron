@@ -87,6 +87,7 @@ type Slot = 'cv' | 'coverLetterFile';
               </div>
               <div class="mt-4 flex flex-wrap gap-2">
                 <a [routerLink]="['/jobs', jobId]" class="inline-flex h-10 items-center rounded-lg border border-gray-300 bg-white px-4 text-sm font-semibold text-navy hover:bg-gray-50">{{ 'Back to the job' | t }}</a>
+                <a routerLink="/jobs/applications" data-testid="apply-my-applications" class="inline-flex h-10 items-center rounded-lg border border-gray-300 bg-white px-4 text-sm font-semibold text-navy hover:bg-gray-50">{{ 'My applications' | t }}</a>
                 <a routerLink="/jobs" class="inline-flex h-10 items-center rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark">{{ 'See other jobs' | t }}</a>
               </div>
             </section>

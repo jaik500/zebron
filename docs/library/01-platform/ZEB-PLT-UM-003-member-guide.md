@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.61
+version: 1.62
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -136,12 +136,20 @@ card to open it.
 - **zebron.org/jobs**: search by title, skill or employer, and by place; filter
   by work arrangement, job type and category. **Apply** takes you to the
   employer's site. The board shows the jobs in your country.
-- **Apply on Zebron:** some jobs (for example Zebron's own) take applications
-  here. **Apply Now** opens an application page: sign in, check your details,
+- **Apply on Zebron:** some jobs (Zebron's own, and companies' jobs that chose
+  it) take applications here. **Apply Now** opens an application page: sign in, check your details,
   add your CV (PDF or Word, up to 5 MB) and a cover letter (a file, written,
   or both), tick the agreement and press **Send application**. You get a
   confirmation email, and the job's Apply Now then shows **You applied for
   this job**. One application per job.
+- **My applications** (**My jobs → My applications**, `/jobs/applications`):
+  each job you applied for on Zebron with a simple status: Sent, In review,
+  Interview, Offer, Hired or Not selected. No email when it changes, except
+  an interview: one email with the date, time, length and place (or video
+  link or phone call), a phone notification, and the details here with
+  **Google Calendar** and **Calendar file (Apple, Outlook)**. A changed
+  interview sends one more email; a cancelled one is not emailed. The
+  employer's notes are never shown.
 - **Save** a job (signed in); saved jobs are on **My jobs** (`/jobs/my`).
 - **Job alerts**: on My jobs, **New alert** → keywords, state, arrangement, type
   → **Create alert**. Up to 5 alerts, emailed once a day.
@@ -663,3 +671,4 @@ ticket at `/support`.
 | 1.60 | 2026-12-22 | Zebron platform team (written with Claude) | §7: Market buttons on the green bar, category arrows; blog topic arrows. Owner approval needed |
 | 1.60 | 2026-12-22 | Zebron owner | Approved 1.60 ("Where do i approve. if it is here, then I approve!") |
 | 1.61 | 2026-12-22 | Zebron platform team (written with Claude) | §7: Apply on Zebron (CV and cover letter). Owner approval needed |
+| 1.62 | 2026-12-22 | Zebron platform team (written with Claude) | §7: My applications (statuses, interviews, Add to calendar). Owner approval needed |

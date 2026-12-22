@@ -42,8 +42,10 @@ export interface CompanyJobFields {
   state: string;
   pay: {min?: number; max?: number; period: string; currency?: string} | null;
   skills: string[];
-  /** https link, or mailto: for an email address. */
+  /** https link, or mailto: for an email address; may be empty when applyOnZebron. */
   applicationUrl: string;
+  /** Apply on Zebron: candidates send a CV on Zebron (jobApplications). */
+  applyOnZebron: boolean;
   /** Midnight UTC of the deadline day, or null. */
   deadlineMillis: number | null;
   status: "active" | "draft";
@@ -151,8 +153,10 @@ export function readCompanyJob(data: unknown, now = Date.now()): JobCheck {
     ...(countryCode === "CM" ? {currency: "XAF"} : {}),
   };
 
-  const applicationUrl = applyLink(input.applyTo);
-  if (!applicationUrl) return {ok: false, error: "Give a link or an email address where people apply."};
+  const applyOnZebron = input.applyOnZebron === true;
+  const applicationUrl = text(input.applyTo) ? applyLink(input.applyTo) : "";
+  if (text(input.applyTo) && !applicationUrl) return {ok: false, error: "Give a link or an email address where people apply."};
+  if (!applicationUrl && !applyOnZebron) return {ok: false, error: "Give a link or an email address where people apply."};
 
   let deadlineMillis: number | null = null;
   const deadline = text(input.deadline);
@@ -171,7 +175,7 @@ export function readCompanyJob(data: unknown, now = Date.now()): JobCheck {
     ok: true,
     job: {
       title, description, employmentType, workArrangement, categoryName, country, city, state,
-      pay, skills: readSkills(input.skills), applicationUrl, deadlineMillis, status,
+      pay, skills: readSkills(input.skills), applicationUrl, applyOnZebron, deadlineMillis, status,
     },
   };
 }

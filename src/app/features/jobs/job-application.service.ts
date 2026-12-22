@@ -5,21 +5,20 @@ import {
   getDoc,
   getDocs,
   limit,
-  orderBy,
   query,
-  serverTimestamp,
-  updateDoc,
   where,
 } from 'firebase/firestore';
 import { httpsCallable } from 'firebase/functions';
-import { getDownloadURL, ref, uploadBytesResumable } from 'firebase/storage';
+import { ref, uploadBytesResumable } from 'firebase/storage';
 import { firebaseFunctions, firebaseStorage, firestore } from '../../core/services/firebase-config';
 import { AuthService } from '../../core/services/auth.service';
 import {
   APPLICATION_FILE_TYPES,
   JobApplication,
   JobApplicationStatus,
+  JobInterview,
   MAX_APPLICATION_FILE_BYTES,
+  ReviewedApplication,
 } from '../../core/models/job.model';
 import { safeFileName } from '../documents/document-formats';
 
@@ -56,7 +55,8 @@ export function applicationFileProblem(file: File): string | null {
 /**
  * Apply on Zebron: files go to Storage jobApplications/{uid}/{jobId}/, then
  * submitJobApplication saves jobApplications/{jobId}_{uid} and sends the
- * emails. Platform administrators list and update applications here too.
+ * candidate's confirmation email. Reviewers list and update applications
+ * through jobApplicationAction.
  */
 @Injectable({ providedIn: 'root' })
 export class JobApplicationService {
@@ -99,26 +99,46 @@ export class JobApplicationService {
     return result.data.id;
   }
 
-  // ---------------------------------------------------------------------
-  // Platform administrators (Admin → Jobs → Applications)
-  // ---------------------------------------------------------------------
-
-  /** Newest first: one job's applications, or the latest 500. */
-  async list(jobId?: string): Promise<JobApplication[]> {
-    const applications = collection(firestore, 'jobApplications');
-    const snap = await getDocs(
-      jobId ? query(applications, where('jobId', '==', jobId)) : query(applications, orderBy('createdAt', 'desc'), limit(500)),
-    );
+  /** Every application the signed-in person has sent, newest first (My applications). */
+  async allMine(): Promise<JobApplication[]> {
+    const uid = this.auth.firebaseUser()?.uid;
+    if (!uid) return [];
+    const snap = await getDocs(query(collection(firestore, 'jobApplications'), where('userId', '==', uid), limit(200)));
     return snap.docs
       .map((item) => ({ id: item.id, ...item.data() }) as JobApplication)
       .sort((a, b) => (b.createdAt?.toMillis() ?? 0) - (a.createdAt?.toMillis() ?? 0));
   }
 
-  async update(id: string, status: JobApplicationStatus, notes: string): Promise<void> {
-    await updateDoc(doc(firestore, 'jobApplications', id), { status, notes: notes.slice(0, 4000), updatedAt: serverTimestamp() });
+  // ---------------------------------------------------------------------
+  // Reviewers: Zebron administrators (organizationId null) and the posting
+  // organization's owners, administrators and managers (jobApplicationAction)
+  // ---------------------------------------------------------------------
+
+  private action<T>(data: Record<string, unknown>): Promise<T> {
+    return httpsCallable<Record<string, unknown>, T>(firebaseFunctions, 'jobApplicationAction')(data).then((result) => result.data);
   }
 
-  fileUrl(path: string): Promise<string> {
-    return getDownloadURL(ref(firebaseStorage, path));
+  /** Newest first. With an organization: its applications; without: all (platform administrators). */
+  async review(organizationId: string | null, jobId?: string): Promise<ReviewedApplication[]> {
+    const result = await this.action<{ applications: ReviewedApplication[] }>({ action: 'list', organizationId, jobId: jobId || null });
+    return result.applications;
+  }
+
+  async update(id: string, status: JobApplicationStatus, notes: string): Promise<void> {
+    await this.action({ action: 'update', applicationId: id, status, notes: notes.slice(0, 4000) });
+  }
+
+  async fileUrl(id: string, which: 'cv' | 'coverLetterFile'): Promise<string> {
+    return (await this.action<{ url: string }>({ action: 'file', applicationId: id, which })).url;
+  }
+
+  /** Schedules or changes the interview; the candidate gets one email and a notification. */
+  async scheduleInterview(id: string, interview: JobInterview): Promise<void> {
+    await this.action({ action: 'interview', applicationId: id, interview });
+  }
+
+  /** Cancels the interview (no email). */
+  async cancelInterview(id: string): Promise<void> {
+    await this.action({ action: 'cancelInterview', applicationId: id });
   }
 }

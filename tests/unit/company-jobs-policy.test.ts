@@ -76,6 +76,13 @@ describe('Company jobs policy', () => {
     expect(applyLink('')).toBe('');
   });
 
+  it('makes the apply link optional only with Apply on Zebron', () => {
+    expect(readCompanyJob({ ...valid, applyTo: '' }, NOW)).toMatchObject({ ok: false });
+    expect(readCompanyJob({ ...valid, applyTo: '', applyOnZebron: true }, NOW)).toMatchObject({ ok: true, job: { applicationUrl: '', applyOnZebron: true } });
+    expect(readCompanyJob({ ...valid, applyTo: 'call me', applyOnZebron: true }, NOW)).toMatchObject({ ok: false });
+    expect(readCompanyJob(valid, NOW)).toMatchObject({ ok: true, job: { applyOnZebron: false } });
+  });
+
   it('limits skills', () => {
     expect(readSkills(Array.from({ length: 30 }, (_, i) => `skill ${i}`))).toHaveLength(MAX_JOB_SKILLS);
     expect(readSkills(['  a ', 'A', 3])).toEqual(['a']);

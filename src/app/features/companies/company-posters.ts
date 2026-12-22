@@ -14,3 +14,20 @@ export function administeredOrganizations(claims: Record<string, unknown>): stri
     .map(([id]) => id)
     .slice(0, 10);
 }
+
+/** Roles that may review an organization's job applications (owner decision, 22 December 2026). */
+export const APPLICATION_REVIEWER_ROLES = ['org_manager', 'org_admin', 'org_owner'];
+
+/**
+ * The organization whose applications this person may review: the company
+ * page's organization, or the key itself when it's an organization id
+ * (notification links use the id), where their role is manager or above.
+ */
+export function reviewableOrganization(claims: Record<string, unknown>, key: string, companyOrganizationIds: string[]): string | null {
+  const roles = claims['zorg'];
+  if (!roles || typeof roles !== 'object') return null;
+  const mine = Object.entries(roles as Record<string, unknown>)
+    .filter(([, role]) => typeof role === 'string' && APPLICATION_REVIEWER_ROLES.includes(role))
+    .map(([id]) => id);
+  return companyOrganizationIds.find((id) => mine.includes(id)) ?? (mine.includes(key) ? key : null);
+}

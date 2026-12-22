@@ -4732,15 +4732,11 @@ service cloud.firestore {
     }
 
     // Apply on Zebron: {jobId}_{uid}, written by submitJobApplication.
-    // The applicant and platform admins read; admins change the status
-    // and notes only.
+    // The applicant and platform admins read. Changes go through jobApplicationAction; staff notes are in
+    // jobApplicationReviews, which no browser reads (no rule).
     match /jobApplications/{applicationId} {
       allow read: if isPlatformAdmin()
         || (request.auth != null && (resource == null || resource.data.userId == request.auth.uid));
-      allow update: if isPlatformAdmin()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(["status", "notes", "updatedAt"])
-        && request.resource.data.status in ["new", "reviewing", "shortlisted", "interview", "offer", "hired", "rejected"]
-        && isText(request.resource.data.notes, 0, 4000);
     }
 
     // ============================================================

@@ -40,10 +40,16 @@ import { CompanyJobsService, ManagedJob } from './company-jobs.service';
             <h1 class="text-xl font-semibold text-navy sm:text-2xl">{{ 'Manage jobs' | t }}</h1>
             <p class="text-sm text-slate-500">{{ '{open} open of {max} at most' | t: { open: openCount(), max: maxOpen() } }}</p>
           </div>
+          <div class="flex flex-wrap gap-2">
+          <a [routerLink]="['/companies', key(), 'jobs', 'applications']" data-testid="company-job-applications"
+            class="inline-flex h-10 items-center gap-1 rounded-full border border-brand px-4 text-sm font-semibold text-brand hover:bg-brand/5">
+            <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px] !leading-none">assignment_ind</mat-icon>{{ 'Applications' | t }}
+          </a>
           <a [routerLink]="['/companies', key(), 'jobs', 'new']" data-testid="company-post-job"
             class="inline-flex h-10 items-center gap-1 rounded-full bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark">
             <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px] !leading-none">add</mat-icon>{{ 'Post a job' | t }}
           </a>
+          </div>
         </div>
 
         @if (jobs().length) {

@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.5
+version: 1.6
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -202,20 +202,37 @@ administrators see **Manage page** next to **Follow**:
 
 - **Post a job**: title, job type, workplace (on-site, hybrid, remote),
   category, country (Cameroon or United States) and city, pay (optional;
-  FCFA for Cameroon), description, skills, how to apply (a link or an email
-  address) and an optional deadline. **Publish job** puts it straight onto
+  FCFA for Cameroon), description, skills, **Take applications on Zebron**
+  (optional), how to apply (a link or an email address; optional with the
+  tick) and an optional deadline. **Publish job** puts it straight onto
   the job board (within 5 minutes) and your company page; Zebron does not
   review it first. **Save as draft** keeps it for later.
 - **Manage jobs**: all your organization's jobs (Open, Draft, Closed,
   Expired) with **Edit**, **Close**, **Reopen** and **Delete**. Jobs
-  **Copied from another site** cannot be changed here.
+  **Copied from another site** cannot be changed here. **Applications**
+  opens the applications to your jobs that take applications on Zebron.
 - **Post as the company** opens **Create a post** with your company
   chosen; **Edit details** and **Change logo** open Settings.
 
 A job closes on its own 5 days after its deadline, or 60 days after it was
-posted without one. At most 50 jobs can be open at once. People apply on
-your link or by email; Zebron does not collect applications yet. Each
-change is in your audit log. Managers and members cannot post jobs.
+posted without one. At most 50 jobs can be open at once. Each change is in
+your audit log. Managers and members cannot post jobs.
+
+**Applications and interviews.** For jobs with **Take applications on
+Zebron**, candidates send a CV and cover letter on Zebron. **Manage jobs →
+Applications** (owners, administrators **and managers**): filter by job and
+status, open the CV and cover letter, set a status (New, Reviewing,
+Shortlisted, Interview, Offer, Hired, Not selected) and keep notes for your
+team (never shown to the candidate). Candidates see a simpler status on My
+applications and get no email when it changes. **Schedule interview**: date
+and time (your device's time zone), length, in person (address), video call
+(https link) or phone call, optional contact and message, then **Send
+invitation**: the candidate gets one email with a calendar link and a phone
+notification. **Change interview** sends one more email; **Cancel
+interview** sends none (tell the candidate yourself). New applications
+notify your owners, administrators and managers on their phones (if
+notifications are on); no email. Status changes and interviews are in your
+audit log. Offer letters and employee records are not built yet.
 
 ## 8. Contract & Billing and requests to Zebron
 
@@ -449,3 +466,4 @@ reason on that page; contact Zebron.
 | 1.4 | 2026-12-14 | Zebron platform team (written with Claude) | §7: Manage page on the company page; posting and managing your jobs |
 | 1.5 | 2026-12-22 | Zebron platform team (written with Claude) | Onboarding: organization pages are in French when a person chooses Français; your own content stays as written. Owner approval needed |
 | 1.5 | 2026-12-22 | Zebron owner | Approved 1.1 to 1.5 ("approve manuals") |
+| 1.6 | 2026-12-22 | Zebron platform team (written with Claude) | §7: Take applications on Zebron, Applications and interviews (managers included). Owner approval needed |

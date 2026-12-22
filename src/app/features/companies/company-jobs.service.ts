@@ -27,6 +27,7 @@ export interface ManagedJob {
   payPeriod: string;
   skills: string[];
   applicationUrl: string;
+  applyOnZebron: boolean;
   deadline: number | null;
   status: 'draft' | 'active' | 'closed';
   closedReason: string | null;
@@ -53,6 +54,8 @@ export interface CompanyJobInput {
   payPeriod: string;
   skills: string;
   applyTo: string;
+  /** Apply on Zebron: candidates send a CV on Zebron; the link is then optional. */
+  applyOnZebron: boolean;
   /** YYYY-MM-DD, or "". */
   deadline: string;
   status: 'active' | 'draft';
@@ -98,6 +101,7 @@ export function jobToInput(job: ManagedJob | null, defaultCountry: string): Comp
     payPeriod: job?.payPeriod ?? '',
     skills: (job?.skills ?? []).join(', '),
     applyTo: (job?.applicationUrl ?? '').replace(/^mailto:/i, ''),
+    applyOnZebron: job?.applyOnZebron === true,
     deadline: date(job?.deadline ?? null),
     status: job?.status === 'draft' ? 'draft' : 'active',
   };
