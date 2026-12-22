@@ -118,6 +118,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-072 | 2026-12-22: security fixes, dependency updates, smoother page load | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-072-2026-12-22.md` |
 | ZEB-PLT-RN-073 | 2026-12-22: Apply on Zebron | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-073-2026-12-22.md` |
 | ZEB-PLT-RN-074 | 2026-12-22: application page layout | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-074-2026-12-22.md` |
+| ZEB-PLT-RN-075 | 2026-12-22: no Zebron email per job application | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-075-2026-12-22.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
