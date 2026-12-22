@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.15
+version: 1.14
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -105,8 +105,8 @@ address that you can bookmark.
   **quick links** to outside services (**Add link**, pencil to edit, × to
   remove).
 
-**Country profiles** (`/admin/configuration/countries`: Admin dashboard → Settings
-card → Country profiles, or a card under Settings): what changes by country. Pick a country, change a setting and
+**Country profiles** (`/admin/configuration/countries`, also a card under
+Settings): what changes by country. Pick a country, change a setting and
 **Save**; **Use the default** removes your change. Each save gets a version
 and is recorded in the audit log with the old and new values. Changes reach
 everyone within about 5 minutes.
@@ -546,4 +546,3 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.13 | 2026-12-17 | Zebron platform team (written with Claude) | §11: Separated members (Restricted Network before). Owner approval needed |
 | 1.14 | 2026-12-22 | Zebron platform team (written with Claude) | §4: Country profiles. Owner approval needed |
 | 1.14 | 2026-12-22 | Zebron owner | Approved 1.12 to 1.14 ("approve manuals") |
-| 1.15 | 2026-12-22 | Zebron platform team (written with Claude) | §4: Country profiles link on the Admin dashboard. Owner approval needed |

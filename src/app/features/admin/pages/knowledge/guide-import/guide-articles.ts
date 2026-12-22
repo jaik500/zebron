@@ -1990,7 +1990,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
   {
       "slug": "country-profiles",
       "title": "Country profiles: emergency numbers and country settings",
-      "summary": "Where platform administrators change what differs by country (emergency numbers, local helpline, how the assistant describes Zebron), and how changes are recorded.",
+      "summary": "How platform administrators find Country profiles (Control Center → Settings) and change what differs by country (emergency numbers, local helpline, how the assistant describes Zebron), and how changes are recorded.",
       "applicationKey": "platform",
       "contentType": "how-to",
       "category": "Platform Administration",
@@ -1998,6 +1998,10 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
           "support"
       ],
       "tags": [
+          "where is country profiles",
+          "find country profiles",
+          "change emergency numbers",
+          "Control Center",
           "country profile",
           "country profiles",
           "emergency numbers",
@@ -2012,6 +2016,6 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
           "configuration",
           "settings by country"
       ],
-      "content": "# Where\n\nOn the Admin dashboard, the **Settings** card → **Country profiles** (/admin/configuration/countries); also a card on the Control Center **Settings** tab. Zebron platform administrators only.\n\n# What you can change\n\n| Setting | Where people see it |\n| --- | --- |\n| **Where Zebron works (assistant)** | How the help assistant describes Zebron to people in that country |\n| **Emergency numbers** | **Need help now?** on Resources, and the first thing the assistant gives someone who may be in danger. Most urgent first; each has an English and a French label |\n| **Local helpline** | **Dial …** on Resources (211 in the United States). Empty means none, and Resources says to ask the assistant instead |\n| **More urgent help** | Extra hotlines added to the assistant's urgent help |\n\n# How to change one\n\n1. Choose the country at the top.\n2. Edit the setting and press **Save**. The badge changes to **Changed for this country**.\n3. **Use the default** removes your change; Zebron's default for that country applies again.\n\nChanges reach everyone within about 5 minutes. Each save gets a version number and an audit log entry (**COUNTRY_PROFILE_UPDATED**) with the old and new values, so it can be checked and undone.\n\n# Good to know\n\n- Check every number on an official page before saving: people in danger rely on it.\n- Numbers use digits only (2 to 15, an optional +); every emergency number needs both labels, or **Save** stays off and the page says the value isn't valid.\n- Defaults today: Cameroon police 117, SAMU 119, firefighters 118, gendarmerie 113, no local helpline; United States 911, 988 and 211.\n- Organizations can't change these settings; they follow their country."
+      "content": "# How to find it\n\nCountry profiles is not on the Admin dashboard. Two ways in:\n\n1. **Through the Control Center:** Admin dashboard → **Settings** card → **Open Control Center** → **Settings** tab → the **Country profiles** card. In the **Search settings** box you can type *country* or *emergency* to find it.\n2. **Straight to the page:** go to **zebron.org/admin/configuration/countries**.\n\nOnly Zebron platform administrators can open it. Organization owners and admins can't, and don't see the card.\n\n# What you can change\n\n| Setting | Where people see it |\n| --- | --- |\n| **Where Zebron works (assistant)** | How the help assistant describes Zebron to people in that country |\n| **Emergency numbers** | **Need help now?** on Resources, and the first thing the assistant gives someone who may be in danger. Most urgent first; each has an English and a French label |\n| **Local helpline** | **Dial …** on Resources (211 in the United States). Empty means none, and Resources says to ask the assistant instead |\n| **More urgent help** | Extra hotlines added to the assistant's urgent help |\n\n# How to change one\n\n1. Choose the country at the top.\n2. Edit the setting and press **Save**. The badge changes to **Changed for this country**.\n3. **Use the default** removes your change; Zebron's default for that country applies again.\n\nChanges reach everyone within about 5 minutes. Each save gets a version number and an audit log entry (**COUNTRY_PROFILE_UPDATED**) with the old and new values, so it can be checked and undone.\n\n# Good to know\n\n- Check every number on an official page before saving: people in danger rely on it.\n- Numbers use digits only (2 to 15, an optional +); every emergency number needs both labels, or **Save** stays off and the page says the value isn't valid.\n- Defaults today: Cameroon police 117, SAMU 119, firefighters 118, gendarmerie 113, no local helpline; United States 911, 988 and 211.\n- Organizations can't change these settings; they follow their country."
   },
 ];

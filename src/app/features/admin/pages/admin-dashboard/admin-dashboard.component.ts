@@ -1272,13 +1272,12 @@ export class AdminDashboardComponent {
 
     {
       title: 'Settings',
-      description: 'The Control Center (applications, security, settings), country profiles, the Help Assistant, the home page look, AI and content checks, and the policies people accept.',
+      description: 'The Control Center (applications, security, settings), the Help Assistant, the home page look, AI and content checks, and the policies people accept.',
       route: '/admin/configuration',
       actionLabel: 'Open Control Center',
       icon: 'configuration',
       links: [
         { label: 'Control Center', route: '/admin/configuration', keywords: 'configuration' },
-        { label: 'Country profiles', route: '/admin/configuration/countries', keywords: 'country cameroon emergency numbers helpline 911 117' },
         { label: 'Help Assistant', route: '/admin/configuration/help-assistant', keywords: 'ask for help chat' },
         { label: 'Home page look', route: '/admin/appearance', keywords: 'appearance season hat' },
         { label: 'AI checks', route: '/admin/ai-content', keywords: 'ai and content checks broken links duplicates' },
