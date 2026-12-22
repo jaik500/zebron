@@ -1,6 +1,13 @@
 import { initializeApp, getApp, getApps } from 'firebase/app';
 import { initializeAppCheck, ReCaptchaEnterpriseProvider } from 'firebase/app-check';
-import { getAuth } from 'firebase/auth';
+import {
+  browserLocalPersistence,
+  browserSessionPersistence,
+  getAuth,
+  indexedDBLocalPersistence,
+  initializeAuth,
+  type Auth,
+} from 'firebase/auth';
 import {
   getFirestore,
   initializeFirestore,
@@ -23,7 +30,27 @@ export const firebaseApp = getApps().length
   ? getApp()
   : initializeApp(firebaseConfig);
 
-export const firebaseAuth = getAuth(firebaseApp);
+/**
+ * In the browser: the same saved sign-in as getAuth() (IndexedDB, then
+ * localStorage, then sessionStorage), but **without** the popup and redirect
+ * resolver. getAuth() adds it, and it loads Firebase's sign-in frame
+ * (firebaseapp.com/__/auth/iframe.js, about 94 KB) on every page. Zebron signs
+ * in with email and password only. A popup or redirect sign-in added later
+ * must pass browserPopupRedirectResolver to that call (ZEB-RCN-STR-001 phase 2).
+ */
+function createAuth(): Auth {
+  if (typeof window === 'undefined') return getAuth(firebaseApp);
+  try {
+    return initializeAuth(firebaseApp, {
+      persistence: [indexedDBLocalPersistence, browserLocalPersistence, browserSessionPersistence],
+    });
+  } catch {
+    // Already initialized (hot reload).
+    return getAuth(firebaseApp);
+  }
+}
+
+export const firebaseAuth = createAuth();
 
 // ------------------------------------------------------------------
 // OFFLINE DATA (Firestore cache on the device)

@@ -3,7 +3,7 @@ id: ZEB-RCN-STR-001
 title: "RondConnect: an exceptionally optimized PWA (plan)"
 application: Platform
 type: Strategy
-version: 1.1
+version: 1.2
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -100,6 +100,20 @@ As planned:
   Cameroon".
 
 ### Phase 2: lighter first visit (2–3 weeks)
+
+**Started 22 December 2026. Done so far:**
+
+- **No Firebase sign-in frame:** `firebase-config.ts` starts Auth with `initializeAuth` and the same saved sign-in as before (IndexedDB, localStorage, sessionStorage) but without the popup and redirect resolver, which loaded `firebaseapp.com/__/auth/iframe.js` (about 94 KB) on every page. Zebron signs in with email and password only; a popup or redirect sign-in added later must pass `browserPopupRedirectResolver` to that call.
+- **No header jump on server-rendered pages:** the app shell (`app.ts`) starts from the address the visit opened (`startUrl`). Before, it read `router.url`, which is `/` until the first navigation ends, so it removed the server-rendered header and added it back (layout shift on /cm, blog, jobs).
+- **No footer jump:** `<main>` is at least one screen tall (`min-h-dvh`), so the footer starts below the first screen instead of being pushed down when the page fills in.
+- **Budget:** startup code warns above 2.25 MB and fails above 2.4 MB (it is 2.21 MB raw, 531 KB compressed), so it can't grow unnoticed.
+- **Measured on a local build:** home layout shift 0.29 → 0.025; /cm 0.161 → 0.021; FAQ 0.007; Jobs 0.002; no sign-in frame. Staging numbers: see the revision history.
+- **Kept on purpose:** the home page (/) stays rendered in the browser. Rendering it on the server would show Cameroon visitors the global page before they are sent to /cm.
+
+**What the startup code is (esbuild stats, 1.8 MB raw):** Firestore 371 KB plus re2js 146 KB and WebChannel 50 KB; Angular Material 213 KB (form field 57 KB through the form-field defaults in app.config, button, menu, dialog, tooltip, snack bar); Angular core, router and common; Firebase Auth 75 KB; Storage 33 KB; app.routes.ts 45 KB; hot-toast 37 KB. **Next steps** (each needs a refactor): load Storage only when a page uploads or shows a file (about 19 files use it); move dialogs and snack bars out of the shell; split the route table's inline data; replace the Material Icons font (125 KB, the legacy Google Fonts font cannot be subset) with Material Symbols limited to the icons Zebron uses. That last one is risky because some icon names come from data. Firestore stays at startup (sign-in and most pages need it at once).
+
+As planned:
+
 
 - **Load RondConnect's feed before the rest:** check what `/community`
   imports at startup and move anything not needed for the first screen behind
@@ -202,3 +216,4 @@ same Firebase backend, rules and functions.
 | 1.0 | 2026-12-22 | Zebron owner | Approved ("Approve, start phase 1") |
 | 1.0 | 2026-12-22 | Zebron platform team (written with Claude) | Phase 1 built: speed from real visits, report script; decision 5 taken (server logs) |
 | 1.1 | 2026-12-22 | Zebron owner, written up with Claude | Section 7a: the owner's five additions (platform Data Saver, adaptive media, smart sync, data-use measurement, low-end device testing) |
+| 1.2 | 2026-12-22 | Zebron platform team (written with Claude) | Phase 2 started: no Firebase sign-in frame, no header or footer jump, size budget; startup code breakdown and next steps |

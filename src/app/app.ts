@@ -87,7 +87,8 @@ import { TranslatePipe } from './core/i18n/translate.pipe';
 
       <!-- The header is 56px (h-14); pages still leave 64px (mt-16 / pt-16),
            so pull them up by the 8px difference. -->
-      <main class="flex-1" [class.-mt-2]="showHeader() && !bookingPage()">
+      <!-- min-h-dvh: the footer starts below the first screen, so it does not jump down while a page loads (layout shift). -->
+      <main class="min-h-dvh flex-1" [class.-mt-2]="showHeader() && !bookingPage()">
         <router-outlet />
       </main>
 
@@ -157,6 +158,13 @@ export class App {
   /** Staging badge text; empty in production. */
   protected readonly environmentLabel = ZEBRON_ENVIRONMENT.label;
   private readonly router = inject(Router);
+  /**
+   * The address the visit opened. Before the first navigation ends, router.url
+   * is '/', so the browser would start as on the home page (no header) and
+   * remove the server-rendered header, then add it back: a layout shift.
+   */
+  private readonly startUrl =
+    typeof window !== 'undefined' && window.location ? window.location.pathname + window.location.search : this.router.url;
   /** A navigation is under way (lazy page code or a route resolver still loading). */
   protected readonly navigating = computed(() => !!this.router.currentNavigation());
   private readonly destroyRef = inject(DestroyRef);
@@ -181,7 +189,7 @@ export class App {
    *   Header displayed
    */
   protected readonly showHeader = signal(
-    !this.isHomeRoute(this.router.url),
+    !this.isHomeRoute(this.startUrl),
   );
 
   private readonly auth = inject(AuthService);
@@ -193,14 +201,14 @@ export class App {
 
   /** Organization in the current address (/partner/org/<id>/...), if any. */
   protected readonly assistantOrganizationId = signal<string | null>(
-    this.organizationIdFrom(this.router.url),
+    this.organizationIdFrom(this.startUrl),
   );
 
   /** The help assistant's button: everywhere except Messages (/community/chat, an organization's …/community/chat). */
-  protected readonly showAssistant = signal(!this.isChatRoute(this.router.url));
+  protected readonly showAssistant = signal(!this.isChatRoute(this.startUrl));
 
   /** A business's booking pages (/book/…): their own look, without Zebron's header, footer or assistant. */
-  protected readonly bookingPage = signal(this.isBookingRoute(this.router.url));
+  protected readonly bookingPage = signal(this.isBookingRoute(this.startUrl));
 
   /** First name for the assistant's greeting. */
   protected readonly firstName = computed(() => {
