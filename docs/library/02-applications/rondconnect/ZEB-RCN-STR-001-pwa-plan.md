@@ -217,3 +217,4 @@ same Firebase backend, rules and functions.
 | 1.0 | 2026-12-22 | Zebron platform team (written with Claude) | Phase 1 built: speed from real visits, report script; decision 5 taken (server logs) |
 | 1.1 | 2026-12-22 | Zebron owner, written up with Claude | Section 7a: the owner's five additions (platform Data Saver, adaptive media, smart sync, data-use measurement, low-end device testing) |
 | 1.2 | 2026-12-22 | Zebron platform team (written with Claude) | Phase 2 started: no Firebase sign-in frame, no header or footer jump, size budget; startup code breakdown and next steps |
+| 1.2 | 2026-12-22 | Zebron platform team (written with Claude) | Staging (commit `2c81492`), Lighthouse slow 4G phone, /cm: score 37 → 44, LCP 5.9 → 5.5 s, CLS 0.055 → 0.02 (0.161 earlier the same day), 1,187 → 1,038 KB, no sign-in frame. Home: Lighthouse could not finish on the test computer (CPU busy); local build CLS 0.29 → 0.025 |
