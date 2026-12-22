@@ -73,7 +73,7 @@ export const FACEBOOK_MESSAGE_MAX = 2000;
             </div>
             <p class="m-0 whitespace-pre-wrap break-words px-3.5 pb-3 text-sm leading-relaxed">{{ message() }}</p>
             <div class="border-t border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-800">
-              <img src="/og-image.png" alt="" class="block aspect-[1200/630] w-full object-cover" />
+              <img src="/zebron-share.png" alt="" class="block aspect-[1200/630] w-full object-cover" />
               <div class="px-3.5 py-2.5">
                 <p class="m-0 text-[11px] uppercase text-slate-500">zebron.org</p>
                 <p class="m-0 text-sm font-semibold">{{ data.cardTitle }}</p>

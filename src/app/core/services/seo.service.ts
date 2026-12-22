@@ -20,7 +20,7 @@ export interface SeoPage {
 }
 
 const JSON_LD_ID = 'zebron-page-jsonld';
-const DEFAULT_IMAGE = `${SEO_SITE}/og-image.png`;
+const DEFAULT_IMAGE = `${SEO_SITE}/zebron-share.png`;
 
 /**
  * Search and link-preview tags for public pages.

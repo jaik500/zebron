@@ -980,7 +980,7 @@ const LINK_PREVIEW_BOTS =
   /facebookexternalhit|facebot|meta-externalagent|linkedinbot|twitterbot|whatsapp|slackbot|discordbot|telegrambot|pinterest|skypeuripreview|redditbot|embedly|bluesky|mastodon/i;
 
 const SITE = 'https://zebron.org';
-const DEFAULT_PREVIEW_IMAGE = `${SITE}/og-image.png`;
+const DEFAULT_PREVIEW_IMAGE = `${SITE}/zebron-share.png`;
 
 interface LinkPreview {
   title: string;
