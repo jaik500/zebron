@@ -94,6 +94,8 @@ scripts/                    content seed scripts (programs, courses, question ba
                             resources: seed-resources-*.mjs with scripts/lib/seed-resources.mjs
                             (seed-resources-cameroon-*.mjs: Cameroon, /cm/ressources);
                             export-resources-registry.mjs writes docs/RESOURCES-REGISTRY.md)
+                            programs: seed-*-program.mjs with scripts/lib/seed-program.mjs
+                            (GCLOUD_PROJECT=zebron-staging uses your gcloud sign-in)
 docs/                       architecture notes, runbooks, this file,
                             RESOURCES-REGISTRY.md (every resource listing; check before adding)
                             DATA-TENANCY-PLAN.md (regions, own databases, privacy; low-cost path decided 6 Dec 2026)
