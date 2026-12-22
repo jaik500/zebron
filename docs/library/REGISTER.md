@@ -25,7 +25,8 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | ZEB-PLT-ARC-001 | Platform Architecture | 1.1 | Approved | Internal | en | 2027-12-05 | `01-platform/ZEB-PLT-ARC-001-platform-architecture.md` |
 | ZEB-PLT-ARC-002 | Separate application databases (design, Community first) | 0.1 | Draft (for the owner's decision) | Internal | en | — | `01-platform/ZEB-PLT-ARC-002-separate-application-databases.md` |
-| ZEB-PLT-ARC-003 | Configuration and automation foundation | 1.1 | Approved | Internal | en | 2027-06-22 | `01-platform/ZEB-PLT-ARC-003-configuration-and-automation-foundation.md` |
+| ZEB-PLT-ARC-003 | Configuration and automation foundation | 1.2 | Approved (1.2 awaiting approval) | Internal | en | 2027-06-22 | `01-platform/ZEB-PLT-ARC-003-configuration-and-automation-foundation.md` |
+| ZEB-PLT-ARC-005 | Access switches and delegation (design) | 1.0 | Draft (awaiting owner approval) | Internal | en |  | `01-platform/ZEB-PLT-ARC-005-access-switches-and-delegation.md` |
 | ZEB-PLT-SOP-001 | Software Release and Deployment SOP | 1.1 | Approved | Internal | en | 2027-06-05 | `01-platform/ZEB-PLT-SOP-001-release-and-deployment.md` |
 | ZEB-PLT-UM-001 | Organization owner and administrator manual | 1.5 | Approved | Public | en, fr | 2027-06-06 | `01-platform/ZEB-PLT-UM-001-organization-admin-manual.md`, `.fr.md` |
 | ZEB-PLT-UM-002 | Platform administrator manual | 1.17 | Approved (1.16 to 1.17 awaiting approval) | Internal | en | 2027-06-06 | `01-platform/ZEB-PLT-UM-002-platform-admin-manual.md` |

@@ -22,7 +22,7 @@ export interface GuideArticle {
   content: string;
 }
 
-export const GUIDE_EDITION = 357;
+export const GUIDE_EDITION = 358;
 
 export const GUIDE_ARTICLES: GuideArticle[] = [
   {
@@ -2075,5 +2075,49 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
           "ZEB-RCN-STR-001"
       ],
       "content": "# Status\n\nZEB-RCN-STR-001 (docs/library/02-applications/rondconnect), approved 22 December 2026. **Phase 1 (measuring) is built; phases 2 to 5 are not.** Don't tell members about Data saver, an install invitation or a Play Store app: they don't exist yet.\n\n# Phase 1: speed from real visits\n\n| Part | What it does |\n| --- | --- |\n| core/performance/web-vitals.ts | Shared rules: `VITALS_SAMPLE_RATE` (0.25), `routeGroup()` (at most 3 path segments, ids and slugs become `:id`), `cleanVitalsRecord()` (fixed fields and ranges, else refused), `percentile75`, `rateVital` (Google thresholds) |\n| core/performance/web-vitals.service.ts | `WebVitalsService.start()` (app.ts): on a sampled page load, imports `web-vitals` when idle and records LCP, INP, CLS, FCP, TTFB; sends one record with `navigator.sendBeacon` when the page is hidden |\n| src/server.ts `POST /api/vitals` | 2 KB limit; a valid record is logged as one structured line `{ message: \"webvitals\", vitals }`; always 204, bad or oversized 400. Nothing in Firestore |\n| scripts/web-vitals-report.mjs | `node scripts/web-vitals-report.mjs [--prod] [--days 7] [--route /community]`: reads the logs with gcloud (PowerShell on Windows), one value per page load and metric, 75th percentile and share of good visits by country, connection, first or returning, installed, device memory, page |\n| tests/unit/web-vitals.test.ts | Route groups, record checks, percentile |\n\nA record has no account, no full address and no IP: route group, country setting, language, connection type, device memory, installed, returning (service worker), metric values, and a random page-load id. LCP, FCP and TTFB describe the first page of the visit only (later in-app pages are not measured); INP and CLS cover the whole page life.\n\n# What already exists\n\nInstallable app, offline app shell (service worker), offline Firestore data, offline posting in RondConnect, push notifications (Messages, comments, RondConnect notifications), photos shrunk to 1280 px WebP before upload. See **dev-pwa** and **dev-community-offline**.\n\n# Measured gaps (22 December 2026)\n\n| Gap | Measured |\n| --- | --- |\n| First visit code | 530 KB compressed (2.21 MB raw); Firestore about 570 KB raw |\n| Feed photos | One 1280 px size, no small version for phones |\n| Data saving | No Save-Data check, no Data saver |\n| Cold start | minInstances 0 |\n| Speed on real phones | Not measured |\n| Install invite | Menu item only |\n\n# Proposed phases\n\n1. Measure (Web Vitals, sampled). 2. Lighter first visit (target under 400 KB). 3. Two photo sizes, Data saver, small offline feed. 4. Install invite and notifications that bring people back. 5. Optional Play Store listing as a Trusted Web Activity.\n\n# Phase 2 (in progress)\n\n- Auth without the popup and redirect resolver (`initializeAuth` in core/services/firebase-config.ts): no `firebaseapp.com/__/auth/iframe.js` (about 94 KB) on every page. A popup or redirect sign-in added later must pass `browserPopupRedirectResolver` to that call.\n- App shell starts from `startUrl` (window.location in the browser), not `router.url` (`/` before the first navigation), so server-rendered headers are not removed and re-added.\n- `<main class=\"min-h-dvh ...\">` in app.ts: the footer starts below the first screen.\n- angular.json initial budget: warning 2.25 MB, error 2.4 MB.\n- Measured locally: home CLS 0.29 → 0.025, /cm 0.161 → 0.021.\n\nDecisions waiting: minInstances 1, Data saver default, Play Store. Speed numbers are kept in the server logs (decided).\n\n# Owner's additions (plan section 7a, not built)\n\nA platform-wide Data Saver service (all applications, part of the Zebron Ecosystem Foundation); photos in 320, 480 and 1280 px chosen by screen and Data Saver; uploads ordered (text first, videos last) with \"wait for Wi-Fi\" where the browser reports it; measuring data used per session; low-end Android testing mandatory for RondConnect releases (release SOP step 17)."
+  },
+  {
+    "slug": "dev-access-switches-design",
+    "title": "Access switches and delegation (design, not built)",
+    "summary": "The draft design (ZEB-PLT-ARC-005) for letting organization owners and administrators switch tasks off for a role or a person and delegate tasks, enforced on the server; nothing of it is built yet.",
+    "applicationKey": "platform",
+    "contentType": "documentation",
+    "category": "Developer Reference",
+    "audience": [
+      "developer"
+    ],
+    "tags": [
+      "access",
+      "permissions",
+      "roles",
+      "delegation",
+      "capabilities",
+      "claims",
+      "ZEB-PLT-ARC-005",
+      "role switches"
+    ],
+    "content": "# Status\n\n**Design only: nothing is built.** ZEB-PLT-ARC-005 (docs/library/01-platform) is a Draft awaiting the owner's approval. Today an organization role alone decides access (org_member 1, org_staff 2, org_manager 3, org_admin 4, org_owner 5: `ORGANIZATION_ROLE_RANK` in `functions/src/organization-caller.ts`; rules helpers `isOrganizationAdmin`, `isOrganizationManagerOrAbove`, `organizationRankOf`). Don't tell anyone they can turn tasks off or delegate them yet.\n\n# The idea\n\nRoles stay the **ceiling**. Owners and administrators may only **narrow** below it, never widen beyond the ceiling the server allows, and the server, not the screens, reads the switches (hiding a button is not access control).\n\n- **Capabilities:** named tasks such as `members.invite`, `branding.edit`, `billing.view`, `jobs.manage`, `jobs.applications`, `mailbox.use`, `learning.admin`, `pos.manage`, `appointments.manage`, `audit.view`, `moderation`, each with a default minimum role.\n- **Three settings** in one document `organizationAccess/{orgId}`: `roleOff` (a task off for a whole role), `personOff` (off for one person, optionally `until` a date) and `delegated` (a task given to a person below its default role, at least org_staff).\n- **Written only** by a callable (`updateOrganizationAccess`), logged in the organization's audit log.\n- **Read on the server:** callables use `requireCapability`; for rules, short codes go on the sign-in token next to `zorg` (planned claims `zoff` / `zdel`, within the 1000-byte claims limit, with a document-read fallback as for `zorg`). An hourly job ends switches past their `until`.\n- **Screens:** an Administration → Roles & access tab, and a My access card for each person.\n- **Phase 3:** the same model for Zebron staff (`zstaff`) instead of `zpa` alone.\n\nApplications switched on or off for an organization (`organizations/{id}/applications/{appId}`) stay as they are.\n\n# Phases\n\n1. Capabilities, role and person switches, server checks (2–3 weeks). 2. Delegation (1–2 weeks). 3. Zebron staff (1–2 weeks). Open owner decisions are in section 12 of the document."
+  },
+  {
+    "slug": "can-i-turn-off-features-for-managers",
+    "title": "Can I turn off features for managers or delegate tasks?",
+    "summary": "Not yet: switching tasks off for a role or person and delegating tasks are planned; today the role decides what each person can do.",
+    "applicationKey": "platform",
+    "contentType": "faq",
+    "category": "Roles & Access",
+    "audience": [
+      "admin"
+    ],
+    "tags": [
+      "delegate",
+      "delegation",
+      "turn off",
+      "restrict managers",
+      "permissions",
+      "roles",
+      "access",
+      "Roles & access"
+    ],
+    "content": "# Short answer\n\n**Not yet.** Switching a task off for all managers (or one person), or giving one task to someone with a lower role, is planned under a future **Roles & access** tab in Administration, but it is not available today.\n\n# What you can do now\n\nEach person's **role** decides what they can do: Member, Staff, Manager, Administrator or Owner. To give someone fewer or more rights, open **Administration** → **Staff & Access Management** and use the person's **Role** menu (see **Inviting people and changing roles**). You can only choose roles below your own. Choose the lowest role that lets them do their work."
   },
 ];
