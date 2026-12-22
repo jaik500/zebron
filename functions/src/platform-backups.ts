@@ -19,9 +19,10 @@ import { requirePlatformAdministrator } from "./platform-admin-authorization";
  * Platform backups (Admin → Backups).
  *
  * One backup is a document platformBackups/{backupId} plus a folder in
- * the default Storage bucket:
+ * the default Storage bucket, and Google's managed export in a separate
+ * bucket (see EXPORT_BUCKET):
  *
- *   platform-backups/{backupId}/firestore/...      Google's managed Firestore export (complete, restorable with `gcloud firestore import`)
+ *   gs://{project}-firestore-exports/platform-backups/{backupId}/firestore/...  Google's managed Firestore export (complete, restorable with `gcloud firestore import`)
  *   platform-backups/{backupId}/records.ndjson.gz  every document, one JSON line each: {"path": "...", "data": {...}}
  *   platform-backups/{backupId}/auth-users.json    every sign-in account (no password hashes)
  *   platform-backups/{backupId}/files.csv          list of every uploaded file (path, size, type, updated)
@@ -36,14 +37,20 @@ import { requirePlatformAdministrator } from "./platform-admin-authorization";
  * nobody can write there from the app. Firestore rules let platform
  * administrators read platformBackups; only functions write.
  *
- * Needs (one-time, see the "Backups: set up" Knowledge Center article):
+ * Needs (one-time, Admin → Backups → Set up Google Cloud protection):
+ *   - the bucket {project}-firestore-exports in us-central1. The database
+ *     is in nam5, and a managed export can only write to a bucket in `us`
+ *     or `us-central*`; the default bucket is in us-east1, so it can't.
  *   - the functions service account has roles/datastore.importExportAdmin
- *   - the Firestore service agent can write to the bucket
+ *     (roles/editor does not include datastore.databases.export)
+ *   - the Firestore service agent has roles/storage.admin on that bucket
  */
 
 const REGION = "us-central1";
 const COLLECTION = "platformBackups";
 const FOLDER = "platform-backups";
+/** Bucket for the managed export (must be in `us` or `us-central*`, like the nam5 database). */
+const EXPORT_BUCKET = () => `${projectId()}-firestore-exports`;
 const KEEP_BACKUPS = 8;
 const PAGE_SIZE = 500;
 /** Stop the readable export before the 540 s function timeout. */
@@ -185,7 +192,7 @@ function csvCell(value: unknown): string {
 
 /** Starts Google's managed export of the whole database into the backup folder. */
 async function startManagedExport(backupId: string): Promise<FirestoreExportState> {
-  const outputUri = `gs://${getStorage().bucket().name}/${FOLDER}/${backupId}/firestore`;
+  const outputUri = `gs://${EXPORT_BUCKET()}/${FOLDER}/${backupId}/firestore`;
   try {
     const operation = await googleFetch(
       `https://firestore.googleapis.com/v1/projects/${projectId()}/databases/(default):exportDocuments`,
@@ -350,9 +357,14 @@ async function exportFileList(backupId: string): Promise<{ count: number; bytes:
   return { count, bytes };
 }
 
+/** Size of a backup: its readable files plus its managed export. */
 async function folderSize(backupId: string): Promise<number> {
-  const [files] = await getStorage().bucket().getFiles({ prefix: `${FOLDER}/${backupId}/` });
-  return files.reduce((sum, file) => sum + Number(file.metadata.size ?? 0), 0);
+  const prefix = `${FOLDER}/${backupId}/`;
+  const lists = await Promise.all([
+    getStorage().bucket().getFiles({ prefix }),
+    getStorage().bucket(EXPORT_BUCKET()).getFiles({ prefix }).catch(() => [[]] as const),
+  ]);
+  return lists.flatMap(([files]) => files).reduce((sum, file) => sum + Number(file.metadata.size ?? 0), 0);
 }
 
 /** Keeps the newest KEEP_BACKUPS backups; deletes the rest and their files. */
@@ -363,7 +375,10 @@ async function pruneOldBackups(): Promise<number> {
     if (document.get("keep") === true) {
       continue;
     }
-    await getStorage().bucket().deleteFiles({ prefix: `${FOLDER}/${document.id}/`, force: true });
+    const prefix = `${FOLDER}/${document.id}/`;
+    await getStorage().bucket().deleteFiles({ prefix, force: true });
+    await getStorage().bucket(EXPORT_BUCKET()).deleteFiles({ prefix, force: true })
+      .catch((error) => logger.warn("Old managed export could not be removed.", { backupId: document.id, error: String(error) }));
     await document.ref.delete();
   }
   return snapshot.size;

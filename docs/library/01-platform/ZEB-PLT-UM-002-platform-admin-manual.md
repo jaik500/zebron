@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.14
+version: 1.15
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -405,8 +405,15 @@ overwritten. Choose whether new articles **Publish** at once or save as
   now**. The newest 8 are kept; **Keep forever** protects one.
 - Each backup holds the **Full database export** (restorable), **All records**
   (JSON), **Sign-in accounts** (no passwords), **Uploaded files list** and a
-  **Summary**. **Copy download command** gives the `gcloud` command for the
-  whole folder.
+  **Summary**. **Copy download command** gives the two `gcloud` commands
+  for the whole backup (the readable files, and the full database export,
+  which is kept in its own bucket `<project>-firestore-exports`).
+- The full database export needs a one-time setup: **Set up Google Cloud
+  protection → Allow the Back up now button to run full exports** (creates
+  the export bucket in us-central1 and grants the Datastore Import Export
+  Admin role and bucket access). Without it every backup ends **Finished with
+  problems** and **Full database export: Failed** (`403 The caller does not
+  have permission`, or `400 Bucket ... is in location us-east1`).
 - The **Backups** tile on Control Center → Overview shows **Healthy**, **Needs
   attention** or **Problem**, with the reason.
 - Restoring: `gcloud firestore import …` for everything; point-in-time recovery
@@ -546,3 +553,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.13 | 2026-12-17 | Zebron platform team (written with Claude) | §11: Separated members (Restricted Network before). Owner approval needed |
 | 1.14 | 2026-12-22 | Zebron platform team (written with Claude) | §4: Country profiles. Owner approval needed |
 | 1.14 | 2026-12-22 | Zebron owner | Approved 1.12 to 1.14 ("approve manuals") |
+| 1.15 | 2026-12-22 | Zebron platform team (written with Claude) | §14: full database export goes to its own bucket in us-central1; one-time setup and its errors. Owner approval needed |

@@ -34,6 +34,8 @@ const DOWNLOADS: DownloadFile[] = [
 const PROJECT = String(firebaseApp.options.projectId ?? 'zebron-2b49f');
 const BUCKET = String(firebaseApp.options.storageBucket ?? `${PROJECT}.firebasestorage.app`);
 const PROJECT_NUMBER = String(firebaseApp.options.messagingSenderId ?? 'PROJECT_NUMBER');
+/** Bucket for the full database export (us-central1, like the nam5 database); see functions/src/platform-backups.ts. */
+const EXPORT_BUCKET = `${PROJECT}-firestore-exports`;
 
 const SETUP_STEPS: Array<{ title: string; text: string; command: string }> = [
   {
@@ -48,10 +50,11 @@ const SETUP_STEPS: Array<{ title: string; text: string; command: string }> = [
   },
   {
     title: 'Allow the Back up now button to run full exports',
-    text: 'Gives Cloud Functions permission to start a managed export, and Firestore permission to write it to the bucket.',
+    text: 'Creates the export bucket in us-central1 (the database can only export to a bucket in the US multi-region or us-central), gives Cloud Functions permission to start a managed export, and gives Firestore permission to write it to that bucket.',
     command:
+      `gcloud storage buckets create gs://${EXPORT_BUCKET} --project=${PROJECT} --location=us-central1 --uniform-bucket-level-access --public-access-prevention\n` +
       `gcloud projects add-iam-policy-binding ${PROJECT} --member="serviceAccount:${PROJECT_NUMBER}-compute@developer.gserviceaccount.com" --role="roles/datastore.importExportAdmin"\n` +
-      `gcloud storage buckets add-iam-policy-binding gs://${BUCKET} --member="serviceAccount:service-${PROJECT_NUMBER}@gcp-sa-firestore.iam.gserviceaccount.com" --role="roles/storage.admin"`,
+      `gcloud storage buckets add-iam-policy-binding gs://${EXPORT_BUCKET} --member="serviceAccount:service-${PROJECT_NUMBER}@gcp-sa-firestore.iam.gserviceaccount.com" --role="roles/storage.admin"`,
   },
   {
     title: 'Keep old versions of uploaded files (30 days)',
@@ -358,7 +361,8 @@ export class PlatformBackupsComponent {
   }
 
   protected copyCommand(backup: PlatformBackup): string {
-    return `gcloud storage cp -r gs://${BUCKET}/platform-backups/${backup.id} .`;
+    return `gcloud storage cp -r gs://${BUCKET}/platform-backups/${backup.id} .\n` +
+      `gcloud storage cp -r gs://${EXPORT_BUCKET}/platform-backups/${backup.id} .`;
   }
 
   protected async copy(text: string, done: string): Promise<void> {

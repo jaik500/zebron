@@ -198,7 +198,7 @@ export class BackupStatusCardComponent {
       return `The last finished backup is ${this.ago(finished.createdAt)}, so a weekly run was missed. Check that scheduledPlatformBackup is deployed.`;
     }
     if (['FAILED', 'CANCELLED'].includes(last.firestoreExport.state)) {
-      return 'The full database export failed. Admin → Backups shows the error; usually the one-time export permissions are missing.';
+      return 'The full database export failed. Admin → Backups shows the error; usually the one-time setup (export bucket and permissions) is not done yet.';
     }
     if (last.status === 'partial') {
       return last.problems[0] ?? 'The latest backup finished with problems.';
