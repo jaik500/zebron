@@ -96,7 +96,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
         [title]="'Hide Ask for help' | t"
         (click)="hideLauncher()"
       >
-        <mat-icon class="!h-4 !w-4 !text-base" aria-hidden="true">close</mat-icon>
+        <mat-icon class="!flex !h-4 !w-4 items-center justify-center !text-[16px] !leading-4" aria-hidden="true">close</mat-icon>
       </button>
       <button
         type="button"
