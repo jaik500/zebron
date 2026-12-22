@@ -110,6 +110,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-065 | 2026-12-17: rewards test campaign for staging | `382390c` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-065-2026-12-17.md` |
 | ZEB-PLT-RN-066 | 2026-12-22: dark mode for Learning and the public apps | `e22bc2b` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-066-2026-12-22.md` |
 | ZEB-PLT-RN-067 | 2026-12-22: French on every page, dark mode fixes | `ad486c9` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-067-2026-12-22.md` |
+| ZEB-PLT-RN-068 | 2026-12-22: help assistant links and hiding, Learning cards, footer | `d7eb1e6` | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-068-2026-12-22.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
