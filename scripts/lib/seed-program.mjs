@@ -21,6 +21,9 @@
  *                 (learner progress and results are kept)
  *   --update-programs  only set program and step on existing courses, and
  *                 write the program's certification (add --apply to write)
+ *
+ * Project: GCLOUD_PROJECT, default production (zebron-2b49f). For staging run
+ * with GCLOUD_PROJECT=zebron-staging (gcloud sign-in, see openFirestore).
  */
 import { readdir } from "node:fs/promises";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -107,11 +110,8 @@ if (CHECK_ONLY) {
 // Write
 // ------------------------------------------------------------------
 
-const { initializeApp, applicationDefault } = await import("firebase-admin/app");
-const { getFirestore, FieldValue } = await import("firebase-admin/firestore");
-
-initializeApp({ credential: applicationDefault(), projectId: PROJECT_ID });
-const db = getFirestore();
+const { FieldValue } = await import("firebase-admin/firestore");
+const db = await openFirestore();
 const now = FieldValue.serverTimestamp();
 
 console.log(`\nProject ${PROJECT_ID}${APPLY ? "" : " (dry run)"}\n`);
@@ -459,6 +459,29 @@ function validateCourse(course) {
   if (course.questions.length < examQuestions) {
     problem(course, `fewer than ${examQuestions} questions (the final exam draws ${examQuestions})`);
   }
+}
+
+/**
+ * Production (default): the key file in GOOGLE_APPLICATION_CREDENTIALS.
+ * Staging (GCLOUD_PROJECT=zebron-staging): your gcloud sign-in
+ * (gcloud auth print-access-token), kept in memory only, as in
+ * scripts/lib/seed-blog-posts.mjs.
+ */
+async function openFirestore() {
+  if (PROJECT_ID !== "zebron-staging") {
+    const { initializeApp, applicationDefault } = await import("firebase-admin/app");
+    const { getFirestore } = await import("firebase-admin/firestore");
+    initializeApp({ credential: applicationDefault(), projectId: PROJECT_ID });
+    return getFirestore();
+  }
+  const { Firestore } = await import("firebase-admin/firestore");
+  const { execSync } = await import("node:child_process");
+  const { createRequire } = await import("node:module");
+  const require = createRequire(import.meta.url);
+  const { OAuth2Client, GoogleAuth } = createRequire(require.resolve("google-gax"))("google-auth-library");
+  const authClient = new OAuth2Client();
+  authClient.setCredentials({ access_token: execSync("gcloud auth print-access-token", { encoding: "utf8", shell: true }).trim() });
+  return new Firestore({ projectId: PROJECT_ID, auth: new GoogleAuth({ authClient, projectId: PROJECT_ID }) });
 }
 
 function capitalize(value) {
