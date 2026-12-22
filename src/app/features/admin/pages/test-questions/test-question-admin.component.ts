@@ -49,8 +49,8 @@ import { MatRadioModule } from '@angular/material/radio';
   standalone: true,
   imports: [FormsModule, RouterLink, MatFormFieldModule, MatInputModule, MatSelectModule, MatRadioModule, QuestionAnswerEditorComponent],
   template: `
-    <header class="mt-16 bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] shadow-md">
-      <div class="mx-auto max-w-7xl px-4 py-2 sm:px-6 lg:px-8">
+    <header class="mt-16 border-b border-black/10 bg-linear-to-r from-brand-dark via-brand to-brand text-white shadow-[0_2px_8px_rgba(3,45,66,0.18)]">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 min-h-8 py-1 items-center">
         <nav class="flex flex-wrap items-center gap-2 text-sm text-white/65" aria-label="Breadcrumb">
           <a routerLink="/admin" class="transition hover:text-white">Admin</a>
           <span>/</span>
@@ -58,8 +58,8 @@ import { MatRadioModule } from '@angular/material/radio';
           <span>/</span>
           <span class="text-white/90">Questions</span>
         </nav>
-        <h1 class="mt-1 text-xl font-semibold text-white">Zebron questions</h1>
-        <p class="hidden text-sm text-white/70 sm:block">Questions for Zebron's public quizzes. Pick a quiz and topic, then add, edit or import questions.</p>
+        <h1 class="sr-only">Zebron questions</h1>
+        <p class="truncate text-[13px] font-medium text-white">Questions for Zebron's public quizzes. Pick a quiz and topic, then add, edit or import questions.</p>
       </div>
     </header>
     <div class="min-h-screen bg-gray-50 px-4 py-6 sm:px-6 lg:px-8">

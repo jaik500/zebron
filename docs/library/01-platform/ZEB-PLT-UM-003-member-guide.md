@@ -477,7 +477,7 @@ dates, the points and the rules. When no campaign is running, the page says
 
 ## 10. The blog
 
-**Blog** in the header menu, or `/blog`. Search or pick a topic; **Read next**
+**Blog** in the header menu, or `/blog`. Search or pick a topic (**All** stays at the start; press **›** to see more topics); **Read next**
 suggests similar posts. React with **Helpful** or **Learned something**, and
 comment when signed in. Public posts have **Copy link**. Your organization may
 also have its own blog for members.
@@ -654,4 +654,4 @@ ticket at `/support`.
 | 1.58 | 2026-12-22 | Zebron platform team (written with Claude) | §13: hiding the Ask for help button and bringing it back. Owner approval needed |
 | 1.59 | 2026-12-22 | Zebron platform team (written with Claude) | §11: emergency numbers by country on Resources. Owner approval needed |
 | 1.59 | 2026-12-22 | Zebron owner | Approved 1.44 to 1.59 ("approve manuals") |
-| 1.60 | 2026-12-22 | Zebron platform team (written with Claude) | §7: Market buttons on the green bar, category arrows. Owner approval needed |
+| 1.60 | 2026-12-22 | Zebron platform team (written with Claude) | §7: Market buttons on the green bar, category arrows; blog topic arrows. Owner approval needed |

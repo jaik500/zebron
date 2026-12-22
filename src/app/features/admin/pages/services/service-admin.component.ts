@@ -20,11 +20,11 @@ import { ServiceListingService, ServiceReport } from '../../../services/service-
   imports: [DatePipe, RouterLink, MatButtonModule, MatIconModule],
   template: `
     <div class="min-h-screen bg-gray-50 pt-16">
-      <header class="border-b border-white/10 bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f]">
-        <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6 lg:px-8">
+      <header class="border-b border-black/10 bg-linear-to-r from-brand-dark via-brand to-brand text-white shadow-[0_2px_8px_rgba(3,45,66,0.18)]">
+        <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 min-h-8 py-1">
           <div>
-            <h1 class="text-2xl font-bold text-white">Services</h1>
-            <p class="text-sm text-white/75">Reported and hidden services in the marketplace. Hidden services are not shown to buyers.</p>
+            <h1 class="sr-only">Services</h1>
+            <p class="truncate text-[13px] font-medium text-white">Reported and hidden services in the marketplace. Hidden services are not shown to buyers.</p>
           </div>
           <a mat-stroked-button class="zb-back-nav !border-white/40 !text-white" routerLink="/admin">
             <mat-icon>arrow_back</mat-icon>

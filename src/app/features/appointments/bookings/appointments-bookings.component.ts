@@ -27,33 +27,33 @@ type View = 'requests' | 'today' | 'upcoming' | 'past' | 'cancelled';
   imports: [FormsModule, MatButtonModule, MatIconModule, MatProgressSpinnerModule, RouterLink, TranslatePipe],
   template: `
     <main class="mt-16 min-h-screen overflow-x-clip bg-slate-50 pb-12">
-      <header class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">
-        <div class="mx-auto flex max-w-5xl items-center gap-2 px-3 py-2.5 sm:gap-3 sm:px-6 sm:py-4">
+      <header class="border-b border-black/10 bg-linear-to-r from-brand-dark via-brand to-brand text-white shadow-[0_2px_8px_rgba(3,45,66,0.18)]">
+        <div class="mx-auto flex max-w-5xl items-center gap-2 px-3 sm:gap-3 sm:px-6 min-h-8 py-1">
           <a [routerLink]="['/partner/org', organizationId, 'dashboard']"
-            class="zb-back-nav hidden h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/90 hover:bg-white/15 sm:inline-flex"
+            class="zb-back-nav hidden h-8 w-8 shrink-0 items-center justify-center rounded-lg text-white/90 hover:bg-white/15 sm:inline-flex"
             [attr.aria-label]="'Dashboard' | t" [title]="'Dashboard' | t">
             <mat-icon aria-hidden="true">arrow_back</mat-icon>
           </a>
           <div class="min-w-0 flex-1">
-            <h1 class="truncate text-lg font-semibold sm:text-xl">{{ 'Appointments' | t }}</h1>
+            <h1 class="sr-only">{{ 'Appointments' | t }}</h1>
             @if (data()?.businessName; as name) {
-              <p class="hidden truncate text-sm text-white/85 sm:block">{{ name }}</p>
+              <p class="truncate text-[13px] font-medium text-white">{{ name }}</p>
             }
           </div>
           @if (data()?.slug; as slug) {
             <a [href]="'/book/' + slug" target="_blank" rel="noopener" [attr.aria-label]="'Open booking page' | t" [title]="'Open booking page' | t"
-              class="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-white/40 px-2 text-sm font-semibold hover:bg-white/15 sm:px-3">
+              class="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-white/40 px-2 text-sm font-semibold hover:bg-white/15 sm:px-3">
               <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">open_in_new</mat-icon><span class="max-sm:hidden">{{ 'Booking page' | t }}</span>
             </a>
           }
           @if (data()?.canManageAll) {
             <a [routerLink]="['/partner/org', organizationId, 'appointments', 'settings']" [attr.aria-label]="'Settings' | t" [title]="'Online booking settings' | t"
-              class="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-white/40 px-2 text-sm font-semibold hover:bg-white/15 sm:px-3">
+              class="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-white/40 px-2 text-sm font-semibold hover:bg-white/15 sm:px-3">
               <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">settings</mat-icon><span class="max-sm:hidden">{{ 'Settings' | t }}</span>
             </a>
           }
           <button type="button" (click)="load()" [attr.aria-label]="'Refresh' | t" [title]="'Refresh' | t"
-            class="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-white/40 px-2 text-sm font-semibold hover:bg-white/15 sm:px-3">
+            class="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-white/40 px-2 text-sm font-semibold hover:bg-white/15 sm:px-3">
             <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">refresh</mat-icon><span class="max-sm:hidden">{{ 'Refresh' | t }}</span>
           </button>
         </div>

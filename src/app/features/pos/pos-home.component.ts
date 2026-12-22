@@ -21,19 +21,19 @@ import { posAddress } from './pos-address';
   imports: [MatButtonModule, MatIconModule, RouterLink, TranslatePipe],
   template: `
     <main class="mt-16 min-h-screen bg-slate-50 pb-24">
-      <header class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">
-        <div class="mx-auto flex max-w-4xl items-center gap-3 px-3 py-3 sm:px-6 sm:py-4">
+      <header class="border-b border-black/10 bg-linear-to-r from-brand-dark via-brand to-brand text-white shadow-[0_2px_8px_rgba(3,45,66,0.18)]">
+        <div class="mx-auto flex max-w-4xl items-center gap-3 px-3 sm:px-6 min-h-8 py-1">
           <a
             [routerLink]="['/partner/org', organizationId, 'dashboard']"
-            class="zb-back-nav hidden h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/90 hover:bg-white/15 hover:text-white sm:inline-flex"
+            class="zb-back-nav hidden h-8 w-8 shrink-0 items-center justify-center rounded-lg text-white/90 hover:bg-white/15 hover:text-white sm:inline-flex"
             [attr.aria-label]="'Back to the dashboard' | t"
           >
             <mat-icon>arrow_back</mat-icon>
           </a>
           <mat-icon class="!h-8 !w-8 !text-[32px]">point_of_sale</mat-icon>
           <div class="min-w-0">
-            <h1 class="text-xl font-semibold sm:text-2xl">Zebron POS</h1>
-            <p class="text-sm text-white/85">{{ 'The till, receipts, products and stock for your shop.' | t }}</p>
+            <h1 class="sr-only">Zebron POS</h1>
+            <p class="truncate text-[13px] font-medium text-white">{{ 'The till, receipts, products and stock for your shop.' | t }}</p>
           </div>
         </div>
       </header>

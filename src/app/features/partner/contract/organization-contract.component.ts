@@ -109,12 +109,12 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="min-h-screen bg-gray-50 pt-16">
-      <header class="border-b border-white/10 bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f]">
+      <header class="border-b border-black/10 bg-linear-to-r from-brand-dark via-brand to-brand text-white shadow-[0_2px_8px_rgba(3,45,66,0.18)]">
         <!-- Title and buttons stay on one line; on phones the PDF button is the icon alone, at the top right. -->
-        <div class="mx-auto flex max-w-7xl items-start justify-between gap-3 px-4 py-3 sm:items-center sm:px-6 lg:px-8">
+        <div class="mx-auto flex max-w-7xl justify-between gap-3 px-4 sm:items-center sm:px-6 lg:px-8 min-h-8 py-1 items-center">
           <div class="min-w-0">
-            <h1 class="text-2xl font-bold text-white">{{ 'Contract & Billing' | t }}</h1>
-            <p class="text-sm text-white/80">{{ 'Your agreement with Zebron, applications and requests.' | t }}</p>
+            <h1 class="sr-only">{{ 'Contract & Billing' | t }}</h1>
+            <p class="truncate text-[13px] font-medium text-white">{{ 'Your agreement with Zebron, applications and requests.' | t }}</p>
           </div>
 
           <div class="flex shrink-0 gap-2">
@@ -126,7 +126,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
             <button
               mat-flat-button
               type="button"
-              class="!bg-white !text-[#007979] max-sm:!h-10 max-sm:!w-10 max-sm:!min-w-0 max-sm:!rounded-full max-sm:!p-0"
+              class="!bg-white !text-[#007979] max-sm:!h-8 max-sm:!w-8 max-sm:!min-w-0 max-sm:!rounded-full max-sm:!p-0"
               [disabled]="!overview()"
               [attr.aria-label]="'Download PDF' | t"
               [title]="'Download PDF' | t"

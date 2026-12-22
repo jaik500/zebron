@@ -40,17 +40,17 @@ import { KnowledgeReportsPanelComponent } from './knowledge-reports-panel.compon
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="min-h-screen bg-gray-50 pt-16">
-      <header class="border-b border-white/10 bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f]">
-        <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6 lg:px-8">
+      <header class="border-b border-black/10 bg-linear-to-r from-brand-dark via-brand to-brand text-white shadow-[0_2px_8px_rgba(3,45,66,0.18)]">
+        <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 min-h-8 py-1">
           <div class="min-w-0">
             <div class="flex flex-wrap items-center gap-2">
-              <h1 class="text-2xl font-bold text-white">{{ 'Manage Knowledge Center' | t }}</h1>
+              <h1 class="sr-only">{{ 'Manage Knowledge Center' | t }}</h1>
               <span class="inline-flex items-center gap-1 rounded-full bg-white/15 px-2 py-0.5 text-xs font-semibold text-white ring-1 ring-inset ring-white/30" [title]="'Only members of {0} can see these articles.' | t: [organizationName()]">
                 <mat-icon class="!h-3.5 !w-3.5 !text-[14px]" aria-hidden="true">lock</mat-icon>
                 {{ 'Internal' | t }}
               </span>
             </div>
-            <p class="text-sm text-white/85">{{ 'Write, publish and archive {0} articles' | t: [organizationName()] }}</p>
+            <p class="truncate text-[13px] font-medium text-white">{{ 'Write, publish and archive {0} articles' | t: [organizationName()] }}</p>
           </div>
           <div class="flex flex-wrap gap-2">
             <a mat-stroked-button class="!border-white/40 !text-white" [routerLink]="['/partner/org', organizationId, 'knowledge']">

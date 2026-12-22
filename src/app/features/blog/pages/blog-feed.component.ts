@@ -11,13 +11,14 @@ import { BLOG_SECTION_META } from '../blog.model';
 import { BlogStore } from '../blog.store';
 import { BlogCardComponent } from '../components/blog-card.component';
 import { BlogHeaderComponent } from '../components/blog-header.component';
+import { ChipScrollerComponent } from '../../../shared/components/chip-scroller/chip-scroller.component';
 
 /** The blog feed for one section: Public, an organization, or Internal. */
 @Component({
   selector: 'app-blog-feed',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgClass, RouterLink, MatIconModule, TranslatePipe, BlogCardComponent, BlogHeaderComponent],
+  imports: [NgClass, RouterLink, MatIconModule, TranslatePipe, BlogCardComponent, BlogHeaderComponent, ChipScrollerComponent],
   template: `
     <main class="mt-16 min-h-screen bg-slate-50">
       <app-blog-header
@@ -34,8 +35,22 @@ import { BlogHeaderComponent } from '../components/blog-header.component';
       <div class="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
         <!-- Topics -->
         @if (store.topics().length > 1) {
-          <div class="-mx-1 mb-5 flex gap-1.5 overflow-x-auto px-1 pb-0.5 [scrollbar-width:none]" role="group" [attr.aria-label]="'Topics' | t">
-            @for (topic of store.topics(); track topic) {
+          <!-- All stays in view; the other topics scroll, with ‹ › arrows. -->
+          <app-chip-scroller class="mb-5 block" label="Topics">
+            <button
+              chipFixed type="button"
+              (click)="store.setTopic('All')"
+              class="shrink-0 rounded-full border px-3 py-1 text-sm transition focus:outline-none focus:ring-2 focus:ring-brand/30"
+              [ngClass]="
+                store.topic() === 'All'
+                  ? 'border-navy bg-navy text-white'
+                  : 'border-slate-200 bg-white text-slate-700 hover:border-brand'
+              "
+              [attr.aria-pressed]="store.topic() === 'All'"
+            >
+              {{ 'All' | t }}
+            </button>
+            @for (topic of store.topics().slice(1); track topic) {
               <button
                 type="button"
                 (click)="store.setTopic(topic)"
@@ -50,7 +65,7 @@ import { BlogHeaderComponent } from '../components/blog-header.component';
                 {{ topic | t }}
               </button>
             }
-          </div>
+          </app-chip-scroller>
         }
 
         @if (store.loading()) {

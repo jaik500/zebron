@@ -55,24 +55,24 @@ const DURATIONS = [30, 45, 60, 90, 120, 180];
   imports: [DatePipe, NgClass, RouterLink, MatIconModule, MatMenuModule, TranslatePipe, PollBoardComponent],
   template: `
     <main class="mt-16 min-h-screen bg-slate-50">
-      <header class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">
-        <div class="mx-auto flex max-w-5xl flex-wrap items-center gap-3 px-4 py-4 sm:px-6 lg:px-8">
+      <header class="border-b border-black/10 bg-linear-to-r from-brand-dark via-brand to-brand text-white shadow-[0_2px_8px_rgba(3,45,66,0.18)]">
+        <div class="mx-auto flex max-w-5xl items-center gap-3 px-4 sm:px-6 lg:px-8 min-h-8 py-1">
           <a
             [routerLink]="['/partner/org', organizationId, 'dashboard']"
-            class="zb-back-nav inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/90 hover:bg-white/15 hover:text-white"
+            class="zb-back-nav inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-white/90 hover:bg-white/15 hover:text-white"
             [attr.aria-label]="'Dashboard' | t"
             [title]="'Dashboard' | t"
           >
             <mat-icon aria-hidden="true">arrow_back</mat-icon>
           </a>
           <div class="min-w-0 flex-1">
-            <h1 class="text-xl font-semibold">{{ 'Virtual Classroom' | t }}</h1>
-            <p class="text-sm text-white/85">{{ 'Live sessions with an instructor. Times are shown in your time zone ({0}).' | t: [timeZone] }}</p>
+            <h1 class="sr-only">{{ 'Virtual Classroom' | t }}</h1>
+            <p class="truncate text-[13px] font-medium text-white">{{ 'Live sessions with an instructor. Times are shown in your time zone ({0}).' | t: [timeZone] }}</p>
           </div>
           @if (hasCourses()) {
             <a
               [routerLink]="['/partner/org', organizationId, 'courses']"
-              class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/40 px-3 text-sm font-semibold text-white hover:bg-white/15"
+              class="inline-flex h-8 items-center gap-1.5 rounded-lg border border-white/40 px-3 text-sm font-semibold text-white hover:bg-white/15"
             >
               <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">menu_book</mat-icon>
               {{ 'Courses' | t }}
@@ -82,7 +82,7 @@ const DURATIONS = [30, 45, 60, 90, 120, 180];
             <button
               type="button"
               (click)="newSession()"
-              class="inline-flex h-9 items-center gap-1.5 rounded-lg bg-white px-3 text-sm font-semibold text-[#006666] shadow-sm hover:bg-white/90"
+              class="inline-flex h-8 items-center gap-1.5 rounded-lg bg-white px-3 text-sm font-semibold text-[#006666] shadow-sm hover:bg-white/90"
             >
               <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">add</mat-icon>
               {{ 'Schedule session' | t }}

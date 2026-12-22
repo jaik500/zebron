@@ -23,14 +23,14 @@ import { RewardsService } from './rewards.service';
   imports: [DecimalPipe, FormsModule, RouterLink, MatIconModule, TranslatePipe],
   template: `
     <div class="mt-16">
-      <header class="bg-gradient-to-r from-brand via-brand-via to-brand-end text-white">
-        <div class="zb-page py-2 sm:py-6">
+      <header class="border-b border-black/10 bg-linear-to-r from-brand-dark via-brand to-brand text-white shadow-[0_2px_8px_rgba(3,45,66,0.18)]">
+        <div class="zb-page min-h-8 py-1 items-center">
           <div class="flex items-center justify-between gap-2">
-            <h1 class="min-w-0 text-xl font-semibold sm:text-3xl">{{ (program()?.name ?? 'Zebron rewards') | t }}</h1>
+            <h1 class="sr-only">{{ (program()?.name ?? 'Zebron rewards') | t }}</h1>
             <!-- Phones: the introduction opens from here. -->
             <button
               type="button"
-              class="-mr-2 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white transition hover:bg-always-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:hidden"
+              class="-mr-2 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white transition hover:bg-always-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:hidden"
               [attr.aria-label]="'About Zebron rewards' | t"
               [attr.aria-expanded]="aboutOpen()"
               aria-controls="rewards-about"
@@ -40,7 +40,7 @@ import { RewardsService } from './rewards.service';
               <mat-icon aria-hidden="true">{{ aboutOpen() ? 'close' : 'info' }}</mat-icon>
             </button>
           </div>
-          <p id="rewards-about" class="max-w-2xl pb-1 text-sm text-white sm:mt-2 sm:block sm:pb-0 sm:text-base" [class.hidden]="!aboutOpen()">
+          <p class="truncate text-[13px] font-medium text-white" id="rewards-about" class="max-w-2xl pb-1 text-sm text-white sm:mt-2 sm:block sm:pb-0 sm:text-base" [class.hidden]="!aboutOpen()">
             {{ 'Earn points for making Zebron more useful to the next person: inviting people who stay, posts others engage with, learning and more. Reach a tier and receive airtime, data or Mobile Money.' | t }}
           </p>
           @if (program(); as p) {

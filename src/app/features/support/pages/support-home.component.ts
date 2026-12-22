@@ -62,10 +62,10 @@ interface RecipientOption {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="min-h-screen bg-gray-50 pt-16">
-      <header class="bg-gradient-to-r from-brand via-brand-via to-brand-end">
-        <div class="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
-          <h1 class="text-3xl font-bold text-white">{{ 'How can we help?' | t }}</h1>
-          <p class="mt-2 max-w-2xl text-white/85">
+      <header class="border-b border-black/10 bg-linear-to-r from-brand-dark via-brand to-brand text-white shadow-[0_2px_8px_rgba(3,45,66,0.18)]">
+        <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 min-h-8 py-1 items-center">
+          <h1 class="sr-only">{{ 'How can we help?' | t }}</h1>
+          <p class="truncate text-[13px] font-medium text-white">
             {{ 'Report a problem, ask a question or request a service. We\\'ll reply by email, and you can follow your request here.' | t }}
           </p>
         </div>

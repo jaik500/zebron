@@ -81,21 +81,21 @@ const KIND_LABELS: Record<string, string> = {
   imports: [DecimalPipe, FormsModule, MatButtonModule, MatIconModule, MatProgressSpinnerModule, RouterLink],
   template: `
     <main class="mt-16 min-h-screen bg-slate-50 pb-12">
-      <header class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">
-        <div class="mx-auto flex max-w-6xl items-center gap-2 px-3 py-2.5 sm:gap-3 sm:px-6 sm:py-4">
-          <a routerLink="/admin" class="zb-back-nav hidden h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/90 hover:bg-white/15 sm:inline-flex" aria-label="Admin dashboard" title="Admin dashboard">
+      <header class="border-b border-black/10 bg-linear-to-r from-brand-dark via-brand to-brand text-white shadow-[0_2px_8px_rgba(3,45,66,0.18)]">
+        <div class="mx-auto flex max-w-6xl items-center gap-2 px-3 sm:gap-3 sm:px-6 min-h-8 py-1">
+          <a routerLink="/admin" class="zb-back-nav hidden h-8 w-8 shrink-0 items-center justify-center rounded-lg text-white/90 hover:bg-white/15 sm:inline-flex" aria-label="Admin dashboard" title="Admin dashboard">
             <mat-icon aria-hidden="true">arrow_back</mat-icon>
           </a>
           <div class="min-w-0 flex-1">
-            <h1 class="truncate text-lg font-semibold sm:text-xl">Usage and costs</h1>
-            <p class="hidden text-sm text-white/85 sm:block">Email, AI and storage used by each organization and by Zebron itself.</p>
+            <h1 class="sr-only">Usage and costs</h1>
+            <p class="truncate text-[13px] font-medium text-white">Email, AI and storage used by each organization and by Zebron itself.</p>
           </div>
           <button type="button" (click)="load(true)" [disabled]="loading()" aria-label="Measure storage now" title="Measure storage now (takes a minute)"
-            class="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-white/40 px-2 text-sm font-semibold hover:bg-white/15 sm:px-3">
+            class="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-white/40 px-2 text-sm font-semibold hover:bg-white/15 sm:px-3">
             <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">sd_storage</mat-icon><span class="max-sm:hidden">Measure storage</span>
           </button>
           <button type="button" (click)="load()" [disabled]="loading()" aria-label="Refresh" title="Refresh"
-            class="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-white/40 px-2 text-sm font-semibold hover:bg-white/15 sm:px-3">
+            class="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-white/40 px-2 text-sm font-semibold hover:bg-white/15 sm:px-3">
             <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true" [class.animate-spin]="loading()">refresh</mat-icon><span class="max-sm:hidden">Refresh</span>
           </button>
         </div>

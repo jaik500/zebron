@@ -1,5 +1,6 @@
 import { PageBarComponent } from '../../shared/components/page-bar/page-bar.component';
-import { ChangeDetectionStrategy, Component, ElementRef, afterNextRender, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
+import { ChipScrollerComponent } from '../../shared/components/chip-scroller/chip-scroller.component';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
@@ -51,7 +52,7 @@ const RECENT_KEY = 'zebron.market.recent';
 @Component({
   selector: 'app-market',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [PageBarComponent, FormsModule, RouterLink, MatIconModule, MatMenuModule, TranslatePipe, MarketCardComponent],
+  imports: [PageBarComponent, ChipScrollerComponent, FormsModule, RouterLink, MatIconModule, MatMenuModule, TranslatePipe, MarketCardComponent],
   template: `
     <div class="mt-16">
      <app-page-bar icon="storefront" [title]="'Market' | t" [text]="'Buy and sell near you. You deal directly with the seller.' | t">
@@ -129,33 +130,17 @@ const RECENT_KEY = 'zebron.market.recent';
       </div>
 
       <!-- Categories -->
-      <!-- All stays in view; the other chips scroll beside it. -->
-      <div class="mt-3 flex items-start gap-2">
-        <button type="button" (click)="setCategory('')" [attr.aria-pressed]="!category()"
+      <!-- Categories: All stays in view; the others scroll, with ‹ › arrows. -->
+      <app-chip-scroller class="mt-3 block" label="Categories">
+        <button chipFixed type="button" (click)="setCategory('')" [attr.aria-pressed]="!category()"
           data-testid="market-chip-all" class="shrink-0 rounded-full border px-3 py-1.5 text-sm" [class]="!category() ? activeChip : chip">{{ 'All' | t }}</button>
-      <div class="relative min-w-0 flex-1">
-      @if (chipsLeft()) {
-        <button type="button" (click)="scrollChips(-1)" [attr.aria-label]="'Previous categories' | t" data-testid="market-chips-left"
-          class="absolute left-0 top-0 z-10 inline-flex h-8 w-8 items-center justify-center rounded-full border border-brand-line-soft bg-white text-navy shadow-md hover:border-brand">
-          <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px] !leading-none">chevron_left</mat-icon>
-        </button>
-      }
-      <div #chips (scroll)="updateChipArrows()" class="flex gap-2 overflow-x-auto scroll-smooth pb-1 [scrollbar-width:none]" role="group" [attr.aria-label]="'Categories' | t">
         @for (c of categories; track c.key) {
           <button type="button" (click)="setCategory(c.key)" [attr.aria-pressed]="category() === c.key"
             class="inline-flex shrink-0 items-center gap-1 rounded-full border px-3 py-1.5 text-sm" [class]="category() === c.key ? activeChip : chip">
             <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-[16px] !leading-none">{{ c.icon }}</mat-icon>{{ c.label | t }}
           </button>
         }
-      </div>
-      @if (chipsRight()) {
-        <button type="button" (click)="scrollChips(1)" [attr.aria-label]="'More categories' | t" data-testid="market-chips-right"
-          class="absolute right-0 top-0 z-10 inline-flex h-8 w-8 items-center justify-center rounded-full border border-brand-line-soft bg-white text-navy shadow-md hover:border-brand">
-          <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px] !leading-none">chevron_right</mat-icon>
-        </button>
-      }
-      </div>
-      </div>
+      </app-chip-scroller>
 
       <!-- Filters -->
       <div class="mt-2 flex flex-wrap items-center gap-2 text-sm">
@@ -313,27 +298,6 @@ export class MarketComponent {
   protected readonly skeleton = Array.from({ length: 12 }, (_, i) => i);
   protected readonly chip = 'border-brand-line-soft bg-white text-navy hover:border-brand';
 
-  // Category chips scroll sideways; the arrows show when more chips are hidden.
-  private readonly chipRow = viewChild<ElementRef<HTMLElement>>('chips');
-  protected readonly chipsLeft = signal(false);
-  protected readonly chipsRight = signal(false);
-  private readonly chipArrows = afterNextRender(() => {
-    this.updateChipArrows();
-    const row = this.chipRow()?.nativeElement;
-    if (row && typeof ResizeObserver !== 'undefined') new ResizeObserver(() => this.updateChipArrows()).observe(row);
-  });
-
-  protected updateChipArrows(): void {
-    const row = this.chipRow()?.nativeElement;
-    if (!row) return;
-    this.chipsLeft.set(row.scrollLeft > 4);
-    this.chipsRight.set(row.scrollLeft + row.clientWidth < row.scrollWidth - 4);
-  }
-
-  protected scrollChips(direction: 1 | -1): void {
-    const row = this.chipRow()?.nativeElement;
-    row?.scrollBy({ left: direction * Math.max(160, row.clientWidth * 0.7), behavior: 'smooth' });
-  }
   protected readonly activeChip = 'border-brand bg-brand text-white';
 
   protected readonly loading = signal(true);

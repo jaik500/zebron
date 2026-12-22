@@ -27,20 +27,18 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
           ← Admin Dashboard
         </a>
       </div> -->
-      <header class="border-b border-white/10 bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f]">
+      <header class="border-b border-black/10 bg-linear-to-r from-brand-dark via-brand to-brand text-white shadow-[0_2px_8px_rgba(3,45,66,0.18)]">
         <div
-          class="mx-auto flex max-w-7xl items-center
-                 justify-between gap-4 px-4 py-4
-                 sm:px-6 lg:px-8 "
+          class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8 min-h-8 py-1"
         >
           <div>
-            <p
+            <p class="truncate text-[13px] font-medium text-white"
               class="text-xs font-semibold uppercase tracking-wider
              text-[#7ED6D1]"
             >
               Administration
             </p>
-            <h1
+            <h1 class="sr-only"
               class="text-xl font-bold text-white
                      sm:text-3xl"
             >

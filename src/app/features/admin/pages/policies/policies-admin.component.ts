@@ -32,11 +32,11 @@ interface PublishForm {
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="mt-16 min-h-screen bg-gray-50">
-      <header class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">
-        <div class="mx-auto flex max-w-5xl items-center gap-2 px-4 py-3 text-sm sm:px-6">
+      <header class="border-b border-black/10 bg-linear-to-r from-brand-dark via-brand to-brand text-white shadow-[0_2px_8px_rgba(3,45,66,0.18)]">
+        <div class="mx-auto flex max-w-5xl items-center gap-2 px-4 text-sm sm:px-6 min-h-8 py-1">
           <a routerLink="/admin" class="text-white/80 hover:text-white hover:underline">Admin</a>
           <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-base text-white/60">chevron_right</mat-icon>
-          <h1 class="text-base font-semibold">Policies</h1>
+          <h1 class="sr-only">Policies</h1>
         </div>
       </header>
 

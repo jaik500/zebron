@@ -62,8 +62,8 @@ const OUTCOME_LABELS: Record<ImportOutcome, string> = {
   imports: [RouterLink, MatIconModule, MatProgressBarModule],
   template: `
     <!-- Page header: breadcrumbs and actions, like the Knowledge Center -->
-    <header class="mt-16 bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">
-      <div class="mx-auto flex max-w-6xl items-center gap-2 px-4 py-2.5 sm:gap-3 sm:px-6">
+    <header class="mt-16 border-b border-black/10 bg-linear-to-r from-brand-dark via-brand to-brand text-white shadow-[0_2px_8px_rgba(3,45,66,0.18)]">
+      <div class="mx-auto flex max-w-6xl items-center gap-2 px-4 sm:gap-3 sm:px-6 min-h-8 py-1">
         <nav class="flex min-w-0 flex-1 items-center gap-1 text-sm" aria-label="Breadcrumb">
           <a routerLink="/admin" class="hidden shrink-0 text-white/80 hover:text-white hover:underline sm:inline">Admin</a>
           <mat-icon class="!hidden !h-4 !w-4 shrink-0 !text-[16px] text-white/60 sm:!inline-block" aria-hidden="true">chevron_right</mat-icon>
@@ -73,7 +73,7 @@ const OUTCOME_LABELS: Record<ImportOutcome, string> = {
             <span class="sr-only sm:hidden">Back to the Knowledge Center</span>
           </a>
           <mat-icon class="!hidden !h-4 !w-4 shrink-0 !text-[16px] text-white/60 sm:!inline-block" aria-hidden="true">chevron_right</mat-icon>
-          <h1 class="truncate text-sm font-semibold sm:text-base" aria-current="page">Import guide</h1>
+          <h1 class="sr-only" aria-current="page">Import guide</h1>
         </nav>
 
         <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
@@ -81,7 +81,7 @@ const OUTCOME_LABELS: Record<ImportOutcome, string> = {
             type="button"
             (click)="check()"
             [disabled]="busy()"
-            class="inline-flex h-9 items-center gap-1.5 rounded-lg border border-white/30 px-2.5 text-sm font-semibold text-white/90 transition hover:bg-white/15 hover:text-white disabled:opacity-50 sm:px-3"
+            class="inline-flex h-8 items-center gap-1.5 rounded-lg border border-white/30 px-2.5 text-sm font-semibold text-white/90 transition hover:bg-white/15 hover:text-white disabled:opacity-50 sm:px-3"
             title="See what an import would do, without saving anything"
           >
             <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">fact_check</mat-icon>
@@ -91,7 +91,7 @@ const OUTCOME_LABELS: Record<ImportOutcome, string> = {
             type="button"
             (click)="runImport()"
             [disabled]="busy()"
-            class="inline-flex h-9 items-center gap-1.5 rounded-lg bg-white px-3 text-sm font-bold text-[#007979] shadow-sm transition hover:bg-teal-50 disabled:opacity-60"
+            class="inline-flex h-8 items-center gap-1.5 rounded-lg bg-white px-3 text-sm font-bold text-[#007979] shadow-sm transition hover:bg-teal-50 disabled:opacity-60"
           >
             <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">publish</mat-icon>
             <span>Import</span>

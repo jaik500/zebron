@@ -72,19 +72,19 @@ interface FormatTool {
   ],
   template: `
     <main class="mt-16 min-h-screen bg-slate-50">
-      <header class="bg-gradient-to-r from-brand via-brand-via to-brand-end text-white">
-        <div class="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2 sm:px-6 lg:px-8">
+      <header class="border-b border-black/10 bg-linear-to-r from-brand-dark via-brand to-brand text-white shadow-[0_2px_8px_rgba(3,45,66,0.18)]">
+        <div class="mx-auto flex max-w-6xl items-center gap-3 px-4 sm:px-6 lg:px-8 min-h-8 py-1">
           <a
             [routerLink]="context.basePath"
-            class="zb-back-nav inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/85 transition hover:bg-always-white/15 hover:text-white focus:outline-none focus:ring-2 focus:ring-white/50"
+            class="zb-back-nav inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-white/85 transition hover:bg-always-white/15 hover:text-white focus:outline-none focus:ring-2 focus:ring-white/50"
             [attr.aria-label]="'Back to the blog' | t"
             [title]="'Back to the blog' | t"
           >
             <mat-icon aria-hidden="true">arrow_back</mat-icon>
           </a>
           <div class="min-w-0 flex-1">
-            <h1 class="truncate text-base font-semibold sm:text-lg">{{ (postId ? 'Edit post' : 'New post') | t }}</h1>
-            <p class="truncate text-xs text-white/80">
+            <h1 class="sr-only">{{ (postId ? 'Edit post' : 'New post') | t }}</h1>
+            <p class="truncate text-[13px] font-medium text-white">
               <mat-icon class="!h-3.5 !w-3.5 !text-[14px] align-[-2px]" aria-hidden="true">{{ sectionMeta.icon }}</mat-icon>
               {{ sectionMeta.hint | t }}
             </p>

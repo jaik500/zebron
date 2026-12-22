@@ -96,12 +96,12 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
   ],
   template: `
     <div class="min-h-screen bg-gray-50 pt-16">
-      <header class="border-b border-white/10 bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f]">
-        <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+      <header class="border-b border-black/10 bg-linear-to-r from-brand-dark via-brand to-brand text-white shadow-[0_2px_8px_rgba(3,45,66,0.18)]">
+        <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 min-h-8 py-1">
           <div class="min-w-0">
-            <h1 class="text-2xl font-bold text-white">{{ existing() ? ('Edit article' | t) : ('New article' | t) }}</h1>
+            <h1 class="sr-only">{{ existing() ? ('Edit article' | t) : ('New article' | t) }}</h1>
             @if (existing(); as current) {
-              <p class="text-sm capitalize text-white/85">{{ '{0} · version {1}' | t: [current.status, current.version] }}</p>
+              <p class="truncate text-[13px] font-medium text-white">{{ '{0} · version {1}' | t: [current.status, current.version] }}</p>
             }
           </div>
           <a mat-stroked-button class="zb-back-nav !border-white/40 !text-white" [routerLink]="['/partner/org', organizationId, 'knowledge', 'manage']">

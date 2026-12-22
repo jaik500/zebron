@@ -30,10 +30,10 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
     <div class="min-h-screen bg-gray-50 pt-16">
 
       <!-- HEADER -->
-      <header class="border-b border-white/10 bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f]">
-        <div class="mx-auto max-w-7xl px-4 py-1 sm:px-6 lg:px-8">
+      <header class="border-b border-black/10 bg-linear-to-r from-brand-dark via-brand to-brand text-white shadow-[0_2px_8px_rgba(3,45,66,0.18)]">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 min-h-8 py-1 items-center">
 
-          <h1 class="text-lg text-white/80">
+          <h1 class="sr-only">
             {{ 'Select an Organization' | t }}
           </h1>
         </div>

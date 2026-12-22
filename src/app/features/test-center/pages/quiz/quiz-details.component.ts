@@ -92,11 +92,11 @@ import { learnerBaseRoute, routeOrganizationId } from '../../learner-route';
              QUIZ DETAILS HERO
              ================================================ -->
 
-        <header class="bg-gradient-to-r from-brand via-brand-via to-brand-end text-white">
-          <div class="mx-auto flex max-w-5xl items-center gap-3 px-4 py-1 sm:px-6 lg:px-8">
+        <header class="border-b border-black/10 bg-linear-to-r from-brand-dark via-brand to-brand text-white shadow-[0_2px_8px_rgba(3,45,66,0.18)]">
+          <div class="mx-auto flex max-w-5xl items-center gap-3 px-4 sm:px-6 lg:px-8 min-h-8 py-1">
             <a
               [routerLink]="[learnerBaseRoute(), 'quizzes']"
-              class="zb-back-nav inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/85 transition hover:bg-always-white/15 hover:text-white focus:outline-none focus:ring-2 focus:ring-white/50"
+              class="zb-back-nav inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-white/85 transition hover:bg-always-white/15 hover:text-white focus:outline-none focus:ring-2 focus:ring-white/50"
               [attr.aria-label]="'Back to quiz list' | t"
               [title]="'Back to quiz list' | t"
             >
@@ -104,11 +104,11 @@ import { learnerBaseRoute, routeOrganizationId } from '../../learner-route';
             </a>
 
             <div class="min-w-0 flex-1">
-              <h1 class="truncate text-base font-semibold leading-tight sm:text-lg" [title]="course()!.name">
+              <h1 class="sr-only" [title]="course()!.name">
                 {{ course()!.name }}
               </h1>
               <!-- e.g. "Course: Introduction to Networking · 4 topics · 25 questions" -->
-              <p class="mt-0.5 truncate text-xs text-white/80">
+              <p class="truncate text-[13px] font-medium text-white">
                 @if (topics().length) {
                   {{ (topics().length === 1 ? '1 topic' : '{0} topics') | t: [topics().length] }}
                   <span aria-hidden="true">·</span>

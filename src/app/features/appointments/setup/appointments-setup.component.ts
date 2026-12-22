@@ -53,19 +53,19 @@ import { WeeklyHoursEditorComponent } from './weekly-hours-editor.component';
   ],
   template: `
     <main class="mt-16 min-h-screen overflow-x-clip bg-slate-50 pb-24">
-      <header class="bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f] text-white">
-        <div class="mx-auto flex max-w-5xl items-center gap-2 px-3 py-2.5 sm:flex-wrap sm:gap-3 sm:px-6 sm:py-4">
+      <header class="border-b border-black/10 bg-linear-to-r from-brand-dark via-brand to-brand text-white shadow-[0_2px_8px_rgba(3,45,66,0.18)]">
+        <div class="mx-auto flex max-w-5xl items-center gap-2 px-3 sm:gap-3 sm:px-6 min-h-8 py-1">
           <a
             [routerLink]="['/partner/org', organizationId, 'dashboard']"
-            class="zb-back-nav hidden h-9 w-9 sm:inline-flex shrink-0 items-center justify-center rounded-lg text-white/90 hover:bg-white/15 hover:text-white"
+            class="zb-back-nav hidden h-8 w-8 sm:inline-flex shrink-0 items-center justify-center rounded-lg text-white/90 hover:bg-white/15 hover:text-white"
             [attr.aria-label]="'Dashboard' | t"
             [title]="'Dashboard' | t"
           >
             <mat-icon aria-hidden="true">arrow_back</mat-icon>
           </a>
           <div class="min-w-0 flex-1">
-            <h1 class="truncate text-lg font-semibold sm:text-xl">{{ 'Online booking settings' | t }}</h1>
-            <p class="hidden text-sm text-white/85 sm:block">{{ 'Your booking page, opening hours, services and staff.' | t }}</p>
+            <h1 class="sr-only">{{ 'Online booking settings' | t }}</h1>
+            <p class="truncate text-[13px] font-medium text-white">{{ 'Your booking page, opening hours, services and staff.' | t }}</p>
           </div>
           @if (savedSlug()) {
             <a
@@ -74,7 +74,7 @@ import { WeeklyHoursEditorComponent } from './weekly-hours-editor.component';
               rel="noopener"
               [attr.aria-label]="'Open booking page' | t"
               [title]="'Open booking page' | t"
-              class="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg border border-white/40 px-2 text-sm font-semibold hover:bg-white/15 sm:px-3"
+              class="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg border border-white/40 px-2 text-sm font-semibold hover:bg-white/15 sm:px-3"
             >
               <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">open_in_new</mat-icon>
               <span class="max-sm:hidden">{{ 'Open booking page' | t }}</span>

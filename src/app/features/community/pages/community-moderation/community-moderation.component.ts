@@ -33,11 +33,11 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="min-h-screen bg-gray-50 pt-16">
-      <header class="border-b border-white/10 bg-gradient-to-r from-brand via-brand-via to-brand-end">
-        <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-4 sm:px-6">
+      <header class="border-b border-black/10 bg-linear-to-r from-brand-dark via-brand to-brand text-white shadow-[0_2px_8px_rgba(3,45,66,0.18)]">
+        <div class="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 sm:px-6 min-h-8 py-1">
           <div>
-            <h1 class="text-2xl font-bold text-white">{{ 'Moderation' | t }}</h1>
-            <p class="text-sm text-white/85">
+            <h1 class="sr-only">{{ 'Moderation' | t }}</h1>
+            <p class="truncate text-[13px] font-medium text-white">
               {{ (isOrganization ? 'Your organization’s private community' : 'RondConnect (public)') | t }}
             </p>
           </div>

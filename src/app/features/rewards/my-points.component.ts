@@ -35,13 +35,13 @@ import { RewardsService } from './rewards.service';
   imports: [DecimalPipe, RouterLink, MatIconModule, TranslatePipe],
   template: `
     <div class="mt-16">
-      <header class="bg-gradient-to-r from-brand via-brand-via to-brand-end text-white">
-        <div class="zb-page flex flex-wrap items-end justify-between gap-3 py-4 sm:py-6">
+      <header class="border-b border-black/10 bg-linear-to-r from-brand-dark via-brand to-brand text-white shadow-[0_2px_8px_rgba(3,45,66,0.18)]">
+        <div class="zb-page flex justify-between gap-3 min-h-8 py-1 items-center">
           <div class="min-w-0">
-            <h1 class="text-2xl font-semibold">{{ 'My points' | t }}</h1>
-            <p class="mt-1 text-sm text-white">{{ (program()?.name ?? 'Zebron rewards') | t }}</p>
+            <h1 class="sr-only">{{ 'My points' | t }}</h1>
+            <p class="truncate text-[13px] font-medium text-white">{{ (program()?.name ?? 'Zebron rewards') | t }}</p>
           </div>
-          <a routerLink="/rewards" class="inline-flex h-10 items-center gap-1 rounded-full bg-white px-4 text-sm font-semibold text-brand hover:bg-teal-50">
+          <a routerLink="/rewards" class="inline-flex h-8 items-center gap-1 rounded-full bg-white px-4 text-sm font-semibold text-brand hover:bg-teal-50">
             <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px] !leading-none">rule</mat-icon>{{ 'Campaign rules' | t }}
           </a>
         </div>

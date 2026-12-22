@@ -543,7 +543,7 @@ ouvertes pour le moment.**
 
 ## 10. Le blog
 
-**Blog** dans le menu, ou `/blog`. Cherchez ou choisissez un sujet ; **Read
+**Blog** dans le menu, ou `/blog`. Cherchez ou choisissez un sujet (**Tous** reste au début ; touchez **›** pour voir plus de sujets) ; **Read
 next** propose des articles proches. Réagissez avec **Utile** ou **J’ai appris
 quelque chose**, et commentez une fois connecté. Les articles publics ont
 **Copier le lien**. Votre organisation peut aussi avoir son propre blog pour
@@ -724,4 +724,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.58 | 2026-12-22 | Zebron platform team (rédigé avec Claude) | §13 : masquer le bouton Demander de l’aide et le retrouver. Approbation du propriétaire requise |
 | 1.59 | 2026-12-22 | Zebron platform team (rédigé avec Claude) | §11 : numéros d’urgence par pays sur Ressources. Approbation du propriétaire requise |
 | 1.59 | 2026-12-22 | Zebron owner | Approuvé 1.44 à 1.59 ("approve manuals") |
-| 1.60 | 2026-12-22 | Zebron platform team (rédigé avec Claude) | §7 : boutons du Marché sur la barre verte, flèches des catégories. Approbation du propriétaire requise |
+| 1.60 | 2026-12-22 | Zebron platform team (rédigé avec Claude) | §7 : boutons du Marché sur la barre verte, flèches des catégories ; flèches des sujets du blog. Approbation du propriétaire requise |
