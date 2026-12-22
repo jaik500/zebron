@@ -5077,6 +5077,11 @@ service cloud.firestore {
           || (preferenceId == "market"
             && rd.keys().hasOnly(["saved", "updatedAt"])
             && isShortList(rd.saved, 100))
+          // Management dashboard layouts (/admin/insights): checked by the page.
+          || (preferenceId == "insightsDashboards"
+            && rd.keys().hasOnly(["dashboards", "defaultId", "updatedAt"])
+            && isShortList(rd.dashboards, 10)
+            && isText(rd.defaultId, 1, 40))
         );
       }
       allow create, update: if createRule40();

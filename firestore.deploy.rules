@@ -3613,6 +3613,10 @@ return isCurrentUser(userId)
 || (preferenceId == "market"
 && rd.keys().hasOnly(["saved", "updatedAt"])
 && isShortList(rd.saved, 100))
+|| (preferenceId == "insightsDashboards"
+&& rd.keys().hasOnly(["dashboards", "defaultId", "updatedAt"])
+&& isShortList(rd.dashboards, 10)
+&& isText(rd.defaultId, 1, 40))
 );
 }
 allow create, update: if createRule40();

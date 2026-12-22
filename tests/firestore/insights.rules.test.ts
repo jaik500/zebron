@@ -1,7 +1,7 @@
 import { afterAll, beforeAll, beforeEach, describe, it } from 'vitest';
 
 import { assertFails, assertSucceeds, initializeTestEnvironment, RulesTestEnvironment } from '@firebase/rules-unit-testing';
-import { collection, deleteDoc, doc, getDoc, getDocs, setDoc } from 'firebase/firestore';
+import { collection, deleteDoc, doc, getDoc, getDocs, serverTimestamp, setDoc } from 'firebase/firestore';
 
 import fs from 'node:fs';
 
@@ -48,5 +48,18 @@ describe('Zebron Firestore Security Rules - Management dashboard rollups', () =>
     await assertFails(setDoc(doc(member(), 'insightsDaily/2026-12-22'), { d: { US: { visits: 999 } } }, { merge: true }));
     await assertFails(setDoc(doc(admin(), 'insightsDaily/2026-12-22'), { d: {} }));
     await assertFails(deleteDoc(doc(admin(), 'insightsDaily/2026-12-22')));
+  });
+
+  it('keeps dashboard layouts to their owner', async () => {
+    const path = 'users/platform-admin/preferences/insightsDashboards';
+    const layout = { dashboards: [{ id: 'main', name: 'Top management', widgets: [] }], defaultId: 'main', updatedAt: serverTimestamp() };
+    await assertSucceeds(setDoc(doc(admin(), path), layout));
+    await assertSucceeds(getDoc(doc(admin(), path)));
+    await assertFails(getDoc(doc(member(), path)));
+    await assertFails(setDoc(doc(member(), path), layout));
+    await assertFails(setDoc(doc(admin(), path), { ...layout, extra: true }));
+    await assertFails(setDoc(doc(admin(), path), { ...layout, defaultId: '' }));
+    await assertFails(setDoc(doc(admin(), path), { ...layout, dashboards: Array.from({ length: 11 }, () => ({})) }));
+    await assertFails(setDoc(doc(admin(), path), { ...layout, updatedAt: 1 }));
   });
 });

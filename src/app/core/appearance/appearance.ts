@@ -41,7 +41,7 @@ export const APPEARANCE_ACCENTS: readonly { key: string; label: string; color: s
  * in the script in src/index.html (tests/unit/appearance.test.ts checks it).
  * Never the public homepage; organization pages keep the organization's color.
  */
-export const CONVERTED_PATHS = /^\/(community|market|companies|services|rewards|notifications|profile|courses|test-center|verify|jobs|find|resources|bootcamps|submit|knowledge|blog|support|contact|tax-calculator|kids|cm|apps|about|donate|search|faq|privacy|terms|policies|accessibility|login|register|organizations)(?=[/?#]|$)/;
+export const CONVERTED_PATHS = /^\/(community|market|companies|services|rewards|notifications|profile|courses|test-center|verify|jobs|find|resources|bootcamps|submit|knowledge|blog|support|contact|tax-calculator|kids|cm|apps|about|donate|search|faq|privacy|terms|policies|accessibility|login|register|organizations|admin\/insights)(?=[/?#]|$)/;
 
 export function followsAppearance(url: string): boolean {
   return CONVERTED_PATHS.test(url);

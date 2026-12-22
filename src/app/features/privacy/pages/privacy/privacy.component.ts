@@ -80,7 +80,7 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
               </p>
 
               <p class="mt-2">
-                {{ 'To understand how Zebron is used and how fast it is, Zebron counts visits itself, without cookies, advertising trackers or Google Analytics. Your browser keeps only the date of its last visit on your device and sends anonymous counts: whether it is a new visit, the type of device, the pages opened (such as which job or course), whether you were signed in (without saying who you are) and how fast the page loaded. No account, name, identifier or IP address is sent with them or stored; the IP address is only used to find the country, as above. Nothing is counted when your browser has Do Not Track or Global Privacy Control turned on.' | t }}
+                {{ 'To understand how Zebron is used and how fast it is, Zebron counts visits itself, without cookies, advertising trackers or Google Analytics. Your browser keeps only the date of its last visit on your device and sends anonymous counts: whether it is a new visit, the type of device, the pages opened (such as which job or course), where the visit came from reduced to a channel name (such as a search engine or WhatsApp, never the address or your search words) and the kind of page it started on, whether you were signed in (without saying who you are) and how fast the page loaded. No account, name, identifier or IP address is sent with them or stored; the IP address is only used to find the country, as above. Nothing is counted when your browser has Do Not Track or Global Privacy Control turned on.' | t }}
               </p>
             </section>
 
