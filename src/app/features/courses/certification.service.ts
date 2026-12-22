@@ -50,6 +50,10 @@ export interface CertificationObjective {
 
 export interface CertificationDefinition {
   id: string;
+  /** Bilingual programs: the language of this copy ('' = not set, read as English). */
+  language?: 'en' | 'fr' | '';
+  /** A French copy: the id of the certification it translates. */
+  translationOf?: string;
   /** "zebron": ends in a Zebron credential. "exam-prep": prepares for a vendor exam; ends in "ready". */
   kind: 'zebron' | 'exam-prep';
   vendor: CertificationVendor | null;
@@ -279,6 +283,8 @@ function toDefinition(id: string, organizationId: string | null, data: Record<st
 
   return {
     id,
+    language: data['language'] === 'fr' ? 'fr' : data['language'] === 'en' ? 'en' : '',
+    translationOf: typeof data['translationOf'] === 'string' ? data['translationOf'] : '',
     kind: data['kind'] === 'exam-prep' ? 'exam-prep' : 'zebron',
     vendor: vendor
       ? {
@@ -371,4 +377,24 @@ function toEnrollment(key: string, data: Record<string, unknown>): Certification
         }
       : null,
   };
+}
+
+/**
+ * Bilingual certifications follow the site language: a copy in another language
+ * is left out when the same certification exists in the site language.
+ */
+export function certificationsInSiteLanguage(definitions: CertificationDefinition[], site: string): CertificationDefinition[] {
+  const ids = new Set(definitions.map((definition) => definition.id));
+  const translated = new Map<string, string>();
+  for (const definition of definitions) {
+    if (definition.translationOf) translated.set(definition.translationOf, definition.language || 'en');
+  }
+  return definitions.filter((definition) => {
+    const own = definition.language || 'en';
+    if (own === site) return true;
+    // A copy of a certification that exists in the site language.
+    if (definition.translationOf && ids.has(definition.translationOf)) return false;
+    // An original with a copy in the site language.
+    return translated.get(definition.id) !== site;
+  });
 }

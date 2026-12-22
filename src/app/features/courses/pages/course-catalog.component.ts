@@ -16,6 +16,7 @@ import {
   Course,
   COURSE_COVERS,
   COURSE_LANGUAGE_NAMES,
+  inSiteLanguage,
   COURSE_LEVEL_LABELS,
   courseContextFromRoute,
   CourseLevel,
@@ -310,9 +311,12 @@ export class CourseCatalogComponent {
   /** No search and no topic: show programs, then other courses. */
   protected readonly browsing = computed(() => !this.store.query().trim() && this.store.topic() === 'All');
 
+  /** The catalog in the site language: bilingual courses show only their copy in it. */
+  private readonly visible = computed(() => inSiteLanguage(this.store.catalog(), this.i18n.language()));
+
   protected readonly programs = computed(() => {
     const byName = new Map<string, Course[]>();
-    for (const course of this.store.catalog()) {
+    for (const course of this.visible()) {
       if (course.program) {
         byName.set(course.program, [...(byName.get(course.program) ?? []), course]);
       }
@@ -368,11 +372,11 @@ export class CourseCatalogComponent {
   }
 
   /** Courses that are not part of a program. */
-  protected readonly standalone = computed(() => this.store.catalog().filter((course) => !course.program));
+  protected readonly standalone = computed(() => this.visible().filter((course) => !course.program));
 
   /** Search and topic results: program courses grouped and in step order. */
   protected readonly sortedResults = computed(() =>
-    [...this.store.filteredCatalog()].sort((a, b) => {
+    [...inSiteLanguage(this.store.filteredCatalog(), this.i18n.language())].sort((a, b) => {
       if (a.program && b.program) {
         return a.program.localeCompare(b.program) || (a.programOrder ?? 999) - (b.programOrder ?? 999);
       }
