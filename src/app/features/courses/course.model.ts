@@ -559,3 +559,14 @@ export function hasCertificate(
 /** Choices in the builder; 0 means no limit (stored as null). */
 export const EXAM_TIME_LIMITS = [0, 15, 30, 45, 60, 90, 120] as const;
 export const EXAM_ATTEMPTS = [0, 1, 2, 3, 5] as const;
+
+/**
+ * Bilingual courses follow the site language: a course is left out when it is
+ * written in another language and has a copy in the site language.
+ */
+export function inSiteLanguage(courses: Course[], site: string): Course[] {
+  return courses.filter((course) => {
+    const own = course.language || 'en';
+    return own === site || !course.translations?.[site as 'en' | 'fr'];
+  });
+}

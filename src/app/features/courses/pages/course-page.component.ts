@@ -1,9 +1,10 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject, untracked } from '@angular/core';
+import { ChangeDetectionStrategy, Component, PLATFORM_ID, computed, effect, inject, untracked } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
 import { ShareMenuComponent } from '../../../shared/components/share-menu/share-menu.component';
-import { NgClass } from '@angular/common';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { NgClass, isPlatformBrowser } from '@angular/common';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { I18nService } from '../../../core/i18n/i18n.service';
 
 import { MatIconModule } from '@angular/material/icon';
 
@@ -65,7 +66,21 @@ import { CourseStore } from '../course.store';
             <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white">
               <!-- Cover band; Zebron's published courses are public, so anyone can share
                    them from its top-right corner. -->
-              <div class="flex h-20 items-start justify-end p-2" [style.background]="cover()">
+              <div class="flex h-20 items-start justify-end gap-2 p-2" [style.background]="cover()">
+                @if (otherLanguage(); as other) {
+                  <!-- Bilingual courses: the same course in the other language (its own progress). -->
+                  <a
+                    [routerLink]="context.basePath + '/' + other.id"
+                    [queryParams]="{ lang: other.language }"
+                    class="inline-flex h-9 items-center gap-1 rounded-full bg-white/90 px-3 text-sm font-semibold text-slate-900 shadow-sm hover:bg-white"
+                    [attr.lang]="other.language"
+                    [title]="'Progress is kept separately for each language' | t"
+                    data-testid="course-language-switch"
+                  >
+                    <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">translate</mat-icon>
+                    {{ other.label }}
+                  </a>
+                }
                 @if (!context.organizationId && course.status === 'published') {
                   <app-share-menu variant="icon-light" [url]="'/courses/' + course.id" [title]="course.title" [text]="course.summary" />
                 }
@@ -75,18 +90,6 @@ import { CourseStore } from '../course.store';
                   {{ course.topic }}{{ course.topic && course.providerName ? ' · ' : '' }}{{ course.providerName }}
                 </p>
                 <h1 class="mt-1 break-words text-2xl font-bold leading-tight text-slate-900 sm:text-3xl">{{ course.title }}</h1>
-                @if (otherLanguage(); as other) {
-                  <!-- Bilingual courses: the same course in the other language (its own progress). -->
-                  <a
-                    [routerLink]="context.basePath + '/' + other.id"
-                    class="mt-2 inline-flex items-center gap-1 rounded-full border border-teal-200 bg-teal-50 px-3 py-1 text-sm font-semibold text-teal-800 hover:bg-teal-100"
-                    [attr.lang]="other.language"
-                    [title]="'Progress is kept separately for each language' | t"
-                  >
-                    <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">translate</mat-icon>
-                    {{ other.label }}
-                  </a>
-                }
                 @if (course.summary) {
                   <p class="mt-2 text-base text-slate-600">{{ course.summary }}</p>
                 }
@@ -309,6 +312,15 @@ import { CourseStore } from '../course.store';
 })
 export class CoursePageComponent {
   private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly i18n = inject(I18nService);
+  private readonly browser = isPlatformBrowser(inject(PLATFORM_ID));
+  /** ?lang=fr|en: the learner chose this copy with Lire en français / Read in English. */
+  private readonly chosen = toSignal(this.route.queryParamMap.pipe(map((params) => params.get('lang') ?? '')), {
+    initialValue: this.route.snapshot.queryParamMap.get('lang') ?? '',
+  });
+  private lastChosen = '';
+  private chosenWithSite = '';
   private readonly auth = inject(AuthService);
   private readonly pageTitle = inject(PageTitleService);
   protected readonly store = inject(CourseStore);
@@ -396,6 +408,25 @@ export class CoursePageComponent {
     effect(() => {
       const courseId = this.courseId();
       untracked(() => void this.store.openCourse(courseId));
+    });
+
+    // Bilingual courses follow the site language: open the copy in it, unless the
+    // learner chose the other copy and has not changed the site language since.
+    // Browser only, so search engines still read each copy at its own address.
+    effect(() => {
+      const course = this.store.course();
+      const site = this.i18n.language();
+      const chosen = this.chosen();
+      if (chosen !== this.lastChosen) {
+        this.lastChosen = chosen;
+        this.chosenWithSite = site;
+      }
+      if (!this.browser || !course || course.id !== this.courseId()) return;
+      if (chosen && site === this.chosenWithSite) return;
+      const twin = (course.language || 'en') === site ? '' : course.translations?.[site as 'en' | 'fr'];
+      if (twin) {
+        untracked(() => void this.router.navigateByUrl(this.context.basePath + '/' + twin, { replaceUrl: true }));
+      }
     });
 
     effect(() => {

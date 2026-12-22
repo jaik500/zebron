@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.63
+version: 1.64
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -298,9 +298,11 @@ price range, **Brand new** or **Used**, and **Delivery possible**.
 - Highlight text, add notes and bookmarks in lessons; **Review with flashcards**
   on a course page.
 - Some programs (for example **Sales and Business Development**) come in
-  English and French. In Courses each shows a language badge (**English** or
-  **Français**); on a course page press **Lire en français** or **Read in
-  English**. Progress is kept separately for each language.
+  English and French. They follow the platform language (country and language
+  menu): Courses and the Test Center show the English copy when Zebron is in
+  English and the French copy (badge **Français**) when it is in French. To use
+  the other language for one course, press **Lire en français** or **Read in
+  English** on its page. Progress is kept separately for each language.
 - **Scenario questions** give a short situation and ask what to do. Read the
   whole situation, find the goal, list the constraints (budget, time, rules),
   eliminate, then choose the best answer.
@@ -680,3 +682,5 @@ ticket at `/support`.
 | 1.61 | 2026-12-22 | Zebron platform team (written with Claude) | §7: Apply on Zebron (CV and cover letter). Owner approval needed |
 | 1.62 | 2026-12-22 | Zebron platform team (written with Claude) | §7: My applications (statuses, interviews, Add to calendar). Owner approval needed |
 | 1.63 | 2026-12-22 | Zebron platform team (written with Claude) | §3, §8: courses in English or French (language badge, Lire en français / Read in English), scenario questions. Owner approval needed |
+| 1.64 | 2026-12-22 | Zebron platform team (written with Claude) | Bilingual programs follow the platform language in Courses and the Test Center; Lire en français / Read in English switches one course |
+| 1.64 | 2026-12-22 | Zebron platform team (written with Claude) | Bilingual programs follow the platform language in Courses and the Test Center; Lire en français / Read in English switches one course |

@@ -18,6 +18,7 @@ import {
   certificationStage,
   CertificationStage,
   stepKey,
+  certificationsInSiteLanguage,
 } from '../certification.service';
 import { CourseService } from '../course.service';
 import { CourseHeaderComponent } from '../components/course-header.component';
@@ -507,7 +508,7 @@ export class CertificationListComponent {
   private readonly headerTitle = useLearningHeaderTitle(this.route);
 
   protected readonly rows = computed(() =>
-    this.definitions().filter((definition) => definition.status !== 'archived').map((definition) => {
+    certificationsInSiteLanguage(this.definitions(), this.i18n.language()).filter((definition) => definition.status !== 'archived').map((definition) => {
       const enrollment = this.enrollments().get(definition.key) ?? null;
       const passed = new Set<number>();
       for (const [index, course] of definition.courses.entries()) {

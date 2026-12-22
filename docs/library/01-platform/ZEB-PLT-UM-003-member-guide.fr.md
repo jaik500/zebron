@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.63
+version: 1.64
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -333,10 +333,12 @@ pays**. Cherchez avec des mots, touchez une catégorie, et utilisez
 - Surlignez, prenez des notes et ajoutez des signets dans les leçons ; révisez
   avec les cartes mémoire depuis la page du cours.
 - Certains programmes (par exemple **Vente et Développement commercial**)
-  existent en anglais et en français. Dans Cours, chacun porte un badge de
-  langue (**English** ou **Français**) ; sur la page d’un cours, appuyez sur
-  **Lire en français** ou **Read in English**. La progression est enregistrée
-  séparément pour chaque langue.
+  existent en anglais et en français. Ils suivent la langue de la plateforme
+  (menu pays et langue) : Cours et le Centre de tests affichent la version
+  française (badge **Français**) quand Zebron est en français, et la version
+  anglaise quand il est en anglais. Pour suivre un cours dans l’autre langue,
+  appuyez sur **Read in English** ou **Lire en français** sur sa page. La
+  progression est enregistrée séparément pour chaque langue.
 - Les **questions de mise en situation** décrivent une situation et demandent
   quoi faire. Lisez toute la situation, trouvez l’objectif, listez les
   contraintes (budget, délai, règles), éliminez, puis choisissez la meilleure
@@ -754,3 +756,5 @@ sinon ouvrez une demande sur `/support`.
 | 1.61 | 2026-12-22 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : postuler sur Zebron (CV et lettre de motivation). Approbation du propriétaire requise |
 | 1.62 | 2026-12-22 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : Mes candidatures (statuts, entretiens, ajout à l’agenda). Approbation du propriétaire nécessaire |
 | 1.63 | 2026-12-22 | Équipe plateforme Zebron (rédigé avec Claude) | §3, §8 : cours en anglais ou en français (badge de langue, Lire en français / Read in English), questions de mise en situation. Approbation du propriétaire nécessaire |
+| 1.64 | 2026-12-22 | Équipe plateforme Zebron (rédigé avec Claude) | Les programmes bilingues suivent la langue de la plateforme dans Cours et le Centre de tests ; Lire en français / Read in English change la langue d’un cours |
+| 1.64 | 2026-12-22 | Équipe plateforme Zebron (rédigé avec Claude) | Les programmes bilingues suivent la langue de la plateforme dans Cours et le Centre de tests ; Lire en français / Read in English change la langue d’un cours |
