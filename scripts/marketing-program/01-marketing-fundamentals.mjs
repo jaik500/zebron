@@ -64,6 +64,7 @@ export default balance({
             `),
             tip("When you describe your product, talk about the customer's benefit (\"lunch at your desk in 30 minutes\"), not only its features (\"we cook ndolé\")."),
             check("Which best describes marketing?", ["Only advertising on radio and social media", "Creating, communicating and delivering value to customers profitably", "Selling as much as possible whatever the customer needs", "Setting the lowest price in the market"], 1, "Promotion is one part; marketing covers the whole value the customer gets."),
+            check("Scenario: A juice seller in Bonamoussadi sells 500 FCFA bottles at her stall. Office workers nearby say they have no time to walk to her. Her budget is small. What is the best first move?", ["Lower the price to 300 FCFA","Take WhatsApp orders and deliver to the offices at lunch","Print expensive billboards","Change the juice recipe"], 1, "The problem is time and convenience, not price or taste. Delivery adds value at little cost."),
           ],
         },
         {
@@ -88,6 +89,7 @@ export default balance({
             `),
             tip("Selling starts with what you have; marketing starts with what the customer needs."),
             check("A company makes a very advanced phone but never asks customers what they need. Which orientation is this?", ["Marketing", "Product", "Societal marketing", "Selling"], 1, "Focusing on product features without customer insight is the product orientation."),
+            check("Scenario: A shoe shop owner tells his staff to push every customer to buy the old stock, whatever size they need. Sales rise this month, but complaints rise too. What is the best advice?", ["Keep pushing: sales are up","Help customers find what fits their need, and clear old stock with a fair offer","Stop selling old stock forever","Hide the complaints"], 1, "A selling orientation wins once and loses customers; meet needs and clear stock honestly."),
           ],
         },
       ],
@@ -118,6 +120,7 @@ export default balance({
             `),
             tip("Post-purchase doubt is normal for big purchases. A thank-you message and a quick check-in a few days later reduce it and win recommendations."),
             check("A customer is comparing three brands of solar lamp on price and warranty. Which stage is this?", ["Need recognition", "Evaluation of alternatives", "Post-purchase behaviour", "Purchase decision"], 1, "Comparing options is the evaluation stage."),
+            check("Scenario: Customers often ask about your solar kits on WhatsApp but stop answering when told to pay the full 150,000 FCFA in advance to a number they don't know. What is the best change?", ["Stop replying to WhatsApp","Offer payment on delivery or a small deposit, with your shop address and a receipt","Raise the price","Ask for payment by bank cheque"], 1, "The obstacle is risk at the purchase stage; reduce it."),
           ],
         },
         {
@@ -139,6 +142,7 @@ export default balance({
             `),
             tip("Ask new customers: \"How did you hear about us?\" The answer tells you which influences matter most."),
             check("A young woman buys a skin cream because her favourite church choir leader recommends it. Which influence is strongest?", ["Social (opinion leader)", "Psychological (memory)", "Economic (exchange rate)", "Technological"], 0, "Recommendations from respected people are social influences."),
+            check("Scenario: You launch a skin cream for women aged 25–40 in Yaoundé. Your research shows they trust advice from women in their church groups more than adverts. With 100,000 FCFA, what is the best use?", ["One radio spot","Free samples and a short talk for church women's groups, with permission from the leaders","Posters in a boys' school","A TV advert"], 1, "Social influence is strongest here; use it respectfully."),
           ],
         },
       ],
@@ -178,6 +182,7 @@ export default balance({
             `),
             tip("Plan for both worlds: a WhatsApp catalogue and mobile money for most customers, an invoice and bank transfer for companies."),
             check("Why do many Cameroonian online sales end with mobile money or payment on delivery?", ["Card payments are illegal", "Many customers pay with MoMo or Orange Money and want to avoid risk with unknown sellers", "Mobile money is free for everyone", "Banks refuse online shops"], 1, "Mobile money is widely used, and paying on delivery lowers the buyer's risk."),
+            check("Scenario: A Douala company wants to sell school bags in Bamenda, Buea and Douala in August. Which plan is best?", ["Adverts only in French","French and English messages, mobile money and payment on delivery, launched before the rentrée","Only an English website with card payment","Wait until November"], 1, "Language, payment habits and timing all matter."),
           ],
         },
         {
@@ -202,6 +207,7 @@ export default balance({
             `),
             tip("Keep a simple daily log: who you met, what they needed, what you promised, what happens next."),
             check("An outreach officer's report should include…", ["Only the number of flyers printed", "People reached, sign-ups or sales, and what it cost", "Their personal opinions about competitors", "Customers' phone numbers posted publicly"], 1, "Results and cost show whether the work is paying off."),
+            check("Scenario: At a school fair, a parent gives you their number to receive the training timetable. A colleague wants to add all collected numbers to a promotions group for another product. What do you do?", ["Add them: more reach","Use the numbers only for the timetable, as promised, and ask before any other use","Share the list with your colleague's friends","Delete your own record"], 1, "Personal data is used only for the purpose people agreed to."),
           ],
         },
       ],
@@ -233,5 +239,10 @@ export default balance({
     mc("cameroon", "medium", "Which channel do many Cameroonians use to ask a business for prices and send voice notes?", ["Fax", "WhatsApp", "Post office letters", "Billboards"], 1, "WhatsApp is the main conversation channel with businesses."),
     mc("cameroon", "medium", "A national campaign will run in Douala, Yaoundé, Bamenda and Buea. What should you do about language?", ["Use only French", "Prepare French and English versions", "Use only English", "Use no text at all"], 1, "Bamenda and Buea are mainly English-speaking; a national campaign needs both."),
     mc("cameroon", "hard", "An outreach officer collects phone numbers at a school fair. What should they do?", ["Post them in a public group", "Collect them with permission, keep them safe and use them only for the purpose explained", "Sell them to another company", "Add everyone to a broadcast list without asking"], 1, "Personal data must be collected with consent, kept secure and used for the stated purpose."),
+    mc("basics", "hard", "Scenario: A bakery in Mvog-Mbi has the best bread in the area but customers queue 20 minutes each morning and many leave. With little money, what should the owner do first?", ["Advertise on radio","Reduce waiting: pre-orders on WhatsApp and a second serving point at peak time","Raise prices","Change the bread"], 1, "Value includes time; fix the queue before spending on promotion."),
+    mc("buyers", "hard", "Scenario: A family is choosing a private school. The father reads the brochure, but the grandmother and the pastor's opinion count most. You are the school's outreach officer. What is the best approach?", ["Only send the father a price list","Invite the whole family to an open day and share testimonials from respected parents","Offer a discount only if they sign today","Call the pastor and pressure him"], 1, "A high-involvement purchase with social influences needs information and trust for the whole family."),
+    mc("cameroon", "hard", "Scenario: Your online clothing shop's videos are 4 minutes long in HD. Analytics show most viewers in Douala stop after 10 seconds. What is the best change?", ["Make videos longer","Short, light videos with the product and price in the first seconds, plus photos","Stop using video forever","Post only at midnight"], 1, "Low-data audiences need short, light content with the key information first."),
+    mc("cameroon", "medium", "Scenario: A Yaoundé distributor wants to reach market traders in Mokolo who have no websites and pay in cash or mobile money. What is the best channel?", ["Email newsletters","Visits to the market and a WhatsApp catalogue, with MoMo, Orange Money or cash","A LinkedIn campaign","Only a website with card payment"], 1, "Reach informal traders where and how they already buy."),
+    mc("basics", "medium", "Scenario: Two phone shops on the same street sell the same phone at the same price. One transfers your contacts and gives a 3-month guarantee. Why do most customers choose it?", ["It has a bigger sign","It gives more value for the same cost","It is further away","Customers choose randomly"], 1, "Extra service raises customer value."),
   ],
 });

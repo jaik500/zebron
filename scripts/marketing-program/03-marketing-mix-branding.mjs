@@ -59,6 +59,7 @@ export default balance({
             `),
             tip("Write your positioning statement at the top of the page, then check each P against it."),
             check("Which P covers whether a customer can pay with Orange Money in instalments?", ["Product", "Price", "Place", "Promotion"], 1, "Payment terms and methods are part of price."),
+            check("Scenario: A new \"premium\" soap brand is priced at 1,500 FCFA, but it is sold in plain plastic bags next to cheap imports at a roadside table. Sales are poor. What is the best fix?", ["Cut the price to 300 FCFA","Make the mix consistent: quality packaging and selected shops that fit a premium price","Advertise more on radio","Change the name"], 1, "The Ps contradict each other; align place and packaging with the premium price."),
           ],
         },
         {
@@ -81,6 +82,7 @@ export default balance({
             `),
             tip("Because services are variable, write simple service standards: greeting, reply time, cleanliness, what to say when there is a delay."),
             check("Before-and-after photos and a clean waiting room are examples of which P?", ["Price", "Physical evidence", "Process", "Place"], 1, "They are tangible proof of an intangible service."),
+            check("Scenario: A Yaoundé salon gets complaints that results differ depending on who serves the client. What is the best first step?", ["Raise prices","Write service standards and train every stylist on them","Hire more stylists","Delete the complaints"], 1, "Services are variable; standards and training reduce variation."),
           ],
         },
       ],
@@ -113,6 +115,7 @@ export default balance({
             `),
             tip("Ask: what would make a customer travel past two competitors to buy from you? It is usually in the augmented product."),
             check("Free installation and a 1-year guarantee on a solar kit are part of which level?", ["Core benefit", "Actual product", "Augmented product", "Price"], 2, "Extra services form the augmented product."),
+            check("Scenario: Two shops sell the same 50,000 FCFA phone. You want to win without cutting price. What is the best action?", ["Cut price anyway","Add services at the augmented level: setup, contact transfer, a 3-month guarantee","Remove the box","Sell only at night"], 1, "Competition is often won on the augmented product."),
           ],
         },
         {
@@ -144,6 +147,7 @@ export default balance({
             `),
             tip("A minimum viable product (the simplest version customers will pay for) lets you learn quickly with little money."),
             check("Sales are flat and at their highest, and competitors are many. Which stage is this?", ["Introduction", "Growth", "Maturity", "Decline"], 2, "Maturity: high, flat sales and strong competition."),
+            check("Scenario: Your yoghurt brand's sales are flat, many competitors exist, and loyal customers still buy. What is the best focus?", ["Launch awareness campaigns as if it were new","Defend share: differentiate, reward loyalty, find new uses, control costs","Withdraw immediately","Double the price"], 1, "Flat sales with many rivals is maturity."),
           ],
         },
       ],
@@ -179,6 +183,7 @@ export default balance({
             `),
             tip("Before choosing a name, search it on Facebook, TikTok and WhatsApp Business to see whether someone else already uses it."),
             check("Which is the best description of a brand?", ["Only the logo", "The name and identity plus the expectations customers have about the offer", "The company's bank account", "The product's price"], 1, "A brand is identity plus the promise customers expect."),
+            check("Scenario: You picked the brand name \"Kmer Glow\" for a skin cream. Before printing 5,000 labels, what is the best check?", ["None: print now","Search the name on social media and OAPI, and test how it sounds in French, English and local languages","Ask only your best friend","Make the logo bigger"], 1, "Check availability, meaning and protection before spending on print."),
           ],
         },
         {
@@ -205,6 +210,7 @@ export default balance({
             `),
             tip("Collect a short testimonial (text or voice note) from every happy customer, and ask clearly whether you may share it."),
             check("Which builds trust for a young brand?", ["Using product photos copied from a foreign website", "Clear prices, a reachable phone number and keeping promises", "Hiding the shop address", "Deleting all negative comments without replying"], 1, "Honesty, reachability and kept promises build trust."),
+            check("Scenario: A customer posts that your product photo did not match what she received. Others are watching. What best protects trust?", ["Delete her post","Apologise, offer a fix, and use real photos from now on","Say she is lying","Ignore it"], 1, "Honesty and fixing the cause rebuild trust."),
           ],
         },
       ],
@@ -236,5 +242,10 @@ export default balance({
     mc("branding", "medium", "The best way to make a bilingual brand is to…", ["Translate word for word with a free tool and publish", "Keep one identity and write both languages for meaning, checked by native speakers", "Use only French everywhere", "Create two unrelated brands"], 1, "One brand, two well-written language versions."),
     mc("branding", "hard", "A brand promises next-day delivery to Yaoundé but often takes four days. What is the main long-term effect?", ["Higher brand equity", "Lost trust that advertising cannot easily buy back", "Lower costs", "Nothing"], 1, "Broken promises destroy trust and equity."),
     ms("branding", "medium", "Which build brand equity? Select all that apply.", ["Awareness", "Positive associations", "Perceived quality", "Frequent broken promises"], [0, 1, 2], "Broken promises reduce equity."),
+    mc("mix", "hard", "Scenario: A driving school's ads are great, but learners wait weeks for a lesson slot and the car is dirty. Which Ps should it fix first?", ["Promotion and price","Process and physical evidence","Only product","Place only"], 1, "Booking delays are process; a dirty car is physical evidence."),
+    mc("product", "hard", "Scenario: Low-income customers in Garoua say your 1-litre cooking oil is too expensive to buy at once. What is the best product decision?", ["Stop selling there","Add small sizes they can afford today, with clear labels","Raise the price","Only sell 5-litre cans"], 1, "Small sizes match how many customers earn and spend."),
+    mc("product", "medium", "Scenario: You have an idea for a new snack. With a small budget, what is the best next step?", ["A national launch","Make a small batch and test it in one neighbourhood","Build a factory","Skip customer feedback"], 1, "Test small before betting big."),
+    mc("branding", "hard", "Scenario: Your brand sells in Douala and Buea. Captions are machine-translated into English and contain errors. English-speaking customers comment that the brand \"doesn't care about them\". What is the best fix?", ["Use only French","Have a native English speaker write or check the English texts","Remove captions","Reply in French"], 1, "Both languages deserve the same quality."),
+    mc("branding", "medium", "Scenario: A happy customer sends a voice note praising your service. You want to use it in an advert. What should you do first?", ["Post it immediately","Ask her permission and explain where it will be used","Change her words","Post it with her phone number"], 1, "Testimonials are used only with permission."),
   ],
 });

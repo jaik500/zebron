@@ -66,6 +66,7 @@ export default balance({
             `),
             tip("Ask \"When did you last buy…? Where? How much did you pay?\" rather than \"Would you buy…?\" People are kind about the future and accurate about the past."),
             check("Which is secondary data?", ["Interviews you run with 12 shop owners", "A published report from the National Institute of Statistics", "A survey you send by WhatsApp", "Counting customers at a market stall"], 1, "Secondary data already exists; you did not collect it yourself."),
+            check("Scenario: You must decide in two weeks whether to deliver to Yaoundé from Douala. You have 50,000 FCFA for research. What is the best plan?", ["A national survey company","Check existing data, then call 15 likely Yaoundé customers and try a small test delivery","Ask only your family","Guess"], 1, "Secondary data, a few interviews and a test fit the budget and the decision."),
           ],
         },
         {
@@ -93,6 +94,7 @@ export default balance({
             `),
             tip("Test your survey on three people before sending it to 300. Any question they hesitate on needs rewriting."),
             check("\"Is our service friendly and fast?\" is a poor question because…", ["It is too short", "It asks two things at once", "It is in English", "It uses a rating scale"], 1, "Double-barrelled questions mix two ideas, so the answer is unclear."),
+            check("Scenario: Your draft survey asks: \"Don't you think our fast and cheap delivery is the best in Douala?\" What is the best fix?", ["Keep it","Split it into neutral questions: one on speed, one on price, with rating scales","Make it longer","Ask it only to staff"], 1, "Remove the leading wording and the two-in-one question."),
           ],
         },
       ],
@@ -125,6 +127,7 @@ export default balance({
             `),
             tip("Behavioural segments are often the most useful: \"parents buying school supplies in August and September\" tells you what, when and how."),
             check("\"Parents preparing for the rentrée scolaire\" is mainly which kind of segmentation?", ["Geographic", "Behavioural (occasion)", "Psychographic only", "B2B"], 1, "It is based on a buying occasion."),
+            check("Scenario: A tutoring centre wants new pupils. Data shows parents decide in August–September, and most pay by MoMo. Which segment is the most useful to target?", ["All people in Cameroon","Parents of secondary pupils in your districts, preparing for the rentrée, who pay by mobile money","Teenagers on TikTok in other countries","Retired people"], 1, "A specific behavioural and geographic segment you can reach."),
           ],
         },
         {
@@ -162,6 +165,7 @@ export default balance({
             `),
             tip("A new business with little money usually does best by dominating one small segment first, then growing."),
             check("A new bakery decides to serve only offices in Bonanjo with morning deliveries. Which targeting strategy is this?", ["Undifferentiated", "Concentrated (niche)", "Differentiated", "Mass marketing"], 1, "Focusing on one segment is concentrated targeting."),
+            check("Scenario: A new phone-repair kiosk has 200,000 FCFA a month for marketing. Big chains serve everyone. What is the best targeting strategy?", ["Mass marketing across Cameroon","Concentrate on one segment, such as students near the university, with fast repairs","Five segments at once","No targeting"], 1, "A niche lets a small business win with limited means."),
           ],
         },
       ],
@@ -192,6 +196,7 @@ export default balance({
             `),
             tip("Points of difference must matter to the customer and be hard for competitors to copy."),
             check("Which is the strongest value proposition?", ["Best quality, best price", "We are the number one", "Phone repairs in 1 hour at Ndokoti, with a 3-month guarantee", "Excellence and professionalism"], 2, "It is specific, checkable and relevant to the customer."),
+            check("Scenario: Your positioning statement says \"quality and good prices\". Customers can't say how you differ from others. What is the best rewrite?", ["Add \"excellence\"","State the target, the main benefit and proof, e.g. \"repairs in 1 hour with a 3-month guarantee\"","Use a longer slogan","Remove positioning"], 1, "Specific, provable benefits position a brand."),
           ],
         },
         {
@@ -218,6 +223,7 @@ export default balance({
             `),
             tip("Read your competitors' Facebook and Google reviews. Their customers' complaints are your opportunities."),
             check("Accepting MoMo and Orange Money payment, when every competitor already does, is a…", ["Point of difference", "Point of parity", "Positioning statement", "Segment"], 1, "It is expected; without it you are not considered, but it does not make you stand out."),
+            check("Scenario: On a perceptual map of Douala lunch delivery, no one offers \"healthy and fast\". What should you do before launching into that gap?", ["Launch at once","Check with target customers that they want it and will pay enough","Copy the cheapest rival","Ignore it"], 1, "A gap is only an opportunity if there is demand."),
           ],
         },
       ],
@@ -249,5 +255,10 @@ export default balance({
     mc("positioning", "medium", "What is a perceptual map used for?", ["Planning delivery routes", "Placing brands on two dimensions customers care about to see positions and gaps", "Counting stock", "Drawing a shop floor plan"], 1, "It shows how brands are seen on key attributes."),
     mc("positioning", "hard", "A gap appears on your perceptual map: luxury quality at the lowest price. What should you do first?", ["Launch immediately", "Check whether customers want it and whether it can be profitable", "Ignore all gaps", "Copy the market leader"], 1, "Gaps may exist because nobody wants that position or it can't be profitable."),
     ms("positioning", "medium", "Which make a value proposition strong? Select all that apply.", ["Specific", "True and provable", "Relevant to the target customer", "Vague words like \"excellence\""], [0, 1, 2], "Vague words do not differentiate."),
+    mc("research", "hard", "Scenario: 85% of people in your WhatsApp poll say they would buy your new juice, but only 10 of 200 bottles sell in the test week. What is the best conclusion?", ["The poll is right; wait longer","Trust the sales behaviour and find out why people didn't buy (price, taste, place)","Stop all research","Ask the same people again"], 1, "Actual behaviour beats stated intentions."),
+    mc("segmentation", "hard", "Scenario: A district has 10,000 households. 20% need tutoring and 40% of those can pay 20,000 FCFA a month for 9 months. You expect to win 5%. What is your realistic yearly target?", ["7,200,000 FCFA","144,000,000 FCFA","720,000 FCFA","36,000,000 FCFA"], 0, "Market: 10,000 × 20% × 40% = 800 households × 20,000 × 9 = 144,000,000 FCFA a year; 5% of it is 7,200,000 FCFA."),
+    mc("segmentation", "medium", "Scenario: A bank wants to reach both students and small traders. Their needs and channels are very different. What is the best strategy?", ["One message for everyone","Differentiated: a student offer and a trader offer with different channels","Ignore traders","Concentrate only on students forever"], 1, "Different segments with different needs get different offers."),
+    mc("positioning", "hard", "Scenario: Every competitor accepts MoMo, delivers and has a Facebook page. You also do all three. What will make customers choose you?", ["Accepting MoMo","A real point of difference that matters to them, such as same-day delivery with a guarantee","Having a Facebook page","Lower quality"], 1, "Points of parity are needed; points of difference win."),
+    mc("research", "medium", "Scenario: You want to know how often market traders restock and how they pay. Many cannot fill in online forms. What is the best method?", ["An email survey","Short in-person interviews and observation at the market","A LinkedIn poll","A long online form"], 1, "Pick a method that fits the people you study."),
   ],
 });

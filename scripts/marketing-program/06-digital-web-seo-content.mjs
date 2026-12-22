@@ -56,6 +56,7 @@ export default balance({
             `),
             tip("Ask every new customer where they first saw you, and record it: it tells you which channel starts the journey."),
             check("A customer's unpaid review on Google is which type of media?", ["Owned", "Earned", "Paid", "None"], 1, "Attention others give you freely is earned media."),
+            check("Scenario: All your sales come from one Facebook page. What is the best way to reduce the risk of losing everything if the page is blocked?", ["Do nothing","Build owned assets too: a simple website and a customer list with consent","Open ten fake pages","Stop using Facebook"], 1, "Owned media you control reduce platform risk."),
           ],
         },
         {
@@ -87,6 +88,7 @@ export default balance({
             `),
             tip("Open your own site on a cheap phone with mobile data. If it is slow for you, it is slow for your customers."),
             check("What should a landing page have?", ["Many different goals and menus", "One clear goal and one repeated call to action", "Only a logo", "Heavy autoplay videos"], 1, "Focus increases conversions."),
+            check("Scenario: Your landing page takes 12 seconds to load on mobile data and has 3 offers and 5 buttons. Visitors leave. What is the best fix?", ["Add more photos","Compress images, keep one offer and one WhatsApp call to action","Add a video","Add more menus"], 1, "Fast pages with one goal convert better."),
           ],
         },
       ],
@@ -119,6 +121,7 @@ export default balance({
             `),
             tip("Post a photo or update on your Business Profile every week or two; active, complete profiles tend to look more trustworthy to searchers."),
             check("Which helps a Google Business Profile most?", ["Adding many keywords to the business name", "Accurate details, a correct map pin, real photos and replies to reviews", "Buying fake reviews", "Leaving opening hours empty"], 1, "Accurate, complete and honest profiles work best and follow Google's rules."),
+            check("Scenario: Your pharmacy doesn't appear on Google Maps when people search nearby. What is the best first action?", ["Buy fake reviews","Create and complete a Google Business Profile with a correct pin, hours and photos","Add keywords to the name","Print flyers"], 1, "A complete, accurate profile puts you on the map."),
           ],
         },
         {
@@ -150,6 +153,7 @@ export default balance({
             `),
             tip("Write one page per main service and city rather than one page for everything."),
             check("Which is a long-tail keyword?", ["food", "wedding caterer Bonapriso Douala", "shop", "Cameroon"], 1, "Long-tail keywords are specific phrases with clear intent."),
+            check("Scenario: Your site has one page for all services in Douala and Yaoundé, in French only. English searches never find you. What is the best plan?", ["Repeat keywords many times","One page per main service and city, with French and English versions","Delete the site","Use only images"], 1, "Specific pages and both languages match real searches."),
           ],
         },
       ],
@@ -185,6 +189,7 @@ export default balance({
             `),
             tip("Batch your work: shoot photos and short videos for two weeks in one afternoon, then schedule them."),
             check("What is a content calendar?", ["A list of public holidays only", "A plan of what to publish, when, where, in which format and language, and by whom", "A list of customers' birthdays", "The shop's opening hours"], 1, "It organises all planned content."),
+            check("Scenario: A school's page posts only \"Register now\" adverts and engagement is falling. What is the best change to the content plan?", ["Post more adverts","Add useful posts: study tips, exam dates, student stories, around content pillars","Stop posting","Post only memes"], 1, "Useful content builds trust; selling posts then work better."),
           ],
         },
         {
@@ -210,6 +215,7 @@ export default balance({
             `),
             tip("Read your first line aloud. If it would not make you stop scrolling, rewrite it."),
             check("Which content choice suits a low-data audience best?", ["A 10-minute HD video with autoplay", "A compressed image with short text, or a short captioned video", "A 50 MB PDF brochure", "A heavy animated website"], 1, "Light formats reach more people at lower cost to them."),
+            check("Scenario: For a Youth Day post you want to use a popular song and a photo of pupils. What should you do?", ["Use them freely","Use licensed music from the platform's library and get parents' permission for the photo","Blur the photo only","Use a song from YouTube"], 1, "Respect copyright and children's privacy."),
           ],
         },
       ],
@@ -241,5 +247,10 @@ export default balance({
     tf("content", "easy", "You may use any photo you find on Google Images in your ads.", false, "Most images are protected by copyright; use your own, licensed or permitted images."),
     mc("content", "hard", "You want to post photos of pupils at a school event. What must you do?", ["Post them: it is good publicity", "Get the parents' permission first", "Blur only the teachers", "Post them in a closed group without asking"], 1, "Children's images need parental permission."),
     mc("content", "medium", "Which balance of posts is a common guide?", ["Only selling posts", "Mostly useful or entertaining content, with a minority of direct selling", "No posts about products ever", "Only memes"], 1, "Value first builds trust; selling posts then work better."),
+    mc("digital-basics", "hard", "Scenario: A diaspora customer in Paris wants to buy a gift for her mother in Bafoussam, but your only channel is a market stall. What is the best digital step?", ["Nothing","A simple online page with WhatsApp ordering, delivery to Bafoussam, and international payment options","A billboard in Bafoussam","An SMS to her mother"], 1, "Owned online channels reach the diaspora."),
+    mc("seo", "hard", "Scenario: Your profile name is \"Best Cheap Pharmacy Douala 24h Open Medicines\". Google may suspend it. What should you do?", ["Add more keywords","Use the exact business name and put details in the description and categories","Create a second profile","Remove the address"], 1, "Keyword stuffing in the name breaks Google's guidelines."),
+    mc("seo", "medium", "Scenario: A caterer wants to be found by couples planning weddings in Douala. Which keyword is best to target?", ["food","traiteur mariage Douala / wedding caterer Douala","Cameroon","restaurant"], 1, "Specific long-tail keywords match intent."),
+    mc("content", "hard", "Scenario: Your 3-minute HD videos get few views; your audience uses small data bundles. What is the best change?", ["Make 10-minute videos","Short vertical videos with captions and compressed images","Only post PDFs","Post less"], 1, "Light formats reach low-data audiences."),
+    mc("content", "medium", "Scenario: Your content calendar for September is empty. Which theme fits a stationery shop best?", ["Christmas gifts","The rentrée scolaire: supply lists, packs and back-to-school tips","Summer holidays abroad","Nothing"], 1, "Plan content around moments that matter to the audience."),
   ],
 });

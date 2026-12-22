@@ -53,6 +53,7 @@ function balanceBlock(block) {
 }
 
 export function balance(course) {
+  if (process.env.ZEBRON_NO_BALANCE) return course; // raw order, for comparing language versions
   return {
     ...course,
     modules: course.modules.map((module) => ({
