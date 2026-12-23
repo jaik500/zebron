@@ -3,13 +3,13 @@ id: ZEB-PLT-ARC-005
 title: "Platform: Access switches and delegation (design)"
 application: Platform
 type: Architecture
-version: 1.0
+version: 1.1
 status: Draft
 owner: Zebron platform team
 approved_by:
 approved_on:
 created: 2026-12-22
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-23
 next_review:
 classification: Internal
 language: en
@@ -98,12 +98,54 @@ organization) can never be switched off for the owner nor delegated.
 An application the organization hasn't switched on gives no capability,
 whatever the role (unchanged: `organizations/{id}/applications/{appId}`).
 
+### 4.1 Access to each application (owner's request, 23 December 2026)
+
+The owner asked that partner administrators control access to the applications in
+their workspace: whether the card is seen, whether it opens, and who may add,
+edit and delete. Each application therefore gets the same four capabilities:
+
+| Capability | Meaning |
+| --- | --- |
+| `<app>.see` | The card on the dashboard and the line in the Workspace menu |
+| `<app>.open` | Open the application and read what the role may read |
+| `<app>.edit` | Add and change records |
+| `<app>.delete` | Delete, archive or retire records |
+
+For each one, the administrator chooses **the lowest role that has it**: Member,
+Staff, Manager, Administrator or Owner. Rules:
+
+- Each needs the one before it: without **see** there is no **open**, without
+  **open** no **edit**, without **edit** no **delete**.
+- A choice can only make access stricter than today's role rules, never wider
+  (section 3, principle 1). Choices wider than that are greyed out, with the reason.
+- Nothing changes until an administrator changes it: the starting values are
+  today's rules.
+- Where an application has no such action (stock movements and sales are never
+  deleted, only corrected), the choice is not shown.
+- Named people are exceptions to the role (person switches, section 5).
+
+**Where it is enforced.** `see` only changes the screens: it is tidiness, not
+security. `open`, `edit` and `delete` are refused by the server. Applications
+that write through Cloud Functions (Assets & Inventory, reviews) check it there.
+Applications the browser writes to directly need rules: Zebron POS in its own
+database, which has its own rules limit; Community, Learning, Knowledge Center and
+Blog in the main database, where little room is left (section 10). So the work
+goes one application at a time, and a choice appears on the screen only when the
+server enforces it for that application.
+
+**Order proposed:** 1. Assets & Inventory and Zebron POS, where money and stock are
+at stake; 2. Knowledge Center and Blog; 3. Learning and Community.
+
+**The till without internet:** a till that is offline keeps the last access it knew,
+so a restriction reaches it when it is online again.
+
 ## 5. The three settings
 
 Stored in one document per organization, `organizationAccess/{orgId}`
 (written only by a Cloud Function, `updateOrganizationAccess`):
 
 ```text
+appRoles:   { "pos": { "see": "org_staff", "open": "org_staff", "edit": "org_manager", "delete": "org_admin" } }
 roleOff:    { "org_manager": ["jobs.applications", "mailbox.use"] }
 personOff:  { "<uid>": [{ cap: "pos.use", until: <timestamp|null> }] }
 delegated:  { "<uid>": [{ cap: "jobs.manage", until: <timestamp|null>, by: "<uid>" }] }
@@ -210,7 +252,7 @@ relies on a switch that isn't enforced yet.
   instance), and a write per settings change. No extra reads for direct
   browser reads once phase 2 puts codes on the token.
 - Rules: one small helper and a handful of calls; within the remaining room
-  (about 23 KB compiled, ARC-002).
+  (14,893 bytes compiled, measured on 23 December 2026, ZEB-PLT-ARC-006 §11).
 - Claims: a few bytes per organization.
 
 ## 11. Risks
@@ -234,6 +276,9 @@ relies on a switch that isn't enforced yet.
    change switches about other administrators.
 4. Start phase 3 (Zebron staff) only when there is a second Zebron staff
    member.
+5. Application access (section 4.1): approve the four levels, chosen as the
+   lowest role for each application, starting with Assets & Inventory and Zebron
+   POS. **Recommendation: yes**, built first, before the other switches.
 
 ## 13. What is built
 
@@ -248,3 +293,4 @@ organization applications (`organizations/{id}/applications/{appId}`).
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 1.0 | 2026-12-22 | Zebron platform team (written with Claude) | First draft, from the owner's request for simple delegation and access switches |
+| 1.1 | 2026-12-23 | Zebron platform team (written with Claude) | §4.1 and decision 5: see, open, edit and delete for each application, by lowest role, from the owner's request; room left in the rules corrected |
