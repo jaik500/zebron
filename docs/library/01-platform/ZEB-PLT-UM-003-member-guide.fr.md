@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.64
+version: 1.66
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -343,6 +343,12 @@ pays**. Cherchez avec des mots, touchez une catégorie, et utilisez
   quoi faire. Lisez toute la situation, trouvez l’objectif, listez les
   contraintes (budget, délai, règles), éliminez, puis choisissez la meilleure
   réponse.
+- Les **questions de vocabulaire** (par exemple dans le programme **Service
+  client**) décrivent une situation et demandent quel concept est en jeu et ce
+  qu’il signifie : chaque réponse donne un terme et une définition, et une seule
+  a les deux justes. Les cours qui les utilisent se terminent par un
+  **glossaire** (chaque terme en français et en anglais) et commencent par la
+  leçon **Comment répondre aux questions de vocabulaire en situation**.
 - Certificats : imprimez ou enregistrez en PDF, ajoutez-les à LinkedIn.
   N’importe qui peut vérifier un code de certificat sur `/verify`.
 
@@ -758,3 +764,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.63 | 2026-12-22 | Équipe plateforme Zebron (rédigé avec Claude) | §3, §8 : cours en anglais ou en français (badge de langue, Lire en français / Read in English), questions de mise en situation. Approbation du propriétaire nécessaire |
 | 1.64 | 2026-12-22 | Équipe plateforme Zebron (rédigé avec Claude) | Les programmes bilingues suivent la langue de la plateforme dans Cours et le Centre de tests ; Lire en français / Read in English change la langue d’un cours |
 | 1.64 | 2026-12-22 | Équipe plateforme Zebron (rédigé avec Claude) | Les programmes bilingues suivent la langue de la plateforme dans Cours et le Centre de tests ; Lire en français / Read in English change la langue d’un cours |
+| 1.66 | 2026-12-22 | Équipe plateforme Zebron (rédigé avec Claude) | §3 : questions de vocabulaire et glossaires des cours (programme Service client). Approbation du propriétaire nécessaire |

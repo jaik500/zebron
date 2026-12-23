@@ -110,7 +110,7 @@ if (twinOf) {
       const source = original.questions[q];
       if (!source) return;
       const same = ["type", "topic", "difficulty", "correctAnswer", "numericAnswer"].every((key) => source[key] === question[key]);
-      if (!same || source.options.length !== question.options.length || !!source.scenario !== !!question.scenario) {
+      if (!same || source.options.length !== question.options.length || !!source.scenario !== !!question.scenario || !!source.vocabulary !== !!question.vocabulary) {
         problem(course, `question ${q + 1} differs from the original in type, topic, difficulty, options or answer`);
       }
     });
@@ -363,7 +363,7 @@ async function seedQuiz(course) {
   course.questions.forEach((question, index) => {
     const questionId = `${quizId}--q${String(index + 1).padStart(2, "0")}`;
     keptQuestionIds.add(questionId);
-    const { topic, hint, scenario, ...fields } = question;
+    const { topic, hint, scenario, vocabulary, ...fields } = question;
     batch.set(db.collection("quizQuestions").doc(questionId), {
       ...fields,
       scope: "platform",
@@ -371,7 +371,7 @@ async function seedQuiz(course) {
       quizId,
       topicId: topicIds.get(topic),
       hint: hint ?? null,
-      tags: [course.id.startsWith(idPrefix) ? course.id.slice(idPrefix.length) : course.id, topic, ...(scenario ? ["scenario"] : [])],
+      tags: [course.id.startsWith(idPrefix) ? course.id.slice(idPrefix.length) : course.id, topic, ...(scenario ? ["scenario"] : []), ...(vocabulary ? ["vocabulary"] : [])],
       sourceType: "original",
       sourceReference: null,
       status: "published",
