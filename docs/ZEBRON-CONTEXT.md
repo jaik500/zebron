@@ -694,6 +694,15 @@ Proposed (6 Dec 2026, awaiting the owner's decisions): grow the public
 Community into a country-first professional network (profiles, communities,
 company pages), then a freelance services marketplace, reviews, payments and
 products: `docs/PROFESSIONAL-NETWORK-PLAN.md`.
+Proposed (22 Dec 2026, design awaiting the owner's approval, nothing built):
+**Zebron Assets & Inventory**, one paid application with assets (QR tags,
+assignment to employee records, offboarding returns), a stock ledger shared
+with POS in the business data home (`tenants/{orgId}` in `zebron-pos`),
+counts on phones, requests, approval rules and purchase orders, in four
+phases: `docs/library/02-applications/assets-inventory/ZEB-INV-ARC-001-assets-and-inventory.md`
+(new document area `INV`, error IDs `ZINV-…`). Open decisions in its
+section 13: shared ledger (option A) or sync, paid per organization,
+Zebron (internal) as first user.
 
 From the security and quality review of 21 November 2026. Fixed that day:
 the membership ID check (cross-organization access), the Coding Lab sandbox,

@@ -11,7 +11,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 
 | ID | Title | Version | Status | Class. | Lang. | Next review | File |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| ZEB-GOV-STD-001 | Documentation Governance Standard | 1.1 | Approved | Internal | en | 2027-12-05 | `00-governance/ZEB-GOV-STD-001-documentation-governance.md` |
+| ZEB-GOV-STD-001 | Documentation Governance Standard | 1.2 | Approved (1.2 awaiting approval: area code INV) | Internal | en | 2027-12-05 | `00-governance/ZEB-GOV-STD-001-documentation-governance.md` |
 | ZEB-GOV-TPL-001 | Template: general document | 1.0 | Approved | Internal | en | 2027-12-05 | `00-governance/templates/ZEB-GOV-TPL-001-document.md` |
 | ZEB-GOV-TPL-002 | Template: SOP | 1.0 | Approved | Internal | en | 2027-12-05 | `00-governance/templates/ZEB-GOV-TPL-002-sop.md` |
 | ZEB-GOV-TPL-003 | Template: user manual or training workbook | 1.0 | Approved | Internal | en | 2027-12-05 | `00-governance/templates/ZEB-GOV-TPL-003-manual.md` |
@@ -152,6 +152,14 @@ The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | ZEB-RCN-POL-001 | Community Standards and Acceptable Use Policy | 1.0 | Approved 2026-12-07, in effect (French on the site) | Public | en | — | `02-applications/rondconnect/ZEB-RCN-POL-001-community-standards.md` |
 | ZEB-RCN-STR-001 | RondConnect: an exceptionally optimized PWA (plan) | 1.2 | Approved 2026-12-22, phase 2 in progress | Internal | en | — | `02-applications/rondconnect/ZEB-RCN-STR-001-pwa-plan.md` |
+
+### Zebron Assets & Inventory
+
+| ID | Title | Version | Status | Class. | Lang. | Next review | File |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| ZEB-INV-ARC-001 | Zebron Assets & Inventory (design) | 0.1 | Draft (awaiting owner approval; nothing built) | Internal | en | — | `02-applications/assets-inventory/ZEB-INV-ARC-001-assets-and-inventory.md` |
+| ZEB-INV-UM-001 | User manual | — | Planned (with phase 1) | Public | en, fr | — | — |
+| ZEB-INV-ERR-001 | Error catalogue (`ZINV-…`) | — | Planned (with phase 1) | Internal | en | — | — |
 
 ### Appointments
 
