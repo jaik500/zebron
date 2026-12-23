@@ -144,7 +144,7 @@ const NEXT_PAGE = 10;
                       [attr.aria-label]="(star === 1 ? '1 star' : '{0} stars') | t: [star]"
                       (change)="rating.set(star)"
                     />
-                    <mat-icon class="!h-9 !w-9 !text-[36px] !leading-none" [class.text-amber-500]="star <= rating()" [class.text-slate-300]="star > rating()" aria-hidden="true">star</mat-icon>
+                    <mat-icon class="!h-9 !w-9 !text-[36px] !leading-none" [class]="star <= rating() ? '!text-amber-500' : '!text-slate-300'" aria-hidden="true">star</mat-icon>
                   </label>
                 }
               </div>
