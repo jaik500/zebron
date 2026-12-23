@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Formation des employés Zebron : Parcours assistance technique"
 application: Business operations
 type: Training workbook
-version: 1.0
+version: 1.1
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -756,11 +756,10 @@ des noms.
 
 **Réponse modèle :** « Bonjour, merci de votre intérêt. Elle n’est pas disponible
 aujourd’hui et je ne peux pas donner de date. Puis-je noter votre besoin ? Combien de
-produits et de magasins avez-vous ? Aujourd’hui, Zebron POS suit déjà le stock des produits
-qu’il vend. »
+produits et de magasins avez-vous ? Nous vous contacterons quand elle sera prête. »
 
-**Vous faites :** transmettez le contact au propriétaire de Zebron, qui décide aussi si la
-caisse peut être proposée.
+**Vous faites :** transmettez le contact au propriétaire de Zebron. Ne proposez pas Zebron POS à
+la place : il n’est pas encore proposé aux clients (carte des fonctionnalités, note POS).
 
 ## 13. Contrôle final de l’assistance technique
 
@@ -797,3 +796,4 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-23 | Zebron platform team (written with Claude) | Première version |
 | 1.0 | 2026-12-23 | Zebron platform team (written with Claude) | Approuvé par le propriétaire de Zebron |
+| 1.1 | 2026-12-23 | Zebron platform team (written with Claude) | Zebron POS : ne pas encore le proposer aux clients (décision du propriétaire de Zebron) |

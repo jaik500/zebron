@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Formation des employés Zebron : Carte des fonctionnalités"
 application: Business operations
 type: Training workbook
-version: 1.0
+version: 1.1
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -106,9 +106,11 @@ le [registre](../../REGISTER.md). Cette carte correspond à la version
 
 > **Zebron POS :** son site réel a ouvert le 5 décembre 2026
 > ([RN-004](../../01-platform/release-notes/ZEB-PLT-RN-004-2026-12-05.md)) ; aucune
-> organisation de zebron.org ne l’avait à cette date. Formez-vous uniquement sur la
-> caisse de staging, et demandez au propriétaire de Zebron avant de la proposer à un
-> client.
+> organisation de zebron.org ne l’avait à cette date. **Ne la proposez pas
+> encore aux clients** (propriétaire de Zebron, 23 décembre 2026) : la gestion de stock
+> et la création de codes QR doivent d’abord être terminées. Si quelqu’un la demande,
+> notez son besoin et transmettez le contact au propriétaire de Zebron. Formez-vous
+> uniquement sur la caisse de staging.
 
 ## Aide, et outils de l’équipe Zebron
 
@@ -145,3 +147,4 @@ Tout ce qui est sous /admin demande le rôle **Platform Administrator**.
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-23 | Zebron platform team (written with Claude) | Première version |
 | 1.0 | 2026-12-23 | Zebron platform team (written with Claude) | Approuvé par le propriétaire de Zebron |
+| 1.1 | 2026-12-23 | Zebron platform team (written with Claude) | Zebron POS : ne pas encore le proposer aux clients (décision du propriétaire de Zebron) |

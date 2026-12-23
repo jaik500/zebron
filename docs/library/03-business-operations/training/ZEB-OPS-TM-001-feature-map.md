@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Zebron staff training: Feature map"
 application: Business operations
 type: Training workbook
-version: 1.0
+version: 1.1
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -104,8 +104,10 @@ map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026
 
 > **Zebron POS:** its live website opened on 5 December 2026
 > ([RN-004](../../01-platform/release-notes/ZEB-PLT-RN-004-2026-12-05.md)); no
-> organization on zebron.org had it at that date. Train only on the staging
-> till, and ask the Zebron owner before offering it to a customer.
+> organization on zebron.org had it at that date. **Do not offer it to
+> customers yet** (Zebron owner, 23 December 2026): inventory and QR code generation
+> must be finished first. If someone asks, note their need and pass the contact to
+> the Zebron owner. Train only on the staging till.
 
 ## Help, and tools for Zebron staff
 
@@ -142,3 +144,4 @@ Everything under /admin needs the **Platform Administrator** role.
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-23 | Zebron platform team (written with Claude) | First draft |
 | 1.0 | 2026-12-23 | Zebron platform team (written with Claude) | Approved by the Zebron owner |
+| 1.1 | 2026-12-23 | Zebron platform team (written with Claude) | Zebron POS: not to be offered to customers yet (decision of the Zebron owner) |

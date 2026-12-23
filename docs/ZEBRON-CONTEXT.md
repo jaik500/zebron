@@ -692,8 +692,11 @@ Cameroon-first standards: French, FCFA, Africa/Douala, +237, Mobile Money,
 offline where it matters. Hosting (approved 5 Dec 2026): one platform project; each
 application with its own Firestore database, website address and functions
 codebase (POS stays its own Angular app, signing in with Zebron accounts).
-POS phase 2 is on staging: database `zebron-pos` (europe-west9), site
-zebron-pos-staging.web.app; production not yet.
+Zebron POS runs in production since 5 December 2026: https://zebron-pos-app.web.app
+(staging: zebron-pos-staging.web.app), database `zebron-pos` (europe-west9).
+Not offered to customers yet (owner, 23 December 2026): inventory and QR code
+generation come first, and the legal check on data storage before the first real
+shop (RN-004).
 Vision, standards, the architecture comparison and the roadmap are in
 `docs/CAMEROON-PLATFORM-PLAN.md`.
 Proposed (6 Dec 2026, awaiting the owner's decisions): grow the public

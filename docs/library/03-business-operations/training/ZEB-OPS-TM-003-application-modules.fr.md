@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.0
+version: 1.1
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -594,8 +594,8 @@ compte.
 **Objectif :** vendre, clôturer la journée, et protéger les ventes non envoyées.
 
 > **Formez-vous uniquement sur la caisse de staging :**
-> https://zebron-pos-staging.web.app. Demandez au propriétaire de Zebron avant de
-> proposer la caisse à un client (carte des fonctionnalités, note POS).
+> https://zebron-pos-staging.web.app. Ne proposez pas encore la caisse aux
+> clients (carte des fonctionnalités, note POS).
 
 **Démonstration**
 
@@ -790,3 +790,4 @@ interest, outcomes and speed », « How Zebron counts visits (privacy) ».
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-23 | Zebron platform team (written with Claude) | Première version |
 | 1.0 | 2026-12-23 | Zebron platform team (written with Claude) | Approuvé par le propriétaire de Zebron |
+| 1.1 | 2026-12-23 | Zebron platform team (written with Claude) | Zebron POS : ne pas encore le proposer aux clients (décision du propriétaire de Zebron) |

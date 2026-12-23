@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.0
+version: 1.1
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -552,8 +552,8 @@ account.
 
 **Goal:** sell, close the day, and protect unsent sales.
 
-> **Train on the staging till only:** https://zebron-pos-staging.web.app. Ask the
-> Zebron owner before offering the POS to a customer (feature map, POS note).
+> **Train on the staging till only:** https://zebron-pos-staging.web.app. Do not
+> offer the POS to customers yet (feature map, POS note).
 
 **Demonstrate**
 
@@ -737,3 +737,4 @@ outcomes and speed", "How Zebron counts visits (privacy)".
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-23 | Zebron platform team (written with Claude) | First draft |
 | 1.0 | 2026-12-23 | Zebron platform team (written with Claude) | Approved by the Zebron owner |
+| 1.1 | 2026-12-23 | Zebron platform team (written with Claude) | Zebron POS: not to be offered to customers yet (decision of the Zebron owner) |

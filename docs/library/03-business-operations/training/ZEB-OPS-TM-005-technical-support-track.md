@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Zebron staff training: Technical support track"
 application: Business operations
 type: Training workbook
-version: 1.0
+version: 1.1
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -725,10 +725,10 @@ applications and enrolments for November, compared with last year."
 
 **Model answer:** "Hello, thank you for your interest. It is not available today and
 I cannot give a date. May I note your need? How many products and shops do you have?
-Today, Zebron POS already follows the stock of the products it sells."
+We will contact you when it is ready."
 
-**You do:** pass the contact to the Zebron owner, who also decides whether the POS
-can be offered.
+**You do:** pass the contact to the Zebron owner. Do not offer Zebron POS instead:
+it is not offered to customers yet (feature map, POS note).
 
 ## 13. Final check for tech support
 
@@ -764,3 +764,4 @@ number of sales, exact message, and "nothing was cleared".
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-23 | Zebron platform team (written with Claude) | First draft |
 | 1.0 | 2026-12-23 | Zebron platform team (written with Claude) | Approved by the Zebron owner |
+| 1.1 | 2026-12-23 | Zebron platform team (written with Claude) | Zebron POS: not to be offered to customers yet (decision of the Zebron owner) |
