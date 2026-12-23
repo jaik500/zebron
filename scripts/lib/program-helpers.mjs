@@ -170,6 +170,26 @@ export function forLanguage(language) {
       ...ms(topic, difficulty, scenarioText(situation, ask), options, answers, explanation, hint),
       scenario: true,
     }),
+    // Vocabulary scenarios (see scripts/lib/vocabulary-guide.mjs): a situation, then "which concept
+    // is at work and what does it mean?"; every option is "term: definition". Tagged scenario and vocabulary.
+    vocabCheck: (situation, ask, options, answer, explanation) =>
+      check(`${fr ? "Vocabulaire :" : "Vocabulary:"} ${situation.trim()} ${ask.trim()}`, options, answer, explanation),
+    vocab: (topic, difficulty, situation, ask, options, answer, explanation, hint = null) => ({
+      ...mc(topic, difficulty, `${fr ? "Vocabulaire :" : "Vocabulary:"} ${situation.trim()} ${ask.trim()}`, options, answer, explanation, hint),
+      scenario: true,
+      vocabulary: true,
+    }),
+    // A course glossary as a text block: rows of [english term, french term, english meaning, french meaning].
+    glossary: (title, rows) => ({
+      type: "text",
+      text: [
+        `## ${title}`,
+        fr ? "| Terme | En anglais | Définition |" : "| Term | In French | Meaning |",
+        "| --- | --- | --- |",
+        ...rows.map(([en, frTerm, enMeaning, frMeaning]) =>
+          fr ? `| **${frTerm}** | ${en} | ${frMeaning} |` : `| **${en}** | ${frTerm} | ${enMeaning} |`),
+      ].join("\n"),
+    }),
     exercise: ({ title, situation, diagnose, plan, act, measure }) => {
       const h = fr
         ? { head: "Exercice sur un problème réel", s: "La situation", d: "1. Diagnostiquer", p: "2. Planifier", a: "3. Agir", m: "4. Mesurer", note: "Faites-le pour votre propre activité ou celle d'une personne que vous connaissez. Notez vos réponses : elles vous serviront dans les modules suivants." }
