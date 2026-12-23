@@ -3,13 +3,13 @@ id: ZEB-PLT-ERR-001
 title: "Zebron platform: Error catalogue"
 application: Platform
 type: Error catalogue
-version: 0.2
+version: 0.3
 status: Draft
 owner: Zebron platform team
 approved_by:
 approved_on:
 created: 2026-12-22
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-23
 next_review: 2027-06-22
 classification: Internal
 language: en
@@ -33,6 +33,10 @@ Rules: ZEB-GOV-STD-001 §11. Add platform errors here as they get IDs.
 | ZPLT-EMP-004 | An employee document could not be saved | Medium |
 | ZPLT-EMP-005 | An employee document cannot be opened | Medium |
 | ZPLT-EMP-006 | My employment cannot load | Low |
+| ZPLT-OFR-001 | An offer letter's details are missing or out of range | Low |
+| ZPLT-OFR-002 | Someone other than an owner or administrator tries to write a letter | Low |
+| ZPLT-OFR-003 | The application is not at Offer, or there is no letter yet | Low |
+| ZPLT-OFR-004 | An offer letter could not be loaded or saved | Medium |
 
 ---
 
@@ -295,9 +299,135 @@ ZEB-PLT-UM-002 §15.
 
 ---
 
+## ZPLT-OFR-001: An offer letter's details are missing or out of range
+
+| Field | Value |
+| --- | --- |
+| Application | Platform (Jobs, offer letters) |
+| Severity | Low |
+| Message shown | One of: "Choose English or French for the letter.", "Give the candidate's name.", "Give the job title.", "Choose a start date within the coming year.", "Choose a reply-by date from today on.", "Check the pay amount.", "Give the name of the person who signs the letter.", "Give the employer's name.", "Choose the date the letter was sent.", each with (ZPLT-OFR-001) |
+| Where | Offer letter window on an application (Manage jobs → Applications; Admin → Jobs → Applications) |
+| Since | 2026-12-23 (employee management phase 3) |
+
+**What the person sees:** the message above the form; nothing is saved.
+
+**What the person can do:**
+1. Correct the field the message names and save again.
+
+**Possible causes:**
+- A required field is empty, the start date is more than a month in the past or a year ahead, the reply-by date is in the past, or the pay amount is zero.
+
+**Diagnostic steps (support):**
+1. None usually needed: `saveOfferLetter` in `functions/src/offer-letters.ts` (checks in `offer-letters-core.ts`).
+
+**Resolution:**
+1. The person corrects the field.
+
+**Must never happen:** a candidate, a manager writing the letter, or another organization reading or changing an offer letter; Zebron emailing the letter.
+
+**Related:** articles `offer-letters`, `dev-offer-letters`; ZEB-PLT-ARC-004 §11.
+
+---
+
+## ZPLT-OFR-002: Someone other than an owner or administrator tries to write a letter
+
+| Field | Value |
+| --- | --- |
+| Application | Platform (Jobs, offer letters) |
+| Severity | Low |
+| Message shown | "Only the organization's owners and administrators can write offer letters (ZPLT-OFR-002)." |
+| Where | Offer letter window on an application (Manage jobs → Applications; Admin → Jobs → Applications) |
+| Since | 2026-12-23 (employee management phase 3) |
+
+**What the person sees:** the message; the letter is unchanged.
+
+**What the person can do:**
+1. Ask an owner or administrator of the organization to write or change the letter.
+
+**Possible causes:**
+- A manager called the save action (the window hides Edit letter from managers, so this means an old page or a changed role).
+
+**Diagnostic steps (support):**
+1. Check the person's role on the organization (Administration → People).
+
+**Resolution:**
+1. Working as designed; change the person's role only if the owner wants them to see and set pay.
+
+**Must never happen:** a candidate, a manager writing the letter, or another organization reading or changing an offer letter; Zebron emailing the letter.
+
+**Related:** articles `offer-letters`, `dev-offer-letters`; ZEB-PLT-ARC-004 §11.
+
+---
+
+## ZPLT-OFR-003: The application is not at Offer, or there is no letter yet
+
+| Field | Value |
+| --- | --- |
+| Application | Platform (Jobs, offer letters) |
+| Severity | Low |
+| Message shown | "Set the application to Offer first (ZPLT-OFR-003)." or "There is no offer letter for this application yet (ZPLT-OFR-003)." |
+| Where | Offer letter window on an application (Manage jobs → Applications; Admin → Jobs → Applications) |
+| Since | 2026-12-23 (employee management phase 3) |
+
+**What the person sees:** the message; nothing is saved.
+
+**What the person can do:**
+1. Set the application's status to Offer (or Hired) and try again.
+2. To mark a letter as sent, write and save the letter first.
+
+**Possible causes:**
+- The status was changed back (for example to Interview) while the window was open.
+- Mark as sent on an application without a saved letter.
+
+**Diagnostic steps (support):**
+1. Check the application's status on the Applications page.
+
+**Resolution:**
+1. The person sets the status, or saves the letter first.
+
+**Must never happen:** a candidate, a manager writing the letter, or another organization reading or changing an offer letter; Zebron emailing the letter.
+
+**Related:** articles `offer-letters`, `dev-offer-letters`; ZEB-PLT-ARC-004 §11.
+
+---
+
+## ZPLT-OFR-004: An offer letter could not be loaded or saved
+
+| Field | Value |
+| --- | --- |
+| Application | Platform (Jobs, offer letters) |
+| Severity | Medium |
+| Message shown | "The offer letter could not be loaded. Try again (ZPLT-OFR-004)." or "The offer letter could not be saved. Try again (ZPLT-OFR-004)." |
+| Where | Offer letter window on an application (Manage jobs → Applications; Admin → Jobs → Applications) |
+| Since | 2026-12-23 (employee management phase 3) |
+
+**What the person sees:** the message in the window.
+
+**What the person can do:**
+1. Try again.
+2. Reload the page.
+3. Check the connection.
+
+**Possible causes:**
+- Network failure, or `jobApplicationAction` failed (actions offerLetter, saveOfferLetter, markOfferSent, clearOfferSent).
+
+**Diagnostic steps (support):**
+1. Cloud Logging for `jobApplicationAction`.
+2. Firestore: `jobOfferLetters/{applicationId}` (server-only).
+
+**Resolution:**
+1. Redeploy `jobApplicationAction` if it is missing; otherwise fix the logged error.
+
+**Must never happen:** a candidate, a manager writing the letter, or another organization reading or changing an offer letter; Zebron emailing the letter.
+
+**Related:** articles `offer-letters`, `dev-offer-letters`; ZEB-PLT-ARC-004 §11.
+
+---
+
 ## Revision history
 
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-22 | Zebron platform team (written with Claude) | First draft: ZPLT-INS-001 |
 | 0.2 | 2026-12-22 | Zebron platform team (written with Claude) | ZPLT-EMP-001 to 006 (employee documents, onboarding, My employment) |
+| 0.3 | 2026-12-23 | Zebron platform team (written with Claude) | ZPLT-OFR-001 to 004 (offer letters) |

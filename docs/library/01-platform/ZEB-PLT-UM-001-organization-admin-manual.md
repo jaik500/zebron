@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.9
+version: 1.10
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -235,7 +235,25 @@ notification. **Change interview** sends one more email; **Cancel
 interview** sends none (tell the candidate yourself). New applications
 notify your owners, administrators and managers on their phones (if
 notifications are on); no email. Status changes and interviews are in your
-audit log. Offer letters are not built yet.
+audit log.
+
+**Offer letter** (at **Offer** or **Hired**): owners and administrators write
+the letter: language (English or French), candidate, job title, type, start
+date, pay, place of work, manager, reply-by date, extra terms and who signs.
+It is filled in from the job and your organization (name, logo, address);
+the preview changes as you type. **Save letter** keeps it with the
+application; saving again makes a new revision (it is then no longer marked
+as sent). **Print or save as PDF** or **Download for Word (.doc)**, then send
+it to the candidate yourself: **Copy email address** or **Open my email**
+(an empty email; attach the letter). **Zebron does not send the letter and
+does not tell the candidate.** After sending, **Mark as sent** (date and an
+optional note); **Not sent after all** undoes it. Managers can open, print,
+download and mark a letter as sent, and see the pay only in the finished
+letter; they cannot write or change it. Candidates never see the letter on
+Zebron. The letter is a template: check it against your country's labour
+law and your own contracts. On a Hired application, **Create employee**
+takes the start date, type, manager and pay from the letter. Error messages
+ZPLT-OFR-001 to 004 are explained in the help article "Offer letters".
 
 **Employees** (owners, administrators and managers): **Manage jobs →
 Employees** (`/companies/{your company}/employees`) keeps a record of your
@@ -506,3 +524,4 @@ reason on that page; contact Zebron.
 | 1.7 | 2026-12-22 | Zebron platform team (written with Claude) | §7: Employees (employee records, Create employee on Hired applications). Owner approval needed |
 | 1.8 | 2026-12-22 | Zebron platform team (written with Claude) | §5: the Partner Portal lists only approved, set-up organizations you belong to; Zebron Jobs company pages are not listed. Owner approval needed |
 | 1.9 | 2026-12-22 | Zebron platform team (written with Claude) | §7: employee documents (pay and ID for owners and administrators only), onboarding checklists and template, My employment, automatic deletion after 5 years. Owner approval needed |
+| 1.10 | 2026-12-23 | Zebron platform team (written with Claude) | §7: offer letters (written by owners and administrators, sent by you, Mark as sent, used by Create employee). Owner approval needed |

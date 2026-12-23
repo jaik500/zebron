@@ -9,6 +9,7 @@ import {
   where,
 } from 'firebase/firestore';
 import { httpsCallable } from 'firebase/functions';
+import type { OfferLetter } from './review/offer-letter-template';
 import { ref, uploadBytesResumable } from 'firebase/storage';
 import { firebaseFunctions, firebaseStorage, firestore } from '../../core/services/firebase-config';
 import { AuthService } from '../../core/services/auth.service';
@@ -135,6 +136,23 @@ export class JobApplicationService {
   /** Schedules or changes the interview; the candidate gets one email and a notification. */
   async scheduleInterview(id: string, interview: JobInterview): Promise<void> {
     await this.action({ action: 'interview', applicationId: id, interview });
+  }
+
+  // Offer letters (ZEB-PLT-ARC-004 phase 3). Zebron sends nothing to the candidate.
+
+  /** The letter (or, for owners and administrators, a prefilled draft); managers get null until it exists. */
+  offerLetter(id: string): Promise<{ letter: OfferLetter | null; isDraft: boolean; canEdit: boolean }> {
+    return this.action({ action: 'offerLetter', applicationId: id });
+  }
+
+  /** Owners and administrators: saves the next revision. */
+  saveOfferLetter(id: string, letter: Omit<OfferLetter, 'revision' | 'updatedAt' | 'updatedByName' | 'sent'>): Promise<{ letter: OfferLetter }> {
+    return this.action({ action: 'saveOfferLetter', applicationId: id, letter });
+  }
+
+  /** Owners, administrators and managers: records that someone sent it (or undoes that). */
+  markOfferSent(id: string, sentAt: number, note: string, undo = false): Promise<{ letter: OfferLetter }> {
+    return this.action({ action: undo ? 'clearOfferSent' : 'markOfferSent', applicationId: id, sentAt, note });
   }
 
   /** Cancels the interview (no email). */

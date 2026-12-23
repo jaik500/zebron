@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.9
+version: 1.10
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -264,7 +264,29 @@ et une notification. **Modifier l’entretien** envoie un nouvel e-mail ;
 Les nouvelles candidatures sont signalées sur le téléphone des propriétaires,
 administrateurs et gestionnaires (si les notifications sont activées) ; pas
 d’e-mail. Les changements de statut et les entretiens figurent dans votre
-journal d’audit. Les lettres d’offre ne sont pas encore disponibles.
+journal d’audit.
+
+**Lettre d’offre** (au statut **Offre** ou **Embauché**) : les propriétaires et
+administrateurs rédigent la lettre : langue (anglais ou français), candidat,
+poste, type, date de début, rémunération, lieu de travail, responsable, date
+limite de réponse, conditions supplémentaires et signataire. Elle est remplie
+à partir de l’offre et de votre organisation (nom, logo, adresse) ; l’aperçu
+change pendant la saisie. **Enregistrer la lettre** la garde avec la
+candidature ; un nouvel enregistrement crée une nouvelle révision (elle n’est
+alors plus marquée comme envoyée). **Imprimer ou enregistrer en PDF** ou
+**Télécharger pour Word (.doc)**, puis envoyez-la vous-même au candidat :
+**Copier l’adresse e-mail** ou **Ouvrir ma messagerie** (un e-mail vide ;
+joignez la lettre). **Zebron n’envoie pas la lettre et ne prévient pas le
+candidat.** Après l’envoi, **Marquer comme envoyée** (date et note
+facultative) ; **Finalement pas envoyée** l’annule. Les gestionnaires peuvent
+ouvrir, imprimer, télécharger et marquer une lettre comme envoyée, et ne
+voient la rémunération que dans la lettre terminée ; ils ne peuvent ni la
+rédiger ni la modifier. Les candidats ne voient jamais la lettre sur Zebron.
+La lettre est un modèle : vérifiez-la au regard du droit du travail de votre
+pays et de vos propres contrats. Sur une candidature Embauché, **Créer
+l’employé** reprend la date de début, le type, le responsable et la
+rémunération de la lettre. Les messages d’erreur ZPLT-OFR-001 à 004 sont
+expliqués dans l’article d’aide « Offer letters ».
 
 **Employés** (propriétaires, administrateurs et gestionnaires) : **Gérer les
 offres → Employés** (`/companies/{votre entreprise}/employees`) garde une fiche
@@ -567,3 +589,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.7 | 2026-12-22 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : Employés (fiches d’employé, Créer l’employé sur les candidatures Embauché). Approbation du propriétaire nécessaire |
 | 1.8 | 2026-12-22 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : le portail partenaire n’affiche que les organisations approuvées et configurées dont vous faites partie ; les pages d’entreprise de Zebron Jobs n’y figurent pas. Approbation du propriétaire nécessaire |
 | 1.9 | 2026-12-22 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : documents des employés (paie et identité réservés aux propriétaires et administrateurs), listes d’intégration et modèle, Mon emploi, suppression automatique après 5 ans. Approbation du propriétaire nécessaire |
+| 1.10 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : lettres d’offre (rédigées par les propriétaires et administrateurs, envoyées par vous, Marquer comme envoyée, reprises par Créer l’employé). Approbation du propriétaire nécessaire |

@@ -92,4 +92,19 @@ describe('Zebron Firestore Security Rules - job applications', () => {
     await assertFails(getDoc(doc(as('manager-1', { zv: 1, zorg: { 'org-1': 'org_manager' } }), `jobApplicationReviews/${ID}`)));
     await assertFails(setDoc(doc(admin(), `jobApplicationReviews/${ID}`), { notes: 'x' }));
   });
+
+  it('keeps offer letters out of every browser: the candidate, the organization, other organizations, platform admins', async () => {
+    await testEnv.withSecurityRulesDisabled(async (context) => {
+      await setDoc(doc(context.firestore(), `jobOfferLetters/${ID}`), { organizationId: 'org-1', revision: 1, pay: { amount: 150000 } });
+    });
+    const owner = as('owner-1', { zv: 1, zorg: { 'org-1': 'org_owner' } });
+    const manager = as('manager-1', { zv: 1, zorg: { 'org-1': 'org_manager' } });
+    const otherOrg = as('owner-2', { zv: 1, zorg: { 'org-2': 'org_owner' } });
+    for (const db of [as(APPLICANT), owner, manager, otherOrg, admin()]) {
+      await assertFails(getDoc(doc(db, `jobOfferLetters/${ID}`)));
+      await assertFails(getDocs(query(collection(db, 'jobOfferLetters'), where('organizationId', '==', 'org-1'))));
+      await assertFails(setDoc(doc(db, `jobOfferLetters/${ID}`), { revision: 2 }));
+    }
+    await assertFails(deleteDoc(doc(owner, `jobOfferLetters/${ID}`)));
+  });
 });

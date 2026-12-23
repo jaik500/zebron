@@ -12,6 +12,11 @@
  * browser can read (no rule), so candidates never see them; the candidate
  * can read their own jobApplications document (My applications).
  *
+ * Offer letters (ZEB-PLT-ARC-004 phase 3, offer-letters.ts): actions
+ * offerLetter, saveOfferLetter (owners and administrators), markOfferSent and
+ * clearOfferSent (managers too). No email about letters (owner, 23 December
+ * 2026); the letter is in jobOfferLetters, a summary on jobApplicationReviews.
+ *
  * Owner decisions (22 December 2026): no emails to candidates on status
  * changes; scheduling or changing an interview sends ONE email (with a
  * Google Calendar link) and a phone notification; cancelling sends none.
@@ -31,6 +36,7 @@ import {
   interviewEmail,
   interviewWhen,
 } from "./job-applications-core";
+import { getOfferLetter, letterCaller, markOfferSent, saveOfferLetter } from "./offer-letters";
 
 const SITE_URL = "https://zebron.org";
 const ID = /^[A-Za-z0-9_-]{1,200}$/;
@@ -43,7 +49,7 @@ function millis(value: unknown): number | null {
 }
 
 /** An application as the review pages get it (dates in milliseconds). */
-function toReviewed(id: string, data: DocumentData, notes: string): Data {
+function toReviewed(id: string, data: DocumentData, notes: string, offerLetter: unknown = null): Data {
   const interview = data.interview as Data | null | undefined;
   return {
     id,
@@ -63,6 +69,7 @@ function toReviewed(id: string, data: DocumentData, notes: string): Data {
     employeeId: data.employeeId ?? null,
     employerOrganizationId: data.employerOrganizationId ?? null,
     notes,
+    offerLetter: offerLetter ?? null,
     interview: interview ? { ...interview, startsAt: millis(interview.startsAt), scheduledAt: millis(interview.scheduledAt) } : null,
     createdAt: millis(data.createdAt),
     updatedAt: millis(data.updatedAt),
@@ -132,10 +139,11 @@ export const jobApplicationAction = onCall({ region: "us-central1" }, async (req
       found = await (jobId ? all.where("jobId", "==", jobId).limit(500) : all.orderBy("createdAt", "desc").limit(500)).get();
     }
     const reviews = found.empty ? [] : await db.getAll(...found.docs.map((doc) => db.collection("jobApplicationReviews").doc(doc.id)));
-    const notesById = new Map(reviews.map((review) => [review.id, review.exists ? String(review.get("notes") ?? "") : null]));
+    const notesById = new Map(reviews.map((review) => [review.id, review.exists && review.get("notes") !== undefined ? String(review.get("notes") ?? "") : null]));
+    const lettersById = new Map(reviews.map((review) => [review.id, review.exists ? review.get("offerLetter") ?? null : null]));
     const applications = found.docs
       // Applications from before December 2026 kept their notes on the application itself.
-      .map((doc) => toReviewed(doc.id, doc.data(), notesById.get(doc.id) ?? String(doc.get("notes") ?? "")))
+      .map((doc) => toReviewed(doc.id, doc.data(), notesById.get(doc.id) ?? String(doc.get("notes") ?? ""), lettersById.get(doc.id)))
       .sort((a, b) => Number(b.createdAt ?? 0) - Number(a.createdAt ?? 0));
     return { applications };
   }
@@ -170,12 +178,20 @@ export const jobApplicationAction = onCall({ region: "us-central1" }, async (req
       jobId: application.jobId ?? "",
       updatedAt: FieldValue.serverTimestamp(),
       updatedBy: request.auth.uid,
-    });
+    }, { merge: true });
     await batch.commit();
     if (status !== application.status) {
       await audit(organizationId, caller, applicationId, label, "status_changed", `Application ${label}: ${application.status} → ${status}`);
     }
     return { ok: true };
+  }
+
+  if (action === "offerLetter" || action === "saveOfferLetter" || action === "markOfferSent" || action === "clearOfferSent") {
+    const who = letterCaller(caller, request.auth.uid, String(request.auth.token.name ?? request.auth.token.email ?? ""));
+    const reviewRef = db.collection("jobApplicationReviews").doc(applicationId);
+    if (action === "offerLetter") return getOfferLetter(applicationId, application, who);
+    if (action === "saveOfferLetter") return saveOfferLetter(applicationId, application, reviewRef, who, data.letter);
+    return markOfferSent(applicationId, application, reviewRef, who, data, action === "clearOfferSent");
   }
 
   if (action === "cancelInterview") {

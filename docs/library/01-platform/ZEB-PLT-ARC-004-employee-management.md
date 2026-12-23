@@ -3,13 +3,13 @@ id: ZEB-PLT-ARC-004
 title: "Platform: Employee management after hiring (design)"
 application: Platform
 type: Architecture
-version: 1.1
+version: 1.2
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-22
 created: 2026-12-22
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-23
 next_review: 2027-06-22
 classification: Internal
 language: en
@@ -33,7 +33,7 @@ hiring).
 | Apply on Zebron (CV, cover letter) | Yes | `/jobs/:id/apply`, `jobApplications` |
 | Review, status, staff notes | Yes | Admin → Jobs → Applications; Manage jobs → Applications |
 | Interviews (one email, calendar) | Yes | Same pages; My applications for the candidate |
-| Offer, Hired | Status only | No offer letter, no record after hiring |
+| Offer letter | Yes (phase 3) | Offer letter on Offer and Hired applications; sent by the organization itself |
 | Employee record, onboarding, contracts | Yes (phases 1 and 2) | Companies → Manage jobs → Employees; My jobs → My employment |
 
 ## 2. Goals
@@ -121,10 +121,9 @@ the organization's audit log.
 2. **Documents and onboarding.** Contract and document uploads; checklist
    template and per-employee checklist; the employee sees their contract
    and checklist on their account.
-3. **Offer letter.** Optional: an offer letter from a template, sent from
-   the application at the **Offer** step (this is an email, so it needs the
-   owner's decision; today the only email after applying is the interview
-   invitation).
+3. **Offer letter.** An offer letter generated from a template at the
+   **Offer** step; the organization prints or downloads it and sends it
+   itself (decision 4). Built: section 11.
 4. **Payments (later).** Recording payments to contractors and staff, then
    possibly paying through the providers Zebron already uses. Needs a
    separate design and the owner's decision.
@@ -144,7 +143,9 @@ hire. One scheduled job: the retention clean-up, daily, one query on `deleteAfte
    the rest of the record.
 3. **Retention:** 5 years after employment ends (`deleteAfter` on the
    record). The clean-up job comes with phase 2.
-4. **Offer letter by email (phase 3):** decide later.
+4. **Offer letter (phase 3), decided 23 December 2026:** Zebron generates
+   the letter; an owner, administrator or manager sends it to the candidate
+   themselves. Zebron sends no email, notification or message about it.
 5. **Start:** phase 1 now.
 
 ## 10. Phase 2 as built (22 December 2026)
@@ -169,8 +170,46 @@ hire. One scheduled job: the retention clean-up, daily, one query on `deleteAfte
   documents and files) whose `deleteAfter` has passed, and writes an audit
   entry.
 - Error IDs ZPLT-EMP-001 to 006 (ZEB-PLT-ERR-001).
-- Not done: phase 3 (offer letter, needs the owner's decision on email),
-  phase 4 (payments), expiry reminders, electronic signatures.
+- Not done: phase 4 (payments), expiry reminders, electronic signatures.
+
+## 11. Phase 3 as built (23 December 2026)
+
+- **Where:** **Offer letter** on an application at Offer or Hired (Manage
+  jobs → Applications for organizations; Admin → Jobs → Applications for
+  Zebron's own jobs). It opens a window with the form, a live preview and the
+  actions.
+- **Form:** language (English or French), candidate name, job title, type,
+  start date, pay (amount, FCFA or USD, per hour, month or year; optional),
+  place of work, manager, reply-by date, extra terms, signatory name and title,
+  employer name and address. Prefilled from the job, the application and the
+  organization (name, address, logo from the company page, default language);
+  start date today + 14 days, reply by today + 7 days.
+- **Output:** **Print or save as PDF** (a standalone page printed by the
+  browser) and **Download for Word (.doc)**. The letter shows the employer's
+  name, logo and address, an acceptance block, and never claims legal review;
+  the window says it is a template to check against local labour law.
+- **Sending is manual:** **Copy email address**, **Open my email** (a mailto
+  with the subject only), **Mark as sent** (date, optional note; records who)
+  and **Not sent after all**. Zebron sends nothing.
+- **Storage:** `jobOfferLetters/{applicationId}`, server-only (no Firestore
+  rule, so every browser is refused; rules test in
+  `tests/firestore/job-applications.rules.test.ts`). One current version:
+  saving replaces it, raises `revision` and clears the sent record. A small
+  summary (revision, language, sent date and name) sits on the application's
+  `jobApplicationReviews` document for the list.
+- **Access (in `jobApplicationAction`):** owners and administrators (and
+  platform administrators for Zebron's jobs) write and edit letters, since
+  they set pay. Managers open, print, download and mark as sent; they see pay
+  only inside the saved letter, and get no draft before an owner or
+  administrator has saved one. Candidates and other organizations cannot
+  read letters. Every save and sent mark is in the audit log.
+- **Create employee:** on a Hired application with a letter, the employee
+  form takes the letter's job title, type, start date and manager, and the
+  pay when the person may see pay (owners and administrators).
+- Error IDs ZPLT-OFR-001 to 004 (ZEB-PLT-ERR-001).
+- Not done: the letter is not copied into the employee's documents
+  automatically (upload the signed copy as a Contract document); no
+  electronic signature.
 
 ## Revision history
 
@@ -179,3 +218,4 @@ hire. One scheduled job: the retention clean-up, daily, one query on `deleteAfte
 | 0.1 | 2026-12-22 | Zebron platform team (written with Claude) | First draft, after Apply on Zebron, organization applications and interviews were built |
 | 1.0 | 2026-12-22 | Zebron platform team (written with Claude) | Approved by the owner; decisions recorded in section 9 |
 | 1.1 | 2026-12-22 | Zebron platform team (written with Claude) | Phase 2 built (section 10): documents, onboarding checklists, My employment, daily retention clean-up; checklist kept on the record. Owner approval needed |
+| 1.2 | 2026-12-23 | Zebron platform team (written with Claude) | Decision 4 recorded (letter generated, sent manually, no email); phase 3 built (section 11): offer letters. Owner approval needed |

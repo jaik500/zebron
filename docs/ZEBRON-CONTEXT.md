@@ -245,7 +245,10 @@ security.
   admins read), `jobs`, `jobApplications` (Apply on Zebron; written by
   `submitJobApplication` and `jobApplicationAction` (review, interviews; one
   interview email), CVs in Storage `jobApplications/{uid}/{jobId}/`; staff
-  notes in `jobApplicationReviews`, no browser access; a Hired application links
+  notes in `jobApplicationReviews`, no browser access; offer letters in
+  `jobOfferLetters/{applicationId}` (phase 3; server-only, written by owners and
+  admins through `jobApplicationAction`, mailed by the organization, never by
+  Zebron); a Hired application links
   to its employee record), `organizations/{id}/employees` (employee records,
   ZEB-PLT-ARC-004; only through `employeeAction`, no browser access; pay for
   owners and admins only; phase 2: `documents` subcollection with files in

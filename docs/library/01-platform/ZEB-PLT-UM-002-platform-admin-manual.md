@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.25
+version: 1.26
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -247,6 +247,13 @@ application to a Zebron job notifies platform administrators' phones; to a
 company's job, that organization's managers and above).
 Applicants get a confirmation email and follow their applications on **My
 applications** (simple status, no email when it changes, except interviews).
+**Offer letter** (ZEB-PLT-ARC-004 §11): on an application at **Offer** or
+**Hired**, platform administrators write the letter for Zebron's own jobs
+(organizations' owners and administrators write theirs). Fill in or correct
+the form (English or French), **Save letter**, then **Print or save as PDF**
+or **Download for Word (.doc)** and send it yourself; **Mark as sent** records
+the date. Zebron sends no email or notification about the letter. Letters
+are stored server-only in `jobOfferLetters`.
 **Employee records** (ZEB-PLT-ARC-004): on a **Hired** application,
 **Create employee** opens the employee form filled from the application and
 records the person in the employer's **Employees** list
@@ -664,3 +671,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.23 | 2026-12-22 | Zebron platform team (written with Claude) | Management dashboard: the Visitors this week and Speed cards removed from the top of the Admin dashboard; open it from its card or Control Center |
 | 1.24 | 2026-12-22 | Zebron platform team (written with Claude) | §15 Management dashboard: now built on the shared dashboard engine (no change for users; saved layouts kept). Owner approval needed |
 | 1.25 | 2026-12-22 | Zebron platform team (written with Claude) | §15 Management dashboard: on the organization dashboard engine (editor with Save and Cancel, ⋮ Dashboard options, widget ⋮ Settings); saved layouts kept. Owner approval needed |
+| 1.26 | 2026-12-23 | Zebron platform team (written with Claude) | §9: offer letters on Zebron jobs' applications (sent manually). Owner approval needed |

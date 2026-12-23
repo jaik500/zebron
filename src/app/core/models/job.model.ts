@@ -266,6 +266,8 @@ export interface ReviewedApplication {
   /** Set once an employee record was created from this Hired application. */
   employeeId?: string | null;
   employerOrganizationId?: string | null;
+  /** Offer letter summary (staff only): revision, language, when it was marked as sent. */
+  offerLetter?: { revision: number; language: 'en' | 'fr'; sentAt: number | null; sentByName: string } | null;
   createdAt: number | null;
   updatedAt: number | null;
 }
