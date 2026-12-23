@@ -132,6 +132,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-083 | 2026-12-22: management dashboard | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-083-2026-12-22.md` |
 | ZEB-PLT-RN-084 | 2026-12-22: Admin dashboard cards removed | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-084-2026-12-22.md` |
 | ZEB-PLT-RN-085 | 2026-12-22: Partner Portal screening, shared dashboard engine | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-085-2026-12-22.md` |
+| ZEB-PLT-RN-086 | 2026-12-22: welcome videos for the Sales and Marketing programs | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-086-2026-12-22.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
