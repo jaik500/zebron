@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.23
+version: 1.24
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -516,7 +516,9 @@ the tune button for **Size** and options (number, chart, items, own period
 and country), × to remove; **New dashboard**, **Rename**, **Delete
 dashboard**, **Set as default** and **Reset to default** (the Top management
 layout). Up to 10 dashboards of 24 widgets. Widgets with the same period and
-country share one load.
+country share one load. The page uses Zebron's shared dashboard engine, so
+other Zebron pages can later offer the same Customize tools; nothing changes
+in how this page works.
 
 Zebron counts visits itself: no cookies, no Google Analytics, no account,
 identifier or IP address stored; robots and browsers with Do Not Track or
@@ -658,3 +660,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.21 | 2026-12-22 | Zebron platform team (written with Claude) | §15: Management dashboard (visitors, what people open, outcomes, speed). Owner approval needed |
 | 1.22 | 2026-12-22 | Zebron platform team (written with Claude) | §15 Management dashboard: personal widget dashboards, channels, landing pages, comparisons, gauges, monthly conversions. Owner approval needed |
 | 1.23 | 2026-12-22 | Zebron platform team (written with Claude) | Management dashboard: the Visitors this week and Speed cards removed from the top of the Admin dashboard; open it from its card or Control Center |
+| 1.24 | 2026-12-22 | Zebron platform team (written with Claude) | §15 Management dashboard: now built on the shared dashboard engine (no change for users; saved layouts kept). Owner approval needed |

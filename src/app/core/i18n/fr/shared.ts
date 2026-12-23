@@ -141,4 +141,9 @@ export const FR_SHARED: Readonly<Record<string, string>> = {
   "Sent Email": "E-mails envoyés",
   "Organization unavailable": "Organisation indisponible",
   "Unavailable": "Indisponible",
+  // Personal dashboards (shared/dashboards/personal)
+  "7 days": "7 jours",
+  "Nothing yet.": "Rien pour l’instant.",
+  "This dashboard is not available right now.": "Ce tableau de bord n’est pas disponible pour le moment.",
+  "Its widgets are replaced by the default layout. Your other dashboards are kept.": "Ses widgets sont remplacés par la disposition par défaut. Vos autres tableaux de bord sont conservés.",
 };

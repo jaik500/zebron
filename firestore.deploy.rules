@@ -3613,7 +3613,7 @@ return isCurrentUser(userId)
 || (preferenceId == "market"
 && rd.keys().hasOnly(["saved", "updatedAt"])
 && isShortList(rd.saved, 100))
-|| (preferenceId == "insightsDashboards"
+|| ((preferenceId == "insightsDashboards" || preferenceId.matches("dashboards_[a-z0-9]{1,24}"))
 && rd.keys().hasOnly(["dashboards", "defaultId", "updatedAt"])
 && isShortList(rd.dashboards, 10)
 && isText(rd.defaultId, 1, 40))

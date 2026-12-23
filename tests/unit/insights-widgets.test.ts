@@ -15,7 +15,7 @@ import {
   monthDays,
   monthTotals,
 } from '../../src/app/core/insights/insights';
-import { arcPath, gaugePaths, miniBars, niceMax, slices, weekly } from '../../src/app/features/admin/pages/insights/insights-charts';
+import { arcPath, gaugePaths, miniBars, niceMax, slices, weekly } from '../../src/app/shared/dashboards/personal/charts';
 import {
   DEFAULT_DASHBOARD_ID,
   INSIGHTS_WIDGETS,

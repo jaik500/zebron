@@ -1,6 +1,7 @@
 /**
- * Small chart helpers for the Management dashboard (inline SVG, no chart
- * library). Pure, so they are tested in tests/unit/insights-widgets.test.ts.
+ * Small chart helpers for dashboards (inline SVG, no chart library), drawn by
+ * chart-parts.component.ts. Pure, so they are tested in
+ * tests/unit/personal-dashboards.test.ts.
  */
 
 /** Series colours: Zebron teal first. Full class names (Tailwind only generates literal ones). */

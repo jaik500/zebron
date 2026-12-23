@@ -5077,8 +5077,9 @@ service cloud.firestore {
           || (preferenceId == "market"
             && rd.keys().hasOnly(["saved", "updatedAt"])
             && isShortList(rd.saved, 100))
-          // Management dashboard layouts (/admin/insights): checked by the page.
-          || (preferenceId == "insightsDashboards"
+          // Personal dashboard layouts (shared/dashboards/personal): dashboards_<area>,
+          // and insightsDashboards from before the engine; checked by the page.
+          || ((preferenceId == "insightsDashboards" || preferenceId.matches("dashboards_[a-z0-9]{1,24}"))
             && rd.keys().hasOnly(["dashboards", "defaultId", "updatedAt"])
             && isShortList(rd.dashboards, 10)
             && isText(rd.defaultId, 1, 40))

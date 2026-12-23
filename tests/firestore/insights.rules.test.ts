@@ -62,4 +62,17 @@ describe('Zebron Firestore Security Rules - Management dashboard rollups', () =>
     await assertFails(setDoc(doc(admin(), path), { ...layout, dashboards: Array.from({ length: 11 }, () => ({})) }));
     await assertFails(setDoc(doc(admin(), path), { ...layout, updatedAt: 1 }));
   });
+
+  it('keeps any dashboard area layouts (dashboards_<area>) to their owner', async () => {
+    const path = 'users/member/preferences/dashboards_example';
+    const layout = { dashboards: [{ id: 'main', name: 'My overview', widgets: [] }], defaultId: 'main', updatedAt: serverTimestamp() };
+    await assertSucceeds(setDoc(doc(member(), path), layout));
+    await assertSucceeds(getDoc(doc(member(), path)));
+    await assertFails(getDoc(doc(orgAdmin(), path)));
+    await assertFails(setDoc(doc(orgAdmin(), path), layout));
+    await assertFails(setDoc(doc(member(), path), { ...layout, extra: true }));
+    await assertFails(setDoc(doc(member(), path), { ...layout, dashboards: Array.from({ length: 11 }, () => ({})) }));
+    await assertFails(setDoc(doc(member(), 'users/member/preferences/dashboards_Bad-Key'), layout));
+    await assertFails(setDoc(doc(member(), 'users/member/preferences/dashboards_'), layout));
+  });
 });

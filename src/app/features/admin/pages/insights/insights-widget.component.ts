@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
-import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
 
 import {
@@ -15,7 +14,16 @@ import {
 import { I18nService } from '../../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 import { VITALS_METRICS, VITALS_THRESHOLDS, VitalsMetric } from '../../../../core/performance/web-vitals';
-import { SERIES_DOTS, SERIES_FILLS, gaugePaths, miniBars, niceMax, slices, weekly } from './insights-charts';
+import { SERIES_DOTS, SERIES_FILLS, niceMax, weekly } from '../../../../shared/dashboards/personal/charts';
+import {
+  ChartRow,
+  DashBarsLineComponent,
+  DashBigNumberComponent,
+  DashGaugeComponent,
+  DashRankedBarsComponent,
+  DashSharesComponent,
+  percent,
+} from '../../../../shared/dashboards/personal/chart-parts.component';
 import { GAUGE_METRICS, InsightsWidget, KPI_METRICS, signUpRate } from './insights-widgets';
 
 const RATING_CLASSES: Record<VitalsRating, string> = {
@@ -35,7 +43,7 @@ const KIND_LINKS: Record<InsightsItemKind, string> = {
   job: '/jobs/', course: '/courses/', resource: '/resources/', blog: '/blog/', market: '/market/', company: '/companies/',
 };
 
-type Row = { key: string; label: string; value: number };
+type Row = ChartRow;
 
 /**
  * The body of one Management dashboard widget (insights-widgets.ts). It only
@@ -45,70 +53,42 @@ type Row = { key: string; label: string; value: number };
 @Component({
   selector: 'zb-insights-widget',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgTemplateOutlet, RouterLink, TranslatePipe],
+  imports: [RouterLink, TranslatePipe, DashBigNumberComponent, DashGaugeComponent, DashBarsLineComponent, DashRankedBarsComponent, DashSharesComponent],
   template: `
     @let r = report();
     @switch (widget().type) {
       @case ('kpi') {
         @let k = kpi();
-        <p class="text-3xl font-semibold text-navy">{{ k.value === null ? '—' : fmt(k.value) }}</p>
-        @if (k.bars.length) {
-          <svg viewBox="0 0 100 30" class="mt-1 h-10 w-full" preserveAspectRatio="none" aria-hidden="true">
-            @for (bar of k.bars; track $index) {
-              <rect [attr.x]="bar.x" [attr.y]="bar.y" [attr.width]="bar.w" [attr.height]="bar.h" rx="0.8" class="fill-brand" />
-            }
-          </svg>
-        }
-        <p class="mt-1 text-xs"><span [class]="trendClass(k.previous)">{{ pctSigned(k.previous) }}</span> <span class="text-slate-500">{{ 'vs previous period' | t }}</span></p>
-        <p class="text-xs"><span [class]="trendClass(k.lastYear)">{{ pctSigned(k.lastYear) }}</span> <span class="text-slate-500">{{ 'vs last year' | t }}</span></p>
+        <zb-dash-big-number [value]="k.value" [series]="k.series" [trends]="[{ change: k.previous, label: 'vs previous period' }, { change: k.lastYear, label: 'vs last year' }]" />
       }
 
       @case ('gauge') {
         @let g = gauge();
-        <div class="flex flex-col items-center">
-          <svg viewBox="0 0 120 64" class="w-full max-w-[14rem]" role="img" [attr.aria-label]="(g.label | t) + ': ' + (g.share === null ? '—' : pct(g.share))">
-            <path [attr.d]="g.paths.track" class="fill-slate-200" />
-            @if (g.paths.value) {
-              <path [attr.d]="g.paths.value" [class]="g.fill" />
-            }
-            <text x="60" y="58" text-anchor="middle" class="fill-navy text-[18px] font-semibold">{{ g.share === null ? '—' : pct(g.share, g.decimals) }}</text>
-          </svg>
-          <p class="mt-1 text-center text-xs text-slate-500">{{ g.note | t: g.noteParams }}</p>
-        </div>
+        <zb-dash-gauge [share]="g.share" [scale]="g.scale" [decimals]="g.decimals" [label]="g.label" [note]="g.note" [noteParams]="g.noteParams" [fill]="g.fill" />
       }
 
       @case ('visits') {
         @let c = visitsChart();
-        <p class="mb-1 flex flex-wrap gap-3 text-xs text-slate-500">
-          <span class="inline-flex items-center gap-1"><span class="inline-block h-2.5 w-2.5 rounded-sm bg-brand"></span>{{ (c.weekly ? 'Visits per week' : 'Visits per day') | t }}</span>
-          <span class="inline-flex items-center gap-1"><span class="inline-block h-0.5 w-3 bg-amber-500"></span>{{ 'Unique visitors' | t }}</span>
-        </p>
-        <svg [attr.viewBox]="'0 0 ' + c.width + ' 120'" class="h-36 w-full" preserveAspectRatio="none" role="img" [attr.aria-label]="'Visits over time' | t">
-          @for (bar of c.bars; track $index) {
-            <rect [attr.x]="bar.x" [attr.y]="bar.y" [attr.width]="bar.w" [attr.height]="bar.h" rx="1.5" class="fill-brand"><title>{{ bar.title }}</title></rect>
-          }
-          <polyline [attr.points]="c.line" fill="none" class="stroke-amber-500" stroke-width="2" vector-effect="non-scaling-stroke" />
-        </svg>
-        <div class="mt-1 flex justify-between text-[11px] text-slate-500"><span>{{ r?.from }}</span><span>{{ r?.to }}</span></div>
+        <zb-dash-bars-line [bars]="c.bars" [line]="c.line" [labels]="c.labels" [barLabel]="c.weekly ? 'Visits per week' : 'Visits per day'" lineLabel="Unique visitors" ariaLabel="Visits over time" [from]="r?.from" [to]="r?.to" />
       }
 
       @case ('channels') {
-        <ng-container *ngTemplateOutlet="bars; context: { rows: channelRows(), empty: 'No visits yet.' }" />
+        <zb-dash-ranked-bars [rows]="channelRows()" empty="No visits yet." />
       }
       @case ('landing') {
-        <ng-container *ngTemplateOutlet="bars; context: { rows: landingRows(), empty: 'No visits yet.', code: true }" />
+        <zb-dash-ranked-bars [rows]="landingRows()" empty="No visits yet." [code]="true" />
       }
       @case ('apps') {
-        <ng-container *ngTemplateOutlet="bars; context: { rows: appRows(), empty: 'No page views yet.' }" />
+        <zb-dash-ranked-bars [rows]="appRows()" empty="No page views yet." />
       }
       @case ('countries') {
-        <ng-container *ngTemplateOutlet="shares; context: { rows: countryRows() }" />
+        <zb-dash-shares [rows]="countryRows()" [chart]="chart()" empty="No visits yet." />
       }
       @case ('devices') {
-        <ng-container *ngTemplateOutlet="shares; context: { rows: deviceRows() }" />
+        <zb-dash-shares [rows]="deviceRows()" [chart]="chart()" empty="No visits yet." />
       }
       @case ('newReturning') {
-        <ng-container *ngTemplateOutlet="shares; context: { rows: newReturningRows() }" />
+        <zb-dash-shares [rows]="newReturningRows()" [chart]="chart()" empty="No visits yet." />
       }
 
       @case ('top') {
@@ -222,59 +202,6 @@ type Row = { key: string; label: string; value: number };
         }
       }
     }
-
-    <ng-template #bars let-rows="rows" let-empty="empty" let-code="code">
-      @let max = maxOf(rows);
-      <ul class="space-y-1.5">
-        @for (row of rows; track row.key; let i = $index) {
-          <li>
-            <div class="flex items-center justify-between gap-2 text-sm">
-              <span class="flex min-w-0 items-center gap-1.5">
-                <span class="inline-block h-2.5 w-2.5 shrink-0 rounded-full" [class]="dot(i)"></span>
-                @if (code) {
-                  <code class="truncate text-xs text-navy">{{ row.label }}</code>
-                } @else {
-                  <span class="truncate text-navy">{{ row.label | t }}</span>
-                }
-              </span>
-              <span class="shrink-0 font-semibold text-navy">{{ fmt(row.value) }}</span>
-            </div>
-            <div class="mt-0.5 h-1.5 rounded bg-slate-100"><div class="h-1.5 rounded" [class]="dot(i)" [style.width.%]="(row.value / max) * 100"></div></div>
-          </li>
-        } @empty {
-          <li class="text-sm text-slate-500">{{ empty | t }}</li>
-        }
-      </ul>
-    </ng-template>
-
-    <ng-template #shares let-rows="rows">
-      @let chart = widget().options['chart'] ?? 'pie';
-      @if (chart === 'bars') {
-        <ng-container *ngTemplateOutlet="bars; context: { rows: rows, empty: 'No visits yet.' }" />
-      } @else {
-        @let parts = pieSlices(rows, chart === 'donut');
-        @if (parts.length) {
-          <div class="flex items-center gap-3">
-            <svg viewBox="0 0 100 100" class="h-28 w-28 shrink-0" role="img" [attr.aria-label]="pieLabel(parts)">
-              @for (part of parts; track part.key) {
-                <path [attr.d]="part.path" [class]="part.fill"><title>{{ part.label | t }}: {{ pct(part.share) }}</title></path>
-              }
-            </svg>
-            <ul class="min-w-0 space-y-1 text-sm">
-              @for (part of parts; track part.key) {
-                <li class="flex items-center gap-1.5">
-                  <span class="inline-block h-2.5 w-2.5 shrink-0 rounded-full" [class]="part.dot"></span>
-                  <span class="truncate text-navy">{{ part.label | t }}</span>
-                  <span class="shrink-0 font-semibold text-navy">{{ pct(part.share) }}</span>
-                </li>
-              }
-            </ul>
-          </div>
-        } @else {
-          <p class="text-sm text-slate-500">{{ 'No visits yet.' | t }}</p>
-        }
-      }
-    </ng-template>
   `,
 })
 export class InsightsWidgetComponent {
@@ -292,18 +219,7 @@ export class InsightsWidgetComponent {
   }
 
   protected pct(share: number, decimals = 0): string {
-    return `${(share * 100).toFixed(decimals)}%`;
-  }
-
-  protected pctSigned(value: number | null): string {
-    if (value === null) return '—';
-    const rounded = Math.round(value * 100);
-    return `${rounded > 0 ? '+' : rounded < 0 ? '−' : '±'}${Math.abs(rounded)}%`;
-  }
-
-  protected trendClass(value: number | null): string {
-    if (value === null || Math.round(value * 100) === 0) return 'font-semibold text-slate-500';
-    return value > 0 ? 'font-semibold text-emerald-700' : 'font-semibold text-rose-700';
+    return percent(share, decimals);
   }
 
   protected value(metric: VitalsMetric, value: number | null): string {
@@ -336,22 +252,6 @@ export class InsightsWidgetComponent {
     return KIND_LINKS[kind];
   }
 
-  protected dot(index: number): string {
-    return SERIES_DOTS[index % SERIES_DOTS.length];
-  }
-
-  protected maxOf(rows: Row[]): number {
-    return Math.max(1, ...rows.map((row) => row.value));
-  }
-
-  protected pieSlices(rows: Row[], donut: boolean) {
-    return slices(rows.filter((row) => row.value > 0), donut);
-  }
-
-  protected pieLabel(parts: { label: string; share: number }[]): string {
-    return parts.map((part) => `${this.i18n.t(part.label)} ${this.pct(part.share)}`).join(', ');
-  }
-
   // ---- Data for each widget -------------------------------------------------
 
   protected readonly kpi = computed(() => {
@@ -364,7 +264,7 @@ export class InsightsWidgetComponent {
     const daily = r && !outcome ? r.daily.map((row) => (row as unknown as Record<string, number>)[metric] ?? 0) : [];
     return {
       value,
-      bars: miniBars(daily.length > 45 ? weekly(daily) : daily),
+      series: daily.length > 45 ? weekly(daily) : daily,
       previous: change(value, compare(r?.compare?.previous)),
       lastYear: change(value, compare(r?.compare?.lastYear)),
     };
@@ -420,7 +320,7 @@ export class InsightsWidgetComponent {
           break;
       }
     }
-    return { label, share, decimals, note, noteParams, fill, paths: gaugePaths(share === null ? 0 : share / scale) };
+    return { label, share, scale, decimals, note, noteParams, fill };
   });
 
   protected readonly visitsChart = computed(() => {
@@ -428,22 +328,16 @@ export class InsightsWidgetComponent {
     const isWeekly = daily.length > 45;
     const visits = daily.map((row) => row.visits);
     const visitors = daily.map((row) => row.visitors);
-    const v = isWeekly ? weekly(visits) : visits;
-    const u = isWeekly ? weekly(visitors) : visitors;
-    const labels = isWeekly ? weekly(daily.map(() => 0)).map((_, index) => `${index + 1}`) : daily.map((row) => row.day);
-    const width = Math.max(v.length * 10, 100);
-    const max = Math.max(1, ...v, ...u);
-    const slot = width / Math.max(v.length, 1);
     return {
       weekly: isWeekly,
-      width,
-      bars: v.map((value, index) => {
-        const h = (value / max) * 110;
-        return { x: index * slot + slot * 0.15, w: slot * 0.7, y: 120 - h, h, title: `${labels[index]}: ${value} · ${u[index]}` };
-      }),
-      line: u.map((value, index) => `${index * slot + slot / 2},${120 - (value / max) * 110}`).join(' '),
+      bars: isWeekly ? weekly(visits) : visits,
+      line: isWeekly ? weekly(visitors) : visitors,
+      labels: isWeekly ? weekly(daily.map(() => 0)).map((_, index) => `${index + 1}`) : daily.map((row) => row.day),
     };
   });
+
+  /** Pie, donut or bars for the share widgets. */
+  protected readonly chart = computed(() => this.widget().options['chart'] ?? 'pie');
 
   protected readonly channelRows = computed<Row[]>(() => (this.report()?.channels ?? []).map((c) => ({ key: c.key, label: c.label, value: c.visits })));
 
