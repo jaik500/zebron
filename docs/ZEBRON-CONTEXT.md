@@ -4,7 +4,7 @@ Give this file to an AI assistant (or a new developer) at the start of any
 work on Zebron. It explains what Zebron is, how it is built, where things
 live, the rules every change follows, and how we work together.
 
-- **Last updated:** 22 December 2026 (guide edition 373)
+- **Last updated:** 23 December 2026 (guide edition 388)
 - **Also in the Knowledge Center** as "Zebron platform overview for the team" (support and developers), and introduced on the Internal Blog in "How Zebron works: one page for the whole team" (`scripts/seed-blog-zebron-context.mjs`).
 - **Keep it current:** when a change makes anything here wrong (a new
   application, folder, collection, function, rule or way of working), update
@@ -495,7 +495,7 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
 
 ## 9. Conventions
 
-- **Documentation:** every change updates the knowledge articles (CLAUDE.md) and any formal document in `docs/library/` it makes wrong, following ZEB-GOV-STD-001 (IDs, templates, Draft/Approved/Archived, review dates, error IDs shown in messages). See `docs/library/REGISTER.md`.
+- **Documentation:** every change updates the knowledge articles (CLAUDE.md) and any formal document in `docs/library/` it makes wrong, following ZEB-GOV-STD-001 (IDs, templates, Draft/Approved/Archived, review dates, error IDs shown in messages). See `docs/library/REGISTER.md`. The training kit for Zebron employees (ZEB-OPS-TM-001 to 005, en and fr, Draft) is in `docs/library/03-business-operations/training/`: when a feature is added, changed or released, update its row in the feature map (✔ released, **S** staging only) and its module.
 - Follow `.cursor/rules/cursor.mdc`: standalone components (don't set
   `standalone: true`), signals and `computed()`, `input()`/`output()`,
   `inject()`, OnPush, native control flow, class/style bindings (no

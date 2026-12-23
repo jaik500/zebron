@@ -1,0 +1,146 @@
+---
+id: ZEB-OPS-TM-001
+title: "Formation des employés Zebron : Carte des fonctionnalités"
+application: Business operations
+type: Training workbook
+version: 0.1
+status: Draft
+owner: Zebron platform team
+approved_by:
+approved_on:
+created: 2026-12-23
+last_reviewed: 2026-12-23
+next_review:
+classification: Internal
+language: fr
+---
+
+# Formation des employés Zebron : Carte des fonctionnalités
+
+Toutes les fonctionnalités de Zebron sur une page : ce que c’est, qui l’utilise,
+où elle se trouve. Elle sert à s’orienter, pas à apprendre une fonctionnalité :
+**En savoir plus** indique le manuel, et **Module** le module de formation dans
+[ZEB-OPS-TM-003](ZEB-OPS-TM-003-application-modules.fr.md). Anglais :
+[ZEB-OPS-TM-001 (en)](ZEB-OPS-TM-001-feature-map.md).
+
+**Manuels :** [UM-001](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.fr.md)
+manuel de l’organisation · [UM-002](../../01-platform/ZEB-PLT-UM-002-platform-admin-manual.md)
+manuel de l’administrateur de la plateforme (en anglais) ·
+[UM-003](../../01-platform/ZEB-PLT-UM-003-member-guide.fr.md) guide du membre ·
+[POS](../../02-applications/pos/ZEB-POS-UM-001-user-manual.fr.md) manuel de la caisse.
+
+**État au 23 décembre 2026 :** ✔ sur zebron.org · **S** seulement en préproduction
+(staging), ne pas le promettre aux clients (rien aujourd’hui) · ✖ pas construit.
+L’état change à chaque mise en production : vérifiez la dernière note de version dans
+le [registre](../../REGISTER.md). Cette carte correspond à la version
+[RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026-12-23.md).
+
+## Pour tout le monde
+
+| Fonctionnalité | Ce que c’est | Qui | Où | État | Module | En savoir plus |
+| --- | --- | --- | --- | --- | --- | --- |
+| Recherche | Une seule recherche : outils, ressources, cours, articles | Tout le monde | Page d’accueil, /search | ✔ | 1 | UM-003 §4 |
+| Compte et profil | Photo, coordonnées, mot de passe, mode sombre, pays, langue | Personnes connectées | /profile, barre du haut | ✔ | 1 | UM-003 §3, §5 |
+| Application Zebron | Zebron installé sur le téléphone ou l’ordinateur, s’ouvre hors ligne | Tout le monde | ☰ → Installer l'application Zebron | ✔ | 1 | UM-003 §12 |
+| Notifications | Une liste sous la cloche, et des notifications sur le téléphone | Personnes connectées | Cloche, /notifications | ✔ | 1 | UM-003 §12 |
+| Zebron Cameroun | Page d’accueil pour le Cameroun, en français | Visiteurs au Cameroun | /cm | ✔ | 1 | UM-003 §3 |
+| Ressources et bootcamps | Annuaire de services, avec les numéros d’urgence de chaque pays | Tout le monde | /resources, /bootcamps, /cm/ressources | ✔ | 2 | UM-003 §11 |
+| Calculateur d'impôts et de salaire | Estime le salaire et l’impôt | Tout le monde | /tax-calculator | ✔ | 2 | Page Toutes les applications |
+| Zebron Kids | Jeux éducatifs, sans compte | Enfants | /kids, /cm/jeux | ✔ | 2 | Article « Zebron Kids » |
+| Blog | Actualités et guides, avec commentaires | Tout le monde | /blog | ✔ | 2 | UM-003 §10 |
+| Avis de la page d’accueil | Les gens notent Zebron, l’équipe approuve | Personnes connectées | Page d’accueil | ✔ | 2 | UM-002 §10 |
+| Dons | Dons ponctuels par carte | Tout le monde | /donate | ✔ | 2 | Article « Outside services Zebron depends on » |
+
+## Emplois, recrutement et employés
+
+| Fonctionnalité | Ce que c’est | Qui | Où | État | Module | En savoir plus |
+| --- | --- | --- | --- | --- | --- | --- |
+| Offres d’emploi et alertes | Chercher, enregistrer, alertes quotidiennes | Tout le monde (compte pour enregistrer) | /jobs, /jobs/my | ✔ | 3 | UM-003 §7 |
+| Pages entreprise | Page publique d’une organisation, à suivre | Tout le monde | /companies | ✔ | 3 | UM-003 §7 |
+| Offres de l’entreprise | L’organisation publie ses offres | Propriétaires, administrateurs | Page entreprise → Gérer la page | ✔ | 3 | UM-001 §7 |
+| Postuler sur Zebron | CV et lettre envoyés sur Zebron | Candidats | Offre → Postuler | ✔ | 4 | UM-003 §7 |
+| Mes candidatures | Statut simple et entretiens | Candidats | /jobs/applications | ✔ | 4 | UM-003 §7 |
+| Candidatures et entretiens | Examen, notes, invitations | Gestionnaires et au-dessus | Gérer les offres → Candidatures | ✔ | 4 | UM-001 §7 |
+| Lettres d’offre | Lettre d’après un modèle, envoyée par l’employeur | Propriétaires et administrateurs rédigent ; gestionnaires lisent | Candidature au statut Offre d’emploi ou Embauché | ✔ | 4 | UM-001 §7 |
+| Employés | Fiches, documents, liste d’intégration | Gestionnaires et au-dessus | Gérer les offres → Employés | ✔ | 5 | UM-001 §7 |
+| Mon emploi | Son contrat et sa liste | Employés | /jobs/employment | ✔ | 5 | UM-003 §7 |
+
+## Apprentissage
+
+| Fonctionnalité | Ce que c’est | Qui | Où | État | Module | En savoir plus |
+| --- | --- | --- | --- | --- | --- | --- |
+| Cours, programmes, certificats | Leçons, contrôles rapides, examens finaux | Tout le monde (compte pour la progression) | /courses, /verify | ✔ | 6 | UM-003 §8 |
+| Certifications | Cours dans l’ordre, puis un examen | Apprenants | Cours → Certifications | ✔ | 6 | UM-003 §8 |
+| Parcours de carrière | D’un métier à un plan d’apprentissage | Apprenants | Cours → Mon apprentissage | ✔ | 6 | Article « Career paths » |
+| Coding Lab | Écrire et exécuter du code dans le navigateur | Apprenants | Cours → Coding Lab | ✔ | 6 | Article « Zebron Coding Lab » |
+| Mes documents | Lecteur privé pour PDF, EPUB, Word, avec quiz | Personnes connectées | /courses/documents | ✔ | 6 | UM-003 §8 |
+| Test Center | Quiz d’entraînement et examens notés | Apprenants ; le personnel gère | /test-center/quizzes | ✔ | 7 | UM-003 §8 |
+| Groupes de formation | Promotions, devoirs, rapports | Organisations | Tableau de bord de l’organisation | ✔ | 8 | UM-001 §12 |
+| Classe virtuelle | Séances en direct, présences, sondages | Organisations | Cours → Séances en direct | ✔ | 8 | Article « Virtual Classroom » |
+
+## RondConnect, Marché et Services
+
+| Fonctionnalité | Ce que c’est | Qui | Où | État | Module | En savoir plus |
+| --- | --- | --- | --- | --- | --- | --- |
+| RondConnect | La communauté publique : publications, sujets, sondages | Personnes connectées | /community | ✔ | 9 | UM-003 §9 |
+| Messages et appels | Discussion privée, voix et vidéo | Personnes connectées | /community/chat | ✔ | 9 | UM-003 §9 |
+| Personnes et relations | Profils professionnels, réseau, recommandations | Personnes connectées | /community/people, /community/network | ✔ | 9 | UM-003 §9 |
+| Communautés et groupes | Espaces officiels, et cercles créés par les membres | Personnes connectées | /community/groups | ✔ | 9 | UM-003 §9 |
+| Récompenses | Campagne de points au Cameroun, seulement quand elle est ouverte | Membres au Cameroun | /rewards | ✔ | 9 | UM-003 §9 |
+| Marché | Des membres vendent des biens ; aucun paiement sur Zebron | Vendeurs de 18 ans et plus | /market | ✔ | 10 | UM-003 §7 |
+| Services | Des membres proposent des services ; aucun paiement sur Zebron | Vendeurs de 15 ans et plus au Cameroun, 18 ailleurs | /services | ✔ | 10 | UM-003 §7 |
+
+## Pour les organisations
+
+| Fonctionnalité | Ce que c’est | Qui | Où | État | Module | En savoir plus |
+| --- | --- | --- | --- | --- | --- | --- |
+| Demande et intégration | Une organisation rejoint Zebron | Demandeur, puis propriétaire | /organizations/apply | ✔ | 11 | [SOP-001](../ZEB-OPS-SOP-001-organization-onboarding.md) |
+| Portail partenaire, Administration | Tableau de bord, personnes, rôles, apparence | Membres ; gestionnaires et au-dessus | /partner | ✔ | 11 | UM-001 §5 à §7 |
+| Contrat et facturation | Applications, demandes, contrat (pas encore de prix) | Gestionnaires et au-dessus | Carte du tableau de bord | ✔ | 11 | UM-001 §8 |
+| Bannières, tableaux de bord, messagerie | Outils pour faire vivre l’organisation | Gestionnaires et au-dessus | Cartes du tableau de bord | ✔ | 11 | UM-001 §9 à §11 |
+| Journal d’audit | Qui a changé quoi | Administrateurs, propriétaires | Carte du tableau de bord | ✔ | 11 | UM-001 §14 |
+| Centre de connaissances | Articles d’aide de Zebron et de l’organisation | Les membres lisent ; le personnel écrit | Carte du tableau de bord | ✔ | 11 | UM-001 §12 |
+| Opérations commerciales | Transactions, conformité, documents | Gestionnaires et au-dessus | Carte du tableau de bord | ✔ | 11 | Article « Business Operations » |
+| Rendez-vous | Réservation en ligne pour petites entreprises | Clients sans compte ; personnel | /book/{adresse} | ✔ | 12 | Article « Appointments » |
+| Zebron POS | Caisse pour magasins, vend hors ligne | Personnel et au-dessus | Son propre site | ✔ voir note | 13 | Manuel POS |
+
+> **Zebron POS :** son site réel a ouvert le 5 décembre 2026
+> ([RN-004](../../01-platform/release-notes/ZEB-PLT-RN-004-2026-12-05.md)) ; aucune
+> organisation de zebron.org ne l’avait à cette date. Formez-vous uniquement sur la
+> caisse de staging, et demandez au propriétaire de Zebron avant de la proposer à un
+> client.
+
+## Aide, et outils de l’équipe Zebron
+
+Tout ce qui est sous /admin demande le rôle **Platform Administrator**.
+
+| Fonctionnalité | Ce que c’est | Qui | Où | État | Module | En savoir plus |
+| --- | --- | --- | --- | --- | --- | --- |
+| Demander de l’aide | Assistant qui répond à partir des articles d’aide | Tout le monde | En bas à droite des pages | ✔ | 14 | UM-003 §13 |
+| Demandes d’assistance | Demandes à une organisation ou à Zebron | Tout le monde | /support | ✔ | 14 | UM-003 §13 |
+| File d’assistance, boîtes mail | Là où Zebron répond | Administrateurs de la plateforme | /admin/support, /admin/contact | ✔ | 14 | UM-002 §6, §7 |
+| Utilisateurs, organisations, demandes | Comptes, approbations, suspensions | Administrateurs de la plateforme | /admin/users, /admin/organizations | ✔ | 15 | UM-002 §6 |
+| Modération | Signalements : publications, groupes, services, articles | Administrateurs de la plateforme | Cartes RondConnect, Groups, Services, Market | ✔ | 15 | UM-002 §11 |
+| Control Center, profils de pays | État, interrupteurs, sécurité, numéros d’urgence | Administrateurs de la plateforme | /admin/configuration | ✔ | 15 | UM-002 §4, §5 |
+| Ressources, emplois, contenu | Fiches, offres, blog, articles, page d’accueil | Administrateurs de la plateforme | Tableau de bord Admin | ✔ | 15 | UM-002 §8, §9, §12 |
+| Partenariats | Modèles d’accords et suivi | Administrateurs de la plateforme | /admin/business | ✔ | 15 | UM-002 §18 |
+| Activité d’apprentissage | Données des apprenants en direct | Administrateurs de la plateforme | /admin/learning-activity | ✔ | 15 | UM-002 §16 |
+| Usage, coûts, sauvegardes | E-mails, IA, stockage ; sauvegarde hebdomadaire | Administrateurs de la plateforme | /admin/usage, /admin/backups | ✔ | 15 | UM-002 §14, §15 |
+| Management dashboard (tableau de bord de direction) | Visites, résultats, vitesse ; dates au choix, Comparer des périodes, Voir les enregistrements | Administrateurs de la plateforme | /admin/insights | ✔ | 16 | UM-002 §15 |
+
+## Pas construit ✖ : ne jamais le promettre
+
+| Non disponible | Que dire |
+| --- | --- |
+| Zebron Assets & Inventory (stocks et équipements) | Ce n’est qu’un projet. |
+| Abonnements, prix ou paiement par carte pour les organisations | Aucun prix n’est encore fixé. |
+| Paiement, livraison ou protection de l’acheteur au Marché et dans Services | Les personnes se paient en dehors de Zebron. |
+| « Mot de passe oublié » sur la page de connexion | L’assistance envoie un e-mail de réinitialisation ([TM-005](ZEB-OPS-TM-005-technical-support-track.fr.md) §6). |
+| Retirer une fonctionnalité aux seuls gestionnaires | C’est le rôle qui décide de ce qu’une personne peut faire. |
+| Paie, signature électronique, appels de groupe | Non disponible. |
+
+## Historique des révisions
+
+| Version | Date | Auteur | Modification |
+| --- | --- | --- | --- |
+| 0.1 | 2026-12-23 | Zebron platform team (written with Claude) | Première version |

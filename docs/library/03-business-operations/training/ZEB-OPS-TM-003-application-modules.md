@@ -1,0 +1,738 @@
+---
+id: ZEB-OPS-TM-003
+title: "Zebron staff training: Application modules"
+application: Business operations
+type: Training workbook
+version: 0.1
+status: Draft
+owner: Zebron platform team
+approved_by:
+approved_on:
+created: 2026-12-23
+last_reviewed: 2026-12-23
+next_review:
+classification: Internal
+language: en
+---
+
+# Zebron staff training: Application modules
+
+## How to use this workbook
+
+Sixteen modules, one per application. Each has the same parts:
+
+- **Goal:** what you can do at the end.
+- **Demonstrate:** what the trainer shows, in order.
+- **Exercise (staging):** what you do yourself.
+- **Check:** questions, then the answers. Answer aloud before reading them.
+- **Read more:** the manual section and the Knowledge Center articles.
+
+French: [ZEB-OPS-TM-003 (fr)](ZEB-OPS-TM-003-application-modules.fr.md). Which
+modules you need: [training plan](ZEB-OPS-TM-002-training-plan.md) §4.
+
+> **Staging only.** Do every exercise on
+> https://zebron--zebron-staging.us-east4.hosted.app, with invented names. Look
+> for the amber label **Staging: test data only**. Staging sends email only to
+> @zebron.org addresses, receives none, and posts nothing to Facebook.
+
+**Manuals:** [UM-001](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.md)
+organizations, [UM-002](../../01-platform/ZEB-PLT-UM-002-platform-admin-manual.md)
+platform administrators, [UM-003](../../01-platform/ZEB-PLT-UM-003-member-guide.md)
+members, [POS](../../02-applications/pos/ZEB-POS-UM-001-user-manual.md).
+
+**Demo organizations:** Douala Supermarket (owner, manager, cashier; POS and
+employees), Douala Beauty Salon (owner, staff; Appointments), Bright Future
+Academy (owner, teacher, student; learning). The trainer has the sign-ins.
+
+---
+
+## Module 1. Getting around, account and app
+
+**Goal:** guide someone to any page, and explain country, language, profile,
+notifications and the installed app.
+
+**Demonstrate**
+
+1. The home page: search box, the main cards, **Admin** button (only platform
+   administrators see it).
+2. The country and language button: choose **Cameroon**, then **Français**.
+   Country and language are separate choices.
+3. The ☰ menu, **All apps**, and the star that adds a favorite.
+4. The profile: photo, **Personal Info**, **Learning**, **Settings**
+   (Appearance, **Change password**).
+5. The bell, then the gear: **Turn on** phone notifications, **Send a test**.
+6. **Install the Zebron app**, then open it with the connection switched off.
+
+**Exercise (staging)**
+
+1. Create an account with an invented name.
+2. Add a photo, your city and a dark color mode.
+3. Switch to Cameroon and French, find the blog, then switch back.
+4. Install the app on your phone. Turn on airplane mode and note what still
+   works and what does not.
+
+**Check**
+
+1. A person chose French but the job board shows American jobs. Why?
+2. Where does phone notification work on an iPhone?
+3. The home page stays light in dark mode. Is this a fault?
+
+**Answers**
+
+1. The jobs follow the **country**, not the language. Change the country.
+2. Only in the installed app (Safari → Share → Add to Home Screen).
+3. No. The home page, Admin, booking and organization pages are always light.
+
+**Read more:** UM-003 §3, §4, §5, §12. Articles: "Choosing your country on
+Zebron", "Installing the Zebron app (and using it offline)", "Phone
+notifications and your WhatsApp number".
+
+---
+
+## Module 2. Resources, blog and public tools
+
+**Goal:** help someone find a service, and know what Zebron is responsible for.
+
+**Demonstrate**
+
+1. /resources: **Need help now?**, search, categories, country order.
+2. A resource page: **Verified by Zebron** with its date, **Before you go**,
+   **Report a problem**.
+3. The Tax & Pay Calculator, Zebron Kids, the blog, reviews on the home page.
+4. As an administrator: the **Reported problems** and **Due for review**
+   filters in Admin → Resources.
+
+**Exercise (staging)**
+
+1. As an administrator, add a fictional resource in Douala and publish it. Wait
+   up to 10 minutes for the public list.
+2. As a visitor, report a problem on it (wrong phone number).
+3. Correct the resource and press **Fixed**.
+
+**Check**
+
+1. Someone in danger writes to support. What comes first?
+2. A clinic listed on Zebron refused a visitor. Is Zebron the provider?
+3. Why is a resource you just corrected still old in the list?
+
+**Answers**
+
+1. The emergency numbers of their country, in your first line. Cameroon: police
+   117, SAMU 119, firefighters 118, gendarmerie 113. United States: 911, and 988
+   for a mental health crisis.
+2. No. Zebron lists services; the person contacts the provider. Ask them to use
+   **Report a problem** if the listing is wrong.
+3. Public lists take up to 10 minutes; the resource's own page changes at once.
+
+**Read more:** UM-003 §10, §11; UM-002 §10, §12. Articles: "Reporting a problem
+with a resource listing", "Zebron Kids: learning games for children".
+
+---
+
+## Module 3. Job board and company pages
+
+**Goal:** explain where jobs come from, how alerts work, and how a company gets
+its page.
+
+**Demonstrate**
+
+1. /jobs: search, filters, **Save**, a job page.
+2. My jobs: **New alert** (up to 5, one email a day).
+3. A job with **Apply** (employer's site) and one with **Apply Now** (on
+   Zebron).
+4. /companies: country menu, **Follow**, **Claim its page** on a job.
+5. As an administrator: Admin → Jobs → **Add job**, country and pay in FCFA.
+
+**Exercise (staging)**
+
+1. In Admin → Jobs, add the job "Test cashier – your first name" in Douala, pay
+   per month in FCFA, with **Take applications on Zebron** ticked. You need it in
+   module 4.
+2. As a visitor in Cameroon, find it (wait up to 5 minutes), save it, and create
+   an alert.
+
+**Check**
+
+1. When does a job close by itself?
+2. Who can post a job for an organization?
+3. An employer says "you copied our job, we want our page". What do you answer?
+
+**Answers**
+
+1. 5 days after its deadline, or 60 days after posting without a deadline.
+2. Its owners and administrators. Managers can review applications, not post.
+3. Open the job and choose **Claim its page**: it opens the organization
+   application. Zebron checks they represent the company, then approves.
+
+**Read more:** UM-003 §7; UM-001 §7; UM-002 §9. Articles: "Finding jobs, saving
+them and setting job alerts", "Company pages", "Post and manage your company's
+jobs".
+
+---
+
+## Module 4. Applications, interviews and offer letters
+
+**Goal:** follow a candidate from CV to offer, and know what each side sees.
+
+> **Offer letters** have been on zebron.org since 23 December 2026. Zebron never
+> sends the letter: the employer does.
+
+**Demonstrate**
+
+1. As a candidate: **Apply Now**, CV (PDF or Word, 5 MB at most), **Send
+   application**, then **My applications**.
+2. As the employer: **Applications**, CV, status, staff notes.
+3. **Schedule interview**: one email and one phone notification.
+4. Status **Offer** → **Offer letter** → **Save letter** → **Print or save as
+   PDF** → **Mark as sent**.
+5. The candidate's page again: a simple status, no notes, no letter.
+
+**Exercise (staging)**
+
+1. As a new candidate, apply to your job from module 3 with an invented CV.
+2. In Admin → Jobs → ⋮ → **Applications**, add a note, then schedule a video
+   interview.
+3. Set **Offer**, write the letter in French, save it, change the start date and
+   save again. Look at the revision number.
+4. Compare with what the candidate sees.
+
+**Check**
+
+1. Does the candidate get an email when the status changes?
+2. Who sends the offer letter?
+3. What does "Set the application to Offer first (ZPLT-OFR-003)" mean?
+4. Can a manager write the letter?
+
+**Answers**
+
+1. No, except for an interview (one email, and one more if it changes).
+   Cancelling an interview sends none: the employer tells the candidate.
+2. The employer. Zebron never emails the letter and never shows it to the
+   candidate.
+3. The application is at another status. Set it to Offer, then save the letter.
+4. No. Owners and administrators write it. A manager can open, print and mark it
+   as sent.
+
+**Read more:** UM-001 §7; UM-003 §7; UM-002 §9. Articles: "Applying for a job on
+Zebron (CV and cover letter)", "Offer letters".
+
+---
+
+## Module 5. Employees and My employment
+
+**Goal:** explain employee records, who sees which document, and why an employee
+sees nothing.
+
+**Demonstrate**
+
+1. **Create employee** on a Hired application; **Add employee** by hand.
+2. **Onboarding**: ticking a step; the template under **Onboarding checklist**.
+3. **Documents**: a contract, then a pay document. Compare the owner's and the
+   manager's view.
+4. **My employment** as the employee.
+
+**Exercise (staging)**
+
+1. As the owner of Douala Supermarket, add an invented employee whose email is
+   your staging account.
+2. Add a one-page PDF as **Contract**.
+3. Sign in as that employee: open /jobs/employment, view the contract, tick a
+   step marked **You do this**.
+4. As the owner, press **End employment**, then **Restore employment**.
+
+**Check**
+
+1. A manager cannot find an employee's ID card. Is it a fault?
+2. An employee sees **No employment recorded for you yet**. Give two causes.
+3. How long is a record kept?
+
+**Answers**
+
+1. No. Pay and ID documents are only for owners and administrators.
+2. The record's email is not the one they sign in with, or that email is not
+   verified. Their employer checks the record. (Or the employer made no record.)
+3. 5 years after the last day; then Zebron deletes it with its documents.
+
+**Read more:** UM-001 §7; UM-003 §7;
+[error catalogue](../../01-platform/ZEB-PLT-ERR-001-platform-error-catalogue.md)
+ZPLT-EMP. Articles: "Employee records", "My employment: your contract and
+onboarding checklist".
+
+---
+
+## Module 6. Courses and certifications
+
+**Goal:** help a learner start, continue, and get a certificate.
+
+**Demonstrate**
+
+1. Catalog, a program, **Start course**, a lesson, the **quick check**.
+2. **Complete and continue**, highlights, flashcards, the final exam.
+3. **Lire en français** / **Read in English** on a program in two languages.
+4. **My learning**: Continue, **Assigned to you**, certificates, **Removed
+   courses**. A certificate code at /verify.
+5. Certifications: courses in order, 75 % to pass, 3 attempts, then 7 days.
+6. My documents: upload a PDF, **Keep on this device**, **Quiz me on this part**.
+7. The Coding Lab: run one exercise.
+
+**Exercise (staging)**
+
+1. Start the Customer Service course 1 and complete one lesson.
+2. Open the same course in French. Compare the progress.
+3. Upload a PDF to My documents, highlight a sentence, keep it on the device.
+
+**Check**
+
+1. "I finished the course but I have no certificate." What do you check?
+2. **Complete and continue** stays grey. Why?
+3. A learner removed a course by mistake. Is the progress lost?
+
+**Answers**
+
+1. Does the course have a final exam, and did they pass it? Only a passed final
+   exam gives a certificate.
+2. A quick check question in the lesson is not right yet.
+3. No. **Removed courses** on My learning → **Put back**.
+
+**Read more:** UM-003 §8. Articles: "Taking a course", "Certifications: ordered
+courses, an exam and a credential", "Reading your own documents in Zebron (My
+documents)".
+
+---
+
+## Module 7. Test Center
+
+**Goal:** separate practice from exams, and learners from managers.
+
+**Demonstrate**
+
+1. As a learner: choose a quiz, topics, **Practice**, then **Exam**.
+2. As the teacher of Bright Future Academy: write a question with an
+   explanation.
+3. As a manager: **Structure** (Program → Quiz → Topic → Question), publish,
+   link a Zebron quiz, **Learners**.
+
+**Exercise (staging)**
+
+1. In Bright Future Academy, create a program, a quiz, a topic and three
+   questions. Publish them.
+2. As the student, practise the quiz, then take it as an exam.
+3. As the owner, find the student's result.
+
+**Check**
+
+1. A member is sent back to the dashboard from the Test Center. Why?
+2. What does **Exam only** do?
+3. Why can a quiz not be deleted?
+
+**Answers**
+
+1. They opened the management side (gear), which needs staff or above. Members
+   use the **arrow**.
+2. Learners cannot practise it. They take it only as an exam, marked by Zebron,
+   without seeing the right answers.
+3. A course uses it as its final exam. Choose another exam in the course first.
+
+**Read more:** UM-003 §8; UM-001 §12; UM-002 §16. Articles: "Managing Test Center
+programs, quizzes, topics and questions", "Taking quizzes and practice tests".
+
+---
+
+## Module 8. Training groups and Virtual Classroom
+
+**Goal:** help an organization run a cohort and a live session.
+
+**Demonstrate**
+
+1. **New group**: dates, capacity, leads and instructors.
+2. **Add members**, **Assign a course**, **New assignment**.
+3. As a learner: **Hand in**. As staff: **Needs revision**, **Mark complete**.
+4. **Enrollment** → **Application** and **Copy join link**.
+5. **Schedule session** with a Jitsi link; **Join** 15 minutes before.
+
+**Exercise (staging)**
+
+1. In Bright Future Academy, create a group with the student and one assignment.
+2. Hand in as the student and review as the teacher.
+3. Schedule a live session starting in 10 minutes and register the student.
+
+**Check**
+
+1. "I cannot add anyone to the group." Give three causes.
+2. What happens after the end date?
+3. Does Zebron host the video?
+
+**Answers**
+
+1. The group is full (**Capacity**), it is cancelled or completed (locked), or
+   the person is not an active member of the organization.
+2. The group is **Completed** and locked the next day, archived after 30 days.
+   Nothing is deleted; an owner or administrator can **Reopen** it.
+3. No. The session runs in Jitsi, Google Meet, Zoom or Teams.
+
+**Read more:** UM-001 §12. Articles: "Training Groups: cohorts, leads and
+rosters", "Virtual Classroom: live sessions with an instructor".
+
+---
+
+## Module 9. RondConnect
+
+**Goal:** explain posts, messages, calls, groups and the network, and react
+correctly to a report.
+
+**Demonstrate**
+
+1. **For you** and **Latest**, the **Posts from** country, creating a post with
+   an edited photo.
+2. A profile: **Connect**, **Message**, recommendations.
+3. Messages: a chat, **Translate**, **Block**, **Message settings**, a call.
+4. A private group and its invite link; reporting a post.
+5. As an administrator: **Reports** → **Hide**, **Remove**, **Dismiss**, then
+   **Restore**.
+6. **Rewards**: what the page says when no campaign is open.
+
+**Exercise (staging)**, in pairs
+
+1. Publish a post, comment, connect, and send a message to your partner.
+2. Call your partner. Block them, try again, then unblock.
+3. Create a private group and invite your partner.
+4. Report your partner's test post. As administrator, hide and restore it.
+
+**Check**
+
+1. "I cannot write to this person." What may you say?
+2. A call stays on **Connecting…** and ends. Why?
+3. Can a private group become public?
+4. A member asks who reported their post. What do you answer?
+
+**Answers**
+
+1. "The person's message settings do not allow it, or messages are not possible
+   between you." Never confirm that someone blocked them.
+2. One of the two networks does not allow direct calls (work or school Wi-Fi,
+   some mobile networks). Try another network.
+3. No. The choice is made at creation.
+4. Nothing. Zebron never says who reported.
+
+**Read more:** UM-003 §9; UM-002 §11;
+[Community Standards](../../02-applications/rondconnect/ZEB-RCN-POL-001-community-standards.md).
+Articles: "RondConnect and your organization's community", "Voice and video
+calls in Messages", "RondConnect groups: create, join and invite".
+
+---
+
+## Module 10. Market and Services
+
+**Goal:** help buyers and sellers, and prevent fraud.
+
+**Demonstrate**
+
+1. Market: city, search, filters, **Is this still available?**, **Make an
+   offer**, **Report this item**.
+2. **Sell**: age, prohibited items, photos, **Publish**, **Renew**.
+3. Services: **Offer a service**, **Pause**, **Report this service**.
+4. As an administrator: Admin → Market and Admin → Services.
+
+**Exercise (staging)**
+
+1. List an invented used phone in Douala with one photo of an object you own.
+2. As a second account, ask if it is available and make an offer.
+3. Mark it as sold. Look at the chat on both sides.
+4. Report a test item, then **Restore** it as administrator.
+
+**Check**
+
+1. "I paid by Mobile Money and the seller disappeared. Refund me."
+2. How long does an item stay listed?
+3. When is an item hidden by itself?
+
+**Answers**
+
+1. Zebron takes no payment, so it cannot refund. Ask for the item's address,
+   have them report the item, tell them to contact their operator and the police
+   quickly, and pass the case on for moderation.
+2. 30 days. **Renew** appears in the last 7 days and after it expires.
+3. On its third open report, or at once on a report about a young person's
+   safety.
+
+**Read more:** UM-003 §7; UM-002 §11. Articles: "Market: buy and sell items near
+you", "Services: find a freelancer or offer your services".
+
+---
+
+## Module 11. Running an organization
+
+**Goal:** take an organization from application to daily use, and know which role
+does what.
+
+**Demonstrate**
+
+1. The application: **Submitted → Under Review → Approved → Provisioning →
+   Onboarding → Active**, and **View application status**.
+2. The dashboard as member, staff, manager and owner: compare the cards.
+3. **Invite member**, the **Role** menu, **Deactivate**.
+4. **Contract & Billing**: request an application, owner approval, Zebron's
+   approval in Admin → Partner Requests.
+5. A dashboard banner, a dashboard with a widget, the audit log.
+6. **Business Operations**: the business profile first.
+7. The appearance: color and logo.
+
+**Exercise (staging)**
+
+1. Apply for an invented organization. As an administrator, review and approve
+   it, then finish onboarding as its owner.
+2. Invite a colleague's staging account as **Staff**. Staging does not email
+   outside @zebron.org: use an @zebron.org address, or **Share invite on
+   WhatsApp** and send the link to yourself.
+3. Request one application as a manager, approve it as owner, then as Zebron.
+4. Find all these actions in the audit log.
+
+**Check**
+
+1. An administrator cannot change another administrator's role. Why?
+2. Who can terminate the contract, and what follows?
+3. A removed member still has access ten minutes later. Why?
+4. A company with jobs on Zebron is not in the Partner Portal. Why?
+
+**Answers**
+
+1. People manage only roles strictly below their own.
+2. Only the owner. 30 days' notice; everyone keeps access until the end; data is
+   kept 90 days for export.
+3. A page that was already open can keep the old access for up to one hour. For
+   an urgent removal, a platform administrator disables the account.
+4. Its page was made from a job. The portal lists only organizations that
+   applied and were approved.
+
+**Read more:** UM-001; [SOP-001](../ZEB-OPS-SOP-001-organization-onboarding.md).
+Articles: "Partner roles: what each role can do", "Inviting people and changing
+roles", "Contract & Billing and requests to Zebron", "Organization admin FAQ".
+
+---
+
+## Module 12. Appointments
+
+**Goal:** set up online booking and help a customer who booked without an
+account.
+
+**Demonstrate**
+
+1. **Online booking** settings: **Booking page**, **Hours**, **Staff**,
+   **Services**.
+2. The public page /book/{address}: service, person, time, details.
+3. The bookings list: **Confirm**, **Decline**, **Arrived**, **No-show**.
+4. The customer's private **Cancel or change** link.
+5. WhatsApp confirmations: Zebron writes the message, staff press Send.
+6. Admin → Online booking.
+
+**Exercise (staging)**
+
+1. In Douala Beauty Salon, add a 45-minute service offered by one person.
+2. Book it as a customer. Confirm it as staff.
+3. Close the salon on one date and check that no time is offered.
+
+**Check**
+
+1. "No time is offered." What do you check?
+2. A customer lost the cancel link. Who helps?
+3. A staff member sees no booking. Why?
+
+**Answers**
+
+1. The person's hours, the opening hours and closed dates, the minimum notice,
+   how far ahead booking is allowed, and that someone offers the service.
+2. The business: it can cancel the booking. The customer contacts it directly.
+3. Their **Zebron sign-in email** is missing in Settings → Staff.
+
+**Read more:** article "Appointments: online booking for small businesses".
+
+---
+
+## Module 13. Zebron POS
+
+**Goal:** sell, close the day, and protect unsent sales.
+
+> **Train on the staging till only:** https://zebron-pos-staging.web.app. Ask the
+> Zebron owner before offering the POS to a customer (feature map, POS note).
+
+**Demonstrate**
+
+1. Sign in as the cashier; choose the store.
+2. A sale by scan, by name, and by weight; cash, then MTN MoMo with the SMS
+   reference.
+3. Sell with the connection off; the counter in the top bar; the connection back
+   on.
+4. As manager: products, mobile money check, journal, **Close the day**.
+
+**Exercise (staging)**
+
+1. As the cashier of Douala Supermarket, make three sales: cash, Orange Money,
+   split payment.
+2. Go offline, sell one item, open **Unsent sales**, go back online.
+3. As manager, verify the mobile money payment and close the day with 500 FCFA
+   missing and a note.
+
+**Check**
+
+1. Does Zebron confirm a MoMo payment?
+2. A cashier wants to clear the browser because a sale is red. What do you say?
+3. Can a day close be corrected?
+
+**Answers**
+
+1. No. It records the reference. The cashier checks the customer's SMS, and the
+   manager compares with the operator's statement.
+2. **Stop: do not clear anything.** Unsent sales are stored on that till. The
+   manager signs in and presses **Check and send now**; if it fails, **Export**,
+   keep the file and escalate as urgent.
+3. No, never. The note explains the difference.
+
+**Read more:** POS manual §4 to §14. Articles: "Zebron POS: the till for your
+shop", "Zebron POS: closing the day (cash count and Z report)".
+
+---
+
+## Module 14. Help, tickets and mailboxes
+
+**Goal:** know the ways to get help and who answers each one.
+
+**Demonstrate**
+
+1. **Ask for help**: a question, its sources, **Open a support ticket**.
+2. /support: category, urgency, **Who should help?**
+3. As an organization manager: **Requests from members**, internal note, **Send
+   to Zebron Support**.
+4. As an administrator: Admin → Support, **Needs a reply**, **Assign to me**,
+   internal note, **Resolved**.
+5. Admin → Contact Mailbox: General, Support, Billing, Partnerships.
+
+**Exercise (staging)**
+
+1. As the student of Bright Future Academy, open a ticket to your organization.
+2. As its owner, pass it to Zebron with a note.
+3. As an administrator, assign it, add an internal note, reply, set **Waiting on
+   requester**.
+4. Reply as the student, then resolve it.
+
+**Check**
+
+1. A member asks for a later assignment date. Who decides?
+2. Who sees an internal note?
+3. What happens to a resolved ticket?
+
+**Answers**
+
+1. Their organization, not Zebron.
+2. The team that wrote it, never the requester. Still write it as if the person
+   could read it.
+3. It closes after 7 days. A reply reopens it.
+
+**Read more:** UM-003 §13; UM-002 §6, §7. Articles: "Getting help: support
+tickets", "Using the help assistant (Ask for help)", "Working the Zebron
+mailboxes". Tech support continues with
+[TM-005](ZEB-OPS-TM-005-technical-support-track.md).
+
+---
+
+## Module 15. Platform administration
+
+**Goal:** find each admin tool, know the daily routine, and know what not to
+touch.
+
+**Demonstrate**
+
+1. The admin dashboard: search, stars, **Read more**.
+2. Control Center → **Overview**: what waits, what is wrong; the status badge.
+3. Admin → Users: find an account, **Reset Password**, roles.
+4. Admin → Organizations: status, applications, **Suspend** and its reason.
+5. The moderation pages, Reviews, Reported problems.
+6. Usage and costs, Backups, Learning activity, Partnerships.
+7. Country profiles: emergency numbers come from here.
+
+**Exercise (staging)**
+
+1. Do the daily routine of UM-002 §3 and write what you found.
+2. Suspend the application of an organization you created in module 11, look at
+   it as its member, then **Resume** it.
+3. Find your own actions in the Audit Trail.
+
+**Check**
+
+1. The badge is orange. What next?
+2. Does maintenance mode stop visitors?
+3. Who may send a generated partnership agreement?
+
+**Answers**
+
+1. Open **Operational Monitoring** and read the health checks. If users are
+   affected, follow the incident procedure
+   ([SOP-002](../ZEB-OPS-SOP-002-incident-management.md)).
+2. No, not yet. To stop an application, set it to **Maintenance** or **Off** in
+   the Applications tab, with the owner's agreement.
+3. Nobody, until the lawyers and the owner have approved its template.
+
+**Read more:** UM-002. Articles: "Daily tasks for Zebron platform
+administrators", "Using the Control Center".
+
+---
+
+## Module 16. Management dashboard
+
+**Goal:** read Zebron's results correctly and answer "how are we doing?".
+
+> **Custom dates…**, **Compare periods**, **View records** and the periods 1 day, 6
+> and 12 months have been on zebron.org since 23 December 2026. A dashboard arranged
+> before that needs **Customize → Add widget** to show **Compare periods**.
+
+**Demonstrate** (Admin → Management dashboard)
+
+1. The **period** dropdown: **1 day (today)** to **12 months**.
+2. **Custom dates…**: a start, an end, **Apply** (at most 366 days, no future
+   date). Days are UTC days.
+3. The **country** dropdown. Among outcomes, only sign-ups follow it.
+4. A big number: change against the previous period and against last year.
+5. **Compare periods**: **Customize** → **⋮** → **Settings** → choose the number
+   and 2 or 3 years, quarters or months of the same kind → **Save**.
+6. **View records** under sign-ups: the records, 25 at a time, **Show more**.
+   Then **View days** under visits: no names, because visits are anonymous.
+7. **⋮ (Dashboard options)** → **New dashboard**, **Set as default**, **Reset to
+   default**.
+
+**Exercise (staging)**
+
+1. Show the last 7 days for Cameroon. Note visits and sign-ups.
+2. Use custom dates from 22 December 2026 to today.
+3. Compare sign-ups of this month, last month and the same month last year.
+4. Open the records behind sign-ups and find the test account of module 1.
+5. Create a dashboard with three widgets and save it.
+
+**Check**
+
+1. Visits in 2025 show **No data**. Is it a fault?
+2. A manager asks for the names of yesterday's visitors.
+3. "300 unique visitors" means 300 people?
+4. A widget says **Choose 2 or 3 different periods of the same kind…**. Why?
+5. The page shows **ZPLT-INS-001**. What do you do?
+
+**Answers**
+
+1. No. Counting visits began on 22 December 2026. Sign-ups, applications and
+   enrolments go back as far as the records.
+2. Impossible: Zebron does not record who visited. Records exist only for actions
+   such as a sign-up or an application.
+3. No, 300 devices (an estimate). One person on two devices counts twice.
+4. A year was compared with a month or quarter, or the same period was chosen
+   twice.
+5. Wait a minute, press **Refresh**, then sign out and in. If it stays, escalate
+   to a developer with the time, period and country. Visitors are not affected.
+
+**Read more:** UM-002 §15. Articles: "Management dashboard: visitors, interest,
+outcomes and speed", "How Zebron counts visits (privacy)".
+
+---
+
+## Revision history
+
+| Version | Date | Author | Change |
+| --- | --- | --- | --- |
+| 0.1 | 2026-12-23 | Zebron platform team (written with Claude) | First draft |

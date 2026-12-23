@@ -1,0 +1,143 @@
+---
+id: ZEB-OPS-TM-001
+title: "Zebron staff training: Feature map"
+application: Business operations
+type: Training workbook
+version: 0.1
+status: Draft
+owner: Zebron platform team
+approved_by:
+approved_on:
+created: 2026-12-23
+last_reviewed: 2026-12-23
+next_review:
+classification: Internal
+language: en
+---
+
+# Zebron staff training: Feature map
+
+Every Zebron feature on one page: what it is, who uses it, where it is. Use it
+to find your way, not to learn a feature: **Read more** names the full manual,
+and **Module** the training module in
+[ZEB-OPS-TM-003](ZEB-OPS-TM-003-application-modules.md). French:
+[ZEB-OPS-TM-001 (fr)](ZEB-OPS-TM-001-feature-map.fr.md).
+
+**Manuals:** [UM-001](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.md)
+organization manual · [UM-002](../../01-platform/ZEB-PLT-UM-002-platform-admin-manual.md)
+platform administrator manual · [UM-003](../../01-platform/ZEB-PLT-UM-003-member-guide.md)
+member guide · [POS](../../02-applications/pos/ZEB-POS-UM-001-user-manual.md) till manual.
+
+**Status on 23 December 2026:** ✔ on zebron.org · **S** only on staging, do not
+promise it to customers (nothing today) · ✖ not built. Status changes with each
+release: check the newest release note in the [register](../../REGISTER.md). This
+map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026-12-23.md).
+
+## For everyone
+
+| Feature | What it is | Who | Where | Status | Module | Read more |
+| --- | --- | --- | --- | --- | --- | --- |
+| Search | One search for tools, resources, courses, posts and help articles | Everyone | Home page, /search | ✔ | 1 | UM-003 §4 |
+| Account and profile | Photo, details, password, dark mode, country, language | Signed-in people | /profile, top bar | ✔ | 1 | UM-003 §3, §5 |
+| Zebron app | Zebron installed on a phone or computer, opens offline | Everyone | ☰ → Install the Zebron app | ✔ | 1 | UM-003 §12 |
+| Notifications | One list under the bell, and phone notifications | Signed-in people | Bell, /notifications | ✔ | 1 | UM-003 §12 |
+| Zebron Cameroon | Home page for Cameroon, in French | Visitors in Cameroon | /cm | ✔ | 1 | UM-003 §3 |
+| Resources and bootcamps | Directory of services, with each country's emergency numbers | Everyone | /resources, /bootcamps, /cm/ressources | ✔ | 2 | UM-003 §11 |
+| Tax & Pay Calculator | Estimates pay and tax | Everyone | /tax-calculator | ✔ | 2 | All apps page |
+| Zebron Kids | Learning games, no account | Children | /kids, /cm/jeux | ✔ | 2 | Article "Zebron Kids" |
+| Blog | News and guides, with comments | Everyone | /blog | ✔ | 2 | UM-003 §10 |
+| Home page reviews | People rate Zebron, staff approve | Signed-in people | Home page | ✔ | 2 | UM-002 §10 |
+| Donations | One-time gifts by card | Everyone | /donate | ✔ | 2 | Article "Outside services Zebron depends on" |
+
+## Jobs, hiring and employees
+
+| Feature | What it is | Who | Where | Status | Module | Read more |
+| --- | --- | --- | --- | --- | --- | --- |
+| Job board and alerts | Search, save, daily alerts | Everyone (saving needs an account) | /jobs, /jobs/my | ✔ | 3 | UM-003 §7 |
+| Company pages | Public page of an organization, to follow | Everyone | /companies | ✔ | 3 | UM-003 §7 |
+| Company jobs | An organization posts its own jobs | Owners, administrators | Company page → Manage page | ✔ | 3 | UM-001 §7 |
+| Apply on Zebron | CV and cover letter sent on Zebron | Candidates | Job → Apply Now | ✔ | 4 | UM-003 §7 |
+| My applications | Simple status and interviews | Candidates | /jobs/applications | ✔ | 4 | UM-003 §7 |
+| Applications and interviews | Review, notes, interview invitations | Managers and above | Manage jobs → Applications | ✔ | 4 | UM-001 §7 |
+| Offer letters | Letter from a template, sent by the employer | Owners, administrators write; managers read | Application at Offer or Hired | ✔ | 4 | UM-001 §7 |
+| Employees | Records, documents, onboarding checklist | Managers and above | Manage jobs → Employees | ✔ | 5 | UM-001 §7 |
+| My employment | Own contract and checklist | Employees | /jobs/employment | ✔ | 5 | UM-003 §7 |
+
+## Learning
+
+| Feature | What it is | Who | Where | Status | Module | Read more |
+| --- | --- | --- | --- | --- | --- | --- |
+| Courses, programs, certificates | Lessons, quick checks, final exams | Everyone (progress needs an account) | /courses, /verify | ✔ | 6 | UM-003 §8 |
+| Certifications | Ordered courses, then an exam | Learners | Courses → Certifications | ✔ | 6 | UM-003 §8 |
+| Career paths | From a job to a learning plan | Learners | Courses → My learning | ✔ | 6 | Article "Career paths" |
+| Coding Lab | Write and run code in the browser | Learners | Courses → Coding Lab | ✔ | 6 | Article "Zebron Coding Lab" |
+| My documents | Private reader for PDF, EPUB, Word, with quizzes | Signed-in people | /courses/documents | ✔ | 6 | UM-003 §8 |
+| Test Center | Practice quizzes and graded exams | Learners; staff and above manage | /test-center/quizzes | ✔ | 7 | UM-003 §8 |
+| Training groups | Cohorts, assignments, reports | Organizations | Organization dashboard | ✔ | 8 | UM-001 §12 |
+| Virtual Classroom | Live sessions, attendance, live polls | Organizations | Courses → Live sessions | ✔ | 8 | Article "Virtual Classroom" |
+
+## RondConnect, Market and Services
+
+| Feature | What it is | Who | Where | Status | Module | Read more |
+| --- | --- | --- | --- | --- | --- | --- |
+| RondConnect | The public community: posts, topics, polls | Signed-in people | /community | ✔ | 9 | UM-003 §9 |
+| Messages and calls | Private chat, voice and video | Signed-in people | /community/chat | ✔ | 9 | UM-003 §9 |
+| People and connections | Professional profiles, network, recommendations | Signed-in people | /community/people, /community/network | ✔ | 9 | UM-003 §9 |
+| Communities and groups | Official hubs, and circles made by members | Signed-in people | /community/groups | ✔ | 9 | UM-003 §9 |
+| Rewards | Points campaign for Cameroon, only while one is open | Members in Cameroon | /rewards | ✔ | 9 | UM-003 §9 |
+| Market | Members sell goods; no payment on Zebron | Sellers 18+ | /market | ✔ | 10 | UM-003 §7 |
+| Services | Members offer services; no payment on Zebron | Sellers 15+ in Cameroon, 18+ elsewhere | /services | ✔ | 10 | UM-003 §7 |
+
+## For organizations
+
+| Feature | What it is | Who | Where | Status | Module | Read more |
+| --- | --- | --- | --- | --- | --- | --- |
+| Application and onboarding | An organization joins Zebron | Applicant, then owner | /organizations/apply | ✔ | 11 | [SOP-001](../ZEB-OPS-SOP-001-organization-onboarding.md) |
+| Partner Portal, Administration | Dashboard, people, roles, branding | Members; managers and above | /partner | ✔ | 11 | UM-001 §5 to §7 |
+| Contract & Billing | Applications, requests, agreement (no prices yet) | Managers and above | Dashboard card | ✔ | 11 | UM-001 §8 |
+| Banners, dashboards, mailbox | Tools to run the organization | Managers and above | Dashboard cards | ✔ | 11 | UM-001 §9 to §11 |
+| Audit log | Who changed what | Administrators, owners | Dashboard card | ✔ | 11 | UM-001 §14 |
+| Knowledge Center | Help articles of Zebron and the organization | Members read; staff write | Dashboard card | ✔ | 11 | UM-001 §12 |
+| Business Operations | Transactions, compliance, documents | Managers and above | Dashboard card | ✔ | 11 | Article "Business Operations" |
+| Appointments | Online booking for small businesses | Customers without an account; staff | /book/{address} | ✔ | 12 | Article "Appointments" |
+| Zebron POS | Till for shops, sells offline | Staff and above | Its own website | ✔ see note | 13 | POS manual |
+
+> **Zebron POS:** its live website opened on 5 December 2026
+> ([RN-004](../../01-platform/release-notes/ZEB-PLT-RN-004-2026-12-05.md)); no
+> organization on zebron.org had it at that date. Train only on the staging
+> till, and ask the Zebron owner before offering it to a customer.
+
+## Help, and tools for Zebron staff
+
+Everything under /admin needs the **Platform Administrator** role.
+
+| Feature | What it is | Who | Where | Status | Module | Read more |
+| --- | --- | --- | --- | --- | --- | --- |
+| Ask for help | Assistant that answers from the help articles | Everyone | Bottom right of pages | ✔ | 14 | UM-003 §13 |
+| Support tickets | Requests to an organization or to Zebron | Everyone | /support | ✔ | 14 | UM-003 §13 |
+| Support queue, mailboxes | Where Zebron answers | Platform administrators | /admin/support, /admin/contact | ✔ | 14 | UM-002 §6, §7 |
+| Users, organizations, requests | Accounts, approvals, suspensions | Platform administrators | /admin/users, /admin/organizations | ✔ | 15 | UM-002 §6 |
+| Moderation | Reports on posts, groups, services, items | Platform administrators | RondConnect, Groups, Services, Market cards | ✔ | 15 | UM-002 §11 |
+| Control Center, country profiles | Status, switches, security, emergency numbers | Platform administrators | /admin/configuration | ✔ | 15 | UM-002 §4, §5 |
+| Resources, jobs, content | Listings, jobs, blog, articles, home page look | Platform administrators | Admin dashboard | ✔ | 15 | UM-002 §8, §9, §12 |
+| Partnerships | Agreement templates and records | Platform administrators | /admin/business | ✔ | 15 | UM-002 §18 |
+| Learning activity | Live learner data | Platform administrators | /admin/learning-activity | ✔ | 15 | UM-002 §16 |
+| Usage, costs, backups | Emails, AI, storage; weekly backup | Platform administrators | /admin/usage, /admin/backups | ✔ | 15 | UM-002 §14, §15 |
+| Management dashboard | Visits, outcomes, speed; custom dates, Compare periods, View records | Platform administrators | /admin/insights | ✔ | 16 | UM-002 §15 |
+
+## Not built ✖: never promise these
+
+| Not available | What to say |
+| --- | --- |
+| Zebron Assets & Inventory | It is only a design. |
+| Subscriptions, prices or card payment for organizations | No prices are set up yet. |
+| Payment, delivery or buyer protection in Market and Services | People pay each other outside Zebron. |
+| Forgot password on the sign-in page | Support sends a reset email ([TM-005](ZEB-OPS-TM-005-technical-support-track.md) §6). |
+| Turning a feature off for managers only | The role decides what a person can do. |
+| Payroll, electronic signatures, group calls | Not available. |
+
+## Revision history
+
+| Version | Date | Author | Change |
+| --- | --- | --- | --- |
+| 0.1 | 2026-12-23 | Zebron platform team (written with Claude) | First draft |

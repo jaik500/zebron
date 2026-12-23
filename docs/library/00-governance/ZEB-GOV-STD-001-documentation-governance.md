@@ -3,7 +3,7 @@ id: ZEB-GOV-STD-001
 title: Zebron Documentation Governance Standard
 application: Platform
 type: Standard
-version: 1.2
+version: 1.3
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -85,7 +85,8 @@ docs/library/
 │   └── <application>/
 └── 03-business-operations/        onboarding, support, sales, subscriptions,
     │                              vendors, business continuity
-    └── partnerships/              agreement and outreach templates (AGR, COM)
+    ├── partnerships/              agreement and outreach templates (AGR, COM)
+    └── training/                  training kit for Zebron employees (TM)
 ```
 
 Existing documents outside the library (`docs/ZEBRON-CONTEXT.md`,
@@ -134,7 +135,8 @@ after a document is archived.
   `language`) and ends with its revision history.
 - **Languages:** Public documents for Cameroon (user, owner, cashier and
   training material) are written in **French and English**. Internal
-  documents are written in **English** only.
+  documents are written in **English** only, except the training kit for Zebron
+  employees (`03-business-operations/training/`), which is in both languages.
 - Dates are written `YYYY-MM-DD` in metadata and "5 December 2026" in text.
 
 ## 9. Writing rules
@@ -249,3 +251,4 @@ read in the repository and summarised into articles.
 | 1.0 | 2026-12-05 | Zebron platform team | First version, approved by the Zebron owner |
 | 1.1 | 2026-12-07 | Zebron platform team | Section 7: document types AGR (agreement templates) and COM (external communication templates), for the Partnerships library in `03-business-operations/partnerships/` |
 | 1.2 | 2026-12-22 | Zebron platform team (written with Claude) | Section 7: area code INV (Zebron Assets & Inventory), error IDs `ZINV-...`; section 6: folder `02-applications/assets-inventory/`. Awaiting the owner's approval with ZEB-INV-ARC-001 |
+| 1.3 | 2026-12-23 | Zebron platform team (written with Claude) | Sections 6 and 8: folder `03-business-operations/training/`, and the internal staff training kit in French and English. Awaiting the owner's approval with ZEB-OPS-TM-001 to 005 |

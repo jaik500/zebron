@@ -1,0 +1,798 @@
+---
+id: ZEB-OPS-TM-005
+title: "Formation des employés Zebron : Parcours assistance technique"
+application: Business operations
+type: Training workbook
+version: 0.1
+status: Draft
+owner: Zebron platform team
+approved_by:
+approved_on:
+created: 2026-12-23
+last_reviewed: 2026-12-23
+next_review:
+classification: Internal
+language: fr
+---
+
+# Formation des employés Zebron : Parcours assistance technique
+
+## 1. À qui s’adresse ce parcours
+
+Aux employés qui répondent aux demandes d’assistance de Zebron. Terminez d’abord les
+modules de [TM-003](ZEB-OPS-TM-003-application-modules.fr.md) : on n’explique pas ce
+qu’on n’a pas utilisé. Anglais :
+[ZEB-OPS-TM-005 (en)](ZEB-OPS-TM-005-technical-support-track.md).
+
+À la fin, vous savez trier une demande, trouver le bon article, lire un code d’erreur,
+régler les problèmes courants, transmettre les autres et protéger les données des
+personnes.
+
+## 2. Où arrivent les demandes
+
+| Endroit | Ce qui arrive | Comment répondre |
+| --- | --- | --- |
+| **Admin → Support** | Les demandes adressées à Zebron par des personnes, des visiteurs et des organisations | Répondre dans la demande. **Répondre sur WhatsApp** apparaît si la personne a enregistré un numéro |
+| **Admin → Contact Mailbox** | Les e-mails à contact@, support@, billing@ et partners@zebron.org, et le formulaire de contact | **Reply** : la réponse part de la boîte qui a reçu le message |
+| Les demandes internes d’une organisation | Ce qu’un membre a envoyé à son organisation | Pas à nous, tant que l’organisation n’a pas choisi **Transmettre à l’assistance Zebron** |
+
+Ordre de travail dans Admin → Support : **Urgent or high**, puis **Needs a reply**, puis
+**Unassigned**. Attribuez-vous la demande avant de répondre, pour que deux personnes
+n’écrivent pas au même client.
+
+> Zebron n’annonce aucun délai de réponse. N’en promettez jamais. Dites ce que vous
+> allez faire, et faites-le.
+
+## 3. Les cinq étapes de chaque demande
+
+1. **Sécurité.** Quelqu’un est-il en danger, de l’argent ou des données sont-ils
+   menacés, beaucoup de personnes sont-elles bloquées ? Allez tout de suite à la
+   section 8.
+2. **À qui est cette demande ?** À Zebron, à l’organisation, ou à une entreprise
+   extérieure (section 4).
+3. **Comprendre.** Avez-vous ce qu’il faut ? Sinon, demandez tout en une seule fois :
+   - l’adresse de la page et ce sur quoi la personne a appuyé ;
+   - le message exact et son **code d’erreur**, ou une capture d’écran ;
+   - la date et l’heure, et son pays ;
+   - l’appareil et le navigateur (ou l’application installée) ;
+   - l’e-mail du compte et le nom de l’organisation ;
+   - si cela arrive à une personne ou à plusieurs.
+4. **Chercher et essayer.** Cherchez dans les articles (section 5). Reproduisez le
+   problème sur **staging** avec un compte de démonstration, jamais avec le compte de
+   la personne.
+5. **Répondre et clore.** Répondez dans sa langue, avec des étapes numérotées. Mettez
+   le statut à jour.
+
+| Statut | Quand l’utiliser |
+| --- | --- |
+| **Open** (Ouvrir) | Personne n’a commencé |
+| **In progress** (En cours) | Vous, ou un développeur, y travaillez |
+| **Waiting on requester** (En attente du demandeur) | Vous avez posé une question |
+| **Resolved** (Résolue) | C’est réglé. Elle se ferme après 7 jours ; une réponse la rouvre |
+
+**Quelle urgence ?**
+
+| Priorité | Exemple |
+| --- | --- |
+| **Urgent** (Urgente) | Beaucoup de personnes bloquées, ventes ou données menacées, danger pour une personne |
+| **High** (Élevée) | Une organisation ne peut pas faire son travail principal ; tout **Problème de sécurité** (jamais en dessous d’élevée) |
+| **Normal** (Normale) | Une personne, une fonction, ou il existe un autre moyen |
+| **Low** (Faible) | Une question, une suggestion, un détail d’affichage |
+
+C’est la personne qui a choisi l’urgence. Corrigez-la si elle est fausse.
+
+## 4. Qui doit répondre ?
+
+| La demande concerne | Qui répond | Vous dites |
+| --- | --- | --- |
+| Le site Zebron, un compte, un bogue | L’assistance Zebron | Vous la traitez |
+| Une date limite, une note, un horaire, l’accès à une application de l’organisation, un rôle | Les gestionnaires de l’organisation | « C’est votre organisation qui décide. » Montrez **Aide et assistance → Votre organisation** |
+| Une offre sur un autre site | Cet employeur | « Postulez sur le site de l’employeur ; Zebron ne fait que l’afficher » |
+| Le résultat d’une candidature sur Zebron, l’heure d’un entretien, une proposition | L’employeur | « Seul l’employeur peut répondre. » |
+| Une clinique, une aide alimentaire ou un autre service affiché | Ce service | Donnez le contact de la page ; **Signaler un problème** si elle est fausse |
+| Un achat au Marché ou dans Services | L’acheteur et le vendeur | Zebron ne prend aucun paiement ; vérifiez s’il y a fraude (situation 19) |
+| De l’argent envoyé par MoMo ou Orange Money | L’opérateur | La personne appelle l’opérateur |
+
+Ne changez jamais les rôles, les dates ou le contenu d’une organisation parce qu’un
+membre le demande.
+
+## 5. Trouver le bon article
+
+1. Cherchez dans le **Centre de connaissances** avec les mots du **message affiché à
+   l’écran**, pas avec la description de la personne. Les articles sont en anglais :
+   cherchez avec les mots anglais.
+2. Rien ? Prenez le nom de la fonctionnalité dans la
+   [carte des fonctionnalités](ZEB-OPS-TM-001-feature-map.fr.md), qui indique la section
+   du manuel.
+3. Posez la question à **Demander de l’aide** comme le ferait la personne, et ouvrez
+   ses **sources**. Ne copiez jamais sa réponse sans lire la source : elle peut être
+   fausse.
+4. N’envoyez un article que si la personne a le droit de le lire. Un membre ne peut pas
+   ouvrir un article réservé aux administrateurs.
+5. Pour une personne francophone, écrivez les étapes en français, avec les noms de
+   boutons qu’elle voit en français (manuels en français :
+   [organisations](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.fr.md),
+   [membres](../../01-platform/ZEB-PLT-UM-003-member-guide.fr.md),
+   [POS](../../02-applications/pos/ZEB-POS-UM-001-user-manual.fr.md)).
+
+Aucun article ne contient la réponse que vous avez dû trouver ? Dites-le à la personne
+qui tient le Centre de connaissances. La prochaine demande sera plus facile.
+
+## 6. Les problèmes les plus fréquents
+
+**Compte et connexion**
+
+| Ce que dit la personne | Solution |
+| --- | --- |
+| « Unable to sign in. Please check your email and password. » (message en anglais) | Il s’affiche pour tout échec de connexion. Vérifiez dans l’ordre : l’orthographe de l’e-mail, comment le compte a été créé (Google ou mot de passe), la connexion internet. Puis envoyez une réinitialisation |
+| Mot de passe oublié | Il n’y a pas de lien sur la page de connexion. Admin → Users → le compte → **Reset Password** : un e-mail « Reset your Zebron password » part à l’adresse du compte. Regarder les indésirables |
+| L’e-mail de réinitialisation n’arrive pas | Est-ce le bon compte ? La limite d’e-mails du jour est-elle atteinte (Admin → Usage and costs) ? Ensuite, transmettez |
+| « An account with this email address already exists » | La personne a déjà un compte : se connecter, ou réinitialiser |
+| Changement d’adresse e-mail | D’abord la section 9 (vérifier l’identité), puis un administrateur de la plateforme la change dans Admin → Users. Cela change la connexion |
+
+**Organisation et rôles**
+
+| Ce que dit la personne | Solution |
+| --- | --- |
+| Le compte connecté ne correspond pas à l’adresse invitée | Se déconnecter, puis se connecter avec l’adresse invitée (**Utiliser un autre compte**) |
+| L’invitation n’est plus disponible | Expirée ou annulée : l’organisation en envoie une nouvelle |
+| « Je ne vois pas Administration » | Il faut être gestionnaire ou au-dessus. C’est l’organisation qui décide |
+| Un nouveau rôle ne marche pas | Se déconnecter et se reconnecter |
+| Un rôle retiré marche encore | Jusqu’à une heure sur les pages ouvertes. Urgent : transmettre pour désactiver le compte |
+| L’organisation est suspendue | Les propriétaires et administrateurs voient la raison. Un administrateur de la plateforme vérifie Admin → Organizations |
+
+**Apprentissage**
+
+| Ce que dit la personne | Solution |
+| --- | --- |
+| Pas de certificat | Seul un examen final réussi en donne un |
+| **Terminer et continuer** est gris | Une réponse du contrôle rapide n’est pas encore juste |
+| La progression n’a pas pu être enregistrée | Recharger la page. Si cela se répète, transmettre |
+| Une leçon est en anglais | La plupart des cours sont en anglais seulement ; les programmes en deux langues affichent **Lire en français** |
+
+**Emplois et recrutement**
+
+| Ce que dit la personne | Solution |
+| --- | --- |
+| Les offres d’un autre pays | Changer le pays en haut de la page |
+| « Ce fichier dépasse 5 Mo. » | Enregistrer un PDF plus petit |
+| « Vous avez déjà postulé à cette offre. » | Une candidature par offre. L’employeur a la première |
+| **Aucun emploi enregistré pour vous pour l’instant** | L’employeur vérifie l’e-mail de la fiche ; l’e-mail de la personne doit être vérifié |
+
+**L’application, le téléphone, la communauté**
+
+| Ce que dit la personne | Solution |
+| --- | --- |
+| Une page ancienne, un affichage étrange | Appuyer sur **Recharger** quand une nouvelle version est prête, ou actualiser |
+| Pas de notifications sur le téléphone | Les autoriser dans le navigateur ou le téléphone. iPhone : seulement dans l’application installée. Puis **Envoyer un test** |
+| De l’anglais alors que le français est choisi | Ce que les gens écrivent reste tel quel. L’espace d’administration est presque tout en anglais. Sinon, notez la page et signalez-la |
+| **En attente d’envoi** | Pas de connexion : cela partira tout seul. Ne pas se déconnecter avant, sinon c’est perdu |
+| Micro ou caméra refusés | Cadenas à côté de l’adresse → autoriser |
+
+## 7. Lire un code d’erreur
+
+`ZPLT-EMP-002` a trois parties :
+
+- **ZPLT** : l’application (`ZPLT` plateforme, `ZPOS` caisse).
+- **EMP** : le domaine.
+- **002** : le problème.
+
+| Code | Signification | Première action |
+| --- | --- | --- |
+| ZPLT-EMP-001 | L’envoi du fichier ne s’est pas terminé | Choisir de nouveau le fichier |
+| ZPLT-EMP-002 | Ni PDF ni image, ou plus de 10 Mo | Changer le format ou la taille |
+| ZPLT-EMP-003 | Documents ou liste non chargés | Recharger ; se déconnecter et se reconnecter |
+| ZPLT-EMP-004 | Document non enregistré | Seuls propriétaires et administrateurs ajoutent des documents ; réessayer |
+| ZPLT-EMP-005 | Fichier impossible à ouvrir | Recharger ; un gestionnaire n’ouvre pas la paie ni l’identité |
+| ZPLT-EMP-006 | Mon emploi non chargé | Recharger ; se déconnecter et se reconnecter |
+| ZPLT-OFR-001 | Un champ de la lettre d’offre manque ou est faux | Corriger le champ indiqué |
+| ZPLT-OFR-002 | Seuls propriétaires et administrateurs rédigent la lettre | Demander à l’un d’eux |
+| ZPLT-OFR-003 | Pas au statut Offre d’emploi, ou pas encore de lettre | Mettre **Offre d’emploi**, ou enregistrer d’abord la lettre |
+| ZPLT-OFR-004 | Lettre non chargée ou non enregistrée | Réessayer ; recharger |
+| ZPLT-INS-001 | Management dashboard indisponible | Attendre une minute, **Actualiser** |
+
+Le détail de chaque code :
+[catalogue des erreurs](../../01-platform/ZEB-PLT-ERR-001-platform-error-catalogue.md)
+(en anglais). Ses étapes de diagnostic sont pour les développeurs ; vous utilisez « What
+the person can do » (ce que la personne peut faire).
+
+Beaucoup de messages n’ont pas encore de code : cherchez alors avec les mots exacts. Si
+la première action échoue deux fois, transmettez avec le code.
+
+## 8. Transmettre : quoi, à qui, comment
+
+| Situation | À qui | Quand |
+| --- | --- | --- |
+| Personne en danger ; contenu sexuel avec un mineur ; menace crédible | **Propriétaire de Zebron** ; les numéros d’urgence à la personne | Tout de suite |
+| Données personnelles vues par la mauvaise personne ; mot de passe ou clé exposés | **Propriétaire de Zebron** | Tout de suite |
+| Zebron ou la caisse en panne ; connexion impossible pour beaucoup | **Responsable d’incident** (administrateur de la plateforme de service), qui prévient le propriétaire : [SOP-002](../ZEB-OPS-SOP-002-incident-management.md) | Tout de suite |
+| Caisse dont les ventes ne partent pas | **Développeur**, en urgence | Tout de suite |
+| Police, tribunal, avocat, journaliste | **Propriétaire de Zebron**. Ne répondez pas, n’envoyez aucune donnée | Le jour même |
+| Publication, groupe, article, service ou personne signalés | **Modérateur** (administrateur de la plateforme) : [SOP-002 Confiance et sécurité](../../01-platform/ZEB-PLT-SOP-002-trust-safety-and-moderation.md) | Critique : tout de suite ; sinon le jour même |
+| Prix, contrat, remboursement d’un don, partenariat | **Propriétaire de Zebron** | Jour ouvré suivant |
+| Suspendre, fermer ou supprimer un compte ou une organisation | **Administrateur de la plateforme** ; le propriétaire pour une organisation | Après la section 9 |
+| Un bogue que vous savez reproduire, ou première action échouée deux fois | **Développeur** | Le jour même |
+
+**Ce que contient une bonne transmission** (note interne sur la demande)
+
+```
+Quoi :      une phrase
+Qui :       une personne / une organisation / beaucoup
+Page :      l’adresse
+Étapes :    1. … 2. … 3. …
+Attendu :   …     Vu : message exact, code d’erreur
+Quand :     date, heure, pays
+Appareil :  téléphone ou ordinateur, navigateur ou application
+Essayé :    ce que vous avez fait, et le résultat ; reproduit sur staging : oui / non
+Demande :   numéro
+```
+
+Puis dites à la personne : « J’ai transmis à notre équipe technique. Je vous écrirai ici
+dès que j’ai des nouvelles. » Mettez **In progress**. Vous restez responsable de la
+réponse.
+
+## 9. Règles de confidentialité
+
+1. **Ne demandez jamais un mot de passe ni un code**, et n’en acceptez jamais. Si
+   quelqu’un en envoie un, dites-lui de le changer aussitôt et ne le répétez nulle part.
+2. **Vérifiez qui écrit** avant de modifier ou de révéler quoi que ce soit : la demande
+   doit venir de l’e-mail du compte ou d’une demande faite en étant connecté. Un numéro
+   de téléphone ou un nom ne prouve rien.
+3. **N’ouvrez que ce que la demande exige.** Pouvoir voir un CV, une pièce d’identité,
+   un document de paie ou un groupe privé n’est pas une raison de l’ouvrir.
+4. **Ne dites rien sur une autre personne :** ni si elle a un compte, ni qui a bloqué,
+   ni qui a signalé, ni qu’un membre est « séparé » (separated member), ni les notes
+   d’un employeur.
+5. **Les données d’une organisation lui appartiennent.** Ne donnez pas à une
+   organisation, ni à un membre, des informations sur une autre.
+6. **Gardez les données dans Zebron.** Aucune donnée client dans un WhatsApp ou un
+   e-mail personnel, ni dans un outil d’IA extérieur. **Répondre sur WhatsApp** sert à
+   répondre, pas à recevoir des documents.
+7. **Captures d’écran :** cachez noms, e-mails et numéros avant de les partager. La
+   formation n’utilise que des images de staging.
+8. **Notes internes :** des faits seulement. Écrivez comme si la personne pouvait les
+   lire.
+9. **Ne testez jamais avec un vrai compte** et ne vous connectez jamais à la place de
+   quelqu’un.
+10. **Supprimer un compte :** confirmez par écrit ce qui sera supprimé et que c’est
+    définitif. Si la personne est propriétaire d’une organisation, la propriété est
+    d’abord transférée.
+11. **Une fuite, même par votre erreur, se dit tout de suite** (section 8). La cacher
+    est la seule faute grave.
+
+## 10. Écrire la réponse
+
+- Première ligne : vous avez compris. Ensuite : la solution, ou la prochaine étape.
+- Des étapes numérotées, une action chacune, avec le nom exact des boutons.
+- Une question à la fois, sauf dans la première demande de détails.
+- Dites ce qui n’est pas possible, et ce que la personne peut faire à la place.
+- N’accusez jamais la personne, l’organisation ou un collègue. Ne promettez jamais une
+  date ni une fonctionnalité.
+
+**Modèle**
+
+> Bonjour {prénom},
+> {Ce que vous avez compris, en une phrase.}
+> 1. {Étape}
+> 2. {Étape}
+> Vous devez alors voir {résultat}. Sinon, répondez ici avec une capture d’écran.
+> {Votre prénom}, Assistance Zebron
+
+## 11. Questions sur le Management dashboard
+
+On peut vous demander des chiffres. Suivez d’abord le module 16.
+
+| Question | Où |
+| --- | --- |
+| Combien de visites aujourd’hui ? | Période → **1 jour (aujourd’hui)** ; une visite apparaît après environ 2 minutes. Les jours sont en UTC |
+| Entre deux dates ? | Période → **Dates au choix…** → **Appliquer** (366 jours au plus) |
+| Cette année est-elle meilleure que la précédente ? | Widget **Comparer des périodes** : **Personnaliser → ⋮ → Paramètres** |
+| Qui s’est inscrit ? | Inscriptions → **Voir les enregistrements** → **Afficher plus** |
+| Qui a visité ? | Personne ne peut le savoir : les visites sont anonymes. **Voir les jours** donne des nombres |
+| Pourquoi « — » ? | Rien à comparer, ou le comptage n’a pas pu se faire |
+| Zebron est-il lent ? | Widgets de vitesse : vert, orange, rouge |
+
+**Voir les enregistrements** montre des noms : ne les copiez ni dans un message ni dans
+une présentation.
+
+## 12. Mises en situation
+
+Cachez la réponse, décidez à voix haute (sécurité, qui répond, priorité, prochaine
+étape), puis comparez. Tous les noms sont inventés.
+
+### 1. Mot de passe oublié
+
+**Demande (visiteur) :** « Je n’arrive plus à entrer dans mon compte, j’ai oublié mon mot
+de passe. »
+
+**Tri :** Zebron, Compte et connexion, normale.
+
+**Réponse modèle :** « Bonjour Awa, je viens d’envoyer un e-mail intitulé *Reset your
+Zebron password* à l’adresse de votre compte. Ouvrez-le et choisissez un nouveau mot de
+passe. Si vous ne le voyez pas dans quelques minutes, regardez dans les indésirables. Ne
+nous envoyez jamais votre mot de passe. »
+
+**Vous faites :** vérifiez que l’e-mail de la demande est celui du compte, puis Admin →
+Users → **Reset Password**. L’e-mail ne part qu’à l’adresse du compte : c’est sans
+danger même si quelqu’un d’autre a demandé.
+
+### 2. « Je n’ai plus cette adresse e-mail »
+
+**Demande :** « Mon ancien e-mail est fermé. Mettez mon compte sur cette nouvelle
+adresse. »
+
+**Tri :** Zebron, Compte et connexion, élevée : c’est ainsi qu’on vole un compte.
+
+**Réponse modèle :** « Bonjour Paul, je peux vous aider, mais je dois d’abord être sûr
+que ce compte est à vous. Êtes-vous encore connecté sur un téléphone ou un ordinateur ?
+Si oui, ouvrez une demande depuis cet appareil (votre profil → Demandes d’assistance) et
+indiquez la nouvelle adresse. Nous n’avons jamais besoin de votre mot de passe. »
+
+**Vous faites :** ne changez rien sur la foi d’un e-mail. Avec une demande faite en étant
+connecté, transmettez à un administrateur de la plateforme. Sinon, demandez au
+propriétaire de Zebron comment vérifier.
+
+### 3. L’invitation est pour une autre adresse
+
+**Demande :** « J’ai cliqué sur l’invitation de mon école et on me dit que le compte
+connecté ne correspond pas. »
+
+**Tri :** Zebron peut expliquer ; normale.
+
+**Réponse modèle :** « Bonjour Brice, l’invitation a été envoyée à une autre adresse que
+celle de votre connexion. 1. Appuyez sur **Utiliser un autre compte**. 2. Connectez-vous
+avec l’adresse qui a reçu l’e-mail, ou créez un compte avec elle. 3. Appuyez sur
+**Accepter l’invitation**. Pour garder votre adresse actuelle, demandez à votre école
+d’inviter celle-là. »
+
+**Vous faites :** ne dites pas quelle adresse a été invitée ; la personne a l’e-mail.
+
+### 4. « Mettez-moi gestionnaire »
+
+**Demande :** « Je suis le nouveau responsable de mon entreprise, donnez-moi le rôle de
+gestionnaire. »
+
+**Tri :** à l’organisation. Normale.
+
+**Réponse modèle :** « Bonjour Carine, c’est votre organisation qui donne les rôles, pas
+Zebron. Demandez à un propriétaire ou un administrateur : il ouvre **Administration →
+Personnel et accès** et utilise le menu **Rôle** à côté de votre nom. C’est immédiat ;
+sinon, déconnectez-vous et reconnectez-vous. »
+
+**Vous faites :** ne changez jamais le rôle. Si la personne dit que plus personne ne peut
+le faire, transmettez à un administrateur de la plateforme, qui vérifie le dossier de
+l’organisation.
+
+### 5. Un employé renvoyé a encore accès
+
+**Demande (propriétaire, urgente) :** « J’ai retiré quelqu’un il y a une heure et il lit
+encore nos pages ! »
+
+**Tri :** Zebron, sécurité, urgente.
+
+**Réponse modèle :** « Bonjour, je m’en occupe tout de suite. Une page déjà ouverte peut
+garder l’ancien accès jusqu’à une heure. Nous demandons le blocage immédiat du compte.
+Confirmez ici l’e-mail de la personne, s’il vous plaît. »
+
+**Vous faites :** vérifiez que le demandeur est propriétaire ou administrateur et que la
+personne apparaît désactivée. Transmettez aussitôt à un administrateur de la plateforme
+pour désactiver le compte. Rappelez que cela bloque la personne sur tout Zebron :
+l’administrateur décide et rétablit ensuite.
+
+### 6. Organisation suspendue
+
+**Demande :** « Toute notre équipe voit que l’organisation est suspendue. Nous perdons de
+l’argent. »
+
+**Tri :** Zebron, urgente, mais ce n’est pas un bogue.
+
+**Réponse modèle :** « Bonjour Monsieur Talla, vos données sont en sécurité. La raison est
+affichée sur cette page pour vos propriétaires et administrateurs. Je transmets votre
+demande à la personne qui peut la revoir, et je vous écrirai ici. »
+
+**Vous faites :** lisez la raison dans Admin → Organizations. Ne réactivez pas, et ne
+dites pas la raison à un simple membre. Transmettez au propriétaire de Zebron.
+
+### 7. Demande d’organisation en attente
+
+**Demande :** « Nous avons fait la demande pour notre association la semaine dernière.
+Rien. »
+
+**Tri :** Zebron, suivi des organisations, normale.
+
+**Réponse modèle :** « Bonjour, ouvrez **Voir le statut de la demande** : l’étape en cours
+y est affichée. Si c’est un *brouillon*, choisissez **Envoyer la demande**. Si elle est
+*Envoyée* ou *En cours d’examen*, nous l’avons bien, et j’ai prévenu l’équipe. »
+
+**Vous faites :** regardez Admin → Organizations → Applications. Si elle reste sur
+Approved ou Provisioning, transmettez : l’installation s’est arrêtée et un administrateur
+de la plateforme utilise **Recover Provisioning**.
+
+### 8. Pas de certificat
+
+**Demande :** « Cours à 100 % et pas de certificat ! »
+
+**Tri :** Zebron, normale.
+
+**Réponse modèle :** « Bonjour Fatou, bravo d’avoir terminé les leçons. Le certificat
+vient après l’**examen final**. Ouvrez le cours, lancez l’examen final à la fin, et une
+fois réussi, le certificat est dans **Mon apprentissage**. »
+
+**Vous faites :** vérifiez d’abord que ce cours a un examen final. S’il n’en a pas,
+dites-le : il ne donne pas de certificat.
+
+### 9. Trois échecs à la certification
+
+**Demande :** « Je suis bloqué à l’examen. Donnez-moi encore un essai, s’il vous plaît. »
+
+**Tri :** Zebron, normale. La règle est la même pour tous.
+
+**Réponse modèle :** « Bonjour Éric, après 3 essais il faut attendre 7 jours, puis vous
+pouvez recommencer. Profitez-en : **Réviser avec les cartes mémoire**, sur la page de
+chaque cours, reprend les questions. Je ne peux pas raccourcir l’attente, mais je suis là
+si une leçon n’est pas claire. »
+
+**Vous faites :** aucune exception. Transmettez seulement si le compteur semble faux.
+
+### 10. Une date limite à déplacer
+
+**Demande (envoyée à Zebron) :** « J’étais malade, pouvez-vous repousser mon devoir à
+vendredi ? »
+
+**Tri :** à l’organisation. Normale.
+
+**Réponse modèle :** « Bonjour Nadège, j’espère que vous allez mieux. C’est votre
+organisme de formation qui fixe les dates. Écrivez-lui : **Aide et assistance → Ouvrir
+une demande → Votre organisation**. Le travail déjà fait reste enregistré. »
+
+**Vous faites :** passez en résolue. N’écrivez pas vous-même à l’enseignant.
+
+### 11. Les offres du mauvais pays
+
+**Demande :** « J’habite Yaoundé et je ne vois que des emplois en Amérique. »
+
+**Tri :** Zebron, normale.
+
+**Réponse modèle :** « Bonjour Serge, appuyez sur le bouton du pays et de la langue en haut
+de la page, ouvrez **Pays** et choisissez **Cameroun**. Sur un téléphone, il est dans
+**⋯** en bas. Vous verrez alors les offres du Cameroun. Rien ne vous convient
+aujourd’hui ? **Mes emplois → Nouvelle alerte** vous écrit quand une offre arrive. »
+
+**Vous faites :** passez en résolue.
+
+### 12. « Est-ce que je suis pris ? »
+
+**Demande :** « J’ai postulé il y a deux semaines sur Zebron. C’est toujours en cours
+d’examen. Qu’ont-ils décidé ? »
+
+**Tri :** à l’employeur. Normale.
+
+**Réponse modèle :** « Bonjour Rose, ce statut veut dire que l’employeur regarde votre
+candidature. Lui seul décide, et Zebron ne connaît pas le résultat avant vous. Suivez-la
+dans **Mes emplois → Mes candidatures**. Si vous êtes invitée à un entretien, vous
+recevrez un e-mail. »
+
+**Vous faites :** ne regardez et ne citez jamais les notes ni le statut détaillé de
+l’employeur. Pour un poste chez Zebron même, transmettez à l’équipe emplois.
+
+### 13. CV refusé
+
+**Demande :** « Impossible d’envoyer mon CV, on me demande un PDF ou un Word. Je l’ai pris
+en photo. »
+
+**Tri :** Zebron, élevée si la date limite est aujourd’hui.
+
+**Réponse modèle :** « Bonjour Ibrahim, le CV doit être un fichier PDF ou Word de 5 Mo au
+plus. Sur votre téléphone, ouvrez la photo, choisissez **Imprimer**, puis **Enregistrer en
+PDF**. Revenez à l’offre, appuyez sur **Choisir un fichier** et prenez le PDF. »
+
+**Vous faites :** n’acceptez pas le CV par e-mail pour l’envoyer à sa place.
+
+### 14. L’employée ne voit pas son contrat
+
+**Demande :** « Mon patron dit que mon contrat est sur Zebron. Je vois *Aucun emploi
+enregistré pour vous pour l’instant*. »
+
+**Tri :** d’abord l’employeur ; normale.
+
+**Réponse modèle :** « Bonjour Linda, votre fiche apparaît quand elle porte le même e-mail
+que votre connexion, et que cet e-mail est vérifié. Demandez à votre employeur quel e-mail
+figure sur votre fiche dans **Employés**, et de le corriger si besoin. Rechargez ensuite
+**Mon emploi**. »
+
+**Vous faites :** n’ouvrez pas les fiches de l’organisation pour vérifier, et ne dites pas
+si une fiche existe. Si l’e-mail est juste et vérifié, transmettez.
+
+### 15. Un gestionnaire ne voit pas une pièce d’identité
+
+**Demande :** « Bogue : je suis gestionnaire et la pièce d’identité de mon employé a
+disparu. »
+
+**Tri :** ce n’est pas un bogue. Normale.
+
+**Réponse modèle :** « Bonjour, rien n’a disparu. Les documents de paie et d’identité ne
+sont montrés qu’aux propriétaires et administrateurs, pour protéger les employés. Si vous
+en avez besoin, demandez à l’un d’eux dans votre organisation. »
+
+**Vous faites :** passez en résolue.
+
+### 16. Lettre d’offre, ZPLT-OFR-003
+
+**Demande (administrateur d’une organisation) :** « La lettre refuse de s’enregistrer : *Passez d’abord
+la candidature à Offre d’emploi (ZPLT-OFR-003)*. »
+
+**Tri :** Zebron explique ; normale.
+
+**Réponse modèle :** « Bonjour Marc, la candidature est à un autre statut. Passez-la à
+**Offre d’emploi**, puis appuyez encore sur **Enregistrer la lettre**. Rappel : Zebron
+n’envoie pas la lettre. Imprimez-la ou téléchargez-la, envoyez-la vous-même, puis
+**Marquer comme envoyée**. »
+
+**Vous faites :** passez en résolue. Si la personne est gestionnaire, le code est plutôt
+ZPLT-OFR-002 : seuls les propriétaires et administrateurs rédigent la lettre.
+
+### 17. Pas de notifications sur iPhone
+
+**Demande :** « Les notifications n’arrivent jamais sur mon iPhone. »
+
+**Tri :** Zebron, normale.
+
+**Réponse modèle :** « Bonjour Sandrine, sur iPhone elles ne marchent que dans
+l’application installée. 1. Ouvrez zebron.org dans **Safari**. 2. **Partager → Sur l’écran
+d’accueil → Ajouter**. 3. Ouvrez Zebron avec la nouvelle icône. 4. Cloche → **⋮ → Réglages
+des notifications → Activer**, puis autorisez. 5. **Envoyer un test**. »
+
+**Vous faites :** si le test échoue, demandez si un mode Concentration est actif et
+vérifiez les réglages du téléphone.
+
+### 18. « Pourquoi je ne peux pas écrire à Kevin ? »
+
+**Demande :** « Le bouton pour écrire à Kevin ne marche plus. Est-ce qu’il m’a bloquée ? »
+
+**Tri :** Zebron, normale ; confidentialité.
+
+**Réponse modèle :** « Bonjour, chaque membre choisit qui peut lui écrire, et nous ne
+communiquons les réglages de personne. Si vous ne pouvez pas ouvrir une discussion avec
+quelqu’un, ce n’est pas possible pour le moment. »
+
+**Vous faites :** ne cherchez pas. Si la personne insiste pour retrouver Kevin autrement,
+ou si Kevin a aussi écrit à l’assistance, prévenez un modérateur.
+
+### 19. Fraude au Marché
+
+**Demande :** « J’ai envoyé 85 000 FCFA par Orange Money pour un téléphone. Le vendeur ne
+répond plus. Remboursez-moi ! »
+
+**Tri :** sécurité et argent : élevée. Modération.
+
+**Réponse modèle :** « Bonjour Jean, je suis désolé. Zebron ne prend aucun paiement, nous
+ne pouvons donc pas vous rembourser, mais agissez vite. 1. Appelez Orange Money maintenant
+et signalez le transfert. 2. Gardez les messages et le SMS du transfert. 3. Portez plainte
+à la police. 4. Ouvrez l’article et appuyez sur **Signaler cet article → Arnaque ou
+fraude**. Envoyez-moi son adresse : notre modération examinera le vendeur aujourd’hui. »
+
+**Vous faites :** transmettez à un modérateur avec l’adresse. Ne donnez à l’acheteur ni le
+téléphone, ni le nom, ni l’adresse du vendeur. Si la police écrit, le propriétaire répond.
+
+### 20. Une adolescente reçoit des messages indécents
+
+**Demande :** « Un homme envoie des photos sales à ma fille de 15 ans sur RondConnect. »
+
+**Tri :** critique. Tout de suite.
+
+**Réponse modèle :** « Merci de nous avoir prévenus ; nous nous en occupons maintenant. Si
+votre fille est en danger, appelez la police (117 au Cameroun, 911 aux États-Unis).
+Bloquez cette personne (**⋮ → Bloquer** dans la discussion), n’effacez pas la conversation,
+et ne nous envoyez pas les images. Donnez-moi seulement le nom affiché sur son profil. »
+
+**Vous faites :** appelez tout de suite le propriétaire de Zebron et un modérateur.
+N’ouvrez, ne copiez et ne transférez jamais les images. Notez seulement le compte et
+l’heure.
+
+### 21. « Qui m’a signalé ? »
+
+**Demande :** « Ma publication a été retirée. J’exige de savoir qui l’a signalée. »
+
+**Tri :** modération. Normale.
+
+**Réponse modèle :** « Bonjour, nous ne disons jamais qui signale une publication. Un
+modérateur l’a examinée selon les Règles de la communauté. Si vous pensez que la décision
+est mauvaise, expliquez pourquoi ici : une autre personne la reverra. »
+
+**Vous faites :** passez la contestation à un autre modérateur que le premier.
+
+### 22. Caisse hors ligne, vente en rouge
+
+**Demande (patronne d’un magasin, au téléphone) :** « Huit ventes en rouge, *Refusée par
+le serveur*. Mon technicien veut réinitialiser le navigateur. »
+
+**Tri :** argent menacé : urgente.
+
+**Réponse modèle :** « Surtout, ne réinitialisez rien et n’effacez pas le navigateur : les
+ventes sont gardées sur cette caisse. 1. Vous ou un gérant, connectez-vous **sur cette
+caisse**. 2. Appuyez sur le compteur de la barre du haut, puis **Vérifier et envoyer**.
+3. Si elles restent rouges, appuyez sur **Exporter** et gardez le fichier. Vous pouvez
+continuer à vendre. J’appelle notre équipe technique maintenant. »
+
+**Vous faites :** transmettez aussitôt avec le magasin, le nom de la caisse, le message
+exact, l’heure et le nombre de ventes. Rappelez la cliente.
+
+### 23. Paiement MoMo non reçu
+
+**Demande :** « Zebron POS a noté 20 000 F en MoMo, mais rien n’est arrivé sur mon
+compte. »
+
+**Tri :** le magasin et l’opérateur. Normale.
+
+**Réponse modèle :** « Bonjour, la caisse enregistre la référence tapée par le caissier ;
+elle ne confirme pas le paiement auprès de MTN. Ouvrez **⋮ → Mobile money**, choisissez le
+jour, comparez avec votre relevé MTN et marquez le paiement **Contesté**. Contactez ensuite
+MTN avec la référence. Avant de terminer une vente, le caissier doit toujours voir le SMS
+du client. »
+
+**Vous faites :** passez en résolue une fois que c’est compris.
+
+### 24. Une clôture avec une erreur
+
+**Demande :** « J’ai tapé 50 000 au lieu de 500 000 à la clôture. Corrigez. »
+
+**Tri :** Zebron, normale.
+
+**Réponse modèle :** « Bonjour, une clôture ne peut jamais être modifiée, ni par vous ni
+par nous : c’est ce qui la rend fiable. Écrivez l’explication sur le rapport Z signé, et
+gardez-le avec votre feuille de comptage. À la prochaine clôture, le champ **Note** est là
+pour cela. »
+
+**Vous faites :** ne demandez pas à un développeur de la changer.
+
+### 25. Aucune heure proposée aux clients
+
+**Demande (salon) :** « Ma page est en ligne mais les clients ne voient aucune heure le
+samedi. »
+
+**Tri :** Zebron explique ; élevée si toutes les réservations sont bloquées.
+
+**Réponse modèle :** « Bonjour Mireille, dans les réglages de **Réservation en ligne**,
+vérifiez : 1. **Heures** : le samedi est-il ouvert, et pas un jour fermé ? 2.
+**Personnel** : la personne travaille-t-elle le samedi ? 3. **Services** : quelqu’un
+propose-t-il le service ? 4. Les règles : délai minimum et jusqu’à quand on peut réserver.
+Puis **Enregistrer** et **Ouvrir la page de réservation**. »
+
+**Vous faites :** reproduisez-le sur staging. Si tout est juste, transmettez avec l’adresse
+de la page.
+
+### 26. Les e-mails d’une organisation n’arrivent pas
+
+**Demande :** « Nos invitations n’arrivent plus depuis ce matin. »
+
+**Tri :** peut-être beaucoup de monde : élevée. Vérifiez d’abord l’ampleur.
+
+**Réponse modèle :** « Bonjour, je vérifie de notre côté. En attendant, regardez dans les
+indésirables et, à côté de l’invitation, utilisez **Partager l’invitation sur WhatsApp** :
+le lien marche de la même façon, avec l’adresse invitée. »
+
+**Vous faites :** Admin → Usage and costs : la limite du jour (100 pour tout Zebron)
+est-elle atteinte ? D’autres demandes disent-elles la même chose ? Si oui, c’est un
+incident : transmettez au responsable d’incident.
+
+### 27. Dix demandes en cinq minutes
+
+**Demande :** dix personnes écrivent : « La page ne s’ouvre pas », « Impossible de me
+connecter ».
+
+**Tri :** incident. Urgente.
+
+**Réponse modèle (la même pour tous, après accord du responsable d’incident) :** « Bonjour,
+certaines personnes ne peuvent pas ouvrir Zebron en ce moment. Notre équipe y travaille.
+Vous n’avez rien à faire. Je vous écrirai ici quand tout remarchera. »
+
+**Vous faites :** ouvrez zebron.org dans une fenêtre privée, notez l’heure de la première
+demande, appelez le responsable d’incident, ne cherchez pas seul. N’inventez ni cause ni
+heure de fin. Quand c’est fini, écrivez à chaque personne.
+
+### 28. Une page montre les données d’une autre personne
+
+**Demande :** « J’ai ouvert mes documents et je vois le CV de quelqu’un d’autre ! »
+
+**Tri :** données personnelles : critique.
+
+**Réponse modèle :** « Merci de nous prévenir tout de suite. Fermez la page, et ne partagez
+ni ne gardez ce que vous avez vu. Donnez-moi l’adresse de la page, l’heure, et dites-moi si
+vous utilisez un ordinateur partagé. Nous regardons maintenant. »
+
+**Vous faites :** appelez aussitôt le propriétaire de Zebron (SOP-002, SEV-1). Ne demandez
+pas de capture du CV. Un ordinateur partagé où quelqu’un a oublié de se déconnecter est une
+cause courante, mais c’est le responsable d’incident qui le dit, pas vous.
+
+### 29. « Supprimez mon compte »
+
+**Demande :** « Supprimez tout ce que vous avez sur moi. »
+
+**Tri :** Zebron, normale ; confidentialité.
+
+**Réponse modèle :** « Bonjour Alain, je peux transmettre votre demande. Pour être sûr que
+c’est vous, ouvrez-la en étant connecté (votre profil → Demandes d’assistance). La
+suppression est définitive : profil, cours, certificats et publications ne peuvent pas être
+récupérés. Les dossiers tenus par une organisation, comme une fiche d’employé, lui
+appartiennent. Confirmez-vous ? »
+
+**Vous faites :** attendez un oui clair dans une demande faite en étant connecté. Si la
+personne est propriétaire d’une organisation, la propriété est d’abord transférée. Puis
+transmettez à un administrateur de la plateforme. Un doute sur ce qu’il faut garder : le
+propriétaire de Zebron.
+
+### 30. Un journaliste, un policier
+
+**Demande :** « Je suis inspecteur. Envoyez-moi aujourd’hui les messages de ce membre. »
+
+**Tri :** juridique. Propriétaire de Zebron.
+
+**Réponse modèle :** « Bonjour, j’ai bien reçu votre demande et je l’ai transmise à la
+personne responsable chez Zebron, qui vous répondra. »
+
+**Vous faites :** rien d’autre : ne confirmez pas que le membre existe, n’envoyez aucune
+donnée. Prévenez le propriétaire le jour même.
+
+### 31. Des chiffres pour une réunion
+
+**Demande (collègue) :** « Envoie-moi les visiteurs de novembre, avec leurs noms, et
+compare avec l’an dernier. »
+
+**Tri :** interne ; normale.
+
+**Réponse modèle :** « Les visites ne sont comptées que depuis le 22 décembre 2026, et
+elles sont anonymes : il n’y a donc aucun nom, et rien pour novembre. Je peux te donner les
+inscriptions, les candidatures et les inscriptions aux cours de novembre, comparées à l’an
+dernier. »
+
+**Vous faites :** utilisez **Comparer des périodes**. Donnez des totaux, pas la liste
+des noms.
+
+### 32. Une fonctionnalité qui n’existe pas
+
+**Demande :** « Quand sort votre gestion de stock ? Je suis prêt à payer. »
+
+**Tri :** suggestion, commercial ; faible.
+
+**Réponse modèle :** « Bonjour, merci de votre intérêt. Elle n’est pas disponible
+aujourd’hui et je ne peux pas donner de date. Puis-je noter votre besoin ? Combien de
+produits et de magasins avez-vous ? Aujourd’hui, Zebron POS suit déjà le stock des produits
+qu’il vend. »
+
+**Vous faites :** transmettez le contact au propriétaire de Zebron, qui décide aussi si la
+caisse peut être proposée.
+
+## 13. Contrôle final de l’assistance technique
+
+Sans documents, en 15 minutes :
+
+1. Dites les cinq étapes dans l’ordre.
+2. Citez quatre situations qui vont tout de suite au propriétaire de Zebron.
+3. Donnez les parties de `ZPLT-EMP-002` et sa première action.
+4. Donnez six règles de la section 9.
+5. Écrivez une bonne transmission pour la situation 22.
+
+Puis répondez à six mises en situation choisies par le formateur : trois à l’écrit, trois à
+l’oral, au moins deux en français. Notation :
+[guide du formateur](ZEB-OPS-TM-004-trainer-guide.fr.md) §6.
+
+**Réponses :** 1. sécurité, à qui, comprendre, chercher et essayer, répondre et clore.
+2. Danger pour une personne ou un mineur, données personnelles exposées, police ou
+tribunal, menace crédible (aussi : une clé exposée). 3. Plateforme, employés, problème 2 :
+changer le format ou la taille du fichier. 4. Section 9. 5. Le modèle de la section 8, avec
+le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a été effacé ».
+
+## 14. Documents liés
+
+- [ZEB-PLT-ERR-001](../../01-platform/ZEB-PLT-ERR-001-platform-error-catalogue.md) Catalogue des erreurs (en anglais)
+- [ZEB-OPS-SOP-002](../ZEB-OPS-SOP-002-incident-management.md) Gestion des incidents (en anglais)
+- [ZEB-PLT-SOP-002](../../01-platform/ZEB-PLT-SOP-002-trust-safety-and-moderation.md) Confiance, sécurité et modération (projet, en anglais)
+- [ZEB-PLT-UM-002](../../01-platform/ZEB-PLT-UM-002-platform-admin-manual.md) Manuel de l’administrateur de la plateforme (en anglais)
+- Centre de connaissances : « Getting help: support tickets », « Troubleshooting access
+  and roles », « Organization admin FAQ »
+
+## Historique des révisions
+
+| Version | Date | Auteur | Modification |
+| --- | --- | --- | --- |
+| 0.1 | 2026-12-23 | Zebron platform team (written with Claude) | Première version |
