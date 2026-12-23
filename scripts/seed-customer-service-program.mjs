@@ -22,7 +22,7 @@
  * translationOf, so the course page offers "Lire en français / Read in English".
  *
  * Video links: scripts/customer-service-program/videos.mjs (empty = no video).
- * Voice scripts: docs/course-videos/customer-service-welcome-video.md.
+ * Voice scripts: docs/course-videos/customer-service-welcome-video.md and customer-service-course-intros.md.
  *
  * Cameroon's framework law on consumer protection: Law No. 2011/012 of
  * 6 May 2011. Businesses and people in the examples are fictional.
