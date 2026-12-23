@@ -52,9 +52,9 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 
       <header class="border-b border-gray-200 bg-[#007979]">
         <div
-          class="mx-auto flex max-w-7xl items-center
+          class="mx-auto flex items-center
                  justify-between gap-4 px-4 py-1
-                 sm:px-6 lg:px-8"
+                 sm:px-4"
         >
           <div>
             <p class="text-sm text-white/80">
@@ -101,7 +101,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
            MAIN
            ========================================================= -->
 
-      <main class="mx-auto max-w-6xl p-4 sm:p-2">
+      <main class="p-2">
         <!-- =======================================================
              ORGANIZATION MANAGEMENT
              ======================================================= -->
@@ -116,7 +116,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
                  =================================================== -->
 
             @if (showForm()) {
-            <div [class]="layout() === 'split' ? 'lg:col-span-2 p-4 sm:p-6' : 'lg:col-span-3 p-4 sm:p-6'">
+            <div [class]="layout() === 'split' ? 'lg:col-span-2 p-4 sm:p-6' : 'mx-auto w-full max-w-6xl p-3 sm:p-6 lg:col-span-3'">
               @if (layout() !== 'split') {
                 <button
                   type="button"
@@ -495,7 +495,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
                 ? 'border-t border-gray-200 bg-gray-50/60 lg:border-l lg:border-t-0 lg:sticky lg:top-20 lg:self-start lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto'
                 : 'lg:col-span-3'"
             >
-              <div class="p-4 sm:p-6">
+              <div class="p-3 sm:p-4">
                 <div
                   class="flex items-start
                          justify-between gap-3"
@@ -664,7 +664,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
                 @if (filteredOrganizations().length > 0) {
                   <div
                     [class]="layout() === 'cards'
-                      ? 'mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3'
+                      ? 'mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'
                       : 'mt-5 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm'"
                   >
                     @for (organization of filteredOrganizations(); track organization.id) {
