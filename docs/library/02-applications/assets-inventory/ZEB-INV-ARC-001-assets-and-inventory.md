@@ -3,7 +3,7 @@ id: ZEB-INV-ARC-001
 title: "Zebron Assets & Inventory (design)"
 application: Zebron Assets & Inventory
 type: Architecture
-version: 0.2
+version: 0.3
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -1163,12 +1163,15 @@ counts and maps.
 
 ### 15.1 Prerequisites and order
 
-- **Decided by the owner (22 December 2026): building Assets & Inventory
-  starts only after the employee management application (ZEB-PLT-ARC-004) is
-  complete.** Nothing in this document is built now.
-- Where employee management stands: phase 1 (employee record) is built;
-  phase 2 (documents and onboarding) is being built now; phases 3 (offer
-  letter) and 4 (payments) wait for the owner's decisions.
+- **Decided by the owner (23 December 2026): building starts now**, before
+  employee payments (ZEB-PLT-ARC-004 phase 4). This replaces the decision of
+  22 December 2026 to wait until employee management is complete. Zebron POS
+  is not offered to customers until phases 1 and 2 are finished.
+- **Order: phase 1, then phase 2 (stock with POS), then 1b, 3 and 4.** The
+  recommendations of section 16 are followed for the build; items that need
+  someone outside (10: accountant; label sheets and printer) stay open.
+- Employee management phases 1 to 3 (record, documents and onboarding, offer
+  letters) are live, which is all that phase 1 below needs.
 - Phase 1 below (assets, assignment to employees, offboarding returns, tags
   and scanning) depends on employee records: the **assigned to**
   relationship points at the finished employee record, and the offboarding
@@ -1234,10 +1237,9 @@ What phases 1 to 4 do to keep this possible:
 3. **Zebron (internal) as the first user** for the Douala team's equipment.
    **Recommendation: yes**, in phase 1 on staging, then production when the
    owner says so.
-4. **Build order.** **Decided (22 December 2026): after employee management
-   is complete** (15.1). Within the application, phase 1 (equipment) before
-   phase 2 (stock) is recommended; if shops are waiting for stock, phase 2
-   can go first.
+4. **Build order.** **Decided (23 December 2026): start now, before employee
+   payments** (15.1): phase 1 (equipment, tags, QR codes), then phase 2
+   (stock with POS), then 1b.
 5. **Area code and document ID.** New applications get their own area code
    (ZEB-GOV-STD-001 §7): **INV**, documents `ZEB-INV-…`, error IDs
    `ZINV-…`. This is the document asked for as "ARC-006".
@@ -1343,3 +1345,4 @@ with phase 1). Messages people can meet show the ID.
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-22 | Zebron platform team (written with Claude) | First draft from the ideas and mockup the owner approved on 22 December 2026 |
 | 0.2 | 2026-12-22 | Zebron platform team (written with Claude) | Owner's additions: positioned as light asset management with a configuration database and service desk hooks; configuration items of all classes and typed relationships with dependency map and impact (section 7); tags, QR and Code 128 generation, printing, scanning, last seen and verify by scan (section 8); support tickets linked to CIs (section 9); phase 1b and a possible phase 5 (service desk); build order after employee management; decisions 12 to 17 |
+| 0.3 | 2026-12-23 | Zebron platform team (written with Claude) | Owner's decision: building starts now, before employee payments, following the recommendations of section 16; phase 2 before phase 1b |

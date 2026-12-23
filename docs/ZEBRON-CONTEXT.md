@@ -712,8 +712,9 @@ a stock ledger shared with POS in the business data home (`tenants/{orgId}`
 in `zebron-pos`), counts on phones, requests, approval rules and purchase
 orders; phases 1, 1b, 2 to 4, and a possible service desk (phase 5):
 `docs/library/02-applications/assets-inventory/ZEB-INV-ARC-001-assets-and-inventory.md`
-(version 0.2; new document area `INV`, error IDs `ZINV-…`). Built only after
-employee management (ARC-004) is complete (owner, 22 Dec 2026). Open
+(version 0.3; new document area `INV`, error IDs `ZINV-…`). The owner decided on
+23 December 2026 to start building now, before employee payments: phase 1, then 2,
+then 1b. Open
 decisions in its section 16.
 
 From the security and quality review of 21 November 2026. Fixed that day:
