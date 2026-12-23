@@ -15,6 +15,7 @@ import * as logger from "firebase-functions/logger";
 import { onSchedule } from "firebase-functions/v2/scheduler";
 import { recordOrganizationEvent } from "./organization-caller";
 import { employeeDocumentFolder, retentionDue } from "./employees-core";
+import { forgetEmployee } from "./inventory/inventory-employees";
 
 const REGION = "us-central1";
 const BATCH = 200;
@@ -34,6 +35,8 @@ export const employeeRetentionCleanup = onSchedule(
       if (!organizationId) continue;
       try {
         await getStorage().bucket().deleteFiles({ prefix: employeeDocumentFolder(organizationId, doc.id), force: true });
+        // First the name in Assets & Inventory; if that fails, the record stays and is retried tomorrow.
+        await forgetEmployee(organizationId, doc.id);
         await db.recursiveDelete(doc.ref);
         if (typeof data.applicationId === "string" && data.applicationId) {
           await db.collection("jobApplications").doc(data.applicationId).update({ employeeId: null }).catch(() => undefined);

@@ -7,7 +7,7 @@
  * scripts/generate-application-inventory.mjs
  *
  * Generated at:
- * 2026-12-05T06:06:45.802Z
+ * 2026-12-23T10:32:10.794Z
  */
 
 import type {
@@ -196,6 +196,19 @@ export const GENERATED_APPLICATION_IMPLEMENTATION_MANIFESTS:
         "name": "Leave Dashboards",
         "path": "src/app/features/dashboards/leave-dashboards.guard.ts",
         "type": "guard",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "core.component.donate.pages.donate_result.donate_result.component",
+        "applicationKey": "core",
+        "name": "Donate Result",
+        "path": "src/app/features/donate/pages/donate-result/donate-result.component.ts",
+        "type": "component",
         "required": true,
         "status": "detected",
         "metadata": {
@@ -594,6 +607,19 @@ export const GENERATED_APPLICATION_IMPLEMENTATION_MANIFESTS:
         }
       },
       {
+        "id": "core.component.support.assistant.assistant_icon.component",
+        "applicationKey": "core",
+        "name": "Assistant Icon",
+        "path": "src/app/features/support/assistant/assistant-icon.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
         "id": "core.component.support.assistant.support_assistant.component",
         "applicationKey": "core",
         "name": "Support Assistant",
@@ -874,6 +900,19 @@ export const GENERATED_APPLICATION_IMPLEMENTATION_MANIFESTS:
         }
       },
       {
+        "id": "resources.service.resources.directory.service",
+        "applicationKey": "resources",
+        "name": "Directory",
+        "path": "src/app/features/resources/directory.service.ts",
+        "type": "service",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
         "id": "resources.component.resources.pages.resource_detail.resource_detail.component",
         "applicationKey": "resources",
         "name": "Resource Detail",
@@ -1037,6 +1076,19 @@ export const GENERATED_APPLICATION_IMPLEMENTATION_MANIFESTS:
         }
       },
       {
+        "id": "community.component.community.chat.components.message_text.message_text.component",
+        "applicationKey": "community",
+        "name": "Message Text",
+        "path": "src/app/features/community/chat/components/message-text/message-text.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
         "id": "community.component.community.chat.components.new_message_dialog.new_message_dialog.component",
         "applicationKey": "community",
         "name": "New Message Dialog",
@@ -1128,10 +1180,36 @@ export const GENERATED_APPLICATION_IMPLEMENTATION_MANIFESTS:
         }
       },
       {
+        "id": "community.service.community.chat.services.chat_item_handoff.service",
+        "applicationKey": "community",
+        "name": "Chat Item Handoff",
+        "path": "src/app/features/community/chat/services/chat-item-handoff.service.ts",
+        "type": "service",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
         "id": "community.service.community.chat.services.chat_privacy.service",
         "applicationKey": "community",
         "name": "Chat Privacy",
         "path": "src/app/features/community/chat/services/chat-privacy.service.ts",
+        "type": "service",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "community.service.community.chat.services.chat_translation.service",
+        "applicationKey": "community",
+        "name": "Chat Translation",
+        "path": "src/app/features/community/chat/services/chat-translation.service.ts",
         "type": "service",
         "required": true,
         "status": "detected",
@@ -1206,10 +1284,49 @@ export const GENERATED_APPLICATION_IMPLEMENTATION_MANIFESTS:
         }
       },
       {
+        "id": "community.component.community.components.community_feed_country.community_feed_country.component",
+        "applicationKey": "community",
+        "name": "Community Feed Country",
+        "path": "src/app/features/community/components/community-feed-country/community-feed-country.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
         "id": "community.component.community.components.community_feed.community_feed.component",
         "applicationKey": "community",
         "name": "Community Feed",
         "path": "src/app/features/community/components/community-feed/community-feed.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "community.component.community.components.community_group_editor.community_group_editor.component",
+        "applicationKey": "community",
+        "name": "Community Group Editor",
+        "path": "src/app/features/community/components/community-group-editor/community-group-editor.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "community.component.community.components.community_group_header.community_group_header.component",
+        "applicationKey": "community",
+        "name": "Community Group Header",
+        "path": "src/app/features/community/components/community-group-header/community-group-header.component.ts",
         "type": "component",
         "required": true,
         "status": "detected",
@@ -1297,6 +1414,58 @@ export const GENERATED_APPLICATION_IMPLEMENTATION_MANIFESTS:
         }
       },
       {
+        "id": "community.component.community.components.connect_button.connect_button.component",
+        "applicationKey": "community",
+        "name": "Connect Button",
+        "path": "src/app/features/community/components/connect-button/connect-button.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "community.component.community.components.group_editor.group_editor.component",
+        "applicationKey": "community",
+        "name": "Group Editor",
+        "path": "src/app/features/community/components/group-editor/group-editor.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "community.component.community.components.group_editor.group_invite_dialog.component",
+        "applicationKey": "community",
+        "name": "Group Invite Dialog",
+        "path": "src/app/features/community/components/group-editor/group-invite-dialog.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "community.component.community.components.group_editor.group_report_dialog.component",
+        "applicationKey": "community",
+        "name": "Group Report Dialog",
+        "path": "src/app/features/community/components/group-editor/group-report-dialog.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
         "id": "community.component.community.components.member_activity.member_activity.component",
         "applicationKey": "community",
         "name": "Member Activity",
@@ -1315,6 +1484,19 @@ export const GENERATED_APPLICATION_IMPLEMENTATION_MANIFESTS:
         "name": "Community Post Image",
         "path": "src/app/features/community/components/post-attachments/community-post-image.service.ts",
         "type": "service",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "community.component.community.components.post_attachments.photo_editor_dialog.component",
+        "applicationKey": "community",
+        "name": "Photo Editor Dialog",
+        "path": "src/app/features/community/components/post-attachments/photo-editor-dialog.component.ts",
+        "type": "component",
         "required": true,
         "status": "detected",
         "metadata": {
@@ -1349,6 +1531,19 @@ export const GENERATED_APPLICATION_IMPLEMENTATION_MANIFESTS:
         }
       },
       {
+        "id": "community.component.community.components.post_attachments.post_look.component",
+        "applicationKey": "community",
+        "name": "Post Look",
+        "path": "src/app/features/community/components/post-attachments/post-look.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
         "id": "community.component.community.components.post_attachments.post_resource_card.component",
         "applicationKey": "community",
         "name": "Post Resource Card",
@@ -1366,6 +1561,32 @@ export const GENERATED_APPLICATION_IMPLEMENTATION_MANIFESTS:
         "applicationKey": "community",
         "name": "Resource Picker Dialog",
         "path": "src/app/features/community/components/post-attachments/resource-picker-dialog.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "community.component.community.components.professional_sections.professional_sections.component",
+        "applicationKey": "community",
+        "name": "Professional Sections",
+        "path": "src/app/features/community/components/professional-sections/professional-sections.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "community.component.community.components.profile_recommendations.profile_recommendations.component",
+        "applicationKey": "community",
+        "name": "Profile Recommendations",
+        "path": "src/app/features/community/components/profile-recommendations/profile-recommendations.component.ts",
         "type": "component",
         "required": true,
         "status": "detected",
@@ -1405,6 +1626,19 @@ export const GENERATED_APPLICATION_IMPLEMENTATION_MANIFESTS:
         "applicationKey": "community",
         "name": "Community Follow",
         "path": "src/app/features/community/models/community-follow.model.ts",
+        "type": "model",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "community.model.community.models.community_group.model",
+        "applicationKey": "community",
+        "name": "Community Group",
+        "path": "src/app/features/community/models/community-group.model.ts",
         "type": "model",
         "required": true,
         "status": "detected",
@@ -1479,10 +1713,10 @@ export const GENERATED_APPLICATION_IMPLEMENTATION_MANIFESTS:
         }
       },
       {
-        "id": "community.component.community.pages.community_home.community_home.component",
+        "id": "community.component.community.pages.community_groups.community_groups.component",
         "applicationKey": "community",
-        "name": "Community Home",
-        "path": "src/app/features/community/pages/community-home/community-home.component.ts",
+        "name": "Community Groups",
+        "path": "src/app/features/community/pages/community-groups/community-groups.component.ts",
         "type": "component",
         "required": true,
         "status": "detected",
@@ -1492,10 +1726,10 @@ export const GENERATED_APPLICATION_IMPLEMENTATION_MANIFESTS:
         }
       },
       {
-        "id": "community.component.community.pages.community_members.community_members.component",
+        "id": "community.component.community.pages.community_home.community_home.component",
         "applicationKey": "community",
-        "name": "Community Members",
-        "path": "src/app/features/community/pages/community-members/community-members.component.ts",
+        "name": "Community Home",
+        "path": "src/app/features/community/pages/community-home/community-home.component.ts",
         "type": "component",
         "required": true,
         "status": "detected",
@@ -1518,10 +1752,23 @@ export const GENERATED_APPLICATION_IMPLEMENTATION_MANIFESTS:
         }
       },
       {
-        "id": "community.component.community.pages.community_notifications.community_notifications.component",
+        "id": "community.component.community.pages.community_network.community_network.component",
         "applicationKey": "community",
-        "name": "Community Notifications",
-        "path": "src/app/features/community/pages/community-notifications/community-notifications.component.ts",
+        "name": "Community Network",
+        "path": "src/app/features/community/pages/community-network/community-network.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "community.component.community.pages.community_people.community_people.component",
+        "applicationKey": "community",
+        "name": "Community People",
+        "path": "src/app/features/community/pages/community-people/community-people.component.ts",
         "type": "component",
         "required": true,
         "status": "detected",
@@ -1544,10 +1791,49 @@ export const GENERATED_APPLICATION_IMPLEMENTATION_MANIFESTS:
         }
       },
       {
+        "id": "community.component.community.pages.community_standards.community_standards.component",
+        "applicationKey": "community",
+        "name": "Community Standards",
+        "path": "src/app/features/community/pages/community-standards/community-standards.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
         "id": "community.component.community.pages.community_user_profile.community_user_profile.component",
         "applicationKey": "community",
         "name": "Community User Profile",
         "path": "src/app/features/community/pages/community-user-profile/community-user-profile.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "community.component.community.pages.member_groups.member_groups.component",
+        "applicationKey": "community",
+        "name": "Member Groups",
+        "path": "src/app/features/community/pages/member-groups/member-groups.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "community.component.community.pages.professional_profile_editor.professional_profile_editor.component",
+        "applicationKey": "community",
+        "name": "Professional Profile Editor",
+        "path": "src/app/features/community/pages/professional-profile-editor/professional-profile-editor.component.ts",
         "type": "component",
         "required": true,
         "status": "detected",
@@ -1587,6 +1873,19 @@ export const GENERATED_APPLICATION_IMPLEMENTATION_MANIFESTS:
         "applicationKey": "community",
         "name": "Community Follow",
         "path": "src/app/features/community/services/community-follow.service.ts",
+        "type": "service",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "community.service.community.services.community_group.service",
+        "applicationKey": "community",
+        "name": "Community Group",
+        "path": "src/app/features/community/services/community-group.service.ts",
         "type": "service",
         "required": true,
         "status": "detected",
@@ -1726,6 +2025,58 @@ export const GENERATED_APPLICATION_IMPLEMENTATION_MANIFESTS:
         }
       },
       {
+        "id": "community.service.community.services.connection.service",
+        "applicationKey": "community",
+        "name": "Connection",
+        "path": "src/app/features/community/services/connection.service.ts",
+        "type": "service",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "community.service.community.services.for_you.service",
+        "applicationKey": "community",
+        "name": "For You",
+        "path": "src/app/features/community/services/for-you.service.ts",
+        "type": "service",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "community.service.community.services.recommendation.service",
+        "applicationKey": "community",
+        "name": "Recommendation",
+        "path": "src/app/features/community/services/recommendation.service.ts",
+        "type": "service",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "community.service.community.services.skill_endorsement.service",
+        "applicationKey": "community",
+        "name": "Skill Endorsement",
+        "path": "src/app/features/community/services/skill-endorsement.service.ts",
+        "type": "service",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
         "id": "community.store.community.store.community_comment.store",
         "applicationKey": "community",
         "name": "Community Comment",
@@ -1743,19 +2094,6 @@ export const GENERATED_APPLICATION_IMPLEMENTATION_MANIFESTS:
         "applicationKey": "community",
         "name": "Community Follow",
         "path": "src/app/features/community/store/community-follow.store.ts",
-        "type": "store",
-        "required": true,
-        "status": "detected",
-        "metadata": {
-          "generated": true,
-          "source": "source-tree"
-        }
-      },
-      {
-        "id": "community.store.community.store.community_notification.store",
-        "applicationKey": "community",
-        "name": "Community Notification",
-        "path": "src/app/features/community/store/community-notification.store.ts",
         "type": "store",
         "required": true,
         "status": "detected",
@@ -1815,6 +2153,19 @@ export const GENERATED_APPLICATION_IMPLEMENTATION_MANIFESTS:
         "applicationKey": "jobs",
         "name": "Job Admin",
         "path": "src/app/features/admin/pages/jobs/job-admin.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "jobs.component.admin.pages.jobs.job_applications.component",
+        "applicationKey": "jobs",
+        "name": "Job Applications",
+        "path": "src/app/features/admin/pages/jobs/job-applications.component.ts",
         "type": "component",
         "required": true,
         "status": "detected",
@@ -1928,11 +2279,37 @@ export const GENERATED_APPLICATION_IMPLEMENTATION_MANIFESTS:
         }
       },
       {
+        "id": "jobs.service.jobs.job_application.service",
+        "applicationKey": "jobs",
+        "name": "Job Application",
+        "path": "src/app/features/jobs/job-application.service.ts",
+        "type": "service",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
         "id": "jobs.service.jobs.job_seeker.service",
         "applicationKey": "jobs",
         "name": "Job Seeker",
         "path": "src/app/features/jobs/job-seeker.service.ts",
         "type": "service",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "jobs.component.jobs.pages.job_apply.job_apply.component",
+        "applicationKey": "jobs",
+        "name": "Job Apply",
+        "path": "src/app/features/jobs/pages/job-apply/job-apply.component.ts",
+        "type": "component",
         "required": true,
         "status": "detected",
         "metadata": {
@@ -1967,10 +2344,62 @@ export const GENERATED_APPLICATION_IMPLEMENTATION_MANIFESTS:
         }
       },
       {
+        "id": "jobs.component.jobs.pages.my_applications.my_applications.component",
+        "applicationKey": "jobs",
+        "name": "My Applications",
+        "path": "src/app/features/jobs/pages/my-applications/my-applications.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "jobs.component.jobs.pages.my_employment.my_employment.component",
+        "applicationKey": "jobs",
+        "name": "My Employment",
+        "path": "src/app/features/jobs/pages/my-employment/my-employment.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
         "id": "jobs.component.jobs.pages.my_jobs.my_jobs.component",
         "applicationKey": "jobs",
         "name": "My Jobs",
         "path": "src/app/features/jobs/pages/my-jobs/my-jobs.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "jobs.component.jobs.review.application_review_list.component",
+        "applicationKey": "jobs",
+        "name": "Application Review List",
+        "path": "src/app/features/jobs/review/application-review-list.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "jobs.component.jobs.review.offer_letter_dialog.component",
+        "applicationKey": "jobs",
+        "name": "Offer Letter Dialog",
+        "path": "src/app/features/jobs/review/offer-letter-dialog.component.ts",
         "type": "component",
         "required": true,
         "status": "detected",
@@ -3227,6 +3656,247 @@ export const GENERATED_APPLICATION_IMPLEMENTATION_MANIFESTS:
     ]
   },
   {
+    "applicationKey": "assets-inventory",
+    "applicationName": "Assets & Inventory",
+    "description": "Assets & Inventory application implementation inventory.",
+    "dependencies": [
+      {
+        "id": "assets-inventory.component.inventory.dialogs.item_form_dialog.component",
+        "applicationKey": "assets-inventory",
+        "name": "Item Form Dialog",
+        "path": "src/app/features/inventory/dialogs/item-form-dialog.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.dialogs.move_dialog.component",
+        "applicationKey": "assets-inventory",
+        "name": "Move Dialog",
+        "path": "src/app/features/inventory/dialogs/move-dialog.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.dialogs.print_tags_dialog.component",
+        "applicationKey": "assets-inventory",
+        "name": "Print Tags Dialog",
+        "path": "src/app/features/inventory/dialogs/print-tags-dialog.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.employee_equipment.component",
+        "applicationKey": "assets-inventory",
+        "name": "Employee Equipment",
+        "path": "src/app/features/inventory/employee-equipment.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.service.inventory.inventory_dialogs.service",
+        "applicationKey": "assets-inventory",
+        "name": "Inventory Dialogs",
+        "path": "src/app/features/inventory/inventory-dialogs.service.ts",
+        "type": "service",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.inventory_shell.component",
+        "applicationKey": "assets-inventory",
+        "name": "Inventory Shell",
+        "path": "src/app/features/inventory/inventory-shell.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.service.inventory.inventory.service",
+        "applicationKey": "assets-inventory",
+        "name": "Inventory",
+        "path": "src/app/features/inventory/inventory.service.ts",
+        "type": "service",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.pages.asset_list.component",
+        "applicationKey": "assets-inventory",
+        "name": "Asset List",
+        "path": "src/app/features/inventory/pages/asset-list.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.pages.catalogue.component",
+        "applicationKey": "assets-inventory",
+        "name": "Catalogue",
+        "path": "src/app/features/inventory/pages/catalogue.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.pages.import.component",
+        "applicationKey": "assets-inventory",
+        "name": "Import",
+        "path": "src/app/features/inventory/pages/import.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.pages.item_record.component",
+        "applicationKey": "assets-inventory",
+        "name": "Item Record",
+        "path": "src/app/features/inventory/pages/item-record.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.pages.my_equipment.component",
+        "applicationKey": "assets-inventory",
+        "name": "My Equipment",
+        "path": "src/app/features/inventory/pages/my-equipment.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.pages.relationships_panel.component",
+        "applicationKey": "assets-inventory",
+        "name": "Relationships Panel",
+        "path": "src/app/features/inventory/pages/relationships-panel.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.pages.returns.component",
+        "applicationKey": "assets-inventory",
+        "name": "Returns",
+        "path": "src/app/features/inventory/pages/returns.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.pages.rules.component",
+        "applicationKey": "assets-inventory",
+        "name": "Rules",
+        "path": "src/app/features/inventory/pages/rules.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.scan.camera_view.component",
+        "applicationKey": "assets-inventory",
+        "name": "Camera View",
+        "path": "src/app/features/inventory/scan/camera-view.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.scan.scan_page.component",
+        "applicationKey": "assets-inventory",
+        "name": "Scan Page",
+        "path": "src/app/features/inventory/scan/scan-page.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.tag_link.component",
+        "applicationKey": "assets-inventory",
+        "name": "Tag Link",
+        "path": "src/app/features/inventory/tag-link.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      }
+    ]
+  },
+  {
     "applicationKey": "tax-pay",
     "applicationName": "Tax & Pay",
     "description": "Tax & Pay application implementation inventory.",
@@ -4012,6 +4682,71 @@ export const GENERATED_APPLICATION_IMPLEMENTATION_MANIFESTS:
         "applicationKey": "business-operations",
         "name": "Business Reports",
         "path": "src/app/features/business/pages/business-reports/business-reports.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "business-operations.component.business.partnerships.partnership_agreement_dialog.component",
+        "applicationKey": "business-operations",
+        "name": "Partnership Agreement Dialog",
+        "path": "src/app/features/business/partnerships/partnership-agreement-dialog.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "business-operations.model.business.partnerships.partnership_agreement.model",
+        "applicationKey": "business-operations",
+        "name": "Partnership Agreement",
+        "path": "src/app/features/business/partnerships/partnership-agreement.model.ts",
+        "type": "model",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "business-operations.service.business.partnerships.partnership_agreement.service",
+        "applicationKey": "business-operations",
+        "name": "Partnership Agreement",
+        "path": "src/app/features/business/partnerships/partnership-agreement.service.ts",
+        "type": "service",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "business-operations.component.business.partnerships.partnership_generator_dialog.component",
+        "applicationKey": "business-operations",
+        "name": "Partnership Generator Dialog",
+        "path": "src/app/features/business/partnerships/partnership-generator-dialog.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "business-operations.component.business.partnerships.partnerships_workspace.component",
+        "applicationKey": "business-operations",
+        "name": "Partnerships Workspace",
+        "path": "src/app/features/business/partnerships/partnerships-workspace.component.ts",
         "type": "component",
         "required": true,
         "status": "detected",

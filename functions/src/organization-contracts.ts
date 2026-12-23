@@ -1407,6 +1407,7 @@ function applicationName(applicationId: string): string {
     "business-operations": "Business Operations",
     "appointments": "Appointments",
     "pos": "Zebron POS",
+    "assets-inventory": "Zebron Assets & Inventory",
     "cyber-range": "Cyber Range",
     "resources": "Resources",
     "jobs-training": "Jobs & Training",

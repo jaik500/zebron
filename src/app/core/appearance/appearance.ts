@@ -39,12 +39,19 @@ export const APPEARANCE_ACCENTS: readonly { key: string; label: string; color: s
  * teal, header and footer included, so nothing is ever half dark. Add an
  * area here only once all its pages are converted, and make the same change
  * in the script in src/index.html (tests/unit/appearance.test.ts checks it).
- * Never the public homepage; organization pages keep the organization's color.
+ * Never the public homepage.
  */
 export const CONVERTED_PATHS = /^\/(community|market|companies|services|rewards|notifications|profile|courses|test-center|verify|jobs|find|resources|bootcamps|submit|knowledge|blog|support|contact|tax-calculator|kids|cm|apps|about|donate|search|faq|privacy|terms|policies|accessibility|login|register|organizations|admin\/insights)(?=[/?#]|$)/;
 
+/**
+ * Converted organization pages: they follow light and dark, and keep the
+ * organization's color (_appearance.scss, html.zb-dark.zb-org-theme). The
+ * same in src/index.html.
+ */
+export const CONVERTED_ORGANIZATION_PATHS = /^\/partner\/org\/[^/?#]+\/inventory(?=[/?#]|$)/;
+
 export function followsAppearance(url: string): boolean {
-  return CONVERTED_PATHS.test(url);
+  return CONVERTED_PATHS.test(url) || CONVERTED_ORGANIZATION_PATHS.test(url);
 }
 
 /** A saved choice made safe: anything unknown becomes the default. */
@@ -61,6 +68,6 @@ export function appearanceClasses(choice: Appearance, url: string, deviceIsDark:
   if (!followsAppearance(url)) return [];
   const classes: string[] = [];
   if (choice.mode === 'dark' || (choice.mode === 'system' && deviceIsDark)) classes.push('zb-dark');
-  if (choice.accent !== DEFAULT_APPEARANCE.accent) classes.push(`zb-accent-${choice.accent}`);
+  if (choice.accent !== DEFAULT_APPEARANCE.accent && CONVERTED_PATHS.test(url)) classes.push(`zb-accent-${choice.accent}`);
   return classes;
 }
