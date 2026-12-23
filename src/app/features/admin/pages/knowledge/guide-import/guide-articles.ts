@@ -22,7 +22,7 @@ export interface GuideArticle {
   content: string;
 }
 
-export const GUIDE_EDITION = 392;
+export const GUIDE_EDITION = 393;
 
 export const GUIDE_ARTICLES: GuideArticle[] = [
   {
@@ -2350,6 +2350,30 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
       "Roles & access"
     ],
     "content": "# Short answer\n\n**Not yet.** Switching a task off for all managers (or one person), or giving one task to someone with a lower role, is planned under a future **Roles & access** tab in Administration, but it is not available today.\n\n# What you can do now\n\nEach person's **role** decides what they can do: Member, Staff, Manager, Administrator or Owner. To give someone fewer or more rights, open **Administration** → **Staff & Access Management** and use the person's **Role** menu (see **Inviting people and changing roles**). You can only choose roles below your own. Choose the lowest role that lets them do their work."
+  },
+  {
+    "slug": "dev-shared-reviews-design",
+    "title": "Shared reviews and feedback: design awaiting decisions",
+    "summary": "One review system for courses, Market sellers, services and applications is a draft design, ZEB-PLT-ARC-006, waiting for the owner's decisions; nothing is built, and today only the home page has reviews.",
+    "applicationKey": "platform",
+    "contentType": "documentation",
+    "category": "Developer Reference",
+    "audience": [
+      "developer",
+      "support"
+    ],
+    "tags": [
+      "reviews",
+      "ratings",
+      "stars",
+      "feedback",
+      "seller rating",
+      "course reviews",
+      "moderation",
+      "replies",
+      "firestore rules size"
+    ],
+    "content": "# Status\n\nA draft design waiting for the owner's decisions: `docs/library/01-platform/ZEB-PLT-ARC-006-shared-reviews-and-feedback.md`. **Nothing is built.** Today only the home page has reviews (`siteReviews`, Admin → Reviews). Courses, Market, services and RondConnect have no star ratings, so don't tell anyone they can rate them yet.\n\n# What is proposed\n\n- One review system: stars, tags, text and a separate private note; one per person per item, editable.\n- Who may review rests on evidence Zebron has: half the lessons done (courses), named as the buyer or answered by the seller (Market), answered by the provider (services).\n- Market reviews belong to the seller and name the item, because items expire.\n- Published at once when automatic checks pass, then moderated on reports. The home page keeps approval first. A low rating is never a reason to hide a review.\n- RondConnect and application feedback is private to Zebron, with topics and trends.\n- Recommended order: courses; Market and services; RondConnect and applications; organizations and completed work.\n\n# For developers\n\n- All writes through callables `reviewAction` and `moderateReview`; totals and the item's copy change in the same transaction, so lists need no extra reads.\n- `firestore.deploy.rules` was 152,915 bytes on 23 December 2026, about 252,000 compiled of 256,000 (estimate). The design removes the `siteReviews` write rules to make room.\n- Two existing writers replace whole documents and would erase a stored rating: `scripts/lib/seed-program.mjs` (courses) and `companyFollowCount` (`companyStats`). Fix them before storing ratings there.\n- **Delete user** does not remove the person's `siteReviews` document today."
   },
   {
     "slug": "dev-assets-inventory-design",

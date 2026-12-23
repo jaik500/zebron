@@ -207,6 +207,10 @@ Cameroon and XAF first, US sellers may list in USD.
 
 ### Phase 4: reviews and reputation
 
+Now designed for the whole platform (courses, Market, services,
+applications) in ZEB-PLT-ARC-006, a draft waiting for the owner's decisions.
+The steps below are the original outline.
+
 - [ ] **4a Reviews** only after a request marked done by both sides
       (stars plus text, one per request, reply by the seller). Shown on the
       listing and the profile.
