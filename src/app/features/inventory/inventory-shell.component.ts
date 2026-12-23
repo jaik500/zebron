@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, HostListener, computed, effect, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, HostListener, computed, effect, inject, signal, untracked } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
@@ -153,7 +153,11 @@ export class InventoryShellComponent {
 
   constructor() {
     if (typeof window === 'undefined') return;
-    effect(() => void this.inventory.open(this.organizationId()));
+    effect(() => {
+      const id = this.organizationId();
+      // Untracked: opening changes the signals it reads, and would start itself again.
+      untracked(() => void this.inventory.open(id));
+    });
     // Members have one page; a tag they scan shows there when it is theirs.
     effect(() => {
       const path = this.url().split('?')[0];
