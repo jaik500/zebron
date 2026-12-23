@@ -32,8 +32,7 @@ Aux personnes d'une organisation qui utilise Zebron Équipements et inventaire
 La version anglaise est `ZEB-INV-UM-001-user-manual.md`.
 
 > Les bons de commande, la carte des dépendances et les rappels automatiques ne
-> font pas encore partie de l'application. **Le stock, les transferts et les
-> comptages (chapitres 8 à 10) sont en test et pas encore sur zebron.org.**
+> font pas encore partie de l'application.
 
 ## 2. Avant de commencer
 
@@ -225,8 +224,6 @@ les relations terminées** montre les anciennes.
 
 ## 8. Stock
 
-> En test ; pas encore sur zebron.org.
-
 **Stock** montre combien vous avez de chaque article sur chaque lieu. Le
 personnel le voit ; les gestionnaires et au-dessus le modifient et voient les
 coûts et les valeurs. Les ventes de Zebron POS baissent le stock toutes seules.
@@ -287,8 +284,6 @@ s'est passé à …**.
 
 ## 9. Transferts entre lieux
 
-> En test ; pas encore sur zebron.org.
-
 1. **Stock** → trois points → **Envoyer à un autre lieu**. Choisissez les deux
    lieux et les articles, et enregistrez. Le stock quitte tout de suite le
    premier lieu et le transfert reçoit un numéro : **En route**.
@@ -300,8 +295,6 @@ s'est passé à …**.
    Possible seulement avant la réception.
 
 ## 10. Comptages
-
-> En test ; pas encore sur zebron.org.
 
 Le magasin peut rester ouvert. Pour chaque article, Zebron compare votre
 comptage avec ce qui aurait dû être là au moment où vous l'avez compté.
@@ -378,4 +371,4 @@ au support Zebron avec l'étiquette de l'élément et une capture d'écran :
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Premier brouillon, pour la phase 1 |
 | 0.2 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Papier de caisse 80 mm (Epson TM-T20IV) |
-| 0.3 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitres 8 à 10 : stock, transferts et comptages (phase 2, sur le site de test seulement) |
+| 0.3 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitres 8 à 10 : stock, transferts et comptages (phase 2, sur zebron.org depuis ZEB-PLT-RN-096) |

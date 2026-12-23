@@ -730,6 +730,7 @@ export const FR_PARTNER: Readonly<Record<string, string>> = {
   "The POS data is being deleted.": "Les données du POS sont en cours de suppression.",
   "The POS data was deleted on {date} ({records} records).": "Les données du POS ont été supprimées le {date} ({records} enregistrements).",
   "Owners can ask Zebron to delete all the POS data, for example when you stop using it. The POS is switched off at once; the data is kept 30 days so you can export it or change your mind, then deleted for good, with any exports Zebron still keeps.": "Les propriétaires peuvent demander à Zebron de supprimer toutes les données du POS, par exemple quand vous arrêtez de l’utiliser. Le POS est désactivé tout de suite ; les données sont gardées 30 jours pour que vous puissiez les exporter ou changer d’avis, puis supprimées définitivement, avec les exports que Zebron conserve encore.",
+  "If your organization uses Zebron Assets & Inventory, its products and stock history stay, because both applications share them. Sales, refunds and tills are deleted.": "Si votre organisation utilise Zebron Équipements et inventaire, ses produits et l’historique du stock restent, car les deux applications les partagent. Les ventes, les remboursements et les caisses sont supprimés.",
   "Delete the POS data…": "Supprimer les données du POS…",
   "Type the organization name, {name}, to confirm.": "Tapez le nom de l’organisation, {name}, pour confirmer.",
   "Delete in 30 days": "Supprimer dans 30 jours",

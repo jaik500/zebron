@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.6
+version: 1.7
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -680,7 +680,7 @@ compte.
    **Exporter**, garder le fichier et transmettre en urgence.
 3. Non, jamais. La note explique l’écart.
 
-**Remboursements et corrections de stock (staging seulement)**
+**Remboursements et corrections de stock**
 
 *Démonstration :* comme gérant, **⋮ → Journal → Rembourser…** sur une vente en
 espèces : une pièce, **Peut être revendu**, une raison. Puis **Produits → Ajuster le
@@ -856,9 +856,8 @@ interest, outcomes and speed », « How Zebron counts visits (privacy) ».
 **Objectif :** montrer à une organisation comment savoir ce qu’elle possède, qui
 l’a, et comment le récupérer.
 
-> **Sur zebron.org** pour les organisations où Zebron l’active. Ne promettez pas le
-> stock et les comptages (deuxième partie ci-dessous, **staging seulement**), ni les
-> bons de commande et la carte des dépendances (pas construits). Entraînez-vous sur
+> **Sur zebron.org** pour les organisations où Zebron l’active. Ne promettez pas les
+> bons de commande ni la carte des dépendances (pas construits). Entraînez-vous sur
 > staging.
 
 **Démonstration** (Douala Supermarket → **Équipements et inventaire**)
@@ -906,7 +905,7 @@ l’a, et comment le récupérer.
 4. Non. **Remplacer une étiquette abîmée** imprime le même numéro.
 5. L’étiquette d’une autre organisation a été scannée. Rien n’est montré à son sujet.
 
-### Deuxième partie : stock, transferts et comptages (staging seulement)
+### Deuxième partie : stock, transferts et comptages
 
 **Objectif :** suivre la marchandise de la livraison à la caisse puis au comptage. Un
 seul processus, du début à la fin, environ 45 minutes. Il faut un gestionnaire, un
@@ -980,3 +979,4 @@ scanning for equipment », « Giving equipment to people and getting it back ».
 | 1.4 | 2026-12-23 | Zebron platform team (written with Claude) | Module 15 : le mode maintenance et les interrupteurs ferment les pages aux visiteurs |
 | 1.5 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Module 17 : Équipements et inventaire est sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.6 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Module 17, deuxième partie (stock, transferts, comptages) et remboursements dans le module 13 : staging seulement. Approbation du propriétaire nécessaire |
+| 1.7 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Les remboursements (module 13) et la deuxième partie du module 17 sont sur zebron.org. Approbation du propriétaire nécessaire |

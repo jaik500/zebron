@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.15
+version: 1.17
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -564,6 +564,10 @@ définitivement, avec les exports qu’il conserve encore ; la carte affiche
 alors la date et le nombre d’enregistrements supprimés. Chaque étape
 apparaît dans le journal d’audit.
 
+Si votre organisation utilise aussi Zebron Équipements et inventaire, ses
+produits et l’historique du stock restent, car les deux applications les
+partagent. Les ventes, les remboursements et les caisses sont supprimés.
+
 ## 15. L’application de votre organisation
 
 1. Sur votre tableau de bord, ouvrez **⋮** en haut à droite et choisissez
@@ -638,3 +642,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.13 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §12 : avis et retours sur les cours de l’organisation. Approbation du propriétaire nécessaire |
 | 1.14 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §4 à §8 corrigés d’après les vraies pages : le propriétaire est le compte qui envoie la demande ; profil en lecture seule après l’intégration ; pays changé par Zebron ; contenu d’Administration ; invitations. Approbation du propriétaire nécessaire |
 | 1.15 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : les invitations envoyées sont listées et peuvent être renvoyées ou annulées ; une nouvelle page de réservation commence avec le fuseau horaire de votre pays. Approbation du propriétaire nécessaire |
+| 1.17 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §14 : la suppression des données du POS garde le stock partagé avec Équipements et inventaire. Approbation du propriétaire nécessaire |

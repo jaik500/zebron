@@ -243,7 +243,7 @@ updates products with the same barcode (or PLU).
 Every sale lowers the stock. Products at or under their low-stock level show
 **Low**.
 
-**Correcting the stock** (being tested, not on the live till yet; needs a
+**Correcting the stock** (needs a
 connection): open the product, click **Adjust stock** and choose the reason:
 goods received, found, lost or stolen, used by us, or the number was wrong.
 Every correction is recorded with your name. If your organization uses Assets
@@ -267,7 +267,7 @@ and minute by minute. Filter by till or cashier, or tick
 **Only cancels, removals and reprints**. Sales made offline appear once the
 till has sent them.
 
-**Refunding goods** (being tested, not on the live till yet; needs a
+**Refunding goods** (needs a
 connection)
 
 1. Find the sale and click **Refund…**.
@@ -355,4 +355,4 @@ No. Each till needs its own name, or receipt numbers would clash.
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-05 | Zebron platform team (written with Claude) | First draft, from the POS app (English and French texts) and the Knowledge Center articles |
 | 1.0 | 2026-12-05 | Zebron owner | Approved ("Yes, approve them"); version 1.0 |
-| 1.1 | 2026-12-23 | Zebron platform team (written with Claude) | Refunds and **Adjust stock** (on the test till only). Owner approval needed |
+| 1.1 | 2026-12-23 | Zebron platform team (written with Claude) | Refunds and **Adjust stock** (released with ZEB-PLT-RN-096). Owner approval needed |

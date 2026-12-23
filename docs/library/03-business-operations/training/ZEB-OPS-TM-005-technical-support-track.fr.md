@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Formation des employés Zebron : Parcours assistance technique"
 application: Business operations
 type: Training workbook
-version: 1.5
+version: 1.6
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -316,8 +316,8 @@ Pour les organisations où Zebron l’a activé :
 | La personne est partie et la liste reste ouverte | Un élément n’est pas repris, ou une licence n’est pas libérée : **Retours** |
 | La valeur comptable est-elle bonne pour les impôts ? | C’est une estimation de gestion. Leur comptable décide |
 
-**Stock, comptages et remboursements : staging seulement.** Personne sur zebron.org ne
-les a encore. Pour les testeurs :
+**Stock, comptages et remboursements**, pour les organisations avec Équipements et
+inventaire (les remboursements aussi avec Zebron POS seul) :
 
 | Question | Réponse |
 | --- | --- |
@@ -836,3 +836,4 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | 1.3 | 2026-12-23 | Zebron platform team (written with Claude) | Avis sur les cours (staging seulement) |
 | 1.4 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Équipements et inventaire est sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.5 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Questions sur le stock, les comptages et les remboursements (staging seulement). Approbation du propriétaire nécessaire |
+| 1.6 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Le stock, les comptages et les remboursements sont sur zebron.org. Approbation du propriétaire nécessaire |

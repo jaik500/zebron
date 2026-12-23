@@ -20,7 +20,7 @@ language: en
 Every message of Assets & Inventory ends with its error ID, for example
 "(ZINV-TAG-002)". Messages are in English or French, depending on the
 person's language; the ID is the same. The `STK`, `CNT` and `RFD` messages come
-with phase 2 (stock, on staging only since 23 December 2026); all others apply
+with phase 2 (stock, on zebron.org since ZEB-PLT-RN-096); all others apply
 from phase 1.
 
 Escalate to a developer when an entry's "Must never happen" did happen, or when
@@ -539,4 +539,4 @@ by Zebron POS. **Must never happen:** more refunded than was sold on a receipt.
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-23 | Zebron platform team (drafted with Claude) | First draft, with phase 1 |
-| 0.2 | 2026-12-23 | Zebron platform team (drafted with Claude) | Phase 2: `ZINV-STK`, `ZINV-CNT` and `ZINV-RFD` (on staging only) |
+| 0.2 | 2026-12-23 | Zebron platform team (drafted with Claude) | Phase 2: `ZINV-STK`, `ZINV-CNT` and `ZINV-RFD` (released with ZEB-PLT-RN-096) |

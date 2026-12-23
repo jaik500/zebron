@@ -31,8 +31,7 @@ People in an organization that uses Zebron Assets & Inventory:
 The French version is `ZEB-INV-UM-001-user-manual.fr.md`.
 
 > Purchase orders, a map of dependencies and automatic reminders are not part
-> of the application yet. **Stock, transfers and counts (chapters 8 to 10) are
-> being tested and are not on zebron.org yet.**
+> of the application yet.
 
 ## 2. Before you start
 
@@ -211,8 +210,6 @@ If a link makes a loop, Zebron warns you. **Add anyway** only if it is true.
 
 ## 8. Stock
 
-> Being tested; not on zebron.org yet.
-
 **Stock** shows how many you have of each item at each location. Staff see it;
 managers and above change it, and see costs and values. Sales in Zebron POS
 lower the stock by themselves.
@@ -268,8 +265,6 @@ Everything is listed on the item's page, under **What happened at …**.
 
 ## 9. Transfers between locations
 
-> Being tested; not on zebron.org yet.
-
 1. **Stock** → three dots → **Send to another location**. Choose both places
    and the items, and save. The stock leaves the first place at once, and the
    transfer gets a number: **On the way**.
@@ -280,8 +275,6 @@ Everything is listed on the item's page, under **What happened at …**.
    Only possible until it is received.
 
 ## 10. Counts
-
-> Being tested; not on zebron.org yet.
 
 The shop can stay open. For each item, Zebron compares your count with what
 should have been there at the moment you counted it.
@@ -351,4 +344,4 @@ help**.
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-23 | Zebron platform team (drafted with Claude) | First draft, for phase 1 |
 | 0.2 | 2026-12-23 | Zebron platform team (drafted with Claude) | Receipt paper 80 mm (Epson TM-T20IV) |
-| 0.3 | 2026-12-23 | Zebron platform team (drafted with Claude) | Chapters 8 to 10: stock, transfers and counts (phase 2, on the test site only) |
+| 0.3 | 2026-12-23 | Zebron platform team (drafted with Claude) | Chapters 8 to 10: stock, transfers and counts (phase 2, on zebron.org since ZEB-PLT-RN-096) |

@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Zebron staff training: Feature map"
 application: Business operations
 type: Training workbook
-version: 1.7
+version: 1.8
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -103,8 +103,8 @@ map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026
 | Appointments | Online booking for small businesses | Customers without an account; staff | /book/{address} | ✔ | 12 | Article "Appointments" |
 | Zebron POS | Till for shops, sells offline | Staff and above | Its own website | ✔ see note | 13 | POS manual |
 | Zebron Assets & Inventory | Equipment, licences and services: who has what, QR tags, scanning, returns | Members see their equipment; staff and above the register | Dashboard card, once Zebron switches it on | ✔ | 17 | [Manual](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.md) |
-| Stock, transfers, counts by phone | One stock for shops and warehouses; a sale lowers it; count while selling | Staff see and count; managers change | **Assets and inventory → Stock**, **Counts** | **S** | 17 | [Manual](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.md) §8 to §10 |
-| Refunds and Adjust stock at the till | Refund goods of a receipt; correct stock with a reason | Managers | Test till: **Journal**, **Products** | **S** | 13 | POS manual §11, §13 |
+| Stock, transfers, counts by phone | One stock for shops and warehouses; a sale lowers it; count while selling | Staff see and count; managers change | **Assets and inventory → Stock**, **Counts** | ✔ | 17 | [Manual](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.md) §8 to §10 |
+| Refunds and Adjust stock at the till | Refund goods of a receipt; correct stock with a reason | Managers | Till: **Journal**, **Products** | ✔ | 13 | POS manual §11, §13 |
 
 > **Zebron POS:** its live website opened on 5 December 2026
 > ([RN-004](../../01-platform/release-notes/ZEB-PLT-RN-004-2026-12-05.md)); no
@@ -138,7 +138,7 @@ For organizations:
 
 | Not available | What to say |
 | --- | --- |
-| Purchase orders and dependency map in Assets & Inventory | Planned; not built. Stock and counts are on staging only. |
+| Purchase orders and dependency map in Assets & Inventory | Planned; not built. |
 | Subscriptions, prices or card payment for organizations | No prices are set up yet. |
 | Payment, delivery or buyer protection in Market and Services | People pay each other outside Zebron. |
 | Forgot password on the sign-in page | Support sends a reset email ([TM-005](ZEB-OPS-TM-005-technical-support-track.md) §6). |
@@ -158,3 +158,4 @@ For organizations:
 | 1.5 | 2026-12-23 | Zebron platform team (written with Claude) | Links to the configuration guides TM-006 and ZEB-PLT-TM-001; place of Contract & Billing and the audit log. Owner approval needed |
 | 1.6 | 2026-12-23 | Zebron platform team (written with Claude) | Assets & Inventory phase 1 is on zebron.org. Owner approval needed |
 | 1.7 | 2026-12-23 | Zebron platform team (written with Claude) | Stock, transfers, counts and till refunds: on staging only. Owner approval needed |
+| 1.8 | 2026-12-23 | Zebron platform team (written with Claude) | Stock, transfers, counts and till refunds are on zebron.org (ZEB-PLT-RN-096). Owner approval needed |

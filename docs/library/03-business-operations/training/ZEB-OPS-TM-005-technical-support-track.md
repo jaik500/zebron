@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Zebron staff training: Technical support track"
 application: Business operations
 type: Training workbook
-version: 1.5
+version: 1.6
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -305,8 +305,8 @@ For organizations Zebron has switched it on for:
 | The person left and the list is still open | Something is not taken back, or a licence seat is not free: **Returns** |
 | Is the book value right for tax? | It is a management estimate. Their accountant decides |
 
-**Stock, counts and refunds: staging only.** Nobody on zebron.org has them yet. For
-testers:
+**Stock, counts and refunds**, for organizations with Assets & Inventory (refunds also
+with Zebron POS alone):
 
 | Question | Answer |
 | --- | --- |
@@ -804,3 +804,4 @@ number of sales, exact message, and "nothing was cleared".
 | 1.3 | 2026-12-23 | Zebron platform team (written with Claude) | Course reviews (staging only) |
 | 1.4 | 2026-12-23 | Zebron platform team (written with Claude) | Assets & Inventory is on zebron.org. Owner approval needed |
 | 1.5 | 2026-12-23 | Zebron platform team (written with Claude) | Questions about stock, counts and refunds (staging only). Owner approval needed |
+| 1.6 | 2026-12-23 | Zebron platform team (written with Claude) | Stock, counts and refunds are on zebron.org. Owner approval needed |
