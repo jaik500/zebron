@@ -22,19 +22,19 @@ import { MAX_LABELS } from '../labels/label-drawing';
   imports: [FormsModule, MatIconModule, RouterLink, TranslatePipe],
   template: `
     <div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
-      <select class="h-10 min-w-0 rounded-lg border border-slate-300 bg-white px-3 text-sm" [ngModel]="typeId()" (ngModelChange)="typeId.set($event); setStatusFor(); reload()" [attr.aria-label]="'Type' | t">
+      <select class="h-10 min-w-0 truncate rounded-lg border border-slate-300 bg-white px-3 text-sm" [ngModel]="typeId()" (ngModelChange)="typeId.set($event); setStatusFor(); reload()" [attr.aria-label]="'Type' | t">
         <option value="">{{ 'All types' | t }}</option>
         @for (type of inventory.types(); track type.id) {
           <option [value]="type.id">{{ inventory.label(type.name) }}</option>
         }
       </select>
-      <select class="h-10 min-w-0 rounded-lg border border-slate-300 bg-white px-3 text-sm" [ngModel]="status()" (ngModelChange)="status.set($event); reload()" [attr.aria-label]="'Status' | t">
+      <select class="h-10 min-w-0 truncate rounded-lg border border-slate-300 bg-white px-3 text-sm" [ngModel]="status()" (ngModelChange)="status.set($event); reload()" [attr.aria-label]="'Status' | t">
         <option value="">{{ 'All statuses' | t }}</option>
         @for (item of statuses(); track item) {
           <option [value]="item">{{ statusLabels[item] | t }}</option>
         }
       </select>
-      <select class="h-10 min-w-0 rounded-lg border border-slate-300 bg-white px-3 text-sm" [ngModel]="storeId()" (ngModelChange)="storeId.set($event); reload()" [attr.aria-label]="'Location' | t">
+      <select class="h-10 min-w-0 truncate rounded-lg border border-slate-300 bg-white px-3 text-sm" [ngModel]="storeId()" (ngModelChange)="storeId.set($event); reload()" [attr.aria-label]="'Location' | t">
         <option value="">{{ 'All locations' | t }}</option>
         @for (item of inventory.locations(); track item.id) {
           <option [value]="item.id">{{ item.name }}</option>
