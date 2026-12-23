@@ -5,6 +5,7 @@ import { Router } from '@angular/router';
 
 import { I18nService } from '../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
+import { InventoryBar } from '../inventory-bar.service';
 import { InventoryDialogs } from '../inventory-dialogs.service';
 import { CURRENCIES, CatalogueItem, money } from '../inventory-model';
 import { FIELD_STYLES } from '../inventory-ui';
@@ -22,7 +23,6 @@ import { InventoryService, requestId } from '../inventory.service';
     } @else {
       <div class="flex flex-wrap items-center gap-2">
         <p class="m-0 flex-1 text-sm text-slate-600">{{ 'Models you buy more than once. Adding one to the register fills in its name, type and price, and scanning the maker’s barcode finds it.' | t }}</p>
-        <button type="button" class="btn btn-main" (click)="edit(null)" data-testid="catalogue-add"><mat-icon>add</mat-icon>{{ 'Add a model' | t }}</button>
       </div>
       @if (form(); as f) {
         <form class="card mt-4 grid grid-cols-1 gap-4 p-4 sm:grid-cols-2" (ngSubmit)="save()" data-testid="catalogue-form">
@@ -83,7 +83,9 @@ export class CatalogueComponent {
   protected barcodes = '';
 
   constructor() {
-    if (this.inventory.isManager()) void this.load();
+    if (!this.inventory.isManager()) return;
+    inject(InventoryBar).use({ items: [{ label: 'Add a model', icon: 'add', run: () => this.edit(null), id: 'catalogue-add' }] });
+    void this.load();
   }
 
   private async load(): Promise<void> {

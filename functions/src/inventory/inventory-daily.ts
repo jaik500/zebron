@@ -25,12 +25,13 @@ const REFRESH_MS = 60_000;
 export async function summarize(home: Home, storeId: string, storeName: string): Promise<Data> {
   const day = today();
   const [products, open] = await Promise.all([
-    home.tenant.collection("stores").doc(storeId).collection("products").select("name", "unit", "stock", "lowStock", "cost", "batches", "active", "itemId").get(),
+    home.tenant.collection("stores").doc(storeId).collection("products").select("name", "unit", "stock", "lowStock", "cost", "batches", "active", "itemId", "category").get(),
     home.tenant.collection("signals").where("storeId", "==", storeId).where("open", "==", true).get(),
   ]);
   const signals = new Set(open.docs.map((item) => String(item.get("productId"))));
   const lines: {productId: string; name: string; unit: string; no: string; expiry: string; qty: number}[] = [];
   let [items, value, low, negative, unlinked, uncosted] = [0, 0, 0, 0, 0, 0];
+  const categories = new Set<string>();
   let nextExpiry = "";
   const wrong: {product: QueryDocumentSnapshot; open: boolean}[] = [];
   for (const product of products.docs) {
@@ -39,6 +40,7 @@ export async function summarize(home: Home, storeId: string, storeName: string):
     const used = product.get("active") === true || stock !== 0;
     if (!used) continue;
     items++;
+    if (product.get("category")) categories.add(String(product.get("category")));
     if (typeof product.get("cost") === "number") value += Math.max(0, stock) * product.get("cost");
     else if (stock > 0) uncosted++;
     if (stock < 0) negative++;
@@ -62,6 +64,7 @@ export async function summarize(home: Home, storeId: string, storeName: string):
   }
   const summary = {
     storeId, storeName, day, items, value: Math.round(value), low, negative, unlinked, uncosted, expiringCount: lines.length,
+    categories: [...categories].sort().slice(0, 100),
     expired: lines.filter((line) => line.expiry < day).length, expiring: lines.slice(0, MAX_LISTED),
     // The next date that changes the expiring list without any movement.
     nextExpiry: nextExpiry ? addDays(nextExpiry, -EXPIRY_DAYS) : "",

@@ -163,10 +163,10 @@ describe('the web app’s copy', () => {
   it('has French for every error and every label', () => {
     const missing = new Set<string>();
     const need = (text: string) => FRENCH[text] === undefined && missing.add(text);
-    for (const file of ['inventory-core.ts', 'inventory-action.ts']) {
+    for (const file of ['inventory-core.ts', 'inventory-action.ts', 'inventory-stock.ts', 'inventory-counts.ts', 'stock-core.ts']) {
       const source = readFileSync(`functions/src/inventory/${file}`, 'utf8');
       const found = [...source.matchAll(/new InventoryError\("[A-Z0-9-]+", ("(?:[^"\\]|\\.)*")/g)];
-      expect(found.length).toBeGreaterThan(10);
+      expect(found.length).toBeGreaterThan(3);
       found.forEach(([, text]) => need(JSON.parse(text)));
       // Field names shown inside a message.
       for (const [, text] of source.matchAll(/(?:cleanNumber|cleanDate)\([^,]+, "([^"]+)"/g)) need(text);
