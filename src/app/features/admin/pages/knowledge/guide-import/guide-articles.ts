@@ -22,7 +22,7 @@ export interface GuideArticle {
   content: string;
 }
 
-export const GUIDE_EDITION = 377;
+export const GUIDE_EDITION = 378;
 
 export const GUIDE_ARTICLES: GuideArticle[] = [
   {
@@ -2262,5 +2262,35 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
       "Roles & access"
     ],
     "content": "# Short answer\n\n**Not yet.** Switching a task off for all managers (or one person), or giving one task to someone with a lower role, is planned under a future **Roles & access** tab in Administration, but it is not available today.\n\n# What you can do now\n\nEach person's **role** decides what they can do: Member, Staff, Manager, Administrator or Owner. To give someone fewer or more rights, open **Administration** → **Staff & Access Management** and use the person's **Role** menu (see **Inviting people and changing roles**). You can only choose roles below your own. Choose the lowest role that lets them do their work."
+  },
+  {
+    "slug": "dev-assets-inventory-design",
+    "title": "Zebron Assets & Inventory: design awaiting approval",
+    "summary": "Zebron Assets & Inventory (assets with QR tags, stock ledger shared with POS, requests, approvals and purchase orders) is a design document, ZEB-INV-ARC-001, awaiting the owner's approval; nothing is built yet.",
+    "applicationKey": "platform",
+    "contentType": "documentation",
+    "category": "Platform Administration",
+    "audience": [
+      "developer",
+      "admin"
+    ],
+    "tags": [
+      "assets",
+      "inventory",
+      "stock",
+      "asset tracking",
+      "qr tag",
+      "purchase order",
+      "purchase request",
+      "approval rules",
+      "suppliers",
+      "stock take",
+      "stock count",
+      "zebron assets & inventory",
+      "ZEB-INV-ARC-001",
+      "not built",
+      "roadmap"
+    ],
+    "content": "# Status\n\n**Design only, awaiting the owner's approval. Nothing is built.** Organizations cannot switch on Zebron Assets & Inventory yet, and the help assistant must not promise any of its screens. The design is the formal document **ZEB-INV-ARC-001** (`docs/library/02-applications/assets-inventory/ZEB-INV-ARC-001-assets-and-inventory.md`, version 0.1, Draft).\n\n# What it will be\n\nOne paid application per organization, **Zebron Assets & Inventory**, with one item catalogue for two kinds of things:\n\n- **Assets**, tracked one by one with a serial number and a QR tag (for example `ZB-LAP-0007`): lifecycle Requested, Approved, Ordered, Received, In stock, Assigned, In repair, Returned, Retired / Disposed / Lost; assigned to employee records, teams, locations or projects with a condition photo; a list of assets to return when an employment ends; warranty, insurance and service reminders; straight-line book value.\n- **Stock**, tracked by quantity per location as a ledger of movements (received, sold, transferred, adjusted, damaged, returned, counted), with batches and expiry (first expiry, first out), transfers, and stock takes on phones with camera scanning that work offline; differences are approved by a manager.\n\nThen requests with approval rules by amount, category and department (default: below 100,000 FCFA a manager, up to 1,000,000 FCFA an administrator, above that an administrator and the owner), purchase orders grouped by supplier as a branded PDF, receiving with partial deliveries, suppliers with prices and on-time history, \"when → then\" automation rules, dashboards on the shared engine and three-way match.\n\n# Planned phases\n\n| Phase | Delivers |\n| --- | --- |\n| 1 | Catalogue, assets, assignment, QR tags, offboarding returns |\n| 2 | Stock ledger with Zebron POS, transfers, counts |\n| 3 | Requests, approvals, purchase orders, receiving, suppliers |\n| 4 | Automation, maintenance, book value, dashboards, three-way match |\n\n# For developers\n\n- Proposed: all data under `tenants/{orgId}` in the organization's business data home (the `zebron-pos` database, or its dedicated database), with rules in the `zebron-pos` repository, so the main database's rules do not grow. Writes go through one callable, `inventoryAction`.\n- POS sales would stay exactly as today: the sale batch already writes `stockMovements` with `reason: \"sale\"` and lowers `products.stock`, so inventory adds no reads, writes or function runs per sale (option A).\n- Application key proposed: `assets-inventory`; document area `INV`; error IDs `ZINV-<area>-<NNN>`.\n\n# Decisions the owner must take\n\nShared stock ledger with POS (option A recommended) or a separate ledger that syncs; paid application per organization; Zebron (internal) as the first user for the Douala team's equipment; and the others listed in section 13 of the document (emails to suppliers, automatic ordering, retention, where the stock-take screen runs).\n\n> When phases are built, this article is replaced by user and developer articles for each part."
   },
 ];

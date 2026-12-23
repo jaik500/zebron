@@ -3,7 +3,7 @@ id: ZEB-GOV-STD-001
 title: Zebron Documentation Governance Standard
 application: Platform
 type: Standard
-version: 1.1
+version: 1.2
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -81,6 +81,7 @@ docs/library/
 ├── 02-applications/
 │   ├── pos/                       product, technical, manuals, training, SOPs,
 │   ├── appointments/              troubleshooting (one folder per application)
+│   ├── assets-inventory/
 │   └── <application>/
 └── 03-business-operations/        onboarding, support, sales, subscriptions,
     │                              vendors, business continuity
@@ -105,7 +106,7 @@ standard format.
 | APT | Appointments | PRD | Product requirements or overview |
 | OPS | Business operations | FS | Functional specification |
 | RCN | RondConnect | POL | Policy (terms, standards, rules people accept) |
-| | | ARC | Architecture |
+| INV | Zebron Assets & Inventory | ARC | Architecture |
 | | | DB | Data model |
 | | | API | API and integration reference |
 | | | SEC | Security |
@@ -247,3 +248,4 @@ read in the repository and summarised into articles.
 | --- | --- | --- | --- |
 | 1.0 | 2026-12-05 | Zebron platform team | First version, approved by the Zebron owner |
 | 1.1 | 2026-12-07 | Zebron platform team | Section 7: document types AGR (agreement templates) and COM (external communication templates), for the Partnerships library in `03-business-operations/partnerships/` |
+| 1.2 | 2026-12-22 | Zebron platform team (written with Claude) | Section 7: area code INV (Zebron Assets & Inventory), error IDs `ZINV-...`; section 6: folder `02-applications/assets-inventory/`. Awaiting the owner's approval with ZEB-INV-ARC-001 |
