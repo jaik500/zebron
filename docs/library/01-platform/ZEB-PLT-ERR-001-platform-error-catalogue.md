@@ -37,7 +37,7 @@ Rules: ZEB-GOV-STD-001 §11. Add platform errors here as they get IDs.
 | Application | Platform (Admin → Management dashboard) |
 | Severity | Low (no visitor is affected; visits keep being counted) |
 | Message shown | "The management dashboard is not available right now (ZPLT-INS-001)." |
-| Where | /admin/insights, and "Not available" on the Admin dashboard's Visitors this week and Speed cards |
+| Where | /admin/insights |
 | Since | 2026-12-22 (guide edition 367) |
 
 **What the person sees:** the page shows the message in a red box instead of
