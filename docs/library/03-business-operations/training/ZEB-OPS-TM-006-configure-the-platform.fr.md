@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-006
 title: "Formation des employés Zebron : Configurer la plateforme du début à la fin"
 application: Business operations
 type: Training workbook
-version: 0.3
+version: 0.4
 status: Draft
 owner: Zebron platform team
 approved_by: —
@@ -470,3 +470,4 @@ de réservation s’est ouverte sans compte, et qu’elle est maintenant archiv�
 | 0.1 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Première version, essayée sur staging. Approbation du propriétaire nécessaire |
 | 0.2 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Partie 8 : les interrupteurs marchent aussi sur zebron.org (ZEB-PLT-RN-093). Approbation du propriétaire nécessaire |
 | 0.3 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | La réservation commence avec le fuseau du pays ; les invitations envoyées se gèrent. Approbation du propriétaire nécessaire |
+| 0.4 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Les éléments publiés avec ZEB-PLT-RN-097 ne sont plus marqués « en cours d'essai ». Approbation du propriétaire nécessaire |

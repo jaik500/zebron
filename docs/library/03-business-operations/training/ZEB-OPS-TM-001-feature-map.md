@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Zebron staff training: Feature map"
 application: Business operations
 type: Training workbook
-version: 1.9
+version: 1.10
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -68,7 +68,7 @@ map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026
 | Feature | What it is | Who | Where | Status | Module | Read more |
 | --- | --- | --- | --- | --- | --- | --- |
 | Courses, programs, certificates | Lessons, quick checks, final exams | Everyone (progress needs an account) | /courses, /verify | ✔ | 6 | UM-003 §8 |
-| Course reviews and private feedback | Stars and texts from learners, replies, reports | Learners; managers and above reply; Zebron moderates | Course page; Manage courses → Reviews and feedback; /admin/reviews | S | 6 | UM-003 §8, UM-001 §12, UM-002 §10 |
+| Course reviews and private feedback | Stars and texts from learners, replies, reports | Learners; managers and above reply; Zebron moderates | Course page; Manage courses → Reviews and feedback; /admin/reviews | ✔ | 6 | UM-003 §8, UM-001 §12, UM-002 §10 |
 | Certifications | Ordered courses, then an exam | Learners | Courses → Certifications | ✔ | 6 | UM-003 §8 |
 | Career paths | From a job to a learning plan | Learners | Courses → My learning | ✔ | 6 | Article "Career paths" |
 | Coding Lab | Write and run code in the browser | Learners | Courses → Coding Lab | ✔ | 6 | Article "Zebron Coding Lab" |
@@ -104,7 +104,7 @@ map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026
 | Zebron POS | Till for shops, sells offline | Staff and above | Its own website | ✔ see note | 13 | POS manual |
 | Zebron Assets & Inventory | Equipment, licences and services: who has what, QR tags, scanning, returns | Members see their equipment; staff and above the register | Dashboard card, once Zebron switches it on | ✔ | 17 | [Manual](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.md) |
 | Stock, transfers, counts by phone | One stock for shops and warehouses; a sale lowers it; count while selling | Staff see and count; managers change | **Assets and inventory → Stock**, **Counts** | ✔ | 17 | [Manual](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.md) §8 to §10 |
-| Map, what is affected, tickets about equipment | What stops if this stops; **Report a problem**; repair from a ticket | Members report their own equipment; staff see the map; managers answer | An item → **Map**, **Tickets**; **My equipment** | **S** | 17 | [Manual](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.md) §11, §12 |
+| Map, what is affected, tickets about equipment | What stops if this stops; **Report a problem**; repair from a ticket | Members report their own equipment; staff see the map; managers answer | An item → **Map**, **Tickets**; **My equipment** | ✔ | 17 | [Manual](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.md) §11, §12 |
 | Refunds and Adjust stock at the till | Refund goods of a receipt; correct stock with a reason | Managers | Till: **Journal**, **Products** | ✔ | 13 | POS manual §11, §13 |
 
 > **Zebron POS:** its live website opened on 5 December 2026
@@ -161,3 +161,4 @@ For organizations:
 | 1.7 | 2026-12-23 | Zebron platform team (written with Claude) | Stock, transfers, counts and till refunds: on staging only. Owner approval needed |
 | 1.8 | 2026-12-23 | Zebron platform team (written with Claude) | Stock, transfers, counts and till refunds are on zebron.org (ZEB-PLT-RN-096). Owner approval needed |
 | 1.9 | 2026-12-23 | Zebron platform team (written with Claude) | Map, what is affected and tickets about equipment: on staging only. Owner approval needed |
+| 1.10 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-097 released is no longer marked as being tested. Owner approval needed |

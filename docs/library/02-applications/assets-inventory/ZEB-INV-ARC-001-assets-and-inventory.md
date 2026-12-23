@@ -3,7 +3,7 @@ id: ZEB-INV-ARC-001
 title: "Zebron Assets & Inventory (design)"
 application: Zebron Assets & Inventory
 type: Architecture
-version: 0.9
+version: 0.10
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -19,7 +19,7 @@ language: en
 
 **Draft for the owner's approval.** Phase 1 is on zebron.org since
 23 December 2026 (ZEB-PLT-RN-095), phase 2 since ZEB-PLT-RN-096, switched on
-per organization. Phase 1b is on staging only and waits for the owner's word.
+per organization. Phase 1b is there since ZEB-PLT-RN-097.
 Phases 3 and 4 are not built. Where the built phases differ from the text
 below, sections 15.4, 15.5 and 15.6 are right.
 
@@ -1294,7 +1294,7 @@ organizations have both. Phase 1 (released) keeps working with every step: its
 catalogue items all carry `kind: "ci"` and its tests pass unchanged. No data migration: a manager
 links the products of each store.
 
-### 15.6 Phase 1b as built (23 December 2026, on staging only)
+### 15.6 Phase 1b as built (23 December 2026, ZEB-PLT-RN-097)
 
 | Subject | As built |
 | --- | --- |
@@ -1456,3 +1456,4 @@ with phase 1). Messages people can meet show the ID.
 | 0.7 | 2026-12-23 | Zebron platform team (written with Claude) | Phase 2 built and on staging: section 15.5 records where it differs, the collections to add to offboarding, and the release order; error area `RFD` |
 | 0.8 | 2026-12-23 | Zebron platform team (written with Claude) | Phase 2 released (ZEB-PLT-RN-096); stock stays when only the POS data is deleted |
 | 0.9 | 2026-12-23 | Zebron platform team (written with Claude) | Phase 1b built, on staging only: section 15.6 records where it differs from sections 5.6, 5.7, 5.10, 7.4 and 9; error IDs ZINV-TKT-003 and -004 |
+| 0.10 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-097 released is no longer marked as being tested. Owner approval needed |

@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-006
 title: "Zebron staff training: Configure the platform from start to finish"
 application: Business operations
 type: Training workbook
-version: 0.3
+version: 0.4
 status: Draft
 owner: Zebron platform team
 approved_by: —
@@ -238,7 +238,7 @@ organization**. The owner's own page is read-only.
 To refuse, write a note first: **Reject** needs it, and the organization reads it.
 
 > **Do not offer Zebron POS to customers yet** (decision of the Zebron owner).
-> **Assets & Inventory** is on staging only.
+> **Assets & Inventory** is on zebron.org since 23 December 2026.
 
 ### Online booking
 
@@ -457,3 +457,4 @@ page opened without an account, and it is now archived.
 | 0.1 | 2026-12-23 | Zebron platform team (written with Claude) | First draft, tried on staging. Owner approval needed |
 | 0.2 | 2026-12-23 | Zebron platform team (written with Claude) | Part 8: the switches work on zebron.org too (ZEB-PLT-RN-093). Owner approval needed |
 | 0.3 | 2026-12-23 | Zebron platform team (written with Claude) | Booking starts with the country's time zone; sent invitations can be managed. Owner approval needed |
+| 0.4 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-097 released is no longer marked as being tested. Owner approval needed |

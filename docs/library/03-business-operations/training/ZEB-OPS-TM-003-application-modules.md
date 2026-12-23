@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.8
+version: 1.9
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -298,7 +298,7 @@ onboarding checklist".
 courses, an exam and a credential", "Reading your own documents in Zebron (My
 documents)".
 
-### Course reviews (staging only)
+### Course reviews
 
 **For:** support, trainers and platform administrators. **Goal:** explain a
 review from the learner to the reply, and decide on a held or reported one.
@@ -634,6 +634,22 @@ account.
    keep the file and escalate as urgent.
 3. No, never. The note explains the difference.
 
+**Accounts for cashiers**
+
+*Demonstrate:* invite a person with the **Staff** role (**Administration → Staff &
+Access Management → Invite member**), accept as that person, sign in at the till and
+show the name in the top bar. Then **Sign out** and sign in as someone else.
+
+*Exercise (staging):* the shop's cashier left today. Sign them out of the till, then
+**Deactivate** them. Reactivate them afterwards.
+
+*Check:* 1. Can a shop use one account for all cashiers? It should not: sales are
+recorded under the person signed in. 2. The internet is down and the shift changes.
+What do you advise? Do not sign out: every sign-in needs internet. 3. A shop asks you
+to create a cashier's password. What do you say? No: the cashier chooses it, and
+Zebron never asks for it. 4. Is there a practice mode? No. On zebron.org every sale is
+real.
+
 **Refunds and stock corrections**
 
 *Demonstrate:* as manager, **⋮ → Journal → Refund…** on a cash sale: one piece,
@@ -800,8 +816,7 @@ outcomes and speed", "How Zebron counts visits (privacy)".
 get it back.
 
 > **On zebron.org** for organizations Zebron switches it on for. Do not promise
-> purchase orders (not built). The third part (map and tickets) is on staging only:
-> do not promise it yet. Practise on staging.
+> purchase orders (not built). Practise on staging.
 
 **Demonstrate** (Douala Supermarket → **Assets and inventory**)
 
@@ -887,7 +902,7 @@ to finish, about 45 minutes. You need a manager, a staff member and the test til
 4. Sales that arrive after the approval are not in the correction.
 5. Probably not. More was sold than recorded: look for a delivery nobody entered.
 
-### Third part: map, what is affected, tickets (staging only)
+### Third part: map, what is affected, tickets
 
 **Goal:** follow a broken item from the report to its return, and see what it
 stops. About 30 minutes. You need a member, a manager, and three linked items.
@@ -958,3 +973,4 @@ scanning for equipment", "Giving equipment to people and getting it back".
 | 1.6 | 2026-12-23 | Zebron platform team (written with Claude) | Module 17, second part (stock, transfers, counts) and refunds in Module 13: staging only. Owner approval needed |
 | 1.7 | 2026-12-23 | Zebron platform team (written with Claude) | Module 13 refunds and Module 17 second part are on zebron.org. Owner approval needed |
 | 1.8 | 2026-12-23 | Zebron platform team (written with Claude) | Module 17, third part (map, what is affected, tickets): staging only. Owner approval needed |
+| 1.9 | 2026-12-23 | Zebron platform team (written with Claude) | Module 13: accounts for cashiers. Module 6 course reviews and Module 17 third part are on zebron.org. Owner approval needed |

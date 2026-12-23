@@ -3,7 +3,7 @@ id: ZEB-POS-UM-001
 title: "Zebron POS : Manuel du caissier et du gérant"
 application: Zebron POS
 type: User manual
-version: 1.2
+version: 1.3
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -59,8 +59,8 @@ Gérants, en plus :
 - **Un ordinateur ou une tablette avec Chrome** à la caisse. Un lecteur de
   codes-barres et une imprimante de reçus Epson TM-T20IV sont recommandés,
   mais pas obligatoires.
-- **Internet pour la première connexion.** Ensuite, la caisse fonctionne
-  aussi sans internet.
+- **Internet à chaque connexion d'une personne.** Une fois connecté, un caissier
+  peut continuer à vendre sans internet.
 
 > Faites confirmer par un comptable le taux de TVA, les produits exonérés et
 > les mentions obligatoires du reçu avant de vendre à vos clients.
@@ -99,6 +99,24 @@ connecter.
 >   connectée.
 > - « Aucun magasin. Demandez à un responsable d'ouvrir Zebron POS et d'en
 >   créer un. » Un gérant doit d'abord créer le magasin (chapitre 10).
+
+### Les comptes des caissiers
+
+- **Une personne, un compte.** Chaque vente est enregistrée au nom de la personne
+  connectée. Ne partagez jamais un mot de passe et ne l'écrivez pas à la caisse.
+- Un gérant invite chaque caissier dans Zebron, sur la page d'administration de
+  l'organisation, avec le rôle **Personnel**. Le caissier choisit lui-même son
+  mot de passe.
+- **À la fin du service**, cliquez sur **Se déconnecter** ; la personne suivante
+  se connecte. **Si internet est coupé, ne vous déconnectez pas :** personne ne
+  pourrait se reconnecter avant son retour.
+- Sur une caisse utilisée par plusieurs personnes, ne laissez pas Chrome
+  enregistrer les mots de passe.
+- **Quand un caissier part**, un gérant le déconnecte de la caisse et désactive
+  son accès dans Zebron le jour même.
+
+> La caisse n'a pas de mode d'entraînement : chaque vente est réelle.
+> Entraînez-vous avec un gérant, qui rembourse ensuite la vente.
 
 ## 5. Passer d'une page à l'autre
 
@@ -391,3 +409,4 @@ mélangeraient.
 | 1.0 | 2026-12-05 | Propriétaire de Zebron | Approuvé (« Yes, approve them ») ; version 1.0 |
 | 1.1 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Remboursements et **Ajuster le stock** (publiés avec ZEB-PLT-RN-096). Approbation du propriétaire nécessaire |
 | 1.2 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Ancien prix ou stock après un changement de caissier : recharger la page. Approbation du propriétaire nécessaire |
+| 1.3 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §4 : comptes des caissiers (un par personne, fin de service, départ). Corrigé : chaque connexion demande internet, pas seulement la première. Approbation du propriétaire nécessaire |

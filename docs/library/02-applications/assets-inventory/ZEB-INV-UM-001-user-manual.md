@@ -3,7 +3,7 @@ id: ZEB-INV-UM-001
 title: "Zebron Assets & Inventory: User manual"
 application: Zebron Assets & Inventory
 type: User manual
-version: 0.4
+version: 0.5
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -31,8 +31,6 @@ People in an organization that uses Zebron Assets & Inventory:
 The French version is `ZEB-INV-UM-001-user-manual.fr.md`.
 
 > Purchase orders and automatic reminders are not part of the application yet.
-> The map, "what is affected" and tickets about equipment (chapters 11 and 12)
-> are being tested and are not on zebron.org yet.
 
 ## 2. Before you start
 
@@ -419,3 +417,4 @@ help**.
 | 0.2 | 2026-12-23 | Zebron platform team (drafted with Claude) | Receipt paper 80 mm (Epson TM-T20IV) |
 | 0.3 | 2026-12-23 | Zebron platform team (drafted with Claude) | Chapters 8 to 10: stock, transfers and counts (phase 2, on zebron.org since ZEB-PLT-RN-096) |
 | 0.4 | 2026-12-23 | Zebron platform team (drafted with Claude) | Chapters 11 and 12: map, what is affected, tickets and Report a problem (phase 1b, not on zebron.org yet) |
+| 0.5 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-097 released is no longer marked as being tested. Owner approval needed |

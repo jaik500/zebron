@@ -65,7 +65,7 @@ Firebase projects: **zebron-2b49f** (production) and **zebron-staging**
 (staging; see section 10). The local app (`ng serve`, http://localhost:4200)
 talks to the **live** production project unless built for staging. New rules
 and functions must be deployed before they work locally.
-Architecture: `docs/library/01-platform/ZEB-PLT-ARC-001-platform-architecture.md`. Proposed, not built: separate application databases (ZEB-PLT-ARC-002). Approved and partly built: the configuration and automation foundation (ZEB-PLT-ARC-003): settings register and resolver, country profiles (Admin → Configuration → Country profiles). ARC-002 waits for the owner's decision. Shared reviews and feedback for courses, Market, services and applications (ZEB-PLT-ARC-006) is a draft design; nothing is built, and only the home page has reviews.
+Architecture: `docs/library/01-platform/ZEB-PLT-ARC-001-platform-architecture.md`. Proposed, not built: separate application databases (ZEB-PLT-ARC-002). Approved and partly built: the configuration and automation foundation (ZEB-PLT-ARC-003): settings register and resolver, country profiles (Admin → Configuration → Country profiles). ARC-002 waits for the owner's decision. Shared reviews and feedback for courses, Market, services and applications (ZEB-PLT-ARC-006) is a draft design; phase 1 (courses) is built and on zebron.org since ZEB-PLT-RN-097. The later phases (Market, services, applications) wait for the owner.
 
 ## 3. Repository layout
 
@@ -729,7 +729,7 @@ Community into a country-first professional network (profiles, communities,
 company pages), then a freelance services marketplace, reviews, payments and
 products: `docs/PROFESSIONAL-NETWORK-PLAN.md`.
 **Zebron Assets & Inventory** (phases 1 and 2 on zebron.org since 23 Dec 2026,
-switched on per organization by Zebron; phase 1b on staging only; phases 3 and 4 not built), one paid application: light asset management
+switched on per organization by Zebron; phase 1b since ZEB-PLT-RN-097; phases 3 and 4 not built), one paid application: light asset management
 with a configuration database (equipment, software, licences, services,
 networks and contracts as CIs, typed relationships, dependency map and
 impact), QR and Code 128 tags with scanning, support tickets linked to CIs,
@@ -761,7 +761,7 @@ refunds, `stores/{s}/refunds`). Collections added: `transfers`, `counts`, `summa
 order for production: `zebron-pos` rules and indexes, functions, platform web, POS
 website. Deleting an organization's POS data keeps `products` and `stockMovements`
 when it has (or had) inventory.
-Phase 1b in the code (staging only since 23 Dec 2026): map, impact and tickets. The
+Phase 1b in the code (on zebron.org since ZEB-PLT-RN-097): map, impact and tickets. The
 browser follows the links (`src/app/features/inventory/graph/graph-model.ts`, pure,
 with caps); tickets hold `ciIds` and `ciLinks`, items hold the counters `tickets`,
 counted again by `functions/src/inventory/ticket-links.ts` whenever a linked ticket

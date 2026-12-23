@@ -3,7 +3,7 @@ id: ZEB-INV-UM-001
 title: "Zebron Équipements et inventaire : Manuel d'utilisation"
 application: Zebron Assets & Inventory
 type: User manual
-version: 0.4
+version: 0.5
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -32,9 +32,7 @@ Aux personnes d'une organisation qui utilise Zebron Équipements et inventaire
 La version anglaise est `ZEB-INV-UM-001-user-manual.md`.
 
 > Les bons de commande et les rappels automatiques ne font pas encore partie de
-> l'application. La carte, « ce qui est touché » et les demandes sur les
-> équipements (chapitres 11 et 12) sont en cours d'essai et ne sont pas encore
-> sur zebron.org.
+> l'application.
 
 ## 2. Avant de commencer
 
@@ -458,3 +456,4 @@ au support Zebron avec l'étiquette de l'élément et une capture d'écran :
 | 0.2 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Papier de caisse 80 mm (Epson TM-T20IV) |
 | 0.3 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitres 8 à 10 : stock, transferts et comptages (phase 2, sur zebron.org depuis ZEB-PLT-RN-096) |
 | 0.4 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitres 11 et 12 : carte, ce qui est touché, demandes et Signaler un problème (phase 1b, pas encore sur zebron.org) |
+| 0.5 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Les éléments publiés avec ZEB-PLT-RN-097 ne sont plus marqués « en cours d'essai ». Approbation du propriétaire nécessaire |

@@ -3,7 +3,7 @@ id: ZEB-POS-UM-001
 title: "Zebron POS: Cashier and manager manual"
 application: Zebron POS
 type: User manual
-version: 1.2
+version: 1.3
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -58,8 +58,8 @@ Managers, also:
   Zebron approves it.
 - **A computer or tablet with Chrome** at the till. A barcode scanner and an
   Epson TM-T20IV receipt printer are recommended, but not required.
-- **Internet to sign in the first time.** After that, the till keeps working
-  without internet.
+- **Internet each time someone signs in.** Once signed in, a cashier can keep
+  selling without internet.
 
 > Have an accountant confirm the VAT rate, which products are exempt and what
 > your receipts must show before you sell to customers.
@@ -93,6 +93,23 @@ The till remembers its store: the next person only signs in.
 >   the page (F5) after the new person signs in.
 > - "No store yet. Ask a manager to open Zebron POS and create one." A
 >   manager must create the store first (chapter 10).
+
+### Accounts for cashiers
+
+- **One person, one account.** Each sale is recorded under the person signed in.
+  Never share a password or write it at the till.
+- A manager invites each cashier in Zebron (**Administration → Staff & Access
+  Management → Invite member**) with the **Staff** role. The cashier chooses
+  their own password.
+- **At the end of a shift**, click **Sign out**; the next person signs in.
+  **If the internet is down, do not sign out:** nobody could sign in again until
+  it is back.
+- On a till that several people use, do not let Chrome save passwords.
+- **When a cashier leaves**, a manager signs them out of the till and chooses
+  **Deactivate** in **Administration** the same day.
+
+> The till has no practice mode: every sale is real. Practise with a manager, who
+> then refunds the sale.
 
 ## 5. Moving between pages
 
@@ -359,3 +376,4 @@ No. Each till needs its own name, or receipt numbers would clash.
 | 1.0 | 2026-12-05 | Zebron owner | Approved ("Yes, approve them"); version 1.0 |
 | 1.1 | 2026-12-23 | Zebron platform team (written with Claude) | Refunds and **Adjust stock** (released with ZEB-PLT-RN-096). Owner approval needed |
 | 1.2 | 2026-12-23 | Zebron platform team (written with Claude) | Old price or stock after a change of cashier: reload the page. Owner approval needed |
+| 1.3 | 2026-12-23 | Zebron platform team (written with Claude) | §4: accounts for cashiers (one each, end of a shift, leaving). Corrected: every sign-in needs internet, not only the first. Owner approval needed |

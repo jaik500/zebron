@@ -3,7 +3,7 @@ id: ZEB-INV-ERR-001
 title: "Zebron Assets & Inventory: Error catalogue"
 application: Zebron Assets & Inventory
 type: Error catalogue
-version: 0.3
+version: 0.4
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -21,7 +21,7 @@ Every message of Assets & Inventory ends with its error ID, for example
 "(ZINV-TAG-002)". Messages are in English or French, depending on the
 person's language; the ID is the same. The `STK`, `CNT` and `RFD` messages come
 with phase 2 (stock, on zebron.org since ZEB-PLT-RN-096), the `TKT` messages
-with phase 1b (tickets, on staging only); all others apply from phase 1.
+with phase 1b (tickets); all others apply from phase 1.
 
 Escalate to a developer when an entry's "Must never happen" did happen, or when
 the steps here do not help. Send the error ID, the time, the organization, the
@@ -561,3 +561,4 @@ of one of its tickets.
 | 0.1 | 2026-12-23 | Zebron platform team (drafted with Claude) | First draft, with phase 1 |
 | 0.2 | 2026-12-23 | Zebron platform team (drafted with Claude) | Phase 2: `ZINV-STK`, `ZINV-CNT` and `ZINV-RFD` (released with ZEB-PLT-RN-096) |
 | 0.3 | 2026-12-23 | Zebron platform team (drafted with Claude) | Phase 1b: `ZINV-TKT` (on staging only) |
+| 0.4 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-097 released is no longer marked as being tested. Owner approval needed |

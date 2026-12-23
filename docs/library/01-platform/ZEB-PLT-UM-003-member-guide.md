@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.69
+version: 1.70
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -161,8 +161,7 @@ card to open it.
   open **Assets and inventory** in the organization to see what you were given.
   Press **Confirm receipt** for each item; you can add a photo of its condition.
   You get a notification when something is given to you. **Report a problem**
-  sends your organization's managers a support ticket about that item (being
-  tested, not on zebron.org yet).
+  sends your organization's managers a support ticket about that item.
 - **Save** a job (signed in); saved jobs are on **My jobs** (`/jobs/my`).
 - **Job alerts**: on My jobs, **New alert** → keywords, state, arrangement, type
   → **Create alert**. Up to 5 alerts, emailed once a day.
@@ -603,7 +602,7 @@ their service.
   urgency and describe the problem. Choose who answers: **Your organization**
   (courses, access, schedules) or **Zebron Support** (the website, your
   account, bugs). Follow replies in **My tickets**. For equipment you were
-  given, use **My equipment → Report a problem** (being tested): the ticket then
+  given, use **My equipment → Report a problem**: the ticket then
   names the item.
 - Statuses: **Open → In progress → Waiting on requester → Resolved → Closed**.
   Replying reopens a ticket.
@@ -717,3 +716,4 @@ ticket at `/support`.
 | 1.67 | 2026-12-23 | Zebron platform team (written with Claude) | §7: My equipment (confirm receipt); §5: dark mode in Assets and inventory. Owner approval needed |
 | 1.68 | 2026-12-23 | Zebron platform team (written with Claude) | §8: course reviews and private feedback. Owner approval needed |
 | 1.69 | 2026-12-23 | Zebron platform team (written with Claude) | §7 and §13: report a problem with your equipment (staging only). Owner approval needed |
+| 1.70 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-097 released is no longer marked as being tested. Owner approval needed |

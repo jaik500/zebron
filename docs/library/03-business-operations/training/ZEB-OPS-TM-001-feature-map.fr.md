@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Formation des employés Zebron : Carte des fonctionnalités"
 application: Business operations
 type: Training workbook
-version: 1.9
+version: 1.10
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -70,7 +70,7 @@ le [registre](../../REGISTER.md). Cette carte correspond à la version
 | Fonctionnalité | Ce que c’est | Qui | Où | État | Module | En savoir plus |
 | --- | --- | --- | --- | --- | --- | --- |
 | Cours, programmes, certificats | Leçons, contrôles rapides, examens finaux | Tout le monde (compte pour la progression) | /courses, /verify | ✔ | 6 | UM-003 §8 |
-| Avis sur les cours et retours privés | Étoiles et textes des apprenants, réponses, signalements | Apprenants ; les gestionnaires et au-dessus répondent ; Zebron modère | Page du cours ; Gérer les cours → Avis et retours ; /admin/reviews | S | 6 | UM-003 §8, UM-001 §12, UM-002 §10 |
+| Avis sur les cours et retours privés | Étoiles et textes des apprenants, réponses, signalements | Apprenants ; les gestionnaires et au-dessus répondent ; Zebron modère | Page du cours ; Gérer les cours → Avis et retours ; /admin/reviews | ✔ | 6 | UM-003 §8, UM-001 §12, UM-002 §10 |
 | Certifications | Cours dans l’ordre, puis un examen | Apprenants | Cours → Certifications | ✔ | 6 | UM-003 §8 |
 | Parcours de carrière | D’un métier à un plan d’apprentissage | Apprenants | Cours → Mon apprentissage | ✔ | 6 | Article « Career paths » |
 | Coding Lab | Écrire et exécuter du code dans le navigateur | Apprenants | Cours → Coding Lab | ✔ | 6 | Article « Zebron Coding Lab » |
@@ -106,7 +106,7 @@ le [registre](../../REGISTER.md). Cette carte correspond à la version
 | Zebron POS | Caisse pour magasins, vend hors ligne | Personnel et au-dessus | Son propre site | ✔ voir note | 13 | Manuel POS |
 | Zebron Équipements et inventaire (Assets & Inventory) | Équipements, licences et services : qui a quoi, étiquettes QR, scan, retours | Les membres voient leurs équipements ; personnel et au-dessus, le registre | Carte du tableau de bord, une fois activé par Zebron | ✔ | 17 | [Manuel](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.fr.md) |
 | Stock, transferts, comptages au téléphone | Un seul stock pour magasins et entrepôts ; une vente le baisse ; on compte pendant les ventes | Le personnel voit et compte ; les gestionnaires modifient | **Équipements et inventaire → Stock**, **Comptages** | ✔ | 17 | [Manuel](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.fr.md) §8 à §10 |
-| Carte, ce qui est touché, demandes sur les équipements | Ce qui s’arrête si ceci s’arrête ; **Signaler un problème** ; réparation depuis une demande | Les membres signalent leurs propres équipements ; le personnel voit la carte ; les gestionnaires répondent | Un élément → **Carte**, **Demandes** ; **Mes équipements** | **S** | 17 | [Manuel](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.fr.md) §11, §12 |
+| Carte, ce qui est touché, demandes sur les équipements | Ce qui s’arrête si ceci s’arrête ; **Signaler un problème** ; réparation depuis une demande | Les membres signalent leurs propres équipements ; le personnel voit la carte ; les gestionnaires répondent | Un élément → **Carte**, **Demandes** ; **Mes équipements** | ✔ | 17 | [Manuel](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.fr.md) §11, §12 |
 | Remboursements et Ajuster le stock à la caisse | Rembourser la marchandise d’un reçu ; corriger le stock avec une raison | Gestionnaires | Caisse : **Journal**, **Produits** | ✔ | 13 | Manuel POS §11, §13 |
 
 > **Zebron POS :** son site réel a ouvert le 5 décembre 2026
@@ -164,3 +164,4 @@ les organisations :
 | 1.7 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Stock, transferts, comptages et remboursements à la caisse : sur staging seulement. Approbation du propriétaire nécessaire |
 | 1.8 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Stock, transferts, comptages et remboursements à la caisse sont sur zebron.org (ZEB-PLT-RN-096). Approbation du propriétaire nécessaire |
 | 1.9 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Carte, ce qui est touché et demandes sur les équipements : staging seulement. Approbation du propriétaire nécessaire |
+| 1.10 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Les éléments publiés avec ZEB-PLT-RN-097 ne sont plus marqués « en cours d'essai ». Approbation du propriétaire nécessaire |

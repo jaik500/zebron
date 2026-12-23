@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Formation des employés Zebron : Parcours assistance technique"
 application: Business operations
 type: Training workbook
-version: 1.7
+version: 1.8
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -149,10 +149,10 @@ qui tient le Centre de connaissances. La prochaine demande sera plus facile.
 | **Terminer et continuer** est gris | Une réponse du contrôle rapide n’est pas encore juste |
 | La progression n’a pas pu être enregistrée | Recharger la page. Si cela se répète, transmettre |
 | Une leçon est en anglais | La plupart des cours sont en anglais seulement ; les programmes en deux langues affichent **Lire en français** |
-| Pas de bouton **Donner votre avis** (staging seulement) | La moitié des leçons doit être faite, dans la copie de cette langue. L’équipe du cours ne peut pas donner d’avis |
-| « Vous seul voyez cet avis pour l’instant » (staging seulement) | Zebron le lit d’abord. Un administrateur de la plateforme décide dans Admin → Reviews → Cours |
-| « Retirez ce mauvais avis » (staging seulement) | Jamais à cause des étoiles. L’équipe peut répondre ; insultes ou informations privées : **Signaler** |
-| ZPLT-REV-001 à 004 (staging seulement) | Recharger et réessayer. Si cela se répète, transmettre avec le code |
+| Pas de bouton **Donner votre avis** | La moitié des leçons doit être faite, dans la copie de cette langue. L’équipe du cours ne peut pas donner d’avis |
+| « Vous seul voyez cet avis pour l’instant » | Zebron le lit d’abord. Un administrateur de la plateforme décide dans Admin → Reviews → Cours |
+| « Retirez ce mauvais avis » | Jamais à cause des étoiles. L’équipe peut répondre ; insultes ou informations privées : **Signaler** |
+| ZPLT-REV-001 à 004 | Recharger et réessayer. Si cela se répète, transmettre avec le code |
 
 **Emplois et recrutement**
 
@@ -330,8 +330,7 @@ inventaire (les remboursements aussi avec Zebron POS seul) :
 | Le remboursement est refusé (ZINV-RFD-004) | La vente est encore sur une caisse hors ligne. Remettez cette caisse en ligne |
 | Le stock n’est pas la somme de ce qui s’est passé | À transmettre en urgence, avec l’article et le lieu. Ne le corrigez pas d’abord |
 
-**Carte et demandes sur les équipements** (staging seulement : sur zebron.org, répondez que
-ce n’est pas encore disponible) :
+**Carte et demandes sur les équipements :**
 
 | Question | Réponse |
 | --- | --- |
@@ -850,3 +849,4 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | 1.5 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Questions sur le stock, les comptages et les remboursements (staging seulement). Approbation du propriétaire nécessaire |
 | 1.6 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Le stock, les comptages et les remboursements sont sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.7 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Questions sur la carte et les demandes sur les équipements (staging seulement). Approbation du propriétaire nécessaire |
+| 1.8 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Les éléments publiés avec ZEB-PLT-RN-097 ne sont plus marqués « en cours d'essai ». Approbation du propriétaire nécessaire |

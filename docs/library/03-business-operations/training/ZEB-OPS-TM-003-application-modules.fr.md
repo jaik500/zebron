@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.8
+version: 1.9
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -324,7 +324,7 @@ certificat.
 ordered courses, an exam and a credential », « Reading your own documents in Zebron
 (My documents) ».
 
-### Avis sur les cours (staging seulement)
+### Avis sur les cours
 
 **Pour :** l’assistance, les formateurs et les administrateurs de la plateforme.
 **Objectif :** expliquer un avis, de l’apprenant à la réponse, et décider d’un avis
@@ -680,6 +680,24 @@ compte.
    **Exporter**, garder le fichier et transmettre en urgence.
 3. Non, jamais. La note explique l’écart.
 
+**Les comptes des caissiers**
+
+*Démonstration :* inviter une personne avec le rôle **Personnel** depuis la page
+d'administration de l'organisation, accepter comme cette personne, se connecter à la
+caisse et montrer son nom dans la barre du haut. Puis **Se déconnecter** et se
+connecter avec un autre compte.
+
+*Exercice (staging) :* le caissier est parti aujourd'hui. Déconnectez-le de la caisse,
+puis désactivez son accès. Réactivez-le ensuite.
+
+*Vérification :* 1. Un magasin peut-il utiliser un seul compte pour tous les
+caissiers ? Il ne le faut pas : les ventes sont enregistrées au nom de la personne
+connectée. 2. Internet est coupé et l'équipe change. Que conseillez-vous ? Ne pas se
+déconnecter : chaque connexion demande internet. 3. Un magasin vous demande de créer le
+mot de passe d'un caissier. Que répondez-vous ? Non : le caissier le choisit, et Zebron
+ne le demande jamais. 4. Y a-t-il un mode d'entraînement ? Non. Sur zebron.org, chaque
+vente est réelle.
+
 **Remboursements et corrections de stock**
 
 *Démonstration :* comme gérant, **⋮ → Journal → Rembourser…** sur une vente en
@@ -857,8 +875,7 @@ interest, outcomes and speed », « How Zebron counts visits (privacy) ».
 l’a, et comment le récupérer.
 
 > **Sur zebron.org** pour les organisations où Zebron l’active. Ne promettez pas les
-> bons de commande (pas construits). La troisième partie (carte et demandes) est
-> sur staging seulement : ne la promettez pas encore. Entraînez-vous sur staging.
+> bons de commande (pas construits). Entraînez-vous sur staging.
 
 **Démonstration** (Douala Supermarket → **Équipements et inventaire**)
 
@@ -956,7 +973,7 @@ membre du personnel et la caisse de test.
 5. Probablement pas. On a vendu plus que ce qui est enregistré : cherchez une
    livraison que personne n’a saisie.
 
-### Troisième partie : carte, ce qui est touché, demandes (staging seulement)
+### Troisième partie : carte, ce qui est touché, demandes
 
 **Objectif :** suivre un élément en panne du signalement au retour, et voir ce
 qu’il arrête. Environ 30 minutes. Il faut un membre, un gestionnaire et trois
@@ -1035,3 +1052,4 @@ scanning for equipment », « Giving equipment to people and getting it back ».
 | 1.6 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Module 17, deuxième partie (stock, transferts, comptages) et remboursements dans le module 13 : staging seulement. Approbation du propriétaire nécessaire |
 | 1.7 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Les remboursements (module 13) et la deuxième partie du module 17 sont sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.8 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Module 17, troisième partie (carte, ce qui est touché, demandes) : staging seulement. Approbation du propriétaire nécessaire |
+| 1.9 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : comptes des caissiers. Les avis sur les cours (module 6) et la troisième partie du module 17 sont sur zebron.org. Approbation du propriétaire nécessaire |
