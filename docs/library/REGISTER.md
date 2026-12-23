@@ -155,7 +155,7 @@ The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 
 | ID | Title | Version | Status | Class. | Lang. | Next review | File |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| ZEB-POS-UM-001 | Cashier and manager manual | 1.1 | Approved (1.1 awaiting approval) | Public | en, fr | 2027-06-05 | `02-applications/pos/ZEB-POS-UM-001-user-manual.md`, `.fr.md` |
+| ZEB-POS-UM-001 | Cashier and manager manual | 1.2 | Approved (1.1 and 1.2 awaiting approval) | Public | en, fr | 2027-06-05 | `02-applications/pos/ZEB-POS-UM-001-user-manual.md`, `.fr.md` |
 | ZEB-POS-ERR-001 | Error catalogue (including offline synchronization) | — | Planned (with the POS move onto the platform) | Internal | en | — | — |
 | ZEB-POS-SOP-001 | Opening a store for the day | — | Planned | Public | fr, en | — | — |
 

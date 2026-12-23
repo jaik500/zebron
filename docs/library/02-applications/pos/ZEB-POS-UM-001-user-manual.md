@@ -3,7 +3,7 @@ id: ZEB-POS-UM-001
 title: "Zebron POS: Cashier and manager manual"
 application: Zebron POS
 type: User manual
-version: 1.1
+version: 1.2
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -89,6 +89,8 @@ The till remembers its store: the next person only signs in.
 >   Ask your manager for the **Staff** or **Manager** role in Zebron.
 > - "Your Zebron roles are not on this sign-in yet." Open Zebron once, then
 >   sign out of the POS and sign in again.
+> - After a change of cashier, the till shows an old price or stock. Reload
+>   the page (F5) after the new person signs in.
 > - "No store yet. Ask a manager to open Zebron POS and create one." A
 >   manager must create the store first (chapter 10).
 
@@ -356,3 +358,4 @@ No. Each till needs its own name, or receipt numbers would clash.
 | 0.1 | 2026-12-05 | Zebron platform team (written with Claude) | First draft, from the POS app (English and French texts) and the Knowledge Center articles |
 | 1.0 | 2026-12-05 | Zebron owner | Approved ("Yes, approve them"); version 1.0 |
 | 1.1 | 2026-12-23 | Zebron platform team (written with Claude) | Refunds and **Adjust stock** (released with ZEB-PLT-RN-096). Owner approval needed |
+| 1.2 | 2026-12-23 | Zebron platform team (written with Claude) | Old price or stock after a change of cashier: reload the page. Owner approval needed |

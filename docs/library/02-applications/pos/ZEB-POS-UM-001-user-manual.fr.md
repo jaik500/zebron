@@ -3,7 +3,7 @@ id: ZEB-POS-UM-001
 title: "Zebron POS : Manuel du caissier et du gérant"
 application: Zebron POS
 type: User manual
-version: 1.1
+version: 1.2
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -94,6 +94,9 @@ connecter.
 >   dans Zebron.
 > - « Vos rôles Zebron ne sont pas encore sur cette connexion. » Ouvrez Zebron
 >   une fois, puis déconnectez-vous de la caisse et reconnectez-vous.
+> - Après un changement de caissier, la caisse affiche un ancien prix ou un
+>   ancien stock. Rechargez la page (F5) une fois la nouvelle personne
+>   connectée.
 > - « Aucun magasin. Demandez à un responsable d'ouvrir Zebron POS et d'en
 >   créer un. » Un gérant doit d'abord créer le magasin (chapitre 10).
 
@@ -387,3 +390,4 @@ mélangeraient.
 | 0.1 | 2026-12-05 | Équipe plateforme Zebron (rédigé avec Claude) | Premier brouillon, à partir de l'application (textes anglais et français) et des articles du Centre de connaissances |
 | 1.0 | 2026-12-05 | Propriétaire de Zebron | Approuvé (« Yes, approve them ») ; version 1.0 |
 | 1.1 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Remboursements et **Ajuster le stock** (publiés avec ZEB-PLT-RN-096). Approbation du propriétaire nécessaire |
+| 1.2 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Ancien prix ou stock après un changement de caissier : recharger la page. Approbation du propriétaire nécessaire |
