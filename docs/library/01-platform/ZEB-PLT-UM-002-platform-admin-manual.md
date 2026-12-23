@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.30
+version: 1.32
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -121,9 +121,14 @@ everyone within about 5 minutes.
 Check a number on an official page before saving it: people in danger rely
 on it.
 
-> Maintenance mode today marks the platform as in maintenance in the Control
-> Center but does **not** block visitors. To take an application offline, set
-> it to **Maintenance** or **Off** on the Applications tab.
+> **What visitors see.** In maintenance mode, every page shows "Zebron is under
+> maintenance" and your message, except signing in, the admin area, support,
+> contact and the legal pages. An application in **Maintenance** or **Off**
+> shows a notice in place of its pages. Changes arrive within about 2 minutes.
+> Platform administrators pass in both kinds of maintenance, so check in a
+> private window. **Off** closes the pages to administrators too. Zebron POS
+> and background work are not stopped; Market, Services, Companies and Rewards
+> have no switch.
 
 ## 5. Security checks
 
@@ -698,3 +703,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.28 | 2026-12-23 | Zebron platform team (written with Claude) | Employees shortcuts: Admin → Jobs & employees, and on each organization. Owner approval needed |
 | 1.29 | 2026-12-23 | Zebron platform team (written with Claude) | Organizations page on phones: ⋮ menu for Create organization and View; Appearance moved into View/Edit. Owner approval needed |
 | 1.30 | 2026-12-23 | Zebron platform team (written with Claude) | Organizations page on phones: search icon in the header. Owner approval needed |
+| 1.32 | 2026-12-23 | Zebron platform team (written with Claude) | Maintenance mode and the application switches now close pages to visitors. Owner approval needed |

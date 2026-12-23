@@ -303,6 +303,22 @@ export class FeatureConfigService {
   }
 
 
+  /**
+   * The switches as visitors get them (SiteStatusService). Ignored once an
+   * administrator's page has read the full configuration.
+   */
+  applyVisitorStatus(
+    off: Record<string, 'disabled' | 'maintenance'>,
+  ): void {
+    if (this.loadedState()) return;
+    const state = this.createDefaultState();
+    for (const [key, availability] of Object.entries(off)) {
+      if (state[key]) state[key] = { ...state[key], availability };
+    }
+    this.featuresState.set(state);
+  }
+
+
   // ============================================================
   // READ
   // ============================================================
@@ -363,8 +379,7 @@ export class FeatureConfigService {
    * Determine whether an application
    * is currently available.
    *
-   * Both enabled and maintenance are considered
-   * configured availability states.
+   * In maintenance or disabled, it is not.
    */
   isAvailable(
     key: string,
@@ -374,12 +389,7 @@ export class FeatureConfigService {
       this.get(key);
 
 
-    return (
-      feature?.availability ===
-        'enabled' ||
-      feature?.availability ===
-        'maintenance'
-    );
+    return feature?.availability === 'enabled';
 
   }
 

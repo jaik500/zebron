@@ -10,6 +10,7 @@ import {
 } from '@angular/core';
 
 import {
+  ActivatedRouteSnapshot,
   NavigationEnd,
   Router,
   RouterOutlet,
@@ -40,6 +41,9 @@ import { AppearanceService } from './core/appearance/appearance.service';
 import { resetZoomWhenIdle } from './core/services/idle-zoom-reset';
 import { ChatCallPanelComponent } from './features/community/chat/components/chat-call-panel/chat-call-panel.component';
 
+import { ClosedPageComponent } from './core/site-status/closed-page.component';
+import { blockedPage } from './core/site-status/site-status';
+import { SiteStatusService } from './core/site-status/site-status.service';
 import { isKidsRoute } from './features/kids/kids-games';
 import { TranslatePipe } from './core/i18n/translate.pipe';
 
@@ -56,6 +60,7 @@ import { TranslatePipe } from './core/i18n/translate.pipe';
     BackToTopComponent,
     PullToRefreshComponent,
     ChatCallPanelComponent, TranslatePipe,
+    ClosedPageComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -90,7 +95,15 @@ import { TranslatePipe } from './core/i18n/translate.pipe';
            so pull them up by the 8px difference. -->
       <!-- min-h-dvh: the footer starts below the first screen, so it does not jump down while a page loads (layout shift). -->
       <main class="min-h-dvh flex-1" [class.-mt-2]="showHeader() && !bookingPage()">
-        <router-outlet />
+        @if (siteStatus.status().maintenance && !closed()) {
+          <!-- Platform administrators (and the pages that stay open) in maintenance mode. -->
+          <p class="fixed inset-x-0 bottom-0 z-[900] bg-red-700 px-3 py-1.5 text-center text-xs font-semibold text-white" role="status">{{ 'Maintenance mode is on: only platform administrators can use Zebron.' | t }}</p>
+        }
+        @if (closed(); as blocked) {
+          <app-closed-page [blocked]="blocked" [message]="siteStatus.status().message" />
+        } @else {
+          <router-outlet />
+        }
       </main>
 
       <!-- ========================================================
@@ -194,6 +207,17 @@ export class App {
   );
 
   private readonly auth = inject(AuthService);
+  /** Maintenance mode and the application switches (Admin → Control Center). */
+  protected readonly siteStatus = inject(SiteStatusService);
+  private readonly page = signal<{ url: string; featureKey: string | null }>({ url: this.startUrl, featureKey: null });
+  /** Why the current page is closed to this person; waits until it is known who they are. */
+  protected readonly closed = computed(
+    () =>
+      this.auth.isLoading()
+        ? null
+        : blockedPage(this.siteStatus.status(), this.page().url, this.page().featureKey, !!this.auth.user() && this.auth.isAdmin),
+    { equal: (a, b) => a?.reason === b?.reason && a?.application === b?.application },
+  );
   /** Canonical links and structured data follow each navigation. */
   private readonly seo = inject(SeoService);
 
@@ -227,6 +251,9 @@ export class App {
     // Speed from real visits, on a sample of page loads (ZEB-RCN-STR-001).
     inject(WebVitalsService).start();
 
+    // Maintenance mode and application switches, for every visitor.
+    this.siteStatus.start();
+
     // Anonymous visit counts for Admin → Management dashboard (no identifier, no cookie).
     inject(InsightsService).start();
 
@@ -252,6 +279,9 @@ export class App {
         takeUntilDestroyed(this.destroyRef),
       )
       .subscribe((event) => {
+        this.page.set({ url: event.urlAfterRedirects, featureKey: this.routeFeature() });
+        void this.siteStatus.refresh();
+
         // Dark mode and the person's color, on the pages that follow them.
         this.appearance.setPage(event.urlAfterRedirects);
 
@@ -267,6 +297,15 @@ export class App {
 
         this.bookingPage.set(this.isBookingRoute(event.urlAfterRedirects));
       });
+  }
+
+  /** The application of the open page (route data `featureKey`), if its route names one. */
+  private routeFeature(): string | null {
+    let key: string | null = null;
+    for (let route: ActivatedRouteSnapshot | null = this.router.routerState.snapshot.root; route; route = route.firstChild) {
+      if (typeof route.data['featureKey'] === 'string') key = route.data['featureKey'];
+    }
+    return key;
   }
 
   private isBookingRoute(url: string): boolean {
