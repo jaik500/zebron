@@ -241,6 +241,20 @@ export const APPLICATION_PROVISIONING_POLICIES = {
   },
 
   /**
+   * Zebron Assets & Inventory (ZEB-INV-ARC-001): equipment, tags and
+   * relationships. Its data is in the organization's business data home
+   * (tenants/{organizationId} in the "zebron-pos" database); turning it on
+   * or off is copied there by syncPosTenant (pos-tenants.ts).
+   */
+  "assets-inventory": {
+    applicationId: "assets-inventory",
+    provisioningStrategy: "default",
+    autoProvision: true,
+    enabled: true,
+    dependencies: ["core"],
+  },
+
+  /**
    * Tax Pay Calculator application.
    */
   "tax-pay": {

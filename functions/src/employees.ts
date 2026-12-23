@@ -30,6 +30,7 @@ import { CallableRequest, HttpsError, onCall } from "firebase-functions/v2/https
 import { ORGANIZATION_ROLE_RANK, OrganizationCaller, loadOrganizationCaller, recordOrganizationEvent } from "./organization-caller";
 import { isPlatformAdministrator } from "./platform-admin-authorization";
 import { MANAGE_RANK, PAY_RANK, checkEmployeeInput, checklistFromTemplate, checklistProgress, deleteAfter, employeeStatus, readChecklist } from "./employees-core";
+import { cancelReturns, listAssetsToReturn } from "./inventory/inventory-employees";
 import { addDocument, applyTemplate, callerRank, listDocuments, loadTemplate, myEmployment, ownRecordRef, removeDocument, saveTemplate, tickStep } from "./employees-onboarding";
 
 const REGION = "us-central1";
@@ -245,6 +246,7 @@ export const employeeAction = onCall({ region: REGION }, async (request) => {
     if (action === "reopen") {
       await ref.update({ endDate: null, endReason: "", deleteAfter: null, updatedAt: FieldValue.serverTimestamp() });
       await audit(organizationId, who, employeeId, String(existing.name ?? ""), "reopened", `Employment restored: ${existing.name ?? ""}`);
+      await cancelReturns(organizationId, employeeId);
       return { ok: true };
     }
     const endDate = typeof data.endDate === "number" ? Math.round(data.endDate) : NaN;
@@ -260,7 +262,9 @@ export const employeeAction = onCall({ region: REGION }, async (request) => {
       updatedAt: FieldValue.serverTimestamp(),
     });
     await audit(organizationId, who, employeeId, String(existing.name ?? ""), "ended", `Employment ended: ${existing.name ?? ""}`);
-    return { ok: true };
+    // Zebron Assets & Inventory, when it is on: what this person has to return.
+    const assetsToReturn = await listAssetsToReturn(organizationId, employeeId, String(existing.name ?? ""), endDate);
+    return { ok: true, assetsToReturn };
   }
 
   throw new HttpsError("invalid-argument", "Unknown action.");
