@@ -703,8 +703,8 @@ Proposed (6 Dec 2026, awaiting the owner's decisions): grow the public
 Community into a country-first professional network (profiles, communities,
 company pages), then a freelance services marketplace, reviews, payments and
 products: `docs/PROFESSIONAL-NETWORK-PLAN.md`.
-Proposed (22 Dec 2026, design awaiting the owner's approval, nothing built):
-**Zebron Assets & Inventory**, one paid application: light asset management
+**Zebron Assets & Inventory** (phase 1 built, on staging since 23 Dec 2026, not
+in production; phases 1b, 2 to 4 not built), one paid application: light asset management
 with a configuration database (equipment, software, licences, services,
 networks and contracts as CIs, typed relationships, dependency map and
 impact), QR and Code 128 tags with scanning, support tickets linked to CIs,
@@ -712,10 +712,21 @@ a stock ledger shared with POS in the business data home (`tenants/{orgId}`
 in `zebron-pos`), counts on phones, requests, approval rules and purchase
 orders; phases 1, 1b, 2 to 4, and a possible service desk (phase 5):
 `docs/library/02-applications/assets-inventory/ZEB-INV-ARC-001-assets-and-inventory.md`
-(version 0.3; new document area `INV`, error IDs `ZINV-…`). The owner decided on
-23 December 2026 to start building now, before employee payments: phase 1, then 2,
-then 1b. Open
-decisions in its section 16.
+(version 0.4; document area `INV`, error IDs `ZINV-…`). Order decided by the owner on
+23 December 2026: phase 1, then 2, then 1b, before employee payments.
+Phase 1 in the code: application `assets-inventory`; pages
+`src/app/features/inventory/` (`/partner/org/{org}/inventory`, and `/t/{org}/{tag}`
+for QR links), lazy, following light and dark mode; one callable `inventoryAction`
+(`functions/src/inventory/`) makes every write, browsers only read. Data in the
+business data home, `tenants/{orgId}` of the `zebron-pos` database (collections
+`cis`, `cis/*/events`, `relationships`, `relationshipLog`, `types`, `items` (catalogue),
+`tags`, `printJobs`, `returns`, `settings/inventory`, shared `stores`); its rules
+and indexes are in the **zebron-pos repository**. The flag `inventory` on the
+tenant is copied from the entitlement by `syncInventoryTenantOnEntitlementWrite`.
+Condition photos: `organizations/{org}/inventory/…` (storage.rules). Deleting an
+organization's POS data keeps its inventory. Not done: deleting the inventory data
+of an organization that leaves; the POS store chooser also lists offices and
+warehouses.
 
 From the security and quality review of 21 November 2026. Fixed that day:
 the membership ID check (cross-organization access), the Coding Lab sandbox,
