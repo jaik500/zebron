@@ -1,4 +1,4 @@
-import { check, forLanguage, mc, ms, ord, text, tip } from "../../lib/program-helpers.mjs";
+import { check, courseVideo, forLanguage, mc, ms, ord, text, tip } from "../../lib/program-helpers.mjs";
 import { scenarioGuideLesson } from "../../lib/scenario-guide.mjs";
 
 const { tf, scenarioCheck, scn, exercise } = forLanguage("fr");
@@ -36,6 +36,12 @@ export default {
       id: "start-here",
       title: "Pour commencer",
       lessons: [
+        {
+          id: "welcome-video",
+          title: "Bienvenue dans le programme",
+          minutes: 2,
+          blocks: [courseVideo("zebron-sales-welcome-fr.mp4", "Bienvenue dans le programme Vente et Développement commercial (1 minute). Vidéo réalisée avec une voix IA."), check("Que faut-il pour obtenir le certificat du programme ?", ["Regarder seulement cette vidéo", "Terminer les sept cours et réussir l'examen final", "Payer des frais à la fin", "Terminer seulement le cours 1"], 1, "Le certificat demande les sept cours et la réussite de l'examen final dans le Test Center.")],
+        },
         scenarioGuideLesson("fr"),
         {
           id: "what-selling-is",

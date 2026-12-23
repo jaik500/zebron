@@ -10,6 +10,18 @@ export const text = (value) => ({ type: "text", text: dedent(value) });
 
 export const tip = (value) => ({ type: "tip", text: dedent(value) });
 
+/**
+ * A video block for a file in public/videos/courses/. The address points at
+ * the site of the project being seeded (staging or zebron.org), because
+ * lesson videos need a full https link.
+ */
+export const courseVideo = (file, caption) => {
+  const site = process.env.GCLOUD_PROJECT === "zebron-staging"
+    ? "https://zebron--zebron-staging.us-east4.hosted.app"
+    : "https://zebron.org";
+  return { type: "video", url: `${site}/videos/courses/${file}`, caption };
+};
+
 /** A quick check at the end of a lesson: answer is the index of the right option. */
 export const check = (question, options, answer, explanation) => ({
   type: "check",
