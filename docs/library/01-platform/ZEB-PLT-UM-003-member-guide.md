@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.65
+version: 1.66
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -312,6 +312,11 @@ price range, **Brand new** or **Used**, and **Delivery possible**.
 - **Scenario questions** give a short situation and ask what to do. Read the
   whole situation, find the goal, list the constraints (budget, time, rules),
   eliminate, then choose the best answer.
+- **Vocabulary questions** (for example in the **Customer Service** program)
+  describe a situation and ask which concept is at work and what it means: each
+  answer gives a term and a definition, and only one has both right. Courses
+  that use them end with a **glossary** (each term in English and French) and
+  start with the lesson **How to Answer Vocabulary Scenario Questions**.
 - Certificates: **Print or save as PDF**, **Add to LinkedIn**. Anyone can check
   a certificate code at `/verify`.
 
@@ -691,3 +696,4 @@ ticket at `/support`.
 | 1.64 | 2026-12-22 | Zebron platform team (written with Claude) | Bilingual programs follow the platform language in Courses and the Test Center; Lire en français / Read in English switches one course |
 | 1.64 | 2026-12-22 | Zebron platform team (written with Claude) | Bilingual programs follow the platform language in Courses and the Test Center; Lire en français / Read in English switches one course |
 | 1.65 | 2026-12-22 | Zebron platform team (written with Claude) | §7: My employment (contract and onboarding checklist for employees). Owner approval needed |
+| 1.66 | 2026-12-22 | Zebron platform team (written with Claude) | §3: vocabulary questions and course glossaries (Customer Service program). Owner approval needed |
