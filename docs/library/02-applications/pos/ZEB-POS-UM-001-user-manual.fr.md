@@ -292,7 +292,8 @@ cochez **Seulement annulations, retraits et réimpressions**. Les ventes faites
 hors ligne apparaissent une fois envoyées par la caisse.
 
 **Rembourser de la marchandise** (en test, pas encore sur la vraie caisse ;
-demande une connexion et **Assets & Inventory** activé pour l'organisation)
+demande une
+connexion)
 
 1. Trouvez la vente et cliquez sur **Rembourser…**.
 2. Entrez la quantité rapportée pour chaque produit. Décochez **Peut être

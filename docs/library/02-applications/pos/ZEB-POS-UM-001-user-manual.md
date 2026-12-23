@@ -267,8 +267,8 @@ and minute by minute. Filter by till or cashier, or tick
 **Only cancels, removals and reprints**. Sales made offline appear once the
 till has sent them.
 
-**Refunding goods** (being tested, not on the live till yet; needs a connection
-and **Assets & Inventory** switched on for the organization)
+**Refunding goods** (being tested, not on the live till yet; needs a
+connection)
 
 1. Find the sale and click **Refund…**.
 2. Enter the quantity that comes back for each product. Untick **Can be sold

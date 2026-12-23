@@ -52,13 +52,13 @@ const PLACE_KEY = 'zb-inventory-place';
     }
 
     <div class="grid grid-cols-2 gap-2">
-      <select class="h-10 min-w-0 rounded-lg border border-slate-300 bg-white px-3 text-sm" [ngModel]="storeId()" (ngModelChange)="setPlace($event)" [attr.aria-label]="'Location' | t" data-testid="stock-place">
+      <select class="h-10 min-w-0 truncate rounded-lg border border-slate-300 bg-white px-3 text-sm" [ngModel]="storeId()" (ngModelChange)="setPlace($event)" [attr.aria-label]="'Location' | t" data-testid="stock-place">
         <option value="">{{ 'All locations' | t }}</option>
         @for (item of inventory.locations(); track item.id) {
           <option [value]="item.id">{{ item.name }}</option>
         }
       </select>
-      <select class="h-10 min-w-0 rounded-lg border border-slate-300 bg-white px-3 text-sm" [ngModel]="category()" (ngModelChange)="category.set($event); reload()" [disabled]="!storeId() || !categories().length" [attr.aria-label]="'Category' | t">
+      <select class="h-10 min-w-0 truncate rounded-lg border border-slate-300 bg-white px-3 text-sm" [ngModel]="category()" (ngModelChange)="category.set($event); reload()" [disabled]="!storeId() || !categories().length" [attr.aria-label]="'Category' | t">
         <option value="">{{ 'All categories' | t }}</option>
         @for (item of categories(); track item) {
           <option [value]="item">{{ item }}</option>

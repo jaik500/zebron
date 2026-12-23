@@ -256,7 +256,8 @@ comptages peuvent le scanner.
 
 ### Enregistrer ce qui se passe
 
-Trois points, puis choisissez :
+Trois points → **Réceptionner du stock** (ou une autre action de la liste). Vous
+pouvez aussi la changer sur la page, sous **Ce qui s'est passé** :
 
 | Choisissez | Pour |
 | --- | --- |

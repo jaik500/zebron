@@ -239,7 +239,8 @@ then **Print its code**. The tills and the counts can scan it.
 
 ### Record what happens
 
-Three dots, then choose:
+Three dots → **Receive stock** (or another action of the list). You can also
+change it on the page, under **What happened**:
 
 | Choose | For |
 | --- | --- |
