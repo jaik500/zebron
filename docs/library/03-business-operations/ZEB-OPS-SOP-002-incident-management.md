@@ -3,7 +3,7 @@ id: ZEB-OPS-SOP-002
 title: "SOP: Incident management"
 application: Business operations
 type: Standard operating procedure
-version: 1.2
+version: 1.3
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -79,7 +79,7 @@ an incident: handle it in **Admin → Support**.
 | 7 | **Security incidents also:** rotate any leaked key (`firebase functions:secrets:set NAME`, then redeploy the functions that use it); disable the account involved; check the Audit Trail and the organization's Audit Log for what was read or changed; keep the evidence (do not delete logs or records). | Incident lead | The key no longer works; the account is blocked; you know what was touched. | Personal data was exposed: tell the Zebron owner at once (legal duties may apply, including in Cameroon). |
 | 8 | **Inform the people affected.** For SEV-1/2: a short email from the contact mailbox (Support) to affected organization owners: what is wrong, what still works, when you will write again. Answer related tickets with the same message. | Support | Owners know; tickets are linked to the incident. | — |
 | 9 | **Fix the cause.** The developer fixes it on master; test on staging (https://zebron--zebron-staging.us-east4.hosted.app); release to production following ZEB-PLT-SOP-001 with the approver's OK. | Developer / Release approver | The fix is live; production is on a tested commit. | Fix not ready: stay on the rollback; keep users informed. |
-| 10 | **Restore data if needed.** A recent mistake: point-in-time recovery (Google Cloud console → Firestore → Disaster recovery, any minute in the last 7 days). Larger loss: import a backup (**Admin → Backups**, `gcloud firestore import gs://<project>-firestore-exports/platform-backups/<backup>/firestore`), on a copy project first if you can. | Incident lead with the approver | Data is back as it was. | Stop and ask the approver before overwriting anything you can't get back. |
+| 10 | **Restore data if needed.** A recent mistake: point-in-time recovery (Google Cloud console → Firestore → Disaster recovery, any minute in the last 7 days; for the main database from 23 December 2026 on). Shop or equipment data (database `zebron-pos`): the same, or a Sunday backup kept 8 weeks, restored into a new database. Larger loss in the main database: import a backup (**Admin → Backups**, `gcloud firestore import gs://<project>-firestore-exports/platform-backups/<backup>/firestore`), on a copy project first if you can. | Incident lead with the approver | Data is back as it was. | Stop and ask the approver before overwriting anything you can't get back. |
 | 11 | **Confirm recovery.** Repeat step 1; the badge is green; set applications back **On**; resolve the operational events. Write to the same owners that it is fixed. | Incident lead | Everything works; owners informed; tickets resolved. | — |
 | 12 | **Write the incident record** within 3 working days for SEV-1/2: what happened, timeline, impact (who, how long), cause, what fixed it, and what will stop it happening again. Update the affected documents (manuals, this SOP, the release note) and add a troubleshooting article if it can recur. | Incident lead | Record stored with the release notes; follow-up tasks agreed with the approver. | — |
 
@@ -131,3 +131,4 @@ an incident: handle it in **Admin → Support**.
 | 1.1 | 2026-12-22 | Zebron platform team (written with Claude) | Step 10 and troubleshooting: full database export bucket, setup and errors. Owner approval needed |
 | 1.1 | 2026-12-22 | Zebron owner | Approved 1.1 ("Where do i approve. if it is here, then I approve!") |
 | 1.2 | 2026-12-23 | Zebron platform team (written with Claude) | Maintenance mode closes pages to visitors. Owner approval needed |
+| 1.3 | 2026-12-23 | Zebron platform team (written with Claude) | Step 10: recovery of the shop and equipment database. Owner approval needed |

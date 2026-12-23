@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.34
+version: 1.35
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -252,6 +252,12 @@ decides the board it shows on. For **Cameroon**, **Pay period** offers
 **Monthly** (chosen for you) and the pay is in FCFA. **⋮ → Job providers**: **Test Connection**
 checks the USAJOBS key; **Sync** imports federal jobs now (it also runs every
 12 hours).
+
+**Employer of a job:** with a company number, the job goes to the company that has
+it. Without one, Zebron reuses the employer already made for an earlier job of the
+same name (capitals and punctuation don't matter). It never picks a customer's
+organization by name, because its managers would then see the applications: give the
+company number for that.
 
 **Apply on Zebron:** tick **Take applications on Zebron** in the job form to
 have **Apply Now** open Zebron's application page (CV and cover letter); the
@@ -513,7 +519,11 @@ overwritten. Choose whether new articles **Publish** at once or save as
 - The **Backups** tile on Control Center → Overview shows **Healthy**, **Needs
   attention** or **Problem**, with the reason.
 - Restoring: `gcloud firestore import …` for everything; point-in-time recovery
-  (7 days) in the Google Cloud console for a recent mistake.
+  (7 days) in the Google Cloud console for a recent mistake. On for the main database
+  since 23 December 2026, with protection against deletion.
+- **The shop and equipment database** (`zebron-pos`) is not in this list. Google backs
+  it up every Sunday and keeps each backup 8 weeks (Google Cloud console → Firestore →
+  `zebron-pos` → Disaster recovery); it also has the 7 days and the protection.
 - Backups contain everyone's personal data: store downloads securely and
   delete copies you no longer need.
 
@@ -736,3 +746,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.32 | 2026-12-23 | Zebron platform team (written with Claude) | Maintenance mode and the application switches now close pages to visitors. Owner approval needed |
 | 1.33 | 2026-12-23 | Zebron platform team (written with Claude) | §6: Policies; email address locked in Users; who becomes owner; changing an organization's details; Create Organization is a record only. Training: ZEB-OPS-TM-006. Owner approval needed |
 | 1.34 | 2026-12-23 | Zebron platform team (written with Claude) | §12: Resource Types page in the Organizations layout. Owner approval needed |
+| 1.35 | 2026-12-23 | Zebron platform team (written with Claude) | §9: the employer of a job is reused by name. §14: backups of the shop and equipment database. Owner approval needed |

@@ -60,7 +60,7 @@ npx.cmd firebase functions:secrets:set NAME --project staging
 
 ## Functions not deployed to staging
 
-Staging leaves out the functions whose secrets it does not have: `postToFacebookPage` (never needed in staging), `receiveInboundEmail` (staging receives no mail), and the US job import (`syncUsajobsJobs`, `triggerUsajobsSync`, `verifyUsajobsCredentials`). Deploy staging functions by name (all others), or set those secrets first; a plain `--only functions` deploy fails while they are missing.
+Staging leaves out the functions whose secrets it does not have: `postToFacebookPage` (never needed in staging), `receiveInboundEmail` (staging receives no mail), and the US job import (`syncUsajobsJobs`, `triggerUsajobsSync`, `verifyUsajobsCredentials`; the first two are there since 23 December 2026 from a memory test, with a placeholder key and the schedule paused). Deploy staging functions by name (all others), or set those secrets first; a plain `--only functions` deploy fails while they are missing.
 
 ## Releases
 

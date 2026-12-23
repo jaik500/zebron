@@ -17,6 +17,7 @@ import {
 } from 'firebase/firestore';
 
 import { Organization } from '../models/organization.model';
+import { matchingEmployer } from '../organizations/employer-match';
 
 @Injectable({
   providedIn: 'root',
@@ -198,12 +199,25 @@ export class OrganizationService {
     } as Organization;
   }
 
+  /** An employer record made for an earlier job of the same company (Admin → Jobs). */
+  private async findEmployerBySlug(slug: string): Promise<Organization | null> {
+    if (!slug) return null;
+
+    const snapshot = await getDocs(
+      query(this.getOrganizationsCollection(), where('slug', '==', slug), limit(20)),
+    );
+
+    return matchingEmployer(
+      snapshot.docs.map((document) => ({ id: document.id, ...document.data() }) as Organization),
+    );
+  }
+
   async findOrCreateOrganization(
     organization: Omit<Organization, 'id' | 'createdAt' | 'updatedAt'>,
   ): Promise<Organization> {
     const existing = organization.companyNumber
       ? await this.findOrganizationByCompanyNumber(organization.companyNumber)
-      : null;
+      : await this.findEmployerBySlug(organization.slug ?? '');
 
     if (existing) {
       return existing;
