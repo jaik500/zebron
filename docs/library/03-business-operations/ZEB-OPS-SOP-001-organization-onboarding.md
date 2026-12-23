@@ -3,13 +3,13 @@ id: ZEB-OPS-SOP-001
 title: "SOP: Organization onboarding"
 application: Business operations
 type: Standard operating procedure
-version: 1.1
+version: 1.2
 status: Draft
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-06
 created: 2026-12-05
-last_reviewed: 2026-12-06
+last_reviewed: 2026-12-22
 next_review: 2027-06-06
 classification: Internal
 language: en
@@ -72,6 +72,12 @@ organization whose owner has finished setup and whose team can sign in.
 - The organization is Active in **Admin → Organizations**, with its owner and
   the requested applications.
 - The owner has signed in, finished onboarding and invited at least one person.
+- The organization appears on the owner's **Partner Portal** (/partner). The
+  portal lists only organizations provisioned by this procedure (status
+  Onboarding or Active, with an owner and an approval date). Company records
+  that Zebron Jobs makes when a job is posted are not partner organizations
+  and never appear there; to make such a company a partner, it applies through
+  this procedure like any other organization.
 
 ## 7. Exceptions
 
@@ -109,3 +115,4 @@ organization whose owner has finished setup and whose team can sign in.
 | 1.0 | 2026-12-05 | Zebron platform team (written with Claude) | First version, from the application review page and the Knowledge Center articles (edition 258) |
 | 1.0 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |
 | 1.1 | 2026-12-13 | Zebron platform team (written with Claude) | §7: applications that claim a company seen on the job board (network plan 2d) |
+| 1.2 | 2026-12-22 | Zebron platform team (written with Claude) | §6: the Partner Portal lists only organizations provisioned by this procedure; Zebron Jobs company records are not listed |

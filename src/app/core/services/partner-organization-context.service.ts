@@ -11,6 +11,7 @@ import { OrganizationMembership } from '../models/organization-membership.model'
 import { ORGANIZATION_REPOSITORY } from '../repositories/organization.repository';
 import { OrganizationMembershipRepository } from '../repositories/firestore/organization-membership.repository';
 import { AuthService } from './auth.service';
+import { isPartnerOrganization, partnerOrganizations } from '../organizations/partner-organization-filter';
 
 export type PartnerOrganizationRole =
   | 'org_owner'
@@ -271,7 +272,9 @@ console.info(
         (
           organization,
         ): organization is Organization =>
-          organization?.active === true,
+          // Only organizations that applied, were approved and provisioned
+          // (core/organizations/partner-organization-filter.ts).
+          isPartnerOrganization(organization),
       );
 
       this.organizationsState.set(organizations);
@@ -432,8 +435,11 @@ console.info(
     let organizations = this.organizationsState();
 
     if (organizations.length === 0) {
-      organizations =
-        await this.organizationRepository.getOrganizations();
+      // The portal lists partner organizations only, not the employer
+      // records Zebron Jobs makes; admins reach those from Admin.
+      organizations = partnerOrganizations(
+        await this.organizationRepository.getOrganizations(),
+      );
 
       this.organizationsState.set(organizations);
     }

@@ -6,6 +6,7 @@ import { OrganizationMembership } from '../../../core/models/organization-member
 import { OrganizationApplication } from '../../../core/models/organization-application.model';
 
 import { OrganizationService } from '../../../core/services/organization.service';
+import { partnerOrganizations } from '../../../core/organizations/partner-organization-filter';
 
 import { PartnerOrganizationSettings } from '../../partner/models/partner-organization-settings.model';
 
@@ -655,7 +656,9 @@ export const OrganizationContextStore = signalStore(
         try {
           await contextService.initialize();
 
-          const organizations = contextService.organizations();
+          // An organization an administrator opened directly (Admin →
+          // Organizations) stays in the context; the list shows partners only.
+          const organizations = partnerOrganizations(contextService.organizations());
 
           const memberships = contextService.memberships();
 
