@@ -3,7 +3,7 @@ id: ZEB-INV-ERR-001
 title: "Zebron Assets & Inventory: Error catalogue"
 application: Zebron Assets & Inventory
 type: Error catalogue
-version: 0.2
+version: 0.3
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -20,8 +20,8 @@ language: en
 Every message of Assets & Inventory ends with its error ID, for example
 "(ZINV-TAG-002)". Messages are in English or French, depending on the
 person's language; the ID is the same. The `STK`, `CNT` and `RFD` messages come
-with phase 2 (stock, on zebron.org since ZEB-PLT-RN-096); all others apply
-from phase 1.
+with phase 2 (stock, on zebron.org since ZEB-PLT-RN-096), the `TKT` messages
+with phase 1b (tickets, on staging only); all others apply from phase 1.
 
 Escalate to a developer when an entry's "Must never happen" did happen, or when
 the steps here do not help. Send the error ID, the time, the organization, the
@@ -78,6 +78,10 @@ tag of the item, the device and browser, and a screenshot.
 | ZINV-RFD-002 | The refund is not complete | Low |
 | ZINV-RFD-003 | Zebron POS is not switched on | Low |
 | ZINV-RFD-004 | The sale is not on the server yet | Medium |
+| ZINV-TKT-001 | The item is not in the ticket's organization | Low |
+| ZINV-TKT-002 | Too many items on a ticket | Low |
+| ZINV-TKT-003 | Not your equipment | Low |
+| ZINV-TKT-004 | The ticket is not linked to the item | Low |
 
 ---
 
@@ -526,6 +530,22 @@ by Zebron POS. **Must never happen:** more refunded than was sold on a receipt.
 | ZINV-RFD-003 | "Zebron POS is not switched on for this organization." | The POS was switched off | The owner requests it | Entitlement `pos` |
 | ZINV-RFD-004 | "This sale has not reached the server yet. Connect the till that made it, then try again." | Sold on a till that is still offline | Bring that till online | **Unsent sales** on that till |
 
+## ZINV-TKT: tickets about items
+
+Data: `ciIds` and `ciLinks` on `supportTickets/{id}` (main database), the
+counters `tickets` on `tenants/{org}/cis/{id}`. **Must never happen:** a ticket
+linked to an item of another organization.
+
+| Error ID | Message shown | Cause | What the person can do | Diagnostic (support) |
+| --- | --- | --- | --- | --- |
+| ZINV-TKT-001 | "This item is not in the ticket's organization." | The item belongs elsewhere, or the ticket has no organization | Search for the item again from the ticket | `organizationId` of the ticket. Do not say where the item belongs |
+| ZINV-TKT-002 | "A ticket can be linked to at most 10 items." | An eleventh item | Unlink one, or open a second ticket | None |
+| ZINV-TKT-003 | "You can report a problem only with equipment that was given to you." | A member reports an item that was taken back or given to someone else | Reload **My equipment**; write a ticket without the item under **Help & Support** | `assignee.userId` of the item |
+| ZINV-TKT-004 | "This ticket is not linked to the item. Link it first, then try again." | The item was unlinked while **Send to repair** was open | Link it on the ticket, then send it to repair | `ciIds` of the ticket |
+
+A wrong number of open tickets on an item corrects itself with the next change
+of one of its tickets.
+
 ---
 
 ## Related documents
@@ -540,3 +560,4 @@ by Zebron POS. **Must never happen:** more refunded than was sold on a receipt.
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-23 | Zebron platform team (drafted with Claude) | First draft, with phase 1 |
 | 0.2 | 2026-12-23 | Zebron platform team (drafted with Claude) | Phase 2: `ZINV-STK`, `ZINV-CNT` and `ZINV-RFD` (released with ZEB-PLT-RN-096) |
+| 0.3 | 2026-12-23 | Zebron platform team (drafted with Claude) | Phase 1b: `ZINV-TKT` (on staging only) |

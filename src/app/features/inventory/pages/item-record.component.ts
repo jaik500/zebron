@@ -27,8 +27,10 @@ import {
   movesFor,
   shownStatus,
 } from '../inventory-model';
+import { DependencyMapComponent } from '../graph/dependency-map.component';
 import { FIELD_STYLES } from '../inventory-ui';
 import { InventoryService } from '../inventory.service';
+import { ItemTicketsComponent } from './item-tickets.component';
 import { RelationshipsPanelComponent } from './relationships-panel.component';
 
 const HISTORY_STEP = 10;
@@ -38,7 +40,7 @@ const HISTORY_STEP = 10;
   selector: 'app-item-record',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, MatIconModule, MatMenuModule, RouterLink, TranslatePipe, RelationshipsPanelComponent],
+  imports: [DatePipe, MatIconModule, MatMenuModule, RouterLink, TranslatePipe, DependencyMapComponent, ItemTicketsComponent, RelationshipsPanelComponent],
   template: `
     <a [routerLink]="base()" class="inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline"><mat-icon class="!h-4 !w-4 !text-[16px]">arrow_back</mat-icon>{{ 'All items' | t }}</a>
 
@@ -70,9 +72,13 @@ const HISTORY_STEP = 10;
           @if (inventory.isManager()) {
             <button type="button" class="btn btn-small" (click)="edit()" data-testid="act-edit"><mat-icon>edit</mat-icon>{{ 'Edit' | t }}</button>
           }
-          @if (rareActions().length || (item.tag && inventory.isManager())) {
-            <button type="button" class="btn btn-small" [matMenuTriggerFor]="menu" [attr.aria-label]="'More actions' | t"><mat-icon>more_horiz</mat-icon></button>
+          <button type="button" class="btn btn-small" (click)="report()" data-testid="act-report"><mat-icon>report_problem</mat-icon>{{ 'Report a problem' | t }}</button>
+          @if (item.rel.dependents > 0 || rareActions().length || (item.tag && inventory.isManager())) {
+            <button type="button" class="btn btn-small" [matMenuTriggerFor]="menu" [attr.aria-label]="'More actions' | t" data-testid="act-more"><mat-icon>more_horiz</mat-icon></button>
             <mat-menu #menu="matMenu">
+              @if (item.rel.dependents > 0) {
+                <button mat-menu-item type="button" (click)="impact()" data-testid="act-impact"><mat-icon>warning_amber</mat-icon>{{ 'What is affected' | t }}</button>
+              }
               @if (item.tag && inventory.isManager()) {
                 <button mat-menu-item type="button" (click)="print('replace')"><mat-icon>published_with_changes</mat-icon>{{ 'Replace damaged tag' | t }}</button>
               }
@@ -84,6 +90,20 @@ const HISTORY_STEP = 10;
         </div>
       </section>
 
+      <nav class="mt-4 flex gap-1 border-b border-slate-200" [attr.aria-label]="'Parts of the record' | t">
+        @for (part of tabs; track part.id) {
+          <a [routerLink]="[]" [queryParams]="{ tab: part.id || null }" replaceUrl class="-mb-px inline-flex items-center gap-1.5 border-b-2 px-3 py-2 text-sm font-semibold" [class]="tab() === part.id ? 'border-brand text-brand' : 'border-transparent text-slate-600 hover:text-brand'" [attr.aria-current]="tab() === part.id ? 'page' : null" [attr.data-testid]="'tab-' + (part.id || 'details')">
+            {{ part.label | t }}
+            @if (part.id === 'tickets' && item.tickets.open) { <span class="rounded-full bg-red-600 px-1.5 text-[11px] font-bold text-white">{{ item.tickets.open }}</span> }
+          </a>
+        }
+      </nav>
+
+      @if (tab() === 'map') {
+        <div class="mt-4"><app-dependency-map [ci]="item" /></div>
+      } @else if (tab() === 'tickets') {
+        <div class="mt-4"><app-item-tickets [ci]="item" (report)="report()" /></div>
+      } @else {
       <div class="mt-4 grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
         @if (item.assignee; as holder) {
           <section class="card p-4 sm:p-5" data-testid="item-assignee">
@@ -117,6 +137,9 @@ const HISTORY_STEP = 10;
             <p class="m-0 mt-2 text-sm">{{ repair.supplier || '—' }}</p>
             @if (repair.expectedAt) {
               <p class="m-0 mt-1 text-sm text-slate-600">{{ 'Expected back {date}' | t: { date: (repair.expectedAt | date: 'mediumDate') || '' } }}</p>
+            }
+            @if (repair.ticketId) {
+              <p class="m-0 mt-1 text-sm"><a [routerLink]="['/support/tickets', repair.ticketId]" class="font-semibold text-brand hover:underline">{{ 'Ticket {number}' | t: { number: repair.ticketNo } }}</a></p>
             }
           </section>
         }
@@ -155,6 +178,8 @@ const HISTORY_STEP = 10;
                   @if (line.cost !== null) { <span class="ml-1">{{ price(line.cost) }}</span> }
                   <span class="text-slate-500"> · {{ line.byName }}</span>
                   @if (line.note) { <span class="block text-xs text-slate-600">{{ line.note }}</span> }
+                  @if (line.ticketId) { <a [routerLink]="['/support/tickets', line.ticketId]" class="block text-xs font-semibold text-brand hover:underline">{{ 'Ticket {number}' | t: { number: line.ticketNo || '' } }}</a> }
+                  @if (line.impactSeen) { <span class="block text-xs text-slate-500">{{ 'The warning about what is affected was seen first.' | t }}</span> }
                 </span>
                 @if (line.photo) {
                   <button type="button" class="text-xs font-semibold text-brand hover:underline" (click)="showPhoto(line.photo)">{{ 'Photo' | t }}</button>
@@ -167,6 +192,7 @@ const HISTORY_STEP = 10;
           }
         </section>
       </div>
+      }
     } @else {
       <div class="mt-3 h-48 animate-pulse rounded-2xl bg-slate-100" aria-hidden="true"></div>
     }
@@ -185,7 +211,16 @@ export class ItemRecordComponent {
   private readonly dialogs = inject(InventoryDialogs);
   private readonly i18n = inject(I18nService);
   private readonly toast = inject(HotToastService);
-  private readonly params = toSignal(inject(ActivatedRoute).paramMap);
+  private readonly route = inject(ActivatedRoute);
+  private readonly params = toSignal(this.route.paramMap);
+  private readonly query = toSignal(this.route.queryParamMap);
+
+  protected readonly tabs = [
+    { id: '', label: 'Details' },
+    { id: 'map', label: 'Map' },
+    { id: 'tickets', label: 'Tickets' },
+  ];
+  protected readonly tab = computed(() => this.query()?.get('tab') ?? '');
 
   protected readonly icons = CLASS_ICONS;
   protected readonly statusLabels = STATUS_LABELS;
@@ -320,6 +355,16 @@ export class ItemRecordComponent {
       this.toast.success(this.i18n.t('Saved.'));
       await this.load();
     }
+  }
+
+  protected async impact(): Promise<void> {
+    const ci = this.ci();
+    if (ci) await this.dialogs.impact(ci);
+  }
+
+  protected async report(): Promise<void> {
+    const ci = this.ci();
+    if (ci && (await this.dialogs.report(ci))) await this.load();
   }
 
   protected async edit(): Promise<void> {

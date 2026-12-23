@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.17
+version: 1.18
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -611,6 +611,11 @@ voient la raison sur cette page ; contactez Zebron.
   demande d’assistance (les gestionnaires et au-dessus en ouvrent pour
   l’organisation). Indiquez ce que vous faisiez, le message affiché et une
   capture d’écran.
+- **Administration → Demandes d’assistance** contient les demandes de vos membres.
+  Avec Zebron Équipements et inventaire, une demande peut nommer l’équipement
+  concerné : vous voyez ce qui est aussi touché et pouvez envoyer l’élément en
+  réparation depuis la demande (en cours d’essai, pas encore sur zebron.org ;
+  manuel ZEB-INV-UM-001, chapitre 12).
 - Le Centre de connaissances a un article pour chaque sujet de ce manuel.
 
 ## 18. Documents liés
@@ -643,3 +648,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.14 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §4 à §8 corrigés d’après les vraies pages : le propriétaire est le compte qui envoie la demande ; profil en lecture seule après l’intégration ; pays changé par Zebron ; contenu d’Administration ; invitations. Approbation du propriétaire nécessaire |
 | 1.15 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : les invitations envoyées sont listées et peuvent être renvoyées ou annulées ; une nouvelle page de réservation commence avec le fuseau horaire de votre pays. Approbation du propriétaire nécessaire |
 | 1.17 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §14 : la suppression des données du POS garde le stock partagé avec Équipements et inventaire. Approbation du propriétaire nécessaire |
+| 1.18 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §17 : équipements sur les demandes d’assistance (Équipements et inventaire, staging seulement). Approbation du propriétaire nécessaire |

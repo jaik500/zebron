@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.68
+version: 1.69
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -160,7 +160,9 @@ card to open it.
 - **My equipment** (when your organization uses Zebron Assets & Inventory):
   open **Assets and inventory** in the organization to see what you were given.
   Press **Confirm receipt** for each item; you can add a photo of its condition.
-  You get a notification when something is given to you.
+  You get a notification when something is given to you. **Report a problem**
+  sends your organization's managers a support ticket about that item (being
+  tested, not on zebron.org yet).
 - **Save** a job (signed in); saved jobs are on **My jobs** (`/jobs/my`).
 - **Job alerts**: on My jobs, **New alert** → keywords, state, arrangement, type
   → **Create alert**. Up to 5 alerts, emailed once a day.
@@ -600,7 +602,9 @@ their service.
   tickets** on your profile, or `/support` (guests too). Choose a category and
   urgency and describe the problem. Choose who answers: **Your organization**
   (courses, access, schedules) or **Zebron Support** (the website, your
-  account, bugs). Follow replies in **My tickets**.
+  account, bugs). Follow replies in **My tickets**. For equipment you were
+  given, use **My equipment → Report a problem** (being tested): the ticket then
+  names the item.
 - Statuses: **Open → In progress → Waiting on requester → Resolved → Closed**.
   Replying reopens a ticket.
 - Something illegal or a safety risk in the community: report the post **and**
@@ -712,3 +716,4 @@ ticket at `/support`.
 | 1.66 | 2026-12-22 | Zebron platform team (written with Claude) | §3: vocabulary questions and course glossaries (Customer Service program). Owner approval needed |
 | 1.67 | 2026-12-23 | Zebron platform team (written with Claude) | §7: My equipment (confirm receipt); §5: dark mode in Assets and inventory. Owner approval needed |
 | 1.68 | 2026-12-23 | Zebron platform team (written with Claude) | §8: course reviews and private feedback. Owner approval needed |
+| 1.69 | 2026-12-23 | Zebron platform team (written with Claude) | §7 and §13: report a problem with your equipment (staging only). Owner approval needed |

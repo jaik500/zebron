@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Zebron staff training: Feature map"
 application: Business operations
 type: Training workbook
-version: 1.8
+version: 1.9
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -104,6 +104,7 @@ map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026
 | Zebron POS | Till for shops, sells offline | Staff and above | Its own website | ✔ see note | 13 | POS manual |
 | Zebron Assets & Inventory | Equipment, licences and services: who has what, QR tags, scanning, returns | Members see their equipment; staff and above the register | Dashboard card, once Zebron switches it on | ✔ | 17 | [Manual](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.md) |
 | Stock, transfers, counts by phone | One stock for shops and warehouses; a sale lowers it; count while selling | Staff see and count; managers change | **Assets and inventory → Stock**, **Counts** | ✔ | 17 | [Manual](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.md) §8 to §10 |
+| Map, what is affected, tickets about equipment | What stops if this stops; **Report a problem**; repair from a ticket | Members report their own equipment; staff see the map; managers answer | An item → **Map**, **Tickets**; **My equipment** | **S** | 17 | [Manual](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.md) §11, §12 |
 | Refunds and Adjust stock at the till | Refund goods of a receipt; correct stock with a reason | Managers | Till: **Journal**, **Products** | ✔ | 13 | POS manual §11, §13 |
 
 > **Zebron POS:** its live website opened on 5 December 2026
@@ -138,7 +139,7 @@ For organizations:
 
 | Not available | What to say |
 | --- | --- |
-| Purchase orders and dependency map in Assets & Inventory | Planned; not built. |
+| Purchase orders and automatic reminders in Assets & Inventory | Planned; not built. |
 | Subscriptions, prices or card payment for organizations | No prices are set up yet. |
 | Payment, delivery or buyer protection in Market and Services | People pay each other outside Zebron. |
 | Forgot password on the sign-in page | Support sends a reset email ([TM-005](ZEB-OPS-TM-005-technical-support-track.md) §6). |
@@ -159,3 +160,4 @@ For organizations:
 | 1.6 | 2026-12-23 | Zebron platform team (written with Claude) | Assets & Inventory phase 1 is on zebron.org. Owner approval needed |
 | 1.7 | 2026-12-23 | Zebron platform team (written with Claude) | Stock, transfers, counts and till refunds: on staging only. Owner approval needed |
 | 1.8 | 2026-12-23 | Zebron platform team (written with Claude) | Stock, transfers, counts and till refunds are on zebron.org (ZEB-PLT-RN-096). Owner approval needed |
+| 1.9 | 2026-12-23 | Zebron platform team (written with Claude) | Map, what is affected and tickets about equipment: on staging only. Owner approval needed |

@@ -30,6 +30,9 @@ interface Target {
         @if (ci().rel.dependents > 0) {
           <span class="pill bg-amber-100 text-amber-800">{{ 'Needed by {count}' | t: { count: ci().rel.dependents } }}</span>
         }
+        @if (ci().rel.up + ci().rel.down > 0) {
+          <a class="btn btn-small" [routerLink]="[]" [queryParams]="{ tab: 'map' }" data-testid="open-map"><mat-icon>account_tree</mat-icon>{{ 'Open map' | t }}</a>
+        }
         @if (!adding()) {
           <button type="button" class="btn btn-small" (click)="startAdding()" data-testid="rel-add"><mat-icon>add_link</mat-icon>{{ 'Add relationship' | t }}</button>
         }

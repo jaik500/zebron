@@ -28,6 +28,14 @@ export interface MemberOrganization {
   manager: boolean;
 }
 
+/** An item of the organization's register (Zebron Assets & Inventory) a ticket is about. */
+export interface TicketItem {
+  ciId: string;
+  tag: string;
+  name: string;
+  class: string;
+}
+
 export interface SupportTicket {
   id: string;
   number: string;
@@ -48,6 +56,7 @@ export interface SupportTicket {
   assigneeUid: string | null;
   assigneeName: string | null;
   pageUrl: string | null;
+  items?: TicketItem[];
   messageCount: number;
   lastMessageBy: 'staff' | 'requester' | null;
   createdAt: string | null;
@@ -78,6 +87,8 @@ export interface CreateTicketInput {
   handledBy?: TicketHandledBy;
   name?: string;
   email?: string;
+  /** Items of the organization the request is about (at most 10). */
+  ciIds?: string[];
   pageUrl?: string;
   userAgent?: string;
   /** Honeypot; must stay empty. */
@@ -160,6 +171,15 @@ export class SupportService {
     changes: { status?: TicketStatus; priority?: TicketPriority; assignToMe?: boolean; unassign?: boolean },
   ): Promise<{ status: TicketStatus }> {
     return this.call('updateSupportTicket', { ticketId, ...changes });
+  }
+
+  /** Links an item of the organization's register to the ticket (staff and above). */
+  linkItem(ticketId: string, ciId: string): Promise<{ items: TicketItem[] }> {
+    return this.call('updateSupportTicket', { ticketId, linkCi: ciId });
+  }
+
+  unlinkItem(ticketId: string, ciId: string): Promise<{ items: TicketItem[] }> {
+    return this.call('updateSupportTicket', { ticketId, unlinkCi: ciId });
   }
 
   /** The organization passes its member's request to Zebron Support. */

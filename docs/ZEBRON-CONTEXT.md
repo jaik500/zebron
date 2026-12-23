@@ -729,7 +729,7 @@ Community into a country-first professional network (profiles, communities,
 company pages), then a freelance services marketplace, reviews, payments and
 products: `docs/PROFESSIONAL-NETWORK-PLAN.md`.
 **Zebron Assets & Inventory** (phases 1 and 2 on zebron.org since 23 Dec 2026,
-switched on per organization by Zebron; phases 1b, 3 and 4 not built), one paid application: light asset management
+switched on per organization by Zebron; phase 1b on staging only; phases 3 and 4 not built), one paid application: light asset management
 with a configuration database (equipment, software, licences, services,
 networks and contracts as CIs, typed relationships, dependency map and
 impact), QR and Code 128 tags with scanning, support tickets linked to CIs,
@@ -737,7 +737,7 @@ a stock ledger shared with POS in the business data home (`tenants/{orgId}`
 in `zebron-pos`), counts on phones, requests, approval rules and purchase
 orders; phases 1, 1b, 2 to 4, and a possible service desk (phase 5):
 `docs/library/02-applications/assets-inventory/ZEB-INV-ARC-001-assets-and-inventory.md`
-(version 0.7; document area `INV`, error IDs `ZINV-…`). Order decided by the owner on
+(version 0.9; document area `INV`, error IDs `ZINV-…`). Order decided by the owner on
 23 December 2026: phase 1, then 2, then 1b, before employee payments.
 Phase 1 in the code: application `assets-inventory`; pages
 `src/app/features/inventory/` (`/partner/org/{org}/inventory`, and `/t/{org}/{tag}`
@@ -761,6 +761,11 @@ refunds, `stores/{s}/refunds`). Collections added: `transfers`, `counts`, `summa
 order for production: `zebron-pos` rules and indexes, functions, platform web, POS
 website. Deleting an organization's POS data keeps `products` and `stockMovements`
 when it has (or had) inventory.
+Phase 1b in the code (staging only since 23 Dec 2026): map, impact and tickets. The
+browser follows the links (`src/app/features/inventory/graph/graph-model.ts`, pure,
+with caps); tickets hold `ciIds` and `ciLinks`, items hold the counters `tickets`,
+counted again by `functions/src/inventory/ticket-links.ts` whenever a linked ticket
+changes. No rules changed; one index on `supportTickets`. See ZEB-INV-ARC-001, 15.6.
 
 From the security and quality review of 21 November 2026. Fixed that day:
 the membership ID check (cross-organization access), the Coding Lab sandbox,

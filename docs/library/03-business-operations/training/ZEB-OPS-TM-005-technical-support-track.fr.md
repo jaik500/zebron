@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Formation des employés Zebron : Parcours assistance technique"
 application: Business operations
 type: Training workbook
-version: 1.6
+version: 1.7
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -329,6 +329,18 @@ inventaire (les remboursements aussi avec Zebron POS seul) :
 | Une livraison a été mal enregistrée | Rien ne se supprime. **Corriger le stock** |
 | Le remboursement est refusé (ZINV-RFD-004) | La vente est encore sur une caisse hors ligne. Remettez cette caisse en ligne |
 | Le stock n’est pas la somme de ce qui s’est passé | À transmettre en urgence, avec l’article et le lieu. Ne le corrigez pas d’abord |
+
+**Carte et demandes sur les équipements** (staging seulement : sur zebron.org, répondez que
+ce n’est pas encore disponible) :
+
+| Question | Réponse |
+| --- | --- |
+| Signaler un problème est refusé (ZINV-TKT-003) | L’élément n’est plus au nom du membre. Rechargez **Mes équipements** ; il peut écrire une demande sans l’élément |
+| Rien n’est touché, mais le magasin est arrêté | Personne n’a relié les éléments. Un membre du personnel ajoute les relations |
+| La carte ne montre pas tout | Elle s’arrête à 150 éléments et 25 liens par élément. **Centrer ici** sur un autre élément, ou ouvrir sa page |
+| Je ne vois pas les personnes sur la carte | Seuls les gestionnaires et au-dessus les voient |
+| Impossible de lier un onzième élément (ZINV-TKT-002) | 10 au plus par demande. Ouvrez une deuxième demande |
+| Une demande nous arrive avec un équipement | Vous ne voyez que les noms. Demandez le reste au gestionnaire de l’organisation ; ne demandez jamais l’accès à son registre |
 
 ## 12. Mises en situation
 
@@ -837,3 +849,4 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | 1.4 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Équipements et inventaire est sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.5 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Questions sur le stock, les comptages et les remboursements (staging seulement). Approbation du propriétaire nécessaire |
 | 1.6 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Le stock, les comptages et les remboursements sont sur zebron.org. Approbation du propriétaire nécessaire |
+| 1.7 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Questions sur la carte et les demandes sur les équipements (staging seulement). Approbation du propriétaire nécessaire |

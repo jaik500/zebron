@@ -3,7 +3,7 @@ id: ZEB-INV-UM-001
 title: "Zebron Équipements et inventaire : Manuel d'utilisation"
 application: Zebron Assets & Inventory
 type: User manual
-version: 0.3
+version: 0.4
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -24,15 +24,17 @@ Aux personnes d'une organisation qui utilise Zebron Équipements et inventaire
 
 | Rôle | Ce que vous pouvez faire |
 | --- | --- |
-| **Membre** | Voir les équipements qu'on vous a remis (**Mes équipements**) et confirmer leur réception |
+| **Membre** | Voir les équipements qu'on vous a remis (**Mes équipements**), confirmer leur réception et signaler un problème |
 | **Personnel** | Aussi : scanner les étiquettes, voir le registre (sans savoir qui a quoi), déplacer et relier des éléments |
 | **Gestionnaire** | Aussi : ajouter, modifier et importer des éléments, imprimer les étiquettes, assigner, reprendre, envoyer en réparation, voir qui a quoi |
 | **Administrateur, Propriétaire** | Aussi : configurer l'application et ses **Règles**, mettre hors service, sortir du registre ou déclarer perdu |
 
 La version anglaise est `ZEB-INV-UM-001-user-manual.md`.
 
-> Les bons de commande, la carte des dépendances et les rappels automatiques ne
-> font pas encore partie de l'application.
+> Les bons de commande et les rappels automatiques ne font pas encore partie de
+> l'application. La carte, « ce qui est touché » et les demandes sur les
+> équipements (chapitres 11 et 12) sont en cours d'essai et ne sont pas encore
+> sur zebron.org.
 
 ## 2. Avant de commencer
 
@@ -199,6 +201,7 @@ aussi : appuyez sur **Libérer le poste**.
 - **Relations :** ce que l'élément utilise et ce qui dépend de lui.
 - **Historique :** chaque étape, avec la personne et la date. Il ne peut pas
   être modifié.
+- **Carte** et **Demandes :** les deux autres onglets, voir chapitres 11 et 12.
 
 ### Relations
 
@@ -331,7 +334,83 @@ que personne n'a comptés gardent leur stock.
 autre lieu** et les **Étiquettes inconnues**. **Clore la vérification**
 l'enregistre. Rien n'est déplacé ni déclaré perdu tout seul.
 
-## 11. Questions fréquentes
+## 11. La carte, et ce qui est touché
+
+Personnel et au-dessus.
+
+### La carte
+
+Ouvrez un élément et appuyez sur **Carte** (ou **Ouvrir la carte** sous
+Relations).
+
+- **Sur un ordinateur ou une tablette**, c'est un dessin. À droite, ce dont
+  l'élément dépend ou qu'il utilise ; à gauche, ce qui dépend de lui. **2
+  étapes** sont montrées d'abord ; choisissez de 1 à 4.
+- **Sur un téléphone**, c'est une liste. Appuyez sur la flèche à côté d'un nom
+  pour ouvrir ses liens.
+- Le rouge veut dire en réparation, hors service, perdu ou en panne. Un nombre
+  en rouge est le nombre de demandes ouvertes.
+- **+3 de plus** veut dire que tout n'est pas dessiné. Ouvrez cet élément pour
+  voir le reste.
+
+Appuyez sur un élément, puis sur **Ouvrir la fiche**, **Centrer ici**,
+**Développer** (une étape de plus) ou **Ce qui est touché**. Les listes du haut
+ne montrent qu'un lien ou qu'un genre d'élément. La carte s'arrête à 150
+éléments.
+
+### Ce qui est touché
+
+Cette liste répond à « qu'est-ce qui s'arrête si ceci s'arrête ? ». Elle suit
+les relations jusqu'à 5 étapes et montre les **Services**, **Personnes et
+équipes**, **Autres éléments** et **Lieux**, avec leurs demandes ouvertes.
+Ouvrez-la depuis les trois points d'un élément ou depuis la carte. Elle le dit
+quand il y a plus de choses touchées qu'elle ne peut en montrer.
+
+Elle vaut ce que valent vos relations : ce que personne n'a relié n'y est pas.
+
+**L'avertissement.** Quand d'autres éléments dépendent d'un élément, Zebron
+montre cette liste avant **Envoyer en réparation**, **Mettre hors service**,
+**Sortir du registre** et **Déclarer perdu**. Prévenez les personnes concernées,
+puis appuyez sur **Continuer**, ou sur **Annuler**. L'historique dit que
+l'avertissement a été vu.
+
+Le personnel ne voit pas les personnes sur la carte ni dans la liste ; les
+gestionnaires, oui.
+
+## 12. Problèmes et demandes
+
+### Signaler un problème
+
+1. Ouvrez **Mes équipements** (tout le monde, pour ses propres équipements) ou
+   la page de l'élément (personnel et au-dessus), et appuyez sur **Signaler un
+   problème**.
+2. Écrivez ce qui ne va pas, et dites si on peut encore s'en servir.
+3. Appuyez sur **Envoyer**. Vous recevez un numéro de demande.
+
+Les gestionnaires de votre organisation répondent. Suivez la demande dans **Aide
+et assistance → Mes demandes**.
+
+### Y répondre (gestionnaires et au-dessus)
+
+Ouvrez la demande dans **Administration → Demandes d'assistance**. En haut,
+**Équipements** montre chaque élément avec son statut et ce qui est touché.
+
+- **Lier un équipement** : recherchez ou scannez un élément (10 au plus par
+  demande). **Délier** le retire ; appuyez deux fois.
+- **Envoyer en réparation** : la réparation garde le numéro de la demande, sur
+  l'élément et dans son historique. À son retour, appuyez sur **Retour de
+  réparation**.
+- Répondez ensuite à la personne et mettez la demande sur **Résolu**. Envoyer un
+  élément en réparation ne ferme pas la demande.
+
+### Les demandes d'un élément
+
+L'onglet **Demandes** liste toutes les demandes sur l'élément, avec le nombre de
+celles qui sont ouvertes, celles de l'année, et combien ont mené à une
+réparation. Un élément qui revient souvent est peut-être à remplacer. Le
+personnel n'ouvre que les demandes qu'il a envoyées.
+
+## 13. Questions fréquentes
 
 **Le code-barres ne se lit pas.** Imprimez à 100 %, sur des étiquettes
 blanches, et nettoyez l'imprimante. Le code QR se lit plus facilement, même un
@@ -354,13 +433,19 @@ registre ou déclarez-le perdu : son historique reste. Une erreur se modifie.
 **Pourquoi ne vois-je pas qui a un ordinateur ?** Le rôle Personnel ne le voit
 pas. Demandez à un gestionnaire.
 
-## 12. Obtenir de l'aide
+**J'ai appuyé sur Signaler un problème par erreur.** Ouvrez la demande et
+fermez-la.
+
+**La liste de ce qui est touché est vide.** Personne n'a relié ce qui dépend de
+l'élément. Ajoutez les relations sur les éléments qui en ont besoin.
+
+## 14. Obtenir de l'aide
 
 Les messages finissent par un identifiant, par exemple (ZINV-TAG-002). Donnez-le
 au support Zebron avec l'étiquette de l'élément et une capture d'écran :
 **Assistance** dans le menu, ou **Demander de l'aide**.
 
-## 13. Documents liés
+## 15. Documents liés
 
 - ZEB-PLT-UM-001 Manuel de l'administrateur d'organisation (Employés, Contrat et facturation)
 - ZEB-POS-UM-001 Manuel de Zebron POS
@@ -372,3 +457,4 @@ au support Zebron avec l'étiquette de l'élément et une capture d'écran :
 | 0.1 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Premier brouillon, pour la phase 1 |
 | 0.2 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Papier de caisse 80 mm (Epson TM-T20IV) |
 | 0.3 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitres 8 à 10 : stock, transferts et comptages (phase 2, sur zebron.org depuis ZEB-PLT-RN-096) |
+| 0.4 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitres 11 et 12 : carte, ce qui est touché, demandes et Signaler un problème (phase 1b, pas encore sur zebron.org) |

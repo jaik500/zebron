@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.7
+version: 1.8
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -857,8 +857,8 @@ interest, outcomes and speed », « How Zebron counts visits (privacy) ».
 l’a, et comment le récupérer.
 
 > **Sur zebron.org** pour les organisations où Zebron l’active. Ne promettez pas les
-> bons de commande ni la carte des dépendances (pas construits). Entraînez-vous sur
-> staging.
+> bons de commande (pas construits). La troisième partie (carte et demandes) est
+> sur staging seulement : ne la promettez pas encore. Entraînez-vous sur staging.
 
 **Démonstration** (Douala Supermarket → **Équipements et inventaire**)
 
@@ -956,7 +956,61 @@ membre du personnel et la caisse de test.
 5. Probablement pas. On a vendu plus que ce qui est enregistré : cherchez une
    livraison que personne n’a saisie.
 
-Articles pour les clients : « Training: count stock with your phone (staff) »,
+### Troisième partie : carte, ce qui est touché, demandes (staging seulement)
+
+**Objectif :** suivre un élément en panne du signalement au retour, et voir ce
+qu’il arrête. Environ 30 minutes. Il faut un membre, un gestionnaire et trois
+éléments reliés.
+
+**Démonstration** (Douala Supermarket, sur staging)
+
+1. Reliez : la caisse *dépend de* le routeur, le routeur *dépend de* la ligne
+   internet.
+2. Ouvrez la ligne → **Carte**. Sur un ordinateur : le dessin, **3 étapes**,
+   **Centrer ici**. Sur un téléphone : la liste qui s’ouvre avec les flèches.
+3. **Ce qui est touché** sur la ligne : le routeur et la caisse, à 2 étapes.
+4. En tant que membre : **Mes équipements → Signaler un problème** sur son
+   ordinateur.
+5. En tant que gestionnaire : **Administration → Demandes d’assistance**, la
+   demande, **Équipements**, **Envoyer en réparation**. L’élément montre **Demande
+   ZB-…**.
+6. **Retour de réparation**, répondez au membre, mettez la demande sur **Résolu**.
+   L’élément : **Demandes**, aucune ouverte.
+
+**Exercice (staging)**
+
+1. Envoyez le routeur en réparation. Lisez l’avertissement, appuyez sur
+   **Annuler**, puis recommencez et appuyez sur **Continuer**. Trouvez la ligne sur
+   l’avertissement dans l’**Historique**.
+2. En tant que membre, écrivez une demande sans équipement. En tant que
+   gestionnaire, liez-y un élément avec **Lier un équipement**, puis déliez-le.
+3. Comparez la carte en tant que personnel et en tant que gestionnaire. Que
+   manque-t-il au personnel ?
+
+**Vérification**
+
+1. La liste de ce qui est touché est vide pour le routeur principal. Zebron se
+   trompe-t-il ?
+2. **Envoyer en réparation** ferme-t-il la demande ?
+3. Un membre du personnel ne peut pas ouvrir une demande dans la liste de
+   l’élément. Pourquoi ?
+4. Lier un équipement envoie-t-il un e-mail ?
+
+**Réponses**
+
+1. Sans doute personne n’a relié ce qui en dépend. Ajoutez les relations.
+2. Non. Le gestionnaire répond et la met sur **Résolu**.
+3. Il n’ouvre que les demandes qu’il a envoyées ; la conversation est pour son
+   auteur et les gestionnaires.
+4. Non. Seuls les e-mails habituels des demandes partent.
+
+Articles pour les clients : « The map, and what is affected when something stops »,
+« Report a problem with equipment, and repair it from the ticket », « Training: report a
+broken laptop or phone », « Training: read the map of your equipment (staff) »,
+« Training: answer equipment problems (managers) », « Training: a broken laptop, from the
+report to its return ».
+
+Articles de la deuxième partie : « Training: count stock with your phone (staff) »,
 « Training: run your stock (managers) », « Training: goods from delivery to the till to
 the count ».
 
@@ -980,3 +1034,4 @@ scanning for equipment », « Giving equipment to people and getting it back ».
 | 1.5 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Module 17 : Équipements et inventaire est sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.6 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Module 17, deuxième partie (stock, transferts, comptages) et remboursements dans le module 13 : staging seulement. Approbation du propriétaire nécessaire |
 | 1.7 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Les remboursements (module 13) et la deuxième partie du module 17 sont sur zebron.org. Approbation du propriétaire nécessaire |
+| 1.8 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Module 17, troisième partie (carte, ce qui est touché, demandes) : staging seulement. Approbation du propriétaire nécessaire |

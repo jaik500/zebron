@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Zebron staff training: Technical support track"
 application: Business operations
 type: Training workbook
-version: 1.6
+version: 1.7
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -318,6 +318,18 @@ with Zebron POS alone):
 | Someone recorded a wrong delivery | Nothing is deleted. **Correct the stock** |
 | The refund is refused (ZINV-RFD-004) | The sale is still on an offline till. Bring that till online |
 | The stock number is not the sum of what happened | Escalate as urgent, with the item and location. Do not correct it first |
+
+**Map and tickets about equipment** (staging only: on zebron.org, answer that it is not
+available yet):
+
+| Question | Answer |
+| --- | --- |
+| Report a problem is refused (ZINV-TKT-003) | The item is no longer in the member's name. Reload **My equipment**; they can write a ticket without the item |
+| Nothing is affected, but the shop stopped | Nobody linked the items. A staff member adds the relationships |
+| The map does not show everything | It stops at 150 items and 25 links per item. **Centre here** on another item, or open its page |
+| I cannot see people on the map | Only managers and above see them |
+| I cannot link an eleventh item (ZINV-TKT-002) | At most 10 per ticket. Open a second ticket |
+| A ticket came to us with equipment on it | You see the names only. Ask the organization's manager for anything else; never ask for access to their register |
 
 ## 12. Scenarios
 
@@ -805,3 +817,4 @@ number of sales, exact message, and "nothing was cleared".
 | 1.4 | 2026-12-23 | Zebron platform team (written with Claude) | Assets & Inventory is on zebron.org. Owner approval needed |
 | 1.5 | 2026-12-23 | Zebron platform team (written with Claude) | Questions about stock, counts and refunds (staging only). Owner approval needed |
 | 1.6 | 2026-12-23 | Zebron platform team (written with Claude) | Stock, counts and refunds are on zebron.org. Owner approval needed |
+| 1.7 | 2026-12-23 | Zebron platform team (written with Claude) | Questions about the map and tickets about equipment (staging only). Owner approval needed |

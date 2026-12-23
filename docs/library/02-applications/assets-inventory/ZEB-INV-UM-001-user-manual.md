@@ -3,7 +3,7 @@ id: ZEB-INV-UM-001
 title: "Zebron Assets & Inventory: User manual"
 application: Zebron Assets & Inventory
 type: User manual
-version: 0.3
+version: 0.4
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -23,15 +23,16 @@ People in an organization that uses Zebron Assets & Inventory:
 
 | Role | What you can do |
 | --- | --- |
-| **Member** | See the equipment you were given (**My equipment**) and confirm that you received it |
+| **Member** | See the equipment you were given (**My equipment**), confirm that you received it, and report a problem with it |
 | **Staff** | Also scan tags, see the register (without who has what), move items, link items |
 | **Manager** | Also add, edit and import items, print tags, assign, take back, send to repair, see who has what |
 | **Administrator, Owner** | Also set up the application and its **Rules**, and take items out of use, dispose of them or mark them lost |
 
 The French version is `ZEB-INV-UM-001-user-manual.fr.md`.
 
-> Purchase orders, a map of dependencies and automatic reminders are not part
-> of the application yet.
+> Purchase orders and automatic reminders are not part of the application yet.
+> The map, "what is affected" and tickets about equipment (chapters 11 and 12)
+> are being tested and are not on zebron.org yet.
 
 ## 2. Before you start
 
@@ -186,6 +187,7 @@ too: press **Free the seat**.
   estimate, **not tax depreciation**: your accountant decides that.
 - **Relationships:** what the item uses and what depends on it.
 - **History:** every step, with the person and the date. It cannot be edited.
+- **Map** and **Tickets:** the two other tabs, see chapters 11 and 12.
 
 ### Relationships
 
@@ -306,7 +308,73 @@ those without a tick again**. Items nobody counted keep their stock.
 elsewhere** and **Unknown tags**. **Close the verification** records it. Nothing
 is moved or marked lost by itself.
 
-## 11. Questions people ask
+## 11. The map, and what is affected
+
+Staff and above.
+
+### The map
+
+Open an item and press **Map** (or **Open map** under Relationships).
+
+- **On a computer or tablet** you see a drawing. To the right is what the item
+  depends on or uses; to the left, what depends on it. **2 steps** are shown
+  first; choose 1 to 4.
+- **On a phone** you see a list. Press the arrow beside a name to open its links.
+- Red means in repair, out of use, lost or down. A red number is the number of
+  open tickets.
+- **+3 more** means that not everything is drawn. Open that item to see the rest.
+
+Press an item, then **Open record**, **Centre here**, **Expand** (one more step)
+or **What is affected**. The lists at the top show only one relationship or one
+kind of item. The map stops at 150 items.
+
+### What is affected
+
+This list answers "what stops if this stops?". It follows the relationships up
+to 5 steps and shows **Services**, **People and teams**, **Other items** and
+**Locations**, with their open tickets. Open it from the three dots of an item
+or from the map. It says so when more is affected than it can show.
+
+It is only as good as your relationships: what nobody linked is not there.
+
+**The warning.** When other items depend on an item, Zebron shows this list
+before **Send to repair**, **Take out of use**, **Dispose** and **Mark lost**.
+Warn the people concerned, then press **Continue**, or **Cancel**. The history
+says that the warning was seen.
+
+Staff do not see people in the map or the list; managers do.
+
+## 12. Problems and tickets
+
+### Report a problem
+
+1. Open **My equipment** (everyone, for their own equipment) or the item's page
+   (staff and above), and press **Report a problem**.
+2. Write what is wrong, and say whether it can still be used.
+3. Press **Send**. You get a ticket number.
+
+The managers of your organization answer. Follow the ticket under **Help &
+Support → My tickets**.
+
+### Answer it (managers and above)
+
+Open the ticket under **Administration → Support Tickets**. At the top,
+**Equipment** shows each item with its status and what is affected.
+
+- **Link equipment**: search or scan an item (at most 10 on a ticket). **Unlink**
+  takes it off; press twice.
+- **Send to repair**: the repair keeps the ticket number, on the item and in its
+  history. When it returns, press **Back from repair**.
+- Then answer the person and set the ticket to **Resolved**. Sending an item to
+  repair does not close the ticket.
+
+### Tickets of an item
+
+The **Tickets** tab lists every ticket about the item, with the number of open
+ones, those of this year, and how many led to a repair. An item that comes back
+often may be better replaced. Staff open only the tickets they sent.
+
+## 13. Questions people ask
 
 **The barcode does not scan.** Print at 100%, on white labels, and clean the
 printer. The QR code is easier to read, also when it is a little damaged.
@@ -327,13 +395,18 @@ lost: its history stays. You can edit a mistake.
 **Why can I not see who has a laptop?** People with the Staff role do not see
 it. Ask a manager.
 
-## 12. Getting help
+**I pressed Report a problem by mistake.** Open the ticket and close it.
+
+**The list of what is affected is empty.** Nobody linked what depends on the item.
+Add the relationships on the items that need it.
+
+## 14. Getting help
 
 Messages end with an ID, for example (ZINV-TAG-002). Give it, the tag of the
 item and a screenshot to Zebron support: **Support** in the menu, or **Ask for
 help**.
 
-## 13. Related documents
+## 15. Related documents
 
 - ZEB-PLT-UM-001 Organization administrator manual (Employees, Contract & Billing)
 - ZEB-POS-UM-001 Zebron POS manual
@@ -345,3 +418,4 @@ help**.
 | 0.1 | 2026-12-23 | Zebron platform team (drafted with Claude) | First draft, for phase 1 |
 | 0.2 | 2026-12-23 | Zebron platform team (drafted with Claude) | Receipt paper 80 mm (Epson TM-T20IV) |
 | 0.3 | 2026-12-23 | Zebron platform team (drafted with Claude) | Chapters 8 to 10: stock, transfers and counts (phase 2, on zebron.org since ZEB-PLT-RN-096) |
+| 0.4 | 2026-12-23 | Zebron platform team (drafted with Claude) | Chapters 11 and 12: map, what is affected, tickets and Report a problem (phase 1b, not on zebron.org yet) |

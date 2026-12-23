@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.7
+version: 1.8
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -800,7 +800,8 @@ outcomes and speed", "How Zebron counts visits (privacy)".
 get it back.
 
 > **On zebron.org** for organizations Zebron switches it on for. Do not promise
-> purchase orders or the map of dependencies (not built). Practise on staging.
+> purchase orders (not built). The third part (map and tickets) is on staging only:
+> do not promise it yet. Practise on staging.
 
 **Demonstrate** (Douala Supermarket → **Assets and inventory**)
 
@@ -886,7 +887,53 @@ to finish, about 45 minutes. You need a manager, a staff member and the test til
 4. Sales that arrive after the approval are not in the correction.
 5. Probably not. More was sold than recorded: look for a delivery nobody entered.
 
-Articles for customers: "Training: count stock with your phone (staff)", "Training:
+### Third part: map, what is affected, tickets (staging only)
+
+**Goal:** follow a broken item from the report to its return, and see what it
+stops. About 30 minutes. You need a member, a manager, and three linked items.
+
+**Demonstrate** (Douala Supermarket, on staging)
+
+1. Link: the till *depends on* the router, the router *depends on* the internet
+   line.
+2. Open the line → **Map**. On a computer: the drawing, **3 steps**, **Centre
+   here**. On a phone: the list that opens with the arrows.
+3. **What is affected** on the line: the router and the till, 2 steps away.
+4. As the member: **My equipment → Report a problem** on their laptop.
+5. As the manager: **Administration → Support Tickets**, the ticket, **Equipment**,
+   **Send to repair**. The item shows **Ticket ZB-…**.
+6. **Back from repair**, answer the member, set the ticket to **Resolved**. The
+   item: **Tickets**, none open.
+
+**Exercise (staging)**
+
+1. Send the router to repair. Read the warning, press **Cancel**, then do it again
+   and press **Continue**. Find the line about the warning in the **History**.
+2. Write a ticket without equipment as a member. As manager, link an item to it
+   with **Link equipment**, then unlink it.
+3. Compare the map as staff and as manager. What is missing for staff?
+
+**Check**
+
+1. The list of what is affected is empty for the main router. Is Zebron wrong?
+2. Does **Send to repair** close the ticket?
+3. A staff member cannot open a ticket in the item's list. Why?
+4. Does linking equipment send an email?
+
+**Answers**
+
+1. Probably nobody linked what depends on it. Add the relationships.
+2. No. The manager answers and sets it to **Resolved**.
+3. They open only tickets they sent; the conversation is for its sender and managers.
+4. No. Only the usual ticket emails are sent.
+
+Articles for customers: "The map, and what is affected when something stops",
+"Report a problem with equipment, and repair it from the ticket", "Training: report a
+broken laptop or phone", "Training: read the map of your equipment (staff)", "Training:
+answer equipment problems (managers)", "Training: a broken laptop, from the report to
+its return".
+
+Articles for the second part: "Training: count stock with your phone (staff)", "Training:
 run your stock (managers)", "Training: goods from delivery to the till to the
 count".
 
@@ -910,3 +957,4 @@ scanning for equipment", "Giving equipment to people and getting it back".
 | 1.5 | 2026-12-23 | Zebron platform team (written with Claude) | Module 17: Assets & Inventory is on zebron.org. Owner approval needed |
 | 1.6 | 2026-12-23 | Zebron platform team (written with Claude) | Module 17, second part (stock, transfers, counts) and refunds in Module 13: staging only. Owner approval needed |
 | 1.7 | 2026-12-23 | Zebron platform team (written with Claude) | Module 13 refunds and Module 17 second part are on zebron.org. Owner approval needed |
+| 1.8 | 2026-12-23 | Zebron platform team (written with Claude) | Module 17, third part (map, what is affected, tickets): staging only. Owner approval needed |

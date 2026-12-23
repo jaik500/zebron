@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.17
+version: 1.18
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -545,6 +545,10 @@ reason on that page; contact Zebron.
 - **My Account → Help & Support** on your dashboard opens a support ticket
   (managers and above open tickets for the organization). Include what you were
   doing, the message, and a screenshot.
+- **Administration → Support Tickets** holds your members' requests. With Zebron
+  Assets & Inventory, a request can name the equipment it is about: you see what
+  else is affected and can send the item to repair from the ticket (being tested,
+  not on zebron.org yet; manual ZEB-INV-UM-001, chapter 12).
 - The Knowledge Center has an article for each subject in this manual.
 
 ## 18. Related documents
@@ -577,3 +581,4 @@ reason on that page; contact Zebron.
 | 1.14 | 2026-12-23 | Zebron platform team (written with Claude) | §4 to §8 corrected against the real pages: the owner is the account that applies; the profile is read-only after onboarding; country is changed by Zebron; what is inside Administration; invitations. Owner approval needed |
 | 1.15 | 2026-12-23 | Zebron platform team (written with Claude) | §6: sent invitations are listed and can be sent again or cancelled; a new booking page starts with your country's time zone. Owner approval needed |
 | 1.17 | 2026-12-23 | Zebron platform team (written with Claude) | §14: deleting the POS data keeps the stock shared with Assets & Inventory. Owner approval needed |
+| 1.18 | 2026-12-23 | Zebron platform team (written with Claude) | §17: equipment on support tickets (Assets & Inventory, staging only). Owner approval needed |

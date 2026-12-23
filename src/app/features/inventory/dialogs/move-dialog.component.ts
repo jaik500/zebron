@@ -5,6 +5,7 @@ import { MatIconModule } from '@angular/material/icon';
 
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { Ci, FINAL_STATUSES, MOVE_ICONS, MOVE_LABELS, MoveKind, STATUSES, STATUS_LABELS } from '../inventory-model';
+import { InventoryDialogs } from '../inventory-dialogs.service';
 import { FIELD_STYLES } from '../inventory-ui';
 import { InventoryService, Person } from '../inventory.service';
 import { shrinkPhoto } from '../photo';
@@ -12,8 +13,12 @@ import { shrinkPhoto } from '../photo';
 export type ItemAction = MoveKind | 'relocate' | 'status' | 'confirm';
 
 export interface MoveDialogData {
-  ci: Pick<Ci, 'id' | 'name' | 'tag' | 'class' | 'status' | 'storeId' | 'assignee' | 'currency'>;
+  ci: Ci;
   action: ItemAction;
+  /** The support ticket a repair is for. */
+  ticket?: { id: string; number: string };
+  /** The person was shown what depends on the item. */
+  impactSeen?: boolean;
 }
 
 const EXPLAIN: Partial<Record<ItemAction, string>> = {
@@ -98,6 +103,10 @@ const EXPLAIN: Partial<Record<ItemAction, string>> = {
           </label>
         }
 
+        @if (data.ticket; as ticket) {
+          <p class="m-0 rounded-lg bg-brand-soft px-3 py-2 text-sm">{{ 'For ticket {number}' | t: { number: ticket.number } }}</p>
+        }
+
         @if (action === 'repair_out') {
           <label class="field">{{ 'Supplier or technician' | t }}<input name="supplier" [(ngModel)]="supplier" maxlength="120" /></label>
           <label class="field">{{ 'Expected back (optional)' | t }}<input name="expected" type="date" [(ngModel)]="date" /></label>
@@ -158,6 +167,7 @@ export class MoveDialogComponent {
   protected readonly data = inject<MoveDialogData>(MAT_DIALOG_DATA);
   protected readonly ref = inject(MatDialogRef<MoveDialogComponent, boolean>);
   protected readonly inventory = inject(InventoryService);
+  private readonly dialogs = inject(InventoryDialogs);
 
   protected readonly action = this.data.action;
   protected readonly title = this.action === 'confirm' ? 'Confirm receipt' : MOVE_LABELS[this.action];
@@ -228,9 +238,15 @@ export class MoveDialogComponent {
 
   protected async submit(): Promise<void> {
     if (this.busy()) return;
+    const { ci } = this.data;
+    // Services, networks and the rest go down or out of use here: the same warning.
+    let impactSeen = this.data.impactSeen === true;
+    if (this.action === 'status' && ['down', ...FINAL_STATUSES].includes(this.status) && ci.rel.dependents > 0) {
+      if (!(await this.dialogs.impact(ci, true))) return;
+      impactSeen = true;
+    }
     this.busy.set(true);
     this.error.set('');
-    const { ci } = this.data;
     const note = this.note.trim();
     const photo = this.photo();
     try {
@@ -239,7 +255,7 @@ export class MoveDialogComponent {
           await this.inventory.call('relocate', { ciId: ci.id, storeId: this.storeId, note });
           break;
         case 'status':
-          await this.inventory.call('setStatus', { ciId: ci.id, status: this.status, note });
+          await this.inventory.call('setStatus', { ciId: ci.id, status: this.status, note, impactSeen });
           break;
         case 'confirm':
           await this.inventory.call('confirm', { ciId: ci.id, photo, note });
@@ -248,11 +264,12 @@ export class MoveDialogComponent {
           await this.inventory.move(ci.id, 'assign', { target: { kind: this.kind(), id: this.targetId() }, returnDue: this.date, photo, note });
           break;
         case 'repair_out':
-          await this.inventory.move(ci.id, 'repair_out', { supplier: this.supplier, expectedAt: this.date, note });
+          await this.inventory.move(ci.id, 'repair_out', { supplier: this.supplier, expectedAt: this.date, note, impactSeen, ticketId: this.data.ticket?.id ?? '' });
           break;
         default:
           await this.inventory.move(ci.id, this.action, {
             note,
+            impactSeen,
             ...(this.action === 'return' || this.action === 'find' ? { storeId: this.storeId } : {}),
             ...(this.action === 'return' ? { photo } : {}),
             ...(this.action === 'repair_in' || this.action === 'dispose' ? { cost: this.cost } : {}),

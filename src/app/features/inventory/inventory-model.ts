@@ -171,6 +171,15 @@ export interface Assignee {
   confirmedBy: string;
 }
 
+/** Support tickets linked to an item (kept by the server). */
+export interface TicketCounts {
+  open: number;
+  total: number;
+  thisYear: number;
+  /** Tickets that sent it to repair this year. */
+  repairThisYear: number;
+}
+
 export interface Ci {
   id: string;
   name: string;
@@ -186,7 +195,7 @@ export interface Ci {
   assignee: Assignee | null;
   personal: boolean;
   returnDue: string;
-  repair: { supplier: string; expectedAt: string } | null;
+  repair: { supplier: string; expectedAt: string; ticketId: string; ticketNo: string } | null;
   cost: number | null;
   currency: string;
   supplier: string;
@@ -210,6 +219,7 @@ export interface Ci {
   provider: string;
   reference: string;
   rel: { up: number; down: number; dependents: number };
+  tickets: TicketCounts;
   lastSeen: { at: number | null; byName: string; storeName: string; action: string } | null;
   createdAt: number | null;
 }
@@ -224,6 +234,11 @@ export interface CiEvent {
   cost: number | null;
   byName: string;
   at: number | null;
+  /** The support ticket a repair was for. */
+  ticketId?: string;
+  ticketNo?: string;
+  /** The person saw what depends on the item, and went on. */
+  impactSeen?: boolean;
 }
 
 export const EVENT_LABELS: Record<string, string> = {

@@ -6,6 +6,8 @@ import {
   QueryDocumentSnapshot,
   collection,
   doc,
+  documentId,
+  getCountFromServer,
   getDoc,
   getDocs,
   getFirestore,
@@ -39,6 +41,7 @@ import {
   matchesSearch,
   searchTerm,
 } from './inventory-model';
+import { GraphSource, LINKS_PER_ITEM } from './graph/graph-model';
 import { parseScan, tagLink } from './scan/scan-code';
 import type { StockItem } from './stock/stock-model';
 import { toItem } from './stock/stock-records';
@@ -94,6 +97,9 @@ export function toCi(id: string, data: DocumentData): Ci {
   const rel = (data['rel'] ?? {}) as Data;
   const lastSeen = data['lastSeen'] as Data | null | undefined;
   const repair = data['repair'] as Data | null | undefined;
+  const tickets = (data['tickets'] ?? {}) as Data;
+  // Counters of a year that is over say nothing about this one.
+  const thisYear = tickets['year'] === new Date().getFullYear();
   return {
     id,
     name: text(data['name']),
@@ -120,7 +126,7 @@ export function toCi(id: string, data: DocumentData): Ci {
       : null,
     personal: data['personal'] === true,
     returnDue: text(data['returnDue']),
-    repair: repair ? { supplier: text(repair['supplier']), expectedAt: text(repair['expectedAt']) } : null,
+    repair: repair ? { supplier: text(repair['supplier']), expectedAt: text(repair['expectedAt']), ticketId: text(repair['ticketId']), ticketNo: text(repair['ticketNo']) } : null,
     cost: amount(data['cost']),
     currency: text(data['currency']) || 'XAF',
     supplier: text(data['supplier']),
@@ -144,6 +150,12 @@ export function toCi(id: string, data: DocumentData): Ci {
     provider: text(data['provider']),
     reference: text(data['reference']),
     rel: { up: amount(rel['up']) ?? 0, down: amount(rel['down']) ?? 0, dependents: amount(rel['dependents']) ?? 0 },
+    tickets: {
+      open: amount(tickets['open']) ?? 0,
+      total: amount(tickets['total']) ?? 0,
+      thisYear: thisYear ? (amount(tickets['thisYear']) ?? 0) : 0,
+      repairThisYear: thisYear ? (amount(tickets['repairThisYear']) ?? 0) : 0,
+    },
     lastSeen: lastSeen ? { at: millis(lastSeen['at']), byName: text(lastSeen['byName']), storeName: text(lastSeen['storeName']), action: text(lastSeen['action']) } : null,
     createdAt: millis(data['createdAt']),
   };
@@ -440,6 +452,9 @@ export class InventoryService {
       cost: amount(item.get('cost')),
       byName: text(item.get('byName')),
       at: millis(item.get('at')),
+      ticketId: text(item.get('ticketId')),
+      ticketNo: text(item.get('ticketNo')),
+      impactSeen: item.get('impactSeen') === true,
     }));
     // Assigned and returned are in the item's own events already.
     for (const item of links.docs) {
@@ -463,6 +478,46 @@ export class InventoryService {
     const read = (end: 'fromKey' | 'toKey') => getDocs(query(this.collection('relationships'), where(end, '==', key), where('active', '==', active), ...this.visible(), limit(100)));
     const [from, to] = await Promise.all([read('fromKey'), read('toKey')]);
     return [...from.docs, ...to.docs].map((item) => toRelationship(item.id, item.data()));
+  }
+
+  /** What the map and the impact search read (graph/graph-model.ts): one page of links at a time, items 30 to a query. */
+  readonly graph: GraphSource = {
+    links: async (key, end, types, ended) => {
+      const found = query(
+        this.collection('relationships'),
+        where(end === 'from' ? 'fromKey' : 'toKey', '==', key),
+        ...(ended ? [] : [where('active', '==', true)]),
+        ...(types ? [where('type', 'in', types)] : []),
+        ...this.visible(),
+      );
+      const page = await getDocs(query(found, limit(LINKS_PER_ITEM + 1)));
+      const more = page.size > LINKS_PER_ITEM ? (await getCountFromServer(found)).data().count - LINKS_PER_ITEM : 0;
+      return { links: page.docs.slice(0, LINKS_PER_ITEM).map((item) => toRelationship(item.id, item.data())), more };
+    },
+    items: (ids) => this.items(ids),
+  };
+
+  /**
+   * Several items at once; those this person may not see are left out.
+   * Staff read them one by one (the same number of reads): Firestore refuses
+   * a whole list by ID when one item in it belongs to a person.
+   */
+  async items(ids: string[]): Promise<Ci[]> {
+    if (!this.isManager()) {
+      const found = await Promise.all(ids.map(async (id) => {
+        try {
+          const item = await getDoc(this.document('cis', id));
+          return item.exists() ? toCi(item.id, item.data()) : null;
+        } catch (error) {
+          if ((error as { code?: string })?.code === 'permission-denied') return null;
+          throw error;
+        }
+      }));
+      return found.filter((item) => item !== null);
+    }
+    const groups = Array.from({ length: Math.ceil(ids.length / 30) }, (_, index) => ids.slice(index * 30, index * 30 + 30));
+    const found = await Promise.all(groups.map((group) => getDocs(query(this.collection('cis'), where(documentId(), 'in', group)))));
+    return found.flatMap((snapshot) => snapshot.docs.map((item) => toCi(item.id, item.data())));
   }
 
   // ---------------------------------------------------------- scanning
@@ -548,7 +603,7 @@ export class InventoryService {
   }
 
   /** A refusal of the server in the person's language, with its error ID. */
-  private failure(error: unknown): Error {
+  failure(error: unknown): Error {
     const { code, details } = (error ?? {}) as { code?: string; details?: { id?: string; template?: string; params?: Record<string, string | number> } };
     if (details?.id && details.template) return new InventoryFailure(this.message(details.id, details.template, details.params), details.id);
     if (code === 'functions/unavailable' || code === 'functions/internal' || code === 'functions/deadline-exceeded' || !navigator.onLine) {

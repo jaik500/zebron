@@ -3,7 +3,7 @@ id: ZEB-INV-ARC-001
 title: "Zebron Assets & Inventory (design)"
 application: Zebron Assets & Inventory
 type: Architecture
-version: 0.8
+version: 0.9
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -19,8 +19,9 @@ language: en
 
 **Draft for the owner's approval.** Phase 1 is on zebron.org since
 23 December 2026 (ZEB-PLT-RN-095), phase 2 since ZEB-PLT-RN-096, switched on
-per organization. The other phases are not built. Where phases 1 and 2
-differ from the text below, sections 15.4 and 15.5 are right.
+per organization. Phase 1b is on staging only and waits for the owner's word.
+Phases 3 and 4 are not built. Where the built phases differ from the text
+below, sections 15.4, 15.5 and 15.6 are right.
 
 This document turns the ideas and the screen mockup the owner approved on
 22 December 2026, and the owner's additions of the same day, into a
@@ -1293,6 +1294,34 @@ organizations have both. Phase 1 (released) keeps working with every step: its
 catalogue items all carry `kind: "ci"` and its tests pass unchanged. No data migration: a manager
 links the products of each store.
 
+### 15.6 Phase 1b as built (23 December 2026, on staging only)
+
+| Subject | As built |
+| --- | --- |
+| Where | Tabs **Details**, **Map** and **Tickets** on an item (`?tab=map`, `?tab=tickets`). There is no map without an item: scan or search first, then open its map |
+| Map | Read in the browser with the person's own access: two queries per item, 25 links per item and direction, 150 items, 2 steps at first (1 to 4). Below 768 pixels a tree, read one step at a time as branches are opened. Filters read nothing again, except **Ended links** |
+| What is followed | Items only. People, teams, projects and locations are shown, not followed, so two laptops of one person are not "linked". Items the person may not open are shown by name and not followed. Managers read items 30 to a query; staff one by one, because Firestore refuses a list by ID as a whole when one item in it is personal (same number of reads) |
+| "+N more" | A mark on the item (the counters of the item less the links read), not a node; the item's own page has the full list |
+| Impact | At most 5 steps and 300 items. Items that are out of use, disposed of, lost or finished are left out. **Locations** are those where the affected items are. The list says when it stopped |
+| Staff | See no people on the map or in the impact list (rules: `personal == false`), and a note says so |
+| Warning | Before **Send to repair**, **Take out of use**, **Dispose** and **Mark lost**, and before a service, line or contract is set to down or finished, when `rel.dependents` is above 0. **Continue** writes `impactSeen: true` on the event of the move itself: no extra write. If the list cannot be read, **Continue** still works |
+| Notifying service owners | Not built: it needs the automation rules of phase 4 |
+| Changing the impact of an organization's own relationship type (or of *connected to*) | Counts `rel.dependents` of the links already made again (before 1b the old number stayed) |
+| Ticket list of an item | Operation `tickets` of `inventoryAction`, not a new callable `listCiTickets`: one function fewer to keep warm. Staff see every ticket's number, subject and status, and open only their own |
+| Counters on an item | Counted again from the tickets (three count queries) with the item locked, instead of plus and minus one: tickets and items are in two databases, which no transaction covers, and a missed change corrects itself. Open means open, in progress or waiting on requester. `repairThisYear` counts tickets that led to a repair, each once |
+| A year without tickets | `thisYear` changes year with the next ticket; the page shows 0 for an older year |
+| Linking | Staff and above who can open the ticket: in practice the managers, and staff on their own requests. The conversation shows "Linked to …"; no email |
+| Zebron platform administrators | See the names on the ticket, not the records |
+| Rules | None changed, in either database |
+| Index | `supportTickets`: `organizationId`, `ciIds` (contains), `createdAt` descending |
+
+**Release order for production** (on the owner's words): 1. the index of the main
+database, and wait until it is ready; 2. functions `inventoryAction`,
+`createSupportTicket`, `updateSupportTicket`, `addSupportTicketMessage`,
+`getSupportTicket`, `listMySupportTickets`, `listOrganizationSupportTickets` and
+`listAllSupportTickets`; 3. the platform's web application. The pages now on
+production keep working after steps 1 and 2. No data migration.
+
 ## 16. Decisions for the owner
 
 1. **Stock ledger shared with POS.** A: one ledger in the business data home
@@ -1386,7 +1415,7 @@ with phase 1). Messages people can meet show the ID.
 | `AST` | Equipment and other CIs | `ZINV-AST-001` status move not allowed; `-002` photo upload failed |
 | `REL` | Relationships | `-001` this link already exists; `-002` an item cannot be linked to itself; `-003` this link makes a loop (warning); `-004` this type cannot join these items |
 | `TAG` | Tags, labels and scanning | `-001` tag already used; `-002` code not found in this organization; `-003` this tag belongs to another organization; `-004` the camera could not start (use a scanner or type the code); `-005` labels could not be made |
-| `TKT` | Ticket links | `-001` this item is not in the ticket's organization; `-002` a ticket can be linked to at most 10 items |
+| `TKT` | Ticket links | `-001` this item is not in the ticket's organization; `-002` a ticket can be linked to at most 10 items; `-003` only equipment that was given to you; `-004` this ticket is not linked to the item |
 | `STK` | Stock and movements | `-001` item not stocked at this location; `-002` transfer already received |
 | `CNT` | Counts and verification | `-001` count closed while you were counting; `-002` lines not yet sent (offline) |
 | `RFD` | Refunds at the till | `-001` more than can still be refunded; `-004` the sale is not on the server yet |
@@ -1426,3 +1455,4 @@ with phase 1). Messages people can meet show the ID.
 | 0.6 | 2026-12-23 | Zebron platform team (written with Claude) | Phase 1 released to zebron.org after the owner tried it (ZEB-PLT-RN-095) |
 | 0.7 | 2026-12-23 | Zebron platform team (written with Claude) | Phase 2 built and on staging: section 15.5 records where it differs, the collections to add to offboarding, and the release order; error area `RFD` |
 | 0.8 | 2026-12-23 | Zebron platform team (written with Claude) | Phase 2 released (ZEB-PLT-RN-096); stock stays when only the POS data is deleted |
+| 0.9 | 2026-12-23 | Zebron platform team (written with Claude) | Phase 1b built, on staging only: section 15.6 records where it differs from sections 5.6, 5.7, 5.10, 7.4 and 9; error IDs ZINV-TKT-003 and -004 |

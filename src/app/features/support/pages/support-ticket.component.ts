@@ -16,6 +16,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 
+import { TicketEquipmentComponent } from '../../inventory/ticket-equipment.component';
 import { PageTitleService } from '../../../core/services/page-title.service';
 import {
   SupportService,
@@ -56,6 +57,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
     MatInputModule,
     MatSelectModule,
     MatSlideToggleModule,
+    TicketEquipmentComponent,
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -84,6 +86,11 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
           <div class="grid gap-5 lg:grid-cols-[minmax(0,1fr)_18rem]">
             <!-- ============ CONVERSATION ============ -->
             <section class="min-w-0">
+              @if (current.organizationId) {
+                @defer (on immediate) {
+                  <app-ticket-equipment [ticket]="current" (changed)="load()" />
+                }
+              }
               <ol class="space-y-3">
                 @for (message of messages(); track message.id) {
                   @if (message.kind === 'event') {

@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, RouterLink } from '@angular/router';
 import { HotToastService } from '@ngxpert/hot-toast';
 
 import { I18nService } from '../../../core/i18n/i18n.service';
@@ -16,7 +16,7 @@ import { InventoryService } from '../inventory.service';
   selector: 'app-my-equipment',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, MatIconModule, TranslatePipe],
+  imports: [DatePipe, MatIconModule, RouterLink, TranslatePipe],
   template: `
     <p class="m-0 text-sm text-slate-600">{{ 'What this organization gave you to use. Confirm each item when you receive it.' | t }}</p>
     @if (missing()) {
@@ -46,6 +46,12 @@ import { InventoryService } from '../inventory.service';
             } @else {
               <button type="button" class="btn btn-main mt-3 w-full" (click)="confirm(ci)" data-testid="confirm-receipt"><mat-icon>task_alt</mat-icon>{{ 'Confirm receipt' | t }}</button>
             }
+            <div class="mt-3 flex flex-wrap items-center gap-2">
+              <button type="button" class="btn btn-small" (click)="report(ci)" data-testid="report-problem"><mat-icon>report_problem</mat-icon>{{ 'Report a problem' | t }}</button>
+              @if (ci.tickets.open) {
+                <a class="text-sm font-semibold text-brand hover:underline" routerLink="/support" [queryParams]="{ tab: 'mine' }">{{ 'Open tickets: {count}' | t: { count: ci.tickets.open } }}</a>
+              }
+            </div>
           </li>
         } @empty {
           <li class="card border-dashed p-8 text-center text-sm text-slate-600 sm:col-span-2">{{ 'You have no equipment from this organization.' | t }}</li>
@@ -81,6 +87,10 @@ export class MyEquipmentComponent {
     } catch (error) {
       this.error.set(this.inventory.explain(error));
     }
+  }
+
+  protected async report(ci: Ci): Promise<void> {
+    if (await this.dialogs.report(ci)) await this.load();
   }
 
   protected async confirm(ci: Ci): Promise<void> {

@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.68
+version: 1.69
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -176,7 +176,9 @@ la **flèche** d’une carte pour l’ouvrir.
   inventaire) : ouvrez **Équipements et inventaire** dans l’organisation pour
   voir ce qu’on vous a remis. Appuyez sur **Confirmer la réception** pour chaque
   élément ; vous pouvez ajouter une photo de son état. Une notification vous
-  prévient quand on vous remet quelque chose.
+  prévient quand on vous remet quelque chose. **Signaler un problème** envoie aux
+  gestionnaires de votre organisation une demande d’assistance sur cet élément,
+  à suivre dans **Mes demandes** (en cours d’essai, pas encore sur zebron.org).
 - **Save** enregistre une offre (connecté) ; vos offres sont dans **My jobs**
   (`/jobs/my`).
 - **Alertes** : dans My jobs, **New alert** → mots-clés, région, mode, type →
@@ -791,3 +793,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.66 | 2026-12-22 | Équipe plateforme Zebron (rédigé avec Claude) | §3 : questions de vocabulaire et glossaires des cours (programme Service client). Approbation du propriétaire nécessaire |
 | 1.67 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : Mes équipements (confirmer la réception) ; §5 : mode sombre dans Équipements et inventaire. Approbation du propriétaire nécessaire |
 | 1.68 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : avis sur les cours et retours privés. Approbation du propriétaire nécessaire |
+| 1.69 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : signaler un problème avec votre équipement (staging seulement). Approbation du propriétaire nécessaire |
