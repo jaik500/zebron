@@ -157,7 +157,7 @@ The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 
 | ID | Title | Version | Status | Class. | Lang. | Next review | File |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| ZEB-INV-ARC-001 | Zebron Assets & Inventory (design) | 0.1 | Draft (awaiting owner approval; nothing built) | Internal | en | — | `02-applications/assets-inventory/ZEB-INV-ARC-001-assets-and-inventory.md` |
+| ZEB-INV-ARC-001 | Zebron Assets & Inventory (design: assets, configuration items and relationships, tags and scanning, stock, purchasing) | 0.2 | Draft (awaiting owner approval; nothing built; built after employee management) | Internal | en | — | `02-applications/assets-inventory/ZEB-INV-ARC-001-assets-and-inventory.md` |
 | ZEB-INV-UM-001 | User manual | — | Planned (with phase 1) | Public | en, fr | — | — |
 | ZEB-INV-ERR-001 | Error catalogue (`ZINV-…`) | — | Planned (with phase 1) | Internal | en | — | — |
 

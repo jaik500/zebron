@@ -22,7 +22,7 @@ export interface GuideArticle {
   content: string;
 }
 
-export const GUIDE_EDITION = 379;
+export const GUIDE_EDITION = 380;
 
 export const GUIDE_ARTICLES: GuideArticle[] = [
   {
@@ -2266,7 +2266,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
   {
     "slug": "dev-assets-inventory-design",
     "title": "Zebron Assets & Inventory: design awaiting approval",
-    "summary": "Zebron Assets & Inventory (assets with QR tags, stock ledger shared with POS, requests, approvals and purchase orders) is a design document, ZEB-INV-ARC-001, awaiting the owner's approval; nothing is built yet.",
+    "summary": "Zebron Assets & Inventory (equipment and other configuration items with relationships, dependency map and impact, QR and barcode tags with scanning, tickets linked to equipment, stock shared with POS, requests and purchase orders) is a design document, ZEB-INV-ARC-001, awaiting the owner's approval; nothing is built yet.",
     "applicationKey": "platform",
     "contentType": "documentation",
     "category": "Platform Administration",
@@ -2279,18 +2279,29 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
       "inventory",
       "stock",
       "asset tracking",
+      "it asset management",
+      "cmdb",
+      "configuration items",
+      "relationships",
+      "dependencies",
+      "dependency map",
+      "impact",
       "qr tag",
+      "barcode",
+      "labels",
+      "scan",
+      "support tickets",
+      "service desk",
       "purchase order",
       "purchase request",
       "approval rules",
       "suppliers",
       "stock take",
-      "stock count",
       "zebron assets & inventory",
       "ZEB-INV-ARC-001",
       "not built",
       "roadmap"
     ],
-    "content": "# Status\n\n**Design only, awaiting the owner's approval. Nothing is built.** Organizations cannot switch on Zebron Assets & Inventory yet, and the help assistant must not promise any of its screens. The design is the formal document **ZEB-INV-ARC-001** (`docs/library/02-applications/assets-inventory/ZEB-INV-ARC-001-assets-and-inventory.md`, version 0.1, Draft).\n\n# What it will be\n\nOne paid application per organization, **Zebron Assets & Inventory**, with one item catalogue for two kinds of things:\n\n- **Assets**, tracked one by one with a serial number and a QR tag (for example `ZB-LAP-0007`): lifecycle Requested, Approved, Ordered, Received, In stock, Assigned, In repair, Returned, Retired / Disposed / Lost; assigned to employee records, teams, locations or projects with a condition photo; a list of assets to return when an employment ends; warranty, insurance and service reminders; straight-line book value.\n- **Stock**, tracked by quantity per location as a ledger of movements (received, sold, transferred, adjusted, damaged, returned, counted), with batches and expiry (first expiry, first out), transfers, and stock takes on phones with camera scanning that work offline; differences are approved by a manager.\n\nThen requests with approval rules by amount, category and department (default: below 100,000 FCFA a manager, up to 1,000,000 FCFA an administrator, above that an administrator and the owner), purchase orders grouped by supplier as a branded PDF, receiving with partial deliveries, suppliers with prices and on-time history, \"when → then\" automation rules, dashboards on the shared engine and three-way match.\n\n# Planned phases\n\n| Phase | Delivers |\n| --- | --- |\n| 1 | Catalogue, assets, assignment, QR tags, offboarding returns |\n| 2 | Stock ledger with Zebron POS, transfers, counts |\n| 3 | Requests, approvals, purchase orders, receiving, suppliers |\n| 4 | Automation, maintenance, book value, dashboards, three-way match |\n\n# For developers\n\n- Proposed: all data under `tenants/{orgId}` in the organization's business data home (the `zebron-pos` database, or its dedicated database), with rules in the `zebron-pos` repository, so the main database's rules do not grow. Writes go through one callable, `inventoryAction`.\n- POS sales would stay exactly as today: the sale batch already writes `stockMovements` with `reason: \"sale\"` and lowers `products.stock`, so inventory adds no reads, writes or function runs per sale (option A).\n- Application key proposed: `assets-inventory`; document area `INV`; error IDs `ZINV-<area>-<NNN>`.\n\n# Decisions the owner must take\n\nShared stock ledger with POS (option A recommended) or a separate ledger that syncs; paid application per organization; Zebron (internal) as the first user for the Douala team's equipment; and the others listed in section 13 of the document (emails to suppliers, automatic ordering, retention, where the stock-take screen runs).\n\n> When phases are built, this article is replaced by user and developer articles for each part."
+    "content": "# Status\n\n**Design only, awaiting the owner's approval. Nothing is built.** Organizations cannot switch on Zebron Assets & Inventory yet, and the help assistant must not promise any of its screens. The design is the formal document **ZEB-INV-ARC-001** (`docs/library/02-applications/assets-inventory/ZEB-INV-ARC-001-assets-and-inventory.md`, version 0.2, Draft).\n\n**Build order (owner, 22 December 2026):** building starts only after employee management (ZEB-PLT-ARC-004) is complete, because assets are assigned to employee records and returns are listed when an employment ends.\n\n# What it will be\n\nLight asset management with a configuration database and hooks for a later service desk, in plain words: know what you own, who has it, what it depends on, and what breaks if it breaks. One paid application per organization, with one catalogue:\n\n- **Equipment and other configuration items (CIs)**: equipment (laptops, routers, vehicles) with a lifecycle from Requested to Retired / Disposed / Lost, assignment to employee records with a condition photo, and a list of assets to return when an employment ends; also software, licences (seats, end date; never the licence key), services (\"POS at Akwa store\", \"Office internet\"), networks and contracts.\n- **Relationships** between CIs, people, teams and locations: depends on / required by, runs on / hosts, part of / contains, connected to, installed on / has installed, licensed to / uses licence, covered by / covers, assigned to / uses, located at / houses. No duplicate or self links, a warning on dependency loops, full history, a **dependency map** and an **impact warning** (\"if Akwa router is unavailable: POS at Akwa store, 4 open tickets\") before sending something to repair or retiring it.\n- **Tags and scanning**: tags such as `ZB-LAP-0007` (prefix per organization and type, no gaps, never reused) printed in the browser with a QR code and a Code 128 barcode on A4 label sheets or thermal labels; reprint and replace a damaged tag; one **Scan** button (phone camera or USB/Bluetooth scanner) with quick actions; \"last seen\" updated only by actions; **verify by scan** checks per location. An optional public \"found this item?\" page shows only the organization's name and a message form.\n- **Support tickets linked to CIs**: link up to 10 CIs to a ticket, see a CI's ticket history, and see the impact on dependent services on the ticket.\n- **Stock** per location as a ledger of movements (received, sold, transferred, adjusted, damaged, returned, counted) shared with Zebron POS, batches and expiry, transfers, counts on phones that work offline.\n- **Buying**: requests with approval rules (default: below 100,000 FCFA a manager, up to 1,000,000 FCFA an administrator, above that an administrator and the owner), purchase orders by supplier as a branded PDF, receiving, suppliers, \"when → then\" automation, dashboards and three-way match.\n\n# Planned phases\n\n| Phase | Delivers |\n| --- | --- |\n| 1 | Equipment and other CIs, relationships, tags, labels and scanning, assignment, offboarding returns |\n| 1b | Dependency map, impact warning, support tickets linked to CIs |\n| 2 | Stock ledger with Zebron POS, transfers, counts, verify by scan |\n| 3 | Requests, approvals, purchase orders, receiving, suppliers |\n| 4 | Automation (including relationship rules), maintenance, book value, dashboards, three-way match, baselines |\n| 5 | Not committed: service desk (incidents and problems, planned changes with approvals, services people can ask for, response times) |\n\n# For developers\n\n- Proposed: all data under `tenants/{orgId}` in the organization's business data home (the `zebron-pos` database, or its dedicated database), with rules in the `zebron-pos` repository, so the main database's rules do not grow. Writes go through one callable, `inventoryAction`.\n- CIs in `cis/{ciId}` with a class; relationships one document per link, `relationships/{fromKey~type~toKey}`, with counts on both ends so graphs are read a few levels at a time with caps (map 4 levels / 150 items, impact 5 levels / 300 items).\n- Tickets: `ciIds` and `ciLinks` on `supportTickets`, written only by the support functions; no rules change.\n- POS sales would stay exactly as today: the sale batch already writes `stockMovements` with `reason: \"sale\"` and lowers `products.stock`, so inventory adds no reads, writes or function runs per sale (option A).\n- Application key proposed: `assets-inventory`; document area `INV`; error IDs `ZINV-<area>-<NNN>`.\n\n# Decisions the owner must take\n\nShared stock ledger with POS (option A recommended) or a separate ledger that syncs; paid application per organization; Zebron (internal) as the first user; non-physical CIs from the start; network discovery (recommended out of scope); map and impact in phase 1b; label sizes first; the public found-item page; the service desk later; and the others in section 16 of the document.\n\n> When phases are built, this article is replaced by user and developer articles for each part."
   },
 ];
