@@ -3,7 +3,7 @@ id: ZEB-INV-UM-001
 title: "Zebron Équipements et inventaire : Manuel d'utilisation"
 application: Zebron Assets & Inventory
 type: User manual
-version: 0.6
+version: 0.7
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -52,6 +52,15 @@ téléphone continue sans connexion (chapitre 10).
 
 Sur un téléphone : la loupe en haut ouvre la recherche, et les trois points
 tout à droite contiennent les autres pages et actions.
+
+### Si quelque chose est limité pour votre rôle
+
+*En cours d'essai, pas encore sur zebron.org.* Votre organisation peut réserver
+l'application, ou les modifications et retraits, à des rôles plus élevés
+(**Administration → Accès aux applications**). Vous voyez alors moins de pages et de
+boutons, ou « Les administrateurs de votre organisation ont limité cela pour votre rôle.
+(ZINV-ACC-005) ». **Mes équipements** et vos propres demandes d'achat restent toujours
+disponibles. Demandez à un administrateur s'il vous en faut plus.
 
 ## 3. Le registre (Équipements)
 
@@ -585,3 +594,4 @@ au support Zebron avec l'étiquette de l'élément et une capture d'écran :
 | 0.4 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitres 11 et 12 : carte, ce qui est touché, demandes et Signaler un problème (phase 1b, pas encore sur zebron.org) |
 | 0.5 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Les éléments publiés avec ZEB-PLT-RN-097 ne sont plus marqués « en cours d'essai ». Approbation du propriétaire nécessaire |
 | 0.6 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 13 : demandes, approbations, bons de commande, livraisons et fournisseurs (phase 3, en cours d'essai, pas encore sur zebron.org). Chapitres suivants renumérotés |
+| 0.7 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §2 : limites fixées par l'organisation, `ZINV-ACC-005` (en cours d'essai). Approbation du propriétaire nécessaire |

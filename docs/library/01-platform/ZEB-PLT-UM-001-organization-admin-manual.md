@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.21
+version: 1.22
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -202,6 +202,32 @@ ownership).
 2. Pick the active member who should become owner and send the request.
 3. Zebron approves it. The new person becomes **Owner** and you become
    **Administrator**. Both are emailed.
+
+### Who may use each application (owners and administrators)
+
+*Being tested, not on zebron.org yet.*
+
+By default Zebron's roles decide who may use an application. You can make this
+stricter for **Zebron POS** and **Assets & Inventory**.
+
+1. Open **Administration** and expand **Application access**.
+2. For each line, choose the lowest role that may do it:
+
+| Line | What it decides |
+| --- | --- |
+| **See the card** | Who sees the card on the dashboard and the line in the Workspace menu. This only tidies the screen |
+| **Open the application** | Who may use it. The others keep only their own equipment and purchase requests |
+| **Add and change** | Who may change records. A manager without it works as staff do |
+| **Delete or retire** | Who may delete, retire, dispose of or mark as lost |
+
+3. Choose **Save**. Each application is saved on its own.
+
+- You can make access stricter than Zebron's role rules, not wider. Each line
+  needs the same role as the line above it, or a higher one.
+- Only the owner can choose **Only the owner**, and only the owner can undo it.
+- It applies at once. A till without internet follows when it is online again.
+- A sale already made on a till is always accepted, so no sale is lost.
+- Every change is in the audit log.
 
 ## 7. Branding (owners and administrators)
 
@@ -592,3 +618,4 @@ reason on that page; contact Zebron.
 | 1.19 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-097 released is no longer marked as being tested. Owner approval needed |
 | 1.20 | 2026-12-23 | Zebron platform team (written with Claude) | §5: **Learn more** on the application cards; **Workspace** menu; Organization Setup and Configuration above the Audit Log. Owner approval needed |
 | 1.21 | 2026-12-23 | Zebron platform team (written with Claude) | §17: purchase requests and approvals (Assets & Inventory, staging only). Owner approval needed |
+| 1.22 | 2026-12-23 | Zebron platform team (written with Claude) | §6: **Application access**, who may see, open, change and delete in each application (being tested). Owner approval needed |

@@ -3,7 +3,7 @@ id: ZEB-PLT-ARC-005
 title: "Platform: Access switches and delegation (design)"
 application: Platform
 type: Architecture
-version: 1.2
+version: 1.3
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -141,13 +141,30 @@ at stake; 2. Knowledge Center and Blog; 3. Learning and Community.
 **The till without internet:** a till that is offline keeps the last access it knew,
 so a restriction reaches it when it is online again.
 
+### 4.2 Application access as built (first two applications)
+
+Built for Zebron POS and Assets & Inventory; on production only when a release note says so.
+
+- **Where it is saved:** `organizations/{org}/applications/{app}.access = { see, open, edit, delete }`,
+  role ranks 1 (member) to 5 (owner), not in `organizationAccess`: the screens already load this
+  record, so there is no extra read and no new rule. Only `updateApplicationAccess` writes it.
+- **Defaults:** POS 1, 2, 3, 3; Assets & Inventory 1, 2, 3, 4. A saved level lower than the default is ignored.
+- **Enforcement:** `pos-tenants.ts` copies the levels to `tenants/{org}.access` in the `zebron-pos`
+  database, a document its rules and `inventoryAction` already read.
+- **What a limited person can do:** below **open**, what every member has (own equipment and
+  requests); below **edit**, what staff have, also for reading; below **delete**, no retiring,
+  disposing or losing. The owner is never limited. People below **edit** are not asked to approve purchases.
+- **Sales are never lost:** sending a sale (sale, stock, movement, receipt number) still needs only
+  the role, because a till may hold sales made without internet before the limit. The till itself
+  closes, and all reading and managing is refused.
+- **Owner only:** an administrator can't choose or undo "Only the owner".
+
 ## 5. The three settings
 
 Stored in one document per organization, `organizationAccess/{orgId}`
 (written only by a Cloud Function, `updateOrganizationAccess`):
 
 ```text
-appRoles:   { "pos": { "see": "org_staff", "open": "org_staff", "edit": "org_manager", "delete": "org_admin" } }
 roleOff:    { "org_manager": ["jobs.applications", "mailbox.use"] }
 personOff:  { "<uid>": [{ cap: "pos.use", until: <timestamp|null> }] }
 delegated:  { "<uid>": [{ cap: "jobs.manage", until: <timestamp|null>, by: "<uid>" }] }
@@ -285,7 +302,7 @@ relies on a switch that isn't enforced yet.
 
 ## 13. What is built
 
-Nothing yet. Related, already built: organization roles and their ranks
+Application access for Zebron POS and Assets & Inventory (section 4.2). Nothing else yet. Related, already built: organization roles and their ranks
 (`functions/src/organization-caller.ts`, rules helpers
 `isOrganizationAdmin`, `isOrganizationManagerOrAbove`), roles on the sign-in
 token (`functions/src/user-claims.ts`, claims `zv`, `zpa`, `zorg`), and
@@ -298,3 +315,4 @@ organization applications (`organizations/{id}/applications/{appId}`).
 | 1.0 | 2026-12-22 | Zebron platform team (written with Claude) | First draft, from the owner's request for simple delegation and access switches |
 | 1.1 | 2026-12-23 | Zebron platform team (written with Claude) | §4.1 and decision 5: see, open, edit and delete for each application, by lowest role, from the owner's request; room left in the rules corrected |
 | 1.2 | 2026-12-23 | Zebron owner (written with Claude) | Decision 5 approved ("Approve it"): application access by lowest role. Decisions 1 to 4 stay open |
+| 1.3 | 2026-12-23 | Zebron platform team (written with Claude) | §4.2: application access as built; levels saved on the application's own record; sales always accepted |

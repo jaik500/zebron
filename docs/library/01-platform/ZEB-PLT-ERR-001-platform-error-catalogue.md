@@ -3,7 +3,7 @@ id: ZEB-PLT-ERR-001
 title: "Zebron platform: Error catalogue"
 application: Platform
 type: Error catalogue
-version: 0.4
+version: 0.5
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -26,6 +26,14 @@ Rules: ZEB-GOV-STD-001 §11. Add platform errors here as they get IDs.
 
 | Error ID | Problem | Severity |
 | --- | --- | --- |
+| ZPLT-ACC-001 | Access can’t be changed for this application yet | Low |
+| ZPLT-ACC-002 | A line has no role | Low |
+| ZPLT-ACC-003 | Wider than Zebron’s role rules | Low |
+| ZPLT-ACC-004 | The lines are out of order | Low |
+| ZPLT-ACC-005 | Not an owner or administrator | Low |
+| ZPLT-ACC-006 | Kept for the owner by someone else | Low |
+| ZPLT-ACC-007 | The application is not switched on | Low |
+| ZPLT-ACC-008 | Changing what is kept for the owner | Low |
 | ZPLT-INS-001 | The Management dashboard cannot load its numbers | Low |
 | ZPLT-EMP-001 | An employee document's file did not finish uploading | Low |
 | ZPLT-EMP-002 | An employee document is not a PDF or picture, or is over 10 MB | Low |
@@ -556,6 +564,35 @@ ZEB-PLT-UM-002 §15.
 
 ---
 
+## ZPLT-ACC-001 to 008: Application access could not be saved
+
+| Field | Value |
+| --- | --- |
+| Application | Platform (Administration → Application access) |
+| Severity | Low (the access in force does not change) |
+| Where | `updateApplicationAccess` |
+
+| Error ID | Message shown | Cause |
+| --- | --- | --- |
+| ZPLT-ACC-001 | "Access can't be changed for this application yet." | The application is not in `APPLICATION_ACCESS_DEFAULTS`. |
+| ZPLT-ACC-002 | "Choose a role for each line." | A level is missing or not a role. |
+| ZPLT-ACC-003 | "You can make access stricter than Zebron's role rules, not wider." | A role lower than the default was sent; the page does not offer it. |
+| ZPLT-ACC-004 | "Each line needs the same role as the line above it, or a higher one." | Sent without the page, which keeps the order itself. |
+| ZPLT-ACC-005 | "Only owners and administrators can change who may use an application." | The role is too low. |
+| ZPLT-ACC-006 | "Only the owner can keep an application for the owner alone." | An administrator chose **Only the owner**. |
+| ZPLT-ACC-007 | "This application is not switched on for your organization." | The entitlement is missing or not active. |
+| ZPLT-ACC-008 | "Only the owner can change what is kept for the owner." | An administrator changed a line set to **Only the owner**. |
+
+**What the person can do:** Choose other roles and save again, or ask the owner (005, 006, 008).
+
+**Diagnostic steps (support):** Cloud Logging for `updateApplicationAccess`; the saved levels are in `organizations/{org}/applications/{app}.access`.
+
+**Must never happen:** the owner kept out of an application, or access wider than Zebron's role rules.
+
+**Related:** article `application-access`; ZEB-PLT-ARC-005 §4.1.
+
+---
+
 ## Revision history
 
 | Version | Date | Author | Change |
@@ -564,3 +601,4 @@ ZEB-PLT-UM-002 §15.
 | 0.2 | 2026-12-22 | Zebron platform team (written with Claude) | ZPLT-EMP-001 to 006 (employee documents, onboarding, My employment) |
 | 0.3 | 2026-12-23 | Zebron platform team (written with Claude) | ZPLT-OFR-001 to 004 (offer letters) |
 | 0.4 | 2026-12-23 | Zebron platform team (written with Claude) | ZPLT-REV-001 to 004 (course reviews) |
+| 0.5 | 2026-12-23 | Zebron platform team (written with Claude) | ZPLT-ACC-001 to 008 (application access by role) |

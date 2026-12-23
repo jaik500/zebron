@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.21
+version: 1.22
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -220,6 +220,32 @@ l’application (voir Transférer la propriété).
    demande.
 3. Zebron l’approuve. La personne devient **Propriétaire** et vous devenez
    **Administrateur**. Vous recevez tous deux un e-mail.
+
+### Qui peut utiliser chaque application (propriétaires et administrateurs)
+
+*En cours d'essai, pas encore sur zebron.org.*
+
+Par défaut, les rôles de Zebron décident qui peut utiliser une application. Vous
+pouvez être plus strict pour **Zebron POS** et **Équipements et inventaire**.
+
+1. Ouvrez **Administration** et dépliez **Accès aux applications**.
+2. Pour chaque ligne, choisissez le rôle le plus bas qui y a droit :
+
+| Ligne | Ce qu'elle décide |
+| --- | --- |
+| **Voir la carte** | Qui voit la carte du tableau de bord et la ligne du menu Espace de travail. Cela allège seulement l'écran |
+| **Ouvrir l’application** | Qui peut l'utiliser. Les autres gardent seulement leur propre matériel et leurs demandes d'achat |
+| **Ajouter et modifier** | Qui peut modifier les données. Sans ce droit, un gestionnaire travaille comme le personnel |
+| **Supprimer ou retirer** | Qui peut supprimer, retirer, céder ou déclarer perdu |
+
+3. Choisissez **Enregistrer**. Chaque application s'enregistre séparément.
+
+- Vous pouvez rendre l'accès plus strict que les règles de Zebron, pas plus
+  large. Chaque ligne demande le même rôle que la ligne précédente, ou un rôle plus élevé.
+- Seul le propriétaire peut choisir **Propriétaire uniquement**, et lui seul peut l'annuler.
+- Le changement s'applique tout de suite. Une caisse sans internet suit dès qu'elle est de nouveau en ligne.
+- Une vente déjà faite à la caisse est toujours acceptée : aucune vente n'est perdue.
+- Chaque changement figure dans le journal d'audit.
 
 ## 7. Personnalisation (propriétaires et administrateurs)
 
@@ -660,3 +686,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.19 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Les éléments publiés avec ZEB-PLT-RN-097 ne sont plus marqués « en cours d'essai ». Approbation du propriétaire nécessaire |
 | 1.20 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : **En savoir plus** sur les cartes des applications ; menu **Espace de travail** ; configuration au-dessus du journal d’audit. Approbation du propriétaire nécessaire |
 | 1.21 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §17 : demandes d’achat et approbations (Équipements et inventaire, staging seulement). Approbation du propriétaire nécessaire |
+| 1.22 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : **Accès aux applications**, qui peut voir, ouvrir, modifier et supprimer dans chaque application (en cours d'essai). Approbation du propriétaire nécessaire |

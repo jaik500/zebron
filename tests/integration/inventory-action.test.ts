@@ -94,15 +94,15 @@ describe("inventoryAction", () => {
       await (updateApplicationAccess as any).run({ auth: { uid, token: {} }, data: { organizationId: ORG, applicationId, access }, rawRequest: {} });
       await syncPosTenant(ORG);
     };
-    const said = async (work: Promise<unknown>) => work.then(() => "saved", (error) => /ZORG-ACC-\d+/.exec(String(error.message))?.[0] ?? String(error));
+    const said = async (work: Promise<unknown>) => work.then(() => "saved", (error) => /ZPLT-ACC-\d+/.exec(String(error.message))?.[0] ?? String(error));
     const { items } = await call("manager", "createCi", { requestId: "a", ci: laptop() });
     const ciId = items[0].ciId;
 
     // Who may change it, and to what.
-    expect(await said(save("manager", { see: 1, open: 3, edit: 3, delete: 4 }))).toBe("ZORG-ACC-005");
-    expect(await said(save("admin", { see: 1, open: 1, edit: 3, delete: 4 }))).toBe("ZORG-ACC-003");
-    expect(await said(save("admin", { see: 1, open: 2, edit: 3, delete: 5 }))).toBe("ZORG-ACC-006");
-    expect(await said(save("owner", { see: 1, open: 2, edit: 3, delete: 3 }, "pos"))).toBe("ZORG-ACC-007");
+    expect(await said(save("manager", { see: 1, open: 3, edit: 3, delete: 4 }))).toBe("ZPLT-ACC-005");
+    expect(await said(save("admin", { see: 1, open: 1, edit: 3, delete: 4 }))).toBe("ZPLT-ACC-003");
+    expect(await said(save("admin", { see: 1, open: 2, edit: 3, delete: 5 }))).toBe("ZPLT-ACC-006");
+    expect(await said(save("owner", { see: 1, open: 2, edit: 3, delete: 3 }, "pos"))).toBe("ZPLT-ACC-007");
 
     // Staff may no longer open it, managers no longer change it.
     await save("admin", { see: 1, open: 3, edit: 4, delete: 4 });
@@ -116,7 +116,7 @@ describe("inventoryAction", () => {
     await save("owner", { see: 1, open: 2, edit: 3, delete: 5 });
     expect(await refusal(call("admin", "move", { ciId, move: "retire", note: "old" }))).toBe("ZINV-ACC-005");
     expect((await call("admin", "people")).people).toHaveLength(2);
-    expect(await said(save("admin", { see: 1, open: 2, edit: 3, delete: 4 }))).toBe("ZORG-ACC-008");
+    expect(await said(save("admin", { see: 1, open: 2, edit: 3, delete: 4 }))).toBe("ZPLT-ACC-008");
     await call("owner", "move", { ciId, move: "retire", note: "old" });
     expect((await ci(ciId)).status).toBe("retired");
 

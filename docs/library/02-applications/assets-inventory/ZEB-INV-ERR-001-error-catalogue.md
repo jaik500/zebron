@@ -3,7 +3,7 @@ id: ZEB-INV-ERR-001
 title: "Zebron Assets & Inventory: Error catalogue"
 application: Zebron Assets & Inventory
 type: Error catalogue
-version: 0.5
+version: 0.6
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -57,6 +57,7 @@ tag of the item, the device and browser, and a screenshot.
 | ZINV-ACC-002 | The item belongs to a person | Low |
 | ZINV-ACC-003 | The role does not allow this | Low |
 | ZINV-ACC-004 | Not set up yet | Low |
+| ZINV-ACC-005 | The organization limited this for the role | Low |
 | ZINV-STK-001 | Not stocked at this location | Low |
 | ZINV-STK-002 | Transfer already received or cancelled | Low |
 | ZINV-STK-003 | More taken away than there is | Medium |
@@ -504,6 +505,22 @@ tag of the item, the device and browser, and a screenshot.
 
 **Diagnostic steps (support):** `tenants/{org}/settings/inventory` does not exist yet.
 
+## ZINV-ACC-005: The organization limited this for the role
+
+| Field | Value |
+| --- | --- |
+| Severity | Low |
+| Message shown | "Your organization's administrators have limited this for your role." |
+| Where | Every action, also refunds at the till |
+
+**Possible causes:** under **Administration → Application access** an owner or administrator chose a higher role for opening, changing or deleting.
+
+**What the person can do:** Ask an owner or administrator of their organization. Zebron does not change it for them.
+
+**Diagnostic steps (support):** `organizations/{org}/applications/{pos or assets-inventory}.access` and its copy `tenants/{org}.access` (database `zebron-pos`) must be the same; if not, check `syncPosTenantOnEntitlementWrite` and `syncInventoryTenantOnEntitlementWrite` in Cloud Logging. The audit log says who changed it.
+
+**Must never happen:** a level wider than Zebron's own role rules.
+
 ## ZINV-STK: stock and transfers
 
 Data: `tenants/{org}/stores/{store}/products` (the running number) and
@@ -649,3 +666,4 @@ Being tested, not on zebron.org yet. Data: `tenants/{org}/suppliers/{id}`.
 | 0.3 | 2026-12-23 | Zebron platform team (drafted with Claude) | Phase 1b: `ZINV-TKT` (on staging only) |
 | 0.4 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-097 released is no longer marked as being tested. Owner approval needed |
 | 0.5 | 2026-12-23 | Zebron platform team (written with Claude) | Phase 3: `ZINV-REQ`, `ZINV-PO`, `ZINV-RCV` and `ZINV-SUP` (on staging only) |
+| 0.6 | 2026-12-23 | Zebron platform team (written with Claude) | `ZINV-ACC-005` (application access by role, being tested) |

@@ -3,7 +3,7 @@ id: ZEB-INV-UM-001
 title: "Zebron Assets & Inventory: User manual"
 application: Zebron Assets & Inventory
 type: User manual
-version: 0.6
+version: 0.7
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -51,6 +51,14 @@ phone goes on without one (chapter 10).
 
 On a phone: the magnifying glass at the top opens the search, and the three
 dots at the far right hold the other pages and actions.
+
+### If something is limited for your role
+
+*Being tested, not on zebron.org yet.* Your organization can keep the application,
+or changing and retiring in it, for higher roles (**Administration → Application
+access**). You then see fewer pages and buttons, or "Your organization's administrators
+have limited this for your role. (ZINV-ACC-005)". **My equipment** and your own purchase
+requests always stay. Ask an administrator if you need more.
 
 ## 3. The register (Assets)
 
@@ -539,3 +547,4 @@ help**.
 | 0.4 | 2026-12-23 | Zebron platform team (drafted with Claude) | Chapters 11 and 12: map, what is affected, tickets and Report a problem (phase 1b, not on zebron.org yet) |
 | 0.5 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-097 released is no longer marked as being tested. Owner approval needed |
 | 0.6 | 2026-12-23 | Zebron platform team (written with Claude) | Chapter 13: requests, approvals, purchase orders, deliveries and suppliers (phase 3, being tested, not on zebron.org yet). Later chapters renumbered |
+| 0.7 | 2026-12-23 | Zebron platform team (written with Claude) | §2: limits set by the organization, `ZINV-ACC-005` (being tested). Owner approval needed |

@@ -3,7 +3,7 @@ id: ZEB-POS-UM-001
 title: "Zebron POS: Cashier and manager manual"
 application: Zebron POS
 type: User manual
-version: 1.3
+version: 1.4
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -110,6 +110,17 @@ The till remembers its store: the next person only signs in.
 
 > The till has no practice mode: every sale is real. Practise with a manager, who
 > then refunds the sale.
+
+### If your organization limited the till
+
+*Being tested, not on zebron.org yet.* Owners and administrators can keep the till
+for some roles (Zebron, **Administration → Application access**). Then:
+
+- "Your organization’s administrators have limited Zebron POS to other roles. Ask an administrator if you need it.": your role may not open the till here.
+- A manager may see only the till, without Products, Journal, Mobile money and
+  Close the day.
+
+Sales you already made are still sent.
 
 ## 5. Moving between pages
 
@@ -377,3 +388,4 @@ No. Each till needs its own name, or receipt numbers would clash.
 | 1.1 | 2026-12-23 | Zebron platform team (written with Claude) | Refunds and **Adjust stock** (released with ZEB-PLT-RN-096). Owner approval needed |
 | 1.2 | 2026-12-23 | Zebron platform team (written with Claude) | Old price or stock after a change of cashier: reload the page. Owner approval needed |
 | 1.3 | 2026-12-23 | Zebron platform team (written with Claude) | §4: accounts for cashiers (one each, end of a shift, leaving). Corrected: every sign-in needs internet, not only the first. Owner approval needed |
+| 1.4 | 2026-12-23 | Zebron platform team (written with Claude) | §4: what people see when the organization limited the till to some roles (being tested). Owner approval needed |

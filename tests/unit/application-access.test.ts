@@ -97,7 +97,7 @@ describe('application access by role', () => {
 
   it('has French for every refusal', () => {
     const source = readFileSync('functions/src/application-access.ts', 'utf8');
-    const messages = [...source.matchAll(/"([^"]+\(ZORG-ACC-\d+\))"/g)].map((match) => match[1]);
+    const messages = [...source.matchAll(/"([^"]+\(ZPLT-ACC-\d+\))"/g)].map((match) => match[1]);
     expect(messages).toHaveLength(8);
     for (const message of messages) expect(FRENCH[message], message).toBeTruthy();
   });

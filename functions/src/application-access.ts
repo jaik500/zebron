@@ -18,10 +18,10 @@ const ID = /^[A-Za-z0-9_-]{1,128}$/;
 const ROLE_NAMES = ["", "Member", "Staff", "Manager", "Administrator", "Owner"];
 
 const REFUSALS: Record<AccessRefusal, string> = {
-  unknown_application: "Access can't be changed for this application yet. (ZORG-ACC-001)",
-  invalid_role: "Choose a role for each line. (ZORG-ACC-002)",
-  wider_than_role: "You can make access stricter than Zebron's role rules, not wider. (ZORG-ACC-003)",
-  wrong_order: "Each line needs the same role as the line above it, or a higher one. (ZORG-ACC-004)",
+  unknown_application: "Access can't be changed for this application yet. (ZPLT-ACC-001)",
+  invalid_role: "Choose a role for each line. (ZPLT-ACC-002)",
+  wider_than_role: "You can make access stricter than Zebron's role rules, not wider. (ZPLT-ACC-003)",
+  wrong_order: "Each line needs the same role as the line above it, or a higher one. (ZPLT-ACC-004)",
 };
 
 /**
@@ -36,14 +36,14 @@ export async function runUpdateApplicationAccess(request: CallableRequest<unknow
   const applicationId = typeof data.applicationId === "string" && ID.test(data.applicationId) ? data.applicationId : "";
   if (!organizationId || !applicationId) throw new HttpsError("invalid-argument", "Unknown application.");
 
-  const refusal = "Only owners and administrators can change who may use an application. (ZORG-ACC-005)";
+  const refusal = "Only owners and administrators can change who may use an application. (ZPLT-ACC-005)";
   const caller = await loadOrganizationCaller(request, organizationId, ORGANIZATION_ROLE_RANK.org_admin, refusal);
   const checked = checkAccess(applicationId, data.access);
   if ("refusal" in checked) throw new HttpsError("invalid-argument", REFUSALS[checked.refusal]);
   // An administrator can't shut administrators out, themselves included: only the owner can.
   const rank = caller.isPlatformAdmin ? 5 : ORGANIZATION_ROLE_RANK[caller.role] ?? 0;
   if (ACCESS_LEVELS.some((level) => checked.access[level] > rank)) {
-    throw new HttpsError("permission-denied", "Only the owner can keep an application for the owner alone. (ZORG-ACC-006)");
+    throw new HttpsError("permission-denied", "Only the owner can keep an application for the owner alone. (ZPLT-ACC-006)");
   }
 
   const db = getFirestore();
@@ -51,12 +51,12 @@ export async function runUpdateApplicationAccess(request: CallableRequest<unknow
   const label = await db.runTransaction(async (transaction) => {
     const application = await transaction.get(ref);
     if (!application.exists || application.get("status") !== "active") {
-      throw new HttpsError("failed-precondition", "This application is not switched on for your organization. (ZORG-ACC-007)");
+      throw new HttpsError("failed-precondition", "This application is not switched on for your organization. (ZPLT-ACC-007)");
     }
     const before = accessOf(applicationId, application.get("access"));
     // What only the owner may use, only the owner can open up again.
     if (ACCESS_LEVELS.some((level) => before[level] > rank && checked.access[level] !== before[level])) {
-      throw new HttpsError("permission-denied", "Only the owner can change what is kept for the owner. (ZORG-ACC-008)");
+      throw new HttpsError("permission-denied", "Only the owner can change what is kept for the owner. (ZPLT-ACC-008)");
     }
     transaction.update(ref, {
       access: checked.access, accessUpdatedBy: caller.uid, accessUpdatedAt: FieldValue.serverTimestamp(),

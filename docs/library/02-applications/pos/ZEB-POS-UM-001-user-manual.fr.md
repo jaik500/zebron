@@ -3,7 +3,7 @@ id: ZEB-POS-UM-001
 title: "Zebron POS : Manuel du caissier et du gérant"
 application: Zebron POS
 type: User manual
-version: 1.3
+version: 1.4
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -117,6 +117,17 @@ connecter.
 
 > La caisse n'a pas de mode d'entraînement : chaque vente est réelle.
 > Entraînez-vous avec un gérant, qui rembourse ensuite la vente.
+
+### Si votre organisation a limité la caisse
+
+*En cours d'essai, pas encore sur zebron.org.* Les propriétaires et administrateurs
+peuvent réserver la caisse à certains rôles (Zebron, **Administration → Accès aux applications**). Alors :
+
+- « Les administrateurs de votre organisation ont réservé Zebron POS à d’autres rôles. Demandez à un administrateur si vous en avez besoin. » : votre rôle ne peut pas ouvrir la caisse ici.
+- Un gérant peut ne voir que la caisse, sans les produits, le journal, le mobile
+  money ni la clôture de la journée.
+
+Les ventes déjà faites sont quand même envoyées.
 
 ## 5. Passer d'une page à l'autre
 
@@ -410,3 +421,4 @@ mélangeraient.
 | 1.1 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Remboursements et **Ajuster le stock** (publiés avec ZEB-PLT-RN-096). Approbation du propriétaire nécessaire |
 | 1.2 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Ancien prix ou stock après un changement de caissier : recharger la page. Approbation du propriétaire nécessaire |
 | 1.3 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §4 : comptes des caissiers (un par personne, fin de service, départ). Corrigé : chaque connexion demande internet, pas seulement la première. Approbation du propriétaire nécessaire |
+| 1.4 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §4 : ce que chacun voit quand l'organisation a limité la caisse à certains rôles (en cours d'essai). Approbation du propriétaire nécessaire |
