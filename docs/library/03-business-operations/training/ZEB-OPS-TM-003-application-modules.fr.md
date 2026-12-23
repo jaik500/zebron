@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.2
+version: 1.3
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -19,7 +19,7 @@ language: fr
 
 ## Comment utiliser ce cahier
 
-Seize modules, un par application. Chacun a les mêmes parties :
+Dix-sept modules, un par application. Chacun a les mêmes parties :
 
 - **Objectif :** ce que vous saurez faire à la fin.
 - **Démonstration :** ce que le formateur montre, dans l’ordre.
@@ -833,6 +833,66 @@ interest, outcomes and speed », « How Zebron counts visits (privacy) ».
 
 ---
 
+## Module 17. Zebron Équipements et inventaire (Assets & Inventory)
+
+**Objectif :** montrer à une organisation comment savoir ce qu’elle possède, qui
+l’a, et comment le récupérer.
+
+> **En préproduction (staging) seulement.** Ne le promettez pas aux clients. Le
+> comptage des stocks, les bons de commande et la carte des dépendances ne sont pas
+> construits.
+
+**Démonstration** (Douala Supermarket → **Équipements et inventaire**)
+
+1. Les onglets selon le rôle : membre (**Mes équipements**), personnel,
+   gestionnaire, administrateur.
+2. **Ajouter un élément** : un ordinateur portable avec son numéro de série. Il
+   reçoit le numéro d’étiquette suivant.
+3. **Imprimer l’étiquette** : feuille A4 ou étiquette thermique, la première place
+   libre, **Télécharger le PDF**. Imprimez à 100 %.
+4. **Scanner** : avec la caméra, puis en tapant l’étiquette.
+5. **Assigner** à un employé, puis **Confirmer la réception** dans **Mes
+   équipements**.
+6. **Ajouter une relation** : l’ordinateur *dépend de* la ligne internet. Ouvrez la
+   ligne : **Nécessaire à 1**.
+7. Mettez fin à l’emploi de l’employé d’essai : **Retours**, **Reprendre**,
+   **Vérifié, remis en stock**.
+
+**Exercice (staging)**
+
+1. Ajoutez deux téléphones d’un coup avec **En ajouter plusieurs identiques**.
+2. Imprimez leurs étiquettes sur une feuille A4, à partir de la place 4. Scannez les
+   deux.
+3. Assignez-en un à un employé d’essai, puis reprenez-le.
+4. Importez trois éléments avec le modèle.
+5. Essayez de donner une étiquette déjà utilisée. Notez l’identifiant de l’erreur.
+
+**Contrôle**
+
+1. Un membre du personnel demande qui a l’ordinateur DS-LAP-0003. Pourquoi ne le
+   voit-il pas ?
+2. Un client veut supprimer un élément ajouté par erreur.
+3. « La valeur comptable est mon amortissement fiscal », dit un client. Exact ?
+4. L’étiquette est déchirée. Faut-il un nouveau numéro ?
+5. Le téléphone affiche ZINV-TAG-003. Que s’est-il passé ?
+
+**Réponses**
+
+1. Ce qui est remis à une personne n’est montré qu’aux gestionnaires et au-dessus,
+   pour protéger la vie privée.
+2. Impossible. Corrigez l’erreur, ou mettez l’élément hors service ; l’historique
+   reste.
+3. Non. C’est une estimation de gestion ; le comptable décide pour les impôts.
+4. Non. **Remplacer une étiquette abîmée** imprime le même numéro.
+5. L’étiquette d’une autre organisation a été scannée. Rien n’est montré à son sujet.
+
+**En savoir plus :** [le manuel](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.fr.md),
+[catalogue des erreurs](../../02-applications/assets-inventory/ZEB-INV-ERR-001-error-catalogue.md).
+Articles : « Assets and inventory: your equipment in one register », « QR tags and
+scanning for equipment », « Giving equipment to people and getting it back ».
+
+---
+
 ## Historique des révisions
 
 | Version | Date | Auteur | Modification |
@@ -840,4 +900,5 @@ interest, outcomes and speed », « How Zebron counts visits (privacy) ».
 | 0.1 | 2026-12-23 | Zebron platform team (written with Claude) | Première version |
 | 1.0 | 2026-12-23 | Zebron platform team (written with Claude) | Approuvé par le propriétaire de Zebron |
 | 1.1 | 2026-12-23 | Zebron platform team (written with Claude) | Zebron POS : ne pas encore le proposer aux clients (décision du propriétaire de Zebron) |
-| 1.2 | 2026-12-23 | Zebron platform team (written with Claude) | Module 6 : avis sur les cours (staging seulement) |
+| 1.2 | 2026-12-23 | Zebron platform team (written with Claude) | Module 17 : Équipements et inventaire (staging seulement) |
+| 1.3 | 2026-12-23 | Zebron platform team (written with Claude) | Module 6 : avis sur les cours (staging seulement) |

@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Formation des employés Zebron : Parcours assistance technique"
 application: Business operations
 type: Training workbook
-version: 1.2
+version: 1.3
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -177,7 +177,7 @@ qui tient le Centre de connaissances. La prochaine demande sera plus facile.
 
 `ZPLT-EMP-002` a trois parties :
 
-- **ZPLT** : l’application (`ZPLT` plateforme, `ZPOS` caisse).
+- **ZPLT** : l’application (`ZPLT` plateforme, `ZPOS` caisse, `ZINV` équipements et inventaire).
 - **EMP** : le domaine.
 - **002** : le problème.
 
@@ -801,4 +801,5 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | 0.1 | 2026-12-23 | Zebron platform team (written with Claude) | Première version |
 | 1.0 | 2026-12-23 | Zebron platform team (written with Claude) | Approuvé par le propriétaire de Zebron |
 | 1.1 | 2026-12-23 | Zebron platform team (written with Claude) | Zebron POS : ne pas encore le proposer aux clients (décision du propriétaire de Zebron) |
-| 1.2 | 2026-12-23 | Zebron platform team (written with Claude) | Avis sur les cours (staging seulement) |
+| 1.2 | 2026-12-23 | Zebron platform team (written with Claude) | Identifiants `ZINV` (Équipements et inventaire, staging seulement) |
+| 1.3 | 2026-12-23 | Zebron platform team (written with Claude) | Avis sur les cours (staging seulement) |

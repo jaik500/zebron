@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.2
+version: 1.3
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -19,7 +19,7 @@ language: en
 
 ## How to use this workbook
 
-Sixteen modules, one per application. Each has the same parts:
+Seventeen modules, one per application. Each has the same parts:
 
 - **Goal:** what you can do at the end.
 - **Demonstrate:** what the trainer shows, in order.
@@ -778,6 +778,58 @@ outcomes and speed", "How Zebron counts visits (privacy)".
 
 ---
 
+## Module 17. Zebron Assets & Inventory
+
+**Goal:** show an organization how to know what it owns, who has it, and how to
+get it back.
+
+> **On staging only.** Do not promise it to customers. Counting stock, purchase
+> orders and the map of dependencies are not built.
+
+**Demonstrate** (Douala Supermarket → **Assets and inventory**)
+
+1. The tabs by role: member (**My equipment**), staff, manager, administrator.
+2. **Add item**: a laptop with a serial number. It gets the next tag number.
+3. **Print tag**: A4 sheet or thermal label, the first free place, **Download
+   PDF**. Print at 100%.
+4. **Scan**: with the camera, then by typing the tag.
+5. **Assign** to an employee, then **Confirm receipt** under **My equipment**.
+6. **Add relationship**: the laptop *depends on* the internet line. Open the
+   line: **Needed by 1**.
+7. End the test employee's employment: **Returns**, **Take back**, **Checked, back
+   in stock**.
+
+**Exercise (staging)**
+
+1. Add two phones at once with **Add several of the same**.
+2. Print their tags on one A4 sheet, starting at place 4. Scan both.
+3. Assign one to a test employee and take it back.
+4. Import three items with the template.
+5. Try to give an item a tag that is already used. Note the error ID.
+
+**Check**
+
+1. A staff member asks who has laptop DS-LAP-0003. Why can't they see it?
+2. A customer wants to delete an item added by mistake.
+3. "The book value is my tax depreciation", says an accountant's client. Right?
+4. The sticker is torn. Must the item get a new number?
+5. The phone shows ZINV-TAG-003. What happened?
+
+**Answers**
+
+1. Items given to a person are shown to managers and above, for privacy.
+2. Not possible. Edit the mistake, or take the item out of use; history stays.
+3. No. It is a management estimate; the accountant decides for tax.
+4. No. **Replace damaged tag** prints the same number.
+5. They scanned the tag of another organization. Nothing about it is shown.
+
+**Read more:** [the manual](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.md),
+[error catalogue](../../02-applications/assets-inventory/ZEB-INV-ERR-001-error-catalogue.md).
+Articles: "Assets and inventory: your equipment in one register", "QR tags and
+scanning for equipment", "Giving equipment to people and getting it back".
+
+---
+
 ## Revision history
 
 | Version | Date | Author | Change |
@@ -785,4 +837,5 @@ outcomes and speed", "How Zebron counts visits (privacy)".
 | 0.1 | 2026-12-23 | Zebron platform team (written with Claude) | First draft |
 | 1.0 | 2026-12-23 | Zebron platform team (written with Claude) | Approved by the Zebron owner |
 | 1.1 | 2026-12-23 | Zebron platform team (written with Claude) | Zebron POS: not to be offered to customers yet (decision of the Zebron owner) |
-| 1.2 | 2026-12-23 | Zebron platform team (written with Claude) | Module 6: course reviews (staging only) |
+| 1.2 | 2026-12-23 | Zebron platform team (written with Claude) | Module 17: Assets & Inventory (staging only) |
+| 1.3 | 2026-12-23 | Zebron platform team (written with Claude) | Module 6: course reviews (staging only) |
