@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, HostListener, computed, effect, inject, signal, untracked } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, HostListener, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
@@ -7,7 +7,10 @@ import { ActivatedRoute, NavigationEnd, Router, RouterLink, RouterLinkActive, Ro
 import { filter, map } from 'rxjs';
 
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
+import { MatMenuModule } from '@angular/material/menu';
+
 import { PageBarComponent } from '../../shared/components/page-bar/page-bar.component';
+import { BarItem, InventoryBar } from './inventory-bar.service';
 import { CURRENCIES, LOCATION_KINDS, LOCATION_LABELS } from './inventory-model';
 import { InventoryService } from './inventory.service';
 import { FIELD_STYLES } from './inventory-ui';
@@ -22,16 +25,40 @@ import { KeyWedge } from './scan/scan-code';
   selector: 'app-inventory-shell',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormsModule, MatIconModule, RouterLink, RouterLinkActive, RouterOutlet, TranslatePipe, PageBarComponent],
+  imports: [FormsModule, MatIconModule, MatMenuModule, RouterLink, RouterLinkActive, RouterOutlet, TranslatePipe, PageBarComponent],
   template: `
     <div class="mt-16 min-h-screen bg-gray-50 pb-24">
       <app-page-bar icon="inventory_2" [title]="'Assets and inventory' | t" [text]="'Assets and inventory' | t">
         @if (inventory.state() === 'ready' && inventory.isStaff()) {
-          <a class="zb-bar-action-primary" [routerLink]="[base(), 'scan']" data-testid="inventory-scan">
-            <mat-icon aria-hidden="true">qr_code_scanner</mat-icon><span>{{ 'Scan' | t }}</span>
+          @if (bar.search(); as search) {
+            <button type="button" class="zb-bar-action !w-8 justify-center !px-0" (click)="bar.toggleSearch()" [attr.aria-label]="search.label | t" [title]="search.label | t" [attr.aria-expanded]="bar.searchOpen()" data-testid="inventory-search-toggle">
+              <mat-icon aria-hidden="true">{{ bar.searchOpen() ? 'close' : 'search' }}</mat-icon>
+            </button>
+          }
+          <a class="zb-bar-action-primary !w-8 justify-center !px-0 sm:!w-auto sm:!px-3" [routerLink]="[base(), 'scan']" [attr.aria-label]="'Scan' | t" data-testid="inventory-scan">
+            <mat-icon aria-hidden="true">qr_code_scanner</mat-icon><span class="hidden sm:inline">{{ 'Scan' | t }}</span>
           </a>
+          @if (menu().length) {
+            <button type="button" class="zb-bar-action !w-8 justify-center !px-0" [class]="bar.items().length ? '' : 'sm:!hidden'" [matMenuTriggerFor]="more" [attr.aria-label]="'More actions' | t" data-testid="inventory-menu"><mat-icon aria-hidden="true">more_vert</mat-icon></button>
+            <mat-menu #more="matMenu" xPosition="before">
+              @for (item of menu(); track item.label) {
+                @if (item.link) {
+                  <a mat-menu-item [routerLink]="item.link" [queryParams]="item.query" [class]="item.id === 'tab' ? 'sm:!hidden' : ''"><mat-icon>{{ item.icon }}</mat-icon>{{ item.label | t }}</a>
+                } @else {
+                  <button mat-menu-item type="button" (click)="item.run?.()" [attr.data-testid]="item.id"><mat-icon>{{ item.icon }}</mat-icon>{{ item.label | t }}</button>
+                }
+              }
+            </mat-menu>
+          }
         }
       </app-page-bar>
+
+      @if (bar.searchOpen() && bar.search(); as search) {
+        <div class="border-b border-slate-200 bg-white px-2 py-2 sm:px-6 lg:px-8">
+          <input #searchField type="search" [ngModel]="search.value()" (ngModelChange)="search.change($event)" [placeholder]="search.label | t" [attr.aria-label]="search.label | t" (keydown.escape)="bar.toggleSearch()"
+            class="mx-auto block h-10 w-full max-w-7xl rounded-full border border-slate-300 bg-white px-4 text-sm" data-testid="inventory-search" />
+        </div>
+      }
 
       @if (inventory.state() === 'ready' && tabs().length > 1) {
         <nav class="border-b border-slate-200 bg-white" [attr.aria-label]="'Assets and inventory' | t">
@@ -40,9 +67,10 @@ import { KeyWedge } from './scan/scan-code';
               <a
                 [routerLink]="tab.path ? [base(), tab.path] : [base()]"
                 routerLinkActive="!border-brand !text-brand"
-                [routerLinkActiveOptions]="{ exact: true }"
+                [routerLinkActiveOptions]="{ exact: !tab.path }"
                 ariaCurrentWhenActive="page"
-                class="inline-flex shrink-0 items-center gap-1.5 border-b-2 border-transparent px-3 py-2.5 text-sm font-semibold text-slate-600 hover:text-brand"
+                class="shrink-0 items-center gap-1.5 border-b-2 border-transparent px-3 py-2.5 text-sm font-semibold text-slate-600 hover:text-brand"
+                [class]="tab.second ? 'hidden sm:inline-flex' : 'inline-flex'"
               >
                 <mat-icon aria-hidden="true" class="!h-[18px] !w-[18px] !text-[18px]">{{ tab.icon }}</mat-icon>{{ tab.label | t }}
               </a>
@@ -51,7 +79,10 @@ import { KeyWedge } from './scan/scan-code';
         </nav>
       }
 
-      <div class="mx-auto w-full max-w-7xl px-3 py-4 sm:px-6 sm:py-6 lg:px-8">
+      <div class="mx-auto w-full max-w-7xl px-2 py-3 sm:px-6 sm:py-6 lg:px-8">
+        @if (inventory.offline()) {
+          <p class="m-0 mb-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900" role="status">{{ 'You are offline. You can go on with counts opened on this phone; everything else needs a connection.' | t }}</p>
+        }
         @switch (inventory.state()) {
           @case ('loading') {
             <div class="h-40 animate-pulse rounded-2xl bg-slate-100" aria-hidden="true"></div>
@@ -114,6 +145,8 @@ import { KeyWedge } from './scan/scan-code';
 })
 export class InventoryShellComponent {
   protected readonly inventory = inject(InventoryService);
+  protected readonly bar = inject(InventoryBar);
+  private readonly searchField = viewChild<ElementRef<HTMLInputElement>>('searchField');
   private readonly router = inject(Router);
   private readonly dialog = inject(MatDialog);
   private readonly params = toSignal(inject(ActivatedRoute).paramMap);
@@ -141,18 +174,34 @@ export class InventoryShellComponent {
   protected readonly tabs = computed(() => {
     const rank = this.inventory.rank();
     return [
-      { path: '', label: 'Assets', icon: 'devices', from: 2 },
-      { path: 'mine', label: 'My equipment', icon: 'backpack', from: 1 },
-      { path: 'returns', label: 'Returns', icon: 'assignment_return', from: 3 },
-      { path: 'catalogue', label: 'Catalogue', icon: 'category', from: 3 },
-      { path: 'rules', label: 'Rules', icon: 'tune', from: 4 },
+      { path: '', label: 'Assets', icon: 'devices', from: 2, second: false },
+      { path: 'stock', label: 'Stock', icon: 'inventory_2', from: 2, second: false },
+      { path: 'counts', label: 'Counts', icon: 'fact_check', from: 2, second: false },
+      { path: 'mine', label: 'My equipment', icon: 'backpack', from: 1, second: false },
+      { path: 'transfers', label: 'Transfers', icon: 'local_shipping', from: 2, second: true },
+      { path: 'returns', label: 'Returns', icon: 'assignment_return', from: 3, second: true },
+      { path: 'catalogue', label: 'Catalogue', icon: 'category', from: 3, second: true },
+      { path: 'rules', label: 'Rules', icon: 'tune', from: 4, second: true },
     ].filter((tab) => rank >= tab.from);
   });
+
+  /** The page's own entries, then (on phones) the pages that have no tab there. */
+  protected readonly menu = computed<BarItem[]>(() => [
+    ...this.bar.items(),
+    ...this.tabs().filter((tab) => tab.second).map((tab) => ({ label: tab.label, icon: tab.icon, link: [this.base(), tab.path], id: 'tab' })),
+  ]);
 
   private readonly wedge = new KeyWedge();
 
   constructor() {
     if (typeof window === 'undefined') return;
+    effect(() => this.searchField()?.nativeElement.focus());
+    // Back online: open again with what the server says now.
+    const online = () => {
+      if (this.inventory.offline() && !this.url().includes('/counts/')) void this.inventory.open(this.organizationId(), true);
+    };
+    window.addEventListener('online', online);
+    inject(DestroyRef).onDestroy(() => window.removeEventListener('online', online));
     effect(() => {
       const id = this.organizationId();
       // Untracked: opening changes the signals it reads, and would start itself again.
@@ -197,6 +246,7 @@ export class InventoryShellComponent {
     if (!code) return;
     event.preventDefault();
     this.inventory.scanned.set({ code, at: Date.now() });
-    if (!this.url().split('?')[0].endsWith('/scan')) void this.router.navigate([this.base(), 'scan']);
+    // These pages use the scan themselves.
+    if (!/\/(scan|stock\/move|counts\/[^/]+)$/.test(this.url().split('?')[0])) void this.router.navigate([this.base(), 'scan']);
   }
 }

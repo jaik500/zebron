@@ -4,6 +4,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
 
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
+import { InventoryBar } from '../inventory-bar.service';
 import { InventoryDialogs } from '../inventory-dialogs.service';
 import { ReturnList } from '../inventory-model';
 import { FIELD_STYLES } from '../inventory-ui';
@@ -18,9 +19,6 @@ import { InventoryService } from '../inventory.service';
   template: `
     <div class="flex flex-wrap items-center gap-2">
       <p class="m-0 flex-1 text-sm text-slate-600">{{ 'When you end someone’s employment, what they still have appears here.' | t }}</p>
-      @if (inventory.isManager()) {
-        <button type="button" class="btn btn-small" (click)="toggle()" [attr.aria-pressed]="done()">{{ (done() ? 'Show open lists' : 'Show finished lists') | t }}</button>
-      }
     </div>
     @if (!inventory.isManager()) {
       <p class="card m-0 mt-4 p-5 text-sm">{{ 'Only managers, administrators and owners can do this.' | t }} <span translate="no">(ZINV-ACC-003)</span></p>
@@ -68,13 +66,21 @@ import { InventoryService } from '../inventory.service';
 export class ReturnsComponent {
   protected readonly inventory = inject(InventoryService);
   private readonly dialogs = inject(InventoryDialogs);
+  private readonly bar = inject(InventoryBar);
   protected readonly base = computed(() => `/partner/org/${this.inventory.organizationId()}/inventory`);
   protected readonly lists = signal<ReturnList[] | null>(null);
   protected readonly done = signal(false);
   protected readonly error = signal('');
 
   constructor() {
-    if (this.inventory.isManager()) void this.load();
+    if (!this.inventory.isManager()) return;
+    this.bar.use({});
+    this.menu();
+    void this.load();
+  }
+
+  private menu(): void {
+    this.bar.items.set([{ label: this.done() ? 'Show open lists' : 'Show finished lists', icon: 'history', run: () => this.toggle() }]);
   }
 
   private async load(): Promise<void> {
@@ -88,6 +94,7 @@ export class ReturnsComponent {
 
   protected toggle(): void {
     this.done.update((done) => !done);
+    this.menu();
     this.lists.set(null);
     void this.load();
   }

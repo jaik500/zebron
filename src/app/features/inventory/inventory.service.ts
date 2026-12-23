@@ -21,7 +21,7 @@ import { getBlob, ref } from 'firebase/storage';
 import { isProductionEnvironment } from '../../core/environment/environments';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { PARTNER_ROLE_RANK, PartnerRole } from '../../core/services/partner-access.service';
-import { firebaseApp, firebaseAuth, firebaseFunctions, firebaseStorage } from '../../core/services/firebase-config';
+import { OFFLINE_INVENTORY_KEY, firebaseApp, firebaseAuth, firebaseFunctions, firebaseStorage } from '../../core/services/firebase-config';
 import {
   CatalogueItem,
   Ci,
@@ -40,6 +40,8 @@ import {
   searchTerm,
 } from './inventory-model';
 import { parseScan, tagLink } from './scan/scan-code';
+import type { StockItem } from './stock/stock-model';
+import { toItem } from './stock/stock-records';
 
 type Data = Record<string, unknown>;
 
@@ -61,6 +63,8 @@ export type Lookup =
   /** Assigned to a person: only managers can open it. */
   | { kind: 'personal'; code: string }
   | { kind: 'catalogue'; item: CatalogueItem }
+  /** An item of the stock catalogue. */
+  | { kind: 'stock'; item: StockItem }
   | { kind: 'other' }
   | { kind: 'missing'; code: string };
 
@@ -199,14 +203,23 @@ export class InventoryService {
   readonly isManager = computed(() => this.rank() >= 3);
   readonly isAdmin = computed(() => this.rank() >= 4);
 
+  /** Opened from what this device kept, without a connection. */
+  readonly offline = signal(false);
+
   /** The last code read by a USB or Bluetooth scanner, for the Scan page. */
   readonly scanned = signal<{ code: string; at: number } | null>(null);
 
   private db: Firestore = getFirestore(firebaseApp, SHARED_DATABASE);
+  private home = SHARED_DATABASE;
   private uid = '';
   private listsLoaded: Promise<void> | null = null;
   private relationshipTypesLoaded: Promise<void> | null = null;
   private peopleLoaded: Promise<Person[]> | null = null;
+
+  /** The organization's data home, for the stock pages. */
+  database(): Firestore {
+    return this.db;
+  }
 
   /** Opens an organization's register: two or three reads, once. */
   async open(organizationId: string, again = false): Promise<InventoryState> {
@@ -220,7 +233,10 @@ export class InventoryService {
     this.relationshipTypes.set(DEFAULT_RELATIONSHIP_TYPES);
     this.listsLoaded = this.relationshipTypesLoaded = this.peopleLoaded = null;
     this.state.set('loading');
+    this.offline.set(false);
     const state = await this.load(organizationId).catch((error) => {
+      // Without a connection, a phone that opened it before can still count.
+      if (this.openSaved(organizationId, uid)) return 'ready' as const;
       console.error('[Inventory] Could not be opened.', error);
       return 'error' as const;
     });
@@ -236,7 +252,33 @@ export class InventoryService {
     const settings = await getDoc(this.document('settings', 'inventory'));
     if (!settings.exists()) return 'setup';
     this.useSettings(settings.data());
+    this.remember(organizationId);
     return 'ready';
+  }
+
+  /** What opening needs, kept on this device for the person signed in: the role, the database and the settings. */
+  private remember(organizationId: string): void {
+    try {
+      localStorage.setItem(OFFLINE_INVENTORY_KEY, JSON.stringify({ organizationId, uid: this.uid, rank: this.rank(), home: this.home, settings: this.settings() }));
+    } catch {
+      // Storage full or private mode: the application then needs a connection to open.
+    }
+  }
+
+  /** Opens from what was kept. The server still checks every read and change. */
+  private openSaved(organizationId: string, uid: string): boolean {
+    try {
+      const saved = JSON.parse(localStorage.getItem(OFFLINE_INVENTORY_KEY) ?? 'null') as { organizationId: string; uid: string; rank: number; home: string; settings: InventorySettings } | null;
+      if (!uid || saved?.uid !== uid || saved.organizationId !== organizationId || !saved.settings) return false;
+      this.home = saved.home;
+      this.db = getFirestore(firebaseApp, saved.home);
+      this.rank.set(saved.rank);
+      this.settings.set(saved.settings);
+      this.offline.set(true);
+      return true;
+    } catch {
+      return false;
+    }
   }
 
   /** Whether the application is on for the organization; also finds its database. */
@@ -246,6 +288,7 @@ export class InventoryService {
     if (tenant.get('inventory') !== true) return false;
     const home = text(tenant.get('dataHome')) || SHARED_DATABASE;
     if (home !== SHARED_DATABASE) this.db = getFirestore(firebaseApp, home);
+    this.home = home;
     this.organizationId.set(organizationId);
     return true;
   }
@@ -430,7 +473,13 @@ export class InventoryService {
     if (scan.kind === 'other') return { kind: 'other' };
     if (scan.kind === 'empty') return { kind: 'missing', code: '' };
     if (scan.kind === 'tag') {
-      const ciId = text((await getDoc(this.document('tags', scan.tag))).get('ciId'));
+      const tag = await getDoc(this.document('tags', scan.tag));
+      const itemId = text(tag.get('itemId'));
+      if (itemId) {
+        const item = await getDoc(this.document('items', itemId));
+        if (item.exists()) return { kind: 'stock', item: toItem(item.id, item.data()) };
+      }
+      const ciId = text(tag.get('ciId'));
       if (ciId) {
         try {
           const ci = await this.item(ciId);
@@ -443,6 +492,7 @@ export class InventoryService {
     }
     const barcode = scan.kind === 'tag' ? scan.tag : scan.code;
     const found = await getDocs(query(this.collection('items'), where('barcodes', 'array-contains', barcode), limit(1)));
+    if (!found.empty && found.docs[0].get('kind') === 'stock') return { kind: 'stock', item: toItem(found.docs[0].id, found.docs[0].data()) };
     if (!found.empty) return { kind: 'catalogue', item: toCatalogue(found.docs[0].id, found.docs[0].data()) };
     return { kind: 'missing', code: barcode };
   }
@@ -455,7 +505,7 @@ export class InventoryService {
   // ---------------------------------------------------------- catalogue, returns
 
   async catalogue(): Promise<CatalogueItem[]> {
-    const snapshot = await getDocs(query(this.collection('items'), orderBy('sortName'), limit(300)));
+    const snapshot = await getDocs(query(this.collection('items'), where('kind', '==', 'ci'), orderBy('sortName'), limit(300)));
     return snapshot.docs.map((item) => toCatalogue(item.id, item.data()));
   }
 

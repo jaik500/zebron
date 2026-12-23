@@ -70,6 +70,10 @@ const FIRESTORE_CACHE_DATABASE = `firestore/[DEFAULT]/${firebaseConfig.projectId
 /** IndexedDB database for Community posts with photos waiting to be sent (CommunityOutboxService). */
 export const OFFLINE_OUTBOX_DATABASE = 'zebron-outbox';
 
+/** Stock counts kept on a phone (features/inventory/stock/count-storage.ts), and what the application needs to open offline. */
+export const OFFLINE_COUNTS_DATABASE = 'zebron-inventory-counts';
+export const OFFLINE_INVENTORY_KEY = 'zb-inventory-open';
+
 function hasIndexedDb(): boolean {
   return typeof window !== 'undefined' && typeof indexedDB !== 'undefined';
 }
@@ -86,6 +90,9 @@ function clearOfflineDataIfAsked(): void {
     localStorage.removeItem(OFFLINE_DATA_CLEAR_FLAG);
     indexedDB.deleteDatabase(FIRESTORE_CACHE_DATABASE);
     indexedDB.deleteDatabase(OFFLINE_OUTBOX_DATABASE);
+    indexedDB.deleteDatabase(OFFLINE_COUNTS_DATABASE);
+    localStorage.removeItem(OFFLINE_INVENTORY_KEY);
+    Object.keys(localStorage).filter((key) => key.startsWith('zb-stock-move ')).forEach((key) => localStorage.removeItem(key));
   } catch {
     // Storage blocked (private mode): there is no lasting cache to clear.
   }

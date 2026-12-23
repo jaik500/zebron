@@ -11,6 +11,7 @@ import { InventoryDialogs } from '../inventory-dialogs.service';
 import { FINAL_STATUSES, MOVE_ICONS, MOVE_LABELS, STATUS_CLASSES, STATUS_LABELS, movesFor, shownStatus } from '../inventory-model';
 import { FIELD_STYLES } from '../inventory-ui';
 import { InventoryService, Lookup } from '../inventory.service';
+import { MOVE_STOCK_ICONS, MOVE_TITLES } from '../stock/stock-model';
 import { CameraViewComponent } from './camera-view.component';
 
 /** Scan (design 5.8): camera, USB or Bluetooth scanner, or a typed code; then the item with its quick actions. */
@@ -20,7 +21,7 @@ import { CameraViewComponent } from './camera-view.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FormsModule, MatIconModule, RouterLink, TranslatePipe, CameraViewComponent],
   template: `
-    <div class="mx-auto grid max-w-xl grid-cols-1 gap-4">
+    <div class="mx-auto grid max-w-xl grid-cols-1 gap-3">
       @if (camera()) {
         <app-camera-view (scanned)="read($event)" />
         <button type="button" class="btn" (click)="camera.set(false)"><mat-icon>videocam_off</mat-icon>{{ 'Close the camera' | t }}</button>
@@ -72,6 +73,21 @@ import { CameraViewComponent } from './camera-view.component';
                 }
               </section>
             }
+            @case ('stock') {
+              <section class="card p-4" data-testid="scan-stock">
+                <p class="m-0 text-xs text-slate-500">{{ 'Stock' | t }}</p>
+                <h2 class="m-0 text-base font-semibold break-words text-navy">{{ found.item.name }}</h2>
+                <p class="m-0 text-sm text-slate-600">{{ found.item.barcodes[0] || found.item.internalCode }}</p>
+                <div class="mt-4 grid grid-cols-2 gap-2">
+                  <a class="btn btn-line" [routerLink]="[base(), 'stock', 'item', found.item.id]"><mat-icon>visibility</mat-icon>{{ 'View' | t }}</a>
+                  @if (inventory.isManager()) {
+                    @for (kind of stockKinds; track kind) {
+                      <a class="btn" [routerLink]="[base(), 'stock', 'move']" [queryParams]="{ kind: kind, item: found.item.id }"><mat-icon>{{ stockIcons[kind] }}</mat-icon>{{ stockTitles[kind] | t }}</a>
+                    }
+                  }
+                </div>
+              </section>
+            }
             @case ('personal') {
               <p class="card m-0 p-4 text-sm">{{ 'This item is assigned to a person. A manager can open it.' | t }} <span translate="no">(ZINV-ACC-002)</span></p>
             }
@@ -101,6 +117,9 @@ export class ScanPageComponent {
   private readonly toast = inject(HotToastService);
   private readonly i18n = inject(I18nService);
 
+  protected readonly stockKinds = ['received', 'transfer', 'damaged'] as const;
+  protected readonly stockIcons = MOVE_STOCK_ICONS;
+  protected readonly stockTitles = MOVE_TITLES;
   protected readonly statusLabels = STATUS_LABELS;
   protected readonly statusClasses = STATUS_CLASSES;
   protected readonly status = shownStatus;
@@ -152,6 +171,10 @@ export class ScanPageComponent {
     this.camera.set(false);
     try {
       const found = await this.inventory.lookup(code);
+      if (open && found.kind === 'stock') {
+        await this.router.navigate([this.base(), 'stock', 'item', found.item.id], { replaceUrl: true });
+        return;
+      }
       if (open && found.kind === 'ci') {
         await this.router.navigate([this.base(), 'item', found.ci.id], { replaceUrl: true });
         return;

@@ -242,6 +242,7 @@ export const EVENT_LABELS: Record<string, string> = {
   find: 'Found again',
   moved: 'Moved',
   seen: 'Seen here',
+  verified: 'Seen during a verification',
   status: 'Status changed',
   tag_printed: 'Tag printed',
   tag_reprinted: 'Tag printed again',

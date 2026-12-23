@@ -7,6 +7,7 @@ import { QueryDocumentSnapshot } from 'firebase/firestore';
 
 import { I18nService } from '../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
+import { InventoryBar } from '../inventory-bar.service';
 import { InventoryDialogs } from '../inventory-dialogs.service';
 import { CLASS_ICONS, Ci, STATUSES, STATUS_CLASSES, STATUS_LABELS, shownStatus } from '../inventory-model';
 import { FIELD_STYLES } from '../inventory-ui';
@@ -20,28 +21,20 @@ import { MAX_LABELS } from '../labels/label-drawing';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FormsModule, MatIconModule, RouterLink, TranslatePipe],
   template: `
-    <div class="flex flex-wrap items-center gap-2">
-      <input type="search" [ngModel]="search()" (ngModelChange)="typed($event)" [placeholder]="'Search by name, tag or serial number' | t" [attr.aria-label]="'Search by name, tag or serial number' | t"
-        class="h-10 min-w-0 grow basis-full sm:basis-56 rounded-full border border-slate-300 bg-white px-4 text-sm" data-testid="asset-search" />
-      @if (inventory.isManager()) {
-        <a class="btn" [routerLink]="[base(), 'import']"><mat-icon>upload_file</mat-icon>{{ 'Import' | t }}</a>
-        <button type="button" class="btn btn-main" (click)="add()" data-testid="asset-add"><mat-icon>add</mat-icon>{{ 'Add item' | t }}</button>
-      }
-    </div>
-    <div class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
-      <select class="h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm" [ngModel]="typeId()" (ngModelChange)="typeId.set($event); setStatusFor(); reload()" [attr.aria-label]="'Type' | t">
+    <div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
+      <select class="h-10 min-w-0 rounded-lg border border-slate-300 bg-white px-3 text-sm" [ngModel]="typeId()" (ngModelChange)="typeId.set($event); setStatusFor(); reload()" [attr.aria-label]="'Type' | t">
         <option value="">{{ 'All types' | t }}</option>
         @for (type of inventory.types(); track type.id) {
           <option [value]="type.id">{{ inventory.label(type.name) }}</option>
         }
       </select>
-      <select class="h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm" [ngModel]="status()" (ngModelChange)="status.set($event); reload()" [attr.aria-label]="'Status' | t">
+      <select class="h-10 min-w-0 rounded-lg border border-slate-300 bg-white px-3 text-sm" [ngModel]="status()" (ngModelChange)="status.set($event); reload()" [attr.aria-label]="'Status' | t">
         <option value="">{{ 'All statuses' | t }}</option>
         @for (item of statuses(); track item) {
           <option [value]="item">{{ statusLabels[item] | t }}</option>
         }
       </select>
-      <select class="h-10 rounded-lg border border-slate-300 bg-white px-3 text-sm" [ngModel]="storeId()" (ngModelChange)="storeId.set($event); reload()" [attr.aria-label]="'Location' | t">
+      <select class="h-10 min-w-0 rounded-lg border border-slate-300 bg-white px-3 text-sm" [ngModel]="storeId()" (ngModelChange)="storeId.set($event); reload()" [attr.aria-label]="'Location' | t">
         <option value="">{{ 'All locations' | t }}</option>
         @for (item of inventory.locations(); track item.id) {
           <option [value]="item.id">{{ item.name }}</option>
@@ -135,6 +128,13 @@ export class AssetListComponent {
 
   constructor() {
     inject(DestroyRef).onDestroy(() => clearTimeout(this.timer));
+    inject(InventoryBar).use({
+      search: { label: 'Search by name, tag or serial number', value: this.search, change: (text) => this.typed(text) },
+      items: this.inventory.isManager() ? [
+        { label: 'Add item', icon: 'add', run: () => void this.add(), id: 'asset-add' },
+        { label: 'Import', icon: 'upload_file', link: [this.base(), 'import'] },
+      ] : [],
+    });
     void this.load();
     this.inventory.loadLists().catch((error) => this.error.set(this.inventory.explain(error)));
   }

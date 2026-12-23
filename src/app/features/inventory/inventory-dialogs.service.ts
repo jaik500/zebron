@@ -5,6 +5,7 @@ import { firstValueFrom } from 'rxjs';
 import type { ItemFormData, ItemFormResult } from './dialogs/item-form-dialog.component';
 import type { ItemAction, MoveDialogData } from './dialogs/move-dialog.component';
 import type { PrintTagsData } from './dialogs/print-tags-dialog.component';
+import type { StockItemData } from './dialogs/stock-item-dialog.component';
 
 /** Opens the dialogs of Assets & Inventory; each is loaded the first time it is needed. */
 @Injectable({ providedIn: 'root' })
@@ -22,6 +23,13 @@ export class InventoryDialogs {
   async item(data: ItemFormData = {}): Promise<ItemFormResult | null> {
     const { ItemFormDialogComponent } = await import('./dialogs/item-form-dialog.component');
     const ref = this.dialog.open<InstanceType<typeof ItemFormDialogComponent>, ItemFormData, ItemFormResult>(ItemFormDialogComponent, { width: '760px', maxWidth: '96vw', data });
+    return (await firstValueFrom(ref.afterClosed())) ?? null;
+  }
+
+  /** The item of stock added or changed; null when closed without saving. */
+  async stockItem(data: StockItemData = {}): Promise<string | null> {
+    const { StockItemDialogComponent } = await import('./dialogs/stock-item-dialog.component');
+    const ref = this.dialog.open<InstanceType<typeof StockItemDialogComponent>, StockItemData, string>(StockItemDialogComponent, { width: '560px', maxWidth: '96vw', data });
     return (await firstValueFrom(ref.afterClosed())) ?? null;
   }
 
