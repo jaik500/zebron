@@ -1258,7 +1258,7 @@ PDF at 203 and 300 dpi) were read back, QR and Code 128.
 | Subject | As built |
 | --- | --- |
 | Ledger | Option A (11.2). A sale is the same batch as before, refused whole when sent twice; a sale sent late also carries `soldAt`. Every other movement is written by `inventoryAction` in a transaction with IDs made from the request, so a retry changes nothing |
-| Stock without a movement | Not possible any more on the new till: products are saved without their stock. **Adjust stock** (reason required), the first stock of a new product and the CSV import go through the function. The rules still accept the stock edit of the till now on production; tighten them after its release |
+| Stock without a movement | Not possible any more on the new till: products are saved without their stock. **Adjust stock** (reason required), the first stock of a new product and the CSV import go through the function. The rules refuse a direct stock edit where Assets & Inventory is on, and still accept it where only the POS is on (the till now on production); tighten that after the new till is released |
 | Refunds | A record of their own (`stores/{s}/refunds`), made by a manager in the till's journal, with a connection. The sale never changes. Goods that can be sold again raise the stock; others are recorded as returned and damaged. Cash refunds lower the day's expected cash |
 | Counts (replaces 11.4) | The expected quantity is worked out **on the server** from the ledger at the moment each item was counted (phone clock corrected), not on the phone. Approval adds `counted − expected`. Several phones' answers are added up and flagged. Items nobody counted keep their stock |
 | Late sales | A sale that reaches the server after the approval is not in the correction. The screen tells the manager to bring every till online and **Work it out again** first |
@@ -1284,8 +1284,12 @@ owner that the stock goes too.
 **Release order for production** (each step on the owner's words): 1. rules and
 indexes of the `zebron-pos` database; 2. functions `inventoryAction`,
 `refreshInventorySummaries`, `posDataDeletion`, `runDueDataDeletions`; 3. the
-platform's web application; 4. the POS website. The till now on production works
-with steps 1 to 3 done; the new till needs them. No data migration: a manager
+platform's web application; 4. the POS website. The new till needs steps 1 to 3. The till now on production keeps selling after step 1, and keeps working fully
+for an organization with the POS only. Where **both** applications are on, its
+managers cannot change stock, add a product with stock or delete a product from
+step 1 until step 4: do the four steps on the same day, and check first which
+organizations have both. Phase 1 (released) keeps working with every step: its
+catalogue items all carry `kind: "ci"` and its tests pass unchanged. No data migration: a manager
 links the products of each store.
 
 ## 16. Decisions for the owner
