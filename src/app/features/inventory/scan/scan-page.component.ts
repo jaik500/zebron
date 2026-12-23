@@ -30,7 +30,7 @@ import { CameraViewComponent } from './camera-view.component';
 
       <form class="card flex items-end gap-2 p-4" (ngSubmit)="read(typed)">
         <label class="field flex-1">{{ 'Or use a scanner, or type the tag' | t }}
-          <input name="code" [(ngModel)]="typed" data-scan autocomplete="off" autocapitalize="characters" spellcheck="false" translate="no" placeholder="ZB-LAP-0007" data-testid="scan-code" />
+          <input name="code" [(ngModel)]="typed" data-scan autocomplete="off" autocapitalize="characters" spellcheck="false" translate="no" [placeholder]="example" data-testid="scan-code" />
         </label>
         <button type="submit" class="btn" [disabled]="busy()" data-testid="scan-find">{{ 'Find' | t }}</button>
       </form>
