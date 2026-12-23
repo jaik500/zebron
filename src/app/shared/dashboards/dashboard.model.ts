@@ -54,8 +54,12 @@ export interface Dashboard {
   description: string;
   /** An application id from the catalogue, or 'organization' for a cross-app overview. */
   appId: string;
-  /** Personal dashboards come later; only 'shared' is accepted today. */
-  scope: 'shared';
+  /**
+   * 'shared': an organization dashboard (organizations/{id}/dashboards).
+   * 'personal': one person's own dashboard in a personal dashboard area
+   * (users/{uid}/preferences, personal-dashboards.ts), never shared.
+   */
+  scope: 'shared' | 'personal';
   ownerId: string;
   viewMinRole: PartnerRole;
   editMinRole: PartnerRole;
@@ -112,10 +116,10 @@ export function isWidgetSize(value: unknown): value is WidgetSize {
 }
 
 /** Problems that stop a dashboard being saved (empty = ready). */
-export function dashboardProblems(dashboard: Pick<Dashboard, 'name' | 'widgets'>): string[] {
+export function dashboardProblems(dashboard: Pick<Dashboard, 'name' | 'widgets'>, maxWidgets = MAX_WIDGETS): string[] {
   const problems: string[] = [];
   if (!dashboard.name.trim()) problems.push('Give the dashboard a name.');
-  if (dashboard.widgets.length > MAX_WIDGETS) problems.push(`A dashboard can hold up to ${MAX_WIDGETS} widgets.`);
+  if (dashboard.widgets.length > maxWidgets) problems.push(`A dashboard can hold up to ${maxWidgets} widgets.`);
   return problems;
 }
 

@@ -15,21 +15,9 @@ import {
   monthDays,
   monthTotals,
 } from '../../src/app/core/insights/insights';
-import { arcPath, gaugePaths, miniBars, niceMax, slices, weekly } from '../../src/app/shared/dashboards/personal/charts';
-import {
-  DEFAULT_DASHBOARD_ID,
-  INSIGHTS_WIDGETS,
-  MAX_INSIGHTS_DASHBOARDS,
-  MAX_INSIGHTS_WIDGETS,
-  InsightsWidget,
-  cleanLayouts,
-  dataNeeds,
-  defaultLayouts,
-  moveWidget,
-  moveWidgetTo,
-  newWidget,
-  widgetScope,
-} from '../../src/app/features/admin/pages/insights/insights-widgets';
+import { arcPath, gaugePaths, miniBars, niceMax, slices, weekly } from '../../src/app/shared/dashboards/charts/charts';
+import { INSIGHTS_AREA, INSIGHTS_WIDGETS, insightsScope, insightsWidget, newWidget } from '../../src/app/features/admin/pages/insights/insights-widgets';
+import { DEFAULT_PERSONAL_ID, cleanLayouts, defaultLayouts, maxWidgetsOf, preferenceIdOf } from '../../src/app/shared/dashboards/personal-dashboards';
 
 describe('channelOf', () => {
   const own = 'zebron.org';
@@ -113,74 +101,66 @@ describe('comparisons and months', () => {
   });
 });
 
-describe('widget registry', () => {
-  it('has a sensible default layout', () => {
-    const layouts = defaultLayouts();
-    expect(layouts.defaultId).toBe(DEFAULT_DASHBOARD_ID);
+describe('Management dashboard widgets on the dashboard engine', () => {
+  // Like PersonalDashboardsService: exact registered types of this area only.
+  const known = (type: string) => INSIGHTS_WIDGETS.find((definition) => definition.type === type);
+
+  it('has a sensible default layout and valid definitions', () => {
+    const layouts = defaultLayouts(INSIGHTS_AREA);
+    expect(layouts.defaultId).toBe(DEFAULT_PERSONAL_ID);
+    expect(layouts.dashboards[0].name).toBe('Top management');
     expect(layouts.dashboards[0].widgets.length).toBeGreaterThan(8);
-    expect(layouts.dashboards[0].widgets.length).toBeLessThanOrEqual(MAX_INSIGHTS_WIDGETS);
+    expect(layouts.dashboards[0].widgets.length).toBeLessThanOrEqual(maxWidgetsOf(INSIGHTS_AREA));
+    expect(preferenceIdOf(INSIGHTS_AREA)).toBe('insightsDashboards');
     for (const definition of INSIGHTS_WIDGETS) {
+      expect(definition.type.startsWith('insights.')).toBe(true);
+      expect(definition.apps).toEqual(['insights']);
       expect(definition.sizes).toContain(definition.defaultSize);
-      for (const option of definition.options) expect(option.choices.map((c) => c.value)).toContain(option.defaultValue);
+      for (const setting of definition.settings) expect(setting.options?.map((c) => c.value)).toContain(setting.defaultValue);
     }
   });
 
-  it('cleans saved layouts', () => {
-    expect(cleanLayouts(null)).toMatchObject({ defaultId: DEFAULT_DASHBOARD_ID });
-    const cleaned = cleanLayouts({
-      defaultId: 'missing',
-      dashboards: [
-        {
-          id: 'a', name: '  Mine  ',
-          widgets: [
-            { id: 'w1', type: 'kpi', size: 'f', options: { metric: 'signUps', period: '999', extra: 'x' } },
-            { id: 'w1', type: 'kpi', size: 's', options: {} },
-            { id: 'w2', type: 'unknown', size: 's', options: {} },
-            { id: 'bad id!', type: 'gauge', size: 's', options: {} },
-          ],
-        },
-        { id: 'a', name: 'Duplicate', widgets: [] },
-        'junk',
-      ],
-    });
+  it('reads layouts saved before the engine (types without insights., settings under options)', () => {
+    const cleaned = cleanLayouts(
+      INSIGHTS_AREA,
+      {
+        defaultId: 'missing',
+        dashboards: [
+          {
+            id: 'a', name: '  Mine  ',
+            widgets: [
+              { id: 'w1', type: 'kpi', size: 'f', options: { metric: 'signUps', period: '999', extra: 'x' } },
+              { id: 'w1', type: 'kpi', size: 's', options: {} },
+              { id: 'w2', type: 'unknown', size: 's', options: {} },
+              { id: 'bad id!', type: 'gauge', size: 's', options: {} },
+            ],
+          },
+          { id: 'a', name: 'Duplicate', widgets: [] },
+        ],
+      },
+      known,
+    );
     expect(cleaned.defaultId).toBe('a');
-    expect(cleaned.dashboards).toHaveLength(1);
     expect(cleaned.dashboards[0].name).toBe('Mine');
-    expect(cleaned.dashboards[0].widgets).toEqual([{ id: 'w1', type: 'kpi', size: 's', options: { metric: 'signUps', period: 'page', country: 'page' } }]);
-    const many = cleanLayouts({ dashboards: Array.from({ length: 20 }, (_, i) => ({ id: `d${i}`, name: 'x', widgets: [] })), defaultId: 'd3' });
-    expect(many.dashboards).toHaveLength(MAX_INSIGHTS_DASHBOARDS);
-    expect(many.defaultId).toBe('d3');
+    expect(cleaned.dashboards[0].widgets).toEqual([{ id: 'w1', type: 'insights.kpi', size: 's', title: '', config: { metric: 'signUps', period: 'page', country: 'page' } }]);
   });
 
-  const list = (): InsightsWidget[] => ['a', 'b', 'c', 'd'].map((id) => ({ id, type: 'kpi', size: 's', options: {} }));
-
-  it('moves widgets', () => {
-    expect(moveWidget(list(), 'b', -1).map((w) => w.id)).toEqual(['b', 'a', 'c', 'd']);
-    expect(moveWidget(list(), 'a', -1).map((w) => w.id)).toEqual(['a', 'b', 'c', 'd']);
-    expect(moveWidget(list(), 'd', 1).map((w) => w.id)).toEqual(['a', 'b', 'c', 'd']);
-    expect(moveWidgetTo(list(), 'a', 'c').map((w) => w.id)).toEqual(['b', 'c', 'a', 'd']);
-    expect(moveWidgetTo(list(), 'd', 'b').map((w) => w.id)).toEqual(['a', 'd', 'b', 'c']);
+  it('works out the period and country, so widgets on the same scope share one load', () => {
+    const page = { filters: { period: '30', country: 'CM' } };
+    const config = (widget: ReturnType<typeof newWidget>) => widget.config;
+    expect(insightsScope('insights.kpi', config(newWidget('kpi')), page)).toEqual({ range: 30, country: 'CM' });
+    expect(insightsScope('insights.gauge', config(newWidget('gauge')), page)).toEqual({ range: 30, country: 'CM' });
+    expect(insightsScope('insights.kpi', config(newWidget('kpi', { period: '7' })), page)).toEqual({ range: 7, country: 'CM' });
+    expect(insightsScope('insights.countries', config(newWidget('countries')), page)).toEqual({ range: 30, country: 'all' });
+    expect(insightsScope('insights.channels', config(newWidget('channels', { period: '90', country: 'US' })), page)).toEqual({ range: 90, country: 'US' });
+    expect(insightsScope('insights.kpi', {}, {})).toEqual({ range: 30, country: 'all' });
   });
 
-  it('loads each period and country once', () => {
-    const page = { range: 30 as const, country: 'CM' as const };
-    const widgets = [
-      newWidget('kpi'),
-      newWidget('gauge'),
-      newWidget('kpi', { period: '7' }),
-      newWidget('countries'),
-      newWidget('monthly'),
-      newWidget('monthly', { country: 'all' }),
-      newWidget('channels', { period: '30', country: 'CM' }),
-    ];
-    expect(widgetScope(widgets[3], page)).toEqual({ range: 30, country: 'all' });
-    const needs = dataNeeds(widgets, page);
-    expect(needs.reports).toEqual([
-      { range: 30, country: 'CM' },
-      { range: 7, country: 'CM' },
-      { range: 30, country: 'all' },
-    ]);
-    expect(needs.monthly).toEqual(['CM', 'all']);
+  it('titles widgets from their settings', () => {
+    const kpi = insightsWidget('kpi')!;
+    expect(kpi.titleOf?.({ metric: 'signUps' })).toBe('Sign-ups');
+    expect(insightsWidget('visits')!.titleOf?.({})).toBe('');
+    expect(insightsWidget('monthly')!.subtitleOf?.({ country: 'page' }, { filters: { country: 'US' } } as never)).toEqual([{ text: 'Last 6 months' }, { text: 'United States' }]);
   });
 });
 

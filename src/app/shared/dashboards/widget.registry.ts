@@ -50,6 +50,10 @@ export interface WidgetDefinition {
   requiresApp?: string;
   /** Hidden from people without it (Firestore rules remain the boundary). */
   permission?: PartnerPermission;
+  /** Heading from the settings (e.g. the figure picked); the widget's name when it returns ''. */
+  titleOf?(config: Record<string, unknown>): string;
+  /** A short line under the heading, e.g. "30 days · All countries": English parts (with {0} parameters), translated and joined by the card. */
+  subtitleOf?(config: Record<string, unknown>, context: DashboardContext): { text: string; params?: (string | number)[] }[];
   /** Lazy-loaded so a dashboard only downloads the widgets it shows. */
   component: () => Promise<Type<unknown>>;
 }

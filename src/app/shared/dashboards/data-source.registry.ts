@@ -30,7 +30,15 @@ export interface DashboardContext {
   can(permission: PartnerPermission): boolean;
   /** Bumped by the page to make widgets reload (after "Refresh" or a save). */
   revision?: number;
+  /**
+   * Page filters (e.g. { period: '30', country: 'all' }) on pages that have
+   * them. A widget setting with the value FOLLOW_PAGE follows the filter of
+   * the same key (see resolveSetting()).
+   */
+  filters?: Record<string, string>;
 }
+
+export { FOLLOW_PAGE, resolveSetting } from './page-filters';
 
 /** Shared by every kind: when the figure was computed, and why it can't be shown yet. */
 interface DataMeta {
@@ -76,7 +84,15 @@ export interface SeriesData extends DataMeta {
   format?: 'money';
 }
 
-export type WidgetData = NumberData | ListData | ProgressData | SeriesData;
+/** An application's own data for its own widget component (e.g. the Management dashboard report). */
+export interface CustomData extends DataMeta {
+  kind: 'custom';
+  value: unknown;
+  /** Rows for the card's CSV button; none: no CSV button. */
+  csv?: (string | number)[][];
+}
+
+export type WidgetData = NumberData | ListData | ProgressData | SeriesData | CustomData;
 export type DataShape = WidgetData['kind'];
 
 export interface DataSourceDefinition {
@@ -91,10 +107,18 @@ export interface DataSourceDefinition {
   /** Cost rule 4: only with a reason, e.g. 'Votes arrive during a live session'. */
   realtime?: { reason: string };
   /**
-   * Fetch the data. Runs in an injection context, so `inject(SomeService)`
-   * works at the top of the function (before the first await).
+   * The part of a widget's settings (and the page filters) that changes what
+   * is loaded. Widgets whose share key is the same share one load: ten
+   * widgets on the same period and country cost one request. load() then
+   * receives this instead of the full settings. Omit: the full settings.
    */
-  load(context: DashboardContext, config: Record<string, unknown>): Promise<WidgetData>;
+  shareKey?(config: Record<string, unknown>, context: DashboardContext): Record<string, unknown>;
+  /**
+   * Fetch the data. Runs in an injection context, so `inject(SomeService)`
+   * works at the top of the function (before the first await). `fresh`: the
+   * person asked to refresh, so skip any cache of your own.
+   */
+  load(context: DashboardContext, config: Record<string, unknown>, fresh?: boolean): Promise<WidgetData>;
 }
 
 /** Loaded data is kept for this long per browser tab, so moving around doesn't re-read. */
@@ -104,7 +128,7 @@ const CACHE_MS = 5 * 60_000;
 export class DashboardDataSourceRegistry {
   private readonly injector = inject(EnvironmentInjector);
   private readonly sources = new Map<string, DataSourceDefinition>();
-  private readonly cache = new Map<string, { at: number; data: Promise<WidgetData> }>();
+  private readonly cache = new Map<string, { at: number; data: Promise<WidgetData>; forcedAt?: number }>();
 
   register(...definitions: DataSourceDefinition[]): void {
     for (const definition of definitions) {
@@ -120,21 +144,27 @@ export class DashboardDataSourceRegistry {
     return [...this.sources.values()];
   }
 
-  /** Load through the source, sharing one request per key, organization and settings for 5 minutes. */
+  /**
+   * Load through the source, sharing one request per key, organization and
+   * settings (or share key) for 5 minutes. A forced load (Refresh) is shared
+   * too: every widget forced for the same revision gets the same fresh load.
+   */
   load(key: string, context: DashboardContext, config: Record<string, unknown>, force = false): Promise<WidgetData> {
     const source = this.sources.get(key);
     if (!source) {
       return Promise.reject(new Error(`Unknown data source: ${key}`));
     }
 
-    const cacheKey = [key, context.organizationId, context.userId ?? '', stableJson(config)].join('|');
+    const shared = source.shareKey ? source.shareKey(config, context) : config;
+    const cacheKey = [key, context.organizationId, context.userId ?? '', stableJson(shared)].join('|');
     const cached = this.cache.get(cacheKey);
-    if (!force && cached && Date.now() - cached.at < CACHE_MS) {
+    const revision = context.revision ?? 0;
+    if (cached && Date.now() - cached.at < CACHE_MS && (!force || cached.forcedAt === revision)) {
       return cached.data;
     }
 
-    const data = runInInjectionContext(this.injector, () => source.load(context, config));
-    this.cache.set(cacheKey, { at: Date.now(), data });
+    const data = runInInjectionContext(this.injector, () => source.load(context, shared, force));
+    this.cache.set(cacheKey, { at: Date.now(), data, forcedAt: force ? revision : undefined });
     // A failed load is not cached.
     data.catch(() => this.cache.delete(cacheKey));
     return data;
