@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Formation des employés Zebron : Parcours assistance technique"
 application: Business operations
 type: Training workbook
-version: 1.10
+version: 1.11
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -354,6 +354,19 @@ inventaire (les remboursements aussi avec Zebron POS seul) :
 | Pas de TVA sur le PDF | Zebron ne la calcule pas. Écrivez-la dans les conditions |
 | Une mauvaise quantité a été reçue | Une livraison ne se modifie jamais. **Corriger le stock** |
 | La livraison est enregistrée deux fois | À transmettre en urgence avec les numéros des livraisons (RC-…) et du bon |
+
+**Rappels, règles automatiques, factures, objets trouvés** :
+
+| Question | Réponse |
+| --- | --- |
+| Je n’ai pas reçu de rappel par e-mail | Les rappels sont seulement dans Zebron : une notification chaque matin, et **Rappels** |
+| Les règles se sont arrêtées (ZINV-AUT-002) | Plus de 500 exécutions aujourd’hui. Elles reprennent demain. Un administrateur ajoute des conditions à la règle la plus active : **Ce que les règles ont fait** |
+| Personne n’a su que le serveur partait en réparation | Le service est-il relié au serveur ? A-t-il un **Responsable** avec un compte Zebron dans l’organisation ? |
+| La règle n’a préparé aucune demande d’achat | Le produit a besoin d’un prix d’achat et d’un lien avec le catalogue. La personne qui a enregistré la règle doit toujours être gestionnaire ou plus |
+| La facture est refusée (ZINV-INV-002) | Ce numéro est déjà enregistré pour ce fournisseur : ouvrez le bon cité dans le message |
+| La facture ne correspond pas | La page dit pourquoi. Livraison à venir : **Vérifier à nouveau** plus tard. Sinon un administrateur décide |
+| La valeur comptable est-elle bonne pour les impôts ? | Non, c’est une estimation |
+| Quelqu’un a trouvé un objet et écrit à Zebron | Ne dites pas à qui il est. Demandez de scanner à nouveau l’étiquette, ou transmettez au propriétaire de l’organisation |
 
 ## 12. Mises en situation
 
@@ -866,3 +879,4 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | 1.8 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Les éléments publiés avec ZEB-PLT-RN-097 ne sont plus marqués « en cours d'essai ». Approbation du propriétaire nécessaire |
 | 1.9 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Questions sur les demandes d’achat, bons de commande et livraisons (staging seulement). Approbation du propriétaire nécessaire |
 | 1.10 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Ce que ZEB-PLT-RN-100 a publié n'est plus marqué « en cours d'essai ». Approbation du propriétaire nécessaire |
+| 1.11 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Questions sur les rappels, les règles automatiques, les factures et les objets trouvés. Approbation du propriétaire nécessaire |

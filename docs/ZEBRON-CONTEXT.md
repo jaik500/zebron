@@ -728,7 +728,7 @@ Community into a country-first professional network (profiles, communities,
 company pages), then a freelance services marketplace, reviews, payments and
 products: `docs/PROFESSIONAL-NETWORK-PLAN.md`.
 **Zebron Assets & Inventory** (phases 1 and 2 on zebron.org since 23 Dec 2026,
-switched on per organization by Zebron; phase 1b since ZEB-PLT-RN-097; phase 3 since ZEB-PLT-RN-100; phase 4 not built), one paid application: light asset management
+switched on per organization by Zebron; phase 1b since ZEB-PLT-RN-097; phase 3 since ZEB-PLT-RN-100; phase 4 since ZEB-PLT-RN-102), one paid application: light asset management
 with a configuration database (equipment, software, licences, services,
 networks and contracts as CIs, typed relationships, dependency map and
 impact), QR and Code 128 tags with scanning, support tickets linked to CIs,
@@ -736,7 +736,7 @@ a stock ledger shared with POS in the business data home (`tenants/{orgId}`
 in `zebron-pos`), counts on phones, requests, approval rules and purchase
 orders; phases 1, 1b, 2 to 4, and a possible service desk (phase 5):
 `docs/library/02-applications/assets-inventory/ZEB-INV-ARC-001-assets-and-inventory.md`
-(version 0.11; document area `INV`, error IDs `ZINV-…`). Order decided by the owner on
+(document area `INV`, error IDs `ZINV-…`). Order decided by the owner on
 23 December 2026: phase 1, then 2, then 1b, before employee payments.
 Phase 1 in the code: application `assets-inventory`; pages
 `src/app/features/inventory/` (`/partner/org/{org}/inventory`, and `/t/{org}/{tag}`
@@ -777,6 +777,15 @@ the browser, never sent by Zebron), deliveries and suppliers.
 `requests`, `purchaseOrders`, `receipts`, `suppliers/*/prices`, `settings/approvals`.
 Four indexes and short rules in the zebron-pos repository; nothing changed in the main
 database. Limits and release order: ZEB-INV-ARC-001, 15.7.
+Phase 4 (on zebron.org since ZEB-PLT-RN-102): morning reminders, maintenance, automatic
+rules ("when … then …", they only tell people or prepare a draft), book value, dashboard
+figures, supplier invoices compared with orders, saved pictures of the map (baselines)
+and the public "Found this item?" page at `/t/{org}/{tag}` (off until the owner switches
+it on). `src/app/features/inventory/care/`; `functions/src/inventory/`: `care-core`,
+`automation-core`, `invoice-core`, `baseline-core` (pure), `inventory-reminders`,
+`inventory-automation`, `inventory-value`, `inventory-invoices`, `inventory-baselines`,
+`inventory-graph`, `found-item` (public callable `reportFoundItem`). Collections `daily`,
+`supplierInvoices`, `baselines`, `foundReports`, `settings/automation`. See 15.8.
 
 From the security and quality review of 21 November 2026. Fixed that day:
 the membership ID check (cross-organization access), the Coding Lab sandbox,

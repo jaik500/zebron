@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Formation des employés Zebron : Carte des fonctionnalités"
 application: Business operations
 type: Training workbook
-version: 1.12
+version: 1.13
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -108,6 +108,8 @@ le [registre](../../REGISTER.md). Cette carte correspond à la version
 | Stock, transferts, comptages au téléphone | Un seul stock pour magasins et entrepôts ; une vente le baisse ; on compte pendant les ventes | Le personnel voit et compte ; les gestionnaires modifient | **Équipements et inventaire → Stock**, **Comptages** | ✔ | 17 | [Manuel](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.fr.md) §8 à §10 |
 | Carte, ce qui est touché, demandes sur les équipements | Ce qui s’arrête si ceci s’arrête ; **Signaler un problème** ; réparation depuis une demande | Les membres signalent leurs propres équipements ; le personnel voit la carte ; les gestionnaires répondent | Un élément → **Carte**, **Demandes** ; **Mes équipements** | ✔ | 17 | [Manuel](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.fr.md) §11, §12 |
 | Demandes d’achat, approbations, bons de commande, livraisons, fournisseurs | Demander, approuver selon le montant, commander en PDF, recevoir avec étiquettes ; Zebron n’envoie rien aux fournisseurs | Tout le monde demande ; les gestionnaires approuvent, commandent et reçoivent ; les administrateurs règlent les montants | **Équipements et inventaire → Demandes**, **Bons de commande**, **Fournisseurs**, **Règles → Approbations** | ✔ | 17 | [Manuel](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.fr.md) §13 |
+| Rappels, entretien, règles automatiques, valeur comptable | Une liste chaque matin et une notification ; prévenir quand quelque chose tombe en panne ; ce que valent les équipements (pas pour les impôts) | Gestionnaires ; les administrateurs règlent | **Équipements et inventaire → Rappels**, **Valeur comptable**, **Règles → Règles automatiques** | ✔ | 17 | [Manuel](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.fr.md) §14 |
+| Factures du fournisseur, images enregistrées de la carte, « Vous avez trouvé cet objet ? » | Comparer une facture avec la commande et la livraison ; voir ce qui a changé ; page publique pour qui trouve un objet | Gestionnaires ; administrateurs pour accepter et enregistrer une image ; le propriétaire active la page | Un bon de commande ; un élément → **Carte** ; **Objets trouvés** | ✔ | 17 | [Manuel](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.fr.md) §13, §15, §16 |
 | Accès aux applications | Choisir le rôle le plus bas qui peut voir, ouvrir, modifier et supprimer dans Zebron POS et Équipements et inventaire ; plus strict que les rôles, jamais plus large | Propriétaire, administrateurs | **Administration → Accès aux applications** | ✔ | 17 | [Manuel](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.fr.md) §6 |
 | Remboursements et Ajuster le stock à la caisse | Rembourser la marchandise d’un reçu ; corriger le stock avec une raison | Gestionnaires | Caisse : **Journal**, **Produits** | ✔ | 13 | Manuel POS §11, §13 |
 
@@ -144,7 +146,7 @@ les organisations :
 
 | Non disponible | Que dire |
 | --- | --- |
-| Rappels et commandes automatiques dans Équipements et inventaire, envoi des bons aux fournisseurs, factures des fournisseurs | Pas construit. L’organisation télécharge le bon et l’envoie elle-même. |
+| Commande sans personne, envoi des bons aux fournisseurs, paiement des factures, rappels par e-mail ou SMS dans Équipements et inventaire | Pas construit. Une règle peut préparer un brouillon de demande ; une personne le vérifie. L’organisation envoie elle-même le bon. |
 | Abonnements, prix ou paiement par carte pour les organisations | Aucun prix n’est encore fixé. |
 | Paiement, livraison ou protection de l’acheteur au Marché et dans Services | Les personnes se paient en dehors de Zebron. |
 | « Mot de passe oublié » sur la page de connexion | L’assistance envoie un e-mail de réinitialisation ([TM-005](ZEB-OPS-TM-005-technical-support-track.fr.md) §6). |
@@ -169,3 +171,4 @@ les organisations :
 | 1.10 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Les éléments publiés avec ZEB-PLT-RN-097 ne sont plus marqués « en cours d'essai ». Approbation du propriétaire nécessaire |
 | 1.11 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Demandes d’achat, bons de commande, livraisons et fournisseurs : staging seulement. Approbation du propriétaire nécessaire |
 | 1.12 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Ce que ZEB-PLT-RN-100 a publié n'est plus marqué « en cours d'essai ». Approbation du propriétaire nécessaire |
+| 1.13 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Équipements et inventaire, phase 4 (ZEB-PLT-RN-102). Approbation du propriétaire nécessaire |

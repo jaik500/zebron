@@ -3,7 +3,7 @@ id: ZEB-INV-UM-001
 title: "Zebron Assets & Inventory: User manual"
 application: Zebron Assets & Inventory
 type: User manual
-version: 0.8
+version: 0.9
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -216,6 +216,9 @@ If a link makes a loop, Zebron warns you. **Add anyway** only if it is true.
 | **Relationship types** | The words used to link items, in English and French |
 | **Tags and labels** | The first letters of your tags, the currency, the usual paper and what a label shows |
 | **Teams and projects** | Lists you can give equipment to |
+| **Approvals** | Who approves which amount, and how much an invoice may differ (chapter 13) |
+| **Reminders** | Which reminders you want (chapter 14) |
+| **Automatic rules** | What Zebron does by itself (chapter 14) |
 
 ## 8. Stock
 
@@ -491,7 +494,90 @@ different people, except that an owner may take both.
 > (ZINV-REQ-003). Give someone else the Manager role, or record what you buy with
 > **Stock → Receive stock**.
 
-## 14. Questions people ask
+### Supplier invoices (managers)
+
+On the page of an issued order, under **Supplier invoices**, press **Record an
+invoice** and copy it as it is printed: number, date, quantities, prices,
+**Taxes and other costs** and the total. You can add a photo. Zebron compares it
+with the order and with what arrived:
+
+- **Matches:** the goods arrived, the prices are those of the order (or up to 2%
+  higher), and the lines make the total.
+- **Does not match:** the page says what is different. Administrators are told.
+  If goods arrive later, press **Check again**. An administrator can **Accept
+  anyway** and writes why, but not for an invoice they recorded themselves when
+  there is another administrator.
+- **Recorded by mistake** cancels it; its number can then be used again.
+
+The same number from the same supplier is refused, so nobody pays twice. Zebron
+does not pay invoices and is not your accounts. Administrators change the 2% under
+**Rules → Approvals → Accepted price difference**.
+
+## 14. Reminders, automatic rules, book value
+
+### Reminders (managers and above)
+
+Every morning Zebron looks for what needs attention and lists it under
+**Reminders**: low stock, expiry dates, services due, warranties, insurance,
+licences and contracts that end, equipment not given back, receipts not confirmed,
+late deliveries and locations to verify. Managers get **one** notification in Zebron
+for what is new. Nothing is sent by email or SMS. **Work it out again** does it now.
+
+Administrators choose the reminders under **Rules → Reminders**.
+
+### Maintenance
+
+In **Edit**, write **Next service** and **Service every (months)**. When it is done:
+the item → three dots → **Record a service**. The next date is worked out and the
+service goes into the history. A location can have **Verify every (months)** (**Rules
+→ Locations**): you are reminded to scan everything there.
+
+### Automatic rules (administrators)
+
+**Rules → Automatic rules → Add an automatic rule.** Each rule says **When**
+something happens, **Only if** some things are true, **Then** do this:
+
+| Then | What happens |
+| --- | --- |
+| **Tell people in Zebron** | A notification to managers, administrators, owners, named people, or the person responsible for the item |
+| **Tell the people responsible for what needs it** | When a server goes to repair, the person responsible for the e-mail service that runs on it is told |
+| **Prepare a purchase request** | For products below their minimum: one draft for each location, in the name of the person who saved the rule. They check it and send it |
+
+A rule never orders, approves or changes anything, and never sends an email or SMS.
+Two rules exist from the start: when something goes to repair or stops working, the
+people responsible for what needs it are told. To make them useful, open each
+service, licence, internet line and contract, press **Edit** and choose the **Person
+responsible**.
+
+At most 20 rules, and 500 runs a day; above that they stop until the next day and
+administrators are told (ZINV-AUT-002). **What the rules did** shows the last ones.
+
+### Book value (managers and above)
+
+**Book value** adds up what your equipment cost and what it is worth today, by type,
+location and year, with a spreadsheet to download. It goes down in equal parts over
+the useful life. It is a management estimate, **not tax depreciation**. The same
+figures can be put on your dashboards.
+
+## 15. Saved pictures of the map
+
+On an item's **Map**, an administrator can **Save a picture**: what the item needs
+and what needs it, as it is today, for example before a move or a big repair. Later,
+**Compare with today** shows what is new, what is no longer there, what has another
+status, and which links changed. People are not in the picture. It is kept 3 years.
+
+## 16. "Found this item?"
+
+When somebody outside your organization scans one of your tags, they are normally
+asked to sign in. An **owner** can switch on a public page instead: **Found items →
+Show this page to people who scan a tag**. The visitor sees your public name and
+logo and can leave a name, a phone number or email, and a message. They never see
+what the item is, who has it, or whether the tag exists.
+
+Managers are told in Zebron and read the messages under **Found items**. Call the
+person, then press **Mark as done**. Messages are deleted after 2 years.
+
+## 17. Questions people ask
 
 **The barcode does not scan.** Print at 100%, on white labels, and clean the
 printer. The QR code is easier to read, also when it is a little damaged.
@@ -520,16 +606,25 @@ Add the relationships on the items that need it.
 **Does Zebron send the purchase order to the supplier?** No. Download the PDF and
 send it yourself.
 
+**A rule told nobody.** The person must be an active member who may use this
+application. For "the person responsible", choose one in **Edit** on the item.
+
+**No purchase request was prepared for a product.** It needs a cost price and a link
+to the catalogue. Products without a price are named in the reason of the draft.
+
+**Does the found page show my address?** No. Only the name and logo of your public
+company page.
+
 **I issued an order with a wrong price.** Cancel it if nothing has arrived, and
 order again from the request.
 
-## 15. Getting help
+## 18. Getting help
 
 Messages end with an ID, for example (ZINV-TAG-002). Give it, the tag of the
 item and a screenshot to Zebron support: **Support** in the menu, or **Ask for
 help**.
 
-## 16. Related documents
+## 19. Related documents
 
 - ZEB-PLT-UM-001 Organization administrator manual (Employees, Contract & Billing)
 - ZEB-POS-UM-001 Zebron POS manual
@@ -546,3 +641,4 @@ help**.
 | 0.6 | 2026-12-23 | Zebron platform team (written with Claude) | Chapter 13: requests, approvals, purchase orders, deliveries and suppliers (phase 3, being tested, not on zebron.org yet). Later chapters renumbered |
 | 0.7 | 2026-12-23 | Zebron platform team (written with Claude) | §2: limits set by the organization, `ZINV-ACC-005` (being tested). Owner approval needed |
 | 0.8 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-100 released is no longer marked as being tested. Owner approval needed |
+| 0.9 | 2026-12-23 | Zebron platform team (written with Claude) | Supplier invoices (§13); chapters 14 to 16: reminders, maintenance, automatic rules, book value, saved pictures and "Found this item?" (phase 4). Later chapters renumbered. Owner approval needed |

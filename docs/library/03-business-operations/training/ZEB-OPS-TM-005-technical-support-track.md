@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Zebron staff training: Technical support track"
 application: Business operations
 type: Training workbook
-version: 1.10
+version: 1.11
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -343,6 +343,19 @@ with Zebron POS alone):
 | No VAT on the PDF | Zebron does not calculate it. Write it in the conditions |
 | The wrong quantity was received | A delivery is never changed. **Correct the stock** |
 | The delivery was saved twice | Escalate as urgent with the delivery numbers (RC-…) and the order |
+
+**Reminders, automatic rules, invoices, found items**:
+
+| Question | Answer |
+| --- | --- |
+| I got no reminder by email | Reminders are only in Zebron: one notification each morning, and **Reminders** |
+| The rules stopped (ZINV-AUT-002) | More than 500 runs today. They start again tomorrow. An administrator adds conditions to the rule that ran most: **What the rules did** |
+| Nobody was told that the server went to repair | Is the service linked to the server? Has it a **Person responsible** with a Zebron account in the organization? |
+| The rule prepared no purchase request | The product needs a cost price and a link to the catalogue. The person who saved the rule must still be a manager or above |
+| The invoice is refused (ZINV-INV-002) | That number is already recorded for this supplier: open the order named in the message |
+| The invoice does not match | The page says why. Goods still to arrive: **Check again** later. Else an administrator decides |
+| Is the book value right for tax? | No, it is an estimate |
+| Somebody found an item and wrote to Zebron | Do not say whose it is. Ask the finder to scan the tag again, or pass the message to the organization's owner |
 
 ## 12. Scenarios
 
@@ -834,3 +847,4 @@ number of sales, exact message, and "nothing was cleared".
 | 1.8 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-097 released is no longer marked as being tested. Owner approval needed |
 | 1.9 | 2026-12-23 | Zebron platform team (written with Claude) | Questions about requests, orders and deliveries (staging only). Owner approval needed |
 | 1.10 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-100 released is no longer marked as being tested. Owner approval needed |
+| 1.11 | 2026-12-23 | Zebron platform team (written with Claude) | Questions about reminders, automatic rules, invoices and found items. Owner approval needed |

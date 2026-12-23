@@ -3,7 +3,7 @@ id: ZEB-INV-ERR-001
 title: "Zebron Assets & Inventory: Error catalogue"
 application: Zebron Assets & Inventory
 type: Error catalogue
-version: 0.7
+version: 0.8
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -108,6 +108,16 @@ tag of the item, the device and browser, and a screenshot.
 | ZINV-RCV-005 | Too many pieces in one delivery | Low |
 | ZINV-SUP-001 | Something is wrong in the supplier form | Low |
 | ZINV-SUP-002 | The supplier already exists | Low |
+| ZINV-AST-010 | The service could not be recorded | Low |
+| ZINV-AUT-001 | The automatic rule could not be saved | Low |
+| ZINV-AUT-002 | The automatic rules stopped for today | Medium |
+| ZINV-INV-001 | Something is missing on the invoice | Low |
+| ZINV-INV-002 | The invoice is already recorded | Medium |
+| ZINV-INV-003 | The invoice has changed | Low |
+| ZINV-INV-004 | Accepting one's own entry | Low |
+| ZINV-BAS-001 | No name, or the saved picture is gone | Low |
+| ZINV-FND-001 | Something is missing in the message (public page) | Low |
+| ZINV-FND-002 | Too many messages (public page) | Low |
 
 ---
 
@@ -649,6 +659,27 @@ Data: `tenants/{org}/suppliers/{id}`.
 | ZINV-SUP-001 | "Give the supplier a name." or "This email address is not complete." | A field is empty or wrong | Follow the message | None |
 | ZINV-SUP-002 | "There is already a supplier called “…”." | Capitals and accents do not count | Open the existing one | `sortName` |
 
+## ZINV-AUT, ZINV-INV, ZINV-BAS, ZINV-FND and maintenance (phase 4)
+
+Data: `tenants/{org}/settings/automation` (rules, reminders), `daily/automation`
+(today's runs and the last 50), `daily/reminders`, `supplierInvoices`,
+`baselines`, `foundReports`. **Must never happen:** a rule that changes, approves
+or orders something; the public page saying whether a tag exists; an invoice counted
+twice.
+
+| Error ID | Message shown | Cause | What the person can do | Diagnostic (support) |
+| --- | --- | --- | --- | --- |
+| ZINV-AST-010 | "The day of the service cannot be in the future.", "The next service must come after this one." or "This item is no longer in use. …" | Wrong date, or an item out of use | Correct the date | `lastServiceAt`, `nextServiceAt` on the item |
+| ZINV-AUT-001 | "Rule …: choose …" or "Keep at most 20 automatic rules." | A condition or action does not fit the event, or nobody is chosen | Follow the message | Allowed lists: `automation-core.ts` |
+| ZINV-AUT-002 | "The rules ran 500 times today and stopped until tomorrow. …" (also a notification to administrators) | A rule is too wide, or a very large import | Add conditions to the rule. It starts again the next day (Cameroon time) | `runs`, `paused`, `last` in `daily/automation` |
+| ZINV-INV-001 | "Write the number of the invoice.", "… the total …", "… the reason." | A field is empty, or a date in the future | Follow the message | None |
+| ZINV-INV-002 | "Invoice … of this supplier is already recorded (order …)." | The same number was typed before; spaces, capitals and signs do not count | Open that order. If the first entry is wrong: **Recorded by mistake** | Document `{supplier}_{number}` |
+| ZINV-INV-003 | "This invoice has changed. Reload the page." | Somebody accepted or cancelled it a moment earlier | Reload | `status` |
+| ZINV-INV-004 | "You recorded this invoice yourself. Another administrator accepts it." | Two administrators exist | The other one accepts it | `by` |
+| ZINV-BAS-001 | "Give the saved picture a name." or "This saved picture no longer exists. …" | No name, or it was deleted | Follow the message | Kept 3 years (`expireAt`) |
+| ZINV-FND-001 | "Write your name, a phone number or email address, and a message." | A visitor left a field empty | Fill it in | None |
+| ZINV-FND-002 | "Too many messages were sent. …" | 5 an hour from one network, 50 an hour for one organization | Wait an hour | `formSubmissionLimits` (main database) |
+
 ---
 
 ## Related documents
@@ -668,3 +699,4 @@ Data: `tenants/{org}/suppliers/{id}`.
 | 0.5 | 2026-12-23 | Zebron platform team (written with Claude) | Phase 3: `ZINV-REQ`, `ZINV-PO`, `ZINV-RCV` and `ZINV-SUP` (on staging only) |
 | 0.6 | 2026-12-23 | Zebron platform team (written with Claude) | `ZINV-ACC-005` (application access by role, being tested) |
 | 0.7 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-100 released is no longer marked as being tested. Owner approval needed |
+| 0.8 | 2026-12-23 | Zebron platform team (written with Claude) | Phase 4: `ZINV-AUT`, `ZINV-INV`, `ZINV-BAS`, `ZINV-FND` and `ZINV-AST-010` |

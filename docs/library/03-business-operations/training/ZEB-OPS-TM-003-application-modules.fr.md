@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.11
+version: 1.12
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -1097,6 +1097,64 @@ Articles de la deuxième partie : « Training: count stock with your phone (staf
 « Training: run your stock (managers) », « Training: goods from delivery to the till to
 the count ».
 
+### Cinquième partie : rappels, règles automatiques, factures, objets trouvés
+
+**Objectif :** laisser Zebron surveiller les dates, prévenir les bonnes personnes quand
+quelque chose tombe en panne, et contrôler une facture avant de payer. Environ 45
+minutes. Il faut un gestionnaire, deux administrateurs et le propriétaire.
+
+**Démonstration** (Douala Supermarket, sur le site d’essai)
+
+1. Gestionnaire : modifier un véhicule, **Prochain entretien** dans 3 jours, **Entretien
+   tous les** 6 mois. **Rappels → Recalculer**. Puis l’élément → trois points →
+   **Enregistrer un entretien**. Lire la nouvelle date.
+2. Gestionnaire : modifier un service (messagerie) et choisir un **Responsable**. Le
+   relier : *fonctionne sur* le serveur.
+3. Envoyer le serveur en réparation. Ouvrir les notifications du responsable.
+4. Administrateur : **Règles → Règles automatiques**. Ajouter : quand **Une demande
+   d’achat est envoyée**, seulement si **Montant est supérieur à** 500 000, prévenir les
+   **Propriétaires**. Envoyer une telle demande. Lire **Ce que les règles ont fait**.
+5. Sur un bon reçu : **Enregistrer une facture** juste (**Correspond**), puis une autre
+   avec un prix plus élevé (**Ne correspond pas**). L’autre administrateur : **Accepter
+   quand même**.
+6. Sur la **Carte** du serveur : **Enregistrer une image**, terminer un lien, **Comparer
+   avec aujourd’hui**.
+7. Propriétaire : **Objets trouvés**, activer la page. Ouvrir l’adresse d’une étiquette
+   dans une fenêtre privée et envoyer un message. Gestionnaire : **Marquer comme fait**.
+8. **Valeur comptable** : lire à voix haute la phrase sur les impôts. Télécharger le
+   tableur.
+
+**Exercice (site d’essai)**
+
+1. Faire une règle qui prépare une demande d’achat quand un produit est bas. Que
+   fait-elle pour un produit sans prix d’achat ?
+2. Enregistrer deux fois le même numéro de facture. Noter le code d’erreur.
+3. Désactiver la page publique et ouvrir l’adresse de l’étiquette. Que voit le visiteur ?
+
+**Contrôle**
+
+1. « Une règle peut-elle commander toute seule ? »
+2. « Pourquoi personne n’a reçu d’e-mail pour l’assurance ? »
+3. Les règles se sont arrêtées à midi avec ZINV-AUT-002. Que dites-vous ?
+4. « Zebron paie-t-il la facture ? »
+5. « Puis-je donner la valeur comptable aux impôts ? »
+
+**Réponses**
+
+1. Non. Elle prépare un brouillon ; une personne le vérifie et l’envoie, une autre
+   l’approuve.
+2. Les rappels sont seulement dans Zebron.
+3. Une règle est trop large : plus de 500 exécutions. Elles reprennent demain ; un
+   administrateur ajoute des conditions.
+4. Non. Zebron dit seulement si la facture va avec la commande et ce qui est arrivé.
+5. Non. C’est une estimation de gestion ; leur comptable décide.
+
+Articles pour cette partie : « Reminders, maintenance and book value », « Automatic
+rules in Assets & Inventory », « Supplier invoices: compare before you pay », « Saved
+pictures of the map », « Found this item? A public page for your tags », « Training:
+reminders and invoices (managers) », « Training: automatic rules and the found page
+(administrators) ».
+
 **En savoir plus :** [le manuel](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.fr.md),
 [catalogue des erreurs](../../02-applications/assets-inventory/ZEB-INV-ERR-001-error-catalogue.md).
 Articles : « Assets and inventory: your equipment in one register », « QR tags and
@@ -1121,3 +1179,4 @@ scanning for equipment », « Giving equipment to people and getting it back ».
 | 1.9 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : comptes des caissiers. Les avis sur les cours (module 6) et la troisième partie du module 17 sont sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.10 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Module 17, quatrième partie (demandes, approbations, bons de commande, livraisons, fournisseurs) : staging seulement. Approbation du propriétaire nécessaire |
 | 1.11 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Ce que ZEB-PLT-RN-100 a publié n'est plus marqué « en cours d'essai ». Approbation du propriétaire nécessaire |
+| 1.12 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Module 17, cinquième partie : rappels, règles automatiques, factures, objets trouvés. Approbation du propriétaire nécessaire |

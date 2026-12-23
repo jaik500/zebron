@@ -3,7 +3,7 @@ id: ZEB-INV-UM-001
 title: "Zebron Équipements et inventaire : Manuel d'utilisation"
 application: Zebron Assets & Inventory
 type: User manual
-version: 0.8
+version: 0.9
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -231,6 +231,9 @@ les relations terminées** montre les anciennes.
 | **Types de relations** | Les mots qui relient les éléments, en anglais et en français |
 | **Étiquettes** | Les premières lettres de vos étiquettes, la devise, le papier habituel et ce que montre une étiquette |
 | **Équipes et projets** | Des listes à qui remettre des équipements |
+| **Approbations** | Qui approuve quel montant, et l'écart accepté sur une facture (chapitre 13) |
+| **Rappels** | Les rappels que vous voulez (chapitre 14) |
+| **Règles automatiques** | Ce que Zebron fait tout seul (chapitre 14) |
 
 ## 8. Stock
 
@@ -535,7 +538,98 @@ personnes différentes ; seul un propriétaire peut faire les deux.
 > de demande vous-même (ZINV-REQ-003). Donnez le rôle Gestionnaire à quelqu'un, ou
 > enregistrez vos achats avec **Stock → Réceptionner du stock**.
 
-## 14. Questions fréquentes
+### Factures du fournisseur (gestionnaires)
+
+Sur la page d'un bon de commande émis, sous **Factures du fournisseur**, appuyez sur
+**Enregistrer une facture** et recopiez-la telle qu'elle est imprimée : numéro, date,
+quantités, prix, **Taxes et autres frais** et total. Vous pouvez ajouter une photo.
+Zebron la compare avec la commande et avec ce qui est arrivé :
+
+- **Correspond :** les marchandises sont arrivées, les prix sont ceux de la commande
+  (ou jusqu'à 2 % de plus) et les lignes font le total.
+- **Ne correspond pas :** la page dit ce qui est différent. Les administrateurs sont
+  prévenus. Si le reste arrive plus tard, appuyez sur **Vérifier à nouveau**. Un
+  administrateur peut **Accepter quand même** en écrivant pourquoi, mais pas pour une
+  facture qu'il a enregistrée lui-même s'il y a un autre administrateur.
+- **Enregistrée par erreur** l'annule ; son numéro peut alors resservir.
+
+Le même numéro du même fournisseur est refusé : personne ne paie deux fois. Zebron ne
+paie pas les factures et ne remplace pas votre comptabilité. Les administrateurs
+changent les 2 % sous **Règles → Approbations → Écart de prix accepté**.
+
+## 14. Rappels, règles automatiques, valeur comptable
+
+### Rappels (gestionnaires et au-dessus)
+
+Chaque matin, Zebron cherche ce qui demande votre attention et le montre sous
+**Rappels** : stock bas, dates de péremption, entretiens à faire, garanties,
+assurances, licences et contrats qui se terminent, équipements non rendus, réceptions
+non confirmées, livraisons en retard et lieux à vérifier. Les gestionnaires reçoivent
+**une seule** notification dans Zebron pour ce qui est nouveau. Rien n'est envoyé par
+e-mail ni par SMS. **Recalculer** le fait tout de suite.
+
+Les administrateurs choisissent les rappels sous **Règles → Rappels**.
+
+### Entretien
+
+Dans **Modifier**, écrivez **Prochain entretien** et **Entretien tous les (mois)**.
+Quand il est fait : l'élément → trois points → **Enregistrer un entretien**. La date
+suivante est calculée et l'entretien entre dans l'historique. Un lieu peut avoir
+**Vérifier tous les (mois)** (**Règles → Lieux**) : Zebron vous rappelle d'y tout
+scanner.
+
+### Règles automatiques (administrateurs)
+
+**Règles → Règles automatiques → Ajouter une règle automatique.** Chaque règle dit
+**Quand** quelque chose arrive, **Seulement si** certaines choses sont vraies,
+**Alors** faire ceci :
+
+| Alors | Ce qui se passe |
+| --- | --- |
+| **Prévenir des personnes dans Zebron** | Une notification aux gestionnaires, administrateurs, propriétaires, à des personnes nommées, ou au responsable de l'élément |
+| **Prévenir les responsables de ce qui en a besoin** | Quand un serveur part en réparation, le responsable de la messagerie qui tourne dessus est prévenu |
+| **Préparer une demande d'achat** | Pour les produits sous leur minimum : un brouillon par lieu, au nom de la personne qui a enregistré la règle. Elle le vérifie et l'envoie |
+
+Une règle ne commande rien, n'approuve rien, ne modifie rien et n'envoie ni e-mail ni
+SMS. Deux règles existent dès le départ : quand quelque chose part en réparation ou ne
+fonctionne plus, les responsables de ce qui en a besoin sont prévenus. Pour qu'elles
+servent, ouvrez chaque service, licence, ligne internet et contrat, appuyez sur
+**Modifier** et choisissez le **Responsable**.
+
+Au plus 20 règles, et 500 exécutions par jour ; au-delà elles s'arrêtent jusqu'au
+lendemain et les administrateurs sont prévenus (ZINV-AUT-002). **Ce que les règles ont
+fait** montre les dernières.
+
+### Valeur comptable (gestionnaires et au-dessus)
+
+**Valeur comptable** additionne ce que vos équipements ont coûté et ce qu'ils valent
+aujourd'hui, par type, lieu et année, avec un tableur à télécharger. Elle baisse en
+parts égales pendant la durée d'utilisation. C'est une estimation de gestion, **pas un
+amortissement fiscal**. Les mêmes chiffres peuvent aller sur vos tableaux de bord.
+
+## 15. Images enregistrées de la carte
+
+Sur la **Carte** d'un élément, un administrateur peut **Enregistrer une image** : ce
+dont l'élément a besoin et ce qui a besoin de lui, tel que c'est aujourd'hui, par
+exemple avant un déménagement ou une grosse réparation. Plus tard, **Comparer avec
+aujourd'hui** montre ce qui est nouveau, ce qui n'y est plus, ce qui a changé de
+statut, et les liens qui ont changé. Les personnes n'y figurent pas. Elle est gardée
+3 ans.
+
+## 16. « Vous avez trouvé cet objet ? »
+
+Quand une personne extérieure scanne une de vos étiquettes, on lui demande normalement
+de se connecter. Un **propriétaire** peut activer une page publique à la place :
+**Objets trouvés → Montrer cette page aux personnes qui scannent une étiquette**. Le
+visiteur voit votre nom public et votre logo et peut laisser un nom, un téléphone ou un
+e-mail, et un message. Il ne voit jamais ce qu'est l'élément, qui l'a, ni si
+l'étiquette existe.
+
+Les gestionnaires sont prévenus dans Zebron et lisent les messages sous **Objets
+trouvés**. Appelez la personne, puis appuyez sur **Marquer comme fait**. Les messages
+sont supprimés après 2 ans.
+
+## 17. Questions fréquentes
 
 **Le code-barres ne se lit pas.** Imprimez à 100 %, sur des étiquettes
 blanches, et nettoyez l'imprimante. Le code QR se lit plus facilement, même un
@@ -567,16 +661,27 @@ l'élément. Ajoutez les relations sur les éléments qui en ont besoin.
 **Zebron envoie-t-il le bon de commande au fournisseur ?** Non. Téléchargez le PDF
 et envoyez-le vous-même.
 
+**Une règle n'a prévenu personne.** La personne doit être un membre actif qui peut
+utiliser cette application. Pour « le responsable », choisissez-le dans **Modifier**
+sur l'élément.
+
+**Aucune demande d'achat n'a été préparée pour un produit.** Il lui faut un prix
+d'achat et un lien avec le catalogue. Les produits sans prix sont cités dans le motif du
+brouillon.
+
+**La page publique montre-t-elle mon adresse ?** Non. Seulement le nom et le logo de
+votre page d'entreprise.
+
 **J'ai émis un bon avec un mauvais prix.** Annulez-le si rien n'est arrivé, et
 commandez de nouveau depuis la demande.
 
-## 15. Obtenir de l'aide
+## 18. Obtenir de l'aide
 
 Les messages finissent par un identifiant, par exemple (ZINV-TAG-002). Donnez-le
 au support Zebron avec l'étiquette de l'élément et une capture d'écran :
 **Assistance** dans le menu, ou **Demander de l'aide**.
 
-## 16. Documents liés
+## 19. Documents liés
 
 - ZEB-PLT-UM-001 Manuel de l'administrateur d'organisation (Employés, Contrat et facturation)
 - ZEB-POS-UM-001 Manuel de Zebron POS
@@ -593,3 +698,4 @@ au support Zebron avec l'étiquette de l'élément et une capture d'écran :
 | 0.6 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 13 : demandes, approbations, bons de commande, livraisons et fournisseurs (phase 3, en cours d'essai, pas encore sur zebron.org). Chapitres suivants renumérotés |
 | 0.7 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §2 : limites fixées par l'organisation, `ZINV-ACC-005` (en cours d'essai). Approbation du propriétaire nécessaire |
 | 0.8 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Ce que ZEB-PLT-RN-100 a publié n'est plus marqué « en cours d'essai ». Approbation du propriétaire nécessaire |
+| 0.9 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Factures du fournisseur (§13) ; chapitres 14 à 16 : rappels, entretien, règles automatiques, valeur comptable, images enregistrées et « Vous avez trouvé cet objet ? » (phase 4). Chapitres suivants renumérotés. Approbation du propriétaire nécessaire |

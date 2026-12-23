@@ -3,7 +3,7 @@ id: ZEB-INV-ARC-001
 title: "Zebron Assets & Inventory (design)"
 application: Zebron Assets & Inventory
 type: Architecture
-version: 0.12
+version: 0.13
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -20,8 +20,8 @@ language: en
 **Draft for the owner's approval.** Phase 1 is on zebron.org since
 23 December 2026 (ZEB-PLT-RN-095), phase 2 since ZEB-PLT-RN-096, switched on
 per organization. Phase 1b is there since ZEB-PLT-RN-097.
-Phase 3 is there since ZEB-PLT-RN-100. Phase 4 is not built. Where the built
-phases differ from the text below, sections 15.4 to 15.7 are right.
+Phase 3 is there since ZEB-PLT-RN-100, phase 4 since ZEB-PLT-RN-102. Where the
+built phases differ from the text below, sections 15.4 to 15.8 are right.
 
 This document turns the ideas and the screen mockup the owner approved on
 22 December 2026, and the owner's additions of the same day, into a
@@ -1368,6 +1368,33 @@ The pages now on production keep working after steps 1 and 2. The POS website
 does not change. No data migration: the default approval rules apply until an
 administrator saves others.
 
+### 15.8 Phase 4 as built (on zebron.org since 23 December 2026, ZEB-PLT-RN-102)
+
+| Subject | As built |
+| --- | --- |
+| Daily job | `refreshInventorySummaries` (06:00 Douala), one organization after the other: summaries, then reminders, rules and figures. Reads only what is due. Lists are single documents in `daily` (`reminders`, `figures`, `automation`), one read for a page |
+| Reminders | Stages per line (30, 7 days before, on the day, depending on the kind), so a line is told once per stage. One notification a morning for each manager. Every kind can be switched off (**Rules → Reminders**) |
+| Maintenance | `nextServiceAt` and `serviceEveryMonths` on equipment; op `recordService` moves the date. Locations have `verifyEveryMonths`; finishing a verification moves it |
+| Book value | Worked out when shown (op `valueReport`), straight line per month; nothing is stored but the day's totals for dashboards. Always with "management estimate, not tax depreciation" |
+| Dashboards | Sources `inventory-…` on the shared engine, template **Assets and stock**, from `daily/figures`: one read |
+| Automatic rules (12) | `settings/automation.rules`: at most 20, with 5 conditions and 5 actions; 500 runs a day for an organization, then paused (`ZINV-AUT-002`). Evaluated after the action that caused the event, in the same function run, and in the daily job. Rules are kept 60 seconds in memory |
+| Actions of a rule | Tell people; tell the people responsible for what needs the item (impact search on the server, 5 steps, 300 items); prepare a **draft** purchase request for what is low. A rule never changes an item |
+| Not built from 12.1 | `set_status`, `draft_po`, `issue_po`, `require_step`, `add_to_cycle_count`: ordering without a person is left out on purpose |
+| Default rules | Item goes to repair, or stops working, and something needs it: the people responsible are told |
+| Person responsible | `owner` {employeeId, name, userId} on services, networks, software, licences and contracts; removed with the employee record |
+| Supplier invoices | `supplierInvoices/{supplier}_{number}`, unique. Quantity exact against what arrived and was not invoiced (`invoiced` on the order's lines); price and total within `settings/approvals.tolerance` (2% at first). Recorded by managers; one that does not match is accepted by another administrator, with a reason. No payment, no accounts |
+| Baselines | "Saved pictures" under an item's map: `baselines`, items and locations only (no people), 5 steps in each direction, 300 items, 600 links, 3 years (`expireAt`). Administrators save and delete, managers compare |
+| Found page (decision 16) | `/t/{org}/{tag}` for visitors without an account, once the **owner** switches it on (`settings/inventory.foundPage`). Callable `reportFoundItem`: public name and logo; never says whether the tag exists; 5 messages an hour from one network, 50 for one organization; `foundReports` kept 2 years |
+| Notifications | In Zebron only. No email, no SMS |
+| Functions | New: `reportFoundItem`. Updated: `inventoryAction`, `refreshInventorySummaries`, `employeeAction`, `employeeRetentionCleanup` |
+| Rules and indexes | `zebron-pos` only: `daily`, `supplierInvoices`, `baselines`, `foundReports` and `settings/automation` read by managers, written by nobody. Four indexes, two TTL policies (`expireAt`) |
+
+**To add to the deletion and export of an organization's inventory (not built):**
+`daily`, `supplierInvoices`, `baselines`, `foundReports`, `settings/automation`.
+
+**Release order:** rules and indexes of `zebron-pos` (wait for the indexes); the
+functions above; the platform's web application. No data migration.
+
 ## 16. Decisions for the owner
 
 1. **Stock ledger shared with POS.** A: one ledger in the business data home
@@ -1475,6 +1502,9 @@ with phase 1). Messages people can meet show the ID.
 | `SUP` | Suppliers | `-001` something wrong in the form; `-002` name already used |
 | `AUT` | Automation | `-001` rule refused (action not allowed); `-002` daily limit reached, rules paused |
 | `SYNC` | Offline sending | `-001` could not send saved lines; they stay on this phone |
+| `INV` | Supplier invoices | `-002` already recorded; `-004` accepting one's own entry |
+| `BAS` | Saved pictures | `-001` no name, or gone |
+| `FND` | Found page | `-001` something missing; `-002` too many messages |
 | `ACC` | Access | `-001` Assets & Inventory is not switched on for this organization |
 
 ## 19. Roles and responsibilities
@@ -1510,3 +1540,4 @@ with phase 1). Messages people can meet show the ID.
 | 0.10 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-097 released is no longer marked as being tested. Owner approval needed |
 | 0.11 | 2026-12-23 | Zebron platform team (written with Claude) | Phase 3 built, on staging only: section 15.7 records where it differs from sections 5.3 and 10.6, and the release order; error area `SUP`; decision 18 |
 | 0.12 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-100 released is no longer marked as being tested. Owner approval needed |
+| 0.13 | 2026-12-23 | Zebron platform team (written with Claude) | Phase 4 built and released: section 15.8 records where it differs from sections 5, 7.5, 7.7, 8.7 and 12; error areas `INV`, `BAS`, `FND`. Owner approval needed |

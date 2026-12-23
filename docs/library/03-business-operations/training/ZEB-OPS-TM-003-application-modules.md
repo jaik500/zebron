@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.11
+version: 1.12
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -1006,6 +1006,60 @@ orders, deliveries and suppliers", "Training: ask for something to be bought",
 "Training: approve, order and receive (managers)", "Training: set who approves which
 amount (administrators)", "Training: a purchase from the request to the shelf".
 
+### Fifth part: reminders, automatic rules, invoices, found items
+
+**Goal:** let Zebron watch the dates, tell the right people when something breaks, and
+check an invoice before it is paid. About 45 minutes. You need a manager, two
+administrators and the owner.
+
+**Demonstrate** (Douala Supermarket, on staging)
+
+1. As manager: edit a vehicle, **Next service** in 3 days, **Service every** 6 months.
+   **Reminders → Work it out again**. Then the item → three dots → **Record a
+   service**. Read the new date.
+2. As manager: edit a service (e-mail) and choose a **Person responsible**. Link it:
+   *runs on* the server.
+3. Send the server to repair. Open the notifications of the person responsible.
+4. As administrator: **Rules → Automatic rules**. Add: when **A purchase request is
+   sent**, only if **Amount is above** 500,000, tell **Owners**. Send such a request.
+   Read **What the rules did**.
+5. On a received order: **Record an invoice** with the right numbers (**Matches**), then
+   another with a higher price (**Does not match**). As the other administrator: **Accept
+   anyway**.
+6. On the server's **Map**: **Save a picture**, end a link, **Compare with today**.
+7. As owner: **Found items**, switch the page on. Open a tag's address in a private
+   window and send a message. As manager: **Mark as done**.
+8. **Book value**: read the sentence about taxes aloud. Download the spreadsheet.
+
+**Exercise (staging)**
+
+1. Make a rule that prepares a purchase request when a product is low. What does it do
+   for a product without a cost price?
+2. Record the same invoice number twice. Note the error ID.
+3. Switch the found page off again and open the tag's address. What does the visitor see?
+
+**Check**
+
+1. "Can a rule order goods by itself?"
+2. "Why did nobody get an email about the insurance?"
+3. The rules stopped at midday with ZINV-AUT-002. What do you say?
+4. "Does Zebron pay the invoice?"
+5. "Can I give the book value to the tax office?"
+
+**Answers**
+
+1. No. It prepares a draft; a person checks it, sends it, and another approves it.
+2. Reminders are only in Zebron.
+3. A rule is too wide: more than 500 runs. They start again tomorrow; an administrator
+   adds conditions.
+4. No. It only says whether the invoice fits the order and what arrived.
+5. No. It is a management estimate; their accountant decides.
+
+Articles for this part: "Reminders, maintenance and book value", "Automatic rules in
+Assets & Inventory", "Supplier invoices: compare before you pay", "Saved pictures of the
+map", "Found this item? A public page for your tags", "Training: reminders and invoices
+(managers)", "Training: automatic rules and the found page (administrators)".
+
 Articles for customers: "The map, and what is affected when something stops",
 "Report a problem with equipment, and repair it from the ticket", "Training: report a
 broken laptop or phone", "Training: read the map of your equipment (staff)", "Training:
@@ -1040,3 +1094,4 @@ scanning for equipment", "Giving equipment to people and getting it back".
 | 1.9 | 2026-12-23 | Zebron platform team (written with Claude) | Module 13: accounts for cashiers. Module 6 course reviews and Module 17 third part are on zebron.org. Owner approval needed |
 | 1.10 | 2026-12-23 | Zebron platform team (written with Claude) | Module 17, fourth part (requests, approvals, orders, deliveries, suppliers): staging only. Owner approval needed |
 | 1.11 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-100 released is no longer marked as being tested. Owner approval needed |
+| 1.12 | 2026-12-23 | Zebron platform team (written with Claude) | Module 17, fifth part: reminders, automatic rules, invoices, found items. Owner approval needed |
