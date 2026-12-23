@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.30
+version: 1.31
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -162,7 +162,8 @@ a stopped provisioning. Full procedure: ZEB-OPS-SOP-001.
 **Organizations** (**Admin → Organizations**)
 
 On a phone, **Create organization** and **View** (List, Cards, Split) are in
-the **⋮** menu at the right of the teal bar. An organization's color and logo
+the **⋮** menu at the right of the teal bar, and the search icon beside it
+opens the search (press it again to hide and clear it). An organization's color and logo
 are under **View/Edit → Appearance**.
 
 - **Suspend** a whole organization (non-payment, serious breach): give a
@@ -706,4 +707,5 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.27 | 2026-12-23 | Zebron platform team (written with Claude) | §15 Management dashboard: period and country dropdowns, custom dates, Compare periods, records behind a number. Owner approval needed |
 | 1.28 | 2026-12-23 | Zebron platform team (written with Claude) | Employees shortcuts: Admin → Jobs & employees, and on each organization. Owner approval needed |
 | 1.29 | 2026-12-23 | Zebron platform team (written with Claude) | Organizations page on phones: ⋮ menu for Create organization and View; Appearance moved into View/Edit. Owner approval needed |
-| 1.30 | 2026-12-23 | Zebron platform team (written with Claude) | §10: course reviews (queue, reports, replies, private feedback); Delete user removes the person's reviews. Owner approval needed |
+| 1.30 | 2026-12-23 | Zebron platform team (written with Claude) | Organizations page on phones: search icon in the header. Owner approval needed |
+| 1.31 | 2026-12-23 | Zebron platform team (written with Claude) | §10: course reviews (queue, reports, replies, private feedback); Delete user removes the person's reviews. Owner approval needed |

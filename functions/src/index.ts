@@ -2834,6 +2834,7 @@ export { submitJobApplication } from "./job-applications";
 export { jobApplicationAction } from "./job-application-review";
 export { employeeAction } from "./employees";
 export { employeeRetentionCleanup } from "./employees-retention";
+export { inventoryAction } from "./inventory/inventory-action";
 export { notifyGoogleOfJobChange } from "./job-indexing";
 export { aiAssist, draftTopicContent } from "./ai-engine";
 export { createDocumentQuiz, gradeDocumentQuiz, cleanUpDocumentQuizzes } from "./document-quiz";
@@ -2907,6 +2908,7 @@ export {
 export { getUsageOverview, measureStorageUsage, saveUsageSettings } from "./usage-meter";
 
 export {
+  syncInventoryTenantOnEntitlementWrite,
   syncPosTenantOnEntitlementWrite,
   syncPosTenantOnOrganizationWrite,
 } from "./pos-tenants";

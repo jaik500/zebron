@@ -8,7 +8,8 @@ import {
 export const POS_ORGANIZATION_STATUSES = new Set(["active", "onboarding"]);
 
 /**
- * Whether an organization may use Zebron POS.
+ * Whether an organization may use Zebron POS (or, with its entitlement and
+ * no deletion record, Assets & Inventory).
  *
  * @param {Record<string, unknown> | undefined} organization Organization data.
  * @param {Record<string, unknown> | undefined} entitlement The pos
