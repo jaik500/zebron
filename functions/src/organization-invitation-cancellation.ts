@@ -12,6 +12,8 @@ import type {
   CallableRequest,
 } from "firebase-functions/v2/https";
 
+import {canHandleInvitation} from "./organization-invitation-roles";
+
 /**
  * Represents an organization invitation.
  */
@@ -204,12 +206,14 @@ async function getOrganizationMembership(
  * @param request Firebase callable request.
  * @param userId Authenticated user ID.
  * @param organizationId Organization ID.
+ * @param invitationRole Role the invitation gives.
  * @return True when the caller is authorized.
  */
 async function canCancelInvitation(
   request: CallableRequest,
   userId: string,
   organizationId: string,
+  invitationRole: string | undefined,
 ): Promise<boolean> {
   if (isPlatformAdmin(request)) {
     return true;
@@ -229,8 +233,12 @@ async function canCancelInvitation(
     return false;
   }
 
+  // Same rule as inviting: only roles below their own.
   return ALLOWED_CANCELLER_ROLES.has(
     membership.role ?? "",
+  ) && canHandleInvitation(
+    membership.role,
+    invitationRole,
   );
 }
 
@@ -385,6 +393,7 @@ export const cancelOrganizationInvitation =
           request,
           userId,
           invitation.organizationId,
+          invitation.role,
         );
 
       /*

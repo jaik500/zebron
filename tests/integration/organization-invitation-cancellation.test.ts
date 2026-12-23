@@ -838,6 +838,25 @@ describe(
       "state transition",
       () => {
         it(
+          "does not let a manager cancel an administrator's invitation",
+          async () => {
+            await seedOrganization();
+
+            await seedMembership({
+              role: "org_manager",
+            });
+
+            await seedInvitation({
+              role: "org_admin",
+            });
+
+            await expect(
+              invokeCancellation(),
+            ).rejects.toMatchObject({ code: "permission-denied" });
+          },
+        );
+
+        it(
           "cannot cancel the same invitation twice",
           async () => {
             await seedOrganization();

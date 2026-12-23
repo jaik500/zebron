@@ -30,6 +30,7 @@ import { firebaseFunctions } from '../../../../core/services/firebase-config';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
+import { SentInvitationsComponent } from '../../invitations/sent-invitations.component';
 import { AnnouncementManagerComponent } from '../../announcements/announcement-manager.component';
 import { OrganizationAuditLogComponent } from '../../audit/organization-audit-log.component';
 import { OrganizationDataExportComponent } from '../../data-export/organization-data-export.component';
@@ -106,7 +107,7 @@ interface PageSearchItem {
   selector: 'app-organization-management',
   standalone: true,
   imports: [
-    TranslatePipe,RouterLink, FormsModule, MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule, MatSelectModule, AnnouncementManagerComponent, OrganizationAuditLogComponent, OrganizationDataExportComponent],
+    TranslatePipe,RouterLink, FormsModule, MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule, MatSelectModule, AnnouncementManagerComponent, OrganizationAuditLogComponent, OrganizationDataExportComponent, SentInvitationsComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <main class="min-h-screen bg-gray-50 pt-16" [style]="accentStyle()">
@@ -639,7 +640,7 @@ interface PageSearchItem {
                   <div class="mb-5 flex justify-end">
                     <button mat-flat-button class="!bg-[color:var(--zb-accent,#007979)] !text-white" type="button" (click)="toggleInviteForm()">
                       <mat-icon>{{ inviteFormVisible() ? 'close' : 'person_add' }}</mat-icon>
-                      {{ inviteFormVisible() ? ('Cancel invitation' | t) : ('Invite member' | t) }}
+                      {{ inviteFormVisible() ? ('Close' | t) : ('Invite member' | t) }}
                     </button>
                   </div>
                 }
@@ -765,6 +766,10 @@ interface PageSearchItem {
                     </div>
                   </form>
                 </section>
+              }
+
+              @if (canManageMembers() && organizationStore.selectedOrganizationId(); as invitationsOrganizationId) {
+                <app-sent-invitations [organizationId]="invitationsOrganizationId" [organizationName]="organizationStore.selectedOrganization()?.name ?? ''" [version]="invitationsVersion()" />
               }
 
               <!-- MEMBERSHIP SUMMARY -->
@@ -1402,7 +1407,7 @@ export class OrganizationManagementComponent implements OnInit {
     }
     section('access', 'Staff & Access Management', 'Manage roles, invitations, and organization access.', 'admin_panel_settings', 'staff access roles managers administrators owners permissions', { scroll: 'organization-access-control', expand: 'access' });
     if (this.canManageMembers()) {
-      section('invite', 'Invite member', 'Send an invitation by email (and share it on WhatsApp).', 'person_add', 'invite invitation add member staff whatsapp', { scroll: 'organization-access-control', expand: 'access', invite: true });
+      section('invite', 'Invite member', 'Send an invitation by email (and share it on WhatsApp).', 'person_add', 'invite invitation add member staff whatsapp resend cancel expired sent', { scroll: 'organization-access-control', expand: 'access', invite: true });
     }
     section('members', 'Organization Members', 'Browse regular members and open their learning dashboard.', 'groups', 'members learners students directory learning', { scroll: 'organization-members-directory', expand: 'members' });
     if (this.canViewAudit()) {
@@ -1472,6 +1477,8 @@ export class OrganizationManagementComponent implements OnInit {
     // After the section has opened.
     setTimeout(() => document.getElementById(target.scroll ?? '')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
   }
+  /** Goes up after each invitation sent, so the list below the form reads again. */
+  protected readonly invitationsVersion = signal(0);
   protected readonly sendingInvitation = signal(false);
   protected readonly invitationError = signal('');
   protected readonly invitationSuccess = signal('');
@@ -2023,6 +2030,7 @@ export class OrganizationManagementComponent implements OnInit {
 
       this.inviteEmail = '';
       this.inviteRole = 'org_member';
+      this.invitationsVersion.update((version) => version + 1);
     } catch (error: unknown) {
       console.error('Failed to create organization invitation.', error);
 

@@ -7,6 +7,7 @@ import {
 import {
   createOrganizationInvitationOutboxData,
 } from "./organization-email-outbox";
+import {canHandleInvitation} from "./organization-invitation-roles";
 
 const RESEND_EXPIRATION_DAYS = 7;
 const RESEND_COOLDOWN_MS = 60 * 1000;
@@ -372,6 +373,14 @@ export const resendOrganizationInvitation = onCall(
             INVITER_ROLES.has(
               membership.role,
             );
+
+          // Same rule as inviting: only roles below their own.
+          if (authorized && !canHandleInvitation(membership.role, role)) {
+            throw new HttpsError(
+              "permission-denied",
+              "You can only resend invitations to roles below your own.",
+            );
+          }
         }
 
         if (!authorized) {

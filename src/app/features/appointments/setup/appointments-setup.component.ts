@@ -16,6 +16,7 @@ import { I18nService } from '../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { bookingErrorMessage } from '../booking/booking.service';
 import {
+  AppointmentOrganization,
   AppointmentService,
   AppointmentSettings,
   AppointmentSetupService,
@@ -482,7 +483,7 @@ export class AppointmentsSetupComponent {
   private async load(): Promise<void> {
     try {
       const result = await this.setup.load(this.organizationId);
-      this.apply(result.settings, result.staff, result.services);
+      this.apply(result.settings, result.staff, result.services, result.organization);
       this.slugTouched = !!result.settings?.slug;
     } catch (error) {
       this.loadError.set(bookingErrorMessage(error));
@@ -491,8 +492,8 @@ export class AppointmentsSetupComponent {
     }
   }
 
-  private apply(settings: AppointmentSettings | null, staff: AppointmentStaff[], services: AppointmentService[]): void {
-    this.settings.set(settings ? { ...defaultSettings(), ...settings } : defaultSettings());
+  private apply(settings: AppointmentSettings | null, staff: AppointmentStaff[], services: AppointmentService[], organization?: AppointmentOrganization): void {
+    this.settings.set(settings ? { ...defaultSettings(), ...settings } : defaultSettings(organization));
     this.savedSlug.set(settings?.slug ?? '');
     this.staff.set(staff.map((member) => ({ ...member, email: member.email ?? '', hours: this.copyHours(member.hours) })));
     // Services saved before locations and questions existed get the defaults.

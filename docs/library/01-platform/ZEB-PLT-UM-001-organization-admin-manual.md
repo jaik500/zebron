@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.11
+version: 1.15
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -140,6 +140,16 @@ press Enter.
    your own**.
 4. Send. The person gets an email with a link.
 
+An invitation ends after 7 days. **Sent invitations**, in the same section, lists
+those waiting for an answer and those that expired in the last 60 days:
+
+- **Send again** sends the email again and gives 7 more days (once a minute at
+  most).
+- The green WhatsApp icon shares the same link.
+- **Cancel invitation** makes the link stop working.
+
+You see these buttons only for roles below your own.
+
 **What the invited person does:** open the link, **Sign in** with the invited
 email (or **Create Account** first), choose **Accept Invitation**, then **Go to
 Partner Portal**.
@@ -149,7 +159,7 @@ Partner Portal**.
 > - "The signed-in account does not match the email address…": sign out and
 >   sign in with the invited address (**Use Another Account**).
 > - "This invitation is no longer available": it expired or was cancelled.
->   Send a new one.
+>   For an expired one, use **Send again**.
 > - "This invitation has already been accepted": the person is already a
 >   member.
 
@@ -527,3 +537,4 @@ reason on that page; contact Zebron.
 | 1.9 | 2026-12-22 | Zebron platform team (written with Claude) | §7: employee documents (pay and ID for owners and administrators only), onboarding checklists and template, My employment, automatic deletion after 5 years. Owner approval needed |
 | 1.10 | 2026-12-23 | Zebron platform team (written with Claude) | §7: offer letters (written by owners and administrators, sent by you, Mark as sent, used by Create employee). Owner approval needed |
 | 1.11 | 2026-12-23 | Zebron platform team (written with Claude) | Employees card on the Partner Dashboard. Owner approval needed |
+| 1.15 | 2026-12-23 | Zebron platform team (written with Claude) | §6: sent invitations are listed and can be sent again or cancelled; a new booking page starts with your country's time zone. Owner approval needed |

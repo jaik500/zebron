@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.11
+version: 1.15
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -154,6 +154,17 @@ d’une personne, puis Entrée.
    que des rôles **inférieurs au vôtre**.
 4. Envoyez. La personne reçoit un e-mail avec un lien.
 
+Une invitation expire après 7 jours. **Invitations envoyées**, dans la même section,
+montre celles qui attendent une réponse et celles qui ont expiré depuis moins de
+60 jours :
+
+- **Renvoyer** envoie de nouveau l’e-mail et donne 7 jours de plus (une fois par
+  minute au plus).
+- L’icône verte WhatsApp partage le même lien.
+- **Annuler l’invitation** rend le lien inutilisable.
+
+Ces boutons n’apparaissent que pour les rôles inférieurs au vôtre.
+
 **Ce que fait la personne invitée :** elle ouvre le lien, choisit **Se
 connecter** avec l’adresse invitée (ou **Créer un compte** d’abord), puis
 **Accepter l’invitation**, puis **Aller au portail partenaire**.
@@ -163,7 +174,7 @@ connecter** avec l’adresse invitée (ou **Créer un compte** d’abord), puis
 > - Le compte connecté ne correspond pas à l’adresse invitée : déconnectez-vous
 >   et reconnectez-vous avec l’adresse invitée (**Utiliser un autre compte**).
 > - L’invitation n’est plus disponible : elle a expiré ou a été annulée.
->   Envoyez-en une nouvelle.
+>   Si elle a expiré, choisissez **Renvoyer**.
 > - L’invitation a déjà été acceptée : la personne est déjà membre.
 
 **Changer un rôle ou retirer l’accès**
@@ -592,3 +603,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.9 | 2026-12-22 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : documents des employés (paie et identité réservés aux propriétaires et administrateurs), listes d’intégration et modèle, Mon emploi, suppression automatique après 5 ans. Approbation du propriétaire nécessaire |
 | 1.10 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : lettres d’offre (rédigées par les propriétaires et administrateurs, envoyées par vous, Marquer comme envoyée, reprises par Créer l’employé). Approbation du propriétaire nécessaire |
 | 1.11 | 2026-12-23 | Zebron platform team (written with Claude) | Carte Employés sur le tableau de bord partenaire. Approbation du propriétaire nécessaire |
+| 1.15 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : les invitations envoyées sont listées et peuvent être renvoyées ou annulées ; une nouvelle page de réservation commence avec le fuseau horaire de votre pays. Approbation du propriétaire nécessaire |

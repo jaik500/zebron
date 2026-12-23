@@ -287,7 +287,19 @@ async function readSetup(db: Firestore, organizationId: string) {
 
 export const getAppointmentSetup = onCall({ region: REGION }, async (request) => {
   const { db, organizationId } = await requireManager(request);
-  return readSetup(db, organizationId);
+  const setup = await readSetup(db, organizationId);
+  if (setup.settings) return setup;
+  // First time: start from the organization's country profile.
+  const organization = await db.doc(`organizations/${organizationId}`).get();
+  return {
+    ...setup,
+    organization: {
+      name: clean(organization.get("name"), 120),
+      country: clean(organization.get("country"), 2) || null,
+      timeZone: isTimeZone(organization.get("timeZone")) ? (organization.get("timeZone") as string) : null,
+      language: clean(organization.get("defaultLanguage"), 2) || null,
+    },
+  };
 });
 
 /**

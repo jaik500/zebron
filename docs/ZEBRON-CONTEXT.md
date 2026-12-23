@@ -279,7 +279,9 @@ role on the server (`requirePlatformAdministrator` and similar helpers).
 - **Organizations:** provisionOrganization, suspend/reactivate/archive/
   restoreOrganization, onboarding steps, repair functions,
   setOrganizationApplicationStatus
-- **Invitations:** create, resend, cancel, accept, preview, expire
+- **Invitations:** create, list (managers and above), resend, cancel, accept,
+  preview, expire; creating, resending and cancelling only for roles below your
+  own (`organization-invitation-roles.ts`)
 - **Contract:** getOrganizationContractOverview, submit/respond/review/
   listOrganizationServiceRequests, acceptOrganizationContractTerms,
   updateContractTerms, cancelOrganizationContractTermination,

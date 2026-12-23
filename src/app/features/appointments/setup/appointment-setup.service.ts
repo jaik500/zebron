@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { httpsCallable } from 'firebase/functions';
 
 import { firebaseFunctions } from '../../../core/services/firebase-config';
+import { isCountryCode, zebronCountry } from '../../../core/country/country';
 
 /**
  * Appointments: a business's setup (managers and above) and Zebron's
@@ -88,7 +89,16 @@ export interface AppointmentStaff {
   email: string;
 }
 
+/** The organization's own details, sent while no booking settings are saved. */
+export interface AppointmentOrganization {
+  name: string;
+  country: string | null;
+  timeZone: string | null;
+  language: string | null;
+}
+
 export interface AppointmentSetup {
+  organization?: AppointmentOrganization;
   settings: AppointmentSettings | null;
   services: AppointmentService[];
   staff: AppointmentStaff[];
@@ -170,22 +180,33 @@ export function defaultHours(): WeeklyHours {
   return { mon: day(), tue: day(), wed: day(), thu: day(), fri: day(), sat: [{ start: '10:00', end: '16:00' }] };
 }
 
-export function defaultSettings(name = ''): AppointmentSettings {
-  let timeZone = 'America/New_York';
-  try {
-    timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone || timeZone;
-  } catch {
-    // Keep the default.
+/**
+ * What a new booking page starts with. The time zone, language and phone
+ * code come from the organization's country, not from the computer of
+ * whoever sets it up; the computer's time zone is only for organizations
+ * without a country.
+ */
+export function defaultSettings(organization?: AppointmentOrganization): AppointmentSettings {
+  const country = isCountryCode(organization?.country) ? zebronCountry(organization.country) : null;
+  let timeZone = organization?.timeZone || country?.timeZone || '';
+  if (!timeZone) {
+    try {
+      timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    } catch {
+      // Use the default below.
+    }
+    timeZone ||= 'America/New_York';
   }
+  const language = organization?.language ?? country?.defaultLanguage;
   return {
     active: true,
-    businessName: name,
-    slug: '',
+    businessName: organization?.name ?? '',
+    slug: slugFrom(organization?.name ?? ''),
     timeZone,
     phone: '',
     address: '',
     about: '',
-    language: 'en',
+    language: language === 'fr' ? 'fr' : 'en',
     businessHours: defaultHours(),
     closures: [],
     leadMinutes: 120,
@@ -196,7 +217,7 @@ export function defaultSettings(name = ''): AppointmentSettings {
     notifyEmail: '',
     confirmationChannel: 'email',
     whatsappNumber: '',
-    phoneCountryCode: '1',
+    phoneCountryCode: country?.phoneCode ?? '1',
   };
 }
 
