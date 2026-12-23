@@ -31,6 +31,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { SentInvitationsComponent } from '../../invitations/sent-invitations.component';
+import { ApplicationAccessComponent } from '../../application-access/application-access.component';
 import { WorkspaceNavComponent } from '../../workspace-nav/workspace-nav.component';
 import { AnnouncementManagerComponent } from '../../announcements/announcement-manager.component';
 import { OrganizationAuditLogComponent } from '../../audit/organization-audit-log.component';
@@ -83,7 +84,7 @@ interface PageSearchTarget {
   /** Element id to scroll to. */
   scroll?: string;
   /** Section to open first. */
-  expand?: 'appearance' | 'announcements' | 'access' | 'members' | 'audit';
+  expand?: 'appearance' | 'announcements' | 'access' | 'application-access' | 'members' | 'audit';
   /** Open the invitation form. */
   invite?: boolean;
   /** Fill the staff filter, or the regular members filter. */
@@ -108,7 +109,7 @@ interface PageSearchItem {
   selector: 'app-organization-management',
   standalone: true,
   imports: [
-    TranslatePipe,RouterLink, FormsModule, MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule, MatSelectModule, AnnouncementManagerComponent, OrganizationAuditLogComponent, OrganizationDataExportComponent, SentInvitationsComponent, WorkspaceNavComponent],
+    TranslatePipe,RouterLink, FormsModule, MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule, MatSelectModule, AnnouncementManagerComponent, OrganizationAuditLogComponent, OrganizationDataExportComponent, SentInvitationsComponent, WorkspaceNavComponent, ApplicationAccessComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <main class="min-h-screen bg-gray-50 pt-16" [style]="accentStyle()">
@@ -964,6 +965,37 @@ interface PageSearchItem {
             }
           </section>
 
+          <!-- APPLICATION ACCESS BY ROLE: administrators and owners -->
+          @if (canManageOrganization()) {
+            <section id="organization-application-access" class="mt-5 scroll-mt-24 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+              <button
+                type="button"
+                class="flex w-full items-center justify-between gap-4 px-5 py-5 text-left transition hover:bg-gray-50 sm:px-6"
+                [attr.aria-expanded]="applicationAccessExpanded()"
+                aria-controls="organization-application-access-panel"
+                (click)="applicationAccessExpanded.set(!applicationAccessExpanded())"
+              >
+                <span class="flex min-w-0 items-center gap-3">
+                  <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-teal-50 text-[color:var(--zb-accent,#007979)]">
+                    <mat-icon>lock_person</mat-icon>
+                  </span>
+                  <span class="min-w-0">
+                    <span class="block text-xs font-semibold uppercase tracking-wider text-[color:var(--zb-accent,#007979)]">{{ 'Access Control' | t }}</span>
+                    <span class="mt-1 block text-lg font-bold text-gray-900">{{ 'Application access' | t }}</span>
+                    <span class="mt-1 block text-sm text-gray-600">{{ 'Choose which roles see, open, change and delete in each application.' | t }}</span>
+                  </span>
+                </span>
+                <span class="flex shrink-0 items-center gap-2 text-sm font-semibold text-[color:var(--zb-accent,#007979)]">
+                  <span class="hidden sm:inline">{{ applicationAccessExpanded() ? ('Collapse' | t) : ('Expand' | t) }}</span>
+                  <mat-icon>{{ applicationAccessExpanded() ? 'expand_less' : 'expand_more' }}</mat-icon>
+                </span>
+              </button>
+              @if (applicationAccessExpanded() && organizationStore.selectedOrganizationId(); as organizationId) {
+                <app-application-access id="organization-application-access-panel" [organizationId]="organizationId" />
+              }
+            </section>
+          }
+
           <!-- REGULAR ORGANIZATION MEMBERS: separate, collapsed by default -->
           <section id="organization-members-directory" class="mt-5 scroll-mt-24 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
             <button
@@ -1259,6 +1291,7 @@ export class OrganizationManagementComponent implements OnInit {
   protected readonly members = signal<OrganizationMembership[]>([]);
   protected readonly accessControlExpanded = signal(false);
   protected readonly announcementsExpanded = signal(false);
+  protected readonly applicationAccessExpanded = signal(false);
 
   /** Audit log: admins and owners. */
   protected readonly canViewAudit = computed(() => this.access.can('audit.view'));
@@ -1394,6 +1427,7 @@ export class OrganizationManagementComponent implements OnInit {
       section('setup', 'Organization Setup', 'Profile, owner, invitations and configuration steps.', 'task_alt', 'onboarding setup profile owner steps', { scroll: 'organization-setup' });
       section('configuration', 'Configuration', 'Organization settings.', 'settings', 'configuration settings preferences', { scroll: 'organization-configuration' });
       section('appearance', 'Appearance', 'Dashboard accent color.', 'palette', 'appearance color colour accent theme branding', { scroll: 'organization-appearance', expand: 'appearance' });
+      section('application-access', 'Application access', 'Choose which roles see, open, change and delete in each application.', 'lock_person', 'application access roles permissions hide card open edit delete pos inventory', { scroll: 'organization-application-access', expand: 'application-access' });
     }
     if (this.canManageBilling()) {
       section('contract', 'Contract & Billing', 'Your agreement, applications, billing contact and requests to Zebron.', 'handshake', 'contract billing invoice agreement partnership payment applications', { route: ['/partner/org', this.organizationStore.selectedOrganizationId(), 'contract'] });
@@ -1467,6 +1501,7 @@ export class OrganizationManagementComponent implements OnInit {
     }
     if (target.expand === 'appearance') this.appearanceExpanded.set(true);
     if (target.expand === 'announcements') this.announcementsExpanded.set(true);
+    if (target.expand === 'application-access') this.applicationAccessExpanded.set(true);
     if (target.expand === 'access') this.accessControlExpanded.set(true);
     if (target.expand === 'members') this.membersDirectoryExpanded.set(true);
     if (target.expand === 'audit') this.auditExpanded.set(true);

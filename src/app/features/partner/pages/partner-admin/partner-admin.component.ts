@@ -1029,6 +1029,8 @@ protected readonly dashboardCards = computed<DashboardCard[]>(() => {
     // Mailbox is shown in the Administration section instead (see mailboxCard).
     .filter((application) => application.id !== 'mailbox')
     .filter((application) => this.isApplicationActive(application.id))
+    // The organization's own choice of who sees the card.
+    .filter((application) => this.access.seesApplication(application.id, this.organizationStore.organizationApplications().find((item) => item.applicationId === application.id)?.access))
     .map((application) => ({
       id: application.id,
       title: application.name,

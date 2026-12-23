@@ -2908,6 +2908,8 @@ export {
 } from "./resource-reports";
 export { getUsageOverview, measureStorageUsage, saveUsageSettings } from "./usage-meter";
 
+export { updateApplicationAccess } from "./application-access";
+
 export {
   syncInventoryTenantOnEntitlementWrite,
   syncPosTenantOnEntitlementWrite,

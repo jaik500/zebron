@@ -1,5 +1,6 @@
 import { Injectable, computed, inject } from '@angular/core';
 
+import { accessOf } from '../application-access';
 import { AuthService } from './auth.service';
 import { PartnerOrganizationContextService } from './partner-organization-context.service';
 
@@ -215,6 +216,15 @@ export class PartnerAccessService {
    */
   can(permission: PartnerPermission): boolean {
     return this.hasMinimumRole(PARTNER_PERMISSIONS[permission]);
+  }
+
+  /**
+   * Whether an application's card and menu line are shown, from the levels
+   * saved on its record (ZEB-PLT-ARC-005 section 4.1). Screens only: the
+   * server decides who may open and change it.
+   */
+  seesApplication(applicationId: string, saved: unknown): boolean {
+    return this.isPlatformAdmin() || PARTNER_ROLE_RANK[this.role()] >= accessOf(applicationId, saved).see;
   }
 
   /**

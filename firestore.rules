@@ -523,6 +523,7 @@ service cloud.firestore {
           && !rd.diff(resource.data)
             .affectedKeys()
             .hasAny([
+              "access",
               "provisioningStrategy",
               "provisionedAt",
               "provisioningError",

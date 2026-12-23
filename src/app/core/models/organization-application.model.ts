@@ -58,6 +58,12 @@ export interface OrganizationApplication {
   configuration?: Record<string, unknown>;
 
   /**
+   * Lowest role rank that may see, open, edit and delete
+   * (core/application-access.ts); missing: Zebron's role rules.
+   */
+  access?: Record<string, number>;
+
+  /**
    * Last provisioning error.
    */
   provisioningError?: string;

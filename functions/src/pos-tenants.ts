@@ -7,6 +7,7 @@ import {onDocumentWritten} from "firebase-functions/v2/firestore";
 import {
   applicationDatabaseFor, dataRegionFor, savedDataRegion,
 } from "./organization-data-home";
+import {accessOf} from "./application-access-core";
 import {isPosTenantActive} from "./pos-tenant-policy";
 
 /**
@@ -15,7 +16,11 @@ import {isPosTenantActive} from "./pos-tenant-policy";
  * rules cannot read the platform database, so this copies what they need:
  *
  *   zebron-pos database: tenants/{organizationId}
- *     = { active, inventory, name, dataRegion, dataHome, updatedAt }
+ *     = { active, inventory, access, name, dataRegion, dataHome, updatedAt }
+ *
+ * access holds, for each application, the lowest role rank that may see,
+ * open, edit and delete (application-access-core.ts); the rules and
+ * inventoryAction enforce it.
  *
  * dataHome is the database holding the organization's POS data: the shared
  * "zebron-pos", or its own database on a dedicated plan
@@ -77,6 +82,11 @@ export async function syncPosTenant(organizationId: string): Promise<void> {
   const tenant = {
     active,
     inventory,
+    access: {
+      "pos": accessOf("pos", entitlement.get("access")),
+      "assets-inventory": accessOf("assets-inventory",
+        inventoryEntitlement.get("access")),
+    },
     name: String(organization.get("name") ?? ""),
     dataRegion: dataRegion ?? dataRegionFor(null),
     dataHome,

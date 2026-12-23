@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -7,6 +8,8 @@ import {
   checkAccess,
   effectiveRank,
 } from '../../functions/src/application-access-core';
+import * as screens from '../../src/app/core/application-access';
+import { FRENCH } from '../../src/app/core/i18n/fr';
 
 const POS = APPLICATION_ACCESS_DEFAULTS['pos'];
 const INVENTORY = APPLICATION_ACCESS_DEFAULTS['assets-inventory'];
@@ -67,5 +70,27 @@ describe('application access by role', () => {
       expect(access[level]).toBeGreaterThanOrEqual(previous);
       return access[level];
     }, 0);
+  });
+
+  it('is the same on the screens and on the server', () => {
+    expect(screens.APPLICATION_ACCESS_DEFAULTS).toEqual(APPLICATION_ACCESS_DEFAULTS);
+    for (const saved of [undefined, { open: 4 }, { see: 9, edit: 2 }, { see: 3, open: 3, edit: 3, delete: 5 }]) {
+      for (const app of ['pos', 'assets-inventory', 'courses']) expect(screens.accessOf(app, saved)).toEqual(accessOf(app, saved));
+    }
+  });
+
+  it('keeps every choice made on the screen in an order the server accepts', () => {
+    for (const level of ACCESS_LEVELS) {
+      for (let rank = INVENTORY[level]; rank <= 5; rank++) {
+        expect(checkAccess('assets-inventory', screens.withLevel(INVENTORY, level, rank))).toHaveProperty('access');
+      }
+    }
+  });
+
+  it('has French for every refusal', () => {
+    const source = readFileSync('functions/src/application-access.ts', 'utf8');
+    const messages = [...source.matchAll(/"([^"]+\(ZORG-ACC-\d+\))"/g)].map((match) => match[1]);
+    expect(messages).toHaveLength(8);
+    for (const message of messages) expect(FRENCH[message], message).toBeTruthy();
   });
 });

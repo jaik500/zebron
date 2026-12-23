@@ -87,6 +87,7 @@ export class WorkspaceNavComponent {
         const capabilities = all.filter((other) => other.parent === app.id);
         return capabilities.length ? capabilities.some((other) => active(other.id)) : active(app.id);
       })
+      .filter((app) => this.access.seesApplication(app.id, this.organizationStore.organizationApplications().find((item) => item.applicationId === app.id)?.access))
       .map((app) => ({
         id: app.id,
         title: app.name,
