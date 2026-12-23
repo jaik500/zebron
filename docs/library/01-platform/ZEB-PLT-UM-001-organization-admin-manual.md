@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.15
+version: 1.16
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -299,6 +299,11 @@ reaches 5 years after the last day, Zebron deletes it with its documents and
 checklist and writes an audit entry. Error messages ZPLT-EMP-001 to 006 are
 explained in the help article "Employee records".
 
+**Equipment** (organizations that use Zebron Assets & Inventory): the record
+lists the equipment the person has. When you end their employment, it becomes
+**Equipment to return**, and a message says how many items to take back. See
+the manual ZEB-INV-UM-001.
+
 ## 8. Contract & Billing and requests to Zebron
 
 Open **Contract & Billing** from the dashboard (managers and above).
@@ -538,3 +543,4 @@ reason on that page; contact Zebron.
 | 1.10 | 2026-12-23 | Zebron platform team (written with Claude) | §7: offer letters (written by owners and administrators, sent by you, Mark as sent, used by Create employee). Owner approval needed |
 | 1.11 | 2026-12-23 | Zebron platform team (written with Claude) | Employees card on the Partner Dashboard. Owner approval needed |
 | 1.15 | 2026-12-23 | Zebron platform team (written with Claude) | §6: sent invitations are listed and can be sent again or cancelled; a new booking page starts with your country's time zone. Owner approval needed |
+| 1.16 | 2026-12-23 | Zebron platform team (written with Claude) | §7: the employee record shows Equipment and Equipment to return (Assets & Inventory). Owner approval needed |

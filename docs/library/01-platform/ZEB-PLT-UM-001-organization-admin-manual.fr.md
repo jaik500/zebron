@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.15
+version: 1.16
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -339,6 +339,11 @@ fiche avec ses documents et sa liste, et l’inscrit au journal d’audit. Les
 messages d’erreur ZPLT-EMP-001 à 006 sont expliqués dans l’article d’aide
 « Employee records ».
 
+**Équipements** (organisations qui utilisent Zebron Équipements et
+inventaire) : la fiche liste ce que la personne a reçu. Quand vous mettez fin à
+son emploi, la liste devient **Équipements à rendre**, et un message dit combien
+d’éléments reprendre. Voir le manuel ZEB-INV-UM-001.
+
 ## 8. Contrat et facturation, et demandes à Zebron
 
 Ouvrez **Contrat et facturation** depuis le tableau de bord (gestionnaires et
@@ -604,3 +609,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.10 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : lettres d’offre (rédigées par les propriétaires et administrateurs, envoyées par vous, Marquer comme envoyée, reprises par Créer l’employé). Approbation du propriétaire nécessaire |
 | 1.11 | 2026-12-23 | Zebron platform team (written with Claude) | Carte Employés sur le tableau de bord partenaire. Approbation du propriétaire nécessaire |
 | 1.15 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : les invitations envoyées sont listées et peuvent être renvoyées ou annulées ; une nouvelle page de réservation commence avec le fuseau horaire de votre pays. Approbation du propriétaire nécessaire |
+| 1.16 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : la fiche d’employé montre les équipements et les équipements à rendre (Équipements et inventaire). Approbation du propriétaire nécessaire |

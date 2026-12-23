@@ -708,8 +708,8 @@ Proposed (6 Dec 2026, awaiting the owner's decisions): grow the public
 Community into a country-first professional network (profiles, communities,
 company pages), then a freelance services marketplace, reviews, payments and
 products: `docs/PROFESSIONAL-NETWORK-PLAN.md`.
-**Zebron Assets & Inventory** (phase 1 built, on staging since 23 Dec 2026, not
-in production; phases 1b, 2 to 4 not built), one paid application: light asset management
+**Zebron Assets & Inventory** (phase 1 on zebron.org since 23 Dec 2026,
+switched on per organization by Zebron; phases 1b, 2 to 4 not released), one paid application: light asset management
 with a configuration database (equipment, software, licences, services,
 networks and contracts as CIs, typed relationships, dependency map and
 impact), QR and Code 128 tags with scanning, support tickets linked to CIs,
