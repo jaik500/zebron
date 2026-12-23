@@ -228,6 +228,8 @@ export const FR_PARTNER: Readonly<Record<string, string>> = {
   "Your Organizations": "Vos organisations",
   "Select an organization to enter its partner dashboard.": "Choisissez une organisation pour ouvrir son tableau de bord partenaire.",
   "Partner organization": "Organisation partenaire",
+  "Platform administrator": "Administrateur de la plateforme",
+  "Only organizations that applied and were approved are listed. Employer records from Zebron Jobs are in Admin → Organizations.": "Seules les organisations qui ont fait une demande et ont été approuvées sont affichées. Les fiches d’employeurs créées par Zebron Jobs se trouvent dans Admin → Organisations.",
   "Enter": "Entrer",
   "Your headline": "Votre titre",
   "Close announcement": "Fermer l’annonce",

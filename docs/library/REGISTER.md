@@ -29,7 +29,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-ARC-004 | Employee management after hiring (design) | 1.0 | Approved | Internal | en | 2027-06-22 | `01-platform/ZEB-PLT-ARC-004-employee-management.md` |
 | ZEB-PLT-ARC-005 | Access switches and delegation (design) | 1.0 | Draft (awaiting owner approval) | Internal | en |  | `01-platform/ZEB-PLT-ARC-005-access-switches-and-delegation.md` |
 | ZEB-PLT-SOP-001 | Software Release and Deployment SOP | 1.1 | Approved | Internal | en | 2027-06-05 | `01-platform/ZEB-PLT-SOP-001-release-and-deployment.md` |
-| ZEB-PLT-UM-001 | Organization owner and administrator manual | 1.7 | Approved (1.6 to 1.7 awaiting approval) | Public | en, fr | 2027-06-06 | `01-platform/ZEB-PLT-UM-001-organization-admin-manual.md`, `.fr.md` |
+| ZEB-PLT-UM-001 | Organization owner and administrator manual | 1.8 | Approved (1.6 to 1.8 awaiting approval) | Public | en, fr | 2027-06-06 | `01-platform/ZEB-PLT-UM-001-organization-admin-manual.md`, `.fr.md` |
 | ZEB-PLT-UM-002 | Platform administrator manual | 1.23 | Approved (1.16 to 1.23 awaiting approval) | Internal | en | 2027-06-06 | `01-platform/ZEB-PLT-UM-002-platform-admin-manual.md` |
 | ZEB-PLT-UM-003 | Member guide | 1.64 | Approved (1.61 to 1.64 awaiting approval) | Public | en, fr | 2027-06-06 | `01-platform/ZEB-PLT-UM-003-member-guide.md`, `.fr.md` |
 | ZEB-PLT-STR-001 | Cameroon business software platform: strategy and roadmap | — | Existing, not yet in the standard format | Internal | en | — | `docs/CAMEROON-PLATFORM-PLAN.md` |
@@ -161,7 +161,7 @@ The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 
 | ID | Title | Version | Status | Class. | Lang. | Next review | File |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| ZEB-OPS-SOP-001 | Organization onboarding | 1.1 | Draft | Internal | en | 2027-06-06 | `03-business-operations/ZEB-OPS-SOP-001-organization-onboarding.md` |
+| ZEB-OPS-SOP-001 | Organization onboarding | 1.2 | Draft | Internal | en | 2027-06-06 | `03-business-operations/ZEB-OPS-SOP-001-organization-onboarding.md` |
 | ZEB-OPS-SOP-002 | Incident management | 1.1 | Approved | Internal | en | 2027-06-06 | `03-business-operations/ZEB-OPS-SOP-002-incident-management.md` |
 
 ### Partnerships: agreement and outreach templates

@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.7
+version: 1.8
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -107,8 +107,11 @@ Each step saves as you go. You can change these settings later in
 
 ## 5. Your dashboard
 
-Open **Partner Portal**, then **Enter** on your organization. What you see
-depends on your role:
+Open **Partner Portal**, then **Enter** on your organization. The portal
+lists only organizations that applied, were approved and set up by Zebron,
+and that you belong to. A company page from Zebron Jobs (made when a job is
+posted) is not listed: it has no partner dashboard. What you see depends on
+your role:
 
 | Card | Who sees it |
 | --- | --- |
@@ -479,3 +482,4 @@ reason on that page; contact Zebron.
 | 1.5 | 2026-12-22 | Zebron owner | Approved 1.1 to 1.5 ("approve manuals") |
 | 1.6 | 2026-12-22 | Zebron platform team (written with Claude) | §7: Take applications on Zebron, Applications and interviews (managers included). Owner approval needed |
 | 1.7 | 2026-12-22 | Zebron platform team (written with Claude) | §7: Employees (employee records, Create employee on Hired applications). Owner approval needed |
+| 1.8 | 2026-12-22 | Zebron platform team (written with Claude) | §5: the Partner Portal lists only approved, set-up organizations you belong to; Zebron Jobs company pages are not listed. Owner approval needed |

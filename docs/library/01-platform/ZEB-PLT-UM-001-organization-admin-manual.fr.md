@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.7
+version: 1.8
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -120,8 +120,12 @@ Configuration**.
 
 ## 5. Votre tableau de bord
 
-Ouvrez **Portail partenaire**, puis **Entrer** sur votre organisation. Ce que
-vous voyez dépend de votre rôle :
+Ouvrez **Portail partenaire**, puis **Entrer** sur votre organisation. Le
+portail n’affiche que les organisations qui ont fait une demande, ont été
+approuvées et configurées par Zebron, et dont vous faites partie. Une page
+d’entreprise de Zebron Jobs (créée quand une offre est publiée) n’y figure
+pas : elle n’a pas de tableau de bord partenaire. Ce que vous voyez dépend de
+votre rôle :
 
 | Carte | Qui la voit |
 | --- | --- |
@@ -535,3 +539,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.5 | 2026-12-22 | Zebron owner | Approuvé 1.1 à 1.5 ("approve manuals") |
 | 1.6 | 2026-12-22 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : Recevoir les candidatures sur Zebron, Candidatures et entretiens (gestionnaires compris). Approbation du propriétaire nécessaire |
 | 1.7 | 2026-12-22 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : Employés (fiches d’employé, Créer l’employé sur les candidatures Embauché). Approbation du propriétaire nécessaire |
+| 1.8 | 2026-12-22 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : le portail partenaire n’affiche que les organisations approuvées et configurées dont vous faites partie ; les pages d’entreprise de Zebron Jobs n’y figurent pas. Approbation du propriétaire nécessaire |

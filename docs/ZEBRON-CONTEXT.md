@@ -30,6 +30,16 @@ and community services. It has two sides:
   own space at `/partner/org/<organizationId>`. Each organization gets the
   applications it signs up for (see section 4) and manages its own members,
   content, training groups, mailbox, contract and audit log.
+  The Partner Portal (`/partner`) lists only these: `isPartnerOrganization()`
+  (`core/organizations/partner-organization-filter.ts`) needs `active`,
+  status `onboarding` or `active`, `ownerUserId` and `approvedAt`. The
+  `organizations` collection also holds **employer records** that Admin →
+  Jobs makes when a job is posted or imported (`findOrCreateOrganization`:
+  no status, owner or approval; reused only when the company number matches,
+  so an empty number makes a new record each time, hence duplicates such as
+  two Apave on production). They carry company pages and jobs, are not
+  partners and are left out of the portal; platform administrators still open
+  any organization from Admin → Organizations.
 
 Users are people with a Zebron account. A person can belong to several
 organizations, with one role in each.
@@ -655,6 +665,11 @@ clicked, what you expected, and the console or terminal output (a
 screenshot is fine).
 
 ## 12. Known issues and backlog
+
+- Admin → Jobs creates a new employer record in `organizations` whenever the
+  company number is empty, even when one with the same name exists
+  (production, 22 Dec 2026: 2 Apave, 5 MTN Cameroon, most archived). Matching
+  by name, or choosing an existing company, is not done yet.
 
 **Primary direction (5 Dec 2026): Zebron as a Cameroon-focused, multi-tenant
 business software platform.** Businesses are Zebron organizations and

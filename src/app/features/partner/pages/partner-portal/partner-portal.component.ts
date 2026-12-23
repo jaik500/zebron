@@ -12,6 +12,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatButtonModule } from '@angular/material/button';
 
 import { OrganizationContextStore  } from '../../../organizations/stores/organization-context.store';
+import { PartnerOrganizationContextService } from '../../../../core/services/partner-organization-context.service';
 import { PageTitleService } from '../../../../core/services/page-title.service';
 
 import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
@@ -117,6 +118,12 @@ import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
             <p class="mt-1 text-sm text-gray-500">
               {{ 'Select an organization to enter its partner dashboard.' | t }}
             </p>
+
+            @if (isPlatformAdmin()) {
+              <p class="mt-2 text-xs text-gray-500">
+                {{ 'Only organizations that applied and were approved are listed. Employer records from Zebron Jobs are in Admin → Organizations.' | t }}
+              </p>
+            }
           </div>
 
           <div
@@ -246,6 +253,9 @@ export class PartnerPortalComponent implements OnInit {
   private readonly pageTitleService =
     inject(PageTitleService);
 
+  protected readonly isPlatformAdmin =
+    inject(PartnerOrganizationContextService).isPlatformAdmin;
+
   async ngOnInit(): Promise<void> {
     await this.initialize();
 
@@ -311,7 +321,8 @@ protected roleFor(
       return 'Member';
 
     default:
-      return 'Member';
+      // Platform administrators see partners they do not belong to.
+      return this.isPlatformAdmin() ? 'Platform administrator' : 'Member';
   }
 }
 }
