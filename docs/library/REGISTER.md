@@ -142,6 +142,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-091 | 2026-12-23: Organizations page layout | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-091-2026-12-23.md` |
 | ZEB-PLT-RN-092 | 2026-12-23: Organizations search in the header | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-092-2026-12-23.md` |
 | ZEB-PLT-RN-093 | 2026-12-23: Maintenance mode and application switches | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-093-2026-12-23.md` |
+| ZEB-PLT-RN-094 | 2026-12-23: Sent invitations and booking time zone | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-094-2026-12-23.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
