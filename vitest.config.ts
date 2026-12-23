@@ -36,7 +36,9 @@ export default defineConfig({
     // for real Google credentials nor writes to another project's data.
     env: {
       GCLOUD_PROJECT: 'zebron-test',
-      FIRESTORE_EMULATOR_HOST: '127.0.0.1:8080',
+      // The emulator that started this run (emulators:exec sets it), so two runs
+      // on different ports never write to each other's data.
+      FIRESTORE_EMULATOR_HOST: process.env['FIRESTORE_EMULATOR_HOST'] ?? '127.0.0.1:8080',
     },
 
     // Reset mocks between tests.

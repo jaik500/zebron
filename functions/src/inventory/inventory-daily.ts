@@ -1,0 +1,120 @@
+/* eslint-disable max-len */
+/**
+ * The morning summary of stock (ZEB-INV-ARC-001, section 12.2): one document
+ * per location, tenants/{organization}/summaries/{location}, so opening the
+ * Stock page does not read every product. A location without movements since
+ * its last summary, and with nothing coming up for expiry, costs two reads.
+ */
+import "../firebase-admin";
+
+import {FieldValue, QueryDocumentSnapshot, Timestamp, getFirestore} from "firebase-admin/firestore";
+import * as logger from "firebase-functions/logger";
+import {onSchedule} from "firebase-functions/v2/scheduler";
+import {isApplicationDatabase} from "../organization-data-home";
+import {Context, need, storeOf} from "./inventory-context";
+import {Data, InventoryError, RANK} from "./inventory-core";
+import {Home, millis, today} from "./inventory-store";
+import {signalData, signalRef} from "./inventory-stock";
+import {EXPIRY_DAYS, addDays, allocate, expiring, isLow, readBatches, round3} from "./stock-core";
+
+const MAX_LISTED = 100;
+/** A manager can ask for fresh figures this often. */
+const REFRESH_MS = 60_000;
+
+/** Reads a location's products once, writes its summary and puts wrong low-stock signals right. */
+export async function summarize(home: Home, storeId: string, storeName: string): Promise<Data> {
+  const day = today();
+  const [products, open] = await Promise.all([
+    home.tenant.collection("stores").doc(storeId).collection("products").select("name", "unit", "stock", "lowStock", "cost", "batches", "active", "itemId").get(),
+    home.tenant.collection("signals").where("storeId", "==", storeId).where("open", "==", true).get(),
+  ]);
+  const signals = new Set(open.docs.map((item) => String(item.get("productId"))));
+  const lines: {productId: string; name: string; unit: string; no: string; expiry: string; qty: number}[] = [];
+  let [items, value, low, negative, unlinked, uncosted] = [0, 0, 0, 0, 0, 0];
+  let nextExpiry = "";
+  const wrong: {product: QueryDocumentSnapshot; open: boolean}[] = [];
+  for (const product of products.docs) {
+    const stock = round3(Number(product.get("stock") ?? 0));
+    const min = Number(product.get("lowStock") ?? 0);
+    const used = product.get("active") === true || stock !== 0;
+    if (!used) continue;
+    items++;
+    if (typeof product.get("cost") === "number") value += Math.max(0, stock) * product.get("cost");
+    else if (stock > 0) uncosted++;
+    if (stock < 0) negative++;
+    if (!product.get("itemId")) unlinked++;
+    const isNowLow = isLow(stock, min);
+    if (isNowLow) low++;
+    if (isNowLow !== signals.has(product.id)) wrong.push({product, open: isNowLow});
+    const batches = readBatches(product.get("batches"));
+    for (const batch of expiring(batches, stock, day)) lines.push({productId: product.id, name: String(product.get("name")), unit: String(product.get("unit") ?? "unit"), ...batch});
+    for (const batch of allocate(batches, stock)) {
+      if (batch.expiry > addDays(day, EXPIRY_DAYS) && (!nextExpiry || batch.expiry < nextExpiry)) nextExpiry = batch.expiry;
+    }
+  }
+  lines.sort((a, b) => a.expiry.localeCompare(b.expiry));
+  for (let start = 0; start < wrong.length; start += 400) {
+    const batch = home.db.batch();
+    for (const {product, open: isOpen} of wrong.slice(start, start + 400)) {
+      batch.set(signalRef(home, storeId, product.id), signalData({storeId, productId: product.id, name: String(product.get("name"))}, round3(Number(product.get("stock") ?? 0)), Number(product.get("lowStock") ?? 0), isOpen, "daily"));
+    }
+    await batch.commit();
+  }
+  const summary = {
+    storeId, storeName, day, items, value: Math.round(value), low, negative, unlinked, uncosted, expiringCount: lines.length,
+    expired: lines.filter((line) => line.expiry < day).length, expiring: lines.slice(0, MAX_LISTED),
+    // The next date that changes the expiring list without any movement.
+    nextExpiry: nextExpiry ? addDays(nextExpiry, -EXPIRY_DAYS) : "",
+  };
+  await home.tenant.collection("summaries").doc(storeId).set({...summary, at: FieldValue.serverTimestamp()});
+  return summary;
+}
+
+/** Whether a location needs a new summary: something moved, or a batch comes within the expiry window. */
+async function isStale(home: Home, storeId: string, before: Data | undefined): Promise<boolean> {
+  if (!before || !(before.at instanceof Timestamp)) return true;
+  if (Number(before.expiringCount) > 0 || (before.nextExpiry && String(before.nextExpiry) <= today())) return true;
+  const moved = await home.tenant.collection("stores").doc(storeId).collection("stockMovements").where("at", ">", before.at).limit(1).get();
+  return !moved.empty;
+}
+
+/** Every location of one organization, a few at a time. Returns how many were summarized. */
+export async function refreshOrganization(home: Home): Promise<number> {
+  const [stores, summaries] = await Promise.all([home.tenant.collection("stores").select("name").get(), home.tenant.collection("summaries").get()]);
+  const before = new Map(summaries.docs.map((item) => [item.id, item.data() as Data]));
+  let done = 0;
+  for (const store of stores.docs) {
+    if (!await isStale(home, store.id, before.get(store.id))) continue;
+    await summarize(home, store.id, String(store.get("name") ?? ""));
+    done++;
+  }
+  return done;
+}
+
+/** "Refresh" on the Stock page: this location's figures now. */
+async function refreshSummary(context: Context, data: Data): Promise<Data> {
+  need(context, RANK.manager);
+  const store = await storeOf(context.home, data.storeId);
+  const before = await context.home.tenant.collection("summaries").doc(store.id).get();
+  if (Date.now() - (millis(before.get("at")) ?? 0) < REFRESH_MS) {
+    throw new InventoryError("ZINV-STK-015", "These figures were made less than a minute ago.");
+  }
+  return summarize(context.home, store.id, store.name);
+}
+
+export const DAILY_ACTIONS: Record<string, (context: Context, data: Data) => Promise<Data>> = {refreshSummary};
+
+/** 06:00 in Cameroon, for every organization with Assets & Inventory switched on. */
+export const refreshInventorySummaries = onSchedule({region: "us-central1", schedule: "0 6 * * *", timeZone: "Africa/Douala", memory: "512MiB", timeoutSeconds: 540, maxInstances: 1}, async () => {
+  const tenants = await getFirestore("zebron-pos").collection("tenants").where("inventory", "==", true).get();
+  for (const tenant of tenants.docs) {
+    try {
+      const databaseId = tenant.get("dataHome");
+      const db = getFirestore(isApplicationDatabase("pos", databaseId) ? databaseId : "zebron-pos");
+      const done = await refreshOrganization({organizationId: tenant.id, db, tenant: db.doc(`tenants/${tenant.id}`), organizationName: String(tenant.get("name") ?? "")});
+      logger.info("Stock summaries refreshed", {organizationId: tenant.id, locations: done});
+    } catch (error) {
+      logger.error("Stock summaries failed", {organizationId: tenant.id, error});
+    }
+  }
+});
