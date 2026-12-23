@@ -729,7 +729,7 @@ Community into a country-first professional network (profiles, communities,
 company pages), then a freelance services marketplace, reviews, payments and
 products: `docs/PROFESSIONAL-NETWORK-PLAN.md`.
 **Zebron Assets & Inventory** (phases 1 and 2 on zebron.org since 23 Dec 2026,
-switched on per organization by Zebron; phase 1b since ZEB-PLT-RN-097; phase 3 on staging only; phase 4 not built), one paid application: light asset management
+switched on per organization by Zebron; phase 1b since ZEB-PLT-RN-097; phase 3 since ZEB-PLT-RN-100; phase 4 not built), one paid application: light asset management
 with a configuration database (equipment, software, licences, services,
 networks and contracts as CIs, typed relationships, dependency map and
 impact), QR and Code 128 tags with scanning, support tickets linked to CIs,
@@ -766,7 +766,11 @@ browser follows the links (`src/app/features/inventory/graph/graph-model.ts`, pu
 with caps); tickets hold `ciIds` and `ciLinks`, items hold the counters `tickets`,
 counted again by `functions/src/inventory/ticket-links.ts` whenever a linked ticket
 changes. No rules changed; one index on `supportTickets`. See ZEB-INV-ARC-001, 15.6.
-Phase 3 in the code (**on staging only**, waiting for the owner's trial): purchase
+**Application access by role** (ZEB-PLT-RN-100, design ZEB-PLT-ARC-005 §4.2): owners and
+administrators choose the lowest role that may see, open, change and delete in Zebron POS and
+Assets & Inventory (**Administration → Application access**, callable `updateApplicationAccess`,
+`organizations/{org}/applications/{app}.access` copied to `tenants/{org}.access`).
+Phase 3 (on zebron.org since ZEB-PLT-RN-100): purchase
 requests, approval rules by amount with personal limits, purchase orders (PDF made in
 the browser, never sent by Zebron), deliveries and suppliers.
 `src/app/features/inventory/purchasing/`; `functions/src/inventory/purchase-core.ts`

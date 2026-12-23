@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Formation des employés Zebron : Parcours assistance technique"
 application: Business operations
 type: Training workbook
-version: 1.9
+version: 1.10
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -341,7 +341,7 @@ inventaire (les remboursements aussi avec Zebron POS seul) :
 | Impossible de lier un onzième élément (ZINV-TKT-002) | 10 au plus par demande. Ouvrez une deuxième demande |
 | Une demande nous arrive avec un équipement | Vous ne voyez que les noms. Demandez le reste au gestionnaire de l’organisation ; ne demandez jamais l’accès à son registre |
 
-**Demandes d’achat, bons de commande et livraisons** (staging seulement pour l’instant) :
+**Demandes d’achat, bons de commande et livraisons** :
 
 | Question | Réponse |
 | --- | --- |
@@ -865,3 +865,4 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | 1.7 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Questions sur la carte et les demandes sur les équipements (staging seulement). Approbation du propriétaire nécessaire |
 | 1.8 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Les éléments publiés avec ZEB-PLT-RN-097 ne sont plus marqués « en cours d'essai ». Approbation du propriétaire nécessaire |
 | 1.9 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Questions sur les demandes d’achat, bons de commande et livraisons (staging seulement). Approbation du propriétaire nécessaire |
+| 1.10 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Ce que ZEB-PLT-RN-100 a publié n'est plus marqué « en cours d'essai ». Approbation du propriétaire nécessaire |

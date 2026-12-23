@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.22
+version: 1.23
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -222,8 +222,6 @@ l’application (voir Transférer la propriété).
    **Administrateur**. Vous recevez tous deux un e-mail.
 
 ### Qui peut utiliser chaque application (propriétaires et administrateurs)
-
-*En cours d'essai, pas encore sur zebron.org.*
 
 Par défaut, les rôles de Zebron décident qui peut utiliser une application. Vous
 pouvez être plus strict pour **Zebron POS** et **Équipements et inventaire**.
@@ -646,8 +644,7 @@ voient la raison sur cette page ; contactez Zebron.
   Avec Zebron Équipements et inventaire, une demande peut nommer l’équipement
   concerné : vous voyez ce qui est aussi touché et pouvez envoyer l’élément en
   réparation depuis la demande (manuel ZEB-INV-UM-001, chapitre 12).
-- **Demandes d’achat** (Équipements et inventaire ; en cours d’essai, pas encore sur
-  zebron.org) : les membres demandent, vous approuvez et commandez. Réglez qui
+- **Demandes d’achat** (Équipements et inventaire) : les membres demandent, vous approuvez et commandez. Réglez qui
   approuve quel montant dans **Équipements et inventaire → Règles → Approbations**
   (chapitre 13 du même manuel).
 - Le Centre de connaissances a un article pour chaque sujet de ce manuel.
@@ -687,3 +684,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.20 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : **En savoir plus** sur les cartes des applications ; menu **Espace de travail** ; configuration au-dessus du journal d’audit. Approbation du propriétaire nécessaire |
 | 1.21 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §17 : demandes d’achat et approbations (Équipements et inventaire, staging seulement). Approbation du propriétaire nécessaire |
 | 1.22 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : **Accès aux applications**, qui peut voir, ouvrir, modifier et supprimer dans chaque application (en cours d'essai). Approbation du propriétaire nécessaire |
+| 1.23 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Ce que ZEB-PLT-RN-100 a publié n'est plus marqué « en cours d'essai ». Approbation du propriétaire nécessaire |

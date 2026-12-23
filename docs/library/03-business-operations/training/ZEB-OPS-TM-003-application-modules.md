@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.10
+version: 1.11
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -815,9 +815,9 @@ outcomes and speed", "How Zebron counts visits (privacy)".
 **Goal:** show an organization how to know what it owns, who has it, and how to
 get it back.
 
-> **On zebron.org** for organizations Zebron switches it on for, except the fourth
-> part (buying), which is on **staging only**: do not promise it yet. Practise on
-> staging.
+> **On zebron.org** for organizations Zebron switches it on for.
+> Practise on staging. Owners and administrators can limit it, and Zebron POS, to
+> some roles: **Administration → Application access**.
 
 **Demonstrate** (Douala Supermarket → **Assets and inventory**)
 
@@ -943,7 +943,7 @@ stops. About 30 minutes. You need a member, a manager, and three linked items.
 3. They open only tickets they sent; the conversation is for its sender and managers.
 4. No. Only the usual ticket emails are sent.
 
-### Fourth part: buying (staging only)
+### Fourth part: buying
 
 **Goal:** follow a purchase from the request to the tag on the new laptop. One
 process, about 45 minutes. You need four accounts: a member, a manager, an
@@ -1039,3 +1039,4 @@ scanning for equipment", "Giving equipment to people and getting it back".
 | 1.8 | 2026-12-23 | Zebron platform team (written with Claude) | Module 17, third part (map, what is affected, tickets): staging only. Owner approval needed |
 | 1.9 | 2026-12-23 | Zebron platform team (written with Claude) | Module 13: accounts for cashiers. Module 6 course reviews and Module 17 third part are on zebron.org. Owner approval needed |
 | 1.10 | 2026-12-23 | Zebron platform team (written with Claude) | Module 17, fourth part (requests, approvals, orders, deliveries, suppliers): staging only. Owner approval needed |
+| 1.11 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-100 released is no longer marked as being tested. Owner approval needed |

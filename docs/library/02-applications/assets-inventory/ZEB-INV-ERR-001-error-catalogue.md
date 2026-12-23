@@ -3,7 +3,7 @@ id: ZEB-INV-ERR-001
 title: "Zebron Assets & Inventory: Error catalogue"
 application: Zebron Assets & Inventory
 type: Error catalogue
-version: 0.6
+version: 0.7
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -22,7 +22,7 @@ Every message of Assets & Inventory ends with its error ID, for example
 person's language; the ID is the same. The `STK`, `CNT` and `RFD` messages come
 with phase 2 (stock, on zebron.org since ZEB-PLT-RN-096), the `TKT` messages
 with phase 1b (tickets). The `REQ`, `PO`, `RCV` and `SUP` messages come with
-phase 3 (buying), which is **being tested and not on zebron.org yet**; all
+phase 3 (buying, on zebron.org since ZEB-PLT-RN-100); all
 others apply from phase 1.
 
 Escalate to a developer when an entry's "Must never happen" did happen, or when
@@ -590,7 +590,7 @@ of one of its tickets.
 
 ## ZINV-REQ: requests and approvals
 
-Being tested, not on zebron.org yet. Data: `tenants/{org}/requests/{id}`; the
+Data: `tenants/{org}/requests/{id}`; the
 rules, limits and rates in `settings/approvals`. **Must never happen:** a
 request approved by the person who made it, or by one person for two steps
 (except an owner). If it does, escalate as urgent with the request number.
@@ -611,7 +611,7 @@ request approved by the person who made it, or by one person for two steps
 
 ## ZINV-PO: purchase orders
 
-Being tested, not on zebron.org yet. Data: `tenants/{org}/purchaseOrders/{id}`.
+Data: `tenants/{org}/purchaseOrders/{id}`.
 **Must never happen:** an issued order whose lines, prices or total change, or
 two orders with one number.
 
@@ -625,7 +625,7 @@ two orders with one number.
 
 ## ZINV-RCV: deliveries
 
-Being tested, not on zebron.org yet. Data: `tenants/{org}/receipts/{id}`; stock
+Data: `tenants/{org}/receipts/{id}`; stock
 movements and items as for other receipts. **Must never happen:** the same
 delivery counted twice after a slow connection.
 
@@ -642,7 +642,7 @@ stock**; take an item registered by mistake out of use.
 
 ## ZINV-SUP: suppliers
 
-Being tested, not on zebron.org yet. Data: `tenants/{org}/suppliers/{id}`.
+Data: `tenants/{org}/suppliers/{id}`.
 
 | Error ID | Message shown | Cause | What the person can do | Diagnostic (support) |
 | --- | --- | --- | --- | --- |
@@ -667,3 +667,4 @@ Being tested, not on zebron.org yet. Data: `tenants/{org}/suppliers/{id}`.
 | 0.4 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-097 released is no longer marked as being tested. Owner approval needed |
 | 0.5 | 2026-12-23 | Zebron platform team (written with Claude) | Phase 3: `ZINV-REQ`, `ZINV-PO`, `ZINV-RCV` and `ZINV-SUP` (on staging only) |
 | 0.6 | 2026-12-23 | Zebron platform team (written with Claude) | `ZINV-ACC-005` (application access by role, being tested) |
+| 0.7 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-100 released is no longer marked as being tested. Owner approval needed |

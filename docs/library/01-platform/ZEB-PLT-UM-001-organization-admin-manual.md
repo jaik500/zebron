@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.22
+version: 1.23
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -204,8 +204,6 @@ ownership).
    **Administrator**. Both are emailed.
 
 ### Who may use each application (owners and administrators)
-
-*Being tested, not on zebron.org yet.*
 
 By default Zebron's roles decide who may use an application. You can make this
 stricter for **Zebron POS** and **Assets & Inventory**.
@@ -579,7 +577,7 @@ reason on that page; contact Zebron.
   Assets & Inventory, a request can name the equipment it is about: you see what
   else is affected and can send the item to repair from the ticket
   (manual ZEB-INV-UM-001, chapter 12).
-- **Purchase requests** (Assets & Inventory; being tested, not on zebron.org yet):
+- **Purchase requests** (Assets & Inventory):
   members ask, you approve and order. Set who approves which amount under
   **Assets and inventory → Rules → Approvals** (chapter 13 of the same manual).
 - The Knowledge Center has an article for each subject in this manual.
@@ -619,3 +617,4 @@ reason on that page; contact Zebron.
 | 1.20 | 2026-12-23 | Zebron platform team (written with Claude) | §5: **Learn more** on the application cards; **Workspace** menu; Organization Setup and Configuration above the Audit Log. Owner approval needed |
 | 1.21 | 2026-12-23 | Zebron platform team (written with Claude) | §17: purchase requests and approvals (Assets & Inventory, staging only). Owner approval needed |
 | 1.22 | 2026-12-23 | Zebron platform team (written with Claude) | §6: **Application access**, who may see, open, change and delete in each application (being tested). Owner approval needed |
+| 1.23 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-100 released is no longer marked as being tested. Owner approval needed |

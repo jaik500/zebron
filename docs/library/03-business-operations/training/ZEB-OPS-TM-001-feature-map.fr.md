@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Formation des employés Zebron : Carte des fonctionnalités"
 application: Business operations
 type: Training workbook
-version: 1.11
+version: 1.12
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -107,7 +107,8 @@ le [registre](../../REGISTER.md). Cette carte correspond à la version
 | Zebron Équipements et inventaire (Assets & Inventory) | Équipements, licences et services : qui a quoi, étiquettes QR, scan, retours | Les membres voient leurs équipements ; personnel et au-dessus, le registre | Carte du tableau de bord, une fois activé par Zebron | ✔ | 17 | [Manuel](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.fr.md) |
 | Stock, transferts, comptages au téléphone | Un seul stock pour magasins et entrepôts ; une vente le baisse ; on compte pendant les ventes | Le personnel voit et compte ; les gestionnaires modifient | **Équipements et inventaire → Stock**, **Comptages** | ✔ | 17 | [Manuel](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.fr.md) §8 à §10 |
 | Carte, ce qui est touché, demandes sur les équipements | Ce qui s’arrête si ceci s’arrête ; **Signaler un problème** ; réparation depuis une demande | Les membres signalent leurs propres équipements ; le personnel voit la carte ; les gestionnaires répondent | Un élément → **Carte**, **Demandes** ; **Mes équipements** | ✔ | 17 | [Manuel](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.fr.md) §11, §12 |
-| Demandes d’achat, approbations, bons de commande, livraisons, fournisseurs | Demander, approuver selon le montant, commander en PDF, recevoir avec étiquettes ; Zebron n’envoie rien aux fournisseurs | Tout le monde demande ; les gestionnaires approuvent, commandent et reçoivent ; les administrateurs règlent les montants | **Équipements et inventaire → Demandes**, **Bons de commande**, **Fournisseurs**, **Règles → Approbations** | **S** | 17 | [Manuel](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.fr.md) §13 |
+| Demandes d’achat, approbations, bons de commande, livraisons, fournisseurs | Demander, approuver selon le montant, commander en PDF, recevoir avec étiquettes ; Zebron n’envoie rien aux fournisseurs | Tout le monde demande ; les gestionnaires approuvent, commandent et reçoivent ; les administrateurs règlent les montants | **Équipements et inventaire → Demandes**, **Bons de commande**, **Fournisseurs**, **Règles → Approbations** | ✔ | 17 | [Manuel](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.fr.md) §13 |
+| Accès aux applications | Choisir le rôle le plus bas qui peut voir, ouvrir, modifier et supprimer dans Zebron POS et Équipements et inventaire ; plus strict que les rôles, jamais plus large | Propriétaire, administrateurs | **Administration → Accès aux applications** | ✔ | 17 | [Manuel](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.fr.md) §6 |
 | Remboursements et Ajuster le stock à la caisse | Rembourser la marchandise d’un reçu ; corriger le stock avec une raison | Gestionnaires | Caisse : **Journal**, **Produits** | ✔ | 13 | Manuel POS §11, §13 |
 
 > **Zebron POS :** son site réel a ouvert le 5 décembre 2026
@@ -167,3 +168,4 @@ les organisations :
 | 1.9 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Carte, ce qui est touché et demandes sur les équipements : staging seulement. Approbation du propriétaire nécessaire |
 | 1.10 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Les éléments publiés avec ZEB-PLT-RN-097 ne sont plus marqués « en cours d'essai ». Approbation du propriétaire nécessaire |
 | 1.11 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Demandes d’achat, bons de commande, livraisons et fournisseurs : staging seulement. Approbation du propriétaire nécessaire |
+| 1.12 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Ce que ZEB-PLT-RN-100 a publié n'est plus marqué « en cours d'essai ». Approbation du propriétaire nécessaire |

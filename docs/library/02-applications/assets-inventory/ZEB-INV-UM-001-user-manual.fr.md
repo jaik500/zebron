@@ -3,7 +3,7 @@ id: ZEB-INV-UM-001
 title: "Zebron Équipements et inventaire : Manuel d'utilisation"
 application: Zebron Assets & Inventory
 type: User manual
-version: 0.7
+version: 0.8
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -31,8 +31,7 @@ Aux personnes d'une organisation qui utilise Zebron Équipements et inventaire
 
 La version anglaise est `ZEB-INV-UM-001-user-manual.md`.
 
-> **Le chapitre 13 (demandes, bons de commande, livraisons et fournisseurs) est en
-> cours d'essai. Il n'est pas encore sur zebron.org.** Les rappels automatiques ne
+> Les rappels automatiques ne
 > font pas encore partie de l'application.
 
 ## 2. Avant de commencer
@@ -55,7 +54,7 @@ tout à droite contiennent les autres pages et actions.
 
 ### Si quelque chose est limité pour votre rôle
 
-*En cours d'essai, pas encore sur zebron.org.* Votre organisation peut réserver
+Votre organisation peut réserver
 l'application, ou les modifications et retraits, à des rôles plus élevés
 (**Administration → Accès aux applications**). Vous voyez alors moins de pages et de
 boutons, ou « Les administrateurs de votre organisation ont limité cela pour votre rôle.
@@ -420,8 +419,6 @@ personnel n'ouvre que les demandes qu'il a envoyées.
 
 ## 13. Acheter : demandes, bons de commande et livraisons
 
-> En cours d'essai. Pas encore sur zebron.org.
-
 Le chemin de « il nous le faut » à « c'est arrivé » : une **demande**, son
 **approbation**, un **bon de commande** par fournisseur, et la **livraison**.
 
@@ -595,3 +592,4 @@ au support Zebron avec l'étiquette de l'élément et une capture d'écran :
 | 0.5 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Les éléments publiés avec ZEB-PLT-RN-097 ne sont plus marqués « en cours d'essai ». Approbation du propriétaire nécessaire |
 | 0.6 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 13 : demandes, approbations, bons de commande, livraisons et fournisseurs (phase 3, en cours d'essai, pas encore sur zebron.org). Chapitres suivants renumérotés |
 | 0.7 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §2 : limites fixées par l'organisation, `ZINV-ACC-005` (en cours d'essai). Approbation du propriétaire nécessaire |
+| 0.8 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Ce que ZEB-PLT-RN-100 a publié n'est plus marqué « en cours d'essai ». Approbation du propriétaire nécessaire |

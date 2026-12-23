@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.10
+version: 1.11
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -874,9 +874,9 @@ interest, outcomes and speed », « How Zebron counts visits (privacy) ».
 **Objectif :** montrer à une organisation comment savoir ce qu’elle possède, qui
 l’a, et comment le récupérer.
 
-> **Sur zebron.org** pour les organisations où Zebron l’active, sauf la quatrième
-> partie (achats), qui est **en staging seulement** : ne la promettez pas encore.
-> Entraînez-vous sur staging.
+> **Sur zebron.org** pour les organisations où Zebron l'active. Exercez-vous sur
+> staging. Les propriétaires et administrateurs peuvent réserver cette application, et
+> Zebron POS, à certains rôles : **Administration → Accès aux applications**.
 
 **Démonstration** (Douala Supermarket → **Équipements et inventaire**)
 
@@ -1022,7 +1022,7 @@ qu’il arrête. Environ 30 minutes. Il faut un membre, un gestionnaire et trois
    auteur et les gestionnaires.
 4. Non. Seuls les e-mails habituels des demandes partent.
 
-### Quatrième partie : acheter (staging seulement)
+### Quatrième partie : acheter
 
 **Objectif :** suivre un achat de la demande à l’étiquette sur l’ordinateur neuf. Un
 seul processus, environ 45 minutes. Il faut quatre comptes : un membre, un
@@ -1120,3 +1120,4 @@ scanning for equipment », « Giving equipment to people and getting it back ».
 | 1.8 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Module 17, troisième partie (carte, ce qui est touché, demandes) : staging seulement. Approbation du propriétaire nécessaire |
 | 1.9 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : comptes des caissiers. Les avis sur les cours (module 6) et la troisième partie du module 17 sont sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.10 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Module 17, quatrième partie (demandes, approbations, bons de commande, livraisons, fournisseurs) : staging seulement. Approbation du propriétaire nécessaire |
+| 1.11 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Ce que ZEB-PLT-RN-100 a publié n'est plus marqué « en cours d'essai ». Approbation du propriétaire nécessaire |

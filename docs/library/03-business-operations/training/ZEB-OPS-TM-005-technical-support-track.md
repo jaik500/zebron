@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Zebron staff training: Technical support track"
 application: Business operations
 type: Training workbook
-version: 1.9
+version: 1.10
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -330,7 +330,7 @@ with Zebron POS alone):
 | I cannot link an eleventh item (ZINV-TKT-002) | At most 10 per ticket. Open a second ticket |
 | A ticket came to us with equipment on it | You see the names only. Ask the organization's manager for anything else; never ask for access to their register |
 
-**Requests, orders and deliveries** (staging only for now):
+**Requests, orders and deliveries**:
 
 | Question | Answer |
 | --- | --- |
@@ -833,3 +833,4 @@ number of sales, exact message, and "nothing was cleared".
 | 1.7 | 2026-12-23 | Zebron platform team (written with Claude) | Questions about the map and tickets about equipment (staging only). Owner approval needed |
 | 1.8 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-097 released is no longer marked as being tested. Owner approval needed |
 | 1.9 | 2026-12-23 | Zebron platform team (written with Claude) | Questions about requests, orders and deliveries (staging only). Owner approval needed |
+| 1.10 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-100 released is no longer marked as being tested. Owner approval needed |

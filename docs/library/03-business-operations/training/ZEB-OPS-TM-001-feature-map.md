@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Zebron staff training: Feature map"
 application: Business operations
 type: Training workbook
-version: 1.11
+version: 1.12
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -105,7 +105,8 @@ map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026
 | Zebron Assets & Inventory | Equipment, licences and services: who has what, QR tags, scanning, returns | Members see their equipment; staff and above the register | Dashboard card, once Zebron switches it on | ✔ | 17 | [Manual](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.md) |
 | Stock, transfers, counts by phone | One stock for shops and warehouses; a sale lowers it; count while selling | Staff see and count; managers change | **Assets and inventory → Stock**, **Counts** | ✔ | 17 | [Manual](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.md) §8 to §10 |
 | Map, what is affected, tickets about equipment | What stops if this stops; **Report a problem**; repair from a ticket | Members report their own equipment; staff see the map; managers answer | An item → **Map**, **Tickets**; **My equipment** | ✔ | 17 | [Manual](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.md) §11, §12 |
-| Purchase requests, approvals, purchase orders, deliveries, suppliers | Ask, approve by amount, order as a PDF, receive with tags; Zebron sends nothing to suppliers | Everyone asks; managers approve, order and receive; administrators set the amounts | **Assets and inventory → Requests**, **Purchase orders**, **Suppliers**, **Rules → Approvals** | **S** | 17 | [Manual](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.md) §13 |
+| Purchase requests, approvals, purchase orders, deliveries, suppliers | Ask, approve by amount, order as a PDF, receive with tags; Zebron sends nothing to suppliers | Everyone asks; managers approve, order and receive; administrators set the amounts | **Assets and inventory → Requests**, **Purchase orders**, **Suppliers**, **Rules → Approvals** | ✔ | 17 | [Manual](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.md) §13 |
+| Application access | Choose the lowest role that may see, open, change and delete in Zebron POS and Assets & Inventory; stricter than the role rules, never wider | Owner, administrators | **Administration → Application access** | ✔ | 17 | [Manual](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.md) §6 |
 | Refunds and Adjust stock at the till | Refund goods of a receipt; correct stock with a reason | Managers | Till: **Journal**, **Products** | ✔ | 13 | POS manual §11, §13 |
 
 > **Zebron POS:** its live website opened on 5 December 2026
@@ -164,3 +165,4 @@ For organizations:
 | 1.9 | 2026-12-23 | Zebron platform team (written with Claude) | Map, what is affected and tickets about equipment: on staging only. Owner approval needed |
 | 1.10 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-097 released is no longer marked as being tested. Owner approval needed |
 | 1.11 | 2026-12-23 | Zebron platform team (written with Claude) | Purchase requests, orders, deliveries and suppliers: on staging only. Owner approval needed |
+| 1.12 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-100 released is no longer marked as being tested. Owner approval needed |

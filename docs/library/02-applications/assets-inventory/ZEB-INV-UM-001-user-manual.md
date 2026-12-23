@@ -3,7 +3,7 @@ id: ZEB-INV-UM-001
 title: "Zebron Assets & Inventory: User manual"
 application: Zebron Assets & Inventory
 type: User manual
-version: 0.7
+version: 0.8
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -30,8 +30,7 @@ People in an organization that uses Zebron Assets & Inventory:
 
 The French version is `ZEB-INV-UM-001-user-manual.fr.md`.
 
-> **Chapter 13 (requests, purchase orders, deliveries and suppliers) is being
-> tested. It is not on zebron.org yet.** Automatic reminders are not part of the
+> Automatic reminders are not part of the
 > application yet.
 
 ## 2. Before you start
@@ -54,7 +53,7 @@ dots at the far right hold the other pages and actions.
 
 ### If something is limited for your role
 
-*Being tested, not on zebron.org yet.* Your organization can keep the application,
+Your organization can keep the application,
 or changing and retiring in it, for higher roles (**Administration → Application
 access**). You then see fewer pages and buttons, or "Your organization's administrators
 have limited this for your role. (ZINV-ACC-005)". **My equipment** and your own purchase
@@ -384,8 +383,6 @@ often may be better replaced. Staff open only the tickets they sent.
 
 ## 13. Buying: requests, orders and deliveries
 
-> Being tested. Not on zebron.org yet.
-
 The way from "we need it" to "it is here": a **request**, its **approval**, one
 **purchase order** for each supplier, and the **delivery**.
 
@@ -548,3 +545,4 @@ help**.
 | 0.5 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-097 released is no longer marked as being tested. Owner approval needed |
 | 0.6 | 2026-12-23 | Zebron platform team (written with Claude) | Chapter 13: requests, approvals, purchase orders, deliveries and suppliers (phase 3, being tested, not on zebron.org yet). Later chapters renumbered |
 | 0.7 | 2026-12-23 | Zebron platform team (written with Claude) | §2: limits set by the organization, `ZINV-ACC-005` (being tested). Owner approval needed |
+| 0.8 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-100 released is no longer marked as being tested. Owner approval needed |

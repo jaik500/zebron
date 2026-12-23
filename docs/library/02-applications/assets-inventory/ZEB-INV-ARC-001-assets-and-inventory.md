@@ -3,7 +3,7 @@ id: ZEB-INV-ARC-001
 title: "Zebron Assets & Inventory (design)"
 application: Zebron Assets & Inventory
 type: Architecture
-version: 0.11
+version: 0.12
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -20,7 +20,7 @@ language: en
 **Draft for the owner's approval.** Phase 1 is on zebron.org since
 23 December 2026 (ZEB-PLT-RN-095), phase 2 since ZEB-PLT-RN-096, switched on
 per organization. Phase 1b is there since ZEB-PLT-RN-097.
-Phase 3 is built and on staging only. Phase 4 is not built. Where the built
+Phase 3 is there since ZEB-PLT-RN-100. Phase 4 is not built. Where the built
 phases differ from the text below, sections 15.4 to 15.7 are right.
 
 This document turns the ideas and the screen mockup the owner approved on
@@ -1322,7 +1322,7 @@ database, and wait until it is ready; 2. functions `inventoryAction`,
 `listAllSupportTickets`; 3. the platform's web application. The pages now on
 production keep working after steps 1 and 2. No data migration.
 
-### 15.7 Phase 3 as built (23 December 2026, on staging only)
+### 15.7 Phase 3 as built (on zebron.org since 23 December 2026, ZEB-PLT-RN-100)
 
 | Subject | As built |
 | --- | --- |
@@ -1509,3 +1509,4 @@ with phase 1). Messages people can meet show the ID.
 | 0.9 | 2026-12-23 | Zebron platform team (written with Claude) | Phase 1b built, on staging only: section 15.6 records where it differs from sections 5.6, 5.7, 5.10, 7.4 and 9; error IDs ZINV-TKT-003 and -004 |
 | 0.10 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-097 released is no longer marked as being tested. Owner approval needed |
 | 0.11 | 2026-12-23 | Zebron platform team (written with Claude) | Phase 3 built, on staging only: section 15.7 records where it differs from sections 5.3 and 10.6, and the release order; error area `SUP`; decision 18 |
+| 0.12 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-100 released is no longer marked as being tested. Owner approval needed |

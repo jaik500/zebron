@@ -3,7 +3,7 @@ id: ZEB-PLT-ARC-005
 title: "Platform: Access switches and delegation (design)"
 application: Platform
 type: Architecture
-version: 1.3
+version: 1.4
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -143,7 +143,7 @@ so a restriction reaches it when it is online again.
 
 ### 4.2 Application access as built (first two applications)
 
-Built for Zebron POS and Assets & Inventory; on production only when a release note says so.
+Built for Zebron POS and Assets & Inventory; on zebron.org since 23 December 2026 (ZEB-PLT-RN-100).
 
 - **Where it is saved:** `organizations/{org}/applications/{app}.access = { see, open, edit, delete }`,
   role ranks 1 (member) to 5 (owner), not in `organizationAccess`: the screens already load this
@@ -316,3 +316,4 @@ organization applications (`organizations/{id}/applications/{appId}`).
 | 1.1 | 2026-12-23 | Zebron platform team (written with Claude) | §4.1 and decision 5: see, open, edit and delete for each application, by lowest role, from the owner's request; room left in the rules corrected |
 | 1.2 | 2026-12-23 | Zebron owner (written with Claude) | Decision 5 approved ("Approve it"): application access by lowest role. Decisions 1 to 4 stay open |
 | 1.3 | 2026-12-23 | Zebron platform team (written with Claude) | §4.2: application access as built; levels saved on the application's own record; sales always accepted |
+| 1.4 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-100 released is no longer marked as being tested. Owner approval needed |

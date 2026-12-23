@@ -3,7 +3,7 @@ id: ZEB-POS-UM-001
 title: "Zebron POS : Manuel du caissier et du gérant"
 application: Zebron POS
 type: User manual
-version: 1.4
+version: 1.5
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -120,7 +120,7 @@ connecter.
 
 ### Si votre organisation a limité la caisse
 
-*En cours d'essai, pas encore sur zebron.org.* Les propriétaires et administrateurs
+Les propriétaires et administrateurs
 peuvent réserver la caisse à certains rôles (Zebron, **Administration → Accès aux applications**). Alors :
 
 - « Les administrateurs de votre organisation ont réservé Zebron POS à d’autres rôles. Demandez à un administrateur si vous en avez besoin. » : votre rôle ne peut pas ouvrir la caisse ici.
@@ -422,3 +422,4 @@ mélangeraient.
 | 1.2 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Ancien prix ou stock après un changement de caissier : recharger la page. Approbation du propriétaire nécessaire |
 | 1.3 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §4 : comptes des caissiers (un par personne, fin de service, départ). Corrigé : chaque connexion demande internet, pas seulement la première. Approbation du propriétaire nécessaire |
 | 1.4 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §4 : ce que chacun voit quand l'organisation a limité la caisse à certains rôles (en cours d'essai). Approbation du propriétaire nécessaire |
+| 1.5 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Ce que ZEB-PLT-RN-100 a publié n'est plus marqué « en cours d'essai ». Approbation du propriétaire nécessaire |
