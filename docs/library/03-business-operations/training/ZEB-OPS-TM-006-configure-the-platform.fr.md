@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-006
 title: "Formation des employés Zebron : Configurer la plateforme du début à la fin"
 application: Business operations
 type: Training workbook
-version: 0.2
+version: 0.3
 status: Draft
 owner: Zebron platform team
 approved_by: —
@@ -253,8 +253,9 @@ lit.
 L’organisation demande **Rendez-vous**, ou vous l’ajoutez : Admin → **Online
 booking → Add online booking**. L’organisation règle ensuite sa page, ses heures,
 son personnel et ses services. **Vérifier :** sa page de réservation s’ouvre sans
-compte. Demandez au propriétaire de regarder le **fuseau horaire** : lors de notre
-essai, une organisation du Cameroun commençait avec America/New_York.
+compte. Le **fuseau horaire** commence par celui du pays de l’organisation (Cameroun :
+Africa/Douala). Les pages enregistrées avant le 23 décembre 2026 gardent leur ancien
+fuseau : demandez au propriétaire de vérifier.
 
 ### Arrêter une application, ou tout
 
@@ -447,8 +448,6 @@ de réservation s’est ouverte sans compte, et qu’elle est maintenant archiv�
 
 - Le type d’activité, la devise, le fuseau horaire et la langue d’une organisation ne
   se changent sur aucune page accessible. Demandez à un développeur.
-- Les invitations envoyées ne peuvent pas être listées, renvoyées ni annulées. Elles
-  expirent après 7 jours.
 - Les choix d’intégration **Rôle par défaut des membres**, **Autoriser l’inscription
   libre**, **Notifications aux administrateurs** et les deux couleurs sont
   enregistrés, mais nous n’avons rien trouvé qui les utilise. La couleur qui compte
@@ -470,3 +469,4 @@ de réservation s’est ouverte sans compte, et qu’elle est maintenant archiv�
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Première version, essayée sur staging. Approbation du propriétaire nécessaire |
 | 0.2 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Partie 8 : les interrupteurs marchent aussi sur zebron.org (ZEB-PLT-RN-093). Approbation du propriétaire nécessaire |
+| 0.3 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | La réservation commence avec le fuseau du pays ; les invitations envoyées se gèrent. Approbation du propriétaire nécessaire |

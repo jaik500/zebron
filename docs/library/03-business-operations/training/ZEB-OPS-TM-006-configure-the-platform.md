@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-006
 title: "Zebron staff training: Configure the platform from start to finish"
 application: Business operations
 type: Training workbook
-version: 0.2
+version: 0.3
 status: Draft
 owner: Zebron platform team
 approved_by: —
@@ -244,9 +244,10 @@ To refuse, write a note first: **Reject** needs it, and the organization reads i
 
 An organization requests **Appointments**, or you add it: Admin → **Online booking
 → Add online booking**. The organization then sets its page, hours, staff and
-services. **Check:** its booking page opens without an account. Ask the owner to
-look at the **Time zone**: a Cameroon organization started with America/New_York in
-our test.
+services. **Check:** its booking page opens without an account. The
+**Time zone** starts with the organization's country (Cameroon: Africa/Douala).
+Booking pages saved before 23 December 2026 keep the zone they had: ask the owner to
+look.
 
 ### Stop one application, or everything
 
@@ -435,8 +436,6 @@ page opened without an account, and it is now archived.
 
 - An organization's type of business, currency, time zone and language cannot be
   changed on any page people can reach. Ask a developer.
-- Sent invitations cannot be listed, sent again or cancelled. They end after 7
-  days.
 - The onboarding choices **Default Member Role**, **Allow Self Registration**,
   **Administrator Notifications** and the two colors are saved, but we found
   nothing that uses them. The color that counts is in **Appearance**.
@@ -457,3 +456,4 @@ page opened without an account, and it is now archived.
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-23 | Zebron platform team (written with Claude) | First draft, tried on staging. Owner approval needed |
 | 0.2 | 2026-12-23 | Zebron platform team (written with Claude) | Part 8: the switches work on zebron.org too (ZEB-PLT-RN-093). Owner approval needed |
+| 0.3 | 2026-12-23 | Zebron platform team (written with Claude) | Booking starts with the country's time zone; sent invitations can be managed. Owner approval needed |

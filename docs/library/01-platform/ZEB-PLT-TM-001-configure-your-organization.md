@@ -3,7 +3,7 @@ id: ZEB-PLT-TM-001
 title: "Zebron training: Configure your organization from start to finish"
 application: Platform
 type: Training workbook
-version: 0.1
+version: 0.2
 status: Draft
 owner: Zebron platform team
 approved_by: —
@@ -189,7 +189,8 @@ Gear on **Appointments** → **Online booking settings**.
 
 1. **Booking page:** **Business name**, **Booking address** (3 letters or numbers at
    least), phone, address, **Time zone**, **Language of your notices**.
-   **Look at the time zone:** it may not be yours at first.
+   **Look at the time zone:** it starts with your country's; change it if you work
+   somewhere else.
 2. **Booking rules:** minimum notice, how far ahead, start times, and **Approve each
    booking before it is confirmed** if you want to say yes yourself.
 3. **Hours:** switch each day on or off, **Add a break**, **Closed dates**.
@@ -212,7 +213,8 @@ above, only for roles below their own.
 | 1 | You | **Invite member**: email and role → send | An email with a link arrives | "Invitation created for …" and its end date |
 | 2 | You | If needed, **Share invite on WhatsApp** | The same link | — |
 | 3 | Invited person | Opens the link, signs in **with the invited email**, **Accept Invitation** | — | They see your dashboard |
-| 4 | You | Look at the list | The person is there | The role is right |
+| 4 | You | No answer? **Sent invitations** → **Send again**, or **Cancel invitation** for a wrong address | The email arrives again, or the link stops working | A green message confirms it |
+| 5 | You | Look at the member list | The person is there | The role is right |
 
 **Which role?** Give the lowest role that lets the person do the work.
 
@@ -226,15 +228,14 @@ above, only for roles below their own.
 - **Change it:** the **Role** menu. **Remove access:** **Deactivate**
   (**Reactivate** gives it back). A page already open can keep the old access for up
   to one hour.
-- An invitation ends after **7 days**. There is no list of sent invitations, and you
-  cannot cancel one: check the address before you send. Send a new one when it has
-  ended.
+- An invitation ends after **7 days**. **Send again** gives 7 more days, also when it
+  has expired. You can do this for roles below your own.
 - **Employees** is something else: a file about people who work for you. It gives no
   access.
 
 Messages the invited person may meet: "The signed-in account does not match the email
 address…" (sign out, and sign in with the invited address) · "This invitation is no
-longer available" (send a new one) · "This invitation has already been accepted" (they
+longer available" (expired or cancelled: use **Send again**, or invite again) · "This invitation has already been accepted" (they
 are already in).
 
 ## Part 7. News, dashboards and mailbox (15 minutes)
@@ -295,7 +296,7 @@ one working application, and you found your own changes in the audit log.
 | Inviting everyone first | People find an empty dashboard | Parts 3 to 5 first |
 | Giving **Administrator** to be quick | Too many people can change everything | The lowest role that works |
 | The invited person signs in with another email | The invitation refuses them | Use the invited address |
-| Leaving the first **time zone** in booking | Customers see the wrong times | Check it, then **Save** |
+| Not checking the **time zone** in booking | Customers may see the wrong times | Check it, then **Save** |
 | Closing the page before **Save** | "You have unsaved changes." and the work is lost | **Save**, then check |
 
 ## 7. One-page checklist
@@ -331,13 +332,13 @@ one working application, and you found your own changes in the audit log.
 2. Ask Zebron with **My Account → Help & Support**. The page is read-only for you.
 3. The owner approves it, then Zebron, then its card appears. Then you set it up.
 4. **Staff**.
-5. Send a new one: it ended after 7 days. Check the email address first.
+5. It ended after 7 days. Check the address under **Sent invitations**, then press
+   **Send again**.
 
 ## 9. Not possible today
 
 - Changing your country, currency, time zone or type of business yourself: ask Zebron
   support.
-- Seeing or cancelling sent invitations.
 - Turning an application off for one group of people: the role decides.
 - Paying Zebron online: no prices are set up yet.
 
@@ -356,3 +357,4 @@ what you were doing, the exact message, and add a picture.
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-23 | Zebron platform team (written with Claude) | First draft, tried on a test organization. Owner approval needed |
+| 0.2 | 2026-12-23 | Zebron platform team (written with Claude) | Parts 5 and 6: sent invitations can be sent again and cancelled; booking starts with the country's time zone. Owner approval needed |

@@ -1,5 +1,3 @@
-import { Timestamp } from 'firebase/firestore';
-
 export type OrganizationInvitationStatus =
   | 'pending'
   | 'accepted'
@@ -12,6 +10,7 @@ export type OrganizationInvitationRole =
   | 'org_staff'
   | 'org_member';
 
+/** An invitation as `getOrganizationInvitations` sends it. */
 export interface OrganizationInvitation {
   id: string;
 
@@ -22,15 +21,11 @@ export interface OrganizationInvitation {
 
   role: OrganizationInvitationRole;
 
-  invitedByUserId: string;
-
   status: OrganizationInvitationStatus;
 
-  expiresAt: Timestamp;
+  createdAtMillis: number | null;
+  expiresAtMillis: number | null;
 
-  acceptedAt?: Timestamp | null;
-  acceptedByUserId?: string | null;
-
-  createdAt: Timestamp;
-  updatedAt: Timestamp;
+  /** Whether the person asking may send it again or cancel it. */
+  canManage: boolean;
 }

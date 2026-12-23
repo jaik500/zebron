@@ -1,6 +1,8 @@
 import { HttpsError, onCall } from 'firebase-functions/v2/https';
 import { getFirestore, FieldValue } from 'firebase-admin/firestore';
+import { canHandleInvitation } from './organization-invitation-roles';
 import { OrganizationInvitationRecord } from './organization-invitation.types';
+import { isPlatformAdministrator } from './platform-admin-authorization';
 
 import {
   advanceOnboarding,
@@ -9,137 +11,65 @@ import {
 } from './organization-onboarding-transition';
 
 
-/**
- * Verify that the caller has permission to manage
- * organization invitations.
- */
-async function requireOrganizationInvitationAdmin(
-  organizationId: string,
-  uid: string,
-  options: { requireInviteStep?: boolean } = {},
-): Promise<{
-  organization: FirebaseFirestore.DocumentData;
-  onboarding: FirebaseFirestore.DocumentData;
-}> {
-  const db = getFirestore();
-
-  const organizationRef = db.collection('organizations').doc(organizationId);
-
-  const onboardingRef = db.collection('organizationOnboarding').doc(organizationId);
-
-  const membershipRef = db.collection('organizationMemberships').doc(`${uid}_${organizationId}`);
-
-  const [organizationSnapshot, onboardingSnapshot, membershipSnapshot] = await Promise.all([
-    organizationRef.get(),
-    onboardingRef.get(),
-    membershipRef.get(),
-  ]);
-
-  if (!organizationSnapshot.exists) {
-    throw new HttpsError('not-found', 'Organization not found.');
-  }
-
-  if (!onboardingSnapshot.exists) {
-    throw new HttpsError(
-      'failed-precondition',
-      'Organization onboarding has not been initialized.',
-    );
-  }
-
-  const organization = organizationSnapshot.data() ?? {};
-
-  const onboarding = onboardingSnapshot.data() ?? {};
-
-  if (!membershipSnapshot.exists) {
-    throw new HttpsError(
-      'permission-denied',
-      'You do not have permission to manage organization invitations.',
-    );
-  }
-
-  const membership = membershipSnapshot.data() ?? {};
-
-  const role = membership.role;
-
-  if (membership.active !== true || (role !== 'org_owner' && role !== 'org_admin')) {
-    throw new HttpsError(
-      'permission-denied',
-      'Only organization owners and administrators can manage invitations.',
-    );
-  }
-
-  // Reading invitations is also needed when reviewing a completed
-  // onboarding step. Only invitation creation should require the active
-  // Invite Team step.
-  if (options.requireInviteStep === true) {
-    if (organization.status !== 'onboarding') {
-      throw new HttpsError('failed-precondition', 'Organization onboarding is no longer active.');
-    }
-
-    if (onboarding.status !== 'in_progress') {
-      throw new HttpsError('failed-precondition', 'Organization onboarding is not in progress.');
-    }
-
-    if (onboarding.currentStep !== 'invite_members') {
-      throw new HttpsError(
-        'failed-precondition',
-        'The organization is not currently on the Invite Team step.',
-      );
-    }
-  }
-
-  return {
-    organization,
-    onboarding,
-  };
-}
+const millis = (value: unknown): number | null =>
+  typeof (value as { toMillis?: unknown } | null | undefined)?.toMillis === 'function' ?
+    (value as { toMillis: () => number }).toMillis() :
+    value instanceof Date ? value.getTime() : null;
 
 /**
- * Retrieve invitations for the current organization.
+ * An organization's invitations, newest first, for its managers and above
+ * and platform administrators. `canManage` says whether the caller may
+ * resend or cancel each one (roles below their own).
  */
 export const getOrganizationInvitations = onCall(
   {
     region: 'us-central1',
   },
   async (request) => {
-    if (!request.auth) {
+    const uid = request.auth?.uid;
+    if (!uid) {
       throw new HttpsError('unauthenticated', 'You must be signed in.');
     }
 
-    const data = request.data as Record<string, unknown>;
-
-    const organizationId =
-      typeof data.organizationId === 'string' ? data.organizationId.trim() : '';
-
-    if (!organizationId) {
+    const data = (request.data ?? {}) as Record<string, unknown>;
+    const organizationId = typeof data.organizationId === 'string' ? data.organizationId.trim() : '';
+    if (!/^[A-Za-z0-9_-]{1,128}$/.test(organizationId)) {
       throw new HttpsError('invalid-argument', 'Organization ID is required.');
     }
 
-    const uid = request.auth.uid;
-
-    await requireOrganizationInvitationAdmin(organizationId, uid);
-
     const db = getFirestore();
+    const [membership, isAdmin] = await Promise.all([
+      db.doc(`organizationMemberships/${uid}_${organizationId}`).get(),
+      isPlatformAdministrator(request),
+    ]);
+    const role = membership.get('active') === true ? membership.get('role') : null;
+    if (!isAdmin && !canHandleInvitation(role, 'org_member')) {
+      throw new HttpsError(
+        'permission-denied',
+        'Only organization owners, administrators and managers can see invitations.',
+      );
+    }
 
     const snapshot = await db
       .collection('organizationInvitations')
       .where('organizationId', '==', organizationId)
       .get();
 
-    const invitations = snapshot.docs.map((snapshot) => {
-      const data = snapshot.data() as OrganizationInvitationRecord;
-
+    const invitations = snapshot.docs.map((document) => {
+      const invitation = document.data() as OrganizationInvitationRecord;
       return {
-        id: snapshot.id,
-        ...data,
+        id: document.id,
+        organizationId,
+        email: invitation.email,
+        normalizedEmail: invitation.normalizedEmail,
+        role: invitation.role,
+        status: invitation.status,
+        createdAtMillis: millis(invitation.createdAt),
+        expiresAtMillis: millis(invitation.expiresAt),
+        canManage: isAdmin || canHandleInvitation(role, invitation.role),
       };
     });
-    invitations.sort((a, b) => {
-      const aTime = a.createdAt?.toMillis?.() ?? 0;
-      const bTime = b.createdAt?.toMillis?.() ?? 0;
-
-      return bTime - aTime;
-    });
+    invitations.sort((one, other) => (other.createdAtMillis ?? 0) - (one.createdAtMillis ?? 0));
 
     return {
       invitations,

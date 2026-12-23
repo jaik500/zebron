@@ -85,6 +85,17 @@ export class OrganizationInvitationService {
     return result.data;
   }
 
+  /** Sends the email again and gives the invitation 7 more days. */
+  async resendInvitation(invitationId: string): Promise<{ expiresAt: string }> {
+    const callable = httpsCallable<{ invitationId: string }, { expiresAt: string }>(this.functions, 'resendOrganizationInvitation');
+    return (await callable({ invitationId })).data;
+  }
+
+  /** The link stops working. */
+  async cancelInvitation(invitationId: string): Promise<void> {
+    await httpsCallable(this.functions, 'cancelOrganizationInvitation')({ invitationId });
+  }
+
   async completeInviteMembersStep(
     organizationId: string,
   ): Promise<CompleteOrganizationInviteStepResponse> {

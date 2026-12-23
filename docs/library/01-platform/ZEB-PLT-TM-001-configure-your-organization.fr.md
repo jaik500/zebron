@@ -3,7 +3,7 @@ id: ZEB-PLT-TM-001
 title: "Formation Zebron : Configurer votre organisation du début à la fin"
 application: Platform
 type: Training workbook
-version: 0.1
+version: 0.2
 status: Draft
 owner: Zebron platform team
 approved_by: —
@@ -196,8 +196,8 @@ Engrenage de **Rendez-vous** → réglages de la **Réservation en ligne**.
 
 1. **Page de réservation :** **Nom de l’entreprise**, **Adresse de réservation** (3
    lettres ou chiffres au moins), téléphone, adresse, **Fuseau horaire**, **Langue de
-   vos avis**. **Regardez le fuseau horaire :** au début, ce n’est peut-être pas le
-   vôtre.
+   vos avis**. **Regardez le fuseau horaire :** il commence
+   par celui de votre pays ; changez-le si vous travaillez ailleurs.
 2. **Règles de réservation :** préavis, délai maximal, heures de début, et **Approuver
    chaque réservation avant sa confirmation** si vous voulez dire oui vous-même.
 3. **Heures :** activez ou non chaque jour, **Ajouter une pause**, **Jours de
@@ -222,7 +222,8 @@ seulement pour des rôles inférieurs au leur.
 | 1 | Vous | **Inviter un membre** : e-mail et rôle → envoyer | Un e-mail avec un lien arrive | Un message confirme l’invitation et sa date de fin |
 | 2 | Vous | Au besoin, **Partager l’invitation sur WhatsApp** | Le même lien | — |
 | 3 | Personne invitée | Ouvre le lien, se connecte **avec l’e-mail invité**, **Accepter l’invitation** | — | Elle voit votre tableau de bord |
-| 4 | Vous | Regardez la liste | La personne y est | Le rôle est le bon |
+| 4 | Vous | Pas de réponse ? **Invitations envoyées** → **Renvoyer**, ou **Annuler l’invitation** si l’adresse est fausse | L’e-mail arrive de nouveau, ou le lien ne marche plus | Un message vert le confirme |
+| 5 | Vous | Regardez la liste des membres | La personne y est | Le rôle est le bon |
 
 **Quel rôle ?** Donnez le rôle le plus bas qui permet de faire le travail.
 
@@ -235,16 +236,15 @@ seulement pour des rôles inférieurs au leur.
 
 - **Le changer :** le menu **Rôle**. **Retirer l’accès :** **Désactiver** (**Réactiver**
   le rend). Une page déjà ouverte peut garder l’ancien accès jusqu’à une heure.
-- Une invitation expire après **7 jours**. Il n’y a pas de liste des invitations
-  envoyées, et vous ne pouvez pas en annuler une : vérifiez l’adresse avant d’envoyer.
-  Envoyez-en une nouvelle quand elle a expiré.
+- Une invitation expire après **7 jours**. **Renvoyer** donne 7 jours de plus,
+  même quand elle a expiré. Cela vaut pour les rôles inférieurs au vôtre.
 - **Employés** est autre chose : un dossier sur les gens qui travaillent pour vous. Il
   ne donne aucun accès.
 
 Messages que la personne invitée peut voir : « Le compte connecté ne correspond pas à
 l’adresse e-mail qui a reçu cette invitation. » (se déconnecter, puis se connecter avec
-l’adresse invitée) · « Cette invitation n’est plus disponible. » (envoyez-en une
-nouvelle) · « Cette invitation a déjà été acceptée. » (la personne est déjà membre).
+l’adresse invitée) · « Cette invitation n’est plus disponible. » (expirée ou
+annulée : **Renvoyer**, ou invitez de nouveau) · « Cette invitation a déjà été acceptée. » (la personne est déjà membre).
 
 ## Partie 7. Nouvelles, tableaux de bord et messagerie (15 minutes)
 
@@ -344,13 +344,13 @@ journal d’audit.
 3. Le propriétaire l’approuve, puis Zebron, puis sa carte apparaît. Ensuite vous la
    réglez.
 4. **Personnel**.
-5. Envoyez-en une nouvelle : elle a expiré après 7 jours. Vérifiez d’abord l’adresse.
+5. Elle a expiré après 7 jours. Vérifiez l’adresse dans **Invitations envoyées**, puis
+   choisissez **Renvoyer**.
 
 ## 9. Pas possible aujourd’hui
 
 - Changer vous-même votre pays, votre devise, votre fuseau horaire ou votre type
   d’activité : demandez à l’assistance Zebron.
-- Voir ou annuler les invitations envoyées.
 - Arrêter une application pour un seul groupe de personnes : c’est le rôle qui décide.
 - Payer Zebron en ligne : aucun prix n’est encore fixé.
 
@@ -369,3 +369,4 @@ assistance**. Dites ce que vous faisiez, le message exact, et ajoutez une image.
 | Version | Date | Auteur | Modification |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Première version, essayée sur une organisation de test. Approbation du propriétaire nécessaire |
+| 0.2 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Parties 5 et 6 : les invitations envoyées peuvent être renvoyées et annulées ; la réservation commence avec le fuseau du pays. Approbation du propriétaire nécessaire |

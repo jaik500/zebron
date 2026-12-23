@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.14
+version: 1.15
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -169,8 +169,16 @@ d’une personne, puis Entrée.
 4. Envoyez. La personne reçoit un e-mail avec un lien. Vous pouvez aussi
    **Partager l’invitation sur WhatsApp**.
 
-Une invitation expire après 7 jours. Les invitations envoyées ne sont pas listées
-et ne peuvent pas être annulées : vérifiez l’adresse avant d’envoyer.
+Une invitation expire après 7 jours. **Invitations envoyées**, dans la même section,
+montre celles qui attendent une réponse et celles qui ont expiré depuis moins de
+60 jours :
+
+- **Renvoyer** envoie de nouveau l’e-mail et donne 7 jours de plus (une fois par
+  minute au plus).
+- L’icône verte WhatsApp partage le même lien.
+- **Annuler l’invitation** rend le lien inutilisable.
+
+Ces boutons n’apparaissent que pour les rôles inférieurs au vôtre.
 
 **Ce que fait la personne invitée :** elle ouvre le lien, choisit **Se
 connecter** avec l’adresse invitée (ou **Créer un compte** d’abord), puis
@@ -629,3 +637,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.12 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : Équipements et Équipements à rendre sur la fiche d’employé (Équipements et inventaire). Approbation du propriétaire nécessaire |
 | 1.13 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §12 : avis et retours sur les cours de l’organisation. Approbation du propriétaire nécessaire |
 | 1.14 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §4 à §8 corrigés d’après les vraies pages : le propriétaire est le compte qui envoie la demande ; profil en lecture seule après l’intégration ; pays changé par Zebron ; contenu d’Administration ; invitations. Approbation du propriétaire nécessaire |
+| 1.15 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : les invitations envoyées sont listées et peuvent être renvoyées ou annulées ; une nouvelle page de réservation commence avec le fuseau horaire de votre pays. Approbation du propriétaire nécessaire |

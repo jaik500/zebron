@@ -30,6 +30,10 @@ import {
 } from "../../functions/src/organization-invitation-resend";
  
 import {
+  getOrganizationInvitations,
+} from "../../functions/src/organization-invitations";
+ 
+import {
   formatInvitationExpiration,
 } from "../../functions/src/organization-email-outbox";
  
@@ -552,6 +556,37 @@ describe("resendOrganizationInvitation", () => {
       expect(result.success).toBe(true);
     });
  
+    it("rejects a manager resending an administrator's invitation", async () => {
+      await seedOrganization();
+      await seedMembership("manager-user", "org_manager");
+      await seedInvitation("inv-admin-role", { role: "org_admin", status: "expired" });
+
+      await expect(
+        resendOrganizationInvitation.run(
+          createCallableRequest("manager-user", "manager@example.com", { invitationId: "inv-admin-role" }),
+        ),
+      ).rejects.toMatchObject({ code: "permission-denied" });
+      expect((await getInvitation("inv-admin-role")).get("status")).toBe("expired");
+    });
+
+    it("lists invitations for managers, with what they may handle, and for nobody below", async () => {
+      await seedOrganization();
+      await seedMembership("manager-user", "org_manager");
+      await seedMembership("staff-user", "org_staff");
+      await seedInvitation("inv-member");
+      await seedInvitation("inv-admin-role", { role: "org_admin" });
+      await seedInvitation("inv-elsewhere", { organizationId: "org-other" });
+      const list = (uid: string) => getOrganizationInvitations.run(
+        createCallableRequest(uid, `${uid}@example.com`, { organizationId: TEST_ORGANIZATION_ID }),
+      );
+
+      const { invitations } = await list("manager-user");
+      expect(Object.fromEntries(invitations.map((item) => [item.id, item.canManage]))).toEqual({ "inv-member": true, "inv-admin-role": false });
+      expect(invitations[0].expiresAtMillis).toBe(Date.parse("2026-10-05T12:00:00.000Z"));
+      await expect(list("staff-user")).rejects.toMatchObject({ code: "permission-denied" });
+      await expect(list("stranger")).rejects.toMatchObject({ code: "permission-denied" });
+    });
+
     it("rejects org_staff from resending an invitation", async () => {
       await seedOrganization();
  
@@ -1272,8 +1307,8 @@ describe("resendOrganizationInvitation", () => {
         await seedOrganization();
  
         await seedMembership(
-          "admin-user",
-          "org_admin",
+          "owner-user",
+          "org_owner",
         );
  
         await seedInvitation(
@@ -1286,8 +1321,8 @@ describe("resendOrganizationInvitation", () => {
         const result =
           await resendOrganizationInvitation.run(
             createCallableRequest(
-              "admin-user",
-              "admin@example.com",
+              "owner-user",
+              "owner@example.com",
               {
                 invitationId:
                   `inv-role-${role}`,

@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.14
+version: 1.15
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -153,8 +153,15 @@ press Enter.
 4. Send. The person gets an email with a link. You can also **Share invite on
    WhatsApp**.
 
-An invitation ends after 7 days. Sent invitations are not listed and cannot be
-cancelled: check the address before you send.
+An invitation ends after 7 days. **Sent invitations**, in the same section, lists
+those waiting for an answer and those that expired in the last 60 days:
+
+- **Send again** sends the email again and gives 7 more days (once a minute at
+  most).
+- The green WhatsApp icon shares the same link.
+- **Cancel invitation** makes the link stop working.
+
+You see these buttons only for roles below your own.
 
 **What the invited person does:** open the link, **Sign in** with the invited
 email (or **Create Account** first), choose **Accept Invitation**, then **Go to
@@ -164,7 +171,8 @@ Partner Portal**.
 >
 > - "The signed-in account does not match the email address…": sign out and
 >   sign in with the invited address (**Use Another Account**).
-> - "This invitation is no longer available": it has expired. Send a new one.
+> - "This invitation is no longer available": it has expired or was cancelled.
+>   For an expired one, use **Send again**.
 > - "This invitation has already been accepted": the person is already a
 >   member.
 
@@ -563,3 +571,4 @@ reason on that page; contact Zebron.
 | 1.12 | 2026-12-23 | Zebron platform team (written with Claude) | §7: Equipment and Equipment to return on the employee record (Assets & Inventory). Owner approval needed |
 | 1.13 | 2026-12-23 | Zebron platform team (written with Claude) | §12: Reviews and feedback on the organization's courses. Owner approval needed |
 | 1.14 | 2026-12-23 | Zebron platform team (written with Claude) | §4 to §8 corrected against the real pages: the owner is the account that applies; the profile is read-only after onboarding; country is changed by Zebron; what is inside Administration; invitations. Owner approval needed |
+| 1.15 | 2026-12-23 | Zebron platform team (written with Claude) | §6: sent invitations are listed and can be sent again or cancelled; a new booking page starts with your country's time zone. Owner approval needed |
