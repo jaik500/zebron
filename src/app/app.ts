@@ -101,9 +101,11 @@ import { TranslatePipe } from './core/i18n/translate.pipe';
         }
         @if (closed(); as blocked) {
           <app-closed-page [blocked]="blocked" [message]="siteStatus.status().message" />
-        } @else {
-          <router-outlet />
         }
+        <!-- Hidden, not removed: taking the outlet away leaves pages rendered by the server on screen. -->
+        <div [class.contents]="!closed()" [class.hidden]="!!closed()">
+          <router-outlet />
+        </div>
       </main>
 
       <!-- ========================================================
