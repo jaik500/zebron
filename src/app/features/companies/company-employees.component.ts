@@ -307,7 +307,7 @@ export class CompanyEmployeesComponent {
       ]);
       this.company.set(company);
       const organizationId = token
-        ? reviewableOrganization(token.claims, key, company?.organizationIds ?? []) ?? (token.claims['zpa'] === true ? key : null)
+        ? reviewableOrganization(token.claims, key, company?.organizationIds ?? []) ?? (token.claims['zpa'] === true ? this.organizationOf(key, company?.organizationIds ?? []) : null)
         : null;
       this.organizationId.set(organizationId);
       this.pageTitle.setDocumentTitle(`${company?.name ? company.name + ' · ' : ''}${this.i18n.t('Employees')}`);
@@ -317,6 +317,11 @@ export class CompanyEmployeesComponent {
     } finally {
       this.loading.set(false);
     }
+  }
+
+  /** Platform administrators: the address may hold the company's page name instead of the organization's id. */
+  private organizationOf(key: string, ids: string[]): string {
+    return ids.includes(key) ? key : (ids[0] ?? key);
   }
 
   private async refresh(): Promise<void> {

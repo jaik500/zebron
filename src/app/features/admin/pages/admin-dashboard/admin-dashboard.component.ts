@@ -878,11 +878,16 @@ export class AdminDashboardComponent {
     },
 
     {
-      title: 'Jobs',
-      description: 'Manage job opportunities available through the Zebron Job Finder.',
+      title: 'Jobs & employees',
+      description: 'Job opportunities on the Zebron Job Finder, applications to Zebron\'s own jobs, and the people Zebron employs.',
       route: '/admin/jobs',
       actionLabel: 'Manage jobs',
       icon: 'jobs',
+      links: [
+        { label: 'Jobs', route: '/admin/jobs', keywords: 'job opportunities job finder' },
+        { label: 'Job applications', route: '/admin/jobs/applications', keywords: 'candidates cv hiring' },
+        { label: 'Employees', route: '/admin/employees', keywords: 'staff hires employee records onboarding contracts hr' },
+      ],
     },
 
     {

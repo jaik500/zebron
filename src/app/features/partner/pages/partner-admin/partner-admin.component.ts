@@ -627,7 +627,7 @@ import { appManifestUrl } from '../../../../shared/app-install/installable-apps'
                ADMINISTRATION
                ===================================================== -->
 
-          @if (!isOrganizationOnboarding() && (access.canAccessAdministration() || mailboxCard())) {
+          @if (!isOrganizationOnboarding() && (access.canAccessAdministration() || access.isManagerOrAbove() || mailboxCard())) {
             <section class="mt-10">
               <div class="mb-5">
                 <div class="flex items-center gap-2">
@@ -668,6 +668,29 @@ import { appManifestUrl } from '../../../../shared/app-install/installable-apps'
                     {{ 'Manage organization courses, members, programs, settings, notifications, and administrative operations.' | t }}
                   </p>
                 </a>
+                }
+
+                <!-- Employees: managers and above (the page checks again) -->
+                @if (access.isManagerOrAbove() && organizationStore.selectedOrganizationId(); as organizationId) {
+                  <a
+                    [routerLink]="['/companies', organizationId, 'employees']"
+                    data-testid="partner-employees"
+                    class="group rounded-xl border border-gray-200 bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-[color:var(--zb-accent,#007979)]/40 hover:shadow-md"
+                  >
+                    <div class="flex items-center gap-3">
+                      <div
+                        class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[color:var(--zb-accent,#007979)]/10 text-[color:var(--zb-accent,#007979)] transition-colors group-hover:bg-[color:var(--zb-accent,#007979)] group-hover:text-white"
+                      >
+                        <mat-icon>badge</mat-icon>
+                      </div>
+
+                      <h3 class="min-w-0 flex-1 text-lg font-bold text-gray-900">{{ 'Employees' | t }}</h3>
+
+                      <mat-icon class="shrink-0 text-gray-300 transition-colors group-hover:text-[color:var(--zb-accent,#007979)]">arrow_forward</mat-icon>
+                    </div>
+
+                    <p class="mt-3 text-sm leading-6 text-gray-500">{{ 'Employee records, documents and onboarding.' | t }}</p>
+                  </a>
                 }
 
                 <!-- Mailbox: shown here once provisioned, never in Your Workspace -->

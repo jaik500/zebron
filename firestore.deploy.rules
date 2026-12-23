@@ -3833,7 +3833,7 @@ match /countryProfiles/{countryCode} {
 allow get: if true;
 }
 match /platformConfig/{configId} {
-allow get: if configId == "helpAssistant";
+allow get: if configId == "helpAssistant" || (configId == "employer" && isPlatformAdmin());
 allow list: if false;
 allow create, update: if configId == "helpAssistant"
 && isPlatformAdmin()

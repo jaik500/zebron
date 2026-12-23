@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.10
+version: 1.11
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -255,7 +255,8 @@ law and your own contracts. On a Hired application, **Create employee**
 takes the start date, type, manager and pay from the letter. Error messages
 ZPLT-OFR-001 to 004 are explained in the help article "Offer letters".
 
-**Employees** (owners, administrators and managers): **Manage jobs →
+**Employees** (owners, administrators and managers): the **Employees** card
+under **Organization Management** on the Partner Dashboard, or **Manage jobs →
 Employees** (`/companies/{your company}/employees`) keeps a record of your
 staff, contractors, interns and volunteers. On an application marked
 **Hired**, **Create employee** opens the employee form filled from the
@@ -525,3 +526,4 @@ reason on that page; contact Zebron.
 | 1.8 | 2026-12-22 | Zebron platform team (written with Claude) | §5: the Partner Portal lists only approved, set-up organizations you belong to; Zebron Jobs company pages are not listed. Owner approval needed |
 | 1.9 | 2026-12-22 | Zebron platform team (written with Claude) | §7: employee documents (pay and ID for owners and administrators only), onboarding checklists and template, My employment, automatic deletion after 5 years. Owner approval needed |
 | 1.10 | 2026-12-23 | Zebron platform team (written with Claude) | §7: offer letters (written by owners and administrators, sent by you, Mark as sent, used by Create employee). Owner approval needed |
+| 1.11 | 2026-12-23 | Zebron platform team (written with Claude) | Employees card on the Partner Dashboard. Owner approval needed |
