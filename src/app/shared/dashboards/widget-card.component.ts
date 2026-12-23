@@ -32,9 +32,14 @@ type CardState = 'loading' | 'ready' | 'empty' | 'denied' | 'inactive' | 'unknow
         @if (definition(); as definition) {
           <mat-icon class="!h-5 !w-5 shrink-0 !text-xl !leading-none text-[#007979]" aria-hidden="true">{{ definition.icon }}</mat-icon>
         }
-        <h3 class="min-w-0 flex-1 break-words text-sm font-semibold leading-snug text-slate-900 [overflow-wrap:anywhere]">
-          {{ widget().title || ((definition()?.name ?? 'Widget') | t) }}
-        </h3>
+        <div class="min-w-0 flex-1">
+          <h3 class="break-words text-sm font-semibold leading-snug text-slate-900 [overflow-wrap:anywhere]">
+            {{ widget().title || (heading() | t) }}
+          </h3>
+          @if (subtitle(); as line) {
+            <p class="truncate text-[11px] text-slate-500">{{ line }}</p>
+          }
+        </div>
         <ng-content select="[cardActions]" />
       </header>
 
@@ -77,23 +82,27 @@ type CardState = 'loading' | 'ready' | 'empty' | 'denied' | 'inactive' | 'unknow
       </div>
 
       @if (state() === 'ready' && data(); as shown) {
+        @if (shown.kind !== 'custom' || shown.csv || shown.asOf) {
         <footer class="flex min-w-0 items-center gap-2 border-t border-slate-100 px-4 py-1.5 text-[11px] text-slate-500">
           <span class="min-w-0 flex-1 truncate">
             @if (shown.asOf; as asOf) {
               {{ 'Updated {0}' | t: [(asOf | date: 'MMM d, h:mm a') ?? ''] }}
             }
           </span>
+          @if (shown.kind !== 'custom' || shown.csv) {
           <button
             type="button"
             class="inline-flex shrink-0 items-center gap-1 rounded-md px-1.5 py-1 font-semibold text-slate-500 hover:bg-slate-100 hover:text-[#007979]"
             (click)="downloadCsv()"
-            [attr.aria-label]="'Download {0} as CSV' | t: [widget().title || (definition()?.name ?? '')]"
+            [attr.aria-label]="'Download {0} as CSV' | t: [widget().title || heading()]"
             [title]="'Download CSV' | t"
           >
             <mat-icon class="!h-4 !w-4 !text-base !leading-none" aria-hidden="true">download</mat-icon>
             CSV
           </button>
+          }
         </footer>
+        }
       }
     </article>
   `,
@@ -107,6 +116,16 @@ export class WidgetCardComponent {
   readonly context = input.required<DashboardContext>();
 
   protected readonly definition = computed(() => this.widgets.get(this.widget().type));
+  /** The widget's heading when it has no title of its own (English; translated in the template). */
+  protected readonly heading = computed(() => {
+    const definition = this.definition();
+    return definition?.titleOf?.(this.widgets.configWithDefaults(this.widget().type, this.widget().config)) || definition?.name || 'Widget';
+  });
+  protected readonly subtitle = computed(() => {
+    const definition = this.definition();
+    const parts = definition?.subtitleOf?.(this.widgets.configWithDefaults(this.widget().type, this.widget().config), this.context()) ?? [];
+    return parts.map((part) => this.i18n.t(part.text, part.params)).join(' · ');
+  });
   protected readonly component = signal<Type<unknown> | null>(null);
   protected readonly data = signal<WidgetData | null>(null);
   protected readonly state = signal<CardState>('loading');
@@ -114,7 +133,7 @@ export class WidgetCardComponent {
 
   /** Reload when the widget's type or settings change (the builder edits them). */
   private readonly loadKey = computed(() =>
-    JSON.stringify([this.widget().type, this.widget().config, this.context().organizationId, this.context().revision ?? 0, this.attempt()]),
+    JSON.stringify([this.widget().type, this.widget().config, this.context().organizationId, this.context().filters ?? null, this.context().revision ?? 0, this.attempt()]),
   );
 
   constructor() {
@@ -131,7 +150,7 @@ export class WidgetCardComponent {
     if (!data) return;
 
     const t = (text: string) => this.i18n.t(text);
-    const title = this.widget().title || this.definition()?.name || 'widget';
+    const title = this.widget().title || this.heading();
     let rows: CsvCell[][];
 
     switch (data.kind) {
@@ -146,6 +165,10 @@ export class WidgetCardComponent {
         break;
       case 'series':
         rows = [[t('Label'), data.unit ? `${t('Value')} (${data.unit})` : t('Value')], ...data.points.map((point) => [point.label, point.value])];
+        break;
+      case 'custom':
+        if (!data.csv) return;
+        rows = data.csv.map((row) => [...row]);
         break;
     }
 

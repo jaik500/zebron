@@ -1,47 +1,28 @@
 /**
- * Management dashboard widgets: the "insights" dashboard area of the shared
- * dashboard engine (shared/dashboards/personal). This file says which widgets
- * can be placed on a personal dashboard (Admin → Management dashboard), their
- * options, the page filters (period, country) and the default layout; the
- * engine does the rest (Customize, saving, loading each need once).
+ * Management dashboard widgets, registered on the shared dashboard engine
+ * (shared/dashboards): the "insights" personal dashboard area for platform
+ * administrators (/admin/insights).
  *
- * A widget says which data it needs: 'report' for a period and country,
- * 'monthly' for a country. The page loads each distinct need once from
- * InsightsReportService and hands it to every widget that shares it.
+ * - Widgets: INSIGHTS_WIDGETS (types insights.*, offered only on this area),
+ *   drawn by InsightsEngineWidgetComponent.
+ * - Data sources: insights.report (a period and country) and
+ *   insights.monthly (6 months for a country), through InsightsReportService.
+ *   Their share key is the period and country only, so every widget on the
+ *   same scope shares one load.
+ * - Area: INSIGHTS_AREA (page filters, default layout, the person's layouts
+ *   in users/{uid}/preferences/insightsDashboards).
  *
- * The thin wrappers at the end (cleanLayouts, widgetScope, dataNeeds...) keep
- * the Management dashboard's own names and shapes.
+ * The definitions are plain data (no Angular) so tests can check them;
+ * insights-dashboard-setup.ts has the data sources and registers both.
  */
 
-import { InsightsCountryFilter, InsightsItemKind, InsightsRange } from '../../../../core/insights/insights';
-import {
-  DashboardArea,
-  DashboardWidgetSize,
-  MAX_DASHBOARDS,
-  MAX_DASHBOARD_WIDGETS,
-  PageFilter,
-  PersonalLayouts,
-  PersonalWidget,
-  PersonalWidgetDefinition,
-  cleanLayouts as cleanAreaLayouts,
-  dataNeeds as areaNeeds,
-  defaultLayouts as areaDefaultLayouts,
-  filterOption,
-  newWidget as newAreaWidget,
-  option,
-  registerDashboardArea,
-  widgetScope as areaScope,
-} from '../../../../shared/dashboards/personal/personal-dashboard';
+import type { InsightsCountryFilter, InsightsItemKind, InsightsRange } from '../../../../core/insights/insights';
+import type { DashboardWidget, WidgetSize } from '../../../../shared/dashboards/dashboard.model';
+import { PageFilter, filterSetting, resolveSetting } from '../../../../shared/dashboards/page-filters';
+import { PersonalArea, placeWidget } from '../../../../shared/dashboards/personal-dashboards';
+import type { WidgetDefinition, WidgetSetting } from '../../../../shared/dashboards/widget.registry';
 
-export { DEFAULT_DASHBOARD_ID, MAX_DASHBOARD_NAME, moveWidget, moveWidgetTo } from '../../../../shared/dashboards/personal/personal-dashboard';
-
-export type InsightsWidget = PersonalWidget;
-export type InsightsLayouts = PersonalLayouts;
-export type InsightsWidgetSize = DashboardWidgetSize;
-export type InsightsWidgetDefinition = PersonalWidgetDefinition;
-
-export const MAX_INSIGHTS_WIDGETS = MAX_DASHBOARD_WIDGETS;
-export const MAX_INSIGHTS_DASHBOARDS = MAX_DASHBOARDS;
+export const INSIGHTS_AREA_KEY = 'insights';
 
 /** Page filters: the period and country buttons at the top of the page. */
 export const PERIOD_FILTER: PageFilter = {
@@ -66,8 +47,12 @@ export const COUNTRY_FILTER: PageFilter = {
   ],
 };
 
-const PERIOD = filterOption(PERIOD_FILTER);
-const COUNTRY = filterOption(COUNTRY_FILTER);
+function select(key: string, label: string, options: readonly { value: string; label: string }[]): WidgetSetting {
+  return { key, label, kind: 'select', options: [...options], defaultValue: options[0].value };
+}
+
+const PERIOD = filterSetting(PERIOD_FILTER);
+const COUNTRY = filterSetting(COUNTRY_FILTER);
 
 export const KPI_METRICS = [
   { value: 'visits', label: 'Visits' },
@@ -97,61 +82,63 @@ const ITEM_KINDS: { value: InsightsItemKind; label: string }[] = [
   { value: 'company', label: 'Company pages' },
 ];
 
-export const INSIGHTS_WIDGETS: PersonalWidgetDefinition[] = [
+const CHARTS = (first: 'pie' | 'donut' | 'bars') =>
+  select('chart', 'Chart', [
+    { value: 'pie', label: 'Pie' },
+    { value: 'donut', label: 'Donut' },
+    { value: 'bars', label: 'Bars' },
+  ].sort((a, b) => (a.value === first ? -1 : b.value === first ? 1 : 0)));
+
+const TITLES: Record<string, Record<string, string>> = {
+  kpi: { visits: 'Visits', visitors: 'Unique visitors', views: 'Page views', members: 'Active members', newVisitors: 'New visitors', signUps: 'Sign-ups', jobApplications: 'Job applications', enrolments: 'Course enrolments' },
+  gauge: { signUpRate: 'Sign-up rate', goodSpeed: 'Good speed', passRate: 'Test Center pass rate', newShare: 'New visitors', memberShare: 'Signed-in visitors' },
+  top: { job: 'Top jobs', course: 'Top courses', resource: 'Top resources', blog: 'Top blog posts', market: 'Top Market items', company: 'Top company pages' },
+  speed: { tiles: 'Speed against the benchmark', app: 'Speed by application', connection: 'Speed by connection' },
+};
+const TITLE_KEY: Record<string, string> = { kpi: 'metric', gauge: 'metric', top: 'kind', speed: 'view' };
+
+/** The period and country a widget shows (countries are always for all countries; monthly has no period). */
+export function insightsScope(type: string, config: Record<string, unknown>, context: { filters?: Record<string, string> }): { range: InsightsRange; country: InsightsCountryFilter } {
+  const range = Number(resolveSetting(config, 'period', context, PERIOD_FILTER.defaultValue));
+  const country = resolveSetting(config, 'country', context, COUNTRY_FILTER.defaultValue);
+  return {
+    range: range === 7 || range === 90 ? range : 30,
+    country: shortType(type) === 'countries' ? 'all' : country === 'US' || country === 'CM' ? country : 'all',
+  };
+}
+
+function shortType(type: string): string {
+  return type.startsWith(`${INSIGHTS_AREA_KEY}.`) ? type.slice(INSIGHTS_AREA_KEY.length + 1) : type;
+}
+
+const COUNTRY_LABELS: Record<string, string> = Object.fromEntries(COUNTRY_FILTER.choices.map((choice) => [choice.value, choice.label]));
+
+const lazyWidget = () => import('./insights-engine-widget.component').then((m) => m.InsightsEngineWidgetComponent);
+
+interface Spec {
+  type: string;
+  name: string;
+  icon: string;
+  description: string;
+  sizes: WidgetSize[];
+  defaultSize: WidgetSize;
+  monthly?: boolean;
+  settings: WidgetSetting[];
+}
+
+const SPECS: Spec[] = [
+  { type: 'kpi', name: 'Big number', icon: 'pin', description: 'One number with daily mini bars and the change against the previous period and last year.', sizes: ['s', 'm'], defaultSize: 's', settings: [select('metric', 'Number', KPI_METRICS), PERIOD, COUNTRY] },
+  { type: 'gauge', name: 'Gauge', icon: 'speed', description: 'A rate on a half-circle dial: sign-up rate, good speed, pass rate, new or signed-in visitors.', sizes: ['s', 'm'], defaultSize: 's', settings: [select('metric', 'Rate', GAUGE_METRICS), PERIOD, COUNTRY] },
+  { type: 'visits', name: 'Visits over time', icon: 'bar_chart', description: 'Visits per day (per week for 90 days) with unique visitors as a line.', sizes: ['m', 'w', 'f'], defaultSize: 'w', settings: [PERIOD, COUNTRY] },
+  { type: 'channels', name: 'Top channels', icon: 'alt_route', description: 'Where visits come from: search engines, Facebook, WhatsApp, LinkedIn, email, other websites, direct.', sizes: ['s', 'm', 'w'], defaultSize: 'm', settings: [PERIOD, COUNTRY] },
+  { type: 'landing', name: 'Top landing pages', icon: 'login', description: 'The pages visits start on, most first.', sizes: ['s', 'm', 'w'], defaultSize: 'm', settings: [PERIOD, COUNTRY] },
+  { type: 'devices', name: 'Devices', icon: 'devices', description: 'Visits from phones, tablets and computers.', sizes: ['s', 'm'], defaultSize: 's', settings: [CHARTS('pie'), PERIOD, COUNTRY] },
+  { type: 'newReturning', name: 'New and returning', icon: 'donut_large', description: 'New visitors against returning ones.', sizes: ['s', 'm'], defaultSize: 's', settings: [CHARTS('donut'), PERIOD, COUNTRY] },
+  { type: 'countries', name: 'Countries', icon: 'public', description: 'Visits from the United States, Cameroon and elsewhere (all countries only).', sizes: ['s', 'm'], defaultSize: 'm', settings: [CHARTS('bars'), PERIOD] },
   {
-    type: 'kpi', name: 'Big number', icon: 'pin',
-    description: 'One number with daily mini bars and the change against the previous period and last year.',
-    sizes: ['s', 'm'], defaultSize: 's', need: 'report',
-    options: [option('metric', 'Number', KPI_METRICS), PERIOD, COUNTRY],
-  },
-  {
-    type: 'gauge', name: 'Gauge', icon: 'speed',
-    description: 'A rate on a half-circle dial: sign-up rate, good speed, pass rate, new or signed-in visitors.',
-    sizes: ['s', 'm'], defaultSize: 's', need: 'report',
-    options: [option('metric', 'Rate', GAUGE_METRICS), PERIOD, COUNTRY],
-  },
-  {
-    type: 'visits', name: 'Visits over time', icon: 'bar_chart',
-    description: 'Visits per day (per week for 90 days) with unique visitors as a line.',
-    sizes: ['m', 'w', 'f'], defaultSize: 'w', need: 'report',
-    options: [PERIOD, COUNTRY],
-  },
-  {
-    type: 'channels', name: 'Top channels', icon: 'alt_route',
-    description: 'Where visits come from: search engines, Facebook, WhatsApp, LinkedIn, email, other websites, direct.',
-    sizes: ['s', 'm', 'w'], defaultSize: 'm', need: 'report',
-    options: [PERIOD, COUNTRY],
-  },
-  {
-    type: 'landing', name: 'Top landing pages', icon: 'login',
-    description: 'The pages visits start on, most first.',
-    sizes: ['s', 'm', 'w'], defaultSize: 'm', need: 'report',
-    options: [PERIOD, COUNTRY],
-  },
-  {
-    type: 'devices', name: 'Devices', icon: 'devices',
-    description: 'Visits from phones, tablets and computers.',
-    sizes: ['s', 'm'], defaultSize: 's', need: 'report',
-    options: [option('chart', 'Chart', [{ value: 'pie', label: 'Pie' }, { value: 'donut', label: 'Donut' }, { value: 'bars', label: 'Bars' }]), PERIOD, COUNTRY],
-  },
-  {
-    type: 'newReturning', name: 'New and returning', icon: 'donut_large',
-    description: 'New visitors against returning ones.',
-    sizes: ['s', 'm'], defaultSize: 's', need: 'report',
-    options: [option('chart', 'Chart', [{ value: 'donut', label: 'Donut' }, { value: 'pie', label: 'Pie' }, { value: 'bars', label: 'Bars' }]), PERIOD, COUNTRY],
-  },
-  {
-    type: 'countries', name: 'Countries', icon: 'public',
-    description: 'Visits from the United States, Cameroon and elsewhere (all countries only).',
-    sizes: ['s', 'm'], defaultSize: 'm', need: 'report', fixed: { country: 'all' },
-    options: [option('chart', 'Chart', [{ value: 'bars', label: 'Bars' }, { value: 'pie', label: 'Pie' }, { value: 'donut', label: 'Donut' }]), PERIOD],
-  },
-  {
-    type: 'monthly', name: 'Monthly conversions', icon: 'stacked_bar_chart',
-    description: 'Bars: sign-ups, job applications and enrolments per month; line: sign-up rate.',
-    sizes: ['w', 'f'], defaultSize: 'f', need: 'monthly', scopeKeys: ['country'],
-    options: [
-      option('series', 'Bars', [
+    type: 'monthly', name: 'Monthly conversions', icon: 'stacked_bar_chart', description: 'Bars: sign-ups, job applications and enrolments per month; line: sign-up rate.', sizes: ['w', 'f'], defaultSize: 'f', monthly: true,
+    settings: [
+      select('series', 'Bars', [
         { value: 'all', label: 'Sign-ups, applications and enrolments' },
         { value: 'signUps', label: 'Sign-ups' },
         { value: 'jobApplications', label: 'Job applications' },
@@ -160,30 +147,13 @@ export const INSIGHTS_WIDGETS: PersonalWidgetDefinition[] = [
       COUNTRY,
     ],
   },
+  { type: 'apps', name: 'Interest by application', icon: 'apps', description: 'Page views per application: Jobs, Courses, Test Center, RondConnect, Resources, Market…', sizes: ['m', 'w', 'f'], defaultSize: 'm', settings: [PERIOD, COUNTRY] },
+  { type: 'top', name: 'Most viewed', icon: 'leaderboard', description: 'The 10 most viewed jobs, courses, resources, blog posts, Market items or company pages.', sizes: ['s', 'm', 'w'], defaultSize: 'm', settings: [select('kind', 'Show', ITEM_KINDS), PERIOD, COUNTRY] },
+  { type: 'outcomes', name: 'Outcomes', icon: 'flag', description: 'Sign-ups, job applications, enrolments, completions, Test Center results and passes, organizations.', sizes: ['m', 'w', 'f'], defaultSize: 'm', settings: [PERIOD, COUNTRY] },
   {
-    type: 'apps', name: 'Interest by application', icon: 'apps',
-    description: 'Page views per application: Jobs, Courses, Test Center, RondConnect, Resources, Market…',
-    sizes: ['m', 'w', 'f'], defaultSize: 'm', need: 'report',
-    options: [PERIOD, COUNTRY],
-  },
-  {
-    type: 'top', name: 'Most viewed', icon: 'leaderboard',
-    description: 'The 10 most viewed jobs, courses, resources, blog posts, Market items or company pages.',
-    sizes: ['s', 'm', 'w'], defaultSize: 'm', need: 'report',
-    options: [option('kind', 'Show', ITEM_KINDS), PERIOD, COUNTRY],
-  },
-  {
-    type: 'outcomes', name: 'Outcomes', icon: 'flag',
-    description: 'Sign-ups, job applications, enrolments, completions, Test Center results and passes, organizations.',
-    sizes: ['m', 'w', 'f'], defaultSize: 'm', need: 'report',
-    options: [PERIOD, COUNTRY],
-  },
-  {
-    type: 'speed', name: 'Speed against the benchmark', icon: 'bolt',
-    description: '75th percentile of LCP, INP, CLS, FCP and TTFB against Google\u2019s thresholds.',
-    sizes: ['m', 'w', 'f'], defaultSize: 'w', need: 'report',
-    options: [
-      option('view', 'Show', [
+    type: 'speed', name: 'Speed against the benchmark', icon: 'bolt', description: '75th percentile of LCP, INP, CLS, FCP and TTFB against Google\u2019s thresholds.', sizes: ['m', 'w', 'f'], defaultSize: 'w',
+    settings: [
+      select('view', 'Show', [
         { value: 'tiles', label: 'Metric tiles' },
         { value: 'app', label: 'By application' },
         { value: 'connection', label: 'By connection' },
@@ -194,65 +164,40 @@ export const INSIGHTS_WIDGETS: PersonalWidgetDefinition[] = [
   },
 ];
 
-export function widgetDefinition(type: string): PersonalWidgetDefinition | undefined {
-  return INSIGHTS_WIDGETS.find((definition) => definition.type === type);
+/** The Management dashboard's widgets on the engine. */
+export const INSIGHTS_WIDGETS: WidgetDefinition[] = SPECS.map((spec) => ({
+  type: `${INSIGHTS_AREA_KEY}.${spec.type}`,
+  name: spec.name,
+  description: spec.description,
+  icon: spec.icon,
+  apps: [INSIGHTS_AREA_KEY],
+  sizes: spec.sizes,
+  defaultSize: spec.defaultSize,
+  dataSource: spec.monthly ? 'insights.monthly' : spec.type === 'countries' ? 'insights.reportAll' : 'insights.report',
+  settings: spec.settings,
+  titleOf: (config) => (TITLE_KEY[spec.type] ? TITLES[spec.type][String(config[TITLE_KEY[spec.type]])] ?? '' : ''),
+  subtitleOf: (config, context) => {
+    const scope = insightsScope(spec.type, config, context);
+    const country = { text: COUNTRY_LABELS[scope.country] ?? scope.country };
+    return spec.monthly ? [{ text: 'Last 6 months' }, country] : [{ text: '{0} days', params: [scope.range] }, country];
+  },
+  component: lazyWidget,
+}));
+
+export function insightsWidget(type: string): WidgetDefinition | undefined {
+  const full = type.includes('.') ? type : `${INSIGHTS_AREA_KEY}.${type}`;
+  return INSIGHTS_WIDGETS.find((definition) => definition.type === full);
 }
 
-const KPI_TITLES: Record<string, string> = {
-  visits: 'Visits',
-  visitors: 'Unique visitors',
-  views: 'Page views',
-  members: 'Active members',
-  newVisitors: 'New visitors',
-  signUps: 'Sign-ups',
-  jobApplications: 'Job applications',
-  enrolments: 'Course enrolments',
-};
-const GAUGE_TITLES: Record<string, string> = {
-  signUpRate: 'Sign-up rate',
-  goodSpeed: 'Good speed',
-  passRate: 'Test Center pass rate',
-  newShare: 'New visitors',
-  memberShare: 'Signed-in visitors',
-};
-const TOP_TITLES: Record<string, string> = {
-  job: 'Top jobs',
-  course: 'Top courses',
-  resource: 'Top resources',
-  blog: 'Top blog posts',
-  market: 'Top Market items',
-  company: 'Top company pages',
-};
-const SPEED_TITLES: Record<string, string> = {
-  tiles: 'Speed against the benchmark',
-  app: 'Speed by application',
-  connection: 'Speed by connection',
-};
-
-/** A widget's heading: the number, rate, list or view it shows. */
-export function insightsTitle(widget: PersonalWidget): string {
-  const o = widget.options;
-  switch (widget.type) {
-    case 'kpi':
-      return KPI_TITLES[o['metric']] ?? 'Big number';
-    case 'gauge':
-      return GAUGE_TITLES[o['metric']] ?? 'Gauge';
-    case 'top':
-      return TOP_TITLES[o['kind']] ?? 'Most viewed';
-    case 'speed':
-      return SPEED_TITLES[o['view']] ?? 'Speed against the benchmark';
-    default:
-      return widgetDefinition(widget.type)?.name ?? widget.type;
-  }
-}
-
-/** A new widget of a type with its default size and options. */
-export function newWidget(type: string, options: Record<string, string> = {}, size?: DashboardWidgetSize): PersonalWidget {
-  return newAreaWidget(INSIGHTS_AREA, type, options, size);
+/** A placed Management dashboard widget (short type, e.g. 'kpi'), with its default size and settings. */
+export function newWidget(type: string, config: Record<string, unknown> = {}, size?: WidgetSize): DashboardWidget {
+  const definition = insightsWidget(type);
+  if (!definition) throw new Error(`Unknown widget ${type}`);
+  return placeWidget(definition.type, definition, config, size);
 }
 
 /** The default layout for top management. */
-export function defaultWidgets(): PersonalWidget[] {
+export function defaultWidgets(): DashboardWidget[] {
   return [
     newWidget('kpi', { metric: 'visits' }),
     newWidget('kpi', { metric: 'visitors' }),
@@ -274,62 +219,21 @@ export function defaultWidgets(): PersonalWidget[] {
 }
 
 /**
- * The Management dashboard's dashboard area. Its layouts stay in
- * users/{uid}/preferences/insightsDashboards (the document it used before
- * the engine), so nobody's saved dashboards are lost.
+ * The Management dashboard's personal dashboard area. Layouts stay in
+ * users/{uid}/preferences/insightsDashboards (the document used before the
+ * engine); widget types saved then ('kpi') are read as today's ('insights.kpi').
  */
-export const INSIGHTS_AREA: DashboardArea = registerDashboardArea({
-  key: 'insights',
+export const INSIGHTS_AREA: PersonalArea = {
+  key: INSIGHTS_AREA_KEY,
   preferenceId: 'insightsDashboards',
-  widgets: INSIGHTS_WIDGETS,
   filters: [PERIOD_FILTER, COUNTRY_FILTER],
-  pageNeed: 'report',
   defaultName: 'Top management',
   defaultWidgets,
   starterWidgets: () => [newWidget('kpi', { metric: 'visits' }), newWidget('visits')],
-  title: insightsTitle,
   resetMessage: 'Its widgets are replaced by the default layout for top management. Your other dashboards are kept.',
-  errorMessage: 'The management dashboard is not available right now (ZPLT-INS-001).',
-});
-
-type Page = { range: InsightsRange; country: InsightsCountryFilter };
-
-/** The page's period and country as the engine's filter values. */
-export function insightsScope(page: Page): Record<string, string> {
-  return { period: String(page.range), country: page.country };
-}
-
-export function defaultLayouts(): PersonalLayouts {
-  return areaDefaultLayouts(INSIGHTS_AREA);
-}
-
-/** A saved layout made safe: unknown widgets and options dropped, limits applied; the default when nothing is left. */
-export function cleanLayouts(value: unknown): PersonalLayouts {
-  return cleanAreaLayouts(INSIGHTS_AREA, value);
-}
-
-/** The engine's filter values as a period and country. */
-export function pageOf(scope: Record<string, string>, fallback: Page = { range: 30, country: 'all' }): Page {
-  const range = Number(scope['period']);
-  return {
-    range: range === 7 || range === 30 || range === 90 ? range : fallback.range,
-    country: (scope['country'] as InsightsCountryFilter | undefined) ?? fallback.country,
-  };
-}
-
-/** The period and country a widget shows. */
-export function widgetScope(widget: PersonalWidget, page: Page): Page {
-  return pageOf(areaScope(INSIGHTS_AREA, widget, insightsScope(page)), page);
-}
-
-/** The distinct data a dashboard needs, so each is loaded once whatever the number of widgets. */
-export function dataNeeds(widgets: readonly PersonalWidget[], page: Page): { reports: Page[]; monthly: InsightsCountryFilter[] } {
-  const needs = areaNeeds(INSIGHTS_AREA, widgets, insightsScope(page));
-  return {
-    reports: needs.filter((need) => need.need === 'report').map((need) => pageOf(need.scope, page)),
-    monthly: needs.filter((need) => need.need === 'monthly').map((need) => need.scope['country'] as InsightsCountryFilter),
-  };
-}
+  maxWidgets: 24,
+  typeOf: (saved) => (saved.includes('.') ? saved : `${INSIGHTS_AREA_KEY}.${saved}`),
+};
 
 /**
  * Sign-ups per unique visitor, or null when it cannot be trusted: no visitors,
@@ -340,3 +244,6 @@ export function signUpRate(signUps: number | null | undefined, visitors: number)
   if (signUps === null || signUps === undefined || !visitors || signUps > visitors) return null;
   return signUps / visitors;
 }
+
+/** The short widget type the drawing component switches on ('insights.kpi' → 'kpi'). */
+export { shortType as insightsShortType };

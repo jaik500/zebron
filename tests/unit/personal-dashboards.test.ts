@@ -1,111 +1,98 @@
 import { describe, expect, it } from 'vitest';
 
+import { FOLLOW_PAGE, filterSetting, resolveSetting } from '../../src/app/shared/dashboards/page-filters';
 import {
-  DEFAULT_DASHBOARD_ID,
-  DashboardArea,
-  FOLLOW_PAGE,
-  MAX_DASHBOARDS,
-  PageFilter,
+  DEFAULT_PERSONAL_ID,
+  KnownWidget,
+  MAX_PERSONAL_DASHBOARDS,
+  PersonalArea,
   cleanLayouts,
-  dashboardArea,
-  dashboardAreas,
-  dataNeeds,
+  defaultFilters,
   defaultLayouts,
-  defaultScope,
-  filterOption,
-  moveWidget,
-  needKey,
-  newWidget,
-  option,
-  pageNeed,
+  placeWidget,
   preferenceIdOf,
-  registerDashboardArea,
-  widgetScope,
-} from '../../src/app/shared/dashboards/personal/personal-dashboard';
-import { INSIGHTS_AREA } from '../../src/app/features/admin/pages/insights/insights-widgets';
+  toDashboard,
+  withDashboard,
+  withoutDashboard,
+} from '../../src/app/shared/dashboards/personal-dashboards';
 
-/**
- * The example from the Knowledge Center article dev-shared-dashboards: a
- * second dashboard area with its own widgets and one page filter, to show the
- * engine knows nothing about the Management dashboard.
- */
-const STATUS: PageFilter = {
-  key: 'status',
-  label: 'Status',
-  defaultValue: 'open',
-  choices: [
-    { value: 'open', label: 'Open' },
-    { value: 'closed', label: 'Closed' },
-  ],
+/** A second, made-up personal dashboard area: the helpers know nothing about the Management dashboard. */
+const STATUS = { key: 'status', label: 'Status', defaultValue: 'open', choices: [{ value: 'open', label: 'Open' }, { value: 'closed', label: 'Closed' }] };
+const COUNT: KnownWidget = {
+  sizes: ['s', 'm'],
+  defaultSize: 's',
+  settings: [{ key: 'what', kind: 'select', options: [{ value: 'tickets' }, { value: 'people' }], defaultValue: 'tickets' }, filterSetting(STATUS), { key: 'limit', kind: 'number', defaultValue: 5 }],
 };
-
-const EXAMPLE: DashboardArea = {
+const known = (type: string) => (type === 'example.count' ? COUNT : undefined);
+const EXAMPLE: PersonalArea = {
   key: 'example',
   filters: [STATUS],
-  pageNeed: 'summary',
   defaultName: 'My overview',
-  widgets: [
-    {
-      type: 'count', name: 'Count', description: 'How many.', icon: 'pin',
-      sizes: ['s', 'm'], defaultSize: 's', need: 'summary',
-      options: [option('what', 'Count', [{ value: 'tickets', label: 'Tickets' }, { value: 'people', label: 'People' }]), filterOption(STATUS)],
-    },
-    {
-      type: 'latest', name: 'Latest', description: 'The newest items.', icon: 'list',
-      sizes: ['m', 'w', 'f'], defaultSize: 'w', need: 'latest', scopeKeys: [],
-      options: [],
-    },
-  ],
-  defaultWidgets: () => [newWidget(EXAMPLE, 'count'), newWidget(EXAMPLE, 'latest')],
+  defaultWidgets: () => [placeWidget('example.count', COUNT)],
+  typeOf: (saved) => `example.${saved}`,
 };
 
-describe('personal dashboard engine', () => {
-  it('registers areas and names their preference document', () => {
-    registerDashboardArea(EXAMPLE);
-    expect(dashboardArea('example')).toBe(EXAMPLE);
-    expect(dashboardAreas().map((area) => area.key)).toEqual(expect.arrayContaining(['insights', 'example']));
+describe('personal dashboard areas', () => {
+  it('names the preference document', () => {
     expect(preferenceIdOf(EXAMPLE)).toBe('dashboards_example');
-    expect(preferenceIdOf(INSIGHTS_AREA)).toBe('insightsDashboards');
+    expect(preferenceIdOf({ key: 'insights', preferenceId: 'insightsDashboards' })).toBe('insightsDashboards');
     expect(() => preferenceIdOf({ key: 'Bad key' })).toThrow();
-    expect(() => registerDashboardArea({ ...EXAMPLE, key: 'twice', widgets: [EXAMPLE.widgets[0], EXAMPLE.widgets[0]] })).toThrow();
   });
 
-  it('makes widgets and default layouts', () => {
-    const widget = newWidget(EXAMPLE, 'count', { what: 'people' }, 'f');
-    expect(widget).toMatchObject({ type: 'count', size: 's', options: { what: 'people', status: FOLLOW_PAGE } });
-    expect(() => newWidget(EXAMPLE, 'nope')).toThrow();
+  it('places widgets with their defaults', () => {
+    const widget = placeWidget('example.count', COUNT, { what: 'people', status: 'nope' }, 'f');
+    expect(widget).toMatchObject({ type: 'example.count', size: 's', title: '', config: { what: 'people', status: FOLLOW_PAGE, limit: 5 } });
+    expect(defaultLayouts(EXAMPLE)).toMatchObject({ defaultId: DEFAULT_PERSONAL_ID, dashboards: [{ name: 'My overview' }] });
+    expect(defaultFilters(EXAMPLE)).toEqual({ status: 'open' });
+  });
+
+  it('cleans saved layouts, including ones saved before the engine', () => {
+    const cleaned = cleanLayouts(
+      EXAMPLE,
+      {
+        defaultId: 'missing',
+        dashboards: [
+          {
+            id: 'a', name: '  Mine  ',
+            widgets: [
+              { id: 'w1', type: 'count', size: 'f', options: { what: 'people', status: 'closed', extra: 'x' } },
+              { id: 'w1', type: 'example.count', size: 's', config: {} },
+              { id: 'w2', type: 'unknown', size: 's', config: {} },
+              { id: 'bad id!', type: 'example.count', size: 's', config: {} },
+            ],
+          },
+          { id: 'a', name: 'Duplicate', widgets: [] },
+          'junk',
+        ],
+      },
+      known,
+    );
+    expect(cleaned.defaultId).toBe('a');
+    expect(cleaned.dashboards).toHaveLength(1);
+    expect(cleaned.dashboards[0].name).toBe('Mine');
+    expect(cleaned.dashboards[0].widgets).toEqual([{ id: 'w1', type: 'example.count', size: 's', title: '', config: { what: 'people', status: 'closed', limit: 5 } }]);
+    const many = cleanLayouts(EXAMPLE, { dashboards: Array.from({ length: 20 }, (_, i) => ({ id: `d${i}`, name: 'x', widgets: [] })), defaultId: 'd3' }, known);
+    expect(many.dashboards).toHaveLength(MAX_PERSONAL_DASHBOARDS);
+    expect(many.defaultId).toBe('d3');
+    expect(cleanLayouts(EXAMPLE, null, known).dashboards[0].name).toBe('My overview');
+  });
+
+  it('turns a personal dashboard into the engine model and back', () => {
     const layouts = defaultLayouts(EXAMPLE);
-    expect(layouts.defaultId).toBe(DEFAULT_DASHBOARD_ID);
-    expect(layouts.dashboards[0]).toMatchObject({ name: 'My overview' });
-    expect(layouts.dashboards[0].widgets.map((w) => w.type)).toEqual(['count', 'latest']);
+    const dashboard = toDashboard(EXAMPLE, layouts.dashboards[0], layouts, 'u1');
+    expect(dashboard).toMatchObject({ id: 'main', appId: 'example', scope: 'personal', isDefault: true, ownerId: 'u1' });
+    const renamed = withDashboard(layouts, { ...dashboard, name: '  New name ', widgets: [] });
+    expect(renamed.dashboards[0]).toEqual({ id: 'main', name: 'New name', widgets: [] });
+    const two = { ...layouts, dashboards: [...layouts.dashboards, { id: 'b', name: 'B', widgets: [] }] };
+    expect(withoutDashboard(two, 'main')).toEqual({ dashboards: [{ id: 'b', name: 'B', widgets: [] }], defaultId: 'b' });
+    expect(withoutDashboard(layouts, 'main')).toBe(layouts);
   });
 
-  it('cleans saved layouts against the area', () => {
-    const cleaned = cleanLayouts(EXAMPLE, {
-      dashboards: [{ id: 'a', name: '', widgets: [{ id: 'x', type: 'kpi', size: 's', options: {} }, { id: 'y', type: 'count', size: 'w', options: { status: 'closed', what: '??' } }] }],
-      defaultId: 'a',
-    });
-    expect(cleaned.dashboards[0].name).toBe('Dashboard');
-    expect(cleaned.dashboards[0].widgets).toEqual([{ id: 'y', type: 'count', size: 's', options: { what: 'tickets', status: 'closed' } }]);
-    const many = cleanLayouts({ ...EXAMPLE, maxDashboards: 2 }, { dashboards: Array.from({ length: MAX_DASHBOARDS + 5 }, (_, i) => ({ id: `d${i}`, name: 'x', widgets: [] })) });
-    expect(many.dashboards).toHaveLength(2);
-    expect(cleanLayouts(EXAMPLE, 'junk').dashboards[0].name).toBe('My overview');
-  });
-
-  it('works out each widget scope and loads each need once', () => {
-    const page = defaultScope(EXAMPLE);
-    expect(page).toEqual({ status: 'open' });
-    const widgets = [newWidget(EXAMPLE, 'count'), newWidget(EXAMPLE, 'count', { what: 'people' }), newWidget(EXAMPLE, 'count', { status: 'closed' }), newWidget(EXAMPLE, 'latest'), newWidget(EXAMPLE, 'latest')];
-    expect(widgetScope(EXAMPLE, widgets[0], page)).toEqual({ status: 'open' });
-    expect(widgetScope(EXAMPLE, widgets[2], page)).toEqual({ status: 'closed' });
-    expect(widgetScope(EXAMPLE, widgets[3], page)).toEqual({});
-    const needs = dataNeeds(EXAMPLE, widgets, page);
-    expect(needs.map((need) => need.key)).toEqual(['summary|status=open', 'summary|status=closed', 'latest']);
-    expect(pageNeed(EXAMPLE, { status: 'closed' })).toEqual({ key: 'summary|status=closed', need: 'summary', scope: { status: 'closed' } });
-    expect(needKey('a', { b: '1', a: '2' })).toBe('a|a=2|b=1');
-  });
-
-  it('moves any list of items with ids', () => {
-    expect(moveWidget([{ id: 'a' }, { id: 'b' }], 'b', -1).map((item) => item.id)).toEqual(['b', 'a']);
+  it('follows page filters unless a widget picks its own', () => {
+    const context = { filters: { status: 'closed' } };
+    expect(resolveSetting({ status: FOLLOW_PAGE }, 'status', context)).toBe('closed');
+    expect(resolveSetting({}, 'status', context)).toBe('closed');
+    expect(resolveSetting({ status: 'open' }, 'status', context)).toBe('open');
+    expect(resolveSetting({}, 'other', context, 'x')).toBe('x');
   });
 });

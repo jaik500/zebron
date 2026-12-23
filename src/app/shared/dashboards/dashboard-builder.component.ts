@@ -32,6 +32,11 @@ const ROLE_LABELS: { role: PartnerRole; label: string }[] = [
   { role: 'org_owner', label: 'Owners only' },
 ];
 
+/** Where a dashboard is saved, when it is not an organization dashboard (personal dashboards). */
+export interface DashboardStore {
+  save(dashboard: Dashboard): Promise<void>;
+}
+
 /** The settings panel's working copy. */
 interface SettingsForm {
   widgetId: string;
@@ -77,7 +82,7 @@ interface SettingsForm {
           type="button"
           class="tool-btn"
           [disabled]="full()"
-          [title]="full() ? ('A dashboard can hold up to {0} widgets.' | t: [maxWidgets]) : ''"
+          [title]="full() ? ('A dashboard can hold up to {0} widgets.' | t: [maxWidgets()]) : ''"
           [attr.aria-label]="'Add widget' | t"
           (click)="adding.set(true)"
         >
@@ -111,6 +116,7 @@ interface SettingsForm {
             (input)="patch({ name: value($event) })"
           />
         </label>
+        @if (!personal()) {
         <label class="flex min-w-0 flex-col gap-1 text-sm">
           <span class="font-medium text-slate-700">{{ 'Description (optional)' | t }}</span>
           <input
@@ -136,9 +142,14 @@ interface SettingsForm {
             }
           </select>
         </label>
+        }
         <p class="text-xs text-slate-500 md:col-span-2">
-          {{ 'Sharing shares the layout only. Each widget shows people just what they can already see.' | t }}
-          {{ '{0} of {1} widgets.' | t: [draft().widgets.length, maxWidgets] }}
+          @if (personal()) {
+            {{ 'This dashboard is yours only: nobody else sees your layout.' | t }}
+          } @else {
+            {{ 'Sharing shares the layout only. Each widget shows people just what they can already see.' | t }}
+          }
+          {{ '{0} of {1} widgets.' | t: [draft().widgets.length, maxWidgets()] }}
         </p>
       </div>
 
@@ -426,7 +437,12 @@ export class DashboardBuilderComponent {
 
   readonly dashboard = input.required<Dashboard>();
   readonly context = input.required<DashboardContext>();
-
+  /** Widgets a dashboard may hold (organization dashboards: MAX_WIDGETS, cost rule 3). */
+  readonly maxWidgets = input(MAX_WIDGETS);
+  /** A personal dashboard: no sharing fields, saved through `store`. */
+  readonly personal = input(false);
+  /** Saves the dashboard instead of DashboardService (organizations/{id}/dashboards). */
+  readonly store = input<DashboardStore | null>(null);
   /** Saved: the page reloads the dashboard and leaves edit mode. */
   readonly saved = output<void>();
   readonly cancelled = output<void>();
@@ -434,7 +450,7 @@ export class DashboardBuilderComponent {
   readonly reloadRequested = output<void>();
 
   protected readonly limits = DASHBOARD_LIMITS;
-  protected readonly maxWidgets = MAX_WIDGETS;
+
   protected readonly sizes = WIDGET_SIZES;
   protected readonly roleOptions = ROLE_LABELS;
 
@@ -447,8 +463,11 @@ export class DashboardBuilderComponent {
   protected readonly settings = signal<SettingsForm | null>(null);
 
   protected readonly dirty = computed(() => snapshot(this.draft()) !== this.original());
-  protected readonly full = computed(() => this.draft().widgets.length >= MAX_WIDGETS);
-  protected readonly available = computed(() => this.widgetRegistry.availableFor(this.draft().appId));
+  protected readonly full = computed(() => this.draft().widgets.length >= this.maxWidgets());
+  /** Personal dashboards offer only their own area's widgets. */
+  protected readonly available = computed(() =>
+    this.personal() ? this.widgetRegistry.all().filter((widget) => widget.apps.includes(this.draft().appId)) : this.widgetRegistry.availableFor(this.draft().appId),
+  );
 
   /** Edit rights can't be given below managers, nor above the editor's own role. */
   protected readonly editRoleOptions = computed(() => {
@@ -618,7 +637,7 @@ export class DashboardBuilderComponent {
 
   protected async save(): Promise<void> {
     const draft = this.draft();
-    const problems = dashboardProblems(draft);
+    const problems = dashboardProblems(draft, this.maxWidgets());
     if (problems.length) {
       this.error.set(problems[0]);
       return;
@@ -632,7 +651,9 @@ export class DashboardBuilderComponent {
     this.error.set('');
     this.conflict.set(false);
     try {
-      await this.service.save(draft, this.context().userId!, this.dashboard().updatedAt);
+      const store = this.store();
+      if (store) await store.save(draft);
+      else await this.service.save(draft, this.context().userId!, this.dashboard().updatedAt);
       // Settings may have changed what widgets show.
       this.sources.clear();
       this.original.set(snapshot(draft));

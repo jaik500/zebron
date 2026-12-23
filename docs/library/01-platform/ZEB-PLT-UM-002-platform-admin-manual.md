@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.24
+version: 1.25
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -510,15 +510,17 @@ dashboard, or the tile in Control Center → Overview) shows how Zebron is doing
   1.8 s), the share of good loads, by application and by connection.
 
 **Your own dashboards.** The page is made of widgets each platform
-administrator arranges for themselves (saved for that person only). Click
-**Customize**: **Add widget** (gallery), drag or **↑**/**↓** to reorder,
-the tune button for **Size** and options (number, chart, items, own period
-and country), × to remove; **New dashboard**, **Rename**, **Delete
-dashboard**, **Set as default** and **Reset to default** (the Top management
-layout). Up to 10 dashboards of 24 widgets. Widgets with the same period and
-country share one load. The page uses Zebron's shared dashboard engine, so
-other Zebron pages can later offer the same Customize tools; nothing changes
-in how this page works.
+administrator arranges for themselves (saved for that person only). It uses
+the same dashboard engine as organization dashboards, so the editor works the
+same way. **⋮ (Dashboard options)** next to the dashboard list: **New
+dashboard**, **Set as default** (★), **Reset to default** (the Top
+management layout) and **Delete dashboard**. **Customize** opens the editor:
+**Name**, **Add widget** (gallery), drag by the handle or **↑**/**↓** to
+reorder, **⋮** on a widget for **Settings** (title and options such as the
+number, chart, items, and its own period and country), sizes and **Remove**;
+then **Save** (or **Cancel**). Up to 10 dashboards of 24 widgets. Widgets
+with the same period and country share one load, and widgets load as you
+scroll to them.
 
 Zebron counts visits itself: no cookies, no Google Analytics, no account,
 identifier or IP address stored; robots and browsers with Do Not Track or
@@ -661,3 +663,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.22 | 2026-12-22 | Zebron platform team (written with Claude) | §15 Management dashboard: personal widget dashboards, channels, landing pages, comparisons, gauges, monthly conversions. Owner approval needed |
 | 1.23 | 2026-12-22 | Zebron platform team (written with Claude) | Management dashboard: the Visitors this week and Speed cards removed from the top of the Admin dashboard; open it from its card or Control Center |
 | 1.24 | 2026-12-22 | Zebron platform team (written with Claude) | §15 Management dashboard: now built on the shared dashboard engine (no change for users; saved layouts kept). Owner approval needed |
+| 1.25 | 2026-12-22 | Zebron platform team (written with Claude) | §15 Management dashboard: on the organization dashboard engine (editor with Save and Cancel, ⋮ Dashboard options, widget ⋮ Settings); saved layouts kept. Owner approval needed |

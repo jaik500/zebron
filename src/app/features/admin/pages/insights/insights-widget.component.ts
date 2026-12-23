@@ -14,7 +14,7 @@ import {
 import { I18nService } from '../../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 import { VITALS_METRICS, VITALS_THRESHOLDS, VitalsMetric } from '../../../../core/performance/web-vitals';
-import { SERIES_DOTS, SERIES_FILLS, niceMax, weekly } from '../../../../shared/dashboards/personal/charts';
+import { SERIES_DOTS, SERIES_FILLS, niceMax, weekly } from '../../../../shared/dashboards/charts/charts';
 import {
   ChartRow,
   DashBarsLineComponent,
@@ -23,8 +23,14 @@ import {
   DashRankedBarsComponent,
   DashSharesComponent,
   percent,
-} from '../../../../shared/dashboards/personal/chart-parts.component';
-import { GAUGE_METRICS, InsightsWidget, KPI_METRICS, signUpRate } from './insights-widgets';
+} from '../../../../shared/dashboards/charts/chart-parts.component';
+import { GAUGE_METRICS, KPI_METRICS, signUpRate } from './insights-widgets';
+
+/** What this component draws: the short widget type (e.g. 'kpi') and its settings. */
+export interface InsightsWidgetView {
+  type: string;
+  options: Record<string, string>;
+}
 
 const RATING_CLASSES: Record<VitalsRating, string> = {
   good: 'bg-emerald-50 text-emerald-800 border-emerald-200',
@@ -205,7 +211,7 @@ type Row = ChartRow;
   `,
 })
 export class InsightsWidgetComponent {
-  readonly widget = input.required<InsightsWidget>();
+  readonly widget = input.required<InsightsWidgetView>();
   readonly report = input<InsightsReport | null>(null);
   readonly months = input<InsightsMonth[] | null>(null);
 
