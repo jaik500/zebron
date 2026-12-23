@@ -572,7 +572,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
                 <!-- Search, status filter and display preference -->
 
                 <div class="mt-4 grid grid-cols-2 gap-2 sm:flex sm:flex-row sm:items-center">
-                  <div class="relative hidden w-full min-w-0 sm:block sm:max-w-56">
+                  <div class="relative hidden w-full min-w-0 sm:block sm:max-w-56 lg:max-w-md">
                     <mat-icon class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 !text-gray-400" aria-hidden="true">search</mat-icon>
                     <input
                       #orgSearch

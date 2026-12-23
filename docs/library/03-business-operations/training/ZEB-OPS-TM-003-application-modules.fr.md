@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.4
+version: 1.5
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -841,9 +841,9 @@ interest, outcomes and speed », « How Zebron counts visits (privacy) ».
 **Objectif :** montrer à une organisation comment savoir ce qu’elle possède, qui
 l’a, et comment le récupérer.
 
-> **En préproduction (staging) seulement.** Ne le promettez pas aux clients. Le
-> comptage des stocks, les bons de commande et la carte des dépendances ne sont pas
-> construits.
+> **Sur zebron.org** pour les organisations où Zebron l’active. Ne promettez pas le
+> comptage des stocks, les bons de commande ni la carte des dépendances : pas encore
+> disponibles. Entraînez-vous sur staging.
 
 **Démonstration** (Douala Supermarket → **Équipements et inventaire**)
 
@@ -907,3 +907,4 @@ scanning for equipment », « Giving equipment to people and getting it back ».
 | 1.2 | 2026-12-23 | Zebron platform team (written with Claude) | Module 17 : Équipements et inventaire (staging seulement) |
 | 1.3 | 2026-12-23 | Zebron platform team (written with Claude) | Module 6 : avis sur les cours (staging seulement) |
 | 1.4 | 2026-12-23 | Zebron platform team (written with Claude) | Module 15 : le mode maintenance et les interrupteurs ferment les pages aux visiteurs |
+| 1.5 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Module 17 : Équipements et inventaire est sur zebron.org. Approbation du propriétaire nécessaire |

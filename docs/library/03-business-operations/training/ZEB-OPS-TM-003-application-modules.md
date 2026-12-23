@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.4
+version: 1.5
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -785,8 +785,9 @@ outcomes and speed", "How Zebron counts visits (privacy)".
 **Goal:** show an organization how to know what it owns, who has it, and how to
 get it back.
 
-> **On staging only.** Do not promise it to customers. Counting stock, purchase
-> orders and the map of dependencies are not built.
+> **On zebron.org** for organizations Zebron switches it on for. Do not promise
+> counting stock, purchase orders or the map of dependencies: not released.
+> Practise on staging.
 
 **Demonstrate** (Douala Supermarket → **Assets and inventory**)
 
@@ -843,3 +844,4 @@ scanning for equipment", "Giving equipment to people and getting it back".
 | 1.2 | 2026-12-23 | Zebron platform team (written with Claude) | Module 17: Assets & Inventory (staging only) |
 | 1.3 | 2026-12-23 | Zebron platform team (written with Claude) | Module 6: course reviews (staging only) |
 | 1.4 | 2026-12-23 | Zebron platform team (written with Claude) | Module 15: maintenance mode and the switches close pages to visitors |
+| 1.5 | 2026-12-23 | Zebron platform team (written with Claude) | Module 17: Assets & Inventory is on zebron.org. Owner approval needed |

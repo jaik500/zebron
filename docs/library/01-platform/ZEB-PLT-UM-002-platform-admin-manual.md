@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.33
+version: 1.34
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -473,6 +473,11 @@ when someone's safety is at risk.
 - For immigration, benefits, health and crisis listings, confirm with the
   official source, never only a third-party site or an AI summary. **Find with
   AI** suggestions are drafts.
+- **Admin → Resource Types** holds the types behind the **Type** filter on
+  /resources. Every resource needs one. Same layout as Organizations: search,
+  status filter, **List / Cards / Split**; on a phone, the search icon and the ⋮
+  menu. To hide a type, edit it and switch off **Active**; delete only a type no
+  resource uses.
 - A saved change to a resource, category, place, resource type or bootcamp
   programs shows on the public lists (/resources, /bootcamps) within about
   10 minutes: the server keeps those lists for 5 minutes so they open fast
@@ -730,3 +735,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.31 | 2026-12-23 | Zebron platform team (written with Claude) | §10: course reviews (queue, reports, replies, private feedback); Delete user removes the person's reviews. Owner approval needed |
 | 1.32 | 2026-12-23 | Zebron platform team (written with Claude) | Maintenance mode and the application switches now close pages to visitors. Owner approval needed |
 | 1.33 | 2026-12-23 | Zebron platform team (written with Claude) | §6: Policies; email address locked in Users; who becomes owner; changing an organization's details; Create Organization is a record only. Training: ZEB-OPS-TM-006. Owner approval needed |
+| 1.34 | 2026-12-23 | Zebron platform team (written with Claude) | §12: Resource Types page in the Organizations layout. Owner approval needed |

@@ -37,6 +37,9 @@ import {
 /* -------------------------------------------------------------------------- */
  
 const PROJECT_ID = "zebron-test";
+
+// Only production emails outside addresses (functions/src/environment.ts); fetch is mocked here.
+process.env["STAGING_EMAIL_ALLOWLIST"] = "member@example.com";
  
 const FIRESTORE_EMULATOR_HOST =
   "127.0.0.1:8080";
@@ -469,7 +472,7 @@ describe(
           ],
  
           subject:
-            SUBJECT,
+            `[STAGING] ${SUBJECT}`,
         });
  
         expect(
