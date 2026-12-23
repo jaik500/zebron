@@ -563,7 +563,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
                   </div>
 
                   <select
-                    class="h-10 w-full min-w-0 rounded-lg border border-gray-200 bg-white px-3 text-sm text-gray-700 outline-none focus:border-[#007979] sm:w-auto"
+                    class="h-10 w-full min-w-0 rounded-lg border border-gray-200 bg-white px-3 text-sm text-gray-700 outline-none focus:border-[#007979] truncate sm:w-auto"
                     aria-label="Filter by status"
                     [value]="statusFilter()"
                     (change)="statusFilter.set($any($event.target).value)"
@@ -576,7 +576,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 
                   <!-- Country and business type (organizations/{id}.country, .businessType) -->
                   <select
-                    class="h-10 w-full min-w-0 rounded-lg border border-gray-200 bg-white px-3 text-sm text-gray-700 outline-none focus:border-[#007979] sm:w-auto"
+                    class="h-10 w-full min-w-0 rounded-lg border border-gray-200 bg-white px-3 text-sm text-gray-700 outline-none focus:border-[#007979] truncate sm:w-auto"
                     aria-label="Filter by country"
                     [value]="countryFilter()"
                     (change)="countryFilter.set($any($event.target).value)"
@@ -589,12 +589,12 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
                   </select>
 
                   <select
-                    class="h-10 w-full min-w-0 rounded-lg border border-gray-200 bg-white px-3 text-sm text-gray-700 outline-none focus:border-[#007979] sm:w-auto"
+                    class="h-10 w-full min-w-0 rounded-lg border border-gray-200 bg-white px-3 text-sm text-gray-700 outline-none focus:border-[#007979] truncate sm:w-auto"
                     aria-label="Filter by type of business"
                     [value]="businessFilter()"
                     (change)="businessFilter.set($any($event.target).value)"
                   >
-                    <option value="">All business types</option>
+                    <option value="">All businesses</option>
                     @for (type of businessTypes; track type.key) {
                       <option [value]="type.key">{{ type.label }}</option>
                     }
