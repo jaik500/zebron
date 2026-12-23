@@ -22,11 +22,12 @@ import "../firebase-admin";
 import {getAuth} from "firebase-admin/auth";
 import {FieldPath, FieldValue, Transaction, getFirestore} from "firebase-admin/firestore";
 import {CallableRequest, HttpsError, onCall} from "firebase-functions/v2/https";
+import {deletingRank, effectiveRank} from "../application-access-core";
 import {ORGANIZATION_ROLE_RANK, loadOrganizationCaller} from "../organization-caller";
 import {
   ACTION_TYPES, CURRENCIES, DEFAULT_RELATIONSHIP_TYPES, DEFAULT_TYPES, Data, End, FINAL_STATUSES, InventoryError, ItemType,
   MAX_TYPES, RANK, RelationshipType, ReturnLine, ReturnSeat, checkCi, checkManualStatus, checkPrefix, checkRelationshipTypes, checkType,
-  cleanDate, cleanNote, cleanNumber, cleanTag, cleanText, findLoop, markReturned, nextStatus, planLink, refuseRank, returnStatus,
+  cleanDate, cleanNote, cleanNumber, cleanTag, cleanText, findLoop, markReturned, nextStatus, planLink, refuseLimited, refuseRank, returnStatus,
   searchTerms, sortName, validTag,
 } from "./inventory-core";
 import {Context, ID, asHttpsError, audit, id, need, newId, notFound, settingsOf, storeOf} from "./inventory-context";
@@ -354,7 +355,7 @@ async function readPlaceChange(context: Context, writes: Writes, transaction: Tr
 const warned = (data: Data, ci: Data): Data => (data.impactSeen === true && Number((ci.rel as Data | undefined)?.dependents ?? 0) > 0 ? {impactSeen: true} : {});
 
 async function move(context: Context, data: Data): Promise<Data> {
-  const {home, caller, rank} = context;
+  const {home, caller} = context;
   const kind = String(data.move ?? "");
   const ciId = id(data.ciId);
   const note = cleanNote(data.note);
@@ -364,7 +365,7 @@ async function move(context: Context, data: Data): Promise<Data> {
   const first = (await ciRef(home, ciId).get()).data();
   if (!first) throw notFound();
   if (first.class !== "equipment") throw new InventoryError("ZINV-AST-001", "This item cannot go to that status from the one it has now. Reload the page and check its status.");
-  nextStatus(kind, String(first.status), rank, Boolean(first.assignee));
+  nextStatus(kind, String(first.status), context.deletingRank, Boolean(first.assignee));
 
   const target = kind === "assign" ? await targetEnd(home, data.target) : null;
   const ticket = kind === "repair_out" && data.ticketId ? await ticketOfItem(home.organizationId, data.ticketId, ciId) : null;
@@ -381,7 +382,7 @@ async function move(context: Context, data: Data): Promise<Data> {
     const ci = (await transaction.get(ref)).data();
     if (!ci) throw notFound();
     const assignee = ci.assignee as Data | null;
-    const status = nextStatus(kind, String(ci.status), rank, Boolean(assignee));
+    const status = nextStatus(kind, String(ci.status), context.deletingRank, Boolean(assignee));
     const end = ciEnd(ciId, ci);
     const ends = kind === "return" || FINAL_STATUSES.includes(status);
 
@@ -486,14 +487,14 @@ async function relocate(context: Context, data: Data): Promise<Data> {
 
 async function setStatus(context: Context, data: Data): Promise<Data> {
   need(context, RANK.manager);
-  const {home, caller, rank} = context;
+  const {home, caller} = context;
   const ref = ciRef(home, id(data.ciId));
   const status = String(data.status ?? "");
   const name = await home.db.runTransaction(async (transaction) => {
     const writes = new Writes(home, caller);
     const ci = (await transaction.get(ref)).data();
     if (!ci) throw notFound();
-    checkManualStatus(ci.class, String(ci.status), status, rank);
+    checkManualStatus(ci.class, String(ci.status), status, context.deletingRank);
     writes.patch(ref, {status, updatedAt: FieldValue.serverTimestamp()});
     writes.event(ref.id, "status", {from: ci.status, to: status, note: cleanNote(data.note), ...warned(data, ci)});
     writes.flush(transaction);
@@ -693,18 +694,24 @@ export async function runInventoryAction(request: CallableRequest<unknown>): Pro
   const action = Object.prototype.hasOwnProperty.call(ACTIONS, String(data.op)) ? ACTIONS[String(data.op)] : null;
   if (!organizationId || !action) throw new HttpsError("invalid-argument", "Unknown action.");
   if (!request.auth) throw new HttpsError("unauthenticated", "You must be signed in.");
+  let limited = false;
   try {
-    const [caller, {home, inventory, pos}] = await Promise.all([
+    const [caller, {home, inventory, pos, access}] = await Promise.all([
       loadOrganizationCaller(request, organizationId, RANK.member, "You are not a member of this organization."),
       dataHome(organizationId),
     ]);
     // Zebron's own administrators have no access to an organization's inventory without a role in it.
-    const rank = ORGANIZATION_ROLE_RANK[caller.role] ?? 0;
-    if (!rank) throw refuseRank(RANK.staff);
+    const roleRank = ORGANIZATION_ROLE_RANK[caller.role] ?? 0;
+    if (!roleRank) throw refuseRank(RANK.staff);
     // A till refunds and adjusts stock also where only Zebron POS is on.
     if (!inventory && !(pos && POS_ACTIONS.includes(String(data.op)))) throw new InventoryError("ZINV-ACC-001", "Assets & Inventory is not switched on for this organization.");
-    return await action({home, caller, rank, inventory, pos}, data);
+    // The organization's own limits (Administration, Application access). A refund belongs to the till.
+    const levels = access[!inventory || data.op === "refundSale" ? "pos" : "assets-inventory"];
+    const [rank, deleting] = [effectiveRank(roleRank, levels), deletingRank(roleRank, levels)];
+    limited = rank < roleRank || deleting < roleRank;
+    return await action({home, caller, rank, deletingRank: deleting, access: levels, inventory, pos}, data);
   } catch (error) {
+    if (limited && error instanceof InventoryError && error.id === "ZINV-ACC-003") throw asHttpsError(refuseLimited());
     throw asHttpsError(error);
   }
 }

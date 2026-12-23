@@ -26,6 +26,7 @@ import { deleteApp, getApps } from "../../functions/node_modules/firebase-admin/
 import { getFirestore } from "../../functions/node_modules/firebase-admin/lib/firestore";
 import { inventoryAction } from "../../functions/src/inventory/inventory-action";
 import { cancelReturns, forgetEmployee, linkEquipmentAccount, listAssetsToReturn } from "../../functions/src/inventory/inventory-employees";
+import { updateApplicationAccess } from "../../functions/src/application-access";
 import { syncPosTenant } from "../../functions/src/pos-tenants";
 
 const ORG = "org_inv";
@@ -85,6 +86,46 @@ describe("inventoryAction", () => {
     await syncPosTenant(ORG);
     expect((await tenant().get()).data()).toMatchObject({ active: false, inventory: false });
     expect(await refusal(call("owner", "createCi", { requestId: "x", ci: laptop() }))).toBe("ZINV-ACC-001");
+  });
+
+  it("applies the organization's own access levels", async () => {
+    const application = getFirestore().doc(`organizations/${ORG}/applications/assets-inventory`);
+    const save = async (uid: string, access: Record<string, unknown>, applicationId = "assets-inventory") => {
+      await (updateApplicationAccess as any).run({ auth: { uid, token: {} }, data: { organizationId: ORG, applicationId, access }, rawRequest: {} });
+      await syncPosTenant(ORG);
+    };
+    const said = async (work: Promise<unknown>) => work.then(() => "saved", (error) => /ZORG-ACC-\d+/.exec(String(error.message))?.[0] ?? String(error));
+    const { items } = await call("manager", "createCi", { requestId: "a", ci: laptop() });
+    const ciId = items[0].ciId;
+
+    // Who may change it, and to what.
+    expect(await said(save("manager", { see: 1, open: 3, edit: 3, delete: 4 }))).toBe("ZORG-ACC-005");
+    expect(await said(save("admin", { see: 1, open: 1, edit: 3, delete: 4 }))).toBe("ZORG-ACC-003");
+    expect(await said(save("admin", { see: 1, open: 2, edit: 3, delete: 5 }))).toBe("ZORG-ACC-006");
+    expect(await said(save("owner", { see: 1, open: 2, edit: 3, delete: 3 }, "pos"))).toBe("ZORG-ACC-007");
+
+    // Staff may no longer open it, managers no longer change it.
+    await save("admin", { see: 1, open: 3, edit: 4, delete: 4 });
+    expect((await tenant().get()).get("access")["assets-inventory"]).toEqual({ see: 1, open: 3, edit: 4, delete: 4 });
+    expect(await refusal(call("staff", "relocate", { ciId, storeId: "bona" }))).toBe("ZINV-ACC-005");
+    expect(await refusal(call("manager", "createCi", { requestId: "b", ci: laptop() }))).toBe("ZINV-ACC-005");
+    expect(await refusal(call("member", "relocate", { ciId, storeId: "bona" }))).toBe("ZINV-ACC-003");
+    await call("admin", "createCi", { requestId: "c", ci: laptop({ serial: "5CD2" }) });
+
+    // Deleting kept for the owner: administrators keep everything else.
+    await save("owner", { see: 1, open: 2, edit: 3, delete: 5 });
+    expect(await refusal(call("admin", "move", { ciId, move: "retire", note: "old" }))).toBe("ZINV-ACC-005");
+    expect((await call("admin", "people")).people).toHaveLength(2);
+    expect(await said(save("admin", { see: 1, open: 2, edit: 3, delete: 4 }))).toBe("ZORG-ACC-008");
+    await call("owner", "move", { ciId, move: "retire", note: "old" });
+    expect((await ci(ciId)).status).toBe("retired");
+
+    // Switched off and on again: the levels stay.
+    await application.set({ status: "suspended" }, { merge: true });
+    await application.set({ status: "active" }, { merge: true });
+    await syncPosTenant(ORG);
+    expect((await tenant().get()).get("access")["assets-inventory"].delete).toBe(5);
+    expect((await getFirestore().collection(`organizations/${ORG}/auditLogs`).where("action", "==", "application_access_changed").get()).size).toBe(2);
   });
 
   it("checks roles; Zebron administrators without a role have no access", async () => {

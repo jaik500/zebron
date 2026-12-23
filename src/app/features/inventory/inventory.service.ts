@@ -22,6 +22,7 @@ import { getBlob, ref } from 'firebase/storage';
 
 import { isProductionEnvironment } from '../../core/environment/environments';
 import { I18nService } from '../../core/i18n/i18n.service';
+import { ApplicationAccess, accessOf, deletingRank, effectiveRank } from '../../core/application-access';
 import { PARTNER_ROLE_RANK, PartnerRole } from '../../core/services/partner-access.service';
 import { OFFLINE_INVENTORY_KEY, firebaseApp, firebaseAuth, firebaseFunctions, firebaseStorage } from '../../core/services/firebase-config';
 import {
@@ -206,8 +207,13 @@ export class InventoryService {
 
   readonly organizationId = signal('');
   readonly state = signal<InventoryState>('loading');
-  /** 1 member, 2 staff, 3 manager, 4 administrator, 5 owner: from the sign-in token, as in firestore.rules. */
+  /**
+   * 1 member, 2 staff, 3 manager, 4 administrator, 5 owner: from the sign-in
+   * token, lowered by the organization's own access levels, as in firestore.rules.
+   */
   readonly rank = signal(0);
+  /** The same for retiring, disposing and losing equipment. */
+  readonly moveRank = signal(0);
   readonly settings = signal<InventorySettings | null>(null);
   readonly types = signal<ItemType[]>([]);
   readonly locations = signal<StoreLocation[]>([]);
@@ -226,6 +232,7 @@ export class InventoryService {
   private db: Firestore = getFirestore(firebaseApp, SHARED_DATABASE);
   private home = SHARED_DATABASE;
   private uid = '';
+  private access: ApplicationAccess = accessOf('assets-inventory', undefined);
   private listsLoaded: Promise<void> | null = null;
   private relationshipTypesLoaded: Promise<void> | null = null;
   private peopleLoaded: Promise<Person[]> | null = null;
@@ -259,9 +266,11 @@ export class InventoryService {
   }
 
   private async load(organizationId: string): Promise<InventoryState> {
-    this.rank.set(await this.rankIn(organizationId));
-    if (!this.rank()) return 'off';
-    if (!(await this.connect(organizationId))) return 'off';
+    const roleRank = await this.rankIn(organizationId);
+    this.rank.set(0);
+    if (!roleRank || !(await this.connect(organizationId))) return 'off';
+    this.rank.set(effectiveRank(roleRank, this.access));
+    this.moveRank.set(deletingRank(roleRank, this.access));
     if (this.rank() < 2) return 'ready';
     const settings = await getDoc(this.document('settings', 'inventory'));
     if (!settings.exists()) return 'setup';
@@ -273,7 +282,7 @@ export class InventoryService {
   /** What opening needs, kept on this device for the person signed in: the role, the database and the settings. */
   private remember(organizationId: string): void {
     try {
-      localStorage.setItem(OFFLINE_INVENTORY_KEY, JSON.stringify({ organizationId, uid: this.uid, rank: this.rank(), home: this.home, settings: this.settings() }));
+      localStorage.setItem(OFFLINE_INVENTORY_KEY, JSON.stringify({ organizationId, uid: this.uid, rank: this.rank(), moveRank: this.moveRank(), home: this.home, settings: this.settings() }));
     } catch {
       // Storage full or private mode: the application then needs a connection to open.
     }
@@ -282,11 +291,12 @@ export class InventoryService {
   /** Opens from what was kept. The server still checks every read and change. */
   private openSaved(organizationId: string, uid: string): boolean {
     try {
-      const saved = JSON.parse(localStorage.getItem(OFFLINE_INVENTORY_KEY) ?? 'null') as { organizationId: string; uid: string; rank: number; home: string; settings: InventorySettings } | null;
+      const saved = JSON.parse(localStorage.getItem(OFFLINE_INVENTORY_KEY) ?? 'null') as { organizationId: string; uid: string; rank: number; moveRank?: number; home: string; settings: InventorySettings } | null;
       if (!uid || saved?.uid !== uid || saved.organizationId !== organizationId || !saved.settings) return false;
       this.home = saved.home;
       this.db = getFirestore(firebaseApp, saved.home);
       this.rank.set(saved.rank);
+      this.moveRank.set(saved.moveRank ?? saved.rank);
       this.settings.set(saved.settings);
       this.offline.set(true);
       return true;
@@ -300,6 +310,7 @@ export class InventoryService {
     this.db = getFirestore(firebaseApp, SHARED_DATABASE);
     const tenant = await getDoc(doc(this.db, 'tenants', organizationId));
     if (tenant.get('inventory') !== true) return false;
+    this.access = accessOf('assets-inventory', tenant.get('access')?.['assets-inventory']);
     const home = text(tenant.get('dataHome')) || SHARED_DATABASE;
     if (home !== SHARED_DATABASE) this.db = getFirestore(firebaseApp, home);
     this.home = home;

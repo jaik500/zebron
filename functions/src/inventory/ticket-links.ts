@@ -8,6 +8,7 @@
  * covers both: the counters are not added to but counted again from the
  * tickets, with the item locked. A lost write is put right by the next one.
  */
+import {effectiveRank} from "../application-access-core";
 import {DocumentData, Timestamp, getFirestore} from "firebase-admin/firestore";
 import * as logger from "firebase-functions/logger";
 import {Data, InventoryError, RANK, refuseRank} from "./inventory-core";
@@ -44,14 +45,15 @@ export function cleanItemIds(value: unknown): string[] {
  * @param {string} organizationId The ticket's organization.
  * @param {string[]} ids The items.
  * @param {string} uid Who links.
- * @param {number} rank Their rank in that organization.
+ * @param {number} roleRank Their role's rank in that organization.
  * @return {Promise<TicketItem[]>} What the ticket keeps.
  */
-export async function itemsForTicket(organizationId: string, ids: string[], uid: string, rank: number): Promise<TicketItem[]> {
+export async function itemsForTicket(organizationId: string, ids: string[], uid: string, roleRank: number): Promise<TicketItem[]> {
   if (!ids.length) return [];
   if (!organizationId) throw notInOrganization();
-  if (!rank) throw refuseRank(RANK.staff);
-  const {home, inventory} = await dataHome(organizationId);
+  if (!roleRank) throw refuseRank(RANK.staff);
+  const {home, inventory, access} = await dataHome(organizationId);
+  const rank = effectiveRank(roleRank, access["assets-inventory"]);
   if (!inventory) throw new InventoryError("ZINV-ACC-001", "Assets & Inventory is not switched on for this organization.");
   const documents = await home.db.getAll(...ids.map((id) => home.tenant.collection("cis").doc(id)));
   return documents.map((document) => {

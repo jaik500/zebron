@@ -97,6 +97,7 @@ export const FR_INVENTORY: Readonly<Record<string, string>> = {
   'No items yet': 'Aucun élément pour le moment',
   'Add equipment, licences, services or contracts one by one, or import a spreadsheet.': 'Ajoutez des équipements, licences, services ou contrats un par un, ou importez une feuille de calcul.',
   'Select {name}': 'Sélectionner {name}',
+  "Your organization's administrators have limited this for your role.": 'Les administrateurs de votre organisation ont limité cela pour votre rôle.',
   'Only managers, administrators and owners can do this.': 'Seuls les gestionnaires, administrateurs et propriétaires peuvent le faire.',
   'Models you buy more than once. Adding one to the register fills in its name, type and price, and scanning the maker’s barcode finds it.': 'Les modèles que vous achetez plusieurs fois. En ajouter un au registre remplit son nom, son type et son prix, et scanner le code-barres du fabricant le retrouve.',
   'Add a model': 'Ajouter un modèle',

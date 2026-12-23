@@ -12,6 +12,7 @@
  * supplier: people download the order (made in the browser) and send it.
  */
 import {DocumentReference, DocumentSnapshot, FieldValue, Transaction, getFirestore} from "firebase-admin/firestore";
+import {ApplicationAccess, effectiveRank} from "../application-access-core";
 import {ORGANIZATION_ROLE_RANK} from "../organization-caller";
 import {Context, audit, id, need, newId, notFound, settingsOf, storeOf} from "./inventory-context";
 import {CURRENCIES, Data, InventoryError, RANK, cleanDate, cleanNote, cleanNumber, cleanText, sortName} from "./inventory-core";
@@ -52,16 +53,20 @@ async function byId(ids: string[], ref: (id: string) => DocumentReference): Prom
 
 // ------------------------------------------------------------ who approves
 
-/** The organization's managers, administrators and owners: one query, usually a handful of reads. */
-async function managersOf(organizationId: string): Promise<Approver[]> {
+/**
+ * The organization's managers, administrators and owners who may act in the
+ * application (its own access levels): one query, usually a handful of reads.
+ */
+async function managersOf(organizationId: string, access: ApplicationAccess): Promise<Approver[]> {
   const roles = Object.keys(ORGANIZATION_ROLE_RANK).filter((role) => ORGANIZATION_ROLE_RANK[role] >= RANK.manager);
   const members = await getFirestore().collection("organizationMemberships").where("organizationId", "==", organizationId).where("role", "in", roles).limit(200).get();
   return members.docs.filter((item) => item.get("active") === true && typeof item.get("userId") === "string")
-    .map((item) => ({uid: String(item.get("userId")), name: "", rank: ORGANIZATION_ROLE_RANK[String(item.get("role"))]}));
+    .map((item) => ({uid: String(item.get("userId")), name: "", rank: effectiveRank(ORGANIZATION_ROLE_RANK[String(item.get("role"))], access)}))
+    .filter((person) => person.rank >= RANK.manager);
 }
 
-async function namedManagers(organizationId: string): Promise<Approver[]> {
-  const people = await managersOf(organizationId);
+async function namedManagers(organizationId: string, access: ApplicationAccess): Promise<Approver[]> {
+  const people = await managersOf(organizationId, access);
   if (!people.length) return [];
   const db = getFirestore();
   const profiles = await db.getAll(...people.map((person) => db.doc(`users/${person.uid}`)));
@@ -84,13 +89,13 @@ async function approvalsOf(home: Home, currency: string): Promise<Approvals> {
 /** For the Rules page: the people who may approve, with their names. */
 async function approvers(context: Context): Promise<Data> {
   need(context, RANK.admin);
-  return {people: await namedManagers(context.home.organizationId)};
+  return {people: await namedManagers(context.home.organizationId, context.access)};
 }
 
 async function saveApprovals(context: Context, data: Data): Promise<Data> {
   need(context, RANK.admin);
   const {home, caller} = context;
-  const [settings, people] = await Promise.all([settingsOf(home), namedManagers(home.organizationId)]);
+  const [settings, people] = await Promise.all([settingsOf(home), namedManagers(home.organizationId, context.access)]);
   const approvals = checkApprovals(data.approvals, String(settings.currency ?? "XAF"), people);
   await approvalsRef(home).set({...approvals, updatedBy: caller.uid, updatedByName: caller.name, updatedAt: FieldValue.serverTimestamp()});
   await audit(context, "updated", "settings", "approvals", "Approval rules", "Approval rules, personal limits or exchange rates changed", true);
@@ -160,7 +165,7 @@ async function saveRequest(context: Context, data: Data): Promise<Data> {
     totalBase: null, rate: null, rule: null, step: 0, waitingFor: [], status: "draft", poIds: [], updatedAt: FieldValue.serverTimestamp(),
   };
   if (submit) {
-    const [approvals, people] = await Promise.all([approvalsOf(home, base), managersOf(home.organizationId)]);
+    const [approvals, people] = await Promise.all([approvalsOf(home, base), managersOf(home.organizationId, context.access)]);
     Object.assign(request, toBase(total, currency, base, approvals.rates), {status: "submitted"});
     const rule = chooseRule(approvals.rules, Number(request.totalBase));
     refuseUnapprovable(askedOf(request), rule.steps, people, approvals.people);
@@ -253,7 +258,7 @@ async function decideRequest(context: Context, data: Data): Promise<Data> {
   const order = decision === "approve" && data.createOrders === true;
   const [approvals, people, suppliers, store] = await Promise.all([
     approvalsOf(home, String(first.baseCurrency)),
-    decision === "approve" ? managersOf(home.organizationId) : [],
+    decision === "approve" ? managersOf(home.organizationId, context.access) : [],
     order ? pickedSuppliers(home, first, data.suppliers) : new Map<string, DocumentSnapshot>(),
     order && (data.storeId || first.storeId) ? storeOf(home, data.storeId || first.storeId) : null,
   ]);

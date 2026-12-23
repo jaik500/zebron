@@ -2,6 +2,7 @@
 /** What every action of inventoryAction shares: who calls, on which data home, and the usual refusals. */
 import {randomUUID} from "crypto";
 import {HttpsError} from "firebase-functions/v2/https";
+import {ApplicationAccess} from "../application-access-core";
 import {OrganizationCaller, recordOrganizationEvent} from "../organization-caller";
 import {Data, InventoryError, refuseRank} from "./inventory-core";
 import {Home} from "./inventory-store";
@@ -11,7 +12,12 @@ export const ID = /^[A-Za-z0-9_-]{1,128}$/;
 export interface Context {
   home: Home;
   caller: OrganizationCaller;
+  /** Their role's rank, lowered by the organization's own access levels. */
   rank: number;
+  /** The same for retiring, disposing and losing. */
+  deletingRank: number;
+  /** The levels in force, to know who else may act. */
+  access: ApplicationAccess;
   /** Zebron POS is switched on for the organization. */
   pos: boolean;
   /** Assets & Inventory is switched on (a till may use a few actions without it). */

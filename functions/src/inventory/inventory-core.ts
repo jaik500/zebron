@@ -30,6 +30,10 @@ export class InventoryError extends Error {
   }
 }
 
+/** The refusal when the role would do, but the organization limited it (Administration, Application access). */
+export const refuseLimited = (): InventoryError =>
+  new InventoryError("ZINV-ACC-005", "Your organization's administrators have limited this for your role.", "permission-denied");
+
 /** The refusal for a role that is too low. */
 export function refuseRank(needed: number): InventoryError {
   if (needed >= RANK.admin) return new InventoryError("ZINV-ACC-003", "Only owners and administrators can do this.", "permission-denied");

@@ -39,6 +39,7 @@ const ROLES = [
       <p class="text-sm text-gray-600">
         {{ 'Choose who may use each application. You can make access stricter than Zebron’s role rules, not wider. Hiding a card only tidies the screen; the other lines are also refused by the server.' | t }}
       </p>
+      <p class="mt-2 text-sm text-gray-600">{{ 'Without “Open the application”, people keep only their own equipment and purchase requests. Without “Add and change”, a manager works as staff do. A sale already made on a till is always accepted, so no sale is lost.' | t }}</p>
 
       @for (app of applications(); track app.id) {
         <fieldset class="mt-5 rounded-xl border border-gray-200 p-4" [disabled]="saving() !== ''" [attr.data-testid]="'access-' + app.id">

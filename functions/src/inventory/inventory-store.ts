@@ -6,6 +6,7 @@
  * hooks in the employee functions.
  */
 import {DocumentReference, FieldValue, Firestore, Timestamp, Transaction, getFirestore} from "firebase-admin/firestore";
+import {ApplicationAccess, accessOf} from "../application-access-core";
 import {isApplicationDatabase} from "../organization-data-home";
 import {Data, End, InventoryError, LinkPlan, RelationshipType, counterChanges} from "./inventory-core";
 
@@ -21,13 +22,16 @@ export interface Home {
 
 /**
  * An organization's data home and which of its two applications are switched
- * on. One read: the shared database's tenants/{organizationId}.
+ * on, and who may use each (its levels, ZEB-PLT-ARC-005 section 4.1). One
+ * read: the shared database's tenants/{organizationId}.
  */
-export async function dataHome(organizationId: string): Promise<{home: Home; inventory: boolean; pos: boolean}> {
+export async function dataHome(organizationId: string): Promise<{home: Home; inventory: boolean; pos: boolean; access: Record<"pos" | "assets-inventory", ApplicationAccess>}> {
   const directory = await getFirestore(DIRECTORY_DATABASE).doc(`tenants/${organizationId}`).get();
   const databaseId = directory.get("dataHome");
   const db = getFirestore(isApplicationDatabase("pos", databaseId) ? databaseId : DIRECTORY_DATABASE);
+  const levels = (directory.get("access") ?? {}) as Record<string, unknown>;
   return {
+    access: {"pos": accessOf("pos", levels["pos"]), "assets-inventory": accessOf("assets-inventory", levels["assets-inventory"])},
     home: {organizationId, db, tenant: db.doc(`tenants/${organizationId}`), organizationName: String(directory.get("name") ?? "")},
     inventory: directory.get("inventory") === true, pos: directory.get("active") === true,
   };

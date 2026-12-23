@@ -245,7 +245,7 @@ export class ItemRecordComponent {
   protected readonly actions = computed<ItemAction[]>(() => {
     const ci = this.ci();
     if (!ci) return [];
-    const common = movesFor(ci, this.inventory.rank()).filter((move) => !['retire', 'dispose', 'lose'].includes(move));
+    const common = movesFor(ci, this.inventory.moveRank()).filter((move) => !['retire', 'dispose', 'lose'].includes(move));
     const open = !FINAL_STATUSES.includes(ci.status);
     return [
       ...common,
@@ -253,7 +253,7 @@ export class ItemRecordComponent {
       ...(open && ci.class !== 'equipment' && this.inventory.isManager() ? (['status'] as const) : []),
     ];
   });
-  protected readonly rareActions = computed<ItemAction[]>(() => (this.ci() ? movesFor(this.ci()!, this.inventory.rank()).filter((move) => ['retire', 'dispose', 'lose'].includes(move)) : []));
+  protected readonly rareActions = computed<ItemAction[]>(() => (this.ci() ? movesFor(this.ci()!, this.inventory.moveRank()).filter((move) => ['retire', 'dispose', 'lose'].includes(move)) : []));
 
   protected readonly details = computed(() => {
     const ci = this.ci();

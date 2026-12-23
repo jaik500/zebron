@@ -785,4 +785,5 @@ export const FR_PARTNER: Readonly<Record<string, string>> = {
   "Only the owner can keep an application for the owner alone. (ZORG-ACC-006)": "Seul le propriétaire peut réserver une application au propriétaire. (ZORG-ACC-006)",
   "This application is not switched on for your organization. (ZORG-ACC-007)": "Cette application n’est pas activée pour votre organisation. (ZORG-ACC-007)",
   "Only the owner can change what is kept for the owner. (ZORG-ACC-008)": "Seul le propriétaire peut changer ce qui lui est réservé. (ZORG-ACC-008)",
+  "Without “Open the application”, people keep only their own equipment and purchase requests. Without “Add and change”, a manager works as staff do. A sale already made on a till is always accepted, so no sale is lost.": "Sans « Ouvrir l’application », chacun garde seulement son propre matériel et ses demandes d’achat. Sans « Ajouter et modifier », un gestionnaire travaille comme le personnel. Une vente déjà faite à la caisse est toujours acceptée : aucune vente n’est perdue.",
 };

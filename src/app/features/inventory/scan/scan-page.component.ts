@@ -137,7 +137,7 @@ export class ScanPageComponent {
   protected readonly actions = computed<ItemAction[]>(() => {
     const found = this.result();
     if (found?.kind !== 'ci') return [];
-    const moves = movesFor(found.ci, this.inventory.rank()).filter((move) => !['retire', 'dispose', 'lose'].includes(move));
+    const moves = movesFor(found.ci, this.inventory.moveRank()).filter((move) => !['retire', 'dispose', 'lose'].includes(move));
     const place = !FINAL_STATUSES.includes(found.ci.status) && ['equipment', 'network'].includes(found.ci.class);
     return [...moves, ...(place ? (['relocate'] as const) : [])];
   });

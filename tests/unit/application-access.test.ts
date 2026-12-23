@@ -6,6 +6,7 @@ import {
   APPLICATION_ACCESS_DEFAULTS,
   accessOf,
   checkAccess,
+  deletingRank,
   effectiveRank,
 } from '../../functions/src/application-access-core';
 import * as screens from '../../src/app/core/application-access';
@@ -32,7 +33,9 @@ describe('application access by role', () => {
 
   it('lowers people to what is left of their role', () => {
     const strict = { see: 2, open: 3, edit: 4, delete: 5 };
-    expect([1, 2, 3, 4, 5].map((rank) => effectiveRank(rank, strict))).toEqual([1, 1, 2, 3, 5]);
+    expect([1, 2, 3, 4, 5].map((rank) => effectiveRank(rank, strict))).toEqual([1, 1, 2, 4, 5]);
+    // Without "delete" an administrator keeps the rest: settings, types, approval rules.
+    expect([1, 2, 3, 4, 5].map((rank) => deletingRank(rank, strict))).toEqual([1, 1, 2, 3, 5]);
   });
 
   it('never raises a rank, and never lowers the owner', () => {
@@ -40,8 +43,13 @@ describe('application access by role', () => {
       for (let edit = open; edit <= 5; edit++) {
         for (let del = edit; del <= 5; del++) {
           const access = { see: 1, open, edit, delete: del };
-          for (const rank of [0, 1, 2, 3, 4, 5]) expect(effectiveRank(rank, access)).toBeLessThanOrEqual(rank);
-          expect(effectiveRank(5, access)).toBe(5);
+          for (const rank of [0, 1, 2, 3, 4, 5]) {
+            expect(effectiveRank(rank, access)).toBeLessThanOrEqual(rank);
+            expect(deletingRank(rank, access)).toBeLessThanOrEqual(effectiveRank(rank, access));
+            expect(screens.effectiveRank(rank, access)).toBe(effectiveRank(rank, access));
+            expect(screens.deletingRank(rank, access)).toBe(deletingRank(rank, access));
+          }
+          expect(deletingRank(5, access)).toBe(5);
         }
       }
     }

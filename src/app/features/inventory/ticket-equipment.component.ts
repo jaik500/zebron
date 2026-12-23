@@ -157,7 +157,7 @@ export class TicketEquipmentComponent {
 
   /** The step the ticket suggests: to repair while it is open, back from repair afterwards. */
   protected repair(ci: Ci): 'repair_out' | 'repair_in' | null {
-    const moves = movesFor(ci, this.inventory.rank());
+    const moves = movesFor(ci, this.inventory.moveRank());
     if (moves.includes('repair_in')) return 'repair_in';
     return moves.includes('repair_out') && !['resolved', 'closed'].includes(this.ticket().status) ? 'repair_out' : null;
   }

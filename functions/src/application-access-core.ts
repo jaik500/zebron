@@ -75,17 +75,27 @@ export function accessOf(applicationId: string, saved: unknown): ApplicationAcce
 /**
  * The rank a person acts with inside an application: their own, lowered to
  * what the levels leave them. Without "open" they keep only what every member
- * has (their own equipment and requests), without "edit" what staff have, and
- * without "delete" what a manager has. The owner is never lowered.
+ * has (their own equipment and requests), and without "edit" what staff have.
+ * The owner is never lowered.
  *
  * @param {number} rank The person's role rank in the organization (0: none).
  * @param {ApplicationAccess} access The levels in force.
  * @return {number} The rank to check actions with.
  */
 export function effectiveRank(rank: number, access: ApplicationAccess): number {
-  if (rank >= OWNER) return rank;
   if (rank < access.open) return Math.min(rank, 1);
   if (rank < access.edit) return Math.min(rank, 2);
-  if (rank < access.delete) return Math.min(rank, 3);
   return rank;
+}
+
+/**
+ * The rank for deleting and retiring: also lowered to a manager's without "delete".
+ *
+ * @param {number} rank The person's role rank in the organization (0: none).
+ * @param {ApplicationAccess} access The levels in force.
+ * @return {number} The rank to check deletions with.
+ */
+export function deletingRank(rank: number, access: ApplicationAccess): number {
+  const effective = effectiveRank(rank, access);
+  return rank < access.delete ? Math.min(effective, 3) : effective;
 }

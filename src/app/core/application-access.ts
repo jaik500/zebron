@@ -35,3 +35,16 @@ export function withLevel(access: ApplicationAccess, level: AccessLevel, rank: n
   for (const each of ACCESS_LEVELS) next[each] = previous = Math.max(next[each], previous);
   return next;
 }
+
+/** The rank a person acts with: without "open" a member's, without "edit" what staff have. */
+export function effectiveRank(rank: number, access: ApplicationAccess): number {
+  if (rank < access.open) return Math.min(rank, 1);
+  if (rank < access.edit) return Math.min(rank, 2);
+  return rank;
+}
+
+/** The rank for deleting and retiring: also lowered to a manager's without "delete". */
+export function deletingRank(rank: number, access: ApplicationAccess): number {
+  const effective = effectiveRank(rank, access);
+  return rank < access.delete ? Math.min(effective, 3) : effective;
+}
