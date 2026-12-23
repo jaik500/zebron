@@ -3,7 +3,7 @@ id: ZEB-INV-ERR-001
 title: "Zebron Assets & Inventory: Error catalogue"
 application: Zebron Assets & Inventory
 type: Error catalogue
-version: 0.4
+version: 0.5
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -21,7 +21,9 @@ Every message of Assets & Inventory ends with its error ID, for example
 "(ZINV-TAG-002)". Messages are in English or French, depending on the
 person's language; the ID is the same. The `STK`, `CNT` and `RFD` messages come
 with phase 2 (stock, on zebron.org since ZEB-PLT-RN-096), the `TKT` messages
-with phase 1b (tickets); all others apply from phase 1.
+with phase 1b (tickets). The `REQ`, `PO`, `RCV` and `SUP` messages come with
+phase 3 (buying), which is **being tested and not on zebron.org yet**; all
+others apply from phase 1.
 
 Escalate to a developer when an entry's "Must never happen" did happen, or when
 the steps here do not help. Send the error ID, the time, the organization, the
@@ -82,6 +84,29 @@ tag of the item, the device and browser, and a screenshot.
 | ZINV-TKT-002 | Too many items on a ticket | Low |
 | ZINV-TKT-003 | Not your equipment | Low |
 | ZINV-TKT-004 | The ticket is not linked to the item | Low |
+| ZINV-REQ-001 | Own request | Low |
+| ZINV-REQ-002 | Above the person's limit | Low |
+| ZINV-REQ-003 | Nobody can approve the amount | Medium |
+| ZINV-REQ-004 | No exchange rate | Low |
+| ZINV-REQ-005 | Something is missing on the request | Low |
+| ZINV-REQ-006 | The step waits for someone else | Low |
+| ZINV-REQ-007 | Already approved by this person | Low |
+| ZINV-REQ-008 | Approves for other locations | Low |
+| ZINV-REQ-009 | The approval rules could not be saved | Low |
+| ZINV-REQ-010 | The request has changed | Low |
+| ZINV-REQ-011 | The currency changed after the rules were set | Medium |
+| ZINV-PO-001 | The order has changed | Low |
+| ZINV-PO-002 | The PDF could not be made | Medium |
+| ZINV-PO-003 | No supplier or no place of delivery | Low |
+| ZINV-PO-004 | Above the approved amount | Low |
+| ZINV-PO-005 | Date in the past, or no reason | Low |
+| ZINV-RCV-001 | More arrived than was ordered | Medium |
+| ZINV-RCV-002 | Nothing entered | Low |
+| ZINV-RCV-003 | Serial numbers do not fit | Low |
+| ZINV-RCV-004 | Day of arrival not possible | Low |
+| ZINV-RCV-005 | Too many pieces in one delivery | Low |
+| ZINV-SUP-001 | Something is wrong in the supplier form | Low |
+| ZINV-SUP-002 | The supplier already exists | Low |
 
 ---
 
@@ -546,6 +571,67 @@ linked to an item of another organization.
 A wrong number of open tickets on an item corrects itself with the next change
 of one of its tickets.
 
+## ZINV-REQ: requests and approvals
+
+Being tested, not on zebron.org yet. Data: `tenants/{org}/requests/{id}`; the
+rules, limits and rates in `settings/approvals`. **Must never happen:** a
+request approved by the person who made it, or by one person for two steps
+(except an owner). If it does, escalate as urgent with the request number.
+
+| Error ID | Message shown | Cause | What the person can do | Diagnostic (support) |
+| --- | --- | --- | --- | --- |
+| ZINV-REQ-001 | "You cannot approve your own request." | True for every role, owners too | Ask another manager, administrator or owner | `requesterUid` |
+| ZINV-REQ-002 | "The amount is above your approval limit. Someone with a higher limit approves it." | A personal limit | Tell someone with a higher limit | **Rules → Approvals → Personal limits** |
+| ZINV-REQ-003 | "Nobody can approve an amount of …" | The rule needs a role nobody else has, or the limits leave no one | An administrator changes the rule or the limit, or gives another person the role | Common in an organization with one owner and nobody else. They can still use **Receive stock** |
+| ZINV-REQ-004 | "There is no exchange rate for … yet. …" | Request in another currency | An administrator enters the rate under **Rules → Approvals** | `rates` |
+| ZINV-REQ-005 | "Put 1 to 50 lines on a request.", "Say what each line is.", "…: enter the price of one, or your best estimate." or "Write why, so the requester knows what to do." | A field is empty | Follow the message | None |
+| ZINV-REQ-006 | "This step waits for someone else." | The step needs a higher role or named people | Wait. The request says who | `rule.steps` and `waitingFor` |
+| ZINV-REQ-007 | "You already approved this request. Another person approves this step." | The same person at two steps | Another person approves | `approvals` |
+| ZINV-REQ-008 | "You approve for other locations only." | The person's limit names locations | Someone for that location approves | **Personal limits** |
+| ZINV-REQ-009 | "The first rule starts at 0.", "Each rule starts at a higher amount than the one before.", "Give each rule 1 to 3 steps.", "Keep 1 to 10 approval rules." or "Choose the people of each step. …" | The rules do not fit together | Follow the message | None |
+| ZINV-REQ-010 | "This request has changed since you opened it. Reload the page." | Someone else decided or changed it | Reload and read it again | `status`, `step`, `round` |
+| ZINV-REQ-011 | "The organization's currency changed after the approval rules were set. …" | The amounts of the rules are in the old currency | An administrator checks the amounts and presses **Save** | `currency` in `settings/approvals` and `settings/inventory` |
+
+## ZINV-PO: purchase orders
+
+Being tested, not on zebron.org yet. Data: `tenants/{org}/purchaseOrders/{id}`.
+**Must never happen:** an issued order whose lines, prices or total change, or
+two orders with one number.
+
+| Error ID | Message shown | Cause | What the person can do | Diagnostic (support) |
+| --- | --- | --- | --- | --- |
+| ZINV-PO-001 | "This order has changed. Reload the page." | Issued, received or cancelled by someone else | Reload | `status` |
+| ZINV-PO-002 | "The PDF could not be made. Check your connection and try again." | No connection, or the page was opened before an update | Reload the page and try again | The order itself is safe. Try the other language; a logo that cannot be read is left out |
+| ZINV-PO-003 | "Choose where the goods are delivered." or "…: choose a supplier." | A choice is missing | Choose. Add the supplier first if needed | None |
+| ZINV-PO-004 | "The total is above the … that was approved. …" | A price or quantity went up on the draft | Lower it, or make a new request | `approvedTotal` |
+| ZINV-PO-005 | "The delivery date is in the past. Change it first." or "Write the reason." | An old draft, or no reason to cancel | Follow the message | None |
+
+## ZINV-RCV: deliveries
+
+Being tested, not on zebron.org yet. Data: `tenants/{org}/receipts/{id}`; stock
+movements and items as for other receipts. **Must never happen:** the same
+delivery counted twice after a slow connection.
+
+| Error ID | Message shown | Cause | What the person can do | Diagnostic (support) |
+| --- | --- | --- | --- | --- |
+| ZINV-RCV-001 | "…: only … were still to come. …" | More typed than ordered | Count again. If it is true, **Yes, more arrived** | `received` on the line |
+| ZINV-RCV-002 | "Enter what arrived." | Every line is 0 or empty | Enter the quantities | None |
+| ZINV-RCV-003 | "…: there are more serial numbers than pieces." or "The serial number … is written twice." | Typing | One number on each line | None |
+| ZINV-RCV-004 | "The day of arrival must be between the day of the order and today." | Wrong date | Correct it | `issuedOn` |
+| ZINV-RCV-005 | "At most 50 pieces of equipment in one delivery. Save it in parts." | A large delivery | Save 50, then receive the rest | None |
+
+A delivery cannot be changed afterwards. Correct the stock with **Correct the
+stock**; take an item registered by mistake out of use.
+
+## ZINV-SUP: suppliers
+
+Being tested, not on zebron.org yet. Data: `tenants/{org}/suppliers/{id}`.
+
+| Error ID | Message shown | Cause | What the person can do | Diagnostic (support) |
+| --- | --- | --- | --- | --- |
+| ZINV-SUP-001 | "Give the supplier a name." or "This email address is not complete." | A field is empty or wrong | Follow the message | None |
+| ZINV-SUP-002 | "There is already a supplier called “…”." | Capitals and accents do not count | Open the existing one | `sortName` |
+
 ---
 
 ## Related documents
@@ -562,3 +648,4 @@ of one of its tickets.
 | 0.2 | 2026-12-23 | Zebron platform team (drafted with Claude) | Phase 2: `ZINV-STK`, `ZINV-CNT` and `ZINV-RFD` (released with ZEB-PLT-RN-096) |
 | 0.3 | 2026-12-23 | Zebron platform team (drafted with Claude) | Phase 1b: `ZINV-TKT` (on staging only) |
 | 0.4 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-097 released is no longer marked as being tested. Owner approval needed |
+| 0.5 | 2026-12-23 | Zebron platform team (written with Claude) | Phase 3: `ZINV-REQ`, `ZINV-PO`, `ZINV-RCV` and `ZINV-SUP` (on staging only) |

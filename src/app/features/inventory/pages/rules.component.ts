@@ -26,15 +26,16 @@ import {
 import { FIELD_STYLES } from '../inventory-ui';
 import { InventoryService } from '../inventory.service';
 import { LAYOUTS } from '../labels/label-drawing';
+import { ApprovalRulesComponent } from '../purchasing/approval-rules.component';
 
-type Section = 'locations' | 'types' | 'relationships' | 'tags' | 'groups';
+type Section = 'locations' | 'types' | 'relationships' | 'tags' | 'groups' | 'approvals';
 
-/** Rules (design 5.12), for owners and administrators: locations, item types, relationship types, tags and labels, teams and projects. */
+/** Rules (design 5.12), for owners and administrators: locations, item types, relationship types, tags and labels, teams and projects, approvals. */
 @Component({
   selector: 'app-inventory-rules',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormsModule, MatIconModule, TranslatePipe],
+  imports: [FormsModule, MatIconModule, TranslatePipe, ApprovalRulesComponent],
   template: `
     @if (!inventory.isAdmin()) {
       <p class="card m-0 p-5 text-sm">{{ 'Only owners and administrators can do this.' | t }} <span translate="no">(ZINV-ACC-003)</span></p>
@@ -184,6 +185,10 @@ type Section = 'locations' | 'types' | 'relationships' | 'tags' | 'groups';
           }
         }
 
+        @case ('approvals') {
+          <app-approval-rules />
+        }
+
         @case ('groups') {
           @if (settings(); as s) {
             <form class="card mt-4 grid grid-cols-1 gap-5 p-4 sm:grid-cols-2 sm:p-5" (ngSubmit)="saveSettings()">
@@ -220,6 +225,7 @@ export class RulesComponent {
     { id: 'relationships', label: 'Relationship types' },
     { id: 'tags', label: 'Tags and labels' },
     { id: 'groups', label: 'Teams and projects' },
+    { id: 'approvals', label: 'Approvals' },
   ];
   protected readonly classes = CI_CLASSES;
   protected readonly classLabels = CLASS_LABELS;

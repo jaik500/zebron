@@ -3,7 +3,7 @@ id: ZEB-INV-UM-001
 title: "Zebron Équipements et inventaire : Manuel d'utilisation"
 application: Zebron Assets & Inventory
 type: User manual
-version: 0.5
+version: 0.6
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -24,15 +24,16 @@ Aux personnes d'une organisation qui utilise Zebron Équipements et inventaire
 
 | Rôle | Ce que vous pouvez faire |
 | --- | --- |
-| **Membre** | Voir les équipements qu'on vous a remis (**Mes équipements**), confirmer leur réception et signaler un problème |
+| **Membre** | Voir les équipements qu'on vous a remis (**Mes équipements**), confirmer leur réception, signaler un problème et demander un achat (chapitre 13) |
 | **Personnel** | Aussi : scanner les étiquettes, voir le registre (sans savoir qui a quoi), déplacer et relier des éléments |
-| **Gestionnaire** | Aussi : ajouter, modifier et importer des éléments, imprimer les étiquettes, assigner, reprendre, envoyer en réparation, voir qui a quoi |
+| **Gestionnaire** | Aussi : ajouter, modifier et importer des éléments, imprimer les étiquettes, assigner, reprendre, envoyer en réparation, voir qui a quoi, approuver les demandes, commander aux fournisseurs et recevoir les livraisons |
 | **Administrateur, Propriétaire** | Aussi : configurer l'application et ses **Règles**, mettre hors service, sortir du registre ou déclarer perdu |
 
 La version anglaise est `ZEB-INV-UM-001-user-manual.md`.
 
-> Les bons de commande et les rappels automatiques ne font pas encore partie de
-> l'application.
+> **Le chapitre 13 (demandes, bons de commande, livraisons et fournisseurs) est en
+> cours d'essai. Il n'est pas encore sur zebron.org.** Les rappels automatiques ne
+> font pas encore partie de l'application.
 
 ## 2. Avant de commencer
 
@@ -408,7 +409,127 @@ celles qui sont ouvertes, celles de l'année, et combien ont mené à une
 réparation. Un élément qui revient souvent est peut-être à remplacer. Le
 personnel n'ouvre que les demandes qu'il a envoyées.
 
-## 13. Questions fréquentes
+## 13. Acheter : demandes, bons de commande et livraisons
+
+> En cours d'essai. Pas encore sur zebron.org.
+
+Le chemin de « il nous le faut » à « c'est arrivé » : une **demande**, son
+**approbation**, un **bon de commande** par fournisseur, et la **livraison**.
+
+### Demander quelque chose (tout le monde)
+
+1. Ouvrez **Demandes → Nouvelle demande**.
+2. Écrivez ce qu'il vous faut, la **Quantité** et le prix unitaire, ou votre
+   meilleure estimation. Le personnel et au-dessus peuvent choisir un article du
+   catalogue : le nom, l'emballage (par exemple un carton de 24) et le prix
+   habituel se remplissent. **Ajouter une ligne** pour chaque autre chose, 50 au
+   plus.
+3. Le personnel et au-dessus choisissent **Pour quel lieu** et la devise. Tout le
+   monde peut indiquer **Nécessaire avant le** et **Pourquoi c'est nécessaire**.
+4. Appuyez sur **Envoyer pour validation**, ou **Enregistrer comme brouillon**.
+   Une demande inachevée reste aussi sur votre appareil.
+
+Votre demande reçoit un numéro, par exemple REQ-2026-0001. Sous **Approbation**,
+vous voyez qui doit l'approuver. Une notification dans Zebron vous donne la
+décision ; il n'y a pas d'e-mail. Si elle est renvoyée, lisez la note et appuyez
+sur **Modifier et envoyer**. Tant que personne n'a décidé, **La retirer** l'annule.
+
+**Depuis le stock (gestionnaires et au-dessus) :** ouvrez la liste **Bas ou épuisé**
+et appuyez sur **Demander ces articles**. Ils sont déjà dans la
+demande.
+
+### Approuver (gestionnaires et au-dessus)
+
+**Demandes → En attente de moi** montre ce que vous pouvez décider.
+
+| Bouton | Ce qui se passe |
+| --- | --- |
+| **Approuver** | La demande passe à l'étape suivante, ou est approuvée |
+| **Approuver et créer le bon de commande** | À la dernière étape : approuve et crée aussitôt les bons. Choisissez le fournisseur de chaque ligne et le lieu de livraison |
+| **Renvoyer** | La personne peut la modifier et la renvoyer. Écrivez pourquoi |
+| **Rejeter** | La fin de cette demande. Écrivez pourquoi |
+
+Personne n'approuve sa propre demande, pas même un propriétaire. Un
+administrateur règle qui approuve quel montant (voir plus bas).
+
+### Commander
+
+1. Sur une demande approuvée, appuyez sur **Créer les bons de commande** si ce
+   n'est pas déjà fait. Choisissez un fournisseur sur chaque ligne et **Livrer
+   à**. Chaque fournisseur a un bon de commande, en brouillon.
+2. Ouvrez le brouillon. Corrigez les quantités et les prix selon l'offre du
+   fournisseur. Le total ne peut pas dépasser ce qui a été approuvé.
+3. Ajoutez la date (**Attendu le**) et les conditions, par exemple « prix TTC ».
+   Zebron ne calcule pas la TVA.
+4. Si une ligne est seulement décrite, vous pouvez dire quel article du catalogue
+   c'est. Ce qui arrive entre alors dans son stock.
+5. Appuyez sur **Émettre le bon de commande**. Il reçoit son numéro et ne change
+   plus.
+6. Appuyez sur **PDF Français** ou **PDF English**, et envoyez le fichier
+   vous-même au fournisseur, par exemple par WhatsApp ou e-mail. **Zebron ne
+   l'envoie pas.**
+
+Une erreur après l'émission, et rien n'est arrivé ? **Annuler le bon de
+commande**, écrivez le motif et prévenez le fournisseur. Ses lignes peuvent être
+commandées de nouveau depuis la demande.
+
+### Recevoir une livraison
+
+1. **Bons de commande → En attente de livraison**, ouvrez le bon, **Recevoir une
+   livraison**. Il faut une connexion.
+2. Comptez, et écrivez ce qui est vraiment arrivé. Les quantités qui restent à
+   venir sont déjà remplies ; écrivez 0 pour ce qui n'est pas venu. Pour ce qui
+   s'achète par carton, comptez les cartons.
+3. Marchandise avec une date de péremption : entrez la date et le numéro de lot.
+   Deux dates pour la même marchandise : **Un autre lot**.
+4. Équipement : écrivez les numéros de série, un par ligne. Pour une chose
+   seulement décrite, **Enregistrer comme** un type la met dans le registre.
+5. Vous pouvez ajouter une photo du bon de livraison. Appuyez sur **Enregistrer
+   la livraison**.
+6. Les nouveaux équipements ont déjà leur étiquette. Appuyez sur **Imprimer les
+   étiquettes de cette livraison** et collez-les.
+
+Le stock monte aussitôt. Le reste demeure sur le bon, qui montre **Reçu en
+partie**. Quand le reste ne viendra pas, appuyez sur **Le reste ne viendra pas**
+et écrivez le motif. S'il est arrivé plus que commandé, Zebron vous demande de
+confirmer.
+
+Une livraison enregistrée ne se modifie pas et ne se supprime pas. Corrigez une
+erreur avec **Corriger le stock**.
+
+### Fournisseurs
+
+**Fournisseurs → Nouveau fournisseur** : le nom suffit ; le téléphone, l'adresse,
+le NIU, les conditions de paiement et le **Délai habituel de livraison** donnent
+de meilleurs bons. La page d'un fournisseur montre ses prix, ses commandes et,
+d'après les commandes terminées : combien sont arrivées **À l'heure**, les jours
+entre commande et livraison, et combien n'ont pas été livrées en entier. Chaque
+bon émis met les prix à jour.
+
+### Qui approuve quel montant (administrateurs)
+
+**Règles → Approbations.** Au départ :
+
+| Total de la demande | Approuvée par |
+| --- | --- |
+| Moins de 100 000 FCFA | Un gestionnaire, un administrateur ou un propriétaire |
+| À partir de 100 000 FCFA | Un administrateur ou un propriétaire |
+| À partir de 1 000 000 FCFA | Un administrateur ou un propriétaire, puis un propriétaire |
+
+Un montant de 100 000 exactement suit la deuxième règle. Changez les montants,
+ajoutez des étapes (3 au plus) ou choisissez les personnes par leur nom. Les
+**Limites personnelles** fixent le montant le plus élevé qu'un gestionnaire ou un
+administrateur peut approuver, et pour quels lieux. Les **Taux de change** servent
+aux demandes dans une autre devise.
+
+Les demandes déjà envoyées gardent leur règle. Deux étapes demandent deux
+personnes différentes ; seul un propriétaire peut faire les deux.
+
+> Si vous êtes la seule personne qui peut approuver, vous ne pouvez pas envoyer
+> de demande vous-même (ZINV-REQ-003). Donnez le rôle Gestionnaire à quelqu'un, ou
+> enregistrez vos achats avec **Stock → Réceptionner du stock**.
+
+## 14. Questions fréquentes
 
 **Le code-barres ne se lit pas.** Imprimez à 100 %, sur des étiquettes
 blanches, et nettoyez l'imprimante. Le code QR se lit plus facilement, même un
@@ -437,13 +558,19 @@ fermez-la.
 **La liste de ce qui est touché est vide.** Personne n'a relié ce qui dépend de
 l'élément. Ajoutez les relations sur les éléments qui en ont besoin.
 
-## 14. Obtenir de l'aide
+**Zebron envoie-t-il le bon de commande au fournisseur ?** Non. Téléchargez le PDF
+et envoyez-le vous-même.
+
+**J'ai émis un bon avec un mauvais prix.** Annulez-le si rien n'est arrivé, et
+commandez de nouveau depuis la demande.
+
+## 15. Obtenir de l'aide
 
 Les messages finissent par un identifiant, par exemple (ZINV-TAG-002). Donnez-le
 au support Zebron avec l'étiquette de l'élément et une capture d'écran :
 **Assistance** dans le menu, ou **Demander de l'aide**.
 
-## 15. Documents liés
+## 16. Documents liés
 
 - ZEB-PLT-UM-001 Manuel de l'administrateur d'organisation (Employés, Contrat et facturation)
 - ZEB-POS-UM-001 Manuel de Zebron POS
@@ -457,3 +584,4 @@ au support Zebron avec l'étiquette de l'élément et une capture d'écran :
 | 0.3 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitres 8 à 10 : stock, transferts et comptages (phase 2, sur zebron.org depuis ZEB-PLT-RN-096) |
 | 0.4 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitres 11 et 12 : carte, ce qui est touché, demandes et Signaler un problème (phase 1b, pas encore sur zebron.org) |
 | 0.5 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Les éléments publiés avec ZEB-PLT-RN-097 ne sont plus marqués « en cours d'essai ». Approbation du propriétaire nécessaire |
+| 0.6 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 13 : demandes, approbations, bons de commande, livraisons et fournisseurs (phase 3, en cours d'essai, pas encore sur zebron.org). Chapitres suivants renumérotés |

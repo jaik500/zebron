@@ -3,7 +3,7 @@ id: ZEB-INV-UM-001
 title: "Zebron Assets & Inventory: User manual"
 application: Zebron Assets & Inventory
 type: User manual
-version: 0.5
+version: 0.6
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -23,14 +23,16 @@ People in an organization that uses Zebron Assets & Inventory:
 
 | Role | What you can do |
 | --- | --- |
-| **Member** | See the equipment you were given (**My equipment**), confirm that you received it, and report a problem with it |
+| **Member** | See the equipment you were given (**My equipment**), confirm that you received it, report a problem with it, and ask for something to be bought (chapter 13) |
 | **Staff** | Also scan tags, see the register (without who has what), move items, link items |
-| **Manager** | Also add, edit and import items, print tags, assign, take back, send to repair, see who has what |
+| **Manager** | Also add, edit and import items, print tags, assign, take back, send to repair, see who has what, approve requests, order from suppliers and receive deliveries |
 | **Administrator, Owner** | Also set up the application and its **Rules**, and take items out of use, dispose of them or mark them lost |
 
 The French version is `ZEB-INV-UM-001-user-manual.fr.md`.
 
-> Purchase orders and automatic reminders are not part of the application yet.
+> **Chapter 13 (requests, purchase orders, deliveries and suppliers) is being
+> tested. It is not on zebron.org yet.** Automatic reminders are not part of the
+> application yet.
 
 ## 2. Before you start
 
@@ -372,7 +374,119 @@ The **Tickets** tab lists every ticket about the item, with the number of open
 ones, those of this year, and how many led to a repair. An item that comes back
 often may be better replaced. Staff open only the tickets they sent.
 
-## 13. Questions people ask
+## 13. Buying: requests, orders and deliveries
+
+> Being tested. Not on zebron.org yet.
+
+The way from "we need it" to "it is here": a **request**, its **approval**, one
+**purchase order** for each supplier, and the **delivery**.
+
+### Ask for something (everyone)
+
+1. Open **Requests → New request**.
+2. Write what you need, the **Quantity** and the price of one, or your best
+   estimate. Staff and above can choose an item of the catalogue: the name, the
+   pack (for example a carton of 24) and the usual price fill in. **Add a line**
+   for each other thing, at most 50.
+3. Staff and above choose **For which location** and the currency. Everyone can
+   say **Needed by** and **Why it is needed**.
+4. Press **Send for approval**, or **Save as draft**. An unfinished request also
+   stays on your device.
+
+Your request gets a number, for example REQ-2026-0001. Under **Approval** you
+see who must approve it. A notification in Zebron tells you the decision; there
+is no email. If it was sent back, read the note, press **Change and send**. While
+nobody has decided, **Take it back** withdraws it.
+
+**From the stock list (managers and above):** open **Low or none left** on Stock
+and press **Request these**. The low items are already in the request.
+
+### Approve (managers and above)
+
+**Requests → Waiting for me** lists what you can decide.
+
+| Button | What happens |
+| --- | --- |
+| **Approve** | The request goes to the next step, or is approved |
+| **Approve and create PO** | At the last step: approves, and makes the purchase orders at once. Choose the supplier of each line and where to deliver |
+| **Send back** | The person can change it and send it again. Write why |
+| **Reject** | The end of this request. Write why |
+
+Nobody approves their own request, not even an owner. Who approves which amount
+is set by an administrator (see below).
+
+### Order
+
+1. On an approved request, press **Create purchase orders** if that was not done
+   with the approval. Choose a supplier on each line and **Deliver to**. Each
+   supplier gets one order, as a draft.
+2. Open the draft. Correct quantities and prices with the supplier's real offer.
+   The total cannot be above what was approved.
+3. Add the date (**Expected on**) and the conditions, for example "prices include
+   VAT". Zebron does not calculate VAT.
+4. If a line was only described in words, you can say which catalogue item it is.
+   What arrives then goes into its stock.
+5. Press **Issue the order**. It gets its number and can no longer be changed.
+6. Press **PDF Français** or **PDF English**, and send the file to the supplier
+   yourself, for example by WhatsApp or email. **Zebron does not send it.**
+
+Something wrong after issuing, and nothing has arrived? **Cancel the order**,
+write the reason, and tell the supplier. Its lines can be ordered again from the
+request.
+
+### Receive a delivery
+
+1. **Purchase orders → Awaiting delivery**, open the order, **Receive a
+   delivery**. You need a connection.
+2. Count, and write what really arrived. The quantities still to come are filled
+   in; write 0 for what did not come. For goods bought by the carton, count
+   cartons.
+3. Goods with an expiry date: enter the date and the batch number. Two dates for
+   the same goods: **Another batch**.
+4. Equipment: write the serial numbers, one on each line. For something only
+   described in words, **Register as** a type puts it in the register.
+5. You can add a photo of the delivery note. Press **Save the delivery**.
+6. New equipment has its tags already. Press **Print tags for this delivery**
+   and stick them on.
+
+The stock goes up at once. The rest stays on the order, which shows **Partly
+received**. When the rest will not come, press **The rest will not come** and
+write the reason. If more arrived than was ordered, Zebron asks you to confirm.
+
+A saved delivery is not changed or deleted. Correct a mistake with **Correct the
+stock**.
+
+### Suppliers
+
+**Suppliers → New supplier**: the name is enough; the phone, address, tax ID
+(NIU), payment terms and **Usual days to deliver** make better orders. The page
+of a supplier shows its prices, its orders, and from finished orders: how many
+came **On time**, the days from order to delivery, and how many were not
+delivered in full. Prices are updated by each order you issue.
+
+### Who approves which amount (administrators)
+
+**Rules → Approvals.** At first:
+
+| Total of the request | Approved by |
+| --- | --- |
+| Below 100,000 FCFA | A manager, administrator or owner |
+| From 100,000 FCFA | An administrator or owner |
+| From 1,000,000 FCFA | An administrator or owner, then an owner |
+
+An amount of exactly 100,000 follows the second rule. Change the amounts, add
+steps (at most 3), or choose the people by name. **Personal limits** set the
+highest amount a manager or administrator may approve, and for which locations.
+**Exchange rates** are needed for requests in another currency.
+
+Requests already sent keep the rule they were sent with. Two steps need two
+different people, except that an owner may take both.
+
+> If you are the only person who can approve, you cannot send a request yourself
+> (ZINV-REQ-003). Give someone else the Manager role, or record what you buy with
+> **Stock → Receive stock**.
+
+## 14. Questions people ask
 
 **The barcode does not scan.** Print at 100%, on white labels, and clean the
 printer. The QR code is easier to read, also when it is a little damaged.
@@ -398,13 +512,19 @@ it. Ask a manager.
 **The list of what is affected is empty.** Nobody linked what depends on the item.
 Add the relationships on the items that need it.
 
-## 14. Getting help
+**Does Zebron send the purchase order to the supplier?** No. Download the PDF and
+send it yourself.
+
+**I issued an order with a wrong price.** Cancel it if nothing has arrived, and
+order again from the request.
+
+## 15. Getting help
 
 Messages end with an ID, for example (ZINV-TAG-002). Give it, the tag of the
 item and a screenshot to Zebron support: **Support** in the menu, or **Ask for
 help**.
 
-## 15. Related documents
+## 16. Related documents
 
 - ZEB-PLT-UM-001 Organization administrator manual (Employees, Contract & Billing)
 - ZEB-POS-UM-001 Zebron POS manual
@@ -418,3 +538,4 @@ help**.
 | 0.3 | 2026-12-23 | Zebron platform team (drafted with Claude) | Chapters 8 to 10: stock, transfers and counts (phase 2, on zebron.org since ZEB-PLT-RN-096) |
 | 0.4 | 2026-12-23 | Zebron platform team (drafted with Claude) | Chapters 11 and 12: map, what is affected, tickets and Report a problem (phase 1b, not on zebron.org yet) |
 | 0.5 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-097 released is no longer marked as being tested. Owner approval needed |
+| 0.6 | 2026-12-23 | Zebron platform team (written with Claude) | Chapter 13: requests, approvals, purchase orders, deliveries and suppliers (phase 3, being tested, not on zebron.org yet). Later chapters renumbered |

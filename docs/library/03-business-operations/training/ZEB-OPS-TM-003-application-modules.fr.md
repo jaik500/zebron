@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.9
+version: 1.10
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -874,8 +874,9 @@ interest, outcomes and speed », « How Zebron counts visits (privacy) ».
 **Objectif :** montrer à une organisation comment savoir ce qu’elle possède, qui
 l’a, et comment le récupérer.
 
-> **Sur zebron.org** pour les organisations où Zebron l’active. Ne promettez pas les
-> bons de commande (pas construits). Entraînez-vous sur staging.
+> **Sur zebron.org** pour les organisations où Zebron l’active, sauf la quatrième
+> partie (achats), qui est **en staging seulement** : ne la promettez pas encore.
+> Entraînez-vous sur staging.
 
 **Démonstration** (Douala Supermarket → **Équipements et inventaire**)
 
@@ -1021,6 +1022,71 @@ qu’il arrête. Environ 30 minutes. Il faut un membre, un gestionnaire et trois
    auteur et les gestionnaires.
 4. Non. Seuls les e-mails habituels des demandes partent.
 
+### Quatrième partie : acheter (staging seulement)
+
+**Objectif :** suivre un achat de la demande à l’étiquette sur l’ordinateur neuf. Un
+seul processus, environ 45 minutes. Il faut quatre comptes : un membre, un
+gestionnaire, un administrateur et un propriétaire.
+
+**Démonstration** (Douala Supermarket, sur staging)
+
+1. En tant qu’administrateur : **Règles → Approbations**. Lisez les trois montants à
+   voix haute. Mettez une **Limite personnelle** de 50 000 au gestionnaire.
+2. **Fournisseurs → Nouveau fournisseur**, deux fois. Remplissez le **Délai habituel
+   de livraison**.
+3. En tant que membre : **Demandes → Nouvelle demande**. Une lampe de bureau décrite
+   en mots, prix 15 000. **Envoyer pour validation**.
+4. En tant que gestionnaire : **En attente de moi**, ouvrez-la, **Renvoyer** avec une
+   note. Le membre : **Modifier et envoyer**. Le gestionnaire : **Approuver**.
+5. En tant que gestionnaire : une demande de 2 ordinateurs (du catalogue, 300 000
+   chacun) et de 5 cartons d’eau. Il ne peut pas l’approuver : c’est la sienne, et à
+   partir de 100 000 il faut un administrateur.
+6. En tant qu’administrateur : **Approuver et créer le bon de commande**. Les
+   ordinateurs chez l’un, l’eau chez l’autre : deux brouillons.
+7. Ouvrez un brouillon : changez un prix, ajoutez « prix TTC », **Émettre le bon de
+   commande**, téléchargez **PDF Français** et **PDF English**.
+8. **Recevoir une livraison** : 1 ordinateur sur 2, avec son numéro de série.
+   **Imprimer les étiquettes de cette livraison**. Le bon montre **Reçu en partie**.
+9. Recevez l’eau en deux lots avec deux dates (**Un autre lot**). Regardez le stock.
+10. Recevez le deuxième ordinateur. Ouvrez le fournisseur : **À l’heure**, **Jours
+    entre commande et livraison**.
+
+**Exercice (staging)**
+
+1. Envoyez une demande de 100 000 FCFA exactement, puis une de 99 999. Qui peut
+   approuver chacune ? Regardez sous **Approbation**.
+2. Émettez un bon, puis **Annuler le bon de commande**. Commandez de nouveau ses
+   lignes depuis la demande.
+3. Écrivez 12 là où 10 étaient commandés. Notez l’identifiant (ZINV-RCV-001) et ce que
+   vous pouvez faire.
+4. Dans **Stock**, ouvrez **Bas ou épuisé** et appuyez sur **Demander ces
+   articles**.
+
+**Vérification**
+
+1. « Je suis propriétaire, pourquoi ne puis-je pas approuver ma demande ? »
+2. « J’ai émis le bon. Quand le fournisseur le reçoit-il ? »
+3. Le fournisseur a augmenté son prix après l’approbation. Que faire ?
+4. La moitié ne viendra jamais. Sur quoi appuie le gestionnaire ?
+5. « Le PDF ne montre pas la TVA. »
+
+**Réponses**
+
+1. Personne n’approuve sa propre demande. Une autre personne avec le bon rôle le fait.
+   Un propriétaire seul utilise **Stock → Réceptionner du stock**.
+2. Jamais par Zebron. Ils téléchargent le PDF et l’envoient eux-mêmes.
+3. Si le total dépasse le montant approuvé, une nouvelle demande (ZINV-PO-004). Si
+   d’autres lignes ont baissé, le bon peut encore être émis.
+4. **Le reste ne viendra pas**, avec le motif.
+5. C’est normal. Zebron ne la calcule pas. Écrivez dans les conditions si les prix
+   sont TTC.
+
+Articles de cette partie : « Purchase requests: asking, approving and following »,
+« Purchase orders, deliveries and suppliers », « Training: ask for something to be
+bought », « Training: approve, order and receive (managers) », « Training: set who
+approves which amount (administrators) », « Training: a purchase from the request to the
+shelf ».
+
 Articles pour les clients : « The map, and what is affected when something stops »,
 « Report a problem with equipment, and repair it from the ticket », « Training: report a
 broken laptop or phone », « Training: read the map of your equipment (staff) »,
@@ -1053,3 +1119,4 @@ scanning for equipment », « Giving equipment to people and getting it back ».
 | 1.7 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Les remboursements (module 13) et la deuxième partie du module 17 sont sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.8 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Module 17, troisième partie (carte, ce qui est touché, demandes) : staging seulement. Approbation du propriétaire nécessaire |
 | 1.9 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : comptes des caissiers. Les avis sur les cours (module 6) et la troisième partie du module 17 sont sur zebron.org. Approbation du propriétaire nécessaire |
+| 1.10 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Module 17, quatrième partie (demandes, approbations, bons de commande, livraisons, fournisseurs) : staging seulement. Approbation du propriétaire nécessaire |

@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Zebron staff training: Technical support track"
 application: Business operations
 type: Training workbook
-version: 1.8
+version: 1.9
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -329,6 +329,20 @@ with Zebron POS alone):
 | I cannot see people on the map | Only managers and above see them |
 | I cannot link an eleventh item (ZINV-TKT-002) | At most 10 per ticket. Open a second ticket |
 | A ticket came to us with equipment on it | You see the names only. Ask the organization's manager for anything else; never ask for access to their register |
+
+**Requests, orders and deliveries** (staging only for now):
+
+| Question | Answer |
+| --- | --- |
+| I cannot send my request (ZINV-REQ-003) | Nobody else may approve that amount. An administrator changes **Rules → Approvals**, or gives another person the role. An owner alone uses **Stock → Receive stock** |
+| My request has been waiting for days | Open it: **Approval** says who it waits for. Zebron sends one notification and no reminder; ask that person |
+| I am a manager and cannot approve (ZINV-REQ-001, -002, -006, -008) | It is their own request, above their limit, for a higher role, or for another location. The message says which |
+| The supplier did not get the order | Zebron does not send it. Download the PDF and send it |
+| Change an issued order | Not possible. **Cancel the order** if nothing arrived, then order again from the request |
+| The order total is refused (ZINV-PO-004) | It is above what was approved. Lower it or make a new request |
+| No VAT on the PDF | Zebron does not calculate it. Write it in the conditions |
+| The wrong quantity was received | A delivery is never changed. **Correct the stock** |
+| The delivery was saved twice | Escalate as urgent with the delivery numbers (RC-…) and the order |
 
 ## 12. Scenarios
 
@@ -818,3 +832,4 @@ number of sales, exact message, and "nothing was cleared".
 | 1.6 | 2026-12-23 | Zebron platform team (written with Claude) | Stock, counts and refunds are on zebron.org. Owner approval needed |
 | 1.7 | 2026-12-23 | Zebron platform team (written with Claude) | Questions about the map and tickets about equipment (staging only). Owner approval needed |
 | 1.8 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-097 released is no longer marked as being tested. Owner approval needed |
+| 1.9 | 2026-12-23 | Zebron platform team (written with Claude) | Questions about requests, orders and deliveries (staging only). Owner approval needed |

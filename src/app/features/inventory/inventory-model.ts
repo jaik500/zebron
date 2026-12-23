@@ -187,6 +187,9 @@ export interface Ci {
   typeId: string;
   typeName: Label;
   itemId: string;
+  /** The purchase order it came with. */
+  poId: string;
+  poNumber: string;
   tag: string;
   status: string;
   serial: string;
@@ -244,6 +247,7 @@ export interface CiEvent {
 export const EVENT_LABELS: Record<string, string> = {
   created: 'Added',
   imported: 'Imported',
+  received: 'Received with an order',
   edited: 'Changed',
   assign: 'Assigned',
   confirm: 'Receipt confirmed',
