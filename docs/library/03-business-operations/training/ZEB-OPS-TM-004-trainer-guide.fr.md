@@ -3,14 +3,14 @@ id: ZEB-OPS-TM-004
 title: "Formation des employés Zebron : Guide du formateur et liste de validation"
 application: Business operations
 type: Training workbook
-version: 0.1
-status: Draft
+version: 1.0
+status: Approved
 owner: Zebron platform team
-approved_by:
-approved_on:
+approved_by: Zebron owner
+approved_on: 2026-12-23
 created: 2026-12-23
 last_reviewed: 2026-12-23
-next_review:
+next_review: 2027-06-23
 classification: Internal
 language: fr
 ---
@@ -108,9 +108,8 @@ Prenez toujours les situations 2, 19, 20, 22, 27 et 28 : ce sont les plus coûte
 
 **Réussi :** 80 % des questions, toutes les tâches faites, et 8 sur 10 à chaque mise
 en situation, sans aucun zéro en **Sécurité et confidentialité**. Non réussi :
-reprenez les modules faibles, puis un nouveau contrôle avec d’autres questions. Ces
-seuils sont une proposition tant que le propriétaire de Zebron n’a pas approuvé ce
-guide.
+reprenez les modules faibles, puis un nouveau contrôle avec d’autres questions. Le
+propriétaire de Zebron a approuvé ces seuils le 23 décembre 2026.
 
 ## 7. Liste de validation
 
@@ -168,3 +167,4 @@ l’employé, pas dans cette bibliothèque : elle contient des données personne
 | Version | Date | Auteur | Modification |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-23 | Zebron platform team (written with Claude) | Première version |
+| 1.0 | 2026-12-23 | Zebron platform team (written with Claude) | Approuvé par le propriétaire de Zebron |

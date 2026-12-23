@@ -3,14 +3,14 @@ id: ZEB-OPS-TM-001
 title: "Zebron staff training: Feature map"
 application: Business operations
 type: Training workbook
-version: 0.1
-status: Draft
+version: 1.0
+status: Approved
 owner: Zebron platform team
-approved_by:
-approved_on:
+approved_by: Zebron owner
+approved_on: 2026-12-23
 created: 2026-12-23
 last_reviewed: 2026-12-23
-next_review:
+next_review: 2027-06-23
 classification: Internal
 language: en
 ---
@@ -141,3 +141,4 @@ Everything under /admin needs the **Platform Administrator** role.
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-23 | Zebron platform team (written with Claude) | First draft |
+| 1.0 | 2026-12-23 | Zebron platform team (written with Claude) | Approved by the Zebron owner |

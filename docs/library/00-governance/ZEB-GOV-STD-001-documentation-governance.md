@@ -251,4 +251,4 @@ read in the repository and summarised into articles.
 | 1.0 | 2026-12-05 | Zebron platform team | First version, approved by the Zebron owner |
 | 1.1 | 2026-12-07 | Zebron platform team | Section 7: document types AGR (agreement templates) and COM (external communication templates), for the Partnerships library in `03-business-operations/partnerships/` |
 | 1.2 | 2026-12-22 | Zebron platform team (written with Claude) | Section 7: area code INV (Zebron Assets & Inventory), error IDs `ZINV-...`; section 6: folder `02-applications/assets-inventory/`. Awaiting the owner's approval with ZEB-INV-ARC-001 |
-| 1.3 | 2026-12-23 | Zebron platform team (written with Claude) | Sections 6 and 8: folder `03-business-operations/training/`, and the internal staff training kit in French and English. Awaiting the owner's approval with ZEB-OPS-TM-001 to 005 |
+| 1.3 | 2026-12-23 | Zebron platform team (written with Claude) | Sections 6 and 8: folder `03-business-operations/training/`, and the internal staff training kit in French and English. Approved by the Zebron owner on 23 December 2026 with ZEB-OPS-TM-001 to 005 |

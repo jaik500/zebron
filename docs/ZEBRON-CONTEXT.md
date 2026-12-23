@@ -495,7 +495,7 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
 
 ## 9. Conventions
 
-- **Documentation:** every change updates the knowledge articles (CLAUDE.md) and any formal document in `docs/library/` it makes wrong, following ZEB-GOV-STD-001 (IDs, templates, Draft/Approved/Archived, review dates, error IDs shown in messages). See `docs/library/REGISTER.md`. The training kit for Zebron employees (ZEB-OPS-TM-001 to 005, en and fr, Draft) is in `docs/library/03-business-operations/training/`: when a feature is added, changed or released, update its row in the feature map (✔ released, **S** staging only) and its module.
+- **Documentation:** every change updates the knowledge articles (CLAUDE.md) and any formal document in `docs/library/` it makes wrong, following ZEB-GOV-STD-001 (IDs, templates, Draft/Approved/Archived, review dates, error IDs shown in messages). See `docs/library/REGISTER.md`. The training kit for Zebron employees (ZEB-OPS-TM-001 to 005, en and fr) is in `docs/library/03-business-operations/training/`: when a feature is added, changed or released, update its row in the feature map (✔ released, **S** staging only) and its module.
 - Follow `.cursor/rules/cursor.mdc`: standalone components (don't set
   `standalone: true`), signals and `computed()`, `input()`/`output()`,
   `inject()`, OnPush, native control flow, class/style bindings (no
