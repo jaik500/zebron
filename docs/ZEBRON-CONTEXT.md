@@ -649,6 +649,7 @@ knowledge article.
 ## 11. How we work together
 
 > **RULE: Whenever anything in the Zebron platform is created or changed, the Knowledge Center articles must be created or updated in the same piece of work.** No change is finished until its knowledge articles are.
+> **The training guide is written at the same time, for everyone the change affects** (employees, customers, administrators, or all): CLAUDE.md, "Every change updates the training guides".
 
 **Every change updates the knowledge articles.** A change isn't finished
 until `guide-articles.ts` describes it: update the affected articles (or add
