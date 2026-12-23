@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.1
+version: 1.2
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -323,6 +323,55 @@ certificat.
 **En savoir plus :** UM-003 §8. Articles : « Taking a course », « Certifications:
 ordered courses, an exam and a credential », « Reading your own documents in Zebron
 (My documents) ».
+
+### Avis sur les cours (staging seulement)
+
+**Pour :** l’assistance, les formateurs et les administrateurs de la plateforme.
+**Objectif :** expliquer un avis, de l’apprenant à la réponse, et décider d’un avis
+retenu ou signalé.
+
+**Il vous faut :** un compte staging avec la moitié d’un cours faite ; pour les
+étapes 3 et 4, un compte administrateur de la plateforme sur staging.
+
+**Démonstration**
+
+1. **Avis des apprenants** sous les leçons ; **Donner votre avis** : étoiles, mots,
+   texte, note privée. Avant la moitié des leçons : **Envoyer un retour privé**.
+2. **Signaler** sous l’avis d’une autre personne.
+3. **Admin → Reviews → Cours → À vérifier** : lisez pourquoi il attend, puis
+   **Publier**, **Publier sans les coordonnées**, **Ne pas publier** ou **Masquer**
+   avec un motif que l’auteur voit.
+4. **Répondre** sur un cours Zebron. Pour le cours d’une organisation : **Gérer les
+   cours → Avis et retours** (gestionnaires et au-dessus).
+
+**Le processus complet :** l’apprenant donne son avis → contrôles automatiques →
+publié, ou retenu → un administrateur de la plateforme décide → l’équipe du cours
+répond → l’apprenant est prévenu dans l’application. Il est terminé quand **À
+vérifier** est à 0 et que les retours privés sont marqués **Traité**.
+
+**Exercice (staging) :** écrivez un avis avec le texte « Bon cours, écrivez-moi à
+test@example.com ». Constatez que vous seul le voyez. Comme administrateur, appuyez
+sur **Publier sans les coordonnées**, puis répondez. Vérifiez la page du cours et la
+notification, et supprimez l’avis.
+
+**Erreurs fréquentes :** masquer un avis à cause de ses étoiles ; promettre des avis
+sur les vendeurs du Market, les services ou les applications (pas encore construits) ;
+répondre à la place d’une organisation.
+
+**Contrôle**
+
+1. Un apprenant dit : « Je ne trouve pas Donner votre avis ». Que vérifiez-vous ?
+2. Un gestionnaire vous demande de retirer un avis à 1 étoile. Que répondez-vous ?
+3. « Vous seul voyez cet avis pour l’instant. » Qu’est-ce que cela veut dire ?
+
+**Réponses**
+
+1. La moitié des leçons faite, dans la copie de cette langue ; connecté ; adresse
+   e-mail confirmée. L’équipe du cours ne peut pas donner d’avis.
+2. Une mauvaise note n’est pas un motif. Il peut répondre. Les motifs : insultes,
+   informations privées, publicité, ou une personne qui n’a pas suivi le cours.
+3. Zebron le lit d’abord : coordonnées, insulte possible, compte récent, beaucoup
+   d’avis à la fois, ou modification après avoir été masqué.
 
 ---
 
@@ -791,3 +840,4 @@ interest, outcomes and speed », « How Zebron counts visits (privacy) ».
 | 0.1 | 2026-12-23 | Zebron platform team (written with Claude) | Première version |
 | 1.0 | 2026-12-23 | Zebron platform team (written with Claude) | Approuvé par le propriétaire de Zebron |
 | 1.1 | 2026-12-23 | Zebron platform team (written with Claude) | Zebron POS : ne pas encore le proposer aux clients (décision du propriétaire de Zebron) |
+| 1.2 | 2026-12-23 | Zebron platform team (written with Claude) | Module 6 : avis sur les cours (staging seulement) |

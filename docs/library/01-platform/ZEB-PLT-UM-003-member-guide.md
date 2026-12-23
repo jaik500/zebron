@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.67
+version: 1.68
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -114,7 +114,8 @@ the Coding Lab, My documents, the Test Center), Jobs, Resources, Bootcamps, the
 Knowledge Center, Help & Support, the Blog and the other apps in **All Zebron
 apps**, and Sign in. The home page, Admin, booking pages and organization pages
 stay light, with Zebron's or the organization's color, so the screen turns light
-when you open one. The document reader has its own Light, Sepia and Dark buttons. Prints,
+when you open one (an organization's **Assets and inventory** follows your
+mode, in the organization's color). The document reader has its own Light, Sepia and Dark buttons. Prints,
 PDFs and emails are always light.
 
 ## 6. Joining an organization
@@ -156,6 +157,10 @@ card to open it.
   **contract** (**View**, **Download**) and your **onboarding checklist**. Tick
   the steps marked **You do this**; your employer ticks the others. Read-only
   otherwise; no pay, no other documents, no emails.
+- **My equipment** (when your organization uses Zebron Assets & Inventory):
+  open **Assets and inventory** in the organization to see what you were given.
+  Press **Confirm receipt** for each item; you can add a photo of its condition.
+  You get a notification when something is given to you.
 - **Save** a job (signed in); saved jobs are on **My jobs** (`/jobs/my`).
 - **Job alerts**: on My jobs, **New alert** → keywords, state, arrangement, type
   → **Create alert**. Up to 5 alerts, emailed once a day.
@@ -705,4 +710,5 @@ ticket at `/support`.
 | 1.64 | 2026-12-22 | Zebron platform team (written with Claude) | Bilingual programs follow the platform language in Courses and the Test Center; Lire en français / Read in English switches one course |
 | 1.65 | 2026-12-22 | Zebron platform team (written with Claude) | §7: My employment (contract and onboarding checklist for employees). Owner approval needed |
 | 1.66 | 2026-12-22 | Zebron platform team (written with Claude) | §3: vocabulary questions and course glossaries (Customer Service program). Owner approval needed |
-| 1.67 | 2026-12-23 | Zebron platform team (written with Claude) | §8: course reviews and private feedback. Owner approval needed |
+| 1.67 | 2026-12-23 | Zebron platform team (written with Claude) | §7: My equipment (confirm receipt); §5: dark mode in Assets and inventory. Owner approval needed |
+| 1.68 | 2026-12-23 | Zebron platform team (written with Claude) | §8: course reviews and private feedback. Owner approval needed |

@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.12
+version: 1.13
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -328,6 +328,11 @@ fiche avec ses documents et sa liste, et l’inscrit au journal d’audit. Les
 messages d’erreur ZPLT-EMP-001 à 006 sont expliqués dans l’article d’aide
 « Employee records ».
 
+**Équipements** (organisations qui utilisent Zebron Équipements et
+inventaire) : la fiche liste ce que la personne a reçu. Quand vous mettez fin à
+son emploi, la liste devient **Équipements à rendre**, et un message dit combien
+d’éléments reprendre. Voir le manuel ZEB-INV-UM-001.
+
 ## 8. Contrat et facturation, et demandes à Zebron
 
 Ouvrez **Contrat et facturation** depuis le tableau de bord (gestionnaires et
@@ -605,4 +610,5 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.9 | 2026-12-22 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : documents des employés (paie et identité réservés aux propriétaires et administrateurs), listes d’intégration et modèle, Mon emploi, suppression automatique après 5 ans. Approbation du propriétaire nécessaire |
 | 1.10 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : lettres d’offre (rédigées par les propriétaires et administrateurs, envoyées par vous, Marquer comme envoyée, reprises par Créer l’employé). Approbation du propriétaire nécessaire |
 | 1.11 | 2026-12-23 | Zebron platform team (written with Claude) | Carte Employés sur le tableau de bord partenaire. Approbation du propriétaire nécessaire |
-| 1.12 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §12 : avis et retours sur les cours de l’organisation. Approbation du propriétaire nécessaire |
+| 1.12 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : Équipements et Équipements à rendre sur la fiche d’employé (Équipements et inventaire). Approbation du propriétaire nécessaire |
+| 1.13 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §12 : avis et retours sur les cours de l’organisation. Approbation du propriétaire nécessaire |

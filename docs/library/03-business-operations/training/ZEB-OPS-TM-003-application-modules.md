@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.1
+version: 1.2
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -297,6 +297,53 @@ onboarding checklist".
 **Read more:** UM-003 §8. Articles: "Taking a course", "Certifications: ordered
 courses, an exam and a credential", "Reading your own documents in Zebron (My
 documents)".
+
+### Course reviews (staging only)
+
+**For:** support, trainers and platform administrators. **Goal:** explain a
+review from the learner to the reply, and decide on a held or reported one.
+
+**You need:** a staging account with half of a course done; for steps 3 and 4,
+a platform administrator account on staging.
+
+**Demonstrate**
+
+1. **Reviews from learners** below the lessons; **Write a review**: stars, words,
+   text, private note. Under half of the lessons: **Send private feedback**.
+2. **Report** under someone else's review.
+3. **Admin → Reviews → Courses → To check**: read why it waits, then **Publish**,
+   **Publish without contact details**, **Do not publish** or **Hide** with a
+   reason the author sees.
+4. **Reply** on a Zebron course. For an organization's course: **Manage courses →
+   Reviews and feedback** (managers and above).
+
+**The whole process:** learner reviews → automatic checks → published, or held →
+a platform administrator decides → the course's team replies → the learner is
+notified in the app. It is complete when **To check** is at 0 and private
+feedback is marked **Handled**.
+
+**Exercise (staging):** write a review with the text "Good course, write to me at
+test@example.com". See that only you see it. As administrator, press **Publish
+without contact details**, then reply. Check the course page and the
+notification, and delete the review.
+
+**Common mistakes:** hiding a review for its stars; promising reviews of Market
+sellers, services or applications (not built); replying for an organization.
+
+**Check**
+
+1. A learner says "I can't find Write a review". What do you check?
+2. A manager asks you to remove a 1-star review. What do you answer?
+3. "Only you can see this review for now." What does it mean?
+
+**Answers**
+
+1. Half of the lessons done, and in this language's copy; signed in; email
+   verified. The course's own team can't review it.
+2. A low rating is not a reason. They can reply. Insults, private details,
+   advertising or someone who did not take the course are reasons.
+3. Zebron reads it first: contact details, a possible insult, a new account, many
+   reviews at once, or a change after it was hidden.
 
 ---
 
@@ -738,3 +785,4 @@ outcomes and speed", "How Zebron counts visits (privacy)".
 | 0.1 | 2026-12-23 | Zebron platform team (written with Claude) | First draft |
 | 1.0 | 2026-12-23 | Zebron platform team (written with Claude) | Approved by the Zebron owner |
 | 1.1 | 2026-12-23 | Zebron platform team (written with Claude) | Zebron POS: not to be offered to customers yet (decision of the Zebron owner) |
+| 1.2 | 2026-12-23 | Zebron platform team (written with Claude) | Module 6: course reviews (staging only) |

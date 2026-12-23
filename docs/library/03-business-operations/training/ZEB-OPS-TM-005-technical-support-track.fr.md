@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Formation des employés Zebron : Parcours assistance technique"
 application: Business operations
 type: Training workbook
-version: 1.1
+version: 1.2
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -149,6 +149,10 @@ qui tient le Centre de connaissances. La prochaine demande sera plus facile.
 | **Terminer et continuer** est gris | Une réponse du contrôle rapide n’est pas encore juste |
 | La progression n’a pas pu être enregistrée | Recharger la page. Si cela se répète, transmettre |
 | Une leçon est en anglais | La plupart des cours sont en anglais seulement ; les programmes en deux langues affichent **Lire en français** |
+| Pas de bouton **Donner votre avis** (staging seulement) | La moitié des leçons doit être faite, dans la copie de cette langue. L’équipe du cours ne peut pas donner d’avis |
+| « Vous seul voyez cet avis pour l’instant » (staging seulement) | Zebron le lit d’abord. Un administrateur de la plateforme décide dans Admin → Reviews → Cours |
+| « Retirez ce mauvais avis » (staging seulement) | Jamais à cause des étoiles. L’équipe peut répondre ; insultes ou informations privées : **Signaler** |
+| ZPLT-REV-001 à 004 (staging seulement) | Recharger et réessayer. Si cela se répète, transmettre avec le code |
 
 **Emplois et recrutement**
 
@@ -797,3 +801,4 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | 0.1 | 2026-12-23 | Zebron platform team (written with Claude) | Première version |
 | 1.0 | 2026-12-23 | Zebron platform team (written with Claude) | Approuvé par le propriétaire de Zebron |
 | 1.1 | 2026-12-23 | Zebron platform team (written with Claude) | Zebron POS : ne pas encore le proposer aux clients (décision du propriétaire de Zebron) |
+| 1.2 | 2026-12-23 | Zebron platform team (written with Claude) | Avis sur les cours (staging seulement) |

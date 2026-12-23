@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Zebron staff training: Technical support track"
 application: Business operations
 type: Training workbook
-version: 1.1
+version: 1.2
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -142,6 +142,10 @@ Knowledge Center. That is how the next request becomes easy.
 | **Complete and continue** is grey | A quick check answer is not right yet |
 | "Your progress could not be saved" | Reload the page. If it repeats, escalate |
 | A lesson is in English | Most courses are only in English; programs in two languages show **Lire en français** |
+| No **Write a review** (staging only) | Half of the lessons must be done, in this language's copy. The course's own team can't review it |
+| "Only you can see this review for now" (staging only) | Zebron reads it first. A platform administrator decides at Admin → Reviews → Courses |
+| "Remove this bad review" (staging only) | Never for the stars. The team can reply; insults or private details: **Report** |
+| ZPLT-REV-001 to 004 (staging only) | Reload and try again. If it repeats, escalate with the code |
 
 **Jobs and hiring**
 
@@ -765,3 +769,4 @@ number of sales, exact message, and "nothing was cleared".
 | 0.1 | 2026-12-23 | Zebron platform team (written with Claude) | First draft |
 | 1.0 | 2026-12-23 | Zebron platform team (written with Claude) | Approved by the Zebron owner |
 | 1.1 | 2026-12-23 | Zebron platform team (written with Claude) | Zebron POS: not to be offered to customers yet (decision of the Zebron owner) |
+| 1.2 | 2026-12-23 | Zebron platform team (written with Claude) | Course reviews (staging only) |
