@@ -2149,6 +2149,15 @@ export const routes: Routes = [
     // ADMIN → MANAGEMENT DASHBOARD (visitors, interest, outcomes, speed)
     // -----------------------------------------------------
     {
+        path: 'admin/employees',
+        canActivate: [adminGuard],
+        data: {
+            title: 'Admin | Employees',
+            header: 'Employees',
+        },
+        loadComponent: () => import('./features/admin/pages/employees/employees-admin.component').then((m) => m.EmployeesAdminComponent),
+    },
+    {
         path: 'admin/insights',
         canActivate: [adminGuard],
         data: {

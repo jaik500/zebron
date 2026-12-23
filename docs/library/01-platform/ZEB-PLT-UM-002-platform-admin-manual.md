@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.27
+version: 1.28
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -269,6 +269,11 @@ hires for Zebron's jobs can't be recorded." To set it up once:
 2. Run `node scripts/set-zebron-employer.mjs <organizationId>` (a dry run),
    then again with `--apply`. It writes `platformConfig/employer` and refuses
    an organization that doesn't exist.
+
+To open the lists: **Admin → Jobs & employees → Employees**
+(`/admin/employees`) opens the people Zebron employs; **Admin →
+Organizations**, open an organization, **Employees** opens that
+organization's list.
 
 Pay and ending employment are for owners and administrators of the employer
 (and platform administrators); managers see and edit the rest. Records are
@@ -685,3 +690,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.25 | 2026-12-22 | Zebron platform team (written with Claude) | §15 Management dashboard: on the organization dashboard engine (editor with Save and Cancel, ⋮ Dashboard options, widget ⋮ Settings); saved layouts kept. Owner approval needed |
 | 1.26 | 2026-12-23 | Zebron platform team (written with Claude) | §9: offer letters on Zebron jobs' applications (sent manually). Owner approval needed |
 | 1.27 | 2026-12-23 | Zebron platform team (written with Claude) | §15 Management dashboard: period and country dropdowns, custom dates, Compare periods, records behind a number. Owner approval needed |
+| 1.28 | 2026-12-23 | Zebron platform team (written with Claude) | Employees shortcuts: Admin → Jobs & employees, and on each organization. Owner approval needed |

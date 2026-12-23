@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.10
+version: 1.11
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -288,7 +288,8 @@ l’employé** reprend la date de début, le type, le responsable et la
 rémunération de la lettre. Les messages d’erreur ZPLT-OFR-001 à 004 sont
 expliqués dans l’article d’aide « Offer letters ».
 
-**Employés** (propriétaires, administrateurs et gestionnaires) : **Gérer les
+**Employés** (propriétaires, administrateurs et gestionnaires) : la carte **Employés**, sous
+**Gestion de l’organisation** sur le tableau de bord partenaire, ou **Gérer les
 offres → Employés** (`/companies/{votre entreprise}/employees`) garde une fiche
 pour votre personnel, vos prestataires, stagiaires et bénévoles. Sur une
 candidature marquée **Embauché**, **Créer l’employé** ouvre la fiche remplie à
@@ -590,3 +591,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.8 | 2026-12-22 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : le portail partenaire n’affiche que les organisations approuvées et configurées dont vous faites partie ; les pages d’entreprise de Zebron Jobs n’y figurent pas. Approbation du propriétaire nécessaire |
 | 1.9 | 2026-12-22 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : documents des employés (paie et identité réservés aux propriétaires et administrateurs), listes d’intégration et modèle, Mon emploi, suppression automatique après 5 ans. Approbation du propriétaire nécessaire |
 | 1.10 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : lettres d’offre (rédigées par les propriétaires et administrateurs, envoyées par vous, Marquer comme envoyée, reprises par Créer l’employé). Approbation du propriétaire nécessaire |
+| 1.11 | 2026-12-23 | Zebron platform team (written with Claude) | Carte Employés sur le tableau de bord partenaire. Approbation du propriétaire nécessaire |

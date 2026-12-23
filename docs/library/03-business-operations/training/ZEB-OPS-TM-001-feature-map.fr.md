@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Formation des employés Zebron : Carte des fonctionnalités"
 application: Business operations
 type: Training workbook
-version: 1.1
+version: 1.2
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -62,7 +62,7 @@ le [registre](../../REGISTER.md). Cette carte correspond à la version
 | Mes candidatures | Statut simple et entretiens | Candidats | /jobs/applications | ✔ | 4 | UM-003 §7 |
 | Candidatures et entretiens | Examen, notes, invitations | Gestionnaires et au-dessus | Gérer les offres → Candidatures | ✔ | 4 | UM-001 §7 |
 | Lettres d’offre | Lettre d’après un modèle, envoyée par l’employeur | Propriétaires et administrateurs rédigent ; gestionnaires lisent | Candidature au statut Offre d’emploi ou Embauché | ✔ | 4 | UM-001 §7 |
-| Employés | Fiches, documents, liste d’intégration | Gestionnaires et au-dessus | Gérer les offres → Employés | ✔ | 5 | UM-001 §7 |
+| Employés | Fiches, documents, liste d’intégration | Gestionnaires et au-dessus | Tableau de bord partenaire → Employés | ✔ | 5 | UM-001 §7 |
 | Mon emploi | Son contrat et sa liste | Employés | /jobs/employment | ✔ | 5 | UM-003 §7 |
 
 ## Apprentissage
@@ -148,3 +148,4 @@ Tout ce qui est sous /admin demande le rôle **Platform Administrator**.
 | 0.1 | 2026-12-23 | Zebron platform team (written with Claude) | Première version |
 | 1.0 | 2026-12-23 | Zebron platform team (written with Claude) | Approuvé par le propriétaire de Zebron |
 | 1.1 | 2026-12-23 | Zebron platform team (written with Claude) | Zebron POS : ne pas encore le proposer aux clients (décision du propriétaire de Zebron) |
+| 1.2 | 2026-12-23 | Zebron platform team (written with Claude) | Employés : nouvel accès sur le tableau de bord partenaire |

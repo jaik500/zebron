@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Zebron staff training: Feature map"
 application: Business operations
 type: Training workbook
-version: 1.1
+version: 1.2
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -60,7 +60,7 @@ map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026
 | My applications | Simple status and interviews | Candidates | /jobs/applications | ✔ | 4 | UM-003 §7 |
 | Applications and interviews | Review, notes, interview invitations | Managers and above | Manage jobs → Applications | ✔ | 4 | UM-001 §7 |
 | Offer letters | Letter from a template, sent by the employer | Owners, administrators write; managers read | Application at Offer or Hired | ✔ | 4 | UM-001 §7 |
-| Employees | Records, documents, onboarding checklist | Managers and above | Manage jobs → Employees | ✔ | 5 | UM-001 §7 |
+| Employees | Records, documents, onboarding checklist | Managers and above | Partner Dashboard → Employees | ✔ | 5 | UM-001 §7 |
 | My employment | Own contract and checklist | Employees | /jobs/employment | ✔ | 5 | UM-003 §7 |
 
 ## Learning
@@ -145,3 +145,4 @@ Everything under /admin needs the **Platform Administrator** role.
 | 0.1 | 2026-12-23 | Zebron platform team (written with Claude) | First draft |
 | 1.0 | 2026-12-23 | Zebron platform team (written with Claude) | Approved by the Zebron owner |
 | 1.1 | 2026-12-23 | Zebron platform team (written with Claude) | Zebron POS: not to be offered to customers yet (decision of the Zebron owner) |
+| 1.2 | 2026-12-23 | Zebron platform team (written with Claude) | Employees: new place on the Partner Dashboard |

@@ -44,6 +44,7 @@ describe('Zebron Firestore Security Rules - help assistant settings', () => {
       await setDoc(doc(db, 'users/admin'), { platformRole: 'platform-admin' });
       await setDoc(doc(db, 'platformConfig/helpAssistant'), settings('admin'));
       await setDoc(doc(db, 'platformConfig/other'), { secret: true });
+      await setDoc(doc(db, 'platformConfig/employer'), { organizationId: 'org_zebron' });
     });
   });
 
@@ -53,6 +54,14 @@ describe('Zebron Firestore Security Rules - help assistant settings', () => {
 
   afterAll(async () => {
     await testEnv.cleanup();
+  });
+
+  it('lets only platform administrators read which organization employs Zebron staff, and nobody write it', async () => {
+    const employer = (db: ReturnType<typeof guest>) => doc(db, 'platformConfig/employer');
+    await assertSucceeds(getDoc(employer(as('admin'))));
+    await assertFails(getDoc(employer(as('member'))));
+    await assertFails(getDoc(employer(guest())));
+    await assertFails(setDoc(employer(as('admin')), { organizationId: 'org_other' }));
   });
 
   const guest = () => testEnv.unauthenticatedContext().firestore();

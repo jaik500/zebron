@@ -5382,7 +5382,7 @@ service cloud.firestore {
     }
 
     match /platformConfig/{configId} {
-      allow get: if configId == "helpAssistant";
+      allow get: if configId == "helpAssistant" || (configId == "employer" && isPlatformAdmin());
       allow list: if false;
 
       allow create, update: if configId == "helpAssistant"
