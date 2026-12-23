@@ -703,10 +703,9 @@ screenshot is fine).
   after onboarding; sent invitations have no list, resend or cancel page; the
   application review does not show type of business, NIU or RCCM; a new booking
   page starts in America/New_York even for a Cameroon organization.
-- Admin → Jobs creates a new employer record in `organizations` whenever the
-  company number is empty, even when one with the same name exists
-  (production, 22 Dec 2026: 2 Apave, 5 MTN Cameroon, most archived). Matching
-  by name, or choosing an existing company, is not done yet.
+- Admin → Jobs reuses the employer record of the same name (slug) when the company
+  number is empty, never a customer's organization (ZEB-PLT-RN-101). The archived
+  duplicates made before (4 MTN Cameroon, 1 Apave) are still in production.
 
 **Primary direction (5 Dec 2026): Zebron as a Cameroon-focused, multi-tenant
 business software platform.** Businesses are Zebron organizations and

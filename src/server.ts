@@ -25,6 +25,7 @@ import { formatMoney } from './app/core/country/money';
 import { cleanVitalsRecord, VITALS_ENDPOINT } from './app/core/performance/web-vitals';
 import { registerInsightsRoutes } from './server/insights-routes';
 import { registerSiteStatus } from './server/site-status';
+import { refuseBadAddress } from './server/bad-address';
 
 /**
  * Initialize Firebase Admin for server-side operations.
@@ -192,6 +193,8 @@ app.use((_req, res, next) => {
   res.removeHeader('X-Powered-By');
   next();
 });
+
+app.use(refuseBadAddress);
 
 /**
  * Convert a Firestore Timestamp or Date into an ISO timestamp.

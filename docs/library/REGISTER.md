@@ -31,7 +31,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-ARC-006 | Shared reviews and feedback (design) | 0.2 | Draft (decisions accepted 23 December 2026; phase 1 built) | Internal | en | — | `01-platform/ZEB-PLT-ARC-006-shared-reviews-and-feedback.md` |
 | ZEB-PLT-SOP-001 | Software Release and Deployment SOP | 1.2 | Approved | Internal | en | 2027-06-05 | `01-platform/ZEB-PLT-SOP-001-release-and-deployment.md` |
 | ZEB-PLT-UM-001 | Organization owner and administrator manual | 1.23 | Approved (1.6 to 1.23 awaiting approval) | Public | en, fr | 2027-06-06 | `01-platform/ZEB-PLT-UM-001-organization-admin-manual.md`, `.fr.md` |
-| ZEB-PLT-UM-002 | Platform administrator manual | 1.34 | Approved (1.16 to 1.34 awaiting approval) | Internal | en | 2027-06-06 | `01-platform/ZEB-PLT-UM-002-platform-admin-manual.md` |
+| ZEB-PLT-UM-002 | Platform administrator manual | 1.35 | Approved (1.16 to 1.35 awaiting approval) | Internal | en | 2027-06-06 | `01-platform/ZEB-PLT-UM-002-platform-admin-manual.md` |
 | ZEB-PLT-UM-003 | Member guide | 1.72 | Approved (1.61 to 1.72 awaiting approval) | Public | en, fr | 2027-06-06 | `01-platform/ZEB-PLT-UM-003-member-guide.md`, `.fr.md` |
 | ZEB-PLT-TM-001 | Training: Configure your organization from start to finish | 0.2 | Draft (awaiting owner approval) | Public | en, fr | 2027-06-23 | `01-platform/ZEB-PLT-TM-001-configure-your-organization.md`, `.fr.md` |
 | ZEB-PLT-STR-001 | Cameroon business software platform: strategy and roadmap | — | Existing, not yet in the standard format | Internal | en | — | `docs/CAMEROON-PLATFORM-PLAN.md` |
@@ -148,6 +148,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-097 | 2026-12-23: equipment map and problem reports, course reviews, cashier guides, till fix | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-097-2026-12-23.md` |
 | ZEB-PLT-RN-098 | 2026-12-23: Learn more on dashboard cards, Workspace menu, order of the Administration page | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-098-2026-12-23.md` |
 | ZEB-PLT-RN-100 | 2026-12-23: application access by role; Assets & Inventory phase 3 (buying); web server memory | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-100-2026-12-23.md` |
+| ZEB-PLT-RN-101 | 2026-12-23: federal jobs import, duplicate employers, bad addresses, database protection | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-101-2026-12-23.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
@@ -188,7 +189,7 @@ The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 | ID | Title | Version | Status | Class. | Lang. | Next review | File |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | ZEB-OPS-SOP-001 | Organization onboarding | 1.3 | Draft | Internal | en | 2027-06-06 | `03-business-operations/ZEB-OPS-SOP-001-organization-onboarding.md` |
-| ZEB-OPS-SOP-002 | Incident management | 1.2 | Approved (1.2 awaiting approval) | Internal | en | 2027-06-06 | `03-business-operations/ZEB-OPS-SOP-002-incident-management.md` |
+| ZEB-OPS-SOP-002 | Incident management | 1.3 | Approved (1.2 and 1.3 awaiting approval) | Internal | en | 2027-06-06 | `03-business-operations/ZEB-OPS-SOP-002-incident-management.md` |
 
 ### Staff training kit
 
