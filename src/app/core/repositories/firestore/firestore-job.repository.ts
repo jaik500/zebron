@@ -125,7 +125,7 @@ export class FirestoreJobRepository
    *
    * In the browser: the compact list from /api/admin/jobs (server.ts), sent
    * with the admin's ID token; about 1 MB instead of every full job document.
-   * The description is a 300-character excerpt; the job form reads the full
+   * The description is left out (empty); the job form reads the full
    * job (getJob) before editing. Otherwise (SSR, ng serve, or the endpoint
    * refuses): every job document from Firestore, as before.
    */

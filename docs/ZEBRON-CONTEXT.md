@@ -329,7 +329,7 @@ role on the server (`requirePlatformAdministrator` and similar helpers).
   `recordCommunityPostView` keeps `authorId` on view records for it
 - **AI tools:** aiAssist, draftTopicContent (platform admins; monthly and
   daily limits in settings)
-- **Jobs:** syncUsajobsJobs, triggerUsajobsSync, verifyUsajobsCredentials (callable, platform admins; Admin → Jobs → ⋮ → Job providers). USAJOBS imports only IT, healthcare, finance/accounting and management series (one search per field, `usajobs-sectors.ts`) at entry, mid or senior level (`usajobs-levels.ts`: no executive pay plans, no GS-15-only, no director/chief titles); listings that stop qualifying are closed on the next sync
+- **Jobs:** syncUsajobsJobs, triggerUsajobsSync, verifyUsajobsCredentials (callable, platform admins; Admin → Jobs → ⋮ → Job providers). USAJOBS imports only IT, healthcare, finance/accounting and management series (one search per field, `usajobs-sectors.ts`) at entry, mid or senior level (`usajobs-levels.ts`: no executive pay plans, no GS-15-only, no director/chief titles); listings that stop qualifying are closed on the next sync. The sync reads and saves 100 listings at a time and runs with 512 MiB (memory rules: `docs/SCALING-AND-SECURITY-RUNBOOK.md`)
 - **Audit triggers:** audit…Changes for organizations, memberships,
   invitations, applications, contracts, quizzes, emails and more
 - **Scheduled:** processContractTerminations (daily 02:15 ET),

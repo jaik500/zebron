@@ -20,6 +20,7 @@ import { ZEBRON_ENVIRONMENT } from './app/core/environment/environments';
 import { CountryCode, IP_COUNTRY_META, ZebronRequestContext } from './app/core/country/country';
 import { countryOfIp } from './server/ip-country';
 import { plainValue } from './server/plain-value';
+import { PAGE_SIZE, detachedText, readInPages } from './server/firestore-pages';
 import { formatMoney } from './app/core/country/money';
 import { cleanVitalsRecord, VITALS_ENDPOINT } from './app/core/performance/web-vitals';
 import { registerInsightsRoutes } from './server/insights-routes';
@@ -247,7 +248,12 @@ async function jobSitemapUrls(): Promise<string> {
   };
 
   try {
-    const snapshot = await adminFirestore.collection('jobs').where('status', '==', 'active').get();
+    // Only the dates: full job documents are about 10 KB each.
+    const snapshot = await adminFirestore
+      .collection('jobs')
+      .where('status', '==', 'active')
+      .select('applicationDeadline', 'postedAt', 'createdAt', 'updatedAt', 'expiresAt')
+      .get();
     const now = Date.now();
 
     return snapshot.docs
@@ -324,7 +330,7 @@ function plainExcerpt(value: unknown, max = OPEN_JOBS_EXCERPT_LENGTH): string {
     .replace(/&amp;/g, '&')
     .replace(/\s+/g, ' ')
     .trim();
-  return text.length > max ? `${text.slice(0, max).trimEnd()}…` : text;
+  return text.length > max ? detachedText(`${text.slice(0, max).trimEnd()}…`) : text;
 }
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -343,6 +349,13 @@ function jobExpiry(data: Record<string, unknown>): number | null {
     (deadline !== null ? deadline + 5 * DAY_MS : posted !== null ? posted + 60 * DAY_MS : null)
   );
 }
+
+/** The fields compactJob reads, without the description (most of a job's size). */
+const COMPACT_JOB_FIELDS = [
+  'title', 'organizationId', 'organizationName', 'employmentType', 'workArrangement', 'categoryId', 'categoryName',
+  'sectors', 'location', 'compensation', 'skills', 'tags', 'applicationUrl', 'sourceName', 'jobOrigin', 'applyOnZebron',
+  'status', 'closedReason', 'featured', 'applicationDeadline', 'postedAt', 'expiresAt', 'createdAt', 'updatedAt',
+];
 
 /** A job with only the list fields and a short description (dates in ms). */
 function compactJob(id: string, data: Record<string, unknown>) {
@@ -378,16 +391,15 @@ function compactJob(id: string, data: Record<string, unknown>) {
 }
 
 async function buildOpenJobs(): Promise<OpenJobsPayload> {
-  const snapshot = await adminFirestore.collection('jobs').where('status', '==', 'active').get();
   const now = Date.now();
-  const jobs = [];
+  const jobs: ReturnType<typeof compactJob>[] = [];
 
-  for (const document of snapshot.docs) {
+  await readInPages(adminFirestore.collection('jobs').where('status', '==', 'active'), (document) => {
     const data = document.data();
     const expires = jobExpiry(data);
-    if (expires !== null && now >= expires) continue;
+    if (expires !== null && now >= expires) return;
     jobs.push(compactJob(document.id, data));
-  }
+  });
 
   const json = JSON.stringify({ generatedAt: now, count: jobs.length, jobs });
   return { json, gzip: gzipSync(json), createdAt: now };
@@ -651,9 +663,8 @@ app.get('/api/market', async (req, res) => {
 // ------------------------------------------------------------------
 
 /**
- * The admin job list in compact form (every status, 300-character
- * description excerpt), so Admin → Jobs downloads about 1 MB instead of every
- * full job document. Platform administrators only: the request carries the
+ * The admin job list in compact form (every status, no description), so
+ * Admin → Jobs downloads about 1 MB instead of every full job document. Platform administrators only: the request carries the
  * person's Firebase ID token (Authorization: Bearer), checked here the same
  * way as isPlatformAdmin() in firestore.rules (the zpa claim, or the users
  * profile when the token has no Zebron claims). Admins still see their own
@@ -666,7 +677,9 @@ app.get('/api/market', async (req, res) => {
  * the job form, CSV import, USAJOBS import, the expiry job), plus a count of
  * all jobs. When the count doesn't match, a job was deleted, and the list is
  * read again in full. Every ADMIN_JOBS_FULL_READ_MS a full read also runs in
- * the background, as a safety net.
+ * the background, as a safety net. Reads leave the description out and go
+ * page by page (readInPages): all the full documents at once took the server
+ * past its memory limit, and took three times as long.
  */
 async function isPlatformAdminRequest(authorization: string | undefined): Promise<boolean> {
   const token = /^Bearer (.+)$/.exec(authorization ?? '')?.[1];
@@ -699,9 +712,10 @@ let adminJobsFullRead: Promise<AdminJobsCache> | null = null;
 function readAllAdminJobs(): Promise<AdminJobsCache> {
   adminJobsFullRead ??= (async () => {
     const startedAt = Date.now();
-    const snapshot = await adminFirestore.collection('jobs').get();
     const jobs = new Map<string, CompactJobItem>();
-    for (const document of snapshot.docs) jobs.set(document.id, compactJob(document.id, document.data()));
+    await readInPages(adminFirestore.collection('jobs').select(...COMPACT_JOB_FIELDS), (document) => {
+      jobs.set(document.id, compactJob(document.id, document.data()));
+    });
     const fresh: AdminJobsCache = { jobs, readAt: startedAt, fullAt: startedAt };
     // A changed-since read that finished meanwhile may be newer: keep the newer.
     if (!adminJobsCache || adminJobsCache.readAt <= startedAt) adminJobsCache = fresh;
@@ -715,9 +729,15 @@ async function refreshAdminJobs(cache: AdminJobsCache): Promise<AdminJobsCache> 
   const startedAt = Date.now();
   const jobsCollection = adminFirestore.collection('jobs');
   const [changed, total] = await Promise.all([
-    jobsCollection.where('updatedAt', '>', Timestamp.fromMillis(cache.readAt - ADMIN_JOBS_OVERLAP_MS)).get(),
+    jobsCollection
+      .where('updatedAt', '>', Timestamp.fromMillis(cache.readAt - ADMIN_JOBS_OVERLAP_MS))
+      .select(...COMPACT_JOB_FIELDS)
+      .limit(PAGE_SIZE)
+      .get(),
     jobsCollection.count().get(),
   ]);
+  // Many changes (a USAJOBS sync writes up to 2,000 jobs): read them all, page by page.
+  if (changed.size >= PAGE_SIZE) return readAllAdminJobs();
   const jobs = new Map(cache.jobs);
   for (const document of changed.docs) jobs.set(document.id, compactJob(document.id, document.data()));
   if (jobs.size !== total.data().count) {
@@ -818,6 +838,7 @@ async function contentSitemapUrls(): Promise<string> {
       .collection('blogPosts')
       .where('section', '==', 'public')
       .where('status', '==', 'published')
+      .select('updatedAt', 'publishedAt')
       .get()
       .then((snapshot) =>
         snapshot.docs.map((document) => {
@@ -835,6 +856,7 @@ async function contentSitemapUrls(): Promise<string> {
     adminFirestore
       .collection('courses')
       .where('status', '==', 'published')
+      .select('updatedAt', 'publishedAt')
       .get()
       .then((snapshot) =>
         snapshot.docs.map((document) => {
@@ -859,6 +881,7 @@ async function buildSitemap(): Promise<string> {
       .collection('resources')
       .where('status', '==', 'published')
       .orderBy('createdAt', 'desc')
+      .select('slug', 'updatedAt', 'createdAt')
       .get();
 
     const resourceUrls = snapshot.docs
