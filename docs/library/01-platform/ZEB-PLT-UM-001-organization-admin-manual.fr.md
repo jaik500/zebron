@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.19
+version: 1.20
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -138,7 +138,7 @@ votre rôle :
 
 | Carte | Qui la voit |
 | --- | --- |
-| Cartes des applications (Communauté, Test Center, Centre de connaissances…) | Tout le monde. Le personnel et au-dessus voient un **engrenage** (gestion), les membres une **flèche** |
+| Cartes des applications (Communauté, Test Center, Centre de connaissances…) | Tout le monde. Le personnel et au-dessus voient un **engrenage** (gestion), les membres une **flèche**. **En savoir plus** montre à quoi sert l’application |
 | **Administration** | Gestionnaires, administrateurs, propriétaires |
 | **Employés** | Gestionnaires, administrateurs, propriétaires |
 | **Messagerie** | Gestionnaires et au-dessus, et le personnel ayant une boîte de service |
@@ -148,7 +148,12 @@ Dans **Administration** : **Contrat et facturation**, **Demandes d’assistance*
 **Paramètres des applications**, **Bannières du tableau de bord** et **Personnel et
 accès** (gestionnaires et au-dessus) ; **Configuration de l’organisation**,
 **Configuration**, **Apparence** et le **Journal d’audit** (administrateurs et
-propriétaires).
+propriétaires). La configuration de l’organisation et **Configuration** sont en bas
+de la page, juste au-dessus du journal d’audit.
+
+Le bouton **Espace de travail**, à gauche dans l’en-tête de la page, ouvre un menu
+pour aller au tableau de bord, à une application ou à une autre page
+d’administration.
 
 Une bannière orange **Complétez votre profil** reste affichée tant qu’une
 personne n’a pas saisi son prénom et son nom.
@@ -649,3 +654,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.17 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §14 : la suppression des données du POS garde le stock partagé avec Équipements et inventaire. Approbation du propriétaire nécessaire |
 | 1.18 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §17 : équipements sur les demandes d’assistance (Équipements et inventaire, staging seulement). Approbation du propriétaire nécessaire |
 | 1.19 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Les éléments publiés avec ZEB-PLT-RN-097 ne sont plus marqués « en cours d'essai ». Approbation du propriétaire nécessaire |
+| 1.20 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : **En savoir plus** sur les cartes des applications ; menu **Espace de travail** ; configuration au-dessus du journal d’audit. Approbation du propriétaire nécessaire |
