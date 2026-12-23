@@ -27,17 +27,18 @@ import {ORGANIZATION_ROLE_RANK, loadOrganizationCaller} from "../organization-ca
 import {
   ACTION_TYPES, CURRENCIES, DEFAULT_RELATIONSHIP_TYPES, DEFAULT_TYPES, Data, End, FINAL_STATUSES, InventoryError, ItemType,
   MAX_TYPES, RANK, RelationshipType, ReturnLine, ReturnSeat, checkCi, checkManualStatus, checkPrefix, checkRelationshipTypes, checkType,
-  cleanDate, cleanNote, cleanNumber, cleanTag, cleanText, findLoop, markReturned, nextStatus, planLink, refuseLimited, refuseRank, returnStatus,
+  cleanDate, cleanMonths, cleanNote, cleanNumber, cleanTag, cleanText, findLoop, markReturned, nextStatus, planLink, refuseLimited, refuseRank, returnStatus,
   searchTerms, sortName, validTag,
 } from "./inventory-core";
 import {Context, ID, asHttpsError, audit, id, need, newId, notFound, settingsOf, storeOf} from "./inventory-context";
+import {addMonths, planService} from "./care-core";
 import {COUNT_ACTIONS} from "./inventory-counts";
 import {DAILY_ACTIONS} from "./inventory-daily";
 import {NewCi, addItems, ciRef, needsPlace, newCi, typeOf} from "./inventory-items";
 import {keepPhoto, withPhoto} from "./inventory-photos";
 import {PURCHASE_ACTIONS} from "./inventory-purchasing";
 import {POS_ACTIONS, STOCK_ACTIONS} from "./inventory-stock";
-import {Home, Writes, dataHome, keyOf} from "./inventory-store";
+import {Home, Writes, dataHome, keyOf, today} from "./inventory-store";
 import {notifyPeople, organizationLanguage} from "./inventory-notify";
 import {countRepair, ticketOfItem, ticketsOfItem} from "./ticket-links";
 
@@ -220,8 +221,15 @@ async function saveLocation(context: Context, data: Data): Promise<Data> {
     name, kind: LOCATION_KINDS.includes(String(data.kind)) ? data.kind : "office", address: cleanText(data.address, 200), updatedAt: FieldValue.serverTimestamp(),
   };
   let storeId = typeof data.storeId === "string" ? data.storeId : "";
+  if (storeId) await storeOf(context.home, storeId);
+  const before = storeId ? await stores.doc(storeId).get() : null;
+  // Verified every few months (design 8.6): counted from the last verification, or from today.
+  const every = cleanMonths(data.verifyEveryMonths, "Verify every (months)");
+  if (every !== (before?.get("verifyEveryMonths") ?? null)) {
+    const next = every ? addMonths(String(before?.get("lastVerifiedAt") || today()), every) : "";
+    Object.assign(values, {verifyEveryMonths: every, nextVerifyAt: next && next < today() ? today() : next});
+  }
   if (storeId) {
-    await storeOf(context.home, storeId);
     await stores.doc(storeId).update(values);
   } else {
     storeId = newId();
@@ -282,7 +290,7 @@ async function updateCi(context: Context, data: Data): Promise<Data> {
   const before = (await ref.get()).data();
   if (!before) throw notFound();
   const type = await typeOf(home, before.typeId);
-  const fields = checkCi(data.ci, type, String(before.currency ?? "XAF"));
+  const fields = planService(checkCi(data.ci, type, String(before.currency ?? "XAF")), String(before.lastServiceAt ?? "") || today(), today());
   const changed = Object.keys(fields).filter((key) => key !== "sortName" && JSON.stringify(fields[key] ?? null) !== JSON.stringify(before[key] ?? null));
   if (!changed.length) return {ok: true};
   await home.db.runTransaction(async (transaction) => {

@@ -12,7 +12,8 @@
 import {DocumentSnapshot, FieldValue, Timestamp, Transaction} from "firebase-admin/firestore";
 import {Context, ID, audit, id, need, notFound, settingsOf, storeOf} from "./inventory-context";
 import {Data, InventoryError, RANK, cleanNote, cleanTag, cleanText, validTag} from "./inventory-core";
-import {Home, Writes, millis} from "./inventory-store";
+import {addMonths} from "./care-core";
+import {Home, Writes, millis, today} from "./inventory-store";
 import {StockBook, movementRef, productRef} from "./inventory-stock";
 import {COUNT_TYPES, CountDifference, CountPage, ExpectedAsset, Happened, countDifferences, happenedAt, mergeCount, round3, verifyResult} from "./stock-core";
 
@@ -189,6 +190,10 @@ async function finishVerification(context: Context, count: DocumentSnapshot): Pr
     await batch.commit();
   }
   const summary = {found: result.found.length, missing: result.missing.length, elsewhere: elsewhere.length, unknown: unknown.length};
+  // The next one, when the location is verified every few months.
+  const place = home.tenant.collection("stores").doc(storeId);
+  const every = (await place.get()).get("verifyEveryMonths");
+  await place.update({lastVerifiedAt: today(), ...(typeof every === "number" ? {nextVerifyAt: addMonths(today(), every)} : {})});
   await count.ref.collection("results").doc("latest").set({
     at: FieldValue.serverTimestamp(), summary, missing: result.missing, elsewhere, unknownTags: unknown,
   });

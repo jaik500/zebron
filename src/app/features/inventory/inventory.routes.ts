@@ -17,6 +17,8 @@ export const INVENTORY_ROUTES: Routes = [
       { path: 'catalogue', data, loadComponent: () => import('./pages/catalogue.component').then((m) => m.CatalogueComponent) },
       { path: 'import', data, loadComponent: () => import('./pages/import.component').then((m) => m.ImportComponent) },
       { path: 'rules', data, loadComponent: () => import('./pages/rules.component').then((m) => m.RulesComponent) },
+      { path: 'reminders', data, loadComponent: () => import('./care/reminders.component').then((m) => m.RemindersComponent) },
+      { path: 'value', data, loadComponent: () => import('./care/value-report.component').then((m) => m.ValueReportComponent) },
       { path: 'stock', data, loadComponent: () => import('./stock/stock-list.component').then((m) => m.StockListComponent) },
       { path: 'stock/item/:itemId', data, loadComponent: () => import('./stock/stock-item.component').then((m) => m.StockItemComponent) },
       { path: 'stock/move', data, loadComponent: () => import('./stock/stock-move.component').then((m) => m.StockMoveComponent) },

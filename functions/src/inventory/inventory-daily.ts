@@ -1,6 +1,7 @@
 /* eslint-disable max-len */
 /**
- * The morning summary of stock (ZEB-INV-ARC-001, section 12.2): one document
+ * The morning job: what is due (inventory-reminders.ts) and the summary of
+ * stock (ZEB-INV-ARC-001, section 12.2): one document
  * per location, tenants/{organization}/summaries/{location}, so opening the
  * Stock page does not read every product. A location without movements since
  * its last summary, and with nothing coming up for expiry, costs two reads.
@@ -10,11 +11,14 @@ import "../firebase-admin";
 import {FieldValue, QueryDocumentSnapshot, Timestamp, getFirestore} from "firebase-admin/firestore";
 import * as logger from "firebase-functions/logger";
 import {onSchedule} from "firebase-functions/v2/scheduler";
+import {ApplicationAccess, accessOf} from "../application-access-core";
 import {isApplicationDatabase} from "../organization-data-home";
 import {Context, need, storeOf} from "./inventory-context";
 import {Data, InventoryError, RANK} from "./inventory-core";
+import {Known, REMINDER_ACTIONS, remindOrganization} from "./inventory-reminders";
 import {Home, millis, today} from "./inventory-store";
 import {signalData, signalRef} from "./inventory-stock";
+import {VALUE_ACTIONS, writeFigures} from "./inventory-value";
 import {EXPIRY_DAYS, addDays, allocate, expiring, isLow, readBatches, round3} from "./stock-core";
 
 const MAX_LISTED = 100;
@@ -81,17 +85,17 @@ async function isStale(home: Home, storeId: string, before: Data | undefined): P
   return !moved.empty;
 }
 
-/** Every location of one organization, a few at a time. Returns how many were summarized. */
-export async function refreshOrganization(home: Home): Promise<number> {
-  const [stores, summaries] = await Promise.all([home.tenant.collection("stores").select("name").get(), home.tenant.collection("summaries").get()]);
+/** Every location of one organization. Returns how many were summarized, and what was read, for the reminders. */
+export async function refreshOrganization(home: Home): Promise<{done: number; known: Known}> {
+  const [stores, summaries] = await Promise.all([home.tenant.collection("stores").select("name", "nextVerifyAt").get(), home.tenant.collection("summaries").get()]);
   const before = new Map(summaries.docs.map((item) => [item.id, item.data() as Data]));
   let done = 0;
   for (const store of stores.docs) {
     if (!await isStale(home, store.id, before.get(store.id))) continue;
-    await summarize(home, store.id, String(store.get("name") ?? ""));
+    before.set(store.id, await summarize(home, store.id, String(store.get("name") ?? "")));
     done++;
   }
-  return done;
+  return {done, known: {stores: stores.docs.map((item) => ({...item.data(), id: item.id})), summaries: [...before.values()]}};
 }
 
 /** "Refresh" on the Stock page: this location's figures now. */
@@ -105,7 +109,15 @@ async function refreshSummary(context: Context, data: Data): Promise<Data> {
   return summarize(context.home, store.id, store.name);
 }
 
-export const DAILY_ACTIONS: Record<string, (context: Context, data: Data) => Promise<Data>> = {refreshSummary};
+export const DAILY_ACTIONS: Record<string, (context: Context, data: Data) => Promise<Data>> = {refreshSummary, ...REMINDER_ACTIONS, ...VALUE_ACTIONS};
+
+/** One organization's morning: its stock summaries, then what is due. */
+export async function morning(home: Home, access: ApplicationAccess): Promise<{locations: number; fresh: number}> {
+  const {done, known} = await refreshOrganization(home);
+  const {fresh, due} = await remindOrganization(home, access, known);
+  await writeFigures(home, known.summaries, due);
+  return {locations: done, fresh: fresh.length};
+}
 
 /** 06:00 in Cameroon, for every organization with Assets & Inventory switched on. */
 export const refreshInventorySummaries = onSchedule({region: "us-central1", schedule: "0 6 * * *", timeZone: "Africa/Douala", memory: "512MiB", timeoutSeconds: 540, maxInstances: 1}, async () => {
@@ -114,8 +126,9 @@ export const refreshInventorySummaries = onSchedule({region: "us-central1", sche
     try {
       const databaseId = tenant.get("dataHome");
       const db = getFirestore(isApplicationDatabase("pos", databaseId) ? databaseId : "zebron-pos");
-      const done = await refreshOrganization({organizationId: tenant.id, db, tenant: db.doc(`tenants/${tenant.id}`), organizationName: String(tenant.get("name") ?? "")});
-      logger.info("Stock summaries refreshed", {organizationId: tenant.id, locations: done});
+      const home = {organizationId: tenant.id, db, tenant: db.doc(`tenants/${tenant.id}`), organizationName: String(tenant.get("name") ?? "")};
+      const done = await morning(home, accessOf("assets-inventory", tenant.get("access")?.["assets-inventory"]));
+      logger.info("Stock summaries refreshed", {organizationId: tenant.id, ...done});
     } catch (error) {
       logger.error("Stock summaries failed", {organizationId: tenant.id, error});
     }

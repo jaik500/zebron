@@ -63,4 +63,21 @@ export const DASHBOARD_TEMPLATES: DashboardTemplate[] = [
       { type: 'note', size: 'm', title: 'Notes', config: { text: 'Figures count completed transactions only and are updated every night.' } },
     ],
   },
+  {
+    id: 'assets-stock',
+    version: 1,
+    name: 'Assets and stock',
+    description: 'Stock value, what is low or expiring, orders and what needs attention.',
+    appId: 'assets-inventory',
+    requiresApp: 'assets-inventory',
+    permission: 'business.manage',
+    widgets: [
+      { type: 'kpi', size: 's', title: 'Stock value', config: { metric: 'inventory.stockValue' } },
+      { type: 'kpi', size: 's', title: 'Products low in stock', config: { metric: 'inventory.low' } },
+      { type: 'kpi', size: 's', title: 'Batches close to expiry', config: { metric: 'inventory.expiring' } },
+      { type: 'kpi', size: 's', title: 'Orders waiting for delivery', config: { metric: 'inventory.orders' } },
+      { type: 'list', size: 'm', title: 'What needs attention', config: { source: 'inventory.reminders', limit: 8 } },
+      { type: 'bar-chart', size: 'm', title: 'Equipment by status', config: { source: 'inventory.byStatus' } },
+    ],
+  },
 ];

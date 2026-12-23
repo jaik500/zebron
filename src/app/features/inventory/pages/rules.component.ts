@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { HotToastService } from '@ngxpert/hot-toast';
@@ -26,16 +27,17 @@ import {
 import { FIELD_STYLES } from '../inventory-ui';
 import { InventoryService } from '../inventory.service';
 import { LAYOUTS } from '../labels/label-drawing';
+import { ReminderSwitchesComponent } from '../care/reminder-switches.component';
 import { ApprovalRulesComponent } from '../purchasing/approval-rules.component';
 
-type Section = 'locations' | 'types' | 'relationships' | 'tags' | 'groups' | 'approvals';
+type Section = 'locations' | 'types' | 'relationships' | 'tags' | 'groups' | 'approvals' | 'reminders';
 
 /** Rules (design 5.12), for owners and administrators: locations, item types, relationship types, tags and labels, teams and projects, approvals. */
 @Component({
   selector: 'app-inventory-rules',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormsModule, MatIconModule, TranslatePipe, ApprovalRulesComponent],
+  imports: [DatePipe, FormsModule, MatIconModule, TranslatePipe, ApprovalRulesComponent, ReminderSwitchesComponent],
   template: `
     @if (!inventory.isAdmin()) {
       <p class="card m-0 p-5 text-sm">{{ 'Only owners and administrators can do this.' | t }} <span translate="no">(ZINV-ACC-003)</span></p>
@@ -61,6 +63,9 @@ type Section = 'locations' | 'types' | 'relationships' | 'tags' | 'groups' | 'ap
                   <select name="kind" [(ngModel)]="l.kind">@for (kind of kinds; track kind) { <option [value]="kind">{{ kindLabels[kind] | t }}</option> }</select>
                 </label>
                 <label class="field">{{ 'Address (optional)' | t }}<input name="address" [(ngModel)]="l.address" maxlength="200" /></label>
+                <label class="field">{{ 'Verify every (months)' | t }}<input name="verify" type="number" min="1" max="120" step="1" [(ngModel)]="l.verifyEveryMonths" data-testid="location-verify" />
+                  <span class="hint">{{ 'Optional: a reminder to scan everything here.' | t }}</span>
+                </label>
                 <div class="flex gap-2 sm:col-span-3">
                   <button type="submit" class="btn btn-small btn-main" [disabled]="busy()" data-testid="location-save">{{ (busy() ? 'Saving…' : 'Save') | t }}</button>
                   <button type="button" class="btn btn-small" (click)="location.set(null)">{{ 'Cancel' | t }}</button>
@@ -70,7 +75,7 @@ type Section = 'locations' | 'types' | 'relationships' | 'tags' | 'groups' | 'ap
             <ul class="m-0 mt-3 list-none divide-y divide-slate-100 p-0 text-sm">
               @for (item of inventory.locations(); track item.id) {
                 <li class="flex items-center gap-2 py-2">
-                  <span class="min-w-0 flex-1"><strong>{{ item.name }}</strong>&ngsp;<span class="text-xs text-slate-500">{{ kindLabels[item.kind] | t }}@if (item.address) { · {{ item.address }} } · {{ (item.count === 1 ? '1 item' : '{count} items') | t: { count: item.count } }}</span></span>
+                  <span class="min-w-0 flex-1"><strong>{{ item.name }}</strong>&ngsp;<span class="text-xs text-slate-500">{{ kindLabels[item.kind] | t }}@if (item.address) { · {{ item.address }} } · {{ (item.count === 1 ? '1 item' : '{count} items') | t: { count: item.count } }}@if (item.nextVerifyAt) { · {{ 'Next verification {date}' | t: { date: (item.nextVerifyAt | date: 'mediumDate') || '' } }} }</span></span>
                   <button type="button" class="btn btn-small" (click)="editLocation(item)">{{ 'Edit' | t }}</button>
                 </li>
               } @empty { <li class="py-4 text-slate-500">{{ 'No locations yet.' | t }}</li> }
@@ -189,6 +194,10 @@ type Section = 'locations' | 'types' | 'relationships' | 'tags' | 'groups' | 'ap
           <app-approval-rules />
         }
 
+        @case ('reminders') {
+          <app-reminder-switches />
+        }
+
         @case ('groups') {
           @if (settings(); as s) {
             <form class="card mt-4 grid grid-cols-1 gap-5 p-4 sm:grid-cols-2 sm:p-5" (ngSubmit)="saveSettings()">
@@ -226,6 +235,7 @@ export class RulesComponent {
     { id: 'tags', label: 'Tags and labels' },
     { id: 'groups', label: 'Teams and projects' },
     { id: 'approvals', label: 'Approvals' },
+    { id: 'reminders', label: 'Reminders' },
   ];
   protected readonly classes = CI_CLASSES;
   protected readonly classLabels = CLASS_LABELS;
@@ -242,7 +252,7 @@ export class RulesComponent {
   protected readonly section = signal<Section>('locations');
   protected readonly busy = signal(false);
   protected readonly error = signal('');
-  protected readonly location = signal<Omit<StoreLocation, 'count'> | null>(null);
+  protected readonly location = signal<Omit<StoreLocation, 'count' | 'nextVerifyAt'> | null>(null);
   protected readonly type = signal<ItemType | null>(null);
   protected readonly relationships = signal<RelationshipType[]>([]);
   protected readonly settings = signal<InventorySettings | null>(null);
@@ -280,7 +290,7 @@ export class RulesComponent {
   }
 
   protected editLocation(item: StoreLocation | null): void {
-    this.location.set(item ? { id: item.id, name: item.name, kind: item.kind, address: item.address } : { id: '', name: '', kind: 'office', address: '' });
+    this.location.set(item ? { id: item.id, name: item.name, kind: item.kind, address: item.address, verifyEveryMonths: item.verifyEveryMonths } : { id: '', name: '', kind: 'office', address: '', verifyEveryMonths: null });
   }
 
   protected editType(item: ItemType | null): void {

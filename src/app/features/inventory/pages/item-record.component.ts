@@ -73,11 +73,14 @@ const HISTORY_STEP = 10;
             <button type="button" class="btn btn-small" (click)="edit()" data-testid="act-edit"><mat-icon>edit</mat-icon>{{ 'Edit' | t }}</button>
           }
           <button type="button" class="btn btn-small" (click)="report()" data-testid="act-report"><mat-icon>report_problem</mat-icon>{{ 'Report a problem' | t }}</button>
-          @if (item.rel.dependents > 0 || rareActions().length || (item.tag && inventory.isManager())) {
+          @if (item.rel.dependents > 0 || rareActions().length || serviceable() || (item.tag && inventory.isManager())) {
             <button type="button" class="btn btn-small" [matMenuTriggerFor]="menu" [attr.aria-label]="'More actions' | t" data-testid="act-more"><mat-icon>more_horiz</mat-icon></button>
             <mat-menu #menu="matMenu">
               @if (item.rel.dependents > 0) {
                 <button mat-menu-item type="button" (click)="impact()" data-testid="act-impact"><mat-icon>warning_amber</mat-icon>{{ 'What is affected' | t }}</button>
+              }
+              @if (serviceable()) {
+                <button mat-menu-item type="button" (click)="act('service')" data-testid="act-service"><mat-icon>handyman</mat-icon>{{ 'Record a service' | t }}</button>
               }
               @if (item.tag && inventory.isManager()) {
                 <button mat-menu-item type="button" (click)="print('replace')"><mat-icon>published_with_changes</mat-icon>{{ 'Replace damaged tag' | t }}</button>
@@ -255,6 +258,8 @@ export class ItemRecordComponent {
   });
   protected readonly rareActions = computed<ItemAction[]>(() => (this.ci() ? movesFor(this.ci()!, this.inventory.moveRank()).filter((move) => ['retire', 'dispose', 'lose'].includes(move)) : []));
 
+  protected readonly serviceable = computed(() => this.ci()?.class === 'equipment' && this.inventory.isManager() && !FINAL_STATUSES.includes(this.ci()!.status));
+
   protected readonly details = computed(() => {
     const ci = this.ci();
     if (!ci) return [];
@@ -269,6 +274,8 @@ export class ItemRecordComponent {
       line('warranty', 'Warranty ends', date(ci.warrantyEnd), dueState(ci.warrantyEnd)),
       line('insurance', 'Insurance ends', date(ci.insuranceEnd), dueState(ci.insuranceEnd)),
       line('service', 'Next service', date(ci.nextServiceAt), dueState(ci.nextServiceAt)),
+      line('service-every', 'Service every (months)', ci.serviceEveryMonths ? String(ci.serviceEveryMonths) : ''),
+      line('last-service', 'Last service', date(ci.lastServiceAt)),
       line('vendor', 'Vendor', ci.vendor),
       line('version', 'Version', ci.version),
       line('seats', 'Seats used', ci.class === 'licence' ? (ci.seats === null ? String(ci.seatsUsed) : this.i18n.t('{used} of {total}', { used: ci.seatsUsed, total: ci.seats })) : '', ci.seats !== null && ci.seatsUsed > ci.seats ? 'past' : ''),
@@ -297,6 +304,10 @@ export class ItemRecordComponent {
       }
       if (event.type === 'edited') {
         return { ...event, text: event.note.split(', ').map((key) => this.i18n.t(FIELD_NAMES[key] ?? key)).join(', '), note: '', photo: '' };
+      }
+      if (event.type === 'serviced') {
+        const day = (value: string) => new Intl.DateTimeFormat(this.i18n.language() === 'fr' ? 'fr-FR' : 'en-GB', { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date(`${value}T00:00:00Z`));
+        return { ...event, text: event.to ? this.i18n.t('on {date}, next on {next}', { date: day(event.from), next: day(event.to) }) : this.i18n.t('on {date}', { date: day(event.from) }), photo: '' };
       }
       const name = (value: string) => (event.type === 'status' ? this.i18n.t(STATUS_LABELS[value] ?? value) : value);
       const text = event.from && event.to ? `${name(event.from)} → ${name(event.to)}` : name(event.to || event.from);
@@ -407,6 +418,7 @@ const FIELD_NAMES: Record<string, string> = {
   warrantyEnd: 'Warranty ends',
   insuranceEnd: 'Insurance ends',
   nextServiceAt: 'Next service',
+  serviceEveryMonths: 'Service every (months)',
   lifeYears: 'Useful life in years',
   residualPct: 'Value left at the end (%)',
   vendor: 'Vendor',

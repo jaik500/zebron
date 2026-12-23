@@ -261,11 +261,11 @@ describe("stock", () => {
     // A signal a till could not send is repaired.
     await sell("s1", "rice", 12);
     const home = await inventoryHome(ORG);
-    expect(await refreshOrganization(home!)).toBe(2);
+    expect((await refreshOrganization(home!)).done).toBe(2);
     expect((await signal("rice"))?.open).toBe(true);
     const summary = (await tenant().collection("summaries").doc("shop").get()).data() as Result;
     expect(summary).toMatchObject({ items: 2, low: 2, negative: 0, unlinked: 0, value: 200, expiringCount: 1 });
-    expect(await refreshOrganization(home!)).toBe(1); // the shop only: a batch is about to expire
+    expect((await refreshOrganization(home!)).done).toBe(1); // the shop only: a batch is about to expire
     expect(await refusal(call("manager", "refreshSummary", { storeId: "shop" }))).toBe("ZINV-STK-015");
   });
 });

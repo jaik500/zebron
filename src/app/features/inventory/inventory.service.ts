@@ -139,6 +139,8 @@ export function toCi(id: string, data: DocumentData): Ci {
     warrantyEnd: text(data['warrantyEnd']),
     insuranceEnd: text(data['insuranceEnd']),
     nextServiceAt: text(data['nextServiceAt']),
+    serviceEveryMonths: amount(data['serviceEveryMonths']),
+    lastServiceAt: text(data['lastServiceAt']),
     lifeYears: amount(data['lifeYears']),
     residualPct: amount(data['residualPct']),
     vendor: text(data['vendor']),
@@ -358,7 +360,7 @@ export class InventoryService {
         );
         this.locations.set(
           stores.docs
-            .map((item) => ({ id: item.id, name: text(item.get('name')), kind: item.get('kind') ?? 'store', address: text(item.get('address')), count: amount(item.get('rel.down')) ?? 0 }))
+            .map((item) => ({ id: item.id, name: text(item.get('name')), kind: item.get('kind') ?? 'store', address: text(item.get('address')), verifyEveryMonths: amount(item.get('verifyEveryMonths')), nextVerifyAt: text(item.get('nextVerifyAt')), count: amount(item.get('rel.down')) ?? 0 }))
             .sort((a, b) => a.name.localeCompare(b.name)),
         );
       })

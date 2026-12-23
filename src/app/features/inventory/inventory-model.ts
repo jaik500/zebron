@@ -156,6 +156,9 @@ export interface StoreLocation {
   name: string;
   kind: LocationKind;
   address: string;
+  /** Verified every so many months; null: no plan. */
+  verifyEveryMonths: number | null;
+  nextVerifyAt: string;
   /** Items here (kept by the server). */
   count: number;
 }
@@ -208,6 +211,9 @@ export interface Ci {
   warrantyEnd: string;
   insuranceEnd: string;
   nextServiceAt: string;
+  /** Serviced every so many months; null: no plan. */
+  serviceEveryMonths: number | null;
+  lastServiceAt: string;
   lifeYears: number | null;
   residualPct: number | null;
   vendor: string;
@@ -262,6 +268,7 @@ export const EVENT_LABELS: Record<string, string> = {
   moved: 'Moved',
   seen: 'Seen here',
   verified: 'Seen during a verification',
+  serviced: 'Service done',
   status: 'Status changed',
   tag_printed: 'Tag printed',
   tag_reprinted: 'Tag printed again',

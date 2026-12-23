@@ -4,6 +4,7 @@ import { DashboardDataSourceRegistry, DataShape, DataSourceDefinition } from '..
 import { DashboardWidgetRegistry, WidgetDefinition } from '../../shared/dashboards/widget.registry';
 import { BUSINESS_DATA_SOURCES } from '../business/dashboard-sources';
 import { COMMUNITY_DATA_SOURCES } from '../community/dashboard-sources';
+import { INVENTORY_DATA_SOURCES } from '../inventory/dashboard-sources';
 import { LEARNING_DATA_SOURCES } from '../courses/dashboard-sources';
 import { LIVE_DATA_SOURCES } from '../live/dashboard-sources';
 import { PLATFORM_DATA_SOURCES } from './platform-sources';
@@ -21,6 +22,7 @@ const ALL_SOURCES: DataSourceDefinition[] = [
   ...LIVE_DATA_SOURCES,
   ...COMMUNITY_DATA_SOURCES,
   ...BUSINESS_DATA_SOURCES,
+  ...INVENTORY_DATA_SOURCES,
 ];
 
 const LIMIT_SETTING = { key: 'limit', label: 'Items to show', kind: 'number' as const, defaultValue: 5, max: 8 };

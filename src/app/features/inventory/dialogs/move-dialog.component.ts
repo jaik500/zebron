@@ -4,13 +4,14 @@ import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/materia
 import { MatIconModule } from '@angular/material/icon';
 
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
-import { Ci, FINAL_STATUSES, MOVE_ICONS, MOVE_LABELS, MoveKind, STATUSES, STATUS_LABELS } from '../inventory-model';
+import { addMonths } from '../care/care-model';
+import { Ci, FINAL_STATUSES, MOVE_ICONS, MOVE_LABELS, MoveKind, STATUSES, STATUS_LABELS, todayText } from '../inventory-model';
 import { InventoryDialogs } from '../inventory-dialogs.service';
 import { FIELD_STYLES } from '../inventory-ui';
 import { InventoryService, Person } from '../inventory.service';
 import { shrinkPhoto } from '../photo';
 
-export type ItemAction = MoveKind | 'relocate' | 'status' | 'confirm';
+export type ItemAction = MoveKind | 'relocate' | 'status' | 'confirm' | 'service';
 
 export interface MoveDialogData {
   ci: Ci;
@@ -27,6 +28,7 @@ const EXPLAIN: Partial<Record<ItemAction, string>> = {
   retire: 'The item is no longer used. Its record, tag and history stay. This cannot be undone.',
   dispose: 'The item was sold, given away or destroyed. Its record, tag and history stay. This cannot be undone.',
   lose: 'The item is missing. If it turns up, choose “Found again”.',
+  service: 'Maintenance that was done, by you or by a supplier. It goes in the history of the item.',
   confirm: 'You confirm that you received this item. A photo of its condition protects you when you give it back.',
 };
 
@@ -112,8 +114,15 @@ const EXPLAIN: Partial<Record<ItemAction, string>> = {
           <label class="field">{{ 'Expected back (optional)' | t }}<input name="expected" type="date" [(ngModel)]="date" /></label>
         }
 
-        @if (action === 'repair_in' || action === 'dispose') {
-          <label class="field">{{ (action === 'dispose' ? 'Value received (optional)' : 'Cost of the repair (optional)') | t }} ({{ data.ci.currency === 'XAF' ? 'FCFA' : data.ci.currency }})
+        @if (action === 'service') {
+          <label class="field">{{ 'Done on' | t }}<input name="doneOn" type="date" [max]="today" required [ngModel]="date" (ngModelChange)="setDone($event)" data-testid="service-done" /></label>
+          <label class="field">{{ 'Next service (optional)' | t }}<input name="next" type="date" [(ngModel)]="nextDate" data-testid="service-next" />
+            @if (data.ci.serviceEveryMonths; as months) { <span class="hint">{{ 'Serviced every {months} months.' | t: { months } }}</span> }
+          </label>
+        }
+
+        @if (action === 'repair_in' || action === 'dispose' || action === 'service') {
+          <label class="field">{{ (action === 'dispose' ? 'Value received (optional)' : action === 'service' ? 'Cost (optional)' : 'Cost of the repair (optional)') | t }} ({{ data.ci.currency === 'XAF' ? 'FCFA' : data.ci.currency }})
             <input name="cost" type="number" min="0" step="any" [(ngModel)]="cost" />
           </label>
         }
@@ -170,8 +179,8 @@ export class MoveDialogComponent {
   private readonly dialogs = inject(InventoryDialogs);
 
   protected readonly action = this.data.action;
-  protected readonly title = this.action === 'confirm' ? 'Confirm receipt' : MOVE_LABELS[this.action];
-  protected readonly icon = this.action === 'confirm' ? 'task_alt' : MOVE_ICONS[this.action];
+  protected readonly title = this.action === 'confirm' ? 'Confirm receipt' : this.action === 'service' ? 'Record a service' : MOVE_LABELS[this.action];
+  protected readonly icon = this.action === 'confirm' ? 'task_alt' : this.action === 'service' ? 'handyman' : MOVE_ICONS[this.action];
   protected readonly explanation = EXPLAIN[this.action] ?? '';
   protected readonly needsReason = ['retire', 'dispose', 'lose'].includes(this.action);
   protected readonly statusLabels = STATUS_LABELS;
@@ -185,7 +194,9 @@ export class MoveDialogComponent {
   protected readonly photo = signal('');
   protected readonly busy = signal(false);
   protected readonly error = signal('');
-  protected date = '';
+  protected readonly today = todayText();
+  protected date = this.action === 'service' ? this.today : '';
+  protected nextDate = this.action === 'service' ? this.nextService(this.today) : '';
   protected storeId = this.data.ci.storeId;
   protected supplier = '';
   protected cost: number | null = null;
@@ -221,6 +232,17 @@ export class MoveDialogComponent {
   protected setKind(kind: 'person' | 'team' | 'project' | 'location'): void {
     this.kind.set(kind);
     this.targetId.set('');
+  }
+
+  private nextService(done: string): string {
+    const every = this.data.ci.serviceEveryMonths;
+    return every && done ? addMonths(done, every) : '';
+  }
+
+  protected setDone(date: string): void {
+    // The next date follows, unless the person wrote another one.
+    if (this.nextDate === this.nextService(this.date)) this.nextDate = this.nextService(date);
+    this.date = date;
   }
 
   protected async pick(event: Event): Promise<void> {
@@ -259,6 +281,9 @@ export class MoveDialogComponent {
           break;
         case 'confirm':
           await this.inventory.call('confirm', { ciId: ci.id, photo, note });
+          break;
+        case 'service':
+          await this.inventory.call('recordService', { ciId: ci.id, doneOn: this.date, nextServiceAt: this.nextDate, cost: this.cost, note });
           break;
         case 'assign':
           await this.inventory.move(ci.id, 'assign', { target: { kind: this.kind(), id: this.targetId() }, returnDue: this.date, photo, note });

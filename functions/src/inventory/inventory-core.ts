@@ -254,6 +254,12 @@ export const DEFAULT_TYPES = [
 export const CURRENCIES = ["XAF", "USD", "EUR"] as const;
 export const IMPORTANCE = ["low", "normal", "high"] as const;
 
+/** Every how many months; null: no plan. */
+export function cleanMonths(value: unknown, label: string): number | null {
+  const months = cleanNumber(value, label, 1, 120);
+  return months === null ? null : Math.round(months);
+}
+
 /** The fields of an item people fill in (not status, tag, place or person). */
 export function checkCi(input: unknown, itemType: Pick<ItemType, "class" | "fields">, defaultCurrency: string): Data {
   const data = (input ?? {}) as Data;
@@ -279,6 +285,7 @@ export function checkCi(input: unknown, itemType: Pick<ItemType, "class" | "fiel
     date("warrantyEnd", "Warranty ends");
     date("insuranceEnd", "Insurance ends");
     date("nextServiceAt", "Next service");
+    result.serviceEveryMonths = cleanMonths(data.serviceEveryMonths, "Service every (months)");
     result.lifeYears = cleanNumber(data.lifeYears, "Useful life in years", 1, 50);
     result.residualPct = cleanNumber(data.residualPct, "Value left at the end (%)", 0, 100);
     break;

@@ -5,7 +5,8 @@ import {Context, ID} from "./inventory-context";
 import {
   CiClass, DEFAULT_RELATIONSHIP_TYPES, Data, InventoryError, ItemType, checkCi, cleanTag, formatTag, planLink, searchTerms, takeTags, validTag,
 } from "./inventory-core";
-import {Home, Writes, keyOf} from "./inventory-store";
+import {planService} from "./care-core";
+import {Home, Writes, keyOf, today} from "./inventory-store";
 
 export const ciRef = (home: Home, ciId: string): DocumentReference => home.tenant.collection("cis").doc(ciId);
 
@@ -24,7 +25,7 @@ export interface NewCi {
 export const needsPlace = (ciClass: CiClass) => ciClass === "equipment" || ciClass === "network";
 
 export function newCi(ciId: string, type: ItemType & {id: string}, input: Data, currency: string, store: NewCi["store"]): NewCi {
-  const fields = checkCi(input, type, currency);
+  const fields = planService(checkCi(input, type, currency), today(), today());
   if (type.class === "equipment" && !store) throw new InventoryError("ZINV-AST-006", "Choose a location.", "invalid-argument");
   const tag = cleanTag(input.tag);
   if (tag && !validTag(tag)) throw new InventoryError("ZINV-TAG-006", "The tag “{tag}” cannot be used: 3 to 32 letters, digits, dashes or dots.", "invalid-argument", {tag});

@@ -136,6 +136,9 @@ export type ItemFormResult = { ciId: string; tag: string }[];
             <label class="field">{{ 'Warranty ends' | t }}<input name="warranty" type="date" [(ngModel)]="v.warrantyEnd" /></label>
             <label class="field">{{ 'Insurance ends' | t }}<input name="insurance" type="date" [(ngModel)]="v.insuranceEnd" /></label>
             <label class="field">{{ 'Next service' | t }}<input name="service" type="date" [(ngModel)]="v.nextServiceAt" /></label>
+            <label class="field">{{ 'Service every (months)' | t }}<input name="serviceEvery" type="number" min="1" max="120" step="1" [(ngModel)]="v.serviceEveryMonths" data-testid="item-service-every" />
+              <span class="hint">{{ 'Leave it empty if there is no regular service.' | t }}</span>
+            </label>
             <label class="field">{{ 'Useful life in years' | t }}<input name="life" type="number" min="1" max="50" step="any" [(ngModel)]="v.lifeYears" [placeholder]="current.lifeYears ? '' + current.lifeYears : ''" /></label>
             <label class="field">{{ 'Value left at the end (%)' | t }}<input name="residual" type="number" min="0" max="100" step="any" [(ngModel)]="v.residualPct" [placeholder]="current.residualPct !== null ? '' + current.residualPct : ''" /></label>
           }
@@ -224,6 +227,7 @@ export class ItemFormDialogComponent {
       warrantyEnd: ci?.warrantyEnd ?? '',
       insuranceEnd: ci?.insuranceEnd ?? '',
       nextServiceAt: ci?.nextServiceAt ?? '',
+      serviceEveryMonths: ci?.serviceEveryMonths ?? null,
       lifeYears: ci?.lifeYears ?? null,
       residualPct: ci?.residualPct ?? null,
       vendor: ci?.vendor ?? '',

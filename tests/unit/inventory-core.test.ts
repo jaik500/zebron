@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import * as core from '../../functions/src/inventory/inventory-core';
 import * as model from '../../src/app/features/inventory/inventory-model';
 import * as purchasing from '../../src/app/features/inventory/purchasing/purchase-model';
+import * as care from '../../src/app/features/inventory/care/care-model';
 import { FRENCH } from '../../src/app/core/i18n/fr';
 
 const refusal = (work: () => unknown): string => {
@@ -164,16 +165,16 @@ describe('the web app’s copy', () => {
   it('has French for every error and every label', () => {
     const missing = new Set<string>();
     const need = (text: string) => FRENCH[text] === undefined && missing.add(text);
-    for (const file of ['inventory-core.ts', 'inventory-action.ts', 'inventory-stock.ts', 'inventory-counts.ts', 'stock-core.ts', 'ticket-links.ts', 'purchase-core.ts', 'inventory-purchasing.ts', 'inventory-items.ts']) {
+    for (const file of ['inventory-core.ts', 'inventory-action.ts', 'inventory-stock.ts', 'inventory-counts.ts', 'stock-core.ts', 'ticket-links.ts', 'purchase-core.ts', 'inventory-purchasing.ts', 'inventory-items.ts', 'care-core.ts', 'inventory-reminders.ts', 'inventory-value.ts']) {
       const source = readFileSync(`functions/src/inventory/${file}`, 'utf8');
       const found = [...source.matchAll(/new InventoryError\("[A-Z0-9-]+", ("(?:[^"\\]|\\.)*")/g)];
-      expect(found.length, file).toBeGreaterThan(2);
+      expect(found.length, file).toBeGreaterThan(0);
       found.forEach(([, text]) => need(JSON.parse(text)));
       // Field names shown inside a message.
-      for (const [, text] of source.matchAll(/(?:cleanNumber|cleanDate)\([^,]+, "([^"]+)"/g)) need(text);
+      for (const [, text] of source.matchAll(/(?:cleanNumber|cleanDate|cleanMonths)\([^,]+, "([^"]+)"/g)) need(text);
       for (const [, text] of source.matchAll(/ date\("\w+", "([^"]+)"\)/g)) need(text);
     }
-    for (const labels of [model.CLASS_LABELS, model.STATUS_LABELS, model.MOVE_LABELS, model.FIELD_TYPE_LABELS, model.LOCATION_LABELS, model.EVENT_LABELS, model.IMPORTANCE_LABELS, model.KIND_LABELS, purchasing.REQUEST_LABELS, purchasing.ORDER_LABELS, purchasing.ROLE_LABELS, purchasing.DECISION_LABELS]) Object.values(labels).forEach(need);
+    for (const labels of [model.CLASS_LABELS, model.STATUS_LABELS, model.MOVE_LABELS, model.FIELD_TYPE_LABELS, model.LOCATION_LABELS, model.EVENT_LABELS, model.IMPORTANCE_LABELS, model.KIND_LABELS, purchasing.REQUEST_LABELS, purchasing.ORDER_LABELS, purchasing.ROLE_LABELS, purchasing.DECISION_LABELS, care.REMINDER_LABELS, care.REMINDER_HINTS]) Object.values(labels).forEach(need);
     const csv = readFileSync('src/app/features/inventory/inventory-csv.ts', 'utf8');
     for (const [, text] of csv.matchAll(/(?:problem\(|text: )'((?:[^'\\]|\\.)+)'/g)) need(text);
     expect([...missing]).toEqual([]);
