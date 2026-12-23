@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.64
+version: 1.65
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -150,6 +150,12 @@ card to open it.
   **Google Calendar** and **Calendar file (Apple, Outlook)**. A changed
   interview sends one more email; a cancelled one is not emailed. The
   employer's notes are never shown.
+- **My employment** (**My jobs → My employment**, `/jobs/employment`): when an
+  employer on Zebron records you as an employee (hired through Zebron, or with
+  the email you sign in with), you see your job, dates, manager, your
+  **contract** (**View**, **Download**) and your **onboarding checklist**. Tick
+  the steps marked **You do this**; your employer ticks the others. Read-only
+  otherwise; no pay, no other documents, no emails.
 - **Save** a job (signed in); saved jobs are on **My jobs** (`/jobs/my`).
 - **Job alerts**: on My jobs, **New alert** → keywords, state, arrangement, type
   → **Create alert**. Up to 5 alerts, emailed once a day.
@@ -684,3 +690,4 @@ ticket at `/support`.
 | 1.63 | 2026-12-22 | Zebron platform team (written with Claude) | §3, §8: courses in English or French (language badge, Lire en français / Read in English), scenario questions. Owner approval needed |
 | 1.64 | 2026-12-22 | Zebron platform team (written with Claude) | Bilingual programs follow the platform language in Courses and the Test Center; Lire en français / Read in English switches one course |
 | 1.64 | 2026-12-22 | Zebron platform team (written with Claude) | Bilingual programs follow the platform language in Courses and the Test Center; Lire en français / Read in English switches one course |
+| 1.65 | 2026-12-22 | Zebron platform team (written with Claude) | §7: My employment (contract and onboarding checklist for employees). Owner approval needed |

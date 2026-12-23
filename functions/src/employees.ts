@@ -10,7 +10,15 @@
  *   create  managers and above; from a Hired application (applicationId) or by hand
  *   update  managers and above (pay only owners and administrators)
  *   end     owners and administrators: records the end date; the record is
- *           kept 5 years (deleteAfter), owner decision 22 December 2026
+ *           kept 5 years (deleteAfter), owner decision 22 December 2026;
+ *           employeeRetentionCleanup (employees-retention.ts) deletes it then
+ *
+ * Phase 2 (employees-onboarding.ts):
+ *   template / saveTemplate   the onboarding checklist template (save: owners and administrators)
+ *   tick / applyTemplate      tick a step / add the template to an older record (managers and above)
+ *   documents                 a record's documents the caller may see (pay and ID: owners and administrators)
+ *   addDocument / removeDocument  owners and administrators (the browser uploads to Storage first)
+ *   mine / tickMine           any signed-in person: their own records (My employment), ticking steps marked byEmployee
  *
  * Zebron's own jobs (no organizationId) hire into the Zebron (internal)
  * organization named in platformConfig/employer.organizationId
@@ -21,7 +29,8 @@ import { DocumentData, FieldValue, Timestamp, getFirestore } from "firebase-admi
 import { CallableRequest, HttpsError, onCall } from "firebase-functions/v2/https";
 import { ORGANIZATION_ROLE_RANK, OrganizationCaller, loadOrganizationCaller, recordOrganizationEvent } from "./organization-caller";
 import { isPlatformAdministrator } from "./platform-admin-authorization";
-import { MANAGE_RANK, PAY_RANK, checkEmployeeInput, deleteAfter, employeeStatus } from "./employees-core";
+import { MANAGE_RANK, PAY_RANK, checkEmployeeInput, checklistFromTemplate, checklistProgress, deleteAfter, employeeStatus, readChecklist } from "./employees-core";
+import { addDocument, applyTemplate, callerRank, listDocuments, loadTemplate, myEmployment, ownRecordRef, removeDocument, saveTemplate, tickStep } from "./employees-onboarding";
 
 const REGION = "us-central1";
 const ID = /^[A-Za-z0-9_-]{1,200}$/;
@@ -56,6 +65,8 @@ function toEmployee(id: string, data: DocumentData, withPay: boolean): Data {
     applicationId: data.applicationId ?? null,
     jobTitleApplied: data.jobTitleApplied ?? "",
     userId: data.userId ?? null,
+    checklist: readChecklist(data.checklist),
+    progress: checklistProgress(readChecklist(data.checklist)),
     createdAt: millis(data.createdAt),
     updatedAt: millis(data.updatedAt),
   };
@@ -123,6 +134,7 @@ export const employeeAction = onCall({ region: REGION }, async (request) => {
     if (!check.ok) throw new HttpsError("invalid-argument", check.error);
     const employee = check.value;
     const ref = db.collection("organizations").doc(organizationId).collection("employees").doc();
+    const template = await loadTemplate(organizationId);
     const record: Data = {
       organizationId,
       name: employee.name,
@@ -141,6 +153,7 @@ export const employeeAction = onCall({ region: REGION }, async (request) => {
       jobId: application?.jobId ?? null,
       jobTitleApplied: application?.jobTitle ?? "",
       userId: typeof application?.userId === "string" ? application.userId : null,
+      checklist: checklistFromTemplate(template.steps),
       createdBy: who.uid,
       createdAt: FieldValue.serverTimestamp(),
       updatedAt: FieldValue.serverTimestamp(),
@@ -160,6 +173,16 @@ export const employeeAction = onCall({ region: REGION }, async (request) => {
     return { employeeId: ref.id, organizationId };
   }
 
+  if (action === "mine") return myEmployment(request);
+
+  if (action === "tickMine") {
+    const uid = request.auth?.uid ?? "";
+    const ref = ownRecordRef(data, uid);
+    const name = String(request.auth?.token.name ?? request.auth?.token.email ?? "");
+    const result = await tickStep(ref, data.stepId, data.done, { uid, name: name || "Employee", isEmployee: true });
+    return { checklist: result.checklist };
+  }
+
   const organizationId = typeof data.organizationId === "string" ? data.organizationId : "";
   const who = await caller(request, organizationId);
   const employees = db.collection("organizations").doc(organizationId).collection("employees");
@@ -172,11 +195,29 @@ export const employeeAction = onCall({ region: REGION }, async (request) => {
     return { employees: list, canSeePay: withPay, canEnd: withPay };
   }
 
+  if (action === "template") return loadTemplate(organizationId);
+
+  if (action === "saveTemplate") {
+    if (!withPay) throw new HttpsError("permission-denied", "Only owners and administrators can change the onboarding checklist.");
+    return saveTemplate(organizationId, who, data.steps);
+  }
+
   const employeeId = typeof data.employeeId === "string" ? data.employeeId : "";
   if (!ID.test(employeeId)) throw new HttpsError("invalid-argument", "This employee record no longer exists.");
   const ref = employees.doc(employeeId);
   const existing = (await ref.get()).data();
   if (!existing) throw new HttpsError("not-found", "This employee record no longer exists.");
+
+  if (action === "documents") return { documents: await listDocuments(ref, callerRank(who)), canManage: withPay };
+  if (action === "addDocument") return addDocument(organizationId, who, ref, existing, data);
+  if (action === "removeDocument") return removeDocument(organizationId, who, ref, existing, data.documentId);
+  if (action === "applyTemplate") return applyTemplate(organizationId, who, ref, existing);
+
+  if (action === "tick") {
+    const result = await tickStep(ref, data.stepId, data.done, { uid: who.uid, name: who.name, isEmployee: false });
+    await audit(organizationId, who, employeeId, result.label, data.done ? "step_done" : "step_undone", `Onboarding step ${data.done ? "done" : "reopened"} for ${result.label}: ${result.stepText}`);
+    return { checklist: result.checklist };
+  }
 
   if (action === "update") {
     const check = checkEmployeeInput(data.employee, withPay);

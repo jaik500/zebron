@@ -110,3 +110,198 @@ export function deleteAfter(endDate: number): number {
   d.setUTCFullYear(d.getUTCFullYear() + RETENTION_YEARS);
   return d.getTime();
 }
+
+// ---------------------------------------------------------------------------
+// Phase 2 (documents and onboarding)
+// ---------------------------------------------------------------------------
+
+/**
+ * Document types. Pay and ID documents are for owners and administrators
+ * only (owner decision 22 December 2026); managers see the others; the
+ * employee sees their own contract. Keep in step with storage.rules
+ * (EMPLOYEE DOCUMENTS).
+ */
+export const DOCUMENT_TYPES = ["contract", "id", "pay", "certificate", "other"] as const;
+export type DocumentType = (typeof DOCUMENT_TYPES)[number];
+export const RESTRICTED_DOCUMENT_TYPES: readonly DocumentType[] = ["id", "pay"];
+
+/** PDF and pictures, up to 10 MB (storage.rules says the same). */
+export const MAX_DOCUMENT_BYTES = 10 * 1024 * 1024;
+export const DOCUMENT_CONTENT_TYPES = ["application/pdf", "image/jpeg", "image/png", "image/webp"] as const;
+export const MAX_DOCUMENTS_PER_EMPLOYEE = 50;
+
+/** Whether someone of this organization rank (or the employee) may see a type. */
+export function canSeeDocumentType(type: string, rank: number, isEmployee = false): boolean {
+  if (!DOCUMENT_TYPES.includes(type as DocumentType)) return false;
+  if (rank >= PAY_RANK) return true;
+  if (rank >= MANAGE_RANK) return !RESTRICTED_DOCUMENT_TYPES.includes(type as DocumentType);
+  return isEmployee && type === "contract";
+}
+
+export interface DocumentInput {
+  type: DocumentType;
+  name: string;
+  /** Milliseconds: the document's date (signed, issued). */
+  date: number;
+  /** Milliseconds, or null: when it expires (an ID card, a certificate). */
+  expiresAt: number | null;
+  storagePath: string;
+  fileName: string;
+}
+
+/** The Storage folder of one employee's documents. */
+export function employeeDocumentFolder(organizationId: string, employeeId: string): string {
+  return `organizations/${organizationId}/employees/${employeeId}/documents/`;
+}
+
+/**
+ * Checks what the documents form sends after the browser uploaded the file
+ * into organizations/{org}/employees/{employee}/documents/{type}/{file}.
+ */
+export function checkDocumentInput(
+  data: unknown,
+  organizationId: string,
+  employeeId: string,
+  now = Date.now(),
+): { ok: true; value: DocumentInput } | { ok: false; error: string } {
+  const input = (data && typeof data === "object" ? data : {}) as Record<string, unknown>;
+  const type = String(input["type"] ?? "") as DocumentType;
+  if (!DOCUMENT_TYPES.includes(type)) return { ok: false, error: "Choose the kind of document." };
+  const name = text(input["name"], 120);
+  if (name.length < 2) return { ok: false, error: "Give the document a name." };
+  const date = typeof input["date"] === "number" ? Math.round(input["date"]) : NaN;
+  if (!Number.isFinite(date) || date < now - 80 * 365 * DAY || date > now + 366 * DAY) {
+    return { ok: false, error: "Choose the document's date." };
+  }
+  let expiresAt: number | null = null;
+  if (input["expiresAt"] !== null && input["expiresAt"] !== undefined && input["expiresAt"] !== "") {
+    expiresAt = typeof input["expiresAt"] === "number" ? Math.round(input["expiresAt"]) : NaN;
+    if (!Number.isFinite(expiresAt) || expiresAt < date || expiresAt > now + 100 * 365 * DAY) {
+      return { ok: false, error: "Choose an expiry date after the document's date, or leave it empty." };
+    }
+  }
+  const storagePath = typeof input["storagePath"] === "string" ? input["storagePath"] : "";
+  const prefix = `${employeeDocumentFolder(organizationId, employeeId)}${type}/`;
+  const file = storagePath.startsWith(prefix) ? storagePath.slice(prefix.length) : "";
+  if (!/^[A-Za-z0-9._-]{1,120}$/.test(file) || file.startsWith(".")) {
+    return { ok: false, error: "The file didn't finish uploading. Choose it again (ZPLT-EMP-001)." };
+  }
+  return { ok: true, value: { type, name, date, expiresAt, storagePath, fileName: text(input["fileName"], 200) || file } };
+}
+
+/** The uploaded file's size and type, checked again on the server. */
+export function checkUploadedFile(size: number, contentType: string): string | null {
+  if (!DOCUMENT_CONTENT_TYPES.includes(contentType as (typeof DOCUMENT_CONTENT_TYPES)[number])) {
+    return "Choose a PDF or a picture (JPEG, PNG or WebP) (ZPLT-EMP-002).";
+  }
+  if (!(size > 0) || size > MAX_DOCUMENT_BYTES) return "This file is larger than 10 MB (ZPLT-EMP-002).";
+  return null;
+}
+
+/** A step of an onboarding checklist template. */
+export interface OnboardingStep {
+  id: string;
+  text: string;
+  /** The employee ticks it themselves on My employment. */
+  byEmployee: boolean;
+}
+
+/** A step copied onto an employee record, with who ticked it and when. */
+export interface ChecklistItem extends OnboardingStep {
+  done: boolean;
+  doneBy: string | null;
+  doneByName: string;
+  /** Milliseconds, or null. */
+  doneAt: number | null;
+}
+
+export const MAX_ONBOARDING_STEPS = 30;
+
+/** The template an organization starts with until it saves its own. */
+export const DEFAULT_ONBOARDING_STEPS: readonly OnboardingStep[] = [
+  { id: "contract", text: "Contract signed", byEmployee: false },
+  { id: "id", text: "ID document received", byEmployee: false },
+  { id: "account", text: "Zebron account created and linked", byEmployee: false },
+  { id: "policies", text: "Workplace rules read", byEmployee: true },
+  { id: "training", text: "Training assigned", byEmployee: false },
+  { id: "checkin", text: "First-week check-in", byEmployee: false },
+];
+
+/** Checks a template the organization saves: 1 to 30 steps, each 2 to 120 characters. */
+export function checkOnboardingTemplate(data: unknown): { ok: true; value: OnboardingStep[] } | { ok: false; error: string } {
+  if (!Array.isArray(data) || data.length < 1) return { ok: false, error: "Add at least one step." };
+  if (data.length > MAX_ONBOARDING_STEPS) return { ok: false, error: `Keep the checklist to ${MAX_ONBOARDING_STEPS} steps.` };
+  const seen = new Set<string>();
+  const steps: OnboardingStep[] = [];
+  for (const [index, raw] of data.entries()) {
+    const step = (raw && typeof raw === "object" ? raw : {}) as Record<string, unknown>;
+    const stepText = text(step["text"], 120);
+    if (stepText.length < 2) return { ok: false, error: `Write step ${index + 1}, or remove it.` };
+    let id = typeof step["id"] === "string" && /^[a-z0-9]{1,20}$/.test(step["id"]) ? step["id"] : "";
+    if (!id || seen.has(id)) {
+      let n = index + 1;
+      while (seen.has(`s${n}`)) n++;
+      id = `s${n}`;
+    }
+    seen.add(id);
+    steps.push({ id, text: stepText, byEmployee: step["byEmployee"] === true });
+  }
+  return { ok: true, value: steps };
+}
+
+/** A fresh checklist for a new employee, from the template. */
+export function checklistFromTemplate(steps: readonly OnboardingStep[]): ChecklistItem[] {
+  return steps.map((step) => ({ ...step, done: false, doneBy: null, doneByName: "", doneAt: null }));
+}
+
+/** A stored checklist, tidied (old or odd records). */
+export function readChecklist(value: unknown): ChecklistItem[] {
+  if (!Array.isArray(value)) return [];
+  return value
+    .filter((item) => item && typeof item === "object" && typeof item.id === "string" && typeof item.text === "string")
+    .map((item) => ({
+      id: item.id,
+      text: item.text,
+      byEmployee: item.byEmployee === true,
+      done: item.done === true,
+      doneBy: typeof item.doneBy === "string" ? item.doneBy : null,
+      doneByName: typeof item.doneByName === "string" ? item.doneByName : "",
+      doneAt: typeof item.doneAt === "number" ? item.doneAt : null,
+    }));
+}
+
+/**
+ * Ticks or unticks one step. Staff (managers and above) may tick any step;
+ * the employee only steps marked byEmployee.
+ */
+export function tickChecklist(
+  checklist: readonly ChecklistItem[],
+  stepId: string,
+  done: boolean,
+  actor: { uid: string; name: string; isEmployee: boolean },
+  now = Date.now(),
+): { ok: true; value: ChecklistItem[] } | { ok: false; error: string } {
+  const step = checklist.find((item) => item.id === stepId);
+  if (!step) return { ok: false, error: "This step is no longer on the checklist. Reload the page." };
+  if (actor.isEmployee && !step.byEmployee) return { ok: false, error: "Your employer ticks this step." };
+  return {
+    ok: true,
+    value: checklist.map((item) =>
+      item.id !== stepId
+        ? item
+        : done
+          ? { ...item, done: true, doneBy: actor.uid, doneByName: actor.name, doneAt: now }
+          : { ...item, done: false, doneBy: null, doneByName: "", doneAt: null },
+    ),
+  };
+}
+
+/** Steps done out of all steps (the Employees list shows it). */
+export function checklistProgress(checklist: readonly ChecklistItem[]): { done: number; total: number } {
+  return { done: checklist.filter((item) => item.done).length, total: checklist.length };
+}
+
+/** Whether a record is due for the retention clean-up (5 years after the end). */
+export function retentionDue(record: { endDate: number | null; deleteAfter: number | null }, now = Date.now()): boolean {
+  return record.endDate !== null && record.deleteAfter !== null && record.deleteAfter <= now;
+}

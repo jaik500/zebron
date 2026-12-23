@@ -13,9 +13,13 @@ import { PageBarComponent } from '../../shared/components/page-bar/page-bar.comp
 import { CompanyPage, CompanyPageService } from './company-page.service';
 import { reviewableOrganization } from './company-posters';
 import { EmployeeFormDialogComponent, EmployeeFormData } from './employee-form-dialog.component';
+import { EmployeeChecklistComponent } from './employee-checklist.component';
+import { EmployeeDocumentsPanelComponent } from './employee-documents-panel.component';
+import { OnboardingTemplateDialogComponent, OnboardingTemplateData } from './onboarding-template-dialog.component';
 import {
   EMPLOYEE_STATUS_LABELS,
   EMPLOYEE_TYPE_LABELS,
+  ChecklistItem,
   Employee,
   EmployeeStatus,
   EmployeesService,
@@ -30,15 +34,24 @@ type Filter = EmployeeStatus | 'all';
  * employee records for its owners, administrators and managers. One
  * callable on open (employeeAction 'list'); pay is only sent to owners and
  * administrators, who alone can end or restore employment.
+ *
+ * Phase 2: the onboarding checklist on each record (managers and above
+ * tick steps; progress in the list), Onboarding checklist (the template,
+ * owners and administrators) and Documents (EmployeeDocumentsPanelComponent).
  */
 @Component({
   selector: 'app-company-employees',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, DecimalPipe, FormsModule, RouterLink, MatIconModule, TranslatePipe, PageBarComponent],
+  imports: [DatePipe, DecimalPipe, FormsModule, RouterLink, MatIconModule, TranslatePipe, PageBarComponent, EmployeeChecklistComponent, EmployeeDocumentsPanelComponent],
   template: `
     <div class="mt-16">
       <app-page-bar icon="badge" [title]="'Employees' | t" [text]="(company()?.name ? company()!.name + ' · ' : '') + ('Employees' | t)">
+        @if (organizationId() && canEnd()) {
+          <button type="button" class="zb-bar-action" (click)="editTemplate()" data-testid="onboarding-template-open">
+            <mat-icon aria-hidden="true">checklist</mat-icon><span>{{ 'Onboarding checklist' | t }}</span>
+          </button>
+        }
         @if (organizationId()) {
           <button type="button" class="zb-bar-action-primary" (click)="add()" data-testid="employee-add">
             <mat-icon aria-hidden="true">person_add</mat-icon><span>{{ 'Add employee' | t }}</span>
@@ -87,6 +100,7 @@ type Filter = EmployeeStatus | 'all';
                     <th class="px-4 py-2 font-semibold">{{ 'Role' | t }}</th>
                     <th class="px-4 py-2 font-semibold">{{ 'Type' | t }}</th>
                     <th class="px-4 py-2 font-semibold">{{ 'Start' | t }}</th>
+                    <th class="px-4 py-2 font-semibold">{{ 'Onboarding' | t }}</th>
                     <th class="px-4 py-2 font-semibold">{{ 'Status' | t }}</th>
                   </tr>
                 </thead>
@@ -100,10 +114,18 @@ type Filter = EmployeeStatus | 'all';
                       <td class="px-4 py-2.5">{{ employee.jobTitle }}</td>
                       <td class="px-4 py-2.5">{{ typeLabels[employee.type] | t }}</td>
                       <td class="px-4 py-2.5">{{ employee.startDate | date: 'mediumDate' }}</td>
+                      <td class="px-4 py-2.5" data-testid="employee-progress">
+                        @if (employee.progress.total) {
+                          <span class="inline-flex items-center gap-1.5 text-xs font-semibold" [class.text-emerald-700]="employee.progress.done === employee.progress.total">
+                            <span class="inline-block h-1.5 w-12 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800"><span class="block h-full bg-emerald-500" [style.width.%]="(employee.progress.done * 100) / employee.progress.total"></span></span>
+                            {{ employee.progress.done }}/{{ employee.progress.total }}
+                          </span>
+                        } @else { <span class="text-slate-400">—</span> }
+                      </td>
                       <td class="px-4 py-2.5"><span [class]="statusClass(employee.status)">{{ statusLabels[employee.status] | t }}</span></td>
                     </tr>
                   } @empty {
-                    <tr><td colspan="5" class="px-4 py-6 text-center text-slate-500">{{ 'No one matches.' | t }}</td></tr>
+                    <tr><td colspan="6" class="px-4 py-6 text-center text-slate-500">{{ 'No one matches.' | t }}</td></tr>
                   }
                 </tbody>
               </table>
@@ -151,6 +173,25 @@ type Filter = EmployeeStatus | 'all';
                 }
               </dl>
 
+              <section class="border-t border-slate-200 p-4 dark:border-slate-700" data-testid="employee-checklist">
+                <div class="flex items-center gap-2">
+                  <mat-icon aria-hidden="true" class="!text-brand">checklist</mat-icon>
+                  <h3 class="m-0 flex-1 text-sm font-semibold text-navy dark:text-slate-100">{{ 'Onboarding' | t }}</h3>
+                </div>
+                @if (employee.checklist.length) {
+                  <div class="mt-2"><app-employee-checklist [items]="employee.checklist" [busy]="busy()" (toggle)="tick(employee, $event)" /></div>
+                } @else {
+                  <p class="mt-2 text-sm text-slate-500">{{ 'No checklist on this record yet.' | t }}</p>
+                  <button type="button" (click)="applyTemplate(employee)" [disabled]="busy()" class="mt-2 h-9 rounded-full border border-brand px-3 text-sm font-semibold text-brand" data-testid="employee-checklist-apply">{{ 'Add the onboarding checklist' | t }}</button>
+                }
+              </section>
+
+              @defer (on viewport) {
+                <app-employee-documents-panel [organizationId]="organizationId()!" [employeeId]="employee.id" />
+              } @placeholder {
+                <div class="h-16 border-t border-slate-200 dark:border-slate-700"></div>
+              }
+
               @if (ending()) {
                 <div class="border-t border-slate-200 p-4 dark:border-slate-700">
                   <div class="flex flex-wrap items-end gap-3">
@@ -171,12 +212,6 @@ type Filter = EmployeeStatus | 'all';
                 <button type="button" (click)="edit(employee)" class="inline-flex h-9 items-center gap-1 rounded-full border border-slate-300 px-3 text-sm font-semibold dark:border-slate-600" data-testid="employee-edit">
                   <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px]">edit</mat-icon>{{ 'Edit' | t }}
                 </button>
-                <span class="inline-flex h-9 items-center gap-1 rounded-full border border-dashed border-slate-300 px-3 text-sm text-slate-400 dark:border-slate-600" [title]="'Coming in a later update' | t">
-                  <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px]">description</mat-icon>{{ 'Documents (coming soon)' | t }}
-                </span>
-                <span class="inline-flex h-9 items-center gap-1 rounded-full border border-dashed border-slate-300 px-3 text-sm text-slate-400 dark:border-slate-600" [title]="'Coming in a later update' | t">
-                  <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px]">checklist</mat-icon>{{ 'Onboarding (coming soon)' | t }}
-                </span>
                 <span class="flex-1"></span>
                 @if (canEnd()) {
                   @if (employee.status === 'ended') {
@@ -320,6 +355,53 @@ export class CompanyEmployeesComponent {
       autoFocus: 'first-tabbable',
       data: { title, employee, canSeePay: this.canSeePay(), save },
     });
+  }
+
+  protected editTemplate(): void {
+    const organizationId = this.organizationId();
+    if (!organizationId) return;
+    this.dialog.open<OnboardingTemplateDialogComponent, OnboardingTemplateData>(OnboardingTemplateDialogComponent, {
+      width: '720px',
+      maxWidth: '96vw',
+      data: { organizationId },
+    });
+  }
+
+  /** Puts a changed checklist on the record in the list and the open record. */
+  private setChecklist(employeeId: string, checklist: ChecklistItem[]): void {
+    const progress = { done: checklist.filter((item) => item.done).length, total: checklist.length };
+    this.employees.update((list) => list.map((e) => (e.id === employeeId ? { ...e, checklist, progress } : e)));
+    const current = this.selected();
+    if (current?.id === employeeId) this.selected.set({ ...current, checklist, progress });
+  }
+
+  protected async tick(employee: Employee, change: { item: ChecklistItem; done: boolean }): Promise<void> {
+    const organizationId = this.organizationId();
+    if (!organizationId || this.busy()) return;
+    this.busy.set(true);
+    try {
+      const result = await this.service.tick(organizationId, employee.id, change.item.id, change.done);
+      this.setChecklist(employee.id, result.checklist);
+    } catch (error) {
+      this.toast.error(error instanceof Error && error.message ? error.message : this.i18n.t('That didn’t work. Try again.'));
+      this.setChecklist(employee.id, [...employee.checklist]);
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  protected async applyTemplate(employee: Employee): Promise<void> {
+    const organizationId = this.organizationId();
+    if (!organizationId || this.busy()) return;
+    this.busy.set(true);
+    try {
+      const result = await this.service.applyTemplate(organizationId, employee.id);
+      this.setChecklist(employee.id, result.checklist);
+    } catch (error) {
+      this.toast.error(error instanceof Error && error.message ? error.message : this.i18n.t('That didn’t work. Try again.'));
+    } finally {
+      this.busy.set(false);
+    }
   }
 
   protected startEnd(): void {

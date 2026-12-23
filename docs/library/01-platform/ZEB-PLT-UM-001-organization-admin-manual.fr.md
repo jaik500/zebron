@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.8
+version: 1.9
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -277,7 +277,33 @@ rémunération. Les filtres montrent **Actif**, **Arrive bientôt** et **Termin�
 Les propriétaires et administrateurs peuvent **Mettre fin à l’emploi** (dernier
 jour et motif) et **Rétablir l’emploi**. Les fiches sont conservées 5 ans après
 le dernier jour, puis supprimées. Les modifications figurent dans votre journal
-d’audit. Les documents et les listes d’intégration viendront plus tard.
+d’audit.
+
+Sur une fiche, **Intégration** est la liste d’intégration de la personne :
+cochez chaque étape une fois faite (propriétaires, administrateurs et
+gestionnaires) ; chaque étape cochée indique qui et quand, et la liste montre
+l’avancement, par exemple **3/6**. Les étapes marquées **L’employé s’en charge**
+sont cochées par l’employé dans **Mon emploi**. **Liste d’intégration** dans la
+barre (propriétaires et administrateurs) modifie le modèle que reçoit chaque
+nouvel employé : ajouter, renommer, réordonner (flèches) et supprimer des
+étapes, jusqu’à 30, puis **Enregistrer la liste** ; d’ici là, les étapes
+proposées par Zebron s’appliquent. Les fiches plus anciennes ont **Ajouter la
+liste d’intégration**.
+
+**Documents** sur une fiche : les propriétaires et administrateurs utilisent
+**Ajouter un document** (type : Contrat, Pièce d’identité, Document de paie,
+Certificat ou diplôme, Autre ; nom, date, expiration facultative ; un PDF ou
+une image de 10 Mo au plus), puis **Voir**, **Télécharger**, **Remplacer** ou
+**Supprimer**. **Les documents de paie et d’identité sont réservés aux
+propriétaires et administrateurs** ; les gestionnaires voient les autres types
+sans pouvoir les modifier. Les documents expirés sont affichés en rouge.
+L’employé voit son contrat et sa liste dans **Mon emploi** quand la fiche est
+liée à son compte Zebron (embauché via Zebron, ou l’e-mail de la fiche est
+celui de sa connexion) ; jamais la rémunération ni les autres documents, et
+aucun e-mail n’est envoyé. 5 ans après le dernier jour, Zebron supprime la
+fiche avec ses documents et sa liste, et l’inscrit au journal d’audit. Les
+messages d’erreur ZPLT-EMP-001 à 006 sont expliqués dans l’article d’aide
+« Employee records ».
 
 ## 8. Contrat et facturation, et demandes à Zebron
 
@@ -540,3 +566,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.6 | 2026-12-22 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : Recevoir les candidatures sur Zebron, Candidatures et entretiens (gestionnaires compris). Approbation du propriétaire nécessaire |
 | 1.7 | 2026-12-22 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : Employés (fiches d’employé, Créer l’employé sur les candidatures Embauché). Approbation du propriétaire nécessaire |
 | 1.8 | 2026-12-22 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : le portail partenaire n’affiche que les organisations approuvées et configurées dont vous faites partie ; les pages d’entreprise de Zebron Jobs n’y figurent pas. Approbation du propriétaire nécessaire |
+| 1.9 | 2026-12-22 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : documents des employés (paie et identité réservés aux propriétaires et administrateurs), listes d’intégration et modèle, Mon emploi, suppression automatique après 5 ans. Approbation du propriétaire nécessaire |

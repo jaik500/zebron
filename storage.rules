@@ -24,6 +24,8 @@ rules_version = '2';
 //   platform-backups/{backupId}/...                     platform backups (Admin → Backups; functions write, platform admins read)
 //   users/{userId}/avatar/{file}                        a person's profile photo
 //   users/{userId}/documents/{documentId}/{file}        a person's own documents (My documents reader)
+//   organizations/{organizationId}/employees/{employeeId}/documents/{type}/{file}
+//                                                       an employee's contract and documents (Employees page)
 service firebase.storage {
   match /b/{bucket}/o {
 
@@ -458,6 +460,41 @@ service firebase.storage {
       allow read: if signedIn()
         && (isPlatformAdmin() || organizationRank(organizationId) >= 4);
       allow write: if false;
+    }
+
+    // ------------------------------------------------------------
+    // EMPLOYEE DOCUMENTS (ZEB-PLT-ARC-004, phase 2)
+    // ------------------------------------------------------------
+    // organizations/{org}/employees/{employee}/documents/{type}/{file}:
+    // contracts, IDs, pay documents, certificates and others. Owners and
+    // administrators upload, open and delete every type; managers open all
+    // but pay and ID (owner decision 22 December 2026); the employee opens
+    // their own contract (the record's userId). PDF or pictures up to
+    // 10 MB (keep in step with functions/src/employees-core.ts). Never
+    // replaced in place: a new file, then employeeAction deletes the old.
+    function isOwnEmployeeRecord(organizationId, employeeId) {
+      return firestore.get(
+        /databases/(default)/documents/organizations/$(organizationId)/employees/$(employeeId)
+      ).data.get("userId", "") == request.auth.uid;
+    }
+
+    match /organizations/{organizationId}/employees/{employeeId}/documents/{docType}/{fileName} {
+      allow read: if signedIn()
+        && (
+          isPlatformAdmin()
+          || organizationRank(organizationId) >= 4
+          || (organizationRank(organizationId) == 3 && docType in ["contract", "certificate", "other"])
+          || (docType == "contract" && isOwnEmployeeRecord(organizationId, employeeId))
+        );
+      allow create: if signedIn()
+        && (isPlatformAdmin() || organizationRank(organizationId) >= 4)
+        && resource == null
+        && docType in ["contract", "id", "pay", "certificate", "other"]
+        && request.resource.size > 0
+        && request.resource.size <= 10 * 1024 * 1024
+        && request.resource.contentType.matches('application/pdf|image/(jpeg|png|webp)');
+      allow update: if false;
+      allow delete: if signedIn() && (isPlatformAdmin() || organizationRank(organizationId) >= 4);
     }
 
     // Everything else is closed.

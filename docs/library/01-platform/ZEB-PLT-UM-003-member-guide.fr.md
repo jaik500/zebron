@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.64
+version: 1.65
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -164,6 +164,13 @@ la **flèche** d’une carte pour l’ouvrir.
   **Fichier d’agenda (Apple, Outlook)**. Un entretien modifié envoie un
   nouvel e-mail ; un entretien annulé n’est pas envoyé par e-mail. Les notes
   de l’employeur ne sont jamais montrées.
+- **Mon emploi** (**My jobs → Mon emploi**, `/jobs/employment`) : quand un
+  employeur sur Zebron vous enregistre comme employé (embauché via Zebron, ou
+  avec l’e-mail de votre connexion), vous voyez votre poste, vos dates, votre
+  responsable, votre **contrat** (**Voir**, **Télécharger**) et votre **liste
+  d’intégration**. Cochez les étapes marquées **À faire par vous** ; votre
+  employeur coche les autres. Le reste est en lecture seule ; ni rémunération,
+  ni autres documents, ni e-mails.
 - **Save** enregistre une offre (connecté) ; vos offres sont dans **My jobs**
   (`/jobs/my`).
 - **Alertes** : dans My jobs, **New alert** → mots-clés, région, mode, type →
@@ -758,3 +765,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.63 | 2026-12-22 | Équipe plateforme Zebron (rédigé avec Claude) | §3, §8 : cours en anglais ou en français (badge de langue, Lire en français / Read in English), questions de mise en situation. Approbation du propriétaire nécessaire |
 | 1.64 | 2026-12-22 | Équipe plateforme Zebron (rédigé avec Claude) | Les programmes bilingues suivent la langue de la plateforme dans Cours et le Centre de tests ; Lire en français / Read in English change la langue d’un cours |
 | 1.64 | 2026-12-22 | Équipe plateforme Zebron (rédigé avec Claude) | Les programmes bilingues suivent la langue de la plateforme dans Cours et le Centre de tests ; Lire en français / Read in English change la langue d’un cours |
+| 1.65 | 2026-12-22 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : Mon emploi (contrat et liste d’intégration pour les employés). Approbation du propriétaire nécessaire |

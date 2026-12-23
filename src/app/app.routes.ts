@@ -409,6 +409,13 @@ export const routes: Routes = [
         loadComponent: () => import('./features/jobs/pages/my-applications/my-applications.component').then((m) => m.MyApplicationsComponent),
     },
     {
+        // My employment: the signed-in person's employee records, contract and onboarding checklist (ZEB-PLT-ARC-004 phase 2).
+        path: 'jobs/employment',
+        canActivate: [authGuard],
+        data: { title: 'Zebron | My employment', header: 'My jobs' },
+        loadComponent: () => import('./features/jobs/pages/my-employment/my-employment.component').then((m) => m.MyEmploymentComponent),
+    },
+    {
         // Apply on Zebron: CV and cover letter for jobs with applyOnZebron (signed-in people; the page asks to sign in).
         path: 'jobs/:id/apply',
         data: { title: 'Zebron | Apply for a job', header: 'Job board' },

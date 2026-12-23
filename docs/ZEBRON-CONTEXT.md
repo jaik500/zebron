@@ -248,7 +248,13 @@ security.
   notes in `jobApplicationReviews`, no browser access; a Hired application links
   to its employee record), `organizations/{id}/employees` (employee records,
   ZEB-PLT-ARC-004; only through `employeeAction`, no browser access; pay for
-  owners and admins only), `platformConfig/employer` (Zebron (internal), set by
+  owners and admins only; phase 2: `documents` subcollection with files in
+  Storage `organizations/{id}/employees/{employeeId}/documents/{type}/`
+  (storage.rules: pay and ID documents owners and admins only, managers the
+  rest, the employee their own contract), the onboarding `checklist` on the
+  record from the template `organizations/{id}/settings/onboarding`, the
+  employee's own view at /jobs/employment (`employeeAction` `mine`), and the
+  daily `employeeRetentionCleanup` 5 years after employment ends), `platformConfig/employer` (Zebron (internal), set by
   `scripts/set-zebron-employer.mjs`), `bootcamps`, `taxPayConfigurations`,
   `userClaims/{uid}`, `aiUsage`, `aiUsageDaily`, `insightsDaily/{yyyy-mm-dd}` (Management dashboard rollups; platform admins read, only the web server writes), `platformBackups` (Admin → Backups;
   files in Storage under `platform-backups/`; the managed Firestore export in
@@ -324,7 +330,7 @@ role on the server (`requirePlatformAdministrator` and similar helpers).
 - **Scheduled:** processContractTerminations (daily 02:15 ET),
   closeResolvedSupportTickets (03:30 ET), summarizeEndedTrainingGroups,
   email outbox processing, publishScheduledBlogPosts,
-  processBusinessComplianceStatuses
+  processBusinessComplianceStatuses, employeeRetentionCleanup (04:40 ET)
 - **Payments:** createDonationCheckout (Stripe)
 - **Resources:** reportResourceProblem (anyone, 10 an hour per visitor),
   closeResourceReport (platform admins); weeklyContentChecks,

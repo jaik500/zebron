@@ -3,7 +3,7 @@ id: ZEB-PLT-ARC-004
 title: "Platform: Employee management after hiring (design)"
 application: Platform
 type: Architecture
-version: 1.0
+version: 1.1
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -17,7 +17,7 @@ language: en
 
 # Employee management after hiring: design
 
-**Approved by the owner on 22 December 2026** (decisions in section 9). Phase 1 (employee record) is being built; see section 7. The only part
+**Approved by the owner on 22 December 2026** (decisions in section 9). Phases 1 (employee record) and 2 (documents and onboarding) are built and on staging; see section 7 and section 10. The only part
 that exists is the **Hired** status on an application (Apply on Zebron,
 December 2026). This document proposes what happens after someone is
 hired: an employee record, onboarding, contracts and documents and,
@@ -34,7 +34,7 @@ hiring).
 | Review, status, staff notes | Yes | Admin → Jobs → Applications; Manage jobs → Applications |
 | Interviews (one email, calendar) | Yes | Same pages; My applications for the candidate |
 | Offer, Hired | Status only | No offer letter, no record after hiring |
-| Employee record, onboarding, contracts | **No** | This document |
+| Employee record, onboarding, contracts | Yes (phases 1 and 2) | Companies → Manage jobs → Employees; My jobs → My employment |
 
 ## 2. Goals
 
@@ -77,7 +77,7 @@ organization pattern.
 | --- | --- |
 | `organizations/{orgId}/employees/{employeeId}` | name, email, phone, city, `userId` (when the person has a Zebron account), job title, type (`employee`, `contractor`, `intern`, `volunteer`), start date, end date, status (`onboarding`, `active`, `ended`), manager, pay summary (amount, currency, period; optional), `applicationId` it came from, timestamps |
 | `organizations/{orgId}/employees/{employeeId}/documents/{docId}` | contract, ID copy, signed policies: name, type, Storage path, uploaded by, date. Files in Storage under `organizations/{orgId}/employees/{employeeId}/` |
-| `organizations/{orgId}/employees/{employeeId}/checklist/{itemId}` | onboarding items: text, done, done by, date (from an organization template) |
+| `organizations/{orgId}/employees/{employeeId}` field `checklist` | onboarding items: id, text, byEmployee, done, done by, date (copied from the organization template). Built as a list on the record rather than a subcollection: one read for the list and its progress |
 | `organizations/{orgId}/settings/onboarding` | the organization's checklist template |
 
 The application keeps a pointer (`employeeId`) so the same person is not
@@ -89,9 +89,9 @@ created twice.
 | --- | --- | --- | --- | --- |
 | See the employee list | Yes | Yes | Yes | No |
 | Create from a Hired application, edit | Yes | Yes | Yes | No |
-| See and upload documents, pay | Yes | Yes | No (proposal: pay and ID documents are owner and admin only) | Their own contract only |
+| See and upload documents, pay | Yes | Yes | Sees contracts, certificates and other documents; not pay or ID documents; uploads nothing | Their own contract only |
 | End employment | Yes | Yes | No | No |
-| Onboarding checklist | Yes | Yes | Yes | Sees their items (read only) |
+| Onboarding checklist | Yes (and the template) | Yes (and the template) | Ticks steps | Sees their items; ticks steps marked "employee does this" |
 
 Writes go through one callable (`employeeAction`), checked with
 `loadOrganizationCaller`, as for job applications; rules give browsers read
@@ -133,7 +133,7 @@ the organization's audit log.
 
 Phase 1 and 2 add reads only when an owner, admin or manager opens the
 employee pages (one query per organization page view), and a few writes per
-hire. No scheduled jobs except the yearly retention clean-up.
+hire. One scheduled job: the retention clean-up, daily, one query on `deleteAfter` (usually empty).
 
 ## 9. Decisions (owner, 22 December 2026)
 
@@ -147,9 +147,35 @@ hire. No scheduled jobs except the yearly retention clean-up.
 4. **Offer letter by email (phase 3):** decide later.
 5. **Start:** phase 1 now.
 
+## 10. Phase 2 as built (22 December 2026)
+
+- **Documents:** `documents` subcollection on the record (type contract, id,
+  pay, certificate, other; name, date, optional expiry, file details). Files in
+  Storage under `organizations/{orgId}/employees/{employeeId}/documents/{type}/`,
+  PDF or pictures up to 10 MB. The browser uploads (storage.rules: owners and
+  administrators), then `employeeAction` `addDocument` checks and records the
+  file; replace = new file, old one deleted. Files open in the browser through
+  Storage, so storage.rules decide: owners and administrators all types,
+  managers all but pay and ID, the employee their own contract.
+- **Onboarding:** template in `organizations/{orgId}/settings/onboarding` (up to
+  30 steps, each may be marked "employee does this"; a default until the
+  organization saves its own), copied onto each new record; ticks record who
+  and when; progress shows on the Employees list.
+- **Employee's own view:** **My employment** (`/jobs/employment`) for the person
+  whose account is on the record (`userId`, from the application, or linked
+  when the record's email is the person's verified sign-in email). Job,
+  dates, contract, checklist; no pay; no email.
+- **Retention:** `employeeRetentionCleanup`, daily, deletes records (with
+  documents and files) whose `deleteAfter` has passed, and writes an audit
+  entry.
+- Error IDs ZPLT-EMP-001 to 006 (ZEB-PLT-ERR-001).
+- Not done: phase 3 (offer letter, needs the owner's decision on email),
+  phase 4 (payments), expiry reminders, electronic signatures.
+
 ## Revision history
 
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-22 | Zebron platform team (written with Claude) | First draft, after Apply on Zebron, organization applications and interviews were built |
 | 1.0 | 2026-12-22 | Zebron platform team (written with Claude) | Approved by the owner; decisions recorded in section 9 |
+| 1.1 | 2026-12-22 | Zebron platform team (written with Claude) | Phase 2 built (section 10): documents, onboarding checklists, My employment, daily retention clean-up; checklist kept on the record. Owner approval needed |

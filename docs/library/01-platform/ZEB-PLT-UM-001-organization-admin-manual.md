@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.8
+version: 1.9
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -246,7 +246,29 @@ title, type, start date, contact, manager and, for owners and administrators
 only, pay. Filters show **Active**, **Starting soon** and **Ended**. Owners and
 administrators can **End employment** (last day and reason) and **Restore
 employment**. Records are kept 5 years after the last day, then deleted.
-Changes are in your audit log. Documents and onboarding checklists come later.
+Changes are in your audit log.
+
+On a record, **Onboarding** is the person's checklist: tick each step when it
+is done (owners, administrators and managers); each ticked step shows who and
+when, and the list shows progress such as **3/6**. Steps marked **Employee does
+this** are ticked by the employee on **My employment**. **Onboarding checklist**
+in the teal bar (owners and administrators) edits the template every new
+employee gets: add, rename, reorder (arrows) and remove steps, up to 30, then
+**Save checklist**; until then Zebron's suggested steps are used. Older records
+have **Add the onboarding checklist**.
+
+**Documents** on a record: owners and administrators **Add document** (kind:
+Contract, ID document, Pay document, Certificate or diploma, Other; name, date,
+optional expiry; a PDF or picture up to 10 MB), and **View**, **Download**,
+**Replace** or **Delete** them. **Pay and ID documents are for owners and
+administrators only**; managers see the other kinds and cannot change them.
+Expired documents are shown in red. The employee sees their own contract and
+checklist on **My employment** when the record is linked to their Zebron
+account (hired through Zebron, or the record's email is the one they sign in
+with); never pay or other documents, and no email is sent. When a record
+reaches 5 years after the last day, Zebron deletes it with its documents and
+checklist and writes an audit entry. Error messages ZPLT-EMP-001 to 006 are
+explained in the help article "Employee records".
 
 ## 8. Contract & Billing and requests to Zebron
 
@@ -483,3 +505,4 @@ reason on that page; contact Zebron.
 | 1.6 | 2026-12-22 | Zebron platform team (written with Claude) | §7: Take applications on Zebron, Applications and interviews (managers included). Owner approval needed |
 | 1.7 | 2026-12-22 | Zebron platform team (written with Claude) | §7: Employees (employee records, Create employee on Hired applications). Owner approval needed |
 | 1.8 | 2026-12-22 | Zebron platform team (written with Claude) | §5: the Partner Portal lists only approved, set-up organizations you belong to; Zebron Jobs company pages are not listed. Owner approval needed |
+| 1.9 | 2026-12-22 | Zebron platform team (written with Claude) | §7: employee documents (pay and ID for owners and administrators only), onboarding checklists and template, My employment, automatic deletion after 5 years. Owner approval needed |
