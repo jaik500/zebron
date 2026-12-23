@@ -9,8 +9,8 @@
 //   zb-accent-<key>      the person's color (none for Zebron teal)
 //
 // zb-org-theme (organization pages, _organization-theme.scss) sets the same
-// color names from the organization's color. It is never together with the
-// two above: organization pages aren't converted yet.
+// color names from the organization's color. On converted organization pages
+// (Assets & Inventory) it comes together with zb-dark, never with an accent.
 //
 // Unlayered on purpose: it wins over Tailwind's theme layer.
 // ============================================================
@@ -359,6 +359,13 @@ html.zb-dark {
   .kc-figure figcaption {
     color: $dark-text-faint;
   }
+}
+
+// Converted organization pages: the organization's color, lightened for
+// links and icons. !important because its variables are set on <html> itself.
+html.zb-dark.zb-org-theme {
+  --zb-tone-light: color-mix(in oklab, var(--zb-accent) 42%, white);
+  --zb-page-bg: #{$dark-page} !important;
 }
 
 // Native <select> lists (_select.scss): the same layer, so a page's own

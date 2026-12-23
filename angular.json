@@ -71,6 +71,11 @@
                 "glob": "**/*",
                 "input": "node_modules/pdfjs-dist/wasm",
                 "output": "pdfjs/wasm"
+              },
+              {
+                "glob": "zxing_reader.wasm",
+                "input": "node_modules/zxing-wasm/dist/reader",
+                "output": "scanner"
               }
             ],
             "styles": ["src/styles.scss", "@ngxpert/hot-toast/styles.css"],
