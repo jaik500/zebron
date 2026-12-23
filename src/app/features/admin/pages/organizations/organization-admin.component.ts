@@ -53,7 +53,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
       <header class="border-b border-gray-200 bg-[#007979]">
         <div
           class="mx-auto flex items-center
-                 justify-between gap-4 px-4 py-1
+                 justify-between gap-4 px-2 py-1
                  sm:px-4"
         >
           <div>
@@ -101,14 +101,14 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
            MAIN
            ========================================================= -->
 
-      <main class="p-2">
+      <main class="p-0 sm:p-2">
         <!-- =======================================================
              ORGANIZATION MANAGEMENT
              ======================================================= -->
 
         <section
-          class="mt-2 rounded-2xl border
-                 border-gray-200 bg-white shadow-sm"
+          class="border-gray-200 bg-white
+                 sm:rounded-xl sm:border sm:shadow-sm"
         >
           <div class="grid gap-0 lg:grid-cols-3">
             <!-- ===================================================
@@ -116,7 +116,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
                  =================================================== -->
 
             @if (showForm()) {
-            <div [class]="layout() === 'split' ? 'lg:col-span-2 p-4 sm:p-6' : 'mx-auto w-full max-w-6xl p-3 sm:p-6 lg:col-span-3'">
+            <div [class]="layout() === 'split' ? 'lg:col-span-2 p-4 sm:p-6' : 'mx-auto w-full max-w-6xl px-2 py-3 sm:p-6 lg:col-span-3'">
               @if (layout() !== 'split') {
                 <button
                   type="button"
@@ -495,7 +495,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
                 ? 'border-t border-gray-200 bg-gray-50/60 lg:border-l lg:border-t-0 lg:sticky lg:top-20 lg:self-start lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto'
                 : 'lg:col-span-3'"
             >
-              <div class="p-3 sm:p-4">
+              <div class="px-2 py-3 sm:p-3">
                 <div
                   class="flex items-start
                          justify-between gap-3"
@@ -674,11 +674,12 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
                           (opened)="expandedId.set(organization.id)"
                           class="!overflow-hidden !rounded-xl !border !border-gray-200 !shadow-none
          !bg-white
-         [&.mat-expanded]:!bg-white"
+         [&.mat-expanded]:!bg-white
+         [&_.mat-expansion-panel-body]:!px-3 [&_.mat-expansion-panel-body]:!pb-3"
                         >
                           <!-- First line: Organization name, status, and toggle arrow -->
                           <mat-expansion-panel-header
-                            class="!bg-gray-50 !px-4
+                            class="!bg-gray-50 !px-3
            [&.mat-expanded]:!bg-white"
                           >
                             <mat-panel-title class="!mr-3 !min-w-0">
