@@ -906,4 +906,4 @@ scanning for equipment », « Giving equipment to people and getting it back ».
 | 1.1 | 2026-12-23 | Zebron platform team (written with Claude) | Zebron POS : ne pas encore le proposer aux clients (décision du propriétaire de Zebron) |
 | 1.2 | 2026-12-23 | Zebron platform team (written with Claude) | Module 17 : Équipements et inventaire (staging seulement) |
 | 1.3 | 2026-12-23 | Zebron platform team (written with Claude) | Module 6 : avis sur les cours (staging seulement) |
-| 1.4 | 2026-12-23 | Zebron platform team (written with Claude) | Module 15 : le mode maintenance et les interrupteurs ferment les pages aux visiteurs (préproduction seulement) |
+| 1.4 | 2026-12-23 | Zebron platform team (written with Claude) | Module 15 : le mode maintenance et les interrupteurs ferment les pages aux visiteurs |

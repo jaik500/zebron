@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-006
 title: "Formation des employés Zebron : Configurer la plateforme du début à la fin"
 application: Business operations
 type: Training workbook
-version: 0.1
+version: 0.2
 status: Draft
 owner: Zebron platform team
 approved_by: —
@@ -272,13 +272,12 @@ essai, une organisation du Cameroun commençait avec America/New_York.
 
 **Tout dans cette partie demande l’accord du propriétaire sur le vrai site.**
 
-### Interrupteurs d’applications et mode maintenance (staging seulement aujourd’hui)
+### Interrupteurs d’applications et mode maintenance
 
-> **État au 23 décembre 2026 :** fermer les pages aux visiteurs marche **seulement sur
-> staging**. Sur zebron.org, jusqu’à la prochaine mise en production, **Maintenance**
-> ne ferme rien. Nous n’avons pas essayé ces boutons en testant ce guide :
-> entraînez-vous avec l’article « Training: close Zebron or one application, and open
-> it again » (en anglais).
+> **Ces interrupteurs ferment vraiment les pages aux visiteurs**, en 2 minutes environ.
+> Sur zebron.org, ne les utilisez qu’avec l’accord du propriétaire. Entraînez-vous sur
+> **staging** avec l’article « Training: close Zebron or one application, and open it
+> again » (en anglais).
 
 **Une application :** Control Center → **Applications**, ouvrez sa carte avec la flèche.
 
@@ -454,7 +453,6 @@ de réservation s’est ouverte sans compte, et qu’elle est maintenant archiv�
   libre**, **Notifications aux administrateurs** et les deux couleurs sont
   enregistrés, mais nous n’avons rien trouvé qui les utilise. La couleur qui compte
   est dans **Apparence**.
-- La maintenance ferme les pages sur staging seulement, jusqu’à la prochaine mise en production (partie 8).
 
 ## 10. Documents liés
 
@@ -471,3 +469,4 @@ de réservation s’est ouverte sans compte, et qu’elle est maintenant archiv�
 | Version | Date | Auteur | Modification |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Première version, essayée sur staging. Approbation du propriétaire nécessaire |
+| 0.2 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Partie 8 : les interrupteurs marchent aussi sur zebron.org (ZEB-PLT-RN-093). Approbation du propriétaire nécessaire |

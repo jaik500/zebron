@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-006
 title: "Zebron staff training: Configure the platform from start to finish"
 application: Business operations
 type: Training workbook
-version: 0.1
+version: 0.2
 status: Draft
 owner: Zebron platform team
 approved_by: —
@@ -264,12 +264,11 @@ our test.
 
 **Everything in this part needs the owner's yes on the live site.**
 
-### Application switches and maintenance mode (staging only today)
+### Application switches and maintenance mode
 
-> **Status on 23 December 2026:** closing pages to visitors works on **staging
-> only**. On zebron.org, until the next release, **Maintenance** closes nothing.
-> We did not try these buttons while testing this guide: train with the article
-> "Training: close Zebron or one application, and open it again".
+> **These switches really close pages to visitors**, within about 2 minutes. On
+> zebron.org, use them only with the owner's agreement. Practice on **staging**
+> with the article "Training: close Zebron or one application, and open it again".
 
 **One application:** Control Center → **Applications**, open its card with the arrow.
 
@@ -441,7 +440,6 @@ page opened without an account, and it is now archived.
 - The onboarding choices **Default Member Role**, **Allow Self Registration**,
   **Administrator Notifications** and the two colors are saved, but we found
   nothing that uses them. The color that counts is in **Appearance**.
-- Maintenance closes pages on staging only, until the next release (part 8).
 
 ## 10. Related documents
 
@@ -458,3 +456,4 @@ page opened without an account, and it is now archived.
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-23 | Zebron platform team (written with Claude) | First draft, tried on staging. Owner approval needed |
+| 0.2 | 2026-12-23 | Zebron platform team (written with Claude) | Part 8: the switches work on zebron.org too (ZEB-PLT-RN-093). Owner approval needed |

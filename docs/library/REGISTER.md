@@ -141,6 +141,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-090 | 2026-12-23: Employees shortcuts | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-090-2026-12-23.md` |
 | ZEB-PLT-RN-091 | 2026-12-23: Organizations page layout | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-091-2026-12-23.md` |
 | ZEB-PLT-RN-092 | 2026-12-23: Organizations search in the header | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-092-2026-12-23.md` |
+| ZEB-PLT-RN-093 | 2026-12-23: Maintenance mode and application switches | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-093-2026-12-23.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
@@ -194,7 +195,7 @@ For Zebron employees. Start with the training plan (TM-002).
 | ZEB-OPS-TM-003 | Zebron staff training: Application modules | 1.4 | Approved (1.2 to 1.4 awaiting approval) | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-003-application-modules.md`, `.fr.md` |
 | ZEB-OPS-TM-004 | Zebron staff training: Trainer guide and sign-off checklist | 1.0 | Approved | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-004-trainer-guide.md`, `.fr.md` |
 | ZEB-OPS-TM-005 | Zebron staff training: Technical support track | 1.3 | Approved (1.2 and 1.3 awaiting approval) | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-005-technical-support-track.md`, `.fr.md` |
-| ZEB-OPS-TM-006 | Zebron staff training: Configure the platform from start to finish | 0.1 | Draft (awaiting owner approval) | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-006-configure-the-platform.md`, `.fr.md` |
+| ZEB-OPS-TM-006 | Zebron staff training: Configure the platform from start to finish | 0.2 | Draft (awaiting owner approval) | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-006-configure-the-platform.md`, `.fr.md` |
 
 ### Partnerships: agreement and outreach templates
 

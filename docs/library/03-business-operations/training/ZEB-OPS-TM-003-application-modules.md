@@ -842,4 +842,4 @@ scanning for equipment", "Giving equipment to people and getting it back".
 | 1.1 | 2026-12-23 | Zebron platform team (written with Claude) | Zebron POS: not to be offered to customers yet (decision of the Zebron owner) |
 | 1.2 | 2026-12-23 | Zebron platform team (written with Claude) | Module 17: Assets & Inventory (staging only) |
 | 1.3 | 2026-12-23 | Zebron platform team (written with Claude) | Module 6: course reviews (staging only) |
-| 1.4 | 2026-12-23 | Zebron platform team (written with Claude) | Module 15: maintenance mode and the switches close pages to visitors (staging only) |
+| 1.4 | 2026-12-23 | Zebron platform team (written with Claude) | Module 15: maintenance mode and the switches close pages to visitors |
