@@ -3,7 +3,7 @@ id: ZEB-INV-ARC-001
 title: "Zebron Assets & Inventory (design)"
 application: Zebron Assets & Inventory
 type: Architecture
-version: 0.10
+version: 0.11
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -20,8 +20,8 @@ language: en
 **Draft for the owner's approval.** Phase 1 is on zebron.org since
 23 December 2026 (ZEB-PLT-RN-095), phase 2 since ZEB-PLT-RN-096, switched on
 per organization. Phase 1b is there since ZEB-PLT-RN-097.
-Phases 3 and 4 are not built. Where the built phases differ from the text
-below, sections 15.4, 15.5 and 15.6 are right.
+Phase 3 is built and on staging only. Phase 4 is not built. Where the built
+phases differ from the text below, sections 15.4 to 15.7 are right.
 
 This document turns the ideas and the screen mockup the owner approved on
 22 December 2026, and the owner's additions of the same day, into a
@@ -1322,6 +1322,52 @@ database, and wait until it is ready; 2. functions `inventoryAction`,
 `listAllSupportTickets`; 3. the platform's web application. The pages now on
 production keep working after steps 1 and 2. No data migration.
 
+### 15.7 Phase 3 as built (23 December 2026, on staging only)
+
+| Subject | As built |
+| --- | --- |
+| Pages | **Requests** (everyone), **Purchase orders** and **Suppliers** (managers and above), **Rules → Approvals** (administrators). **Low** items on Stock have **Request these** |
+| Rules (replaces 10.6 for type and department) | By amount only: each rule says "from this amount", so there can be no gap and no overlap. At most 10 rules of 3 steps. A step is a role, or chosen people (any one, or all). Conditions by type or department are not built |
+| Default | Below 100,000 FCFA a manager; from 100,000 an administrator; from 1,000,000 an administrator, then an owner. In another currency 150 and 1,500: to be checked by the organization |
+| Who may approve | A higher role may take a lower step. Nobody approves their own request, whatever their role. One person approves one step only, except an owner. Personal limits (amount, locations) apply to managers and administrators; owners have none |
+| Nobody left to approve | The request is refused when it is sent (`ZINV-REQ-003`), not left waiting. So **an owner who works alone cannot buy through requests**; **Receive stock** still works. See decision 18 |
+| Rule on the request | Copied when it is sent. Sent back and sent again: the present rules apply, and all steps start again |
+| Other currency | The organization's own rate chooses the rule; rate and result are stored on the request. No rate, no sending |
+| Members | Describe what they need in words, with a price. They see no catalogue, locations or suppliers. Staff also choose catalogue items and a location; only managers see suppliers and prices |
+| Numbers | `REQ-2026-0001` when first sent, `PO-2026-0001` when issued, `RC-2026-0001` per delivery. Drafts have none, so there are no gaps. Prefixes cannot be changed |
+| Orders | One draft per supplier. Quantities, prices and place can still be corrected, but the total cannot pass what was approved. **Issue** locks it. Cancelling an order gives its lines back to the request |
+| PDF | Made in the browser from the locked order each time, in French or English; not stored. Logo, colour and address from the organization's branding. No tax lines: the notes say whether prices include VAT |
+| Sending | By the organization's own people. Zebron sends nothing to suppliers |
+| Receiving | Managers and above, with a connection (what is typed stays on the device). Partial deliveries, several batches of a line, optional day of arrival and photo of the note. More than ordered needs a confirmation. At most 50 pieces of equipment in a delivery |
+| Equipment on receipt | One item, one tag and one history line per piece, in stock at the place of delivery, with its order, supplier, price and serial number. Extra fields an item type requires do not block the delivery; they are filled in later |
+| Described lines | Can be linked to a catalogue item on the draft order, or registered as equipment of a type on receipt; otherwise only noted |
+| Supplier history | Counters on the supplier, written when an order is finished: orders, on time, days, not in full. No query over old orders |
+| Prices | `suppliers/{id}/prices/{itemId}`, updated by each issued order, or by hand |
+| Notifications | In Zebron only: to those who can approve the step, and to the requester. No email |
+| Function | `inventoryAction` with more operations; no new function. Files `purchase-core.ts` (pure) and `inventory-purchasing.ts` |
+| Data | `requests`, `purchaseOrders`, `receipts`, `suppliers` with `prices`, `settings/approvals`, counters `REQ_YYYY`, `PO_YYYY`, `RC_YYYY`; on `cis`: `poId`, `poNumber`, `supplierId`; on `items`: `usualSupplierId` |
+| Rules and indexes | `zebron-pos` database only: a person reads their own requests; the rest, and `settings/approvals`, managers and above. Four indexes. Nothing changed in the main database or in Storage |
+| Not built | Automatic ordering, reminders, supplier invoices, messages to suppliers |
+
+**To add to the deletion and export of an organization's inventory (not built):**
+the collections and counters above.
+
+**Release order for production** (each step on the owner's words):
+
+1. Rules and indexes of the `zebron-pos` database, from the zebron-pos
+   repository (`firebase deploy --only firestore:zebron-pos --project production`).
+   Wait until the four new indexes are ready. Answer **No** if asked to delete
+   indexes.
+2. Function `inventoryAction` (`FUNCTIONS_DISCOVERY_TIMEOUT=60`).
+3. On `master`, take the words "being tested" out of the articles, manuals and
+   training guides and write the release note; then the platform's web
+   application (branch `production`).
+4. **Admin → Knowledge Center → Import guide → Import**.
+
+The pages now on production keep working after steps 1 and 2. The POS website
+does not change. No data migration: the default approval rules apply until an
+administrator saves others.
+
 ## 16. Decisions for the owner
 
 1. **Stock ledger shared with POS.** A: one ledger in the business data home
@@ -1383,6 +1429,10 @@ production keep working after steps 1 and 2. No data migration.
     the organization's name and a message form.
 17. **Service desk (phase 5).** **Recommendation: decide later**, after
     phases 1b and 3 are in use; priced as part of the paid application.
+18. **An owner who works alone.** Nobody approves their own request, so an
+    organization with one owner and no manager cannot use requests and orders.
+    **Recommendation: keep the rule** and let such an organization use
+    **Receive stock**; revisit if customers ask.
 
 ## 17. Risks
 
@@ -1419,9 +1469,10 @@ with phase 1). Messages people can meet show the ID.
 | `STK` | Stock and movements | `-001` item not stocked at this location; `-002` transfer already received |
 | `CNT` | Counts and verification | `-001` count closed while you were counting; `-002` lines not yet sent (offline) |
 | `RFD` | Refunds at the till | `-001` more than can still be refunded; `-004` the sale is not on the server yet |
-| `REQ` | Requests and approvals | `-001` you cannot approve your own request; `-002` above your approval limit; `-003` no one can approve this amount |
-| `PO` | Purchase orders | `-001` PO already issued; `-002` PDF could not be made |
-| `RCV` | Receiving | `-001` more received than ordered (confirm) |
+| `REQ` | Requests and approvals | `-001` you cannot approve your own request; `-002` above your approval limit; `-003` no one can approve this amount; up to `-011` in the catalogue |
+| `PO` | Purchase orders | `-001` the order has changed; `-002` PDF could not be made; `-004` above the approved amount |
+| `RCV` | Receiving | `-001` more received than ordered (confirm); `-003` serial numbers |
+| `SUP` | Suppliers | `-001` something wrong in the form; `-002` name already used |
 | `AUT` | Automation | `-001` rule refused (action not allowed); `-002` daily limit reached, rules paused |
 | `SYNC` | Offline sending | `-001` could not send saved lines; they stay on this phone |
 | `ACC` | Access | `-001` Assets & Inventory is not switched on for this organization |
@@ -1457,3 +1508,4 @@ with phase 1). Messages people can meet show the ID.
 | 0.8 | 2026-12-23 | Zebron platform team (written with Claude) | Phase 2 released (ZEB-PLT-RN-096); stock stays when only the POS data is deleted |
 | 0.9 | 2026-12-23 | Zebron platform team (written with Claude) | Phase 1b built, on staging only: section 15.6 records where it differs from sections 5.6, 5.7, 5.10, 7.4 and 9; error IDs ZINV-TKT-003 and -004 |
 | 0.10 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-097 released is no longer marked as being tested. Owner approval needed |
+| 0.11 | 2026-12-23 | Zebron platform team (written with Claude) | Phase 3 built, on staging only: section 15.7 records where it differs from sections 5.3 and 10.6, and the release order; error area `SUP`; decision 18 |

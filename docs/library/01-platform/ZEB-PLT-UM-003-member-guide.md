@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.70
+version: 1.71
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -162,6 +162,10 @@ card to open it.
   Press **Confirm receipt** for each item; you can add a photo of its condition.
   You get a notification when something is given to you. **Report a problem**
   sends your organization's managers a support ticket about that item.
+- **Requests** (same page; being tested, not on zebron.org yet): **New request**
+  asks your organization to buy something. Write what, how many, the price or your
+  best estimate, and why, then **Send for approval**. A notification tells you the
+  decision.
 - **Save** a job (signed in); saved jobs are on **My jobs** (`/jobs/my`).
 - **Job alerts**: on My jobs, **New alert** → keywords, state, arrangement, type
   → **Create alert**. Up to 5 alerts, emailed once a day.
@@ -717,3 +721,4 @@ ticket at `/support`.
 | 1.68 | 2026-12-23 | Zebron platform team (written with Claude) | §8: course reviews and private feedback. Owner approval needed |
 | 1.69 | 2026-12-23 | Zebron platform team (written with Claude) | §7 and §13: report a problem with your equipment (staging only). Owner approval needed |
 | 1.70 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-097 released is no longer marked as being tested. Owner approval needed |
+| 1.71 | 2026-12-23 | Zebron platform team (written with Claude) | §7: ask your organization to buy something (staging only). Owner approval needed |

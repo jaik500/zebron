@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.9
+version: 1.10
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -815,8 +815,9 @@ outcomes and speed", "How Zebron counts visits (privacy)".
 **Goal:** show an organization how to know what it owns, who has it, and how to
 get it back.
 
-> **On zebron.org** for organizations Zebron switches it on for. Do not promise
-> purchase orders (not built). Practise on staging.
+> **On zebron.org** for organizations Zebron switches it on for, except the fourth
+> part (buying), which is on **staging only**: do not promise it yet. Practise on
+> staging.
 
 **Demonstrate** (Douala Supermarket → **Assets and inventory**)
 
@@ -942,6 +943,69 @@ stops. About 30 minutes. You need a member, a manager, and three linked items.
 3. They open only tickets they sent; the conversation is for its sender and managers.
 4. No. Only the usual ticket emails are sent.
 
+### Fourth part: buying (staging only)
+
+**Goal:** follow a purchase from the request to the tag on the new laptop. One
+process, about 45 minutes. You need four accounts: a member, a manager, an
+administrator and an owner.
+
+**Demonstrate** (Douala Supermarket, on staging)
+
+1. As administrator: **Rules → Approvals**. Read the three amounts aloud. Set a
+   **Personal limit** of 50,000 for the manager.
+2. **Suppliers → New supplier**, twice. Fill in **Usual days to deliver**.
+3. As member: **Requests → New request**. A desk lamp in words, price 15,000.
+   **Send for approval**.
+4. As manager: **Waiting for me**, open it, **Send back** with a note. As member:
+   **Change and send**. As manager: **Approve**.
+5. As manager: a request for 2 laptops (from the catalogue, 300,000 each) and 5
+   cartons of water. The manager cannot approve it: it is their own, and above
+   100,000 it needs an administrator.
+6. As administrator: **Approve and create PO**. Laptops from one supplier, water
+   from the other: two draft orders.
+7. Open a draft: change a price, add "prices include VAT", **Issue the order**,
+   download **PDF Français** and **PDF English**.
+8. **Receive a delivery**: 1 of 2 laptops, with its serial number. **Print tags
+   for this delivery**. The order shows **Partly received**.
+9. Receive the water in two batches with two dates (**Another batch**). Look at
+   the stock.
+10. Receive the second laptop. Open the supplier: **On time**, **Days from order
+    to delivery**.
+
+**Exercise (staging)**
+
+1. Send a request of exactly 100,000 FCFA, then one of 99,999. Who may approve
+   each? Look under **Approval**.
+2. Issue an order, then **Cancel the order**. Order its lines again from the
+   request.
+3. Type 12 where 10 were ordered. Note the error ID (ZINV-RCV-001) and what you
+   can press.
+4. On **Stock**, open **Low or none left** and press **Request these**.
+
+**Check**
+
+1. "I am the owner, why can I not approve my own request?"
+2. "I issued the order. When does the supplier get it?"
+3. The supplier raised the price after the approval. What now?
+4. Half the goods will never come. What does the manager press?
+5. "The PDF shows no VAT."
+
+**Answers**
+
+1. Nobody approves their own request. Another person with the right role does it.
+   An owner who works alone uses **Stock → Receive stock**.
+2. Never from Zebron. They download the PDF and send it themselves.
+3. If the total passes the approved amount, a new request (ZINV-PO-004). If other
+   lines went down, the order can still be issued.
+4. **The rest will not come**, with the reason.
+5. Correct. Zebron does not calculate it. Write in the conditions whether the
+   prices include VAT.
+
+Articles for this part: "Purchase requests: asking, approving and following", "Purchase
+orders, deliveries and suppliers", "Training: ask for something to be bought",
+"Training: approve, order and receive (managers)", "Training: set who approves which
+amount (administrators)", "Training: a purchase from the request to the shelf".
+
 Articles for customers: "The map, and what is affected when something stops",
 "Report a problem with equipment, and repair it from the ticket", "Training: report a
 broken laptop or phone", "Training: read the map of your equipment (staff)", "Training:
@@ -974,3 +1038,4 @@ scanning for equipment", "Giving equipment to people and getting it back".
 | 1.7 | 2026-12-23 | Zebron platform team (written with Claude) | Module 13 refunds and Module 17 second part are on zebron.org. Owner approval needed |
 | 1.8 | 2026-12-23 | Zebron platform team (written with Claude) | Module 17, third part (map, what is affected, tickets): staging only. Owner approval needed |
 | 1.9 | 2026-12-23 | Zebron platform team (written with Claude) | Module 13: accounts for cashiers. Module 6 course reviews and Module 17 third part are on zebron.org. Owner approval needed |
+| 1.10 | 2026-12-23 | Zebron platform team (written with Claude) | Module 17, fourth part (requests, approvals, orders, deliveries, suppliers): staging only. Owner approval needed |

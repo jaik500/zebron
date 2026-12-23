@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.20
+version: 1.21
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -553,6 +553,9 @@ reason on that page; contact Zebron.
   Assets & Inventory, a request can name the equipment it is about: you see what
   else is affected and can send the item to repair from the ticket
   (manual ZEB-INV-UM-001, chapter 12).
+- **Purchase requests** (Assets & Inventory; being tested, not on zebron.org yet):
+  members ask, you approve and order. Set who approves which amount under
+  **Assets and inventory → Rules → Approvals** (chapter 13 of the same manual).
 - The Knowledge Center has an article for each subject in this manual.
 
 ## 18. Related documents
@@ -588,3 +591,4 @@ reason on that page; contact Zebron.
 | 1.18 | 2026-12-23 | Zebron platform team (written with Claude) | §17: equipment on support tickets (Assets & Inventory, staging only). Owner approval needed |
 | 1.19 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-097 released is no longer marked as being tested. Owner approval needed |
 | 1.20 | 2026-12-23 | Zebron platform team (written with Claude) | §5: **Learn more** on the application cards; **Workspace** menu; Organization Setup and Configuration above the Audit Log. Owner approval needed |
+| 1.21 | 2026-12-23 | Zebron platform team (written with Claude) | §17: purchase requests and approvals (Assets & Inventory, staging only). Owner approval needed |

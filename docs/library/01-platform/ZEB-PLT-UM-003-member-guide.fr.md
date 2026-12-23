@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.70
+version: 1.71
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -179,6 +179,10 @@ la **flèche** d’une carte pour l’ouvrir.
   prévient quand on vous remet quelque chose. **Signaler un problème** envoie aux
   gestionnaires de votre organisation une demande d’assistance sur cet élément,
   à suivre dans **Mes demandes**.
+- **Demandes** (même page ; en cours d’essai, pas encore sur zebron.org) : **Nouvelle
+  demande** demande un achat à votre organisation. Écrivez quoi, combien, le prix ou
+  votre meilleure estimation, et pourquoi, puis **Envoyer pour validation**. Une
+  notification vous donne la décision.
 - **Save** enregistre une offre (connecté) ; vos offres sont dans **My jobs**
   (`/jobs/my`).
 - **Alertes** : dans My jobs, **New alert** → mots-clés, région, mode, type →
@@ -795,3 +799,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.68 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : avis sur les cours et retours privés. Approbation du propriétaire nécessaire |
 | 1.69 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : signaler un problème avec votre équipement (staging seulement). Approbation du propriétaire nécessaire |
 | 1.70 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Les éléments publiés avec ZEB-PLT-RN-097 ne sont plus marqués « en cours d'essai ». Approbation du propriétaire nécessaire |
+| 1.71 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : demander un achat à votre organisation (staging seulement). Approbation du propriétaire nécessaire |

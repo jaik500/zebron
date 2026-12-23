@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Formation des employés Zebron : Parcours assistance technique"
 application: Business operations
 type: Training workbook
-version: 1.8
+version: 1.9
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -340,6 +340,20 @@ inventaire (les remboursements aussi avec Zebron POS seul) :
 | Je ne vois pas les personnes sur la carte | Seuls les gestionnaires et au-dessus les voient |
 | Impossible de lier un onzième élément (ZINV-TKT-002) | 10 au plus par demande. Ouvrez une deuxième demande |
 | Une demande nous arrive avec un équipement | Vous ne voyez que les noms. Demandez le reste au gestionnaire de l’organisation ; ne demandez jamais l’accès à son registre |
+
+**Demandes d’achat, bons de commande et livraisons** (staging seulement pour l’instant) :
+
+| Question | Réponse |
+| --- | --- |
+| Ma demande ne part pas (ZINV-REQ-003) | Personne d’autre ne peut approuver ce montant. Un administrateur change **Règles → Approbations**, ou donne le rôle à quelqu’un. Un propriétaire seul utilise **Stock → Réceptionner du stock** |
+| Ma demande attend depuis des jours | Ouvrez-la : **Approbation** dit qui elle attend. Zebron envoie une notification et pas de rappel ; demandez à cette personne |
+| Je suis gestionnaire et je ne peux pas approuver (ZINV-REQ-001, -002, -006, -008) | C’est sa propre demande, au-dessus de sa limite, pour un rôle plus élevé, ou pour un autre lieu. Le message le dit |
+| Le fournisseur n’a pas reçu le bon | Zebron ne l’envoie pas. Téléchargez le PDF et envoyez-le |
+| Modifier un bon émis | Impossible. **Annuler le bon de commande** si rien n’est arrivé, puis commander de nouveau depuis la demande |
+| Le total du bon est refusé (ZINV-PO-004) | Il dépasse ce qui a été approuvé. Baissez-le ou faites une nouvelle demande |
+| Pas de TVA sur le PDF | Zebron ne la calcule pas. Écrivez-la dans les conditions |
+| Une mauvaise quantité a été reçue | Une livraison ne se modifie jamais. **Corriger le stock** |
+| La livraison est enregistrée deux fois | À transmettre en urgence avec les numéros des livraisons (RC-…) et du bon |
 
 ## 12. Mises en situation
 
@@ -850,3 +864,4 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | 1.6 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Le stock, les comptages et les remboursements sont sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.7 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Questions sur la carte et les demandes sur les équipements (staging seulement). Approbation du propriétaire nécessaire |
 | 1.8 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Les éléments publiés avec ZEB-PLT-RN-097 ne sont plus marqués « en cours d'essai ». Approbation du propriétaire nécessaire |
+| 1.9 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Questions sur les demandes d’achat, bons de commande et livraisons (staging seulement). Approbation du propriétaire nécessaire |
