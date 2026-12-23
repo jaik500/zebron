@@ -3,7 +3,7 @@ id: ZEB-PLT-ARC-005
 title: "Platform: Access switches and delegation (design)"
 application: Platform
 type: Architecture
-version: 1.1
+version: 1.2
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -17,7 +17,9 @@ language: en
 
 # Access switches and delegation: design
 
-**Draft for the owner's approval.** This document answers the owner's request
+**Application access (section 4.1, decision 5) is approved** by the Zebron owner
+(23 December 2026, "Approve it"); it is built after phase 3 of Assets & Inventory.
+**The rest is a draft for the owner's approval** (decisions 1 to 4). This document answers the owner's request
 of 22 December 2026: let administrators easily delegate tasks and roles to
 others with simple configuration, and let them narrow what a role (for
 example managers) may do, for a while, per module or application, "without
@@ -278,7 +280,8 @@ relies on a switch that isn't enforced yet.
    member.
 5. Application access (section 4.1): approve the four levels, chosen as the
    lowest role for each application, starting with Assets & Inventory and Zebron
-   POS. **Recommendation: yes**, built first, before the other switches.
+   POS. **Decided (23 December 2026): approved**, built first, before the other
+   switches, after phase 3 of Assets & Inventory.
 
 ## 13. What is built
 
@@ -294,3 +297,4 @@ organization applications (`organizations/{id}/applications/{appId}`).
 | --- | --- | --- | --- |
 | 1.0 | 2026-12-22 | Zebron platform team (written with Claude) | First draft, from the owner's request for simple delegation and access switches |
 | 1.1 | 2026-12-23 | Zebron platform team (written with Claude) | §4.1 and decision 5: see, open, edit and delete for each application, by lowest role, from the owner's request; room left in the rules corrected |
+| 1.2 | 2026-12-23 | Zebron owner (written with Claude) | Decision 5 approved ("Approve it"): application access by lowest role. Decisions 1 to 4 stay open |
