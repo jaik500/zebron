@@ -13,6 +13,7 @@ import {DocumentSnapshot, FieldValue, Timestamp, Transaction} from "firebase-adm
 import {Context, ID, audit, id, need, notFound, settingsOf, storeOf} from "./inventory-context";
 import {Data, InventoryError, RANK, cleanNote, cleanTag, cleanText, validTag} from "./inventory-core";
 import {addMonths} from "./care-core";
+import {fire} from "./inventory-automation";
 import {Home, Writes, millis, today} from "./inventory-store";
 import {StockBook, movementRef, productRef} from "./inventory-stock";
 import {COUNT_TYPES, CountDifference, CountPage, ExpectedAsset, Happened, countDifferences, happenedAt, mergeCount, round3, verifyResult} from "./stock-core";
@@ -226,6 +227,7 @@ async function submitCount(context: Context, data: Data): Promise<Data> {
   });
   const summary = count.get("type") === "verify" ? await finishVerification(context, count) : await saveResult(home, countId, await reckon(home, countId));
   await count.ref.update({summary, updatedAt: FieldValue.serverTimestamp()});
+  await fire(context, {when: "count_submitted", id: countId, key: `${countId}_${Date.now()}`, name: String(count.get("number")), detail: String(count.get("storeName") ?? ""), path: `counts/${countId}`, fields: {storeId: String(count.get("storeId") ?? "")}});
   return {summary: context.rank >= RANK.manager ? summary : null};
 }
 

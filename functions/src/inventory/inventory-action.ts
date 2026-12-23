@@ -35,6 +35,11 @@ import {addMonths, planService} from "./care-core";
 import {COUNT_ACTIONS} from "./inventory-counts";
 import {DAILY_ACTIONS} from "./inventory-daily";
 import {NewCi, addItems, ciRef, needsPlace, newCi, typeOf} from "./inventory-items";
+import {AUTOMATION_ACTIONS, fire, itemEvent} from "./inventory-automation";
+import {BASELINE_ACTIONS} from "./inventory-baselines";
+import {FOUND_ACTIONS} from "./found-item";
+import {INVOICE_ACTIONS} from "./inventory-invoices";
+import {relationshipTypes} from "./inventory-graph";
 import {keepPhoto, withPhoto} from "./inventory-photos";
 import {PURCHASE_ACTIONS} from "./inventory-purchasing";
 import {POS_ACTIONS, STOCK_ACTIONS} from "./inventory-stock";
@@ -53,11 +58,6 @@ const layoutOf = (value: unknown): string => LAYOUTS.find((layout) => layout ===
 const relRef = (home: Home, relId: string) => home.tenant.collection("relationships").doc(relId);
 
 // ------------------------------------------------------------ what the actions read
-
-async function relationshipTypes(home: Home): Promise<RelationshipType[]> {
-  const saved = (await home.tenant.collection("settings").doc("relationshipTypes").get()).get("types");
-  return Array.isArray(saved) ? saved as RelationshipType[] : DEFAULT_RELATIONSHIP_TYPES;
-}
 
 const impactOf = (types: RelationshipType[], typeId: unknown) => types.find((type) => type.id === typeId)?.impact ?? "none";
 /** Assignment and place never change their impact, so their actions need no settings read. */
@@ -137,6 +137,16 @@ function namedList(value: unknown): {id: string; name: string}[] {
   return (Array.isArray(value) ? value as Data[] : []).slice(0, 50)
     .map((item) => ({id: typeof item?.id === "string" && ID.test(item.id) ? item.id : newId(), name: cleanText(item?.name, 80)}))
     .filter((item) => item.name);
+}
+
+/** The public page for people who found an item: only the owner switches it on or off. */
+async function saveFoundPage(context: Context, data: Data): Promise<Data> {
+  need(context, RANK.owner);
+  const on = data.on === true;
+  await settingsOf(context.home);
+  await context.home.tenant.collection("settings").doc("inventory").update({foundPage: on, updatedAt: FieldValue.serverTimestamp()});
+  await audit(context, "updated", "settings", "found", "Found this item?", `Public page “Found this item?” switched ${on ? "on" : "off"}`, true);
+  return {ok: true};
 }
 
 async function saveSettings(context: Context, data: Data): Promise<Data> {
@@ -274,13 +284,23 @@ async function createCi(context: Context, data: Data): Promise<Data> {
   const store = input.storeId && needsPlace(type.class) ? await storeOf(context.home, input.storeId) : null;
   const serials = type.class === "equipment" && Array.isArray(data.serials) ? data.serials.map((serial) => cleanText(serial, 80)) : [];
   if (serials.length > MAX_SERIALS) throw new InventoryError("ZINV-AST-003", "Add at most {max} at a time.", "invalid-argument", {max: MAX_SERIALS});
+  const owner = await ownerOf(context, type.class, input.ownerId, null);
   const currency = String(settings.currency ?? "XAF");
   const items = serials.length > 1 ?
     serials.map((serial, index) => newCi(`${baseId}-${index + 1}`, type, {...input, serial, tag: ""}, currency, store)) :
     [newCi(baseId, type, serials.length ? {...input, serial: serials[0]} : input, currency, store)];
+  if (owner) for (const item of items) item.fields.owner = owner;
   const {added, taken} = await addItems(context, String(settings.tagPrefix), items, "created");
   if (taken.length) throw new InventoryError("ZINV-TAG-001", "The tag {tag} is already used in this organization. Tags are never reused.", "already-exists", {tag: taken[0].tag});
   return {items: added};
+}
+
+/** The person responsible for a service, licence, contract…: told when something it needs stops. Equipment has a holder instead. */
+async function ownerOf(context: Context, ciClass: string, employeeId: unknown, before: Data | null | undefined): Promise<Data | null> {
+  if (ciClass === "equipment" || typeof employeeId !== "string" || !employeeId) return null;
+  if (before?.employeeId === employeeId) return before;
+  const person = await targetEnd(context.home, {kind: "person", id: employeeId});
+  return {employeeId: person.id, name: person.name, userId: person.userId};
 }
 
 async function updateCi(context: Context, data: Data): Promise<Data> {
@@ -291,6 +311,8 @@ async function updateCi(context: Context, data: Data): Promise<Data> {
   if (!before) throw notFound();
   const type = await typeOf(home, before.typeId);
   const fields = planService(checkCi(data.ci, type, String(before.currency ?? "XAF")), String(before.lastServiceAt ?? "") || today(), today());
+  // Browsers from before this field existed do not send it: the person stays.
+  if ("ownerId" in ((data.ci ?? {}) as Data)) fields.owner = await ownerOf(context, type.class, (data.ci as Data).ownerId, before.owner as Data | null);
   const changed = Object.keys(fields).filter((key) => key !== "sortName" && JSON.stringify(fields[key] ?? null) !== JSON.stringify(before[key] ?? null));
   if (!changed.length) return {ok: true};
   await home.db.runTransaction(async (transaction) => {
@@ -452,7 +474,7 @@ async function move(context: Context, data: Data): Promise<Data> {
       ...(repair?.ticketId ? {ticketId: repair.ticketId, ticketNo: repair.ticketNo} : {}),
     }, eventId);
     writes.flush(transaction);
-    return {status, name: ciName(ci)};
+    return {status, name: ciName(ci), ci};
   }));
 
   if (["retire", "dispose", "lose", "find"].includes(kind)) {
@@ -467,6 +489,9 @@ async function move(context: Context, data: Data): Promise<Data> {
       link: `/partner/org/${home.organizationId}/inventory/mine`,
     });
   }
+  await fire(context,
+    ...(result.status !== result.ci.status ? [itemEvent("status", ciId, {...result.ci, status: result.status}, eventId, {}, note)] : []),
+    ...(kind === "assign" ? [itemEvent("assigned", ciId, {...result.ci, status: result.status}, eventId, {}, target?.name ?? "")] : []));
   return {status: result.status};
 }
 
@@ -498,7 +523,7 @@ async function setStatus(context: Context, data: Data): Promise<Data> {
   const {home, caller} = context;
   const ref = ciRef(home, id(data.ciId));
   const status = String(data.status ?? "");
-  const name = await home.db.runTransaction(async (transaction) => {
+  const before = await home.db.runTransaction(async (transaction) => {
     const writes = new Writes(home, caller);
     const ci = (await transaction.get(ref)).data();
     if (!ci) throw notFound();
@@ -506,9 +531,11 @@ async function setStatus(context: Context, data: Data): Promise<Data> {
     writes.patch(ref, {status, updatedAt: FieldValue.serverTimestamp()});
     writes.event(ref.id, "status", {from: ci.status, to: status, note: cleanNote(data.note), ...warned(data, ci)});
     writes.flush(transaction);
-    return ciName(ci);
+    return ci;
   });
+  const name = ciName(before);
   if (FINAL_STATUSES.includes(status)) await audit(context, status, "item", ref.id, name, `${name}: ${status}`, true);
+  await fire(context, itemEvent("status", ref.id, {...before, status}, newId(), {}, cleanNote(data.note)));
   return {ok: true};
 }
 
@@ -593,6 +620,7 @@ async function link(context: Context, data: Data): Promise<Data> {
     writes.link(plan, existing, type?.impact ?? "none", {note: cleanNote(data.note, 300), startDate: cleanDate(data.startDate, "Starts"), loop: Boolean(loop)});
     writes.flush(transaction);
   });
+  await fire(context, {...itemEvent("link_added", own.id, ownData, newId(), {relType: typeId}, other.name)});
   return {relId: plan.id};
 }
 
@@ -602,7 +630,7 @@ async function changeLink(context: Context, data: Data, action: "unlink" | "note
   const relId = typeof data.relId === "string" && /^[A-Za-z0-9_~-]{5,400}$/.test(data.relId) ? data.relId : "";
   if (!relId) throw notFound();
   const types = action === "unlink" ? await relationshipTypes(home) : [];
-  await home.db.runTransaction(async (transaction) => {
+  const link = await home.db.runTransaction(async (transaction) => {
     const writes = new Writes(home, caller);
     const existing = (await transaction.get(relRef(home, relId))).data();
     if (!existing) throw notFound();
@@ -621,7 +649,12 @@ async function changeLink(context: Context, data: Data, action: "unlink" | "note
       }
     }
     writes.flush(transaction);
+    return existing;
   });
+  if (action === "unlink" && String(link.fromKey).startsWith("ci_")) {
+    const from = link.from as Data;
+    await fire(context, {when: "link_ended", id: String(from.id), key: `${newId()}`, name: String(from.name), detail: String((link.to as Data)?.name ?? ""), path: `item/${from.id}`, fields: {class: String(from.class), relType: String(link.type)}});
+  }
   return {ok: true};
 }
 
@@ -689,11 +722,12 @@ async function tickets(context: Context, data: Data): Promise<Data> {
 // ------------------------------------------------------------ the callable
 
 const ACTIONS: Record<string, (context: Context, data: Data) => Promise<Data>> = {
-  setup, saveSettings, saveType, saveRelationshipTypes, saveLocation, saveItem, createCi, updateCi, importCis,
+  setup, saveSettings, saveFoundPage, saveType, saveRelationshipTypes, saveLocation, saveItem, createCi, updateCi, importCis,
   move, relocate, setStatus, confirm, link, print, people, tickets,
   unlink: (context, data) => changeLink(context, data, "unlink"),
   linkNote: (context, data) => changeLink(context, data, "note"),
-  ...STOCK_ACTIONS, ...COUNT_ACTIONS, ...DAILY_ACTIONS, ...PURCHASE_ACTIONS,
+  ...STOCK_ACTIONS, ...COUNT_ACTIONS, ...DAILY_ACTIONS, ...PURCHASE_ACTIONS, ...INVOICE_ACTIONS,
+  ...AUTOMATION_ACTIONS, ...BASELINE_ACTIONS, ...FOUND_ACTIONS,
 };
 
 export async function runInventoryAction(request: CallableRequest<unknown>): Promise<Data> {

@@ -11,6 +11,9 @@ import { deleteApp, getApps } from "../../functions/node_modules/firebase-admin/
 import { Timestamp, getFirestore } from "../../functions/node_modules/firebase-admin/lib/firestore";
 import { accessOf } from "../../functions/src/application-access-core";
 import { inventoryAction } from "../../functions/src/inventory/inventory-action";
+import { reportFoundItem } from "../../functions/src/inventory/found-item";
+import { forgetRules, runRules } from "../../functions/src/inventory/inventory-automation";
+import { forgetEmployee } from "../../functions/src/inventory/inventory-employees";
 import { morning } from "../../functions/src/inventory/inventory-daily";
 import { inventoryHome } from "../../functions/src/inventory/inventory-store";
 import { syncPosTenant } from "../../functions/src/pos-tenants";
@@ -47,6 +50,7 @@ describe("phase 4", () => {
   });
 
   beforeEach(async () => {
+    forgetRules();
     const db = getFirestore();
     for (const database of [db, pos()]) await Promise.all((await database.listCollections()).map((collection) => database.recursiveDelete(collection)));
     await Promise.all([
@@ -154,6 +158,109 @@ describe("phase 4", () => {
       expect(await read("stores/shop")).toMatchObject({ lastVerifiedAt: day(), nextVerifyAt: first });
       await call("admin", "saveLocation", { storeId: "shop", name: "Akwa shop", kind: "store", verifyEveryMonths: null });
       expect(await read("stores/shop")).toMatchObject({ verifyEveryMonths: null, nextVerifyAt: "" });
+    });
+  });
+
+  describe("automatic rules", () => {
+    const link = (ciId: string, typeId: string, toCi: string) => call("manager", "link", { ciId, typeId, target: { kind: "ci", id: toCi } });
+    const rule = (when: string, then: object[], conditions: object[] = []) => ({ id: "", name: "", active: true, when, if: conditions, then });
+    const save = (rules: object[], uid = "admin") => call(uid, "saveAutomation", { rules });
+
+
+
+    it("tells the person responsible for a service when what it needs goes to repair", async () => {
+      await getFirestore().doc(`organizations/${ORG}/employees/e1`).set({ name: "Awa", userId: "staff" });
+      const [server, mail] = await Promise.all([add("server", {}), add("mail", { typeId: "service", storeId: "", ownerId: "e1" })]);
+      expect((await read(`cis/${mail}`)).owner).toEqual({ employeeId: "e1", name: "Awa", userId: "staff" });
+      await link(mail, "runs_on", server);
+      await call("manager", "move", { ciId: server, move: "repair_out", note: "No power" });
+      expect(await bell("staff")).toMatchObject([{ link: `/partner/org/${ORG}/inventory/item/${server}?tab=map` }]);
+      expect((await read("daily/automation"))).toMatchObject({ runs: 1, last: [{ when: "status", result: "done" }] });
+      // Other changes keep the person; an employee who is deleted is forgotten.
+      await call("manager", "updateCi", { ciId: mail, ci: { name: "Mail 2" } });
+      expect((await read(`cis/${mail}`)).owner.name).toBe("Awa");
+      await forgetEmployee(ORG, "e1");
+      expect((await read(`cis/${mail}`)).owner).toBeNull();
+    });
+
+    it("saves only rules that make sense, and administrators only", async () => {
+      expect(await refusal(save([], "manager"))).toBe("ZINV-ACC-003");
+      expect(await refusal(save([rule("status", [])]))).toBe("ZINV-AUT-001");
+      expect(await refusal(save([rule("status", [{ action: "draft_request" }])]))).toBe("ZINV-AUT-001");
+      expect(await refusal(save([rule("batch", [{ action: "notify", roles: ["owner"] }], [{ field: "status", op: "is", value: "down" }])]))).toBe("ZINV-AUT-001");
+      expect((await call("admin", "automation")).rules).toHaveLength(2);
+      const { rules } = await save([rule("request_submitted", [{ action: "notify", roles: ["owner"], message: "Look" }], [{ field: "value", op: "above", value: 1000 }])]);
+      expect(rules[0].by.uid).toBe("admin");
+      // Reminders keep their switches beside the rules.
+      expect((await save([{ ...rules[0] }], "owner")).rules[0].by.uid).toBe("admin");
+    });
+
+    it("prepares a purchase request for what is low, once", async () => {
+      await save([rule("low", [{ action: "draft_request" }])], "admin");
+      await tenant().collection("items").doc("rice").set({ kind: "stock", name: "Rice", sortName: "rice", unit: "unit", costPrice: 500, perPurchaseUnit: 10, purchaseUnit: "carton", stocked: {}, active: true });
+      await tenant().collection("items").doc("tea").set({ kind: "stock", name: "Tea", sortName: "tea", unit: "unit", stocked: {}, active: true });
+      const products = tenant().collection("stores").doc("shop").collection("products");
+      await products.doc("p1").set({ name: "Rice", itemId: "rice", stock: 2, lowStock: 10, unit: "unit", active: true, available: true });
+      await products.doc("p2").set({ name: "Tea", itemId: "tea", stock: 0, lowStock: 3, unit: "unit", active: true, available: true });
+      await call("manager", "refreshStock").catch(() => undefined);
+      await daily();
+      await daily();
+      const requests = (await tenant().collection("requests").get()).docs.map((item) => item.data());
+      expect(requests).toMatchObject([{ status: "draft", requesterUid: "admin", lines: [{ itemId: "rice", qty: 2, unitPrice: 5000 }] }]);
+      expect(requests[0].reason).toContain("Tea");
+      expect((await bell("admin")).some((item) => item.link?.includes("/requests/auto_"))).toBe(true);
+    });
+
+    it("stops at the daily limit and tells administrators once", async () => {
+      await tenant().collection("daily").doc("automation").set({ day: day(), runs: 499 });
+      const fire = (id: string) => inventoryHome(ORG).then((home) => runRules(home!, accessOf("assets-inventory", undefined), [{ when: "found", id, key: id, name: id, path: "found", fields: {} }]));
+      await save([rule("found", [{ action: "notify", roles: ["manager"] }])]);
+      expect([await fire("a"), await fire("b"), await fire("c")]).toEqual([1, 0, 0]);
+      expect((await bell("manager")).length).toBe(1);
+      expect((await bell("owner")).filter((item) => item.id.startsWith("inventory_rules_paused"))).toHaveLength(1);
+    });
+  });
+
+  describe("saved pictures", () => {
+    it("keeps what surrounds an item and shows what changed", async () => {
+      const [server, mail, pay] = await Promise.all([add("server", {}), add("mail", { typeId: "service", storeId: "" }), add("pay", { typeId: "service", storeId: "" })]);
+      await call("manager", "link", { ciId: mail, typeId: "runs_on", target: { kind: "ci", id: server } });
+      expect(await refusal(call("manager", "saveBaseline", { ciId: mail, name: "Before" }))).toBe("ZINV-ACC-003");
+      const { baselineId, items } = await call("admin", "saveBaseline", { ciId: mail, name: "Before" });
+      expect(items).toBe(3); // the shop the server stands in
+      await call("manager", "link", { ciId: pay, typeId: "depends_on", target: { kind: "ci", id: mail } });
+      await call("manager", "setStatus", { ciId: mail, status: "down" });
+      const result = await call("manager", "compareBaseline", { baselineId });
+      expect(result).toMatchObject({ added: [{ name: "pay" }], removed: [], changed: [{ before: "active", after: "down" }], linksAdded: [{ type: "depends_on" }], linksRemoved: [], capped: false });
+      await call("admin", "deleteBaseline", { baselineId });
+      expect(await refusal(call("manager", "compareBaseline", { baselineId }))).toBe("ZINV-BAS-001");
+    });
+  });
+
+  describe("found this item", () => {
+    const visit = (data: object) => (reportFoundItem as any).run({ data: { organizationId: ORG, ...data }, rawRequest: { headers: {}, ip: "1.2.3.4" } }) as Promise<Result>;
+    const letter = { send: true, tag: "ds-lap-0001", name: "Paul", contact: "699000000", message: "On a bench", elapsedMs: 20_000 };
+
+    it("is off until the owner switches it on, and never tells what a tag is", async () => {
+      expect(await visit({})).toEqual({ on: false });
+      expect(await visit(letter)).toEqual({ on: false });
+      expect(await refusal(call("admin", "saveFoundPage", { on: true }))).toBe("ZINV-ACC-003");
+      await call("owner", "saveFoundPage", { on: true });
+      expect(await visit({ tag: "NOTHING" })).toEqual({ on: true, name: "Zebron Douala", logoUrl: "" });
+      expect(await visit({ tag: "DS-LAP-0001" })).toEqual(await visit({ tag: "NOTHING" }));
+      expect(await refusal(visit({ ...letter, contact: "" }))).toBe("ZINV-FND-001");
+      expect(await visit({ ...letter, elapsedMs: 100 })).toEqual({ sent: true });
+      expect((await tenant().collection("foundReports").get()).size).toBe(0);
+
+      expect(await visit(letter)).toEqual({ sent: true });
+      const [report] = (await tenant().collection("foundReports").get()).docs;
+      expect(report.data()).toMatchObject({ tag: "DS-LAP-0001", status: "new", name: "Paul" });
+      expect((await bell("manager")).map((item) => item.link)).toEqual([`/partner/org/${ORG}/inventory/found`]);
+      expect(await refusal(call("staff", "handleFound", { reportId: report.id }))).toBe("ZINV-ACC-003");
+      await call("manager", "handleFound", { reportId: report.id, note: "Collected" });
+      expect((await report.ref.get()).data()).toMatchObject({ status: "done", handledByName: "manager" });
+      for (let index = 0; index < 4; index++) await visit(letter);
+      expect(await refusal(visit(letter))).toBe("ZINV-FND-002");
     });
   });
 });

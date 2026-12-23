@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
+import { ActivatedRoute } from '@angular/router';
 import { HotToastService } from '@ngxpert/hot-toast';
 
 import { I18nService } from '../../../core/i18n/i18n.service';
@@ -27,17 +28,18 @@ import {
 import { FIELD_STYLES } from '../inventory-ui';
 import { InventoryService } from '../inventory.service';
 import { LAYOUTS } from '../labels/label-drawing';
+import { AutomationRulesComponent } from '../care/automation-rules.component';
 import { ReminderSwitchesComponent } from '../care/reminder-switches.component';
 import { ApprovalRulesComponent } from '../purchasing/approval-rules.component';
 
-type Section = 'locations' | 'types' | 'relationships' | 'tags' | 'groups' | 'approvals' | 'reminders';
+type Section = 'locations' | 'types' | 'relationships' | 'tags' | 'groups' | 'approvals' | 'reminders' | 'automation';
 
 /** Rules (design 5.12), for owners and administrators: locations, item types, relationship types, tags and labels, teams and projects, approvals. */
 @Component({
   selector: 'app-inventory-rules',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, FormsModule, MatIconModule, TranslatePipe, ApprovalRulesComponent, ReminderSwitchesComponent],
+  imports: [DatePipe, FormsModule, MatIconModule, TranslatePipe, ApprovalRulesComponent, AutomationRulesComponent, ReminderSwitchesComponent],
   template: `
     @if (!inventory.isAdmin()) {
       <p class="card m-0 p-5 text-sm">{{ 'Only owners and administrators can do this.' | t }} <span translate="no">(ZINV-ACC-003)</span></p>
@@ -194,6 +196,7 @@ type Section = 'locations' | 'types' | 'relationships' | 'tags' | 'groups' | 'ap
           <app-approval-rules />
         }
 
+        @case ('automation') { <app-automation-rules /> }
         @case ('reminders') {
           <app-reminder-switches />
         }
@@ -236,6 +239,7 @@ export class RulesComponent {
     { id: 'groups', label: 'Teams and projects' },
     { id: 'approvals', label: 'Approvals' },
     { id: 'reminders', label: 'Reminders' },
+    { id: 'automation', label: 'Automatic rules' },
   ];
   protected readonly classes = CI_CLASSES;
   protected readonly classLabels = CLASS_LABELS;
@@ -249,7 +253,7 @@ export class RulesComponent {
   protected readonly layouts = Object.values(LAYOUTS);
   protected readonly fixed = ACTION_TYPES;
 
-  protected readonly section = signal<Section>('locations');
+  protected readonly section = signal<Section>(inject(ActivatedRoute).snapshot.queryParamMap.get('section') === 'automation' ? 'automation' : 'locations');
   protected readonly busy = signal(false);
   protected readonly error = signal('');
   protected readonly location = signal<Omit<StoreLocation, 'count' | 'nextVerifyAt'> | null>(null);

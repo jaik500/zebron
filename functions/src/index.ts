@@ -2836,6 +2836,7 @@ export { employeeAction } from "./employees";
 export { employeeRetentionCleanup } from "./employees-retention";
 export { inventoryAction } from "./inventory/inventory-action";
 export { refreshInventorySummaries } from "./inventory/inventory-daily";
+export { reportFoundItem } from "./inventory/found-item";
 export { notifyGoogleOfJobChange } from "./job-indexing";
 export { aiAssist, draftTopicContent } from "./ai-engine";
 export { createDocumentQuiz, gradeDocumentQuiz, cleanUpDocumentQuizzes } from "./document-quiz";

@@ -103,6 +103,36 @@ describe("purchasing", () => {
     expect(await refusal(decide("admin", "r1", "approve", { round: 2 }))).toBe("ZINV-REQ-010");
   });
 
+  it("compares invoices with the order and what arrived", async () => {
+    const poId = await issued();
+    const receive = (receiptId: string, qty: number) => call("manager", "receiveOrder", { poId, requestId: receiptId, lines: [{ index: 0, qty }] });
+    await receive("rec1", 6);
+    const invoice = (number: string, qty: number, unitPrice = 3000, total = qty * unitPrice, other = 0) => ({ number, date: today(), lines: [{ index: 0, qty, unitPrice }], other, total });
+    const record = (requestId: string, body: object, uid = "manager") => call(uid, "saveInvoice", { requestId, poId, invoice: body });
+    expect(await refusal(record("i0", invoice("F-1", 6), "staff"))).toBe("ZINV-ACC-003");
+    expect(await refusal(record("i0", { ...invoice("F-1", 6), date: "2999-01-01" }))).toBe("ZINV-INV-001");
+    const first = await record("i1", invoice("FA 1/26", 6, 3050, 18_300 + 500, 500));
+    expect(first).toMatchObject({ status: "matched", differences: [] });
+    expect((await record("i1", invoice("FA 1/26", 6, 3050))).status).toBe("matched");
+    expect(await refusal(record("i2", invoice("fa-1-26", 1)))).toBe("ZINV-INV-002");
+    expect(await read(`purchaseOrders/${poId}`)).toMatchObject({ invoices: 1, lines: [{ received: 6, invoiced: 6 }] });
+
+    const second = await record("i3", invoice("FA2", 4));
+    expect(second).toMatchObject({ status: "mismatch", differences: [{ problem: "more_than_received", expected: 0, actual: 4 }] });
+    await receive("rec2", 4);
+    expect(await call("manager", "recheckInvoice", { invoiceId: second.invoiceId })).toMatchObject({ status: "matched" });
+    await call("manager", "cancelInvoice", { invoiceId: second.invoiceId, reason: "Typed twice" });
+    expect(await read(`purchaseOrders/${poId}`)).toMatchObject({ invoices: 1, lines: [{ received: 10, invoiced: 6 }] });
+
+    const dear = await record("i4", invoice("FA2", 4, 4000), "admin");
+    expect(dear).toMatchObject({ status: "mismatch", differences: [{ problem: "price_higher", expected: 3000, actual: 4000 }] });
+    expect(await refusal(call("manager", "acceptInvoice", { invoiceId: dear.invoiceId, reason: "x" }))).toBe("ZINV-ACC-003");
+    expect(await refusal(call("admin", "acceptInvoice", { invoiceId: dear.invoiceId, reason: "New price" }))).toBe("ZINV-INV-004");
+    await call("owner", "acceptInvoice", { invoiceId: dear.invoiceId, reason: "New price" });
+    expect(await read(`supplierInvoices/${dear.invoiceId}`)).toMatchObject({ status: "accepted", acceptedByName: "owner", poNumber: `PO-${year}-0001` });
+    expect(await refusal(call("manager", "recheckInvoice", { invoiceId: dear.invoiceId }))).toBe("ZINV-INV-003");
+  });
+
   it("asks for the approvals of the amount, never the requester's own", async () => {
     await save("manager", "own", priced(50_000));
     expect(await refusal(decide("manager", "own"))).toBe("ZINV-REQ-001");

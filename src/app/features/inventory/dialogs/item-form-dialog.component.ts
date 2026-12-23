@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
@@ -6,7 +6,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { CURRENCIES, CatalogueItem, Ci, IMPORTANCE_LABELS } from '../inventory-model';
 import { FIELD_STYLES } from '../inventory-ui';
-import { InventoryService, requestId } from '../inventory.service';
+import { InventoryService, Person, requestId } from '../inventory.service';
 
 export interface ItemFormData {
   /** The item to change; without it, a new one. */
@@ -114,6 +114,15 @@ export type ItemFormResult = { ciId: string; tag: string }[];
               <label class="field">{{ 'Reference' | t }}<input name="reference" [(ngModel)]="v.reference" maxlength="80" /></label>
             }
           }
+          @if (current.class !== 'equipment') {
+            <label class="field">{{ 'Person responsible' | t }}
+              <select name="owner" [(ngModel)]="ownerId" data-testid="item-owner">
+                <option value="">{{ 'Nobody' | t }}</option>
+                @for (person of people(); track person.id) { <option [value]="person.id">{{ person.name }}</option> }
+              </select>
+              <span class="hint">{{ 'Told when something it needs goes to repair or stops working.' | t }}</span>
+            </label>
+          }
           @if (current.class === 'licence' || current.class === 'contract') {
             <label class="field">{{ 'Starts' | t }}<input name="start" type="date" [(ngModel)]="v.startDate" /></label>
             <label class="field">{{ 'Ends' | t }}<input name="end" type="date" [(ngModel)]="v.endDate" /></label>
@@ -202,15 +211,33 @@ export class ItemFormDialogComponent {
   protected serials = '';
   protected tag = this.data.tag ?? '';
   protected storeId = '';
+  protected ownerId = this.data.ci?.owner?.employeeId ?? '';
+  /** Who has it now is shown even before, or without, the list. */
+  protected readonly people = signal<Person[]>(this.data.ci?.owner ? [{ id: this.data.ci.owner.employeeId, name: this.data.ci.owner.name, jobTitle: '' }] : []);
+  private asked = false;
   protected custom: Record<string, unknown> = Object.fromEntries(Object.entries(this.data.ci?.custom ?? {}).map(([key, value]) => [key, typeof value === 'boolean' ? String(value) : value]));
   protected readonly v = this.start();
   /** Kept while the form is open, so pressing Save again after a lost answer adds nothing twice. */
   private readonly requestId = requestId();
 
   constructor() {
+    // Only the forms that ask for a person need the employees.
+    effect(() => {
+      const type = this.type();
+      if (type && type.class !== 'equipment') untracked(() => this.loadPeople());
+    });
     this.inventory.loadLists().then(
       () => (this.storeId ||= this.type()?.class === 'network' ? '' : (this.inventory.locations()[0]?.id ?? '')),
       (error) => this.error.set(this.inventory.explain(error)),
+    );
+  }
+
+  private loadPeople(): void {
+    if (this.asked) return;
+    this.asked = true;
+    this.inventory.people().then(
+      (list) => this.people.update((before) => [...before.filter((person) => !list.some((item) => item.id === person.id)), ...list]),
+      () => (this.asked = false),
     );
   }
 
@@ -247,7 +274,7 @@ export class ItemFormDialogComponent {
     if (this.busy() || !this.type()) return;
     this.busy.set(true);
     this.error.set('');
-    const values = { ...this.v, custom: this.custom };
+    const values = { ...this.v, custom: this.custom, ...(this.type()!.class === 'equipment' ? {} : { ownerId: this.ownerId }) };
     try {
       if (this.data.ci) {
         await this.inventory.call('updateCi', { ciId: this.data.ci.id, ci: values });

@@ -16,6 +16,8 @@ import {Context, audit, id, need, newId, notFound, settingsOf, storeOf} from "./
 import {CURRENCIES, Data, InventoryError, RANK, cleanDate, cleanNote, cleanNumber, cleanText, sortName} from "./inventory-core";
 import {NewCi, newCi, planItems, typeOf} from "./inventory-items";
 import {notifyPeople, organizationLanguage} from "./inventory-notify";
+import {fire} from "./inventory-automation";
+import {checkTolerance} from "./invoice-core";
 import {managersOf, namedManagers} from "./inventory-people";
 import {keepPhoto, withPhoto} from "./inventory-photos";
 import {StockBook, itemRef, requestOf, shelvesFor} from "./inventory-stock";
@@ -72,7 +74,7 @@ async function saveApprovals(context: Context, data: Data): Promise<Data> {
   need(context, RANK.admin);
   const {home, caller} = context;
   const [settings, people] = await Promise.all([settingsOf(home), namedManagers(home.organizationId, context.access)]);
-  const approvals = checkApprovals(data.approvals, String(settings.currency ?? "XAF"), people);
+  const approvals = {...checkApprovals(data.approvals, String(settings.currency ?? "XAF"), people), tolerance: checkTolerance((data.approvals as Data | undefined)?.tolerance)};
   await approvalsRef(home).set({...approvals, updatedBy: caller.uid, updatedByName: caller.name, updatedAt: FieldValue.serverTimestamp()});
   await audit(context, "updated", "settings", "approvals", "Approval rules", "Approval rules, personal limits or exchange rates changed", true);
   return {approvals};
@@ -161,9 +163,17 @@ async function saveRequest(context: Context, data: Data): Promise<Data> {
     writes.flush(transaction);
     return next?.number ?? own;
   });
-  if (submit) await tellApprovers(home, ref.id, {...request, number}, request.waitingFor as string[]);
+  if (submit) {
+    await tellApprovers(home, ref.id, {...request, number}, request.waitingFor as string[]);
+    await fire(context, requestEvent("request_submitted", ref.id, {...request, number}));
+  }
   return {requestId: ref.id, number, status: request.status};
 }
+
+const requestEvent = (when: string, requestId: string, request: Data) => ({
+  when, id: requestId, key: `${requestId}_${when}_${request.round}`, name: String(request.number), detail: String(request.requesterName ?? ""), path: `requests/${requestId}`,
+  fields: {storeId: String(request.storeId ?? ""), value: Number(request.totalBase ?? 0)},
+});
 
 /** The requester takes a request back; a draft is deleted. A manager can also close an approved one: what is not ordered yet will not be. */
 async function withdrawRequest(context: Context, data: Data): Promise<Data> {
@@ -264,6 +274,9 @@ async function decideRequest(context: Context, data: Data): Promise<Data> {
   const {request, poIds} = result;
   const words = {approve: "approved", change: "sent back", reject: "rejected"};
   await audit(context, decision, "request", ref.id, String(request.number), `${request.number} (${moneyText(Number(request.total), String(request.currency), false)}, ${request.requesterName}) ${words[decision]}${note ? `: ${note}` : ""}`, true);
+  if (request.status === "approved" || request.status === "rejected" || poIds.length) {
+    await fire(context, requestEvent(decision === "reject" ? "request_rejected" : "request_approved", ref.id, request));
+  }
   if (request.status === "submitted") {
     if (request.step !== first.step) await tellApprovers(home, ref.id, request, request.waitingFor as string[]);
   } else {
@@ -536,6 +549,9 @@ async function receiveOrder(context: Context, data: Data): Promise<Data> {
   if (result.already) return received(result.already, result.order.status, true);
   const {document, status} = result;
   if (more) await audit(context, "received_more", "order", ref.id, String(document.poNumber), `${document.number}: more than ordered may have arrived for ${document.poNumber}, confirmed by the person who received it`, true);
+  if (status !== "received") {
+    await fire(context, {when: "delivery_short", id: ref.id, key: receiptRef.id, name: String(document.poNumber), detail: supplierName, path: `orders/${ref.id}`, fields: {storeId: store.id, value: Number(order.total ?? 0)}});
+  }
   return {already: false, receiptId: receiptRef.id, number: document.number, status, items: document.lines.flatMap((line) => line.items)};
 }
 

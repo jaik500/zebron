@@ -13,6 +13,7 @@ import * as logger from "firebase-functions/logger";
 import {onSchedule} from "firebase-functions/v2/scheduler";
 import {ApplicationAccess, accessOf} from "../application-access-core";
 import {isApplicationDatabase} from "../organization-data-home";
+import {dueEvents, runRules} from "./inventory-automation";
 import {Context, need, storeOf} from "./inventory-context";
 import {Data, InventoryError, RANK} from "./inventory-core";
 import {Known, REMINDER_ACTIONS, remindOrganization} from "./inventory-reminders";
@@ -115,6 +116,7 @@ export const DAILY_ACTIONS: Record<string, (context: Context, data: Data) => Pro
 export async function morning(home: Home, access: ApplicationAccess): Promise<{locations: number; fresh: number}> {
   const {done, known} = await refreshOrganization(home);
   const {fresh, due} = await remindOrganization(home, access, known);
+  await runRules(home, access, await dueEvents(home, fresh));
   await writeFigures(home, known.summaries, due);
   return {locations: done, fresh: fresh.length};
 }

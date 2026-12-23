@@ -28,3 +28,12 @@ export async function namedManagers(organizationId: string, access: ApplicationA
     return {...person, name: cleanText(data.displayName, 120) || cleanText([data.firstName, data.lastName].filter(Boolean).join(" "), 120) || cleanText(data.email, 120)};
   }).sort((a, b) => b.rank - a.rank || a.name.localeCompare(b.name));
 }
+
+/** Of these accounts, the ones that still belong to the organization: one read each. */
+export async function stillMembers(organizationId: string, uids: string[]): Promise<Set<string>> {
+  const wanted = [...new Set(uids.filter(Boolean))];
+  if (!wanted.length) return new Set();
+  const db = getFirestore();
+  const members = await db.getAll(...wanted.map((uid) => db.doc(`organizationMemberships/${uid}_${organizationId}`)));
+  return new Set(wanted.filter((_, index) => members[index].get("active") === true));
+}

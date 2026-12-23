@@ -77,13 +77,15 @@ export async function forgetEmployee(organizationId: string, employeeId: string)
   if (!home) return;
   const key = keyOf.person(employeeId);
   const former = "Former employee";
-  const [assets, links, log] = await Promise.all([
+  const [assets, links, log, owned] = await Promise.all([
     home.tenant.collection("cis").where("assignee.key", "==", key).get(),
     home.tenant.collection("relationships").where("toKey", "==", key).get(),
     home.tenant.collection("relationshipLog").where("keys", "array-contains", key).get(),
+    home.tenant.collection("cis").where("owner.employeeId", "==", employeeId).get(),
   ]);
   const writer = home.db.bulkWriter();
   for (const item of assets.docs) void writer.update(item.ref, {"assignee.name": former, "assignee.userId": null});
+  for (const item of owned.docs) void writer.update(item.ref, {owner: null});
   for (const item of links.docs) void writer.update(item.ref, {"to.name": former});
   for (const item of log.docs) void writer.update(item.ref, {toName: former});
   // The history lines of the items this person had name them as well.

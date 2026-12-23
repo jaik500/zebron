@@ -30,6 +30,7 @@ import {
 import { DependencyMapComponent } from '../graph/dependency-map.component';
 import { FIELD_STYLES } from '../inventory-ui';
 import { InventoryService } from '../inventory.service';
+import { SavedPicturesComponent } from '../graph/saved-pictures.component';
 import { ItemTicketsComponent } from './item-tickets.component';
 import { RelationshipsPanelComponent } from './relationships-panel.component';
 
@@ -40,7 +41,7 @@ const HISTORY_STEP = 10;
   selector: 'app-item-record',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, MatIconModule, MatMenuModule, RouterLink, TranslatePipe, DependencyMapComponent, ItemTicketsComponent, RelationshipsPanelComponent],
+  imports: [DatePipe, MatIconModule, MatMenuModule, RouterLink, TranslatePipe, DependencyMapComponent, ItemTicketsComponent, RelationshipsPanelComponent, SavedPicturesComponent],
   template: `
     <a [routerLink]="base()" class="inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline"><mat-icon class="!h-4 !w-4 !text-[16px]">arrow_back</mat-icon>{{ 'All items' | t }}</a>
 
@@ -103,7 +104,7 @@ const HISTORY_STEP = 10;
       </nav>
 
       @if (tab() === 'map') {
-        <div class="mt-4"><app-dependency-map [ci]="item" /></div>
+        <div class="mt-4"><app-dependency-map [ci]="item" />@if (inventory.isManager()) { <app-saved-pictures [ci]="item" /> }</div>
       } @else if (tab() === 'tickets') {
         <div class="mt-4"><app-item-tickets [ci]="item" (report)="report()" /></div>
       } @else {
@@ -284,6 +285,7 @@ export class ItemRecordComponent {
       line('hours', 'Hours when it must work', ci.hours),
       line('provider', 'Provider', ci.provider),
       line('reference', 'Reference', ci.reference),
+      line('responsible', 'Person responsible', ci.owner?.name ?? ''),
       line('starts', 'Starts', date(ci.startDate)),
       line('ends', 'Ends', date(ci.endDate), dueState(ci.endDate)),
     ];
@@ -431,4 +433,5 @@ const FIELD_NAMES: Record<string, string> = {
   hours: 'Hours when it must work',
   provider: 'Provider',
   reference: 'Reference',
+  owner: 'Person responsible',
 };

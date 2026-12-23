@@ -8,7 +8,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { CURRENCIES } from '../inventory-model';
 import { FIELD_STYLES } from '../inventory-ui';
 import { InventoryService } from '../inventory.service';
-import { Approvals, Approver, MAX_RULES, MAX_STEPS, ROLE_LABELS, Step, StepRole, defaultApprovals } from './purchase-model';
+import { Approvals, Approver, DEFAULT_TOLERANCE, MAX_RULES, MAX_STEPS, ROLE_LABELS, Step, StepRole, defaultApprovals } from './purchase-model';
 import { PurchaseService } from './purchase.service';
 
 interface Limit extends Approver {
@@ -84,6 +84,11 @@ interface Limit extends Approver {
           </div>
         </section>
 
+        <section class="card p-4 sm:p-5">
+          <h3 class="m-0 text-sm font-semibold text-navy">{{ 'Supplier invoices' | t }}</h3>
+          <label class="field mt-2 sm:max-w-xs">{{ 'Accepted price difference (%)' | t }}<input type="number" min="0" max="20" step="any" name="tolerance" [(ngModel)]="tolerance" data-testid="tolerance" /><span class="hint">{{ 'An invoice whose prices are higher than the order by more than this does not match.' | t }}</span></label>
+        </section>
+
         @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
         <button type="submit" class="btn btn-main justify-self-start" [disabled]="busy()" data-testid="approvals-save">{{ (busy() ? 'Saving…' : 'Save') | t }}</button>
       </form>
@@ -113,6 +118,7 @@ export class ApprovalRulesComponent {
   protected readonly busy = signal(false);
   protected readonly error = signal('');
   protected rates: Record<string, number | null> = {};
+  protected tolerance: number | null = DEFAULT_TOLERANCE;
 
   constructor() {
     void this.load();
@@ -130,10 +136,11 @@ export class ApprovalRulesComponent {
 
   /** Copies to edit: nothing changes until Save. */
   private use(approvals: Approvals, people: Approver[]): void {
-    const { rules, people: limits, rates } = structuredClone(approvals);
+    const { rules, people: limits, rates, tolerance } = structuredClone(approvals);
     this.people.set(people.map((person) => ({ ...person, limit: limits[person.uid]?.limit ?? null, storeIds: limits[person.uid]?.storeIds ?? [] })));
     // After a change of currency the old rates mean nothing.
     this.rates = this.stale() ? {} : rates;
+    this.tolerance = tolerance ?? DEFAULT_TOLERANCE;
     this.rules.set(rules);
   }
 
@@ -164,7 +171,7 @@ export class ApprovalRulesComponent {
     this.error.set('');
     try {
       const people = Object.fromEntries(this.people().map(({ uid, limit, storeIds }) => [uid, { limit, storeIds }]));
-      const { approvals } = await this.inventory.call<{ approvals: Approvals }>('saveApprovals', { approvals: { rules: this.rules(), people, rates: this.rates } });
+      const { approvals } = await this.inventory.call<{ approvals: Approvals }>('saveApprovals', { approvals: { rules: this.rules(), people, rates: this.rates, tolerance: this.tolerance } });
       this.stale.set(false);
       this.use(approvals, this.people());
       this.toast.success(this.i18n.t('Saved.'));

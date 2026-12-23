@@ -227,6 +227,8 @@ export interface Ci {
   hours: string;
   provider: string;
   reference: string;
+  /** The person responsible (not equipment: that has a holder). */
+  owner: { employeeId: string; name: string } | null;
   rel: { up: number; down: number; dependents: number };
   tickets: TicketCounts;
   lastSeen: { at: number | null; byName: string; storeName: string; action: string } | null;
@@ -402,6 +404,8 @@ export interface InventorySettings {
   teams: { id: string; name: string }[];
   projects: { id: string; name: string }[];
   label: { layout: string; name: boolean; serial: boolean; logo: boolean; barcode: boolean };
+  /** The public page "Found this item?" is on. */
+  foundPage: boolean;
 }
 
 export interface ReturnList {

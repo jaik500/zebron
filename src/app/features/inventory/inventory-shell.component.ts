@@ -185,6 +185,7 @@ export class InventoryShellComponent {
       { path: 'transfers', label: 'Transfers', icon: 'local_shipping', from: 2, second: true },
       { path: 'returns', label: 'Returns', icon: 'assignment_return', from: 3, second: true },
       { path: 'value', label: 'Book value', icon: 'savings', from: 3, second: true },
+      { path: 'found', label: 'Found items', icon: 'volunteer_activism', from: 3, second: true },
       { path: 'catalogue', label: 'Catalogue', icon: 'category', from: 3, second: true },
       { path: 'rules', label: 'Rules', icon: 'tune', from: 4, second: true },
     ].filter((tab) => rank >= tab.from);

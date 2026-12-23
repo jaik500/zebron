@@ -23,7 +23,7 @@ import { InventoryService } from '../inventory.service';
 import { searchTerm } from '../inventory-model';
 import { amount, list, millis, text, unit } from '../stock/stock-records';
 import type { Page } from '../stock/stock.service';
-import { Approvals, CatalogueChoice, OrderStatus, PurchaseOrder, PurchaseRequest, Receipt, RequestStatus, Supplier, SupplierPrice } from './purchase-model';
+import { Approvals, CatalogueChoice, OrderStatus, PurchaseOrder, PurchaseRequest, Receipt, RequestStatus, Supplier, SupplierInvoice, SupplierPrice } from './purchase-model';
 
 const PAGE = 20;
 /** Suppliers are chosen from one list, read once while the application is open. */
@@ -136,6 +136,13 @@ export class PurchaseService {
   async receipts(poId: string): Promise<Receipt[]> {
     const snapshot = await getDocs(query(this.collection('receipts'), where('poId', '==', poId), limit(50)));
     return snapshot.docs.map((item) => ({ ...(item.data() as Receipt), id: item.id, at: millis(item.get('at')) })).sort((a, b) => (b.at ?? 0) - (a.at ?? 0));
+  }
+
+  async invoicesOf(poId: string): Promise<SupplierInvoice[]> {
+    const snapshot = await getDocs(query(this.collection('supplierInvoices'), where('poId', '==', poId), limit(50)));
+    return snapshot.docs
+      .map((item) => ({ ...(item.data() as SupplierInvoice), id: item.id, reason: text(item.get('reason')), acceptedByName: text(item.get('acceptedByName')), closedByName: text(item.get('closedByName')), createdAt: millis(item.get('createdAt')) }))
+      .sort((a, b) => (b.createdAt ?? 0) - (a.createdAt ?? 0));
   }
 
   // ---------------------------------------------------------- suppliers

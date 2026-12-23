@@ -39,7 +39,10 @@ export interface Approvals {
   rules: ApprovalRule[];
   people: Record<string, PersonLimit>;
   rates: Record<string, number>;
+  /** How much an invoice may differ from the order, in percent. */
+  tolerance?: number;
 }
+export const DEFAULT_TOLERANCE = 2;
 export interface Approver {
   uid: string;
   name: string;
@@ -66,6 +69,32 @@ export interface RequestLine extends PurchaseLine {
 export interface OrderLine extends PurchaseLine {
   requestLine: number;
   received: number;
+  /** On a supplier's invoice already. */
+  invoiced?: number;
+}
+
+export type InvoiceStatus = 'matched' | 'mismatch' | 'accepted' | 'cancelled';
+export interface InvoiceDifference {
+  problem: 'more_than_received' | 'price_higher' | 'total_differs';
+  index: number;
+  name: string;
+  expected: number;
+  actual: number;
+}
+export interface SupplierInvoice {
+  id: string;
+  number: string;
+  date: string;
+  status: InvoiceStatus;
+  total: number;
+  differences: InvoiceDifference[];
+  note: string;
+  reason: string;
+  photoPath: string;
+  byName: string;
+  acceptedByName: string;
+  closedByName: string;
+  createdAt: number | null;
 }
 
 export interface Decision {
@@ -255,6 +284,18 @@ export const ORDER_PILLS: Record<OrderStatus, string> = {
   received: GOOD,
   closed: QUIET,
   cancelled: QUIET,
+};
+export const INVOICE_LABELS: Record<InvoiceStatus, string> = {
+  matched: 'Matches',
+  mismatch: 'Does not match',
+  accepted: 'Accepted',
+  cancelled: 'Cancelled',
+};
+export const INVOICE_PILLS: Record<InvoiceStatus, string> = { matched: GOOD, mismatch: WAITING, accepted: GOOD, cancelled: QUIET };
+export const PROBLEM_TEXTS: Record<InvoiceDifference['problem'], string> = {
+  more_than_received: '{name}: {actual} invoiced, but {expected} arrived and not invoiced yet.',
+  price_higher: '{name}: {actual} for one, but {expected} on the order.',
+  total_differs: 'The total is {actual}, but the lines and other costs make {expected}.',
 };
 export const ROLE_LABELS: Record<StepRole, string> = {
   manager: 'A manager, administrator or owner',

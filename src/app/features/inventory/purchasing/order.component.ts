@@ -20,6 +20,7 @@ import type { LabelLogo } from '../labels/label-drawing';
 import { readQuantity, quantity } from '../stock/stock-model';
 import { CatalogueFindComponent } from './catalogue-find.component';
 import { CatalogueChoice, ORDER_LABELS, ORDER_PILLS, OrderLine, PurchaseOrder, Receipt, countedIn, lineTotal, readPrice, sumMoney } from './purchase-model';
+import { OrderInvoicesComponent } from './order-invoices.component';
 import { PurchaseService } from './purchase.service';
 
 interface EditLine {
@@ -35,7 +36,7 @@ interface EditLine {
   selector: 'app-purchase-order',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, FormsModule, MatIconModule, RouterLink, TranslatePipe, CatalogueFindComponent],
+  imports: [DatePipe, FormsModule, MatIconModule, RouterLink, TranslatePipe, CatalogueFindComponent, OrderInvoicesComponent],
   template: `
     <a [routerLink]="[base(), 'orders']" class="inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline"><mat-icon class="!h-4 !w-4 !text-[16px]">arrow_back</mat-icon>{{ 'All purchase orders' | t }}</a>
     @if (!inventory.isManager()) {
@@ -144,6 +145,7 @@ interface EditLine {
           }
         </ul>
       }
+      @if (!['draft', 'cancelled'].includes(o.status)) { <app-order-invoices [order]="o" (changed)="load(o.id)" /> }
     } @else if (error()) {
       <p class="card error mt-3 p-4" role="alert">{{ error() }}</p>
     } @else {
@@ -207,7 +209,7 @@ export class PurchaseOrderComponent {
     });
   }
 
-  private async load(id: string): Promise<void> {
+  protected async load(id: string): Promise<void> {
     try {
       const order = await this.purchases.order(id);
       if (!order) return this.error.set(this.i18n.t('This order no longer exists.'));

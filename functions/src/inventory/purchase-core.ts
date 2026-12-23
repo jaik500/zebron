@@ -238,6 +238,8 @@ export interface OrderLine extends LineItem {
   /** Its line on the request. */
   requestLine: number;
   qty: number; unitPrice: number; total: number; received: number;
+  /** On a supplier's invoice already (invoice-core.ts). */
+  invoiced?: number;
 }
 
 export interface OrderGroup { supplierId: string; lines: OrderLine[]; total: number }

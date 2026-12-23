@@ -154,6 +154,7 @@ export function toCi(id: string, data: DocumentData): Ci {
     hours: text(data['hours']),
     provider: text(data['provider']),
     reference: text(data['reference']),
+    owner: data['owner'] ? { employeeId: text(data['owner']['employeeId']), name: text(data['owner']['name']) } : null,
     rel: { up: amount(rel['up']) ?? 0, down: amount(rel['down']) ?? 0, dependents: amount(rel['dependents']) ?? 0 },
     tickets: {
       open: amount(tickets['open']) ?? 0,
@@ -334,6 +335,7 @@ export class InventoryService {
       teams: Array.isArray(data['teams']) ? data['teams'] : [],
       projects: Array.isArray(data['projects']) ? data['projects'] : [],
       label: { layout: text(label['layout']) || 'a4-3x8', name: label['name'] !== false, serial: label['serial'] !== false, logo: label['logo'] === true, barcode: label['barcode'] !== false },
+      foundPage: data['foundPage'] === true,
     });
   }
 
