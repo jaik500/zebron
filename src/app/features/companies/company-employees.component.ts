@@ -15,6 +15,7 @@ import { reviewableOrganization } from './company-posters';
 import { EmployeeFormDialogComponent, EmployeeFormData } from './employee-form-dialog.component';
 import { EmployeeChecklistComponent } from './employee-checklist.component';
 import { EmployeeDocumentsPanelComponent } from './employee-documents-panel.component';
+import { EmployeeEquipmentComponent } from '../inventory/employee-equipment.component';
 import { OnboardingTemplateDialogComponent, OnboardingTemplateData } from './onboarding-template-dialog.component';
 import {
   EMPLOYEE_STATUS_LABELS,
@@ -43,7 +44,7 @@ type Filter = EmployeeStatus | 'all';
   selector: 'app-company-employees',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, DecimalPipe, FormsModule, RouterLink, MatIconModule, TranslatePipe, PageBarComponent, EmployeeChecklistComponent, EmployeeDocumentsPanelComponent],
+  imports: [DatePipe, DecimalPipe, FormsModule, RouterLink, MatIconModule, TranslatePipe, PageBarComponent, EmployeeChecklistComponent, EmployeeDocumentsPanelComponent, EmployeeEquipmentComponent],
   template: `
     <div class="mt-16">
       <app-page-bar icon="badge" [title]="'Employees' | t" [text]="(company()?.name ? company()!.name + ' · ' : '') + ('Employees' | t)">
@@ -188,6 +189,7 @@ type Filter = EmployeeStatus | 'all';
 
               @defer (on viewport) {
                 <app-employee-documents-panel [organizationId]="organizationId()!" [employeeId]="employee.id" />
+                <app-employee-equipment [organizationId]="organizationId()!" [employeeId]="employee.id" [ended]="!!employee.endDate" />
               } @placeholder {
                 <div class="h-16 border-t border-slate-200 dark:border-slate-700"></div>
               }
@@ -421,8 +423,14 @@ export class CompanyEmployeesComponent {
     if (!organizationId || !Number.isFinite(endDate) || this.busy()) return;
     this.busy.set(true);
     try {
-      await this.service.end(organizationId, employee.id, endDate, this.endReason.trim());
-      this.toast.success(this.i18n.t('Employment ended.'));
+      const { assetsToReturn: count = 0 } = await this.service.end(organizationId, employee.id, endDate, this.endReason.trim());
+      this.toast.success(
+        !count
+          ? this.i18n.t('Employment ended.')
+          : count === 1
+            ? this.i18n.t('Employment ended. 1 item to take back is listed under Equipment to return.')
+            : this.i18n.t('Employment ended. {count} items to take back are listed under Equipment to return.', { count }),
+      );
       this.ending.set(false);
       await this.refresh();
     } catch (error) {

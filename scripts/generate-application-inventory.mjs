@@ -93,6 +93,11 @@ const APPLICATIONS = {
     featureDirectories: ['pos'],
   },
 
+  'assets-inventory': {
+    name: 'Assets & Inventory',
+    featureDirectories: ['inventory'],
+  },
+
   'tax-pay': {
     name: 'Tax & Pay',
     featureDirectories: ['tax-pay-calculator', 'admin/pages/tax-pay'],

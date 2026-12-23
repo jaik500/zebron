@@ -150,7 +150,7 @@ export class EmployeesService {
     return this.call({ action: 'update', organizationId, employeeId, employee });
   }
 
-  end(organizationId: string, employeeId: string, endDate: number, endReason: string): Promise<{ ok: true }> {
+  end(organizationId: string, employeeId: string, endDate: number, endReason: string): Promise<{ ok: true; assetsToReturn?: number }> {
     return this.call({ action: 'end', organizationId, employeeId, endDate, endReason });
   }
 

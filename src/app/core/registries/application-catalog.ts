@@ -111,6 +111,10 @@ const CONTROL_DETAILS: Record<string, ApplicationControlDetails> = {
     keywords: ['pos', 'point of sale', 'till', 'cash register', 'caisse', 'checkout', 'sales', 'receipt', 'stock', 'inventory', 'shop', 'supermarket', 'pharmacy', 'mobile money', 'mtn', 'orange money'],
     adminRoute: null,
   },
+  'assets-inventory': {
+    keywords: ['assets', 'inventory', 'equipment', 'laptop', 'licence', 'license', 'tag', 'label', 'qr code', 'barcode', 'scan', 'relationship', 'cmdb', 'configuration item', 'depreciation', 'book value', 'matériel', 'équipement', 'étiquette', 'inventaire'],
+    adminRoute: null,
+  },
   'configuration': {
     keywords: ['configuration', 'settings', 'application settings', 'feature configuration', 'feature flags', 'maintenance', 'security configuration', 'administration', 'system settings', 'control center'],
     core: true,

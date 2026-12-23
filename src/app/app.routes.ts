@@ -1785,6 +1785,27 @@ export const routes: Routes = [
         loadComponent: () => import('./features/pos/pos-home.component').then((m) => m.PosHomeComponent),
     },
     // -----------------------------------------------------
+    // ASSETS & INVENTORY (ZEB-INV-ARC-001): every member (My equipment);
+    // staff and above see the register. The pages and firestore.rules of
+    // the zebron-pos database apply the roles.
+    // -----------------------------------------------------
+    {
+        path: 'partner/org/:organizationId/inventory',
+        canActivate: [authGuard, partnerOrganizationGuard, applicationAccessGuard],
+        data: {
+            applicationId: 'assets-inventory',
+            title: 'Partner | Assets and inventory',
+            organizationHeader: true,
+        },
+        loadChildren: () => import('./features/inventory/inventory.routes').then((m) => m.INVENTORY_ROUTES),
+    },
+    {
+        // The address in a tag's QR code: opens the item, after sign-in if needed.
+        path: 't/:orgKey/:tag',
+        data: { title: 'Zebron | Tag' },
+        loadComponent: () => import('./features/inventory/tag-link.component').then((m) => m.TagLinkComponent),
+    },
+    // -----------------------------------------------------
     // ORGANIZATION BUSINESS OPERATIONS
     // -----------------------------------------------------
     {

@@ -665,7 +665,7 @@ async function link(context: Context, data: Data): Promise<Data> {
   need(context, RANK.staff);
   const {home, caller, rank} = context;
   const typeId = String(data.typeId ?? "");
-  if (ACTION_TYPES.includes(typeId)) throw new InventoryError("ZINV-REL-004", "Use Assign, Return or Move for this.", "invalid-argument");
+  if (ACTION_TYPES.includes(typeId)) throw new InventoryError("ZINV-REL-004", "Use Assign, Take back or Move for this.", "invalid-argument");
   const target = (data.target ?? {}) as Data;
   const own = await ciRef(home, id(data.ciId)).get();
   const ownData = own.data();
@@ -725,7 +725,7 @@ async function changeLink(context: Context, data: Data, action: "unlink" | "note
     if (existing.personal === true && rank < RANK.manager) throw refuseRank(RANK.manager);
     if (action === "note") writes.noteChanged(relId, existing, cleanNote(data.note, 300));
     else {
-      if (ACTION_TYPES.includes(existing.type)) throw new InventoryError("ZINV-REL-004", "Use Assign, Return or Move for this.", "invalid-argument");
+      if (ACTION_TYPES.includes(existing.type)) throw new InventoryError("ZINV-REL-004", "Use Assign, Take back or Move for this.", "invalid-argument");
       writes.unlink(relId, existing, impactOf(types, existing.type), {note: cleanNote(data.note, 300)});
     }
     writes.flush(transaction);
