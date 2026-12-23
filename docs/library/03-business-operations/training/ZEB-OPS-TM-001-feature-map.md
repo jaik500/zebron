@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Zebron staff training: Feature map"
 application: Business operations
 type: Training workbook
-version: 1.5
+version: 1.6
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -29,7 +29,7 @@ platform administrator manual · [UM-003](../../01-platform/ZEB-PLT-UM-003-membe
 member guide · [POS](../../02-applications/pos/ZEB-POS-UM-001-user-manual.md) till manual.
 
 **Status on 23 December 2026:** ✔ on zebron.org · **S** only on staging, do not
-promise it to customers (today: Assets & Inventory) · ✖ not built. Status changes with each
+promise it to customers (today: course reviews) · ✖ not built. Status changes with each
 release: check the newest release note in the [register](../../REGISTER.md). This
 map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026-12-23.md).
 
@@ -102,7 +102,7 @@ map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026
 | Business Operations | Transactions, compliance, documents | Managers and above | Dashboard card | ✔ | 11 | Article "Business Operations" |
 | Appointments | Online booking for small businesses | Customers without an account; staff | /book/{address} | ✔ | 12 | Article "Appointments" |
 | Zebron POS | Till for shops, sells offline | Staff and above | Its own website | ✔ see note | 13 | POS manual |
-| Zebron Assets & Inventory | Equipment, licences and services: who has what, QR tags, scanning, returns | Members see their equipment; staff and above the register | Dashboard card | **S** | 17 | [Manual](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.md) |
+| Zebron Assets & Inventory | Equipment, licences and services: who has what, QR tags, scanning, returns | Members see their equipment; staff and above the register | Dashboard card, once Zebron switches it on | ✔ | 17 | [Manual](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.md) |
 
 > **Zebron POS:** its live website opened on 5 December 2026
 > ([RN-004](../../01-platform/release-notes/ZEB-PLT-RN-004-2026-12-05.md)); no
@@ -136,7 +136,7 @@ For organizations:
 
 | Not available | What to say |
 | --- | --- |
-| Stock counts, purchase orders and dependency map in Assets & Inventory | Planned; only equipment, tags and scanning are built, on staging. |
+| Stock counts, purchase orders and dependency map in Assets & Inventory | Planned; only equipment, tags and scanning are on zebron.org. |
 | Subscriptions, prices or card payment for organizations | No prices are set up yet. |
 | Payment, delivery or buyer protection in Market and Services | People pay each other outside Zebron. |
 | Forgot password on the sign-in page | Support sends a reset email ([TM-005](ZEB-OPS-TM-005-technical-support-track.md) §6). |
@@ -154,3 +154,4 @@ For organizations:
 | 1.3 | 2026-12-23 | Zebron platform team (written with Claude) | Assets & Inventory phase 1: on staging only |
 | 1.4 | 2026-12-23 | Zebron platform team (written with Claude) | Course reviews and private feedback: on staging only |
 | 1.5 | 2026-12-23 | Zebron platform team (written with Claude) | Links to the configuration guides TM-006 and ZEB-PLT-TM-001; place of Contract & Billing and the audit log. Owner approval needed |
+| 1.6 | 2026-12-23 | Zebron platform team (written with Claude) | Assets & Inventory phase 1 is on zebron.org. Owner approval needed |

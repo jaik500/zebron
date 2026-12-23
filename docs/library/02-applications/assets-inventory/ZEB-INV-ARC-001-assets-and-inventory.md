@@ -3,7 +3,7 @@ id: ZEB-INV-ARC-001
 title: "Zebron Assets & Inventory (design)"
 application: Zebron Assets & Inventory
 type: Architecture
-version: 0.5
+version: 0.6
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -17,8 +17,9 @@ language: en
 
 # Zebron Assets & Inventory: design
 
-**Draft for the owner's approval.** Phase 1 is built and on staging since
-23 December 2026, not in production; the other phases are not built. Where
+**Draft for the owner's approval.** Phase 1 is on zebron.org since
+23 December 2026 (ZEB-PLT-RN-095), switched on per organization; the other phases
+are not released. Where
 phase 1 differs from the text below, section 15.4 is right.
 
 This document turns the ideas and the screen mockup the owner approved on
@@ -1381,3 +1382,4 @@ with phase 1). Messages people can meet show the ID.
 | 0.3 | 2026-12-23 | Zebron platform team (written with Claude) | Owner's decision: building starts now, before employee payments, following the recommendations of section 16; phase 2 before phase 1b |
 | 0.4 | 2026-12-23 | Zebron platform team (written with Claude) | Phase 1 built and on staging: section 15.4 records where it differs from the design |
 | 0.5 | 2026-12-23 | Zebron platform team (written with Claude) | Receipt paper layout for the Epson TM-T20IV; decision 15 answered; a return list stays open until licence seats are free |
+| 0.6 | 2026-12-23 | Zebron platform team (written with Claude) | Phase 1 released to zebron.org after the owner tried it (ZEB-PLT-RN-095) |

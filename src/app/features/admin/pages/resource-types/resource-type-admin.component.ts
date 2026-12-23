@@ -1,8 +1,7 @@
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, computed, inject, signal } from '@angular/core';
 
 import { FormsModule } from '@angular/forms';
-import { AdminBackLinkComponent, AdminViewToolbarComponent, adminViewState } from '../../shared/admin-view';
-import { RouterLink } from '@angular/router';
+import { ADMIN_LAYOUT_OPTIONS, AdminBackLinkComponent, AdminLayoutSwitchComponent, adminViewState } from '../../shared/admin-view';
 
 import { ResourceType } from '../../../../core/models/resource-type.model';
 import { ResourceTypeStore } from '../../../resource-types/stores/resource-type.store';
@@ -12,6 +11,13 @@ import { HotToastService } from '@ngxpert/hot-toast';
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatCheckboxModule } from '@angular/material/checkbox';
+import { MatExpansionModule } from '@angular/material/expansion';
+import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
+
+import { I18nService } from '../../../../core/i18n/i18n.service';
+import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
+import { ConfirmationService } from '../../../../core/services/confirmation.service';
 @Component({
   selector: 'app-resource-type-admin',
   // Below the fixed global header, like every page (mt-16).
@@ -19,155 +25,108 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 
   standalone: true,
 
-  imports: [AdminViewToolbarComponent, AdminBackLinkComponent, FormsModule, RouterLink, MatFormFieldModule, MatInputModule, MatCheckboxModule],
+  imports: [AdminLayoutSwitchComponent, AdminBackLinkComponent, FormsModule, MatFormFieldModule, MatInputModule, MatCheckboxModule, MatExpansionModule, MatIconModule, MatMenuModule, TranslatePipe],
 
   template: `
-    <!-- =====================================================
-         ADMIN HEADER
-         ===================================================== -->
-    <header
-      class="border-b border-gray-200
-             bg-[#032D42]"
-    >
-      <div
-        class="mx-auto flex max-w-7xl
-               items-center justify-between
-               gap-4 px-4 py-4
-               sm:px-6
-               lg:px-8"
-      >
-        <div>
-          <p
-            class="text-xs
-                   font-semibold
-                   uppercase
-                   tracking-wider
-                   text-[#7ED6D1]"
-          >
-            Resource type management
+    <!-- Same layout as Admin → Organizations -->
+    <div class="min-h-screen bg-gray-50">
+      <header class="border-b border-gray-200 bg-[#007979]">
+        <div class="mx-auto flex items-center justify-between gap-4 px-2 py-1 sm:px-4">
+          <p class="text-sm text-white/80">
+            <span class="sm:hidden">{{ 'Manage resource types' | t }}</span>
+            <span class="hidden sm:inline">{{ 'Create and manage the types that classify the resources on Zebron.' | t }}</span>
           </p>
 
-          <h1
-            class="text-xl
-                   font-bold
-                   text-white
-                   sm:text-3xl"
+          <!-- Phones: the search opens under the bar; Create and the display preference live in the menu -->
+          <button
+            type="button"
+            (click)="toggleSearch(phoneSearch)"
+            [attr.aria-expanded]="searchOpen()"
+            aria-controls="resource-types-phone-search"
+            [attr.aria-label]="(searchOpen() ? 'Hide search' : 'Search resource types') | t"
+            data-testid="resource-types-search"
+            class="ml-auto -mr-3 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white hover:bg-white/15 sm:hidden"
           >
-            Resource Types
-          </h1>
-
-          <p
-            class="mt-1
-                   text-sm
-                   text-white/80"
+            <mat-icon aria-hidden="true">{{ searchOpen() ? 'search_off' : 'search' }}</mat-icon>
+          </button>
+          <button
+            type="button"
+            [matMenuTriggerFor]="pageMenu"
+            [attr.aria-label]="'More options' | t"
+            data-testid="resource-types-menu"
+            class="-mr-2 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white hover:bg-white/15 sm:hidden"
           >
-            Create and manage resource types used across Zebron.
-          </p>
+            <mat-icon aria-hidden="true">more_vert</mat-icon>
+          </button>
+          <mat-menu #pageMenu="matMenu" xPosition="before">
+            <button mat-menu-item type="button" (click)="startCreate()">
+              <mat-icon aria-hidden="true">add</mat-icon>
+              <span>{{ 'Create resource type' | t }}</span>
+            </button>
+            <button mat-menu-item type="button" [matMenuTriggerFor]="viewMenu">
+              <mat-icon aria-hidden="true">visibility</mat-icon>
+              <span>{{ 'View' | t }}</span>
+            </button>
+          </mat-menu>
+          <mat-menu #viewMenu="matMenu">
+            @for (option of layoutOptions; track option.key) {
+              <button mat-menu-item type="button" role="menuitemradio" [attr.aria-checked]="viewState.layout() === option.key" (click)="viewState.setLayout(option.key)">
+                <mat-icon aria-hidden="true">{{ viewState.layout() === option.key ? 'check' : option.icon }}</mat-icon>
+                <span>{{ option.label | t }}</span>
+              </button>
+            }
+          </mat-menu>
         </div>
 
-        <a
-          routerLink="/admin"
-          class="shrink-0
-                 rounded-lg
-                 border
-                 border-gray-300
-                 bg-white
-                 px-3
-                 py-2
-                 text-sm
-                 font-semibold
-                 text-gray-700
-                 transition
-                 hover:border-[#032D42]
-                 hover:text-[#032D42]"
-        >
-          Admin Dashboard
-        </a>
-      </div>
-    </header>
+        <div id="resource-types-phone-search" class="px-2 pb-2 sm:hidden" [class.hidden]="!searchOpen()">
+          <input
+            #phoneSearch
+            type="search"
+            enterkeyhint="search"
+            class="h-10 w-full rounded-lg border border-white/40 bg-white px-3 text-sm text-gray-900 outline-none focus:ring-4 focus:ring-white/30"
+            [placeholder]="'Search by name or description' | t"
+            [attr.aria-label]="'Search resource types' | t"
+            [value]="searchTerm()"
+            (input)="searchTerm.set(phoneSearch.value)"
+            (keydown.enter)="phoneSearch.blur()"
+            (keydown.escape)="toggleSearch(phoneSearch)"
+          />
+        </div>
+      </header>
 
-    <!-- =====================================================
-         MAIN
-         ===================================================== -->
-    <main
-      class="min-h-screen
-             bg-gray-50"
-    >
-      <div
-        class="mx-auto
-               max-w-7xl
-               px-4
-               py-6
-               sm:px-6
-               lg:px-8"
-      >
-        <div
-          class="grid
-                 gap-6
-                 lg:grid-cols-3"
-        >
-          <!-- =================================================
-               CREATE / EDIT
-               ================================================= -->
-@if (viewState.showForm()) {
-          <section
-            [class]="viewState.layout() === 'split' ? 'rounded-2xl border border-gray-200 bg-white shadow-sm lg:col-span-2' : 'rounded-2xl border border-gray-200 bg-white shadow-sm lg:col-span-3'"
-          >
-              @if (viewState.layout() !== 'split') {
-                <div class="px-5 pt-4 sm:px-6"><app-admin-back-link label="Back to resource types" (back)="cancelEdit()" /></div>
-              }
-            <div
-              class="border-b
-                     border-gray-100
-                     px-5
-                     py-4
-                     sm:px-6"
-            >
-              <p
-                class="text-xs
-                       font-semibold
-                       uppercase
-                       tracking-wider
-                       text-[#007979]"
-              >
-                {{ editingId() ? 'Edit resource type' : 'Create resource type' }}
-              </p>
-
-              <h2
-                class="mt-1
-                       text-lg
-                       font-semibold
-                       text-[#032D42]"
-              >
-                {{ editingId() ? 'Update Resource Type' : 'Add a New Resource Type' }}
-              </h2>
-
-              <p
-                class="mt-1
-                       text-sm
-                       text-gray-500"
-              >
-                Define how resources are classified across Zebron.
-              </p>
-            </div>
+      <main class="p-0 sm:p-2">
+        <section class="border-gray-200 bg-white sm:rounded-xl sm:border sm:shadow-sm">
+          <div class="grid gap-0 lg:grid-cols-3">
+            @if (viewState.showForm()) {
+              <div [class]="viewState.layout() === 'split' ? 'p-4 sm:p-6 lg:col-span-2' : 'mx-auto w-full max-w-6xl px-2 py-3 sm:p-6 lg:col-span-3'">
+                @if (viewState.layout() !== 'split') {
+                  <app-admin-back-link [label]="'Back to resource types' | t" (back)="cancelEdit()" />
+                }
+                <div class="flex flex-col gap-1 border-b border-gray-200 pb-5">
+                  <p class="text-xs font-semibold uppercase tracking-wide text-[#007979]">
+                    {{ (editingId() ? 'Edit resource type' : 'New resource type') | t }}
+                  </p>
+                  <h2 class="text-xl font-semibold text-[#032D42]">
+                    {{ (editingId() ? 'Update resource type' : 'Create resource type') | t }}
+                  </h2>
+                  <p class="text-sm text-gray-500">{{ 'Visitors filter Resources by these types, and every resource has one.' | t }}</p>
+                </div>
 
             <form
               (ngSubmit)="saveResourceType()"
-              class="space-y-5
-                     p-5
-                     sm:p-6"
+              class="mt-5 space-y-5"
             >
               <!-- Name -->
               <div>
                 <mat-form-field appearance="outline" class="zb-field">
-                  <mat-label>Enter resource type name</mat-label>
+                  <mat-label>{{ 'Enter resource type name' | t }}</mat-label>
                   <input matInput
                   id="resource-type-name"
                   name="name"
                   type="text"
                   [(ngModel)]="form.name"
                   (ngModelChange)="generateSlug($event)"
-                  placeholder="Enter resource type name"
+                  [placeholder]="'Enter resource type name' | t"
                   required
                 />
                 </mat-form-field>
@@ -177,7 +136,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
               <div>
 
                 <mat-form-field appearance="outline" class="zb-field">
-                  <mat-label>Slug</mat-label>
+                  <mat-label>{{ 'Slug' | t }}</mat-label>
                   <input matInput
                   id="resource-type-slug"
                   name="slug"
@@ -192,7 +151,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
          text-xs
          text-gray-500"
                 >
-                  Generated automatically from the resource type name.
+                  {{ 'Generated automatically from the resource type name.' | t }}
                 </p>
               </div>
 
@@ -200,13 +159,13 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
               <div>
 
                 <mat-form-field appearance="outline" class="zb-field">
-                  <mat-label>Description</mat-label>
+                  <mat-label>{{ 'Description' | t }}</mat-label>
                   <textarea matInput
                   id="resource-type-description"
                   name="description"
                   rows="4"
                   [(ngModel)]="form.description"
-                  placeholder="Describe the types of resources that belong here..."
+                  [placeholder]="'Describe the types of resources that belong here...' | t"
                 ></textarea>
                 </mat-form-field>
               </div>
@@ -230,7 +189,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
                                font-semibold
                                text-[#032D42]"
                       >
-                        Active
+                        {{ 'Active' | t }}
                       </span>
 
                       <span
@@ -238,7 +197,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
                                text-xs
                                text-gray-500"
                       >
-                        Available for resource selection.
+                        {{ 'Available for resource selection.' | t }}
                       </span>
                     </span></mat-checkbox>
                 </div>
@@ -246,7 +205,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
                 <div>
 
                   <mat-form-field appearance="outline" class="zb-field">
-                    <mat-label>Sort Order</mat-label>
+                    <mat-label>{{ 'Sort Order' | t }}</mat-label>
                     <input matInput
                     id="resource-type-sort"
                     name="sortOrder"
@@ -285,7 +244,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
                          hover:bg-gray-50
                          disabled:opacity-50"
                 >
-                  Clear
+                  {{ 'Clear' | t }}
                 </button>
 
                 <button
@@ -302,282 +261,147 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
                          disabled:opacity-50"
                 >
                   @if (saving()) {
-                    Saving...
+                    {{ 'Saving...' | t }}
                   } @else {
-                    {{ editingId() ? 'Update Resource Type' : 'Create Resource Type' }}
+                    {{ (editingId() ? 'Update Resource Type' : 'Create Resource Type') | t }}
                   }
                 </button>
               </div>
             </form>
-          </section>
+              </div>
+            }
 
-}
-          <!-- =================================================
-               DIRECTORY
-               ================================================= -->
-@if (viewState.showList()) {
-          <aside
-            [class]="viewState.layout() === 'split' ? 'lg:sticky lg:top-20 lg:self-start lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto' : 'lg:col-span-3'"
-          >
-            <section
-              class="overflow-hidden
-                     rounded-2xl
-                     border
-                     border-gray-200
-                     bg-white
-                     shadow-sm"
-            >
-              <div
-                class="border-b
-                       border-gray-200
-                       bg-gray-50
-                       px-5
-                       py-4"
-              >
-                <div
-                  class="flex
-                         items-start
-                         justify-between
-                         gap-3"
-                >
+            @if (viewState.showList()) {
+              <div [class]="viewState.layout() === 'split' ? 'border-t border-gray-200 px-2 py-3 sm:p-4 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:self-start lg:overflow-y-auto lg:border-l lg:border-t-0' : 'px-2 py-3 sm:p-3 lg:col-span-3'">
+                <div class="flex items-start justify-between gap-3">
                   <div>
-                    <p
-                      class="text-xs
-                             font-semibold
-                             uppercase
-                             tracking-wider
-                             text-[#007979]"
-                    >
-                      Directory
-                    </p>
-
-                    <h2
-                      class="mt-1
-                             text-lg
-                             font-semibold
-                             text-[#032D42]"
-                    >
-                      Existing resource types
-                    </h2>
-
-                    <p
-                      class="mt-1
-                             text-sm
-                             leading-5
-                             text-gray-500"
-                    >
-                      Select a resource type to edit or delete it.
-                    </p>
+                    <p class="text-xs font-semibold uppercase tracking-wide text-[#007979]">{{ 'Directory' | t }}</p>
+                    <h2 class="mt-1 text-xl font-semibold text-[#032D42]">{{ 'Existing resource types' | t }}</h2>
+                    <p class="mt-1 hidden text-sm text-gray-500 sm:block">{{ 'Expand a resource type to view, edit or delete it.' | t }}</p>
                   </div>
+
+                  @if (viewState.layout() !== 'split') {
+                    <button
+                      type="button"
+                      (click)="startCreate()"
+                      class="ml-auto hidden shrink-0 items-center gap-1.5 rounded-lg bg-[#032D42] px-3 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-[#032D42]/90 sm:inline-flex"
+                    >
+                      <mat-icon class="!h-5 !w-5 !text-[18px]" aria-hidden="true">add</mat-icon>
+                      <span>{{ 'Create Resource Type' | t }}</span>
+                    </button>
+                  }
 
                   @if (!loading()) {
-                    <span
-                      class="shrink-0
-                             rounded-full
-                             bg-[#007979]/10
-                             px-2.5
-                             py-1
-                             text-xs
-                             font-bold
-                             text-[#007979]"
-                    >
-                      {{ resourceTypes().length }}
-                    </span>
+                    <span class="inline-flex min-w-7 items-center justify-center rounded-full bg-white px-2 py-1 text-xs font-semibold text-gray-600 shadow-sm ring-1 ring-gray-200">{{ resourceTypes().length }}</span>
                   }
                 </div>
-              </div>
 
+                <!-- Search, status filter and display preference -->
+                <div class="mt-4 flex flex-wrap items-center gap-2">
+                  <div [class]="viewState.layout() === 'split' ? 'relative hidden w-full min-w-0 sm:block' : 'relative hidden w-full min-w-0 sm:block sm:max-w-56 lg:max-w-md'">
+                    <mat-icon class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 !text-gray-400" aria-hidden="true">search</mat-icon>
+                    <input
+                      #typeSearch
+                      type="search"
+                      class="h-10 w-full rounded-lg border border-gray-200 bg-white pl-10 pr-2 text-sm outline-none placeholder:text-ellipsis focus:border-[#007979] focus:ring-4 focus:ring-[#007979]/15"
+                      [placeholder]="'Search by name or description' | t"
+                      [attr.aria-label]="'Search resource types' | t"
+                      [value]="searchTerm()"
+                      (input)="searchTerm.set(typeSearch.value)"
+                      (keydown.escape)="searchTerm.set('')"
+                    />
+                  </div>
 
-              <!-- Search, display preference and Create -->
-              <div class="border-b border-gray-100 p-4">
-                <app-admin-view-toolbar
-                  [state]="viewState"
-                  placeholder="Search resource types"
-                  createLabel="Create Resource Type"
-                  [shown]="filteredResourceTypes().length"
-                  [total]="resourceTypes().length"
-                  (create)="startCreate()"
-                ></app-admin-view-toolbar>
-              </div>
-
-              <!-- List -->
-              <div
-                class="p-4"
-              >
-                @if (loading()) {
-                  <div
-                    class="py-8
-                           text-center
-                           text-sm
-                           text-gray-500"
+                  <select
+                    class="h-10 w-full min-w-0 truncate rounded-lg border border-gray-200 bg-white px-3 text-sm text-gray-700 outline-none focus:border-[#007979] sm:w-auto"
+                    [attr.aria-label]="'Filter by status' | t"
+                    [value]="statusFilter()"
+                    (change)="statusFilter.set($any($event.target).value)"
                   >
-                    Loading resource types...
+                    <option value="">{{ 'All statuses' | t }}</option>
+                    <option value="active">{{ 'Active' | t }}</option>
+                    <option value="inactive">{{ 'Inactive' | t }}</option>
+                  </select>
+
+                  <app-admin-layout-switch class="hidden sm:ml-auto sm:block" [state]="viewState" />
+                </div>
+
+                @if (loading()) {
+                  <div class="mt-5 rounded-xl border border-gray-200 bg-white p-5">
+                    <p class="text-sm text-gray-500">{{ 'Loading resource types...' | t }}</p>
+                  </div>
+                } @else if (resourceTypes().length === 0) {
+                  <div class="mt-5 rounded-xl border border-dashed border-gray-300 bg-white p-6 text-center">
+                    <p class="text-sm font-medium text-gray-700">{{ 'No resource types yet' | t }}</p>
+                    <p class="mt-1 text-xs text-gray-500">{{ 'Use Create Resource Type to add the first one.' | t }}</p>
                   </div>
                 } @else if (filteredResourceTypes().length === 0) {
-                  <div
-                    class="rounded-xl
-                           border
-                           border-dashed
-                           border-gray-300
-                           p-6
-                           text-center"
-                  >
-                    <p
-                      class="text-sm
-                             font-semibold
-                             text-gray-700"
-                    >
-                      @if (searchTerm()) {
-                        No matching resource types
-                      } @else {
-                        No resource types yet
-                      }
-                    </p>
+                  <div class="mt-5 rounded-xl border border-dashed border-gray-300 bg-white p-6 text-center">
+                    <p class="text-sm font-medium text-gray-700">{{ 'No matching resource types' | t }}</p>
+                    <button type="button" class="mt-2 text-sm font-medium text-[#007979] hover:underline" (click)="clearFilters()">{{ 'Clear filters' | t }}</button>
                   </div>
                 } @else {
-                  <div [class]="viewState.layout() === 'cards' ? 'grid gap-3 sm:grid-cols-2 lg:grid-cols-3' : 'space-y-3'">
+                  <div
+                    [class]="viewState.layout() === 'cards'
+                      ? 'mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'
+                      : 'mt-5 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm'"
+                  >
                     @for (type of filteredResourceTypes(); track type.id) {
-                      <article
-                        class="rounded-xl
-                               border
-                               border-gray-200
-                               p-4
-                               transition
-                               hover:border-[#007979]/30
-                               hover:shadow-sm"
-                      >
-                        <div
-                          class="flex
-                                 items-start
-                                 gap-3"
+                      <div [class]="viewState.layout() === 'cards' ? 'min-w-0' : 'border-b border-gray-200 last:border-b-0'" data-testid="resource-type">
+                        <mat-expansion-panel
+                          [expanded]="viewState.layout() === 'cards' || viewState.expandedId() === type.id"
+                          (opened)="viewState.expandedId.set(type.id ?? null)"
+                          class="!overflow-hidden !rounded-xl !border !border-gray-200 !bg-white !shadow-none [&.mat-expanded]:!bg-white [&_.mat-expansion-panel-body]:!px-3 [&_.mat-expansion-panel-body]:!pb-3"
                         >
-                          <div
-                            class="flex
-                                   h-9
-                                   w-9
-                                   shrink-0
-                                   items-center
-                                   justify-center
-                                   rounded-lg
-                                   bg-[#007979]/10
-                                   text-[#007979]"
-                          >
-                            <svg
-                              xmlns="http://www.w3.org/2000/svg"
-                              viewBox="0 0 24 24"
-                              fill="none"
-                              stroke="currentColor"
-                              stroke-width="1.8"
-                              class="h-5 w-5"
-                              aria-hidden="true"
-                            >
-                              <rect x="4" y="4" width="16" height="16" rx="2" />
-
-                              <path stroke-linecap="round" d="M8 9h8M8 13h8M8 17h5" />
-                            </svg>
-                          </div>
-
-                          <div
-                            class="min-w-0
-                                   flex-1"
-                          >
-                            <div
-                              class="flex
-                                     items-start
-                                     justify-between
-                                     gap-2"
-                            >
-                              <h3
-                                class="font-semibold
-                                       text-[#032D42]"
-                              >
-                                {{ type.name }}
-                              </h3>
-
+                          <mat-expansion-panel-header class="!bg-gray-50 !px-3 [&.mat-expanded]:!bg-white">
+                            <mat-panel-title class="!mr-3 !min-w-0">
+                              <span class="truncate text-sm font-semibold text-gray-900">{{ type.name }}</span>
+                            </mat-panel-title>
+                            <mat-panel-description class="!mr-2 !flex-grow-0 !items-center">
                               <span
-                                class="shrink-0
-                                       rounded-full
-                                       px-2
-                                       py-0.5
-                                       text-[10px]
-                                       font-semibold"
-                                [class.bg-green-50]="type.active"
+                                class="shrink-0 rounded-full px-2 py-1 text-xs font-medium"
+                                [class.bg-green-100]="type.active"
                                 [class.text-green-700]="type.active"
                                 [class.bg-gray-100]="!type.active"
-                                [class.text-gray-500]="!type.active"
-                              >
-                                {{ type.active ? 'Active' : 'Inactive' }}
-                              </span>
-                            </div>
+                                [class.text-gray-600]="!type.active"
+                              >{{ (type.active ? 'Active' : 'Inactive') | t }}</span>
+                            </mat-panel-description>
+                          </mat-expansion-panel-header>
 
-                            <p
-                              class="mt-0.5
-                                     text-xs
-                                     text-gray-400"
+                          @if (type.description) {
+                            <p class="text-sm leading-5 text-gray-600">{{ type.description }}</p>
+                          }
+                          <p class="mt-1 text-xs text-gray-500">{{ type.slug }}</p>
+
+                          <div class="mt-4 flex flex-wrap justify-end gap-1.5 max-sm:[&>*]:grow max-sm:[&>*]:justify-center">
+                            <button
+                              type="button"
+                              (click)="editResourceType(type)"
+                              [disabled]="saving()"
+                              class="rounded-md border border-gray-300 bg-white px-2.5 py-1.5 text-xs font-medium text-gray-700 transition hover:border-[#007979]/40 hover:bg-[#007979]/5 disabled:opacity-50"
                             >
-                              {{ type.slug }}
-                            </p>
-
-                            @if (type.description) {
-                              <p
-                                class="mt-2
-                                       text-sm
-                                       leading-5
-                                       text-gray-600"
-                              >
-                                {{ type.description }}
-                              </p>
-                            }
-
-                            <div
-                              class="mt-3
-                                     flex
-                                     items-center
-                                     gap-2"
+                              {{ 'View/Edit' | t }}
+                            </button>
+                            <button
+                              type="button"
+                              (click)="deleteResourceType(type)"
+                              [disabled]="saving()"
+                              class="rounded-md border border-red-200 bg-white px-2.5 py-1.5 text-xs font-medium text-red-700 transition hover:bg-red-50 disabled:opacity-50"
                             >
-                              <button
-                                type="button"
-                                (click)="editResourceType(type)"
-                                class="rounded-lg
-                                       bg-[#007979]/10
-                                       px-3
-                                       py-1.5
-                                       text-xs
-                                       font-semibold
-                                       text-[#007979]
-                                       hover:bg-[#007979]
-                                       hover:text-white"
-                              >
-                                Edit
-                              </button>
-
-                              <button
-                                type="button"
-                                (click)="deleteResourceType(type)"
-                                class="rounded-lg
-                                       px-3
-                                       py-1.5
-                                       text-xs
-                                       font-semibold
-                                       text-red-600
-                                       hover:bg-red-50"
-                              >
-                                Delete
-                              </button>
-                            </div>
+                              {{ 'Delete' | t }}
+                            </button>
                           </div>
-                        </div>
-                      </article>
+                        </mat-expansion-panel>
+                      </div>
                     }
                   </div>
                 }
               </div>
-            </section>
-          </aside>
             }
-        </div>
-      </div>
-    </main>
+          </div>
+        </section>
+      </main>
+    </div>
   `,
 })
 export class ResourceTypeAdminComponent implements OnInit {
@@ -585,6 +409,12 @@ export class ResourceTypeAdminComponent implements OnInit {
   inject(ResourceTypeStore);
 
   private readonly toast = inject(HotToastService);
+
+  private readonly confirmation = inject(ConfirmationService);
+
+  private readonly changes = inject(ChangeDetectorRef);
+
+  private readonly i18n = inject(I18nService);
 
   protected readonly resourceTypes =
   this.resourceTypeStore.resourceTypes;
@@ -600,6 +430,29 @@ export class ResourceTypeAdminComponent implements OnInit {
 
   protected readonly viewState = adminViewState('resourceTypes');
 
+  protected readonly layoutOptions = ADMIN_LAYOUT_OPTIONS;
+
+  /** Phones: the search under the page bar. */
+  protected readonly searchOpen = signal(false);
+
+  /** '' (all), 'active' or 'inactive'. */
+  protected readonly statusFilter = signal('');
+
+  /** Phones: show the search and put the cursor in it; hiding it clears it, so no filter stays on unseen. */
+  protected toggleSearch(input: HTMLInputElement): void {
+    const open = !this.searchOpen();
+    this.searchOpen.set(open);
+    if (!open) this.searchTerm.set('');
+    // Shown now, so the focus happens within the tap (iPhones only open the keyboard then).
+    this.changes.detectChanges();
+    if (open) input.focus();
+  }
+
+  protected clearFilters(): void {
+    this.searchTerm.set('');
+    this.statusFilter.set('');
+  }
+
   /** "Create": an empty form. */
   protected startCreate(): void {
     this.clearForm();
@@ -614,17 +467,10 @@ export class ResourceTypeAdminComponent implements OnInit {
   protected form: Partial<ResourceType> = this.emptyForm();
 
   protected readonly filteredResourceTypes = computed(() => {
-    const search = this.searchTerm().trim().toLowerCase();
-
-    if (!search) {
-      return this.resourceTypes();
-    }
+    const status = this.statusFilter();
 
     return this.resourceTypes().filter(
-      (type) =>
-        type.name.toLowerCase().includes(search) ||
-        type.slug.toLowerCase().includes(search) ||
-        type.description?.toLowerCase().includes(search),
+      (type) => (!status || type.active === (status === 'active')) && this.viewState.matches(type.name, type.slug, type.description),
     );
   });
 
@@ -645,12 +491,6 @@ export class ResourceTypeAdminComponent implements OnInit {
     } finally {
       this.loading.set(false);
     }
-  }
-
-  protected onSearch(event: Event): void {
-    const input = event.target as HTMLInputElement;
-
-    this.searchTerm.set(input.value);
   }
 
   protected async saveResourceType(): Promise<void> {
@@ -744,7 +584,13 @@ export class ResourceTypeAdminComponent implements OnInit {
       return;
     }
 
-    const confirmed = window.confirm(`Delete the resource type "${type.name}"?`);
+    const confirmed = await this.confirmation.confirm({
+      title: this.i18n.t('Delete "{0}"?', [type.name]),
+      message: 'It disappears from the Type filter, and its resources stay without a type visitors can choose. To hide it for now, edit it and switch off Active instead.',
+      confirmText: 'Delete',
+      cancelText: 'Keep it',
+      destructive: true,
+    });
 
     if (!confirmed) {
       return;

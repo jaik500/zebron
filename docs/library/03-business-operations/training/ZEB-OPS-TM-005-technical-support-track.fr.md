@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Formation des employés Zebron : Parcours assistance technique"
 application: Business operations
 type: Training workbook
-version: 1.3
+version: 1.4
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -301,8 +301,7 @@ une présentation.
 
 ### Questions sur Équipements et inventaire
 
-**En préproduction (staging) seulement.** Aux clients : cela n’existe pas encore.
-Pour l’essai du propriétaire et les collègues en staging :
+Pour les organisations où Zebron l’a activé :
 
 | Question | Réponse |
 | --- | --- |
@@ -821,3 +820,4 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | 1.1 | 2026-12-23 | Zebron platform team (written with Claude) | Zebron POS : ne pas encore le proposer aux clients (décision du propriétaire de Zebron) |
 | 1.2 | 2026-12-23 | Zebron platform team (written with Claude) | Identifiants `ZINV` et questions probables sur Équipements et inventaire (staging seulement) |
 | 1.3 | 2026-12-23 | Zebron platform team (written with Claude) | Avis sur les cours (staging seulement) |
+| 1.4 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Équipements et inventaire est sur zebron.org. Approbation du propriétaire nécessaire |

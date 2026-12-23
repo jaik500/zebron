@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Zebron staff training: Technical support track"
 application: Business operations
 type: Training workbook
-version: 1.3
+version: 1.4
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -290,8 +290,7 @@ You may be asked for numbers. Learn module 16 first.
 
 ### Assets & Inventory questions
 
-**On staging only.** To customers: it does not exist yet. For the owner's trial
-and for colleagues on staging:
+For organizations Zebron has switched it on for:
 
 | Question | Answer |
 | --- | --- |
@@ -789,3 +788,4 @@ number of sales, exact message, and "nothing was cleared".
 | 1.1 | 2026-12-23 | Zebron platform team (written with Claude) | Zebron POS: not to be offered to customers yet (decision of the Zebron owner) |
 | 1.2 | 2026-12-23 | Zebron platform team (written with Claude) | Error IDs `ZINV` and likely questions about Assets & Inventory (staging only) |
 | 1.3 | 2026-12-23 | Zebron platform team (written with Claude) | Course reviews (staging only) |
+| 1.4 | 2026-12-23 | Zebron platform team (written with Claude) | Assets & Inventory is on zebron.org. Owner approval needed |
