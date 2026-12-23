@@ -1,4 +1,4 @@
-import { check, forLanguage, mc, ms, ord, text, tip } from "../../lib/program-helpers.mjs";
+import { check, courseVideo, forLanguage, mc, ms, ord, text, tip } from "../../lib/program-helpers.mjs";
 import { scenarioGuideLesson } from "../../lib/scenario-guide.mjs";
 
 const { tf, scenarioCheck, scn } = forLanguage("fr");
@@ -37,6 +37,12 @@ export default {
       id: "basics",
       title: "Ce qu'est le marketing",
       lessons: [
+        {
+          id: "welcome-video",
+          title: "Bienvenue dans le programme",
+          minutes: 2,
+          blocks: [courseVideo("zebron-marketing-welcome-fr.mp4", "Bienvenue dans le programme Marketing et Marketing digital (1 minute). Vidéo réalisée avec une voix IA."), check("Que faut-il pour obtenir le certificat du programme ?", ["Regarder seulement cette vidéo", "Terminer les neuf cours et réussir l'examen final", "Payer des frais à la fin", "Terminer seulement le cours 1"], 1, "Le certificat demande les neuf cours et la réussite de l'examen final dans le Test Center.")],
+        },
         scenarioGuideLesson("fr"),
         {
           id: "what-is-marketing",
