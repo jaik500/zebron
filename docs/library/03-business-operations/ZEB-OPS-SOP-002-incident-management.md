@@ -3,7 +3,7 @@ id: ZEB-OPS-SOP-002
 title: "SOP: Incident management"
 application: Business operations
 type: Standard operating procedure
-version: 1.1
+version: 1.2
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -100,7 +100,7 @@ an incident: handle it in **Admin → Support**.
 | "Missing or insufficient permissions" after a release | Rules or indexes not deployed with the release: deploy them from the released commit. |
 | The weekly backup shows **Problem** | Press **Back up now**; if it fails again, check the backup's error and the function logs. Not urgent unless data is also lost (then SEV-1). |
 | **Full database export: Failed** (backups "Needs attention", "With problems") | The one-time export setup is missing. `403 The caller does not have permission`: grant the functions account `roles/datastore.importExportAdmin`. `400 Bucket ... is in location us-east1`: create the bucket `<project>-firestore-exports` in us-central1 and give the Firestore service agent `roles/storage.admin` on it. Commands: Admin → Backups → Set up Google Cloud protection. Then **Back up now**; the export should show **ready**. |
-| Maintenance mode | It does not block visitors yet. To take something offline, use **Control Center → Applications** (Maintenance or Off). |
+| Maintenance mode | Closes every page to visitors within about 2 minutes, with your message; administrators, sign-in and support stay open. It does not stop Zebron POS or background work. For one application, use **Control Center → Applications** (Maintenance or Off). |
 | The POS (zebron-pos-app.web.app) is down but zebron.org works | Tills keep selling offline and send sales later. Check the POS hosting and the `zebron-pos` database; roll back the POS hosting release in the Firebase console (Hosting → zebron-pos-app → release history). |
 
 ## 8. Escalation
@@ -130,3 +130,4 @@ an incident: handle it in **Admin → Support**.
 | 1.0 | 2026-12-06 | Zebron owner | Approved ("Yes, approve them") |
 | 1.1 | 2026-12-22 | Zebron platform team (written with Claude) | Step 10 and troubleshooting: full database export bucket, setup and errors. Owner approval needed |
 | 1.1 | 2026-12-22 | Zebron owner | Approved 1.1 ("Where do i approve. if it is here, then I approve!") |
+| 1.2 | 2026-12-23 | Zebron platform team (written with Claude) | Maintenance mode closes pages to visitors. Owner approval needed |

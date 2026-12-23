@@ -23,6 +23,7 @@ import { plainValue } from './server/plain-value';
 import { formatMoney } from './app/core/country/money';
 import { cleanVitalsRecord, VITALS_ENDPOINT } from './app/core/performance/web-vitals';
 import { registerInsightsRoutes } from './server/insights-routes';
+import { registerSiteStatus } from './server/site-status';
 
 /**
  * Initialize Firebase Admin for server-side operations.
@@ -445,6 +446,9 @@ app.post(VITALS_ENDPOINT, express.json({ limit: '2kb', type: ['application/json'
 app.use(VITALS_ENDPOINT, (_error: unknown, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
   res.status(400).end();
 });
+
+/** Maintenance mode and application switches, for every visitor (src/server/site-status.ts). */
+registerSiteStatus(app, adminFirestore);
 
 app.get('/api/jobs/open', async (req, res) => {
   try {

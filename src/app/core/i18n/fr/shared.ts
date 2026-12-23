@@ -141,6 +141,12 @@ export const FR_SHARED: Readonly<Record<string, string>> = {
   "Sent Email": "E-mails envoyés",
   "Organization unavailable": "Organisation indisponible",
   "Unavailable": "Indisponible",
+  "Zebron is under maintenance": "Zebron est en maintenance",
+  "Zebron is temporarily unavailable while scheduled maintenance is being performed.": "Zebron est temporairement indisponible pendant une maintenance planifiée.",
+  "Administrator sign in": "Connexion administrateur",
+  "This part of Zebron is under maintenance. Please try again later.": "Cette partie de Zebron est en maintenance. Réessayez plus tard.",
+  "This part of Zebron is not available at the moment.": "Cette partie de Zebron n’est pas disponible pour le moment.",
+  "Maintenance mode is on: only platform administrators can use Zebron.": "Le mode maintenance est activé : seuls les administrateurs de la plateforme peuvent utiliser Zebron.",
   // Personal dashboard areas (shared/dashboards/personal-dashboards.component.ts)
   "7 days": "7 jours",
   "Dashboard options": "Options du tableau de bord",

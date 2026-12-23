@@ -370,7 +370,10 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
   The header badge is green (operational), orange (health check found a
   problem) or red (maintenance mode on). Maintenance mode is stored as the
   system settings `system.maintenance.enabled` and
-  `system.maintenance.message`; it does **not yet** block visitors.
+  `system.maintenance.message`; `/api/site-status`
+  (`src/server/site-status.ts`, cached one minute) carries it and the
+  application switches to every visitor; `core/site-status` shows the notice
+  (pages only: Firestore, functions and POS are not blocked).
 - **System settings:** `SettingsService` only saves keys listed in
   `DEFAULT_SETTINGS` (`core/services/settings.service.ts`). Add a new
   setting there first, or saving fails with "Unknown system setting".
@@ -750,7 +753,6 @@ status badge. Still open:
 | High | Firestore rules are close to Firebase's compiled-size limit (256,000 bytes; on 23 November 2026 a deploy went 918 bytes over and the rules were trimmed back under it). New rules must be small or go through a function; see CLAUDE.md | firestore.rules |
 | Medium | App Check is initialized but not enforced on public callables (support tickets, contact form). They have a honeypot, a minimum fill time and per-email and per-network limits, and guest confirmations repeat none of the guest's text (fixed 22 Dec 2026) | `createSupportTicket`, `submitContactMessage` |
 | Medium | Messages calls use STUN only, no TURN relay: calls fail between some networks (strict firewalls, some mobile networks). Needs a TURN provider and a callable issuing short-lived credentials | chat-call.service.ts |
-| Medium | Maintenance mode doesn't block visitors yet | MaintenanceService, guards |
 | Medium | Startup code is about 2.03 MB (over the 1.8 MB budget): about 570 KB is Firestore (with `re2js`), needed by AuthService and the home page; About and the help assistant already load later. `minInstances: 0` gives cold starts (`minInstances: 1` costs a steady monthly amount) | angular.json, apphosting.yaml |
 | Low | `xlsx@0.18.5` has known vulnerabilities in reading files; Zebron only writes business report exports with it (loaded on demand), so they don't apply, but a maintained library would be better | business-report-export.service.ts, package.json |
 | Low | CSP is report-only and allows inline scripts | src/server.ts |

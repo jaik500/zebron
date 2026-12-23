@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.3
+version: 1.4
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -714,8 +714,10 @@ touch.
 1. Open **Operational Monitoring** and read the health checks. If users are
    affected, follow the incident procedure
    ([SOP-002](../ZEB-OPS-SOP-002-incident-management.md)).
-2. No, not yet. To stop an application, set it to **Maintenance** or **Off** in
-   the Applications tab, with the owner's agreement.
+2. Yes, within about 2 minutes; administrators, sign-in and support stay open.
+   For one application, use **Maintenance** or **Off** in the Applications tab.
+   Both need the owner's agreement. Practice with the article "Training: close
+   Zebron or one application, and open it again".
 3. Nobody, until the lawyers and the owner have approved its template.
 
 **Read more:** UM-002. Articles: "Daily tasks for Zebron platform
@@ -839,3 +841,4 @@ scanning for equipment", "Giving equipment to people and getting it back".
 | 1.1 | 2026-12-23 | Zebron platform team (written with Claude) | Zebron POS: not to be offered to customers yet (decision of the Zebron owner) |
 | 1.2 | 2026-12-23 | Zebron platform team (written with Claude) | Module 17: Assets & Inventory (staging only) |
 | 1.3 | 2026-12-23 | Zebron platform team (written with Claude) | Module 6: course reviews (staging only) |
+| 1.4 | 2026-12-23 | Zebron platform team (written with Claude) | Module 15: maintenance mode and the switches close pages to visitors (staging only) |
