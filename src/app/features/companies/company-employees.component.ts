@@ -54,8 +54,8 @@ type Filter = EmployeeStatus | 'all';
           </button>
         }
         @if (organizationId()) {
-          <button type="button" class="zb-bar-action-primary" (click)="add()" data-testid="employee-add">
-            <mat-icon aria-hidden="true">person_add</mat-icon><span>{{ 'Add employee' | t }}</span>
+          <button type="button" class="zb-bar-action-primary" (click)="add()" data-testid="employee-add" [attr.aria-label]="'Add employee' | t" [title]="'Add employee' | t">
+            <mat-icon aria-hidden="true">person_add</mat-icon><span class="hidden sm:inline">{{ 'Add employee' | t }}</span>
           </button>
         }
       </app-page-bar>
@@ -77,7 +77,7 @@ type Filter = EmployeeStatus | 'all';
         } @else {
           <div class="mt-4 flex flex-wrap items-center gap-2">
             <input type="search" [(ngModel)]="search" [placeholder]="'Search by name or job title' | t" [attr.aria-label]="'Search by name or job title' | t"
-              class="h-10 min-w-[12rem] flex-1 rounded-full border border-slate-300 bg-white px-4 text-sm dark:border-slate-600 dark:bg-slate-900" />
+              class="h-10 w-full grow basis-full rounded-full border border-slate-300 bg-white px-4 text-sm sm:w-auto sm:basis-48 dark:border-slate-600 dark:bg-slate-900" />
             @for (f of filters; track f) {
               <button type="button" (click)="filter.set(f)" [attr.aria-pressed]="filter() === f"
                 class="h-9 rounded-full border px-3 text-sm font-semibold"
