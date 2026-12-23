@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 import { SITE_OPEN, applicationOfUrl, blockedPage, cleanSiteStatus } from '../../src/app/core/site-status/site-status';
@@ -43,5 +44,12 @@ describe('site status (maintenance mode and application switches)', () => {
   it('treats anything unexpected as open', () => {
     expect(cleanSiteStatus(null)).toEqual(SITE_OPEN);
     expect(cleanSiteStatus({ maintenance: 'true', off: { blog: 'enabled', jobs: 3 } })).toEqual(SITE_OPEN);
+  });
+});
+
+describe('the page shell', () => {
+  it('hides the page behind the notice and never removes the router outlet', () => {
+    const shell = readFileSync('src/app/app.ts', 'utf8').replace(/\r/g, '');
+    expect(shell).toMatch(/<div \[class\.contents\]="!closed\(\)" \[class\.hidden\]="!!closed\(\)">\s*<router-outlet \/>\s*<\/div>/);
   });
 });

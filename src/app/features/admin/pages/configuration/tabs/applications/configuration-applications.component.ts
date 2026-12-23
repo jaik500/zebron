@@ -1590,7 +1590,7 @@ export class ConfigurationApplicationsComponent {
               ? 'The application data will be preserved, but users will no longer be able to access the feature while it is disabled.'
               : availability ===
                   'maintenance'
-                ? 'Users will be redirected to the feature unavailable page while the application is in maintenance mode.'
+                ? 'Visitors will see a maintenance notice instead of its pages, within about 2 minutes. Platform administrators can still open them.'
                 : 'Confirm that the application is ready to accept user traffic.',
 
           icon:
