@@ -682,7 +682,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
                           <div class="mt-4 flex items-center justify-between gap-3">
                             <div class="shrink-0"></div>
 
-                            <div class="flex shrink-0 flex-wrap justify-end gap-1.5">
+                            <div class="flex min-w-0 flex-1 flex-wrap justify-end gap-1.5">
                               <!-- Edit -->
                               <button
                                 type="button"
