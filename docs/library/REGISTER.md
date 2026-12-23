@@ -127,6 +127,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-079 | 2026-12-22: employee records phase 1 | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-079-2026-12-22.md` |
 | ZEB-PLT-RN-080 | 2026-12-22: dark mode colours on new pages | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-080-2026-12-22.md` |
 | ZEB-PLT-RN-081 | 2026-12-22: courses in English or French; Marketing and Sales programs | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-081-2026-12-22.md` |
+| ZEB-PLT-RN-082 | 2026-12-22: courses follow the platform language | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-082-2026-12-22.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
