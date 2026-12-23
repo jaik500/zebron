@@ -142,6 +142,14 @@ guide teaches someone to do the work.
    one practice exercise (on staging for employees, harmless on real data for
    others); common mistakes; and 3 to 5 questions with answers to check
    themselves. Keep it to 10 to 20 minutes.
+   It must be possible to train someone on one feature or one whole process
+   from start to finish with it, without looking elsewhere. When the feature
+   is part of a longer process (hiring: post a job → review applications →
+   interview → offer letter → create the employee → onboarding), write or
+   update the **process guide** too: `training-process-...`, saying at each
+   step who does it (candidate, manager, owner, support), on which page, what
+   the others then see, and how to know the process is complete. Its exercise
+   runs the whole process once.
 3. A small change (a button moved, a new label) needs no new guide: correct
    the guides that mention it. If none does, say so.
 4. Mark what is on staging only, and never teach what is not built. The same
