@@ -20,15 +20,23 @@ export interface Home {
 }
 
 /**
- * The data home of an organization that has Assets & Inventory switched on,
- * or null. One read: the shared database's tenants/{organizationId}.
+ * An organization's data home and which of its two applications are switched
+ * on. One read: the shared database's tenants/{organizationId}.
  */
-export async function inventoryHome(organizationId: string): Promise<Home | null> {
+export async function dataHome(organizationId: string): Promise<{home: Home; inventory: boolean; pos: boolean}> {
   const directory = await getFirestore(DIRECTORY_DATABASE).doc(`tenants/${organizationId}`).get();
-  if (directory.get("inventory") !== true) return null;
   const databaseId = directory.get("dataHome");
   const db = getFirestore(isApplicationDatabase("pos", databaseId) ? databaseId : DIRECTORY_DATABASE);
-  return {organizationId, db, tenant: db.doc(`tenants/${organizationId}`), organizationName: String(directory.get("name") ?? "")};
+  return {
+    home: {organizationId, db, tenant: db.doc(`tenants/${organizationId}`), organizationName: String(directory.get("name") ?? "")},
+    inventory: directory.get("inventory") === true, pos: directory.get("active") === true,
+  };
+}
+
+/** The data home of an organization that has Assets & Inventory switched on, or null. */
+export async function inventoryHome(organizationId: string): Promise<Home | null> {
+  const {home, inventory} = await dataHome(organizationId);
+  return inventory ? home : null;
 }
 
 /** Who acts, as written on every record. */

@@ -17,22 +17,24 @@
  */
 import "../firebase-admin";
 
-import {randomUUID} from "crypto";
 import {getAuth} from "firebase-admin/auth";
 import {DocumentReference, FieldPath, FieldValue, Transaction, getFirestore} from "firebase-admin/firestore";
 import {getStorage} from "firebase-admin/storage";
 import {CallableRequest, HttpsError, onCall} from "firebase-functions/v2/https";
-import {ORGANIZATION_ROLE_RANK, OrganizationCaller, loadOrganizationCaller, recordOrganizationEvent} from "../organization-caller";
+import {ORGANIZATION_ROLE_RANK, loadOrganizationCaller} from "../organization-caller";
 import {
   ACTION_TYPES, CURRENCIES, CiClass, DEFAULT_RELATIONSHIP_TYPES, DEFAULT_TYPES, Data, End, FINAL_STATUSES, InventoryError, ItemType,
   MAX_TYPES, PHOTO_MAX_BYTES, RANK, RelationshipType, ReturnLine, ReturnSeat, checkCi, checkManualStatus, checkPrefix, checkRelationshipTypes, checkType,
   cleanDate, cleanNote, cleanNumber, cleanTag, cleanText, findLoop, formatTag, markReturned, nextStatus, photoType, planLink, refuseRank, returnStatus,
   searchTerms, sortName, takeTags, validTag,
 } from "./inventory-core";
-import {Home, Writes, inventoryHome, keyOf} from "./inventory-store";
+import {Context, ID, audit, id, need, newId, notFound, settingsOf, storeOf} from "./inventory-context";
+import {COUNT_ACTIONS} from "./inventory-counts";
+import {DAILY_ACTIONS} from "./inventory-daily";
+import {POS_ACTIONS, STOCK_ACTIONS} from "./inventory-stock";
+import {Home, Writes, dataHome, keyOf} from "./inventory-store";
 import {notifyPeople, organizationLanguage} from "./inventory-notify";
 
-const ID = /^[A-Za-z0-9_-]{1,128}$/;
 const LOCATION_KINDS = ["store", "warehouse", "office", "site", "vehicle"];
 const MAX_IMPORT_ROWS = 50;
 const MAX_SERIALS = 50;
@@ -41,38 +43,10 @@ const MAX_LABELS = 500;
 const LAYOUTS = ["a4-3x8", "receipt-80", "thermal-50x25"];
 const layoutOf = (value: unknown): string => LAYOUTS.find((layout) => layout === value) ?? LAYOUTS[0];
 
-interface Context {
-  home: Home;
-  caller: OrganizationCaller;
-  rank: number;
-}
-
-const notFound = () => new InventoryError("ZINV-AST-005", "This item no longer exists. Reload the page.", "not-found");
-const need = (context: Context, rank: number) => {
-  if (context.rank < rank) throw refuseRank(rank);
-};
-const id = (value: unknown): string => {
-  if (typeof value !== "string" || !ID.test(value)) throw notFound();
-  return value;
-};
 const ciRef = (home: Home, ciId: string) => home.tenant.collection("cis").doc(ciId);
 const relRef = (home: Home, relId: string) => home.tenant.collection("relationships").doc(relId);
 
-function audit(context: Context, action: string, entity: string, entityId: string, label: string, summary: string, notice = false): Promise<void> {
-  return recordOrganizationEvent(context.home.organizationId, context.caller, {
-    id: `inventory_${entity}_${entityId}_${action}_${Date.now()}`.slice(0, 400),
-    action, entityType: `inventory_${entity}`, entityId, entityPath: `tenants/${context.home.organizationId}/${entity}/${entityId}`,
-    entityLabel: label, summary, severity: notice ? "notice" : "info",
-  }).catch(() => undefined);
-}
-
 // ------------------------------------------------------------ what the actions read
-
-async function settingsOf(home: Home): Promise<Data> {
-  const settings = await home.tenant.collection("settings").doc("inventory").get();
-  if (!settings.exists) throw new InventoryError("ZINV-ACC-004", "Set up Assets & Inventory first: an administrator opens it and chooses Set up.");
-  return settings.data() ?? {};
-}
 
 async function relationshipTypes(home: Home): Promise<RelationshipType[]> {
   const saved = (await home.tenant.collection("settings").doc("relationshipTypes").get()).get("types");
@@ -87,12 +61,6 @@ async function typeOf(home: Home, typeId: unknown): Promise<ItemType & {id: stri
   const type = typeof typeId === "string" && ID.test(typeId) ? await home.tenant.collection("types").doc(typeId).get() : null;
   if (!type?.exists) throw new InventoryError("ZINV-AST-003", "Choose the type of item.", "invalid-argument");
   return {id: type.id, ...type.data() as ItemType};
-}
-
-async function storeOf(home: Home, storeId: unknown): Promise<{id: string; name: string}> {
-  const store = typeof storeId === "string" && ID.test(storeId) ? await home.tenant.collection("stores").doc(storeId).get() : null;
-  if (!store?.exists) throw new InventoryError("ZINV-AST-006", "Choose a location.", "invalid-argument");
-  return {id: store.id, name: String(store.get("name") ?? "")};
 }
 
 const ciEnd = (ciId: string, data: Data): End => ({key: keyOf.ci(ciId), kind: String(data.class), id: ciId, name: ciName(data)});
@@ -170,8 +138,6 @@ async function withPhoto<T>(path: string, change: () => Promise<T>): Promise<T> 
 }
 
 // ------------------------------------------------------------ set up and rules
-
-const newId = () => randomUUID().replace(/-/g, "").slice(0, 20);
 
 async function setup(context: Context, data: Data): Promise<Data> {
   need(context, RANK.admin);
@@ -273,7 +239,7 @@ async function saveLocation(context: Context, data: Data): Promise<Data> {
   return {storeId};
 }
 
-/** The catalogue: a model the organization buys more than once (phase 2 adds stock to it). */
+/** The catalogue of equipment: a model the organization buys more than once. Stocked items: inventory-stock.ts. */
 async function saveItem(context: Context, data: Data): Promise<Data> {
   need(context, RANK.manager);
   const item = (data.item ?? {}) as Data;
@@ -802,6 +768,7 @@ const ACTIONS: Record<string, (context: Context, data: Data) => Promise<Data>> =
   move, relocate, setStatus, confirm, link, print, people,
   unlink: (context, data) => changeLink(context, data, "unlink"),
   linkNote: (context, data) => changeLink(context, data, "note"),
+  ...STOCK_ACTIONS, ...COUNT_ACTIONS, ...DAILY_ACTIONS,
 };
 
 export async function runInventoryAction(request: CallableRequest<unknown>): Promise<Data> {
@@ -811,15 +778,16 @@ export async function runInventoryAction(request: CallableRequest<unknown>): Pro
   if (!organizationId || !action) throw new HttpsError("invalid-argument", "Unknown action.");
   if (!request.auth) throw new HttpsError("unauthenticated", "You must be signed in.");
   try {
-    const [caller, home] = await Promise.all([
+    const [caller, {home, inventory, pos}] = await Promise.all([
       loadOrganizationCaller(request, organizationId, RANK.member, "You are not a member of this organization."),
-      inventoryHome(organizationId),
+      dataHome(organizationId),
     ]);
     // Zebron's own administrators have no access to an organization's inventory without a role in it.
     const rank = ORGANIZATION_ROLE_RANK[caller.role] ?? 0;
     if (!rank) throw refuseRank(RANK.staff);
-    if (!home) throw new InventoryError("ZINV-ACC-001", "Assets & Inventory is not switched on for this organization.");
-    return await action({home, caller, rank}, data);
+    // A till refunds and adjusts stock also where only Zebron POS is on.
+    if (!inventory && !(pos && POS_ACTIONS.includes(String(data.op)))) throw new InventoryError("ZINV-ACC-001", "Assets & Inventory is not switched on for this organization.");
+    return await action({home, caller, rank, inventory, pos}, data);
   } catch (error) {
     if (error instanceof InventoryError) {
       throw new HttpsError(error.code, `${error.message} (${error.id})`, {id: error.id, template: error.template, params: error.params});
