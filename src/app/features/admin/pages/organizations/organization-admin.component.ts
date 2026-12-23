@@ -30,6 +30,7 @@ import {
   type OrganizationLifecycleAction,
 } from '../../../../core/services/organization-lifecycle.service';
 import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
 import { MatExpansionModule } from '@angular/material/expansion';
 import { MatButtonModule } from '@angular/material/button';
 
@@ -42,7 +43,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
   // Below the fixed global header, like every page (mt-16).
   host: { class: 'block mt-16' },
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, MatIconModule, MatExpansionModule, MatButtonModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatCheckboxModule, OrganizationAppsPanelComponent],
+  imports: [CommonModule, FormsModule, RouterLink, MatIconModule, MatExpansionModule, MatButtonModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatCheckboxModule, MatMenuModule, OrganizationAppsPanelComponent],
   template: `
     <div class="min-h-screen bg-gray-50 mt-16">
       <!-- =========================================================
@@ -57,10 +58,40 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
         >
           <div>
             <p class="text-sm text-white/80">
-              Create and manage organizations associated with Zebron resources.
+              <span class="sm:hidden">Manage organizations</span>
+              <span class="hidden sm:inline">Create and manage organizations associated with Zebron resources.</span>
             </p>
 
           </div>
+
+          <!-- Phones: Create and the display preference live in this menu -->
+          <button
+            type="button"
+            [matMenuTriggerFor]="pageMenu"
+            aria-label="More options"
+            data-testid="organizations-menu"
+            class="-mr-2 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white hover:bg-white/15 sm:hidden"
+          >
+            <mat-icon aria-hidden="true">more_vert</mat-icon>
+          </button>
+          <mat-menu #pageMenu="matMenu" xPosition="before">
+            <button mat-menu-item type="button" (click)="startCreate()">
+              <mat-icon aria-hidden="true">add</mat-icon>
+              <span>Create organization</span>
+            </button>
+            <button mat-menu-item type="button" [matMenuTriggerFor]="viewMenu">
+              <mat-icon aria-hidden="true">visibility</mat-icon>
+              <span>View</span>
+            </button>
+          </mat-menu>
+          <mat-menu #viewMenu="matMenu">
+            @for (option of layoutOptions; track option.key) {
+              <button mat-menu-item type="button" role="menuitemradio" [attr.aria-checked]="layout() === option.key" (click)="setLayout(option.key)">
+                <mat-icon aria-hidden="true">{{ layout() === option.key ? 'check' : option.icon }}</mat-icon>
+                <span>{{ option.label }}</span>
+              </button>
+            }
+          </mat-menu>
 
 
         </div>
@@ -118,6 +149,18 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
                       : 'Add an organization and its location information.'
                   }}
                 </p>
+
+                <!-- Appearance: the organization's color and logo (its Settings page) -->
+                @if (editingId(); as organizationId) {
+                  <a
+                    [routerLink]="['/partner/org', organizationId, 'settings']"
+                    [queryParams]="{ section: 'appearance' }"
+                    class="mt-2 inline-flex items-center gap-1 self-start rounded-md border border-gray-300 bg-white px-2.5 py-1.5 text-xs font-medium text-gray-700 transition hover:border-[#007979]/40 hover:bg-[#007979]/5"
+                  >
+                    <mat-icon class="!h-3.5 !w-3.5 !text-[14px]" aria-hidden="true">palette</mat-icon>
+                    Appearance
+                  </a>
+                }
               </div>
 
               <!-- =================================================
@@ -459,8 +502,8 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
                 >
                   <div>
                     <p
-                      class="text-xs font-semibold uppercase
-                             tracking-wide text-[#007979]"
+                      class="hidden text-xs font-semibold uppercase
+                             tracking-wide text-[#007979] sm:block"
                     >
                       Directory
                     </p>
@@ -472,7 +515,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
                       Existing organizations
                     </h2>
 
-                    <p class="mt-1 text-sm text-gray-500">
+                    <p class="mt-1 hidden text-sm text-gray-500 sm:block">
                       Expand an organization to view, edit or manage it.
                     </p>
                   </div>
@@ -481,7 +524,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
                     <button
                       type="button"
                       (click)="startCreate()"
-                      class="ml-auto inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-[#032D42] px-3 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-[#032D42]/90"
+                      class="ml-auto hidden shrink-0 items-center gap-1.5 rounded-lg bg-[#032D42] px-3 py-2 text-sm font-medium text-white shadow-sm transition hover:bg-[#032D42]/90 sm:inline-flex"
                     >
                       <mat-icon class="!h-5 !w-5 !text-[18px]" aria-hidden="true">add</mat-icon>
                       <span>Create Organization</span>
@@ -504,13 +547,13 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 
                 <!-- Search, status filter and display preference -->
 
-                <div class="mt-4 flex flex-col gap-2 sm:flex-row sm:items-center">
+                <div class="mt-4 grid grid-cols-2 gap-2 sm:flex sm:flex-row sm:items-center">
                   <div class="relative w-full min-w-0 sm:max-w-56">
                     <mat-icon class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 !text-gray-400" aria-hidden="true">search</mat-icon>
                     <input
                       #orgSearch
                       type="search"
-                      class="h-10 w-full rounded-lg border border-gray-200 bg-white pl-10 pr-3 text-sm outline-none focus:border-[#007979] focus:ring-4 focus:ring-[#007979]/15"
+                      class="h-10 w-full rounded-lg border border-gray-200 bg-white pl-10 pr-2 text-sm outline-none placeholder:text-ellipsis focus:border-[#007979] focus:ring-4 focus:ring-[#007979]/15"
                       placeholder="Search by name, email or website"
                       aria-label="Search organizations"
                       [value]="search()"
@@ -520,7 +563,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
                   </div>
 
                   <select
-                    class="h-10 rounded-lg border border-gray-200 bg-white px-3 text-sm text-gray-700 outline-none focus:border-[#007979]"
+                    class="h-10 w-full min-w-0 rounded-lg border border-gray-200 bg-white px-3 text-sm text-gray-700 outline-none focus:border-[#007979] sm:w-auto"
                     aria-label="Filter by status"
                     [value]="statusFilter()"
                     (change)="statusFilter.set($any($event.target).value)"
@@ -533,7 +576,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 
                   <!-- Country and business type (organizations/{id}.country, .businessType) -->
                   <select
-                    class="h-10 rounded-lg border border-gray-200 bg-white px-3 text-sm text-gray-700 outline-none focus:border-[#007979]"
+                    class="h-10 w-full min-w-0 rounded-lg border border-gray-200 bg-white px-3 text-sm text-gray-700 outline-none focus:border-[#007979] sm:w-auto"
                     aria-label="Filter by country"
                     [value]="countryFilter()"
                     (change)="countryFilter.set($any($event.target).value)"
@@ -546,7 +589,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
                   </select>
 
                   <select
-                    class="h-10 rounded-lg border border-gray-200 bg-white px-3 text-sm text-gray-700 outline-none focus:border-[#007979]"
+                    class="h-10 w-full min-w-0 rounded-lg border border-gray-200 bg-white px-3 text-sm text-gray-700 outline-none focus:border-[#007979] sm:w-auto"
                     aria-label="Filter by type of business"
                     [value]="businessFilter()"
                     (change)="businessFilter.set($any($event.target).value)"
@@ -558,7 +601,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
                   </select>
 
                   <!-- Display preference (saved per admin) -->
-                  <div class="inline-flex shrink-0 rounded-lg bg-gray-100 p-1 sm:ml-auto" role="radiogroup" aria-label="Display preference">
+                  <div class="hidden shrink-0 rounded-lg bg-gray-100 p-1 sm:ml-auto sm:inline-flex" role="radiogroup" aria-label="Display preference">
                     @for (option of layoutOptions; track option.key) {
                       <button
                         type="button"
@@ -680,9 +723,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 
                           <!-- Organization actions -->
                           <div class="mt-4 flex items-center justify-between gap-3">
-                            <div class="shrink-0"></div>
-
-                            <div class="flex min-w-0 flex-1 flex-wrap justify-end gap-1.5">
+                            <div class="flex min-w-0 flex-1 flex-wrap justify-end gap-1.5 max-sm:[&>*]:grow max-sm:[&>*]:basis-[30%] max-sm:[&>*]:justify-center">
                               <!-- Edit -->
                               <button
                                 type="button"
@@ -692,17 +733,6 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
                               >
                                 View/Edit
                               </button>
-
-                              <!-- Appearance: the organization's color and logo (its Settings page) -->
-                              <a
-                                [routerLink]="['/partner/org', organization.id, 'settings']"
-                                [queryParams]="{ section: 'appearance' }"
-                                class="inline-flex items-center gap-1 rounded-md border border-gray-300 bg-white px-2.5 py-1.5 text-xs font-medium text-gray-700 transition hover:border-[#007979]/40 hover:bg-[#007979]/5"
-                              >
-                                <mat-icon class="!h-3.5 !w-3.5 !text-[14px]" aria-hidden="true">palette</mat-icon>
-                                Appearance
-                              </a>
-
                               <!-- Employees: the organization's employee list -->
                               <a
                                 [routerLink]="['/companies', organization.id, 'employees']"

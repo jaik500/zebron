@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.28
+version: 1.29
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -160,6 +160,10 @@ own) or **Reject Application** with a reason. **Recover Provisioning** re-runs
 a stopped provisioning. Full procedure: ZEB-OPS-SOP-001.
 
 **Organizations** (**Admin → Organizations**)
+
+On a phone, **Create organization** and **View** (List, Cards, Split) are in
+the **⋮** menu at the right of the teal bar. An organization's color and logo
+are under **View/Edit → Appearance**.
 
 - **Suspend** a whole organization (non-payment, serious breach): give a
   reason. Members see "*Name* is suspended"; owners and administrators see your
@@ -691,3 +695,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.26 | 2026-12-23 | Zebron platform team (written with Claude) | §9: offer letters on Zebron jobs' applications (sent manually). Owner approval needed |
 | 1.27 | 2026-12-23 | Zebron platform team (written with Claude) | §15 Management dashboard: period and country dropdowns, custom dates, Compare periods, records behind a number. Owner approval needed |
 | 1.28 | 2026-12-23 | Zebron platform team (written with Claude) | Employees shortcuts: Admin → Jobs & employees, and on each organization. Owner approval needed |
+| 1.29 | 2026-12-23 | Zebron platform team (written with Claude) | Organizations page on phones: ⋮ menu for Create organization and View; Appearance moved into View/Edit. Owner approval needed |
