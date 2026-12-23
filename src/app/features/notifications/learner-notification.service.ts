@@ -36,7 +36,8 @@ export type LearnerNotificationKind =
   | 'work_reviewed'
   | 'project_reviewed'
   | 'due_soon'
-  | 'overdue';
+  | 'overdue'
+  | 'inventory';
 
 export interface LearnerNotification {
   id: string;
@@ -55,6 +56,8 @@ export const NOTIFICATION_KINDS: Record<LearnerNotificationKind, { icon: string;
   project_reviewed: { icon: 'verified', classes: 'bg-emerald-50 text-emerald-700' },
   due_soon: { icon: 'schedule', classes: 'bg-amber-50 text-amber-700' },
   overdue: { icon: 'warning', classes: 'bg-rose-50 text-rose-700' },
+  // Assets & Inventory: equipment given to the person, or to take back.
+  inventory: { icon: 'inventory_2', classes: 'bg-teal-50 text-brand' },
 };
 
 /** Newest updates kept in the list; older ones are still in Firestore. */

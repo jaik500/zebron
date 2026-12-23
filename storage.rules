@@ -26,6 +26,8 @@ rules_version = '2';
 //   users/{userId}/documents/{documentId}/{file}        a person's own documents (My documents reader)
 //   organizations/{organizationId}/employees/{employeeId}/documents/{type}/{file}
 //                                                       an employee's contract and documents (Employees page)
+//   organizations/{organizationId}/inventory/{itemId}/{personId}/{file}
+//                                                       condition photos in Assets & Inventory
 service firebase.storage {
   match /b/{bucket}/o {
 
@@ -495,6 +497,18 @@ service firebase.storage {
         && request.resource.contentType.matches('application/pdf|image/(jpeg|png|webp)');
       allow update: if false;
       allow delete: if signedIn() && (isPlatformAdmin() || organizationRank(organizationId) >= 4);
+    }
+
+    // ------------------------------------------------------------
+    // ASSETS & INVENTORY PHOTOS (ZEB-INV-ARC-001)
+    // ------------------------------------------------------------
+    // The condition of an item at hand-over, return or receipt. Written only
+    // by the function inventoryAction. {personId} is the Zebron account of
+    // the person who has the item ("none" without one): managers and above
+    // open every photo, a person the ones of their own equipment.
+    match /organizations/{organizationId}/inventory/{itemId}/{personId}/{fileName} {
+      allow read: if signedIn() && (request.auth.uid == personId || organizationRank(organizationId) >= 3);
+      allow write: if false;
     }
 
     // Everything else is closed.

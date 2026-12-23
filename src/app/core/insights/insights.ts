@@ -78,7 +78,7 @@ const APP_OF_SEGMENT: Record<string, InsightsApp> = {
   kids: 'kids', games: 'kids', jeux: 'kids',
   knowledge: 'help', support: 'help', faq: 'help', contact: 'help', articles: 'help',
   'tax-calculator': 'tax',
-  partner: 'organizations', organization: 'organizations', organizations: 'organizations', join: 'organizations',
+  partner: 'organizations', organization: 'organizations', organizations: 'organizations', join: 'organizations', t: 'organizations',
   login: 'account', register: 'account', profile: 'account', settings: 'account',
   admin: 'admin', manage: 'admin',
   cameroon: 'home', cameroun: 'home',

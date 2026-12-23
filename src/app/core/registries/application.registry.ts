@@ -486,6 +486,28 @@ export const APPLICATION_DEFINITIONS: ApplicationDefinition[] = [
     enabled: true,
   },
 
+  {
+    id: 'assets-inventory',
+    key: 'assets-inventory',
+    name: 'Assets & Inventory',
+    description:
+      'Equipment, software, licences, services and contracts in one register: tags with QR codes and barcodes, scanning, who has what, links between items, history, book value and equipment to return when someone leaves.',
+    category: 'business',
+    icon: 'inventory_2',
+    route: '/partner/org/:organizationId/inventory',
+    availability: 'available',
+    requiresOrganization: true,
+    requiresApproval: false,
+    // Switched on for each organization by Zebron (ZEB-INV-ARC-001).
+    autoProvision: false,
+    provisioningStrategy: 'default',
+    dependencies: ['core'],
+    permissions: [],
+    features: [],
+    version: 1,
+    enabled: true,
+  },
+
   // ===========================================================================
   // Configuration
   // ===========================================================================
