@@ -81,8 +81,8 @@ describe('Code 128', () => {
 });
 
 describe('labels are read back', () => {
-  it.each(TAGS)('%s on both layouts, from the print page', async (tag) => {
-    for (const [id, dpi] of [['a4-3x8', 300], ['thermal-50x25', 203]] as const) {
+  it.each(TAGS)('%s on every layout, from the print page', async (tag) => {
+    for (const [id, dpi] of [['a4-3x8', 300], ['receipt-80', 203], ['thermal-50x25', 203]] as const) {
       const layout = LAYOUTS[id];
       const found = await read(await svgPicture(one(layout, label(tag)), dpi));
       expect(found['QRCode'], id).toEqual([label(tag).link]);
@@ -94,7 +94,7 @@ describe('labels are read back', () => {
   it('a long staging address and a long tag still work', async () => {
     const tag = 'DOUALA-SUPERMARKET-LAPTOP-000123';
     const content = label(tag, { link: tagLink('https://zebron--zebron-staging.us-east4.hosted.app', ORG, tag) });
-    for (const [id, dpi] of [['a4-3x8', 300], ['thermal-50x25', 203]] as const) {
+    for (const [id, dpi] of [['a4-3x8', 300], ['receipt-80', 203], ['thermal-50x25', 203]] as const) {
       expect((await read(await svgPicture(one(LAYOUTS[id], content), dpi)))['QRCode'], id).toEqual([content.link]);
     }
     // Too long for a barcode a thermal printer draws well: left out rather than unreadable.
@@ -112,6 +112,26 @@ describe('labels are read back', () => {
     expect(found.map((page) => page['QRCode'].length)).toEqual([19, 5]);
     expect(found.flatMap((page) => page['QRCode']).sort()).toEqual(labels.map((item) => item.link).sort());
     expect(found.flatMap((page) => page['Code128']).sort()).toEqual(labels.map((item) => item.tag).sort());
+  });
+
+  it('a receipt PDF (Epson TM-T20IV): one tag per page, inside the 72 mm it prints', async () => {
+    const layout = LAYOUTS['receipt-80'];
+    const tags = ['ZB-LAP-0001', 'ZB-LAP-0002'];
+    const pictures = await pdfPictures((await labelsPdf(layout, tags.map((tag) => label(tag)), all, 7)).output('arraybuffer'), 203);
+    expect(pictures.map((page) => [page.width, page.height])).toEqual([[639, 639], [639, 639]]);
+    for (const [index, page] of pictures.entries()) {
+      expect(await read(page)).toEqual({ QRCode: [label(tags[index]).link], Code128: [tags[index]] });
+      const dark = Array.from({ length: page.width * page.height }, (_, pixel) => pixel).filter((pixel) => page.data[pixel * 4] < 128).map((pixel) => pixel % page.width);
+      const mm = (pixel: number) => (pixel / 203) * 25.4;
+      expect(mm(dark.reduce((least, x) => Math.min(least, x), 1e9))).toBeGreaterThanOrEqual(3);
+      expect(mm(dark.reduce((most, x) => Math.max(most, x), 0))).toBeLessThanOrEqual(75);
+    }
+    // The QR code is at least 25 mm wide, for short and long addresses.
+    for (const origin of ['https://zebron.org', 'https://zebron--zebron-staging.us-east4.hosted.app']) {
+      const squares = drawLabel(layout, label('ZB-LAP-0001', { link: tagLink(origin, ORG, 'ZB-LAP-0001') }), { ...all, barcode: false }).flatMap((shape) => (shape.kind === 'rect' ? [shape.x + shape.width] : []));
+      expect(Math.max(...squares) - 2).toBeGreaterThanOrEqual(25);
+      expect(Math.max(...squares) - 2).toBeLessThanOrEqual(34);
+    }
   });
 
   it('a thermal PDF: one label per page, 50 × 25 mm', async () => {

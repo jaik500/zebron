@@ -33,7 +33,7 @@ export type ItemFormResult = { ciId: string; tag: string }[];
         <button type="button" (click)="ref.close()" class="rounded-md p-1 text-slate-500 hover:bg-slate-100" [attr.aria-label]="'Close' | t"><mat-icon>close</mat-icon></button>
       </div>
 
-      <div class="grid min-h-0 flex-1 content-start gap-4 overflow-y-auto p-5 sm:grid-cols-2">
+      <div class="grid grid-cols-1 min-h-0 flex-1 content-start gap-4 overflow-y-auto p-5 sm:grid-cols-2">
         <label class="field">{{ 'Type' | t }}
           <select name="type" [ngModel]="typeId()" (ngModelChange)="typeId.set($event)" [disabled]="!!data.ci" required data-testid="item-type">
             <option value="">{{ 'Choose…' | t }}</option>

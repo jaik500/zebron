@@ -512,10 +512,18 @@ export async function findLoop(
 
 export interface ReturnLine { ciId: string; tag: string; name: string; returnedAt: number | null; outcome: string }
 
-/** Marks one item on a return list; the list is done when nothing is left. */
-export function markReturned(lines: ReturnLine[], ciId: string, at: number, outcome: string): {lines: ReturnLine[]; status: "open" | "done"} {
+/** A licence seat the person had. */
+export interface ReturnSeat { relId: string; name: string; freedAt?: number | null }
+
+/** A return list is done when every item is back (or closed) and every seat is free. */
+export function returnStatus(lines: ReturnLine[], seats: ReturnSeat[]): "open" | "done" {
+  return lines.every((line) => line.returnedAt) && seats.every((seat) => seat.freedAt) ? "done" : "open";
+}
+
+/** Marks one item on a return list. */
+export function markReturned(lines: ReturnLine[], ciId: string, at: number, outcome: string, seats: ReturnSeat[] = []): {lines: ReturnLine[]; status: "open" | "done"} {
   const next = lines.map((line) => (line.ciId === ciId && !line.returnedAt ? {...line, returnedAt: at, outcome} : line));
-  return {lines: next, status: next.every((line) => line.returnedAt) ? "done" : "open"};
+  return {lines: next, status: returnStatus(next, seats)};
 }
 
 // ------------------------------------------------------------ photos

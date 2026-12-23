@@ -383,7 +383,7 @@ export interface ReturnList {
   endDate: number | null;
   status: 'open' | 'done' | 'cancelled';
   assets: { ciId: string; tag: string; name: string; returnedAt: number | null; outcome: string }[];
-  licences: { relId: string; name: string }[];
+  licences: { relId: string; name: string; freedAt?: number | null }[];
 }
 
 export interface CatalogueItem {

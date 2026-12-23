@@ -54,7 +54,7 @@ type Section = 'locations' | 'types' | 'relationships' | 'tags' | 'groups';
               <button type="button" class="btn btn-small" (click)="editLocation(null)" data-testid="location-add"><mat-icon>add</mat-icon>{{ 'Add a location' | t }}</button>
             </div>
             @if (location(); as l) {
-              <form class="mt-3 grid gap-3 rounded-xl border border-slate-200 p-3 sm:grid-cols-3" (ngSubmit)="saveLocation()">
+              <form class="mt-3 grid grid-cols-1 gap-3 rounded-xl border border-slate-200 p-3 sm:grid-cols-3" (ngSubmit)="saveLocation()">
                 <label class="field">{{ 'Name' | t }}<input name="name" [(ngModel)]="l.name" maxlength="80" required data-testid="location-name" /></label>
                 <label class="field">{{ 'Kind of location' | t }}
                   <select name="kind" [(ngModel)]="l.kind">@for (kind of kinds; track kind) { <option [value]="kind">{{ kindLabels[kind] | t }}</option> }</select>
@@ -69,7 +69,7 @@ type Section = 'locations' | 'types' | 'relationships' | 'tags' | 'groups';
             <ul class="m-0 mt-3 list-none divide-y divide-slate-100 p-0 text-sm">
               @for (item of inventory.locations(); track item.id) {
                 <li class="flex items-center gap-2 py-2">
-                  <span class="min-w-0 flex-1"><strong>{{ item.name }}</strong> <span class="text-xs text-slate-500">{{ kindLabels[item.kind] | t }}@if (item.address) { · {{ item.address }} } · {{ (item.count === 1 ? '1 item' : '{count} items') | t: { count: item.count } }}</span></span>
+                  <span class="min-w-0 flex-1"><strong>{{ item.name }}</strong>&ngsp;<span class="text-xs text-slate-500">{{ kindLabels[item.kind] | t }}@if (item.address) { · {{ item.address }} } · {{ (item.count === 1 ? '1 item' : '{count} items') | t: { count: item.count } }}</span></span>
                   <button type="button" class="btn btn-small" (click)="editLocation(item)">{{ 'Edit' | t }}</button>
                 </li>
               } @empty { <li class="py-4 text-slate-500">{{ 'No locations yet.' | t }}</li> }
@@ -84,7 +84,7 @@ type Section = 'locations' | 'types' | 'relationships' | 'tags' | 'groups';
               <button type="button" class="btn btn-small" (click)="editType(null)" data-testid="type-add"><mat-icon>add</mat-icon>{{ 'Add a type' | t }}</button>
             </div>
             @if (type(); as ty) {
-              <form class="mt-3 grid gap-3 rounded-xl border border-slate-200 p-3 sm:grid-cols-3" (ngSubmit)="saveType()" data-testid="type-form">
+              <form class="mt-3 grid grid-cols-1 gap-3 rounded-xl border border-slate-200 p-3 sm:grid-cols-3" (ngSubmit)="saveType()" data-testid="type-form">
                 <label class="field">{{ 'Name in English' | t }}<input name="en" [(ngModel)]="ty.name.en" maxlength="60" data-testid="type-name" /></label>
                 <label class="field">{{ 'Name in French' | t }}<input name="fr" [(ngModel)]="ty.name.fr" maxlength="60" /></label>
                 <label class="field">{{ 'Kind' | t }}
@@ -98,7 +98,7 @@ type Section = 'locations' | 'types' | 'relationships' | 'tags' | 'groups';
                 <div class="grid gap-2 sm:col-span-3">
                   <p class="m-0 text-[0.8125rem] font-semibold">{{ 'Extra fields (up to 20)' | t }}</p>
                   @for (field of ty.fields; track $index) {
-                    <div class="grid gap-2 rounded-lg border border-slate-200 p-2 sm:grid-cols-[1fr_1fr_10rem_auto_auto] sm:items-center">
+                    <div class="grid grid-cols-1 gap-2 rounded-lg border border-slate-200 p-2 sm:grid-cols-[1fr_1fr_10rem_auto_auto] sm:items-center">
                       <input class="h-9 rounded-lg border border-slate-300 bg-white px-2 text-sm" [name]="'fe' + $index" [(ngModel)]="field.label.en" [placeholder]="'Name in English' | t" [attr.aria-label]="'Name in English' | t" maxlength="60" />
                       <input class="h-9 rounded-lg border border-slate-300 bg-white px-2 text-sm" [name]="'ff' + $index" [(ngModel)]="field.label.fr" [placeholder]="'Name in French' | t" [attr.aria-label]="'Name in French' | t" maxlength="60" />
                       <select class="h-9 rounded-lg border border-slate-300 bg-white px-2 text-sm" [name]="'ft' + $index" [(ngModel)]="field.type" [attr.aria-label]="'Kind of field' | t">@for (item of fieldTypes; track item) { <option [value]="item">{{ fieldLabels[item] | t }}</option> }</select>
@@ -121,7 +121,7 @@ type Section = 'locations' | 'types' | 'relationships' | 'tags' | 'groups';
             <ul class="m-0 mt-3 list-none divide-y divide-slate-100 p-0 text-sm">
               @for (item of inventory.types(); track item.id) {
                 <li class="flex items-center gap-2 py-2" [class.opacity-60]="!item.active">
-                  <span class="min-w-0 flex-1"><strong>{{ inventory.label(item.name) }}</strong>
+                  <span class="min-w-0 flex-1"><strong>{{ inventory.label(item.name) }}</strong>&ngsp;
                     <span class="text-xs text-slate-500">{{ classLabels[item.class] | t }}@if (item.tagPrefix) { · {{ item.tagPrefix }} }@if (item.lifeYears) { · {{ '{years} years, {percent}% left' | t: { years: item.lifeYears, percent: item.residualPct ?? 0 } }} }@if (item.fields.length) { · {{ '{count} extra fields' | t: { count: item.fields.length } }} }@if (!item.active) { · {{ 'Switched off' | t }} }</span>
                   </span>
                   <button type="button" class="btn btn-small" (click)="editType(item)">{{ 'Edit' | t }}</button>
@@ -134,9 +134,9 @@ type Section = 'locations' | 'types' | 'relationships' | 'tags' | 'groups';
         @case ('relationships') {
           <section class="card mt-4 p-4 sm:p-5">
             <p class="m-0 text-sm text-slate-600">{{ 'The words used to link items, read in both directions. Switching one off keeps its existing links.' | t }}</p>
-            <div class="mt-3 grid gap-3">
+            <div class="mt-3 grid grid-cols-1 gap-3">
               @for (item of relationships(); track $index) {
-                <div class="grid gap-2 rounded-xl border border-slate-200 p-3 sm:grid-cols-4" [class.opacity-60]="!item.active">
+                <div class="grid grid-cols-1 gap-2 rounded-xl border border-slate-200 p-3 sm:grid-cols-4" [class.opacity-60]="!item.active">
                   <label class="field">{{ 'English' | t }}<input [(ngModel)]="item.label.en" maxlength="60" /></label>
                   <label class="field">{{ 'French' | t }}<input [(ngModel)]="item.label.fr" maxlength="60" /></label>
                   <label class="field">{{ 'English, the other way' | t }}<input [(ngModel)]="item.reverseLabel.en" maxlength="60" /></label>
@@ -168,7 +168,7 @@ type Section = 'locations' | 'types' | 'relationships' | 'tags' | 'groups';
 
         @case ('tags') {
           @if (settings(); as s) {
-            <form class="card mt-4 grid gap-4 p-4 sm:grid-cols-2 sm:p-5" (ngSubmit)="saveSettings()">
+            <form class="card mt-4 grid grid-cols-1 gap-4 p-4 sm:grid-cols-2 sm:p-5" (ngSubmit)="saveSettings()">
               <label class="field">{{ 'Letters at the start of your tags' | t }}<input name="prefix" [(ngModel)]="s.tagPrefix" maxlength="4" class="uppercase" /><span class="hint">{{ 'A change applies to new tags only.' | t }}</span></label>
               <label class="field">{{ 'Currency' | t }}<select name="currency" [(ngModel)]="s.currency">@for (item of currencies; track item) { <option translate="no" [value]="item">{{ item === 'XAF' ? 'FCFA (XAF)' : item }}</option> }</select></label>
               <label class="field">{{ 'Usual paper' | t }}<select name="layout" [(ngModel)]="s.label.layout">@for (item of layouts; track item.id) { <option [value]="item.id">{{ item.name | t }}</option> }</select></label>
@@ -186,9 +186,9 @@ type Section = 'locations' | 'types' | 'relationships' | 'tags' | 'groups';
 
         @case ('groups') {
           @if (settings(); as s) {
-            <form class="card mt-4 grid gap-5 p-4 sm:grid-cols-2 sm:p-5" (ngSubmit)="saveSettings()">
+            <form class="card mt-4 grid grid-cols-1 gap-5 p-4 sm:grid-cols-2 sm:p-5" (ngSubmit)="saveSettings()">
               @for (list of [{ title: 'Teams', items: s.teams }, { title: 'Projects', items: s.projects }]; track list.title) {
-                <div class="grid content-start gap-2">
+                <div class="grid grid-cols-1 content-start gap-2">
                   <h3 class="m-0 text-sm font-semibold text-navy">{{ list.title | t }}</h3>
                   @for (item of list.items; track $index) {
                     <div class="flex gap-2">

@@ -28,7 +28,7 @@ interface ImportResult {
     @if (!inventory.isManager()) {
       <p class="card m-0 mt-3 p-5 text-sm">{{ 'Only managers, administrators and owners can do this.' | t }} <span translate="no">(ZINV-ACC-003)</span></p>
     } @else {
-      <section class="card mt-3 grid gap-4 p-4 sm:p-5" data-testid="import">
+      <section class="card mt-3 grid grid-cols-1 gap-4 p-4 sm:p-5" data-testid="import">
         <div>
           <h2 class="m-0 text-base font-semibold text-navy">{{ 'Import a spreadsheet' | t }}</h2>
           <ol class="m-0 mt-2 grid list-decimal gap-1 pl-5 text-sm text-slate-600">
@@ -53,7 +53,7 @@ interface ImportResult {
         @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
 
         @if (checked(); as result) {
-          <div class="grid gap-2 text-sm" data-testid="import-check">
+          <div class="grid grid-cols-1 gap-2 text-sm" data-testid="import-check">
             <p class="m-0">{{ '{count} lines ready to import.' | t: { count: result.rows.length } }}</p>
             @if (result.ignored.length) { <p class="m-0 text-slate-600">{{ 'Columns left out: {names}' | t: { names: result.ignored.join(', ') } }}</p> }
             @if (result.problems.length) {
@@ -70,7 +70,7 @@ interface ImportResult {
           </div>
         }
         @if (done(); as result) {
-          <div class="grid gap-2 text-sm" role="status" data-testid="import-done">
+          <div class="grid grid-cols-1 gap-2 text-sm" role="status" data-testid="import-done">
             <p class="m-0 font-semibold text-emerald-700">{{ '{count} items imported.' | t: { count: result.added.length } }}</p>
             @if (result.failed.length) {
               <ul class="m-0 list-none p-0 text-red-700">

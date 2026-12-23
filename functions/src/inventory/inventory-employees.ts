@@ -28,20 +28,19 @@ export async function listAssetsToReturn(organizationId: string, employeeId: str
     ]);
     if (assets.empty && links.empty) return 0;
     const lines = assets.docs.map((item) => ({ciId: item.id, tag: String(item.get("tag") ?? ""), name: String(item.get("name") ?? ""), returnedAt: null, outcome: ""}));
+    const count = lines.length + links.size;
     await home.tenant.collection("returns").doc(employeeId).set({
-      employeeName, endDate, assets: lines, status: lines.length ? "open" : "done",
-      licences: links.docs.map((item) => ({relId: item.id, name: String((item.get("from") as Data)?.name ?? "")})),
+      employeeName, endDate, assets: lines, status: "open",
+      licences: links.docs.map((item) => ({relId: item.id, name: String((item.get("from") as Data)?.name ?? ""), freedAt: null})),
       createdAt: FieldValue.serverTimestamp(), updatedAt: FieldValue.serverTimestamp(),
     });
-    if (lines.length) {
-      const [managers, language] = await Promise.all([organizationManagerUids(organizationId), organizationLanguage(organizationId)]);
-      await notifyPeople(managers, `inventory_returns_${employeeId}`, {
-        title: language === "fr" ? `Équipements à rendre : ${employeeName}` : `Equipment to return: ${employeeName}`,
-        body: language === "fr" ? `Fin de contrat : ${lines.length} équipement(s) à récupérer.` : `Employment ended: ${lines.length} item(s) to take back.`,
-        link: `/partner/org/${organizationId}/inventory/returns`,
-      });
-    }
-    return lines.length;
+    const [managers, language] = await Promise.all([organizationManagerUids(organizationId), organizationLanguage(organizationId)]);
+    await notifyPeople(managers, `inventory_returns_${employeeId}`, {
+      title: language === "fr" ? `Équipements à rendre : ${employeeName}` : `Equipment to return: ${employeeName}`,
+      body: language === "fr" ? `Fin de contrat : ${count} élément(s) à récupérer.` : `Employment ended: ${count} item(s) to take back.`,
+      link: `/partner/org/${organizationId}/inventory/returns`,
+    });
+    return count;
   } catch (error) {
     logger.error("Assets to return could not be listed", {organizationId, employeeId, error});
     return 0;

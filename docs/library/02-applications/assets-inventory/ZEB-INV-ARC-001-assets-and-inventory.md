@@ -3,7 +3,7 @@ id: ZEB-INV-ARC-001
 title: "Zebron Assets & Inventory (design)"
 application: Zebron Assets & Inventory
 type: Architecture
-version: 0.4
+version: 0.5
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -638,6 +638,7 @@ Examples the "when → then" rules (section 12) support:
 | --- | --- | --- | --- |
 | A4 sheet 3 × 8 | 24 | 70 × 37 mm | Logo (optional), QR, barcode, tag, item name, serial |
 | A4 sheet 4 × 10 | 40 | 52.5 × 29.7 mm | QR, tag, item name; barcode if it fits |
+| Receipt paper 80 mm (Epson TM-T20IV) | 1 per page | 72 × 48 mm on a page of 80 × 80 mm | QR (at least 25 mm), barcode, tag, item name, serial. Temporary: not sticky, fades |
 | Thermal 50 × 25 mm | 1 per label | 50 × 25 mm | QR, tag, short name (no logo) |
 | Custom | as set | page, columns, rows, margins, label size | chosen fields |
 
@@ -1233,6 +1234,8 @@ What phases 1 to 4 do to keep this possible:
 | Tabs | Assets, My equipment, Returns, Catalogue, Rules. No Stock, Requests, Orders or Suppliers yet |
 | Barcode encoder | Our own Code 128 (set B and C) instead of JsBarcode: smaller and tested by decoding. QR: `qrcode-generator` (MIT). Reading: the browser's own reader, else `zxing-wasm` (MIT), hosted by us at `/scanner/zxing_reader.wasm` and loaded only where needed |
 | Barcode on a label | Left out when its bars would be under 0.19 mm (A4) or 0.25 mm (thermal). Never cut or squeezed |
+| Receipt paper | Everything lies between 3 and 75 mm of the 80 mm page, inside the 72 mm the TM-T20IV prints; QR squares and bars are whole dots at 203 dots per inch. The page is square because many receipt drivers turn a page that is wider than long; its end stays blank. No 58 mm layout: a 25 mm QR code leaves no room beside it, so it would need its own drawing |
+| Return list | Finished only when every item is back or closed **and** every licence seat is free; `licences[].freedAt` records it |
 | Condition photos | Sent as small pictures through `inventoryAction` (at most 1 MB) and written by the server to `organizations/{org}/inventory/{item}/{person}/{event}`. No upload from the browser; managers and the person themself can open them |
 | Privacy | `personal: true` on items, events and links that name a person; staff may read only `personal == false` |
 | Teams and projects | Two lists in `settings/inventory` (Rules), not separate collections |
@@ -1244,10 +1247,10 @@ What phases 1 to 4 do to keep this possible:
 | Zebron POS | Sales unchanged. The POS store chooser also lists offices and warehouses until its phase 2 change |
 | Dark mode | These pages follow light and dark mode, in the organization's color |
 
-**Not tested by a person yet:** printing on a real A4 label sheet and a thermal
-printer, Android and iPhone cameras, a USB scanner, and Zebron (internal) as
-the first user. By script: the generated labels (both layouts, SVG and PDF at
-203 and 300 dpi) were read back, QR and Code 128.
+**Not tested by a person yet:** printing on a real A4 label sheet, the Epson
+TM-T20IV and a label printer, Android and iPhone cameras, a USB scanner, and Zebron (internal) as
+the first user. By script: the generated labels (all three layouts, SVG and
+PDF at 203 and 300 dpi) were read back, QR and Code 128.
 
 ## 16. Decisions for the owner
 
@@ -1299,7 +1302,12 @@ the first user. By script: the generated labels (both layouts, SVG and PDF at
     what makes relationships useful to the Douala team.
 15. **Label sizes to support first.** **Recommendation: A4 3 × 8 (70 × 37 mm)
     and thermal 50 × 25 mm in phase 1**, A4 4 × 10 next, custom sizes after.
-    The owner may name the label sheets and printer already used in Douala.
+    **Answered 23 December 2026:** the owner's printer is the Epson TM-T20IV, a
+    thermal receipt printer (plain thermal rolls, no sticky labels; 203 dots
+    per inch; 72 mm printed on 80 mm paper; automatic cutter). Phase 1 has a
+    layout for it, for temporary tags. A4 3 × 8 stays the default, for lasting
+    tags; 50 × 25 mm stays an option for a real label printer. The A4 label
+    sheets used in Douala are still to be named.
 16. **Public "found this item?" page.** **Recommendation: build it (phase 4),
     off by default, switched on by each organization's owner**; it shows only
     the organization's name and a message form.
@@ -1372,3 +1380,4 @@ with phase 1). Messages people can meet show the ID.
 | 0.2 | 2026-12-22 | Zebron platform team (written with Claude) | Owner's additions: positioned as light asset management with a configuration database and service desk hooks; configuration items of all classes and typed relationships with dependency map and impact (section 7); tags, QR and Code 128 generation, printing, scanning, last seen and verify by scan (section 8); support tickets linked to CIs (section 9); phase 1b and a possible phase 5 (service desk); build order after employee management; decisions 12 to 17 |
 | 0.3 | 2026-12-23 | Zebron platform team (written with Claude) | Owner's decision: building starts now, before employee payments, following the recommendations of section 16; phase 2 before phase 1b |
 | 0.4 | 2026-12-23 | Zebron platform team (written with Claude) | Phase 1 built and on staging: section 15.4 records where it differs from the design |
+| 0.5 | 2026-12-23 | Zebron platform team (written with Claude) | Receipt paper layout for the Epson TM-T20IV; decision 15 answered; a return list stays open until licence seats are free |

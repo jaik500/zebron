@@ -20,7 +20,7 @@ import { CameraViewComponent } from './camera-view.component';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FormsModule, MatIconModule, RouterLink, TranslatePipe, CameraViewComponent],
   template: `
-    <div class="mx-auto grid max-w-xl gap-4">
+    <div class="mx-auto grid max-w-xl grid-cols-1 gap-4">
       @if (camera()) {
         <app-camera-view (scanned)="read($event)" />
         <button type="button" class="btn" (click)="camera.set(false)"><mat-icon>videocam_off</mat-icon>{{ 'Close the camera' | t }}</button>
@@ -179,8 +179,8 @@ export class ScanPageComponent {
   }
 
   protected async addNew(code: string): Promise<void> {
-    // A maker's barcode is not a tag: the item gets the next number.
-    this.opened(await this.dialogs.item({ tag: /^\d{8,14}$/.test(code) ? '' : code }));
+    // A maker's barcode or a web address is not a tag: the item gets the next number.
+    this.opened(await this.dialogs.item({ tag: /^\d{8,14}$|[^A-Za-z0-9._-]/.test(code) ? '' : code }));
   }
 
   private opened(added: { ciId: string }[] | null): void {
