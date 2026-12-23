@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Formation des employés Zebron : Carte des fonctionnalités"
 application: Business operations
 type: Training workbook
-version: 1.4
+version: 1.5
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -97,9 +97,9 @@ le [registre](../../REGISTER.md). Cette carte correspond à la version
 | --- | --- | --- | --- | --- | --- | --- |
 | Demande et intégration | Une organisation rejoint Zebron | Demandeur, puis propriétaire | /organizations/apply | ✔ | 11 | [SOP-001](../ZEB-OPS-SOP-001-organization-onboarding.md) |
 | Portail partenaire, Administration | Tableau de bord, personnes, rôles, apparence | Membres ; gestionnaires et au-dessus | /partner | ✔ | 11 | UM-001 §5 à §7 |
-| Contrat et facturation | Applications, demandes, contrat (pas encore de prix) | Gestionnaires et au-dessus | Carte du tableau de bord | ✔ | 11 | UM-001 §8 |
+| Contrat et facturation | Applications, demandes, contrat (pas encore de prix) | Gestionnaires et au-dessus | Administration | ✔ | 11 | UM-001 §8 |
 | Bannières, tableaux de bord, messagerie | Outils pour faire vivre l’organisation | Gestionnaires et au-dessus | Cartes du tableau de bord | ✔ | 11 | UM-001 §9 à §11 |
-| Journal d’audit | Qui a changé quoi | Administrateurs, propriétaires | Carte du tableau de bord | ✔ | 11 | UM-001 §14 |
+| Journal d’audit | Qui a changé quoi | Administrateurs, propriétaires | Administration | ✔ | 11 | UM-001 §14 |
 | Centre de connaissances | Articles d’aide de Zebron et de l’organisation | Les membres lisent ; le personnel écrit | Carte du tableau de bord | ✔ | 11 | UM-001 §12 |
 | Opérations commerciales | Transactions, conformité, documents | Gestionnaires et au-dessus | Carte du tableau de bord | ✔ | 11 | Article « Business Operations » |
 | Rendez-vous | Réservation en ligne pour petites entreprises | Clients sans compte ; personnel | /book/{adresse} | ✔ | 12 | Article « Appointments » |
@@ -116,7 +116,10 @@ le [registre](../../REGISTER.md). Cette carte correspond à la version
 
 ## Aide, et outils de l’équipe Zebron
 
-Tout ce qui est sous /admin demande le rôle **Platform Administrator**.
+Tout ce qui est sous /admin demande le rôle **Platform Administrator**. Pour
+apprendre à tout configurer : [TM-006](ZEB-OPS-TM-006-configure-the-platform.fr.md). Pour
+les organisations :
+[ZEB-PLT-TM-001](../../01-platform/ZEB-PLT-TM-001-configure-your-organization.fr.md).
 
 | Fonctionnalité | Ce que c’est | Qui | Où | État | Module | En savoir plus |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -153,3 +156,4 @@ Tout ce qui est sous /admin demande le rôle **Platform Administrator**.
 | 1.2 | 2026-12-23 | Zebron platform team (written with Claude) | Employés : nouvel accès sur le tableau de bord partenaire |
 | 1.3 | 2026-12-23 | Zebron platform team (written with Claude) | Équipements et inventaire, phase 1 : en préproduction seulement |
 | 1.4 | 2026-12-23 | Zebron platform team (written with Claude) | Avis sur les cours et retours privés : en préproduction seulement |
+| 1.5 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Liens vers les guides de configuration TM-006 et ZEB-PLT-TM-001 ; place de Contrat et facturation et du journal d’audit. Approbation du propriétaire nécessaire |

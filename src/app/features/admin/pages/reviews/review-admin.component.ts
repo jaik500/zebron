@@ -100,7 +100,7 @@ type Filter = ReviewStatus | 'all';
               <div class="flex flex-wrap items-center gap-2">
                 <span class="inline-flex" role="img" [attr.aria-label]="'Rated ' + review.rating + ' out of 5'">
                   @for (star of stars; track star) {
-                    <mat-icon class="!h-5 !w-5 !text-[20px] !leading-none" [class.text-amber-500]="star <= review.rating" [class.text-slate-300]="star > review.rating" aria-hidden="true">star</mat-icon>
+                    <mat-icon class="!h-5 !w-5 !text-[20px] !leading-none" [class]="star <= review.rating ? '!text-amber-500' : '!text-slate-300'" aria-hidden="true">star</mat-icon>
                   }
                 </span>
                 <span class="rounded-full px-2 py-0.5 text-xs font-semibold" [class]="statusBadge(review.status)">{{ statusLabel(review.status) }}</span>

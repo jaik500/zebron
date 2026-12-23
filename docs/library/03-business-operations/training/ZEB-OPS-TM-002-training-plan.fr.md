@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-002
 title: "Formation des employés Zebron : Plan de formation par rôle"
 application: Business operations
 type: Training workbook
-version: 1.0
+version: 1.1
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -32,6 +32,8 @@ suivre selon le rôle, dans quel ordre, et ce que veut dire « formé ». Anglai
 | [ZEB-OPS-TM-003 Modules par application](ZEB-OPS-TM-003-application-modules.fr.md) | Apprendre et pratiquer chaque application |
 | [ZEB-OPS-TM-004 Guide du formateur](ZEB-OPS-TM-004-trainer-guide.fr.md) | Préparer, animer et valider la formation |
 | [ZEB-OPS-TM-005 Parcours assistance technique](ZEB-OPS-TM-005-technical-support-track.fr.md) | Répondre aux demandes d’assistance et les transmettre |
+| [ZEB-OPS-TM-006 Configurer la plateforme](ZEB-OPS-TM-006-configure-the-platform.fr.md) | Régler la plateforme et une organisation du début à la fin |
+| [ZEB-PLT-TM-001 Configurer votre organisation](../../01-platform/ZEB-PLT-TM-001-configure-your-organization.fr.md) | Voir le même travail comme un propriétaire ; à partager avec les clients une fois approuvé |
 
 ## 3. Avant le premier jour
 
@@ -69,6 +71,8 @@ suivre selon le rôle, dans quel ordre, et ce que veut dire « formé ». Anglai
 | 15 Administration de la plateforme | ● | ● | ● | ● | ● |
 | 16 Management dashboard | ● | ○ | ○ | ○ | ● |
 | Parcours assistance technique (TM-005) | ● | ○ | ○ | ○ | ○ |
+| Configurer la plateforme (TM-006), après le module 15 | ● | ● | ○ | ○ | ○ |
+| Configurer votre organisation (ZEB-PLT-TM-001), après le module 11 | ● | ● | ○ | ○ | ○ |
 
 Ce que fait chaque rôle :
 
@@ -143,3 +147,4 @@ clients difficiles. Ce kit enseigne Zebron.
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-23 | Zebron platform team (written with Claude) | Première version |
 | 1.0 | 2026-12-23 | Zebron platform team (written with Claude) | Approuvé par le propriétaire de Zebron |
+| 1.1 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Les deux guides de configuration, TM-006 et ZEB-PLT-TM-001. Approbation du propriétaire nécessaire |

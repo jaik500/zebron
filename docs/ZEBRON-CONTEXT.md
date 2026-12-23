@@ -4,7 +4,7 @@ Give this file to an AI assistant (or a new developer) at the start of any
 work on Zebron. It explains what Zebron is, how it is built, where things
 live, the rules every change follows, and how we work together.
 
-- **Last updated:** 23 December 2026 (guide edition 398)
+- **Last updated:** 23 December 2026 (guide edition 400)
 - **Also in the Knowledge Center** as "Zebron platform overview for the team" (support and developers), and introduced on the Internal Blog in "How Zebron works: one page for the whole team" (`scripts/seed-blog-zebron-context.mjs`).
 - **Keep it current:** when a change makes anything here wrong (a new
   application, folder, collection, function, rule or way of working), update
@@ -693,6 +693,14 @@ screenshot is fine).
 
 ## 12. Known issues and backlog
 
+- Organization configuration (found 23 Dec 2026, not fixed): the page
+  `/partner/dashboard/settings` (Country and business, Members, Notifications)
+  has no link and its address opens the organization chooser; the onboarding
+  choices default role, self-registration, administrator notifications and
+  colors are saved but unused; the organization profile is read-only for owners
+  after onboarding; sent invitations have no list, resend or cancel page; the
+  application review does not show type of business, NIU or RCCM; a new booking
+  page starts in America/New_York even for a Cameroon organization.
 - Admin → Jobs creates a new employer record in `organizations` whenever the
   company number is empty, even when one with the same name exists
   (production, 22 Dec 2026: 2 Apave, 5 MTN Cameroon, most archived). Matching

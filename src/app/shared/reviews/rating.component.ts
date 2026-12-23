@@ -17,8 +17,7 @@ import { RATING_SHOWN_FROM, Rating } from './review.model';
       @for (star of [1, 2, 3, 4, 5]; track star) {
         <mat-icon
           class="!h-[18px] !w-[18px] !text-[18px] !leading-none"
-          [class.text-amber-500]="star <= value()"
-          [class.text-slate-300]="star > value()"
+          [class]="star <= value() ? '!text-amber-500' : '!text-slate-300'"
           aria-hidden="true"
           >star</mat-icon
         >
@@ -42,7 +41,7 @@ export class ReviewStarsComponent {
   template: `
     @if (shown(); as rating) {
       <span class="inline-flex items-center gap-0.5 whitespace-nowrap" data-testid="rating">
-        <mat-icon class="!h-4 !w-4 !text-[16px] !leading-none text-amber-500" aria-hidden="true">star</mat-icon>
+        <mat-icon class="!h-4 !w-4 !text-[16px] !leading-none !text-amber-500" aria-hidden="true">star</mat-icon>
         <span class="sr-only">{{ 'Rated {0} out of 5' | t: [average()] }},</span>
         <span class="font-semibold text-slate-700" aria-hidden="true">{{ average() }}</span>
         <span aria-hidden="true">({{ rating.count }})</span>

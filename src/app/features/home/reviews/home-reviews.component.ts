@@ -52,7 +52,7 @@ const LONG_REVIEW = 260;
                 <p class="mt-3 flex flex-wrap items-center gap-2 text-sm text-gray-600">
                   <span class="inline-flex" [attr.aria-label]="'Rated {0} out of 5' | t: [averageText()]" role="img">
                     @for (star of stars; track star) {
-                      <mat-icon class="!h-5 !w-5 !text-[20px] !leading-none text-amber-500" aria-hidden="true">{{ starIcon(star, stats.average) }}</mat-icon>
+                      <mat-icon class="!h-5 !w-5 !text-[20px] !leading-none !text-amber-500" aria-hidden="true">{{ starIcon(star, stats.average) }}</mat-icon>
                     }
                   </span>
                   <span class="font-semibold text-gray-900">{{ '{0} out of 5' | t: [averageText()] }}</span>
@@ -148,7 +148,7 @@ const LONG_REVIEW = 260;
                     <div class="flex items-center justify-between gap-2">
                       <span class="inline-flex" role="img" [attr.aria-label]="'Rated {0} out of 5' | t: [review.rating]">
                         @for (star of stars; track star) {
-                          <mat-icon class="!h-5 !w-5 !text-[20px] !leading-none" [class.text-amber-500]="star <= review.rating" [class.text-slate-300]="star > review.rating" aria-hidden="true">star</mat-icon>
+                          <mat-icon class="!h-5 !w-5 !text-[20px] !leading-none" [class]="star <= review.rating ? '!text-amber-500' : '!text-slate-300'" aria-hidden="true">star</mat-icon>
                         }
                       </span>
                       <mat-icon class="!h-7 !w-7 !text-[28px] text-[#007979]/20" aria-hidden="true">format_quote</mat-icon>
@@ -224,7 +224,7 @@ const LONG_REVIEW = 260;
                       [attr.aria-label]="(star === 1 ? '1 star' : '{0} stars') | t: [star]"
                       (change)="rating.set(star)"
                     />
-                    <mat-icon class="!h-8 !w-8 !text-[32px] !leading-none" [class.text-amber-500]="star <= rating()" [class.text-slate-300]="star > rating()" aria-hidden="true">star</mat-icon>
+                    <mat-icon class="!h-8 !w-8 !text-[32px] !leading-none" [class]="star <= rating() ? '!text-amber-500' : '!text-slate-300'" aria-hidden="true">star</mat-icon>
                   </label>
                 }
               </div>
@@ -283,7 +283,7 @@ const LONG_REVIEW = 260;
             </div>
 
             <p class="mt-4 flex gap-2 text-xs leading-5 text-slate-600">
-              <mat-icon class="!h-4 !w-4 shrink-0 !text-[16px] text-slate-400" aria-hidden="true">info</mat-icon>
+              <mat-icon class="!h-4 !w-4 shrink-0 !text-[16px] !text-slate-400" aria-hidden="true">info</mat-icon>
               {{ 'Your rating, review, name and the line about you appear on Zebron’s home page once a Zebron administrator approves them. Please don’t include phone numbers, email addresses or other private details.' | t }}
             </p>
 

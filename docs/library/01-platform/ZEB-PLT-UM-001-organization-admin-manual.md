@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.13
+version: 1.14
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -73,6 +73,11 @@ ZEB-PLT-UM-003 (Member guide). The French version of this manual is
    your **NIU** and **RCCM** (optional).
 4. **Save Draft** to finish later, or **Submit Application**.
 
+> **Sign in with the future owner's account.** The account that sends the
+> application becomes the **Owner**, whoever is written as Primary Contact.
+> The form offers Community, Learning, Knowledge Center and Mailbox; request the
+> others later in **Contract & Billing** (§8).
+
 **Follow it**
 
 Open **View application status**. It moves through **Submitted → Under Review
@@ -81,8 +86,8 @@ see **Application requires changes** with the reason. After you submit, only
 Zebron can change it.
 
 The country sets your currency (FCFA in Cameroon, US dollars in the United
-States), time zone and default language. Owners and administrators can change
-them later in **Settings → Organization → Country and business**.
+States), time zone and default language. You cannot change them yourself today:
+ask Zebron with **My Account → Help & Support**.
 
 Each person can also choose **Français** or **English** in the country and
 language menu at the top of the page. In French, all organization pages
@@ -91,7 +96,7 @@ Business Operations, Knowledge Center, mailbox) show Zebron's own text in
 French. What your organization writes (course lessons, posts, articles,
 emails) stays in the language it was written in.
 
-**Complete onboarding** (the primary contact, now the **Owner**)
+**Complete onboarding** (the person who applied, now the **Owner**)
 
 1. **Organization Profile**: name, description, website, phone, email,
    location.
@@ -102,8 +107,11 @@ emails) stays in the language it was written in.
    notifications and brand colors.
 5. On the review page, choose **Go to Partner Dashboard**.
 
-Each step saves as you go. You can change these settings later in
-**Administration → Organization Setup / Configuration**.
+Each step saves as you go. **Check the organization profile carefully:** once
+saved it is read-only, and Zebron support corrects it for you. The
+configuration can be changed in **Administration → Configuration → Update
+configuration**; its choices are saved but have no visible effect yet. The role
+is chosen in each invitation, and the color in **Appearance** (§7).
 
 ## 5. Your dashboard
 
@@ -117,10 +125,14 @@ your role:
 | --- | --- |
 | Application cards (Community, Test Center, Knowledge Center…) | Everyone. Staff and above see a **gear** (management); members an **arrow** |
 | **Administration** | Managers, administrators, owners |
-| **Organization Setup**, **Configuration**, **Audit Log** | Administrators and owners |
-| **Contract & Billing**, **Support Tickets**, **Dashboard Banners** | Managers and above |
+| **Employees** | Managers, administrators, owners |
 | **Mailbox** | Managers and above, and staff given a departmental mailbox |
 | **My Account** (Profile, Help & Support) | Everyone |
+
+Inside **Administration**: **Contract & Billing**, **Support Tickets**,
+**Application settings**, **Dashboard Banners** and **Staff & Access Management**
+(managers and above); **Organization Setup**, **Configuration**, **Appearance**
+and the **Audit Log** (administrators and owners).
 
 An amber **Complete your profile** banner shows until a person adds their first
 and last name.
@@ -138,7 +150,11 @@ press Enter.
 2. In **Staff & Access Management**, choose **Invite member**.
 3. Type the email address and pick a role. You can only choose roles **below
    your own**.
-4. Send. The person gets an email with a link.
+4. Send. The person gets an email with a link. You can also **Share invite on
+   WhatsApp**.
+
+An invitation ends after 7 days. Sent invitations are not listed and cannot be
+cancelled: check the address before you send.
 
 **What the invited person does:** open the link, **Sign in** with the invited
 email (or **Create Account** first), choose **Accept Invitation**, then **Go to
@@ -148,8 +164,7 @@ Partner Portal**.
 >
 > - "The signed-in account does not match the email address…": sign out and
 >   sign in with the invited address (**Use Another Account**).
-> - "This invitation is no longer available": it expired or was cancelled.
->   Send a new one.
+> - "This invitation is no longer available": it has expired. Send a new one.
 > - "This invitation has already been accepted": the person is already a
 >   member.
 
@@ -178,7 +193,7 @@ ownership).
 
 ## 7. Branding (owners and administrators)
 
-1. Open **Settings** from the dashboard, then **Appearance → Show**.
+1. Open **Administration**, then **Appearance → Show**.
 2. Pick one of eight colors and a **Page background** (**Plain**, **Tinted**,
    **Gray** or **Dark gray**). The preview shows the result.
 3. Press **Save**. Every page of your organization changes at once.
@@ -296,7 +311,7 @@ the manual ZEB-INV-UM-001.
 
 ## 8. Contract & Billing and requests to Zebron
 
-Open **Contract & Billing** from the dashboard (managers and above).
+Open **Administration → Contract & Billing** (managers and above).
 
 - **Contract**: number, plan, status (Active, Ending, Ended), dates, the
   30-day notice period and the agreement version.
@@ -522,6 +537,7 @@ reason on that page; contact Zebron.
 
 ## 18. Related documents
 
+- ZEB-PLT-TM-001 Training: configure your organization from start to finish
 - ZEB-OPS-SOP-001 Organization onboarding (Zebron team)
 - ZEB-PLT-UM-003 Member guide
 - ZEB-POS-UM-001 Zebron POS: Cashier and manager manual
@@ -546,3 +562,4 @@ reason on that page; contact Zebron.
 | 1.11 | 2026-12-23 | Zebron platform team (written with Claude) | Employees card on the Partner Dashboard. Owner approval needed |
 | 1.12 | 2026-12-23 | Zebron platform team (written with Claude) | §7: Equipment and Equipment to return on the employee record (Assets & Inventory). Owner approval needed |
 | 1.13 | 2026-12-23 | Zebron platform team (written with Claude) | §12: Reviews and feedback on the organization's courses. Owner approval needed |
+| 1.14 | 2026-12-23 | Zebron platform team (written with Claude) | §4 to §8 corrected against the real pages: the owner is the account that applies; the profile is read-only after onboarding; country is changed by Zebron; what is inside Administration; invitations. Owner approval needed |
