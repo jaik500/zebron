@@ -1,13 +1,14 @@
-import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
 
 import { I18nService } from '../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
-import { SERIES_DOTS, gaugePaths, miniBars, slices } from './charts';
+import { LINE_STYLES, SERIES_DOTS, gaugePaths, lineRuns, miniBars, niceMax, slices } from './charts';
 
 /**
  * Generic chart pieces for dashboard widgets (inline SVG, no chart library):
  * a big number with mini bars and trends, a half-circle gauge, ranked bars,
- * shares as pie, donut or bars, and bars over time with a line. They only
+ * shares as pie, donut or bars, bars over time with a line, and up to three
+ * periods as lines on one graph. They only
  * draw what they are given; each application turns its data into these
  * inputs. Labels are English and translated here.
  */
@@ -247,6 +248,90 @@ export class DashBarsLineComponent {
         return { x: index * slot + slot * 0.15, w: slot * 0.7, y: 120 - h, h, title: `${labels[index] ?? ''}: ${value}${u.length ? ` · ${u[index]}` : ''}` };
       }),
       line: u.map((value, index) => `${index * slot + slot / 2},${120 - (value / max) * 110}`).join(' '),
+    };
+  });
+}
+
+export interface CompareSeries {
+  key: string;
+  label: string;
+  /** One value per x label; null: no data (the line breaks). */
+  values: readonly (number | null)[];
+  /** Shown next to the name (null: no data). */
+  total: number | null;
+}
+
+/** Up to three periods on one graph, each a line over the same steps (months, weeks or days). */
+@Component({
+  selector: 'zb-dash-compare-lines',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [TranslatePipe],
+  template: `
+    @let c = chart();
+    <p class="mb-1 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-600">
+      @for (line of c.lines; track line.key) {
+        <span class="inline-flex items-center gap-1.5">
+          <svg viewBox="0 0 20 6" class="h-1.5 w-5" aria-hidden="true"><line x1="0" y1="3" x2="20" y2="3" stroke-width="3" [class]="line.style.stroke" [attr.stroke-dasharray]="line.style.dash || null" /></svg>
+          <span class="font-semibold text-navy">{{ line.label }}</span>
+          <span>{{ line.empty ? ('No data' | t) : line.total === null ? '' : fmt(line.total) }}</span>
+        </span>
+      }
+    </p>
+    <svg viewBox="0 0 320 150" class="h-48 w-full" role="group" [attr.aria-label]="ariaLabel()">
+      @for (tick of c.ticks; track tick.y) {
+        <line x1="28" [attr.y1]="tick.y" x2="312" [attr.y2]="tick.y" class="stroke-slate-200" stroke-width="0.5" />
+        <text x="24" [attr.y]="tick.y + 3" text-anchor="end" class="fill-slate-500 text-[8px]">{{ tick.text }}</text>
+      }
+      @for (line of c.lines; track line.key) {
+        @for (run of line.runs; track $index) {
+          <polyline [attr.points]="run" fill="none" [class]="line.style.stroke" stroke-width="1.5" [attr.stroke-dasharray]="line.style.dash || null" />
+        }
+        @for (point of line.points; track $index) {
+          <circle [attr.cx]="point.x" [attr.cy]="point.y" r="3" class="cursor-pointer" [class]="line.style.fill" role="button" tabindex="0" [attr.aria-label]="point.title"
+            (click)="picked.emit({ key: line.key, step: point.step })" (keydown.enter)="picked.emit({ key: line.key, step: point.step })"><title>{{ point.title }}</title></circle>
+        }
+      }
+      @for (label of c.labels; track label.x) {
+        <text [attr.x]="label.x" y="146" text-anchor="middle" class="fill-slate-500 text-[8px]">{{ label.text }}</text>
+      }
+    </svg>
+  `,
+})
+export class DashCompareLinesComponent {
+  readonly labels = input<readonly string[]>([]);
+  readonly series = input<readonly CompareSeries[]>([]);
+  readonly ariaLabel = input('');
+  /** A point was clicked: the series key and the step's index. */
+  readonly picked = output<{ key: string; step: number }>();
+
+  private readonly i18n = inject(I18nService);
+
+  protected fmt(value: number): string {
+    return numberFormat(this.i18n, value);
+  }
+
+  protected readonly chart = computed(() => {
+    const labels = this.labels();
+    const slot = 284 / Math.max(labels.length, 1);
+    const x = (index: number) => Math.round((28 + index * slot + slot / 2) * 10) / 10;
+    const max = niceMax(Math.max(0, ...this.series().flatMap((item) => item.values.map((value) => value ?? 0))));
+    const y = (value: number) => Math.round((132 - (value / max) * 124) * 10) / 10;
+    const every = Math.ceil(labels.length / 14);
+    return {
+      ticks: [0, 0.5, 1].map((f) => ({ y: y(max * f), text: this.fmt(max * f) })),
+      labels: labels.map((text, index) => ({ x: x(index), text })).filter((_, index) => index % every === 0),
+      lines: this.series().slice(0, LINE_STYLES.length).map((item, index) => {
+        const all = item.values.map((value, step) => ({ value, step, x: x(step), y: y(value ?? 0), title: `${item.label} · ${labels[step] ?? ''}: ${value === null ? '—' : this.fmt(value)}` }));
+        return {
+          key: item.key,
+          label: item.label,
+          total: item.total,
+          empty: all.every((point) => point.value === null),
+          style: LINE_STYLES[index],
+          runs: lineRuns(all).map((run) => run.map((point) => `${point.x},${point.y}`).join(' ')),
+          points: all.filter((point) => point.value !== null),
+        };
+      }),
     };
   });
 }

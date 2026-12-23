@@ -5,7 +5,13 @@ import {
   INSIGHTS_ADMIN_ENDPOINT,
   INSIGHTS_COLLECTION,
   INSIGHTS_ENDPOINT,
-  INSIGHTS_RANGES,
+  INSIGHTS_SINCE,
+  COMPARE_METRICS,
+  CompareMetric,
+  INSIGHTS_RECORD_KINDS,
+  InsightsComparison,
+  InsightsRecordKind,
+  InsightsRecordsPage,
   InsightsCountry,
   InsightsCountryFilter,
   InsightsDayDoc,
@@ -21,7 +27,12 @@ import {
   monthTotals,
   incrementTree,
   isRobotUserAgent,
+  comparableKind,
+  isOutcomeMetric,
+  parsePeriod,
+  periodSteps,
   rangeDays,
+  stepValue,
   utcDay,
 } from '../app/core/insights/insights';
 import { VitalsRecord } from '../app/core/performance/web-vitals';
@@ -43,6 +54,8 @@ const RECENT_DAY_CACHE_MS = 60 * 1000;
 const OUTCOMES_CACHE_MS = 15 * 60 * 1000;
 const NAMES_CACHE_MS = 60 * 60 * 1000;
 const MONTHLY_CACHE_MS = 60 * 60 * 1000;
+/** Records listed at a time when drilling down. */
+const RECORDS_PAGE = 25;
 /** Months shown on the monthly conversions chart. */
 const MONTHS = 6;
 
@@ -61,8 +74,10 @@ function clientAddress(req: express.Request): string | undefined {
  * The Management dashboard on the server:
  * - `POST /api/insights`: anonymous visit beacons (InsightsService), added up in memory;
  * - `recordVitals`: the speed records of `POST /api/vitals`, added up the same way;
- * - `GET /api/admin/insights?range=7|30|90&country=all|US|CM`: the report (platform admins), with the
- *   previous period and the same days a year earlier; `view=monthly` gives the last 6 months instead.
+ * - `GET /api/admin/insights?period=1|7|30|90|180|365|from_to&country=all|US|CM`: the report (platform admins), with the
+ *   previous period and the same days a year earlier; `view=monthly` gives the last 6 months instead;
+ *   `view=compare&metric=&periods=2026,2025,2024` gives 2 or 3 years, quarters or months step by step;
+ *   `view=records&kind=signUps&period=[&after=]` lists the records behind an outcome, 25 at a time.
  * Rollups: insightsDaily/{yyyy-mm-dd} (field `d`, a map per country, not indexed).
  */
 export function registerInsightsRoutes(app: express.Express, deps: InsightsDeps): { recordVitals: (req: express.Request, record: VitalsRecord) => void } {
@@ -112,6 +127,7 @@ export function registerInsightsRoutes(app: express.Express, deps: InsightsDeps)
     const now = Date.now();
     const recent = new Set([utcDay(now), utcDay(now - DAY_MS)]);
     const stale = days.filter((day) => {
+      if (day < INSIGHTS_SINCE) return false; // nothing was counted then: no read
       const cached = dayCache.get(day);
       return !cached || now - cached.readAt > (recent.has(day) ? RECENT_DAY_CACHE_MS : PAST_DAY_CACHE_MS);
     });
@@ -189,6 +205,101 @@ export function registerInsightsRoutes(app: express.Express, deps: InsightsDeps)
     return value;
   }
 
+  const stepCache = new Map<string, { value: number | null; at: number }>();
+
+  /** An outcome counted for one step; finished steps are kept a day. */
+  async function stepCount(metric: 'signUps' | 'jobApplications' | 'enrolments', country: InsightsCountryFilter, from: string, to: string, today: string): Promise<number | null> {
+    const scope = metric === 'signUps' ? country : 'all';
+    const key = `${metric}:${scope}:${from}:${to}`;
+    const cached = stepCache.get(key);
+    if (cached && Date.now() - cached.at < (to <= today ? DAY_MS : OUTCOMES_CACHE_MS)) return cached.value;
+    const value = await count(
+      metric === 'signUps' ? between(usersQuery(scope), 'createdAt', from, to)
+        : metric === 'jobApplications' ? between(firestore.collection('jobApplications'), 'createdAt', from, to)
+          : between(firestore.collectionGroup('courseProgress'), 'startedAt', from, to),
+    );
+    if (stepCache.size > 1000) stepCache.clear();
+    if (value !== null) stepCache.set(key, { value, at: Date.now() });
+    return value;
+  }
+
+  /** 2 or 3 periods of the same kind, step by step. */
+  async function compare(metric: CompareMetric, country: InsightsCountryFilter, periods: string[], today: string): Promise<InsightsComparison | null> {
+    const kind = comparableKind(periods, today);
+    if (!kind) return null;
+    const tomorrow = utcDay(Date.parse(`${today}T00:00:00Z`) + DAY_MS);
+    const series = await Promise.all(periods.map(async (period) => {
+      const steps = periodSteps(period);
+      let values: (number | null)[];
+      if (isOutcomeMetric(metric)) {
+        values = await Promise.all(steps.map((step) => (step.from > today ? null : stepCount(metric, country, step.from, step.to, today))));
+      } else {
+        const days = steps.map((step) => {
+          const from = step.from < INSIGHTS_SINCE ? INSIGHTS_SINCE : step.from;
+          const to = step.to < tomorrow ? step.to : tomorrow;
+          const length = Math.round((Date.parse(to) - Date.parse(from)) / DAY_MS);
+          return length > 0 ? rangeDays(length, utcDay(Date.parse(to) - DAY_MS)) : [];
+        });
+        const docs = new Map((await dayDocs(days.flat())).map((doc) => [doc.day, doc]));
+        values = days.map((list) => (list.length ? stepValue(list.map((day) => docs.get(day) ?? { day }), country, metric, kind) : null));
+      }
+      // Unique devices of several steps cannot be added up.
+      const unique = metric === 'visitors' || metric === 'members';
+      const known = values.filter((value): value is number => value !== null);
+      return { period, values, total: unique || !known.length ? null : known.reduce((a, b) => a + b, 0) };
+    }));
+    return { metric, country, kind, series };
+  }
+
+  const text = (value: unknown): string => (typeof value === 'string' ? value.trim() : '');
+
+  /** The records counted by an outcome, newest first: the same queries as the counts. */
+  async function records(kind: InsightsRecordKind, country: InsightsCountryFilter, from: string, to: string | null, after: string): Promise<InsightsRecordsPage> {
+    const sources: Record<InsightsRecordKind, { query: Query; field: string }> = {
+      signUps: { query: usersQuery(country), field: 'createdAt' },
+      jobApplications: { query: firestore.collection('jobApplications'), field: 'createdAt' },
+      enrolments: { query: firestore.collectionGroup('courseProgress'), field: 'startedAt' },
+      completions: { query: firestore.collectionGroup('courseProgress'), field: 'completedAt' },
+      examsTaken: { query: firestore.collection('quizResults'), field: 'createdAt' },
+      examsPassed: { query: firestore.collection('quizResults').where('passed', '==', true), field: 'createdAt' },
+      organizations: { query: firestore.collection('organizations'), field: 'createdAt' },
+    };
+    const { query, field } = sources[kind];
+    let q = between(query, field, from, to).orderBy(field, 'desc').limit(RECORDS_PAGE + 1);
+    if (after) {
+      const last = await firestore.doc(after).get();
+      if (last.exists) q = q.startAfter(last);
+    }
+    const found = (await q.get()).docs;
+    const page = found.slice(0, RECORDS_PAGE);
+    // Learners are named from their account when the record has no name.
+    const learner = (doc: (typeof page)[number]) => text(doc.get('userId')) || doc.ref.parent.parent?.id || '';
+    const people = new Map<string, string>();
+    if (kind !== 'signUps' && kind !== 'jobApplications' && kind !== 'organizations') {
+      const ids = [...new Set(page.filter((doc) => !text(doc.get('learnerName'))).map(learner).filter(Boolean))];
+      if (ids.length) for (const user of await firestore.getAll(...ids.map((id) => firestore.doc(`users/${id}`)))) people.set(user.id, text(user.get('displayName')));
+    }
+    return {
+      records: page.map((doc) => {
+        const at = doc.get(field);
+        const base = { id: doc.ref.path, at: at instanceof Timestamp ? at.toMillis() : 0 };
+        const score = doc.get('scorePercentage') ?? doc.get('score') ?? doc.get('percentage');
+        switch (kind) {
+          case 'signUps': return { ...base, name: text(doc.get('displayName')), detail: text(doc.get('country')) };
+          case 'jobApplications': return { ...base, name: text(doc.get('name')), detail: [text(doc.get('jobTitle')), text(doc.get('organizationName'))].filter(Boolean).join(' · ') };
+          case 'organizations': return { ...base, name: text(doc.get('name')), detail: '' };
+          case 'enrolments':
+          case 'completions': return { ...base, name: text(doc.get('learnerName')) || people.get(learner(doc)) || '', detail: text(doc.get('courseTitle')) };
+          default: return { ...base, name: people.get(learner(doc)) || '', detail: [text(doc.get('quizName')) || text(doc.get('quizTitle')), typeof score === 'number' ? `${Math.round(score)}%` : ''].filter(Boolean).join(' · ') };
+        }
+      }),
+      next: found.length > RECORDS_PAGE ? page[page.length - 1].ref.path : null,
+    };
+  }
+
+  /** A record path this list can continue from (never any other document). */
+  const AFTER = /^(users\/[^/]+(\/courseProgress\/[^/]+)?|(jobApplications|quizResults|organizations)\/[^/]+)$/;
+
   const names = new Map<string, { name: string; at: number }>();
 
   async function addNames(report: InsightsReport): Promise<void> {
@@ -241,10 +352,13 @@ export function registerInsightsRoutes(app: express.Express, deps: InsightsDeps)
       res.status(401).json({ error: 'Sign in again.' });
       return;
     }
-    const range = Number(req.query['range']);
+    const now = Date.now();
+    const today = utcDay(now);
+    // range: pages opened before periods had their own setting.
+    const period = parsePeriod(String(req.query['period'] ?? req.query['range'] ?? ''), today);
     const countryParam = String(req.query['country'] ?? 'all');
-    if (!(INSIGHTS_RANGES as readonly number[]).includes(range) || !['all', 'US', 'CM'].includes(countryParam)) {
-      res.status(400).json({ error: 'Choose a range of 7, 30 or 90 days and a country of all, US or CM.' });
+    if (!period || !['all', 'US', 'CM'].includes(countryParam)) {
+      res.status(400).json({ error: 'Choose a period of at most 366 days that is not in the future, and a country.' });
       return;
     }
     const country = countryParam as InsightsCountryFilter;
@@ -254,20 +368,38 @@ export function registerInsightsRoutes(app: express.Express, deps: InsightsDeps)
         res.json({ country, months: await monthly(country) });
         return;
       }
-      const now = Date.now();
-      const today = utcDay(now);
-      const previousEnd = utcDay(now - range * DAY_MS);
-      const yearEnd = utcDay(now - 365 * DAY_MS);
-      const days = rangeDays(range, today);
+      if (req.query['view'] === 'compare') {
+        const metric = String(req.query['metric'] ?? '') as CompareMetric;
+        const comparison = COMPARE_METRICS.includes(metric) ? await compare(metric, country, String(req.query['periods'] ?? '').split(','), today) : null;
+        if (comparison) res.json(comparison);
+        else res.status(400).json({ error: 'Choose 2 or 3 different periods of the same kind: years, quarters or months.' });
+        return;
+      }
+      if (req.query['view'] === 'records') {
+        const kind = String(req.query['kind'] ?? '') as InsightsRecordKind;
+        const after = String(req.query['after'] ?? '');
+        if (!INSIGHTS_RECORD_KINDS.includes(kind) || (after && !AFTER.test(after))) {
+          res.status(400).json({ error: 'These records are not available.' });
+          return;
+        }
+        res.json(await records(kind, country, period.from, period.to < today ? utcDay(Date.parse(`${period.to}T00:00:00Z`) + DAY_MS) : null, after));
+        return;
+      }
+      const range = period.days;
+      const end = Date.parse(`${period.to}T00:00:00Z`);
+      const previousEnd = utcDay(end - range * DAY_MS);
+      const yearEnd = utcDay(end - 365 * DAY_MS);
+      const days = rangeDays(range, period.to);
+      const until = period.to < today ? utcDay(end + DAY_MS) : null;
       const previousDays = rangeDays(range, previousEnd);
       const yearDays = rangeDays(range, yearEnd);
       const [docs, previousDocs, yearDocs] = await Promise.all([dayDocs(days), dayDocs(previousDays), dayDocs(yearDays)]);
-      const report = buildInsightsReport(docs, range, country, today);
+      const report = buildInsightsReport(docs, range, country, period.to);
       const previous = compareTotals(buildInsightsReport(previousDocs, range, country, previousEnd));
       const lastYear = compareTotals(buildInsightsReport(yearDocs, range, country, yearEnd));
       const withOutcomes = req.query['outcomes'] !== '0';
       const [counts, previousCounts] = await Promise.all([
-        withOutcomes ? outcomes(country, days[0], null) : Promise.resolve(undefined),
+        withOutcomes ? outcomes(country, days[0], until) : Promise.resolve(undefined),
         withOutcomes ? outcomes(country, previousDays[0], days[0], true) : Promise.resolve(undefined),
         addNames(report),
       ]);

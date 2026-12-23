@@ -7,6 +7,7 @@ import {
   change,
   channelOf,
   cleanInsightsBeacon,
+  comparableKind,
   compareTotals,
   landingKey,
   landingOf,
@@ -14,9 +15,12 @@ import {
   lastMonths,
   monthDays,
   monthTotals,
+  parsePeriod,
+  periodSteps,
+  stepValue,
 } from '../../src/app/core/insights/insights';
-import { arcPath, gaugePaths, miniBars, niceMax, slices, weekly } from '../../src/app/shared/dashboards/charts/charts';
-import { INSIGHTS_AREA, INSIGHTS_WIDGETS, insightsScope, insightsWidget, newWidget } from '../../src/app/features/admin/pages/insights/insights-widgets';
+import { arcPath, gaugePaths, lineRuns, miniBars, niceMax, slices, weekly } from '../../src/app/shared/dashboards/charts/charts';
+import { INSIGHTS_AREA, INSIGHTS_WIDGETS, comparePeriodChoices, comparePeriods, insightsScope, insightsWidget, newWidget } from '../../src/app/features/admin/pages/insights/insights-widgets';
 import { DEFAULT_PERSONAL_ID, cleanLayouts, defaultLayouts, maxWidgetsOf, preferenceIdOf } from '../../src/app/shared/dashboards/personal-dashboards';
 
 describe('channelOf', () => {
@@ -148,12 +152,14 @@ describe('Management dashboard widgets on the dashboard engine', () => {
   it('works out the period and country, so widgets on the same scope share one load', () => {
     const page = { filters: { period: '30', country: 'CM' } };
     const config = (widget: ReturnType<typeof newWidget>) => widget.config;
-    expect(insightsScope('insights.kpi', config(newWidget('kpi')), page)).toEqual({ range: 30, country: 'CM' });
-    expect(insightsScope('insights.gauge', config(newWidget('gauge')), page)).toEqual({ range: 30, country: 'CM' });
-    expect(insightsScope('insights.kpi', config(newWidget('kpi', { period: '7' })), page)).toEqual({ range: 7, country: 'CM' });
-    expect(insightsScope('insights.countries', config(newWidget('countries')), page)).toEqual({ range: 30, country: 'all' });
-    expect(insightsScope('insights.channels', config(newWidget('channels', { period: '90', country: 'US' })), page)).toEqual({ range: 90, country: 'US' });
-    expect(insightsScope('insights.kpi', {}, {})).toEqual({ range: 30, country: 'all' });
+    expect(insightsScope('insights.kpi', config(newWidget('kpi')), page)).toEqual({ period: '30', country: 'CM' });
+    expect(insightsScope('insights.gauge', config(newWidget('gauge')), page)).toEqual({ period: '30', country: 'CM' });
+    expect(insightsScope('insights.kpi', config(newWidget('kpi', { period: '7' })), page)).toEqual({ period: '7', country: 'CM' });
+    expect(insightsScope('insights.countries', config(newWidget('countries')), page)).toEqual({ period: '30', country: 'all' });
+    expect(insightsScope('insights.channels', config(newWidget('channels', { period: '90', country: 'US' })), page)).toEqual({ period: '90', country: 'US' });
+    expect(insightsScope('insights.kpi', {}, {})).toEqual({ period: '30', country: 'all' });
+    expect(insightsScope('insights.kpi', config(newWidget('kpi')), { filters: { period: '2026-01-01_2026-03-31', country: 'all' } }).period).toBe('2026-01-01_2026-03-31');
+    expect(insightsScope('insights.kpi', {}, { filters: { period: '45' } }).period).toBe('30');
   });
 
   it('titles widgets from their settings', () => {
@@ -161,6 +167,58 @@ describe('Management dashboard widgets on the dashboard engine', () => {
     expect(kpi.titleOf?.({ metric: 'signUps' })).toBe('Sign-ups');
     expect(insightsWidget('visits')!.titleOf?.({})).toBe('');
     expect(insightsWidget('monthly')!.subtitleOf?.({ country: 'page' }, { filters: { country: 'US' } } as never)).toEqual([{ text: 'Last 6 months' }, { text: 'United States' }]);
+  });
+});
+
+describe('periods', () => {
+  it('reads durations and custom dates, and refuses the rest', () => {
+    const today = '2026-12-23';
+    expect(parsePeriod('1', today)).toEqual({ from: today, to: today, days: 1 });
+    expect(parsePeriod('180', today)?.days).toBe(180);
+    expect(parsePeriod('2026-01-01_2026-01-31', today)).toEqual({ from: '2026-01-01', to: '2026-01-31', days: 31 });
+    for (const bad of ['', '45', '2026-02-01_2026-01-01', '2026-12-01_2026-12-24', '2023-12-31_2024-01-02', '2024-01-01_2026-01-01', '2026-02-30_2026-03-02', 'x_y']) expect(parsePeriod(bad, today)).toBeNull();
+  });
+
+  it('cuts years into months, quarters into weeks and months into days', () => {
+    expect(periodSteps('2026')).toHaveLength(12);
+    expect(periodSteps('2026').at(-1)).toEqual({ from: '2026-12-01', to: '2027-01-01' });
+    const quarter = periodSteps('2026-Q4');
+    expect(quarter[0]).toEqual({ from: '2026-10-01', to: '2026-10-08' });
+    expect(quarter.at(-1)).toEqual({ from: '2026-12-31', to: '2027-01-01' });
+    expect(periodSteps('2024-02')).toHaveLength(29);
+  });
+
+  it('compares 2 or 3 different periods of one kind that have started', () => {
+    const today = '2026-12-23';
+    expect(comparableKind(['2026', '2025', '2024'], today)).toBe('year');
+    expect(comparableKind(['2026-Q4', '2025-Q4'], today)).toBe('quarter');
+    expect(comparableKind(['2026-12', '2025-12'], today)).toBe('month');
+    for (const bad of [['2026'], ['2026', '2026'], ['2026', '2025-12'], ['2027', '2026'], ['2024', '2023'], ['2026', 'x']]) expect(comparableKind(bad, today)).toBeNull();
+  });
+
+  it('works out relative periods and offers only periods that exist', () => {
+    expect(comparePeriods({}, '2026-12-23')).toEqual(['2026', '2025', '2024']);
+    expect(comparePeriods({ first: 'm0', second: 'm1', third: 'none' }, '2027-01-05')).toEqual(['2027-01', '2026-12']);
+    expect(comparePeriods({ first: '2026', second: 'y0', third: 'none' }, '2026-12-23')).toEqual(['2026']);
+    const choices = comparePeriodChoices('2026-05-10').map((choice) => choice.value);
+    expect(choices).toContain('2026-Q2');
+    expect(choices).toContain('2024-01');
+    expect(choices).not.toContain('2026-Q3');
+    expect(choices).not.toContain('2026-06');
+    expect(new Set(choices).size).toBe(choices.length);
+    expect(insightsWidget('compare')!.subtitleOf?.({ first: '2026', second: '2025-12', third: 'none' }, {} as never)).toEqual([{ text: 'All countries' }]);
+  });
+
+  it('adds a step up with the unique-visitor letter of its length', () => {
+    const docs = [{ day: '2026-12-22', d: { CM: { visits: 3, u: { d: 3, w: 2, m: 1 } }, US: { visits: 1, u: { d: 1 } } } }];
+    expect(stepValue(docs, 'all', 'visits', 'year')).toBe(4);
+    expect(stepValue(docs, 'CM', 'visitors', 'year')).toBe(1);
+    expect(stepValue(docs, 'CM', 'visitors', 'month')).toBe(3);
+  });
+
+  it('breaks a line where there is no data', () => {
+    expect(lineRuns([1, null, 2, 0].map((value) => ({ value }))).map((run) => run.length)).toEqual([1, 2]);
+    expect(lineRuns([{ value: null }])).toEqual([]);
   });
 });
 

@@ -1,5 +1,59 @@
 /** French: Admin → Management dashboard (features/admin/pages/insights, core/insights). */
+const MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const MONTHS_FR = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
+/** "December 2026" and "Q4 2026" for the Compare periods widget, 2024 to next year. */
+const COMPARE_PERIODS: Record<string, string> = {};
+for (let year = 2024; year <= new Date().getUTCFullYear() + 1; year++) {
+  MONTHS_EN.forEach((month, index) => (COMPARE_PERIODS[`${month} ${year}`] = `${MONTHS_FR[index]} ${year}`));
+  for (let quarter = 1; quarter <= 4; quarter++) COMPARE_PERIODS[`Q${quarter} ${year}`] = `T${quarter} ${year}`;
+}
+
 export const FR_INSIGHTS: Readonly<Record<string, string>> = {
+  ...COMPARE_PERIODS,
+  'View records': 'Voir les enregistrements',
+  'View days': 'Voir les jours',
+  'Click a point for its details.': 'Cliquez sur un point pour voir le détail.',
+  'No name': 'Sans nom',
+  'Day': 'Jour',
+  'No records in this period.': 'Aucun enregistrement pour cette période.',
+  'These records are for all countries.': 'Ces enregistrements concernent tous les pays.',
+  'These records are not available.': 'Ces enregistrements ne sont pas disponibles.',
+  'Open the full admin page': 'Ouvrir la page d’administration complète',
+  'Visits are anonymous: Zebron keeps daily counts, not who visited. Days without visits are left out.': 'Les visites sont anonymes : Zebron garde des totaux par jour, pas qui a visité. Les jours sans visite ne sont pas affichés.',
+  '1 day (today)': '1 jour (aujourd’hui)',
+  '6 months': '6 mois',
+  '12 months': '12 mois',
+  'Custom dates…': 'Dates au choix…',
+  'Choose a start date before the end date, not in the future and at most {0} days apart.': 'Choisissez une date de début avant la date de fin, pas dans le futur et à {0} jours d’écart au plus.',
+  'Choose a period of at most 366 days that is not in the future, and a country.': 'Choisissez une période d’au plus 366 jours, pas dans le futur, et un pays.',
+  '{0} to {1}': 'Du {0} au {1}',
+  'Compare periods': 'Comparer des périodes',
+  'One number for 2 or 3 years, quarters or months as lines on the same graph, for example 2024, 2025 and 2026.': 'Un chiffre pour 2 ou 3 années, trimestres ou mois, en lignes sur le même graphique, par exemple 2024, 2025 et 2026.',
+  'First period': 'Première période',
+  'Second period': 'Deuxième période',
+  'Third period': 'Troisième période',
+  'This year': 'Cette année',
+  'Last year': 'L’année dernière',
+  'Two years ago': 'Il y a deux ans',
+  'This month': 'Ce mois-ci',
+  'Last month': 'Le mois dernier',
+  'This month last year': 'Ce mois-ci l’an dernier',
+  'Month by month': 'Mois par mois',
+  'Week by week': 'Semaine par semaine',
+  'Day by day': 'Jour par jour',
+  'W{0}': 'S{0}',
+  'No data': 'Aucune donnée',
+  'Visits compared': 'Visites comparées',
+  'Unique visitors compared': 'Visiteurs uniques comparés',
+  'Page views compared': 'Pages vues comparées',
+  'Active members compared': 'Membres actifs comparés',
+  'New visitors compared': 'Nouveaux visiteurs comparés',
+  'Sign-ups compared': 'Inscriptions comparées',
+  'Job applications compared': 'Candidatures comparées',
+  'Course enrolments compared': 'Inscriptions aux cours comparées',
+  'Visits are counted since {0}; earlier dates have no data.': 'Les visites sont comptées depuis le {0} ; aucune donnée avant.',
+  'This number is for all countries.': 'Ce chiffre concerne tous les pays.',
+  'Choose 2 or 3 different periods of the same kind: years, quarters or months.': 'Choisissez 2 ou 3 périodes différentes du même type : années, trimestres ou mois.',
   'Management dashboard': 'Tableau de bord de direction',
   'How Zebron is doing: visitors, interest, outcomes and speed.': 'Où en est Zebron : visiteurs, intérêt, résultats et rapidité.',
   'Refresh': 'Actualiser',

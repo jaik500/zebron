@@ -11,6 +11,7 @@
  * (insightsDaily/{yyyy-mm-dd}) at most once a minute per server instance.
  */
 
+import { customDates } from '../../shared/dashboards/page-filters';
 import { VITALS_METRICS, VITALS_THRESHOLDS, VitalsMetric, VitalsRecord, routeGroup } from '../performance/web-vitals';
 
 export const INSIGHTS_ENDPOINT = '/api/insights';
@@ -25,8 +26,12 @@ export type InsightsCountryFilter = 'all' | 'US' | 'CM';
 export const INSIGHTS_DEVICES = ['phone', 'tablet', 'computer'] as const;
 export type InsightsDevice = (typeof INSIGHTS_DEVICES)[number];
 
-export const INSIGHTS_RANGES = [7, 30, 90] as const;
-export type InsightsRange = (typeof INSIGHTS_RANGES)[number];
+/** Periods ending today, in days: 1 day, 7, 30 and 90 days, 6 and 12 months. */
+export const INSIGHTS_RANGES = [1, 7, 30, 90, 180, 365] as const;
+/** Custom dates: not before Zebron's first records, at most a year. */
+export const INSIGHTS_DATES = { min: '2024-01-01', maxDays: 366 } as const;
+/** No visit was counted before this day (the counter's first release was 22 December 2026): earlier days are not read. */
+export const INSIGHTS_SINCE = '2026-12-22';
 
 /** Most page views one beacon may carry. */
 export const INSIGHTS_MAX_VIEWS = 40;
@@ -857,4 +862,102 @@ export function monthTotals(docs: readonly InsightsDayDoc[], country: InsightsCo
     }
   }
   return { visits: sum.visits ?? 0, visitors: sum.u?.m ?? 0 };
+}
+
+/** A period from its setting: a number of days ending today ('30') or custom dates ('2026-01-01_2026-03-31'); null when not allowed. */
+export function parsePeriod(value: string, today = utcDay()): { from: string; to: string; days: number } | null {
+  const range = Number(value);
+  if ((INSIGHTS_RANGES as readonly number[]).includes(range)) return { from: rangeDays(range, today)[0], to: today, days: range };
+  return customDates(value, INSIGHTS_DATES, today);
+}
+
+// ---------------------------------------------------------------------------
+// Comparing periods: 2 or 3 years, quarters or months on one graph
+// ---------------------------------------------------------------------------
+
+export const COMPARE_METRICS = ['visits', 'visitors', 'views', 'members', 'newVisitors', 'signUps', 'jobApplications', 'enrolments'] as const;
+export type CompareMetric = (typeof COMPARE_METRICS)[number];
+export type ComparePeriodKind = 'year' | 'quarter' | 'month';
+/** Counted from Zebron's records (any date), not by the visit counter. */
+export const isOutcomeMetric = (metric: string): metric is 'signUps' | 'jobApplications' | 'enrolments' =>
+  metric === 'signUps' || metric === 'jobApplications' || metric === 'enrolments';
+
+export interface InsightsComparison {
+  metric: CompareMetric;
+  country: InsightsCountryFilter;
+  kind: ComparePeriodKind;
+  /** One value per step of the period (month, week or day); null: not counted, or still to come. */
+  series: { period: string; values: (number | null)[]; total: number | null }[];
+}
+
+const COMPARE_PERIOD = /^(20\d{2})(?:-Q([1-4])|-(0[1-9]|1[0-2]))?$/;
+
+/** '2026' is a year, '2026-Q4' a quarter, '2026-12' a month. */
+export function comparePeriodKind(period: string): ComparePeriodKind | null {
+  const match = COMPARE_PERIOD.exec(period);
+  return !match ? null : match[2] ? 'quarter' : match[3] ? 'month' : 'year';
+}
+
+/** The kind of 2 or 3 different periods that can share a graph: the same kind, from 2024, already started. */
+export function comparableKind(periods: readonly string[], today = utcDay()): ComparePeriodKind | null {
+  const kind = comparePeriodKind(periods[0] ?? '');
+  const ok = kind && periods.length >= 2 && periods.length <= 3 && new Set(periods).size === periods.length
+    && periods.every((period) => comparePeriodKind(period) === kind && periodSteps(period)[0].from >= INSIGHTS_DATES.min && periodSteps(period)[0].from <= today);
+  return ok ? kind : null;
+}
+
+/** The steps of a period: a year's 12 months, a quarter's weeks (from its first day), a month's days. `to` is exclusive. */
+export function periodSteps(period: string): { from: string; to: string }[] {
+  const match = COMPARE_PERIOD.exec(period);
+  if (!match) return [];
+  const year = Number(match[1]);
+  const day = (y: number, month: number, date = 1) => new Date(Date.UTC(y, month, date)).toISOString().slice(0, 10);
+  if (!match[2] && !match[3]) return Array.from({ length: 12 }, (_, month) => ({ from: day(year, month), to: day(year, month + 1) }));
+  const first = match[2] ? (Number(match[2]) - 1) * 3 : Number(match[3]) - 1;
+  const end = day(year, first + (match[2] ? 3 : 1));
+  const size = match[2] ? 7 : 1;
+  const steps: { from: string; to: string }[] = [];
+  for (let date = 1; day(year, first, date) < end; date += size) {
+    const to = day(year, first, date + size);
+    steps.push({ from: day(year, first, date), to: to < end ? to : end });
+  }
+  return steps;
+}
+
+/** One visit number for a step, from its day documents; unique devices use the freshness letter of the step's length. */
+export function stepValue(docs: readonly InsightsDayDoc[], country: InsightsCountryFilter, metric: CompareMetric, kind: ComparePeriodKind): number {
+  const sum: InsightsCounters = {};
+  for (const doc of docs) for (const code of INSIGHTS_COUNTRIES) if (country === 'all' || code === country) mergeCounters(sum, doc.d?.[code]);
+  const letter = kind === 'year' ? 'm' : kind === 'quarter' ? 'w' : 'd';
+  switch (metric) {
+    case 'visits': return sum.visits ?? 0;
+    case 'views': return sum.views ?? 0;
+    case 'newVisitors': return sum.new ?? 0;
+    case 'visitors': return sum.u?.[letter] ?? 0;
+    case 'members': return sum.s?.[letter] ?? 0;
+    default: return 0;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Drill-down: the records behind an outcome (platform administrators)
+// ---------------------------------------------------------------------------
+
+export const INSIGHTS_RECORD_KINDS = ['signUps', 'jobApplications', 'enrolments', 'completions', 'examsTaken', 'examsPassed', 'organizations'] as const;
+export type InsightsRecordKind = (typeof INSIGHTS_RECORD_KINDS)[number];
+
+export interface InsightsRecord {
+  id: string;
+  /** Milliseconds. */
+  at: number;
+  /** The person or organization ('' when the record has no name). */
+  name: string;
+  /** The job, course or test, or the account's country. */
+  detail: string;
+}
+
+export interface InsightsRecordsPage {
+  records: InsightsRecord[];
+  /** Pass as `after` for the next page; null at the end. */
+  next: string | null;
 }

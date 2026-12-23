@@ -8,6 +8,27 @@
 export const SERIES_DOTS = ['bg-brand', 'bg-sky-500', 'bg-amber-500', 'bg-emerald-500', 'bg-violet-500', 'bg-rose-500', 'bg-slate-400'];
 export const SERIES_FILLS = ['fill-brand', 'fill-sky-500', 'fill-amber-500', 'fill-emerald-500', 'fill-violet-500', 'fill-rose-500', 'fill-slate-400'];
 
+/** Line series: colour and dash, so lines differ without colour too. */
+export const LINE_STYLES = [
+  { stroke: 'stroke-brand', fill: 'fill-brand', dash: '' },
+  { stroke: 'stroke-amber-500', fill: 'fill-amber-500', dash: '6 3' },
+  { stroke: 'stroke-sky-500', fill: 'fill-sky-500', dash: '2 3' },
+] as const;
+
+/** Points of a line as separate runs: a null breaks the line (no data is not zero). */
+export function lineRuns<T extends { value: number | null }>(points: readonly T[]): T[][] {
+  const runs: T[][] = [];
+  let run: T[] = [];
+  for (const point of points) {
+    if (point.value === null) {
+      if (run.length) runs.push(run);
+      run = [];
+    } else run.push(point);
+  }
+  if (run.length) runs.push(run);
+  return runs;
+}
+
 function polar(cx: number, cy: number, r: number, angle: number): [number, number] {
   return [Math.round((cx + r * Math.cos(angle)) * 100) / 100, Math.round((cy + r * Math.sin(angle)) * 100) / 100];
 }

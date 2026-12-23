@@ -1,5 +1,5 @@
 /**
- * Page filters for dashboards (pure, no Angular): buttons at the top of a
+ * Page filters for dashboards (pure, no Angular): dropdowns at the top of a
  * dashboard page, such as period and country, that widgets may follow.
  * The page puts their values in DashboardContext.filters; a widget setting
  * with the value FOLLOW_PAGE follows the filter of the same key.
@@ -10,6 +10,24 @@ export interface PageFilter {
   label: string;
   choices: { value: string; label: string }[];
   defaultValue: string;
+  /** Adds "Custom dates…": two dates kept as yyyy-mm-dd_yyyy-mm-dd (see customDates). */
+  dates?: { min: string; maxDays: number };
+}
+
+const DATES = /^(\d{4}-\d{2}-\d{2})_(\d{4}-\d{2}-\d{2})$/;
+
+/** The two dates (inclusive) and number of days of a custom dates value, or null when it is not one or breaks the limits. */
+export function customDates(value: string, limits: { min: string; maxDays: number }, today = new Date().toISOString().slice(0, 10)): { from: string; to: string; days: number } | null {
+  const match = DATES.exec(value);
+  if (!match) return null;
+  const [, from, to] = match;
+  const start = Date.parse(`${from}T00:00:00Z`);
+  const end = Date.parse(`${to}T00:00:00Z`);
+  if (Number.isNaN(start) || Number.isNaN(end) || from < limits.min || to > today || start > end) return null;
+  // Date.parse accepts 2026-02-31 in some engines: the day must read back the same.
+  if (new Date(start).toISOString().slice(0, 10) !== from || new Date(end).toISOString().slice(0, 10) !== to) return null;
+  const days = Math.round((end - start) / 86_400_000) + 1;
+  return days <= limits.maxDays ? { from, to, days } : null;
 }
 
 /** The setting value that means "follow the page's filter". */
