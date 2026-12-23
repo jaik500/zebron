@@ -3,7 +3,7 @@ id: ZEB-INV-ARC-001
 title: "Zebron Assets & Inventory (design)"
 application: Zebron Assets & Inventory
 type: Architecture
-version: 0.7
+version: 0.8
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -18,8 +18,8 @@ language: en
 # Zebron Assets & Inventory: design
 
 **Draft for the owner's approval.** Phase 1 is on zebron.org since
-23 December 2026 (ZEB-PLT-RN-095), switched on per organization. Phase 2 is
-built and on staging only; the other phases are not built. Where phases 1 and 2
+23 December 2026 (ZEB-PLT-RN-095), phase 2 since ZEB-PLT-RN-096, switched on
+per organization. The other phases are not built. Where phases 1 and 2
 differ from the text below, sections 15.4 and 15.5 are right.
 
 This document turns the ideas and the screen mockup the owner approved on
@@ -1253,7 +1253,7 @@ TM-T20IV and a label printer, Android and iPhone cameras, a USB scanner, and Zeb
 the first user. By script: the generated labels (all three layouts, SVG and
 PDF at 203 and 300 dpi) were read back, QR and Code 128.
 
-### 15.5 Phase 2 as built (23 December 2026, staging only)
+### 15.5 Phase 2 as built (23 December 2026, ZEB-PLT-RN-096)
 
 | Subject | As built |
 | --- | --- |
@@ -1276,10 +1276,11 @@ built):** `items` (also `kind: "stock"`), `transfers`, `counts` with `pages` and
 `results`, `summaries`, `signals`, `stores/*/refunds`, and the counters
 `transfers`, `counts` and `tag_ITM`.
 
-**Open point:** deleting an organization's POS data while it keeps
-Assets & Inventory deletes `products` and `stockMovements`, which both now use.
-Decide before phase 2 is released: keep them when inventory is on, or warn the
-owner that the stock goes too.
+**Decided for the release:** deleting an organization's POS data while it has
+(or had) Assets & Inventory keeps `products` and `stockMovements` of each store,
+because both applications use them. Sales, refunds, tills, day closes and till
+settings go. The deletion screen says so (`posCollectionsToDelete`,
+`organization-data-deletion-policy.ts`).
 
 **Release order for production** (each step on the owner's words): 1. rules and
 indexes of the `zebron-pos` database; 2. functions `inventoryAction`,
@@ -1424,3 +1425,4 @@ with phase 1). Messages people can meet show the ID.
 | 0.5 | 2026-12-23 | Zebron platform team (written with Claude) | Receipt paper layout for the Epson TM-T20IV; decision 15 answered; a return list stays open until licence seats are free |
 | 0.6 | 2026-12-23 | Zebron platform team (written with Claude) | Phase 1 released to zebron.org after the owner tried it (ZEB-PLT-RN-095) |
 | 0.7 | 2026-12-23 | Zebron platform team (written with Claude) | Phase 2 built and on staging: section 15.5 records where it differs, the collections to add to offboarding, and the release order; error area `RFD` |
+| 0.8 | 2026-12-23 | Zebron platform team (written with Claude) | Phase 2 released (ZEB-PLT-RN-096); stock stays when only the POS data is deleted |

@@ -265,7 +265,7 @@ ou kg. Importer à nouveau met à jour les produits qui ont le même code-barres
 Chaque vente baisse le stock. Les produits au niveau de stock bas ou en
 dessous affichent **Bas**.
 
-**Corriger le stock** (en test, pas encore sur la vraie caisse ; demande une
+**Corriger le stock** (demande une
 connexion) : ouvrez le produit, cliquez sur **Ajuster le stock** et choisissez
 la raison : marchandise reçue, retrouvé, perdu ou volé, utilisé par nous, ou le
 nombre était faux. Chaque correction est enregistrée avec votre nom. Si votre
@@ -291,8 +291,7 @@ l'opérateur.
 cochez **Seulement annulations, retraits et réimpressions**. Les ventes faites
 hors ligne apparaissent une fois envoyées par la caisse.
 
-**Rembourser de la marchandise** (en test, pas encore sur la vraie caisse ;
-demande une
+**Rembourser de la marchandise** (demande une
 connexion)
 
 1. Trouvez la vente et cliquez sur **Rembourser…**.
@@ -387,4 +386,4 @@ mélangeraient.
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-05 | Équipe plateforme Zebron (rédigé avec Claude) | Premier brouillon, à partir de l'application (textes anglais et français) et des articles du Centre de connaissances |
 | 1.0 | 2026-12-05 | Propriétaire de Zebron | Approuvé (« Yes, approve them ») ; version 1.0 |
-| 1.1 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Remboursements et **Ajuster le stock** (sur la caisse de test seulement). Approbation du propriétaire nécessaire |
+| 1.1 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Remboursements et **Ajuster le stock** (publiés avec ZEB-PLT-RN-096). Approbation du propriétaire nécessaire |

@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.6
+version: 1.7
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -634,7 +634,7 @@ account.
    keep the file and escalate as urgent.
 3. No, never. The note explains the difference.
 
-**Refunds and stock corrections (staging only)**
+**Refunds and stock corrections**
 
 *Demonstrate:* as manager, **⋮ → Journal → Refund…** on a cash sale: one piece,
 **Can be sold again**, a reason. Then **Products → Adjust stock**, reason
@@ -800,8 +800,7 @@ outcomes and speed", "How Zebron counts visits (privacy)".
 get it back.
 
 > **On zebron.org** for organizations Zebron switches it on for. Do not promise
-> stock and counts (second part below, **staging only**), purchase orders or the
-> map of dependencies (not built). Practise on staging.
+> purchase orders or the map of dependencies (not built). Practise on staging.
 
 **Demonstrate** (Douala Supermarket → **Assets and inventory**)
 
@@ -841,7 +840,7 @@ get it back.
 4. No. **Replace damaged tag** prints the same number.
 5. They scanned the tag of another organization. Nothing about it is shown.
 
-### Second part: stock, transfers and counts (staging only)
+### Second part: stock, transfers and counts
 
 **Goal:** follow goods from delivery to the till to the count. One process, start
 to finish, about 45 minutes. You need a manager, a staff member and the test till.
@@ -910,3 +909,4 @@ scanning for equipment", "Giving equipment to people and getting it back".
 | 1.4 | 2026-12-23 | Zebron platform team (written with Claude) | Module 15: maintenance mode and the switches close pages to visitors |
 | 1.5 | 2026-12-23 | Zebron platform team (written with Claude) | Module 17: Assets & Inventory is on zebron.org. Owner approval needed |
 | 1.6 | 2026-12-23 | Zebron platform team (written with Claude) | Module 17, second part (stock, transfers, counts) and refunds in Module 13: staging only. Owner approval needed |
+| 1.7 | 2026-12-23 | Zebron platform team (written with Claude) | Module 13 refunds and Module 17 second part are on zebron.org. Owner approval needed |
