@@ -207,3 +207,16 @@ describe('chart helpers', () => {
     expect(niceMax(4)).toBe(5);
   });
 });
+
+describe('signUpRate', () => {
+  it('is sign-ups per visitor when there are enough visitors', async () => {
+    const { signUpRate } = await import('../../src/app/features/admin/pages/insights/insights-widgets');
+    expect(signUpRate(2, 100)).toBe(0.02);
+  });
+  it('is null with no visitors, no count, or more sign-ups than visitors', async () => {
+    const { signUpRate } = await import('../../src/app/features/admin/pages/insights/insights-widgets');
+    expect(signUpRate(9, 1)).toBeNull();
+    expect(signUpRate(1, 0)).toBeNull();
+    expect(signUpRate(null, 10)).toBeNull();
+  });
+});

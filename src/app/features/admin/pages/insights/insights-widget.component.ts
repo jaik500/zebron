@@ -16,7 +16,7 @@ import { I18nService } from '../../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 import { VITALS_METRICS, VITALS_THRESHOLDS, VitalsMetric } from '../../../../core/performance/web-vitals';
 import { SERIES_DOTS, SERIES_FILLS, gaugePaths, miniBars, niceMax, slices, weekly } from './insights-charts';
-import { GAUGE_METRICS, InsightsWidget, KPI_METRICS } from './insights-widgets';
+import { GAUGE_METRICS, InsightsWidget, KPI_METRICS, signUpRate } from './insights-widgets';
 
 const RATING_CLASSES: Record<VitalsRating, string> = {
   good: 'bg-emerald-50 text-emerald-800 border-emerald-200',
@@ -385,10 +385,12 @@ export class InsightsWidgetComponent {
       switch (metric) {
         case 'signUpRate': {
           const signUps = r.outcomes?.signUps ?? null;
-          share = signUps !== null && visitors ? signUps / visitors : null;
+          share = signUpRate(signUps, visitors);
           scale = 0.1;
           decimals = 1;
-          note = '{0} sign-ups from {1} unique visitors (dial: 0–10%)';
+          note = share === null && signUps
+            ? 'Not enough visit data yet: {0} sign-ups, {1} unique visitors counted'
+            : '{0} sign-ups from {1} unique visitors (dial: 0–10%)';
           noteParams = [this.fmt(signUps ?? 0), this.fmt(visitors)];
           break;
         }
@@ -493,7 +495,7 @@ export class InsightsWidgetComponent {
       { label: 'Test Center results', value: o.examsTaken, note: 'Practice and exams', params: [] },
       { label: 'Passed', value: o.examsPassed, note: passRate ? '{0} pass rate' : '', params: [passRate] },
       { label: 'Organizations provisioned', value: o.organizations, note: 'New partner organizations', params: [] },
-      { label: 'Visits per sign-up', value: o.signUps ? Math.round(((r?.totals.visits ?? 0) / o.signUps) * 10) / 10 : null, note: 'Conversion: lower is better', params: [] },
+      { label: 'Visits per sign-up', value: o.signUps && signUpRate(o.signUps, r?.totals.visitors ?? 0) !== null ? Math.round(((r?.totals.visits ?? 0) / o.signUps) * 10) / 10 : null, note: 'Conversion: lower is better', params: [] },
     ];
   });
 
@@ -514,7 +516,7 @@ export class InsightsWidgetComponent {
     const height = 124;
     const slot = plot / Math.max(months.length, 1);
     const maxBar = niceMax(Math.max(0, ...months.flatMap((m) => series.map((s) => m[s.key] ?? 0))));
-    const rates = months.map((m) => (m.signUps !== null && m.visitors ? m.signUps / m.visitors : null));
+    const rates = months.map((m) => signUpRate(m.signUps, m.visitors));
     const maxRate = niceMax(Math.max(0.01, ...rates.map((rate) => rate ?? 0)) * 100) / 100;
     const barWidth = (slot * 0.7) / Math.max(series.length, 1);
     const monthName = new Intl.DateTimeFormat(this.i18n.language() === 'fr' ? 'fr-FR' : 'en-US', { month: 'short', timeZone: 'UTC' });

@@ -184,6 +184,7 @@ export const FR_INSIGHTS: Readonly<Record<string, string>> = {
   'vs previous period': 'par rapport à la période précédente',
   'vs last year': 'par rapport à l’an dernier',
   'Sign-up rate (right axis)': 'Taux d’inscription (axe de droite)',
+  'Not enough visit data yet: {0} sign-ups, {1} unique visitors counted': 'Pas encore assez de visites comptées : {0} inscriptions, {1} visiteurs uniques',
   '{0} sign-ups from {1} unique visitors (dial: 0–10%)': '{0} inscriptions pour {1} visiteurs uniques (cadran : 0–10 %)',
   '{0} page loads measured; good on LCP, INP and CLS': '{0} chargements mesurés ; bons pour LCP, INP et CLS',
   '{0} passed of {1} Test Center results': '{0} réussites sur {1} résultats au Test Center',

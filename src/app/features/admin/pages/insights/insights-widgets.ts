@@ -363,3 +363,13 @@ export function dataNeeds(
   }
   return { reports: [...reports.values()], monthly: [...monthly] };
 }
+
+/**
+ * Sign-ups per unique visitor, or null when it cannot be trusted: no visitors,
+ * or more sign-ups than visitors (visits are counted only since the counter
+ * started, while every new account counts as a sign-up).
+ */
+export function signUpRate(signUps: number | null | undefined, visitors: number): number | null {
+  if (signUps === null || signUps === undefined || !visitors || signUps > visitors) return null;
+  return signUps / visitors;
+}
