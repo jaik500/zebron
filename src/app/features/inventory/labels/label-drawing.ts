@@ -8,7 +8,7 @@ import { QUIET_MODULES, code128 } from './code128';
  * the same. Pure: tests/unit/inventory-labels.test.ts reads the codes back.
  */
 
-export type LayoutId = 'a4-3x8' | 'thermal-50x25';
+export type LayoutId = 'a4-3x8' | 'receipt-80' | 'thermal-50x25';
 
 export interface Layout {
   id: LayoutId;
@@ -19,7 +19,11 @@ export interface Layout {
   label: { width: number; height: number };
   margin: { x: number; y: number };
   /** Narrowest bar a printer of this kind draws well, and the step bars must fit (thermal: 203 dots per inch). */
-  bar: { min: number; step: number };
+  bar: { min: number; step: number; inset: number; height: number; gap: number };
+  pad: { x: number; y: number };
+  /** The QR code: at least 15 mm, so a phone reads it at arm's length. With a step, its squares are whole printer dots. */
+  qr: { min: number; max: number; step: number; gap: number };
+  text: { tag: number; small: number; logo: boolean };
 }
 
 export const LAYOUTS: Record<LayoutId, Layout> = {
@@ -31,7 +35,26 @@ export const LAYOUTS: Record<LayoutId, Layout> = {
     rows: 8,
     label: { width: 70, height: 37 },
     margin: { x: 0, y: 0.5 },
-    bar: { min: 0.19, step: 0 },
+    bar: { min: 0.19, step: 0, inset: 5, height: 8, gap: 1.5 },
+    pad: { x: 5, y: 4 },
+    qr: { min: 15, max: 22, step: 0, gap: 2.5 },
+    text: { tag: 4.2, small: 2.8, logo: true },
+  },
+  // Epson TM-T20IV and similar: 203 dots per inch, prints 72 mm of an 80 mm roll, from 3 mm. One tag
+  // per page, so the printer cuts after each. The page is square: a page wider than it is long gets
+  // turned by many receipt printer drivers. The end stays blank, to fold behind or cut off.
+  'receipt-80': {
+    id: 'receipt-80',
+    name: 'Receipt paper 80 mm (Epson TM-T20IV)',
+    page: { width: 80, height: 80 },
+    columns: 1,
+    rows: 1,
+    label: { width: 72, height: 48 },
+    margin: { x: 3, y: 0 },
+    bar: { min: 0.25, step: 0.125, inset: 0, height: 8, gap: 2 },
+    pad: { x: 2, y: 2 },
+    qr: { min: 25, max: 34, step: 0.125, gap: 3.5 },
+    text: { tag: 5, small: 3.4, logo: false },
   },
   'thermal-50x25': {
     id: 'thermal-50x25',
@@ -41,7 +64,10 @@ export const LAYOUTS: Record<LayoutId, Layout> = {
     rows: 1,
     label: { width: 50, height: 25 },
     margin: { x: 0, y: 0 },
-    bar: { min: 0.25, step: 0.125 },
+    bar: { min: 0.25, step: 0.125, inset: 0, height: 5, gap: 1 },
+    pad: { x: 2, y: 2 },
+    qr: { min: 15, max: 20, step: 0, gap: 2.5 },
+    text: { tag: 3.6, small: 2.6, logo: false },
   },
 };
 
@@ -125,8 +151,19 @@ export function qrShapes(text: string, x: number, y: number, size: number): Shap
   return shapes;
 }
 
+/** The side of a QR code on this layout: the smallest one with squares of whole dots, or as large as fits. */
+function qrSize(text: string, layout: Layout, room: number): number {
+  const { min, max, step } = layout.qr;
+  if (!step) return Math.max(min, Math.min(room, max));
+  const qr = qrcode(0, 'M');
+  qr.addData(text, 'Byte');
+  qr.make();
+  const count = qr.getModuleCount();
+  return Math.min(max, Math.ceil(min / count / step - 1e-9) * step * count);
+}
+
 /** The width of one bar module, or 0 when the barcode cannot be printed well in `width` millimetres. */
-export function barModule(text: string, width: number, bar: Layout['bar']): number {
+export function barModule(text: string, width: number, bar: Pick<Layout['bar'], 'min' | 'step'>): number {
   const modules = code128(text).width + 2 * QUIET_MODULES;
   let module = Math.min(width / modules, 0.4);
   if (bar.step) module = Math.floor(module / bar.step + 1e-9) * bar.step;
@@ -148,21 +185,18 @@ const LINE = 1.2;
 /** One label, from its top left corner. */
 export function drawLabel(layout: Layout, content: LabelContent, options: LabelOptions): Shape[] {
   const shapes: Shape[] = [];
-  const thermal = layout.id === 'thermal-50x25';
   const { width, height } = layout.label;
-  const pad = thermal ? { x: 2, y: 2 } : { x: 5, y: 4 };
-  const inner = { width: width - 2 * pad.x, height: height - 2 * pad.y };
-  const barHeight = thermal ? 5 : 8;
-  const bars = options.barcode ? barcodeShapes(content.tag, thermal ? 0 : pad.x, height - pad.y - barHeight, thermal ? width : inner.width, barHeight, layout.bar) : [];
-  const upper = bars.length ? inner.height - barHeight - (thermal ? 1 : 1.5) : inner.height;
-  // At least 15 mm, so a phone reads it at arm's length.
-  const qr = Math.max(15, Math.min(upper, thermal ? 20 : 22));
+  const { pad, bar, text: letters } = layout;
+  const inner = height - 2 * pad.y;
+  const bars = options.barcode ? barcodeShapes(content.tag, bar.inset, height - pad.y - bar.height, width - 2 * bar.inset, bar.height, bar) : [];
+  const upper = bars.length ? inner - bar.height - bar.gap : inner;
+  const qr = qrSize(content.link, layout, upper);
   shapes.push(...qrShapes(content.link, pad.x, pad.y, qr));
 
-  const left = pad.x + qr + 2.5;
+  const left = pad.x + qr + layout.qr.gap;
   const room = width - pad.x - left;
   let y = pad.y;
-  if (options.logo && !thermal) {
+  if (options.logo && letters.logo) {
     const scale = Math.min(room / options.logo.width, 6 / options.logo.height);
     const size = { width: options.logo.width * scale, height: options.logo.height * scale };
     shapes.push({ kind: 'image', x: left, y, ...size, data: options.logo.data });
@@ -176,12 +210,12 @@ export function drawLabel(layout: Layout, content: LabelContent, options: LabelO
     }
   };
   // The tag is never cut: smaller letters when it is long.
-  let tagSize = thermal ? 3.6 : 4.2;
+  let tagSize = letters.tag;
   while (tagSize > 1.6 && textWidth(content.tag, tagSize, true) > room) tagSize -= 0.1;
   shapes.push({ kind: 'text', x: left, y: y + tagSize * 0.8, size: tagSize, bold: true, text: content.tag });
   y += tagSize * LINE + 0.4;
-  const small = thermal ? 2.6 : 2.8;
-  if (options.name) write(content.name, small, false, options.logo && !thermal ? 1 : 2);
+  const small = letters.small;
+  if (options.name) write(content.name, small, false, options.logo && letters.logo ? 1 : 2);
   if (options.serial && content.serial) write(`S/N ${content.serial}`, small - 0.2, false, 1);
   shapes.push(...bars);
   return shapes;

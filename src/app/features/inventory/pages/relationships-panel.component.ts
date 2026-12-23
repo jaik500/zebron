@@ -36,7 +36,7 @@ interface Target {
       </div>
 
       @if (adding()) {
-        <form class="mt-3 grid gap-3 rounded-xl border border-slate-200 p-3" (ngSubmit)="add()" data-testid="rel-form">
+        <form class="mt-3 grid grid-cols-1 gap-3 rounded-xl border border-slate-200 p-3" (ngSubmit)="add()" data-testid="rel-form">
           <label class="field">{{ 'This item…' | t }}
             <select name="type" [ngModel]="choiceIndex()" (ngModelChange)="setChoice(+$event)" data-testid="rel-type">
               @for (item of choices(); track $index) {
@@ -56,7 +56,7 @@ interface Target {
           @if (target(); as chosen) {
             <p class="m-0 flex items-center gap-2 rounded-lg bg-brand-soft px-3 py-2 text-sm">
               <span class="min-w-0 flex-1 truncate"><strong>{{ chosen.name }}</strong> {{ chosen.detail }}</span>
-              <button type="button" class="font-semibold text-brand hover:underline" (click)="target.set(null)">{{ 'Change' | t }}</button>
+              <button type="button" class="shrink-0 font-semibold text-brand hover:underline" (click)="target.set(null)">{{ 'Change' | t }}</button>
             </p>
           } @else {
             <div class="flex items-end gap-2">
@@ -72,7 +72,7 @@ interface Target {
             }
             <ul class="m-0 max-h-48 list-none overflow-y-auto rounded-lg border border-slate-200 p-0 text-sm">
               @for (item of found(); track item.id) {
-                <li><button type="button" class="w-full px-3 py-2 text-left hover:bg-brand-faint" (click)="target.set(item)" data-testid="rel-found"><strong>{{ item.name }}</strong> <span class="text-xs text-slate-500">{{ item.detail }}</span></button></li>
+                <li><button type="button" class="w-full px-3 py-2 text-left hover:bg-brand-faint" (click)="target.set(item)" data-testid="rel-found"><strong>{{ item.name }}</strong>&ngsp;<span class="text-xs text-slate-500">{{ item.detail }}</span></button></li>
               } @empty {
                 <li class="px-3 py-2 text-slate-500">{{ (searching() ? 'Loading…' : search().trim() || kind() !== 'ci' ? 'Nothing matches.' : 'Type at least 2 letters.') | t }}</li>
               }

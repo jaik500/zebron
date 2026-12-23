@@ -66,7 +66,6 @@ export const FR_INVENTORY: Readonly<Record<string, string>> = {
   'Equipment to return': 'Équipements à rendre',
   Equipment: 'Équipements',
   'Assets and inventory': 'Équipements et inventaire',
-  'Everything was returned.': 'Tout a été rendu.',
   'No equipment.': 'Aucun équipement.',
   'Returned {date}': 'Rendu le {date}',
   'Closed {date}': 'Clos le {date}',
@@ -359,4 +358,7 @@ export const FR_INVENTORY: Readonly<Record<string, string>> = {
   '“{value}” is not a date. Use 31/01/2027 or 2027-01-31.': '« {value} » n’est pas une date. Utilisez 31/01/2027 ou 2027-01-31.',
   '“{value}” is not a number.': '« {value} » n’est pas un nombre.',
   '“{value}” cannot be used for “{field}”.': '« {value} » ne peut pas être utilisé pour « {field} ».',
+  'Receipt paper 80 mm (Epson TM-T20IV)': 'Papier de caisse 80 mm (Epson TM-T20IV)',
+  'Receipt paper is not sticky, and it fades with heat and light: these tags are temporary. Tape them on or put them in a clear sleeve. For equipment you keep, use A4 label sheets.': 'Le papier de caisse ne colle pas et s’efface avec la chaleur et la lumière : ces étiquettes sont provisoires. Fixez-les avec du ruban adhésif ou glissez-les dans une pochette transparente. Pour le matériel que vous gardez, utilisez des planches d’étiquettes A4.',
+  'Print at 100% (actual size), without “fit to page”. Try one tag first.': 'Imprimez à 100 % (taille réelle), sans « ajuster à la page ». Essayez d’abord avec une seule étiquette.',
 };

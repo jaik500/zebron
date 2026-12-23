@@ -70,7 +70,7 @@ import { KeyWedge } from './scan/scan-code';
               <form class="card mx-auto max-w-xl p-5" (ngSubmit)="setUp()" data-testid="inventory-setup">
                 <h2 class="m-0 text-lg font-semibold text-navy">{{ 'Set up Assets & Inventory' | t }}</h2>
                 <p class="mt-1 text-sm text-slate-600">{{ 'This adds common item types (laptop, phone, licence, internet line and others). You can change everything later under Rules.' | t }}</p>
-                <div class="mt-4 grid gap-4 sm:grid-cols-2">
+                <div class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <label class="field">{{ 'Letters at the start of your tags' | t }}
                     <input name="prefix" [(ngModel)]="prefix" maxlength="4" required autocapitalize="characters" class="uppercase" data-testid="setup-prefix" />
                     <span class="hint">{{ 'For example ZB gives tags such as ZB-LAP-0001.' | t }}</span>

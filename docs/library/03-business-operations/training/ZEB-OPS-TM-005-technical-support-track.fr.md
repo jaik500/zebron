@@ -299,6 +299,24 @@ On peut vous demander des chiffres. Suivez d’abord le module 16.
 **Voir les enregistrements** montre des noms : ne les copiez ni dans un message ni dans
 une présentation.
 
+### Questions sur Équipements et inventaire
+
+**En préproduction (staging) seulement.** Aux clients : cela n’existe pas encore.
+Pour l’essai du propriétaire et les collègues en staging :
+
+| Question | Réponse |
+| --- | --- |
+| Je ne vois pas Équipements et inventaire | Le propriétaire de l’organisation le demande dans **Contrat et facturation → Applications**. Un membre ne voit que **Mes équipements** |
+| Qui a l’ordinateur DS-LAP-0001 ? | Seuls les gestionnaires et au-dessus le voient. Ne le dites à personne d’autre |
+| Introuvable dans cette organisation (ZINV-TAG-002) | Scannez encore, ou tapez l’étiquette. Un gestionnaire peut ajouter l’élément |
+| Étiquette d’une autre organisation (ZINV-TAG-003) | Normal : rien n’est montré à son sujet. Ne dites jamais quelle organisation |
+| La caméra ne démarre pas (ZINV-TAG-004) | Autorisez la caméra pour le site, ou tapez l’étiquette |
+| Les étiquettes ne tombent pas en face de la planche | Imprimez à 100 %, sans « ajuster à la page » ; A4, 3 × 8, 70 × 37 mm |
+| L’étiquette sortie de l’imprimante de caisse s’est effacée | Le papier de caisse s’efface et ne colle pas. Réimprimez-la (**Remplacer une étiquette abîmée**) sur une planche A4 |
+| Supprimer un élément ajouté par erreur | Impossible. Corrigez-le, ou un administrateur le met hors service |
+| La personne est partie et la liste reste ouverte | Un élément n’est pas repris, ou une licence n’est pas libérée : **Retours** |
+| La valeur comptable est-elle bonne pour les impôts ? | C’est une estimation de gestion. Leur comptable décide |
+
 ## 12. Mises en situation
 
 Cachez la réponse, décidez à voix haute (sécurité, qui répond, priorité, prochaine
@@ -801,5 +819,5 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | 0.1 | 2026-12-23 | Zebron platform team (written with Claude) | Première version |
 | 1.0 | 2026-12-23 | Zebron platform team (written with Claude) | Approuvé par le propriétaire de Zebron |
 | 1.1 | 2026-12-23 | Zebron platform team (written with Claude) | Zebron POS : ne pas encore le proposer aux clients (décision du propriétaire de Zebron) |
-| 1.2 | 2026-12-23 | Zebron platform team (written with Claude) | Identifiants `ZINV` (Équipements et inventaire, staging seulement) |
+| 1.2 | 2026-12-23 | Zebron platform team (written with Claude) | Identifiants `ZINV` et questions probables sur Équipements et inventaire (staging seulement) |
 | 1.3 | 2026-12-23 | Zebron platform team (written with Claude) | Avis sur les cours (staging seulement) |

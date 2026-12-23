@@ -288,6 +288,24 @@ You may be asked for numbers. Learn module 16 first.
 
 **View records** shows names: do not copy them into a message or a slide.
 
+### Assets & Inventory questions
+
+**On staging only.** To customers: it does not exist yet. For the owner's trial
+and for colleagues on staging:
+
+| Question | Answer |
+| --- | --- |
+| I do not see Assets and inventory | The owner requests it in **Contract & Billing → Applications**. A member sees only **My equipment** |
+| Who has the laptop DS-LAP-0001? | Only managers and above see it. Do not tell anyone else |
+| Not found in this organization (ZINV-TAG-002) | Scan again, or type the tag. A manager can add the item |
+| This tag belongs to another organization (ZINV-TAG-003) | Correct: nothing about it is shown. Never say which organization |
+| The camera does not start (ZINV-TAG-004) | Allow the camera for the site, or type the tag |
+| The labels do not match the sheet | Print at 100%, without "fit to page"; paper A4, 3 × 8, 70 × 37 mm |
+| The tag printed on the till printer faded | Receipt paper fades and is not sticky. Print it again (**Replace damaged tag**) on an A4 label sheet |
+| Delete an item added by mistake | Not possible. Correct it, or an administrator takes it out of use |
+| The person left and the list is still open | Something is not taken back, or a licence seat is not free: **Returns** |
+| Is the book value right for tax? | It is a management estimate. Their accountant decides |
+
 ## 12. Scenarios
 
 Cover the answer, decide aloud (safety, owner, priority, next step), then
@@ -769,5 +787,5 @@ number of sales, exact message, and "nothing was cleared".
 | 0.1 | 2026-12-23 | Zebron platform team (written with Claude) | First draft |
 | 1.0 | 2026-12-23 | Zebron platform team (written with Claude) | Approved by the Zebron owner |
 | 1.1 | 2026-12-23 | Zebron platform team (written with Claude) | Zebron POS: not to be offered to customers yet (decision of the Zebron owner) |
-| 1.2 | 2026-12-23 | Zebron platform team (written with Claude) | Error IDs `ZINV` (Assets & Inventory, staging only) |
+| 1.2 | 2026-12-23 | Zebron platform team (written with Claude) | Error IDs `ZINV` and likely questions about Assets & Inventory (staging only) |
 | 1.3 | 2026-12-23 | Zebron platform team (written with Claude) | Course reviews (staging only) |

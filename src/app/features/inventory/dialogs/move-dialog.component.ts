@@ -39,7 +39,7 @@ const EXPLAIN: Partial<Record<ItemAction, string>> = {
         <button type="button" (click)="ref.close()" class="rounded-md p-1 text-slate-500 hover:bg-slate-100" [attr.aria-label]="'Close' | t"><mat-icon>close</mat-icon></button>
       </div>
 
-      <div class="grid min-h-0 flex-1 content-start gap-4 overflow-y-auto p-5">
+      <div class="grid min-h-0 flex-1 grid-cols-1 content-start gap-4 overflow-y-auto p-5">
         @if (explanation) {
           <p class="m-0 text-sm text-slate-600">{{ explanation | t }}</p>
         }
@@ -61,7 +61,7 @@ const EXPLAIN: Partial<Record<ItemAction, string>> = {
               @for (person of shownPeople(); track person.id) {
                 <label class="flex cursor-pointer items-center gap-2 border-b border-slate-100 px-3 py-2 text-sm last:border-0 hover:bg-brand-faint">
                   <input type="radio" name="person" [value]="person.id" [ngModel]="targetId()" (ngModelChange)="targetId.set($event)" />
-                  <span class="min-w-0"><span class="font-semibold">{{ person.name }}</span> <span class="text-xs text-slate-500">{{ person.jobTitle }}</span></span>
+                  <span class="min-w-0"><span class="font-semibold">{{ person.name }}</span>&ngsp;<span class="text-xs text-slate-500">{{ person.jobTitle }}</span></span>
                 </label>
               } @empty {
                 <p class="m-0 p-3 text-sm text-slate-500">{{ (peopleLoading() ? 'Loading…' : 'No one matches. People come from the organization’s Employees page.') | t }}</p>
@@ -124,7 +124,7 @@ const EXPLAIN: Partial<Record<ItemAction, string>> = {
             <div class="flex items-center gap-3">
               <label class="btn btn-small cursor-pointer">
                 <mat-icon>photo_camera</mat-icon>{{ (photo() ? 'Change the photo' : 'Take or choose a photo') | t }}
-                <input type="file" accept="image/*" capture="environment" class="sr-only" (change)="pick($event)" />
+                <input type="file" accept="image/*" class="sr-only" (change)="pick($event)" />
               </label>
               @if (photo()) {
                 <img [src]="photo()" class="h-14 w-14 rounded object-cover" [alt]="'The photo you chose' | t" />

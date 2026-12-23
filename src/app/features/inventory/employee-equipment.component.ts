@@ -32,7 +32,7 @@ import { InventoryService } from './inventory.service';
               <span class="rounded-full px-2 py-0.5 text-xs font-semibold" [class]="statusClasses[ci.status]">{{ statusLabels[ci.status] | t }}</span>
             </li>
           } @empty {
-            <li class="py-1 text-slate-500">{{ (returns()?.status === 'done' ? 'Everything was returned.' : 'No equipment.') | t }}</li>
+            <li class="py-1 text-slate-500">{{ (returns()?.status === 'done' ? 'Nothing to take back.' : 'No equipment.') | t }}</li>
           }
           @for (line of returned(); track line.ciId) {
             <li class="flex flex-wrap items-center gap-2 py-1.5 text-slate-500">

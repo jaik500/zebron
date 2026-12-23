@@ -31,8 +31,8 @@ export interface PrintTagsData {
         <button type="button" (click)="ref.close(printed())" class="rounded-md p-1 text-slate-500 hover:bg-slate-100" [attr.aria-label]="'Close' | t"><mat-icon>close</mat-icon></button>
       </div>
 
-      <div class="grid min-h-0 flex-1 gap-5 overflow-y-auto p-5 sm:grid-cols-2">
-        <div class="grid content-start gap-4">
+      <div class="grid min-h-0 flex-1 grid-cols-1 gap-5 overflow-y-auto p-5 sm:grid-cols-2">
+        <div class="grid grid-cols-1 content-start gap-4">
           <p class="m-0 text-sm">{{ (count() === 1 ? '1 label' : '{count} labels') | t: { count: count() } }}</p>
           <label class="field">{{ 'Paper' | t }}
             <select [ngModel]="layoutId()" (ngModelChange)="setLayout($event)" data-testid="print-layout">
@@ -41,6 +41,11 @@ export interface PrintTagsData {
               }
             </select>
           </label>
+          @if (layoutId() === 'receipt-80') {
+            <p class="m-0 rounded-md bg-amber-50 p-3 text-sm text-amber-900" data-testid="print-receipt-note">
+              {{ 'Receipt paper is not sticky, and it fades with heat and light: these tags are temporary. Tape them on or put them in a clear sleeve. For equipment you keep, use A4 label sheets.' | t }}
+            </p>
+          }
           <label class="field">{{ 'Copies of each label' | t }}
             <input type="number" min="1" max="10" [ngModel]="copies()" (ngModelChange)="copies.set(clampCopies($event))" />
           </label>
@@ -49,7 +54,7 @@ export interface PrintTagsData {
             <label class="flex items-center gap-2"><input type="checkbox" [ngModel]="showName()" (ngModelChange)="showName.set($event)" />{{ 'Item name' | t }}</label>
             <label class="flex items-center gap-2"><input type="checkbox" [ngModel]="showSerial()" (ngModelChange)="showSerial.set($event)" />{{ 'Serial number' | t }}</label>
             <label class="flex items-center gap-2"><input type="checkbox" [ngModel]="showBarcode()" (ngModelChange)="showBarcode.set($event)" />{{ 'Barcode for handheld scanners' | t }}</label>
-            @if (layoutId() === 'a4-3x8' && hasLogo()) {
+            @if (sheet() && hasLogo()) {
               <label class="flex items-center gap-2"><input type="checkbox" [ngModel]="showLogo()" (ngModelChange)="setLogo($event)" />{{ 'Logo of the organization' | t }}</label>
             }
           </fieldset>
@@ -58,12 +63,12 @@ export interface PrintTagsData {
           }
         </div>
 
-        <div class="grid content-start gap-3">
+        <div class="grid grid-cols-1 content-start gap-3">
           <div>
             <p class="m-0 text-[0.8125rem] font-semibold">{{ 'Preview' | t }}</p>
             <img [src]="preview()" class="mt-1 w-full max-w-xs rounded border border-slate-300 bg-always-white" [alt]="'Preview of one label' | t" data-testid="print-preview" />
           </div>
-          @if (layoutId() === 'a4-3x8') {
+          @if (sheet()) {
             <div>
               <p class="m-0 text-[0.8125rem] font-semibold">{{ 'First free place on the sheet' | t }}</p>
               <p class="hint m-0">{{ 'For a sheet you have already used, choose where to start.' | t }}</p>
@@ -89,7 +94,7 @@ export interface PrintTagsData {
       </div>
 
       <div class="flex flex-wrap items-center gap-2 border-t border-slate-200 px-5 py-3">
-        <p class="hint m-0 w-full">{{ 'Print at 100% (actual size), without “fit to page”. Try one sheet of plain paper first.' | t }}</p>
+        <p class="hint m-0 w-full">{{ (sheet() ? 'Print at 100% (actual size), without “fit to page”. Try one sheet of plain paper first.' : 'Print at 100% (actual size), without “fit to page”. Try one tag first.') | t }}</p>
         @if (error()) {
           <p class="error w-full" role="alert">{{ error() }}</p>
         }
@@ -109,7 +114,7 @@ export class PrintTagsDialogComponent {
 
   private readonly defaults = this.inventory.settings()?.label;
   protected readonly layouts = Object.values(LAYOUTS);
-  protected readonly layoutId = signal<LayoutId>(this.defaults?.layout === 'thermal-50x25' ? 'thermal-50x25' : 'a4-3x8');
+  protected readonly layoutId = signal<LayoutId>(this.defaults && this.defaults.layout in LAYOUTS ? (this.defaults.layout as LayoutId) : 'a4-3x8');
   protected readonly start = signal(0);
   protected readonly copies = signal(1);
   protected readonly showName = signal(this.defaults?.name ?? true);
@@ -125,6 +130,8 @@ export class PrintTagsDialogComponent {
   protected readonly places = Array.from({ length: 24 }, (_, index) => index);
 
   private readonly layout = computed(() => LAYOUTS[this.layoutId()]);
+  /** Many labels on one sheet of paper, not a roll. */
+  protected readonly sheet = computed(() => this.layout().columns * this.layout().rows > 1);
   protected readonly count = computed(() => this.data.items.length * this.copies());
   protected readonly pages = computed(() => Math.ceil((this.start() + this.count()) / 24));
   private readonly labels = computed(() => this.data.items.flatMap((item) => Array.from({ length: this.copies() }, () => ({ ...item, link: this.inventory.tagAddress(item.tag) }))));
@@ -132,10 +139,10 @@ export class PrintTagsDialogComponent {
     name: this.showName(),
     serial: this.showSerial(),
     barcode: this.showBarcode(),
-    logo: this.showLogo() && this.layoutId() === 'a4-3x8' ? this.logo() : null,
+    logo: this.showLogo() && this.layout().text.logo ? this.logo() : null,
   }));
   protected readonly longTags = computed(
-    () => this.showBarcode() && this.data.items.some((item) => !barModule(item.tag, this.layoutId() === 'a4-3x8' ? this.layout().label.width - 10 : this.layout().label.width, this.layout().bar)),
+    () => this.showBarcode() && this.data.items.some((item) => !barModule(item.tag, this.layout().label.width - 2 * this.layout().bar.inset, this.layout().bar)),
   );
   protected readonly preview = computed(() => {
     const { label } = this.layout();

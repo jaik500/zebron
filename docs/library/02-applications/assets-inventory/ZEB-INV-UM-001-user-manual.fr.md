@@ -3,7 +3,7 @@ id: ZEB-INV-UM-001
 title: "Zebron Équipements et inventaire : Manuel d'utilisation"
 application: Zebron Assets & Inventory
 type: User manual
-version: 0.1
+version: 0.2
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -97,8 +97,12 @@ quand l'élément n'est plus là.
 
 1. Dans **Équipements**, cochez les éléments et appuyez sur **Imprimer les
    étiquettes** (ou ouvrez un élément et appuyez sur **Imprimer l'étiquette**).
-2. Choisissez le papier : une **feuille A4 de 24 étiquettes** (3 × 8,
-   70 × 37 mm) ou des **étiquettes thermiques** de 50 × 25 mm.
+2. Choisissez le papier :
+   - **Feuille A4, 24 étiquettes** (3 × 8, 70 × 37 mm) : le choix habituel, pour
+     le matériel que vous gardez ;
+   - **Papier de caisse 80 mm (Epson TM-T20IV)** : une étiquette par morceau ;
+   - **Étiquettes thermiques** (50 × 25 mm) : pour une imprimante qui accepte des
+     étiquettes autocollantes.
 3. Pour une feuille A4 déjà entamée, appuyez sur la première place libre.
 4. Choisissez ce qui s'affiche : nom, numéro de série, code-barres, logo (A4
    seulement).
@@ -106,6 +110,25 @@ quand l'élément n'est plus là.
 
 > Imprimez à **100 % (taille réelle)**, jamais « ajuster à la page ». Essayez
 > d'abord sur une feuille ordinaire et comparez-la aux étiquettes.
+
+### Imprimante de caisse (Epson TM-T20IV)
+
+Cette imprimante prend du papier de caisse ordinaire, pas d'étiquettes
+autocollantes. **Le papier de caisse ne colle pas et s'efface avec la chaleur et
+la lumière : ces étiquettes sont provisoires.** Fixez-les avec du ruban adhésif
+ou glissez-les dans une pochette transparente. Pour le matériel que vous gardez,
+utilisez des planches d'étiquettes A4.
+
+1. Dans **Papier**, choisissez **Papier de caisse 80 mm (Epson TM-T20IV)**.
+2. Appuyez sur **Imprimer** et choisissez l'imprimante Epson.
+3. Dans la fenêtre d'impression : papier de 80 mm de large, échelle 100 %, sans
+   marges, sans en-têtes ni pieds de page, en hauteur (portrait).
+4. Imprimez d'abord **une seule étiquette** et scannez-la. Imprimez ensuite les
+   autres.
+
+Chaque étiquette est une page à part : une imprimante réglée pour couper après
+chaque page les sépare. Le bas de chaque morceau est vide : pliez-le derrière ou
+coupez-le.
 
 L'étiquette porte un **code QR** (pour les téléphones) et un **code-barres**
 (Code 128, pour les lecteurs à main). Si un numéro est trop long pour un
@@ -234,3 +257,4 @@ au support Zebron avec l'étiquette de l'élément et une capture d'écran :
 | Version | Date | Auteur | Modification |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Premier brouillon, pour la phase 1 |
+| 0.2 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Papier de caisse 80 mm (Epson TM-T20IV) |

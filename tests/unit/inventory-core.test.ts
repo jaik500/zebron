@@ -139,6 +139,9 @@ describe('returns when employment ends', () => {
     const first = core.markReturned(lines, 'a', 5, 'returned');
     expect(first.status).toBe('open');
     expect(core.markReturned(first.lines, 'b', 6, 'lost').status).toBe('done');
+    // A licence seat still taken keeps the list open.
+    expect(core.markReturned(first.lines, 'b', 6, 'lost', [{ relId: 'r', name: '', freedAt: null }]).status).toBe('open');
+    expect(core.returnStatus([], [{ relId: 'r', name: '', freedAt: 7 }])).toBe('done');
     expect(core.markReturned(first.lines, 'a', 9, 'lost').lines[0]).toMatchObject({ returnedAt: 5, outcome: 'returned' });
   });
 });
