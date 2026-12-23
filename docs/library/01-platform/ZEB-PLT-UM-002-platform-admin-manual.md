@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.22
+version: 1.23
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -480,8 +480,7 @@ Click a row for its last 30 days.
 ### Management dashboard
 
 **Admin → Management dashboard** (`/admin/insights`; the card on the Admin
-dashboard, the **Visitors this week** and **Speed (7 days)** cards at its top,
-or the tile in Control Center → Overview) shows how Zebron is doing. Choose
+dashboard, or the tile in Control Center → Overview) shows how Zebron is doing. Choose
 **7**, **30** or **90 days** (UTC days ending today) and **All countries**,
 **United States** or **Cameroon**.
 
@@ -658,3 +657,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.20 | 2026-12-22 | Zebron platform team (written with Claude) | §9: employee records, Create employee, setting up Zebron (internal). Owner approval needed |
 | 1.21 | 2026-12-22 | Zebron platform team (written with Claude) | §15: Management dashboard (visitors, what people open, outcomes, speed). Owner approval needed |
 | 1.22 | 2026-12-22 | Zebron platform team (written with Claude) | §15 Management dashboard: personal widget dashboards, channels, landing pages, comparisons, gauges, monthly conversions. Owner approval needed |
+| 1.23 | 2026-12-22 | Zebron platform team (written with Claude) | Management dashboard: the Visitors this week and Speed cards removed from the top of the Admin dashboard; open it from its card or Control Center |

@@ -11,7 +11,6 @@ import { LocationStore } from '../../../locations/stores/location.store';
 import { Location } from '../../../../core/models/location.model';
 import { HotToastService } from '@ngxpert/hot-toast';
 import { PageTitleService } from '../../../../core/services/page-title.service';
-import { InsightsSummaryComponent } from '../insights/insights-summary.component';
 
 // ============================================================
 // TYPES
@@ -47,7 +46,7 @@ function cardRoutes(card: AdminDashboardCard): string[] {
 @Component({
   selector: 'app-admin-dashboard',
   standalone: true,
-  imports: [RouterLink, FormsModule, MatIconModule, PageBarComponent, InsightsSummaryComponent],
+  imports: [RouterLink, FormsModule, MatIconModule, PageBarComponent],
   template: `
     <div class="min-h-screen bg-gray-50 mt-16">
       <!-- Page bar (same as RondConnect and Market). Sign out is in the account menu. -->
@@ -69,11 +68,6 @@ function cardRoutes(card: AdminDashboardCard): string[] {
                px-3
                sm:p-2"
       >
-        <!-- Management dashboard at a glance: visitors and speed this week -->
-        <section class="mt-2" aria-label="Management dashboard">
-          <zb-insights-summary />
-        </section>
-
         <!-- =======================================================
              MANAGE CONTENT
              ======================================================= -->
