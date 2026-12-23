@@ -1,6 +1,7 @@
 # Zebron: instructions for AI assistants
 
 > **RULE: Whenever anything in the Zebron platform is created or changed, the Knowledge Center articles must be created or updated in the same piece of work.** No change is finished until its knowledge articles are.
+> **The training guide is written at the same time, for everyone the change affects: employees, customers, administrators, or all of them** (see "Every change updates the training guides").
 > This applies to every change, however small, by any person or AI assistant.
 > How to do it is below.
 
@@ -120,3 +121,37 @@ not finished until its article is.
 - Say when something is not done yet or has a limit, so the assistant does
   not promise it.
 - Keep secrets, keys and personal data out of articles.
+
+## Every change updates the training guides
+
+The owner's rule (23 December 2026): while writing the knowledge article,
+write the training guide too. The article answers a question; the training
+guide teaches someone to do the work.
+
+1. Decide who is affected, and say so in the final message:
+
+| Who | Where the training guide goes |
+| --- | --- |
+| Zebron employees (support, trainers, administrators of the platform) | The staff kit in `docs/library/03-business-operations/training/` (en and fr): the feature's row in TM-001 (✔ released, **S** staging only), its module in TM-003 and, when support will get questions, TM-005 |
+| Customers and members | An article in `guide-articles.ts`: `slug` starting with `training-`, `contentType: "learning"`, `audience: ["user"]` |
+| Organization owners, administrators and managers | The same, with `audience: ["admin"]`. When their own staff do the work (cashiers, storekeepers), write a separate one for the staff |
+| Everyone | One guide per group above; do not mix an administrator's steps into a member's guide |
+
+2. A training guide has: who it is for and what they will be able to do; what
+   they need first; the steps in order, with the exact page and button names;
+   one practice exercise (on staging for employees, harmless on real data for
+   others); common mistakes; and 3 to 5 questions with answers to check
+   themselves. Keep it to 10 to 20 minutes.
+   It must be possible to train someone on one feature or one whole process
+   from start to finish with it, without looking elsewhere. When the feature
+   is part of a longer process (hiring: post a job → review applications →
+   interview → offer letter → create the employee → onboarding), write or
+   update the **process guide** too: `training-process-...`, saying at each
+   step who does it (candidate, manager, owner, support), on which page, what
+   the others then see, and how to know the process is complete. Its exercise
+   runs the whole process once.
+3. A small change (a button moved, a new label) needs no new guide: correct
+   the guides that mention it. If none does, say so.
+4. Mark what is on staging only, and never teach what is not built. The same
+   limits as for articles apply: no internals, secrets or personal data in a
+   guide for customers.

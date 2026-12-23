@@ -1,7 +1,7 @@
 import { CommonModule } from '@angular/common';
 import { ZEBRON_COUNTRIES } from '../../../../core/country/country';
 import { BUSINESS_TYPES } from '../../../../core/country/business-types';
-import { Component, OnInit, computed, inject, signal } from '@angular/core';
+import { ChangeDetectorRef, Component, OnInit, computed, inject, signal } from '@angular/core';
 import { doc, getDoc, updateDoc } from 'firebase/firestore';
 
 import { AuthService } from '../../../../core/services/auth.service';
@@ -64,7 +64,18 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
 
           </div>
 
-          <!-- Phones: Create and the display preference live in this menu -->
+          <!-- Phones: the search opens under the bar; Create and the display preference live in the menu -->
+          <button
+            type="button"
+            (click)="toggleSearch(phoneSearch)"
+            [attr.aria-expanded]="searchOpen()"
+            aria-controls="organizations-phone-search"
+            [attr.aria-label]="searchOpen() ? 'Hide search' : 'Search organizations'"
+            data-testid="organizations-search"
+            class="ml-auto -mr-3 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white hover:bg-white/15 sm:hidden"
+          >
+            <mat-icon aria-hidden="true">{{ searchOpen() ? 'search_off' : 'search' }}</mat-icon>
+          </button>
           <button
             type="button"
             [matMenuTriggerFor]="pageMenu"
@@ -92,8 +103,21 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
               </button>
             }
           </mat-menu>
+        </div>
 
-
+        <div id="organizations-phone-search" class="px-2 pb-2 sm:hidden" [class.hidden]="!searchOpen()">
+          <input
+            #phoneSearch
+            type="search"
+            enterkeyhint="search"
+            class="h-10 w-full rounded-lg border border-white/40 bg-white px-3 text-sm text-gray-900 outline-none focus:ring-4 focus:ring-white/30"
+            placeholder="Search by name, email or website"
+            aria-label="Search organizations"
+            [value]="search()"
+            (input)="search.set(phoneSearch.value)"
+            (keydown.enter)="phoneSearch.blur()"
+            (keydown.escape)="toggleSearch(phoneSearch)"
+          />
         </div>
       </header>
 
@@ -548,7 +572,7 @@ import { MatCheckboxModule } from '@angular/material/checkbox';
                 <!-- Search, status filter and display preference -->
 
                 <div class="mt-4 grid grid-cols-2 gap-2 sm:flex sm:flex-row sm:items-center">
-                  <div class="relative col-span-2 w-full min-w-0 sm:max-w-56">
+                  <div class="relative hidden w-full min-w-0 sm:block sm:max-w-56">
                     <mat-icon class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 !text-gray-400" aria-hidden="true">search</mat-icon>
                     <input
                       #orgSearch
@@ -1194,6 +1218,9 @@ export class OrganizationAdminComponent implements OnInit {
   /** Expandable list, cards, or the form beside the list (split). */
   protected readonly layout = signal<'list' | 'cards' | 'split'>(this.readLocalLayout());
 
+  protected readonly searchOpen = signal(false);
+  private readonly changes = inject(ChangeDetectorRef);
+
   protected readonly layoutOptions = [
     { key: 'list' as const, label: 'List', icon: 'view_agenda', title: 'Expandable list' },
     { key: 'cards' as const, label: 'Cards', icon: 'grid_view', title: 'Cards' },
@@ -1254,6 +1281,16 @@ export class OrganizationAdminComponent implements OnInit {
     this.statusFilter.set('');
     this.countryFilter.set('');
     this.businessFilter.set('');
+  }
+
+  /** Phones: show the search and put the cursor in it; hiding it clears it, so no filter stays on unseen. */
+  protected toggleSearch(input: HTMLInputElement): void {
+    const open = !this.searchOpen();
+    this.searchOpen.set(open);
+    if (!open) this.search.set('');
+    // Shown now, so the focus happens within the tap (iPhones only open the keyboard then).
+    this.changes.detectChanges();
+    if (open) input.focus();
   }
 
   /** "Create Organization": empty form. */
