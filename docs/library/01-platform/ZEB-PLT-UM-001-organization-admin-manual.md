@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.16
+version: 1.17
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -477,6 +477,10 @@ After 30 days Zebron deletes the data for good, with any exports it still
 keeps; the card then shows the date and how many records were deleted. Each
 step appears in the audit log.
 
+If your organization also uses Zebron Assets & Inventory, its products and
+stock history stay, because both applications share them. Sales, refunds and
+tills are deleted.
+
 ## 15. Your organization's own app
 
 1. On your dashboard, open **⋮** at the top right and choose **Install app**.
@@ -544,3 +548,4 @@ reason on that page; contact Zebron.
 | 1.11 | 2026-12-23 | Zebron platform team (written with Claude) | Employees card on the Partner Dashboard. Owner approval needed |
 | 1.15 | 2026-12-23 | Zebron platform team (written with Claude) | §6: sent invitations are listed and can be sent again or cancelled; a new booking page starts with your country's time zone. Owner approval needed |
 | 1.16 | 2026-12-23 | Zebron platform team (written with Claude) | §7: the employee record shows Equipment and Equipment to return (Assets & Inventory). Owner approval needed |
+| 1.17 | 2026-12-23 | Zebron platform team (written with Claude) | §14: deleting the POS data keeps the stock shared with Assets & Inventory. Owner approval needed |

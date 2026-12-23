@@ -3,7 +3,7 @@ id: ZEB-POS-UM-001
 title: "Zebron POS: Cashier and manager manual"
 application: Zebron POS
 type: User manual
-version: 1.0
+version: 1.1
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -243,6 +243,13 @@ updates products with the same barcode (or PLU).
 Every sale lowers the stock. Products at or under their low-stock level show
 **Low**.
 
+**Correcting the stock** (needs a
+connection): open the product, click **Adjust stock** and choose the reason:
+goods received, found, lost or stolen, used by us, or the number was wrong.
+Every correction is recorded with your name. If your organization uses Assets
+and inventory, the name, barcode and unit of a linked product are changed there
+(**Assets and inventory → Stock**); the price stays here.
+
 > **If something goes wrong:** "Another product already uses this barcode."
 > Search the existing product and edit it instead.
 
@@ -259,6 +266,22 @@ your MTN MoMo or Orange Money statement. Mark each one **Verified** or
 and minute by minute. Filter by till or cashier, or tick
 **Only cancels, removals and reprints**. Sales made offline appear once the
 till has sent them.
+
+**Refunding goods** (needs a
+connection)
+
+1. Find the sale and click **Refund…**.
+2. Enter the quantity that comes back for each product. Untick **Can be sold
+   again** for damaged goods: they do not go back into the stock.
+3. Choose how you give the money back: **Cash**, **MTN MoMo** or **Orange
+   Money** with the transaction reference. Zebron does not send the money.
+4. Write why the goods come back and click **Refund**. A receipt prints.
+
+The sale itself does not change, and the same goods cannot be refunded twice.
+Cash refunds lower the cash expected at the close and are on the Z report.
+
+> **If something goes wrong:** "This sale has not reached the server yet." Bring
+> the till that made the sale online, then try again.
 
 ## 14. Closing the day (managers)
 
@@ -332,3 +355,4 @@ No. Each till needs its own name, or receipt numbers would clash.
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-05 | Zebron platform team (written with Claude) | First draft, from the POS app (English and French texts) and the Knowledge Center articles |
 | 1.0 | 2026-12-05 | Zebron owner | Approved ("Yes, approve them"); version 1.0 |
+| 1.1 | 2026-12-23 | Zebron platform team (written with Claude) | Refunds and **Adjust stock** (released with ZEB-PLT-RN-096). Owner approval needed |

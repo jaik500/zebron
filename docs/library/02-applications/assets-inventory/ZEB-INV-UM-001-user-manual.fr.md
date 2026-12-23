@@ -3,7 +3,7 @@ id: ZEB-INV-UM-001
 title: "Zebron Équipements et inventaire : Manuel d'utilisation"
 application: Zebron Assets & Inventory
 type: User manual
-version: 0.2
+version: 0.3
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -31,8 +31,8 @@ Aux personnes d'une organisation qui utilise Zebron Équipements et inventaire
 
 La version anglaise est `ZEB-INV-UM-001-user-manual.md`.
 
-> Le comptage des stocks, les bons de commande, la carte des dépendances et les
-> rappels automatiques ne font pas encore partie de l'application.
+> Les bons de commande, la carte des dépendances et les rappels automatiques ne
+> font pas encore partie de l'application.
 
 ## 2. Avant de commencer
 
@@ -46,7 +46,11 @@ La version anglaise est `ZEB-INV-UM-001-user-manual.md`.
 - Les personnes à qui vous remettez des équipements figurent sur la page
   **Employés** de l'organisation.
 
-Il faut une connexion internet.
+Il faut une connexion internet. Seul un comptage déjà ouvert sur votre
+téléphone continue sans connexion (chapitre 10).
+
+Sur un téléphone : la loupe en haut ouvre la recherche, et les trois points
+tout à droite contiennent les autres pages et actions.
 
 ## 3. Le registre (Équipements)
 
@@ -218,7 +222,116 @@ les relations terminées** montre les anciennes.
 | **Étiquettes** | Les premières lettres de vos étiquettes, la devise, le papier habituel et ce que montre une étiquette |
 | **Équipes et projets** | Des listes à qui remettre des équipements |
 
-## 8. Questions fréquentes
+## 8. Stock
+
+**Stock** montre combien vous avez de chaque article sur chaque lieu. Le
+personnel le voit ; les gestionnaires et au-dessus le modifient et voient les
+coûts et les valeurs. Les ventes de Zebron POS baissent le stock toutes seules.
+
+### Lier les produits de Zebron POS (une fois)
+
+1. **Stock** → trois points → **Lier les produits POS**, puis choisissez le
+   magasin.
+2. Vérifiez chaque ligne. Zebron propose un article avec le **Même
+   code-barres** ou le **Même nom : à vérifier**. Sinon, choisissez **Ajouter
+   comme nouvel article**.
+3. Appuyez sur **Lier … produits**. Les quantités et les prix ne changent pas.
+
+Ensuite, le nom, le code-barres et l'unité se modifient dans **Stock**. Le prix
+de vente reste dans Zebron POS, page **Produits**, pour chaque magasin.
+
+### Ajouter un article
+
+Trois points → **Nouvel article en stock**. Choisissez **Compté par** (l'unité
+ou le kilogramme) ; cela ne change plus une fois l'article en stock. Ajoutez le
+code-barres, une catégorie, la façon dont vous l'achetez (par exemple un carton
+de 24), le coût habituel, et cochez **A une date de péremption** si besoin.
+
+**Pas de code-barres sur la marchandise ?** Ouvrez l'article, trois points →
+**Lui donner un code**, puis **Imprimer son code**. Les caisses et les
+comptages peuvent le scanner.
+
+### Enregistrer ce qui se passe
+
+Trois points → **Réceptionner du stock** (ou une autre action de la liste). Vous
+pouvez aussi la changer sur la page, sous **Ce qui s'est passé** :
+
+| Choisissez | Pour |
+| --- | --- |
+| **Réceptionner du stock** | Une livraison, avec le fournisseur, le coût, et le lot et la date de péremption s'il y en a |
+| **Marchandise rapportée** | De la marchandise rendue sans reçu de caisse |
+| **Abîmé ou périmé** | Ce que vous jetez |
+| **Corriger le stock** | Le nombre était faux, perdu ou volé, retrouvé, utilisé par nous, renvoyé au fournisseur |
+
+Scannez les articles ou tapez leur nom, entrez les quantités (vérifiez **Compté
+en** : unités ou cartons) et enregistrez. Une liste inachevée reste sur votre
+appareil. Rien n'est modifié ni supprimé ensuite : corrigez une erreur par un
+nouvel enregistrement. Tout figure sur la page de l'article, sous **Ce qui
+s'est passé à …**.
+
+### Stock bas, lots et péremption
+
+- Sur la page de l'article, fixez un **Minimum** pour chaque lieu. Au minimum
+  ou en dessous, l'article affiche **Bas**.
+- Les lots sont calculés comme si le premier à périmer était vendu en premier,
+  car la caisse ne demande pas quel lot est vendu. Vérifiez le rayon.
+- **Périme dans les 30 jours** et **Bas ou épuisé**, en haut de la page,
+  ouvrent les listes. Ces totaux sont faits chaque matin ; **Recalculer les
+  totaux** les met à jour. La liste elle-même est toujours à jour.
+- **Sous zéro** : on a vendu plus que ce qui est enregistré. La caisse ne
+  refuse jamais une vente ; le plus souvent, une livraison n'a pas été
+  enregistrée.
+
+## 9. Transferts entre lieux
+
+1. **Stock** → trois points → **Envoyer à un autre lieu**. Choisissez les deux
+   lieux et les articles, et enregistrez. Le stock quitte tout de suite le
+   premier lieu et le transfert reçoit un numéro : **En route**.
+2. À l'arrivée, un gestionnaire ouvre **Transferts**, appuie sur
+   **Réceptionner** et entre ce qui est arrivé. S'il manque quelque chose,
+   écrivez la quantité plus petite : le transfert affiche **Reçu, il en
+   manque**.
+3. **Annuler le transfert** remet la marchandise dans le stock du premier lieu.
+   Possible seulement avant la réception.
+
+## 10. Comptages
+
+Le magasin peut rester ouvert. Pour chaque article, Zebron compare votre
+comptage avec ce qui aurait dû être là au moment où vous l'avez compté.
+
+**Lancer (gestionnaire).** **Comptages** → trois points → **Nouveau
+comptage**. Choisissez le lieu et **Tout le stock**, **Une partie du stock**
+(une catégorie) ou **Équipement, en scannant les étiquettes**. Vous pouvez
+cacher la quantité attendue aux personnes qui comptent.
+
+**Compter (personnel et au-dessus).**
+
+1. Ouvrez le comptage une fois avec une connexion. Ensuite il marche aussi
+   sans.
+2. Scannez avec la caméra ou un lecteur, ou tapez le nom, et entrez la
+   quantité ; 0 s'il n'y en a pas. **Chaque scan compte un** ajoute une pièce à
+   chaque scan.
+3. Le même article à un deuxième endroit : **Ajouter à ce nombre**. Un nombre
+   faux : **Remplacer**.
+4. La page dit combien de réponses sont seulement sur ce téléphone. Elles
+   partent dès qu'il est connecté, même après avoir fermé le navigateur.
+5. **Terminer le comptage** quand tout est envoyé.
+
+> Ne vous déconnectez pas de votre compte, n'effacez pas les données du
+> navigateur et n'utilisez pas de fenêtre privée tant que des réponses sont
+> encore sur le téléphone : elles seraient perdues.
+
+**Approuver (gestionnaire).** Vérifiez que chaque caisse qui a vendu sans
+connexion est de nouveau en ligne, puis appuyez sur **Recalculer**. Regardez
+les écarts, décochez ceux dont vous doutez, et appuyez sur **Approuver et
+corriger le stock**, ou sur **Recompter les articles non cochés**. Les articles
+que personne n'a comptés gardent leur stock.
+
+**Équipement.** Le résultat montre ce qui a été **Vus**, **Manquants**, **À un
+autre lieu** et les **Étiquettes inconnues**. **Clore la vérification**
+l'enregistre. Rien n'est déplacé ni déclaré perdu tout seul.
+
+## 11. Questions fréquentes
 
 **Le code-barres ne se lit pas.** Imprimez à 100 %, sur des étiquettes
 blanches, et nettoyez l'imprimante. Le code QR se lit plus facilement, même un
@@ -241,13 +354,13 @@ registre ou déclarez-le perdu : son historique reste. Une erreur se modifie.
 **Pourquoi ne vois-je pas qui a un ordinateur ?** Le rôle Personnel ne le voit
 pas. Demandez à un gestionnaire.
 
-## 9. Obtenir de l'aide
+## 12. Obtenir de l'aide
 
 Les messages finissent par un identifiant, par exemple (ZINV-TAG-002). Donnez-le
 au support Zebron avec l'étiquette de l'élément et une capture d'écran :
 **Assistance** dans le menu, ou **Demander de l'aide**.
 
-## 10. Documents liés
+## 13. Documents liés
 
 - ZEB-PLT-UM-001 Manuel de l'administrateur d'organisation (Employés, Contrat et facturation)
 - ZEB-POS-UM-001 Manuel de Zebron POS
@@ -258,3 +371,4 @@ au support Zebron avec l'étiquette de l'élément et une capture d'écran :
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Premier brouillon, pour la phase 1 |
 | 0.2 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Papier de caisse 80 mm (Epson TM-T20IV) |
+| 0.3 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitres 8 à 10 : stock, transferts et comptages (phase 2, sur zebron.org depuis ZEB-PLT-RN-096) |

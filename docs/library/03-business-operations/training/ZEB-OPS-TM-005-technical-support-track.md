@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Zebron staff training: Technical support track"
 application: Business operations
 type: Training workbook
-version: 1.2
+version: 1.6
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -283,6 +283,37 @@ You may be asked for numbers. Learn module 16 first.
 | Is Zebron slow? | Speed widgets: green, amber, red |
 
 **View records** shows names: do not copy them into a message or a slide.
+
+### Assets & Inventory questions
+
+For organizations Zebron has switched it on for:
+
+| Question | Answer |
+| --- | --- |
+| I do not see Assets and inventory | The owner requests it in **Contract & Billing → Applications**. A member sees only **My equipment** |
+| Who has the laptop DS-LAP-0001? | Only managers and above see it. Do not tell anyone else |
+| Not found in this organization (ZINV-TAG-002) | Scan again, or type the tag. A manager can add the item |
+| This tag belongs to another organization (ZINV-TAG-003) | Correct: nothing about it is shown. Never say which organization |
+| The camera does not start (ZINV-TAG-004) | Allow the camera for the site, or type the tag |
+| The labels do not match the sheet | Print at 100%, without "fit to page"; paper A4, 3 × 8, 70 × 37 mm |
+| The tag printed on the till printer faded | Receipt paper fades and is not sticky. Print it again (**Replace damaged tag**) on an A4 label sheet |
+| Delete an item added by mistake | Not possible. Correct it, or an administrator takes it out of use |
+| The person left and the list is still open | Something is not taken back, or a licence seat is not free: **Returns** |
+| Is the book value right for tax? | It is a management estimate. Their accountant decides |
+
+**Stock, counts and refunds**, for organizations with Assets & Inventory (refunds also
+with Zebron POS alone):
+
+| Question | Answer |
+| --- | --- |
+| Answers are still on this phone (ZINV-CNT-002) | Connect, wait for **Everything is saved and sent.** **Never tell them to sign out or clear the browser**: the answers would be lost |
+| This count is closed (ZINV-CNT-001) | A manager finished or cancelled it. **Go on counting** opens a finished count again until it is approved |
+| The count shows a difference for something just sold | Is a till offline? Bring it online, then **Work it out again** before approving |
+| The stock is below zero | More was sold than recorded, usually a delivery nobody entered. Look under **What happened at …** |
+| Only … in stock here (ZINV-STK-003) | They take away more than is recorded. Count or correct first |
+| Someone recorded a wrong delivery | Nothing is deleted. **Correct the stock** |
+| The refund is refused (ZINV-RFD-004) | The sale is still on an offline till. Bring that till online |
+| The stock number is not the sum of what happened | Escalate as urgent, with the item and location. Do not correct it first |
 
 ## 12. Scenarios
 
@@ -765,4 +796,7 @@ number of sales, exact message, and "nothing was cleared".
 | 0.1 | 2026-12-23 | Zebron platform team (written with Claude) | First draft |
 | 1.0 | 2026-12-23 | Zebron platform team (written with Claude) | Approved by the Zebron owner |
 | 1.1 | 2026-12-23 | Zebron platform team (written with Claude) | Zebron POS: not to be offered to customers yet (decision of the Zebron owner) |
-| 1.2 | 2026-12-23 | Zebron platform team (written with Claude) | Error IDs `ZINV` (Assets & Inventory, staging only) |
+| 1.2 | 2026-12-23 | Zebron platform team (written with Claude) | Error IDs `ZINV` and likely questions about Assets & Inventory (staging only) |
+| 1.4 | 2026-12-23 | Zebron platform team (written with Claude) | Assets & Inventory is on zebron.org. Owner approval needed |
+| 1.5 | 2026-12-23 | Zebron platform team (written with Claude) | Questions about stock, counts and refunds (staging only). Owner approval needed |
+| 1.6 | 2026-12-23 | Zebron platform team (written with Claude) | Stock, counts and refunds are on zebron.org. Owner approval needed |

@@ -3,7 +3,7 @@ id: ZEB-POS-UM-001
 title: "Zebron POS : Manuel du caissier et du gérant"
 application: Zebron POS
 type: User manual
-version: 1.0
+version: 1.1
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -265,6 +265,14 @@ ou kg. Importer à nouveau met à jour les produits qui ont le même code-barres
 Chaque vente baisse le stock. Les produits au niveau de stock bas ou en
 dessous affichent **Bas**.
 
+**Corriger le stock** (demande une
+connexion) : ouvrez le produit, cliquez sur **Ajuster le stock** et choisissez
+la raison : marchandise reçue, retrouvé, perdu ou volé, utilisé par nous, ou le
+nombre était faux. Chaque correction est enregistrée avec votre nom. Si votre
+organisation utilise Équipements et inventaire, le nom, le code-barres et
+l'unité d'un produit lié se modifient là-bas (**Équipements et inventaire →
+Stock**) ; le prix reste ici.
+
 > **En cas de problème :** « Un autre produit utilise déjà ce code-barres. »
 > Cherchez le produit existant et modifiez-le.
 
@@ -282,6 +290,24 @@ l'opérateur.
 **Par caissier** et minute par minute. Filtrez par caisse ou par caissier, ou
 cochez **Seulement annulations, retraits et réimpressions**. Les ventes faites
 hors ligne apparaissent une fois envoyées par la caisse.
+
+**Rembourser de la marchandise** (demande une
+connexion)
+
+1. Trouvez la vente et cliquez sur **Rembourser…**.
+2. Entrez la quantité rapportée pour chaque produit. Décochez **Peut être
+   revendu** pour la marchandise abîmée : elle ne retourne pas dans le stock.
+3. Choisissez comment rendre l'argent : **Espèces**, **MTN MoMo** ou **Orange
+   Money** avec la référence de la transaction. Zebron n'envoie pas l'argent.
+4. Écrivez pourquoi la marchandise est rapportée et cliquez sur
+   **Rembourser**. Un reçu s'imprime.
+
+La vente elle-même ne change pas, et la même marchandise ne peut pas être
+remboursée deux fois. Les remboursements en espèces baissent les espèces
+attendues à la clôture et figurent sur le rapport Z.
+
+> **En cas de problème :** « Cette vente n’est pas encore arrivée au serveur. »
+> Remettez en ligne la caisse qui l'a faite, puis réessayez.
 
 ## 14. Clôturer la journée (gérants)
 
@@ -360,3 +386,4 @@ mélangeraient.
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-05 | Équipe plateforme Zebron (rédigé avec Claude) | Premier brouillon, à partir de l'application (textes anglais et français) et des articles du Centre de connaissances |
 | 1.0 | 2026-12-05 | Propriétaire de Zebron | Approuvé (« Yes, approve them ») ; version 1.0 |
+| 1.1 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Remboursements et **Ajuster le stock** (publiés avec ZEB-PLT-RN-096). Approbation du propriétaire nécessaire |

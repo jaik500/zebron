@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Formation des employés Zebron : Parcours assistance technique"
 application: Business operations
 type: Training workbook
-version: 1.2
+version: 1.6
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -294,6 +294,37 @@ On peut vous demander des chiffres. Suivez d’abord le module 16.
 
 **Voir les enregistrements** montre des noms : ne les copiez ni dans un message ni dans
 une présentation.
+
+### Questions sur Équipements et inventaire
+
+Pour les organisations où Zebron l’a activé :
+
+| Question | Réponse |
+| --- | --- |
+| Je ne vois pas Équipements et inventaire | Le propriétaire de l’organisation le demande dans **Contrat et facturation → Applications**. Un membre ne voit que **Mes équipements** |
+| Qui a l’ordinateur DS-LAP-0001 ? | Seuls les gestionnaires et au-dessus le voient. Ne le dites à personne d’autre |
+| Introuvable dans cette organisation (ZINV-TAG-002) | Scannez encore, ou tapez l’étiquette. Un gestionnaire peut ajouter l’élément |
+| Étiquette d’une autre organisation (ZINV-TAG-003) | Normal : rien n’est montré à son sujet. Ne dites jamais quelle organisation |
+| La caméra ne démarre pas (ZINV-TAG-004) | Autorisez la caméra pour le site, ou tapez l’étiquette |
+| Les étiquettes ne tombent pas en face de la planche | Imprimez à 100 %, sans « ajuster à la page » ; A4, 3 × 8, 70 × 37 mm |
+| L’étiquette sortie de l’imprimante de caisse s’est effacée | Le papier de caisse s’efface et ne colle pas. Réimprimez-la (**Remplacer une étiquette abîmée**) sur une planche A4 |
+| Supprimer un élément ajouté par erreur | Impossible. Corrigez-le, ou un administrateur le met hors service |
+| La personne est partie et la liste reste ouverte | Un élément n’est pas repris, ou une licence n’est pas libérée : **Retours** |
+| La valeur comptable est-elle bonne pour les impôts ? | C’est une estimation de gestion. Leur comptable décide |
+
+**Stock, comptages et remboursements**, pour les organisations avec Équipements et
+inventaire (les remboursements aussi avec Zebron POS seul) :
+
+| Question | Réponse |
+| --- | --- |
+| Des réponses sont encore sur ce téléphone (ZINV-CNT-002) | Se connecter à internet et attendre **Tout est enregistré et envoyé.** **Ne leur dites jamais de se déconnecter de leur compte ni d’effacer le navigateur** : les réponses seraient perdues |
+| Ce comptage est clos (ZINV-CNT-001) | Un gestionnaire l’a terminé ou annulé. **Continuer à compter** rouvre un comptage terminé tant qu’il n’est pas approuvé |
+| Un écart apparaît pour un article vendu à l’instant | Une caisse est-elle hors ligne ? Remettez-la en ligne, puis **Recalculer** avant d’approuver |
+| Le stock est sous zéro | On a vendu plus que ce qui est enregistré, souvent une livraison non saisie. Regardez **Ce qui s’est passé à …** |
+| Seulement … en stock ici (ZINV-STK-003) | On retire plus que ce qui est enregistré. Comptez ou corrigez d’abord |
+| Une livraison a été mal enregistrée | Rien ne se supprime. **Corriger le stock** |
+| Le remboursement est refusé (ZINV-RFD-004) | La vente est encore sur une caisse hors ligne. Remettez cette caisse en ligne |
+| Le stock n’est pas la somme de ce qui s’est passé | À transmettre en urgence, avec l’article et le lieu. Ne le corrigez pas d’abord |
 
 ## 12. Mises en situation
 
@@ -797,4 +828,7 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | 0.1 | 2026-12-23 | Zebron platform team (written with Claude) | Première version |
 | 1.0 | 2026-12-23 | Zebron platform team (written with Claude) | Approuvé par le propriétaire de Zebron |
 | 1.1 | 2026-12-23 | Zebron platform team (written with Claude) | Zebron POS : ne pas encore le proposer aux clients (décision du propriétaire de Zebron) |
-| 1.2 | 2026-12-23 | Zebron platform team (written with Claude) | Identifiants `ZINV` (Équipements et inventaire, staging seulement) |
+| 1.2 | 2026-12-23 | Zebron platform team (written with Claude) | Identifiants `ZINV` et questions probables sur Équipements et inventaire (staging seulement) |
+| 1.4 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Équipements et inventaire est sur zebron.org. Approbation du propriétaire nécessaire |
+| 1.5 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Questions sur le stock, les comptages et les remboursements (staging seulement). Approbation du propriétaire nécessaire |
+| 1.6 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Le stock, les comptages et les remboursements sont sur zebron.org. Approbation du propriétaire nécessaire |
