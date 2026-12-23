@@ -46,7 +46,7 @@ interface Draft {
         <mat-icon class="!h-10 !w-10 !text-[40px] !text-emerald-700" aria-hidden="true">task_alt</mat-icon>
         <h2 class="m-0 mt-1 text-lg font-semibold text-navy">{{ 'Delivery saved as {number}' | t: { number: r.number } }}</h2>
         <p class="m-0 mt-1 text-sm text-slate-600">{{ (r.status === 'received' ? 'Everything on the order has arrived.' : 'The rest of the order is still to come.') | t }}</p>
-        @if (tagged().length) { <p class="m-0 mt-2 text-sm">{{ '{count} new items have a tag: {first} to {last}' | t: { count: tagged().length, first: tagged()[0].tag, last: tagged()[tagged().length - 1].tag } }}</p> }
+        @if (tagged().length) { <p class="m-0 mt-2 text-sm">{{ (tagged().length === 1 ? 'The new item has the tag {first}' : '{count} new items have a tag: {first} to {last}') | t: { count: tagged().length, first: tagged()[0].tag, last: tagged()[tagged().length - 1].tag } }}</p> }
         <div class="mt-4 flex flex-wrap justify-center gap-2">
           @if (tagged().length) { <button type="button" class="btn btn-main" (click)="print()" data-testid="receive-print"><mat-icon>qr_code_2</mat-icon>{{ 'Print tags for this delivery' | t }}</button> }
           <a class="btn" [routerLink]="[base(), 'orders', poId]">{{ 'Back to the order' | t }}</a>

@@ -127,7 +127,7 @@ interface EditLine {
           @for (item of receipts(); track item.id) {
             <li class="card p-3 text-sm">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="min-w-0 flex-1"><strong class="text-navy">{{ item.number }}</strong> · {{ item.arrivedOn | date: 'mediumDate' }} · {{ item.byName }}</span>
+                <span class="w-full sm:w-auto sm:flex-1"><strong class="text-navy">{{ item.number }}</strong> · {{ item.arrivedOn | date: 'mediumDate' }} · {{ item.byName }}</span>
                 @if (tags(item).length) { <button type="button" class="btn btn-small" (click)="print(item)" data-testid="receipt-print"><mat-icon>qr_code_2</mat-icon>{{ 'Print tags for this delivery' | t }}</button> }
                 @if (item.photoPath) { <button type="button" class="btn btn-small" (click)="photo(item)"><mat-icon>image</mat-icon>{{ 'Delivery note' | t }}</button> }
               </div>
