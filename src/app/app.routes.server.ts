@@ -28,9 +28,10 @@ export const serverRoutes: ServerRoute[] = [
   // JobPosting data (Google job search). The job is loaded by
   // jobResolver before rendering.
   // =====================================================
-  // My applications is a signed-in page: render it in the browser, or the
+  // My applications and My employment are signed-in pages: render them in the browser, or the
   // server (which doesn't know who is signed in) sends everyone to /login.
   { path: 'jobs/applications', renderMode: RenderMode.Client },
+  { path: 'jobs/employment', renderMode: RenderMode.Client },
   {
     path: 'jobs/:id',
     renderMode: RenderMode.Server,
