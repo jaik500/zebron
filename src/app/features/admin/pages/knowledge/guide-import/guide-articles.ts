@@ -22,7 +22,7 @@ export interface GuideArticle {
   content: string;
 }
 
-export const GUIDE_EDITION = 378;
+export const GUIDE_EDITION = 379;
 
 export const GUIDE_ARTICLES: GuideArticle[] = [
   {
