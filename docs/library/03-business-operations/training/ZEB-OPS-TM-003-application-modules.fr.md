@@ -851,8 +851,9 @@ l’a, et comment le récupérer.
    gestionnaire, administrateur.
 2. **Ajouter un élément** : un ordinateur portable avec son numéro de série. Il
    reçoit le numéro d’étiquette suivant.
-3. **Imprimer l’étiquette** : feuille A4 ou étiquette thermique, la première place
-   libre, **Télécharger le PDF**. Imprimez à 100 %.
+3. **Imprimer l’étiquette** : feuille A4 (étiquettes durables), papier de caisse
+   (Epson TM-T20IV : provisoire, ne colle pas, s’efface) ou étiquette thermique ; la
+   première place libre d’une feuille A4 ; **Télécharger le PDF**. Imprimez à 100 %.
 4. **Scanner** : avec la caméra, puis en tapant l’étiquette.
 5. **Assigner** à un employé, puis **Confirmer la réception** dans **Mes
    équipements**.

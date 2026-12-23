@@ -25,8 +25,8 @@ import {CallableRequest, HttpsError, onCall} from "firebase-functions/v2/https";
 import {ORGANIZATION_ROLE_RANK, OrganizationCaller, loadOrganizationCaller, recordOrganizationEvent} from "../organization-caller";
 import {
   ACTION_TYPES, CURRENCIES, CiClass, DEFAULT_RELATIONSHIP_TYPES, DEFAULT_TYPES, Data, End, FINAL_STATUSES, InventoryError, ItemType,
-  MAX_TYPES, PHOTO_MAX_BYTES, RANK, RelationshipType, ReturnLine, checkCi, checkManualStatus, checkPrefix, checkRelationshipTypes, checkType,
-  cleanDate, cleanNote, cleanNumber, cleanTag, cleanText, findLoop, formatTag, markReturned, nextStatus, photoType, planLink, refuseRank,
+  MAX_TYPES, PHOTO_MAX_BYTES, RANK, RelationshipType, ReturnLine, ReturnSeat, checkCi, checkManualStatus, checkPrefix, checkRelationshipTypes, checkType,
+  cleanDate, cleanNote, cleanNumber, cleanTag, cleanText, findLoop, formatTag, markReturned, nextStatus, photoType, planLink, refuseRank, returnStatus,
   searchTerms, sortName, takeTags, validTag,
 } from "./inventory-core";
 import {Home, Writes, inventoryHome, keyOf} from "./inventory-store";
@@ -37,6 +37,9 @@ const LOCATION_KINDS = ["store", "warehouse", "office", "site", "vehicle"];
 const MAX_IMPORT_ROWS = 50;
 const MAX_SERIALS = 50;
 const MAX_LABELS = 500;
+/** Print layouts (label-drawing.ts): A4 sheet, receipt paper, label roll. */
+const LAYOUTS = ["a4-3x8", "receipt-80", "thermal-50x25"];
+const layoutOf = (value: unknown): string => LAYOUTS.find((layout) => layout === value) ?? LAYOUTS[0];
 
 interface Context {
   home: Home;
@@ -213,7 +216,7 @@ async function saveSettings(context: Context, data: Data): Promise<Data> {
     teams: namedList(data.teams),
     projects: namedList(data.projects),
     label: {
-      layout: label.layout === "thermal-50x25" ? "thermal-50x25" : "a4-3x8",
+      layout: layoutOf(label.layout),
       name: label.name !== false, serial: label.serial !== false, logo: label.logo === true, barcode: label.barcode !== false,
     },
     updatedAt: FieldValue.serverTimestamp(),
@@ -552,7 +555,7 @@ async function move(context: Context, data: Data): Promise<Data> {
       if (oldLinkId) writes.unlink(oldLinkId, oldLink?.data(), fixedImpact("assigned_to"), {note});
       Object.assign(patch, {assignee: null, personal: false, returnDue: "", repair: null});
       if (returnsRef && returns?.get("status") === "open") {
-        const marked = markReturned((returns.get("assets") ?? []) as ReturnLine[], ciId, Date.now(), status);
+        const marked = markReturned((returns.get("assets") ?? []) as ReturnLine[], ciId, Date.now(), status, (returns.get("licences") ?? []) as ReturnSeat[]);
         writes.patch(returnsRef, {assets: marked.lines, status: marked.status, updatedAt: FieldValue.serverTimestamp()});
       }
     }
@@ -723,10 +726,18 @@ async function changeLink(context: Context, data: Data, action: "unlink" | "note
     const existing = (await transaction.get(relRef(home, relId))).data();
     if (!existing) throw notFound();
     if (existing.personal === true && rank < RANK.manager) throw refuseRank(RANK.manager);
+    // A licence seat of somebody who is leaving: their return list says it is free.
+    const holder = action === "unlink" && existing.type === "licensed_to" ? /^emp_(.+)$/.exec(String(existing.toKey))?.[1] : undefined;
+    const returnsRef = holder ? home.tenant.collection("returns").doc(holder) : null;
+    const returns = returnsRef ? await transaction.get(returnsRef) : null;
     if (action === "note") writes.noteChanged(relId, existing, cleanNote(data.note, 300));
     else {
       if (ACTION_TYPES.includes(existing.type)) throw new InventoryError("ZINV-REL-004", "Use Assign, Take back or Move for this.", "invalid-argument");
       writes.unlink(relId, existing, impactOf(types, existing.type), {note: cleanNote(data.note, 300)});
+      if (returnsRef && returns?.get("status") === "open") {
+        const licences = ((returns.get("licences") ?? []) as ReturnSeat[]).map((seat) => (seat.relId === relId && !seat.freedAt ? {...seat, freedAt: Date.now()} : seat));
+        writes.patch(returnsRef, {licences, status: returnStatus((returns.get("assets") ?? []) as ReturnLine[], licences), updatedAt: FieldValue.serverTimestamp()});
+      }
     }
     writes.flush(transaction);
   });
@@ -743,7 +754,7 @@ async function print(context: Context, data: Data): Promise<Data> {
   if (!tags.length || tags.length > MAX_LABELS) throw new InventoryError("ZINV-TAG-005", "Choose 1 to {max} items with a tag.", "invalid-argument", {max: MAX_LABELS});
   const replace = data.reason === "replace";
   if (replace) need(context, RANK.manager);
-  const layoutId = data.layoutId === "thermal-50x25" ? "thermal-50x25" : "a4-3x8";
+  const layoutId = layoutOf(data.layoutId);
   for (let index = 0; index < tags.length; index += 150) {
     const documents = await home.db.getAll(...tags.slice(index, index + 150).map((tag) => home.tenant.collection("tags").doc(tag)));
     const batch = home.db.batch();

@@ -254,7 +254,7 @@ describe("inventoryAction", () => {
   it("records prints, reprints and replaced tags", async () => {
     const { tag } = await add("lap");
     await call("staff", "print", { tags: [tag], layoutId: "a4-3x8", reason: "new" });
-    await call("staff", "print", { tags: [tag], layoutId: "thermal-50x25", reason: "reprint" });
+    await call("staff", "print", { tags: [tag], layoutId: "receipt-80", reason: "reprint" });
     expect(await refusal(call("staff", "print", { tags: [tag], reason: "replace" }))).toBe("ZINV-ACC-003");
     await call("manager", "print", { tags: [tag], reason: "replace" });
     expect(await refusal(call("staff", "print", { tags: ["ZB-LAP-9999"] }))).toBe("ZINV-TAG-002");
@@ -270,7 +270,7 @@ describe("inventoryAction", () => {
     for (const ciId of ["lap", "pho"]) await call("manager", "move", { ciId, move: "assign", target: { kind: "person", id: "e1" } });
     await call("manager", "link", { ciId: "lic", typeId: "licensed_to", target: { kind: "person", id: "e1" } });
 
-    expect(await listAssetsToReturn(ORG, "e1", "Marie Ngo", 1)).toBe(2);
+    expect(await listAssetsToReturn(ORG, "e1", "Marie Ngo", 1)).toBe(3);
     expect(await listAssetsToReturn(ORG, "e2", "Paul Biya", 1)).toBe(0);
     expect(await listAssetsToReturn("org_without", "e1", "Marie Ngo", 1)).toBe(0);
     const list = async () => (await tenant().collection("returns").doc("e1").get()).data() as Result;
@@ -280,7 +280,10 @@ describe("inventoryAction", () => {
     await call("manager", "move", { ciId: "lap", move: "return", storeId: "akwa" });
     expect((await list()).status).toBe("open");
     await call("admin", "move", { ciId: "pho", move: "lose", note: "Stolen" });
-    expect(await list()).toMatchObject({ status: "done" });
+    // The licence seat is still taken.
+    expect((await list()).status).toBe("open");
+    await call("manager", "unlink", { relId: (await list()).licences[0].relId });
+    expect(await list()).toMatchObject({ status: "done", licences: [{ name: "Microsoft 365", freedAt: expect.any(Number) }] });
     expect((await list()).assets.map((line: Result) => line.outcome).sort()).toEqual(["lost", "returned"]);
     await cancelReturns(ORG, "e1");
     expect((await list()).status).toBe("done");

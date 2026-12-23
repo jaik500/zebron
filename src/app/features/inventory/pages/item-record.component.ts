@@ -84,11 +84,11 @@ const HISTORY_STEP = 10;
         </div>
       </section>
 
-      <div class="mt-4 grid items-start gap-4 lg:grid-cols-2">
+      <div class="mt-4 grid grid-cols-1 items-start gap-4 lg:grid-cols-2">
         @if (item.assignee; as holder) {
           <section class="card p-4 sm:p-5" data-testid="item-assignee">
             <h3 class="m-0 text-sm font-semibold text-navy">{{ 'Held by' | t }}</h3>
-            <p class="m-0 mt-2 text-sm"><strong>{{ holder.name }}</strong> <span class="text-slate-500">{{ 'since {date}' | t: { date: (holder.since | date: 'mediumDate') || '' } }}</span></p>
+            <p class="m-0 mt-2 text-sm"><strong>{{ holder.name }}</strong>&ngsp;<span class="text-slate-500">{{ 'since {date}' | t: { date: (holder.since | date: 'mediumDate') || '' } }}</span></p>
             <p class="m-0 mt-1 text-sm" [class.text-emerald-700]="holder.confirmedAt" [class.text-amber-700]="!holder.confirmedAt">
               @if (holder.confirmedAt) {
                 {{ 'Receipt confirmed by {name} on {date}' | t: { name: holder.confirmedBy, date: (holder.confirmedAt | date: 'mediumDate') || '' } }}
@@ -151,8 +151,8 @@ const HISTORY_STEP = 10;
                 <span class="w-32 shrink-0 text-xs text-slate-500">{{ line.at | date: 'medium' }}</span>
                 <span class="min-w-0 flex-1">
                   <strong>{{ eventTitle(line) | t }}</strong>
-                  @if (line.text) { <span>{{ line.text }}</span> }
-                  @if (line.cost !== null) { <span>{{ price(line.cost) }}</span> }
+                  @if (line.text) { <span class="ml-1">{{ line.text }}</span> }
+                  @if (line.cost !== null) { <span class="ml-1">{{ price(line.cost) }}</span> }
                   <span class="text-slate-500"> · {{ line.byName }}</span>
                   @if (line.note) { <span class="block text-xs text-slate-600">{{ line.note }}</span> }
                 </span>

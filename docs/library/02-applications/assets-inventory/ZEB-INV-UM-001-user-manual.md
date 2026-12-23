@@ -3,7 +3,7 @@ id: ZEB-INV-UM-001
 title: "Zebron Assets & Inventory: User manual"
 application: Zebron Assets & Inventory
 type: User manual
-version: 0.1
+version: 0.2
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -94,14 +94,34 @@ the item is gone.
 
 1. In **Assets**, tick the items and press **Print tags** (or open one item
    and press **Print tag**).
-2. Choose the paper: an **A4 sheet with 24 labels** (3 × 8, 70 × 37 mm), or
-   **thermal labels** of 50 × 25 mm.
+2. Choose the paper:
+   - **A4 sheet, 24 labels** (3 × 8, 70 × 37 mm): the usual choice, for
+     equipment you keep;
+   - **Receipt paper 80 mm (Epson TM-T20IV)**: one tag on each piece;
+   - **Thermal labels** (50 × 25 mm): for a printer that takes sticky labels.
 3. For an A4 sheet already used, press the first free place on the sheet.
 4. Choose what to show: name, serial number, barcode, logo (A4 only).
 5. Press **Print** or **Download PDF**.
 
 > Print at **100% (actual size)**, never "fit to page". Try a sheet of plain
 > paper first and hold it against the labels.
+
+### Receipt printer (Epson TM-T20IV)
+
+This printer takes plain receipt paper, not sticky labels. **Receipt paper is
+not sticky, and it fades with heat and light: these tags are temporary.** Tape
+them on, or put them in a clear sleeve. For equipment you keep, use A4 label
+sheets.
+
+1. In **Paper**, choose **Receipt paper 80 mm (Epson TM-T20IV)**.
+2. Press **Print** and choose the Epson printer.
+3. In the print window: paper 80 mm wide, scale 100%, margins none, no headers
+   and footers, upright (portrait).
+4. Print **one tag** first and scan it. Then print the others.
+
+Each tag is a page of its own, so a printer set to cut after each page cuts
+them apart. The lower part of each piece is blank: fold it behind or cut it
+off.
 
 The label holds a **QR code** (for phones) and a **barcode** (Code 128, for
 handheld scanners). If a tag is too long for a readable barcode, the label has
@@ -221,3 +241,4 @@ help**.
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-23 | Zebron platform team (drafted with Claude) | First draft, for phase 1 |
+| 0.2 | 2026-12-23 | Zebron platform team (drafted with Claude) | Receipt paper 80 mm (Epson TM-T20IV) |

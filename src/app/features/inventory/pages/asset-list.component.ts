@@ -22,7 +22,7 @@ import { MAX_LABELS } from '../labels/label-drawing';
   template: `
     <div class="flex flex-wrap items-center gap-2">
       <input type="search" [ngModel]="search()" (ngModelChange)="typed($event)" [placeholder]="'Search by name, tag or serial number' | t" [attr.aria-label]="'Search by name, tag or serial number' | t"
-        class="h-10 min-w-[14rem] flex-1 rounded-full border border-slate-300 bg-white px-4 text-sm" data-testid="asset-search" />
+        class="h-10 min-w-0 grow basis-full sm:basis-56 rounded-full border border-slate-300 bg-white px-4 text-sm" data-testid="asset-search" />
       @if (inventory.isManager()) {
         <a class="btn" [routerLink]="[base(), 'import']"><mat-icon>upload_file</mat-icon>{{ 'Import' | t }}</a>
         <button type="button" class="btn btn-main" (click)="add()" data-testid="asset-add"><mat-icon>add</mat-icon>{{ 'Add item' | t }}</button>

@@ -792,8 +792,9 @@ get it back.
 
 1. The tabs by role: member (**My equipment**), staff, manager, administrator.
 2. **Add item**: a laptop with a serial number. It gets the next tag number.
-3. **Print tag**: A4 sheet or thermal label, the first free place, **Download
-   PDF**. Print at 100%.
+3. **Print tag**: A4 sheet (for lasting tags), receipt paper (Epson TM-T20IV:
+   temporary, not sticky, fades) or thermal label; the first free place on an
+   A4 sheet; **Download PDF**. Print at 100%.
 4. **Scan**: with the camera, then by typing the tag.
 5. **Assign** to an employee, then **Confirm receipt** under **My equipment**.
 6. **Add relationship**: the laptop *depends on* the internet line. Open the

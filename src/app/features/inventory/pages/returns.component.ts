@@ -29,7 +29,7 @@ import { InventoryService } from '../inventory.service';
     } @else if (lists() === null) {
       <div class="mt-4 h-32 animate-pulse rounded-2xl bg-slate-100" aria-hidden="true"></div>
     } @else {
-      <div class="mt-4 grid gap-4" data-testid="returns">
+      <div class="mt-4 grid grid-cols-1 gap-4" data-testid="returns">
         @for (list of lists(); track list.employeeId) {
           <section class="card p-4">
             <h2 class="m-0 text-base font-semibold text-navy">{{ list.employeeName }}</h2>
@@ -48,7 +48,7 @@ import { InventoryService } from '../inventory.service';
               @for (item of list.licences; track item.relId) {
                 <li class="flex items-center gap-2 py-2">
                   <span class="min-w-0 flex-1">{{ 'Licence: {name}' | t: { name: item.name } }}</span>
-                  @if (freed().has(item.relId)) {
+                  @if (item.freedAt) {
                     <span class="text-emerald-700">{{ 'Seat freed' | t }}</span>
                   } @else if (!done()) {
                     <button type="button" class="btn btn-small" (click)="free(item.relId)">{{ 'Free the seat' | t }}</button>
@@ -72,7 +72,6 @@ export class ReturnsComponent {
   protected readonly lists = signal<ReturnList[] | null>(null);
   protected readonly done = signal(false);
   protected readonly error = signal('');
-  protected readonly freed = signal<ReadonlySet<string>>(new Set());
 
   constructor() {
     if (this.inventory.isManager()) void this.load();
@@ -105,7 +104,7 @@ export class ReturnsComponent {
   protected async free(relId: string): Promise<void> {
     try {
       await this.inventory.call('unlink', { relId });
-      this.freed.update((freed) => new Set([...freed, relId]));
+      await this.load();
     } catch (error) {
       this.error.set(this.inventory.explain(error));
     }

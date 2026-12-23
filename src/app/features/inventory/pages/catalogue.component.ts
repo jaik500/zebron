@@ -25,7 +25,7 @@ import { InventoryService, requestId } from '../inventory.service';
         <button type="button" class="btn btn-main" (click)="edit(null)" data-testid="catalogue-add"><mat-icon>add</mat-icon>{{ 'Add a model' | t }}</button>
       </div>
       @if (form(); as f) {
-        <form class="card mt-4 grid gap-4 p-4 sm:grid-cols-2" (ngSubmit)="save()" data-testid="catalogue-form">
+        <form class="card mt-4 grid grid-cols-1 gap-4 p-4 sm:grid-cols-2" (ngSubmit)="save()" data-testid="catalogue-form">
           <label class="field">{{ 'Name' | t }}<input name="name" [(ngModel)]="f.name" maxlength="120" required /></label>
           <label class="field">{{ 'Type' | t }}
             <select name="type" [(ngModel)]="f.typeId" required>

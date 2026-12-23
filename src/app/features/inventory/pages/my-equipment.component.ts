@@ -27,7 +27,7 @@ import { InventoryService } from '../inventory.service';
     } @else if (items() === null) {
       <div class="mt-4 h-32 animate-pulse rounded-2xl bg-slate-100" aria-hidden="true"></div>
     } @else {
-      <ul class="m-0 mt-4 grid list-none gap-3 p-0 sm:grid-cols-2" data-testid="my-equipment">
+      <ul class="m-0 mt-4 grid grid-cols-1 list-none gap-3 p-0 sm:grid-cols-2" data-testid="my-equipment">
         @for (ci of items(); track ci.id) {
           <li class="card p-4">
             <div class="flex items-start gap-2">
