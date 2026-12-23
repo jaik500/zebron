@@ -76,7 +76,7 @@ type Filter = EmployeeStatus | 'all';
         } @else {
           <div class="mt-4 flex flex-wrap items-center gap-2">
             <input type="search" [(ngModel)]="search" [placeholder]="'Search by name or job title' | t" [attr.aria-label]="'Search by name or job title' | t"
-              class="h-10 min-w-[12rem] flex-1 rounded-full border border-slate-300 bg-white px-4 text-sm dark:border-slate-600 dark:bg-slate-900" />
+              class="h-10 w-full grow basis-full rounded-full border border-slate-300 bg-white px-4 text-sm sm:w-auto sm:basis-48 dark:border-slate-600 dark:bg-slate-900" />
             @for (f of filters; track f) {
               <button type="button" (click)="filter.set(f)" [attr.aria-pressed]="filter() === f"
                 class="h-9 rounded-full border px-3 text-sm font-semibold"
