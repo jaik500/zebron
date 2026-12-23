@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, effect, inject, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject, input, signal, untracked } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
@@ -60,7 +60,10 @@ export class EmployeeEquipmentComponent {
   protected readonly base = () => `/partner/org/${this.organizationId()}/inventory`;
 
   constructor() {
-    effect(() => void this.load(this.organizationId(), this.employeeId(), this.ended()));
+    effect(() => {
+      const [organizationId, employeeId, ended] = [this.organizationId(), this.employeeId(), this.ended()];
+      untracked(() => void this.load(organizationId, employeeId, ended));
+    });
   }
 
   private async load(organizationId: string, employeeId: string, ended: boolean): Promise<void> {
