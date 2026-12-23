@@ -58,7 +58,7 @@ const emptyLine = (): Line => ({ itemId: '', name: '', unit: 'unit', per: null, 
             </div>
             <label class="field">{{ (line.unit === 'kg' && !line.per ? 'Quantity (kg)' : 'Quantity') | t }}
               <input [name]="'qty' + index" inputmode="decimal" autocomplete="off" [ngModel]="line.qty" (ngModelChange)="edit(index, { qty: $event })" data-testid="request-qty" />
-              @if (line.per) { <span class="hint">{{ line.perName || ('carton' | t) }} × {{ line.per }}{{ line.unit === 'kg' ? ' kg' : '' }}</span> }
+              @if (line.per) { <span class="hint">{{ line.perName || ('carton' | t) }} × {{ line.per }}{{ kilos(line) }}</span> }
             </label>
             <label class="field">{{ (line.per ? 'Price of one pack' : 'Price of one, or your best estimate') | t }}
               <input [name]="'price' + index" inputmode="decimal" autocomplete="off" [ngModel]="line.price" (ngModelChange)="edit(index, { price: $event })" data-testid="request-price" />
@@ -235,6 +235,10 @@ export class PurchaseRequestFormComponent {
     const qty = readQuantity(line.qty, countedIn(line));
     const unitPrice = readPrice(line.price);
     return qty === null || unitPrice === null ? null : lineTotal(qty, unitPrice, this.form().currency);
+  }
+  /** The unit after the size of a pack, for goods sold by weight. */
+  protected kilos(line: Line): string {
+    return line.unit === 'kg' ? ' kg' : '';
   }
   protected amountOf(line: Line): string {
     const total = this.totalOf(line);
