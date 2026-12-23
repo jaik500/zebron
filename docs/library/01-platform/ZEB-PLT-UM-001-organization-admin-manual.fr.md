@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.13
+version: 1.14
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -82,6 +82,11 @@ ZEB-PLT-UM-003 (Guide du membre). La version anglaise de ce manuel est
 4. **Enregistrer le brouillon** pour finir plus tard, ou **Envoyer la
    demande**.
 
+> **Connectez-vous avec le compte du futur propriétaire.** Le compte qui envoie
+> la demande devient **Propriétaire**, quel que soit le contact principal. Le
+> formulaire propose Communauté, Apprentissage, Centre de connaissances et
+> Messagerie ; demandez les autres plus tard dans **Contrat et facturation** (§8).
+
 **La suivre**
 
 Ouvrez **Voir le statut de la demande**. Elle passe par **Envoyé → En cours
@@ -90,9 +95,9 @@ besoin de modifications, vous voyez **La demande doit être modifiée** avec la
 raison. Une fois la demande envoyée, seul Zebron peut la modifier.
 
 Le pays fixe la devise (FCFA au Cameroun, dollars américains aux États-Unis),
-le fuseau horaire et la langue par défaut. Propriétaires et administrateurs
-peuvent les changer plus tard dans **Paramètres → Organisation → Pays et
-activité**.
+le fuseau horaire et la langue par défaut. Vous ne pouvez pas les changer
+vous-même aujourd’hui : demandez à Zebron avec **Mon compte → Aide et
+assistance**.
 
 Chaque personne peut aussi choisir **Français** ou **English** dans le menu du
 pays et de la langue en haut de la page. En français, toutes les pages de
@@ -102,7 +107,8 @@ messagerie) affichent le texte de Zebron en français. Ce que votre
 organisation écrit (leçons, publications, articles, e-mails) reste dans sa
 langue d’origine.
 
-**Terminer l’intégration** (le contact principal, devenu **Propriétaire**)
+**Terminer l’intégration** (la personne qui a envoyé la demande, devenue
+**Propriétaire**)
 
 1. **Profil de l’organisation** : nom, description, site web, téléphone,
    e-mail, adresse.
@@ -114,9 +120,12 @@ langue d’origine.
 5. Sur la page de vérification, choisissez **Aller au tableau de bord
    partenaire**.
 
-Chaque étape s’enregistre au fur et à mesure. Vous pouvez modifier ces
-réglages plus tard dans **Administration → Configuration de l’organisation /
-Configuration**.
+Chaque étape s’enregistre au fur et à mesure. **Relisez bien le profil de
+l’organisation :** une fois enregistré, il est en lecture seule, et l’assistance
+Zebron le corrige pour vous. La configuration se modifie dans **Administration →
+Configuration → Mettre à jour la configuration** ; ses choix sont enregistrés mais
+n’ont pas encore d’effet visible. Le rôle se choisit dans chaque invitation, et la
+couleur dans **Apparence** (§7).
 
 ## 5. Votre tableau de bord
 
@@ -131,10 +140,15 @@ votre rôle :
 | --- | --- |
 | Cartes des applications (Communauté, Test Center, Centre de connaissances…) | Tout le monde. Le personnel et au-dessus voient un **engrenage** (gestion), les membres une **flèche** |
 | **Administration** | Gestionnaires, administrateurs, propriétaires |
-| **Configuration de l’organisation**, **Configuration**, **Journal d’audit** | Administrateurs et propriétaires |
-| **Contrat et facturation**, **Demandes d’assistance**, **Bannières du tableau de bord** | Gestionnaires et au-dessus |
+| **Employés** | Gestionnaires, administrateurs, propriétaires |
 | **Messagerie** | Gestionnaires et au-dessus, et le personnel ayant une boîte de service |
 | **Mon compte** (Profil, Aide et assistance) | Tout le monde |
+
+Dans **Administration** : **Contrat et facturation**, **Demandes d’assistance**,
+**Paramètres des applications**, **Bannières du tableau de bord** et **Personnel et
+accès** (gestionnaires et au-dessus) ; **Configuration de l’organisation**,
+**Configuration**, **Apparence** et le **Journal d’audit** (administrateurs et
+propriétaires).
 
 Une bannière orange **Complétez votre profil** reste affichée tant qu’une
 personne n’a pas saisi son prénom et son nom.
@@ -152,7 +166,11 @@ d’une personne, puis Entrée.
 2. Dans **Personnel et accès**, choisissez **Inviter un membre**.
 3. Saisissez l’adresse e-mail et choisissez un rôle. Vous ne pouvez choisir
    que des rôles **inférieurs au vôtre**.
-4. Envoyez. La personne reçoit un e-mail avec un lien.
+4. Envoyez. La personne reçoit un e-mail avec un lien. Vous pouvez aussi
+   **Partager l’invitation sur WhatsApp**.
+
+Une invitation expire après 7 jours. Les invitations envoyées ne sont pas listées
+et ne peuvent pas être annulées : vérifiez l’adresse avant d’envoyer.
 
 **Ce que fait la personne invitée :** elle ouvre le lien, choisit **Se
 connecter** avec l’adresse invitée (ou **Créer un compte** d’abord), puis
@@ -162,8 +180,7 @@ connecter** avec l’adresse invitée (ou **Créer un compte** d’abord), puis
 >
 > - Le compte connecté ne correspond pas à l’adresse invitée : déconnectez-vous
 >   et reconnectez-vous avec l’adresse invitée (**Utiliser un autre compte**).
-> - L’invitation n’est plus disponible : elle a expiré ou a été annulée.
->   Envoyez-en une nouvelle.
+> - L’invitation n’est plus disponible : elle a expiré. Envoyez-en une nouvelle.
 > - L’invitation a déjà été acceptée : la personne est déjà membre.
 
 **Changer un rôle ou retirer l’accès**
@@ -193,8 +210,7 @@ l’application (voir Transférer la propriété).
 
 ## 7. Personnalisation (propriétaires et administrateurs)
 
-1. Ouvrez **Paramètres** depuis le tableau de bord, puis la section
-   d’apparence (**Afficher**).
+1. Ouvrez **Administration**, puis **Apparence → Afficher**.
 2. Choisissez l’une des huit couleurs et un fond de page (uni, teinté, gris ou
    gris foncé). L’aperçu montre le résultat.
 3. Appuyez sur **Enregistrer**. Toutes les pages de l’organisation changent
@@ -335,8 +351,7 @@ d’éléments reprendre. Voir le manuel ZEB-INV-UM-001.
 
 ## 8. Contrat et facturation, et demandes à Zebron
 
-Ouvrez **Contrat et facturation** depuis le tableau de bord (gestionnaires et
-au-dessus).
+Ouvrez **Administration → Contrat et facturation** (gestionnaires et au-dessus).
 
 - **Contrat** : numéro, formule, statut (Actif, Fin prochaine, Terminée),
   dates, préavis de 30 jours et version du contrat partenaire.
@@ -588,6 +603,7 @@ voient la raison sur cette page ; contactez Zebron.
 
 ## 18. Documents liés
 
+- ZEB-PLT-TM-001 Formation : configurer votre organisation du début à la fin
 - ZEB-OPS-SOP-001 Intégration d’une organisation (équipe Zebron)
 - ZEB-PLT-UM-003 Guide du membre
 - ZEB-POS-UM-001 Zebron POS : manuel du caissier et du gérant
@@ -612,3 +628,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.11 | 2026-12-23 | Zebron platform team (written with Claude) | Carte Employés sur le tableau de bord partenaire. Approbation du propriétaire nécessaire |
 | 1.12 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : Équipements et Équipements à rendre sur la fiche d’employé (Équipements et inventaire). Approbation du propriétaire nécessaire |
 | 1.13 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §12 : avis et retours sur les cours de l’organisation. Approbation du propriétaire nécessaire |
+| 1.14 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §4 à §8 corrigés d’après les vraies pages : le propriétaire est le compte qui envoie la demande ; profil en lecture seule après l’intégration ; pays changé par Zebron ; contenu d’Administration ; invitations. Approbation du propriétaire nécessaire |

@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-002
 title: "Zebron staff training: Training plan by role"
 application: Business operations
 type: Training workbook
-version: 1.0
+version: 1.1
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -32,6 +32,8 @@ role follows, in which order, and what "trained" means. French:
 | [ZEB-OPS-TM-003 Application modules](ZEB-OPS-TM-003-application-modules.md) | Learn and practise each application |
 | [ZEB-OPS-TM-004 Trainer guide](ZEB-OPS-TM-004-trainer-guide.md) | Prepare, run and sign off the training |
 | [ZEB-OPS-TM-005 Technical support track](ZEB-OPS-TM-005-technical-support-track.md) | Answer and escalate support requests |
+| [ZEB-OPS-TM-006 Configure the platform](ZEB-OPS-TM-006-configure-the-platform.md) | Set up the platform and an organization from start to finish |
+| [ZEB-PLT-TM-001 Configure your organization](../../01-platform/ZEB-PLT-TM-001-configure-your-organization.md) | See the same work as an owner does it; share it with customers once approved |
 
 ## 3. Before the first day
 
@@ -68,6 +70,8 @@ role follows, in which order, and what "trained" means. French:
 | 15 Platform administration | ● | ● | ● | ● | ● |
 | 16 Management dashboard | ● | ○ | ○ | ○ | ● |
 | Technical support track (TM-005) | ● | ○ | ○ | ○ | ○ |
+| Configure the platform (TM-006), after module 15 | ● | ● | ○ | ○ | ○ |
+| Configure your organization (ZEB-PLT-TM-001), after module 11 | ● | ● | ○ | ○ | ○ |
 
 What the roles do:
 
@@ -138,3 +142,4 @@ and difficult customers. This kit teaches Zebron.
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-23 | Zebron platform team (written with Claude) | First draft |
 | 1.0 | 2026-12-23 | Zebron platform team (written with Claude) | Approved by the Zebron owner |
+| 1.1 | 2026-12-23 | Zebron platform team (written with Claude) | The two configuration guides, TM-006 and ZEB-PLT-TM-001. Owner approval needed |

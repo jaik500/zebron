@@ -4,7 +4,7 @@ Give this file to an AI assistant (or a new developer) at the start of any
 work on Zebron. It explains what Zebron is, how it is built, where things
 live, the rules every change follows, and how we work together.
 
-- **Last updated:** 23 December 2026 (guide edition 398)
+- **Last updated:** 23 December 2026 (guide edition 400)
 - **Also in the Knowledge Center** as "Zebron platform overview for the team" (support and developers), and introduced on the Internal Blog in "How Zebron works: one page for the whole team" (`scripts/seed-blog-zebron-context.mjs`).
 - **Keep it current:** when a change makes anything here wrong (a new
   application, folder, collection, function, rule or way of working), update
@@ -370,7 +370,10 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
   The header badge is green (operational), orange (health check found a
   problem) or red (maintenance mode on). Maintenance mode is stored as the
   system settings `system.maintenance.enabled` and
-  `system.maintenance.message`; it does **not yet** block visitors.
+  `system.maintenance.message`; `/api/site-status`
+  (`src/server/site-status.ts`, cached one minute) carries it and the
+  application switches to every visitor; `core/site-status` shows the notice
+  (pages only: Firestore, functions and POS are not blocked).
 - **System settings:** `SettingsService` only saves keys listed in
   `DEFAULT_SETTINGS` (`core/services/settings.service.ts`). Add a new
   setting there first, or saving fails with "Unknown system setting".
@@ -690,6 +693,14 @@ screenshot is fine).
 
 ## 12. Known issues and backlog
 
+- Organization configuration (found 23 Dec 2026, not fixed): the page
+  `/partner/dashboard/settings` (Country and business, Members, Notifications)
+  has no link and its address opens the organization chooser; the onboarding
+  choices default role, self-registration, administrator notifications and
+  colors are saved but unused; the organization profile is read-only for owners
+  after onboarding; sent invitations have no list, resend or cancel page; the
+  application review does not show type of business, NIU or RCCM; a new booking
+  page starts in America/New_York even for a Cameroon organization.
 - Admin → Jobs creates a new employer record in `organizations` whenever the
   company number is empty, even when one with the same name exists
   (production, 22 Dec 2026: 2 Apave, 5 MTN Cameroon, most archived). Matching
@@ -750,7 +761,6 @@ status badge. Still open:
 | High | Firestore rules are close to Firebase's compiled-size limit (256,000 bytes; on 23 November 2026 a deploy went 918 bytes over and the rules were trimmed back under it). New rules must be small or go through a function; see CLAUDE.md | firestore.rules |
 | Medium | App Check is initialized but not enforced on public callables (support tickets, contact form). They have a honeypot, a minimum fill time and per-email and per-network limits, and guest confirmations repeat none of the guest's text (fixed 22 Dec 2026) | `createSupportTicket`, `submitContactMessage` |
 | Medium | Messages calls use STUN only, no TURN relay: calls fail between some networks (strict firewalls, some mobile networks). Needs a TURN provider and a callable issuing short-lived credentials | chat-call.service.ts |
-| Medium | Maintenance mode doesn't block visitors yet | MaintenanceService, guards |
 | Medium | Startup code is about 2.03 MB (over the 1.8 MB budget): about 570 KB is Firestore (with `re2js`), needed by AuthService and the home page; About and the help assistant already load later. `minInstances: 0` gives cold starts (`minInstances: 1` costs a steady monthly amount) | angular.json, apphosting.yaml |
 | Low | `xlsx@0.18.5` has known vulnerabilities in reading files; Zebron only writes business report exports with it (loaded on demand), so they don't apply, but a maintained library would be better | business-report-export.service.ts, package.json |
 | Low | CSP is report-only and allows inline scripts | src/server.ts |

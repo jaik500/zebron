@@ -5,10 +5,14 @@ import {
   Router,
 } from '@angular/router';
 
+import { AuthService } from '../services/auth.service';
 import { FeatureConfigService } from '../services/feature-config.service';
 
 /**
- * Route-level guard for Zebron application availability.
+ * Route-level guard for Zebron application availability. It covers moves
+ * inside the app; a page opened directly, before the switches are known, is
+ * covered by the app shell (app.ts, core/site-status), which also covers the
+ * applications whose routes have no guard.
  *
  * Route configuration:
  *
@@ -18,7 +22,7 @@ import { FeatureConfigService } from '../services/feature-config.service';
  *
  * Availability:
  * - enabled     -> route is allowed
- * - maintenance -> route is blocked
+ * - maintenance -> route is blocked, except for platform administrators
  * - disabled    -> route is blocked
  *
  * Authentication/authorization should remain separate.
@@ -52,6 +56,13 @@ export const featureGuard: CanActivateFn = (
    * explicitly says it is available.
    */
   if (featureConfigService.isAvailable(key)) {
+    return true;
+  }
+
+  if (
+    featureConfigService.isInMaintenance(key) &&
+    inject(AuthService).isAdmin
+  ) {
     return true;
   }
 

@@ -76,6 +76,8 @@ export class MaintenanceService {
 
   constructor() {
     this.loadState();
+    // The saved settings may arrive after this service starts.
+    void this.settingsService.ensureLoaded().then(() => this.loadState());
   }
 
 

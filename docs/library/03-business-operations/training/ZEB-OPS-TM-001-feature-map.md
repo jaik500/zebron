@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Zebron staff training: Feature map"
 application: Business operations
 type: Training workbook
-version: 1.4
+version: 1.5
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -95,9 +95,9 @@ map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026
 | --- | --- | --- | --- | --- | --- | --- |
 | Application and onboarding | An organization joins Zebron | Applicant, then owner | /organizations/apply | ✔ | 11 | [SOP-001](../ZEB-OPS-SOP-001-organization-onboarding.md) |
 | Partner Portal, Administration | Dashboard, people, roles, branding | Members; managers and above | /partner | ✔ | 11 | UM-001 §5 to §7 |
-| Contract & Billing | Applications, requests, agreement (no prices yet) | Managers and above | Dashboard card | ✔ | 11 | UM-001 §8 |
+| Contract & Billing | Applications, requests, agreement (no prices yet) | Managers and above | Administration | ✔ | 11 | UM-001 §8 |
 | Banners, dashboards, mailbox | Tools to run the organization | Managers and above | Dashboard cards | ✔ | 11 | UM-001 §9 to §11 |
-| Audit log | Who changed what | Administrators, owners | Dashboard card | ✔ | 11 | UM-001 §14 |
+| Audit log | Who changed what | Administrators, owners | Administration | ✔ | 11 | UM-001 §14 |
 | Knowledge Center | Help articles of Zebron and the organization | Members read; staff write | Dashboard card | ✔ | 11 | UM-001 §12 |
 | Business Operations | Transactions, compliance, documents | Managers and above | Dashboard card | ✔ | 11 | Article "Business Operations" |
 | Appointments | Online booking for small businesses | Customers without an account; staff | /book/{address} | ✔ | 12 | Article "Appointments" |
@@ -113,7 +113,10 @@ map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026
 
 ## Help, and tools for Zebron staff
 
-Everything under /admin needs the **Platform Administrator** role.
+Everything under /admin needs the **Platform Administrator** role. To learn how to
+configure it from start to finish: [TM-006](ZEB-OPS-TM-006-configure-the-platform.md).
+For organizations:
+[ZEB-PLT-TM-001](../../01-platform/ZEB-PLT-TM-001-configure-your-organization.md).
 
 | Feature | What it is | Who | Where | Status | Module | Read more |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -150,3 +153,4 @@ Everything under /admin needs the **Platform Administrator** role.
 | 1.2 | 2026-12-23 | Zebron platform team (written with Claude) | Employees: new place on the Partner Dashboard |
 | 1.3 | 2026-12-23 | Zebron platform team (written with Claude) | Assets & Inventory phase 1: on staging only |
 | 1.4 | 2026-12-23 | Zebron platform team (written with Claude) | Course reviews and private feedback: on staging only |
+| 1.5 | 2026-12-23 | Zebron platform team (written with Claude) | Links to the configuration guides TM-006 and ZEB-PLT-TM-001; place of Contract & Billing and the audit log. Owner approval needed |

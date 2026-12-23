@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.31
+version: 1.33
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -121,9 +121,14 @@ everyone within about 5 minutes.
 Check a number on an official page before saving it: people in danger rely
 on it.
 
-> Maintenance mode today marks the platform as in maintenance in the Control
-> Center but does **not** block visitors. To take an application offline, set
-> it to **Maintenance** or **Off** on the Applications tab.
+> **What visitors see.** In maintenance mode, every page shows "Zebron is under
+> maintenance" and your message, except signing in, the admin area, support,
+> contact and the legal pages. An application in **Maintenance** or **Off**
+> shows a notice in place of its pages. Changes arrive within about 2 minutes.
+> Platform administrators pass in both kinds of maintenance, so check in a
+> private window. **Off** closes the pages to administrators too. Zebron POS
+> and background work are not stopped; Market, Services, Companies and Rewards
+> have no switch.
 
 ## 5. Security checks
 
@@ -150,14 +155,16 @@ sign-in refreshes (up to an hour).
 
 - You can't remove your own administrator access, and the last platform
   administrator can't be demoted.
-- Changing the email here changes the sign-in address. An address already in
-  use is refused.
+- The email address of an existing account is locked on this page. A developer
+  changes it.
+- Only **Platform Administrator** opens the admin area today; Operator, Support
+  and Auditor do not.
 
 **Organization applications** (`/admin/organizations/applications`)
 
 **Start Review** → check → **Approve Application** (provisioning runs on its
 own) or **Reject Application** with a reason. **Recover Provisioning** re-runs
-a stopped provisioning. Full procedure: ZEB-OPS-SOP-001.
+a stopped provisioning. The account that sent the application becomes the owner. Full procedure: ZEB-OPS-SOP-001.
 
 **Organizations** (**Admin → Organizations**)
 
@@ -166,6 +173,10 @@ the **⋮** menu at the right of the teal bar, and the search icon beside it
 opens the search (press it again to hide and clear it). An organization's color and logo
 are under **View/Edit → Appearance**.
 
+- **Change its details** (name, description, website, phone, email, address):
+  **View/Edit → Update organization**. After onboarding the owner cannot do it.
+- **Create Organization** makes a record only, without owner, applications or
+  Partner Portal. A customer applies instead.
 - **Suspend** a whole organization (non-payment, serious breach): give a
   reason. Members see "*Name* is suspended"; owners and administrators see your
   reason. **Reactivate** restores it. **Archive** closes it for good (data
@@ -183,6 +194,14 @@ what will happen (**Approve & provision**, **Suspend app**, **Transfer
 ownership**…). Reject with a note. Terminations are acknowledged, not rejected.
 The **Partner agreement** tab edits the agreement: saving creates a new version
 that every owner is asked to accept.
+
+**Policies** (**Admin → Settings → Policies**)
+
+Terms of Use, Privacy Policy and RondConnect Community Standards. First put the
+new text on its page. **Publish a version**: **Material** asks everyone to accept
+again, **Minor** is only recorded. **Require version … from everyone** makes
+acceptance compulsory; **Stop requiring it** ends that. A published version cannot
+be edited. Ask the Zebron owner before publishing or requiring one.
 
 **Support** (**Admin → Support**)
 
@@ -709,3 +728,5 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.29 | 2026-12-23 | Zebron platform team (written with Claude) | Organizations page on phones: ⋮ menu for Create organization and View; Appearance moved into View/Edit. Owner approval needed |
 | 1.30 | 2026-12-23 | Zebron platform team (written with Claude) | Organizations page on phones: search icon in the header. Owner approval needed |
 | 1.31 | 2026-12-23 | Zebron platform team (written with Claude) | §10: course reviews (queue, reports, replies, private feedback); Delete user removes the person's reviews. Owner approval needed |
+| 1.32 | 2026-12-23 | Zebron platform team (written with Claude) | Maintenance mode and the application switches now close pages to visitors. Owner approval needed |
+| 1.33 | 2026-12-23 | Zebron platform team (written with Claude) | §6: Policies; email address locked in Users; who becomes owner; changing an organization's details; Create Organization is a record only. Training: ZEB-OPS-TM-006. Owner approval needed |
