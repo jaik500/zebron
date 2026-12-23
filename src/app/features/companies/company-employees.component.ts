@@ -53,8 +53,8 @@ type Filter = EmployeeStatus | 'all';
           </button>
         }
         @if (organizationId()) {
-          <button type="button" class="zb-bar-action-primary" (click)="add()" data-testid="employee-add">
-            <mat-icon aria-hidden="true">person_add</mat-icon><span>{{ 'Add employee' | t }}</span>
+          <button type="button" class="zb-bar-action-primary" (click)="add()" data-testid="employee-add" [attr.aria-label]="'Add employee' | t" [title]="'Add employee' | t">
+            <mat-icon aria-hidden="true">person_add</mat-icon><span class="hidden sm:inline">{{ 'Add employee' | t }}</span>
           </button>
         }
       </app-page-bar>
