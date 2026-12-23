@@ -15,6 +15,10 @@ import {
 } from "firebase-functions/v2/https";
 import { onSchedule } from "firebase-functions/v2/scheduler";
 
+import { asHttpsError } from "./inventory/inventory-context";
+import { RANK, refuseRank } from "./inventory/inventory-core";
+import { MAX_TICKET_ITEMS, TicketItem, activeChanged, cleanItemIds, itemsForTicket, refreshTicketCounters, tooManyItems } from "./inventory/ticket-links";
+import { ORGANIZATION_ROLE_RANK } from "./organization-caller";
 import { isPlatformAdministrator } from "./platform-admin-authorization";
 import { recordEmailUsage } from "./email-usage";
 import { tooFastToBeHuman, visitorKey, withinHourlyLimit } from "./form-guard";
@@ -40,6 +44,11 @@ import { organizationManagerUids, pushToPlatformAdmins, sendPush, whatsappNumber
  *   tools as Zebron staff (status, priority, assignment, internal notes).
  *   It isn't in Zebron's queue. They can escalate it to Zebron, which turns
  *   it into a "zebron" ticket the organization keeps following.
+ *
+ * Items (Zebron Assets & Inventory, ZEB-INV-ARC-001 section 9): an
+ * organization's ticket can be linked to up to 10 of its items (ciIds,
+ * ciLinks). Staff and above link and unlink; a member reports a problem with
+ * their own equipment. The items keep how many tickets they have.
  *
  * Internal notes carry an audience: "zebron" (Zebron staff only; notes
  * without one), "organization" (that organization's handlers only), or
@@ -223,6 +232,21 @@ async function memberOrganizations(uid: string): Promise<{ id: string; name: str
     .map(({ id, name, manager }) => ({ id, name, manager }));
 }
 
+/** The person's rank in an organization (0: no active role). */
+async function rankIn(uid: string, organizationId: string): Promise<number> {
+  const membership = await db().collection("organizationMemberships").doc(`${uid}_${organizationId}`).get();
+  return membership.get("active") === true ? ORGANIZATION_ROLE_RANK[clean(membership.get("role"))] ?? 0 : 0;
+}
+
+/** The items on a ticket. */
+const itemsOf = (ticket: DocumentData): TicketItem[] => (Array.isArray(ticket.ciLinks) ? ticket.ciLinks : []);
+const itemIdsOf = (ticket: DocumentData): string[] => (Array.isArray(ticket.ciIds) ? ticket.ciIds : []);
+
+/** After a ticket changed status: its items count their open tickets again. */
+async function recountItems(ticket: DocumentData, from: string, to: string): Promise<void> {
+  if (activeChanged(from, to)) await refreshTicketCounters(clean(ticket.organizationId), itemIdsOf(ticket));
+}
+
 type Access = "staff" | "requester" | "organization" | null;
 
 /**
@@ -364,6 +388,15 @@ export const createSupportTicket = onCall(
       organizationName = clean(organization.data()?.name) || "Organization";
     }
 
+    // Equipment the request is about: checked against the organization's register.
+    let items: TicketItem[] = [];
+    try {
+      const ids = cleanItemIds(data.ciIds);
+      if (ids.length) items = await itemsForTicket(organizationId ?? "", ids, caller.uid ?? "", caller.uid && organizationId ? await rankIn(caller.uid, organizationId) : 0);
+    } catch (error) {
+      throw asHttpsError(error);
+    }
+
     // Rate limit.
     const since = Timestamp.fromMillis(Date.now() - 24 * 60 * 60 * 1000);
     const recent = await (caller.uid ?
@@ -409,6 +442,7 @@ export const createSupportTicket = onCall(
         assigneeName: null,
         pageUrl,
         userAgent,
+        ...(items.length ? { ciIds: items.map((item) => item.ciId), ciLinks: items } : {}),
         messageCount: 1,
         lastMessageAt: FieldValue.serverTimestamp(),
         lastMessageBy: "requester",
@@ -429,6 +463,7 @@ export const createSupportTicket = onCall(
 
     await batch.commit();
     const ticketNumber = number;
+    if (items.length) await refreshTicketCounters(organizationId as string, items.map((item) => item.ciId));
 
     logger.info("Support ticket created.", { ticketId: ticketRef.id, ticketNumber, category, organizationId, handledBy, guest: !caller.uid });
 
@@ -717,6 +752,8 @@ export const addSupportTicketMessage = onCall(
       }
     });
 
+    await recountItems(ticket, status, nextStatus);
+
     const number = clean(ticket.number);
     const subject = clean(ticket.subject);
 
@@ -793,6 +830,10 @@ export const updateSupportTicket = onCall(
 
     if (data.escalate === true) {
       return escalateTicket(ref, ticket, access, caller, clean(data.note).slice(0, MAX_BODY));
+    }
+
+    if (data.linkCi || data.unlinkCi) {
+      return changeTicketItems(ref, caller, data.linkCi, data.unlinkCi, ticket);
     }
 
     const current = clean(ticket.status) as Status;
@@ -888,6 +929,8 @@ export const updateSupportTicket = onCall(
       }
     });
 
+    await recountItems(ticket, current, nextStatus);
+
     if (nextStatus !== current) {
       const number = clean(ticket.number);
       const subject = clean(ticket.subject);
@@ -976,6 +1019,7 @@ function serializeTicket(id: string, data: DocumentData) {
     assigneeUid: clean(data.assigneeUid) || null,
     assigneeName: clean(data.assigneeName) || null,
     pageUrl: clean(data.pageUrl) || null,
+    items: itemsOf(data),
     messageCount: Number(data.messageCount) || 0,
     lastMessageBy: clean(data.lastMessageBy) || null,
     createdAt: iso(data.createdAt),
@@ -1000,6 +1044,48 @@ function systemEvent(body: string, by: string, internal: boolean, audience: Note
     kind: "event",
     createdAt: FieldValue.serverTimestamp(),
   };
+}
+
+/**
+ * Links an item to a ticket, or takes it off: staff and above of the
+ * ticket's organization who can open the ticket. No email.
+ */
+async function changeTicketItems(
+  ref: FirebaseFirestore.DocumentReference,
+  caller: Caller & { uid: string },
+  link: unknown,
+  unlink: unknown,
+  ticket: DocumentData,
+): Promise<{ status: Status; items: TicketItem[] }> {
+  const organizationId = clean(ticket.organizationId);
+  try {
+    const rank = organizationId ? await rankIn(caller.uid, organizationId) : 0;
+    if (rank < RANK.staff) throw refuseRank(RANK.staff);
+    const [added] = link ? await itemsForTicket(organizationId, cleanItemIds(link), caller.uid, rank) : [];
+    const removedId = added ? "" : clean(unlink);
+
+    const result = await db().runTransaction(async (transaction) => {
+      const before = itemsOf((await transaction.get(ref)).data() ?? {});
+      const changed = added ?? before.find((item) => item.ciId === removedId);
+      if (!changed || (added && before.some((item) => item.ciId === added.ciId))) return { items: before, changed: "" };
+      if (added && before.length >= MAX_TICKET_ITEMS) throw tooManyItems();
+      const items = added ? [...before, added] : before.filter((item) => item.ciId !== removedId);
+      transaction.update(ref, {
+        ciIds: items.map((item) => item.ciId),
+        ciLinks: items,
+        updatedAt: FieldValue.serverTimestamp(),
+        updatedBy: caller.uid,
+      });
+      const name = changed.tag ? `${changed.name} (${changed.tag})` : changed.name;
+      transaction.set(ref.collection("messages").doc(), systemEvent(added ? `Linked to ${name}` : `No longer linked to ${name}`, caller.name || caller.email, false));
+      return { items, changed: changed.ciId };
+    });
+
+    if (result.changed) await refreshTicketCounters(organizationId, [result.changed]);
+    return { status: clean(ticket.status) as Status, items: result.items };
+  } catch (error) {
+    throw asHttpsError(error);
+  }
 }
 
 /** Requester, plus the organization's managers for organization tickets. */
@@ -1120,6 +1206,7 @@ async function escalateTicket(
       transaction.set(ref.collection("messages").doc(), statusEvent(current, "open", byName));
     }
   });
+  await recountItems(ticket, current, "open");
 
   const number = clean(ticket.number);
   const subject = clean(ticket.subject);

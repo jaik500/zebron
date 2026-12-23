@@ -1,6 +1,7 @@
 /* eslint-disable max-len */
 /** What every action of inventoryAction shares: who calls, on which data home, and the usual refusals. */
 import {randomUUID} from "crypto";
+import {HttpsError} from "firebase-functions/v2/https";
 import {OrganizationCaller, recordOrganizationEvent} from "../organization-caller";
 import {Data, InventoryError, refuseRank} from "./inventory-core";
 import {Home} from "./inventory-store";
@@ -25,6 +26,9 @@ export const id = (value: unknown): string => {
   if (typeof value !== "string" || !ID.test(value)) throw notFound();
   return value;
 };
+/** A refusal as the app receives it: the sentence with its error ID, and its parts to translate. */
+export const asHttpsError = (error: unknown): unknown => (error instanceof InventoryError ?
+  new HttpsError(error.code, `${error.message} (${error.id})`, {id: error.id, template: error.template, params: error.params}) : error);
 export const newId = () => randomUUID().replace(/-/g, "").slice(0, 20);
 
 export function audit(context: Context, action: string, entity: string, entityId: string, label: string, summary: string, notice = false): Promise<void> {

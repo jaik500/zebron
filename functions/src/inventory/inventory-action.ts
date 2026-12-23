@@ -11,6 +11,7 @@
  *   relocate, print (replace: managers), link, unlink, linkNote          staff (links to people: managers)
  *   setStatus (software, licences, services, networks, contracts)        managers
  *   confirm                                                              the person who has the item
+ *   tickets (support tickets linked to an item, ticket-links.ts)         staff
  *
  * Each call costs 4 reads to check who calls (sign-in role, organization
  * switch) plus what the action needs; no emails or SMS are ever sent.
@@ -28,12 +29,13 @@ import {
   cleanDate, cleanNote, cleanNumber, cleanTag, cleanText, findLoop, formatTag, markReturned, nextStatus, photoType, planLink, refuseRank, returnStatus,
   searchTerms, sortName, takeTags, validTag,
 } from "./inventory-core";
-import {Context, ID, audit, id, need, newId, notFound, settingsOf, storeOf} from "./inventory-context";
+import {Context, ID, asHttpsError, audit, id, need, newId, notFound, settingsOf, storeOf} from "./inventory-context";
 import {COUNT_ACTIONS} from "./inventory-counts";
 import {DAILY_ACTIONS} from "./inventory-daily";
 import {POS_ACTIONS, STOCK_ACTIONS} from "./inventory-stock";
 import {Home, Writes, dataHome, keyOf} from "./inventory-store";
 import {notifyPeople, organizationLanguage} from "./inventory-notify";
+import {countRepair, ticketOfItem, ticketsOfItem} from "./ticket-links";
 
 const LOCATION_KINDS = ["store", "warehouse", "office", "site", "vehicle"];
 const MAX_IMPORT_ROWS = 50;
@@ -214,9 +216,36 @@ async function saveType(context: Context, data: Data): Promise<Data> {
 async function saveRelationshipTypes(context: Context, data: Data): Promise<Data> {
   need(context, RANK.admin);
   const types = checkRelationshipTypes(data.types);
+  const before = await relationshipTypes(context.home);
   await context.home.tenant.collection("settings").doc("relationshipTypes").set({types, updatedAt: FieldValue.serverTimestamp()});
   await audit(context, "updated", "settings", "relationshipTypes", "Relationship types", "Relationship types changed");
+  for (const type of new Set([...before, ...types].map((item) => item.id))) {
+    await countDependentsAgain(context.home, type, impactOf(before, type), impactOf(types, type));
+  }
   return {types};
+}
+
+/**
+ * "Needed by" follows the impact of a type, and the warning before a repair
+ * follows "Needed by": when an administrator changes what a failure affects,
+ * the links already made count the new way.
+ */
+async function countDependentsAgain(home: Home, typeId: string, from: RelationshipType["impact"], to: RelationshipType["impact"]): Promise<void> {
+  if (from === to) return;
+  const links = await home.tenant.collection("relationships").where("type", "==", typeId).where("active", "==", true).select("fromKey", "toKey").get();
+  const changes = new Map<string, number>();
+  for (const item of links.docs) {
+    for (const [impact, by] of [[from, -1], [to, 1]] as const) {
+      // The end that others need: the far end when "from" is affected, and the other way round.
+      const key = impact === "none" ? "" : String(item.get(impact === "from" ? "toKey" : "fromKey"));
+      if (key.startsWith("ci_")) changes.set(key.slice(3), (changes.get(key.slice(3)) ?? 0) + by);
+    }
+  }
+  const writer = home.db.bulkWriter();
+  for (const [ciId, by] of changes) {
+    if (by) void writer.update(ciRef(home, ciId), {"rel.dependents": FieldValue.increment(by)}).catch(() => undefined);
+  }
+  await writer.close();
 }
 
 async function saveLocation(context: Context, data: Data): Promise<Data> {
@@ -454,6 +483,9 @@ async function readPlaceChange(context: Context, writes: Writes, transaction: Tr
   };
 }
 
+/** The person was shown what depends on the item, and went on (design 5.7). */
+const warned = (data: Data, ci: Data): Data => (data.impactSeen === true && Number((ci.rel as Data | undefined)?.dependents ?? 0) > 0 ? {impactSeen: true} : {});
+
 async function move(context: Context, data: Data): Promise<Data> {
   const {home, caller, rank} = context;
   const kind = String(data.move ?? "");
@@ -468,6 +500,7 @@ async function move(context: Context, data: Data): Promise<Data> {
   nextStatus(kind, String(first.status), rank, Boolean(first.assignee));
 
   const target = kind === "assign" ? await targetEnd(home, data.target) : null;
+  const ticket = kind === "repair_out" && data.ticketId ? await ticketOfItem(home.organizationId, data.ticketId, ciId) : null;
   const store = data.storeId ? await storeOf(home, data.storeId) : null;
   if (kind === "return" && !store) throw new InventoryError("ZINV-AST-006", "Choose a location.", "invalid-argument");
   const eventId = newId();
@@ -527,7 +560,8 @@ async function move(context: Context, data: Data): Promise<Data> {
     }
     if (kind === "repair_out") {
       const supplier = cleanText(data.supplier, 120);
-      patch.repair = {supplier, expectedAt: cleanDate(data.expectedAt, "Expected back"), since: FieldValue.serverTimestamp()};
+      patch.repair = {supplier, expectedAt: cleanDate(data.expectedAt, "Expected back"), since: FieldValue.serverTimestamp(), ticketId: ticket?.id ?? "", ticketNo: ticket?.number ?? ""};
+      if (ticket) patch.tickets = countRepair(ci.tickets as Data | undefined, ticket.id);
       to = supplier;
     }
     if (kind === "repair_in") {
@@ -535,7 +569,12 @@ async function move(context: Context, data: Data): Promise<Data> {
       patch.repair = null;
     }
     writes.patch(ref, patch);
-    writes.event(ciId, kind, {from, to, note, photoPath, cost, personal}, eventId);
+    // The ticket a repair was for, on both of its lines.
+    const repair = (kind === "repair_in" ? ci.repair : patch.repair) as Data | null | undefined;
+    writes.event(ciId, kind, {
+      from, to, note, photoPath, cost, personal, ...warned(data, ci),
+      ...(repair?.ticketId ? {ticketId: repair.ticketId, ticketNo: repair.ticketNo} : {}),
+    }, eventId);
     writes.flush(transaction);
     return {status, name: ciName(ci)};
   }));
@@ -589,7 +628,7 @@ async function setStatus(context: Context, data: Data): Promise<Data> {
     if (!ci) throw notFound();
     checkManualStatus(ci.class, String(ci.status), status, rank);
     writes.patch(ref, {status, updatedAt: FieldValue.serverTimestamp()});
-    writes.event(ref.id, "status", {from: ci.status, to: status, note: cleanNote(data.note)});
+    writes.event(ref.id, "status", {from: ci.status, to: status, note: cleanNote(data.note), ...warned(data, ci)});
     writes.flush(transaction);
     return ciName(ci);
   });
@@ -761,11 +800,21 @@ async function people(context: Context): Promise<Data> {
   };
 }
 
+/** The support tickets linked to an item, 20 at a time (design 9). */
+async function tickets(context: Context, data: Data): Promise<Data> {
+  need(context, RANK.staff);
+  const {home, caller, rank} = context;
+  const ci = await ciRef(home, id(data.ciId)).get();
+  if (!ci.exists) throw notFound();
+  if (ci.get("personal") === true && rank < RANK.manager) throw new InventoryError("ZINV-ACC-002", "This item is assigned to a person. A manager can open it.", "permission-denied");
+  return ticketsOfItem(home.organizationId, ci.id, data.before, caller.uid, rank);
+}
+
 // ------------------------------------------------------------ the callable
 
 const ACTIONS: Record<string, (context: Context, data: Data) => Promise<Data>> = {
   setup, saveSettings, saveType, saveRelationshipTypes, saveLocation, saveItem, createCi, updateCi, importCis,
-  move, relocate, setStatus, confirm, link, print, people,
+  move, relocate, setStatus, confirm, link, print, people, tickets,
   unlink: (context, data) => changeLink(context, data, "unlink"),
   linkNote: (context, data) => changeLink(context, data, "note"),
   ...STOCK_ACTIONS, ...COUNT_ACTIONS, ...DAILY_ACTIONS,
@@ -789,10 +838,7 @@ export async function runInventoryAction(request: CallableRequest<unknown>): Pro
     if (!inventory && !(pos && POS_ACTIONS.includes(String(data.op)))) throw new InventoryError("ZINV-ACC-001", "Assets & Inventory is not switched on for this organization.");
     return await action({home, caller, rank, inventory, pos}, data);
   } catch (error) {
-    if (error instanceof InventoryError) {
-      throw new HttpsError(error.code, `${error.message} (${error.id})`, {id: error.id, template: error.template, params: error.params});
-    }
-    throw error;
+    throw asHttpsError(error);
   }
 }
 
