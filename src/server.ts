@@ -20,6 +20,7 @@ import { ZEBRON_ENVIRONMENT } from './app/core/environment/environments';
 import { CountryCode, IP_COUNTRY_META, ZebronRequestContext } from './app/core/country/country';
 import { countryOfIp } from './server/ip-country';
 import { plainValue } from './server/plain-value';
+import { detachedText, readInPages } from './server/firestore-pages';
 import { formatMoney } from './app/core/country/money';
 import { cleanVitalsRecord, VITALS_ENDPOINT } from './app/core/performance/web-vitals';
 import { registerInsightsRoutes } from './server/insights-routes';
@@ -247,7 +248,12 @@ async function jobSitemapUrls(): Promise<string> {
   };
 
   try {
-    const snapshot = await adminFirestore.collection('jobs').where('status', '==', 'active').get();
+    // Only the dates: full job documents are about 10 KB each.
+    const snapshot = await adminFirestore
+      .collection('jobs')
+      .where('status', '==', 'active')
+      .select('applicationDeadline', 'postedAt', 'createdAt', 'updatedAt', 'expiresAt')
+      .get();
     const now = Date.now();
 
     return snapshot.docs
@@ -324,7 +330,7 @@ function plainExcerpt(value: unknown, max = OPEN_JOBS_EXCERPT_LENGTH): string {
     .replace(/&amp;/g, '&')
     .replace(/\s+/g, ' ')
     .trim();
-  return text.length > max ? `${text.slice(0, max).trimEnd()}…` : text;
+  return text.length > max ? detachedText(`${text.slice(0, max).trimEnd()}…`) : text;
 }
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -378,16 +384,15 @@ function compactJob(id: string, data: Record<string, unknown>) {
 }
 
 async function buildOpenJobs(): Promise<OpenJobsPayload> {
-  const snapshot = await adminFirestore.collection('jobs').where('status', '==', 'active').get();
   const now = Date.now();
-  const jobs = [];
+  const jobs: ReturnType<typeof compactJob>[] = [];
 
-  for (const document of snapshot.docs) {
+  await readInPages(adminFirestore.collection('jobs').where('status', '==', 'active'), (document) => {
     const data = document.data();
     const expires = jobExpiry(data);
-    if (expires !== null && now >= expires) continue;
+    if (expires !== null && now >= expires) return;
     jobs.push(compactJob(document.id, data));
-  }
+  });
 
   const json = JSON.stringify({ generatedAt: now, count: jobs.length, jobs });
   return { json, gzip: gzipSync(json), createdAt: now };
@@ -666,7 +671,8 @@ app.get('/api/market', async (req, res) => {
  * the job form, CSV import, USAJOBS import, the expiry job), plus a count of
  * all jobs. When the count doesn't match, a job was deleted, and the list is
  * read again in full. Every ADMIN_JOBS_FULL_READ_MS a full read also runs in
- * the background, as a safety net.
+ * the background, as a safety net. Full reads go page by page (readInPages):
+ * all the full documents at once took the server past its memory limit.
  */
 async function isPlatformAdminRequest(authorization: string | undefined): Promise<boolean> {
   const token = /^Bearer (.+)$/.exec(authorization ?? '')?.[1];
@@ -699,9 +705,10 @@ let adminJobsFullRead: Promise<AdminJobsCache> | null = null;
 function readAllAdminJobs(): Promise<AdminJobsCache> {
   adminJobsFullRead ??= (async () => {
     const startedAt = Date.now();
-    const snapshot = await adminFirestore.collection('jobs').get();
     const jobs = new Map<string, CompactJobItem>();
-    for (const document of snapshot.docs) jobs.set(document.id, compactJob(document.id, document.data()));
+    await readInPages(adminFirestore.collection('jobs'), (document) => {
+      jobs.set(document.id, compactJob(document.id, document.data()));
+    });
     const fresh: AdminJobsCache = { jobs, readAt: startedAt, fullAt: startedAt };
     // A changed-since read that finished meanwhile may be newer: keep the newer.
     if (!adminJobsCache || adminJobsCache.readAt <= startedAt) adminJobsCache = fresh;
@@ -818,6 +825,7 @@ async function contentSitemapUrls(): Promise<string> {
       .collection('blogPosts')
       .where('section', '==', 'public')
       .where('status', '==', 'published')
+      .select('updatedAt', 'publishedAt')
       .get()
       .then((snapshot) =>
         snapshot.docs.map((document) => {
@@ -835,6 +843,7 @@ async function contentSitemapUrls(): Promise<string> {
     adminFirestore
       .collection('courses')
       .where('status', '==', 'published')
+      .select('updatedAt', 'publishedAt')
       .get()
       .then((snapshot) =>
         snapshot.docs.map((document) => {
@@ -859,6 +868,7 @@ async function buildSitemap(): Promise<string> {
       .collection('resources')
       .where('status', '==', 'published')
       .orderBy('createdAt', 'desc')
+      .select('slug', 'updatedAt', 'createdAt')
       .get();
 
     const resourceUrls = snapshot.docs

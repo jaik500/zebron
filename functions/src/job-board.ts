@@ -2,6 +2,7 @@
 import { FieldValue, getFirestore, Timestamp } from "firebase-admin/firestore";
 import { logger } from "firebase-functions";
 import { onSchedule } from "firebase-functions/v2/scheduler";
+import { readInPages } from "./firestore-pages";
 import { sendPush } from "./push-notifications";
 
 /**
@@ -55,8 +56,9 @@ export const expireJobListings = onSchedule(
   async () => {
     const db = getFirestore();
     const now = Date.now();
-    // Active listings are a curated set (hundreds, not millions): read them all.
-    const snapshot = await db.collection("jobs").where("status", "==", "active").get();
+    // Only the dates: a full listing is about 10 KB, and USAJOBS brings up to 2,000.
+    const snapshot = await db.collection("jobs").where("status", "==", "active")
+      .select("expiresAt", "applicationDeadline", "postedAt", "createdAt").get();
 
     let closed = 0;
     let batch = db.batch();
@@ -208,23 +210,30 @@ export const sendJobAlerts = onSchedule(
     const now = Date.now();
     const baseUrl = (process.env["APP_BASE_URL"]?.trim() || DEFAULT_APP_BASE_URL).replace(/\/+$/, "");
 
-    const jobsSnapshot = await db.collection("jobs").where("status", "==", "active").get();
-    const listings = jobsSnapshot.docs
-      .filter((doc) => {
-        const expires = millis(doc.get("expiresAt")) ?? expiresAtMillis(doc.data());
-        return expires === null || now < expires;
-      })
-      .map((doc) => toListing(doc.id, doc.data()))
-      .sort((a, b) => b.createdAt - a.createdAt);
+    // Unfiltered collection-group read: no index needed. Alerts are few (5 per person at most).
+    const alerts = await db.collectionGroup("jobAlerts").get();
+    if (!alerts.docs.some((doc) => doc.get("active") === true)) {
+      logger.info("Job alerts: nobody has an active alert");
+      return;
+    }
 
-    const newest = listings[0]?.createdAt ?? 0;
-    if (newest < now - 7 * DAY_MS) {
+    // Page by page, and only listings an alert can still send (the last 7
+    // days): each one is kept with its whole description, for the keywords.
+    const listings: Listing[] = [];
+    await readInPages(db.collection("jobs").where("status", "==", "active"), (doc) => {
+      const job = doc.data();
+      const expires = millis(job.expiresAt) ?? expiresAtMillis(job);
+      if (expires !== null && now >= expires) return;
+      if ((millis(job.createdAt) ?? 0) <= now - 7 * DAY_MS) return;
+      listings.push(toListing(doc.id, job));
+    });
+    listings.sort((a, b) => b.createdAt - a.createdAt);
+
+    if (listings.length === 0) {
       logger.info("Job alerts: no new listings this week");
       return;
     }
 
-    // Unfiltered collection-group read: no index needed. Alerts are few (5 per person at most).
-    const alerts = await db.collectionGroup("jobAlerts").get();
     const emails = new Map<string, string | null>();
     let sent = 0;
 

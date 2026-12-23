@@ -18,6 +18,16 @@ const DAY_MS = 24 * 60 * 60 * 1000;
 const DAYS_AFTER_DEADLINE = 2;
 const DAYS_WITHOUT_DEADLINE = 60;
 
+/** Newest listings imported per field, and how many are read and saved at a time. */
+const LISTINGS_PER_FIELD = 500;
+const LISTINGS_PER_PAGE = 100;
+
+/**
+ * Memory for the sync. An idle function already uses about 180 MiB (every
+ * function loads the same code), which leaves little of the default 256 MiB.
+ */
+const SYNC_MEMORY = '512MiB' as const;
+
 /**
  * USAJOBS credentials.
  *
@@ -467,17 +477,18 @@ interface UsaJobsSyncResult {
   syncedAt: string;
 }
 
-/** One USAJOBS search: the newest 500 listings from the last 60 days matching the filter. */
+/** One page of a USAJOBS search: listings from the last 60 days matching the filter, newest first. */
 async function searchUsajobs(
   apiKey: string,
   userAgent: string,
   filter: Record<string, string>,
+  page: number,
 ): Promise<{ items: UsaJobsItem[]; totalAvailable: number }> {
   const url = new URL('https://data.usajobs.gov/api/Search');
 
   url.searchParams.set('DatePosted', '60');
-  url.searchParams.set('ResultsPerPage', '500');
-  url.searchParams.set('Page', '1');
+  url.searchParams.set('ResultsPerPage', String(LISTINGS_PER_PAGE));
+  url.searchParams.set('Page', String(page));
   url.searchParams.set('SortField', 'openingdate');
   url.searchParams.set('SortDirection', 'Desc');
   url.searchParams.set('Fields', 'Full');
@@ -514,7 +525,7 @@ async function searchUsajobs(
  * 1. Automatic 12-hour scheduled synchronization.
  * 2. Manually triggered administrator synchronization.
  */
-async function runUsajobsSync(triggeredBy: string | null): Promise<UsaJobsSyncResult> {
+export async function runUsajobsSync(triggeredBy: string | null): Promise<UsaJobsSyncResult> {
   const db = getFirestore();
 
   const apiKey = USAJOBS_API_KEY.value();
@@ -524,29 +535,6 @@ async function runUsajobsSync(triggeredBy: string | null): Promise<UsaJobsSyncRe
   if (!apiKey || !userAgent) {
     throw new Error('USAJOBS API credentials are not configured.');
   }
-
-  /**
-   * One search per imported field (IT, healthcare, finance, management), so
-   * each gets its own newest 500 and the large healthcare list can't crowd
-   * out the others. Listings found by more than one search are kept once.
-   */
-  const searches = await Promise.all(
-    IMPORTED_SECTORS.map((sector) =>
-      searchUsajobs(apiKey, userAgent, { JobCategoryCode: seriesOf(sector).join(';') }),
-    ),
-  );
-
-  const seen = new Set<string>();
-  const items: UsaJobsItem[] = [];
-  for (const item of searches.flatMap((search) => search.items)) {
-    const id = clean(item.MatchedObjectId);
-    if (id && !seen.has(id)) {
-      seen.add(id);
-      items.push(item);
-    }
-  }
-
-  const totalAvailable = searches.reduce((sum, search) => sum + search.totalAvailable, 0);
 
   const stateRef = db.collection('jobAggregationState').doc('usajobs');
 
@@ -568,30 +556,16 @@ async function runUsajobsSync(triggeredBy: string | null): Promise<UsaJobsSyncRe
   let skippedOutsideSectors = 0;
 
   type MappedListing = Extract<NonNullable<ReturnType<typeof mapUsaJobsItem>>, { job: unknown }>;
-  const mappedItems: MappedListing[] = [];
-  for (const item of items) {
-    const mapped = mapUsaJobsItem(item);
-    if (!mapped) {
-      skipped++;
-    } else if (isRejected(mapped)) {
-      skipped++;
-      rejected.set(mapped.documentId, mapped.rejected);
-      if (mapped.rejected === 'executive') skippedExecutive++;
-      else skippedOutsideSectors++;
-    } else if ('job' in mapped) {
-      mappedItems.push(mapped);
-    }
-  }
 
-  // Firestore allows 500 writes per batch: write 400 at a time, and read
-  // the existing listings for each chunk in one call.
-  for (let offset = 0; offset < mappedItems.length; offset += 400) {
-    const chunk = mappedItems.slice(offset, offset + 400);
-    const refs = chunk.map((mapped) => db.collection('jobs').doc(mapped.documentId));
-    const existingDocs = await db.getAll(...refs);
+  /** Saves one page of listings (Firestore allows 500 writes per batch; a page is 100). */
+  const save = async (listings: MappedListing[]): Promise<void> => {
+    if (listings.length === 0) return;
+
+    const refs = listings.map((mapped) => db.collection('jobs').doc(mapped.documentId));
+    const existingDocs = await db.getAll(...refs, { fieldMask: ['alertEligibleAt'] });
     const batch = db.batch();
 
-    chunk.forEach((mapped, index) => {
+    listings.forEach((mapped, index) => {
       const existing = existingDocs[index];
 
       /**
@@ -603,14 +577,7 @@ async function runUsajobsSync(triggeredBy: string | null): Promise<UsaJobsSyncRe
           ? null
           : now;
 
-      batch.set(
-        refs[index],
-        {
-          ...mapped.job,
-          alertEligibleAt,
-        },
-        { merge: true },
-      );
+      batch.set(refs[index], { ...mapped.job, alertEligibleAt }, { merge: true });
 
       keptIds.add(mapped.documentId);
       for (const sector of mapped.job.sectors) {
@@ -625,6 +592,49 @@ async function runUsajobsSync(triggeredBy: string | null): Promise<UsaJobsSyncRe
     });
 
     await batch.commit();
+  };
+
+  /**
+   * One search per imported field (IT, healthcare, finance, management), so
+   * each gets its own newest 500 and the large healthcare list can't crowd
+   * out the others. Listings found by more than one search are kept once.
+   *
+   * One page at a time, saved before the next one is read: full listings are
+   * large, and all 2,000 at once don't fit in the function's memory.
+   */
+  const seen = new Set<string>();
+  let totalAvailable = 0;
+
+  for (const sector of IMPORTED_SECTORS) {
+    const filter = { JobCategoryCode: seriesOf(sector).join(';') };
+
+    for (let page = 1; page <= LISTINGS_PER_FIELD / LISTINGS_PER_PAGE; page++) {
+      const result = await searchUsajobs(apiKey, userAgent, filter, page);
+      if (page === 1) totalAvailable += result.totalAvailable;
+
+      const listings: MappedListing[] = [];
+      for (const item of result.items) {
+        const id = clean(item.MatchedObjectId);
+        if (!id || seen.has(id)) continue;
+        seen.add(id);
+
+        const mapped = mapUsaJobsItem(item);
+        if (!mapped) {
+          skipped++;
+        } else if (isRejected(mapped)) {
+          skipped++;
+          rejected.set(mapped.documentId, mapped.rejected);
+          if (mapped.rejected === 'executive') skippedExecutive++;
+          else skippedOutsideSectors++;
+        } else if ('job' in mapped) {
+          listings.push(mapped);
+        }
+      }
+
+      await save(listings);
+
+      if (result.items.length < LISTINGS_PER_PAGE) break;
+    }
   }
 
   /**
@@ -639,6 +649,7 @@ async function runUsajobsSync(triggeredBy: string | null): Promise<UsaJobsSyncRe
     .collection('jobs')
     .where('createdBy', '==', 'system:usajobs')
     .where('status', '==', 'active')
+    .select('sectors', 'categoryId', 'experienceLevel', 'title')
     .get();
 
   let closeBatch = db.batch();
@@ -688,7 +699,7 @@ async function runUsajobsSync(triggeredBy: string | null): Promise<UsaJobsSyncRe
 
       lastSuccessfulSyncAt: FieldValue.serverTimestamp(),
 
-      lastResultCount: items.length,
+      lastResultCount: seen.size,
       totalAvailable,
 
       lastImportedCount: imported,
@@ -714,7 +725,7 @@ async function runUsajobsSync(triggeredBy: string | null): Promise<UsaJobsSyncRe
     imported,
     updated,
     skipped,
-    returned: items.length,
+    returned: seen.size,
     totalAvailable,
     bySector,
     closedOutsideSectors,
@@ -722,6 +733,7 @@ async function runUsajobsSync(triggeredBy: string | null): Promise<UsaJobsSyncRe
     skippedOutsideSectors,
     closedExecutive,
     triggeredBy,
+    peakMemoryMiB: Math.round(process.resourceUsage().maxRSS / 1024),
   });
 
   return {
@@ -729,7 +741,7 @@ async function runUsajobsSync(triggeredBy: string | null): Promise<UsaJobsSyncRe
     imported,
     updated,
     skipped,
-    returned: items.length,
+    returned: seen.size,
     totalAvailable,
     bySector,
     closedOutsideSectors,
@@ -764,6 +776,7 @@ export const syncUsajobsJobs = onSchedule(
     timeZone: TIME_ZONE,
     region: REGION,
     timeoutSeconds: 540,
+    memory: SYNC_MEMORY,
 
     secrets: [USAJOBS_API_KEY, USAJOBS_USER_AGENT],
   },
@@ -782,6 +795,7 @@ export const triggerUsajobsSync = onCall(
   {
     region: REGION,
     timeoutSeconds: 540,
+    memory: SYNC_MEMORY,
 
     secrets: [USAJOBS_API_KEY, USAJOBS_USER_AGENT],
   },

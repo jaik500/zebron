@@ -1,4 +1,4 @@
-import { inject, Injectable, signal } from '@angular/core';
+import { DestroyRef, inject, Injectable, signal } from '@angular/core';
 
 import {
   createUserWithEmailAndPassword,
@@ -106,8 +106,13 @@ export class AuthService {
      *
      * Firebase remains the authoritative source for whether
      * the browser currently has an authenticated user.
+     *
+     * The listener is removed with the application. On the server every
+     * rendered page is a new application, while firebaseAuth lives as long
+     * as the server: without this, every rendered page stayed in memory
+     * until the server ran out.
      */
-    onAuthStateChanged(
+    const stopListening = onAuthStateChanged(
       firebaseAuth,
       async (firebaseUser) => {
         // --------------------------------------------------------
@@ -139,6 +144,7 @@ export class AuthService {
         );
       },
     );
+    inject(DestroyRef).onDestroy(stopListening);
   }
 
   /**
