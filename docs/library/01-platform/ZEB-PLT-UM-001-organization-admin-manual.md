@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.19
+version: 1.20
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -123,7 +123,7 @@ your role:
 
 | Card | Who sees it |
 | --- | --- |
-| Application cards (Community, Test Center, Knowledge Center…) | Everyone. Staff and above see a **gear** (management); members an **arrow** |
+| Application cards (Community, Test Center, Knowledge Center…) | Everyone. Staff and above see a **gear** (management); members an **arrow**. **Learn more** shows what the application is for |
 | **Administration** | Managers, administrators, owners |
 | **Employees** | Managers, administrators, owners |
 | **Mailbox** | Managers and above, and staff given a departmental mailbox |
@@ -132,7 +132,11 @@ your role:
 Inside **Administration**: **Contract & Billing**, **Support Tickets**,
 **Application settings**, **Dashboard Banners** and **Staff & Access Management**
 (managers and above); **Organization Setup**, **Configuration**, **Appearance**
-and the **Audit Log** (administrators and owners).
+and the **Audit Log** (administrators and owners). **Organization Setup** and
+**Configuration** are near the bottom of the page, just above the Audit Log.
+
+The **Workspace** button, on the left of the page header, opens a menu to go to
+the dashboard, any of your applications, or another administration page.
 
 An amber **Complete your profile** banner shows until a person adds their first
 and last name.
@@ -583,3 +587,4 @@ reason on that page; contact Zebron.
 | 1.17 | 2026-12-23 | Zebron platform team (written with Claude) | §14: deleting the POS data keeps the stock shared with Assets & Inventory. Owner approval needed |
 | 1.18 | 2026-12-23 | Zebron platform team (written with Claude) | §17: equipment on support tickets (Assets & Inventory, staging only). Owner approval needed |
 | 1.19 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-097 released is no longer marked as being tested. Owner approval needed |
+| 1.20 | 2026-12-23 | Zebron platform team (written with Claude) | §5: **Learn more** on the application cards; **Workspace** menu; Organization Setup and Configuration above the Audit Log. Owner approval needed |

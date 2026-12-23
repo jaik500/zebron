@@ -31,6 +31,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { SentInvitationsComponent } from '../../invitations/sent-invitations.component';
+import { WorkspaceNavComponent } from '../../workspace-nav/workspace-nav.component';
 import { AnnouncementManagerComponent } from '../../announcements/announcement-manager.component';
 import { OrganizationAuditLogComponent } from '../../audit/organization-audit-log.component';
 import { OrganizationDataExportComponent } from '../../data-export/organization-data-export.component';
@@ -107,22 +108,24 @@ interface PageSearchItem {
   selector: 'app-organization-management',
   standalone: true,
   imports: [
-    TranslatePipe,RouterLink, FormsModule, MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule, MatSelectModule, AnnouncementManagerComponent, OrganizationAuditLogComponent, OrganizationDataExportComponent, SentInvitationsComponent],
+    TranslatePipe,RouterLink, FormsModule, MatButtonModule, MatIconModule, MatFormFieldModule, MatInputModule, MatSelectModule, AnnouncementManagerComponent, OrganizationAuditLogComponent, OrganizationDataExportComponent, SentInvitationsComponent, WorkspaceNavComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <main class="min-h-screen bg-gray-50 pt-16" [style]="accentStyle()">
       <header class="border-b border-white/10 bg-gradient-to-r from-[color:var(--zb-accent,#007979)] via-[color:var(--zb-accent-dark,#00706f)] to-[color:var(--zb-accent-end,#2a835f)]">
         <div class="mx-auto max-w-7xl px-4 py-1 sm:px-6 lg:px-8">
           <div class="flex flex-wrap items-center gap-x-3 gap-y-2 py-1">
-            <!-- Page description -->
-            <p class="min-w-0 flex-1 text-sm text-white/80">
+            <app-workspace-nav />
+
+            <!-- Page description: no room for it on phones -->
+            <p class="min-w-0 flex-1 text-sm text-white/80 max-sm:hidden">
               {{ 'Manage organization setup, configuration, staff, and access.' | t }}
             </p>
 
             <!-- Phones: the search icon (top right) shows or hides the search bar. -->
             <button
               type="button"
-              class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white hover:bg-white/10 sm:hidden"
+              class="ml-auto inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white hover:bg-white/10 sm:hidden"
               [attr.aria-expanded]="mobileSearchOpen()"
               aria-controls="organization-page-search"
               [attr.aria-label]="(mobileSearchOpen() ? 'Close search' : 'Search this page') | t"
@@ -205,120 +208,6 @@ interface PageSearchItem {
               }
             </p>
           </section>
-
-          <!-- ORGANIZATION SETUP AND CONFIGURATION: admins and owners only -->
-
-          @if (canManageOrganization()) {
-          <div class="mb-8 grid gap-5 lg:grid-cols-2">
-            <section id="organization-setup" class="scroll-mt-24 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
-              <div class="flex items-start gap-4">
-                <div
-                  class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full"
-                  [class.bg-emerald-50]="setupComplete()"
-                  [class.text-emerald-700]="setupComplete()"
-                  [class.bg-amber-50]="!setupComplete()"
-                  [class.text-amber-700]="!setupComplete()"
-                >
-                  <mat-icon>
-                    {{ setupComplete() ? 'task_alt' : 'pending_actions' }}
-                  </mat-icon>
-                </div>
-
-                <div class="min-w-0 flex-1">
-                  <div class="flex flex-wrap items-center gap-2">
-                    <h3 class="font-semibold text-gray-900">{{ 'Organization Setup' | t }}</h3>
-
-                    <span
-                      class="rounded-full px-2.5 py-1 text-xs font-semibold"
-                      [class.bg-emerald-50]="setupComplete()"
-                      [class.text-emerald-700]="setupComplete()"
-                      [class.bg-amber-50]="!setupComplete()"
-                      [class.text-amber-800]="!setupComplete()"
-                    >
-                      {{ setupComplete() ? ('Completed' | t) : ('In progress' | t) }}
-                    </span>
-                  </div>
-
-                  <p class="mt-2 text-sm text-gray-600">
-                    @if (setupComplete()) {
-                      {{ 'All four core organization onboarding steps are complete.' | t }}
-                    } @else {
-                      {{ 'Complete the organization profile, owner profile, member invitations, and configuration steps.' | t }}
-                    }
-                  </p>
-
-                  @if (!setupComplete()) {
-                    <a
-                      mat-flat-button
-                      class="mt-4 !bg-[color:var(--zb-accent,#007979)] !text-white"
-                      [routerLink]="[
-                        '/partner/org',
-                        organizationStore.selectedOrganizationId(),
-                        'onboarding',
-                      ]"
-                    >
-                      <mat-icon>checklist</mat-icon>
-                      {{ 'Continue setup' | t }}
-                    </a>
-                  }
-                </div>
-              </div>
-            </section>
-
-              <section id="organization-configuration" class="scroll-mt-24 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
-                <div class="flex items-start gap-4">
-                  <div
-                    class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full"
-                    [class.bg-emerald-50]="configurationSaved()"
-                    [class.text-emerald-700]="configurationSaved()"
-                    [class.bg-amber-50]="!configurationSaved()"
-                    [class.text-amber-700]="!configurationSaved()"
-                  >
-                    <mat-icon>
-                      {{ configurationSaved() ? 'settings_suggest' : 'settings' }}
-                    </mat-icon>
-                  </div>
-
-                  <div class="min-w-0 flex-1">
-                    <div class="flex flex-wrap items-center gap-2">
-                      <h3 class="font-semibold text-gray-900">{{ 'Configuration' | t }}</h3>
-
-                      <span
-                        class="rounded-full px-2.5 py-1 text-xs font-semibold"
-                        [class.bg-emerald-50]="configurationSaved()"
-                        [class.text-emerald-700]="configurationSaved()"
-                        [class.bg-amber-50]="!configurationSaved()"
-                        [class.text-amber-800]="!configurationSaved()"
-                      >
-                        {{ configurationSaved() ? ('Configured' | t) : ('Not configured' | t) }}
-                      </span>
-                    </div>
-
-                    <p class="mt-2 text-sm text-gray-600">
-                      @if (configurationSaved()) {
-                        {{ 'Organization settings are available, including registration, default member role, administrator notifications, and branding colors.' | t }}
-                      } @else {
-                        {{ 'Organization settings have not been saved yet.' | t }}
-                      }
-                    </p>
-
-                    <a
-                      mat-flat-button
-                      class="mt-4 !bg-[color:var(--zb-accent,#007979)] !text-white"
-                      [routerLink]="[
-                        '/partner/org',
-                        organizationStore.selectedOrganizationId(),
-                        'onboarding',
-                      ]"
-                    >
-                      <mat-icon>tune</mat-icon>
-                      {{ configurationSaved() ? ('Update configuration' | t) : ('Configure organization' | t) }}
-                    </a>
-                  </div>
-                </div>
-              </section>
-          </div>
-          }
 
           <!-- CONTRACT & BILLING and MAILBOX: side by side on larger screens -->
           <div class="mb-8 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
@@ -1188,6 +1077,120 @@ interface PageSearchItem {
               </div>
             }
           </section>
+
+          <!-- ORGANIZATION SETUP AND CONFIGURATION: admins and owners only -->
+
+          @if (canManageOrganization()) {
+          <div class="mt-8 grid gap-5 lg:grid-cols-2">
+            <section id="organization-setup" class="scroll-mt-24 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+              <div class="flex items-start gap-4">
+                <div
+                  class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full"
+                  [class.bg-emerald-50]="setupComplete()"
+                  [class.text-emerald-700]="setupComplete()"
+                  [class.bg-amber-50]="!setupComplete()"
+                  [class.text-amber-700]="!setupComplete()"
+                >
+                  <mat-icon>
+                    {{ setupComplete() ? 'task_alt' : 'pending_actions' }}
+                  </mat-icon>
+                </div>
+
+                <div class="min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 class="font-semibold text-gray-900">{{ 'Organization Setup' | t }}</h3>
+
+                    <span
+                      class="rounded-full px-2.5 py-1 text-xs font-semibold"
+                      [class.bg-emerald-50]="setupComplete()"
+                      [class.text-emerald-700]="setupComplete()"
+                      [class.bg-amber-50]="!setupComplete()"
+                      [class.text-amber-800]="!setupComplete()"
+                    >
+                      {{ setupComplete() ? ('Completed' | t) : ('In progress' | t) }}
+                    </span>
+                  </div>
+
+                  <p class="mt-2 text-sm text-gray-600">
+                    @if (setupComplete()) {
+                      {{ 'All four core organization onboarding steps are complete.' | t }}
+                    } @else {
+                      {{ 'Complete the organization profile, owner profile, member invitations, and configuration steps.' | t }}
+                    }
+                  </p>
+
+                  @if (!setupComplete()) {
+                    <a
+                      mat-flat-button
+                      class="mt-4 !bg-[color:var(--zb-accent,#007979)] !text-white"
+                      [routerLink]="[
+                        '/partner/org',
+                        organizationStore.selectedOrganizationId(),
+                        'onboarding',
+                      ]"
+                    >
+                      <mat-icon>checklist</mat-icon>
+                      {{ 'Continue setup' | t }}
+                    </a>
+                  }
+                </div>
+              </div>
+            </section>
+
+              <section id="organization-configuration" class="scroll-mt-24 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
+                <div class="flex items-start gap-4">
+                  <div
+                    class="flex h-12 w-12 shrink-0 items-center justify-center rounded-full"
+                    [class.bg-emerald-50]="configurationSaved()"
+                    [class.text-emerald-700]="configurationSaved()"
+                    [class.bg-amber-50]="!configurationSaved()"
+                    [class.text-amber-700]="!configurationSaved()"
+                  >
+                    <mat-icon>
+                      {{ configurationSaved() ? 'settings_suggest' : 'settings' }}
+                    </mat-icon>
+                  </div>
+
+                  <div class="min-w-0 flex-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <h3 class="font-semibold text-gray-900">{{ 'Configuration' | t }}</h3>
+
+                      <span
+                        class="rounded-full px-2.5 py-1 text-xs font-semibold"
+                        [class.bg-emerald-50]="configurationSaved()"
+                        [class.text-emerald-700]="configurationSaved()"
+                        [class.bg-amber-50]="!configurationSaved()"
+                        [class.text-amber-800]="!configurationSaved()"
+                      >
+                        {{ configurationSaved() ? ('Configured' | t) : ('Not configured' | t) }}
+                      </span>
+                    </div>
+
+                    <p class="mt-2 text-sm text-gray-600">
+                      @if (configurationSaved()) {
+                        {{ 'Organization settings are available, including registration, default member role, administrator notifications, and branding colors.' | t }}
+                      } @else {
+                        {{ 'Organization settings have not been saved yet.' | t }}
+                      }
+                    </p>
+
+                    <a
+                      mat-flat-button
+                      class="mt-4 !bg-[color:var(--zb-accent,#007979)] !text-white"
+                      [routerLink]="[
+                        '/partner/org',
+                        organizationStore.selectedOrganizationId(),
+                        'onboarding',
+                      ]"
+                    >
+                      <mat-icon>tune</mat-icon>
+                      {{ configurationSaved() ? ('Update configuration' | t) : ('Configure organization' | t) }}
+                    </a>
+                  </div>
+                </div>
+              </section>
+          </div>
+          }
 
           <!-- AUDIT LOG: admins and owners -->
           @if (canViewAudit()) {

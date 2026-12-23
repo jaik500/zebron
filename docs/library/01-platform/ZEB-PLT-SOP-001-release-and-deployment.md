@@ -3,7 +3,7 @@ id: ZEB-PLT-SOP-001
 title: "SOP: Software release and deployment"
 application: Platform
 type: Standard operating procedure
-version: 1.1
+version: 1.2
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -42,8 +42,13 @@ access along the way, and every release must be possible to roll back.
 | Platform administrator | Platform admin in production | Step 16: imports the knowledge articles |
 
 An AI assistant never releases to production, and never moves the
-`production` branch, without the approver's explicit words in that
-conversation.
+`production` branch, without the approver's approval.
+
+**Standing approval (Zebron owner, 23 December 2026):** "when any functionality
+passes stage testing, deploy them to prod". A change that passed its tests **and**
+was checked on staging (steps 1 to 10) may be released without asking again. A
+change that failed, or that could not be checked on staging, is held, and the owner
+is told why. The owner can withdraw this at any time.
 
 ## 4. Before you start
 
@@ -80,7 +85,7 @@ conversation.
 
 | # | Step | Role | Expected result | If it does not happen |
 | --- | --- | --- | --- | --- |
-| 11 | Ask the approver for the release, saying what will change, which functions and rules deploy, and what was tested | Developer → Approver | The approver says to release | No approval: stop. The change stays on staging |
+| 11 | Ask the approver for the release, saying what will change, which functions and rules deploy, and what was tested | Developer → Approver | The approver says to release, or the standing approval (§3) covers it | Not covered and no approval: stop. The change stays on staging |
 | 12 | Deploy the same functions to production: `… --only functions:NAME1,… --project production` | Release operator | "Deploy complete!" | As step 4 |
 | 13 | Deploy the same rules and indexes: `… --only firestore:rules,firestore:indexes,storage --project production` | Release operator | "Deploy complete!" | As step 5. If the change moves a write from the browser to a function, deploy these rules **after** step 15 (see Exceptions) |
 | 14 | Move production to master: `git push origin master:production` | Release operator | Fast-forward; GitHub shows `production` at the same commit as `master` | "non-fast-forward": `production` has commits `master` lacks (for example after a rollback). Stop and ask; never force-push without the approver |
@@ -133,3 +138,4 @@ conversation.
 | 1.0 | 2026-12-05 | Zebron platform team | Approved by the Zebron owner |
 | 1.1 | 2026-12-22 | Zebron platform team (written with Claude) | Step 17: speed on a slow phone (Lighthouse) and from real visits, in the release notes (ZEB-RCN-STR-001 phase 1). Owner approval needed |
 | 1.1 | 2026-12-22 | Zebron owner | Approved 1.1 ("Where do i approve. if it is here, then I approve!") |
+| 1.2 | 2026-12-23 | Zebron owner (written with Claude) | §3 and step 11: standing approval to release what passed staging ("when any functionality passes stage testing, deploy them to prod") |

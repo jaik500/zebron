@@ -27,10 +27,10 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-ARC-002 | Separate application databases (design, Community first) | 0.1 | Draft (for the owner's decision) | Internal | en | — | `01-platform/ZEB-PLT-ARC-002-separate-application-databases.md` |
 | ZEB-PLT-ARC-003 | Configuration and automation foundation | 1.2 | Approved (1.2 awaiting approval) | Internal | en | 2027-06-22 | `01-platform/ZEB-PLT-ARC-003-configuration-and-automation-foundation.md` |
 | ZEB-PLT-ARC-004 | Employee management after hiring (design) | 1.2 | Approved (1.1 and 1.2 awaiting approval) | Internal | en | 2027-06-22 | `01-platform/ZEB-PLT-ARC-004-employee-management.md` |
-| ZEB-PLT-ARC-005 | Access switches and delegation (design) | 1.0 | Draft (awaiting owner approval) | Internal | en |  | `01-platform/ZEB-PLT-ARC-005-access-switches-and-delegation.md` |
+| ZEB-PLT-ARC-005 | Access switches and delegation (design) | 1.1 | Draft (awaiting owner approval) | Internal | en |  | `01-platform/ZEB-PLT-ARC-005-access-switches-and-delegation.md` |
 | ZEB-PLT-ARC-006 | Shared reviews and feedback (design) | 0.2 | Draft (decisions accepted 23 December 2026; phase 1 built) | Internal | en | — | `01-platform/ZEB-PLT-ARC-006-shared-reviews-and-feedback.md` |
-| ZEB-PLT-SOP-001 | Software Release and Deployment SOP | 1.1 | Approved | Internal | en | 2027-06-05 | `01-platform/ZEB-PLT-SOP-001-release-and-deployment.md` |
-| ZEB-PLT-UM-001 | Organization owner and administrator manual | 1.19 | Approved (1.6 to 1.19 awaiting approval) | Public | en, fr | 2027-06-06 | `01-platform/ZEB-PLT-UM-001-organization-admin-manual.md`, `.fr.md` |
+| ZEB-PLT-SOP-001 | Software Release and Deployment SOP | 1.2 | Approved | Internal | en | 2027-06-05 | `01-platform/ZEB-PLT-SOP-001-release-and-deployment.md` |
+| ZEB-PLT-UM-001 | Organization owner and administrator manual | 1.20 | Approved (1.6 to 1.20 awaiting approval) | Public | en, fr | 2027-06-06 | `01-platform/ZEB-PLT-UM-001-organization-admin-manual.md`, `.fr.md` |
 | ZEB-PLT-UM-002 | Platform administrator manual | 1.34 | Approved (1.16 to 1.34 awaiting approval) | Internal | en | 2027-06-06 | `01-platform/ZEB-PLT-UM-002-platform-admin-manual.md` |
 | ZEB-PLT-UM-003 | Member guide | 1.70 | Approved (1.61 to 1.70 awaiting approval) | Public | en, fr | 2027-06-06 | `01-platform/ZEB-PLT-UM-003-member-guide.md`, `.fr.md` |
 | ZEB-PLT-TM-001 | Training: Configure your organization from start to finish | 0.2 | Draft (awaiting owner approval) | Public | en, fr | 2027-06-23 | `01-platform/ZEB-PLT-TM-001-configure-your-organization.md`, `.fr.md` |
@@ -146,6 +146,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-095 | 2026-12-23: Assets & Inventory, phase 1 | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-095-2026-12-23.md` |
 | ZEB-PLT-RN-096 | 2026-12-23: Assets & Inventory, phase 2 (stock with POS, transfers, counts, refunds) | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-096-2026-12-23.md` |
 | ZEB-PLT-RN-097 | 2026-12-23: equipment map and problem reports, course reviews, cashier guides, till fix | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-097-2026-12-23.md` |
+| ZEB-PLT-RN-098 | 2026-12-23: Learn more on dashboard cards, Workspace menu, order of the Administration page | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-098-2026-12-23.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).

@@ -527,7 +527,7 @@ import { appManifestUrl } from '../../../../shared/app-install/installable-apps'
               @if (workspaceDashboard(); as dashboard) {
                 <app-dashboard-grid [widgets]="dashboard.widgets" [context]="dashboardContext()" />
               } @else {
-              <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
+              <div class="grid grid-cols-1 items-start gap-5 sm:grid-cols-2 xl:grid-cols-3">
                 @for (card of visibleDashboardCards(); track card.id) {
                   <div
                     class="group rounded-xl border border-gray-200 bg-white p-5 shadow-sm
@@ -592,16 +592,24 @@ import { appManifestUrl } from '../../../../shared/app-install/installable-apps'
                       }
                     </div>
 
-                    <!-- Description sits below the header row and spans the full card width. -->
-                    <a
-                      [routerLink]="card.enabled ? dashboardCardRoute(card) : null"
-                      tabindex="-1"
-                      aria-hidden="true"
-                      class="mt-3 block text-sm leading-6 text-gray-500 focus:outline-none"
-                      [class.pointer-events-none]="!card.enabled"
-                    >
-                      {{ card.description | t }}
-                    </a>
+                    <!-- The description is hidden until asked for, so the cards stay short. -->
+                    @if (card.description) {
+                      <button
+                        type="button"
+                        (click)="toggleDescription(card.id)"
+                        [attr.aria-expanded]="openDescriptions().has(card.id)"
+                        [attr.aria-controls]="'card-description-' + card.id"
+                        [attr.aria-label]="((openDescriptions().has(card.id) ? 'Show less' : 'Learn more') | t) + ': ' + (card.title | t)"
+                        [attr.data-testid]="'card-learn-more-' + card.id"
+                        class="-ml-2 mt-2 inline-flex min-h-9 items-center gap-1 rounded-lg px-2 text-sm font-semibold text-[color:var(--zb-accent,#007979)] hover:bg-teal-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--zb-accent,#007979)]"
+                      >
+                        {{ (openDescriptions().has(card.id) ? 'Show less' : 'Learn more') | t }}
+                        <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">{{ openDescriptions().has(card.id) ? 'expand_less' : 'expand_more' }}</mat-icon>
+                      </button>
+                      <p [id]="'card-description-' + card.id" [hidden]="!openDescriptions().has(card.id)" class="mt-1 text-sm leading-6 text-gray-500">
+                        {{ card.description | t }}
+                      </p>
+                    }
 
                     @if (card.id === 'learning' && card.enabled && nextLiveSession(); as next) {
                       <a
@@ -857,6 +865,17 @@ export class PartnerAdminComponent implements OnInit {
 
     return !user.firstName?.trim() || !user.lastName?.trim();
   });
+
+  /** Application cards whose description is open; all are closed at first. */
+  protected readonly openDescriptions = signal<ReadonlySet<string>>(new Set());
+
+  protected toggleDescription(cardId: string): void {
+    this.openDescriptions.update((open) => {
+      const next = new Set(open);
+      if (!next.delete(cardId)) next.add(cardId);
+      return next;
+    });
+  }
 
   protected readonly searchQuery = signal('');
 
