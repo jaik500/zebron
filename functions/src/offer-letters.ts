@@ -105,7 +105,9 @@ async function prefill(application: DocumentData, who: LetterCaller): Promise<Da
   const jobData = job?.data() ?? {};
   const org = organization?.data() ?? {};
   const logo = String(page?.get("logoUrl") ?? org.logoUrl ?? "");
-  const place = [jobData.city, jobData.state, jobData.country].filter((part) => typeof part === "string" && part).join(", ");
+  // Jobs keep their place under location {city, state, country}.
+  const where = (jobData.location ?? {}) as Record<string, unknown>;
+  const place = [where.city, where.state, where.country].filter((part) => typeof part === "string" && part).join(", ");
   const day = 86400000;
   return {
     language: org.defaultLanguage === "fr" ? "fr" : "en",
@@ -113,7 +115,7 @@ async function prefill(application: DocumentData, who: LetterCaller): Promise<Da
     jobTitle: application.jobTitle ?? jobData.title ?? "",
     type: employeeTypeFromJob(jobData.employmentType),
     startDate: Date.now() + 14 * day,
-    pay: payFromJob(jobData.compensation, jobData.country ?? org.country),
+    pay: payFromJob(jobData.compensation, where.country ?? org.country),
     placeOfWork: jobData.workArrangement === "remote" ? "Remote" : place,
     manager: "",
     replyBy: Date.now() + 7 * day,
