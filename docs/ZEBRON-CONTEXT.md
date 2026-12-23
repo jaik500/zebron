@@ -693,6 +693,14 @@ screenshot is fine).
 
 ## 12. Known issues and backlog
 
+- Organization configuration (found 23 Dec 2026, not fixed): the page
+  `/partner/dashboard/settings` (Country and business, Members, Notifications)
+  has no link and its address opens the organization chooser; the onboarding
+  choices default role, self-registration, administrator notifications and
+  colors are saved but unused; the organization profile is read-only for owners
+  after onboarding; sent invitations have no list, resend or cancel page; the
+  application review does not show type of business, NIU or RCCM; a new booking
+  page starts in America/New_York even for a Cameroon organization.
 - Admin → Jobs creates a new employer record in `organizations` whenever the
   company number is empty, even when one with the same name exists
   (production, 22 Dec 2026: 2 Apave, 5 MTN Cameroon, most archived). Matching
