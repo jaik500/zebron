@@ -3,7 +3,7 @@ id: ZEB-INV-ARC-001
 title: "Zebron Assets & Inventory (design)"
 application: Zebron Assets & Inventory
 type: Architecture
-version: 0.3
+version: 0.4
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -17,9 +17,9 @@ language: en
 
 # Zebron Assets & Inventory: design
 
-**Draft for the owner's approval.** Nothing in this document is built.
-**Build order (owner, 22 December 2026):** building starts only after
-employee management (ZEB-PLT-ARC-004) is complete (section 15.1).
+**Draft for the owner's approval.** Phase 1 is built and on staging since
+23 December 2026, not in production; the other phases are not built. Where
+phase 1 differs from the text below, section 15.4 is right.
 
 This document turns the ideas and the screen mockup the owner approved on
 22 December 2026, and the owner's additions of the same day, into a
@@ -1224,6 +1224,31 @@ What phases 1 to 4 do to keep this possible:
 - events and logs with one shape (who, when, what, note);
 - baselines.
 
+### 15.4 Phase 1 as built (23 December 2026)
+
+| Subject | As built |
+| --- | --- |
+| QR link | `https://zebron.org/t/<organization ID>/<tag>`: the organization's document ID, so no extra key or read is needed. A tag of another organization shows ZINV-TAG-003 and nothing else |
+| Words on screen | **Take back** for Return, **Take out of use** and **Out of use** for Retire and Retired, **Finished** for Ended (clearer, and correct in French); the values in the data are unchanged |
+| Tabs | Assets, My equipment, Returns, Catalogue, Rules. No Stock, Requests, Orders or Suppliers yet |
+| Barcode encoder | Our own Code 128 (set B and C) instead of JsBarcode: smaller and tested by decoding. QR: `qrcode-generator` (MIT). Reading: the browser's own reader, else `zxing-wasm` (MIT), hosted by us at `/scanner/zxing_reader.wasm` and loaded only where needed |
+| Barcode on a label | Left out when its bars would be under 0.19 mm (A4) or 0.25 mm (thermal). Never cut or squeezed |
+| Condition photos | Sent as small pictures through `inventoryAction` (at most 1 MB) and written by the server to `organizations/{org}/inventory/{item}/{person}/{event}`. No upload from the browser; managers and the person themself can open them |
+| Privacy | `personal: true` on items, events and links that name a person; staff may read only `personal == false` |
+| Teams and projects | Two lists in `settings/inventory` (Rules), not separate collections |
+| `located_at` | Kept as a relationship, not written to `relationshipLog` (the item's history has every move) |
+| Person without a Zebron account | A manager confirms receipt for them. When the employee record is linked to an account later, the equipment follows |
+| Notifications | In Zebron only, in the organization's default language |
+| Expiring, expired | Worked out when shown (30 days), not stored; reminders come with phase 4 |
+| Deleting an organization's POS data | Now deletes only POS collections when the organization uses Assets & Inventory. **Not built yet:** deleting the inventory data of an organization that leaves, and its export for organizations without POS |
+| Zebron POS | Sales unchanged. The POS store chooser also lists offices and warehouses until its phase 2 change |
+| Dark mode | These pages follow light and dark mode, in the organization's color |
+
+**Not tested by a person yet:** printing on a real A4 label sheet and a thermal
+printer, Android and iPhone cameras, a USB scanner, and Zebron (internal) as
+the first user. By script: the generated labels (both layouts, SVG and PDF at
+203 and 300 dpi) were read back, QR and Code 128.
+
 ## 16. Decisions for the owner
 
 1. **Stock ledger shared with POS.** A: one ledger in the business data home
@@ -1346,3 +1371,4 @@ with phase 1). Messages people can meet show the ID.
 | 0.1 | 2026-12-22 | Zebron platform team (written with Claude) | First draft from the ideas and mockup the owner approved on 22 December 2026 |
 | 0.2 | 2026-12-22 | Zebron platform team (written with Claude) | Owner's additions: positioned as light asset management with a configuration database and service desk hooks; configuration items of all classes and typed relationships with dependency map and impact (section 7); tags, QR and Code 128 generation, printing, scanning, last seen and verify by scan (section 8); support tickets linked to CIs (section 9); phase 1b and a possible phase 5 (service desk); build order after employee management; decisions 12 to 17 |
 | 0.3 | 2026-12-23 | Zebron platform team (written with Claude) | Owner's decision: building starts now, before employee payments, following the recommendations of section 16; phase 2 before phase 1b |
+| 0.4 | 2026-12-23 | Zebron platform team (written with Claude) | Phase 1 built and on staging: section 15.4 records where it differs from the design |

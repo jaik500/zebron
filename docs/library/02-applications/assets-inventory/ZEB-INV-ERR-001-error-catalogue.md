@@ -301,7 +301,7 @@ tag of the item, the device and browser, and a screenshot.
 
 **What the person can do:** Search for the tag to see whose it is. Leave the tag empty to get the next free number.
 
-**Diagnostic steps (support):** `codes/{TAG}` in the data home names the item.
+**Diagnostic steps (support):** `tags/{TAG}` in the data home names the item.
 
 **Resolution:** If two real stickers have the same number, use **Print tag** on one item and add the other without a tag.
 
@@ -319,7 +319,7 @@ tag of the item, the device and browser, and a screenshot.
 
 **What the person can do:** Scan again, or type the tag printed under the code. Managers can press **Add as new item**.
 
-**Diagnostic steps (support):** Check `codes/{TAG}`. A USB scanner set to another keyboard language gives wrong letters: scan the QR code, or set the scanner to the keyboard of the computer.
+**Diagnostic steps (support):** Check `tags/{TAG}`. A USB scanner set to another keyboard language gives wrong letters: scan the QR code, or set the scanner to the keyboard of the computer.
 
 **Must never happen:** An item of another organization shown here.
 

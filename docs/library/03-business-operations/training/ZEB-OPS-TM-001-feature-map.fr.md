@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Formation des employés Zebron : Carte des fonctionnalités"
 application: Business operations
 type: Training workbook
-version: 1.2
+version: 1.3
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -30,7 +30,7 @@ manuel de l’administrateur de la plateforme (en anglais) ·
 [POS](../../02-applications/pos/ZEB-POS-UM-001-user-manual.fr.md) manuel de la caisse.
 
 **État au 23 décembre 2026 :** ✔ sur zebron.org · **S** seulement en préproduction
-(staging), ne pas le promettre aux clients (rien aujourd’hui) · ✖ pas construit.
+(staging), ne pas le promettre aux clients (aujourd’hui : Équipements et inventaire) · ✖ pas construit.
 L’état change à chaque mise en production : vérifiez la dernière note de version dans
 le [registre](../../REGISTER.md). Cette carte correspond à la version
 [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026-12-23.md).
@@ -103,6 +103,7 @@ le [registre](../../REGISTER.md). Cette carte correspond à la version
 | Opérations commerciales | Transactions, conformité, documents | Gestionnaires et au-dessus | Carte du tableau de bord | ✔ | 11 | Article « Business Operations » |
 | Rendez-vous | Réservation en ligne pour petites entreprises | Clients sans compte ; personnel | /book/{adresse} | ✔ | 12 | Article « Appointments » |
 | Zebron POS | Caisse pour magasins, vend hors ligne | Personnel et au-dessus | Son propre site | ✔ voir note | 13 | Manuel POS |
+| Zebron Équipements et inventaire (Assets & Inventory) | Équipements, licences et services : qui a quoi, étiquettes QR, scan, retours | Les membres voient leurs équipements ; personnel et au-dessus, le registre | Carte du tableau de bord | **S** | 11 | [Manuel](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.fr.md) |
 
 > **Zebron POS :** son site réel a ouvert le 5 décembre 2026
 > ([RN-004](../../01-platform/release-notes/ZEB-PLT-RN-004-2026-12-05.md)) ; aucune
@@ -134,7 +135,7 @@ Tout ce qui est sous /admin demande le rôle **Platform Administrator**.
 
 | Non disponible | Que dire |
 | --- | --- |
-| Zebron Assets & Inventory (stocks et équipements) | Ce n’est qu’un projet. |
+| Comptage des stocks, bons de commande et carte des dépendances dans Équipements et inventaire | Prévu ; seuls les équipements, les étiquettes et le scan sont construits, en préproduction. |
 | Abonnements, prix ou paiement par carte pour les organisations | Aucun prix n’est encore fixé. |
 | Paiement, livraison ou protection de l’acheteur au Marché et dans Services | Les personnes se paient en dehors de Zebron. |
 | « Mot de passe oublié » sur la page de connexion | L’assistance envoie un e-mail de réinitialisation ([TM-005](ZEB-OPS-TM-005-technical-support-track.fr.md) §6). |
@@ -149,3 +150,4 @@ Tout ce qui est sous /admin demande le rôle **Platform Administrator**.
 | 1.0 | 2026-12-23 | Zebron platform team (written with Claude) | Approuvé par le propriétaire de Zebron |
 | 1.1 | 2026-12-23 | Zebron platform team (written with Claude) | Zebron POS : ne pas encore le proposer aux clients (décision du propriétaire de Zebron) |
 | 1.2 | 2026-12-23 | Zebron platform team (written with Claude) | Employés : nouvel accès sur le tableau de bord partenaire |
+| 1.3 | 2026-12-23 | Zebron platform team (written with Claude) | Équipements et inventaire, phase 1 : en préproduction seulement |

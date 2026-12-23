@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.66
+version: 1.67
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -125,7 +125,8 @@ connaissances, à l’aide, au blog, aux autres applications de **Toutes les
 applications Zebron** et à la connexion. La page d’accueil, l’administration, les
 pages de réservation et celles d’une organisation restent claires, aux couleurs
 de Zebron ou de l’organisation : l’écran redevient donc clair quand vous en
-ouvrez une. Le lecteur de documents a ses propres boutons Clair, Sépia et Sombre. Les impressions, PDF et e-mails sont
+ouvrez une (**Équipements et inventaire** d’une organisation suit votre mode,
+aux couleurs de l’organisation). Le lecteur de documents a ses propres boutons Clair, Sépia et Sombre. Les impressions, PDF et e-mails sont
 toujours clairs.
 
 ## 6. Rejoindre une organisation
@@ -171,6 +172,11 @@ la **flèche** d’une carte pour l’ouvrir.
   d’intégration**. Cochez les étapes marquées **À faire par vous** ; votre
   employeur coche les autres. Le reste est en lecture seule ; ni rémunération,
   ni autres documents, ni e-mails.
+- **Mes équipements** (quand votre organisation utilise Zebron Équipements et
+  inventaire) : ouvrez **Équipements et inventaire** dans l’organisation pour
+  voir ce qu’on vous a remis. Appuyez sur **Confirmer la réception** pour chaque
+  élément ; vous pouvez ajouter une photo de son état. Une notification vous
+  prévient quand on vous remet quelque chose.
 - **Save** enregistre une offre (connecté) ; vos offres sont dans **My jobs**
   (`/jobs/my`).
 - **Alertes** : dans My jobs, **New alert** → mots-clés, région, mode, type →
@@ -773,3 +779,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.64 | 2026-12-22 | Équipe plateforme Zebron (rédigé avec Claude) | Les programmes bilingues suivent la langue de la plateforme dans Cours et le Centre de tests ; Lire en français / Read in English change la langue d’un cours |
 | 1.65 | 2026-12-22 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : Mon emploi (contrat et liste d’intégration pour les employés). Approbation du propriétaire nécessaire |
 | 1.66 | 2026-12-22 | Équipe plateforme Zebron (rédigé avec Claude) | §3 : questions de vocabulaire et glossaires des cours (programme Service client). Approbation du propriétaire nécessaire |
+| 1.67 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : Mes équipements (confirmer la réception) ; §5 : mode sombre dans Équipements et inventaire. Approbation du propriétaire nécessaire |
