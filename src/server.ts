@@ -20,7 +20,7 @@ import { ZEBRON_ENVIRONMENT } from './app/core/environment/environments';
 import { CountryCode, IP_COUNTRY_META, ZebronRequestContext } from './app/core/country/country';
 import { countryOfIp } from './server/ip-country';
 import { plainValue } from './server/plain-value';
-import { detachedText, readInPages } from './server/firestore-pages';
+import { PAGE_SIZE, detachedText, readInPages } from './server/firestore-pages';
 import { formatMoney } from './app/core/country/money';
 import { cleanVitalsRecord, VITALS_ENDPOINT } from './app/core/performance/web-vitals';
 import { registerInsightsRoutes } from './server/insights-routes';
@@ -350,6 +350,13 @@ function jobExpiry(data: Record<string, unknown>): number | null {
   );
 }
 
+/** The fields compactJob reads, without the description (most of a job's size). */
+const COMPACT_JOB_FIELDS = [
+  'title', 'organizationId', 'organizationName', 'employmentType', 'workArrangement', 'categoryId', 'categoryName',
+  'sectors', 'location', 'compensation', 'skills', 'tags', 'applicationUrl', 'sourceName', 'jobOrigin', 'applyOnZebron',
+  'status', 'closedReason', 'featured', 'applicationDeadline', 'postedAt', 'expiresAt', 'createdAt', 'updatedAt',
+];
+
 /** A job with only the list fields and a short description (dates in ms). */
 function compactJob(id: string, data: Record<string, unknown>) {
   return {
@@ -656,9 +663,8 @@ app.get('/api/market', async (req, res) => {
 // ------------------------------------------------------------------
 
 /**
- * The admin job list in compact form (every status, 300-character
- * description excerpt), so Admin → Jobs downloads about 1 MB instead of every
- * full job document. Platform administrators only: the request carries the
+ * The admin job list in compact form (every status, no description), so
+ * Admin → Jobs downloads about 1 MB instead of every full job document. Platform administrators only: the request carries the
  * person's Firebase ID token (Authorization: Bearer), checked here the same
  * way as isPlatformAdmin() in firestore.rules (the zpa claim, or the users
  * profile when the token has no Zebron claims). Admins still see their own
@@ -671,8 +677,9 @@ app.get('/api/market', async (req, res) => {
  * the job form, CSV import, USAJOBS import, the expiry job), plus a count of
  * all jobs. When the count doesn't match, a job was deleted, and the list is
  * read again in full. Every ADMIN_JOBS_FULL_READ_MS a full read also runs in
- * the background, as a safety net. Full reads go page by page (readInPages):
- * all the full documents at once took the server past its memory limit.
+ * the background, as a safety net. Reads leave the description out and go
+ * page by page (readInPages): all the full documents at once took the server
+ * past its memory limit, and took three times as long.
  */
 async function isPlatformAdminRequest(authorization: string | undefined): Promise<boolean> {
   const token = /^Bearer (.+)$/.exec(authorization ?? '')?.[1];
@@ -706,7 +713,7 @@ function readAllAdminJobs(): Promise<AdminJobsCache> {
   adminJobsFullRead ??= (async () => {
     const startedAt = Date.now();
     const jobs = new Map<string, CompactJobItem>();
-    await readInPages(adminFirestore.collection('jobs'), (document) => {
+    await readInPages(adminFirestore.collection('jobs').select(...COMPACT_JOB_FIELDS), (document) => {
       jobs.set(document.id, compactJob(document.id, document.data()));
     });
     const fresh: AdminJobsCache = { jobs, readAt: startedAt, fullAt: startedAt };
@@ -722,9 +729,15 @@ async function refreshAdminJobs(cache: AdminJobsCache): Promise<AdminJobsCache> 
   const startedAt = Date.now();
   const jobsCollection = adminFirestore.collection('jobs');
   const [changed, total] = await Promise.all([
-    jobsCollection.where('updatedAt', '>', Timestamp.fromMillis(cache.readAt - ADMIN_JOBS_OVERLAP_MS)).get(),
+    jobsCollection
+      .where('updatedAt', '>', Timestamp.fromMillis(cache.readAt - ADMIN_JOBS_OVERLAP_MS))
+      .select(...COMPACT_JOB_FIELDS)
+      .limit(PAGE_SIZE)
+      .get(),
     jobsCollection.count().get(),
   ]);
+  // Many changes (a USAJOBS sync writes up to 2,000 jobs): read them all, page by page.
+  if (changed.size >= PAGE_SIZE) return readAllAdminJobs();
   const jobs = new Map(cache.jobs);
   for (const document of changed.docs) jobs.set(document.id, compactJob(document.id, document.data()));
   if (jobs.size !== total.data().count) {

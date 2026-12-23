@@ -21,6 +21,25 @@ Project: `zebron-2b49f`. Run commands from `C:\Lessons\withDNS\zebron` (Git Bash
 | **Website instance cap** | `apphosting.yaml` | At most 20 website server instances (about 1,600 simultaneous requests). |
 | **Dependabot** | `.github/dependabot.yml` | Weekly grouped pull requests for outdated packages, for the website and the functions. |
 
+### Memory limits (23 December 2026)
+
+The web server has 512 MiB (`apphosting.yaml`), functions 256 MiB unless they
+ask for more. A service past its limit is stopped at once: the people it was
+serving get a 503, and the log shows only "Memory limit of … exceeded". Causes
+found and fixed:
+
+| Service | Cause | Fix |
+|---|---|---|
+| `zebron-web`, slow growth | `AuthService` listened to the server-wide `firebaseAuth` and never stopped, so every page rendered on the server stayed in memory | The listener stops when the page's application is destroyed (`DestroyRef`) |
+| `zebron-web`, sudden | Admin → Jobs (`/api/admin/jobs`) read all 9,000 full job documents at once | Read without the descriptions, 300 at a time (`readInPages`); measured on the live jobs: 133 MB instead of 390 MB, 6 s instead of 17 s. The sitemap reads only the fields it uses |
+| `syncUsajobsJobs`, every run from 22 November | Four USAJOBS searches of 500 full listings held at once, on top of the 180 MiB every function uses at rest | One page of 100 at a time, saved before the next; 512 MiB |
+
+Rules for new code: stop every listener or timer on a shared object
+(`inject(DestroyRef).onDestroy`), never `get()` a large collection of full
+documents (`select` or `readInPages`), and check the memory chart in Cloud Run
+before raising a limit. Raising the web server to 1 GiB would cost about
+US$0.05 to $0.16 a month at December 2026 traffic.
+
 ### How roles on the token work
 
 - Claims: `zv` = 1 (synced), `zpa` = platform admin, `zorg` = `{ organizationId: role }` for active memberships.

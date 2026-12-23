@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 import { detachedText, readInPages as readOnServer } from '../../src/server/firestore-pages';
@@ -37,5 +38,16 @@ describe.each([
 describe('detachedText', () => {
   it('keeps the text, accents and emoji included', () => {
     expect(detachedText('Infirmière à Douala… 🩺')).toBe('Infirmière à Douala… 🩺');
+  });
+});
+
+describe('the admin job list (server.ts)', () => {
+  it('reads every field compactJob uses, except the description', () => {
+    const server = readFileSync('src/server.ts', 'utf8').replace(/\r\n/g, '\n');
+    const body = (name: string) => server.slice(server.indexOf(`function ${name}(`)).split('\n}\n')[0];
+    const used = [...(body('compactJob') + body('jobExpiry')).matchAll(/data\['(\w+)'\]/g)].map((match) => match[1]);
+    const list = server.slice(server.indexOf('const COMPACT_JOB_FIELDS')).split('];')[0];
+    const read = [...list.matchAll(/'(\w+)'/g)].map((match) => match[1]);
+    expect(read.sort()).toEqual([...new Set(used)].filter((field) => field !== 'description').sort());
   });
 });
