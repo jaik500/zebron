@@ -37,7 +37,7 @@ import {POS_DATABASE_ID, syncPosTenant} from "./pos-tenants";
 
 const REGION = "us-central1";
 /** What the till keeps under each store (the zebron-pos repository). */
-const POS_STORE_COLLECTIONS = ["products", "sales", "stockMovements", "registers", "tillEvents", "dayCloses", "settings"];
+const POS_STORE_COLLECTIONS = ["products", "sales", "stockMovements", "registers", "tillEvents", "dayCloses", "refunds", "settings"];
 const ADMIN_RANK = 4;
 const OWNER_RANK = 5;
 
