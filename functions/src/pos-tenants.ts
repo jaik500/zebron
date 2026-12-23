@@ -15,7 +15,7 @@ import {isPosTenantActive} from "./pos-tenant-policy";
  * rules cannot read the platform database, so this copies what they need:
  *
  *   zebron-pos database: tenants/{organizationId}
- *     = { active, name, dataRegion, dataHome, updatedAt }
+ *     = { active, inventory, name, dataRegion, dataHome, updatedAt }
  *
  * dataHome is the database holding the organization's POS data: the shared
  * "zebron-pos", or its own database on a dedicated plan
@@ -23,7 +23,12 @@ import {isPosTenantActive} from "./pos-tenant-policy";
  * database, then opens that database. An organization created before
  * dataRegion existed gets it here, once, from its country.
  *
- * active is true only while the organization is active (or onboarding),
+ * inventory is true while the organization is active and its
+ * applications/assets-inventory entitlement is active (Zebron Assets &
+ * Inventory keeps its data in the same database, ZEB-INV-ARC-001). The
+ * document exists when either application is or was on.
+ *
+ * active (the POS) is true only while the organization is active (or onboarding),
  * its applications/pos entitlement is active, and no deletion of its
  * POS data is pending (dataDeletions/pos,
  * organization-data-deletion.ts). Roles are not copied:
@@ -42,21 +47,25 @@ export const POS_DATABASE_ID = "zebron-pos";
 export async function syncPosTenant(organizationId: string): Promise<void> {
   const platform = getFirestore();
   const pos = getFirestore(POS_DATABASE_ID);
-  const [organization, entitlement, deletion] = await Promise.all([
+  const [organization, entitlement, inventoryEntitlement, deletion] = await Promise.all([
     platform.doc(`organizations/${organizationId}`).get(),
     platform.doc(`organizations/${organizationId}/applications/pos`).get(),
+    platform.doc(`organizations/${organizationId}/applications/assets-inventory`).get(),
     platform.doc(`organizations/${organizationId}/dataDeletions/pos`).get(),
   ]);
   const tenantRef = pos.doc(`tenants/${organizationId}`);
 
-  if (!entitlement.exists) {
-    // Never had the POS: nothing to copy. Had it and lost it: switch off.
+  if (!entitlement.exists && !inventoryEntitlement.exists) {
+    // Never had either: nothing to copy. Had one and lost it: switch off.
     const tenant = await tenantRef.get();
-    if (!tenant.exists || tenant.get("active") === false) return;
+    if (!tenant.exists ||
+      (tenant.get("active") !== true && tenant.get("inventory") !== true)) return;
   }
 
   const active = isPosTenantActive(organization.data(), entitlement.data(),
     {status: deletion.get("status")});
+  const inventory = isPosTenantActive(organization.data(),
+    inventoryEntitlement.data());
   let dataRegion = savedDataRegion(organization.get("dataRegion"));
   if (organization.exists && !dataRegion) {
     // Older organization: set its region once (the write trigger below
@@ -67,6 +76,7 @@ export async function syncPosTenant(organizationId: string): Promise<void> {
   const dataHome = applicationDatabaseFor("pos", organization.data());
   const tenant = {
     active,
+    inventory,
     name: String(organization.get("name") ?? ""),
     dataRegion: dataRegion ?? dataRegionFor(null),
     dataHome,
@@ -79,12 +89,20 @@ export async function syncPosTenant(organizationId: string): Promise<void> {
       .set(tenant, {merge: true});
   }
   logger.info("POS tenant synced",
-    {organizationId, active, dataRegion, dataHome});
+    {organizationId, active, inventory, dataRegion, dataHome});
 }
 
 /** The POS entitlement changed (provisioned, suspended, removed). */
 export const syncPosTenantOnEntitlementWrite = onDocumentWritten(
   "organizations/{organizationId}/applications/pos",
+  async (event) => {
+    await syncPosTenant(event.params.organizationId);
+  },
+);
+
+/** The Assets & Inventory entitlement changed. */
+export const syncInventoryTenantOnEntitlementWrite = onDocumentWritten(
+  "organizations/{organizationId}/applications/assets-inventory",
   async (event) => {
     await syncPosTenant(event.params.organizationId);
   },

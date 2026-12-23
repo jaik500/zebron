@@ -17,6 +17,11 @@
  * files and their records. The deletion record stays, with the count.
  * Every step is written to the organization's audit log.
  *
+ * Zebron Assets & Inventory keeps its data under the same
+ * tenants/{organizationId}: when the organization has (or had) that
+ * application, only the POS collections of each store go, and the stores
+ * (its locations), items and equipment stay.
+ *
  * Not covered here: the platform backups (they expire on their own) and
  * the other applications' data (later).
  */
@@ -31,6 +36,8 @@ import {confirmsOrganizationName, deleteAfterFrom, deletionDue} from "./organiza
 import {POS_DATABASE_ID, syncPosTenant} from "./pos-tenants";
 
 const REGION = "us-central1";
+/** What the till keeps under each store (the zebron-pos repository). */
+const POS_STORE_COLLECTIONS = ["products", "sales", "stockMovements", "registers", "tillEvents", "dayCloses", "settings"];
 const ADMIN_RANK = 4;
 const OWNER_RANK = 5;
 
@@ -177,8 +184,17 @@ async function deletePosData(organizationId: string): Promise<number> {
   writer.onWriteResult(() => {
     deleted++;
   });
-  await getFirestore(dataHome).recursiveDelete(getFirestore(dataHome).doc(`tenants/${organizationId}`), writer);
-  if (dataHome !== POS_DATABASE_ID) {
+  const tenant = getFirestore(dataHome).doc(`tenants/${organizationId}`);
+  const inventory = await platform.doc(`organizations/${organizationId}/applications/assets-inventory`).get();
+  if (inventory.exists) {
+    for (const store of (await tenant.collection("stores").get()).docs) {
+      for (const name of POS_STORE_COLLECTIONS) await getFirestore(dataHome).recursiveDelete(store.ref.collection(name), writer);
+    }
+    await writer.close();
+  } else {
+    await getFirestore(dataHome).recursiveDelete(tenant, writer);
+  }
+  if (!inventory.exists && dataHome !== POS_DATABASE_ID) {
     // The directory document in the shared database (it holds no sales).
     await getFirestore(POS_DATABASE_ID).doc(`tenants/${organizationId}`).delete();
   }

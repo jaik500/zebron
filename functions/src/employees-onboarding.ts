@@ -25,6 +25,7 @@ import { DocumentData, DocumentReference, FieldValue, Timestamp, getFirestore } 
 import { getStorage } from "firebase-admin/storage";
 import { CallableRequest, HttpsError } from "firebase-functions/v2/https";
 import { ORGANIZATION_ROLE_RANK, OrganizationCaller, recordOrganizationEvent } from "./organization-caller";
+import { linkEquipmentAccount } from "./inventory/inventory-employees";
 import {
   ChecklistItem,
   DEFAULT_ONBOARDING_STEPS,
@@ -237,6 +238,7 @@ export async function myEmployment(request: CallableRequest<unknown>): Promise<D
     if (records.has(doc.ref.path) || doc.get("userId")) continue;
     // A record made by hand with this person's verified email: link it to their account.
     await doc.ref.update({ userId: uid }).catch(() => undefined);
+    await linkEquipmentAccount(doc.ref.parent.parent?.id ?? "", doc.id, uid);
     records.set(doc.ref.path, doc);
   }
   const result: Data[] = [];
