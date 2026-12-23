@@ -156,6 +156,9 @@ const HISTORY_STEP = 10;
               <p class="col-span-2 m-0 text-slate-500">{{ 'Nothing written yet.' | t }}</p>
             }
           </dl>
+          @if (item.poId && inventory.isManager()) {
+            <a class="mt-3 inline-block text-sm font-semibold text-brand hover:underline" [routerLink]="[base(), 'orders', item.poId]" data-testid="item-order">{{ 'Purchase order {number}' | t: { number: item.poNumber } }}</a>
+          }
           @if (value() !== null) {
             <p class="hint mt-2">{{ 'The book value is a management estimate, not tax depreciation.' | t }}</p>
           }

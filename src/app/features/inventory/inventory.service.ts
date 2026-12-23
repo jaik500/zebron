@@ -107,6 +107,8 @@ export function toCi(id: string, data: DocumentData): Ci {
     typeId: text(data['typeId']),
     typeName: names(data['typeName']),
     itemId: text(data['itemId']),
+    poId: text(data['poId']),
+    poNumber: text(data['poNumber']),
     tag: text(data['tag']),
     status: text(data['status']),
     serial: text(data['serial']),

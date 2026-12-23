@@ -12,6 +12,7 @@ import { InventoryDialogs } from '../inventory-dialogs.service';
 import { money } from '../inventory-model';
 import { FIELD_STYLES } from '../inventory-ui';
 import { InventoryService } from '../inventory.service';
+import { PurchaseService } from '../purchasing/purchase.service';
 import { STATE_LABELS, StockProduct, StockState, StockSummary, quantity, stockState } from './stock-model';
 import { StockService } from './stock.service';
 
@@ -34,11 +35,12 @@ const PLACE_KEY = 'zb-inventory-place';
   imports: [DatePipe, FormsModule, MatIconModule, RouterLink, TranslatePipe],
   template: `
     @if (inventory.isManager() && totals(); as total) {
-      <dl class="m-0 mb-3 grid grid-cols-2 gap-2 sm:grid-cols-4" data-testid="stock-totals">
-        <div class="card px-3 py-2"><dt class="text-xs text-slate-500">{{ 'Value of the stock' | t }}</dt><dd class="m-0 text-base font-semibold text-navy">{{ price(total.value) }}</dd></div>
+      <dl class="m-0 mb-3 grid grid-cols-2 gap-2 sm:grid-cols-5" data-testid="stock-totals">
+        <div class="card col-span-2 px-3 py-2 sm:col-span-1"><dt class="text-xs text-slate-500">{{ 'Value of the stock' | t }}</dt><dd class="m-0 text-base font-semibold text-navy">{{ price(total.value) }}</dd></div>
         <button type="button" class="card px-3 py-2 text-left" [class.!border-brand]="show() === 'low'" (click)="pick('low')" [disabled]="!storeId()"><span class="block text-xs text-slate-500">{{ 'Low or none left' | t }}</span><span class="text-base font-semibold" [class.text-amber-700]="total.low">{{ total.low }}</span></button>
         <button type="button" class="card px-3 py-2 text-left" [class.!border-brand]="show() === 'expiring'" (click)="pick('expiring')"><span class="block text-xs text-slate-500">{{ 'Expires within 30 days' | t }}</span><span class="text-base font-semibold" [class.text-red-700]="total.expiringCount">{{ total.expiringCount }}</span></button>
         <a class="card px-3 py-2" [routerLink]="[base(), 'transfers']"><span class="block text-xs text-slate-500">{{ 'Transfers on the way' | t }}</span><span class="text-base font-semibold text-navy">{{ onTheWay() ?? '…' }}</span></a>
+        <a class="card px-3 py-2" [routerLink]="[base(), 'orders']"><span class="block text-xs text-slate-500">{{ 'Orders awaiting delivery' | t }}</span><span class="text-base font-semibold text-navy" data-testid="stock-awaiting">{{ awaiting() ?? '…' }}</span></a>
       </dl>
       @if (total.at) {
         <p class="hint m-0 mb-3">{{ 'Totals of {date}. The list below is live.' | t: { date: (total.at | date: 'short') || '' } }}@if (total.uncosted) { {{ '{count} items have no cost yet and are not in the value.' | t: { count: total.uncosted } }} }</p>
@@ -66,7 +68,9 @@ const PLACE_KEY = 'zb-inventory-place';
       </select>
     </div>
     @if (show()) {
-      <p class="m-0 mt-3 flex items-center gap-2 text-sm font-semibold">{{ (show() === 'low' ? 'Low or none left' : 'Expires within 30 days') | t }}<button type="button" class="btn btn-small" (click)="pick('')">{{ 'Show all' | t }}</button></p>
+      <p class="m-0 mt-3 flex flex-wrap items-center gap-2 text-sm font-semibold">{{ (show() === 'low' ? 'Low or none left' : 'Expires within 30 days') | t }}<button type="button" class="btn btn-small" (click)="pick('')">{{ 'Show all' | t }}</button>
+        @if (show() === 'low' && rows().length) { <a class="btn btn-small btn-main" [routerLink]="[base(), 'requests', 'new']" [queryParams]="{ low: storeId() }" data-testid="stock-request-low"><mat-icon>shopping_cart</mat-icon>{{ 'Request these' | t }}</a> }
+      </p>
     }
 
     @if (error()) {
@@ -116,6 +120,7 @@ const PLACE_KEY = 'zb-inventory-place';
 export class StockListComponent {
   protected readonly inventory = inject(InventoryService);
   private readonly stock = inject(StockService);
+  private readonly purchases = inject(PurchaseService);
   private readonly dialogs = inject(InventoryDialogs);
   private readonly i18n = inject(I18nService);
   private readonly router = inject(Router);
@@ -132,6 +137,7 @@ export class StockListComponent {
   protected readonly loading = signal(true);
   protected readonly error = signal('');
   protected readonly onTheWay = signal<number | null>(null);
+  protected readonly awaiting = signal<number | null>(null);
   private readonly summaries = signal<StockSummary[]>([]);
 
   private readonly chosen = computed(() => this.summaries().filter((item) => !this.storeId() || item.storeId === this.storeId()));
@@ -183,6 +189,7 @@ export class StockListComponent {
       if (this.inventory.isManager()) {
         void this.stock.summaries().then((list) => this.summaries.set(list), () => undefined);
         void this.stock.onTheWay().then((count) => this.onTheWay.set(count), () => undefined);
+        void this.purchases.awaiting().then((count) => this.awaiting.set(count), () => undefined);
       }
       await this.load();
     } catch (error) {

@@ -16,12 +16,12 @@ import {
   takeFromBatch,
 } from "./stock-core";
 
-const itemRef = (home: Home, itemId: string) => home.tenant.collection("items").doc(itemId);
+export const itemRef = (home: Home, itemId: string) => home.tenant.collection("items").doc(itemId);
 const storeRef = (home: Home, storeId: string) => home.tenant.collection("stores").doc(storeId);
 export const productRef = (home: Home, storeId: string, productId: string) => storeRef(home, storeId).collection("products").doc(productId);
 export const movementRef = (home: Home, storeId: string, movementId: string) => storeRef(home, storeId).collection("stockMovements").doc(movementId);
 /** Request IDs come from the browser; shorter than IDs, as line numbers are added to them. */
-const requestOf = (value: unknown): string => id(typeof value === "string" ? value.slice(0, 60) : value);
+export const requestOf = (value: unknown): string => id(typeof value === "string" ? value.slice(0, 60) : value);
 const num = (value: unknown): number | null => (typeof value === "number" && Number.isFinite(value) ? value : null);
 
 // ------------------------------------------------------------ the ledger
@@ -114,6 +114,34 @@ const itemData = (document: DocumentSnapshot): Data => {
   if (!document.exists || document.get("kind") !== "stock") throw notFound();
   return {...document.data(), id: document.id};
 };
+
+/**
+ * Reads the products of stocked items at one location inside a transaction,
+ * and returns how to open each on the book: the item's product there, or a
+ * new one when it arrives at the location for the first time.
+ */
+export async function shelvesFor(transaction: Transaction, home: Home, storeId: string, itemIds: string[]): Promise<(book: StockBook, writes: Writes, itemId: string) => Shelf> {
+  const ids = [...new Set(itemIds)];
+  if (!ids.length) {
+    return () => {
+      throw notFound();
+    };
+  }
+  const items = new Map((await transaction.getAll(...ids.map((itemId) => itemRef(home, itemId)))).map((document) => [document.id, itemData(document)]));
+  const products = await transaction.getAll(...ids.map((itemId) => productRef(home, storeId, placesOf(items.get(itemId))[storeId] ?? itemId)));
+  const byItem = new Map(ids.map((itemId, index) => [itemId, products[index]]));
+  const siblings = new Map<string, Data | undefined>();
+  for (const itemId of ids) {
+    const place = byItem.get(itemId)?.exists ? undefined : Object.entries(placesOf(items.get(itemId))).find(([other]) => other !== storeId);
+    if (place) siblings.set(itemId, (await transaction.get(productRef(home, place[0], place[1]))).data());
+  }
+  return (book, writes, itemId) => {
+    const product = byItem.get(itemId) as DocumentSnapshot;
+    if (product.exists) return book.open(storeId, product.ref, product.data() ?? {});
+    writes.patch(itemRef(home, itemId), {[`stocked.${storeId}`]: product.id});
+    return book.open(storeId, product.ref, newProduct(items.get(itemId) as Data, siblings.get(itemId)), true);
+  };
+}
 
 // ------------------------------------------------------------ the catalogue
 

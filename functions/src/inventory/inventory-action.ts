@@ -12,6 +12,7 @@
  *   setStatus (software, licences, services, networks, contracts)        managers
  *   confirm                                                              the person who has the item
  *   tickets (support tickets linked to an item, ticket-links.ts)         staff
+ *   requests, approvals, orders, deliveries, suppliers                   inventory-purchasing.ts
  *
  * Each call costs 4 reads to check who calls (sign-in role, organization
  * switch) plus what the action needs; no emails or SMS are ever sent.
@@ -19,19 +20,21 @@
 import "../firebase-admin";
 
 import {getAuth} from "firebase-admin/auth";
-import {DocumentReference, FieldPath, FieldValue, Transaction, getFirestore} from "firebase-admin/firestore";
-import {getStorage} from "firebase-admin/storage";
+import {FieldPath, FieldValue, Transaction, getFirestore} from "firebase-admin/firestore";
 import {CallableRequest, HttpsError, onCall} from "firebase-functions/v2/https";
 import {ORGANIZATION_ROLE_RANK, loadOrganizationCaller} from "../organization-caller";
 import {
-  ACTION_TYPES, CURRENCIES, CiClass, DEFAULT_RELATIONSHIP_TYPES, DEFAULT_TYPES, Data, End, FINAL_STATUSES, InventoryError, ItemType,
-  MAX_TYPES, PHOTO_MAX_BYTES, RANK, RelationshipType, ReturnLine, ReturnSeat, checkCi, checkManualStatus, checkPrefix, checkRelationshipTypes, checkType,
-  cleanDate, cleanNote, cleanNumber, cleanTag, cleanText, findLoop, formatTag, markReturned, nextStatus, photoType, planLink, refuseRank, returnStatus,
-  searchTerms, sortName, takeTags, validTag,
+  ACTION_TYPES, CURRENCIES, DEFAULT_RELATIONSHIP_TYPES, DEFAULT_TYPES, Data, End, FINAL_STATUSES, InventoryError, ItemType,
+  MAX_TYPES, RANK, RelationshipType, ReturnLine, ReturnSeat, checkCi, checkManualStatus, checkPrefix, checkRelationshipTypes, checkType,
+  cleanDate, cleanNote, cleanNumber, cleanTag, cleanText, findLoop, markReturned, nextStatus, planLink, refuseRank, returnStatus,
+  searchTerms, sortName, validTag,
 } from "./inventory-core";
 import {Context, ID, asHttpsError, audit, id, need, newId, notFound, settingsOf, storeOf} from "./inventory-context";
 import {COUNT_ACTIONS} from "./inventory-counts";
 import {DAILY_ACTIONS} from "./inventory-daily";
+import {NewCi, addItems, ciRef, needsPlace, newCi, typeOf} from "./inventory-items";
+import {keepPhoto, withPhoto} from "./inventory-photos";
+import {PURCHASE_ACTIONS} from "./inventory-purchasing";
 import {POS_ACTIONS, STOCK_ACTIONS} from "./inventory-stock";
 import {Home, Writes, dataHome, keyOf} from "./inventory-store";
 import {notifyPeople, organizationLanguage} from "./inventory-notify";
@@ -45,7 +48,6 @@ const MAX_LABELS = 500;
 const LAYOUTS = ["a4-3x8", "receipt-80", "thermal-50x25"];
 const layoutOf = (value: unknown): string => LAYOUTS.find((layout) => layout === value) ?? LAYOUTS[0];
 
-const ciRef = (home: Home, ciId: string) => home.tenant.collection("cis").doc(ciId);
 const relRef = (home: Home, relId: string) => home.tenant.collection("relationships").doc(relId);
 
 // ------------------------------------------------------------ what the actions read
@@ -58,12 +60,6 @@ async function relationshipTypes(home: Home): Promise<RelationshipType[]> {
 const impactOf = (types: RelationshipType[], typeId: unknown) => types.find((type) => type.id === typeId)?.impact ?? "none";
 /** Assignment and place never change their impact, so their actions need no settings read. */
 const fixedImpact = (typeId: string) => impactOf(DEFAULT_RELATIONSHIP_TYPES, typeId);
-
-async function typeOf(home: Home, typeId: unknown): Promise<ItemType & {id: string}> {
-  const type = typeof typeId === "string" && ID.test(typeId) ? await home.tenant.collection("types").doc(typeId).get() : null;
-  if (!type?.exists) throw new InventoryError("ZINV-AST-003", "Choose the type of item.", "invalid-argument");
-  return {id: type.id, ...type.data() as ItemType};
-}
 
 const ciEnd = (ciId: string, data: Data): End => ({key: keyOf.ci(ciId), kind: String(data.class), id: ciId, name: ciName(data)});
 const ciName = (data: Data): string => (data.tag ? `${data.name} (${data.tag})` : String(data.name));
@@ -103,40 +99,6 @@ async function accountOf(organizationId: string, employee: Data): Promise<string
   if (!user?.emailVerified) return null;
   const membership = await getFirestore().doc(`organizationMemberships/${user.uid}_${organizationId}`).get();
   return membership.get("active") === true ? user.uid : null;
-}
-
-// ------------------------------------------------------------ condition photos
-
-/**
- * Keeps a condition photo (a data URL made small in the browser) in Storage:
- * organizations/{org}/inventory/{item}/{person's account or "none"}/{event}.
- * storage.rules lets managers and that person open it.
- */
-async function keepPhoto(context: Context, ciId: string, person: string | null, eventId: string, photo: unknown): Promise<string> {
-  if (photo === undefined || photo === null || photo === "") return "";
-  const refusal = new InventoryError("ZINV-AST-002", "The photo could not be saved. Use a JPEG, PNG or WebP picture of at most 1 MB.", "invalid-argument");
-  const match = typeof photo === "string" ? /^data:image\/[a-z]+;base64,([A-Za-z0-9+/=]+)$/.exec(photo) : null;
-  if (!match || match[1].length > PHOTO_MAX_BYTES * 1.4) throw refusal;
-  const bytes = Buffer.from(match[1], "base64");
-  const contentType = photoType(bytes);
-  if (!contentType || bytes.length > PHOTO_MAX_BYTES) throw refusal;
-  const path = `organizations/${context.home.organizationId}/inventory/${ciId}/${person ?? "none"}/${eventId}.${contentType.split("/")[1]}`;
-  try {
-    await getStorage().bucket().file(path).save(bytes, {contentType, resumable: false, metadata: {cacheControl: "private, max-age=3600"}});
-  } catch {
-    throw refusal;
-  }
-  return path;
-}
-
-/** Runs the change; a photo kept for it is removed again when it is refused. */
-async function withPhoto<T>(path: string, change: () => Promise<T>): Promise<T> {
-  try {
-    return await change();
-  } catch (error) {
-    if (path) await getStorage().bucket().file(path).delete({ignoreNotFound: true}).catch(() => undefined);
-    throw error;
-  }
 }
 
 // ------------------------------------------------------------ set up and rules
@@ -293,101 +255,6 @@ async function saveItem(context: Context, data: Data): Promise<Data> {
 }
 
 // ------------------------------------------------------------ adding items
-
-interface NewCi {
-  ciId: string; type: ItemType & {id: string}; fields: Data; store: {id: string; name: string} | null; tag: string; itemId: string; status: string;
-}
-
-const needsPlace = (ciClass: CiClass) => ciClass === "equipment" || ciClass === "network";
-
-function newCi(ciId: string, type: ItemType & {id: string}, input: Data, currency: string, store: NewCi["store"]): NewCi {
-  const fields = checkCi(input, type, currency);
-  if (type.class === "equipment" && !store) throw new InventoryError("ZINV-AST-006", "Choose a location.", "invalid-argument");
-  const tag = cleanTag(input.tag);
-  if (tag && !validTag(tag)) throw new InventoryError("ZINV-TAG-006", "The tag “{tag}” cannot be used: 3 to 32 letters, digits, dashes or dots.", "invalid-argument", {tag});
-  return {
-    ciId, type, fields, store: needsPlace(type.class) ? store : null, tag,
-    itemId: typeof input.itemId === "string" && ID.test(input.itemId) ? input.itemId : "",
-    status: type.class === "equipment" ? "in_stock" : input.status === "planned" && ["software", "service", "network"].includes(type.class) ? "planned" : "active",
-  };
-}
-
-/**
- * Writes new items with their tags, history and place in one transaction, so
- * a tag number is never lost or used twice. Items whose chosen tag is taken
- * are left out and reported. Sending the same items again changes nothing.
- */
-async function addItems(context: Context, prefix: string, items: NewCi[], how: "created" | "imported"): Promise<{added: {ciId: string; tag: string}[]; taken: NewCi[]}> {
-  const {home, caller} = context;
-  const tagRef = (tag: string) => home.tenant.collection("tags").doc(tag);
-  return home.db.runTransaction(async (transaction) => {
-    const writes = new Writes(home, caller);
-    const existing = await transaction.getAll(...items.map((item) => ciRef(home, item.ciId)));
-    const added = existing.filter((item) => item.exists).map((item) => ({ciId: item.id, tag: String(item.get("tag") ?? "")}));
-    let fresh = items.filter((_, index) => !existing[index].exists);
-
-    // Tags people chose (stickers already on the items).
-    const chosen = fresh.filter((item) => item.tag);
-    const used = new Set<string>();
-    if (chosen.length) {
-      const documents = await transaction.getAll(...chosen.map((item) => tagRef(item.tag)));
-      documents.filter((item) => item.exists).forEach((item) => used.add(item.id));
-    }
-    const taken: NewCi[] = [];
-    fresh = fresh.filter((item) => {
-      if (!item.tag) return true;
-      if (used.has(item.tag)) {
-        taken.push(item);
-        return false;
-      }
-      used.add(item.tag);
-      return true;
-    });
-
-    // The next numbers of each series.
-    const series = new Map<string, NewCi[]>();
-    for (const item of fresh) {
-      if (!item.tag && item.type.class === "equipment") series.set(item.type.tagPrefix, [...series.get(item.type.tagPrefix) ?? [], item]);
-    }
-    const tagOf = new Map(fresh.map((item) => [item.ciId, item.tag]));
-    const counters: {ref: DocumentReference; next: number}[] = [];
-    for (const [typePrefix, list] of series) {
-      const ref = home.tenant.collection("counters").doc(`tag_${typePrefix}`);
-      const counter = await transaction.get(ref);
-      const result = await takeTags(Number(counter.get("next") ?? 1), list.length, (number) => formatTag(prefix, typePrefix, number), async (tags) => {
-        const documents = await transaction.getAll(...tags.map(tagRef));
-        return new Set([...documents.filter((item) => item.exists).map((item) => item.id), ...tags.filter((tag) => used.has(tag))]);
-      });
-      list.forEach((item, index) => tagOf.set(item.ciId, result.tags[index]));
-      counters.push({ref, next: result.next});
-    }
-
-    for (const {ref, next} of counters) writes.set(ref, {next}, true);
-    for (const item of fresh) {
-      const tag = tagOf.get(item.ciId) ?? "";
-      const {fields, type, store} = item;
-      writes.set(ciRef(home, item.ciId), {
-        ...fields, class: type.class, typeId: type.id, typeName: type.name, itemId: item.itemId, tag, status: item.status,
-        storeId: store?.id ?? "", storeName: store?.name ?? "", assignee: null, personal: false, repair: null,
-        search: searchTerms(String(fields.name), tag, String(fields.serial ?? ""), String(fields.vendor ?? ""), String(fields.provider ?? "")),
-        rel: {up: store ? 1 : 0, down: 0, dependents: 0}, ...(type.class === "licence" ? {seatsUsed: 0} : {}),
-        lastSeen: store && type.class === "equipment" ? {at: FieldValue.serverTimestamp(), by: caller.uid, byName: caller.name, storeId: store.id, storeName: store.name, action: "created"} : null,
-        createdBy: caller.uid, createdAt: FieldValue.serverTimestamp(), updatedAt: FieldValue.serverTimestamp(),
-      });
-      if (tag) writes.set(tagRef(tag), {ciId: item.ciId, createdAt: FieldValue.serverTimestamp(), createdBy: caller.uid, printCount: 0, replacedCount: 0});
-      writes.event(item.ciId, how, {to: store?.name ?? ""});
-      if (store) {
-        // The item's own counter is already in rel above.
-        const name = tag ? `${fields.name} (${tag})` : String(fields.name);
-        const plan = planLink({key: keyOf.ci(item.ciId), kind: type.class, id: item.ciId, name}, {key: keyOf.location(store.id), kind: "location", id: store.id, name: store.name}, DEFAULT_RELATIONSHIP_TYPES.find((entry) => entry.id === "located_at"));
-        writes.link(plan, undefined, "none", {quiet: true, uncountedFrom: true});
-      }
-      added.push({ciId: item.ciId, tag});
-    }
-    writes.flush(transaction);
-    return {added, taken};
-  });
-}
 
 async function createCi(context: Context, data: Data): Promise<Data> {
   need(context, RANK.manager);
@@ -817,7 +684,7 @@ const ACTIONS: Record<string, (context: Context, data: Data) => Promise<Data>> =
   move, relocate, setStatus, confirm, link, print, people, tickets,
   unlink: (context, data) => changeLink(context, data, "unlink"),
   linkNote: (context, data) => changeLink(context, data, "note"),
-  ...STOCK_ACTIONS, ...COUNT_ACTIONS, ...DAILY_ACTIONS,
+  ...STOCK_ACTIONS, ...COUNT_ACTIONS, ...DAILY_ACTIONS, ...PURCHASE_ACTIONS,
 };
 
 export async function runInventoryAction(request: CallableRequest<unknown>): Promise<Data> {

@@ -178,6 +178,9 @@ export class InventoryShellComponent {
       { path: 'stock', label: 'Stock', icon: 'inventory_2', from: 2, second: false },
       { path: 'counts', label: 'Counts', icon: 'fact_check', from: 2, second: false },
       { path: 'mine', label: 'My equipment', icon: 'backpack', from: 1, second: false },
+      { path: 'requests', label: 'Requests', icon: 'shopping_cart', from: 1, second: rank > 1 },
+      { path: 'orders', label: 'Purchase orders', icon: 'receipt_long', from: 3, second: true },
+      { path: 'suppliers', label: 'Suppliers', icon: 'store', from: 3, second: true },
       { path: 'transfers', label: 'Transfers', icon: 'local_shipping', from: 2, second: true },
       { path: 'returns', label: 'Returns', icon: 'assignment_return', from: 3, second: true },
       { path: 'catalogue', label: 'Catalogue', icon: 'category', from: 3, second: true },
@@ -207,10 +210,10 @@ export class InventoryShellComponent {
       // Untracked: opening changes the signals it reads, and would start itself again.
       untracked(() => void this.inventory.open(id));
     });
-    // Members have one page; a tag they scan shows there when it is theirs.
+    // Members have their equipment and their requests; a tag they scan shows with the equipment when it is theirs.
     effect(() => {
       const path = this.url().split('?')[0];
-      if (this.inventory.state() === 'ready' && !this.inventory.isStaff() && !path.endsWith('/mine')) {
+      if (this.inventory.state() === 'ready' && !this.inventory.isStaff() && !/\/(mine|requests(\/.+)?)$/.test(path)) {
         void this.router.navigate([this.base(), 'mine'], { queryParamsHandling: 'preserve', replaceUrl: true });
       }
     });
