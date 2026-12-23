@@ -5220,70 +5220,35 @@ service cloud.firestore {
     }
 
     // ============================================================
-    // SITE REVIEWS (home page carousel, features/home/reviews)
+    // REVIEWS (ZEB-PLT-ARC-006). Every write goes through the functions
+    // reviewAction and moderateReview (functions/src/reviews.ts), which
+    // check the fields. reviewPrivate and reviewReports have no browser
+    // access, so they are not named here.
     //
-    // siteReviews/{uid}: one review per person. Anyone reads approved
-    // reviews; the author reads and edits their own, and every edit goes
-    // back to "pending". Platform admins approve, reject or delete.
+    // siteReviews/{uid}: reviews of Zebron on the home page.
+    // reviews/{type}_{item}_{uid}, reviewStats/{type}_{item}: visibleTo is
+    // null, or the organization whose members alone may see the item.
     // ============================================================
     match /siteReviews/{reviewerId} {
-      function validReviewContent(data) {
-        return data.keys().hasOnly([
-            "userId", "displayName", "about", "rating", "text", "status",
-            "moderatorNote", "reviewedAt", "reviewedBy", "createdAt", "updatedAt"
-          ])
-          && data.userId == reviewerId
-          && isText(data.displayName, 1, 60)
-          && isText(data.about, 0, 80)
-          && data.rating is int && data.rating >= 1 && data.rating <= 5
-          && data.text is string && data.text.size() >= 20 && data.text.size() <= 800
-          && isText(data.moderatorNote, 0, 300)
-          && data.updatedAt == request.time;
-      }
-
-      allow get: if resource.data.status == "approved"
+      allow read: if resource.data.status == "approved"
         || isCurrentUser(reviewerId)
         || isPlatformAdmin();
-      allow list: if resource.data.status == "approved" || isPlatformAdmin();
+    }
 
-      // The author writes the review; it always waits for approval.
-      function createRule42() {
-        let rd = request.resource.data;
-        return isCurrentUser(reviewerId)
-        && validReviewContent(rd)
-        && rd.status == "pending"
-        && rd.moderatorNote == ""
-        && rd.reviewedAt == null
-        && rd.reviewedBy == null
-        && rd.createdAt == request.time;
-      }
-      allow create: if createRule42();
+    match /reviews/{reviewId} {
+      // The author opens their own by its ID, also when there is none yet.
+      allow get: if isAuthenticated() && reviewId.matches(".*_" + request.auth.uid);
+      allow read: if (resource.data.status == "published" && canSeeReviewed())
+        || isPlatformAdmin();
+    }
 
-      function updateRule43() {
-        let rd = request.resource.data;
-        return (
-          isCurrentUser(reviewerId)
-          && validReviewContent(rd)
-          && rd.createdAt == resource.data.createdAt
-          && rd.status == "pending"
-          && rd.moderatorNote == ""
-          && rd.reviewedAt == null
-          && rd.reviewedBy == null
-        )
-        || (
-          isPlatformAdmin()
-          && rd.diff(resource.data).affectedKeys()
-            .hasOnly(["status", "moderatorNote", "reviewedAt", "reviewedBy", "updatedAt"])
-          && rd.status in ["pending", "approved", "rejected"]
-          && isText(rd.moderatorNote, 0, 300)
-          && rd.reviewedBy == request.auth.uid
-          && rd.reviewedAt == request.time
-          && rd.updatedAt == request.time
-        );
-      }
-      allow update: if updateRule43();
+    match /reviewStats/{statsId} {
+      allow get: if canSeeReviewed() || isPlatformAdmin();
+    }
 
-      allow delete: if isCurrentUser(reviewerId) || isPlatformAdmin();
+    function canSeeReviewed() {
+      return resource.data.visibleTo == null
+        || isOrganizationMember(resource.data.visibleTo);
     }
 
     match /users/{userId}/savedJobs/{jobId} {

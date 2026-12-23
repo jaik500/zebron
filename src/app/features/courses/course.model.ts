@@ -1,6 +1,7 @@
 import { Timestamp } from 'firebase/firestore';
 import { ActivatedRoute } from '@angular/router';
 import type { CodeLanguage, CodeTest } from '../coding-lab/code-lab.model';
+import type { Rating } from '../../shared/reviews/review.model';
 
 /**
  * Courses: structured lessons with quick checks, progress and certificates.
@@ -113,6 +114,10 @@ export interface Course {
   language?: CourseLanguage;
   /** Bilingual courses: the same course in the other language, e.g. { fr: 'sales-bd-foundations-fr' }. */
   translations?: Partial<Record<'en' | 'fr', string>>;
+  /** On the French copy of a bilingual course: the original, which holds the shared reviews. */
+  translationOf?: string;
+  /** The learners' stars, kept here by functions/src/reviews.ts. */
+  rating?: Rating;
 }
 
 /**

@@ -3,13 +3,13 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.66
+version: 1.67
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-22
 created: 2026-12-05
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-23
 next_review: 2027-06-06
 classification: Public
 language: en
@@ -317,6 +317,14 @@ price range, **Brand new** or **Used**, and **Delivery possible**.
   answer gives a term and a definition, and only one has both right. Courses
   that use them end with a **glossary** (each term in English and French) and
   start with the lesson **How to Answer Vocabulary Scenario Questions**.
+- **Reviews.** Course cards show the stars learners gave (from 3 reviews). Once
+  you have done half of the lessons, press **Write a review** on the course page
+  or its summary: stars, up to three words, an optional text everyone can read
+  (with your first name and last initial) and an optional private note to the
+  course team. Before that, **Send private feedback** reaches the team without
+  your name. **Edit your review** and **Delete my review** are always there;
+  **Report** tells Zebron about a review that breaks the rules. Zebron reads some
+  reviews before they appear, never because of a low rating.
 - Certificates: **Print or save as PDF**, **Add to LinkedIn**. Anyone can check
   a certificate code at `/verify`.
 
@@ -697,3 +705,4 @@ ticket at `/support`.
 | 1.64 | 2026-12-22 | Zebron platform team (written with Claude) | Bilingual programs follow the platform language in Courses and the Test Center; Lire en français / Read in English switches one course |
 | 1.65 | 2026-12-22 | Zebron platform team (written with Claude) | §7: My employment (contract and onboarding checklist for employees). Owner approval needed |
 | 1.66 | 2026-12-22 | Zebron platform team (written with Claude) | §3: vocabulary questions and course glossaries (Customer Service program). Owner approval needed |
+| 1.67 | 2026-12-23 | Zebron platform team (written with Claude) | §8: course reviews and private feedback. Owner approval needed |

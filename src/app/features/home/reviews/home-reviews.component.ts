@@ -518,11 +518,7 @@ export class HomeReviewsComponent {
     this.saving.set(true);
     this.formError.set(null);
     try {
-      await this.service.save(
-        uid,
-        { displayName: this.displayName(), about: this.about(), rating: this.rating(), text },
-        this.mine(),
-      );
+      await this.service.save({ displayName: this.displayName(), about: this.about(), rating: this.rating(), text });
       const wasLive = this.mine()?.status === 'approved';
       this.mine.set(await this.service.getMine(uid));
       this.formOpen.set(false);
@@ -554,7 +550,7 @@ export class HomeReviewsComponent {
 
     this.saving.set(true);
     try {
-      await this.service.deleteMine(uid);
+      await this.service.deleteMine();
       this.mine.set(null);
       this.formOpen.set(false);
       this.reviews.update((reviews) => reviews.filter((review) => review.id !== uid));

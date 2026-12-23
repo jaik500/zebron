@@ -459,6 +459,8 @@ async function seedCourse(course) {
     authorName: "Zebron",
     organizationId: null,
     review: null,
+    // The stars of the learners' reviews (functions/src/reviews.ts) survive a reload.
+    ...(existing.exists && existing.get("rating") ? { rating: existing.get("rating") } : {}),
     createdAt: existing.exists ? existing.get("createdAt") ?? now : now,
     publishedAt: existing.exists ? existing.get("publishedAt") ?? now : now,
     updatedAt: now,

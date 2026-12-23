@@ -45,6 +45,7 @@ import { cleanAttachments, cleanEmailHtml, emailDocument } from "./mail-content"
 import { tooFastToBeHuman, visitorKey, withinHourlyLimit } from "./form-guard";
 import { platformMailboxSender } from "./inbound-email";
 import { isPlatformAdministrator } from "./platform-admin-authorization";
+import { deleteReviewsOf } from "./reviews";
 import { isPlatformAdminProfile } from "./user-claims";
 import { cleanWhatsAppNumber, whatsappNumberOf } from "./push-notifications";
 
@@ -714,6 +715,12 @@ export const deleteUser = onCall(
     }
 
     try {
+      /**
+       * What they wrote in reviews goes first, so nothing stays public under
+       * their name; if it fails the account is still there to try again.
+       */
+      await deleteReviewsOf(userId);
+
       /**
        * Delete the Firebase Authentication account.
        */
@@ -2849,6 +2856,7 @@ export {expireMarketItems, marketItemAction, moderateMarketItem, reportMarketIte
 export {companyJobAction} from "./company-jobs";
 export {recommendationAction} from "./recommendations";
 export {companyFollowCount} from "./company-follows";
+export {moderateReview, reviewAction} from "./reviews";
 export { getMailAttachmentUrl } from "./mail-attachments";
 export {
   bookAppointment,

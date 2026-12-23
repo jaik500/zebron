@@ -392,6 +392,8 @@ async function seedCourse(course) {
     providerName: "Zebron",
     authorName: "Zebron",
     organizationId: null,
+    // The stars of the learners' reviews (functions/src/reviews.ts).
+    ...(existing.exists && existing.get("rating") ? { rating: existing.get("rating") } : {}),
     createdAt: existing.exists ? existing.get("createdAt") ?? FieldValue.serverTimestamp() : FieldValue.serverTimestamp(),
     publishedAt: existing.exists ? existing.get("publishedAt") ?? FieldValue.serverTimestamp() : FieldValue.serverTimestamp(),
     updatedAt: FieldValue.serverTimestamp(),

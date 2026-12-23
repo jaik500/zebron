@@ -9,6 +9,7 @@ import { AuthService } from '../../../core/services/auth.service';
 import { PageTitleService } from '../../../core/services/page-title.service';
 import { I18nService } from '../../../core/i18n/i18n.service';
 import { useLearningHeaderTitle } from '../../test-center/learner-route';
+import { CourseReviewsComponent } from '../../../shared/reviews/course-reviews.component';
 
 import { CourseHeaderComponent } from '../components/course-header.component';
 import { ProgressRingComponent } from '../components/progress-ring.component';
@@ -46,7 +47,7 @@ interface BootcampSuggestion {
   selector: 'app-course-summary',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgClass, RouterLink, MatIconModule, TranslatePipe, CourseHeaderComponent, ProgressRingComponent],
+  imports: [NgClass, RouterLink, MatIconModule, TranslatePipe, CourseHeaderComponent, ProgressRingComponent, CourseReviewsComponent],
   template: `
     <main class="mt-16 min-h-screen overflow-x-clip bg-slate-50">
       <app-course-header
@@ -150,6 +151,15 @@ interface BootcampSuggestion {
               </a>
             }
           </section>
+
+          <!-- The moment they know the course best: stars, tags and a private note -->
+          @if (course.status === 'published') {
+            @defer (on viewport) {
+              <app-course-reviews class="mt-4 block" [course]="course" [percent]="percent()" [formOnly]="true" />
+            } @placeholder {
+              <div class="mt-4 h-20 rounded-2xl border border-slate-200 bg-white" aria-hidden="true"></div>
+            }
+          }
 
           <!-- Next in the program (once the course is finished) -->
           @if (programStep(); as step) {

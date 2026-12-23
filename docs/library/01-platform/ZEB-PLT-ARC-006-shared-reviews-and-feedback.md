@@ -3,7 +3,7 @@ id: ZEB-PLT-ARC-006
 title: "Platform: Shared reviews and feedback (design)"
 application: Platform
 type: Architecture
-version: 0.1
+version: 0.2
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -17,7 +17,9 @@ language: en
 
 # Shared reviews and feedback: design
 
-**Draft for the owner's decisions (section 14). Nothing is built.** The owner
+**The owner accepted the seven recommendations of section 14 on 23 December
+2026 ("yes build reviews"). Phase 1 (courses) is built; section 17 says what
+differs from this design. The later phases wait for the owner.** The owner
 asked on 23 December 2026 that reviews be "expanded and used to review
 products or sellers in market and services and elsewhere where we need to
 track feedback from customers like rondconnect applications or courses/
@@ -229,10 +231,10 @@ repairs one item from its reviews if ever needed.
 
 ## 11. Rules size and cost
 
-**Rules.** `firestore.deploy.rules` is 152,915 bytes on 23 December 2026. At
-the measured 1.65 compiled bytes per byte, that is **about 252,000 of the
-256,000 allowed**: roughly 3,700 left, not the 23,000 measured on 7 December.
-This is an estimate, and it affects every project, not only this one.
+**Rules.** Measured on 23 December 2026: `firestore.deploy.rules` of 152,915
+bytes compiled to **243,306 of the 256,000 allowed**, 12,694 left (an earlier
+draft estimated 252,000). After phase 1: 151,758 bytes, **241,107 compiled,
+14,893 left**. The ratio is about 1.59 compiled bytes per byte.
 
 This design should leave the rules **smaller**: the block for `siteReviews`
 is about 1,745 bytes and shrinks to a read rule once its writes go through
@@ -305,9 +307,9 @@ status and date; by owner and date; by status and date.
 | **3. RondConnect and applications** | Give feedback, topics, Management and organization dashboards | Needs volume to show trends |
 | **4. Organizations and completed work** | Reviews after appointments; "Completed request" once service requests exist; product ratings with the inventory catalogue | Waits for those features |
 
-**Decisions for the owner**
+**Decisions** (all accepted as recommended by the owner, 23 December 2026)
 
-| # | Question | Recommendation |
+| # | Question | Decision |
 | --- | --- | --- |
 | 1 | Which area first? | Courses, then Market and services |
 | 2 | Rate Market sellers, or each product? | The seller, naming the item; products later, with inventory |
@@ -334,8 +336,28 @@ status and date; by owner and date; by status and date.
 - ZEB-INV-ARC-001 Zebron Assets & Inventory
 - ZEB-PLT-UM-002 §10, home page reviews
 
+## 17. Phase 1 as built
+
+- **Differences.** The three latest reviews are not copied into
+  `reviewStats`: scrolling to the reviews costs 1 read for the totals and up to
+  3 for the reviews (0 when a course has none), not 1. Monthly sums and
+  `reviewSummaries` come with the dashboards (phase 3). `myItems` is called
+  `inbox`; `mine` returns a person's own note.
+- **Course page:** reviews below the lessons; **Course summary:** the form. Stars
+  on cards, program lists and the course heading.
+- **Organizations:** Manage courses → Reviews and feedback. They may hide and
+  publish again on their own courses, never what Zebron holds or hid.
+- **Home page:** same page and approval; writes go through the functions.
+- **Fixed on the way:** Delete user removes the person's reviews, notes and
+  reports; three seed scripts keep a course's stars; Duplicate no longer copies
+  the link to the other language.
+- **Not built:** automatic deletion of private feedback after 24 months
+  (section 13); a review of the ZEB-PLT-SEC-004, POL-001 and SOP-002 texts, which
+  are with the lawyer or the owner.
+
 ## Revision history
 
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-23 | Zebron platform team (written with Claude) | First draft, for the owner's decisions |
+| 0.2 | 2026-12-23 | Zebron platform team (written with Claude) | Decisions accepted by the owner; rules size measured; §17 phase 1 as built |

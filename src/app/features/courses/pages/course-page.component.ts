@@ -14,6 +14,8 @@ import { PageTitleService } from '../../../core/services/page-title.service';
 import { SeoService, ZEBRON_ORGANIZATION, shorten } from '../../../core/services/seo.service';
 import { renderKnowledgeContent } from '../../partner/knowledge/knowledge-content.util';
 import { useLearningHeaderTitle } from '../../test-center/learner-route';
+import { CourseReviewsComponent } from '../../../shared/reviews/course-reviews.component';
+import { RatingComponent } from '../../../shared/reviews/rating.component';
 
 import { CourseHeaderComponent } from '../components/course-header.component';
 import { ProgressRingComponent } from '../components/progress-ring.component';
@@ -25,7 +27,7 @@ import { CourseStore } from '../course.store';
   selector: 'app-course-page',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgClass, RouterLink, MatIconModule, TranslatePipe, CourseHeaderComponent, ProgressRingComponent, ShareMenuComponent],
+  imports: [NgClass, RouterLink, MatIconModule, TranslatePipe, CourseHeaderComponent, ProgressRingComponent, ShareMenuComponent, CourseReviewsComponent, RatingComponent],
   styles: [
     `
       :host ::ng-deep .course-prose p { margin: 0 0 0.75rem; }
@@ -103,6 +105,7 @@ import { CourseStore } from '../course.store';
                   @if (course.finalExam) {
                     <span>· {{ 'Final exam and certificate' | t }}</span>
                   }
+                  <app-rating [rating]="course.rating" />
                 </p>
 
                 @if (course.outcomes.length) {
@@ -305,6 +308,17 @@ import { CourseStore } from '../course.store';
               </section>
             }
           </div>
+
+          <!-- Learners' reviews: loaded when they scroll into view -->
+          @if (course.status === 'published') {
+            <div id="reviews-place" class="mt-8">
+              @defer (on viewport) {
+                <app-course-reviews [course]="course" [percent]="progress()?.percent ?? 0" />
+              } @placeholder {
+                <div class="h-32 rounded-2xl border border-slate-200 bg-white" aria-hidden="true"></div>
+              }
+            </div>
+          }
         }
       </div>
     </main>

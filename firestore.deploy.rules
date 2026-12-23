@@ -3724,58 +3724,21 @@ allow update: if isCurrentUser(userId)
 && (resource.data.kind == "bookmark") == (request.resource.data.kind == "bookmark");
 }
 match /siteReviews/{reviewerId} {
-function validReviewContent(data) {
-return data.keys().hasOnly([
-"userId", "displayName", "about", "rating", "text", "status",
-"moderatorNote", "reviewedAt", "reviewedBy", "createdAt", "updatedAt"
-])
-&& data.userId == reviewerId
-&& isText(data.displayName, 1, 60)
-&& isText(data.about, 0, 80)
-&& data.rating is int && data.rating >= 1 && data.rating <= 5
-&& data.text is string && data.text.size() >= 20 && data.text.size() <= 800
-&& isText(data.moderatorNote, 0, 300)
-&& data.updatedAt == request.time;
-}
-allow get: if resource.data.status == "approved"
+allow read: if resource.data.status == "approved"
 || isCurrentUser(reviewerId)
 || isPlatformAdmin();
-allow list: if resource.data.status == "approved" || isPlatformAdmin();
-function createRule42() {
-let rd = request.resource.data;
-return isCurrentUser(reviewerId)
-&& validReviewContent(rd)
-&& rd.status == "pending"
-&& rd.moderatorNote == ""
-&& rd.reviewedAt == null
-&& rd.reviewedBy == null
-&& rd.createdAt == request.time;
 }
-allow create: if createRule42();
-function updateRule43() {
-let rd = request.resource.data;
-return (
-isCurrentUser(reviewerId)
-&& validReviewContent(rd)
-&& rd.createdAt == resource.data.createdAt
-&& rd.status == "pending"
-&& rd.moderatorNote == ""
-&& rd.reviewedAt == null
-&& rd.reviewedBy == null
-)
-|| (
-isPlatformAdmin()
-&& rd.diff(resource.data).affectedKeys()
-.hasOnly(["status", "moderatorNote", "reviewedAt", "reviewedBy", "updatedAt"])
-&& rd.status in ["pending", "approved", "rejected"]
-&& isText(rd.moderatorNote, 0, 300)
-&& rd.reviewedBy == request.auth.uid
-&& rd.reviewedAt == request.time
-&& rd.updatedAt == request.time
-);
+match /reviews/{reviewId} {
+allow get: if isAuthenticated() && reviewId.matches(".*_" + request.auth.uid);
+allow read: if (resource.data.status == "published" && canSeeReviewed())
+|| isPlatformAdmin();
 }
-allow update: if updateRule43();
-allow delete: if isCurrentUser(reviewerId) || isPlatformAdmin();
+match /reviewStats/{statsId} {
+allow get: if canSeeReviewed() || isPlatformAdmin();
+}
+function canSeeReviewed() {
+return resource.data.visibleTo == null
+|| isOrganizationMember(resource.data.visibleTo);
 }
 match /users/{userId}/savedJobs/{jobId} {
 allow read, delete: if isCurrentUser(userId);

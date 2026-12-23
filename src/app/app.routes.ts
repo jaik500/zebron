@@ -1635,6 +1635,13 @@ export const routes: Routes = [
                 loadComponent: () => import('./features/courses/builder/course-manage.component').then((m) => m.CourseManageComponent),
             },
             {
+                // Learners' reviews and private feedback on the organization's own courses.
+                path: 'manage/reviews',
+                canActivate: [partnerRoleGuard],
+                data: { minimumOrganizationRole: 'org_manager' },
+                loadComponent: () => import('./features/courses/builder/course-feedback.component').then((m) => m.CourseFeedbackComponent),
+            },
+            {
                 path: 'manage/:courseId',
                 canActivate: [partnerRoleGuard],
                 data: { minimumOrganizationRole: 'org_staff' },

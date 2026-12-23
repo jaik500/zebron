@@ -3,13 +3,13 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.11
+version: 1.12
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-22
 created: 2026-12-05
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-23
 next_review: 2027-06-06
 classification: Public
 language: en
@@ -390,6 +390,18 @@ Learners see it under **Assigned to you** on My learning. Follow progress in
 **Learning administration → Team progress** (Assignments and People tabs,
 **Download CSV**).
 
+**Reviews and feedback** (managers and above)
+
+- **Manage courses → Reviews and feedback** lists what learners say about your
+  own courses; only your members see these reviews. Filter by **1 or 2 stars**,
+  **Without a reply** or **Private feedback**.
+- **Reply** answers in public under your organization's name; the learner gets a
+  notification in the app.
+- Private feedback carries no name. **Mark as handled** when done.
+- **Hide** needs a reason, which the author sees. A low rating is not a reason:
+  reply instead. You can't change a review's words or stars, and only Zebron
+  publishes a review it holds or hid.
+
 **Offer Zebron courses and certifications** (administrators and owners)
 
 - **Manage courses → Choose Zebron courses**, tick them and **Save**.
@@ -527,3 +539,4 @@ reason on that page; contact Zebron.
 | 1.9 | 2026-12-22 | Zebron platform team (written with Claude) | §7: employee documents (pay and ID for owners and administrators only), onboarding checklists and template, My employment, automatic deletion after 5 years. Owner approval needed |
 | 1.10 | 2026-12-23 | Zebron platform team (written with Claude) | §7: offer letters (written by owners and administrators, sent by you, Mark as sent, used by Create employee). Owner approval needed |
 | 1.11 | 2026-12-23 | Zebron platform team (written with Claude) | Employees card on the Partner Dashboard. Owner approval needed |
+| 1.12 | 2026-12-23 | Zebron platform team (written with Claude) | §12: Reviews and feedback on the organization's courses. Owner approval needed |

@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
+import { RatingComponent } from '../../../shared/reviews/rating.component';
 
 import { Course, COURSE_COVERS, COURSE_LEVEL_LABELS, CourseExamRecord, CourseProgress, formatMinutes, hasCertificate, isCourseComplete } from '../course.model';
 
@@ -12,7 +13,7 @@ import { Course, COURSE_COVERS, COURSE_LEVEL_LABELS, CourseExamRecord, CoursePro
   selector: 'app-course-card',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, MatIconModule, TranslatePipe],
+  imports: [RouterLink, MatIconModule, TranslatePipe, RatingComponent],
   template: `
     <a
       [routerLink]="link()"
@@ -46,6 +47,7 @@ import { Course, COURSE_COVERS, COURSE_LEVEL_LABELS, CourseExamRecord, CoursePro
         <h3 class="break-words text-base font-semibold leading-snug text-slate-900 [overflow-wrap:anywhere] group-hover:text-brand">{{ course().title }}</h3>
         <p class="text-xs text-slate-500">
           {{ levelLabel() | t }} · {{ duration() }} · {{ course().lessonCount }} {{ (course().lessonCount === 1 ? 'lesson' : 'lessons') | t }}
+          <app-rating class="ml-1" [rating]="course().rating" />
         </p>
 
         @if (course().skills.length) {

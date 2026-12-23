@@ -47,8 +47,8 @@ import {
  * reviewAction({action, ...}), signed-in people:
  * - save {courseId, organizationId?, rating, tags, text, note, language}:
  *   a public review from half the lessons done; before that, only note.
- * - delete {courseId, organizationId?}: the caller's review and note.
- * - mine {courseId, organizationId?}: the caller's private note and why their
+ * - delete {id}: the caller's review and note (also after the course closed).
+ * - mine {id}: the caller's private note and why their
  *   review is not shown.
  * - reply {id, text} ("" removes it): managers and above of the organization;
  *   platform administrators for Zebron's courses.
@@ -114,6 +114,18 @@ async function loadCourse(db: Firestore, courseId: unknown, organization: unknow
 }
 
 const reviewId = (item: Pick<CourseItem, "key">, uid: string) => `course_${item.key}_${uid}`;
+
+/** A review ID of the caller's own, or refused. */
+function ownId(id: unknown, uid: string): string {
+  if (!safeId(id) || !id.endsWith(`_${uid}`)) throw gone();
+  return id;
+}
+
+/** The last decision, without who took it. */
+function decisionOf(hidden: Data | undefined): Data | null {
+  const decision = hidden?.decision as Data | null | undefined;
+  return decision ? {action: decision.action, reason: decision.reason ?? null, note: decision.note ?? "", side: decision.side} : null;
+}
 
 async function rankIn(db: Firestore, uid: string, organizationId: string | null): Promise<number> {
   if (!organizationId) return 0;
@@ -205,7 +217,7 @@ async function save(request: CallableRequest<unknown>, uid: string, data: Data) 
   const id = reviewId(item, uid);
   const now = Date.now();
   const written = fields?.ok ? await db.collection("reviews")
-    .where("authorId", "==", uid).where("updatedAt", ">", Timestamp.fromMillis(now - DAY_MS)).count().get() : null;
+    .where("authorId", "==", uid).where("updatedAt", ">", Timestamp.fromMillis(now - DAY_MS)).orderBy("updatedAt", "desc").count().get() : null;
   const writtenToday = written?.data().count ?? 0;
   if (writtenToday >= REFUSE_AFTER_PER_DAY) {
     throw new HttpsError("resource-exhausted", "You have written many reviews today. Try again tomorrow.");
@@ -319,7 +331,7 @@ function listed(document: DocumentSnapshot, hidden: Data | undefined, admin: boo
     createdAt: millis(data.createdAt), updatedAt: millis(data.updatedAt),
     ...(admin ? {
       authorId: data.authorId, held: hidden?.held ?? null, reports: Number(hidden?.reports ?? 0),
-      reportReasons: hidden?.reportReasons ?? [], decision: hidden?.decision ?? null,
+      reportReasons: hidden?.reportReasons ?? [], decision: decisionOf(hidden),
     } : {}),
   };
 }
@@ -329,7 +341,9 @@ function listedNote(document: DocumentSnapshot): Data {
   return {
     id: document.id.replace(/_[^_]*$/, "") + "_" + (millis(document.get("noteAt")) ?? 0),
     itemTitle: document.get("itemTitle"), itemId: document.get("itemId"), organizationId: document.get("organizationId") ?? null,
-    note: document.get("note"), percent: document.get("percent") ?? null, at: millis(document.get("noteAt")), done: document.get("noteDone") === true,
+    note: document.get("note"), 
+    // In a small team the progress could give the author away.
+    percent: document.get("organizationId") ? null : document.get("percent") ?? null, at: millis(document.get("noteAt")), done: document.get("noteDone") === true,
   };
 }
 
@@ -348,15 +362,13 @@ export const reviewAction = onCall({region: REGION}, async (request) => {
     return save(request, uid, data);
 
   case "delete": {
-    const item = await loadCourse(db, data.courseId, data.organizationId);
-    await removeReview(db, reviewId(item, uid));
+    await removeReview(db, ownId(data.id, uid));
     return {ok: true};
   }
 
   case "mine": {
-    const item = await loadCourse(db, data.courseId, data.organizationId);
-    const hidden = await db.doc(`reviewPrivate/${reviewId(item, uid)}`).get();
-    return {note: str(hidden.get("note"), 800), decision: hidden.get("decision") ?? null};
+    const hidden = await db.doc(`reviewPrivate/${ownId(data.id, uid)}`).get();
+    return {note: str(hidden.get("note"), 800), held: hidden.get("held") ?? null, decision: decisionOf(hidden.data())};
   }
 
   case "reply": {
@@ -371,7 +383,8 @@ export const reviewAction = onCall({region: REGION}, async (request) => {
     if (!allowed) throw new HttpsError("permission-denied", "Only the course's team can reply.");
     const name = organizationId ? str((await db.doc(`organizations/${organizationId}`).get()).get("name"), 120) || "The organization" : "Zebron";
     const first = !review.get("reply");
-    await ref.update({reply: reply.value ? {text: reply.value, name, at: Timestamp.now(), by: uid, beforeEdit: false} : null});
+    await ref.update({reply: reply.value ? {text: reply.value, name, at: Timestamp.now(), beforeEdit: false} : null});
+    await db.doc(`reviewPrivate/${data.id}`).set({replyBy: uid, replyAt: FieldValue.serverTimestamp()}, {merge: true});
     if (reply.value && first) {
       const title = str(review.get("itemTitle"), 80);
       await notify(String(review.get("authorId")), review.get("language"),
@@ -497,7 +510,7 @@ export const moderateReview = onCall({region: REGION}, async (request) => {
     const at = Number(data.at);
     if (!Number.isFinite(at)) throw invalid("Unknown feedback.");
     const found = await db.collection("reviewPrivate").where("organizationId", "==", organizationId)
-      .where("noteAt", ">=", Timestamp.fromMillis(at)).where("noteAt", "<", Timestamp.fromMillis(at + 1)).limit(5).get();
+      .where("noteAt", ">=", Timestamp.fromMillis(at)).where("noteAt", "<", Timestamp.fromMillis(at + 1)).orderBy("noteAt", "desc").limit(5).get();
     const match = found.docs.find((document) => listedNote(document).id === data.id);
     if (!match) throw new HttpsError("not-found", "This feedback no longer exists.");
     await match.ref.update({noteDone: data.done === true});

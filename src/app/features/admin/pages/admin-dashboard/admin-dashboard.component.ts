@@ -949,7 +949,7 @@ export class AdminDashboardComponent {
 
     {
       title: 'Reviews',
-      description: 'Approve or reject reviews of Zebron before they appear on the home page.',
+      description: 'Course reviews held or reported, private feedback, and reviews of Zebron waiting for the home page.',
       route: '/admin/reviews',
       actionLabel: 'Moderate Reviews',
       icon: 'reviews',

@@ -3,7 +3,7 @@ id: ZEB-PLT-SEC-002
 title: "Record of processing: what Zebron stores, where, why and for how long"
 application: Platform
 type: Security
-version: 0.3
+version: 0.4
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -59,7 +59,8 @@ facts to confirm in the Google Cloud console before the record is approved.
 | Community (`communityPosts`, `comments`, `replies`, `reactions`, `communityConversations`, `messages`, `communityNotifications`, `communityReports`, `communityChatCalls`) | Posts, comments, private messages, reports | Let members talk; moderation | Members, as each post allows; the people in a conversation; moderators for reports | While the account exists. Post view records: 30 days (automatic) |
 | Jobs, saved jobs and alerts (`users/{uid}/savedJobs`, `users/{uid}/jobAlerts`) | Saved jobs, alert settings and the email they go to (people apply on the employer's own site) | Show jobs and send alerts | The person | While the account exists |
 | Courses and quizzes (`courses`, `assignments`, `attempts`, `quizAttempts`, `quizResults`, `certificates`, `enrollmentLog`) | Enrolments, progress, answers, scores, certificates | Teach and certify | The learner; the course's instructors and administrators | While the account exists. **To decide** for certificates |
-| Resources and their reports (`resources`, `resourceReports`, `siteReviews`) | Mostly organization contact details; the name and email of whoever reports a problem | Keep the resource listings correct | Public (listings); administrators (reports) | Listings while current; reports **To decide** |
+| Reviews and feedback (`siteReviews`, `reviews`, `reviewStats`, `reviewPrivate`, `reviewReports`) | Stars, text, public name (first name and last initial; the name chosen on the home page), what the person did in the course; private notes; reports | Help people choose, improve courses, moderate | Public (published reviews of public courses and of Zebron) or the organization's members; private notes without the name for the course team; reports for administrators | Until the author deletes them or the account is deleted by an administrator (removed with it); closed reports **To decide** |
+| Resources and their reports (`resources`, `resourceReports`) | Mostly organization contact details; the name and email of whoever reports a problem | Keep the resource listings correct | Public (listings); administrators (reports) | Listings while current; reports **To decide** |
 | Contact and support (`contactMessages`, `supportTickets`, `inboundMessages`, `outboundMessages`, `sentMessages`, `platformMailboxes`) | Name, email, phone, message text, attachments | Answer questions and support requests | Platform administrators and support | **To decide** (suggested: 2 years after the last message) |
 | Donations (Stripe Checkout) | Name and email given to Stripe; Zebron keeps the amount, date and email | Accept donations and thank donors | Platform administrators | **To decide** (tax rules may set a minimum) |
 | Help assistant and AI tools (`aiUsage`, `aiUsageDaily`, `aiUsageLog`, `assistantUsage`) | User id, which tool, token counts and cost; **not the questions or answers** | Limit use and pay for the AI service | Platform administrators | **To decide** (suggested: 13 months) |
@@ -117,3 +118,4 @@ an authorization), and should more of the data move to europe-west9?
 | 0.1 | 2026-12-06 | Zebron platform team (written with Claude) | First draft, from the code and the data tenancy plan |
 | 0.2 | 2026-12-22 | Zebron platform team (written with Claude) | Visit counts and page speed (Management dashboard) |
 | 0.3 | 2026-12-22 | Zebron platform team (written with Claude) | Visit counts: channel names and landing page groups; per-person dashboard layouts (users/{uid}/preferences/insightsDashboards, layout only) |
+| 0.4 | 2026-12-23 | Zebron platform team (written with Claude) | Reviews and feedback: course reviews, private notes and reports |

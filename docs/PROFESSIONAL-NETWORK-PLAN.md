@@ -208,7 +208,7 @@ Cameroon and XAF first, US sellers may list in USD.
 ### Phase 4: reviews and reputation
 
 Now designed for the whole platform (courses, Market, services,
-applications) in ZEB-PLT-ARC-006, a draft waiting for the owner's decisions.
+applications) in ZEB-PLT-ARC-006 (decided 23 December 2026; course reviews, its phase 1, are built).
 The steps below are the original outline.
 
 - [ ] **4a Reviews** only after a request marked done by both sides

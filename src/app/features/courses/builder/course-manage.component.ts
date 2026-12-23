@@ -78,12 +78,22 @@ function normalize(value: string): string {
               {{ (canPublish() ? 'Drafts are only visible here until you publish them.' : 'Write drafts, then submit them for review: a manager publishes them.') | t }}
             </p>
           </div>
-          <a
-            [routerLink]="context.basePath + '/manage/new'"
-            class="inline-flex h-10 items-center gap-1 rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark"
-          >
-            <mat-icon aria-hidden="true">add</mat-icon>{{ 'New course' | t }}
-          </a>
+          <div class="flex flex-wrap gap-2">
+            @if (canPublish()) {
+              <a
+                [routerLink]="context.organizationId ? context.basePath + '/manage/reviews' : '/admin/reviews'"
+                class="inline-flex h-10 items-center gap-1 rounded-lg border border-brand px-4 text-sm font-semibold text-brand hover:bg-teal-50"
+              >
+                <mat-icon aria-hidden="true">reviews</mat-icon>{{ 'Reviews and feedback' | t }}
+              </a>
+            }
+            <a
+              [routerLink]="context.basePath + '/manage/new'"
+              class="inline-flex h-10 items-center gap-1 rounded-lg bg-brand px-4 text-sm font-semibold text-white hover:bg-brand-dark"
+            >
+              <mat-icon aria-hidden="true">add</mat-icon>{{ 'New course' | t }}
+            </a>
+          </div>
         </div>
 
         @if (context.organizationId) {

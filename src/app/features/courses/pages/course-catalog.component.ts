@@ -6,6 +6,7 @@ import { MatIconModule } from '@angular/material/icon';
 
 import { I18nService } from '../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
+import { RatingComponent } from '../../../shared/reviews/rating.component';
 import { AuthService } from '../../../core/services/auth.service';
 import { SeoService } from '../../../core/services/seo.service';
 import { useLearningHeaderTitle } from '../../test-center/learner-route';
@@ -40,7 +41,7 @@ const LEVEL_ORDER: Record<CourseLevel, number> = { beginner: 0, intermediate: 1,
   selector: 'app-course-catalog',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgClass, RouterLink, MatIconModule, TranslatePipe, CourseHeaderComponent, CourseCardComponent],
+  imports: [NgClass, RouterLink, MatIconModule, TranslatePipe, CourseHeaderComponent, CourseCardComponent, RatingComponent],
   template: `
     <main class="mt-16 min-h-screen overflow-x-clip bg-slate-50">
       <app-course-header
@@ -199,6 +200,7 @@ const LEVEL_ORDER: Record<CourseLevel, number> = { beginner: 0, intermediate: 1,
                                 } @else if (item.percent > 0) {
                                   · {{ '{percent}% complete' | t: { percent: item.percent } }}
                                 }
+                                <app-rating class="ml-1" [rating]="item.course.rating" />
                               </span>
                             </span>
                             <mat-icon class="shrink-0 text-slate-300" aria-hidden="true">chevron_right</mat-icon>

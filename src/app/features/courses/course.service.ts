@@ -21,6 +21,7 @@ import {
 import { httpsCallable } from 'firebase/functions';
 
 import { firebaseFunctions, firestore } from '../../core/services/firebase-config';
+import { toRating } from '../../shared/reviews/review.model';
 
 import {
   Course,
@@ -118,6 +119,8 @@ export class CourseService {
       review: this.toReview(data['review']),
       language: text(data['language']) === 'fr' ? 'fr' : text(data['language']) === 'en' ? 'en' : '',
       translations: this.toTranslations(data['translations']),
+      translationOf: text(data['translationOf']),
+      rating: toRating(data['rating']),
     };
   }
 
@@ -612,9 +615,10 @@ export class CourseService {
       .slice(0, 60);
     const newId = `${base || 'course'}-${Math.random().toString(36).slice(2, 6)}`;
 
-    // Everything but review history, publishing and timestamps.
+    // Everything but review history, publishing, timestamps, the stars, and
+    // the link to the other language: the copy is a course of its own.
     const rest: Record<string, unknown> = { ...data };
-    for (const key of ['review', 'publishedAt', 'createdAt', 'updatedAt', 'id']) {
+    for (const key of ['review', 'publishedAt', 'createdAt', 'updatedAt', 'id', 'rating', 'language', 'translationOf', 'translations']) {
       delete rest[key];
     }
     const copyRef = doc(this.courses(organizationId), newId);

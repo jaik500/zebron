@@ -3,7 +3,7 @@ id: ZEB-PLT-ERR-001
 title: "Zebron platform: Error catalogue"
 application: Platform
 type: Error catalogue
-version: 0.3
+version: 0.4
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -37,6 +37,10 @@ Rules: ZEB-GOV-STD-001 §11. Add platform errors here as they get IDs.
 | ZPLT-OFR-002 | Someone other than an owner or administrator tries to write a letter | Low |
 | ZPLT-OFR-003 | The application is not at Offer, or there is no letter yet | Low |
 | ZPLT-OFR-004 | An offer letter could not be loaded or saved | Medium |
+| ZPLT-REV-001 | Reviews could not be loaded | Low |
+| ZPLT-REV-002 | A review or private feedback could not be sent or deleted | Medium |
+| ZPLT-REV-003 | A report of a review could not be sent | Medium |
+| ZPLT-REV-004 | A reply or a decision on a review could not be saved | Low |
 
 ---
 
@@ -424,6 +428,134 @@ ZEB-PLT-UM-002 §15.
 
 ---
 
+## ZPLT-REV-001: Reviews could not be loaded
+
+| Field | Value |
+| --- | --- |
+| Application | Platform (Courses, reviews) |
+| Severity | Low |
+| Message shown | "The reviews could not be loaded (ZPLT-REV-001)." |
+| Where | Course page; Manage courses → Reviews and feedback; Admin → Reviews |
+| Since | 2026-12-23 (shared reviews phase 1) |
+
+**What the person sees:** the message in place of the reviews or under the form; what they typed stays.
+
+**What the person can do:**
+1. Try again.
+2. Reload the page.
+3. Check the connection.
+
+**Possible causes:**
+- Network failure, a missing Firestore index on `reviews` or `reviewPrivate`, or rules older than the site.
+
+**Diagnostic steps (support):**
+1. Browser console: "failed-precondition" means an index is missing or building; "permission-denied" means the rules are not deployed.
+
+**Resolution:**
+1. Deploy the indexes or rules, or `reviewAction` and `moderateReview` for the two lists.
+
+**Must never happen:** a review or note stored without its totals, or shown to people outside the organization it belongs to.
+
+**Related:** articles `course-reviews`, `dev-shared-reviews-design`; ZEB-PLT-ARC-006.
+
+---
+
+## ZPLT-REV-002: A review or private feedback could not be sent or deleted
+
+| Field | Value |
+| --- | --- |
+| Application | Platform (Courses, reviews) |
+| Severity | Medium |
+| Message shown | "Your review could not be sent. Check your connection and try again (ZPLT-REV-002)." or "Your review could not be deleted. Try again (ZPLT-REV-002)." |
+| Where | Course page and Course summary, the review form |
+| Since | 2026-12-23 (shared reviews phase 1) |
+
+**What the person sees:** the message in place of the reviews or under the form; what they typed stays.
+
+**What the person can do:**
+1. Try again.
+2. Reload the page.
+3. Check the connection.
+
+**Possible causes:**
+- Network failure, or `reviewAction` failed (save, delete). Refusals with a reason show their own words instead.
+
+**Diagnostic steps (support):**
+1. Cloud Logging for `reviewAction`.
+
+**Resolution:**
+1. Redeploy `reviewAction` if it is missing; otherwise fix the logged error.
+
+**Must never happen:** a review or note stored without its totals, or shown to people outside the organization it belongs to.
+
+**Related:** articles `course-reviews`, `dev-shared-reviews-design`; ZEB-PLT-ARC-006.
+
+---
+
+## ZPLT-REV-003: A report of a review could not be sent
+
+| Field | Value |
+| --- | --- |
+| Application | Platform (Courses, reviews) |
+| Severity | Medium |
+| Message shown | "Your report could not be sent. Try again (ZPLT-REV-003)." |
+| Where | Course page, Report under a review |
+| Since | 2026-12-23 (shared reviews phase 1) |
+
+**What the person sees:** the message in place of the reviews or under the form; what they typed stays.
+
+**What the person can do:**
+1. Try again.
+2. Reload the page.
+3. Check the connection.
+
+**Possible causes:**
+- Network failure, or `reviewAction` failed (report).
+
+**Diagnostic steps (support):**
+1. Cloud Logging for `reviewAction`.
+
+**Resolution:**
+1. Redeploy or fix `reviewAction`. If the report was about a young person, open the review on Admin → Reviews yourself.
+
+**Must never happen:** a review or note stored without its totals, or shown to people outside the organization it belongs to.
+
+**Related:** articles `course-reviews`, `dev-shared-reviews-design`; ZEB-PLT-ARC-006.
+
+---
+
+## ZPLT-REV-004: A reply or a decision on a review could not be saved
+
+| Field | Value |
+| --- | --- |
+| Application | Platform (Courses, reviews) |
+| Severity | Low |
+| Message shown | "The review could not be updated. Try again (ZPLT-REV-004)." or "The feedback could not be updated. Try again (ZPLT-REV-004)." |
+| Where | Manage courses → Reviews and feedback; Admin → Reviews |
+| Since | 2026-12-23 (shared reviews phase 1) |
+
+**What the person sees:** the message in place of the reviews or under the form; what they typed stays.
+
+**What the person can do:**
+1. Try again.
+2. Reload the page.
+3. Check the connection.
+
+**Possible causes:**
+- Network failure, or `reviewAction` (reply) or `moderateReview` failed.
+
+**Diagnostic steps (support):**
+1. Cloud Logging for `reviewAction` and `moderateReview`.
+
+**Resolution:**
+1. Redeploy the function if it is missing; otherwise fix the logged error.
+
+**Must never happen:** a review or note stored without its totals, or shown to people outside the organization it belongs to.
+
+**Related:** articles `course-reviews`, `dev-shared-reviews-design`; ZEB-PLT-ARC-006.
+
+---
+
 ## Revision history
 
 | Version | Date | Author | Change |
@@ -431,3 +563,4 @@ ZEB-PLT-UM-002 §15.
 | 0.1 | 2026-12-22 | Zebron platform team (written with Claude) | First draft: ZPLT-INS-001 |
 | 0.2 | 2026-12-22 | Zebron platform team (written with Claude) | ZPLT-EMP-001 to 006 (employee documents, onboarding, My employment) |
 | 0.3 | 2026-12-23 | Zebron platform team (written with Claude) | ZPLT-OFR-001 to 004 (offer letters) |
+| 0.4 | 2026-12-23 | Zebron platform team (written with Claude) | ZPLT-REV-001 to 004 (course reviews) |

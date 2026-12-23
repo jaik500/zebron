@@ -4,33 +4,35 @@ import { RouterLink } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 
-import { AuthService } from '../../../../core/services/auth.service';
 import { ConfirmationService } from '../../../../core/services/confirmation.service';
+import { TranslatePipe } from '../../../../core/i18n/translate.pipe';
 import { LoggerService } from '../../../../core/services/logger.service';
 import { PageTitleService } from '../../../../core/services/page-title.service';
 import { REVIEW_LIMITS, ReviewService, ReviewStatus, SiteReview } from '../../../home/reviews/review.service';
 
+import { CourseReviewAdminComponent } from './course-review-admin.component';
+
 type Filter = ReviewStatus | 'all';
 
 /**
- * Reviews of Zebron written for the home page (platform administrators).
- * Route: /admin/reviews
+ * Reviews (platform administrators). Route: /admin/reviews
  *
- * New and edited reviews wait here until approved. Approve to show a
+ * Courses: reviews held or reported, the latest ones, private feedback
+ * (course-review-admin.component.ts). Home page: reviews of Zebron; new and edited reviews wait here until approved. Approve to show a
  * review on the home page; reject with a note the author sees; delete
  * spam. Administrators cannot change a review's words or rating.
  */
 @Component({
   selector: 'app-review-admin',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, MatButtonModule, MatIconModule],
+  imports: [RouterLink, MatButtonModule, MatIconModule, TranslatePipe, CourseReviewAdminComponent],
   template: `
     <div class="min-h-screen bg-gray-50 pt-16">
       <header class="border-b border-black/10 bg-linear-to-r from-brand-dark via-brand to-brand text-white shadow-[0_2px_8px_rgba(3,45,66,0.18)]">
         <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:px-8 min-h-8 py-1">
           <div>
             <h1 class="sr-only">Reviews</h1>
-            <p class="truncate text-[13px] font-medium text-white">Reviews of Zebron for the home page. Only approved reviews are shown.</p>
+            <p class="truncate text-[13px] font-medium text-white">Course reviews held or reported, private feedback, and reviews of Zebron for the home page.</p>
           </div>
           <div class="flex gap-2">
             <a mat-stroked-button class="!border-white/40 !text-white" routerLink="/" fragment="home-reviews-title">
@@ -46,6 +48,23 @@ type Filter = ReviewStatus | 'all';
       </header>
 
       <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+        <div class="mb-5 flex gap-2" role="group" [attr.aria-label]="'Show' | t">
+          @for (item of areas; track item.key) {
+            <button
+              type="button"
+              class="h-10 rounded-full border px-5 text-sm"
+              [class]="area() === item.key ? 'border-[#007979] bg-[#007979] font-semibold text-white' : 'border-gray-300 bg-white text-gray-700'"
+              [attr.aria-pressed]="area() === item.key"
+              (click)="open(item.key)"
+            >
+              {{ item.label | t }}
+            </button>
+          }
+        </div>
+
+        @if (area() === 'courses') {
+          <app-course-review-admin />
+        } @else {
         <!-- Status cards filter the list -->
         <div class="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-4" role="group" aria-label="Filter reviews by status">
           @for (stat of stats(); track stat.key) {
@@ -145,18 +164,24 @@ type Filter = ReviewStatus | 'all';
             </li>
           }
         </ul>
+        }
       </main>
     </div>
   `,
 })
 export class ReviewAdminComponent {
   private readonly service = inject(ReviewService);
-  private readonly auth = inject(AuthService);
   private readonly logger = inject(LoggerService);
   private readonly confirmation = inject(ConfirmationService);
 
   protected readonly stars = [1, 2, 3, 4, 5];
   protected readonly noteLimit = REVIEW_LIMITS.note;
+
+  protected readonly areas = [
+    { key: 'courses' as const, label: 'Courses' },
+    { key: 'home' as const, label: 'Home page' },
+  ];
+  protected readonly area = signal<'courses' | 'home'>('courses');
 
   protected readonly reviews = signal<SiteReview[]>([]);
   protected readonly loading = signal(true);
@@ -184,7 +209,12 @@ export class ReviewAdminComponent {
 
   constructor() {
     inject(PageTitleService).setTitle('Reviews');
-    void this.load();
+  }
+
+  /** The home page's reviews are read the first time their tab opens. */
+  protected open(area: 'courses' | 'home'): void {
+    this.area.set(area);
+    if (area === 'home' && this.loading()) void this.load();
   }
 
   private async load(): Promise<void> {
@@ -206,13 +236,12 @@ export class ReviewAdminComponent {
   }
 
   protected async decide(review: SiteReview, status: ReviewStatus): Promise<void> {
-    const adminUid = this.auth.firebaseUser()?.uid;
-    if (!adminUid || this.busy()) return;
+    if (this.busy()) return;
     this.busy.set(true);
     this.error.set(null);
     try {
       const note = status === 'rejected' ? this.note() : '';
-      await this.service.decide(review.id, status, note, adminUid);
+      await this.service.decide(review.id, status, note);
       this.reviews.update((reviews) =>
         reviews.map((item) => (item.id === review.id ? { ...item, status, moderatorNote: note.trim() } : item)),
       );

@@ -452,7 +452,18 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
   reject (with a note) or delete them at **/admin/reviews**. Only approved
   reviews are public, shown in a carousel with the average rating. Edits go
   back for approval. Code: `features/home/reviews`,
-  `features/admin/pages/reviews`; data `siteReviews/{uid}`.
+  `features/admin/pages/reviews`; data `siteReviews/{uid}`, written only by
+  `reviewAction` and `moderateReview`.
+- **Course reviews and private feedback** (phase 1 of ZEB-PLT-ARC-006): stars,
+  tags and text from learners who did half the lessons; a private note to the
+  course team, without the name, from the first lesson; replies, reports,
+  held reviews. Published at once when the checks pass; averages from 3
+  reviews. Organization managers: Manage courses → Reviews and feedback;
+  platform admins: /admin/reviews. Code: `shared/reviews`,
+  `functions/src/reviews.ts` and `reviews-policy.ts`; data `reviews`,
+  `reviewStats`, `reviewPrivate`, `reviewReports`, and `rating` on the course
+  (scripts that replace a course must keep it). Later phases (Market,
+  services, applications) wait for the owner.
 - **Bot protection on public forms (free, no reCAPTCHA):** contact form and
   support tickets: honeypot field, forms sent within 3 s are quietly dropped,
   hourly limits per account or hashed network address (contact 5, guest
@@ -566,7 +577,7 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
 - One back arrow per screen: the global one (top bar on computers, bottom bar on phones and tablets), class `zb-global-back`, shown only in the installed app (`styles.scss` hides it unless `<html class="zb-installed">`, set in `index.html`, kept live by `AppInstallService`). Page-header back arrows (`zb-back-nav`) are retired and hidden everywhere; don't add new ones. In-page steps keep their own Back/Previous buttons.
 - Usage and costs by organization: `functions/src/usage-record.ts` (`recordUsage`) + `usage-meter.ts` (getUsageOverview, saveUsageSettings, daily measureStorageUsage); data `usageByOrganization/{org|zebron}_{YYYY-MM}`, `usageStorage/{key}`, `platformSettings/usage` (emailDailySharePerOrganization, applied to optional booking emails). Emails counted via `recordEmailUsage(..., organizationId, kind)`; AI via help assistant and ai-engine. Page `/admin/usage` (admin dashboard card, Control Center Overview tile). Article `usage-and-costs`.
 - Firestore list rules must be provable from the query's filters: keep them to tests like `request.auth.uid in resource.data.participantIds` (no `is list` type checks), or the whole query is refused. Community chat's `communityConversations` list rule was fixed this way (28 Nov 2026).
-- Firestore rules budget: besides 256 KiB of text, the *compiled* rules must stay under 256,000 bytes. A deploy over it fails with a misleading 409 "Release … cloud.firestore already exists"; `firebase deploy --only firestore:rules --debug` shows the real 400 "Total size of compiled executables" (260,202 bytes on 28 Nov 2026). Fixed by sharing `reactionCountsMatchTransition()` (was copied 3×), one `validBrandFile()`, compact post attachments, and lighter checks on two admin-only documents (help assistant text fields, home-look placement). Keep new rules compact; move heavy validation to Cloud Functions.
+- Firestore rules budget: besides 256 KiB of text, the *compiled* rules must stay under 256,000 bytes. A deploy over it fails with a misleading 409 "Release … cloud.firestore already exists"; `firebase deploy --only firestore:rules --debug` shows the real 400 "Total size of compiled executables" (260,202 bytes on 28 Nov 2026). Fixed by sharing `reactionCountsMatchTransition()` (was copied 3×), one `validBrandFile()`, compact post attachments, and lighter checks on two admin-only documents (help assistant text fields, home-look placement). Measured 23 December 2026 after the reviews change: 241,107 bytes compiled, 14,893 free, about 1.59 compiled bytes per byte of `firestore.deploy.rules`. Keep new rules compact; move heavy validation to Cloud Functions.
 - Text on phones: `src/styles/_mobile-type.scss` makes text larger below 768 px everywhere (text-xs 13 px, text-sm 15 px, body and form fields 16 px). Use `text-xs`/`text-sm`, not `text-[11px]`.
 - Page titles via `PageTitleService` (route data `header`, or
   `setTitle()`; set data-dependent titles in an `effect()`).

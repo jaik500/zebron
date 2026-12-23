@@ -5,7 +5,6 @@ import {
   average,
   collection,
   count,
-  deleteDoc,
   doc,
   getAggregateFromServer,
   getDoc,
@@ -13,20 +12,20 @@ import {
   limit,
   orderBy,
   query,
-  serverTimestamp,
-  setDoc,
-  updateDoc,
   where,
 } from 'firebase/firestore';
 
-import { firestore } from '../../../core/services/firebase-config';
+import { httpsCallable } from 'firebase/functions';
+
+import { firebaseFunctions, firestore } from '../../../core/services/firebase-config';
 
 /**
  * Reviews of Zebron shown on the home page (siteReviews/{uid}).
  *
  * One review per person (the document ID is their user ID). A review is
  * public only once a platform administrator approves it; every edit by
- * the author sends it back for approval (firestore.rules).
+ * the author sends it back for approval. Reads come from Firestore, writes
+ * go through reviewAction and moderateReview (functions/src/reviews.ts).
  */
 export type ReviewStatus = 'pending' | 'approved' | 'rejected';
 
@@ -61,7 +60,7 @@ export interface ReviewSummary {
   average: number | null;
 }
 
-/** Limits, kept in step with firestore.rules (siteReviews). */
+/** Limits, kept in step with functions/src/reviews-policy.ts (checkSiteReview). */
 export const REVIEW_LIMITS = { name: 60, about: 80, textMin: 20, textMax: 800, note: 300 } as const;
 
 const COLLECTION = 'siteReviews';
@@ -69,6 +68,8 @@ const COLLECTION = 'siteReviews';
 @Injectable({ providedIn: 'root' })
 export class ReviewService {
   private readonly reviews = collection(firestore, COLLECTION);
+  private readonly action = httpsCallable<Record<string, unknown>, unknown>(firebaseFunctions, 'reviewAction');
+  private readonly moderation = httpsCallable<Record<string, unknown>, unknown>(firebaseFunctions, 'moderateReview');
 
   // ------------------------------------------------------------------
   // Public
@@ -122,25 +123,12 @@ export class ReviewService {
   }
 
   /** Write or rewrite the person's review. It always waits for approval again. */
-  async save(uid: string, input: ReviewInput, existing: SiteReview | null): Promise<void> {
-    await setDoc(doc(this.reviews, uid), {
-      userId: uid,
-      displayName: input.displayName.trim().slice(0, REVIEW_LIMITS.name),
-      about: input.about.trim().slice(0, REVIEW_LIMITS.about),
-      rating: Math.min(5, Math.max(1, Math.round(input.rating))),
-      text: input.text.trim().slice(0, REVIEW_LIMITS.textMax),
-      status: 'pending',
-      moderatorNote: '',
-      reviewedAt: null,
-      reviewedBy: null,
-      // The rules keep the original date on edits.
-      createdAt: existing?.createdAt ?? serverTimestamp(),
-      updatedAt: serverTimestamp(),
-    });
+  async save(input: ReviewInput): Promise<void> {
+    await this.action({ action: 'siteSave', ...input });
   }
 
-  async deleteMine(uid: string): Promise<void> {
-    await deleteDoc(doc(this.reviews, uid));
+  async deleteMine(): Promise<void> {
+    await this.action({ action: 'siteDelete' });
   }
 
   // ------------------------------------------------------------------
@@ -153,18 +141,12 @@ export class ReviewService {
   }
 
   /** Approve, reject (with a note for the author) or move back to pending. */
-  async decide(id: string, status: ReviewStatus, note: string, adminUid: string): Promise<void> {
-    await updateDoc(doc(this.reviews, id), {
-      status,
-      moderatorNote: note.trim().slice(0, REVIEW_LIMITS.note),
-      reviewedAt: serverTimestamp(),
-      reviewedBy: adminUid,
-      updatedAt: serverTimestamp(),
-    });
+  async decide(id: string, status: ReviewStatus, note: string): Promise<void> {
+    await this.moderation({ action: 'siteDecide', id, status, note });
   }
 
   async remove(id: string): Promise<void> {
-    await deleteDoc(doc(this.reviews, id));
+    await this.moderation({ action: 'siteDelete', id });
   }
 }
 

@@ -107,6 +107,8 @@ export async function runCourseSeed({ course, modules, script }) {
     publishedAt: kept.publishedAt ?? null,
     finalExam: kept.finalExam ?? null,
     review: kept.review ?? null,
+    // The stars of the learners' reviews (functions/src/reviews.ts).
+    ...(kept.rating ? { rating: kept.rating } : {}),
     createdAt: kept.createdAt ?? FieldValue.serverTimestamp(),
     updatedAt: FieldValue.serverTimestamp(),
   };

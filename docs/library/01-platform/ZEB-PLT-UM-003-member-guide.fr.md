@@ -3,13 +3,13 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.66
+version: 1.67
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-22
 created: 2026-12-05
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-23
 next_review: 2027-06-06
 classification: Public
 language: fr
@@ -339,6 +339,16 @@ pays**. Cherchez avec des mots, touchez une catégorie, et utilisez
   organisation sont dans **Assigné à vous**.
 - Surlignez, prenez des notes et ajoutez des signets dans les leçons ; révisez
   avec les cartes mémoire depuis la page du cours.
+- **Avis.** Les cartes des cours montrent les étoiles données par les apprenants
+  (à partir de 3 avis). Quand vous avez fait la moitié des leçons, appuyez sur
+  **Donner votre avis** sur la page du cours ou son résumé : des étoiles, trois
+  mots au maximum, un texte facultatif que tout le monde peut lire (avec votre
+  prénom et la première lettre de votre nom) et une note privée facultative à
+  l’équipe du cours. Avant cela, **Envoyer un retour privé** écrit à l’équipe
+  sans votre nom. **Modifier votre avis** et **Supprimer mon avis** restent
+  toujours possibles ; **Signaler** prévient Zebron d’un avis contraire aux
+  règles. Zebron lit certains avis avant leur publication, jamais à cause d’une
+  mauvaise note.
 - Certains programmes (par exemple **Vente et Développement commercial**)
   existent en anglais et en français. Ils suivent la langue de la plateforme
   (menu pays et langue) : Cours et le Centre de tests affichent la version
@@ -773,3 +783,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.64 | 2026-12-22 | Équipe plateforme Zebron (rédigé avec Claude) | Les programmes bilingues suivent la langue de la plateforme dans Cours et le Centre de tests ; Lire en français / Read in English change la langue d’un cours |
 | 1.65 | 2026-12-22 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : Mon emploi (contrat et liste d’intégration pour les employés). Approbation du propriétaire nécessaire |
 | 1.66 | 2026-12-22 | Équipe plateforme Zebron (rédigé avec Claude) | §3 : questions de vocabulaire et glossaires des cours (programme Service client). Approbation du propriétaire nécessaire |
+| 1.67 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : avis sur les cours et retours privés. Approbation du propriétaire nécessaire |

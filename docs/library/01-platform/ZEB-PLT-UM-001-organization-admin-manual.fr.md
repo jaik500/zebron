@@ -3,13 +3,13 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.11
+version: 1.12
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-22
 created: 2026-12-05
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-23
 next_review: 2027-06-06
 classification: Public
 language: fr
@@ -440,6 +440,19 @@ Les apprenants le voient dans **Assigné à vous**. Suivez la progression dans
 **Administration de l’apprentissage → Progrès de l’équipe** (onglets
 **Assignations** et **Personnes**, **Télécharger le CSV**).
 
+**Avis et retours** (gestionnaires et au-dessus)
+
+- **Gérer les cours → Avis et retours** liste ce que les apprenants disent de
+  vos propres cours ; seuls vos membres voient ces avis. Filtrez par **1 ou 2
+  étoiles**, **Sans réponse** ou **Retours privés**.
+- **Répondre** publie une réponse au nom de votre organisation ; l’apprenant
+  reçoit une notification dans l’application.
+- Les retours privés ne portent pas de nom. **Marquer comme traité** une fois
+  terminé.
+- **Masquer** demande un motif, que l’auteur voit. Une mauvaise note n’est pas un
+  motif : répondez plutôt. Vous ne pouvez changer ni les mots ni les étoiles, et
+  seul Zebron publie un avis qu’il retient ou qu’il a masqué.
+
 **Proposer les cours et certifications Zebron** (administrateurs et
 propriétaires)
 
@@ -592,3 +605,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.9 | 2026-12-22 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : documents des employés (paie et identité réservés aux propriétaires et administrateurs), listes d’intégration et modèle, Mon emploi, suppression automatique après 5 ans. Approbation du propriétaire nécessaire |
 | 1.10 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : lettres d’offre (rédigées par les propriétaires et administrateurs, envoyées par vous, Marquer comme envoyée, reprises par Créer l’employé). Approbation du propriétaire nécessaire |
 | 1.11 | 2026-12-23 | Zebron platform team (written with Claude) | Carte Employés sur le tableau de bord partenaire. Approbation du propriétaire nécessaire |
+| 1.12 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §12 : avis et retours sur les cours de l’organisation. Approbation du propriétaire nécessaire |

@@ -3,13 +3,13 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.29
+version: 1.30
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-22
 created: 2026-12-05
-last_reviewed: 2026-12-22
+last_reviewed: 2026-12-23
 next_review: 2027-06-06
 classification: Internal
 language: en
@@ -55,7 +55,7 @@ change is recorded in the audit trail.
 3. **Admin → Partner Requests** and new **Organization Applications**
    (ZEB-OPS-SOP-001).
 4. **Contact Mailbox** (§7).
-5. **Reviews** waiting for the home page (§10), community reports (§11),
+5. **Reviews** held, reported or waiting for the home page (§10), community reports (§11),
    resource problem reports (§12), reported services (§11).
 
 **Every week**
@@ -299,9 +299,19 @@ pages have none until you press **Rebuild company pages** at the bottom of
 company page only when it has an organization (found by its business
 number in the job form).
 
-## 10. Home page reviews
+## 10. Reviews
 
-**Reviews** card, or `/admin/reviews`. **Approve** puts a review on the home
+**Reviews** card, or `/admin/reviews`: **Courses** and **Home page**.
+
+**Courses.** Reviews appear at once when the automatic checks pass; you read
+what is **held or reported**. **Publish** (or **Keep published**) shows it and
+closes the reports; **Publish without contact details** removes only those;
+**Do not publish** and **Hide** need a reason the author sees; **Reply** answers
+for Zebron on Zebron's courses; **Count again** repairs a course's stars. The
+last tab holds private feedback on Zebron's courses, without names. A low rating
+is never a reason to hide a review. Take reports about a young person first.
+
+**Home page.** **Approve** puts a review on the home
 page; **Reject** asks for a note the author sees (**Unpublish** for an approved
 one); **Delete** removes spam for good. You can't change a review's words:
 reject with a note instead. Approve genuine reviews, positive or critical;
@@ -696,3 +706,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.27 | 2026-12-23 | Zebron platform team (written with Claude) | §15 Management dashboard: period and country dropdowns, custom dates, Compare periods, records behind a number. Owner approval needed |
 | 1.28 | 2026-12-23 | Zebron platform team (written with Claude) | Employees shortcuts: Admin → Jobs & employees, and on each organization. Owner approval needed |
 | 1.29 | 2026-12-23 | Zebron platform team (written with Claude) | Organizations page on phones: ⋮ menu for Create organization and View; Appearance moved into View/Edit. Owner approval needed |
+| 1.30 | 2026-12-23 | Zebron platform team (written with Claude) | §10: course reviews (queue, reports, replies, private feedback); Delete user removes the person's reviews. Owner approval needed |
