@@ -31,7 +31,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-ARC-006 | Shared reviews and feedback (design) | 0.1 | Draft (for the owner's decisions; nothing built) | Internal | en | — | `01-platform/ZEB-PLT-ARC-006-shared-reviews-and-feedback.md` |
 | ZEB-PLT-SOP-001 | Software Release and Deployment SOP | 1.1 | Approved | Internal | en | 2027-06-05 | `01-platform/ZEB-PLT-SOP-001-release-and-deployment.md` |
 | ZEB-PLT-UM-001 | Organization owner and administrator manual | 1.11 | Approved (1.6 to 1.11 awaiting approval) | Public | en, fr | 2027-06-06 | `01-platform/ZEB-PLT-UM-001-organization-admin-manual.md`, `.fr.md` |
-| ZEB-PLT-UM-002 | Platform administrator manual | 1.28 | Approved (1.16 to 1.28 awaiting approval) | Internal | en | 2027-06-06 | `01-platform/ZEB-PLT-UM-002-platform-admin-manual.md` |
+| ZEB-PLT-UM-002 | Platform administrator manual | 1.29 | Approved (1.16 to 1.29 awaiting approval) | Internal | en | 2027-06-06 | `01-platform/ZEB-PLT-UM-002-platform-admin-manual.md` |
 | ZEB-PLT-UM-003 | Member guide | 1.66 | Approved (1.61 to 1.66 awaiting approval) | Public | en, fr | 2027-06-06 | `01-platform/ZEB-PLT-UM-003-member-guide.md`, `.fr.md` |
 | ZEB-PLT-STR-001 | Cameroon business software platform: strategy and roadmap | — | Existing, not yet in the standard format | Internal | en | — | `docs/CAMEROON-PLATFORM-PLAN.md` |
 | ZEB-PLT-ENV-001 | Environments (development, staging, production) | — | Existing, not yet in the standard format | Internal | en | — | `docs/ENVIRONMENTS.md` |
@@ -137,6 +137,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-087 | 2026-12-23: Customer Service program with videos | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-087-2026-12-23.md` |
 | ZEB-PLT-RN-088 | 2026-12-23: employee documents and onboarding, dashboard engine | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-088-2026-12-23.md` |
 | ZEB-PLT-RN-089 | 2026-12-23: offer letters, dashboard periods and records | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-089-2026-12-23.md` |
+| ZEB-PLT-RN-090 | 2026-12-23: Employees shortcuts | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-090-2026-12-23.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
