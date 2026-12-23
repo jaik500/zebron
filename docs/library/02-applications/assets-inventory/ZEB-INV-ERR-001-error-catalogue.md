@@ -3,7 +3,7 @@ id: ZEB-INV-ERR-001
 title: "Zebron Assets & Inventory: Error catalogue"
 application: Zebron Assets & Inventory
 type: Error catalogue
-version: 0.1
+version: 0.2
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -19,8 +19,9 @@ language: en
 
 Every message of Assets & Inventory ends with its error ID, for example
 "(ZINV-TAG-002)". Messages are in English or French, depending on the
-person's language; the ID is the same. All messages apply from phase 1
-(December 2026).
+person's language; the ID is the same. The `STK`, `CNT` and `RFD` messages come
+with phase 2 (stock, on staging only since 23 December 2026); all others apply
+from phase 1.
 
 Escalate to a developer when an entry's "Must never happen" did happen, or when
 the steps here do not help. Send the error ID, the time, the organization, the
@@ -54,6 +55,29 @@ tag of the item, the device and browser, and a screenshot.
 | ZINV-ACC-002 | The item belongs to a person | Low |
 | ZINV-ACC-003 | The role does not allow this | Low |
 | ZINV-ACC-004 | Not set up yet | Low |
+| ZINV-STK-001 | Not stocked at this location | Low |
+| ZINV-STK-002 | Transfer already received or cancelled | Low |
+| ZINV-STK-003 | More taken away than there is | Medium |
+| ZINV-STK-004 | Something is missing or wrong in a stock form | Low |
+| ZINV-STK-005 | Not enough left in the batch | Low |
+| ZINV-STK-006 | Too many batches | Low |
+| ZINV-STK-007 | The unit cannot change | Low |
+| ZINV-STK-008 | Two products for one item | Medium |
+| ZINV-STK-009 | Another unit | Low |
+| ZINV-STK-010 | Maximum under the minimum | Low |
+| ZINV-STK-011 | Transfer to the same place | Low |
+| ZINV-STK-012 | Not linked to the catalogue | Low |
+| ZINV-STK-013 | More received than sent | Low |
+| ZINV-STK-014 | Batches hold more than the stock | Low |
+| ZINV-STK-015 | Totals asked again too soon | Low |
+| ZINV-CNT-001 | The count is closed | Medium |
+| ZINV-CNT-002 | Answers still on the phone | Medium |
+| ZINV-CNT-003 | Nothing chosen to count | Low |
+| ZINV-CNT-004 | Nothing counted yet | Low |
+| ZINV-RFD-001 | More refunded than sold | Medium |
+| ZINV-RFD-002 | The refund is not complete | Low |
+| ZINV-RFD-003 | Zebron POS is not switched on | Low |
+| ZINV-RFD-004 | The sale is not on the server yet | Medium |
 
 ---
 
@@ -451,6 +475,57 @@ tag of the item, the device and browser, and a screenshot.
 
 **Diagnostic steps (support):** `tenants/{org}/settings/inventory` does not exist yet.
 
+## ZINV-STK: stock and transfers
+
+Data: `tenants/{org}/stores/{store}/products` (the running number) and
+`stockMovements` (the ledger), `tenants/{org}/transfers`. **Must never happen**
+for all of them: a stock number that differs from the sum of its movements since
+the last count. If it does, escalate with the item and the location; do not
+correct it first.
+
+| Error ID | Message shown | Cause | What the person can do | Diagnostic (support) |
+| --- | --- | --- | --- | --- |
+| ZINV-STK-001 | "… is not stocked at this location." | Taking away or transferring an item the place never had | Choose the right place, or receive it there first | `stocked` on the item lists its places |
+| ZINV-STK-002 | "This transfer was already received or cancelled. Reload the page." | Two people, or an old page | Reload | `status`, `receivedByName` on the transfer |
+| ZINV-STK-003 | "…: only … in stock here. Count it or correct the quantity first." | More taken away than recorded | Check the place; look for a delivery nobody recorded | The item's **What happened at …** |
+| ZINV-STK-004 | "…: enter a whole quantity above zero.", "Choose the reason of the adjustment.", "The same item is on two lines…" and similar | A field is empty or wrong | Follow the message | None |
+| ZINV-STK-005 | "…: only … left in batch …" | The write-off names a batch with less | Choose another batch, or **The first to expire** | Quantities per batch are worked out, not observed |
+| ZINV-STK-006 | "… already has 30 batches with stock here…" | Old batches never written off | Count the item, or write off old batches | `batches` on the product |
+| ZINV-STK-007 | "The unit cannot change once the item has stock at a location. Add a new item instead." | Unit and kilogram mixed up | New item with the right unit; set the old one to not used | None |
+| ZINV-STK-008 | "… already has a product at this location." | Two POS products of one store linked to one item | Link the second to another item, or add it as new | Often a duplicate product in the POS |
+| ZINV-STK-009 | "… is counted in another unit. Link it to another item." | Product by the kg, item by the unit, or the reverse | Choose or add an item with the same unit | None |
+| ZINV-STK-010 | "The maximum must be above the minimum." | Levels reversed | Correct them | None |
+| ZINV-STK-011 | "Choose two different locations." | Same place twice | Choose the other place | None |
+| ZINV-STK-012 | "… is not linked to the catalogue yet. Open Stock → Link POS products first." | A POS product was never linked | A manager links it | `itemId` missing on the product |
+| ZINV-STK-013 | "…: … were sent. Record the extra ones as received stock." | More arrived than was sent | Receive the quantity sent, then **Receive stock** for the rest | None |
+| ZINV-STK-014 | "…: the batches hold more than the … in stock." | Batches corrected above the stock | Lower the batches, or correct the stock first | No screen uses this yet |
+| ZINV-STK-015 | "These figures were made less than a minute ago." | **Work out the totals again** pressed twice | Wait a minute | None |
+
+## ZINV-CNT: counts
+
+Data: `tenants/{org}/counts/{id}`, answers in `pages`, result in
+`results/latest`. **Must never happen:** an approved count that changed an item
+nobody counted, or the same count applied twice.
+
+| Error ID | Message shown | Cause | What the person can do | Diagnostic (support) |
+| --- | --- | --- | --- | --- |
+| ZINV-CNT-001 | "This count is closed. Reload the page." | A manager finished, approved or cancelled it | Ask the manager. **Go on counting** opens a finished count again until it is approved | `status` of the count |
+| ZINV-CNT-002 | "Some counted lines are still on this phone. Connect to the internet and try again." | The phone is offline or still sending | Connect, wait for **Everything is saved and sent.** | **Never tell them to sign out or clear the browser:** the answers would be lost |
+| ZINV-CNT-003 | "Choose what to count." | No category chosen | Choose one, or **All stock** | None |
+| ZINV-CNT-004 | "Nothing was counted yet." | **Finish counting** on an empty count | Count, or cancel it | None |
+
+## ZINV-RFD: refunds at the till
+
+Data: `tenants/{org}/stores/{store}/refunds`; the sale is never changed. Shown
+by Zebron POS. **Must never happen:** more refunded than was sold on a receipt.
+
+| Error ID | Message shown | Cause | What the person can do | Diagnostic (support) |
+| --- | --- | --- | --- | --- |
+| ZINV-RFD-001 | "…: only … can still be refunded on this receipt." | Part was refunded before | Refund the rest only | `refunds` with the same `saleId` |
+| ZINV-RFD-002 | "Choose what the customer brings back.", "Choose how the money is given back.", "Write why the goods come back." or "This line is not on the receipt." | A field is empty | Follow the message | None |
+| ZINV-RFD-003 | "Zebron POS is not switched on for this organization." | The POS was switched off | The owner requests it | Entitlement `pos` |
+| ZINV-RFD-004 | "This sale has not reached the server yet. Connect the till that made it, then try again." | Sold on a till that is still offline | Bring that till online | **Unsent sales** on that till |
+
 ---
 
 ## Related documents
@@ -464,3 +539,4 @@ tag of the item, the device and browser, and a screenshot.
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-23 | Zebron platform team (drafted with Claude) | First draft, with phase 1 |
+| 0.2 | 2026-12-23 | Zebron platform team (drafted with Claude) | Phase 2: `ZINV-STK`, `ZINV-CNT` and `ZINV-RFD` (on staging only) |

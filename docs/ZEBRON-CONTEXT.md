@@ -4,7 +4,7 @@ Give this file to an AI assistant (or a new developer) at the start of any
 work on Zebron. It explains what Zebron is, how it is built, where things
 live, the rules every change follows, and how we work together.
 
-- **Last updated:** 23 December 2026 (guide edition 400)
+- **Last updated:** 23 December 2026 (guide edition 411)
 - **Also in the Knowledge Center** as "Zebron platform overview for the team" (support and developers), and introduced on the Internal Blog in "How Zebron works: one page for the whole team" (`scripts/seed-blog-zebron-context.mjs`).
 - **Keep it current:** when a change makes anything here wrong (a new
   application, folder, collection, function, rule or way of working), update
@@ -729,7 +729,7 @@ Community into a country-first professional network (profiles, communities,
 company pages), then a freelance services marketplace, reviews, payments and
 products: `docs/PROFESSIONAL-NETWORK-PLAN.md`.
 **Zebron Assets & Inventory** (phase 1 on zebron.org since 23 Dec 2026,
-switched on per organization by Zebron; phases 1b, 2 to 4 not released), one paid application: light asset management
+switched on per organization by Zebron; phase 2 on staging only; phases 1b, 3 and 4 not built), one paid application: light asset management
 with a configuration database (equipment, software, licences, services,
 networks and contracts as CIs, typed relationships, dependency map and
 impact), QR and Code 128 tags with scanning, support tickets linked to CIs,
@@ -737,7 +737,7 @@ a stock ledger shared with POS in the business data home (`tenants/{orgId}`
 in `zebron-pos`), counts on phones, requests, approval rules and purchase
 orders; phases 1, 1b, 2 to 4, and a possible service desk (phase 5):
 `docs/library/02-applications/assets-inventory/ZEB-INV-ARC-001-assets-and-inventory.md`
-(version 0.4; document area `INV`, error IDs `ZINV-…`). Order decided by the owner on
+(version 0.7; document area `INV`, error IDs `ZINV-…`). Order decided by the owner on
 23 December 2026: phase 1, then 2, then 1b, before employee payments.
 Phase 1 in the code: application `assets-inventory`; pages
 `src/app/features/inventory/` (`/partner/org/{org}/inventory`, and `/t/{org}/{tag}`
@@ -750,8 +750,17 @@ and indexes are in the **zebron-pos repository**. The flag `inventory` on the
 tenant is copied from the entitlement by `syncInventoryTenantOnEntitlementWrite`.
 Condition photos: `organizations/{org}/inventory/…` (storage.rules). Deleting an
 organization's POS data keeps its inventory. Not done: deleting the inventory data
-of an organization that leaves; the POS store chooser also lists offices and
-warehouses.
+of an organization that leaves (list of collections in ZEB-INV-ARC-001, 15.5).
+Phase 2 in the code (staging only since 23 Dec 2026): stock, transfers and counts in
+`src/app/features/inventory/stock/` and `functions/src/inventory/` (`stock-core`,
+`inventory-stock`, `inventory-counts`, `inventory-daily`; scheduled
+`refreshInventorySummaries`). One ledger with POS: `stores/{s}/products.stock` and
+`stockMovements`; the till writes sales, `inventoryAction` everything else (also till
+refunds, `stores/{s}/refunds`). Collections added: `transfers`, `counts`, `summaries`,
+`signals`. Counts work offline on phones (IndexedDB, erased at sign-out). Release
+order for production: `zebron-pos` rules and indexes, functions, platform web, POS
+website. Open: deleting an organization's POS data also deletes the stock that
+inventory uses.
 
 From the security and quality review of 21 November 2026. Fixed that day:
 the membership ID check (cross-organization access), the Coding Lab sandbox,

@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.5
+version: 1.6
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -634,8 +634,22 @@ account.
    keep the file and escalate as urgent.
 3. No, never. The note explains the difference.
 
+**Refunds and stock corrections (staging only)**
+
+*Demonstrate:* as manager, **⋮ → Journal → Refund…** on a cash sale: one piece,
+**Can be sold again**, a reason. Then **Products → Adjust stock**, reason
+**Found**. Then **Close the day**: the cash refund is in the expected cash.
+
+*Exercise:* sell two pieces, refund one as damaged, and try to refund two more.
+Note the error ID (ZINV-RFD-001).
+
+*Check:* 1. Does a refund change the sale? No, it is a record of its own. 2. Does
+Zebron send the MoMo money back? No, the manager does; the till records the
+reference. 3. Can a refund be made offline? No; selling can.
+
 **Read more:** POS manual §4 to §14. Articles: "Zebron POS: the till for your
-shop", "Zebron POS: closing the day (cash count and Z report)".
+shop", "Zebron POS: closing the day (cash count and Z report)", "Zebron POS:
+refunds, and correcting stock at the till".
 
 ---
 
@@ -786,8 +800,8 @@ outcomes and speed", "How Zebron counts visits (privacy)".
 get it back.
 
 > **On zebron.org** for organizations Zebron switches it on for. Do not promise
-> counting stock, purchase orders or the map of dependencies: not released.
-> Practise on staging.
+> stock and counts (second part below, **staging only**), purchase orders or the
+> map of dependencies (not built). Practise on staging.
 
 **Demonstrate** (Douala Supermarket → **Assets and inventory**)
 
@@ -827,6 +841,56 @@ get it back.
 4. No. **Replace damaged tag** prints the same number.
 5. They scanned the tag of another organization. Nothing about it is shown.
 
+### Second part: stock, transfers and counts (staging only)
+
+**Goal:** follow goods from delivery to the till to the count. One process, start
+to finish, about 45 minutes. You need a manager, a staff member and the test till.
+
+**Demonstrate** (Douala Supermarket, a shop and a warehouse)
+
+1. **Stock** → three dots → **Link POS products**: **Same barcode**, **Same name:
+   check it**, **Add as a new item**. Quantities do not change.
+2. **Receive stock** at the warehouse, then **Send to another location**, then
+   **Transfers → Receive** at the shop with one piece missing.
+3. Sell two at the test till, refund one. Open the item: **What happened at …**
+   shows every step.
+4. **Counts → New count**, one category. On a phone, open it, switch on airplane
+   mode, count, close the browser, open it again, and go back online. Sell one
+   counted item meanwhile.
+5. As manager: **Work it out again**, the differences, **Approve and correct the
+   stock**. The sale made during the count is not a difference.
+6. **Equipment, by scanning tags**: seen, missing, belongs elsewhere.
+7. **Give it a code** and **Print its code** for goods without a barcode.
+
+**Exercise (staging)**
+
+1. Receive 10 of one product at the warehouse, send 6, receive 6, sell 2, refund
+   1. Write down what should be on the shelf before you look: 5.
+2. Count it as 4 and approve. Find the correction on the item's page.
+3. Try to take away more than there is. Note the error ID (ZINV-STK-003).
+
+**Check**
+
+1. Must the shop close to count?
+2. The phone says 12 answers are only on this phone. The person wants to sign
+   out. What do you say?
+3. Who can approve? Who can count?
+4. Why must every till be online before approving?
+5. The stock of rice is below zero. Is Zebron wrong?
+
+**Answers**
+
+1. No. Each item is compared with what should have been there when it was counted.
+2. **Stop: do not sign out.** Connect to the internet and wait for **Everything is
+   saved and sent.** Otherwise the answers are lost.
+3. Managers and above approve; staff and above count.
+4. Sales that arrive after the approval are not in the correction.
+5. Probably not. More was sold than recorded: look for a delivery nobody entered.
+
+Articles for customers: "Training: count stock with your phone (staff)", "Training:
+run your stock (managers)", "Training: goods from delivery to the till to the
+count".
+
 **Read more:** [the manual](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.md),
 [error catalogue](../../02-applications/assets-inventory/ZEB-INV-ERR-001-error-catalogue.md).
 Articles: "Assets and inventory: your equipment in one register", "QR tags and
@@ -845,3 +909,4 @@ scanning for equipment", "Giving equipment to people and getting it back".
 | 1.3 | 2026-12-23 | Zebron platform team (written with Claude) | Module 6: course reviews (staging only) |
 | 1.4 | 2026-12-23 | Zebron platform team (written with Claude) | Module 15: maintenance mode and the switches close pages to visitors |
 | 1.5 | 2026-12-23 | Zebron platform team (written with Claude) | Module 17: Assets & Inventory is on zebron.org. Owner approval needed |
+| 1.6 | 2026-12-23 | Zebron platform team (written with Claude) | Module 17, second part (stock, transfers, counts) and refunds in Module 13: staging only. Owner approval needed |

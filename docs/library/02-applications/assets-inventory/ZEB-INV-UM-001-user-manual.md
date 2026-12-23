@@ -3,7 +3,7 @@ id: ZEB-INV-UM-001
 title: "Zebron Assets & Inventory: User manual"
 application: Zebron Assets & Inventory
 type: User manual
-version: 0.2
+version: 0.3
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -30,8 +30,9 @@ People in an organization that uses Zebron Assets & Inventory:
 
 The French version is `ZEB-INV-UM-001-user-manual.fr.md`.
 
-> Counting stock, purchase orders, a map of dependencies and automatic
-> reminders are not part of the application yet.
+> Purchase orders, a map of dependencies and automatic reminders are not part
+> of the application yet. **Stock, transfers and counts (chapters 8 to 10) are
+> being tested and are not on zebron.org yet.**
 
 ## 2. Before you start
 
@@ -45,7 +46,11 @@ The French version is `ZEB-INV-UM-001-user-manual.fr.md`.
 - The people you give equipment to are on the organization's **Employees**
   page.
 
-You need an internet connection.
+You need an internet connection. Only a count that is already open on your
+phone goes on without one (chapter 10).
+
+On a phone: the magnifying glass at the top opens the search, and the three
+dots at the far right hold the other pages and actions.
 
 ## 3. The register (Assets)
 
@@ -204,7 +209,110 @@ If a link makes a loop, Zebron warns you. **Add anyway** only if it is true.
 | **Tags and labels** | The first letters of your tags, the currency, the usual paper and what a label shows |
 | **Teams and projects** | Lists you can give equipment to |
 
-## 8. Questions people ask
+## 8. Stock
+
+> Being tested; not on zebron.org yet.
+
+**Stock** shows how many you have of each item at each location. Staff see it;
+managers and above change it, and see costs and values. Sales in Zebron POS
+lower the stock by themselves.
+
+### Link the products of Zebron POS (once)
+
+1. **Stock** → three dots → **Link POS products**, and choose the store.
+2. Check each line. Zebron proposes an item with the **Same barcode** or the
+   **Same name: check it**. Otherwise choose **Add as a new item**.
+3. Press **Link … products**. Quantities and prices do not change.
+
+From then on, change the name, barcode and unit in **Stock**. The selling price
+stays in Zebron POS, under **Products**, for each store.
+
+### Add an item
+
+Three dots → **New stock item**. Choose **Counted by** (the unit or the
+kilogram); you cannot change it once the item has stock. Add the barcode, a
+category, how you buy it (for example a carton of 24), the usual cost, and tick
+**Has an expiry date** if it has one.
+
+**No barcode on the goods?** Open the item, three dots → **Give it a code**,
+then **Print its code**. The tills and the counts can scan it.
+
+### Record what happens
+
+Three dots, then choose:
+
+| Choose | For |
+| --- | --- |
+| **Receive stock** | A delivery, with the supplier, the cost, and the batch and expiry date if there is one |
+| **Goods brought back** | Goods returned without a till receipt |
+| **Damaged or expired** | Goods you throw away |
+| **Correct the stock** | The number was wrong, lost or stolen, found, used by us, sent back to the supplier |
+
+Scan the items or type their names, enter the quantities (check **Counted
+in**: units or cartons), and save. An unfinished list stays on your device.
+Records are never changed or deleted: correct a mistake with a new record.
+Everything is listed on the item's page, under **What happened at …**.
+
+### Low stock, batches and expiry
+
+- On the item's page, set a **Minimum** for each location. At the minimum or
+  under it, the item shows **Low**.
+- Batches are worked out as if the first to expire is sold first, because the
+  till does not ask which batch was sold. Check the shelf.
+- **Expires within 30 days** and **Low or none left** at the top of the page
+  open the lists. These totals are made each morning; **Work out the totals
+  again** refreshes them. The list itself is always live.
+- **Below zero** means more was sold than recorded. The till never refuses a
+  sale; usually a delivery was not recorded.
+
+## 9. Transfers between locations
+
+> Being tested; not on zebron.org yet.
+
+1. **Stock** → three dots → **Send to another location**. Choose both places
+   and the items, and save. The stock leaves the first place at once, and the
+   transfer gets a number: **On the way**.
+2. When the goods arrive, a manager opens **Transfers**, presses **Receive**
+   and enters what arrived. If something is missing, write the smaller
+   quantity: the transfer shows **Received, some missing**.
+3. **Cancel the transfer** puts the goods back into the first place's stock.
+   Only possible until it is received.
+
+## 10. Counts
+
+> Being tested; not on zebron.org yet.
+
+The shop can stay open. For each item, Zebron compares your count with what
+should have been there at the moment you counted it.
+
+**Start (manager).** **Counts** → three dots → **New count**. Choose the
+location and **All stock**, **Part of the stock** (one category) or
+**Equipment, by scanning tags**. You can hide the expected quantity from the
+people counting.
+
+**Count (staff and above).**
+
+1. Open the count once with a connection. Then it also works without one.
+2. Scan with the camera or a scanner, or type the name, and enter the quantity;
+   0 if there is none. **Each scan counts one** adds a piece with each scan.
+3. The same item in a second place: **Add to it**. A wrong number: **Replace**.
+4. The page says how many answers are only on this phone. They are sent when it
+   is online, also after closing the browser.
+5. **Finish counting** when everything is sent.
+
+> Do not sign out, clear the browser or use a private window while answers are
+> still on the phone: they would be lost.
+
+**Approve (manager).** Make sure every till that sold without a connection is
+online again, and press **Work it out again**. Look at the differences, untick
+what you do not trust, and press **Approve and correct the stock**, or **Count
+those without a tick again**. Items nobody counted keep their stock.
+
+**Equipment.** The result lists what was **Seen**, **Missing**, **Belongs
+elsewhere** and **Unknown tags**. **Close the verification** records it. Nothing
+is moved or marked lost by itself.
+
+## 11. Questions people ask
 
 **The barcode does not scan.** Print at 100%, on white labels, and clean the
 printer. The QR code is easier to read, also when it is a little damaged.
@@ -225,13 +333,13 @@ lost: its history stays. You can edit a mistake.
 **Why can I not see who has a laptop?** People with the Staff role do not see
 it. Ask a manager.
 
-## 9. Getting help
+## 12. Getting help
 
 Messages end with an ID, for example (ZINV-TAG-002). Give it, the tag of the
 item and a screenshot to Zebron support: **Support** in the menu, or **Ask for
 help**.
 
-## 10. Related documents
+## 13. Related documents
 
 - ZEB-PLT-UM-001 Organization administrator manual (Employees, Contract & Billing)
 - ZEB-POS-UM-001 Zebron POS manual
@@ -242,3 +350,4 @@ help**.
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-23 | Zebron platform team (drafted with Claude) | First draft, for phase 1 |
 | 0.2 | 2026-12-23 | Zebron platform team (drafted with Claude) | Receipt paper 80 mm (Epson TM-T20IV) |
+| 0.3 | 2026-12-23 | Zebron platform team (drafted with Claude) | Chapters 8 to 10: stock, transfers and counts (phase 2, on the test site only) |

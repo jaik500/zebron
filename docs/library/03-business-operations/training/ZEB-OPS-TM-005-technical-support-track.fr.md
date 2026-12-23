@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Formation des employés Zebron : Parcours assistance technique"
 application: Business operations
 type: Training workbook
-version: 1.4
+version: 1.5
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -315,6 +315,20 @@ Pour les organisations où Zebron l’a activé :
 | Supprimer un élément ajouté par erreur | Impossible. Corrigez-le, ou un administrateur le met hors service |
 | La personne est partie et la liste reste ouverte | Un élément n’est pas repris, ou une licence n’est pas libérée : **Retours** |
 | La valeur comptable est-elle bonne pour les impôts ? | C’est une estimation de gestion. Leur comptable décide |
+
+**Stock, comptages et remboursements : staging seulement.** Personne sur zebron.org ne
+les a encore. Pour les testeurs :
+
+| Question | Réponse |
+| --- | --- |
+| Des réponses sont encore sur ce téléphone (ZINV-CNT-002) | Se connecter à internet et attendre **Tout est enregistré et envoyé.** **Ne leur dites jamais de se déconnecter de leur compte ni d’effacer le navigateur** : les réponses seraient perdues |
+| Ce comptage est clos (ZINV-CNT-001) | Un gestionnaire l’a terminé ou annulé. **Continuer à compter** rouvre un comptage terminé tant qu’il n’est pas approuvé |
+| Un écart apparaît pour un article vendu à l’instant | Une caisse est-elle hors ligne ? Remettez-la en ligne, puis **Recalculer** avant d’approuver |
+| Le stock est sous zéro | On a vendu plus que ce qui est enregistré, souvent une livraison non saisie. Regardez **Ce qui s’est passé à …** |
+| Seulement … en stock ici (ZINV-STK-003) | On retire plus que ce qui est enregistré. Comptez ou corrigez d’abord |
+| Une livraison a été mal enregistrée | Rien ne se supprime. **Corriger le stock** |
+| Le remboursement est refusé (ZINV-RFD-004) | La vente est encore sur une caisse hors ligne. Remettez cette caisse en ligne |
+| Le stock n’est pas la somme de ce qui s’est passé | À transmettre en urgence, avec l’article et le lieu. Ne le corrigez pas d’abord |
 
 ## 12. Mises en situation
 
@@ -821,3 +835,4 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | 1.2 | 2026-12-23 | Zebron platform team (written with Claude) | Identifiants `ZINV` et questions probables sur Équipements et inventaire (staging seulement) |
 | 1.3 | 2026-12-23 | Zebron platform team (written with Claude) | Avis sur les cours (staging seulement) |
 | 1.4 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Équipements et inventaire est sur zebron.org. Approbation du propriétaire nécessaire |
+| 1.5 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Questions sur le stock, les comptages et les remboursements (staging seulement). Approbation du propriétaire nécessaire |

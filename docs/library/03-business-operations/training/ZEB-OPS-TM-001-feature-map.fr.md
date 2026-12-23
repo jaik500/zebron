@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Formation des employés Zebron : Carte des fonctionnalités"
 application: Business operations
 type: Training workbook
-version: 1.6
+version: 1.7
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -105,6 +105,8 @@ le [registre](../../REGISTER.md). Cette carte correspond à la version
 | Rendez-vous | Réservation en ligne pour petites entreprises | Clients sans compte ; personnel | /book/{adresse} | ✔ | 12 | Article « Appointments » |
 | Zebron POS | Caisse pour magasins, vend hors ligne | Personnel et au-dessus | Son propre site | ✔ voir note | 13 | Manuel POS |
 | Zebron Équipements et inventaire (Assets & Inventory) | Équipements, licences et services : qui a quoi, étiquettes QR, scan, retours | Les membres voient leurs équipements ; personnel et au-dessus, le registre | Carte du tableau de bord, une fois activé par Zebron | ✔ | 17 | [Manuel](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.fr.md) |
+| Stock, transferts, comptages au téléphone | Un seul stock pour magasins et entrepôts ; une vente le baisse ; on compte pendant les ventes | Le personnel voit et compte ; les gestionnaires modifient | **Équipements et inventaire → Stock**, **Comptages** | **S** | 17 | [Manuel](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.fr.md) §8 à §10 |
+| Remboursements et Ajuster le stock à la caisse | Rembourser la marchandise d’un reçu ; corriger le stock avec une raison | Gestionnaires | Caisse de test : **Journal**, **Produits** | **S** | 13 | Manuel POS §11, §13 |
 
 > **Zebron POS :** son site réel a ouvert le 5 décembre 2026
 > ([RN-004](../../01-platform/release-notes/ZEB-PLT-RN-004-2026-12-05.md)) ; aucune
@@ -139,7 +141,7 @@ les organisations :
 
 | Non disponible | Que dire |
 | --- | --- |
-| Comptage des stocks, bons de commande et carte des dépendances dans Équipements et inventaire | Prévu ; seuls les équipements, les étiquettes et le scan sont sur zebron.org. |
+| Bons de commande et carte des dépendances dans Équipements et inventaire | Prévu ; pas construit. Le stock et les comptages sont sur staging seulement. |
 | Abonnements, prix ou paiement par carte pour les organisations | Aucun prix n’est encore fixé. |
 | Paiement, livraison ou protection de l’acheteur au Marché et dans Services | Les personnes se paient en dehors de Zebron. |
 | « Mot de passe oublié » sur la page de connexion | L’assistance envoie un e-mail de réinitialisation ([TM-005](ZEB-OPS-TM-005-technical-support-track.fr.md) §6). |
@@ -158,3 +160,4 @@ les organisations :
 | 1.4 | 2026-12-23 | Zebron platform team (written with Claude) | Avis sur les cours et retours privés : en préproduction seulement |
 | 1.5 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Liens vers les guides de configuration TM-006 et ZEB-PLT-TM-001 ; place de Contrat et facturation et du journal d’audit. Approbation du propriétaire nécessaire |
 | 1.6 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Équipements et inventaire, phase 1 : sur zebron.org. Approbation du propriétaire nécessaire |
+| 1.7 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Stock, transferts, comptages et remboursements à la caisse : sur staging seulement. Approbation du propriétaire nécessaire |

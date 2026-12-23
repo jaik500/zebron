@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Zebron staff training: Technical support track"
 application: Business operations
 type: Training workbook
-version: 1.4
+version: 1.5
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -304,6 +304,20 @@ For organizations Zebron has switched it on for:
 | Delete an item added by mistake | Not possible. Correct it, or an administrator takes it out of use |
 | The person left and the list is still open | Something is not taken back, or a licence seat is not free: **Returns** |
 | Is the book value right for tax? | It is a management estimate. Their accountant decides |
+
+**Stock, counts and refunds: staging only.** Nobody on zebron.org has them yet. For
+testers:
+
+| Question | Answer |
+| --- | --- |
+| Answers are still on this phone (ZINV-CNT-002) | Connect, wait for **Everything is saved and sent.** **Never tell them to sign out or clear the browser**: the answers would be lost |
+| This count is closed (ZINV-CNT-001) | A manager finished or cancelled it. **Go on counting** opens a finished count again until it is approved |
+| The count shows a difference for something just sold | Is a till offline? Bring it online, then **Work it out again** before approving |
+| The stock is below zero | More was sold than recorded, usually a delivery nobody entered. Look under **What happened at …** |
+| Only … in stock here (ZINV-STK-003) | They take away more than is recorded. Count or correct first |
+| Someone recorded a wrong delivery | Nothing is deleted. **Correct the stock** |
+| The refund is refused (ZINV-RFD-004) | The sale is still on an offline till. Bring that till online |
+| The stock number is not the sum of what happened | Escalate as urgent, with the item and location. Do not correct it first |
 
 ## 12. Scenarios
 
@@ -789,3 +803,4 @@ number of sales, exact message, and "nothing was cleared".
 | 1.2 | 2026-12-23 | Zebron platform team (written with Claude) | Error IDs `ZINV` and likely questions about Assets & Inventory (staging only) |
 | 1.3 | 2026-12-23 | Zebron platform team (written with Claude) | Course reviews (staging only) |
 | 1.4 | 2026-12-23 | Zebron platform team (written with Claude) | Assets & Inventory is on zebron.org. Owner approval needed |
+| 1.5 | 2026-12-23 | Zebron platform team (written with Claude) | Questions about stock, counts and refunds (staging only). Owner approval needed |

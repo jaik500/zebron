@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.5
+version: 1.6
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -680,8 +680,23 @@ compte.
    **Exporter**, garder le fichier et transmettre en urgence.
 3. Non, jamais. La note explique l’écart.
 
+**Remboursements et corrections de stock (staging seulement)**
+
+*Démonstration :* comme gérant, **⋮ → Journal → Rembourser…** sur une vente en
+espèces : une pièce, **Peut être revendu**, une raison. Puis **Produits → Ajuster le
+stock**, raison **Retrouvé**. Puis **Clôturer la journée** : le remboursement est
+compté dans les espèces attendues.
+
+*Exercice :* vendez deux pièces, remboursez-en une comme abîmée, puis essayez d’en
+rembourser deux de plus. Notez l’identifiant de l’erreur (ZINV-RFD-001).
+
+*Contrôle :* 1. Un remboursement change-t-il la vente ? Non, c’est un enregistrement
+à part. 2. Zebron renvoie-t-il l’argent MoMo ? Non, c’est le gérant ; la caisse note
+la référence. 3. Peut-on rembourser hors ligne ? Non ; vendre, oui.
+
 **En savoir plus :** manuel POS §4 à §14. Articles : « Zebron POS: the till for your
-shop », « Zebron POS: closing the day (cash count and Z report) ».
+shop », « Zebron POS: closing the day (cash count and Z report) », « Zebron POS:
+refunds, and correcting stock at the till ».
 
 ---
 
@@ -842,8 +857,9 @@ interest, outcomes and speed », « How Zebron counts visits (privacy) ».
 l’a, et comment le récupérer.
 
 > **Sur zebron.org** pour les organisations où Zebron l’active. Ne promettez pas le
-> comptage des stocks, les bons de commande ni la carte des dépendances : pas encore
-> disponibles. Entraînez-vous sur staging.
+> stock et les comptages (deuxième partie ci-dessous, **staging seulement**), ni les
+> bons de commande et la carte des dépendances (pas construits). Entraînez-vous sur
+> staging.
 
 **Démonstration** (Douala Supermarket → **Équipements et inventaire**)
 
@@ -890,6 +906,61 @@ l’a, et comment le récupérer.
 4. Non. **Remplacer une étiquette abîmée** imprime le même numéro.
 5. L’étiquette d’une autre organisation a été scannée. Rien n’est montré à son sujet.
 
+### Deuxième partie : stock, transferts et comptages (staging seulement)
+
+**Objectif :** suivre la marchandise de la livraison à la caisse puis au comptage. Un
+seul processus, du début à la fin, environ 45 minutes. Il faut un gestionnaire, un
+membre du personnel et la caisse de test.
+
+**Démonstration** (Douala Supermarket, un magasin et un entrepôt)
+
+1. **Stock** → trois points → **Lier les produits POS** : **Même code-barres**,
+   **Même nom : à vérifier**, **Ajouter comme nouvel article**. Les quantités ne
+   changent pas.
+2. **Réceptionner du stock** à l’entrepôt, puis **Envoyer à un autre lieu**, puis
+   **Transferts → Réceptionner** au magasin avec une pièce en moins.
+3. Vendez-en deux à la caisse de test, remboursez-en une. Ouvrez l’article : **Ce
+   qui s’est passé à …** montre chaque étape.
+4. **Comptages → Nouveau comptage**, une catégorie. Sur un téléphone, ouvrez-le,
+   passez en mode avion, comptez, fermez le navigateur, rouvrez-le, puis revenez en
+   ligne. Vendez pendant ce temps un article déjà compté.
+5. Comme gestionnaire : **Recalculer**, les écarts, **Approuver et corriger le
+   stock**. La vente faite pendant le comptage n’est pas un écart.
+6. **Équipement, en scannant les étiquettes** : vus, manquants, à un autre lieu.
+7. **Lui donner un code** et **Imprimer son code** pour la marchandise sans
+   code-barres.
+
+**Exercice (staging)**
+
+1. Réceptionnez 10 pièces d’un produit à l’entrepôt, envoyez-en 6, réceptionnez-en
+   6, vendez-en 2, remboursez-en 1. Écrivez avant de regarder ce qui doit être en
+   rayon : 5.
+2. Comptez 4 et approuvez. Retrouvez la correction sur la page de l’article.
+3. Essayez de retirer plus qu’il n’y en a. Notez l’identifiant (ZINV-STK-003).
+
+**Contrôle**
+
+1. Faut-il fermer le magasin pour compter ?
+2. Le téléphone dit que 12 réponses sont seulement sur ce téléphone. La personne
+   veut se déconnecter de son compte. Que dites-vous ?
+3. Qui peut approuver ? Qui peut compter ?
+4. Pourquoi toutes les caisses doivent-elles être en ligne avant d’approuver ?
+5. Le stock de riz est sous zéro. Zebron se trompe-t-il ?
+
+**Réponses**
+
+1. Non. Chaque article est comparé à ce qui aurait dû être là quand il a été compté.
+2. **Stop : ne vous déconnectez pas.** Connectez-vous à internet et attendez **Tout
+   est enregistré et envoyé.** Sinon les réponses sont perdues.
+3. Les gestionnaires et au-dessus approuvent ; le personnel et au-dessus compte.
+4. Les ventes qui arrivent après l’approbation ne sont pas dans la correction.
+5. Probablement pas. On a vendu plus que ce qui est enregistré : cherchez une
+   livraison que personne n’a saisie.
+
+Articles pour les clients : « Training: count stock with your phone (staff) »,
+« Training: run your stock (managers) », « Training: goods from delivery to the till to
+the count ».
+
 **En savoir plus :** [le manuel](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.fr.md),
 [catalogue des erreurs](../../02-applications/assets-inventory/ZEB-INV-ERR-001-error-catalogue.md).
 Articles : « Assets and inventory: your equipment in one register », « QR tags and
@@ -908,3 +979,4 @@ scanning for equipment », « Giving equipment to people and getting it back ».
 | 1.3 | 2026-12-23 | Zebron platform team (written with Claude) | Module 6 : avis sur les cours (staging seulement) |
 | 1.4 | 2026-12-23 | Zebron platform team (written with Claude) | Module 15 : le mode maintenance et les interrupteurs ferment les pages aux visiteurs |
 | 1.5 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Module 17 : Équipements et inventaire est sur zebron.org. Approbation du propriétaire nécessaire |
+| 1.6 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Module 17, deuxième partie (stock, transferts, comptages) et remboursements dans le module 13 : staging seulement. Approbation du propriétaire nécessaire |
