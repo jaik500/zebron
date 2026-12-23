@@ -1,12 +1,12 @@
 import { inject } from '@angular/core';
 
-import { InsightsCountryFilter, InsightsRange } from '../../../../core/insights/insights';
+import { CompareMetric, InsightsCountryFilter, comparableKind } from '../../../../core/insights/insights';
 import { CustomData, DashboardDataSourceRegistry, DataSourceDefinition } from '../../../../shared/dashboards/data-source.registry';
 import { DashboardWidgetRegistry } from '../../../../shared/dashboards/widget.registry';
 import { InsightsReportService } from './insights-report.service';
-import { INSIGHTS_WIDGETS, insightsScope } from './insights-widgets';
+import { INSIGHTS_WIDGETS, comparePeriods, insightsScope } from './insights-widgets';
 
-/** Data sources: the report for a period and country, and 6 months for a country. */
+/** Data sources: the report for a period and country, 6 months for a country, and 2 or 3 periods compared. */
 export const INSIGHTS_DATA_SOURCES: DataSourceDefinition[] = [
   {
     key: 'insights.report',
@@ -16,8 +16,8 @@ export const INSIGHTS_DATA_SOURCES: DataSourceDefinition[] = [
     shareKey: (config, context) => insightsScope('report', config, context),
     async load(_context, shared, fresh): Promise<CustomData> {
       const reports = inject(InsightsReportService);
-      const { range, country } = shared as { range: InsightsRange; country: InsightsCountryFilter };
-      return { kind: 'custom', value: await reports.load(range, country, { fresh }) };
+      const { period, country } = shared as { period: string; country: InsightsCountryFilter };
+      return { kind: 'custom', value: await reports.load(period, country, { fresh }) };
     },
   },
   {
@@ -28,8 +28,8 @@ export const INSIGHTS_DATA_SOURCES: DataSourceDefinition[] = [
     shareKey: (config, context) => insightsScope('countries', config, context),
     async load(_context, shared, fresh): Promise<CustomData> {
       const reports = inject(InsightsReportService);
-      const { range } = shared as { range: InsightsRange };
-      return { kind: 'custom', value: await reports.load(range, 'all', { fresh }) };
+      const { period } = shared as { period: string };
+      return { kind: 'custom', value: await reports.load(period, 'all', { fresh }) };
     },
   },
   {
@@ -41,6 +41,21 @@ export const INSIGHTS_DATA_SOURCES: DataSourceDefinition[] = [
     async load(_context, shared, fresh): Promise<CustomData> {
       const reports = inject(InsightsReportService);
       return { kind: 'custom', value: await reports.monthly((shared as { country: InsightsCountryFilter }).country, fresh) };
+    },
+  },
+  {
+    key: 'insights.compare',
+    name: 'Management dashboard periods compared',
+    appId: 'platform',
+    shape: 'custom',
+    shareKey: (config, context) => ({ metric: String(config['metric'] ?? 'visits'), country: insightsScope('compare', config, context).country, periods: comparePeriods(config).join() }),
+    async load(_context, shared, fresh): Promise<CustomData> {
+      const reports = inject(InsightsReportService);
+      const { metric, country, periods } = shared as { metric: CompareMetric; country: InsightsCountryFilter; periods: string };
+      const list = periods.split(',');
+      // The widget says what to change; no request for periods that cannot share a graph.
+      if (!comparableKind(list)) return { kind: 'custom', value: null };
+      return { kind: 'custom', value: await reports.compare(metric, country, list, fresh) };
     },
   },
 ];

@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.26
+version: 1.27
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -488,12 +488,14 @@ Click a row for its last 30 days.
 
 **Admin → Management dashboard** (`/admin/insights`; the card on the Admin
 dashboard, or the tile in Control Center → Overview) shows how Zebron is doing. Choose
-**7**, **30** or **90 days** (UTC days ending today) and **All countries**,
-**United States** or **Cameroon**.
+the period (**1 day (today)**, **7**, **30** or **90 days**, **6 months**,
+**12 months**, or **Custom dates…** with a start and end date and **Apply**, at
+most 366 days) and the country (**All countries**, **United States** or
+**Cameroon**) from the dropdowns. Days are UTC days.
 
 - **Visitors:** visits (tab sessions), page views and pages per visit, unique
   visitors and active members (signed-in devices), new and returning, visits
-  per day (per week for 90 days), by country (from the network address: US,
+  per day (per week for 90 days or more), by country (from the network address: US,
   Cameroon, other or unknown) and by device. Unique visitors and members are
   device estimates: one person on two devices counts twice.
 - **What people open:** page views by application, and the 10 most viewed
@@ -511,6 +513,16 @@ dashboard, or the tile in Control Center → Overview) shows how Zebron is doing
   rate, good speed, Test Center pass rate, new or signed-in visitors).
 - **Monthly conversions:** the last 6 months, bars for sign-ups, job
   applications and enrolments, a line for the sign-up rate.
+- **Compare periods:** one number for 2 or 3 years, quarters or months as
+  lines on one graph, for example 2024, 2025 and 2026. Choose the number, the
+  periods and the country in **Customize → ⋮ → Settings**; the periods must be
+  of the same kind. Visit numbers exist only since 22 December 2026; sign-ups,
+  applications and enrolments come from Zebron's records.
+- **Records behind a number:** **View records**, a number on Outcomes, a bar
+  on Monthly conversions or a point on Compare periods lists the actual
+  sign-ups, applications, enrolments, results or organizations (25 at a time,
+  **Show more**), with a link to the full admin page. **View days** lists
+  visit numbers per day: visits are anonymous, so there is no visitor list.
 - **Speed:** the 75th percentile of LCP, INP, CLS, FCP and TTFB on a quarter
   of real page loads, green, amber or red against Google's thresholds (LCP
   2.5 s / 4 s, INP 200 / 500 ms, CLS 0.1 / 0.25, FCP 1.8 / 3 s, TTFB 0.8 /
@@ -672,3 +684,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.24 | 2026-12-22 | Zebron platform team (written with Claude) | §15 Management dashboard: now built on the shared dashboard engine (no change for users; saved layouts kept). Owner approval needed |
 | 1.25 | 2026-12-22 | Zebron platform team (written with Claude) | §15 Management dashboard: on the organization dashboard engine (editor with Save and Cancel, ⋮ Dashboard options, widget ⋮ Settings); saved layouts kept. Owner approval needed |
 | 1.26 | 2026-12-23 | Zebron platform team (written with Claude) | §9: offer letters on Zebron jobs' applications (sent manually). Owner approval needed |
+| 1.27 | 2026-12-23 | Zebron platform team (written with Claude) | §15 Management dashboard: period and country dropdowns, custom dates, Compare periods, records behind a number. Owner approval needed |

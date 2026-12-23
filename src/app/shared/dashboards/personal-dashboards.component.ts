@@ -9,6 +9,7 @@ import { DashboardBuilderComponent, DashboardStore } from './dashboard-builder.c
 import { DashboardGridComponent } from './dashboard-grid.component';
 import { DashboardContext, DashboardDataSourceRegistry } from './data-source.registry';
 import { Dashboard } from './dashboard.model';
+import { PageFilter, customDates } from './page-filters';
 import {
   MAX_PERSONAL_DASHBOARDS,
   PersonalArea,
@@ -60,15 +61,28 @@ import { PersonalDashboardsService } from './personal-dashboards.service';
             <mat-icon aria-hidden="true">more_vert</mat-icon>
           </button>
           @for (filter of area().filters; track filter.key) {
-            <div class="inline-flex rounded-lg border border-slate-200 bg-white p-0.5" role="group" [attr.aria-label]="filter.label | t">
+            @let custom = customOpen() === filter.key || isCustom(filter);
+            <select class="h-9 rounded-lg border border-slate-200 bg-white px-2 text-sm font-semibold text-slate-900" [attr.aria-label]="filter.label | t" (change)="chooseFilter(filter, $any($event.target).value)">
               @for (choice of filter.choices; track choice.value) {
-                @let on = filters()[filter.key] === choice.value;
-                <button type="button" class="rounded-md px-3 py-1.5 text-sm font-semibold" [class.bg-brand]="on" [class.text-always-white]="on"
-                  [class.text-slate-600]="!on" [attr.aria-pressed]="on" (click)="setFilter(filter.key, choice.value)">
-                  {{ choice.label | t }}
-                </button>
+                <option [value]="choice.value" [selected]="!custom && filters()[filter.key] === choice.value">{{ choice.label | t }}</option>
               }
-            </div>
+              @if (filter.dates) {
+                <option value="custom" [selected]="custom">{{ 'Custom dates…' | t }}</option>
+              }
+            </select>
+            @if (filter.dates; as limits) {
+              @if (custom) {
+                <form class="flex flex-wrap items-center gap-2" (submit)="$event.preventDefault(); applyDates(filter, from.value, to.value)">
+                  <input #from type="date" required class="h-9 rounded-lg border border-slate-200 bg-white px-2 text-sm text-slate-900" [min]="limits.min" [max]="today()" [value]="datesOf(filter).from" [attr.aria-label]="'From' | t" />
+                  <span class="text-sm text-slate-500" aria-hidden="true">–</span>
+                  <input #to type="date" required class="h-9 rounded-lg border border-slate-200 bg-white px-2 text-sm text-slate-900" [min]="limits.min" [max]="today()" [value]="datesOf(filter).to" [attr.aria-label]="'To' | t" />
+                  <button type="submit" class="h-9 rounded-lg bg-brand px-3 text-sm font-semibold text-always-white">{{ 'Apply' | t }}</button>
+                </form>
+                @if (datesError()) {
+                  <span class="text-xs text-rose-700" role="alert">{{ 'Choose a start date before the end date, not in the future and at most {0} days apart.' | t: [limits.maxDays] }}</span>
+                }
+              }
+            }
           }
           <ng-content select="[dashboardFilters]" />
           @if (saveState() === 'saved') {
@@ -140,6 +154,9 @@ export class PersonalDashboardsComponent implements OnInit {
   readonly mode = signal<'view' | 'edit'>('view');
   /** The page filters' values, e.g. { period: '30', country: 'all' }. */
   readonly filters = signal<Record<string, string>>({});
+  /** The filter whose "Custom dates…" is open, and whether the dates were refused. */
+  protected readonly customOpen = signal('');
+  protected readonly datesError = signal(false);
   private readonly revision = signal(0);
   private readonly currentId = signal('');
   protected readonly saveState = signal<'' | 'saved' | 'failed'>('');
@@ -206,6 +223,38 @@ export class PersonalDashboardsComponent implements OnInit {
 
   protected setFilter(key: string, value: string): void {
     this.filters.update((filters) => ({ ...filters, [key]: value }));
+  }
+
+  /** "Custom dates…" only opens the two dates; nothing loads until Apply. */
+  protected chooseFilter(filter: PageFilter, value: string): void {
+    this.datesError.set(false);
+    if (filter.dates && value === 'custom') {
+      this.customOpen.set(filter.key);
+      return;
+    }
+    if (this.customOpen() === filter.key) this.customOpen.set('');
+    this.setFilter(filter.key, value);
+  }
+
+  protected isCustom(filter: PageFilter): boolean {
+    return !!filter.dates && !!customDates(this.filters()[filter.key] ?? '', filter.dates);
+  }
+
+  protected today(): string {
+    return new Date().toISOString().slice(0, 10);
+  }
+
+  /** The dates shown first: the ones applied, else the last 30 days. */
+  protected datesOf(filter: PageFilter): { from: string; to: string } {
+    const applied = filter.dates && customDates(this.filters()[filter.key] ?? '', filter.dates);
+    return applied || { from: new Date(Date.now() - 29 * 86_400_000).toISOString().slice(0, 10), to: this.today() };
+  }
+
+  protected applyDates(filter: PageFilter, from: string, to: string): void {
+    const value = `${from}_${to}`;
+    const valid = !!filter.dates && !!customDates(value, filter.dates);
+    this.datesError.set(!valid);
+    if (valid) this.setFilter(filter.key, value);
   }
 
   // ---- Dashboards -----------------------------------------------------------
