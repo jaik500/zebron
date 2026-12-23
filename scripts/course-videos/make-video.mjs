@@ -7,6 +7,8 @@
 // folder and pass that folder as --tools:
 //   npm i msedge-tts ffmpeg-static        (in the scratch folder)
 //   node scripts/course-videos/make-video.mjs <script.md> <slidesDir> <lang en|fr> <out.mp4> --tools <folder>
+// Add --each to get one video per scene instead of one joined video; put {n} in
+// the output name for the scene number (course introductions).
 import fs from "node:fs";
 import path from "node:path";
 import os from "node:os";
@@ -14,10 +16,11 @@ import { createRequire } from "node:module";
 import { pathToFileURL } from "node:url";
 import { execFileSync } from "node:child_process";
 
-const args = process.argv.slice(2);
+const each = process.argv.includes("--each");
+const args = process.argv.slice(2).filter((a) => a !== "--each");
 const ti = args.indexOf("--tools");
 if (ti < 0 || args.length < 6) {
-  console.error("usage: make-video.mjs <script.md> <slidesDir> <en|fr> <out.mp4> --tools <folder>");
+  console.error("usage: make-video.mjs <script.md> <slidesDir> <en|fr> <out.mp4> --tools <folder> [--each]");
   process.exit(1);
 }
 const tools = path.resolve(args[ti + 1]);
@@ -37,6 +40,7 @@ for (const line of fs.readFileSync(mdPath, "utf8").split(/\r?\n/)) {
   const m = line.match(/^\|\s*(\d+)\s*\|\s*(.+?)\s*\|\s*(.+?)\s*\|\s*$/);
   if (current === lang && m) scenes.push({ n: Number(m[1]), words: m[3] });
 }
+if (each && !outFile.includes("{n}")) throw new Error("--each needs {n} in the output name");
 if (!scenes.length) throw new Error(`No ${lang} scenes in ${mdPath}`);
 
 const work = fs.mkdtempSync(path.join(os.tmpdir(), "zebron-video-"));
@@ -59,8 +63,12 @@ for (const s of scenes) {
   parts.push(part);
   console.log(`scene ${s.n} done`);
 }
-const list = path.join(work, "list.txt");
-fs.writeFileSync(list, parts.map((p) => `file '${p.replace(/\\/g, "/")}'`).join("\n"));
-run(["-f", "concat", "-safe", "0", "-i", list, "-c", "copy", "-movflags", "+faststart", path.resolve(outFile)]);
+const join = (files, out) => {
+  const list = path.join(work, "list.txt");
+  fs.writeFileSync(list, files.map((p) => `file '${p.replace(/\\/g, "/")}'`).join("\n"));
+  run(["-f", "concat", "-safe", "0", "-i", list, "-c", "copy", "-movflags", "+faststart", path.resolve(out)]);
+  console.log(`wrote ${out}`);
+};
+if (each) scenes.forEach((s, i) => join([parts[i]], outFile.replace("{n}", s.n)));
+else join(parts, outFile);
 fs.rmSync(work, { recursive: true, force: true });
-console.log(`wrote ${outFile}`);

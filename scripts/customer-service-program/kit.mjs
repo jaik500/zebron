@@ -21,7 +21,7 @@ export function kit(language) {
       .map(({ key, url }) => ({
         type: "video",
         url,
-        caption: key === "welcome" ? t("Welcome to the Customer Service Program", "Bienvenue dans le programme Service client") : t("Course introduction", "Présentation du cours"),
+        caption: key === "welcome" ? t("Welcome to the Customer Service Program (1 minute 30). Video made with an AI voice.", "Bienvenue dans le programme Service client (1 minute 30). Vidéo réalisée avec une voix IA.") : t("Course introduction (30 seconds). Video made with an AI voice.", "Présentation du cours (30 secondes). Vidéo réalisée avec une voix IA."),
       }));
   return { fr, t, text, tip, check, mc, ms, ord, videos, ...helpers };
 }
