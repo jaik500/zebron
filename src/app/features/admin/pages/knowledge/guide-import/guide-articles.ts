@@ -22,6 +22,7 @@ export interface GuideArticle {
   content: string;
 }
 
+export const GUIDE_EDITION = 402;
 
 export const GUIDE_ARTICLES: GuideArticle[] = [
   {
