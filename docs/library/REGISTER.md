@@ -135,6 +135,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-086 | 2026-12-22: welcome videos for the Sales and Marketing programs | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-086-2026-12-22.md` |
 | ZEB-PLT-RN-087 | 2026-12-23: Customer Service program with videos | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-087-2026-12-23.md` |
 | ZEB-PLT-RN-088 | 2026-12-23: employee documents and onboarding, dashboard engine | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-088-2026-12-23.md` |
+| ZEB-PLT-RN-089 | 2026-12-23: offer letters, dashboard periods and records | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-089-2026-12-23.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
