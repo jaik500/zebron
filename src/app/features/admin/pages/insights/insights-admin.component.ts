@@ -101,8 +101,9 @@ export class InsightsAdminComponent {
     registerInsightsDashboards();
     effect(() => {
       const board = this.board();
-      const context = board?.widgetContext();
-      if (!context || !board?.layouts()) return;
+      // Layouts first: they load after the board has its inputs (reading its context sooner throws NG0950).
+      if (!board?.layouts()) return;
+      const context = board.widgetContext();
       untracked(() => {
         this.sources
           .load('insights.report', context, { period: 'page', country: 'page' }, (context.revision ?? 0) > 0)
