@@ -16,6 +16,23 @@
 
 export const DELETION_WAIT_DAYS = 30;
 
+/** What the till keeps under each store (the zebron-pos repository). */
+const POS_STORE_COLLECTIONS = ["products", "sales", "stockMovements", "registers", "tillEvents", "dayCloses", "refunds", "settings"];
+/** The ones Zebron Assets & Inventory works with too: its stock and the stock's history. */
+const SHARED_WITH_INVENTORY = ["products", "stockMovements"];
+
+/**
+ * The collections of each store that go when an organization has its POS
+ * data deleted and keeps its Assets & Inventory data: everything of the
+ * till except the products and the stock history, which are the stock
+ * Assets & Inventory shows.
+ *
+ * @return {string[]} The names of the collections to delete.
+ */
+export function posCollectionsToDelete(): string[] {
+  return POS_STORE_COLLECTIONS.filter((name) => !SHARED_WITH_INVENTORY.includes(name));
+}
+
 export type DeletionStatus =
   "scheduled" | "running" | "deleted" | "cancelled" | "failed";
 

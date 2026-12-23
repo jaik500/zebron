@@ -19,8 +19,8 @@
  *
  * Zebron Assets & Inventory keeps its data under the same
  * tenants/{organizationId}: when the organization has (or had) that
- * application, only the POS collections of each store go, and the stores
- * (its locations), items and equipment stay.
+ * application, only the till's own collections of each store go. The stores
+ * (its locations), items, equipment, products and stock history stay.
  *
  * Not covered here: the platform backups (they expire on their own) and
  * the other applications' data (later).
@@ -32,12 +32,10 @@ import {HttpsError, onCall} from "firebase-functions/v2/https";
 import {onSchedule} from "firebase-functions/v2/scheduler";
 import {OrganizationCaller, loadOrganizationCaller, recordOrganizationEvent} from "./organization-caller";
 import {applicationDatabaseFor} from "./organization-data-home";
-import {confirmsOrganizationName, deleteAfterFrom, deletionDue} from "./organization-data-deletion-policy";
+import {confirmsOrganizationName, deleteAfterFrom, deletionDue, posCollectionsToDelete} from "./organization-data-deletion-policy";
 import {POS_DATABASE_ID, syncPosTenant} from "./pos-tenants";
 
 const REGION = "us-central1";
-/** What the till keeps under each store (the zebron-pos repository). */
-const POS_STORE_COLLECTIONS = ["products", "sales", "stockMovements", "registers", "tillEvents", "dayCloses", "refunds", "settings"];
 const ADMIN_RANK = 4;
 const OWNER_RANK = 5;
 
@@ -188,7 +186,7 @@ async function deletePosData(organizationId: string): Promise<number> {
   const inventory = await platform.doc(`organizations/${organizationId}/applications/assets-inventory`).get();
   if (inventory.exists) {
     for (const store of (await tenant.collection("stores").get()).docs) {
-      for (const name of POS_STORE_COLLECTIONS) await getFirestore(dataHome).recursiveDelete(store.ref.collection(name), writer);
+      for (const name of posCollectionsToDelete()) await getFirestore(dataHome).recursiveDelete(store.ref.collection(name), writer);
     }
     await writer.close();
   } else {

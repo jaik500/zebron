@@ -96,6 +96,7 @@ interface DeletionState {
       }
       @if (canRequest()) {
         <p class="mt-1">{{ 'Owners can ask Zebron to delete all the POS data, for example when you stop using it. The POS is switched off at once; the data is kept 30 days so you can export it or change your mind, then deleted for good, with any exports Zebron still keeps.' | t }}</p>
+        <p class="mt-1">{{ 'If your organization uses Zebron Assets & Inventory, its products and stock history stay, because both applications share them. Sales, refunds and tills are deleted.' | t }}</p>
         @if (!confirming()) {
           <button mat-stroked-button type="button" class="mt-3 !border-red-300 !text-red-700" (click)="confirming.set(true)">
             <mat-icon>delete_forever</mat-icon>{{ 'Delete the POS data…' | t }}

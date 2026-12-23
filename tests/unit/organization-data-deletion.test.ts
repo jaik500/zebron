@@ -6,6 +6,7 @@ import {
   deleteAfterFrom,
   deletionBlocksApplication,
   deletionDue,
+  posCollectionsToDelete,
 } from '../../functions/src/organization-data-deletion-policy';
 import { isPosTenantActive } from '../../functions/src/pos-tenant-policy';
 
@@ -39,6 +40,13 @@ describe('organization data deletion', () => {
     expect(deletionDue({ status: 'cancelled', deleteAfterMs: now - DAY }, now)).toBe(false);
     expect(deletionDue({ status: 'deleted', deleteAfterMs: now - DAY }, now)).toBe(false);
     expect(deletionDue({ status: 'scheduled' }, now)).toBe(false);
+  });
+
+  it('keeps the stock that Assets & Inventory shares with the till', () => {
+    const deleted = posCollectionsToDelete();
+    expect(deleted).not.toContain('products');
+    expect(deleted).not.toContain('stockMovements');
+    expect(deleted).toEqual(['sales', 'registers', 'tillEvents', 'dayCloses', 'refunds', 'settings']);
   });
 
   it('needs the organization name typed to confirm', () => {
