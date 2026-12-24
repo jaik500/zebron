@@ -789,7 +789,7 @@ export const FR_INVENTORY: Readonly<Record<string, string>> = {
   'Purchase request': 'Demande d’achat',
   'Service request': 'Demande de service',
   'Planned change': 'Changement prévu',
-  'Stock count': 'Comptage du stock',
+  'Count': 'Comptage',
   'Planned for {date}': 'Prévu pour le {date}',
   'Since {date}': 'Depuis le {date}',
   'My requests': 'Mes demandes',

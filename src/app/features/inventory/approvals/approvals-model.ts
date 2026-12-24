@@ -19,7 +19,7 @@ export interface Approval {
   startAt: number | null;
 }
 
-export const APPROVAL_LABELS: Record<ApprovalKind, string> = { purchase: 'Purchase request', service: 'Service request', change: 'Planned change', count: 'Stock count' };
+export const APPROVAL_LABELS: Record<ApprovalKind, string> = { purchase: 'Purchase request', service: 'Service request', change: 'Planned change', count: 'Count' };
 export const APPROVAL_ICONS: Record<ApprovalKind, string> = { purchase: 'shopping_cart', service: 'support_agent', change: 'event', count: 'fact_check' };
 
 /** Actions of a manager that change what waits for them. */

@@ -32,7 +32,7 @@ const LAST_PAGES = 'zb-inventory-pages';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FormsModule, MatIconModule, MatMenuModule, NgTemplateOutlet, RouterLink, RouterOutlet, TranslatePipe, PageBarComponent],
   template: `
-    <div class="mt-14 min-h-screen bg-gray-50 pb-24" [style.--inventory-head]="headHeight() + 'px'">
+    <div class="mt-16 min-h-screen bg-gray-50 pb-24" [style.--inventory-head]="headHeight() + 'px'">
       <!-- Stays under the Zebron header while the page scrolls. Phones: without the page list, to leave room. -->
       <div #head class="sticky top-14 z-30" data-testid="inventory-head">
       <app-page-bar icon="inventory_2" [title]="'Assets and inventory' | t" [text]="'Assets and inventory' | t">
