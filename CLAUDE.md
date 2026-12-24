@@ -122,6 +122,28 @@ not finished until its article is.
   not promise it.
 - Keep secrets, keys and personal data out of articles.
 
+## Pictures in articles, manuals and training guides
+
+The owner's rule (24 December 2026): show the process with pictures, not only
+words. When a change is tested on staging, take the pictures at the same time
+and put them in its knowledge article, its manual and its training guide.
+
+1. **What:** the steps where someone has to find or recognize something (a
+   menu, a form, a result, a message). One to four per article or chapter, not
+   every click.
+2. **Where from:** staging demo organizations only (Douala Supermarket). Never
+   a real organization or person, an email address, a password or a secret.
+3. **How:** phone size (375 px wide), cropped to the part that matters, without
+   the staging label. English pictures in English texts, French in French.
+4. **Files:** `public/images/guide/<area>/<name>.en.png` and `.fr.png`, under
+   150 KB each. In a text, on a line of its own:
+   `![What the picture shows](/images/guide/<area>/<name>.en.png)`. Manuals and
+   training documents use the same path from the site.
+5. **The words still work alone:** the help assistant and screen readers do not
+   see pictures. Never put a step only in a picture.
+6. **When a page changes,** retake its pictures in the same change: search for
+   the file name to find every text that uses it.
+
 ## Every change updates the training guides
 
 The owner's rule (23 December 2026): while writing the knowledge article,

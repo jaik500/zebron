@@ -76,9 +76,9 @@ const LAST_PAGES = 'zb-inventory-pages';
           <div class="mx-auto flex max-w-7xl gap-1 px-2 sm:px-6 lg:px-8">
             @for (tab of tabs(); track tab.id) {
               <a [routerLink]="tab.path ? [base(), tab.path] : [base()]" [attr.aria-current]="tab.current ? 'true' : null" [attr.data-testid]="'menu-' + tab.id"
-                class="inline-flex min-w-0 items-center justify-center gap-1.5 border-b-2 px-2 py-2.5 text-sm font-semibold hover:text-brand max-sm:flex-1 sm:px-4"
+                class="inline-flex min-w-0 items-center justify-center gap-1.5 border-b-2 px-1 py-2.5 text-sm font-semibold hover:text-brand max-sm:flex-1 sm:px-4"
                 [class]="tab.current ? 'border-brand text-brand' : 'border-transparent text-slate-600'">
-                <mat-icon aria-hidden="true" class="!h-[18px] !w-[18px] shrink-0 !text-[18px]">{{ tab.icon }}</mat-icon>
+                <mat-icon aria-hidden="true" class="!h-[18px] !w-[18px] shrink-0 !text-[18px] max-sm:!hidden">{{ tab.icon }}</mat-icon>
                 <span class="truncate sm:hidden">{{ tab.short | t }}</span><span class="hidden sm:inline">{{ tab.label | t }}</span>
               </a>
             }
