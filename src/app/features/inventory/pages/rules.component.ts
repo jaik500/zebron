@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { ActivatedRoute } from '@angular/router';
 import { HotToastService } from '@ngxpert/hot-toast';
 
+import { LocalDatePipe } from '../../../core/i18n/local-date.pipe';
 import { I18nService } from '../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import {
@@ -40,7 +40,7 @@ type Section = 'locations' | 'types' | 'relationships' | 'tags' | 'groups' | 'ap
   selector: 'app-inventory-rules',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, FormsModule, MatIconModule, TranslatePipe, ApprovalRulesComponent, AutomationRulesComponent, DeskRulesComponent, ReminderSwitchesComponent],
+  imports: [LocalDatePipe, FormsModule, MatIconModule, TranslatePipe, ApprovalRulesComponent, AutomationRulesComponent, DeskRulesComponent, ReminderSwitchesComponent],
   template: `
     @if (!inventory.isAdmin()) {
       <p class="card m-0 p-5 text-sm">{{ 'Only owners and administrators can do this.' | t }} <span translate="no">(ZINV-ACC-003)</span></p>

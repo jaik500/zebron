@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 import { collection, getDocs, limit, orderBy, query } from 'firebase/firestore';
 
+import { LocalDatePipe } from '../../../core/i18n/local-date.pipe';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { InventoryBar } from '../inventory-bar.service';
 import { FIELD_STYLES } from '../inventory-ui';
@@ -28,7 +28,7 @@ interface FoundReport {
   selector: 'app-found-reports',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, FormsModule, MatIconModule, PageNoteComponent, RouterLink, TranslatePipe],
+  imports: [LocalDatePipe, FormsModule, MatIconModule, PageNoteComponent, RouterLink, TranslatePipe],
   template: `
     @if (!inventory.isManager()) {
       <p class="card m-0 p-5 text-sm">{{ 'Only managers, administrators and owners can do this.' | t }} <span translate="no">(ZINV-ACC-003)</span></p>

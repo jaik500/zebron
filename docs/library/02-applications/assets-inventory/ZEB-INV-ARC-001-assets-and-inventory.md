@@ -3,7 +3,7 @@ id: ZEB-INV-ARC-001
 title: "Zebron Assets & Inventory (design)"
 application: Zebron Assets & Inventory
 type: Architecture
-version: 0.16
+version: 0.17
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -180,8 +180,8 @@ their own).
 **Menu since 2026-12-24** (15 tabs in one row hid the last ones): three groups, with the
 pages of the open group in a second row. **Assets** (Assets, My equipment, Returns,
 Found items, Book value), **Stock and purchasing** (Stock, Counts, Transfers,
-Catalogue, Suppliers, Purchase orders), **Requests and support** (Requests, Help
-desk, Reminders). **Rules** is a gear in the bar. Members have My equipment and
+Catalogue, Suppliers, Purchase orders), **Requests and support** (Requests, My
+approvals, Help desk, Reminders). **Rules** is a gear in the bar. Members have My equipment and
 Requests without groups. Addresses and roles did not change
 (`inventory-menu.ts`).
 
@@ -369,8 +369,12 @@ dependents skip it at no cost), and on a ticket linked to the item (5.10).
   spreadsheet; existing tag numbers can be kept). Bulk **Print tags**. A
   member sees **My equipment** only: their assets, **Confirm receipt**
   (photo) and **Report a problem**.
-- **Requests**: my requests, **Waiting for me** (approvers), all (admins);
-  status filters; **New request**.
+- **Requests**: my requests, services to do, all (managers); status filters;
+  **New request**.
+- **My approvals** (managers and above): requests and planned changes whose
+  `waitingFor` names the person, and finished counts, the longest waiting
+  first, with the number on the menu. Decided on their own pages, never from
+  the list.
 - **Purchase orders**: list by status (Draft, Issued, Partly received,
   Received, Closed, Cancelled) and supplier. A PO page has **Issue** (locks
   it, numbers it, makes the PDF), **Download PDF**, **Receive** (lines,
@@ -1645,3 +1649,4 @@ with phase 1). Messages people can meet show the ID.
 | 0.14 | 2026-12-23 | Zebron platform team (written with Claude) | Decision 17: phase 5 (help desk) is built; its design in section 15.9. Owner approval needed |
 | 0.15 | 2026-12-23 | Zebron platform team (written with Claude) | Phase 5 built: section 15.10. Owner approval needed |
 | 0.16 | 2026-12-24 | Zebron platform team (written with Claude) | §5: the menu in three groups. Owner approval needed |
+| 0.17 | 2026-12-24 | Zebron platform team (written with Claude) | §5: My approvals, instead of Waiting for me in Requests. Owner approval needed |

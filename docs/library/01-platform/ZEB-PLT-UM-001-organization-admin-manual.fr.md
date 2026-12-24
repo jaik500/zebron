@@ -399,8 +399,8 @@ Ouvrez **Administration → Contrat et facturation** (gestionnaires et au-dessus
   partenaire. Sur téléphone, c’est l’icône PDF ronde en haut à droite.
 - **Facturation** : le contact de facturation (modifiable par les
   gestionnaires). Quand Zebron a publié des tarifs, **Voir les tarifs des
-  applications Zebron** ouvre la page Tarifs (`/pricing`) : formules et
-  applications, en FCFA ou en dollars, ce que chacune comprend, ses limites et
+  applications Zebron** ouvre la page Tarifs (`/pricing`) : formules,
+  applications et suppléments en option, en FCFA ou en dollars, ce que chacune comprend, ses limites et
   ses frais d’installation. Rien ne se paie sur cette page : demandez
   l’application ci-dessous, et Zebron convient des détails avec vous.
 - **Applications** : chaque application et son statut. Ouvrez la liste avec la

@@ -29,7 +29,7 @@ function item(change: Partial<PriceItem> = {}): PriceItem {
   return {
     id: 'test-1', kind: 'application', applications: ['pos'], name: { en: '', fr: '' },
     description: { en: 'TEST', fr: 'TEST' }, unit: { en: '', fr: '' },
-    included: { en: [], fr: [] }, limits: { en: [], fr: [] }, free: { en: [], fr: [] }, prices, hidden: false, ...change,
+    included: { en: [], fr: [] }, limits: { en: [], fr: [] }, free: { en: [], fr: [] }, prices, hidden: false, notYet: false, ...change,
   };
 }
 const content = (...items: PriceItem[]): PricingContent => ({ ...emptyPricing(), items });
@@ -72,7 +72,7 @@ describe('price rules', () => {
     expect(wrong({ applications: ['not-an-app'] })).toContain('unknown');
     expect(wrong({ applications: ['pos', 'pos'] })).toContain('twice');
     expect(wrong({ applications: ['pos', 'blog'] })).toContain('make it a package');
-    expect(wrong({ kind: 'gift' })).toContain('application or a package');
+    expect(wrong({ kind: 'gift' })).toContain('a package or an add-on');
     expect(wrong({ id: 'Bad Id' })).toContain('identifier');
     expect(wrong({ description: { en: 'x'.repeat(PRICING_LIMITS.description + 1), fr: '' } })).toContain('at most');
     expect(wrong({ included: { en: 'one line', fr: [] } })).toContain('list of lines');
@@ -82,7 +82,7 @@ describe('price rules', () => {
 
   it('never fill in, convert or change an amount', () => {
     const { prices } = parsePricing(content(item())).content.items[0];
-    expect(prices).toEqual({ XAF: { monthly: 111, yearly: null, setup: null, onRequest: false }, USD: { monthly: null, yearly: null, setup: null, onRequest: false } });
+    expect(prices).toEqual({ XAF: { monthly: 111, yearly: null, setup: null, single: null, onRequest: false }, USD: { monthly: null, yearly: null, setup: null, single: null, onRequest: false } });
   });
 
   it('drop fields they do not know, so nothing private reaches the site', () => {
@@ -116,6 +116,22 @@ describe('price rules', () => {
     expect([isOffered(item(), 'XAF'), isOffered(item(), 'USD')]).toEqual([true, false]);
     request.prices.XAF.monthly = 111;
     expect(publishProblems(content(request)).join(' ')).toContain('not both');
+  });
+
+  it('allow add-ons: in no application, with a single price that says what it is for', () => {
+    const addon = item({ kind: 'addon', applications: [], name: { en: 'TEST add-on', fr: 'Supplément TEST' }, unit: { en: 'per TEST', fr: 'par TEST' }, prices: emptyPriceSets(), notYet: true });
+    addon.prices.XAF.single = 11;
+    const { content: parsed, errors } = parsePricing(content(addon));
+    expect(errors).toEqual([]);
+    expect(parsed.items[0]).toEqual(addon);
+    expect(publishProblems(parsed)).toEqual([]);
+    expect(priceItemTitle(addon, 'fr')).toBe('Supplément TEST');
+    expect(isOffered(addon, 'XAF')).toBe(true);
+    const problems = (change: Partial<PriceItem>) => publishProblems(content({ ...addon, ...change })).join(' ');
+    expect(problems({ unit: { en: '', fr: '' } })).toContain('what the single price is for');
+    expect(problems({ kind: 'application', applications: ['pos'] })).toContain('only an add-on');
+    expect(problems({ prices: { ...addon.prices, XAF: { ...addon.prices.XAF, monthly: 5 } } })).toContain('not both');
+    expect(parsePricing(content({ ...addon, applications: ['pos'] })).errors.join(' ')).toContain('no applications');
   });
 
   it('keep a tax note per country, in both languages or none', () => {

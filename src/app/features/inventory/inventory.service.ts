@@ -1,3 +1,4 @@
+import { DECISIONS } from './approvals/approvals-model';
 import { Injectable, computed, inject, signal } from '@angular/core';
 import {
   DocumentData,
@@ -215,6 +216,8 @@ export class InventoryService {
    * token, lowered by the organization's own access levels, as in firestore.rules.
    */
   readonly rank = signal(0);
+  /** Goes up after each decision (DECISIONS), so My approvals reads again. */
+  readonly decided = signal(0);
   /** The same for retiring, disposing and losing equipment. */
   readonly moveRank = signal(0);
   readonly settings = signal<InventorySettings | null>(null);
@@ -613,6 +616,7 @@ export class InventoryService {
   async call<T = Data>(op: string, data: Data = {}): Promise<T> {
     try {
       const result = await httpsCallable<Data, T>(firebaseFunctions, 'inventoryAction')({ organizationId: this.organizationId(), op, ...data });
+      if (DECISIONS.includes(op)) this.decided.update((count) => count + 1);
       return result.data;
     } catch (error) {
       throw this.failure(error);

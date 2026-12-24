@@ -152,6 +152,7 @@ const fingerprint = (content: PricingContent): string => JSON.stringify(parsePri
                         <button type="button" class="flex min-w-0 flex-1 items-center gap-2 text-left" [attr.aria-expanded]="open() === item.id" (click)="open.set(open() === item.id ? '' : item.id)">
                           <mat-icon class="shrink-0 text-gray-500" aria-hidden="true">{{ open() === item.id ? 'expand_less' : 'expand_more' }}</mat-icon>
                           <span class="min-w-0 break-words font-semibold text-navy" [class.opacity-60]="item.hidden">{{ title(item) }}</span>
+                          @if (item.notYet) { <span class="shrink-0 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-900">Not yet</span> }
                           @if (item.hidden) { <span class="shrink-0 rounded-full bg-gray-100 px-2 py-0.5 text-xs font-semibold text-gray-700">Hidden</span> }
                         </button>
                         <button mat-icon-button type="button" [disabled]="first" (click)="move(item, -1)" [attr.aria-label]="'Move up: ' + title(item)" title="Move up"><mat-icon>arrow_upward</mat-icon></button>
@@ -173,6 +174,8 @@ const fingerprint = (content: PricingContent): string => JSON.stringify(parsePri
                               </select>
                             </label>
                             <app-local-text-field label="Plan name (optional)" hint="Only when the application has several plans." [value]="item.name" (changed)="setText(item, 'name', $event)" />
+                          } @else if (item.kind === 'addon') {
+                            <app-local-text-field label="Add-on name" [value]="item.name" (changed)="setText(item, 'name', $event)" />
                           } @else {
                             <app-local-text-field label="Package name" [value]="item.name" (changed)="setText(item, 'name', $event)" />
                             <fieldset>
@@ -187,6 +190,10 @@ const fingerprint = (content: PricingContent): string => JSON.stringify(parsePri
                               </div>
                             </fieldset>
                           }
+                          <label class="inline-flex cursor-pointer items-center gap-2 text-sm font-semibold text-gray-800">
+                            <input type="checkbox" [checked]="item.notYet" (change)="toggleNotYet(item)" />
+                            Not available yet (visitors see this mark)
+                          </label>
                           <app-local-text-field label="One-line description" [value]="item.description" (changed)="setText(item, 'description', $event)" />
 
                           <fieldset>
@@ -200,7 +207,7 @@ const fingerprint = (content: PricingContent): string => JSON.stringify(parsePri
                                     <input type="checkbox" [checked]="item.prices[currency].onRequest" (change)="toggleOnRequest(item, currency)" [attr.aria-label]="'On request, ' + currency" />
                                     On request (no amount shown)
                                   </label>
-                                  @for (field of priceFields; track field.key) {
+                                  @for (field of fieldsOf(item.kind); track field.key) {
                                     <label class="mt-2 flex items-center justify-between gap-3 text-sm text-gray-700">
                                       {{ field.label }}
                                       <input type="number" min="0" [step]="currency === 'XAF' ? 1 : 0.01" inputmode="decimal" class="h-10 w-32 shrink-0 rounded-lg border border-gray-300 bg-white px-3 text-right text-sm"
@@ -211,7 +218,7 @@ const fingerprint = (content: PricingContent): string => JSON.stringify(parsePri
                               }
                             </div>
                           </fieldset>
-                          <app-local-text-field label="What the price is for (optional)" hint="Shown under the price, for example: per till." [value]="item.unit" (changed)="setText(item, 'unit', $event)" />
+                          <app-local-text-field label="What the price is for (optional)" hint="Shown under the price, for example: per till. For a single price, always say it: once, per message, per session." [value]="item.unit" (changed)="setText(item, 'unit', $event)" />
 
                           @for (field of lineFields; track field.key) {
                             <app-local-text-field [label]="field.label" hint="One per line, the same lines in both languages." [rows]="4" [value]="item[field.key]" (changed)="setLines(item, field.key, $event)" />
@@ -252,12 +259,16 @@ export class PricingAdminComponent {
   protected readonly groups: { kind: PriceKind; title: string; text: string; add: string }[] = [
     { kind: 'package', title: 'Packages', text: 'Several applications for one price. Shown first.', add: 'Add a package' },
     { kind: 'application', title: 'Applications', text: 'The price of one application on its own.', add: 'Add an application' },
+    { kind: 'addon', title: 'On-demand add-ons', text: 'Optional extras, in no application or package. Shown last.', add: 'Add an add-on' },
   ];
   protected readonly priceFields: { key: AmountField; label: string }[] = [
     { key: 'monthly', label: 'Per month' },
     { key: 'yearly', label: 'Per year' },
     { key: 'setup', label: 'One-time setup fee' },
   ];
+  protected fieldsOf(kind: PriceKind): { key: AmountField; label: string }[] {
+    return kind === 'addon' ? [...this.priceFields, { key: 'single', label: 'Single price' }] : this.priceFields;
+  }
   protected readonly lineFields: { key: LinesField; label: string }[] = [
     { key: 'included', label: 'What is included' },
     { key: 'limits', label: 'Limits' },
@@ -304,7 +315,7 @@ export class PricingAdminComponent {
   }
 
   protected title(item: PriceItem): string {
-    return priceItemTitle(item, 'en').trim() || (item.kind === 'package' ? 'New package' : 'New application price');
+    return priceItemTitle(item, 'en').trim() || { package: 'New package', application: 'New application price', addon: 'New add-on' }[item.kind];
   }
 
   // ---- Editing -----------------------------------------------------------
@@ -332,7 +343,7 @@ export class PricingAdminComponent {
     this.change((content) =>
       content.items.push({
         id, kind, applications: [], name: text(), description: text(), unit: text(),
-        included: lines(), limits: lines(), free: lines(), prices: emptyPriceSets(), hidden: false,
+        included: lines(), limits: lines(), free: lines(), prices: emptyPriceSets(), hidden: false, notYet: false,
       }),
     );
     this.open.set(id);
@@ -352,6 +363,10 @@ export class PricingAdminComponent {
 
   protected toggleHidden(item: PriceItem): void {
     this.changeItem(item, (target) => (target.hidden = !target.hidden));
+  }
+
+  protected toggleNotYet(item: PriceItem): void {
+    this.changeItem(item, (target) => (target.notYet = !target.notYet));
   }
 
   protected async remove(item: PriceItem): Promise<void> {
@@ -391,7 +406,7 @@ export class PricingAdminComponent {
   protected toggleOnRequest(item: PriceItem, currency: PriceCurrency): void {
     this.changeItem(item, (target) => {
       const onRequest = !target.prices[currency].onRequest;
-      target.prices[currency] = onRequest ? { monthly: null, yearly: null, setup: null, onRequest } : { ...target.prices[currency], onRequest };
+      target.prices[currency] = onRequest ? { ...emptyPriceSets()[currency], onRequest } : { ...target.prices[currency], onRequest };
     });
   }
 

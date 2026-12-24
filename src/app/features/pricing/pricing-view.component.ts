@@ -21,6 +21,7 @@ interface PriceCard {
   title: string;
   icon: string;
   description: string;
+  notYet: boolean;
   unit: string;
   applications: string[];
   /** The larger price and, when there are two, the smaller one. */
@@ -57,7 +58,7 @@ interface PriceCard {
       </div>
     </div>
 
-    @if (!packages().length && !applications().length) {
+    @if (!packages().length && !applications().length && !addons().length) {
       <p class="mt-8 text-slate-600" data-testid="pricing-none-here">{{ t().noneHere }}</p>
     }
 
@@ -79,6 +80,19 @@ interface PriceCard {
         <p class="mt-1 text-slate-600">{{ t().applicationsText }}</p>
         <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           @for (card of applications(); track card.id) {
+            <ng-container [ngTemplateOutlet]="priceCard" [ngTemplateOutletContext]="{ $implicit: card }" />
+          }
+        </div>
+      </section>
+    }
+
+    <!-- Apart from the products: optional, in no application or package -->
+    @if (addons().length) {
+      <section class="mt-12 border-t border-slate-300 pt-8" aria-labelledby="pricing-addons" data-testid="pricing-addons">
+        <h2 id="pricing-addons" class="text-2xl font-black text-navy">{{ t().addonsTitle }}</h2>
+        <p class="mt-1 text-slate-600">{{ t().addonsText }}</p>
+        <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          @for (card of addons(); track card.id) {
             <ng-container [ngTemplateOutlet]="priceCard" [ngTemplateOutletContext]="{ $implicit: card }" />
           }
         </div>
@@ -127,6 +141,9 @@ interface PriceCard {
           </span>
           <h3 class="min-w-0 break-words text-lg font-black leading-tight text-navy">{{ card.title }}</h3>
         </div>
+        @if (card.notYet) {
+          <p class="mt-3 self-start rounded-full bg-amber-100 px-2.5 py-1 text-xs font-bold text-amber-900">{{ t().notYet }}</p>
+        }
         <p class="mt-3 break-words text-sm leading-relaxed text-slate-600">{{ card.description }}</p>
 
         <div class="mt-4 border-t border-slate-200 pt-4">
@@ -154,9 +171,11 @@ interface PriceCard {
             @if (card.unit) {
               <p class="mt-1 text-sm text-slate-600">{{ card.unit }}</p>
             }
-            <p class="mt-1 text-sm font-semibold">
-              <a routerLink="/contact" class="text-brand hover:underline">{{ t().askPrice }}</a>
-            </p>
+            @if (!card.notYet) {
+              <p class="mt-1 text-sm font-semibold">
+                <a routerLink="/contact" class="text-brand hover:underline">{{ t().askPrice }}</a>
+              </p>
+            }
           }
         </div>
 
@@ -196,6 +215,7 @@ export class PricingViewComponent {
 
   protected readonly packages = computed(() => this.cards('package'));
   protected readonly applications = computed(() => this.cards('application'));
+  protected readonly addons = computed(() => this.cards('addon'));
   protected readonly freeLines = computed(() => this.content().free[this.key()]);
   protected readonly note = computed(() => this.content().note[this.key()]);
 
@@ -216,14 +236,15 @@ export class PricingViewComponent {
     return {
       id: item.id,
       title: priceItemTitle(item, key),
-      icon: item.kind === 'package' ? 'widgets' : (PRICED_APPLICATIONS.find((application) => application.id === item.applications[0])?.icon ?? 'apps'),
+      icon: item.kind === 'package' ? 'widgets' : item.kind === 'addon' ? 'add_circle' : (PRICED_APPLICATIONS.find((application) => application.id === item.applications[0])?.icon ?? 'apps'),
       description: item.description[key],
+      notYet: item.notYet,
       unit: item.unit[key],
       applications: item.kind === 'package' ? item.applications.map((id) => pricedApplicationName(id, key)) : [],
-      main: monthly ?? yearly,
+      main: monthly ?? yearly ?? price(prices.single, ''),
       other: monthly && !(prices.monthly === 0 && prices.yearly === 0) ? yearly : null,
       setup: prices.setup === null ? '' : prices.setup === 0 ? t.noSetupFee : `${t.setupFee} ${this.money(prices.setup)}`,
-      tax: [prices.monthly, prices.yearly, prices.setup].some((amount) => amount) ? this.content().tax[this.currency()][key] : '',
+      tax: [prices.monthly, prices.yearly, prices.setup, prices.single].some((amount) => amount) ? this.content().tax[this.currency()][key] : '',
       parts: [
         { title: t.included, icon: 'check', tone: 'text-emerald-700', lines: item.included[key] },
         { title: t.limits, icon: 'info', tone: 'text-slate-500', lines: item.limits[key] },

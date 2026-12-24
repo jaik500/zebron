@@ -54,18 +54,21 @@ export interface PriceSet {
   monthly: number | null;
   yearly: number | null;
   setup: number | null;
+  /** Add-ons only: a price that is not monthly or yearly; `unit` says for what (once, per message). */
+  single: number | null;
   /** "On request" instead of an amount. */
   onRequest: boolean;
 }
 
-export type PriceKind = "package" | "application";
+/** An add-on is optional and belongs to no application or package. */
+export type PriceKind = "package" | "application" | "addon";
 
 export interface PriceItem {
   id: string;
   kind: PriceKind;
-  /** One for an application, at least two for a package. */
+  /** One for an application, at least two for a package, none for an add-on. */
   applications: string[];
-  /** A package's name; for an application, the plan's name when it has several (optional). */
+  /** The name of a package or an add-on; for an application, the plan's name when it has several (optional). */
   name: LocalText;
   /** One line. */
   description: LocalText;
@@ -77,6 +80,8 @@ export interface PriceItem {
   prices: Record<PriceCurrency, PriceSet>;
   /** Kept in the draft, never published. */
   hidden: boolean;
+  /** Shown as "Not available yet": announced, but nobody can have it today. */
+  notYet: boolean;
 }
 
 export interface PricingContent {
@@ -121,8 +126,8 @@ export function emptyPricing(): PricingContent {
 
 export function emptyPriceSets(): Record<PriceCurrency, PriceSet> {
   return {
-    XAF: {monthly: null, yearly: null, setup: null, onRequest: false},
-    USD: {monthly: null, yearly: null, setup: null, onRequest: false},
+    XAF: {monthly: null, yearly: null, setup: null, single: null, onRequest: false},
+    USD: {monthly: null, yearly: null, setup: null, single: null, onRequest: false},
   };
 }
 
@@ -134,7 +139,7 @@ export function pricedApplicationName(id: string, language: string): string {
 /** "Starter pack", "Zebron POS" or "Zebron POS: Large shop". */
 export function priceItemTitle(item: PriceItem, language: string): string {
   const name = item.name[language === "fr" ? "fr" : "en"];
-  if (item.kind === "package") return name;
+  if (item.kind !== "application") return name;
   const application = pricedApplicationName(item.applications[0] ?? "", language);
   return name ? `${application}${language === "fr" ? "\u00a0:" : ":"} ${name}` : application;
 }
@@ -204,9 +209,9 @@ export function parsePricing(value: unknown): { content: PricingContent; errors:
   const ids = new Set<string>();
   const items = list.slice(0, PRICING_LIMITS.items).map((raw, index): PriceItem => {
     const item = record(raw);
-    const kind: PriceKind = item["kind"] === "package" ? "package" : "application";
+    const kind: PriceKind = item["kind"] === "package" || item["kind"] === "addon" ? item["kind"] : "application";
     const position = `Price ${index + 1}`;
-    if (item["kind"] !== "package" && item["kind"] !== "application") errors.push(`${position}: choose an application or a package.`);
+    if (item["kind"] !== kind) errors.push(`${position}: choose an application, a package or an add-on.`);
 
     const id = typeof item["id"] === "string" ? item["id"] : "";
     if (!/^[a-z0-9-]{1,40}$/.test(id) || ids.has(id)) errors.push(`${position}: its identifier is missing or used twice. Remove it and add it again.`);
@@ -215,10 +220,11 @@ export function parsePricing(value: unknown): { content: PricingContent; errors:
     const chosen = Array.isArray(item["applications"]) ? item["applications"] : [];
     const applications = PRICED_APPLICATIONS.map((application) => application.id).filter((application) => chosen.includes(application));
     if (applications.length !== chosen.length) errors.push(`${position}: an application is unknown or chosen twice.`);
+    if (kind === "addon" && applications.length) errors.push(`${position}: an add-on has no applications.`);
     if (kind === "application" && applications.length > 1) errors.push(`${position}: choose one application, or make it a package.`);
 
     const name = text(item["name"], `${position}, name`, PRICING_LIMITS.name);
-    const label = (kind === "package" ? name.en : pricedApplicationName(applications[0] ?? "", "en")) || position;
+    const label = (kind !== "application" ? name.en : pricedApplicationName(applications[0] ?? "", "en")) || position;
     const rawPrices = record(item["prices"]);
     const prices = emptyPriceSets();
     for (const currency of PRICE_CURRENCIES) {
@@ -227,6 +233,7 @@ export function parsePricing(value: unknown): { content: PricingContent; errors:
         monthly: amount(set["monthly"], currency, `${label}, monthly price in ${CURRENCY_LABEL[currency]}`),
         yearly: amount(set["yearly"], currency, `${label}, yearly price in ${CURRENCY_LABEL[currency]}`),
         setup: amount(set["setup"], currency, `${label}, setup fee in ${CURRENCY_LABEL[currency]}`),
+        single: amount(set["single"], currency, `${label}, single price in ${CURRENCY_LABEL[currency]}`),
         onRequest: set["onRequest"] === true,
       };
     }
@@ -242,6 +249,7 @@ export function parsePricing(value: unknown): { content: PricingContent; errors:
       free: lines(item["free"], `${label}, what is free`),
       prices,
       hidden: item["hidden"] === true,
+      notYet: item["notYet"] === true,
     };
   });
 
@@ -260,9 +268,9 @@ export function parsePricing(value: unknown): { content: PricingContent; errors:
   };
 }
 
-/** An item has a monthly or a yearly price in this currency. */
+/** An item has a price, other than a setup fee, in this currency. */
 export function hasPrice(item: PriceItem, currency: PriceCurrency): boolean {
-  return item.prices[currency].monthly !== null || item.prices[currency].yearly !== null;
+  return item.prices[currency].monthly !== null || item.prices[currency].yearly !== null || item.prices[currency].single !== null;
 }
 
 /** Visitors of this country see the item: it has a price, or is on request. */
@@ -291,9 +299,9 @@ export function publishProblems(content: PricingContent): string[] {
   const titles = new Set<string>();
   items.forEach((item, index) => {
     const title = priceItemTitle(item, "en") || `Price ${index + 1}`;
-    if (item.kind === "package") {
+    if (item.kind !== "application") {
       for (const [key, language] of LANGUAGES) if (!item.name[key]) problems.push(`${title}: add the name in ${language}.`);
-      if (item.applications.length < 2) problems.push(`${title}: a package needs at least two applications.`);
+      if (item.kind === "package" && item.applications.length < 2) problems.push(`${title}: a package needs at least two applications.`);
     } else {
       if (!item.applications.length) problems.push(`${title}: choose the application.`);
       bothOrNone(item.name, `${title}, plan name`);
@@ -308,9 +316,14 @@ export function publishProblems(content: PricingContent): string[] {
     sameLines(item.free, `${title}, what is free`);
     if (!PRICE_CURRENCIES.some((currency) => isOffered(item, currency))) problems.push(`${title}: enter a monthly or a yearly price, or tick On request, for at least one country.`);
     for (const currency of PRICE_CURRENCIES) {
-      const {monthly, yearly, setup, onRequest} = item.prices[currency];
+      const {monthly, yearly, setup, single, onRequest} = item.prices[currency];
+      if (single !== null) {
+        if (item.kind !== "addon") problems.push(`${title}: only an add-on can have a single price.`);
+        if (monthly !== null || yearly !== null) problems.push(`${title}: in ${CURRENCY_LABEL[currency]}, choose a single price or a price per month or year, not both.`);
+        if (single > 0 && !item.unit.en) problems.push(`${title}: write what the single price is for, such as once or per message.`);
+      }
       if (onRequest) {
-        if ([monthly, yearly, setup].some((price) => price !== null)) problems.push(`${title}: in ${CURRENCY_LABEL[currency]}, choose amounts or On request, not both.`);
+        if ([monthly, yearly, setup, single].some((price) => price !== null)) problems.push(`${title}: in ${CURRENCY_LABEL[currency]}, choose amounts or On request, not both.`);
       } else if (item.prices[currency].setup !== null && !hasPrice(item, currency)) problems.push(`${title}: the setup fee in ${CURRENCY_LABEL[currency]} needs a monthly or a yearly price.`);
     }
   });

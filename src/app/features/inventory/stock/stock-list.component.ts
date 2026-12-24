@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { QueryDocumentSnapshot } from 'firebase/firestore';
 
+import { LocalDatePipe } from '../../../core/i18n/local-date.pipe';
 import { I18nService } from '../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { InventoryBar } from '../inventory-bar.service';
@@ -32,7 +32,7 @@ const PLACE_KEY = 'zb-inventory-place';
   selector: 'app-stock-list',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, FormsModule, MatIconModule, RouterLink, TranslatePipe],
+  imports: [LocalDatePipe, FormsModule, MatIconModule, RouterLink, TranslatePipe],
   template: `
     @if (inventory.isManager() && totals(); as total) {
       <dl class="m-0 mb-3 grid grid-cols-2 gap-2 sm:grid-cols-5" data-testid="stock-totals">

@@ -50,6 +50,7 @@ export const MENU_GROUPS: readonly MenuGroup[] = [
     key: 'requests', label: 'Requests and support', short: 'Requests', icon: 'support_agent',
     pages: [
       { path: 'requests', label: 'Requests', icon: 'shopping_cart', from: 1 },
+      { path: 'approvals', label: 'My approvals', icon: 'task_alt', from: 3 },
       { path: 'desk', label: 'Help desk', icon: 'support_agent', from: 3 },
       { path: 'reminders', label: 'Reminders', icon: 'notifications_active', from: 3 },
     ],

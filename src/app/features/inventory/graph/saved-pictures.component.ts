@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, effect, inject, input, signal, untracked } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { HotToastService } from '@ngxpert/hot-toast';
 import { collection, getDocs, limit, orderBy, query, where } from 'firebase/firestore';
 
+import { LocalDatePipe } from '../../../core/i18n/local-date.pipe';
 import { I18nService } from '../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { Ci } from '../inventory-model';
@@ -45,7 +45,7 @@ export interface PictureComparison {
   selector: 'app-saved-pictures',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, FormsModule, MatIconModule, TranslatePipe, PictureResultComponent],
+  imports: [LocalDatePipe, FormsModule, MatIconModule, TranslatePipe, PictureResultComponent],
   template: `
     <section class="card mt-4 p-4 sm:p-5" data-testid="pictures">
       <h3 class="m-0 text-sm font-semibold text-navy">{{ 'Saved pictures' | t }}</h3>

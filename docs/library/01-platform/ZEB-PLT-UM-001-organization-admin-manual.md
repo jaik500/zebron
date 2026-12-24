@@ -358,7 +358,8 @@ Open **Administration → Contract & Billing** (managers and above).
   a phone it is the round PDF icon at the top right.
 - **Billing**: the billing contact (managers can edit). When Zebron has
   published prices, **See the prices of Zebron applications** opens the Prices
-  page (`/pricing`): packages and applications, in FCFA or US dollars, what each
+  page (`/pricing`): packages, applications and optional
+  add-ons, in FCFA or US dollars, what each
   includes, its limits and its setup fee. Nothing is paid on that page: request
   the application below, and Zebron agrees the details with you.
 - **Applications**: each application with its status. Open the list with the

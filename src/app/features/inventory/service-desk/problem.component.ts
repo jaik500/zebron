@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, signal, untracked } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { HotToastService } from '@ngxpert/hot-toast';
 
+import { LocalDatePipe } from '../../../core/i18n/local-date.pipe';
 import { I18nService } from '../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { TICKET_STATUS_INFO, TicketStatus } from '../../support/support.service';
@@ -31,7 +31,7 @@ type Fields = Pick<Problem, 'title' | 'description' | 'status' | 'ciId' | 'ciNam
   selector: 'app-problem',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, FormsModule, MatIconModule, RouterLink, TranslatePipe, ItemFindComponent],
+  imports: [LocalDatePipe, FormsModule, MatIconModule, RouterLink, TranslatePipe, ItemFindComponent],
   template: `
     <a [routerLink]="[base(), 'desk']" [queryParams]="{ section: 'problems' }" class="inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline"><mat-icon class="!h-4 !w-4 !text-[16px]">arrow_back</mat-icon>{{ 'All problems' | t }}</a>
     @if (work.error()) { <p class="error mt-3" role="alert">{{ work.error() }}</p> }

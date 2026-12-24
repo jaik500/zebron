@@ -125,7 +125,10 @@ on it.
 and application prices of the public page `/pricing`. The Zebron owner decides
 every price; enter nothing else on zebron.org.
 
-1. **Add a package** or **Add an application**. Fill in the texts in English and
+1. **Add a package**, **Add an application** or **Add an add-on** (an optional
+   extra, in its own section; a **Single price** needs what it is for, such as
+   once or per message). Tick **Not available yet** for what Zebron cannot
+   deliver today, such as automatic WhatsApp messages and SMS. Fill in the texts in English and
    French, and the prices in FCFA and in US dollars. Nothing is converted;
    0 means free. **On request** replaces the amounts of a country. A country with
    neither does not see the item. Under **For the whole page**, the **Tax note** of

@@ -25,7 +25,7 @@ function item(id: string, change: Partial<PriceItem> = {}): PriceItem {
   prices.XAF.monthly = 111;
   return {
     id, kind: 'application', applications: ['pos'], name: { en: '', fr: '' }, description: { en: 'TEST', fr: 'TEST' }, unit: { en: '', fr: '' },
-    included: { en: [], fr: [] }, limits: { en: [], fr: [] }, free: { en: [], fr: [] }, prices, hidden: false, ...change,
+    included: { en: [], fr: [] }, limits: { en: [], fr: [] }, free: { en: [], fr: [] }, prices, hidden: false, notYet: false, ...change,
   };
 }
 const content = (...items: PriceItem[]): PricingContent => ({ ...emptyPricing(), items });

@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.16
+version: 1.17
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -827,10 +827,12 @@ site, et dire qui agit à chaque étape. La page d’administration est en angla
    saisir **Per month** en FCFA seulement.
 2. **To do before publishing** : lire la liste, corriger chaque ligne.
 3. **Add a package** avec deux applications. La déplacer, la masquer, l’afficher.
-4. **Preview** : anglais et français, FCFA et dollars. En dollars, le premier tarif
+4. **Add an add-on** avec un **Single price** et « par message », puis cocher **Not
+   available yet**. Il a sa propre partie : il n’est dans aucune application ni formule.
+5. **Preview** : anglais et français, FCFA et dollars. En dollars, le premier tarif
    n’est pas là : il n’a pas de prix en dollars. Cochez **On request** pour les
    États-Unis et regardez de nouveau.
-5. **Publish**, puis /pricing dans une fenêtre privée après 2 minutes.
+6. **Publish**, puis /pricing dans une fenêtre privée après 2 minutes.
 
 **Exercice (staging)**
 
@@ -847,6 +849,8 @@ site, et dire qui agit à chaque étape. La page d’administration est en angla
 - Écrire une mention de taxe pour un pays où le propriétaire n’a rien décidé.
 - Convertir soi-même les FCFA en dollars. Le propriétaire décide de chaque montant.
 - Enregistrer et attendre que le site change. Seul **Publish** le fait.
+- Vendre ce qui est marqué **Pas encore disponible**, comme les messages WhatsApp
+  automatiques ou les SMS. Personne ne peut l’avoir aujourd’hui.
 - Promettre que Zebron fait respecter les limites écrites. Ce n’est pas le cas.
 
 **Contrôle**
@@ -948,6 +952,11 @@ l’a, et comment le récupérer.
    assistance**, avec leurs pages en dessous, et les règles derrière la roue
    dentée. Selon le rôle : membre (**Mes équipements** et **Demandes** seulement),
    personnel, gestionnaire, administrateur.
+
+   ![Les trois groupes sur un téléphone, avec les pages d’Équipements en dessous](/images/guide/inventory/menu-assets.fr.png)
+
+   ![Sur un téléphone, Règles est dans les trois points](/images/guide/inventory/menu-rules.fr.png)
+
 2. **Ajouter un élément** : un ordinateur portable avec son numéro de série. Il
    reçoit le numéro d’étiquette suivant.
 3. **Imprimer l’étiquette** : feuille A4 (étiquettes durables), papier de caisse
@@ -1102,8 +1111,12 @@ gestionnaire, un administrateur et un propriétaire.
    de livraison**.
 3. En tant que membre : **Demandes → Nouvelle demande**. Une lampe de bureau décrite
    en mots, prix 15 000. **Envoyer pour validation**.
-4. En tant que gestionnaire : **En attente de moi**, ouvrez-la, **Renvoyer** avec une
+4. En tant que gestionnaire : **Demandes et assistance → Mes approbations** (le
+   nombre montre ce qui attend), ouvrez-la, **Renvoyer** avec une
    note. Le membre : **Modifier et envoyer**. Le gestionnaire : **Approuver**.
+
+   ![Mes approbations sur un téléphone : une demande d’achat, un changement prévu et un comptage](/images/guide/inventory/approvals.fr.png)
+
 5. En tant que gestionnaire : une demande de 2 ordinateurs (du catalogue, 300 000
    chacun) et de 5 cartons d’eau. Il ne peut pas l’approuver : c’est la sienne, et à
    partir de 100 000 il faut un administrateur.
@@ -1307,4 +1320,5 @@ scanning for equipment », « Giving equipment to people and getting it back ».
 | 1.14 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Groupes de formation : **Archiver maintenant**, 7 jours sur le tableau de bord. Approbation du propriétaire nécessaire |
 | 1.14 | 2026-12-24 | Zebron owner | Approuvé 1.2 à 1.14 ("approve") |
 | 1.15 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Module 17 : le menu en trois groupes. Approbation du propriétaire nécessaire |
-| 1.16 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : les tarifs, de la décision à la demande. Approbation du propriétaire nécessaire |
+| 1.16 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Module des achats : Mes approbations. Approbation du propriétaire nécessaire |
+| 1.17 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : les tarifs, de la décision à la demande. Approbation du propriétaire nécessaire |
