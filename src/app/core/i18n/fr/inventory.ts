@@ -1215,4 +1215,5 @@ export const FR_INVENTORY: Readonly<Record<string, string>> = {
   'To be done': 'À faire',
   'No answer yet': 'Pas encore de réponse',
   'Not solved yet': 'Pas encore résolu',
+  'Work started': 'Travaux commencés',
 };

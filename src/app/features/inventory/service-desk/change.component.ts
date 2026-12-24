@@ -91,7 +91,7 @@ interface Form {
           @if (c.status === 'submitted' && c.step) { <li>{{ 'Waits for: {who}' | t: { who: (approvers[c.step.role] | t) } }}</li> }
           @if (!c.step && !c.decisions.length && c.status !== 'draft') { <li>{{ 'No approval was needed.' | t }}</li> }
           @for (item of c.decisions; track $index) { <li>{{ decisions[item.decision] | t }} · {{ item.byName }} · <span class="text-slate-500">{{ item.at | date: 'short' }}</span>@if (item.note) { <span class="block break-words text-slate-600">{{ item.note }}</span> }</li> }
-          @if (c.startedAt) { <li>{{ 'Started' | t }} · {{ c.startedByName }} · <span class="text-slate-500">{{ c.startedAt | date: 'short' }}</span></li> }
+          @if (c.startedAt) { <li>{{ 'Work started' | t }} · {{ c.startedByName }} · <span class="text-slate-500">{{ c.startedAt | date: 'short' }}</span></li> }
           @if (c.finishedAt) { <li>{{ 'Finished' | t }} · {{ c.finishedByName }} · <span class="text-slate-500">{{ c.finishedAt | date: 'short' }}</span></li> }
         </ul>
       </section>
@@ -194,6 +194,8 @@ export class PlannedChangeComponent {
     this.asking.set(false);
     this.note.set('');
     if (id === 'new') {
+      this.change.set(null);
+      this.newId = requestId();
       this.form.set({ title: '', reason: '', plan: '', fallback: '', start: '', end: '', items: [] });
       const item = this.route.snapshot.queryParamMap.get('item');
       const ci = item ? await this.inventory.item(item) : null;

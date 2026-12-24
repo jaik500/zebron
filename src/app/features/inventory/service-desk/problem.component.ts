@@ -111,6 +111,8 @@ export class ProblemComponent {
 
   private async load(id: string): Promise<void> {
     if (id === 'new') {
+      this.problem.set(null);
+      this.newId = requestId();
       const item = this.route.snapshot.queryParamMap.get('item');
       const ci = item ? await this.inventory.item(item) : null;
       this.fields.set({ title: '', description: '', status: 'open', ciId: ci?.id ?? '', ciName: ci?.name ?? '', cause: '', workaround: '', solution: '' });
