@@ -30,11 +30,9 @@ import { ApprovalsService } from './approvals.service';
                 <strong class="block break-words text-navy">{{ item.title }}@if (item.more) { {{ '+ {count} more' | t: { count: item.more } }} }</strong>
                 <span class="block text-xs text-slate-500">{{ labels[item.kind] | t }} · {{ item.number }} · {{ item.byName }}</span>
                 @if (item.startAt) { <span class="block text-xs text-slate-500">{{ 'Planned for {date}' | t: { date: day(item.startAt, true) } }}</span> }
-              </span>
-              <span class="shrink-0 text-right">
-                @if (item.total !== null) { <span class="block font-semibold">{{ price(item) }}</span> }
                 @if (item.since) { <span class="block text-xs text-slate-500">{{ 'Since {date}' | t: { date: day(item.since) } }}</span> }
               </span>
+              @if (item.total !== null) { <span class="shrink-0 font-semibold">{{ price(item) }}</span> }
             </a>
           </li>
         } @empty {
