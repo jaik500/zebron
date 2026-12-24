@@ -71,6 +71,20 @@ interface PriceCard {
             <ng-container [ngTemplateOutlet]="priceCard" [ngTemplateOutletContext]="{ $implicit: card }" />
           }
         </div>
+        <!-- Once for all packages, instead of the same lines in each card -->
+        @if (basics().length) {
+          <div class="mt-5 rounded-2xl border border-slate-200 bg-white p-5 sm:p-6" data-testid="pricing-basics">
+            <h3 class="text-xl font-black text-navy">{{ t().basicsTitle }}</h3>
+            <ul class="mt-3 grid gap-x-6 gap-y-2 text-slate-700 sm:grid-cols-2">
+              @for (line of basics(); track $index) {
+                <li class="flex gap-2">
+                  <mat-icon class="!h-5 !w-5 shrink-0 !text-[20px] text-emerald-700" aria-hidden="true">check</mat-icon>
+                  <span class="min-w-0 break-words">{{ line }}</span>
+                </li>
+              }
+            </ul>
+          </div>
+        }
       </section>
     }
 
@@ -216,6 +230,7 @@ export class PricingViewComponent {
   protected readonly packages = computed(() => this.cards('package'));
   protected readonly applications = computed(() => this.cards('application'));
   protected readonly addons = computed(() => this.cards('addon'));
+  protected readonly basics = computed(() => this.content().basics[this.key()]);
   protected readonly freeLines = computed(() => this.content().free[this.key()]);
   protected readonly note = computed(() => this.content().note[this.key()]);
 

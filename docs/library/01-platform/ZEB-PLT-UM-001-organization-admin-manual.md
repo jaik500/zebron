@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.26
+version: 1.27
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -358,9 +358,8 @@ Open **Administration → Contract & Billing** (managers and above).
   a phone it is the round PDF icon at the top right.
 - **Billing**: the billing contact (managers can edit). When Zebron has
   published prices, **See the prices of Zebron applications** opens the Prices
-  page (`/pricing`): packages, applications and optional
-  add-ons, in FCFA or US dollars, what each
-  includes, its limits and its setup fee. Nothing is paid on that page: request
+  page (`/pricing`): the packages in FCFA or US dollars, what each includes,
+  its limits and its setup fee, and the Zebron basics that are in every package. Nothing is paid on that page: request
   the application below, and Zebron agrees the details with you.
 - **Applications**: each application with its status. Open the list with the
   down arrow. Use **Request**, **Suspend**, **Resume** or **Retire**. On a
@@ -635,3 +634,4 @@ reason on that page; contact Zebron.
 | 1.25 | 2026-12-23 | Zebron platform team (written with Claude) | §12: **Archive now**; ended training groups leave the dashboard after 7 days. Owner approval needed |
 | 1.25 | 2026-12-24 | Zebron owner | Approved 1.6 to 1.25 ("approve") |
 | 1.26 | 2026-12-24 | Zebron platform team (written with Claude) | §8: link to the Prices page. Owner approval needed |
+| 1.27 | 2026-12-24 | Zebron platform team (written with Claude) | §8: the Prices page shows packages and the Zebron basics. Owner approval needed |

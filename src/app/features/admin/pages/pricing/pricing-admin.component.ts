@@ -179,7 +179,7 @@ const fingerprint = (content: PricingContent): string => JSON.stringify(parsePri
                           } @else {
                             <app-local-text-field label="Package name" [value]="item.name" (changed)="setText(item, 'name', $event)" />
                             <fieldset>
-                              <legend class="text-sm font-semibold text-gray-800">Applications in the package (at least two)</legend>
+                              <legend class="text-sm font-semibold text-gray-800">Applications in the package</legend>
                               <div class="mt-1 flex flex-wrap gap-2">
                                 @for (application of applications; track application.id) {
                                   <label class="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-gray-300 bg-white px-3 py-1.5 text-sm">
@@ -235,6 +235,7 @@ const fingerprint = (content: PricingContent): string => JSON.stringify(parsePri
 
             <section class="mt-7 space-y-5 rounded-xl border border-gray-200 bg-white p-4" aria-label="For the whole page">
               <h2 class="text-lg font-bold text-navy">For the whole page</h2>
+              <app-local-text-field label="The Zebron basics (optional)" hint="What every package contains, one per line, the same lines in both languages. Shown once, under the packages." [rows]="8" [value]="content().basics" (changed)="setBasics($event)" />
               <app-local-text-field label="Free on Zebron" hint="What costs nothing, one per line, the same lines in both languages." [rows]="4" [value]="content().free" (changed)="setFree($event)" />
               @for (currency of currencies; track currency) {
                 <app-local-text-field [label]="(currency === 'XAF' ? 'Tax note for Cameroon, FCFA' : 'Tax note for the United States, US dollars') + ' (optional)'" hint="Shown beside every amount of that country, for example: VAT included. Leave empty when nothing is decided." [value]="content().tax[currency]" (changed)="setTax(currency, $event)" />
@@ -257,7 +258,7 @@ export class PricingAdminComponent {
     { key: 'fr', name: 'French' },
   ] as const;
   protected readonly groups: { kind: PriceKind; title: string; text: string; add: string }[] = [
-    { kind: 'package', title: 'Packages', text: 'Several applications for one price. Shown first.', add: 'Add a package' },
+    { kind: 'package', title: 'Packages', text: 'One price for one or more applications. Shown first.', add: 'Add a package' },
     { kind: 'application', title: 'Applications', text: 'The price of one application on its own.', add: 'Add an application' },
     { kind: 'addon', title: 'On-demand add-ons', text: 'Optional extras, in no application or package. Shown last.', add: 'Add an add-on' },
   ];
@@ -412,6 +413,10 @@ export class PricingAdminComponent {
 
   protected setTax(currency: PriceCurrency, edited: Edited): void {
     this.change((content) => (content.tax[currency][edited.language] = edited.text));
+  }
+
+  protected setBasics(edited: Edited): void {
+    this.change((content) => (content.basics[edited.language] = edited.text.split('\n')));
   }
 
   protected setFree(edited: Edited): void {

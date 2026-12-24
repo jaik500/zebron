@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.36
+version: 1.37
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -125,14 +125,15 @@ on it.
 and application prices of the public page `/pricing`. The Zebron owner decides
 every price; enter nothing else on zebron.org.
 
-1. **Add a package**, **Add an application** or **Add an add-on** (an optional
+1. **Add a package** (one or more applications), **Add an application** or **Add an add-on** (an optional
    extra, in its own section; a **Single price** needs what it is for, such as
    once or per message). Tick **Not available yet** for what Zebron cannot
    deliver today, such as automatic WhatsApp messages and SMS. Fill in the texts in English and
    French, and the prices in FCFA and in US dollars. Nothing is converted;
    0 means free. **On request** replaces the amounts of a country. A country with
-   neither does not see the item. Under **For the whole page**, the **Tax note** of
-   each country is shown beside its amounts.
+   neither does not see the item. Under **For the whole page**, **The Zebron
+   basics** lists what every package contains, shown once under the packages, and the
+   **Tax note** of each country is shown beside its amounts.
 2. The arrows change the order, the eye hides a price, the bin deletes it.
 3. **Save draft**, then **Preview** in both languages and both currencies.
 4. Correct the list **To do before publishing**, then **Publish**. Visitors see
@@ -773,3 +774,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.34 | 2026-12-23 | Zebron platform team (written with Claude) | §12: Resource Types page in the Organizations layout. Owner approval needed |
 | 1.35 | 2026-12-23 | Zebron platform team (written with Claude) | §9: the employer of a job is reused by name. §14: backups of the shop and equipment database. Owner approval needed |
 | 1.36 | 2026-12-24 | Zebron platform team (written with Claude) | §4: Prices, the page where prices are entered and published. Owner approval needed |
+| 1.37 | 2026-12-24 | Zebron platform team (written with Claude) | §4: The Zebron basics, and packages with one application. Owner approval needed |

@@ -96,7 +96,8 @@ describe('price rules', () => {
     const problems = (change: Partial<PriceItem>) => publishProblems(content(item(change))).join(' ');
     expect(problems({ description: { en: 'TEST', fr: '' } })).toContain('description in French');
     expect(problems({ prices: emptyPriceSets() })).toContain('monthly or a yearly price');
-    expect(problems({ kind: 'package', name: { en: 'TEST', fr: 'TEST' } })).toContain('at least two applications');
+    expect(problems({ kind: 'package', name: { en: 'TEST', fr: 'TEST' } })).toBe('');
+    expect(problems({ kind: 'package', name: { en: 'TEST', fr: 'TEST' }, applications: [] })).toContain('choose the applications');
     expect(problems({ kind: 'package', applications: ['pos', 'blog'] })).toContain('name in English');
     expect(problems({ included: { en: ['a', 'b'], fr: ['a'] } })).toContain('same lines');
     expect(problems({ unit: { en: 'per till', fr: '' } })).toContain('leave both empty');
@@ -105,6 +106,13 @@ describe('price rules', () => {
     expect(publishProblems(content(setupOnly)).join(' ')).toContain('setup fee in US dollars');
     expect(publishProblems(content(item(), item({ id: 'test-2' }))).join(' ')).toContain('there twice');
     expect(publishProblems(content(item(), item({ id: 'test-2', name: { en: 'Large', fr: 'Grand' } })))).toEqual([]);
+  });
+
+  it('keep what every package contains, the same lines in both languages', () => {
+    const draft = { ...content(item()), basics: { en: ['TEST a', 'TEST b'], fr: ['TEST a'] } };
+    expect(parsePricing(draft).content.basics).toEqual(draft.basics);
+    expect(publishProblems(draft).join(' ')).toContain('The Zebron basics: English has 2 lines');
+    expect(readPublishedPricing({ published: true, content: { items: [item()] } }).content?.basics).toEqual({ en: [], fr: [] });
   });
 
   it('allow "on request" instead of an amount, and an item offered in one country only', () => {

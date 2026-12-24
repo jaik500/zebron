@@ -66,7 +66,7 @@ export type PriceKind = "package" | "application" | "addon";
 export interface PriceItem {
   id: string;
   kind: PriceKind;
-  /** One for an application, at least two for a package, none for an add-on. */
+  /** One for an application, one or more for a package, none for an add-on. */
   applications: string[];
   /** The name of a package or an add-on; for an application, the plan's name when it has several (optional). */
   name: LocalText;
@@ -86,6 +86,8 @@ export interface PriceItem {
 
 export interface PricingContent {
   items: PriceItem[];
+  /** What every package contains, said once instead of in each package. */
+  basics: LocalLines;
   /** What costs nothing on Zebron, whatever the application. */
   free: LocalLines;
   /** What is said about tax beside each amount of a country, such as "VAT included" (optional). */
@@ -121,7 +123,7 @@ export const CURRENCY_LABEL: Record<PriceCurrency, string> = {XAF: "FCFA", USD: 
 const LANGUAGES = [["en", "English"], ["fr", "French"]] as const;
 
 export function emptyPricing(): PricingContent {
-  return {items: [], free: {en: [], fr: []}, tax: {XAF: {en: "", fr: ""}, USD: {en: "", fr: ""}}, note: {en: "", fr: ""}};
+  return {items: [], basics: {en: [], fr: []}, free: {en: [], fr: []}, tax: {XAF: {en: "", fr: ""}, USD: {en: "", fr: ""}}, note: {en: "", fr: ""}};
 }
 
 export function emptyPriceSets(): Record<PriceCurrency, PriceSet> {
@@ -257,6 +259,7 @@ export function parsePricing(value: unknown): { content: PricingContent; errors:
   return {
     content: {
       items,
+      basics: lines(data["basics"], "The Zebron basics"),
       free: lines(data["free"], "Free on Zebron"),
       tax: {
         XAF: text(rawTax["XAF"], "Tax note, FCFA", PRICING_LIMITS.tax),
@@ -301,7 +304,7 @@ export function publishProblems(content: PricingContent): string[] {
     const title = priceItemTitle(item, "en") || `Price ${index + 1}`;
     if (item.kind !== "application") {
       for (const [key, language] of LANGUAGES) if (!item.name[key]) problems.push(`${title}: add the name in ${language}.`);
-      if (item.kind === "package" && item.applications.length < 2) problems.push(`${title}: a package needs at least two applications.`);
+      if (item.kind === "package" && !item.applications.length) problems.push(`${title}: choose the applications in the package.`);
     } else {
       if (!item.applications.length) problems.push(`${title}: choose the application.`);
       bothOrNone(item.name, `${title}, plan name`);
@@ -327,6 +330,7 @@ export function publishProblems(content: PricingContent): string[] {
       } else if (item.prices[currency].setup !== null && !hasPrice(item, currency)) problems.push(`${title}: the setup fee in ${CURRENCY_LABEL[currency]} needs a monthly or a yearly price.`);
     }
   });
+  sameLines(content.basics, "The Zebron basics");
   sameLines(content.free, "Free on Zebron");
   for (const currency of PRICE_CURRENCIES) bothOrNone(content.tax[currency], `Tax note, ${CURRENCY_LABEL[currency]}`);
   bothOrNone(content.note, "Note");

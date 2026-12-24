@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.17
+version: 1.18
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -775,7 +775,9 @@ site, and say who acts at each step.
 1. **Add an application**: choose it, write the description in both languages,
    type **Per month** in FCFA only.
 2. **To do before publishing**: read it, correct each line.
-3. **Add a package** with two applications. Move it, hide it, show it.
+3. **Add a package** with two applications (one is enough). Under **For the whole
+   page**, write two lines of **The Zebron basics**: they appear once, under the
+   packages. Move it, hide it, show it.
 4. **Add an add-on** with a **Single price** and "per message", and tick **Not
    available yet**. It has its own section: it is in no application or package.
 5. **Preview**: English and French, FCFA and US dollars. In US dollars, the first
@@ -1235,3 +1237,4 @@ scanning for equipment", "Giving equipment to people and getting it back".
 | 1.15 | 2026-12-24 | Zebron platform team (written with Claude) | Module 17: the menu in three groups. Owner approval needed |
 | 1.16 | 2026-12-24 | Zebron platform team (written with Claude) | Purchasing module: My approvals. Owner approval needed |
 | 1.17 | 2026-12-24 | Zebron platform team (written with Claude) | Module 15: prices, from decision to request. Owner approval needed |
+| 1.18 | 2026-12-24 | Zebron platform team (written with Claude) | Module 15: the Zebron basics. Owner approval needed |

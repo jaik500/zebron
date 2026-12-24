@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.17
+version: 1.18
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -826,7 +826,9 @@ site, et dire qui agit à chaque étape. La page d’administration est en angla
 1. **Add an application** : la choisir, écrire la description dans les deux langues,
    saisir **Per month** en FCFA seulement.
 2. **To do before publishing** : lire la liste, corriger chaque ligne.
-3. **Add a package** avec deux applications. La déplacer, la masquer, l’afficher.
+3. **Add a package** avec deux applications (une suffit). Sous **For the whole
+   page**, écrire deux lignes de **The Zebron basics** : elles apparaissent une
+   seule fois, sous les formules. La déplacer, la masquer, l’afficher.
 4. **Add an add-on** avec un **Single price** et « par message », puis cocher **Not
    available yet**. Il a sa propre partie : il n’est dans aucune application ni formule.
 5. **Preview** : anglais et français, FCFA et dollars. En dollars, le premier tarif
@@ -1326,3 +1328,4 @@ scanning for equipment », « Giving equipment to people and getting it back ».
 | 1.15 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Module 17 : le menu en trois groupes. Approbation du propriétaire nécessaire |
 | 1.16 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Module des achats : Mes approbations. Approbation du propriétaire nécessaire |
 | 1.17 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : les tarifs, de la décision à la demande. Approbation du propriétaire nécessaire |
+| 1.18 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : l’essentiel de Zebron. Approbation du propriétaire nécessaire |
