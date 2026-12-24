@@ -107,7 +107,7 @@ export type ItemFormResult = { ciId: string; tag: string }[];
               <label class="field">{{ 'Hours when it must work' | t }}<input name="hours" [(ngModel)]="v.hours" maxlength="120" [placeholder]="'For example Monday to Saturday, 8:00 to 20:00' | t" /></label>
             }
             @case ('network') {
-              <label class="field">{{ 'Provider' | t }}<input name="provider" [(ngModel)]="v.provider" maxlength="120" /></label>
+              <label class="field">{{ 'Internet provider' | t }}<input name="provider" [(ngModel)]="v.provider" maxlength="120" /></label>
               <label class="field">{{ 'Line or contract number' | t }}<input name="reference" [(ngModel)]="v.reference" maxlength="80" /></label>
             }
             @case ('contract') {

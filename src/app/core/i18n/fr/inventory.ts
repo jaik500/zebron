@@ -1015,6 +1015,7 @@ export const FR_INVENTORY: Readonly<Record<string, string>> = {
   'The page is off. Only the owner can switch it on.': 'La page est désactivée. Seul le propriétaire peut l’activer.',
   'What was done (optional)': 'Ce qui a été fait (facultatif)',
   'Items': 'Éléments',
+  'Internet provider': 'Opérateur',
   'Person responsible': 'Responsable',
   'Nobody': 'Personne',
   'Told when something it needs goes to repair or stops working.': 'Prévenu quand une chose dont il a besoin part en réparation ou ne fonctionne plus.',

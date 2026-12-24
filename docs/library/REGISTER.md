@@ -149,6 +149,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-098 | 2026-12-23: Learn more on dashboard cards, Workspace menu, order of the Administration page | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-098-2026-12-23.md` |
 | ZEB-PLT-RN-100 | 2026-12-23: application access by role; Assets & Inventory phase 3 (buying); web server memory | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-100-2026-12-23.md` |
 | ZEB-PLT-RN-101 | 2026-12-23: federal jobs import, duplicate employers, bad addresses, database protection | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-101-2026-12-23.md` |
+| ZEB-PLT-RN-102 | 2026-12-23: Assets & Inventory phase 4 (reminders, automatic rules, supplier invoices, book value, saved pictures, found items) | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-102-2026-12-23.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).

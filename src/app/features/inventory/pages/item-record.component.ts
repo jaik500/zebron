@@ -283,7 +283,7 @@ export class ItemRecordComponent {
       line('key', 'Last 4 characters of the key', ci.keyLast4),
       line('importance', 'Importance', ci.importance ? this.i18n.t(IMPORTANCE_LABELS[ci.importance] ?? '') : ''),
       line('hours', 'Hours when it must work', ci.hours),
-      line('provider', 'Provider', ci.provider),
+      line('provider', 'Internet provider', ci.provider),
       line('reference', 'Reference', ci.reference),
       line('responsible', 'Person responsible', ci.owner?.name ?? ''),
       line('starts', 'Starts', date(ci.startDate)),
@@ -431,7 +431,7 @@ const FIELD_NAMES: Record<string, string> = {
   endDate: 'Ends',
   importance: 'Importance',
   hours: 'Hours when it must work',
-  provider: 'Provider',
+  provider: 'Internet provider',
   reference: 'Reference',
   owner: 'Person responsible',
 };
