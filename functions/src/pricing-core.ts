@@ -45,11 +45,17 @@ export interface LocalLines {
   fr: string[];
 }
 
-/** Whole currency units (francs, dollars). null = not offered; 0 = free. */
+/**
+ * The prices for one country, in whole currency units (francs, dollars).
+ * null = no such price; 0 = free. With no price and not on request, the item
+ * is not offered in that country and visitors do not see it there.
+ */
 export interface PriceSet {
   monthly: number | null;
   yearly: number | null;
   setup: number | null;
+  /** "On request" instead of an amount. */
+  onRequest: boolean;
 }
 
 export type PriceKind = "package" | "application";
@@ -77,7 +83,9 @@ export interface PricingContent {
   items: PriceItem[];
   /** What costs nothing on Zebron, whatever the application. */
   free: LocalLines;
-  /** A note under the prices (taxes, validity). */
+  /** What is said about tax beside each amount of a country, such as "VAT included" (optional). */
+  tax: Record<PriceCurrency, LocalText>;
+  /** A note under the prices (optional). */
   note: LocalText;
 }
 
@@ -96,6 +104,7 @@ export const PRICING_LIMITS = {
   name: 60,
   unit: 40,
   description: 200,
+  tax: 60,
   note: 600,
   lines: 12,
   line: 160,
@@ -107,11 +116,14 @@ export const CURRENCY_LABEL: Record<PriceCurrency, string> = {XAF: "FCFA", USD: 
 const LANGUAGES = [["en", "English"], ["fr", "French"]] as const;
 
 export function emptyPricing(): PricingContent {
-  return {items: [], free: {en: [], fr: []}, note: {en: "", fr: ""}};
+  return {items: [], free: {en: [], fr: []}, tax: {XAF: {en: "", fr: ""}, USD: {en: "", fr: ""}}, note: {en: "", fr: ""}};
 }
 
 export function emptyPriceSets(): Record<PriceCurrency, PriceSet> {
-  return {XAF: {monthly: null, yearly: null, setup: null}, USD: {monthly: null, yearly: null, setup: null}};
+  return {
+    XAF: {monthly: null, yearly: null, setup: null, onRequest: false},
+    USD: {monthly: null, yearly: null, setup: null, onRequest: false},
+  };
 }
 
 export function pricedApplicationName(id: string, language: string): string {
@@ -124,7 +136,7 @@ export function priceItemTitle(item: PriceItem, language: string): string {
   const name = item.name[language === "fr" ? "fr" : "en"];
   if (item.kind === "package") return name;
   const application = pricedApplicationName(item.applications[0] ?? "", language);
-  return name ? `${application}${language === "fr" ? " :" : ":"} ${name}` : application;
+  return name ? `${application}${language === "fr" ? "\u00a0:" : ":"} ${name}` : application;
 }
 
 const record = (value: unknown): Record<string, unknown> =>
@@ -215,6 +227,7 @@ export function parsePricing(value: unknown): { content: PricingContent; errors:
         monthly: amount(set["monthly"], currency, `${label}, monthly price in ${CURRENCY_LABEL[currency]}`),
         yearly: amount(set["yearly"], currency, `${label}, yearly price in ${CURRENCY_LABEL[currency]}`),
         setup: amount(set["setup"], currency, `${label}, setup fee in ${CURRENCY_LABEL[currency]}`),
+        onRequest: set["onRequest"] === true,
       };
     }
     return {
@@ -232,8 +245,17 @@ export function parsePricing(value: unknown): { content: PricingContent; errors:
     };
   });
 
+  const rawTax = record(data["tax"]);
   return {
-    content: {items, free: lines(data["free"], "Free on Zebron"), note: text(data["note"], "Note", PRICING_LIMITS.note)},
+    content: {
+      items,
+      free: lines(data["free"], "Free on Zebron"),
+      tax: {
+        XAF: text(rawTax["XAF"], "Tax note, FCFA", PRICING_LIMITS.tax),
+        USD: text(rawTax["USD"], "Tax note, US dollars", PRICING_LIMITS.tax),
+      },
+      note: text(data["note"], "Note", PRICING_LIMITS.note),
+    },
     errors,
   };
 }
@@ -241,6 +263,11 @@ export function parsePricing(value: unknown): { content: PricingContent; errors:
 /** An item has a monthly or a yearly price in this currency. */
 export function hasPrice(item: PriceItem, currency: PriceCurrency): boolean {
   return item.prices[currency].monthly !== null || item.prices[currency].yearly !== null;
+}
+
+/** Visitors of this country see the item: it has a price, or is on request. */
+export function isOffered(item: PriceItem, currency: PriceCurrency): boolean {
+  return item.prices[currency].onRequest || hasPrice(item, currency);
 }
 
 /** What visitors may see: the draft without its hidden prices. */
@@ -279,12 +306,16 @@ export function publishProblems(content: PricingContent): string[] {
     sameLines(item.included, `${title}, what is included`);
     sameLines(item.limits, `${title}, limits`);
     sameLines(item.free, `${title}, what is free`);
-    if (!PRICE_CURRENCIES.some((currency) => hasPrice(item, currency))) problems.push(`${title}: enter a monthly or a yearly price.`);
+    if (!PRICE_CURRENCIES.some((currency) => isOffered(item, currency))) problems.push(`${title}: enter a monthly or a yearly price, or tick On request, for at least one country.`);
     for (const currency of PRICE_CURRENCIES) {
-      if (item.prices[currency].setup !== null && !hasPrice(item, currency)) problems.push(`${title}: the setup fee in ${CURRENCY_LABEL[currency]} needs a monthly or a yearly price.`);
+      const {monthly, yearly, setup, onRequest} = item.prices[currency];
+      if (onRequest) {
+        if ([monthly, yearly, setup].some((price) => price !== null)) problems.push(`${title}: in ${CURRENCY_LABEL[currency]}, choose amounts or On request, not both.`);
+      } else if (item.prices[currency].setup !== null && !hasPrice(item, currency)) problems.push(`${title}: the setup fee in ${CURRENCY_LABEL[currency]} needs a monthly or a yearly price.`);
     }
   });
   sameLines(content.free, "Free on Zebron");
+  for (const currency of PRICE_CURRENCIES) bothOrNone(content.tax[currency], `Tax note, ${CURRENCY_LABEL[currency]}`);
   bothOrNone(content.note, "Note");
   return problems;
 }

@@ -10,6 +10,7 @@ import {
   PriceCurrency,
   PriceItem,
   PricingContent,
+  isOffered,
   priceItemTitle,
   pricedApplicationName,
 } from '../../core/pricing/pricing-core';
@@ -26,6 +27,8 @@ interface PriceCard {
   main: { amount: string; period: string } | null;
   other: { amount: string; period: string } | null;
   setup: string;
+  /** Such as "VAT included", when an amount is shown. */
+  tax: string;
   parts: { title: string; icon: string; tone: string; lines: string[] }[];
 }
 
@@ -53,6 +56,10 @@ interface PriceCard {
         }
       </div>
     </div>
+
+    @if (!packages().length && !applications().length) {
+      <p class="mt-8 text-slate-600" data-testid="pricing-none-here">{{ t().noneHere }}</p>
+    }
 
     @if (packages().length) {
       <section class="mt-8" aria-labelledby="pricing-packages">
@@ -139,8 +146,15 @@ interface PriceCard {
             @if (card.setup) {
               <p class="mt-2 text-sm text-slate-600">{{ card.setup }}</p>
             }
+            @if (card.tax) {
+              <p class="mt-1 text-sm text-slate-600">{{ card.tax }}</p>
+            }
           } @else {
-            <p class="text-sm font-semibold text-navy">
+            <p class="text-2xl font-black text-navy">{{ t().onRequest }}</p>
+            @if (card.unit) {
+              <p class="mt-1 text-sm text-slate-600">{{ card.unit }}</p>
+            }
+            <p class="mt-1 text-sm font-semibold">
               <a routerLink="/contact" class="text-brand hover:underline">{{ t().askPrice }}</a>
             </p>
           }
@@ -187,7 +201,7 @@ export class PricingViewComponent {
 
   private cards(kind: PriceItem['kind']): PriceCard[] {
     return this.content()
-      .items.filter((item) => item.kind === kind)
+      .items.filter((item) => item.kind === kind && isOffered(item, this.currency()))
       .map((item) => this.card(item));
   }
 
@@ -209,6 +223,7 @@ export class PricingViewComponent {
       main: monthly ?? yearly,
       other: monthly && !(prices.monthly === 0 && prices.yearly === 0) ? yearly : null,
       setup: prices.setup === null ? '' : prices.setup === 0 ? t.noSetupFee : `${t.setupFee} ${this.money(prices.setup)}`,
+      tax: [prices.monthly, prices.yearly, prices.setup].some((amount) => amount) ? this.content().tax[this.currency()][key] : '',
       parts: [
         { title: t.included, icon: 'check', tone: 'text-emerald-700', lines: item.included[key] },
         { title: t.limits, icon: 'info', tone: 'text-slate-500', lines: item.limits[key] },

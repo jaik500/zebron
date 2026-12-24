@@ -828,7 +828,8 @@ site, et dire qui agit à chaque étape. La page d’administration est en angla
 2. **To do before publishing** : lire la liste, corriger chaque ligne.
 3. **Add a package** avec deux applications. La déplacer, la masquer, l’afficher.
 4. **Preview** : anglais et français, FCFA et dollars. En dollars, le premier tarif
-   dit « Contactez-nous pour le tarif dans ce pays. »
+   n’est pas là : il n’a pas de prix en dollars. Cochez **On request** pour les
+   États-Unis et regardez de nouveau.
 5. **Publish**, puis /pricing dans une fenêtre privée après 2 minutes.
 
 **Exercice (staging)**
@@ -842,7 +843,8 @@ site, et dire qui agit à chaque étape. La page d’administration est en angla
 
 **Erreurs fréquentes**
 
-- Laisser un prix vide pour dire gratuit. Vide veut dire non proposé ; saisissez 0.
+- Laisser un prix vide pour dire gratuit. Ce pays ne le voit alors pas ; saisissez 0.
+- Écrire une mention de taxe pour un pays où le propriétaire n’a rien décidé.
 - Convertir soi-même les FCFA en dollars. Le propriétaire décide de chaque montant.
 - Enregistrer et attendre que le site change. Seul **Publish** le fait.
 - Promettre que Zebron fait respecter les limites écrites. Ce n’est pas le cas.

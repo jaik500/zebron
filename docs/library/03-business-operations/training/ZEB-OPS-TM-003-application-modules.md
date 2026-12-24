@@ -777,7 +777,8 @@ site, and say who acts at each step.
 2. **To do before publishing**: read it, correct each line.
 3. **Add a package** with two applications. Move it, hide it, show it.
 4. **Preview**: English and French, FCFA and US dollars. In US dollars, the first
-   price says "Contact us for the price in this country."
+   price is not there: it has no dollar price. Tick **On request** for the United
+   States and look again.
 5. **Publish**, then /pricing in a private window after 2 minutes.
 
 **Exercise (staging)**
@@ -790,7 +791,8 @@ site, and say who acts at each step.
 
 **Common mistakes**
 
-- Leaving a price empty to mean free. Empty means not offered; type 0.
+- Leaving a price empty to mean free. That country then does not see it; type 0.
+- Writing a tax note for a country where the owner has decided nothing.
 - Converting FCFA into dollars yourself. The owner decides each amount.
 - Saving and expecting the site to change. Only **Publish** does that.
 - Promising that Zebron enforces the limits written there. It does not.

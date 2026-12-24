@@ -11,6 +11,7 @@ import {
   PricingContent,
   emptyPriceSets,
   emptyPricing,
+  isOffered,
   parsePricing,
   priceItemTitle,
   publicPricing,
@@ -81,7 +82,7 @@ describe('price rules', () => {
 
   it('never fill in, convert or change an amount', () => {
     const { prices } = parsePricing(content(item())).content.items[0];
-    expect(prices).toEqual({ XAF: { monthly: 111, yearly: null, setup: null }, USD: { monthly: null, yearly: null, setup: null } });
+    expect(prices).toEqual({ XAF: { monthly: 111, yearly: null, setup: null, onRequest: false }, USD: { monthly: null, yearly: null, setup: null, onRequest: false } });
   });
 
   it('drop fields they do not know, so nothing private reaches the site', () => {
@@ -106,6 +107,26 @@ describe('price rules', () => {
     expect(publishProblems(content(item(), item({ id: 'test-2', name: { en: 'Large', fr: 'Grand' } })))).toEqual([]);
   });
 
+  it('allow "on request" instead of an amount, and an item offered in one country only', () => {
+    const request = item({ prices: emptyPriceSets() });
+    request.prices.XAF.onRequest = true;
+    expect(parsePricing(content(request)).content.items[0].prices.XAF.onRequest).toBe(true);
+    expect(publishProblems(content(request))).toEqual([]);
+    expect([isOffered(request, 'XAF'), isOffered(request, 'USD')]).toEqual([true, false]);
+    expect([isOffered(item(), 'XAF'), isOffered(item(), 'USD')]).toEqual([true, false]);
+    request.prices.XAF.monthly = 111;
+    expect(publishProblems(content(request)).join(' ')).toContain('not both');
+  });
+
+  it('keep a tax note per country, in both languages or none', () => {
+    const draft = { ...content(item()), tax: { XAF: { en: 'TEST tax', fr: '' }, USD: { en: '', fr: '' } } };
+    expect(parsePricing(draft).content.tax).toEqual(draft.tax);
+    expect(publishProblems(draft).join(' ')).toContain('Tax note, FCFA');
+    draft.tax.XAF.fr = 'Taxe TEST';
+    expect(publishProblems(draft)).toEqual([]);
+    expect(parsePricing({ tax: { XAF: { en: 'x'.repeat(PRICING_LIMITS.tax + 1) } } }).errors.join(' ')).toContain('at most');
+  });
+
   it('ignore hidden prices when publishing, and leave them out', () => {
     const draft = content(item(), item({ id: 'test-2', hidden: true, description: { en: '', fr: '' } }));
     expect(publishProblems(draft)).toEqual([]);
@@ -114,7 +135,7 @@ describe('price rules', () => {
 
   it('name an application, a plan and a package', () => {
     expect(priceItemTitle(item({ applications: ['appointments'] }), 'fr')).toBe('Rendez-vous');
-    expect(priceItemTitle(item({ name: { en: 'Large', fr: 'Grand' } }), 'fr')).toBe('Zebron POS : Grand');
+    expect(priceItemTitle(item({ name: { en: 'Large', fr: 'Grand' } }), 'fr')).toBe('Zebron POS\u00a0: Grand');
     expect(priceItemTitle(item({ kind: 'package', name: { en: 'TEST pack', fr: 'TEST lot' } }), 'en')).toBe('TEST pack');
   });
 });

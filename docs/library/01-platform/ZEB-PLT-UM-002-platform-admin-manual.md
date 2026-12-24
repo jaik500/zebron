@@ -126,8 +126,10 @@ and application prices of the public page `/pricing`. The Zebron owner decides
 every price; enter nothing else on zebron.org.
 
 1. **Add a package** or **Add an application**. Fill in the texts in English and
-   French, and the prices in FCFA and in US dollars. Nothing is converted.
-   Empty means not offered; 0 means free.
+   French, and the prices in FCFA and in US dollars. Nothing is converted;
+   0 means free. **On request** replaces the amounts of a country. A country with
+   neither does not see the item. Under **For the whole page**, the **Tax note** of
+   each country is shown beside its amounts.
 2. The arrows change the order, the eye hides a price, the bin deletes it.
 3. **Save draft**, then **Preview** in both languages and both currencies.
 4. Correct the list **To do before publishing**, then **Publish**. Visitors see

@@ -34,6 +34,7 @@ interface PricingState {
 }
 
 type TextField = 'name' | 'description' | 'unit';
+type AmountField = Exclude<keyof PriceSet, 'onRequest'>;
 type LinesField = 'included' | 'limits' | 'free';
 interface Edited {
   language: 'en' | 'fr';
@@ -190,16 +191,20 @@ const fingerprint = (content: PricingContent): string => JSON.stringify(parsePri
 
                           <fieldset>
                             <legend class="text-sm font-semibold text-gray-800">Prices</legend>
-                            <p class="text-xs text-gray-500">Type each currency yourself: nothing is converted. Empty means not offered; 0 means free.</p>
+                            <p class="text-xs text-gray-500">Type each currency yourself: nothing is converted. 0 means free. A country with no price and no On request does not see this at all.</p>
                             <div class="mt-1 grid gap-3 sm:grid-cols-2">
                               @for (currency of currencies; track currency) {
                                 <div class="rounded-lg border border-gray-200 p-3">
                                   <p class="text-sm font-semibold text-gray-800">{{ currency === 'XAF' ? 'Cameroon, in FCFA' : 'United States, in US dollars' }}</p>
+                                  <label class="mt-2 inline-flex cursor-pointer items-center gap-2 text-sm text-gray-700">
+                                    <input type="checkbox" [checked]="item.prices[currency].onRequest" (change)="toggleOnRequest(item, currency)" [attr.aria-label]="'On request, ' + currency" />
+                                    On request (no amount shown)
+                                  </label>
                                   @for (field of priceFields; track field.key) {
                                     <label class="mt-2 flex items-center justify-between gap-3 text-sm text-gray-700">
                                       {{ field.label }}
                                       <input type="number" min="0" [step]="currency === 'XAF' ? 1 : 0.01" inputmode="decimal" class="h-10 w-32 shrink-0 rounded-lg border border-gray-300 bg-white px-3 text-right text-sm"
-                                        [attr.aria-label]="field.label + ', ' + currency" [value]="item.prices[currency][field.key] ?? ''" (input)="setPrice(item, currency, field.key, $event)" />
+                                        [disabled]="item.prices[currency].onRequest" [attr.aria-label]="field.label + ', ' + currency" [value]="item.prices[currency][field.key] ?? ''" (input)="setPrice(item, currency, field.key, $event)" />
                                     </label>
                                   }
                                 </div>
@@ -224,7 +229,10 @@ const fingerprint = (content: PricingContent): string => JSON.stringify(parsePri
             <section class="mt-7 space-y-5 rounded-xl border border-gray-200 bg-white p-4" aria-label="For the whole page">
               <h2 class="text-lg font-bold text-navy">For the whole page</h2>
               <app-local-text-field label="Free on Zebron" hint="What costs nothing, one per line, the same lines in both languages." [rows]="4" [value]="content().free" (changed)="setFree($event)" />
-              <app-local-text-field label="Note under the prices (optional)" hint="For example, whether taxes are included." [rows]="3" [value]="content().note" (changed)="setNote($event)" />
+              @for (currency of currencies; track currency) {
+                <app-local-text-field [label]="(currency === 'XAF' ? 'Tax note for Cameroon, FCFA' : 'Tax note for the United States, US dollars') + ' (optional)'" hint="Shown beside every amount of that country, for example: VAT included. Leave empty when nothing is decided." [value]="content().tax[currency]" (changed)="setTax(currency, $event)" />
+              }
+              <app-local-text-field label="Note under the prices (optional)" hint="Shown in both countries." [rows]="3" [value]="content().note" (changed)="setNote($event)" />
             </section>
           }
         }
@@ -245,7 +253,7 @@ export class PricingAdminComponent {
     { kind: 'package', title: 'Packages', text: 'Several applications for one price. Shown first.', add: 'Add a package' },
     { kind: 'application', title: 'Applications', text: 'The price of one application on its own.', add: 'Add an application' },
   ];
-  protected readonly priceFields: { key: keyof PriceSet; label: string }[] = [
+  protected readonly priceFields: { key: AmountField; label: string }[] = [
     { key: 'monthly', label: 'Per month' },
     { key: 'yearly', label: 'Per year' },
     { key: 'setup', label: 'One-time setup fee' },
@@ -374,9 +382,21 @@ export class PricingAdminComponent {
     this.changeItem(item, (target) => (target[field][edited.language] = edited.text.split('\n')));
   }
 
-  protected setPrice(item: PriceItem, currency: PriceCurrency, field: keyof PriceSet, event: Event): void {
+  protected setPrice(item: PriceItem, currency: PriceCurrency, field: AmountField, event: Event): void {
     const value = (event.target as HTMLInputElement).valueAsNumber;
     this.changeItem(item, (target) => (target.prices[currency][field] = Number.isNaN(value) ? null : value));
+  }
+
+  /** On request replaces the amounts of that country. */
+  protected toggleOnRequest(item: PriceItem, currency: PriceCurrency): void {
+    this.changeItem(item, (target) => {
+      const onRequest = !target.prices[currency].onRequest;
+      target.prices[currency] = onRequest ? { monthly: null, yearly: null, setup: null, onRequest } : { ...target.prices[currency], onRequest };
+    });
+  }
+
+  protected setTax(currency: PriceCurrency, edited: Edited): void {
+    this.change((content) => (content.tax[currency][edited.language] = edited.text));
   }
 
   protected setFree(edited: Edited): void {
