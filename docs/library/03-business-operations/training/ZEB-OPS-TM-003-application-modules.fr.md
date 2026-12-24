@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.15
+version: 1.16
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -713,9 +713,27 @@ rembourser deux de plus. Notez l’identifiant de l’erreur (ZINV-RFD-001).
 à part. 2. Zebron renvoie-t-il l’argent MoMo ? Non, c’est le gérant ; la caisse note
 la référence. 3. Peut-on rembourser hors ligne ? Non ; vendre, oui.
 
+**Photos et noms des produits**
+
+*Démonstration :* comme gérant, **⋮ → Produits**, ouvrez un produit, remplissez **Nom en
+français** et **Nom en anglais**, **Choisir une image**, **Enregistrer**. Comme caissier,
+cherchez-le avec le nom dans l’autre langue, puis **⋮ → Trouver un article** : touchez-le
+pour le voir en grand. Passez de **EN** à **FR** et montrez que le nom change.
+
+*Exercice :* donnez à un produit une photo prise au téléphone et les deux noms.
+Vendez-le avec la caisse en anglais. Regardez le reçu : quel nom porte-t-il ?
+
+*Contrôle :* 1. Quel nom est sur le reçu ? Celui de la langue des reçus du magasin, ou le
+seul qui existe. 2. Un magasin a 800 produits avec un seul nom. Doit-il les changer ?
+Non, ils se vendent comme avant. 3. Zebron traduit-il les noms ? Non. 4. Le produit est
+lié au catalogue : où change-t-on la photo ? Dans **Équipements et inventaire → Stock**,
+une fois pour tous les magasins. 5. Un magasin peut-il copier des images sur internet ?
+Non, seulement ses propres photos.
+
 **En savoir plus :** manuel POS §4 à §14. Articles : « Zebron POS: the till for your
 shop », « Zebron POS: closing the day (cash count and Z report) », « Zebron POS:
-refunds, and correcting stock at the till ».
+refunds, and correcting stock at the till », « Zebron POS: pictures and names of your
+products », « Training: give your products pictures and two names ».
 
 ---
 
@@ -954,6 +972,8 @@ membre du personnel et la caisse de test.
 6. **Équipement, en scannant les étiquettes** : vus, manquants, à un autre lieu.
 7. **Lui donner un code** et **Imprimer son code** pour la marchandise sans
    code-barres.
+8. Ouvrez un article, trois points → **Modifier l’article** : les deux noms et une photo. Montrez-les à la caisse
+   de test.
 
 **Exercice (staging)**
 
@@ -1249,3 +1269,4 @@ scanning for equipment », « Giving equipment to people and getting it back ».
 | 1.14 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Groupes de formation : **Archiver maintenant**, 7 jours sur le tableau de bord. Approbation du propriétaire nécessaire |
 | 1.14 | 2026-12-24 | Zebron owner | Approuvé 1.2 à 1.14 ("approve") |
 | 1.15 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Module 17 : le menu en trois groupes. Approbation du propriétaire nécessaire |
+| 1.16 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Modules 13 et 17 : photos et noms des produits, Trouver un article. Approbation du propriétaire nécessaire |

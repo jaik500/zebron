@@ -30,8 +30,8 @@ export interface StockItemData {
         <button type="button" (click)="ref.close()" class="rounded-md p-1 text-slate-500 hover:bg-slate-100" [attr.aria-label]="'Close' | t"><mat-icon>close</mat-icon></button>
       </div>
       <div class="grid min-h-0 flex-1 grid-cols-2 gap-3 overflow-y-auto p-4">
-        <label class="field col-span-2">{{ 'Name in French' | t }}<input name="nameFr" [(ngModel)]="form.nameFr" maxlength="120" lang="fr" placeholder="Riz 5 kg" data-testid="stock-item-name" /></label>
-        <label class="field col-span-2">{{ 'Name in English' | t }}<input name="nameEn" [(ngModel)]="form.nameEn" maxlength="120" lang="en" placeholder="Rice 5 kg" data-testid="stock-item-name-en" />
+        <label class="field col-span-2">{{ 'Name in French' | t }}<input name="nameFr" [(ngModel)]="form.nameFr" maxlength="120" lang="fr" data-testid="stock-item-name" /></label>
+        <label class="field col-span-2">{{ 'Name in English' | t }}<input name="nameEn" [(ngModel)]="form.nameEn" maxlength="120" lang="en" data-testid="stock-item-name-en" />
           <span class="hint">{{ (unsure ? 'This item had one name, without a language. Move it to the other box if it is in English.' : 'One name is enough. With both, each person sees the one in their language.') | t }}</span>
         </label>
         <div class="col-span-2 flex items-center gap-3" data-testid="stock-item-photo">

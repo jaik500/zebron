@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.15
+version: 1.16
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -664,9 +664,27 @@ Note the error ID (ZINV-RFD-001).
 Zebron send the MoMo money back? No, the manager does; the till records the
 reference. 3. Can a refund be made offline? No; selling can.
 
+**Pictures and names of products**
+
+*Demonstrate:* as manager, **⋮ → Products**, open a product, fill in **Name in
+French** and **Name in English**, **Choose a picture**, **Save**. As cashier, search it
+with the other language's name, then **⋮ → Find an item**: tap it to see it larger.
+Switch **EN** / **FR** and show the name change.
+
+*Exercise:* give one product a picture taken with a phone and both names. Sell it with
+the till in English. Look at the receipt: which name is on it?
+
+*Check:* 1. Which name is on the receipt? The one in the store's receipt language, or
+the only one there is. 2. A shop has 800 products with one name. Must it change them?
+No, they sell as before. 3. Does Zebron translate the names? No. 4. The product is
+linked to the catalogue: where is the picture changed? In **Assets and inventory →
+Stock**, once for all stores. 5. May a shop copy pictures from the internet? No, its own
+photos only.
+
 **Read more:** POS manual §4 to §14. Articles: "Zebron POS: the till for your
 shop", "Zebron POS: closing the day (cash count and Z report)", "Zebron POS:
-refunds, and correcting stock at the till".
+refunds, and correcting stock at the till", "Zebron POS: pictures and names of your
+products", "Training: give your products pictures and two names".
 
 ---
 
@@ -885,6 +903,7 @@ to finish, about 45 minutes. You need a manager, a staff member and the test til
    stock**. The sale made during the count is not a difference.
 6. **Equipment, by scanning tags**: seen, missing, belongs elsewhere.
 7. **Give it a code** and **Print its code** for goods without a barcode.
+8. Open an item, three dots → **Change the item**: both names and a picture. Show them at the test till.
 
 **Exercise (staging)**
 
@@ -1160,3 +1179,4 @@ scanning for equipment", "Giving equipment to people and getting it back".
 | 1.14 | 2026-12-23 | Zebron platform team (written with Claude) | Training groups: **Archive now**, 7 days on the dashboard. Owner approval needed |
 | 1.14 | 2026-12-24 | Zebron owner | Approved 1.2 to 1.14 ("approve") |
 | 1.15 | 2026-12-24 | Zebron platform team (written with Claude) | Module 17: the menu in three groups. Owner approval needed |
+| 1.16 | 2026-12-24 | Zebron platform team (written with Claude) | Modules 13 and 17: pictures and names of products, Find an item. Owner approval needed |

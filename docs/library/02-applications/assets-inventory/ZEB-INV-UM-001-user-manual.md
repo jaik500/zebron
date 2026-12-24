@@ -3,7 +3,7 @@ id: ZEB-INV-UM-001
 title: "Zebron Assets & Inventory: User manual"
 application: Zebron Assets & Inventory
 type: User manual
-version: 1.1
+version: 1.2
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -255,8 +255,10 @@ lower the stock by themselves.
    **Same name: check it**. Otherwise choose **Add as a new item**.
 3. Press **Link … products**. Quantities and prices do not change.
 
-From then on, change the name, barcode and unit in **Stock**. The selling price
-stays in Zebron POS, under **Products**, for each store.
+From then on, change the names, picture, barcode and unit in **Stock**, once for all
+your stores. The selling price stays in Zebron POS, under **Products**, for each
+store. If a till product already had a picture and the item had none, the item takes
+it.
 
 ### Add an item
 
@@ -264,6 +266,17 @@ Three dots → **New stock item**. Choose **Counted by** (the unit or the
 kilogram); you cannot change it once the item has stock. Add the barcode, a
 category, how you buy it (for example a carton of 24), the usual cost, and tick
 **Has an expiry date** if it has one.
+
+**Names in French and English.** Fill in **Name in French**, **Name in English** or
+both; one is enough. Each person, and each till, sees the name in their language, or
+the only one there is. Search finds both. An item you had before has one name: open
+it with **Change the item** and move the name to the other box if it is in English. Zebron does
+not translate names by itself.
+
+**Picture (optional).** **Take a photo** (phones and tablets) or **Choose a picture**.
+The tills show it to the cashiers. Use your own photos of your goods, on a plain
+background. Zebron makes the picture small. Managers and above change it; only people
+of your organization see it.
 
 **No barcode on the goods?** Open the item, three dots → **Give it a code**,
 then **Print its code**. The tills and the counts can scan it.
@@ -763,3 +776,4 @@ help**.
 | 0.12 | 2026-12-23 | Zebron platform team (written with Claude) | Book value and Found items: the explanation is behind ⓘ on phones. Owner approval needed |
 | 1.0 | 2026-12-24 | Zebron owner | Approved ("approve"): first approved version, same text as 0.12 |
 | 1.1 | 2026-12-24 | Zebron platform team (written with Claude) | §2: the menu in three groups, Rules behind a gear. Owner approval needed |
+| 1.2 | 2026-12-24 | Zebron platform team (written with Claude) | §8: names in French and English, and a picture, for each stock item. Owner approval needed |
