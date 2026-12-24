@@ -48,6 +48,7 @@ describe('the application of each update', () => {
 
   it('shows filters only for applications with something, and the open one', () => {
     const list = listNotifications([community('1', '2026-12-17T10:00:00Z')], [update('jobs'), update('inventory', 'inventory_change_c1_1')], () => '');
+    expect(list.map((item) => item.icon)).toContain('support_agent');
     expect(tabsFor(list, 'all').map((tab) => tab.key)).toEqual(['all', 'rondconnect', 'jobs', 'helpdesk']);
     expect(tabsFor(list, 'learning').map((tab) => tab.key)).toEqual(['all', 'rondconnect', 'learning', 'jobs', 'helpdesk']);
     expect(tabsFor([], 'all').map((tab) => tab.key)).toEqual(['all']);

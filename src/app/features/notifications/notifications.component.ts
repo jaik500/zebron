@@ -84,7 +84,7 @@ import { NotificationSettingsComponent } from './notification-settings.component
         }
 
         <!-- Tabs -->
-        <div role="group" [attr.aria-label]="'Show' | t" class="mt-4 flex gap-1 overflow-x-auto rounded-full bg-brand-soft p-1 text-sm font-semibold max-sm:mt-2">
+        <div role="group" [attr.aria-label]="'Show' | t" class="mt-4 flex gap-1 overflow-x-auto rounded-3xl bg-brand-soft p-1 text-sm font-semibold [scrollbar-width:none] max-sm:mt-2 sm:flex-wrap">
           @for (item of tabs(); track item.key) {
             @let count = center.unreadIn(item.key);
             <button type="button" [attr.aria-pressed]="tab() === item.key" [attr.data-testid]="'notifications-tab-' + item.key" (click)="chooseTab(item.key)"

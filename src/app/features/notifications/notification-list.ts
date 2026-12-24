@@ -113,7 +113,7 @@ export function listNotifications(
       link: item.link === '/notifications' ? null : item.link,
       read: item.read,
       createdAt: item.createdAt,
-      icon: updateIcon(item),
+      icon: sourceOf(item) === 'helpdesk' ? 'support_agent' : updateIcon(item),
       actorName: '',
       actorPhotoUrl: '',
     })),
