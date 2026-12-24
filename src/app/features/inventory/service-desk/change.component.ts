@@ -15,7 +15,7 @@ import { InventoryBar } from '../inventory-bar.service';
 import { FIELD_STYLES } from '../inventory-ui';
 import { InventoryService, requestId } from '../inventory.service';
 import { ItemFindComponent } from './item-find.component';
-import { APPROVER_LABELS, AffectedSummary, CHANGE_DECISIONS, CHANGE_LABELS, CHANGE_PILLS, MAX_CHANGE_ITEMS, PlannedChange, momentText, readMoment } from './service-desk-model';
+import { APPROVER_LABELS, AffectedSummary, CHANGE_DECISIONS, CHANGE_LABELS, CHANGE_PILLS, MAX_CHANGE_ITEMS, PlannedChange, momentText, readMoment, startsEarly } from './service-desk-model';
 import { ServiceDeskService } from './service-desk.service';
 import { Work } from './work';
 
@@ -89,7 +89,8 @@ interface Form {
         </dl>
         <ul class="m-0 mt-3 grid list-none gap-1 border-t border-slate-100 p-0 pt-2" data-testid="change-decisions">
           @if (c.status === 'submitted' && c.step) { <li>{{ 'Waits for: {who}' | t: { who: (approvers[c.step.role] | t) } }}</li> }
-          @if (!c.step && !c.decisions.length && c.status !== 'draft') { <li>{{ 'No approval was needed.' | t }}</li> }
+          @if (c.alone) { <li>{{ 'Approved automatically: nobody else in your organization can approve it.' | t }}</li> }
+          @else if (!c.step && !c.decisions.length && c.status !== 'draft') { <li>{{ 'No approval was needed.' | t }}</li> }
           @for (item of c.decisions; track $index) { <li>{{ decisions[item.decision] | t }} · {{ item.byName }} · <span class="text-slate-500">{{ item.at | date: 'short' }}</span>@if (item.note) { <span class="block break-words text-slate-600">{{ item.note }}</span> }</li> }
           @if (c.startedAt) { <li>{{ 'Work started' | t }} · {{ c.startedByName }} · <span class="text-slate-500">{{ c.startedAt | date: 'short' }}</span></li> }
           @if (c.finishedAt) { <li>{{ 'Finished' | t }} · {{ c.finishedByName }} · <span class="text-slate-500">{{ c.finishedAt | date: 'short' }}</span></li> }
@@ -109,7 +110,12 @@ interface Form {
       } @else if (c.status === 'approved') {
         <section class="card mt-3 p-4 text-sm">
           <p class="m-0">{{ 'When you begin, press Start: Zebron keeps a picture of how everything is connected now.' | t }}</p>
-          <button type="button" class="btn btn-main mt-3" [disabled]="work.busy()" (click)="start()" data-testid="change-begin"><mat-icon>play_arrow</mat-icon>{{ 'Start' | t }}</button>
+          @if (early()) {
+            <div class="mt-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-amber-900" role="alert" data-testid="change-early">
+              <p class="m-0">{{ 'This change is planned for {when}. Start it now?' | t: { when: plannedFor(c) } }}</p>
+              <div class="mt-2 flex flex-wrap gap-2"><button type="button" class="btn btn-main" [disabled]="work.busy()" (click)="start(true)" data-testid="change-begin-now">{{ 'Start now' | t }}</button><button type="button" class="btn" (click)="early.set(false)">{{ 'No' | t }}</button></div>
+            </div>
+          } @else { <button type="button" class="btn btn-main mt-3" [disabled]="work.busy()" (click)="start()" data-testid="change-begin"><mat-icon>play_arrow</mat-icon>{{ 'Start' | t }}</button> }
         </section>
       } @else if (c.status === 'started') {
         <section class="card mt-3 grid grid-cols-1 gap-3 p-4" data-testid="change-finish">
@@ -168,6 +174,7 @@ export class PlannedChangeComponent {
   protected readonly impact = signal<AffectedSummary | null>(null);
   protected readonly note = signal('');
   protected readonly asking = signal(false);
+  protected readonly early = signal(false);
   protected readonly results = signal<Record<string, PictureComparison>>({});
   private newId = requestId();
   private asked = 0;
@@ -192,6 +199,7 @@ export class PlannedChangeComponent {
 
   private async load(id: string): Promise<void> {
     this.asking.set(false);
+    this.early.set(false);
     this.note.set('');
     if (id === 'new') {
       this.change.set(null);
@@ -258,7 +266,11 @@ export class PlannedChangeComponent {
     // What is affected may have changed: show the list as it is now, and keep the message.
     this.change.set((await this.desk.change(id).catch(() => null)) ?? this.change());
   }
-  protected start(): void {
+  protected plannedFor(change: PlannedChange): string {
+    return new Date(change.startAt).toLocaleString(this.i18n.language() === 'fr' ? 'fr' : 'en', { dateStyle: 'full', timeStyle: 'short' });
+  }
+  protected start(sure = false): void {
+    if (!sure && startsEarly(this.change()!.startAt, Date.now())) return this.early.set(true);
     void this.act('startChange', {});
   }
   protected finish(result: 'done' | 'undone'): void {

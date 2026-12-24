@@ -30,7 +30,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-ARC-005 | Access switches and delegation (design) | 1.4 | Draft (application access, §4.1, approved 23 December 2026; the rest awaits approval) | Internal | en |  | `01-platform/ZEB-PLT-ARC-005-access-switches-and-delegation.md` |
 | ZEB-PLT-ARC-006 | Shared reviews and feedback (design) | 0.2 | Draft (decisions accepted 23 December 2026; phase 1 built) | Internal | en | — | `01-platform/ZEB-PLT-ARC-006-shared-reviews-and-feedback.md` |
 | ZEB-PLT-SOP-001 | Software Release and Deployment SOP | 1.2 | Approved | Internal | en | 2027-06-05 | `01-platform/ZEB-PLT-SOP-001-release-and-deployment.md` |
-| ZEB-PLT-UM-001 | Organization owner and administrator manual | 1.23 | Approved (1.6 to 1.23 awaiting approval) | Public | en, fr | 2027-06-06 | `01-platform/ZEB-PLT-UM-001-organization-admin-manual.md`, `.fr.md` |
+| ZEB-PLT-UM-001 | Organization owner and administrator manual | 1.24 | Approved (1.6 to 1.24 awaiting approval) | Public | en, fr | 2027-06-06 | `01-platform/ZEB-PLT-UM-001-organization-admin-manual.md`, `.fr.md` |
 | ZEB-PLT-UM-002 | Platform administrator manual | 1.35 | Approved (1.16 to 1.35 awaiting approval) | Internal | en | 2027-06-06 | `01-platform/ZEB-PLT-UM-002-platform-admin-manual.md` |
 | ZEB-PLT-UM-003 | Member guide | 1.72 | Approved (1.61 to 1.72 awaiting approval) | Public | en, fr | 2027-06-06 | `01-platform/ZEB-PLT-UM-003-member-guide.md`, `.fr.md` |
 | ZEB-PLT-TM-001 | Training: Configure your organization from start to finish | 0.2 | Draft (awaiting owner approval) | Public | en, fr | 2027-06-23 | `01-platform/ZEB-PLT-TM-001-configure-your-organization.md`, `.fr.md` |
@@ -152,6 +152,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-102 | 2026-12-23: Assets & Inventory phase 4 (reminders, automatic rules, supplier invoices, book value, saved pictures, found items) | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-102-2026-12-23.md` |
 | ZEB-PLT-RN-103 | 2026-12-23: Assets & Inventory phase 5, help desk (services to ask for, response times, problems, planned changes) | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-103-2026-12-23.md` |
 | ZEB-PLT-RN-104 | 2026-12-23: private course Building Zebron, corrected articles | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-104-2026-12-23.md` |
+| ZEB-PLT-RN-105 | 2026-12-23: clearer planned changes, Learn more on the Administration cards | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-105-2026-12-23.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
@@ -178,7 +179,7 @@ The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 | ID | Title | Version | Status | Class. | Lang. | Next review | File |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | ZEB-INV-ARC-001 | Zebron Assets & Inventory (design: assets, configuration items and relationships, tags and scanning, stock, purchasing, automation, help desk) | 0.15 | Draft (phases 1 to 5 on zebron.org since 23 December 2026) | Internal | en | — | `02-applications/assets-inventory/ZEB-INV-ARC-001-assets-and-inventory.md` |
-| ZEB-INV-UM-001 | User manual | 0.10 | Draft | Public | en, fr | — | `02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.md`, `.fr.md` |
+| ZEB-INV-UM-001 | User manual | 0.11 | Draft | Public | en, fr | — | `02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.md`, `.fr.md` |
 | ZEB-INV-ERR-001 | Error catalogue (`ZINV-…`) | 0.9 | Draft | Internal | en | — | `02-applications/assets-inventory/ZEB-INV-ERR-001-error-catalogue.md` |
 
 ### Appointments

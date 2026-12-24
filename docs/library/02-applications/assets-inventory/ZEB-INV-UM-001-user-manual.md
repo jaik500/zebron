@@ -3,7 +3,7 @@ id: ZEB-INV-UM-001
 title: "Zebron Assets & Inventory: User manual"
 application: Zebron Assets & Inventory
 type: User manual
-version: 0.10
+version: 0.11
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -651,10 +651,12 @@ Before you replace, move or update something others depend on:
 3. Somebody else approves it, sends it back or rejects it. How much is affected decides
    who: normally a manager when nothing else is affected, an administrator when something
    is, an owner from 20 items. Administrators change this under **Rules → Help desk**.
-   Nobody approves their own change, except an owner who works alone.
+   Nobody approves their own change, except an owner who works alone: the change then
+   says "Approved automatically: nobody else in your organization can approve it."
 4. The people responsible for the affected items are told when it is approved, when it is
    finished and when it is cancelled.
 5. When you begin, press **Start**: Zebron keeps a picture of how everything is connected.
+   More than an hour before the planned time, it asks first: press **Start now** or **No**.
    At the end press **Finished as planned**, or **It went wrong: all is as before** and
    say why.
 6. **See what changed** compares the picture before with the one after.
@@ -733,3 +735,4 @@ help**.
 | 0.8 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-100 released is no longer marked as being tested. Owner approval needed |
 | 0.9 | 2026-12-23 | Zebron platform team (written with Claude) | Supplier invoices (§13); chapters 14 to 16: reminders, maintenance, automatic rules, book value, saved pictures and "Found this item?" (phase 4). Later chapters renumbered. Owner approval needed |
 | 0.10 | 2026-12-23 | Zebron platform team (written with Claude) | Chapter 17: help desk (services, response times, problems, planned changes). Later chapters move by one. Owner approval needed |
+| 0.11 | 2026-12-23 | Zebron platform team (written with Claude) | Chapter 17: what an owner who works alone sees, and the question before starting a change early. Owner approval needed |

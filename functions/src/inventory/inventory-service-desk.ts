@@ -248,7 +248,7 @@ async function saveChange(context: Context, data: Data): Promise<Data> {
     const [affected, desk, people] = await Promise.all([affectedBy(home, items.map((item) => item.id)), deskSettings(home), managersOf(home.organizationId, context.access)]);
     const step = changeStep(desk.changes, affected.items.length);
     const waits = needsApproval(step, {uid: caller.uid, rank}, people);
-    Object.assign(change, {affected: summaryOf(affected), step: waits ? step : null, status: waits ? "submitted" : "approved", requesterUid: caller.uid, requesterName: caller.name, dueAt: waits ? null : fields.endAt});
+    Object.assign(change, {affected: summaryOf(affected), step: waits ? step : null, alone: Boolean(step) && !waits, status: waits ? "submitted" : "approved", requesterUid: caller.uid, requesterName: caller.name, dueAt: waits ? null : fields.endAt});
     change.waitingFor = waits ? approversOf(change, people) : [];
   }
   const saved = await home.db.runTransaction(async (transaction) => {

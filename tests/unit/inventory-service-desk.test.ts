@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { startsEarly } from '../../src/app/features/inventory/service-desk/service-desk-model';
 import {
   DEFAULT_CHANGE_RULES,
   DEFAULT_HOURS,
@@ -136,5 +137,14 @@ describe('problems, changes and services', () => {
     expect(checkAnswers(offer.questions, ['Awa'])).toEqual([{ question: 'For whom?', answer: 'Awa' }]);
     expect(refused(() => checkAnswers(offer.questions, []))).toBe('ZINV-SVC-003');
     expect(refused(() => checkOffer({ name: 'X' }))).toBe('ZINV-SVC-002');
+  });
+});
+
+describe('starting a change before its time', () => {
+  const planned = Date.UTC(2026, 11, 24, 10, 5);
+  it('asks when it is more than an hour early, not when it is on time or late', () => {
+    expect(startsEarly(planned, planned - 12 * 3_600_000)).toBe(true);
+    expect(startsEarly(planned, planned - 30 * 60_000)).toBe(false);
+    expect(startsEarly(planned, planned + 3_600_000)).toBe(false);
   });
 });

@@ -138,6 +138,8 @@ export interface PlannedChange {
   requesterName: string;
   round: number;
   step: { role: Exclude<ChangeApprover, 'none'> } | null;
+  /** Went ahead without the approval the rules ask for: the owner is the only one who could give it. */
+  alone?: boolean;
   waitingFor: string[];
   decisions: { decision: 'approve' | 'change' | 'reject'; note: string; byName: string; at: number }[];
   affected: AffectedSummary | null;
@@ -212,4 +214,6 @@ export function momentText(at: number): string {
   const date = new Date(at);
   return new Date(at - date.getTimezoneOffset() * 60_000).toISOString().slice(0, 16);
 }
+/** Whether starting now is well before the planned time (more than an hour): the page asks first. */
+export const startsEarly = (startAt: number, now: number): boolean => startAt - now > 60 * 60_000;
 export const readMoment = (text: string): number => (text ? new Date(text).getTime() || 0 : 0);

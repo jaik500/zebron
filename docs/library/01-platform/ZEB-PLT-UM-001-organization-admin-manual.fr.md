@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.23
+version: 1.24
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -143,6 +143,9 @@ votre rôle :
 | **Employés** | Gestionnaires, administrateurs, propriétaires |
 | **Messagerie** | Gestionnaires et au-dessus, et le personnel ayant une boîte de service |
 | **Mon compte** (Profil, Aide et assistance) | Tout le monde |
+
+**En savoir plus** est aussi sur les cartes **Administration**, **Employés** et **Messagerie**.
+Appuyez ailleurs sur la carte pour l’ouvrir.
 
 Dans **Administration** : **Contrat et facturation**, **Demandes d’assistance**,
 **Paramètres des applications**, **Bannières du tableau de bord** et **Personnel et
@@ -685,3 +688,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.21 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §17 : demandes d’achat et approbations (Équipements et inventaire, staging seulement). Approbation du propriétaire nécessaire |
 | 1.22 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : **Accès aux applications**, qui peut voir, ouvrir, modifier et supprimer dans chaque application (en cours d'essai). Approbation du propriétaire nécessaire |
 | 1.23 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Ce que ZEB-PLT-RN-100 a publié n'est plus marqué « en cours d'essai ». Approbation du propriétaire nécessaire |
+| 1.24 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : **En savoir plus** sur les cartes Administration, Employés et Messagerie. Approbation du propriétaire nécessaire |

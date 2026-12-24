@@ -9,6 +9,7 @@ import {
   signal,
   untracked,
 } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
 
 import { MatButtonModule } from '@angular/material/button';
@@ -58,7 +59,7 @@ import { appManifestUrl } from '../../../../shared/app-install/installable-apps'
 @Component({
   selector: 'app-partner-admin',
   standalone: true,
-  imports: [
+  imports: [NgTemplateOutlet,
     TranslatePipe,RouterLink, MatButtonModule, MatIconModule, MatMenuModule, MatFormFieldModule, MatInputModule, AnnouncementBannerComponent, DashboardGridComponent, MyTrainingGroupsPanelComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
@@ -592,24 +593,7 @@ import { appManifestUrl } from '../../../../shared/app-install/installable-apps'
                       }
                     </div>
 
-                    <!-- The description is hidden until asked for, so the cards stay short. -->
-                    @if (card.description) {
-                      <button
-                        type="button"
-                        (click)="toggleDescription(card.id)"
-                        [attr.aria-expanded]="openDescriptions().has(card.id)"
-                        [attr.aria-controls]="'card-description-' + card.id"
-                        [attr.aria-label]="((openDescriptions().has(card.id) ? 'Show less' : 'Learn more') | t) + ': ' + (card.title | t)"
-                        [attr.data-testid]="'card-learn-more-' + card.id"
-                        class="-ml-2 mt-2 inline-flex min-h-9 items-center gap-1 rounded-lg px-2 text-sm font-semibold text-[color:var(--zb-accent,#007979)] hover:bg-teal-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--zb-accent,#007979)]"
-                      >
-                        {{ (openDescriptions().has(card.id) ? 'Show less' : 'Learn more') | t }}
-                        <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">{{ openDescriptions().has(card.id) ? 'expand_less' : 'expand_more' }}</mat-icon>
-                      </button>
-                      <p [id]="'card-description-' + card.id" [hidden]="!openDescriptions().has(card.id)" class="mt-1 text-sm leading-6 text-gray-500">
-                        {{ card.description | t }}
-                      </p>
-                    }
+                    <ng-container [ngTemplateOutlet]="learnMore" [ngTemplateOutletContext]="{ id: card.id, title: card.title, description: card.description }" />
 
                     @if (card.id === 'learning' && card.enabled && nextLiveSession(); as next) {
                       <a
@@ -630,6 +614,28 @@ import { appManifestUrl } from '../../../../shared/app-install/installable-apps'
               }
             </section>
           }
+
+          <!-- The description of a card is hidden until asked for, so the cards stay short.
+               Above the link that covers a management card, so pressing it does not open the card. -->
+          <ng-template #learnMore let-id="id" let-title="title" let-description="description">
+            @if (description) {
+              <button
+                  type="button"
+                  (click)="toggleDescription(id)"
+                  [attr.aria-expanded]="openDescriptions().has(id)"
+                  [attr.aria-controls]="'card-description-' + id"
+                  [attr.aria-label]="((openDescriptions().has(id) ? 'Show less' : 'Learn more') | t) + ': ' + (title | t)"
+                  [attr.data-testid]="'card-learn-more-' + id"
+                  class="relative z-10 -ml-2 mt-2 inline-flex min-h-9 items-center gap-1 rounded-lg px-2 text-sm font-semibold text-[color:var(--zb-accent,#007979)] hover:bg-teal-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--zb-accent,#007979)]"
+                >
+                  {{ (openDescriptions().has(id) ? 'Show less' : 'Learn more') | t }}
+                  <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">{{ openDescriptions().has(id) ? 'expand_less' : 'expand_more' }}</mat-icon>
+                </button>
+                <p [id]="'card-description-' + id" [hidden]="!openDescriptions().has(id)" class="mt-1 text-sm leading-6 text-gray-500">
+                  {{ description | t }}
+                </p>
+            }
+          </ng-template>
 
           <!-- =====================================================
                ADMINISTRATION
@@ -655,12 +661,9 @@ import { appManifestUrl } from '../../../../shared/app-install/installable-apps'
 
               <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
                 @if (access.canAccessAdministration()) {
-                <a
-                  [routerLink]="administrationRoute()"
-                  class="group rounded-xl border border-gray-200 bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-[color:var(--zb-accent,#007979)]/40 hover:shadow-md"
-                >
-                  <!-- Icon and title on one row -->
-                  <div class="flex items-center gap-3">
+                <div class="group relative rounded-xl border border-gray-200 bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-[color:var(--zb-accent,#007979)]/40 hover:shadow-md">
+                  <!-- The link covers the whole card -->
+                  <a [routerLink]="administrationRoute()" class="flex items-center gap-3 rounded-lg after:absolute after:inset-0 after:rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--zb-accent,#007979)]">
                     <div
                       class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[color:var(--zb-accent,#007979)]/10 text-[color:var(--zb-accent,#007979)] transition-colors group-hover:bg-[color:var(--zb-accent,#007979)] group-hover:text-white"
                     >
@@ -670,22 +673,16 @@ import { appManifestUrl } from '../../../../shared/app-install/installable-apps'
                     <h3 class="min-w-0 flex-1 text-lg font-bold text-gray-900">{{ 'Administration' | t }}</h3>
 
                     <mat-icon class="shrink-0 text-gray-300 transition-colors group-hover:text-[color:var(--zb-accent,#007979)]">arrow_forward</mat-icon>
-                  </div>
-
-                  <p class="mt-3 text-sm leading-6 text-gray-500">
-                    {{ 'Manage organization courses, members, programs, settings, notifications, and administrative operations.' | t }}
-                  </p>
-                </a>
+                  </a>
+                  <ng-container [ngTemplateOutlet]="learnMore" [ngTemplateOutletContext]="{ id: 'manage-administration', title: 'Administration', description: 'Manage organization courses, members, programs, settings, notifications, and administrative operations.' }" />
+                </div>
                 }
 
                 <!-- Employees: managers and above (the page checks again) -->
                 @if (access.isManagerOrAbove() && organizationStore.selectedOrganizationId(); as organizationId) {
-                  <a
-                    [routerLink]="['/companies', organizationId, 'employees']"
-                    data-testid="partner-employees"
-                    class="group rounded-xl border border-gray-200 bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-[color:var(--zb-accent,#007979)]/40 hover:shadow-md"
-                  >
-                    <div class="flex items-center gap-3">
+                  <div class="group relative rounded-xl border border-gray-200 bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-[color:var(--zb-accent,#007979)]/40 hover:shadow-md">
+                    <!-- The link covers the whole card -->
+                    <a [routerLink]="['/companies', organizationId, 'employees']" data-testid="partner-employees" class="flex items-center gap-3 rounded-lg after:absolute after:inset-0 after:rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--zb-accent,#007979)]">
                       <div
                         class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[color:var(--zb-accent,#007979)]/10 text-[color:var(--zb-accent,#007979)] transition-colors group-hover:bg-[color:var(--zb-accent,#007979)] group-hover:text-white"
                       >
@@ -695,19 +692,16 @@ import { appManifestUrl } from '../../../../shared/app-install/installable-apps'
                       <h3 class="min-w-0 flex-1 text-lg font-bold text-gray-900">{{ 'Employees' | t }}</h3>
 
                       <mat-icon class="shrink-0 text-gray-300 transition-colors group-hover:text-[color:var(--zb-accent,#007979)]">arrow_forward</mat-icon>
-                    </div>
-
-                    <p class="mt-3 text-sm leading-6 text-gray-500">{{ 'Employee records, documents and onboarding.' | t }}</p>
-                  </a>
+                    </a>
+                    <ng-container [ngTemplateOutlet]="learnMore" [ngTemplateOutletContext]="{ id: 'manage-employees', title: 'Employees', description: 'Employee records, documents and onboarding.' }" />
+                  </div>
                 }
 
                 <!-- Mailbox: shown here once provisioned, never in Your Workspace -->
                 @if (mailboxCard(); as mailbox) {
-                  <a
-                    [routerLink]="mailbox.route"
-                    class="group rounded-xl border border-gray-200 bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-[color:var(--zb-accent,#007979)]/40 hover:shadow-md"
-                  >
-                    <div class="flex items-center gap-3">
+                  <div class="group relative rounded-xl border border-gray-200 bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-[color:var(--zb-accent,#007979)]/40 hover:shadow-md">
+                    <!-- The link covers the whole card -->
+                    <a [routerLink]="mailbox.route" class="flex items-center gap-3 rounded-lg after:absolute after:inset-0 after:rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--zb-accent,#007979)]">
                       <div
                         class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[color:var(--zb-accent,#007979)]/10 text-[color:var(--zb-accent,#007979)] transition-colors group-hover:bg-[color:var(--zb-accent,#007979)] group-hover:text-white"
                       >
@@ -717,10 +711,9 @@ import { appManifestUrl } from '../../../../shared/app-install/installable-apps'
                       <h3 class="min-w-0 flex-1 text-lg font-bold text-gray-900">{{ mailbox.title | t }}</h3>
 
                       <mat-icon class="shrink-0 text-gray-300 transition-colors group-hover:text-[color:var(--zb-accent,#007979)]">arrow_forward</mat-icon>
-                    </div>
-
-                    <p class="mt-3 text-sm leading-6 text-gray-500">{{ mailbox.description | t }}</p>
-                  </a>
+                    </a>
+                    <ng-container [ngTemplateOutlet]="learnMore" [ngTemplateOutletContext]="{ id: 'manage-mailbox', title: mailbox.title, description: mailbox.description }" />
+                  </div>
                 }
               </div>
             </section>
@@ -866,7 +859,7 @@ export class PartnerAdminComponent implements OnInit {
     return !user.firstName?.trim() || !user.lastName?.trim();
   });
 
-  /** Application cards whose description is open; all are closed at first. */
+  /** Cards whose description is open; all are closed at first. */
   protected readonly openDescriptions = signal<ReadonlySet<string>>(new Set());
 
   protected toggleDescription(cardId: string): void {

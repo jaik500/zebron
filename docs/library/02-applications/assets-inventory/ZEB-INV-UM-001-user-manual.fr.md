@@ -3,7 +3,7 @@ id: ZEB-INV-UM-001
 title: "Zebron Équipements et inventaire : Manuel d'utilisation"
 application: Zebron Assets & Inventory
 type: User manual
-version: 0.10
+version: 0.11
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -711,11 +711,13 @@ Avant de remplacer, déplacer ou mettre à jour quelque chose dont d'autres dép
    normalement un gestionnaire si rien d'autre n'est touché, un administrateur si quelque
    chose l'est, un propriétaire à partir de 20 éléments. Les administrateurs changent cela
    sous **Règles → Service d'aide**. Personne n'approuve son propre changement, sauf un
-   propriétaire qui travaille seul.
+   propriétaire qui travaille seul : le changement indique alors « Approuvé automatiquement :
+   personne d’autre dans votre organisation ne peut l’approuver. »
 4. Les responsables des éléments touchés sont prévenus quand il est approuvé, terminé ou
    annulé.
 5. Quand vous commencez, appuyez sur **Commencer** : Zebron garde une image de la façon
-   dont tout est relié. À la fin, appuyez sur **Terminé comme prévu**, ou sur **Échec :
+   dont tout est relié. Plus d’une heure avant l’heure prévue, il demande d’abord : appuyez
+   sur **Commencer maintenant** ou **Non**. À la fin, appuyez sur **Terminé comme prévu**, ou sur **Échec :
    tout est remis comme avant** en disant pourquoi.
 6. **Voir ce qui a changé** compare l'image d'avant avec celle d'après.
 
@@ -798,3 +800,4 @@ au support Zebron avec l'étiquette de l'élément et une capture d'écran :
 | 0.8 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Ce que ZEB-PLT-RN-100 a publié n'est plus marqué « en cours d'essai ». Approbation du propriétaire nécessaire |
 | 0.9 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Factures du fournisseur (§13) ; chapitres 14 à 16 : rappels, entretien, règles automatiques, valeur comptable, images enregistrées et « Vous avez trouvé cet objet ? » (phase 4). Chapitres suivants renumérotés. Approbation du propriétaire nécessaire |
 | 0.10 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 17 : service d'aide (services, délais de réponse, problèmes, changements prévus). Les chapitres suivants avancent d'un numéro. Approbation du propriétaire nécessaire |
+| 0.11 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 17 : ce que voit un propriétaire qui travaille seul, et la question avant de commencer un changement en avance. Approbation du propriétaire nécessaire |

@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.23
+version: 1.24
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -128,6 +128,9 @@ your role:
 | **Employees** | Managers, administrators, owners |
 | **Mailbox** | Managers and above, and staff given a departmental mailbox |
 | **My Account** (Profile, Help & Support) | Everyone |
+
+**Learn more** is also on the **Administration**, **Employees** and **Mailbox** cards.
+Press anywhere else on the card to open it.
 
 Inside **Administration**: **Contract & Billing**, **Support Tickets**,
 **Application settings**, **Dashboard Banners** and **Staff & Access Management**
@@ -618,3 +621,4 @@ reason on that page; contact Zebron.
 | 1.21 | 2026-12-23 | Zebron platform team (written with Claude) | §17: purchase requests and approvals (Assets & Inventory, staging only). Owner approval needed |
 | 1.22 | 2026-12-23 | Zebron platform team (written with Claude) | §6: **Application access**, who may see, open, change and delete in each application (being tested). Owner approval needed |
 | 1.23 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-100 released is no longer marked as being tested. Owner approval needed |
+| 1.24 | 2026-12-23 | Zebron platform team (written with Claude) | §5: **Learn more** on the Administration, Employees and Mailbox cards. Owner approval needed |

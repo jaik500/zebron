@@ -210,6 +210,7 @@ describe("help desk", () => {
     await Promise.all(["admin", "manager"].map((uid) => getFirestore().doc(`organizationMemberships/${uid}_${ORG}`).update({ active: false })));
     const router = (await call("owner", "createCi", { requestId: "s1", ci: { typeId: "laptop", name: "Router", serial: "s1", storeId: "akwa" } })).items[0].ciId;
     expect(await call("owner", "saveChange", { changeId: "c1", ciIds: [router], change: plan(), submit: true })).toMatchObject({ status: "approved" });
+    expect(await read("changes/c1")).toMatchObject({ alone: true, step: null });
     await call("owner", "saveOffer", { offerId: "o1", offer: offer({ questions: [] }) });
     expect(await call("owner", "askService", { requestId: "r1", offerId: "o1", answers: [] })).toMatchObject({ status: "approved" });
   });
