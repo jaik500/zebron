@@ -1047,6 +1047,9 @@ gestionnaire, un administrateur et un propriétaire.
 4. En tant que gestionnaire : **Demandes et assistance → Mes approbations** (le
    nombre montre ce qui attend), ouvrez-la, **Renvoyer** avec une
    note. Le membre : **Modifier et envoyer**. Le gestionnaire : **Approuver**.
+
+   ![Mes approbations sur un téléphone : une demande d’achat, un changement prévu et un comptage](/images/guide/inventory/approvals.fr.png)
+
 5. En tant que gestionnaire : une demande de 2 ordinateurs (du catalogue, 300 000
    chacun) et de 5 cartons d’eau. Il ne peut pas l’approuver : c’est la sienne, et à
    partir de 100 000 il faut un administrateur.

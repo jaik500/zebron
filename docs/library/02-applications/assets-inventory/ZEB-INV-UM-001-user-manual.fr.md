@@ -82,6 +82,8 @@ décision, le plus ancien d'abord : demandes d'achat, demandes de service,
 changements prévus et comptages terminés. Le nombre à côté du nom dit combien.
 Ouvrez une ligne pour la lire, puis décidez sur sa propre page.
 
+![Mes approbations sur un téléphone : une demande d’achat, un changement prévu et un comptage](/images/guide/inventory/approvals.fr.png)
+
 Une demande ou un changement prévu n'apparaît que chez les personnes autorisées
 par les règles d'approbation, jamais chez la personne qui l'a demandé. Un comptage
 terminé apparaît chez tous les gestionnaires.
@@ -484,6 +486,8 @@ demande.
 ### Approuver (gestionnaires et au-dessus)
 
 **Demandes et assistance → Mes approbations** montre ce que vous pouvez décider.
+
+![Les boutons pour décider d’une demande d’achat](/images/guide/inventory/approve-request.fr.png)
 
 | Bouton | Ce qui se passe |
 | --- | --- |

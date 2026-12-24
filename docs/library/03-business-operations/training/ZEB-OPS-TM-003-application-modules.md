@@ -967,6 +967,9 @@ administrator and an owner.
 4. As manager: **Requests and support → My approvals** (the number shows what
    waits), open it, **Send back** with a note. As member:
    **Change and send**. As manager: **Approve**.
+
+   ![My approvals on a phone: a purchase request, a planned change and a count](/images/guide/inventory/approvals.en.png)
+
 5. As manager: a request for 2 laptops (from the catalogue, 300,000 each) and 5
    cartons of water. The manager cannot approve it: it is their own, and above
    100,000 it needs an administrator.
