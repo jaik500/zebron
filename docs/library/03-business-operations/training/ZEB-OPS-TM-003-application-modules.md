@@ -825,6 +825,11 @@ get it back.
 1. The menu: three groups, **Assets**, **Stock and purchasing**, **Requests and
    support**, with their pages below, and **Rules** behind the gear. By role:
    member (**My equipment** and **Requests** only), staff, manager, administrator.
+
+   ![The three groups on a phone, with the pages of Assets below](/images/guide/inventory/menu-assets.en.png)
+
+   ![On a phone, Rules is in the three dots](/images/guide/inventory/menu-rules.en.png)
+
 2. **Add item**: a laptop with a serial number. It gets the next tag number.
 3. **Print tag**: A4 sheet (for lasting tags), receipt paper (Epson TM-T20IV:
    temporary, not sticky, fades) or thermal label; the first free place on an

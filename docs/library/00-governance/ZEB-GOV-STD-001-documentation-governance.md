@@ -3,7 +3,7 @@ id: ZEB-GOV-STD-001
 title: Zebron Documentation Governance Standard
 application: Platform
 type: Standard
-version: 1.4
+version: 1.5
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -149,6 +149,10 @@ after a document is archived.
 - Say what is not done yet or has a limit, so nobody promises it.
 - Every procedure says who does it, what they need, what should happen, and
   what to do when it does not (section 10).
+- Pictures: manuals, training guides and knowledge articles show the main steps
+  with screenshots, in the language of the text, under
+  `public/images/guide/<area>/`. The text must be complete without them, and
+  they are retaken when the page changes.
 - Screenshots: only of fictional data (staging demo organizations), never of
   real organizations or people.
 
@@ -253,3 +257,4 @@ read in the repository and summarised into articles.
 | 1.2 | 2026-12-22 | Zebron platform team (written with Claude) | Section 7: area code INV (Zebron Assets & Inventory), error IDs `ZINV-...`; section 6: folder `02-applications/assets-inventory/`. Awaiting the owner's approval with ZEB-INV-ARC-001 |
 | 1.3 | 2026-12-23 | Zebron platform team (written with Claude) | Sections 6 and 8: folder `03-business-operations/training/`, and the internal staff training kit in French and English. Approved by the Zebron owner on 23 December 2026 with ZEB-OPS-TM-001 to 005 |
 | 1.4 | 2026-12-23 | Zebron platform team (written with Claude) | Every change also writes or corrects the training guide for the people it affects (the owner's instruction of 23 December 2026) |
+| 1.5 | 2026-12-24 | Zebron platform team (written with Claude) | §9: pictures of the main steps in manuals, training guides and articles. Owner approval needed |

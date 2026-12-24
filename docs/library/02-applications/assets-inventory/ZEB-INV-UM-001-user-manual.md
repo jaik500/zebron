@@ -62,10 +62,16 @@ each group opens on the page you used last.
 | **Stock and purchasing** (phones: **Stock**) | Stock, Counts, Transfers, Catalogue, Suppliers, Purchase orders |
 | **Requests and support** (phones: **Requests**) | Requests, My approvals, Help desk, Reminders |
 
+![The three groups on a phone, with the pages of Assets below](/images/guide/inventory/menu-assets.en.png)
+
+![The pages of Stock and purchasing](/images/guide/inventory/menu-stock.en.png)
+
 **Rules** is the gear at the top right (administrators and owners); on a phone it
 is in the three dots. You see only the pages your role allows. Members have **My
 equipment** and **Requests**, without groups. The bar and the menu stay at the top
 while you scroll; on a phone, the bar and the groups do.
+
+![On a phone, Rules is in the three dots](/images/guide/inventory/menu-rules.en.png)
 
 ### My approvals (managers and above)
 
