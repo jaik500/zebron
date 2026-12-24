@@ -157,6 +157,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-107 | 2026-12-24: notifications show their application | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-107-2026-12-24.md` |
 | ZEB-PLT-RN-108 | 2026-12-24: Assets and inventory menu in three groups | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-108-2026-12-24.md` |
 | ZEB-PLT-RN-109 | 2026-12-24: My approvals in Assets and inventory | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-109-2026-12-24.md` |
+| ZEB-PLT-RN-110 | 2026-12-24: Help desk and till fixes | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-110-2026-12-24.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
@@ -183,7 +184,7 @@ The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 | ID | Title | Version | Status | Class. | Lang. | Next review | File |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | ZEB-INV-ARC-001 | Zebron Assets & Inventory (design: assets, configuration items and relationships, tags and scanning, stock, purchasing, automation, help desk) | 0.17 | Draft (phases 1 to 5 on zebron.org since 23 December 2026) | Internal | en | — | `02-applications/assets-inventory/ZEB-INV-ARC-001-assets-and-inventory.md` |
-| ZEB-INV-UM-001 | User manual | 1.2 | Approved (1.2 awaiting approval) | Public | en, fr | 2027-06-24 | `02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.md`, `.fr.md` |
+| ZEB-INV-UM-001 | User manual | 1.3 | Approved (1.3 awaiting approval) | Public | en, fr | 2027-06-24 | `02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.md`, `.fr.md` |
 | ZEB-INV-ERR-001 | Error catalogue (`ZINV-…`) | 0.9 | Draft | Internal | en | — | `02-applications/assets-inventory/ZEB-INV-ERR-001-error-catalogue.md` |
 
 ### Appointments
