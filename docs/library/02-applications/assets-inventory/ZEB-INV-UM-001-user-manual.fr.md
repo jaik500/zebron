@@ -3,7 +3,7 @@ id: ZEB-INV-UM-001
 title: "Zebron Équipements et inventaire : Manuel d'utilisation"
 application: Zebron Assets & Inventory
 type: User manual
-version: 0.11
+version: 0.12
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -606,6 +606,7 @@ fait** montre les dernières.
 aujourd'hui, par type, lieu et année, avec un tableur à télécharger. Elle baisse en
 parts égales pendant la durée d'utilisation. C'est une estimation de gestion, **pas un
 amortissement fiscal**. Les mêmes chiffres peuvent aller sur vos tableaux de bord.
+Sur un téléphone, appuyez sur **ⓘ** à côté du titre pour lire comment elle est calculée.
 
 ## 15. Images enregistrées de la carte
 
@@ -627,7 +628,8 @@ l'étiquette existe.
 
 Les gestionnaires sont prévenus dans Zebron et lisent les messages sous **Objets
 trouvés**. Appelez la personne, puis appuyez sur **Marquer comme fait**. Les messages
-sont supprimés après 2 ans.
+sont supprimés après 2 ans. Sur un téléphone, **ⓘ** à côté du titre montre
+l’explication.
 
 ## 17. Service d'aide
 
@@ -801,3 +803,4 @@ au support Zebron avec l'étiquette de l'élément et une capture d'écran :
 | 0.9 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Factures du fournisseur (§13) ; chapitres 14 à 16 : rappels, entretien, règles automatiques, valeur comptable, images enregistrées et « Vous avez trouvé cet objet ? » (phase 4). Chapitres suivants renumérotés. Approbation du propriétaire nécessaire |
 | 0.10 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 17 : service d'aide (services, délais de réponse, problèmes, changements prévus). Les chapitres suivants avancent d'un numéro. Approbation du propriétaire nécessaire |
 | 0.11 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 17 : ce que voit un propriétaire qui travaille seul, et la question avant de commencer un changement en avance. Approbation du propriétaire nécessaire |
+| 0.12 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Valeur comptable et objets trouvés : l’explication est derrière ⓘ sur téléphone. Approbation du propriétaire nécessaire |

@@ -59,6 +59,8 @@ export interface TrainingGroup {
   memberCount: number;
   /** An admin reopened the group after its end date (it is no longer locked or archived). */
   reopened: boolean;
+  /** An admin archived the ended group before its 30 days were over. Counts only while the group is locked. */
+  archived: boolean;
   /** When the completion summary was last built (null: never). */
   summaryAt: Date | null;
   /** How people get in: added by leads, request to join (members), or apply by link. */
@@ -241,6 +243,8 @@ export const STATUS_LABELS: Record<TrainingGroupStatus, { label: string; classes
 
 /** Days after the end date before a completed group is archived. */
 export const ARCHIVE_AFTER_DAYS = 30;
+/** Days after the end date before a completed group leaves the organization dashboard. */
+export const DASHBOARD_DAYS = 7;
 const DAY = 24 * 60 * 60 * 1000;
 
 /**
@@ -252,11 +256,21 @@ export function isLocked(group: Pick<TrainingGroup, 'manualStatus' | 'startDate'
 }
 
 /**
- * Archived: locked for more than ARCHIVE_AFTER_DAYS. Archived groups leave
+ * Archived: locked for more than ARCHIVE_AFTER_DAYS, or archived by an admin before that. Archived groups leave
  * the group filters and learners' My learning, and move to the Archived tab.
  */
-export function isArchived(group: Pick<TrainingGroup, 'manualStatus' | 'startDate' | 'endDate' | 'reopened'>, now = Date.now()): boolean {
-  return isLocked(group, now) && !!group.endDate && group.endDate.getTime() + (ARCHIVE_AFTER_DAYS + 1) * DAY <= now;
+export function isArchived(group: Pick<TrainingGroup, 'manualStatus' | 'startDate' | 'endDate' | 'reopened' | 'archived'>, now = Date.now()): boolean {
+  return isLocked(group, now) && (group.archived || endedDaysAgo(group, ARCHIVE_AFTER_DAYS, now));
+}
+
+/** Shown on the organization dashboard: not archived, and not ended (and still locked) for more than DASHBOARD_DAYS. */
+export function isOnDashboard(group: Pick<TrainingGroup, 'manualStatus' | 'startDate' | 'endDate' | 'reopened' | 'archived'>, now = Date.now()): boolean {
+  return !isArchived(group, now) && !(isLocked(group, now) && endedDaysAgo(group, DASHBOARD_DAYS, now));
+}
+
+/** The end day counts whole, so the days start when it is over. */
+function endedDaysAgo(group: Pick<TrainingGroup, 'endDate'>, days: number, now: number): boolean {
+  return !!group.endDate && group.endDate.getTime() + (days + 1) * DAY <= now;
 }
 
 /**
@@ -296,6 +310,7 @@ export function newTrainingGroup(organizationId: string, leadId: string): Traini
     manualStatus: null,
     memberCount: 0,
     reopened: false,
+    archived: false,
     summaryAt: null,
     enrollmentMode: 'invite',
     enrollmentOpensAt: null,
@@ -341,6 +356,8 @@ export class TrainingGroupService {
       leadIds: [...new Set(group.leadIds)],
       instructorIds: [...new Set(group.instructorIds)],
       manualStatus: group.manualStatus,
+      // A group that runs again (new dates) is no longer archived.
+      archived: group.archived && isLocked(group),
       enrollmentMode: group.enrollmentMode,
       enrollmentOpensAt: group.enrollmentOpensAt ? Timestamp.fromDate(group.enrollmentOpensAt) : null,
       enrollmentClosesAt: group.enrollmentClosesAt ? Timestamp.fromDate(group.enrollmentClosesAt) : null,
@@ -444,7 +461,12 @@ export class TrainingGroupService {
 
   /** Owners and admins: reopen a completed group, or lock it again. */
   async setReopened(organizationId: string, groupId: string, reopened: boolean, userId: string): Promise<void> {
-    await updateDoc(doc(this.groups(organizationId), groupId), { reopened, updatedAt: serverTimestamp(), updatedBy: userId });
+    await updateDoc(doc(this.groups(organizationId), groupId), { reopened, archived: false, updatedAt: serverTimestamp(), updatedBy: userId });
+  }
+
+  /** Owners and admins: archive an ended group now, or take it out of the archive again. */
+  async setArchived(organizationId: string, groupId: string, archived: boolean, userId: string): Promise<void> {
+    await updateDoc(doc(this.groups(organizationId), groupId), { archived, updatedAt: serverTimestamp(), updatedBy: userId });
   }
 
   /** The completion summary, or null when none was built yet. */
@@ -642,6 +664,7 @@ function toGroup(id: string, organizationId: string, data: Record<string, unknow
     manualStatus: manual === 'draft' || manual === 'cancelled' ? manual : null,
     memberCount: typeof data['memberCount'] === 'number' ? data['memberCount'] : 0,
     reopened: data['reopened'] === true,
+    archived: data['archived'] === true,
     summaryAt: date(data['summaryAt']),
     enrollmentMode: data['enrollmentMode'] === 'request' || data['enrollmentMode'] === 'application' ? data['enrollmentMode'] : 'invite',
     enrollmentOpensAt: date(data['enrollmentOpensAt']),

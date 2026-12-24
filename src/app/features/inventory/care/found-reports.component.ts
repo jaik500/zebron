@@ -9,6 +9,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { InventoryBar } from '../inventory-bar.service';
 import { FIELD_STYLES } from '../inventory-ui';
 import { InventoryService } from '../inventory.service';
+import { PageNoteComponent } from '../page-note.component';
 
 interface FoundReport {
   id: string;
@@ -27,14 +28,13 @@ interface FoundReport {
   selector: 'app-found-reports',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, FormsModule, MatIconModule, RouterLink, TranslatePipe],
+  imports: [DatePipe, FormsModule, MatIconModule, PageNoteComponent, RouterLink, TranslatePipe],
   template: `
     @if (!inventory.isManager()) {
       <p class="card m-0 p-5 text-sm">{{ 'Only managers, administrators and owners can do this.' | t }} <span translate="no">(ZINV-ACC-003)</span></p>
     } @else {
       <section class="card p-4 sm:p-5">
-        <h2 class="m-0 text-sm font-semibold text-navy">{{ 'Found this item?' | t }}</h2>
-        <p class="m-0 mt-1 text-sm text-slate-600">{{ 'When somebody outside your organization scans a tag, they see your public name and logo and can write you a message. They never see what the item is or who has it.' | t }}</p>
+        <app-page-note noteId="found-note" [small]="true" heading="Found this item?" note="When somebody outside your organization scans a tag, they see your public name and logo and can write you a message. They never see what the item is or who has it." />
         @if (inventory.rank() >= 5) {
           <label class="mt-3 flex cursor-pointer items-center gap-2 text-sm font-semibold"><input type="checkbox" class="h-4 w-4" [checked]="inventory.settings()?.foundPage" [disabled]="busy()" (change)="toggle($event)" data-testid="found-switch" />{{ 'Show this page to people who scan a tag' | t }}</label>
         } @else {

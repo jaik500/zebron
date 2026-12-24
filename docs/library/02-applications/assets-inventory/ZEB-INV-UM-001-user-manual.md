@@ -3,7 +3,7 @@ id: ZEB-INV-UM-001
 title: "Zebron Assets & Inventory: User manual"
 application: Zebron Assets & Inventory
 type: User manual
-version: 0.11
+version: 0.12
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -558,6 +558,7 @@ administrators are told (ZINV-AUT-002). **What the rules did** shows the last on
 location and year, with a spreadsheet to download. It goes down in equal parts over
 the useful life. It is a management estimate, **not tax depreciation**. The same
 figures can be put on your dashboards.
+On a phone, press **ⓘ** beside the title to read how it is worked out.
 
 ## 15. Saved pictures of the map
 
@@ -575,7 +576,8 @@ logo and can leave a name, a phone number or email, and a message. They never se
 what the item is, who has it, or whether the tag exists.
 
 Managers are told in Zebron and read the messages under **Found items**. Call the
-person, then press **Mark as done**. Messages are deleted after 2 years.
+person, then press **Mark as done**. Messages are deleted after 2 years. On a phone,
+**ⓘ** beside the title shows the explanation.
 
 ## 17. Help desk
 
@@ -736,3 +738,4 @@ help**.
 | 0.9 | 2026-12-23 | Zebron platform team (written with Claude) | Supplier invoices (§13); chapters 14 to 16: reminders, maintenance, automatic rules, book value, saved pictures and "Found this item?" (phase 4). Later chapters renumbered. Owner approval needed |
 | 0.10 | 2026-12-23 | Zebron platform team (written with Claude) | Chapter 17: help desk (services, response times, problems, planned changes). Later chapters move by one. Owner approval needed |
 | 0.11 | 2026-12-23 | Zebron platform team (written with Claude) | Chapter 17: what an owner who works alone sees, and the question before starting a change early. Owner approval needed |
+| 0.12 | 2026-12-23 | Zebron platform team (written with Claude) | Book value and Found items: the explanation is behind ⓘ on phones. Owner approval needed |

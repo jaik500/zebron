@@ -28,7 +28,7 @@ import { CourseAssignment, CourseAssignmentService, isOverdue } from '../course-
 import { CourseAccessService } from '../course-access.service';
 import { CourseStore } from '../course.store';
 import { MyNotesSummaryComponent } from '../annotations/my-notes-summary.component';
-import { STATUS_LABELS, TrainingGroup, TrainingGroupService, groupStatus } from '../../training-groups/training-group.service';
+import { STATUS_LABELS, TrainingGroup, TrainingGroupService, groupStatus, isLocked } from '../../training-groups/training-group.service';
 import { MyAssignment, SUBMISSION_STATUS_LABELS, TrainingGroupAssignmentService } from '../../training-groups/training-group-assignment.service';
 import { CareerPathService } from '../../careers/career-path.service';
 import { CareerPlan } from '../../careers/career-path.model';
@@ -1063,7 +1063,8 @@ export class MyLearningComponent {
   );
 
   private async loadMyWork(organizationId: string, userId: string): Promise<void> {
-    const groups = this.myGroups();
+    // An ended group takes no more work.
+    const groups = this.myGroups().filter((group) => !isLocked(group));
     if (!groups.length) {
       this.myWork.set([]);
       return;

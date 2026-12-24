@@ -9,6 +9,7 @@ import { InventoryBar } from '../inventory-bar.service';
 import { STATUS_LABELS, money, todayText } from '../inventory-model';
 import { FIELD_STYLES } from '../inventory-ui';
 import { InventoryService } from '../inventory.service';
+import { PageNoteComponent } from '../page-note.component';
 import { ValueRow, groupValues, valueCsv } from './value-model';
 
 /** Book value of the equipment in use (design 6.4): worked out when it is opened, never stored. */
@@ -16,21 +17,23 @@ import { ValueRow, groupValues, valueCsv } from './value-model';
   selector: 'app-value-report',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormsModule, MatIconModule, RouterLink, TranslatePipe],
+  imports: [FormsModule, MatIconModule, PageNoteComponent, RouterLink, TranslatePipe],
   template: `
     @if (!inventory.isManager()) {
       <p class="card m-0 p-5 text-sm">{{ 'Only managers, administrators and owners can do this.' | t }} <span translate="no">(ZINV-ACC-003)</span></p>
     } @else {
-      <h2 class="m-0 text-lg font-semibold text-navy">{{ 'Book value of equipment' | t }}</h2>
-      <p class="m-0 mt-1 text-sm text-slate-600" data-testid="value-note">{{ 'Management estimate, not tax depreciation: the cost goes down by the same amount every month over the useful life. Items out of use, disposed of or lost are not counted.' | t }}</p>
+      <app-page-note noteId="value-note" heading="Book value of equipment" note="Management estimate, not tax depreciation: the cost goes down by the same amount every month over the useful life. Items out of use, disposed of or lost are not counted." />
 
       <div class="mt-3 flex flex-wrap items-end gap-3">
         <label class="field">{{ 'Value on' | t }}<input name="date" type="date" [ngModel]="date()" (ngModelChange)="date.set($event)" data-testid="value-date" /></label>
         <label class="field">{{ 'Group by' | t }}
           <select name="by" [ngModel]="by()" (ngModelChange)="by.set($event)" data-testid="value-by"><option value="type">{{ 'Item type' | t }}</option><option value="store">{{ 'Location' | t }}</option></select>
         </label>
-        <button type="button" class="btn btn-main" [disabled]="busy() || !date()" (click)="load()" data-testid="value-show">{{ (busy() ? 'Working it out…' : 'Show') | t }}</button>
-        @if (rows()?.length) { <button type="button" class="btn" (click)="download()" data-testid="value-csv"><mat-icon>download</mat-icon>{{ 'Download (CSV)' | t }}</button> }
+        <!-- Together, so the download stays beside Show on a narrow phone -->
+        <div class="flex items-center gap-2">
+          <button type="button" class="btn btn-main" [disabled]="busy() || !date()" (click)="load()" data-testid="value-show">{{ (busy() ? 'Working it out…' : 'Show') | t }}</button>
+          @if (rows()?.length) { <button type="button" class="btn" (click)="download()" [attr.aria-label]="'Download (CSV)' | t" [title]="'Download (CSV)' | t" data-testid="value-csv"><mat-icon aria-hidden="true">download</mat-icon></button> }
+        </div>
       </div>
       @if (error()) { <p class="error mt-3" role="alert">{{ error() }}</p> }
 

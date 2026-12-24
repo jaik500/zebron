@@ -204,6 +204,11 @@ interface AddCandidate {
                 {{ (archived() ? 'This group ended and is archived: it no longer appears in group filters or on My learning. Members and courses cannot change.' : 'This group ended and is locked: members and courses cannot change. It will be archived {0} days after the end date.') | t: [archiveDays] }}
               </span>
               @if (access.isAdmin()) {
+                @if (!archived()) {
+                  <button type="button" (click)="setArchived(true)" [disabled]="busy()" data-testid="group-archive" class="h-9 rounded-lg border border-violet-300 bg-white px-3 text-sm font-semibold text-violet-900 hover:bg-violet-100 disabled:opacity-50">{{ 'Archive now' | t }}</button>
+                } @else if (archivedEarly()) {
+                  <button type="button" (click)="setArchived(false)" [disabled]="busy()" data-testid="group-unarchive" class="h-9 rounded-lg border border-violet-300 bg-white px-3 text-sm font-semibold text-violet-900 hover:bg-violet-100 disabled:opacity-50">{{ 'Take out of the archive' | t }}</button>
+                }
                 <button type="button" (click)="setReopened(true)" [disabled]="busy()" class="h-9 rounded-lg border border-violet-300 bg-white px-3 text-sm font-semibold text-violet-900 hover:bg-violet-100 disabled:opacity-50">{{ 'Reopen' | t }}</button>
               }
             </div>
@@ -822,6 +827,8 @@ export class TrainingGroupDetailComponent implements OnInit {
 
   protected readonly locked = computed(() => !!this.group() && isLocked(this.group()!));
   protected readonly archived = computed(() => !!this.group() && isArchived(this.group()!));
+  /** Archived by hand: its 30 days are not over, so it can come back. */
+  protected readonly archivedEarly = computed(() => this.archived() && !isArchived({ ...this.group()!, archived: false }));
   protected readonly archiveDays = ARCHIVE_AFTER_DAYS;
   protected readonly summary = signal<TrainingGroupSummary | null>(null);
   protected readonly summaryBusy = signal(false);
@@ -972,10 +979,25 @@ export class TrainingGroupDetailComponent implements OnInit {
     this.error.set('');
     try {
       await this.service.setReopened(this.organizationId, this.groupId, reopened, this.userId());
-      this.group.update((group) => (group ? { ...group, reopened } : group));
+      this.group.update((group) => (group ? { ...group, reopened, archived: false } : group));
       this.notice.set({ text: reopened ? 'The group was reopened.' : 'The group is locked again.', args: [] });
     } catch (error) {
       this.logger.error('TrainingGroupDetailComponent', 'Could not change the lock.', error);
+      this.error.set('The group could not be changed. Try again.');
+    } finally {
+      this.busy.set(false);
+    }
+  }
+
+  protected async setArchived(archived: boolean): Promise<void> {
+    this.busy.set(true);
+    this.error.set('');
+    try {
+      await this.service.setArchived(this.organizationId, this.groupId, archived, this.userId());
+      this.group.update((group) => (group ? { ...group, archived } : group));
+      this.notice.set({ text: archived ? 'The group is archived. Nothing was deleted.' : 'The group is out of the archive.', args: [] });
+    } catch (error) {
+      this.logger.error('TrainingGroupDetailComponent', 'Could not change the archive.', error);
       this.error.set('The group could not be changed. Try again.');
     } finally {
       this.busy.set(false);

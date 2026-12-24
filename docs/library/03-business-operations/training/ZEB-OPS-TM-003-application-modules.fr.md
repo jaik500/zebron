@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.13
+version: 1.14
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -445,8 +445,9 @@ direct.
 
 1. Le groupe est plein (**Capacité**), il est annulé ou terminé (verrouillé), ou la
    personne n’est pas un membre actif de l’organisation.
-2. Le groupe est **Terminé** et verrouillé le lendemain, archivé après 30 jours. Rien
-   n’est supprimé ; un propriétaire ou un administrateur peut le rouvrir.
+2. Le groupe est **Terminé** et verrouillé le lendemain, quitte le tableau de bord après
+   7 jours et est archivé après 30. Rien n’est supprimé ; un propriétaire ou un
+   administrateur peut le rouvrir, ou appuyer sur **Archiver maintenant** sans attendre.
 3. Non. La séance se tient dans Jitsi, Google Meet, Zoom ou Teams.
 
 **En savoir plus :** UM-001 §12. Articles : « Training Groups: cohorts, leads and
@@ -1238,3 +1239,4 @@ scanning for equipment », « Giving equipment to people and getting it back ».
 | 1.11 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Ce que ZEB-PLT-RN-100 a publié n'est plus marqué « en cours d'essai ». Approbation du propriétaire nécessaire |
 | 1.12 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Module 17, cinquième partie : rappels, règles automatiques, factures, objets trouvés. Approbation du propriétaire nécessaire |
 | 1.13 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Module 17, sixième partie : service d’aide. Approbation du propriétaire nécessaire |
+| 1.14 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Groupes de formation : **Archiver maintenant**, 7 jours sur le tableau de bord. Approbation du propriétaire nécessaire |

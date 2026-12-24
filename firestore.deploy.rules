@@ -4415,7 +4415,7 @@ return data.keys().hasOnly([
 "organizationId", "name", "type", "description", "programName",
 "startDate", "endDate", "capacity", "deliveryMode", "location",
 "leadIds", "instructorIds", "manualStatus", "memberCount",
-"reopened", "summaryAt",
+"reopened", "archived", "summaryAt",
 "enrollmentMode", "enrollmentOpensAt", "enrollmentClosesAt", "waitlistEnabled",
 "autoApprove", "applicationQuestions", "pendingRequests", "waitlistCount",
 "createdAt", "createdBy", "updatedAt", "updatedBy"
@@ -4437,6 +4437,7 @@ return data.keys().hasOnly([
 && (data.get("manualStatus", null) == null || data.get("manualStatus", null) in ["draft", "cancelled"])
 && data.memberCount is int
 && data.get("reopened", false) is bool
+&& data.get("archived", false) is bool
 && data.get("enrollmentMode", "invite") in ["invite", "request", "application"]
 && (data.get("enrollmentOpensAt", null) == null || data.get("enrollmentOpensAt", null) is timestamp)
 && (data.get("enrollmentClosesAt", null) == null || data.get("enrollmentClosesAt", null) is timestamp)
@@ -4500,6 +4501,7 @@ isOrganizationManagerOrAbove(organizationId)
 && rs.get("leadIds", []).hasAny([request.auth.uid])
 && !isTrainingGroupLocked(rs)
 && rd.get("reopened", false) == rs.get("reopened", false)
+&& rd.get("archived", false) == rs.get("archived", false)
 )
 )
 )

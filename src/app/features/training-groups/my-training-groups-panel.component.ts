@@ -5,14 +5,16 @@ import { MatIconModule } from '@angular/material/icon';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { AuthService } from '../../core/services/auth.service';
-import { STATUS_LABELS, TrainingGroup, TrainingGroupService, groupStatus } from './training-group.service';
+import { STATUS_LABELS, TrainingGroup, TrainingGroupService, groupStatus, isLocked, isOnDashboard } from './training-group.service';
 import { MyAssignment, SUBMISSION_STATUS_LABELS, TrainingGroupAssignmentService } from './training-group-assignment.service';
 
 /**
  * "Your training groups" panel for the organization dashboard.
  *
  * Shows the signed-in person's own groups (cohorts) with a direct link to
- * each, plus their next few assignments or projects still to do. Renders
+ * each, plus their next few assignments or projects still to do. A group
+ * leaves the panel 7 days after it ends (My learning keeps it until it is
+ * archived). Renders
  * nothing for people who are not in a group, so staff and other members
  * see no change.
  *
@@ -140,10 +142,12 @@ export class MyTrainingGroupsPanelComponent {
       return;
     }
     try {
-      const groups = (await this.service.listMine(organizationId, userId)).filter((group) => group.manualStatus !== 'cancelled');
+      const groups = (await this.service.listMine(organizationId, userId)).filter((group) => group.manualStatus !== 'cancelled' && isOnDashboard(group));
       if (token !== this.loadToken) return;
       this.groups.set(groups);
-      const work = groups.length ? await this.assignments.listMineAcrossGroups(organizationId, userId, groups) : [];
+      // An ended group takes no more work, so none of it is up next or overdue.
+      const running = groups.filter((group) => !isLocked(group));
+      const work = running.length ? await this.assignments.listMineAcrossGroups(organizationId, userId, running) : [];
       if (token !== this.loadToken) return;
       this.work.set(work);
     } catch {

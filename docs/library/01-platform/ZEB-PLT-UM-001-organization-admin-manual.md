@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.24
+version: 1.25
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -481,7 +481,9 @@ Request Training Groups under **Contract & Billing → Learning**. Then:
 5. **Download PDF** gives the cohort report.
 
 The day after the end date the group is **Completed** and locked; after 30
-days it is archived. An administrator can **Reopen** it.
+days it is archived. An administrator can **Reopen** it, or press **Archive now**
+without waiting. An ended group leaves the dashboard after 7 days, and its work is no
+longer shown as overdue. To delete a group, withdraw its members first.
 
 **Knowledge Center articles** (staff and above)
 
@@ -622,3 +624,4 @@ reason on that page; contact Zebron.
 | 1.22 | 2026-12-23 | Zebron platform team (written with Claude) | §6: **Application access**, who may see, open, change and delete in each application (being tested). Owner approval needed |
 | 1.23 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-100 released is no longer marked as being tested. Owner approval needed |
 | 1.24 | 2026-12-23 | Zebron platform team (written with Claude) | §5: **Learn more** on the Administration, Employees and Mailbox cards. Owner approval needed |
+| 1.25 | 2026-12-23 | Zebron platform team (written with Claude) | §12: **Archive now**; ended training groups leave the dashboard after 7 days. Owner approval needed |

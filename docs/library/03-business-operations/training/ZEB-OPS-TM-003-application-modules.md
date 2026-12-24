@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.13
+version: 1.14
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -413,8 +413,9 @@ programs, quizzes, topics and questions", "Taking quizzes and practice tests".
 
 1. The group is full (**Capacity**), it is cancelled or completed (locked), or
    the person is not an active member of the organization.
-2. The group is **Completed** and locked the next day, archived after 30 days.
-   Nothing is deleted; an owner or administrator can **Reopen** it.
+2. The group is **Completed** and locked the next day, leaves the dashboard after 7 days
+   and is archived after 30. Nothing is deleted; an owner or administrator can **Reopen**
+   it, or press **Archive now** without waiting.
 3. No. The session runs in Jitsi, Google Meet, Zoom or Teams.
 
 **Read more:** UM-001 §12. Articles: "Training Groups: cohorts, leads and
@@ -1149,3 +1150,4 @@ scanning for equipment", "Giving equipment to people and getting it back".
 | 1.11 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-100 released is no longer marked as being tested. Owner approval needed |
 | 1.12 | 2026-12-23 | Zebron platform team (written with Claude) | Module 17, fifth part: reminders, automatic rules, invoices, found items. Owner approval needed |
 | 1.13 | 2026-12-23 | Zebron platform team (written with Claude) | Module 17, sixth part: help desk. Owner approval needed |
+| 1.14 | 2026-12-23 | Zebron platform team (written with Claude) | Training groups: **Archive now**, 7 days on the dashboard. Owner approval needed |
