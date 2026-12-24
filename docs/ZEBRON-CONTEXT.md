@@ -705,7 +705,9 @@ screenshot is fine).
   page starts in America/New_York even for a Cameroon organization.
 - Admin → Jobs reuses the employer record of the same name (slug) when the company
   number is empty, never a customer's organization (ZEB-PLT-RN-101). The archived
-  duplicates made before (4 MTN Cameroon, 1 Apave) are still in production.
+  duplicates made before, and the test organizations, were deleted from production
+  on 23 December 2026. Bright Future Academy stays there as the owner's test
+  organization: it is not a customer.
 
 **Primary direction (5 Dec 2026): Zebron as a Cameroon-focused, multi-tenant
 business software platform.** Businesses are Zebron organizations and
