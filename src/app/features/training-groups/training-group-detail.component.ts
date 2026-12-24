@@ -200,7 +200,7 @@ interface AddCandidate {
           @if (locked()) {
             <div class="mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-violet-200 bg-violet-50 px-4 py-3 text-sm text-violet-900" role="status">
               <mat-icon aria-hidden="true">lock</mat-icon>
-              <span class="min-w-0 flex-1">
+              <span class="min-w-0 flex-1 max-sm:basis-3/4">
                 {{ (archived() ? 'This group ended and is archived: it no longer appears in group filters or on My learning. Members and courses cannot change.' : 'This group ended and is locked: members and courses cannot change. It will be archived {0} days after the end date.') | t: [archiveDays] }}
               </span>
               @if (access.isAdmin()) {
@@ -215,7 +215,7 @@ interface AddCandidate {
           } @else if (current.reopened && status().label === 'Completed') {
             <div class="mt-4 flex flex-wrap items-center gap-3 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-900" role="status">
               <mat-icon aria-hidden="true">lock_open</mat-icon>
-              <span class="min-w-0 flex-1">{{ 'This group ended but was reopened, so members and courses can change.' | t }}</span>
+              <span class="min-w-0 flex-1 max-sm:basis-3/4">{{ 'This group ended but was reopened, so members and courses can change.' | t }}</span>
               @if (access.isAdmin()) {
                 <button type="button" (click)="setReopened(false)" [disabled]="busy()" class="h-9 rounded-lg border border-amber-300 bg-white px-3 text-sm font-semibold text-amber-900 hover:bg-amber-100 disabled:opacity-50">{{ 'Lock again' | t }}</button>
               }
