@@ -885,6 +885,11 @@ l’a, et comment le récupérer.
    assistance**, avec leurs pages en dessous, et les règles derrière la roue
    dentée. Selon le rôle : membre (**Mes équipements** et **Demandes** seulement),
    personnel, gestionnaire, administrateur.
+
+   ![Les trois groupes sur un téléphone, avec les pages d’Équipements en dessous](/images/guide/inventory/menu-assets.fr.png)
+
+   ![Sur un téléphone, Règles est dans les trois points](/images/guide/inventory/menu-rules.fr.png)
+
 2. **Ajouter un élément** : un ordinateur portable avec son numéro de série. Il
    reçoit le numéro d’étiquette suivant.
 3. **Imprimer l’étiquette** : feuille A4 (étiquettes durables), papier de caisse

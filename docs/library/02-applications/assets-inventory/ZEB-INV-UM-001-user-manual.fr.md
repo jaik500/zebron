@@ -63,11 +63,17 @@ dessous, et chaque groupe s'ouvre sur la dernière page que vous avez utilisée.
 | **Stock et achats** (téléphone : **Stock**) | Stock, Comptages, Transferts, Catalogue, Fournisseurs, Bons de commande |
 | **Demandes et assistance** (téléphone : **Demandes**) | Demandes, Service d’aide, Rappels |
 
+![Les trois groupes sur un téléphone, avec les pages d’Équipements en dessous](/images/guide/inventory/menu-assets.fr.png)
+
+![Les pages de Stock et achats](/images/guide/inventory/menu-stock.fr.png)
+
 **Règles** est la roue dentée en haut à droite (administrateurs et
 propriétaires) ; sur un téléphone, elle est dans les trois points. Vous ne voyez
 que les pages permises à votre rôle. Les membres ont **Mes équipements** et
 **Demandes**, sans groupes. La barre et le menu restent en haut quand vous faites
 défiler la page ; sur un téléphone, la barre et les groupes.
+
+![Sur un téléphone, Règles est dans les trois points](/images/guide/inventory/menu-rules.fr.png)
 
 ### Si quelque chose est limité pour votre rôle
 
