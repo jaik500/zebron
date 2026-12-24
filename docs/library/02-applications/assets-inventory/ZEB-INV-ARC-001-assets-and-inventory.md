@@ -3,7 +3,7 @@ id: ZEB-INV-ARC-001
 title: "Zebron Assets & Inventory (design)"
 application: Zebron Assets & Inventory
 type: Architecture
-version: 0.16
+version: 0.17
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -1496,6 +1496,46 @@ times to the people who ask, emails and SMS, times at night for one team only
 - **Not done:** public holidays, several sets of opening hours, a calendar view of
   changes, a problem starting from an item's ticket list, exporting the figures.
 
+### 15.11 Product pictures and names in two languages (design, 24 December 2026)
+
+Approved by the owner on 24 December 2026, for new cashiers who do not know
+the products yet and because each product had one name only.
+
+**Names**
+
+| Subject | Decision |
+| --- | --- |
+| Fields | `nameFr` and `nameEn` on `items/{id}` and `products/{id}`, beside `name`. At least one is filled in |
+| `name` stays | It is the main name: the French one, else the English one. Older tills and pages still open show and sell with it; orders, movements, counts and signals keep using it |
+| A name changed by an older till or page | It changes `name` only. When `name` is neither `nameFr` nor `nameEn`, `name` alone counts, in both languages (`namesOf` in the till, `readNames` in the function, `namesOf` on the website) |
+| Existing products | No migration. One name without a language shows everywhere. The form puts it in the box of the store's receipt language (in the catalogue: the French box) and says to move it if that is wrong |
+| Shown | The till and the stock pages show the name in the person's language, else the other one |
+| Receipts | A sale line keeps the name in the store's receipt language, as on the paper. The journal, reprints and refunds use that line, so past sales never change |
+| Search | The till searches both names, without regard to accents or capitals. `search` on an item holds the beginnings of the words of both names |
+| CSV of the till | Optional columns `nameFr` and `nameEn`. A file with `name` only works as before and keeps the name in the other language |
+
+**Pictures**
+
+| Subject | Decision |
+| --- | --- |
+| Where | Cloud Storage, `organizations/{org}/products/{file}`. The document holds only the file's name in `photo` (about 40 bytes), so the live catalogue stays small. A new picture has a new name: a picture kept on a device is never out of date |
+| Size | Made small in the browser: 320 pixels on the longest side, WebP (JPEG where the browser cannot write WebP), about 10 KB. The function refuses more than 60 KB |
+| Written by | `inventoryAction` only: `saveStockItem` (with `photo`) in the catalogue, copied to the product of every location; `saveProductPhoto` at the till, for a product that is not linked to the catalogue. Managers and above, within the organization's own access limits |
+| Read by | Staff and above of the organization (`storage.rules`), from the role on the sign-in token: no Firestore read |
+| Linking products | The item takes the product's picture when it has none |
+| On the till | `PhotoService` downloads the pictures of active products once, two at a time, a few seconds after the catalogue, and keeps them in the browser's Cache Storage, one cache per organization. Pictures no longer used are removed. Scanning and selling never wait for it: a picture that is not there yet is simply not shown |
+| Deleted | The old file when a picture is replaced or removed; all of them with the POS data when Assets & Inventory is not used |
+| Cost for 1,000 products | About 10 MB in Storage and one download of 10 MB per till; one function run per picture added; no extra Firestore reads |
+
+**Release order**: `storage.rules` and the CORS setting of the bucket (the
+till's address must be allowed, `storage.cors.json`); functions
+`inventoryAction` and `runDueDataDeletions`; rules of `zebron-pos`; the
+website and the till. The new till works with the old function (only saving a
+picture fails), and older tills keep selling with the new rules.
+
+**Not built**: "Suggest translations" (AI proposes the other name, the manager
+approves), decided for later. Pictures for equipment models.
+
 ## 16. Decisions for the owner
 
 1. **Stock ledger shared with POS.** A: one ledger in the business data home
@@ -1645,3 +1685,4 @@ with phase 1). Messages people can meet show the ID.
 | 0.14 | 2026-12-23 | Zebron platform team (written with Claude) | Decision 17: phase 5 (help desk) is built; its design in section 15.9. Owner approval needed |
 | 0.15 | 2026-12-23 | Zebron platform team (written with Claude) | Phase 5 built: section 15.10. Owner approval needed |
 | 0.16 | 2026-12-24 | Zebron platform team (written with Claude) | §5: the menu in three groups. Owner approval needed |
+| 0.17 | 2026-12-24 | Zebron platform team (written with Claude) | Section 15.11: product pictures and names in French and English. Owner approval needed |

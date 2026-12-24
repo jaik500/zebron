@@ -1,12 +1,14 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 
+import { I18nService } from '../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { FIELD_STYLES } from '../inventory-ui';
 import { InventoryService, requestId } from '../inventory.service';
-import type { StockItem } from '../stock/stock-model';
+import { shrinkProductPhoto } from '../photo';
+import { type StockItem, namesOf } from '../stock/stock-model';
 
 export interface StockItemData {
   item?: StockItem;
@@ -28,7 +30,22 @@ export interface StockItemData {
         <button type="button" (click)="ref.close()" class="rounded-md p-1 text-slate-500 hover:bg-slate-100" [attr.aria-label]="'Close' | t"><mat-icon>close</mat-icon></button>
       </div>
       <div class="grid min-h-0 flex-1 grid-cols-2 gap-3 overflow-y-auto p-4">
-        <label class="field col-span-2">{{ 'Name' | t }}<input name="name" [(ngModel)]="form.name" maxlength="120" required [placeholder]="'For example Rice 5 kg' | t" data-testid="stock-item-name" /></label>
+        <label class="field col-span-2">{{ 'Name in French' | t }}<input name="nameFr" [(ngModel)]="form.nameFr" maxlength="120" lang="fr" placeholder="Riz 5 kg" data-testid="stock-item-name" /></label>
+        <label class="field col-span-2">{{ 'Name in English' | t }}<input name="nameEn" [(ngModel)]="form.nameEn" maxlength="120" lang="en" placeholder="Rice 5 kg" data-testid="stock-item-name-en" />
+          <span class="hint">{{ (unsure ? 'This item had one name, without a language. Move it to the other box if it is in English.' : 'One name is enough. With both, each person sees the one in their language.') | t }}</span>
+        </label>
+        <div class="col-span-2 flex items-center gap-3" data-testid="stock-item-photo">
+          @if (shown()) { <img [src]="shown()" class="h-20 w-20 shrink-0 rounded-xl border border-slate-200 bg-white object-contain" [alt]="'Picture' | t" /> }
+          <div class="min-w-0 flex-1">
+            <p class="m-0 text-[13px] font-semibold">{{ 'Picture (optional)' | t }}</p>
+            <div class="mt-1 flex flex-wrap gap-2">
+              <label class="btn btn-small camera cursor-pointer"><mat-icon>photo_camera</mat-icon>{{ 'Take a photo' | t }}<input type="file" accept="image/*" capture="environment" class="sr-only" (change)="take($event)" /></label>
+              <label class="btn btn-small cursor-pointer"><mat-icon>image</mat-icon>{{ 'Choose a picture' | t }}<input type="file" accept="image/*" class="sr-only" (change)="take($event)" data-testid="stock-item-photo-file" /></label>
+              @if (shown()) { <button type="button" class="btn btn-small" (click)="clear()">{{ 'Remove' | t }}</button> }
+            </div>
+            <p class="hint m-0 mt-1">{{ 'Use your own photos of your goods. The tills show the picture to the cashiers.' | t }}</p>
+          </div>
+        </div>
         <label class="field">{{ 'Counted by' | t }}
           <select name="unit" [(ngModel)]="form.unit" [disabled]="used">
             <option value="unit">{{ 'the unit' | t }}</option>
@@ -57,12 +74,14 @@ export interface StockItemData {
       </div>
     </form>
   `,
-  styles: [FIELD_STYLES],
+  // Only phones and tablets have a camera to open; elsewhere "Choose a picture" does the same.
+  styles: [FIELD_STYLES, '.camera { display: none; } @media (pointer: coarse) { .camera { display: inline-flex; } }'],
 })
 export class StockItemDialogComponent {
   protected readonly data = inject<StockItemData>(MAT_DIALOG_DATA);
   protected readonly ref = inject<MatDialogRef<StockItemDialogComponent, string>>(MatDialogRef);
   private readonly inventory = inject(InventoryService);
+  private readonly i18n = inject(I18nService);
 
   protected readonly busy = signal(false);
   protected readonly error = signal('');
@@ -70,8 +89,16 @@ export class StockItemDialogComponent {
   /** Kept while the form is open, so a second press adds nothing twice. */
   private readonly itemId = this.data.item?.id ?? requestId();
   protected barcodes = this.data.item?.barcodes.join(', ') ?? this.data.barcode ?? '';
+  private readonly names = namesOf(this.data.item ?? { name: '' });
+  /** An item from before names had a language: its name is proposed as the French one. */
+  protected readonly unsure = !!this.data.item?.name && !this.names.nameFr && !this.names.nameEn;
+  /** The picture as shown: the saved one, or the one just chosen. */
+  protected readonly shown = signal('');
+  /** What to save: a new picture, '' to remove it, undefined when it stays. */
+  private photo: string | undefined;
   protected form = {
-    name: this.data.item?.name ?? '',
+    nameFr: this.unsure ? (this.data.item?.name ?? '') : this.names.nameFr,
+    nameEn: this.names.nameEn,
     unit: this.data.item?.unit ?? 'unit',
     category: this.data.item?.category ?? '',
     purchaseUnit: this.data.item?.purchaseUnit ?? '',
@@ -82,12 +109,43 @@ export class StockItemDialogComponent {
     active: this.data.item?.active ?? true,
   };
 
+  constructor() {
+    const file = this.data.item?.photo;
+    if (file) {
+      this.inventory.productPhoto(file).then(
+        (address) => (this.photo === undefined ? this.shown.set(address) : undefined),
+        () => undefined,
+      );
+    }
+    inject(DestroyRef).onDestroy(() => URL.revokeObjectURL(this.shown()));
+  }
+
+  protected async take(event: Event): Promise<void> {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    input.value = '';
+    if (!file) return;
+    this.error.set('');
+    try {
+      this.photo = await shrinkProductPhoto(file);
+      this.shown.set(this.photo);
+    } catch {
+      this.error.set(this.i18n.t('This photo could not be read. Try another one.'));
+    }
+  }
+
+  protected clear(): void {
+    this.photo = '';
+    this.shown.set('');
+  }
+
   protected async save(): Promise<void> {
     if (this.busy()) return;
+    if (!this.form.nameFr.trim() && !this.form.nameEn.trim()) return this.error.set(this.i18n.t('Give the item a name.'));
     this.busy.set(true);
     this.error.set('');
     try {
-      await this.inventory.call('saveStockItem', { itemId: this.itemId, item: { ...this.form, barcodes: this.barcodes.split(/[,;\s]+/).filter(Boolean) } });
+      await this.inventory.call('saveStockItem', { itemId: this.itemId, ...(this.photo === undefined ? {} : { photo: this.photo }), item: { ...this.form, barcodes: this.barcodes.split(/[,;\s]+/).filter(Boolean) } });
       this.ref.close(this.itemId);
     } catch (error) {
       this.error.set(this.inventory.explain(error));

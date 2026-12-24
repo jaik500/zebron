@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
@@ -13,7 +13,7 @@ import { InventoryDialogs } from '../inventory-dialogs.service';
 import { dueState, money } from '../inventory-model';
 import { FIELD_STYLES } from '../inventory-ui';
 import { InventoryService } from '../inventory.service';
-import { Batch, MOVE_STOCK_ICONS, MOVE_TITLES, Movement, REASON_LABELS, STATE_LABELS, StockItem, StockProduct, WHY_LABELS, allocate, quantity, signed, stockState } from './stock-model';
+import { Batch, MOVE_STOCK_ICONS, MOVE_TITLES, Movement, REASON_LABELS, STATE_LABELS, StockItem, StockProduct, WHY_LABELS, allocate, nameIn, otherName, quantity, signed, stockState } from './stock-model';
 import { StockService } from './stock.service';
 
 /** One item of stock: how much is at each location, its batches, and its ledger at the location chosen. */
@@ -29,8 +29,14 @@ import { StockService } from './stock.service';
     }
     @if (item(); as it) {
       <section class="card mt-3 p-3 sm:p-5" data-testid="stock-item">
-        <h2 class="m-0 text-lg font-semibold break-words text-navy">{{ it.name }}</h2>
-        <p class="m-0 text-sm break-words text-slate-600">{{ line(it) }}</p>
+        <div class="flex items-start gap-3">
+          @if (photo()) { <img [src]="photo()" class="h-20 w-20 shrink-0 rounded-xl border border-slate-200 bg-white object-contain" [alt]="nameIn(it, language())" data-testid="stock-item-photo" /> }
+          <div class="min-w-0 flex-1">
+            <h2 class="m-0 text-lg font-semibold break-words text-navy">{{ nameIn(it, language()) }}</h2>
+            @if (otherName(it, language()); as other) { <p class="m-0 text-sm break-words text-slate-600" data-testid="stock-item-other-name">{{ other }}</p> }
+            <p class="m-0 text-sm break-words text-slate-600">{{ line(it) }}</p>
+          </div>
+        </div>
         @if (it.costPrice !== null && inventory.isManager()) {
           <p class="m-0 text-sm text-slate-600">{{ 'Last cost: {price}' | t: { price: price(it.costPrice) } }}@if (it.perPurchaseUnit) { · {{ '{count} in one {name}' | t: { count: it.perPurchaseUnit, name: it.purchaseUnit || ('carton' | t) } }} }</p>
         }
@@ -127,6 +133,10 @@ export class StockItemComponent {
   protected readonly reasons = REASON_LABELS;
   protected readonly stateLabels = STATE_LABELS;
   protected readonly state = stockState;
+  protected readonly nameIn = nameIn;
+  protected readonly otherName = otherName;
+  protected readonly language = computed(() => this.i18n.language());
+  protected readonly photo = signal('');
   protected readonly base = computed(() => `/partner/org/${this.inventory.organizationId()}/inventory`);
 
   private readonly route = inject(ActivatedRoute).snapshot;
@@ -147,7 +157,15 @@ export class StockItemComponent {
 
   constructor() {
     this.bar.use({});
+    inject(DestroyRef).onDestroy(() => URL.revokeObjectURL(this.photo()));
     void this.load();
+  }
+
+  /** The page does not wait for the picture, nor need it. */
+  private async showPhoto(item: StockItem): Promise<void> {
+    const address = item.photo ? await this.inventory.productPhoto(item.photo).catch(() => '') : '';
+    URL.revokeObjectURL(this.photo());
+    this.photo.set(address);
   }
 
   private menu(item: StockItem): void {
@@ -165,6 +183,7 @@ export class StockItemComponent {
       if (!item) throw new Error(this.inventory.message('ZINV-AST-005', 'This item no longer exists. Reload the page.'));
       const [{ products }] = await this.stock.everywhere([item]);
       this.item.set(item);
+      void this.showPhoto(item);
       this.products.set(products);
       this.menu(item);
       this.choose(products.find((product) => product.storeId === this.storeId())?.storeId ?? products[0]?.storeId ?? '');

@@ -44,7 +44,7 @@ import {relationshipTypes} from "./inventory-graph";
 import {keepPhoto, withPhoto} from "./inventory-photos";
 import {PURCHASE_ACTIONS} from "./inventory-purchasing";
 import {DESK_ACTIONS} from "./inventory-service-desk";
-import {POS_ACTIONS, STOCK_ACTIONS} from "./inventory-stock";
+import {POS_ACTIONS, STOCK_ACTIONS, TILL_ACTIONS} from "./inventory-stock";
 import {Home, Writes, dataHome, keyOf, today} from "./inventory-store";
 import {notifyPeople, organizationLanguage} from "./inventory-notify";
 import {countRepair, ticketOfItem, ticketsOfItem} from "./ticket-links";
@@ -749,8 +749,8 @@ export async function runInventoryAction(request: CallableRequest<unknown>): Pro
     if (!roleRank) throw refuseRank(RANK.staff);
     // A till refunds and adjusts stock also where only Zebron POS is on.
     if (!inventory && !(pos && POS_ACTIONS.includes(String(data.op)))) throw new InventoryError("ZINV-ACC-001", "Assets & Inventory is not switched on for this organization.");
-    // The organization's own limits (Administration, Application access). A refund belongs to the till.
-    const levels = access[!inventory || data.op === "refundSale" ? "pos" : "assets-inventory"];
+    // The organization's own limits (Administration, Application access).
+    const levels = access[!inventory || TILL_ACTIONS.includes(String(data.op)) ? "pos" : "assets-inventory"];
     const [rank, deleting] = [effectiveRank(roleRank, levels), deletingRank(roleRank, levels)];
     limited = rank < roleRank || deleting < roleRank;
     return await action({home, caller, rank, deletingRank: deleting, access: levels, inventory, pos}, data);

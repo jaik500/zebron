@@ -17,6 +17,8 @@ export function toProduct(storeId: string, id: string, data: DocumentData): Stoc
     storeId,
     itemId: text(data['itemId']),
     name: text(data['name']),
+    nameFr: text(data['nameFr']),
+    nameEn: text(data['nameEn']),
     category: text(data['category']),
     barcode,
     codes: barcode && !codes.includes(barcode) ? [...codes, barcode] : codes,
@@ -35,6 +37,9 @@ export function toItem(id: string, data: DocumentData): StockItem {
   return {
     id,
     name: text(data['name']),
+    nameFr: text(data['nameFr']),
+    nameEn: text(data['nameEn']),
+    photo: text(data['photo']),
     sku: text(data['sku']),
     category: text(data['category']),
     barcodes: list<unknown>(data['barcodes']).map(String),

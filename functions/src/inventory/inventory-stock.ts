@@ -9,10 +9,11 @@
 import {DocumentReference, DocumentSnapshot, FieldValue, Transaction} from "firebase-admin/firestore";
 import {Context, ID, audit, id, need, notFound, settingsOf, storeOf} from "./inventory-context";
 import {CURRENCIES, Data, InventoryError, RANK, cleanDate, cleanNote, cleanNumber, cleanText, formatTag, searchTerms, sortName, takeTags} from "./inventory-core";
+import {dropProductPhoto, keepProductPhoto, productPhotoPath, withPhoto} from "./inventory-photos";
 import {Home, Writes} from "./inventory-store";
 import {
   ADJUST_REASONS, Batch, MAX_LINK_LINES, MAX_MOVE_LINES, MOVE_KINDS, REFUND_METHODS, StockItemFields, StockMoveKind, Unit, addBatch, allocate, arrivedBatches,
-  averageCost, checkMoveLines, checkQty, checkStockItem, mainCode, moveChange, planRefund, readBatches, refuseBelowZero, round3, signalChange, takeFirst,
+  averageCost, checkMoveLines, checkQty, checkStockItem, mainCode, moveChange, planRefund, readBatches, readNames, refuseBelowZero, round3, signalChange, takeFirst,
   takeFromBatch,
 } from "./stock-core";
 
@@ -92,7 +93,7 @@ async function alreadyDone(transaction: Transaction, home: Home, storeId: string
 
 /** What a product takes from its item. The till's own fields (price, tax, quick key, code) stay the store's. */
 const copied = (item: Data): Data => ({
-  itemId: item.id, name: item.name, sortName: item.sortName, category: item.category ?? "", unit: item.unit,
+  itemId: item.id, ...readNames(item), photo: item.photo ?? "", sortName: item.sortName, category: item.category ?? "", unit: item.unit,
   codes: [...(item.barcodes as string[] ?? []), ...(item.internalCode ? [item.internalCode as string] : [])],
 });
 
@@ -152,29 +153,39 @@ async function refuseUsedBarcodes(home: Home, barcodes: string[], itemId: string
   if (other) throw new InventoryError("ZINV-TAG-001", "The barcode is already used by “{name}”.", "already-exists", {name: String(other.get("name"))});
 }
 
+/** What an item is found by: both names, its codes and its category. */
+const itemSearch = (item: Data): string[] => {
+  const {name, nameEn} = readNames(item);
+  return searchTerms(name, String(item.sku ?? ""), ...(item.barcodes as string[] ?? []), String(item.internalCode ?? ""), String(item.category ?? ""), nameEn);
+};
 const itemValues = (fields: StockItemFields, internalCode: string): Data => ({
-  ...fields, sortName: sortName(fields.name),
-  search: searchTerms(fields.name, fields.sku, ...fields.barcodes, internalCode, fields.category), updatedAt: FieldValue.serverTimestamp(),
+  ...fields, sortName: sortName(fields.name), search: itemSearch({...fields, internalCode}), updatedAt: FieldValue.serverTimestamp(),
 });
 
-/** Adds or changes a stocked item; its name, category and codes are copied to every location's product. */
+/**
+ * Adds or changes a stocked item; its names, picture, category and codes are
+ * copied to every location's product. `photo`: a new picture, "" to remove
+ * it, left out when it stays.
+ */
 async function saveStockItem(context: Context, data: Data): Promise<Data> {
   need(context, RANK.manager);
   const {home, caller} = context;
-  const fields = checkStockItem(data.item);
-  const settings = await settingsOf(home);
   const itemId = id(data.itemId);
-  await refuseUsedBarcodes(home, fields.barcodes, itemId);
-  await home.db.runTransaction(async (transaction) => {
+  const sent = checkStockItem(data.item);
+  const settings = await settingsOf(home);
+  await refuseUsedBarcodes(home, sent.barcodes, itemId);
+  const photo = data.photo === undefined ? null : await keepProductPhoto(context, data.photo);
+  const replaced = await withPhoto(photo ? productPhotoPath(home.organizationId, photo) : "", () => home.db.runTransaction(async (transaction) => {
     const before = await transaction.get(itemRef(home, itemId));
     if (before.exists && before.get("kind") !== "stock") throw notFound();
+    const fields = checkStockItem(data.item, before.data());
     const places = Object.entries(placesOf(before.data()));
     if (places.length && before.get("unit") !== fields.unit) {
       throw new InventoryError("ZINV-STK-007", "The unit cannot change once the item has stock at a location. Add a new item instead.", "failed-precondition");
     }
     const internalCode = String(before.get("internalCode") ?? "");
     const products = places.length ? await transaction.getAll(...places.map(([storeId, productId]) => productRef(home, storeId, productId))) : [];
-    const values = itemValues(fields, internalCode);
+    const values = {...itemValues(fields, internalCode), photo: photo ?? before.get("photo") ?? ""};
     transaction.set(before.ref, before.exists ? values : {
       kind: "stock", ...values, internalCode: "", stocked: {}, currency: settings.currency ?? CURRENCIES[0],
       createdBy: caller.uid, createdAt: FieldValue.serverTimestamp(),
@@ -190,8 +201,31 @@ async function saveStockItem(context: Context, data: Data): Promise<Data> {
         ...patch, ...(known ? {} : {barcode: mainCode(fields.barcodes, internalCode)}), ...(fields.active ? {} : {active: false}), updatedAt: FieldValue.serverTimestamp(),
       });
     }
-  });
+    return photo === null ? "" : before.get("photo");
+  }));
+  await dropProductPhoto(context, replaced);
   return {itemId};
+}
+
+/** The picture of a product the till looks after itself; with a catalogue item, the picture is the item's. */
+async function saveProductPhoto(context: Context, data: Data): Promise<Data> {
+  need(context, RANK.manager);
+  const {home, pos} = context;
+  if (!pos) throw new InventoryError("ZINV-ACC-001", "Zebron POS is not switched on for this organization.");
+  const store = await storeOf(home, data.storeId);
+  const ref = productRef(home, store.id, id(data.productId));
+  const photo = await keepProductPhoto(context, data.photo);
+  const replaced = await withPhoto(photo ? productPhotoPath(home.organizationId, photo) : "", () => home.db.runTransaction(async (transaction) => {
+    const product = await transaction.get(ref);
+    if (!product.exists) throw notFound();
+    if (product.get("itemId")) {
+      throw new InventoryError("ZINV-STK-017", "The picture of “{name}” comes from the catalogue. Change it in Zebron (Assets and inventory → Stock).", "failed-precondition", {name: String(product.get("name"))});
+    }
+    transaction.update(ref, {photo, updatedAt: FieldValue.serverTimestamp()});
+    return product.get("photo");
+  }));
+  await dropProductPhoto(context, replaced);
+  return {photo};
 }
 
 /** Gives items without a barcode the organization's own code (DS-ITM-0001), to print and scan like a tag. */
@@ -220,7 +254,7 @@ async function giveCodes(context: Context, data: Data): Promise<Data> {
       transaction.set(home.tenant.collection("tags").doc(code), {itemId: item.id, createdAt: FieldValue.serverTimestamp(), createdBy: caller.uid, printCount: 0, replacedCount: 0});
       transaction.update(itemRef(home, String(item.id)), {
         internalCode: code, updatedAt: FieldValue.serverTimestamp(),
-        search: searchTerms(String(item.name), String(item.sku ?? ""), ...(item.barcodes as string[] ?? []), code, String(item.category ?? "")),
+        search: itemSearch({...item, internalCode: code}),
       });
       result.push({itemId: item.id, code, name: item.name});
     });
@@ -257,31 +291,35 @@ async function linkProducts(context: Context, data: Data): Promise<Data> {
         const barcode = cleanText(product.barcode, 48);
         const target = itemId || productId;
         await refuseUsedBarcodes(home, barcode ? [barcode] : [], target);
-        await home.db.runTransaction(async (transaction) => {
+        const unused = await home.db.runTransaction(async (transaction) => {
           const [current, item] = await transaction.getAll(productRef(home, store.id, productId), itemRef(home, target));
           if (!current.exists) throw notFound();
-          if (current.get("itemId")) return;
+          if (current.get("itemId")) return "";
           if (itemId || item.exists) {
             const found = itemData(item);
             const place = placesOf(found)[store.id];
             if (place && place !== productId) throw new InventoryError("ZINV-STK-008", "“{name}” already has a product at this location.", "already-exists", {name: String(found.name)});
             if (found.unit !== (current.get("unit") === "kg" ? "kg" : "unit")) throw new InventoryError("ZINV-STK-009", "“{name}” is counted in another unit. Link it to another item.", "failed-precondition", {name: String(found.name)});
             const barcodes = [...new Set([...(found.barcodes as string[] ?? []), ...(barcode ? [barcode] : [])])].slice(0, 10);
+            // The item's picture counts; without one it takes the product's.
+            const photo = found.photo || current.get("photo") || "";
             transaction.update(item.ref, {
-              barcodes, search: searchTerms(String(found.name), String(found.sku ?? ""), ...barcodes, String(found.internalCode ?? ""), String(found.category ?? "")),
+              barcodes, photo, search: itemSearch({...found, barcodes}),
               [`stocked.${store.id}`]: productId, updatedAt: FieldValue.serverTimestamp(),
             });
-            transaction.update(current.ref, {...copied({...found, barcodes}), updatedAt: FieldValue.serverTimestamp()});
-            return;
+            transaction.update(current.ref, {...copied({...found, barcodes, photo}), updatedAt: FieldValue.serverTimestamp()});
+            return photo === current.get("photo") ? "" : current.get("photo");
           }
-          const fields = checkStockItem({name: String(product.name ?? "").padEnd(2, "."), barcodes: barcode ? [barcode] : [], unit: product.unit});
-          const values = itemValues(fields, "");
+          const fields = checkStockItem({...readNames(product), name: String(product.name ?? "").padEnd(2, "."), barcodes: barcode ? [barcode] : [], unit: product.unit});
+          const values = {...itemValues(fields, ""), photo: current.get("photo") ?? ""};
           transaction.set(item.ref, {
             kind: "stock", ...values, internalCode: "", stocked: {[store.id]: productId}, currency: settings.currency ?? CURRENCIES[0],
             createdBy: caller.uid, createdAt: FieldValue.serverTimestamp(),
           });
           transaction.update(current.ref, {...copied({...values, id: target}), updatedAt: FieldValue.serverTimestamp()});
+          return "";
         });
+        await dropProductPhoto(context, unused);
         linked++;
       } catch (error) {
         if (!(error instanceof InventoryError)) throw error;
@@ -588,7 +626,9 @@ async function saveBatches(context: Context, data: Data): Promise<Data> {
 }
 
 export const STOCK_ACTIONS: Record<string, (context: Context, data: Data) => Promise<Data>> = {
-  saveStockItem, giveCodes, linkProducts, saveLevels, stockMove, sendTransfer, receiveTransfer, cancelTransfer, saveBatches, refundSale,
+  saveStockItem, saveProductPhoto, giveCodes, linkProducts, saveLevels, stockMove, sendTransfer, receiveTransfer, cancelTransfer, saveBatches, refundSale,
 };
 /** What Zebron POS may use without Assets & Inventory. */
-export const POS_ACTIONS = ["stockMove", "refundSale"];
+export const POS_ACTIONS = ["stockMove", "refundSale", "saveProductPhoto"];
+/** What belongs to the till also with Assets & Inventory on: the organization's limits for Zebron POS apply. */
+export const TILL_ACTIONS = ["refundSale", "saveProductPhoto"];

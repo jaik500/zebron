@@ -191,6 +191,7 @@ async function deletePosData(organizationId: string): Promise<number> {
     await writer.close();
   } else {
     await getFirestore(dataHome).recursiveDelete(tenant, writer);
+    await getStorage().bucket().deleteFiles({prefix: `organizations/${organizationId}/products/`});
   }
   if (!inventory.exists && dataHome !== POS_DATABASE_ID) {
     // The directory document in the shared database (it holds no sales).

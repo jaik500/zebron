@@ -6,7 +6,15 @@
  * Run: npx firebase emulators:exec --only firestore --project zebron-test
  *        "npx vitest run tests/integration/inventory-stock.test.ts"
  */
-import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { afterAll, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
+
+const files = vi.hoisted(() => ({ saved: [] as string[], deleted: [] as string[] }));
+vi.mock("../../functions/node_modules/firebase-admin/lib/esm/storage/index.js", () => ({
+  getStorage: () => ({ bucket: () => ({ file: (path: string) => ({
+    save: async () => void files.saved.push(path),
+    delete: async () => void files.deleted.push(path),
+  }) }) }),
+}));
 
 import { deleteApp, getApps } from "../../functions/node_modules/firebase-admin/lib/app";
 import { FieldValue, Timestamp, getFirestore } from "../../functions/node_modules/firebase-admin/lib/firestore";
@@ -16,6 +24,8 @@ import { inventoryHome } from "../../functions/src/inventory/inventory-store";
 import { syncPosTenant } from "../../functions/src/pos-tenants";
 
 const ORG = "org_stock";
+const PICTURE = `data:image/webp;base64,${Buffer.from("RIFF0000WEBPpicture").toString("base64")}`;
+const pathOf = (file: string) => `organizations/${ORG}/products/${file}`;
 type Result = Record<string, any>;
 
 const call = (uid: string, op: string, data: Record<string, unknown> = {}) =>
@@ -63,6 +73,7 @@ describe("stock", () => {
   });
 
   beforeEach(async () => {
+    files.saved.length = files.deleted.length = 0;
     const db = getFirestore();
     for (const database of [db, pos()]) await Promise.all((await database.listCollections()).map((collection) => database.recursiveDelete(collection)));
     await Promise.all([
@@ -96,6 +107,73 @@ describe("stock", () => {
     expect((await join("rice3")).failed).toHaveLength(1);
     expect(await product("rice2", "depot")).toMatchObject({ itemId: "rice", name: "Riz 5 kg", barcode: "617002" });
     expect(await refusal(call("staff", "linkProducts", { storeId: "shop", lines: [] }))).toBe("ZINV-ACC-003");
+  });
+
+  it("names in two languages go to every location; an older page changes one name and loses none", async () => {
+    await link(["rice"]);
+    const item = async (id = "rice") => (await tenant().collection("items").doc(id).get()).data() as Result;
+    const save = (names: Record<string, unknown>) => call("manager", "saveStockItem", { itemId: "rice", item: { unit: "unit", barcodes: ["617001"], ...names } });
+    await save({ nameFr: "Riz 5 kg", nameEn: "Rice 5 kg" });
+    expect(await product("rice")).toMatchObject({ name: "Riz 5 kg", nameFr: "Riz 5 kg", nameEn: "Rice 5 kg", sortName: "riz 5 kg", stock: 20 });
+    expect((await item()).search).toEqual(expect.arrayContaining(["riz", "rice", "617001"]));
+    // A page opened before the update sends the main name only.
+    await save({ name: "Riz 5 kg", category: "Alimentation" });
+    expect(await product("rice")).toMatchObject({ nameFr: "Riz 5 kg", nameEn: "Rice 5 kg", category: "Alimentation" });
+    await save({ name: "Riz long 5 kg" });
+    expect(await product("rice")).toMatchObject({ name: "Riz long 5 kg", nameFr: "", nameEn: "" });
+    await save({ nameFr: "", nameEn: "Rice 5 kg" });
+    expect(await product("rice")).toMatchObject({ name: "Rice 5 kg", nameFr: "", nameEn: "Rice 5 kg" });
+    expect(await refusal(save({ nameFr: " ", nameEn: "" }))).toBe("ZINV-AST-003");
+    // Names typed at the till come along when the product is linked.
+    await shop().collection("products").doc("salt").set(posProduct("Sel", { nameFr: "Sel", nameEn: "Salt" }));
+    await link(["salt"]);
+    expect(await item("salt")).toMatchObject({ name: "Sel", nameFr: "Sel", nameEn: "Salt" });
+    expect((await item("salt")).search).toEqual(expect.arrayContaining(["sel", "salt"]));
+  });
+
+  it("the catalogue's picture goes to every till; the old file is removed", async () => {
+    await link(["rice"]);
+    const save = (more: Record<string, unknown>) => call("manager", "saveStockItem", { itemId: "rice", item: { nameFr: "Riz", unit: "unit", barcodes: ["617001"] }, ...more });
+    await save({ photo: PICTURE });
+    const first = (await product("rice")).photo as string;
+    expect(first).toMatch(/^[a-f0-9]{20}\.webp$/);
+    expect(files.saved).toEqual([pathOf(first)]);
+    await save({});
+    expect([(await product("rice")).photo, files.deleted.length]).toEqual([first, 0]);
+    // It arrives with the goods at another location too.
+    await call("manager", "stockMove", { kind: "received", storeId: "depot", requestId: "p1", lines: [{ itemId: "rice", qty: 1 }] });
+    expect(await product("rice", "depot")).toMatchObject({ photo: first, nameFr: "Riz" });
+    await save({ photo: PICTURE });
+    const second = (await product("rice")).photo as string;
+    expect([second !== first, (await product("rice", "depot")).photo, files.deleted]).toEqual([true, second, [pathOf(first)]]);
+    await save({ photo: "" });
+    expect([(await product("rice")).photo, files.deleted.at(-1)]).toEqual(["", pathOf(second)]);
+    // Not a picture, or too large: refused, and nothing is kept.
+    const large = `data:image/webp;base64,${Buffer.concat([Buffer.from("RIFF0000WEBP"), Buffer.alloc(61 * 1024)]).toString("base64")}`;
+    for (const photo of ["hello", "data:image/png;base64,aGVsbG8=", large]) expect(await refusal(save({ photo }))).toBe("ZINV-STK-016");
+    expect(files.saved).toHaveLength(2);
+    // A refused change leaves no file behind.
+    expect(await refusal(call("manager", "saveStockItem", { itemId: "rice", item: { nameFr: "Riz", unit: "kg" }, photo: PICTURE }))).toBe("ZINV-STK-007");
+    expect(files.deleted.at(-1)).toBe(files.saved.at(-1));
+    expect(await refusal(call("staff", "saveStockItem", { itemId: "rice", item: { nameFr: "Riz" }, photo: PICTURE }))).toBe("ZINV-ACC-003");
+  });
+
+  it("a till's own product has its own picture until it is linked", async () => {
+    const save = (uid: string, productId: string, photo = PICTURE) => call(uid, "saveProductPhoto", { storeId: "shop", productId, photo });
+    const { photo } = await save("manager", "rice");
+    expect((await product("rice")).photo).toBe(photo);
+    for (const uid of ["staff", "member"]) expect(await refusal(save(uid, "rice"))).toBe("ZINV-ACC-003");
+    expect(await refusal(save("manager", "missing"))).toBe("ZINV-AST-005");
+    expect(files.deleted).toHaveLength(1);
+    // The new item takes the product's picture; from then on the catalogue looks after it.
+    await link(["rice"]);
+    expect((await tenant().collection("items").doc("rice").get()).get("photo")).toBe(photo);
+    expect((await product("rice")).photo).toBe(photo);
+    expect(await refusal(save("manager", "rice"))).toBe("ZINV-STK-017");
+    // Joining an item that has a picture: the item's is kept, the product's file goes.
+    await shop("depot").collection("products").doc("rice2").set(posProduct("Riz", { photo: "own.webp" }));
+    await call("manager", "linkProducts", { storeId: "depot", lines: [{ productId: "rice2", itemId: "rice" }] });
+    expect([(await product("rice2", "depot")).photo, files.deleted.at(-1)]).toEqual([photo, pathOf("own.webp")]);
   });
 
   it("receives, writes off and adjusts; the same request twice counts once", async () => {

@@ -13,7 +13,7 @@ import { money } from '../inventory-model';
 import { FIELD_STYLES } from '../inventory-ui';
 import { InventoryService } from '../inventory.service';
 import { PurchaseService } from '../purchasing/purchase.service';
-import { STATE_LABELS, StockProduct, StockState, StockSummary, quantity, stockState } from './stock-model';
+import { STATE_LABELS, StockProduct, StockState, StockSummary, nameIn, quantity, stockState } from './stock-model';
 import { StockService } from './stock.service';
 
 /** One line of the list: an item, with its stock here or at every location. */
@@ -243,7 +243,7 @@ export class StockListComponent {
 
   private async read(after: QueryDocumentSnapshot | null): Promise<{ rows: Row[]; last: QueryDocumentSnapshot | null }> {
     const storeId = this.storeId();
-    const row = (product: StockProduct): Row => ({ key: product.id, itemId: product.itemId, name: product.name, detail: [product.category, product.barcode].filter(Boolean).join(' · '), products: [product] });
+    const row = (product: StockProduct): Row => ({ key: product.id, itemId: product.itemId, name: nameIn(product, this.i18n.language()), detail: [product.category, product.barcode].filter(Boolean).join(' · '), products: [product] });
     if (storeId && this.show() === 'low') return { rows: (await this.stock.low(storeId)).filter((product) => product.itemId).map(row), last: null };
     if (storeId && !this.search().trim()) {
       const page = await this.stock.atLocation(storeId, this.category(), after);
@@ -253,7 +253,7 @@ export class StockListComponent {
     const found = await this.stock.everywhere(page.items);
     return {
       rows: found
-        .map(({ item, products }) => ({ key: item.id, itemId: item.id, name: item.name, detail: [item.category, item.barcodes[0] ?? item.internalCode].filter(Boolean).join(' · '), products: products.filter((product) => !storeId || product.storeId === storeId) }))
+        .map(({ item, products }) => ({ key: item.id, itemId: item.id, name: nameIn(item, this.i18n.language()), detail: [item.category, item.barcodes[0] ?? item.internalCode].filter(Boolean).join(' · '), products: products.filter((product) => !storeId || product.storeId === storeId) }))
         .filter((item) => !this.category() || item.detail.startsWith(this.category())),
       last: page.last,
     };
