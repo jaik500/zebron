@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.12
+version: 1.13
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -1155,6 +1155,63 @@ pictures of the map », « Found this item? A public page for your tags », « T
 reminders and invoices (managers) », « Training: automatic rules and the found page
 (administrators) ».
 
+### Sixième partie : le service d’aide
+
+**Objectif :** proposer des services, répondre à temps, trouver la cause unique de
+plusieurs demandes, et changer quelque chose d’important sans surprise. Environ 45
+minutes. Il faut un membre, une personne avec le rôle Personnel, un gestionnaire et un
+administrateur.
+
+**Démonstration** (Douala Supermarket, sur le site d’essai)
+
+1. Administrateur : **Règles → Service d’aide**, cocher **Mesurer les délais de réponse**,
+   regarder les heures et le tableau, **Enregistrer**.
+2. Gestionnaire : **Service d’aide → Services → Ajouter un service** « Nouvel ordinateur » :
+   question « Pour qui ? », **Qui le fait** : la personne du personnel, **Accord
+   nécessaire**.
+3. Membre : **Demandes → Demander un service**. Gestionnaire : approuver. Personnel :
+   **Demandes → À faire par moi**, puis **Le service est rendu** avec une note.
+4. Membre : envoyer à l’organisation deux demandes d’assistance sur internet. Gestionnaire :
+   ouvrir la première, **Rattacher à un problème → Nouveau problème** ; ouvrir la seconde et
+   l’ajouter au même. Choisir **Cause connue**, écrire la cause et que faire en attendant.
+5. Gestionnaire : **Service d’aide → Changements prévus → Prévoir un changement**, choisir le
+   routeur. Lire ce qui est touché. Envoyer. Administrateur : approuver.
+6. Gestionnaire : **Commencer**, terminer un lien sur la page du routeur, **Terminé comme
+   prévu**, **Voir ce qui a changé**.
+7. **Service d’aide → Délais de réponse** : lire ce qui est en retard.
+
+**Exercice (site d’essai)**
+
+1. Envoyer un changement prévu sans dire ce que vous faites si cela se passe mal. Noter le
+   code d’erreur.
+2. Donner à un service ses propres délais. Pour quelles demandes comptent-ils ?
+3. Résoudre le problème. Que deviennent ses deux demandes ?
+
+**Contrôle**
+
+1. « Pourquoi ma demande ne dit-elle pas quand j’aurai une réponse ? »
+2. « Notre magasin était fermé dimanche. Est-ce que dimanche compte ? »
+3. « Puis-je approuver mon propre changement ? »
+4. « Nous avons répondu, mais la demande est encore en retard. » Que regardez-vous ?
+5. « Le service d’aide ferme-t-il les vieilles demandes ? »
+
+**Réponses**
+
+1. Les délais de réponse sont pour les gestionnaires. La personne qui demande ne les voit pas.
+2. Non, seulement les jours et heures choisis sous **Règles → Service d’aide**. Les jours
+   fériés comptent.
+3. Non, une autre personne. Seul un propriétaire qui travaille seul avance sans accord.
+4. Le second délai, **Résolu**. Une note interne n’est pas une réponse non plus.
+5. Non. Une personne répond et résout chaque demande. Les demandes résolues se ferment après
+   7 jours, comme avant.
+
+Articles pour cette partie : « Help desk: services, response times, problems and planned
+changes », « Ask for a service from your organization », « Response times for support
+tickets », « Problems: many tickets, one cause », « Planned changes: see what is affected
+first », « Training: ask for a service », « Training: do the services you are asked for
+(staff) », « Training: run the help desk (managers) », « Training: a planned change, from
+the idea to the picture after ».
+
 **En savoir plus :** [le manuel](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.fr.md),
 [catalogue des erreurs](../../02-applications/assets-inventory/ZEB-INV-ERR-001-error-catalogue.md).
 Articles : « Assets and inventory: your equipment in one register », « QR tags and
@@ -1180,3 +1237,4 @@ scanning for equipment », « Giving equipment to people and getting it back ».
 | 1.10 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Module 17, quatrième partie (demandes, approbations, bons de commande, livraisons, fournisseurs) : staging seulement. Approbation du propriétaire nécessaire |
 | 1.11 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Ce que ZEB-PLT-RN-100 a publié n'est plus marqué « en cours d'essai ». Approbation du propriétaire nécessaire |
 | 1.12 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Module 17, cinquième partie : rappels, règles automatiques, factures, objets trouvés. Approbation du propriétaire nécessaire |
+| 1.13 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Module 17, sixième partie : service d’aide. Approbation du propriétaire nécessaire |

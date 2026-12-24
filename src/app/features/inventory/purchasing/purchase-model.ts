@@ -11,7 +11,7 @@ export const MAX_RULES = 10;
 export const MAX_STEPS = 3;
 export const MAX_EQUIPMENT = 50;
 
-export const REQUEST_STATUSES = ['draft', 'submitted', 'changes_requested', 'approved', 'rejected', 'withdrawn', 'ordered'] as const;
+export const REQUEST_STATUSES = ['draft', 'submitted', 'changes_requested', 'approved', 'rejected', 'withdrawn', 'ordered', 'done'] as const;
 export type RequestStatus = (typeof REQUEST_STATUSES)[number];
 export const ORDER_STATUSES = ['draft', 'issued', 'partly_received', 'received', 'closed', 'cancelled'] as const;
 export type OrderStatus = (typeof ORDER_STATUSES)[number];
@@ -109,6 +109,12 @@ export interface Decision {
 
 export interface PurchaseRequest {
   id: string;
+  /** A service somebody asked for: one line, with answers and who does it (design 15.9). */
+  type?: 'purchase' | 'service';
+  offerId?: string;
+  answers?: { question: string; answer: string }[];
+  doer?: { uid: string; name: string } | null;
+  doneNote?: string;
   number: string;
   status: RequestStatus;
   requesterUid: string;
@@ -256,7 +262,10 @@ export const REQUEST_LABELS: Record<RequestStatus, string> = {
   rejected: 'Rejected',
   withdrawn: 'Withdrawn',
   ordered: 'Ordered',
+  done: 'Done',
 };
+/** The status in words: an approved service has nothing to order. */
+export const requestLabel = (request: Pick<PurchaseRequest, 'type' | 'status'>): string => (request.type === 'service' && request.status === 'approved' ? 'To be done' : REQUEST_LABELS[request.status]);
 export const ORDER_LABELS: Record<OrderStatus, string> = {
   draft: 'Draft',
   issued: 'Awaiting delivery',
@@ -276,6 +285,7 @@ export const REQUEST_PILLS: Record<RequestStatus, string> = {
   rejected: 'bg-red-100 text-red-800',
   withdrawn: QUIET,
   ordered: 'bg-sky-100 text-sky-800',
+  done: GOOD,
 };
 export const ORDER_PILLS: Record<OrderStatus, string> = {
   draft: QUIET,

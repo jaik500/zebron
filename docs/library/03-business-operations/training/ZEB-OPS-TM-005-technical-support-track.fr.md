@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Formation des employés Zebron : Parcours assistance technique"
 application: Business operations
 type: Training workbook
-version: 1.11
+version: 1.12
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -354,6 +354,19 @@ inventaire (les remboursements aussi avec Zebron POS seul) :
 | Pas de TVA sur le PDF | Zebron ne la calcule pas. Écrivez-la dans les conditions |
 | Une mauvaise quantité a été reçue | Une livraison ne se modifie jamais. **Corriger le stock** |
 | La livraison est enregistrée deux fois | À transmettre en urgence avec les numéros des livraisons (RC-…) et du bon |
+
+**Service d’aide** :
+
+| Ils disent | Réponse |
+| --- | --- |
+| Je ne vois pas **Service d’aide** | Il est pour les gestionnaires et au-dessus. Tout le monde trouve **Demander un service** sous **Demandes** |
+| Il n’y a aucun service à demander | Un gestionnaire les ajoute : **Service d’aide → Services** |
+| Une demande n’est pas dans les délais de réponse | Le Support Zebron y répond, ou elle était fermée avant l’activation. Seules comptent les demandes auxquelles l’organisation répond elle-même |
+| La demande est en retard alors que nous avons répondu | Une note interne n’est pas une réponse ; et il y a un second délai, jusqu’à **Résolu** |
+| Mon changement attend et personne ne peut l’approuver (ZINV-CHG-003) | Un administrateur change **Règles → Service d’aide**, ou donne le rôle à quelqu’un |
+| ZINV-CHG-004 en approuvant | Des liens ont changé depuis l’envoi. Lire la nouvelle liste, approuver de nouveau |
+| Le problème est résolu, les demandes sont encore ouvertes | C’est voulu : répondre à chaque personne |
+| Une demande n’a pas pu être envoyée, et vous pensez aux délais de réponse | Ils ne bloquent jamais une demande. Chercher l’erreur de la demande elle-même |
 
 **Rappels, règles automatiques, factures, objets trouvés** :
 
@@ -880,3 +893,4 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | 1.9 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Questions sur les demandes d’achat, bons de commande et livraisons (staging seulement). Approbation du propriétaire nécessaire |
 | 1.10 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Ce que ZEB-PLT-RN-100 a publié n'est plus marqué « en cours d'essai ». Approbation du propriétaire nécessaire |
 | 1.11 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Questions sur les rappels, les règles automatiques, les factures et les objets trouvés. Approbation du propriétaire nécessaire |
+| 1.12 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Questions sur le service d’aide. Approbation du propriétaire nécessaire |

@@ -13,6 +13,7 @@
  *   confirm                                                              the person who has the item
  *   tickets (support tickets linked to an item, ticket-links.ts)         staff
  *   requests, approvals, orders, deliveries, suppliers                   inventory-purchasing.ts
+ *   problems, planned changes, services, response times                  inventory-service-desk.ts
  *
  * Each call costs 4 reads to check who calls (sign-in role, organization
  * switch) plus what the action needs; no emails or SMS are ever sent.
@@ -42,6 +43,7 @@ import {INVOICE_ACTIONS} from "./inventory-invoices";
 import {relationshipTypes} from "./inventory-graph";
 import {keepPhoto, withPhoto} from "./inventory-photos";
 import {PURCHASE_ACTIONS} from "./inventory-purchasing";
+import {DESK_ACTIONS} from "./inventory-service-desk";
 import {POS_ACTIONS, STOCK_ACTIONS} from "./inventory-stock";
 import {Home, Writes, dataHome, keyOf, today} from "./inventory-store";
 import {notifyPeople, organizationLanguage} from "./inventory-notify";
@@ -726,7 +728,7 @@ const ACTIONS: Record<string, (context: Context, data: Data) => Promise<Data>> =
   move, relocate, setStatus, confirm, link, print, people, tickets,
   unlink: (context, data) => changeLink(context, data, "unlink"),
   linkNote: (context, data) => changeLink(context, data, "note"),
-  ...STOCK_ACTIONS, ...COUNT_ACTIONS, ...DAILY_ACTIONS, ...PURCHASE_ACTIONS, ...INVOICE_ACTIONS,
+  ...STOCK_ACTIONS, ...COUNT_ACTIONS, ...DAILY_ACTIONS, ...PURCHASE_ACTIONS, ...DESK_ACTIONS, ...INVOICE_ACTIONS,
   ...AUTOMATION_ACTIONS, ...BASELINE_ACTIONS, ...FOUND_ACTIONS,
 };
 

@@ -3,7 +3,7 @@ id: ZEB-INV-UM-001
 title: "Zebron Équipements et inventaire : Manuel d'utilisation"
 application: Zebron Assets & Inventory
 type: User manual
-version: 0.9
+version: 0.10
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -629,7 +629,99 @@ Les gestionnaires sont prévenus dans Zebron et lisent les messages sous **Objet
 trouvés**. Appelez la personne, puis appuyez sur **Marquer comme fait**. Les messages
 sont supprimés après 2 ans.
 
-## 17. Questions fréquentes
+## 17. Service d'aide
+
+Les gestionnaires et au-dessus ouvrent **Service d'aide** dans le menu de l'application.
+Il a quatre parties : **Délais de réponse**, **Problèmes**, **Changements prévus** et
+**Services**. Tout le monde dans l'organisation peut demander un service. Toutes les
+notifications sont dans Zebron ; rien n'est envoyé par e-mail ou SMS.
+
+### Demander un service (tout le monde)
+
+1. Ouvrez **Demandes → Demander un service** et choisissez, par exemple « Nouvel
+   ordinateur ».
+2. Répondez aux questions, dites pour quand si vous voulez, et appuyez sur **Envoyer**.
+3. Suivez-la sous **Demandes**. « En attente d'accord » : quelqu'un décide
+   d'abord. « À faire » : la personne qui le fait est prévenue. « Terminé » : c'est prêt,
+   souvent avec une note pour vous.
+
+Vous pouvez reprendre une demande tant qu'elle n'est pas approuvée. Si elle vous est
+renvoyée, appuyez sur **Modifier**, changez vos réponses et renvoyez-la.
+
+### Rendre un service (la personne qui le fait)
+
+Ouvrez **Demandes → À faire par moi**. Quand le service est rendu, ouvrez la demande,
+écrivez une note si utile et appuyez sur **Le service est rendu**. La personne qui a
+demandé est prévenue. Si personne n'est nommé pour un service, tous les gestionnaires
+sont prévenus et chacun peut le faire.
+
+### Proposer des services (gestionnaires et au-dessus)
+
+**Service d'aide → Services → Ajouter un service** : le nom, ce que la personne reçoit,
+qui le fait (rôle Personnel ou plus), le coût s'il y en a un, le nombre de jours habituel
+et jusqu'à 5 questions. Avec **Accord nécessaire**, les règles d'approbation des achats
+décident qui approuve, selon le coût. Décochez **On peut le demander** pour ne plus le
+proposer. Une organisation peut avoir 100 services.
+
+Un service qui a un coût peut aussi être commandé depuis la demande, comme au
+chapitre 13.
+
+### Délais de réponse
+
+Un administrateur les active : **Règles → Service d'aide → Mesurer les délais de
+réponse**. Choisissez les jours et les heures où vous répondez et, pour chaque priorité,
+combien d'**heures d'ouverture** peuvent passer jusqu'à la **Première réponse** et
+jusqu'à **Résolu**. Un service, une ligne, un logiciel, une licence ou un contrat peut
+avoir ses propres délais ; ils comptent pour les demandes qui lui sont liées.
+
+- Seules les demandes auxquelles votre organisation répond elle-même comptent
+  (**Administration → Demandes d'assistance**). Le temps s'arrête pendant que vous
+  attendez la personne, hors des heures d'ouverture, et quand la demande est transmise
+  au Support Zebron.
+- **Service d'aide → Délais de réponse** montre ce qui est **En retard maintenant** et la
+  part des demandes répondues et résolues à temps sur les 30 ou 90 derniers jours.
+- Les gestionnaires reçoivent une notification par jour pour tout ce qui est en retard,
+  avec les autres rappels (chapitre 14).
+- Les personnes qui demandent ne voient pas ces délais. Les jours fériés comptent comme
+  des jours normaux.
+
+### Problèmes
+
+Quand plusieurs demandes ont la même cause, regroupez-les dans un problème.
+
+1. Ouvrez la demande. Sous **Fait partie d'un problème**, appuyez sur **Rattacher à un
+   problème** et choisissez-le, ou **Nouveau problème**.
+2. Dites ce qui se répète et de quel élément cela peut venir.
+3. Quand vous connaissez la cause, écrivez-la et choisissez **Cause connue** ; écrivez
+   aussi que faire en attendant. Celui qui répond à la demande suivante le voit dessus.
+4. Quand c'est réparé, écrivez la solution et choisissez **Résolu**.
+
+Résoudre un problème ne ferme pas ses demandes : répondez à chaque personne.
+
+### Changements prévus
+
+Avant de remplacer, déplacer ou mettre à jour quelque chose dont d'autres dépendent :
+
+1. **Service d'aide → Changements prévus → Prévoir un changement**. Choisissez de 1 à 5
+   éléments qui vont changer. Zebron montre aussitôt ce qui est touché et combien de
+   personnes.
+2. Écrivez quand cela commence et finit, ce qui sera fait et ce que vous faites si cela se
+   passe mal. Appuyez sur **Envoyer pour validation**.
+3. Quelqu'un d'autre l'approuve, le renvoie ou le refuse. Ce qui est touché décide qui :
+   normalement un gestionnaire si rien d'autre n'est touché, un administrateur si quelque
+   chose l'est, un propriétaire à partir de 20 éléments. Les administrateurs changent cela
+   sous **Règles → Service d'aide**. Personne n'approuve son propre changement, sauf un
+   propriétaire qui travaille seul.
+4. Les responsables des éléments touchés sont prévenus quand il est approuvé, terminé ou
+   annulé.
+5. Quand vous commencez, appuyez sur **Commencer** : Zebron garde une image de la façon
+   dont tout est relié. À la fin, appuyez sur **Terminé comme prévu**, ou sur **Échec :
+   tout est remis comme avant** en disant pourquoi.
+6. **Voir ce qui a changé** compare l'image d'avant avec celle d'après.
+
+Un changement non terminé après sa fin prévue apparaît dans les rappels.
+
+## 18. Questions fréquentes
 
 **Le code-barres ne se lit pas.** Imprimez à 100 %, sur des étiquettes
 blanches, et nettoyez l'imprimante. Le code QR se lit plus facilement, même un
@@ -672,16 +764,22 @@ brouillon.
 **La page publique montre-t-elle mon adresse ?** Non. Seulement le nom et le logo de
 votre page d'entreprise.
 
+**« Ce que ce changement touche n'est plus le même. »** Quelqu'un a ajouté ou terminé un
+lien depuis l'envoi. Regardez la nouvelle liste, puis approuvez.
+
+**Une demande n'est pas dans les délais de réponse.** Le Support Zebron y répond, ou elle
+était fermée avant l'activation des délais.
+
 **J'ai émis un bon avec un mauvais prix.** Annulez-le si rien n'est arrivé, et
 commandez de nouveau depuis la demande.
 
-## 18. Obtenir de l'aide
+## 19. Obtenir de l'aide
 
 Les messages finissent par un identifiant, par exemple (ZINV-TAG-002). Donnez-le
 au support Zebron avec l'étiquette de l'élément et une capture d'écran :
 **Assistance** dans le menu, ou **Demander de l'aide**.
 
-## 19. Documents liés
+## 20. Documents liés
 
 - ZEB-PLT-UM-001 Manuel de l'administrateur d'organisation (Employés, Contrat et facturation)
 - ZEB-POS-UM-001 Manuel de Zebron POS
@@ -699,3 +797,4 @@ au support Zebron avec l'étiquette de l'élément et une capture d'écran :
 | 0.7 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §2 : limites fixées par l'organisation, `ZINV-ACC-005` (en cours d'essai). Approbation du propriétaire nécessaire |
 | 0.8 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Ce que ZEB-PLT-RN-100 a publié n'est plus marqué « en cours d'essai ». Approbation du propriétaire nécessaire |
 | 0.9 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Factures du fournisseur (§13) ; chapitres 14 à 16 : rappels, entretien, règles automatiques, valeur comptable, images enregistrées et « Vous avez trouvé cet objet ? » (phase 4). Chapitres suivants renumérotés. Approbation du propriétaire nécessaire |
+| 0.10 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 17 : service d'aide (services, délais de réponse, problèmes, changements prévus). Les chapitres suivants avancent d'un numéro. Approbation du propriétaire nécessaire |

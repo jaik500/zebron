@@ -5,7 +5,7 @@
  */
 
 export const REMINDER_KINDS = [
-  'service', 'warranty', 'insurance', 'licence', 'contract', 'return', 'employment_return', 'unconfirmed', 'order', 'verify', 'batch', 'low',
+  'service', 'warranty', 'insurance', 'licence', 'contract', 'return', 'employment_return', 'unconfirmed', 'order', 'verify', 'batch', 'low', 'ticket', 'change',
 ] as const;
 export type ReminderKind = (typeof REMINDER_KINDS)[number];
 
@@ -22,6 +22,8 @@ export const REMINDER_LABELS: Record<ReminderKind, string> = {
   verify: 'Locations to verify',
   batch: 'Batches close to expiry',
   low: 'Newly low in stock',
+  ticket: 'Tickets answered or solved late',
+  change: 'Planned changes not finished',
 };
 
 /** When each one appears, for the switches under Rules. */
@@ -38,6 +40,8 @@ export const REMINDER_HINTS: Record<ReminderKind, string> = {
   verify: '7 days before the next verification, for locations you verify every few months.',
   batch: '30 days before the expiry date.',
   low: 'When a product falls to its minimum.',
+  ticket: 'When a ticket is past its response time. Set the times under Help desk.',
+  change: 'When the planned end has passed and the change was not finished or cancelled.',
 };
 
 export const REMINDER_ICONS: Record<ReminderKind, string> = {
@@ -53,6 +57,8 @@ export const REMINDER_ICONS: Record<ReminderKind, string> = {
   verify: 'fact_check',
   batch: 'event_busy',
   low: 'trending_down',
+  ticket: 'timer_off',
+  change: 'event_repeat',
 };
 
 export interface DueLine {
@@ -80,13 +86,15 @@ export function groupDue(lines: DueLine[]): { kind: ReminderKind; lines: DueLine
   return REMINDER_KINDS.map((kind) => ({ kind, lines: lines.filter((line) => line.kind === kind) })).filter((group) => group.lines.length);
 }
 
-/** Where a line leads, below /partner/org/{organization}/inventory. */
+/** Where a line leads, below /partner/org/{organization}/inventory; a ticket has its own page. */
 export function dueLink(line: DueLine): string[] {
   switch (line.kind) {
     case 'order':
       return ['orders', line.id];
     case 'employment_return':
       return ['returns'];
+    case 'change':
+      return ['desk', 'changes', line.id];
     case 'verify':
       return ['counts'];
     case 'batch':

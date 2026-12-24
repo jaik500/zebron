@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Zebron staff training: Feature map"
 application: Business operations
 type: Training workbook
-version: 1.13
+version: 1.14
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -107,6 +107,7 @@ map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026
 | Map, what is affected, tickets about equipment | What stops if this stops; **Report a problem**; repair from a ticket | Members report their own equipment; staff see the map; managers answer | An item → **Map**, **Tickets**; **My equipment** | ✔ | 17 | [Manual](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.md) §11, §12 |
 | Purchase requests, approvals, purchase orders, deliveries, suppliers | Ask, approve by amount, order as a PDF, receive with tags; Zebron sends nothing to suppliers | Everyone asks; managers approve, order and receive; administrators set the amounts | **Assets and inventory → Requests**, **Purchase orders**, **Suppliers**, **Rules → Approvals** | ✔ | 17 | [Manual](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.md) §13 |
 | Reminders, maintenance, automatic rules, book value | One list each morning and one notification; people told when something breaks; what equipment is worth (not for taxes) | Managers; administrators set it up | **Assets and inventory → Reminders**, **Book value**, **Rules → Automatic rules** | ✔ | 17 | [Manual](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.md) §14 |
+| Help desk: services to ask for, response times, problems, planned changes | Ask for a laptop or an account; see what is answered late; group tickets with one cause; plan work and see first what it affects | Everyone asks; staff do services; managers run it; administrators set the times | **Assets and inventory → Help desk**, **Requests → Ask for a service**, **Rules → Help desk** | ✔ | 17 | [Manual](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.md) §17 |
 | Supplier invoices, saved pictures of the map, "Found this item?" | Compare an invoice with the order and delivery; see what changed; a public page for whoever finds an item | Managers; administrators accept and save pictures; the owner switches the page on | A purchase order; an item → **Map**; **Found items** | ✔ | 17 | [Manual](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.md) §13, §15, §16 |
 | Application access | Choose the lowest role that may see, open, change and delete in Zebron POS and Assets & Inventory; stricter than the role rules, never wider | Owner, administrators | **Administration → Application access** | ✔ | 17 | [Manual](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.md) §6 |
 | Refunds and Adjust stock at the till | Refund goods of a receipt; correct stock with a reason | Managers | Till: **Journal**, **Products** | ✔ | 13 | POS manual §11, §13 |
@@ -144,6 +145,7 @@ For organizations:
 | Not available | What to say |
 | --- | --- |
 | Ordering without a person, sending orders to suppliers, paying invoices, reminders by email or SMS in Assets & Inventory | Not built. A rule can prepare a draft request; a person checks it. The organization sends the order itself. |
+| Showing response times to the people who ask, public holidays in the opening hours, tickets answered or closed automatically | Not built. Response times are for the managers. |
 | Subscriptions, prices or card payment for organizations | No prices are set up yet. |
 | Payment, delivery or buyer protection in Market and Services | People pay each other outside Zebron. |
 | Forgot password on the sign-in page | Support sends a reset email ([TM-005](ZEB-OPS-TM-005-technical-support-track.md) §6). |
@@ -169,3 +171,4 @@ For organizations:
 | 1.11 | 2026-12-23 | Zebron platform team (written with Claude) | Purchase requests, orders, deliveries and suppliers: on staging only. Owner approval needed |
 | 1.12 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-100 released is no longer marked as being tested. Owner approval needed |
 | 1.13 | 2026-12-23 | Zebron platform team (written with Claude) | Assets & Inventory phase 4 (ZEB-PLT-RN-102). Owner approval needed |
+| 1.14 | 2026-12-23 | Zebron platform team (written with Claude) | Assets & Inventory phase 5, help desk (ZEB-PLT-RN-103). Owner approval needed |

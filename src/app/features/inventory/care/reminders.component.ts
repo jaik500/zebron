@@ -73,6 +73,7 @@ export class RemindersComponent {
   }
 
   protected link(line: DueLine): string[] {
+    if (line.kind === 'ticket') return ['/support/tickets', line.id];
     return [`/partner/org/${this.inventory.organizationId()}/inventory`, ...dueLink(line)];
   }
 

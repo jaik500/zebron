@@ -180,6 +180,7 @@ export class InventoryShellComponent {
       { path: 'mine', label: 'My equipment', icon: 'backpack', from: 1, second: false },
       { path: 'requests', label: 'Requests', icon: 'shopping_cart', from: 1, second: rank > 1 },
       { path: 'reminders', label: 'Reminders', icon: 'notifications_active', from: 3, second: true },
+      { path: 'desk', label: 'Help desk', icon: 'support_agent', from: 3, second: true },
       { path: 'orders', label: 'Purchase orders', icon: 'receipt_long', from: 3, second: true },
       { path: 'suppliers', label: 'Suppliers', icon: 'store', from: 3, second: true },
       { path: 'transfers', label: 'Transfers', icon: 'local_shipping', from: 2, second: true },

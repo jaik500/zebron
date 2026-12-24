@@ -17,6 +17,7 @@ import { onSchedule } from "firebase-functions/v2/scheduler";
 
 import { asHttpsError } from "./inventory/inventory-context";
 import { RANK, refuseRank } from "./inventory/inventory-core";
+import { measureTicket } from "./inventory/inventory-service-desk";
 import { MAX_TICKET_ITEMS, TicketItem, activeChanged, cleanItemIds, itemsForTicket, refreshTicketCounters, tooManyItems } from "./inventory/ticket-links";
 import { ORGANIZATION_ROLE_RANK } from "./organization-caller";
 import { isPlatformAdministrator } from "./platform-admin-authorization";
@@ -465,6 +466,8 @@ export const createSupportTicket = onCall(
     const ticketNumber = number;
     if (items.length) await refreshTicketCounters(organizationId as string, items.map((item) => item.ciId));
 
+    if (handledBy === "organization") await measureTicket(organizationId as string, ticketRef.id);
+
     logger.info("Support ticket created.", { ticketId: ticketRef.id, ticketNumber, category, organizationId, handledBy, guest: !caller.uid });
 
     if (handledBy === "organization") {
@@ -753,6 +756,7 @@ export const addSupportTicketMessage = onCall(
     });
 
     await recountItems(ticket, status, nextStatus);
+    if (!internal && handledByOf(ticket) === "organization") await measureTicket(clean(ticket.organizationId), ticketId);
 
     const number = clean(ticket.number);
     const subject = clean(ticket.subject);
@@ -930,6 +934,7 @@ export const updateSupportTicket = onCall(
     });
 
     await recountItems(ticket, current, nextStatus);
+    if ((updates.status || updates.priority) && handledByOf(ticket) === "organization") await measureTicket(clean(ticket.organizationId), ticketId);
 
     if (nextStatus !== current) {
       const number = clean(ticket.number);
@@ -1082,6 +1087,7 @@ async function changeTicketItems(
     });
 
     if (result.changed) await refreshTicketCounters(organizationId, [result.changed]);
+    if (result.changed && handledByOf(ticket) === "organization") await measureTicket(organizationId, ref.id);
     return { status: clean(ticket.status) as Status, items: result.items };
   } catch (error) {
     throw asHttpsError(error);
@@ -1207,6 +1213,7 @@ async function escalateTicket(
     }
   });
   await recountItems(ticket, current, "open");
+  await measureTicket(clean(ticket.organizationId), ref.id);
 
   const number = clean(ticket.number);
   const subject = clean(ticket.subject);

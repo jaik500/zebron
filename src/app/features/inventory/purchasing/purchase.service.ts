@@ -114,6 +114,11 @@ export class PurchaseService {
     const snapshot = await getDocs(query(this.collection('requests'), where('waitingFor', 'array-contains', this.uid()), limit(50)));
     return snapshot.docs.map((item) => toRequest(item.id, item.data())).sort((a, b) => (a.submittedAt ?? 0) - (b.submittedAt ?? 0));
   }
+  /** Services this person has to do, the oldest first. */
+  async toDo(): Promise<PurchaseRequest[]> {
+    const snapshot = await getDocs(query(this.collection('requests'), where('doer.uid', '==', this.uid()), where('status', '==', 'approved'), limit(50)));
+    return snapshot.docs.map((item) => toRequest(item.id, item.data())).sort((a, b) => (a.submittedAt ?? 0) - (b.submittedAt ?? 0));
+  }
   request(id: string): Promise<PurchaseRequest | null> {
     return this.one('requests', id, toRequest);
   }

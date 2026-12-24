@@ -728,13 +728,13 @@ Community into a country-first professional network (profiles, communities,
 company pages), then a freelance services marketplace, reviews, payments and
 products: `docs/PROFESSIONAL-NETWORK-PLAN.md`.
 **Zebron Assets & Inventory** (phases 1 and 2 on zebron.org since 23 Dec 2026,
-switched on per organization by Zebron; phase 1b since ZEB-PLT-RN-097; phase 3 since ZEB-PLT-RN-100; phase 4 since ZEB-PLT-RN-102), one paid application: light asset management
+switched on per organization by Zebron; phase 1b since ZEB-PLT-RN-097; phase 3 since ZEB-PLT-RN-100; phase 4 since ZEB-PLT-RN-102; phase 5 since ZEB-PLT-RN-103), one paid application: light asset management
 with a configuration database (equipment, software, licences, services,
 networks and contracts as CIs, typed relationships, dependency map and
 impact), QR and Code 128 tags with scanning, support tickets linked to CIs,
 a stock ledger shared with POS in the business data home (`tenants/{orgId}`
 in `zebron-pos`), counts on phones, requests, approval rules and purchase
-orders; phases 1, 1b, 2 to 4, and a possible service desk (phase 5):
+orders, and a help desk; phases 1, 1b and 2 to 5:
 `docs/library/02-applications/assets-inventory/ZEB-INV-ARC-001-assets-and-inventory.md`
 (document area `INV`, error IDs `ZINV-…`). Order decided by the owner on
 23 December 2026: phase 1, then 2, then 1b, before employee payments.
@@ -786,6 +786,13 @@ it on). `src/app/features/inventory/care/`; `functions/src/inventory/`: `care-co
 `inventory-automation`, `inventory-value`, `inventory-invoices`, `inventory-baselines`,
 `inventory-graph`, `found-item` (public callable `reportFoundItem`). Collections `daily`,
 `supplierInvoices`, `baselines`, `foundReports`, `settings/automation`. See 15.8.
+Phase 5 (on zebron.org since ZEB-PLT-RN-103), on screen **Help desk**: services people ask
+for (a `requests` document of type `service`), response times of tickets, problems that
+group tickets, planned changes with impact, approval and a picture before and after.
+`src/app/features/inventory/service-desk/`; `functions/src/inventory/service-desk-core.ts`
+(pure) and `inventory-service-desk.ts`; `support-tickets.ts` calls `measureTicket` after a
+ticket changes (never throws, does nothing without the application). Collections
+`problems`, `changes`, `ticketTimes`, `serviceOffers`, `settings/serviceDesk`. See 15.10.
 
 From the security and quality review of 21 November 2026. Fixed that day:
 the membership ID check (cross-organization access), the Coding Lab sandbox,

@@ -271,6 +271,8 @@ export const EVENT_LABELS: Record<string, string> = {
   seen: 'Seen here',
   verified: 'Seen during a verification',
   serviced: 'Service done',
+  change_done: 'Planned change finished',
+  change_undone: 'Planned change undone',
   status: 'Status changed',
   tag_printed: 'Tag printed',
   tag_reprinted: 'Tag printed again',

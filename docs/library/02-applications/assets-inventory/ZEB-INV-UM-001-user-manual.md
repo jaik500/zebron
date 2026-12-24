@@ -3,7 +3,7 @@ id: ZEB-INV-UM-001
 title: "Zebron Assets & Inventory: User manual"
 application: Zebron Assets & Inventory
 type: User manual
-version: 0.9
+version: 0.10
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -368,7 +368,7 @@ Support → My tickets**.
 
 ### Answer it (managers and above)
 
-Open the ticket under **Administration → Support Tickets**. At the top,
+Several tickets with one cause: see Problems in chapter 17. Open the ticket under **Administration → Support Tickets**. At the top,
 **Equipment** shows each item with its status and what is affected.
 
 - **Link equipment**: search or scan an item (at most 10 on a ticket). **Unlink**
@@ -577,7 +577,91 @@ what the item is, who has it, or whether the tag exists.
 Managers are told in Zebron and read the messages under **Found items**. Call the
 person, then press **Mark as done**. Messages are deleted after 2 years.
 
-## 17. Questions people ask
+## 17. Help desk
+
+Managers and above open **Help desk** in the menu of the application. It has four
+parts: **Response times**, **Problems**, **Planned changes** and **Services**.
+Everyone in the organization can ask for a service. All notifications are in Zebron;
+nothing is sent by email or SMS.
+
+### Ask for a service (everyone)
+
+1. Open **Requests → Ask for a service** and choose one, for example "New laptop".
+2. Answer the questions, say when you need it if you like, and press **Send**.
+3. Follow it under **Requests**. "Waiting for approval" means somebody decides first;
+   "To be done" means the person who does it was told; "Done" means it is ready, often
+   with a note for you.
+
+You can take a request back until it is approved. If it is sent back to you, press
+**Edit**, change your answers and send it again.
+
+### Do a service (the person who does it)
+
+Open **Requests → For me to do**. When the service is given, open the request, write a
+note if useful, and press **The service is done**. The person who asked is told. If
+nobody is named for a service, every manager is told and any manager can do it.
+
+### Offer services (managers and above)
+
+**Help desk → Services → Add a service**: the name, what the person gets, who does it
+(Staff role or higher), the cost if there is one, the usual number of days and up to 5
+questions. With **Needs approval** the approval rules for purchases decide who approves,
+by the cost. Untick **People can ask for it** to stop offering it. An organization can
+have 100 services.
+
+A service with a cost can also be ordered from the request, as in chapter 13.
+
+### Response times
+
+An administrator switches them on: **Rules → Help desk → Measure response times**. Choose
+the days and hours you answer, and for each priority how many **opening hours** may pass
+until the **First answer** and until it is **Solved**. A service, line, software, licence
+or contract can have its own times; they count for tickets linked to it.
+
+- Only tickets your organization answers itself count (**Administration → Support
+  Tickets**). The clock stops while you wait for the person who asked, outside opening
+  hours, and when the ticket is passed on to Zebron Support.
+- **Help desk → Response times** shows what is **Late now** and the share answered and
+  solved in time in the last 30 or 90 days.
+- Managers get one notification a day for everything late, together with the other
+  reminders (chapter 14).
+- The people who ask do not see these times. Public holidays are counted as normal days.
+
+### Problems
+
+When several tickets have the same cause, group them in one problem.
+
+1. Open the ticket. Under **Part of a problem**, press **Put with a problem** and choose
+   it, or **New problem**.
+2. Say what keeps happening and which item it may come from.
+3. When you know the cause, write it and choose **Cause known**; write also what to do in
+   the meantime. Whoever answers the next ticket sees it on the ticket.
+4. When it is fixed, write the solution and choose **Solved**.
+
+Solving a problem does not close its tickets: answer each person.
+
+### Planned changes
+
+Before you replace, move or update something others depend on:
+
+1. **Help desk → Planned changes → Plan a change**. Choose 1 to 5 items that will change.
+   Zebron shows at once what is affected and how many people.
+2. Write when it starts and ends, what will be done and what you do if it goes wrong.
+   Press **Send for approval**.
+3. Somebody else approves it, sends it back or rejects it. How much is affected decides
+   who: normally a manager when nothing else is affected, an administrator when something
+   is, an owner from 20 items. Administrators change this under **Rules → Help desk**.
+   Nobody approves their own change, except an owner who works alone.
+4. The people responsible for the affected items are told when it is approved, when it is
+   finished and when it is cancelled.
+5. When you begin, press **Start**: Zebron keeps a picture of how everything is connected.
+   At the end press **Finished as planned**, or **It went wrong: all is as before** and
+   say why.
+6. **See what changed** compares the picture before with the one after.
+
+A change that is not finished after its planned end is in the reminders.
+
+## 18. Questions people ask
 
 **The barcode does not scan.** Print at 100%, on white labels, and clean the
 printer. The QR code is easier to read, also when it is a little damaged.
@@ -615,16 +699,22 @@ to the catalogue. Products without a price are named in the reason of the draft.
 **Does the found page show my address?** No. Only the name and logo of your public
 company page.
 
+**"What this change affects is no longer the same."** Somebody added or ended a link
+since the change was sent. Look at the new list, then approve.
+
+**A ticket is not in the response times.** Zebron Support answers it, or it was closed
+before the times were switched on.
+
 **I issued an order with a wrong price.** Cancel it if nothing has arrived, and
 order again from the request.
 
-## 18. Getting help
+## 19. Getting help
 
 Messages end with an ID, for example (ZINV-TAG-002). Give it, the tag of the
 item and a screenshot to Zebron support: **Support** in the menu, or **Ask for
 help**.
 
-## 19. Related documents
+## 20. Related documents
 
 - ZEB-PLT-UM-001 Organization administrator manual (Employees, Contract & Billing)
 - ZEB-POS-UM-001 Zebron POS manual
@@ -642,3 +732,4 @@ help**.
 | 0.7 | 2026-12-23 | Zebron platform team (written with Claude) | §2: limits set by the organization, `ZINV-ACC-005` (being tested). Owner approval needed |
 | 0.8 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-100 released is no longer marked as being tested. Owner approval needed |
 | 0.9 | 2026-12-23 | Zebron platform team (written with Claude) | Supplier invoices (§13); chapters 14 to 16: reminders, maintenance, automatic rules, book value, saved pictures and "Found this item?" (phase 4). Later chapters renumbered. Owner approval needed |
+| 0.10 | 2026-12-23 | Zebron platform team (written with Claude) | Chapter 17: help desk (services, response times, problems, planned changes). Later chapters move by one. Owner approval needed |

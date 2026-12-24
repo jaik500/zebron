@@ -3,7 +3,7 @@ id: ZEB-INV-ARC-001
 title: "Zebron Assets & Inventory (design)"
 application: Zebron Assets & Inventory
 type: Architecture
-version: 0.13
+version: 0.15
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -20,8 +20,9 @@ language: en
 **Draft for the owner's approval.** Phase 1 is on zebron.org since
 23 December 2026 (ZEB-PLT-RN-095), phase 2 since ZEB-PLT-RN-096, switched on
 per organization. Phase 1b is there since ZEB-PLT-RN-097.
-Phase 3 is there since ZEB-PLT-RN-100, phase 4 since ZEB-PLT-RN-102. Where the
-built phases differ from the text below, sections 15.4 to 15.8 are right.
+Phase 3 is there since ZEB-PLT-RN-100, phase 4 since ZEB-PLT-RN-102,
+phase 5 since ZEB-PLT-RN-103. Where the built phases differ from the text
+below, sections 15.4 to 15.10 are right.
 
 This document turns the ideas and the screen mockup the owner approved on
 22 December 2026, and the owner's additions of the same day, into a
@@ -61,8 +62,8 @@ it fails or goes for repair. Support tickets can be linked to CIs.
 It covers equipment, relationships, tags and scanning, stock, requests and
 approvals, purchase orders, receiving, suppliers, counts, automation rules,
 dashboards and the ticket link. It does **not** cover payroll, accounting
-ledgers, tax returns, paying suppliers, or a full service desk (a possible
-phase 5, section 15.3).
+ledgers, tax returns or paying suppliers. The help desk (phase 5) is in
+sections 15.9 and 15.10.
 
 **Audience.** The Zebron owner (decisions: sections 4, 15 and 16),
 developers (sections 7 to 14), platform administrators (sections 3, 9 and
@@ -1195,9 +1196,9 @@ Each phase ends with its manual, knowledge articles, error catalogue
 entries and release notes, and goes to staging before the owner decides on
 production.
 
-### 15.3 Phase 5: service desk later (not committed)
+### 15.3 Phase 5: service desk (decided 23 December 2026: build it, see 15.9)
 
-A possible later phase, for the owner to decide (decision 17), sold as part
+The first idea, kept for the record; 15.9 is the design. Sold as part
 of the paid application (for example a higher plan). In plain words on
 screen ("problems", "planned changes", "services you can ask for", "response
 times"), not IT jargon.
@@ -1395,6 +1396,98 @@ administrator saves others.
 **Release order:** rules and indexes of `zebron-pos` (wait for the indexes); the
 functions above; the platform's web application. No data migration.
 
+### 15.9 Phase 5: the help desk (design, decided 23 December 2026)
+
+On screen this is **Help desk**, with four parts: *services*, *problems*,
+*planned changes* and *response times*. No IT jargon on any page. Support
+tickets stay where they are (`supportTickets`, main database) and do not
+change for anyone; the help desk only reads them and keeps its own notes.
+
+**Response times**
+
+- Off until an administrator switches them on (`settings/serviceDesk`), with
+  opening days and hours (standard: Monday to Saturday, 08:00 to 18:00,
+  Cameroon time) and, for each priority, the opening hours until the **first
+  answer** and until it is **solved**. A service can have its own times.
+- Measured when a ticket changes, never by polling: after creating, answering,
+  updating, linking or passing on a ticket the server works its clock out again
+  and keeps it in `ticketTimes/{ticketId}`. The clock stops while the
+  organization waits for the person who asked, and for good when the ticket is
+  passed on to Zebron. Only tickets the organization answers itself count.
+- An organization without Assets & Inventory costs one read per change and
+  nothing else happens; a clock that fails never stops a ticket.
+- What is late is one more line in the morning list (15.8) and one notification
+  a day for managers, not one per ticket. The page shows what is late now and
+  the share answered and solved in time.
+
+**Problems**
+
+- A problem groups up to 50 tickets that have the same cause, with the item
+  suspected, the cause, what to do in the meantime and the solution. Numbers
+  `PB-YYYY-NNNN`. Statuses: being looked into, cause known, solved.
+- Grouping changes nothing on the tickets, and solving a problem closes none:
+  each person still gets their own answer.
+
+**Planned changes**
+
+- 1 to 5 items, what will be done, what to do if it goes wrong, start and end.
+  Numbers `CH-YYYY-NNNN`. What needs those items is worked out and **shown
+  before the change is sent**, kept with it, and worked out again when it is
+  approved: if it is no longer the same, the approver sees the new list first.
+- Who approves depends on how much is affected (standard: nothing, a manager;
+  something, an administrator; 20 items or more, an owner). Nobody approves
+  their own, except an owner who works alone (**decision taken with this
+  design**: unlike a purchase there is no money to guard).
+- A saved picture (15.8) of each item is kept at the start and at the end, and
+  can be compared. The people responsible for what is affected are told when it
+  is approved, when it is finished and when it is cancelled.
+
+**Services people can ask for**
+
+- A list kept by managers: name, what it is, cost, up to 5 questions, who does
+  it, usual number of days, with or without approval.
+- Asking makes a normal request (`requests`, `type: "service"`) with one line,
+  so numbers, approval rules, refusals and "waiting for me" are the ones of
+  buying (15.7). New status `done`, set by the person who does it or a manager.
+
+**Data** (`zebron-pos`): `problems`, `changes`, `ticketTimes` (kept 2 years,
+`expireAt`), `serviceOffers`, `settings/serviceDesk`. Browsers read, only
+`inventoryAction` writes. Managers read all of it; members read the services on
+offer and their own requests; the person who does a service reads its requests.
+
+**Left out on purpose:** closing or answering tickets automatically, promises of
+times to the people who ask, emails and SMS, times at night for one team only
+(one set of opening hours), a calendar of public holidays.
+
+### 15.10 Phase 5 as built
+
+- **Server:** `service-desk-core.ts` (pure: opening hours, clock, checks) and
+  `inventory-service-desk.ts`, operations of `inventoryAction` (`DESK_ACTIONS`).
+  `measureTicket` is called by `support-tickets.ts` after a ticket is created,
+  answered, updated, linked or passed on. It never throws. The daily closing of
+  solved tickets does not call it: a solved ticket's clock has already stopped.
+- **Clock:** whole minutes, Cameroon time. Several services with their own times on
+  one ticket: the one that must be solved first counts. A ticket opened again
+  continues; the time in between is not counted. Switching on measures the open
+  tickets too (at most 200).
+- **Approval of a change** uses the same refusals as buying (`refusalOf`) with one
+  step. A change that needs nobody is approved at once.
+- **A service without a cost asked for by an owner who works alone** is approved at
+  once, like their planned changes; with a cost the purchase rules stay (decision 18).
+- **Requests** of `type: "service"` are changed only by `askService` and finished by
+  `finishService`. Cancelling an order of a finished service leaves it finished.
+- **Morning list:** kinds `ticket` (`ticketTimes.nextDue`) and `change`
+  (`changes.dueAt`), one query each. They cannot start an automatic rule.
+- **History:** a finished or undone change writes `change_done` or `change_undone` on
+  each item.
+- **Pages:** tab **Help desk** (`desk?section=…`), `desk/problems/:id`,
+  `desk/changes/:id`, `requests/service`, Rules section **Help desk**, and a block on the
+  ticket page for managers. Loaded only when opened.
+- **Rules and indexes** (zebron-pos): `problems` and `changes` by status and date,
+  `ticketTimes.expireAt` as time to live. The main database did not change.
+- **Not done:** public holidays, several sets of opening hours, a calendar view of
+  changes, a problem starting from an item's ticket list, exporting the figures.
+
 ## 16. Decisions for the owner
 
 1. **Stock ledger shared with POS.** A: one ledger in the business data home
@@ -1454,8 +1547,8 @@ functions above; the platform's web application. No data migration.
 16. **Public "found this item?" page.** **Recommendation: build it (phase 4),
     off by default, switched on by each organization's owner**; it shows only
     the organization's name and a message form.
-17. **Service desk (phase 5).** **Recommendation: decide later**, after
-    phases 1b and 3 are in use; priced as part of the paid application.
+17. **Service desk (phase 5).** **Decided (23 December 2026): build it**,
+    right after phase 4, as part of the paid application. Designed in section 15.9.
 18. **An owner who works alone.** Nobody approves their own request, so an
     organization with one owner and no manager cannot use requests and orders.
     **Recommendation: keep the rule** and let such an organization use
@@ -1541,3 +1634,5 @@ with phase 1). Messages people can meet show the ID.
 | 0.11 | 2026-12-23 | Zebron platform team (written with Claude) | Phase 3 built, on staging only: section 15.7 records where it differs from sections 5.3 and 10.6, and the release order; error area `SUP`; decision 18 |
 | 0.12 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-100 released is no longer marked as being tested. Owner approval needed |
 | 0.13 | 2026-12-23 | Zebron platform team (written with Claude) | Phase 4 built and released: section 15.8 records where it differs from sections 5, 7.5, 7.7, 8.7 and 12; error areas `INV`, `BAS`, `FND`. Owner approval needed |
+| 0.14 | 2026-12-23 | Zebron platform team (written with Claude) | Decision 17: phase 5 (help desk) is built; its design in section 15.9. Owner approval needed |
+| 0.15 | 2026-12-23 | Zebron platform team (written with Claude) | Phase 5 built: section 15.10. Owner approval needed |

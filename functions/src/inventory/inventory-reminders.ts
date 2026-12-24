@@ -74,6 +74,11 @@ async function collectDue(home: Home, known: Known, on: Record<ReminderKind, boo
     // Only what became low since the last morning: the Stock page has the whole list.
     read(on.low, () => home.tenant.collection("signals").where("at", ">", since).limit(LIMIT), (item) =>
       (item.get("open") === true ? [{kind: "low", id: item.id, name: String(item.get("name") ?? ""), detail: storeName(known, item.get("storeId")), date: day, storeId: String(item.get("storeId") ?? ""), qty: Number(item.get("stock") ?? 0)}] : [])),
+    // The help desk (inventory-service-desk.ts): moments, not days, so what is late since an hour counts too.
+    read(on.ticket, () => home.tenant.collection("ticketTimes").where("nextDue", "<=", Date.now()).orderBy("nextDue").limit(LIMIT), (item) =>
+      [{kind: "ticket", id: item.id, name: String(item.get("subject") ?? ""), detail: String(item.get("number") ?? ""), date: today(new Date(Number(item.get("nextDue")))), storeId: ""}]),
+    read(on.change, () => home.tenant.collection("changes").where("dueAt", "<=", Date.now()).orderBy("dueAt").limit(LIMIT), (item) =>
+      [{kind: "change", id: item.id, name: String(item.get("title") ?? ""), detail: String(item.get("number") ?? ""), date: today(new Date(Number(item.get("dueAt")))), storeId: ""}]),
   ]);
   const verify = on.verify ? known.stores.flatMap((store): Found[] => {
     const date = String(store.nextVerifyAt ?? "");

@@ -13,7 +13,7 @@ import { money } from '../inventory-model';
 import { FIELD_STYLES } from '../inventory-ui';
 import { InventoryService } from '../inventory.service';
 import { quantity } from '../stock/stock-model';
-import { DECISION_LABELS, Decision, PurchaseRequest, REQUEST_LABELS, REQUEST_PILLS, ROLE_LABELS, RequestLine, Step, Supplier, countedIn } from './purchase-model';
+import { DECISION_LABELS, Decision, PurchaseRequest, REQUEST_PILLS, ROLE_LABELS, RequestLine, Step, Supplier, countedIn, requestLabel } from './purchase-model';
 import { PurchaseService } from './purchase.service';
 
 /** One purchase request: its lines, who approves it and who did, and what the person can do now. */
@@ -28,7 +28,7 @@ import { PurchaseService } from './purchase.service';
       <section class="card mt-3 p-4">
         <div class="flex items-start gap-2">
           <h2 class="m-0 min-w-0 flex-1 text-lg font-semibold text-navy">{{ r.number || ('Draft' | t) }}</h2>
-          <span class="pill" [class]="pills[r.status]" data-testid="request-status">{{ labels[r.status] | t }}</span>
+          <span class="pill" [class]="pills[r.status]" data-testid="request-status">{{ label(r) | t }}</span>
         </div>
         <p class="m-0 mt-1 text-sm text-slate-600">{{ r.requesterName }} · {{ (r.submittedAt ?? r.createdAt) | date: 'mediumDate' }}@if (r.storeName) { · {{ r.storeName }} }@if (r.neededBy) { · {{ 'Needed by {date}' | t: { date: (r.neededBy | date: 'mediumDate') || '' } }} }</p>
         @if (r.reason) { <p class="m-0 mt-2 text-sm break-words whitespace-pre-line">{{ r.reason }}</p> }
@@ -38,8 +38,8 @@ import { PurchaseService } from './purchase.service';
           @for (line of r.lines; track $index; let index = $index) {
             <li class="py-2.5" data-testid="request-line">
               <div class="flex items-start gap-3">
-                <span class="min-w-0 flex-1"><strong class="block break-words">{{ line.name }}</strong><span class="text-xs text-slate-500">{{ detail(line) }}@if (line.supplierName && !choosing()) { · {{ line.supplierName }} }</span></span>
-                <span class="shrink-0 font-semibold">{{ price(line.total) }}</span>
+                <span class="min-w-0 flex-1"><strong class="block break-words">{{ line.name }}</strong><span class="text-xs text-slate-500">@if (r.type !== 'service') { {{ detail(line) }} }@if (line.supplierName && !choosing()) { · {{ line.supplierName }} }</span></span>
+                @if (line.total || r.type !== 'service') { <span class="shrink-0 font-semibold">{{ price(line.total) }}</span> }
               </div>
               @if (choosing() && !line.poId) {
                 <label class="field mt-1 max-w-sm">{{ 'Supplier' | t }}
@@ -52,9 +52,17 @@ import { PurchaseService } from './purchase.service';
             </li>
           }
         </ul>
+        @if (r.type === 'service') {
+          <dl class="m-0 grid gap-2 border-t border-slate-100 pt-2 text-sm" data-testid="request-answers">
+            @for (item of r.answers; track $index) { <div><dt class="text-xs font-semibold text-slate-500">{{ item.question }}</dt><dd class="m-0 break-words whitespace-pre-line">{{ item.answer }}</dd></div> }
+            <div><dt class="text-xs font-semibold text-slate-500">{{ 'Who does it' | t }}</dt><dd class="m-0">{{ r.doer?.name || ('Any manager' | t) }}</dd></div>
+            @if (r.status === 'done') { <div><dt class="text-xs font-semibold text-slate-500">{{ 'Done by' | t }}</dt><dd class="m-0 break-words">{{ r.closedByName }}@if (r.doneNote) { : {{ r.doneNote }} }</dd></div> }
+          </dl>
+        } @else {
         <p class="m-0 border-t border-slate-200 pt-2 text-right font-semibold text-navy">{{ 'Total: {amount}' | t: { amount: price(r.total) } }}
           @if (r.totalBase !== null && r.currency !== r.baseCurrency) { <span class="block text-xs font-normal text-slate-500">{{ '= {amount} for the approval rules (1 {currency} = {rate})' | t: { amount: baseAmount(r), currency: r.currency, rate: r.rate ?? '' } }}</span> }
         </p>
+        }
       </section>
 
       @if (r.rule) {
@@ -84,7 +92,7 @@ import { PurchaseService } from './purchase.service';
           @if (choosing()) { <ng-container [ngTemplateOutlet]="place" /> }
           <div class="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">
             <button type="button" class="btn btn-main" (click)="decide('approve')" [disabled]="busy()" data-testid="approve">{{ 'Approve' | t }}</button>
-            @if (lastStep(r)) { <button type="button" class="btn btn-line" (click)="approveAndOrder()" [disabled]="busy()" data-testid="approve-order">{{ (choosing() ? 'Approve and create the orders' : 'Approve and create PO') | t }}</button> }
+            @if (lastStep(r) && r.type !== 'service') { <button type="button" class="btn btn-line" (click)="approveAndOrder()" [disabled]="busy()" data-testid="approve-order">{{ (choosing() ? 'Approve and create the orders' : 'Approve and create PO') | t }}</button> }
             <button type="button" class="btn" (click)="decide('change')" [disabled]="busy()" data-testid="send-back">{{ 'Send back' | t }}</button>
             <button type="button" class="btn btn-risk" (click)="decide('reject')" [disabled]="busy()" data-testid="reject">{{ 'Reject' | t }}</button>
           </div>
@@ -93,7 +101,14 @@ import { PurchaseService } from './purchase.service';
         <p class="hint m-0 mt-3">{{ (own() ? 'You will get a notification when it is decided. Nobody approves their own request.' : 'This step waits for someone else.') | t }}</p>
       }
 
-      @if (r.status === 'approved' && inventory.isManager()) {
+      @if (canFinish()) {
+        <section class="card mt-3 grid grid-cols-1 gap-3 p-4" data-testid="service-finish">
+          <label class="field">{{ 'Note for the person (optional)' | t }}<textarea rows="2" maxlength="500" [ngModel]="note()" (ngModelChange)="note.set($event)" data-testid="service-note"></textarea></label>
+          <button type="button" class="btn btn-main justify-self-start" (click)="finish()" [disabled]="busy()" data-testid="service-done"><mat-icon>done</mat-icon>{{ 'The service is done' | t }}</button>
+        </section>
+      }
+
+      @if (r.status === 'approved' && inventory.isManager() && (r.type !== 'service' || r.total > 0)) {
         <section class="card mt-3 grid grid-cols-1 gap-3 p-4">
           @if (choosing()) {
             <ng-container [ngTemplateOutlet]="place" />
@@ -123,13 +138,13 @@ import { PurchaseService } from './purchase.service';
       }
 
       <div class="mt-3 flex flex-wrap gap-2">
-        @if (own() && (r.status === 'draft' || r.status === 'changes_requested')) { <a class="btn btn-main" [routerLink]="[base(), 'requests', r.id, 'edit']" data-testid="request-edit">{{ 'Change and send' | t }}</a> }
+        @if (own() && (r.status === 'draft' || r.status === 'changes_requested')) { <a class="btn btn-main" [routerLink]="r.type === 'service' ? [base(), 'requests', 'service'] : [base(), 'requests', r.id, 'edit']" [queryParams]="r.type === 'service' ? { request: r.id } : null" data-testid="request-edit">{{ 'Change and send' | t }}</a> }
         @if (withdrawable()) {
           @if (asking()) {
             <button type="button" class="btn btn-risk" (click)="withdraw()" [disabled]="busy()">{{ (r.status === 'draft' ? 'Yes, delete it' : r.status === 'approved' ? 'Yes, close it' : 'Yes, take it back') | t }}</button>
             <button type="button" class="btn" (click)="asking.set(false)">{{ 'No' | t }}</button>
           } @else {
-            <button type="button" class="btn" (click)="asking.set(true)" data-testid="request-withdraw">{{ (r.status === 'draft' ? 'Delete the draft' : r.status === 'approved' ? 'Close without ordering the rest' : 'Take it back') | t }}</button>
+            <button type="button" class="btn" (click)="asking.set(true)" data-testid="request-withdraw">{{ (r.status === 'draft' ? 'Delete the draft' : r.status !== 'approved' ? 'Take it back' : r.type === 'service' ? 'Close: no longer needed' : 'Close without ordering the rest') | t }}</button>
           }
         }
       </div>
@@ -149,7 +164,7 @@ export class PurchaseRequestComponent {
   private readonly router = inject(Router);
   private readonly params = toSignal(inject(ActivatedRoute).paramMap);
 
-  protected readonly labels = REQUEST_LABELS;
+  protected readonly label = requestLabel;
   protected readonly pills = REQUEST_PILLS;
   protected readonly decisions = DECISION_LABELS;
   protected readonly base = computed(() => `/partner/org/${this.inventory.organizationId()}/inventory`);
@@ -169,6 +184,11 @@ export class PurchaseRequestComponent {
   protected readonly withdrawable = computed(() => {
     const request = this.request();
     return Boolean(request && ((this.own() && ['draft', 'submitted', 'changes_requested'].includes(request.status)) || (request.status === 'approved' && (this.own() || this.inventory.isManager()))));
+  });
+  /** A service is finished by who does it, or by a manager. */
+  protected readonly canFinish = computed(() => {
+    const request = this.request();
+    return Boolean(request?.type === 'service' && ['approved', 'ordered'].includes(request.status) && (this.inventory.isManager() || (this.inventory.isStaff() && request.doer?.uid === this.purchases.uid())));
   });
   protected readonly sentBack = computed(() => {
     const request = this.request();
@@ -274,6 +294,14 @@ export class PurchaseRequestComponent {
   protected order(): Promise<void> {
     if (this.missing()) return Promise.resolve();
     return this.run(async () => (await this.inventory.call<{ poIds: string[] }>('createOrders', { requestId: this.request()!.id, suppliers: this.chosen(), storeId: this.storeId() })).poIds);
+  }
+
+  protected finish(): Promise<void> {
+    return this.run(async () => {
+      await this.inventory.call('finishService', { requestId: this.request()!.id, note: this.note() });
+      this.note.set('');
+      return [];
+    });
   }
 
   protected withdraw(): Promise<void> {

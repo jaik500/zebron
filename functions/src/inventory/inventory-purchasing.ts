@@ -28,7 +28,7 @@ import {
 } from "./purchase-core";
 import {addBatch, averageCost} from "./stock-core";
 
-const requestRef = (home: Home, requestId: string) => home.tenant.collection("requests").doc(requestId);
+export const requestRef = (home: Home, requestId: string) => home.tenant.collection("requests").doc(requestId);
 const orderRef = (home: Home, poId: string) => home.tenant.collection("purchaseOrders").doc(poId);
 const supplierRef = (home: Home, supplierId: string) => home.tenant.collection("suppliers").doc(supplierId);
 const approvalsRef = (home: Home) => home.tenant.collection("settings").doc("approvals");
@@ -37,7 +37,7 @@ const changed = () => new InventoryError("ZINV-REQ-010", "This request has chang
 const orderChanged = () => new InventoryError("ZINV-PO-001", "This order has changed. Reload the page.");
 
 /** The next number of a yearly series (REQ-2027-0012): read in the transaction, written with the document that takes it. */
-async function nextNumber(transaction: Transaction, home: Home, series: "REQ" | "PO" | "RC"): Promise<{number: string; take: (writes: Writes) => void}> {
+export async function nextNumber(transaction: Transaction, home: Home, series: "REQ" | "PO" | "RC" | "PB" | "CH"): Promise<{number: string; take: (writes: Writes) => void}> {
   const year = today().slice(0, 4);
   const ref = home.tenant.collection("counters").doc(`${series}_${year}`);
   const next = Number((await transaction.get(ref)).get("next") ?? 1);
@@ -55,7 +55,7 @@ async function byId(ids: string[], ref: (id: string) => DocumentReference): Prom
 // ------------------------------------------------------------ who approves
 
 /** The approval rules, or the standard ones while nobody has changed them. */
-async function approvalsOf(home: Home, currency: string): Promise<Approvals> {
+export async function approvalsOf(home: Home, currency: string): Promise<Approvals> {
   const saved = (await approvalsRef(home).get()).data() as Approvals | undefined;
   if (!saved) return defaultApprovals(currency);
   if (saved.currency !== currency) {
@@ -80,27 +80,39 @@ async function saveApprovals(context: Context, data: Data): Promise<Data> {
   return {approvals};
 }
 
-const askedOf = (request: Data): Asked => ({requesterUid: String(request.requesterUid), totalBase: Number(request.totalBase), storeId: String(request.storeId ?? "")});
+export const askedOf = (request: Data): Asked => ({requesterUid: String(request.requesterUid), totalBase: Number(request.totalBase), storeId: String(request.storeId ?? "")});
 const stepsOf = (request: Data): Step[] => ((request.rule as Data | null)?.steps ?? []) as Step[];
 const approvedIn = (request: Data): {uid: string; step: number}[] =>
   (request.approvals as Decision[] ?? []).filter((item) => item.round === request.round && item.decision === "approve").map((item) => ({uid: item.byUid, step: item.step}));
 
 /** Everyone who can take the present step: "Waiting for me" finds the request with it. */
-const waitingFor = (request: Data, people: Approver[], approvals: Approvals): string[] => {
+export const waitingFor = (request: Data, people: Approver[], approvals: Approvals): string[] => {
   const step = stepsOf(request)[Number(request.step)];
   return people.filter((person) => !refusalOf(askedOf(request), step, person, approvals.people, approvedIn(request), Number(request.step))).map((person) => person.uid).slice(0, 50);
 };
 
 const linkTo = (home: Home, requestId: string) => `/partner/org/${home.organizationId}/inventory/requests/${requestId}`;
 
-async function tellApprovers(home: Home, requestId: string, request: Data, uids: string[]): Promise<void> {
+export async function tellApprovers(home: Home, requestId: string, request: Data, uids: string[]): Promise<void> {
   if (!uids.length) return;
   const french = (await organizationLanguage(home.organizationId)) === "fr";
-  const total = moneyText(Number(request.total), String(request.currency), french);
+  const service = request.type === "service";
+  const total = service ? String((request.lines as RequestLine[])[0].name) : moneyText(Number(request.total), String(request.currency), french);
   await notifyPeople(uids, `inventory_request_${requestId}_${request.round}_${request.step}`, {
-    title: french ? "Une demande d’achat attend votre accord" : "A purchase request waits for your approval",
+    title: french ? `Une demande ${service ? "de service" : "d’achat"} attend votre accord` : `A ${service ? "service" : "purchase"} request waits for your approval`,
     body: french ? `${request.number}, ${request.requesterName} : ${total}` : `${request.number}, ${request.requesterName}: ${total}`,
     link: linkTo(home, requestId),
+  });
+}
+
+/** Tells whoever does the service that a request is ready for them; the managers when nobody is named. */
+export async function tellDoer(context: Context, requestId: string, request: Data): Promise<void> {
+  const {home, access} = context;
+  const doer = (request.doer as Data | null)?.uid;
+  const uids = doer ? [String(doer)] : (await managersOf(home.organizationId, access)).map((person) => person.uid);
+  const french = (await organizationLanguage(home.organizationId)) === "fr";
+  await notifyPeople(uids.filter((uid) => uid !== request.requesterUid || uid === doer), `inventory_service_${requestId}_${request.round}`, {
+    title: french ? "Un service à rendre" : "A service to provide", body: `${request.number}, ${request.requesterName}: ${(request.lines as RequestLine[])[0].name}`.slice(0, 300), link: linkTo(home, requestId),
   });
 }
 
@@ -115,7 +127,8 @@ async function saveRequest(context: Context, data: Data): Promise<Data> {
   const submit = data.submit === true;
   const editable = (document: DocumentSnapshot): boolean => {
     if (!document.exists) return true;
-    if (document.get("requesterUid") !== caller.uid) throw notFound();
+    // A service is asked for with its own form (inventory-service-desk.ts).
+    if (document.get("requesterUid") !== caller.uid || document.get("type") === "service") throw notFound();
     // The same press sent twice: the first one counts.
     if (submit && document.get("status") === "submitted") return false;
     if (!["draft", "changes_requested"].includes(String(document.get("status")))) throw changed();
@@ -281,12 +294,15 @@ async function decideRequest(context: Context, data: Data): Promise<Data> {
     if (request.step !== first.step) await tellApprovers(home, ref.id, request, request.waitingFor as string[]);
   } else {
     const french = (await organizationLanguage(home.organizationId)) === "fr";
+    const service = request.type === "service";
+    const what = french ? `Votre demande ${service ? "de service" : "d’achat"}` : `Your ${service ? "service" : "purchase"} request`;
     const titles = {
-      approve: french ? "Votre demande d’achat est approuvée" : "Your purchase request is approved",
-      change: french ? "Votre demande d’achat est à modifier" : "Your purchase request needs a change",
-      reject: french ? "Votre demande d’achat est refusée" : "Your purchase request was rejected",
+      approve: french ? `${what} est approuvée` : `${what} is approved`,
+      change: french ? `${what} est à modifier` : `${what} needs a change`,
+      reject: french ? `${what} est refusée` : `${what} was rejected`,
     };
     await notifyPeople([String(request.requesterUid)], `inventory_request_${ref.id}_${request.round}_done`, {title: titles[decision], body: `${request.number}${note ? `. ${note}` : ""}`.slice(0, 300), link: linkTo(home, ref.id)});
+    if (request.type === "service" && request.status === "approved") await tellDoer(context, ref.id, request);
   }
   return {status: poIds.length ? "ordered" : request.status, poIds};
 }
@@ -404,7 +420,7 @@ async function cancelOrder(context: Context, data: Data): Promise<Data> {
     if (parent.exists) {
       transaction.update(parent.ref, {
         lines: (parent.get("lines") as RequestLine[]).map((line) => (line.poId === ref.id ? {...line, poId: ""} : line)),
-        poIds: (parent.get("poIds") as string[]).filter((poId) => poId !== ref.id), status: "approved", updatedAt: FieldValue.serverTimestamp(),
+        poIds: (parent.get("poIds") as string[]).filter((poId) => poId !== ref.id), status: parent.get("status") === "done" ? "done" : "approved", updatedAt: FieldValue.serverTimestamp(),
       });
     }
     return String(order.number);

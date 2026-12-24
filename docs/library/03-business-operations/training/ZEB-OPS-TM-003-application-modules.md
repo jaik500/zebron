@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.12
+version: 1.13
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -1060,6 +1060,59 @@ Assets & Inventory", "Supplier invoices: compare before you pay", "Saved picture
 map", "Found this item? A public page for your tags", "Training: reminders and invoices
 (managers)", "Training: automatic rules and the found page (administrators)".
 
+### Sixth part: the help desk
+
+**Goal:** offer services, answer in time, find the one cause of many tickets, and change
+something important without surprises. About 45 minutes. You need a member, a person with
+the Staff role, a manager and an administrator.
+
+**Demonstrate** (Douala Supermarket, on staging)
+
+1. As administrator: **Rules → Help desk**, tick **Measure response times**, look at the
+   hours and the table, **Save**.
+2. As manager: **Help desk → Services → Add a service** "New laptop": question "For whom?",
+   **Who does it**: the Staff person, **Needs approval**.
+3. As member: **Requests → Ask for a service**. As manager: approve it. As the Staff
+   person: **Requests → For me to do**, then **The service is done** with a note.
+4. As member: send two tickets about the internet to the organization. As manager: open the
+   first, **Put with a problem → New problem**; open the second and add it to the same one.
+   Choose **Cause known**, write the cause and what to do in the meantime.
+5. As manager: **Help desk → Planned changes → Plan a change**, choose the router. Read what
+   is affected. Send it. As administrator: approve it.
+6. As manager: **Start**, end a link on the router's page, **Finished as planned**, **See
+   what changed**.
+7. **Help desk → Response times**: read what is late.
+
+**Exercise (staging)**
+
+1. Send a planned change without saying what you do if it goes wrong. Note the error ID.
+2. Give one service its own times. Which tickets do they count for?
+3. Solve the problem. What happens to its two tickets?
+
+**Check**
+
+1. "Why does my ticket show no time by which I get an answer?"
+2. "Our shop was closed on Sunday. Does Sunday count?"
+3. "Can I approve my own change?"
+4. "We answered, but the ticket is still late." What do you look at?
+5. "Does the help desk close old tickets?"
+
+**Answers**
+
+1. Response times are for the managers. The person who asks does not see them.
+2. No, only the days and hours chosen under **Rules → Help desk**. Public holidays do count.
+3. No, somebody else does. Only an owner who works alone goes ahead without approval.
+4. The second time, **Solved**. An internal note is not an answer either.
+5. No. A person answers and resolves each ticket. Resolved tickets close after 7 days, as
+   before.
+
+Articles for this part: "Help desk: services, response times, problems and planned
+changes", "Ask for a service from your organization", "Response times for support
+tickets", "Problems: many tickets, one cause", "Planned changes: see what is affected
+first", "Training: ask for a service", "Training: do the services you are asked for
+(staff)", "Training: run the help desk (managers)", "Training: a planned change, from the
+idea to the picture after".
+
 Articles for customers: "The map, and what is affected when something stops",
 "Report a problem with equipment, and repair it from the ticket", "Training: report a
 broken laptop or phone", "Training: read the map of your equipment (staff)", "Training:
@@ -1095,3 +1148,4 @@ scanning for equipment", "Giving equipment to people and getting it back".
 | 1.10 | 2026-12-23 | Zebron platform team (written with Claude) | Module 17, fourth part (requests, approvals, orders, deliveries, suppliers): staging only. Owner approval needed |
 | 1.11 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-100 released is no longer marked as being tested. Owner approval needed |
 | 1.12 | 2026-12-23 | Zebron platform team (written with Claude) | Module 17, fifth part: reminders, automatic rules, invoices, found items. Owner approval needed |
+| 1.13 | 2026-12-23 | Zebron platform team (written with Claude) | Module 17, sixth part: help desk. Owner approval needed |

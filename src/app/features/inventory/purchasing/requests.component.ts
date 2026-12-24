@@ -11,12 +11,12 @@ import { InventoryBar } from '../inventory-bar.service';
 import { money } from '../inventory-model';
 import { FIELD_STYLES } from '../inventory-ui';
 import { InventoryService } from '../inventory.service';
-import { PurchaseRequest, REQUEST_LABELS, REQUEST_PILLS, REQUEST_STATUSES, RequestStatus } from './purchase-model';
+import { PurchaseRequest, REQUEST_LABELS, REQUEST_PILLS, REQUEST_STATUSES, RequestStatus, requestLabel } from './purchase-model';
 import { PurchaseService } from './purchase.service';
 
-type View = 'mine' | 'waiting' | 'all';
+type View = 'mine' | 'waiting' | 'todo' | 'all';
 
-/** Purchase requests: a person's own, those waiting for them, and (managers) all of them. */
+/** Requests to buy and for services: a person's own, those to decide or to do, and (managers) all of them. */
 @Component({
   selector: 'app-purchase-requests',
   standalone: true,
@@ -24,12 +24,13 @@ type View = 'mine' | 'waiting' | 'all';
   imports: [DatePipe, FormsModule, MatIconModule, RouterLink, TranslatePipe],
   template: `
     <div class="flex flex-wrap items-center gap-2">
-      @if (inventory.isManager()) {
-        @for (item of views; track item.id) {
+      @if (inventory.isStaff()) {
+        @for (item of views(); track item.id) {
           <button type="button" class="btn btn-small" [class.btn-main]="view() === item.id" [attr.aria-pressed]="view() === item.id" (click)="show(item.id)" [attr.data-testid]="'requests-' + item.id">{{ item.label | t }}</button>
         }
       }
       <span class="flex-1"></span>
+      <a class="btn btn-small" [routerLink]="[base(), 'requests', 'service']" data-testid="request-service"><mat-icon>support_agent</mat-icon>{{ 'Ask for a service' | t }}</a>
       <a class="btn btn-small btn-main" [routerLink]="[base(), 'requests', 'new']" data-testid="request-new"><mat-icon>add</mat-icon>{{ 'New request' | t }}</a>
     </div>
     @if (view() === 'all') {
@@ -51,11 +52,11 @@ type View = 'mine' | 'waiting' | 'all';
                 <strong class="block truncate text-navy">{{ item.lines[0].name }}@if (item.lines.length > 1) { {{ '+ {count} more' | t: { count: item.lines.length - 1 } }} }</strong>
                 <span class="block text-xs text-slate-500">{{ item.number || ('Draft' | t) }} · {{ item.requesterName }} · {{ (item.submittedAt ?? item.createdAt) | date: 'mediumDate' }}</span>
               </span>
-              <span class="shrink-0 text-right"><span class="block font-semibold">{{ price(item) }}</span><span class="pill mt-0.5" [class]="pills[item.status]">{{ labels[item.status] | t }}</span></span>
+              <span class="shrink-0 text-right">@if (item.total || item.type !== 'service') { <span class="block font-semibold">{{ price(item) }}</span> }<span class="pill mt-0.5" [class]="pills[item.status]">{{ label(item) | t }}</span></span>
             </a>
           </li>
         } @empty {
-          <li class="p-8 text-center text-sm text-slate-600">{{ (view() === 'waiting' ? 'Nothing waits for you.' : view() === 'mine' ? 'You have not asked for anything yet.' : 'No requests here.') | t }}</li>
+          <li class="p-8 text-center text-sm text-slate-600">{{ (view() === 'waiting' ? 'Nothing waits for you.' : view() === 'todo' ? 'You have no service to do.' : view() === 'mine' ? 'You have not asked for anything yet.' : 'No requests here.') | t }}</li>
         }
       </ul>
       @if (last()) { <div class="mt-4 text-center"><button type="button" class="btn" (click)="load(true)">{{ 'Show more' | t }}</button></div> }
@@ -68,11 +69,17 @@ export class PurchaseRequestsComponent {
   private readonly purchases = inject(PurchaseService);
   private readonly i18n = inject(I18nService);
 
-  protected readonly views: { id: View; label: string }[] = [
-    { id: 'waiting', label: 'Waiting for me' },
-    { id: 'mine', label: 'My requests' },
-    { id: 'all', label: 'All requests' },
-  ];
+  protected readonly label = requestLabel;
+  protected readonly views = computed(() =>
+    (
+      [
+        { id: 'waiting', label: 'Waiting for me', manager: true },
+        { id: 'mine', label: 'My requests', manager: false },
+        { id: 'todo', label: 'For me to do', manager: false },
+        { id: 'all', label: 'All requests', manager: true },
+      ] as { id: View; label: string; manager: boolean }[]
+    ).filter((item) => !item.manager || this.inventory.isManager()),
+  );
   protected readonly statuses = REQUEST_STATUSES.filter((item) => item !== 'draft');
   protected readonly labels = REQUEST_LABELS;
   protected readonly pills = REQUEST_PILLS;
@@ -106,7 +113,7 @@ export class PurchaseRequestsComponent {
     try {
       const after = next ? this.last() : null;
       const view = this.view();
-      const page = view === 'waiting' ? { items: await this.purchases.waitingForMe(), last: null } : view === 'mine' ? await this.purchases.myRequests(after) : await this.purchases.requests(this.status(), after);
+      const page = view === 'waiting' || view === 'todo' ? { items: await (view === 'todo' ? this.purchases.toDo() : this.purchases.waitingForMe()), last: null } : view === 'mine' ? await this.purchases.myRequests(after) : await this.purchases.requests(this.status(), after);
       if (asked !== this.asked) return;
       // Someone's draft is nobody else's business yet.
       const items = view === 'all' ? page.items.filter((item) => item.status !== 'draft' || item.requesterUid === this.purchases.uid()) : page.items;

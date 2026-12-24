@@ -11,6 +11,7 @@ import { CLASS_ICONS, Ci, STATUS_CLASSES, STATUS_LABELS, movesFor, shownStatus }
 import { FIELD_STYLES } from './inventory-ui';
 import { InventoryService } from './inventory.service';
 import { CameraViewComponent } from './scan/camera-view.component';
+import { TicketProblemComponent } from './service-desk/ticket-problem.component';
 
 const MAX_ITEMS = 10;
 
@@ -24,7 +25,7 @@ const MAX_ITEMS = 10;
   selector: 'app-ticket-equipment',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormsModule, MatIconModule, RouterLink, TranslatePipe, CameraViewComponent, ImpactListComponent],
+  imports: [FormsModule, MatIconModule, RouterLink, TranslatePipe, CameraViewComponent, ImpactListComponent, TicketProblemComponent],
   template: `
     @if (ticket().items?.length || canLink()) {
       <section class="card mb-4 p-4" data-testid="ticket-equipment">
@@ -101,6 +102,7 @@ const MAX_ITEMS = 10;
         </ul>
       </section>
     }
+    @if (canLink() && inventory.isManager()) { <app-ticket-problem [ticketId]="ticket().id" [itemId]="ticket().items?.[0]?.ciId ?? ''" /> }
   `,
   styles: [FIELD_STYLES],
 })
@@ -108,7 +110,7 @@ export class TicketEquipmentComponent {
   readonly ticket = input.required<SupportTicket>();
   /** The ticket or an item changed. */
   readonly changed = output<void>();
-  private readonly inventory = inject(InventoryService);
+  protected readonly inventory = inject(InventoryService);
   private readonly support = inject(SupportService);
   private readonly dialogs = inject(InventoryDialogs);
 

@@ -31,15 +31,16 @@ import { LAYOUTS } from '../labels/label-drawing';
 import { AutomationRulesComponent } from '../care/automation-rules.component';
 import { ReminderSwitchesComponent } from '../care/reminder-switches.component';
 import { ApprovalRulesComponent } from '../purchasing/approval-rules.component';
+import { DeskRulesComponent } from '../service-desk/desk-rules.component';
 
-type Section = 'locations' | 'types' | 'relationships' | 'tags' | 'groups' | 'approvals' | 'reminders' | 'automation';
+type Section = 'locations' | 'types' | 'relationships' | 'tags' | 'groups' | 'approvals' | 'reminders' | 'automation' | 'desk';
 
 /** Rules (design 5.12), for owners and administrators: locations, item types, relationship types, tags and labels, teams and projects, approvals. */
 @Component({
   selector: 'app-inventory-rules',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, FormsModule, MatIconModule, TranslatePipe, ApprovalRulesComponent, AutomationRulesComponent, ReminderSwitchesComponent],
+  imports: [DatePipe, FormsModule, MatIconModule, TranslatePipe, ApprovalRulesComponent, AutomationRulesComponent, DeskRulesComponent, ReminderSwitchesComponent],
   template: `
     @if (!inventory.isAdmin()) {
       <p class="card m-0 p-5 text-sm">{{ 'Only owners and administrators can do this.' | t }} <span translate="no">(ZINV-ACC-003)</span></p>
@@ -197,6 +198,7 @@ type Section = 'locations' | 'types' | 'relationships' | 'tags' | 'groups' | 'ap
         }
 
         @case ('automation') { <app-automation-rules /> }
+        @case ('desk') { <app-desk-rules /> }
         @case ('reminders') {
           <app-reminder-switches />
         }
@@ -240,6 +242,7 @@ export class RulesComponent {
     { id: 'approvals', label: 'Approvals' },
     { id: 'reminders', label: 'Reminders' },
     { id: 'automation', label: 'Automatic rules' },
+    { id: 'desk', label: 'Help desk' },
   ];
   protected readonly classes = CI_CLASSES;
   protected readonly classLabels = CLASS_LABELS;
@@ -253,7 +256,8 @@ export class RulesComponent {
   protected readonly layouts = Object.values(LAYOUTS);
   protected readonly fixed = ACTION_TYPES;
 
-  protected readonly section = signal<Section>(inject(ActivatedRoute).snapshot.queryParamMap.get('section') === 'automation' ? 'automation' : 'locations');
+  private readonly asked = inject(ActivatedRoute).snapshot.queryParamMap.get('section');
+  protected readonly section = signal<Section>(this.sections.find((item) => item.id === this.asked)?.id ?? 'locations');
   protected readonly busy = signal(false);
   protected readonly error = signal('');
   protected readonly location = signal<Omit<StoreLocation, 'count' | 'nextVerifyAt'> | null>(null);

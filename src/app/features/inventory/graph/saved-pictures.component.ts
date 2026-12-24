@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject, input, signal, untracked } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
@@ -7,9 +7,10 @@ import { collection, getDocs, limit, orderBy, query, where } from 'firebase/fire
 
 import { I18nService } from '../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
-import { Ci, STATUS_LABELS } from '../inventory-model';
+import { Ci } from '../inventory-model';
 import { FIELD_STYLES } from '../inventory-ui';
 import { InventoryService } from '../inventory.service';
+import { PictureResultComponent } from './picture-result.component';
 
 interface Picture {
   id: string;
@@ -23,7 +24,7 @@ interface Node {
   key: string;
   name: string;
 }
-interface NamedLink {
+export interface NamedLink {
   from: string;
   type: string;
   to: string;
@@ -44,7 +45,7 @@ export interface PictureComparison {
   selector: 'app-saved-pictures',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, FormsModule, MatIconModule, TranslatePipe],
+  imports: [DatePipe, FormsModule, MatIconModule, TranslatePipe, PictureResultComponent],
   template: `
     <section class="card mt-4 p-4 sm:p-5" data-testid="pictures">
       <h3 class="m-0 text-sm font-semibold text-navy">{{ 'Saved pictures' | t }}</h3>
@@ -61,13 +62,7 @@ export interface PictureComparison {
               <div class="mt-2 flex flex-wrap items-center gap-2"><span>{{ 'Delete this picture? This cannot be undone.' | t }}</span><button type="button" class="btn btn-small btn-risk" (click)="remove(picture)">{{ 'Yes, delete it' | t }}</button><button type="button" class="btn btn-small" (click)="deleting.set('')">{{ 'No' | t }}</button></div>
             }
             @if (result()?.id === picture.id) {
-              <div class="mt-2 rounded-xl bg-slate-50 p-3" data-testid="picture-result">
-                @for (group of groups(); track group.title) {
-                  <strong class="mt-1 block text-navy">{{ group.title | t }}</strong>
-                  <ul class="m-0 list-disc pl-5">@for (line of group.lines; track $index) { <li class="break-words">{{ line }}</li> }</ul>
-                } @empty { <p class="m-0">{{ 'Nothing has changed.' | t }}</p> }
-                @if (result()!.capped) { <p class="hint mt-2">{{ 'There were more than 300 items or 600 links: some are not compared.' | t }}</p> }
-              </div>
+              <app-picture-result [result]="result()!" />
             }
           </li>
         } @empty { @if (loaded()) { <li class="py-2 text-slate-500">{{ 'No saved pictures yet.' | t }}</li> } }
@@ -96,20 +91,6 @@ export class SavedPicturesComponent {
   protected readonly busy = signal(false);
   protected readonly error = signal('');
   protected name = '';
-
-  protected readonly groups = computed(() => {
-    const result = this.result();
-    if (!result) return [];
-    const status = (value: string) => this.i18n.t(STATUS_LABELS[value] ?? value);
-    const link = (item: NamedLink) => `${item.fromName} ${this.inventory.label(this.inventory.relationshipTypes().find((type) => type.id === item.type)?.label) || item.type} ${item.toName}`;
-    return [
-      { title: 'New', lines: result.added.map((node) => node.name) },
-      { title: 'No longer there', lines: result.removed.map((node) => node.name) },
-      { title: 'Another status', lines: result.changed.map((node) => `${node.name}: ${status(node.before)} → ${status(node.after)}`) },
-      { title: 'New links', lines: result.linksAdded.map(link) },
-      { title: 'Links that ended', lines: result.linksRemoved.map(link) },
-    ].filter((group) => group.lines.length);
-  });
 
   constructor() {
     effect(() => {

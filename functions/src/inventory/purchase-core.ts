@@ -17,7 +17,7 @@ export const MAX_STEPS = 3;
 /** Pieces of equipment registered by one delivery (each has a tag and a history). */
 export const MAX_EQUIPMENT = 50;
 
-export const REQUEST_STATUSES = ["draft", "submitted", "changes_requested", "approved", "rejected", "withdrawn", "ordered"] as const;
+export const REQUEST_STATUSES = ["draft", "submitted", "changes_requested", "approved", "rejected", "withdrawn", "ordered", "done"] as const;
 export type RequestStatus = (typeof REQUEST_STATUSES)[number];
 export const ORDER_STATUSES = ["draft", "issued", "partly_received", "received", "closed", "cancelled"] as const;
 export type OrderStatus = (typeof ORDER_STATUSES)[number];

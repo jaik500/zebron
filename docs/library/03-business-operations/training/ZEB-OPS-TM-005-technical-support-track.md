@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Zebron staff training: Technical support track"
 application: Business operations
 type: Training workbook
-version: 1.11
+version: 1.12
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -343,6 +343,19 @@ with Zebron POS alone):
 | No VAT on the PDF | Zebron does not calculate it. Write it in the conditions |
 | The wrong quantity was received | A delivery is never changed. **Correct the stock** |
 | The delivery was saved twice | Escalate as urgent with the delivery numbers (RC-…) and the order |
+
+**Help desk**:
+
+| They say | Answer |
+| --- | --- |
+| I do not see **Help desk** | It is for managers and above. Everyone finds **Ask for a service** under **Requests** |
+| There is no service to ask for | A manager adds them: **Help desk → Services** |
+| A ticket is not in the response times | Zebron Support answers it, or it was closed before the times were switched on. Only tickets the organization answers itself count |
+| The ticket is late although we answered | An internal note is no answer; and there is a second time, until it is **Solved** |
+| My change waits and nobody can approve it (ZINV-CHG-003) | An administrator changes **Rules → Help desk**, or gives somebody the role |
+| ZINV-CHG-004 when approving | Links changed since it was sent. Read the new list, approve again |
+| We solved the problem, the tickets are still open | Intended: answer each person |
+| A ticket could not be sent, and you suspect the response times | They never stop a ticket. Look for the error of the ticket itself |
 
 **Reminders, automatic rules, invoices, found items**:
 
@@ -848,3 +861,4 @@ number of sales, exact message, and "nothing was cleared".
 | 1.9 | 2026-12-23 | Zebron platform team (written with Claude) | Questions about requests, orders and deliveries (staging only). Owner approval needed |
 | 1.10 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-100 released is no longer marked as being tested. Owner approval needed |
 | 1.11 | 2026-12-23 | Zebron platform team (written with Claude) | Questions about reminders, automatic rules, invoices and found items. Owner approval needed |
+| 1.12 | 2026-12-23 | Zebron platform team (written with Claude) | Questions about the help desk. Owner approval needed |

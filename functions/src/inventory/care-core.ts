@@ -10,7 +10,7 @@ import {addDays} from "./stock-core";
 
 /** What the morning looks for. */
 export const REMINDER_KINDS = [
-  "service", "warranty", "insurance", "licence", "contract", "return", "employment_return", "unconfirmed", "order", "verify", "batch", "low",
+  "service", "warranty", "insurance", "licence", "contract", "return", "employment_return", "unconfirmed", "order", "verify", "batch", "low", "ticket", "change",
 ] as const;
 export type ReminderKind = (typeof REMINDER_KINDS)[number];
 
@@ -78,6 +78,8 @@ const WORDS: Record<ReminderKind, {en: [string, string]; fr: [string, string]}> 
   verify: {en: ["location to verify", "locations to verify"], fr: ["lieu à vérifier", "lieux à vérifier"]},
   batch: {en: ["batch close to expiry", "batches close to expiry"], fr: ["lot proche de la péremption", "lots proches de la péremption"]},
   low: {en: ["item low in stock", "items low in stock"], fr: ["article bientôt épuisé", "articles bientôt épuisés"]},
+  ticket: {en: ["late ticket", "late tickets"], fr: ["demande en retard", "demandes en retard"]},
+  change: {en: ["planned change not finished", "planned changes not finished"], fr: ["changement prévu non terminé", "changements prévus non terminés"]},
 };
 
 /** "2 warranties ending, 1 service due": one sentence for the bell, however many there are. */

@@ -3,7 +3,7 @@ id: ZEB-INV-ERR-001
 title: "Zebron Assets & Inventory: Error catalogue"
 application: Zebron Assets & Inventory
 type: Error catalogue
-version: 0.8
+version: 0.9
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -118,6 +118,18 @@ tag of the item, the device and browser, and a screenshot.
 | ZINV-BAS-001 | No name, or the saved picture is gone | Low |
 | ZINV-FND-001 | Something is missing in the message (public page) | Low |
 | ZINV-FND-002 | Too many messages (public page) | Low |
+| ZINV-SVC-001 | The opening hours or response times could not be saved | Low |
+| ZINV-SVC-002 | The service offered could not be saved | Low |
+| ZINV-SVC-003 | A question was not answered | Low |
+| ZINV-SVC-004 | The service is no longer offered | Low |
+| ZINV-PRB-001 | The problem could not be saved | Low |
+| ZINV-PRB-002 | The problem no longer exists | Low |
+| ZINV-PRB-003 | The ticket is of another organization | Low |
+| ZINV-PRB-004 | The problem is full | Low |
+| ZINV-CHG-001 | The planned change is not complete | Low |
+| ZINV-CHG-002 | The planned change was updated | Low |
+| ZINV-CHG-003 | Nobody else can approve the change | Medium |
+| ZINV-CHG-004 | What the change affects has changed | Low |
 
 ---
 
@@ -680,6 +692,29 @@ twice.
 | ZINV-FND-001 | "Write your name, a phone number or email address, and a message." | A visitor left a field empty | Fill it in | None |
 | ZINV-FND-002 | "Too many messages were sent. …" | 5 an hour from one network, 50 an hour for one organization | Wait an hour | `formSubmissionLimits` (main database) |
 
+## ZINV-SVC, ZINV-PRB, ZINV-CHG: the help desk (phase 5)
+
+Data: `tenants/{org}/settings/serviceDesk`, `ticketTimes` (one clock per ticket, kept 2
+years), `problems`, `changes`, `serviceOffers`, and `requests` with `type: "service"`.
+**Must never happen:** a clock that stops a ticket from being sent or answered (its errors
+are only logged: "Response time of a ticket not measured."); somebody approving their own
+change while another person could; a ticket changed by its problem.
+
+| ID | Message | Why | What to do | For developers |
+| --- | --- | --- | --- | --- |
+| ZINV-SVC-001 | "The time to solve cannot be shorter …", "Choose at least one day …", "The closing time must be …", "At most 20 services …" | The form under **Rules → Help desk** does not fit | Follow the message | `checkDesk` in `service-desk-core.ts` |
+| ZINV-SVC-002 | "Give the service a name.", "Ask at most 5 questions.", "Keep at most 100 services. …", "The person who does this must have the Staff role or higher." | Something is missing, or the person left or has the Member role | Follow the message | `serviceOffers`, `deskPeople` |
+| ZINV-SVC-003 | "Answer the question “…”." | A question of the service is empty | Answer it | None |
+| ZINV-SVC-004 | "This service can no longer be asked for. Reload the page." | A manager switched it off a moment earlier | Reload; ask a manager | `serviceOffers.active` |
+| ZINV-PRB-001 | "Say in a few words what keeps happening.", "Write the cause you found.", "Write how it was solved, …" | A status needs its text: **Cause known** the cause, **Solved** the solution too | Write it | `checkProblem` |
+| ZINV-PRB-002 | "This problem no longer exists. Reload the page." | A wrong address, or another organization | Open it from the list | `problems` |
+| ZINV-PRB-003 | "This request does not belong to your organization." | The ticket is personal or belongs to another organization | Use a ticket of the organization | `supportTickets.organizationId` |
+| ZINV-PRB-004 | "A problem can hold at most 50 requests." | 50 tickets are in it | Make a second problem | `MAX_PROBLEM_TICKETS` |
+| ZINV-CHG-001 | "Write what will be done.", "Choose 1 to 5 items …", "The start is in the past. …" and others | A field is empty, or a note is needed | Follow the message | `checkChange` |
+| ZINV-CHG-002 | "This change was updated since you opened it. Reload the page." | Somebody decided, started or cancelled it a moment earlier | Reload | `changes.status`, `round` |
+| ZINV-CHG-003 | "Nobody else can approve this change. …" | The rule names a role that only the requester has | An administrator changes **Rules → Help desk**, or gives somebody the role | `needsApproval` |
+| ZINV-CHG-004 | "What this change affects is no longer the same. Look at the new list, then decide." | A link was added or ended after sending | Read the new list, approve again | Worked out again in `decideChange` |
+
 ---
 
 ## Related documents
@@ -700,3 +735,4 @@ twice.
 | 0.6 | 2026-12-23 | Zebron platform team (written with Claude) | `ZINV-ACC-005` (application access by role, being tested) |
 | 0.7 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-100 released is no longer marked as being tested. Owner approval needed |
 | 0.8 | 2026-12-23 | Zebron platform team (written with Claude) | Phase 4: `ZINV-AUT`, `ZINV-INV`, `ZINV-BAS`, `ZINV-FND` and `ZINV-AST-010` |
+| 0.9 | 2026-12-23 | Zebron platform team (written with Claude) | Phase 5: `ZINV-SVC`, `ZINV-PRB` and `ZINV-CHG` |
