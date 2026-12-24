@@ -159,7 +159,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-109 | 2026-12-24: My approvals in Assets and inventory | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-109-2026-12-24.md` |
 | ZEB-PLT-RN-110 | 2026-12-24: Help desk and till fixes | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-110-2026-12-24.md` |
 | ZEB-PLT-RN-111 | 2026-12-24: Prices page and Admin → Prices | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-111-2026-12-24.md` |
-| ZEB-PLT-RN-112 | 2026-12-24: Prices page, the Zebron basics | see notes | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-112-2026-12-24.md` |
+| ZEB-PLT-RN-112 | 2026-12-24: Prices page, the Zebron basics | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-112-2026-12-24.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).

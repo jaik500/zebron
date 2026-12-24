@@ -789,6 +789,8 @@ site, and say who acts at each step.
 
 ![A package with example amounts: price, setup fee, applications and limits](/images/guide/pricing/package.en.png)
 
+![The Zebron basics, listed once under the packages](/images/guide/pricing/basics.en.png)
+
 ![An add-on in its own section, marked Not available yet](/images/guide/pricing/addon.en.png)
 
 1. Enter "TEST package" with two applications, 1,000 FCFA a month and a setup

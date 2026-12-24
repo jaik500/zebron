@@ -840,6 +840,8 @@ site, et dire qui agit à chaque étape. La page d’administration est en angla
 
 ![Une formule avec des montants d’exemple : prix, frais d’installation, applications et limites](/images/guide/pricing/package.fr.png)
 
+![L’essentiel de Zebron, écrit une seule fois sous les formules](/images/guide/pricing/basics.fr.png)
+
 ![Un supplément dans sa propre partie, marqué Pas encore disponible](/images/guide/pricing/addon.fr.png)
 
 1. Saisissez « TEST formule » avec deux applications, 1 000 FCFA par mois et des
