@@ -55,7 +55,7 @@ const COURSE = {
 const MODULES = [
   {
     id: "m1-plan",
-    title: "1. Start with the problem",
+    title: "Start with the problem",
     lessons: [
       {
         id: "what-zebron-is",
@@ -180,7 +180,7 @@ const MODULES = [
   },
   {
     id: "m2-design",
-    title: "2. Design the platform",
+    title: "Design the platform",
     lessons: [
       {
         id: "three-levels",
@@ -348,7 +348,7 @@ const MODULES = [
   },
   {
     id: "m3-build",
-    title: "3. Build it",
+    title: "Build it",
     lessons: [
       {
         id: "environments",
@@ -491,7 +491,7 @@ const MODULES = [
   },
   {
     id: "m4-cases",
-    title: "4. Three stories from the build",
+    title: "Three stories from the build",
     lessons: [
       {
         id: "case-pos",
@@ -623,7 +623,7 @@ const MODULES = [
   },
   {
     id: "m5-launch",
-    title: "5. Launch safely",
+    title: "Launch safely",
     lessons: [
       {
         id: "release",
@@ -738,7 +738,7 @@ const MODULES = [
   },
   {
     id: "m6-service",
-    title: "6. After launch: the service",
+    title: "After launch: the service",
     lessons: [
       {
         id: "onboarding",
@@ -869,7 +869,7 @@ const MODULES = [
   },
   {
     id: "m7-succeed",
-    title: "7. Make it succeed",
+    title: "Make it succeed",
     lessons: [
       {
         id: "effort",
@@ -1051,7 +1051,7 @@ const MODULES = [
   },
   {
     id: "m8-future",
-    title: "8. What comes next",
+    title: "What comes next",
     lessons: [
       {
         id: "roadmap",
