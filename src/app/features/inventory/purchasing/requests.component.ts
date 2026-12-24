@@ -14,7 +14,7 @@ import { InventoryService } from '../inventory.service';
 import { PurchaseRequest, REQUEST_LABELS, REQUEST_PILLS, REQUEST_STATUSES, RequestStatus, requestLabel } from './purchase-model';
 import { PurchaseService } from './purchase.service';
 
-type View = 'mine' | 'waiting' | 'todo' | 'all';
+type View = 'mine' | 'todo' | 'all';
 
 /** Requests to buy and for services: a person's own, those to decide or to do, and (managers) all of them. */
 @Component({
@@ -56,7 +56,7 @@ type View = 'mine' | 'waiting' | 'todo' | 'all';
             </a>
           </li>
         } @empty {
-          <li class="p-8 text-center text-sm text-slate-600">{{ (view() === 'waiting' ? 'Nothing waits for you.' : view() === 'todo' ? 'You have no service to do.' : view() === 'mine' ? 'You have not asked for anything yet.' : 'No requests here.') | t }}</li>
+          <li class="p-8 text-center text-sm text-slate-600">{{ (view() === 'todo' ? 'You have no service to do.' : view() === 'mine' ? 'You have not asked for anything yet.' : 'No requests here.') | t }}</li>
         }
       </ul>
       @if (last()) { <div class="mt-4 text-center"><button type="button" class="btn" (click)="load(true)">{{ 'Show more' | t }}</button></div> }
@@ -73,7 +73,6 @@ export class PurchaseRequestsComponent {
   protected readonly views = computed(() =>
     (
       [
-        { id: 'waiting', label: 'Waiting for me', manager: true },
         { id: 'mine', label: 'My requests', manager: false },
         { id: 'todo', label: 'For me to do', manager: false },
         { id: 'all', label: 'All requests', manager: true },
@@ -93,7 +92,6 @@ export class PurchaseRequestsComponent {
 
   constructor() {
     inject(InventoryBar).use({});
-    this.view.set(this.inventory.isManager() ? 'waiting' : 'mine');
     void this.load();
   }
 
@@ -113,7 +111,7 @@ export class PurchaseRequestsComponent {
     try {
       const after = next ? this.last() : null;
       const view = this.view();
-      const page = view === 'waiting' || view === 'todo' ? { items: await (view === 'todo' ? this.purchases.toDo() : this.purchases.waitingForMe()), last: null } : view === 'mine' ? await this.purchases.myRequests(after) : await this.purchases.requests(this.status(), after);
+      const page = view === 'todo' ? { items: await this.purchases.toDo(), last: null } : view === 'mine' ? await this.purchases.myRequests(after) : await this.purchases.requests(this.status(), after);
       if (asked !== this.asked) return;
       // Someone's draft is nobody else's business yet.
       const items = view === 'all' ? page.items.filter((item) => item.status !== 'draft' || item.requesterUid === this.purchases.uid()) : page.items;

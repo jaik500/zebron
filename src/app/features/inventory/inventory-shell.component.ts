@@ -11,6 +11,7 @@ import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { MatMenuModule } from '@angular/material/menu';
 
 import { PageBarComponent } from '../../shared/components/page-bar/page-bar.component';
+import { ApprovalsService } from './approvals/approvals.service';
 import { BarItem, InventoryBar } from './inventory-bar.service';
 import { CURRENCIES, LOCATION_KINDS, LOCATION_LABELS } from './inventory-model';
 import { MenuGroup, MenuPage, RULES_PAGE, entryOf, groupsFor, openPage, readLast } from './inventory-menu';
@@ -80,6 +81,7 @@ const LAST_PAGES = 'zb-inventory-pages';
                 [class]="tab.current ? 'border-brand text-brand' : 'border-transparent text-slate-600'">
                 <mat-icon aria-hidden="true" class="!h-[18px] !w-[18px] shrink-0 !text-[18px]">{{ tab.icon }}</mat-icon>
                 <span class="truncate sm:hidden">{{ tab.short | t }}</span><span class="hidden sm:inline">{{ tab.label | t }}</span>
+                @if (tab.id === 'requests' && approvals.badge(); as waiting) { <span class="rounded-full bg-amber-100 px-1.5 text-xs font-semibold text-amber-900" [title]="'{count} waiting for your approval' | t: { count: waiting }" data-testid="group-badge">{{ waiting }}</span> }
               </a>
             }
           </div>
@@ -98,6 +100,7 @@ const LAST_PAGES = 'zb-inventory-pages';
                   class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium hover:text-brand"
                   [class]="open().path === page.path ? 'bg-brand-soft text-brand' : 'text-slate-600'">
                   <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-[16px] max-sm:!hidden">{{ page.icon }}</mat-icon>{{ page.label | t }}
+                  @if (page.path === 'approvals' && approvals.badge(); as waiting) { <span class="rounded-full bg-amber-100 px-1.5 text-xs font-semibold text-amber-900" data-testid="approvals-badge">{{ waiting }}</span> }
                 </a>
               }
             </div>
@@ -172,6 +175,7 @@ const LAST_PAGES = 'zb-inventory-pages';
 export class InventoryShellComponent {
   protected readonly inventory = inject(InventoryService);
   protected readonly bar = inject(InventoryBar);
+  protected readonly approvals = inject(ApprovalsService);
   private readonly head = viewChild.required<ElementRef<HTMLElement>>('head');
   /** For what sticks below the bar (the selection line of the register). */
   protected readonly headHeight = signal(0);
