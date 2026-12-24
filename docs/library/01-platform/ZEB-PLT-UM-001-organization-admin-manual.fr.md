@@ -7,7 +7,7 @@ version: 1.25
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-22
+approved_on: 2026-12-24
 created: 2026-12-05
 last_reviewed: 2026-12-23
 next_review: 2027-06-06
@@ -693,3 +693,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.23 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Ce que ZEB-PLT-RN-100 a publié n'est plus marqué « en cours d'essai ». Approbation du propriétaire nécessaire |
 | 1.24 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : **En savoir plus** sur les cartes Administration, Employés et Messagerie. Approbation du propriétaire nécessaire |
 | 1.25 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §12 : **Archiver maintenant** ; les groupes terminés quittent le tableau de bord après 7 jours. Approbation du propriétaire nécessaire |
+| 1.25 | 2026-12-24 | Zebron owner | Approuvé 1.6 à 1.25 ("approve") |

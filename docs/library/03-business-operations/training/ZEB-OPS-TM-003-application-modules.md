@@ -7,7 +7,7 @@ version: 1.14
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-23
+approved_on: 2026-12-24
 created: 2026-12-23
 last_reviewed: 2026-12-23
 next_review: 2027-06-23
@@ -1151,3 +1151,4 @@ scanning for equipment", "Giving equipment to people and getting it back".
 | 1.12 | 2026-12-23 | Zebron platform team (written with Claude) | Module 17, fifth part: reminders, automatic rules, invoices, found items. Owner approval needed |
 | 1.13 | 2026-12-23 | Zebron platform team (written with Claude) | Module 17, sixth part: help desk. Owner approval needed |
 | 1.14 | 2026-12-23 | Zebron platform team (written with Claude) | Training groups: **Archive now**, 7 days on the dashboard. Owner approval needed |
+| 1.14 | 2026-12-24 | Zebron owner | Approved 1.2 to 1.14 ("approve") |

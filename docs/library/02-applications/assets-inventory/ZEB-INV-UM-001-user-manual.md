@@ -3,14 +3,14 @@ id: ZEB-INV-UM-001
 title: "Zebron Assets & Inventory: User manual"
 application: Zebron Assets & Inventory
 type: User manual
-version: 0.12
-status: Draft
+version: 1.0
+status: Approved
 owner: Zebron platform team
-approved_by:
-approved_on:
+approved_by: Zebron owner
+approved_on: 2026-12-24
 created: 2026-12-23
-last_reviewed:
-next_review:
+last_reviewed: 2026-12-24
+next_review: 2027-06-24
 classification: Public
 language: en
 ---
@@ -739,3 +739,4 @@ help**.
 | 0.10 | 2026-12-23 | Zebron platform team (written with Claude) | Chapter 17: help desk (services, response times, problems, planned changes). Later chapters move by one. Owner approval needed |
 | 0.11 | 2026-12-23 | Zebron platform team (written with Claude) | Chapter 17: what an owner who works alone sees, and the question before starting a change early. Owner approval needed |
 | 0.12 | 2026-12-23 | Zebron platform team (written with Claude) | Book value and Found items: the explanation is behind ⓘ on phones. Owner approval needed |
+| 1.0 | 2026-12-24 | Zebron owner | Approved ("approve"): first approved version, same text as 0.12 |

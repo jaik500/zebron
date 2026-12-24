@@ -7,7 +7,7 @@ version: 1.25
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-22
+approved_on: 2026-12-24
 created: 2026-12-05
 last_reviewed: 2026-12-23
 next_review: 2027-06-06
@@ -625,3 +625,4 @@ reason on that page; contact Zebron.
 | 1.23 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-100 released is no longer marked as being tested. Owner approval needed |
 | 1.24 | 2026-12-23 | Zebron platform team (written with Claude) | §5: **Learn more** on the Administration, Employees and Mailbox cards. Owner approval needed |
 | 1.25 | 2026-12-23 | Zebron platform team (written with Claude) | §12: **Archive now**; ended training groups leave the dashboard after 7 days. Owner approval needed |
+| 1.25 | 2026-12-24 | Zebron owner | Approved 1.6 to 1.25 ("approve") |

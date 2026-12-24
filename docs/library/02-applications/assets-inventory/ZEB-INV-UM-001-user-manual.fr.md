@@ -3,14 +3,14 @@ id: ZEB-INV-UM-001
 title: "Zebron Équipements et inventaire : Manuel d'utilisation"
 application: Zebron Assets & Inventory
 type: User manual
-version: 0.12
-status: Draft
+version: 1.0
+status: Approved
 owner: Zebron platform team
-approved_by:
-approved_on:
+approved_by: Zebron owner
+approved_on: 2026-12-24
 created: 2026-12-23
-last_reviewed:
-next_review:
+last_reviewed: 2026-12-24
+next_review: 2027-06-24
 classification: Public
 language: fr
 ---
@@ -804,3 +804,4 @@ au support Zebron avec l'étiquette de l'élément et une capture d'écran :
 | 0.10 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 17 : service d'aide (services, délais de réponse, problèmes, changements prévus). Les chapitres suivants avancent d'un numéro. Approbation du propriétaire nécessaire |
 | 0.11 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 17 : ce que voit un propriétaire qui travaille seul, et la question avant de commencer un changement en avance. Approbation du propriétaire nécessaire |
 | 0.12 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Valeur comptable et objets trouvés : l’explication est derrière ⓘ sur téléphone. Approbation du propriétaire nécessaire |
+| 1.0 | 2026-12-24 | Zebron owner | Approuvé ("approve") : première version approuvée, même texte que la 0.12 |
