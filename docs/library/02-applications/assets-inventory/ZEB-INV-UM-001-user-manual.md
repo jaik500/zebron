@@ -77,7 +77,7 @@ while you scroll; on a phone, the bar and the groups do.
 
 **Requests and support → My approvals** shows everything that waits for your
 decision, the longest waiting first: purchase requests, service requests, planned
-changes and finished stock counts. The number beside the name says how many. Open
+changes and finished counts. The number beside the name says how many. Open
 a line to read it, then decide on its own page.
 
 A request or a planned change appears only for the people the approval rules allow

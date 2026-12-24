@@ -1,4 +1,3 @@
-import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
@@ -17,7 +16,7 @@ import { ApprovalsService } from './approvals.service';
   selector: 'app-inventory-approvals',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, MatIconModule, RouterLink, TranslatePipe],
+  imports: [MatIconModule, RouterLink, TranslatePipe],
   template: `
     @if (approvals.error()) {
       <p class="card error m-0 p-4" role="alert">{{ approvals.error() }}</p>
@@ -30,11 +29,11 @@ import { ApprovalsService } from './approvals.service';
               <span class="min-w-0 flex-1">
                 <strong class="block break-words text-navy">{{ item.title }}@if (item.more) { {{ '+ {count} more' | t: { count: item.more } }} }</strong>
                 <span class="block text-xs text-slate-500">{{ labels[item.kind] | t }} · {{ item.number }} · {{ item.byName }}</span>
-                @if (item.startAt) { <span class="block text-xs text-slate-500">{{ 'Planned for {date}' | t: { date: (item.startAt | date: 'short') || '' } }}</span> }
+                @if (item.startAt) { <span class="block text-xs text-slate-500">{{ 'Planned for {date}' | t: { date: day(item.startAt, true) } }}</span> }
               </span>
               <span class="shrink-0 text-right">
                 @if (item.total !== null) { <span class="block font-semibold">{{ price(item) }}</span> }
-                @if (item.since) { <span class="block text-xs text-slate-500">{{ 'Since {date}' | t: { date: (item.since | date: 'mediumDate') || '' } }}</span> }
+                @if (item.since) { <span class="block text-xs text-slate-500">{{ 'Since {date}' | t: { date: day(item.since) } }}</span> }
               </span>
             </a>
           </li>
@@ -60,6 +59,11 @@ export class ApprovalsComponent {
     inject(InventoryBar).use({});
     // Fresh each time it is opened, with what was read before on screen meanwhile. The first time the service is reading already.
     if (this.approvals.items() || this.approvals.error()) void this.approvals.load();
+  }
+
+  /** In the person's language (the date pipe always writes English). */
+  protected day(at: number, time = false): string {
+    return new Intl.DateTimeFormat(this.i18n.language() === 'fr' ? 'fr-FR' : 'en-US', { dateStyle: 'medium', ...(time ? { timeStyle: 'short' as const } : {}) }).format(at);
   }
 
   protected price(item: Approval): string {
