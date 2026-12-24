@@ -7,7 +7,7 @@ version: 1.72
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-22
+approved_on: 2026-12-24
 created: 2026-12-05
 last_reviewed: 2026-12-23
 next_review: 2027-06-06
@@ -723,3 +723,4 @@ ticket at `/support`.
 | 1.70 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-097 released is no longer marked as being tested. Owner approval needed |
 | 1.71 | 2026-12-23 | Zebron platform team (written with Claude) | §7: ask your organization to buy something (staging only). Owner approval needed |
 | 1.72 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-100 released is no longer marked as being tested. Owner approval needed |
+| 1.72 | 2026-12-24 | Zebron owner | Approved 1.61 to 1.72 ("Approve both") |

@@ -7,7 +7,7 @@ version: 1.5
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-05
+approved_on: 2026-12-24
 created: 2026-12-05
 last_reviewed: 2026-12-05
 next_review: 2027-06-05
@@ -390,3 +390,4 @@ No. Each till needs its own name, or receipt numbers would clash.
 | 1.3 | 2026-12-23 | Zebron platform team (written with Claude) | §4: accounts for cashiers (one each, end of a shift, leaving). Corrected: every sign-in needs internet, not only the first. Owner approval needed |
 | 1.4 | 2026-12-23 | Zebron platform team (written with Claude) | §4: what people see when the organization limited the till to some roles (being tested). Owner approval needed |
 | 1.5 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-100 released is no longer marked as being tested. Owner approval needed |
+| 1.5 | 2026-12-24 | Zebron owner | Approved 1.1 to 1.5 ("Approve both") |

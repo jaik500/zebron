@@ -7,7 +7,7 @@ version: 1.5
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-05
+approved_on: 2026-12-24
 created: 2026-12-05
 last_reviewed: 2026-12-05
 next_review: 2027-06-05
@@ -423,3 +423,4 @@ mélangeraient.
 | 1.3 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §4 : comptes des caissiers (un par personne, fin de service, départ). Corrigé : chaque connexion demande internet, pas seulement la première. Approbation du propriétaire nécessaire |
 | 1.4 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §4 : ce que chacun voit quand l'organisation a limité la caisse à certains rôles (en cours d'essai). Approbation du propriétaire nécessaire |
 | 1.5 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Ce que ZEB-PLT-RN-100 a publié n'est plus marqué « en cours d'essai ». Approbation du propriétaire nécessaire |
+| 1.5 | 2026-12-24 | Zebron owner | Approuvé 1.1 à 1.5 ("Approve both") |
