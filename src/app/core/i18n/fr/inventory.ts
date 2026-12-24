@@ -65,6 +65,8 @@ export const FR_INVENTORY: Readonly<Record<string, string>> = {
   'Print at 100% (actual size), without “fit to page”. Try one sheet of plain paper first.': 'Imprimez à 100 % (taille réelle), sans « ajuster à la page ». Essayez d’abord sur une feuille ordinaire.',
   'Equipment to return': 'Équipements à rendre',
   Equipment: 'Équipements',
+  'Stock and purchasing': 'Stock et achats',
+  'Requests and support': 'Demandes et assistance',
   'Assets and inventory': 'Équipements et inventaire',
   'No equipment.': 'Aucun équipement.',
   'Returned {date}': 'Rendu le {date}',

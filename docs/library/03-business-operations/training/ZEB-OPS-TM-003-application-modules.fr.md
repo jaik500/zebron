@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.14
+version: 1.15
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -881,8 +881,10 @@ l’a, et comment le récupérer.
 
 **Démonstration** (Douala Supermarket → **Équipements et inventaire**)
 
-1. Les onglets selon le rôle : membre (**Mes équipements**), personnel,
-   gestionnaire, administrateur.
+1. Le menu : trois groupes, **Équipements**, **Stock et achats**, **Demandes et
+   assistance**, avec leurs pages en dessous, et les règles derrière la roue
+   dentée. Selon le rôle : membre (**Mes équipements** et **Demandes** seulement),
+   personnel, gestionnaire, administrateur.
 2. **Ajouter un élément** : un ordinateur portable avec son numéro de série. Il
    reçoit le numéro d’étiquette suivant.
 3. **Imprimer l’étiquette** : feuille A4 (étiquettes durables), papier de caisse
@@ -1241,3 +1243,4 @@ scanning for equipment », « Giving equipment to people and getting it back ».
 | 1.13 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Module 17, sixième partie : service d’aide. Approbation du propriétaire nécessaire |
 | 1.14 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Groupes de formation : **Archiver maintenant**, 7 jours sur le tableau de bord. Approbation du propriétaire nécessaire |
 | 1.14 | 2026-12-24 | Zebron owner | Approuvé 1.2 à 1.14 ("approve") |
+| 1.15 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Module 17 : le menu en trois groupes. Approbation du propriétaire nécessaire |

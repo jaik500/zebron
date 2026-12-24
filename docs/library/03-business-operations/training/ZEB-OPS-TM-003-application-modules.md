@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.14
+version: 1.15
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -822,7 +822,9 @@ get it back.
 
 **Demonstrate** (Douala Supermarket → **Assets and inventory**)
 
-1. The tabs by role: member (**My equipment**), staff, manager, administrator.
+1. The menu: three groups, **Assets**, **Stock and purchasing**, **Requests and
+   support**, with their pages below, and **Rules** behind the gear. By role:
+   member (**My equipment** and **Requests** only), staff, manager, administrator.
 2. **Add item**: a laptop with a serial number. It gets the next tag number.
 3. **Print tag**: A4 sheet (for lasting tags), receipt paper (Epson TM-T20IV:
    temporary, not sticky, fades) or thermal label; the first free place on an
@@ -1152,3 +1154,4 @@ scanning for equipment", "Giving equipment to people and getting it back".
 | 1.13 | 2026-12-23 | Zebron platform team (written with Claude) | Module 17, sixth part: help desk. Owner approval needed |
 | 1.14 | 2026-12-23 | Zebron platform team (written with Claude) | Training groups: **Archive now**, 7 days on the dashboard. Owner approval needed |
 | 1.14 | 2026-12-24 | Zebron owner | Approved 1.2 to 1.14 ("approve") |
+| 1.15 | 2026-12-24 | Zebron platform team (written with Claude) | Module 17: the menu in three groups. Owner approval needed |

@@ -1,9 +1,10 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, HostListener, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
 import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
-import { ActivatedRoute, NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { ActivatedRoute, NavigationEnd, Router, RouterLink, RouterOutlet } from '@angular/router';
 import { filter, map } from 'rxjs';
 
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
@@ -12,12 +13,15 @@ import { MatMenuModule } from '@angular/material/menu';
 import { PageBarComponent } from '../../shared/components/page-bar/page-bar.component';
 import { BarItem, InventoryBar } from './inventory-bar.service';
 import { CURRENCIES, LOCATION_KINDS, LOCATION_LABELS } from './inventory-model';
+import { MenuGroup, MenuPage, RULES_PAGE, entryOf, groupsFor, openPage, readLast } from './inventory-menu';
 import { InventoryService } from './inventory.service';
 import { FIELD_STYLES } from './inventory-ui';
 import { KeyWedge } from './scan/scan-code';
 
+const LAST_PAGES = 'zb-inventory-pages';
+
 /**
- * Assets & Inventory: the bar with Scan, the tabs a person's role allows,
+ * Assets & Inventory: the bar with Scan, the menu a person's role allows (inventory-menu.ts),
  * Set up for the first administrator, and reading USB or Bluetooth scanners
  * on every page (design 5 and 8.5).
  */
@@ -25,9 +29,11 @@ import { KeyWedge } from './scan/scan-code';
   selector: 'app-inventory-shell',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [FormsModule, MatIconModule, MatMenuModule, RouterLink, RouterLinkActive, RouterOutlet, TranslatePipe, PageBarComponent],
+  imports: [FormsModule, MatIconModule, MatMenuModule, NgTemplateOutlet, RouterLink, RouterOutlet, TranslatePipe, PageBarComponent],
   template: `
-    <div class="mt-16 min-h-screen bg-gray-50 pb-24">
+    <div class="mt-14 min-h-screen bg-gray-50 pb-24" [style.--inventory-head]="headHeight() + 'px'">
+      <!-- Stays under the Zebron header while the page scrolls. Phones: without the page list, to leave room. -->
+      <div #head class="sticky top-14 z-30" data-testid="inventory-head">
       <app-page-bar icon="inventory_2" [title]="'Assets and inventory' | t" [text]="'Assets and inventory' | t">
         @if (inventory.state() === 'ready' && inventory.isStaff()) {
           @if (bar.search(); as search) {
@@ -38,6 +44,11 @@ import { KeyWedge } from './scan/scan-code';
           <a class="zb-bar-action-primary !w-8 justify-center !px-0 sm:!w-auto sm:!px-3" [routerLink]="[base(), 'scan']" [attr.aria-label]="'Scan' | t" data-testid="inventory-scan">
             <mat-icon aria-hidden="true">qr_code_scanner</mat-icon><span class="hidden sm:inline">{{ 'Scan' | t }}</span>
           </a>
+          @if (inventory.rank() >= rules.from) {
+            <a class="zb-bar-action !hidden !w-8 justify-center !px-0 sm:!inline-flex" [routerLink]="[base(), rules.path]" [attr.aria-label]="rules.label | t" [title]="rules.label | t" [attr.aria-current]="open().path === rules.path ? 'page' : null" data-testid="inventory-rules">
+              <mat-icon aria-hidden="true">{{ rules.icon }}</mat-icon>
+            </a>
+          }
           @if (menu().length) {
             <button type="button" class="zb-bar-action !w-8 justify-center !px-0" [class]="bar.items().length ? '' : 'sm:!hidden'" [matMenuTriggerFor]="more" [attr.aria-label]="'More actions' | t" data-testid="inventory-menu"><mat-icon aria-hidden="true">more_vert</mat-icon></button>
             <mat-menu #more="matMenu" xPosition="before">
@@ -60,24 +71,39 @@ import { KeyWedge } from './scan/scan-code';
         </div>
       }
 
-      @if (inventory.state() === 'ready' && tabs().length > 1) {
+      @if (inventory.state() === 'ready' && groups().length) {
         <nav class="border-b border-slate-200 bg-white" [attr.aria-label]="'Assets and inventory' | t">
-          <div class="mx-auto flex max-w-7xl gap-1 overflow-x-auto px-2 sm:px-6 lg:px-8">
-            @for (tab of tabs(); track tab.path) {
-              <a
-                [routerLink]="tab.path ? [base(), tab.path] : [base()]"
-                routerLinkActive="!border-brand !text-brand"
-                [routerLinkActiveOptions]="{ exact: !tab.path }"
-                ariaCurrentWhenActive="page"
-                class="shrink-0 items-center gap-1.5 border-b-2 border-transparent px-3 py-2.5 text-sm font-semibold text-slate-600 hover:text-brand"
-                [class]="tab.second ? 'hidden sm:inline-flex' : 'inline-flex'"
-              >
-                <mat-icon aria-hidden="true" class="!h-[18px] !w-[18px] !text-[18px]">{{ tab.icon }}</mat-icon>{{ tab.label | t }}
+          <div class="mx-auto flex max-w-7xl gap-1 px-2 sm:px-6 lg:px-8">
+            @for (tab of tabs(); track tab.id) {
+              <a [routerLink]="tab.path ? [base(), tab.path] : [base()]" [attr.aria-current]="tab.current ? 'true' : null" [attr.data-testid]="'menu-' + tab.id"
+                class="inline-flex min-w-0 items-center justify-center gap-1.5 border-b-2 px-2 py-2.5 text-sm font-semibold hover:text-brand max-sm:flex-1 sm:px-4"
+                [class]="tab.current ? 'border-brand text-brand' : 'border-transparent text-slate-600'">
+                <mat-icon aria-hidden="true" class="!h-[18px] !w-[18px] shrink-0 !text-[18px]">{{ tab.icon }}</mat-icon>
+                <span class="truncate sm:hidden">{{ tab.short | t }}</span><span class="hidden sm:inline">{{ tab.label | t }}</span>
               </a>
             }
           </div>
         </nav>
+        <div class="max-sm:hidden"><ng-container [ngTemplateOutlet]="pageList" /></div>
       }
+      </div>
+      <div class="sm:hidden"><ng-container [ngTemplateOutlet]="pageList" /></div>
+
+      <ng-template #pageList>
+        @if (inventory.state() === 'ready' && pages(); as group) {
+          <nav class="border-b border-slate-200 bg-white" [attr.aria-label]="group.label | t">
+            <div class="mx-auto flex max-w-7xl flex-wrap gap-1 px-2 py-1.5 sm:px-6 lg:px-8">
+              @for (page of group.pages; track page.path) {
+                <a [routerLink]="page.path ? [base(), page.path] : [base()]" [attr.aria-current]="open().path === page.path ? 'page' : null" [attr.data-testid]="'page-' + (page.path || 'register')"
+                  class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium hover:text-brand"
+                  [class]="open().path === page.path ? 'bg-brand-soft text-brand' : 'text-slate-600'">
+                  <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-[16px] max-sm:!hidden">{{ page.icon }}</mat-icon>{{ page.label | t }}
+                </a>
+              }
+            </div>
+          </nav>
+        }
+      </ng-template>
 
       <div class="mx-auto w-full max-w-7xl px-2 py-3 sm:px-6 sm:py-6 lg:px-8">
         @if (inventory.offline()) {
@@ -146,6 +172,9 @@ import { KeyWedge } from './scan/scan-code';
 export class InventoryShellComponent {
   protected readonly inventory = inject(InventoryService);
   protected readonly bar = inject(InventoryBar);
+  private readonly head = viewChild.required<ElementRef<HTMLElement>>('head');
+  /** For what sticks below the bar (the selection line of the register). */
+  protected readonly headHeight = signal(0);
   private readonly searchField = viewChild<ElementRef<HTMLInputElement>>('searchField');
   private readonly router = inject(Router);
   private readonly dialog = inject(MatDialog);
@@ -171,31 +200,32 @@ export class InventoryShellComponent {
   private readonly organizationId = computed(() => this.params()?.get('organizationId') ?? '');
   protected readonly base = computed(() => `/partner/org/${this.organizationId()}/inventory`);
 
+  protected readonly rules: MenuPage = RULES_PAGE;
+  protected readonly groups = computed(() => groupsFor(this.inventory.rank()));
+  protected readonly open = computed(() => openPage(this.url(), this.base()));
+  /** The page used last in each group, kept in this browser. */
+  private readonly last = signal(readLast(null));
+
+  /** The top row: the groups; a member's few pages stand there themselves. */
   protected readonly tabs = computed(() => {
-    const rank = this.inventory.rank();
-    return [
-      { path: '', label: 'Assets', icon: 'devices', from: 2, second: false },
-      { path: 'stock', label: 'Stock', icon: 'inventory_2', from: 2, second: false },
-      { path: 'counts', label: 'Counts', icon: 'fact_check', from: 2, second: false },
-      { path: 'mine', label: 'My equipment', icon: 'backpack', from: 1, second: false },
-      { path: 'requests', label: 'Requests', icon: 'shopping_cart', from: 1, second: rank > 1 },
-      { path: 'reminders', label: 'Reminders', icon: 'notifications_active', from: 3, second: true },
-      { path: 'desk', label: 'Help desk', icon: 'support_agent', from: 3, second: true },
-      { path: 'orders', label: 'Purchase orders', icon: 'receipt_long', from: 3, second: true },
-      { path: 'suppliers', label: 'Suppliers', icon: 'store', from: 3, second: true },
-      { path: 'transfers', label: 'Transfers', icon: 'local_shipping', from: 2, second: true },
-      { path: 'returns', label: 'Returns', icon: 'assignment_return', from: 3, second: true },
-      { path: 'value', label: 'Book value', icon: 'savings', from: 3, second: true },
-      { path: 'found', label: 'Found items', icon: 'volunteer_activism', from: 3, second: true },
-      { path: 'catalogue', label: 'Catalogue', icon: 'category', from: 3, second: true },
-      { path: 'rules', label: 'Rules', icon: 'tune', from: 4, second: true },
-    ].filter((tab) => rank >= tab.from);
+    const open = this.open();
+    if (!this.inventory.isStaff()) {
+      return this.groups().flatMap((group) => group.pages.map((page) => ({ id: page.path, path: page.path, label: page.label, short: page.label, icon: page.icon, current: open.path === page.path })));
+    }
+    return this.groups().map((group) => ({ id: group.key as string, path: entryOf(group, this.last()), label: group.label, short: group.short, icon: group.icon, current: open.group === group.key }));
   });
 
-  /** The page's own entries, then (on phones) the pages that have no tab there. */
+  /** The second row: the pages of the open group, when there is a choice. */
+  protected readonly pages = computed<MenuGroup | null>(() => {
+    if (!this.inventory.isStaff()) return null;
+    const group = this.groups().find((entry) => entry.key === this.open().group);
+    return group && group.pages.length > 1 ? group : null;
+  });
+
+  /** The page's own entries, then (on phones) Rules, which has a gear on larger screens. */
   protected readonly menu = computed<BarItem[]>(() => [
     ...this.bar.items(),
-    ...this.tabs().filter((tab) => tab.second).map((tab) => ({ label: tab.label, icon: tab.icon, link: [this.base(), tab.path], id: 'tab' })),
+    ...(this.inventory.rank() >= RULES_PAGE.from ? [{ label: RULES_PAGE.label, icon: RULES_PAGE.icon, link: [this.base(), RULES_PAGE.path], id: 'tab' }] : []),
   ]);
 
   private readonly wedge = new KeyWedge();
@@ -203,6 +233,28 @@ export class InventoryShellComponent {
   constructor() {
     if (typeof window === 'undefined') return;
     effect(() => this.searchField()?.nativeElement.focus());
+    effect((onCleanup) => {
+      const head = this.head().nativeElement;
+      const observer = new ResizeObserver(() => this.headHeight.set(head.offsetHeight));
+      observer.observe(head);
+      onCleanup(() => observer.disconnect());
+    });
+    try {
+      this.last.set(readLast(localStorage.getItem(LAST_PAGES)));
+    } catch {
+      // No storage: each group opens on its first page.
+    }
+    effect(() => {
+      const { group, path } = this.open();
+      if (!group || this.inventory.state() !== 'ready') return;
+      const last = { ...untracked(this.last), [group]: path };
+      this.last.set(last);
+      try {
+        localStorage.setItem(LAST_PAGES, JSON.stringify(last));
+      } catch {
+        // As above.
+      }
+    });
     // Back online: open again with what the server says now.
     const online = () => {
       if (this.inventory.offline() && !this.url().includes('/counts/')) void this.inventory.open(this.organizationId(), true);

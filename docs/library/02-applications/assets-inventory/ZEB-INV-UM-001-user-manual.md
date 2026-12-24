@@ -3,7 +3,7 @@ id: ZEB-INV-UM-001
 title: "Zebron Assets & Inventory: User manual"
 application: Zebron Assets & Inventory
 type: User manual
-version: 1.0
+version: 1.1
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -49,7 +49,23 @@ You need an internet connection. Only a count that is already open on your
 phone goes on without one (chapter 10).
 
 On a phone: the magnifying glass at the top opens the search, and the three
-dots at the far right hold the other pages and actions.
+dots at the far right hold the actions of the page.
+
+### Finding your way
+
+The top row has three groups. The pages of the open group are just below, and
+each group opens on the page you used last.
+
+| Group | Pages |
+| --- | --- |
+| **Assets** | Assets, My equipment, Returns, Found items, Book value |
+| **Stock and purchasing** (phones: **Stock**) | Stock, Counts, Transfers, Catalogue, Suppliers, Purchase orders |
+| **Requests and support** (phones: **Requests**) | Requests, Help desk, Reminders |
+
+**Rules** is the gear at the top right (administrators and owners); on a phone it
+is in the three dots. You see only the pages your role allows. Members have **My
+equipment** and **Requests**, without groups. The bar and the menu stay at the top
+while you scroll; on a phone, the bar and the groups do.
 
 ### If something is limited for your role
 
@@ -581,7 +597,7 @@ person, then press **Mark as done**. Messages are deleted after 2 years. On a ph
 
 ## 17. Help desk
 
-Managers and above open **Help desk** in the menu of the application. It has four
+Managers and above open **Requests and support → Help desk**. It has four
 parts: **Response times**, **Problems**, **Planned changes** and **Services**.
 Everyone in the organization can ask for a service. All notifications are in Zebron;
 nothing is sent by email or SMS.
@@ -740,3 +756,4 @@ help**.
 | 0.11 | 2026-12-23 | Zebron platform team (written with Claude) | Chapter 17: what an owner who works alone sees, and the question before starting a change early. Owner approval needed |
 | 0.12 | 2026-12-23 | Zebron platform team (written with Claude) | Book value and Found items: the explanation is behind ⓘ on phones. Owner approval needed |
 | 1.0 | 2026-12-24 | Zebron owner | Approved ("approve"): first approved version, same text as 0.12 |
+| 1.1 | 2026-12-24 | Zebron platform team (written with Claude) | §2: the menu in three groups, Rules behind a gear. Owner approval needed |

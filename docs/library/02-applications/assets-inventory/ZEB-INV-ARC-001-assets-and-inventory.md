@@ -3,7 +3,7 @@ id: ZEB-INV-ARC-001
 title: "Zebron Assets & Inventory (design)"
 application: Zebron Assets & Inventory
 type: Architecture
-version: 0.15
+version: 0.16
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -176,6 +176,14 @@ Tabs: **Stock**, **Assets**, **Map**, **Requests**, **Purchase orders**,
 mockup for the dependency map.) People see only the tabs their role allows
 (a member sees Assets, filtered to their own, and Requests, filtered to
 their own).
+
+**Menu since 2026-12-24** (15 tabs in one row hid the last ones): three groups, with the
+pages of the open group in a second row. **Assets** (Assets, My equipment, Returns,
+Found items, Book value), **Stock and purchasing** (Stock, Counts, Transfers,
+Catalogue, Suppliers, Purchase orders), **Requests and support** (Requests, Help
+desk, Reminders). **Rules** is a gear in the bar. Members have My equipment and
+Requests without groups. Addresses and roles did not change
+(`inventory-menu.ts`).
 
 ### 5.1 Stock (overview), from the mockup
 
@@ -1636,3 +1644,4 @@ with phase 1). Messages people can meet show the ID.
 | 0.13 | 2026-12-23 | Zebron platform team (written with Claude) | Phase 4 built and released: section 15.8 records where it differs from sections 5, 7.5, 7.7, 8.7 and 12; error areas `INV`, `BAS`, `FND`. Owner approval needed |
 | 0.14 | 2026-12-23 | Zebron platform team (written with Claude) | Decision 17: phase 5 (help desk) is built; its design in section 15.9. Owner approval needed |
 | 0.15 | 2026-12-23 | Zebron platform team (written with Claude) | Phase 5 built: section 15.10. Owner approval needed |
+| 0.16 | 2026-12-24 | Zebron platform team (written with Claude) | §5: the menu in three groups. Owner approval needed |

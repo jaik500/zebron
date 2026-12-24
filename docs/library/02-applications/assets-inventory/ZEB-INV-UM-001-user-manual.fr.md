@@ -3,7 +3,7 @@ id: ZEB-INV-UM-001
 title: "Zebron Équipements et inventaire : Manuel d'utilisation"
 application: Zebron Assets & Inventory
 type: User manual
-version: 1.0
+version: 1.1
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -50,7 +50,24 @@ Il faut une connexion internet. Seul un comptage déjà ouvert sur votre
 téléphone continue sans connexion (chapitre 10).
 
 Sur un téléphone : la loupe en haut ouvre la recherche, et les trois points
-tout à droite contiennent les autres pages et actions.
+tout à droite contiennent les actions de la page.
+
+### S'y retrouver
+
+La ligne du haut a trois groupes. Les pages du groupe ouvert sont juste en
+dessous, et chaque groupe s'ouvre sur la dernière page que vous avez utilisée.
+
+| Groupe | Pages |
+| --- | --- |
+| **Équipements** | Équipements, Mes équipements, Retours, Objets trouvés, Valeur comptable |
+| **Stock et achats** (téléphone : **Stock**) | Stock, Comptages, Transferts, Catalogue, Fournisseurs, Bons de commande |
+| **Demandes et assistance** (téléphone : **Demandes**) | Demandes, Service d’aide, Rappels |
+
+**Règles** est la roue dentée en haut à droite (administrateurs et
+propriétaires) ; sur un téléphone, elle est dans les trois points. Vous ne voyez
+que les pages permises à votre rôle. Les membres ont **Mes équipements** et
+**Demandes**, sans groupes. La barre et le menu restent en haut quand vous faites
+défiler la page ; sur un téléphone, la barre et les groupes.
 
 ### Si quelque chose est limité pour votre rôle
 
@@ -633,7 +650,7 @@ l’explication.
 
 ## 17. Service d'aide
 
-Les gestionnaires et au-dessus ouvrent **Service d'aide** dans le menu de l'application.
+Les gestionnaires et au-dessus ouvrent **Demandes et assistance → Service d'aide**.
 Il a quatre parties : **Délais de réponse**, **Problèmes**, **Changements prévus** et
 **Services**. Tout le monde dans l'organisation peut demander un service. Toutes les
 notifications sont dans Zebron ; rien n'est envoyé par e-mail ou SMS.
@@ -805,3 +822,4 @@ au support Zebron avec l'étiquette de l'élément et une capture d'écran :
 | 0.11 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 17 : ce que voit un propriétaire qui travaille seul, et la question avant de commencer un changement en avance. Approbation du propriétaire nécessaire |
 | 0.12 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Valeur comptable et objets trouvés : l’explication est derrière ⓘ sur téléphone. Approbation du propriétaire nécessaire |
 | 1.0 | 2026-12-24 | Zebron owner | Approuvé ("approve") : première version approuvée, même texte que la 0.12 |
+| 1.1 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | §2 : le menu en trois groupes, les règles derrière une roue dentée. Approbation du propriétaire nécessaire |

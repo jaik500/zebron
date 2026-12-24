@@ -46,7 +46,7 @@ import { MAX_LABELS } from '../labels/label-drawing';
     }
 
     @if (selected().size) {
-      <div class="sticky top-16 z-10 mt-3 flex flex-wrap items-center gap-2 rounded-xl border border-brand-line bg-brand-soft px-3 py-2 text-sm">
+      <div class="sticky top-[calc(4rem+var(--inventory-head,0px))] z-10 mt-3 flex flex-wrap items-center gap-2 rounded-xl border border-brand-line bg-brand-soft px-3 py-2 text-sm">
         <span class="flex-1 font-semibold">{{ '{count} selected' | t: { count: selected().size } }}</span>
         <button type="button" class="btn btn-small" (click)="selected.set(empty)">{{ 'Clear' | t }}</button>
         <button type="button" class="btn btn-small btn-main" (click)="print()" data-testid="asset-print"><mat-icon>qr_code_2</mat-icon>{{ 'Print tags' | t }}</button>
