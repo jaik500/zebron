@@ -63,7 +63,7 @@ interface Limit extends Approver {
             @for (person of people(); track person.uid; let index = $index) {
               @if (person.rank < 5) {
                 <li class="grid grid-cols-1 gap-2 py-2.5 sm:grid-cols-[1fr_12rem]">
-                  <span class="self-center"><strong>{{ person.name }}</strong> <span class="text-xs text-slate-500">{{ (person.rank === 4 ? 'Administrator' : 'Manager') | t }}</span></span>
+                  <span class="self-center"><strong>{{ person.name }}</strong>&ngsp;<span class="text-xs text-slate-500">{{ (person.rank === 4 ? 'Administrator' : 'Manager') | t }}</span></span>
                   <label class="field">{{ 'Up to ({currency})' | t: { currency: currency } }}<input type="number" min="0" step="any" [name]="'limit' + index" [(ngModel)]="person.limit" data-testid="person-limit" /></label>
                   @if (inventory.locations().length > 1) {
                     <details class="sm:col-span-2"><summary class="cursor-pointer text-xs font-semibold text-brand">{{ person.storeIds.length ? ('Only for {count} locations' | t: { count: person.storeIds.length }) : ('For all locations' | t) }}</summary>

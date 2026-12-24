@@ -63,7 +63,7 @@ import { ValueRow, groupValues, valueCsv } from './value-model';
           <section class="card mt-4 p-4" data-testid="value-missing">
             <h3 class="m-0 text-sm font-semibold text-navy">{{ '{count} items are not counted: write their cost, purchase date and useful life.' | t: { count: missing().length } }}</h3>
             <ul class="m-0 mt-2 list-none divide-y divide-slate-100 p-0 text-sm">
-              @for (row of missing().slice(0, 20); track row.id) { <li class="py-1.5"><a class="font-semibold text-brand hover:underline" [routerLink]="[base(), 'item', row.id]">{{ row.name }}</a> <span class="text-xs text-slate-500">{{ row.tag }}</span></li> }
+              @for (row of missing().slice(0, 20); track row.id) { <li class="py-1.5"><a class="font-semibold text-brand hover:underline" [routerLink]="[base(), 'item', row.id]">{{ row.name }}</a>&ngsp;<span class="text-xs text-slate-500">{{ row.tag }}</span></li> }
             </ul>
             @if (missing().length > 20) { <p class="hint mt-2">{{ 'The download lists them all.' | t }}</p> }
           </section>
