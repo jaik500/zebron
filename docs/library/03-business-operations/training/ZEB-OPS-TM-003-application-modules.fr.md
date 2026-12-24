@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.15
+version: 1.16
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -656,6 +656,10 @@ compte.
 4. Comme gérant : produits, contrôle du mobile money, journal, **Clôturer la
    journée**.
 
+![Une vente à la caisse](/images/guide/pos/sale.fr.png)
+
+![Ventes non envoyées : deux ventes faites sans connexion](/images/guide/pos/unsent-sales.fr.png)
+
 **Exercice (staging)**
 
 1. Comme caissier de Douala Supermarket, faites trois ventes : espèces, Orange Money,
@@ -664,6 +668,8 @@ compte.
    connexion.
 3. Comme gérant, vérifiez le paiement mobile money et clôturez avec 500 FCFA
    manquants et une note.
+
+![Clôturer avec 500 FCFA manquants et une note](/images/guide/pos/close-count.fr.png)
 
 **Contrôle**
 
@@ -705,6 +711,8 @@ vente est réelle.
 espèces : une pièce, **Peut être revendu**, une raison. Puis **Produits → Ajuster le
 stock**, raison **Retrouvé**. Puis **Clôturer la journée** : le remboursement est
 compté dans les espèces attendues.
+
+![Le remboursement d’un produit](/images/guide/pos/refund.fr.png)
 
 *Exercice :* vendez deux pièces, remboursez-en une comme abîmée, puis essayez d’en
 rembourser deux de plus. Notez l’identifiant de l’erreur (ZINV-RFD-001).
@@ -1249,3 +1257,4 @@ scanning for equipment », « Giving equipment to people and getting it back ».
 | 1.14 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Groupes de formation : **Archiver maintenant**, 7 jours sur le tableau de bord. Approbation du propriétaire nécessaire |
 | 1.14 | 2026-12-24 | Zebron owner | Approuvé 1.2 à 1.14 ("approve") |
 | 1.15 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Module 17 : le menu en trois groupes. Approbation du propriétaire nécessaire |
+| 1.16 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : images de la caisse. Approbation du propriétaire nécessaire |

@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.15
+version: 1.16
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -612,6 +612,10 @@ account.
    on.
 4. As manager: products, mobile money check, journal, **Close the day**.
 
+![A sale on the till](/images/guide/pos/sale.en.png)
+
+![Unsent sales: two sales made with the connection off](/images/guide/pos/unsent-sales.en.png)
+
 **Exercise (staging)**
 
 1. As the cashier of Douala Supermarket, make three sales: cash, Orange Money,
@@ -619,6 +623,8 @@ account.
 2. Go offline, sell one item, open **Unsent sales**, go back online.
 3. As manager, verify the mobile money payment and close the day with 500 FCFA
    missing and a note.
+
+![Closing with 500 FCFA missing and a note](/images/guide/pos/close-count.en.png)
 
 **Check**
 
@@ -656,6 +662,8 @@ real.
 *Demonstrate:* as manager, **⋮ → Journal → Refund…** on a cash sale: one piece,
 **Can be sold again**, a reason. Then **Products → Adjust stock**, reason
 **Found**. Then **Close the day**: the cash refund is in the expected cash.
+
+![The refund of one product](/images/guide/pos/refund.en.png)
 
 *Exercise:* sell two pieces, refund one as damaged, and try to refund two more.
 Note the error ID (ZINV-RFD-001).
@@ -1160,3 +1168,4 @@ scanning for equipment", "Giving equipment to people and getting it back".
 | 1.14 | 2026-12-23 | Zebron platform team (written with Claude) | Training groups: **Archive now**, 7 days on the dashboard. Owner approval needed |
 | 1.14 | 2026-12-24 | Zebron owner | Approved 1.2 to 1.14 ("approve") |
 | 1.15 | 2026-12-24 | Zebron platform team (written with Claude) | Module 17: the menu in three groups. Owner approval needed |
+| 1.16 | 2026-12-24 | Zebron platform team (written with Claude) | Module 13: pictures of the till. Owner approval needed |
