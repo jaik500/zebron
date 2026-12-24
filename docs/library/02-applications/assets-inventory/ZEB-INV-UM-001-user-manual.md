@@ -80,6 +80,8 @@ decision, the longest waiting first: purchase requests, service requests, planne
 changes and finished counts. The number beside the name says how many. Open
 a line to read it, then decide on its own page.
 
+![My approvals on a phone: a purchase request, a planned change and a count](/images/guide/inventory/approvals.en.png)
+
 A request or a planned change appears only for the people the approval rules allow
 to decide it, never for the person who asked. A finished count appears for every
 manager.
@@ -445,6 +447,8 @@ and press **Request these**. The low items are already in the request.
 ### Approve (managers and above)
 
 **Requests and support → My approvals** lists what you can decide.
+
+![The buttons to decide on a purchase request](/images/guide/inventory/approve-request.en.png)
 
 | Button | What happens |
 | --- | --- |
