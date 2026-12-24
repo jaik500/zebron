@@ -286,7 +286,7 @@ const MODULES = [
 
             ## Our choice
 
-            We chose **B**: each business application gets its own database inside the same project. POS and Assets & Inventory share one, in Paris, because a sale must lower the stock.
+            We chose **B**: each business application gets its own database inside the same project. The first one is in Paris. POS and Assets & Inventory share it, because a sale must lower the stock.
 
             **Why not A?** There was no room left.
 
@@ -364,7 +364,7 @@ const MODULES = [
             | **Staging** | A full copy of Zebron for testing | Invented organizations only |
             | **Production** | zebron.org | Real people |
 
-            Staging shows an amber label, **Staging: test data only**, so nobody confuses the two. Its emails are limited to our own team.
+            Staging shows an amber label, **Staging: test data only**, so nobody confuses the two. Its emails only go to our own team and a short list of approved addresses.
 
             ## The cost
 
@@ -553,7 +553,7 @@ const MODULES = [
 
             ## People approve, the machine prepares
 
-            The system can notice low stock and **draft** a request. It does not buy. By default, purchases are approved by a manager up to 100,000 FCFA, by an administrator up to 1,000,000, and need a second approval above that. Nobody approves their own request.
+            The system can notice low stock and **draft** a request. It does not buy. By default, purchases are approved by a manager up to 100,000 FCFA, by an administrator up to 1,000,000, and need a second approval above that. Nobody approves their own purchase request, not even an owner.
 
             ## Built in steps
 
@@ -672,7 +672,7 @@ const MODULES = [
             | Layer | What it protects against |
             | --- | --- |
             | Roles and rules | The wrong person seeing or changing data |
-            | Two-step sign-in for the team | A stolen password |
+            | Two-step sign-in for the team (check that everyone has it on) | A stolen password |
             | Backups and 7-day recovery | Mistakes and damage |
             | Audit log | Not knowing who did what |
 
@@ -879,7 +879,7 @@ const MODULES = [
           text(`
             ## Where we stand
 
-            On 23 December 2026 Zebron had **13 user accounts and no paying customer organization**. It also had more than 130 public courses, over 1,800 open jobs and several working applications.
+            On 23 December 2026 Zebron had **13 user accounts and no paying customer organization**. It also had 130 public courses, over 1,800 open jobs and several working applications.
 
             Read those two sentences together. **Building is no longer the main problem. Being used is.**
 

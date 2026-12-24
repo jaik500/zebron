@@ -22,7 +22,7 @@ export interface GuideArticle {
   content: string;
 }
 
-export const GUIDE_EDITION = 425;
+export const GUIDE_EDITION = 426;
 
 export const GUIDE_ARTICLES: GuideArticle[] = [
   {
@@ -266,6 +266,17 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     audience: ["all"],
     tags: ["vocabulary","vocabulaire","glossary","glossaire","terms","definition","scenario","exam","quiz","test center","customer service"],
     content: "Some Zebron programs (for example the **Customer Service Program**) teach a profession's words with **vocabulary scenario questions**. The question describes a real situation and asks **which concept is at work and what it means**. Each answer gives a **term and a definition**; only one has the right term with the right definition. These questions start with **Vocabulary:** (in French **Vocabulaire :**). Courses that use them start with the lesson **How to Answer Vocabulary Scenario Questions** (in French **Comment répondre aux questions de vocabulaire en situation**) and end with a **glossary**.\n\n# Five steps\n\n1. **Find the signal** in the situation: what keeps happening, what is measured, what the person does or fails to do (\"the third call about the same problem\", \"a score from 0 to 10\").\n2. **Name the concept** before you read the answers.\n3. **Check both halves** of every answer: the term must fit the situation and the definition must be correct.\n4. **Eliminate the traps:** the right term with a wrong definition, a correct definition of another term, a close cousin (CSAT and NPS, escalation and transfer, complaint and request), the opposite.\n5. **Explain it in your own words:** if you can say what it means and why it fits, you have the best answer.\n\n# Example\n\n\"A customer calls a bank for the third time about the same failed transfer. Which concept is the team failing at?\" Best answer: **first-contact resolution: solving the problem in the first contact, without a call back**. NPS is about recommendation; \"average handle time: the shortest possible call\" defines the term wrongly.\n\n# Glossaries\n\nEach course ends with a glossary table: the term, its equivalent in the other language and a short definition. Learn both languages: in Cameroon, customers and colleagues use both (for example escalation / escalade, churn / attrition).\n\n# En français\n\n1. **Trouvez l'indice** dans la situation.\n2. **Nommez le concept** avant de lire les réponses.\n3. **Vérifiez les deux moitiés** de chaque réponse : le terme et la définition.\n4. **Écartez les pièges :** bon terme mais fausse définition, bonne définition d'un autre terme, cousin proche, contraire.\n5. **Expliquez-le avec vos mots.**\n\nSee also **How to answer scenario questions**.",
+  },
+  {
+    slug: "course-building-zebron",
+    title: "The private course \"Building Zebron: From Plan to Platform\"",
+    summary: "What the course for the people who run Zebron covers, where to find, publish and revise it, and why it must stay private.",
+    applicationKey: "platform",
+    contentType: "reference",
+    category: "Platform Administration",
+    audience: ["support"],
+    tags: ["course","building zebron","training","administrators","history","decisions","roadmap","adoption"],
+    content: "# What it is\n\nA course for the people who run Zebron, in English: 8 modules, 26 lessons, about 3 hours 40 minutes, with a quick check in every lesson and a 90-day plan as the final project. No programming knowledge is needed.\n\n| Module | About |\n| --- | --- |\n| 1 Start with the problem | The market, and what not to build |\n| 2 Design the platform | Shared platform, technology, data, roles |\n| 3 Build it | Staging, security, real conditions, working with AI |\n| 4 Three stories from the build | POS, Assets & Inventory, what went wrong |\n| 5 Launch safely | Releases, backups, law and terms |\n| 6 After launch: the service | Onboarding, support, routine checks |\n| 7 Make it succeed | Effort, content, adoption, prices |\n| 8 What comes next | Choosing what to build, the 90-day plan |\n\n# Where it is\n\nIn Zebron's own organization, not in the public catalog: **Partner Portal → Zebron → Courses**. It is loaded as a **Draft**, which only staff and above see under **Manage courses**.\n\n# Publish it\n\n1. **Partner Portal → Zebron → Courses → Manage courses**.\n2. Open **Building Zebron: From Plan to Platform** and read it.\n3. Press **Publish**. From then on every member of the Zebron organization can take it.\n\n> Keep it private. It describes how Zebron works inside, its limits and its open weaknesses. Do not copy it to the public Zebron courses or to a customer's organization. A public video or documentary needs its own script, without those details.\n\n# Revise it\n\n- The numbers in it are from 23 December 2026. Review it every six months, or when a decision it explains changes.\n- Small corrections: edit it in the course builder.\n- Large ones: change the course file in the code and load it again. Loading replaces what was edited in the builder, so carry those edits over first. The status and learners' progress are kept.",
   },
   {
     slug: "dev-bilingual-programs",

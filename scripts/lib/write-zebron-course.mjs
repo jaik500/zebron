@@ -8,6 +8,10 @@
  *   courses/{id}                  course document (card, outline, totals)
  *   courses/{id}/lessons/{lesson} title, moduleId, order, minutes, blocks
  *
+ * A course with `organizationId` is private to that organization: it is
+ * written under organizations/{organizationId}/courses instead, and never to
+ * the public courses.
+ *
  * Usage (from the repository root):
  *   node scripts/<folder>/<seed>.mjs                      dry run: check only
  *   node scripts/<folder>/<seed>.mjs --apply              create the course
@@ -18,12 +22,28 @@
  * are no longer in the script are deleted.
  */
 
+import { execSync } from 'node:child_process';
+import { createRequire } from 'node:module';
+
 import { applicationDefault, initializeApp } from 'firebase-admin/app';
-import { FieldValue, getFirestore } from 'firebase-admin/firestore';
+import { FieldValue, Firestore, getFirestore } from 'firebase-admin/firestore';
 
 const COVERS = ['teal', 'navy', 'sunrise', 'violet', 'sky', 'slate'];
 const LEVELS = ['beginner', 'intermediate', 'advanced', 'all'];
 const BLOCK_TYPES = ['text', 'tip', 'video', 'audio', 'document', 'image', 'check', 'code'];
+
+/** Production uses the service credentials; staging your gcloud sign-in, like seed-program.mjs. */
+function openFirestore(projectId) {
+  if (projectId === 'zebron-staging') {
+    const require = createRequire(import.meta.url);
+    const { OAuth2Client, GoogleAuth } = createRequire(require.resolve('google-gax'))('google-auth-library');
+    const authClient = new OAuth2Client();
+    authClient.setCredentials({ access_token: execSync('gcloud auth print-access-token', { encoding: 'utf8', shell: true }).trim() });
+    return new Firestore({ projectId, auth: new GoogleAuth({ authClient, projectId }) });
+  }
+  initializeApp({ credential: applicationDefault(), projectId });
+  return getFirestore();
+}
 
 export async function runCourseSeed({ course, modules, script }) {
   const apply = process.argv.includes('--apply');
@@ -38,6 +58,7 @@ export async function runCourseSeed({ course, modules, script }) {
   });
 
   validate(course, modules, lessons);
+  const organizationId = course.organizationId ?? null;
 
   const estimatedMinutes = lessons.reduce((total, lesson) => total + lesson.minutes, 0);
   const checks = lessons.reduce(
@@ -50,6 +71,7 @@ export async function runCourseSeed({ course, modules, script }) {
   console.log('========================================');
   console.log(`Project: ${projectId}`);
   console.log(`Course ID: ${course.id}`);
+  if (organizationId) console.log(`Private to organization: ${organizationId}`);
   console.log(`Program: ${course.program} (step ${course.programOrder})`);
   console.log(`Modules: ${modules.length}`);
   console.log(`Lessons: ${lessons.length}`);
@@ -63,9 +85,14 @@ export async function runCourseSeed({ course, modules, script }) {
     return;
   }
 
-  initializeApp({ credential: applicationDefault(), projectId });
-  const db = getFirestore();
-  const courseRef = db.collection('courses').doc(course.id);
+  const db = openFirestore(projectId);
+  if (organizationId && !(await db.collection('organizations').doc(organizationId).get()).exists) {
+    throw new Error(`Organization "${organizationId}" does not exist in ${projectId}.`);
+  }
+  const courses = organizationId
+    ? db.collection('organizations').doc(organizationId).collection('courses')
+    : db.collection('courses');
+  const courseRef = courses.doc(course.id);
   const existing = await courseRef.get();
 
   if (existing.exists && !overwrite) {
@@ -100,7 +127,7 @@ export async function runCourseSeed({ course, modules, script }) {
     modules: outline,
     lessonCount: lessons.length,
     estimatedMinutes,
-    organizationId: null,
+    organizationId,
     providerName: 'Zebron',
     authorName: kept.authorName || 'Zebron',
     status: kept.status || 'draft',
@@ -142,7 +169,7 @@ export async function runCourseSeed({ course, modules, script }) {
   }
 
   console.log('\nWRITTEN');
-  console.log(`Course: courses/${course.id} (status kept: ${courseData.status})`);
+  console.log(`Course: ${courseRef.path} (status kept: ${courseData.status})`);
   console.log(`Lessons written: ${lessons.length}`);
   console.log(`Old lessons removed: ${stale.length}`);
 }
@@ -154,6 +181,7 @@ function validate(course, modules, lessons) {
   };
 
   need(/^[A-Za-z0-9_-]{1,128}$/.test(course.id ?? ''), 'course.id is missing or invalid');
+  need(course.organizationId === undefined || /^[A-Za-z0-9_-]{1,128}$/.test(course.organizationId ?? ''), 'course.organizationId is empty or invalid');
   need(course.title && course.title.length <= 200, 'course.title is missing or longer than 200 characters');
   need(course.summary && course.summary.length <= 400, 'course.summary is missing or longer than 400 characters');
   need((course.description ?? '').length <= 20000, 'course.description is longer than 20,000 characters');

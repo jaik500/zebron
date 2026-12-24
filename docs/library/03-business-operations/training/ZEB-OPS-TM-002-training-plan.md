@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-002
 title: "Zebron staff training: Training plan by role"
 application: Business operations
 type: Training workbook
-version: 1.1
+version: 1.2
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -105,6 +105,12 @@ Recommended besides the kit: the **Customer Service Program** on zebron.org
 (Courses → Catalog, in English and French). It teaches listening, complaints
 and difficult customers. This kit teaches Zebron.
 
+For **Management** and platform administrators: the private course **Building
+Zebron: From Plan to Platform** (26 lessons, about 3 h 40 min, English), in
+Zebron's own organization (Partner Portal → Zebron → Courses) once the owner has
+published it. It explains the decisions behind the platform, the mistakes, the
+routine after launch, and the work on content, adoption and prices.
+
 ## 6. Tech support: from training to working alone
 
 | Stage | What the trainee does | Moves on when |
@@ -143,3 +149,4 @@ and difficult customers. This kit teaches Zebron.
 | 0.1 | 2026-12-23 | Zebron platform team (written with Claude) | First draft |
 | 1.0 | 2026-12-23 | Zebron platform team (written with Claude) | Approved by the Zebron owner |
 | 1.1 | 2026-12-23 | Zebron platform team (written with Claude) | The two configuration guides, TM-006 and ZEB-PLT-TM-001. Owner approval needed |
+| 1.2 | 2026-12-23 | Zebron platform team (written with Claude) | §5: the course Building Zebron, for management and platform administrators. Owner approval needed |
