@@ -782,3 +782,4 @@ help**.
 | 1.1 | 2026-12-24 | Zebron platform team (written with Claude) | §2: the menu in three groups, Rules behind a gear. Owner approval needed |
 | 1.2 | 2026-12-24 | Zebron platform team (written with Claude) | §2 and purchase requests: My approvals. Owner approval needed |
 | 1.3 | 2026-12-24 | Zebron platform team (written with Claude) | Help desk: switching response times off empties the list of late tickets. Owner approval needed |
+| 1.3 | 2026-12-24 | Zebron owner | Approved 1.1 to 1.3 ("I approve") |

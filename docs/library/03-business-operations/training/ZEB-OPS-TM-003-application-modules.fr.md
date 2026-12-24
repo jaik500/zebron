@@ -1254,3 +1254,4 @@ scanning for equipment », « Giving equipment to people and getting it back ».
 | 1.14 | 2026-12-24 | Zebron owner | Approuvé 1.2 à 1.14 ("approve") |
 | 1.15 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Module 17 : le menu en trois groupes. Approbation du propriétaire nécessaire |
 | 1.16 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Module des achats : Mes approbations. Approbation du propriétaire nécessaire |
+| 1.16 | 2026-12-24 | Zebron owner | Approuvé 1.15 et 1.16 ("I approve") |
