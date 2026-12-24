@@ -134,7 +134,7 @@ For organizations:
 | Users, organizations, requests | Accounts, approvals, suspensions | Platform administrators | /admin/users, /admin/organizations | ✔ | 15 | UM-002 §6 |
 | Moderation | Reports on posts, groups, services, items | Platform administrators | RondConnect, Groups, Services, Market cards | ✔ | 15 | UM-002 §11 |
 | Control Center, country profiles | Status, switches, security, emergency numbers | Platform administrators | /admin/configuration | ✔ | 15 | UM-002 §4, §5 |
-| Prices | Packages and prices on the public page /pricing: draft, preview, publish | Platform administrators; the Zebron owner decides the prices | /admin/pricing | **S** | 15 | UM-002 §4 |
+| Prices | Packages and prices on the public page /pricing: draft, preview, publish | Platform administrators; the Zebron owner decides the prices | /admin/pricing | ✔ | 15 | UM-002 §4 |
 | Resources, jobs, content | Listings, jobs, blog, articles, home page look | Platform administrators | Admin dashboard | ✔ | 15 | UM-002 §8, §9, §12 |
 | Partnerships | Agreement templates and records | Platform administrators | /admin/business | ✔ | 15 | UM-002 §18 |
 | Learning activity | Live learner data | Platform administrators | /admin/learning-activity | ✔ | 15 | UM-002 §16 |
@@ -173,4 +173,4 @@ For organizations:
 | 1.12 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-100 released is no longer marked as being tested. Owner approval needed |
 | 1.13 | 2026-12-23 | Zebron platform team (written with Claude) | Assets & Inventory phase 4 (ZEB-PLT-RN-102). Owner approval needed |
 | 1.14 | 2026-12-23 | Zebron platform team (written with Claude) | Assets & Inventory phase 5, help desk (ZEB-PLT-RN-103). Owner approval needed |
-| 1.15 | 2026-12-24 | Zebron platform team (written with Claude) | Prices page and Admin → Prices: on staging only. Owner approval needed |
+| 1.15 | 2026-12-24 | Zebron platform team (written with Claude) | Prices page and Admin → Prices (ZEB-PLT-RN-111). Owner approval needed |

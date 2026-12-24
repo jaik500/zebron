@@ -139,6 +139,8 @@ every price; enter nothing else on zebron.org.
    the prices, and the links to them, within about 2 minutes.
 5. **Take off the site** hides the prices and the links again. The draft stays.
 
+![The amounts of one country in Admin → Prices](/images/guide/pricing/admin-amounts.en.png)
+
 Until the first **Publish**, `/pricing` says "Prices are being prepared" and
 nothing links to it. Publishing charges nobody and changes no contract, and the
 software does not enforce the limits you write. Each publication is in the audit

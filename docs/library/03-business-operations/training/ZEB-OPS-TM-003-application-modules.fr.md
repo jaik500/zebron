@@ -805,7 +805,7 @@ quotidienne, et savoir à quoi ne pas toucher.
 **En savoir plus :** UM-002. Articles : « Daily tasks for Zebron platform
 administrators », « Using the Control Center ».
 
-### Les tarifs, de la décision à la demande (15 minutes, staging seulement pour l’instant)
+### Les tarifs, de la décision à la demande (15 minutes)
 
 **Pour qui :** les administrateurs de la plateforme. **Il vous faut :** le rôle
 **Platform Administrator** sur staging, et des tarifs d’essai dont le nom dit TEST.
@@ -835,6 +835,10 @@ site, et dire qui agit à chaque étape. La page d’administration est en angla
 6. **Publish**, puis /pricing dans une fenêtre privée après 2 minutes.
 
 **Exercice (staging)**
+
+![Une formule avec des montants d’exemple : prix, frais d’installation, applications et limites](/images/guide/pricing/package.fr.png)
+
+![Un supplément dans sa propre partie, marqué Pas encore disponible](/images/guide/pricing/addon.fr.png)
 
 1. Saisissez « TEST formule » avec deux applications, 1 000 FCFA par mois et des
    frais d’installation de 0. Publiez, puis retrouvez-la comme visiteur, en français,

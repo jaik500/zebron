@@ -368,6 +368,10 @@ Open **Administration → Contract & Billing** (managers and above).
 - **Requests**: everything sent to Zebron and its status.
 - **Agreement**: the full text. The owner accepts each new version.
 
+A price on the Prices page (example amounts):
+
+![A package with example amounts: price, setup fee, applications and limits](/images/guide/pricing/package.en.png)
+
 **How a request is approved**
 
 1. A manager or administrator sends it (for example **Request** on an

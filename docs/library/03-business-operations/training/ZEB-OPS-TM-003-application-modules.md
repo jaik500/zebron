@@ -754,7 +754,7 @@ touch.
 **Read more:** UM-002. Articles: "Daily tasks for Zebron platform
 administrators", "Using the Control Center".
 
-### Prices, from decision to request (15 minutes, staging only for now)
+### Prices, from decision to request (15 minutes)
 
 **Who it is for:** platform administrators. **You need:** the role **Platform
 Administrator** on staging, and test prices whose names say TEST.
@@ -784,6 +784,10 @@ site, and say who acts at each step.
 6. **Publish**, then /pricing in a private window after 2 minutes.
 
 **Exercise (staging)**
+
+![A package with example amounts: price, setup fee, applications and limits](/images/guide/pricing/package.en.png)
+
+![An add-on in its own section, marked Not available yet](/images/guide/pricing/addon.en.png)
 
 1. Enter "TEST package" with two applications, 1,000 FCFA a month and a setup
    fee of 0. Publish it and find it as a visitor, in French, on a phone.

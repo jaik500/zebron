@@ -137,7 +137,7 @@ les organisations :
 | Utilisateurs, organisations, demandes | Comptes, approbations, suspensions | Administrateurs de la plateforme | /admin/users, /admin/organizations | ✔ | 15 | UM-002 §6 |
 | Modération | Signalements : publications, groupes, services, articles | Administrateurs de la plateforme | Cartes RondConnect, Groups, Services, Market | ✔ | 15 | UM-002 §11 |
 | Control Center, profils de pays | État, interrupteurs, sécurité, numéros d’urgence | Administrateurs de la plateforme | /admin/configuration | ✔ | 15 | UM-002 §4, §5 |
-| Prices (tarifs) | Formules et tarifs de la page publique /pricing : brouillon, aperçu, publication | Administrateurs de la plateforme ; le propriétaire de Zebron décide des prix | /admin/pricing | **S** | 15 | UM-002 §4 |
+| Prices (tarifs) | Formules et tarifs de la page publique /pricing : brouillon, aperçu, publication | Administrateurs de la plateforme ; le propriétaire de Zebron décide des prix | /admin/pricing | ✔ | 15 | UM-002 §4 |
 | Ressources, emplois, contenu | Fiches, offres, blog, articles, page d’accueil | Administrateurs de la plateforme | Tableau de bord Admin | ✔ | 15 | UM-002 §8, §9, §12 |
 | Partenariats | Modèles d’accords et suivi | Administrateurs de la plateforme | /admin/business | ✔ | 15 | UM-002 §18 |
 | Activité d’apprentissage | Données des apprenants en direct | Administrateurs de la plateforme | /admin/learning-activity | ✔ | 15 | UM-002 §16 |
@@ -176,4 +176,4 @@ les organisations :
 | 1.12 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Ce que ZEB-PLT-RN-100 a publié n'est plus marqué « en cours d'essai ». Approbation du propriétaire nécessaire |
 | 1.13 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Équipements et inventaire, phase 4 (ZEB-PLT-RN-102). Approbation du propriétaire nécessaire |
 | 1.14 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Équipements et inventaire, phase 5, service d’aide (ZEB-PLT-RN-103). Approbation du propriétaire nécessaire |
-| 1.15 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Page Tarifs et Admin → Prices : staging seulement. Approbation du propriétaire nécessaire |
+| 1.15 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Page Tarifs et Admin → Prices (ZEB-PLT-RN-111). Approbation du propriétaire nécessaire |

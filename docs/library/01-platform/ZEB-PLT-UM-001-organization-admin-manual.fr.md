@@ -411,6 +411,10 @@ Ouvrez **Administration → Contrat et facturation** (gestionnaires et au-dessus
 - **Contrat** (texte) : le texte complet. Le propriétaire accepte chaque
   nouvelle version.
 
+Un tarif sur la page Tarifs (montants d’exemple) :
+
+![Une formule avec des montants d’exemple : prix, frais d’installation, applications et limites](/images/guide/pricing/package.fr.png)
+
 **Comment une demande est approuvée**
 
 1. Un gestionnaire ou un administrateur l’envoie (par exemple **Demander** sur
