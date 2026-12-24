@@ -4,7 +4,7 @@ Give this file to an AI assistant (or a new developer) at the start of any
 work on Zebron. It explains what Zebron is, how it is built, where things
 live, the rules every change follows, and how we work together.
 
-- **Last updated:** 23 December 2026 (guide edition 413)
+- **Last updated:** 23 December 2026 (guide edition 432)
 - **Also in the Knowledge Center** as "Zebron platform overview for the team" (support and developers), and introduced on the Internal Blog in "How Zebron works: one page for the whole team" (`scripts/seed-blog-zebron-context.mjs`).
 - **Keep it current:** when a change makes anything here wrong (a new
   application, folder, collection, function, rule or way of working), update
@@ -49,7 +49,7 @@ organizations, with one role in each.
 | Part | Technology |
 | --- | --- |
 | Web app | Angular 21 (standalone components, signals, OnPush, native control flow), Angular Material, Tailwind CSS 4, @ngrx/signals in some stores; font Inter (Google Fonts, set in `styles.scss` mat.theme typography) |
-| Rendering and hosting | Angular SSR (`src/server.ts`, Express 5) on **Firebase App Hosting**, backend `zebron-web` (Cloud Run, us-east4). Most routes render on the client; the public SEO pages render on the server with resolvers preloading their data: `resources/:slug`, `jobs/:id`, `bootcamps`, `blog`, `blog/:postId`, `courses/catalog`, `courses/:courseId` and `tax-calculator` (`app.routes.server.ts`; titles, canonical and JSON-LD via `SeoService`). `/sitemap.xml` lists resources, blog posts, courses and jobs. Site search: `/search` (`SiteSearchService`). |
+| Rendering and hosting | Angular SSR (`src/server.ts`, Express 5) on **Firebase App Hosting**, backend `zebron-web` (Cloud Run, us-east4). Most routes render on the client; the public SEO pages render on the server with resolvers preloading their data: `resources/:slug`, `jobs/:id`, `bootcamps`, `blog`, `blog/:postId`, `courses/catalog`, `courses/:courseId`, `tax-calculator` and `pricing` (`app.routes.server.ts`; titles, canonical and JSON-LD via `SeoService`). `/sitemap.xml` lists resources, blog posts, courses and jobs. Site search: `/search` (`SiteSearchService`). |
 | Backend | **Cloud Functions v2**, Node 24, firebase-admin 14, firebase-functions 7, region us-central1, TypeScript in `functions/src`, compiled to `functions/lib` |
 | Database | Cloud Firestore (default database, nam5) with `firestore.rules` and `firestore.indexes.json` |
 | Files | Cloud Storage with `storage.rules` |
@@ -74,7 +74,7 @@ branch `master`).
 
 ```
 src/
-  server.ts                 SSR server: security headers, CSP (report-only), sitemap.xml (1 h cache), /api/jobs/open (compact job board list, 5 min cache), /api/directory (published resources, categories, places, resource types, bootcamps for /resources and /bootcamps, 5 min cache), /api/market (active Market items for /market, 5 min cache), /api/admin/jobs (compact admin job list, platform admins), /api/insights and /api/admin/insights (Management dashboard, src/server/insights-*.ts), link previews for /blog, /courses and /market items
+  server.ts                 SSR server: security headers, CSP (report-only), sitemap.xml (1 h cache), /api/jobs/open (compact job board list, 5 min cache), /api/directory (published resources, categories, places, resource types, bootcamps for /resources and /bootcamps, 5 min cache), /api/market (active Market items for /market, 5 min cache), /api/admin/jobs (compact admin job list, platform admins), /api/insights and /api/admin/insights (Management dashboard, src/server/insights-*.ts), /api/pricing (published prices, 1 min cache, src/server/pricing.ts), link previews for /blog, /courses and /market items
   app/
     app.routes.ts           all routes (large, lazy-loaded)
     app.routes.server.ts    which routes render on the server
@@ -187,6 +187,7 @@ security.
   careerPlans, savedJobs, jobAlerts, flashcards, communityBookmarks, documents,
   documentAnnotations)
 - `countryProfiles/{countryCode}`: a country's changes to its settings (ZEB-PLT-ARC-003): `settings`, `version`, `updatedAt`, `updatedBy`; public read, written only by updateCountryProfile. Defaults and the resolver: `core/configuration/settings-register.ts`
+- `pricing/draft`, `pricing/published`: the prices of /pricing; no rule, so only `pricingAction` and the web server touch them. Entered in Admin → Prices (/admin/pricing); nothing is shown or linked until published. Never put prices in code, seeds or articles
 - `communityProfiles/{uid}`: public profile fields only
 - `connections/{uidA_uidB}` (sorted uids): two-way connections, status
   pending | accepted | ignored | withdrawn, requesterId, recipientId,
@@ -293,7 +294,7 @@ role on the server (`requirePlatformAdministrator` and similar helpers).
 - **Support:** createSupportTicket (guests allowed), list…SupportTickets,
   getSupportTicket, addSupportTicketMessage, updateSupportTicket,
   askSupportAssistant (Gemini; emergency numbers and service area from the country profile; sources from the person's country rank first, assistant-country.ts)
-- **Configuration:** updateCountryProfile (platform administrators; country-profiles.ts)
+- **Configuration:** updateCountryProfile (platform administrators; country-profiles.ts), pricingAction (platform administrators; pricing.ts, `pricing-core.ts` is a copy of `src/app/core/pricing/pricing-core.ts`)
 - **Learning:** startCourseExam, submitCourseExam, completeCourseLesson,
   startQuizExam, submitQuizExam, certification enroll/start/submit,
   getTeamLearningProgress, training group functions (members, courses,
@@ -374,7 +375,8 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
   system settings `system.maintenance.enabled` and
   `system.maintenance.message`; `/api/site-status`
   (`src/server/site-status.ts`, cached one minute) carries it and the
-  application switches to every visitor; `core/site-status` shows the notice
+  application switches to every visitor, and whether prices are published;
+  `core/site-status` shows the notice
   (pages only: Firestore, functions and POS are not blocked).
 - **System settings:** `SettingsService` only saves keys listed in
   `DEFAULT_SETTINGS` (`core/services/settings.service.ts`). Add a new

@@ -5,6 +5,7 @@
  *
  * Codes are ISO 3166-1 alpha-2. Add a country here to open Zebron in it.
  */
+import type { PublishedPricing } from '../pricing/pricing-core';
 import { worldCountryCode } from './world';
 
 export interface ZebronCountry {
@@ -62,6 +63,8 @@ export interface ZebronRequestContext {
    * server-rendered /bootcamps reads nothing itself (DirectoryService).
    */
   directoryJson?: () => Promise<string>;
+  /** The published prices, from server.ts's one-minute copy, for /pricing (PricingService). */
+  pricing?: () => Promise<PublishedPricing>;
 }
 
 export function isCountryCode(value: unknown): value is CountryCode {

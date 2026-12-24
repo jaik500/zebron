@@ -56,6 +56,17 @@ const CARDS: Omit<ConfigurationFeature, 'applicationName'>[] = [
     keywords: ['requests', 'contract', 'terms', 'agreement', 'partners'],
   },
   {
+    key: 'prices',
+    applicationKey: 'core',
+    name: 'Prices',
+    description:
+      'The prices of applications and packages on the public Prices page: draft, preview and publish.',
+    icon: 'sell',
+    type: 'settings',
+    route: '/admin/pricing',
+    keywords: ['prices', 'pricing', 'packages', 'plans', 'subscription', 'fcfa', 'fees', 'tarifs'],
+  },
+  {
     key: 'organization-applications',
     applicationKey: 'core',
     name: 'Organization sign-ups',

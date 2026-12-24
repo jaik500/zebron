@@ -1039,6 +1039,17 @@ export class AdminDashboardComponent {
     },
 
     {
+      title: 'Prices',
+      description: 'The prices of applications and packages shown on the public Prices page: draft, preview, publish or take off the site.',
+      route: '/admin/pricing',
+      actionLabel: 'Manage prices',
+      icon: 'sell',
+      links: [
+        { label: 'Prices', route: '/admin/pricing', keywords: 'pricing price packages plans subscription fcfa cost fees tarifs' },
+      ],
+    },
+
+    {
       title: 'Management dashboard',
       description: 'How Zebron is doing: visitors, what they open, sign-ups and other outcomes, and speed against Google\'s benchmark.',
       route: '/admin/insights',

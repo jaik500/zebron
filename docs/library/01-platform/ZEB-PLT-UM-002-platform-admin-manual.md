@@ -3,13 +3,13 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.35
+version: 1.36
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-22
 created: 2026-12-05
-last_reviewed: 2026-12-23
+last_reviewed: 2026-12-24
 next_review: 2027-06-06
 classification: Internal
 language: en
@@ -120,6 +120,24 @@ everyone within about 5 minutes.
 
 Check a number on an official page before saving it: people in danger rely
 on it.
+
+**Prices** (`/admin/pricing`, also a card on the admin dashboard): the packages
+and application prices of the public page `/pricing`. The Zebron owner decides
+every price; enter nothing else on zebron.org.
+
+1. **Add a package** or **Add an application**. Fill in the texts in English and
+   French, and the prices in FCFA and in US dollars. Nothing is converted.
+   Empty means not offered; 0 means free.
+2. The arrows change the order, the eye hides a price, the bin deletes it.
+3. **Save draft**, then **Preview** in both languages and both currencies.
+4. Correct the list **To do before publishing**, then **Publish**. Visitors see
+   the prices, and the links to them, within about 2 minutes.
+5. **Take off the site** hides the prices and the links again. The draft stays.
+
+Until the first **Publish**, `/pricing` says "Prices are being prepared" and
+nothing links to it. Publishing charges nobody and changes no contract, and the
+software does not enforce the limits you write. Each publication is in the audit
+log.
 
 > **What visitors see.** In maintenance mode, every page shows "Zebron is under
 > maintenance" and your message, except signing in, the admin area, support,
@@ -747,3 +765,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.33 | 2026-12-23 | Zebron platform team (written with Claude) | §6: Policies; email address locked in Users; who becomes owner; changing an organization's details; Create Organization is a record only. Training: ZEB-OPS-TM-006. Owner approval needed |
 | 1.34 | 2026-12-23 | Zebron platform team (written with Claude) | §12: Resource Types page in the Organizations layout. Owner approval needed |
 | 1.35 | 2026-12-23 | Zebron platform team (written with Claude) | §9: the employer of a job is reused by name. §14: backups of the shop and equipment database. Owner approval needed |
+| 1.36 | 2026-12-24 | Zebron platform team (written with Claude) | §4: Prices, the page where prices are entered and published. Owner approval needed |

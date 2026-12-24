@@ -3,13 +3,13 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.15
+version: 1.16
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-24
 created: 2026-12-23
-last_reviewed: 2026-12-23
+last_reviewed: 2026-12-24
 next_review: 2027-06-23
 classification: Internal
 language: en
@@ -754,6 +754,65 @@ touch.
 **Read more:** UM-002. Articles: "Daily tasks for Zebron platform
 administrators", "Using the Control Center".
 
+### Prices, from decision to request (15 minutes, staging only for now)
+
+**Who it is for:** platform administrators. **You need:** the role **Platform
+Administrator** on staging, and test prices whose names say TEST.
+
+**Afterwards you can:** enter a price, check it, publish it, take it off the
+site, and say who acts at each step.
+
+| Step | Who | Page | What the others then see |
+| --- | --- | --- | --- |
+| 1. Decide the prices | Zebron owner | Outside Zebron | Nothing |
+| 2. Enter them, **Save draft** | Platform administrator | Admin → Prices | Nothing: it is a draft |
+| 3. **Preview**, then **Publish** | Platform administrator, once the owner agrees | Admin → Prices | Prices on /pricing, and links in the footer, /apps, /cm and Contract & Billing, within about 2 minutes |
+| 4. Ask for an application | Visitor, or an organization's manager | **Register my organization**, or Contract & Billing → **Request** | The request arrives in Admin |
+| 5. Agree the details, approve | Zebron | Admin → Partner Requests | The application is switched on |
+
+**Demonstrate**
+
+1. **Add an application**: choose it, write the description in both languages,
+   type **Per month** in FCFA only.
+2. **To do before publishing**: read it, correct each line.
+3. **Add a package** with two applications. Move it, hide it, show it.
+4. **Preview**: English and French, FCFA and US dollars. In US dollars, the first
+   price says "Contact us for the price in this country."
+5. **Publish**, then /pricing in a private window after 2 minutes.
+
+**Exercise (staging)**
+
+1. Enter "TEST package" with two applications, 1,000 FCFA a month and a setup
+   fee of 0. Publish it and find it as a visitor, in French, on a phone.
+2. Change the price to 2,000 and only save. What does the visitor see? Publish.
+3. **Take off the site**. Check that the page and the footer link changed.
+4. Delete your test prices and save the draft.
+
+**Common mistakes**
+
+- Leaving a price empty to mean free. Empty means not offered; type 0.
+- Converting FCFA into dollars yourself. The owner decides each amount.
+- Saving and expecting the site to change. Only **Publish** does that.
+- Promising that Zebron enforces the limits written there. It does not.
+
+**Check**
+
+1. A visitor asks for a price that is not on /pricing. What do you answer?
+2. The page says "This draft is different from the site." What does it mean?
+3. A colleague saved while you were editing. What happens?
+4. Does publishing a higher price change an existing agreement?
+
+**Answers**
+
+1. That you will ask, and you pass it to the Zebron owner. Never guess.
+2. Something changed after the last publication. **Publish** to show it.
+3. Your save is refused. Copy your changes, reload and enter them again.
+4. No. Contracts do not change, and nobody is told automatically.
+
+**Read more:** UM-002 §4. Articles: "Entering and publishing the prices of Zebron
+applications", "Prices of Zebron applications: where to see them and how to
+start".
+
 ---
 
 ## Module 16. Management dashboard
@@ -1155,3 +1214,4 @@ scanning for equipment", "Giving equipment to people and getting it back".
 | 1.14 | 2026-12-23 | Zebron platform team (written with Claude) | Training groups: **Archive now**, 7 days on the dashboard. Owner approval needed |
 | 1.14 | 2026-12-24 | Zebron owner | Approved 1.2 to 1.14 ("approve") |
 | 1.15 | 2026-12-24 | Zebron platform team (written with Claude) | Module 17: the menu in three groups. Owner approval needed |
+| 1.16 | 2026-12-24 | Zebron platform team (written with Claude) | Module 15: prices, from decision to request. Owner approval needed |

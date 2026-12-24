@@ -3,13 +3,13 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.15
+version: 1.16
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-24
 created: 2026-12-23
-last_reviewed: 2026-12-23
+last_reviewed: 2026-12-24
 next_review: 2027-06-23
 classification: Internal
 language: fr
@@ -805,6 +805,67 @@ quotidienne, et savoir à quoi ne pas toucher.
 **En savoir plus :** UM-002. Articles : « Daily tasks for Zebron platform
 administrators », « Using the Control Center ».
 
+### Les tarifs, de la décision à la demande (15 minutes, staging seulement pour l’instant)
+
+**Pour qui :** les administrateurs de la plateforme. **Il vous faut :** le rôle
+**Platform Administrator** sur staging, et des tarifs d’essai dont le nom dit TEST.
+
+**Ensuite, vous savez :** saisir un tarif, le vérifier, le publier, le retirer du
+site, et dire qui agit à chaque étape. La page d’administration est en anglais.
+
+| Étape | Qui | Page | Ce que les autres voient ensuite |
+| --- | --- | --- | --- |
+| 1. Décider des prix | Propriétaire de Zebron | Hors de Zebron | Rien |
+| 2. Les saisir, **Save draft** | Administrateur de la plateforme | Admin → Prices | Rien : c’est un brouillon |
+| 3. **Preview**, puis **Publish** | Administrateur de la plateforme, avec l’accord du propriétaire | Admin → Prices | Les tarifs sur /pricing, et les liens en bas de page, sur /apps, /cm et dans Contrat et facturation, en 2 minutes environ |
+| 4. Demander une application | Visiteur, ou gestionnaire d’une organisation | **Inscrire mon organisation**, ou Contrat et facturation → **Demander** | La demande arrive dans Admin |
+| 5. Convenir des détails, approuver | Zebron | Admin → Partner Requests | L’application est activée |
+
+**Démonstration**
+
+1. **Add an application** : la choisir, écrire la description dans les deux langues,
+   saisir **Per month** en FCFA seulement.
+2. **To do before publishing** : lire la liste, corriger chaque ligne.
+3. **Add a package** avec deux applications. La déplacer, la masquer, l’afficher.
+4. **Preview** : anglais et français, FCFA et dollars. En dollars, le premier tarif
+   dit « Contactez-nous pour le tarif dans ce pays. »
+5. **Publish**, puis /pricing dans une fenêtre privée après 2 minutes.
+
+**Exercice (staging)**
+
+1. Saisissez « TEST formule » avec deux applications, 1 000 FCFA par mois et des
+   frais d’installation de 0. Publiez, puis retrouvez-la comme visiteur, en français,
+   sur un téléphone.
+2. Passez le prix à 2 000 et enregistrez seulement. Que voit le visiteur ? Publiez.
+3. **Take off the site**. Vérifiez que la page et le lien en bas de page ont changé.
+4. Supprimez vos tarifs d’essai et enregistrez le brouillon.
+
+**Erreurs fréquentes**
+
+- Laisser un prix vide pour dire gratuit. Vide veut dire non proposé ; saisissez 0.
+- Convertir soi-même les FCFA en dollars. Le propriétaire décide de chaque montant.
+- Enregistrer et attendre que le site change. Seul **Publish** le fait.
+- Promettre que Zebron fait respecter les limites écrites. Ce n’est pas le cas.
+
+**Contrôle**
+
+1. Un visiteur demande un prix qui n’est pas sur /pricing. Que répondez-vous ?
+2. La page dit « This draft is different from the site. » Qu’est-ce que cela veut dire ?
+3. Un collègue a enregistré pendant votre saisie. Que se passe-t-il ?
+4. Publier un prix plus élevé change-t-il un accord existant ?
+
+**Réponses**
+
+1. Que vous allez demander, et vous transmettez au propriétaire de Zebron. Ne devinez
+   jamais.
+2. Quelque chose a changé depuis la dernière publication. **Publish** pour l’afficher.
+3. Votre enregistrement est refusé. Copiez vos changements, rechargez et recommencez.
+4. Non. Les contrats ne changent pas, et personne n’est prévenu automatiquement.
+
+**En savoir plus :** UM-002 §4 (en anglais). Articles : « Entering and publishing the
+prices of Zebron applications », « Prices of Zebron applications: where to see them
+and how to start ».
+
 ---
 
 ## Module 16. Management dashboard
@@ -1244,3 +1305,4 @@ scanning for equipment », « Giving equipment to people and getting it back ».
 | 1.14 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Groupes de formation : **Archiver maintenant**, 7 jours sur le tableau de bord. Approbation du propriétaire nécessaire |
 | 1.14 | 2026-12-24 | Zebron owner | Approuvé 1.2 à 1.14 ("approve") |
 | 1.15 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Module 17 : le menu en trois groupes. Approbation du propriétaire nécessaire |
+| 1.16 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : les tarifs, de la décision à la demande. Approbation du propriétaire nécessaire |

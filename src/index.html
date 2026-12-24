@@ -124,7 +124,7 @@
   <script id="zb-appearance">
     (function () {
       try {
-        var own = /^\/(community|market|companies|services|rewards|notifications|profile|courses|test-center|verify|jobs|find|resources|bootcamps|submit|knowledge|blog|support|contact|tax-calculator|kids|cm|apps|about|donate|search|faq|privacy|terms|policies|accessibility|login|register|organizations|admin\/insights)(?=[/?#]|$)/.test(location.pathname);
+        var own = /^\/(community|market|companies|services|rewards|notifications|profile|courses|test-center|verify|jobs|find|resources|bootcamps|submit|knowledge|blog|support|contact|tax-calculator|kids|cm|apps|pricing|about|donate|search|faq|privacy|terms|policies|accessibility|login|register|organizations|admin\/insights)(?=[/?#]|$)/.test(location.pathname);
         // Organization pages keep the organization's color.
         if (!own && !/^\/partner\/org\/[^/?#]+\/inventory(?=[/?#]|$)/.test(location.pathname)) return;
         var choice = (localStorage.getItem('zebron.appearance') || '').split(':');

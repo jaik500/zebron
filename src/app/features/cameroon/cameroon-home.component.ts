@@ -13,6 +13,7 @@ import { ResourceService } from '../../core/services/resource.service';
 import { LocationService } from '../../core/services/location.service';
 import { jobCountryCode, resourceCountry } from '../../core/country/country';
 import { BlogService } from '../blog/blog.service';
+import { SiteStatusService } from '../../core/site-status/site-status.service';
 import { CameroonHomeText, cameroonHomeText } from './cameroon-home.i18n';
 
 /** Employers shown under "Companies hiring". */
@@ -331,10 +332,19 @@ const NAV: { id: string; label: TextKey }[] = [
               <h2 id="cm-business-title" class="mt-2 text-2xl font-black text-navy sm:text-3xl">{{ t().businessTitle }}</h2>
               <p class="mt-2 max-w-2xl text-slate-600">{{ t().businessText }}</p>
             </div>
-            <a routerLink="/organizations/apply" class="inline-flex shrink-0 items-center gap-2 self-start rounded-xl bg-brand px-5 py-3 text-sm font-bold text-white transition hover:bg-navy md:self-auto">
-              {{ t().apply }}
-              <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px]">arrow_forward</mat-icon>
-            </a>
+            <div class="flex shrink-0 flex-wrap gap-3">
+              <!-- Only once an administrator has published prices. -->
+              @if (siteStatus.pricesPublished()) {
+                <a routerLink="/pricing" class="inline-flex items-center gap-2 rounded-xl border border-brand px-5 py-3 text-sm font-bold text-brand transition hover:bg-brand hover:text-white" data-testid="cm-prices">
+                  <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px]">sell</mat-icon>
+                  {{ t().prices }}
+                </a>
+              }
+              <a routerLink="/organizations/apply" class="inline-flex items-center gap-2 rounded-xl bg-brand px-5 py-3 text-sm font-bold text-white transition hover:bg-navy">
+                {{ t().apply }}
+                <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px]">arrow_forward</mat-icon>
+              </a>
+            </div>
           </div>
 
           <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -429,6 +439,7 @@ export class CameroonHomeComponent {
   private readonly resourceService = inject(ResourceService);
   private readonly locationService = inject(LocationService);
   private readonly blogService = inject(BlogService);
+  protected readonly siteStatus = inject(SiteStatusService);
 
   // Live numbers and lists (loaded in the browser)
   protected readonly discoverLoading = signal(true);

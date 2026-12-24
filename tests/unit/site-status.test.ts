@@ -3,8 +3,8 @@ import { describe, expect, it } from 'vitest';
 
 import { SITE_OPEN, applicationOfUrl, blockedPage, cleanSiteStatus } from '../../src/app/core/site-status/site-status';
 
-const maintenance = { maintenance: true, message: 'Back at 6 pm.', off: {} };
-const closed = { maintenance: false, message: '', off: { blog: 'disabled', 'jobs-training': 'maintenance' } as const };
+const maintenance = { maintenance: true, message: 'Back at 6 pm.', off: {}, pricing: false };
+const closed = { maintenance: false, message: '', off: { blog: 'disabled', 'jobs-training': 'maintenance' } as const, pricing: false };
 
 describe('site status (maintenance mode and application switches)', () => {
   it('closes nothing when everything is on', () => {
@@ -44,6 +44,11 @@ describe('site status (maintenance mode and application switches)', () => {
   it('treats anything unexpected as open', () => {
     expect(cleanSiteStatus(null)).toEqual(SITE_OPEN);
     expect(cleanSiteStatus({ maintenance: 'true', off: { blog: 'enabled', jobs: 3 } })).toEqual(SITE_OPEN);
+    expect(cleanSiteStatus({ pricing: 'yes' }).pricing).toBe(false);
+  });
+
+  it('says when prices are published', () => {
+    expect(cleanSiteStatus({ pricing: true }).pricing).toBe(true);
   });
 });
 
