@@ -3,7 +3,7 @@ id: ZEB-PLT-ARC-007
 title: "Zebron Library, offline books and connected drives (plan)"
 application: Platform
 type: Architecture
-version: 0.1
+version: 0.2
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -17,7 +17,7 @@ language: en
 
 # Zebron Library, offline books and connected drives (plan)
 
-**Status:** a plan for the owner's decision. Nothing in it is built, except what §2 says works today.
+**Status:** the owner accepted the six decisions in §8 on 24 December 2026. Building starts when the owner says so, after the pilot shops. Nothing in it is built, except what §2 says works today.
 
 ## 1. The goal
 
@@ -134,9 +134,9 @@ A proposal. Prices are decided after the pilot.
 | Harmful files | Only the reader's file types; the reader already cleans untrusted content; no other type is accepted |
 | Private documents saved to a wrong drive | The folder and its account are shown before the first save |
 
-## 8. Decisions for the owner
+## 8. Decisions of the owner (accepted 24 December 2026)
 
-| No. | Question | Recommendation |
+| No. | Question | Decision |
 | --- | --- | --- |
 | 1 | Start after the pilot shops, or now? | After |
 | 2 | Is the library its own application, or part of Learning? | Its own application |
@@ -156,3 +156,4 @@ A proposal. Prices are decided after the pilot.
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-24 | Zebron platform team (written with Claude) | First draft for the owner's decision |
+| 0.2 | 2026-12-24 | Zebron platform team (written with Claude) | The owner accepted the six decisions in §8 |
