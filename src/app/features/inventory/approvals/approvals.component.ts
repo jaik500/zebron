@@ -58,8 +58,8 @@ export class ApprovalsComponent {
 
   constructor() {
     inject(InventoryBar).use({});
-    // Fresh each time it is opened; what was read before stays on screen meanwhile.
-    void this.approvals.load();
+    // Fresh each time it is opened, with what was read before on screen meanwhile. The first time the service is reading already.
+    if (this.approvals.items() || this.approvals.error()) void this.approvals.load();
   }
 
   protected price(item: Approval): string {

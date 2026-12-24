@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.15
+version: 1.16
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -1039,7 +1039,8 @@ gestionnaire, un administrateur et un propriétaire.
    de livraison**.
 3. En tant que membre : **Demandes → Nouvelle demande**. Une lampe de bureau décrite
    en mots, prix 15 000. **Envoyer pour validation**.
-4. En tant que gestionnaire : **En attente de moi**, ouvrez-la, **Renvoyer** avec une
+4. En tant que gestionnaire : **Demandes et assistance → Mes approbations** (le
+   nombre montre ce qui attend), ouvrez-la, **Renvoyer** avec une
    note. Le membre : **Modifier et envoyer**. Le gestionnaire : **Approuver**.
 5. En tant que gestionnaire : une demande de 2 ordinateurs (du catalogue, 300 000
    chacun) et de 5 cartons d’eau. Il ne peut pas l’approuver : c’est la sienne, et à
@@ -1244,3 +1245,4 @@ scanning for equipment », « Giving equipment to people and getting it back ».
 | 1.14 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Groupes de formation : **Archiver maintenant**, 7 jours sur le tableau de bord. Approbation du propriétaire nécessaire |
 | 1.14 | 2026-12-24 | Zebron owner | Approuvé 1.2 à 1.14 ("approve") |
 | 1.15 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Module 17 : le menu en trois groupes. Approbation du propriétaire nécessaire |
+| 1.16 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Module des achats : Mes approbations. Approbation du propriétaire nécessaire |

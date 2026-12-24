@@ -22,8 +22,8 @@ export interface Approval {
 export const APPROVAL_LABELS: Record<ApprovalKind, string> = { purchase: 'Purchase request', service: 'Service request', change: 'Planned change', count: 'Stock count' };
 export const APPROVAL_ICONS: Record<ApprovalKind, string> = { purchase: 'shopping_cart', service: 'support_agent', change: 'event', count: 'fact_check' };
 
-/** Decisions that change what waits for someone. */
-export const DECISIONS: readonly string[] = ['decideRequest', 'decideChange', 'reviewCount', 'approveCount'];
+/** Actions of a manager that change what waits for them. */
+export const DECISIONS: readonly string[] = ['decideRequest', 'decideChange', 'submitCount', 'reviewCount', 'approveCount', 'cancelCount'];
 
 type Data = Record<string, unknown>;
 const text = (value: unknown): string => (typeof value === 'string' ? value : '');

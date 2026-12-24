@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.15
+version: 1.16
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -959,7 +959,8 @@ administrator and an owner.
 2. **Suppliers → New supplier**, twice. Fill in **Usual days to deliver**.
 3. As member: **Requests → New request**. A desk lamp in words, price 15,000.
    **Send for approval**.
-4. As manager: **Waiting for me**, open it, **Send back** with a note. As member:
+4. As manager: **Requests and support → My approvals** (the number shows what
+   waits), open it, **Send back** with a note. As member:
    **Change and send**. As manager: **Approve**.
 5. As manager: a request for 2 laptops (from the catalogue, 300,000 each) and 5
    cartons of water. The manager cannot approve it: it is their own, and above
@@ -1155,3 +1156,4 @@ scanning for equipment", "Giving equipment to people and getting it back".
 | 1.14 | 2026-12-23 | Zebron platform team (written with Claude) | Training groups: **Archive now**, 7 days on the dashboard. Owner approval needed |
 | 1.14 | 2026-12-24 | Zebron owner | Approved 1.2 to 1.14 ("approve") |
 | 1.15 | 2026-12-24 | Zebron platform team (written with Claude) | Module 17: the menu in three groups. Owner approval needed |
+| 1.16 | 2026-12-24 | Zebron platform team (written with Claude) | Purchasing module: My approvals. Owner approval needed |

@@ -216,7 +216,7 @@ export class InventoryService {
    * token, lowered by the organization's own access levels, as in firestore.rules.
    */
   readonly rank = signal(0);
-  /** Goes up after each decision, so My approvals reads again. */
+  /** Goes up after each decision (DECISIONS), so My approvals reads again. */
   readonly decided = signal(0);
   /** The same for retiring, disposing and losing equipment. */
   readonly moveRank = signal(0);

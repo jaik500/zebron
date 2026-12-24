@@ -3,7 +3,7 @@ id: ZEB-INV-UM-001
 title: "Zebron Équipements et inventaire : Manuel d'utilisation"
 application: Zebron Assets & Inventory
 type: User manual
-version: 1.1
+version: 1.2
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -61,13 +61,24 @@ dessous, et chaque groupe s'ouvre sur la dernière page que vous avez utilisée.
 | --- | --- |
 | **Équipements** | Équipements, Mes équipements, Retours, Objets trouvés, Valeur comptable |
 | **Stock et achats** (téléphone : **Stock**) | Stock, Comptages, Transferts, Catalogue, Fournisseurs, Bons de commande |
-| **Demandes et assistance** (téléphone : **Demandes**) | Demandes, Service d’aide, Rappels |
+| **Demandes et assistance** (téléphone : **Demandes**) | Demandes, Mes approbations, Service d’aide, Rappels |
 
 **Règles** est la roue dentée en haut à droite (administrateurs et
 propriétaires) ; sur un téléphone, elle est dans les trois points. Vous ne voyez
 que les pages permises à votre rôle. Les membres ont **Mes équipements** et
 **Demandes**, sans groupes. La barre et le menu restent en haut quand vous faites
 défiler la page ; sur un téléphone, la barre et les groupes.
+
+### Mes approbations (gestionnaires et au-dessus)
+
+**Demandes et assistance → Mes approbations** montre tout ce qui attend votre
+décision, le plus ancien d'abord : demandes d'achat, demandes de service,
+changements prévus et comptages terminés. Le nombre à côté du nom dit combien.
+Ouvrez une ligne pour la lire, puis décidez sur sa propre page.
+
+Une demande ou un changement prévu n'apparaît que chez les personnes autorisées
+par les règles d'approbation, jamais chez la personne qui l'a demandé. Un comptage
+terminé apparaît chez tous les gestionnaires.
 
 ### Si quelque chose est limité pour votre rôle
 
@@ -466,7 +477,7 @@ demande.
 
 ### Approuver (gestionnaires et au-dessus)
 
-**Demandes → En attente de moi** montre ce que vous pouvez décider.
+**Demandes et assistance → Mes approbations** montre ce que vous pouvez décider.
 
 | Bouton | Ce qui se passe |
 | --- | --- |
@@ -823,3 +834,4 @@ au support Zebron avec l'étiquette de l'élément et une capture d'écran :
 | 0.12 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Valeur comptable et objets trouvés : l’explication est derrière ⓘ sur téléphone. Approbation du propriétaire nécessaire |
 | 1.0 | 2026-12-24 | Zebron owner | Approuvé ("approve") : première version approuvée, même texte que la 0.12 |
 | 1.1 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | §2 : le menu en trois groupes, les règles derrière une roue dentée. Approbation du propriétaire nécessaire |
+| 1.2 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | §2 et demandes d'achat : Mes approbations. Approbation du propriétaire nécessaire |
