@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, computed, effect, inject, signal, untracked } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { HotToastService } from '@ngxpert/hot-toast';
 
+import { LocalDatePipe } from '../../../core/i18n/local-date.pipe';
 import { I18nService } from '../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import type { ItemAction } from '../dialogs/move-dialog.component';
@@ -41,7 +41,7 @@ const HISTORY_STEP = 10;
   selector: 'app-item-record',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, MatIconModule, MatMenuModule, RouterLink, TranslatePipe, DependencyMapComponent, ItemTicketsComponent, RelationshipsPanelComponent, SavedPicturesComponent],
+  imports: [LocalDatePipe, MatIconModule, MatMenuModule, RouterLink, TranslatePipe, DependencyMapComponent, ItemTicketsComponent, RelationshipsPanelComponent, SavedPicturesComponent],
   template: `
     <a [routerLink]="base()" class="inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline"><mat-icon class="!h-4 !w-4 !text-[16px]">arrow_back</mat-icon>{{ 'All items' | t }}</a>
 

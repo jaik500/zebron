@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, effect, inject, input, signal, untracked } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
 
+import { LocalDatePipe } from '../../core/i18n/local-date.pipe';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { Ci, ReturnList, STATUS_CLASSES, STATUS_LABELS } from './inventory-model';
 import { InventoryService } from './inventory.service';
@@ -16,7 +16,7 @@ import { InventoryService } from './inventory.service';
   selector: 'app-employee-equipment',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, MatIconModule, RouterLink, TranslatePipe],
+  imports: [LocalDatePipe, MatIconModule, RouterLink, TranslatePipe],
   template: `
     @if (items(); as list) {
       <section class="border-t border-slate-200 p-4 dark:border-slate-700" data-testid="employee-equipment">

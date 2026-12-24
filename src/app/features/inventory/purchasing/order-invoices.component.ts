@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, output, signal, untracked } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { HotToastService } from '@ngxpert/hot-toast';
 
+import { LocalDatePipe } from '../../../core/i18n/local-date.pipe';
 import { I18nService } from '../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { money, todayText } from '../inventory-model';
@@ -29,7 +29,7 @@ interface Entry {
   selector: 'app-order-invoices',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, FormsModule, MatIconModule, TranslatePipe],
+  imports: [LocalDatePipe, FormsModule, MatIconModule, TranslatePipe],
   template: `
     <h3 class="m-0 mt-5 text-sm font-semibold text-navy">{{ 'Supplier invoices' | t }}</h3>
     <ul class="m-0 mt-2 grid list-none grid-cols-1 gap-2 p-0" data-testid="invoices">

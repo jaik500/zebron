@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
 import { QueryDocumentSnapshot } from 'firebase/firestore';
 
+import { LocalDatePipe } from '../../../core/i18n/local-date.pipe';
 import { I18nService } from '../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { InventoryBar } from '../inventory-bar.service';
@@ -21,7 +21,7 @@ type View = 'mine' | 'todo' | 'all';
   selector: 'app-purchase-requests',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, FormsModule, MatIconModule, RouterLink, TranslatePipe],
+  imports: [LocalDatePipe, FormsModule, MatIconModule, RouterLink, TranslatePipe],
   template: `
     <div class="flex flex-wrap items-center gap-2">
       @if (inventory.isStaff()) {

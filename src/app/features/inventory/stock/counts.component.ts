@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { Router, RouterLink } from '@angular/router';
 import { QueryDocumentSnapshot } from 'firebase/firestore';
 
 import { firebaseAuth } from '../../../core/services/firebase-config';
+import { LocalDatePipe } from '../../../core/i18n/local-date.pipe';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { InventoryBar } from '../inventory-bar.service';
 import { FIELD_STYLES } from '../inventory-ui';
@@ -19,7 +19,7 @@ import { StockService } from './stock.service';
   selector: 'app-counts',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, FormsModule, MatIconModule, RouterLink, TranslatePipe],
+  imports: [LocalDatePipe, FormsModule, MatIconModule, RouterLink, TranslatePipe],
   template: `
     @if (error()) { <p class="card error mb-3 p-4" role="alert">{{ error() }}</p> }
     @if (adding()) {

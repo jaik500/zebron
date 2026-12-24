@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { HotToastService } from '@ngxpert/hot-toast';
 import { QueryDocumentSnapshot } from 'firebase/firestore';
 
+import { LocalDatePipe } from '../../../core/i18n/local-date.pipe';
 import { I18nService } from '../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { InventoryBar } from '../inventory-bar.service';
@@ -22,7 +22,7 @@ import { SupplierFields, SupplierFormComponent } from './supplier-form.component
   selector: 'app-supplier',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, FormsModule, MatIconModule, RouterLink, TranslatePipe, CatalogueFindComponent, SupplierFormComponent],
+  imports: [LocalDatePipe, FormsModule, MatIconModule, RouterLink, TranslatePipe, CatalogueFindComponent, SupplierFormComponent],
   template: `
     <a [routerLink]="[base(), 'suppliers']" class="inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline"><mat-icon class="!h-4 !w-4 !text-[16px]">arrow_back</mat-icon>{{ 'All suppliers' | t }}</a>
     @if (!inventory.isManager()) {

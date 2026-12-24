@@ -3,7 +3,7 @@ id: ZEB-INV-UM-001
 title: "Zebron Équipements et inventaire : Manuel d'utilisation"
 application: Zebron Assets & Inventory
 type: User manual
-version: 1.2
+version: 1.3
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -720,6 +720,8 @@ avoir ses propres délais ; ils comptent pour les demandes qui lui sont liées.
   avec les autres rappels (chapitre 14).
 - Les personnes qui demandent ne voient pas ces délais. Les jours fériés comptent comme
   des jours normaux.
+- Une fois la mesure désactivée, la liste des demandes en retard se vide. Réactivée, elle
+  mesure de nouveau les demandes encore ouvertes.
 
 ### Problèmes
 
@@ -841,3 +843,4 @@ au support Zebron avec l'étiquette de l'élément et une capture d'écran :
 | 1.0 | 2026-12-24 | Zebron owner | Approuvé ("approve") : première version approuvée, même texte que la 0.12 |
 | 1.1 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | §2 : le menu en trois groupes, les règles derrière une roue dentée. Approbation du propriétaire nécessaire |
 | 1.2 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | §2 et demandes d'achat : Mes approbations. Approbation du propriétaire nécessaire |
+| 1.3 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Service d’aide : désactiver les délais de réponse vide la liste des retards. Approbation du propriétaire nécessaire |

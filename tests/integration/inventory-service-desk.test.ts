@@ -118,6 +118,18 @@ describe("help desk", () => {
     expect(await read(`ticketTimes/${ticketId}`)).toMatchObject({ status: "escalated", nextDue: null });
   });
 
+  it("leaves nothing late when response times are switched off, and measures open tickets again when on", async () => {
+    await call("admin", "saveDesk", { desk: DESK });
+    const [solved, open] = [await report("member"), await report("member")];
+    for (const ticketId of [solved, open]) await tenant().collection("ticketTimes").doc(ticketId).update({ nextDue: Date.now() - HOUR });
+    await call("admin", "saveDesk", { desk: { ...DESK, on: false } });
+    expect((await tenant().collection("ticketTimes").where("nextDue", ">", 0).get()).size).toBe(0);
+    await change("manager", solved, { status: "resolved" });
+    await call("admin", "saveDesk", { desk: DESK });
+    expect((await read(`ticketTimes/${solved}`)).nextDue).toBeNull();
+    expect((await read(`ticketTimes/${open}`)).nextDue).toBeGreaterThan(Date.now());
+  });
+
   it("leaves tickets as they were where the application is off", async () => {
     await call("admin", "saveDesk", { desk: DESK });
     await getFirestore().doc(`organizations/${ORG}/applications/assets-inventory`).set({ status: "suspended" });

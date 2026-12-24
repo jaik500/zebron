@@ -1,8 +1,8 @@
-import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
 
+import { LocalDatePipe } from '../../../core/i18n/local-date.pipe';
 import { I18nService } from '../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { InventoryBar } from '../inventory-bar.service';
@@ -17,7 +17,7 @@ import { ApprovalsService } from './approvals.service';
   selector: 'app-inventory-approvals',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, MatIconModule, RouterLink, TranslatePipe],
+  imports: [LocalDatePipe, MatIconModule, RouterLink, TranslatePipe],
   template: `
     @if (approvals.error()) {
       <p class="card error m-0 p-4" role="alert">{{ approvals.error() }}</p>

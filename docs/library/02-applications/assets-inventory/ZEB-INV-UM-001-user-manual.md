@@ -3,7 +3,7 @@ id: ZEB-INV-UM-001
 title: "Zebron Assets & Inventory: User manual"
 application: Zebron Assets & Inventory
 type: User manual
-version: 1.2
+version: 1.3
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -658,6 +658,8 @@ or contract can have its own times; they count for tickets linked to it.
   hours, and when the ticket is passed on to Zebron Support.
 - **Help desk → Response times** shows what is **Late now** and the share answered and
   solved in time in the last 30 or 90 days.
+- Switched off, the list of late tickets empties. Switched on again, the tickets still
+  open are measured again.
 - Managers get one notification a day for everything late, together with the other
   reminders (chapter 14).
 - The people who ask do not see these times. Public holidays are counted as normal days.
@@ -775,3 +777,4 @@ help**.
 | 1.0 | 2026-12-24 | Zebron owner | Approved ("approve"): first approved version, same text as 0.12 |
 | 1.1 | 2026-12-24 | Zebron platform team (written with Claude) | §2: the menu in three groups, Rules behind a gear. Owner approval needed |
 | 1.2 | 2026-12-24 | Zebron platform team (written with Claude) | §2 and purchase requests: My approvals. Owner approval needed |
+| 1.3 | 2026-12-24 | Zebron platform team (written with Claude) | Help desk: switching response times off empties the list of late tickets. Owner approval needed |
