@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { communityLink, inTab, initials, listNotifications, timeAgo } from '../../src/app/features/notifications/notification-list';
+import { communityLink, inTab, initials, listNotifications, sourceOf, tabsFor, timeAgo } from '../../src/app/features/notifications/notification-list';
 
 const at = (iso: string) => ({ toDate: () => new Date(iso) }) as never;
 const community = (id: string, iso: string | null, read = false) =>
@@ -28,6 +28,30 @@ describe('listNotifications', () => {
 
   it('has no link for an update that only points to this page', () => {
     expect(listNotifications([], [learning('1', '2026-12-16T10:00:00Z', false, '/notifications')], () => '')[0].link).toBeNull();
+  });
+});
+
+describe('the application of each update', () => {
+  const update = (kind: string, id = 'x') => ({ id, kind, title: kind, body: '', link: '/a', read: false, createdAt: new Date('2026-12-16T10:00:00Z') }) as never;
+
+  it('tells learning, jobs, inventory, help desk, support and appointments apart', () => {
+    for (const kind of ['course_assigned', 'assignment_published', 'work_reviewed', 'project_reviewed', 'due_soon', 'overdue']) expect(sourceOf(update(kind))).toBe('learning');
+    expect(sourceOf(update('jobs'))).toBe('jobs');
+    expect(sourceOf(update('support'))).toBe('support');
+    expect(sourceOf(update('bookings'))).toBe('appointments');
+    expect(sourceOf(update('other'))).toBe('other');
+    expect(sourceOf(update('inventory', 'inventory_assigned_e1'))).toBe('inventory');
+    expect(sourceOf(update('inventory', 'inventory_request_r1_1_0'))).toBe('inventory');
+    expect(sourceOf(update('inventory', 'inventory_change_c1_1'))).toBe('helpdesk');
+    expect(sourceOf(update('inventory', 'inventory_service_r1_done'))).toBe('helpdesk');
+  });
+
+  it('shows filters only for applications with something, and the open one', () => {
+    const list = listNotifications([community('1', '2026-12-17T10:00:00Z')], [update('jobs'), update('inventory', 'inventory_change_c1_1')], () => '');
+    expect(tabsFor(list, 'all').map((tab) => tab.key)).toEqual(['all', 'rondconnect', 'jobs', 'helpdesk']);
+    expect(tabsFor(list, 'learning').map((tab) => tab.key)).toEqual(['all', 'rondconnect', 'learning', 'jobs', 'helpdesk']);
+    expect(tabsFor([], 'all').map((tab) => tab.key)).toEqual(['all']);
+    expect(list.filter((item) => inTab(item, 'learning'))).toHaveLength(0);
   });
 });
 

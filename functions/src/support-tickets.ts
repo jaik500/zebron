@@ -1251,7 +1251,7 @@ async function notify(to: string[], subject: string, text: string, replyTo: stri
 
   // Emails to the Zebron support inbox also go to administrators' phones.
   if (recipients.includes(SUPPORT_INBOX)) {
-    await pushToPlatformAdmins({ title: "Zebron Support", body: subject, url: "/admin/support", tag: `support-${subject.slice(0, 60)}` });
+    await pushToPlatformAdmins({ title: "Zebron Support", body: subject, url: "/admin/support", tag: `support-${subject.slice(0, 60)}`, listAs: "support" });
   }
 
   if (recipients.length === 0 || !apiKey) {

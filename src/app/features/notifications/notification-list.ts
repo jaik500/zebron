@@ -3,19 +3,48 @@ import type { LearnerNotification } from './learner-notification.service';
 
 /**
  * One list for the header bell and /notifications, made from the two kinds
- * Zebron keeps apart: RondConnect activity (communityNotifications) and
- * learning updates (users/{uid}/notifications). Pure functions
+ * Zebron keeps apart: RondConnect activity (communityNotifications) and the
+ * updates of every other application (users/{uid}/notifications). Each one
+ * says which application it comes from. Pure functions
  * (tests/unit/notification-list.test.ts).
  */
 
-export type NotificationSource = 'rondconnect' | 'learning';
+export type NotificationSource = 'rondconnect' | 'learning' | 'jobs' | 'inventory' | 'helpdesk' | 'support' | 'appointments' | 'other';
 export type NotificationTab = 'all' | NotificationSource;
 
-export const NOTIFICATION_TABS: readonly { key: NotificationTab; label: string }[] = [
-  { key: 'all', label: 'All' },
-  { key: 'rondconnect', label: 'RondConnect' },
-  { key: 'learning', label: 'Learning' },
+/** The applications, in the order of the filters. */
+export const NOTIFICATION_APPS: readonly { key: NotificationSource; label: string; icon: string }[] = [
+  { key: 'rondconnect', label: 'RondConnect', icon: 'forum' },
+  { key: 'learning', label: 'Learning', icon: 'school' },
+  { key: 'jobs', label: 'Jobs', icon: 'work' },
+  { key: 'inventory', label: 'Assets and inventory', icon: 'inventory_2' },
+  { key: 'helpdesk', label: 'Help desk', icon: 'support_agent' },
+  { key: 'support', label: 'Support requests', icon: 'contact_support' },
+  { key: 'appointments', label: 'Appointments', icon: 'event' },
+  { key: 'other', label: 'Zebron', icon: 'notifications' },
 ];
+
+/** The application an update comes from. The help desk is part of Assets & Inventory: its ids tell it apart. */
+export function sourceOf(item: Pick<LearnerNotification, 'id' | 'kind'>): NotificationSource {
+  switch (item.kind) {
+    case 'inventory':
+      return /^inventory_(change|service)_/.test(item.id) ? 'helpdesk' : 'inventory';
+    case 'jobs':
+    case 'support':
+    case 'other':
+      return item.kind;
+    case 'bookings':
+      return 'appointments';
+    default:
+      return 'learning';
+  }
+}
+
+/** The filters to show: All, then each application that has something, and the open one. */
+export function tabsFor(items: readonly ListedNotification[], open: NotificationTab): { key: NotificationTab; label: string }[] {
+  const present = new Set<NotificationTab>([open, ...items.map((item) => item.source)]);
+  return [{ key: 'all', label: 'All' }, ...NOTIFICATION_APPS.filter((app) => present.has(app.key))];
+}
 
 export interface ListedNotification {
   /** Unique across both kinds. */
@@ -58,8 +87,8 @@ export function communityLink(item: Pick<CommunityNotification, 'route' | 'postI
 /** Both kinds together, newest first. */
 export function listNotifications(
   community: readonly CommunityNotification[],
-  learning: readonly LearnerNotification[],
-  learningIcon: (item: LearnerNotification) => string,
+  updates: readonly LearnerNotification[],
+  updateIcon: (item: LearnerNotification) => string,
 ): ListedNotification[] {
   const listed: ListedNotification[] = [
     ...community.map((item) => ({
@@ -75,16 +104,16 @@ export function listNotifications(
       actorName: item.actorDisplayName ?? '',
       actorPhotoUrl: item.actorPhotoUrl ?? '',
     })),
-    ...learning.map((item) => ({
-      key: `learning:${item.id}`,
+    ...updates.map((item) => ({
+      key: `${sourceOf(item)}:${item.id}`,
       id: item.id,
-      source: 'learning' as const,
+      source: sourceOf(item),
       title: item.title,
       body: item.body,
       link: item.link === '/notifications' ? null : item.link,
       read: item.read,
       createdAt: item.createdAt,
-      icon: learningIcon(item),
+      icon: updateIcon(item),
       actorName: '',
       actorPhotoUrl: '',
     })),

@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.72
+version: 1.73
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -638,10 +638,13 @@ Zebron n’est pas le prestataire : contactez-le directement pour son service.
 ## 12. Notifications et application Zebron
 
 - **Notifications** : la **cloche** de la barre du haut, sur chaque page, compte
-  les nouveautés. Elle ouvre une seule liste avec les onglets **Tous**,
-  **RondConnect** (commentaires, réponses, j’aime, abonnements, relations) et
-  **Apprentissage** (cours, devoirs, échéances). **Tout marquer comme lu**
-  vide l’onglet ouvert ; sur téléphone, c’est dans **⋮**.
+  les nouveautés. Elle ouvre une seule liste où chaque notification indique son
+  application : **RondConnect** (commentaires, réponses, j’aime, abonnements,
+  relations), **Apprentissage** (cours, devoirs, échéances), **Emplois**,
+  **Équipements et inventaire**, **Service d’aide**, **Demandes d’assistance**
+  et **Rendez-vous**. Les filtres montrent **Tous** et seulement les
+  applications dont vous avez des notifications. **Tout marquer comme lu**
+  marque ce que montre le filtre ouvert ; sur téléphone, c’est dans **⋮**.
 - **Réglages des notifications** (la roue dentée de cette page ; sur téléphone
   **⋮ → Réglages des notifications**) : activez les notifications
   sur chaque appareil (**Turn on**), envoyez un test (**Send a test**), et
@@ -802,3 +805,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.71 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §7 : demander un achat à votre organisation (staging seulement). Approbation du propriétaire nécessaire |
 | 1.72 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Ce que ZEB-PLT-RN-100 a publié n'est plus marqué « en cours d'essai ». Approbation du propriétaire nécessaire |
 | 1.72 | 2026-12-24 | Zebron owner | Approuvé 1.61 à 1.72 ("Approve both") |
+| 1.73 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | §12 : chaque notification indique son application ; emplois, demandes d’assistance et rendez-vous sont dans la liste. Approbation du propriétaire nécessaire |

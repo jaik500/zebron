@@ -10,13 +10,13 @@ import { NotificationService } from '../../core/services/notification.service';
 
 import { LearnerNotificationService } from './learner-notification.service';
 import { NotificationCenterService } from './notification-center.service';
-import { ListedNotification, NOTIFICATION_TABS, NotificationTab, inTab, initials, timeAgo } from './notification-list';
+import { ListedNotification, NOTIFICATION_APPS, NotificationSource, NotificationTab, inTab, initials, tabsFor, timeAgo } from './notification-list';
 import { NotificationSettingsComponent } from './notification-settings.component';
 
 /**
  * /notifications: everything new for the signed-in person, opened from the
- * header bell. Tabs: All, RondConnect, Learning (?tab=). The settings (phone
- * notifications, the summary email) open from the gear, or ⋮ on phones.
+ * header bell. Filters: All, then each application that has something
+ * (?tab=). The settings (phone notifications, the summary email) open from the gear, or ⋮ on phones.
  */
 @Component({
   selector: 'app-notifications',
@@ -84,13 +84,13 @@ import { NotificationSettingsComponent } from './notification-settings.component
         }
 
         <!-- Tabs -->
-        <div role="group" [attr.aria-label]="'Show' | t" class="mt-4 flex gap-1 rounded-full bg-brand-soft p-1 text-sm font-semibold max-sm:mt-2">
-          @for (item of tabs; track item.key) {
+        <div role="group" [attr.aria-label]="'Show' | t" class="mt-4 flex gap-1 overflow-x-auto rounded-full bg-brand-soft p-1 text-sm font-semibold max-sm:mt-2">
+          @for (item of tabs(); track item.key) {
             @let count = center.unreadIn(item.key);
             <button type="button" [attr.aria-pressed]="tab() === item.key" [attr.data-testid]="'notifications-tab-' + item.key" (click)="chooseTab(item.key)"
-              class="flex min-w-0 flex-auto items-center justify-center gap-1.5 rounded-full px-2 py-1.5 transition sm:flex-1"
+              class="flex flex-auto shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 transition"
               [class]="tab() === item.key ? 'bg-white text-navy shadow-sm' : 'text-slate-600 hover:text-navy'">
-              <span class="truncate">{{ item.label | t }}</span>
+              <span>{{ item.label | t }}</span>
               @if (count) {
                 <span class="rounded-full bg-red-600 px-1.5 text-[11px] font-bold leading-[18px] text-white" [attr.aria-label]="'{n} new' | t: { n: count }">{{ count > 99 ? '99+' : count }}</span>
               }
@@ -98,7 +98,7 @@ import { NotificationSettingsComponent } from './notification-settings.component
           }
         </div>
 
-        @if (center.failed() && tab() !== 'learning') {
+        @if (center.failed() && (tab() === 'all' || tab() === 'rondconnect')) {
           <p class="mt-3 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-700" role="alert">
             {{ 'RondConnect notifications could not be loaded. Reload the page to try again.' | t }}
           </p>
@@ -122,7 +122,7 @@ import { NotificationSettingsComponent } from './notification-settings.component
               <li class="flex items-start" [class.bg-brand-soft]="!item.read">
                 <ng-template #row>
                   <span class="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-brand-soft text-sm font-semibold text-brand" aria-hidden="true">
-                    @if (item.source === 'learning') {
+                    @if (item.source !== 'rondconnect') {
                       <mat-icon class="!h-5 !w-5 !text-[20px]">{{ item.icon }}</mat-icon>
                     } @else if (item.actorPhotoUrl) {
                       <img loading="lazy" decoding="async" [src]="item.actorPhotoUrl" alt="" class="h-full w-full object-cover" />
@@ -141,9 +141,11 @@ import { NotificationSettingsComponent } from './notification-settings.component
                       <span class="block break-words text-sm text-ink-soft">{{ item.body }}</span>
                     }
                     <span class="mt-0.5 flex items-center gap-1.5 text-xs text-ink-faint">
-                      <mat-icon class="!h-4 !w-4 !text-[16px]" aria-hidden="true">{{ item.source === 'learning' ? 'school' : item.icon }}</mat-icon>
+                      <mat-icon class="!h-4 !w-4 !text-[16px]" aria-hidden="true">{{ apps[item.source].icon }}</mat-icon>
+                      <span data-testid="notification-app">{{ apps[item.source].label | t }}</span>
                       @if (item.createdAt; as date) {
                         @let ago = timeAgo(date);
+                        <span aria-hidden="true">·</span>
                         {{ ago ? (ago.text | t: { n: ago.n }) : (date | date: 'MMM d, y') }}
                       }
                     </span>
@@ -163,7 +165,7 @@ import { NotificationSettingsComponent } from './notification-settings.component
                     <ng-container [ngTemplateOutlet]="row" />
                   </button>
                 }
-                @if (item.source === 'learning') {
+                @if (item.source !== 'rondconnect') {
                   <button type="button" (click)="remove(item)" [attr.aria-label]="'Remove' | t" [title]="'Remove' | t"
                     class="mr-1 mt-2 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-700">
                     <mat-icon class="!h-[18px] !w-[18px] !text-[18px]" aria-hidden="true">close</mat-icon>
@@ -184,10 +186,11 @@ export class NotificationsComponent implements OnInit {
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
 
-  protected readonly tabs = NOTIFICATION_TABS;
+  protected readonly apps = Object.fromEntries(NOTIFICATION_APPS.map((app) => [app.key, app])) as Record<NotificationSource, (typeof NOTIFICATION_APPS)[number]>;
   protected readonly tab = signal<NotificationTab>(
-    NOTIFICATION_TABS.find((item) => item.key === this.route.snapshot.queryParamMap.get('tab'))?.key ?? 'all',
+    NOTIFICATION_APPS.find((item) => item.key === this.route.snapshot.queryParamMap.get('tab'))?.key ?? 'all',
   );
+  protected readonly tabs = computed(() => tabsFor(this.center.items(), this.tab()));
   protected readonly shown = computed(() => this.center.items().filter((item) => inTab(item, this.tab())));
   protected readonly unread = computed(() => this.center.unreadIn(this.tab()));
   protected readonly emptyHint = computed(() => {
@@ -196,8 +199,10 @@ export class NotificationsComponent implements OnInit {
         return 'You will see comments, replies, follows and connections here.';
       case 'learning':
         return 'You will see new courses, assignments, feedback and due dates here.';
+      case 'all':
+        return 'You will see what is new in your Zebron applications here.';
       default:
-        return 'You will see RondConnect activity and learning updates here.';
+        return 'You will see what is new in this application here.';
     }
   });
 

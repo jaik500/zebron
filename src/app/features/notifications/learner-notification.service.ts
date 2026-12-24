@@ -23,9 +23,10 @@ import { AuthService } from '../../core/services/auth.service';
 import { firestore } from '../../core/services/firebase-config';
 
 /**
- * The signed-in person's learning updates (users/{uid}/notifications),
- * written by Cloud Functions (functions/src/learner-notifications.ts):
- * courses assigned, assignments published, work reviewed, due dates.
+ * The signed-in person's updates from every application but RondConnect
+ * (users/{uid}/notifications), written by Cloud Functions: learning
+ * (learner-notifications.ts), Assets & Inventory and its help desk
+ * (inventory-notify.ts), jobs, support and appointments (push-notifications.ts).
  * One live listener while signed in feeds the header bell and the
  * /notifications page.
  */
@@ -37,7 +38,11 @@ export type LearnerNotificationKind =
   | 'project_reviewed'
   | 'due_soon'
   | 'overdue'
-  | 'inventory';
+  | 'inventory'
+  | 'jobs'
+  | 'support'
+  | 'bookings'
+  | 'other';
 
 export interface LearnerNotification {
   id: string;
@@ -58,6 +63,10 @@ export const NOTIFICATION_KINDS: Record<LearnerNotificationKind, { icon: string;
   overdue: { icon: 'warning', classes: 'bg-rose-50 text-rose-700' },
   // Assets & Inventory: equipment given to the person, or to take back.
   inventory: { icon: 'inventory_2', classes: 'bg-teal-50 text-brand' },
+  jobs: { icon: 'work', classes: 'bg-sky-50 text-sky-700' },
+  support: { icon: 'contact_support', classes: 'bg-violet-50 text-violet-700' },
+  bookings: { icon: 'event', classes: 'bg-amber-50 text-amber-700' },
+  other: { icon: 'notifications', classes: 'bg-slate-100 text-slate-700' },
 };
 
 /** Newest updates kept in the list; older ones are still in Firestore. */
@@ -68,7 +77,7 @@ function toNotification(id: string, data: Record<string, unknown>): LearnerNotif
   const link = typeof data['link'] === 'string' ? data['link'] : '';
   return {
     id,
-    kind: kind in NOTIFICATION_KINDS ? kind : 'course_assigned',
+    kind: kind in NOTIFICATION_KINDS ? kind : 'other',
     title: typeof data['title'] === 'string' ? data['title'] : '',
     body: typeof data['body'] === 'string' ? data['body'] : '',
     // In-app paths only.
@@ -119,9 +128,10 @@ export class LearnerNotificationService {
     await updateDoc(doc(firestore, 'users', uid, 'notifications', item.id), { read: true });
   }
 
-  async markAllRead(): Promise<void> {
+  /** Marks these read; without ids, all of them. */
+  async markAllRead(ids?: ReadonlySet<string>): Promise<void> {
     const uid = this.uid();
-    const unread = this.items().filter((item) => !item.read);
+    const unread = this.items().filter((item) => !item.read && (!ids || ids.has(item.id)));
     if (!uid || !unread.length) return;
     const batch = writeBatch(firestore);
     unread.forEach((item) => batch.update(doc(firestore, 'users', uid, 'notifications', item.id), { read: true }));

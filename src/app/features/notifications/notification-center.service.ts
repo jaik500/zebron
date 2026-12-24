@@ -10,7 +10,7 @@ import { ListedNotification, NotificationTab, inTab, listNotifications } from '.
 /**
  * Every notification of the signed-in person, live: the header bell and the
  * /notifications page. Two listeners while signed in: RondConnect activity
- * (here) and learning updates (LearnerNotificationService).
+ * (here) and the other applications' updates (LearnerNotificationService).
  */
 @Injectable({ providedIn: 'root' })
 export class NotificationCenterService {
@@ -23,7 +23,7 @@ export class NotificationCenterService {
   private readonly communityItems = signal<CommunityNotification[]>([]);
   private readonly communityLoaded = signal(false);
 
-  /** RondConnect's part could not be loaded (learning updates may still show). */
+  /** RondConnect's part could not be loaded (the other applications may still show). */
   readonly failed = signal(false);
   readonly loaded = computed(() => this.communityLoaded() && this.learning.loaded());
   readonly items = computed(() =>
@@ -75,14 +75,14 @@ export class NotificationCenterService {
     const uid = this.uid();
     if (!uid) return;
     await Promise.all([
-      tab === 'learning' ? null : this.community.markAllAsRead(uid),
-      tab === 'rondconnect' ? null : this.learning.markAllRead(),
+      tab === 'all' || tab === 'rondconnect' ? this.community.markAllAsRead(uid) : null,
+      tab === 'rondconnect' ? null : this.learning.markAllRead(tab === 'all' ? undefined : new Set(this.items().filter((item) => inTab(item, tab)).map((item) => item.id))),
     ]);
   }
 
-  /** Learning updates only: RondConnect's are deleted after 180 days. */
+  /** Every application but RondConnect, whose notifications are deleted after 180 days. */
   async remove(item: ListedNotification): Promise<void> {
     const update = this.learning.items().find((entry) => entry.id === item.id);
-    if (item.source === 'learning' && update) await this.learning.remove(update);
+    if (item.source !== 'rondconnect' && update) await this.learning.remove(update);
   }
 }

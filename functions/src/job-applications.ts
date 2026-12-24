@@ -144,9 +144,10 @@ export const submitJobApplication = onCall(
         body: `${title}: ${input.name}`,
         url: `/companies/${encodeURIComponent(application.organizationId)}/jobs/applications?job=${encodeURIComponent(input.jobId)}`,
         tag: `application-${input.jobId}`,
+        listId: `application-${applicationRef.id}`,
       }).catch((error) => logger.warn("Organization notification failed.", { error }));
     } else {
-      await pushToPlatformAdmins({ title: "New job application", body: `${title}: ${input.name}`, url: `/admin/jobs/applications?job=${encodeURIComponent(input.jobId)}`, tag: `application-${input.jobId}` });
+      await pushToPlatformAdmins({ title: "New job application", body: `${title}: ${input.name}`, url: `/admin/jobs/applications?job=${encodeURIComponent(input.jobId)}`, tag: `application-${input.jobId}`, listAs: "jobs", listId: `application-${applicationRef.id}` });
     }
 
     logger.info("Job application received.", { jobId: input.jobId, uid });

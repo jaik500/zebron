@@ -9,6 +9,8 @@ import { logger } from "firebase-functions";
 import { onDocumentCreated } from "firebase-functions/v2/firestore";
 import { HttpsError, onCall } from "firebase-functions/v2/https";
 
+import { ListedKind, listedUpdate } from "./notification-list-core";
+
 /**
  * Phone notifications (web push through Firebase Cloud Messaging: free).
  *
@@ -21,6 +23,9 @@ import { HttpsError, onCall } from "firebase-functions/v2/https";
  * The app's Angular service worker (ngsw-worker.js) shows the notification:
  * it reads `notification` from the push payload and opens
  * notification.data.onActionClick.default.url when it is tapped.
+ *
+ * Jobs, support and bookings are also kept in the list under the bell
+ * (users/{uid}/notifications), whether or not the person wants them on the phone.
  *
  * Categories (each person turns them on or off on /notifications):
  *   messages   a new chat message
@@ -59,6 +64,10 @@ export interface PushMessage {
   url: string;
   /** Same tag: a newer notification replaces the older one (one per chat, per ticket). */
   tag?: string;
+  /** The application in the list under the bell, when the category does not say it (administrators). */
+  listAs?: ListedKind;
+  /** Its own line in that list; without it, one line per tag, the newest. */
+  listId?: string;
 }
 
 const clean = (value: unknown, max = 200): string => (typeof value === "string" ? value.trim().slice(0, max) : "");
@@ -93,6 +102,21 @@ export async function whatsappNumberOf(uid: string): Promise<string> {
   return (await preferencesOf(uid)).whatsappNumber;
 }
 
+/** Keeps the update in each person's list under the bell. Never throws. */
+async function keepInList(people: string[], message: PushMessage): Promise<void> {
+  const update = listedUpdate(message);
+  if (!update || !people.length) return;
+  try {
+    const now = FieldValue.serverTimestamp();
+    const batch = db().batch();
+    // emailedAt is set, so the learners' summary email leaves it out.
+    for (const uid of people) batch.set(db().doc(`users/${uid}/notifications/${update.id}`), { ...update.fields, read: false, emailedAt: now, createdAt: now });
+    await batch.commit();
+  } catch (error) {
+    logger.warn("Updates not kept in the list.", { error, category: message.category });
+  }
+}
+
 /**
  * Sends a notification to each person's phones and computers, if they turned
  * phone notifications on and didn't turn this category off. Never throws:
@@ -101,6 +125,7 @@ export async function whatsappNumberOf(uid: string): Promise<string> {
 export async function sendPush(uids: Iterable<string>, message: PushMessage, options: { ignorePreferences?: boolean } = {}): Promise<{ sent: number; failed: number }> {
   const result = { sent: 0, failed: 0 };
   const people = [...new Set([...uids].filter(safeId))].slice(0, 200);
+  await keepInList(people, message);
   try {
     for (const uid of people) {
       if (!options.ignorePreferences && !(await preferencesOf(uid)).push[message.category]) continue;

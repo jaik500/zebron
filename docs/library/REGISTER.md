@@ -32,7 +32,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-SOP-001 | Software Release and Deployment SOP | 1.2 | Approved | Internal | en | 2027-06-05 | `01-platform/ZEB-PLT-SOP-001-release-and-deployment.md` |
 | ZEB-PLT-UM-001 | Organization owner and administrator manual | 1.25 | Approved | Public | en, fr | 2027-06-06 | `01-platform/ZEB-PLT-UM-001-organization-admin-manual.md`, `.fr.md` |
 | ZEB-PLT-UM-002 | Platform administrator manual | 1.35 | Approved (1.16 to 1.35 awaiting approval) | Internal | en | 2027-06-06 | `01-platform/ZEB-PLT-UM-002-platform-admin-manual.md` |
-| ZEB-PLT-UM-003 | Member guide | 1.72 | Approved | Public | en, fr | 2027-06-06 | `01-platform/ZEB-PLT-UM-003-member-guide.md`, `.fr.md` |
+| ZEB-PLT-UM-003 | Member guide | 1.73 | Approved (1.73 awaiting approval) | Public | en, fr | 2027-06-06 | `01-platform/ZEB-PLT-UM-003-member-guide.md`, `.fr.md` |
 | ZEB-PLT-TM-001 | Training: Configure your organization from start to finish | 0.2 | Draft (awaiting owner approval) | Public | en, fr | 2027-06-23 | `01-platform/ZEB-PLT-TM-001-configure-your-organization.md`, `.fr.md` |
 | ZEB-PLT-STR-001 | Cameroon business software platform: strategy and roadmap | — | Existing, not yet in the standard format | Internal | en | — | `docs/CAMEROON-PLATFORM-PLAN.md` |
 | ZEB-PLT-ENV-001 | Environments (development, staging, production) | — | Existing, not yet in the standard format | Internal | en | — | `docs/ENVIRONMENTS.md` |
@@ -154,6 +154,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-104 | 2026-12-23: private course Building Zebron, corrected articles | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-104-2026-12-23.md` |
 | ZEB-PLT-RN-105 | 2026-12-23: clearer planned changes, Learn more on the Administration cards | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-105-2026-12-23.md` |
 | ZEB-PLT-RN-106 | 2026-12-23: ended training groups, Archive now, Book value on phones | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-106-2026-12-23.md` |
+| ZEB-PLT-RN-107 | 2026-12-24: notifications show their application | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-107-2026-12-24.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).

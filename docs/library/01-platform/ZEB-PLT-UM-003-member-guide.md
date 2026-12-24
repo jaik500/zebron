@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.72
+version: 1.73
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -559,10 +559,13 @@ their service.
 ## 12. Notifications and the Zebron app
 
 - **Notifications**: the **bell** in the top bar, on every page, counts what
-  is new. It opens one list with the tabs **All**, **RondConnect** (comments,
-  replies, likes, follows, connections) and **Learning** (courses,
-  assignments, due dates). **Mark all as read** clears the open tab; on
-  phones it is in **⋮**.
+  is new. It opens one list where each notification shows its application:
+  **RondConnect** (comments, replies, likes, follows, connections),
+  **Learning** (courses, assignments, due dates), **Jobs**, **Assets and
+  inventory**, **Help desk**, **Support requests** and **Appointments**. The
+  filters show **All** and only the applications you have something from.
+  **Mark all as read** marks what the open filter shows; on phones it is in
+  **⋮**.
 - **Notification settings** (the gear on that page; on phones **⋮ →
   Notification settings**): **Turn on** phone
   notifications on each device, **Send a test**, and choose what you get
@@ -724,3 +727,4 @@ ticket at `/support`.
 | 1.71 | 2026-12-23 | Zebron platform team (written with Claude) | §7: ask your organization to buy something (staging only). Owner approval needed |
 | 1.72 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-100 released is no longer marked as being tested. Owner approval needed |
 | 1.72 | 2026-12-24 | Zebron owner | Approved 1.61 to 1.72 ("Approve both") |
+| 1.73 | 2026-12-24 | Zebron platform team (written with Claude) | §12: each notification shows its application; jobs, support requests and appointments are in the list. Owner approval needed |
