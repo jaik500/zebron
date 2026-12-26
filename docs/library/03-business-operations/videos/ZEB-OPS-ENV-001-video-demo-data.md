@@ -75,6 +75,9 @@ File ready to import at the till (**⋮ → Products → Import CSV**):
 | Baguette (quick key) | 150 | 80 | 20 |
 | Tomates, per kg (quick key) | 800 | 30 | 5 |
 
+The stock above is what the file imports. On 26 December 2026 an invented delivery added 10 of each product except
+the oil (rice 50, soft drink 58, sugar 50, milk 30, water 106, soap 34, spaghetti 90, baguette 90, tomatoes 40 kg).
+
 Only the oil is close to its minimum, so only the oil becomes low.
 
 ### Then, in Assets and inventory
@@ -102,10 +105,15 @@ sugar 700; milk 2,000; water 280; soap 1,400; spaghetti 340; baguette 120; tomat
 
 **The usual cost does not make the stock value.** Zebron uses it to prepare purchase requests. The stock value
 uses the average cost at the location, which is set when a delivery is recorded with **Cost of one**. The
-products came in through the till's import, without a cost, so the value is 0 FCFA. After the oil's delivery
-it counts only the oil (31 × 1,250 = 38,750 FCFA). For a complete value, record one delivery of the other
-nine products with their cost (**Stock → Receive stock**) before filming scene 13 of video 2, or frame the
-picture without the stock value. A delivery adds to the quantities and can never be deleted.
+products came in through the till's import, without a cost. So one delivery, "Livraison de démonstration", was
+recorded on 26 December 2026 with the costs above (**Stock → Receive stock**). It can never be deleted.
+
+| Moment | Value of the stock |
+| --- | --- |
+| Now, without the oil (it has no delivery yet) | 419,180 FCFA (read on the page) |
+| After the sale and the oil's delivery of video 2 | 453,630 FCFA (worked out, not seen yet) |
+
+Until the oil's delivery, the **Stock** page also says that 1 item has no cost yet.
 
 Store details for the receipt: address "Akwa, Douala (démonstration)", telephone and tax
 numbers clearly invented, for example `+237 600 000 104` and `M000000000004X`.
@@ -166,4 +174,4 @@ useful for training.
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-25 | Zebron platform team (written with Claude) | First draft |
-| 0.1 | 2026-12-26 | Zebron platform team (written with Claude) | The shop is filled on staging, with a usual cost for every product; the stock value needs a delivery with a cost |
+| 0.1 | 2026-12-26 | Zebron platform team (written with Claude) | The shop is filled on staging, with a usual cost for every product; one invented delivery gives the stock a value |

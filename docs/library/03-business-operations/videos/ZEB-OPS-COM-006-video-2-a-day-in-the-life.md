@@ -110,7 +110,7 @@ If a figure on the screen is different, change the narration, not the picture.
 - Scenes 4 to 14 are filmed twice, once with English pages and once with French pages.
 - In scene 13, the French pages still show some English words (**Dashboards**). Open the dashboard before recording and frame the figures.
 - The dashboard figures are made each morning. Film scene 13 the morning after the delivery, or do not show a figure that contradicts scene 12.
-- The stock value of scene 13 counts only products received with a cost; after scene 12 that is only the oil. Record a delivery of the other products with their cost first, or frame the picture without that figure (ZEB-OPS-ENV-001, section 3).
+- The stock value of scene 13 should be 453,630 FCFA the morning after the delivery (ZEB-OPS-ENV-001, section 3). In scene 7, frame the oil's own page: until the delivery, the **Stock** page says that 1 item has no cost yet.
 - Record the till at 1920 pixels wide: on a narrow window (1200 pixels or less) the price of each product is hidden.
 - Hide the **Ask for help** button with its **×** before recording.
 - Scene 7: wait until the till shows **Online · synced** before opening the stock.
