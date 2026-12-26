@@ -3,7 +3,7 @@ id: ZEB-POS-UM-001
 title: "Zebron POS: Cashier and manager manual"
 application: Zebron POS
 type: User manual
-version: 1.12
+version: 1.13
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -377,6 +377,8 @@ here.
 Open **⋮ → Mobile money**, choose the **Day**, and compare each payment with
 your MTN MoMo or Orange Money statement. Mark each one **Verified** or
 **Disputed**. Follow up any disputed payment with the cashier and the operator.
+**Refresh**, in the green header, reads the payments again. On a phone each payment
+is a small block with its amount, reference and status.
 
 ![Two mobile money payments still to check](/images/guide/pos/mobile-money-check.en.png)
 
@@ -389,9 +391,8 @@ header. In the row below it, choose the day, filter by till or cashier, or tick
 **Only cancels, removals and reprints**. Sales made offline appear once the
 till has sent them.
 
-The day and the hours are the shop's, also when you look from another country.
-**Mobile money** and **Close the day** use the time of the device: do those at
-the shop.
+The day and the hours are the shop's, also when you look from another country. It
+is the same in **Mobile money** and **Close the day**.
 
 ![The journal: the choices and the figures of the day](/images/guide/pos/journal-day.en.png)
 
@@ -549,3 +550,4 @@ The product has no English name yet. A manager adds it on the product.
 | 1.11 | 2026-12-26 | Zebron owner | Approved 1.11 ("i approve") |
 | 1.11 | 2026-12-26 | Zebron owner | Approved 1.6 to 1.10 ("Approve them all") |
 | 1.12 | 2026-12-26 | Zebron platform team (written with Claude) | §13: the journal shows the shop's day and hours, wherever the manager is. Owner approval needed |
+| 1.13 | 2026-12-26 | Zebron platform team (written with Claude) | §12 to 14: mobile money and the day close use the shop's day and hours; the green header on Products, Find an item, Mobile money and Close the day; new pictures. Owner approval needed |

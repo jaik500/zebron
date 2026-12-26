@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Zebron staff training: Technical support track"
 application: Business operations
 type: Training workbook
-version: 1.17
+version: 1.18
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -321,7 +321,7 @@ with Zebron POS alone):
 | **Performance** differs from the Z report | Choose the same day and the same till. Sales that arrived after the close are the difference: the list says so. Anything else: escalate with the store, the day and both totals |
 | **Performance** shows "no comparison" | Intended: no figures for all of those dates |
 | **Performance** lacks the last sales | It stops at the last full hour. Later sales: the **Journal**. Is a till offline? Bring it online |
-| The **Journal** shows other hours than my phone | Intended: they are the shop's. The page says so at the bottom. **Mobile money** and **Close the day** use the device's time |
+| The **Journal**, **Mobile money** or **Close the day** shows other hours than my phone | Intended: they are the shop's. The page says so at the bottom. Receipts show the time of the device that prints them |
 | A picture does not show on a till | Is that till online? It downloads pictures a few seconds after it opens and tries again after some minutes. If no till shows it, open the product: was a picture added? Selling never needs it |
 | The picture is refused (ZINV-STK-016) | Another JPEG, PNG or WebP picture. A photo taken with the phone's own camera works |
 | Where do I change the picture or the names? (ZINV-STK-017) | Linked to the catalogue: **Assets and inventory → Stock**. Not linked: the till, **Products** |
@@ -892,3 +892,4 @@ number of sales, exact message, and "nothing was cleared".
 | 1.16 | 2026-12-26 | Zebron platform team (written with Claude) | The hours of the till's journal. Owner approval needed |
 | 1.17 | 2026-12-26 | Zebron platform team (written with Claude) | PowerPoint files in My documents. Owner approval needed |
 | 1.17 | 2026-12-26 | Zebron owner | Approved 1.16 to 1.17 ("Approve both") |
+| 1.18 | 2026-12-26 | Zebron platform team (written with Claude) | The shop's hours in Mobile money and Close the day too. Owner approval needed |
