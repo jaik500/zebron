@@ -425,14 +425,14 @@ interface FormatTool {
   `,
   styles: [
     `
-      :host ::ng-deep .blog-preview h2 { font-size: 1.3rem; font-weight: 700; margin: 1.5rem 0 0.5rem; color: #032d42; }
+      :host ::ng-deep .blog-preview h2 { font-size: 1.3rem; font-weight: 700; margin: 1.5rem 0 0.5rem; color: var(--text-color-navy, #032d42); }
       :host ::ng-deep .blog-preview h3 { font-size: 1.1rem; font-weight: 700; margin: 1.2rem 0 0.4rem; }
       :host ::ng-deep .blog-preview p { margin: 0 0 0.9rem; }
       :host ::ng-deep .blog-preview ul { list-style: disc; margin: 0 0 1rem 1.4rem; }
       :host ::ng-deep .blog-preview ol { list-style: decimal; margin: 0 0 1rem 1.4rem; }
-      :host ::ng-deep .blog-preview a { color: #007979; text-decoration: underline; }
-      :host ::ng-deep .blog-preview blockquote { border-left: 4px solid #007979; background: #f0fdfa; padding: 0.5rem 1rem; margin: 1rem 0; }
-      :host ::ng-deep .blog-preview code { background: #f1f5f9; border-radius: 4px; padding: 0.1rem 0.3rem; }
+      :host ::ng-deep .blog-preview a { color: var(--text-color-brand, #007979); text-decoration: underline; }
+      :host ::ng-deep .blog-preview blockquote { border-left: 4px solid var(--border-color-brand, #007979); background: var(--background-color-teal-50, #f0fdfa); padding: 0.5rem 1rem; margin: 1rem 0; }
+      :host ::ng-deep .blog-preview code { background: var(--background-color-slate-100, #f1f5f9); border-radius: 4px; padding: 0.1rem 0.3rem; }
       :host ::ng-deep .blog-preview img, :host ::ng-deep .blog-preview video { max-width: 100%; border-radius: 10px; }
       :host ::ng-deep .blog-preview pre { background: #0f172a; color: #f8fafc; border-radius: 8px; padding: 1rem; overflow-x: auto; }
     `,

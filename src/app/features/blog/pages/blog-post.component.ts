@@ -50,19 +50,19 @@ import { ContinueOnZebronComponent } from '../components/continue-on-zebron.comp
   imports: [NgClass, RouterLink, FormsModule, MatIconModule, TranslatePipe, ContinueOnZebronComponent, ShareMenuComponent],
   styles: [
     `
-      :host ::ng-deep .blog-prose h2 { font-size: 1.4rem; font-weight: 700; margin: 2rem 0 0.6rem; color: #032d42; scroll-margin-top: 8rem; }
-      :host ::ng-deep .blog-prose h3 { font-size: 1.15rem; font-weight: 700; margin: 1.5rem 0 0.5rem; color: #032d42; }
+      :host ::ng-deep .blog-prose h2 { font-size: 1.4rem; font-weight: 700; margin: 2rem 0 0.6rem; color: var(--text-color-navy, #032d42); scroll-margin-top: 8rem; }
+      :host ::ng-deep .blog-prose h3 { font-size: 1.15rem; font-weight: 700; margin: 1.5rem 0 0.5rem; color: var(--text-color-navy, #032d42); }
       :host ::ng-deep .blog-prose h4 { font-size: 1rem; font-weight: 700; margin: 1.2rem 0 0.4rem; }
       :host ::ng-deep .blog-prose p { margin: 0 0 1rem; }
       :host ::ng-deep .blog-prose ul, :host ::ng-deep .blog-prose ol { margin: 0 0 1rem 1.4rem; }
       :host ::ng-deep .blog-prose ul { list-style: disc; }
       :host ::ng-deep .blog-prose ol { list-style: decimal; }
       :host ::ng-deep .blog-prose li { margin: 0.25rem 0; }
-      :host ::ng-deep .blog-prose a { color: #007979; text-decoration: underline; }
-      :host ::ng-deep .blog-prose code { background: #f1f5f9; border-radius: 4px; padding: 0.1rem 0.35rem; font-size: 0.875em; }
+      :host ::ng-deep .blog-prose a { color: var(--text-color-brand, #007979); text-decoration: underline; }
+      :host ::ng-deep .blog-prose code { background: var(--background-color-slate-100, #f1f5f9); border-radius: 4px; padding: 0.1rem 0.35rem; font-size: 0.875em; }
       :host ::ng-deep .blog-prose pre { background: #0f172a; color: #f8fafc; border-radius: 8px; padding: 1rem; overflow-x: auto; margin: 0 0 1rem; }
       :host ::ng-deep .blog-prose pre code { background: transparent; padding: 0; color: inherit; }
-      :host ::ng-deep .blog-prose blockquote { border-left: 4px solid #007979; background: #f0fdfa; padding: 0.6rem 1rem; margin: 1.25rem 0; border-radius: 0 6px 6px 0; }
+      :host ::ng-deep .blog-prose blockquote { border-left: 4px solid var(--border-color-brand, #007979); background: var(--background-color-teal-50, #f0fdfa); padding: 0.6rem 1rem; margin: 1.25rem 0; border-radius: 0 6px 6px 0; }
       :host ::ng-deep .blog-prose > :first-child { margin-top: 0; }
       :host ::ng-deep .blog-prose .kc-figure:not(.kc-youtube) img { cursor: zoom-in; }
     `,

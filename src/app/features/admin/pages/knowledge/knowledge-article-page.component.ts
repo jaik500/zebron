@@ -60,19 +60,19 @@ interface ActionButton {
   ],
   styles: [
     `
-      :host ::ng-deep .knowledge-body h2 { font-size: 1.35rem; font-weight: 700; margin: 1.6rem 0 0.6rem; color: #032d42; }
-      :host ::ng-deep .knowledge-body h3 { font-size: 1.15rem; font-weight: 700; margin: 1.4rem 0 0.5rem; color: #032d42; }
+      :host ::ng-deep .knowledge-body h2 { font-size: 1.35rem; font-weight: 700; margin: 1.6rem 0 0.6rem; color: var(--text-color-navy, #032d42); }
+      :host ::ng-deep .knowledge-body h3 { font-size: 1.15rem; font-weight: 700; margin: 1.4rem 0 0.5rem; color: var(--text-color-navy, #032d42); }
       :host ::ng-deep .knowledge-body h4 { font-size: 1rem; font-weight: 700; margin: 1.2rem 0 0.4rem; }
       :host ::ng-deep .knowledge-body p { margin: 0 0 0.9rem; line-height: 1.75; }
       :host ::ng-deep .knowledge-body ul, :host ::ng-deep .knowledge-body ol { margin: 0 0 1rem 1.4rem; line-height: 1.7; }
       :host ::ng-deep .knowledge-body ul { list-style: disc; }
       :host ::ng-deep .knowledge-body ol { list-style: decimal; }
       :host ::ng-deep .knowledge-body li { margin: 0.2rem 0; }
-      :host ::ng-deep .knowledge-body a { color: #007979; text-decoration: underline; }
-      :host ::ng-deep .knowledge-body code { background: #f1f5f9; border-radius: 4px; padding: 0.1rem 0.35rem; font-size: 0.875em; }
+      :host ::ng-deep .knowledge-body a { color: var(--text-color-brand, #007979); text-decoration: underline; }
+      :host ::ng-deep .knowledge-body code { background: var(--background-color-slate-100, #f1f5f9); border-radius: 4px; padding: 0.1rem 0.35rem; font-size: 0.875em; }
       :host ::ng-deep .knowledge-body pre { background: #0f172a; color: #f8fafc; border-radius: 8px; padding: 1rem; overflow-x: auto; margin: 0 0 1rem; }
       :host ::ng-deep .knowledge-body pre code { background: transparent; padding: 0; color: inherit; }
-      :host ::ng-deep .knowledge-body blockquote { border-left: 4px solid #007979; background: #f0fdfa; padding: 0.6rem 1rem; margin: 0 0 1rem; border-radius: 0 6px 6px 0; }
+      :host ::ng-deep .knowledge-body blockquote { border-left: 4px solid var(--border-color-brand, #007979); background: var(--background-color-teal-50, #f0fdfa); padding: 0.6rem 1rem; margin: 0 0 1rem; border-radius: 0 6px 6px 0; }
       :host ::ng-deep .knowledge-body > :first-child { margin-top: 0; }
     `,
   ],
