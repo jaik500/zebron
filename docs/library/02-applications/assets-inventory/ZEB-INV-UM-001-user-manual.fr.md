@@ -3,7 +3,7 @@ id: ZEB-INV-UM-001
 title: "Zebron Équipements et inventaire : Manuel d'utilisation"
 application: Zebron Assets & Inventory
 type: User manual
-version: 1.6
+version: 1.7
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -328,10 +328,17 @@ pouvez aussi la changer sur la page, sous **Ce qui s'est passé** :
 | **Corriger le stock** | Le nombre était faux, perdu ou volé, retrouvé, utilisé par nous, renvoyé au fournisseur |
 
 Scannez les articles ou tapez leur nom, entrez les quantités (vérifiez **Compté
-en** : unités ou cartons) et enregistrez. Une liste inachevée reste sur votre
+en** : unités ou cartons) et enregistrez. Scannez de nouveau un
+article : sa quantité augmente de un ; pour une marchandise comptée au
+kilogramme, tapez le poids. Une liste inachevée reste sur votre
 appareil. Rien n'est modifié ni supprimé ensuite : corrigez une erreur par un
 nouvel enregistrement. Tout figure sur la page de l'article, sous **Ce qui
 s'est passé à …**.
+
+> En décembre 2026, l'ajout d'un article pouvait faire paraître vide ou fausse la
+> quantité d'une autre ligne, alors que la quantité précédente était bien
+> enregistrée. Si le stock d'un article enregistré à ce moment semble faux,
+> comptez-le et utilisez **Corriger le stock**.
 
 ### Stock bas, lots et péremption
 
@@ -881,3 +888,4 @@ au support Zebron avec l'étiquette de l'élément et une capture d'écran :
 | 1.4 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitres 11 et 12 : images de la carte, de l’avertissement et de Signaler un problème. Approbation du propriétaire nécessaire |
 | 1.5 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : noms en français et en anglais, et photo, pour chaque article en stock. Approbation du propriétaire nécessaire |
 | 1.6 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 18 : exporter et supprimer les données. Approbation du propriétaire nécessaire |
+| 1.7 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : scanner de nouveau un article, et quantités mal affichées en décembre 2026. Approbation du propriétaire nécessaire |

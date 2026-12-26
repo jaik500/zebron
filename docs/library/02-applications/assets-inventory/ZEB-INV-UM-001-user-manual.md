@@ -3,7 +3,7 @@ id: ZEB-INV-UM-001
 title: "Zebron Assets & Inventory: User manual"
 application: Zebron Assets & Inventory
 type: User manual
-version: 1.6
+version: 1.7
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -309,9 +309,16 @@ change it on the page, under **What happened**:
 | **Correct the stock** | The number was wrong, lost or stolen, found, used by us, sent back to the supplier |
 
 Scan the items or type their names, enter the quantities (check **Counted
-in**: units or cartons), and save. An unfinished list stays on your device.
+in**: units or cartons), and save. Scan an item again and its quantity goes up
+by one; for goods counted by the kilogram, type the weight. An unfinished list
+stays on your device.
 Records are never changed or deleted: correct a mistake with a new record.
 Everything is listed on the item's page, under **What happened at …**.
+
+> In December 2026, adding an item could make the quantity of another line look
+> empty or wrong on the page, while the earlier quantity was still saved. If the
+> stock of an item recorded then looks wrong, count it and use **Correct the
+> stock**.
 
 ### Low stock, batches and expiry
 
@@ -814,3 +821,4 @@ help**.
 | 1.4 | 2026-12-25 | Zebron platform team (drafted with Claude) | Chapters 11 and 12: pictures of the map, the warning and Report a problem. Owner approval needed |
 | 1.5 | 2026-12-24 | Zebron platform team (written with Claude) | §8: names in French and English, and a picture, for each stock item. Owner approval needed |
 | 1.6 | 2026-12-25 | Zebron platform team (written with Claude) | Chapter 18: exporting and deleting the data. Owner approval needed |
+| 1.7 | 2026-12-26 | Zebron platform team (written with Claude) | §8: scanning an item again, and quantities shown wrongly in December 2026. Owner approval needed |
