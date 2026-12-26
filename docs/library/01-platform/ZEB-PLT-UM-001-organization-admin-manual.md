@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.28
+version: 1.29
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -169,8 +169,10 @@ press Enter.
 2. In **Staff & Access Management**, choose **Invite member**.
 3. Type the email address and pick a role. You can only choose roles **below
    your own**.
-4. Send. The person gets an email with a link. You can also **Share invite on
-   WhatsApp**.
+4. Press **Send invitation**. The person gets an email with a link, and a green
+   message shows the end date. You can also **Share invite on WhatsApp**.
+5. The form stays open for the next person. Press **Close** when you have
+   finished.
 
 An invitation ends after 7 days. **Sent invitations**, in the same section, lists
 those waiting for an answer and those that expired in the last 60 days:
@@ -197,7 +199,9 @@ Partner Portal**.
 
 **Change a role or remove access**
 
-1. In the members list, click the person's avatar to check who they are.
+1. In the members list, click the person's avatar to check who they are. To find
+   someone, press a count above the list (**Active members**, **Managers**…), or
+   use the search box.
 2. Use the **Role** menu to change their role, or **Deactivate** to remove
    access (**Reactivate** restores it).
 
@@ -648,3 +652,4 @@ reason on that page; contact Zebron.
 | 1.26 | 2026-12-24 | Zebron platform team (written with Claude) | §8: link to the Prices page. Owner approval needed |
 | 1.27 | 2026-12-24 | Zebron platform team (written with Claude) | §8: the Prices page shows packages and the Zebron basics. Owner approval needed |
 | 1.28 | 2026-12-25 | Zebron platform team (written with Claude) | §4: choosing a package or Assets & Inventory in the application form. Owner approval needed |
+| 1.29 | 2026-12-25 | Zebron platform team (written with Claude) | §6: compact Staff & Access Management section, one Close button on the invitation form, counts that filter the members. Owner approval needed |

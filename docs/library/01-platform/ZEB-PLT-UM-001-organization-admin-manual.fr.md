@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.28
+version: 1.29
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -188,8 +188,11 @@ d’une personne, puis Entrée.
 2. Dans **Personnel et accès**, choisissez **Inviter un membre**.
 3. Saisissez l’adresse e-mail et choisissez un rôle. Vous ne pouvez choisir
    que des rôles **inférieurs au vôtre**.
-4. Envoyez. La personne reçoit un e-mail avec un lien. Vous pouvez aussi
+4. Appuyez sur **Envoyer l’invitation**. La personne reçoit un e-mail avec un
+   lien, et un message vert indique la date de fin. Vous pouvez aussi
    **Partager l’invitation sur WhatsApp**.
+5. Le formulaire reste ouvert pour la personne suivante. Appuyez sur **Fermer**
+   quand vous avez terminé.
 
 Une invitation expire après 7 jours. **Invitations envoyées**, dans la même section,
 montre celles qui attendent une réponse et celles qui ont expiré depuis moins de
@@ -719,3 +722,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.26 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : lien vers la page Tarifs. Approbation du propriétaire nécessaire |
 | 1.27 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : la page Tarifs montre les formules et l’essentiel de Zebron. Approbation du propriétaire nécessaire |
 | 1.28 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | §4 : choisir une formule ou Équipements et inventaire dans le formulaire. Approbation du propriétaire nécessaire |
+| 1.29 | 2026-12-25 | Zebron platform team (rédigé avec Claude) | §6 : section Personnel et accès plus compacte, un seul bouton Fermer sur le formulaire d’invitation. Approbation du propriétaire nécessaire |
