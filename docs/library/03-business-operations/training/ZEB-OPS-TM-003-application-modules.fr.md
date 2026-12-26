@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.20
+version: 1.21
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -837,7 +837,9 @@ site, et dire qui agit à chaque étape. La page d’administration est en angla
 2. **To do before publishing** : lire la liste, corriger chaque ligne.
 3. **Add a package** avec deux applications (une suffit). Sous **For the whole
    page**, écrire deux lignes de **The Zebron basics** : elles apparaissent une
-   seule fois, sous les formules. La déplacer, la masquer, l’afficher.
+   seule fois, sous les formules. La déplacer, la masquer, lire la
+   note **Not visible to the public, not offered yet.** (pas visible du public, pas
+   encore proposé), l’afficher.
 4. **Add an add-on** avec un **Single price** et « par message », puis cocher **Not
    available yet**. Il a sa propre partie : il n’est dans aucune application ni formule.
 5. **Preview** : anglais et français, FCFA et dollars. En dollars, le premier tarif
@@ -1344,4 +1346,5 @@ scanning for equipment », « Giving equipment to people and getting it back ».
 | 1.17 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : les tarifs, de la décision à la demande. Approbation du propriétaire nécessaire |
 | 1.18 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : l’essentiel de Zebron. Approbation du propriétaire nécessaire |
 | 1.19 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : images de la caisse ; sur un téléphone, **Se déconnecter** est dans le menu ⋮. Approbation du propriétaire nécessaire |
-| 1.20 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | Module Équipements et inventaire : une image de la carte. Approbation du propriétaire nécessaire |
+| 1.20 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : la note des prix masqués. Approbation du propriétaire nécessaire |
+| 1.21 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | Module Équipements et inventaire : une image de la carte. Approbation du propriétaire nécessaire |

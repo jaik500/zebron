@@ -87,15 +87,15 @@ Si vous n’êtes pas le propriétaire, demandez-lui d’abord.
 | 1 | Futur propriétaire | zebron.org | **Se connecter avec le compte du futur propriétaire** | — | Votre photo ou vos initiales sont en haut |
 | 2 | Futur propriétaire | zebron.org/organizations/apply | **Informations sur l’organisation** : nom, type, numéro d’enregistrement, site, description | — | Aucun champ en rouge |
 | 3 | Futur propriétaire | La même | **Contact principal** : nom, e-mail, téléphone, **Pays**, **Type d’activité** (Cameroun : NIU et RCCM, facultatifs), ville | — | — |
-| 4 | Futur propriétaire | La même | **Formule**, si elle est affichée ; **Applications Zebron** : Communauté, Apprentissage, Centre de connaissances, Messagerie, Équipements et inventaire, Zebron POS (Cameroun) | — | Une formule ou au moins une application est cochée |
+| 4 | Futur propriétaire | La même | **Formule**, si elle est affichée ; **Applications Zebron** : Communauté, Formation, Centre de connaissances, Messagerie, Équipements et inventaire | — | Une formule ou au moins une application est cochée |
 | 5 | Futur propriétaire | La même | **Enregistrer le brouillon**, ou **Envoyer la demande** | Zebron la voit | **Envoyé** |
 | 6 | Zebron | — | La lit et l’approuve | Vous voyez **En cours d’examen**, puis **Intégration** | Votre organisation est dans le **Portail partenaire** |
 
-- Une formule, **Zebron POS** et **Équipements et inventaire** sont un souhait : Zebron
+- Une formule et **Équipements et inventaire** sont un souhait : Zebron
   vous contacte pour convenir des détails, et vous demandez leurs applications après
   l’approbation (partie 4).
 
-![La partie Formule du formulaire, avec la formule Boutique choisie](/images/guide/organizations/apply-package.fr.png)
+![La partie Formule du formulaire, avec la formule Organisation choisie](/images/guide/organizations/apply-package.fr.png)
 
 - Le pays fixe votre devise, votre fuseau horaire et votre langue par défaut.
   Choisissez-le avec soin.

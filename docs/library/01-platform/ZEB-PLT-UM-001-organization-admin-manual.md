@@ -78,17 +78,17 @@ ZEB-PLT-UM-003 (Member guide). The French version of this manual is
 
 > **Sign in with the future owner's account.** The account that sends the
 > application becomes the **Owner**, whoever is written as Primary Contact.
-> The form offers Community, Learning, Knowledge Center, Mailbox, Assets &
-> Inventory and, in Cameroon, Zebron POS; request the others later in
-> **Contract & Billing** (§8).
+> The form offers Community, Learning, Knowledge Center, Mailbox and Assets &
+> Inventory; request the others later in **Contract & Billing** (§8). Zebron POS
+> is in the form only while Zebron offers a package that contains it in your
+> country.
 
-**A package, Zebron POS and Assets & Inventory are a wish.** Zebron contacts you
-to agree the details. Nothing is paid in the form, and approval does not switch
+**A package and Assets & Inventory are a wish.** Zebron contacts you to agree the details. Nothing is paid in the form, and approval does not switch
 them on: once agreed, the owner requests each application in **Contract &
 Billing** (§8). If you change the country, a choice that country does not have
-is removed.
+is removed; so is a choice in a draft that Zebron no longer offers.
 
-![The Package part of the form, with the Shop package chosen](/images/guide/organizations/apply-package.en.png)
+![The Package part of the form, with the Organization package chosen](/images/guide/organizations/apply-package.en.png)
 
 **Follow it**
 
@@ -647,4 +647,4 @@ reason on that page; contact Zebron.
 | 1.25 | 2026-12-24 | Zebron owner | Approved 1.6 to 1.25 ("approve") |
 | 1.26 | 2026-12-24 | Zebron platform team (written with Claude) | §8: link to the Prices page. Owner approval needed |
 | 1.27 | 2026-12-24 | Zebron platform team (written with Claude) | §8: the Prices page shows packages and the Zebron basics. Owner approval needed |
-| 1.28 | 2026-12-25 | Zebron platform team (written with Claude) | §4: choosing a package, Zebron POS or Assets & Inventory in the application form. Owner approval needed |
+| 1.28 | 2026-12-25 | Zebron platform team (written with Claude) | §4: choosing a package or Assets & Inventory in the application form. Owner approval needed |

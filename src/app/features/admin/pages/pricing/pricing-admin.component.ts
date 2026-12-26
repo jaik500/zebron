@@ -160,6 +160,9 @@ const fingerprint = (content: PricingContent): string => JSON.stringify(parsePri
                         <button mat-icon-button type="button" (click)="toggleHidden(item)" [attr.aria-label]="(item.hidden ? 'Show: ' : 'Hide: ') + title(item)" [title]="item.hidden ? 'Show to visitors' : 'Hide from visitors'"><mat-icon>{{ item.hidden ? 'visibility_off' : 'visibility' }}</mat-icon></button>
                         <button mat-icon-button type="button" (click)="remove(item)" [attr.aria-label]="'Delete: ' + title(item)" title="Delete"><mat-icon>delete</mat-icon></button>
                       </div>
+                      @if (item.hidden) {
+                        <p class="mx-3 mb-3 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900" data-testid="price-hidden-note"><strong>Not visible to the public, not offered yet.</strong> Saved here with its prices, so nobody has to create it again. To offer it, press the eye, then Publish.</p>
+                      }
 
                       @if (open() === item.id) {
                         <div class="space-y-5 border-t border-gray-100 p-4">
