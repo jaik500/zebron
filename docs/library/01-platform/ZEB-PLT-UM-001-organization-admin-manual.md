@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.31
+version: 1.32
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -379,7 +379,9 @@ Open **Administration → Contract & Billing** (managers and above).
 - **Billing**: the billing contact (managers can edit). When Zebron has
   published prices, **See the prices of Zebron applications** opens the Prices
   page (`/pricing`): the packages in FCFA or US dollars, what each includes,
-  its limits and its setup fee, and the Zebron basics that are in every package. Nothing is paid on that page: request
+  its limits and its setup fee, and the Zebron basics that are in every package.
+  Choose the currency at the right of the page's header (on a phone, under **⋮**
+  at the top right). Nothing is paid on that page: request
   the application below, and Zebron agrees the details with you.
 - **Applications**: each application with its status. Open the list with the
   down arrow. Use **Request**, **Suspend**, **Resume** or **Retire**. On a
@@ -684,3 +686,4 @@ reason on that page; contact Zebron.
 | 1.29 | 2026-12-25 | Zebron platform team (written with Claude) | §6: compact Staff & Access Management section, one Close button on the invitation form, counts that filter the members. Owner approval needed |
 | 1.30 | 2026-12-25 | Zebron platform team (written with Claude) | §14: exporting and deleting the inventory data. Owner approval needed |
 | 1.31 | 2026-12-26 | Zebron platform team (written with Claude) | §12: addresses in articles are links. Owner approval needed |
+| 1.32 | 2026-12-26 | Zebron platform team (written with Claude) | Prices page: the currency is chosen in the page's header, under ⋮ on phones. Owner approval needed |

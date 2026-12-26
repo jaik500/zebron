@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.31
+version: 1.32
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -422,7 +422,9 @@ Ouvrez **Administration → Contrat et facturation** (gestionnaires et au-dessus
   gestionnaires). Quand Zebron a publié des tarifs, **Voir les tarifs des
   applications Zebron** ouvre la page Tarifs (`/pricing`) : les
   formules en FCFA ou en dollars, ce que chacune comprend, ses limites et ses frais
-  d’installation, et l’essentiel de Zebron, présent dans chaque formule. Rien ne se paie sur cette page : demandez
+  d’installation, et l’essentiel de Zebron, présent dans chaque formule.
+  Choisissez la devise à droite de l’en-tête de la page (sur téléphone, sous **⋮**
+  en haut à droite). Rien ne se paie sur cette page : demandez
   l’application ci-dessous, et Zebron convient des détails avec vous.
 - **Applications** : chaque application et son statut. Ouvrez la liste avec la
   flèche. Utilisez **Demander**, **Suspendre**, **Reprendre** ou **Retirer**.
@@ -758,3 +760,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.29 | 2026-12-25 | Zebron platform team (rédigé avec Claude) | §6 : section Personnel et accès plus compacte, un seul bouton Fermer sur le formulaire d’invitation. Approbation du propriétaire nécessaire |
 | 1.30 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | §14 : exporter et supprimer les données de l’inventaire. Approbation du propriétaire nécessaire |
 | 1.31 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §12 : les adresses dans les articles sont des liens. Approbation du propriétaire nécessaire |
+| 1.32 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Page Tarifs : la devise se choisit dans l’en-tête de la page, sous ⋮ sur téléphone. Approbation du propriétaire nécessaire |

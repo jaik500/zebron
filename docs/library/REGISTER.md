@@ -31,7 +31,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-ARC-006 | Shared reviews and feedback (design) | 0.2 | Draft (decisions accepted 23 December 2026; phase 1 built) | Internal | en | — | `01-platform/ZEB-PLT-ARC-006-shared-reviews-and-feedback.md` |
 | ZEB-PLT-ARC-007 | Zebron Library, offline books and connected drives (plan) | 0.2 | Draft (decisions accepted 24 December 2026; not built) | Internal | en | — | `01-platform/ZEB-PLT-ARC-007-library-and-drives.md` |
 | ZEB-PLT-SOP-001 | Software Release and Deployment SOP | 1.2 | Approved | Internal | en | 2027-06-05 | `01-platform/ZEB-PLT-SOP-001-release-and-deployment.md` |
-| ZEB-PLT-UM-001 | Organization owner and administrator manual | 1.31 | Approved (1.26 to 1.31 awaiting approval) | Public | en, fr | 2027-06-06 | `01-platform/ZEB-PLT-UM-001-organization-admin-manual.md`, `.fr.md` |
+| ZEB-PLT-UM-001 | Organization owner and administrator manual | 1.32 | Approved (1.26 to 1.32 awaiting approval) | Public | en, fr | 2027-06-06 | `01-platform/ZEB-PLT-UM-001-organization-admin-manual.md`, `.fr.md` |
 | ZEB-PLT-UM-002 | Platform administrator manual | 1.39 | Approved (1.16 to 1.39 awaiting approval) | Internal | en | 2027-06-06 | `01-platform/ZEB-PLT-UM-002-platform-admin-manual.md` |
 | ZEB-PLT-UM-003 | Member guide | 1.75 | Approved (1.73 to 1.75 awaiting approval) | Public | en, fr | 2027-06-06 | `01-platform/ZEB-PLT-UM-003-member-guide.md`, `.fr.md` |
 | ZEB-PLT-TM-001 | Training: Configure your organization from start to finish | 0.5 | Draft (awaiting owner approval) | Public | en, fr | 2027-06-23 | `01-platform/ZEB-PLT-TM-001-configure-your-organization.md`, `.fr.md` |
@@ -172,6 +172,9 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-121 | 2026-12-26: the till's product form | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-121-2026-12-26.md` |
 | ZEB-PLT-RN-122 | 2026-12-26: prices on All apps, compact headers, links in articles | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-122-2026-12-26.md` |
 | ZEB-PLT-RN-123 | 2026-12-26: stock movements keep each line's quantity | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-123-2026-12-26.md` |
+| ZEB-PLT-RN-124 | 2026-12-26: the ☰ menu has blocks that open and close | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-124-2026-12-26.md` |
+| ZEB-PLT-RN-125 | 2026-12-26: articles, blog and lessons can be read in dark mode | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-125-2026-12-26.md` |
+| ZEB-PLT-RN-126 | 2026-12-26: prices, Knowledge Center on phones, Word files open again | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-126-2026-12-26.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
@@ -223,6 +226,8 @@ The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | ZEB-OPS-SOP-001 | Organization onboarding | 1.4 | Draft | Internal | en | 2027-06-06 | `03-business-operations/ZEB-OPS-SOP-001-organization-onboarding.md` |
 | ZEB-OPS-SOP-002 | Incident management | 1.3 | Approved (1.2 and 1.3 awaiting approval) | Internal | en | 2027-06-06 | `03-business-operations/ZEB-OPS-SOP-002-incident-management.md` |
+| ZEB-OPS-SOP-004 | Set up a company laptop or tablet | 0.1 | Draft (for the owner's review) | Internal | en, fr | — | `03-business-operations/ZEB-OPS-SOP-004-set-up-company-device.md`, `.fr.md` |
+| ZEB-OPS-SOP-005 | When an employee leaves (access and devices) | 0.1 | Draft (for the owner's review) | Internal | en, fr | — | `03-business-operations/ZEB-OPS-SOP-005-employee-leaves.md`, `.fr.md` |
 
 ### Staff training kit
 

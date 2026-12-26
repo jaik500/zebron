@@ -102,21 +102,21 @@ const TOOLS: FormatTool[] = [
   styles: [
     `
       :host { display: block; }
-      :host ::ng-deep .md-preview h2 { font-size: 1.2rem; font-weight: 700; margin: 1rem 0 0.4rem; color: #00605f; }
-      :host ::ng-deep .md-preview h3 { font-size: 1.05rem; font-weight: 700; margin: 0.9rem 0 0.3rem; color: #00605f; }
+      :host ::ng-deep .md-preview h2 { font-size: 1.2rem; font-weight: 700; margin: 1rem 0 0.4rem; color: var(--text-color-brand-dark, #00605f); }
+      :host ::ng-deep .md-preview h3 { font-size: 1.05rem; font-weight: 700; margin: 0.9rem 0 0.3rem; color: var(--text-color-brand-dark, #00605f); }
       :host ::ng-deep .md-preview h4 { font-weight: 700; margin: 0.8rem 0 0.3rem; }
       :host ::ng-deep .md-preview p { margin: 0 0 0.8rem; }
       :host ::ng-deep .md-preview ul { list-style: disc; margin: 0 0 0.8rem 1.4rem; }
       :host ::ng-deep .md-preview ol { list-style: decimal; margin: 0 0 0.8rem 1.4rem; }
-      :host ::ng-deep .md-preview a { color: #007979; text-decoration: underline; }
-      :host ::ng-deep .md-preview blockquote { border-left: 4px solid #007979; background: #f0fdfa; padding: 0.5rem 1rem; margin: 0.8rem 0; }
-      :host ::ng-deep .md-preview code { background: #f1f5f9; border-radius: 4px; padding: 0.1rem 0.3rem; font-size: 0.9em; }
+      :host ::ng-deep .md-preview a { color: var(--text-color-brand, #007979); text-decoration: underline; }
+      :host ::ng-deep .md-preview blockquote { border-left: 4px solid var(--border-color-brand, #007979); background: var(--background-color-teal-50, #f0fdfa); padding: 0.5rem 1rem; margin: 0.8rem 0; }
+      :host ::ng-deep .md-preview code { background: var(--background-color-slate-100, #f1f5f9); border-radius: 4px; padding: 0.1rem 0.3rem; font-size: 0.9em; }
       :host ::ng-deep .md-preview pre { background: #0f172a; color: #f8fafc; border-radius: 8px; padding: 0.8rem 1rem; overflow-x: auto; margin: 0 0 0.8rem; }
       :host ::ng-deep .md-preview pre code { background: transparent; padding: 0; }
       :host ::ng-deep .md-preview img, :host ::ng-deep .md-preview video { max-width: 100%; border-radius: 8px; }
       :host ::ng-deep .md-preview table { border-collapse: collapse; margin: 0 0 0.8rem; font-size: 0.95em; }
-      :host ::ng-deep .md-preview th, :host ::ng-deep .md-preview td { border: 1px solid #e2e8f0; padding: 0.35rem 0.6rem; text-align: left; }
-      :host ::ng-deep .md-preview th { background: #f8fafc; }
+      :host ::ng-deep .md-preview th, :host ::ng-deep .md-preview td { border: 1px solid var(--border-color-slate-200, #e2e8f0); padding: 0.35rem 0.6rem; text-align: left; }
+      :host ::ng-deep .md-preview th { background: var(--background-color-slate-50, #f8fafc); }
       :host ::ng-deep .md-preview > *:last-child { margin-bottom: 0; }
     `,
   ],

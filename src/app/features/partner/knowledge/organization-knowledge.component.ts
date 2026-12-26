@@ -63,20 +63,34 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
   template: `
     <div class="min-h-screen bg-gray-50 pt-16">
       <header class="border-b border-white/10 bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f]">
-        <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-1 sm:px-6 lg:px-8">
-          <div class="min-w-0">
-            <div class="flex flex-wrap items-center gap-2">
-              <h1 class="text-2xl font-bold text-white">{{ 'Knowledge Center' | t }}</h1>
-              <span class="inline-flex items-center gap-1 rounded-full bg-white/15 px-2 py-0.5 text-xs font-semibold text-white ring-1 ring-inset ring-white/30" [title]="'Only members of {0} can see these articles.' | t: [organizationName()]">
-                <mat-icon class="!h-3.5 !w-3.5 !text-[14px]" aria-hidden="true">lock</mat-icon>
-                {{ 'Internal' | t }}
+        <div class="mx-auto flex max-w-7xl items-start justify-between gap-1 px-2 py-1 sm:flex-wrap sm:items-center sm:gap-3 sm:px-6 lg:px-8">
+          <div class="min-w-0 max-sm:flex-1 max-sm:py-1">
+            <div class="flex flex-wrap items-center gap-x-1 gap-y-0.5 sm:gap-x-2">
+              <h1 class="text-xl font-bold text-white sm:text-2xl">{{ 'Knowledge Center' | t }}</h1>
+              <span class="inline-flex items-center gap-1">
+                <span class="inline-flex items-center gap-1 rounded-full bg-white/15 px-2 py-0.5 text-xs font-semibold text-white ring-1 ring-inset ring-white/30" [title]="'Only members of {0} can see these articles.' | t: [organizationName()]">
+                  <mat-icon class="!h-3.5 !w-3.5 !text-[14px]" aria-hidden="true">lock</mat-icon>
+                  {{ 'Internal' | t }}
+                </span>
+                <!-- Phones: the description is hidden until this button is tapped -->
+                <button
+                  type="button"
+                  class="-my-1 inline-flex h-9 w-9 items-center justify-center rounded-lg text-white/90 transition hover:bg-always-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:hidden"
+                  aria-controls="knowledge-intro"
+                  [attr.aria-expanded]="introOpen()"
+                  [attr.aria-label]="(introOpen() ? 'Hide the description' : 'Show the description') | t"
+                  (click)="introOpen.set(!introOpen())"
+                  data-testid="knowledge-intro-toggle"
+                >
+                  <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">info</mat-icon>
+                </button>
               </span>
             </div>
-            <p class="text-sm text-white/85">
+            <p id="knowledge-intro" class="text-sm text-white/85" [class.max-sm:hidden]="!introOpen()">
               {{ 'Documentation, policies and procedures for {0} members, plus articles from Zebron.' | t: [organizationName()] }}
             </p>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
+          <div class="flex shrink-0 items-center gap-2 max-sm:-mr-1">
             <a mat-stroked-button class="zb-back-nav !border-white/40 !text-white" [routerLink]="['/partner/org', organizationId]">
               <mat-icon>arrow_back</mat-icon>
               {{ 'Dashboard' | t }}
@@ -126,32 +140,36 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
         </div>
       </header>
 
-      <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+      <main class="mx-auto max-w-7xl px-2 pb-6 pt-3 sm:px-6 sm:pt-6 lg:px-8">
         <!-- Search and filters -->
-        <section class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:p-5">
-          <label class="relative block">
-            <span class="sr-only">{{ 'Search articles' | t }}</span>
-            <mat-icon class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">search</mat-icon>
-            <input
-              type="search"
-              class="w-full rounded-lg border border-gray-300 py-3 pl-11 pr-4 text-sm focus:border-[#007979] focus:outline-none focus:ring-2 focus:ring-[#007979]/30"
-              [placeholder]="'Search articles, procedures and answers' | t"
-              [ngModel]="search()"
-              (ngModelChange)="search.set($event)"
-            />
-          </label>
+        <section class="rounded-xl border border-gray-200 bg-white p-3 shadow-sm sm:p-5">
+          <!-- One line: search (70% of the width on computers) and, far right, the source -->
+          <div class="flex items-center justify-between gap-2 sm:gap-4">
+            <label class="relative block min-w-0 flex-1 sm:max-w-[70%]">
+              <span class="sr-only">{{ 'Search articles' | t }}</span>
+              <mat-icon class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">search</mat-icon>
+              <input
+                type="search"
+                class="w-full rounded-lg border border-gray-300 py-3 pl-11 pr-4 text-sm focus:border-[#007979] focus:outline-none focus:ring-2 focus:ring-[#007979]/30"
+                [placeholder]="'Search articles, procedures and answers' | t"
+                [ngModel]="search()"
+                (ngModelChange)="search.set($event)"
+              />
+            </label>
+            <select
+              class="shrink-0 rounded-lg border border-gray-300 bg-white px-2 py-3 text-sm text-gray-700 focus:border-[#007979] focus:outline-none focus:ring-2 focus:ring-[#007979]/30 sm:px-3"
+              [attr.aria-label]="'Source' | t"
+              [ngModel]="source()"
+              (ngModelChange)="source.set($event)"
+              data-testid="knowledge-source"
+            >
+              @for (option of sourceOptions; track option.value) {
+                <option [value]="option.value">{{ option.label | t }}</option>
+              }
+            </select>
+          </div>
 
           <div class="mt-4 flex flex-wrap items-center gap-2">
-            @for (option of sourceOptions; track option.value) {
-              <button
-                type="button"
-                [class]="chipClass(source() === option.value)"
-                (click)="source.set(option.value)"
-              >
-                {{ option.label | t }}
-              </button>
-            }
-            <span class="mx-1 hidden h-5 w-px bg-gray-200 sm:block"></span>
             <button type="button" [class]="chipClass(type() === '')" (click)="type.set('')">{{ 'All types' | t }}</button>
             @for (option of typeOptions(); track option) {
               <button type="button" [class]="chipClass(type() === option)" (click)="type.set(option)">
@@ -181,21 +199,21 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
             }
           </div>
         } @else {
-          <p class="mt-6 text-sm text-gray-500">{{ '{0} article{1}' | t: [filtered().length, (filtered().length === 1 ? '' : 's')] }}</p>
+          <p class="mt-3 text-sm text-gray-500 sm:mt-6">{{ '{0} article{1}' | t: [filtered().length, (filtered().length === 1 ? '' : 's')] }}</p>
           @if (view() === 'list') {
             <!-- List view: one row per article -->
-            <ul class="mt-3 divide-y divide-gray-100 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+            <ul class="mt-2 divide-y sm:mt-3 divide-gray-100 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
               @for (article of filtered(); track article.source + article.id) {
                 <li>
                   <a
                     [routerLink]="['/partner/org', organizationId, 'knowledge', 'articles', article.source, article.id]"
-                    class="group flex items-center gap-3 px-4 py-3 transition hover:bg-gray-50 focus:outline-none focus-visible:bg-gray-50"
+                    class="group flex items-center gap-3 px-3 py-3 transition sm:px-4 hover:bg-gray-50 focus:outline-none focus-visible:bg-gray-50"
                   >
                     <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#007979]/10 text-[#007979]" aria-hidden="true">
                       <mat-icon class="!h-5 !w-5 !text-[20px]">{{ typeIcon(article.contentType) }}</mat-icon>
                     </span>
                     <span class="min-w-0 flex-1">
-                      <span class="block truncate text-sm font-semibold text-gray-900 group-hover:text-[#007979]">{{ article.title }}</span>
+                      <span class="block break-words text-sm font-semibold text-gray-900 group-hover:text-[#007979]">{{ article.title }}</span>
                       <span class="hidden truncate text-xs text-gray-500 sm:block">{{ excerpt(article) }}</span>
                     </span>
                     <span class="hidden shrink-0 items-center gap-2 text-xs md:flex">
@@ -216,11 +234,11 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
               }
             </ul>
           } @else {
-          <div class="mt-3 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <div class="mt-2 grid grid-cols-1 gap-3 sm:mt-3 sm:gap-4 md:grid-cols-2 xl:grid-cols-3">
             @for (article of filtered(); track article.source + article.id) {
               <a
                 [routerLink]="['/partner/org', organizationId, 'knowledge', 'articles', article.source, article.id]"
-                class="group flex flex-col rounded-xl border border-gray-200 bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#007979]/40 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#007979]"
+                class="group flex min-w-0 flex-col rounded-xl border border-gray-200 bg-white p-4 sm:p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#007979]/40 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#007979]"
               >
                 <div class="flex items-center gap-3">
                   <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#007979]/10 text-[#007979]">
@@ -263,6 +281,8 @@ export class OrganizationKnowledgeComponent implements OnInit {
   protected readonly loading = signal(true);
   protected readonly error = signal<string | null>(null);
   protected readonly search = signal('');
+  /** Phones only: whether the description under the title is shown. */
+  protected readonly introOpen = signal(false);
   protected readonly source = signal<SourceFilter>('all');
   protected readonly type = signal<KnowledgeContentType | ''>('');
 

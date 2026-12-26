@@ -33,19 +33,19 @@ import { PUBLIC_KNOWLEDGE_TYPE_LABELS, PublicKnowledgeService } from './public-k
   imports: [DatePipe, FormsModule, RouterLink, MatButtonModule, MatIconModule, MatMenuModule, TranslatePipe],
   styles: [
     `
-      :host ::ng-deep .knowledge-body :is(h2) { font-size: 1.35rem; font-weight: 700; margin: 1.6rem 0 0.6rem; color: #111827; }
-      :host ::ng-deep .knowledge-body :is(h3) { font-size: 1.15rem; font-weight: 700; margin: 1.4rem 0 0.5rem; color: #111827; }
-      :host ::ng-deep .knowledge-body :is(h4) { font-size: 1rem; font-weight: 700; margin: 1.2rem 0 0.4rem; color: #111827; }
+      :host ::ng-deep .knowledge-body :is(h2) { font-size: 1.35rem; font-weight: 700; margin: 1.6rem 0 0.6rem; color: var(--text-color-gray-900, #111827); }
+      :host ::ng-deep .knowledge-body :is(h3) { font-size: 1.15rem; font-weight: 700; margin: 1.4rem 0 0.5rem; color: var(--text-color-gray-900, #111827); }
+      :host ::ng-deep .knowledge-body :is(h4) { font-size: 1rem; font-weight: 700; margin: 1.2rem 0 0.4rem; color: var(--text-color-gray-900, #111827); }
       :host ::ng-deep .knowledge-body p { margin: 0 0 0.9rem; line-height: 1.75; }
       :host ::ng-deep .knowledge-body ul, :host ::ng-deep .knowledge-body ol { margin: 0 0 1rem 1.4rem; line-height: 1.7; }
       :host ::ng-deep .knowledge-body ul { list-style: disc; }
       :host ::ng-deep .knowledge-body ol { list-style: decimal; }
       :host ::ng-deep .knowledge-body li { margin: 0.2rem 0; }
-      :host ::ng-deep .knowledge-body a { color: #007979; text-decoration: underline; }
-      :host ::ng-deep .knowledge-body code { background: #f3f4f6; border-radius: 4px; padding: 0.1rem 0.35rem; font-size: 0.875em; }
+      :host ::ng-deep .knowledge-body a { color: var(--text-color-brand, #007979); text-decoration: underline; }
+      :host ::ng-deep .knowledge-body code { background: var(--background-color-gray-100, #f3f4f6); border-radius: 4px; padding: 0.1rem 0.35rem; font-size: 0.875em; }
       :host ::ng-deep .knowledge-body pre { background: #111827; color: #f9fafb; border-radius: 8px; padding: 1rem; overflow-x: auto; margin: 0 0 1rem; }
       :host ::ng-deep .knowledge-body pre code { background: transparent; padding: 0; color: inherit; }
-      :host ::ng-deep .knowledge-body blockquote { border-left: 4px solid #007979; background: #f0fdfa; padding: 0.6rem 1rem; margin: 0 0 1rem; border-radius: 0 6px 6px 0; }
+      :host ::ng-deep .knowledge-body blockquote { border-left: 4px solid var(--border-color-brand, #007979); background: var(--background-color-teal-50, #f0fdfa); padding: 0.6rem 1rem; margin: 0 0 1rem; border-radius: 0 6px 6px 0; }
       :host ::ng-deep .knowledge-body > :first-child { margin-top: 0; }
       :host ::ng-deep .knowledge-body li > p { margin: 0; }
       :host ::ng-deep .knowledge-body :is(p, ul, ol, pre, blockquote) + :is(h2, h3, h4) { margin-top: 1.75rem; }
@@ -54,20 +54,12 @@ import { PUBLIC_KNOWLEDGE_TYPE_LABELS, PublicKnowledgeService } from './public-k
   template: `
     <div class="min-h-screen bg-slate-50 pt-16">
       <header class="bg-gradient-to-r from-brand via-brand-via to-brand-end">
-        <!-- Phones: one row, the back arrow alone on the left; Like and ⋮ on the right
-             (Share and PDF move into ⋮). Larger screens: the full buttons. -->
-        <div class="mx-auto flex max-w-4xl items-center justify-between gap-3 px-2 py-2 sm:flex-wrap sm:px-6">
-          <a
-            routerLink="/knowledge"
-            class="zb-back-nav inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white hover:bg-always-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 sm:hidden"
-            [attr.aria-label]="'Back to the Knowledge Center' | t"
-            [title]="'Knowledge Center' | t"
-          >
-            <mat-icon aria-hidden="true">arrow_back</mat-icon>
-          </a>
-          <a mat-stroked-button class="zb-back-nav !border-white/40 !text-white max-sm:!hidden" routerLink="/knowledge">
+        <!-- The list on the far left; the article's buttons on the far right. Phones
+             have Like and ⋮ (Share and PDF move into ⋮). -->
+        <div class="zb-page flex items-center justify-between gap-3 py-2 sm:flex-wrap">
+          <a mat-stroked-button class="shrink-0 !border-white/40 !text-white" routerLink="/knowledge" data-testid="all-articles">
             <mat-icon>arrow_back</mat-icon>
-            {{ 'Knowledge Center' | t }}
+            {{ 'All articles' | t }}
           </a>
           @if (article(); as current) {
             <div class="flex items-center gap-2 sm:flex-wrap">

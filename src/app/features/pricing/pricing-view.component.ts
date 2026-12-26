@@ -43,6 +43,7 @@ interface PriceCard {
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [NgTemplateOutlet, RouterLink, MatIconModule],
   template: `
+    @if (currencyChoice()) {
     <div class="flex flex-wrap items-center gap-x-3 gap-y-2" role="group" [attr.aria-label]="t().countryLabel">
       <span class="text-sm font-semibold text-slate-600">{{ t().countryLabel }}</span>
       <div class="inline-flex max-w-full rounded-full border border-slate-200 bg-white p-1">
@@ -57,6 +58,7 @@ interface PriceCard {
         }
       </div>
     </div>
+    }
 
     @if (!packages().length && !applications().length && !addons().length) {
       <p class="mt-8 text-slate-600" data-testid="pricing-none-here">{{ t().noneHere }}</p>
@@ -222,6 +224,8 @@ export class PricingViewComponent {
   /** 'en' or 'fr'. */
   readonly language = input.required<string>();
   readonly currency = model.required<PriceCurrency>();
+  /** The two currency buttons: Admin → Prices has them, /pricing has its own dropdown. */
+  readonly currencyChoice = input(true);
 
   protected readonly currencies = PRICE_CURRENCIES;
   protected readonly t = computed(() => pricingText(this.language()));
