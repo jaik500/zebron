@@ -3,7 +3,7 @@ id: ZEB-PLT-TM-001
 title: "Formation Zebron : Configurer votre organisation du début à la fin"
 application: Platform
 type: Training workbook
-version: 0.4
+version: 0.5
 status: Draft
 owner: Zebron platform team
 approved_by: —
@@ -225,7 +225,7 @@ seulement pour des rôles inférieurs au leur.
 
 | Étape | Qui | Quoi faire | Ce que les autres voient ensuite | Terminé quand |
 | --- | --- | --- | --- | --- |
-| 1 | Vous | **Inviter un membre** : e-mail et rôle → envoyer | Un e-mail avec un lien arrive | Un message confirme l’invitation et sa date de fin |
+| 1 | Vous | **Inviter un membre** : e-mail et rôle → **Envoyer l’invitation**. Le formulaire reste ouvert pour la personne suivante ; **Fermer** à la fin | Un e-mail avec un lien arrive | Un message confirme l’invitation et sa date de fin |
 | 2 | Vous | Au besoin, **Partager l’invitation sur WhatsApp** | Le même lien | — |
 | 3 | Personne invitée | Ouvre le lien, se connecte **avec l’e-mail invité**, **Accepter l’invitation** | — | Elle voit votre tableau de bord |
 | 4 | Vous | Pas de réponse ? **Invitations envoyées** → **Renvoyer**, ou **Annuler l’invitation** si l’adresse est fausse | L’e-mail arrive de nouveau, ou le lien ne marche plus | Un message vert le confirme |
@@ -378,3 +378,4 @@ assistance**. Dites ce que vous faisiez, le message exact, et ajoutez une image.
 | 0.2 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Parties 5 et 6 : les invitations envoyées peuvent être renvoyées et annulées ; la réservation commence avec le fuseau du pays. Approbation du propriétaire nécessaire |
 | 0.3 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Partie 4 : lien vers la page Tarifs. Approbation du propriétaire nécessaire |
 | 0.4 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | Partie 1 : choisir une formule dans le formulaire. Approbation du propriétaire nécessaire |
+| 0.5 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | Partie 6 : le formulaire d’invitation reste ouvert, Fermer à la fin. Approbation du propriétaire nécessaire |

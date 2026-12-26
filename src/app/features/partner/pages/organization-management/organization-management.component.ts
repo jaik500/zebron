@@ -11,7 +11,7 @@ import {
   viewChild,
 } from '@angular/core';
 import { RouterLink, ActivatedRoute, Router } from '@angular/router';
-import { FormsModule } from '@angular/forms';
+import { FormsModule, NgForm } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
 import { httpsCallable } from 'firebase/functions';
@@ -31,6 +31,7 @@ import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
 import { MatSelectModule } from '@angular/material/select';
 import { SentInvitationsComponent } from '../../invitations/sent-invitations.component';
+import { inviteEmailErrors } from '../../invitations/invite-email-errors';
 import { ApplicationAccessComponent } from '../../application-access/application-access.component';
 import { WorkspaceNavComponent } from '../../workspace-nav/workspace-nav.component';
 import { AnnouncementManagerComponent } from '../../announcements/announcement-manager.component';
@@ -503,19 +504,18 @@ interface PageSearchItem {
           <section id="organization-access-control" class="scroll-mt-24 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
             <button
               type="button"
-              class="flex w-full items-center justify-between gap-4 px-5 py-5 text-left transition hover:bg-gray-50 sm:px-6"
+              class="flex w-full items-center justify-between gap-3 px-4 py-3 text-left transition hover:bg-gray-50 sm:px-5"
               [attr.aria-expanded]="accessControlExpanded()"
               aria-controls="organization-access-control-panel"
               (click)="toggleAccessControl()"
             >
               <span class="flex min-w-0 items-center gap-3">
-                <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-teal-50 text-[color:var(--zb-accent,#007979)]">
+                <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-teal-50 text-[color:var(--zb-accent,#007979)]">
                   <mat-icon>admin_panel_settings</mat-icon>
                 </span>
                 <span class="min-w-0">
-                  <span class="block text-xs font-semibold uppercase tracking-wider text-[color:var(--zb-accent,#007979)]">{{ 'Access Control' | t }}</span>
-                  <span class="mt-1 block text-lg font-bold text-gray-900">{{ 'Staff & Access Management' | t }}</span>
-                  <span class="mt-1 block text-sm text-gray-600">{{ 'Manage roles, invitations, and organization access.' | t }}</span>
+                  <span class="block text-base font-bold text-gray-900">{{ 'Staff & Access Management' | t }}</span>
+                  <span class="block text-sm text-gray-600">{{ 'Manage roles, invitations, and organization access.' | t }}</span>
                 </span>
               </span>
               <span class="flex shrink-0 items-center gap-2 text-sm font-semibold text-[color:var(--zb-accent,#007979)]">
@@ -525,420 +525,212 @@ interface PageSearchItem {
             </button>
 
             @if (accessControlExpanded()) {
-              <div id="organization-access-control-panel" class="border-t border-gray-100 p-5 sm:p-6">
-                @if (canManageMembers()) {
-                  <div class="mb-5 flex justify-end">
-                    <button mat-flat-button class="!bg-[color:var(--zb-accent,#007979)] !text-white" type="button" (click)="toggleInviteForm()">
-                      <mat-icon>{{ inviteFormVisible() ? 'close' : 'person_add' }}</mat-icon>
-                      {{ inviteFormVisible() ? ('Close' | t) : ('Invite member' | t) }}
-                    </button>
-                  </div>
-                }
+              <div id="organization-access-control-panel" class="border-t border-gray-100 px-4 py-3 sm:px-5">
               @if (memberError()) {
-                <div class="mt-5 rounded-xl border border-red-200 bg-red-50 p-4" role="alert">
-                  <div class="flex items-start gap-3">
-                    <mat-icon class="text-red-700">error_outline</mat-icon>
-
-                    <div class="min-w-0 flex-1">
-                      <h3 class="font-semibold text-red-900">{{ 'Unable to load organization members' | t }}</h3>
-
-                      <p class="mt-1 break-words text-sm text-red-800">
-                        {{ memberError() | t }}
-                      </p>
-
-                      <button mat-stroked-button type="button" class="mt-3" (click)="loadMembers()">
-                        <mat-icon>refresh</mat-icon>
-                        {{ 'Try again' | t }}
-                      </button>
-                    </div>
+                <div class="mb-3 flex flex-wrap items-center gap-x-3 gap-y-2 rounded-lg border border-red-200 bg-red-50 p-3" role="alert">
+                  <mat-icon class="shrink-0 text-red-700">error_outline</mat-icon>
+                  <div class="min-w-0 flex-1 basis-48">
+                    <h3 class="text-sm font-semibold text-red-900">{{ 'Unable to load organization members' | t }}</h3>
+                    <p class="break-words text-sm text-red-800">{{ memberError() | t }}</p>
                   </div>
+                  <button mat-stroked-button type="button" (click)="loadMembers()">
+                    <mat-icon>refresh</mat-icon>
+                    {{ 'Try again' | t }}
+                  </button>
                 </div>
               }
 
-              @if (inviteFormVisible() && canManageMembers()) {
-                <section class="mt-5 rounded-xl border border-gray-200 bg-white p-6 shadow-sm">
-                  <div class="flex items-start gap-3">
-                    <div
-                      class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-teal-50 text-[color:var(--zb-accent,#007979)]"
-                    >
-                      <mat-icon>mail</mat-icon>
-                    </div>
-
-                    <div class="min-w-0 flex-1">
-                      <h3 class="font-semibold text-gray-900">{{ 'Invite a team member' | t }}</h3>
-
-                      <p class="mt-1 text-sm text-gray-600">
-                        {{ 'Send an invitation through Zebron\\u0027s existing invitation workflow. The recipient will be invited with the role you select.' | t }}
-                      </p>
-                    </div>
-                  </div>
-
-                  <form class="mt-5 grid gap-4 md:grid-cols-2" (ngSubmit)="sendInvitation()">
-                    <div>
-
-                      <mat-form-field appearance="outline" class="zb-field">
-                        <mat-label>{{ 'Email address' | t }}</mat-label>
-                        <input matInput
-                        id="inviteEmail"
-                        name="inviteEmail"
-                        type="email"
-                        required
-                        email
-                        autocomplete="email"
-                        [(ngModel)]="inviteEmail"
-                        [placeholder]="'colleague@example.com' | t"
-                      />
-                      </mat-form-field>
-                    </div>
-
-                    <div>
-
-                      <mat-form-field appearance="outline" class="zb-field">
-                        <mat-label>{{ 'Organization role' | t }}</mat-label>
-                        <mat-select
-                        id="inviteRole"
-                        name="inviteRole"
-                        required
-                        [(ngModel)]="inviteRole"
-                      >
-                        @for (role of assignableRoles(); track role) {
-                          <mat-option [value]="role">{{ roleLabel(role) | t }}</mat-option>
-                        }
-                      </mat-select>
-                      </mat-form-field>
-                    </div>
-
-                    @if (invitationError()) {
-                      <div
-                        class="rounded-lg border border-red-200 bg-red-50 p-3 text-sm text-red-800 md:col-span-2"
-                        role="alert"
-                      >
-                        {{ invitationError() | t }}
-                      </div>
-                    }
-
-                    @if (invitationSuccess()) {
-                      <div
-                        class="rounded-lg border border-emerald-200 bg-emerald-50 p-3 text-sm text-emerald-800 md:col-span-2"
-                        role="status"
-                      >
-                        {{ invitationSuccess() | t }}
-                        @if (lastInvitationWhatsApp(); as link) {
-                          <a mat-stroked-button [href]="link" target="_blank" rel="noopener" class="!mt-2 !flex !w-fit !border-[#25D366] !bg-white !text-[#128C7E]">
-                            <mat-icon>chat</mat-icon>{{ 'Share invite on WhatsApp' | t }}
-                          </a>
-                        }
-                      </div>
-                    }
-
-                    <div class="flex flex-wrap gap-3 md:col-span-2">
-                      <button
-                        mat-flat-button
-                        type="submit"
-                        [disabled]="sendingInvitation()"
-                        class="!bg-[color:var(--zb-accent,#007979)] !text-white"
-                      >
-                        <mat-icon>
-                          {{ sendingInvitation() ? 'hourglass_top' : 'send' }}
-                        </mat-icon>
-
-                        {{ sendingInvitation() ? ('Sending invitation…' | t) : ('Send invitation' | t) }}
-                      </button>
-
-                      <button
-                        mat-stroked-button
-                        type="button"
-                        [disabled]="sendingInvitation()"
-                        (click)="toggleInviteForm()"
-                      >
-                        {{ 'Cancel' | t }}
-                      </button>
-                    </div>
-                  </form>
-                </section>
-              }
-
+              <!-- INVITATIONS: the button, the form and the list in one block -->
               @if (canManageMembers() && organizationStore.selectedOrganizationId(); as invitationsOrganizationId) {
-                <app-sent-invitations [organizationId]="invitationsOrganizationId" [organizationName]="organizationStore.selectedOrganization()?.name ?? ''" [version]="invitationsVersion()" />
+                <app-sent-invitations class="mb-3 block border-b border-gray-200 pb-3" [organizationId]="invitationsOrganizationId" [organizationName]="organizationStore.selectedOrganization()?.name ?? ''" [version]="invitationsVersion()">
+                  @if (!inviteFormVisible()) {
+                    <button #inviteButton inviteAction mat-flat-button class="w-full sm:w-auto !bg-[color:var(--zb-accent,#007979)] !text-white" type="button" (click)="toggleInviteForm()">
+                      <mat-icon>person_add</mat-icon>
+                      {{ 'Invite member' | t }}
+                    </button>
+                  }
+
+                  @if (inviteFormVisible()) {
+                    <form #inviteForm="ngForm" inviteForm class="mb-2 block rounded-lg border border-gray-200 bg-gray-50 p-3" aria-labelledby="invite-form-title" (ngSubmit)="sendInvitation(inviteForm)">
+                      <h4 id="invite-form-title" class="text-sm font-semibold text-gray-900">{{ 'Invite a team member' | t }}</h4>
+
+                      <div class="mt-3 grid gap-3 sm:grid-cols-[minmax(0,1fr)_12rem] lg:grid-cols-[minmax(0,1fr)_12rem_auto]">
+                        <mat-form-field appearance="outline" class="zb-field zb-field--flush zb-field--dense" subscriptSizing="dynamic">
+                          <mat-label>{{ 'Email address' | t }}</mat-label>
+                          <input matInput
+                            #inviteEmailInput
+                            id="inviteEmail"
+                            name="inviteEmail"
+                            type="email"
+                            required
+                            email
+                            autocomplete="email"
+                            [errorStateMatcher]="inviteEmailErrors"
+                            [(ngModel)]="inviteEmail"
+                            [placeholder]="'colleague@example.com' | t"
+                          />
+                        </mat-form-field>
+
+                        <mat-form-field appearance="outline" class="zb-field zb-field--flush zb-field--dense" subscriptSizing="dynamic">
+                          <mat-label>{{ 'Organization role' | t }}</mat-label>
+                          <mat-select id="inviteRole" name="inviteRole" required [(ngModel)]="inviteRole">
+                            @for (role of assignableRoles(); track role) {
+                              <mat-option [value]="role">{{ roleLabel(role) | t }}</mat-option>
+                            }
+                          </mat-select>
+                        </mat-form-field>
+
+                        <div class="flex items-center gap-2 sm:col-span-2 lg:col-span-1">
+                          <button mat-flat-button type="submit" [disabled]="sendingInvitation()" class="!h-11 flex-1 whitespace-nowrap !bg-[color:var(--zb-accent,#007979)] !text-white sm:flex-none">
+                            <mat-icon class="!hidden sm:!inline-block">{{ sendingInvitation() ? 'hourglass_top' : 'send' }}</mat-icon>
+                            {{ sendingInvitation() ? ('Sending invitation…' | t) : ('Send invitation' | t) }}
+                          </button>
+                          <button mat-button type="button" class="!h-11" [disabled]="sendingInvitation()" (click)="toggleInviteForm()">{{ 'Close' | t }}</button>
+                        </div>
+                      </div>
+
+                      @if (invitationError()) {
+                        <p class="mt-3 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-800" role="alert">{{ invitationError() | t }}</p>
+                      }
+
+                      @if (invitationSuccess()) {
+                        <div class="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 rounded-lg border border-emerald-200 bg-emerald-50 px-3 py-2 text-sm text-emerald-800" role="status">
+                          <span class="min-w-0 break-words">{{ invitationSuccess() }}</span>
+                          @if (lastInvitationWhatsApp(); as link) {
+                            <a mat-stroked-button [href]="link" target="_blank" rel="noopener" class="!h-auto !min-h-10 !border-[#25D366] !bg-white !py-1.5 !text-[#128C7E]">
+                              <mat-icon>chat</mat-icon>{{ 'Share invite on WhatsApp' | t }}
+                            </a>
+                          }
+                        </div>
+                      }
+                    </form>
+                  }
+                </app-sent-invitations>
               }
 
-              <!-- MEMBERSHIP SUMMARY -->
-
-              <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-5" [attr.aria-label]="'Membership summary filters' | t">
-                <button type="button" class="rounded-xl border bg-white p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-[color:var(--zb-accent,#007979)] hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[color:var(--zb-accent,#007979)]" [class.border-[color:var(--zb-accent,#007979)]]="summaryFilter() === 'all'" [class.ring-2]="summaryFilter() === 'all'" [class.ring-teal-100]="summaryFilter() === 'all'" [attr.aria-pressed]="summaryFilter() === 'all'" (click)="selectSummaryFilter('all')">
-                  <div
-                    class="flex h-10 w-10 items-center justify-center rounded-lg bg-gray-100 text-gray-700"
+              <!-- MEMBERS: counts that filter, search, then the people by role -->
+              <div class="flex flex-wrap gap-2" role="group" [attr.aria-label]="'Membership summary filters' | t">
+                @for (item of summaryItems(); track item.id) {
+                  <button
+                    type="button"
+                    class="inline-flex min-h-10 items-center gap-2 rounded-full border px-3 text-sm transition hover:border-[color:var(--zb-accent,#007979)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--zb-accent,#007979)]"
+                    [class]="summaryFilter() === item.id ? 'border-[color:var(--zb-accent,#007979)] bg-teal-50 font-semibold text-gray-900' : 'border-gray-200 bg-white text-gray-700'"
+                    [attr.aria-pressed]="summaryFilter() === item.id"
+                    (click)="selectSummaryFilter(item.id)"
                   >
-                    <mat-icon>groups</mat-icon>
-                  </div>
-
-                  <p class="mt-2 text-sm text-gray-500">{{ 'Total memberships' | t }}</p>
-
-                  <p class="mt-1 text-3xl font-bold text-gray-900">
-                    {{ members().length }}
-                  </p>
-                </button>
-
-                <button type="button" class="rounded-xl border bg-white p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-[color:var(--zb-accent,#007979)] hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[color:var(--zb-accent,#007979)]" [class.border-[color:var(--zb-accent,#007979)]]="summaryFilter() === 'active'" [class.ring-2]="summaryFilter() === 'active'" [class.ring-teal-100]="summaryFilter() === 'active'" [attr.aria-pressed]="summaryFilter() === 'active'" (click)="selectSummaryFilter('active')">
-                  <div
-                    class="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700"
-                  >
-                    <mat-icon>check_circle</mat-icon>
-                  </div>
-
-                  <p class="mt-2 text-sm text-gray-500">{{ 'Active members' | t }}</p>
-
-                  <p class="mt-1 text-3xl font-bold text-gray-900">
-                    {{ activeMemberCount() }}
-                  </p>
-                </button>
-
-                <button type="button" class="rounded-xl border bg-white p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-[color:var(--zb-accent,#007979)] hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[color:var(--zb-accent,#007979)]" [class.border-[color:var(--zb-accent,#007979)]]="summaryFilter() === 'administrators'" [class.ring-2]="summaryFilter() === 'administrators'" [class.ring-teal-100]="summaryFilter() === 'administrators'" [attr.aria-pressed]="summaryFilter() === 'administrators'" (click)="selectSummaryFilter('administrators')">
-                  <div
-                    class="flex h-10 w-10 items-center justify-center rounded-lg bg-violet-50 text-violet-700"
-                  >
-                    <mat-icon>admin_panel_settings</mat-icon>
-                  </div>
-
-                  <p class="mt-2 text-sm text-gray-500">{{ 'Administrators' | t }}</p>
-
-                  <p class="mt-1 text-3xl font-bold text-gray-900">
-                    {{ administratorCount() }}
-                  </p>
-                </button>
-
-                <button type="button" class="rounded-xl border bg-white p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-[color:var(--zb-accent,#007979)] hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[color:var(--zb-accent,#007979)]" [class.border-[color:var(--zb-accent,#007979)]]="summaryFilter() === 'managers'" [class.ring-2]="summaryFilter() === 'managers'" [class.ring-teal-100]="summaryFilter() === 'managers'" [attr.aria-pressed]="summaryFilter() === 'managers'" (click)="selectSummaryFilter('managers')">
-                  <div
-                    class="flex h-10 w-10 items-center justify-center rounded-lg bg-blue-50 text-blue-700"
-                  >
-                    <mat-icon>supervisor_account</mat-icon>
-                  </div>
-
-                  <p class="mt-2 text-sm text-gray-500">{{ 'Managers' | t }}</p>
-
-                  <p class="mt-1 text-3xl font-bold text-gray-900">
-                    {{ managerCount() }}
-                  </p>
-                </button>
-
-                <button type="button" class="rounded-xl border bg-white p-5 text-left shadow-sm transition hover:-translate-y-0.5 hover:border-[color:var(--zb-accent,#007979)] hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[color:var(--zb-accent,#007979)]" [class.border-[color:var(--zb-accent,#007979)]]="summaryFilter() === 'staff'" [class.ring-2]="summaryFilter() === 'staff'" [class.ring-teal-100]="summaryFilter() === 'staff'" [attr.aria-pressed]="summaryFilter() === 'staff'" (click)="selectSummaryFilter('staff')">
-                  <div
-                    class="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-50 text-amber-700"
-                  >
-                    <mat-icon>badge</mat-icon>
-                  </div>
-
-                  <p class="mt-4 text-sm text-gray-500">{{ 'Staff' | t }}</p>
-
-                  <p class="mt-1 text-3xl font-bold text-gray-900">
-                    {{ staffCount() }}
-                  </p>
-                </button>
+                    {{ item.label | t }}
+                    <span class="font-bold text-gray-900">{{ item.count }}</span>
+                  </button>
+                }
               </div>
 
-              <!-- SEARCH AND FILTERS -->
+              <div class="mt-3 flex flex-wrap items-center gap-x-3 gap-y-3">
+                <div class="w-full sm:w-72">
+                  <mat-form-field appearance="outline" class="zb-field zb-search" subscriptSizing="dynamic">
+                    <mat-label>{{ 'Search memberships' | t }}</mat-label>
+                    <mat-icon matPrefix aria-hidden="true">search</mat-icon>
+                    <input matInput
+                      id="memberSearch"
+                      type="search"
+                      [value]="memberSearch()"
+                      (input)="setMemberSearch($any($event.target).value)"
+                      [placeholder]="'Search by name, email or role' | t"
+                    />
+                  </mat-form-field>
+                </div>
 
-              <section class="mt-5 rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-                <div class="grid gap-x-4 md:grid-cols-[1fr_220px]">
-                  <div>
-
-                    <mat-form-field appearance="outline" class="zb-field w-full sm:max-w-xs zb-search">
-                      <mat-label>{{ 'Search memberships' | t }}</mat-label>
-                      <mat-icon matPrefix aria-hidden="true">search</mat-icon>
-                      <input matInput
-                        id="memberSearch"
-                        type="search"
-                        [value]="memberSearch()"
-                        (input)="setMemberSearch($any($event.target).value)"
-                        [placeholder]="'Search by name, email or role' | t"
-                      />
-                    </mat-form-field>
-                  </div>
-
-                  <div>
-
-                    <mat-form-field appearance="outline" class="zb-field">
-                      <mat-label>{{ 'Membership status' | t }}</mat-label>
-                      <mat-select
-                      id="memberStatus"
-                      [value]="statusFilter()"
-                      (selectionChange)="setStatusFilter($event.value)"
-                    >
+                <div class="w-full sm:w-52">
+                  <mat-form-field appearance="outline" class="zb-field zb-field--flush zb-field--dense" subscriptSizing="dynamic">
+                    <mat-label>{{ 'Membership status' | t }}</mat-label>
+                    <mat-select id="memberStatus" [value]="statusFilter()" (selectionChange)="setStatusFilter($event.value)">
                       <mat-option value="all">{{ 'All memberships' | t }}</mat-option>
                       <mat-option value="active">{{ 'Active only' | t }}</mat-option>
                       <mat-option value="inactive">{{ 'Inactive only' | t }}</mat-option>
                     </mat-select>
-                    </mat-form-field>
-                  </div>
+                  </mat-form-field>
                 </div>
 
-                <div
-                  class="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 pt-4"
-                >
-                  <p class="text-sm text-gray-500">
-                    {{ 'Showing {0} of {1} memberships' | t: [filteredMembers().length, members().length] }}
-                  </p>
-
-                  <button
-                    mat-stroked-button
-                    type="button"
-                    [disabled]="membersLoading()"
-                    (click)="loadMembers()"
-                  >
-                    <mat-icon>refresh</mat-icon>
-                    {{ 'Refresh' | t }}
-                  </button>
+                <div class="flex flex-1 items-center justify-between gap-1 sm:justify-end">
+                  <p class="text-sm text-gray-600">{{ 'Showing {0} of {1} memberships' | t: [filteredMembers().length, members().length] }}</p>
+                  <button mat-icon-button type="button" [disabled]="membersLoading()" [attr.aria-label]="'Refresh' | t" [title]="'Refresh' | t" (click)="loadMembers()"><mat-icon>refresh</mat-icon></button>
                 </div>
-              </section>
-
-              <!-- ROLE-GROUPED MEMBER LIST -->
+              </div>
 
               @if (membersLoading()) {
-                <section
-                  class="mt-5 rounded-xl border border-gray-200 bg-white p-10 text-center shadow-sm"
-                >
-                  <mat-icon class="!h-10 !w-10 !text-[40px] text-[color:var(--zb-accent,#007979)]">
-                    progress_activity
-                  </mat-icon>
-
-                  <p class="mt-3 text-sm text-gray-600">{{ 'Loading organization memberships…' | t }}</p>
-                </section>
+                <p class="mt-3 flex items-center justify-center gap-2 rounded-lg border border-gray-200 p-4 text-sm text-gray-600" role="status">
+                  <mat-icon class="text-[color:var(--zb-accent,#007979)]" aria-hidden="true">progress_activity</mat-icon>
+                  {{ 'Loading organization memberships…' | t }}
+                </p>
               } @else if (!memberError() && filteredMembers().length === 0) {
-                <section
-                  class="mt-5 rounded-xl border border-gray-200 bg-white p-10 text-center shadow-sm"
-                >
-                  <div
-                    class="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-gray-100 text-gray-500"
-                  >
-                    <mat-icon class="!h-7 !w-7 !text-[28px]"> group_off </mat-icon>
-                  </div>
-
-                  <h3 class="mt-4 font-semibold text-gray-900">{{ 'No matching memberships' | t }}</h3>
-
-                  <p class="mt-2 text-sm text-gray-500">
-                    {{ 'Try changing your search or membership-status filter.' | t }}
-                  </p>
-                </section>
+                <div class="mt-3 rounded-lg border border-gray-200 p-4 text-center">
+                  <h3 class="text-sm font-semibold text-gray-900">{{ 'No matching memberships' | t }}</h3>
+                  <p class="mt-1 text-sm text-gray-600">{{ 'Try changing your search or membership-status filter.' | t }}</p>
+                </div>
               } @else if (!memberError()) {
-                <div class="mt-5 space-y-5">
+                <div class="mt-3 divide-y divide-gray-200 overflow-hidden rounded-lg border border-gray-200">
                   @for (group of roleGroups; track group.role) {
                     @if (membersForRole(group.role).length > 0) {
-                      <section
-                        class="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm"
-                      >
-                        <div
-                          class="flex items-center justify-between gap-3 border-b border-gray-100 px-5 py-4"
-                        >
-                          <div class="flex items-center gap-3">
-                            <div
-                              class="flex h-10 w-10 items-center justify-center rounded-lg"
-                              [class.bg-amber-50]="group.role === 'org_owner'"
-                              [class.text-amber-700]="group.role === 'org_owner'"
-                              [class.bg-violet-50]="group.role === 'org_admin'"
-                              [class.text-violet-700]="group.role === 'org_admin'"
-                              [class.bg-blue-50]="group.role === 'org_manager'"
-                              [class.text-blue-700]="group.role === 'org_manager'"
-                              [class.bg-teal-50]="group.role === 'org_staff'"
-                              [class.text-teal-700]="group.role === 'org_staff'"
-                              [class.bg-gray-100]="group.role === 'org_member'"
-                              [class.text-gray-700]="group.role === 'org_member'"
-                            >
-                              <mat-icon>{{ group.icon }}</mat-icon>
-                            </div>
-
-                            <div>
-                              <h3 class="font-semibold text-gray-900">
-                                {{ group.title | t }}
-                              </h3>
-
-                              <p class="mt-0.5 text-xs text-gray-500">
-                                {{ group.description | t }}
-                              </p>
-                            </div>
-                          </div>
-
-                          <span
-                            class="rounded-full bg-gray-100 px-3 py-1 text-sm font-semibold text-gray-700"
-                          >
-                            {{ membersForRole(group.role).length }}
-                          </span>
+                      <section [attr.aria-label]="group.title | t">
+                        <div class="flex items-center gap-2 border-b border-gray-100 bg-gray-50 px-3 py-2">
+                          <mat-icon class="shrink-0 !text-[color:var(--zb-accent,#007979)]" aria-hidden="true">{{ group.icon }}</mat-icon>
+                          <h3 class="shrink-0 text-sm font-semibold text-gray-900">{{ group.title | t }} ({{ membersForRole(group.role).length }})</h3>
+                          <p class="hidden min-w-0 truncate text-sm text-gray-600 md:block">{{ group.description | t }}</p>
                         </div>
 
                         <div class="divide-y divide-gray-100">
                           @for (member of membersForRole(group.role); track member.id) {
-                            <article
-                              class="flex flex-col gap-3 px-5 py-4 sm:flex-row sm:items-center sm:justify-between"
-                            >
+                            <article class="flex flex-col gap-2 px-3 py-2 sm:flex-row sm:items-center sm:justify-between">
                               <div class="flex min-w-0 items-center gap-3">
                                 <a
                                   [routerLink]="memberProfileRoute(member)"
-                                  [attr.aria-label]="'View profile of ' + memberName(member)"
+                                  [attr.aria-label]="'View profile of {0}' | t: [memberName(member)]"
                                   [title]="'View profile' | t"
-                                  class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-gray-100 font-semibold text-gray-600 transition hover:bg-teal-50 hover:text-[color:var(--zb-accent,#007979)] hover:ring-2 hover:ring-[color:var(--zb-accent,#007979)]/30 focus:outline-none focus:ring-2 focus:ring-[color:var(--zb-accent,#007979)]"
+                                  class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gray-100 text-sm font-semibold text-gray-600 transition hover:bg-teal-50 hover:text-[color:var(--zb-accent,#007979)] focus:outline-none focus:ring-2 focus:ring-[color:var(--zb-accent,#007979)]"
                                 >
                                   {{ initials(member) }}
                                 </a>
 
                                 <div class="min-w-0">
-                                  <a
-                                    [routerLink]="memberProfileRoute(member)"
-                                    class="block break-words text-sm font-semibold text-gray-900 hover:text-[color:var(--zb-accent,#007979)] hover:underline"
-                                  >
-                                    {{ memberName(member) }}
-                                  </a>
+                                  <div class="flex flex-wrap items-center gap-x-2">
+                                    <a
+                                      [routerLink]="memberProfileRoute(member)"
+                                      class="break-words text-sm font-semibold text-gray-900 hover:text-[color:var(--zb-accent,#007979)] hover:underline"
+                                    >{{ memberName(member) }}</a>
+                                    <span
+                                      class="rounded-full px-2 py-0.5 text-xs font-semibold"
+                                      [class]="member.active ? 'bg-emerald-50 text-emerald-700' : 'bg-gray-100 text-gray-600'"
+                                    >{{ member.active ? ('Active' | t) : ('Inactive' | t) }}</span>
+                                  </div>
 
                                   @if (memberEmail(member); as email) {
-                                    <p class="mt-1 break-all text-xs text-gray-500">{{ email }}</p>
+                                    <p class="break-all text-xs text-gray-600">{{ email }}</p>
                                   }
                                 </div>
                               </div>
 
-                              <div class="flex flex-wrap items-center gap-2 sm:justify-end">
-                                <span
-                                  class="rounded-full px-2.5 py-1 text-xs font-semibold"
-                                  [class.bg-emerald-50]="member.active"
-                                  [class.text-emerald-700]="member.active"
-                                  [class.bg-gray-100]="!member.active"
-                                  [class.text-gray-600]="!member.active"
-                                >
-                                  {{ member.active ? ('Active' | t) : ('Inactive' | t) }}
-                                </span>
+                              @if (canEditMember(member)) {
+                                <div class="flex shrink-0 items-center gap-2">
+                                  <div class="min-w-0 flex-1 sm:w-44 sm:flex-none">
+                                    <mat-form-field appearance="outline" class="zb-field zb-field--flush zb-field--dense" subscriptSizing="dynamic">
+                                      <mat-label>{{ 'Role' | t }}</mat-label>
+                                      <mat-select
+                                        [value]="member.role"
+                                        [disabled]="updatingMemberId() === member.id"
+                                        (selectionChange)="changeMemberRole(member, $event.value)"
+                                      >
+                                        @for (role of assignableRoles(); track role) {
+                                          <mat-option [value]="role">{{ roleLabel(role) | t }}</mat-option>
+                                        }
+                                      </mat-select>
+                                    </mat-form-field>
+                                  </div>
 
-                                @if (canEditMember(member)) {
-                                  <mat-form-field
-                                    appearance="outline"
-                                    class="zb-field zb-field--flush zb-field--dense w-44"
-                                    subscriptSizing="dynamic"
-                                  >
-                                    <mat-label>{{ 'Role' | t }}</mat-label>
-                                    <mat-select
-                                      [value]="member.role"
-                                      [disabled]="updatingMemberId() === member.id"
-                                      (selectionChange)="changeMemberRole(member, $event.value)"
-                                    >
-                                      @for (role of assignableRoles(); track role) {
-                                        <mat-option [value]="role">{{ roleLabel(role) | t }}</mat-option>
-                                      }
-                                    </mat-select>
-                                  </mat-form-field>
-
-                                  <button
-                                    mat-stroked-button
-                                    type="button"
-                                    [disabled]="updatingMemberId() === member.id"
-                                    (click)="toggleMemberActive(member)"
-                                  >
+                                  <button mat-stroked-button type="button" [disabled]="updatingMemberId() === member.id" (click)="toggleMemberActive(member)">
                                     <mat-icon>{{ member.active ? 'person_off' : 'person_check' }}</mat-icon>
                                     {{ member.active ? ('Deactivate' | t) : ('Reactivate' | t) }}
                                   </button>
-                                } @else {
-                                  <span
-                                    class="rounded-full bg-teal-50 px-2.5 py-1 text-xs font-semibold text-[color:var(--zb-accent,#007979)]"
-                                  >
-                                    {{ roleLabel(member.role) | t }}
-                                  </span>
-                                }
-                              </div>
+                                </div>
+                              }
                             </article>
                           }
                         </div>
@@ -948,19 +740,7 @@ interface PageSearchItem {
                 </div>
               }
 
-              <div
-                class="mt-5 flex items-start gap-3 rounded-xl border border-blue-200 bg-blue-50 p-4"
-              >
-                <mat-icon class="text-blue-700">info</mat-icon>
-
-                <div>
-                  <h3 class="text-sm font-semibold text-blue-900">{{ 'About organization access' | t }}</h3>
-
-                  <p class="mt-1 text-sm text-blue-800">
-                    {{ 'Organization memberships are separate from platform administrator roles. Role changes and membership removal will be enabled after the corresponding authorization safeguards are verified.' | t }}
-                  </p>
-                </div>
-              </div>
+              <p class="mt-3 text-sm text-gray-600">{{ 'Organization memberships are separate from platform administrator roles.' | t }}</p>
               </div>
             }
           </section>
@@ -1406,6 +1186,15 @@ export class OrganizationManagementComponent implements OnInit {
   protected readonly statusFilter = signal<MemberStatusFilter>('all');
   protected readonly summaryFilter = signal<MemberSummaryFilter>('all');
 
+  /** The counts above the members; pressing one filters the list. */
+  protected readonly summaryItems = computed<{ id: MemberSummaryFilter; label: string; count: number }[]>(() => [
+    { id: 'all', label: 'Total memberships', count: this.members().length },
+    { id: 'active', label: 'Active members', count: this.activeMemberCount() },
+    { id: 'administrators', label: 'Administrators', count: this.administratorCount() },
+    { id: 'managers', label: 'Managers', count: this.managerCount() },
+    { id: 'staff', label: 'Staff', count: this.staffCount() },
+  ]);
+
   protected readonly inviteFormVisible = signal(false);
 
   // ---------- Search this page ----------
@@ -1524,6 +1313,9 @@ export class OrganizationManagementComponent implements OnInit {
   protected readonly lastInvitationWhatsApp = signal('');
   private readonly i18n = inject(I18nService);
 
+  private readonly inviteEmailInput = viewChild<ElementRef<HTMLInputElement>>('inviteEmailInput');
+  private readonly inviteButton = viewChild('inviteButton', { read: ElementRef<HTMLButtonElement> });
+  protected readonly inviteEmailErrors = inviteEmailErrors;
   protected inviteEmail = '';
   protected inviteRole: Exclude<OrganizationMembershipRole, 'org_owner'> = 'org_member';
 
@@ -2011,9 +1803,14 @@ export class OrganizationManagementComponent implements OnInit {
       this.inviteEmail = '';
       this.inviteRole = 'org_member';
     }
+
+    // Keyboard: into the form when it opens, back to the button when it closes.
+    setTimeout(() =>
+      (this.inviteFormVisible() ? this.inviteEmailInput() : this.inviteButton())?.nativeElement.focus({ preventScroll: true }),
+    );
   }
 
-  protected async sendInvitation(): Promise<void> {
+  protected async sendInvitation(form: NgForm): Promise<void> {
     if (!this.canManageMembers() || !this.assignableRoles().includes(this.inviteRole)) {
       this.invitationError.set('You can only invite people to roles below your own.');
       return;
@@ -2057,7 +1854,10 @@ export class OrganizationManagementComponent implements OnInit {
       }
 
       this.invitationSuccess.set(
-        `Invitation created for ${result.data.email}. The invitation expires on ${new Date(result.data.expiresAt).toLocaleDateString()}.`,
+        this.i18n.t('Invitation created for {0}. The invitation expires on {1}.', [
+          result.data.email,
+          new Date(result.data.expiresAt).toLocaleDateString(this.i18n.language() === 'fr' ? 'fr-FR' : 'en-US', { dateStyle: 'medium' }),
+        ]),
       );
 
       const organizationName = this.organizationStore.selectedOrganization()?.name ?? 'Zebron';
@@ -2066,8 +1866,8 @@ export class OrganizationManagementComponent implements OnInit {
           `\n${invitationAcceptUrl(result.data.invitationId)}`,
       ));
 
-      this.inviteEmail = '';
-      this.inviteRole = 'org_member';
+      // A new, unsent form: only emptying the fields would show the email as missing.
+      form.resetForm({ inviteEmail: '', inviteRole: 'org_member' });
       this.invitationsVersion.update((version) => version + 1);
     } catch (error: unknown) {
       console.error('Failed to create organization invitation.', error);
