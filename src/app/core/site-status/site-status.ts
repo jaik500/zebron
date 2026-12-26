@@ -48,6 +48,7 @@ const PATHS: readonly [RegExp, string][] = [
   [/^\/partner\/org\/[^/]+\/mailbox(\/|$)/, 'mailbox'],
   [/^\/partner\/org\/[^/]+\/knowledge(\/|$)/, 'knowledge'],
   [/^\/partner\/org\/[^/]+\/inventory(\/|$)/, 'assets-inventory'],
+  [/^\/partner\/org\/[^/]+\/educore(\/|$)/, 'educore'],
 ];
 
 const pathOf = (url: string) => url.split(/[?#]/)[0].replace(/\/+$/, '') || '/';

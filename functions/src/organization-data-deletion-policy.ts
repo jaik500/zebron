@@ -30,7 +30,7 @@ export const isDataApplication = (value: unknown): value is DataApplicationId =>
   typeof value === "string" && Object.prototype.hasOwnProperty.call(DATA_APPLICATIONS, value);
 
 /** What the till keeps under each store (the zebron-pos repository). */
-const POS_STORE_COLLECTIONS = ["products", "sales", "stockMovements", "registers", "tillEvents", "dayCloses", "refunds", "settings"];
+const POS_STORE_COLLECTIONS = ["products", "sales", "stockMovements", "registers", "tillEvents", "dayCloses", "refunds", "settings", "salesFigures", "salesMonths", "salesDays"];
 /** The ones Zebron Assets & Inventory works with too: its stock and the stock's history. */
 export const SHARED_WITH_INVENTORY = ["products", "stockMovements"];
 /** The till's own records: a store that has any of them is in use by the till. */
@@ -47,14 +47,22 @@ export const INVENTORY_NESTED: Readonly<Record<string, readonly string[]>> = {
 export const PHOTOS_MAX_BYTES = 200 * 1024 * 1024;
 
 /**
+ * What Zebron EduCore keeps in the same place: everything of its schools
+ * (ZEB-EDU-ARC-001 section 3.1). Deleting the data of the other two
+ * applications never touches it.
+ */
+export const SCHOOLS_COLLECTION = "schools";
+
+/**
  * Whether a collection of tenants/{id} belongs to Assets & Inventory:
- * everything but the stores, which the till works with too.
+ * everything but the stores, which the till works with too, and the schools
+ * of Zebron EduCore.
  *
  * @param {string} name The collection.
  * @return {boolean} True when it is Assets & Inventory's.
  */
 export function isInventoryCollection(name: string): boolean {
-  return name !== "stores";
+  return name !== "stores" && name !== SCHOOLS_COLLECTION;
 }
 
 /**

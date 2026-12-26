@@ -255,6 +255,19 @@ export const APPLICATION_PROVISIONING_POLICIES = {
   },
 
   /**
+   * Zebron EduCore, the school application (ZEB-EDU-ARC-001). Being built:
+   * only the staging project can switch it on, until the owner releases it.
+   * Its data home is the one of Assets & Inventory (pos-tenants.ts).
+   */
+  educore: {
+    applicationId: "educore",
+    provisioningStrategy: "default",
+    autoProvision: true,
+    enabled: process.env.GCLOUD_PROJECT === "zebron-staging",
+    dependencies: ["core"],
+  },
+
+  /**
    * Tax Pay Calculator application.
    */
   "tax-pay": {
@@ -325,10 +338,10 @@ export function expandApplicationRequest(
   return [...(APPLICATION_BUNDLES[applicationId] ?? [applicationId])];
 }
 
-/** Whether an id can be requested: a provisioning policy or a bundle. */
+/** Whether an id can be requested: an enabled policy or a bundle. */
 export function isRequestableApplication(
   applicationId: string,
 ): boolean {
-  return applicationId in APPLICATION_PROVISIONING_POLICIES
+  return getApplicationProvisioningPolicy(applicationId)?.enabled === true
     || applicationId in APPLICATION_BUNDLES;
 }

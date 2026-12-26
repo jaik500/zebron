@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, input, signal, viewChild } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
-import { MatMenuModule } from '@angular/material/menu';
+import { MatMenu, MatMenuModule } from '@angular/material/menu';
 
 import { I18nService } from '../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
@@ -28,7 +28,8 @@ import { PersonalDashboardsService } from './personal-dashboards.service';
  * the dashboard picker (★ = default), the page filters, a menu (New
  * dashboard, Set as default, Reset to default, Delete dashboard), the
  * engine's grid, and the engine's builder for Customize. The page keeps its
- * own title bar and calls customize() and refresh() from it.
+ * own title bar and calls customize() and refresh() from it. With menuInBar,
+ * phones have no ⋮ beside the picker: the page's bar opens optionsMenu().
  *
  *   <app-personal-dashboards #board="personalDashboards" [area]="area" [context]="context">
  *     <span dashboardFilters>…</span>   after the filters
@@ -57,7 +58,7 @@ import { PersonalDashboardsService } from './personal-dashboards.service';
               <option [value]="dashboard.id" [selected]="dashboard.id === current()?.id">{{ dashboard.name | t }}{{ dashboard.id === layouts()!.defaultId ? ' ★' : '' }}</option>
             }
           </select>
-          <button type="button" class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50" [matMenuTriggerFor]="menu" [attr.aria-label]="'Dashboard options' | t" [title]="'Dashboard options' | t">
+          <button type="button" class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:bg-slate-50" [class.max-sm:hidden]="menuInBar()" [matMenuTriggerFor]="menu" [attr.aria-label]="'Dashboard options' | t" [title]="'Dashboard options' | t">
             <mat-icon aria-hidden="true">more_vert</mat-icon>
           </button>
           @for (filter of area().filters; track filter.key) {
@@ -140,12 +141,16 @@ export class PersonalDashboardsComponent implements OnInit {
   readonly area = input.required<PersonalArea>();
   /** Who is looking (the page's context; the area, filters and revision are added here). */
   readonly context = input.required<DashboardContext>();
+  /** The page's title bar has the ⋮ button on phones. */
+  readonly menuInBar = input(false);
 
   private readonly service = inject(PersonalDashboardsService);
   private readonly sources = inject(DashboardDataSourceRegistry);
   private readonly confirmation = inject(ConfirmationService);
   private readonly i18n = inject(I18nService);
   private readonly builder = viewChild(DashboardBuilderComponent);
+  /** The ⋮ menu, for a button in the page's title bar (undefined until the dashboards are loaded). */
+  readonly optionsMenu = viewChild<MatMenu>('menu');
 
   protected readonly maxDashboards = MAX_PERSONAL_DASHBOARDS;
   protected readonly maxWidgets = computed(() => maxWidgetsOf(this.area()));

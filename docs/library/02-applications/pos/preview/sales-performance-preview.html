@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sales performance preview</title>
+<meta name="claude:search" content="A clickable preview of a sales performance page for a shop till, in English and French, with an invented shop. A visitor chooses a period, a store, a till or a cashier and compares sales, average sale, payment mix, refunds and cash differences with the previous period and last year. A key figures dashboard, or sales report.">
+<style>
+/* The look of Zebron POS (zebron-pos/src/styles.scss), which has a light theme only. */
+:root{color-scheme:light;--ink:#0f172a;--ink2:#334155;--muted:#5b6b80;--line:#e2e8f0;--bg:#f1f5f9;--card:#fff;--accent:#0f766e;--dark:#115e59;--warn:#a34a06;--old:#7f8ea3;--mtn:#d19a00;--orange:#c2410c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow-x:clip}
+h2,h3,p{margin:0}h2{font-size:18px}h3{font-size:16px}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.note{background:#fef3c7;color:#713f12;font-size:14px;padding:8px 16px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;justify-content:space-between}
+.lang{display:flex;gap:6px}.lang button{min-height:44px;min-width:52px;border:1px solid #b08a3c;border-radius:8px;background:#fff;font-weight:600}
+.lang [aria-pressed=true]{background:#713f12;color:#fff;border-color:#713f12}
+.app{background:var(--ink);color:#fff;display:flex;align-items:center;gap:12px;padding:6px 8px 6px 16px;position:relative}
+.app b{flex:1;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.app>button{width:44px;height:44px;border:0;background:none;color:#fff;font-size:24px;border-radius:8px}
+.app>button:focus-visible{outline-color:#fff}
+.menu{position:absolute;right:8px;top:52px;z-index:5;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px #0f172a40;padding:6px;width:240px}
+.menu span{display:block;padding:9px 12px;border-radius:8px;color:var(--muted)}.menu .on{background:#ecfdf5;color:var(--dark);font-weight:700}
+main{max-width:1200px;margin:auto;padding:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.head{background:var(--dark);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 16px}
+.head button{min-height:44px;padding:0 14px;border:1px solid #ffffff80;border-radius:8px;background:none;color:#fff;font-weight:600;font-size:14px}
+.head button:focus-visible{outline-color:#fff}
+.filters{display:flex;flex-wrap:wrap;gap:8px 16px;padding:10px 16px;background:#f8fafc;border-bottom:1px solid var(--line)}
+.filters label{font-size:13px;font-weight:600;color:var(--ink2);display:grid;gap:2px}
+select,input[type=date]{min-height:44px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;padding:0 8px;font-size:16px;font-weight:400;width:100%}
+.body{padding:14px 16px 18px;display:grid;gap:20px}
+.dates{font-size:14px;color:var(--ink2);display:grid;gap:2px}.dates b{color:var(--ink)}
+.warnbox{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:8px 12px;font-size:14px;color:#713f12}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.k{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:3px;align-content:start}
+.k.big{grid-column:span 2;background:#f0fdfa;border-color:#99d5cd}
+.k>span{font-size:14px;color:var(--ink2);font-weight:600}.k strong{font-size:22px;line-height:1.2;letter-spacing:-.01em}.k.big strong{font-size:34px}
+.k small,.d{font-size:13px;color:var(--ink2)}.d b{color:var(--ink)}.d.good b{color:#166534}.d.bad b{color:var(--warn)}
+.row{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:8px}
+.seg{display:flex;border:1px solid #cbd5e1;border-radius:10px;overflow:hidden}.seg button{min-height:44px;border:0;background:#fff;padding:0 14px;font-size:14px;font-weight:600}
+.seg [aria-pressed=true]{background:var(--accent);color:#fff}.seg button:focus-visible{outline-offset:-3px}.seg button:disabled{color:#94a3b8;cursor:not-allowed}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--ink2)}.legend i{display:inline-block;width:18px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.plot{position:relative}svg{display:block;width:100%;height:230px;touch-action:pan-y}svg text{font-size:12px;fill:#5b6b80}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:#fff;border-radius:8px;padding:6px 10px;font-size:13px;white-space:nowrap}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.mix{display:flex;gap:2px;height:10px;margin:4px 0 10px}.mix i{border-radius:3px}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;font-size:13px;color:var(--muted);font-weight:600;padding:8px;border-bottom:1px solid var(--line);background:#f8fafc;white-space:nowrap}
+td{padding:9px 8px;border-bottom:1px solid var(--line)}td.name{white-space:nowrap}td.wide2{min-width:170px}.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dot{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:8px}
+.more{min-height:44px;margin-top:8px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;padding:0 16px;font-weight:600;font-size:14px}
+.later{border:1px dashed #94a3b8;border-radius:12px;padding:12px 14px;font-size:14px;color:var(--ink2)}
+.foot{font-size:13px;color:var(--muted)}
+dialog{border:0;border-radius:14px;padding:18px;max-width:min(720px,94vw);color:var(--ink)}dialog::backdrop{background:#0f172a99}
+dialog pre{overflow-x:auto;background:var(--bg);border-radius:8px;padding:10px;font-size:13px}dialog>*+*{margin-top:12px}
+[hidden]{display:none!important}
+@media(max-width:760px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){main{padding:8px}.head,.filters,.body{padding-left:10px;padding-right:10px}.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}.wide{grid-column:1/-1}.k strong{font-size:19px}.k.big strong{font-size:30px}.seg button{padding:0 10px}th.name,td.name{position:sticky;left:0;background:#fff;max-width:40vw}th.name{background:#f8fafc}}
+</style>
+</head>
+<body>
+<div class="note"><span id="note"></span><div class="lang" role="group" aria-label="Language / Langue"><button id="en">EN</button><button id="fr">FR</button></div></div>
+<div class="app"><b>Marché Exemple · Centre</b><button id="dots" aria-label="Menu" aria-expanded="false">⋮</button><div class="menu" id="menu" hidden></div></div>
+<main><section class="card">
+<header class="head"><h2 id="title"></h2><button id="export"></button></header>
+<div class="filters" id="filters"></div>
+<div class="body" id="body"></div>
+</section></main>
+<dialog id="file" aria-labelledby="filet"></dialog>
+<script>
+{
+const $=id=>document.getElementById(id);
+const S={lang:'en',period:'30',from:'2026-12-01',to:'2026-12-24',store:'',till:'',cashier:'',versus:'prev',by:'store',all:false};
+const t=(en,fr)=>S.lang==='fr'?fr:en;
+/* ---- days: whole numbers since 1970 ---- */
+const day=s=>Date.parse(s+'T00:00Z')/864e5, iso=d=>new Date(d*864e5).toISOString().slice(0,10);
+const ymd=d=>{const x=new Date(d*864e5);return[x.getUTCFullYear(),x.getUTCMonth(),x.getUTCDate()]}, mk=(y,m,d)=>Date.UTC(y,m,d)/864e5;
+const lastYear=d=>{const[y,m,x]=ymd(d);return m===1&&x===29?mk(y-1,1,28):mk(y-1,m,x)};
+const TODAY=day('2026-12-26'), HOUR=14;
+const show=(d,o={day:'numeric',month:'short',year:'numeric'})=>new Date(d*864e5).toLocaleDateString(S.lang==='fr'?'fr-FR':'en-GB',{timeZone:'UTC',...o});
+const span=(a,b)=>a===b?show(a):`${show(a,ymd(a)[0]===ymd(b)[0]?{day:'numeric',month:'short'}:undefined)} – ${show(b)}`;
+/* ---- invented shop ---- */
+const STORES={Centre:{first:day('2025-11-10'),tills:{C1:['Amina','Clarisse'],C2:['Boris','Clarisse']},size:128},Riverside:{first:day('2026-09-14'),tills:{C1:['Daniel','Esther']},size:74}};
+const rnd=(...k)=>{let h=2166136261;for(const c of k.join('|'))h=Math.imul(h^c.charCodeAt(0),16777619);h^=h>>>13;h=Math.imul(h,1274126177);return((h^h>>>16)>>>0)/4294967296};
+const W=[2,5,7,6,5,7,8,6,5,7,12,14,11,5], share=h=>W.slice(0,Math.max(0,h-7)).reduce((a,b)=>a+b,0)/100; // 7:00 to 21:00
+const cache=new Map();
+function rows(d){
+  if(cache.has(d))return cache.get(d);
+  const out=[],[,m]=ymd(d),wd=(d+4)%7;
+  for(const[store,s]of Object.entries(STORES)){
+    if(d<s.first)continue;
+    for(const[till,team]of Object.entries(s.tills))team.forEach((cashier,i)=>{
+      const growth=1+(d-day('2026-06-01'))/900, week=[1.15,.85,.9,.95,1,1.2,1.35][wd], season=m===11?1.18:m===0?.86:1;
+      const n=Math.round(s.size/2*(i?.35:.72)*growth*week*season*(.86+.28*rnd(d,store,till,cashier)));
+      const total=Math.round(n*(2950+700*rnd(d,cashier,'a'))/50)*50, mtn=Math.round(total*(.2+(d-day('2026-01-01'))/3600+.05*rnd(d,till,'m'))/50)*50, orange=Math.round(total*(.12+.04*rnd(d,till,'o'))/50)*50;
+      const ev=(k,p,max,v)=>{const c=rnd(d,store,till,cashier,k)<p?1+Math.floor(rnd(d,cashier,k,'c')*max):0;return[c,Math.round(c*v*(.5+rnd(d,cashier,k,'v'))/50)*50]};
+      const[refN,ref]=ev('r',.16,2,2600),[canN,can]=ev('x',.3,2,3100),[remN,rem]=ev('l',.5,3,950);
+      out.push({store,till,cashier,n,total,cash:total-mtn-orange,mtn,orange,refN,ref,canN,can,remN,rem});
+    });
+  }
+  cache.set(d,out);return out;
+}
+/* One close per till and day; the drawer is counted per till. */
+const closeOf=(d,store,till)=>{const r=rnd(d,store,till,'z');if(r<.03)return null;const x=rnd(d,store,till,'q');return x<.62?0:Math.round((x<.88?-1:1)*(100+2400*rnd(d,store,till,'w'))/50)*50};
+const chosen=r=>(!S.store||r.store===S.store)&&(!S.till||r.till===S.till)&&(!S.cashier||r.cashier===S.cashier);
+const F=['n','total','cash','mtn','orange','refN','ref','canN','can','remN','rem'];
+const zero=()=>Object.fromEntries(F.map(f=>[f,0]));
+const add=(sum,r,k=1)=>{const p={};for(const f of F)p[f]=k===1?r[f]:/N$|^n$/.test(f)?Math.round(r[f]*k):Math.round(r[f]*k/50)*50;p.cash=p.total-p.mtn-p.orange;for(const f of F)sum[f]+=p[f]};
+function sums(a,b,cut,keep=chosen){
+  const s=zero();s.miss=s.extra=s.open=0;
+  for(let d=a;d<=b;d++){
+    for(const r of rows(d))if(keep(r))add(s,r,cut&&d===b?share(HOUR):1);
+    if(cut&&d===b)continue; // the day in progress is not closed yet
+    for(const[store,x]of Object.entries(STORES))for(const till of Object.keys(x.tills))if(d>=x.first&&keep({store,till,cashier:S.cashier})){
+      const c=closeOf(d,store,till);if(c===null)s.open++;else if(c<0)s.miss-=c;else s.extra+=c}
+  }
+  return s;
+}
+const firstDay=()=>Math.min(...Object.entries(STORES).filter(([k,x])=>(!S.store||S.store===k)&&(!S.till||x.tills[S.till])&&(!S.cashier||Object.values(x.tills).flat().includes(S.cashier))).map(([,x])=>x.first));
+/* ---- periods (section 4.3 of the design) ---- */
+function periods(){
+  const[y,m]=ymd(TODAY),P=S.period;let a,b=TODAY,pa,pb;
+  if(P==='1'||P==='7'||P==='30'){a=TODAY-P+1;pa=a-P;pb=a-1}
+  if(P==='month'){a=mk(y,m,1);pa=mk(y,m-1,1);pb=Math.min(pa+(b-a),a-1)}
+  if(P==='last'){a=mk(y,m-1,1);b=mk(y,m,1)-1;pa=mk(y,m-2,1);pb=a-1}
+  if(P==='year')a=mk(y,0,1);
+  if(P==='custom'){a=day(S.from);b=day(S.to);pb=a-1;pa=a-(b-a+1)}
+  const cut=b===TODAY;
+  return{a,b,cut,prev:pa===undefined?null:{a:pa,b:pb},year:{a:lastYear(a),b:lastYear(b)}};
+}
+/* ---- words ---- */
+const num=x=>Math.round(x).toLocaleString('fr-FR').replace(/\s/g,'\u202f'), money=x=>(x<0?'−':'')+num(Math.abs(x))+'\u00a0F';
+const pct=x=>(x>0?'+':x<0?'−':'')+(Math.abs(x)<10?Math.abs(x).toFixed(1).replace(/\.0$/,''):Math.round(Math.abs(x))).toString().replace('.',t('.',','))+t('%','\u00a0%');
+const versus=k=>k==='prev'?(S.period==='1'?t('vs yesterday','vs hier'):t('vs previous period','vs période précédente')):t('vs last year','vs an dernier');
+function delta(now,old,k,good,fmt=money){
+  if(!old)return`<div class="d">— ${versus(k)}</div>`;
+  const[x,o]=[now,old];
+  if(!o)return`<div class="d"><b>${x?'+'+fmt(x):'='}</b> ${versus(k)} ${t('(0 before)','(0 avant)')}</div>`;
+  const c=(x-o)/o*100, same=Math.abs(c)<.05;
+  return`<div class="d ${same||!good?'':(c>0)===(good>0)?'good':'bad'}"><b>${same?'=':(c>0?'▲ ':'▼ ')+pct(c)}</b> ${versus(k)}</div>`;
+}
+/* ---- page ---- */
+const opt=(v,l,s)=>`<option value="${v}"${v===s?' selected':''}>${l}</option>`;
+function filters(){
+  const tills=[...new Set(Object.entries(STORES).filter(([k])=>!S.store||k===S.store).flatMap(([,x])=>Object.keys(x.tills)))];
+  const team=[...new Set(Object.entries(STORES).filter(([k])=>!S.store||k===S.store).flatMap(([,x])=>Object.entries(x.tills).filter(([k])=>!S.till||k===S.till).flatMap(([,p])=>p)))].sort();
+  if(!tills.includes(S.till))S.till='';if(!team.includes(S.cashier))S.cashier='';
+  const P=[['1',t("Today",'Aujourd’hui')],['7',t('7 days','7 jours')],['30',t('30 days','30 jours')],['month',t('This month','Ce mois')],['last',t('Last month','Mois dernier')],['year',t('This year','Cette année')],['custom',t('Custom dates…','Dates au choix…')]];
+  $('filters').innerHTML=`<label>${t('Period','Période')}<select id="period">${P.map(p=>opt(...p,S.period)).join('')}</select></label>
+  ${S.period==='custom'?`<label>${t('From','Du')}<input type="date" id="from" value="${S.from}" min="2025-11-10" max="${iso(TODAY)}"></label><label>${t('To','Au')}<input type="date" id="to" value="${S.to}" min="2025-11-10" max="${iso(TODAY)}"></label>`:''}
+  <label>${t('Store','Magasin')}<select id="store">${opt('',t('All stores','Tous les magasins'),S.store)}${Object.keys(STORES).map(x=>opt(x,x,S.store)).join('')}</select></label>
+  <label>${t('Till','Caisse')}<select id="till">${opt('',t('All tills','Toutes les caisses'),S.till)}${tills.map(x=>opt(x,x,S.till)).join('')}</select></label>
+  <label>${t('Cashier','Caissier')}<select id="cashier">${opt('',t('All cashiers','Tous les caissiers'),S.cashier)}${team.map(x=>opt(x,x,S.cashier)).join('')}</select></label>`;
+}
+let P,now,old,plotData;
+function compute(){
+  P=periods();const first=firstDay();now=sums(P.a,P.b,P.cut);old={};
+  for(const k of['prev','year']){const r=P[k];if(r&&r.a>=first){old[k]=sums(r.a,r.b,P.cut);old[k].days=r.b-r.a+1}}
+  now.days=P.b-P.a+1;
+  if(!P.prev&&S.versus==='prev')S.versus='year';
+}
+const keys=()=>P.prev?['prev','year']:['year'];
+/* Periods of different lengths are compared by their average per day. */
+const norm=(k,f)=>old[k]&&{v:f(old[k])*(now.days/old[k].days)};
+const deltas=(f,good,fmt,plain)=>keys().map(k=>delta(f(now),old[k]&&(plain?f(old[k]):norm(k,f).v),k,good,fmt)).join('');
+const tile=(label,value,under,d,big)=>`<div class="k${big?' big':''}"><span>${label}</span><strong>${value}</strong>${under?`<small>${under}</small>`:''}${d}</div>`;
+function buckets(a,b,cut){
+  const out=[];
+  if(a===b){const s=sums(a,b,false);for(let h=7;h<(cut?HOUR:21);h++)out.push({l:h+t(':00',' h'),v:Math.round(s.total*W[h-7]/100/50)*50});return out}
+  if(b-a>61){for(let d=a;d<=b;){const[y,m]=ymd(d),e=Math.min(mk(y,m+1,1)-1,b);out.push({a:d,b:e,l:show(d,{month:'short'}),v:sums(d,e,cut&&e===b).total});d=e+1}return out}
+  for(let d=a;d<=b;d++)out.push({a:d,b:d,l:show(d,{day:'numeric',month:'short'}),v:sums(d,d,cut&&d===b).total});
+  return out;
+}
+function body(){
+  compute();
+  const less=now.total-now.ref, L=[], first=firstDay();
+  const line=(k,name)=>{const r=P[k];if(!r)return'';return`<span>${name}: ${span(r.a,r.b)}${old[k]?'':` · <b>${t('no comparison: no figures before','pas de comparaison : aucun chiffre avant le')} ${show(first)}</b>`}</span>`};
+  if(P.cut)L.push(S.period==='1'?t('Compared up to 14:00 on both days. The Journal has today to the minute.','Comparé jusqu’à 14 h les deux jours. Le Journal montre la journée à la minute.'):t('The last day stops at 14:00 on both sides, because today is not finished.','Le dernier jour s’arrête à 14 h des deux côtés, car la journée n’est pas finie.'));
+  for(const k of keys())if(old[k]&&old[k].days!==now.days)L.push(t(`${now.days} days against ${old[k].days}: percentages compare the average per day.`,`${now.days} jours contre ${old[k].days} : les pourcentages comparent la moyenne par jour.`));
+  const young=Object.entries(STORES).filter(([k,x])=>(!S.store||S.store===k)&&x.first>first&&keys().some(q=>old[q]&&P[q].a<x.first)&&x.first<=P.b&&(!S.cashier||Object.values(x.tills).flat().includes(S.cashier))).map(([k,x])=>t(`${k} opened on ${show(x.first)}: part of the growth comes from it.`,`${k} a ouvert le ${show(x.first)} : une partie de la hausse en vient.`));
+  L.push(...young);
+  const cashN=s=>s.miss, both=(n,v)=>`${n} · ${money(v)}`;
+  const mix=[['cash',t('Cash','Espèces'),'--accent'],['mtn','MTN MoMo','--mtn'],['orange','Orange Money','--orange']];
+  const k=old[S.versus]?S.versus:null;
+  $('body').innerHTML=`
+  <div class="dates"><b>${span(P.a,P.b)}${P.cut?t(', up to 14:00',', jusqu’à 14 h'):''}</b>${line('prev',S.period==='1'?t('Yesterday','Hier'):t('Previous period','Période précédente'))}${line('year',t('Last year','L’an dernier'))}</div>
+  ${L.length?`<div class="warnbox">${L.map(x=>`<p>${x}</p>`).join('')}</div>`:''}
+  <div class="kpis">
+  ${tile(t('Sales total','Total des ventes'),money(now.total),`${t('Less refunds','Moins remboursements')} : ${money(less)}`.replace(' :',t(':',' :')),deltas(s=>s.total,1),1)}
+  ${tile(t('Number of sales','Nombre de ventes'),num(now.n),'',deltas(s=>s.n,1,num))}
+  ${tile(t('Average sale','Vente moyenne'),money(now.n?now.total/now.n:0),'',deltas(s=>s.n?s.total/s.n:0,1,money,1))}
+  ${tile(t('Refunds','Remboursements'),money(now.ref),`${now.refN} ${t('refunds','remboursements')}`,deltas(s=>s.ref,-1))}
+  ${tile(t('Cancelled sales','Ventes annulées'),money(now.can),`${now.canN} ${t('sales','ventes')}`,deltas(s=>s.can,-1))}
+  ${tile(t('Removed from sales','Retiré des ventes'),money(now.rem),`${now.remN} ${t('lines','lignes')}`,deltas(s=>s.rem,-1))}
+  ${S.cashier?tile(t('Cash differences','Écarts de caisse'),'—',t('Counted per till, not per cashier.','Comptés par caisse, pas par caissier.'),''):P.a===P.b&&P.cut?tile(t('Cash differences','Écarts de caisse'),'—',t('Today is not closed yet.','La journée n’est pas encore clôturée.'),''):tile(t('Cash missing','Espèces manquantes'),money(now.miss),`${t('Extra','En trop')}${t(':',' :')} ${money(now.extra)} · ${t('Days not closed','Journées non clôturées')}${t(':',' :')} ${now.open}`,deltas(cashN,-1))}
+  </div>
+  <section><div class="row"><h3>${P.a===P.b?t('Sales by hour','Ventes par heure'):P.b-P.a>61?t('Sales by month','Ventes par mois'):t('Sales by day','Ventes par jour')}</h3>
+  <div class="seg" role="group" aria-label="${t('Compare with','Comparer avec')}"><button data-v="prev" aria-pressed="${S.versus==='prev'}" ${P.prev?'':'disabled'}>${S.period==='1'?t('Yesterday','Hier'):t('Previous period','Période précédente')}</button><button data-v="year" aria-pressed="${S.versus==='year'}">${t('Last year','L’an dernier')}</button></div></div>
+  <div class="legend"><span><i style="background:var(--accent)"></i>${span(P.a,P.b)}</span>${k?`<span><i style="background:var(--old)"></i>${span(P[k].a,P[k].b)}</span>`:`<span>${t('No earlier figures to draw.','Aucun chiffre antérieur à dessiner.')}</span>`}</div>
+  <div class="plot"><svg id="svg" role="img" aria-label="${t('Sales over the period; the same figures are in the list below','Ventes de la période ; les mêmes chiffres sont dans la liste plus bas')}"></svg><div class="tip" id="tip" hidden></div></div></section>
+  <div class="two"><section><h3>${t('How customers paid','Comment les clients ont payé')}</h3><div class="mix" aria-hidden="true">${mix.map(m=>`<i style="background:var(${m[2]});flex:${now[m[0]]||.001}"></i>`).join('')}</div>
+  <table><thead><tr><th>${t('Payment','Paiement')}</th><th class="n">${t('Amount','Montant')}</th><th class="n">${t('Share','Part')}</th><th class="n">${k==='year'||!P.prev?t('Last year','An dernier'):t('Before','Avant')}</th></tr></thead><tbody>${mix.map(m=>{const s=x=>x.total?(Math.round(x[m[0]]/x.total*100)+t('%','\u00a0%')):'—';return`<tr><td><i class="dot" style="background:var(${m[2]})"></i>${m[1]}</td><td class="n">${money(now[m[0]])}</td><td class="n"><b>${s(now)}</b></td><td class="n">${k?s(old[k]):'—'}</td></tr>`}).join('')}</tbody></table></section>
+  <section><div class="row"><h3>${t('Compare by','Comparer par')}</h3><div class="seg" role="group">${[['store',t('Store','Magasin')],['till',t('Till','Caisse')],['cashier',t('Cashier','Caissier')]].map(x=>`<button data-by="${x[0]}" aria-pressed="${S.by===x[0]}">${x[1]}</button>`).join('')}</div></div><div class="scroll">${byTable(k)}</div></section></div>
+  <section><h3>${P.b-P.a>61?t('Month by month','Mois par mois'):t('Day by day','Jour par jour')}</h3><div class="scroll" style="margin-top:8px">${list()}</div></section>
+  <div class="later"><b>${t('Next step: best products and profit','Étape suivante : meilleurs produits et bénéfice')}</b><br>${t('Best products can come from the sales already recorded. Profit needs the purchase cost of each product, which the till does not have for past sales.','Les meilleurs produits viennent des ventes déjà enregistrées. Le bénéfice demande le coût d’achat de chaque produit, que la caisse n’a pas pour les ventes passées.')}</div>
+  <p class="foot">${t('Sales made offline are added once their till has sent them. Sales figures, not accounts.','Les ventes hors connexion s’ajoutent dès que leur caisse les a envoyées. Chiffres de vente, pas une comptabilité.')}</p>`;
+  plotData={x:buckets(P.a,P.b,P.cut),o:k?buckets(P[k].a,P[k].b,P.cut):[]};draw();
+}
+function byTable(k){
+  const name=r=>S.by==='store'?r.store:S.by==='till'?`${r.store} · ${r.till}`:r.cashier, g=new Map();
+  for(let d=P.a;d<=P.b;d++)for(const r of rows(d))if(chosen(r)){const n=name(r);if(!g.has(n))g.set(n,zero());add(g.get(n),r,P.cut&&d===P.b?share(HOUR):1)}
+  return`<table><thead><tr><th class="name">${t('Name','Nom')}</th><th class="n">${t('Sales total','Total des ventes')}</th><th class="n">${t('Change','Évolution')}</th><th class="n">${t('Sales','Ventes')}</th><th class="n">${t('Average','Moyenne')}</th></tr></thead><tbody>${[...g].sort((a,b)=>b[1].total-a[1].total).map(([n,s])=>{
+    let c='—';if(k){const start=S.by==='cashier'?Math.min(...Object.values(STORES).filter(x=>Object.values(x.tills).flat().includes(n)).map(x=>x.first)):STORES[n.split(' · ')[0]].first;
+      if(P[k].a>=start){const o=sums(P[k].a,P[k].b,P.cut,r=>chosen(r)&&name(r)===n).total*now.days/old[k].days;if(o)c=(s.total>o?'▲ ':'▼ ')+pct((s.total-o)/o*100)}else c=t('new','nouveau')}
+    return`<tr><td class="name">${n}</td><td class="n">${money(s.total)}</td><td class="n">${c}</td><td class="n">${num(s.n)}</td><td class="n">${money(s.total/s.n)}</td></tr>`}).join('')}</tbody></table>`;
+}
+function list(){
+  const months=P.b-P.a>61, B=(P.a===P.b?[{a:P.a,b:P.b,l:show(P.a)}]:buckets(P.a,P.b,P.cut)).reverse(), few=S.all?B:B.slice(0,7);
+  return`<table><thead><tr><th class="name">${months?t('Month','Mois'):t('Day','Jour')}</th><th class="n">${t('Sales','Ventes')}</th><th class="n">${t('Sales total','Total des ventes')}</th><th class="n">${t('Refunds','Remboursements')}</th><th class="n">${t('Cash difference','Écart de caisse')}</th><th>${t('Note','Note')}</th></tr></thead><tbody>${few.map(x=>{
+    const c=P.cut&&x.b===P.b,s=sums(x.a,x.b,c),late=!months&&!c&&rnd(x.a,'late')<.07;
+    const note=[c?t('Up to 14:00','Jusqu’à 14 h'):'',s.open&&!S.cashier?t(`${s.open} not closed`,`${s.open} non clôturée(s)`):'',late&&!S.cashier?t('Sales arrived after the close: ','Ventes arrivées après la clôture : ')+money(6450):''].filter(Boolean).join(' · ');
+    return`<tr><td class="name">${months?show(x.a,{month:'long',year:'numeric'}):show(x.a,{weekday:'short',day:'numeric',month:'short'})}</td><td class="n">${num(s.n)}</td><td class="n">${money(s.total)}</td><td class="n">${money(s.ref)}</td><td class="n">${S.cashier||(c&&!months)?'—':(s.extra-s.miss>0?'+':'')+money(s.extra-s.miss)}</td><td class="wide2">${note}</td></tr>`}).join('')}</tbody></table>${B.length>7?`<button class="more" id="more">${S.all?t('Show fewer','Afficher moins'):t(`Show all ${B.length}`,`Tout afficher (${B.length})`)}</button>`:''}`;
+}
+function draw(){
+  const svg=$('svg');if(!svg||!plotData)return;
+  const{x,o}=plotData,w=svg.clientWidth,h=230,l=48,r=12,top=12,b=28,n=Math.max(x.length,o.length),max=Math.max(1,...x.map(v=>v.v),...o.map(v=>v.v));
+  const p=10**Math.floor(Math.log10(max/3)),step=[1,2,5,10].map(q=>q*p).find(q=>max/q<=4)||10*p,hi=Math.ceil(max/step)*step;
+  const X=i=>l+(n<2?0:(w-l-r)*i/(n-1)),Y=v=>h-b-(h-b-top)*v/hi,short=v=>v>=1e6?(v/1e6).toString().replace('.',t('.',','))+' M':v>=1e3?v/1e3+'k':v;
+  const path=a=>a.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v.v).toFixed(1)).join('');
+  let g='';for(let v=0;v<=hi+1;v+=step)g+=`<line x1="${l}" x2="${w-r}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e2e8f0"/><text x="${l-8}" y="${Y(v)+4}" text-anchor="end">${short(v)}</text>`;
+  const every=Math.ceil(n/Math.max(2,Math.floor((w-l)/64)));
+  x.forEach((v,i)=>{if(i%every===0&&(i===0||X(i)<w-r-16||n===x.length&&i===n-1))g+=`<text x="${X(i)}" y="${h-8}" text-anchor="${i?i===n-1?'end':'middle':'start'}">${v.l}</text>`});
+  const dot=(a,c)=>a.length?`<circle cx="${X(a.length-1)}" cy="${Y(a.at(-1).v)}" r="4.5" fill="${c}" stroke="#fff" stroke-width="2"/>`:'';
+  svg.innerHTML=`${g}<path d="${path(o)}" fill="none" stroke="#7f8ea3" stroke-width="2" stroke-linejoin="round"/>${dot(o,'#7f8ea3')}<path d="${path(x)}" fill="none" stroke="#0f766e" stroke-width="2.5" stroke-linejoin="round"/>${dot(x,'#0f766e')}<line id="cross" y1="${top}" y2="${h-b}" stroke="#334155" hidden style="display:none"/>`;
+  const tip=$('tip'),cross=$('cross');
+  svg.onpointermove=svg.onpointerdown=e=>{const q=e.clientX-svg.getBoundingClientRect().left,i=Math.max(0,Math.min(n-1,Math.round((q-l)/(w-l-r)*(n-1))));
+    cross.style.display='';cross.setAttribute('x1',X(i));cross.setAttribute('x2',X(i));tip.hidden=false;
+    tip.innerHTML=[x[i]&&`<b>${x[i].l}: ${money(x[i].v)}</b>`,o[i]&&`${P.a===P.b?t('Before','Avant'):o[i].l}: ${money(o[i].v)}`].filter(Boolean).join('<br>');
+    tip.style.left=Math.max(0,Math.min(w-tip.offsetWidth,X(i)-tip.offsetWidth/2))+'px'};
+  svg.onpointerleave=()=>{tip.hidden=true;cross.style.display='none'};
+}
+function render(){
+  document.documentElement.lang=S.lang;
+  $('note').textContent=t('Preview with invented figures. “Now” is 26 December 2026, 14:00. Try This year or the Riverside store to see a missing comparison.','Aperçu avec des chiffres inventés. « Maintenant » : 26 décembre 2026, 14 h. Essayez Cette année ou le magasin Riverside pour voir une comparaison absente.');
+  for(const l of['en','fr'])$(l).setAttribute('aria-pressed',S.lang===l);
+  $('title').textContent=t('Performance','Performance');$('export').textContent=t('Export','Exporter');
+  $('menu').innerHTML=[t('Till','Caisse'),t('Products','Produits'),'Journal',t('Close the day','Clôturer la journée'),'*Performance',t('Mobile money checks','Contrôle mobile money'),t('Settings','Paramètres')].map(x=>x[0]==='*'?`<span class="on">${x.slice(1)}</span>`:`<span>${x}</span>`).join('');
+  filters();body();
+}
+$('en').onclick=()=>{S.lang='en';render()};$('fr').onclick=()=>{S.lang='fr';render()};
+$('dots').onclick=()=>{const m=$('menu');m.hidden=!m.hidden;$('dots').setAttribute('aria-expanded',!m.hidden)};
+$('filters').onchange=e=>{const{id,value}=e.target;
+  if((id==='from'||id==='to')&&!value)return render();
+  S[id]=value;S.all=false;if(id==='period')S.versus='prev';if(S.from>S.to)S[id==='from'?'to':'from']=value;render();$(id)?.focus()};
+$('body').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.v)S.versus=b.dataset.v;if(b.dataset.by)S.by=b.dataset.by;if(b.id==='more')S.all=!S.all;body();
+  (b.id==='more'?$('more'):document.querySelector(b.dataset.v?`[data-v=${b.dataset.v}]`:`[data-by=${b.dataset.by}]`))?.focus()};
+$('export').onclick=()=>{
+  const out=[t('period;day;store;till;cashier;sales;total;cash;mtn;orange;refunds;cancelled;removed','periode;jour;magasin;caisse;caissier;ventes;total;especes;mtn;orange;remboursements;annulees;retire')];
+  for(let d=P.a;d<=P.b&&out.length<7;d++)for(const r of rows(d))if(chosen(r)&&out.length<7){const s=zero();add(s,r,P.cut&&d===P.b?share(HOUR):1);out.push([t('chosen','choisie'),iso(d),r.store,r.till,r.cashier,s.n,s.total,s.cash,s.mtn,s.orange,s.ref,s.can,s.rem].join(';'))}
+  $('file').innerHTML=`<h3 id="filet">${t('The file','Le fichier')}</h3><p>${t('On the till, this button saves a file that opens in Excel, with the chosen period and both earlier periods. Its first lines:','À la caisse, ce bouton enregistre un fichier qui s’ouvre dans Excel, avec la période choisie et les deux périodes antérieures. Ses premières lignes :')}</p><pre>${out.join('\n')}</pre><form method="dialog"><button class="more">${t('Close','Fermer')}</button></form>`;
+  $('file').showModal()};
+new ResizeObserver(draw).observe(document.querySelector('main'));
+const hot=window.claude?.hot;hot?.snapshot(()=>S);
+const start=d=>{Object.assign(S,d||{});render()};
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>

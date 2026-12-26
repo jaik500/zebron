@@ -3,7 +3,7 @@ id: ZEB-EDU-STR-001
 title: "Zebron EduCore: school management application (plan)"
 application: Zebron EduCore
 type: Strategy or roadmap
-version: 0.1
+version: 0.2
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -17,7 +17,7 @@ language: en
 
 # Zebron EduCore: school management application (plan)
 
-**Status:** on 26 December 2026 the owner decided to build a real application ("Lets build a real school systems") and to settle the personal data question when a customer is found. Building happens on staging with invented pupils. So far only a clickable preview exists: `preview/educore-preview.html`. The owner likes it ("I like the preview"): its look and flow are the model.
+**Status:** on 26 December 2026 the owner decided to build a real application ("Lets build a real school systems") and to settle the personal data question when a customer is found. Building happens on staging with invented pupils. Step 1 of section 7 (Foundation) is written and tested by the automatic tests; its check on staging is still to be done (design: ZEB-EDU-ARC-001). There is also a clickable preview: `preview/educore-preview.html`. The owner likes it ("I like the preview"): its look and flow are the model.
 
 ## 1. The goal
 
@@ -144,3 +144,4 @@ Nothing is decided. The first idea was 15,000, 35,000 and 65,000 FCFA a month, b
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-26 | Zebron platform team (written with Claude) | First draft, from the owner's 16-module idea, with a clickable preview |
+| 0.2 | 2026-12-26 | Zebron platform team (written with Claude) | Step 1 written: design ZEB-EDU-ARC-001 |

@@ -3,13 +3,13 @@ id: ZEB-OPS-TM-001
 title: "Zebron staff training: Feature map"
 application: Business operations
 type: Training workbook
-version: 1.18
+version: 1.21
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-23
+approved_on: 2026-12-26
 created: 2026-12-23
-last_reviewed: 2026-12-25
+last_reviewed: 2026-12-26
 next_review: 2027-06-23
 classification: Internal
 language: en
@@ -29,7 +29,7 @@ platform administrator manual · [UM-003](../../01-platform/ZEB-PLT-UM-003-membe
 member guide · [POS](../../02-applications/pos/ZEB-POS-UM-001-user-manual.md) till manual.
 
 **Status on 23 December 2026:** ✔ on zebron.org · **S** only on staging, do not
-promise it to customers (today: course reviews) · ✖ not built. Status changes with each
+promise it to customers (today: course reviews, Zebron EduCore) · ✖ not built. Status changes with each
 release: check the newest release note in the [register](../../REGISTER.md). This
 map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026-12-23.md).
 
@@ -72,7 +72,7 @@ map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026
 | Certifications | Ordered courses, then an exam | Learners | Courses → Certifications | ✔ | 6 | UM-003 §8 |
 | Career paths | From a job to a learning plan | Learners | Courses → My learning | ✔ | 6 | Article "Career paths" |
 | Coding Lab | Write and run code in the browser | Learners | Courses → Coding Lab | ✔ | 6 | Article "Zebron Coding Lab" |
-| My documents | Private reader for PDF, EPUB, Word, with quizzes | Signed-in people | /courses/documents | ✔ | 6 | UM-003 §8 |
+| My documents | Private reader for PDF, EPUB, Word and PowerPoint (kept as a PDF), with quizzes | Signed-in people | /courses/documents | ✔ | 6 | UM-003 §8 |
 | Test Center | Practice quizzes and graded exams | Learners; staff and above manage | /test-center/quizzes | ✔ | 7 | UM-003 §8 |
 | Training groups | Cohorts, assignments, reports | Organizations | Organization dashboard | ✔ | 8 | UM-001 §12 |
 | Virtual Classroom | Live sessions, attendance, live polls | Organizations | Courses → Live sessions | ✔ | 8 | Article "Virtual Classroom" |
@@ -112,7 +112,9 @@ map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026
 | Your data: export and delete the inventory (POS had it already) | A zip of everything with the photos; deletion after 30 days, cancelled at any time before | Owner and administrators export; only an owner deletes | **Administration → Your data** | ✔ | 17 | [Manual](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.md) §14 |
 | Application access | Choose the lowest role that may see, open, change and delete in Zebron POS and Assets & Inventory; stricter than the role rules, never wider | Owner, administrators | **Administration → Application access** | ✔ | 17 | [Manual](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.md) §6 |
 | Refunds and Adjust stock at the till | Refund goods of a receipt; correct stock with a reason | Managers | Till: **Journal**, **Products** | ✔ | 13 | POS manual §11, §13 |
+| Sales performance: sales over time, compared with before and last year | By store, till and cashier, with a file for Excel. No profit and no best products yet | Managers | Till: **Performance** | ✔ | 13 | POS manual §13.1 |
 | Product pictures, **Find an item**, names in French and English | Pictures at the till for cashiers who do not know the goods; each till shows the name in its language | Staff see; managers add | Till: **Find an item**, **Products**; **Assets and inventory → Stock** | ✔ | 13, 17 | POS manual §6, §11 |
+| Zebron EduCore: schools, classes, roles and pupils | A school with its years, subjects and coefficients; pupils one by one or from a spreadsheet; a teacher sees only their classes. No fees, marks or report cards yet | School owner, head, registrar, bursar, teacher (roles given in the school) | Dashboard card, only on staging | **S** | 18 | [Manual](../../02-applications/educore/ZEB-EDU-UM-001-user-manual.md) |
 
 > **Zebron POS:** its live website opened on 5 December 2026
 > ([RN-004](../../01-platform/release-notes/ZEB-PLT-RN-004-2026-12-05.md)); no
@@ -179,3 +181,8 @@ For organizations:
 | 1.16 | 2026-12-25 | Zebron platform team (written with Claude) | Application form: the package wanted (ZEB-PLT-RN-113). Owner approval needed |
 | 1.17 | 2026-12-24 | Zebron platform team (written with Claude) | Product pictures, Find an item and names in two languages. Owner approval needed |
 | 1.18 | 2026-12-25 | Zebron platform team (written with Claude) | Exporting and deleting an organization's inventory (staging). Owner approval needed |
+| 1.19 | 2026-12-26 | Zebron platform team (written with Claude) | Zebron EduCore, step 1: on staging only. Owner approval needed |
+| 1.20 | 2026-12-26 | Zebron platform team (written with Claude) | Sales performance at the till. Owner approval needed |
+| 1.20 | 2026-12-26 | Zebron owner | Approved 1.20 ("i approve") |
+| 1.21 | 2026-12-26 | Zebron platform team (written with Claude) | PowerPoint in My documents. Owner approval needed |
+| 1.21 | 2026-12-26 | Zebron owner | Approved 1.3 to 1.19, 1.21 ("Approve them all") |

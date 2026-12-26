@@ -3,11 +3,11 @@ id: ZEB-POS-UM-001
 title: "Zebron POS: Cashier and manager manual"
 application: Zebron POS
 type: User manual
-version: 1.9
+version: 1.12
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-24
+approved_on: 2026-12-26
 created: 2026-12-05
 last_reviewed: 2026-12-05
 next_review: 2027-06-05
@@ -47,6 +47,7 @@ Managers, also:
 - Name each till and set up the printer
 - Check mobile money payments
 - Read the journal
+- Compare the sales with earlier periods (being tested)
 - Close the day (cash count and Z report)
 
 ## 3. Before you start
@@ -129,7 +130,7 @@ Owners and administrators can keep the till
 for some roles (Zebron, **Administration → Application access**). Then:
 
 - "Your organization’s administrators have limited Zebron POS to other roles. Ask an administrator if you need it.": your role may not open the till here.
-- A manager may see only the till, without Products, Journal, Mobile money and
+- A manager may see only the till, without Products, Journal, Performance, Mobile money and
   Close the day.
 
 Sales you already made are still sent.
@@ -137,7 +138,7 @@ Sales you already made are still sent.
 ## 5. Moving between pages
 
 Click **⋮** at the far right of the top bar. Cashiers see **Till**,
-**Find an item** and **Settings**. Managers also see **Products**, **Journal**, **Mobile money** and
+**Find an item** and **Settings**. Managers also see **Products**, **Journal**, **Performance**, **Mobile money** and
 **Close the day**.
 
 ![The top bar and the menu of a manager](/images/guide/pos/menu.en.png)
@@ -383,9 +384,14 @@ your MTN MoMo or Orange Money statement. Mark each one **Verified** or
 
 **⋮ → Journal** shows the day's sales and till events: **Sales**,
 **Refunds**, **Cancelled sales**, **Removed from sales** and **Reprints**,
-**By cashier** and minute by minute. Filter by till or cashier, or tick
+**By cashier** and minute by minute. **Refresh** and **Export** are in the green
+header. In the row below it, choose the day, filter by till or cashier, or tick
 **Only cancels, removals and reprints**. Sales made offline appear once the
 till has sent them.
+
+The day and the hours are the shop's, also when you look from another country.
+**Mobile money** and **Close the day** use the time of the device: do those at
+the shop.
 
 ![The journal: the choices and the figures of the day](/images/guide/pos/journal-day.en.png)
 
@@ -408,6 +414,35 @@ Cash refunds lower the cash expected at the close and are on the Z report.
 
 > **If something goes wrong:** "This sale has not reached the server yet." Bring
 > the till that made the sale online, then try again.
+
+### 13.1 Sales performance (managers)
+
+**⋮ → Performance** compares the sales of all your stores with the period just
+before and with the same dates last year. It needs a connection.
+
+1. Choose the **Period**, from **Today** to **This year**, or **Custom dates…**
+   (up to 366 days).
+2. Choose a **Store**, a **Till** or a **Cashier** if you want only one.
+3. Read the dates at the top, then the figures. ▲ is more than before, ▼ is less.
+
+![The choices, the dates compared and the sales total](/images/guide/pos/performance-top.en.png)
+
+**Sales total** is before refunds, as on the Z report. **Cash missing** and
+**Extra** come from the closes, and **Days not closed** counts the days with
+sales and no close. Under the chart you find how customers paid, each store,
+till or cashier (**Compare by**), and each day. **Export** saves the figures in
+a file for Excel; the audit log records it.
+
+![The chart of the days, how customers paid, and Compare by](/images/guide/pos/performance-chart.en.png)
+
+When the period includes today, both sides stop at the last full hour. The first
+time, Zebron adds up the older sales, which takes a few minutes.
+
+These are sales figures, not accounts.
+
+> **"no comparison: no figures before …"** The shop, till or cashier did not
+> sell yet on some of those dates. **A past day changed?** An offline till sent
+> its sales later; the Z report stays as it was.
 
 ## 14. Closing the day (managers)
 
@@ -509,3 +544,8 @@ The product has no English name yet. A manager adds it on the product.
 | 1.7 | 2026-12-24 | Zebron platform team (written with Claude) | §2, §5, §6, §8, §9, §11, §16: pictures of products, **Find an item**, names in French and English. Owner approval needed |
 | 1.8 | 2026-12-26 | Zebron platform team (written with Claude) | §4, §5, §9: on phones and small tablets, who is signed in, the store and **Change store** can be seen; short connection words on phones; new phone pictures. Owner approval needed |
 | 1.9 | 2026-12-26 | Zebron platform team (written with Claude) | New pictures of the product and **Adjust stock** forms (compact; the title and the buttons stay in place). Old price after a change of cashier: only on a till left open since before 23 December. Owner approval needed |
+| 1.10 | 2026-12-26 | Zebron platform team (written with Claude) | §13: the journal has a green header with its buttons, and the day and the filters in one row below; new picture. Owner approval needed |
+| 1.11 | 2026-12-26 | Zebron platform team (written with Claude) | §13.1: **Performance**, sales over time, with pictures; the menu lists it. Owner approval needed |
+| 1.11 | 2026-12-26 | Zebron owner | Approved 1.11 ("i approve") |
+| 1.11 | 2026-12-26 | Zebron owner | Approved 1.6 to 1.10 ("Approve them all") |
+| 1.12 | 2026-12-26 | Zebron platform team (written with Claude) | §13: the journal shows the shop's day and hours, wherever the manager is. Owner approval needed |

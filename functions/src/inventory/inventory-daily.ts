@@ -17,6 +17,7 @@ import {dueEvents, runRules} from "./inventory-automation";
 import {Context, need, storeOf} from "./inventory-context";
 import {Data, InventoryError, RANK} from "./inventory-core";
 import {Known, REMINDER_ACTIONS, remindOrganization} from "./inventory-reminders";
+import {morningSales} from "./inventory-sales";
 import {Home, millis, today} from "./inventory-store";
 import {signalData, signalRef} from "./inventory-stock";
 import {VALUE_ACTIONS, writeFigures} from "./inventory-value";
@@ -121,18 +122,27 @@ export async function morning(home: Home, access: ApplicationAccess): Promise<{l
   return {locations: done, fresh: fresh.length};
 }
 
-/** 06:00 in Cameroon, for every organization with Assets & Inventory switched on. */
+/** 06:00 in Cameroon: every organization with Assets & Inventory, then the sales figures of every one with Zebron POS. */
 export const refreshInventorySummaries = onSchedule({region: "us-central1", schedule: "0 6 * * *", timeZone: "Africa/Douala", memory: "512MiB", timeoutSeconds: 540, maxInstances: 1}, async () => {
-  const tenants = await getFirestore("zebron-pos").collection("tenants").where("inventory", "==", true).get();
-  for (const tenant of tenants.docs) {
+  const tenants = getFirestore("zebron-pos").collection("tenants");
+  const homeOf = (tenant: QueryDocumentSnapshot): Home => {
+    const databaseId = tenant.get("dataHome");
+    const db = getFirestore(isApplicationDatabase("pos", databaseId) ? databaseId : "zebron-pos");
+    return {organizationId: tenant.id, db, tenant: db.doc(`tenants/${tenant.id}`), organizationName: String(tenant.get("name") ?? "")};
+  };
+  for (const tenant of (await tenants.where("inventory", "==", true).get()).docs) {
     try {
-      const databaseId = tenant.get("dataHome");
-      const db = getFirestore(isApplicationDatabase("pos", databaseId) ? databaseId : "zebron-pos");
-      const home = {organizationId: tenant.id, db, tenant: db.doc(`tenants/${tenant.id}`), organizationName: String(tenant.get("name") ?? "")};
-      const done = await morning(home, accessOf("assets-inventory", tenant.get("access")?.["assets-inventory"]));
+      const done = await morning(homeOf(tenant), accessOf("assets-inventory", tenant.get("access")?.["assets-inventory"]));
       logger.info("Stock summaries refreshed", {organizationId: tenant.id, ...done});
     } catch (error) {
       logger.error("Stock summaries failed", {organizationId: tenant.id, error});
+    }
+  }
+  for (const tenant of (await tenants.where("active", "==", true).get()).docs) {
+    try {
+      logger.info("Sales figures counted", {organizationId: tenant.id, ...await morningSales(homeOf(tenant), tenant.get("inventory") === true)});
+    } catch (error) {
+      logger.error("Sales figures failed", {organizationId: tenant.id, error});
     }
   }
 });

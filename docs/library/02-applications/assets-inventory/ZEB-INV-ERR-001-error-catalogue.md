@@ -3,7 +3,7 @@ id: ZEB-INV-ERR-001
 title: "Zebron Assets & Inventory: Error catalogue"
 application: Zebron Assets & Inventory
 type: Error catalogue
-version: 0.11
+version: 0.12
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -84,6 +84,7 @@ tag of the item, the device and browser, and a screenshot.
 | ZINV-RFD-002 | The refund is not complete | Low |
 | ZINV-RFD-003 | Zebron POS is not switched on | Low |
 | ZINV-RFD-004 | The sale is not on the server yet | Medium |
+| ZINV-SAL-001 | The dates of the sales figures cannot be used | Low |
 | ZINV-TKT-001 | The item is not in the ticket's organization | Low |
 | ZINV-TKT-002 | Too many items on a ticket | Low |
 | ZINV-TKT-003 | Not your equipment | Low |
@@ -612,6 +613,7 @@ by Zebron POS. **Must never happen:** more refunded than was sold on a receipt.
 | ZINV-RFD-002 | "Choose what the customer brings back.", "Choose how the money is given back.", "Write why the goods come back." or "This line is not on the receipt." | A field is empty | Follow the message | None |
 | ZINV-RFD-003 | "Zebron POS is not switched on for this organization." | The POS was switched off | The owner requests it | Entitlement `pos` |
 | ZINV-RFD-004 | "This sale has not reached the server yet. Connect the till that made it, then try again." | Sold on a till that is still offline | Bring that till online | **Unsent sales** on that till |
+| ZINV-SAL-001 | "Choose a start date before the end date, not in the future and at most 366 days apart." | **Performance** at the till, custom dates | Change the dates | None |
 
 ## ZINV-TKT: tickets about items
 
@@ -757,3 +759,4 @@ change while another person could; a ticket changed by its problem.
 | 0.9 | 2026-12-23 | Zebron platform team (written with Claude) | Phase 5: `ZINV-SVC`, `ZINV-PRB` and `ZINV-CHG` |
 | 0.10 | 2026-12-24 | Zebron platform team (written with Claude) | `ZINV-STK-016` and `ZINV-STK-017` (pictures of products) |
 | 0.11 | 2026-12-25 | Zebron platform team (written with Claude) | `ZINV-ACC-006` (exporting the organization's inventory) |
+| 0.12 | 2026-12-26 | Zebron platform team (written with Claude) | `ZINV-SAL-001` (dates of the till's Performance page) |

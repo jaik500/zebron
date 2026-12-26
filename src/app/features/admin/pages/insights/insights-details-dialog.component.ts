@@ -37,12 +37,12 @@ const COUNTRY_NAMES: Record<string, string> = { US: 'United States', CM: 'Camero
   imports: [MatDialogModule, MatIconModule, RouterLink, TranslatePipe],
   template: `
     <div class="flex max-h-[85vh] flex-col" data-testid="insights-details">
-      <div class="flex items-start gap-2 border-b border-slate-200 px-5 py-3">
+      <div class="flex items-start gap-2 bg-linear-to-r from-brand-dark via-brand to-brand px-5 py-3 text-always-white">
         <div class="min-w-0 flex-1">
-          <h2 class="m-0 text-base font-semibold text-navy">{{ data.title | t }}</h2>
-          <p class="text-xs text-slate-500">{{ '{0} to {1} (UTC)' | t: dates }}</p>
+          <h2 class="m-0 text-base font-semibold text-always-white">{{ data.title | t }}</h2>
+          <p class="text-xs text-always-white">{{ '{0} to {1} (UTC)' | t: dates }}</p>
         </div>
-        <button type="button" (click)="ref.close()" class="rounded-md p-1 text-slate-500 hover:bg-slate-100" [attr.aria-label]="'Close' | t"><mat-icon>close</mat-icon></button>
+        <button type="button" (click)="ref.close()" class="rounded-md p-1 text-always-white hover:bg-always-white/15 focus-visible:outline-2 focus-visible:outline-always-white" [attr.aria-label]="'Close' | t"><mat-icon>close</mat-icon></button>
       </div>
       <div class="min-h-32 flex-1 overflow-auto px-5 py-3">
         @if (data.kind) {

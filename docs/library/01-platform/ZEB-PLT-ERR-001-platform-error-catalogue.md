@@ -3,13 +3,13 @@ id: ZEB-PLT-ERR-001
 title: "Zebron platform: Error catalogue"
 application: Platform
 type: Error catalogue
-version: 0.5
+version: 0.6
 status: Draft
 owner: Zebron platform team
 approved_by:
 approved_on:
 created: 2026-12-22
-last_reviewed: 2026-12-23
+last_reviewed: 2026-12-26
 next_review: 2027-06-22
 classification: Internal
 language: en
@@ -34,6 +34,13 @@ Rules: ZEB-GOV-STD-001 §11. Add platform errors here as they get IDs.
 | ZPLT-ACC-006 | Kept for the owner by someone else | Low |
 | ZPLT-ACC-007 | The application is not switched on | Low |
 | ZPLT-ACC-008 | Changing what is kept for the owner | Low |
+| ZPLT-DOC-001 | A PowerPoint file is over 30 MB | Low |
+| ZPLT-DOC-002 | The PDF of a presentation is over 50 MB | Low |
+| ZPLT-DOC-003 | A presentation has a password | Low |
+| ZPLT-DOC-004 | A presentation cannot be read | Low |
+| ZPLT-DOC-005 | A presentation takes too long to convert | Low |
+| ZPLT-DOC-006 | 30 presentations converted in one day | Low |
+| ZPLT-DOC-007 | The conversion to PDF did not work | Medium |
 | ZPLT-INS-001 | The Management dashboard cannot load its numbers | Low |
 | ZPLT-EMP-001 | An employee document's file did not finish uploading | Low |
 | ZPLT-EMP-002 | An employee document is not a PDF or picture, or is over 10 MB | Low |
@@ -593,6 +600,34 @@ ZEB-PLT-UM-002 §15.
 
 ---
 
+## ZPLT-DOC-001 to 007: A PowerPoint file could not be added to My documents
+
+| Field | Value |
+| --- | --- |
+| Application | Platform (Courses → My documents) |
+| Severity | Low; 007 Medium when it happens to several people |
+| Where | `checkUpload` (001), `convertPresentation` and the Cloud Run service `office-converter` |
+
+| Error ID | Message shown | Cause |
+| --- | --- | --- |
+| ZPLT-DOC-001 | "Too large: PowerPoint files can be up to 30 MB. Save it as a PDF and add the PDF." | The file is over the limit of the converter. |
+| ZPLT-DOC-002 | "The PDF would be over 50 MB. Compress the pictures in PowerPoint and try again." | Many large pictures. |
+| ZPLT-DOC-003 | "This presentation has a password. Remove it in PowerPoint and try again." | A protected .pptx. |
+| ZPLT-DOC-004 | "This presentation could not be converted. Save it as a PDF and add the PDF." | A damaged file, a protected .ppt, or another type renamed to .pptx. |
+| ZPLT-DOC-005 | "This presentation took too long to convert. Save it as a PDF and add the PDF." | More than 110 seconds: very long or complex slides. |
+| ZPLT-DOC-006 | "You have converted 30 presentations today, the most allowed. Try again tomorrow, or add a PDF." | The daily limit of one person (days change at midnight UTC). |
+| ZPLT-DOC-007 | "The conversion to PDF did not work. Check My documents, then try again." | The converter did not answer or failed, or the connection was lost. The PDF may still have been saved. |
+
+**What the person can do:** Save the presentation as a PDF in PowerPoint or Google Slides and add the PDF.
+
+**Diagnostic steps (support):** Cloud Logging for `convertPresentation` and for the Cloud Run service `office-converter` ("Not converted" with its reason). "The office converter answered 403" means the functions' identity lost the right to call it; 404 means the service is not deployed: run `services/office-converter/deploy.mjs` again.
+
+**Must never happen:** a PowerPoint file kept after its conversion, or the converter open to anyone but the functions.
+
+**Related:** articles `my-documents` and `dev-documents-reader`.
+
+---
+
 ## Revision history
 
 | Version | Date | Author | Change |
@@ -602,3 +637,4 @@ ZEB-PLT-UM-002 §15.
 | 0.3 | 2026-12-23 | Zebron platform team (written with Claude) | ZPLT-OFR-001 to 004 (offer letters) |
 | 0.4 | 2026-12-23 | Zebron platform team (written with Claude) | ZPLT-REV-001 to 004 (course reviews) |
 | 0.5 | 2026-12-23 | Zebron platform team (written with Claude) | ZPLT-ACC-001 to 008 (application access by role) |
+| 0.6 | 2026-12-26 | Zebron platform team (written with Claude) | ZPLT-DOC-001 to 007 (PowerPoint files in My documents) |

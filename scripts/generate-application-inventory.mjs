@@ -98,6 +98,11 @@ const APPLICATIONS = {
     featureDirectories: ['inventory'],
   },
 
+  educore: {
+    name: 'Zebron EduCore',
+    featureDirectories: ['educore'],
+  },
+
   'tax-pay': {
     name: 'Tax & Pay',
     featureDirectories: ['tax-pay-calculator', 'admin/pages/tax-pay'],

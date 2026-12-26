@@ -2836,11 +2836,13 @@ export { jobApplicationAction } from "./job-application-review";
 export { employeeAction } from "./employees";
 export { employeeRetentionCleanup } from "./employees-retention";
 export { inventoryAction } from "./inventory/inventory-action";
+export { educoreAction } from "./educore/educore-action";
 export { refreshInventorySummaries } from "./inventory/inventory-daily";
 export { reportFoundItem } from "./inventory/found-item";
 export { notifyGoogleOfJobChange } from "./job-indexing";
 export { aiAssist, draftTopicContent } from "./ai-engine";
 export { createDocumentQuiz, gradeDocumentQuiz, cleanUpDocumentQuizzes } from "./document-quiz";
+export { convertPresentation } from "./document-convert";
 export { runContentChecksNow, weeklyContentChecks } from "./content-checks";
 export { enrollInCertification, startCertificationExam, submitCertificationExam } from "./certifications";
 export { postToFacebookPage } from "./facebook-page";
@@ -2913,6 +2915,7 @@ export { getUsageOverview, measureStorageUsage, saveUsageSettings } from "./usag
 export { updateApplicationAccess } from "./application-access";
 
 export {
+  syncEducoreTenantOnEntitlementWrite,
   syncInventoryTenantOnEntitlementWrite,
   syncPosTenantOnEntitlementWrite,
   syncPosTenantOnOrganizationWrite,

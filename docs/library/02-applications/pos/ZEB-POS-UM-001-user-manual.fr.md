@@ -3,11 +3,11 @@ id: ZEB-POS-UM-001
 title: "Zebron POS : Manuel du caissier et du gérant"
 application: Zebron POS
 type: User manual
-version: 1.9
+version: 1.12
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-24
+approved_on: 2026-12-26
 created: 2026-12-05
 last_reviewed: 2026-12-05
 next_review: 2027-06-05
@@ -47,6 +47,7 @@ Gérants, en plus :
 - Nommer chaque caisse et installer l'imprimante
 - Contrôler les paiements mobile money
 - Lire le journal
+- Comparer les ventes avec les périodes passées (en test)
 - Clôturer la journée (comptage des espèces et rapport Z)
 
 ## 3. Avant de commencer
@@ -147,7 +148,7 @@ Les ventes déjà faites sont quand même envoyées.
 
 Cliquez sur **⋮** tout à droite de la barre du haut. Les caissiers voient
 **Caisse**, **Trouver un article** et **Paramètres**. Les gérants voient aussi **Produits**,
-**Journal**, **Mobile money** et **Clôturer la journée**.
+**Journal**, **Performance**, **Mobile money** et **Clôturer la journée**.
 
 ![La barre du haut et le menu d’un gérant](/images/guide/pos/menu.fr.png)
 
@@ -413,9 +414,14 @@ l'opérateur.
 **⋮ → Journal** montre les ventes et les événements de caisse de la journée :
 **Ventes**, **Remboursements**, **Ventes annulées**, **Retiré des ventes** et
 **Réimpressions**,
-**Par caissier** et minute par minute. Filtrez par caisse ou par caissier, ou
+**Par caissier** et minute par minute. **Actualiser** et **Exporter** sont dans
+l’en-tête vert. Dans la ligne en dessous, choisissez le jour, filtrez par caisse ou par caissier, ou
 cochez **Seulement annulations, retraits et réimpressions**. Les ventes faites
 hors ligne apparaissent une fois envoyées par la caisse.
+
+Le jour et les heures sont ceux du magasin, même si vous regardez depuis un
+autre pays. **Mobile money** et **Clôturer la journée** suivent l’heure de
+l’appareil : faites-les au magasin.
 
 ![Le journal : les choix et les chiffres de la journée](/images/guide/pos/journal-day.fr.png)
 
@@ -440,6 +446,39 @@ attendues à la clôture et figurent sur le rapport Z.
 
 > **En cas de problème :** « Cette vente n’est pas encore arrivée au serveur. »
 > Remettez en ligne la caisse qui l'a faite, puis réessayez.
+
+### 13.1 Performance des ventes (gérants)
+
+**⋮ → Performance** compare les ventes de tous vos magasins avec la période
+juste avant et avec les mêmes dates l’an dernier. Elle demande une connexion.
+
+1. Choisissez la **Période**, de **Aujourd’hui** à **Cette année**, ou **Dates
+   au choix…** (366 jours au plus).
+2. Choisissez un **Magasin**, une **Caisse** ou un **Caissier** si vous n’en
+   voulez qu’un.
+3. Lisez les dates en haut, puis les chiffres. ▲ : plus qu’avant ; ▼ : moins.
+
+![Les choix, les dates comparées et le total des ventes](/images/guide/pos/performance-top.fr.png)
+
+**Total des ventes** est avant remboursements, comme sur le rapport Z. **Espèces
+manquantes** et **En trop** viennent des clôtures, et **Journées non clôturées**
+compte les jours avec des ventes et sans clôture. Sous le graphique : comment les
+clients ont payé, chaque magasin, caisse ou caissier (**Comparer par**), et
+chaque jour. **Exporter** enregistre les chiffres dans un fichier pour Excel ; le
+journal d’audit le note.
+
+![Le graphique des jours, comment les clients ont payé, et Comparer par](/images/guide/pos/performance-chart.fr.png)
+
+Quand la période comprend aujourd’hui, les deux côtés s’arrêtent à la dernière
+heure pleine. La première fois, Zebron additionne les anciennes ventes, ce qui
+prend quelques minutes.
+
+Ce sont des chiffres de vente, pas une comptabilité.
+
+> **« pas de comparaison : aucun chiffre avant le … »** Le magasin, la caisse ou
+> le caissier ne vendait pas encore à toutes ces dates. **Un jour passé a
+> changé ?** Une caisse hors ligne a envoyé ses ventes plus tard ; le rapport Z
+> reste comme il était.
 
 ## 14. Clôturer la journée (gérants)
 
@@ -547,3 +586,8 @@ Le produit n'a pas encore de nom français. Un gérant l'ajoute sur le produit.
 | 1.7 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | §2, §5, §6, §8, §9, §11, §16 : photos des produits, **Trouver un article**, noms en français et en anglais. Approbation du propriétaire nécessaire |
 | 1.8 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §4, §5, §9 : sur téléphone et petite tablette, la personne connectée, le magasin et **Changer de magasin** sont visibles ; mots courts pour la connexion sur téléphone ; nouvelles images sur téléphone. Approbation du propriétaire nécessaire |
 | 1.9 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Nouvelles images des formulaires du produit et **Ajuster le stock** (compacts ; le titre et les boutons restent en place). Ancien prix après un changement de caissier : seulement sur une caisse restée ouverte depuis avant le 23 décembre. Approbation du propriétaire nécessaire |
+| 1.10 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §13 : le journal a un en-tête vert avec ses boutons, et le jour et les filtres dans une ligne en dessous ; nouvelle image. Accord du propriétaire nécessaire |
+| 1.11 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §13.1 : **Performance**, les ventes dans le temps, avec des images ; le menu la cite. Accord du propriétaire nécessaire |
+| 1.11 | 2026-12-26 | Zebron owner | Approuvé 1.11 ("i approve") |
+| 1.11 | 2026-12-26 | Zebron owner | Approuvé 1.6 à 1.10 ("Approve them all") |
+| 1.12 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §13 : le journal montre le jour et les heures du magasin, où que soit le gérant. Accord du propriétaire nécessaire |

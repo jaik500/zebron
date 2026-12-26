@@ -3,13 +3,13 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.24
+version: 1.28
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-24
+approved_on: 2026-12-26
 created: 2026-12-23
-last_reviewed: 2026-12-24
+last_reviewed: 2026-12-26
 next_review: 2027-06-23
 classification: Internal
 language: en
@@ -19,7 +19,7 @@ language: en
 
 ## How to use this workbook
 
-Seventeen modules, one per application. Each has the same parts:
+Eighteen modules, one per application. Each has the same parts:
 
 - **Goal:** what you can do at the end.
 - **Demonstrate:** what the trainer shows, in order.
@@ -273,6 +273,8 @@ onboarding checklist".
    courses**. A certificate code at /verify.
 5. Certifications: courses in order, 75 % to pass, 3 attempts, then 7 days.
 6. My documents: upload a PDF, **Keep on this device**, **Quiz me on this part**.
+   Add a PowerPoint file (30 MB at most): **Converting to PDF…**, then the PDF
+   opens, one slide on each page.
 7. The Coding Lab: run one exercise.
 
 **Exercise (staging)**
@@ -280,6 +282,7 @@ onboarding checklist".
 1. Start the Customer Service course 1 and complete one lesson.
 2. Open the same course in French. Compare the progress.
 3. Upload a PDF to My documents, highlight a sentence, keep it on the device.
+   Add a PowerPoint presentation too, and open its PDF.
 
 **Check**
 
@@ -672,6 +675,23 @@ Note the error ID (ZINV-RFD-001).
 *Check:* 1. Does a refund change the sale? No, it is a record of its own. 2. Does
 Zebron send the MoMo money back? No, the manager does; the till records the
 reference. 3. Can a refund be made offline? No; selling can.
+
+**Sales performance**
+
+*Demonstrate:* as manager, **⋮ → Performance**. Read the dates, then **Sales total**
+and its two comparisons. Choose **This year** and show "no comparison". Under
+**Compare by**, press **Store**, **Till** and **Cashier**. Sign in as the cashier: the
+page is not in the menu.
+
+![The choices, the dates compared and the sales total](/images/guide/pos/performance-top.en.png)
+
+*Exercise:* note today's total. Sell offline on a till, wait for the next full hour,
+connect that till, wait one more hour and press **Refresh**. On which day are the
+sales? Then compare one closed day and one till with its Z report.
+
+*Check:* 1. Why does the page stop at the last full hour? So that today is compared
+with the same hours of the other day. 2. Is the sales total before or after refunds?
+Before, as on the Z report. 3. Does it show profit? No. 4. Can a cashier see it? No.
 
 **Pictures and names of products**
 
@@ -1285,6 +1305,59 @@ scanning for equipment", "Giving equipment to people and getting it back".
 
 ---
 
+## Module 18. Zebron EduCore (staging only)
+
+**Who:** support and trainers. **Time:** 45 minutes. **Do not show or promise it to a
+school:** it is being built, and no real pupil may be entered before the lawyer's
+opinion.
+
+**Goal:** you can open a school, give the roles, add and import pupils, and explain who
+sees what.
+
+**Demonstrate** (on staging, with the invented school Collège Démo Kolaba)
+
+1. As owner: **Settings**. Show the years and terms, the subjects, the marking scale:
+   nothing is fixed.
+2. **Classes**: open one. Change a coefficient and put it back.
+3. **Settings → People**: open a teacher. Show the classes and subjects ticked.
+4. **Pupils**: search, open a pupil, show the history of classes.
+5. As a teacher: only their classes, without date of birth or parent.
+
+![The role Teacher ticked, then the class 6e A and the subject Mathematics](/images/guide/educore/teacher-classes.en.png)
+
+**Exercise (staging)**
+
+1. Add a pupil with an invented name. Leave the number empty. Which number did they get?
+2. Move them to the other class, then look at the history.
+3. Download the template, write one good line, one without a name and one dated
+   31/02/2014. Choose the file and read the check. Do not import.
+4. Mark your pupil as left, with the reason **Added by mistake**.
+
+![The page Import a list after choosing a file: 40 pupils are ready to import, and nothing is saved yet](/images/guide/educore/import-check.en.png)
+
+**Check**
+
+1. The administrator of the organization sees no pupil. Is that an error?
+2. A head cannot make somebody bursar. Why?
+3. A teacher asks for a parent's telephone. What do you answer?
+4. A school asks to start next week. What do you say?
+
+**Answers**
+
+1. No. Only a role in the school opens the school. The owner or head gives it under
+   **Settings → People**.
+2. Only an owner gives the roles owner, head and bursar.
+3. Teachers do not see it. The school's office does. Never give it yourself.
+4. That it is not offered yet. Note the need and pass the contact to the Zebron owner.
+
+**Read more:** [the manual](../../02-applications/educore/ZEB-EDU-UM-001-user-manual.md),
+[error catalogue](../../02-applications/educore/ZEB-EDU-ERR-001-error-catalogue.md).
+Articles (staging): "EduCore: open a school and set it up", "EduCore: roles, and who sees
+what", "EduCore: add, import, move and find pupils", "Training: a new school, from the
+switch to the class lists (whole process)".
+
+---
+
 ## Revision history
 
 | Version | Date | Author | Change |
@@ -1317,3 +1390,9 @@ scanning for equipment", "Giving equipment to people and getting it back".
 | 1.22 | 2026-12-24 | Zebron platform team (written with Claude) | Modules 13 and 17: pictures and names of products, Find an item. Owner approval needed |
 | 1.23 | 2026-12-25 | Zebron platform team (written with Claude) | Module 17, seventh part: an organization stops using Assets & Inventory. Owner approval needed |
 | 1.24 | 2026-12-26 | Zebron platform team (written with Claude) | Module 13: on a phone, the name of the person signed in shows in the top bar. Owner approval needed |
+| 1.25 | 2026-12-26 | Zebron platform team (written with Claude) | Module 18: Zebron EduCore (staging only). Owner approval needed |
+| 1.26 | 2026-12-26 | Zebron platform team (written with Claude) | Module 13: sales performance. Owner approval needed |
+| 1.26 | 2026-12-26 | Zebron owner | Approved 1.26 ("i approve") |
+| 1.27 | 2026-12-26 | Zebron platform team (written with Claude) | Module 18: pictures of EduCore. Owner approval needed |
+| 1.28 | 2026-12-26 | Zebron platform team (written with Claude) | Module 6 (My documents): PowerPoint files. Owner approval needed |
+| 1.28 | 2026-12-26 | Zebron owner | Approved 1.17 to 1.25, 1.27, 1.28 ("Approve them all") |

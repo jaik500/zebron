@@ -10,6 +10,7 @@ import { firestore } from '../../../../../core/services/firebase-config';
 import { AuthService } from '../../../../../core/services/auth.service';
 import { LoggerService } from '../../../../../core/services/logger.service';
 
+import { isProductionEnvironment } from '../../../../../core/environment/environments';
 import { GUIDE_ARTICLES, GUIDE_EDITION, GuideArticle } from './guide-articles';
 
 type ImportOutcome = 'new' | 'update' | 'unchanged' | 'kept' | 'conflict';
@@ -306,7 +307,7 @@ export class KnowledgeGuideImportComponent {
   protected readonly edition = GUIDE_EDITION;
 
   protected readonly rows = signal<ImportRow[]>(
-    GUIDE_ARTICLES.map((article) => ({
+    GUIDE_ARTICLES.filter((article) => !article.stagingOnly || !isProductionEnvironment()).map((article) => ({
       article,
       id: `guide-${article.slug}`,
       outcome: null,

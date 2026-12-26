@@ -5,7 +5,9 @@ import {
   clampProgress,
   formatBytes,
   formatOf,
+  ACCEPTED_EXTENSIONS,
   MAX_FILE_BYTES,
+  MAX_PRESENTATION_BYTES,
   MAX_TOTAL_BYTES,
   resolveZipPath,
   safeFileName,
@@ -13,6 +15,24 @@ import {
 } from '../../src/app/features/documents/document-formats';
 
 /** My documents: formats, file names and upload limits. */
+describe('PowerPoint files', () => {
+  const none = { count: 0, totalBytes: 0 };
+
+  it('can be picked and are kept as a PDF', () => {
+    expect(ACCEPTED_EXTENSIONS.split(',')).toEqual(expect.arrayContaining(['.pdf', '.pptx', '.ppt']));
+    const checked = checkUpload({ name: 'Cours 1 (final).PPTX', size: 1000 }, none);
+    expect(checked).toMatchObject({ ok: true, format: 'pdf', presentation: true, fileName: 'Cours-1-final.pptx' });
+    expect(checkUpload({ name: 'old.ppt', size: 1000 }, none)).toMatchObject({ contentType: 'application/vnd.ms-powerpoint' });
+    expect(checkUpload({ name: 'a.pdf', size: 1000 }, none)).not.toHaveProperty('presentation');
+  });
+
+  it('are refused over 30 MB, and other types like slide shows with macros too', () => {
+    expect(checkUpload({ name: 'a.pptx', size: MAX_PRESENTATION_BYTES }, none).ok).toBe(true);
+    expect(checkUpload({ name: 'a.pptx', size: MAX_PRESENTATION_BYTES + 1 }, none)).toEqual({ ok: false, reason: 'presentation-too-large' });
+    expect(checkUpload({ name: 'a.pptm', size: 1000 }, none)).toEqual({ ok: false, reason: 'format' });
+  });
+});
+
 describe('Document formats', () => {
   it('recognizes formats by extension, whatever the case', () => {
     expect(formatOf('Notes.PDF')).toBe('pdf');

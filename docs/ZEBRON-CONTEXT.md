@@ -4,7 +4,7 @@ Give this file to an AI assistant (or a new developer) at the start of any
 work on Zebron. It explains what Zebron is, how it is built, where things
 live, the rules every change follows, and how we work together.
 
-- **Last updated:** 23 December 2026 (guide edition 433)
+- **Last updated:** 26 December 2026 (guide edition 461)
 - **Also in the Knowledge Center** as "Zebron platform overview for the team" (support and developers), and introduced on the Internal Blog in "How Zebron works: one page for the whole team" (`scripts/seed-blog-zebron-context.mjs`).
 - **Keep it current:** when a change makes anything here wrong (a new
   application, folder, collection, function, rule or way of working), update
@@ -387,7 +387,9 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
   for Word), with reading themes, text size or zoom, and the place they
   stopped remembered. Files in Storage `users/{uid}/documents/{id}/{file}`,
   details in `users/{uid}/documents/{id}`, both owner-only; 50 MB per file,
-  100 files and 500 MB per person. Highlights and notes use the lesson
+  100 files and 500 MB per person. PowerPoint files (30 MB) are turned into a
+  PDF by `convertPresentation` and the private Cloud Run service
+  `services/office-converter` (LibreOffice); only the PDF is kept. Highlights and notes use the lesson
   toolbar and painter (`users/{uid}/documentAnnotations`, via
   `AnnotationStore`); read aloud uses the browser's voices sentence by
   sentence. **Keep on this device** stores a document and its highlights
@@ -733,6 +735,18 @@ Proposed (6 Dec 2026, awaiting the owner's decisions): grow the public
 Community into a country-first professional network (profiles, communities,
 company pages), then a freelance services marketplace, reviews, payments and
 products: `docs/PROFESSIONAL-NETWORK-PLAN.md`.
+**Zebron EduCore** (school management; step 1 in the code since 26 December 2026, **staging
+only, invented pupils only**, never listed or offered on zebron.org until the owner says so):
+schools, years and terms, subjects with coefficients, classes, marking scale, five roles per
+school, pupils one by one or from CSV. Pages `src/app/features/educore/`
+(`/partner/org/{org}/educore`); one callable `educoreAction` (`functions/src/educore/`)
+makes every write. Data in `tenants/{orgId}/schools/{school}` of the business data home,
+rules and indexes in the **zebron-pos repository**. Roles are in `staff/{uid}` of the school;
+the organization role gives nothing, except to the owner. The displayed name is in
+`core/config/educore-name.ts` and `functions/src/educore/educore-name.ts`. Kept off
+production by the web registry, the provisioning policy and `stagingOnly` on its help
+articles. Before the first real pupil: the lawyer's opinion on Law No. 2024/017, and export and
+deletion. Plan ZEB-EDU-STR-001, design ZEB-EDU-ARC-001.
 **Zebron Assets & Inventory** (phases 1 and 2 on zebron.org since 23 Dec 2026,
 switched on per organization by Zebron; phase 1b since ZEB-PLT-RN-097; phase 3 since ZEB-PLT-RN-100; phase 4 since ZEB-PLT-RN-102; phase 5 since ZEB-PLT-RN-103), one paid application: light asset management
 with a configuration database (equipment, software, licences, services,
@@ -764,7 +778,8 @@ Phase 2 in the code (on zebron.org since ZEB-PLT-RN-096): stock, transfers and c
 `refreshInventorySummaries`). One ledger with POS: `stores/{s}/products.stock` and
 `stockMovements`; the till writes sales, `inventoryAction` everything else (also till
 refunds, `stores/{s}/refunds`). Collections added: `transfers`, `counts`, `summaries`,
-`signals`. Counts work offline on phones (IndexedDB, erased at sign-out). Release
+`signals`, and for the till's Performance page (ZEB-POS-ARC-003) `salesMonths`,
+`salesDays` and `salesFigures` under each store, written and read by functions only. Counts work offline on phones (IndexedDB, erased at sign-out). Release
 order for production: `zebron-pos` rules and indexes, functions, platform web, POS
 website. Deleting an organization's POS data keeps `products` and `stockMovements`
 when it has (or had) inventory.

@@ -7,7 +7,7 @@
  * scripts/generate-application-inventory.mjs
  *
  * Generated at:
- * 2026-12-23T10:32:10.794Z
+ * 2026-12-26T10:34:31.428Z
  */
 
 import type {
@@ -91,6 +91,32 @@ export const GENERATED_APPLICATION_IMPLEMENTATION_MANIFESTS:
         "applicationKey": "core",
         "name": "Organization Service Requests",
         "path": "src/app/features/admin/pages/organizations/organization-service-requests.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "core.component.admin.pages.pricing.local_text_field.component",
+        "applicationKey": "core",
+        "name": "Local Text Field",
+        "path": "src/app/features/admin/pages/pricing/local-text-field.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "core.component.admin.pages.pricing.pricing_admin.component",
+        "applicationKey": "core",
+        "name": "Pricing Admin",
+        "path": "src/app/features/admin/pages/pricing/pricing-admin.component.ts",
         "type": "component",
         "required": true,
         "status": "detected",
@@ -560,6 +586,45 @@ export const GENERATED_APPLICATION_IMPLEMENTATION_MANIFESTS:
         "name": "Partner Test Questions",
         "path": "src/app/features/partner/pages/partner-test-questions/partner-test-questions.component.ts",
         "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "core.component.pricing.pricing_page.component",
+        "applicationKey": "core",
+        "name": "Pricing Page",
+        "path": "src/app/features/pricing/pricing-page.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "core.component.pricing.pricing_view.component",
+        "applicationKey": "core",
+        "name": "Pricing View",
+        "path": "src/app/features/pricing/pricing-view.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "core.service.pricing.pricing.service",
+        "applicationKey": "core",
+        "name": "Pricing",
+        "path": "src/app/features/pricing/pricing.service.ts",
+        "type": "service",
         "required": true,
         "status": "detected",
         "metadata": {
@@ -2579,6 +2644,19 @@ export const GENERATED_APPLICATION_IMPLEMENTATION_MANIFESTS:
         }
       },
       {
+        "id": "courses.component.courses.builder.course_feedback.component",
+        "applicationKey": "courses",
+        "name": "Course Feedback",
+        "path": "src/app/features/courses/builder/course-feedback.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
         "id": "courses.component.courses.builder.course_manage.component",
         "applicationKey": "courses",
         "name": "Course Manage",
@@ -3661,6 +3739,110 @@ export const GENERATED_APPLICATION_IMPLEMENTATION_MANIFESTS:
     "description": "Assets & Inventory application implementation inventory.",
     "dependencies": [
       {
+        "id": "assets-inventory.component.inventory.approvals.approvals.component",
+        "applicationKey": "assets-inventory",
+        "name": "Approvals",
+        "path": "src/app/features/inventory/approvals/approvals.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.service.inventory.approvals.approvals.service",
+        "applicationKey": "assets-inventory",
+        "name": "Approvals",
+        "path": "src/app/features/inventory/approvals/approvals.service.ts",
+        "type": "service",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.care.automation_rules.component",
+        "applicationKey": "assets-inventory",
+        "name": "Automation Rules",
+        "path": "src/app/features/inventory/care/automation-rules.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.care.found_reports.component",
+        "applicationKey": "assets-inventory",
+        "name": "Found Reports",
+        "path": "src/app/features/inventory/care/found-reports.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.care.reminder_switches.component",
+        "applicationKey": "assets-inventory",
+        "name": "Reminder Switches",
+        "path": "src/app/features/inventory/care/reminder-switches.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.care.reminders.component",
+        "applicationKey": "assets-inventory",
+        "name": "Reminders",
+        "path": "src/app/features/inventory/care/reminders.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.care.value_report.component",
+        "applicationKey": "assets-inventory",
+        "name": "Value Report",
+        "path": "src/app/features/inventory/care/value-report.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.dialogs.impact_dialog.component",
+        "applicationKey": "assets-inventory",
+        "name": "Impact Dialog",
+        "path": "src/app/features/inventory/dialogs/impact-dialog.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
         "id": "assets-inventory.component.inventory.dialogs.item_form_dialog.component",
         "applicationKey": "assets-inventory",
         "name": "Item Form Dialog",
@@ -3700,11 +3882,102 @@ export const GENERATED_APPLICATION_IMPLEMENTATION_MANIFESTS:
         }
       },
       {
+        "id": "assets-inventory.component.inventory.dialogs.report_problem_dialog.component",
+        "applicationKey": "assets-inventory",
+        "name": "Report Problem Dialog",
+        "path": "src/app/features/inventory/dialogs/report-problem-dialog.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.dialogs.stock_item_dialog.component",
+        "applicationKey": "assets-inventory",
+        "name": "Stock Item Dialog",
+        "path": "src/app/features/inventory/dialogs/stock-item-dialog.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
         "id": "assets-inventory.component.inventory.employee_equipment.component",
         "applicationKey": "assets-inventory",
         "name": "Employee Equipment",
         "path": "src/app/features/inventory/employee-equipment.component.ts",
         "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.graph.dependency_map.component",
+        "applicationKey": "assets-inventory",
+        "name": "Dependency Map",
+        "path": "src/app/features/inventory/graph/dependency-map.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.graph.impact_list.component",
+        "applicationKey": "assets-inventory",
+        "name": "Impact List",
+        "path": "src/app/features/inventory/graph/impact-list.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.graph.picture_result.component",
+        "applicationKey": "assets-inventory",
+        "name": "Picture Result",
+        "path": "src/app/features/inventory/graph/picture-result.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.graph.saved_pictures.component",
+        "applicationKey": "assets-inventory",
+        "name": "Saved Pictures",
+        "path": "src/app/features/inventory/graph/saved-pictures.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.service.inventory.inventory_bar.service",
+        "applicationKey": "assets-inventory",
+        "name": "Inventory Bar",
+        "path": "src/app/features/inventory/inventory-bar.service.ts",
+        "type": "service",
         "required": true,
         "status": "detected",
         "metadata": {
@@ -3744,6 +4017,19 @@ export const GENERATED_APPLICATION_IMPLEMENTATION_MANIFESTS:
         "name": "Inventory",
         "path": "src/app/features/inventory/inventory.service.ts",
         "type": "service",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.page_note.component",
+        "applicationKey": "assets-inventory",
+        "name": "Page Note",
+        "path": "src/app/features/inventory/page-note.component.ts",
+        "type": "component",
         "required": true,
         "status": "detected",
         "metadata": {
@@ -3795,6 +4081,19 @@ export const GENERATED_APPLICATION_IMPLEMENTATION_MANIFESTS:
         "applicationKey": "assets-inventory",
         "name": "Item Record",
         "path": "src/app/features/inventory/pages/item-record.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.pages.item_tickets.component",
+        "applicationKey": "assets-inventory",
+        "name": "Item Tickets",
+        "path": "src/app/features/inventory/pages/item-tickets.component.ts",
         "type": "component",
         "required": true,
         "status": "detected",
@@ -3856,6 +4155,175 @@ export const GENERATED_APPLICATION_IMPLEMENTATION_MANIFESTS:
         }
       },
       {
+        "id": "assets-inventory.component.inventory.purchasing.approval_rules.component",
+        "applicationKey": "assets-inventory",
+        "name": "Approval Rules",
+        "path": "src/app/features/inventory/purchasing/approval-rules.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.purchasing.catalogue_find.component",
+        "applicationKey": "assets-inventory",
+        "name": "Catalogue Find",
+        "path": "src/app/features/inventory/purchasing/catalogue-find.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.purchasing.order_invoices.component",
+        "applicationKey": "assets-inventory",
+        "name": "Order Invoices",
+        "path": "src/app/features/inventory/purchasing/order-invoices.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.purchasing.order.component",
+        "applicationKey": "assets-inventory",
+        "name": "Order",
+        "path": "src/app/features/inventory/purchasing/order.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.purchasing.orders.component",
+        "applicationKey": "assets-inventory",
+        "name": "Orders",
+        "path": "src/app/features/inventory/purchasing/orders.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.service.inventory.purchasing.purchase.service",
+        "applicationKey": "assets-inventory",
+        "name": "Purchase",
+        "path": "src/app/features/inventory/purchasing/purchase.service.ts",
+        "type": "service",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.purchasing.receive.component",
+        "applicationKey": "assets-inventory",
+        "name": "Receive",
+        "path": "src/app/features/inventory/purchasing/receive.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.purchasing.request_form.component",
+        "applicationKey": "assets-inventory",
+        "name": "Request Form",
+        "path": "src/app/features/inventory/purchasing/request-form.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.purchasing.request.component",
+        "applicationKey": "assets-inventory",
+        "name": "Request",
+        "path": "src/app/features/inventory/purchasing/request.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.purchasing.requests.component",
+        "applicationKey": "assets-inventory",
+        "name": "Requests",
+        "path": "src/app/features/inventory/purchasing/requests.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.purchasing.supplier_form.component",
+        "applicationKey": "assets-inventory",
+        "name": "Supplier Form",
+        "path": "src/app/features/inventory/purchasing/supplier-form.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.purchasing.supplier.component",
+        "applicationKey": "assets-inventory",
+        "name": "Supplier",
+        "path": "src/app/features/inventory/purchasing/supplier.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.purchasing.suppliers.component",
+        "applicationKey": "assets-inventory",
+        "name": "Suppliers",
+        "path": "src/app/features/inventory/purchasing/suppliers.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
         "id": "assets-inventory.component.inventory.scan.camera_view.component",
         "applicationKey": "assets-inventory",
         "name": "Camera View",
@@ -3882,10 +4350,459 @@ export const GENERATED_APPLICATION_IMPLEMENTATION_MANIFESTS:
         }
       },
       {
+        "id": "assets-inventory.component.inventory.service_desk.ask_service.component",
+        "applicationKey": "assets-inventory",
+        "name": "Ask Service",
+        "path": "src/app/features/inventory/service-desk/ask-service.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.service_desk.change_list.component",
+        "applicationKey": "assets-inventory",
+        "name": "Change List",
+        "path": "src/app/features/inventory/service-desk/change-list.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.service_desk.change.component",
+        "applicationKey": "assets-inventory",
+        "name": "Change",
+        "path": "src/app/features/inventory/service-desk/change.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.service_desk.desk_rules.component",
+        "applicationKey": "assets-inventory",
+        "name": "Desk Rules",
+        "path": "src/app/features/inventory/service-desk/desk-rules.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.service_desk.help_desk.component",
+        "applicationKey": "assets-inventory",
+        "name": "Help Desk",
+        "path": "src/app/features/inventory/service-desk/help-desk.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.service_desk.item_find.component",
+        "applicationKey": "assets-inventory",
+        "name": "Item Find",
+        "path": "src/app/features/inventory/service-desk/item-find.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.service_desk.problem_list.component",
+        "applicationKey": "assets-inventory",
+        "name": "Problem List",
+        "path": "src/app/features/inventory/service-desk/problem-list.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.service_desk.problem.component",
+        "applicationKey": "assets-inventory",
+        "name": "Problem",
+        "path": "src/app/features/inventory/service-desk/problem.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.service_desk.response_times.component",
+        "applicationKey": "assets-inventory",
+        "name": "Response Times",
+        "path": "src/app/features/inventory/service-desk/response-times.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.service.inventory.service_desk.service_desk.service",
+        "applicationKey": "assets-inventory",
+        "name": "Service Desk",
+        "path": "src/app/features/inventory/service-desk/service-desk.service.ts",
+        "type": "service",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.service_desk.service_offers.component",
+        "applicationKey": "assets-inventory",
+        "name": "Service Offers",
+        "path": "src/app/features/inventory/service-desk/service-offers.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.service_desk.ticket_problem.component",
+        "applicationKey": "assets-inventory",
+        "name": "Ticket Problem",
+        "path": "src/app/features/inventory/service-desk/ticket-problem.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.stock.count.component",
+        "applicationKey": "assets-inventory",
+        "name": "Count",
+        "path": "src/app/features/inventory/stock/count.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.stock.counts.component",
+        "applicationKey": "assets-inventory",
+        "name": "Counts",
+        "path": "src/app/features/inventory/stock/counts.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.stock.link_products.component",
+        "applicationKey": "assets-inventory",
+        "name": "Link Products",
+        "path": "src/app/features/inventory/stock/link-products.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.stock.stock_item.component",
+        "applicationKey": "assets-inventory",
+        "name": "Stock Item",
+        "path": "src/app/features/inventory/stock/stock-item.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.stock.stock_list.component",
+        "applicationKey": "assets-inventory",
+        "name": "Stock List",
+        "path": "src/app/features/inventory/stock/stock-list.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.stock.stock_move.component",
+        "applicationKey": "assets-inventory",
+        "name": "Stock Move",
+        "path": "src/app/features/inventory/stock/stock-move.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.service.inventory.stock.stock.service",
+        "applicationKey": "assets-inventory",
+        "name": "Stock",
+        "path": "src/app/features/inventory/stock/stock.service.ts",
+        "type": "service",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.stock.transfers.component",
+        "applicationKey": "assets-inventory",
+        "name": "Transfers",
+        "path": "src/app/features/inventory/stock/transfers.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
         "id": "assets-inventory.component.inventory.tag_link.component",
         "applicationKey": "assets-inventory",
         "name": "Tag Link",
         "path": "src/app/features/inventory/tag-link.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "assets-inventory.component.inventory.ticket_equipment.component",
+        "applicationKey": "assets-inventory",
+        "name": "Ticket Equipment",
+        "path": "src/app/features/inventory/ticket-equipment.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      }
+    ]
+  },
+  {
+    "applicationKey": "educore",
+    "applicationName": "Zebron EduCore",
+    "description": "Zebron EduCore application implementation inventory.",
+    "dependencies": [
+      {
+        "id": "educore.component.educore.educore_shell.component",
+        "applicationKey": "educore",
+        "name": "Educore Shell",
+        "path": "src/app/features/educore/educore-shell.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "educore.service.educore.educore.service",
+        "applicationKey": "educore",
+        "name": "Educore",
+        "path": "src/app/features/educore/educore.service.ts",
+        "type": "service",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "educore.component.educore.pages.class.component",
+        "applicationKey": "educore",
+        "name": "Class",
+        "path": "src/app/features/educore/pages/class.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "educore.component.educore.pages.classes.component",
+        "applicationKey": "educore",
+        "name": "Classes",
+        "path": "src/app/features/educore/pages/classes.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "educore.component.educore.pages.pupil_import.component",
+        "applicationKey": "educore",
+        "name": "Pupil Import",
+        "path": "src/app/features/educore/pages/pupil-import.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "educore.component.educore.pages.pupil.component",
+        "applicationKey": "educore",
+        "name": "Pupil",
+        "path": "src/app/features/educore/pages/pupil.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "educore.component.educore.pages.pupils.component",
+        "applicationKey": "educore",
+        "name": "Pupils",
+        "path": "src/app/features/educore/pages/pupils.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "educore.component.educore.settings.people_settings.component",
+        "applicationKey": "educore",
+        "name": "People Settings",
+        "path": "src/app/features/educore/settings/people-settings.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "educore.component.educore.settings.scale_settings.component",
+        "applicationKey": "educore",
+        "name": "Scale Settings",
+        "path": "src/app/features/educore/settings/scale-settings.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "educore.component.educore.settings.school_form.component",
+        "applicationKey": "educore",
+        "name": "School Form",
+        "path": "src/app/features/educore/settings/school-form.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "educore.component.educore.settings.settings.component",
+        "applicationKey": "educore",
+        "name": "Settings",
+        "path": "src/app/features/educore/settings/settings.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "educore.component.educore.settings.subject_settings.component",
+        "applicationKey": "educore",
+        "name": "Subject Settings",
+        "path": "src/app/features/educore/settings/subject-settings.component.ts",
+        "type": "component",
+        "required": true,
+        "status": "detected",
+        "metadata": {
+          "generated": true,
+          "source": "source-tree"
+        }
+      },
+      {
+        "id": "educore.component.educore.settings.year_settings.component",
+        "applicationKey": "educore",
+        "name": "Year Settings",
+        "path": "src/app/features/educore/settings/year-settings.component.ts",
         "type": "component",
         "required": true,
         "status": "detected",

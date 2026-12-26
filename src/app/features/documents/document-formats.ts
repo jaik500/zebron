@@ -33,11 +33,23 @@ export const DOCUMENT_FORMATS: readonly DocumentFormatInfo[] = [
 ];
 
 export const MAX_FILE_BYTES = 50 * 1024 * 1024;
+/**
+ * PowerPoint is not a format of the reader: the server turns the file into a
+ * PDF (convertPresentation) and only the PDF is kept.
+ */
+export const PRESENTATION_TYPES: Readonly<Record<string, string>> = {
+  pptx: 'application/vnd.openxmlformats-officedocument.presentationml.presentation',
+  ppt: 'application/vnd.ms-powerpoint',
+};
+/** Also in storage.rules, functions/src/document-convert-core.ts and services/office-converter. */
+export const MAX_PRESENTATION_BYTES = 30 * 1024 * 1024;
 export const MAX_TOTAL_BYTES = 500 * 1024 * 1024;
 export const MAX_DOCUMENTS = 100;
 
 /** For the file picker's accept attribute. */
-export const ACCEPTED_EXTENSIONS = DOCUMENT_FORMATS.flatMap((info) => info.extensions.map((ext) => `.${ext}`)).join(',');
+export const ACCEPTED_EXTENSIONS = [...DOCUMENT_FORMATS.flatMap((info) => info.extensions), ...Object.keys(PRESENTATION_TYPES)]
+  .map((ext) => `.${ext}`)
+  .join(',');
 
 export function formatInfo(format: DocumentFormat): DocumentFormatInfo {
   return DOCUMENT_FORMATS.find((info) => info.format === format) ?? DOCUMENT_FORMATS[0];
@@ -81,26 +93,29 @@ export function titleFromFileName(fileName: string): string {
 }
 
 export type UploadCheck =
-  | { ok: true; format: DocumentFormat; contentType: string; fileName: string; title: string }
-  | { ok: false; reason: 'format' | 'empty' | 'too-large' | 'too-many' | 'quota' };
+  | { ok: true; format: DocumentFormat; contentType: string; fileName: string; title: string; presentation?: true }
+  | { ok: false; reason: 'format' | 'empty' | 'too-large' | 'presentation-too-large' | 'too-many' | 'quota' };
 
 /** Whether a file can be added, given what the person already has. */
 export function checkUpload(
   file: { name: string; size: number },
   existing: { count: number; totalBytes: number },
 ): UploadCheck {
-  const format = formatOf(file.name);
+  const presentationType = PRESENTATION_TYPES[extensionOf(file.name)];
+  const format = presentationType ? 'pdf' : formatOf(file.name);
   if (!format) return { ok: false, reason: 'format' };
   if (!(file.size > 0)) return { ok: false, reason: 'empty' };
+  if (presentationType && file.size > MAX_PRESENTATION_BYTES) return { ok: false, reason: 'presentation-too-large' };
   if (file.size > MAX_FILE_BYTES) return { ok: false, reason: 'too-large' };
   if (existing.count >= MAX_DOCUMENTS) return { ok: false, reason: 'too-many' };
   if (existing.totalBytes + file.size > MAX_TOTAL_BYTES) return { ok: false, reason: 'quota' };
   return {
     ok: true,
     format,
-    contentType: formatInfo(format).contentType,
+    contentType: presentationType ?? formatInfo(format).contentType,
     fileName: safeFileName(file.name),
     title: titleFromFileName(file.name),
+    ...(presentationType ? { presentation: true as const } : {}),
   };
 }
 

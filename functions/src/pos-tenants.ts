@@ -16,7 +16,8 @@ import {isPosTenantActive} from "./pos-tenant-policy";
  * rules cannot read the platform database, so this copies what they need:
  *
  *   zebron-pos database: tenants/{organizationId}
- *     = { active, inventory, access, name, dataRegion, dataHome, updatedAt }
+ *     = { active, inventory, educore, access, name, dataRegion, dataHome,
+ *         updatedAt }
  *
  * access holds, for each application, the lowest role rank that may see,
  * open, edit and delete (application-access-core.ts); the rules and
@@ -32,7 +33,10 @@ import {isPosTenantActive} from "./pos-tenant-policy";
  * applications/assets-inventory entitlement is active and no deletion of its
  * data is pending (dataDeletions/assets-inventory) (Zebron Assets &
  * Inventory keeps its data in the same database, ZEB-INV-ARC-001). The
- * document exists when either application is or was on.
+ * document exists when one of these applications is or was on.
+ *
+ * educore is the same for the school application (applications/educore,
+ * ZEB-EDU-ARC-001); its roles are its own, so it has no access levels here.
  *
  * active (the POS) is true only while the organization is active (or onboarding),
  * its applications/pos entitlement is active, and no deletion of its
@@ -53,26 +57,34 @@ export const POS_DATABASE_ID = "zebron-pos";
 export async function syncPosTenant(organizationId: string): Promise<void> {
   const platform = getFirestore();
   const pos = getFirestore(POS_DATABASE_ID);
-  const [organization, entitlement, inventoryEntitlement, deletion, inventoryDeletion] = await Promise.all([
+  const [
+    organization, entitlement, inventoryEntitlement, educoreEntitlement,
+    deletion, inventoryDeletion,
+  ] = await Promise.all([
     platform.doc(`organizations/${organizationId}`).get(),
     platform.doc(`organizations/${organizationId}/applications/pos`).get(),
     platform.doc(`organizations/${organizationId}/applications/assets-inventory`).get(),
+    platform.doc(`organizations/${organizationId}/applications/educore`).get(),
     platform.doc(`organizations/${organizationId}/dataDeletions/pos`).get(),
     platform.doc(`organizations/${organizationId}/dataDeletions/assets-inventory`).get(),
   ]);
   const tenantRef = pos.doc(`tenants/${organizationId}`);
 
-  if (!entitlement.exists && !inventoryEntitlement.exists) {
-    // Never had either: nothing to copy. Had one and lost it: switch off.
+  if (!entitlement.exists && !inventoryEntitlement.exists &&
+    !educoreEntitlement.exists) {
+    // Never had any: nothing to copy. Had one and lost it: switch off.
     const tenant = await tenantRef.get();
     if (!tenant.exists ||
-      (tenant.get("active") !== true && tenant.get("inventory") !== true)) return;
+      (tenant.get("active") !== true && tenant.get("inventory") !== true &&
+        tenant.get("educore") !== true)) return;
   }
 
   const active = isPosTenantActive(organization.data(), entitlement.data(),
     {status: deletion.get("status")});
   const inventory = isPosTenantActive(organization.data(),
     inventoryEntitlement.data(), {status: inventoryDeletion.get("status")});
+  const educore = isPosTenantActive(organization.data(),
+    educoreEntitlement.data());
   let dataRegion = savedDataRegion(organization.get("dataRegion"));
   if (organization.exists && !dataRegion) {
     // Older organization: set its region once (the write trigger below
@@ -84,6 +96,7 @@ export async function syncPosTenant(organizationId: string): Promise<void> {
   const tenant = {
     active,
     inventory,
+    educore,
     access: {
       "pos": accessOf("pos", entitlement.get("access")),
       "assets-inventory": accessOf("assets-inventory",
@@ -101,7 +114,7 @@ export async function syncPosTenant(organizationId: string): Promise<void> {
       .set(tenant, {merge: true});
   }
   logger.info("POS tenant synced",
-    {organizationId, active, inventory, dataRegion, dataHome});
+    {organizationId, active, inventory, educore, dataRegion, dataHome});
 }
 
 /** The POS entitlement changed (provisioned, suspended, removed). */
@@ -115,6 +128,14 @@ export const syncPosTenantOnEntitlementWrite = onDocumentWritten(
 /** The Assets & Inventory entitlement changed. */
 export const syncInventoryTenantOnEntitlementWrite = onDocumentWritten(
   "organizations/{organizationId}/applications/assets-inventory",
+  async (event) => {
+    await syncPosTenant(event.params.organizationId);
+  },
+);
+
+/** The EduCore entitlement changed. */
+export const syncEducoreTenantOnEntitlementWrite = onDocumentWritten(
+  "organizations/{organizationId}/applications/educore",
   async (event) => {
     await syncPosTenant(event.params.organizationId);
   },

@@ -1,0 +1,22 @@
+import { Routes } from '@angular/router';
+
+const data = { applicationId: 'educore', title: 'Partner | School', organizationHeader: true };
+
+/** /partner/org/:organizationId/educore (ZEB-EDU-ARC-001 section 6). */
+export const EDUCORE_ROUTES: Routes = [
+  {
+    path: '',
+    data,
+    loadComponent: () => import('./educore-shell.component').then((m) => m.EducoreShellComponent),
+    children: [
+      { path: '', pathMatch: 'full', data, loadComponent: () => import('./pages/pupils.component').then((m) => m.PupilsComponent) },
+      { path: 'pupil/:pupilId', data, loadComponent: () => import('./pages/pupil.component').then((m) => m.PupilComponent) },
+      { path: 'import', data, loadComponent: () => import('./pages/pupil-import.component').then((m) => m.PupilImportComponent) },
+      { path: 'classes', data, loadComponent: () => import('./pages/classes.component').then((m) => m.ClassesComponent) },
+      { path: 'classes/:classId', data, loadComponent: () => import('./pages/class.component').then((m) => m.ClassComponent) },
+      { path: 'settings', data, loadComponent: () => import('./settings/settings.component').then((m) => m.EducoreSettingsComponent) },
+      { path: 'settings/:section', data, loadComponent: () => import('./settings/settings.component').then((m) => m.EducoreSettingsComponent) },
+      { path: '**', redirectTo: '' },
+    ],
+  },
+];
