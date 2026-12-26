@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.21
+version: 1.22
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -1211,6 +1211,42 @@ first", "Training: ask for a service", "Training: do the services you are asked 
 (staff)", "Training: run the help desk (managers)", "Training: a planned change, from the
 idea to the picture after".
 
+### Seventh part: an organization stops using the application
+
+**Goal:** help an owner take their data away and have it deleted, without surprises.
+About 15 minutes. You need an owner and an administrator of a demo organization
+**made for this lesson**, never Douala Supermarket.
+
+**Demonstrate** (staging)
+
+1. As administrator: **Administration → Your data → Export inventory data**. Open the
+   zip: the README, one CSV file for each kind of record, the photos.
+2. As owner: **Delete the inventory data…**, type a wrong name (the button stays grey),
+   then the right one. Press **Delete in 30 days**.
+3. Open **Assets and inventory**: it is switched off. The card shows the date.
+4. **Cancel the deletion**. The application is back with everything in it.
+
+**Exercise (staging):** do the four steps yourself, then find the export, the request and
+the cancellation in the audit log.
+
+**Check**
+
+1. "I am an administrator and see no button to delete." What do you say?
+2. "We also use the till. Will it stop?"
+3. "Zebron, can you delete it today?"
+4. An administrator gets ZINV-ACC-006 on the export. Why?
+
+**Answers**
+
+1. Only an owner can ask for the deletion. Administrators can export.
+2. No. Stores, products, prices and stock stay; warehouses and offices go.
+3. No. The 30 days protect the owner from a mistake. The application is off at once.
+4. **Application access** keeps the application for the owner. The owner exports, or
+   opens it again for administrators.
+
+Articles for this part: "Export or delete your inventory data", "Training: leave Assets &
+Inventory with your data (owners)".
+
 Articles for customers: "The map, and what is affected when something stops",
 "Report a problem with equipment, and repair it from the ticket", "Training: report a
 broken laptop or phone", "Training: read the map of your equipment (staff)", "Training:
@@ -1256,3 +1292,4 @@ scanning for equipment", "Giving equipment to people and getting it back".
 | 1.19 | 2026-12-24 | Zebron platform team (written with Claude) | Module 13: pictures of the till; on a phone, **Sign out** is in the ⋮ menu. Owner approval needed |
 | 1.20 | 2026-12-25 | Zebron platform team (written with Claude) | Module 15: the note on hidden prices. Owner approval needed |
 | 1.21 | 2026-12-25 | Zebron platform team (written with Claude) | Assets & Inventory module: a picture of the map. Owner approval needed |
+| 1.22 | 2026-12-25 | Zebron platform team (written with Claude) | Module 17, seventh part: an organization stops using Assets & Inventory. Owner approval needed |

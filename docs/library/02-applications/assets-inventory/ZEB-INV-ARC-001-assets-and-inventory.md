@@ -3,7 +3,7 @@ id: ZEB-INV-ARC-001
 title: "Zebron Assets & Inventory (design)"
 application: Zebron Assets & Inventory
 type: Architecture
-version: 0.17
+version: 0.18
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -1110,6 +1110,29 @@ No job reads every product, CI or relationship of every organization to
 | Ticket links | With the ticket | — |
 | Everything, when the organization leaves | As the organization data deletion (`dataDeletions`) | Exported first if asked |
 
+### 13.4 When the organization leaves: export and deletion
+
+**Administration → Your data**, one card for each application the organization
+has (or had), with the rules of the POS data: export by owners and
+administrators; deletion by an owner who types the organization's name, 30 days'
+wait with the application switched off, cancelled at any time before, every step
+in the audit log.
+
+| Topic | As built |
+| --- | --- |
+| Functions | No new ones. `exportOrganizationData` and `posDataDeletion` take `application`: `pos` (also when left out) or `assets-inventory`; the daily `runDueDataDeletions` does both. Code: `organization-data-inventory.ts`; rules without Firestore: `organization-data-deletion-policy.ts` |
+| Record | `organizations/{org}/dataDeletions/assets-inventory`. While it is scheduled, running or failed, `syncPosTenant` writes `inventory: false`, so pages, function, reminders and rules stop |
+| What belongs to the application | Every collection under `tenants/{org}` except `stores`: a new one is covered without a change. Collections **inside** documents are named in `INVENTORY_NESTED` (`cis/events`, `counts/pages`, `counts/results`, `suppliers/prices`). `tests/unit/organization-data-inventory.test.ts` reads the code and fails when one is missing |
+| Shared with the till | `stores` with `products` and `stockMovements`. While Zebron POS is one of the organization's applications, or a store holds till records, they stay: products keep name, category, codes, price and stock, and lose `itemId`, `cost`, `max`, `batches` and `lastCountAt`. Locations that are not a store go with everything in them |
+| Both deleted | Whichever is deleted last takes the rest, so nothing stays |
+| Also deleted | The photos (Storage `organizations/{org}/inventory/`), export files and their records. Support tickets stay, without the items they named |
+| Export | `zebron-assets-inventory-export-<day>.zip`: one JSON, a CSV for each kind, README (en, fr), and the photos up to 200 MB (the README lists the others). Not for an administrator the organization keeps out of the application, nor for Zebron without a role there (`ZINV-ACC-006`). The POS export now holds only the stores and what is in them |
+| Interrupted | Safe to run again. A run cut off is taken up by the next daily job (`startedAt` older than one hour) |
+| Tests | `tests/integration/organization-data-inventory.test.ts` (emulator) |
+
+The deletion does not check how long the law asks to keep records (13.3): the
+page tells the owner to export first.
+
 ## 14. Cost
 
 Firestore charges per document read and written (europe-west9 prices are a
@@ -1258,7 +1281,7 @@ What phases 1 to 4 do to keep this possible:
 | Person without a Zebron account | A manager confirms receipt for them. When the employee record is linked to an account later, the equipment follows |
 | Notifications | In Zebron only, in the organization's default language |
 | Expiring, expired | Worked out when shown (30 days), not stored; reminders come with phase 4 |
-| Deleting an organization's POS data | Now deletes only POS collections when the organization uses Assets & Inventory. **Not built yet:** deleting the inventory data of an organization that leaves, and its export for organizations without POS |
+| Deleting an organization's POS data | Now deletes only POS collections when the organization uses Assets & Inventory. Deleting and exporting the inventory itself: section 13.4 |
 | Zebron POS | Sales unchanged. The POS store chooser also lists offices and warehouses until its phase 2 change |
 | Dark mode | These pages follow light and dark mode, in the organization's color |
 
@@ -1285,8 +1308,7 @@ PDF at 203 and 300 dpi) were read back, QR and Code 128.
 | Store chooser | Lists only locations of kind `store` |
 | Phone layout | Search behind an icon, two filters a line, other pages and actions in the three-dots menu, on all pages of the application, phase 1 included |
 
-**To add to the deletion and export of an organization's inventory (not
-built):** `items` (also `kind: "stock"`), `transfers`, `counts` with `pages` and
+**Covered by the deletion and export of an organization's inventory (13.4):** `items` (also `kind: "stock"`), `transfers`, `counts` with `pages` and
 `results`, `summaries`, `signals`, `stores/*/refunds`, and the counters
 `transfers`, `counts` and `tag_ITM`.
 
@@ -1362,7 +1384,7 @@ production keep working after steps 1 and 2. No data migration.
 | Rules and indexes | `zebron-pos` database only: a person reads their own requests; the rest, and `settings/approvals`, managers and above. Four indexes. Nothing changed in the main database or in Storage |
 | Not built | Automatic ordering, reminders, supplier invoices, messages to suppliers |
 
-**To add to the deletion and export of an organization's inventory (not built):**
+**Covered by the deletion and export of an organization's inventory (13.4):**
 the collections and counters above.
 
 **Release order for production** (each step on the owner's words):
@@ -1402,7 +1424,7 @@ administrator saves others.
 | Functions | New: `reportFoundItem`. Updated: `inventoryAction`, `refreshInventorySummaries`, `employeeAction`, `employeeRetentionCleanup` |
 | Rules and indexes | `zebron-pos` only: `daily`, `supplierInvoices`, `baselines`, `foundReports` and `settings/automation` read by managers, written by nobody. Four indexes, two TTL policies (`expireAt`) |
 
-**To add to the deletion and export of an organization's inventory (not built):**
+**Covered by the deletion and export of an organization's inventory (13.4):**
 `daily`, `supplierInvoices`, `baselines`, `foundReports`, `settings/automation`.
 
 **Release order:** rules and indexes of `zebron-pos` (wait for the indexes); the
@@ -1650,3 +1672,4 @@ with phase 1). Messages people can meet show the ID.
 | 0.15 | 2026-12-23 | Zebron platform team (written with Claude) | Phase 5 built: section 15.10. Owner approval needed |
 | 0.16 | 2026-12-24 | Zebron platform team (written with Claude) | §5: the menu in three groups. Owner approval needed |
 | 0.17 | 2026-12-24 | Zebron platform team (written with Claude) | §5: My approvals, instead of Waiting for me in Requests. Owner approval needed |
+| 0.18 | 2026-12-25 | Zebron platform team (written with Claude) | §13.4: export and deletion of an organization's inventory, built. Owner approval needed |

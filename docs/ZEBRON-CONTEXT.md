@@ -753,8 +753,10 @@ business data home, `tenants/{orgId}` of the `zebron-pos` database (collections
 and indexes are in the **zebron-pos repository**. The flag `inventory` on the
 tenant is copied from the entitlement by `syncInventoryTenantOnEntitlementWrite`.
 Condition photos: `organizations/{org}/inventory/…` (storage.rules). Deleting an
-organization's POS data keeps its inventory. Not done: deleting the inventory data
-of an organization that leaves (list of collections in ZEB-INV-ARC-001, 15.5).
+organization's POS data keeps its inventory. An organization that leaves exports and
+deletes its inventory under Administration → Your data (`organization-data-inventory.ts`,
+ZEB-INV-ARC-001 13.4); a collection added **inside** a document must be named in
+`INVENTORY_NESTED`.
 Phase 2 in the code (on zebron.org since ZEB-PLT-RN-096): stock, transfers and counts in
 `src/app/features/inventory/stock/` and `functions/src/inventory/` (`stock-core`,
 `inventory-stock`, `inventory-counts`, `inventory-daily`; scheduled

@@ -96,7 +96,7 @@ export const exportOrganizationData = onCall(
     if (application === "assets-inventory") {
       const levels = accessOf(application, (await organizationRef.collection("applications").doc(application).get()).get("access"));
       if (effectiveRank(ORGANIZATION_ROLE_RANK[caller.role] ?? 0, levels) < ADMIN_RANK) {
-        throw new HttpsError("permission-denied", "Your organization does not give your role access to all of Assets & Inventory. Ask an owner to export it.");
+        throw new HttpsError("permission-denied", "Your organization does not give your role access to all of Assets & Inventory. Ask an owner to export it. (ZINV-ACC-006)");
       }
     }
 

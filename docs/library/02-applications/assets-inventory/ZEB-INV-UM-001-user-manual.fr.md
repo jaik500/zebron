@@ -3,7 +3,7 @@ id: ZEB-INV-UM-001
 title: "Zebron Équipements et inventaire : Manuel d'utilisation"
 application: Zebron Assets & Inventory
 type: User manual
-version: 1.4
+version: 1.5
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -823,6 +823,14 @@ lien depuis l'envoi. Regardez la nouvelle liste, puis approuvez.
 **J'ai émis un bon avec un mauvais prix.** Annulez-le si rien n'est arrivé, et
 commandez de nouveau depuis la demande.
 
+**Nous arrêtons d'utiliser Équipements et inventaire. Comment récupérer nos données et
+les faire supprimer ?** **Administration → Vos données**. Les propriétaires et
+administrateurs appuient sur **Exporter les données de l’inventaire** (un fichier zip
+avec tout et les photos). Un propriétaire peut appuyer sur **Supprimer les données de
+l’inventaire…** : l'application est désactivée tout de suite et les données sont
+supprimées après 30 jours, sauf si un propriétaire annule. Une caisse qui utilise
+Zebron POS garde ses produits, prix et stocks.
+
 ## 19. Obtenir de l'aide
 
 Les messages finissent par un identifiant, par exemple (ZINV-TAG-002). Donnez-le
@@ -855,3 +863,4 @@ au support Zebron avec l'étiquette de l'élément et une capture d'écran :
 | 1.2 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | §2 et demandes d'achat : Mes approbations. Approbation du propriétaire nécessaire |
 | 1.3 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Service d’aide : désactiver les délais de réponse vide la liste des retards. Approbation du propriétaire nécessaire |
 | 1.4 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitres 11 et 12 : images de la carte, de l’avertissement et de Signaler un problème. Approbation du propriétaire nécessaire |
+| 1.5 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 18 : exporter et supprimer les données. Approbation du propriétaire nécessaire |

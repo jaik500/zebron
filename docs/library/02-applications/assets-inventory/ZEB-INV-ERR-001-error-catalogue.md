@@ -3,7 +3,7 @@ id: ZEB-INV-ERR-001
 title: "Zebron Assets & Inventory: Error catalogue"
 application: Zebron Assets & Inventory
 type: Error catalogue
-version: 0.9
+version: 0.10
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -58,6 +58,7 @@ tag of the item, the device and browser, and a screenshot.
 | ZINV-ACC-003 | The role does not allow this | Low |
 | ZINV-ACC-004 | Not set up yet | Low |
 | ZINV-ACC-005 | The organization limited this for the role | Low |
+| ZINV-ACC-006 | The export needs access to everything | Low |
 | ZINV-STK-001 | Not stocked at this location | Low |
 | ZINV-STK-002 | Transfer already received or cancelled | Low |
 | ZINV-STK-003 | More taken away than there is | Medium |
@@ -543,6 +544,20 @@ tag of the item, the device and browser, and a screenshot.
 
 **Must never happen:** a level wider than Zebron's own role rules.
 
+## ZINV-ACC-006: The export needs access to everything
+
+**Message:** "Your organization does not give your role access to all of
+Assets & Inventory. Ask an owner to export it. (ZINV-ACC-006)"
+
+**When:** an administrator presses **Administration → Your data → Export
+inventory data** while **Application access** keeps opening or changing Assets &
+Inventory for the owner. The export holds everything, so it follows the same
+limit. A Zebron platform administrator without a role in the organization gets
+it too: Zebron does not open an organization's inventory.
+
+**What to do:** an owner exports the data, or gives administrators access again
+under **Administration → Application access**.
+
 ## ZINV-STK: stock and transfers
 
 Data: `tenants/{org}/stores/{store}/products` (the running number) and
@@ -736,3 +751,4 @@ change while another person could; a ticket changed by its problem.
 | 0.7 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-100 released is no longer marked as being tested. Owner approval needed |
 | 0.8 | 2026-12-23 | Zebron platform team (written with Claude) | Phase 4: `ZINV-AUT`, `ZINV-INV`, `ZINV-BAS`, `ZINV-FND` and `ZINV-AST-010` |
 | 0.9 | 2026-12-23 | Zebron platform team (written with Claude) | Phase 5: `ZINV-SVC`, `ZINV-PRB` and `ZINV-CHG` |
+| 0.10 | 2026-12-25 | Zebron platform team (written with Claude) | `ZINV-ACC-006` (exporting the organization's inventory) |

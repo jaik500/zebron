@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.29
+version: 1.30
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -611,6 +611,12 @@ sur votre personnel et vos clients : conservez-le en lieu sûr. Chaque export
 apparaît dans le journal d’audit, et Zebron supprime sa copie du fichier après
 7 jours. Les exports des autres applications suivront.
 
+**Exporter les données de l’inventaire**, sur la même carte, fait de même pour
+Zebron Équipements et inventaire : équipements et leur historique, articles,
+stock, comptages, commandes, fournisseurs et lieux, avec les photos. Les ventes
+sont dans l’export du POS. Si **Accès aux applications** réserve l’application au
+propriétaire, seul un propriétaire peut l’exporter (ZINV-ACC-006).
+
 ### Supprimer les données du POS (propriétaires)
 
 Quand vous arrêtez d’utiliser Zebron POS, un propriétaire peut demander la
@@ -627,6 +633,23 @@ apparaît dans le journal d’audit.
 Si votre organisation utilise aussi Zebron Équipements et inventaire, ses
 produits et l’historique du stock restent, car les deux applications les
 partagent. Les ventes, les remboursements et les caisses sont supprimés.
+
+### Supprimer les données de l’inventaire (propriétaires)
+
+La même carte a **Supprimer les données de l’inventaire…**, avec les mêmes
+étapes : tapez le nom de l’organisation, appuyez sur **Supprimer dans 30
+jours**, et sur **Annuler la suppression** si vous changez d’avis. Équipements et
+inventaire est désactivé tout de suite pour tout le monde. Après 30 jours, les
+équipements, articles, historiques, comptages, commandes, fournisseurs et photos
+sont supprimés définitivement. Les demandes d’assistance restent, sans les
+équipements qu’elles nommaient.
+
+Si votre organisation utilise aussi Zebron POS, la caisse continue : ses
+magasins, produits, prix, stocks et l’historique du stock restent. Les entrepôts
+et bureaux sont supprimés. Quand les deux sont supprimés, il ne reste rien.
+
+La loi peut vous demander de garder certains documents pendant des années :
+exportez-les d’abord.
 
 ## 15. L’application de votre organisation
 
@@ -723,3 +746,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.27 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : la page Tarifs montre les formules et l’essentiel de Zebron. Approbation du propriétaire nécessaire |
 | 1.28 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | §4 : choisir une formule ou Équipements et inventaire dans le formulaire. Approbation du propriétaire nécessaire |
 | 1.29 | 2026-12-25 | Zebron platform team (rédigé avec Claude) | §6 : section Personnel et accès plus compacte, un seul bouton Fermer sur le formulaire d’invitation. Approbation du propriétaire nécessaire |
+| 1.30 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | §14 : exporter et supprimer les données de l’inventaire. Approbation du propriétaire nécessaire |

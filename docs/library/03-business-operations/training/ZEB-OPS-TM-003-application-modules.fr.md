@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.21
+version: 1.22
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -1313,6 +1313,45 @@ first », « Training: ask for a service », « Training: do the services you ar
 (staff) », « Training: run the help desk (managers) », « Training: a planned change, from
 the idea to the picture after ».
 
+### Septième partie : une organisation arrête d’utiliser l’application
+
+**Objectif :** aider un propriétaire à emporter ses données et à les faire supprimer,
+sans surprise. Environ 15 minutes. Il faut un propriétaire et un administrateur d’une
+organisation de démonstration **créée pour cette leçon**, jamais Douala Supermarket.
+
+**Démonstration** (site d’essai)
+
+1. Administrateur : **Administration → Vos données → Exporter les données de
+   l’inventaire**. Ouvrir le zip : le README, un fichier CSV par type d’enregistrement,
+   les photos.
+2. Propriétaire : **Supprimer les données de l’inventaire…**, taper un mauvais nom (le
+   bouton reste gris), puis le bon. Appuyer sur **Supprimer dans 30 jours**.
+3. Ouvrir **Équipements et inventaire** : l’application est désactivée. La carte affiche
+   la date.
+4. **Annuler la suppression**. L’application revient avec tout son contenu.
+
+**Exercice (site d’essai) :** faire les quatre étapes, puis retrouver l’export, la demande
+et l’annulation dans le journal d’audit.
+
+**Contrôle**
+
+1. « Je suis administrateur et je ne vois pas de bouton pour supprimer. » Que dites-vous ?
+2. « Nous utilisons aussi la caisse. Va-t-elle s’arrêter ? »
+3. « Zebron peut-il tout supprimer aujourd’hui ? »
+4. Un administrateur reçoit ZINV-ACC-006 à l’export. Pourquoi ?
+
+**Réponses**
+
+1. Seul un propriétaire peut demander la suppression. Les administrateurs peuvent exporter.
+2. Non. Magasins, produits, prix et stocks restent ; entrepôts et bureaux sont supprimés.
+3. Non. Les 30 jours protègent le propriétaire d’une erreur. L’application est désactivée
+   tout de suite.
+4. **Accès aux applications** réserve l’application au propriétaire. Le propriétaire
+   exporte, ou la rouvre aux administrateurs.
+
+Articles pour cette partie : « Export or delete your inventory data », « Training: leave
+Assets & Inventory with your data (owners) ».
+
 **En savoir plus :** [le manuel](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.fr.md),
 [catalogue des erreurs](../../02-applications/assets-inventory/ZEB-INV-ERR-001-error-catalogue.md).
 Articles : « Assets and inventory: your equipment in one register », « QR tags and
@@ -1348,3 +1387,4 @@ scanning for equipment », « Giving equipment to people and getting it back ».
 | 1.19 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : images de la caisse ; sur un téléphone, **Se déconnecter** est dans le menu ⋮. Approbation du propriétaire nécessaire |
 | 1.20 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : la note des prix masqués. Approbation du propriétaire nécessaire |
 | 1.21 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | Module Équipements et inventaire : une image de la carte. Approbation du propriétaire nécessaire |
+| 1.22 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | Module 17, septième partie : une organisation arrête Équipements et inventaire. Approbation du propriétaire nécessaire |

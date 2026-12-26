@@ -3,7 +3,7 @@ id: ZEB-INV-UM-001
 title: "Zebron Assets & Inventory: User manual"
 application: Zebron Assets & Inventory
 type: User manual
-version: 1.4
+version: 1.5
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -757,6 +757,13 @@ before the times were switched on.
 **I issued an order with a wrong price.** Cancel it if nothing has arrived, and
 order again from the request.
 
+**We stop using Assets & Inventory. How do we get our data, and have it deleted?**
+**Administration → Your data**. Owners and administrators press **Export inventory
+data** (a zip file with everything and the photos). An owner can press **Delete the
+inventory data…**: the application is switched off at once and the data is deleted
+after 30 days, unless an owner cancels. A till that uses Zebron POS keeps its
+products, prices and stock.
+
 ## 19. Getting help
 
 Messages end with an ID, for example (ZINV-TAG-002). Give it, the tag of the
@@ -789,3 +796,4 @@ help**.
 | 1.2 | 2026-12-24 | Zebron platform team (written with Claude) | §2 and purchase requests: My approvals. Owner approval needed |
 | 1.3 | 2026-12-24 | Zebron platform team (written with Claude) | Help desk: switching response times off empties the list of late tickets. Owner approval needed |
 | 1.4 | 2026-12-25 | Zebron platform team (drafted with Claude) | Chapters 11 and 12: pictures of the map, the warning and Report a problem. Owner approval needed |
+| 1.5 | 2026-12-25 | Zebron platform team (written with Claude) | Chapter 18: exporting and deleting the data. Owner approval needed |
