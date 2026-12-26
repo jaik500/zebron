@@ -7,7 +7,7 @@ version: 1.75
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-24
+approved_on: 2026-12-26
 created: 2026-12-05
 last_reviewed: 2026-12-26
 next_review: 2027-06-06
@@ -742,4 +742,5 @@ ticket at `/support`.
 | 1.72 | 2026-12-24 | Zebron owner | Approved 1.61 to 1.72 ("Approve both") |
 | 1.73 | 2026-12-24 | Zebron platform team (written with Claude) | §12: each notification shows its application; jobs, support requests and appointments are in the list. Owner approval needed |
 | 1.74 | 2026-12-26 | Zebron platform team (written with Claude) | §4: the search on All apps, and the Zebron prices card. §13: addresses in articles are links. Owner approval needed |
+| 1.74 | 2026-12-26 | Zebron owner | Approved 1.73 to 1.74 ("Approve both") |
 | 1.75 | 2026-12-26 | Zebron platform team (written with Claude) | §4: the blocks of the header menu open and close. Owner approval needed |

@@ -7,7 +7,7 @@ version: 1.75
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-24
+approved_on: 2026-12-26
 created: 2026-12-05
 last_reviewed: 2026-12-26
 next_review: 2027-06-06
@@ -821,4 +821,5 @@ sinon ouvrez une demande sur `/support`.
 | 1.72 | 2026-12-24 | Zebron owner | Approuvé 1.61 à 1.72 ("Approve both") |
 | 1.73 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | §12 : chaque notification indique son application ; emplois, demandes d’assistance et rendez-vous sont dans la liste. Approbation du propriétaire nécessaire |
 | 1.74 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §4 : la recherche de la page des applications et la carte Tarifs Zebron. §13 : les adresses dans les articles sont des liens. Approbation du propriétaire nécessaire |
+| 1.74 | 2026-12-26 | Zebron owner | Approuvé 1.73 à 1.74 ("Approve both") |
 | 1.75 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §4 : les blocs du menu s’ouvrent et se ferment. Approbation du propriétaire nécessaire |
