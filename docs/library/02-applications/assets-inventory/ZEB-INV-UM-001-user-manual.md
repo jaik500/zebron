@@ -7,10 +7,10 @@ version: 1.7
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-24
+approved_on: 2026-12-26
 created: 2026-12-23
-last_reviewed: 2026-12-24
-next_review: 2027-06-24
+last_reviewed: 2026-12-26
+next_review: 2027-06-26
 classification: Public
 language: en
 ---
@@ -822,3 +822,4 @@ help**.
 | 1.5 | 2026-12-24 | Zebron platform team (written with Claude) | §8: names in French and English, and a picture, for each stock item. Owner approval needed |
 | 1.6 | 2026-12-25 | Zebron platform team (written with Claude) | Chapter 18: exporting and deleting the data. Owner approval needed |
 | 1.7 | 2026-12-26 | Zebron platform team (written with Claude) | §8: scanning an item again, and quantities shown wrongly in December 2026. Owner approval needed |
+| 1.7 | 2026-12-26 | Zebron owner | Approved 1.7, with the changes of 1.4 to 1.6 ("approve") |
