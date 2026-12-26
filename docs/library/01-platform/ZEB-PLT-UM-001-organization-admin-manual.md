@@ -580,6 +580,8 @@ you change your mind. Assets & Inventory is switched off at once for everyone.
 After 30 days the equipment, items, history, counts, orders, suppliers and photos
 are deleted for good. Support tickets stay, without the equipment they named.
 
+![The card Your data: Export inventory data, and the date of a deletion that can still be cancelled](/images/guide/organizations/your-data-inventory.en.png)
+
 If your organization also uses Zebron POS, the till goes on working: its stores,
 products, prices, stock and stock history stay. Warehouses and offices go. When
 both are deleted, nothing stays.

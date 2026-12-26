@@ -648,6 +648,8 @@ inventaire est désactivé tout de suite pour tout le monde. Après 30 jours, le
 sont supprimés définitivement. Les demandes d’assistance restent, sans les
 équipements qu’elles nommaient.
 
+![La carte Vos données : Exporter l’inventaire, et la date d’une suppression qui peut encore être annulée](/images/guide/organizations/your-data-inventory.fr.png)
+
 Si votre organisation utilise aussi Zebron POS, la caisse continue : ses
 magasins, produits, prix, stocks et l’historique du stock restent. Les entrepôts
 et bureaux sont supprimés. Quand les deux sont supprimés, il ne reste rien.
