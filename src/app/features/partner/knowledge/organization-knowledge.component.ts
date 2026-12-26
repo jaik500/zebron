@@ -63,20 +63,34 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
   template: `
     <div class="min-h-screen bg-gray-50 pt-16">
       <header class="border-b border-white/10 bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f]">
-        <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3 px-4 py-1 sm:px-6 lg:px-8">
-          <div class="min-w-0">
-            <div class="flex flex-wrap items-center gap-2">
-              <h1 class="text-2xl font-bold text-white">{{ 'Knowledge Center' | t }}</h1>
-              <span class="inline-flex items-center gap-1 rounded-full bg-white/15 px-2 py-0.5 text-xs font-semibold text-white ring-1 ring-inset ring-white/30" [title]="'Only members of {0} can see these articles.' | t: [organizationName()]">
-                <mat-icon class="!h-3.5 !w-3.5 !text-[14px]" aria-hidden="true">lock</mat-icon>
-                {{ 'Internal' | t }}
+        <div class="mx-auto flex max-w-7xl items-start justify-between gap-1 px-4 py-1 sm:flex-wrap sm:items-center sm:gap-3 sm:px-6 lg:px-8">
+          <div class="min-w-0 max-sm:flex-1 max-sm:py-1">
+            <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+              <h1 class="text-xl font-bold text-white sm:text-2xl">{{ 'Knowledge Center' | t }}</h1>
+              <span class="inline-flex items-center gap-1">
+                <span class="inline-flex items-center gap-1 rounded-full bg-white/15 px-2 py-0.5 text-xs font-semibold text-white ring-1 ring-inset ring-white/30" [title]="'Only members of {0} can see these articles.' | t: [organizationName()]">
+                  <mat-icon class="!h-3.5 !w-3.5 !text-[14px]" aria-hidden="true">lock</mat-icon>
+                  {{ 'Internal' | t }}
+                </span>
+                <!-- Phones: the description is hidden until this button is tapped -->
+                <button
+                  type="button"
+                  class="-my-1 inline-flex h-9 w-9 items-center justify-center rounded-lg text-white/90 transition hover:bg-always-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:hidden"
+                  aria-controls="knowledge-intro"
+                  [attr.aria-expanded]="introOpen()"
+                  [attr.aria-label]="(introOpen() ? 'Hide the description' : 'Show the description') | t"
+                  (click)="introOpen.set(!introOpen())"
+                  data-testid="knowledge-intro-toggle"
+                >
+                  <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">info</mat-icon>
+                </button>
               </span>
             </div>
-            <p class="text-sm text-white/85">
+            <p id="knowledge-intro" class="text-sm text-white/85" [class.max-sm:hidden]="!introOpen()">
               {{ 'Documentation, policies and procedures for {0} members, plus articles from Zebron.' | t: [organizationName()] }}
             </p>
           </div>
-          <div class="flex flex-wrap items-center gap-2">
+          <div class="flex shrink-0 items-center gap-2 max-sm:-mr-3">
             <a mat-stroked-button class="zb-back-nav !border-white/40 !text-white" [routerLink]="['/partner/org', organizationId]">
               <mat-icon>arrow_back</mat-icon>
               {{ 'Dashboard' | t }}
@@ -263,6 +277,8 @@ export class OrganizationKnowledgeComponent implements OnInit {
   protected readonly loading = signal(true);
   protected readonly error = signal<string | null>(null);
   protected readonly search = signal('');
+  /** Phones only: whether the description under the title is shown. */
+  protected readonly introOpen = signal(false);
   protected readonly source = signal<SourceFilter>('all');
   protected readonly type = signal<KnowledgeContentType | ''>('');
 
