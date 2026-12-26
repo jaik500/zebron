@@ -17,33 +17,22 @@ language: en
 
 # Zebron in Action: demo data on staging
 
-> **Nothing here has been loaded.** It needs the Zebron owner's yes. Staging only: never on
+> **Nothing here has been loaded yet.** Loading it needs the Zebron owner's yes. Staging only: never on
 > zebron.org.
 
 ## 1. The two fictional places
 
 | | Videos 1 and 2 | Video 3 |
 | --- | --- | --- |
-| Name | Douala Supermarket (exists on staging) | Kolaba Training Centre / Centre de formation Kolaba (to create) |
-| Why | It already has the till and the inventory | Bright Future Academy also exists on zebron.org, so it is not used |
-| New for the videos | A store **Akwa Branch**, code `DLA002`, till `C1` | The whole organization |
-| Applications | Already on | Assets & Inventory |
+| Name | Supermarché Démo Akwa (to create) | Kolaba Training Centre / Centre de formation Kolaba (to create) |
+| Why | Nothing to hide, and the name itself says that it is a demonstration | Bright Future Academy also exists on zebron.org, so it is not used |
+| New for the videos | The whole shop, with a store **Akwa Branch**, code `DLA002`, till `C1` | The whole organization |
+| Applications | Zebron POS, Assets & Inventory | Assets & Inventory |
 | Language of the organization | French | English for the English version, French for the French version |
 
-The new store matters: stock, till journal and day closes belong to a store. The existing
-Bonaberi Branch holds test sales, a day closed with money missing and test invoices, which
-would look bad on film.
-
-**A new store alone is not enough** (seen on staging on 25 December 2026). Marie is also a platform
-administrator, the shop's logo is another company's brand, and the dashboard, notifications and audit
-log are full of tests. The owner chooses:
-
-| | Choice | For | Against |
-| --- | --- | --- | --- |
-| **A (recommended)** | A new, clean shop on staging, for example "Supermarché Démo Akwa" | Nothing to hide; the name itself says it is a demonstration; easy to make another for a second take | One more organization to create; the name changes in scene 3 of video 2 |
-| B | Keep Douala Supermarket: replace the logo, end the test training group, give the shop an owner who is not a platform administrator, add Akwa Branch | The known name stays | Old tests still show in the audit log and purchase orders: frame them out |
-
-Everything in section 3 is the same for A and B.
+**Decided by the owner on 25 December 2026: a new, clean shop, on staging only.** Douala Supermarket
+stays as it is: its Marie is also a platform administrator, its logo is another company's brand, and its
+history is full of tests ([ZEB-OPS-STR-001](ZEB-OPS-STR-001-zebron-in-action-readiness.md), section 3).
 
 Search the web for both names before publishing. If a real business has the same name, change
 the name, or keep the words "our demonstration shop" in the narration and on the screen.
@@ -52,15 +41,16 @@ the name, or keep the words "our demonstration shop" in the narration and on the
 
 | Person on screen | Role | State |
 | --- | --- | --- |
-| Marie Ngo Demo | Owner of the shop | Exists, but is also a platform administrator: use a new account without that role |
-| Paul Ekwalla Demo | Manager of the shop | Exists |
-| Aïcha Bello Demo | Staff (cashier) of the shop | Exists |
+| Marie Ngo Demo | Owner of the shop | To create: a new account, without the platform administrator role |
+| Paul Ekwalla Demo | Manager of the shop | To create |
+| Aïcha Bello Demo | Staff (cashier) of the shop | To create |
 | Esther Fonkou Demo | Owner, Kolaba | To create |
 | Martin Abena Demo | Manager, Kolaba | To create |
 | Lydie Tamba Demo | Staff (trainer), Kolaba, also on **Employees** | To create |
 
 Addresses end in `.test`, which can never receive mail. Passwords stay in the local file that
-the demo script writes; never in a document, a video or a chat.
+the demo script writes; never in a document, a video or a chat. The same three names exist at Douala Supermarket, with other addresses:
+sign in with the addresses that end in `@supermarche-demo-akwa.test`.
 
 ## 3. The shop, Akwa Branch
 
@@ -124,11 +114,14 @@ Do not photograph a real laptop with its real serial number or a person's name o
 
 1. The owner says yes to this list.
 2. Check that no other session is testing on staging.
-3. Prepare the shop as chosen in section 1 (A or B), create Akwa Branch and import the products. Then section 3.
-4. Create Kolaba. Two ways: apply and approve it as a normal organization, or add it to
-   `scripts/seed-staging-demo.mjs`, which works on staging only. The script does **not**
-   exist for Kolaba yet; adding it is a small task to ask for.
-5. Rehearse once ([ZEB-OPS-SOP-003](ZEB-OPS-SOP-003-record-a-zebron-video.md), section 4).
+3. See the plan, which writes nothing: `node scripts/seed-staging-demo.mjs --videos-shop`. Then create the
+   shop and its three people by adding `--yes`. The script works on staging only and stops if the shop
+   already exists. It writes the passwords to `scripts/.staging-demo-accounts.local.json` in the folder
+   where it runs: keep that file.
+4. Sign in as the new Marie, create Akwa Branch and import the products. Then section 3. Open the
+   till on **one device only**, in one Chrome profile.
+5. Create Kolaba the same way, with `--videos-school`. Then section 4.
+6. Rehearse once ([ZEB-OPS-SOP-003](ZEB-OPS-SOP-003-record-a-zebron-video.md), section 4).
 
 **Starting again**
 

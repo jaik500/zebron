@@ -83,6 +83,6 @@ Staging leaves out the functions whose secrets it does not have: `postToFacebook
 - [x] Secrets: STRIPE_SECRET_KEY (test), RESEND_API_KEY, GEMINI_API_KEY; the other four later
 - [x] Functions (161; all but the five above). The four missing secrets hold the word placeholder
 - [x] App Hosting backend `zebron` in us-east4, https://zebron--zebron-staging.us-east4.hosted.app, building from `master`; environment name `staging`
-- [x] Fictional demo organizations: `node scripts/seed-staging-demo.mjs` (Douala Supermarket, Douala Beauty Salon, Bright Future Academy; 8 people; sign-ins in scripts/.staging-demo-accounts.local.json, not in git). Uses your gcloud sign-in; safe to run again
+- [x] Fictional demo organizations: `node scripts/seed-staging-demo.mjs` (Douala Supermarket, Douala Beauty Salon, Bright Future Academy; 8 people; sign-ins in scripts/.staging-demo-accounts.local.json, not in git). Uses your gcloud sign-in; safe to run again. The clean organizations for the videos are separate: `--videos-shop`, `--videos-school`, written only with `--yes` (ZEB-OPS-ENV-001); not created yet
 - [x] Zebron POS: database `zebron-pos` (europe-west9, delete protection), Hosting site `zebron-pos-staging` (https://zebron-pos-staging.web.app, deployed from the zebron-pos folder), its domain in Authorized domains, and the copy functions `syncPosTenantOn…Write`
 - [x] Branch `production` created (5 Dec 2026); the production backend builds from it and the staging backend from `master` (switched in the console)

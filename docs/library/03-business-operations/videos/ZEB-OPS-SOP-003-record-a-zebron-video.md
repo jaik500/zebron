@@ -26,7 +26,7 @@ subtitles) and Canva (cards and pictures), without showing anything private or u
 
 - The approved script and the demo data ([ZEB-OPS-ENV-001](ZEB-OPS-ENV-001-video-demo-data.md)), loaded on staging.
 - OBS Studio, CapCut and Canva; a headset or phone microphone; a quiet room with curtains or clothes in it.
-- Two Chrome profiles (for example "Marie" and "Paul"), so you never sign in or out on film. A third for Aïcha at the till.
+- Three Chrome profiles: "Marie" and "Paul" for the website, and "Till", the only place where the till is opened. Change the person at the till between scenes, never on film.
 - For the phone scenes: a phone, or Chrome's phone view.
 
 ## 3. Sizes
@@ -44,7 +44,7 @@ subtitles) and Canva (cards and pictures), without showing anything private or u
 | 1 | Check that nobody else is testing on staging | It is free | Wait |
 | 2 | **Rehearse the whole script once without recording.** Tick each scene | Each button and figure is as written | Correct the script. Drop a step that does not work |
 | 3 | Clean the screen: Windows **Do not disturb**, close mail and chats, hide bookmarks, clear the browser's address suggestions | Nothing private can appear | Do it again |
-| 4 | Sign in with each profile **before** recording. Do not let Chrome save the passwords | Each profile shows its own dashboard | |
+| 4 | Sign in with each profile **before** recording. Do not let Chrome save the passwords | Marie and Paul see their own dashboard; the till shows Aïcha | |
 | 5 | OBS: **Settings → Video**, 1920 × 1080 for both sizes, 30 FPS. **Output**: MKV, encoder of your graphics card if there is one, high quality. **Sources → Window Capture**, the browser only, never the whole screen | The preview shows only the browser | Choose the window again |
 | 6 | Record each scene in its own file, with 3 seconds of stillness before and after. Move the pointer slowly; pause 2 seconds on each result | One file for each scene | Record that scene again only |
 | 7 | OBS: **File → Remux Recordings** to MP4 | CapCut opens the files | |

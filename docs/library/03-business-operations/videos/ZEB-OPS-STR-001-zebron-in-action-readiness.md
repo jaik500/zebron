@@ -62,8 +62,8 @@ made there yet).
 | The members list shows email addresses, and some help texts on that page read like notes for developers | Frame only the role menu; do not show the whole page |
 | The till has no staging label | The "Fictional data" band is the only sign there. Never leave it out |
 
-So a **clean demonstration shop** is recommended:
-[ZEB-OPS-ENV-001](ZEB-OPS-ENV-001-video-demo-data.md), section 1.
+So the owner chose a **new, clean demonstration shop** on 25 December 2026, Supermarché Démo Akwa:
+[ZEB-OPS-ENV-001](ZEB-OPS-ENV-001-video-demo-data.md), section 1. It is not created yet.
 
 ## 4. Video 1: overview
 
