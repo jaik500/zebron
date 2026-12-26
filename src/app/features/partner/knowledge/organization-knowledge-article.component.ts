@@ -68,13 +68,13 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
   template: `
     <div class="min-h-screen bg-gray-50 pt-16">
       <header class="border-b border-white/10 bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f]">
-        <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-1 sm:px-6">
-          <a mat-stroked-button class="zb-back-nav !border-white/40 !text-white" [routerLink]="['/partner/org', organizationId, 'knowledge']">
+        <div class="zb-page flex flex-wrap items-center justify-between gap-x-3 gap-y-2 py-1">
+          <a mat-stroked-button class="shrink-0 !border-white/40 !text-white" [routerLink]="['/partner/org', organizationId, 'knowledge']" data-testid="all-articles">
             <mat-icon>arrow_back</mat-icon>
-            {{ 'Knowledge Center' | t }}
+            {{ 'All articles' | t }}
           </a>
           @if (article(); as current) {
-            <div class="flex flex-wrap items-center gap-2">
+            <div class="ml-auto flex flex-wrap items-center justify-end gap-2">
               <!-- Like -->
               <button
                 mat-stroked-button
