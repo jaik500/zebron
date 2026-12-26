@@ -63,7 +63,7 @@ made there yet).
 | The till has no staging label | The "Fictional data" band is the only sign there. Never leave it out |
 
 So the owner chose a **new, clean demonstration shop** on 25 December 2026, Supermarché Démo Akwa:
-[ZEB-OPS-ENV-001](ZEB-OPS-ENV-001-video-demo-data.md), section 1. It is not created yet.
+[ZEB-OPS-ENV-001](ZEB-OPS-ENV-001-video-demo-data.md), section 1. It was created on staging the same day; its store and products are still to enter.
 
 ## 4. Video 1: overview
 
@@ -126,7 +126,8 @@ So the owner chose a **new, clean demonstration shop** on 25 December 2026, Supe
 
 1. **Is Zebron POS now offered to customers?** On 23 December 2026 the owner asked staff not
    to offer it until inventory and QR codes were finished. Both are now released, and the
-   packages with the till are on zebron.org/pricing since 24 December. The staff documents
+   packages with the till were on zebron.org/pricing on 24 December, then hidden by the owner
+   on 25 December until the till is offered. Only **Organization** is public. The staff documents
    (ZEB-OPS-TM-001, `docs/ZEBRON-CONTEXT.md`) still say "do not offer".
 2. **The legal check on data storage** (Law No. 2024/017) before the first real shop is still
    written down as open.
@@ -134,12 +135,12 @@ So the owner chose a **new, clean demonstration shop** on 25 December 2026, Supe
    tested on 25 December 2026 (draft release note ZEB-PLT-RN-113). Until it is on zebron.org, the
    scripts say "write to us".
 
-**The published prices** (checked on 25 December 2026, for the description under a video only):
+**The prices** (checked on 25 December 2026, for the description under a video only; Till and Shop are hidden, so do not use them for now):
 
 | Package | Cameroon, VAT included | United States |
 | --- | --- | --- |
-| Till | 7,500 FCFA a month or 75,000 a year | Not offered |
-| Shop | 15,000 FCFA a month or 150,000 a year | Not offered |
+| Till (hidden) | 7,500 FCFA a month or 75,000 a year | Not offered |
+| Shop (hidden) | 15,000 FCFA a month or 150,000 a year | Not offered |
 | Organization, up to 25 staff | 25,000 FCFA a month or 250,000 a year | $49 a month or $490 a year |
 
 In Cameroon, plus 25,000 FCFA once for setup and training.

@@ -17,14 +17,16 @@ language: en
 
 # Zebron in Action: demo data on staging
 
-> **Nothing here has been loaded yet.** Loading it needs the Zebron owner's yes. Staging only: never on
+> **State:** the shop and its three people were created on staging on 25 December 2026 with the owner's
+> yes. Its store, products, suppliers, levels, rule and dashboard are still to enter (section 3).
+> Kolaba is not created: it needs the owner's yes. Staging only: never on
 > zebron.org.
 
 ## 1. The two fictional places
 
 | | Videos 1 and 2 | Video 3 |
 | --- | --- | --- |
-| Name | Supermarché Démo Akwa (to create) | Kolaba Training Centre / Centre de formation Kolaba (to create) |
+| Name | Supermarché Démo Akwa (created on staging) | Kolaba Training Centre / Centre de formation Kolaba (to create) |
 | Why | Nothing to hide, and the name itself says that it is a demonstration | Bright Future Academy also exists on zebron.org, so it is not used |
 | New for the videos | The whole shop, with a store **Akwa Branch**, code `DLA002`, till `C1` | The whole organization |
 | Applications | Zebron POS, Assets & Inventory | Assets & Inventory |
@@ -41,9 +43,9 @@ the name, or keep the words "our demonstration shop" in the narration and on the
 
 | Person on screen | Role | State |
 | --- | --- | --- |
-| Marie Ngo Demo | Owner of the shop | To create: a new account, without the platform administrator role |
-| Paul Ekwalla Demo | Manager of the shop | To create |
-| Aïcha Bello Demo | Staff (cashier) of the shop | To create |
+| Marie Ngo Demo | Owner of the shop | Created, without the platform administrator role |
+| Paul Ekwalla Demo | Manager of the shop | Created |
+| Aïcha Bello Demo | Staff (cashier) of the shop | Created |
 | Esther Fonkou Demo | Owner, Kolaba | To create |
 | Martin Abena Demo | Manager, Kolaba | To create |
 | Lydie Tamba Demo | Staff (trainer), Kolaba, also on **Employees** | To create |
@@ -114,7 +116,7 @@ Do not photograph a real laptop with its real serial number or a person's name o
 
 1. The owner says yes to this list.
 2. Check that no other session is testing on staging.
-3. See the plan, which writes nothing: `node scripts/seed-staging-demo.mjs --videos-shop`. Then create the
+3. **Done on 25 December 2026.** See the plan, which writes nothing: `node scripts/seed-staging-demo.mjs --videos-shop`. Then create the
    shop and its three people by adding `--yes`. The script works on staging only and stops if the shop
    already exists. It writes the passwords to `scripts/.staging-demo-accounts.local.json` in the folder
    where it runs: keep that file.

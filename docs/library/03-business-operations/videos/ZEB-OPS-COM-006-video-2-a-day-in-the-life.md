@@ -31,7 +31,7 @@ Opening, closing, voice and the "Fictional data" band are the same as in
 | **Solution** | The sale, the stock, the order and the delivery follow each other in one place |
 | **People** | Marie (owner), Paul (manager), Aïcha (cashier), all invented |
 | **Place** | Supermarché Démo Akwa, our demonstration shop, Akwa Branch (a new, clean shop on staging, ZEB-OPS-ENV-001) |
-| **Applications** | Zebron POS, and Assets & Inventory (the **Shop** package) |
+| **Applications** | Zebron POS, and Assets & Inventory (the **Shop** package, hidden on zebron.org/pricing since 25 December 2026 until the till is offered to customers) |
 
 **Why the story lasts from one evening to the next day.** The stock goes down
 and shows **Low** right after the sale. The notification and the prepared
@@ -88,7 +88,7 @@ If a figure on the screen is different, change the narration, not the picture.
 | 13 | 4:50–5:15 | **Dashboards**, the dashboard **Assets and stock**: stock value, products low in stock, orders waiting. Then the till's **Journal**, on the till device: sales by cashier | Know, without calling / Savoir, sans appeler | How is the shop doing? Marie does not need to call. One dashboard shows what the stock is worth and what is low. In the till's journal, she sees the sales of the day, cashier by cashier. | Comment va la boutique ? Marie n'a pas besoin d'appeler. Un tableau de bord montre la valeur du stock et ce qui manque. Dans le journal de la caisse, elle voit les ventes du jour, caissier par caissier. | Visibility |
 | 14 | 5:15–5:35 | The oil, **What happened at …**: the sale with its receipt number, the delivery. Then the same receipt number in the till's **Journal**, with Aïcha's name. Then **Administration → Audit Log**: the approval, with Paul's name | Who, what, when / Qui, quoi, quand | And if there is a question, the answer is there. The stock shows the receipt. The receipt leads to the cashier. And the approval carries Paul's name and the time. | Et si une question se pose, la réponse est là. Le stock montre le reçu. Le reçu mène à la caissière. Et l'approbation porte le nom de Paul et l'heure. | Trust |
 | 15 | 5:35–6:10 | Split picture: the empty shelf of scene 2, then a full shelf. Three short lines appear | The stock follows. A list each morning. A clear history. / Le stock suit. Une liste chaque matin. Un historique clair. | Before, the notebook said ten and the shelf said zero. Now, the sale updates the stock, the morning list warns the team, and every step is written down. Marie, Paul and Aïcha do the same work as before. They have simply stopped guessing. | Avant, le cahier disait dix et l'étagère disait zéro. Maintenant, la vente met le stock à jour, la liste du matin prévient l'équipe, et chaque étape est notée. Marie, Paul et Aïcha font le même travail qu'avant. Simplement, ils ne devinent plus. | Outcome |
-| 16 | 6:10–6:30 | Closing card, with the address of the prices page | zebron.org/pricing | Would you like your shop to work like this? See the packages at zebron dot org, slash pricing, and write to us. Less complexity. Less manual work. More done with Zebron. | Vous voulez que votre boutique fonctionne ainsi ? Découvrez les offres sur zebron point org, barre oblique, pricing, et écrivez-nous. Moins de complexité. Moins de travail manuel. Plus de résultats avec Zebron. | Call to action |
+| 16 | 6:10–6:30 | Closing card, with the address of the site | zebron.org | Would you like your shop to work like this? Visit zebron dot org, and write to us. Less complexity. Less manual work. More done with Zebron. | Vous voulez que votre boutique fonctionne ainsi ? Rendez-vous sur zebron point org, et écrivez-nous. Moins de complexité. Moins de travail manuel. Plus de résultats avec Zebron. | Call to action |
 
 ## 4. What must not be said
 
@@ -99,7 +99,7 @@ If a figure on the screen is different, change the narration, not the picture.
 | Zebron sends the order to the supplier | You send the PDF yourself |
 | Zebron takes mobile money payments | The till records the payment and its reference |
 | The till gives reports for the week or the month | The report of the day. Sales reports over several days do not exist yet |
-| A price, a discount or a free trial | "See the packages at zebron.org/pricing" |
+| A price, a discount or a free trial | "Visit zebron.org, and write to us." The prices page does not show the shop packages for now |
 
 ## 5. Filming notes
 
