@@ -54,20 +54,12 @@ import { PUBLIC_KNOWLEDGE_TYPE_LABELS, PublicKnowledgeService } from './public-k
   template: `
     <div class="min-h-screen bg-slate-50 pt-16">
       <header class="bg-gradient-to-r from-brand via-brand-via to-brand-end">
-        <!-- Phones: one row, the back arrow alone on the left; Like and ⋮ on the right
-             (Share and PDF move into ⋮). Larger screens: the full buttons. -->
-        <div class="mx-auto flex max-w-4xl items-center justify-between gap-3 px-2 py-2 sm:flex-wrap sm:px-6">
-          <a
-            routerLink="/knowledge"
-            class="zb-back-nav inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-white hover:bg-always-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/60 sm:hidden"
-            [attr.aria-label]="'Back to the Knowledge Center' | t"
-            [title]="'Knowledge Center' | t"
-          >
-            <mat-icon aria-hidden="true">arrow_back</mat-icon>
-          </a>
-          <a mat-stroked-button class="zb-back-nav !border-white/40 !text-white max-sm:!hidden" routerLink="/knowledge">
+        <!-- The list on the far left; the article's buttons on the far right. Phones
+             have Like and ⋮ (Share and PDF move into ⋮). -->
+        <div class="zb-page flex items-center justify-between gap-3 py-2 sm:flex-wrap">
+          <a mat-stroked-button class="shrink-0 !border-white/40 !text-white" routerLink="/knowledge" data-testid="all-articles">
             <mat-icon>arrow_back</mat-icon>
-            {{ 'Knowledge Center' | t }}
+            {{ 'All articles' | t }}
           </a>
           @if (article(); as current) {
             <div class="flex items-center gap-2 sm:flex-wrap">
