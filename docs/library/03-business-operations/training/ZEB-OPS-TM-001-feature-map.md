@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Zebron staff training: Feature map"
 application: Business operations
 type: Training workbook
-version: 1.21
+version: 1.22
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -114,7 +114,7 @@ map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026
 | Refunds and Adjust stock at the till | Refund goods of a receipt; correct stock with a reason | Managers | Till: **Journal**, **Products** | ✔ | 13 | POS manual §11, §13 |
 | Sales performance: sales over time, compared with before and last year | By store, till and cashier, with a file for Excel. No profit and no best products yet | Managers | Till: **Performance** | ✔ | 13 | POS manual §13.1 |
 | Product pictures, **Find an item**, names in French and English | Pictures at the till for cashiers who do not know the goods; each till shows the name in its language | Staff see; managers add | Till: **Find an item**, **Products**; **Assets and inventory → Stock** | ✔ | 13, 17 | POS manual §6, §11 |
-| Zebron EduCore: schools, classes, roles and pupils | A school with its years, subjects and coefficients; pupils one by one or from a spreadsheet; a teacher sees only their classes. No fees, marks or report cards yet | School owner, head, registrar, bursar, teacher (roles given in the school) | Dashboard card, only on staging | **S** | 18 | [Manual](../../02-applications/educore/ZEB-EDU-UM-001-user-manual.md) |
+| Zebron EduCore: schools, classes, roles and pupils | A school with its years, subjects and coefficients; pupils one by one or from a spreadsheet; a teacher sees only their classes. Fees by class, payments with a printed receipt, who owes, the money of a day. No marks or report cards yet | School owner, head, registrar, bursar, teacher (roles given in the school) | Dashboard card, only on staging | **S** | 18 | [Manual](../../02-applications/educore/ZEB-EDU-UM-001-user-manual.md) |
 
 > **Zebron POS:** its live website opened on 5 December 2026
 > ([RN-004](../../01-platform/release-notes/ZEB-PLT-RN-004-2026-12-05.md)); no
@@ -184,3 +184,4 @@ For organizations:
 | 1.19 | 2026-12-26 | Zebron platform team (written with Claude) | Zebron EduCore, step 1: on staging only. Owner approval needed |
 | 1.20 | 2026-12-26 | Zebron platform team (written with Claude) | Sales performance at the till. Owner approval needed |
 | 1.21 | 2026-12-26 | Zebron platform team (written with Claude) | PowerPoint in My documents. Owner approval needed |
+| 1.22 | 2026-12-26 | Zebron platform team (written with Claude) | EduCore: fees and receipts, on staging only. Owner approval needed |

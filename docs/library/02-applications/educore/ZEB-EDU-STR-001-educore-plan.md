@@ -3,7 +3,7 @@ id: ZEB-EDU-STR-001
 title: "Zebron EduCore: school management application (plan)"
 application: Zebron EduCore
 type: Strategy or roadmap
-version: 0.2
+version: 0.3
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -145,3 +145,4 @@ Nothing is decided. The first idea was 15,000, 35,000 and 65,000 FCFA a month, b
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-26 | Zebron platform team (written with Claude) | First draft, from the owner's 16-module idea, with a clickable preview |
 | 0.2 | 2026-12-26 | Zebron platform team (written with Claude) | Step 1 written: design ZEB-EDU-ARC-001 |
+| 0.3 | 2026-12-26 | Zebron platform team (written with Claude) | Step 2 (fees) started, on the owner's word ("Yes, start fees"): ZEB-EDU-ARC-001 section 11 |

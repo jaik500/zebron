@@ -73,6 +73,7 @@ const localDay = (): string => {
         </section>
         @if (pupil(); as item) {
           <div class="grid gap-4">
+            @if (educore.may('seeFees')) { <a class="btn btn-line" [routerLink]="[educore.base(), 'fees', 'pupil', item.id]" data-testid="pupil-fees"><mat-icon>payments</mat-icon>{{ 'Fees and payments' | t }}</a> }
             <section class="card p-4 sm:p-5">
               <h2 class="text-navy">{{ 'Classes' | t }}</h2>
               <ul class="lines mt-2 text-sm">
