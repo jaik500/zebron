@@ -11,7 +11,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 
 | ID | Title | Version | Status | Class. | Lang. | Next review | File |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| ZEB-GOV-STD-001 | Documentation Governance Standard | 1.5 | Approved (1.2 awaiting approval: area code INV; 1.5: pictures) | Internal | en | 2027-12-05 | `00-governance/ZEB-GOV-STD-001-documentation-governance.md` |
+| ZEB-GOV-STD-001 | Documentation Governance Standard | 1.6 | Approved (1.2 awaiting approval: area code INV; 1.5: pictures; 1.6: area code EDU) | Internal | en | 2027-12-05 | `00-governance/ZEB-GOV-STD-001-documentation-governance.md` |
 | ZEB-GOV-TPL-001 | Template: general document | 1.0 | Approved | Internal | en | 2027-12-05 | `00-governance/templates/ZEB-GOV-TPL-001-document.md` |
 | ZEB-GOV-TPL-002 | Template: SOP | 1.0 | Approved | Internal | en | 2027-12-05 | `00-governance/templates/ZEB-GOV-TPL-002-sop.md` |
 | ZEB-GOV-TPL-003 | Template: user manual or training workbook | 1.0 | Approved | Internal | en | 2027-12-05 | `00-governance/templates/ZEB-GOV-TPL-003-manual.md` |
@@ -201,6 +201,12 @@ The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 | ZEB-INV-ARC-001 | Zebron Assets & Inventory (design: assets, configuration items and relationships, tags and scanning, stock, purchasing, automation, help desk) | 0.19 | Draft (phases 1 to 5 on zebron.org since 23 December 2026) | Internal | en | — | `02-applications/assets-inventory/ZEB-INV-ARC-001-assets-and-inventory.md` |
 | ZEB-INV-UM-001 | User manual | 1.7 | Approved | Public | en, fr | 2027-06-26 | `02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.md`, `.fr.md` |
 | ZEB-INV-ERR-001 | Error catalogue (`ZINV-…`) | 0.11 | Draft | Internal | en | — | `02-applications/assets-inventory/ZEB-INV-ERR-001-error-catalogue.md` |
+
+### Zebron EduCore
+
+| ID | Title | Version | Status | Classification | Language | Next review | File |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| ZEB-EDU-STR-001 | Zebron EduCore: school management application (plan) | 0.1 | Draft (for the owner's review) | Internal | en | — | `02-applications/educore/ZEB-EDU-STR-001-educore-plan.md` (clickable preview: `preview/educore-preview.html`) |
 
 ### Appointments
 

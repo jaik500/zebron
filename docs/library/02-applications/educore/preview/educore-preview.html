@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EduCore preview</title>
+<meta name="claude:search" content="A clickable preview of a school management application, in English and French, with an invented school. A visitor records a fee payment and gets a receipt, changes marks and the weight of tests, and sees the report card and the head's overview update. Teal and white, with a teacher's red pen. Also called a school software demo or prototype.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@400;600;750&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1b26);--ink:light-dark(#0b2a41,#eaf3f5);--soft:light-dark(#4a6070,#a9bdc7);--line:light-dark(#d5dfe4,#2a4150);--panel:light-dark(#fff,#122735);--wash:light-dark(#e6f3f2,#173441);--teal:#007979;--link:light-dark(#006b6b,#5fd0c8);--red:light-dark(#c2211b,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:750;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.12;font-weight:750;letter-spacing:-.015em;text-wrap:balance}
+h3{font-size:18px;line-height:1.3}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.in{max-width:1160px;margin:auto}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:0 16px;font-weight:600}
+input,select,textarea{min-height:44px;border:1px solid var(--soft);border-radius:8px;background:var(--panel);padding:8px 10px;width:100%}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.go{background:var(--teal);border-color:var(--teal);color:#fff}
+.note{color:var(--soft);font-size:14px}
+.top{background:var(--teal);color:#fff;padding-bottom:150px}
+.top .in{display:grid;gap:18px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.bar b{font-size:18px}
+.lang{display:flex;border:1px solid #fff;border-radius:10px;overflow:hidden}
+.lang button{border:0;border-radius:0;background:none;color:#fff}
+.lang [aria-pressed=true]{background:#fff;color:#005c5c}
+.top p{max-width:62ch;font-size:17px}
+.app{margin-top:-120px;padding-top:0}
+.win{border-radius:16px;overflow:hidden;background:var(--panel);border:1px solid var(--line);box-shadow:0 18px 50px #0b2a4138}
+.head{background:#0b2a41;color:#fff;display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:14px 18px}
+.head i{flex:none;width:40px;height:40px;border-radius:50%;background:#fff;color:#0b2a41;display:grid;place-items:center;font:750 20px Inter,sans-serif}
+.head div{flex:1 1 200px;line-height:1.3}.head span{font-size:14px;color:#c9dbe4}
+.head button{background:none;border-color:#7e9aaa;color:#fff}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-bottom:1px solid var(--line)}
+.tabs button{border:0;border-radius:0;background:none;padding:12px 6px;border-bottom:4px solid transparent;color:var(--soft);line-height:1.2}
+.tabs [aria-selected=true]{color:var(--ink);border-color:var(--red)}
+.view{padding:clamp(16px,2.6vw,28px);display:grid;gap:20px}
+.view[hidden]{display:none}
+.two{display:grid;gap:24px;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.nums strong{display:block;font-size:clamp(23px,3vw,34px);line-height:1.1;font-weight:750;font-variant-numeric:tabular-nums}
+.nums span{font-size:14px;color:var(--soft)}
+.rows{display:grid;gap:10px}
+.row{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 6.2em;gap:12px;align-items:center;font-size:15px}
+.row em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.track{height:14px;border-radius:7px;background:var(--wash);overflow:hidden}
+.track u{display:block;height:100%;background:var(--teal)}.track .low{background:var(--red)}
+.pick{width:100%;text-align:left;font-weight:400;padding:8px 12px}
+.pick[aria-pressed=true]{background:var(--wash);border-color:var(--teal);font-weight:600}
+.form{display:grid;gap:12px}
+label{display:grid;gap:4px;font-size:14px;font-weight:600}
+.err{color:var(--red);font-weight:600;font-size:14px}
+.err:empty{display:none}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.paper{color-scheme:light;background:#fff;color:#14232e;border:1px solid #c8d3d9;box-shadow:0 6px 20px #0b2a4126;padding:clamp(16px,2.6vw,30px)}
+.paper .note{color:#4a6070}
+.slip[hidden]{display:none}button:disabled{opacity:.5;cursor:default}
+.slip:not([hidden]){display:grid;gap:6px;font-size:15px}
+.slip div{display:flex;justify-content:space-between;gap:12px;border-top:1px dashed #b8c6cd;padding-top:6px}
+.slip b{font-variant-numeric:tabular-nums;text-align:right}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 6px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}
+th{font-size:14px;color:var(--soft);vertical-align:bottom}
+th:first-child,td:first-child{text-align:left}
+td input{text-align:right;padding:6px 8px;max-width:84px}
+[aria-invalid=true]{border-color:var(--red);outline:2px solid var(--red)}
+.sub{display:block;font-size:13px;color:var(--soft)}
+.paper th,.paper td{border-color:#d5dfe4}.paper th,.paper .sub{color:#4a6070}
+.pen{font:600 24px/1.15 Caveat,"Segoe Print",cursive;color:#c2211b}
+textarea.pen{border:1px dashed #b8c6cd;background:#fff;resize:vertical;min-height:76px}
+.sum{display:flex;flex-wrap:wrap;gap:8px 32px;align-items:baseline;padding:14px 0}
+.sum strong{font-size:34px;line-height:1}
+input[type=range]{accent-color:var(--teal);padding:0;border:0;background:none}
+.wash{background:var(--wash)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:22px}
+.cols ul{padding-left:18px}.cols li,.ask li{margin-top:8px}
+.ask{background:#0b2a41;color:#fff}
+.ask ol{padding-left:22px;margin-top:18px;columns:2;column-gap:48px;max-width:1000px}.ask li{break-inside:avoid;padding-left:4px}
+.ask p{margin-top:20px;max-width:66ch}
+@media(max-width:480px){.paper{padding:14px 10px}.paper table{font-size:14px}.paper th,.paper td{padding:8px 3px}.paper th{font-size:13px}}
+@media(max-width:760px){.two,.cols{grid-template-columns:minmax(0,1fr)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.ask ol{columns:1}.tabs button{font-size:14px}.row{grid-template-columns:minmax(0,1fr) 5.6em}.row .track{grid-column:1/-1;grid-row:2;height:10px}}
+</style>
+</head>
+<body>
+<header class="band top"><div class="in">
+  <div class="bar"><b>Zebron EduCore</b>
+    <div class="lang" role="group" aria-label="Language / Langue"><button id="l-en" type="button">English</button><button id="l-fr" type="button">Français</button></div></div>
+  <h1 data-fr="Les frais, les notes et les bulletins, au même endroit">Fees, marks and report cards, in one place</h1>
+  <p data-fr="Essayez : enregistrez un paiement, changez une note, puis ouvrez le bulletin. C’est un aperçu avec une école et des élèves inventés. EduCore n’est pas encore disponible : nous le préparons avec des écoles.">Try it: record a payment, change a mark, then open the report card. This is a preview with an invented school and invented pupils. EduCore is not available yet: we are preparing it with schools.</p>
+</div></header>
+
+<main>
+<section class="band app"><div class="in win">
+  <div class="head"><i aria-hidden="true">K</i><div><b>Collège Démo Kolaba</b><br><span data-fr="6e A · 1er trimestre · 2026–2027">Class 6e A · First term · 2026–2027</span></div>
+    <button id="reset" type="button" data-fr="Recommencer">Start again</button></div>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="t-head" type="button" data-fr="Direction">Head</button>
+    <button role="tab" id="t-fees" type="button" data-fr="Frais">Fees</button>
+    <button role="tab" id="t-marks" type="button" data-fr="Notes">Marks</button>
+    <button role="tab" id="t-card" type="button" data-fr="Bulletin">Report card</button>
+  </div>
+
+  <div class="view" id="v-head" role="tabpanel" aria-labelledby="t-head">
+    <div class="nums" id="nums"></div>
+    <div class="two">
+      <div class="rows"><h3 data-fr="Frais payés par élève">Fees paid by each pupil</h3><div class="rows" id="h-fees"></div></div>
+      <div class="rows"><h3 data-fr="Moyenne de la classe par matière, sur 20">Class average by subject, out of 20</h3><div class="rows" id="h-subj"></div></div>
+    </div>
+  </div>
+
+  <div class="view" id="v-fees" role="tabpanel" aria-labelledby="t-fees">
+    <div class="two">
+      <div class="rows"><h3 data-fr="Choisissez un élève">Choose a pupil</h3><div class="rows" id="f-list"></div></div>
+      <div class="rows">
+        <h3 id="f-name"></h3>
+        <form class="form" id="f-form" novalidate>
+          <label for="f-amount"><span data-fr="Montant reçu (FCFA)">Amount received (FCFA)</span><input id="f-amount" inputmode="numeric" autocomplete="off"></label>
+          <label for="f-how"><span data-fr="Payé par">Paid by</span><select id="f-how"></select></label>
+          <p class="err" id="f-err" role="alert"></p>
+          <div class="btns"><button class="go" data-fr="Enregistrer et faire le reçu">Record and make the receipt</button><button type="button" id="f-undo" data-fr="Annuler le dernier">Undo the last one</button></div>
+        </form>
+        <div class="paper slip" id="slip" aria-live="polite"></div>
+        <p class="note" data-fr="L’économe enregistre l’argent reçu. Zebron ne prend pas le paiement.">The bursar records money the school has received. Zebron does not take the payment.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="view" id="v-marks" role="tabpanel" aria-labelledby="t-marks">
+    <div class="two">
+      <div>
+        <table><thead><tr><th data-fr="Élève">Pupil</th><th data-fr="Contrôles">Tests</th><th data-fr="Examen">Exam</th><th data-fr="Moyenne">Average</th></tr></thead><tbody id="m-body"></tbody></table>
+      </div>
+      <div class="form">
+        <label for="m-subj"><span data-fr="Matière">Subject</span><select id="m-subj"></select></label>
+        <label for="m-weight"><span id="m-wtext"></span><input id="m-weight" type="range" min="0" max="100" step="5"></label>
+        <p data-fr="Chaque école choisit son propre calcul. Déplacez le curseur : toutes les moyennes et tous les rangs changent aussitôt.">Each school chooses its own calculation. Move the slider: every average and every rank changes at once.</p>
+        <p class="err" id="m-err" role="alert"></p>
+        <p class="note" data-fr="Notes sur 20. Laissez vide si la note manque : la direction le verra.">Marks out of 20. Leave a box empty if a mark is missing: the head will see it.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="view" id="v-card" role="tabpanel" aria-labelledby="t-card">
+    <label for="c-pupil" style="max-width:340px"><span data-fr="Élève">Pupil</span><select id="c-pupil"></select></label>
+    <div class="paper">
+      <div class="bar"><div><b>Collège Démo Kolaba</b><br><span class="note" data-fr="Bulletin du 1er trimestre · 2026–2027">First term report · 2026–2027</span></div><div><b id="c-name"></b><br><span class="note" data-fr="Classe : 6e A">Class: 6e A</span></div></div>
+      <div class="sum" id="c-sum"></div>
+      <table><thead><tr><th data-fr="Matière">Subject</th><th data-fr="Moyenne">Average</th><th data-fr="Classe">Class</th><th data-fr="Rang">Rank</th></tr></thead><tbody id="c-body"></tbody></table>
+      <label for="c-note" style="margin-top:18px"><span data-fr="Appréciation du chef d’établissement (écrivez ici)">Comment from the head (write here)</span><textarea id="c-note" class="pen" maxlength="160"></textarea></label>
+    </div>
+  </div>
+</div></section>
+
+<section class="band wash"><div class="in">
+  <h2 data-fr="Commencer par ce qui prend le plus de temps">Start with what takes the most time</h2>
+  <div class="cols">
+    <div><h3 data-fr="Première version prévue">Planned first version</h3><ul>
+      <li data-fr="Élèves, classes et années scolaires">Pupils, classes and school years</li>
+      <li data-fr="Frais, tranches, paiements et reçus">Fees, instalments, payments and receipts</li>
+      <li data-fr="Notes, moyennes, rangs et bulletins">Marks, averages, ranks and report cards</li>
+      <li data-fr="En français et en anglais">In French and in English</li></ul></div>
+    <div><h3 data-fr="Ensuite, selon les écoles">Next, as schools ask for it</h3><ul>
+      <li data-fr="Présences et emplois du temps">Attendance and timetables</li>
+      <li data-fr="Inscriptions et passage en classe supérieure">Admissions and promotion to the next class</li>
+      <li data-fr="Un accès pour les parents">Access for parents</li>
+      <li data-fr="Bibliothèque, transport et internat">Library, transport and boarding</li></ul></div>
+    <div><h3 data-fr="Déjà dans Zebron aujourd’hui">Already in Zebron today</h3><ul>
+      <li data-fr="Équipe, rôles et fiches des employés">Staff, roles and employee records</li>
+      <li data-fr="Équipements et stocks, avec étiquettes QR">Equipment and stock, with QR labels</li>
+      <li data-fr="Cours et tests en ligne">Online courses and tests</li>
+      <li data-fr="Annonces et demandes d’aide">Announcements and support requests</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band ask"><div class="in">
+  <h2 data-fr="Dites-nous comment votre école travaille">Tell us how your school works</h2>
+  <ol>
+    <li data-fr="Qu’est-ce qui prend le plus de temps à la fin d’un trimestre ?">What takes the most time at the end of a term?</li>
+    <li data-fr="Comment calculez-vous les moyennes et les rangs ?">How do you calculate averages and ranks?</li>
+    <li data-fr="Comment savez-vous qui n’a pas fini de payer ?">How do you know who has not finished paying?</li>
+    <li data-fr="Qui doit voir les notes, et qui doit voir l’argent ?">Who should see the marks, and who should see the money?</li>
+    <li data-fr="Avec quels appareils et quelle connexion travaillez-vous ?">Which devices and which connection do you work with?</li>
+    <li data-fr="Qu’avez-vous déjà essayé, et qu’est-ce qui n’allait pas ?">What have you tried before, and what was wrong with it?</li>
+  </ol>
+  <p data-fr="Un modèle vide de votre bulletin et de votre grille de frais nous aide beaucoup. Ne donnez aucun nom d’élève. Répondez à la personne qui vous montre cette page.">A blank copy of your report card and of your fee list helps us a great deal. Please give no pupil’s name. Answer the person who is showing you this page.</p>
+</div></section>
+</main>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const SUBJ=[['Mathematics','Mathématiques',4],['French','Français',4],['English','Anglais',3],['Life sciences','SVT',2],['History and geography','Histoire-géographie',2],['Sport','EPS',1]];
+const HOW=[['Cash','Espèces'],['MTN Mobile Money','MTN Mobile Money'],['Orange Money','Orange Money'],['Bank','Banque']];
+const DUE=150000;
+const fresh=()=>({lang:(navigator.language||'').startsWith('fr')?'fr':'en',tab:'fees',who:0,subj:0,w:30,no:1042,log:[],pupils:[
+['Awa Njoya',100000,[[14,15],[13,12.5],[15,16],[12,14],[13,11],[16,15]]],
+['Blaise Etoundi',50000,[[8,7.5],[11,10],[9,10.5],[10,9],[12,11],[17,16]]],
+['Carine Mbarga',150000,[[17,18],[15,16],[14,15],[16,17],[15,14],[13,14]]],
+['Daniel Fotso',75000,[[12,11],[9,10],[10,8],[13,12],[10,11.5],[15,15]]],
+['Estelle Ngassa',150000,[[11,13],[14,15],[16,15],[13,12],[14,15],[12,13]]],
+['Franck Tabi',0,[[7,9],[8,8.5],[12,13],[9,8],[9,10],[18,17]]],
+['Grace Achu',125000,[[13,12],[11,12],[18,17],[14,13],[12,13],[14,14]]],
+['Hervé Kamdem',100000,[[10,12],[12,11],[8,9],[11,''],[13,12],[15,16]]]
+].map(([n,p,m])=>({n,p,m,c:''}))});
+const KEY='educore-preview-1';
+let S=fresh();
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const t=(en,fr)=>S.lang==='fr'?fr:en;
+const loc=()=>S.lang==='fr'?'fr-FR':'en-GB';
+const money=n=>new Intl.NumberFormat(loc()).format(n)+' FCFA';
+const mark=n=>n===null?'–':new Intl.NumberFormat(loc(),{minimumFractionDigits:2,maximumFractionDigits:2}).format(n);
+const sName=i=>t(SUBJ[i][0],SUBJ[i][1]);
+const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+const avg=(p,i)=>{const [a,b]=p.m[i],w=S.w/100;if((a===''&&w>0)||(b===''&&w<1))return null;return Math.round((a*w+b*(1-w))*100)/100};
+const gen=p=>{let s=0,c=0;SUBJ.forEach((x,i)=>{const v=avg(p,i);if(v!==null){s+=v*x[2];c+=x[2]}});return c?Math.round(s/c*100)/100:null};
+const rank=(v,all)=>v===null?'–':1+all.filter(x=>x!==null&&x>v).length;
+const known=a=>a.filter(x=>x!==null);
+const missing=()=>S.pupils.reduce((n,p)=>n+p.m.flat().filter(x=>x==='').length,0);
+const word=v=>v===null?t('Mark missing','Note manquante'):v>=16?t('Very good','Très bien'):v>=14?t('Good','Bien'):v>=12?t('Fairly good','Assez bien'):v>=10?t('Satisfactory','Passable'):t('Needs more work','Doit progresser');
+const bar=(name,pc,txt,low)=>`<div class="row"><span>${name}</span><div class="track"><u class="${low?'low':''}" style="width:${pc}%"></u></div><em>${txt}</em></div>`;
+
+function head(){
+  const paid=S.pupils.reduce((n,p)=>n+p.p,0),all=DUE*S.pupils.length,owe=S.pupils.filter(p=>p.p<DUE).length;
+  $('nums').innerHTML=[[money(paid),t('received','reçus')],[money(all-paid),t(`still to pay, by ${owe} pupils`,`restent à payer, par ${owe} élèves`)],[mark(mean(known(S.pupils.map(gen)))),t('class average, out of 20','moyenne de la classe, sur 20')],[missing(),t('marks still missing','notes encore manquantes')]].map(([a,b])=>`<div><strong>${a}</strong><span>${b}</span></div>`).join('');
+  $('h-fees').innerHTML=S.pupils.map(p=>bar(p.n,p.p/DUE*100,Math.round(p.p/DUE*100)+' %')).join('');
+  $('h-subj').innerHTML=SUBJ.map((x,i)=>{const v=mean(known(S.pupils.map(p=>avg(p,i))));return bar(sName(i),(v||0)*5,mark(v),v!==null&&v<10)}).join('');
+}
+function fees(){
+  $('f-list').innerHTML=S.pupils.map((p,i)=>`<button type="button" class="pick" data-i="${i}" aria-pressed="${i===S.who}">${bar(p.n,p.p/DUE*100,p.p>=DUE?t('Paid','Soldé'):new Intl.NumberFormat(loc()).format(DUE-p.p))}</button>`).join('');
+  const p=S.pupils[S.who],left=DUE-p.p,last=S.log.at(-1);
+  $('f-name').textContent=p.n+(left?t(': still to pay ',' : reste à payer ')+money(left):t(': everything is paid',' : tout est payé'));
+  $('f-undo').disabled=!last;
+  $('slip').hidden=!last;
+  if(last){const q=S.pupils[last.i];$('slip').innerHTML=`<b style="text-align:left">${t('Receipt','Reçu')} ${last.no}</b>`+[[t('Pupil','Élève'),q.n],[t('Date','Date'),new Date(last.at).toLocaleDateString(loc())],[t('Received','Reçu'),money(last.a)],[t('Paid by','Payé par'),t(...HOW[last.how])],[t('Still to pay','Reste à payer'),money(last.left)]].map(([a,b])=>`<div><span>${a}</span><b>${b}</b></div>`).join('')}
+}
+function marks(){
+  const i=S.subj;
+  $('m-body').innerHTML=S.pupils.map((p,k)=>`<tr><td>${p.n}</td>${[0,1].map(j=>`<td><input id="m-${k}-${j}" data-k="${k}" data-j="${j}" inputmode="decimal" autocomplete="off" aria-label="${p.n}, ${j?t('exam','examen'):t('tests','contrôles')}" value="${String(p.m[i][j]).replace('.',t('.',','))}"></td>`).join('')}<td><b id="ma-${k}"></b></td></tr>`).join('');
+  calc();
+}
+function calc(){
+  S.pupils.forEach((p,k)=>{const e=$('ma-'+k);if(e)e.textContent=mark(avg(p,S.subj))});
+  $('m-weight').value=S.w;
+  $('m-wtext').textContent=t(`Tests count for ${S.w}%, the exam for ${100-S.w}%`,`Les contrôles comptent pour ${S.w} %, l’examen pour ${100-S.w} %`);
+}
+function card(){
+  const p=S.pupils[S.who],g=gen(p),all=S.pupils.map(gen),miss=SUBJ.some((x,i)=>avg(p,i)===null);
+  $('c-name').textContent=p.n;
+  $('c-sum').innerHTML=`<span><strong>${mark(g)}</strong> / 20</span><span>${t('Rank','Rang')} <b>${rank(g,all)}</b> ${t('of','sur')} ${S.pupils.length}</span><span>${t('Class average','Moyenne de la classe')} <b>${mark(mean(known(all)))}</b></span>${miss?`<span class="pen">${t('Not final: a mark is missing','Provisoire : une note manque')}</span>`:''}`;
+  $('c-body').innerHTML=SUBJ.map((x,i)=>{const v=avg(p,i),a=S.pupils.map(q=>avg(q,i));return `<tr><td><b>${sName(i)}</b><span class="sub">${t('Coefficient','Coefficient')} ${x[2]} · ${word(v)}</span></td><td><b>${mark(v)}</b></td><td>${mark(mean(known(a)))}</td><td>${rank(v,a)}</td></tr>`}).join('');
+  $('c-note').value=p.c||(g>=14?t('Excellent work. Keep it up.','Excellent travail. Continuez ainsi.'):g>=10?t('Good effort. Aim higher next term.','De bons efforts. Visez plus haut au prochain trimestre.'):t('More regular work is needed.','Un travail plus régulier est nécessaire.'));
+}
+const opts=(id,a,v)=>{$(id).innerHTML=a.map((x,i)=>`<option value="${i}">${x}</option>`).join('');$(id).value=v};
+function show(){
+  for(const k of ['head','fees','marks','card']){$('v-'+k).hidden=S.tab!==k;$('t-'+k).setAttribute('aria-selected',S.tab===k)}
+  ({head,fees,marks,card})[S.tab]();save();
+}
+function all(){
+  document.documentElement.lang=S.lang;
+  document.querySelectorAll('[data-fr]').forEach(e=>{e.dataset.en??=e.textContent;e.textContent=e.dataset[S.lang]});
+  for(const l of ['en','fr'])$('l-'+l).setAttribute('aria-pressed',S.lang===l);
+  opts('f-how',HOW.map(x=>t(...x)),$('f-how').value||0);opts('m-subj',SUBJ.map((x,i)=>sName(i)),S.subj);opts('c-pupil',S.pupils.map(p=>p.n),S.who);
+  $('f-err').textContent='';$('m-err').textContent='';show();
+}
+const suggest=()=>{$('f-amount').value=Math.min(50000,DUE-S.pupils[S.who].p)||''};
+
+for(const l of ['en','fr'])$('l-'+l).onclick=()=>{S.lang=l;all()};
+for(const k of ['head','fees','marks','card'])$('t-'+k).onclick=()=>{S.tab=k;$('c-pupil').value=S.who;show()};
+$('reset').onclick=()=>{S={...fresh(),lang:S.lang};all();suggest()};
+$('f-list').onclick=e=>{const b=e.target.closest('.pick');if(!b)return;S.who=+b.dataset.i;$('f-err').textContent='';suggest();fees();save();$('f-list').children[S.who].focus()};
+$('f-form').onsubmit=e=>{e.preventDefault();
+  const raw=$('f-amount').value.replace(/[\s.,\u00a0\u202f]/g,''),a=/^\d+$/.test(raw)?+raw:0,p=S.pupils[S.who],left=DUE-p.p;
+  if(!left)return $('f-err').textContent=t('This pupil has paid everything.','Cet élève a tout payé.');
+  if(!a)return $('f-err').textContent=t('Write the amount in figures.','Écrivez le montant en chiffres.');
+  if(a>left)return $('f-err').textContent=t('That is more than what is left to pay: ','C’est plus que ce qui reste à payer : ')+money(left);
+  p.p+=a;S.log.push({i:S.who,a,how:+$('f-how').value,no:S.no++,at:Date.now(),left:left-a});$('f-err').textContent='';suggest();fees();save()};
+$('f-undo').onclick=()=>{const l=S.log.pop();if(!l)return;S.pupils[l.i].p-=l.a;S.no=l.no;S.who=l.i;suggest();fees();save()};
+$('m-subj').onchange=e=>{S.subj=+e.target.value;$('m-err').textContent='';marks();save()};
+$('m-weight').oninput=e=>{S.w=+e.target.value;calc();save()};
+$('m-body').oninput=e=>{const {k,j}=e.target.dataset,x=e.target.value.trim().replace(',','.'),ok=x===''||(/^\d{1,2}(\.\d{1,2})?$/.test(x)&&+x<=20);
+  e.target.setAttribute('aria-invalid',!ok);$('m-err').textContent=ok?'':t('A mark goes from 0 to 20.','Une note va de 0 à 20.');
+  if(ok){S.pupils[k].m[S.subj][j]=x===''?'':+x;calc();save()}};
+$('c-pupil').onchange=e=>{S.who=+e.target.value;suggest();card();save()};
+$('c-note').oninput=e=>{S.pupils[S.who].c=e.target.value;save()};
+
+const start=d=>{let old=d&&d.pupils?d:null;if(!old)try{old=JSON.parse(localStorage.getItem(KEY))}catch{}
+  if(old&&old.pupils?.length===8)S={...S,...old};all();suggest()};
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>S);
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script>
+</body>
+</html>
