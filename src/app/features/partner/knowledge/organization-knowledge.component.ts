@@ -143,29 +143,33 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
       <main class="mx-auto max-w-7xl px-2 pb-6 pt-3 sm:px-6 sm:pt-6 lg:px-8">
         <!-- Search and filters -->
         <section class="rounded-xl border border-gray-200 bg-white p-3 shadow-sm sm:p-5">
-          <label class="relative block">
-            <span class="sr-only">{{ 'Search articles' | t }}</span>
-            <mat-icon class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">search</mat-icon>
-            <input
-              type="search"
-              class="w-full rounded-lg border border-gray-300 py-3 pl-11 pr-4 text-sm focus:border-[#007979] focus:outline-none focus:ring-2 focus:ring-[#007979]/30"
-              [placeholder]="'Search articles, procedures and answers' | t"
-              [ngModel]="search()"
-              (ngModelChange)="search.set($event)"
-            />
-          </label>
+          <!-- One line: search (70% of the width on computers) and, far right, the source -->
+          <div class="flex items-center justify-between gap-2 sm:gap-4">
+            <label class="relative block min-w-0 flex-1 sm:max-w-[70%]">
+              <span class="sr-only">{{ 'Search articles' | t }}</span>
+              <mat-icon class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">search</mat-icon>
+              <input
+                type="search"
+                class="w-full rounded-lg border border-gray-300 py-3 pl-11 pr-4 text-sm focus:border-[#007979] focus:outline-none focus:ring-2 focus:ring-[#007979]/30"
+                [placeholder]="'Search articles, procedures and answers' | t"
+                [ngModel]="search()"
+                (ngModelChange)="search.set($event)"
+              />
+            </label>
+            <select
+              class="shrink-0 rounded-lg border border-gray-300 bg-white px-2 py-3 text-sm text-gray-700 focus:border-[#007979] focus:outline-none focus:ring-2 focus:ring-[#007979]/30 sm:px-3"
+              [attr.aria-label]="'Source' | t"
+              [ngModel]="source()"
+              (ngModelChange)="source.set($event)"
+              data-testid="knowledge-source"
+            >
+              @for (option of sourceOptions; track option.value) {
+                <option [value]="option.value">{{ option.label | t }}</option>
+              }
+            </select>
+          </div>
 
           <div class="mt-4 flex flex-wrap items-center gap-2">
-            @for (option of sourceOptions; track option.value) {
-              <button
-                type="button"
-                [class]="chipClass(source() === option.value)"
-                (click)="source.set(option.value)"
-              >
-                {{ option.label | t }}
-              </button>
-            }
-            <span class="mx-1 hidden h-5 w-px bg-gray-200 sm:block"></span>
             <button type="button" [class]="chipClass(type() === '')" (click)="type.set('')">{{ 'All types' | t }}</button>
             @for (option of typeOptions(); track option) {
               <button type="button" [class]="chipClass(type() === option)" (click)="type.set(option)">
