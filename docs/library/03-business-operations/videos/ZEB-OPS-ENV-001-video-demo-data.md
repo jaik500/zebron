@@ -34,6 +34,17 @@ The new store matters: stock, till journal and day closes belong to a store. The
 Bonaberi Branch holds test sales, a day closed with money missing and test invoices, which
 would look bad on film.
 
+**A new store alone is not enough** (seen on staging on 25 December 2026). Marie is also a platform
+administrator, the shop's logo is another company's brand, and the dashboard, notifications and audit
+log are full of tests. The owner chooses:
+
+| | Choice | For | Against |
+| --- | --- | --- | --- |
+| **A (recommended)** | A new, clean shop on staging, for example "Supermarché Démo Akwa" | Nothing to hide; the name itself says it is a demonstration; easy to make another for a second take | One more organization to create; the name changes in scene 3 of video 2 |
+| B | Keep Douala Supermarket: replace the logo, end the test training group, give the shop an owner who is not a platform administrator, add Akwa Branch | The known name stays | Old tests still show in the audit log and purchase orders: frame them out |
+
+Everything in section 3 is the same for A and B.
+
 Search the web for both names before publishing. If a real business has the same name, change
 the name, or keep the words "our demonstration shop" in the narration and on the screen.
 
@@ -41,9 +52,9 @@ the name, or keep the words "our demonstration shop" in the narration and on the
 
 | Person on screen | Role | State |
 | --- | --- | --- |
-| Marie Ngo Demo | Owner, Douala Supermarket | Exists |
-| Paul Ekwalla Demo | Manager, Douala Supermarket | Exists |
-| Aïcha Bello Demo | Staff (cashier), Douala Supermarket | Exists |
+| Marie Ngo Demo | Owner of the shop | Exists, but is also a platform administrator: use a new account without that role |
+| Paul Ekwalla Demo | Manager of the shop | Exists |
+| Aïcha Bello Demo | Staff (cashier) of the shop | Exists |
 | Esther Fonkou Demo | Owner, Kolaba | To create |
 | Martin Abena Demo | Manager, Kolaba | To create |
 | Lydie Tamba Demo | Staff (trainer), Kolaba, also on **Employees** | To create |
@@ -51,7 +62,7 @@ the name, or keep the words "our demonstration shop" in the narration and on the
 Addresses end in `.test`, which can never receive mail. Passwords stay in the local file that
 the demo script writes; never in a document, a video or a chat.
 
-## 3. Douala Supermarket, Akwa Branch
+## 3. The shop, Akwa Branch
 
 ### Products
 
@@ -113,7 +124,7 @@ Do not photograph a real laptop with its real serial number or a person's name o
 
 1. The owner says yes to this list.
 2. Check that no other session is testing on staging.
-3. Create Akwa Branch and import the products (Marie or Paul). Then section 3.
+3. Prepare the shop as chosen in section 1 (A or B), create Akwa Branch and import the products. Then section 3.
 4. Create Kolaba. Two ways: apply and approve it as a normal organization, or add it to
    `scripts/seed-staging-demo.mjs`, which works on staging only. The script does **not**
    exist for Kolaba yet; adding it is a small task to ask for.

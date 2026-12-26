@@ -59,7 +59,7 @@ This computer has 8 GB of memory: close everything else while recording and expo
 
 ## 5. The staging label
 
-Staging shows a yellow label, **Staging: test data only**, at the bottom left. Viewers do not
+The staging website shows an orange label, **Staging: test data only**, at the bottom left. The staging till shows none. Viewers do not
 need the word "staging", but they must know that the data is invented.
 
 - **Do:** place a thin band over the bottom of the picture during every Zebron scene:
@@ -106,7 +106,7 @@ outside the code folder, with a copy on another disk. Never put videos in the co
 - [ ] The band is on every Zebron scene.
 - [ ] Nothing is said that the lists "What must not be said" forbid.
 - [ ] No price is spoken; the address zebron.org/pricing opens and is right.
-- [ ] The open points of [ZEB-OPS-STR-001](ZEB-OPS-STR-001-zebron-in-action-readiness.md), section 7, are settled (video 2).
+- [ ] The open points of [ZEB-OPS-STR-001](ZEB-OPS-STR-001-zebron-in-action-readiness.md), section 8, are settled (video 2).
 - [ ] A French speaker checked the French version, an English speaker the English one.
 - [ ] The Zebron owner said yes to the final file. Only then is it published.
 

@@ -82,6 +82,9 @@ Opening, closing, voice and the "Fictional data" band are the same as in
 ## 4. Filming notes
 
 - Lydie's account and employee record exist before filming. An invitation to an invented address never arrives, so nobody can be filmed accepting it. Scene 5 stops before the invitation is sent.
+- Scene 5: the members list shows email addresses. Zoom in on Lydie's name and the **Role** menu, or blur the addresses.
+- Scene 8: in a narrow window, **Add item** is in the three dots.
+- Hide the **Ask for help** button with its **×** before recording.
 - Lydie must be on the **Employees** page, or she cannot be chosen under **Assign**.
 - Scenes 10 and 11 happen "later". Use the cards; do not change dates.
 - A tag number is never used again, so a second take has another number. The narration does not say it.
