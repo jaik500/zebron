@@ -3,7 +3,7 @@ id: ZEB-POS-UM-001
 title: "Zebron POS : Manuel du caissier et du gérant"
 application: Zebron POS
 type: User manual
-version: 1.12
+version: 1.13
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -405,7 +405,9 @@ Stock**), une fois pour tous vos magasins ; le prix reste ici.
 Ouvrez **⋮ → Mobile money**, choisissez le **Jour** et comparez chaque
 paiement avec votre relevé MTN MoMo ou Orange Money. Marquez chacun
 **Vérifié** ou **Contesté**. Suivez tout paiement contesté avec le caissier et
-l'opérateur.
+l'opérateur. **Actualiser**, dans l’en-tête vert, relit les paiements. Sur un
+téléphone, chaque paiement est un petit bloc avec son montant, sa référence et son
+statut.
 
 ![Deux paiements mobile money encore à vérifier](/images/guide/pos/mobile-money-check.fr.png)
 
@@ -420,8 +422,7 @@ cochez **Seulement annulations, retraits et réimpressions**. Les ventes faites
 hors ligne apparaissent une fois envoyées par la caisse.
 
 Le jour et les heures sont ceux du magasin, même si vous regardez depuis un
-autre pays. **Mobile money** et **Clôturer la journée** suivent l’heure de
-l’appareil : faites-les au magasin.
+autre pays. C’est pareil dans **Mobile money** et **Clôturer la journée**.
 
 ![Le journal : les choix et les chiffres de la journée](/images/guide/pos/journal-day.fr.png)
 
@@ -591,3 +592,4 @@ Le produit n'a pas encore de nom français. Un gérant l'ajoute sur le produit.
 | 1.11 | 2026-12-26 | Zebron owner | Approuvé 1.11 ("i approve") |
 | 1.11 | 2026-12-26 | Zebron owner | Approuvé 1.6 à 1.10 ("Approve them all") |
 | 1.12 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §13 : le journal montre le jour et les heures du magasin, où que soit le gérant. Accord du propriétaire nécessaire |
+| 1.13 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §12 à 14 : le mobile money et la clôture suivent le jour et les heures du magasin ; l’en-tête vert sur Produits, Trouver un article, Mobile money et Clôturer la journée ; nouvelles images. Accord du propriétaire nécessaire |
