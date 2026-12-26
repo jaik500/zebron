@@ -7,7 +7,7 @@ version: 1.15
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-23
+approved_on: 2026-12-26
 created: 2026-12-23
 last_reviewed: 2026-12-26
 next_review: 2027-06-23
@@ -886,3 +886,4 @@ number of sales, exact message, and "nothing was cleared".
 | 1.14 | 2026-12-26 | Zebron platform team (written with Claude) | Error IDs `ZEDU` and questions about EduCore (staging only). Owner approval needed |
 | 1.15 | 2026-12-26 | Zebron platform team (written with Claude) | Questions about sales performance. Owner approval needed |
 | 1.15 | 2026-12-26 | Zebron owner | Approved 1.15 ("i approve") |
+| 1.15 | 2026-12-26 | Zebron owner | Approved 1.2, 1.4 to 1.14 ("Approve them all") |

@@ -7,7 +7,7 @@ version: 1.40
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-22
+approved_on: 2026-12-26
 created: 2026-12-05
 last_reviewed: 2026-12-26
 next_review: 2027-06-06
@@ -787,3 +787,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.39 | 2026-12-25 | Zebron platform team (written with Claude) | §4: the note on hidden prices. Owner approval needed |
 | 1.40 | 2026-12-26 | Zebron platform team (written with Claude) | Management dashboard: on phones, ⋮ is in the green bar. Owner approval needed |
 | 1.40 | 2026-12-26 | Zebron owner | Approved 1.40 ("i approve") |
+| 1.40 | 2026-12-26 | Zebron owner | Approved 1.16 to 1.39 ("Approve them all") |

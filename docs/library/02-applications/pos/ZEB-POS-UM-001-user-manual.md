@@ -7,7 +7,7 @@ version: 1.11
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-24
+approved_on: 2026-12-26
 created: 2026-12-05
 last_reviewed: 2026-12-05
 next_review: 2027-06-05
@@ -543,3 +543,4 @@ The product has no English name yet. A manager adds it on the product.
 | 1.10 | 2026-12-26 | Zebron platform team (written with Claude) | §13: the journal has a green header with its buttons, and the day and the filters in one row below; new picture. Owner approval needed |
 | 1.11 | 2026-12-26 | Zebron platform team (written with Claude) | §13.1: **Performance**, sales over time, with pictures; the menu lists it. Owner approval needed |
 | 1.11 | 2026-12-26 | Zebron owner | Approved 1.11 ("i approve") |
+| 1.11 | 2026-12-26 | Zebron owner | Approved 1.6 to 1.10 ("Approve them all") |

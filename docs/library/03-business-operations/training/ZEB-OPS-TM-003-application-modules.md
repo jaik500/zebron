@@ -7,7 +7,7 @@ version: 1.28
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-24
+approved_on: 2026-12-26
 created: 2026-12-23
 last_reviewed: 2026-12-26
 next_review: 2027-06-23
@@ -1395,3 +1395,4 @@ switch to the class lists (whole process)".
 | 1.26 | 2026-12-26 | Zebron owner | Approved 1.26 ("i approve") |
 | 1.27 | 2026-12-26 | Zebron platform team (written with Claude) | Module 18: pictures of EduCore. Owner approval needed |
 | 1.28 | 2026-12-26 | Zebron platform team (written with Claude) | Module 6 (My documents): PowerPoint files. Owner approval needed |
+| 1.28 | 2026-12-26 | Zebron owner | Approved 1.17 to 1.25, 1.27, 1.28 ("Approve them all") |

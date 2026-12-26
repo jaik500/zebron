@@ -7,7 +7,7 @@ version: 1.21
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-23
+approved_on: 2026-12-26
 created: 2026-12-23
 last_reviewed: 2026-12-26
 next_review: 2027-06-23
@@ -185,3 +185,4 @@ For organizations:
 | 1.20 | 2026-12-26 | Zebron platform team (written with Claude) | Sales performance at the till. Owner approval needed |
 | 1.20 | 2026-12-26 | Zebron owner | Approved 1.20 ("i approve") |
 | 1.21 | 2026-12-26 | Zebron platform team (written with Claude) | PowerPoint in My documents. Owner approval needed |
+| 1.21 | 2026-12-26 | Zebron owner | Approved 1.3 to 1.19, 1.21 ("Approve them all") |
