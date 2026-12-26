@@ -72,6 +72,14 @@ import { PartnerOrganizationContextService } from '../../../core/services/partne
 import { PwaService } from '../../../core/services/pwa.service';
 import { BackNavigationService } from '../../../core/services/back-navigation.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
+import {
+  blockOfPage,
+  MENU_BLOCKS_KEY,
+  MenuBlock,
+  MenuBlockChoices,
+  openMenuBlocks,
+  parseMenuBlocks,
+} from './header-menu-blocks';
  
 @Component({
   selector: 'app-zebron-header',
@@ -503,6 +511,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
               mat-icon-button
               type="button"
               [matMenuTriggerFor]="mobileNavigationMenu"
+              (menuOpened)="prepareMenu()"
               [attr.aria-label]="'Open Zebron navigation' | t"
               class="
                 !relative
@@ -542,35 +551,63 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
  
     <mat-menu
       #mobileNavigationMenu="matMenu"
-      class="!min-w-[210px]"
+      class="!min-w-[230px] [&_.zb-menu-block_.mat-mdc-menu-item-text]:flex-1"
     >
  
-      <div class="px-4 pb-1 pt-2 text-[10px] font-bold uppercase tracking-wider text-gray-600" (click)="$event.stopPropagation()">Zebron</div>
-
-      <!-- Zebron (platform) apps -->
-      @for (item of platformMenuItems(); track item.key) {
-          <button mat-menu-item type="button" class="!h-9 !min-h-9" (click)="navigateTo(item.route)">
-            <mat-icon class="!mr-2 !h-[18px] !w-[18px] !text-[18px]">{{ item.icon }}</mat-icon>
-            <span class="text-sm">{{ item.label | t }}</span>
-          </button>
+      <!-- Your organization's apps. The blocks open and close (header-menu-blocks.ts). -->
+      @if (currentOrganization(); as org) {
+        <button
+          mat-menu-item
+          type="button"
+          class="zb-menu-block !h-9 !min-h-9"
+          data-testid="menu-block-organization"
+          [attr.aria-expanded]="openBlocks().organization"
+          [title]="org.name"
+          (click)="toggleBlock('organization', $event)"
+        >
+          <mat-icon class="!mr-2 !h-[18px] !w-[18px] !text-[18px]">domain</mat-icon>
+          <span class="flex items-center gap-2">
+            <span class="min-w-0 max-w-44 flex-1 truncate text-sm font-semibold">{{ org.name }}</span>
+            <mat-icon class="!m-0 !h-[18px] !w-[18px] shrink-0 !text-[18px]" aria-hidden="true">{{ openBlocks().organization ? 'expand_less' : 'expand_more' }}</mat-icon>
+          </span>
+        </button>
+        @if (openBlocks().organization) {
+          @for (app of organizationApps(); track app.key) {
+            <button mat-menu-item type="button" class="!h-9 !min-h-9 !pl-7" (click)="navigateTo(app.route)">
+              <mat-icon class="!mr-2 !h-[18px] !w-[18px] !text-[18px]">{{ app.icon }}</mat-icon>
+              <span class="text-sm">{{ app.label | t }}</span>
+            </button>
+          }
+          @if (organizationChoices().length > 1) {
+            <button mat-menu-item type="button" class="!h-9 !min-h-9 !pl-7" [matMenuTriggerFor]="switchOrganizationMenu">
+              <mat-icon class="!mr-2 !h-[18px] !w-[18px] !text-[18px]">swap_horiz</mat-icon>
+              <span class="text-sm">{{ 'Switch organization' | t }}</span>
+            </button>
+          }
+        }
+        <mat-divider></mat-divider>
       }
 
-      <!-- Your organization's apps -->
-      @if (currentOrganization(); as org) {
-        <mat-divider></mat-divider>
-        <div class="truncate px-4 pb-1 pt-2 text-[10px] font-bold uppercase tracking-wider text-gray-600" [attr.title]="org.name" (click)="$event.stopPropagation()">
-          {{ org.name }}
-        </div>
-        @for (app of organizationApps(); track app.key) {
-          <button mat-menu-item type="button" class="!h-9 !min-h-9" (click)="navigateTo(app.route)">
-            <mat-icon class="!mr-2 !h-[18px] !w-[18px] !text-[18px]">{{ app.icon }}</mat-icon>
-            <span class="text-sm">{{ app.label | t }}</span>
-          </button>
-        }
-        @if (organizationChoices().length > 1) {
-          <button mat-menu-item type="button" class="!h-9 !min-h-9" [matMenuTriggerFor]="switchOrganizationMenu">
-            <mat-icon class="!mr-2 !h-[18px] !w-[18px] !text-[18px]">swap_horiz</mat-icon>
-            <span class="text-sm">{{ 'Switch organization' | t }}</span>
+      <!-- Zebron (platform) apps -->
+      <button
+        mat-menu-item
+        type="button"
+        class="zb-menu-block !h-9 !min-h-9"
+        data-testid="menu-block-zebron"
+        [attr.aria-expanded]="openBlocks().zebron"
+        (click)="toggleBlock('zebron', $event)"
+      >
+        <mat-icon class="!mr-2 !h-[18px] !w-[18px] !text-[18px]">public</mat-icon>
+        <span class="flex items-center gap-2">
+          <span class="min-w-0 flex-1 text-sm font-semibold">{{ 'Zebron pages' | t }}</span>
+          <mat-icon class="!m-0 !h-[18px] !w-[18px] shrink-0 !text-[18px]" aria-hidden="true">{{ openBlocks().zebron ? 'expand_less' : 'expand_more' }}</mat-icon>
+        </span>
+      </button>
+      @if (openBlocks().zebron) {
+        @for (item of platformMenuItems(); track item.key) {
+          <button mat-menu-item type="button" class="!h-9 !min-h-9 !pl-7" (click)="navigateTo(item.route)">
+            <mat-icon class="!mr-2 !h-[18px] !w-[18px] !text-[18px]">{{ item.icon }}</mat-icon>
+            <span class="text-sm">{{ item.label | t }}</span>
           </button>
         }
       }
@@ -589,33 +626,36 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
            computers in the installed app have the top-bar button, browsers their own. -->
 
       @if (isSignedIn()) {
-        <!-- Account: the user's name opens their profile -->
+        <!-- Account: the person's name opens Profile and Rewards. -->
         <button
           mat-menu-item
           type="button"
-          class="!h-9 !min-h-9"
-          (click)="navigateTo('/profile')"
-          [attr.aria-label]="'Profile: ' + accountName()"
-          [title]="'View your profile' | t"
+          class="zb-menu-block !h-9 !min-h-9"
+          data-testid="menu-block-account"
+          [attr.aria-expanded]="openBlocks().account"
+          (click)="toggleBlock('account', $event)"
         >
-          @if (photoUrl(); as photo) {
-            <!-- Photo and name on one line (a picture isn't a mat-icon, so it shares the text slot). -->
-            <span class="flex min-w-0 items-center gap-2">
+          <!-- Picture, name and arrow on one line (a picture isn't a mat-icon, so it shares the text slot). -->
+          <span class="flex min-w-0 items-center gap-2">
+            @if (photoUrl(); as photo) {
               <img [src]="photo" alt="" class="h-6 w-6 shrink-0 rounded-full object-cover" referrerpolicy="no-referrer" />
-              <span class="min-w-0 max-w-48 truncate text-sm font-semibold">{{ accountName() }}</span>
-            </span>
-          } @else {
-            <!-- One root node, like the photo branch (keeps Angular's content projection happy). -->
-            <span class="flex min-w-0 items-center gap-2">
-              <mat-icon class="!h-[18px] !w-[18px] shrink-0 !text-[18px]" aria-hidden="true">account_circle</mat-icon>
-              <span class="min-w-0 max-w-48 truncate text-sm font-semibold">{{ accountName() }}</span>
-            </span>
-          }
+            } @else {
+              <mat-icon class="!m-0 !h-[18px] !w-[18px] shrink-0 !text-[18px]" aria-hidden="true">account_circle</mat-icon>
+            }
+            <span class="min-w-0 max-w-44 flex-1 truncate text-sm font-semibold">{{ accountName() }}</span>
+            <mat-icon class="!m-0 !h-[18px] !w-[18px] shrink-0 !text-[18px]" aria-hidden="true">{{ openBlocks().account ? 'expand_less' : 'expand_more' }}</mat-icon>
+          </span>
         </button>
-        <button mat-menu-item type="button" class="!h-9 !min-h-9" (click)="navigateTo('/rewards')">
-          <mat-icon class="!mr-2 !h-[18px] !w-[18px] !text-[18px]">redeem</mat-icon>
-          <span class="text-sm">{{ 'Rewards' | t }}</span>
-        </button>
+        @if (openBlocks().account) {
+          <button mat-menu-item type="button" class="!h-9 !min-h-9 !pl-7" (click)="navigateTo('/profile')">
+            <mat-icon class="!mr-2 !h-[18px] !w-[18px] !text-[18px]">person</mat-icon>
+            <span class="text-sm">{{ 'Profile' | t }}</span>
+          </button>
+          <button mat-menu-item type="button" class="!h-9 !min-h-9 !pl-7" (click)="navigateTo('/rewards')">
+            <mat-icon class="!mr-2 !h-[18px] !w-[18px] !text-[18px]">redeem</mat-icon>
+            <span class="text-sm">{{ 'Rewards' | t }}</span>
+          </button>
+        }
         <button mat-menu-item type="button" class="!h-9 !min-h-9" (click)="signOut()">
           <mat-icon class="!mr-2 !h-[18px] !w-[18px] !text-[18px]">logout</mat-icon>
           <span class="text-sm">{{ 'Sign out' | t }}</span>
@@ -870,6 +910,45 @@ export class ZebronHeaderComponent {
     const user = this.authService.user();
     return user?.displayName || this.authService.firebaseUser()?.email || 'Your account';
   });
+
+  // =========================================================
+  // BLOCKS OF THE MENU THAT OPEN AND CLOSE
+  // =========================================================
+
+  /** What the person opened or closed, kept in this browser. */
+  private readonly menuChoices = signal<MenuBlockChoices>(this.readMenuBlocks());
+
+  /** The block of the page the menu was opened on: it shows open. */
+  private readonly menuPageBlock = signal<MenuBlock | null>(null);
+
+  protected readonly openBlocks = computed(() =>
+    openMenuBlocks(this.menuChoices(), this.currentOrganization() !== null, this.menuPageBlock()),
+  );
+
+  protected prepareMenu(): void {
+    this.menuPageBlock.set(blockOfPage(this.currentUrl(), this.platformMenuItems().map((item) => item.route)));
+  }
+
+  /** Opens or closes a block without closing the menu. */
+  protected toggleBlock(block: MenuBlock, event: Event): void {
+    event.stopPropagation();
+    const open = !this.openBlocks()[block];
+    if (this.menuPageBlock() === block) this.menuPageBlock.set(null);
+    this.menuChoices.update((choices) => ({ ...choices, [block]: open }));
+    try {
+      localStorage.setItem(MENU_BLOCKS_KEY, JSON.stringify(this.menuChoices()));
+    } catch {
+      // Storage unavailable: the choice lasts until the page is reloaded.
+    }
+  }
+
+  private readMenuBlocks(): MenuBlockChoices {
+    try {
+      return typeof localStorage === 'undefined' ? {} : parseMenuBlocks(localStorage.getItem(MENU_BLOCKS_KEY));
+    } catch {
+      return {};
+    }
+  }
 
   protected switchOrganization(organizationId: string): void {
     this.rememberOrganization(organizationId);

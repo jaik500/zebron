@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.74
+version: 1.75
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -77,8 +77,12 @@ guide est `ZEB-PLT-UM-003-member-guide.md`.
 
 ## 4. S’y retrouver
 
-- **Le menu** (☰, en haut à droite) : votre nom ouvre votre profil ;
-  **Platform** liste les applications que vous pouvez ouvrir.
+- **Le menu** (☰, en haut à droite) est fait de blocs. Cliquez sur un bloc pour
+  l’ouvrir ou le fermer : **le nom de votre organisation** (son tableau de bord
+  et ses applications), **Pages Zebron** (Ressources, emplois, RondConnect et les
+  autres) et **votre nom** (**Profil** et **Récompenses**). La déconnexion reste
+  toujours visible. Zebron retient dans ce navigateur ce que vous laissez ouvert,
+  et ouvre le bloc de la page où vous êtes.
 - **All apps** liste toutes les applications publiques. Cliquez sur
   l’**étoile** d’une carte pour l’ajouter aux favoris (gardés dans ce
   navigateur). La recherche en haut de la page trouve une application par un
@@ -814,3 +818,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.72 | 2026-12-24 | Zebron owner | Approuvé 1.61 à 1.72 ("Approve both") |
 | 1.73 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | §12 : chaque notification indique son application ; emplois, demandes d’assistance et rendez-vous sont dans la liste. Approbation du propriétaire nécessaire |
 | 1.74 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §4 : la recherche de la page des applications et la carte Tarifs Zebron. §13 : les adresses dans les articles sont des liens. Approbation du propriétaire nécessaire |
+| 1.75 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §4 : les blocs du menu s’ouvrent et se ferment. Approbation du propriétaire nécessaire |
