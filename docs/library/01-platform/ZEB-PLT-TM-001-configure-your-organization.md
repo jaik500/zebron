@@ -97,8 +97,8 @@ If you are not the owner, ask the owner first.
 - **Check:** open **View application status**.
 - **Undo:** a draft can be changed. After you submit, only Zebron can change it.
 
-Messages: "Please complete all required fields before submitting." · "Please select
-at least one application."
+Messages: "Please complete all required fields before submitting." · "Choose a package
+or at least one application before submitting."
 
 ## Part 2. Finish the setup (15 minutes)
 
