@@ -20,7 +20,7 @@ language: en
 > **State:** the shop and its three people were created on staging on 25 December 2026 with the owner's
 > yes, and everything in section 3 was entered on 26 December 2026 and read back. No sale has been made.
 > The story itself has not been rehearsed: no sale, notification, request or delivery was tried in this shop.
-> Kolaba and its three people were created on 26 December 2026 with the owner's yes; what section 4 lists is still to enter. Staging only: never on
+> Kolaba and its three people were created on 26 December 2026 with the owner's yes; what section 4 lists as entered was entered the same day. Staging only: never on
 > zebron.org.
 
 ## 1. The two fictional places
@@ -49,7 +49,7 @@ the name, or keep the words "our demonstration shop" in the narration and on the
 | Aïcha Bello Demo | Staff (cashier) of the shop | Created |
 | Esther Fonkou Demo | Owner, Kolaba | Created, without the platform administrator role |
 | Martin Abena Demo | Manager, Kolaba | Created |
-| Lydie Tamba Demo | Staff (trainer), Kolaba, also on **Employees** | Created; not on **Employees** yet |
+| Lydie Tamba Demo | Staff (trainer), Kolaba, also on **Employees** | Created; on **Employees** |
 
 Addresses end in `.test`, which can never receive mail. Passwords stay in the local file that
 the demo script writes; never in a document, a video or a chat. The same three names exist at Douala Supermarket, with other addresses:
@@ -122,12 +122,12 @@ numbers clearly invented, for example `+237 600 000 104` and `M000000000004X`.
 
 | What | Values |
 | --- | --- |
-| Look | One of the Zebron colors, a logo with the letter K |
-| Tags | Letters `KTC`, currency FCFA |
-| Locations | Main office; Computer room; Storeroom |
-| Equipment before filming | 3 laptops "Laptop 14 inch" (250,000 FCFA each, serial DEMO-0001 to 0003), 1 projector (180,000), 1 printer (120,000), 1 generator (450,000) |
+| Look | Entered: color Blue, logo `demo-data/kolaba-logo.png` (letter K) |
+| Tags | Entered: letters `KTC`, currency FCFA |
+| Locations | Entered: Main office; Computer room; Storeroom |
+| Equipment before filming | 3 laptops "Laptop 14 inch" (250,000 FCFA each, serial DEMO-0001 to 0003), 1 projector (180,000), 1 printer (120,000), 1 generator (450,000). Entered from `demo-data/kolaba-equipment.csv`; laptops KTC-LAP-0001 to 0003, all in stock |
 | Registered on film | 1 laptop, serial DEMO-0004, 250,000 FCFA, Storeroom |
-| Employees | Lydie Tamba Demo, trainer; Martin Abena Demo, office manager |
+| Employees | Entered: Lydie Tamba Demo, trainer; Martin Abena Demo, office manager. Their addresses link them to their accounts |
 | Banner | "Welcome Lydie! Team meeting today at 3 pm in the computer room." / « Bienvenue Lydie ! Réunion d'équipe aujourd'hui à 15 h en salle informatique. » |
 | Problem | "The screen flickers when I move the laptop." / « L'écran clignote quand je déplace l'ordinateur. » |
 
@@ -175,4 +175,4 @@ useful for training.
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-25 | Zebron platform team (written with Claude) | First draft |
 | 0.1 | 2026-12-26 | Zebron platform team (written with Claude) | The shop is filled on staging, with a usual cost for every product; one invented delivery gives the stock a value |
-| 0.1 | 2026-12-26 | Zebron platform team (written with Claude) | Kolaba and its three people created on staging |
+| 0.1 | 2026-12-26 | Zebron platform team (written with Claude) | Kolaba and its three people created on staging, with its look, locations, equipment and employees |
