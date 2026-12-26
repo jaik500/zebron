@@ -413,6 +413,11 @@ fichiers PDF, EPUB, Word (.docx), texte et Markdown, visibles par vous seul
   jour) : Zebron affiche **Conversion en PDF…** et le conserve en PDF, une
   diapositive par page, sans animations, vidéos ni notes de l’orateur. Gardez
   votre propre copie de la présentation.
+
+![Un fichier PowerPoint en cours de conversion en PDF dans Mes documents](/images/guide/documents/powerpoint-converting.fr.png)
+
+![La présentation en PDF, une diapositive par page](/images/guide/documents/powerpoint-as-pdf.fr.png)
+
 - Lecture avec thèmes, taille du texte, sommaire et lecture à voix haute ;
   surlignage et notes.
 - Remplissez les formulaires PDF, puis **Save**, **Save as a copy** ou

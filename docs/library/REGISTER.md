@@ -178,6 +178,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-127 | 2026-12-26: the till's journal page | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-127-2026-12-26.md` |
 | ZEB-PLT-RN-128 | 2026-12-26: sales performance at the till, dashboard header on phones | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-128-2026-12-26.md` |
 | ZEB-PLT-RN-129 | 2026-12-26: the till's journal on the shop's time | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-129-2026-12-26.md` |
+| ZEB-PLT-RN-130 | 2026-12-26: PowerPoint files in My documents | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-130-2026-12-26.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
@@ -243,7 +244,7 @@ For Zebron employees. Start with the training plan (TM-002).
 | ZEB-OPS-TM-002 | Zebron staff training: Training plan by role | 1.2 | Approved (1.1 awaiting approval) | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-002-training-plan.md`, `.fr.md` |
 | ZEB-OPS-TM-003 | Zebron staff training: Application modules | 1.28 | Approved | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-003-application-modules.md`, `.fr.md` |
 | ZEB-OPS-TM-004 | Zebron staff training: Trainer guide and sign-off checklist | 1.0 | Approved | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-004-trainer-guide.md`, `.fr.md` |
-| ZEB-OPS-TM-005 | Zebron staff training: Technical support track | 1.16 | Approved (1.16 awaiting approval) | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-005-technical-support-track.md`, `.fr.md` |
+| ZEB-OPS-TM-005 | Zebron staff training: Technical support track | 1.17 | Approved (1.16 to 1.17 awaiting approval) | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-005-technical-support-track.md`, `.fr.md` |
 | ZEB-OPS-TM-006 | Zebron staff training: Configure the platform from start to finish | 0.5 | Draft (awaiting owner approval) | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-006-configure-the-platform.md`, `.fr.md` |
 
 ### Partnerships: agreement and outreach templates
