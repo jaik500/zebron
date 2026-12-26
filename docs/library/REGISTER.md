@@ -174,6 +174,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-123 | 2026-12-26: stock movements keep each line's quantity | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-123-2026-12-26.md` |
 | ZEB-PLT-RN-124 | 2026-12-26: the ☰ menu has blocks that open and close | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-124-2026-12-26.md` |
 | ZEB-PLT-RN-125 | 2026-12-26: articles, blog and lessons can be read in dark mode | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-125-2026-12-26.md` |
+| ZEB-PLT-RN-126 | 2026-12-26: prices, Knowledge Center on phones, Word files open again | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-126-2026-12-26.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
