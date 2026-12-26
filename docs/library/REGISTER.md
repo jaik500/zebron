@@ -171,6 +171,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-120 | 2026-12-26: the till on small screens | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-120-2026-12-26.md` |
 | ZEB-PLT-RN-121 | 2026-12-26: the till's product form | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-121-2026-12-26.md` |
 | ZEB-PLT-RN-122 | 2026-12-26: prices on All apps, compact headers, links in articles | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-122-2026-12-26.md` |
+| ZEB-PLT-RN-123 | 2026-12-26: stock movements keep each line's quantity | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-123-2026-12-26.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
