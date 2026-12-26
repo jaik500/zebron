@@ -78,6 +78,9 @@ administrator manual). The French version of this guide is
   finds an app by a word, for example *jobs* or *prices*; on a phone, tap the
   magnifying glass first. **Zebron prices** is under **For organizations**
   while prices are published.
+
+![All apps on a phone: the search for prices finds the Zebron prices card](/images/guide/pricing/all-apps.en.png)
+
 - **Search**: type in the home page box ("What do you need help with?") and
   press Enter. It finds tools and pages, resources, bootcamps, courses, blog
   posts (the whole text) and help articles. Every word must match; small words

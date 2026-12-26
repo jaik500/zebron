@@ -85,6 +85,9 @@ guide est `ZEB-PLT-UM-003-member-guide.md`.
   mot, par exemple *emploi* ou *tarifs* ; sur téléphone, touchez d’abord la
   loupe. **Tarifs Zebron** se trouve dans **Pour les organisations** tant que
   des tarifs sont publiés.
+
+![Les applications sur un téléphone : la recherche « tarifs » trouve la carte Tarifs Zebron](/images/guide/pricing/all-apps.fr.png)
+
 - **Rechercher** : tapez dans la case de l’accueil et appuyez sur Entrée. La
   recherche trouve les outils et pages, ressources, bootcamps, cours, articles
   de blog (tout le texte) et articles d’aide. Chaque mot doit correspondre ;
