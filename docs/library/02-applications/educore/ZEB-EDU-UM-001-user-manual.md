@@ -3,7 +3,7 @@ id: ZEB-EDU-UM-001
 title: "Zebron EduCore: User manual"
 application: Zebron EduCore
 type: User manual
-version: 0.1
+version: 0.2
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -42,6 +42,8 @@ Only the owner of the organization is always owner of every school.
 2. The **owner of the organization** opens **Zebron EduCore** and fills in **Open your school**: name, town, main language, and the start of the pupil numbers (CDK gives CDK-0001).
 3. Press **Open the school**.
 
+![The form Open your school: name, town, main language and start of the pupil numbers](/images/guide/educore/open-school.en.png)
+
 The school starts with a school year of three terms, six subjects and marks out
 of 20. All of it can be changed.
 
@@ -65,9 +67,15 @@ one; moving a whole class is not built yet.
 
 ## 4. Classes
 
+The levels are in school order. A level with several classes opens a list of them:
+**Form 5** shows 5A, 5B and 5C. A level with one class opens it directly. Zebron
+reads the level from the name, so write **Form 5 A**, **6e B** or **Tle C**.
+
 1. **Classes**: write the name and press **Add**.
 2. Tick the subjects taught in the class and give each its **coefficient**.
 3. Press **Save**.
+
+![The class 6e A: its subjects ticked, each with its coefficient, and the teacher's name under Mathematics](/images/guide/educore/class-subjects.en.png)
 
 **Delete the class** (press twice) works only when no pupil has ever been in it.
 
@@ -76,6 +84,8 @@ one; moving a whole class is not built yet.
 **Find:** choose a class, **All classes** or **Pupils who left**, and type the
 start of a name or number. A teacher sees only their own classes, and only the
 name and number of each pupil.
+
+![The page Pupils: class, search, Add a pupil, Import a list, and the pupils with their number and class](/images/guide/educore/pupils-list.en.png)
 
 **Add:** **Add a pupil**. Only the name and class are required. Left empty, the
 number is the next one of the school.
@@ -99,6 +109,8 @@ and their telephone. Never write about health or discipline.
 4. Read the check. Nothing is saved yet. Lines with a problem are left out. Lines to look at are imported unless you take them out of the file.
 5. **Import.**
 
+![The page Import a list after choosing a file: 40 pupils are ready to import, and nothing is saved yet](/images/guide/educore/import-check.en.png)
+
 At most 1,000 pupils in a file. After a lost connection, press **Import** again:
 nobody is added twice. Choosing the same file a second time, however, adds the
 pupils again.
@@ -109,6 +121,8 @@ pupils again.
 2. **Settings → People → Add a person**, tick the roles.
 3. For a teacher, tick the classes and subjects. No subject ticked means the whole class.
 4. **Save.**
+
+![The role Teacher ticked, then the class 6e A and the subject Mathematics](/images/guide/educore/teacher-classes.en.png)
 
 Only an owner gives or takes away the roles owner, head and bursar. When
 somebody leaves, press **Take away every role** twice: their role would work
@@ -131,3 +145,4 @@ yourself.
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-26 | Zebron platform team (written with Claude) | First version, for step 1 (staging only) |
+| 0.2 | 2026-12-26 | Zebron platform team (written with Claude) | Pictures from staging; classes shown by level (chapter 4) |

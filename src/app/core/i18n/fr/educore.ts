@@ -101,7 +101,9 @@ export const FR_EDUCORE: Readonly<Record<string, string>> = {
 
   // Classes
   'New class': 'Nouvelle classe',
-  'For example 6e A or Form 1': 'Par exemple 6e A ou Form 1',
+  'For example 6e A or Form 5 A': 'Par exemple 6e A ou Form 5 A',
+  'Classes such as Form 5 A and Form 5 B are shown together, under Form 5.': 'Les classes comme 6e A et 6e B sont montrées ensemble, sous 6e.',
+  'Classes: {count}': 'Classes : {count}',
   'The class starts with the subjects of the school. Open it to change them.': 'La classe commence avec les matières de l’école. Ouvrez-la pour les modifier.',
   'No class in this school year yet.': 'Aucune classe dans cette année scolaire pour le moment.',
   'See the pupils': 'Voir les élèves',

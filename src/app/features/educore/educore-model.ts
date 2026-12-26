@@ -56,6 +56,57 @@ const collator = new Intl.Collator('fr', { numeric: true, sensitivity: 'base' })
 export const byName = <T extends { name: string }>(items: T[]): T[] => [...items].sort((a, b) => collator.compare(a.name, b.name));
 
 const plain = (text: string): string => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+/** The usual levels, French and English, from the youngest to the oldest pupils. */
+const LEVELS: [RegExp, (number: number) => number][] = [
+  [/^petite section|^ps\b/, () => 1], [/^moyenne section|^ms\b/, () => 2], [/^grande section|^gs\b/, () => 3],
+  [/^(?:pre-?nursery|nursery|maternelle)\s*(\d)?/, (number) => number || 1],
+  [/^sil\b/, () => 10], [/^cp\b/, () => 11], [/^ce\s*([12])\b/, (number) => 11 + number], [/^cm\s*([12])\b/, (number) => 13 + number],
+  [/^(?:class|primary)\s*([1-6])(?!\d)/, (number) => 9 + number],
+  [/^([3-6])\s*(?:e|eme)\b/, (number) => 26 - number], [/^(?:2\s*n?de|seconde)\b/, () => 24], [/^(?:1\s*e?re|premiere)\b/, () => 25], [/^(?:tle|terminale)\b/, () => 26],
+  [/^form\s*([1-5])(?!\d)/, (number) => 19 + number], [/^(?:lower sixth|form 6 lower)\b/, () => 25], [/^(?:upper sixth|form 6 upper)\b/, () => 26],
+];
+const UNKNOWN_LEVEL = 99;
+function levelRank(name: string): number {
+  for (const [pattern, rank] of LEVELS) {
+    const found = pattern.exec(plain(name).trim());
+    if (found) return rank(Number(found[1] ?? 0));
+  }
+  return UNKNOWN_LEVEL;
+}
+
+/** "Form 5 A" is section A of the level Form 5; "Form 5" and "6e" are levels without a section. */
+export function levelOf(name: string): { level: string; section: string } {
+  const whole = { level: name.trim(), section: '' };
+  if (/^\d+\s*(?:e|eme|er|re|ere|de|nde)$/.test(plain(whole.level))) return whole;
+  const found = /^(.*[\d\s-])([a-z]\d{0,2})$/i.exec(whole.level) ?? /^(.*\s)(\d{1,2})$/.exec(whole.level);
+  const level = found?.[1].replace(/[\s-]+$/, '') ?? '';
+  // The number of Nursery 2 or Form 5 belongs to the level.
+  if (!found || !level || /^(?:pre-?nursery|nursery|maternelle|form|class|primary)$/.test(plain(level)) || (levelRank(level) === UNKNOWN_LEVEL && (!/\d/.test(level) || /^\d+$/.test(found[2])))) return whole;
+  return { level, section: found[2].toUpperCase() };
+}
+
+/** Classes in school order: 6e before 5e, Form 1 before Form 2. Others after, by name. */
+export const inSchoolOrder = <T extends { name: string }>(items: T[]): T[] =>
+  items.map((item) => ({ item, rank: levelRank(item.name), ...levelOf(item.name) }))
+    .sort((a, b) => a.rank - b.rank || collator.compare(a.level, b.level) || collator.compare(a.section, b.section)).map(({ item }) => item);
+
+export interface Level { name: string; pupilCount: number; classes: { item: SchoolClass; label: string }[] }
+/** One line per level, with its classes: Form 5 holds 5A, 5B and 5C. */
+export function levelsOf(classes: SchoolClass[]): Level[] {
+  const levels = new Map<string, Level>();
+  for (const item of inSchoolOrder(classes)) {
+    const { level, section } = levelOf(item.name);
+    const key = plain(level).replace(/\s+/g, ' ');
+    const found = levels.get(key) ?? { name: level, pupilCount: 0, classes: [] };
+    const form = /^form\s*(\d+)$/i.exec(level);
+    found.classes.push({ item, label: form && section ? `${form[1]}${section}` : item.name });
+    found.pupilCount += item.pupilCount;
+    levels.set(key, found);
+  }
+  // A level with one class goes by the name of that class.
+  return [...levels.values()].map((level) => (level.classes.length > 1 ? level : { ...level, name: level.classes[0].item.name }));
+}
 /** The word an indexed search uses: the longest one typed, up to 12 letters. */
 export const searchTerm = (typed: string): string => plain(typed).split(/[^a-z0-9]+/).filter((word) => word.length > 1).sort((a, b) => b.length - a.length)[0]?.slice(0, 12) ?? '';
 /** Every word typed starts a word of the name or number. */

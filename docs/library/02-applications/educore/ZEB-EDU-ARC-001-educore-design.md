@@ -176,7 +176,7 @@ school's initial, name and year, and tabs with a red line under the open one.
 | Pupils: class, search, left | `` | all roles; a teacher chooses among their classes |
 | Pupil: details, class history, change, move, left | `pupil/{id}` | as above |
 | Import | `import` | owner, head, registrar |
-| Classes | `classes`, `classes/{id}` | all roles |
+| Classes, by level in school order (the level is read from the name, not stored) | `classes`, `classes/{id}` | all roles |
 | Settings: school, years and terms, subjects, marking scale, people | `settings` | owner, head |
 
 French and English, from 375 px wide.

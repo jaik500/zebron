@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.26
+version: 1.27
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -1320,6 +1320,8 @@ sees what.
 4. **Pupils**: search, open a pupil, show the history of classes.
 5. As a teacher: only their classes, without date of birth or parent.
 
+![The role Teacher ticked, then the class 6e A and the subject Mathematics](/images/guide/educore/teacher-classes.en.png)
+
 **Exercise (staging)**
 
 1. Add a pupil with an invented name. Leave the number empty. Which number did they get?
@@ -1327,6 +1329,8 @@ sees what.
 3. Download the template, write one good line, one without a name and one dated
    31/02/2014. Choose the file and read the check. Do not import.
 4. Mark your pupil as left, with the reason **Added by mistake**.
+
+![The page Import a list after choosing a file: 40 pupils are ready to import, and nothing is saved yet](/images/guide/educore/import-check.en.png)
 
 **Check**
 
@@ -1385,3 +1389,4 @@ switch to the class lists (whole process)".
 | 1.24 | 2026-12-26 | Zebron platform team (written with Claude) | Module 13: on a phone, the name of the person signed in shows in the top bar. Owner approval needed |
 | 1.25 | 2026-12-26 | Zebron platform team (written with Claude) | Module 18: Zebron EduCore (staging only). Owner approval needed |
 | 1.26 | 2026-12-26 | Zebron platform team (written with Claude) | Module 13: sales performance. Owner approval needed |
+| 1.27 | 2026-12-26 | Zebron platform team (written with Claude) | Module 18: pictures of EduCore. Owner approval needed |
