@@ -28,7 +28,7 @@ const VIEW_KEY = 'zebron:knowledge-view';
   imports: [DatePipe, RouterLink, MatIconModule, TranslatePipe],
   template: `
     <section class="relative overflow-hidden bg-gradient-to-r from-brand via-brand-via to-brand-end text-white">
-      <div class="relative mx-auto max-w-7xl px-5 pb-2 pt-20 sm:px-6 lg:px-8">
+      <div class="relative mx-auto max-w-7xl px-5 pb-2 pt-[4.5rem] sm:px-6 lg:px-8">
         <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div class="flex min-w-0 items-center justify-between gap-3">
             <h1 class="text-xl font-bold tracking-tight sm:text-2xl">{{ 'Find articles, guides and answers' | t }}</h1>
@@ -104,7 +104,7 @@ const VIEW_KEY = 'zebron:knowledge-view';
     </section>
 
     <div class="bg-slate-50">
-      <div class="mx-auto max-w-7xl px-5 py-8 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-7xl px-5 pb-8 pt-3 sm:px-6 lg:px-8">
         @if (loading()) {
           <p class="py-16 text-center text-sm text-slate-500">{{ 'Loading articles…' | t }}</p>
         } @else if (filtered().length === 0) {
@@ -121,7 +121,7 @@ const VIEW_KEY = 'zebron:knowledge-view';
             }
           </div>
         } @else {
-          <div class="mb-4 flex items-center justify-between gap-3">
+          <div class="mb-3 flex items-center justify-between gap-3">
             <p class="text-sm text-slate-500">{{ '{0} articles' | t: [filtered().length] }}</p>
             <!-- Computers: Cards / List here. Phones and tablets: the bottom bar's ⋯ menu. -->
             <div class="hidden rounded-lg bg-slate-200/70 p-0.5 lg:inline-flex" role="radiogroup" [attr.aria-label]="'View' | t">
