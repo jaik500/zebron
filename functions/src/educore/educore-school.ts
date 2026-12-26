@@ -137,6 +137,7 @@ async function deleteClass(context: Context, data: Data): Promise<Data> {
     if (!found.exists) throw gone();
     if (Number(found.get("pupilCount") ?? 0) > 0 || found.get("used") === true) throw new EducoreError("ZEDU-SET-005", "Pupils are or were in this class, so it stays.", "failed-precondition");
     transaction.delete(ref);
+    transaction.delete(context.school.collection("classFees").doc(ref.id));
     for (const teacher of teachers.docs) {
       const teaching = (teacher.get("teaching") as {classId: string}[]).filter((item) => item.classId !== ref.id);
       transaction.update(teacher.ref, {teaching, classIds: teaching.map((item) => item.classId), updatedAt: now()});

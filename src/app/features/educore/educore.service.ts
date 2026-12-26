@@ -6,7 +6,7 @@ import { httpsCallable } from 'firebase/functions';
 
 import { I18nService } from '../../core/i18n/i18n.service';
 import { firebaseApp, firebaseAuth, firebaseFunctions } from '../../core/services/firebase-config';
-import { MAY, OFFICE, Pupil, PupilDetails, ROLES, Right, Role, School, SchoolClass, StaffPerson, Subject, Teaching, TwoNames, Year, byName, inSchoolOrder, matches, searchTerm, startingYear } from './educore-model';
+import { FeeLine, MAY, OFFICE, Payment, Pupil, PupilAccount, PupilDetails, ROLES, Right, Role, School, SchoolClass, StaffPerson, Subject, Teaching, TwoNames, Year, byName, inSchoolOrder, matches, searchTerm, startingYear } from './educore-model';
 
 type Data = Record<string, unknown>;
 /** The shared database of business data; an organization can have its own (tenants/{org}.dataHome). */
@@ -36,6 +36,15 @@ const toPupil = (id: string, data: DocumentData): Pupil => ({
   id, number: text(data['number']), lastName: text(data['lastName']), firstName: text(data['firstName']), status: data['status'] === 'left' ? 'left' : 'active',
   classId: text(data['classId']), enrolments: list(data['enrolments']), leftOn: text(data['leftOn']), leftReason: text(data['leftReason']),
 });
+const toAccount = (data: DocumentData): PupilAccount => ({
+  pupilId: text(data['pupilId']), yearId: text(data['yearId']), paid: number(data['paid']), discount: number(data['discount']), discountReason: text(data['discountReason']),
+});
+const toPayment = (id: string, data: DocumentData): Payment => ({
+  id, receipt: text(data['receipt']), pupilId: text(data['pupilId']), pupilNumber: text(data['pupilNumber']), pupilName: text(data['pupilName']), yearId: text(data['yearId']), className: text(data['className']),
+  amount: number(data['amount']), method: data['method'], reference: text(data['reference']), left: number(data['left']), day: text(data['day']), byName: text(data['byName']),
+  cancelledOn: text(data['cancelledOn']), cancelReason: text(data['cancelReason']), cancelledByName: text(data['cancelledByName']),
+});
+const newestFirst = (payments: Payment[]): Payment[] => payments.sort((a, b) => b.receipt.localeCompare(a.receipt, 'fr', { numeric: true }));
 const rolesOf = (value: unknown): Role[] => ROLES.filter((role) => list<string>(value).includes(role));
 
 /**
@@ -242,6 +251,47 @@ export class EducoreService {
   async details(id: string): Promise<PupilDetails> {
     const found = await getDoc(this.document('pupilDetails', id));
     return { birthDate: text(found.get('birthDate')), sex: found.get('sex') ?? '', guardianName: text(found.get('guardianName')), guardianPhone: text(found.get('guardianPhone')) };
+  }
+
+  // ---------------------------------------------------------- fees (owner, head, bursar)
+
+  /** The fee list of each class of a year. */
+  async feesOf(yearId: string): Promise<Map<string, FeeLine[]>> {
+    const found = await getDocs(query(this.collection('classFees'), where('yearId', '==', yearId)));
+    return new Map(found.docs.map((item) => [item.id, list<FeeLine>(item.get('lines'))]));
+  }
+  async feesOfClass(classId: string): Promise<FeeLine[]> {
+    return list<FeeLine>((await getDoc(this.document('classFees', classId))).get('lines'));
+  }
+  async accountsOf(classId: string): Promise<PupilAccount[]> {
+    const found = await getDocs(query(this.collection('pupilAccounts'), where('classId', '==', classId)));
+    return found.docs.map((item) => toAccount(item.data()));
+  }
+  async account(pupilId: string, yearId: string): Promise<PupilAccount | null> {
+    const found = await getDoc(this.document('pupilAccounts', `${pupilId}_${yearId}`));
+    return found.exists() ? toAccount(found.data()) : null;
+  }
+  async paymentsOf(pupilId: string): Promise<Payment[]> {
+    const found = await getDocs(query(this.collection('payments'), where('pupilId', '==', pupilId)));
+    return newestFirst(found.docs.map((item) => toPayment(item.id, item.data())));
+  }
+  /** Received or cancelled on a day. */
+  async paymentsOn(day: string): Promise<Payment[]> {
+    const parts = await Promise.all(['day', 'cancelledOn'].map((field) => getDocs(query(this.collection('payments'), where(field, '==', day)))));
+    return newestFirst([...new Map(parts.flatMap((part) => part.docs).map((item) => [item.id, toPayment(item.id, item.data())])).values()]);
+  }
+  async payment(id: string): Promise<Payment | null> {
+    const found = await getDoc(this.document('payments', id));
+    return found.exists() ? toPayment(found.id, found.data()) : null;
+  }
+  money(amount: number): string {
+    return `${amount.toLocaleString(this.locale())}\u00a0FCFA`;
+  }
+  day(date: string): string {
+    return date ? new Date(`${date}T12:00:00`).toLocaleDateString(this.locale()) : '';
+  }
+  private locale(): string {
+    return this.i18n.language() === 'fr' ? 'fr-FR' : 'en-GB';
   }
 
   // ---------------------------------------------------------- changes

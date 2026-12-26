@@ -735,7 +735,7 @@ Proposed (6 Dec 2026, awaiting the owner's decisions): grow the public
 Community into a country-first professional network (profiles, communities,
 company pages), then a freelance services marketplace, reviews, payments and
 products: `docs/PROFESSIONAL-NETWORK-PLAN.md`.
-**Zebron EduCore** (school management; step 1 in the code since 26 December 2026, **staging
+**Zebron EduCore** (school management; steps 1 and 2, fees, in the code since 26 December 2026, **staging
 only, invented pupils only**, never listed or offered on zebron.org until the owner says so):
 schools, years and terms, subjects with coefficients, classes, marking scale, five roles per
 school, pupils one by one or from CSV. Pages `src/app/features/educore/`

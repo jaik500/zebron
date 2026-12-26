@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Formation des employés Zebron : Parcours assistance technique"
 application: Business operations
 type: Training workbook
-version: 1.16
+version: 1.17
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -149,6 +149,7 @@ qui tient le Centre de connaissances. La prochaine demande sera plus facile.
 | **Terminer et continuer** est gris | Une réponse du contrôle rapide n’est pas encore juste |
 | La progression n’a pas pu être enregistrée | Recharger la page. Si cela se répète, transmettre |
 | Une leçon est en anglais | La plupart des cours sont en anglais seulement ; les programmes en deux langues affichent **Lire en français** |
+| Un fichier PowerPoint ne s’ajoute pas à **Mes documents** | Le message dit pourquoi, avec un code (ZPLT-DOC-001 à 007) : plus de 30 Mo, un mot de passe, un fichier endommagé, ou déjà 30 aujourd’hui. L’enregistrer en PDF et ajouter le PDF fonctionne toujours. Code 007 chez plusieurs personnes : transmettez-le à l’équipe technique |
 | Pas de bouton **Donner votre avis** | La moitié des leçons doit être faite, dans la copie de cette langue. L’équipe du cours ne peut pas donner d’avis |
 | « Vous seul voyez cet avis pour l’instant » | Zebron le lit d’abord. Un administrateur de la plateforme décide dans Admin → Reviews → Cours |
 | « Retirez ce mauvais avis » | Jamais à cause des étoiles. L’équipe peut répondre ; insultes ou informations privées : **Signaler** |
@@ -921,3 +922,4 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | 1.15 | 2026-12-26 | Zebron owner | Approuvé 1.15 ("i approve") |
 | 1.15 | 2026-12-26 | Zebron owner | Approuvé 1.2, 1.4 à 1.14 ("Approve them all") |
 | 1.16 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Les heures du journal de la caisse. Approbation du propriétaire nécessaire |
+| 1.17 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | PowerPoint dans Mes documents. Approbation du propriétaire nécessaire |

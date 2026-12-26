@@ -3,7 +3,7 @@ id: ZEB-EDU-ARC-001
 title: "Zebron EduCore (design)"
 application: Zebron EduCore
 type: Architecture
-version: 0.2
+version: 0.3
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -69,7 +69,7 @@ it, because it would work again if the person came back.**
 | See the pupils | all | all | all | all | their classes |
 | See birth date, sex, and the parent's name and telephone | ✔ | ✔ | ✔ | ✔ | – |
 | Add, change, import, move pupils, mark as left | ✔ | ✔ | ✔ | – | – |
-| Fees (step 2) | ✔ | see | – | ✔ | – |
+| Fee lists, payments, receipts, discounts (step 2, section 11) | ✔ | see | – | ✔ | – |
 | Marks (step 3) | ✔ | ✔ | – | – | their classes and subjects |
 
 ## 3. Where the data lives
@@ -119,7 +119,6 @@ the organization names a pupil by school number, never by name.
 
 | Step | Will add |
 | --- | --- |
-| Fees | `classes/{class}/fees` or a fee list per year; `payments/{id}` with a number from a counter in a transaction, as for pupil numbers; the balance on `pupilAccounts/{pupil}`, apart from the pupil so that teachers cannot read it |
 | Marks | `marks/{year_term_class_subject}`: one document per class, subject and term, so a teacher writes one document and a class's averages need few reads |
 | Report cards | `reportCards/{id}`: a copy of names, coefficients, scale and marks, so that it never changes |
 
@@ -138,6 +137,7 @@ switch and the person's roles.
 | `saveSchool`, `saveScale`, `saveYear`, `setYear`, `saveSubject`, `saveClass`, `deleteClass` | owner, head |
 | `people` (who can be given a role), `saveStaff`, `removeStaff` | owner, head (for registrar and teacher only) |
 | `savePupil`, `movePupil`, `leavePupil`, `checkPupils`, `importPupils` | owner, head, registrar |
+| `saveFees`, `recordPayment`, `cancelPayment`, `saveDiscount` | owner, bursar |
 
 - Adding a pupil reserves the number, writes the pupil and raises the counts in **one
   transaction**, so two people never give the same number.
@@ -160,6 +160,7 @@ In `firestore.rules` of the `zebron-pos` repository, under
 | `pupils` | owner, head, registrar, bursar; a teacher: pupils whose `classId` is one of theirs |
 | `pupilDetails` | owner, head, registrar, bursar |
 | `staff` | owner, head; everyone their own |
+| `classFees`, `pupilAccounts`, `payments` | owner, head, bursar |
 | `pupilNumbers` | nobody |
 
 A teacher who loses a class loses its pupils at once: the rule reads the
@@ -177,6 +178,7 @@ school's initial, name and year, and tabs with a red line under the open one.
 | Pupil: details, class history, change, move, left | `pupil/{id}` | as above |
 | Import | `import` | owner, head, registrar |
 | Classes, by level in school order (the level is read from the name, not stored) | `classes`, `classes/{id}` | all roles |
+| Fees: who owes, payments of a day, fee lists, a pupil's fees, a receipt | `fees`, `fees/day`, `fees/lists`, `fees/pupil/{id}`, `fees/receipt/{id}` | owner, bursar; the head reads |
 | Settings: school, years and terms, subjects, marking scale, people | `settings` | owner, head |
 
 French and English, from 375 px wide.
@@ -204,6 +206,7 @@ French and English, from 375 px wide.
 | Classes linked to one teacher | 40 |
 | Pupils in one class | 200 |
 | Lines in one import file | 1,000 |
+| Lines in one fee list; one amount | 12; 10,000,000 FCFA |
 
 Cost of the usual actions: opening EduCore 4 to 6 reads, a class list one read per
 pupil, adding a pupil 7 reads and 5 writes. Lists are read when opened,
@@ -236,9 +239,53 @@ administrator, without a role, saw nothing. Seen in English and French at 375 px
 the pupils' list and a pupil also at computer width. Not tried there: signing in as
 head, registrar or bursar, and opening a second school.
 
+## 11. Fees (step 2)
+
+### 11.1 Data
+
+| Document | Fields |
+| --- | --- |
+| `…/classFees/{class}` | `yearId`, `lines[]`: `id`, `en`, `fr`, `amount`, `dueOn`. Apart from the class, which teachers read |
+| `…/pupilAccounts/{pupil}_{year}` | `paid`, `discount`, `discountReason`, `classId` (to list a class), `active`. Made by the first payment or discount |
+| `…/payments/{requestId}` | `receipt`, the pupil's number and name, class, `amount`, `method`, `reference`, `left` (after this payment), `day`, who recorded it; `cancelledOn`, `cancelReason`, who cancelled |
+| school | `nextReceipt`: the counter of the receipts (CDK-R00001), one for all years |
+
+### 11.2 Decisions
+
+| Question | Choice | Why |
+| --- | --- | --- |
+| Where is the balance? | Nowhere: it is the fee list of the class, less the discount, less what was paid | A corrected fee list or a change of class is right at once, for everybody |
+| Instalments | Lines of the fee list, each with an amount and a last day. Payments fill them in that order; a line is late the day after | One idea instead of two, and schools name the parts as they like |
+| Discount | One amount per pupil and year, with a reason. It comes off the last lines | Scholarships, brothers and sisters, staff |
+| Can more be paid than is owed? | No. If a fee list is lowered later, the screen says "Paid too much" | Catches an extra zero |
+| Mistakes | Cancelled with a reason, by the owner or the bursar; never changed or deleted. The number is not used again | The history must be trusted |
+| Day of a payment | The day it is recorded, in Cameroon. It cannot be typed | Yesterday's money cannot be changed today |
+| Money of a day | Receipts given that day, less receipts cancelled that day (also older ones) | A day already counted never changes |
+| A pupil changes class | Owes the fees of the new class; what they paid stays | |
+| A pupil leaves | Not in the list of their class any more; their page still takes a payment | |
+| Names on a payment | Copied, so the receipt always reads as it was given | |
+
+Two people paying at the same moment: the payment, the account and the counter are
+written in one transaction, so there are never two equal numbers and never more
+paid than owed. The same request sent twice makes one payment. The audit log names
+the receipt and the pupil's number, never the name or a reason.
+
+Cost: a class costs one read per pupil and one per account; a day one read per
+receipt; a payment 6 reads and 3 writes.
+
+### 11.3 Not done
+
+- Money for the whole school (step 5, the head's overview), a list of debts of
+  pupils who left, and reminders to parents.
+- Debts of an earlier year are on the pupil's page, under that year, and are not
+  added to the new year.
+- FCFA only. No file to export. No opening balance for a school that starts in
+  the middle of a year: record what was already paid as one payment.
+
 ## Revision history
 
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-26 | Zebron platform team (written with Claude) | First version, for step 1 |
 | 0.2 | 2026-12-26 | Zebron platform team (written with Claude) | A school opens with its first school year; classes by level; what was checked on staging |
+| 0.3 | 2026-12-26 | Zebron platform team (written with Claude) | Section 11: fees, payments and receipts (step 2) |

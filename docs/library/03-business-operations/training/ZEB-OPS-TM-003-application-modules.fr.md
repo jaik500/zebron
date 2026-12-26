@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.28
+version: 1.29
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -1449,9 +1449,35 @@ expliquer qui voit quoi.
 4. Que ce n’est pas encore proposé. Notez le besoin et transmettez le contact au
    propriétaire de Zebron.
 
+**Deuxième partie : les frais** (30 minutes)
+
+**Démonstration**
+
+1. Comme intendant : **Frais → Grilles de frais**. Ouvrez une classe, montrez les lignes et leurs dates.
+2. **Qui doit** : choisissez **En retard**. Ouvrez un élève, enregistrez un paiement, montrez le reçu et **Imprimer**.
+3. **Paiements d’un jour** : le total est ce qui doit être dans la caisse et sur les comptes.
+4. Comme enseignant : il n’y a pas d’onglet **Frais**.
+
+**Exercice (staging)**
+
+1. Écrivez une grille pour Form 5 A : inscription 25 000 FCFA et deux tranches.
+2. Enregistrez 10 000 FCFA en espèces pour un élève inventé. Que reste-t-il ?
+3. Annulez ce paiement avec une raison. Que montre **Paiements d’un jour** ?
+4. Essayez de payer plus que le reste. Lisez le message.
+
+**Contrôle :** (a) Zebron reçoit-il l’argent des parents ? (b) Un intendant a écrit
+50 000 au lieu de 5 000. Que fait-il ? (c) Un parent dit avoir payé, mais l’élève est en
+retard. Où regardez-vous ?
+
+**Réponses :** (a) Non. L’école le reçoit et l’enregistre. (b) Il ouvre le reçu, l’annule
+avec la raison, enregistre 5 000. L’assistance ne le fait jamais à sa place. (c) Les reçus
+de l’élève ; s’il n’y en a pas, l’intendant cherche le reçu papier ou le numéro de
+transaction.
+
 **En savoir plus :** [le manuel](../../02-applications/educore/ZEB-EDU-UM-001-user-manual.fr.md),
 [catalogue des erreurs](../../02-applications/educore/ZEB-EDU-ERR-001-error-catalogue.md).
-Articles (staging, en anglais) : « EduCore: open a school and set it up », « EduCore: roles,
+Articles (staging, en anglais) : « EduCore: fees, payments and receipts », « Training: fees from
+the fee list to the cash box (whole process) », « EduCore: open a school and set it up », « EduCore: roles,
 and who sees what », « EduCore: add, import, move and find pupils », « Training: a new
 school, from the switch to the class lists (whole process) ».
 
@@ -1495,3 +1521,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.27 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18 : images d’EduCore. Approbation du propriétaire nécessaire |
 | 1.28 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Module 6 : PowerPoint dans Mes documents. Approbation du propriétaire nécessaire |
 | 1.28 | 2026-12-26 | Zebron owner | Approuvé 1.17 à 1.25, 1.27, 1.28 ("Approve them all") |
+| 1.29 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, deuxième partie : frais et reçus (staging seulement). Approbation du propriétaire nécessaire |

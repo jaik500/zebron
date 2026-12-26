@@ -366,6 +366,11 @@ each, 100 documents, 500 MB in all).
 - Add a **PowerPoint** file (.pptx or .ppt, up to 30 MB, 30 a day): Zebron shows
   **Converting to PDF…** and keeps it as a PDF, one slide on each page, without
   animations, videos or speaker notes. Keep your own copy of the presentation.
+
+![A PowerPoint file being converted to PDF in My documents](/images/guide/documents/powerpoint-converting.en.png)
+
+![The presentation as a PDF, one slide on each page](/images/guide/documents/powerpoint-as-pdf.en.png)
+
 - Read with themes, text size, contents and **Read aloud**; highlight and add
   notes.
 - Fill in PDF forms, then **Save**, **Save as a copy** or **Download filled

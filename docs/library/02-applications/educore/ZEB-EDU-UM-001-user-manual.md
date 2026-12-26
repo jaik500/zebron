@@ -3,7 +3,7 @@ id: ZEB-EDU-UM-001
 title: "Zebron EduCore: User manual"
 application: Zebron EduCore
 type: User manual
-version: 0.2
+version: 0.3
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -27,9 +27,9 @@ People who run a school in Zebron EduCore. French: `ZEB-EDU-UM-001-user-manual.f
 | Role | What you can do | Read |
 | --- | --- | --- |
 | **School owner** | Everything, and give every role | All |
-| **Head** | Settings, classes, pupils; give the roles registrar and teacher | Chapters 2 to 7 |
+| **Head** | Settings, classes, pupils; give the roles registrar and teacher; see the fees | All |
 | **Registrar** | Add, import, move and change pupils | Chapters 5 and 6 |
-| **Bursar** | See the pupils and their parents' contacts (fees come later) | Chapter 5 |
+| **Bursar** | Set the fees, record payments, give receipts; see the pupils and their parents' contacts | Chapters 5 and 8 |
 | **Teacher** | See the pupils of your own classes | Chapter 5 |
 
 A role in EduCore is separate from the role in the organization. An
@@ -130,15 +130,55 @@ Only an owner gives or takes away the roles owner, head and bursar. When
 somebody leaves, press **Take away every role** twice: their role would work
 again if they came back.
 
-## 8. When something goes wrong
+## 8. Fees
+
+For the owner and the bursar. The head sees everything here and changes nothing.
+Registrars and teachers see no money.
+
+**Write the fees of a class**
+
+1. **Fees → Fee lists**, press the class.
+2. One line for each part the parents pay: what for, the amount, and the last day to pay. **Add a line** for the next one.
+3. Under **Also for these classes**, tick those that pay the same. Their own list is replaced.
+4. **Save.**
+
+Changing a fee list changes at once what every pupil of the class owes. What they paid stays.
+
+**Record a payment**
+
+1. **Fees → Who owes**, choose the class, press the pupil. Or open the pupil and press **Fees and payments**.
+2. Write the amount received and how it was paid. For mobile money or the bank, add the transaction or slip number.
+3. Press **Record and make the receipt**, then **Print**.
+
+Zebron does not take the payment: record only money the school has received. The
+receipt carries the day it is recorded. More than what is left to pay is refused.
+
+**A mistake:** open the receipt, **Cancel this payment**, write why. The receipt
+stays, marked as cancelled, and the pupil owes the money again. Then record the
+right payment. This cannot be undone.
+
+**Who still owes:** **Fees → Who owes**. Choose **Still owe** or **Late**. A pupil
+is late the day after the date of an instalment that is not fully paid.
+
+**The money of the day:** **Fees → Payments of a day**. The total is the receipts
+given that day less those cancelled that day, by way of paying. Compare the cash
+with the cash box every evening.
+
+**A discount:** on the pupil's fees, **Give a discount**: the amount for the whole
+year and why. It comes off the last instalments. Write 0 to take it away.
+
+A pupil who **changes class** owes the fees of the new class. A pupil who **left**
+is no longer under **Who owes**: open them under **Pupils → Pupils who left**.
+
+## 9. When something goes wrong
 
 Every message ends with an error ID, for example (ZEDU-PUP-002). Do what the
 message says. If it does not help, write to support with the ID, the page and
 the time. Do not send names or pictures of pupils.
 
-## 9. Not there yet
+## 10. Not there yet
 
-Fees, marks, report cards, attendance, a page for parents, moving a whole class,
+The money of the whole school on one page, reminders to parents, marks, report cards, attendance, a page for parents, moving a whole class,
 working without a connection, and exporting or deleting the school's data
 yourself.
 
@@ -148,3 +188,4 @@ yourself.
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-26 | Zebron platform team (written with Claude) | First version, for step 1 (staging only) |
 | 0.2 | 2026-12-26 | Zebron platform team (written with Claude) | Pictures from staging; classes shown by level (chapter 4) |
+| 0.3 | 2026-12-26 | Zebron platform team (written with Claude) | Chapter 8: fees, payments and receipts (staging only) |
