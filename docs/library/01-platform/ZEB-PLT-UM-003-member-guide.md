@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.74
+version: 1.75
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -71,8 +71,11 @@ administrator manual). The French version of this guide is
 
 ## 4. Finding your way
 
-- **The header menu** (☰, top right): your name opens your profile; **Platform**
-  lists the applications you can open.
+- **The header menu** (☰, top right) has blocks. Click a block to open or close
+  it: **your organization's name** (its dashboard and applications), **Zebron
+  pages** (Resources, Job Board, RondConnect and the others) and **your name**
+  (**Profile** and **Rewards**). **Sign out** is always visible. Zebron remembers
+  what you leave open in this browser, and opens the block of the page you are on.
 - **All apps** lists every public application. Click the **star** on a card to
   add it to **Popular** (remembered in this browser). The search at the top
   finds an app by a word, for example *jobs* or *prices*; on a phone, tap the
@@ -736,3 +739,4 @@ ticket at `/support`.
 | 1.72 | 2026-12-24 | Zebron owner | Approved 1.61 to 1.72 ("Approve both") |
 | 1.73 | 2026-12-24 | Zebron platform team (written with Claude) | §12: each notification shows its application; jobs, support requests and appointments are in the list. Owner approval needed |
 | 1.74 | 2026-12-26 | Zebron platform team (written with Claude) | §4: the search on All apps, and the Zebron prices card. §13: addresses in articles are links. Owner approval needed |
+| 1.75 | 2026-12-26 | Zebron platform team (written with Claude) | §4: the blocks of the header menu open and close. Owner approval needed |

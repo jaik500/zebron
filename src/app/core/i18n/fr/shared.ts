@@ -26,6 +26,7 @@ export const FR_SHARED: Readonly<Record<string, string>> = {
   "Organization dashboard": "Tableau de bord de l’organisation",
   "Open Zebron navigation": "Ouvrir le menu Zebron",
   "Switch organization": "Changer d’organisation",
+  "Zebron pages": "Pages Zebron",
   "View your profile": "Voir votre profil",
   "Editing": "Modification",
   "A dashboard can hold up to {0} widgets.": "Un tableau de bord peut contenir jusqu’à {0} widgets.",
