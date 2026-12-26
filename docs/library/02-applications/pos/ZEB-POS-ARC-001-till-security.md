@@ -1,0 +1,148 @@
+---
+id: ZEB-POS-ARC-001
+title: "Securing the tills: one approved device per till (plan)"
+application: Zebron POS
+type: Architecture
+version: 0.1
+status: Draft
+owner: Zebron platform team
+approved_by:
+approved_on:
+created: 2026-12-25
+last_reviewed: 2026-12-25
+next_review:
+classification: Internal
+language: en
+---
+
+# Securing the tills: one approved device per till (plan)
+
+**Status:** a proposal for the owner's decision (§8). Nothing in it is built, except what §2 says works today.
+
+## 1. The goal
+
+A till runs on one device that a manager has approved, every sale can be traced to a person and a device, and a shop never loses a sale because of a security check.
+
+**It succeeds when:** a cashier cannot open till `C1` on their own phone; no two sales have the same receipt number; and a manager can replace a broken till in under five minutes.
+
+## 2. What works today
+
+Read in the code of the live till on 25 December 2026, not tested on two devices.
+
+| Subject | Today |
+| --- | --- |
+| Who may sell | Staff and above of the organization, each with their own account. Enforced by the database rules |
+| What a till is | A name (`C1`) saved in the browser of the device. **A new device starts as `C1`** |
+| Who may change the name | Managers only, on the screen. The server does not check it |
+| Which devices may sell | Any device where a staff account signs in |
+| Receipt number | Counted on the device, so that it works offline. **Two devices with the same name can give the same number** |
+| End of day | One report for each till name and day, so two devices are mixed in one drawer |
+| Record of risky actions | Cancelled sales, removed lines, lowered quantities and reprints are recorded for managers. No approval is asked |
+| Screen lock, PIN, shifts | None |
+
+## 3. The main choices
+
+| Question | Choice | Why |
+| --- | --- | --- |
+| How is a till tied to a device? | A manager approves the device once, with internet | A block at sign-in cannot work offline; an approval made beforehand can |
+| What does another device see? | "This till is on another device", with what to do. It cannot sell | The cashier knows whom to ask |
+| What about sales a replaced device made offline? | Accepted, and marked for review | Real money was taken; refusing the sale would hide it |
+| What about a device that was never approved? | The server refuses its sales | It never had the right to sell |
+| How do receipt numbers stay unique after a replacement? | The new device gets its own series: `DLA001-C1B-000001` after `DLA001-C1-000412` | The old device may still hold numbers nobody has seen |
+| Does the till stop when it has been offline for long? | It warns, and keeps selling | Shops here lose internet for long periods |
+
+## 4. The phases
+
+Each phase is tested on staging, documented with pictures in English and French, and released before the next begins.
+
+### Phase 1: one approved device per till (before the pilot shops)
+
+**People get**
+
+- **⋮ → Settings → Tills**, for managers: every till with its device, who approved it, when it was last seen and its unsent sales as last reported.
+- On a new device: **Use this device as a till**. A manager signs in there, chooses a free till or adds one, and gives the device a name such as "Front counter".
+- **Move this till**: the manager approves the new device, and the old one stops selling the next time it has internet.
+- **Block this device**, for a lost or stolen one.
+- **Sales to review**: sales that a replaced or blocked device sent afterwards, with **Accept** and a note.
+- Two windows of the till on one device: only one can sell.
+
+**Done when**
+
+- A second device cannot sell on `C1`, on screen and in the rules tests.
+- A device that was replaced while offline sends its sales; each arrives once, marked for review, and stock is lowered once.
+- Two devices never give the same receipt number, also after a replacement.
+- A till approved earlier starts and sells with the internet off, also after a restart.
+- Existing shops keep selling during the change (§6).
+
+### Phase 2: shifts and the screen lock (during the pilots)
+
+- **Open the till**: the cashier counts the float. **Close my shift**: the cashier counts the drawer without seeing the expected amount first.
+- One drawer has one open shift. The day's report shows each shift and its difference.
+- The screen locks after a few minutes without use. The sale in progress is kept.
+- The same cashier unlocks with a PIN, also offline. **Changing to another cashier needs internet**, because it is a new sign-in. If pilot shops need it offline, it is studied separately.
+- Five wrong PINs ask for the full password.
+
+### Phase 3: approvals and alerts (after the pilots)
+
+- A manager's approval for actions the shop chooses: cancelling a sale, removing a line, a refund above an amount.
+- Alerts to managers for a new device, a blocked device that tries to sell, many cancelled sales, and a cash difference above an amount.
+- Limits are set by each shop, with safe values to start.
+
+### Phase 4: stronger proof of the device (when there are many shops)
+
+- The device proves itself with a key that cannot be copied out of the browser, checked by the server at sign-in.
+
+## 5. How it works (for developers)
+
+- **Device id:** a long random id made on the device, saved in the browser with persistent storage requested.
+- **Records:** `stores/{store}/tillDevices/{deviceId}`: till, device name, series, state (`active`, `replaced`, `blocked`), approved by and at, last seen. Read by managers only; a till reads its own. The current device of each till is kept with `registers/{till}`, in a part browsers cannot write.
+- **Changes** go through one Cloud Function: approve, move, block, accept a sale. It checks the role on the server, works in a transaction, and writes the history.
+- **Sales** carry `deviceId`. The rules accept a sale from an active device; accept one from a replaced or blocked device only with `review: true`; and refuse every other device.
+- **A queued sale refused because the till was moved** is sent again with `review: true`. Today's journal already keeps refused sales and never sends one twice.
+- **Refunds, day closing and till events** check the device too.
+- **Cost:** one more document read for each sale, none while the till is idle. "Last seen" is written with a sale or once at start, never on a timer.
+- **Error IDs** are given in phase 1, in the POS error catalogue (ZEB-POS-ERR-001).
+
+## 6. Moving existing shops
+
+1. Release the till that knows devices, with the check switched off for every shop.
+2. The manager approves each device; the page shows which tills are still missing.
+3. Switch the check on for a shop when all its tills are approved, updated and have no unsent sales.
+4. If something goes wrong, switch it off for that shop: selling continues as today.
+
+New shops start with the check on. An old version of the till does not send `deviceId`, so the order of these steps matters.
+
+## 7. Risks
+
+| Risk | What we do |
+| --- | --- |
+| The manager is away and the till breaks | Any manager, administrator or owner can approve, and each shop is advised to have two |
+| Browser data is cleared, and the device is unknown again | Ask the browser to keep the data; approve again in a minute; the new series avoids double numbers |
+| A stolen device stays offline | It can still record sales on itself until it reconnects. Nothing online can prevent it: advise a screen lock on the device |
+| Someone skilled copies the device id | Phases 1 to 3 stop mistakes and ordinary misuse, not a determined expert. Phase 4 does more |
+| Someone marks false sales for review | A manager sees each one before accepting it, and the cashier's name is on it |
+| A four-digit PIN is guessed on the device | It only unlocks a screen already signed in; wrong tries are limited |
+| Security makes selling slower | Nothing is added to an ordinary sale; measured before and after |
+
+## 8. Decisions for the owner
+
+| No. | Question | Recommendation |
+| --- | --- | --- |
+| 1 | Build phase 1 before the pilot shops? | Yes |
+| 2 | Who may approve, move and block a device? | Managers, administrators and owners |
+| 3 | Keep late sales from a replaced device, marked for review? | Yes |
+| 4 | A new receipt series after a replacement (`C1B`)? | Yes, if the accountant agrees (§9) |
+| 5 | Warn when a till has been offline for how long? | 3 days, without stopping it |
+| 6 | Lock the screen after how long? | 5 minutes, which each shop can change |
+
+## 9. To check before building
+
+- With the accountant: whether receipt numbers may continue in a new series when a till is replaced.
+- On the devices the pilot shops use: that the browser keeps the till's data after a restart and after days without use.
+- With two pilot shops: how often cashiers change during a day, and whether it happens without internet.
+
+## Revision history
+
+| Version | Date | Author | Change |
+| --- | --- | --- | --- |
+| 0.1 | 2026-12-25 | Zebron platform team (written with Claude) | First draft for the owner's decision |
