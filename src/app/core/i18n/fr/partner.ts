@@ -518,6 +518,8 @@ export const FR_PARTNER: Readonly<Record<string, string>> = {
   "Guides, procedures and answers for {0}": "Guides, procédures et réponses pour {0}",
   "{0} Knowledge Center": "Centre de connaissances de {0}",
   "Manage {0} Knowledge Center": "Gérer le centre de connaissances de {0}",
+  "Show the description": "Afficher la description",
+  "Hide the description": "Masquer la description",
   "Documentation, policies and procedures for {0} members, plus articles from Zebron.": "Documentation, politiques et procédures pour les membres de {0}, ainsi que des articles de Zebron.",
   "Internal": "Interne",
   "Organization settings": "Paramètres de l’organisation",
