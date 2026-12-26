@@ -551,3 +551,4 @@ The product has no English name yet. A manager adds it on the product.
 | 1.11 | 2026-12-26 | Zebron owner | Approved 1.6 to 1.10 ("Approve them all") |
 | 1.12 | 2026-12-26 | Zebron platform team (written with Claude) | §13: the journal shows the shop's day and hours, wherever the manager is. Owner approval needed |
 | 1.13 | 2026-12-26 | Zebron platform team (written with Claude) | §12 to 14: mobile money and the day close use the shop's day and hours; the green header on Products, Find an item, Mobile money and Close the day; new pictures. Owner approval needed |
+| 1.13 | 2026-12-26 | Zebron owner | Approved 1.12 to 1.13 ("Approve both") |

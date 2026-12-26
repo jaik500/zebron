@@ -925,3 +925,4 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | 1.17 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | PowerPoint dans Mes documents. Approbation du propriétaire nécessaire |
 | 1.17 | 2026-12-26 | Zebron owner | Approuvé 1.16 à 1.17 ("Approve both") |
 | 1.18 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Les heures du magasin aussi dans Mobile money et Clôturer la journée. Approbation du propriétaire nécessaire |
+| 1.18 | 2026-12-26 | Zebron owner | Approuvé 1.18 ("Approve both") |
