@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.29
+version: 1.30
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -1458,6 +1458,10 @@ expliquer qui voit quoi.
 3. **Paiements d’un jour** : le total est ce qui doit être dans la caisse et sur les comptes.
 4. Comme enseignant : il n’y a pas d’onglet **Frais**.
 
+![Les frais d’un élève : il reste 80 000 FCFA, chaque partie avec son dernier jour, et le formulaire Enregistrer un paiement](/images/guide/educore/fees-pupil.fr.png)
+
+![L’argent du jour, 215 000 FCFA, par moyen de paiement, puis les reçus ; un reçu annulé est marqué](/images/guide/educore/fees-day.fr.png)
+
 **Exercice (staging)**
 
 1. Écrivez une grille pour Form 5 A : inscription 25 000 FCFA et deux tranches.
@@ -1522,3 +1526,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.28 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Module 6 : PowerPoint dans Mes documents. Approbation du propriétaire nécessaire |
 | 1.28 | 2026-12-26 | Zebron owner | Approuvé 1.17 à 1.25, 1.27, 1.28 ("Approve them all") |
 | 1.29 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, deuxième partie : frais et reçus (staging seulement). Approbation du propriétaire nécessaire |
+| 1.30 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18 : images des frais. Approbation du propriétaire nécessaire |

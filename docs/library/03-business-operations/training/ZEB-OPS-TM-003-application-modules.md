@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.29
+version: 1.30
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -1359,6 +1359,10 @@ sees what.
 3. **Payments of a day**: the total is what should be in the cash box and on the accounts.
 4. As teacher: there is no **Fees** tab.
 
+![A pupil’s fees: 80,000 FCFA left, each part with its last day, and the form Record a payment](/images/guide/educore/fees-pupil.en.png)
+
+![The money of the day, 215,000 FCFA, by way of paying, then the receipts; a cancelled one is marked](/images/guide/educore/fees-day.en.png)
+
 **Exercise (staging)**
 
 1. Write a fee list for Form 5 A: registration 25,000 FCFA and two instalments.
@@ -1422,3 +1426,4 @@ switch to the class lists (whole process)".
 | 1.28 | 2026-12-26 | Zebron platform team (written with Claude) | Module 6 (My documents): PowerPoint files. Owner approval needed |
 | 1.28 | 2026-12-26 | Zebron owner | Approved 1.17 to 1.25, 1.27, 1.28 ("Approve them all") |
 | 1.29 | 2026-12-26 | Zebron platform team (written with Claude) | Module 18, second part: fees and receipts (staging only). Owner approval needed |
+| 1.30 | 2026-12-26 | Zebron platform team (written with Claude) | Module 18: pictures of the fees. Owner approval needed |

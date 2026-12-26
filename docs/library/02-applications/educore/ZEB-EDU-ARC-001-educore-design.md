@@ -3,7 +3,7 @@ id: ZEB-EDU-ARC-001
 title: "Zebron EduCore (design)"
 application: Zebron EduCore
 type: Architecture
-version: 0.3
+version: 0.4
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -273,7 +273,20 @@ the receipt and the pupil's number, never the name or a reason.
 Cost: a class costs one read per pupil and one per account; a day one read per
 receipt; a payment 6 reads and 3 writes.
 
-### 11.3 Not done
+### 11.3 Checked on staging
+
+**26 December 2026**, as the bursar, with invented pupils: one fee list for two
+classes; payments in cash, by MTN MoMo and by bank, each with its own receipt; a
+payment above what is left refused; a wrong payment cancelled with a reason; a
+discount refused without a reason; the money of the day right after the cancelled
+receipt; the settings refused. Seen in English and French at 375 px and 1280 px.
+Not tried there by hand: the fees as head, teacher or registrar (covered by the
+rules tests), and a receipt on paper.
+
+Usual names of the parts (registration, instalments) are kept in both languages
+(`FEE_NAMES`, `feeNames` in `educore-model.ts`); any other name is shown as typed.
+
+### 11.4 Not done
 
 - Money for the whole school (step 5, the head's overview), a list of debts of
   pupils who left, and reminders to parents.
@@ -289,3 +302,4 @@ receipt; a payment 6 reads and 3 writes.
 | 0.1 | 2026-12-26 | Zebron platform team (written with Claude) | First version, for step 1 |
 | 0.2 | 2026-12-26 | Zebron platform team (written with Claude) | A school opens with its first school year; classes by level; what was checked on staging |
 | 0.3 | 2026-12-26 | Zebron platform team (written with Claude) | Section 11: fees, payments and receipts (step 2) |
+| 0.4 | 2026-12-26 | Zebron platform team (written with Claude) | Fees: what was checked on staging; usual names in both languages |
