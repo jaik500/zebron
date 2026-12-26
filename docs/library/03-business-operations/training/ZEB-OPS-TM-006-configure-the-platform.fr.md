@@ -215,6 +215,9 @@ Les règles complètes sont dans [SOP-001](../ZEB-OPS-SOP-001-organization-onboa
   inventaire que veut le demandeur. L’approbation ne les active pas. Convenez des
   détails avec lui ; après l’approbation, le propriétaire demande chaque application
   dans **Contrat et facturation** et vous l’approuvez (partie 7).
+
+![L’encadré jaune de la demande : la formule Shop (Boutique) est souhaitée](/images/guide/organizations/review-wanted.fr.png)
+
 - **Le propriétaire est le compte qui a envoyé la demande**, pas la personne
   écrite sous **Primary Contact**. S’ils diffèrent, demandez d’abord. Ensuite, seul
   un transfert de propriété le change.

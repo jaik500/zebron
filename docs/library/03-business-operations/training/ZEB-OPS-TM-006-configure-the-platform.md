@@ -210,6 +210,9 @@ The full rules are in [SOP-001](../ZEB-OPS-SOP-001-organization-onboarding.md).
   applicant wants. Approving does not switch these on. Agree the details with them;
   after approval the owner requests each application in **Contract & Billing** and
   you approve it (part 7).
+
+![The yellow box on the application: the Shop package is wanted](/images/guide/organizations/review-wanted.en.png)
+
 - **The owner is the account that sent the application**, not the person written
   under **Primary Contact**. If they differ, ask first. Afterwards only a transfer
   of ownership changes it.

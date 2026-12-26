@@ -93,6 +93,9 @@ If you are not the owner, ask the owner first.
 - The country sets your currency, time zone and default language. Choose with care.
 - A package, **Zebron POS** and **Assets & Inventory** are a wish: Zebron contacts you
   to agree the details, and you request their applications after approval (part 4).
+
+![The Package part of the form, with the Shop package chosen](/images/guide/organizations/apply-package.en.png)
+
 - Other applications, such as **Appointments**, are requested later (part 4).
 - **Check:** open **View application status**.
 - **Undo:** a draft can be changed. After you submit, only Zebron can change it.

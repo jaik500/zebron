@@ -88,6 +88,8 @@ them on: once agreed, the owner requests each application in **Contract &
 Billing** (§8). If you change the country, a choice that country does not have
 is removed.
 
+![The Package part of the form, with the Shop package chosen](/images/guide/organizations/apply-package.en.png)
+
 **Follow it**
 
 Open **View application status**. It moves through **Submitted → Under Review

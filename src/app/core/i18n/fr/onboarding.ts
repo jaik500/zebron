@@ -148,7 +148,7 @@ export const FR_ONBOARDING: Readonly<Record<string, string>> = {
   "Nothing is paid here. Zebron contacts you to agree the details before the package is switched on.": "Rien ne se paie ici. Zebron vous contacte pour convenir des détails avant d’activer la formule.",
   "See the prices": "Voir les tarifs",
   "Add applications to your package, or choose them without a package.": "Ajoutez des applications à votre formule, ou choisissez-les sans formule.",
-  "Switched on after Zebron agrees the details with you.": "Activée une fois les détails convenus avec Zebron.",
+  "Switched on after Zebron agrees the details with you.": "À activer une fois les détails convenus avec Zebron.",
   "Sell at the counter: till, receipts and daily sales.": "Vendez au comptoir : caisse, reçus et ventes du jour.",
   "Track equipment and stock, with requests and approvals.": "Suivez les équipements et le stock, avec demandes et approbations.",
   "Package": "Formule",
