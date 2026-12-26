@@ -729,6 +729,8 @@ ventes** et ses deux comparaisons. Choisissez **Cette année** et montrez « pas
 comparaison ». Sous **Comparer par**, appuyez sur **Magasin**, **Caisse** et
 **Caissier**. Connectez-vous comme caissier : la page n’est pas dans le menu.
 
+![Les choix, les dates comparées et le total des ventes](/images/guide/pos/performance-top.fr.png)
+
 *Exercice :* notez le total du jour. Vendez hors ligne sur une caisse, attendez l’heure
 pleine suivante, reconnectez cette caisse, attendez encore une heure et appuyez sur
 **Actualiser**. À quel jour sont les ventes ? Puis comparez une journée clôturée et une

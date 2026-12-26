@@ -423,11 +423,15 @@ before and with the same dates last year. It needs a connection.
 2. Choose a **Store**, a **Till** or a **Cashier** if you want only one.
 3. Read the dates at the top, then the figures. ▲ is more than before, ▼ is less.
 
+![The choices, the dates compared and the sales total](/images/guide/pos/performance-top.en.png)
+
 **Sales total** is before refunds, as on the Z report. **Cash missing** and
 **Extra** come from the closes, and **Days not closed** counts the days with
 sales and no close. Under the chart you find how customers paid, each store,
 till or cashier (**Compare by**), and each day. **Export** saves the figures in
 a file for Excel; the audit log records it.
+
+![The chart of the days, how customers paid, and Compare by](/images/guide/pos/performance-chart.en.png)
 
 When the period includes today, both sides stop at the last full hour. The first
 time, Zebron adds up the older sales, which takes a few minutes.
@@ -539,4 +543,4 @@ The product has no English name yet. A manager adds it on the product.
 | 1.8 | 2026-12-26 | Zebron platform team (written with Claude) | §4, §5, §9: on phones and small tablets, who is signed in, the store and **Change store** can be seen; short connection words on phones; new phone pictures. Owner approval needed |
 | 1.9 | 2026-12-26 | Zebron platform team (written with Claude) | New pictures of the product and **Adjust stock** forms (compact; the title and the buttons stay in place). Old price after a change of cashier: only on a till left open since before 23 December. Owner approval needed |
 | 1.10 | 2026-12-26 | Zebron platform team (written with Claude) | §13: the journal has a green header with its buttons, and the day and the filters in one row below; new picture. Owner approval needed |
-| 1.11 | 2026-12-26 | Zebron platform team (written with Claude) | §13.1: **Performance**, sales over time (being tested, not on zebron.org yet; pictures follow from staging). Owner approval needed |
+| 1.11 | 2026-12-26 | Zebron platform team (written with Claude) | §13.1: **Performance**, sales over time (being tested, not on zebron.org yet), with pictures. Owner approval needed |

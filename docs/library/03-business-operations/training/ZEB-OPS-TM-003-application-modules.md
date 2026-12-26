@@ -680,6 +680,8 @@ and its two comparisons. Choose **This year** and show "no comparison". Under
 **Compare by**, press **Store**, **Till** and **Cashier**. Sign in as the cashier: the
 page is not in the menu.
 
+![The choices, the dates compared and the sales total](/images/guide/pos/performance-top.en.png)
+
 *Exercise:* note today's total. Sell offline on a till, wait for the next full hour,
 connect that till, wait one more hour and press **Refresh**. On which day are the
 sales? Then compare one closed day and one till with its Z report.

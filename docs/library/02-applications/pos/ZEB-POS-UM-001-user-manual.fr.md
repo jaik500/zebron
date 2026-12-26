@@ -456,12 +456,16 @@ juste avant et avec les mêmes dates l’an dernier. Elle demande une connexion.
    voulez qu’un.
 3. Lisez les dates en haut, puis les chiffres. ▲ : plus qu’avant ; ▼ : moins.
 
+![Les choix, les dates comparées et le total des ventes](/images/guide/pos/performance-top.fr.png)
+
 **Total des ventes** est avant remboursements, comme sur le rapport Z. **Espèces
 manquantes** et **En trop** viennent des clôtures, et **Journées non clôturées**
 compte les jours avec des ventes et sans clôture. Sous le graphique : comment les
 clients ont payé, chaque magasin, caisse ou caissier (**Comparer par**), et
 chaque jour. **Exporter** enregistre les chiffres dans un fichier pour Excel ; le
 journal d’audit le note.
+
+![Le graphique des jours, comment les clients ont payé, et Comparer par](/images/guide/pos/performance-chart.fr.png)
 
 Quand la période comprend aujourd’hui, les deux côtés s’arrêtent à la dernière
 heure pleine. La première fois, Zebron additionne les anciennes ventes, ce qui
@@ -581,4 +585,4 @@ Le produit n'a pas encore de nom français. Un gérant l'ajoute sur le produit.
 | 1.8 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §4, §5, §9 : sur téléphone et petite tablette, la personne connectée, le magasin et **Changer de magasin** sont visibles ; mots courts pour la connexion sur téléphone ; nouvelles images sur téléphone. Approbation du propriétaire nécessaire |
 | 1.9 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Nouvelles images des formulaires du produit et **Ajuster le stock** (compacts ; le titre et les boutons restent en place). Ancien prix après un changement de caissier : seulement sur une caisse restée ouverte depuis avant le 23 décembre. Approbation du propriétaire nécessaire |
 | 1.10 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §13 : le journal a un en-tête vert avec ses boutons, et le jour et les filtres dans une ligne en dessous ; nouvelle image. Accord du propriétaire nécessaire |
-| 1.11 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §13.1 : **Performance**, les ventes dans le temps (en test, pas encore sur zebron.org ; les images suivront depuis le site d’essai). Accord du propriétaire nécessaire |
+| 1.11 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §13.1 : **Performance**, les ventes dans le temps (en test, pas encore sur zebron.org), avec des images. Accord du propriétaire nécessaire |
