@@ -63,7 +63,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
   template: `
     <div class="min-h-screen bg-gray-50 pt-16">
       <header class="border-b border-white/10 bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f]">
-        <div class="mx-auto flex max-w-7xl items-start justify-between gap-1 px-4 py-1 sm:flex-wrap sm:items-center sm:gap-3 sm:px-6 lg:px-8">
+        <div class="mx-auto flex max-w-7xl items-start justify-between gap-1 px-2 py-1 sm:flex-wrap sm:items-center sm:gap-3 sm:px-6 lg:px-8">
           <div class="min-w-0 max-sm:flex-1 max-sm:py-1">
             <div class="flex flex-wrap items-center gap-x-1 gap-y-0.5 sm:gap-x-2">
               <h1 class="text-xl font-bold text-white sm:text-2xl">{{ 'Knowledge Center' | t }}</h1>
@@ -90,7 +90,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
               {{ 'Documentation, policies and procedures for {0} members, plus articles from Zebron.' | t: [organizationName()] }}
             </p>
           </div>
-          <div class="flex shrink-0 items-center gap-2 max-sm:-mr-3">
+          <div class="flex shrink-0 items-center gap-2 max-sm:-mr-2">
             <a mat-stroked-button class="zb-back-nav !border-white/40 !text-white" [routerLink]="['/partner/org', organizationId]">
               <mat-icon>arrow_back</mat-icon>
               {{ 'Dashboard' | t }}
@@ -140,9 +140,9 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
         </div>
       </header>
 
-      <main class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
+      <main class="mx-auto max-w-7xl px-2 pb-6 pt-3 sm:px-6 sm:pt-6 lg:px-8">
         <!-- Search and filters -->
-        <section class="rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:p-5">
+        <section class="rounded-xl border border-gray-200 bg-white p-3 shadow-sm sm:p-5">
           <label class="relative block">
             <span class="sr-only">{{ 'Search articles' | t }}</span>
             <mat-icon class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400">search</mat-icon>
@@ -195,21 +195,21 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
             }
           </div>
         } @else {
-          <p class="mt-6 text-sm text-gray-500">{{ '{0} article{1}' | t: [filtered().length, (filtered().length === 1 ? '' : 's')] }}</p>
+          <p class="mt-3 text-sm text-gray-500 sm:mt-6">{{ '{0} article{1}' | t: [filtered().length, (filtered().length === 1 ? '' : 's')] }}</p>
           @if (view() === 'list') {
             <!-- List view: one row per article -->
-            <ul class="mt-3 divide-y divide-gray-100 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+            <ul class="mt-2 divide-y sm:mt-3 divide-gray-100 overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
               @for (article of filtered(); track article.source + article.id) {
                 <li>
                   <a
                     [routerLink]="['/partner/org', organizationId, 'knowledge', 'articles', article.source, article.id]"
-                    class="group flex items-center gap-3 px-4 py-3 transition hover:bg-gray-50 focus:outline-none focus-visible:bg-gray-50"
+                    class="group flex items-center gap-3 px-3 py-3 transition sm:px-4 hover:bg-gray-50 focus:outline-none focus-visible:bg-gray-50"
                   >
                     <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#007979]/10 text-[#007979]" aria-hidden="true">
                       <mat-icon class="!h-5 !w-5 !text-[20px]">{{ typeIcon(article.contentType) }}</mat-icon>
                     </span>
                     <span class="min-w-0 flex-1">
-                      <span class="block truncate text-sm font-semibold text-gray-900 group-hover:text-[#007979]">{{ article.title }}</span>
+                      <span class="block break-words text-sm font-semibold text-gray-900 group-hover:text-[#007979]">{{ article.title }}</span>
                       <span class="hidden truncate text-xs text-gray-500 sm:block">{{ excerpt(article) }}</span>
                     </span>
                     <span class="hidden shrink-0 items-center gap-2 text-xs md:flex">
@@ -230,11 +230,11 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
               }
             </ul>
           } @else {
-          <div class="mt-3 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <div class="mt-2 grid grid-cols-1 gap-3 sm:mt-3 sm:gap-4 md:grid-cols-2 xl:grid-cols-3">
             @for (article of filtered(); track article.source + article.id) {
               <a
                 [routerLink]="['/partner/org', organizationId, 'knowledge', 'articles', article.source, article.id]"
-                class="group flex flex-col rounded-xl border border-gray-200 bg-white p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#007979]/40 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#007979]"
+                class="group flex min-w-0 flex-col rounded-xl border border-gray-200 bg-white p-4 sm:p-5 shadow-sm transition-all hover:-translate-y-0.5 hover:border-[#007979]/40 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#007979]"
               >
                 <div class="flex items-center gap-3">
                   <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#007979]/10 text-[#007979]">

@@ -28,7 +28,7 @@ const VIEW_KEY = 'zebron:knowledge-view';
   imports: [DatePipe, RouterLink, MatIconModule, TranslatePipe],
   template: `
     <section class="relative overflow-hidden bg-gradient-to-r from-brand via-brand-via to-brand-end text-white">
-      <div class="relative mx-auto max-w-7xl px-5 pb-1.5 pt-[4.375rem] sm:px-6 sm:pb-2 sm:pt-[4.5rem] lg:px-8">
+      <div class="relative mx-auto max-w-7xl px-2 pb-1.5 pt-[4.375rem] sm:px-6 sm:pb-2 sm:pt-[4.5rem] lg:px-8">
         <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div class="flex min-w-0 items-center justify-between gap-3">
             <h1 class="text-xl font-bold tracking-tight sm:text-2xl">{{ 'Find articles, guides and answers' | t }}</h1>
@@ -104,7 +104,7 @@ const VIEW_KEY = 'zebron:knowledge-view';
     </section>
 
     <div class="bg-slate-50">
-      <div class="mx-auto max-w-7xl px-5 pb-8 pt-2 sm:px-6 sm:pt-3 lg:px-8">
+      <div class="mx-auto max-w-7xl px-2 pb-8 pt-2 sm:px-6 sm:pt-3 lg:px-8">
         @if (loading()) {
           <p class="py-16 text-center text-sm text-slate-500">{{ 'Loading articles…' | t }}</p>
         } @else if (filtered().length === 0) {
@@ -147,12 +147,12 @@ const VIEW_KEY = 'zebron:knowledge-view';
                 <li>
                   <a
                     [routerLink]="['/knowledge', article.id]"
-                    class="group flex min-w-0 items-center gap-3 px-4 py-3 transition hover:bg-brand-faint focus:outline-none focus-visible:bg-brand-faint"
+                    class="group flex min-w-0 items-center gap-2 px-3 py-3 transition sm:gap-3 sm:px-4 hover:bg-brand-faint focus:outline-none focus-visible:bg-brand-faint"
                   >
                     <span class="min-w-0 flex-1">
-                      <span class="block truncate text-[15px] font-semibold text-navy group-hover:text-brand">{{ article.title }}</span>
+                      <span class="block break-words text-[15px] font-semibold text-navy group-hover:text-brand">{{ article.title }}</span>
                       @if (article.summary) {
-                        <span class="mt-0.5 block truncate text-sm text-slate-600">{{ article.summary }}</span>
+                        <span class="mt-0.5 hidden truncate text-sm text-slate-600 sm:block">{{ article.summary }}</span>
                       }
                       <span class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-slate-500">
                         <span class="font-medium text-brand-dark">{{ typeLabel(article) | t }}</span>
@@ -170,11 +170,11 @@ const VIEW_KEY = 'zebron:knowledge-view';
               }
             </ul>
           } @else {
-          <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div class="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
             @for (article of filtered(); track article.id) {
               <a
                 [routerLink]="['/knowledge', article.id]"
-                class="group flex min-w-0 flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-md"
+                class="group flex min-w-0 flex-col rounded-2xl border border-slate-200 bg-white p-4 shadow-sm transition sm:p-5 hover:-translate-y-0.5 hover:border-brand/40 hover:shadow-md"
               >
                 <div class="flex flex-wrap items-center gap-1.5 text-xs">
                   <span class="rounded-full bg-brand/10 px-2 py-0.5 font-medium text-brand-dark">{{ typeLabel(article) | t }}</span>
