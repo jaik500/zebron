@@ -3,7 +3,7 @@ id: ZEB-POS-UM-001
 title: "Zebron POS : Manuel du caissier et du gérant"
 application: Zebron POS
 type: User manual
-version: 1.9
+version: 1.10
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -413,7 +413,8 @@ l'opérateur.
 **⋮ → Journal** montre les ventes et les événements de caisse de la journée :
 **Ventes**, **Remboursements**, **Ventes annulées**, **Retiré des ventes** et
 **Réimpressions**,
-**Par caissier** et minute par minute. Filtrez par caisse ou par caissier, ou
+**Par caissier** et minute par minute. **Actualiser** et **Exporter** sont dans
+l’en-tête vert. Dans la ligne en dessous, choisissez le jour, filtrez par caisse ou par caissier, ou
 cochez **Seulement annulations, retraits et réimpressions**. Les ventes faites
 hors ligne apparaissent une fois envoyées par la caisse.
 
@@ -547,3 +548,4 @@ Le produit n'a pas encore de nom français. Un gérant l'ajoute sur le produit.
 | 1.7 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | §2, §5, §6, §8, §9, §11, §16 : photos des produits, **Trouver un article**, noms en français et en anglais. Approbation du propriétaire nécessaire |
 | 1.8 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §4, §5, §9 : sur téléphone et petite tablette, la personne connectée, le magasin et **Changer de magasin** sont visibles ; mots courts pour la connexion sur téléphone ; nouvelles images sur téléphone. Approbation du propriétaire nécessaire |
 | 1.9 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Nouvelles images des formulaires du produit et **Ajuster le stock** (compacts ; le titre et les boutons restent en place). Ancien prix après un changement de caissier : seulement sur une caisse restée ouverte depuis avant le 23 décembre. Approbation du propriétaire nécessaire |
+| 1.10 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §13 : le journal a un en-tête vert avec ses boutons, et le jour et les filtres dans une ligne en dessous ; nouvelle image. Accord du propriétaire nécessaire |

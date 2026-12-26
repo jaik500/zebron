@@ -3,7 +3,7 @@ id: ZEB-POS-UM-001
 title: "Zebron POS: Cashier and manager manual"
 application: Zebron POS
 type: User manual
-version: 1.9
+version: 1.10
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -383,7 +383,8 @@ your MTN MoMo or Orange Money statement. Mark each one **Verified** or
 
 **⋮ → Journal** shows the day's sales and till events: **Sales**,
 **Refunds**, **Cancelled sales**, **Removed from sales** and **Reprints**,
-**By cashier** and minute by minute. Filter by till or cashier, or tick
+**By cashier** and minute by minute. **Refresh** and **Export** are in the green
+header. In the row below it, choose the day, filter by till or cashier, or tick
 **Only cancels, removals and reprints**. Sales made offline appear once the
 till has sent them.
 
@@ -509,3 +510,4 @@ The product has no English name yet. A manager adds it on the product.
 | 1.7 | 2026-12-24 | Zebron platform team (written with Claude) | §2, §5, §6, §8, §9, §11, §16: pictures of products, **Find an item**, names in French and English. Owner approval needed |
 | 1.8 | 2026-12-26 | Zebron platform team (written with Claude) | §4, §5, §9: on phones and small tablets, who is signed in, the store and **Change store** can be seen; short connection words on phones; new phone pictures. Owner approval needed |
 | 1.9 | 2026-12-26 | Zebron platform team (written with Claude) | New pictures of the product and **Adjust stock** forms (compact; the title and the buttons stay in place). Old price after a change of cashier: only on a till left open since before 23 December. Owner approval needed |
+| 1.10 | 2026-12-26 | Zebron platform team (written with Claude) | §13: the journal has a green header with its buttons, and the day and the filters in one row below; new picture. Owner approval needed |
