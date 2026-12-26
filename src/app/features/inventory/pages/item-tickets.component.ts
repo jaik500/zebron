@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, effect, inject, input, output, signal, untracked } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
 
+import { LocalDatePipe } from '../../../core/i18n/local-date.pipe';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { TICKET_STATUS_INFO, TicketStatus } from '../../support/support.service';
 import type { Ci } from '../inventory-model';
@@ -23,7 +23,7 @@ interface TicketLine {
   selector: 'app-item-tickets',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, MatIconModule, RouterLink, TranslatePipe],
+  imports: [LocalDatePipe, MatIconModule, RouterLink, TranslatePipe],
   template: `
     <section class="card p-4 sm:p-5" data-testid="item-tickets">
       <div class="flex flex-wrap items-center gap-2">

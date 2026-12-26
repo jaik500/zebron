@@ -41,7 +41,7 @@ export const APPEARANCE_ACCENTS: readonly { key: string; label: string; color: s
  * in the script in src/index.html (tests/unit/appearance.test.ts checks it).
  * Never the public homepage.
  */
-export const CONVERTED_PATHS = /^\/(community|market|companies|services|rewards|notifications|profile|courses|test-center|verify|jobs|find|resources|bootcamps|submit|knowledge|blog|support|contact|tax-calculator|kids|cm|apps|about|donate|search|faq|privacy|terms|policies|accessibility|login|register|organizations|admin\/insights)(?=[/?#]|$)/;
+export const CONVERTED_PATHS = /^\/(community|market|companies|services|rewards|notifications|profile|courses|test-center|verify|jobs|find|resources|bootcamps|submit|knowledge|blog|support|contact|tax-calculator|kids|cm|apps|pricing|about|donate|search|faq|privacy|terms|policies|accessibility|login|register|organizations|admin\/insights)(?=[/?#]|$)/;
 
 /**
  * Converted organization pages: they follow light and dark, and keep the

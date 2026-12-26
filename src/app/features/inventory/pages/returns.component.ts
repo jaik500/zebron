@@ -1,8 +1,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
 
+import { LocalDatePipe } from '../../../core/i18n/local-date.pipe';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { InventoryBar } from '../inventory-bar.service';
 import { InventoryDialogs } from '../inventory-dialogs.service';
@@ -15,7 +15,7 @@ import { InventoryService } from '../inventory.service';
   selector: 'app-inventory-returns',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, MatIconModule, RouterLink, TranslatePipe],
+  imports: [LocalDatePipe, MatIconModule, RouterLink, TranslatePipe],
   template: `
     <div class="flex flex-wrap items-center gap-2">
       <p class="m-0 flex-1 text-sm text-slate-600">{{ 'When you end someone’s employment, what they still have appears here.' | t }}</p>

@@ -28,6 +28,7 @@ export const INVENTORY_ROUTES: Routes = [
       { path: 'counts', data, loadComponent: () => import('./stock/counts.component').then((m) => m.CountsComponent) },
       { path: 'counts/:countId', data, loadComponent: () => import('./stock/count.component').then((m) => m.CountComponent) },
       { path: 'requests', data, loadComponent: () => import('./purchasing/requests.component').then((m) => m.PurchaseRequestsComponent) },
+      { path: 'approvals', data, loadComponent: () => import('./approvals/approvals.component').then((m) => m.ApprovalsComponent) },
       { path: 'requests/service', data, loadComponent: () => import('./service-desk/ask-service.component').then((m) => m.AskServiceComponent) },
       { path: 'requests/new', data, loadComponent: () => import('./purchasing/request-form.component').then((m) => m.PurchaseRequestFormComponent) },
       { path: 'requests/:requestId', data, loadComponent: () => import('./purchasing/request.component').then((m) => m.PurchaseRequestComponent) },

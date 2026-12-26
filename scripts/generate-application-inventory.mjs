@@ -28,7 +28,7 @@ const APPLICATIONS = {
     featureDirectories: [
       'home', 'auth', 'profile', 'users', 'organizations', 'apps', 'dashboards',
       'about', 'contact', 'donate', 'faq', 'privacy', 'terms', 'accessibility',
-      'errors', 'support', 'admin/pages/users', 'admin/pages/organizations',
+      'errors', 'support', 'pricing', 'admin/pages/pricing', 'admin/pages/users', 'admin/pages/organizations',
       'admin/pages/support', 'admin/pages/qa',
       'partner/pages', 'partner/announcements', 'partner/audit', 'partner/contract',
     ],

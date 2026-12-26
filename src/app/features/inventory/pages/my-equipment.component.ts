@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { MatIconModule } from '@angular/material/icon';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { HotToastService } from '@ngxpert/hot-toast';
 
+import { LocalDatePipe } from '../../../core/i18n/local-date.pipe';
 import { I18nService } from '../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { InventoryDialogs } from '../inventory-dialogs.service';
@@ -16,7 +16,7 @@ import { InventoryService } from '../inventory.service';
   selector: 'app-my-equipment',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, MatIconModule, RouterLink, TranslatePipe],
+  imports: [LocalDatePipe, MatIconModule, RouterLink, TranslatePipe],
   template: `
     <p class="m-0 text-sm text-slate-600">{{ 'What this organization gave you to use. Confirm each item when you receive it.' | t }}</p>
     @if (missing()) {

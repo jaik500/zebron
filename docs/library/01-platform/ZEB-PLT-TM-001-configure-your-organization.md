@@ -3,13 +3,13 @@ id: ZEB-PLT-TM-001
 title: "Zebron training: Configure your organization from start to finish"
 application: Platform
 type: Training workbook
-version: 0.2
+version: 0.3
 status: Draft
 owner: Zebron platform team
 approved_by: —
 approved_on: —
 created: 2026-12-23
-last_reviewed: 2026-12-23
+last_reviewed: 2026-12-24
 next_review: 2027-06-23
 classification: Public
 language: en
@@ -149,8 +149,8 @@ Show**.
 **The agreement (owner only).** **Read agreement**, then **Accept**. "Not accepted
 yet" disappears. When Zebron publishes a new version, you are asked again.
 
-**Billing.** **Edit** gives the person Zebron may write to about billing. No prices
-are set up yet.
+**Billing.** **Edit** gives the person Zebron may write to about billing. When
+Zebron has published prices, **See the prices of Zebron applications** shows them.
 
 **Request an application**
 
@@ -340,7 +340,7 @@ one working application, and you found your own changes in the audit log.
 - Changing your country, currency, time zone or type of business yourself: ask Zebron
   support.
 - Turning an application off for one group of people: the role decides.
-- Paying Zebron online: no prices are set up yet.
+- Paying Zebron online: applications cannot be paid for on the site.
 
 ## 10. Getting help
 
@@ -358,3 +358,4 @@ what you were doing, the exact message, and add a picture.
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-23 | Zebron platform team (written with Claude) | First draft, tried on a test organization. Owner approval needed |
 | 0.2 | 2026-12-23 | Zebron platform team (written with Claude) | Parts 5 and 6: sent invitations can be sent again and cancelled; booking starts with the country's time zone. Owner approval needed |
+| 0.3 | 2026-12-24 | Zebron platform team (written with Claude) | Part 4: link to the Prices page. Owner approval needed |

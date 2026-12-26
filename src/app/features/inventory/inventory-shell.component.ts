@@ -11,6 +11,7 @@ import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { MatMenuModule } from '@angular/material/menu';
 
 import { PageBarComponent } from '../../shared/components/page-bar/page-bar.component';
+import { ApprovalsService } from './approvals/approvals.service';
 import { BarItem, InventoryBar } from './inventory-bar.service';
 import { CURRENCIES, LOCATION_KINDS, LOCATION_LABELS } from './inventory-model';
 import { MenuGroup, MenuPage, RULES_PAGE, entryOf, groupsFor, openPage, readLast } from './inventory-menu';
@@ -31,7 +32,7 @@ const LAST_PAGES = 'zb-inventory-pages';
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [FormsModule, MatIconModule, MatMenuModule, NgTemplateOutlet, RouterLink, RouterOutlet, TranslatePipe, PageBarComponent],
   template: `
-    <div class="mt-14 min-h-screen bg-gray-50 pb-24" [style.--inventory-head]="headHeight() + 'px'">
+    <div class="mt-16 min-h-screen bg-gray-50 pb-24" [style.--inventory-head]="headHeight() + 'px'">
       <!-- Stays under the Zebron header while the page scrolls. Phones: without the page list, to leave room. -->
       <div #head class="sticky top-14 z-30" data-testid="inventory-head">
       <app-page-bar icon="inventory_2" [title]="'Assets and inventory' | t" [text]="'Assets and inventory' | t">
@@ -76,10 +77,11 @@ const LAST_PAGES = 'zb-inventory-pages';
           <div class="mx-auto flex max-w-7xl gap-1 px-2 sm:px-6 lg:px-8">
             @for (tab of tabs(); track tab.id) {
               <a [routerLink]="tab.path ? [base(), tab.path] : [base()]" [attr.aria-current]="tab.current ? 'true' : null" [attr.data-testid]="'menu-' + tab.id"
-                class="inline-flex min-w-0 items-center justify-center gap-1.5 border-b-2 px-1 py-2.5 text-sm font-semibold hover:text-brand max-sm:flex-1 sm:px-4"
+                class="inline-flex min-w-0 items-center justify-center gap-1.5 border-b-2 px-1 py-2.5 text-sm font-semibold hover:text-brand max-sm:flex-auto sm:px-4"
                 [class]="tab.current ? 'border-brand text-brand' : 'border-transparent text-slate-600'">
                 <mat-icon aria-hidden="true" class="!h-[18px] !w-[18px] shrink-0 !text-[18px] max-sm:!hidden">{{ tab.icon }}</mat-icon>
                 <span class="truncate sm:hidden">{{ tab.short | t }}</span><span class="hidden sm:inline">{{ tab.label | t }}</span>
+                @if (tab.id === 'requests' && approvals.badge(); as waiting) { <span class="rounded-full bg-amber-100 px-1.5 text-xs font-semibold text-amber-900" [title]="'{count} waiting for your approval' | t: { count: waiting }" data-testid="group-badge">{{ waiting }}</span> }
               </a>
             }
           </div>
@@ -98,6 +100,7 @@ const LAST_PAGES = 'zb-inventory-pages';
                   class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-sm font-medium hover:text-brand"
                   [class]="open().path === page.path ? 'bg-brand-soft text-brand' : 'text-slate-600'">
                   <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-[16px] max-sm:!hidden">{{ page.icon }}</mat-icon>{{ page.label | t }}
+                  @if (page.path === 'approvals' && approvals.badge(); as waiting) { <span class="rounded-full bg-amber-100 px-1.5 text-xs font-semibold text-amber-900" data-testid="approvals-badge">{{ waiting }}</span> }
                 </a>
               }
             </div>
@@ -172,6 +175,7 @@ const LAST_PAGES = 'zb-inventory-pages';
 export class InventoryShellComponent {
   protected readonly inventory = inject(InventoryService);
   protected readonly bar = inject(InventoryBar);
+  protected readonly approvals = inject(ApprovalsService);
   private readonly head = viewChild.required<ElementRef<HTMLElement>>('head');
   /** For what sticks below the bar (the selection line of the register). */
   protected readonly headHeight = signal(0);

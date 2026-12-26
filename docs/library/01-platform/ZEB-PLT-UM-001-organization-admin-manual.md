@@ -3,13 +3,13 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.25
+version: 1.27
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-24
 created: 2026-12-05
-last_reviewed: 2026-12-23
+last_reviewed: 2026-12-24
 next_review: 2027-06-06
 classification: Public
 language: en
@@ -356,13 +356,20 @@ Open **Administration → Contract & Billing** (managers and above).
   30-day notice period and the agreement version.
 - **Download PDF**: a summary of the contract, applications and agreement. On
   a phone it is the round PDF icon at the top right.
-- **Billing**: the billing contact (managers can edit). No prices are set up
-  yet.
+- **Billing**: the billing contact (managers can edit). When Zebron has
+  published prices, **See the prices of Zebron applications** opens the Prices
+  page (`/pricing`): the packages in FCFA or US dollars, what each includes,
+  its limits and its setup fee, and the Zebron basics that are in every package. Nothing is paid on that page: request
+  the application below, and Zebron agrees the details with you.
 - **Applications**: each application with its status. Open the list with the
   down arrow. Use **Request**, **Suspend**, **Resume** or **Retire**. On a
   phone, Suspend, Resume and Retire are in the application's **⋮** menu.
 - **Requests**: everything sent to Zebron and its status.
 - **Agreement**: the full text. The owner accepts each new version.
+
+A price on the Prices page (example amounts):
+
+![A package with example amounts: price, setup fee, applications and limits](/images/guide/pricing/package.en.png)
 
 **How a request is approved**
 
@@ -626,3 +633,5 @@ reason on that page; contact Zebron.
 | 1.24 | 2026-12-23 | Zebron platform team (written with Claude) | §5: **Learn more** on the Administration, Employees and Mailbox cards. Owner approval needed |
 | 1.25 | 2026-12-23 | Zebron platform team (written with Claude) | §12: **Archive now**; ended training groups leave the dashboard after 7 days. Owner approval needed |
 | 1.25 | 2026-12-24 | Zebron owner | Approved 1.6 to 1.25 ("approve") |
+| 1.26 | 2026-12-24 | Zebron platform team (written with Claude) | §8: link to the Prices page. Owner approval needed |
+| 1.27 | 2026-12-24 | Zebron platform team (written with Claude) | §8: the Prices page shows packages and the Zebron basics. Owner approval needed |

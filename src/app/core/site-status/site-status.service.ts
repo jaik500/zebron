@@ -1,4 +1,4 @@
-import { Injectable, inject, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
 
 import { FeatureConfigService } from '../services/feature-config.service';
 import { SITE_OPEN, SiteStatus, cleanSiteStatus } from './site-status';
@@ -18,6 +18,8 @@ export class SiteStatusService {
   private readAt = 0;
 
   readonly status = this.state.asReadonly();
+  /** Links to /pricing show only once an administrator has published prices. */
+  readonly pricesPublished = computed(() => this.state().pricing);
 
   /** Browser only. */
   start(): void {

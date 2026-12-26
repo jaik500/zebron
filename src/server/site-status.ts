@@ -6,26 +6,28 @@ import { SITE_OPEN, SiteStatus, cleanSiteStatus } from '../app/core/site-status/
 const CACHE_MS = 60_000;
 
 /**
- * GET /api/site-status: maintenance mode and the applications that are Off
- * or in Maintenance, for every visitor. Read from Firestore at most once a
+ * GET /api/site-status: maintenance mode, the applications that are Off or in
+ * Maintenance, and whether prices are published, for every visitor. Read from Firestore at most once a
  * minute per server (three small reads); when the read fails, the last
  * answer, or "open", is sent.
  */
-export function registerSiteStatus(app: express.Express, firestore: Firestore): void {
+export function registerSiteStatus(app: express.Express, firestore: Firestore, pricesPublished: () => Promise<boolean>): void {
   let saved: { status: SiteStatus; at: number } | null = null;
   let loading: Promise<SiteStatus> | null = null;
 
   const read = async (): Promise<SiteStatus> => {
     const settings = firestore.collection('systemSettings');
-    const [features, enabled, message] = await Promise.all([
+    const [features, enabled, message, pricing] = await Promise.all([
       firestore.collection('featureConfigurations').where('availability', 'in', ['disabled', 'maintenance']).get(),
       settings.doc('system.maintenance.enabled').get(),
       settings.doc('system.maintenance.message').get(),
+      pricesPublished(),
     ]);
     return cleanSiteStatus({
       maintenance: enabled.get('value'),
       message: message.get('value'),
       off: Object.fromEntries(features.docs.map((document) => [document.id, document.get('availability')])),
+      pricing,
     });
   };
 

@@ -87,6 +87,16 @@ async function measure(home: Home, desk: DeskSettings, ticketId: string): Promis
   });
 }
 
+/** Takes every ticket off the list of late ones; what is still open is measured again when response times are on. */
+async function stopClocks(home: Home): Promise<void> {
+  const running = await col(home, "ticketTimes").where("nextDue", ">", 0).get();
+  for (let start = 0; start < running.docs.length; start += 400) {
+    const batch = home.db.batch();
+    for (const item of running.docs.slice(start, start + 400)) batch.update(item.ref, {nextDue: null});
+    await batch.commit();
+  }
+}
+
 /** Opening hours, response times and who approves changes. Switched on, the requests that are open now are measured too. */
 async function saveDesk(context: Context, data: Data): Promise<Data> {
   need(context, RANK.admin);
@@ -97,6 +107,8 @@ async function saveDesk(context: Context, data: Data): Promise<Data> {
   const desk = checkDesk(input, new Map(services.filter((item) => item.exists && item.get("class") !== "equipment").map((item) => [item.id, String(item.get("name"))])));
   await col(home, "settings").doc("serviceDesk").set({...desk, updatedBy: caller.uid, updatedByName: caller.name, updatedAt: FieldValue.serverTimestamp()});
   await audit(context, "updated", "settings", "serviceDesk", "Help desk", `Response times ${desk.on ? "on" : "off"}, opening hours or approval of changes saved`, true);
+  // Nothing stays "late" from before: a ticket solved while it was off would never leave the list.
+  await stopClocks(home);
   if (desk.on) {
     const open = await tickets().where("organizationId", "==", home.organizationId).where("status", "in", ACTIVE_TICKETS).limit(200).get();
     const own = open.docs.filter((item) => item.get("handledBy") === "organization");

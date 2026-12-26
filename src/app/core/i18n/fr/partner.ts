@@ -401,6 +401,7 @@ export const FR_PARTNER: Readonly<Record<string, string>> = {
   "Billing contact name": "Nom du contact de facturation",
   "Billing email": "E-mail de facturation",
   "Billing address": "Adresse de facturation",
+  "See the prices of Zebron applications": "Voir les tarifs des applications Zebron",
   "No fees are set up for your organization. Any pricing will be agreed with Zebron and shown here.": "Aucun tarif n’est défini pour votre organisation. Les éventuels tarifs seront convenus avec Zebron et affichés ici.",
   "Ask a billing question": "Poser une question sur la facturation",
   "{0} provisioned": "{0} en service",

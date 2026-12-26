@@ -11,9 +11,11 @@ export interface SiteStatus {
   message: string;
   /** Applications not switched on, by application key. */
   off: Record<string, OffState>;
+  /** Prices are published (Admin → Prices), so links to /pricing may show. */
+  pricing: boolean;
 }
 
-export const SITE_OPEN: SiteStatus = { maintenance: false, message: '', off: {} };
+export const SITE_OPEN: SiteStatus = { maintenance: false, message: '', off: {}, pricing: false };
 
 /** Cleans what was saved or received; anything unexpected counts as open. */
 export function cleanSiteStatus(value: unknown): SiteStatus {
@@ -28,6 +30,7 @@ export function cleanSiteStatus(value: unknown): SiteStatus {
     maintenance: data['maintenance'] === true,
     message: typeof data['message'] === 'string' ? data['message'].trim().slice(0, 500) : '',
     off,
+    pricing: data['pricing'] === true,
   };
 }
 
