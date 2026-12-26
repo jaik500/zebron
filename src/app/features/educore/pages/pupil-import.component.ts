@@ -56,18 +56,18 @@ interface ServerProblem { line: number; id: string; template: string; params: Re
             @if (result.problems.length || refused().length) {
               <p class="m-0 font-semibold text-red-700">{{ 'These lines have a problem and are left out:' | t }}</p>
               <ul class="m-0 max-h-60 list-none overflow-y-auto p-0" data-testid="import-problems">
-                @for (problem of result.problems; track $index) { <li>{{ 'Line {line}' | t: { line: problem.line } }}: {{ problem.text | t: problem.params }}</li> }
-                @for (problem of refused(); track $index) { <li>{{ 'Line {line}' | t: { line: problem.line } }}: {{ educore.message(problem.id, problem.template, problem.params) }}</li> }
+                @for (problem of result.problems; track $index) { <li>{{ 'Line {line}:' | t: { line: problem.line } }} {{ problem.text | t: problem.params }}</li> }
+                @for (problem of refused(); track $index) { <li>{{ 'Line {line}:' | t: { line: problem.line } }} {{ educore.message(problem.id, problem.template, problem.params) }}</li> }
               </ul>
             }
             @if (warnings().length) {
               <p class="m-0 font-semibold text-amber-800">{{ 'Look at these lines. They are imported unless you take them out of the file:' | t }}</p>
               <ul class="m-0 max-h-60 list-none overflow-y-auto p-0" data-testid="import-warnings">
-                @for (problem of warnings(); track $index) { <li>{{ 'Line {line}' | t: { line: problem.line } }}: {{ educore.message(problem.id, problem.template, problem.params) }}</li> }
+                @for (problem of warnings(); track $index) { <li>{{ 'Line {line}:' | t: { line: problem.line } }} {{ educore.message(problem.id, problem.template, problem.params) }}</li> }
               </ul>
             }
             <button type="button" class="btn btn-main justify-self-start" (click)="run()" [disabled]="busy() || !result.rows.length" data-testid="import-run">
-              {{ (busy() ? 'Importing {done} of {total}…' : 'Import {total} pupils') | t: { done: sent(), total: result.rows.length } }}
+              {{ (busy() ? 'Importing {done} of {total}…' : 'Import ({total})') | t: { done: sent(), total: result.rows.length } }}
             </button>
           </div>
         }
@@ -75,7 +75,7 @@ interface ServerProblem { line: number; id: string; template: string; params: Re
           <div class="grid grid-cols-1 gap-2 text-sm" role="status" data-testid="import-done">
             <p class="m-0 font-semibold text-emerald-700">{{ 'Pupils imported: {count}' | t: { count: added() ?? 0 } }}</p>
             @if (refused().length) {
-              <ul class="m-0 list-none p-0 text-red-700">@for (problem of refused(); track $index) { <li>{{ 'Line {line}' | t: { line: problem.line } }}: {{ educore.message(problem.id, problem.template, problem.params) }}</li> }</ul>
+              <ul class="m-0 list-none p-0 text-red-700">@for (problem of refused(); track $index) { <li>{{ 'Line {line}:' | t: { line: problem.line } }} {{ educore.message(problem.id, problem.template, problem.params) }}</li> }</ul>
             }
             <a class="btn justify-self-start" [routerLink]="educore.base()">{{ 'Open the list' | t }}</a>
           </div>

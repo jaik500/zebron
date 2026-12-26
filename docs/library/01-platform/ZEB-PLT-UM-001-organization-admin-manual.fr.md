@@ -7,7 +7,7 @@ version: 1.32
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-24
+approved_on: 2026-12-26
 created: 2026-12-05
 last_reviewed: 2026-12-25
 next_review: 2027-06-06
@@ -760,4 +760,6 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.29 | 2026-12-25 | Zebron platform team (rédigé avec Claude) | §6 : section Personnel et accès plus compacte, un seul bouton Fermer sur le formulaire d’invitation. Approbation du propriétaire nécessaire |
 | 1.30 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | §14 : exporter et supprimer les données de l’inventaire. Approbation du propriétaire nécessaire |
 | 1.31 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §12 : les adresses dans les articles sont des liens. Approbation du propriétaire nécessaire |
+| 1.31 | 2026-12-26 | Zebron owner | Approuvé 1.26 à 1.31 ("Approve both") |
 | 1.32 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Page Tarifs : la devise se choisit dans l’en-tête de la page, sous ⋮ sur téléphone. Approbation du propriétaire nécessaire |
+| 1.32 | 2026-12-26 | Zebron owner | Approuvé 1.32 ("Approve these too") |
