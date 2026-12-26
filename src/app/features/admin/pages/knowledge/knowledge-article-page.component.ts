@@ -250,7 +250,7 @@ export class KnowledgeArticlePageComponent implements OnInit {
   readonly busy = signal(false);
   readonly errorMessage = signal<string | null>(null);
 
-  readonly html = computed(() => renderKnowledgeContent(this.article()?.content ?? ''));
+  readonly html = computed(() => renderKnowledgeContent(this.article()?.content ?? '', { linkAddresses: true }));
 
   /** Every action available for the article's status (shown in the ⋮ menu). */
   readonly allActions = computed<ActionButton[]>(() => {

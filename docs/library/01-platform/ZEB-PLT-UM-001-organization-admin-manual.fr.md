@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.30
+version: 1.31
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -576,7 +576,9 @@ d’abord ses membres.
 
 1. L’**engrenage** de la carte Centre de connaissances → **Nouvel article**.
 2. Remplissez le titre, le résumé, le type, la catégorie et les étiquettes, et
-   rédigez l’article (l’aperçu montre le résultat).
+   rédigez l’article (l’aperçu montre le résultat). Une adresse de page, comme
+   zebron.org/pricing ou https://…, devient un lien qui s’ouvre dans un nouvel
+   onglet.
 3. **Enregistrer le brouillon** ou **Publier**. **Archiver** le masque plus
    tard.
 
@@ -755,3 +757,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.28 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | §4 : choisir une formule ou Équipements et inventaire dans le formulaire. Approbation du propriétaire nécessaire |
 | 1.29 | 2026-12-25 | Zebron platform team (rédigé avec Claude) | §6 : section Personnel et accès plus compacte, un seul bouton Fermer sur le formulaire d’invitation. Approbation du propriétaire nécessaire |
 | 1.30 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | §14 : exporter et supprimer les données de l’inventaire. Approbation du propriétaire nécessaire |
+| 1.31 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §12 : les adresses dans les articles sont des liens. Approbation du propriétaire nécessaire |

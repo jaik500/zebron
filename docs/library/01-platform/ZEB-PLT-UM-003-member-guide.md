@@ -602,6 +602,7 @@ their service.
 
 ## 13. Getting help
 
+- **Help articles** (Knowledge Center): page addresses in an article are links. They open in a new tab, so the article stays open.
 - **Ask for help** (the robot, bottom right) answers from Zebron's help articles and your
   organization's, matched to your role, and lists its **sources**. Links in answers and sources open: Zebron pages
   in place, other websites in a new tab. AI answers can be wrong: check the sources.
@@ -731,4 +732,4 @@ ticket at `/support`.
 | 1.72 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-100 released is no longer marked as being tested. Owner approval needed |
 | 1.72 | 2026-12-24 | Zebron owner | Approved 1.61 to 1.72 ("Approve both") |
 | 1.73 | 2026-12-24 | Zebron platform team (written with Claude) | §12: each notification shows its application; jobs, support requests and appointments are in the list. Owner approval needed |
-| 1.74 | 2026-12-26 | Zebron platform team (written with Claude) | §4: the search on All apps, and the Zebron prices card. Owner approval needed |
+| 1.74 | 2026-12-26 | Zebron platform team (written with Claude) | §4: the search on All apps, and the Zebron prices card. §13: addresses in articles are links. Owner approval needed |

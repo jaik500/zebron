@@ -261,7 +261,7 @@ export class OrganizationKnowledgeEditorComponent implements OnInit {
   protected readonly error = signal<string | null>(null);
   protected readonly notice = signal<string | null>(null);
 
-  protected readonly preview = computed(() => renderKnowledgeContent(this.draft().content));
+  protected readonly preview = computed(() => renderKnowledgeContent(this.draft().content, { linkAddresses: true }));
   protected readonly valid = computed(() => this.draft().title.trim().length > 0 && this.draft().content.trim().length > 0);
 
   /** Applications the organization has, for "Applies to". */

@@ -16,6 +16,9 @@
  *   | Column | Column |   tables: a header row, a separator row
  *   | ------ | -----: |   (:--- left, :---: centre, ---: right), then rows
  *
+ * With { linkAddresses: true } (knowledge articles), addresses in the text are
+ * links too: zebron.org/pricing, (/apps) and https://... See linkAddresses().
+ *
  * All text is HTML-escaped first, only https/mailto links are turned
  * into anchors, and images only load from https or the site's own
  * /images/ folder, so the output is safe to bind with [innerHTML].
@@ -30,10 +33,56 @@ export function escapeHtml(value: string): string {
     .replace(/'/g, '&#39;');
 }
 
-function inline(text: string): string {
+export interface KnowledgeContentOptions {
+  /** Turn page addresses in the text into links that open in a new tab. */
+  linkAddresses?: boolean;
+}
+
+/** First parts of the site's own pages: "/apps" in a text is a link, "/etc" is not. */
+export const LINKED_PAGES = [
+  'about', 'accessibility', 'admin', 'apps', 'blog', 'book', 'bootcamps', 'cm', 'community', 'companies', 'contact', 'courses',
+  'documents', 'donate', 'faq', 'find', 'jobs', 'kids', 'knowledge', 'learning', 'login', 'market', 'notifications', 'organizations',
+  'partner', 'pricing', 'privacy', 'profile', 'register', 'resources', 'rewards', 'search', 'services', 'support', 'tax-calculator',
+  'terms', 'test-center', 'verify',
+];
+
+/** What follows an address that is only an example: /jobs/{id}, /jobs/:id, /partner/org/<your organization>. */
+const NOT_AN_EXAMPLE = String.raw`(?![\w-]|\/?(?:&lt;|\{|:\w|…|\*)|\/\w|\.\w)`;
+const PATH_REST = String.raw`(?:\/[\w-]+(?:\.[\w-]+)*)`;
+const WEB_ADDRESS = String.raw`https:\/\/(?:(?!&(?:lt|gt|quot|#39);)[^\s<>{}…\u0000])+`;
+const ZEBRON_ADDRESS = String.raw`(?<![\w@.\/-])zebron\.org` + PATH_REST + '+' + NOT_AN_EXAMPLE;
+const PAGE_PATH = String.raw`(?<=^|[\s(>])\/(?:` + LINKED_PAGES.join('|') + ')(?![\\w-])' + PATH_REST + '*' + NOT_AN_EXAMPLE;
+const ADDRESSES = new RegExp([WEB_ADDRESS, ZEBRON_ADDRESS, PAGE_PATH].join('|'), 'g');
+
+/** The address without the punctuation of the sentence around it. */
+function trimAddress(address: string): string {
+  let end = address.replace(/[.,;:!?]+$/, '');
+  while (end.endsWith(')') && end.split(')').length > end.split('(').length) end = end.slice(0, -1).replace(/[.,;:!?]+$/, '');
+  return end;
+}
+
+/**
+ * Links the addresses in escaped text. Zebron's own pages get a path, so on
+ * staging they open staging. Everything opens in a new tab: the reader keeps
+ * the article.
+ */
+function linkAddresses(html: string): string {
+  return html.replace(ADDRESSES, (match: string, offset: number) => {
+    // https://zebron.org/jobs/{id} is an example, not a page.
+    if (/^(?:&lt;|[{…])/.test(html.slice(offset + match.length, offset + match.length + 4))) return match;
+    const address = match.startsWith('https://') ? trimAddress(match) : match;
+    const host = /^https:\/\/([^\/?#]*)/.exec(address)?.[1];
+    // A user name before the host can disguise where a link goes.
+    if (host !== undefined && !/^[a-z0-9-]+(\.[a-z0-9-]+)+$/i.test(host)) return match;
+    const href = address.startsWith('zebron.org') ? address.slice('zebron.org'.length) : address;
+    return `<a href="${href}" target="_blank" rel="noopener noreferrer">${address}</a>${match.slice(address.length)}`;
+  });
+}
+
+function inline(text: string, options: KnowledgeContentOptions): string {
   let html = escapeHtml(text);
 
-  // Code first so its content is not formatted further.
+  // Code first so its content is not formatted further; written links are kept aside too.
   const codes: string[] = [];
   html = html.replace(/`([^`]+)`/g, (_match, code: string) => {
     codes.push(`<code>${code}</code>`);
@@ -45,10 +94,17 @@ function inline(text: string): string {
     .replace(/(^|[^*])\*([^*\s][^*]*)\*/g, '$1<em>$2</em>')
     .replace(
       /\[([^\]]+)\]\(((?:https:\/\/|mailto:)[^\s)]+)\)/g,
-      '<a href="$2" target="_blank" rel="noopener noreferrer">$1</a>',
+      (_match, label: string, href: string) => {
+        codes.push(`<a href="${href}" target="_blank" rel="noopener noreferrer">${label}</a>`);
+        return `\u0000${codes.length - 1}\u0000`;
+      },
     );
 
-  return html.replace(/\u0000(\d+)\u0000/g, (_match, index: string) => codes[Number(index)] ?? '');
+  if (options.linkAddresses) html = linkAddresses(html);
+
+  // Twice: a written link's label may hold code.
+  const restore = (value: string) => value.replace(/\u0000(\d+)\u0000/g, (_match, index: string) => codes[Number(index)] ?? '');
+  return restore(restore(html));
 }
 
 /**
@@ -122,14 +178,14 @@ function isTableSeparator(line: string): boolean {
   return /^\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?$/.test(line.trim());
 }
 
-function renderTable(header: string[], alignments: string[], rows: string[][]): string {
+function renderTable(header: string[], alignments: string[], rows: string[][], options: KnowledgeContentOptions): string {
   const columns = header.length;
   const align = (index: number) => {
     const value = alignments[index] ?? '';
     return value ? ` class="kc-${value}"` : '';
   };
   const cells = (row: string[], tag: 'th' | 'td') =>
-    Array.from({ length: columns }, (_unused, index) => `<${tag}${align(index)}>${inline(row[index] ?? '')}</${tag}>`).join('');
+    Array.from({ length: columns }, (_unused, index) => `<${tag}${align(index)}>${inline(row[index] ?? '', options)}</${tag}>`).join('');
 
   return (
     '<div class="kc-table-wrap"><table class="kc-table">' +
@@ -139,7 +195,7 @@ function renderTable(header: string[], alignments: string[], rows: string[][]): 
   );
 }
 
-export function renderKnowledgeContent(source: string): string {
+export function renderKnowledgeContent(source: string, options: KnowledgeContentOptions = {}): string {
   const lines = (source ?? '').replace(/\r\n?/g, '\n').split('\n');
   const out: string[] = [];
   let list: 'ul' | 'ol' | null = null;
@@ -148,7 +204,7 @@ export function renderKnowledgeContent(source: string): string {
 
   const closeParagraph = () => {
     if (paragraph.length) {
-      out.push(`<p>${paragraph.map(inline).join('<br>')}</p>`);
+      out.push(`<p>${paragraph.map((line) => inline(line, options)).join('<br>')}</p>`);
       paragraph = [];
     }
   };
@@ -205,7 +261,7 @@ export function renderKnowledgeContent(source: string): string {
       }
       index--; // the for loop moves on to the line after the table
 
-      out.push(renderTable(header, alignments, rows));
+      out.push(renderTable(header, alignments, rows, options));
       continue;
     }
 
@@ -229,7 +285,7 @@ export function renderKnowledgeContent(source: string): string {
       closeParagraph();
       closeList();
       const level = heading[1].length + 1; // # -> h2 (the page title is h1)
-      out.push(`<h${level}>${inline(heading[2])}</h${level}>`);
+      out.push(`<h${level}>${inline(heading[2], options)}</h${level}>`);
       continue;
     }
 
@@ -243,7 +299,7 @@ export function renderKnowledgeContent(source: string): string {
         out.push(`<${kind}>`);
         list = kind;
       }
-      out.push(`<li>${inline((bullet ?? numbered)![1])}</li>`);
+      out.push(`<li>${inline((bullet ?? numbered)![1], options)}</li>`);
       continue;
     }
 
@@ -251,7 +307,7 @@ export function renderKnowledgeContent(source: string): string {
     if (quote) {
       closeParagraph();
       closeList();
-      out.push(`<blockquote>${inline(quote[1])}</blockquote>`);
+      out.push(`<blockquote>${inline(quote[1], options)}</blockquote>`);
       continue;
     }
 

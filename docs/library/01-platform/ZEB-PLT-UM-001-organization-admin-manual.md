@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.30
+version: 1.31
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -516,7 +516,8 @@ longer shown as overdue. To delete a group, withdraw its members first.
 
 1. The **gear** on the Knowledge Center card → **New article**.
 2. Fill in the title, summary, type, category and tags, and write the article
-   (the preview shows the result).
+   (the preview shows the result). A page address, such as
+   zebron.org/pricing or https://…, becomes a link that opens in a new tab.
 3. **Save draft** or **Publish**. **Archive** hides it later.
 
 Published articles also feed the **Ask for help** assistant.
@@ -682,3 +683,4 @@ reason on that page; contact Zebron.
 | 1.28 | 2026-12-25 | Zebron platform team (written with Claude) | §4: choosing a package or Assets & Inventory in the application form. Owner approval needed |
 | 1.29 | 2026-12-25 | Zebron platform team (written with Claude) | §6: compact Staff & Access Management section, one Close button on the invitation form, counts that filter the members. Owner approval needed |
 | 1.30 | 2026-12-25 | Zebron platform team (written with Claude) | §14: exporting and deleting the inventory data. Owner approval needed |
+| 1.31 | 2026-12-26 | Zebron platform team (written with Claude) | §12: addresses in articles are links. Owner approval needed |

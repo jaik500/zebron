@@ -681,6 +681,7 @@ Zebron n’est pas le prestataire : contactez-le directement pour son service.
 
 ## 13. Obtenir de l’aide
 
+- **Articles d’aide** (Centre de connaissances) : les adresses de pages dans un article sont des liens. Elles s’ouvrent dans un nouvel onglet, et l’article reste ouvert.
 - **Demander de l’aide** (le robot, en bas à droite) répond à partir des articles d’aide
   de Zebron et de votre organisation, selon votre rôle, et cite ses sources. Les liens des réponses et des sources s’ouvrent : les pages
   de Zebron sur place, les autres sites dans un nouvel onglet. Pour masquer le bouton,
@@ -809,4 +810,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.72 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Ce que ZEB-PLT-RN-100 a publié n'est plus marqué « en cours d'essai ». Approbation du propriétaire nécessaire |
 | 1.72 | 2026-12-24 | Zebron owner | Approuvé 1.61 à 1.72 ("Approve both") |
 | 1.73 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | §12 : chaque notification indique son application ; emplois, demandes d’assistance et rendez-vous sont dans la liste. Approbation du propriétaire nécessaire |
-| 1.74 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §4 : la recherche de la page des applications et la carte Tarifs Zebron. Approbation du propriétaire nécessaire |
+| 1.74 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §4 : la recherche de la page des applications et la carte Tarifs Zebron. §13 : les adresses dans les articles sont des liens. Approbation du propriétaire nécessaire |

@@ -294,7 +294,7 @@ export class PublicKnowledgeArticleComponent {
   protected readonly article = signal<KnowledgeArticle | null>(null);
   protected readonly loading = signal(true);
 
-  protected readonly html = computed(() => renderKnowledgeContent(this.article()?.content ?? ''));
+  protected readonly html = computed(() => renderKnowledgeContent(this.article()?.content ?? '', { linkAddresses: true }));
   protected readonly typeLabel = computed(() => {
     const type = this.article()?.contentType;
     return type ? PUBLIC_KNOWLEDGE_TYPE_LABELS[type] ?? type : '';

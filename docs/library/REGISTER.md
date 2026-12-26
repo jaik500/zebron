@@ -31,7 +31,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-ARC-006 | Shared reviews and feedback (design) | 0.2 | Draft (decisions accepted 23 December 2026; phase 1 built) | Internal | en | — | `01-platform/ZEB-PLT-ARC-006-shared-reviews-and-feedback.md` |
 | ZEB-PLT-ARC-007 | Zebron Library, offline books and connected drives (plan) | 0.2 | Draft (decisions accepted 24 December 2026; not built) | Internal | en | — | `01-platform/ZEB-PLT-ARC-007-library-and-drives.md` |
 | ZEB-PLT-SOP-001 | Software Release and Deployment SOP | 1.2 | Approved | Internal | en | 2027-06-05 | `01-platform/ZEB-PLT-SOP-001-release-and-deployment.md` |
-| ZEB-PLT-UM-001 | Organization owner and administrator manual | 1.30 | Approved (1.26 to 1.30 awaiting approval) | Public | en, fr | 2027-06-06 | `01-platform/ZEB-PLT-UM-001-organization-admin-manual.md`, `.fr.md` |
+| ZEB-PLT-UM-001 | Organization owner and administrator manual | 1.31 | Approved (1.26 to 1.31 awaiting approval) | Public | en, fr | 2027-06-06 | `01-platform/ZEB-PLT-UM-001-organization-admin-manual.md`, `.fr.md` |
 | ZEB-PLT-UM-002 | Platform administrator manual | 1.39 | Approved (1.16 to 1.39 awaiting approval) | Internal | en | 2027-06-06 | `01-platform/ZEB-PLT-UM-002-platform-admin-manual.md` |
 | ZEB-PLT-UM-003 | Member guide | 1.74 | Approved (1.73 and 1.74 awaiting approval) | Public | en, fr | 2027-06-06 | `01-platform/ZEB-PLT-UM-003-member-guide.md`, `.fr.md` |
 | ZEB-PLT-TM-001 | Training: Configure your organization from start to finish | 0.5 | Draft (awaiting owner approval) | Public | en, fr | 2027-06-23 | `01-platform/ZEB-PLT-TM-001-configure-your-organization.md`, `.fr.md` |
@@ -170,7 +170,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-119 | 2026-12-25: export and delete an organization's inventory | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-119-2026-12-25.md` |
 | ZEB-PLT-RN-120 | 2026-12-26: the till on small screens | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-120-2026-12-26.md` |
 | ZEB-PLT-RN-121 | 2026-12-26: the till's product form | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-121-2026-12-26.md` |
-| ZEB-PLT-RN-122 | 2026-12-26: prices on All apps, compact headers | see notes | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-122-2026-12-26.md` |
+| ZEB-PLT-RN-122 | 2026-12-26: prices on All apps, compact headers, links in articles | see notes | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-122-2026-12-26.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).

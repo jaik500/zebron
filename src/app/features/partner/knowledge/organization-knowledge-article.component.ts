@@ -288,7 +288,7 @@ export class OrganizationKnowledgeArticleComponent implements OnInit {
   protected readonly canNativeShare = typeof navigator !== 'undefined' && typeof navigator.share === 'function';
   protected readonly loading = signal(true);
 
-  protected readonly html = computed(() => renderKnowledgeContent(this.article()?.content ?? ''));
+  protected readonly html = computed(() => renderKnowledgeContent(this.article()?.content ?? '', { linkAddresses: true }));
   protected readonly typeLabel = computed(() => {
     const type = this.article()?.contentType;
     return type ? KNOWLEDGE_TYPE_LABELS[type] ?? type : '';
