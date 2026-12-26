@@ -7,7 +7,7 @@ version: 1.32
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-24
+approved_on: 2026-12-26
 created: 2026-12-05
 last_reviewed: 2026-12-25
 next_review: 2027-06-06
@@ -686,4 +686,5 @@ reason on that page; contact Zebron.
 | 1.29 | 2026-12-25 | Zebron platform team (written with Claude) | §6: compact Staff & Access Management section, one Close button on the invitation form, counts that filter the members. Owner approval needed |
 | 1.30 | 2026-12-25 | Zebron platform team (written with Claude) | §14: exporting and deleting the inventory data. Owner approval needed |
 | 1.31 | 2026-12-26 | Zebron platform team (written with Claude) | §12: addresses in articles are links. Owner approval needed |
+| 1.31 | 2026-12-26 | Zebron owner | Approved 1.26 to 1.31 ("Approve both") |
 | 1.32 | 2026-12-26 | Zebron platform team (written with Claude) | Prices page: the currency is chosen in the page's header, under ⋮ on phones. Owner approval needed |
