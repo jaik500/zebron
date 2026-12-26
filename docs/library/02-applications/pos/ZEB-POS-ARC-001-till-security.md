@@ -3,13 +3,13 @@ id: ZEB-POS-ARC-001
 title: "Securing the tills: approved devices and people (plan)"
 application: Zebron POS
 type: Architecture
-version: 0.3
+version: 0.4
 status: Draft
 owner: Zebron platform team
 approved_by:
 approved_on:
 created: 2026-12-25
-last_reviewed: 2026-12-25
+last_reviewed: 2026-12-26
 next_review:
 classification: Internal
 language: en
@@ -17,7 +17,7 @@ language: en
 
 # Securing the tills: approved devices and people (plan)
 
-**Status:** the owner accepted the six decisions in §8 on 25 December 2026. Phase 1 is built after the release of product pictures and names, and before the pilot shops. Nothing in it is built, except what §2 says works today.
+**Status:** the owner accepted decisions 1 to 6 in §8 on 25 December 2026, and the limits of the screen lock (6 and 7) on 26 December 2026. Phase 1 is built after the release of product pictures and names, and before the pilot shops. Nothing in it is built, except what §2 says works today.
 
 ## 1. The goal
 
@@ -89,7 +89,8 @@ Each phase is tested on staging, documented with pictures in English and French,
 
 - **Open the till**: the cashier counts the float. **Close my shift**: the cashier counts the drawer without seeing the expected amount first.
 - One drawer has one open shift. The day's report shows each shift and its difference.
-- The screen locks after a few minutes without use. The sale in progress is kept.
+- The screen locks after 5 minutes without use. The sale in progress is kept, and nobody is signed out.
+- Each shop can change the time, **from 1 to 30 minutes**; it cannot switch the lock off. **Only an owner or an administrator** changes it, the server checks the role and the limits, and the change is written in the history.
 - The same cashier unlocks with a PIN, also offline. **Changing to another cashier needs internet**, because it is a new sign-in. If pilot shops need it offline, it is studied separately.
 - Five wrong PINs ask for the full password.
 
@@ -146,7 +147,8 @@ New shops start with the check on. An old version of the till does not send `dev
 | 3 | Keep late sales from a replaced device, marked for review? | Yes |
 | 4 | A new receipt series after a replacement (`C1B`)? | Yes, if the accountant agrees (§9) |
 | 5 | Warn when a till has been offline for how long? | 3 days, without stopping it |
-| 6 | Lock the screen after how long? | 5 minutes, which each shop can change |
+| 6 | Lock the screen after how long? | 5 minutes, which each shop can change from 1 to 30 minutes (limits accepted 26 December 2026) |
+| 7 | Who may change that time? | Owners and administrators only (accepted 26 December 2026) |
 
 **Added by the owner on 25 December 2026:** a **Can use the till** switch for each person with the Staff role, in phase 1, because staff such as customer service agents must not sell.
 
@@ -163,3 +165,4 @@ New shops start with the check on. An old version of the till does not send `dev
 | 0.1 | 2026-12-25 | Zebron platform team (written with Claude) | First draft for the owner's decision |
 | 0.2 | 2026-12-25 | Zebron platform team (written with Claude) | The owner accepted the six decisions in §8 |
 | 0.3 | 2026-12-25 | Zebron platform team (written with Claude) | Phase 1 also brings the "Can use the till" switch for each person, asked for by the owner |
+| 0.4 | 2026-12-26 | Zebron platform team (written with Claude) | The screen lock: from 1 to 30 minutes, changed only by an owner or an administrator |
