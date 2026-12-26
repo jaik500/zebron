@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.38
+version: 1.39
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -138,6 +138,9 @@ every price; enter nothing else on zebron.org.
    basics** lists what every package contains, shown once under the packages, and the
    **Tax note** of each country is shown beside its amounts.
 2. The arrows change the order, the eye hides a price, the bin deletes it.
+   A hidden price keeps its amounts and shows the note **Not visible to the public, not offered yet.**
+   Visitors stop seeing it after the next **Publish**. To offer it again, press the
+   eye, then **Publish**.
 3. **Save draft**, then **Preview** in both languages and both currencies.
 4. Correct the list **To do before publishing**, then **Publish**. Visitors see
    the prices, and the links to them, within about 2 minutes.
@@ -779,3 +782,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.36 | 2026-12-24 | Zebron platform team (written with Claude) | §4: Prices, the page where prices are entered and published. Owner approval needed |
 | 1.37 | 2026-12-24 | Zebron platform team (written with Claude) | §4: The Zebron basics, and packages with one application. Owner approval needed |
 | 1.38 | 2026-12-25 | Zebron platform team (written with Claude) | §3: the package an applicant wants, on the application. Owner approval needed |
+| 1.39 | 2026-12-25 | Zebron platform team (written with Claude) | §4: the note on hidden prices. Owner approval needed |
