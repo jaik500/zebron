@@ -3,7 +3,7 @@ id: ZEB-POS-UM-001
 title: "Zebron POS : Manuel du caissier et du gérant"
 application: Zebron POS
 type: User manual
-version: 1.5
+version: 1.6
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -78,9 +78,15 @@ Gérants, en plus :
    (**⋮**) et choisissez **Installer**. Zebron POS s'ouvre alors comme une
    application, en plein écran, et fonctionne hors ligne.
 
+![La page de connexion](/images/guide/pos/sign-in.fr.png)
+
+![Choisir l’organisation et le magasin](/images/guide/pos/choose-store.fr.png)
+
 **Vous devez voir :** la caisse, avec le champ de scan prêt. La barre du haut
 montre le magasin, la page, la connexion, la langue, le nom de la caisse,
-votre nom, **Se déconnecter** et **⋮**.
+votre nom, **Se déconnecter** et **⋮**. Sur un téléphone, **Se déconnecter** est
+dans le menu **⋮**. Le magasin, le nom de la caisse et votre nom ne s'affichent que
+sur un écran large, comme un ordinateur ; le reçu porte toujours le nom du caissier.
 
 La caisse se souvient de son magasin : la personne suivante n'a qu'à se
 connecter.
@@ -107,7 +113,8 @@ connecter.
 - Un gérant invite chaque caissier dans Zebron, sur la page d'administration de
   l'organisation, avec le rôle **Personnel**. Le caissier choisit lui-même son
   mot de passe.
-- **À la fin du service**, cliquez sur **Se déconnecter** ; la personne suivante
+- **À la fin du service**, cliquez sur **Se déconnecter** (sur un téléphone :
+  **⋮**, puis **Se déconnecter**) ; la personne suivante
   se connecte. **Si internet est coupé, ne vous déconnectez pas :** personne ne
   pourrait se reconnecter avant son retour.
 - Sur une caisse utilisée par plusieurs personnes, ne laissez pas Chrome
@@ -135,6 +142,12 @@ Cliquez sur **⋮** tout à droite de la barre du haut. Les caissiers voient
 **Caisse** et **Paramètres**. Les gérants voient aussi **Produits**,
 **Journal**, **Mobile money** et **Clôturer la journée**.
 
+![La barre du haut et le menu d’un gérant](/images/guide/pos/menu.fr.png)
+
+Sur un téléphone, la dernière ligne de ce menu est **Se déconnecter**.
+
+![Le même menu sur un téléphone, avec Se déconnecter](/images/guide/pos/menu-phone.fr.png)
+
 Pour changer de langue, cliquez sur **EN** ou **FR** dans la barre du haut.
 Chaque caisse se souvient de sa langue.
 
@@ -151,11 +164,16 @@ Chaque caisse se souvient de sa langue.
    cliquez sur **Ajouter**.
 4. Pour changer une ligne : **−** et **+** changent la quantité ; touchez la
    quantité pour en taper une autre ; **×** supprime la ligne.
-5. Vérifiez le **Total**. En dessous, vous voyez les articles exonérés, les
+5. Vérifiez le **Total**. Au-dessus, vous voyez les articles exonérés, les
    articles taxables et la TVA incluse.
 
-**Vous devez voir :** chaque ligne avec sa quantité, son prix et une lettre de
-taxe : **T** (TVA incluse) ou **E** (produit de première nécessité exonéré).
+![Une vente de quatre produits, sur un téléphone](/images/guide/pos/sale.fr.png)
+
+![Un produit vendu au kg demande son poids](/images/guide/pos/weight.fr.png)
+
+**Vous devez voir :** chaque ligne avec sa quantité, son total et une lettre de
+taxe : **T** (TVA incluse) ou **E** (produit de première nécessité exonéré). Un écran
+large montre aussi le prix unitaire.
 
 > **En cas de problème :** « Code-barres inconnu : … » avec un bip veut dire
 > que le produit n'est pas dans les produits du magasin. Cherchez-le par son
@@ -170,11 +188,15 @@ gérant.
 Cliquez sur **Espèces**, **MTN MoMo**, **Orange Money** ou
 **Paiement partagé**.
 
+![Le total et les boutons de paiement](/images/guide/pos/pay-buttons.fr.png)
+
 **Espèces**
 
 1. Tapez le **Montant reçu**, ou touchez un bouton de billet.
 2. La **Monnaie à rendre** s'affiche.
 3. Cliquez sur **Terminer la vente**, puis rendez la monnaie.
+
+![6 550 F à payer, 10 000 F reçus : 3 450 F à rendre](/images/guide/pos/cash.fr.png)
 
 **MTN MoMo ou Orange Money**
 
@@ -182,12 +204,16 @@ Cliquez sur **Espèces**, **MTN MoMo**, **Orange Money** ou
 2. Tapez la **Référence de la transaction (du SMS)** que le client reçoit.
 3. Cliquez sur **Terminer la vente**.
 
+![Un paiement mobile money, avec la référence du SMS](/images/guide/pos/mobile-money.fr.png)
+
 **Paiement partagé** (une partie en espèces, une partie en mobile money)
 
 1. Choisissez le premier moyen, tapez son **Montant** (et la référence pour le
    mobile money), puis cliquez sur **Ajouter le paiement**.
-2. Recommencez jusqu'à ce que **Reste à payer** soit 0, puis cliquez sur
-   **Terminer la vente**.
+2. Recommencez jusqu'à ce qu'il ne reste rien à payer. La vente se termine
+   alors toute seule.
+
+![3 000 F déjà payés en espèces, le reste avec Orange Money](/images/guide/pos/split.fr.png)
 
 **Vous devez voir :** « Vente terminée. Monnaie : … » (ou « Vente terminée. »).
 Le reçu s'imprime et, pour les espèces, le tiroir s'ouvre.
@@ -207,8 +233,10 @@ Le reçu s'imprime et, pour les espèces, le tiroir s'ouvre.
 ## 8. Les reçus
 
 Chaque reçu a un numéro comme **DLA001-C1-000042** : le code du magasin, le
-nom de la caisse et le compteur propre à la caisse. Il porte aussi un
-code-barres de ce numéro.
+nom de la caisse et le compteur propre à la caisse. Les reçus
+imprimés sur l'imprimante Epson portent aussi un code-barres de ce numéro.
+
+![Un reçu, avec son numéro, le nom du caissier, le total et la monnaie](/images/guide/pos/receipt.fr.png)
 
 - **Réimprimer le dernier reçu** imprime à nouveau la dernière vente. Les
   réimpressions sont notées dans le journal.
@@ -242,6 +270,8 @@ Cliquez sur le compteur dans la barre du haut pour ouvrir
 - **Exporter** enregistre un fichier des ventes non envoyées. Gardez-le en
   dernier recours.
 
+![Deux ventes faites sans internet, en attente d’envoi](/images/guide/pos/unsent-sales.fr.png)
+
 > **En cas de problème :** une vente en rouge, « Refusée par le serveur : … ».
 > Demandez au gérant de se connecter sur cette caisse et de cliquer sur
 > **Vérifier et envoyer**. Si cela échoue encore, cliquez sur **Exporter**,
@@ -263,6 +293,8 @@ Cliquez sur le compteur dans la barre du haut pour ouvrir
    **Taux de TVA (%)**, le **Pied de reçu** et la **Langue du reçu**.
 2. Cliquez sur **Enregistrer**.
 
+![Les premières informations du magasin. Le pied de reçu, le taux de TVA et la langue du reçu sont plus bas](/images/guide/pos/store-settings.fr.png)
+
 **Chaque caisse** : sur la caisse elle-même, **⋮ → Paramètres → Cette caisse**
 
 1. Donnez-lui son propre **Nom de la caisse**, par exemple `C1`, `C2`. Ce nom
@@ -282,10 +314,12 @@ Ouvrez **⋮ → Produits**.
    **Prix (FCFA, TVA incl.)**.
 3. Choisissez **TVA …% (taxable)** ou **Exonéré (première nécessité)**.
 4. Choisissez **Vendu à** : **l'unité** ou **au kg**.
-5. Remplissez le **Stock** et **Stock bas à**. Cochez
+5. Remplissez **Stock actuel** et **Stock bas à**. Cochez
    **Afficher sur les touches rapides** pour les produits vendus sans
    code-barres, comme le pain.
 6. Cliquez sur **Enregistrer**.
+
+![Le haut du formulaire d’un nouveau produit](/images/guide/pos/new-product.fr.png)
 
 **Beaucoup de produits** : cliquez sur **Importer un CSV** et choisissez un
 fichier avec les colonnes
@@ -305,6 +339,8 @@ organisation utilise Équipements et inventaire, le nom, le code-barres et
 l'unité d'un produit lié se modifient là-bas (**Équipements et inventaire →
 Stock**) ; le prix reste ici.
 
+![Ajuster le stock : 20 sacs de riz reçus](/images/guide/pos/adjust-stock.fr.png)
+
 > **En cas de problème :** « Un autre produit utilise déjà ce code-barres. »
 > Cherchez le produit existant et modifiez-le.
 
@@ -315,13 +351,20 @@ paiement avec votre relevé MTN MoMo ou Orange Money. Marquez chacun
 **Vérifié** ou **Contesté**. Suivez tout paiement contesté avec le caissier et
 l'opérateur.
 
+![Deux paiements mobile money encore à vérifier](/images/guide/pos/mobile-money-check.fr.png)
+
 ## 13. Le journal (gérants)
 
 **⋮ → Journal** montre les ventes et les événements de caisse de la journée :
-**Ventes**, **Ventes annulées**, **Retiré des ventes** et **Réimpressions**,
+**Ventes**, **Remboursements**, **Ventes annulées**, **Retiré des ventes** et
+**Réimpressions**,
 **Par caissier** et minute par minute. Filtrez par caisse ou par caissier, ou
 cochez **Seulement annulations, retraits et réimpressions**. Les ventes faites
 hors ligne apparaissent une fois envoyées par la caisse.
+
+![Le journal : les choix et les chiffres de la journée](/images/guide/pos/journal-day.fr.png)
+
+![La journée minute par minute : une ligne retirée, puis les ventes](/images/guide/pos/journal-list.fr.png)
 
 **Rembourser de la marchandise** (demande une
 connexion)
@@ -333,6 +376,8 @@ connexion)
    Money** avec la référence de la transaction. Zebron n'envoie pas l'argent.
 4. Écrivez pourquoi la marchandise est rapportée et cliquez sur
    **Rembourser**. Un reçu s'imprime.
+
+![Un des deux produits est rapporté et remboursé en espèces](/images/guide/pos/refund.fr.png)
 
 La vente elle-même ne change pas, et la même marchandise ne peut pas être
 remboursée deux fois. Les remboursements en espèces baissent les espèces
@@ -356,6 +401,10 @@ Clôturez **chaque caisse**, sur cette caisse, en fin de journée.
 6. Le **rapport Z** s'imprime. Signez-le et gardez-le.
    **Imprimer le rapport Z** le réimprime plus tard.
 
+![Les chiffres de la journée, pour cette caisse](/images/guide/pos/close-figures.fr.png)
+
+![Compter les espèces : il manque 500 F, avec une note](/images/guide/pos/close-count.fr.png)
+
 > **Une clôture ne peut jamais être modifiée ni supprimée.** Comptez d'abord
 > avec soin.
 
@@ -374,6 +423,8 @@ Pour clôturer un jour oublié, choisissez cette date dans **Jour**.
 4. Dans Chrome, ouvrez une fois `https://<adresse IP de l'imprimante>` et
    acceptez le certificat de l'imprimante.
 5. Cliquez sur **Imprimer un reçu de test**.
+
+![Les réglages de cette caisse, avec l’imprimante de reçus](/images/guide/pos/printer.fr.png)
 
 **Vous devez voir :** « Reçu de test imprimé. »
 
@@ -424,3 +475,4 @@ mélangeraient.
 | 1.4 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §4 : ce que chacun voit quand l'organisation a limité la caisse à certains rôles (en cours d'essai). Approbation du propriétaire nécessaire |
 | 1.5 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Ce que ZEB-PLT-RN-100 a publié n'est plus marqué « en cours d'essai ». Approbation du propriétaire nécessaire |
 | 1.5 | 2026-12-24 | Zebron owner | Approuvé 1.1 à 1.5 ("Approve both") |
+| 1.6 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Images des étapes principales. Corrigé : un paiement partagé se termine tout seul quand il ne reste rien à payer ; les montants exonérés et taxables sont au-dessus du total ; seuls les reçus Epson ont un code-barres ; le champ s'appelle **Stock actuel** ; le journal montre aussi les remboursements ; sur un téléphone, **Se déconnecter** est dans le menu ⋮. Approbation du propriétaire nécessaire |

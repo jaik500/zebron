@@ -3,13 +3,13 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.37
+version: 1.38
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-22
 created: 2026-12-05
-last_reviewed: 2026-12-24
+last_reviewed: 2026-12-25
 next_review: 2027-06-06
 classification: Internal
 language: en
@@ -53,7 +53,10 @@ change is recorded in the audit trail.
 2. **Admin → Support**: work **Needs a reply** and **Unassigned** first;
    urgent tickets sort to the top (§6).
 3. **Admin → Partner Requests** and new **Organization Applications**
-   (ZEB-OPS-SOP-001).
+   (ZEB-OPS-SOP-001). A yellow box, **Wanted: agree this with the applicant**,
+   shows the package, Zebron POS or Assets & Inventory they want. Approving does
+   not switch these on: the owner requests them in Contract & Billing once the
+   details are agreed.
 4. **Contact Mailbox** (§7).
 5. **Reviews** held, reported or waiting for the home page (§10), community reports (§11),
    resource problem reports (§12), reported services (§11).
@@ -775,3 +778,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.35 | 2026-12-23 | Zebron platform team (written with Claude) | §9: the employer of a job is reused by name. §14: backups of the shop and equipment database. Owner approval needed |
 | 1.36 | 2026-12-24 | Zebron platform team (written with Claude) | §4: Prices, the page where prices are entered and published. Owner approval needed |
 | 1.37 | 2026-12-24 | Zebron platform team (written with Claude) | §4: The Zebron basics, and packages with one application. Owner approval needed |
+| 1.38 | 2026-12-25 | Zebron platform team (written with Claude) | §3: the package an applicant wants, on the application. Owner approval needed |

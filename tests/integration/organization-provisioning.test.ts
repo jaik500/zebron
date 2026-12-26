@@ -435,6 +435,22 @@ describe('provisionOrganization', () => {
     },
   );
 
+  it(
+    'does not switch on the package or applications the applicant only wants',
+    async () => {
+      await seedOrganizationApplication();
+      await adminDb.doc(`organizationApplicationRequests/${REQUEST_ID}`).update({
+        wantedPackage: { id: 'shop', name: { en: 'Shop', fr: 'Boutique' }, applications: ['pos', 'assets-inventory'] },
+        wantedApplications: ['pos'],
+      });
+
+      await provisionOrganization.run(callableRequest(ADMIN_UID, { requestId: REQUEST_ID }));
+
+      const applications = await adminDb.collection(`organizations/${ORGANIZATION_ID}/applications`).get();
+      expect(applications.docs.map((entry) => entry.id)).toEqual(['core']);
+    },
+  );
+
   /*
    * ==========================================================================
    * FULL APPLICATION WORKFLOW

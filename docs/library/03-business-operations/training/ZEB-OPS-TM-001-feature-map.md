@@ -3,13 +3,13 @@ id: ZEB-OPS-TM-001
 title: "Zebron staff training: Feature map"
 application: Business operations
 type: Training workbook
-version: 1.15
+version: 1.16
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-23
 created: 2026-12-23
-last_reviewed: 2026-12-24
+last_reviewed: 2026-12-25
 next_review: 2027-06-23
 classification: Internal
 language: en
@@ -93,7 +93,7 @@ map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026
 
 | Feature | What it is | Who | Where | Status | Module | Read more |
 | --- | --- | --- | --- | --- | --- | --- |
-| Application and onboarding | An organization joins Zebron | Applicant, then owner | /organizations/apply | ✔ | 11 | [SOP-001](../ZEB-OPS-SOP-001-organization-onboarding.md) |
+| Application and onboarding | An organization joins Zebron and says which package or applications it wants | Applicant, then owner | /organizations/apply | ✔ | 11 | [SOP-001](../ZEB-OPS-SOP-001-organization-onboarding.md) |
 | Partner Portal, Administration | Dashboard, people, roles, branding | Members; managers and above | /partner | ✔ | 11 | UM-001 §5 to §7 |
 | Contract & Billing | Applications, requests, agreement | Managers and above | Administration | ✔ | 11 | UM-001 §8 |
 | Banners, dashboards, mailbox | Tools to run the organization | Managers and above | Dashboard cards | ✔ | 11 | UM-001 §9 to §11 |
@@ -174,3 +174,4 @@ For organizations:
 | 1.13 | 2026-12-23 | Zebron platform team (written with Claude) | Assets & Inventory phase 4 (ZEB-PLT-RN-102). Owner approval needed |
 | 1.14 | 2026-12-23 | Zebron platform team (written with Claude) | Assets & Inventory phase 5, help desk (ZEB-PLT-RN-103). Owner approval needed |
 | 1.15 | 2026-12-24 | Zebron platform team (written with Claude) | Prices page and Admin → Prices (ZEB-PLT-RN-111). Owner approval needed |
+| 1.16 | 2026-12-25 | Zebron platform team (written with Claude) | Application form: the package wanted (ZEB-PLT-RN-113). Owner approval needed |

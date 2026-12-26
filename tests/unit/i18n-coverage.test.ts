@@ -21,7 +21,8 @@ const MAX_HARD_CODED_OUTSIDE_ADMIN = 19;
 // 2359: +1 for Admin → Jobs → ⋮ Post to Facebook (22 December 2026).
 // 2381: +22 for Admin → Prices (24 December 2026), English like the other admin pages.
 // 2382: +1 for the Zebron basics in Admin → Prices (24 December 2026).
-const MAX_UNTRANSLATED_IN_ADMIN = 2382;
+// 2388: +6 for the package an applicant wants, in Admin → App requests (25 December 2026).
+const MAX_UNTRANSLATED_IN_ADMIN = 2388;
 
 const { rows } = scanApp(process.cwd()) as { rows: Row[] };
 const isAdmin = (row: Row) => row.area === 'Platform admin';

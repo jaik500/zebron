@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.18
+version: 1.19
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -612,6 +612,10 @@ account.
    on.
 4. As manager: products, mobile money check, journal, **Close the day**.
 
+![A sale on the till, on a phone](/images/guide/pos/sale.en.png)
+
+![Unsent sales: two sales made with the connection off](/images/guide/pos/unsent-sales.en.png)
+
 **Exercise (staging)**
 
 1. As the cashier of Douala Supermarket, make three sales: cash, Orange Money,
@@ -619,6 +623,8 @@ account.
 2. Go offline, sell one item, open **Unsent sales**, go back online.
 3. As manager, verify the mobile money payment and close the day with 500 FCFA
    missing and a note.
+
+![Closing with 500 FCFA missing and a note](/images/guide/pos/close-count.en.png)
 
 **Check**
 
@@ -639,7 +645,8 @@ account.
 
 *Demonstrate:* invite a person with the **Staff** role (**Administration → Staff &
 Access Management → Invite member**), accept as that person, sign in at the till and
-show the name in the top bar. Then **Sign out** and sign in as someone else.
+show the name in the top bar (computer; on a phone the name is on the receipt). Then
+**Sign out** (on a phone, in the **⋮** menu) and sign in as someone else.
 
 *Exercise (staging):* the shop's cashier left today. Sign them out of the till, then
 **Deactivate** them. Reactivate them afterwards.
@@ -656,6 +663,8 @@ real.
 *Demonstrate:* as manager, **⋮ → Journal → Refund…** on a cash sale: one piece,
 **Can be sold again**, a reason. Then **Products → Adjust stock**, reason
 **Found**. Then **Close the day**: the cash refund is in the expected cash.
+
+![The refund of one product](/images/guide/pos/refund.en.png)
 
 *Exercise:* sell two pieces, refund one as damaged, and try to refund two more.
 Note the error ID (ZINV-RFD-001).
@@ -1240,3 +1249,4 @@ scanning for equipment", "Giving equipment to people and getting it back".
 | 1.16 | 2026-12-24 | Zebron platform team (written with Claude) | Purchasing module: My approvals. Owner approval needed |
 | 1.17 | 2026-12-24 | Zebron platform team (written with Claude) | Module 15: prices, from decision to request. Owner approval needed |
 | 1.18 | 2026-12-24 | Zebron platform team (written with Claude) | Module 15: the Zebron basics. Owner approval needed |
+| 1.19 | 2026-12-24 | Zebron platform team (written with Claude) | Module 13: pictures of the till; on a phone, **Sign out** is in the ⋮ menu. Owner approval needed |

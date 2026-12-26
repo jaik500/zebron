@@ -3,13 +3,13 @@ id: ZEB-PLT-TM-001
 title: "Formation Zebron : Configurer votre organisation du début à la fin"
 application: Platform
 type: Training workbook
-version: 0.3
+version: 0.4
 status: Draft
 owner: Zebron platform team
 approved_by: —
 approved_on: —
 created: 2026-12-23
-last_reviewed: 2026-12-24
+last_reviewed: 2026-12-25
 next_review: 2027-06-23
 classification: Public
 language: fr
@@ -87,9 +87,15 @@ Si vous n’êtes pas le propriétaire, demandez-lui d’abord.
 | 1 | Futur propriétaire | zebron.org | **Se connecter avec le compte du futur propriétaire** | — | Votre photo ou vos initiales sont en haut |
 | 2 | Futur propriétaire | zebron.org/organizations/apply | **Informations sur l’organisation** : nom, type, numéro d’enregistrement, site, description | — | Aucun champ en rouge |
 | 3 | Futur propriétaire | La même | **Contact principal** : nom, e-mail, téléphone, **Pays**, **Type d’activité** (Cameroun : NIU et RCCM, facultatifs), ville | — | — |
-| 4 | Futur propriétaire | La même | **Applications Zebron** : Communauté, Apprentissage, Centre de connaissances, Messagerie | — | Une au moins est cochée |
+| 4 | Futur propriétaire | La même | **Formule**, si elle est affichée ; **Applications Zebron** : Communauté, Apprentissage, Centre de connaissances, Messagerie, Équipements et inventaire, Zebron POS (Cameroun) | — | Une formule ou au moins une application est cochée |
 | 5 | Futur propriétaire | La même | **Enregistrer le brouillon**, ou **Envoyer la demande** | Zebron la voit | **Envoyé** |
 | 6 | Zebron | — | La lit et l’approuve | Vous voyez **En cours d’examen**, puis **Intégration** | Votre organisation est dans le **Portail partenaire** |
+
+- Une formule, **Zebron POS** et **Équipements et inventaire** sont un souhait : Zebron
+  vous contacte pour convenir des détails, et vous demandez leurs applications après
+  l’approbation (partie 4).
+
+![La partie Formule du formulaire, avec la formule Boutique choisie](/images/guide/organizations/apply-package.fr.png)
 
 - Le pays fixe votre devise, votre fuseau horaire et votre langue par défaut.
   Choisissez-le avec soin.
@@ -98,7 +104,7 @@ Si vous n’êtes pas le propriétaire, demandez-lui d’abord.
 - **Annuler :** un brouillon se modifie. Après l’envoi, seul Zebron peut le changer.
 
 Messages : « Veuillez remplir tous les champs obligatoires avant l’envoi. » ·
-« Veuillez sélectionner au moins une application. »
+« Choisissez une formule ou au moins une application avant l’envoi. »
 
 ## Partie 2. Terminer l’intégration (15 minutes)
 
@@ -371,3 +377,4 @@ assistance**. Dites ce que vous faisiez, le message exact, et ajoutez une image.
 | 0.1 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Première version, essayée sur une organisation de test. Approbation du propriétaire nécessaire |
 | 0.2 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Parties 5 et 6 : les invitations envoyées peuvent être renvoyées et annulées ; la réservation commence avec le fuseau du pays. Approbation du propriétaire nécessaire |
 | 0.3 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Partie 4 : lien vers la page Tarifs. Approbation du propriétaire nécessaire |
+| 0.4 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | Partie 1 : choisir une formule dans le formulaire. Approbation du propriétaire nécessaire |

@@ -3,13 +3,13 @@ id: ZEB-OPS-TM-001
 title: "Formation des employés Zebron : Carte des fonctionnalités"
 application: Business operations
 type: Training workbook
-version: 1.15
+version: 1.16
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-23
 created: 2026-12-23
-last_reviewed: 2026-12-24
+last_reviewed: 2026-12-25
 next_review: 2027-06-23
 classification: Internal
 language: fr
@@ -95,7 +95,7 @@ le [registre](../../REGISTER.md). Cette carte correspond à la version
 
 | Fonctionnalité | Ce que c’est | Qui | Où | État | Module | En savoir plus |
 | --- | --- | --- | --- | --- | --- | --- |
-| Demande et intégration | Une organisation rejoint Zebron | Demandeur, puis propriétaire | /organizations/apply | ✔ | 11 | [SOP-001](../ZEB-OPS-SOP-001-organization-onboarding.md) |
+| Demande et intégration | Une organisation rejoint Zebron et indique la formule ou les applications voulues | Demandeur, puis propriétaire | /organizations/apply | ✔ | 11 | [SOP-001](../ZEB-OPS-SOP-001-organization-onboarding.md) |
 | Portail partenaire, Administration | Tableau de bord, personnes, rôles, apparence | Membres ; gestionnaires et au-dessus | /partner | ✔ | 11 | UM-001 §5 à §7 |
 | Contrat et facturation | Applications, demandes, contrat | Gestionnaires et au-dessus | Administration | ✔ | 11 | UM-001 §8 |
 | Bannières, tableaux de bord, messagerie | Outils pour faire vivre l’organisation | Gestionnaires et au-dessus | Cartes du tableau de bord | ✔ | 11 | UM-001 §9 à §11 |
@@ -177,3 +177,4 @@ les organisations :
 | 1.13 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Équipements et inventaire, phase 4 (ZEB-PLT-RN-102). Approbation du propriétaire nécessaire |
 | 1.14 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Équipements et inventaire, phase 5, service d’aide (ZEB-PLT-RN-103). Approbation du propriétaire nécessaire |
 | 1.15 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Page Tarifs et Admin → Prices (ZEB-PLT-RN-111). Approbation du propriétaire nécessaire |
+| 1.16 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | Formulaire de demande : la formule souhaitée (ZEB-PLT-RN-113). Approbation du propriétaire nécessaire |

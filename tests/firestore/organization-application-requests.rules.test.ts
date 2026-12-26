@@ -102,6 +102,18 @@ describe('Zebron Firestore Security Rules - Organization Application Requests', 
     );
   });
 
+  it('lets the applicant record a wanted package, remove it from the draft, and submit with a package only', async () => {
+    await seedUser('applicant');
+    const request = doc(testEnv.authenticatedContext('applicant').firestore(), 'organizationApplicationRequests/request-1');
+    const wantedPackage = { id: 'shop', name: { en: 'Shop', fr: 'Boutique' }, applications: ['pos', 'assets-inventory'] };
+
+    await assertSucceeds(setDoc(request, { ...requestData('applicant', 'draft'), wantedPackage, wantedApplications: ['pos'] }));
+    await assertSucceeds(updateDoc(request, { wantedPackage: null, wantedApplications: [] }));
+    await assertSucceeds(updateDoc(request, { status: 'submitted', requestedApplications: [], wantedPackage }));
+    // Submitted: only Zebron can change it.
+    await assertFails(updateDoc(request, { wantedPackage: null }));
+  });
+
   it('allows an authenticated user to submit their own request', async () => {
     await seedUser('applicant');
 

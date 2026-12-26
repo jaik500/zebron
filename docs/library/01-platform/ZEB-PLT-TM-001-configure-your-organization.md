@@ -3,13 +3,13 @@ id: ZEB-PLT-TM-001
 title: "Zebron training: Configure your organization from start to finish"
 application: Platform
 type: Training workbook
-version: 0.3
+version: 0.4
 status: Draft
 owner: Zebron platform team
 approved_by: —
 approved_on: —
 created: 2026-12-23
-last_reviewed: 2026-12-24
+last_reviewed: 2026-12-25
 next_review: 2027-06-23
 classification: Public
 language: en
@@ -86,17 +86,22 @@ If you are not the owner, ask the owner first.
 | 1 | Future owner | zebron.org | **Sign in with the future owner's account** | — | Your photo or initials are at the top |
 | 2 | Future owner | zebron.org/organizations/apply | Fill in **Organization Information**: name, type, registration number, website, description | — | No red field |
 | 3 | Future owner | The same | **Primary Contact**: name, email, phone, **Country**, **Type of business** (Cameroon: NIU and RCCM, optional), city | — | — |
-| 4 | Future owner | The same | **Zebron Applications**: Community, Learning, Knowledge Center, Mailbox | — | At least one is ticked |
+| 4 | Future owner | The same | **Package**, if shown; **Zebron Applications**: Community, Learning, Knowledge Center, Mailbox, Assets & Inventory, Zebron POS (Cameroon) | — | A package or at least one application is ticked |
 | 5 | Future owner | The same | **Save Draft**, or **Submit Application** | Zebron sees it | **Submitted** |
 | 6 | Zebron | — | Reads and approves it | You see **Under Review**, then **Onboarding** | Your organization is in the **Partner Portal** |
 
 - The country sets your currency, time zone and default language. Choose with care.
+- A package, **Zebron POS** and **Assets & Inventory** are a wish: Zebron contacts you
+  to agree the details, and you request their applications after approval (part 4).
+
+![The Package part of the form, with the Shop package chosen](/images/guide/organizations/apply-package.en.png)
+
 - Other applications, such as **Appointments**, are requested later (part 4).
 - **Check:** open **View application status**.
 - **Undo:** a draft can be changed. After you submit, only Zebron can change it.
 
-Messages: "Please complete all required fields before submitting." · "Please select
-at least one application."
+Messages: "Please complete all required fields before submitting." · "Choose a package
+or at least one application before submitting."
 
 ## Part 2. Finish the setup (15 minutes)
 
@@ -359,3 +364,4 @@ what you were doing, the exact message, and add a picture.
 | 0.1 | 2026-12-23 | Zebron platform team (written with Claude) | First draft, tried on a test organization. Owner approval needed |
 | 0.2 | 2026-12-23 | Zebron platform team (written with Claude) | Parts 5 and 6: sent invitations can be sent again and cancelled; booking starts with the country's time zone. Owner approval needed |
 | 0.3 | 2026-12-24 | Zebron platform team (written with Claude) | Part 4: link to the Prices page. Owner approval needed |
+| 0.4 | 2026-12-25 | Zebron platform team (written with Claude) | Part 1: choosing a package in the application form. Owner approval needed |

@@ -3,7 +3,7 @@ id: ZEB-POS-UM-001
 title: "Zebron POS: Cashier and manager manual"
 application: Zebron POS
 type: User manual
-version: 1.5
+version: 1.6
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -75,9 +75,15 @@ Managers, also:
    **Install**. Zebron POS then opens like an app, full screen, and works
    offline.
 
+![The sign-in page](/images/guide/pos/sign-in.en.png)
+
+![Choosing the organization and the store](/images/guide/pos/choose-store.en.png)
+
 **You should see:** the till, with the scan field ready. The top bar shows the
 store, the page, the connection, the language, the till name, your name,
-**Sign out** and **⋮**.
+**Sign out** and **⋮**. On a phone, **Sign out** is in the **⋮** menu. The store,
+the till name and your name show only on a wide screen, such as a computer; the
+receipt always shows the cashier's name.
 
 The till remembers its store: the next person only signs in.
 
@@ -101,7 +107,8 @@ The till remembers its store: the next person only signs in.
 - A manager invites each cashier in Zebron (**Administration → Staff & Access
   Management → Invite member**) with the **Staff** role. The cashier chooses
   their own password.
-- **At the end of a shift**, click **Sign out**; the next person signs in.
+- **At the end of a shift**, click **Sign out** (on a phone: **⋮**, then
+  **Sign out**); the next person signs in.
   **If the internet is down, do not sign out:** nobody could sign in again until
   it is back.
 - On a till that several people use, do not let Chrome save passwords.
@@ -128,6 +135,12 @@ Click **⋮** at the far right of the top bar. Cashiers see **Till** and
 **Settings**. Managers also see **Products**, **Journal**, **Mobile money** and
 **Close the day**.
 
+![The top bar and the menu of a manager](/images/guide/pos/menu.en.png)
+
+On a phone, the last line of this menu is **Sign out**.
+
+![The same menu on a phone, with Sign out](/images/guide/pos/menu-phone.en.png)
+
 To switch language, click **EN** or **FR** in the top bar. Each till
 remembers its language.
 
@@ -143,11 +156,16 @@ remembers its language.
    **Add**.
 4. To change a line: **−** and **+** change the quantity; tap the quantity to
    type a new one; **×** removes the line.
-5. Check the **Total**. Under it you see the exempt items, the taxable items
+5. Check the **Total**. Above it you see the exempt items, the taxable items
    and the VAT included.
 
-**You should see:** each line with its quantity, price and a tax letter:
-**T** (VAT included) or **E** (exempt basic foodstuff).
+![A sale with four products, on a phone](/images/guide/pos/sale.en.png)
+
+![A product sold by the kg asks for its weight](/images/guide/pos/weight.en.png)
+
+**You should see:** each line with its quantity, its total and a tax letter:
+**T** (VAT included) or **E** (exempt basic foodstuff). A wide screen also shows
+the price of one.
 
 > **If something goes wrong:** "Unknown barcode: …" with a beep means the
 > product is not in the store's products. Search it by name, or ask a manager
@@ -160,11 +178,15 @@ lines are recorded in the manager's **Journal**.
 
 Click **Cash**, **MTN MoMo**, **Orange Money** or **Split payment**.
 
+![The total and the payment buttons](/images/guide/pos/pay-buttons.en.png)
+
 **Cash**
 
 1. Type the **Amount received**, or tap a bill button.
 2. The **Change due** is shown.
 3. Click **Complete sale**, then give the change.
+
+![6 550 F to pay, 10 000 F received: 3 450 F to give back](/images/guide/pos/cash.en.png)
 
 **MTN MoMo or Orange Money**
 
@@ -172,11 +194,15 @@ Click **Cash**, **MTN MoMo**, **Orange Money** or **Split payment**.
 2. Type the **Transaction reference (from the SMS)** the customer receives.
 3. Click **Complete sale**.
 
+![A mobile money payment, with the reference from the SMS](/images/guide/pos/mobile-money.en.png)
+
 **Split payment** (part cash, part mobile money)
 
 1. Choose the first method, type its **Amount** (and reference for mobile
    money), then click **Add payment**.
-2. Repeat until **Remaining** is 0, then click **Complete sale**.
+2. Repeat until nothing remains to be paid. The sale then completes by itself.
+
+![3 000 F already paid in cash, the rest with Orange Money](/images/guide/pos/split.en.png)
 
 **You should see:** "Sale completed. Change: …" (or "Sale completed."). The
 receipt prints, and for cash the drawer opens.
@@ -195,7 +221,10 @@ receipt prints, and for cash the drawer opens.
 ## 8. Receipts
 
 Each receipt has a number such as **DLA001-C1-000042**: the store code, the
-till name and the till's own count. It also has a barcode of that number.
+till name and the till's own count. Receipts printed on the Epson
+printer also have a barcode of that number.
+
+![A receipt, with its number, the name of the cashier, the total and the change](/images/guide/pos/receipt.en.png)
 
 - **Reprint last receipt** prints the last sale again. Reprints are recorded
   in the journal.
@@ -224,6 +253,8 @@ Click the count in the top bar to open **Unsent sales**:
 - **Check and send now** sends again any sale the server does not have.
 - **Export** saves a file of the unsent sales. Keep it as a last resort.
 
+![Two sales made without internet, waiting to be sent](/images/guide/pos/unsent-sales.en.png)
+
 > **If something goes wrong:** a sale shown in red, "Refused by the server:
 > …". Ask the manager to sign in on this till and click **Check and send now**.
 > If it still fails, click **Export**, keep the file and contact Zebron
@@ -243,6 +274,8 @@ Click the count in the top bar to open **Unsent sales**:
    **RCCM**, **VAT rate (%)**, **Receipt footer** and **Receipt language**.
 2. Click **Save**.
 
+![The first store details. The receipt footer, VAT rate and receipt language are further down](/images/guide/pos/store-settings.en.png)
+
 **Each till**: on the till itself, **⋮ → Settings → This till**
 
 1. Give it its own **Register name**, for example `C1`, `C2`. The name is part
@@ -261,9 +294,11 @@ Open **⋮ → Products**.
    **Price (FCFA, VAT incl.)**.
 3. Choose **VAT …% (taxable)** or **Exempt (basic foodstuff)**.
 4. Choose **Sold by**: **the unit** or **the kg**.
-5. Fill in the **Stock** and **Low stock at**. Tick **Show on quick keys** for
+5. Fill in **Stock now** and **Low stock at**. Tick **Show on quick keys** for
    products sold without a barcode, such as bread.
 6. Click **Save**.
+
+![The top of the form for a new product](/images/guide/pos/new-product.en.png)
 
 **Many products**: click **Import CSV** and choose a file with the columns
 `barcode,plu,name,price,taxable,unit,stock,lowStock,quickKey`. Use commas or
@@ -280,6 +315,8 @@ Every correction is recorded with your name. If your organization uses Assets
 and inventory, the name, barcode and unit of a linked product are changed there
 (**Assets and inventory → Stock**); the price stays here.
 
+![Adjusting the stock: 20 bags of rice received](/images/guide/pos/adjust-stock.en.png)
+
 > **If something goes wrong:** "Another product already uses this barcode."
 > Search the existing product and edit it instead.
 
@@ -289,13 +326,19 @@ Open **⋮ → Mobile money**, choose the **Day**, and compare each payment with
 your MTN MoMo or Orange Money statement. Mark each one **Verified** or
 **Disputed**. Follow up any disputed payment with the cashier and the operator.
 
+![Two mobile money payments still to check](/images/guide/pos/mobile-money-check.en.png)
+
 ## 13. The journal (managers)
 
 **⋮ → Journal** shows the day's sales and till events: **Sales**,
-**Cancelled sales**, **Removed from sales** and **Reprints**, **By cashier**
-and minute by minute. Filter by till or cashier, or tick
+**Refunds**, **Cancelled sales**, **Removed from sales** and **Reprints**,
+**By cashier** and minute by minute. Filter by till or cashier, or tick
 **Only cancels, removals and reprints**. Sales made offline appear once the
 till has sent them.
+
+![The journal: the choices and the figures of the day](/images/guide/pos/journal-day.en.png)
+
+![The day by the minute: a removed line, then the sales](/images/guide/pos/journal-list.en.png)
 
 **Refunding goods** (needs a
 connection)
@@ -306,6 +349,8 @@ connection)
 3. Choose how you give the money back: **Cash**, **MTN MoMo** or **Orange
    Money** with the transaction reference. Zebron does not send the money.
 4. Write why the goods come back and click **Refund**. A receipt prints.
+
+![One of two products comes back, refunded in cash](/images/guide/pos/refund.en.png)
 
 The sale itself does not change, and the same goods cannot be refunded twice.
 Cash refunds lower the cash expected at the close and are on the Z report.
@@ -328,6 +373,10 @@ Close **each till**, on that till, at the end of the day.
 6. The **Z report** prints. Sign it and keep it. **Print the Z report** prints
    it again later.
 
+![The figures of the day, for this till](/images/guide/pos/close-figures.en.png)
+
+![Counting the cash: 500 F are missing, with a note](/images/guide/pos/close-count.en.png)
+
 > **A close can never be changed or deleted.** Count carefully first.
 
 To close a day someone forgot, choose that date in **Day**.
@@ -344,6 +393,8 @@ To close a day someone forgot, choose that date in **Day**.
 4. In Chrome, open `https://<printer IP address>` once and accept the
    printer's certificate.
 5. Click **Print a test receipt**.
+
+![The settings of this till, with the receipt printer](/images/guide/pos/printer.en.png)
 
 **You should see:** "Test receipt printed."
 
@@ -391,3 +442,4 @@ No. Each till needs its own name, or receipt numbers would clash.
 | 1.4 | 2026-12-23 | Zebron platform team (written with Claude) | §4: what people see when the organization limited the till to some roles (being tested). Owner approval needed |
 | 1.5 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-100 released is no longer marked as being tested. Owner approval needed |
 | 1.5 | 2026-12-24 | Zebron owner | Approved 1.1 to 1.5 ("Approve both") |
+| 1.6 | 2026-12-24 | Zebron platform team (written with Claude) | Pictures of the main steps. Corrected: a split payment completes by itself when nothing remains; exempt and taxable amounts are above the total; only Epson receipts have a barcode; the field is **Stock now**; the journal also shows refunds; on a phone, **Sign out** is in the ⋮ menu. Owner approval needed |

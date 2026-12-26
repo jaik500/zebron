@@ -3,13 +3,13 @@ id: ZEB-OPS-TM-006
 title: "Formation des employés Zebron : Configurer la plateforme du début à la fin"
 application: Business operations
 type: Training workbook
-version: 0.4
+version: 0.5
 status: Draft
 owner: Zebron platform team
 approved_by: —
 approved_on: —
 created: 2026-12-23
-last_reviewed: 2026-12-23
+last_reviewed: 2026-12-25
 next_review: 2027-06-23
 classification: Internal
 language: fr
@@ -202,7 +202,7 @@ Les règles complètes sont dans [SOP-001](../ZEB-OPS-SOP-001-organization-onboa
 | --- | --- | --- | --- | --- | --- |
 | 1 | Demandeur | /organizations/apply | Remplit le formulaire, **Envoyer la demande** | Elle apparaît dans **App requests** | **Submitted** |
 | 2 | Vous | Admin → Organizations & requests → **App requests** | Ouvrez-la, **Start Review** | Le demandeur voit **En cours d’examen** | **Under Review** |
-| 3 | Vous | La même | Vérifiez le nom, le pays, le contact et les applications | Rien encore | Vous savez qui ils sont |
+| 3 | Vous | La même | Vérifiez le nom, le pays, le contact et les applications, et l’encadré jaune **Wanted: agree this with the applicant** s’il y en a un | Rien encore | Vous savez qui ils sont et quelle formule ils veulent |
 | 4 | Vous | La même | **Approve Application**, ou une raison et **Reject Application** | L’organisation est dans le **Portail partenaire** du demandeur | **Onboarding** (4 secondes lors de notre essai) |
 | 5 | Propriétaire | Portail partenaire → **Entrer** | Les quatre étapes d’intégration, puis **Envoyer** | Le tableau de bord complet s’ouvre | **Active** |
 | 6 | Vous | Admin → **Organizations → View/Edit** | Regardez **Applications** | — | Chaque application demandée est **Active** |
@@ -210,6 +210,13 @@ Les règles complètes sont dans [SOP-001](../ZEB-OPS-SOP-001-organization-onboa
 | 8 | Vous | Contact mailbox | Envoyez au propriétaire son guide de formation | Le propriétaire l’a reçu | Il répond |
 
 **À savoir avant d’approuver**
+
+- **L’encadré jaune « Wanted »** montre la formule, Zebron POS ou Équipements et
+  inventaire que veut le demandeur. L’approbation ne les active pas. Convenez des
+  détails avec lui ; après l’approbation, le propriétaire demande chaque application
+  dans **Contrat et facturation** et vous l’approuvez (partie 7).
+
+![L’encadré jaune de la demande : la formule Shop (Boutique) est souhaitée](/images/guide/organizations/review-wanted.fr.png)
 
 - **Le propriétaire est le compte qui a envoyé la demande**, pas la personne
   écrite sous **Primary Contact**. S’ils diffèrent, demandez d’abord. Ensuite, seul
@@ -471,3 +478,4 @@ de réservation s’est ouverte sans compte, et qu’elle est maintenant archiv�
 | 0.2 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Partie 8 : les interrupteurs marchent aussi sur zebron.org (ZEB-PLT-RN-093). Approbation du propriétaire nécessaire |
 | 0.3 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | La réservation commence avec le fuseau du pays ; les invitations envoyées se gèrent. Approbation du propriétaire nécessaire |
 | 0.4 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Les éléments publiés avec ZEB-PLT-RN-097 ne sont plus marqués « en cours d'essai ». Approbation du propriétaire nécessaire |
+| 0.5 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | Partie 6 : la formule voulue par le demandeur. Approbation du propriétaire nécessaire |

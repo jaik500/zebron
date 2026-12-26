@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.18
+version: 1.19
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -656,6 +656,10 @@ compte.
 4. Comme gérant : produits, contrôle du mobile money, journal, **Clôturer la
    journée**.
 
+![Une vente à la caisse, sur un téléphone](/images/guide/pos/sale.fr.png)
+
+![Ventes non envoyées : deux ventes faites sans connexion](/images/guide/pos/unsent-sales.fr.png)
+
 **Exercice (staging)**
 
 1. Comme caissier de Douala Supermarket, faites trois ventes : espèces, Orange Money,
@@ -664,6 +668,8 @@ compte.
    connexion.
 3. Comme gérant, vérifiez le paiement mobile money et clôturez avec 500 FCFA
    manquants et une note.
+
+![Clôturer avec 500 FCFA manquants et une note](/images/guide/pos/close-count.fr.png)
 
 **Contrôle**
 
@@ -685,7 +691,8 @@ compte.
 
 *Démonstration :* inviter une personne avec le rôle **Personnel** depuis la page
 d'administration de l'organisation, accepter comme cette personne, se connecter à la
-caisse et montrer son nom dans la barre du haut. Puis **Se déconnecter** et se
+caisse et montrer son nom dans la barre du haut (ordinateur ; sur un téléphone, le nom
+est sur le reçu). Puis **Se déconnecter** (sur un téléphone, dans le menu **⋮**) et se
 connecter avec un autre compte.
 
 *Exercice (staging) :* le caissier est parti aujourd'hui. Déconnectez-le de la caisse,
@@ -705,6 +712,8 @@ vente est réelle.
 espèces : une pièce, **Peut être revendu**, une raison. Puis **Produits → Ajuster le
 stock**, raison **Retrouvé**. Puis **Clôturer la journée** : le remboursement est
 compté dans les espèces attendues.
+
+![Le remboursement d’un produit](/images/guide/pos/refund.fr.png)
 
 *Exercice :* vendez deux pièces, remboursez-en une comme abîmée, puis essayez d’en
 rembourser deux de plus. Notez l’identifiant de l’erreur (ZINV-RFD-001).
@@ -1331,3 +1340,4 @@ scanning for equipment », « Giving equipment to people and getting it back ».
 | 1.16 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Module des achats : Mes approbations. Approbation du propriétaire nécessaire |
 | 1.17 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : les tarifs, de la décision à la demande. Approbation du propriétaire nécessaire |
 | 1.18 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : l’essentiel de Zebron. Approbation du propriétaire nécessaire |
+| 1.19 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : images de la caisse ; sur un téléphone, **Se déconnecter** est dans le menu ⋮. Approbation du propriétaire nécessaire |
