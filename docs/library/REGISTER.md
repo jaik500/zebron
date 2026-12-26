@@ -289,6 +289,20 @@ copy after any change: `node scripts/build-partnership-templates.mjs`.
 | ZEB-OPS-COM-003 | Invitation letter (outreach) | 0.1 | Draft (for the lawyers' review, US and Cameroon; French after approval) | Internal | en | — | `03-business-operations/partnerships/ZEB-OPS-COM-003-invitation-letter.md` |
 | ZEB-OPS-COM-004 | Follow-up email | 0.1 | Draft (for the lawyers' review, US and Cameroon; French after approval) | Internal | en | — | `03-business-operations/partnerships/ZEB-OPS-COM-004-follow-up-email.md` |
 
+### Videos: Zebron in Action
+
+Scripts, demo data and recording guide of the video library. Nothing is recorded or published.
+
+| ID | Title | Version | Status | Class. | Lang. | Next review | File |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| ZEB-OPS-COM-005 | Zebron in Action, video 1: Zebron in 60 seconds (script) | 0.1 | Draft (for the owner's review) | Internal | en (narration en, fr) | — | `03-business-operations/videos/ZEB-OPS-COM-005-video-1-zebron-in-60-seconds.md` |
+| ZEB-OPS-COM-006 | Zebron in Action, video 2: A Day in the Life of a Business Running on Zebron (script) | 0.1 | Draft (for the owner's review) | Internal | en (narration en, fr) | — | `03-business-operations/videos/ZEB-OPS-COM-006-video-2-a-day-in-the-life.md` |
+| ZEB-OPS-COM-007 | Zebron in Action, video 3: An Organization in Order (script) | 0.1 | Draft (for the owner's review) | Internal | en (narration en, fr) | — | `03-business-operations/videos/ZEB-OPS-COM-007-video-3-an-organization-in-order.md` |
+| ZEB-OPS-ENV-001 | Zebron in Action: demo data on staging | 0.1 | Draft (for the owner's review) | Internal | en | — | `03-business-operations/videos/ZEB-OPS-ENV-001-video-demo-data.md` |
+| ZEB-OPS-SOP-003 | Record a Zebron in Action video | 0.1 | Draft (for the owner's review) | Internal | en | — | `03-business-operations/videos/ZEB-OPS-SOP-003-record-a-zebron-video.md` |
+| ZEB-OPS-STR-001 | Zebron in Action: readiness check for the first three videos | 0.1 | Draft (for the owner's review) | Internal | en | — | `03-business-operations/videos/ZEB-OPS-STR-001-zebron-in-action-readiness.md` |
+| ZEB-OPS-STR-002 | Zebron in Action: plan for the later videos | 0.1 | Draft (for the owner's review) | Internal | en | — | `03-business-operations/videos/ZEB-OPS-STR-002-zebron-in-action-later-videos.md` |
+
 ## Archived
 
 | ID | Title | Archived on | Replaced by |

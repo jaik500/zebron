@@ -1,0 +1,11 @@
+barcode,plu,name,price,taxable,unit,stock,lowStock,quickKey
+6161100011,,Huile végétale 1 L,1600,no,unit,10,8,no
+6151100023,,Riz parfumé 5 kg,3500,no,unit,40,10,no
+5449000001,,Boisson gazeuse 1.5 L,1000,yes,unit,48,12,no
+6161100028,,Sucre 1 kg,900,no,unit,40,10,no
+6161100035,,Lait en poudre 400 g,2500,no,unit,20,5,no
+6161100042,,Eau minérale 1.5 L,400,yes,unit,96,24,no
+6181000045,,Savon de lessive 1 kg,1800,yes,unit,24,6,no
+2000000000053,,Spaghetti 500 g,450,no,unit,80,20,no
+,210,Baguette,150,no,unit,80,20,yes
+,103,Tomates,800,no,kg,30,5,yes
