@@ -3,13 +3,13 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.27
+version: 1.28
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-24
 created: 2026-12-05
-last_reviewed: 2026-12-24
+last_reviewed: 2026-12-25
 next_review: 2027-06-06
 classification: Public
 language: en
@@ -65,18 +65,28 @@ ZEB-PLT-UM-003 (Member guide). The French version of this manual is
 1. On the Zebron home page choose **Organization Application** (or go to
    zebron.org/organizations/apply). In Cameroon, **zebron.org/cm** presents
    the business applications with a **Register my organization** button.
-2. Fill in the organization information, the **Primary Contact** and the
-   applications you want (for example Community, Test Center, Knowledge
-   Center).
+2. Fill in the organization information and the **Primary Contact**.
 3. In **Primary Contact**, choose the **Country** (United States, Cameroon or
    another country) and the **Type of business**. In Cameroon you can also give
    your **NIU** and **RCCM** (optional).
-4. **Save Draft** to finish later, or **Submit Application**.
+4. Under **Package**, choose the package you want, if any. This part appears
+   only when Zebron has published packages for your country; **See the prices**
+   opens the Prices page.
+5. Under **Zebron Applications**, choose applications with or without a
+   package. A package alone is enough.
+6. **Save Draft** to finish later, or **Submit Application**.
 
 > **Sign in with the future owner's account.** The account that sends the
 > application becomes the **Owner**, whoever is written as Primary Contact.
-> The form offers Community, Learning, Knowledge Center and Mailbox; request the
-> others later in **Contract & Billing** (§8).
+> The form offers Community, Learning, Knowledge Center, Mailbox, Assets &
+> Inventory and, in Cameroon, Zebron POS; request the others later in
+> **Contract & Billing** (§8).
+
+**A package, Zebron POS and Assets & Inventory are a wish.** Zebron contacts you
+to agree the details. Nothing is paid in the form, and approval does not switch
+them on: once agreed, the owner requests each application in **Contract &
+Billing** (§8). If you change the country, a choice that country does not have
+is removed.
 
 **Follow it**
 
@@ -635,3 +645,4 @@ reason on that page; contact Zebron.
 | 1.25 | 2026-12-24 | Zebron owner | Approved 1.6 to 1.25 ("approve") |
 | 1.26 | 2026-12-24 | Zebron platform team (written with Claude) | §8: link to the Prices page. Owner approval needed |
 | 1.27 | 2026-12-24 | Zebron platform team (written with Claude) | §8: the Prices page shows packages and the Zebron basics. Owner approval needed |
+| 1.28 | 2026-12-25 | Zebron platform team (written with Claude) | §4: choosing a package, Zebron POS or Assets & Inventory in the application form. Owner approval needed |
