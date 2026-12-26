@@ -7,7 +7,7 @@ version: 1.22
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-23
+approved_on: 2026-12-26
 created: 2026-12-23
 last_reviewed: 2026-12-26
 next_review: 2027-06-23
@@ -186,5 +186,7 @@ les organisations :
 | 1.18 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | Exporter et supprimer l’inventaire d’une organisation (site d’essai). Approbation du propriétaire nécessaire |
 | 1.19 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Zebron EduCore, étape 1 : en staging seulement. Approbation du propriétaire nécessaire |
 | 1.20 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Performance des ventes à la caisse. Approbation du propriétaire nécessaire |
+| 1.20 | 2026-12-26 | Zebron owner | Approuvé 1.20 ("i approve") |
 | 1.21 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | PowerPoint dans Mes documents. Approbation du propriétaire nécessaire |
+| 1.21 | 2026-12-26 | Zebron owner | Approuvé 1.3 à 1.19, 1.21 ("Approve them all") |
 | 1.22 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : frais et reçus, en staging seulement. Approbation du propriétaire nécessaire |

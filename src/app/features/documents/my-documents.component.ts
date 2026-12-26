@@ -120,15 +120,13 @@ const FORMAT_COLORS: Record<string, { background: string; color: string }> = {
               <li class="rounded-xl border border-slate-200 bg-white p-3">
                 <div class="flex items-center justify-between gap-3 text-sm">
                   <span class="min-w-0 truncate font-medium text-slate-800">{{ row.name }}</span>
-                  <span class="flex shrink-0 items-center gap-1 text-xs" [style.color]="row.status === 'error' ? 'var(--text-color-rose-700, #be123c)' : 'var(--text-color-slate-600, #475569)'">
+                  <span class="flex shrink-0 items-center gap-1 text-xs" style="color: var(--text-color-slate-600, #475569)">
                     @if (row.status === 'uploading') {
                       {{ row.percent }}%
                     } @else if (row.status === 'converting') {
                       {{ 'Converting to PDF…' | t }}
                     } @else if (row.status === 'done') {
                       {{ 'Added' | t }}
-                    } @else {
-                      {{ row.message | t }}
                     }
                     @if (row.status === 'done' || row.status === 'error') {
                       <button type="button" class="-my-1 -mr-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand" [attr.aria-label]="'Close' | t" [title]="'Close' | t" (click)="dismissUpload(row.key)">
@@ -137,6 +135,9 @@ const FORMAT_COLORS: Record<string, { background: string; color: string }> = {
                     }
                   </span>
                 </div>
+                @if (row.status === 'error') {
+                  <p class="mt-1 text-xs" style="color: var(--text-color-rose-700, #be123c)" role="alert">{{ row.message | t }}</p>
+                }
                 @if (row.status === 'converting') {
                   <p class="mt-1 text-xs text-slate-500" role="status">{{ 'This can take a minute. Keep this page open.' | t }}</p>
                 }
