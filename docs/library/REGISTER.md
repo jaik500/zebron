@@ -177,6 +177,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-126 | 2026-12-26: prices, Knowledge Center on phones, Word files open again | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-126-2026-12-26.md` |
 | ZEB-PLT-RN-127 | 2026-12-26: the till's journal page | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-127-2026-12-26.md` |
 | ZEB-PLT-RN-128 | 2026-12-26: sales performance at the till, dashboard header on phones | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-128-2026-12-26.md` |
+| ZEB-PLT-RN-129 | 2026-12-26: the till's journal on the shop's time | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-129-2026-12-26.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
