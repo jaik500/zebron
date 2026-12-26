@@ -754,3 +754,4 @@ ticket at `/support`.
 | 1.75 | 2026-12-26 | Zebron platform team (written with Claude) | §4: the blocks of the header menu open and close. Owner approval needed |
 | 1.75 | 2026-12-26 | Zebron owner | Approved 1.75 ("Approve these too") |
 | 1.76 | 2026-12-26 | Zebron platform team (written with Claude) | §8: PowerPoint files in My documents, kept as a PDF. Owner approval needed |
+| 1.76 | 2026-12-26 | Zebron owner | Approved 1.76 ("Approve both") |
