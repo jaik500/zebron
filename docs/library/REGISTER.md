@@ -180,6 +180,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-129 | 2026-12-26: the till's journal on the shop's time | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-129-2026-12-26.md` |
 | ZEB-PLT-RN-130 | 2026-12-26: PowerPoint files in My documents | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-130-2026-12-26.md` |
 | ZEB-PLT-RN-131 | 2026-12-26: Mobile money, Close the day, Products and Find an item on the till | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-131-2026-12-26.md` |
+| ZEB-PLT-RN-132 | 2026-12-26: help articles and pictures of the till | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-132-2026-12-26.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
