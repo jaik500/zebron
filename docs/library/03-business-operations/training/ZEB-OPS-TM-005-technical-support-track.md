@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Zebron staff training: Technical support track"
 application: Business operations
 type: Training workbook
-version: 1.14
+version: 1.15
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -317,6 +317,9 @@ with Zebron POS alone):
 | Only … in stock here (ZINV-STK-003) | They take away more than is recorded. Count or correct first |
 | Someone recorded a wrong delivery | Nothing is deleted. **Correct the stock** |
 | The refund is refused (ZINV-RFD-004) | The sale is still on an offline till. Bring that till online |
+| **Performance** differs from the Z report (staging only) | Choose the same day and the same till. Sales that arrived after the close are the difference: the list says so. Anything else: escalate with the store, the day and both totals |
+| **Performance** shows "no comparison" (staging only) | Intended: no figures for all of those dates |
+| **Performance** lacks the last sales (staging only) | It stops at the last full hour. Later sales: the **Journal**. Is a till offline? Bring it online |
 | A picture does not show on a till | Is that till online? It downloads pictures a few seconds after it opens and tries again after some minutes. If no till shows it, open the product: was a picture added? Selling never needs it |
 | The picture is refused (ZINV-STK-016) | Another JPEG, PNG or WebP picture. A photo taken with the phone's own camera works |
 | Where do I change the picture or the names? (ZINV-STK-017) | Linked to the catalogue: **Assets and inventory → Stock**. Not linked: the till, **Products** |
@@ -881,3 +884,4 @@ number of sales, exact message, and "nothing was cleared".
 | 1.12 | 2026-12-23 | Zebron platform team (written with Claude) | Questions about the help desk. Owner approval needed |
 | 1.13 | 2026-12-24 | Zebron platform team (written with Claude) | Questions about pictures and names of products. Owner approval needed |
 | 1.14 | 2026-12-26 | Zebron platform team (written with Claude) | Error IDs `ZEDU` and questions about EduCore (staging only). Owner approval needed |
+| 1.15 | 2026-12-26 | Zebron platform team (written with Claude) | Questions about sales performance (staging only). Owner approval needed |

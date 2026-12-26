@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.25
+version: 1.26
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -721,6 +721,23 @@ rembourser deux de plus. Notez l’identifiant de l’erreur (ZINV-RFD-001).
 *Contrôle :* 1. Un remboursement change-t-il la vente ? Non, c’est un enregistrement
 à part. 2. Zebron renvoie-t-il l’argent MoMo ? Non, c’est le gérant ; la caisse note
 la référence. 3. Peut-on rembourser hors ligne ? Non ; vendre, oui.
+
+**Performance des ventes (staging seulement)**
+
+*Démonstration :* comme gérant, **⋮ → Performance**. Lisez les dates, puis **Total des
+ventes** et ses deux comparaisons. Choisissez **Cette année** et montrez « pas de
+comparaison ». Sous **Comparer par**, appuyez sur **Magasin**, **Caisse** et
+**Caissier**. Connectez-vous comme caissier : la page n’est pas dans le menu.
+
+*Exercice :* notez le total du jour. Vendez hors ligne sur une caisse, attendez l’heure
+pleine suivante, reconnectez cette caisse, attendez encore une heure et appuyez sur
+**Actualiser**. À quel jour sont les ventes ? Puis comparez une journée clôturée et une
+caisse avec son rapport Z.
+
+*Contrôle :* 1. Pourquoi la page s’arrête-t-elle à la dernière heure pleine ? Pour
+comparer aujourd’hui avec les mêmes heures de l’autre jour. 2. Le total des ventes
+est-il avant ou après remboursements ? Avant, comme sur le rapport Z. 3. Montre-t-elle
+le bénéfice ? Non. 4. Un caissier peut-il la voir ? Non.
 
 **Photos et noms des produits**
 
@@ -1465,3 +1482,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.23 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | Module 17, septième partie : une organisation arrête Équipements et inventaire. Approbation du propriétaire nécessaire |
 | 1.24 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : sur un téléphone, le nom de la personne connectée est dans la barre du haut. Approbation du propriétaire nécessaire |
 | 1.25 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18 : Zebron EduCore (staging seulement). Approbation du propriétaire nécessaire |
+| 1.26 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : performance des ventes (staging seulement). Approbation du propriétaire nécessaire |

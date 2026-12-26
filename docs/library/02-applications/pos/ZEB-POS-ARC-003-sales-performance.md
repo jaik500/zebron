@@ -3,11 +3,11 @@ id: ZEB-POS-ARC-003
 title: "Sales performance: the shop's key figures over time (design)"
 application: Zebron POS
 type: Architecture
-version: 0.1
-status: Draft
+version: 0.2
+status: Approved
 owner: Zebron platform team
-approved_by:
-approved_on:
+approved_by: Zebron owner
+approved_on: 2026-12-26
 created: 2026-12-26
 last_reviewed: 2026-12-26
 next_review:
@@ -17,7 +17,7 @@ language: en
 
 # Sales performance: the shop's key figures over time (design)
 
-**Status:** first draft for the owner's decision (§10). Nothing in it is built. A clickable preview with invented figures is in `preview/sales-performance-preview.html`.
+**Status:** approved by the Zebron owner on 26 December 2026, with every recommendation of §10. Phase 1 is built and tested on a developer computer; it is not on staging or zebron.org yet. Phases 2 and 3 are not built. A clickable preview with invented figures is in `preview/sales-performance-preview.html`.
 
 ## 1. The goal
 
@@ -139,11 +139,11 @@ The page counts up to an hour only from five minutes after it, so that the last 
 | A refund | Counted on the day the money was given back. Earlier days do not change |
 | A till is still offline | Its sales cannot be known. The page says: "Sales made offline are added once their till has sent them" |
 | A till's clock is wrong | Its sales fall on the wrong day, as in the Journal today |
-| Something was missed | Once a week the job compares the number of sales of recent days with the totals (a count, not a reading of sales), and counts a day again if they differ. A person at Zebron can start the same recount |
+| Something was missed | Once a week the job compares the number of sales of recent days with the totals (a count, not a reading of sales), and counts a day again if they differ. There is no recount by hand |
 
 ### 5.4 Existing days
 
-The first run starts from the store's first sale and works in groups of 400, over several runs if needed. It is the same code as every day, not a separate script. Until it ends, the page says "Preparing the older figures" and shows no comparison with days not yet counted.
+The first run starts from the store's first sale and works in groups of 400, over several runs if needed. It is the same code as every day, not a separate script. Until it ends, the page says "Adding up the older sales. The first time takes a few minutes…" and shows no figures yet.
 
 ### 5.5 Shared with the day copies
 
@@ -162,6 +162,7 @@ For a shop with 300 sales a day:
 | Opening 30 days with both comparisons | About 27,000 reads, **each time** | About 6 to 10 reads |
 | Opening a year with last year | About 220,000 reads | About 25 reads |
 | Counting | None | About 10,000 reads a month, once for each sale |
+| Cost of products, for phase 2 (only with Assets & Inventory on) | None | About 6,000 reads a month: once a day for each product sold |
 
 - One function run for each opening. The page keeps the answer for 5 minutes, so changing a filter, the chart or the language asks for nothing.
 - The page loads only when it is opened, and its charts use no outside library, so the till itself starts as fast as before.
@@ -178,6 +179,7 @@ For a shop with 300 sales a day:
 | Data export | The three new records are added to the organization's data export |
 | Data deletion | They are added to the lists in `organization-data-deletion-policy.ts` and go with the till's data. The totals are kept as long as the sales |
 | Audit log | Each file saved is recorded, as sensitive figures leave Zebron |
+| Errors | One new message, for dates that cannot be used: `ZINV-SAL-001` (ZEB-INV-ERR-001) |
 
 ## 8. The phases
 
@@ -213,7 +215,7 @@ Everything in §4 except best products and profit, in French and English.
 | A holiday falls on different days | The page compares dates, not events. The training guide explains it |
 | People take the page for accounts | It says "Sales figures, not accounts"; the accountant uses the Z reports |
 | Results by cashier are used unfairly | The training guide says that hours worked and the till's place change the figures |
-| A very large shop fills a monthly record | At half of the size limit, the month is split by half-month |
+| A very large shop fills a monthly record | At half of the size limit, a warning is logged ("A month of sales figures is large"), long before anything stops |
 
 ## 10. Decisions for the owner
 
@@ -234,3 +236,4 @@ One approval covers all of them, unless the owner wants something changed.
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-26 | Zebron platform team (written with Claude) | First draft for the owner's decision |
+| 0.2 | 2026-12-26 | Zebron platform team (written with Claude) | Approved by the Zebron owner ("Approve it"). Phase 1 built, not released. Corrected as built: §5.3 (no recount by hand), §5.4, §6 (product costs), §7 (one new error), §9 (size of a month) |
