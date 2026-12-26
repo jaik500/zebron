@@ -39,10 +39,18 @@ describe('packages offered in the organization application', () => {
     expect(packageChoices(null, 'XAF')).toEqual([]);
   });
 
-  it('follow the currency of the country; Zebron POS is offered in Cameroon only', () => {
+  it('follow the currency of the country', () => {
     expect([currencyOfCountry('CM'), currencyOfCountry('US'), currencyOfCountry('other')]).toEqual(['XAF', 'USD', 'USD']);
-    expect(wantedOnlyApplications('XAF')).toEqual(['pos', 'assets-inventory']);
-    expect(wantedOnlyApplications('USD')).toEqual(['assets-inventory']);
+  });
+
+  it('decide whether Zebron POS can be chosen: only while an offered package contains it', () => {
+    const choices = (...items: PriceItem[]) => packageChoices(published(...items), 'XAF');
+    const organization = pack('organization', { applications: ['assets-inventory', 'courses'] });
+    expect(wantedOnlyApplications(choices(pack('till'), organization))).toEqual(['pos', 'assets-inventory']);
+    expect(wantedOnlyApplications(choices(pack('till', { hidden: true }), organization))).toEqual(['assets-inventory']);
+    expect(wantedOnlyApplications(choices(pack('till', { notYet: true }), organization))).toEqual(['assets-inventory']);
+    expect(wantedOnlyApplications(packageChoices(published(pack('till')), 'USD'))).toEqual(['assets-inventory']);
+    expect(wantedOnlyApplications([])).toEqual(['assets-inventory']);
   });
 });
 

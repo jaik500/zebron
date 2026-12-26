@@ -206,12 +206,12 @@ The full rules are in [SOP-001](../ZEB-OPS-SOP-001-organization-onboarding.md).
 
 **Know this before you approve**
 
-- **The yellow box "Wanted"** shows the package, Zebron POS or Assets & Inventory the
-  applicant wants. Approving does not switch these on. Agree the details with them;
+- **The yellow box "Wanted"** shows the package or applications the applicant wants, as
+  offered on the Prices page that day. Approving does not switch these on. Agree the details with them;
   after approval the owner requests each application in **Contract & Billing** and
   you approve it (part 7).
 
-![The yellow box on the application: the Shop package is wanted](/images/guide/organizations/review-wanted.en.png)
+![The yellow box on the application: the Organization package is wanted](/images/guide/organizations/review-wanted.en.png)
 
 - **The owner is the account that sent the application**, not the person written
   under **Primary Contact**. If they differ, ask first. Afterwards only a transfer

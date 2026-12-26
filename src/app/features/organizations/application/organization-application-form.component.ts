@@ -674,15 +674,17 @@ export class OrganizationApplicationFormComponent
   readonly selectedPackage = signal<PackageWish | null>(null);
   readonly wantedApplications = signal<ReadonlySet<string>>(new Set<string>());
 
-  /** The published packages, and the one saved earlier when it is no longer published. */
+  private readonly offered = computed(() => packageChoices(this.pricing(), this.currency()));
+
+  /** The published packages; a saved choice also shows while the prices can't be read. */
   readonly packages = computed<(PackageWish & { description?: LocalText })[]>(() => {
-    const offered = packageChoices(this.pricing(), this.currency());
+    const offered = this.offered();
     const saved = this.selectedPackage();
     return saved && !offered.some((item) => item.id === saved.id) ? [...offered, saved] : offered;
   });
 
   readonly wantedOnly = computed(() =>
-    wantedOnlyApplications(this.currency()).map((id) => ({
+    [...new Set([...wantedOnlyApplications(this.offered()), ...this.wantedApplications()])].map((id) => ({
       id,
       description:
         id === 'pos'
@@ -709,9 +711,14 @@ export class OrganizationApplicationFormComponent
     const currency = currencyOfCountry(countryCode);
     if (currency === this.currency()) return;
     this.currency.set(currency);
-    const chosen = this.selectedPackage();
-    if (!packageChoices(this.pricing(), currency).some((item) => item.id === chosen?.id)) this.selectedPackage.set(null);
-    const available = wantedOnlyApplications(currency);
+    this.keepOffered();
+  }
+
+  /** Removes a choice that is not offered (another country, or hidden since the draft was saved). */
+  private keepOffered(): void {
+    const offered = this.offered();
+    this.selectedPackage.update((chosen) => (offered.some((item) => item.id === chosen?.id) ? chosen : null));
+    const available = wantedOnlyApplications(offered);
     this.wantedApplications.update((current) => new Set([...current].filter((id) => available.includes(id))));
   }
 
@@ -821,7 +828,10 @@ export class OrganizationApplicationFormComponent
 
   async ngOnInit(): Promise<void> {
     // Not awaited: without published prices the form works, without packages.
-    void this.pricingService.load().then((pricing) => this.pricing.set(pricing));
+    void this.pricingService.load().then((pricing) => {
+      this.pricing.set(pricing);
+      if (pricing) this.keepOffered();
+    });
 
     const requestId =
       this.route.snapshot.paramMap.get('id');
@@ -972,6 +982,7 @@ export class OrganizationApplicationFormComponent
     this.currency.set(currencyOfCountry(this.form.controls.countryCode.value));
     this.selectedPackage.set(readPackageWish(request.wantedPackage));
     this.wantedApplications.set(new Set(readWantedApplications(request.wantedApplications)));
+    if (this.pricing()) this.keepOffered();
   }
 
   toggleApplication(

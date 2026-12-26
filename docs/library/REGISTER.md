@@ -160,7 +160,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-110 | 2026-12-24: Help desk and till fixes | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-110-2026-12-24.md` |
 | ZEB-PLT-RN-111 | 2026-12-24: Prices page and Admin → Prices | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-111-2026-12-24.md` |
 | ZEB-PLT-RN-112 | 2026-12-24: Prices page, the Zebron basics | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-112-2026-12-24.md` |
-| ZEB-PLT-RN-113 | 2026-12-25: Organization application, the package wanted | see notes | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-113-2026-12-25.md` |
+| ZEB-PLT-RN-113 | 2026-12-25: Organization application, the package wanted | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-113-2026-12-25.md` |
 | ZEB-PLT-RN-114 | 2026-12-25: pictures in the till guides | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-114-2026-12-25.md` |
 | ZEB-PLT-RN-115 | 2026-12-25: note on hidden prices | see notes | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-115-2026-12-25.md` |
 
