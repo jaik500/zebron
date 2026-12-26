@@ -84,11 +84,11 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
       :host ::ng-deep .knowledge-body p { margin: 0 0 0.8rem; line-height: 1.7; }
       :host ::ng-deep .knowledge-body ul { list-style: disc; margin: 0 0 0.8rem 1.3rem; }
       :host ::ng-deep .knowledge-body ol { list-style: decimal; margin: 0 0 0.8rem 1.3rem; }
-      :host ::ng-deep .knowledge-body a { color: #007979; text-decoration: underline; }
-      :host ::ng-deep .knowledge-body code { background: #f3f4f6; border-radius: 4px; padding: 0.1rem 0.3rem; font-size: 0.875em; }
+      :host ::ng-deep .knowledge-body a { color: var(--text-color-brand, #007979); text-decoration: underline; }
+      :host ::ng-deep .knowledge-body code { background: var(--background-color-gray-100, #f3f4f6); border-radius: 4px; padding: 0.1rem 0.3rem; font-size: 0.875em; }
       :host ::ng-deep .knowledge-body pre { background: #111827; color: #f9fafb; border-radius: 8px; padding: 0.8rem; overflow-x: auto; margin: 0 0 0.8rem; }
       :host ::ng-deep .knowledge-body pre code { background: transparent; color: inherit; padding: 0; }
-      :host ::ng-deep .knowledge-body blockquote { border-left: 4px solid #007979; background: #f0fdfa; padding: 0.5rem 0.9rem; margin: 0 0 0.8rem; }
+      :host ::ng-deep .knowledge-body blockquote { border-left: 4px solid var(--border-color-brand, #007979); background: var(--background-color-teal-50, #f0fdfa); padding: 0.5rem 0.9rem; margin: 0 0 0.8rem; }
       :host ::ng-deep .knowledge-body > :first-child { margin-top: 0; }
       :host ::ng-deep .knowledge-body li > p { margin: 0; }
       :host ::ng-deep .knowledge-body :is(p, ul, ol, pre, blockquote) + :is(h2, h3, h4) { margin-top: 1.75rem; }

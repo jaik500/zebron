@@ -33,7 +33,7 @@ import { CourseStore } from '../course.store';
       :host ::ng-deep .course-prose p { margin: 0 0 0.75rem; }
       :host ::ng-deep .course-prose ul { list-style: disc; margin: 0 0 0.75rem 1.25rem; }
       :host ::ng-deep .course-prose ol { list-style: decimal; margin: 0 0 0.75rem 1.25rem; }
-      :host ::ng-deep .course-prose a { color: #007979; text-decoration: underline; }
+      :host ::ng-deep .course-prose a { color: var(--text-color-brand, #007979); text-decoration: underline; }
     `,
   ],
   template: `
