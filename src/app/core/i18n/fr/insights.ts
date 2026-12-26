@@ -56,6 +56,7 @@ export const FR_INSIGHTS: Readonly<Record<string, string>> = {
   'Choose 2 or 3 different periods of the same kind: years, quarters or months.': 'Choisissez 2 ou 3 périodes différentes du même type : années, trimestres ou mois.',
   'Management dashboard': 'Tableau de bord de direction',
   'How Zebron is doing: visitors, interest, outcomes and speed.': 'Où en est Zebron : visiteurs, intérêt, résultats et rapidité.',
+  'Visitors and outcomes': 'Visiteurs et résultats',
   'Refresh': 'Actualiser',
   'Period': 'Période',
   '{0} days': '{0} jours',

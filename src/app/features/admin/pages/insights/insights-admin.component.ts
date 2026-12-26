@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
+import { MatMenuModule } from '@angular/material/menu';
 import { RouterLink } from '@angular/router';
 
 import { InsightsReport } from '../../../../core/insights/insights';
@@ -24,10 +25,10 @@ import { INSIGHTS_AREA } from './insights-widgets';
 @Component({
   selector: 'zb-insights-admin',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [MatIconModule, RouterLink, TranslatePipe, PageBarComponent, PersonalDashboardsComponent],
+  imports: [MatIconModule, MatMenuModule, RouterLink, TranslatePipe, PageBarComponent, PersonalDashboardsComponent],
   template: `
     <div class="mt-16 min-h-screen bg-canvas pb-12">
-      <app-page-bar icon="insights" [title]="'Management dashboard' | t" [text]="'How Zebron is doing: visitors, interest, outcomes and speed.' | t">
+      <app-page-bar icon="insights" [title]="'Management dashboard' | t" [text]="'How Zebron is doing: visitors, interest, outcomes and speed.' | t" [shortText]="'Visitors and outcomes' | t">
         @if (editing()) {
           <button type="button" class="zb-bar-action" (click)="board()?.done()">
             <mat-icon aria-hidden="true">close</mat-icon><span class="max-sm:hidden">{{ 'Close' | t }}</span>
@@ -39,11 +40,16 @@ import { INSIGHTS_AREA } from './insights-widgets';
           <button type="button" class="zb-bar-action" (click)="board()?.refresh()" [attr.aria-label]="'Refresh' | t">
             <mat-icon aria-hidden="true">refresh</mat-icon><span class="max-sm:hidden">{{ 'Refresh' | t }}</span>
           </button>
+          @if (board()?.optionsMenu(); as menu) {
+            <button type="button" class="zb-bar-action sm:!hidden" [matMenuTriggerFor]="menu" [attr.aria-label]="'Dashboard options' | t">
+              <mat-icon aria-hidden="true">more_vert</mat-icon>
+            </button>
+          }
         }
       </app-page-bar>
 
       <main class="zb-page py-3 sm:py-5">
-        <app-personal-dashboards [area]="area" [context]="context()">
+        <app-personal-dashboards [area]="area" [context]="context()" [menuInBar]="true">
           <ng-container dashboardFilters>
             @if (pageReport(); as r) {
               <span class="text-xs text-slate-500">{{ '{0} to {1} (UTC)' | t: [r.from, r.to] }}</span>

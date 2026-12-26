@@ -39,7 +39,10 @@ import { RouterLink } from '@angular/router';
           @if (icon()) {
             <mat-icon aria-hidden="true" class="!h-4 !w-4 shrink-0 !text-[16px] !leading-none text-white/70">{{ icon() }}</mat-icon>
           }
-          <span class="truncate">{{ text() }}</span>
+          <span class="truncate" [class.max-sm:hidden]="!!shortText()">{{ text() }}</span>
+          @if (shortText()) {
+            <span class="truncate sm:hidden">{{ shortText() }}</span>
+          }
         </p>
         <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
           <ng-content />
@@ -67,6 +70,8 @@ import { RouterLink } from '@angular/router';
 export class PageBarComponent {
   /** One line: what the page is for. */
   readonly text = input('');
+  /** Shown instead of text on phones, when the line would be cut off there. */
+  readonly shortText = input('');
   /** Material icon name shown before the text. */
   readonly icon = input('');
   /** The page's h1, for screen readers (the Zebron header already shows it). */

@@ -109,7 +109,7 @@ and their telephone. Never write about health or discipline.
 4. Read the check. Nothing is saved yet. Lines with a problem are left out. Lines to look at are imported unless you take them out of the file.
 5. **Import.**
 
-![The check of a file: one pupil ready, three lines left out, each with the reason](/images/guide/educore/import-check.en.png)
+![The page Import a list after choosing a file: 40 pupils are ready to import, and nothing is saved yet](/images/guide/educore/import-check.en.png)
 
 At most 1,000 pupils in a file. After a lost connection, press **Import** again:
 nobody is added twice. Choosing the same file a second time, however, adds the

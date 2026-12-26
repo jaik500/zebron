@@ -26,7 +26,9 @@ describe('the data of Assets & Inventory when an organization leaves', () => {
    * it fails, add the new collection to INVENTORY_NESTED (or to `top` here).
    */
   it('covers every collection the application writes', () => {
-    const nested = new Set([...Object.values(INVENTORY_NESTED).flat(), ...SHARED_WITH_INVENTORY, ...TILL_COLLECTIONS]);
+    const nested = new Set([...Object.values(INVENTORY_NESTED).flat(), ...SHARED_WITH_INVENTORY, ...TILL_COLLECTIONS,
+      // The till's sales figures: exported with their store, deleted with the till's data. They read the till's own records by kind.
+      ...['salesFigures', 'salesMonths', 'salesDays'].filter((name) => posCollectionsToDelete().includes(name)), '(kind)']);
     // The organizations themselves, and collections of the platform's own database.
     const platform = ['tenants', 'organizations', 'employees', 'organizationMemberships', 'supportTickets', 'users'];
     const unknown: string[] = [];

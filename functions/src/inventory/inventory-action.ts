@@ -43,6 +43,7 @@ import {INVOICE_ACTIONS} from "./inventory-invoices";
 import {relationshipTypes} from "./inventory-graph";
 import {keepPhoto, withPhoto} from "./inventory-photos";
 import {PURCHASE_ACTIONS} from "./inventory-purchasing";
+import {SALES_ACTIONS} from "./inventory-sales";
 import {DESK_ACTIONS} from "./inventory-service-desk";
 import {POS_ACTIONS, STOCK_ACTIONS, TILL_ACTIONS} from "./inventory-stock";
 import {Home, Writes, dataHome, keyOf, today} from "./inventory-store";
@@ -729,7 +730,7 @@ const ACTIONS: Record<string, (context: Context, data: Data) => Promise<Data>> =
   unlink: (context, data) => changeLink(context, data, "unlink"),
   linkNote: (context, data) => changeLink(context, data, "note"),
   ...STOCK_ACTIONS, ...COUNT_ACTIONS, ...DAILY_ACTIONS, ...PURCHASE_ACTIONS, ...DESK_ACTIONS, ...INVOICE_ACTIONS,
-  ...AUTOMATION_ACTIONS, ...BASELINE_ACTIONS, ...FOUND_ACTIONS,
+  ...AUTOMATION_ACTIONS, ...BASELINE_ACTIONS, ...FOUND_ACTIONS, ...SALES_ACTIONS,
 };
 
 export async function runInventoryAction(request: CallableRequest<unknown>): Promise<Data> {
@@ -747,7 +748,7 @@ export async function runInventoryAction(request: CallableRequest<unknown>): Pro
     // Zebron's own administrators have no access to an organization's inventory without a role in it.
     const roleRank = ORGANIZATION_ROLE_RANK[caller.role] ?? 0;
     if (!roleRank) throw refuseRank(RANK.staff);
-    // A till refunds and adjusts stock also where only Zebron POS is on.
+    // A till refunds, adjusts stock and shows its sales figures also where only Zebron POS is on.
     if (!inventory && !(pos && POS_ACTIONS.includes(String(data.op)))) throw new InventoryError("ZINV-ACC-001", "Assets & Inventory is not switched on for this organization.");
     // The organization's own limits (Administration, Application access).
     const levels = access[!inventory || TILL_ACTIONS.includes(String(data.op)) ? "pos" : "assets-inventory"];

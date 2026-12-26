@@ -744,3 +744,4 @@ ticket at `/support`.
 | 1.74 | 2026-12-26 | Zebron platform team (written with Claude) | §4: the search on All apps, and the Zebron prices card. §13: addresses in articles are links. Owner approval needed |
 | 1.74 | 2026-12-26 | Zebron owner | Approved 1.73 to 1.74 ("Approve both") |
 | 1.75 | 2026-12-26 | Zebron platform team (written with Claude) | §4: the blocks of the header menu open and close. Owner approval needed |
+| 1.75 | 2026-12-26 | Zebron owner | Approved 1.75 ("Approve these too") |

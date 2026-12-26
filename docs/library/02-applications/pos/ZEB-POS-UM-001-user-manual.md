@@ -3,7 +3,7 @@ id: ZEB-POS-UM-001
 title: "Zebron POS: Cashier and manager manual"
 application: Zebron POS
 type: User manual
-version: 1.10
+version: 1.11
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -47,6 +47,7 @@ Managers, also:
 - Name each till and set up the printer
 - Check mobile money payments
 - Read the journal
+- Compare the sales with earlier periods (being tested)
 - Close the day (cash count and Z report)
 
 ## 3. Before you start
@@ -410,6 +411,37 @@ Cash refunds lower the cash expected at the close and are on the Z report.
 > **If something goes wrong:** "This sale has not reached the server yet." Bring
 > the till that made the sale online, then try again.
 
+### 13.1 Sales performance (managers)
+
+> Being tested: this page is not on zebron.org yet.
+
+**⋮ → Performance** compares the sales of all your stores with the period just
+before and with the same dates last year. It needs a connection.
+
+1. Choose the **Period**, from **Today** to **This year**, or **Custom dates…**
+   (up to 366 days).
+2. Choose a **Store**, a **Till** or a **Cashier** if you want only one.
+3. Read the dates at the top, then the figures. ▲ is more than before, ▼ is less.
+
+![The choices, the dates compared and the sales total](/images/guide/pos/performance-top.en.png)
+
+**Sales total** is before refunds, as on the Z report. **Cash missing** and
+**Extra** come from the closes, and **Days not closed** counts the days with
+sales and no close. Under the chart you find how customers paid, each store,
+till or cashier (**Compare by**), and each day. **Export** saves the figures in
+a file for Excel; the audit log records it.
+
+![The chart of the days, how customers paid, and Compare by](/images/guide/pos/performance-chart.en.png)
+
+When the period includes today, both sides stop at the last full hour. The first
+time, Zebron adds up the older sales, which takes a few minutes.
+
+These are sales figures, not accounts.
+
+> **"no comparison: no figures before …"** The shop, till or cashier did not
+> sell yet on some of those dates. **A past day changed?** An offline till sent
+> its sales later; the Z report stays as it was.
+
 ## 14. Closing the day (managers)
 
 Close **each till**, on that till, at the end of the day.
@@ -511,3 +543,4 @@ The product has no English name yet. A manager adds it on the product.
 | 1.8 | 2026-12-26 | Zebron platform team (written with Claude) | §4, §5, §9: on phones and small tablets, who is signed in, the store and **Change store** can be seen; short connection words on phones; new phone pictures. Owner approval needed |
 | 1.9 | 2026-12-26 | Zebron platform team (written with Claude) | New pictures of the product and **Adjust stock** forms (compact; the title and the buttons stay in place). Old price after a change of cashier: only on a till left open since before 23 December. Owner approval needed |
 | 1.10 | 2026-12-26 | Zebron platform team (written with Claude) | §13: the journal has a green header with its buttons, and the day and the filters in one row below; new picture. Owner approval needed |
+| 1.11 | 2026-12-26 | Zebron platform team (written with Claude) | §13.1: **Performance**, sales over time (being tested, not on zebron.org yet), with pictures. Owner approval needed |

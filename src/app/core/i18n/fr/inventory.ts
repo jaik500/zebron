@@ -576,6 +576,7 @@ export const FR_INVENTORY: Readonly<Record<string, string>> = {
   'This transfer was already received or cancelled. Reload the page.': 'Ce transfert a déjà été reçu ou annulé. Rechargez la page.',
   '{name}: {qty} were sent. Record the extra ones as received stock.': '{name} : {qty} ont été envoyés. Enregistrez ceux en plus comme stock reçu.',
   'Zebron POS is not switched on for this organization.': 'Zebron POS n’est pas activé pour cette organisation.',
+  'Choose a start date before the end date, not in the future and at most 366 days apart.': 'Choisissez une date de début avant la date de fin, pas dans le futur et à 366 jours au plus.',
   'Choose how the money is given back.': 'Choisissez comment l’argent est rendu.',
   'Write why the goods come back.': 'Écrivez pourquoi la marchandise est rapportée.',
   'This sale has not reached the server yet. Connect the till that made it, then try again.': 'Cette vente n’est pas encore arrivée au serveur. Connectez la caisse qui l’a faite, puis réessayez.',

@@ -3,7 +3,7 @@ id: ZEB-POS-UM-001
 title: "Zebron POS : Manuel du caissier et du gérant"
 application: Zebron POS
 type: User manual
-version: 1.10
+version: 1.11
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -47,6 +47,7 @@ Gérants, en plus :
 - Nommer chaque caisse et installer l'imprimante
 - Contrôler les paiements mobile money
 - Lire le journal
+- Comparer les ventes avec les périodes passées (en test)
 - Clôturer la journée (comptage des espèces et rapport Z)
 
 ## 3. Avant de commencer
@@ -442,6 +443,41 @@ attendues à la clôture et figurent sur le rapport Z.
 > **En cas de problème :** « Cette vente n’est pas encore arrivée au serveur. »
 > Remettez en ligne la caisse qui l'a faite, puis réessayez.
 
+### 13.1 Performance des ventes (gérants)
+
+> En test : cette page n’est pas encore sur zebron.org.
+
+**⋮ → Performance** compare les ventes de tous vos magasins avec la période
+juste avant et avec les mêmes dates l’an dernier. Elle demande une connexion.
+
+1. Choisissez la **Période**, de **Aujourd’hui** à **Cette année**, ou **Dates
+   au choix…** (366 jours au plus).
+2. Choisissez un **Magasin**, une **Caisse** ou un **Caissier** si vous n’en
+   voulez qu’un.
+3. Lisez les dates en haut, puis les chiffres. ▲ : plus qu’avant ; ▼ : moins.
+
+![Les choix, les dates comparées et le total des ventes](/images/guide/pos/performance-top.fr.png)
+
+**Total des ventes** est avant remboursements, comme sur le rapport Z. **Espèces
+manquantes** et **En trop** viennent des clôtures, et **Journées non clôturées**
+compte les jours avec des ventes et sans clôture. Sous le graphique : comment les
+clients ont payé, chaque magasin, caisse ou caissier (**Comparer par**), et
+chaque jour. **Exporter** enregistre les chiffres dans un fichier pour Excel ; le
+journal d’audit le note.
+
+![Le graphique des jours, comment les clients ont payé, et Comparer par](/images/guide/pos/performance-chart.fr.png)
+
+Quand la période comprend aujourd’hui, les deux côtés s’arrêtent à la dernière
+heure pleine. La première fois, Zebron additionne les anciennes ventes, ce qui
+prend quelques minutes.
+
+Ce sont des chiffres de vente, pas une comptabilité.
+
+> **« pas de comparaison : aucun chiffre avant le … »** Le magasin, la caisse ou
+> le caissier ne vendait pas encore à toutes ces dates. **Un jour passé a
+> changé ?** Une caisse hors ligne a envoyé ses ventes plus tard ; le rapport Z
+> reste comme il était.
+
 ## 14. Clôturer la journée (gérants)
 
 Clôturez **chaque caisse**, sur cette caisse, en fin de journée.
@@ -549,3 +585,4 @@ Le produit n'a pas encore de nom français. Un gérant l'ajoute sur le produit.
 | 1.8 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §4, §5, §9 : sur téléphone et petite tablette, la personne connectée, le magasin et **Changer de magasin** sont visibles ; mots courts pour la connexion sur téléphone ; nouvelles images sur téléphone. Approbation du propriétaire nécessaire |
 | 1.9 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Nouvelles images des formulaires du produit et **Ajuster le stock** (compacts ; le titre et les boutons restent en place). Ancien prix après un changement de caissier : seulement sur une caisse restée ouverte depuis avant le 23 décembre. Approbation du propriétaire nécessaire |
 | 1.10 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §13 : le journal a un en-tête vert avec ses boutons, et le jour et les filtres dans une ligne en dessous ; nouvelle image. Accord du propriétaire nécessaire |
+| 1.11 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §13.1 : **Performance**, les ventes dans le temps (en test, pas encore sur zebron.org), avec des images. Accord du propriétaire nécessaire |

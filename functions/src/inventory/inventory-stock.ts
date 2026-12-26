@@ -629,6 +629,6 @@ export const STOCK_ACTIONS: Record<string, (context: Context, data: Data) => Pro
   saveStockItem, saveProductPhoto, giveCodes, linkProducts, saveLevels, stockMove, sendTransfer, receiveTransfer, cancelTransfer, saveBatches, refundSale,
 };
 /** What Zebron POS may use without Assets & Inventory. */
-export const POS_ACTIONS = ["stockMove", "refundSale", "saveProductPhoto"];
+export const POS_ACTIONS = ["stockMove", "refundSale", "saveProductPhoto", "salesFigures", "salesExported"];
 /** What belongs to the till also with Assets & Inventory on: the organization's limits for Zebron POS apply. */
-export const TILL_ACTIONS = ["refundSale", "saveProductPhoto"];
+export const TILL_ACTIONS = ["refundSale", "saveProductPhoto", "salesFigures", "salesExported"];

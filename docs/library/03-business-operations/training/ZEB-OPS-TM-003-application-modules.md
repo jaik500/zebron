@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.26
+version: 1.27
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -673,6 +673,23 @@ Note the error ID (ZINV-RFD-001).
 Zebron send the MoMo money back? No, the manager does; the till records the
 reference. 3. Can a refund be made offline? No; selling can.
 
+**Sales performance (staging only)**
+
+*Demonstrate:* as manager, **⋮ → Performance**. Read the dates, then **Sales total**
+and its two comparisons. Choose **This year** and show "no comparison". Under
+**Compare by**, press **Store**, **Till** and **Cashier**. Sign in as the cashier: the
+page is not in the menu.
+
+![The choices, the dates compared and the sales total](/images/guide/pos/performance-top.en.png)
+
+*Exercise:* note today's total. Sell offline on a till, wait for the next full hour,
+connect that till, wait one more hour and press **Refresh**. On which day are the
+sales? Then compare one closed day and one till with its Z report.
+
+*Check:* 1. Why does the page stop at the last full hour? So that today is compared
+with the same hours of the other day. 2. Is the sales total before or after refunds?
+Before, as on the Z report. 3. Does it show profit? No. 4. Can a cashier see it? No.
+
 **Pictures and names of products**
 
 *Demonstrate:* as manager, **⋮ → Products**, open a product, fill in **Name in
@@ -1313,7 +1330,7 @@ sees what.
    31/02/2014. Choose the file and read the check. Do not import.
 4. Mark your pupil as left, with the reason **Added by mistake**.
 
-![The check of a file: one pupil ready, three lines left out, each with the reason](/images/guide/educore/import-check.en.png)
+![The page Import a list after choosing a file: 40 pupils are ready to import, and nothing is saved yet](/images/guide/educore/import-check.en.png)
 
 **Check**
 
@@ -1371,4 +1388,5 @@ switch to the class lists (whole process)".
 | 1.23 | 2026-12-25 | Zebron platform team (written with Claude) | Module 17, seventh part: an organization stops using Assets & Inventory. Owner approval needed |
 | 1.24 | 2026-12-26 | Zebron platform team (written with Claude) | Module 13: on a phone, the name of the person signed in shows in the top bar. Owner approval needed |
 | 1.25 | 2026-12-26 | Zebron platform team (written with Claude) | Module 18: Zebron EduCore (staging only). Owner approval needed |
-| 1.26 | 2026-12-26 | Zebron platform team (written with Claude) | Module 18: pictures of EduCore. Owner approval needed |
+| 1.26 | 2026-12-26 | Zebron platform team (written with Claude) | Module 13: sales performance (staging only). Owner approval needed |
+| 1.27 | 2026-12-26 | Zebron platform team (written with Claude) | Module 18: pictures of EduCore. Owner approval needed |

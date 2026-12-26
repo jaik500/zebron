@@ -776,7 +776,8 @@ Phase 2 in the code (on zebron.org since ZEB-PLT-RN-096): stock, transfers and c
 `refreshInventorySummaries`). One ledger with POS: `stores/{s}/products.stock` and
 `stockMovements`; the till writes sales, `inventoryAction` everything else (also till
 refunds, `stores/{s}/refunds`). Collections added: `transfers`, `counts`, `summaries`,
-`signals`. Counts work offline on phones (IndexedDB, erased at sign-out). Release
+`signals`, and for the till's Performance page (staging only, ZEB-POS-ARC-003) `salesMonths`,
+`salesDays` and `salesFigures` under each store, written and read by functions only. Counts work offline on phones (IndexedDB, erased at sign-out). Release
 order for production: `zebron-pos` rules and indexes, functions, platform web, POS
 website. Deleting an organization's POS data keeps `products` and `stockMovements`
 when it has (or had) inventory.
