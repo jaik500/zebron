@@ -3,7 +3,7 @@ id: ZEB-PLT-TM-001
 title: "Zebron training: Configure your organization from start to finish"
 application: Platform
 type: Training workbook
-version: 0.4
+version: 0.5
 status: Draft
 owner: Zebron platform team
 approved_by: —
@@ -214,7 +214,7 @@ above, only for roles below their own.
 
 | Step | Who | What to do | What others then see | Complete when |
 | --- | --- | --- | --- | --- |
-| 1 | You | **Invite member**: email and role → send | An email with a link arrives | "Invitation created for …" and its end date |
+| 1 | You | **Invite member**: email and role → **Send invitation**. The form stays open for the next person; **Close** when finished | An email with a link arrives | "Invitation created for …" and its end date |
 | 2 | You | If needed, **Share invite on WhatsApp** | The same link | — |
 | 3 | Invited person | Opens the link, signs in **with the invited email**, **Accept Invitation** | — | They see your dashboard |
 | 4 | You | No answer? **Sent invitations** → **Send again**, or **Cancel invitation** for a wrong address | The email arrives again, or the link stops working | A green message confirms it |
@@ -364,3 +364,4 @@ what you were doing, the exact message, and add a picture.
 | 0.2 | 2026-12-23 | Zebron platform team (written with Claude) | Parts 5 and 6: sent invitations can be sent again and cancelled; booking starts with the country's time zone. Owner approval needed |
 | 0.3 | 2026-12-24 | Zebron platform team (written with Claude) | Part 4: link to the Prices page. Owner approval needed |
 | 0.4 | 2026-12-25 | Zebron platform team (written with Claude) | Part 1: choosing a package in the application form. Owner approval needed |
+| 0.5 | 2026-12-25 | Zebron platform team (written with Claude) | Part 6: the invitation form stays open, Close when finished. Owner approval needed |
