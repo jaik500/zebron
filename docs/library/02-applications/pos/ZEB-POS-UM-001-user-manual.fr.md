@@ -84,7 +84,9 @@ Gérants, en plus :
 
 **Vous devez voir :** la caisse, avec le champ de scan prêt. La barre du haut
 montre le magasin, la page, la connexion, la langue, le nom de la caisse,
-votre nom, **Se déconnecter** et **⋮**.
+votre nom, **Se déconnecter** et **⋮**. Sur un téléphone, **Se déconnecter** est
+dans le menu **⋮**. Le magasin, le nom de la caisse et votre nom ne s'affichent que
+sur un écran large, comme un ordinateur ; le reçu porte toujours le nom du caissier.
 
 La caisse se souvient de son magasin : la personne suivante n'a qu'à se
 connecter.
@@ -111,7 +113,8 @@ connecter.
 - Un gérant invite chaque caissier dans Zebron, sur la page d'administration de
   l'organisation, avec le rôle **Personnel**. Le caissier choisit lui-même son
   mot de passe.
-- **À la fin du service**, cliquez sur **Se déconnecter** ; la personne suivante
+- **À la fin du service**, cliquez sur **Se déconnecter** (sur un téléphone :
+  **⋮**, puis **Se déconnecter**) ; la personne suivante
   se connecte. **Si internet est coupé, ne vous déconnectez pas :** personne ne
   pourrait se reconnecter avant son retour.
 - Sur une caisse utilisée par plusieurs personnes, ne laissez pas Chrome
@@ -141,6 +144,10 @@ Cliquez sur **⋮** tout à droite de la barre du haut. Les caissiers voient
 
 ![La barre du haut et le menu d’un gérant](/images/guide/pos/menu.fr.png)
 
+Sur un téléphone, la dernière ligne de ce menu est **Se déconnecter**.
+
+![Le même menu sur un téléphone, avec Se déconnecter](/images/guide/pos/menu-phone.fr.png)
+
 Pour changer de langue, cliquez sur **EN** ou **FR** dans la barre du haut.
 Chaque caisse se souvient de sa langue.
 
@@ -160,12 +167,13 @@ Chaque caisse se souvient de sa langue.
 5. Vérifiez le **Total**. Au-dessus, vous voyez les articles exonérés, les
    articles taxables et la TVA incluse.
 
-![Une vente de quatre produits](/images/guide/pos/sale.fr.png)
+![Une vente de quatre produits, sur un téléphone](/images/guide/pos/sale.fr.png)
 
 ![Un produit vendu au kg demande son poids](/images/guide/pos/weight.fr.png)
 
-**Vous devez voir :** chaque ligne avec sa quantité, son prix et une lettre de
-taxe : **T** (TVA incluse) ou **E** (produit de première nécessité exonéré).
+**Vous devez voir :** chaque ligne avec sa quantité, son total et une lettre de
+taxe : **T** (TVA incluse) ou **E** (produit de première nécessité exonéré). Un écran
+large montre aussi le prix unitaire.
 
 > **En cas de problème :** « Code-barres inconnu : … » avec un bip veut dire
 > que le produit n'est pas dans les produits du magasin. Cherchez-le par son
@@ -228,7 +236,7 @@ Chaque reçu a un numéro comme **DLA001-C1-000042** : le code du magasin, le
 nom de la caisse et le compteur propre à la caisse. Les reçus
 imprimés sur l'imprimante Epson portent aussi un code-barres de ce numéro.
 
-![Le haut d’un reçu, avec son numéro et le nom du caissier](/images/guide/pos/receipt.fr.png)
+![Un reçu, avec son numéro, le nom du caissier, le total et la monnaie](/images/guide/pos/receipt.fr.png)
 
 - **Réimprimer le dernier reçu** imprime à nouveau la dernière vente. Les
   réimpressions sont notées dans le journal.
@@ -467,4 +475,4 @@ mélangeraient.
 | 1.4 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | §4 : ce que chacun voit quand l'organisation a limité la caisse à certains rôles (en cours d'essai). Approbation du propriétaire nécessaire |
 | 1.5 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Ce que ZEB-PLT-RN-100 a publié n'est plus marqué « en cours d'essai ». Approbation du propriétaire nécessaire |
 | 1.5 | 2026-12-24 | Zebron owner | Approuvé 1.1 à 1.5 ("Approve both") |
-| 1.6 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Images des étapes principales. Corrigé : un paiement partagé se termine tout seul quand il ne reste rien à payer ; les montants exonérés et taxables sont au-dessus du total ; seuls les reçus Epson ont un code-barres ; le champ s'appelle **Stock actuel** ; le journal montre aussi les remboursements. Approbation du propriétaire nécessaire |
+| 1.6 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Images des étapes principales. Corrigé : un paiement partagé se termine tout seul quand il ne reste rien à payer ; les montants exonérés et taxables sont au-dessus du total ; seuls les reçus Epson ont un code-barres ; le champ s'appelle **Stock actuel** ; le journal montre aussi les remboursements ; sur un téléphone, **Se déconnecter** est dans le menu ⋮. Approbation du propriétaire nécessaire |

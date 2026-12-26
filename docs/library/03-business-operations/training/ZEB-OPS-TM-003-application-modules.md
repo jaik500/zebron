@@ -612,7 +612,7 @@ account.
    on.
 4. As manager: products, mobile money check, journal, **Close the day**.
 
-![A sale on the till](/images/guide/pos/sale.en.png)
+![A sale on the till, on a phone](/images/guide/pos/sale.en.png)
 
 ![Unsent sales: two sales made with the connection off](/images/guide/pos/unsent-sales.en.png)
 
@@ -645,7 +645,8 @@ account.
 
 *Demonstrate:* invite a person with the **Staff** role (**Administration → Staff &
 Access Management → Invite member**), accept as that person, sign in at the till and
-show the name in the top bar. Then **Sign out** and sign in as someone else.
+show the name in the top bar (computer; on a phone the name is on the receipt). Then
+**Sign out** (on a phone, in the **⋮** menu) and sign in as someone else.
 
 *Exercise (staging):* the shop's cashier left today. Sign them out of the till, then
 **Deactivate** them. Reactivate them afterwards.
@@ -1168,4 +1169,4 @@ scanning for equipment", "Giving equipment to people and getting it back".
 | 1.14 | 2026-12-23 | Zebron platform team (written with Claude) | Training groups: **Archive now**, 7 days on the dashboard. Owner approval needed |
 | 1.14 | 2026-12-24 | Zebron owner | Approved 1.2 to 1.14 ("approve") |
 | 1.15 | 2026-12-24 | Zebron platform team (written with Claude) | Module 17: the menu in three groups. Owner approval needed |
-| 1.16 | 2026-12-24 | Zebron platform team (written with Claude) | Module 13: pictures of the till. Owner approval needed |
+| 1.16 | 2026-12-24 | Zebron platform team (written with Claude) | Module 13: pictures of the till; on a phone, **Sign out** is in the ⋮ menu. Owner approval needed |

@@ -81,7 +81,9 @@ Managers, also:
 
 **You should see:** the till, with the scan field ready. The top bar shows the
 store, the page, the connection, the language, the till name, your name,
-**Sign out** and **⋮**.
+**Sign out** and **⋮**. On a phone, **Sign out** is in the **⋮** menu. The store,
+the till name and your name show only on a wide screen, such as a computer; the
+receipt always shows the cashier's name.
 
 The till remembers its store: the next person only signs in.
 
@@ -105,7 +107,8 @@ The till remembers its store: the next person only signs in.
 - A manager invites each cashier in Zebron (**Administration → Staff & Access
   Management → Invite member**) with the **Staff** role. The cashier chooses
   their own password.
-- **At the end of a shift**, click **Sign out**; the next person signs in.
+- **At the end of a shift**, click **Sign out** (on a phone: **⋮**, then
+  **Sign out**); the next person signs in.
   **If the internet is down, do not sign out:** nobody could sign in again until
   it is back.
 - On a till that several people use, do not let Chrome save passwords.
@@ -134,6 +137,10 @@ Click **⋮** at the far right of the top bar. Cashiers see **Till** and
 
 ![The top bar and the menu of a manager](/images/guide/pos/menu.en.png)
 
+On a phone, the last line of this menu is **Sign out**.
+
+![The same menu on a phone, with Sign out](/images/guide/pos/menu-phone.en.png)
+
 To switch language, click **EN** or **FR** in the top bar. Each till
 remembers its language.
 
@@ -152,12 +159,13 @@ remembers its language.
 5. Check the **Total**. Above it you see the exempt items, the taxable items
    and the VAT included.
 
-![A sale with four products](/images/guide/pos/sale.en.png)
+![A sale with four products, on a phone](/images/guide/pos/sale.en.png)
 
 ![A product sold by the kg asks for its weight](/images/guide/pos/weight.en.png)
 
-**You should see:** each line with its quantity, price and a tax letter:
-**T** (VAT included) or **E** (exempt basic foodstuff).
+**You should see:** each line with its quantity, its total and a tax letter:
+**T** (VAT included) or **E** (exempt basic foodstuff). A wide screen also shows
+the price of one.
 
 > **If something goes wrong:** "Unknown barcode: …" with a beep means the
 > product is not in the store's products. Search it by name, or ask a manager
@@ -216,7 +224,7 @@ Each receipt has a number such as **DLA001-C1-000042**: the store code, the
 till name and the till's own count. Receipts printed on the Epson
 printer also have a barcode of that number.
 
-![The top of a receipt, with its number and the name of the cashier](/images/guide/pos/receipt.en.png)
+![A receipt, with its number, the name of the cashier, the total and the change](/images/guide/pos/receipt.en.png)
 
 - **Reprint last receipt** prints the last sale again. Reprints are recorded
   in the journal.
@@ -434,4 +442,4 @@ No. Each till needs its own name, or receipt numbers would clash.
 | 1.4 | 2026-12-23 | Zebron platform team (written with Claude) | §4: what people see when the organization limited the till to some roles (being tested). Owner approval needed |
 | 1.5 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-100 released is no longer marked as being tested. Owner approval needed |
 | 1.5 | 2026-12-24 | Zebron owner | Approved 1.1 to 1.5 ("Approve both") |
-| 1.6 | 2026-12-24 | Zebron platform team (written with Claude) | Pictures of the main steps. Corrected: a split payment completes by itself when nothing remains; exempt and taxable amounts are above the total; only Epson receipts have a barcode; the field is **Stock now**; the journal also shows refunds. Owner approval needed |
+| 1.6 | 2026-12-24 | Zebron platform team (written with Claude) | Pictures of the main steps. Corrected: a split payment completes by itself when nothing remains; exempt and taxable amounts are above the total; only Epson receipts have a barcode; the field is **Stock now**; the journal also shows refunds; on a phone, **Sign out** is in the ⋮ menu. Owner approval needed |

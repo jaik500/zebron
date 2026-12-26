@@ -656,7 +656,7 @@ compte.
 4. Comme gérant : produits, contrôle du mobile money, journal, **Clôturer la
    journée**.
 
-![Une vente à la caisse](/images/guide/pos/sale.fr.png)
+![Une vente à la caisse, sur un téléphone](/images/guide/pos/sale.fr.png)
 
 ![Ventes non envoyées : deux ventes faites sans connexion](/images/guide/pos/unsent-sales.fr.png)
 
@@ -691,7 +691,8 @@ compte.
 
 *Démonstration :* inviter une personne avec le rôle **Personnel** depuis la page
 d'administration de l'organisation, accepter comme cette personne, se connecter à la
-caisse et montrer son nom dans la barre du haut. Puis **Se déconnecter** et se
+caisse et montrer son nom dans la barre du haut (ordinateur ; sur un téléphone, le nom
+est sur le reçu). Puis **Se déconnecter** (sur un téléphone, dans le menu **⋮**) et se
 connecter avec un autre compte.
 
 *Exercice (staging) :* le caissier est parti aujourd'hui. Déconnectez-le de la caisse,
@@ -1257,4 +1258,4 @@ scanning for equipment », « Giving equipment to people and getting it back ».
 | 1.14 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Groupes de formation : **Archiver maintenant**, 7 jours sur le tableau de bord. Approbation du propriétaire nécessaire |
 | 1.14 | 2026-12-24 | Zebron owner | Approuvé 1.2 à 1.14 ("approve") |
 | 1.15 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Module 17 : le menu en trois groupes. Approbation du propriétaire nécessaire |
-| 1.16 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : images de la caisse. Approbation du propriétaire nécessaire |
+| 1.16 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : images de la caisse ; sur un téléphone, **Se déconnecter** est dans le menu ⋮. Approbation du propriétaire nécessaire |
