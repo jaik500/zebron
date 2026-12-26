@@ -133,7 +133,7 @@ const ICONS: Record<string, string> = { ...CLASS_ICONS, person: 'person', team: 
       <mat-icon aria-hidden="true" class="shrink-0" [class]="isTroubled(node) ? 'text-red-700' : 'text-brand'">{{ icons[node.kind] }}</mat-icon>
       <span class="min-w-0 flex-1">
         @if (label) { <span class="block text-xs text-slate-500">{{ label }}@if (loop) { · {{ 'Loop' | t }} }</span> }
-        <span class="line-clamp-2 text-xs leading-tight font-semibold break-words text-navy">{{ node.name }}</span>
+        <span class="line-clamp-3 text-xs leading-tight font-semibold break-words text-navy">{{ node.name }}</span>
         @if (isTroubled(node)) { <span class="block truncate text-[11px] font-semibold text-red-700">{{ statusLabels[statusOf(node)] | t }}</span> }
       </span>
       @if (node.ci?.tickets.open) {

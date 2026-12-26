@@ -212,9 +212,10 @@ export function treeRows(graph: ItemGraph, visible: Set<string>, open: ReadonlyS
 }
 
 export const NODE_WIDTH = 190;
-export const NODE_HEIGHT = 52;
+/** Room for three lines of name and the status (dependency-map.component.ts, #face). */
+export const NODE_HEIGHT = 72;
 const COLUMN = 290;
-const ROW = 66;
+const ROW = 86;
 
 export interface MapEdge {
   link: Relationship;

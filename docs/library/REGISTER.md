@@ -189,7 +189,7 @@ The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 | ID | Title | Version | Status | Class. | Lang. | Next review | File |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | ZEB-INV-ARC-001 | Zebron Assets & Inventory (design: assets, configuration items and relationships, tags and scanning, stock, purchasing, automation, help desk) | 0.17 | Draft (phases 1 to 5 on zebron.org since 23 December 2026) | Internal | en | — | `02-applications/assets-inventory/ZEB-INV-ARC-001-assets-and-inventory.md` |
-| ZEB-INV-UM-001 | User manual | 1.3 | Approved (1.3 awaiting approval) | Public | en, fr | 2027-06-24 | `02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.md`, `.fr.md` |
+| ZEB-INV-UM-001 | User manual | 1.4 | Approved (1.3 and 1.4 awaiting approval) | Public | en, fr | 2027-06-24 | `02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.md`, `.fr.md` |
 | ZEB-INV-ERR-001 | Error catalogue (`ZINV-…`) | 0.9 | Draft | Internal | en | — | `02-applications/assets-inventory/ZEB-INV-ERR-001-error-catalogue.md` |
 
 ### Appointments
@@ -213,7 +213,7 @@ For Zebron employees. Start with the training plan (TM-002).
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | ZEB-OPS-TM-001 | Zebron staff training: Feature map | 1.16 | Approved (1.3 to 1.16 awaiting approval) | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-001-feature-map.md`, `.fr.md` |
 | ZEB-OPS-TM-002 | Zebron staff training: Training plan by role | 1.2 | Approved (1.1 awaiting approval) | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-002-training-plan.md`, `.fr.md` |
-| ZEB-OPS-TM-003 | Zebron staff training: Application modules | 1.20 | Approved (1.16 to 1.20 awaiting approval) | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-003-application-modules.md`, `.fr.md` |
+| ZEB-OPS-TM-003 | Zebron staff training: Application modules | 1.21 | Approved (1.16 to 1.21 awaiting approval) | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-003-application-modules.md`, `.fr.md` |
 | ZEB-OPS-TM-004 | Zebron staff training: Trainer guide and sign-off checklist | 1.0 | Approved | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-004-trainer-guide.md`, `.fr.md` |
 | ZEB-OPS-TM-005 | Zebron staff training: Technical support track | 1.12 | Approved (1.2, 1.4 to 1.12 awaiting approval) | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-005-technical-support-track.md`, `.fr.md` |
 | ZEB-OPS-TM-006 | Zebron staff training: Configure the platform from start to finish | 0.5 | Draft (awaiting owner approval) | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-006-configure-the-platform.md`, `.fr.md` |

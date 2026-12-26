@@ -3,7 +3,7 @@ id: ZEB-INV-UM-001
 title: "Zebron Assets & Inventory: User manual"
 application: Zebron Assets & Inventory
 type: User manual
-version: 1.3
+version: 1.4
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -373,6 +373,8 @@ Press an item, then **Open record**, **Centre here**, **Expand** (one more step)
 or **What is affected**. The lists at the top show only one relationship or one
 kind of item. The map stops at 150 items.
 
+![The map on a phone: a list whose arrows open the links](/images/guide/inventory/map-phone.en.png)
+
 ### What is affected
 
 This list answers "what stops if this stops?". It follows the relationships up
@@ -387,6 +389,8 @@ before **Send to repair**, **Take out of use**, **Dispose** and **Mark lost**.
 Warn the people concerned, then press **Continue**, or **Cancel**. The history
 says that the warning was seen.
 
+![The warning before an item goes to repair: what else is affected](/images/guide/inventory/impact-warning.en.png)
+
 Staff do not see people in the map or the list; managers do.
 
 ## 12. Problems and tickets
@@ -397,6 +401,8 @@ Staff do not see people in the map or the list; managers do.
    (staff and above), and press **Report a problem**.
 2. Write what is wrong, and say whether it can still be used.
 3. Press **Send**. You get a ticket number.
+
+![Report a problem: what is wrong, and whether it can still be used](/images/guide/inventory/report-problem.en.png)
 
 The managers of your organization answer. Follow the ticket under **Help &
 Support → My tickets**.
@@ -782,3 +788,4 @@ help**.
 | 1.1 | 2026-12-24 | Zebron platform team (written with Claude) | §2: the menu in three groups, Rules behind a gear. Owner approval needed |
 | 1.2 | 2026-12-24 | Zebron platform team (written with Claude) | §2 and purchase requests: My approvals. Owner approval needed |
 | 1.3 | 2026-12-24 | Zebron platform team (written with Claude) | Help desk: switching response times off empties the list of late tickets. Owner approval needed |
+| 1.4 | 2026-12-25 | Zebron platform team (drafted with Claude) | Chapters 11 and 12: pictures of the map, the warning and Report a problem. Owner approval needed |

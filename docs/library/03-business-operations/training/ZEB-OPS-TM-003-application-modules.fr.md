@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.20
+version: 1.21
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -1081,6 +1081,9 @@ qu’il arrête. Environ 30 minutes. Il faut un membre, un gestionnaire et trois
 2. Ouvrez la ligne → **Carte**. Sur un ordinateur : le dessin, **3 étapes**,
    **Centrer ici**. Sur un téléphone : la liste qui s’ouvre avec les flèches.
 3. **Ce qui est touché** sur la ligne : le routeur et la caisse, à 2 étapes.
+
+   ![La carte sur un téléphone : une liste dont les flèches ouvrent les liens](/images/guide/inventory/map-phone.fr.png)
+
 4. En tant que membre : **Mes équipements → Signaler un problème** sur son
    ordinateur.
 5. En tant que gestionnaire : **Administration → Demandes d’assistance**, la
@@ -1344,3 +1347,4 @@ scanning for equipment », « Giving equipment to people and getting it back ».
 | 1.18 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : l’essentiel de Zebron. Approbation du propriétaire nécessaire |
 | 1.19 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : images de la caisse ; sur un téléphone, **Se déconnecter** est dans le menu ⋮. Approbation du propriétaire nécessaire |
 | 1.20 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : la note des prix masqués. Approbation du propriétaire nécessaire |
+| 1.21 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | Module Équipements et inventaire : une image de la carte. Approbation du propriétaire nécessaire |
