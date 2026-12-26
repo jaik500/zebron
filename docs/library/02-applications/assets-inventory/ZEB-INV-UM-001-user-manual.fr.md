@@ -7,10 +7,10 @@ version: 1.7
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-24
+approved_on: 2026-12-26
 created: 2026-12-23
-last_reviewed: 2026-12-24
-next_review: 2027-06-24
+last_reviewed: 2026-12-26
+next_review: 2027-06-26
 classification: Public
 language: fr
 ---
@@ -889,3 +889,4 @@ au support Zebron avec l'étiquette de l'élément et une capture d'écran :
 | 1.5 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : noms en français et en anglais, et photo, pour chaque article en stock. Approbation du propriétaire nécessaire |
 | 1.6 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 18 : exporter et supprimer les données. Approbation du propriétaire nécessaire |
 | 1.7 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : scanner de nouveau un article, et quantités mal affichées en décembre 2026. Approbation du propriétaire nécessaire |
+| 1.7 | 2026-12-26 | Zebron owner | Approuvé 1.7, avec les changements de 1.4 à 1.6 ("approve") |
