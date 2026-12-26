@@ -174,6 +174,10 @@ press Enter.
 5. The form stays open for the next person. Press **Close** when you have
    finished.
 
+![The invitation form with an address, the role, Send invitation and Close](/images/guide/organizations/invite-form.en.png)
+
+![After sending: the green message, and the invitation in the list with Send again and Cancel invitation](/images/guide/organizations/invite-sent.en.png)
+
 An invitation ends after 7 days. **Sent invitations**, in the same section, lists
 those waiting for an answer and those that expired in the last 60 days:
 

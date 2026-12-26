@@ -231,6 +231,8 @@ seulement pour des rôles inférieurs au leur.
 | 4 | Vous | Pas de réponse ? **Invitations envoyées** → **Renvoyer**, ou **Annuler l’invitation** si l’adresse est fausse | L’e-mail arrive de nouveau, ou le lien ne marche plus | Un message vert le confirme |
 | 5 | Vous | Regardez la liste des membres | La personne y est | Le rôle est le bon |
 
+![Après l’envoi : le message vert, et l’invitation dans la liste avec Renvoyer et Annuler l’invitation](/images/guide/organizations/invite-sent.fr.png)
+
 **Quel rôle ?** Donnez le rôle le plus bas qui permet de faire le travail.
 
 | La personne… | Rôle |
