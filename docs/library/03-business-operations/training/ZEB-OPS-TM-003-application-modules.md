@@ -1308,6 +1308,7 @@ scanning for equipment", "Giving equipment to people and getting it back".
 | 1.14 | 2026-12-24 | Zebron owner | Approved 1.2 to 1.14 ("approve") |
 | 1.15 | 2026-12-24 | Zebron platform team (written with Claude) | Module 17: the menu in three groups. Owner approval needed |
 | 1.16 | 2026-12-24 | Zebron platform team (written with Claude) | Purchasing module: My approvals. Owner approval needed |
+| 1.16 | 2026-12-24 | Zebron owner | Approved 1.15 and 1.16 ("I approve") |
 | 1.17 | 2026-12-24 | Zebron platform team (written with Claude) | Module 15: prices, from decision to request. Owner approval needed |
 | 1.18 | 2026-12-24 | Zebron platform team (written with Claude) | Module 15: the Zebron basics. Owner approval needed |
 | 1.19 | 2026-12-24 | Zebron platform team (written with Claude) | Module 13: pictures of the till; on a phone, **Sign out** is in the ⋮ menu. Owner approval needed |
