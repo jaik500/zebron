@@ -834,3 +834,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.75 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §4 : les blocs du menu s’ouvrent et se ferment. Approbation du propriétaire nécessaire |
 | 1.75 | 2026-12-26 | Zebron owner | Approuvé 1.75 ("Approve these too") |
 | 1.76 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : les fichiers PowerPoint dans Mes documents, conservés en PDF. Approbation du propriétaire nécessaire |
+| 1.76 | 2026-12-26 | Zebron owner | Approuvé 1.76 ("Approve both") |

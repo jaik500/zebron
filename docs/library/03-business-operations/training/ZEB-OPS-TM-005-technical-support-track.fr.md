@@ -923,3 +923,4 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | 1.15 | 2026-12-26 | Zebron owner | Approuvé 1.2, 1.4 à 1.14 ("Approve them all") |
 | 1.16 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Les heures du journal de la caisse. Approbation du propriétaire nécessaire |
 | 1.17 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | PowerPoint dans Mes documents. Approbation du propriétaire nécessaire |
+| 1.17 | 2026-12-26 | Zebron owner | Approuvé 1.16 à 1.17 ("Approve both") |

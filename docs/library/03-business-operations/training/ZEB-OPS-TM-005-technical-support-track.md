@@ -891,3 +891,4 @@ number of sales, exact message, and "nothing was cleared".
 | 1.15 | 2026-12-26 | Zebron owner | Approved 1.2, 1.4 to 1.14 ("Approve them all") |
 | 1.16 | 2026-12-26 | Zebron platform team (written with Claude) | The hours of the till's journal. Owner approval needed |
 | 1.17 | 2026-12-26 | Zebron platform team (written with Claude) | PowerPoint files in My documents. Owner approval needed |
+| 1.17 | 2026-12-26 | Zebron owner | Approved 1.16 to 1.17 ("Approve both") |
