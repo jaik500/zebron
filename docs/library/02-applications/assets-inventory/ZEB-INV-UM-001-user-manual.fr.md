@@ -309,6 +309,8 @@ une image**. Les caisses la montrent aux caissiers. Utilisez vos propres photos 
 articles, sur un fond uni. Zebron réduit la photo. Les gestionnaires et au-dessus la
 changent ; seules les personnes de votre organisation la voient.
 
+![Modifier l’article : les deux noms et la photo](/images/guide/inventory/stock-item.fr.png)
+
 **Pas de code-barres sur la marchandise ?** Ouvrez l'article, trois points →
 **Lui donner un code**, puis **Imprimer son code**. Les caisses et les
 comptages peuvent le scanner.

@@ -111,7 +111,7 @@ map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026
 | Supplier invoices, saved pictures of the map, "Found this item?" | Compare an invoice with the order and delivery; see what changed; a public page for whoever finds an item | Managers; administrators accept and save pictures; the owner switches the page on | A purchase order; an item → **Map**; **Found items** | ✔ | 17 | [Manual](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.md) §13, §15, §16 |
 | Application access | Choose the lowest role that may see, open, change and delete in Zebron POS and Assets & Inventory; stricter than the role rules, never wider | Owner, administrators | **Administration → Application access** | ✔ | 17 | [Manual](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.md) §6 |
 | Refunds and Adjust stock at the till | Refund goods of a receipt; correct stock with a reason | Managers | Till: **Journal**, **Products** | ✔ | 13 | POS manual §11, §13 |
-| Product pictures, **Find an item**, names in French and English | Pictures at the till for cashiers who do not know the goods; each till shows the name in its language | Staff see; managers add | Till: **Find an item**, **Products**; **Assets and inventory → Stock** | **S** | 13, 17 | POS manual §6, §11 |
+| Product pictures, **Find an item**, names in French and English | Pictures at the till for cashiers who do not know the goods; each till shows the name in its language | Staff see; managers add | Till: **Find an item**, **Products**; **Assets and inventory → Stock** | ✔ | 13, 17 | POS manual §6, §11 |
 
 > **Zebron POS:** its live website opened on 5 December 2026
 > ([RN-004](../../01-platform/release-notes/ZEB-PLT-RN-004-2026-12-05.md)); no

@@ -729,6 +729,8 @@ français** et **Nom en anglais**, **Choisir une image**, **Enregistrer**. Comme
 cherchez-le avec le nom dans l’autre langue, puis **⋮ → Trouver un article** : touchez-le
 pour le voir en grand. Passez de **EN** à **FR** et montrez que le nom change.
 
+![Trouver un article, sur un téléphone](/images/guide/pos/find-item.fr.png)
+
 *Exercice :* donnez à un produit une photo prise au téléphone et les deux noms.
 Vendez-le avec la caisse en anglais. Regardez le reçu : quel nom porte-t-il ?
 

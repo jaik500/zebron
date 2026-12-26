@@ -291,6 +291,8 @@ The tills show it to the cashiers. Use your own photos of your goods, on a plain
 background. Zebron makes the picture small. Managers and above change it; only people
 of your organization see it.
 
+![Change the item: both names and the picture](/images/guide/inventory/stock-item.en.png)
+
 **No barcode on the goods?** Open the item, three dots → **Give it a code**,
 then **Print its code**. The tills and the counts can scan it.
 

@@ -765,7 +765,7 @@ refunds, `stores/{s}/refunds`). Collections added: `transfers`, `counts`, `summa
 order for production: `zebron-pos` rules and indexes, functions, platform web, POS
 website. Deleting an organization's POS data keeps `products` and `stockMovements`
 when it has (or had) inventory.
-Product pictures and names (design: ZEB-INV-ARC-001, 15.11): `name` stays the main name
+Product pictures and names (ZEB-PLT-RN-118; design: ZEB-INV-ARC-001, 15.11): `name` stays the main name
 (French first) for older tills, `nameFr` / `nameEn` beside it; a picture is a file
 `organizations/{org}/products/{photo}` of at most 60 KB, its file name in `photo` on the
 catalogue item and on every linked till product. Only `inventoryAction` writes it

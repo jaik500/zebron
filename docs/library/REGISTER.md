@@ -165,6 +165,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-115 | 2026-12-25: note on hidden prices | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-115-2026-12-25.md` |
 | ZEB-PLT-RN-116 | 2026-12-25: compact Staff & Access Management | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-116-2026-12-25.md` |
 | ZEB-PLT-RN-117 | 2026-12-25: inventory map | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-117-2026-12-25.md` |
+| ZEB-PLT-RN-118 | 2026-12-26: product pictures and names in French and English | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-118-2026-12-26.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).

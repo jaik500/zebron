@@ -185,6 +185,8 @@ des produits dans la liste de recherche, sur les touches rapides et à côté du
 dernier scan. Comparez la photo avec ce que tient le client. Un produit sans photo
 se vend de la même façon, et une vente n'attend jamais une photo.
 
+![On tape « sa » : les produits trouvés, avec leurs photos](/images/guide/pos/search.fr.png)
+
 **Les noms.** La caisse montre le nom de chaque produit dans sa langue (**EN** ou
 **FR**), ou son seul nom s'il n'en a qu'un. Vous pouvez chercher avec l'un ou
 l'autre nom, avec ou sans accents.
@@ -193,6 +195,8 @@ l'autre nom, avec ou sans accents.
 produits du magasin, avec leur photo et leur prix. Tapez une partie du nom ou un
 code, ou scannez-le. Touchez un produit pour le voir en grand, avec son prix, son
 code-barres et son PLU. **Retour à la caisse** ramène à votre vente, qui est gardée.
+
+![Trouver un article : tous les produits du magasin, avec leur photo et leur prix](/images/guide/pos/find-item.fr.png)
 
 Pour arrêter une vente, cliquez sur **Annuler la vente** et confirmez. Les
 ventes annulées et les lignes retirées sont notées dans le **Journal** du

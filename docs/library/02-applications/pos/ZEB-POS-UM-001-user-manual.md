@@ -177,6 +177,8 @@ products in the search list, on the quick keys, and next to the last scan.
 Compare the picture with what the customer holds. A product without a picture
 sells just the same, and a sale never waits for a picture.
 
+![Typing “sa”: the products found, with their pictures](/images/guide/pos/search.en.png)
+
 **Names.** The till shows each product's name in the till's language (**EN** or
 **FR**), or its only name when it has one. You can search with either name, with
 or without accents.
@@ -185,6 +187,8 @@ or without accents.
 store, with its picture and price. Type part of a name, or a code, or scan it.
 Tap a product to see it larger, with its price, barcode and PLU. **Back to the
 till** returns to your sale, which is kept.
+
+![Find an item: every product of the store, with its picture and price](/images/guide/pos/find-item.en.png)
 
 To stop a sale, click **Cancel sale** and confirm. Cancelled sales and removed
 lines are recorded in the manager's **Journal**.

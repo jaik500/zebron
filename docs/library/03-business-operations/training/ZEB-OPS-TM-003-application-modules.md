@@ -680,6 +680,8 @@ French** and **Name in English**, **Choose a picture**, **Save**. As cashier, se
 with the other language's name, then **⋮ → Find an item**: tap it to see it larger.
 Switch **EN** / **FR** and show the name change.
 
+![Find an item, on a phone](/images/guide/pos/find-item.en.png)
+
 *Exercise:* give one product a picture taken with a phone and both names. Sell it with
 the till in English. Look at the receipt: which name is on it?
 
