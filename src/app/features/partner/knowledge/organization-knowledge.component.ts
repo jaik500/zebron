@@ -65,7 +65,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
       <header class="border-b border-white/10 bg-gradient-to-r from-[#007979] via-[#00706f] to-[#2a835f]">
         <div class="mx-auto flex max-w-7xl items-start justify-between gap-1 px-4 py-1 sm:flex-wrap sm:items-center sm:gap-3 sm:px-6 lg:px-8">
           <div class="min-w-0 max-sm:flex-1 max-sm:py-1">
-            <div class="flex flex-wrap items-center gap-x-2 gap-y-0.5">
+            <div class="flex flex-wrap items-center gap-x-1 gap-y-0.5 sm:gap-x-2">
               <h1 class="text-xl font-bold text-white sm:text-2xl">{{ 'Knowledge Center' | t }}</h1>
               <span class="inline-flex items-center gap-1">
                 <span class="inline-flex items-center gap-1 rounded-full bg-white/15 px-2 py-0.5 text-xs font-semibold text-white ring-1 ring-inset ring-white/30" [title]="'Only members of {0} can see these articles.' | t: [organizationName()]">
