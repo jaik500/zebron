@@ -38,6 +38,16 @@ import { MatSelectModule } from '@angular/material/select';
 import { CountryService } from '../../../core/country/country.service';
 import { ZEBRON_COUNTRIES, countryCodeFromText, zebronCountry } from '../../../core/country/country';
 import { BUSINESS_TYPES } from '../../../core/country/business-types';
+import {
+  PackageWish,
+  currencyOfCountry,
+  packageChoices,
+  readPackageWish,
+  readWantedApplications,
+  wantedOnlyApplications,
+} from '../../../core/pricing/package-wish';
+import { LocalText, PublishedPricing, pricedApplicationName } from '../../../core/pricing/pricing-core';
+import { PricingService } from '../../pricing/pricing.service';
 
 @Component({
   selector: 'app-organization-application-form',
@@ -84,8 +94,8 @@ import { BUSINESS_TYPES } from '../../../core/country/business-types';
 
         @if (!loadingExistingRequest()) {
 
-          <!-- Error -->
-          @if (errorMessage()) {
+          <!-- The application can't be opened. Errors on saving show in the form, which stays. -->
+          @if (blocked()) {
             <div class="mb-6 rounded-xl border border-red-200 bg-red-50 p-5">
               <h2 class="font-semibold text-red-900">
                 {{ 'Unable to continue' | t }}
@@ -106,7 +116,7 @@ import { BUSINESS_TYPES } from '../../../core/country/business-types';
             </div>
           }
 
-          @if (!errorMessage()) {
+          @if (!blocked()) {
             <form
               [formGroup]="form"
               (ngSubmit)="save('draft')"
@@ -280,7 +290,7 @@ import { BUSINESS_TYPES } from '../../../core/country/business-types';
                   <div>
                     <mat-form-field appearance="outline" class="zb-field">
                       <mat-label>{{ 'Country' | t }}</mat-label>
-                      <mat-select id="countryCode" formControlName="countryCode">
+                      <mat-select id="countryCode" formControlName="countryCode" (selectionChange)="countryChanged($event.value)">
                         @for (item of zebronCountries; track item.code) {
                           <mat-option [value]="item.code">{{ item.name | t }}</mat-option>
                         }
@@ -355,6 +365,46 @@ import { BUSINESS_TYPES } from '../../../core/country/business-types';
                 </div>
               </section>
 
+              <!-- Package: the published ones for this country; a wish for the reviewer, nothing is switched on -->
+              @if (packages().length) {
+                <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm" aria-labelledby="package-title" data-testid="packages">
+                  <div class="bg-brand/60 px-4 py-2 sm:px-6 sm:py-3 lg:px-8">
+                    <h2 id="package-title" class="text-lg font-semibold text-slate-900">{{ 'Package' | t }}</h2>
+                    <p class="mt-1 text-sm text-white/90">{{ 'Choose the package you want, if any.' | t }}</p>
+                  </div>
+
+                  <div class="grid grid-cols-1 items-stretch gap-4 p-3 sm:grid-cols-3 sm:p-6 lg:p-8">
+                    @for (item of packages(); track item.id) {
+                      <button
+                        type="button"
+                        (click)="togglePackage(item)"
+                        class="min-w-0 rounded-xl border p-5 text-left transition"
+                        [attr.aria-pressed]="selectedPackage()?.id === item.id"
+                        [class.border-slate-900]="selectedPackage()?.id === item.id"
+                        [class.bg-slate-50]="selectedPackage()?.id === item.id"
+                        [class.border-slate-200]="selectedPackage()?.id !== item.id"
+                      >
+                        <span class="flex items-start justify-between gap-3">
+                          <span class="min-w-0 break-words font-semibold text-slate-900">{{ local(item.name) }}</span>
+                          @if (selectedPackage()?.id === item.id) {
+                            <span class="text-lg font-bold text-slate-900" aria-hidden="true">✓</span>
+                          }
+                        </span>
+                        @if (item.description) {
+                          <span class="mt-1 block break-words text-sm text-slate-500">{{ local(item.description) }}</span>
+                        }
+                        <span class="mt-2 block break-words text-sm text-slate-700">{{ applicationNames(item.applications) }}</span>
+                      </button>
+                    }
+                  </div>
+
+                  <p class="px-4 pb-4 text-sm text-slate-600 sm:px-6 lg:px-8">
+                    {{ 'Nothing is paid here. Zebron contacts you to agree the details before the package is switched on.' | t }}
+                    <a routerLink="/pricing" target="_blank" class="font-semibold text-brand underline">{{ 'See the prices' | t }}</a>
+                  </p>
+                </section>
+              }
+
               <!-- Requested Applications -->
              <section
   class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
@@ -366,7 +416,7 @@ import { BUSINESS_TYPES } from '../../../core/country/business-types';
                   </h2>
 
                   <p class="mt-1 text-sm text-white/90">
-                    {{ 'Select the applications your organization would like to use.' | t }}
+                    {{ (packages().length ? 'Add applications to your package, or choose them without a package.' : 'Select the applications your organization would like to use.') | t }}
                   </p>
                 </div>
 
@@ -403,14 +453,35 @@ import { BUSINESS_TYPES } from '../../../core/country/business-types';
                     </button>
                   }
 
+                  <!-- Recorded for the reviewer only: switched on later, once agreed -->
+                  @for (application of wantedOnly(); track application.id) {
+                    <button
+                      type="button"
+                      (click)="toggleWanted(application.id)"
+                      class="rounded-xl border p-5 text-left transition"
+                      [attr.aria-pressed]="wantedApplications().has(application.id)"
+                      [class.border-slate-900]="wantedApplications().has(application.id)"
+                      [class.bg-slate-50]="wantedApplications().has(application.id)"
+                      [class.border-slate-200]="!wantedApplications().has(application.id)"
+                    >
+                      <span class="flex items-start justify-between gap-3">
+                        <span>
+                          <span class="block font-semibold text-slate-900">{{ applicationNames([application.id]) }}</span>
+                          <span class="mt-1 block text-sm text-slate-500">{{ application.description | t }}</span>
+                          <span class="mt-1 block text-xs text-slate-600">{{ 'Switched on after Zebron agrees the details with you.' | t }}</span>
+                        </span>
+                        @if (wantedApplications().has(application.id)) {
+                          <span class="text-lg font-bold text-slate-900" aria-hidden="true">✓</span>
+                        }
+                      </span>
+                    </button>
+                  }
+
                 </div>
 
-                @if (
-                  submittingAttempted() &&
-                  selectedApplications().size === 0
-                ) {
-                  <p class="mt-3 text-sm text-red-600">
-                    {{ 'Select at least one application before submitting.' | t }}
+                @if (submittingAttempted() && nothingChosen()) {
+                  <p class="px-4 pb-4 text-sm text-red-600 sm:px-6 lg:px-8">
+                    {{ (packages().length ? 'Choose a package or at least one application before submitting.' : 'Select at least one application before submitting.') | t }}
                   </p>
                 }
 
@@ -581,11 +652,83 @@ export class OrganizationApplicationFormComponent
 
   readonly errorMessage = signal<string | null>(null);
 
+  /** The application could not be opened, so there is no form to show. */
+  readonly blocked = signal(false);
+
   readonly selectedApplications = signal<Set<string>>(
     new Set<string>(),
   );
 
   readonly isEditing = signal(false);
+
+  // ------------------------------------------------------------
+  // Package and applications wanted: for the reviewer only
+  // (core/pricing/package-wish.ts). Approval switches on
+  // selectedApplications, never these.
+  // ------------------------------------------------------------
+
+  private readonly pricingService = inject(PricingService);
+  private readonly pricing = signal<PublishedPricing | null>(null);
+  private readonly currency = signal(currencyOfCountry(inject(CountryService).country()));
+
+  readonly selectedPackage = signal<PackageWish | null>(null);
+  readonly wantedApplications = signal<ReadonlySet<string>>(new Set<string>());
+
+  private readonly offered = computed(() => packageChoices(this.pricing(), this.currency()));
+
+  /** The published packages; a saved choice also shows while the prices can't be read. */
+  readonly packages = computed<(PackageWish & { description?: LocalText })[]>(() => {
+    const offered = this.offered();
+    const saved = this.selectedPackage();
+    return saved && !offered.some((item) => item.id === saved.id) ? [...offered, saved] : offered;
+  });
+
+  readonly wantedOnly = computed(() =>
+    [...new Set([...wantedOnlyApplications(this.offered()), ...this.wantedApplications()])].map((id) => ({
+      id,
+      description:
+        id === 'pos'
+          ? 'Sell at the counter: till, receipts and daily sales.'
+          : 'Track equipment and stock, with requests and approvals.',
+    })),
+  );
+
+  readonly nothingChosen = computed(
+    () => !this.selectedApplications().size && !this.wantedApplications().size && !this.selectedPackage(),
+  );
+
+  togglePackage(item: PackageWish): void {
+    const { id, name, applications } = item;
+    this.selectedPackage.update((current) => (current?.id === id ? null : { id, name, applications }));
+  }
+
+  toggleWanted(id: string): void {
+    this.wantedApplications.update((current) => new Set(current.has(id) ? [...current].filter((item) => item !== id) : [...current, id]));
+  }
+
+  /** Each country has its own packages: a choice the new country does not have is removed. */
+  countryChanged(countryCode: string): void {
+    const currency = currencyOfCountry(countryCode);
+    if (currency === this.currency()) return;
+    this.currency.set(currency);
+    this.keepOffered();
+  }
+
+  /** Removes a choice that is not offered (another country, or hidden since the draft was saved). */
+  private keepOffered(): void {
+    const offered = this.offered();
+    this.selectedPackage.update((chosen) => (offered.some((item) => item.id === chosen?.id) ? chosen : null));
+    const available = wantedOnlyApplications(offered);
+    this.wantedApplications.update((current) => new Set([...current].filter((id) => available.includes(id))));
+  }
+
+  local(text: LocalText): string {
+    return text[this.i18n.language() === 'fr' ? 'fr' : 'en'];
+  }
+
+  applicationNames(ids: readonly string[]): string {
+    return ids.map((id) => pricedApplicationName(id, this.i18n.language())).join(', ');
+  }
 
   readonly availableApplications = [
     {
@@ -684,6 +827,12 @@ export class OrganizationApplicationFormComponent
   });
 
   async ngOnInit(): Promise<void> {
+    // Not awaited: without published prices the form works, without packages.
+    void this.pricingService.load().then((pricing) => {
+      this.pricing.set(pricing);
+      if (pricing) this.keepOffered();
+    });
+
     const requestId =
       this.route.snapshot.paramMap.get('id');
 
@@ -768,6 +917,7 @@ export class OrganizationApplicationFormComponent
       );
 
     } finally {
+      this.blocked.set(this.errorMessage() !== null);
       this.loadingExistingRequest.set(false);
     }
   }
@@ -828,6 +978,11 @@ export class OrganizationApplicationFormComponent
         request.requestedApplications ?? [],
       ),
     );
+
+    this.currency.set(currencyOfCountry(this.form.controls.countryCode.value));
+    this.selectedPackage.set(readPackageWish(request.wantedPackage));
+    this.wantedApplications.set(new Set(readWantedApplications(request.wantedApplications)));
+    if (this.pricing()) this.keepOffered();
   }
 
   toggleApplication(
@@ -958,9 +1113,11 @@ export class OrganizationApplicationFormComponent
         return;
       }
 
-      if (this.selectedApplications().size === 0) {
+      if (this.nothingChosen()) {
         this.errorMessage.set(
-          'Please select at least one application.',
+          this.packages().length
+            ? 'Choose a package or at least one application before submitting.'
+            : 'Please select at least one application.',
         );
         return;
       }
@@ -997,6 +1154,10 @@ export class OrganizationApplicationFormComponent
 
   requestedApplications:
     Array.from(this.selectedApplications()),
+
+  // Always sent, so that removing a choice from a draft is saved too.
+  wantedPackage: this.selectedPackage(),
+  wantedApplications: Array.from(this.wantedApplications()),
 
   status,
 

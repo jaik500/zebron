@@ -10,6 +10,7 @@ import { PwaService } from '../../services/pwa.service';
 import { AssistantVisibilityService } from '../../services/assistant-visibility.service';
 import { ZEBRON_SOCIAL_LINKS } from '../../config/social-links';
 import { TranslatePipe } from '../../i18n/translate.pipe';
+import { SiteStatusService } from '../../site-status/site-status.service';
 
 /**
  * Site footer.
@@ -69,6 +70,9 @@ import { TranslatePipe } from '../../i18n/translate.pipe';
           </div>
           <nav class="mt-2 text-sm leading-7 text-white/75" [attr.aria-label]="'Footer' | t">
             <a routerLink="/apps" class="hover:text-white">{{ 'All apps' | t }}</a><span class="mx-1.5 text-white/30" aria-hidden="true">·</span>
+            @if (siteStatus.pricesPublished()) {
+              <a routerLink="/pricing" class="hover:text-white">{{ 'Zebron prices' | t }}</a><span class="mx-1.5 text-white/30" aria-hidden="true">·</span>
+            }
             <a routerLink="/about" class="hover:text-white">{{ 'About' | t }}</a><span class="mx-1.5 text-white/30" aria-hidden="true">·</span>
             <a routerLink="/jobs" class="hover:text-white">{{ 'Jobs' | t }}</a><span class="mx-1.5 text-white/30" aria-hidden="true">·</span>
             <a routerLink="/contact" class="hover:text-white">Contact</a>
@@ -128,6 +132,9 @@ import { TranslatePipe } from '../../i18n/translate.pipe';
             <h2 id="zb-footer-explore" class="text-sm font-semibold text-white">{{ 'Explore' | t }}</h2>
             <ul class="mt-3 space-y-2">
               <li><a routerLink="/apps" class="zb-footer-link">{{ 'All Zebron apps' | t }}</a></li>
+              @if (siteStatus.pricesPublished()) {
+                <li><a routerLink="/pricing" class="zb-footer-link">{{ 'Zebron prices' | t }}</a></li>
+              }
               <li><a routerLink="/about" class="zb-footer-link">{{ 'About Zebron' | t }}</a></li>
               <li><a routerLink="/jobs" class="zb-footer-link">{{ 'Job Board' | t }}</a></li>
               <li><a routerLink="/community" class="zb-footer-link">RondConnect</a></li>
@@ -176,6 +183,8 @@ export class FooterComponent {
   private readonly auth = inject(AuthService);
   private readonly router = inject(Router);
   protected readonly assistant = inject(AssistantVisibilityService);
+  /** The Prices link shows once prices are published (Admin → Prices). */
+  protected readonly siteStatus = inject(SiteStatusService);
 
   private readonly url = toSignal(
     this.router.events.pipe(

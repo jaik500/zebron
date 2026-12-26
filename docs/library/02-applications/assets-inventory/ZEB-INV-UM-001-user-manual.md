@@ -3,7 +3,7 @@ id: ZEB-INV-UM-001
 title: "Zebron Assets & Inventory: User manual"
 application: Zebron Assets & Inventory
 type: User manual
-version: 1.2
+version: 1.5
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -60,7 +60,7 @@ each group opens on the page you used last.
 | --- | --- |
 | **Assets** | Assets, My equipment, Returns, Found items, Book value |
 | **Stock and purchasing** (phones: **Stock**) | Stock, Counts, Transfers, Catalogue, Suppliers, Purchase orders |
-| **Requests and support** (phones: **Requests**) | Requests, Help desk, Reminders |
+| **Requests and support** (phones: **Requests**) | Requests, My approvals, Help desk, Reminders |
 
 ![The three groups on a phone, with the pages of Assets below](/images/guide/inventory/menu-assets.en.png)
 
@@ -72,6 +72,19 @@ equipment** and **Requests**, without groups. The bar and the menu stay at the t
 while you scroll; on a phone, the bar and the groups do.
 
 ![On a phone, Rules is in the three dots](/images/guide/inventory/menu-rules.en.png)
+
+### My approvals (managers and above)
+
+**Requests and support → My approvals** shows everything that waits for your
+decision, the longest waiting first: purchase requests, service requests, planned
+changes and finished counts. The number beside the name says how many. Open
+a line to read it, then decide on its own page.
+
+![My approvals on a phone: a purchase request, a planned change and a count](/images/guide/inventory/approvals.en.png)
+
+A request or a planned change appears only for the people the approval rules allow
+to decide it, never for the person who asked. A finished count appears for every
+manager.
 
 ### If something is limited for your role
 
@@ -373,6 +386,8 @@ Press an item, then **Open record**, **Centre here**, **Expand** (one more step)
 or **What is affected**. The lists at the top show only one relationship or one
 kind of item. The map stops at 150 items.
 
+![The map on a phone: a list whose arrows open the links](/images/guide/inventory/map-phone.en.png)
+
 ### What is affected
 
 This list answers "what stops if this stops?". It follows the relationships up
@@ -387,6 +402,8 @@ before **Send to repair**, **Take out of use**, **Dispose** and **Mark lost**.
 Warn the people concerned, then press **Continue**, or **Cancel**. The history
 says that the warning was seen.
 
+![The warning before an item goes to repair: what else is affected](/images/guide/inventory/impact-warning.en.png)
+
 Staff do not see people in the map or the list; managers do.
 
 ## 12. Problems and tickets
@@ -397,6 +414,8 @@ Staff do not see people in the map or the list; managers do.
    (staff and above), and press **Report a problem**.
 2. Write what is wrong, and say whether it can still be used.
 3. Press **Send**. You get a ticket number.
+
+![Report a problem: what is wrong, and whether it can still be used](/images/guide/inventory/report-problem.en.png)
 
 The managers of your organization answer. Follow the ticket under **Help &
 Support → My tickets**.
@@ -446,7 +465,9 @@ and press **Request these**. The low items are already in the request.
 
 ### Approve (managers and above)
 
-**Requests → Waiting for me** lists what you can decide.
+**Requests and support → My approvals** lists what you can decide.
+
+![The buttons to decide on a purchase request](/images/guide/inventory/approve-request.en.png)
 
 | Button | What happens |
 | --- | --- |
@@ -660,6 +681,8 @@ or contract can have its own times; they count for tickets linked to it.
   hours, and when the ticket is passed on to Zebron Support.
 - **Help desk → Response times** shows what is **Late now** and the share answered and
   solved in time in the last 30 or 90 days.
+- Switched off, the list of late tickets empties. Switched on again, the tickets still
+  open are measured again.
 - Managers get one notification a day for everything late, together with the other
   reminders (chapter 14).
 - The people who ask do not see these times. Public holidays are counted as normal days.
@@ -776,4 +799,7 @@ help**.
 | 0.12 | 2026-12-23 | Zebron platform team (written with Claude) | Book value and Found items: the explanation is behind ⓘ on phones. Owner approval needed |
 | 1.0 | 2026-12-24 | Zebron owner | Approved ("approve"): first approved version, same text as 0.12 |
 | 1.1 | 2026-12-24 | Zebron platform team (written with Claude) | §2: the menu in three groups, Rules behind a gear. Owner approval needed |
-| 1.2 | 2026-12-24 | Zebron platform team (written with Claude) | §8: names in French and English, and a picture, for each stock item. Owner approval needed |
+| 1.2 | 2026-12-24 | Zebron platform team (written with Claude) | §2 and purchase requests: My approvals. Owner approval needed |
+| 1.3 | 2026-12-24 | Zebron platform team (written with Claude) | Help desk: switching response times off empties the list of late tickets. Owner approval needed |
+| 1.4 | 2026-12-25 | Zebron platform team (drafted with Claude) | Chapters 11 and 12: pictures of the map, the warning and Report a problem. Owner approval needed |
+| 1.5 | 2026-12-24 | Zebron platform team (written with Claude) | §8: names in French and English, and a picture, for each stock item. Owner approval needed |

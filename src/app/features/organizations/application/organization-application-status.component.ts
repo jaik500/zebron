@@ -15,6 +15,9 @@ import {
 import { Timestamp } from 'firebase/firestore';
 
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
+import { I18nService } from '../../../core/i18n/i18n.service';
+import { readPackageWish, readWantedApplications } from '../../../core/pricing/package-wish';
+import { pricedApplicationName } from '../../../core/pricing/pricing-core';
 
 @Component({
   selector: 'app-organization-application-status',
@@ -302,6 +305,21 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
                 </span>
               }
             </div>
+
+            @if (wantedPackage(); as wanted) {
+              <p class="mt-4 text-xs font-medium uppercase tracking-wide text-slate-500">{{ 'Package wanted' | t }}</p>
+              <p class="mt-1 break-words text-sm font-semibold text-slate-900">{{ wanted }}</p>
+            }
+            @if (wantedApplications().length) {
+              <div class="mt-3 flex flex-wrap gap-2">
+                @for (name of wantedApplications(); track name) {
+                  <span class="rounded-full border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700">{{ name }}</span>
+                }
+              </div>
+            }
+            @if (wantedPackage() || wantedApplications().length) {
+              <p class="mt-2 text-sm text-slate-500">{{ 'Agreed with Zebron before being switched on.' | t }}</p>
+            }
           </section>
 
           <!-- Dates -->
@@ -375,6 +393,8 @@ export class OrganizationApplicationStatusComponent implements OnInit {
   readonly loading = signal(true);
 
   readonly submitting = signal(false);
+
+  private readonly i18n = inject(I18nService);
 
   readonly request = signal<OrganizationApplicationRequest | null>(null);
 
@@ -517,6 +537,16 @@ export class OrganizationApplicationStatusComponent implements OnInit {
 
     return labels[status];
   }
+
+  /** What the applicant wants beyond the requested applications (core/pricing/package-wish.ts). */
+  protected readonly wantedPackage = computed(() => {
+    const wanted = readPackageWish(this.request()?.wantedPackage);
+    return wanted ? wanted.name[this.i18n.language() === 'fr' ? 'fr' : 'en'] : '';
+  });
+
+  protected readonly wantedApplications = computed(() =>
+    readWantedApplications(this.request()?.wantedApplications).map((id) => pricedApplicationName(id, this.i18n.language())),
+  );
 
   applicationLabel(application: string): string {
     const labels: Record<string, string> = {

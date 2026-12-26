@@ -160,4 +160,6 @@ export const FR_APPS: Readonly<Record<string, string>> = {
   "Choose a time to meet the Zebron team: coaching, resume reviews, help with your account and more. No account needed.": "Choisissez un moment pour rencontrer l’équipe Zebron : accompagnement, révision de CV, aide avec votre compte et plus. Aucun compte nécessaire.",
   "For anyone who wants to talk with us": "Pour toute personne qui veut nous parler",
   "Book a time": "Réserver un moment",
+  "Zebron prices": "Tarifs Zebron",
+  "What each application and package costs, and what is free.": "Ce que coûte chaque application et chaque formule, et ce qui est gratuit.",
 };

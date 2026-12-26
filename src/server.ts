@@ -24,6 +24,7 @@ import { PAGE_SIZE, detachedText, readInPages } from './server/firestore-pages';
 import { formatMoney } from './app/core/country/money';
 import { cleanVitalsRecord, VITALS_ENDPOINT } from './app/core/performance/web-vitals';
 import { registerInsightsRoutes } from './server/insights-routes';
+import { registerPricing } from './server/pricing';
 import { registerSiteStatus } from './server/site-status';
 import { refuseBadAddress } from './server/bad-address';
 
@@ -462,8 +463,13 @@ app.use(VITALS_ENDPOINT, (_error: unknown, _req: express.Request, res: express.R
   res.status(400).end();
 });
 
-/** Maintenance mode and application switches, for every visitor (src/server/site-status.ts). */
-registerSiteStatus(app, adminFirestore);
+/**
+ * The published prices (src/server/pricing.ts), and what every visitor's page
+ * needs to know: maintenance mode, application switches and whether prices are
+ * published (src/server/site-status.ts).
+ */
+const pricing = registerPricing(app, adminFirestore);
+registerSiteStatus(app, adminFirestore, () => pricing.published());
 
 app.get('/api/jobs/open', async (req, res) => {
   try {
@@ -913,7 +919,14 @@ async function buildSitemap(): Promise<string> {
       .filter(Boolean)
       .join('');
 
-    const [jobUrls, contentUrls] = await Promise.all([jobSitemapUrls(), contentSitemapUrls()]);
+    const [jobUrls, contentUrls, pricesPublished] = await Promise.all([jobSitemapUrls(), contentSitemapUrls(), pricing.published()]);
+    // Only once an administrator has published prices (Admin → Prices).
+    const pricingUrl = pricesPublished
+      ? `
+  <url>
+    <loc>https://zebron.org/pricing</loc>
+  </url>`
+      : '';
 
     const staticUrls = `
   <url>
@@ -986,7 +999,7 @@ async function buildSitemap(): Promise<string> {
 
     return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset
-  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${staticUrls}${resourceUrls}${contentUrls}${jobUrls}
+  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${staticUrls}${pricingUrl}${resourceUrls}${contentUrls}${jobUrls}
 </urlset>`;
 }
 
@@ -1313,7 +1326,7 @@ async function withIpCountry(response: Response, country: CountryCode | null): P
  */
 app.use((req, res, next) => {
   const ipCountry = requestIpCountry(req);
-  const context: ZebronRequestContext = { ipCountry, directoryJson: () => directory().then((payload) => payload.json) };
+  const context: ZebronRequestContext = { ipCountry, directoryJson: () => directory().then((payload) => payload.json), pricing: () => pricing.current() };
   angularApp
     .handle(req, context)
     .then(async (response) =>

@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { Router } from '@angular/router';
 import { HotToastService } from '@ngxpert/hot-toast';
 import { QueryDocumentSnapshot } from 'firebase/firestore';
 
+import { LocalDatePipe } from '../../../core/i18n/local-date.pipe';
 import { I18nService } from '../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { InventoryBar } from '../inventory-bar.service';
@@ -19,7 +19,7 @@ import { StockService } from './stock.service';
   selector: 'app-transfers',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, FormsModule, MatIconModule, TranslatePipe],
+  imports: [LocalDatePipe, FormsModule, MatIconModule, TranslatePipe],
   template: `
     @if (error()) { <p class="card error mb-3 p-4" role="alert">{{ error() }}</p> }
     @if (list() === null) {

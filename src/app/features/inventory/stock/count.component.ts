@@ -1,11 +1,11 @@
 import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, computed, effect, inject, signal, untracked, viewChild } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { HotToastService } from '@ngxpert/hot-toast';
 
 import { firebaseAuth } from '../../../core/services/firebase-config';
+import { LocalDatePipe } from '../../../core/i18n/local-date.pipe';
 import { I18nService } from '../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { BarItem, InventoryBar } from '../inventory-bar.service';
@@ -31,7 +31,7 @@ const SEND_WAIT_MS = 12_000;
   selector: 'app-count',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, FormsModule, MatIconModule, RouterLink, TranslatePipe, CameraViewComponent],
+  imports: [LocalDatePipe, FormsModule, MatIconModule, RouterLink, TranslatePipe, CameraViewComponent],
   template: `
     <a [routerLink]="[base(), 'counts']" class="inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline"><mat-icon class="!h-4 !w-4 !text-[16px]">arrow_back</mat-icon>{{ 'All counts' | t }}</a>
     @if (error()) { <p class="card error mt-3 p-3" role="alert" data-testid="count-error">{{ error() }}</p> }

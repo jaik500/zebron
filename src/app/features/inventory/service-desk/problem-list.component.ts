@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
 import { QueryDocumentSnapshot } from 'firebase/firestore';
 
+import { LocalDatePipe } from '../../../core/i18n/local-date.pipe';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { FIELD_STYLES } from '../inventory-ui';
 import { InventoryService } from '../inventory.service';
@@ -17,7 +17,7 @@ import { Work } from './work';
   selector: 'app-problem-list',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, FormsModule, MatIconModule, RouterLink, TranslatePipe],
+  imports: [LocalDatePipe, FormsModule, MatIconModule, RouterLink, TranslatePipe],
   template: `
     <p class="m-0 text-sm text-slate-600">{{ 'When several tickets have the same cause, put them together here: find the cause once, and keep the solution for the next time.' | t }}</p>
     <div class="mt-3 flex flex-wrap items-center gap-2">

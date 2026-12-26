@@ -19,6 +19,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { I18nService } from '../../../core/i18n/i18n.service';
 import { AuthService } from '../../../core/services/auth.service';
 import { FeatureConfigService } from '../../../core/services/feature-config.service';
+import { SiteStatusService } from '../../../core/site-status/site-status.service';
 import { PUBLIC_APP_GROUPS, PUBLIC_APPS, PublicApp } from './public-apps';
 
 const FAVORITES_KEY = 'zebron:apps:favorites';
@@ -253,6 +254,15 @@ interface AppCard extends PublicApp {
                 </div>
               }
             </div>
+
+            <!-- Prices: only once an administrator has published them -->
+            @if (group.key === 'organizations' && siteStatus.pricesPublished()) {
+              <a routerLink="/pricing" class="mt-4 flex items-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 transition hover:border-brand/40 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand/25" data-testid="apps-prices">
+                <mat-icon class="shrink-0 text-emerald-700" aria-hidden="true">sell</mat-icon>
+                <span class="min-w-0 flex-1 text-sm text-slate-700"><strong class="text-navy">{{ 'Zebron prices' | t }}</strong><br />{{ 'What each application and package costs, and what is free.' | t }}</span>
+                <mat-icon class="shrink-0 text-brand" aria-hidden="true">arrow_forward</mat-icon>
+              </a>
+            }
           </section>
         }
       </div>
@@ -283,6 +293,7 @@ export class AppsDirectoryComponent {
   private readonly features = inject(FeatureConfigService);
   private readonly auth = inject(AuthService);
   private readonly i18n = inject(I18nService);
+  protected readonly siteStatus = inject(SiteStatusService);
 
   protected readonly search = signal('');
 

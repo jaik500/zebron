@@ -12,7 +12,7 @@ describe('the menu of Assets & Inventory', () => {
     expect(seen(3)).toEqual({
       assets: ['', 'mine', 'returns', 'found', 'value'],
       stock: ['stock', 'counts', 'transfers', 'catalogue', 'suppliers', 'orders'],
-      requests: ['requests', 'desk', 'reminders'],
+      requests: ['requests', 'approvals', 'desk', 'reminders'],
     });
     expect(seen(5)).toEqual(seen(3));
   });
@@ -20,7 +20,7 @@ describe('the menu of Assets & Inventory', () => {
   it('has every page once', () => {
     const paths = MENU_GROUPS.flatMap((group) => group.pages.map((page) => page.path));
     expect(new Set(paths).size).toBe(paths.length);
-    expect(paths).toHaveLength(14);
+    expect(paths).toHaveLength(15);
   });
 
   it('knows the group of an address', () => {

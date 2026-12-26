@@ -10,6 +10,7 @@ import { partnerRoleGuard } from './core/guards/partner-role.guard';
 import { applicationAccessGuard } from './core/guards/application-access.guard';
 import { resourceResolver } from './features/resources/resolvers/resource.resolver';
 import { bootcampDirectoryResolver } from './features/bootcamps/bootcamp-directory.resolver';
+import { pricingResolver } from './features/pricing/pricing.service';
 import { testCenterOrganizationGuard } from './core/guards/test-center-organization.guard';
 import { leaveCourseBuilderGuard } from './features/courses/builder/leave-course-builder.guard';
 import { leaveDashboardsGuard } from './features/dashboards/leave-dashboards.guard';
@@ -108,6 +109,19 @@ export const routes: Routes = [
             title: 'Zebron | All apps',
         },
         loadComponent: () => import('./features/apps/pages/apps-directory.component').then((m) => m.AppsDirectoryComponent),
+    },
+    // -----------------------------------------------------
+    // PRICES (published in Admin → Prices; until then, "being prepared")
+    // -----------------------------------------------------
+    {
+        path: 'pricing',
+        data: {
+            title: 'Zebron prices',
+        },
+        resolve: {
+            pricing: pricingResolver,
+        },
+        loadComponent: () => import('./features/pricing/pricing-page.component').then((m) => m.PricingPageComponent),
     },
     // -----------------------------------------------------
     // BLOG (public; Zebron admins write and manage)
@@ -2295,6 +2309,18 @@ export const routes: Routes = [
             title: 'Admin | Country profiles',
         },
         loadComponent: () => import('./features/admin/pages/country-profiles/country-profiles.component').then((m) => m.CountryProfilesComponent),
+    },
+    // -----------------------------------------------------
+    // ADMIN PRICES (/pricing)
+    // -----------------------------------------------------
+    {
+        path: 'admin/pricing',
+        canActivate: [adminGuard],
+        canDeactivate: [(page: { canLeave?: () => boolean | Promise<boolean> }) => page?.canLeave?.() ?? true],
+        data: {
+            title: 'Admin | Prices',
+        },
+        loadComponent: () => import('./features/admin/pages/pricing/pricing-admin.component').then((m) => m.PricingAdminComponent),
     },
     // -----------------------------------------------------
     // ADMIN HELP ASSISTANT SETTINGS

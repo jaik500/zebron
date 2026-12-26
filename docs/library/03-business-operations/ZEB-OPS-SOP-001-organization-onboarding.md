@@ -3,13 +3,13 @@ id: ZEB-OPS-SOP-001
 title: "SOP: Organization onboarding"
 application: Business operations
 type: Standard operating procedure
-version: 1.3
+version: 1.4
 status: Draft
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-06
 created: 2026-12-05
-last_reviewed: 2026-12-23
+last_reviewed: 2026-12-25
 next_review: 2027-06-06
 classification: Internal
 language: en
@@ -56,11 +56,11 @@ organization whose owner has finished setup and whose team can sign in.
 | 1 | Open **Admin → Control Center → Overview** and click the organization sign-ups number, or go to `/admin/organizations/applications`. | Reviewer | The **Organization Applications** list, with the new application as **Submitted**. | Press the reload button on the list. If it is still missing, the applicant may have only saved a draft: ask them to choose **Submit Application**. |
 | 2 | Open the application and press **Start Review**. | Reviewer | Status **Under Review**; the applicant sees "Under Review" on **View application status**. | Only a **Submitted** application can be reviewed. If the button fails, sign out and in again (your administrator access is on your sign-in) and retry. |
 | 3 | Check the organization information: name, country, website or phone, the primary contact's name and email, and **which account sent the application**: that account becomes the owner. The page does not show the type of business, NIU or RCCM; ask by email if you need them. | Reviewer | Details are complete and plausible; the applicant is the person who should be owner. | Contact the applicant from the contact mailbox. If they cannot fix it, reject in step 5 with the reason. |
-| 4 | Check the applications requested against what Zebron offers and what the organization's type of business needs. | Reviewer | Each requested application is switched on platform-wide. | Note anything Zebron cannot provide yet in your reply to the applicant; it can be requested later from **Contract & Billing**. |
+| 4 | Check the applications requested against what Zebron offers and what the organization's type of business needs. If the yellow box **Wanted: agree this with the applicant** is shown, note the package or applications they want, check on the Prices page that Zebron still offers them, and agree the price and details with the primary contact. | Reviewer | Each requested application is switched on platform-wide. You and the applicant agree on the package. | Note anything Zebron cannot provide yet in your reply to the applicant; it can be requested later from **Contract & Billing**. |
 | 5 | To refuse: type a clear **Rejection Reason** and press **Reject Application**. | Reviewer | Status **Rejected**; the applicant sees the reason. Stop here. | The button stays grey until a reason is typed. |
-| 6 | To accept: press **Approve Application**. | Reviewer | The application is approved and provisioning runs on its own: **Approved → Provisioning → Onboarding**. The organization is created, the account that applied becomes its **Owner**, and the requested applications are switched on with country, currency, time zone and language set from the country. | If it stops at **Approved** or **Provisioning**, or shows an error, see section 7 (**Recover Provisioning**). |
+| 6 | To accept: press **Approve Application**. | Reviewer | The application is approved and provisioning runs on its own: **Approved → Provisioning → Onboarding**. The organization is created, the account that applied becomes its **Owner**, and the **Requested Applications** are switched on with country, currency, time zone and language set from the country. What is in the **Wanted** box is **not** switched on. | If it stops at **Approved** or **Provisioning**, or shows an error, see section 7 (**Recover Provisioning**). |
 | 7 | Open **Admin → Organizations** and find the new organization. | Reviewer | Its card shows the organization with status Onboarding and the owner. **View/Edit → Applications** lists the requested applications as active. | Use **Recover Provisioning** on the application (section 7). |
-| 8 | Write to the owner from the contact mailbox: the application is approved; sign in at zebron.org, open **Partner Portal**, **Enter** the organization and finish the setup; link to the Knowledge Center articles "Completing organization onboarding" and "Inviting people and changing roles". | Reviewer | The owner has the email. | If it bounces, check the primary contact email in the application. |
+| 8 | Write to the owner from the contact mailbox: the application is approved; sign in at zebron.org, open **Partner Portal**, **Enter** the organization and finish the setup; if a package was agreed, name its applications and ask the owner to request each one in **Contract & Billing → Applications** (you approve them in step 12); link to the Knowledge Center articles "Completing organization onboarding" and "Inviting people and changing roles". | Reviewer | The owner has the email. | If it bounces, check the primary contact email in the application. |
 | 9 | Complete onboarding: **Organization Profile**, **Owner Profile**, **Invite Team** (can be skipped), **Configuration**, then **Go to Partner Dashboard**. | Owner | Application status **Active**; the owner lands on the organization dashboard. | Owner follows ZEB-PLT-UM-001 §4. If a step will not save, they open a support ticket (**My Account → Help & Support**). |
 | 10 | Invite the team from **Administration → Staff & Access Management → Invite member**. | Owner | Invited people accept and appear as members with their roles. | ZEB-PLT-UM-001 §6 lists the invitation messages and what each means. |
 | 11 | About one week later, check the organization in **Admin → Organizations** and its **Contract & Billing** requests in **Admin → Partner Requests**. | Reviewer | The organization is Active, has members, and its owner has accepted the partner agreement. | If onboarding is not finished, write to the owner again and offer a call. |
@@ -88,6 +88,7 @@ organization whose owner has finished setup and whose team can sign in.
 | The owner has left, or the wrong person applied and is the owner | After approval, use **Transfer ownership** (the owner requests it in **Contract & Billing**, or you approve it in **Admin → Partner Requests**). |
 | The application claims a company seen on the job board (it came from **Claim its page** on a job, so the name matches an employer of jobs copied from other sites) | Check the applicant really represents that company: the primary contact's email is on the company's own domain, or the website or phone confirms it. If not, reject with the reason. After approval, the copied jobs stay as they are (they are not linked to the new organization); the organization posts its own jobs. |
 | The organization is a duplicate of one that exists | Reject with the reason and tell them which organization to join (an owner there can invite them). |
+| No agreement on the package | Approve without it if the organization still wants Zebron: nothing in the **Wanted** box is switched on. Otherwise reject with the reason. |
 | An application they asked for is switched off platform-wide | Approve with what is available and tell them; they request the rest from **Contract & Billing** later. |
 | The organization is in a country Zebron does not support yet | Approve if the applications they need work without local payment or tax rules; otherwise reject with the reason and keep their contact. |
 
@@ -118,3 +119,4 @@ organization whose owner has finished setup and whose team can sign in.
 | 1.1 | 2026-12-13 | Zebron platform team (written with Claude) | §7: applications that claim a company seen on the job board (network plan 2d) |
 | 1.2 | 2026-12-22 | Zebron platform team (written with Claude) | §6: the Partner Portal lists only organizations provisioned by this procedure; Zebron Jobs company records are not listed |
 | 1.3 | 2026-12-23 | Zebron platform team (written with Claude) | Steps 3 and 6: the owner is the account that applied, not the primary contact; fields the review page does not show. Owner approval needed |
+| 1.4 | 2026-12-25 | Zebron platform team (written with Claude) | Steps 4, 6 and 8 and §7: the package an applicant wants, agreed before its applications are requested. Owner approval needed |

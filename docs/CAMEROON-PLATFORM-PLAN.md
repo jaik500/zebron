@@ -60,7 +60,7 @@ Cameroon shapes the product, not just its translation.
 | Payments | MTN Mobile Money, Orange Money | POS records them; no payment provider yet |
 | Connectivity | Offline-capable where it matters (POS first) | POS offline journal (prototype) |
 | Notifications | WhatsApp, SMS, email | Email and WhatsApp links today; no SMS provider yet |
-| Pricing | Affordable monthly and annual subscriptions in FCFA | Not built |
+| Pricing | Affordable monthly and annual subscriptions in FCFA | Public Prices page and Admin → Prices built (24 December 2026); prices not published; billing and payment not built |
 | Countries | Country-aware, other countries later without redesign | `core/country` (US, CM) |
 
 ## Architecture: how applications are hosted

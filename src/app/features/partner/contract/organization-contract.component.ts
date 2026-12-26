@@ -20,6 +20,7 @@ import { httpsCallable } from 'firebase/functions';
 import { ApplicationRegistryService } from '../../../core/services/application-registry.service';
 import { firebaseFunctions } from '../../../core/services/firebase-config';
 import { PageTitleService } from '../../../core/services/page-title.service';
+import { SiteStatusService } from '../../../core/site-status/site-status.service';
 import { ContractPdfService } from './contract-pdf.service';
 import {
   ContractOverview,
@@ -360,6 +361,9 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
                 </dl>
                 <p class="mt-4 rounded-lg bg-gray-50 p-3 text-xs text-gray-600">
                   {{ 'No fees are set up for your organization. Any pricing will be agreed with Zebron and shown here.' | t }}
+                  @if (siteStatus.pricesPublished()) {
+                    <a routerLink="/pricing" class="font-semibold text-brand hover:underline" data-testid="contract-prices">{{ 'See the prices of Zebron applications' | t }}</a>
+                  }
                 </p>
                 <button mat-button type="button" class="mt-2" (click)="openForm('billing_question')">
                   <mat-icon>help</mat-icon>
@@ -726,6 +730,7 @@ export class OrganizationContractComponent implements OnInit {
   private readonly contracts = inject(OrganizationContractService);
   private readonly pdf = inject(ContractPdfService);
   private readonly registry = inject(ApplicationRegistryService);
+  protected readonly siteStatus = inject(SiteStatusService);
   private readonly pageTitleService = inject(PageTitleService);
 
   protected readonly organizationId = this.route.snapshot.paramMap.get('organizationId') ?? '';

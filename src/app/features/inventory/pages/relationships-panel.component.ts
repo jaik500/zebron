@@ -1,9 +1,9 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, output, signal, untracked } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { RouterLink } from '@angular/router';
 
+import { LocalDatePipe } from '../../../core/i18n/local-date.pipe';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { ACTION_TYPES, CLASS_LABELS, Ci, CiClass, KIND_LABELS, LinkChoice, Relationship, groupLinks, linkChoices, other } from '../inventory-model';
 import { FIELD_STYLES } from '../inventory-ui';
@@ -22,7 +22,7 @@ interface Target {
   selector: 'app-relationships-panel',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, FormsModule, MatIconModule, RouterLink, TranslatePipe, CameraViewComponent],
+  imports: [LocalDatePipe, FormsModule, MatIconModule, RouterLink, TranslatePipe, CameraViewComponent],
   template: `
     <section class="card p-4 sm:p-5" data-testid="relationships">
       <div class="flex flex-wrap items-center gap-2">

@@ -3,13 +3,13 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.16
+version: 1.22
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-24
 created: 2026-12-23
-last_reviewed: 2026-12-23
+last_reviewed: 2026-12-24
 next_review: 2027-06-23
 classification: Internal
 language: fr
@@ -656,6 +656,10 @@ compte.
 4. Comme gérant : produits, contrôle du mobile money, journal, **Clôturer la
    journée**.
 
+![Une vente à la caisse, sur un téléphone](/images/guide/pos/sale.fr.png)
+
+![Ventes non envoyées : deux ventes faites sans connexion](/images/guide/pos/unsent-sales.fr.png)
+
 **Exercice (staging)**
 
 1. Comme caissier de Douala Supermarket, faites trois ventes : espèces, Orange Money,
@@ -664,6 +668,8 @@ compte.
    connexion.
 3. Comme gérant, vérifiez le paiement mobile money et clôturez avec 500 FCFA
    manquants et une note.
+
+![Clôturer avec 500 FCFA manquants et une note](/images/guide/pos/close-count.fr.png)
 
 **Contrôle**
 
@@ -685,7 +691,8 @@ compte.
 
 *Démonstration :* inviter une personne avec le rôle **Personnel** depuis la page
 d'administration de l'organisation, accepter comme cette personne, se connecter à la
-caisse et montrer son nom dans la barre du haut. Puis **Se déconnecter** et se
+caisse et montrer son nom dans la barre du haut (ordinateur ; sur un téléphone, le nom
+est sur le reçu). Puis **Se déconnecter** (sur un téléphone, dans le menu **⋮**) et se
 connecter avec un autre compte.
 
 *Exercice (staging) :* le caissier est parti aujourd'hui. Déconnectez-le de la caisse,
@@ -705,6 +712,8 @@ vente est réelle.
 espèces : une pièce, **Peut être revendu**, une raison. Puis **Produits → Ajuster le
 stock**, raison **Retrouvé**. Puis **Clôturer la journée** : le remboursement est
 compté dans les espèces attendues.
+
+![Le remboursement d’un produit](/images/guide/pos/refund.fr.png)
 
 *Exercice :* vendez deux pièces, remboursez-en une comme abîmée, puis essayez d’en
 rembourser deux de plus. Notez l’identifiant de l’erreur (ZINV-RFD-001).
@@ -822,6 +831,83 @@ quotidienne, et savoir à quoi ne pas toucher.
 
 **En savoir plus :** UM-002. Articles : « Daily tasks for Zebron platform
 administrators », « Using the Control Center ».
+
+### Les tarifs, de la décision à la demande (15 minutes)
+
+**Pour qui :** les administrateurs de la plateforme. **Il vous faut :** le rôle
+**Platform Administrator** sur staging, et des tarifs d’essai dont le nom dit TEST.
+
+**Ensuite, vous savez :** saisir un tarif, le vérifier, le publier, le retirer du
+site, et dire qui agit à chaque étape. La page d’administration est en anglais.
+
+| Étape | Qui | Page | Ce que les autres voient ensuite |
+| --- | --- | --- | --- |
+| 1. Décider des prix | Propriétaire de Zebron | Hors de Zebron | Rien |
+| 2. Les saisir, **Save draft** | Administrateur de la plateforme | Admin → Prices | Rien : c’est un brouillon |
+| 3. **Preview**, puis **Publish** | Administrateur de la plateforme, avec l’accord du propriétaire | Admin → Prices | Les tarifs sur /pricing, et les liens en bas de page, sur /apps, /cm et dans Contrat et facturation, en 2 minutes environ |
+| 4. Demander une application | Visiteur, ou gestionnaire d’une organisation | **Inscrire mon organisation**, ou Contrat et facturation → **Demander** | La demande arrive dans Admin |
+| 5. Convenir des détails, approuver | Zebron | Admin → Partner Requests | L’application est activée |
+
+**Démonstration**
+
+1. **Add an application** : la choisir, écrire la description dans les deux langues,
+   saisir **Per month** en FCFA seulement.
+2. **To do before publishing** : lire la liste, corriger chaque ligne.
+3. **Add a package** avec deux applications (une suffit). Sous **For the whole
+   page**, écrire deux lignes de **The Zebron basics** : elles apparaissent une
+   seule fois, sous les formules. La déplacer, la masquer, lire la
+   note **Not visible to the public, not offered yet.** (pas visible du public, pas
+   encore proposé), l’afficher.
+4. **Add an add-on** avec un **Single price** et « par message », puis cocher **Not
+   available yet**. Il a sa propre partie : il n’est dans aucune application ni formule.
+5. **Preview** : anglais et français, FCFA et dollars. En dollars, le premier tarif
+   n’est pas là : il n’a pas de prix en dollars. Cochez **On request** pour les
+   États-Unis et regardez de nouveau.
+6. **Publish**, puis /pricing dans une fenêtre privée après 2 minutes.
+
+**Exercice (staging)**
+
+![Une formule avec des montants d’exemple : prix, frais d’installation, applications et limites](/images/guide/pricing/package.fr.png)
+
+![L’essentiel de Zebron, écrit une seule fois sous les formules](/images/guide/pricing/basics.fr.png)
+
+![Un supplément dans sa propre partie, marqué Pas encore disponible](/images/guide/pricing/addon.fr.png)
+
+1. Saisissez « TEST formule » avec deux applications, 1 000 FCFA par mois et des
+   frais d’installation de 0. Publiez, puis retrouvez-la comme visiteur, en français,
+   sur un téléphone.
+2. Passez le prix à 2 000 et enregistrez seulement. Que voit le visiteur ? Publiez.
+3. **Take off the site**. Vérifiez que la page et le lien en bas de page ont changé.
+4. Supprimez vos tarifs d’essai et enregistrez le brouillon.
+
+**Erreurs fréquentes**
+
+- Laisser un prix vide pour dire gratuit. Ce pays ne le voit alors pas ; saisissez 0.
+- Écrire une mention de taxe pour un pays où le propriétaire n’a rien décidé.
+- Convertir soi-même les FCFA en dollars. Le propriétaire décide de chaque montant.
+- Enregistrer et attendre que le site change. Seul **Publish** le fait.
+- Vendre ce qui est marqué **Pas encore disponible**, comme les messages WhatsApp
+  automatiques ou les SMS. Personne ne peut l’avoir aujourd’hui.
+- Promettre que Zebron fait respecter les limites écrites. Ce n’est pas le cas.
+
+**Contrôle**
+
+1. Un visiteur demande un prix qui n’est pas sur /pricing. Que répondez-vous ?
+2. La page dit « This draft is different from the site. » Qu’est-ce que cela veut dire ?
+3. Un collègue a enregistré pendant votre saisie. Que se passe-t-il ?
+4. Publier un prix plus élevé change-t-il un accord existant ?
+
+**Réponses**
+
+1. Que vous allez demander, et vous transmettez au propriétaire de Zebron. Ne devinez
+   jamais.
+2. Quelque chose a changé depuis la dernière publication. **Publish** pour l’afficher.
+3. Votre enregistrement est refusé. Copiez vos changements, rechargez et recommencez.
+4. Non. Les contrats ne changent pas, et personne n’est prévenu automatiquement.
+
+**En savoir plus :** UM-002 §4 (en anglais). Articles : « Entering and publishing the
+prices of Zebron applications », « Prices of Zebron applications: where to see them
+and how to start ».
 
 ---
 
@@ -1015,6 +1101,9 @@ qu’il arrête. Environ 30 minutes. Il faut un membre, un gestionnaire et trois
 2. Ouvrez la ligne → **Carte**. Sur un ordinateur : le dessin, **3 étapes**,
    **Centrer ici**. Sur un téléphone : la liste qui s’ouvre avec les flèches.
 3. **Ce qui est touché** sur la ligne : le routeur et la caisse, à 2 étapes.
+
+   ![La carte sur un téléphone : une liste dont les flèches ouvrent les liens](/images/guide/inventory/map-phone.fr.png)
+
 4. En tant que membre : **Mes équipements → Signaler un problème** sur son
    ordinateur.
 5. En tant que gestionnaire : **Administration → Demandes d’assistance**, la
@@ -1064,8 +1153,12 @@ gestionnaire, un administrateur et un propriétaire.
    de livraison**.
 3. En tant que membre : **Demandes → Nouvelle demande**. Une lampe de bureau décrite
    en mots, prix 15 000. **Envoyer pour validation**.
-4. En tant que gestionnaire : **En attente de moi**, ouvrez-la, **Renvoyer** avec une
+4. En tant que gestionnaire : **Demandes et assistance → Mes approbations** (le
+   nombre montre ce qui attend), ouvrez-la, **Renvoyer** avec une
    note. Le membre : **Modifier et envoyer**. Le gestionnaire : **Approuver**.
+
+   ![Mes approbations sur un téléphone : une demande d’achat, un changement prévu et un comptage](/images/guide/inventory/approvals.fr.png)
+
 5. En tant que gestionnaire : une demande de 2 ordinateurs (du catalogue, 300 000
    chacun) et de 5 cartons d’eau. Il ne peut pas l’approuver : c’est la sienne, et à
    partir de 100 000 il faut un administrateur.
@@ -1269,4 +1362,10 @@ scanning for equipment », « Giving equipment to people and getting it back ».
 | 1.14 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Groupes de formation : **Archiver maintenant**, 7 jours sur le tableau de bord. Approbation du propriétaire nécessaire |
 | 1.14 | 2026-12-24 | Zebron owner | Approuvé 1.2 à 1.14 ("approve") |
 | 1.15 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Module 17 : le menu en trois groupes. Approbation du propriétaire nécessaire |
-| 1.16 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Modules 13 et 17 : photos et noms des produits, Trouver un article. Approbation du propriétaire nécessaire |
+| 1.16 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Module des achats : Mes approbations. Approbation du propriétaire nécessaire |
+| 1.17 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : les tarifs, de la décision à la demande. Approbation du propriétaire nécessaire |
+| 1.18 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : l’essentiel de Zebron. Approbation du propriétaire nécessaire |
+| 1.19 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : images de la caisse ; sur un téléphone, **Se déconnecter** est dans le menu ⋮. Approbation du propriétaire nécessaire |
+| 1.20 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : la note des prix masqués. Approbation du propriétaire nécessaire |
+| 1.21 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | Module Équipements et inventaire : une image de la carte. Approbation du propriétaire nécessaire |
+| 1.22 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Modules 13 et 17 : photos et noms des produits, Trouver un article. Approbation du propriétaire nécessaire |

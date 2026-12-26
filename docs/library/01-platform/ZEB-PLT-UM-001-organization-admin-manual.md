@@ -3,13 +3,13 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.25
+version: 1.28
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-24
 created: 2026-12-05
-last_reviewed: 2026-12-23
+last_reviewed: 2026-12-25
 next_review: 2027-06-06
 classification: Public
 language: en
@@ -65,18 +65,30 @@ ZEB-PLT-UM-003 (Member guide). The French version of this manual is
 1. On the Zebron home page choose **Organization Application** (or go to
    zebron.org/organizations/apply). In Cameroon, **zebron.org/cm** presents
    the business applications with a **Register my organization** button.
-2. Fill in the organization information, the **Primary Contact** and the
-   applications you want (for example Community, Test Center, Knowledge
-   Center).
+2. Fill in the organization information and the **Primary Contact**.
 3. In **Primary Contact**, choose the **Country** (United States, Cameroon or
    another country) and the **Type of business**. In Cameroon you can also give
    your **NIU** and **RCCM** (optional).
-4. **Save Draft** to finish later, or **Submit Application**.
+4. Under **Package**, choose the package you want, if any. This part appears
+   only when Zebron has published packages for your country; **See the prices**
+   opens the Prices page.
+5. Under **Zebron Applications**, choose applications with or without a
+   package. A package alone is enough.
+6. **Save Draft** to finish later, or **Submit Application**.
 
 > **Sign in with the future owner's account.** The account that sends the
 > application becomes the **Owner**, whoever is written as Primary Contact.
-> The form offers Community, Learning, Knowledge Center and Mailbox; request the
-> others later in **Contract & Billing** (§8).
+> The form offers Community, Learning, Knowledge Center, Mailbox and Assets &
+> Inventory; request the others later in **Contract & Billing** (§8). Zebron POS
+> is in the form only while Zebron offers a package that contains it in your
+> country.
+
+**A package and Assets & Inventory are a wish.** Zebron contacts you to agree the details. Nothing is paid in the form, and approval does not switch
+them on: once agreed, the owner requests each application in **Contract &
+Billing** (§8). If you change the country, a choice that country does not have
+is removed; so is a choice in a draft that Zebron no longer offers.
+
+![The Package part of the form, with the Organization package chosen](/images/guide/organizations/apply-package.en.png)
 
 **Follow it**
 
@@ -356,13 +368,20 @@ Open **Administration → Contract & Billing** (managers and above).
   30-day notice period and the agreement version.
 - **Download PDF**: a summary of the contract, applications and agreement. On
   a phone it is the round PDF icon at the top right.
-- **Billing**: the billing contact (managers can edit). No prices are set up
-  yet.
+- **Billing**: the billing contact (managers can edit). When Zebron has
+  published prices, **See the prices of Zebron applications** opens the Prices
+  page (`/pricing`): the packages in FCFA or US dollars, what each includes,
+  its limits and its setup fee, and the Zebron basics that are in every package. Nothing is paid on that page: request
+  the application below, and Zebron agrees the details with you.
 - **Applications**: each application with its status. Open the list with the
   down arrow. Use **Request**, **Suspend**, **Resume** or **Retire**. On a
   phone, Suspend, Resume and Retire are in the application's **⋮** menu.
 - **Requests**: everything sent to Zebron and its status.
 - **Agreement**: the full text. The owner accepts each new version.
+
+A price on the Prices page (example amounts):
+
+![A package with example amounts: price, setup fee, applications and limits](/images/guide/pricing/package.en.png)
 
 **How a request is approved**
 
@@ -626,3 +645,6 @@ reason on that page; contact Zebron.
 | 1.24 | 2026-12-23 | Zebron platform team (written with Claude) | §5: **Learn more** on the Administration, Employees and Mailbox cards. Owner approval needed |
 | 1.25 | 2026-12-23 | Zebron platform team (written with Claude) | §12: **Archive now**; ended training groups leave the dashboard after 7 days. Owner approval needed |
 | 1.25 | 2026-12-24 | Zebron owner | Approved 1.6 to 1.25 ("approve") |
+| 1.26 | 2026-12-24 | Zebron platform team (written with Claude) | §8: link to the Prices page. Owner approval needed |
+| 1.27 | 2026-12-24 | Zebron platform team (written with Claude) | §8: the Prices page shows packages and the Zebron basics. Owner approval needed |
+| 1.28 | 2026-12-25 | Zebron platform team (written with Claude) | §4: choosing a package or Assets & Inventory in the application form. Owner approval needed |

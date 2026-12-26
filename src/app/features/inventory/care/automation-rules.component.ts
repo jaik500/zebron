@@ -1,10 +1,10 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { HotToastService } from '@ngxpert/hot-toast';
 import { doc, getDoc } from 'firebase/firestore';
 
+import { LocalDatePipe } from '../../../core/i18n/local-date.pipe';
 import { I18nService } from '../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 import { CI_CLASSES, CLASS_LABELS, STATUSES, STATUS_LABELS } from '../inventory-model';
@@ -39,7 +39,7 @@ import {
   selector: 'app-automation-rules',
   standalone: true,
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, FormsModule, MatIconModule, TranslatePipe],
+  imports: [LocalDatePipe, FormsModule, MatIconModule, TranslatePipe],
   template: `
     <section class="card mt-4 p-4 sm:p-5">
       <p class="m-0 text-sm text-slate-600">{{ 'Zebron does these things by itself. A rule only tells people in Zebron or prepares a draft: it never orders, approves or changes an item, and never sends an email or SMS.' | t }}</p>
