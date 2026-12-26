@@ -32,7 +32,7 @@ import { FeesNavComponent } from './fees-nav.component';
           </ul>
         </section>
         @for (part of parts(); track part.title) {
-          <h2 class="mb-2 mt-4 text-navy">{{ part.title | t }} ({{ part.items.length }})</h2>
+          <div class="mb-2 mt-4"><h2 class="text-navy">{{ part.title | t }} ({{ part.items.length }})</h2></div>
           <ul class="card lines overflow-hidden" [attr.data-testid]="part.id">
             @for (item of part.items; track item.id) {
               <li><a [routerLink]="[educore.base(), 'fees', 'receipt', item.id]" class="flex items-center gap-3 px-3 py-2 text-sm hover:bg-slate-50 sm:px-4">

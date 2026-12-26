@@ -323,7 +323,8 @@ export class EducoreService {
   }
 
   message(id: string, template: string, params: Record<string, string | number> = {}): string {
-    return `${this.i18n.t(template, params)} (${id})`;
+    const shown = Object.fromEntries(Object.entries(params).map(([key, value]) => [key, typeof value === 'number' ? value.toLocaleString(this.locale()) : value]));
+    return `${this.i18n.t(template, shown)} (${id})`;
   }
 
   /** Any error as a sentence to show. */

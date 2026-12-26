@@ -46,7 +46,7 @@ import { EducoreService, requestId } from '../educore.service';
             </ul>
             <dl class="m-0 mt-2 grid gap-1 border-t border-slate-200 pt-2 text-sm">
               <div class="flex justify-between"><dt>{{ 'Fees of the year' | t }}</dt><dd class="m-0">{{ educore.money(state().total) }}</dd></div>
-              @if (state().discount) { <div class="flex justify-between gap-3"><dt>{{ 'Discount' | t }}: {{ account()?.discountReason }}</dt><dd class="m-0 shrink-0">−{{ educore.money(state().discount) }}</dd></div> }
+              @if (state().discount) { <div class="flex justify-between gap-3"><dt>{{ 'Discount: {reason}' | t: { reason: account()?.discountReason ?? '' } }}</dt><dd class="m-0 shrink-0">−{{ educore.money(state().discount) }}</dd></div> }
               <div class="flex justify-between"><dt>{{ 'Paid' | t }}</dt><dd class="m-0">{{ educore.money(state().paid) }}</dd></div>
             </dl>
           }

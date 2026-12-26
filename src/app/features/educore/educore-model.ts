@@ -57,6 +57,20 @@ export type PayMethod = (typeof PAY_METHODS)[number];
 export const PAY_LABELS: Record<PayMethod, string> = { cash: 'Cash', mtn: 'MTN MoMo', orange: 'Orange Money', bank: 'Bank transfer or deposit', cheque: 'Cheque' };
 
 export interface FeeLine extends TwoNames { id: string; amount: number; dueOn: string }
+/** Usual names of the parts: typed in one language, the other fills itself. */
+export const FEE_NAMES: readonly TwoNames[] = [
+  { en: 'Registration', fr: 'Inscription' }, { en: 'First instalment', fr: 'Première tranche' }, { en: 'Second instalment', fr: 'Deuxième tranche' }, { en: 'Third instalment', fr: 'Troisième tranche' },
+  { en: 'Parents’ association', fr: 'Association des parents (APEE)' }, { en: 'Exam fees', fr: 'Frais d’examen' }, { en: 'Uniform', fr: 'Tenue scolaire' }, { en: 'Books', fr: 'Livres' }, { en: 'Canteen', fr: 'Cantine' }, { en: 'Transport', fr: 'Transport' },
+];
+
+/** Both names of a part from the one typed: the usual pair, else the other name kept while this one did not change, else the same text. */
+export function feeNames(typed: string, language: 'en' | 'fr', before?: TwoNames): TwoNames {
+  const name = typed.trim();
+  const usual = FEE_NAMES.find((item) => plain(item[language]) === plain(name));
+  if (usual) return { ...usual };
+  return before && before[language] === name ? { en: before.en, fr: before.fr } : { en: name, fr: name };
+}
+
 /** What a pupil paid in a year, and their discount. What they owe is worked out from the fee list. */
 export interface PupilAccount { pupilId: string; yearId: string; paid: number; discount: number; discountReason: string }
 export interface Payment {

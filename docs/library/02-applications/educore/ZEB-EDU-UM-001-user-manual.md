@@ -138,7 +138,7 @@ Registrars and teachers see no money.
 **Write the fees of a class**
 
 1. **Fees → Fee lists**, press the class.
-2. One line for each part the parents pay: what for, the amount, and the last day to pay. **Add a line** for the next one.
+2. One line for each part the parents pay: what for, the amount, and the last day to pay. Usual names (Registration, First instalment) are proposed and shown in both languages. **Add a line** for the next one.
 3. Under **Also for these classes**, tick those that pay the same. Their own list is replaced.
 4. **Save.**
 

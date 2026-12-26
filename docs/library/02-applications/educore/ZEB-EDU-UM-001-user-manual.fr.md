@@ -143,7 +143,7 @@ change rien. Les secrétaires et les enseignants ne voient pas l’argent.
 **Écrire les frais d’une classe**
 
 1. **Frais → Grilles de frais**, appuyez sur la classe.
-2. Une ligne pour chaque partie que les parents paient : pour quoi, le montant et le dernier jour. **Ajouter une ligne** pour la suivante.
+2. Une ligne pour chaque partie que les parents paient : pour quoi, le montant et le dernier jour. Les noms habituels (Inscription, Première tranche) sont proposés et montrés dans les deux langues. **Ajouter une ligne** pour la suivante.
 3. Sous **Aussi pour ces classes**, cochez celles qui paient la même chose. Leur propre grille est remplacée.
 4. **Enregistrer.**
 

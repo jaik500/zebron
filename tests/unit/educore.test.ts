@@ -102,6 +102,13 @@ describe('EduCore: fees', () => {
     expect(web.dayTotals('tue', all)).toMatchObject({ total: -4000, byMethod: [{ method: 'cash', amount: -4000 }] });
   });
 
+  it('gives both names of a part from the one typed', () => {
+    expect(web.feeNames(' registration ', 'en')).toEqual({ en: 'Registration', fr: 'Inscription' });
+    expect(web.feeNames('premiere tranche', 'fr')).toEqual({ en: 'First instalment', fr: 'Première tranche' });
+    expect(web.feeNames('Trip', 'en', { en: 'Trip', fr: 'Voyage' })).toEqual({ en: 'Trip', fr: 'Voyage' });
+    expect(web.feeNames('Museum', 'en', { en: 'Trip', fr: 'Voyage' })).toEqual({ en: 'Museum', fr: 'Museum' });
+  });
+
   it('counts days as in Cameroon', () => {
     expect(web.schoolDay(new Date('2026-12-26T23:30:00Z'))).toBe('2026-12-27');
   });
