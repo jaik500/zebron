@@ -90,7 +90,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
               {{ 'Documentation, policies and procedures for {0} members, plus articles from Zebron.' | t: [organizationName()] }}
             </p>
           </div>
-          <div class="flex shrink-0 items-center gap-2 max-sm:-mr-2">
+          <div class="flex shrink-0 items-center gap-2 max-sm:-mr-1">
             <a mat-stroked-button class="zb-back-nav !border-white/40 !text-white" [routerLink]="['/partner/org', organizationId]">
               <mat-icon>arrow_back</mat-icon>
               {{ 'Dashboard' | t }}
