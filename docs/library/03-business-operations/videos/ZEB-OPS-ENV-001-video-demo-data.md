@@ -20,14 +20,14 @@ language: en
 > **State:** the shop and its three people were created on staging on 25 December 2026 with the owner's
 > yes, and everything in section 3 was entered on 26 December 2026 and read back. No sale has been made.
 > The story itself has not been rehearsed: no sale, notification, request or delivery was tried in this shop.
-> Kolaba is not created: it needs the owner's yes. Staging only: never on
+> Kolaba and its three people were created on 26 December 2026 with the owner's yes; what section 4 lists is still to enter. Staging only: never on
 > zebron.org.
 
 ## 1. The two fictional places
 
 | | Videos 1 and 2 | Video 3 |
 | --- | --- | --- |
-| Name | Supermarché Démo Akwa (created on staging) | Kolaba Training Centre / Centre de formation Kolaba (to create) |
+| Name | Supermarché Démo Akwa (created on staging) | Kolaba Training Centre / Centre de formation Kolaba (created on staging) |
 | Why | Nothing to hide, and the name itself says that it is a demonstration | Bright Future Academy also exists on zebron.org, so it is not used |
 | New for the videos | The whole shop, with a store **Akwa Branch**, code `DLA002`, till `C1` | The whole organization |
 | Applications | Zebron POS, Assets & Inventory | Assets & Inventory |
@@ -47,13 +47,13 @@ the name, or keep the words "our demonstration shop" in the narration and on the
 | Marie Ngo Demo | Owner of the shop | Created, without the platform administrator role |
 | Paul Ekwalla Demo | Manager of the shop | Created |
 | Aïcha Bello Demo | Staff (cashier) of the shop | Created |
-| Esther Fonkou Demo | Owner, Kolaba | To create |
-| Martin Abena Demo | Manager, Kolaba | To create |
-| Lydie Tamba Demo | Staff (trainer), Kolaba, also on **Employees** | To create |
+| Esther Fonkou Demo | Owner, Kolaba | Created, without the platform administrator role |
+| Martin Abena Demo | Manager, Kolaba | Created |
+| Lydie Tamba Demo | Staff (trainer), Kolaba, also on **Employees** | Created; not on **Employees** yet |
 
 Addresses end in `.test`, which can never receive mail. Passwords stay in the local file that
 the demo script writes; never in a document, a video or a chat. The same three names exist at Douala Supermarket, with other addresses:
-sign in with the addresses that end in `@supermarche-demo-akwa.test`.
+sign in with the addresses that end in `@supermarche-demo-akwa.test`. Kolaba's end in `@kolaba-training-centre.test`.
 
 ## 3. The shop, Akwa Branch
 
@@ -145,7 +145,7 @@ Do not photograph a real laptop with its real serial number or a person's name o
    where it runs: keep that file.
 4. **Done on 26 December 2026.** Sign in as the new Marie, create Akwa Branch and import the products. Then section 3. Open the
    till on **one device only**, in one Chrome profile.
-5. Create Kolaba the same way, with `--videos-school`. Then section 4.
+5. **Created on 26 December 2026.** Kolaba, the same way, with `--videos-school`. Then section 4, signed in as Esther.
 6. Rehearse once ([ZEB-OPS-SOP-003](ZEB-OPS-SOP-003-record-a-zebron-video.md), section 4).
 
 **Starting again**
@@ -175,3 +175,4 @@ useful for training.
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-25 | Zebron platform team (written with Claude) | First draft |
 | 0.1 | 2026-12-26 | Zebron platform team (written with Claude) | The shop is filled on staging, with a usual cost for every product; one invented delivery gives the stock a value |
+| 0.1 | 2026-12-26 | Zebron platform team (written with Claude) | Kolaba and its three people created on staging |
