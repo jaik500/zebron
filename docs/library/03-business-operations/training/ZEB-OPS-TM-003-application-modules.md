@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.28
+version: 1.29
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -1350,9 +1350,34 @@ sees what.
 3. Teachers do not see it. The school's office does. Never give it yourself.
 4. That it is not offered yet. Note the need and pass the contact to the Zebron owner.
 
+**Second part: fees** (30 minutes)
+
+**Demonstrate**
+
+1. As bursar: **Fees → Fee lists**. Open a class, show the lines and their dates.
+2. **Who owes**: choose **Late**. Open a pupil, record a payment, show the receipt and **Print**.
+3. **Payments of a day**: the total is what should be in the cash box and on the accounts.
+4. As teacher: there is no **Fees** tab.
+
+**Exercise (staging)**
+
+1. Write a fee list for Form 5 A: registration 25,000 FCFA and two instalments.
+2. Record 10,000 FCFA in cash for an invented pupil. What is left?
+3. Cancel that payment with a reason. What does **Payments of a day** show?
+4. Try to pay more than what is left. Read the message.
+
+**Check:** (a) Does Zebron receive the parents' money? (b) A bursar typed 50,000 instead
+of 5,000. What do they do? (c) A parent says they paid, but the pupil is late. Where do
+you look?
+
+**Answers:** (a) No. The school receives it and records it. (b) Open the receipt, cancel
+it with the reason, record 5,000. Support never does it for them. (c) The pupil's receipts;
+if none, the bursar looks for the paper receipt or the transaction number.
+
 **Read more:** [the manual](../../02-applications/educore/ZEB-EDU-UM-001-user-manual.md),
 [error catalogue](../../02-applications/educore/ZEB-EDU-ERR-001-error-catalogue.md).
-Articles (staging): "EduCore: open a school and set it up", "EduCore: roles, and who sees
+Articles (staging): "EduCore: fees, payments and receipts", "Training: fees from the fee list to the
+cash box (whole process)", "EduCore: open a school and set it up", "EduCore: roles, and who sees
 what", "EduCore: add, import, move and find pupils", "Training: a new school, from the
 switch to the class lists (whole process)".
 
@@ -1396,3 +1421,4 @@ switch to the class lists (whole process)".
 | 1.27 | 2026-12-26 | Zebron platform team (written with Claude) | Module 18: pictures of EduCore. Owner approval needed |
 | 1.28 | 2026-12-26 | Zebron platform team (written with Claude) | Module 6 (My documents): PowerPoint files. Owner approval needed |
 | 1.28 | 2026-12-26 | Zebron owner | Approved 1.17 to 1.25, 1.27, 1.28 ("Approve them all") |
+| 1.29 | 2026-12-26 | Zebron platform team (written with Claude) | Module 18, second part: fees and receipts (staging only). Owner approval needed |

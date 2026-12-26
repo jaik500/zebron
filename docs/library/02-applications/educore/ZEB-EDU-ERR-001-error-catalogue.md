@@ -3,7 +3,7 @@ id: ZEB-EDU-ERR-001
 title: "Zebron EduCore: Error catalogue"
 application: Zebron EduCore
 type: Error catalogue
-version: 0.1
+version: 0.2
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -44,6 +44,11 @@ number.
 | ZEDU-PUP-004 | The class is full | Low |
 | ZEDU-PUP-005 | A pupil with this name exists (warning) | Low |
 | ZEDU-IMP-001 | The file has too many lines, or none | Low |
+| ZEDU-FEE-001 | Something is wrong in a fee form | Low |
+| ZEDU-FEE-002 | The class has no fee list | Low |
+| ZEDU-FEE-003 | More than what is left | Low |
+| ZEDU-FEE-004 | Already cancelled | Low |
+| ZEDU-FEE-005 | The discount is too large | Low |
 
 ---
 
@@ -301,8 +306,99 @@ number.
 
 **Must never happen:** A half-imported group of lines.
 
+## ZEDU-FEE-001: Something is wrong in a fee form
+
+| Field | Value |
+| --- | --- |
+| Severity | Low |
+| Message shown | one of: "Choose at least one class.", "Give each line of the fee list a name.", "Give each line of the fee list the day it must be paid by.", "An amount is a whole number of FCFA, up to 10000000.", "Choose how the money was paid.", "Write why the payment is cancelled.", "Write why the pupil has a discount." |
+| Where | Fees |
+
+**Possible causes:** a field is empty, or an amount has decimals, is 0 or is too large.
+
+**What the person can do:** Correct the field named in the message.
+
+**Diagnostic steps (support):** None. Never record or cancel a payment for a school.
+
+**Resolution:** None needed.
+
+**Must never happen:** A payment without an amount, or a cancellation without a reason.
+
+## ZEDU-FEE-002: The class has no fee list
+
+| Field | Value |
+| --- | --- |
+| Severity | Low |
+| Message shown | "This class has no fee list yet." |
+| Where | Fees of a pupil |
+
+**Possible causes:** nobody wrote the fees of this class, or the pupil moved to a class without them.
+
+**What the person can do:** The bursar or owner writes them under **Fees → Fee lists**.
+
+**Diagnostic steps (support):** None. Never record or cancel a payment for a school.
+
+**Resolution:** None needed.
+
+**Must never happen:** Money recorded against nothing.
+
+## ZEDU-FEE-003: More than what is left
+
+| Field | Value |
+| --- | --- |
+| Severity | Low |
+| Message shown | "This is more than what is left to pay: {left} FCFA." |
+| Where | Record a payment |
+
+**Possible causes:** an extra zero, a discount not counted, or a colleague recorded a payment at the same moment.
+
+**What the person can do:** Reload the page and look at the receipts, then correct the amount.
+
+**Diagnostic steps (support):** None. Never record or cancel a payment for a school.
+
+**Resolution:** None needed.
+
+**Must never happen:** More paid than owed through this form.
+
+## ZEDU-FEE-004: Already cancelled
+
+| Field | Value |
+| --- | --- |
+| Severity | Low |
+| Message shown | "This payment is already cancelled." |
+| Where | A receipt |
+
+**Possible causes:** a colleague cancelled it, or the button was pressed on an old page.
+
+**What the person can do:** Reload the page.
+
+**Diagnostic steps (support):** None. Never record or cancel a payment for a school.
+
+**Resolution:** None needed.
+
+**Must never happen:** Money taken off twice.
+
+## ZEDU-FEE-005: The discount is too large
+
+| Field | Value |
+| --- | --- |
+| Severity | Low |
+| Message shown | "The discount can be at most {most} FCFA: the fees less what is already paid." |
+| Where | Give a discount |
+
+**Possible causes:** the pupil already paid more than the discount leaves to pay.
+
+**What the person can do:** Give a smaller discount, or cancel a payment recorded by mistake.
+
+**Diagnostic steps (support):** None. Never record or cancel a payment for a school.
+
+**Resolution:** None needed.
+
+**Must never happen:** A discount larger than the fees.
+
 ## Revision history
 
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-26 | Zebron platform team (written with Claude) | First version, for step 1 |
+| 0.2 | 2026-12-26 | Zebron platform team (written with Claude) | ZEDU-FEE-001 to 005 (fees) |

@@ -22,7 +22,7 @@ export class EducoreError extends Error {
 }
 
 export const LIMITS = {
-  schools: 10, staff: 200, classes: 100, subjects: 80, classSubjects: 30, teaching: 40, classPupils: 200, importRows: 1000, importBatch: 200, terms: 6, bands: 12, years: 30,
+  schools: 10, staff: 200, classes: 100, subjects: 80, classSubjects: 30, teaching: 40, classPupils: 200, importRows: 1000, importBatch: 200, terms: 6, bands: 12, years: 30, feeLines: 12, amount: 10_000_000,
 } as const;
 
 // ------------------------------------------------------------ roles
@@ -35,6 +35,8 @@ export const MAY = {
   settings: ["owner", "head"],
   people: ["owner", "head"],
   pupils: ["owner", "head", "registrar"],
+  fees: ["owner", "bursar"],
+  seeFees: ["owner", "head", "bursar"],
 } as const satisfies Record<string, readonly Role[]>;
 export type Right = keyof typeof MAY;
 
@@ -277,6 +279,53 @@ export function enrol(before: unknown, next: {yearId: string; classId: string; c
   const past = (Array.isArray(before) ? before as Enrolment[] : []).map((item) => (item.to ? item : {...item, to: day}));
   return (next ? [...past, {...next, from: day, to: ""}] : past).slice(-40);
 }
+
+// ------------------------------------------------------------ fees
+
+/** One part of a class's fees and the day it must be paid by. Whole francs CFA. */
+export interface FeeLine {id: string; en: string; fr: string; amount: number; dueOn: string}
+
+export const PAY_METHODS = ["cash", "mtn", "orange", "bank", "cheque"] as const;
+
+export function amountOf(value: unknown, min = 1): number {
+  if (typeof value !== "number" || !Number.isInteger(value) || value < min || value > LIMITS.amount) throw new EducoreError("ZEDU-FEE-001", "An amount is a whole number of FCFA, up to {max}.", "invalid-argument", {max: LIMITS.amount});
+  return value;
+}
+
+export function checkReason(value: unknown, message: string): string {
+  const text = cleanText(value, 200);
+  if (!text) throw new EducoreError("ZEDU-FEE-001", message);
+  return text;
+}
+
+/** The lines of a fee list, in the order they must be paid. */
+export function checkFees(value: unknown, newId: () => string): FeeLine[] {
+  const rows = list(value);
+  if (rows.length > LIMITS.feeLines) throw tooMany(LIMITS.feeLines);
+  const seen = new Set<string>();
+  return rows.map((row) => {
+    const en = cleanText(row.en, 60);
+    const fr = cleanText(row.fr, 60);
+    if (!en && !fr) throw new EducoreError("ZEDU-FEE-001", "Give each line of the fee list a name.");
+    if (!isDate(row.dueOn)) throw new EducoreError("ZEDU-FEE-001", "Give each line of the fee list the day it must be paid by.");
+    const known = typeof row.id === "string" && /^[A-Za-z0-9_-]{1,40}$/.test(row.id) && !seen.has(row.id) ? row.id : newId();
+    seen.add(known);
+    return {id: known, en: en || fr, fr: fr || en, amount: amountOf(row.amount), dueOn: row.dueOn};
+  }).sort((a, b) => a.dueOn.localeCompare(b.dueOn));
+}
+
+export const feeTotal = (lines: readonly Pick<FeeLine, "amount">[]): number => lines.reduce((sum, line) => sum + line.amount, 0);
+
+export function checkPayment(value: unknown): {amount: number; method: string; reference: string} {
+  const data = (value ?? {}) as Data;
+  const amount = amountOf(data.amount);
+  const method = PAY_METHODS.find((item) => item === data.method);
+  if (!method) throw new EducoreError("ZEDU-FEE-001", "Choose how the money was paid.");
+  return {amount, method, reference: cleanText(data.reference, 60)};
+}
+
+/** "CDK" and 7 give CDK-R00007. */
+export const receiptNumber = (prefix: string, count: number): string => `${prefix}-R${String(count).padStart(5, "0")}`;
 
 // ------------------------------------------------------------ import
 

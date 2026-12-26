@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Formation des employés Zebron : Carte des fonctionnalités"
 application: Business operations
 type: Training workbook
-version: 1.21
+version: 1.22
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -116,7 +116,7 @@ le [registre](../../REGISTER.md). Cette carte correspond à la version
 | Remboursements et Ajuster le stock à la caisse | Rembourser la marchandise d’un reçu ; corriger le stock avec une raison | Gestionnaires | Caisse : **Journal**, **Produits** | ✔ | 13 | Manuel POS §11, §13 |
 | Performance des ventes : les ventes dans le temps, comparées à avant et à l’an dernier | Par magasin, caisse et caissier, avec un fichier pour Excel. Pas encore de bénéfice ni de meilleurs produits | Gestionnaires | Caisse : **Performance** | ✔ | 13 | Manuel POS §13.1 |
 | Photos des produits, **Trouver un article**, noms en français et en anglais | Des photos à la caisse pour les caissiers qui ne connaissent pas la marchandise ; chaque caisse montre le nom dans sa langue | Le personnel voit ; les gestionnaires ajoutent | Caisse : **Trouver un article**, **Produits** ; **Équipements et inventaire → Stock** | ✔ | 13, 17 | Manuel POS §6, §11 |
-| Zebron EduCore : écoles, classes, rôles et élèves | Une école avec ses années, matières et coefficients ; les élèves un par un ou depuis un tableur ; un enseignant ne voit que ses classes. Pas encore de frais, de notes ni de bulletins | Propriétaire de l’école, chef d’établissement, secrétaire, intendant, enseignant (rôles donnés dans l’école) | Carte du tableau de bord, seulement en staging | **S** | 18 | [Manuel](../../02-applications/educore/ZEB-EDU-UM-001-user-manual.fr.md) |
+| Zebron EduCore : écoles, classes, rôles et élèves | Une école avec ses années, matières et coefficients ; les élèves un par un ou depuis un tableur ; un enseignant ne voit que ses classes. Frais par classe, paiements avec reçu imprimé, qui doit, argent du jour. Pas encore de notes ni de bulletins | Propriétaire de l’école, chef d’établissement, secrétaire, intendant, enseignant (rôles donnés dans l’école) | Carte du tableau de bord, seulement en staging | **S** | 18 | [Manuel](../../02-applications/educore/ZEB-EDU-UM-001-user-manual.fr.md) |
 
 > **Zebron POS :** son site réel a ouvert le 5 décembre 2026
 > ([RN-004](../../01-platform/release-notes/ZEB-PLT-RN-004-2026-12-05.md)) ; aucune
@@ -189,3 +189,4 @@ les organisations :
 | 1.20 | 2026-12-26 | Zebron owner | Approuvé 1.20 ("i approve") |
 | 1.21 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | PowerPoint dans Mes documents. Approbation du propriétaire nécessaire |
 | 1.21 | 2026-12-26 | Zebron owner | Approuvé 1.3 à 1.19, 1.21 ("Approve them all") |
+| 1.22 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : frais et reçus, en staging seulement. Approbation du propriétaire nécessaire |

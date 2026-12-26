@@ -42,10 +42,10 @@ import { SchoolFormComponent } from './settings/school-form.component';
           </div>
         </header>
         <nav class="border-b border-slate-200 bg-white" [attr.aria-label]="'School' | t">
-          <div class="mx-auto flex max-w-7xl gap-1 px-2 sm:px-6 lg:px-8">
+          <div class="mx-auto flex max-w-7xl overflow-x-auto px-2 sm:gap-1 sm:px-6 lg:px-8">
             @for (tab of tabs(); track tab.path) {
               <a [routerLink]="tab.path ? [educore.base(), tab.path] : [educore.base()]" [attr.aria-current]="open() === tab.path ? 'page' : null" [attr.data-testid]="'tab-' + (tab.path || 'pupils')"
-                class="inline-flex items-center gap-1.5 border-b-2 px-3 py-2.5 text-sm font-semibold hover:text-brand"
+                class="inline-flex items-center gap-1.5 shrink-0 border-b-2 px-2 py-2.5 sm:px-3 text-sm font-semibold hover:text-brand"
                 [class]="open() === tab.path ? 'border-[#c2211b] text-navy' : 'border-transparent text-slate-600'">
                 <mat-icon aria-hidden="true" class="!h-[18px] !w-[18px] !text-[18px]">{{ tab.icon }}</mat-icon>{{ tab.label | t }}
               </a>
@@ -97,11 +97,12 @@ export class EducoreShellComponent {
   protected readonly tabs = computed(() => [
     { path: '', label: 'Pupils', icon: 'groups' },
     { path: 'classes', label: 'Classes', icon: 'meeting_room' },
+    ...(this.educore.may('seeFees') ? [{ path: 'fees', label: 'Fees', icon: 'payments' }] : []),
     ...(this.educore.may('settings') ? [{ path: 'settings', label: 'Settings', icon: 'settings' }] : []),
   ]);
   protected readonly open = computed(() => {
     const page = this.url().split('?')[0].split('/educore/')[1]?.split('/')[0] ?? '';
-    return page === 'classes' || page === 'settings' ? page : '';
+    return ['classes', 'fees', 'settings'].includes(page) ? page : '';
   });
 
   constructor() {

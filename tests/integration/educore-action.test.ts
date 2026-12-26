@@ -204,6 +204,115 @@ describe("educoreAction", () => {
     expect(await refusal(call("registrar", "savePupil", { requestId: "p201", classId: a, pupil: pupil("Toomany") }))).toBe("ZEDU-PUP-004");
   });
 
+  describe("fees", () => {
+    const FEES = [{ en: "Second part", fr: "", amount: 30000, dueOn: "2027-01-15" }, { en: "", fr: "Inscription", amount: 20000, dueOn: "2026-09-10" }];
+    let yearId = "";
+    const pay = (requestId: string, amount: number, pupilId = "p1", uid = "bursar") => call(uid, "recordPayment", { requestId, pupilId, yearId, payment: { amount, method: "cash", reference: "" } });
+    const account = (pupilId = "p1") => read(`pupilAccounts/${pupilId}_${yearId}`);
+    beforeEach(async () => {
+      yearId = (await school().get()).get("currentYearId");
+      await call("registrar", "savePupil", { requestId: "p1", classId: a, pupil: pupil("Secretname") });
+      await call("bursar", "saveFees", { classIds: [a], lines: FEES });
+    });
+
+    it("are for the owner and the bursar only", async () => {
+      const { paymentId } = await pay("r0", 100);
+      const actions: [string, Record<string, unknown>][] = [
+        ["saveFees", { classIds: [a], lines: FEES }], ["saveDiscount", { pupilId: "p1", yearId, amount: 10, reason: "x" }],
+        ["recordPayment", { requestId: "r1", pupilId: "p1", yearId, payment: { amount: 100, method: "cash" } }], ["cancelPayment", { paymentId, reason: "x" }],
+      ];
+      for (const [op, data] of actions) {
+        for (const uid of ["admin", "head", "registrar", "teacher", "zadmin"]) expect(await refusal(call(uid, op, data)), `${uid} ${op}`).toBe("ZEDU-ACC-002");
+        for (const uid of ["stranger", "gone", "nobody"]) expect(await refusal(call(uid, op, data)), `${uid} ${op}`).toBe("permission-denied");
+        await call("owner", op, data);
+      }
+    });
+
+    it("keep a fee list in the order of its days, for several classes at once", async () => {
+      await call("bursar", "saveFees", { classIds: [a, b], lines: FEES });
+      expect((await read(`classFees/${b}`)).lines).toMatchObject([{ en: "Inscription", fr: "Inscription", amount: 20000 }, { en: "Second part", fr: "Second part", amount: 30000 }]);
+      for (const bad of [{ amount: 0 }, { amount: 10.5 }, { amount: "20" }, { dueOn: "2026-02-31" }, { fr: "" }]) {
+        expect(await refusal(call("bursar", "saveFees", { classIds: [a], lines: [{ ...FEES[1], ...bad }] }))).toBe("ZEDU-FEE-001");
+      }
+      expect(await refusal(call("bursar", "saveFees", { classIds: [], lines: FEES }))).toBe("ZEDU-FEE-001");
+      expect(await refusal(call("bursar", "saveFees", { classIds: [a, "other"], lines: FEES }))).toBe("ZEDU-SET-002");
+      // A class added by mistake goes with its fee list.
+      await call("owner", "deleteClass", { classId: b });
+      expect(await read(`classFees/${b}`)).toBeUndefined();
+    });
+
+    it("never give the same receipt number twice, also at the same moment, and add up", async () => {
+      for (const id of ["p2", "p3", "p4"]) await call("registrar", "savePupil", { requestId: id, classId: a, pupil: pupil(id) });
+      const paid = await Promise.all(["p1", "p2", "p3", "p4"].flatMap((id) => [pay(`x${id}`, 1000, id), pay(`y${id}`, 500, id, "owner")]));
+      expect(paid.map((item) => item.receipt).sort()).toEqual(Array.from({ length: 8 }, (_, index) => `CT-R0000${index + 1}`));
+      const payments = (await school().collection("payments").get()).docs;
+      expect(payments.reduce((sum, item) => sum + item.get("amount"), 0)).toBe(6000);
+      for (const id of ["p1", "p2", "p3", "p4"]) expect((await account(id)).paid).toBe(1500);
+    });
+
+    it("make one payment of a request sent twice, and never take more than is owed", async () => {
+      const [first, again] = await Promise.all([pay("same", 30000), pay("same", 30000)]);
+      expect(first).toEqual(again);
+      expect((await account()).paid).toBe(30000);
+      expect(await refusal(pay("much", 20001))).toBe("ZEDU-FEE-003");
+      // Two people taking the rest at the same moment: one of them is refused.
+      const rest = await Promise.allSettled([pay("rest1", 20000), pay("rest2", 20000)]);
+      expect(rest.map((item) => item.status).sort()).toEqual(["fulfilled", "rejected"]);
+      expect((await account()).paid).toBe(50000);
+      expect((await school().collection("payments").get()).size).toBe(2);
+      for (const payment of [{ amount: -5, method: "cash" }, { amount: 5, method: "goats" }]) {
+        expect(await refusal(call("bursar", "recordPayment", { requestId: "bad", pupilId: "p1", yearId, payment }))).toBe("ZEDU-FEE-001");
+      }
+    });
+
+    it("cancel a payment once, with a reason, and keep its receipt", async () => {
+      const { paymentId, receipt } = await pay("r1", 20000);
+      expect(await refusal(call("bursar", "cancelPayment", { paymentId, reason: " " }))).toBe("ZEDU-FEE-001");
+      const twice = await Promise.allSettled([1, 2].map(() => call("bursar", "cancelPayment", { paymentId, reason: "Wrong pupil" })));
+      expect(twice.map((item) => item.status).sort()).toEqual(["fulfilled", "rejected"]);
+      expect(await refusal(call("bursar", "cancelPayment", { paymentId, reason: "Again" }))).toBe("ZEDU-FEE-004");
+      expect((await account()).paid).toBe(0);
+      expect(await read(`payments/${paymentId}`)).toMatchObject({ receipt, amount: 20000, left: 30000, cancelReason: "Wrong pupil", cancelledByName: expect.any(String) });
+      expect((await pay("r2", 100)).receipt).toBe("CT-R00002");
+    });
+
+    it("take a discount off, up to what is not paid yet", async () => {
+      await pay("r1", 20000);
+      expect(await refusal(call("bursar", "saveDiscount", { pupilId: "p1", yearId, amount: 30001, reason: "Staff" }))).toBe("ZEDU-FEE-005");
+      expect(await refusal(call("bursar", "saveDiscount", { pupilId: "p1", yearId, amount: 10000 }))).toBe("ZEDU-FEE-001");
+      await call("bursar", "saveDiscount", { pupilId: "p1", yearId, amount: 10000, reason: "Staff" });
+      expect(await account()).toMatchObject({ discount: 10000, discountReason: "Staff", paid: 20000 });
+      expect(await refusal(pay("r2", 20001))).toBe("ZEDU-FEE-003");
+      await pay("r3", 20000);
+      await call("bursar", "saveDiscount", { pupilId: "p1", yearId, amount: 0 });
+      expect(await account()).toMatchObject({ discount: 0, discountReason: "" });
+    });
+
+    it("follow a pupil to another class, and can still be paid after they left", async () => {
+      await pay("r1", 20000);
+      await call("registrar", "movePupil", { pupilId: "p1", classId: b });
+      expect(await account()).toMatchObject({ classId: b, active: true, paid: 20000 });
+      expect(await refusal(pay("r2", 100))).toBe("ZEDU-FEE-002");
+      await call("bursar", "saveFees", { classIds: [b], lines: [{ ...FEES[0], amount: 25000 }] });
+      expect(await refusal(pay("r2", 5001))).toBe("ZEDU-FEE-003");
+      await call("registrar", "leavePupil", { pupilId: "p1", leftOn: "2026-12-01", reason: "other" });
+      expect((await account()).active).toBe(false);
+      await pay("r3", 5000);
+      expect(await account()).toMatchObject({ active: false, paid: 25000 });
+      await call("registrar", "movePupil", { pupilId: "p1", classId: a });
+      expect(await account()).toMatchObject({ active: true, classId: a });
+    });
+
+    it("write no pupil's name in the organization's audit log", async () => {
+      const { paymentId } = await pay("r1", 20000);
+      await call("bursar", "saveDiscount", { pupilId: "p1", yearId, amount: 5, reason: "Private reason" });
+      await call("bursar", "cancelPayment", { paymentId, reason: "Private reason" });
+      const text = JSON.stringify((await getFirestore().collection(`organizations/${ORG}/auditLogs`).get()).docs.map((item) => item.data()));
+      expect(text).toContain("CT-R00001");
+      expect(text).not.toMatch(/Secretname|Private reason/);
+    });
+  });
+
   describe("beside the other applications of the organization", () => {
     const pupils = async () => (await school().collection("pupils").get()).size;
     const extra = async () => {

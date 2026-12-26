@@ -3,7 +3,7 @@ id: ZEB-EDU-UM-001
 title: "Zebron EduCore : Manuel d’utilisation"
 application: Zebron EduCore
 type: User manual
-version: 0.2
+version: 0.3
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -28,9 +28,9 @@ Aux personnes qui gèrent une école dans Zebron EduCore. Anglais : `ZEB-EDU-UM-
 | Rôle | Ce que vous pouvez faire | À lire |
 | --- | --- | --- |
 | **Propriétaire de l’école** | Tout, et donner tous les rôles | Tout |
-| **Chef d’établissement** | Paramètres, classes, élèves ; donner les rôles secrétaire et enseignant | Chapitres 2 à 7 |
+| **Chef d’établissement** | Paramètres, classes, élèves ; donner les rôles secrétaire et enseignant ; voir les frais | Tout |
 | **Secrétaire** | Ajouter, importer, changer de classe et modifier les élèves | Chapitres 5 et 6 |
-| **Intendant** | Voir les élèves et les contacts de leurs parents (les frais viendront plus tard) | Chapitre 5 |
+| **Intendant** | Fixer les frais, enregistrer les paiements, donner les reçus ; voir les élèves et les contacts de leurs parents | Chapitres 5 et 8 |
 | **Enseignant** | Voir les élèves de vos propres classes | Chapitre 5 |
 
 Un rôle dans EduCore est séparé du rôle dans l’organisation. Un administrateur
@@ -135,15 +135,58 @@ Seul un propriétaire donne ou retire les rôles de propriétaire, de chef
 d’établissement et d’intendant. Quand quelqu’un part, appuyez deux fois sur
 **Retirer tous les rôles** : son rôle marcherait de nouveau s’il revenait.
 
-## 8. En cas de problème
+## 8. Frais
+
+Pour le propriétaire et l’intendant. Le chef d’établissement voit tout ici et ne
+change rien. Les secrétaires et les enseignants ne voient pas l’argent.
+
+**Écrire les frais d’une classe**
+
+1. **Frais → Grilles de frais**, appuyez sur la classe.
+2. Une ligne pour chaque partie que les parents paient : pour quoi, le montant et le dernier jour. **Ajouter une ligne** pour la suivante.
+3. Sous **Aussi pour ces classes**, cochez celles qui paient la même chose. Leur propre grille est remplacée.
+4. **Enregistrer.**
+
+Changer une grille change aussitôt ce que doit chaque élève de la classe. Ce qu’ils ont payé reste.
+
+**Enregistrer un paiement**
+
+1. **Frais → Qui doit**, choisissez la classe, appuyez sur l’élève. Ou ouvrez l’élève et appuyez sur **Frais et paiements**.
+2. Écrivez le montant reçu et le moyen de paiement. Pour l’argent mobile ou la banque, ajoutez le numéro de transaction ou de bordereau.
+3. Appuyez sur **Enregistrer et faire le reçu**, puis sur **Imprimer**.
+
+Zebron ne prend pas le paiement : enregistrez seulement l’argent que l’école a
+reçu. Le reçu porte le jour de l’enregistrement. Un montant plus grand que le reste
+à payer est refusé.
+
+**Une erreur :** ouvrez le reçu, **Annuler ce paiement**, écrivez pourquoi. Le reçu
+reste, marqué comme annulé, et l’élève doit de nouveau cet argent. Enregistrez
+ensuite le bon paiement. C’est définitif.
+
+**Qui doit encore :** **Frais → Qui doit**. Choisissez **Doivent encore** ou **En
+retard**. Un élève est en retard le lendemain de la date d’une tranche qui n’est pas
+toute payée.
+
+**L’argent du jour :** **Frais → Paiements d’un jour**. Le total est la somme des
+reçus donnés ce jour moins ceux annulés ce jour, par moyen de paiement. Comparez
+chaque soir les espèces avec la caisse.
+
+**Une réduction :** dans les frais de l’élève, **Donner une réduction** : le montant
+pour toute l’année et pourquoi. Elle est retirée des dernières tranches. Écrivez 0
+pour l’enlever.
+
+Un élève qui **change de classe** doit les frais de la nouvelle classe. Un élève
+**parti** n’est plus dans **Qui doit** : ouvrez-le sous **Élèves → Élèves partis**.
+
+## 9. En cas de problème
 
 Chaque message se termine par un code d’erreur, par exemple (ZEDU-PUP-002).
 Faites ce que dit le message. Si cela n’aide pas, écrivez à l’assistance avec le
 code, la page et l’heure. N’envoyez ni noms ni images d’élèves.
 
-## 9. Pas encore disponible
+## 10. Pas encore disponible
 
-Les frais, les notes, les bulletins, les présences, une page pour les parents,
+L’argent de toute l’école sur une page, les rappels aux parents, les notes, les bulletins, les présences, une page pour les parents,
 le déplacement d’une classe entière, le travail sans connexion, et l’export ou
 la suppression des données de l’école par vous-même.
 
@@ -153,3 +196,4 @@ la suppression des données de l’école par vous-même.
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Première version, pour l’étape 1 (staging seulement) |
 | 0.2 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Images de staging ; classes montrées par niveau (chapitre 4) |
+| 0.3 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 8 : frais, paiements et reçus (staging seulement) |

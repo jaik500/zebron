@@ -10,6 +10,8 @@ export const MAY = {
   settings: ['owner', 'head'],
   people: ['owner', 'head'],
   pupils: ['owner', 'head', 'registrar'],
+  fees: ['owner', 'bursar'],
+  seeFees: ['owner', 'head', 'bursar'],
 } as const satisfies Record<string, readonly Role[]>;
 export type Right = keyof typeof MAY;
 /** Who sees every pupil, with the parents' contacts. */
@@ -19,8 +21,8 @@ export const HEAD_GIVES: readonly Role[] = ['registrar', 'teacher'];
 export const ROLE_LABELS: Record<Role, string> = { owner: 'School owner', head: 'Head', bursar: 'Bursar', registrar: 'Registrar', teacher: 'Teacher' };
 export const ROLE_HINTS: Record<Role, string> = {
   owner: 'Everything, and gives every role',
-  head: 'Settings, classes, teachers and pupils',
-  bursar: 'Sees the pupils and their parents’ contacts; fees come later',
+  head: 'Settings, classes, teachers and pupils; sees the fees',
+  bursar: 'Sets the fees and records payments; sees the pupils and their parents’ contacts',
   registrar: 'Adds, imports, moves and changes pupils',
   teacher: 'Sees only their own classes',
 };
@@ -30,7 +32,7 @@ export const LEFT_LABELS: Record<(typeof LEFT_REASONS)[number], string> = {
   finished: 'Finished their studies here', other_school: 'Went to another school', stopped: 'Stopped school', mistake: 'Added by mistake', other: 'Another reason',
 };
 
-export const LIMITS = { importRows: 1000, importBatch: 200, terms: 6, bands: 12 } as const;
+export const LIMITS = { importRows: 1000, importBatch: 200, terms: 6, bands: 12, feeLines: 12, amount: 10_000_000 } as const;
 
 export interface TwoNames { en: string; fr: string }
 export interface Band extends TwoNames { from: number | null; letter: string }
@@ -47,6 +49,62 @@ export interface Enrolment { yearId: string; classId: string; className: string;
 export interface Pupil { id: string; number: string; lastName: string; firstName: string; status: 'active' | 'left'; classId: string; enrolments: Enrolment[]; leftOn: string; leftReason: string }
 export interface PupilDetails { birthDate: string; sex: '' | 'F' | 'M'; guardianName: string; guardianPhone: string }
 export type PupilForm = Pick<Pupil, 'number' | 'lastName' | 'firstName'> & PupilDetails;
+
+// ------------------------------------------------------------ fees
+
+export const PAY_METHODS = ['cash', 'mtn', 'orange', 'bank', 'cheque'] as const;
+export type PayMethod = (typeof PAY_METHODS)[number];
+export const PAY_LABELS: Record<PayMethod, string> = { cash: 'Cash', mtn: 'MTN MoMo', orange: 'Orange Money', bank: 'Bank transfer or deposit', cheque: 'Cheque' };
+
+export interface FeeLine extends TwoNames { id: string; amount: number; dueOn: string }
+/** What a pupil paid in a year, and their discount. What they owe is worked out from the fee list. */
+export interface PupilAccount { pupilId: string; yearId: string; paid: number; discount: number; discountReason: string }
+export interface Payment {
+  id: string; receipt: string; pupilId: string; pupilNumber: string; pupilName: string; yearId: string; className: string;
+  amount: number; method: PayMethod; reference: string; left: number; day: string; byName: string;
+  cancelledOn: string; cancelReason: string; cancelledByName: string;
+}
+export interface FeePart extends FeeLine { left: number; late: boolean }
+export interface FeeState { total: number; discount: number; paid: number; left: number; late: number; parts: FeePart[] }
+
+/**
+ * Where a pupil stands on a day. Payments fill the lines in the order of
+ * their days; a discount comes off the last lines. A line is late the day
+ * after it was due.
+ */
+export function feeState(lines: readonly FeeLine[], account: Pick<PupilAccount, 'paid' | 'discount'> | null | undefined, today: string): FeeState {
+  const { paid = 0, discount = 0 } = account ?? {};
+  const total = lines.reduce((sum, line) => sum + line.amount, 0);
+  let owed = Math.max(0, total - discount);
+  let money = paid;
+  const parts = [...lines].sort((a, b) => a.dueOn.localeCompare(b.dueOn)).map((line) => {
+    const amount = Math.min(line.amount, owed);
+    owed -= amount;
+    const covered = Math.min(amount, money);
+    money -= covered;
+    const left = amount - covered;
+    return { ...line, amount, left, late: left > 0 && line.dueOn < today };
+  });
+  return { total, discount, paid, left: total - discount - paid, late: parts.reduce((sum, part) => sum + (part.late ? part.left : 0), 0), parts };
+}
+
+/**
+ * The money of one day: what was received, less the receipts cancelled that
+ * day. A receipt cancelled later does not change a day already counted.
+ */
+export function dayTotals(day: string, payments: readonly Payment[]): { received: Payment[]; cancelled: Payment[]; total: number; byMethod: { method: PayMethod; amount: number }[] } {
+  const received = payments.filter((item) => item.day === day);
+  const cancelled = payments.filter((item) => item.cancelledOn === day);
+  const sum = (items: Payment[]) => items.reduce((total, item) => total + item.amount, 0);
+  const of = (items: Payment[], method: PayMethod) => sum(items.filter((item) => item.method === method));
+  return {
+    received, cancelled, total: sum(received) - sum(cancelled),
+    byMethod: PAY_METHODS.map((method) => ({ method, amount: of(received, method) - of(cancelled, method) })).filter((item) => received.concat(cancelled).some((payment) => payment.method === item.method)),
+  };
+}
+
+/** Today in Cameroon, as the server counts days. */
+export const schoolDay = (now = new Date()): string => new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Douala' }).format(now);
 
 export const emptyPupil = (): PupilForm => ({ number: '', lastName: '', firstName: '', birthDate: '', sex: '', guardianName: '', guardianPhone: '' });
 export const fullName = (pupil: Pick<Pupil, 'lastName' | 'firstName'>): string => `${pupil.lastName} ${pupil.firstName}`.trim();

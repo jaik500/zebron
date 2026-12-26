@@ -4,6 +4,7 @@ import {DocumentSnapshot, FieldValue, Transaction} from "firebase-admin/firestor
 import {
   Data, EducoreError, ImportLine, ImportProblem, LEFT_REASONS, LIMITS, PupilFields, checkLines, checkPupil, enrol, isDate, lineProblem, nameKey, numberTaken, pupilDetails, pupilNumber, pupilRecord,
 } from "./educore-core";
+import {accountRef} from "./educore-fees";
 import {Context, audit, gone, id, need, today} from "./educore-store";
 
 const now = () => FieldValue.serverTimestamp();
@@ -111,6 +112,9 @@ async function movePupil(context: Context, data: Data): Promise<Data> {
     const from = String(pupil.get("classId") ?? "");
     if (from === next.id) return null;
     const back = pupil.get("status") !== "active";
+    const account = await transaction.get(accountRef(context, ref.id, String(next.get("yearId"))));
+    // They owe the fees of the new class; what they paid stays.
+    if (account.exists) transaction.update(account.ref, {classId: next.id, active: true, updatedAt: now()});
     join(transaction, next, 1);
     if (from) transaction.update(classRef(context, from), {pupilCount: FieldValue.increment(-1)});
     if (back) transaction.update(context.school, {pupilCount: FieldValue.increment(1)});
@@ -133,6 +137,8 @@ async function leavePupil(context: Context, data: Data): Promise<Data> {
     const pupil = await transaction.get(ref);
     if (!pupil.exists) throw gone();
     if (pupil.get("status") !== "active") throw new EducoreError("ZEDU-PUP-003", "This pupil has already left.", "failed-precondition");
+    const account = await transaction.get(accountRef(context, ref.id, String(pupil.get("yearId"))));
+    if (account.exists) transaction.update(account.ref, {active: false, updatedAt: now()});
     const open = ((pupil.get("enrolments") ?? []) as {from: string; to: string}[]).find((item) => !item.to);
     // Never before the day they came into the class.
     const day = open && leftOn < open.from ? open.from : leftOn;
