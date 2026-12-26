@@ -5,7 +5,7 @@ import { ActivatedRoute } from '@angular/router';
 
 import { I18nService } from '../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
-import { FeeLine, LIMITS, SchoolClass, levelOf } from '../educore-model';
+import { FEE_NAMES, FeeLine, LIMITS, feeNames, SchoolClass, levelOf } from '../educore-model';
 import { EDUCORE_STYLES } from '../educore-ui';
 import { EducoreService } from '../educore.service';
 import { FeesNavComponent } from './fees-nav.component';
@@ -42,13 +42,14 @@ interface Row { id: string; en: string; fr: string; amount: number | null; dueOn
                     <p class="hint m-0">{{ 'One line for each part the parents pay, for example registration, then each instalment. A pupil is late the day after the date.' | t }}</p>
                     @for (row of rows(); track row) {
                       <div class="card grid grid-cols-2 gap-2 p-3 sm:grid-cols-[1fr_9rem_10rem_auto] sm:items-end" data-testid="fee-line">
-                        <label class="field col-span-2 sm:col-span-1">{{ 'What for' | t }}<input [(ngModel)]="row[language]" maxlength="60" data-testid="fee-name" /></label>
+                        <label class="field col-span-2 sm:col-span-1">{{ 'What for' | t }}<input [(ngModel)]="row[language]" maxlength="60" list="fee-names" autocomplete="off" data-testid="fee-name" /></label>
                         <label class="field">{{ 'Amount (FCFA)' | t }}<input type="number" inputmode="numeric" min="1" step="1" [(ngModel)]="row.amount" data-testid="fee-amount" /></label>
                         <label class="field">{{ 'To pay by' | t }}<input type="date" [(ngModel)]="row.dueOn" data-testid="fee-due" /></label>
                         <button type="button" class="btn btn-small justify-self-start" (click)="drop(row)">{{ 'Remove' | t }}</button>
                       </div>
                     }
                     @if (rows().length < max) { <button type="button" class="btn btn-small justify-self-start" (click)="add()" data-testid="fee-add"><mat-icon>add</mat-icon>{{ 'Add a line' | t }}</button> }
+                    <datalist id="fee-names">@for (item of names; track item.en) { <option [value]="item[language]"></option> }</datalist>
                     @if (others().length) {
                       <fieldset class="m-0 border-0 p-0"><legend class="text-sm font-semibold">{{ 'Also for these classes' | t }}</legend>
                         <p class="hint m-0">{{ 'Their own fee list is replaced.' | t }}</p>
@@ -76,7 +77,8 @@ interface Row { id: string; en: string; fr: string; amount: number | null; dueOn
 })
 export class FeeListsComponent {
   protected readonly educore = inject(EducoreService);
-  /** A name is typed in the person's language; the other language keeps its own once it has one. */
+  protected readonly names = FEE_NAMES;
+  /** A name is typed in the person's language (feeNames gives the other). */
   protected readonly language = inject(I18nService).language() === 'fr' ? ('fr' as const) : ('en' as const);
   protected readonly may = this.educore.may('fees');
   protected readonly max = LIMITS.feeLines;
@@ -148,12 +150,7 @@ export class FeeListsComponent {
     this.saved.set(false);
     try {
       const before = new Map((this.fees().get(this.open()) ?? []).map((line) => [line.id, line]));
-      const other = this.language === 'fr' ? 'en' : 'fr';
-      // Both names were the same: the one not shown follows the change.
-      const lines = this.rows().map((row) => {
-        const old = before.get(row.id);
-        return { ...row, [other]: old && old.en === old.fr ? row[this.language] : row[other] };
-      });
+      const lines = this.rows().map((row) => ({ ...row, ...feeNames(row[this.language], this.language, before.get(row.id)) }));
       await this.educore.call('saveFees', { classIds: [this.open(), ...this.also()], lines });
       await this.load();
       this.open.set('');

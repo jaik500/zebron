@@ -40,16 +40,16 @@ import { FeesNavComponent } from './fees-nav.component';
         <p class="card m-0 mt-3 p-5 text-sm" data-testid="fees-none">{{ 'This class has no fee list yet.' | t }}
           @if (educore.may('fees')) { <a class="font-semibold text-brand hover:underline" [routerLink]="[educore.base(), 'fees', 'lists']" [queryParams]="{ class: classId() }">{{ 'Write the fee list' | t }}</a> }</p>
       } @else {
-        <dl class="card m-0 mt-3 grid grid-cols-3 gap-2 p-3 text-center sm:max-w-lg" data-testid="fees-totals">
-          <div><dt class="text-xs text-slate-600">{{ 'Paid' | t }}</dt><dd class="m-0 text-sm font-bold text-emerald-700">{{ educore.money(totals().paid) }}</dd></div>
-          <div><dt class="text-xs text-slate-600">{{ 'Left to pay' | t }}</dt><dd class="m-0 text-sm font-bold text-navy">{{ educore.money(totals().left) }}</dd></div>
-          <div><dt class="text-xs text-slate-600">{{ 'Of which late' | t }}</dt><dd class="m-0 text-sm font-bold text-red-700">{{ educore.money(totals().late) }}</dd></div>
+        <dl class="card m-0 mt-3 grid gap-1 px-4 py-3 sm:max-w-lg sm:grid-cols-3 sm:gap-2 sm:text-center" data-testid="fees-totals">
+          <div class="flex items-baseline justify-between gap-3 sm:block"><dt class="text-sm text-slate-600 sm:text-xs">{{ 'Paid' | t }}</dt><dd class="m-0 text-sm font-bold text-emerald-700">{{ educore.money(totals().paid) }}</dd></div>
+          <div class="flex items-baseline justify-between gap-3 sm:block"><dt class="text-sm text-slate-600 sm:text-xs">{{ 'Left to pay' | t }}</dt><dd class="m-0 text-sm font-bold text-navy">{{ educore.money(totals().left) }}</dd></div>
+          <div class="flex items-baseline justify-between gap-3 sm:block"><dt class="text-sm text-slate-600 sm:text-xs">{{ 'Of which late' | t }}</dt><dd class="m-0 text-sm font-bold text-red-700">{{ educore.money(totals().late) }}</dd></div>
         </dl>
         <p class="mb-2 mt-3 text-sm text-slate-600">{{ 'Pupils: {count}' | t: { count: shown().length } }}</p>
         <ul class="card lines overflow-hidden" data-testid="fees-list">
           @for (row of shown(); track row.pupil.id) {
             <li><a [routerLink]="[educore.base(), 'fees', 'pupil', row.pupil.id]" class="flex items-center gap-3 px-3 py-2 hover:bg-slate-50 sm:px-4" data-testid="fees-row">
-              <span class="min-w-0 flex-1"><span class="block truncate text-sm font-semibold text-navy" translate="no">{{ fullName(row.pupil) }}</span><span class="block text-xs text-slate-500" translate="no">{{ row.pupil.number }}</span></span>
+              <span class="min-w-0 flex-1"><span class="block text-sm font-semibold text-navy" translate="no">{{ fullName(row.pupil) }}</span><span class="block text-xs text-slate-500" translate="no">{{ row.pupil.number }}</span></span>
               <span class="shrink-0 text-right text-sm">
                 @if (row.state.left > 0) { <span class="block font-semibold">{{ educore.money(row.state.left) }}</span>
                   @if (row.state.late) { <span class="block text-xs font-semibold text-red-700">{{ 'Late: {amount}' | t: { amount: educore.money(row.state.late) } }}</span> } }
