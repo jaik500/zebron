@@ -86,15 +86,14 @@ If you are not the owner, ask the owner first.
 | 1 | Future owner | zebron.org | **Sign in with the future owner's account** | — | Your photo or initials are at the top |
 | 2 | Future owner | zebron.org/organizations/apply | Fill in **Organization Information**: name, type, registration number, website, description | — | No red field |
 | 3 | Future owner | The same | **Primary Contact**: name, email, phone, **Country**, **Type of business** (Cameroon: NIU and RCCM, optional), city | — | — |
-| 4 | Future owner | The same | **Package**, if shown; **Zebron Applications**: Community, Learning, Knowledge Center, Mailbox, Assets & Inventory, Zebron POS (Cameroon) | — | A package or at least one application is ticked |
+| 4 | Future owner | The same | **Package**, if shown; **Zebron Applications**: Community, Learning, Knowledge Center, Mailbox, Assets & Inventory | — | A package or at least one application is ticked |
 | 5 | Future owner | The same | **Save Draft**, or **Submit Application** | Zebron sees it | **Submitted** |
 | 6 | Zebron | — | Reads and approves it | You see **Under Review**, then **Onboarding** | Your organization is in the **Partner Portal** |
 
 - The country sets your currency, time zone and default language. Choose with care.
-- A package, **Zebron POS** and **Assets & Inventory** are a wish: Zebron contacts you
-  to agree the details, and you request their applications after approval (part 4).
+- A package and **Assets & Inventory** are a wish: Zebron contacts you to agree the details, and you request their applications after approval (part 4).
 
-![The Package part of the form, with the Shop package chosen](/images/guide/organizations/apply-package.en.png)
+![The Package part of the form, with the Organization package chosen](/images/guide/organizations/apply-package.en.png)
 
 - Other applications, such as **Appointments**, are requested later (part 4).
 - **Check:** open **View application status**.

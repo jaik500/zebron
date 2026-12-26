@@ -30,9 +30,12 @@ export function packageChoices(pricing: PublishedPricing | null, currency: Price
     .map(({ id, name, applications, description }) => ({ id, name, applications, description }));
 }
 
-/** Zebron POS is built for Cameroon. */
-export function wantedOnlyApplications(currency: PriceCurrency): string[] {
-  return WANTED_ONLY_APPLICATIONS.filter((id) => id !== 'pos' || currency === 'XAF');
+/**
+ * Zebron POS only while a package offered in the country contains it, so that
+ * hiding or publishing the till packages in Admin → Prices decides it here too.
+ */
+export function wantedOnlyApplications(choices: readonly PackageWish[]): string[] {
+  return WANTED_ONLY_APPLICATIONS.filter((id) => id !== 'pos' || choices.some((item) => item.applications.includes(id)));
 }
 
 /** Only applications Zebron has: the applicant's browser wrote the list. */

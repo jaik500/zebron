@@ -54,8 +54,9 @@ change is recorded in the audit trail.
    urgent tickets sort to the top (§6).
 3. **Admin → Partner Requests** and new **Organization Applications**
    (ZEB-OPS-SOP-001). A yellow box, **Wanted: agree this with the applicant**,
-   shows the package, Zebron POS or Assets & Inventory they want. Approving does
-   not switch these on: the owner requests them in Contract & Billing once the
+   shows the package or applications they want. The form offers what Admin →
+   Prices publishes: hide the till packages and Zebron POS leaves the form too.
+   Approving does not switch these on: the owner requests them in Contract & Billing once the
    details are agreed.
 4. **Contact Mailbox** (§7).
 5. **Reviews** held, reported or waiting for the home page (§10), community reports (§11),
