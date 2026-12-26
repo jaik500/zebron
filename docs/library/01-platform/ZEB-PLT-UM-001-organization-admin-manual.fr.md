@@ -3,13 +3,13 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.27
+version: 1.28
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-24
 created: 2026-12-05
-last_reviewed: 2026-12-24
+last_reviewed: 2026-12-25
 next_review: 2027-06-06
 classification: Public
 language: fr
@@ -73,19 +73,29 @@ ZEB-PLT-UM-003 (Guide du membre). La version anglaise de ce manuel est
    allez sur zebron.org/organizations/apply). Au Cameroun, **zebron.org/cm**
    présente les applications pour les entreprises avec le bouton **Inscrire
    mon organisation**.
-2. Remplissez les informations de l’organisation, le **Contact principal** et
-   les applications voulues (par exemple Communauté, Test Center, Centre de
-   connaissances).
+2. Remplissez les informations de l’organisation et le **Contact principal**.
 3. Dans **Contact principal**, choisissez le **Pays** (États-Unis, Cameroun ou
    un autre pays) et le **Type d’activité**. Au Cameroun, vous pouvez aussi
    indiquer votre **NIU** et votre **RCCM** (facultatif).
-4. **Enregistrer le brouillon** pour finir plus tard, ou **Envoyer la
+4. Sous **Formule**, choisissez la formule souhaitée, si vous en voulez une.
+   Cette partie n’apparaît que si Zebron a publié des formules pour votre pays ;
+   **Voir les tarifs** ouvre la page Tarifs.
+5. Sous **Applications Zebron**, choisissez des applications, avec ou sans
+   formule. Une formule seule suffit.
+6. **Enregistrer le brouillon** pour finir plus tard, ou **Envoyer la
    demande**.
 
 > **Connectez-vous avec le compte du futur propriétaire.** Le compte qui envoie
 > la demande devient **Propriétaire**, quel que soit le contact principal. Le
-> formulaire propose Communauté, Apprentissage, Centre de connaissances et
-> Messagerie ; demandez les autres plus tard dans **Contrat et facturation** (§8).
+> formulaire propose Communauté, Apprentissage, Centre de connaissances,
+> Messagerie, Équipements et inventaire et, au Cameroun, Zebron POS ; demandez
+> les autres plus tard dans **Contrat et facturation** (§8).
+
+**Une formule, Zebron POS et Équipements et inventaire sont un souhait.** Zebron
+vous contacte pour convenir des détails. Rien ne se paie dans le formulaire, et
+l’approbation ne les active pas : une fois les détails convenus, le propriétaire
+demande chaque application dans **Contrat et facturation** (§8). Si vous changez
+de pays, un choix que ce pays ne propose pas est retiré.
 
 **La suivre**
 
@@ -704,3 +714,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.25 | 2026-12-24 | Zebron owner | Approuvé 1.6 à 1.25 ("approve") |
 | 1.26 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : lien vers la page Tarifs. Approbation du propriétaire nécessaire |
 | 1.27 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : la page Tarifs montre les formules et l’essentiel de Zebron. Approbation du propriétaire nécessaire |
+| 1.28 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | §4 : choisir une formule, Zebron POS ou Équipements et inventaire dans le formulaire. Approbation du propriétaire nécessaire |

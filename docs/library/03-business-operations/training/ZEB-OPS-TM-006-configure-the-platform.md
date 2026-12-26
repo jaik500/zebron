@@ -3,13 +3,13 @@ id: ZEB-OPS-TM-006
 title: "Zebron staff training: Configure the platform from start to finish"
 application: Business operations
 type: Training workbook
-version: 0.4
+version: 0.5
 status: Draft
 owner: Zebron platform team
 approved_by: —
 approved_on: —
 created: 2026-12-23
-last_reviewed: 2026-12-23
+last_reviewed: 2026-12-25
 next_review: 2027-06-23
 classification: Internal
 language: en
@@ -197,7 +197,7 @@ The full rules are in [SOP-001](../ZEB-OPS-SOP-001-organization-onboarding.md).
 | --- | --- | --- | --- | --- | --- |
 | 1 | Applicant | /organizations/apply | Fills in the form, **Submit Application** | It appears under **App requests** | **Submitted** |
 | 2 | You | Admin → Organizations & requests → **App requests** | Open it, **Start Review** | The applicant sees **Under Review** | **Under Review** |
-| 3 | You | The same | Check the name, country, contact and applications | Nothing yet | You know who they are |
+| 3 | You | The same | Check the name, country, contact and applications, and the yellow box **Wanted: agree this with the applicant** when there is one | Nothing yet | You know who they are and which package they want |
 | 4 | You | The same | **Approve Application**, or a reason and **Reject Application** | The organization is in the applicant's **Partner Portal** | **Onboarding** (4 seconds in our test) |
 | 5 | Owner | Partner Portal → **Enter** | The four onboarding steps, then **Submit** | The full dashboard opens | **Active** |
 | 6 | You | Admin → **Organizations → View/Edit** | Look at **Applications** | — | Each requested one is **Active** |
@@ -206,6 +206,10 @@ The full rules are in [SOP-001](../ZEB-OPS-SOP-001-organization-onboarding.md).
 
 **Know this before you approve**
 
+- **The yellow box "Wanted"** shows the package, Zebron POS or Assets & Inventory the
+  applicant wants. Approving does not switch these on. Agree the details with them;
+  after approval the owner requests each application in **Contract & Billing** and
+  you approve it (part 7).
 - **The owner is the account that sent the application**, not the person written
   under **Primary Contact**. If they differ, ask first. Afterwards only a transfer
   of ownership changes it.
@@ -458,3 +462,4 @@ page opened without an account, and it is now archived.
 | 0.2 | 2026-12-23 | Zebron platform team (written with Claude) | Part 8: the switches work on zebron.org too (ZEB-PLT-RN-093). Owner approval needed |
 | 0.3 | 2026-12-23 | Zebron platform team (written with Claude) | Booking starts with the country's time zone; sent invitations can be managed. Owner approval needed |
 | 0.4 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-097 released is no longer marked as being tested. Owner approval needed |
+| 0.5 | 2026-12-25 | Zebron platform team (written with Claude) | Part 6: the package an applicant wants. Owner approval needed |

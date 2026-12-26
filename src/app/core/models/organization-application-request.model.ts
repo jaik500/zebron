@@ -1,5 +1,7 @@
 import { Timestamp } from 'firebase/firestore';
 
+import { PackageWish } from '../pricing/package-wish';
+
 /**
  * Lifecycle of a request to create a new
  * Zebron organization.
@@ -90,8 +92,18 @@ export interface OrganizationApplicationRequest {
    * These are requests only.
    *
    * They do not directly activate applications.
+   * Approving the request creates and switches them on for the organization.
    */
   requestedApplications: string[];
+
+  /**
+   * The published package (/pricing) the applicant wants, for the reviewer.
+   * Nothing switches it on: see core/pricing/package-wish.ts.
+   */
+  wantedPackage?: PackageWish | null;
+
+  /** Zebron POS and Assets & Inventory wanted without a package. For the reviewer; nothing switches them on. */
+  wantedApplications?: string[];
 
   // ============================================================
   // LIFECYCLE
