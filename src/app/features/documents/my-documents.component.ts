@@ -17,6 +17,7 @@ import {
   ACCEPTED_EXTENSIONS,
   MAX_DOCUMENTS,
   MAX_FILE_BYTES,
+  MAX_PRESENTATION_BYTES,
   MAX_TOTAL_BYTES,
   formatBytes,
   formatInfo,
@@ -29,7 +30,7 @@ interface UploadRow {
   key: number;
   name: string;
   percent: number;
-  status: 'uploading' | 'done' | 'error';
+  status: 'uploading' | 'converting' | 'done' | 'error';
   message: string;
 }
 
@@ -42,8 +43,8 @@ const FORMAT_COLORS: Record<string, { background: string; color: string }> = {
 };
 
 /**
- * My documents (/courses/documents): upload your own PDF, EPUB, Word, text
- * or markdown files and read them in Zebron on any device. Private to the
+ * My documents (/courses/documents): upload your own PDF, EPUB, Word, PowerPoint
+ * (kept as a PDF), text or markdown files and read them in Zebron on any device. Private to the
  * person. See document.service.ts.
  */
 @Component({
@@ -64,7 +65,7 @@ const FORMAT_COLORS: Record<string, { background: string; color: string }> = {
           <div>
             <h1 class="text-xl font-bold text-slate-900">{{ 'My documents' | t }}</h1>
             <p class="mt-1 text-sm text-slate-600">
-              {{ 'Read your PDF, EPUB, Word, text and markdown files here, on any device, without other apps. Only you can see them.' | t }}
+              {{ 'Read your PDF, EPUB, Word, PowerPoint, text and markdown files here, on any device, without other apps. Only you can see them.' | t }}
             </p>
           </div>
           <button
@@ -102,6 +103,7 @@ const FORMAT_COLORS: Record<string, { background: string; color: string }> = {
           <p class="text-slate-700">{{ 'Drag files here, or press Add documents.' | t }}</p>
           <p class="mt-1 text-xs text-slate-500">
             {{ 'PDF, EPUB, Word (.docx), text and markdown, up to {0} each.' | t: [maxFile] }}
+            {{ 'PowerPoint (.pptx, .ppt), up to {0}, is kept as a PDF.' | t: [maxPresentation] }}
           </p>
         </div>
 
@@ -121,18 +123,23 @@ const FORMAT_COLORS: Record<string, { background: string; color: string }> = {
                   <span class="flex shrink-0 items-center gap-1 text-xs" [style.color]="row.status === 'error' ? 'var(--text-color-rose-700, #be123c)' : 'var(--text-color-slate-600, #475569)'">
                     @if (row.status === 'uploading') {
                       {{ row.percent }}%
+                    } @else if (row.status === 'converting') {
+                      {{ 'Converting to PDF…' | t }}
                     } @else if (row.status === 'done') {
                       {{ 'Added' | t }}
                     } @else {
                       {{ row.message | t }}
                     }
-                    @if (row.status !== 'uploading') {
+                    @if (row.status === 'done' || row.status === 'error') {
                       <button type="button" class="-my-1 -mr-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-slate-500 hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand" [attr.aria-label]="'Close' | t" [title]="'Close' | t" (click)="dismissUpload(row.key)">
                         <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">close</mat-icon>
                       </button>
                     }
                   </span>
                 </div>
+                @if (row.status === 'converting') {
+                  <p class="mt-1 text-xs text-slate-500" role="status">{{ 'This can take a minute. Keep this page open.' | t }}</p>
+                }
                 @if (row.status === 'uploading') {
                   <div class="mt-2 h-1.5 overflow-hidden rounded-full bg-slate-100" role="progressbar" [attr.aria-valuenow]="row.percent" aria-valuemin="0" aria-valuemax="100" [attr.aria-label]="'Uploading {0}' | t: [row.name]">
                     <div class="h-full bg-brand transition-[width]" [style.width.%]="row.percent"></div>
@@ -284,6 +291,7 @@ export class MyDocumentsComponent {
 
   protected readonly accepted = ACCEPTED_EXTENSIONS;
   protected readonly maxFile = formatBytes(MAX_FILE_BYTES);
+  protected readonly maxPresentation = formatBytes(MAX_PRESENTATION_BYTES);
   protected readonly maxTotal = formatBytes(MAX_TOTAL_BYTES);
   protected readonly maxDocuments = MAX_DOCUMENTS;
 
@@ -405,7 +413,7 @@ export class MyDocumentsComponent {
       this.uploads.update((rows) => [...rows, { key, name: file.name, percent: 0, status: 'uploading', message: '' }]);
       const update = (change: Partial<UploadRow>) =>
         this.uploads.update((rows) => rows.map((row) => (row.key === key ? { ...row, ...change } : row)));
-      const outcome = await this.service.upload(file, (percent) => update({ percent }));
+      const outcome = await this.service.upload(file, (percent) => update({ percent }), undefined, () => update({ status: 'converting' }));
       if (outcome.ok) {
         update({ status: 'done', percent: 100 });
         setTimeout(() => this.uploads.update((rows) => rows.filter((row) => row.key !== key)), 3000);
@@ -422,11 +430,25 @@ export class MyDocumentsComponent {
   private reasonText(reason: string): string {
     switch (reason) {
       case 'format':
-        return 'Not a supported file (PDF, EPUB, Word .docx, text or markdown).';
+        return 'Not a supported file (PDF, EPUB, Word .docx, PowerPoint, text or markdown).';
       case 'empty':
         return 'This file is empty.';
       case 'too-large':
         return 'Too large: files can be up to 50 MB.';
+      case 'presentation-too-large':
+        return 'Too large: PowerPoint files can be up to 30 MB. Save it as a PDF and add the PDF (ZPLT-DOC-001).';
+      case 'pdf-too-large':
+        return 'The PDF would be over 50 MB. Compress the pictures in PowerPoint and try again (ZPLT-DOC-002).';
+      case 'password':
+        return 'This presentation has a password. Remove it in PowerPoint and try again (ZPLT-DOC-003).';
+      case 'unreadable':
+        return 'This presentation could not be converted. Save it as a PDF and add the PDF (ZPLT-DOC-004).';
+      case 'timeout':
+        return 'This presentation took too long to convert. Save it as a PDF and add the PDF (ZPLT-DOC-005).';
+      case 'daily-limit':
+        return 'You have converted 30 presentations today, the most allowed. Try again tomorrow, or add a PDF (ZPLT-DOC-006).';
+      case 'conversion-failed':
+        return 'The conversion to PDF did not work. Check My documents, then try again (ZPLT-DOC-007).';
       case 'too-many':
         return 'You have 100 documents, the most allowed. Delete one first.';
       case 'quota':

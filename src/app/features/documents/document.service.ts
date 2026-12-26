@@ -13,9 +13,10 @@ import {
   setDoc,
   updateDoc,
 } from 'firebase/firestore';
+import { httpsCallable } from 'firebase/functions';
 import { deleteObject, getBytes, getDownloadURL, ref, uploadBytes, uploadBytesResumable } from 'firebase/storage';
 
-import { firebaseStorage, firestore } from '../../core/services/firebase-config';
+import { firebaseFunctions, firebaseStorage, firestore } from '../../core/services/firebase-config';
 import { AuthService } from '../../core/services/auth.service';
 import { LoggerService } from '../../core/services/logger.service';
 import { deleteDocumentAnnotations } from './document-annotation.store';
@@ -55,7 +56,12 @@ export interface UserDocument {
   openedAt: Date | null;
 }
 
-export type UploadOutcome = { ok: true; document: UserDocument } | Extract<UploadCheck, { ok: false }> | { ok: false; reason: 'failed' };
+export type UploadOutcome = { ok: true; document: UserDocument } | Extract<UploadCheck, { ok: false }> | { ok: false; reason: ConversionProblem | 'failed' };
+
+/** Why a PowerPoint file could not become a PDF (functions/src/document-convert.ts). */
+export type ConversionProblem = 'daily-limit' | 'password' | 'unreadable' | 'timeout' | 'pdf-too-large' | 'conversion-failed';
+
+const CONVERSION_REASONS = ['too-many', 'quota', 'presentation-too-large', 'daily-limit', 'password', 'unreadable', 'timeout', 'pdf-too-large'] as const;
 
 function toDate(value: unknown): Date | null {
   return value instanceof Timestamp ? value.toDate() : null;
@@ -85,6 +91,11 @@ export class DocumentService {
   private readonly auth = inject(AuthService);
   private readonly logger = inject(LoggerService);
   private readonly offline = inject(OfflineDocumentsService);
+
+  private readonly convertCallable = httpsCallable<
+    { documentId: string; fileName: string; title: string },
+    { documentId: string; fileName: string; size: number; storagePath: string }
+  >(firebaseFunctions, 'convertPresentation', { timeout: 240_000 });
 
   private readonly items = signal<UserDocument[]>([]);
   private readonly loadedFor = signal<string | null>(null);
@@ -125,9 +136,11 @@ export class DocumentService {
 
   /**
    * Upload a file, then save its details. If saving the details fails, the
-   * uploaded file is removed again so nothing is left behind.
+   * uploaded file is removed again so nothing is left behind. A PowerPoint
+   * file becomes a PDF on the server (onConverting is called when that
+   * starts), and only the PDF is kept.
    */
-  async upload(file: File, onProgress?: (percent: number) => void, title?: string): Promise<UploadOutcome> {
+  async upload(file: File, onProgress?: (percent: number) => void, title?: string, onConverting?: () => void): Promise<UploadOutcome> {
     const checked = this.check(file);
     if (!checked.ok) return checked;
     if (title?.trim()) checked.title = title.replace(/\s+/g, ' ').trim().slice(0, 200);
@@ -154,6 +167,28 @@ export class DocumentService {
       return { ok: false, reason: 'failed' };
     }
 
+    if (checked.presentation) {
+      onConverting?.();
+      try {
+        const { data } = await this.convertCallable({ documentId: reference.id, fileName: checked.fileName, title: checked.title });
+        return this.added({
+          id: reference.id,
+          title: checked.title,
+          fileName: data.fileName,
+          format: 'pdf',
+          contentType: 'application/pdf',
+          size: data.size,
+          storagePath: data.storagePath,
+        });
+      } catch (error) {
+        const reason = (error as { details?: { reason?: string } })?.details?.reason;
+        this.logger.error('DocumentService', 'Converting the presentation failed.', error);
+        // The function deletes the file; this covers a call that never reached it.
+        await deleteObject(fileRef).catch(() => undefined);
+        return { ok: false, reason: CONVERSION_REASONS.find((known) => known === reason) ?? 'conversion-failed' };
+      }
+    }
+
     try {
       await setDoc(reference, {
         title: checked.title,
@@ -174,8 +209,7 @@ export class DocumentService {
       return { ok: false, reason: 'failed' };
     }
 
-    const now = new Date();
-    const created: UserDocument = {
+    return this.added({
       id: reference.id,
       title: checked.title,
       fileName: checked.fileName,
@@ -183,6 +217,16 @@ export class DocumentService {
       contentType: checked.contentType,
       size: file.size,
       storagePath,
+    });
+  }
+
+  /** Shows a document that was just saved, without reading the list again. */
+  private added(
+    details: Pick<UserDocument, 'id' | 'title' | 'fileName' | 'format' | 'contentType' | 'size' | 'storagePath'>,
+  ): UploadOutcome {
+    const now = new Date();
+    const created: UserDocument = {
+      ...details,
       position: {},
       progress: 0,
       createdAt: now,

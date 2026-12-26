@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.75
+version: 1.76
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -37,7 +37,7 @@ guide est `ZEB-PLT-UM-003-member-guide.md`.
   de blog et articles d’aide
 - Trouver des emplois, les enregistrer et recevoir des alertes chaque jour
 - Suivre des cours, des quiz et des certifications, et garder vos certificats
-- Lire vos propres documents (PDF, EPUB, Word) et remplir des formulaires PDF
+- Lire vos propres documents (PDF, EPUB, Word, PowerPoint) et remplir des formulaires PDF
 - Publier, commenter et envoyer des messages dans la communauté
 - Rejoindre votre organisation et utiliser ses applications
 - Obtenir de l’aide auprès de l’assistant ou par une demande d’assistance
@@ -409,6 +409,10 @@ sur sa carte Test Center ; les quiz publics de Zebron sont sur
 fichiers PDF, EPUB, Word (.docx), texte et Markdown, visibles par vous seul
 (jusqu’à 50 Mo chacun, 100 documents, 500 Mo au total).
 
+- Ajoutez un fichier **PowerPoint** (.pptx ou .ppt, jusqu’à 30 Mo, 30 par
+  jour) : Zebron affiche **Conversion en PDF…** et le conserve en PDF, une
+  diapositive par page, sans animations, vidéos ni notes de l’orateur. Gardez
+  votre propre copie de la présentation.
 - Lecture avec thèmes, taille du texte, sommaire et lecture à voix haute ;
   surlignage et notes.
 - Remplissez les formulaires PDF, puis **Save**, **Save as a copy** ou
@@ -824,3 +828,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.74 | 2026-12-26 | Zebron owner | Approuvé 1.73 à 1.74 ("Approve both") |
 | 1.75 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §4 : les blocs du menu s’ouvrent et se ferment. Approbation du propriétaire nécessaire |
 | 1.75 | 2026-12-26 | Zebron owner | Approuvé 1.75 ("Approve these too") |
+| 1.76 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : les fichiers PowerPoint dans Mes documents, conservés en PDF. Approbation du propriétaire nécessaire |

@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Formation des employés Zebron : Carte des fonctionnalités"
 application: Business operations
 type: Training workbook
-version: 1.20
+version: 1.21
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -74,7 +74,7 @@ le [registre](../../REGISTER.md). Cette carte correspond à la version
 | Certifications | Cours dans l’ordre, puis un examen | Apprenants | Cours → Certifications | ✔ | 6 | UM-003 §8 |
 | Parcours de carrière | D’un métier à un plan d’apprentissage | Apprenants | Cours → Mon apprentissage | ✔ | 6 | Article « Career paths » |
 | Coding Lab | Écrire et exécuter du code dans le navigateur | Apprenants | Cours → Coding Lab | ✔ | 6 | Article « Zebron Coding Lab » |
-| Mes documents | Lecteur privé pour PDF, EPUB, Word, avec quiz | Personnes connectées | /courses/documents | ✔ | 6 | UM-003 §8 |
+| Mes documents | Lecteur privé pour PDF, EPUB, Word et PowerPoint (conservé en PDF), avec quiz | Personnes connectées | /courses/documents | ✔ | 6 | UM-003 §8 |
 | Test Center | Quiz d’entraînement et examens notés | Apprenants ; le personnel gère | /test-center/quizzes | ✔ | 7 | UM-003 §8 |
 | Groupes de formation | Promotions, devoirs, rapports | Organisations | Tableau de bord de l’organisation | ✔ | 8 | UM-001 §12 |
 | Classe virtuelle | Séances en direct, présences, sondages | Organisations | Cours → Séances en direct | ✔ | 8 | Article « Virtual Classroom » |
@@ -186,3 +186,4 @@ les organisations :
 | 1.18 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | Exporter et supprimer l’inventaire d’une organisation (site d’essai). Approbation du propriétaire nécessaire |
 | 1.19 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Zebron EduCore, étape 1 : en staging seulement. Approbation du propriétaire nécessaire |
 | 1.20 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Performance des ventes à la caisse : en staging seulement. Approbation du propriétaire nécessaire |
+| 1.21 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | PowerPoint dans Mes documents. Approbation du propriétaire nécessaire |

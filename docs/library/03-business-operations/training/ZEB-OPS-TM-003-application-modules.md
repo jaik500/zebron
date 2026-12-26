@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.26
+version: 1.27
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -273,6 +273,8 @@ onboarding checklist".
    courses**. A certificate code at /verify.
 5. Certifications: courses in order, 75 % to pass, 3 attempts, then 7 days.
 6. My documents: upload a PDF, **Keep on this device**, **Quiz me on this part**.
+   Add a PowerPoint file (30 MB at most): **Converting to PDF…**, then the PDF
+   opens, one slide on each page.
 7. The Coding Lab: run one exercise.
 
 **Exercise (staging)**
@@ -280,6 +282,7 @@ onboarding checklist".
 1. Start the Customer Service course 1 and complete one lesson.
 2. Open the same course in French. Compare the progress.
 3. Upload a PDF to My documents, highlight a sentence, keep it on the device.
+   Add a PowerPoint presentation too, and open its PDF.
 
 **Check**
 
@@ -1385,3 +1388,4 @@ switch to the class lists (whole process)".
 | 1.24 | 2026-12-26 | Zebron platform team (written with Claude) | Module 13: on a phone, the name of the person signed in shows in the top bar. Owner approval needed |
 | 1.25 | 2026-12-26 | Zebron platform team (written with Claude) | Module 18: Zebron EduCore (staging only). Owner approval needed |
 | 1.26 | 2026-12-26 | Zebron platform team (written with Claude) | Module 13: sales performance (staging only). Owner approval needed |
+| 1.27 | 2026-12-26 | Zebron platform team (written with Claude) | Module 6 (My documents): PowerPoint files. Owner approval needed |

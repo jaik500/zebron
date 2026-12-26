@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.75
+version: 1.76
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -32,7 +32,7 @@ administrator manual). The French version of this guide is
 - Search resources, bootcamps, courses, blog posts and help articles
 - Find jobs, save them and get daily job alerts
 - Take courses, quizzes and certifications, and keep your certificates
-- Read your own documents (PDF, EPUB, Word) and fill in PDF forms
+- Read your own documents (PDF, EPUB, Word, PowerPoint) and fill in PDF forms
 - Post, comment and message in the community
 - Join your organization and use its applications
 - Get help from the assistant or a support ticket
@@ -363,6 +363,9 @@ quizzes are at `/test-center/quizzes`.
 PDF, EPUB, Word (.docx), text and Markdown files, private to you (up to 50 MB
 each, 100 documents, 500 MB in all).
 
+- Add a **PowerPoint** file (.pptx or .ppt, up to 30 MB, 30 a day): Zebron shows
+  **Converting to PDF…** and keeps it as a PDF, one slide on each page, without
+  animations, videos or speaker notes. Keep your own copy of the presentation.
 - Read with themes, text size, contents and **Read aloud**; highlight and add
   notes.
 - Fill in PDF forms, then **Save**, **Save as a copy** or **Download filled
@@ -745,3 +748,4 @@ ticket at `/support`.
 | 1.74 | 2026-12-26 | Zebron owner | Approved 1.73 to 1.74 ("Approve both") |
 | 1.75 | 2026-12-26 | Zebron platform team (written with Claude) | §4: the blocks of the header menu open and close. Owner approval needed |
 | 1.75 | 2026-12-26 | Zebron owner | Approved 1.75 ("Approve these too") |
+| 1.76 | 2026-12-26 | Zebron platform team (written with Claude) | §8: PowerPoint files in My documents, kept as a PDF. Owner approval needed |

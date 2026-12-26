@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.26
+version: 1.27
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -298,7 +298,8 @@ certificat.
 5. Certifications : cours dans l’ordre, 75 % pour réussir, 3 essais, puis 7 jours
    d’attente.
 6. Mes documents : ajouter un PDF, **Conserver sur cet appareil**, **Me tester sur
-   cette partie**.
+   cette partie**. Ajouter un PowerPoint (30 Mo au plus) : **Conversion en PDF…**,
+   puis le PDF s’ouvre, une diapositive par page.
 7. Le Coding Lab : exécuter un exercice.
 
 **Exercice (staging)**
@@ -306,6 +307,7 @@ certificat.
 1. Commencez le cours 1 du Service client et terminez une leçon.
 2. Ouvrez le même cours en anglais. Comparez la progression.
 3. Ajoutez un PDF à Mes documents, surlignez une phrase, conservez-le sur l’appareil.
+   Ajoutez aussi une présentation PowerPoint et ouvrez son PDF.
 
 **Contrôle**
 
@@ -1485,3 +1487,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.24 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : sur un téléphone, le nom de la personne connectée est dans la barre du haut. Approbation du propriétaire nécessaire |
 | 1.25 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18 : Zebron EduCore (staging seulement). Approbation du propriétaire nécessaire |
 | 1.26 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : performance des ventes (staging seulement). Approbation du propriétaire nécessaire |
+| 1.27 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Module 6 : PowerPoint dans Mes documents. Approbation du propriétaire nécessaire |

@@ -387,7 +387,9 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
   for Word), with reading themes, text size or zoom, and the place they
   stopped remembered. Files in Storage `users/{uid}/documents/{id}/{file}`,
   details in `users/{uid}/documents/{id}`, both owner-only; 50 MB per file,
-  100 files and 500 MB per person. Highlights and notes use the lesson
+  100 files and 500 MB per person. PowerPoint files (30 MB) are turned into a
+  PDF by `convertPresentation` and the private Cloud Run service
+  `services/office-converter` (LibreOffice); only the PDF is kept. Highlights and notes use the lesson
   toolbar and painter (`users/{uid}/documentAnnotations`, via
   `AnnotationStore`); read aloud uses the browser's voices sentence by
   sentence. **Keep on this device** stores a document and its highlights

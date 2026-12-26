@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Zebron staff training: Feature map"
 application: Business operations
 type: Training workbook
-version: 1.20
+version: 1.21
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -72,7 +72,7 @@ map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026
 | Certifications | Ordered courses, then an exam | Learners | Courses → Certifications | ✔ | 6 | UM-003 §8 |
 | Career paths | From a job to a learning plan | Learners | Courses → My learning | ✔ | 6 | Article "Career paths" |
 | Coding Lab | Write and run code in the browser | Learners | Courses → Coding Lab | ✔ | 6 | Article "Zebron Coding Lab" |
-| My documents | Private reader for PDF, EPUB, Word, with quizzes | Signed-in people | /courses/documents | ✔ | 6 | UM-003 §8 |
+| My documents | Private reader for PDF, EPUB, Word and PowerPoint (kept as a PDF), with quizzes | Signed-in people | /courses/documents | ✔ | 6 | UM-003 §8 |
 | Test Center | Practice quizzes and graded exams | Learners; staff and above manage | /test-center/quizzes | ✔ | 7 | UM-003 §8 |
 | Training groups | Cohorts, assignments, reports | Organizations | Organization dashboard | ✔ | 8 | UM-001 §12 |
 | Virtual Classroom | Live sessions, attendance, live polls | Organizations | Courses → Live sessions | ✔ | 8 | Article "Virtual Classroom" |
@@ -183,3 +183,4 @@ For organizations:
 | 1.18 | 2026-12-25 | Zebron platform team (written with Claude) | Exporting and deleting an organization's inventory (staging). Owner approval needed |
 | 1.19 | 2026-12-26 | Zebron platform team (written with Claude) | Zebron EduCore, step 1: on staging only. Owner approval needed |
 | 1.20 | 2026-12-26 | Zebron platform team (written with Claude) | Sales performance at the till: on staging only. Owner approval needed |
+| 1.21 | 2026-12-26 | Zebron platform team (written with Claude) | PowerPoint in My documents. Owner approval needed |
