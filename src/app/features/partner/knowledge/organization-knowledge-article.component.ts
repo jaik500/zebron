@@ -90,7 +90,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
               </button>
 
               <!-- Share -->
-              <button mat-stroked-button type="button" class="!border-white/40 !text-white" [matMenuTriggerFor]="shareMenu">
+              <button mat-stroked-button type="button" class="!border-white/40 !text-white max-sm:!hidden" [matMenuTriggerFor]="shareMenu">
                 <mat-icon>share</mat-icon>
                 {{ 'Share' | t }}
               </button>
@@ -114,9 +114,30 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
                   </button>
                 }
               </mat-menu>
+              <!-- The same choices as a submenu of ⋮ (phones). -->
+              <mat-menu #shareSubmenu="matMenu">
+                <button mat-menu-item type="button" (click)="shareInCommunity(current)">
+                  <mat-icon>forum</mat-icon>
+                  <span>{{ 'Share in Community' | t }}</span>
+                </button>
+                <button mat-menu-item type="button" (click)="copyLink()">
+                  <mat-icon>link</mat-icon>
+                  <span>{{ 'Copy link' | t }}</span>
+                </button>
+                <a mat-menu-item [href]="emailLink(current)">
+                  <mat-icon>mail</mat-icon>
+                  <span>{{ 'Send by email' | t }}</span>
+                </a>
+                @if (canNativeShare) {
+                  <button mat-menu-item type="button" (click)="nativeShare(current)">
+                    <mat-icon>ios_share</mat-icon>
+                    <span>{{ 'More options…' | t }}</span>
+                  </button>
+                }
+              </mat-menu>
 
               @if (current.downloadable) {
-                <button mat-stroked-button type="button" class="!border-white/40 !text-white" (click)="download(current)">
+                <button mat-stroked-button type="button" class="!border-white/40 !text-white max-sm:!hidden" (click)="download(current)">
                   <mat-icon>download</mat-icon>
                   {{ 'PDF' | t }}
                 </button>
@@ -124,7 +145,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
               @if (canEdit()) {
                 <a
                   mat-flat-button
-                  class="!bg-white !text-[#007979]"
+                  class="!bg-white !text-[#007979] max-sm:!hidden"
                   [routerLink]="['/partner/org', organizationId, 'knowledge', 'manage', current.id, 'edit']"
                 >
                   <mat-icon>edit</mat-icon>
@@ -137,6 +158,23 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
                 <mat-icon>more_vert</mat-icon>
               </button>
               <mat-menu #moreMenu="matMenu" xPosition="before">
+                <!-- Phones: Edit, Share and PDF live here instead of in the header. -->
+                @if (canEdit()) {
+                  <a mat-menu-item class="sm:!hidden" [routerLink]="['/partner/org', organizationId, 'knowledge', 'manage', current.id, 'edit']">
+                    <mat-icon>edit</mat-icon>
+                    <span>{{ 'Edit' | t }}</span>
+                  </a>
+                }
+                <button mat-menu-item type="button" class="sm:!hidden" [matMenuTriggerFor]="shareSubmenu">
+                  <mat-icon>share</mat-icon>
+                  <span>{{ 'Share' | t }}</span>
+                </button>
+                @if (current.downloadable) {
+                  <button mat-menu-item type="button" class="sm:!hidden" (click)="download(current)">
+                    <mat-icon>download</mat-icon>
+                    <span>{{ 'Download PDF' | t }}</span>
+                  </button>
+                }
                 <button mat-menu-item type="button" (click)="copyLink()">
                   <mat-icon>link</mat-icon>
                   <span>{{ 'Copy link' | t }}</span>
@@ -151,11 +189,12 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
         </div>
       </header>
 
-      <main class="mx-auto max-w-5xl px-4 py-6 sm:px-6">
+      <!-- Phones: the article uses the full width (no side margins, no card edges). -->
+      <main class="mx-auto max-w-5xl py-0 sm:px-6 sm:py-6">
         @if (loading()) {
-          <p class="text-center text-sm text-gray-500">{{ 'Loading article…' | t }}</p>
+          <p class="py-6 text-center text-sm text-gray-500">{{ 'Loading article…' | t }}</p>
         } @else if (article(); as current) {
-          <article class="rounded-xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
+          <article class="border-b border-gray-200 bg-white px-4 py-5 sm:rounded-xl sm:border sm:p-8 sm:shadow-sm">
             <div class="flex flex-wrap items-center gap-2 text-xs">
               <span [class]="current.source === 'organization' ? 'inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-0.5 font-semibold text-emerald-800' : 'rounded-full bg-sky-50 px-2 py-0.5 font-semibold text-sky-800'">
                 @if (current.source === 'organization') {
@@ -172,7 +211,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
               }
             </div>
 
-            <h1 class="mt-3 text-3xl font-bold text-gray-900">{{ current.title }}</h1>
+            <h1 class="mt-3 text-2xl font-bold text-gray-900 sm:text-3xl">{{ current.title }}</h1>
             @if (current.summary) {
               <p class="mt-2 text-lg leading-7 text-gray-600">{{ current.summary }}</p>
             }
@@ -193,7 +232,7 @@ import { TranslatePipe } from '../../../core/i18n/translate.pipe';
             }
           </article>
         } @else {
-          <div class="rounded-xl border border-dashed border-gray-300 bg-white p-10 text-center">
+          <div class="m-4 rounded-xl border border-dashed border-gray-300 bg-white p-10 text-center sm:m-0">
             <p class="font-semibold text-gray-800">{{ 'This article is not available' | t }}</p>
             <p class="mt-1 text-sm text-gray-500">{{ 'It may have been archived or you may not have access to it.' | t }}</p>
           </div>
