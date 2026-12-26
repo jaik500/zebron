@@ -164,6 +164,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-114 | 2026-12-25: pictures in the till guides | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-114-2026-12-25.md` |
 | ZEB-PLT-RN-115 | 2026-12-25: note on hidden prices | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-115-2026-12-25.md` |
 | ZEB-PLT-RN-116 | 2026-12-25: compact Staff & Access Management | see notes | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-116-2026-12-25.md` |
+| ZEB-PLT-RN-117 | 2026-12-25: inventory map | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-117-2026-12-25.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
