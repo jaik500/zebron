@@ -80,6 +80,18 @@ describe('EduCore: a list of pupils from a spreadsheet', () => {
   });
 });
 
+describe('EduCore: the invented class list of the test school', () => {
+  it('has 40 different pupils in two classes, without a problem or a warning', () => {
+    const school = ['6e A', '5e B'].map((name, index) => ({ ...classes[0], id: `c${index}`, name }));
+    const file = readPupils(readFileSync('tests/fixtures/educore-demo-pupils.csv', 'utf8'), school, '');
+    expect(file.problems).toEqual([]);
+    const checked = server.checkLines(file.rows, new Set(['c0', 'c1']), '2026-12-26');
+    expect(checked.problems).toEqual([]);
+    expect(['c0', 'c1'].map((id) => checked.lines.filter((line) => line.classId === id).length)).toEqual([20, 20]);
+    expect(new Set(file.rows.map((row) => web.fullName(row))).size).toBe(40);
+  });
+});
+
 describe('EduCore: finding a pupil', () => {
   it('matches the starts of words, without accents', () => {
     const pupil = { lastName: 'NGO ÉBOA', firstName: 'Marie', number: 'CDK-0012' };

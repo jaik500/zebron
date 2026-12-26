@@ -13,9 +13,12 @@
 //
 //   node scripts/seed-staging-demo.mjs --videos-shop [--yes]
 //   node scripts/seed-staging-demo.mjs --videos-school [--yes]
+//   node scripts/seed-staging-demo.mjs --educore-school [--yes]
 //
 // The clean organizations of the "Zebron in Action" videos
-// (ZEB-OPS-ENV-001), and only those. Without --yes nothing is written: the
+// (ZEB-OPS-ENV-001), or the test school of EduCore (ZEB-EDU-ARC-001; its
+// classes and pupils are added on the pages, from
+// tests/fixtures/educore-demo-pupils.csv), and only those. Without --yes nothing is written: the
 // plan is printed. An organization that is already finished, or an account
 // whose password is not in the local file, stops the run before any change.
 //
@@ -34,12 +37,12 @@ const ACCOUNTS_FILE = 'scripts/.staging-demo-accounts.local.json';
 
 // A mistyped option must not start the normal run, which resets passwords.
 const options = process.argv.slice(2);
-const unknownOption = options.find((option) => !['--videos-shop', '--videos-school', '--yes'].includes(option));
+const unknownOption = options.find((option) => !['--videos-shop', '--videos-school', '--educore-school', '--yes'].includes(option));
 if (unknownOption) throw new Error(`Unknown option: ${unknownOption}`);
-const videoKeys = ['shop', 'school'].filter((key) => options.includes(`--videos-${key}`));
-if (options.includes('--yes') && !videoKeys.length) throw new Error('--yes goes with --videos-shop or --videos-school.');
+const videoKeys = Object.entries({ shop: '--videos-shop', school: '--videos-school', educore: '--educore-school' }).filter(([, option]) => options.includes(option)).map(([key]) => key);
+if (options.includes('--yes') && !videoKeys.length) throw new Error('--yes goes with --videos-shop, --videos-school or --educore-school.');
 
-/** Clean organizations for the "Zebron in Action" videos; never part of the normal run. */
+/** Clean organizations for the "Zebron in Action" videos and for EduCore; never part of the normal run. */
 const VIDEO_ORGANIZATIONS = {
   shop: {
     id: 'org_demo_video_supermarche_akwa',
@@ -72,6 +75,27 @@ const VIDEO_ORGANIZATIONS = {
       { key: 'owner', name: 'Esther Fonkou Demo', role: 'org_owner' },
       { key: 'manager', name: 'Martin Abena Demo', role: 'org_manager' },
       { key: 'trainer', name: 'Lydie Tamba Demo', role: 'org_staff' },
+    ],
+  },
+  educore: {
+    id: 'org_demo_college_kolaba',
+    name: 'Collège Démo Kolaba',
+    slug: 'college-demo-kolaba',
+    businessType: 'school',
+    description: 'Collège de démonstration à Douala (organisation fictive).',
+    phone: '+237 600 000 606',
+    email: 'contact@college-demo-kolaba.test',
+    taxIds: null,
+    applications: ['educore'],
+    // Their roles in the school are given on its People page. The administrator
+    // gets none: the role in the organization must show no pupil.
+    people: [
+      { key: 'owner', name: 'Hélène Manga Demo', role: 'org_owner' },
+      { key: 'admin', name: 'Serge Talla Demo', role: 'org_admin' },
+      { key: 'head', name: 'Joseph Eyenga Demo', role: 'org_member' },
+      { key: 'registrar', name: 'Clarisse Ndongo Demo', role: 'org_member' },
+      { key: 'bursar', name: 'Alain Fouda Demo', role: 'org_member' },
+      { key: 'teacher', name: 'Brigitte Essomba Demo', role: 'org_member' },
     ],
   },
 };
