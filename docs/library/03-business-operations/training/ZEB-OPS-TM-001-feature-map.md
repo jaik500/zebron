@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Zebron staff training: Feature map"
 application: Business operations
 type: Training workbook
-version: 1.16
+version: 1.18
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -109,8 +109,10 @@ map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026
 | Reminders, maintenance, automatic rules, book value | One list each morning and one notification; people told when something breaks; what equipment is worth (not for taxes) | Managers; administrators set it up | **Assets and inventory → Reminders**, **Book value**, **Rules → Automatic rules** | ✔ | 17 | [Manual](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.md) §14 |
 | Help desk: services to ask for, response times, problems, planned changes | Ask for a laptop or an account; see what is answered late; group tickets with one cause; plan work and see first what it affects | Everyone asks; staff do services; managers run it; administrators set the times | **Assets and inventory → Help desk**, **Requests → Ask for a service**, **Rules → Help desk** | ✔ | 17 | [Manual](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.md) §17 |
 | Supplier invoices, saved pictures of the map, "Found this item?" | Compare an invoice with the order and delivery; see what changed; a public page for whoever finds an item | Managers; administrators accept and save pictures; the owner switches the page on | A purchase order; an item → **Map**; **Found items** | ✔ | 17 | [Manual](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.md) §13, §15, §16 |
+| Your data: export and delete the inventory (POS had it already) | A zip of everything with the photos; deletion after 30 days, cancelled at any time before | Owner and administrators export; only an owner deletes | **Administration → Your data** | ✔ | 17 | [Manual](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.md) §14 |
 | Application access | Choose the lowest role that may see, open, change and delete in Zebron POS and Assets & Inventory; stricter than the role rules, never wider | Owner, administrators | **Administration → Application access** | ✔ | 17 | [Manual](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.md) §6 |
 | Refunds and Adjust stock at the till | Refund goods of a receipt; correct stock with a reason | Managers | Till: **Journal**, **Products** | ✔ | 13 | POS manual §11, §13 |
+| Product pictures, **Find an item**, names in French and English | Pictures at the till for cashiers who do not know the goods; each till shows the name in its language | Staff see; managers add | Till: **Find an item**, **Products**; **Assets and inventory → Stock** | ✔ | 13, 17 | POS manual §6, §11 |
 
 > **Zebron POS:** its live website opened on 5 December 2026
 > ([RN-004](../../01-platform/release-notes/ZEB-PLT-RN-004-2026-12-05.md)); no
@@ -175,3 +177,5 @@ For organizations:
 | 1.14 | 2026-12-23 | Zebron platform team (written with Claude) | Assets & Inventory phase 5, help desk (ZEB-PLT-RN-103). Owner approval needed |
 | 1.15 | 2026-12-24 | Zebron platform team (written with Claude) | Prices page and Admin → Prices (ZEB-PLT-RN-111). Owner approval needed |
 | 1.16 | 2026-12-25 | Zebron platform team (written with Claude) | Application form: the package wanted (ZEB-PLT-RN-113). Owner approval needed |
+| 1.17 | 2026-12-24 | Zebron platform team (written with Claude) | Product pictures, Find an item and names in two languages. Owner approval needed |
+| 1.18 | 2026-12-25 | Zebron platform team (written with Claude) | Exporting and deleting an organization's inventory (staging). Owner approval needed |

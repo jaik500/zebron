@@ -23,6 +23,18 @@ describe('stock pages', () => {
     for (const [stock, min] of [[5, 5], [6, 5], [1, 0]]) expect(model.stockState({ stock, min }) === 'low').toBe(core.isLow(stock, min));
   });
 
+  it('names: the person’s language, else the other; a name changed by an older till counts alone', () => {
+    const both = item({ name: 'Riz', nameFr: 'Riz', nameEn: 'Rice' });
+    expect([model.nameIn(both, 'fr'), model.nameIn(both, 'en'), model.otherName(both, 'fr')]).toEqual(['Riz', 'Rice', 'Rice']);
+    for (const names of [{ name: 'Riz' }, { name: 'Riz', nameFr: 'Riz', nameEn: '' }, { name: 'Riz long', nameFr: 'Riz', nameEn: 'Rice' }, both]) {
+      expect({ name: names.name, ...model.namesOf(names) }).toEqual(core.readNames(names));
+      expect(model.nameIn(names, 'en')).not.toBe('');
+    }
+    expect(model.nameIn({ name: 'Riz long', nameFr: 'Riz', nameEn: 'Rice' }, 'en')).toBe('Riz long');
+    // A product is proposed for the item with either of its names.
+    expect(model.proposeLinks([product({ name: 'Rice' })], [both], 's1')[0]).toMatchObject({ itemId: 'i1', by: 'name' });
+  });
+
   it('reads quantities typed with a comma or a point', () => {
     expect(model.readQuantity('1,5', 'kg')).toBe(1.5);
     expect(model.readQuantity('1 200', 'unit')).toBe(1200);

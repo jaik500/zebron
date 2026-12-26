@@ -3,7 +3,7 @@ id: ZEB-POS-UM-001
 title: "Zebron POS: Cashier and manager manual"
 application: Zebron POS
 type: User manual
-version: 1.6
+version: 1.9
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -35,6 +35,7 @@ Cashiers:
 
 - Sign in and open the till
 - Sell: scan, search, weigh, change quantities, remove lines
+- Look for a product by its picture, name or code
 - Take cash, MTN MoMo, Orange Money or a split payment
 - Print and reprint receipts
 - Keep selling without internet
@@ -42,7 +43,7 @@ Cashiers:
 Managers, also:
 
 - Create the store and fill in its details
-- Add and import products
+- Add and import products, with names in French and English and pictures
 - Name each till and set up the printer
 - Check mobile money payments
 - Read the journal
@@ -81,9 +82,12 @@ Managers, also:
 
 **You should see:** the till, with the scan field ready. The top bar shows the
 store, the page, the connection, the language, the till name, your name,
-**Sign out** and **⋮**. On a phone, **Sign out** is in the **⋮** menu. The store,
-the till name and your name show only on a wide screen, such as a computer; the
-receipt always shows the cashier's name.
+**Sign out** and **⋮**. On a phone, **Sign out** is in the **⋮** menu. On a
+phone or small tablet, the till name and your name are under the page's name,
+and the store is in the **⋮** menu.
+
+> **Check the name before you sell.** Every sale is recorded under the person
+> signed in. If it is not your name, sign out and sign in as yourself.
 
 The till remembers its store: the next person only signs in.
 
@@ -95,8 +99,9 @@ The till remembers its store: the next person only signs in.
 >   Ask your manager for the **Staff** or **Manager** role in Zebron.
 > - "Your Zebron roles are not on this sign-in yet." Open Zebron once, then
 >   sign out of the POS and sign in again.
-> - After a change of cashier, the till shows an old price or stock. Reload
->   the page (F5) after the new person signs in.
+> - After a change of cashier, the till shows an old price or stock. Close the
+>   till and open it again once: an old version is still open. The version of
+>   23 December 2026 and later ones do not need it.
 > - "No store yet. Ask a manager to open Zebron POS and create one." A
 >   manager must create the store first (chapter 10).
 
@@ -131,13 +136,14 @@ Sales you already made are still sent.
 
 ## 5. Moving between pages
 
-Click **⋮** at the far right of the top bar. Cashiers see **Till** and
-**Settings**. Managers also see **Products**, **Journal**, **Mobile money** and
+Click **⋮** at the far right of the top bar. Cashiers see **Till**,
+**Find an item** and **Settings**. Managers also see **Products**, **Journal**, **Mobile money** and
 **Close the day**.
 
 ![The top bar and the menu of a manager](/images/guide/pos/menu.en.png)
 
-On a phone, the last line of this menu is **Sign out**.
+On a phone or small tablet, this menu also shows the store, the till name and
+your name, and **Change store**. On a phone, its last line is **Sign out**.
 
 ![The same menu on a phone, with Sign out](/images/guide/pos/menu-phone.en.png)
 
@@ -170,6 +176,24 @@ the price of one.
 > **If something goes wrong:** "Unknown barcode: …" with a beep means the
 > product is not in the store's products. Search it by name, or ask a manager
 > to add it.
+
+**Pictures.** When the shop has added pictures, the till shows them beside the
+products in the search list, on the quick keys, and next to the last scan.
+Compare the picture with what the customer holds. A product without a picture
+sells just the same, and a sale never waits for a picture.
+
+![Typing “sa”: the products found, with their pictures](/images/guide/pos/search.en.png)
+
+**Names.** The till shows each product's name in the till's language (**EN** or
+**FR**), or its only name when it has one. You can search with either name, with
+or without accents.
+
+**You do not know the product?** Open **⋮ → Find an item**: every product of the
+store, with its picture and price. Type part of a name, or a code, or scan it.
+Tap a product to see it larger, with its price, barcode and PLU. **Back to the
+till** returns to your sale, which is kept.
+
+![Find an item: every product of the store, with its picture and price](/images/guide/pos/find-item.en.png)
 
 To stop a sale, click **Cancel sale** and confirm. Cancelled sales and removed
 lines are recorded in the manager's **Journal**.
@@ -226,6 +250,9 @@ printer also have a barcode of that number.
 
 ![A receipt, with its number, the name of the cashier, the total and the change](/images/guide/pos/receipt.en.png)
 
+Product names are in the store's receipt language (**Settings**), or the only name
+a product has. A past sale keeps the name it was sold under.
+
 - **Reprint last receipt** prints the last sale again. Reprints are recorded
   in the journal.
 - Without the Epson printer set up, the browser's print dialog opens instead.
@@ -244,6 +271,10 @@ You can keep selling when the internet stops. The top bar shows:
 | **Online · syncing …** | Sales are being sent |
 | **Offline · … sales to sync** | No internet; the sales are kept on this till |
 
+On a phone, the words are shorter: **Online**, **Online · 2** (two sales being
+sent), **Offline · 2** (two sales kept on this till), or the number of refused
+sales.
+
 Every sale is first saved on the till itself, then sent automatically when the
 internet returns, even after closing the browser or restarting the computer.
 A sale is never counted twice.
@@ -259,6 +290,10 @@ Click the count in the top bar to open **Unsent sales**:
 > …". Ask the manager to sign in on this till and click **Check and send now**.
 > If it still fails, click **Export**, keep the file and contact Zebron
 > support. Do not clear the browser's data on a till with unsent sales.
+
+**Pictures without internet:** each till downloads a picture once and keeps it.
+Pictures already on the till still show; a new one appears when the internet is
+back.
 
 ## 10. Setting up the store (managers)
 
@@ -290,13 +325,14 @@ Open **⋮ → Products**.
 **One product**
 
 1. Click **New product**.
-2. Fill in the **Barcode** and/or **PLU**, the **Name** and the
-   **Price (FCFA, VAT incl.)**.
+2. Fill in the **Barcode** and/or **PLU**, the **Name in French** and/or the
+   **Name in English**, and the **Price (FCFA, VAT incl.)**. One name is enough.
 3. Choose **VAT …% (taxable)** or **Exempt (basic foodstuff)**.
 4. Choose **Sold by**: **the unit** or **the kg**.
 5. Fill in **Stock now** and **Low stock at**. Tick **Show on quick keys** for
    products sold without a barcode, such as bread.
-6. Click **Save**.
+6. Add a **Picture (optional)**: see below.
+7. Click **Save**.
 
 ![The top of the form for a new product](/images/guide/pos/new-product.en.png)
 
@@ -304,6 +340,20 @@ Open **⋮ → Products**.
 `barcode,plu,name,price,taxable,unit,stock,lowStock,quickKey`. Use commas or
 semicolons; `taxable` is yes or no; `unit` is unit or kg. Importing again
 updates products with the same barcode (or PLU).
+For the second language, add a column `nameEn` (then `name` is the French name) or
+`nameFr` (then `name` is the English one). Files without it work as before and do
+not erase the other language.
+
+**Names in two languages.** A product you had before has one name, without a
+language. It sells as before. To add the other language, open the product: its name
+is proposed in the store's receipt language; move it if needed, fill in the other
+box and click **Save**. Zebron does not translate names by itself.
+
+**Pictures** (need a connection): open the product, then **Take a photo** (phones
+and tablets) or **Choose a picture**, and **Save**. **Remove** takes it away. Use
+your own photos of your goods, on a plain background, not pictures copied from the
+internet. Zebron makes the picture small, so each till downloads very little. Only
+managers can change pictures; other organizations cannot see yours.
 
 Every sale lowers the stock. Products at or under their low-stock level show
 **Low**.
@@ -312,8 +362,9 @@ Every sale lowers the stock. Products at or under their low-stock level show
 connection): open the product, click **Adjust stock** and choose the reason:
 goods received, found, lost or stolen, used by us, or the number was wrong.
 Every correction is recorded with your name. If your organization uses Assets
-and inventory, the name, barcode and unit of a linked product are changed there
-(**Assets and inventory → Stock**); the price stays here.
+and inventory, the names, picture, barcode and unit of a linked product are changed
+there (**Assets and inventory → Stock**), once for all your stores; the price stays
+here.
 
 ![Adjusting the stock: 20 bags of rice received](/images/guide/pos/adjust-stock.en.png)
 
@@ -417,6 +468,18 @@ and in again applies it at once.
 **Can two tills share a name?**
 No. Each till needs its own name, or receipt numbers would clash.
 
+**A product has no picture on one till.**
+That till has not downloaded it yet. Leave it online for a few minutes. If other
+tills do not show it either, no picture was added: ask a manager.
+
+**The product is saved, but not its picture. (ZINV-STK-016 or ZINV-STK-017)**
+The product is saved. ZINV-STK-016: choose another JPEG, PNG or WebP picture.
+ZINV-STK-017: the picture comes from the catalogue; change it in **Assets and
+inventory → Stock**.
+
+**The till shows a French name although the till is in English.**
+The product has no English name yet. A manager adds it on the product.
+
 ## 17. Getting help
 
 1. Ask your manager.
@@ -443,3 +506,6 @@ No. Each till needs its own name, or receipt numbers would clash.
 | 1.5 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-100 released is no longer marked as being tested. Owner approval needed |
 | 1.5 | 2026-12-24 | Zebron owner | Approved 1.1 to 1.5 ("Approve both") |
 | 1.6 | 2026-12-24 | Zebron platform team (written with Claude) | Pictures of the main steps. Corrected: a split payment completes by itself when nothing remains; exempt and taxable amounts are above the total; only Epson receipts have a barcode; the field is **Stock now**; the journal also shows refunds; on a phone, **Sign out** is in the ⋮ menu. Owner approval needed |
+| 1.7 | 2026-12-24 | Zebron platform team (written with Claude) | §2, §5, §6, §8, §9, §11, §16: pictures of products, **Find an item**, names in French and English. Owner approval needed |
+| 1.8 | 2026-12-26 | Zebron platform team (written with Claude) | §4, §5, §9: on phones and small tablets, who is signed in, the store and **Change store** can be seen; short connection words on phones; new phone pictures. Owner approval needed |
+| 1.9 | 2026-12-26 | Zebron platform team (written with Claude) | New pictures of the product and **Adjust stock** forms (compact; the title and the buttons stay in place). Old price after a change of cashier: only on a till left open since before 23 December. Owner approval needed |

@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.29
+version: 1.30
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -173,6 +173,10 @@ press Enter.
    message shows the end date. You can also **Share invite on WhatsApp**.
 5. The form stays open for the next person. Press **Close** when you have
    finished.
+
+![The invitation form with an address, the role, Send invitation and Close](/images/guide/organizations/invite-form.en.png)
+
+![After sending: the green message, and the invitation in the list with Send again and Cancel invitation](/images/guide/organizations/invite-sent.en.png)
 
 An invitation ends after 7 days. **Sent invitations**, in the same section, lists
 those waiting for an answer and those that expired in the last 60 days:
@@ -547,6 +551,12 @@ personal data about your staff and customers: keep it safe. Each export
 appears in the audit log, and Zebron deletes its copy of the file after 7
 days. Exports of the other applications will follow.
 
+**Export inventory data**, on the same card, does the same for Zebron Assets &
+Inventory: equipment and its history, items, stock, counts, orders, suppliers
+and locations, with the photos. Sales are in the POS export. If **Application
+access** keeps the application for the owner, only an owner can export it
+(ZINV-ACC-006).
+
 ### Deleting the POS data (owners)
 
 When you stop using Zebron POS, an owner can ask for all its data to be
@@ -561,6 +571,24 @@ step appears in the audit log.
 If your organization also uses Zebron Assets & Inventory, its products and
 stock history stay, because both applications share them. Sales, refunds and
 tills are deleted.
+
+### Deleting the inventory data (owners)
+
+The same card has **Delete the inventory data…**, with the same steps: type the
+organization's name, press **Delete in 30 days**, and **Cancel the deletion** if
+you change your mind. Assets & Inventory is switched off at once for everyone.
+After 30 days the equipment, items, history, counts, orders, suppliers and photos
+are deleted for good. Support tickets stay as they were
+written; only their link to the equipment goes. Assets & Inventory then opens again,
+empty, as long as it is in your contract: ask Zebron to take it out if you stop.
+
+![The card Your data: Export inventory data, and the date of a deletion that can still be cancelled](/images/guide/organizations/your-data-inventory.en.png)
+
+If your organization also uses Zebron POS, the till goes on working: its stores,
+products, prices, stock and stock history stay. Warehouses and offices go. When
+both are deleted, nothing stays.
+
+The law may ask you to keep some records for years: export them first.
 
 ## 15. Your organization's own app
 
@@ -653,3 +681,4 @@ reason on that page; contact Zebron.
 | 1.27 | 2026-12-24 | Zebron platform team (written with Claude) | §8: the Prices page shows packages and the Zebron basics. Owner approval needed |
 | 1.28 | 2026-12-25 | Zebron platform team (written with Claude) | §4: choosing a package or Assets & Inventory in the application form. Owner approval needed |
 | 1.29 | 2026-12-25 | Zebron platform team (written with Claude) | §6: compact Staff & Access Management section, one Close button on the invitation form, counts that filter the members. Owner approval needed |
+| 1.30 | 2026-12-25 | Zebron platform team (written with Claude) | §14: exporting and deleting the inventory data. Owner approval needed |

@@ -1,13 +1,14 @@
 /* eslint-disable max-len */
 /**
- * Deleting an organization's Zebron POS data (phase 4 of
+ * Deleting an organization's Zebron POS or Assets & Inventory data (phase 4 of
  * docs/DATA-TENANCY-PLAN.md; the data processing agreement, ZEB-PLT-SEC-003,
  * section 3.8). Rules in organization-data-deletion-policy.ts.
  *
- * posDataDeletion (callable): action "status" (owners and administrators),
+ * posDataDeletion (callable; application "pos", also when it is left out, or
+ * "assets-inventory"): action "status" (owners and administrators),
  * "request" or "cancel" (owners, or a Zebron platform administrator).
  * A request needs the organization's name typed exactly; it switches the
- * POS off at once (syncPosTenant reads dataDeletions/pos) and keeps the
+ * application off at once (syncPosTenant reads dataDeletions) and keeps the
  * data DELETION_WAIT_DAYS, so it can still be exported or the request
  * cancelled.
  *
@@ -18,21 +19,27 @@
  * Every step is written to the organization's audit log.
  *
  * Zebron Assets & Inventory keeps its data under the same
- * tenants/{organizationId}: when the organization has (or had) that
- * application, only the till's own collections of each store go. The stores
- * (its locations), items, equipment, products and stock history stay.
+ * tenants/{organizationId}: while there is data of it, deleting the POS data
+ * takes only the till's own collections of each store. The stores (its
+ * locations), items, equipment, products and stock history stay. The other
+ * way round, deleting the Assets & Inventory data keeps the stores, products
+ * and stock history the till works with (organization-data-inventory.ts).
+ * Whichever is deleted last takes the rest.
  *
  * Not covered here: the platform backups (they expire on their own) and
  * the other applications' data (later).
  */
-import {FieldValue, Timestamp, getFirestore} from "firebase-admin/firestore";
+import {FieldValue, Firestore, Timestamp, getFirestore} from "firebase-admin/firestore";
 import {getStorage} from "firebase-admin/storage";
 import * as logger from "firebase-functions/logger";
 import {HttpsError, onCall} from "firebase-functions/v2/https";
 import {onSchedule} from "firebase-functions/v2/scheduler";
 import {OrganizationCaller, loadOrganizationCaller, recordOrganizationEvent} from "./organization-caller";
 import {applicationDatabaseFor} from "./organization-data-home";
-import {confirmsOrganizationName, deleteAfterFrom, deletionDue, posCollectionsToDelete} from "./organization-data-deletion-policy";
+import {
+  DATA_APPLICATIONS, DataApplicationId, confirmsOrganizationName, deleteAfterFrom, deletionDue, isDataApplication, posCollectionsToDelete,
+} from "./organization-data-deletion-policy";
+import {deleteInventory, hasInventoryData, productPictureFolder} from "./organization-data-inventory";
 import {POS_DATABASE_ID, syncPosTenant} from "./pos-tenants";
 
 const REGION = "us-central1";
@@ -71,8 +78,8 @@ function stateOf(data: FirebaseFirestore.DocumentData | undefined): DeletionStat
   };
 }
 
-const deletionRef = (organizationId: string) =>
-  getFirestore().doc(`organizations/${organizationId}/dataDeletions/pos`);
+const deletionRef = (organizationId: string, application: DataApplicationId) =>
+  getFirestore().doc(`organizations/${organizationId}/dataDeletions/${application}`);
 
 /** The person, as stored on the record. */
 const who = (caller: OrganizationCaller) => ({
@@ -87,12 +94,17 @@ export const posDataDeletion = onCall({region: REGION}, async (request) => {
   const input = (request.data ?? {}) as Record<string, unknown>;
   const organizationId = typeof input.organizationId === "string" ? input.organizationId.trim() : "";
   const action = input.action;
+  const application = input.application === undefined ? "pos" : input.application;
   if (!/^[A-Za-z0-9_-]{1,128}$/.test(organizationId)) {
     throw new HttpsError("invalid-argument", "organizationId is required.");
   }
   if (action !== "status" && action !== "request" && action !== "cancel") {
     throw new HttpsError("invalid-argument", "action must be status, request or cancel.");
   }
+  if (!isDataApplication(application)) {
+    throw new HttpsError("invalid-argument", "The data of this application cannot be deleted here.");
+  }
+  const {name: applicationName, off} = DATA_APPLICATIONS[application];
 
   const caller = await loadOrganizationCaller(
     request,
@@ -102,14 +114,14 @@ export const posDataDeletion = onCall({region: REGION}, async (request) => {
       "Only the organization's owners and administrators can see this." :
       "Only the organization's owners can delete or keep its data.",
   );
-  const ref = deletionRef(organizationId);
+  const ref = deletionRef(organizationId, application);
 
   if (action === "status") return stateOf((await ref.get()).data());
 
   const organization = await getFirestore().doc(`organizations/${organizationId}`).get();
   if (!organization.exists) throw new HttpsError("not-found", "Organization not found.");
   const name = String(organization.get("name") ?? "");
-  const eventId = `deletion_${action}_${Date.now()}`;
+  const eventId = `deletion_${action}_${application}_${Date.now()}`;
 
   if (action === "request") {
     if (!confirmsOrganizationName(input.confirmName, name)) {
@@ -122,7 +134,7 @@ export const posDataDeletion = onCall({region: REGION}, async (request) => {
         throw new HttpsError("already-exists", "A deletion is already scheduled.");
       }
       transaction.set(ref, {
-        application: "pos",
+        application,
         status: "scheduled",
         requestedBy: who(caller),
         requestedAt: FieldValue.serverTimestamp(),
@@ -138,10 +150,10 @@ export const posDataDeletion = onCall({region: REGION}, async (request) => {
       id: eventId,
       action: "requested",
       entityType: "data_deletion",
-      entityId: "pos",
+      entityId: application,
       entityPath: ref.path,
-      entityLabel: "Zebron POS data",
-      summary: `Deletion of all Zebron POS data scheduled for ${deleteAfter.toDate().toISOString().slice(0, 10)}; the POS is switched off`,
+      entityLabel: `${applicationName} data`,
+      summary: `Deletion of all ${applicationName} data scheduled for ${deleteAfter.toDate().toISOString().slice(0, 10)}; ${off}`,
       severity: "critical",
     });
   } else {
@@ -157,10 +169,10 @@ export const posDataDeletion = onCall({region: REGION}, async (request) => {
       id: eventId,
       action: "cancelled",
       entityType: "data_deletion",
-      entityId: "pos",
+      entityId: application,
       entityPath: ref.path,
-      entityLabel: "Zebron POS data",
-      summary: "Deletion of the Zebron POS data cancelled; the POS is switched back on if the application is active",
+      entityLabel: `${applicationName} data`,
+      summary: `Deletion of the ${applicationName} data cancelled; it is switched back on if the application is active`,
       severity: "notice",
     });
   }
@@ -168,34 +180,26 @@ export const posDataDeletion = onCall({region: REGION}, async (request) => {
 });
 
 /**
- * Deletes one organization's POS data now (used by the daily job).
+ * Deletes one organization's data of an application now (used by the daily job).
  *
  * @param {string} organizationId The organization.
+ * @param {DataApplicationId} application Whose data.
  * @return {Promise<number>} How many documents were deleted.
  */
-async function deletePosData(organizationId: string): Promise<number> {
+async function deleteApplicationData(organizationId: string, application: DataApplicationId): Promise<number> {
   const platform = getFirestore();
   const organization = (await platform.doc(`organizations/${organizationId}`).get()).data();
   const dataHome = applicationDatabaseFor("pos", organization);
-  let deleted = 0;
-  const writer = getFirestore(dataHome).bulkWriter();
-  writer.onWriteResult(() => {
-    deleted++;
-  });
-  const tenant = getFirestore(dataHome).doc(`tenants/${organizationId}`);
-  const inventory = await platform.doc(`organizations/${organizationId}/applications/assets-inventory`).get();
-  if (inventory.exists) {
-    for (const store of (await tenant.collection("stores").get()).docs) {
-      for (const name of posCollectionsToDelete()) await getFirestore(dataHome).recursiveDelete(store.ref.collection(name), writer);
-    }
-    await writer.close();
-  } else {
-    await getFirestore(dataHome).recursiveDelete(tenant, writer);
-  }
-  if (!inventory.exists && dataHome !== POS_DATABASE_ID) {
-    // The directory document in the shared database (it holds no sales).
+  const {deleted, everything} = application === "pos" ?
+    await deletePos(getFirestore(dataHome), organizationId) :
+    await deleteInventory(getFirestore(dataHome), organizationId, await posInUse(organizationId));
+  if (everything && dataHome !== POS_DATABASE_ID) {
+    // The directory document in the shared database (it holds no records).
     await getFirestore(POS_DATABASE_ID).doc(`tenants/${organizationId}`).delete();
   }
+
+  // The till and the stock pages show the same pictures: they go with the last of the two.
+  if (everything) await getStorage().bucket().deleteFiles({prefix: productPictureFolder(organizationId)});
 
   // Export files still kept (they hold the same data) and their records.
   await getStorage().bucket().deleteFiles({prefix: `organizations/${organizationId}/exports/`});
@@ -203,6 +207,35 @@ async function deletePosData(organizationId: string): Promise<number> {
   await Promise.all(exports.docs.map((document) => document.ref.delete()));
   return deleted;
 }
+
+/** Zebron POS is one of the organization's applications (on or suspended), and its data was not deleted. */
+async function posInUse(organizationId: string): Promise<boolean> {
+  const [entitlement, deletion] = await getFirestore().getAll(
+    getFirestore().doc(`organizations/${organizationId}/applications/pos`), deletionRef(organizationId, "pos"));
+  return entitlement.exists && deletion.get("status") !== "deleted";
+}
+
+/** The till's data. While there is data of Assets & Inventory, what both share stays. */
+async function deletePos(database: Firestore, organizationId: string): Promise<{deleted: number; everything: boolean}> {
+  let deleted = 0;
+  const writer = database.bulkWriter();
+  writer.onWriteResult(() => {
+    deleted++;
+  });
+  const tenant = database.doc(`tenants/${organizationId}`);
+  const everything = !await hasInventoryData(tenant);
+  if (everything) {
+    await database.recursiveDelete(tenant, writer);
+  } else {
+    for (const store of (await tenant.collection("stores").get()).docs) {
+      for (const name of posCollectionsToDelete()) await database.recursiveDelete(store.ref.collection(name), writer);
+    }
+  }
+  await writer.close();
+  return {deleted, everything};
+}
+
+const millis = (value: unknown): number | undefined => (value instanceof Timestamp ? value.toMillis() : undefined);
 
 /** Every day: carry out the deletions whose waiting period is over. */
 export const runDueDataDeletions = onSchedule(
@@ -215,29 +248,31 @@ export const runDueDataDeletions = onSchedule(
       .get();
     for (const document of candidates.docs) {
       const data = document.data();
-      const deleteAfter = data.deleteAfter instanceof Timestamp ? data.deleteAfter.toMillis() : undefined;
-      if (document.id !== "pos" || !deletionDue({status: data.status, deleteAfterMs: deleteAfter}, now)) continue;
+      const application = document.id;
+      if (!isDataApplication(application) ||
+        !deletionDue({status: data.status, deleteAfterMs: millis(data.deleteAfter), startedAtMs: millis(data.startedAt)}, now)) continue;
       const organizationId = document.ref.parent.parent?.id;
       if (!organizationId) continue;
+      const {name} = DATA_APPLICATIONS[application];
 
       await document.ref.set({status: "running", startedAt: FieldValue.serverTimestamp()}, {merge: true});
       try {
-        const count = await deletePosData(organizationId);
+        const count = await deleteApplicationData(organizationId, application);
         await document.ref.set({status: "deleted", deletedAt: FieldValue.serverTimestamp(), documentsDeleted: count}, {merge: true});
         await syncPosTenant(organizationId);
         await recordOrganizationEvent(organizationId, null, {
-          id: `deletion_done_${document.ref.id}_${now}`,
+          id: `deletion_done_${application}_${now}`,
           action: "deleted",
           entityType: "data_deletion",
-          entityId: "pos",
+          entityId: application,
           entityPath: document.ref.path,
-          entityLabel: "Zebron POS data",
-          summary: `All Zebron POS data deleted (${count} records), with the export files`,
+          entityLabel: `${name} data`,
+          summary: `All ${name} data deleted (${count} records), with the export files`,
           severity: "critical",
         });
-        logger.info("POS data deleted", {organizationId, count});
+        logger.info("Application data deleted", {organizationId, application, count});
       } catch (error) {
-        logger.error("POS data deletion failed; it will be retried tomorrow", {organizationId, error});
+        logger.error("Application data deletion failed; it will be retried tomorrow", {organizationId, application, error});
         await document.ref.set({status: "failed", failedAt: FieldValue.serverTimestamp()}, {merge: true});
       }
     }

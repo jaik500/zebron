@@ -11,7 +11,7 @@ import { InventoryDialogs } from '../inventory-dialogs.service';
 import { FIELD_STYLES } from '../inventory-ui';
 import { InventoryService, requestId } from '../inventory.service';
 import { CameraViewComponent } from '../scan/camera-view.component';
-import { ADJUST_REASONS, Batch, MAX_MOVE_LINES, MOVE_TITLES, MoveKindOfStock, STOCK_MOVES, StockItem, StockUnit, WHY_LABELS, allocate, quantity, readQuantity } from './stock-model';
+import { ADJUST_REASONS, Batch, MAX_MOVE_LINES, MOVE_TITLES, MoveKindOfStock, STOCK_MOVES, StockItem, StockUnit, WHY_LABELS, allocate, quantity, readQuantity, Names, nameIn } from './stock-model';
 import { StockService } from './stock.service';
 
 type Kind = MoveKindOfStock | 'transfer';
@@ -103,7 +103,7 @@ interface Draft {
           </div>
           @if (matches().length) {
             <ul class="m-0 mt-2 list-none divide-y divide-slate-100 rounded-xl border border-slate-200 p-0 text-sm" data-testid="move-matches">
-              @for (item of matches(); track item.id) { <li><button type="button" class="w-full px-3 py-2.5 text-left hover:bg-brand-faint" (click)="add(item)">{{ item.name }} <span class="text-xs text-slate-500">{{ item.barcodes[0] || item.internalCode }}</span></button></li> }
+              @for (item of matches(); track item.id) { <li><button type="button" class="w-full px-3 py-2.5 text-left hover:bg-brand-faint" (click)="add(item)">{{ nameOf(item) }} <span class="text-xs text-slate-500">{{ item.barcodes[0] || item.internalCode }}</span></button></li> }
             </ul>
           }
           @if (unknown(); as code) {
@@ -113,7 +113,8 @@ interface Draft {
           @if (message()) { <p class="error mt-2" role="alert">{{ message() }}</p> }
         </section>
 
-        @for (line of draft().lines; track line.itemId + $index; let index = $index) {
+        <!-- New lines go on top, so the fields are named after the item: with the index, two fields share a name for a moment and one shows the other's value. -->
+        @for (line of draft().lines; track line.itemId; let index = $index) {
           <section class="card grid grid-cols-2 gap-2 p-3" data-testid="move-line">
             <div class="col-span-2 flex items-start gap-2">
               <p class="m-0 min-w-0 flex-1 text-sm"><strong class="text-navy">{{ line.name }}</strong><span class="block text-xs text-slate-500">{{ 'In stock here: {qty}' | t: { qty: amount(line.stock, line.unit) } }}</span></p>
@@ -124,27 +125,27 @@ interface Draft {
                 @if (draft().kind === 'adjusted') {
                   <button type="button" class="btn !min-h-10 !px-3" (click)="edit(index, { minus: !line.minus })" [attr.aria-label]="(line.minus ? 'Take away' : 'Add') | t">{{ line.minus ? '−' : '+' }}</button>
                 }
-                <input [name]="'qty' + index" inputmode="decimal" autocomplete="off" [ngModel]="line.qty" (ngModelChange)="edit(index, { qty: $event })" data-testid="move-qty" />
+                <input [name]="'qty ' + line.itemId" inputmode="decimal" autocomplete="off" [ngModel]="line.qty" (ngModelChange)="edit(index, { qty: $event })" data-testid="move-qty" />
               </span>
             </label>
             @if (line.per && draft().kind === 'received') {
               <label class="field">{{ 'Counted in' | t }}
-                <select [name]="'cartons' + index" [ngModel]="line.cartons" (ngModelChange)="edit(index, { cartons: $event })">
+                <select [name]="'cartons ' + line.itemId" [ngModel]="line.cartons" (ngModelChange)="edit(index, { cartons: $event })">
                   <option [ngValue]="false">{{ (line.unit === 'kg' ? 'kilograms' : 'units') | t }}</option>
                   <option [ngValue]="true">{{ line.purchaseUnit || ('carton' | t) }} × {{ line.per }}</option>
                 </select>
               </label>
             }
             @if (draft().kind === 'received') {
-              <label class="field">{{ 'Cost of one (optional)' | t }}<input [name]="'cost' + index" inputmode="decimal" autocomplete="off" [ngModel]="line.unitCost" (ngModelChange)="edit(index, { unitCost: $event })" /></label>
+              <label class="field">{{ 'Cost of one (optional)' | t }}<input [name]="'cost ' + line.itemId" inputmode="decimal" autocomplete="off" [ngModel]="line.unitCost" (ngModelChange)="edit(index, { unitCost: $event })" /></label>
               @if (line.tracksBatches) {
-                <label class="field">{{ 'Expiry date' | t }}<input [name]="'expiry' + index" type="date" [ngModel]="line.expiry" (ngModelChange)="edit(index, { expiry: $event })" /></label>
-                <label class="field">{{ 'Batch number (optional)' | t }}<input [name]="'batch' + index" maxlength="40" [ngModel]="line.batchNo" (ngModelChange)="edit(index, { batchNo: $event })" /></label>
+                <label class="field">{{ 'Expiry date' | t }}<input [name]="'expiry ' + line.itemId" type="date" [ngModel]="line.expiry" (ngModelChange)="edit(index, { expiry: $event })" /></label>
+                <label class="field">{{ 'Batch number (optional)' | t }}<input [name]="'batch ' + line.itemId" maxlength="40" [ngModel]="line.batchNo" (ngModelChange)="edit(index, { batchNo: $event })" /></label>
               }
             }
             @if (line.batches.length && (draft().kind === 'damaged' || (draft().kind === 'adjusted' && line.minus))) {
               <label class="field">{{ 'Batch' | t }}
-                <select [name]="'from' + index" [ngModel]="line.batchNo + '|' + line.expiry" (ngModelChange)="pickBatch(index, $event)">
+                <select [name]="'from ' + line.itemId" [ngModel]="line.batchNo + '|' + line.expiry" (ngModelChange)="pickBatch(index, $event)">
                   <option value="|">{{ 'The first to expire' | t }}</option>
                   @for (batch of line.batches; track $index) { <option [value]="batch.no + '|' + batch.expiry">{{ batch.no }} {{ batch.expiry }} ({{ amount(batch.qty, line.unit) }})</option> }
                 </select>
@@ -321,18 +322,23 @@ export class StockMoveComponent {
       return;
     }
     const product = item.stocked[storeId] ? await this.stock.product(storeId, item.stocked[storeId]) : null;
+    // Added meanwhile (two quick scans): an item has one line only.
+    if (this.draft().lines.some((line) => line.itemId === item.id)) return this.add(item, qty);
     if (!product && kind !== 'received') {
-      this.message.set(this.inventory.message('ZINV-STK-001', '“{name}” is not stocked at this location.', { name: item.name }));
+      this.message.set(this.inventory.message('ZINV-STK-001', '“{name}” is not stocked at this location.', { name: this.nameOf(item) }));
       return;
     }
     this.set({
       lines: [
-        { itemId: item.id, productId: product?.id ?? '', name: item.name, unit: item.unit, stock: product?.stock ?? 0, tracksBatches: item.tracksBatches, purchaseUnit: item.purchaseUnit, per: item.perPurchaseUnit, qty: qty || (item.unit === 'unit' ? '1' : ''), cartons: false, minus: true, unitCost: '', batchNo: '', expiry: '', batches: allocate(product?.batches ?? [], product?.stock ?? 0) },
+        { itemId: item.id, productId: product?.id ?? '', name: this.nameOf(item), unit: item.unit, stock: product?.stock ?? 0, tracksBatches: item.tracksBatches, purchaseUnit: item.purchaseUnit, per: item.perPurchaseUnit, qty: qty || (item.unit === 'unit' ? '1' : ''), cartons: false, minus: true, unitCost: '', batchNo: '', expiry: '', batches: allocate(product?.batches ?? [], product?.stock ?? 0) },
         ...this.draft().lines,
       ],
     });
   }
 
+  protected nameOf(item: Names): string {
+    return nameIn(item, this.i18n.language());
+  }
   protected amount(value: number, unit: StockUnit): string {
     return quantity(value, unit, this.i18n.language());
   }

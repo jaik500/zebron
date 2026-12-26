@@ -167,6 +167,8 @@ For Zebron (controller of platform data):
       Deletion of Zebron POS data by an owner, after 30 days
       (`posDataDeletion`, `runDueDataDeletions`,
       `functions/src/organization-data-deletion.ts`) done 6 Dec 2026.
+      The same for Zebron Assets & Inventory built 25 Dec 2026
+      (`organization-data-inventory.ts`).
       Next: the support access log; export and deletion for the other
       applications.
 - [ ] **5 Later, on need:** a second region for an application (POS first;
