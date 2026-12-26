@@ -3,7 +3,7 @@ id: ZEB-POS-ARC-002
 title: "Sending and keeping the day's figures: computer, email, WhatsApp, drive (plan)"
 application: Zebron POS
 type: Architecture
-version: 0.1
+version: 0.2
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -17,7 +17,7 @@ language: en
 
 # Sending and keeping the day's figures: computer, email, WhatsApp, drive (plan)
 
-**Status:** a proposal for the owner's decision (§8). Nothing in it is built, except what §2 says works today.
+**Status:** the owner accepted the six decisions in §8 on 26 December 2026. Phase 1 is built after phase 1 of till security (ZEB-POS-ARC-001). Nothing in it is built, except what §2 says works today.
 
 ## 1. The goal
 
@@ -115,9 +115,9 @@ Each phase is tested on staging, documented with pictures in English and French,
 | The report goes to spam | Sent from Zebron's own verified address; the first message is the confirmation, so a problem shows early |
 | Nobody closes the day | No report leaves. A reminder to the manager can follow if pilot shops need it |
 
-## 8. Decisions for the owner
+## 8. Decisions of the owner (accepted 26 December 2026)
 
-| No. | Question | Recommendation |
+| No. | Question | Decision |
 | --- | --- | --- |
 | 1 | Start after phase 1 of till security? | Yes |
 | 2 | Order: computer and WhatsApp button, then email, then drive? | Yes |
@@ -137,3 +137,4 @@ Each phase is tested on staging, documented with pictures in English and French,
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-26 | Zebron platform team (written with Claude) | First draft for the owner's decision |
+| 0.2 | 2026-12-26 | Zebron platform team (written with Claude) | The owner accepted the six decisions in §8 |

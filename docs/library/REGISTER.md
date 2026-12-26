@@ -181,7 +181,7 @@ The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | ZEB-POS-UM-001 | Cashier and manager manual | 1.8 | Approved (1.6 to 1.8 awaiting approval) | Public | en, fr | 2027-06-05 | `02-applications/pos/ZEB-POS-UM-001-user-manual.md`, `.fr.md` |
 | ZEB-POS-ARC-001 | Securing the tills: approved devices and people (plan) | 0.3 | Draft (decisions accepted 25 December 2026; not built) | Internal | en | — | `02-applications/pos/ZEB-POS-ARC-001-till-security.md` |
-| ZEB-POS-ARC-002 | Sending and keeping the day's figures: computer, email, WhatsApp, drive (plan) | 0.1 | Draft (for the owner's decision; not built) | Internal | en | — | `02-applications/pos/ZEB-POS-ARC-002-day-reports-and-copies.md` |
+| ZEB-POS-ARC-002 | Sending and keeping the day's figures: computer, email, WhatsApp, drive (plan) | 0.2 | Draft (decisions accepted 26 December 2026; not built) | Internal | en | — | `02-applications/pos/ZEB-POS-ARC-002-day-reports-and-copies.md` |
 | ZEB-POS-ERR-001 | Error catalogue (including offline synchronization) | — | Planned (with the POS move onto the platform) | Internal | en | — | — |
 | ZEB-POS-SOP-001 | Opening a store for the day | — | Planned | Public | fr, en | — | — |
 
