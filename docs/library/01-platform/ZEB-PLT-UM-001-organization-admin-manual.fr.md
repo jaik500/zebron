@@ -645,8 +645,10 @@ La même carte a **Supprimer l’inventaire…**, avec les mêmes
 jours**, et sur **Annuler la suppression** si vous changez d’avis. Équipements et
 inventaire est désactivé tout de suite pour tout le monde. Après 30 jours, les
 équipements, articles, historiques, comptages, commandes, fournisseurs et photos
-sont supprimés définitivement. Les demandes d’assistance restent, sans les
-équipements qu’elles nommaient.
+sont supprimés définitivement. Les demandes d’assistance restent telles
+quelles ; seul leur lien vers l’équipement disparaît. Équipements et inventaire
+s’ouvre ensuite de nouveau, vide, tant qu’il est dans votre contrat : demandez à
+Zebron de le retirer si vous arrêtez.
 
 ![La carte Vos données : Exporter l’inventaire, et la date d’une suppression qui peut encore être annulée](/images/guide/organizations/your-data-inventory.fr.png)
 

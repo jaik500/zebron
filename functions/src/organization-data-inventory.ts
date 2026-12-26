@@ -99,7 +99,7 @@ export async function readPhotos(organizationId: string, application: DataApplic
 
 // ------------------------------------------------------------ deletion
 
-/** Support tickets stay, without the items they named. */
+/** Support tickets stay as written; only their links to items go. */
 async function unlinkTickets(tenant: DocumentReference, organizationId: string): Promise<void> {
   const tickets = getFirestore().collection("supportTickets");
   const items = await tenant.collection("cis").where("tickets.total", ">", 0).select().get();

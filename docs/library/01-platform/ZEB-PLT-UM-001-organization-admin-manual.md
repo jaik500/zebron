@@ -578,7 +578,9 @@ The same card has **Delete the inventory data…**, with the same steps: type th
 organization's name, press **Delete in 30 days**, and **Cancel the deletion** if
 you change your mind. Assets & Inventory is switched off at once for everyone.
 After 30 days the equipment, items, history, counts, orders, suppliers and photos
-are deleted for good. Support tickets stay, without the equipment they named.
+are deleted for good. Support tickets stay as they were
+written; only their link to the equipment goes. Assets & Inventory then opens again,
+empty, as long as it is in your contract: ask Zebron to take it out if you stop.
 
 ![The card Your data: Export inventory data, and the date of a deletion that can still be cancelled](/images/guide/organizations/your-data-inventory.en.png)
 
