@@ -74,6 +74,8 @@ leur liste : **6e** montre 6e A, 6e B et 6e C. Un niveau qui a une seule classe
 l’ouvre directement. Zebron lit le niveau dans le nom : écrivez **6e B**, **Tle C**
 ou **Form 5 A**.
 
+![La page Classes : 6e A, 5e B, et Form 5 ouvert avec ses classes 5A, 5B et 5C](/images/guide/educore/class-levels.fr.png)
+
 1. **Classes** : écrivez le nom et appuyez sur **Ajouter**.
 2. Cochez les matières enseignées et donnez à chacune son **coefficient**.
 3. Appuyez sur **Enregistrer**.

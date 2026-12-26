@@ -71,6 +71,8 @@ The levels are in school order. A level with several classes opens a list of the
 **Form 5** shows 5A, 5B and 5C. A level with one class opens it directly. Zebron
 reads the level from the name, so write **Form 5 A**, **6e B** or **Tle C**.
 
+![The page Classes: 6e A, 5e B, and Form 5 open with its classes 5A, 5B and 5C](/images/guide/educore/class-levels.en.png)
+
 1. **Classes**: write the name and press **Add**.
 2. Tick the subjects taught in the class and give each its **coefficient**.
 3. Press **Save**.
