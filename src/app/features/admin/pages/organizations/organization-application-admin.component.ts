@@ -1,5 +1,5 @@
 import { CommonModule, DatePipe } from '@angular/common';
-import { Component, OnInit, inject, signal } from '@angular/core';
+import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { AdminViewToolbarComponent, adminViewState } from '../../shared/admin-view';
 
 import {
@@ -11,6 +11,8 @@ import { OrganizationApplicationRequestService } from '../../../../core/services
 import { AuthService } from '../../../../core/services/auth.service';
 import { OrganizationProvisioningService } from '../../../../core/services/organization-provisioning.service';
 import { Timestamp } from 'firebase/firestore';
+import { readPackageWish, readWantedApplications } from '../../../../core/pricing/package-wish';
+import { pricedApplicationName } from '../../../../core/pricing/pricing-core';
 
 import { MatFormFieldModule } from '@angular/material/form-field';
 import { MatInputModule } from '@angular/material/input';
@@ -475,9 +477,30 @@ import { MatInputModule } from '@angular/material/input';
                       >
                         {{ applicationLabel(application) }}
                       </span>
+                    } @empty {
+                      <span class="text-sm text-slate-500">None</span>
                     }
                   </div>
                 </section>
+
+                <!-- Wanted, not switched on by approval -->
+                @if (wanted(); as wish) {
+                  <section class="rounded-lg border border-amber-200 bg-amber-50 p-4" data-testid="wanted">
+                    <h3 class="text-sm font-semibold text-amber-900">Wanted: agree this with the applicant</h3>
+                    @if (wish.package) {
+                      <p class="mt-2 break-words text-sm text-slate-900">Package: <strong>{{ wish.package }}</strong></p>
+                    }
+                    @if (wish.packageApplications) {
+                      <p class="mt-1 text-sm text-slate-700">In the package: {{ wish.packageApplications }}</p>
+                    }
+                    @if (wish.applications) {
+                      <p class="mt-2 text-sm text-slate-900">Applications: <strong>{{ wish.applications }}</strong></p>
+                    }
+                    <p class="mt-2 text-sm text-amber-900">
+                      Approving does not switch these on. After approval, the owner requests them in Contract &amp; Billing.
+                    </p>
+                  </section>
+                }
 
                 <!-- Review information -->
                 <section class="border-t border-slate-200 pt-6">
@@ -1162,6 +1185,17 @@ export class OrganizationApplicationAdminComponent implements OnInit {
 
     return labels[status];
   }
+
+  /** The package and applications the applicant wants: recorded for the reviewer, never provisioned from here. */
+  protected readonly wanted = computed(() => {
+    const request = this.selectedApplication();
+    const chosen = readPackageWish(request?.wantedPackage);
+    const names = (ids: string[]) => ids.map((id) => pricedApplicationName(id, 'en')).join(', ');
+    const applications = names(readWantedApplications(request?.wantedApplications));
+    return chosen || applications
+      ? { package: chosen?.name.en ?? '', packageApplications: names(chosen?.applications ?? []), applications }
+      : null;
+  });
 
   applicationLabel(application: string): string {
     const labels: Record<string, string> = {
