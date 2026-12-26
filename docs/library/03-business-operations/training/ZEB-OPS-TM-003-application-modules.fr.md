@@ -1491,5 +1491,6 @@ school, from the switch to the class lists (whole process) ».
 | 1.24 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : sur un téléphone, le nom de la personne connectée est dans la barre du haut. Approbation du propriétaire nécessaire |
 | 1.25 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18 : Zebron EduCore (staging seulement). Approbation du propriétaire nécessaire |
 | 1.26 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : performance des ventes. Approbation du propriétaire nécessaire |
+| 1.26 | 2026-12-26 | Zebron owner | Approuvé 1.26 ("i approve") |
 | 1.27 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18 : images d’EduCore. Approbation du propriétaire nécessaire |
 | 1.28 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Module 6 : PowerPoint dans Mes documents. Approbation du propriétaire nécessaire |

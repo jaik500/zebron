@@ -885,3 +885,4 @@ number of sales, exact message, and "nothing was cleared".
 | 1.13 | 2026-12-24 | Zebron platform team (written with Claude) | Questions about pictures and names of products. Owner approval needed |
 | 1.14 | 2026-12-26 | Zebron platform team (written with Claude) | Error IDs `ZEDU` and questions about EduCore (staging only). Owner approval needed |
 | 1.15 | 2026-12-26 | Zebron platform team (written with Claude) | Questions about sales performance. Owner approval needed |
+| 1.15 | 2026-12-26 | Zebron owner | Approved 1.15 ("i approve") |
