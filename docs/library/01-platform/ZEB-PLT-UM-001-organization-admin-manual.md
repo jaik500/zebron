@@ -688,3 +688,4 @@ reason on that page; contact Zebron.
 | 1.31 | 2026-12-26 | Zebron platform team (written with Claude) | §12: addresses in articles are links. Owner approval needed |
 | 1.31 | 2026-12-26 | Zebron owner | Approved 1.26 to 1.31 ("Approve both") |
 | 1.32 | 2026-12-26 | Zebron platform team (written with Claude) | Prices page: the currency is chosen in the page's header, under ⋮ on phones. Owner approval needed |
+| 1.32 | 2026-12-26 | Zebron owner | Approved 1.32 ("Approve these too") |

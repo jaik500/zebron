@@ -762,3 +762,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.31 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §12 : les adresses dans les articles sont des liens. Approbation du propriétaire nécessaire |
 | 1.31 | 2026-12-26 | Zebron owner | Approuvé 1.26 à 1.31 ("Approve both") |
 | 1.32 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Page Tarifs : la devise se choisit dans l’en-tête de la page, sous ⋮ sur téléphone. Approbation du propriétaire nécessaire |
+| 1.32 | 2026-12-26 | Zebron owner | Approuvé 1.32 ("Approve these too") |

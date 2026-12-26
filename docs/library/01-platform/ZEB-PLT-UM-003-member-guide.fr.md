@@ -823,3 +823,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.74 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §4 : la recherche de la page des applications et la carte Tarifs Zebron. §13 : les adresses dans les articles sont des liens. Approbation du propriétaire nécessaire |
 | 1.74 | 2026-12-26 | Zebron owner | Approuvé 1.73 à 1.74 ("Approve both") |
 | 1.75 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §4 : les blocs du menu s’ouvrent et se ferment. Approbation du propriétaire nécessaire |
+| 1.75 | 2026-12-26 | Zebron owner | Approuvé 1.75 ("Approve these too") |
