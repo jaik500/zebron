@@ -148,7 +148,7 @@ Les ventes déjà faites sont quand même envoyées.
 
 Cliquez sur **⋮** tout à droite de la barre du haut. Les caissiers voient
 **Caisse**, **Trouver un article** et **Paramètres**. Les gérants voient aussi **Produits**,
-**Journal**, **Mobile money** et **Clôturer la journée**.
+**Journal**, **Performance**, **Mobile money** et **Clôturer la journée**.
 
 ![La barre du haut et le menu d’un gérant](/images/guide/pos/menu.fr.png)
 
@@ -445,8 +445,6 @@ attendues à la clôture et figurent sur le rapport Z.
 
 ### 13.1 Performance des ventes (gérants)
 
-> En test : cette page n’est pas encore sur zebron.org.
-
 **⋮ → Performance** compare les ventes de tous vos magasins avec la période
 juste avant et avec les mêmes dates l’an dernier. Elle demande une connexion.
 
@@ -585,4 +583,4 @@ Le produit n'a pas encore de nom français. Un gérant l'ajoute sur le produit.
 | 1.8 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §4, §5, §9 : sur téléphone et petite tablette, la personne connectée, le magasin et **Changer de magasin** sont visibles ; mots courts pour la connexion sur téléphone ; nouvelles images sur téléphone. Approbation du propriétaire nécessaire |
 | 1.9 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Nouvelles images des formulaires du produit et **Ajuster le stock** (compacts ; le titre et les boutons restent en place). Ancien prix après un changement de caissier : seulement sur une caisse restée ouverte depuis avant le 23 décembre. Approbation du propriétaire nécessaire |
 | 1.10 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §13 : le journal a un en-tête vert avec ses boutons, et le jour et les filtres dans une ligne en dessous ; nouvelle image. Accord du propriétaire nécessaire |
-| 1.11 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §13.1 : **Performance**, les ventes dans le temps (en test, pas encore sur zebron.org), avec des images. Accord du propriétaire nécessaire |
+| 1.11 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §13.1 : **Performance**, les ventes dans le temps, avec des images ; le menu la cite. Accord du propriétaire nécessaire |

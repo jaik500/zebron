@@ -4,7 +4,7 @@ Give this file to an AI assistant (or a new developer) at the start of any
 work on Zebron. It explains what Zebron is, how it is built, where things
 live, the rules every change follows, and how we work together.
 
-- **Last updated:** 23 December 2026 (guide edition 433)
+- **Last updated:** 26 December 2026 (guide edition 458)
 - **Also in the Knowledge Center** as "Zebron platform overview for the team" (support and developers), and introduced on the Internal Blog in "How Zebron works: one page for the whole team" (`scripts/seed-blog-zebron-context.mjs`).
 - **Keep it current:** when a change makes anything here wrong (a new
   application, folder, collection, function, rule or way of working), update
@@ -776,7 +776,7 @@ Phase 2 in the code (on zebron.org since ZEB-PLT-RN-096): stock, transfers and c
 `refreshInventorySummaries`). One ledger with POS: `stores/{s}/products.stock` and
 `stockMovements`; the till writes sales, `inventoryAction` everything else (also till
 refunds, `stores/{s}/refunds`). Collections added: `transfers`, `counts`, `summaries`,
-`signals`, and for the till's Performance page (staging only, ZEB-POS-ARC-003) `salesMonths`,
+`signals`, and for the till's Performance page (ZEB-POS-ARC-003) `salesMonths`,
 `salesDays` and `salesFigures` under each store, written and read by functions only. Counts work offline on phones (IndexedDB, erased at sign-out). Release
 order for production: `zebron-pos` rules and indexes, functions, platform web, POS
 website. Deleting an organization's POS data keeps `products` and `stockMovements`

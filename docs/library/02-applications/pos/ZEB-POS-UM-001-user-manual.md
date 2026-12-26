@@ -130,7 +130,7 @@ Owners and administrators can keep the till
 for some roles (Zebron, **Administration → Application access**). Then:
 
 - "Your organization’s administrators have limited Zebron POS to other roles. Ask an administrator if you need it.": your role may not open the till here.
-- A manager may see only the till, without Products, Journal, Mobile money and
+- A manager may see only the till, without Products, Journal, Performance, Mobile money and
   Close the day.
 
 Sales you already made are still sent.
@@ -138,7 +138,7 @@ Sales you already made are still sent.
 ## 5. Moving between pages
 
 Click **⋮** at the far right of the top bar. Cashiers see **Till**,
-**Find an item** and **Settings**. Managers also see **Products**, **Journal**, **Mobile money** and
+**Find an item** and **Settings**. Managers also see **Products**, **Journal**, **Performance**, **Mobile money** and
 **Close the day**.
 
 ![The top bar and the menu of a manager](/images/guide/pos/menu.en.png)
@@ -413,8 +413,6 @@ Cash refunds lower the cash expected at the close and are on the Z report.
 
 ### 13.1 Sales performance (managers)
 
-> Being tested: this page is not on zebron.org yet.
-
 **⋮ → Performance** compares the sales of all your stores with the period just
 before and with the same dates last year. It needs a connection.
 
@@ -543,4 +541,4 @@ The product has no English name yet. A manager adds it on the product.
 | 1.8 | 2026-12-26 | Zebron platform team (written with Claude) | §4, §5, §9: on phones and small tablets, who is signed in, the store and **Change store** can be seen; short connection words on phones; new phone pictures. Owner approval needed |
 | 1.9 | 2026-12-26 | Zebron platform team (written with Claude) | New pictures of the product and **Adjust stock** forms (compact; the title and the buttons stay in place). Old price after a change of cashier: only on a till left open since before 23 December. Owner approval needed |
 | 1.10 | 2026-12-26 | Zebron platform team (written with Claude) | §13: the journal has a green header with its buttons, and the day and the filters in one row below; new picture. Owner approval needed |
-| 1.11 | 2026-12-26 | Zebron platform team (written with Claude) | §13.1: **Performance**, sales over time (being tested, not on zebron.org yet), with pictures. Owner approval needed |
+| 1.11 | 2026-12-26 | Zebron platform team (written with Claude) | §13.1: **Performance**, sales over time, with pictures; the menu lists it. Owner approval needed |

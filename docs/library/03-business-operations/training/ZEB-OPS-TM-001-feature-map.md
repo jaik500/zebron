@@ -112,7 +112,7 @@ map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026
 | Your data: export and delete the inventory (POS had it already) | A zip of everything with the photos; deletion after 30 days, cancelled at any time before | Owner and administrators export; only an owner deletes | **Administration → Your data** | ✔ | 17 | [Manual](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.md) §14 |
 | Application access | Choose the lowest role that may see, open, change and delete in Zebron POS and Assets & Inventory; stricter than the role rules, never wider | Owner, administrators | **Administration → Application access** | ✔ | 17 | [Manual](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.md) §6 |
 | Refunds and Adjust stock at the till | Refund goods of a receipt; correct stock with a reason | Managers | Till: **Journal**, **Products** | ✔ | 13 | POS manual §11, §13 |
-| Sales performance: sales over time, compared with before and last year | By store, till and cashier, with a file for Excel. No profit and no best products yet | Managers | Till: **Performance** | S | 13 | POS manual §13.1 |
+| Sales performance: sales over time, compared with before and last year | By store, till and cashier, with a file for Excel. No profit and no best products yet | Managers | Till: **Performance** | ✔ | 13 | POS manual §13.1 |
 | Product pictures, **Find an item**, names in French and English | Pictures at the till for cashiers who do not know the goods; each till shows the name in its language | Staff see; managers add | Till: **Find an item**, **Products**; **Assets and inventory → Stock** | ✔ | 13, 17 | POS manual §6, §11 |
 | Zebron EduCore: schools, classes, roles and pupils | A school with its years, subjects and coefficients; pupils one by one or from a spreadsheet; a teacher sees only their classes. No fees, marks or report cards yet | School owner, head, registrar, bursar, teacher (roles given in the school) | Dashboard card, only on staging | **S** | 18 | [Manual](../../02-applications/educore/ZEB-EDU-UM-001-user-manual.md) |
 
@@ -182,4 +182,4 @@ For organizations:
 | 1.17 | 2026-12-24 | Zebron platform team (written with Claude) | Product pictures, Find an item and names in two languages. Owner approval needed |
 | 1.18 | 2026-12-25 | Zebron platform team (written with Claude) | Exporting and deleting an organization's inventory (staging). Owner approval needed |
 | 1.19 | 2026-12-26 | Zebron platform team (written with Claude) | Zebron EduCore, step 1: on staging only. Owner approval needed |
-| 1.20 | 2026-12-26 | Zebron platform team (written with Claude) | Sales performance at the till: on staging only. Owner approval needed |
+| 1.20 | 2026-12-26 | Zebron platform team (written with Claude) | Sales performance at the till. Owner approval needed |

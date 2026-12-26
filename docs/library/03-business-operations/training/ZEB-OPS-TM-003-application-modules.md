@@ -673,7 +673,7 @@ Note the error ID (ZINV-RFD-001).
 Zebron send the MoMo money back? No, the manager does; the till records the
 reference. 3. Can a refund be made offline? No; selling can.
 
-**Sales performance (staging only)**
+**Sales performance**
 
 *Demonstrate:* as manager, **⋮ → Performance**. Read the dates, then **Sales total**
 and its two comparisons. Choose **This year** and show "no comparison". Under
@@ -1384,4 +1384,4 @@ switch to the class lists (whole process)".
 | 1.23 | 2026-12-25 | Zebron platform team (written with Claude) | Module 17, seventh part: an organization stops using Assets & Inventory. Owner approval needed |
 | 1.24 | 2026-12-26 | Zebron platform team (written with Claude) | Module 13: on a phone, the name of the person signed in shows in the top bar. Owner approval needed |
 | 1.25 | 2026-12-26 | Zebron platform team (written with Claude) | Module 18: Zebron EduCore (staging only). Owner approval needed |
-| 1.26 | 2026-12-26 | Zebron platform team (written with Claude) | Module 13: sales performance (staging only). Owner approval needed |
+| 1.26 | 2026-12-26 | Zebron platform team (written with Claude) | Module 13: sales performance. Owner approval needed |

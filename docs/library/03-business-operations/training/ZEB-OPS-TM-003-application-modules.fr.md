@@ -722,7 +722,7 @@ rembourser deux de plus. Notez l’identifiant de l’erreur (ZINV-RFD-001).
 à part. 2. Zebron renvoie-t-il l’argent MoMo ? Non, c’est le gérant ; la caisse note
 la référence. 3. Peut-on rembourser hors ligne ? Non ; vendre, oui.
 
-**Performance des ventes (staging seulement)**
+**Performance des ventes**
 
 *Démonstration :* comme gérant, **⋮ → Performance**. Lisez les dates, puis **Total des
 ventes** et ses deux comparaisons. Choisissez **Cette année** et montrez « pas de
@@ -1484,4 +1484,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.23 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | Module 17, septième partie : une organisation arrête Équipements et inventaire. Approbation du propriétaire nécessaire |
 | 1.24 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : sur un téléphone, le nom de la personne connectée est dans la barre du haut. Approbation du propriétaire nécessaire |
 | 1.25 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18 : Zebron EduCore (staging seulement). Approbation du propriétaire nécessaire |
-| 1.26 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : performance des ventes (staging seulement). Approbation du propriétaire nécessaire |
+| 1.26 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : performance des ventes. Approbation du propriétaire nécessaire |
