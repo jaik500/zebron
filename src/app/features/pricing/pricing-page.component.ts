@@ -1,5 +1,6 @@
-import { ChangeDetectionStrategy, Component, DestroyRef, computed, effect, inject, input, linkedSignal, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, DestroyRef, ElementRef, computed, effect, inject, input, linkedSignal, signal, viewChild } from '@angular/core';
 import { Meta } from '@angular/platform-browser';
+import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { MatIconModule } from '@angular/material/icon';
 
@@ -17,38 +18,80 @@ import { PricingService } from './pricing.service';
  * Shows what a platform administrator published in Admin → Prices; until
  * then, "being prepared, contact us" (and search engines are told not to
  * list the page). Starts in the visitor's currency (FCFA in Cameroon, US
- * dollars elsewhere); the choice on the page changes only this page.
+ * dollars elsewhere); the choice in the page's header (behind ⋮ on phones)
+ * changes only this page.
  */
 @Component({
   selector: 'app-pricing-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, MatIconModule, PricingViewComponent],
+  imports: [NgTemplateOutlet, RouterLink, MatIconModule, PricingViewComponent],
+  host: {
+    '(document:keydown.escape)': 'closeOptions(true)',
+    '(document:click)': 'closeOptions()',
+  },
   template: `
     <div class="mt-16 min-h-[70vh] bg-slate-50">
       <header class="bg-gradient-to-r from-brand via-brand-via to-brand-end text-white">
-        <div class="mx-auto max-w-6xl px-5 py-2 sm:px-6 lg:px-8">
-          <div class="flex items-center gap-1">
-            <h1 class="text-xl font-black leading-7">{{ t().title }}</h1>
-            <!-- Phones: the description is hidden until this button is tapped -->
-            <button
-              type="button"
-              class="-my-1 inline-flex h-9 w-9 items-center justify-center rounded-lg text-white/90 transition hover:bg-always-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:hidden"
-              aria-controls="pricing-intro"
-              [attr.aria-expanded]="introOpen()"
-              [attr.aria-label]="introOpen() ? t().hideIntro : t().showIntro"
-              (click)="introOpen.set(!introOpen())"
-              data-testid="pricing-intro-toggle"
-            >
-              <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">info</mat-icon>
-            </button>
+        <div class="mx-auto flex max-w-6xl items-start gap-3 px-5 py-2 sm:items-center sm:px-6 lg:px-8">
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1">
+              <h1 class="text-xl font-black leading-7">{{ t().title }}</h1>
+              <!-- Phones: the description is hidden until this button is tapped -->
+              <button
+                type="button"
+                class="-my-1 inline-flex h-9 w-9 items-center justify-center rounded-lg text-white/90 transition hover:bg-always-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:hidden"
+                aria-controls="pricing-intro"
+                [attr.aria-expanded]="introOpen()"
+                [attr.aria-label]="introOpen() ? t().hideIntro : t().showIntro"
+                (click)="introOpen.set(!introOpen())"
+                data-testid="pricing-intro-toggle"
+              >
+                <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">info</mat-icon>
+              </button>
+            </div>
+            <p id="pricing-intro" class="text-sm leading-5 text-white/90" [class.max-sm:hidden]="!introOpen()">{{ t().intro }}</p>
           </div>
-          <p id="pricing-intro" class="text-sm leading-5 text-white/90" [class.max-sm:hidden]="!introOpen()">{{ t().intro }}</p>
+
+          @if (current()?.content) {
+            <div class="hidden shrink-0 sm:block">
+              <ng-container [ngTemplateOutlet]="currencyChoice" [ngTemplateOutletContext]="{ id: 'pricing-currency' }" />
+            </div>
+
+            <!-- Phones: the currency is behind ⋮ -->
+            <div class="relative -mr-2 shrink-0 sm:hidden" (click)="$event.stopPropagation()">
+              <button
+                #optionsButton
+                type="button"
+                class="-my-1 inline-flex h-9 w-9 items-center justify-center rounded-lg text-white/90 transition hover:bg-always-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                aria-controls="pricing-options"
+                [attr.aria-expanded]="optionsOpen()"
+                [attr.aria-label]="t().options"
+                (click)="optionsOpen.set(!optionsOpen())"
+                data-testid="pricing-options-toggle"
+              >
+                <mat-icon class="!h-6 !w-6 !text-[24px]" aria-hidden="true">more_vert</mat-icon>
+              </button>
+              @if (optionsOpen()) {
+                <div id="pricing-options" class="absolute right-0 top-full z-20 mt-2 w-60 rounded-xl border border-slate-200 bg-white p-3 text-slate-700 shadow-lg" data-testid="pricing-options">
+                  <label for="pricing-currency-phone" class="mb-1.5 block text-sm font-semibold">{{ t().currency }}</label>
+                  <ng-container [ngTemplateOutlet]="currencyChoice" [ngTemplateOutletContext]="{ id: 'pricing-currency-phone' }" />
+                </div>
+              }
+            </div>
+          }
         </div>
       </header>
 
+      <ng-template #currencyChoice let-id="id">
+        <select [id]="id" class="h-10 w-full text-sm font-semibold sm:h-9 sm:w-auto" [attr.aria-label]="t().currency" (change)="chooseCurrency($event)">
+          <option value="XAF" [selected]="currency() === 'XAF'">{{ t().countryXAF }}</option>
+          <option value="USD" [selected]="currency() === 'USD'">{{ t().countryUSD }}</option>
+        </select>
+      </ng-template>
+
       <div class="mx-auto max-w-6xl px-5 pb-8 pt-4 sm:px-6 lg:px-8">
         @if (current()?.content; as content) {
-          <app-pricing-view [content]="content" [language]="i18n.language()" [(currency)]="currency" />
+          <app-pricing-view [content]="content" [language]="i18n.language()" [currencyChoice]="false" [(currency)]="currency" />
         } @else {
           <section class="mx-auto max-w-xl rounded-2xl border border-slate-200 bg-white p-6 text-center sm:p-8" role="status" data-testid="no-prices">
             <mat-icon class="!h-10 !w-10 !text-[40px] text-brand" aria-hidden="true">{{ current() ? 'sell' : 'cloud_off' }}</mat-icon>
@@ -80,6 +123,9 @@ export class PricingPageComponent {
   protected readonly loading = signal(false);
   /** Phones only: whether the description under the title is shown. */
   protected readonly introOpen = signal(false);
+  /** Phones only: whether the ⋮ popup with the currency is open. */
+  protected readonly optionsOpen = signal(false);
+  private readonly optionsButton = viewChild<ElementRef<HTMLButtonElement>>('optionsButton');
   protected readonly t = computed(() => pricingText(this.i18n.language()));
   /** The visitor's currency, until they choose the other one here. */
   protected readonly currency = linkedSignal<PriceCurrency>(() => (this.country.country() === 'CM' ? 'XAF' : 'USD'));
@@ -93,6 +139,18 @@ export class PricingPageComponent {
       this.seo.setPage({ title: text.seoTitle, description: text.seoDescription, path: '/pricing' });
       this.meta.updateTag({ name: 'robots', content: this.current()?.published ? robots : 'noindex, follow' });
     });
+  }
+
+  protected chooseCurrency(event: Event): void {
+    this.currency.set((event.target as HTMLSelectElement).value === 'XAF' ? 'XAF' : 'USD');
+    this.closeOptions(true);
+  }
+
+  /** Closes the ⋮ popup; the keyboard goes back to its button. */
+  protected closeOptions(focusButton = false): void {
+    if (!this.optionsOpen()) return;
+    this.optionsOpen.set(false);
+    if (focusButton) this.optionsButton()?.nativeElement.focus();
   }
 
   protected async retry(): Promise<void> {
