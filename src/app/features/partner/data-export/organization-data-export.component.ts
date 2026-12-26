@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -9,6 +8,7 @@ import { getBlob, ref } from 'firebase/storage';
 import { firebaseFunctions, firebaseStorage } from '../../../core/services/firebase-config';
 import { DATA_TEXTS, DataApplicationId } from './organization-data-texts';
 import { I18nService } from '../../../core/i18n/i18n.service';
+import { LocalDatePipe } from '../../../core/i18n/local-date.pipe';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 
 /** What exportOrganizationData returns (functions/src/organization-data-export.ts). */
@@ -44,7 +44,7 @@ interface DeletionState {
 @Component({
   selector: 'app-organization-data-export',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, FormsModule, MatButtonModule, MatIconModule, TranslatePipe],
+  imports: [LocalDatePipe, FormsModule, MatButtonModule, MatIconModule, TranslatePipe],
   template: `
     <div class="flex flex-col gap-4 px-5 pb-5 sm:flex-row sm:items-start sm:justify-between sm:px-6">
       <div class="min-w-0 text-sm text-gray-600">

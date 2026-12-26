@@ -615,7 +615,7 @@ sur votre personnel et vos clients : conservez-le en lieu sûr. Chaque export
 apparaît dans le journal d’audit, et Zebron supprime sa copie du fichier après
 7 jours. Les exports des autres applications suivront.
 
-**Exporter les données de l’inventaire**, sur la même carte, fait de même pour
+**Exporter l’inventaire**, sur la même carte, fait de même pour
 Zebron Équipements et inventaire : équipements et leur historique, articles,
 stock, comptages, commandes, fournisseurs et lieux, avec les photos. Les ventes
 sont dans l’export du POS. Si **Accès aux applications** réserve l’application au
@@ -640,7 +640,7 @@ partagent. Les ventes, les remboursements et les caisses sont supprimés.
 
 ### Supprimer les données de l’inventaire (propriétaires)
 
-La même carte a **Supprimer les données de l’inventaire…**, avec les mêmes
+La même carte a **Supprimer l’inventaire…**, avec les mêmes
 étapes : tapez le nom de l’organisation, appuyez sur **Supprimer dans 30
 jours**, et sur **Annuler la suppression** si vous changez d’avis. Équipements et
 inventaire est désactivé tout de suite pour tout le monde. Après 30 jours, les

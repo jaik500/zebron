@@ -840,8 +840,8 @@ commandez de nouveau depuis la demande.
 
 **Nous arrêtons d'utiliser Équipements et inventaire. Comment récupérer nos données et
 les faire supprimer ?** **Administration → Vos données**. Les propriétaires et
-administrateurs appuient sur **Exporter les données de l’inventaire** (un fichier zip
-avec tout et les photos). Un propriétaire peut appuyer sur **Supprimer les données de
+administrateurs appuient sur **Exporter l’inventaire** (un fichier zip
+avec tout et les photos). Un propriétaire peut appuyer sur **Supprimer
 l’inventaire…** : l'application est désactivée tout de suite et les données sont
 supprimées après 30 jours, sauf si un propriétaire annule. Une caisse qui utilise
 Zebron POS garde ses produits, prix et stocks.

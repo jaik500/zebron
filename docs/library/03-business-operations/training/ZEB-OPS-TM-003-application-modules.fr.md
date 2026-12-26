@@ -1343,10 +1343,10 @@ organisation de démonstration **créée pour cette leçon**, jamais Douala Supe
 
 **Démonstration** (site d’essai)
 
-1. Administrateur : **Administration → Vos données → Exporter les données de
+1. Administrateur : **Administration → Vos données → Exporter
    l’inventaire**. Ouvrir le zip : le README, un fichier CSV par type d’enregistrement,
    les photos.
-2. Propriétaire : **Supprimer les données de l’inventaire…**, taper un mauvais nom (le
+2. Propriétaire : **Supprimer l’inventaire…**, taper un mauvais nom (le
    bouton reste gris), puis le bon. Appuyer sur **Supprimer dans 30 jours**.
 3. Ouvrir **Équipements et inventaire** : l’application est désactivée. La carte affiche
    la date.
