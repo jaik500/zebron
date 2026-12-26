@@ -222,6 +222,7 @@ function readme(info: ExportInfo, counts: Record<string, number>): string {
       "Zebron POS amounts are whole FCFA, VAT included (1500 = 1 500 FCFA).",
       "Les montants de Zebron POS sont en FCFA entiers, TVA comprise (1500 = 1 500 FCFA).",
     ]),
+    ...photoNotes(info),
     "",
     "This file contains personal data (staff, customers). Keep it safe.",
     "Ce fichier contient des données personnelles (personnel, clients). Conservez-le en lieu sûr.",
@@ -231,7 +232,6 @@ function readme(info: ExportInfo, counts: Record<string, number>): string {
 
 /** What to know about the Assets & Inventory files. */
 function inventoryNotes(info: ExportInfo): string[] {
-  const left = info.photosLeftOut ?? [];
   return [
     "cis.csv: equipment and other items; events.csv: their history; items.csv: the catalogue;",
     "stores.csv: the locations; relationships.csv: the links; prices.csv: supplier prices.",
@@ -239,7 +239,17 @@ function inventoryNotes(info: ExportInfo): string[] {
     "  catalogue ; stores.csv : les lieux ; relationships.csv : les liens ; prices.csv : prix des fournisseurs.",
     "Sales and tills are Zebron POS data, exported on their own.",
     "Les ventes et les caisses sont des données de Zebron POS, exportées à part.",
-    `Photos (${info.application}/photos/<item>/): ${info.photos ?? 0}`,
+    `Photos of items / des éléments : ${info.application}/photos/`,
+  ];
+}
+
+/** Where the pictures are, and those that did not fit. */
+function photoNotes(info: ExportInfo): string[] {
+  const left = info.photosLeftOut ?? [];
+  if (!info.photos && !left.length) return [];
+  return [
+    `Pictures of products / des produits : ${info.application}/product-pictures/`,
+    `Pictures and photos in this file / Images et photos dans ce fichier : ${info.photos ?? 0}`,
     ...(left.length ? [
       `Photos left out, the file would be too large; ask Zebron for them (${left.length}) /`,
       `Photos non incluses, le fichier serait trop gros ; demandez-les à Zebron (${left.length}) :`,

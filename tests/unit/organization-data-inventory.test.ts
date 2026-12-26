@@ -65,7 +65,7 @@ describe('the data of Assets & Inventory when an organization leaves', () => {
       application: 'assets-inventory', organizationId: 'o', organizationName: 'Boutique', databaseId: 'zebron-pos',
       createdAt: '2026-12-26T00:00:00.000Z', photos: 3, photosLeftOut: ['organizations/o/inventory/a/none/x.jpeg'],
     })['README.txt'];
-    expect(readme).toContain('assets-inventory/photos/<item>/): 3');
+    expect(readme).toContain('dans ce fichier : 3');
     expect(readme).toContain('organizations/o/inventory/a/none/x.jpeg');
     expect(readme).not.toContain('Zebron POS amounts');
   });

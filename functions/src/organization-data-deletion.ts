@@ -39,7 +39,7 @@ import {applicationDatabaseFor} from "./organization-data-home";
 import {
   DATA_APPLICATIONS, DataApplicationId, confirmsOrganizationName, deleteAfterFrom, deletionDue, isDataApplication, posCollectionsToDelete,
 } from "./organization-data-deletion-policy";
-import {deleteInventory, hasInventoryData} from "./organization-data-inventory";
+import {deleteInventory, hasInventoryData, productPictureFolder} from "./organization-data-inventory";
 import {POS_DATABASE_ID, syncPosTenant} from "./pos-tenants";
 
 const REGION = "us-central1";
@@ -197,6 +197,9 @@ async function deleteApplicationData(organizationId: string, application: DataAp
     // The directory document in the shared database (it holds no records).
     await getFirestore(POS_DATABASE_ID).doc(`tenants/${organizationId}`).delete();
   }
+
+  // The till and the stock pages show the same pictures: they go with the last of the two.
+  if (everything) await getStorage().bucket().deleteFiles({prefix: productPictureFolder(organizationId)});
 
   // Export files still kept (they hold the same data) and their records.
   await getStorage().bucket().deleteFiles({prefix: `organizations/${organizationId}/exports/`});

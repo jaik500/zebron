@@ -15,7 +15,7 @@
  */
 import {CollectionReference, DocumentReference, FieldValue, Firestore, getFirestore} from "firebase-admin/firestore";
 import {getStorage} from "firebase-admin/storage";
-import {INVENTORY_NESTED, PHOTOS_MAX_BYTES, SHARED_WITH_INVENTORY, TILL_COLLECTIONS, isInventoryCollection} from "./organization-data-deletion-policy";
+import {DataApplicationId, INVENTORY_NESTED, PHOTOS_MAX_BYTES, SHARED_WITH_INVENTORY, TILL_COLLECTIONS, isInventoryCollection} from "./organization-data-deletion-policy";
 import {ExportedDocument} from "./organization-data-export-files";
 
 const AT_ONCE = 50;
@@ -24,6 +24,8 @@ const NOT_FOUND = 5;
 
 /** Where the photos of items and delivery notes are kept. */
 const photoFolder = (organizationId: string) => `organizations/${organizationId}/inventory/`;
+/** Pictures of products: the till and the stock pages show the same ones, so they go with whichever is deleted last. */
+export const productPictureFolder = (organizationId: string): string => `organizations/${organizationId}/products/`;
 
 /** Runs a task for each entry, a few at a time. */
 async function eachOf<T>(entries: T[], atOnce: number, task: (entry: T) => Promise<unknown>): Promise<void> {
@@ -68,25 +70,29 @@ export interface ExportedPhotos {
   leftOut: string[];
 }
 
-/** The photos of items and delivery notes, up to PHOTOS_MAX_BYTES together. */
-export async function readInventoryPhotos(organizationId: string, folder: string): Promise<ExportedPhotos> {
-  const prefix = photoFolder(organizationId);
-  const [found] = await getStorage().bucket().getFiles({prefix});
+/** The pictures of products and, for Assets & Inventory, the photos of items and delivery notes: up to PHOTOS_MAX_BYTES together. */
+export async function readPhotos(organizationId: string, application: DataApplicationId): Promise<ExportedPhotos> {
+  const folders = [{prefix: productPictureFolder(organizationId), into: `${application}/product-pictures/`}];
+  if (application === "assets-inventory") folders.push({prefix: photoFolder(organizationId), into: `${application}/photos/`});
+  const bucket = getStorage().bucket();
+  const found = (await Promise.all(folders.map(async ({prefix, into}) =>
+    (await bucket.getFiles({prefix}))[0].map((file) => ({file, as: into + file.name.slice(prefix.length)}))))).flat();
   const photos: ExportedPhotos = {files: {}, leftOut: []};
   const taken: typeof found = [];
   let total = 0;
-  for (const file of found) {
+  for (const photo of found) {
+    const {file} = photo;
     const size = Number(file.metadata.size ?? 0);
     if (total + size > PHOTOS_MAX_BYTES) {
       photos.leftOut.push(file.name);
       continue;
     }
     total += size;
-    taken.push(file);
+    taken.push(photo);
   }
-  await eachOf(taken, 10, async (file) => {
+  await eachOf(taken, 10, async ({file, as}) => {
     const [bytes] = await file.download();
-    photos.files[`${folder}/${file.name.slice(prefix.length)}`] = bytes;
+    photos.files[as] = bytes;
   });
   return photos;
 }

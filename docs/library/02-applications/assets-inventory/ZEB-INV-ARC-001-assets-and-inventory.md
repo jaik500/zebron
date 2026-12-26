@@ -1124,9 +1124,9 @@ in the audit log.
 | Record | `organizations/{org}/dataDeletions/assets-inventory`. While it is scheduled, running or failed, `syncPosTenant` writes `inventory: false`, so pages, function, reminders and rules stop |
 | What belongs to the application | Every collection under `tenants/{org}` except `stores`: a new one is covered without a change. Collections **inside** documents are named in `INVENTORY_NESTED` (`cis/events`, `counts/pages`, `counts/results`, `suppliers/prices`). `tests/unit/organization-data-inventory.test.ts` reads the code and fails when one is missing |
 | Shared with the till | `stores` with `products` and `stockMovements`. While Zebron POS is one of the organization's applications, or a store holds till records, they stay: products keep name, category, codes, price and stock, and lose `itemId`, `cost`, `max`, `batches` and `lastCountAt`. Locations that are not a store go with everything in them |
-| Both deleted | Whichever is deleted last takes the rest, so nothing stays |
+| Both deleted | Whichever is deleted last takes the rest, so nothing stays. The pictures of products (Storage `organizations/{org}/products/`), shown by both, go then too |
 | Also deleted | The photos (Storage `organizations/{org}/inventory/`), export files and their records. Support tickets stay, without the items they named |
-| Export | `zebron-assets-inventory-export-<day>.zip`: one JSON, a CSV for each kind, README (en, fr), and the photos up to 200 MB (the README lists the others). Not for an administrator the organization keeps out of the application, nor for Zebron without a role there (`ZINV-ACC-006`). The POS export now holds only the stores and what is in them |
+| Export | `zebron-assets-inventory-export-<day>.zip`: one JSON, a CSV for each kind, README (en, fr), and the photos and pictures of products up to 200 MB (the README lists the others). The POS export has the pictures of products too. Not for an administrator the organization keeps out of the application, nor for Zebron without a role there (`ZINV-ACC-006`). The POS export now holds only the stores and what is in them |
 | Interrupted | Safe to run again. A run cut off is taken up by the next daily job (`startedAt` older than one hour) |
 | Tests | `tests/integration/organization-data-inventory.test.ts` (emulator) |
 

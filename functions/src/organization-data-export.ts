@@ -36,7 +36,7 @@ import {ExportedDocument, exportFiles} from "./organization-data-export-files";
 import {ORGANIZATION_ROLE_RANK, loadOrganizationCaller, recordOrganizationEvent} from "./organization-caller";
 import {accessOf, effectiveRank} from "./application-access-core";
 import {DATA_APPLICATIONS, isDataApplication} from "./organization-data-deletion-policy";
-import {ExportedPhotos, readInventory, readInventoryPhotos} from "./organization-data-inventory";
+import {readInventory, readPhotos} from "./organization-data-inventory";
 
 const REGION = "us-central1";
 const EXPORT_DAYS = 7;
@@ -117,10 +117,9 @@ export const exportOrganizationData = onCall(
     await exportRef.set({application, databaseId, status: "running", requestedBy, createdAt: FieldValue.serverTimestamp(), expireAt});
 
     try {
-      const inventory = application === "assets-inventory";
       const [documents, photos] = await Promise.all([
-        (inventory ? readInventory : readPos)(getFirestore(databaseId), organizationId),
-        inventory ? readInventoryPhotos(organizationId, `${application}/photos`) : {files: {}, leftOut: []} as ExportedPhotos,
+        (application === "assets-inventory" ? readInventory : readPos)(getFirestore(databaseId), organizationId),
+        readPhotos(organizationId, application),
       ]);
       const photoCount = Object.keys(photos.files).length;
       const organizationName = typeof organization.name === "string" ? organization.name : organizationId;

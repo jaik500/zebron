@@ -106,6 +106,7 @@ async function fill(org: string, admin: string): Promise<string> {
   });
   await tenant(org).collection("cis").doc(ciId).update({ tickets: { total: 1, open: 1 } });
   storage.files.set(`organizations/${org}/inventory/${ciId}/none/e.jpeg`, new Uint8Array([1, 2, 3]));
+  storage.files.set(`organizations/${org}/products/rice.webp`, new Uint8Array([4, 5]));
   return ciId;
 }
 
@@ -164,7 +165,8 @@ describe("the inventory of an organization that leaves", () => {
       expect(result.documents).toBe(before.length);
       for (const path of before) expect(json, path).toContain(path.split("/").at(-1)!);
       for (const kind of ["cis", "events", "prices", "pages", "results", "products", "stockMovements", "stores"]) expect(result.counts[kind], kind).toBeGreaterThan(0);
-      expect(result.photos).toBe(1);
+      expect(result.photos).toBe(2);
+      expect([...zip["assets-inventory/product-pictures/rice.webp"]]).toEqual([4, 5]);
       expect([...zip[`assets-inventory/photos/${ciId}/none/e.jpeg`]]).toEqual([1, 2, 3]);
       expect(json).not.toContain(OTHER);
       expect(await summaries()).toContain("Zebron Assets & Inventory data exported");
@@ -177,6 +179,8 @@ describe("the inventory of an organization that leaves", () => {
       const till = await exported("owner", "pos");
       expect(till.counts).toMatchObject({ sales: 1, refunds: 1, products: 2, stores: 2 });
       expect(till.counts.cis).toBeUndefined();
+      // The pictures of products are the till's too; the photos of equipment are not.
+      expect(till.photos).toBe(1);
     });
 
     it("is for owners and administrators, as far as the organization lets them", async () => {
@@ -228,7 +232,7 @@ describe("the inventory of an organization that leaves", () => {
       expect(await summaries()).toContain("All Zebron Assets & Inventory data deleted");
 
       expect(await everything(OTHER)).toEqual(other);
-      expect([...storage.files.keys()].filter((name) => name.includes(OTHER))).toHaveLength(1);
+      expect([...storage.files.keys()].filter((name) => name.includes(OTHER))).toHaveLength(2);
       expect((await getFirestore().doc(`supportTickets/${OTHER}`).get()).get("ciIds")).toHaveLength(1);
     });
 
@@ -246,12 +250,15 @@ describe("the inventory of an organization that leaves", () => {
       ]);
       expect(left["stores/shop/products/rice"]).toEqual({ name: "Rice", sortName: "rice", price: 1500, stock: 4, barcode: "619" });
       expect(left["stores/shop"]).toEqual({ name: "Akwa shop" });
+      const kept = () => [...storage.files.keys()].filter((name) => name.includes(ORG));
+      expect(kept()).toEqual([`organizations/${ORG}/products/rice.webp`]);
       expect((await tenant().get()).get("active")).toBe(true);
 
       // The till's data goes later: nothing is left.
       await due("pos");
       await daily();
       expect(await everything()).toEqual({});
+      expect(kept()).toEqual([]);
     });
 
     it("keeps the inventory when only the POS data goes, and the last one takes the rest", async () => {
@@ -262,6 +269,7 @@ describe("the inventory of an organization that leaves", () => {
       const left = Object.keys(await everything());
       expect(left).toContain(`cis/${ciId}`);
       expect(left).toContain("stores/shop/products/rice");
+      expect(storage.files.has(`organizations/${ORG}/products/rice.webp`)).toBe(true);
       expect(left.some((path) => path.includes("/sales/"))).toBe(false);
       await due();
       await daily();
