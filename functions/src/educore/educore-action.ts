@@ -1,0 +1,57 @@
+/* eslint-disable max-len */
+/**
+ * educoreAction (ZEB-EDU-ARC-001 section 4): every change in the school
+ * application. Browsers read the organization's data home directly (rules in
+ * the zebron-pos repository) and never write there.
+ *
+ *   createSchool                                               the organization's owner
+ *   saveSchool, saveScale, saveYear, setYear, saveSubject,
+ *   saveClass, deleteClass, people, saveStaff, removeStaff     owner, head      (educore-school.ts)
+ *   savePupil, movePupil, leavePupil, checkPupils, importPupils owner, head, registrar (educore-pupils.ts)
+ *
+ * No email or SMS is ever sent.
+ */
+import "../firebase-admin";
+
+import {CallableRequest, HttpsError, onCall} from "firebase-functions/v2/https";
+import {ORGANIZATION_ROLE_RANK, loadOrganizationCaller} from "../organization-caller";
+import {Data, EducoreError, refuseRole} from "./educore-core";
+import {PUPIL_ACTIONS} from "./educore-pupils";
+import {SCHOOL_ACTIONS, createSchool} from "./educore-school";
+import {ID, educoreHome, gone, id, rolesOf} from "./educore-store";
+
+const ACTIONS = {...SCHOOL_ACTIONS, ...PUPIL_ACTIONS};
+
+export async function runEducoreAction(request: CallableRequest<unknown>): Promise<Data> {
+  const data = (request.data ?? {}) as Data;
+  const organizationId = typeof data.organizationId === "string" && ID.test(data.organizationId) ? data.organizationId : "";
+  const op = String(data.op);
+  const action = Object.prototype.hasOwnProperty.call(ACTIONS, op) ? ACTIONS[op] : null;
+  if (!organizationId || (!action && op !== "createSchool")) throw new HttpsError("invalid-argument", "Unknown action.");
+  if (!request.auth) throw new HttpsError("unauthenticated", "You must be signed in.");
+  try {
+    const [caller, home] = await Promise.all([
+      loadOrganizationCaller(request, organizationId, ORGANIZATION_ROLE_RANK.org_member, "You are not a member of this organization."),
+      educoreHome(organizationId),
+    ]);
+    // Zebron's own administrators have no access to a school without a role in it.
+    if (!caller.role) throw refuseRole();
+    if (!home) throw new EducoreError("ZEDU-ACC-001", "This application is not switched on for this organization.", "failed-precondition");
+    const organizationOwner = caller.role === "org_owner";
+    if (!action) {
+      if (!organizationOwner) throw refuseRole();
+      return await createSchool(home, caller, data);
+    }
+    const school = home.tenant.collection("schools").doc(id(data.schoolId));
+    const [found, person] = await home.db.getAll(school, school.collection("staff").doc(caller.uid));
+    const roles = organizationOwner ? ["owner" as const] : rolesOf(person);
+    if (!roles.length) throw refuseRole();
+    if (!found.exists) throw gone();
+    return await action({home, caller, school, schoolData: found.data() ?? {}, roles}, data);
+  } catch (error) {
+    if (error instanceof EducoreError) throw new HttpsError(error.code, `${error.message} (${error.id})`, {id: error.id, template: error.template, params: error.params});
+    throw error;
+  }
+}
+
+export const educoreAction = onCall({region: "us-central1", memory: "512MiB", timeoutSeconds: 60}, runEducoreAction);

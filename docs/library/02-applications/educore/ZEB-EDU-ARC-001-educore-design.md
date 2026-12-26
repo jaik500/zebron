@@ -1,0 +1,234 @@
+---
+id: ZEB-EDU-ARC-001
+title: "Zebron EduCore (design)"
+application: Zebron EduCore
+type: Architecture
+version: 0.1
+status: Draft
+owner: Zebron platform team
+approved_by:
+approved_on:
+created: 2026-12-26
+last_reviewed:
+next_review:
+classification: Internal
+language: en
+---
+
+# Zebron EduCore: design
+
+**Staging only, with invented pupils.** This design covers step 1
+("Foundation") of the plan ZEB-EDU-STR-001 and gives the data a shape that the
+later steps (fees, marks, report cards) fit into. Nothing here is on
+zebron.org.
+
+## 1. What step 1 does
+
+- An organization with EduCore holds one or more **schools**.
+- A school has school years with terms, subjects with coefficients, classes
+  and a marking scale. All of it is typed by the school; the code only holds
+  starting values that the school changes.
+- People of the organization get one or more of five **roles in a school**.
+- **Pupils** are added one by one or from a spreadsheet, changed, moved to
+  another class, and marked as left. Pupils have no Zebron account.
+
+Not in step 1: fees, marks, report cards, attendance, parents, working
+without a connection, moving a whole class to the next year, and export or
+deletion of EduCore data by the organization (section 9).
+
+## 2. Roles
+
+### 2.1 Beside Zebron's organization roles
+
+A role in EduCore is **separate** from the person's role in the organization
+(member, staff, manager, administrator, owner), and is given **per school**.
+
+| Rule | Why |
+| --- | --- |
+| The organization's owner is an EduCore owner in every school, without being listed | Somebody must be able to begin, and nobody can lock the owner out |
+| No other organization role gives anything in EduCore. An administrator of the organization who has no EduCore role sees no pupil | The person who looks after accounts does not need children's records |
+| Only active members of the organization can have an EduCore role; an ordinary "member" is enough | A teacher should not get the staff rights of the other applications |
+| Someone may have several roles in a school | In a small school the secretary also takes the money, and the head also teaches |
+| Zebron's platform administrators have no access without a role | As in Assets & Inventory |
+| **Application access** (Administration) does not list EduCore | It works by organization role, which does not decide here |
+
+When somebody leaves the organization, their sign-in stops naming it, so the
+rules refuse them at once or, at the latest, when their sign-in renews (an
+hour). The callable refuses at once. Their line stays under **People**, marked
+"No longer in the organization", until an owner or head removes it: **remove
+it, because it would work again if the person came back.**
+
+### 2.2 What each role may do
+
+| | Owner | Head | Registrar | Bursar | Teacher |
+| --- | --- | --- | --- | --- | --- |
+| Add a school | organization's owner | – | – | – | – |
+| School details, years, terms, subjects, classes, marking scale | ✔ | ✔ | – | – | – |
+| Give the roles owner, head, bursar | ✔ | – | – | – | – |
+| Give the roles registrar, teacher, and link teachers to classes and subjects | ✔ | ✔ | – | – | – |
+| See the pupils | all | all | all | all | their classes |
+| See birth date, sex, and the parent's name and telephone | ✔ | ✔ | ✔ | ✔ | – |
+| Add, change, import, move pupils, mark as left | ✔ | ✔ | ✔ | – | – |
+| Fees (step 2) | ✔ | see | – | ✔ | – |
+| Marks (step 3) | ✔ | ✔ | – | – | their classes and subjects |
+
+## 3. Where the data lives
+
+**The plan's choice holds:** the organization's business data home, under
+`tenants/{organizationId}` in the database `zebron-pos` (or the
+organization's own database), as for Zebron POS and Assets & Inventory.
+Checked on 26 December 2026:
+
+| Question | Finding |
+| --- | --- |
+| Rules size | The rules of that database are 12 KB of text; EduCore adds about 3 KB. The limit is 256 KB. The main database, which is close to its limit, gets no new rule |
+| Reads per request | A rule for a pupil reads two documents (the organization's switch and the person's roles). The limit is 10 |
+| Keeping organizations apart | The path names the organization, and the rules need the organization in the sign-in token |
+| Export and deletion | **The existing code had to change.** The deletion of Assets & Inventory data took every collection of the organization except `stores`, and the deletion of POS data took the whole document. Both would have deleted the pupils. They now leave `schools` alone, and the export of Assets & Inventory leaves it out (integration tests) |
+| Place | Paris (`europe-west9`). Whether children's data of Cameroon may be there is a question for the lawyer |
+
+### 3.1 Everything is under one collection
+
+`tenants/{org}/schools/{school}` holds all of a school, so every record names
+its school by its address, and exporting or deleting a school is one path.
+
+| Document | Fields |
+| --- | --- |
+| `tenants/{org}` | `educore`: switched on (copied by `syncPosTenant`) |
+| `schools/{school}` | `name`, `town`, `language`, `numberPrefix`, `nextNumber`, `currentYearId`, `scale`, `pupilCount`, `memberUids` (who has a role: used to list a person's schools) |
+| `…/years/{year}` | `name`, `startsOn`, `endsOn`, `terms[]`: `id`, `en`, `fr`, `startsOn`, `endsOn` |
+| `…/subjects/{subject}` | `en`, `fr`, `coefficient` (usual value), `active` |
+| `…/classes/{class}` | `yearId`, `name`, `sortName`, `subjects[]`: `subjectId`, `coefficient`; `pupilCount` |
+| `…/staff/{uid}` | `name`, `roles[]`, `teaching[]`: `classId`, `subjectIds[]`; `classIds[]` (from `teaching`, for the rules) |
+| `…/pupils/{pupil}` | `number`, `lastName`, `firstName`, `sortName`, `search[]`, `status` (`active`, `left`), `classId` (empty once left), `yearId`, `enrolments[]`: `yearId`, `classId`, `className`, `from`, `to`; `leftOn`, `leftReason` |
+| `…/pupilDetails/{pupil}` | `birthDate`, `sex`, `guardianName`, `guardianPhone`: apart, because a rule opens or closes a whole document and teachers do not need these |
+| `…/pupilNumbers/{number}` | `pupilId`. Keeps numbers unique; browsers cannot read it |
+
+**Marking scale** (`scale`): `kind` (`numbers` or `letters`), `max`, `pass`,
+and `bands[]` (`from`, `letter`, `en`, `fr`), for example "from 16: Very
+good". The starting values are marks out of 20 with a pass mark of 10.
+
+**Coefficients** are on the class, because the same subject weighs
+differently from one class to another. The subject only holds the usual value.
+
+**Personal data is kept small:** no address, health, discipline, religion or
+photo. The reason for leaving is chosen from a short list, not typed. The audit log of
+the organization names a pupil by school number, never by name.
+
+### 3.2 How the later steps fit
+
+| Step | Will add |
+| --- | --- |
+| Fees | `classes/{class}/fees` or a fee list per year; `payments/{id}` with a number from a counter in a transaction, as for pupil numbers; the balance on `pupilAccounts/{pupil}`, apart from the pupil so that teachers cannot read it |
+| Marks | `marks/{year_term_class_subject}`: one document per class, subject and term, so a teacher writes one document and a class's averages need few reads |
+| Report cards | `reportCards/{id}`: a copy of names, coefficients, scale and marks, so that it never changes |
+
+`enrolments` says which class a pupil was in at any date, so a term's results stay
+with the class of that term after a move.
+
+## 4. How changes are saved
+
+One callable, `educoreAction` (`functions/src/educore/`), with `organizationId`
+and `op`; browsers never write. Each call reads the person's membership, the organization's
+switch and the person's roles.
+
+| `op` | Who |
+| --- | --- |
+| `createSchool` | the organization's owner |
+| `saveSchool`, `saveScale`, `saveYear`, `setYear`, `saveSubject`, `saveClass`, `deleteClass` | owner, head |
+| `people` (who can be given a role), `saveStaff`, `removeStaff` | owner, head (for registrar and teacher only) |
+| `savePupil`, `movePupil`, `leavePupil`, `checkPupils`, `importPupils` | owner, head, registrar |
+
+- Adding a pupil reserves the number, writes the pupil and raises the counts in **one
+  transaction**, so two people never give the same number.
+- `requestId` and `importId` come from the browser: sent twice after a lost
+  connection, nothing is added twice.
+- Import: `checkPupils` reads the whole file and answers with the problems of
+  each line; nothing is saved. `importPupils` then saves 200 lines at a time,
+  each group completely or not at all, and checks again.
+- Moving a pupil who had left brings them back.
+
+## 5. Rules
+
+In `firestore.rules` of the `zebron-pos` repository, under
+`tenants/{org}/schools/{school}`: `write: if false` everywhere, and
+
+| Collection | Read |
+| --- | --- |
+| school, `years`, `subjects` | anyone with a role in the school |
+| `classes` | owner, head, registrar, bursar; a teacher: their classes |
+| `pupils` | owner, head, registrar, bursar; a teacher: pupils whose `classId` is one of theirs |
+| `pupilDetails` | owner, head, registrar, bursar |
+| `staff` | owner, head; everyone their own |
+| `pupilNumbers` | nobody |
+
+A teacher who loses a class loses its pupils at once: the rule reads the
+roles as they are now, not as they were at sign-in.
+
+## 6. Screens
+
+`/partner/org/{org}/educore`. The look is the preview's: a dark band with the
+school's initial, name and year, and tabs with a red line under the open one.
+
+| Page | Address | Who |
+| --- | --- | --- |
+| Set up a school | shown when there is none | the organization's owner |
+| Pupils: class, search, left | `` | all roles; a teacher chooses among their classes |
+| Pupil: details, class history, change, move, left | `pupil/{id}` | as above |
+| Import | `import` | owner, head, registrar |
+| Classes | `classes`, `classes/{id}` | all roles |
+| Settings: school, years and terms, subjects, marking scale, people | `settings` | owner, head |
+
+French and English, from 375 px wide.
+
+## 7. The application in Zebron
+
+- Registry entry `educore`, category learning. **It exists only on
+  staging:** the web registry has it enabled when the build is not production, and the
+  provisioning policy is enabled only in the project `zebron-staging`. On zebron.org it is in
+  no list and cannot be requested or switched on, even when this code is
+  released with something else. Removing those two conditions is the release switch.
+- It has no price and is not in the list of applications that can have one.
+- The displayed name is in `src/app/core/config/educore-name.ts` and
+  `functions/src/educore/educore-name.ts` (a test keeps them the same). Error
+  messages do not use the name. Documents and help articles do.
+
+## 8. Limits
+
+| What | Limit |
+| --- | --- |
+| Schools per organization | 10 |
+| People with a role in a school | 200 |
+| Classes in a school year | 100 |
+| Subjects in a school; in one class | 80; 30 |
+| Classes linked to one teacher | 40 |
+| Pupils in one class | 200 |
+| Lines in one import file | 1,000 |
+
+Cost of the usual actions: opening EduCore 4 to 6 reads, a class list one read per
+pupil, adding a pupil 7 reads and 5 writes. Lists are read when opened,
+never listened to.
+
+## 9. Not done, and known limits
+
+1. **Export and deletion of EduCore data** by the organization come with step
+   5. Until then Zebron would have to do it by hand. It must exist before a real pupil.
+2. A pupil's record cannot be deleted from the screen, only marked as left.
+3. Changing the marking scale or a coefficient in the middle of a term will
+   change that term's averages until the term is closed (step 3).
+4. EduCore pages do not follow the dark mode yet.
+5. No connection, no EduCore: the visits decide whether marks must work offline.
+
+## 10. Tests
+
+| Test | Proves |
+| --- | --- |
+| `tests/rules/educore.rules.test.ts` (zebron-pos repository) | A teacher reads only their classes and pupils, and no contact details; another organization reads nothing; nobody writes |
+| `tests/integration/educore-action.test.ts` | Who may do what; numbers stay unique; import adds nothing twice; deletion of the other applications leaves the school |
+| `tests/unit/educore.test.ts` | Checks of each form and file; French for every message; the name in one place; not on production |
+
+## Revision history
+
+| Version | Date | Author | Change |
+| --- | --- | --- | --- |
+| 0.1 | 2026-12-26 | Zebron platform team (written with Claude) | First version, for step 1 |

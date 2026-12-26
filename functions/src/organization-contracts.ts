@@ -21,6 +21,7 @@ import {
   isRequestableApplication,
 } from "./application-provisioning-policy";
 import { provisionOrganizationApplications } from "./application-provisioning";
+import { EDUCORE_NAME } from "./educore/educore-name";
 import {
   ContractTerms,
   DEFAULT_CONTRACT_TERMS,
@@ -1408,6 +1409,7 @@ function applicationName(applicationId: string): string {
     "appointments": "Appointments",
     "pos": "Zebron POS",
     "assets-inventory": "Zebron Assets & Inventory",
+    "educore": EDUCORE_NAME,
     "cyber-range": "Cyber Range",
     "resources": "Resources",
     "jobs-training": "Jobs & Training",

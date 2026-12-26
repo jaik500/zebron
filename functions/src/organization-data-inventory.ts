@@ -6,8 +6,8 @@
  * (organization-data-deletion.ts).
  *
  * It lives under tenants/{organizationId} in the organization's data home,
- * the same place as Zebron POS. Everything there except `stores` belongs to
- * Assets & Inventory, so a new collection is exported and deleted without a
+ * the same place as Zebron POS. Everything there except `stores`, and the
+ * `schools` of Zebron EduCore, belongs to Assets & Inventory, so a new collection is exported and deleted without a
  * change here; only collections inside documents are named
  * (INVENTORY_NESTED, checked by tests/unit/organization-data-inventory.test.ts).
  * `stores` holds the locations with their products and stock history, which
@@ -15,7 +15,7 @@
  */
 import {CollectionReference, DocumentReference, FieldValue, Firestore, getFirestore} from "firebase-admin/firestore";
 import {getStorage} from "firebase-admin/storage";
-import {DataApplicationId, INVENTORY_NESTED, PHOTOS_MAX_BYTES, SHARED_WITH_INVENTORY, TILL_COLLECTIONS, isInventoryCollection} from "./organization-data-deletion-policy";
+import {DataApplicationId, INVENTORY_NESTED, PHOTOS_MAX_BYTES, SCHOOLS_COLLECTION, SHARED_WITH_INVENTORY, TILL_COLLECTIONS, isInventoryCollection} from "./organization-data-deletion-policy";
 import {ExportedDocument} from "./organization-data-export-files";
 
 const AT_ONCE = 50;
@@ -39,6 +39,11 @@ export async function hasInventoryData(tenant: DocumentReference): Promise<boole
   return (await tenant.collection("settings").doc("inventory").get()).exists;
 }
 
+/** Zebron EduCore has a school here. */
+export async function hasSchools(tenant: DocumentReference): Promise<boolean> {
+  return !(await tenant.collection(SCHOOLS_COLLECTION).limit(1).get()).empty;
+}
+
 /** The till has records of its own at this location: sales, tills, day closes. */
 async function hasTillRecords(store: DocumentReference): Promise<boolean> {
   const found = await Promise.all(TILL_COLLECTIONS.map((name) => store.collection(name).limit(1).get()));
@@ -57,6 +62,7 @@ export async function readInventory(database: Firestore, organizationId: string)
     return docs.map((document) => document.ref);
   };
   for (const collection of await tenant.listCollections()) {
+    if (collection.id === SCHOOLS_COLLECTION) continue;
     const inside = collection.id === "stores" ? SHARED_WITH_INVENTORY : INVENTORY_NESTED[collection.id] ?? [];
     const documents = await read(collection);
     if (inside.length) await eachOf(documents, AT_ONCE, (document) => Promise.all(inside.map((name) => read(document.collection(name)))));
@@ -121,28 +127,32 @@ async function unlinkTickets(tenant: DocumentReference, organizationId: string):
  * @param {Firestore} database The organization's data home.
  * @param {string} organizationId The organization.
  * @param {boolean} tillInUse Zebron POS is part of the organization's applications.
- * @return {Promise<object>} How many documents were deleted, and whether nothing is left.
+ * @return {Promise<object>} How many documents were deleted, whether nothing
+ * of the two applications is left, and whether schools are (then the
+ * organization's document stays).
  */
-export async function deleteInventory(database: Firestore, organizationId: string, tillInUse: boolean): Promise<{deleted: number; everything: boolean}> {
+export async function deleteInventory(database: Firestore, organizationId: string, tillInUse: boolean): Promise<{deleted: number; everything: boolean; schools: boolean}> {
   const tenant = database.doc(`tenants/${organizationId}`);
   let deleted = 0;
   const writer = database.bulkWriter();
   writer.onWriteResult(() => {
     deleted++;
   });
+  const schools = await hasSchools(tenant);
   await unlinkTickets(tenant, organizationId);
   await getStorage().bucket().deleteFiles({prefix: photoFolder(organizationId)});
 
   const stores = (await tenant.collection("stores").get()).docs;
   const withRecords = await Promise.all(stores.map((store) => hasTillRecords(store.ref)));
   const everything = !tillInUse && !withRecords.includes(true);
-  if (everything) {
+  if (everything && !schools) {
     await database.recursiveDelete(tenant, writer);
     await writer.close();
-    return {deleted, everything};
+    return {deleted, everything, schools};
   }
 
-  for (const [index, store] of stores.entries()) {
+  if (everything) await database.recursiveDelete(tenant.collection("stores"), writer);
+  else for (const [index, store] of stores.entries()) {
     // Offices, warehouses, sites and vehicles: the till never sees them.
     if ((store.get("kind") ?? "store") !== "store" && !withRecords[index]) {
       await database.recursiveDelete(store.ref, writer);
@@ -158,7 +168,7 @@ export async function deleteInventory(database: Firestore, organizationId: strin
     await writer.flush();
   }
   await writer.close();
-  return {deleted, everything};
+  return {deleted, everything, schools};
 }
 
 /** A store of the till without what Assets & Inventory added to it and to its products. */

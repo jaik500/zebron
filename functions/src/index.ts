@@ -2836,6 +2836,7 @@ export { jobApplicationAction } from "./job-application-review";
 export { employeeAction } from "./employees";
 export { employeeRetentionCleanup } from "./employees-retention";
 export { inventoryAction } from "./inventory/inventory-action";
+export { educoreAction } from "./educore/educore-action";
 export { refreshInventorySummaries } from "./inventory/inventory-daily";
 export { reportFoundItem } from "./inventory/found-item";
 export { notifyGoogleOfJobChange } from "./job-indexing";
@@ -2913,6 +2914,7 @@ export { getUsageOverview, measureStorageUsage, saveUsageSettings } from "./usag
 export { updateApplicationAccess } from "./application-access";
 
 export {
+  syncEducoreTenantOnEntitlementWrite,
   syncInventoryTenantOnEntitlementWrite,
   syncPosTenantOnEntitlementWrite,
   syncPosTenantOnOrganizationWrite,

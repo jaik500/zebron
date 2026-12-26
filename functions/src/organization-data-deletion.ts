@@ -24,7 +24,8 @@
  * locations), items, equipment, products and stock history stay. The other
  * way round, deleting the Assets & Inventory data keeps the stores, products
  * and stock history the till works with (organization-data-inventory.ts).
- * Whichever is deleted last takes the rest.
+ * Whichever is deleted last takes the rest, except the schools of Zebron
+ * EduCore (tenants/{organizationId}/schools), which neither ever touches.
  *
  * Not covered here: the platform backups (they expire on their own) and
  * the other applications' data (later).
@@ -39,7 +40,7 @@ import {applicationDatabaseFor} from "./organization-data-home";
 import {
   DATA_APPLICATIONS, DataApplicationId, confirmsOrganizationName, deleteAfterFrom, deletionDue, isDataApplication, posCollectionsToDelete,
 } from "./organization-data-deletion-policy";
-import {deleteInventory, hasInventoryData, productPictureFolder} from "./organization-data-inventory";
+import {deleteInventory, hasInventoryData, hasSchools, productPictureFolder} from "./organization-data-inventory";
 import {POS_DATABASE_ID, syncPosTenant} from "./pos-tenants";
 
 const REGION = "us-central1";
@@ -190,10 +191,10 @@ async function deleteApplicationData(organizationId: string, application: DataAp
   const platform = getFirestore();
   const organization = (await platform.doc(`organizations/${organizationId}`).get()).data();
   const dataHome = applicationDatabaseFor("pos", organization);
-  const {deleted, everything} = application === "pos" ?
+  const {deleted, everything, schools} = application === "pos" ?
     await deletePos(getFirestore(dataHome), organizationId) :
     await deleteInventory(getFirestore(dataHome), organizationId, await posInUse(organizationId));
-  if (everything && dataHome !== POS_DATABASE_ID) {
+  if (everything && !schools && dataHome !== POS_DATABASE_ID) {
     // The directory document in the shared database (it holds no records).
     await getFirestore(POS_DATABASE_ID).doc(`tenants/${organizationId}`).delete();
   }
@@ -216,23 +217,23 @@ async function posInUse(organizationId: string): Promise<boolean> {
 }
 
 /** The till's data. While there is data of Assets & Inventory, what both share stays. */
-async function deletePos(database: Firestore, organizationId: string): Promise<{deleted: number; everything: boolean}> {
+async function deletePos(database: Firestore, organizationId: string): Promise<{deleted: number; everything: boolean; schools: boolean}> {
   let deleted = 0;
   const writer = database.bulkWriter();
   writer.onWriteResult(() => {
     deleted++;
   });
   const tenant = database.doc(`tenants/${organizationId}`);
-  const everything = !await hasInventoryData(tenant);
+  const [everything, schools] = [!await hasInventoryData(tenant), await hasSchools(tenant)];
   if (everything) {
-    await database.recursiveDelete(tenant, writer);
+    await database.recursiveDelete(schools ? tenant.collection("stores") : tenant, writer);
   } else {
     for (const store of (await tenant.collection("stores").get()).docs) {
       for (const name of posCollectionsToDelete()) await database.recursiveDelete(store.ref.collection(name), writer);
     }
   }
   await writer.close();
-  return {deleted, everything};
+  return {deleted, everything, schools};
 }
 
 const millis = (value: unknown): number | undefined => (value instanceof Timestamp ? value.toMillis() : undefined);
