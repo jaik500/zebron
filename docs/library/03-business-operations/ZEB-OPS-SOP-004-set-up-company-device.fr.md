@@ -79,6 +79,7 @@ sur le téléphone, la tablette ou l'ordinateur personnel d'un employé.
 | ☐ 4 | Vérifiez que le stockage est chiffré, et installez les mises à jour. | Les réglages de sécurité l'indiquent |
 | ☐ 5 | N'autorisez que les applications utiles au travail. Pour une tablette à un seul usage (caisse, accueil), utilisez le **mode kiosque** : elle n'ouvre que cette application. | Les autres applications ne s'ouvrent pas |
 | ☐ 6 | Envoyez un **verrouillage** depuis l'outil, pour essayer. | La tablette se verrouille |
+| ☐ 7 | Activez la **position** pour cette tablette de l'entreprise, à utiliser **seulement si elle est perdue ou volée**. Ne la cachez jamais : la personne est informée et signe (voir « Remise »). | L'outil peut montrer où est la tablette |
 
 ### iPad
 
@@ -91,7 +92,7 @@ sont ouvertes.
 
 | ☐ | Étape | Comment savoir que c'est fait |
 | --- | --- | --- |
-| ☐ 1 | Expliquez ce que Zebron peut voir et faire : le modèle, les applications, l'état de sécurité, verrouiller, effacer et, pour les tablettes, la position si elle est activée. Expliquez aussi à quoi sert l'appareil. | La personne a lu et signé les règles sur les appareils |
+| ☐ 1 | Expliquez ce que Zebron peut voir et faire : le modèle, les applications, l'état de sécurité, verrouiller, effacer et, pour les tablettes, la position, consultée seulement si la tablette est perdue ou volée. Expliquez aussi à quoi sert l'appareil. | La personne a lu et signé les règles sur les appareils |
 | ☐ 2 | Dans Zebron, ouvrez l'élément, appuyez sur **Assigner**, choisissez la personne, ajoutez une photo de son état et appuyez sur **Assigner**. | L'élément indique qui l'a |
 | ☐ 3 | La personne ouvre **Mes équipements** et appuie sur **Confirmer la réception**. | **Réception pas encore confirmée** a disparu |
 
@@ -112,7 +113,8 @@ jours, sans chiffrement ou sans mises à jour : appelez la personne.
 | Plus de 25 appareils | Gardez dans l'outil les tablettes et les ordinateurs avec des données sensibles, et étudiez une formule payante |
 | Windows Famille | Achetez le passage à Windows Pro avant de le remettre |
 | Internet faible | La protection reste sur l'appareil. Un verrouillage ou un effacement n'arrive que lorsqu'il se connecte |
-| Perdu ou volé | Tout de suite : envoyez le verrouillage ou l'effacement, fermez les accès de la personne (ZEB-OPS-SOP-005, étapes 1 à 4), déclarez l'élément perdu dans ses trois points, et suivez ZEB-OPS-SOP-002 si des données de clients s'y trouvaient |
+| Perdu ou volé | Dans cet ordre : (1) fermez les accès de la personne (ZEB-OPS-SOP-005, étapes 1 à 4), car l'essentiel du travail est en ligne et un appareil connecté l'ouvre ; (2) envoyez un **verrouillage** ; (3) pour une tablette, regardez sa position, et donnez-la à la police plutôt que d'y aller vous-même ; (4) déclarez l'élément perdu dans ses trois points ; (5) **effacez** en dernier recours, quand il ne reviendra pas : ensuite, il ne sera peut-être plus possible de le localiser. Suivez ZEB-OPS-SOP-002 si des données de clients s'y trouvaient |
+| Quelqu'un demande où se trouve un employé | Ne regardez pas. La position sert pour une tablette perdue ou volée, jamais pour suivre une personne |
 
 ## 8. Qui prévenir
 

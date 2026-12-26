@@ -76,6 +76,7 @@ phone, tablet or computer.
 | ☐ 4 | Check that the storage is encrypted, and install the updates. | The security settings say so |
 | ☐ 5 | Allow only the apps the work needs. For a tablet with one use (a till, a reception desk), use **kiosk mode**: it opens only that app. | Other apps cannot be opened |
 | ☐ 6 | Send a **lock** from the tool, to test. | The tablet locks |
+| ☐ 7 | Switch on **location** for this company tablet, for use **only when it is lost or stolen**. Never hide it: the person is told and signs for it (see "Hand it over"). | The tool can show where the tablet is |
 
 ### iPad
 
@@ -87,7 +88,7 @@ its countries, but check which functions are open there first.
 
 | ☐ | Step | How you know it is done |
 | --- | --- | --- |
-| ☐ 1 | Explain what Zebron can see and do: the model, the apps, the security state, lock, erase, and, for tablets, the location if it is switched on. Also explain what the device is for. | The person has read the device rules and signed them |
+| ☐ 1 | Explain what Zebron can see and do: the model, the apps, the security state, lock, erase, and, for tablets, the location, looked at only when the tablet is lost or stolen. Also explain what the device is for. | The person has read the device rules and signed them |
 | ☐ 2 | In Zebron, open the item, press **Assign**, choose the person, add a photo of its condition, and press **Assign**. | The item shows who has it |
 | ☐ 3 | The person opens **My equipment** and presses **Confirm receipt**. | **Receipt not confirmed yet** is gone |
 
@@ -107,7 +108,8 @@ without encryption or without updates: call the person.
 | More than 25 devices | Keep the tablets and the laptops with sensitive data in the tool, and look at a paid plan |
 | Windows Home | Buy the upgrade to Windows Pro before handing it over |
 | Poor internet | The protection stays on the device. A lock or an erase arrives only when it connects |
-| Lost or stolen | At once: send lock or erase, close the person's sign-ins (ZEB-OPS-SOP-005, steps 1 to 4), press **Mark lost** on the item, and follow ZEB-OPS-SOP-002 if customers' data was on it |
+| Lost or stolen | In this order: (1) close the person's sign-ins (ZEB-OPS-SOP-005, steps 1 to 4), because most of the work is in the cloud and a signed-in device opens it; (2) send a **lock**; (3) for a tablet, look at its location, and give it to the police rather than going there yourself; (4) press **Mark lost** on the item; (5) **erase** only as a last resort, when it will not come back: after that it may no longer be possible to locate it. Follow ZEB-OPS-SOP-002 if customers' data was on it |
+| Someone asks where an employee is | Do not look. Location is for a lost or stolen tablet, never for following a person |
 
 ## 8. Escalation
 
