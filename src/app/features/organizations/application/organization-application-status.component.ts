@@ -307,9 +307,8 @@ import { pricedApplicationName } from '../../../core/pricing/pricing-core';
             </div>
 
             @if (wantedPackage(); as wanted) {
-              <p class="mt-4 text-sm text-slate-900">
-                <span class="text-slate-500">{{ 'Package wanted' | t }}:</span> <strong>{{ wanted }}</strong>
-              </p>
+              <p class="mt-4 text-xs font-medium uppercase tracking-wide text-slate-500">{{ 'Package wanted' | t }}</p>
+              <p class="mt-1 break-words text-sm font-semibold text-slate-900">{{ wanted }}</p>
             }
             @if (wantedApplications().length) {
               <div class="mt-3 flex flex-wrap gap-2">

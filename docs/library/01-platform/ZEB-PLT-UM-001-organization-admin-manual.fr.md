@@ -97,6 +97,8 @@ l’approbation ne les active pas : une fois les détails convenus, le propriét
 demande chaque application dans **Contrat et facturation** (§8). Si vous changez
 de pays, un choix que ce pays ne propose pas est retiré.
 
+![La partie Formule du formulaire, avec la formule Boutique choisie](/images/guide/organizations/apply-package.fr.png)
+
 **La suivre**
 
 Ouvrez **Voir le statut de la demande**. Elle passe par **Envoyé → En cours

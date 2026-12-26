@@ -67,5 +67,7 @@ describe('a saved wish', () => {
     const form = readFileSync('src/app/features/organizations/application/organization-application-form.component.ts', 'utf8');
     expect(form).toMatch(/requestedApplications:\s+Array\.from\(this\.selectedApplications\(\)\)/);
     expect(form).not.toMatch(/id: '(pos|assets-inventory)'/);
+    // A failed check on saving must keep the form and what was typed.
+    expect(form).not.toMatch(/@if \(!errorMessage\(\)\)/);
   });
 });

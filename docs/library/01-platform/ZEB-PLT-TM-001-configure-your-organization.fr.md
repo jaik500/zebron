@@ -94,6 +94,9 @@ Si vous n’êtes pas le propriétaire, demandez-lui d’abord.
 - Une formule, **Zebron POS** et **Équipements et inventaire** sont un souhait : Zebron
   vous contacte pour convenir des détails, et vous demandez leurs applications après
   l’approbation (partie 4).
+
+![La partie Formule du formulaire, avec la formule Boutique choisie](/images/guide/organizations/apply-package.fr.png)
+
 - Le pays fixe votre devise, votre fuseau horaire et votre langue par défaut.
   Choisissez-le avec soin.
 - Les autres applications, comme **Rendez-vous**, se demandent plus tard (partie 4).

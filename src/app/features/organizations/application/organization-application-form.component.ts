@@ -94,8 +94,8 @@ import { PricingService } from '../../pricing/pricing.service';
 
         @if (!loadingExistingRequest()) {
 
-          <!-- Error -->
-          @if (errorMessage()) {
+          <!-- The application can't be opened. Errors on saving show in the form, which stays. -->
+          @if (blocked()) {
             <div class="mb-6 rounded-xl border border-red-200 bg-red-50 p-5">
               <h2 class="font-semibold text-red-900">
                 {{ 'Unable to continue' | t }}
@@ -116,7 +116,7 @@ import { PricingService } from '../../pricing/pricing.service';
             </div>
           }
 
-          @if (!errorMessage()) {
+          @if (!blocked()) {
             <form
               [formGroup]="form"
               (ngSubmit)="save('draft')"
@@ -652,6 +652,9 @@ export class OrganizationApplicationFormComponent
 
   readonly errorMessage = signal<string | null>(null);
 
+  /** The application could not be opened, so there is no form to show. */
+  readonly blocked = signal(false);
+
   readonly selectedApplications = signal<Set<string>>(
     new Set<string>(),
   );
@@ -904,6 +907,7 @@ export class OrganizationApplicationFormComponent
       );
 
     } finally {
+      this.blocked.set(this.errorMessage() !== null);
       this.loadingExistingRequest.set(false);
     }
   }
