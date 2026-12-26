@@ -9,7 +9,7 @@ import {FieldValue} from "firebase-admin/firestore";
 import * as logger from "firebase-functions/logger";
 import {organizationManagerUids} from "../push-notifications";
 import {Data} from "./inventory-core";
-import {inventoryHome, keyOf} from "./inventory-store";
+import {dataHome, inventoryHome, keyOf} from "./inventory-store";
 import {notifyPeople, organizationLanguage} from "./inventory-notify";
 
 /**
@@ -73,8 +73,8 @@ export async function linkEquipmentAccount(organizationId: string, employeeId: s
 
 /** The employee record is deleted (5 years after the end): the name and account leave the inventory too (13.2). */
 export async function forgetEmployee(organizationId: string, employeeId: string): Promise<void> {
-  const home = await inventoryHome(organizationId);
-  if (!home) return;
+  // Also while the application is off (suspended, or its deletion pending): it may come back.
+  const {home} = await dataHome(organizationId);
   const key = keyOf.person(employeeId);
   const former = "Former employee";
   const [assets, links, log, owned] = await Promise.all([

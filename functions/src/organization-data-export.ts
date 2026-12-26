@@ -15,9 +15,15 @@
  * in the organization's audit log. Files are deleted after
  * EXPORT_DAYS by deleteExpiredOrganizationExports.
  *
- * Applications: "pos" (Zebron POS: tenants/{organizationId} and everything
- * under it, in the organization's data home). Read in memory: fine for a
- * shop's data; a very large organization would need a streamed export.
+ * Applications, both in the organization's data home:
+ *   "pos": Zebron POS, tenants/{organizationId} and its stores with
+ *     everything in them;
+ *   "assets-inventory": Zebron Assets & Inventory
+ *     (organization-data-inventory.ts), with its photos. Not for a Zebron
+ *     administrator without a role in the organization, nor for an
+ *     administrator the organization keeps out of the application.
+ * Read in memory: fine for a shop's data; a very large organization would
+ * need a streamed export.
  */
 import {FieldValue, Firestore, Timestamp, getFirestore} from "firebase-admin/firestore";
 import {getStorage} from "firebase-admin/storage";
@@ -27,7 +33,10 @@ import {onSchedule} from "firebase-functions/v2/scheduler";
 import {strToU8, zipSync} from "fflate";
 import {applicationDatabaseFor} from "./organization-data-home";
 import {ExportedDocument, exportFiles} from "./organization-data-export-files";
-import {loadOrganizationCaller, recordOrganizationEvent} from "./organization-caller";
+import {ORGANIZATION_ROLE_RANK, loadOrganizationCaller, recordOrganizationEvent} from "./organization-caller";
+import {accessOf, effectiveRank} from "./application-access-core";
+import {DATA_APPLICATIONS, isDataApplication} from "./organization-data-deletion-policy";
+import {ExportedPhotos, readInventory, readInventoryPhotos} from "./organization-data-inventory";
 
 const REGION = "us-central1";
 const EXPORT_DAYS = 7;
@@ -54,15 +63,13 @@ async function readCollection(
   }
 }
 
-/** The organization's POS data: tenants/{id} and everything under it. */
+/** The organization's POS data: tenants/{id} and its stores. Its other collections are Assets & Inventory's. */
 async function readPos(database: Firestore, organizationId: string): Promise<ExportedDocument[]> {
   const tenant = database.doc(`tenants/${organizationId}`);
   const documents: ExportedDocument[] = [];
   const snapshot = await tenant.get();
   if (snapshot.exists) documents.push({path: tenant.path, data: snapshot.data() ?? {}});
-  for (const collection of await tenant.listCollections()) {
-    await readCollection(collection, documents);
-  }
+  await readCollection(tenant.collection("stores"), documents);
   return documents;
 }
 
@@ -75,9 +82,10 @@ export const exportOrganizationData = onCall(
     if (!/^[A-Za-z0-9_-]{1,128}$/.test(organizationId)) {
       throw new HttpsError("invalid-argument", "organizationId is required.");
     }
-    if (application !== "pos") {
-      throw new HttpsError("invalid-argument", "Only Zebron POS data can be exported for now.");
+    if (!isDataApplication(application)) {
+      throw new HttpsError("invalid-argument", "Only Zebron POS and Assets & Inventory data can be exported for now.");
     }
+    const applicationName = DATA_APPLICATIONS[application].name;
 
     const caller = await loadOrganizationCaller(request, organizationId, ADMIN_RANK, "Only the organization's owners and administrators can export its data.");
     const platform = getFirestore();
@@ -85,6 +93,12 @@ export const exportOrganizationData = onCall(
     const organizationSnapshot = await organizationRef.get();
     if (!organizationSnapshot.exists) throw new HttpsError("not-found", "Organization not found.");
     const organization = organizationSnapshot.data() ?? {};
+    if (application === "assets-inventory") {
+      const levels = accessOf(application, (await organizationRef.collection("applications").doc(application).get()).get("access"));
+      if (effectiveRank(ORGANIZATION_ROLE_RANK[caller.role] ?? 0, levels) < ADMIN_RANK) {
+        throw new HttpsError("permission-denied", "Your organization does not give your role access to all of Assets & Inventory. Ask an owner to export it.");
+      }
+    }
 
     const exports = organizationRef.collection("dataExports");
     const recent = await exports.where("status", "==", "running").get();
@@ -103,7 +117,12 @@ export const exportOrganizationData = onCall(
     await exportRef.set({application, databaseId, status: "running", requestedBy, createdAt: FieldValue.serverTimestamp(), expireAt});
 
     try {
-      const documents = await readPos(getFirestore(databaseId), organizationId);
+      const inventory = application === "assets-inventory";
+      const [documents, photos] = await Promise.all([
+        (inventory ? readInventory : readPos)(getFirestore(databaseId), organizationId),
+        inventory ? readInventoryPhotos(organizationId, `${application}/photos`) : {files: {}, leftOut: []} as ExportedPhotos,
+      ]);
+      const photoCount = Object.keys(photos.files).length;
       const organizationName = typeof organization.name === "string" ? organization.name : organizationId;
       const files = exportFiles(documents, {
         application,
@@ -111,8 +130,14 @@ export const exportOrganizationData = onCall(
         organizationName,
         databaseId,
         createdAt: now.toISOString(),
+        photos: photoCount,
+        photosLeftOut: photos.leftOut,
       });
-      const zip = zipSync(Object.fromEntries(Object.entries(files).map(([name, text]) => [name, strToU8(text)])), {level: 6});
+      // Photos are compressed already: stored as they are.
+      const zip = zipSync({
+        ...Object.fromEntries(Object.entries(files).map(([name, text]) => [name, strToU8(text)])),
+        ...Object.fromEntries(Object.entries(photos.files).map(([name, bytes]) => [name, [bytes, {level: 0}] as [Uint8Array, {level: 0}]])),
+      }, {level: 6});
       const day = now.toISOString().slice(0, 10);
       const fileName = `zebron-${application}-export-${day}.zip`;
       const path = `organizations/${organizationId}/exports/${exportRef.id}/${fileName}`;
@@ -127,7 +152,7 @@ export const exportOrganizationData = onCall(
         const kind = document.path.split("/").slice(-2)[0];
         counts[kind] = (counts[kind] ?? 0) + 1;
       }
-      await exportRef.set({status: "ready", path, fileName, size: zip.length, counts, documents: documents.length, readyAt: FieldValue.serverTimestamp()}, {merge: true});
+      await exportRef.set({status: "ready", path, fileName, size: zip.length, counts, documents: documents.length, photos: photoCount, photosLeftOut: photos.leftOut.length, readyAt: FieldValue.serverTimestamp()}, {merge: true});
 
       await recordOrganizationEvent(organizationId, caller, {
         id: `export_${exportRef.id}`,
@@ -136,11 +161,11 @@ export const exportOrganizationData = onCall(
         entityId: exportRef.id,
         entityPath: exportRef.path,
         entityLabel: fileName,
-        summary: `Zebron POS data exported (${documents.length} records)`,
+        summary: `${applicationName} data exported (${documents.length} records)`,
         severity: "notice",
       });
 
-      return {exportId: exportRef.id, path, fileName, size: zip.length, documents: documents.length, counts, expiresAt: expireAt.toDate().toISOString()};
+      return {exportId: exportRef.id, path, fileName, size: zip.length, documents: documents.length, counts, photos: photoCount, photosLeftOut: photos.leftOut.length, expiresAt: expireAt.toDate().toISOString()};
     } catch (error) {
       logger.error("Organization export failed", {organizationId, exportId: exportRef.id, error});
       await exportRef.set({status: "failed", failedAt: FieldValue.serverTimestamp()}, {merge: true});
