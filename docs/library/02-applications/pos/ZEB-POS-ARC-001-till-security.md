@@ -1,9 +1,9 @@
 ---
 id: ZEB-POS-ARC-001
-title: "Securing the tills: one approved device per till (plan)"
+title: "Securing the tills: approved devices and people (plan)"
 application: Zebron POS
 type: Architecture
-version: 0.2
+version: 0.3
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -15,15 +15,15 @@ classification: Internal
 language: en
 ---
 
-# Securing the tills: one approved device per till (plan)
+# Securing the tills: approved devices and people (plan)
 
 **Status:** the owner accepted the six decisions in §8 on 25 December 2026. Phase 1 is built after the release of product pictures and names, and before the pilot shops. Nothing in it is built, except what §2 says works today.
 
 ## 1. The goal
 
-A till runs on one device that a manager has approved, every sale can be traced to a person and a device, and a shop never loses a sale because of a security check.
+A till runs on one device that a manager has approved, only people chosen for it can sell, every sale can be traced to a person and a device, and a shop never loses a sale because of a security check.
 
-**It succeeds when:** a cashier cannot open till `C1` on their own phone; no two sales have the same receipt number; and a manager can replace a broken till in under five minutes.
+**It succeeds when:** a cashier cannot open till `C1` on their own phone; a customer service agent with the Staff role cannot sell; no two sales have the same receipt number; and a manager can replace a broken till in under five minutes.
 
 ## 2. What works today
 
@@ -33,6 +33,7 @@ Read in the code of the live till on 25 December 2026, not tested on two devices
 | --- | --- |
 | Who may sell | Staff and above of the organization, each with their own account. Enforced by the database rules |
 | What a till is | A name (`C1`) saved in the browser of the device. **A new device starts as `C1`** |
+| Choosing which staff may sell | Not possible. **Application access** works by role, so every person with the Staff role can sell |
 | Who may change the name | Managers only, on the screen. The server does not check it |
 | Which devices may sell | Any device where a staff account signs in |
 | Receipt number | Counted on the device, so that it works offline. **Two devices with the same name can give the same number** |
@@ -44,6 +45,7 @@ Read in the code of the live till on 25 December 2026, not tested on two devices
 
 | Question | Choice | Why |
 | --- | --- | --- |
+| How is a person allowed to sell? | A **Can use the till** switch for each person with the Staff role. Managers and above always can | A new "Cashier" role would not work for someone who has two jobs, because a person has one role in an organization |
 | How is a till tied to a device? | A manager approves the device once, with internet | A block at sign-in cannot work offline; an approval made beforehand can |
 | What does another device see? | "This till is on another device", with what to do. It cannot sell | The cashier knows whom to ask |
 | What about sales a replaced device made offline? | Accepted, and marked for review | Real money was taken; refusing the sale would hide it |
@@ -55,7 +57,7 @@ Read in the code of the live till on 25 December 2026, not tested on two devices
 
 Each phase is tested on staging, documented with pictures in English and French, and released before the next begins.
 
-### Phase 1: one approved device per till (before the pilot shops)
+### Phase 1: approved devices and people (before the pilot shops)
 
 **People get**
 
@@ -66,8 +68,17 @@ Each phase is tested on staging, documented with pictures in English and French,
 - **Sales to review**: sales that a replaced or blocked device sent afterwards, with **Accept** and a note.
 - Two windows of the till on one device: only one can sell.
 
+**For people who sell**
+
+- **Can use the till**, for each person with the Staff role, in **Administration → Staff & Access Management** and in the form that invites them. It shows only where Zebron POS is on.
+- It is off for new staff. **Staff who can sell on the day of the release keep it**, so that nobody is locked out.
+- Without it, a person who signs in at the till reads whom to ask, and the Zebron POS card is hidden.
+- Every change is in the audit log: who, for whom, and when.
+
 **Done when**
 
+- Staff without the switch cannot sell, on screen and in the rules tests; managers can.
+- Sales made offline before the switch was turned off still arrive, marked for review.
 - A second device cannot sell on `C1`, on screen and in the rules tests.
 - A device that was replaced while offline sends its sales; each arrives once, marked for review, and stock is lowered once.
 - Two devices never give the same receipt number, also after a replacement.
@@ -96,6 +107,7 @@ Each phase is tested on staging, documented with pictures in English and French,
 
 - **Device id:** a long random id made on the device, saved in the browser with persistent storage requested.
 - **Records:** `stores/{store}/tillDevices/{deviceId}`: till, device name, series, state (`active`, `replaced`, `blocked`), approved by and at, last seen. Read by managers only; a till reads its own. The current device of each till is kept with `registers/{till}`, in a part browsers cannot write.
+- **People:** the list of staff who may sell is copied by Zebron's functions to the organization's record in the POS database, next to its role limits, and is never written by a browser. It is kept by user id, not in the sign-in token, so that a change applies at once and the token stays small. The role limits of **Application access** still apply on top.
 - **Changes** go through one Cloud Function: approve, move, block, accept a sale. It checks the role on the server, works in a transaction, and writes the history.
 - **Sales** carry `deviceId`. The rules accept a sale from an active device; accept one from a replaced or blocked device only with `review: true`; and refuse every other device.
 - **A queued sale refused because the till was moved** is sent again with `review: true`. Today's journal already keeps refused sales and never sends one twice.
@@ -116,6 +128,7 @@ New shops start with the check on. An old version of the till does not send `dev
 
 | Risk | What we do |
 | --- | --- |
+| A new cashier cannot sell, because nobody turned the switch on | It is in the invitation form, and the till's message says exactly what to turn on |
 | The manager is away and the till breaks | Any manager, administrator or owner can approve, and each shop is advised to have two |
 | Browser data is cleared, and the device is unknown again | Ask the browser to keep the data; approve again in a minute; the new series avoids double numbers |
 | A stolen device stays offline | It can still record sales on itself until it reconnects. Nothing online can prevent it: advise a screen lock on the device |
@@ -135,6 +148,8 @@ New shops start with the check on. An old version of the till does not send `dev
 | 5 | Warn when a till has been offline for how long? | 3 days, without stopping it |
 | 6 | Lock the screen after how long? | 5 minutes, which each shop can change |
 
+**Added by the owner on 25 December 2026:** a **Can use the till** switch for each person with the Staff role, in phase 1, because staff such as customer service agents must not sell.
+
 ## 9. To check before building
 
 - With the accountant: whether receipt numbers may continue in a new series when a till is replaced.
@@ -147,3 +162,4 @@ New shops start with the check on. An old version of the till does not send `dev
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-25 | Zebron platform team (written with Claude) | First draft for the owner's decision |
 | 0.2 | 2026-12-25 | Zebron platform team (written with Claude) | The owner accepted the six decisions in §8 |
+| 0.3 | 2026-12-25 | Zebron platform team (written with Claude) | Phase 1 also brings the "Can use the till" switch for each person, asked for by the owner |
