@@ -3,7 +3,7 @@ id: ZEB-PLT-TM-001
 title: "Zebron training: Configure your organization from start to finish"
 application: Platform
 type: Training workbook
-version: 0.4
+version: 0.5
 status: Draft
 owner: Zebron platform team
 approved_by: —
@@ -86,15 +86,14 @@ If you are not the owner, ask the owner first.
 | 1 | Future owner | zebron.org | **Sign in with the future owner's account** | — | Your photo or initials are at the top |
 | 2 | Future owner | zebron.org/organizations/apply | Fill in **Organization Information**: name, type, registration number, website, description | — | No red field |
 | 3 | Future owner | The same | **Primary Contact**: name, email, phone, **Country**, **Type of business** (Cameroon: NIU and RCCM, optional), city | — | — |
-| 4 | Future owner | The same | **Package**, if shown; **Zebron Applications**: Community, Learning, Knowledge Center, Mailbox, Assets & Inventory, Zebron POS (Cameroon) | — | A package or at least one application is ticked |
+| 4 | Future owner | The same | **Package**, if shown; **Zebron Applications**: Community, Learning, Knowledge Center, Mailbox, Assets & Inventory | — | A package or at least one application is ticked |
 | 5 | Future owner | The same | **Save Draft**, or **Submit Application** | Zebron sees it | **Submitted** |
 | 6 | Zebron | — | Reads and approves it | You see **Under Review**, then **Onboarding** | Your organization is in the **Partner Portal** |
 
 - The country sets your currency, time zone and default language. Choose with care.
-- A package, **Zebron POS** and **Assets & Inventory** are a wish: Zebron contacts you
-  to agree the details, and you request their applications after approval (part 4).
+- A package and **Assets & Inventory** are a wish: Zebron contacts you to agree the details, and you request their applications after approval (part 4).
 
-![The Package part of the form, with the Shop package chosen](/images/guide/organizations/apply-package.en.png)
+![The Package part of the form, with the Organization package chosen](/images/guide/organizations/apply-package.en.png)
 
 - Other applications, such as **Appointments**, are requested later (part 4).
 - **Check:** open **View application status**.
@@ -215,7 +214,7 @@ above, only for roles below their own.
 
 | Step | Who | What to do | What others then see | Complete when |
 | --- | --- | --- | --- | --- |
-| 1 | You | **Invite member**: email and role → send | An email with a link arrives | "Invitation created for …" and its end date |
+| 1 | You | **Invite member**: email and role → **Send invitation**. The form stays open for the next person; **Close** when finished | An email with a link arrives | "Invitation created for …" and its end date |
 | 2 | You | If needed, **Share invite on WhatsApp** | The same link | — |
 | 3 | Invited person | Opens the link, signs in **with the invited email**, **Accept Invitation** | — | They see your dashboard |
 | 4 | You | No answer? **Sent invitations** → **Send again**, or **Cancel invitation** for a wrong address | The email arrives again, or the link stops working | A green message confirms it |
@@ -365,3 +364,4 @@ what you were doing, the exact message, and add a picture.
 | 0.2 | 2026-12-23 | Zebron platform team (written with Claude) | Parts 5 and 6: sent invitations can be sent again and cancelled; booking starts with the country's time zone. Owner approval needed |
 | 0.3 | 2026-12-24 | Zebron platform team (written with Claude) | Part 4: link to the Prices page. Owner approval needed |
 | 0.4 | 2026-12-25 | Zebron platform team (written with Claude) | Part 1: choosing a package in the application form. Owner approval needed |
+| 0.5 | 2026-12-25 | Zebron platform team (written with Claude) | Part 6: the invitation form stays open, Close when finished. Owner approval needed |

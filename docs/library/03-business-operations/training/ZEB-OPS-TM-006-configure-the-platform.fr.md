@@ -211,12 +211,12 @@ Les règles complètes sont dans [SOP-001](../ZEB-OPS-SOP-001-organization-onboa
 
 **À savoir avant d’approuver**
 
-- **L’encadré jaune « Wanted »** montre la formule, Zebron POS ou Équipements et
-  inventaire que veut le demandeur. L’approbation ne les active pas. Convenez des
+- **L’encadré jaune « Wanted »** montre la formule ou les applications que veut le
+  demandeur, telles que proposées ce jour-là sur la page Tarifs. L’approbation ne les active pas. Convenez des
   détails avec lui ; après l’approbation, le propriétaire demande chaque application
   dans **Contrat et facturation** et vous l’approuvez (partie 7).
 
-![L’encadré jaune de la demande : la formule Shop (Boutique) est souhaitée](/images/guide/organizations/review-wanted.fr.png)
+![L’encadré jaune de la demande : la formule Organization (Organisation) est souhaitée](/images/guide/organizations/review-wanted.fr.png)
 
 - **Le propriétaire est le compte qui a envoyé la demande**, pas la personne
   écrite sous **Primary Contact**. S’ils diffèrent, demandez d’abord. Ensuite, seul

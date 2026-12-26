@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.28
+version: 1.29
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -87,17 +87,19 @@ ZEB-PLT-UM-003 (Guide du membre). La version anglaise de ce manuel est
 
 > **Connectez-vous avec le compte du futur propriétaire.** Le compte qui envoie
 > la demande devient **Propriétaire**, quel que soit le contact principal. Le
-> formulaire propose Communauté, Apprentissage, Centre de connaissances,
-> Messagerie, Équipements et inventaire et, au Cameroun, Zebron POS ; demandez
-> les autres plus tard dans **Contrat et facturation** (§8).
+> formulaire propose Communauté, Formation, Centre de connaissances, Messagerie
+> et Équipements et inventaire ; demandez les autres plus tard dans **Contrat et
+> facturation** (§8). Zebron POS n’est dans le formulaire que tant que Zebron
+> propose une formule qui le contient dans votre pays.
 
-**Une formule, Zebron POS et Équipements et inventaire sont un souhait.** Zebron
+**Une formule et Équipements et inventaire sont un souhait.** Zebron
 vous contacte pour convenir des détails. Rien ne se paie dans le formulaire, et
 l’approbation ne les active pas : une fois les détails convenus, le propriétaire
 demande chaque application dans **Contrat et facturation** (§8). Si vous changez
-de pays, un choix que ce pays ne propose pas est retiré.
+de pays, un choix que ce pays ne propose pas est retiré ; de même,
+dans un brouillon, un choix que Zebron ne propose plus.
 
-![La partie Formule du formulaire, avec la formule Boutique choisie](/images/guide/organizations/apply-package.fr.png)
+![La partie Formule du formulaire, avec la formule Organisation choisie](/images/guide/organizations/apply-package.fr.png)
 
 **La suivre**
 
@@ -186,8 +188,11 @@ d’une personne, puis Entrée.
 2. Dans **Personnel et accès**, choisissez **Inviter un membre**.
 3. Saisissez l’adresse e-mail et choisissez un rôle. Vous ne pouvez choisir
    que des rôles **inférieurs au vôtre**.
-4. Envoyez. La personne reçoit un e-mail avec un lien. Vous pouvez aussi
+4. Appuyez sur **Envoyer l’invitation**. La personne reçoit un e-mail avec un
+   lien, et un message vert indique la date de fin. Vous pouvez aussi
    **Partager l’invitation sur WhatsApp**.
+5. Le formulaire reste ouvert pour la personne suivante. Appuyez sur **Fermer**
+   quand vous avez terminé.
 
 Une invitation expire après 7 jours. **Invitations envoyées**, dans la même section,
 montre celles qui attendent une réponse et celles qui ont expiré depuis moins de
@@ -716,4 +721,5 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.25 | 2026-12-24 | Zebron owner | Approuvé 1.6 à 1.25 ("approve") |
 | 1.26 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : lien vers la page Tarifs. Approbation du propriétaire nécessaire |
 | 1.27 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : la page Tarifs montre les formules et l’essentiel de Zebron. Approbation du propriétaire nécessaire |
-| 1.28 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | §4 : choisir une formule, Zebron POS ou Équipements et inventaire dans le formulaire. Approbation du propriétaire nécessaire |
+| 1.28 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | §4 : choisir une formule ou Équipements et inventaire dans le formulaire. Approbation du propriétaire nécessaire |
+| 1.29 | 2026-12-25 | Zebron platform team (rédigé avec Claude) | §6 : section Personnel et accès plus compacte, un seul bouton Fermer sur le formulaire d’invitation. Approbation du propriétaire nécessaire |

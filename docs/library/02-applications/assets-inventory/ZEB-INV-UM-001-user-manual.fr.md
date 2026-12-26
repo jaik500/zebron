@@ -3,7 +3,7 @@ id: ZEB-INV-UM-001
 title: "Zebron Équipements et inventaire : Manuel d'utilisation"
 application: Zebron Assets & Inventory
 type: User manual
-version: 1.3
+version: 1.4
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -404,6 +404,8 @@ Appuyez sur un élément, puis sur **Ouvrir la fiche**, **Centrer ici**,
 ne montrent qu'un lien ou qu'un genre d'élément. La carte s'arrête à 150
 éléments.
 
+![La carte sur un téléphone : une liste dont les flèches ouvrent les liens](/images/guide/inventory/map-phone.fr.png)
+
 ### Ce qui est touché
 
 Cette liste répond à « qu'est-ce qui s'arrête si ceci s'arrête ? ». Elle suit
@@ -420,6 +422,8 @@ montre cette liste avant **Envoyer en réparation**, **Mettre hors service**,
 puis appuyez sur **Continuer**, ou sur **Annuler**. L'historique dit que
 l'avertissement a été vu.
 
+![L’avertissement avant une réparation : ce qui est touché aussi](/images/guide/inventory/impact-warning.fr.png)
+
 Le personnel ne voit pas les personnes sur la carte ni dans la liste ; les
 gestionnaires, oui.
 
@@ -432,6 +436,8 @@ gestionnaires, oui.
    problème**.
 2. Écrivez ce qui ne va pas, et dites si on peut encore s'en servir.
 3. Appuyez sur **Envoyer**. Vous recevez un numéro de demande.
+
+![Signaler un problème : ce qui ne va pas, et si on peut encore s’en servir](/images/guide/inventory/report-problem.fr.png)
 
 Les gestionnaires de votre organisation répondent. Suivez la demande dans **Aide
 et assistance → Mes demandes**.
@@ -848,3 +854,4 @@ au support Zebron avec l'étiquette de l'élément et une capture d'écran :
 | 1.1 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | §2 : le menu en trois groupes, les règles derrière une roue dentée. Approbation du propriétaire nécessaire |
 | 1.2 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | §2 et demandes d'achat : Mes approbations. Approbation du propriétaire nécessaire |
 | 1.3 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Service d’aide : désactiver les délais de réponse vide la liste des retards. Approbation du propriétaire nécessaire |
+| 1.4 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitres 11 et 12 : images de la carte, de l’avertissement et de Signaler un problème. Approbation du propriétaire nécessaire |

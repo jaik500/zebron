@@ -17,20 +17,25 @@ const ROLE_LABELS: Record<string, string> = {
   org_member: 'Member',
 };
 
-/** Invitations waiting for an answer or expired: send again, share, cancel (managers and above). */
+/**
+ * Invitations waiting for an answer or expired: send again, share, cancel (managers and above).
+ * The page puts its "Invite member" button ([inviteAction]) and form ([inviteForm]) inside.
+ */
 @Component({
   selector: 'app-sent-invitations',
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [MatButtonModule, MatIconModule, TranslatePipe],
   template: `
-    <section class="mt-5 rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:p-6" aria-labelledby="sent-invitations-title" data-testid="sent-invitations">
-      <div class="flex items-center justify-between gap-3">
-        <h3 id="sent-invitations-title" class="font-semibold text-gray-900">{{ 'Sent invitations' | t }}@if (!loading() && !error()) { ({{ rows().length }})}</h3>
-        <button mat-icon-button type="button" [disabled]="loading()" [attr.aria-label]="'Refresh' | t" [title]="'Refresh' | t" (click)="load()"><mat-icon>refresh</mat-icon></button>
+    <section aria-labelledby="sent-invitations-title" data-testid="sent-invitations">
+      <ng-content select="[inviteForm]" />
+      <div class="flex flex-wrap items-center gap-x-1">
+        <h3 id="sent-invitations-title" class="text-sm font-semibold text-gray-900">{{ 'Sent invitations' | t }}@if (!loading() && !error()) { ({{ rows().length }})}</h3>
+        <button mat-icon-button type="button" class="ml-auto sm:ml-0" [disabled]="loading()" [attr.aria-label]="'Refresh' | t" [title]="'Refresh' | t" (click)="load()"><mat-icon>refresh</mat-icon></button>
+        <div class="w-full empty:hidden sm:ml-auto sm:w-auto"><ng-content select="[inviteAction]" /></div>
       </div>
 
       @if (message(); as text) {
-        <p class="mt-2 rounded-lg border p-3 text-sm" role="status" [class]="text.error ? 'border-red-200 bg-red-50 text-red-800' : 'border-emerald-200 bg-emerald-50 text-emerald-800'">{{ text.text }}</p>
+        <p class="mt-2 rounded-lg border px-3 py-2 text-sm" role="status" [class]="text.error ? 'border-red-200 bg-red-50 text-red-800' : 'border-emerald-200 bg-emerald-50 text-emerald-800'">{{ text.text }}</p>
       }
 
       @if (error()) {
@@ -40,22 +45,22 @@ const ROLE_LABELS: Record<string, string> = {
       } @else if (!rows().length) {
         <p class="mt-2 text-sm text-gray-600">{{ 'No invitation is waiting for an answer.' | t }}</p>
       } @else {
-        <ul class="mt-2 divide-y divide-gray-100">
+        <ul class="divide-y divide-gray-100">
           @for (row of rows(); track row.id) {
-            <li class="flex flex-wrap items-center gap-x-4 gap-y-2 py-3" data-testid="sent-invitation">
-              <div class="min-w-0 flex-1 basis-56">
-                <p class="truncate font-medium text-gray-900" [title]="row.email">{{ row.email }}</p>
-                <p class="text-sm text-gray-600">
+            <li class="flex flex-wrap items-center gap-x-4 gap-y-1 py-1.5" data-testid="sent-invitation">
+              <div class="min-w-0 flex-1 basis-56 lg:flex lg:items-baseline lg:gap-3">
+                <p class="truncate text-sm font-medium text-gray-900" [title]="row.email">{{ row.email }}</p>
+                <p class="shrink-0 text-sm text-gray-600">
                   {{ roleLabel(row.role) | t }} ·
                   <span [class.font-semibold]="row.expired" [class.text-red-700]="row.expired">{{ (row.expired ? 'Expired on {0}' : 'Ends on {0}') | t: [date(row.expiresAtMillis)] }}</span>
                 </p>
               </div>
               @if (row.canManage) {
-                <div class="flex flex-wrap items-center gap-2">
-                  <button mat-stroked-button type="button" [disabled]="!!busy()" (click)="resend(row)"><mat-icon>send</mat-icon>{{ 'Send again' | t }}</button>
+                <div class="-ml-2 flex flex-wrap items-center gap-1 sm:ml-0">
+                  <button mat-button type="button" class="!px-2 sm:!px-3" [disabled]="!!busy()" (click)="resend(row)"><mat-icon class="!hidden sm:!inline-block">send</mat-icon>{{ 'Send again' | t }}</button>
                   @if (!row.expired) {
                     <a mat-icon-button class="!text-[#128C7E]" [href]="whatsapp(row)" target="_blank" rel="noopener" [attr.aria-label]="'Share invite on WhatsApp' | t" [title]="'Share invite on WhatsApp' | t"><mat-icon>chat</mat-icon></a>
-                    <button mat-stroked-button type="button" class="!text-red-700" [disabled]="!!busy()" (click)="cancel(row)"><mat-icon>close</mat-icon>{{ 'Cancel invitation' | t }}</button>
+                    <button mat-button type="button" class="!px-2 !text-red-700 sm:!px-3" [disabled]="!!busy()" (click)="cancel(row)"><mat-icon class="!hidden sm:!inline-block">close</mat-icon>{{ 'Cancel invitation' | t }}</button>
                   }
                 </div>
               }
