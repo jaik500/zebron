@@ -176,6 +176,7 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-125 | 2026-12-26: articles, blog and lessons can be read in dark mode | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-125-2026-12-26.md` |
 | ZEB-PLT-RN-126 | 2026-12-26: prices, Knowledge Center on phones, Word files open again | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-126-2026-12-26.md` |
 | ZEB-PLT-RN-127 | 2026-12-26: the till's journal page | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-127-2026-12-26.md` |
+| ZEB-PLT-RN-128 | 2026-12-26: sales performance at the till, dashboard header on phones | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-128-2026-12-26.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 (see Archived below).
@@ -188,7 +189,7 @@ The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | ZEB-POS-UM-001 | Cashier and manager manual | 1.11 | Approved (1.6 to 1.11 awaiting approval) | Public | en, fr | 2027-06-05 | `02-applications/pos/ZEB-POS-UM-001-user-manual.md`, `.fr.md` |
 | ZEB-POS-ARC-001 | Securing the tills: approved devices and people (plan) | 0.4 | Draft (decisions accepted 25 and 26 December 2026; not built) | Internal | en | — | `02-applications/pos/ZEB-POS-ARC-001-till-security.md` |
-| ZEB-POS-ARC-003 | Sales performance: the shop's key figures over time (design) | 0.2 | Approved (phase 1 on staging) | Internal | en | — | `02-applications/pos/ZEB-POS-ARC-003-sales-performance.md` |
+| ZEB-POS-ARC-003 | Sales performance: the shop's key figures over time (design) | 0.2 | Approved (phase 1 released) | Internal | en | — | `02-applications/pos/ZEB-POS-ARC-003-sales-performance.md` |
 | ZEB-POS-ERR-001 | Error catalogue (including offline synchronization) | — | Planned (with the POS move onto the platform) | Internal | en | — | — |
 | ZEB-POS-SOP-001 | Opening a store for the day | — | Planned | Public | fr, en | — | — |
 
@@ -213,7 +214,7 @@ The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | ZEB-EDU-STR-001 | Zebron EduCore: school management application (plan) | 0.2 | Draft (for the owner's review) | Internal | en | — | `02-applications/educore/ZEB-EDU-STR-001-educore-plan.md` (clickable preview: `preview/educore-preview.html`) |
 | ZEB-EDU-ARC-001 | Zebron EduCore (design, step 1: schools, roles, pupils) | 0.1 | Draft (staging only) | Internal | en | — | `02-applications/educore/ZEB-EDU-ARC-001-educore-design.md` |
-| ZEB-EDU-UM-001 | User manual | 0.1 | Draft (staging only; Public when released) | Internal | en, fr | — | `02-applications/educore/ZEB-EDU-UM-001-user-manual.md`, `.fr.md` |
+| ZEB-EDU-UM-001 | User manual | 0.2 | Draft (staging only; Public when released) | Internal | en, fr | — | `02-applications/educore/ZEB-EDU-UM-001-user-manual.md`, `.fr.md` |
 | ZEB-EDU-ERR-001 | Error catalogue (`ZEDU-…`) | 0.1 | Draft (staging only) | Internal | en | — | `02-applications/educore/ZEB-EDU-ERR-001-error-catalogue.md` |
 
 ### Appointments
@@ -239,7 +240,7 @@ For Zebron employees. Start with the training plan (TM-002).
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | ZEB-OPS-TM-001 | Zebron staff training: Feature map | 1.21 | Approved (1.3 to 1.21 awaiting approval) | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-001-feature-map.md`, `.fr.md` |
 | ZEB-OPS-TM-002 | Zebron staff training: Training plan by role | 1.2 | Approved (1.1 awaiting approval) | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-002-training-plan.md`, `.fr.md` |
-| ZEB-OPS-TM-003 | Zebron staff training: Application modules | 1.27 | Approved (1.17 to 1.27 awaiting approval) | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-003-application-modules.md`, `.fr.md` |
+| ZEB-OPS-TM-003 | Zebron staff training: Application modules | 1.28 | Approved (1.17 to 1.28 awaiting approval) | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-003-application-modules.md`, `.fr.md` |
 | ZEB-OPS-TM-004 | Zebron staff training: Trainer guide and sign-off checklist | 1.0 | Approved | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-004-trainer-guide.md`, `.fr.md` |
 | ZEB-OPS-TM-005 | Zebron staff training: Technical support track | 1.15 | Approved (1.2, 1.4 to 1.15 awaiting approval) | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-005-technical-support-track.md`, `.fr.md` |
 | ZEB-OPS-TM-006 | Zebron staff training: Configure the platform from start to finish | 0.5 | Draft (awaiting owner approval) | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-006-configure-the-platform.md`, `.fr.md` |

@@ -3,7 +3,7 @@ id: ZEB-EDU-UM-001
 title: "Zebron EduCore : Manuel d’utilisation"
 application: Zebron EduCore
 type: User manual
-version: 0.1
+version: 0.2
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -43,6 +43,8 @@ propriétaire de l’organisation est toujours propriétaire de chaque école.
 2. Le **propriétaire de l’organisation** ouvre **Zebron EduCore** et remplit **Ouvrir votre école** : nom, ville, langue principale et début des matricules (CDK donne CDK-0001).
 3. Appuyez sur **Ouvrir l’école**.
 
+![Le formulaire d’une école : nom, ville, langue principale et début des matricules](/images/guide/educore/open-school.fr.png)
+
 L’école commence avec une année scolaire de trois trimestres, six matières et
 des notes sur 20. Tout peut être modifié.
 
@@ -67,9 +69,16 @@ déplaciez un par un ; déplacer une classe entière n’existe pas encore.
 
 ## 4. Classes
 
+Les niveaux sont dans l’ordre de l’école. Un niveau qui a plusieurs classes ouvre
+leur liste : **6e** montre 6e A, 6e B et 6e C. Un niveau qui a une seule classe
+l’ouvre directement. Zebron lit le niveau dans le nom : écrivez **6e B**, **Tle C**
+ou **Form 5 A**.
+
 1. **Classes** : écrivez le nom et appuyez sur **Ajouter**.
 2. Cochez les matières enseignées et donnez à chacune son **coefficient**.
 3. Appuyez sur **Enregistrer**.
+
+![La classe 6e A : ses matières cochées, chacune avec son coefficient, et le nom de l’enseignante sous Mathématiques](/images/guide/educore/class-subjects.fr.png)
 
 **Supprimer la classe** (appuyez deux fois) ne marche que si aucun élève n’y a jamais été.
 
@@ -78,6 +87,8 @@ déplaciez un par un ; déplacer une classe entière n’existe pas encore.
 **Chercher :** choisissez une classe, **Toutes les classes** ou **Élèves
 partis**, et tapez le début d’un nom ou d’un matricule. Un enseignant voit
 seulement ses classes, et seulement le nom et le matricule de chaque élève.
+
+![La page Élèves : classe, recherche, Ajouter un élève, Importer une liste, et les élèves avec leur matricule et leur classe](/images/guide/educore/pupils-list.fr.png)
 
 **Ajouter :** **Ajouter un élève**. Seuls le nom et la classe sont obligatoires.
 Laissé vide, le matricule est le suivant de l’école.
@@ -103,6 +114,8 @@ discipline.
 4. Lisez la vérification. Rien n’est encore enregistré. Les lignes avec un problème sont laissées de côté. Les lignes à regarder sont importées, sauf si vous les retirez du fichier.
 5. **Importer.**
 
+![La vérification d’un fichier : un élève prêt, trois lignes laissées de côté, chacune avec la raison](/images/guide/educore/import-check.fr.png)
+
 Au plus 1 000 élèves par fichier. Après une coupure de connexion, appuyez encore
 sur **Importer** : personne n’est ajouté deux fois. Mais choisir une deuxième
 fois le même fichier ajoute encore les élèves.
@@ -113,6 +126,8 @@ fois le même fichier ajoute encore les élèves.
 2. **Paramètres → Personnes → Ajouter une personne**, cochez les rôles.
 3. Pour un enseignant, cochez les classes et les matières. Aucune matière cochée veut dire toute la classe.
 4. **Enregistrer.**
+
+![Le rôle Enseignant coché, puis la classe 6e A et la matière Mathématiques](/images/guide/educore/teacher-classes.fr.png)
 
 Seul un propriétaire donne ou retire les rôles de propriétaire, de chef
 d’établissement et d’intendant. Quand quelqu’un part, appuyez deux fois sur
@@ -135,3 +150,4 @@ la suppression des données de l’école par vous-même.
 | Version | Date | Auteur | Modification |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Première version, pour l’étape 1 (staging seulement) |
+| 0.2 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Images de staging ; classes montrées par niveau (chapitre 4) |

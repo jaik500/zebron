@@ -6,7 +6,7 @@ import { httpsCallable } from 'firebase/functions';
 
 import { I18nService } from '../../core/i18n/i18n.service';
 import { firebaseApp, firebaseAuth, firebaseFunctions } from '../../core/services/firebase-config';
-import { MAY, OFFICE, Pupil, PupilDetails, ROLES, Right, Role, School, SchoolClass, StaffPerson, Subject, Teaching, TwoNames, Year, byName, matches, searchTerm, startingYear } from './educore-model';
+import { MAY, OFFICE, Pupil, PupilDetails, ROLES, Right, Role, School, SchoolClass, StaffPerson, Subject, Teaching, TwoNames, Year, byName, inSchoolOrder, matches, searchTerm, startingYear } from './educore-model';
 
 type Data = Record<string, unknown>;
 /** The shared database of business data; an organization can have its own (tenants/{org}.dataHome). */
@@ -198,10 +198,10 @@ export class EducoreService {
     if (!yearId) return [];
     if (!this.office()) {
       const own = await Promise.all(this.teaching().map((item) => getDoc(this.document('classes', item.classId))));
-      return byName(own.flatMap((item) => (item.exists() ? [toClass(item.id, item.data())] : [])).filter((item) => item.yearId === yearId));
+      return inSchoolOrder(own.flatMap((item) => (item.exists() ? [toClass(item.id, item.data())] : [])).filter((item) => item.yearId === yearId));
     }
     const found = await getDocs(query(this.collection('classes'), where('yearId', '==', yearId)));
-    return byName(found.docs.map((item) => toClass(item.id, item.data())));
+    return inSchoolOrder(found.docs.map((item) => toClass(item.id, item.data())));
   }
 
   async classById(id: string): Promise<SchoolClass | null> {

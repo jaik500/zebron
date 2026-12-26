@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.27
+version: 1.28
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -724,7 +724,7 @@ rembourser deux de plus. Notez l’identifiant de l’erreur (ZINV-RFD-001).
 à part. 2. Zebron renvoie-t-il l’argent MoMo ? Non, c’est le gérant ; la caisse note
 la référence. 3. Peut-on rembourser hors ligne ? Non ; vendre, oui.
 
-**Performance des ventes (staging seulement)**
+**Performance des ventes**
 
 *Démonstration :* comme gérant, **⋮ → Performance**. Lisez les dates, puis **Total des
 ventes** et ses deux comparaisons. Choisissez **Cette année** et montrez « pas de
@@ -1420,6 +1420,8 @@ expliquer qui voit quoi.
 4. **Élèves** : cherchez, ouvrez un élève, montrez l’historique des classes.
 5. Comme enseignant : seulement ses classes, sans date de naissance ni parent.
 
+![Le rôle Enseignant coché, puis la classe 6e A et la matière Mathématiques](/images/guide/educore/teacher-classes.fr.png)
+
 **Exercice (staging)**
 
 1. Ajoutez un élève avec un nom inventé. Laissez le matricule vide. Lequel a-t-il reçu ?
@@ -1427,6 +1429,8 @@ expliquer qui voit quoi.
 3. Téléchargez le modèle, écrivez une ligne correcte, une sans nom et une datée du
    31/02/2014. Choisissez le fichier et lisez la vérification. N’importez pas.
 4. Marquez votre élève comme parti, avec la raison **Ajouté par erreur**.
+
+![La vérification d’un fichier : un élève prêt, trois lignes laissées de côté, chacune avec la raison](/images/guide/educore/import-check.fr.png)
 
 **Contrôle**
 
@@ -1486,5 +1490,6 @@ school, from the switch to the class lists (whole process) ».
 | 1.23 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | Module 17, septième partie : une organisation arrête Équipements et inventaire. Approbation du propriétaire nécessaire |
 | 1.24 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : sur un téléphone, le nom de la personne connectée est dans la barre du haut. Approbation du propriétaire nécessaire |
 | 1.25 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18 : Zebron EduCore (staging seulement). Approbation du propriétaire nécessaire |
-| 1.26 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : performance des ventes (staging seulement). Approbation du propriétaire nécessaire |
-| 1.27 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Module 6 : PowerPoint dans Mes documents. Approbation du propriétaire nécessaire |
+| 1.26 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : performance des ventes. Approbation du propriétaire nécessaire |
+| 1.27 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18 : images d’EduCore. Approbation du propriétaire nécessaire |
+| 1.28 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Module 6 : PowerPoint dans Mes documents. Approbation du propriétaire nécessaire |

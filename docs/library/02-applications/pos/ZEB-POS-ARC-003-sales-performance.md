@@ -17,7 +17,7 @@ language: en
 
 # Sales performance: the shop's key figures over time (design)
 
-**Status:** approved by the Zebron owner on 26 December 2026, with every recommendation of §10. Phase 1 is on staging since 26 December 2026, where a closed day of Douala Supermarket gave the same totals as its Z report and the Journal; it is not on zebron.org yet. Phases 2 and 3 are not built. A clickable preview with invented figures is in `preview/sales-performance-preview.html`.
+**Status:** approved by the Zebron owner on 26 December 2026, with every recommendation of §10. Phase 1 was released on 26 December 2026 (ZEB-PLT-RN-128), after a check on staging where a closed day of Douala Supermarket gave the same totals as its Z report and the Journal. Phases 2 and 3 are not built. A clickable preview with invented figures is in `preview/sales-performance-preview.html`.
 
 ## 1. The goal
 
@@ -236,4 +236,4 @@ One approval covers all of them, unless the owner wants something changed.
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-26 | Zebron platform team (written with Claude) | First draft for the owner's decision |
-| 0.2 | 2026-12-26 | Zebron platform team (written with Claude) | Approved by the Zebron owner ("Approve it"). Phase 1 built, on staging. Corrected as built: §5.3 (no recount by hand), §5.4, §6 (product costs), §7 (one new error), §9 (size of a month) |
+| 0.2 | 2026-12-26 | Zebron platform team (written with Claude) | Approved by the Zebron owner ("Approve it"). Phase 1 built and released. Corrected as built: §5.3 (no recount by hand), §5.4, §6 (product costs), §7 (one new error), §9 (size of a month) |
