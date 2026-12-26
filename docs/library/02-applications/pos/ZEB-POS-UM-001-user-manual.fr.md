@@ -3,7 +3,7 @@ id: ZEB-POS-UM-001
 title: "Zebron POS : Manuel du caissier et du gérant"
 application: Zebron POS
 type: User manual
-version: 1.8
+version: 1.9
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -107,8 +107,9 @@ connecter.
 > - « Vos rôles Zebron ne sont pas encore sur cette connexion. » Ouvrez Zebron
 >   une fois, puis déconnectez-vous de la caisse et reconnectez-vous.
 > - Après un changement de caissier, la caisse affiche un ancien prix ou un
->   ancien stock. Rechargez la page (F5) une fois la nouvelle personne
->   connectée.
+>   ancien stock. Fermez la caisse et rouvrez-la une fois : une ancienne version
+>   est encore ouverte. La version du 23 décembre 2026 et les suivantes n’en ont
+>   pas besoin.
 > - « Aucun magasin. Demandez à un responsable d'ouvrir Zebron POS et d'en
 >   créer un. » Un gérant doit d'abord créer le magasin (chapitre 10).
 
@@ -545,3 +546,4 @@ Le produit n'a pas encore de nom français. Un gérant l'ajoute sur le produit.
 | 1.6 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Images des étapes principales. Corrigé : un paiement partagé se termine tout seul quand il ne reste rien à payer ; les montants exonérés et taxables sont au-dessus du total ; seuls les reçus Epson ont un code-barres ; le champ s'appelle **Stock actuel** ; le journal montre aussi les remboursements ; sur un téléphone, **Se déconnecter** est dans le menu ⋮. Approbation du propriétaire nécessaire |
 | 1.7 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | §2, §5, §6, §8, §9, §11, §16 : photos des produits, **Trouver un article**, noms en français et en anglais. Approbation du propriétaire nécessaire |
 | 1.8 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §4, §5, §9 : sur téléphone et petite tablette, la personne connectée, le magasin et **Changer de magasin** sont visibles ; mots courts pour la connexion sur téléphone ; nouvelles images sur téléphone. Approbation du propriétaire nécessaire |
+| 1.9 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Nouvelles images des formulaires du produit et **Ajuster le stock** (compacts ; le titre et les boutons restent en place). Ancien prix après un changement de caissier : seulement sur une caisse restée ouverte depuis avant le 23 décembre. Approbation du propriétaire nécessaire |

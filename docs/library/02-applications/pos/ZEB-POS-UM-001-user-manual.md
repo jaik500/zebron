@@ -3,7 +3,7 @@ id: ZEB-POS-UM-001
 title: "Zebron POS: Cashier and manager manual"
 application: Zebron POS
 type: User manual
-version: 1.8
+version: 1.9
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -99,8 +99,9 @@ The till remembers its store: the next person only signs in.
 >   Ask your manager for the **Staff** or **Manager** role in Zebron.
 > - "Your Zebron roles are not on this sign-in yet." Open Zebron once, then
 >   sign out of the POS and sign in again.
-> - After a change of cashier, the till shows an old price or stock. Reload
->   the page (F5) after the new person signs in.
+> - After a change of cashier, the till shows an old price or stock. Close the
+>   till and open it again once: an old version is still open. The version of
+>   23 December 2026 and later ones do not need it.
 > - "No store yet. Ask a manager to open Zebron POS and create one." A
 >   manager must create the store first (chapter 10).
 
@@ -507,3 +508,4 @@ The product has no English name yet. A manager adds it on the product.
 | 1.6 | 2026-12-24 | Zebron platform team (written with Claude) | Pictures of the main steps. Corrected: a split payment completes by itself when nothing remains; exempt and taxable amounts are above the total; only Epson receipts have a barcode; the field is **Stock now**; the journal also shows refunds; on a phone, **Sign out** is in the ⋮ menu. Owner approval needed |
 | 1.7 | 2026-12-24 | Zebron platform team (written with Claude) | §2, §5, §6, §8, §9, §11, §16: pictures of products, **Find an item**, names in French and English. Owner approval needed |
 | 1.8 | 2026-12-26 | Zebron platform team (written with Claude) | §4, §5, §9: on phones and small tablets, who is signed in, the store and **Change store** can be seen; short connection words on phones; new phone pictures. Owner approval needed |
+| 1.9 | 2026-12-26 | Zebron platform team (written with Claude) | New pictures of the product and **Adjust stock** forms (compact; the title and the buttons stay in place). Old price after a change of cashier: only on a till left open since before 23 December. Owner approval needed |
