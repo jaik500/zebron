@@ -83,6 +83,9 @@ guide est `ZEB-PLT-UM-003-member-guide.md`.
   autres) et **votre nom** (**Profil** et **Récompenses**). La déconnexion reste
   toujours visible. Zebron retient dans ce navigateur ce que vous laissez ouvert,
   et ouvre le bloc de la page où vous êtes.
+
+![Le menu : le bloc de l’organisation est ouvert, Pages Zebron et le nom de la personne sont fermés](/images/guide/platform/header-menu.fr.png)
+
 - **All apps** liste toutes les applications publiques. Cliquez sur
   l’**étoile** d’une carte pour l’ajouter aux favoris (gardés dans ce
   navigateur). La recherche en haut de la page trouve une application par un

@@ -76,6 +76,9 @@ administrator manual). The French version of this guide is
   pages** (Resources, Job Board, RondConnect and the others) and **your name**
   (**Profile** and **Rewards**). **Sign out** is always visible. Zebron remembers
   what you leave open in this browser, and opens the block of the page you are on.
+
+![The header menu: the organization's block is open, Zebron pages and the person's name are closed](/images/guide/platform/header-menu.en.png)
+
 - **All apps** lists every public application. Click the **star** on a card to
   add it to **Popular** (remembered in this browser). The search at the top
   finds an app by a word, for example *jobs* or *prices*; on a phone, tap the
