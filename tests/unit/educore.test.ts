@@ -47,6 +47,28 @@ describe('EduCore: the web copy matches the server', () => {
   });
 });
 
+describe('EduCore: classes by level', () => {
+  const school = (...names: string[]) => web.levelsOf(names.map((name) => ({ ...classes[0], id: name, name, pupilCount: 10 })));
+
+  it('puts the levels in school order, French and English', () => {
+    expect(school('Tle C', '3e', 'CM2', '1re', '6e', 'SIL', '2nde', '5e', '4e', 'CE1').map((level) => level.name)).toEqual(['SIL', 'CE1', 'CM2', '6e', '5e', '4e', '3e', '2nde', '1re', 'Tle C']);
+    expect(school('Upper Sixth', 'Form 2', 'Class 6', 'Form 1', 'Lower Sixth', 'Nursery 1', 'Robotics').map((level) => level.name)).toEqual(['Nursery 1', 'Class 6', 'Form 1', 'Form 2', 'Lower Sixth', 'Upper Sixth', 'Robotics']);
+  });
+
+  it('puts Form 5 A, B and C under Form 5, and leaves a class that is alone as it is', () => {
+    const levels = school('Form 5 C', 'Form 4', 'form 5B', 'Form 5 A', '6e A');
+    expect(levels.map((level) => [level.name, level.pupilCount, level.classes.map((item) => item.label)])).toEqual([
+      ['6e A', 10, ['6e A']], ['Form 4', 10, ['Form 4']], ['Form 5', 30, ['5A', '5B', '5C']],
+    ]);
+  });
+
+  it('splits a name only where a section follows a level', () => {
+    const split = (name: string) => Object.values(web.levelOf(name)).join('|');
+    expect(['6e A', '6e 2', 'Tle C1', 'CP B', 'Lower Sixth A', '5A', 'Form 5-B'].map(split)).toEqual(['6e|A', '6e|2', 'Tle|C1', 'CP|B', 'Lower Sixth|A', '5|A', 'Form 5|B']);
+    for (const name of ['6e', '5E', '1re', 'Form 5', 'Class 6', 'CE1', 'CM2', 'Upper Sixth', 'Robotics', 'Group B', 'Nursery 2']) expect(split(name)).toBe(`${name}|`);
+  });
+});
+
 describe('EduCore: a list of pupils from a spreadsheet', () => {
   it('reads French and English columns, dates and sexes', () => {
     const file = read('Nom;Prénom;Classe;Date de naissance;Sexe;Téléphone du parent', 'ABENA;Rose;6E a;31/01/2014;Fille;699000001');
