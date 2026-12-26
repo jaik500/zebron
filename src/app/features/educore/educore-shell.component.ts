@@ -30,8 +30,8 @@ import { SchoolFormComponent } from './settings/school-form.component';
             <div class="min-w-0 flex-1">
               <p class="m-0 truncate text-base font-bold" translate="no">{{ school.name }}</p>
               <p class="m-0 text-xs text-slate-200">
-                @if (educore.year(); as year) { {{ 'School year {name}' | t: { name: year.name } }} }
-                <span data-testid="my-roles">· {{ myRoles() }}</span>
+                @if (educore.year(); as year) { {{ 'School year {name}' | t: { name: year.name } }} · }
+                <span data-testid="my-roles">{{ myRoles() }}</span>
               </p>
             </div>
             @if (educore.schools().length > 1) {

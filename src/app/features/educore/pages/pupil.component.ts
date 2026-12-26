@@ -37,7 +37,7 @@ const localDay = (): string => {
           <h2 class="text-navy" data-testid="pupil-title">@if (pupil(); as item) { <span translate="no">{{ fullName(item) }}</span> } @else { {{ 'New pupil' | t }} }</h2>
           @if (pupil(); as item) {
             <p class="m-0 mt-1 text-sm text-slate-600"><span translate="no">{{ item.number }}</span> ·
-              @if (item.status === 'left') { {{ 'Left on {date}' | t: { date: day(item.leftOn) } }}: {{ leftLabel(item) | t }} } @else { <span translate="no">{{ educore.className(item) }}</span> }</p>
+              @if (item.status === 'left') { {{ 'Left on {date}:' | t: { date: day(item.leftOn) } }} {{ leftLabel(item) | t }} } @else { <span translate="no">{{ educore.className(item) }}</span> }</p>
           }
           @if (mayChange()) {
             <form class="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2" (ngSubmit)="save()" data-testid="pupil-form">
@@ -77,7 +77,7 @@ const localDay = (): string => {
               <h2 class="text-navy">{{ 'Classes' | t }}</h2>
               <ul class="lines mt-2 text-sm">
                 @for (entry of history(); track $index) {
-                  <li class="py-2"><span class="font-semibold" translate="no">{{ entry.className }}</span> <span class="text-slate-600">{{ yearName(entry.yearId) }}</span>
+                  <li class="py-2"><span class="font-semibold" translate="no">{{ entry.className }}</span> <span class="ml-1 text-slate-600">{{ yearName(entry.yearId) }}</span>
                     <span class="block text-xs text-slate-500">{{ (entry.to ? 'From {from} to {to}' : 'Since {from}') | t: { from: day(entry.from), to: day(entry.to) } }}</span></li>
                 }
               </ul>

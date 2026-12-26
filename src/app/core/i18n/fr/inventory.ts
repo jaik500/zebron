@@ -120,7 +120,7 @@ export const FR_INVENTORY: Readonly<Record<string, string>> = {
   'Choose the file': 'Choisir le fichier',
   '{count} lines ready to import.': '{count} lignes prêtes à importer.',
   'Columns left out: {names}': 'Colonnes ignorées : {names}',
-  'These lines have a problem and are left out:': 'Ces lignes ont un problème et sont ignorées :',
+  'These lines have a problem and are left out:': 'Ces lignes ont un problème et sont ignorées :',
   'Line {line}': 'Ligne {line}',
   'Importing {done} of {total}…': 'Importation de {done} sur {total}…',
   'Import {total} items': 'Importer {total} éléments',

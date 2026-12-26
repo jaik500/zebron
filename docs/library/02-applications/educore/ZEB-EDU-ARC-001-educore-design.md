@@ -134,7 +134,7 @@ switch and the person's roles.
 
 | `op` | Who |
 | --- | --- |
-| `createSchool` | the organization's owner |
+| `createSchool` (the school with its first school year, subjects and scale, in one step) | the organization's owner |
 | `saveSchool`, `saveScale`, `saveYear`, `setYear`, `saveSubject`, `saveClass`, `deleteClass` | owner, head |
 | `people` (who can be given a role), `saveStaff`, `removeStaff` | owner, head (for registrar and teacher only) |
 | `savePupil`, `movePupil`, `leavePupil`, `checkPupils`, `importPupils` | owner, head, registrar |
