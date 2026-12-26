@@ -3,7 +3,7 @@ id: ZEB-EDU-UM-001
 title: "Zebron EduCore: User manual"
 application: Zebron EduCore
 type: User manual
-version: 0.3
+version: 0.4
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -150,6 +150,10 @@ Changing a fee list changes at once what every pupil of the class owes. What the
 2. Write the amount received and how it was paid. For mobile money or the bank, add the transaction or slip number.
 3. Press **Record and make the receipt**, then **Print**.
 
+![A pupil’s fees: 80,000 FCFA left, each part with its last day, and the form Record a payment](/images/guide/educore/fees-pupil.en.png)
+
+![Receipt CDK-R00001: the pupil, the class, how it was paid, 30,000 FCFA received and 80,000 FCFA left to pay](/images/guide/educore/fees-receipt.en.png)
+
 Zebron does not take the payment: record only money the school has received. The
 receipt carries the day it is recorded. More than what is left to pay is refused.
 
@@ -160,9 +164,13 @@ right payment. This cannot be undone.
 **Who still owes:** **Fees → Who owes**. Choose **Still owe** or **Late**. A pupil
 is late the day after the date of an instalment that is not fully paid.
 
+![The page Who owes for 6e A: the totals paid, left and late, then each pupil with what is left to pay](/images/guide/educore/fees-owing.en.png)
+
 **The money of the day:** **Fees → Payments of a day**. The total is the receipts
 given that day less those cancelled that day, by way of paying. Compare the cash
 with the cash box every evening.
+
+![The money of the day, 215,000 FCFA, by way of paying, then the receipts; a cancelled one is marked](/images/guide/educore/fees-day.en.png)
 
 **A discount:** on the pupil's fees, **Give a discount**: the amount for the whole
 year and why. It comes off the last instalments. Write 0 to take it away.
@@ -189,3 +197,4 @@ yourself.
 | 0.1 | 2026-12-26 | Zebron platform team (written with Claude) | First version, for step 1 (staging only) |
 | 0.2 | 2026-12-26 | Zebron platform team (written with Claude) | Pictures from staging; classes shown by level (chapter 4) |
 | 0.3 | 2026-12-26 | Zebron platform team (written with Claude) | Chapter 8: fees, payments and receipts (staging only) |
+| 0.4 | 2026-12-26 | Zebron platform team (written with Claude) | Chapter 8: pictures from staging |

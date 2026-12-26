@@ -3,7 +3,7 @@ id: ZEB-EDU-UM-001
 title: "Zebron EduCore : Manuel d’utilisation"
 application: Zebron EduCore
 type: User manual
-version: 0.3
+version: 0.4
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -155,6 +155,10 @@ Changer une grille change aussitôt ce que doit chaque élève de la classe. Ce 
 2. Écrivez le montant reçu et le moyen de paiement. Pour l’argent mobile ou la banque, ajoutez le numéro de transaction ou de bordereau.
 3. Appuyez sur **Enregistrer et faire le reçu**, puis sur **Imprimer**.
 
+![Les frais d’un élève : il reste 80 000 FCFA, chaque partie avec son dernier jour, et le formulaire Enregistrer un paiement](/images/guide/educore/fees-pupil.fr.png)
+
+![Le reçu CDK-R00001 : l’élève, la classe, le moyen de paiement, 30 000 FCFA reçus et 80 000 FCFA à payer](/images/guide/educore/fees-receipt.fr.png)
+
 Zebron ne prend pas le paiement : enregistrez seulement l’argent que l’école a
 reçu. Le reçu porte le jour de l’enregistrement. Un montant plus grand que le reste
 à payer est refusé.
@@ -167,9 +171,13 @@ ensuite le bon paiement. C’est définitif.
 retard**. Un élève est en retard le lendemain de la date d’une tranche qui n’est pas
 toute payée.
 
+![La page Qui doit pour la 6e A : les totaux payé, reste et en retard, puis chaque élève avec son reste à payer](/images/guide/educore/fees-owing.fr.png)
+
 **L’argent du jour :** **Frais → Paiements d’un jour**. Le total est la somme des
 reçus donnés ce jour moins ceux annulés ce jour, par moyen de paiement. Comparez
 chaque soir les espèces avec la caisse.
+
+![L’argent du jour, 215 000 FCFA, par moyen de paiement, puis les reçus ; un reçu annulé est marqué](/images/guide/educore/fees-day.fr.png)
 
 **Une réduction :** dans les frais de l’élève, **Donner une réduction** : le montant
 pour toute l’année et pourquoi. Elle est retirée des dernières tranches. Écrivez 0
@@ -197,3 +205,4 @@ la suppression des données de l’école par vous-même.
 | 0.1 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Première version, pour l’étape 1 (staging seulement) |
 | 0.2 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Images de staging ; classes montrées par niveau (chapitre 4) |
 | 0.3 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 8 : frais, paiements et reçus (staging seulement) |
+| 0.4 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 8 : images de staging |
