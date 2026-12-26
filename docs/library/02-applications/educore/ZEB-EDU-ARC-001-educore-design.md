@@ -3,7 +3,7 @@ id: ZEB-EDU-ARC-001
 title: "Zebron EduCore (design)"
 application: Zebron EduCore
 type: Architecture
-version: 0.1
+version: 0.2
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -227,8 +227,18 @@ never listened to.
 | `tests/integration/educore-action.test.ts` | Who may do what; numbers stay unique; import adds nothing twice; deletion of the other applications leaves the school |
 | `tests/unit/educore.test.ts` | Checks of each form and file; French for every message; the name in one place; not on production |
 
+**On staging, 26 December 2026** (Collège Démo Kolaba, invented pupils): the owner
+opened the school, added classes, gave four roles, imported 40 pupils (a file with
+faulty lines reported each one), moved a pupil, marked one as left and brought them
+back. The teacher saw only their class, no contact details, and was refused another
+class, one of its pupils, the settings and the import. The organization's
+administrator, without a role, saw nothing. Seen in English and French at 375 px;
+the pupils' list and a pupil also at computer width. Not tried there: signing in as
+head, registrar or bursar, and opening a second school.
+
 ## Revision history
 
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-26 | Zebron platform team (written with Claude) | First version, for step 1 |
+| 0.2 | 2026-12-26 | Zebron platform team (written with Claude) | A school opens with its first school year; classes by level; what was checked on staging |
