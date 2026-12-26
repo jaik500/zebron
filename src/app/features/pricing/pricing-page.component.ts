@@ -26,13 +26,27 @@ import { PricingService } from './pricing.service';
   template: `
     <div class="mt-16 min-h-[70vh] bg-slate-50">
       <header class="bg-gradient-to-r from-brand via-brand-via to-brand-end text-white">
-        <div class="mx-auto max-w-6xl px-5 py-8 sm:px-6 lg:px-8">
-          <h1 class="text-3xl font-black sm:text-4xl">{{ t().title }}</h1>
-          <p class="mt-2 max-w-3xl text-white/90">{{ t().intro }}</p>
+        <div class="mx-auto max-w-6xl px-5 py-2 sm:px-6 lg:px-8">
+          <div class="flex items-center gap-1">
+            <h1 class="text-xl font-black leading-7">{{ t().title }}</h1>
+            <!-- Phones: the description is hidden until this button is tapped -->
+            <button
+              type="button"
+              class="-my-1 inline-flex h-9 w-9 items-center justify-center rounded-lg text-white/90 transition hover:bg-always-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white sm:hidden"
+              aria-controls="pricing-intro"
+              [attr.aria-expanded]="introOpen()"
+              [attr.aria-label]="introOpen() ? t().hideIntro : t().showIntro"
+              (click)="introOpen.set(!introOpen())"
+              data-testid="pricing-intro-toggle"
+            >
+              <mat-icon class="!h-5 !w-5 !text-[20px]" aria-hidden="true">info</mat-icon>
+            </button>
+          </div>
+          <p id="pricing-intro" class="text-sm leading-5 text-white/90" [class.max-sm:hidden]="!introOpen()">{{ t().intro }}</p>
         </div>
       </header>
 
-      <div class="mx-auto max-w-6xl px-5 py-8 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-6xl px-5 pb-8 pt-4 sm:px-6 lg:px-8">
         @if (current()?.content; as content) {
           <app-pricing-view [content]="content" [language]="i18n.language()" [(currency)]="currency" />
         } @else {
@@ -64,6 +78,8 @@ export class PricingPageComponent {
 
   protected readonly current = linkedSignal(() => this.pricing());
   protected readonly loading = signal(false);
+  /** Phones only: whether the description under the title is shown. */
+  protected readonly introOpen = signal(false);
   protected readonly t = computed(() => pricingText(this.i18n.language()));
   /** The visitor's currency, until they choose the other one here. */
   protected readonly currency = linkedSignal<PriceCurrency>(() => (this.country.country() === 'CM' ? 'XAF' : 'USD'));

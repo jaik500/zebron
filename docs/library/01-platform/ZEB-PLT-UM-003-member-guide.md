@@ -3,13 +3,13 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.73
+version: 1.74
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-24
 created: 2026-12-05
-last_reviewed: 2026-12-23
+last_reviewed: 2026-12-26
 next_review: 2027-06-06
 classification: Public
 language: en
@@ -74,7 +74,10 @@ administrator manual). The French version of this guide is
 - **The header menu** (☰, top right): your name opens your profile; **Platform**
   lists the applications you can open.
 - **All apps** lists every public application. Click the **star** on a card to
-  add it to **Popular** (remembered in this browser).
+  add it to **Popular** (remembered in this browser). The search at the top
+  finds an app by a word, for example *jobs* or *prices*; on a phone, tap the
+  magnifying glass first. **Zebron prices** is under **For organizations**
+  while prices are published.
 - **Search**: type in the home page box ("What do you need help with?") and
   press Enter. It finds tools and pages, resources, bootcamps, courses, blog
   posts (the whole text) and help articles. Every word must match; small words
@@ -728,3 +731,4 @@ ticket at `/support`.
 | 1.72 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-100 released is no longer marked as being tested. Owner approval needed |
 | 1.72 | 2026-12-24 | Zebron owner | Approved 1.61 to 1.72 ("Approve both") |
 | 1.73 | 2026-12-24 | Zebron platform team (written with Claude) | §12: each notification shows its application; jobs, support requests and appointments are in the list. Owner approval needed |
+| 1.74 | 2026-12-26 | Zebron platform team (written with Claude) | §4: the search on All apps, and the Zebron prices card. Owner approval needed |

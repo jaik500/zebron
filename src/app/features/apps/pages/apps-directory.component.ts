@@ -20,7 +20,7 @@ import { I18nService } from '../../../core/i18n/i18n.service';
 import { AuthService } from '../../../core/services/auth.service';
 import { FeatureConfigService } from '../../../core/services/feature-config.service';
 import { SiteStatusService } from '../../../core/site-status/site-status.service';
-import { PUBLIC_APP_GROUPS, PUBLIC_APPS, PublicApp } from './public-apps';
+import { PUBLIC_APP_GROUPS, PUBLIC_APPS, PublicApp, isListed } from './public-apps';
 
 const FAVORITES_KEY = 'zebron:apps:favorites';
 const OPENS_KEY = 'zebron:apps:opens';
@@ -65,69 +65,66 @@ interface AppCard extends PublicApp {
       <div class="pointer-events-none absolute -right-16 -top-24 h-48 w-48 rounded-full bg-always-white/10 blur-3xl" aria-hidden="true"></div>
       <div class="pointer-events-none absolute -bottom-24 -left-16 h-48 w-48 rounded-full bg-[#89D7B7]/25 blur-3xl" aria-hidden="true"></div>
 
-      <div class="relative mx-auto max-w-7xl px-4 pb-3 pt-3 sm:px-6 lg:px-8">
-        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 lg:flex-nowrap">
-          <h1 class="min-w-0 flex-1 truncate text-xl font-bold tracking-tight sm:text-2xl lg:flex-none">{{ 'Zebron apps' | t }}</h1>
-
-          <!-- Phones: show or hide the search bar -->
-          <button
-            type="button"
-            (click)="mobileSearchOpen.set(!mobileSearchOpen())"
-            aria-controls="apps-search"
-            [attr.aria-expanded]="mobileSearchOpen()"
-            class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/90 transition hover:bg-always-white/15 hover:text-white sm:hidden"
-            [ngClass]="{ 'bg-always-white/15': mobileSearchOpen() }"
-            [attr.aria-label]="(mobileSearchOpen() ? 'Hide search' : 'Search') | t"
-            [title]="(mobileSearchOpen() ? 'Hide search' : 'Search') | t"
-          >
-            <mat-icon aria-hidden="true">{{ mobileSearchOpen() ? 'search_off' : 'search' }}</mat-icon>
-          </button>
-
-          <!-- Search: always shown from tablet up; on phones, below the title when opened -->
-          <div class="relative w-full shrink-0 sm:w-80 lg:ml-auto lg:w-[26rem]" [ngClass]="{ 'max-sm:hidden': !mobileSearchOpen() }">
-            <mat-icon class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 !text-slate-400" aria-hidden="true">search</mat-icon>
-            <input
-              id="apps-search"
-              type="search"
-              class="h-10 w-full rounded-lg border-0 bg-white pl-10 pr-3 text-sm text-slate-900 shadow outline-none ring-0 placeholder:text-slate-400 focus:ring-4 focus:ring-[#89D7B7]/50"
-              [placeholder]="'Search apps, for example jobs or tax' | t"
-              [attr.aria-label]="'Search apps' | t"
-              [value]="search()"
-              (input)="onSearch($event)"
-            />
-          </div>
-        </div>
+      <!-- One row: title (computers; the top bar already names the page), group chips, search -->
+      <div class="relative mx-auto flex max-w-7xl flex-wrap items-start gap-x-2 gap-y-1.5 px-4 py-1.5 sm:flex-nowrap sm:px-6 lg:gap-x-4 lg:px-8">
+        <h1 class="sr-only text-lg font-bold leading-9 tracking-tight lg:not-sr-only lg:shrink-0">{{ 'Zebron apps' | t }}</h1>
 
         <!-- Groups: one line, with More / Hide when they don't fit -->
-        <div class="mt-3 flex items-start gap-1.5">
-          <nav
-            #groupChips
-            class="flex min-w-0 flex-1 flex-wrap gap-1.5"
-            [ngClass]="{ 'max-h-[1.75rem] overflow-hidden': !groupsExpanded() }"
-            [attr.aria-label]="'App groups' | t"
-          >
-            @for (group of visibleGroups(); track group.key) {
-              <a
-                [href]="'#' + group.key"
-                (click)="jumpTo($event, group.key)"
-                class="whitespace-nowrap rounded-full border border-white/30 bg-always-white/10 px-2.5 py-1 text-xs text-white transition hover:border-white/60 hover:bg-always-white/20"
-              >
-                {{ group.title | t }}
-              </a>
-            }
-          </nav>
-
-          @if (groupsOverflow() || groupsExpanded()) {
-            <button
-              type="button"
-              (click)="groupsExpanded.set(!groupsExpanded())"
-              [attr.aria-expanded]="groupsExpanded()"
-              class="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-brand shadow-sm transition hover:bg-teal-50"
+        <nav
+          #groupChips
+          class="my-1 flex min-w-0 flex-1 flex-wrap gap-1.5"
+          [ngClass]="{ 'max-h-[1.75rem] overflow-hidden': !groupsExpanded() }"
+          [attr.aria-label]="'App groups' | t"
+        >
+          @for (group of visibleGroups(); track group.key) {
+            <a
+              [href]="'#' + group.key"
+              (click)="jumpTo($event, group.key)"
+              class="whitespace-nowrap rounded-full border border-white/30 bg-always-white/10 px-2.5 py-1 text-xs text-white transition hover:border-white/60 hover:bg-always-white/20"
             >
-              {{ (groupsExpanded() ? 'Hide' : 'More') | t }}
-              <mat-icon class="!h-4 !w-4 !text-[16px]" aria-hidden="true">{{ groupsExpanded() ? 'expand_less' : 'expand_more' }}</mat-icon>
-            </button>
+              {{ group.title | t }}
+            </a>
           }
+        </nav>
+
+        @if (groupsOverflow() || groupsExpanded()) {
+          <button
+            type="button"
+            (click)="groupsExpanded.set(!groupsExpanded())"
+            [attr.aria-expanded]="groupsExpanded()"
+            class="my-1 inline-flex shrink-0 items-center gap-0.5 rounded-full bg-white px-2.5 py-1 text-xs font-semibold text-brand shadow-sm transition hover:bg-teal-50"
+          >
+            {{ (groupsExpanded() ? 'Hide' : 'More') | t }}
+            <mat-icon class="!h-4 !w-4 !text-[16px]" aria-hidden="true">{{ groupsExpanded() ? 'expand_less' : 'expand_more' }}</mat-icon>
+          </button>
+        }
+
+        <!-- Phones: show or hide the search bar -->
+        <button
+          type="button"
+          (click)="mobileSearchOpen.set(!mobileSearchOpen())"
+          aria-controls="apps-search"
+          [attr.aria-expanded]="mobileSearchOpen()"
+          class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/90 transition hover:bg-always-white/15 hover:text-white sm:hidden"
+          [ngClass]="{ 'bg-always-white/15': mobileSearchOpen() }"
+          [attr.aria-label]="(mobileSearchOpen() ? 'Hide search' : 'Search') | t"
+          [title]="(mobileSearchOpen() ? 'Hide search' : 'Search') | t"
+        >
+          <mat-icon aria-hidden="true">{{ mobileSearchOpen() ? 'search_off' : 'search' }}</mat-icon>
+        </button>
+
+        <!-- Search: always shown from tablet up; on phones, below the chips when opened -->
+        <div class="relative w-full shrink-0 sm:w-56 lg:w-72" [ngClass]="{ 'max-sm:hidden': !mobileSearchOpen() }">
+          <mat-icon class="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 !text-slate-400" aria-hidden="true">search</mat-icon>
+          <input
+            id="apps-search"
+            type="search"
+            class="h-9 w-full rounded-lg border-0 bg-white pl-10 pr-3 text-sm text-slate-900 shadow outline-none ring-0 placeholder:text-slate-400 focus:ring-4 focus:ring-[#89D7B7]/50"
+            [placeholder]="'Search apps, for example jobs or tax' | t"
+            [attr.aria-label]="'Search apps' | t"
+            [value]="search()"
+            (input)="onSearch($event)"
+          />
         </div>
       </div>
     </section>
@@ -254,15 +251,6 @@ interface AppCard extends PublicApp {
                 </div>
               }
             </div>
-
-            <!-- Prices: only once an administrator has published them -->
-            @if (group.key === 'organizations' && siteStatus.pricesPublished()) {
-              <a routerLink="/pricing" class="mt-4 flex items-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 transition hover:border-brand/40 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand/25" data-testid="apps-prices">
-                <mat-icon class="shrink-0 text-emerald-700" aria-hidden="true">sell</mat-icon>
-                <span class="min-w-0 flex-1 text-sm text-slate-700"><strong class="text-navy">{{ 'Zebron prices' | t }}</strong><br />{{ 'What each application and package costs, and what is free.' | t }}</span>
-                <mat-icon class="shrink-0 text-brand" aria-hidden="true">arrow_forward</mat-icon>
-              </a>
-            }
           </section>
         }
       </div>
@@ -293,7 +281,7 @@ export class AppsDirectoryComponent {
   private readonly features = inject(FeatureConfigService);
   private readonly auth = inject(AuthService);
   private readonly i18n = inject(I18nService);
-  protected readonly siteStatus = inject(SiteStatusService);
+  private readonly siteStatus = inject(SiteStatusService);
 
   protected readonly search = signal('');
 
@@ -340,7 +328,8 @@ export class AppsDirectoryComponent {
   private readonly availableApps = computed<AppCard[]>(() => {
     // Re-run when feature settings load.
     this.features.features();
-    return PUBLIC_APPS.filter((app) => !app.featureKey || this.features.isAvailable(app.featureKey)).map((app) => ({
+    const pricesPublished = this.siteStatus.pricesPublished();
+    return PUBLIC_APPS.filter((app) => isListed(app, (key) => this.features.isAvailable(key), pricesPublished)).map((app) => ({
       ...app,
       maintenance: !!app.featureKey && this.features.isInMaintenance(app.featureKey),
     }));

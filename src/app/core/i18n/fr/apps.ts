@@ -161,5 +161,7 @@ export const FR_APPS: Readonly<Record<string, string>> = {
   "For anyone who wants to talk with us": "Pour toute personne qui veut nous parler",
   "Book a time": "Réserver un moment",
   "Zebron prices": "Tarifs Zebron",
+  "For organizations of every size": "Pour les organisations de toute taille",
+  "See prices": "Voir les tarifs",
   "What each application and package costs, and what is free.": "Ce que coûte chaque application et chaque formule, et ce qui est gratuit.",
 };

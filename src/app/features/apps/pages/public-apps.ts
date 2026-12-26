@@ -25,6 +25,8 @@ export interface PublicApp {
   /** Feature switch from Admin → Configuration; hidden when switched off. */
   featureKey?: string;
   requiresSignIn: boolean;
+  /** Listed only while prices are published (Admin → Prices). */
+  needsPrices?: boolean;
   /** Extra words people might search for. */
   keywords: string[];
 }
@@ -37,6 +39,11 @@ export const PUBLIC_APP_GROUPS: PublicAppGroup[] = [
   { key: "organizations", title: "For organizations", description: "Bring your school, nonprofit or company onto Zebron.", icon: "domain", tone: "bg-emerald-50 text-emerald-700" },
   { key: "about", title: "About Zebron", description: "Who we are and how to support the work.", icon: "info", tone: "bg-slate-100 text-slate-600" },
 ];
+
+/** Whether an app may be listed now: switched on, and prices published where it needs them. */
+export function isListed(app: PublicApp, isAvailable: (featureKey: string) => boolean, pricesPublished: boolean): boolean {
+  return (!app.featureKey || isAvailable(app.featureKey)) && (!app.needsPrices || pricesPublished);
+}
 
 export const PUBLIC_APPS: PublicApp[] = [
   {
@@ -224,6 +231,19 @@ export const PUBLIC_APPS: PublicApp[] = [
     route: "/kids",
     requiresSignIn: false,
     keywords: ["children", "kids", "games", "learning", "school", "jeux", "enfants"],
+  },
+  {
+    key: "prices",
+    group: "organizations",
+    title: "Zebron prices",
+    description: "What each application and package costs, and what is free.",
+    audience: "For organizations of every size",
+    action: "See prices",
+    icon: "sell",
+    route: "/pricing",
+    needsPrices: true,
+    requiresSignIn: false,
+    keywords: ["price", "pricing", "cost", "fees", "packages", "plans", "subscription", "free", "tarif", "prix", "coût", "cout", "formule", "abonnement", "gratuit"],
   },
   {
     key: "apply",

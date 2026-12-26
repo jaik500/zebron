@@ -19,6 +19,7 @@ import {
   readPublishedPricing,
 } from '../../src/app/core/pricing/pricing-core';
 import { APPLICATION_DEFINITIONS } from '../../src/app/core/registries/application.registry';
+import { PUBLIC_APPS, isListed } from '../../src/app/features/apps/pages/public-apps';
 import { pricingText } from '../../src/app/features/pricing/pricing.i18n';
 import { registerPricing } from '../../src/server/pricing';
 
@@ -237,10 +238,27 @@ describe('GET /api/pricing', () => {
 });
 
 describe('links to the prices', () => {
+  it('All apps and the site search list a searchable card, only once prices are published', () => {
+    const cards = PUBLIC_APPS.filter((app) => app.route === '/pricing');
+    expect(cards).toHaveLength(1);
+    const [card] = cards;
+    expect(card.group).toBe('organizations');
+    expect(isListed(card, () => true, false)).toBe(false);
+    expect(isListed(card, () => true, true)).toBe(true);
+    for (const word of ['price', 'pricing', 'cost', 'tarif', 'prix']) expect(card.keywords).toContain(word);
+    for (const text of [card.title, card.description, card.audience, card.action]) expect(FRENCH[text], text).toBeTruthy();
+    // The other apps never depend on published prices, only on their switch.
+    const others = PUBLIC_APPS.filter((app) => app !== card);
+    expect(others.every((app) => isListed(app, () => true, false))).toBe(true);
+    expect(others.filter((app) => app.featureKey).some((app) => isListed(app, () => false, true))).toBe(false);
+    for (const file of ['src/app/features/apps/pages/apps-directory.component.ts', 'src/app/features/search/site-search.service.ts']) {
+      expect(readFileSync(file, 'utf8'), file).toContain('siteStatus.pricesPublished()');
+    }
+  });
+
   it('show only once prices are published', () => {
     for (const file of [
       'src/app/core/components/footer/footer.components.ts',
-      'src/app/features/apps/pages/apps-directory.component.ts',
       'src/app/features/cameroon/cameroon-home.component.ts',
       'src/app/features/partner/contract/organization-contract.component.ts',
     ]) {

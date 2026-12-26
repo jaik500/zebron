@@ -3,13 +3,13 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.73
+version: 1.74
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-24
 created: 2026-12-05
-last_reviewed: 2026-12-23
+last_reviewed: 2026-12-26
 next_review: 2027-06-06
 classification: Public
 language: fr
@@ -81,7 +81,10 @@ guide est `ZEB-PLT-UM-003-member-guide.md`.
   **Platform** liste les applications que vous pouvez ouvrir.
 - **All apps** liste toutes les applications publiques. Cliquez sur
   l’**étoile** d’une carte pour l’ajouter aux favoris (gardés dans ce
-  navigateur).
+  navigateur). La recherche en haut de la page trouve une application par un
+  mot, par exemple *emploi* ou *tarifs* ; sur téléphone, touchez d’abord la
+  loupe. **Tarifs Zebron** se trouve dans **Pour les organisations** tant que
+  des tarifs sont publiés.
 - **Rechercher** : tapez dans la case de l’accueil et appuyez sur Entrée. La
   recherche trouve les outils et pages, ressources, bootcamps, cours, articles
   de blog (tout le texte) et articles d’aide. Chaque mot doit correspondre ;
@@ -806,3 +809,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.72 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Ce que ZEB-PLT-RN-100 a publié n'est plus marqué « en cours d'essai ». Approbation du propriétaire nécessaire |
 | 1.72 | 2026-12-24 | Zebron owner | Approuvé 1.61 à 1.72 ("Approve both") |
 | 1.73 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | §12 : chaque notification indique son application ; emplois, demandes d’assistance et rendez-vous sont dans la liste. Approbation du propriétaire nécessaire |
+| 1.74 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §4 : la recherche de la page des applications et la carte Tarifs Zebron. Approbation du propriétaire nécessaire |

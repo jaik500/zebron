@@ -7,7 +7,8 @@ import { CategoryService } from '../../core/services/category.service';
 import { FeatureConfigService } from '../../core/services/feature-config.service';
 import { LoggerService } from '../../core/services/logger.service';
 import { ResourceService } from '../../core/services/resource.service';
-import { PUBLIC_APPS } from '../apps/pages/public-apps';
+import { SiteStatusService } from '../../core/site-status/site-status.service';
+import { PUBLIC_APPS, isListed } from '../apps/pages/public-apps';
 import { BlogService } from '../blog/blog.service';
 import { CourseService } from '../courses/course.service';
 import { PublicKnowledgeService } from '../knowledge/public-knowledge.service';
@@ -29,6 +30,8 @@ export interface SiteSearchItem {
   body: string;
   /** Shown as a note, e.g. "Sign in to use". */
   note?: string;
+  /** Found only while prices are published (Admin → Prices). */
+  needsPrices?: boolean;
 }
 
 export interface SiteSearchResult extends SiteSearchItem {
@@ -62,6 +65,7 @@ export class SiteSearchService {
   private readonly blog = inject(BlogService);
   private readonly courses = inject(CourseService);
   private readonly knowledge = inject(PublicKnowledgeService);
+  private readonly siteStatus = inject(SiteStatusService);
   private readonly logger = inject(LoggerService);
 
   private cache: { key: string; items: Promise<SiteSearchItem[]> } | null = null;
@@ -82,7 +86,10 @@ export class SiteSearchService {
       return [];
     }
     const items = await this.items();
+    // Checked at each search: the site status can arrive after the items were loaded.
+    const pricesPublished = this.siteStatus.pricesPublished();
     return items
+      .filter((item) => !item.needsPrices || pricesPublished)
       .map((item) => scoreItem(item, words))
       .filter((result): result is SiteSearchResult => result !== null)
       .sort((a, b) => b.score - a.score || a.title.localeCompare(b.title));
@@ -106,7 +113,7 @@ export class SiteSearchService {
 
     const categoryById = new Map(categories.map((category) => [category.id, category]));
 
-    const tools: SiteSearchItem[] = PUBLIC_APPS.filter((app) => !app.featureKey || this.features.isAvailable(app.featureKey)).map((app) => ({
+    const tools: SiteSearchItem[] = PUBLIC_APPS.filter((app) => isListed(app, (key) => this.features.isAvailable(key), true)).map((app) => ({
       kind: 'tool',
       title: app.title,
       summary: app.description,
@@ -114,6 +121,7 @@ export class SiteSearchService {
       keywords: [app.audience, ...app.keywords].join(' '),
       body: '',
       note: app.requiresSignIn && !signedIn ? 'Sign in to use' : undefined,
+      needsPrices: app.needsPrices,
     }));
 
     const resourceItems: SiteSearchItem[] = resources.map((resource) => {
