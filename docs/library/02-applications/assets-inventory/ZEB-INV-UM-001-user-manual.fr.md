@@ -3,7 +3,7 @@ id: ZEB-INV-UM-001
 title: "Zebron Équipements et inventaire : Manuel d'utilisation"
 application: Zebron Assets & Inventory
 type: User manual
-version: 1.5
+version: 1.6
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -286,8 +286,10 @@ coûts et les valeurs. Les ventes de Zebron POS baissent le stock toutes seules.
    comme nouvel article**.
 3. Appuyez sur **Lier … produits**. Les quantités et les prix ne changent pas.
 
-Ensuite, le nom, le code-barres et l'unité se modifient dans **Stock**. Le prix
-de vente reste dans Zebron POS, page **Produits**, pour chaque magasin.
+Ensuite, les noms, la photo, le code-barres et l'unité se modifient dans **Stock**,
+une fois pour tous vos magasins. Le prix de vente reste dans Zebron POS, page
+**Produits**, pour chaque magasin. Si un produit de la caisse avait déjà une photo et
+que l'article n'en avait pas, l'article la reprend.
 
 ### Ajouter un article
 
@@ -295,6 +297,19 @@ Trois points → **Nouvel article en stock**. Choisissez **Compté par** (l'unit
 ou le kilogramme) ; cela ne change plus une fois l'article en stock. Ajoutez le
 code-barres, une catégorie, la façon dont vous l'achetez (par exemple un carton
 de 24), le coût habituel, et cochez **A une date de péremption** si besoin.
+
+**Les noms en français et en anglais.** Remplissez **Nom en français**, **Nom en
+anglais** ou les deux ; un seul suffit. Chaque personne, et chaque caisse, voit le nom
+dans sa langue, ou le seul qui existe. La recherche trouve les deux. Un article que
+vous aviez déjà a un seul nom : ouvrez-le avec **Modifier l’article** et mettez le nom dans
+l'autre case s'il est en anglais. Zebron ne traduit pas les noms tout seul.
+
+**Photo (facultatif).** **Prendre une photo** (téléphones et tablettes) ou **Choisir
+une image**. Les caisses la montrent aux caissiers. Utilisez vos propres photos de vos
+articles, sur un fond uni. Zebron réduit la photo. Les gestionnaires et au-dessus la
+changent ; seules les personnes de votre organisation la voient.
+
+![Modifier l’article : les deux noms et la photo](/images/guide/inventory/stock-item.fr.png)
 
 **Pas de code-barres sur la marchandise ?** Ouvrez l'article, trois points →
 **Lui donner un code**, puis **Imprimer son code**. Les caisses et les
@@ -863,4 +878,5 @@ au support Zebron avec l'étiquette de l'élément et une capture d'écran :
 | 1.2 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | §2 et demandes d'achat : Mes approbations. Approbation du propriétaire nécessaire |
 | 1.3 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Service d’aide : désactiver les délais de réponse vide la liste des retards. Approbation du propriétaire nécessaire |
 | 1.4 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitres 11 et 12 : images de la carte, de l’avertissement et de Signaler un problème. Approbation du propriétaire nécessaire |
-| 1.5 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 18 : exporter et supprimer les données. Approbation du propriétaire nécessaire |
+| 1.5 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : noms en français et en anglais, et photo, pour chaque article en stock. Approbation du propriétaire nécessaire |
+| 1.6 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 18 : exporter et supprimer les données. Approbation du propriétaire nécessaire |

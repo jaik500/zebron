@@ -1,6 +1,6 @@
 [
   {
-    "origin": ["https://zebron.org", "https://www.zebron.org", "http://localhost:4200"],
+    "origin": ["https://zebron.org", "https://www.zebron.org", "http://localhost:4200", "https://zebron-pos-app.web.app", "https://zebron-pos-app.firebaseapp.com"],
     "method": ["GET", "HEAD"],
     "responseHeader": ["Content-Type", "Content-Length", "Content-Range", "Content-Disposition"],
     "maxAgeSeconds": 3600

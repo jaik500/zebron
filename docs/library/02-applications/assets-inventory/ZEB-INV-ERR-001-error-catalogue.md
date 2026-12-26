@@ -3,7 +3,7 @@ id: ZEB-INV-ERR-001
 title: "Zebron Assets & Inventory: Error catalogue"
 application: Zebron Assets & Inventory
 type: Error catalogue
-version: 0.10
+version: 0.11
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -74,6 +74,8 @@ tag of the item, the device and browser, and a screenshot.
 | ZINV-STK-013 | More received than sent | Low |
 | ZINV-STK-014 | Batches hold more than the stock | Low |
 | ZINV-STK-015 | Totals asked again too soon | Low |
+| ZINV-STK-016 | The picture is not usable | Low |
+| ZINV-STK-017 | The picture belongs to the catalogue | Low |
 | ZINV-CNT-001 | The count is closed | Medium |
 | ZINV-CNT-002 | Answers still on the phone | Medium |
 | ZINV-CNT-003 | Nothing chosen to count | Low |
@@ -583,6 +585,8 @@ correct it first.
 | ZINV-STK-013 | "…: … were sent. Record the extra ones as received stock." | More arrived than was sent | Receive the quantity sent, then **Receive stock** for the rest | None |
 | ZINV-STK-014 | "…: the batches hold more than the … in stock." | Batches corrected above the stock | Lower the batches, or correct the stock first | No screen uses this yet |
 | ZINV-STK-015 | "These figures were made less than a minute ago." | **Work out the totals again** pressed twice | Wait a minute | None |
+| ZINV-STK-016 | "The picture could not be saved. Choose another JPEG, PNG or WebP picture." | The file is not a JPEG, PNG or WebP picture, or is over 60 KB after the page made it small | Choose another picture. The item or product itself: in Zebron nothing is saved; at the till the product is saved without the picture | `readPhoto` in `inventory-core.ts` |
+| ZINV-STK-017 | "The picture of “…” comes from the catalogue. Change it in Zebron (Assets and inventory → Stock)." | The till tried to change the picture of a product linked to the catalogue (linked while the form was open) | Change it on the stock item | `saveProductPhoto` in `inventory-stock.ts` |
 
 ## ZINV-CNT: counts
 
@@ -751,4 +755,5 @@ change while another person could; a ticket changed by its problem.
 | 0.7 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-100 released is no longer marked as being tested. Owner approval needed |
 | 0.8 | 2026-12-23 | Zebron platform team (written with Claude) | Phase 4: `ZINV-AUT`, `ZINV-INV`, `ZINV-BAS`, `ZINV-FND` and `ZINV-AST-010` |
 | 0.9 | 2026-12-23 | Zebron platform team (written with Claude) | Phase 5: `ZINV-SVC`, `ZINV-PRB` and `ZINV-CHG` |
-| 0.10 | 2026-12-25 | Zebron platform team (written with Claude) | `ZINV-ACC-006` (exporting the organization's inventory) |
+| 0.10 | 2026-12-24 | Zebron platform team (written with Claude) | `ZINV-STK-016` and `ZINV-STK-017` (pictures of products) |
+| 0.11 | 2026-12-25 | Zebron platform team (written with Claude) | `ZINV-ACC-006` (exporting the organization's inventory) |

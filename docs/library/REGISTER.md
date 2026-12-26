@@ -163,8 +163,9 @@ Status: **Draft** (being written, not for customers or training), **Approved**,
 | ZEB-PLT-RN-113 | 2026-12-25: Organization application, the package wanted | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-113-2026-12-25.md` |
 | ZEB-PLT-RN-114 | 2026-12-25: pictures in the till guides | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-114-2026-12-25.md` |
 | ZEB-PLT-RN-115 | 2026-12-25: note on hidden prices | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-115-2026-12-25.md` |
-| ZEB-PLT-RN-116 | 2026-12-25: compact Staff & Access Management | see notes | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-116-2026-12-25.md` |
+| ZEB-PLT-RN-116 | 2026-12-25: compact Staff & Access Management | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-116-2026-12-25.md` |
 | ZEB-PLT-RN-117 | 2026-12-25: inventory map | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-117-2026-12-25.md` |
+| ZEB-PLT-RN-118 | 2026-12-26: product pictures and names in French and English | see notes | Approved | Internal | `01-platform/release-notes/ZEB-PLT-RN-118-2026-12-26.md` |
 | ZEB-PLT-RN-119 | 2026-12-25: export and delete an organization's inventory | not released | Draft | Internal | `01-platform/release-notes/ZEB-PLT-RN-119-2026-12-25.md` |
 
 The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
@@ -176,7 +177,7 @@ The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 
 | ID | Title | Version | Status | Class. | Lang. | Next review | File |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| ZEB-POS-UM-001 | Cashier and manager manual | 1.6 | Approved (1.6 awaiting approval) | Public | en, fr | 2027-06-05 | `02-applications/pos/ZEB-POS-UM-001-user-manual.md`, `.fr.md` |
+| ZEB-POS-UM-001 | Cashier and manager manual | 1.7 | Approved (1.6 and 1.7 awaiting approval) | Public | en, fr | 2027-06-05 | `02-applications/pos/ZEB-POS-UM-001-user-manual.md`, `.fr.md` |
 | ZEB-POS-ERR-001 | Error catalogue (including offline synchronization) | — | Planned (with the POS move onto the platform) | Internal | en | — | — |
 | ZEB-POS-SOP-001 | Opening a store for the day | — | Planned | Public | fr, en | — | — |
 
@@ -191,9 +192,9 @@ The older architecture notes were archived when ZEB-PLT-ARC-001 was approved
 
 | ID | Title | Version | Status | Class. | Lang. | Next review | File |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| ZEB-INV-ARC-001 | Zebron Assets & Inventory (design: assets, configuration items and relationships, tags and scanning, stock, purchasing, automation, help desk) | 0.18 | Draft (phases 1 to 5 on zebron.org since 23 December 2026) | Internal | en | — | `02-applications/assets-inventory/ZEB-INV-ARC-001-assets-and-inventory.md` |
-| ZEB-INV-UM-001 | User manual | 1.5 | Approved (1.3 to 1.5 awaiting approval) | Public | en, fr | 2027-06-24 | `02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.md`, `.fr.md` |
-| ZEB-INV-ERR-001 | Error catalogue (`ZINV-…`) | 0.10 | Draft | Internal | en | — | `02-applications/assets-inventory/ZEB-INV-ERR-001-error-catalogue.md` |
+| ZEB-INV-ARC-001 | Zebron Assets & Inventory (design: assets, configuration items and relationships, tags and scanning, stock, purchasing, automation, help desk) | 0.19 | Draft (phases 1 to 5 on zebron.org since 23 December 2026) | Internal | en | — | `02-applications/assets-inventory/ZEB-INV-ARC-001-assets-and-inventory.md` |
+| ZEB-INV-UM-001 | User manual | 1.6 | Approved (1.3 to 1.6 awaiting approval) | Public | en, fr | 2027-06-24 | `02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.md`, `.fr.md` |
+| ZEB-INV-ERR-001 | Error catalogue (`ZINV-…`) | 0.11 | Draft | Internal | en | — | `02-applications/assets-inventory/ZEB-INV-ERR-001-error-catalogue.md` |
 
 ### Appointments
 
@@ -214,11 +215,11 @@ For Zebron employees. Start with the training plan (TM-002).
 
 | ID | Title | Version | Status | Class. | Lang. | Next review | File |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| ZEB-OPS-TM-001 | Zebron staff training: Feature map | 1.17 | Approved (1.3 to 1.17 awaiting approval) | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-001-feature-map.md`, `.fr.md` |
+| ZEB-OPS-TM-001 | Zebron staff training: Feature map | 1.18 | Approved (1.3 to 1.18 awaiting approval) | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-001-feature-map.md`, `.fr.md` |
 | ZEB-OPS-TM-002 | Zebron staff training: Training plan by role | 1.2 | Approved (1.1 awaiting approval) | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-002-training-plan.md`, `.fr.md` |
-| ZEB-OPS-TM-003 | Zebron staff training: Application modules | 1.22 | Approved (1.16 to 1.22 awaiting approval) | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-003-application-modules.md`, `.fr.md` |
+| ZEB-OPS-TM-003 | Zebron staff training: Application modules | 1.23 | Approved (1.16 to 1.23 awaiting approval) | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-003-application-modules.md`, `.fr.md` |
 | ZEB-OPS-TM-004 | Zebron staff training: Trainer guide and sign-off checklist | 1.0 | Approved | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-004-trainer-guide.md`, `.fr.md` |
-| ZEB-OPS-TM-005 | Zebron staff training: Technical support track | 1.12 | Approved (1.2, 1.4 to 1.12 awaiting approval) | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-005-technical-support-track.md`, `.fr.md` |
+| ZEB-OPS-TM-005 | Zebron staff training: Technical support track | 1.13 | Approved (1.2, 1.4 to 1.13 awaiting approval) | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-005-technical-support-track.md`, `.fr.md` |
 | ZEB-OPS-TM-006 | Zebron staff training: Configure the platform from start to finish | 0.5 | Draft (awaiting owner approval) | Internal | en, fr | 2027-06-23 | `03-business-operations/training/ZEB-OPS-TM-006-configure-the-platform.md`, `.fr.md` |
 
 ### Partnerships: agreement and outreach templates

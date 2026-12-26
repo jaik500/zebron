@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Formation des employés Zebron : Carte des fonctionnalités"
 application: Business operations
 type: Training workbook
-version: 1.17
+version: 1.18
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -114,6 +114,7 @@ le [registre](../../REGISTER.md). Cette carte correspond à la version
 | Vos données : exporter et supprimer l’inventaire (le POS l’avait déjà) | Un zip avec tout et les photos ; suppression après 30 jours, annulable jusque-là | Propriétaire et administrateurs exportent ; seul un propriétaire supprime | **Administration → Vos données** | **S** | 17 | [Manuel](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.fr.md) §14 |
 | Accès aux applications | Choisir le rôle le plus bas qui peut voir, ouvrir, modifier et supprimer dans Zebron POS et Équipements et inventaire ; plus strict que les rôles, jamais plus large | Propriétaire, administrateurs | **Administration → Accès aux applications** | ✔ | 17 | [Manuel](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.fr.md) §6 |
 | Remboursements et Ajuster le stock à la caisse | Rembourser la marchandise d’un reçu ; corriger le stock avec une raison | Gestionnaires | Caisse : **Journal**, **Produits** | ✔ | 13 | Manuel POS §11, §13 |
+| Photos des produits, **Trouver un article**, noms en français et en anglais | Des photos à la caisse pour les caissiers qui ne connaissent pas la marchandise ; chaque caisse montre le nom dans sa langue | Le personnel voit ; les gestionnaires ajoutent | Caisse : **Trouver un article**, **Produits** ; **Équipements et inventaire → Stock** | ✔ | 13, 17 | Manuel POS §6, §11 |
 
 > **Zebron POS :** son site réel a ouvert le 5 décembre 2026
 > ([RN-004](../../01-platform/release-notes/ZEB-PLT-RN-004-2026-12-05.md)) ; aucune
@@ -179,4 +180,5 @@ les organisations :
 | 1.14 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Équipements et inventaire, phase 5, service d’aide (ZEB-PLT-RN-103). Approbation du propriétaire nécessaire |
 | 1.15 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Page Tarifs et Admin → Prices (ZEB-PLT-RN-111). Approbation du propriétaire nécessaire |
 | 1.16 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | Formulaire de demande : la formule souhaitée (ZEB-PLT-RN-113). Approbation du propriétaire nécessaire |
-| 1.17 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | Exporter et supprimer l’inventaire d’une organisation (site d’essai). Approbation du propriétaire nécessaire |
+| 1.17 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Photos des produits, Trouver un article et noms en deux langues. Approbation du propriétaire nécessaire |
+| 1.18 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | Exporter et supprimer l’inventaire d’une organisation (site d’essai). Approbation du propriétaire nécessaire |

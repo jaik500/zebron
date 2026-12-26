@@ -555,7 +555,7 @@ interface PageSearchItem {
                     <form #inviteForm="ngForm" inviteForm class="mb-2 block rounded-lg border border-gray-200 bg-gray-50 p-3" aria-labelledby="invite-form-title" (ngSubmit)="sendInvitation(inviteForm)">
                       <h4 id="invite-form-title" class="text-sm font-semibold text-gray-900">{{ 'Invite a team member' | t }}</h4>
 
-                      <div class="mt-3 grid gap-3 sm:grid-cols-[minmax(0,1fr)_12rem] lg:grid-cols-[minmax(0,1fr)_12rem_auto]">
+                      <div class="mt-3 grid gap-3 sm:grid-cols-[minmax(0,1fr)_14rem] lg:grid-cols-[minmax(0,1fr)_14rem_auto]">
                         <mat-form-field appearance="outline" class="zb-field zb-field--flush zb-field--dense" subscriptSizing="dynamic">
                           <mat-label>{{ 'Email address' | t }}</mat-label>
                           <input matInput
@@ -640,7 +640,7 @@ interface PageSearchItem {
                   </mat-form-field>
                 </div>
 
-                <div class="w-full sm:w-52">
+                <div class="w-full sm:w-60">
                   <mat-form-field appearance="outline" class="zb-field zb-field--flush zb-field--dense" subscriptSizing="dynamic">
                     <mat-label>{{ 'Membership status' | t }}</mat-label>
                     <mat-select id="memberStatus" [value]="statusFilter()" (selectionChange)="setStatusFilter($event.value)">

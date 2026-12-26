@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Zebron staff training: Technical support track"
 application: Business operations
 type: Training workbook
-version: 1.12
+version: 1.13
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -317,6 +317,10 @@ with Zebron POS alone):
 | Only … in stock here (ZINV-STK-003) | They take away more than is recorded. Count or correct first |
 | Someone recorded a wrong delivery | Nothing is deleted. **Correct the stock** |
 | The refund is refused (ZINV-RFD-004) | The sale is still on an offline till. Bring that till online |
+| A picture does not show on a till | Is that till online? It downloads pictures a few seconds after it opens and tries again after some minutes. If no till shows it, open the product: was a picture added? Selling never needs it |
+| The picture is refused (ZINV-STK-016) | Another JPEG, PNG or WebP picture. A photo taken with the phone's own camera works |
+| Where do I change the picture or the names? (ZINV-STK-017) | Linked to the catalogue: **Assets and inventory → Stock**. Not linked: the till, **Products** |
+| The till shows a product in the wrong language | The product has only one name. A manager adds the other |
 | The stock number is not the sum of what happened | Escalate as urgent, with the item and location. Do not correct it first |
 
 **Map and tickets about equipment:**
@@ -862,3 +866,4 @@ number of sales, exact message, and "nothing was cleared".
 | 1.10 | 2026-12-23 | Zebron platform team (written with Claude) | What ZEB-PLT-RN-100 released is no longer marked as being tested. Owner approval needed |
 | 1.11 | 2026-12-23 | Zebron platform team (written with Claude) | Questions about reminders, automatic rules, invoices and found items. Owner approval needed |
 | 1.12 | 2026-12-23 | Zebron platform team (written with Claude) | Questions about the help desk. Owner approval needed |
+| 1.13 | 2026-12-24 | Zebron platform team (written with Claude) | Questions about pictures and names of products. Owner approval needed |

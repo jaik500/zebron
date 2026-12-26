@@ -14,7 +14,7 @@ import { FIELD_STYLES } from '../inventory-ui';
 import { InventoryService } from '../inventory.service';
 import { CameraViewComponent } from '../scan/camera-view.component';
 import { SavedCount, countStorage, phoneId } from './count-storage';
-import { COUNT_LABELS, COUNT_TYPE_LABELS, CountResult, PILLS, StockCount, StockUnit, answer, confirmPage, pageLines, quantity, readQuantity, round3, signed, unsentLines } from './stock-model';
+import { COUNT_LABELS, COUNT_TYPE_LABELS, CountResult, PILLS, StockCount, StockUnit, answer, confirmPage, pageLines, quantity, readQuantity, round3, signed, unsentLines, Names, nameIn } from './stock-model';
 import { StockService } from './stock.service';
 
 const OPEN = ['open', 'recount'];
@@ -69,7 +69,7 @@ const SEND_WAIT_MS = 12_000;
 
         @if (current(); as product) {
           <form class="card mt-3 p-3" (ngSubmit)="write(product, false)" data-testid="count-current">
-            <p class="m-0 text-base font-semibold text-navy">{{ product.name }}</p>
+            <p class="m-0 text-base font-semibold text-navy">{{ nameOf(product) }}</p>
             <p class="m-0 text-sm text-slate-600">
               @if (countedOf()[product.id]; as line) { {{ 'Counted so far: {qty}' | t: { qty: amount(line.counted ?? 0, product.unit) } }} }
               @if (!item.blind) { {{ 'In stock: {qty}' | t: { qty: amount(product.stock, product.unit) } }} }
@@ -99,7 +99,7 @@ const SEND_WAIT_MS = 12_000;
           <ul class="card m-0 mt-2 list-none divide-y divide-slate-100 p-0 text-sm" data-testid="count-list">
             @for (product of shown(); track product.id) {
               <li><button type="button" class="flex w-full items-center gap-2 px-3 py-2.5 text-left hover:bg-brand-faint" (click)="choose(product)">
-                <span class="min-w-0 flex-1 truncate">{{ product.name }}</span>
+                <span class="min-w-0 flex-1 truncate">{{ nameOf(product) }}</span>
                 @if (countedOf()[product.id]; as line) { <strong class="text-emerald-700">{{ amount(line.counted ?? 0, product.unit) }}</strong> } @else { <span class="text-slate-400">—</span> }
               </button></li>
             } @empty {
@@ -224,7 +224,7 @@ export class CountComponent {
   protected readonly doneCount = computed(() => this.list().filter((product) => this.countedOf()[product.id]).length);
   protected readonly matching = computed(() => {
     const text = this.find().trim().toLowerCase();
-    return this.list().filter((product) => (!this.left() || !this.countedOf()[product.id]) && (!text || product.name.toLowerCase().includes(text) || product.codes.some((code) => code.toLowerCase().includes(text))));
+    return this.list().filter((product) => (!this.left() || !this.countedOf()[product.id]) && (!text || [product.name, product.nameFr, product.nameEn].some((name) => name?.toLowerCase().includes(text)) || product.codes.some((code) => code.toLowerCase().includes(text))));
   });
   protected readonly shown = computed(() => this.matching().slice(0, 100));
   protected readonly current = computed(() => this.saved()?.products.find((product) => product.id === this.currentId()) ?? null);
@@ -301,7 +301,7 @@ export class CountComponent {
       count,
       products: products
         .filter((product) => (!count.category || product.category === count.category) && (product.active || product.stock !== 0))
-        .map(({ id, name, unit, stock, codes, barcode }) => ({ id, name, unit, stock, codes, barcode })),
+        .map(({ id, name, nameFr, nameEn, unit, stock, codes, barcode }) => ({ id, name, nameFr, nameEn, unit, stock, codes, barcode })),
       assets,
       offset: Math.round(clock),
       // The phone's own copy wins; without one, what it sent before.
@@ -369,9 +369,13 @@ export class CountComponent {
       this.find.set('');
       const counted = round3((this.countedOf()[product.id]?.counted ?? 0) + 1);
       this.keep({ productId: product.id, counted });
-      return this.say(`${product.name}: ${this.amount(counted, product.unit)}`);
+      return this.say(`${this.nameOf(product)}: ${this.amount(counted, product.unit)}`);
     }
     this.choose(product);
+  }
+
+  protected nameOf(product: Names): string {
+    return nameIn(product, this.i18n.language());
   }
 
   protected choose(product: { id: string }): void {
@@ -386,13 +390,13 @@ export class CountComponent {
     });
   }
 
-  protected write(product: { id: string; name: string; unit: StockUnit }, more: boolean): void {
+  protected write(product: Names & { id: string; unit: StockUnit }, more: boolean): void {
     const value = readQuantity(this.typed, product.unit, true);
     if (value === null) return this.say(this.i18n.t(product.unit === 'kg' ? 'Enter a quantity, 0 if there is none.' : 'Enter a whole quantity, 0 if there is none.'), false);
     const counted = more ? round3((this.countedOf()[product.id]?.counted ?? 0) + value) : value;
     this.keep({ productId: product.id, counted });
     this.currentId.set('');
-    this.say(`${product.name}: ${this.amount(counted, product.unit)}`);
+    this.say(`${this.nameOf(product)}: ${this.amount(counted, product.unit)}`);
   }
 
   /** Sends the pages the server does not have yet, one after the other. */

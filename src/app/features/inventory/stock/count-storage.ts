@@ -12,7 +12,7 @@ export interface SavedCount {
   key: string;
   count: StockCount;
   /** The products to count, or the equipment expected (verification). */
-  products: Pick<StockProduct, 'id' | 'name' | 'unit' | 'stock' | 'codes' | 'barcode'>[];
+  products: Pick<StockProduct, 'id' | 'name' | 'nameFr' | 'nameEn' | 'unit' | 'stock' | 'codes' | 'barcode'>[];
   assets: { tag: string; name: string }[];
   /** Server clock minus this phone's clock, in milliseconds. */
   offset: number;

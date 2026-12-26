@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Formation des employés Zebron : Parcours assistance technique"
 application: Business operations
 type: Training workbook
-version: 1.12
+version: 1.13
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -328,6 +328,10 @@ inventaire (les remboursements aussi avec Zebron POS seul) :
 | Seulement … en stock ici (ZINV-STK-003) | On retire plus que ce qui est enregistré. Comptez ou corrigez d’abord |
 | Une livraison a été mal enregistrée | Rien ne se supprime. **Corriger le stock** |
 | Le remboursement est refusé (ZINV-RFD-004) | La vente est encore sur une caisse hors ligne. Remettez cette caisse en ligne |
+| Une photo ne s’affiche pas sur une caisse | Cette caisse est-elle en ligne ? Elle télécharge les photos quelques secondes après son ouverture et réessaie après quelques minutes. Si aucune caisse ne la montre, ouvrez le produit : une photo a-t-elle été ajoutée ? Vendre n’en a jamais besoin |
+| La photo est refusée (ZINV-STK-016) | Une autre image JPEG, PNG ou WebP. Une photo prise avec l’appareil du téléphone convient |
+| Où changer la photo ou les noms ? (ZINV-STK-017) | Produit lié au catalogue : **Équipements et inventaire → Stock**. Non lié : la caisse, **Produits** |
+| La caisse montre un produit dans la mauvaise langue | Le produit a un seul nom. Un gérant ajoute l’autre |
 | Le stock n’est pas la somme de ce qui s’est passé | À transmettre en urgence, avec l’article et le lieu. Ne le corrigez pas d’abord |
 
 **Carte et demandes sur les équipements :**
@@ -894,3 +898,4 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | 1.10 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Ce que ZEB-PLT-RN-100 a publié n'est plus marqué « en cours d'essai ». Approbation du propriétaire nécessaire |
 | 1.11 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Questions sur les rappels, les règles automatiques, les factures et les objets trouvés. Approbation du propriétaire nécessaire |
 | 1.12 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Questions sur le service d’aide. Approbation du propriétaire nécessaire |
+| 1.13 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Questions sur les photos et les noms des produits. Approbation du propriétaire nécessaire |
