@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Formation des employés Zebron : Parcours assistance technique"
 application: Business operations
 type: Training workbook
-version: 1.15
+version: 1.16
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -331,6 +331,7 @@ inventaire (les remboursements aussi avec Zebron POS seul) :
 | **Performance** diffère du rapport Z | Choisissez le même jour et la même caisse. Les ventes arrivées après la clôture font la différence : la liste le dit. Sinon, transmettez avec le magasin, le jour et les deux totaux |
 | **Performance** affiche « pas de comparaison » | C’est voulu : pas de chiffres à toutes ces dates |
 | Les dernières ventes manquent dans **Performance** | Elle s’arrête à la dernière heure pleine. Pour les suivantes : le **Journal**. Une caisse est-elle hors ligne ? Remettez-la en ligne |
+| Le **Journal** montre d’autres heures que mon téléphone | C’est voulu : ce sont celles du magasin. La page le dit en bas. **Mobile money** et **Clôturer la journée** suivent l’heure de l’appareil |
 | Une photo ne s’affiche pas sur une caisse | Cette caisse est-elle en ligne ? Elle télécharge les photos quelques secondes après son ouverture et réessaie après quelques minutes. Si aucune caisse ne la montre, ouvrez le produit : une photo a-t-elle été ajoutée ? Vendre n’en a jamais besoin |
 | La photo est refusée (ZINV-STK-016) | Une autre image JPEG, PNG ou WebP. Une photo prise avec l’appareil du téléphone convient |
 | Où changer la photo ou les noms ? (ZINV-STK-017) | Produit lié au catalogue : **Équipements et inventaire → Stock**. Non lié : la caisse, **Produits** |
@@ -919,3 +920,4 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | 1.15 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Questions sur la performance des ventes. Approbation du propriétaire nécessaire |
 | 1.15 | 2026-12-26 | Zebron owner | Approuvé 1.15 ("i approve") |
 | 1.15 | 2026-12-26 | Zebron owner | Approuvé 1.2, 1.4 à 1.14 ("Approve them all") |
+| 1.16 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Les heures du journal de la caisse. Approbation du propriétaire nécessaire |

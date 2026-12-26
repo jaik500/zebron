@@ -3,7 +3,7 @@ id: ZEB-POS-UM-001
 title: "Zebron POS: Cashier and manager manual"
 application: Zebron POS
 type: User manual
-version: 1.11
+version: 1.12
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -389,6 +389,10 @@ header. In the row below it, choose the day, filter by till or cashier, or tick
 **Only cancels, removals and reprints**. Sales made offline appear once the
 till has sent them.
 
+The day and the hours are the shop's, also when you look from another country.
+**Mobile money** and **Close the day** use the time of the device: do those at
+the shop.
+
 ![The journal: the choices and the figures of the day](/images/guide/pos/journal-day.en.png)
 
 ![The day by the minute: a removed line, then the sales](/images/guide/pos/journal-list.en.png)
@@ -544,3 +548,4 @@ The product has no English name yet. A manager adds it on the product.
 | 1.11 | 2026-12-26 | Zebron platform team (written with Claude) | §13.1: **Performance**, sales over time, with pictures; the menu lists it. Owner approval needed |
 | 1.11 | 2026-12-26 | Zebron owner | Approved 1.11 ("i approve") |
 | 1.11 | 2026-12-26 | Zebron owner | Approved 1.6 to 1.10 ("Approve them all") |
+| 1.12 | 2026-12-26 | Zebron platform team (written with Claude) | §13: the journal shows the shop's day and hours, wherever the manager is. Owner approval needed |

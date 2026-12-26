@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Zebron staff training: Technical support track"
 application: Business operations
 type: Training workbook
-version: 1.15
+version: 1.16
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -320,6 +320,7 @@ with Zebron POS alone):
 | **Performance** differs from the Z report | Choose the same day and the same till. Sales that arrived after the close are the difference: the list says so. Anything else: escalate with the store, the day and both totals |
 | **Performance** shows "no comparison" | Intended: no figures for all of those dates |
 | **Performance** lacks the last sales | It stops at the last full hour. Later sales: the **Journal**. Is a till offline? Bring it online |
+| The **Journal** shows other hours than my phone | Intended: they are the shop's. The page says so at the bottom. **Mobile money** and **Close the day** use the device's time |
 | A picture does not show on a till | Is that till online? It downloads pictures a few seconds after it opens and tries again after some minutes. If no till shows it, open the product: was a picture added? Selling never needs it |
 | The picture is refused (ZINV-STK-016) | Another JPEG, PNG or WebP picture. A photo taken with the phone's own camera works |
 | Where do I change the picture or the names? (ZINV-STK-017) | Linked to the catalogue: **Assets and inventory → Stock**. Not linked: the till, **Products** |
@@ -887,3 +888,4 @@ number of sales, exact message, and "nothing was cleared".
 | 1.15 | 2026-12-26 | Zebron platform team (written with Claude) | Questions about sales performance. Owner approval needed |
 | 1.15 | 2026-12-26 | Zebron owner | Approved 1.15 ("i approve") |
 | 1.15 | 2026-12-26 | Zebron owner | Approved 1.2, 1.4 to 1.14 ("Approve them all") |
+| 1.16 | 2026-12-26 | Zebron platform team (written with Claude) | The hours of the till's journal. Owner approval needed |
