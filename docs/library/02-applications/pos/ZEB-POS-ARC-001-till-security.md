@@ -3,7 +3,7 @@ id: ZEB-POS-ARC-001
 title: "Securing the tills: one approved device per till (plan)"
 application: Zebron POS
 type: Architecture
-version: 0.1
+version: 0.2
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -17,7 +17,7 @@ language: en
 
 # Securing the tills: one approved device per till (plan)
 
-**Status:** a proposal for the owner's decision (§8). Nothing in it is built, except what §2 says works today.
+**Status:** the owner accepted the six decisions in §8 on 25 December 2026. Phase 1 is built after the release of product pictures and names, and before the pilot shops. Nothing in it is built, except what §2 says works today.
 
 ## 1. The goal
 
@@ -124,9 +124,9 @@ New shops start with the check on. An old version of the till does not send `dev
 | A four-digit PIN is guessed on the device | It only unlocks a screen already signed in; wrong tries are limited |
 | Security makes selling slower | Nothing is added to an ordinary sale; measured before and after |
 
-## 8. Decisions for the owner
+## 8. Decisions of the owner (accepted 25 December 2026)
 
-| No. | Question | Recommendation |
+| No. | Question | Decision |
 | --- | --- | --- |
 | 1 | Build phase 1 before the pilot shops? | Yes |
 | 2 | Who may approve, move and block a device? | Managers, administrators and owners |
@@ -146,3 +146,4 @@ New shops start with the check on. An old version of the till does not send `dev
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-25 | Zebron platform team (written with Claude) | First draft for the owner's decision |
+| 0.2 | 2026-12-25 | Zebron platform team (written with Claude) | The owner accepted the six decisions in §8 |
