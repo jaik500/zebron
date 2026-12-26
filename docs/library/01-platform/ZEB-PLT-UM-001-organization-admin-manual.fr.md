@@ -194,6 +194,10 @@ d’une personne, puis Entrée.
 5. Le formulaire reste ouvert pour la personne suivante. Appuyez sur **Fermer**
    quand vous avez terminé.
 
+![Le formulaire d’invitation avec une adresse, le rôle, Envoyer l’invitation et Fermer](/images/guide/organizations/invite-form.fr.png)
+
+![Après l’envoi : le message vert, et l’invitation dans la liste avec Renvoyer et Annuler l’invitation](/images/guide/organizations/invite-sent.fr.png)
+
 Une invitation expire après 7 jours. **Invitations envoyées**, dans la même section,
 montre celles qui attendent une réponse et celles qui ont expiré depuis moins de
 60 jours :

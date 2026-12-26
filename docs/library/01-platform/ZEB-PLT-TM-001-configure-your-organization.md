@@ -220,6 +220,8 @@ above, only for roles below their own.
 | 4 | You | No answer? **Sent invitations** → **Send again**, or **Cancel invitation** for a wrong address | The email arrives again, or the link stops working | A green message confirms it |
 | 5 | You | Look at the member list | The person is there | The role is right |
 
+![After sending: the green message, and the invitation in the list with Send again and Cancel invitation](/images/guide/organizations/invite-sent.en.png)
+
 **Which role?** Give the lowest role that lets the person do the work.
 
 | The person… | Role |
