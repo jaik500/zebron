@@ -1,0 +1,8 @@
+[
+  {
+    "origin": ["https://zebron--zebron-staging.us-east4.hosted.app", "http://localhost:4200", "https://zebron-pos-staging.web.app"],
+    "method": ["GET", "HEAD"],
+    "responseHeader": ["Content-Type", "Content-Length", "Content-Range", "Content-Disposition"],
+    "maxAgeSeconds": 3600
+  }
+]

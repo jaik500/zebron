@@ -1532,7 +1532,7 @@ the products yet and because each product had one name only.
 | Cost for 1,000 products | About 10 MB in Storage and one download of 10 MB per till; one function run per picture added; no extra Firestore reads |
 
 **Release order**: `storage.rules` and the CORS setting of the bucket (the
-till's address must be allowed, `storage.cors.json`); functions
+till's address must be allowed: `storage.cors.json`, or `storage.cors.staging.json` on staging); functions
 `inventoryAction` and `runDueDataDeletions`; rules of `zebron-pos`; the
 website and the till. The new till works with the old function (only saving a
 picture fails), and older tills keep selling with the new rules.

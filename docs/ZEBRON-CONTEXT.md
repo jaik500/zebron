@@ -399,7 +399,7 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
   functions) and graded ones show on My learning.
   Untrusted HTML goes through an allowlist sanitizer
   (`reader-html.ts`). Code: `features/documents`. Needs CORS on the
-  Storage bucket (`storage.cors.json`, also used by the till for product pictures).
+  Storage bucket (`storage.cors.json`; staging: `storage.cors.staging.json`; also used by the till for product pictures).
 - **Installable app (PWA):** `public/manifest.webmanifest`, `public/icons/`,
   and the Angular service worker (`ngsw-config.json`, production builds only,
   registered in app.config.ts). The app code and the client shell
@@ -771,7 +771,7 @@ Product pictures and names (design: ZEB-INV-ARC-001, 15.11): `name` stays the ma
 catalogue item and on every linked till product. Only `inventoryAction` writes it
 (`saveStockItem`, `saveProductPhoto`); staff of the organization read it. Each till keeps
 the pictures in Cache Storage. The bucket's CORS list needs the tills' addresses
-(`storage.cors.json`). Not built: proposed translations of names.
+(`storage.cors.json`; staging: `storage.cors.staging.json`). Not built: proposed translations of names.
 Phase 1b in the code (on zebron.org since ZEB-PLT-RN-097): map, impact and tickets. The
 browser follows the links (`src/app/features/inventory/graph/graph-model.ts`, pure,
 with caps); tickets hold `ciIds` and `ciLinks`, items hold the counters `tickets`,
