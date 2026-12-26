@@ -1,5 +1,4 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
@@ -7,7 +6,9 @@ import { HotToastService } from '@ngxpert/hot-toast';
 import { httpsCallable } from 'firebase/functions';
 import { getBlob, ref } from 'firebase/storage';
 import { firebaseFunctions, firebaseStorage } from '../../../core/services/firebase-config';
+import { DATA_TEXTS, DataApplicationId } from './organization-data-texts';
 import { I18nService } from '../../../core/i18n/i18n.service';
+import { LocalDatePipe } from '../../../core/i18n/local-date.pipe';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
 
 /** What exportOrganizationData returns (functions/src/organization-data-export.ts). */
@@ -17,6 +18,7 @@ export interface OrganizationExport {
   fileName: string;
   size: number;
   documents: number;
+  photosLeftOut?: number;
   expiresAt: string;
 }
 
@@ -32,8 +34,9 @@ interface DeletionState {
 }
 
 /**
- * "Your data" on Organization Management (owners and administrators):
- * exports the organization's Zebron POS data as a zip and downloads it;
+ * "Your data" on Organization Management (owners and administrators), once
+ * for each application: exports the organization's Zebron POS or Assets &
+ * Inventory data as a zip and downloads it;
  * owners can also ask for all of it to be deleted after 30 days, or cancel.
  * The function checks the role again; the zip in Storage can only be read
  * by the organization's owners and administrators (storage.rules).
@@ -41,18 +44,21 @@ interface DeletionState {
 @Component({
   selector: 'app-organization-data-export',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [DatePipe, FormsModule, MatButtonModule, MatIconModule, TranslatePipe],
+  imports: [LocalDatePipe, FormsModule, MatButtonModule, MatIconModule, TranslatePipe],
   template: `
     <div class="flex flex-col gap-4 px-5 pb-5 sm:flex-row sm:items-start sm:justify-between sm:px-6">
       <div class="min-w-0 text-sm text-gray-600">
-        <p class="font-semibold text-gray-900">{{ 'Zebron POS' | t }}</p>
-        <p class="mt-1">{{ 'All your POS records (stores, products, sales, stock movements, day closes and till events) in a zip file: one JSON file with everything, and one CSV file per kind of record for a spreadsheet.' | t }}</p>
+        <p class="font-semibold text-gray-900">{{ texts().name | t }}</p>
+        <p class="mt-1">{{ texts().contents | t }}</p>
         <p class="mt-2">{{ 'The file contains personal data (staff and customers): keep it safe. Each export is recorded in the audit log, and the file is deleted from Zebron after 7 days.' | t }}</p>
         @if (lastExport(); as done) {
           <p class="mt-2 text-emerald-700">
             {{ 'Ready: {records} records.' | t: { records: done.documents } }}
             <button type="button" class="ml-1 font-semibold underline" (click)="download(done)">{{ 'Download again' | t }}</button>
           </p>
+          @if (done.photosLeftOut) {
+            <p class="mt-1 text-amber-800">{{ '{count} photos did not fit in the file. Ask Zebron for them: the README file lists them.' | t: { count: done.photosLeftOut } }}</p>
+          }
         }
       </div>
       <button
@@ -60,20 +66,20 @@ interface DeletionState {
         type="button"
         class="shrink-0"
         [disabled]="exporting()"
-        (click)="exportPos()"
+        (click)="exportData()"
       >
         <mat-icon>{{ exporting() ? 'sync' : 'download' }}</mat-icon>
-        {{ exporting() ? ('Preparing the export...' | t) : ('Export POS data' | t) }}
+        {{ exporting() ? ('Preparing the export...' | t) : (texts().exportButton | t) }}
       </button>
     </div>
 
-    <!-- Deleting the POS data (functions/src/organization-data-deletion.ts) -->
+    <!-- Deleting the data (functions/src/organization-data-deletion.ts) -->
     <div class="border-t border-gray-100 px-5 py-5 text-sm text-gray-600 sm:px-6">
-      <p class="font-semibold text-gray-900">{{ 'Delete the POS data' | t }}</p>
+      <p class="font-semibold text-gray-900">{{ texts().deleteTitle | t }}</p>
       @switch (deletion()?.status) {
         @case ('scheduled') {
           <div class="mt-2 rounded-lg border border-red-200 bg-red-50 p-3 text-red-900">
-            <p>{{ 'All Zebron POS data will be deleted on {date}. The POS is switched off until then. Export the data before that date if you need it.' | t: { date: (deletion()!.deleteAfter | date: 'longDate') ?? '' } }}</p>
+            <p>{{ texts().scheduled | t: { date: (deletion()!.deleteAfter | date: 'longDate') ?? '' } }}</p>
             @if (deletion()!.requestedByName) {
               <p class="mt-1 text-xs">{{ 'Requested by {name}.' | t: { name: deletion()!.requestedByName } }}</p>
             }
@@ -85,21 +91,21 @@ interface DeletionState {
           </div>
         }
         @case ('failed') {
-          <p class="mt-2 text-red-800">{{ 'The deletion stopped part way and will be tried again tomorrow. The POS stays switched off.' | t }}</p>
+          <p class="mt-2 text-red-800">{{ texts().failed | t }}</p>
         }
         @case ('running') {
-          <p class="mt-2 text-red-800">{{ 'The POS data is being deleted.' | t }}</p>
+          <p class="mt-2 text-red-800">{{ texts().running | t }}</p>
         }
         @case ('deleted') {
-          <p class="mt-2">{{ 'The POS data was deleted on {date} ({records} records).' | t: { date: (deletion()!.deletedAt | date: 'longDate') ?? '', records: deletion()!.documentsDeleted ?? 0 } }}</p>
+          <p class="mt-2">{{ texts().deleted | t: { date: (deletion()!.deletedAt | date: 'longDate') ?? '', records: deletion()!.documentsDeleted ?? 0 } }}</p>
         }
       }
       @if (canRequest()) {
-        <p class="mt-1">{{ 'Owners can ask Zebron to delete all the POS data, for example when you stop using it. The POS is switched off at once; the data is kept 30 days so you can export it or change your mind, then deleted for good, with any exports Zebron still keeps.' | t }}</p>
-        <p class="mt-1">{{ 'If your organization uses Zebron Assets & Inventory, its products and stock history stay, because both applications share them. Sales, refunds and tills are deleted.' | t }}</p>
+        <p class="mt-1">{{ texts().offer | t }}</p>
+        <p class="mt-1">{{ texts().shared | t }}</p>
         @if (!confirming()) {
           <button mat-stroked-button type="button" class="mt-3 !border-red-300 !text-red-700" (click)="confirming.set(true)">
-            <mat-icon>delete_forever</mat-icon>{{ 'Delete the POS data…' | t }}
+            <mat-icon>delete_forever</mat-icon>{{ texts().deleteButton | t }}
           </button>
         } @else {
           <label class="mt-3 block">
@@ -114,7 +120,7 @@ interface DeletionState {
           </div>
         }
       } @else if (!canDelete() && !deletion()) {
-        <p class="mt-1">{{ 'Only organization owners can ask for the POS data to be deleted.' | t }}</p>
+        <p class="mt-1">{{ texts().ownersOnly | t }}</p>
       }
     </div>
   `,
@@ -122,6 +128,9 @@ interface DeletionState {
 export class OrganizationDataExportComponent {
   readonly organizationId = input.required<string>();
   readonly organizationName = input<string>('');
+  /** Whose data. */
+  readonly application = input<DataApplicationId>('pos');
+  protected readonly texts = computed(() => DATA_TEXTS[this.application()]);
   /** Owners (and platform administrators) may ask for deletion or cancel it. */
   readonly canDelete = input(false);
 
@@ -141,7 +150,7 @@ export class OrganizationDataExportComponent {
 
   private readonly loadDeletion = effect(() => {
     const organizationId = this.organizationId();
-    void this.callDeletion({ organizationId, action: 'status' }).catch(() => this.deletion.set(null));
+    void this.callDeletion({ organizationId, application: this.application(), action: 'status' }).catch(() => this.deletion.set(null));
   });
 
   private readonly toast = inject(HotToastService);
@@ -150,7 +159,7 @@ export class OrganizationDataExportComponent {
   protected readonly exporting = signal(false);
   protected readonly lastExport = signal<OrganizationExport | null>(null);
 
-  protected async exportPos(): Promise<void> {
+  protected async exportData(): Promise<void> {
     if (this.exporting()) return;
     this.exporting.set(true);
     try {
@@ -158,7 +167,7 @@ export class OrganizationDataExportComponent {
         firebaseFunctions,
         'exportOrganizationData',
         { timeout: 540_000 },
-      )({ organizationId: this.organizationId(), application: 'pos' });
+      )({ organizationId: this.organizationId(), application: this.application() });
       this.lastExport.set(result.data);
       await this.download(result.data);
       this.toast.success(this.i18n.t('Ready: {records} records.', { records: result.data.documents }));
@@ -171,7 +180,7 @@ export class OrganizationDataExportComponent {
   }
 
   protected async requestDeletion(): Promise<void> {
-    await this.changeDeletion('request', 'The POS is switched off. Its data will be deleted in 30 days.');
+    await this.changeDeletion('request', this.texts().requested);
     this.confirming.set(false);
     this.typedName.set('');
   }
@@ -184,7 +193,7 @@ export class OrganizationDataExportComponent {
     if (this.busy()) return;
     this.busy.set(true);
     try {
-      await this.callDeletion({ organizationId: this.organizationId(), action, confirmName: this.typedName() });
+      await this.callDeletion({ organizationId: this.organizationId(), application: this.application(), action, confirmName: this.typedName() });
       this.toast.success(this.i18n.t(done));
     } catch (error) {
       const message = error instanceof Error ? error.message : '';
@@ -194,7 +203,7 @@ export class OrganizationDataExportComponent {
     }
   }
 
-  private async callDeletion(data: { organizationId: string; action: string; confirmName?: string }): Promise<void> {
+  private async callDeletion(data: { organizationId: string; application: DataApplicationId; action: string; confirmName?: string }): Promise<void> {
     const result = await httpsCallable<typeof data, DeletionState>(firebaseFunctions, 'posDataDeletion')(data);
     this.deletion.set(result.data.status === 'none' ? null : result.data);
   }

@@ -5,7 +5,8 @@
  * tests/unit/organization-data-deletion.test.ts; the callable and the daily
  * job are in organization-data-deletion.ts.
  *
- * organizations/{id}/dataDeletions/{application} (application: "pos"):
+ * organizations/{id}/dataDeletions/{application} (application: "pos" or
+ * "assets-inventory"):
  *   scheduled  an owner asked; the application is switched off at once and
  *              the data is kept DELETION_WAIT_DAYS (export it, or cancel)
  *   running    the daily job is deleting it
@@ -16,10 +17,45 @@
 
 export const DELETION_WAIT_DAYS = 30;
 
+/** The applications whose data can be exported and deleted, with their names in messages and the audit log. */
+export const DATA_APPLICATIONS = {
+  "pos": {name: "Zebron POS", off: "the POS is switched off"},
+  "assets-inventory": {name: "Zebron Assets & Inventory", off: "the application is switched off"},
+} as const;
+
+export type DataApplicationId = keyof typeof DATA_APPLICATIONS;
+
+/** Whether a value names one of these applications. */
+export const isDataApplication = (value: unknown): value is DataApplicationId =>
+  typeof value === "string" && Object.prototype.hasOwnProperty.call(DATA_APPLICATIONS, value);
+
 /** What the till keeps under each store (the zebron-pos repository). */
 const POS_STORE_COLLECTIONS = ["products", "sales", "stockMovements", "registers", "tillEvents", "dayCloses", "refunds", "settings"];
 /** The ones Zebron Assets & Inventory works with too: its stock and the stock's history. */
-const SHARED_WITH_INVENTORY = ["products", "stockMovements"];
+export const SHARED_WITH_INVENTORY = ["products", "stockMovements"];
+/** The till's own records: a store that has any of them is in use by the till. */
+export const TILL_COLLECTIONS = ["sales", "registers", "tillEvents", "dayCloses", "refunds", "settings"];
+
+/** Assets & Inventory's collections inside documents: tenants/{id}/{collection}/{document}/{these}. */
+export const INVENTORY_NESTED: Readonly<Record<string, readonly string[]>> = {
+  cis: ["events"],
+  counts: ["pages", "results"],
+  suppliers: ["prices"],
+};
+
+/** The most photos an export holds together: the zip is made in memory. */
+export const PHOTOS_MAX_BYTES = 200 * 1024 * 1024;
+
+/**
+ * Whether a collection of tenants/{id} belongs to Assets & Inventory:
+ * everything but the stores, which the till works with too.
+ *
+ * @param {string} name The collection.
+ * @return {boolean} True when it is Assets & Inventory's.
+ */
+export function isInventoryCollection(name: string): boolean {
+  return name !== "stores";
+}
 
 /**
  * The collections of each store that go when an organization has its POS
@@ -41,6 +77,8 @@ export interface DeletionRecord {
   status?: unknown;
   /** When the data may be deleted (milliseconds since 1970). */
   deleteAfterMs?: number;
+  /** When the daily job last started deleting (milliseconds since 1970). */
+  startedAtMs?: number;
 }
 
 /**
@@ -58,9 +96,12 @@ export function deletionBlocksApplication(
   return status === "scheduled" || status === "running" || status === "failed";
 }
 
+/** A run lasts 9 minutes at most: one that started longer ago was cut off. */
+const RUN_CUT_OFF_MS = 60 * 60 * 1000;
+
 /**
- * Whether the daily job should delete now: scheduled (or failed earlier)
- * and the waiting period is over.
+ * Whether the daily job should delete now: scheduled (or failed earlier, or
+ * cut off while running) and the waiting period is over.
  *
  * @param {DeletionRecord | undefined} record The deletion record.
  * @param {number} nowMs The current time.
@@ -70,9 +111,9 @@ export function deletionDue(
   record: DeletionRecord | undefined,
   nowMs: number,
 ): boolean {
-  if (!record || (record.status !== "scheduled" && record.status !== "failed")) {
-    return false;
-  }
+  if (!record) return false;
+  const cutOff = record.status === "running" && nowMs - (record.startedAtMs ?? 0) > RUN_CUT_OFF_MS;
+  if (record.status !== "scheduled" && record.status !== "failed" && !cutOff) return false;
   return typeof record.deleteAfterMs === "number" && record.deleteAfterMs <= nowMs;
 }
 

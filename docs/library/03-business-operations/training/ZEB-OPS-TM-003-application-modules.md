@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.21
+version: 1.24
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -645,7 +645,7 @@ account.
 
 *Demonstrate:* invite a person with the **Staff** role (**Administration → Staff &
 Access Management → Invite member**), accept as that person, sign in at the till and
-show the name in the top bar (computer; on a phone the name is on the receipt). Then
+show the name in the top bar (on a phone, under the page's name). Then
 **Sign out** (on a phone, in the **⋮** menu) and sign in as someone else.
 
 *Exercise (staging):* the shop's cashier left today. Sign them out of the till, then
@@ -673,9 +673,29 @@ Note the error ID (ZINV-RFD-001).
 Zebron send the MoMo money back? No, the manager does; the till records the
 reference. 3. Can a refund be made offline? No; selling can.
 
+**Pictures and names of products**
+
+*Demonstrate:* as manager, **⋮ → Products**, open a product, fill in **Name in
+French** and **Name in English**, **Choose a picture**, **Save**. As cashier, search it
+with the other language's name, then **⋮ → Find an item**: tap it to see it larger.
+Switch **EN** / **FR** and show the name change.
+
+![Find an item, on a phone](/images/guide/pos/find-item.en.png)
+
+*Exercise:* give one product a picture taken with a phone and both names. Sell it with
+the till in English. Look at the receipt: which name is on it?
+
+*Check:* 1. Which name is on the receipt? The one in the store's receipt language, or
+the only one there is. 2. A shop has 800 products with one name. Must it change them?
+No, they sell as before. 3. Does Zebron translate the names? No. 4. The product is
+linked to the catalogue: where is the picture changed? In **Assets and inventory →
+Stock**, once for all stores. 5. May a shop copy pictures from the internet? No, its own
+photos only.
+
 **Read more:** POS manual §4 to §14. Articles: "Zebron POS: the till for your
 shop", "Zebron POS: closing the day (cash count and Z report)", "Zebron POS:
-refunds, and correcting stock at the till".
+refunds, and correcting stock at the till", "Zebron POS: pictures and names of your
+products", "Training: give your products pictures and two names".
 
 ---
 
@@ -968,6 +988,7 @@ to finish, about 45 minutes. You need a manager, a staff member and the test til
    stock**. The sale made during the count is not a difference.
 6. **Equipment, by scanning tags**: seen, missing, belongs elsewhere.
 7. **Give it a code** and **Print its code** for goods without a barcode.
+8. Open an item, three dots → **Change the item**: both names and a picture. Show them at the test till.
 
 **Exercise (staging)**
 
@@ -1211,6 +1232,42 @@ first", "Training: ask for a service", "Training: do the services you are asked 
 (staff)", "Training: run the help desk (managers)", "Training: a planned change, from the
 idea to the picture after".
 
+### Seventh part: an organization stops using the application
+
+**Goal:** help an owner take their data away and have it deleted, without surprises.
+About 15 minutes. You need an owner and an administrator of a demo organization
+**made for this lesson**, never Douala Supermarket.
+
+**Demonstrate** (staging)
+
+1. As administrator: **Administration → Your data → Export inventory data**. Open the
+   zip: the README, one CSV file for each kind of record, the photos.
+2. As owner: **Delete the inventory data…**, type a wrong name (the button stays grey),
+   then the right one. Press **Delete in 30 days**.
+3. Open **Assets and inventory**: it is switched off. The card shows the date.
+4. **Cancel the deletion**. The application is back with everything in it.
+
+**Exercise (staging):** do the four steps yourself, then find the export, the request and
+the cancellation in the audit log.
+
+**Check**
+
+1. "I am an administrator and see no button to delete." What do you say?
+2. "We also use the till. Will it stop?"
+3. "Zebron, can you delete it today?"
+4. An administrator gets ZINV-ACC-006 on the export. Why?
+
+**Answers**
+
+1. Only an owner can ask for the deletion. Administrators can export.
+2. No. Stores, products, prices and stock stay; warehouses and offices go.
+3. No. The 30 days protect the owner from a mistake. The application is off at once.
+4. **Application access** keeps the application for the owner. The owner exports, or
+   opens it again for administrators.
+
+Articles for this part: "Export or delete your inventory data", "Training: leave Assets &
+Inventory with your data (owners)".
+
 Articles for customers: "The map, and what is affected when something stops",
 "Report a problem with equipment, and repair it from the ticket", "Training: report a
 broken laptop or phone", "Training: read the map of your equipment (staff)", "Training:
@@ -1251,8 +1308,12 @@ scanning for equipment", "Giving equipment to people and getting it back".
 | 1.14 | 2026-12-24 | Zebron owner | Approved 1.2 to 1.14 ("approve") |
 | 1.15 | 2026-12-24 | Zebron platform team (written with Claude) | Module 17: the menu in three groups. Owner approval needed |
 | 1.16 | 2026-12-24 | Zebron platform team (written with Claude) | Purchasing module: My approvals. Owner approval needed |
+| 1.16 | 2026-12-24 | Zebron owner | Approved 1.15 and 1.16 ("I approve") |
 | 1.17 | 2026-12-24 | Zebron platform team (written with Claude) | Module 15: prices, from decision to request. Owner approval needed |
 | 1.18 | 2026-12-24 | Zebron platform team (written with Claude) | Module 15: the Zebron basics. Owner approval needed |
 | 1.19 | 2026-12-24 | Zebron platform team (written with Claude) | Module 13: pictures of the till; on a phone, **Sign out** is in the ⋮ menu. Owner approval needed |
 | 1.20 | 2026-12-25 | Zebron platform team (written with Claude) | Module 15: the note on hidden prices. Owner approval needed |
 | 1.21 | 2026-12-25 | Zebron platform team (written with Claude) | Assets & Inventory module: a picture of the map. Owner approval needed |
+| 1.22 | 2026-12-24 | Zebron platform team (written with Claude) | Modules 13 and 17: pictures and names of products, Find an item. Owner approval needed |
+| 1.23 | 2026-12-25 | Zebron platform team (written with Claude) | Module 17, seventh part: an organization stops using Assets & Inventory. Owner approval needed |
+| 1.24 | 2026-12-26 | Zebron platform team (written with Claude) | Module 13: on a phone, the name of the person signed in shows in the top bar. Owner approval needed |

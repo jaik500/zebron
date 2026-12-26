@@ -672,6 +672,11 @@ export class InventoryService {
     return inLanguage(label, this.i18n.language());
   }
 
+  /** The picture of a product, by its file's name; the address lasts until URL.revokeObjectURL. */
+  productPhoto(file: string): Promise<string> {
+    return this.photo(`organizations/${this.organizationId()}/products/${file}`);
+  }
+
   /** A condition photo; the address lasts until the page is closed (URL.revokeObjectURL). */
   async photo(path: string): Promise<string> {
     return URL.createObjectURL(await getBlob(ref(firebaseStorage, path)));

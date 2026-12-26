@@ -8,14 +8,14 @@ import {
 export const POS_ORGANIZATION_STATUSES = new Set(["active", "onboarding"]);
 
 /**
- * Whether an organization may use Zebron POS (or, with its entitlement and
- * no deletion record, Assets & Inventory).
+ * Whether an organization may use Zebron POS (or, with its own entitlement
+ * and deletion record, Assets & Inventory).
  *
  * @param {Record<string, unknown> | undefined} organization Organization data.
  * @param {Record<string, unknown> | undefined} entitlement The pos
  *   entitlement (applications/pos).
- * @param {DeletionRecord | undefined} deletion The POS data deletion
- *   (dataDeletions/pos), if any: the POS is off while one is pending.
+ * @param {DeletionRecord | undefined} deletion The deletion of its
+ *   data (dataDeletions/{application}), if any: it is off while one is pending.
  * @return {boolean} True when the POS is switched on for it.
  */
 export function isPosTenantActive(

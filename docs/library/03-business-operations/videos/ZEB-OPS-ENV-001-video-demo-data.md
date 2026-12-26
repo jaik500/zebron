@@ -18,7 +18,8 @@ language: en
 # Zebron in Action: demo data on staging
 
 > **State:** the shop and its three people were created on staging on 25 December 2026 with the owner's
-> yes. Its store, products, suppliers, levels, rule and dashboard are still to enter (section 3).
+> yes, and everything in section 3 was entered on 26 December 2026 and read back. No sale has been made.
+> The story itself has not been rehearsed: no sale, notification, request or delivery was tried in this shop.
 > Kolaba is not created: it needs the owner's yes. Staging only: never on
 > zebron.org.
 
@@ -92,6 +93,15 @@ Only the oil is close to its minimum, so only the oil becomes low.
 The draft request is made in the name of the person who saved the rule. Marie saves it, so
 that Marie sends the request and Paul approves it.
 
+**Entered and read back on 26 December 2026:** the 10 products linked, the oil's cost, carton and levels,
+both suppliers, the approval rule, the low stock reminder, Marie's automatic rule and the dashboard.
+The labels on equipment start with `SDA`. Paul has no personal limit.
+
+**Only the oil has a cost price.** The stock value on the dashboard and on the **Stock** page therefore
+counts only the oil (31 × 1,250 = 38,750 FCFA after the delivery), and the **Stock** page says how many
+items have no cost yet. Enter invented costs for the other nine products before filming scene 13 of video 2,
+or frame the picture without the stock value.
+
 Store details for the receipt: address "Akwa, Douala (démonstration)", telephone and tax
 numbers clearly invented, for example `+237 600 000 104` and `M000000000004X`.
 
@@ -120,7 +130,7 @@ Do not photograph a real laptop with its real serial number or a person's name o
    shop and its three people by adding `--yes`. The script works on staging only and stops if the shop
    already exists. It writes the passwords to `scripts/.staging-demo-accounts.local.json` in the folder
    where it runs: keep that file.
-4. Sign in as the new Marie, create Akwa Branch and import the products. Then section 3. Open the
+4. **Done on 26 December 2026.** Sign in as the new Marie, create Akwa Branch and import the products. Then section 3. Open the
    till on **one device only**, in one Chrome profile.
 5. Create Kolaba the same way, with `--videos-school`. Then section 4.
 6. Rehearse once ([ZEB-OPS-SOP-003](ZEB-OPS-SOP-003-record-a-zebron-video.md), section 4).
@@ -151,3 +161,4 @@ useful for training.
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-25 | Zebron platform team (written with Claude) | First draft |
+| 0.1 | 2026-12-26 | Zebron platform team (written with Claude) | The shop is filled on staging; only the oil has a cost price |

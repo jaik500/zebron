@@ -150,7 +150,7 @@ export function searchTerms(...values: string[]): string[] {
       for (let length = 2; length <= Math.min(word.length, 12); length++) terms.add(word.slice(0, length));
     }
   }
-  return [...terms].slice(0, 120);
+  return [...terms].slice(0, 200);
 }
 
 // ------------------------------------------------------------ item types
@@ -540,6 +540,17 @@ export function markReturned(lines: ReturnLine[], ciId: string, at: number, outc
 // ------------------------------------------------------------ photos
 
 export const PHOTO_MAX_BYTES = 1024 * 1024;
+/** Pictures of products: made about 10 KB in the browser, as every till keeps them all. */
+export const PRODUCT_PHOTO_MAX_BYTES = 60 * 1024;
+
+/** The bytes and type of a picture sent as a data URL, or null when it is not a picture or too large. */
+export function readPhoto(photo: unknown, maxBytes: number): {bytes: Buffer; contentType: string} | null {
+  const match = typeof photo === "string" ? /^data:image\/[a-z]+;base64,([A-Za-z0-9+/=]+)$/.exec(photo) : null;
+  if (!match || match[1].length > maxBytes * 1.4) return null;
+  const bytes = Buffer.from(match[1], "base64");
+  const contentType = photoType(bytes);
+  return contentType && bytes.length <= maxBytes ? {bytes, contentType} : null;
+}
 
 /** The type of a picture from its first bytes, or "" when it is not JPEG, PNG or WebP. */
 export function photoType(bytes: Uint8Array): "" | "image/jpeg" | "image/png" | "image/webp" {

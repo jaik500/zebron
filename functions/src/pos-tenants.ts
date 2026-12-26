@@ -28,8 +28,9 @@ import {isPosTenantActive} from "./pos-tenant-policy";
  * database, then opens that database. An organization created before
  * dataRegion existed gets it here, once, from its country.
  *
- * inventory is true while the organization is active and its
- * applications/assets-inventory entitlement is active (Zebron Assets &
+ * inventory is true while the organization is active, its
+ * applications/assets-inventory entitlement is active and no deletion of its
+ * data is pending (dataDeletions/assets-inventory) (Zebron Assets &
  * Inventory keeps its data in the same database, ZEB-INV-ARC-001). The
  * document exists when either application is or was on.
  *
@@ -52,11 +53,12 @@ export const POS_DATABASE_ID = "zebron-pos";
 export async function syncPosTenant(organizationId: string): Promise<void> {
   const platform = getFirestore();
   const pos = getFirestore(POS_DATABASE_ID);
-  const [organization, entitlement, inventoryEntitlement, deletion] = await Promise.all([
+  const [organization, entitlement, inventoryEntitlement, deletion, inventoryDeletion] = await Promise.all([
     platform.doc(`organizations/${organizationId}`).get(),
     platform.doc(`organizations/${organizationId}/applications/pos`).get(),
     platform.doc(`organizations/${organizationId}/applications/assets-inventory`).get(),
     platform.doc(`organizations/${organizationId}/dataDeletions/pos`).get(),
+    platform.doc(`organizations/${organizationId}/dataDeletions/assets-inventory`).get(),
   ]);
   const tenantRef = pos.doc(`tenants/${organizationId}`);
 
@@ -70,7 +72,7 @@ export async function syncPosTenant(organizationId: string): Promise<void> {
   const active = isPosTenantActive(organization.data(), entitlement.data(),
     {status: deletion.get("status")});
   const inventory = isPosTenantActive(organization.data(),
-    inventoryEntitlement.data());
+    inventoryEntitlement.data(), {status: inventoryDeletion.get("status")});
   let dataRegion = savedDataRegion(organization.get("dataRegion"));
   if (organization.exists && !dataRegion) {
     // Older organization: set its region once (the write trigger below

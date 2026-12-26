@@ -3,7 +3,7 @@ id: ZEB-PLT-SEC-003
 title: "Data processing agreement (organizations)"
 application: Platform
 type: Security
-version: 0.1
+version: 0.2
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -70,7 +70,7 @@ Zebron will:
    [This log is planned: phase 4 of the data tenancy plan.]
 5. Help the Organization answer the people the data is about (access,
    correction, deletion, objection), mainly through the export and deletion
-   tools in the applications. [Export and deletion (after 30 days) exist for Zebron POS (Administration → Your data); the other applications are planned.]
+   tools in the applications. [Export and deletion (after 30 days) exist for Zebron POS and Zebron Assets & Inventory (Administration → Your data); the other applications are planned.]
 6. Tell the Organization without undue delay, and at the latest within
    [48 hours], after becoming aware of a breach affecting its data, with what
    is known, and keep it informed.
@@ -147,3 +147,4 @@ restricted backups; an incident procedure (ZEB-OPS-SOP-002).
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-06 | Zebron platform team (written with Claude) | First draft, for the lawyer's review |
+| 0.2 | 2026-12-25 | Zebron platform team (written with Claude) | Export and deletion also exist for Assets & Inventory |

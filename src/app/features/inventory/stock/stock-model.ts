@@ -20,12 +20,36 @@ export interface Batch {
   qty: number;
 }
 
+/**
+ * `name` is the main name (French first), which older tills and pages change
+ * without knowing the two others (ZEB-INV-ARC-001 section 15.11).
+ */
+export interface Names {
+  name: string;
+  nameFr?: string;
+  nameEn?: string;
+}
+/** The names with their language; both '' while the only name has none, or when an older till changed it. */
+export function namesOf(item: Names): { nameFr: string; nameEn: string } {
+  const [nameFr, nameEn] = [item.nameFr ?? '', item.nameEn ?? ''];
+  return item.name && (item.name === nameFr || item.name === nameEn) ? { nameFr, nameEn } : { nameFr: '', nameEn: '' };
+}
+/** The name in a language, else the one there is. */
+export function nameIn(item: Names, language: string): string {
+  const { nameFr, nameEn } = namesOf(item);
+  return (language === 'fr' ? nameFr : nameEn) || item.name;
+}
+/** The name in the other language, when there is one. */
+export function otherName(item: Names, language: string): string {
+  const other = nameIn(item, language === 'fr' ? 'en' : 'fr');
+  return other === nameIn(item, language) ? '' : other;
+}
+
 /** An item's stock at one location (the product Zebron POS sells). */
-export interface StockProduct {
+export interface StockProduct extends Names {
   id: string;
   storeId: string;
   itemId: string;
-  name: string;
   category: string;
   barcode: string;
   /** Every code that means this product: the maker's barcodes and the internal code. */
@@ -40,9 +64,10 @@ export interface StockProduct {
   batches: Batch[];
 }
 
-export interface StockItem {
+export interface StockItem extends Names {
   id: string;
-  name: string;
+  /** The file of its picture; '' without one. */
+  photo?: string;
   sku: string;
   category: string;
   barcodes: string[];
@@ -273,7 +298,7 @@ export interface LinkProposal {
 export function proposeLinks(products: StockProduct[], items: StockItem[], storeId: string): LinkProposal[] {
   const free = items.filter((item) => !item.stocked[storeId]);
   const byCode = new Map(free.flatMap((item) => item.barcodes.map((code) => [code, item] as const)));
-  const byName = new Map(free.map((item) => [plain(item.name), item]));
+  const byName = new Map(free.flatMap((item) => [item.nameEn, item.nameFr, item.name].filter(Boolean).map((name) => [plain(name!), item] as const)));
   const used = new Set<string>();
   return products
     .filter((product) => !product.itemId)

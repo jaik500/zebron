@@ -28,6 +28,7 @@ rules_version = '2';
 //                                                       an employee's contract and documents (Employees page)
 //   organizations/{organizationId}/inventory/{itemId}/{personId}/{file}
 //                                                       condition photos in Assets & Inventory
+//   organizations/{organizationId}/products/{file}      pictures of products (Zebron POS, Assets & Inventory)
 service firebase.storage {
   match /b/{bucket}/o {
 
@@ -509,6 +510,16 @@ service firebase.storage {
     match /organizations/{organizationId}/inventory/{itemId}/{personId}/{fileName} {
       allow read: if signedIn() && (request.auth.uid == personId || organizationRank(organizationId) >= 3);
       allow write: if false;
+    }
+
+    // ------------------------------------------------------------
+    // PICTURES OF PRODUCTS (ZEB-INV-ARC-001 section 15.11)
+    // ------------------------------------------------------------
+    // Shown at the organization's tills and in its stock. Written only by the
+    // function inventoryAction; staff and above of the organization open them.
+    match /organizations/{organizationId}/products/{fileName} {
+      allow get: if signedIn() && organizationRank(organizationId) >= 2;
+      allow list, write: if false;
     }
 
     // Everything else is closed.

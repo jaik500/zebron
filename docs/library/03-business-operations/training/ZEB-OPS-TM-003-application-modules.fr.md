@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.21
+version: 1.24
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -691,8 +691,8 @@ compte.
 
 *Démonstration :* inviter une personne avec le rôle **Personnel** depuis la page
 d'administration de l'organisation, accepter comme cette personne, se connecter à la
-caisse et montrer son nom dans la barre du haut (ordinateur ; sur un téléphone, le nom
-est sur le reçu). Puis **Se déconnecter** (sur un téléphone, dans le menu **⋮**) et se
+caisse et montrer son nom dans la barre du haut (sur un téléphone, sous le nom
+de la page). Puis **Se déconnecter** (sur un téléphone, dans le menu **⋮**) et se
 connecter avec un autre compte.
 
 *Exercice (staging) :* le caissier est parti aujourd'hui. Déconnectez-le de la caisse,
@@ -722,9 +722,29 @@ rembourser deux de plus. Notez l’identifiant de l’erreur (ZINV-RFD-001).
 à part. 2. Zebron renvoie-t-il l’argent MoMo ? Non, c’est le gérant ; la caisse note
 la référence. 3. Peut-on rembourser hors ligne ? Non ; vendre, oui.
 
+**Photos et noms des produits**
+
+*Démonstration :* comme gérant, **⋮ → Produits**, ouvrez un produit, remplissez **Nom en
+français** et **Nom en anglais**, **Choisir une image**, **Enregistrer**. Comme caissier,
+cherchez-le avec le nom dans l’autre langue, puis **⋮ → Trouver un article** : touchez-le
+pour le voir en grand. Passez de **EN** à **FR** et montrez que le nom change.
+
+![Trouver un article, sur un téléphone](/images/guide/pos/find-item.fr.png)
+
+*Exercice :* donnez à un produit une photo prise au téléphone et les deux noms.
+Vendez-le avec la caisse en anglais. Regardez le reçu : quel nom porte-t-il ?
+
+*Contrôle :* 1. Quel nom est sur le reçu ? Celui de la langue des reçus du magasin, ou le
+seul qui existe. 2. Un magasin a 800 produits avec un seul nom. Doit-il les changer ?
+Non, ils se vendent comme avant. 3. Zebron traduit-il les noms ? Non. 4. Le produit est
+lié au catalogue : où change-t-on la photo ? Dans **Équipements et inventaire → Stock**,
+une fois pour tous les magasins. 5. Un magasin peut-il copier des images sur internet ?
+Non, seulement ses propres photos.
+
 **En savoir plus :** manuel POS §4 à §14. Articles : « Zebron POS: the till for your
 shop », « Zebron POS: closing the day (cash count and Z report) », « Zebron POS:
-refunds, and correcting stock at the till ».
+refunds, and correcting stock at the till », « Zebron POS: pictures and names of your
+products », « Training: give your products pictures and two names ».
 
 ---
 
@@ -1040,6 +1060,8 @@ membre du personnel et la caisse de test.
 6. **Équipement, en scannant les étiquettes** : vus, manquants, à un autre lieu.
 7. **Lui donner un code** et **Imprimer son code** pour la marchandise sans
    code-barres.
+8. Ouvrez un article, trois points → **Modifier l’article** : les deux noms et une photo. Montrez-les à la caisse
+   de test.
 
 **Exercice (staging)**
 
@@ -1313,6 +1335,45 @@ first », « Training: ask for a service », « Training: do the services you ar
 (staff) », « Training: run the help desk (managers) », « Training: a planned change, from
 the idea to the picture after ».
 
+### Septième partie : une organisation arrête d’utiliser l’application
+
+**Objectif :** aider un propriétaire à emporter ses données et à les faire supprimer,
+sans surprise. Environ 15 minutes. Il faut un propriétaire et un administrateur d’une
+organisation de démonstration **créée pour cette leçon**, jamais Douala Supermarket.
+
+**Démonstration** (site d’essai)
+
+1. Administrateur : **Administration → Vos données → Exporter
+   l’inventaire**. Ouvrir le zip : le README, un fichier CSV par type d’enregistrement,
+   les photos.
+2. Propriétaire : **Supprimer l’inventaire…**, taper un mauvais nom (le
+   bouton reste gris), puis le bon. Appuyer sur **Supprimer dans 30 jours**.
+3. Ouvrir **Équipements et inventaire** : l’application est désactivée. La carte affiche
+   la date.
+4. **Annuler la suppression**. L’application revient avec tout son contenu.
+
+**Exercice (site d’essai) :** faire les quatre étapes, puis retrouver l’export, la demande
+et l’annulation dans le journal d’audit.
+
+**Contrôle**
+
+1. « Je suis administrateur et je ne vois pas de bouton pour supprimer. » Que dites-vous ?
+2. « Nous utilisons aussi la caisse. Va-t-elle s’arrêter ? »
+3. « Zebron peut-il tout supprimer aujourd’hui ? »
+4. Un administrateur reçoit ZINV-ACC-006 à l’export. Pourquoi ?
+
+**Réponses**
+
+1. Seul un propriétaire peut demander la suppression. Les administrateurs peuvent exporter.
+2. Non. Magasins, produits, prix et stocks restent ; entrepôts et bureaux sont supprimés.
+3. Non. Les 30 jours protègent le propriétaire d’une erreur. L’application est désactivée
+   tout de suite.
+4. **Accès aux applications** réserve l’application au propriétaire. Le propriétaire
+   exporte, ou la rouvre aux administrateurs.
+
+Articles pour cette partie : « Export or delete your inventory data », « Training: leave
+Assets & Inventory with your data (owners) ».
+
 **En savoir plus :** [le manuel](../../02-applications/assets-inventory/ZEB-INV-UM-001-user-manual.fr.md),
 [catalogue des erreurs](../../02-applications/assets-inventory/ZEB-INV-ERR-001-error-catalogue.md).
 Articles : « Assets and inventory: your equipment in one register », « QR tags and
@@ -1343,8 +1404,12 @@ scanning for equipment », « Giving equipment to people and getting it back ».
 | 1.14 | 2026-12-24 | Zebron owner | Approuvé 1.2 à 1.14 ("approve") |
 | 1.15 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Module 17 : le menu en trois groupes. Approbation du propriétaire nécessaire |
 | 1.16 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Module des achats : Mes approbations. Approbation du propriétaire nécessaire |
+| 1.16 | 2026-12-24 | Zebron owner | Approuvé 1.15 et 1.16 ("I approve") |
 | 1.17 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : les tarifs, de la décision à la demande. Approbation du propriétaire nécessaire |
 | 1.18 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : l’essentiel de Zebron. Approbation du propriétaire nécessaire |
 | 1.19 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : images de la caisse ; sur un téléphone, **Se déconnecter** est dans le menu ⋮. Approbation du propriétaire nécessaire |
 | 1.20 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : la note des prix masqués. Approbation du propriétaire nécessaire |
 | 1.21 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | Module Équipements et inventaire : une image de la carte. Approbation du propriétaire nécessaire |
+| 1.22 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Modules 13 et 17 : photos et noms des produits, Trouver un article. Approbation du propriétaire nécessaire |
+| 1.23 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | Module 17, septième partie : une organisation arrête Équipements et inventaire. Approbation du propriétaire nécessaire |
+| 1.24 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : sur un téléphone, le nom de la personne connectée est dans la barre du haut. Approbation du propriétaire nécessaire |

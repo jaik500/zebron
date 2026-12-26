@@ -63,7 +63,7 @@ made there yet).
 | The till has no staging label | The "Fictional data" band is the only sign there. Never leave it out |
 
 So the owner chose a **new, clean demonstration shop** on 25 December 2026, Supermarché Démo Akwa:
-[ZEB-OPS-ENV-001](ZEB-OPS-ENV-001-video-demo-data.md), section 1. It was created on staging the same day; its store and products are still to enter.
+[ZEB-OPS-ENV-001](ZEB-OPS-ENV-001-video-demo-data.md), section 1. It was created on staging the same day, and its store, products, stock levels, rule and dashboard were entered on 26 December 2026.
 
 ## 4. Video 1: overview
 

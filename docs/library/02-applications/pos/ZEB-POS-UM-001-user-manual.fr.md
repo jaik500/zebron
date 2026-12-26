@@ -3,7 +3,7 @@ id: ZEB-POS-UM-001
 title: "Zebron POS : Manuel du caissier et du gérant"
 application: Zebron POS
 type: User manual
-version: 1.6
+version: 1.8
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -35,6 +35,7 @@ Caissiers :
 
 - Se connecter et ouvrir la caisse
 - Vendre : scanner, rechercher, peser, changer les quantités, retirer des lignes
+- Trouver un produit par sa photo, son nom ou son code
 - Encaisser en espèces, MTN MoMo, Orange Money ou en paiement partagé
 - Imprimer et réimprimer les reçus
 - Continuer à vendre sans internet
@@ -42,7 +43,7 @@ Caissiers :
 Gérants, en plus :
 
 - Créer le magasin et remplir ses informations
-- Ajouter et importer les produits
+- Ajouter et importer les produits, avec leurs noms en français et en anglais et leurs photos
 - Nommer chaque caisse et installer l'imprimante
 - Contrôler les paiements mobile money
 - Lire le journal
@@ -85,8 +86,13 @@ Gérants, en plus :
 **Vous devez voir :** la caisse, avec le champ de scan prêt. La barre du haut
 montre le magasin, la page, la connexion, la langue, le nom de la caisse,
 votre nom, **Se déconnecter** et **⋮**. Sur un téléphone, **Se déconnecter** est
-dans le menu **⋮**. Le magasin, le nom de la caisse et votre nom ne s'affichent que
-sur un écran large, comme un ordinateur ; le reçu porte toujours le nom du caissier.
+dans le menu **⋮**. Sur un téléphone ou une petite
+tablette, le nom de la caisse et votre nom sont sous le nom de la page, et le
+magasin est dans le menu **⋮**.
+
+> **Vérifiez le nom avant de vendre.** Chaque vente est enregistrée au nom de la
+> personne connectée. Si ce n'est pas le vôtre, déconnectez-vous et
+> connectez-vous avec votre compte.
 
 La caisse se souvient de son magasin : la personne suivante n'a qu'à se
 connecter.
@@ -139,12 +145,14 @@ Les ventes déjà faites sont quand même envoyées.
 ## 5. Passer d'une page à l'autre
 
 Cliquez sur **⋮** tout à droite de la barre du haut. Les caissiers voient
-**Caisse** et **Paramètres**. Les gérants voient aussi **Produits**,
+**Caisse**, **Trouver un article** et **Paramètres**. Les gérants voient aussi **Produits**,
 **Journal**, **Mobile money** et **Clôturer la journée**.
 
 ![La barre du haut et le menu d’un gérant](/images/guide/pos/menu.fr.png)
 
-Sur un téléphone, la dernière ligne de ce menu est **Se déconnecter**.
+Sur un téléphone ou une petite tablette, ce menu montre aussi le magasin, le
+nom de la caisse et votre nom, et **Changer de magasin**. Sur un téléphone, sa
+dernière ligne est **Se déconnecter**.
 
 ![Le même menu sur un téléphone, avec Se déconnecter](/images/guide/pos/menu-phone.fr.png)
 
@@ -178,6 +186,24 @@ large montre aussi le prix unitaire.
 > **En cas de problème :** « Code-barres inconnu : … » avec un bip veut dire
 > que le produit n'est pas dans les produits du magasin. Cherchez-le par son
 > nom, ou demandez à un gérant de l'ajouter.
+
+**Les photos.** Quand le magasin a ajouté des photos, la caisse les montre à côté
+des produits dans la liste de recherche, sur les touches rapides et à côté du
+dernier scan. Comparez la photo avec ce que tient le client. Un produit sans photo
+se vend de la même façon, et une vente n'attend jamais une photo.
+
+![On tape « sa » : les produits trouvés, avec leurs photos](/images/guide/pos/search.fr.png)
+
+**Les noms.** La caisse montre le nom de chaque produit dans sa langue (**EN** ou
+**FR**), ou son seul nom s'il n'en a qu'un. Vous pouvez chercher avec l'un ou
+l'autre nom, avec ou sans accents.
+
+**Vous ne connaissez pas le produit ?** Ouvrez **⋮ → Trouver un article** : tous les
+produits du magasin, avec leur photo et leur prix. Tapez une partie du nom ou un
+code, ou scannez-le. Touchez un produit pour le voir en grand, avec son prix, son
+code-barres et son PLU. **Retour à la caisse** ramène à votre vente, qui est gardée.
+
+![Trouver un article : tous les produits du magasin, avec leur photo et leur prix](/images/guide/pos/find-item.fr.png)
 
 Pour arrêter une vente, cliquez sur **Annuler la vente** et confirmez. Les
 ventes annulées et les lignes retirées sont notées dans le **Journal** du
@@ -238,6 +264,9 @@ imprimés sur l'imprimante Epson portent aussi un code-barres de ce numéro.
 
 ![Un reçu, avec son numéro, le nom du caissier, le total et la monnaie](/images/guide/pos/receipt.fr.png)
 
+Les noms des produits sont dans la langue des reçus du magasin (**Paramètres**), ou
+le seul nom du produit. Une vente passée garde le nom sous lequel elle a été faite.
+
 - **Réimprimer le dernier reçu** imprime à nouveau la dernière vente. Les
   réimpressions sont notées dans le journal.
 - Si l'imprimante Epson n'est pas installée, la fenêtre d'impression du
@@ -259,6 +288,10 @@ affiche :
 | **En ligne · synchronisation de …** | Les ventes partent |
 | **Hors ligne · … ventes à synchroniser** | Pas d'internet ; les ventes sont gardées sur cette caisse |
 
+Sur un téléphone, les mots sont plus courts : **En ligne**, **En ligne · 2** (deux
+ventes en cours d'envoi), **Hors ligne · 2** (deux ventes gardées sur cette
+caisse), ou le nombre de ventes refusées.
+
 Chaque vente est d'abord enregistrée sur la caisse elle-même, puis envoyée
 automatiquement au retour d'internet, même après la fermeture du navigateur
 ou le redémarrage de l'ordinateur. Une vente n'est jamais comptée deux fois.
@@ -277,6 +310,10 @@ Cliquez sur le compteur dans la barre du haut pour ouvrir
 > **Vérifier et envoyer**. Si cela échoue encore, cliquez sur **Exporter**,
 > gardez le fichier et contactez l'assistance Zebron. N'effacez pas les
 > données du navigateur sur une caisse qui a des ventes non envoyées.
+
+**Les photos sans internet :** chaque caisse télécharge une photo une seule fois et
+la garde. Les photos déjà sur la caisse s'affichent toujours ; une nouvelle apparaît
+au retour d'internet.
 
 ## 10. Préparer le magasin (gérants)
 
@@ -310,14 +347,15 @@ Ouvrez **⋮ → Produits**.
 **Un produit**
 
 1. Cliquez sur **Nouveau produit**.
-2. Remplissez le **Code-barres** et/ou le **PLU**, le **Nom** et le
-   **Prix (FCFA, TVA incl.)**.
+2. Remplissez le **Code-barres** et/ou le **PLU**, le **Nom en français** et/ou le
+   **Nom en anglais**, et le **Prix (FCFA, TVA incl.)**. Un seul nom suffit.
 3. Choisissez **TVA …% (taxable)** ou **Exonéré (première nécessité)**.
 4. Choisissez **Vendu à** : **l'unité** ou **au kg**.
 5. Remplissez **Stock actuel** et **Stock bas à**. Cochez
    **Afficher sur les touches rapides** pour les produits vendus sans
    code-barres, comme le pain.
-6. Cliquez sur **Enregistrer**.
+6. Ajoutez une **Photo (facultatif)** : voir plus bas.
+7. Cliquez sur **Enregistrer**.
 
 ![Le haut du formulaire d’un nouveau produit](/images/guide/pos/new-product.fr.png)
 
@@ -327,6 +365,22 @@ fichier avec les colonnes
 virgules ou des points-virgules ; `taxable` vaut yes ou no ; `unit` vaut unit
 ou kg. Importer à nouveau met à jour les produits qui ont le même code-barres
 (ou PLU).
+Pour la deuxième langue, ajoutez une colonne `nameEn` (`name` est alors le nom
+français) ou `nameFr` (`name` est alors le nom anglais). Les fichiers sans cette
+colonne marchent comme avant et n'effacent pas l'autre langue.
+
+**Les noms en deux langues.** Un produit que vous aviez déjà a un seul nom, sans
+langue. Il se vend comme avant. Pour ajouter l'autre langue, ouvrez le produit : son
+nom est proposé dans la langue des reçus du magasin ; déplacez-le si besoin,
+remplissez l'autre case et cliquez sur **Enregistrer**. Zebron ne traduit pas les
+noms tout seul.
+
+**Les photos** (demandent une connexion) : ouvrez le produit, puis **Prendre une
+photo** (téléphones et tablettes) ou **Choisir une image**, et **Enregistrer**.
+**Retirer** l'enlève. Utilisez vos propres photos de vos articles, sur un fond uni,
+pas des images copiées sur internet. Zebron réduit la photo, donc chaque caisse
+télécharge très peu. Seuls les gérants peuvent changer les photos ; les autres
+organisations ne voient pas les vôtres.
 
 Chaque vente baisse le stock. Les produits au niveau de stock bas ou en
 dessous affichent **Bas**.
@@ -335,9 +389,9 @@ dessous affichent **Bas**.
 connexion) : ouvrez le produit, cliquez sur **Ajuster le stock** et choisissez
 la raison : marchandise reçue, retrouvé, perdu ou volé, utilisé par nous, ou le
 nombre était faux. Chaque correction est enregistrée avec votre nom. Si votre
-organisation utilise Équipements et inventaire, le nom, le code-barres et
+organisation utilise Équipements et inventaire, les noms, la photo, le code-barres et
 l'unité d'un produit lié se modifient là-bas (**Équipements et inventaire →
-Stock**) ; le prix reste ici.
+Stock**), une fois pour tous vos magasins ; le prix reste ici.
 
 ![Ajuster le stock : 20 sacs de riz reçus](/images/guide/pos/adjust-stock.fr.png)
 
@@ -449,6 +503,19 @@ déconnecter et se reconnecter l'applique tout de suite.
 Non. Chaque caisse doit avoir son propre nom, sinon les numéros de reçu se
 mélangeraient.
 
+**Un produit n'a pas de photo sur une caisse.**
+Cette caisse ne l'a pas encore téléchargée. Laissez-la en ligne quelques minutes. Si
+les autres caisses ne la montrent pas non plus, aucune photo n'a été ajoutée :
+demandez à un gérant.
+
+**Le produit est enregistré, mais pas sa photo. (ZINV-STK-016 ou ZINV-STK-017)**
+Le produit est bien enregistré. ZINV-STK-016 : choisissez une autre image JPEG, PNG
+ou WebP. ZINV-STK-017 : la photo vient du catalogue ; changez-la dans **Équipements
+et inventaire → Stock**.
+
+**La caisse est en français, mais un produit a un nom anglais.**
+Le produit n'a pas encore de nom français. Un gérant l'ajoute sur le produit.
+
 ## 17. Obtenir de l'aide
 
 1. Demandez à votre gérant.
@@ -476,3 +543,5 @@ mélangeraient.
 | 1.5 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Ce que ZEB-PLT-RN-100 a publié n'est plus marqué « en cours d'essai ». Approbation du propriétaire nécessaire |
 | 1.5 | 2026-12-24 | Zebron owner | Approuvé 1.1 à 1.5 ("Approve both") |
 | 1.6 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Images des étapes principales. Corrigé : un paiement partagé se termine tout seul quand il ne reste rien à payer ; les montants exonérés et taxables sont au-dessus du total ; seuls les reçus Epson ont un code-barres ; le champ s'appelle **Stock actuel** ; le journal montre aussi les remboursements ; sur un téléphone, **Se déconnecter** est dans le menu ⋮. Approbation du propriétaire nécessaire |
+| 1.7 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | §2, §5, §6, §8, §9, §11, §16 : photos des produits, **Trouver un article**, noms en français et en anglais. Approbation du propriétaire nécessaire |
+| 1.8 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §4, §5, §9 : sur téléphone et petite tablette, la personne connectée, le magasin et **Changer de magasin** sont visibles ; mots courts pour la connexion sur téléphone ; nouvelles images sur téléphone. Approbation du propriétaire nécessaire |

@@ -145,19 +145,39 @@ export function expiring(batches: Batch[], stock: number, today: string, days = 
 
 // ------------------------------------------------------------ items and lines
 
-export interface StockItemFields {
-  name: string; sku: string; category: string; barcodes: string[]; unit: Unit; purchaseUnit: string; perPurchaseUnit: number | null;
+export interface ProductNames { name: string; nameFr: string; nameEn: string }
+
+/**
+ * The names of an item or product. `name` is the main one (French first),
+ * which older tills and pages show and change; when it is neither of the two,
+ * one of them changed it and it alone counts (ZEB-INV-ARC-001 section 15.11).
+ */
+export function readNames(data: Data | undefined): ProductNames {
+  const [name, nameFr, nameEn] = [data?.name, data?.nameFr, data?.nameEn].map((value) => String(value ?? ""));
+  return name && (name === nameFr || name === nameEn) ? {name, nameFr, nameEn} : {name, nameFr: "", nameEn: ""};
+}
+
+/** The names as a form sends them; an older form sends `name` only, and leaves the names it does not know as they were. */
+function checkNames(data: Data, before?: Data): ProductNames {
+  const [nameFr, nameEn] = [cleanText(data.nameFr, 120), cleanText(data.nameEn, 120)];
+  if (nameFr || nameEn) return {name: nameFr || nameEn, nameFr, nameEn};
+  const [name, old] = [cleanText(data.name, 120), readNames(before)];
+  return name && [old.nameFr, old.nameEn].includes(name) ? old : {name, nameFr: "", nameEn: ""};
+}
+
+export interface StockItemFields extends ProductNames {
+  sku: string; category: string; barcodes: string[]; unit: Unit; purchaseUnit: string; perPurchaseUnit: number | null;
   costPrice: number | null; tracksBatches: boolean; active: boolean;
 }
 
 /** Checks an item of the stock catalogue as the form sends it. */
-export function checkStockItem(input: unknown): StockItemFields {
+export function checkStockItem(input: unknown, before?: Data): StockItemFields {
   const data = (input ?? {}) as Data;
-  const name = cleanText(data.name, 120);
-  if (name.length < 2) throw new InventoryError("ZINV-AST-003", "Give the item a name.", "invalid-argument");
+  const names = checkNames(data, before);
+  if (names.name.length < 2) throw new InventoryError("ZINV-AST-003", "Give the item a name.", "invalid-argument");
   const perPurchaseUnit = cleanNumber(data.perPurchaseUnit, "Quantity in one carton", 0.001, 100000);
   return {
-    name,
+    ...names,
     sku: cleanText(data.sku, 60),
     category: cleanText(data.category, 60),
     barcodes: [...new Set((Array.isArray(data.barcodes) ? data.barcodes : []).map((code) => cleanText(code, 48)).filter(Boolean))].slice(0, 10),
