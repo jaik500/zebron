@@ -10,9 +10,10 @@ import {Context, Home, audit, gone, id, need, newId, rolesOf} from "./educore-st
 const now = () => FieldValue.serverTimestamp();
 const limit = (max: number) => new EducoreError("ZEDU-SET-003", "The limit is {max}.", "failed-precondition", {max});
 
-/** The organization's owner opens a school, with starting values to change. */
+/** The organization's owner opens a school, with its first school year and starting values to change. */
 export async function createSchool(home: Home, caller: OrganizationCaller, data: Data): Promise<Data> {
   const school = checkSchool(data.school);
+  const year = checkYear(data.year, newId);
   const schools = home.tenant.collection("schools");
   // The same request sent twice opens one school.
   const ref = schools.doc(id(data.requestId));
@@ -20,8 +21,10 @@ export async function createSchool(home: Home, caller: OrganizationCaller, data:
     const [existing, all] = [await transaction.get(ref), await transaction.get(schools.select())];
     if (existing.exists) return false;
     if (all.size >= LIMITS.schools) throw limit(LIMITS.schools);
+    const firstYear = ref.collection("years").doc();
+    transaction.set(firstYear, {...year, updatedAt: now()});
     transaction.set(ref, {
-      ...school, scale: STARTING_SCALE, currentYearId: "", nextNumber: 1, pupilCount: 0, memberUids: [],
+      ...school, scale: STARTING_SCALE, currentYearId: firstYear.id, nextNumber: 1, pupilCount: 0, memberUids: [],
       createdBy: caller.uid, createdAt: now(), updatedAt: now(),
     });
     STARTING_SUBJECTS.forEach((subject, index) => transaction.set(ref.collection("subjects").doc(`start-${index + 1}`), {...subject, active: true, updatedAt: now()}));

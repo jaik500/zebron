@@ -73,8 +73,9 @@ describe("educoreAction", () => {
       db.doc("users/zadmin").set({ displayName: "Zed", platformRole: "platform-admin" }),
     ]);
     await Promise.all([syncPosTenant(ORG), syncPosTenant(OTHER)]);
-    await call("owner", "createSchool", { requestId: SCHOOL, ...DETAILS });
-    const { yearId } = await call("owner", "saveYear", { year: YEAR });
+    await call("owner", "createSchool", { requestId: SCHOOL, year: YEAR, ...DETAILS });
+    // The school is ready for classes as soon as it is opened.
+    const yearId = (await school().get()).get("currentYearId");
     a = (await call("owner", "saveClass", { yearId, class: { name: "6e A", subjects: [MATHS, FRENCH] } })).classId;
     b = (await call("owner", "saveClass", { yearId, class: { name: "6e B", subjects: [MATHS] } })).classId;
     for (const role of ["head", "bursar", "registrar"]) await call("owner", "saveStaff", { uid: role, roles: [role] });
@@ -90,10 +91,11 @@ describe("educoreAction", () => {
   });
 
   it("lets only the organization's owner add a school, once per request", async () => {
-    expect(await call("owner", "createSchool", { requestId: SCHOOL, ...DETAILS })).toEqual({ schoolId: SCHOOL });
+    expect(await call("owner", "createSchool", { requestId: SCHOOL, year: YEAR, ...DETAILS })).toEqual({ schoolId: SCHOOL });
+    expect((await school().collection("years").get()).docs.map((item) => item.get("name"))).toEqual([YEAR.name]);
     expect((await tenant().collection("schools").get()).size).toBe(1);
     expect((await school().get()).data()).toMatchObject({ numberPrefix: "CT", pupilCount: 0, scale: { max: 20, pass: 10 } });
-    for (const uid of ["admin", "head"]) expect(await refusal(call(uid, "createSchool", { requestId: "s2", ...DETAILS })), uid).toBe("ZEDU-ACC-002");
+    for (const uid of ["admin", "head"]) expect(await refusal(call(uid, "createSchool", { requestId: "s2", year: YEAR, ...DETAILS })), uid).toBe("ZEDU-ACC-002");
   });
 
   it("gives each role its actions and nothing to people without one", async () => {

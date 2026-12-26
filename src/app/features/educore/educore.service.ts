@@ -6,7 +6,7 @@ import { httpsCallable } from 'firebase/functions';
 
 import { I18nService } from '../../core/i18n/i18n.service';
 import { firebaseApp, firebaseAuth, firebaseFunctions } from '../../core/services/firebase-config';
-import { MAY, OFFICE, Pupil, PupilDetails, ROLES, Right, Role, School, SchoolClass, StaffPerson, Subject, Teaching, TwoNames, Year, byName, matches, searchTerm } from './educore-model';
+import { MAY, OFFICE, Pupil, PupilDetails, ROLES, Right, Role, School, SchoolClass, StaffPerson, Subject, Teaching, TwoNames, Year, byName, matches, searchTerm, startingYear } from './educore-model';
 
 type Data = Record<string, unknown>;
 /** The shared database of business data; an organization can have its own (tenants/{org}.dataHome). */
@@ -261,7 +261,7 @@ export class EducoreService {
   }
 
   async createSchool(school: Data, id: string): Promise<void> {
-    const { schoolId } = await this.call<{ schoolId: string }>('createSchool', { requestId: id, school });
+    const { schoolId } = await this.call<{ schoolId: string }>('createSchool', { requestId: id, school, year: startingYear(new Date()) });
     await this.loadSchools();
     await this.chooseSchool(schoolId);
   }
