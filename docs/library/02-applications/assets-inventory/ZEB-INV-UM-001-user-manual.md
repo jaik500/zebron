@@ -810,6 +810,7 @@ help**.
 | 1.1 | 2026-12-24 | Zebron platform team (written with Claude) | §2: the menu in three groups, Rules behind a gear. Owner approval needed |
 | 1.2 | 2026-12-24 | Zebron platform team (written with Claude) | §2 and purchase requests: My approvals. Owner approval needed |
 | 1.3 | 2026-12-24 | Zebron platform team (written with Claude) | Help desk: switching response times off empties the list of late tickets. Owner approval needed |
+| 1.3 | 2026-12-24 | Zebron owner | Approved 1.1 to 1.3 ("I approve") |
 | 1.4 | 2026-12-25 | Zebron platform team (drafted with Claude) | Chapters 11 and 12: pictures of the map, the warning and Report a problem. Owner approval needed |
 | 1.5 | 2026-12-24 | Zebron platform team (written with Claude) | §8: names in French and English, and a picture, for each stock item. Owner approval needed |
 | 1.6 | 2026-12-25 | Zebron platform team (written with Claude) | Chapter 18: exporting and deleting the data. Owner approval needed |

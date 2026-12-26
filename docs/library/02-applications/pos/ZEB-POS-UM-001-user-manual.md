@@ -3,7 +3,7 @@ id: ZEB-POS-UM-001
 title: "Zebron POS: Cashier and manager manual"
 application: Zebron POS
 type: User manual
-version: 1.7
+version: 1.8
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -82,9 +82,12 @@ Managers, also:
 
 **You should see:** the till, with the scan field ready. The top bar shows the
 store, the page, the connection, the language, the till name, your name,
-**Sign out** and **⋮**. On a phone, **Sign out** is in the **⋮** menu. The store,
-the till name and your name show only on a wide screen, such as a computer; the
-receipt always shows the cashier's name.
+**Sign out** and **⋮**. On a phone, **Sign out** is in the **⋮** menu. On a
+phone or small tablet, the till name and your name are under the page's name,
+and the store is in the **⋮** menu.
+
+> **Check the name before you sell.** Every sale is recorded under the person
+> signed in. If it is not your name, sign out and sign in as yourself.
 
 The till remembers its store: the next person only signs in.
 
@@ -138,7 +141,8 @@ Click **⋮** at the far right of the top bar. Cashiers see **Till**,
 
 ![The top bar and the menu of a manager](/images/guide/pos/menu.en.png)
 
-On a phone, the last line of this menu is **Sign out**.
+On a phone or small tablet, this menu also shows the store, the till name and
+your name, and **Change store**. On a phone, its last line is **Sign out**.
 
 ![The same menu on a phone, with Sign out](/images/guide/pos/menu-phone.en.png)
 
@@ -265,6 +269,10 @@ You can keep selling when the internet stops. The top bar shows:
 | **Online · synced** | Every sale is on the server |
 | **Online · syncing …** | Sales are being sent |
 | **Offline · … sales to sync** | No internet; the sales are kept on this till |
+
+On a phone, the words are shorter: **Online**, **Online · 2** (two sales being
+sent), **Offline · 2** (two sales kept on this till), or the number of refused
+sales.
 
 Every sale is first saved on the till itself, then sent automatically when the
 internet returns, even after closing the browser or restarting the computer.
@@ -498,3 +506,4 @@ The product has no English name yet. A manager adds it on the product.
 | 1.5 | 2026-12-24 | Zebron owner | Approved 1.1 to 1.5 ("Approve both") |
 | 1.6 | 2026-12-24 | Zebron platform team (written with Claude) | Pictures of the main steps. Corrected: a split payment completes by itself when nothing remains; exempt and taxable amounts are above the total; only Epson receipts have a barcode; the field is **Stock now**; the journal also shows refunds; on a phone, **Sign out** is in the ⋮ menu. Owner approval needed |
 | 1.7 | 2026-12-24 | Zebron platform team (written with Claude) | §2, §5, §6, §8, §9, §11, §16: pictures of products, **Find an item**, names in French and English. Owner approval needed |
+| 1.8 | 2026-12-26 | Zebron platform team (written with Claude) | §4, §5, §9: on phones and small tablets, who is signed in, the store and **Change store** can be seen; short connection words on phones; new phone pictures. Owner approval needed |

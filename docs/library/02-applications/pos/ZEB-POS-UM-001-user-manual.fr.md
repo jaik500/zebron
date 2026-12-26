@@ -3,7 +3,7 @@ id: ZEB-POS-UM-001
 title: "Zebron POS : Manuel du caissier et du gérant"
 application: Zebron POS
 type: User manual
-version: 1.7
+version: 1.8
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -86,8 +86,13 @@ Gérants, en plus :
 **Vous devez voir :** la caisse, avec le champ de scan prêt. La barre du haut
 montre le magasin, la page, la connexion, la langue, le nom de la caisse,
 votre nom, **Se déconnecter** et **⋮**. Sur un téléphone, **Se déconnecter** est
-dans le menu **⋮**. Le magasin, le nom de la caisse et votre nom ne s'affichent que
-sur un écran large, comme un ordinateur ; le reçu porte toujours le nom du caissier.
+dans le menu **⋮**. Sur un téléphone ou une petite
+tablette, le nom de la caisse et votre nom sont sous le nom de la page, et le
+magasin est dans le menu **⋮**.
+
+> **Vérifiez le nom avant de vendre.** Chaque vente est enregistrée au nom de la
+> personne connectée. Si ce n'est pas le vôtre, déconnectez-vous et
+> connectez-vous avec votre compte.
 
 La caisse se souvient de son magasin : la personne suivante n'a qu'à se
 connecter.
@@ -145,7 +150,9 @@ Cliquez sur **⋮** tout à droite de la barre du haut. Les caissiers voient
 
 ![La barre du haut et le menu d’un gérant](/images/guide/pos/menu.fr.png)
 
-Sur un téléphone, la dernière ligne de ce menu est **Se déconnecter**.
+Sur un téléphone ou une petite tablette, ce menu montre aussi le magasin, le
+nom de la caisse et votre nom, et **Changer de magasin**. Sur un téléphone, sa
+dernière ligne est **Se déconnecter**.
 
 ![Le même menu sur un téléphone, avec Se déconnecter](/images/guide/pos/menu-phone.fr.png)
 
@@ -280,6 +287,10 @@ affiche :
 | **En ligne · synchronisé** | Toutes les ventes sont sur le serveur |
 | **En ligne · synchronisation de …** | Les ventes partent |
 | **Hors ligne · … ventes à synchroniser** | Pas d'internet ; les ventes sont gardées sur cette caisse |
+
+Sur un téléphone, les mots sont plus courts : **En ligne**, **En ligne · 2** (deux
+ventes en cours d'envoi), **Hors ligne · 2** (deux ventes gardées sur cette
+caisse), ou le nombre de ventes refusées.
 
 Chaque vente est d'abord enregistrée sur la caisse elle-même, puis envoyée
 automatiquement au retour d'internet, même après la fermeture du navigateur
@@ -533,3 +544,4 @@ Le produit n'a pas encore de nom français. Un gérant l'ajoute sur le produit.
 | 1.5 | 2026-12-24 | Zebron owner | Approuvé 1.1 à 1.5 ("Approve both") |
 | 1.6 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Images des étapes principales. Corrigé : un paiement partagé se termine tout seul quand il ne reste rien à payer ; les montants exonérés et taxables sont au-dessus du total ; seuls les reçus Epson ont un code-barres ; le champ s'appelle **Stock actuel** ; le journal montre aussi les remboursements ; sur un téléphone, **Se déconnecter** est dans le menu ⋮. Approbation du propriétaire nécessaire |
 | 1.7 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | §2, §5, §6, §8, §9, §11, §16 : photos des produits, **Trouver un article**, noms en français et en anglais. Approbation du propriétaire nécessaire |
+| 1.8 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §4, §5, §9 : sur téléphone et petite tablette, la personne connectée, le magasin et **Changer de magasin** sont visibles ; mots courts pour la connexion sur téléphone ; nouvelles images sur téléphone. Approbation du propriétaire nécessaire |

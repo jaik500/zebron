@@ -877,6 +877,7 @@ au support Zebron avec l'étiquette de l'élément et une capture d'écran :
 | 1.1 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | §2 : le menu en trois groupes, les règles derrière une roue dentée. Approbation du propriétaire nécessaire |
 | 1.2 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | §2 et demandes d'achat : Mes approbations. Approbation du propriétaire nécessaire |
 | 1.3 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Service d’aide : désactiver les délais de réponse vide la liste des retards. Approbation du propriétaire nécessaire |
+| 1.3 | 2026-12-24 | Zebron owner | Approuvé 1.1 à 1.3 ("I approve") |
 | 1.4 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitres 11 et 12 : images de la carte, de l’avertissement et de Signaler un problème. Approbation du propriétaire nécessaire |
 | 1.5 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : noms en français et en anglais, et photo, pour chaque article en stock. Approbation du propriétaire nécessaire |
 | 1.6 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 18 : exporter et supprimer les données. Approbation du propriétaire nécessaire |

@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.23
+version: 1.24
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -691,8 +691,8 @@ compte.
 
 *Démonstration :* inviter une personne avec le rôle **Personnel** depuis la page
 d'administration de l'organisation, accepter comme cette personne, se connecter à la
-caisse et montrer son nom dans la barre du haut (ordinateur ; sur un téléphone, le nom
-est sur le reçu). Puis **Se déconnecter** (sur un téléphone, dans le menu **⋮**) et se
+caisse et montrer son nom dans la barre du haut (sur un téléphone, sous le nom
+de la page). Puis **Se déconnecter** (sur un téléphone, dans le menu **⋮**) et se
 connecter avec un autre compte.
 
 *Exercice (staging) :* le caissier est parti aujourd'hui. Déconnectez-le de la caisse,
@@ -1404,6 +1404,7 @@ scanning for equipment », « Giving equipment to people and getting it back ».
 | 1.14 | 2026-12-24 | Zebron owner | Approuvé 1.2 à 1.14 ("approve") |
 | 1.15 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Module 17 : le menu en trois groupes. Approbation du propriétaire nécessaire |
 | 1.16 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Module des achats : Mes approbations. Approbation du propriétaire nécessaire |
+| 1.16 | 2026-12-24 | Zebron owner | Approuvé 1.15 et 1.16 ("I approve") |
 | 1.17 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : les tarifs, de la décision à la demande. Approbation du propriétaire nécessaire |
 | 1.18 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Module 15 : l’essentiel de Zebron. Approbation du propriétaire nécessaire |
 | 1.19 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : images de la caisse ; sur un téléphone, **Se déconnecter** est dans le menu ⋮. Approbation du propriétaire nécessaire |
@@ -1411,3 +1412,4 @@ scanning for equipment », « Giving equipment to people and getting it back ».
 | 1.21 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | Module Équipements et inventaire : une image de la carte. Approbation du propriétaire nécessaire |
 | 1.22 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Modules 13 et 17 : photos et noms des produits, Trouver un article. Approbation du propriétaire nécessaire |
 | 1.23 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | Module 17, septième partie : une organisation arrête Équipements et inventaire. Approbation du propriétaire nécessaire |
+| 1.24 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : sur un téléphone, le nom de la personne connectée est dans la barre du haut. Approbation du propriétaire nécessaire |

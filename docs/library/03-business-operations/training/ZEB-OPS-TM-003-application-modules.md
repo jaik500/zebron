@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.23
+version: 1.24
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -645,7 +645,7 @@ account.
 
 *Demonstrate:* invite a person with the **Staff** role (**Administration → Staff &
 Access Management → Invite member**), accept as that person, sign in at the till and
-show the name in the top bar (computer; on a phone the name is on the receipt). Then
+show the name in the top bar (on a phone, under the page's name). Then
 **Sign out** (on a phone, in the **⋮** menu) and sign in as someone else.
 
 *Exercise (staging):* the shop's cashier left today. Sign them out of the till, then
@@ -1308,6 +1308,7 @@ scanning for equipment", "Giving equipment to people and getting it back".
 | 1.14 | 2026-12-24 | Zebron owner | Approved 1.2 to 1.14 ("approve") |
 | 1.15 | 2026-12-24 | Zebron platform team (written with Claude) | Module 17: the menu in three groups. Owner approval needed |
 | 1.16 | 2026-12-24 | Zebron platform team (written with Claude) | Purchasing module: My approvals. Owner approval needed |
+| 1.16 | 2026-12-24 | Zebron owner | Approved 1.15 and 1.16 ("I approve") |
 | 1.17 | 2026-12-24 | Zebron platform team (written with Claude) | Module 15: prices, from decision to request. Owner approval needed |
 | 1.18 | 2026-12-24 | Zebron platform team (written with Claude) | Module 15: the Zebron basics. Owner approval needed |
 | 1.19 | 2026-12-24 | Zebron platform team (written with Claude) | Module 13: pictures of the till; on a phone, **Sign out** is in the ⋮ menu. Owner approval needed |
@@ -1315,3 +1316,4 @@ scanning for equipment", "Giving equipment to people and getting it back".
 | 1.21 | 2026-12-25 | Zebron platform team (written with Claude) | Assets & Inventory module: a picture of the map. Owner approval needed |
 | 1.22 | 2026-12-24 | Zebron platform team (written with Claude) | Modules 13 and 17: pictures and names of products, Find an item. Owner approval needed |
 | 1.23 | 2026-12-25 | Zebron platform team (written with Claude) | Module 17, seventh part: an organization stops using Assets & Inventory. Owner approval needed |
+| 1.24 | 2026-12-26 | Zebron platform team (written with Claude) | Module 13: on a phone, the name of the person signed in shows in the top bar. Owner approval needed |
