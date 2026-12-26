@@ -39,6 +39,7 @@ import { BackNavigationService, useBackButton } from '../../core/services/back-n
 import { PdfViewComponent } from './pdf-view.component';
 import { filledFileName } from './pdf-forms';
 import { sanitizeReaderHtml } from './reader-html';
+import { wordToHtml } from './word-document';
 import { SentenceRange, blockBreaks, rangeFor, speechLanguage, splitSentences } from './reader-speech';
 
 type ReaderTheme = 'light' | 'sepia' | 'dark';
@@ -752,13 +753,10 @@ export class DocumentReaderComponent {
           await this.openChapter(start, current.position.scroll ?? 0, false);
           break;
         }
-        case 'docx': {
-          const mammoth = await import('mammoth');
-          const result = await mammoth.convertToHtml({ arrayBuffer: data });
-          this.html.set(sanitizeReaderHtml(result.value));
+        case 'docx':
+          this.html.set(sanitizeReaderHtml(await wordToHtml(data)));
           this.restoreScroll(current.position.scroll ?? 0);
           break;
-        }
         case 'md':
           this.html.set(sanitizeReaderHtml(renderKnowledgeContent(new TextDecoder().decode(data))));
           this.restoreScroll(current.position.scroll ?? 0);
