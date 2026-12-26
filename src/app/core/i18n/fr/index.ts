@@ -11,6 +11,7 @@ import { FR_COMMON } from './common';
 import { FR_COMMUNITIES } from './communities';
 import { FR_COURSES } from './courses';
 import { FR_DOCUMENTS } from './documents';
+import { FR_EDUCORE } from './educore';
 import { FR_GROUPS } from './groups';
 import { FR_INSIGHTS } from './insights';
 import { FR_INVENTORY } from './inventory';
@@ -34,6 +35,7 @@ import { FR_TEST_CENTER } from './test-center';
 
 export const FRENCH: Readonly<Record<string, string>> = {
   // First, so the shared words elsewhere win.
+  ...FR_EDUCORE,
   ...FR_INVENTORY,
   ...FR_INSIGHTS,
   ...FR_APPOINTMENTS,

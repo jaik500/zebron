@@ -732,6 +732,18 @@ Proposed (6 Dec 2026, awaiting the owner's decisions): grow the public
 Community into a country-first professional network (profiles, communities,
 company pages), then a freelance services marketplace, reviews, payments and
 products: `docs/PROFESSIONAL-NETWORK-PLAN.md`.
+**Zebron EduCore** (school management; step 1 in the code since 26 December 2026, **staging
+only, invented pupils only**, never listed or offered on zebron.org until the owner says so):
+schools, years and terms, subjects with coefficients, classes, marking scale, five roles per
+school, pupils one by one or from CSV. Pages `src/app/features/educore/`
+(`/partner/org/{org}/educore`); one callable `educoreAction` (`functions/src/educore/`)
+makes every write. Data in `tenants/{orgId}/schools/{school}` of the business data home,
+rules and indexes in the **zebron-pos repository**. Roles are in `staff/{uid}` of the school;
+the organization role gives nothing, except to the owner. The displayed name is in
+`core/config/educore-name.ts` and `functions/src/educore/educore-name.ts`. Kept off
+production by the web registry, the provisioning policy and `stagingOnly` on its help
+articles. Before the first real pupil: the lawyer's opinion on Law No. 2024/017, and export and
+deletion. Plan ZEB-EDU-STR-001, design ZEB-EDU-ARC-001.
 **Zebron Assets & Inventory** (phases 1 and 2 on zebron.org since 23 Dec 2026,
 switched on per organization by Zebron; phase 1b since ZEB-PLT-RN-097; phase 3 since ZEB-PLT-RN-100; phase 4 since ZEB-PLT-RN-102; phase 5 since ZEB-PLT-RN-103), one paid application: light asset management
 with a configuration database (equipment, software, licences, services,

@@ -3,13 +3,13 @@ id: ZEB-OPS-TM-001
 title: "Formation des employés Zebron : Carte des fonctionnalités"
 application: Business operations
 type: Training workbook
-version: 1.18
+version: 1.19
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-23
 created: 2026-12-23
-last_reviewed: 2026-12-25
+last_reviewed: 2026-12-26
 next_review: 2027-06-23
 classification: Internal
 language: fr
@@ -115,6 +115,7 @@ le [registre](../../REGISTER.md). Cette carte correspond à la version
 | Accès aux applications | Choisir le rôle le plus bas qui peut voir, ouvrir, modifier et supprimer dans Zebron POS et Équipements et inventaire ; plus strict que les rôles, jamais plus large | Propriétaire, administrateurs | **Administration → Accès aux applications** | ✔ | 17 | [Manuel](../../01-platform/ZEB-PLT-UM-001-organization-admin-manual.fr.md) §6 |
 | Remboursements et Ajuster le stock à la caisse | Rembourser la marchandise d’un reçu ; corriger le stock avec une raison | Gestionnaires | Caisse : **Journal**, **Produits** | ✔ | 13 | Manuel POS §11, §13 |
 | Photos des produits, **Trouver un article**, noms en français et en anglais | Des photos à la caisse pour les caissiers qui ne connaissent pas la marchandise ; chaque caisse montre le nom dans sa langue | Le personnel voit ; les gestionnaires ajoutent | Caisse : **Trouver un article**, **Produits** ; **Équipements et inventaire → Stock** | ✔ | 13, 17 | Manuel POS §6, §11 |
+| Zebron EduCore : écoles, classes, rôles et élèves | Une école avec ses années, matières et coefficients ; les élèves un par un ou depuis un tableur ; un enseignant ne voit que ses classes. Pas encore de frais, de notes ni de bulletins | Propriétaire de l’école, chef d’établissement, secrétaire, intendant, enseignant (rôles donnés dans l’école) | Carte du tableau de bord, seulement en staging | **S** | 18 | [Manuel](../../02-applications/educore/ZEB-EDU-UM-001-user-manual.fr.md) |
 
 > **Zebron POS :** son site réel a ouvert le 5 décembre 2026
 > ([RN-004](../../01-platform/release-notes/ZEB-PLT-RN-004-2026-12-05.md)) ; aucune
@@ -182,3 +183,4 @@ les organisations :
 | 1.16 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | Formulaire de demande : la formule souhaitée (ZEB-PLT-RN-113). Approbation du propriétaire nécessaire |
 | 1.17 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Photos des produits, Trouver un article et noms en deux langues. Approbation du propriétaire nécessaire |
 | 1.18 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | Exporter et supprimer l’inventaire d’une organisation (site d’essai). Approbation du propriétaire nécessaire |
+| 1.19 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Zebron EduCore, étape 1 : en staging seulement. Approbation du propriétaire nécessaire |

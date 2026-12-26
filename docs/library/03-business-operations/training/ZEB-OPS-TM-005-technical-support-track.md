@@ -3,13 +3,13 @@ id: ZEB-OPS-TM-005
 title: "Zebron staff training: Technical support track"
 application: Business operations
 type: Training workbook
-version: 1.13
+version: 1.14
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-23
 created: 2026-12-23
-last_reviewed: 2026-12-23
+last_reviewed: 2026-12-26
 next_review: 2027-06-23
 classification: Internal
 language: en
@@ -170,7 +170,7 @@ Knowledge Center. That is how the next request becomes easy.
 
 `ZPLT-EMP-002` has three parts:
 
-- **ZPLT**: the application (`ZPLT` platform, `ZPOS` till, `ZINV` assets and inventory).
+- **ZPLT**: the application (`ZPLT` platform, `ZPOS` till, `ZINV` assets and inventory, `ZEDU` EduCore, on staging only).
 - **EMP**: the area.
 - **002**: the problem.
 
@@ -373,6 +373,19 @@ with Zebron POS alone):
 | The invoice does not match | The page says why. Goods still to arrive: **Check again** later. Else an administrator decides |
 | Is the book value right for tax? | No, it is an estimate |
 | Somebody found an item and wrote to Zebron | Do not say whose it is. Ask the finder to scan the tag again, or pass the message to the organization's owner |
+
+### EduCore questions (staging only)
+
+EduCore is not on zebron.org. If a customer asks for it: it is not offered yet; pass the
+contact to the Zebron owner.
+
+| Question | Answer |
+| --- | --- |
+| I am an administrator and see no pupil (ZEDU-ACC-002) | Correct. A role in the school is needed: the owner or head gives it under **Settings → People** |
+| I am a teacher and see no class | The head ticks the classes of this school year |
+| The number is already used (ZEDU-PUP-002) | Leave the number empty, or correct it. Pupils who left keep theirs |
+| Delete a pupil | Not possible from the screen. **Mark as left**, reason **Added by mistake** |
+| A teacher sees another class | Escalate as urgent (security), with the school and the class, without names of pupils |
 
 ## 12. Scenarios
 
@@ -867,3 +880,4 @@ number of sales, exact message, and "nothing was cleared".
 | 1.11 | 2026-12-23 | Zebron platform team (written with Claude) | Questions about reminders, automatic rules, invoices and found items. Owner approval needed |
 | 1.12 | 2026-12-23 | Zebron platform team (written with Claude) | Questions about the help desk. Owner approval needed |
 | 1.13 | 2026-12-24 | Zebron platform team (written with Claude) | Questions about pictures and names of products. Owner approval needed |
+| 1.14 | 2026-12-26 | Zebron platform team (written with Claude) | Error IDs `ZEDU` and questions about EduCore (staging only). Owner approval needed |

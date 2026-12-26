@@ -3,13 +3,13 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.24
+version: 1.25
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-24
 created: 2026-12-23
-last_reviewed: 2026-12-24
+last_reviewed: 2026-12-26
 next_review: 2027-06-23
 classification: Internal
 language: fr
@@ -19,7 +19,7 @@ language: fr
 
 ## Comment utiliser ce cahier
 
-Dix-sept modules, un par application. Chacun a les mêmes parties :
+Dix-huit modules, un par application. Chacun a les mêmes parties :
 
 - **Objectif :** ce que vous saurez faire à la fin.
 - **Démonstration :** ce que le formateur montre, dans l’ordre.
@@ -1381,6 +1381,57 @@ scanning for equipment », « Giving equipment to people and getting it back ».
 
 ---
 
+## Module 18. Zebron EduCore (staging seulement)
+
+**Qui :** assistance et formateurs. **Durée :** 45 minutes. **Ne le montrez et ne le
+promettez à aucune école :** il est en construction, et aucun vrai élève ne peut être
+saisi avant l’avis de l’avocat.
+
+**Objectif :** ouvrir une école, donner les rôles, ajouter et importer des élèves, et
+expliquer qui voit quoi.
+
+**Démonstration** (en staging, avec l’école inventée Collège Démo Kolaba)
+
+1. Comme propriétaire : **Paramètres**. Montrez les années et trimestres, les matières,
+   le barème : rien n’est figé.
+2. **Classes** : ouvrez-en une. Changez un coefficient, puis remettez-le.
+3. **Paramètres → Personnes** : ouvrez un enseignant. Montrez les classes et matières cochées.
+4. **Élèves** : cherchez, ouvrez un élève, montrez l’historique des classes.
+5. Comme enseignant : seulement ses classes, sans date de naissance ni parent.
+
+**Exercice (staging)**
+
+1. Ajoutez un élève avec un nom inventé. Laissez le matricule vide. Lequel a-t-il reçu ?
+2. Changez-le de classe, puis regardez l’historique.
+3. Téléchargez le modèle, écrivez une ligne correcte, une sans nom et une datée du
+   31/02/2014. Choisissez le fichier et lisez la vérification. N’importez pas.
+4. Marquez votre élève comme parti, avec la raison **Ajouté par erreur**.
+
+**Contrôle**
+
+1. L’administrateur de l’organisation ne voit aucun élève. Est-ce une erreur ?
+2. Un chef d’établissement ne peut pas nommer un intendant. Pourquoi ?
+3. Un enseignant demande le téléphone d’un parent. Que répondez-vous ?
+4. Une école veut commencer la semaine prochaine. Que dites-vous ?
+
+**Réponses**
+
+1. Non. Seul un rôle dans l’école ouvre l’école. Le propriétaire ou le chef
+   d’établissement le donne dans **Paramètres → Personnes**.
+2. Seul un propriétaire donne les rôles de propriétaire, de chef d’établissement et
+   d’intendant.
+3. Les enseignants ne le voient pas. Le secrétariat le voit. Ne le donnez jamais vous-même.
+4. Que ce n’est pas encore proposé. Notez le besoin et transmettez le contact au
+   propriétaire de Zebron.
+
+**En savoir plus :** [le manuel](../../02-applications/educore/ZEB-EDU-UM-001-user-manual.fr.md),
+[catalogue des erreurs](../../02-applications/educore/ZEB-EDU-ERR-001-error-catalogue.md).
+Articles (staging, en anglais) : « EduCore: open a school and set it up », « EduCore: roles,
+and who sees what », « EduCore: add, import, move and find pupils », « Training: a new
+school, from the switch to the class lists (whole process) ».
+
+---
+
 ## Historique des révisions
 
 | Version | Date | Auteur | Modification |
@@ -1413,3 +1464,4 @@ scanning for equipment », « Giving equipment to people and getting it back ».
 | 1.22 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Modules 13 et 17 : photos et noms des produits, Trouver un article. Approbation du propriétaire nécessaire |
 | 1.23 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | Module 17, septième partie : une organisation arrête Équipements et inventaire. Approbation du propriétaire nécessaire |
 | 1.24 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Module 13 : sur un téléphone, le nom de la personne connectée est dans la barre du haut. Approbation du propriétaire nécessaire |
+| 1.25 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18 : Zebron EduCore (staging seulement). Approbation du propriétaire nécessaire |

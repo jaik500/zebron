@@ -1,0 +1,133 @@
+---
+id: ZEB-EDU-UM-001
+title: "Zebron EduCore: User manual"
+application: Zebron EduCore
+type: User manual
+version: 0.1
+status: Draft
+owner: Zebron platform team
+approved_by:
+approved_on:
+created: 2026-12-26
+last_reviewed:
+next_review:
+classification: Internal
+language: en
+---
+
+# Zebron EduCore: User manual
+
+> **Staging only, with invented pupils.** EduCore is not on zebron.org and is
+> not offered to any school. This manual becomes Public when the owner releases it.
+
+## 1. Who this manual is for
+
+People who run a school in Zebron EduCore. French: `ZEB-EDU-UM-001-user-manual.fr.md`.
+
+| Role | What you can do | Read |
+| --- | --- | --- |
+| **School owner** | Everything, and give every role | All |
+| **Head** | Settings, classes, pupils; give the roles registrar and teacher | Chapters 2 to 7 |
+| **Registrar** | Add, import, move and change pupils | Chapters 5 and 6 |
+| **Bursar** | See the pupils and their parents' contacts (fees come later) | Chapter 5 |
+| **Teacher** | See the pupils of your own classes | Chapter 5 |
+
+A role in EduCore is separate from the role in the organization. An
+administrator of the organization without a role in the school sees no pupil.
+Only the owner of the organization is always owner of every school.
+
+## 2. Open a school
+
+1. An owner or administrator requests EduCore: **Contract & Billing → Applications**. Zebron approves it.
+2. The **owner of the organization** opens **Zebron EduCore** and fills in **Open your school**: name, town, main language, and the start of the pupil numbers (CDK gives CDK-0001).
+3. Press **Open the school**.
+
+The school starts with a school year of three terms, six subjects and marks out
+of 20. All of it can be changed.
+
+**Another school:** **Settings → School → Add another school** (owner of the
+organization, 10 at most). Choose the school at the top right.
+
+## 3. Settings
+
+| Page | What you change |
+| --- | --- |
+| **School** | Name, town, main language, start of the pupil numbers |
+| **Years and terms** | Years, their 1 to 6 terms, and the current year |
+| **Subjects** | Names in French and English, usual coefficient, **Still taught** |
+| **Marking scale** | Numbers or letters, highest mark, pass mark, the letter and word of each range. Marks come later and will use it |
+| **People** | Roles, and the classes and subjects of each teacher (chapter 7) |
+
+**A new school year:** press **New school year**, check the dates, **Save**. Add
+its classes under **Classes** (choose the new year). Then press **Make it the
+current year** twice. Pupils stay in their old class until you move them one by
+one; moving a whole class is not built yet.
+
+## 4. Classes
+
+1. **Classes**: write the name and press **Add**.
+2. Tick the subjects taught in the class and give each its **coefficient**.
+3. Press **Save**.
+
+**Delete the class** (press twice) works only when no pupil has ever been in it.
+
+## 5. Pupils
+
+**Find:** choose a class, **All classes** or **Pupils who left**, and type the
+start of a name or number. A teacher sees only their own classes, and only the
+name and number of each pupil.
+
+**Add:** **Add a pupil**. Only the name and class are required. Left empty, the
+number is the next one of the school.
+
+**Change:** open the pupil, correct, **Save**.
+
+**Move to another class:** open the pupil, choose the class, **Move**. The
+history keeps both classes with their dates.
+
+**The pupil leaves the school:** last day, reason, **Mark as left**. Nothing is
+erased. To undo it, open the pupil in **Pupils who left** and press **Bring back**.
+
+EduCore keeps few personal details: name, number, date of birth, sex, one parent
+and their telephone. Never write about health or discipline.
+
+## 6. Import a list
+
+1. **Pupils → Import a list → Download the template.**
+2. One line per pupil: Name, First name, Class, Number, Date of birth, Sex, Parent, Parent's telephone. Only the name is required.
+3. Save as CSV (UTF-8) and choose the file.
+4. Read the check. Nothing is saved yet. Lines with a problem are left out. Lines to look at are imported unless you take them out of the file.
+5. **Import.**
+
+At most 1,000 pupils in a file. After a lost connection, press **Import** again:
+nobody is added twice. Choosing the same file a second time, however, adds the
+pupils again.
+
+## 7. People and roles
+
+1. The person must be an active member of the organization (**Organization Management**).
+2. **Settings → People → Add a person**, tick the roles.
+3. For a teacher, tick the classes and subjects. No subject ticked means the whole class.
+4. **Save.**
+
+Only an owner gives or takes away the roles owner, head and bursar. When
+somebody leaves, press **Take away every role** twice: their role would work
+again if they came back.
+
+## 8. When something goes wrong
+
+Every message ends with an error ID, for example (ZEDU-PUP-002). Do what the
+message says. If it does not help, write to support with the ID, the page and
+the time. Do not send names or pictures of pupils.
+
+## 9. Not there yet
+
+Fees, marks, report cards, attendance, a page for parents, moving a whole class,
+working without a connection, and exporting or deleting the school's data
+yourself.
+
+## Revision history
+
+| Version | Date | Author | Change |
+| --- | --- | --- | --- |
+| 0.1 | 2026-12-26 | Zebron platform team (written with Claude) | First version, for step 1 (staging only) |

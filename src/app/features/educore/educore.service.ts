@@ -1,0 +1,286 @@
+import { Injectable, computed, inject, signal } from '@angular/core';
+import {
+  DocumentData, Firestore, QueryDocumentSnapshot, collection, doc, getDoc, getDocs, getFirestore, limit, orderBy, query, startAfter, where,
+} from 'firebase/firestore';
+import { httpsCallable } from 'firebase/functions';
+
+import { I18nService } from '../../core/i18n/i18n.service';
+import { firebaseApp, firebaseAuth, firebaseFunctions } from '../../core/services/firebase-config';
+import { MAY, OFFICE, Pupil, PupilDetails, ROLES, Right, Role, School, SchoolClass, StaffPerson, Subject, Teaching, TwoNames, Year, byName, matches, searchTerm } from './educore-model';
+
+type Data = Record<string, unknown>;
+/** The shared database of business data; an organization can have its own (tenants/{org}.dataHome). */
+const SHARED_DATABASE = 'zebron-pos';
+const LAST_SCHOOL = 'zb-educore-school';
+export const PAGE_SIZE = 50;
+
+/** new: the organization's owner opens the first school; no-role: nobody gave this person a role. */
+export type EducoreState = 'loading' | 'off' | 'new' | 'no-role' | 'ready' | 'error';
+
+/** A refusal in the person's language, ending in its error ID (ZEB-EDU-ERR-001). */
+export class EducoreFailure extends Error {}
+
+const text = (value: unknown): string => (typeof value === 'string' ? value : '');
+const number = (value: unknown): number => (typeof value === 'number' ? value : 0);
+const list = <T>(value: unknown): T[] => (Array.isArray(value) ? (value as T[]) : []);
+export const requestId = (): string => crypto.randomUUID().replace(/-/g, '').slice(0, 20);
+
+const toSchool = (id: string, data: DocumentData): School => ({
+  id, name: text(data['name']), town: text(data['town']), language: text(data['language']) || 'fr', numberPrefix: text(data['numberPrefix']),
+  currentYearId: text(data['currentYearId']), pupilCount: number(data['pupilCount']), scale: data['scale'],
+});
+const toClass = (id: string, data: DocumentData): SchoolClass => ({
+  id, yearId: text(data['yearId']), name: text(data['name']), sortName: text(data['sortName']), subjects: list(data['subjects']), pupilCount: number(data['pupilCount']),
+});
+const toPupil = (id: string, data: DocumentData): Pupil => ({
+  id, number: text(data['number']), lastName: text(data['lastName']), firstName: text(data['firstName']), status: data['status'] === 'left' ? 'left' : 'active',
+  classId: text(data['classId']), enrolments: list(data['enrolments']), leftOn: text(data['leftOn']), leftReason: text(data['leftReason']),
+});
+const rolesOf = (value: unknown): Role[] => ROLES.filter((role) => list<string>(value).includes(role));
+
+/**
+ * Data of the school application (ZEB-EDU-ARC-001). The browser reads the
+ * organization's records from the zebron-pos database, whose firestore.rules
+ * decide who sees what; every change goes through the callable educoreAction.
+ * Lists are read when a page opens, never listened to. Nothing about pupils is
+ * kept on the device.
+ */
+@Injectable({ providedIn: 'root' })
+export class EducoreService {
+  private readonly i18n = inject(I18nService);
+
+  readonly organizationId = signal('');
+  readonly state = signal<EducoreState>('loading');
+  readonly schools = signal<School[]>([]);
+  readonly schoolId = signal('');
+  readonly roles = signal<Role[]>([]);
+  readonly teaching = signal<Teaching[]>([]);
+  readonly years = signal<Year[]>([]);
+  readonly subjects = signal<Subject[]>([]);
+  /** The classes this person sees in the current school year. */
+  readonly classes = signal<SchoolClass[]>([]);
+  /** The organization's owner: has every right in every school, and opens new ones. */
+  readonly organizationOwner = signal(false);
+
+  readonly school = computed(() => this.schools().find((school) => school.id === this.schoolId()) ?? null);
+  readonly year = computed(() => this.years().find((year) => year.id === this.school()?.currentYearId) ?? null);
+  readonly office = computed(() => this.roles().some((role) => OFFICE.includes(role)));
+  readonly base = computed(() => `/partner/org/${this.organizationId()}/educore`);
+
+  private db: Firestore = getFirestore(firebaseApp, SHARED_DATABASE);
+  private uid = '';
+  private turn = 0;
+  private subjectsLoaded: Promise<void> | null = null;
+
+  may(right: Right): boolean {
+    return this.roles().some((role) => (MAY[right] as readonly Role[]).includes(role));
+  }
+  /** A name in the person's language. */
+  name(item: TwoNames | null | undefined): string {
+    return item ? (this.i18n.language() === 'fr' ? item.fr : item.en) : '';
+  }
+  className(pupil: Pupil): string {
+    return this.classes().find((item) => item.id === pupil.classId)?.name ?? (pupil.classId ? (pupil.enrolments.at(-1)?.className ?? '') : '');
+  }
+
+  // ---------------------------------------------------------- opening
+
+  async open(organizationId: string, again = false): Promise<void> {
+    const uid = firebaseAuth.currentUser?.uid ?? '';
+    if (!again && organizationId === this.organizationId() && uid === this.uid && this.state() === 'ready') return;
+    const turn = ++this.turn;
+    this.uid = uid;
+    this.organizationId.set(organizationId);
+    this.state.set('loading');
+    this.clearSchool();
+    this.schools.set([]);
+    let state: EducoreState;
+    try {
+      state = await this.load(organizationId);
+    } catch (error) {
+      console.error('[EduCore] Could not be opened.', error);
+      state = 'error';
+    }
+    if (turn === this.turn) this.state.set(state);
+  }
+
+  private async load(organizationId: string): Promise<EducoreState> {
+    const token = await firebaseAuth.currentUser?.getIdTokenResult();
+    const role = ((token?.claims['zorg'] ?? {}) as Record<string, string>)[organizationId];
+    this.organizationOwner.set(role === 'org_owner');
+    if (!role) return 'no-role';
+    this.db = getFirestore(firebaseApp, SHARED_DATABASE);
+    const tenant = await getDoc(doc(this.db, 'tenants', organizationId));
+    if (tenant.get('educore') !== true) return 'off';
+    const home = text(tenant.get('dataHome')) || SHARED_DATABASE;
+    if (home !== SHARED_DATABASE) this.db = getFirestore(firebaseApp, home);
+    await this.loadSchools();
+    if (!this.schools().length) return this.organizationOwner() ? 'new' : 'no-role';
+    let last = '';
+    try {
+      last = localStorage.getItem(LAST_SCHOOL) ?? '';
+    } catch {
+      // No storage: the first school opens.
+    }
+    return this.loadSchool(this.schools().find((school) => school.id === last)?.id ?? this.schools()[0].id);
+  }
+
+  private async loadSchools(): Promise<void> {
+    const schools = collection(this.db, 'tenants', this.organizationId(), 'schools');
+    const found = await getDocs(this.organizationOwner() ? schools : query(schools, where('memberUids', 'array-contains', this.uid)));
+    this.schools.set(byName(found.docs.map((item) => toSchool(item.id, item.data()))));
+  }
+
+  private clearSchool(): void {
+    this.roles.set([]);
+    this.teaching.set([]);
+    this.years.set([]);
+    this.subjects.set([]);
+    this.classes.set([]);
+    this.subjectsLoaded = null;
+  }
+
+  private async loadSchool(schoolId: string): Promise<EducoreState> {
+    this.schoolId.set(schoolId);
+    this.clearSchool();
+    if (this.organizationOwner()) this.roles.set(['owner']);
+    else {
+      const me = await getDoc(this.document('staff', this.uid));
+      this.roles.set(rolesOf(me.get('roles')));
+      this.teaching.set(list(me.get('teaching')));
+    }
+    if (!this.roles().length) return 'no-role';
+    await this.loadYears();
+    await this.loadClasses();
+    return 'ready';
+  }
+
+  async chooseSchool(schoolId: string): Promise<void> {
+    try {
+      localStorage.setItem(LAST_SCHOOL, schoolId);
+    } catch {
+      // As above.
+    }
+    this.state.set('loading');
+    this.state.set(await this.loadSchool(schoolId).catch(() => 'error' as const));
+  }
+
+  private collection(name: string) {
+    return collection(this.db, 'tenants', this.organizationId(), 'schools', this.schoolId(), name);
+  }
+  private document(name: string, id: string) {
+    return doc(this.db, 'tenants', this.organizationId(), 'schools', this.schoolId(), name, id);
+  }
+
+  // ---------------------------------------------------------- small lists
+
+  async loadYears(): Promise<void> {
+    const found = await getDocs(this.collection('years'));
+    this.years.set(found.docs.map((item) => ({ id: item.id, ...item.data() }) as Year).sort((a, b) => b.startsOn.localeCompare(a.startsOn)));
+  }
+
+  loadSubjects(again = false): Promise<void> {
+    if (again) this.subjectsLoaded = null;
+    return (this.subjectsLoaded ??= getDocs(this.collection('subjects'))
+      .then((found) => this.subjects.set(found.docs.map((item) => ({ id: item.id, ...item.data() }) as Subject).sort((a, b) => this.name(a).localeCompare(this.name(b)))))
+      .catch((error) => {
+        this.subjectsLoaded = null;
+        throw error;
+      }));
+  }
+
+  async loadClasses(): Promise<void> {
+    this.classes.set(await this.classesOf(this.school()?.currentYearId ?? ''));
+  }
+
+  /** A year's classes. A teacher reads theirs one by one: the rules refuse the whole list. */
+  async classesOf(yearId: string): Promise<SchoolClass[]> {
+    if (!yearId) return [];
+    if (!this.office()) {
+      const own = await Promise.all(this.teaching().map((item) => getDoc(this.document('classes', item.classId))));
+      return byName(own.flatMap((item) => (item.exists() ? [toClass(item.id, item.data())] : [])).filter((item) => item.yearId === yearId));
+    }
+    const found = await getDocs(query(this.collection('classes'), where('yearId', '==', yearId)));
+    return byName(found.docs.map((item) => toClass(item.id, item.data())));
+  }
+
+  async classById(id: string): Promise<SchoolClass | null> {
+    const found = await getDoc(this.document('classes', id));
+    return found.exists() ? toClass(found.id, found.data()) : null;
+  }
+
+  async staff(): Promise<StaffPerson[]> {
+    const found = await getDocs(this.collection('staff'));
+    return byName(found.docs.map((item) => ({ uid: item.id, name: text(item.get('name')), roles: rolesOf(item.get('roles')), teaching: list<Teaching>(item.get('teaching')) })));
+  }
+
+  // ---------------------------------------------------------- pupils
+
+  /** One class whole (200 at most). */
+  async pupilsOf(classId: string): Promise<Pupil[]> {
+    const found = await getDocs(query(this.collection('pupils'), where('classId', '==', classId), orderBy('sortName'), limit(200)));
+    return found.docs.map((item) => toPupil(item.id, item.data()));
+  }
+
+  /** The whole school, or those who left, 50 at a time (not for teachers). */
+  async allPupils(status: 'active' | 'left', search: string, after: QueryDocumentSnapshot | null = null): Promise<{ pupils: Pupil[]; last: QueryDocumentSnapshot | null }> {
+    const term = searchTerm(search);
+    const found = await getDocs(query(
+      this.collection('pupils'), where('status', '==', status), ...(term ? [where('search', 'array-contains', term)] : []), orderBy('sortName'), ...(after ? [startAfter(after)] : []), limit(PAGE_SIZE),
+    ));
+    return {
+      pupils: found.docs.map((item) => toPupil(item.id, item.data())).filter((pupil) => !term || matches(pupil, search)),
+      last: found.size === PAGE_SIZE ? (found.docs.at(-1) ?? null) : null,
+    };
+  }
+
+  async pupil(id: string): Promise<Pupil | null> {
+    const found = await getDoc(this.document('pupils', id));
+    return found.exists() ? toPupil(found.id, found.data()) : null;
+  }
+
+  async details(id: string): Promise<PupilDetails> {
+    const found = await getDoc(this.document('pupilDetails', id));
+    return { birthDate: text(found.get('birthDate')), sex: found.get('sex') ?? '', guardianName: text(found.get('guardianName')), guardianPhone: text(found.get('guardianPhone')) };
+  }
+
+  // ---------------------------------------------------------- changes
+
+  async call<T = Data>(op: string, data: Data = {}): Promise<T> {
+    try {
+      const run = httpsCallable<Data, T>(firebaseFunctions, 'educoreAction');
+      return (await run({ organizationId: this.organizationId(), schoolId: this.schoolId(), op, ...data })).data;
+    } catch (error) {
+      const { code, details } = (error ?? {}) as { code?: string; details?: { id?: string; template?: string; params?: Record<string, string | number> } };
+      if (details?.id && details.template) throw new EducoreFailure(this.message(details.id, details.template, details.params));
+      if (code === 'functions/unavailable' || code === 'functions/internal' || code === 'functions/deadline-exceeded' || !navigator.onLine) {
+        throw new EducoreFailure(this.i18n.t('Zebron could not be reached. Check your connection and try again.'));
+      }
+      throw error;
+    }
+  }
+
+  async createSchool(school: Data, id: string): Promise<void> {
+    const { schoolId } = await this.call<{ schoolId: string }>('createSchool', { requestId: id, school });
+    await this.loadSchools();
+    await this.chooseSchool(schoolId);
+  }
+
+  /** After a change of the school itself, its years or its classes. */
+  async refresh(): Promise<void> {
+    await Promise.all([this.loadSchools(), this.loadYears()]);
+    await this.loadClasses();
+  }
+
+  message(id: string, template: string, params: Record<string, string | number> = {}): string {
+    return `${this.i18n.t(template, params)} (${id})`;
+  }
+
+  /** Any error as a sentence to show. */
+  explain(error: unknown): string {
+    if (error instanceof EducoreFailure) return error.message;
+    if ((error as { code?: string })?.code === 'permission-denied') return this.message('ZEDU-ACC-002', 'Your role in this school does not allow this.');
+    if (!navigator.onLine) return this.i18n.t('You are offline. This page needs a connection.');
+    return this.i18n.t('That did not work. Try again.');
+  }
+}

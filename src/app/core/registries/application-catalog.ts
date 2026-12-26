@@ -115,6 +115,10 @@ const CONTROL_DETAILS: Record<string, ApplicationControlDetails> = {
     keywords: ['assets', 'inventory', 'equipment', 'laptop', 'licence', 'license', 'tag', 'label', 'qr code', 'barcode', 'scan', 'relationship', 'cmdb', 'configuration item', 'depreciation', 'book value', 'matériel', 'équipement', 'étiquette', 'inventaire'],
     adminRoute: null,
   },
+  'educore': {
+    keywords: ['educore', 'school', 'pupils', 'students', 'classes', 'teachers', 'subjects', 'coefficients', 'terms', 'école', 'élèves', 'enseignants', 'matières', 'trimestres'],
+    adminRoute: null,
+  },
   'configuration': {
     keywords: ['configuration', 'settings', 'application settings', 'feature configuration', 'feature flags', 'maintenance', 'security configuration', 'administration', 'system settings', 'control center'],
     core: true,

@@ -1,0 +1,111 @@
+import { readFileSync, readdirSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+
+import * as server from '../../functions/src/educore/educore-core';
+import { EDUCORE_NAME as SERVER_NAME } from '../../functions/src/educore/educore-name';
+import { EDUCORE_NAME } from '../../src/app/core/config/educore-name';
+import { FRENCH as FRENCH } from '../../src/app/core/i18n/fr';
+import { pupilTemplate, readPupils } from '../../src/app/features/educore/educore-csv';
+import { GUIDE_ARTICLES } from '../../src/app/features/admin/pages/knowledge/guide-import/guide-articles';
+import * as web from '../../src/app/features/educore/educore-model';
+
+const french = FRENCH as Record<string, string>;
+const classes = ['6e A', '10e B'].map((name, index) => ({ id: `c${index}`, yearId: 'y', name, sortName: '', subjects: [], pupilCount: 0 }));
+const read = (...lines: string[]) => readPupils(lines.join('\n'), classes, '');
+
+describe('EduCore: the web copy matches the server', () => {
+  it('has the same name, roles, rights and limits', () => {
+    expect(EDUCORE_NAME).toBe(SERVER_NAME);
+    expect(web.ROLES).toEqual(server.ROLES);
+    expect(web.MAY).toEqual(server.MAY);
+    expect(web.HEAD_GIVES).toEqual(server.HEAD_GIVES);
+    expect(web.LEFT_REASONS).toEqual(server.LEFT_REASONS);
+    for (const [key, value] of Object.entries(web.LIMITS)) expect(server.LIMITS[key as keyof typeof server.LIMITS]).toBe(value);
+  });
+
+  it('proposes a school year the server accepts, before and after the summer', () => {
+    for (const day of ['2026-12-26', '2027-03-01', '2027-08-30']) {
+      let id = 0;
+      expect(() => server.checkYear(web.startingYear(new Date(`${day}T12:00:00`)), () => `t${id++}`)).not.toThrow();
+    }
+    expect(web.startingYear(new Date('2027-03-01T12:00:00')).name).toBe('2026–2027');
+  });
+
+  it('has French for every message of the server and every label', () => {
+    const folder = 'functions/src/educore';
+    const source = readdirSync(folder).map((file) => readFileSync(`${folder}/${file}`, 'utf8')).join('\n');
+    const messages = [
+      ...[...source.matchAll(/EducoreError\(\s*"ZEDU-[A-Z]+-\d+",\s*"([^"]+)"/g)].map((match) => match[1]),
+      ...[...source.matchAll(/\b(?:wrong|required|twoNames)\([^"\n]*"([^"]+)"\)/g)].map((match) => match[1]),
+    ];
+    expect(messages.length).toBeGreaterThan(40);
+    const labels = [web.ROLE_LABELS, web.ROLE_HINTS, web.LEFT_LABELS].flatMap((list) => Object.values(list));
+    const files = ['educore-csv.ts', 'educore-shell.component.ts', 'settings/settings.component.ts'].map((file) => readFileSync(`src/app/features/educore/${file}`, 'utf8')).join('\n');
+    const texts = [...files.matchAll(/(?:text|label): (?:named \? )?'([^']+)'(?: : '([^']+)')?/g)].flatMap((match) => [match[1], match[2]]).filter(Boolean);
+    expect(texts.length).toBeGreaterThan(10);
+    expect([...messages, ...labels, ...texts].filter((text) => !french[text])).toEqual([]);
+  });
+});
+
+describe('EduCore: a list of pupils from a spreadsheet', () => {
+  it('reads French and English columns, dates and sexes', () => {
+    const file = read('Nom;Prénom;Classe;Date de naissance;Sexe;Téléphone du parent', 'ABENA;Rose;6E a;31/01/2014;Fille;699000001');
+    expect(file.problems).toEqual([]);
+    expect(file.rows).toEqual([{ line: 2, classId: 'c0', number: '', lastName: 'ABENA', firstName: 'Rose', birthDate: '2014-01-31', sex: 'F', guardianName: '', guardianPhone: '699000001' }]);
+    expect(read('Name,Class,Sex', 'ABENA,10e B,boy').rows[0]).toMatchObject({ classId: 'c1', sex: 'M' });
+  });
+
+  it('refuses a line without a name, with an unknown class, date or sex, and keeps the others', () => {
+    const file = read('Name;Class;Date of birth;Sex', ';6e A;;', 'A;5e;;', 'B;;;', 'C;6e A;31/02/2014;', 'D;6e A;;x', 'E;6e A;;');
+    expect(file.problems.map((problem) => problem.line)).toEqual([2, 3, 4, 5, 6]);
+    expect(file.rows.map((row) => row.lastName)).toEqual(['E']);
+  });
+
+  it('says which columns it leaves out, and refuses a file without names or with too many lines', () => {
+    expect(read('Nom;Classe;Groupe sanguin', 'A;6e A;O+').ignored).toEqual(['Groupe sanguin']);
+    expect(read('Classe', '6e A').problems).toHaveLength(1);
+    const long = read('Nom;Classe', ...Array.from({ length: 1001 }, (_, index) => `P${index};6e A`));
+    expect(long).toMatchObject({ rows: [], problems: [{ line: 1002 }] });
+  });
+
+  it('reads its own template back, without the example line', () => {
+    for (const language of ['fr', 'en']) {
+      expect(readPupils(pupilTemplate(language, classes), classes, '')).toEqual({ rows: [], problems: [], ignored: [] });
+    }
+  });
+
+  it('gives lines the server accepts', () => {
+    const { rows } = read('Nom;Classe;Matricule', 'ABENA;6e A;cdk 7');
+    expect(server.checkLines(rows, new Set(['c0']), '2026-12-26').lines[0].fields.number).toBe('CDK7');
+  });
+});
+
+describe('EduCore: finding a pupil', () => {
+  it('matches the starts of words, without accents', () => {
+    const pupil = { lastName: 'NGO ÉBOA', firstName: 'Marie', number: 'CDK-0012' };
+    expect(web.matches(pupil, 'eboa mar')).toBe(true);
+    expect(web.matches(pupil, '0012')).toBe(true);
+    expect(web.matches(pupil, 'boa')).toBe(false);
+  });
+  it('searches with a word the server wrote', () => {
+    const record = server.pupilRecord(server.checkPupil({ lastName: 'Ébénézer-Ngo', firstName: 'Marie' }, '2026-12-26'), 'CDK-0012');
+    for (const typed of ['ébén', 'marie ng', 'CDK-0012']) expect(record['search']).toContain(web.searchTerm(typed));
+  });
+  it('sorts 6e before 10e', () => {
+    expect(web.byName(classes.toReversed()).map((item) => item.name)).toEqual(['6e A', '10e B']);
+  });
+});
+
+describe('EduCore stays on staging', () => {
+  it('is off in the production policy and the production registry', () => {
+    expect(readFileSync('functions/src/application-provisioning-policy.ts', 'utf8')).toMatch(/educore[\s\S]{0,400}GCLOUD_PROJECT === "zebron-staging"/);
+    expect(readFileSync('src/app/core/registries/application.registry.ts', 'utf8')).toMatch(/id: 'educore'[\s\S]{0,900}enabled: !isProductionEnvironment\(\)/);
+  });
+
+  it('keeps its help articles out of the import on zebron.org', () => {
+    const articles = GUIDE_ARTICLES.filter((article) => /educore/i.test(article.slug + article.title));
+    expect(articles.length).toBeGreaterThan(5);
+    expect(articles.filter((article) => !article.stagingOnly).map((article) => article.slug)).toEqual([]);
+    expect(readFileSync('src/app/features/admin/pages/knowledge/guide-import/knowledge-guide-import.component.ts', 'utf8')).toContain('!article.stagingOnly || !isProductionEnvironment()');
+  });
+});

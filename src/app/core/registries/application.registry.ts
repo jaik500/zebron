@@ -8,6 +8,9 @@ import {
   PERMISSIONS,
 } from '../models/permission.model';
 
+import { EDUCORE_NAME } from '../config/educore-name';
+import { isProductionEnvironment } from '../environment/environments';
+
 /**
  * Canonical application catalog for the Zebron platform.
  *
@@ -506,6 +509,28 @@ export const APPLICATION_DEFINITIONS: ApplicationDefinition[] = [
     features: [],
     version: 1,
     enabled: true,
+  },
+
+  {
+    id: 'educore',
+    key: 'educore',
+    name: EDUCORE_NAME,
+    description:
+      'School management: schools, school years, classes, subjects, pupils and the people who work with them.',
+    category: 'learning',
+    icon: 'school',
+    route: '/partner/org/:organizationId/educore',
+    availability: 'available',
+    requiresOrganization: true,
+    requiresApproval: false,
+    autoProvision: false,
+    provisioningStrategy: 'default',
+    dependencies: ['core'],
+    permissions: [],
+    features: [],
+    version: 1,
+    // Being built (ZEB-EDU-ARC-001 section 7): staging only until the owner releases it.
+    enabled: !isProductionEnvironment(),
   },
 
   // ===========================================================================

@@ -3,13 +3,13 @@ id: ZEB-OPS-TM-005
 title: "Formation des employés Zebron : Parcours assistance technique"
 application: Business operations
 type: Training workbook
-version: 1.13
+version: 1.14
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-23
 created: 2026-12-23
-last_reviewed: 2026-12-23
+last_reviewed: 2026-12-26
 next_review: 2027-06-23
 classification: Internal
 language: fr
@@ -177,7 +177,7 @@ qui tient le Centre de connaissances. La prochaine demande sera plus facile.
 
 `ZPLT-EMP-002` a trois parties :
 
-- **ZPLT** : l’application (`ZPLT` plateforme, `ZPOS` caisse, `ZINV` équipements et inventaire).
+- **ZPLT** : l’application (`ZPLT` plateforme, `ZPOS` caisse, `ZINV` équipements et inventaire, `ZEDU` EduCore, en staging seulement).
 - **EMP** : le domaine.
 - **002** : le problème.
 
@@ -384,6 +384,19 @@ inventaire (les remboursements aussi avec Zebron POS seul) :
 | La facture ne correspond pas | La page dit pourquoi. Livraison à venir : **Vérifier à nouveau** plus tard. Sinon un administrateur décide |
 | La valeur comptable est-elle bonne pour les impôts ? | Non, c’est une estimation |
 | Quelqu’un a trouvé un objet et écrit à Zebron | Ne dites pas à qui il est. Demandez de scanner à nouveau l’étiquette, ou transmettez au propriétaire de l’organisation |
+
+### Questions sur EduCore (staging seulement)
+
+EduCore n’est pas sur zebron.org. Si un client le demande : il n’est pas encore proposé ;
+transmettez le contact au propriétaire de Zebron.
+
+| Question | Réponse |
+| --- | --- |
+| Je suis administrateur et je ne vois aucun élève (ZEDU-ACC-002) | Normal. Il faut un rôle dans l’école : le propriétaire ou le chef d’établissement le donne dans **Paramètres → Personnes** |
+| Je suis enseignant et je ne vois aucune classe | Le chef d’établissement coche les classes de cette année scolaire |
+| Le matricule est déjà utilisé (ZEDU-PUP-002) | Laissez-le vide, ou corrigez-le. Les élèves partis gardent le leur |
+| Supprimer un élève | Impossible à l’écran. **Marquer comme parti**, raison **Ajouté par erreur** |
+| Un enseignant voit une autre classe | Transmettez en urgence (sécurité), avec l’école et la classe, sans noms d’élèves |
 
 ## 12. Mises en situation
 
@@ -899,3 +912,4 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | 1.11 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Questions sur les rappels, les règles automatiques, les factures et les objets trouvés. Approbation du propriétaire nécessaire |
 | 1.12 | 2026-12-23 | Équipe plateforme Zebron (rédigé avec Claude) | Questions sur le service d’aide. Approbation du propriétaire nécessaire |
 | 1.13 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Questions sur les photos et les noms des produits. Approbation du propriétaire nécessaire |
+| 1.14 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Codes d’erreur `ZEDU` et questions sur EduCore (staging seulement). Approbation du propriétaire nécessaire |
