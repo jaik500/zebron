@@ -3,13 +3,13 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.39
+version: 1.40
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-22
 created: 2026-12-05
-last_reviewed: 2026-12-25
+last_reviewed: 2026-12-26
 next_review: 2027-06-06
 classification: Internal
 language: en
@@ -618,7 +618,8 @@ most 366 days) and the country (**All countries**, **United States** or
 **Your own dashboards.** The page is made of widgets each platform
 administrator arranges for themselves (saved for that person only). It uses
 the same dashboard engine as organization dashboards, so the editor works the
-same way. **⋮ (Dashboard options)** next to the dashboard list: **New
+same way. **⋮ (Dashboard options)**, next to the dashboard list (on phones, at the
+right end of the green bar): **New
 dashboard**, **Set as default** (★), **Reset to default** (the Top
 management layout) and **Delete dashboard**. **Customize** opens the editor:
 **Name**, **Add widget** (gallery), drag by the handle or **↑**/**↓** to
@@ -784,3 +785,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.37 | 2026-12-24 | Zebron platform team (written with Claude) | §4: The Zebron basics, and packages with one application. Owner approval needed |
 | 1.38 | 2026-12-25 | Zebron platform team (written with Claude) | §3: the package an applicant wants, on the application. Owner approval needed |
 | 1.39 | 2026-12-25 | Zebron platform team (written with Claude) | §4: the note on hidden prices. Owner approval needed |
+| 1.40 | 2026-12-26 | Zebron platform team (written with Claude) | Management dashboard: on phones, ⋮ is in the green bar. Owner approval needed |
