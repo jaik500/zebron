@@ -46,7 +46,7 @@ describe('organization data deletion', () => {
     const deleted = posCollectionsToDelete();
     expect(deleted).not.toContain('products');
     expect(deleted).not.toContain('stockMovements');
-    expect(deleted).toEqual(['sales', 'registers', 'tillEvents', 'dayCloses', 'refunds', 'settings']);
+    expect(deleted).toEqual(['sales', 'registers', 'tillEvents', 'dayCloses', 'refunds', 'settings', 'salesFigures', 'salesMonths', 'salesDays']);
   });
 
   it('needs the organization name typed to confirm', () => {
