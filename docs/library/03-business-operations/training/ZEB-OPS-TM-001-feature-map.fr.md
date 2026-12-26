@@ -186,4 +186,5 @@ les organisations :
 | 1.18 | 2026-12-25 | Équipe plateforme Zebron (rédigé avec Claude) | Exporter et supprimer l’inventaire d’une organisation (site d’essai). Approbation du propriétaire nécessaire |
 | 1.19 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Zebron EduCore, étape 1 : en staging seulement. Approbation du propriétaire nécessaire |
 | 1.20 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Performance des ventes à la caisse. Approbation du propriétaire nécessaire |
+| 1.20 | 2026-12-26 | Zebron owner | Approuvé 1.20 ("i approve") |
 | 1.21 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | PowerPoint dans Mes documents. Approbation du propriétaire nécessaire |

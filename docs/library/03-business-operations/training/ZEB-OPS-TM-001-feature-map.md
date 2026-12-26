@@ -183,4 +183,5 @@ For organizations:
 | 1.18 | 2026-12-25 | Zebron platform team (written with Claude) | Exporting and deleting an organization's inventory (staging). Owner approval needed |
 | 1.19 | 2026-12-26 | Zebron platform team (written with Claude) | Zebron EduCore, step 1: on staging only. Owner approval needed |
 | 1.20 | 2026-12-26 | Zebron platform team (written with Claude) | Sales performance at the till. Owner approval needed |
+| 1.20 | 2026-12-26 | Zebron owner | Approved 1.20 ("i approve") |
 | 1.21 | 2026-12-26 | Zebron platform team (written with Claude) | PowerPoint in My documents. Owner approval needed |

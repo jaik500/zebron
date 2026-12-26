@@ -786,3 +786,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.38 | 2026-12-25 | Zebron platform team (written with Claude) | §3: the package an applicant wants, on the application. Owner approval needed |
 | 1.39 | 2026-12-25 | Zebron platform team (written with Claude) | §4: the note on hidden prices. Owner approval needed |
 | 1.40 | 2026-12-26 | Zebron platform team (written with Claude) | Management dashboard: on phones, ⋮ is in the green bar. Owner approval needed |
+| 1.40 | 2026-12-26 | Zebron owner | Approved 1.40 ("i approve") |

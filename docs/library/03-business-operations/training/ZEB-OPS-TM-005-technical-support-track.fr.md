@@ -917,3 +917,4 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | 1.13 | 2026-12-24 | Équipe plateforme Zebron (rédigé avec Claude) | Questions sur les photos et les noms des produits. Approbation du propriétaire nécessaire |
 | 1.14 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Codes d’erreur `ZEDU` et questions sur EduCore (staging seulement). Approbation du propriétaire nécessaire |
 | 1.15 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Questions sur la performance des ventes. Approbation du propriétaire nécessaire |
+| 1.15 | 2026-12-26 | Zebron owner | Approuvé 1.15 ("i approve") |
