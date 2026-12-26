@@ -3,7 +3,7 @@ id: ZEB-GOV-STD-001
 title: Zebron Documentation Governance Standard
 application: Platform
 type: Standard
-version: 1.5
+version: 1.6
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -82,6 +82,7 @@ docs/library/
 │   ├── pos/                       product, technical, manuals, training, SOPs,
 │   ├── appointments/              troubleshooting (one folder per application)
 │   ├── assets-inventory/
+│   ├── educore/
 │   └── <application>/
 └── 03-business-operations/        onboarding, support, sales, subscriptions,
     │                              vendors, business continuity
@@ -108,7 +109,7 @@ standard format.
 | OPS | Business operations | FS | Functional specification |
 | RCN | RondConnect | POL | Policy (terms, standards, rules people accept) |
 | INV | Zebron Assets & Inventory | ARC | Architecture |
-| | | DB | Data model |
+| EDU | Zebron EduCore | DB | Data model |
 | | | API | API and integration reference |
 | | | SEC | Security |
 | | | ENV | Deployment and environments |
@@ -258,3 +259,4 @@ read in the repository and summarised into articles.
 | 1.3 | 2026-12-23 | Zebron platform team (written with Claude) | Sections 6 and 8: folder `03-business-operations/training/`, and the internal staff training kit in French and English. Approved by the Zebron owner on 23 December 2026 with ZEB-OPS-TM-001 to 005 |
 | 1.4 | 2026-12-23 | Zebron platform team (written with Claude) | Every change also writes or corrects the training guide for the people it affects (the owner's instruction of 23 December 2026) |
 | 1.5 | 2026-12-24 | Zebron platform team (written with Claude) | §9: pictures of the main steps in manuals, training guides and articles. Owner approval needed |
+| 1.6 | 2026-12-26 | Zebron platform team (written with Claude) | Section 7: area code EDU (Zebron EduCore); section 6: folder `02-applications/educore/`. Owner approval needed |

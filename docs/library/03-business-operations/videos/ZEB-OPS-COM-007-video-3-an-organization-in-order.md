@@ -88,7 +88,9 @@ Opening, closing, voice and the "Fictional data" band are the same as in
 - Lydie must be on the **Employees** page, or she cannot be chosen under **Assign**.
 - Scenes 10 and 11 happen "later". Use the cards; do not change dates.
 - A tag number is never used again, so a second take has another number. The narration does not say it.
-- Set the organization's color and logo (a simple letter K made in Canva) before scene 4.
+- The color (blue) and the logo (letter K) are set.
+- Scene 4: Esther's dashboard shows a yellow notice, **Complete your profile**. Before filming, fill in her first and last name on her profile. Check the same for Martin and Lydie.
+- Scene 6: **Delete or retire** already says **Administrators and the owner**. Open the list and show it. **Save** stays gray while nothing has changed.
 
 ## 5. Short versions
 
