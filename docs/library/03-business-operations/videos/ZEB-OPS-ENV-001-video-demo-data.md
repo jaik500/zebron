@@ -97,10 +97,15 @@ that Marie sends the request and Paul approves it.
 both suppliers, the approval rule, the low stock reminder, Marie's automatic rule and the dashboard.
 The labels on equipment start with `SDA`. Paul has no personal limit.
 
-**Only the oil has a cost price.** The stock value on the dashboard and on the **Stock** page therefore
-counts only the oil (31 × 1,250 = 38,750 FCFA after the delivery), and the **Stock** page says how many
-items have no cost yet. Enter invented costs for the other nine products before filming scene 13 of video 2,
-or frame the picture without the stock value.
+**Usual cost of one**, invented and entered for every product (FCFA): oil 1,250; rice 2,800; soft drink 750;
+sugar 700; milk 2,000; water 280; soap 1,400; spaghetti 340; baguette 120; tomatoes 550 a kilogram.
+
+**The usual cost does not make the stock value.** Zebron uses it to prepare purchase requests. The stock value
+uses the average cost at the location, which is set when a delivery is recorded with **Cost of one**. The
+products came in through the till's import, without a cost, so the value is 0 FCFA. After the oil's delivery
+it counts only the oil (31 × 1,250 = 38,750 FCFA). For a complete value, record one delivery of the other
+nine products with their cost (**Stock → Receive stock**) before filming scene 13 of video 2, or frame the
+picture without the stock value. A delivery adds to the quantities and can never be deleted.
 
 Store details for the receipt: address "Akwa, Douala (démonstration)", telephone and tax
 numbers clearly invented, for example `+237 600 000 104` and `M000000000004X`.
@@ -161,4 +166,4 @@ useful for training.
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-25 | Zebron platform team (written with Claude) | First draft |
-| 0.1 | 2026-12-26 | Zebron platform team (written with Claude) | The shop is filled on staging; only the oil has a cost price |
+| 0.1 | 2026-12-26 | Zebron platform team (written with Claude) | The shop is filled on staging, with a usual cost for every product; the stock value needs a delivery with a cost |
