@@ -7,7 +7,7 @@ version: 1.84
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-26
+approved_on: 2026-12-27
 created: 2026-12-05
 last_reviewed: 2026-12-26
 next_review: 2027-06-06
@@ -790,3 +790,4 @@ ticket at `/support`.
 | 1.82 | 2026-12-26 | Zebron platform team (written with Claude) | §8: new picture of the shelf of stories, with its smaller header. Owner approval needed |
 | 1.83 | 2026-12-26 | Zebron platform team (written with Claude) | §8: pictures of a story with its drawing and of the end of a story. Owner approval needed |
 | 1.84 | 2026-12-26 | Zebron platform team (written with Claude) | §8: the three more stories and the second booklet released. Owner approval needed |
+| 1.84 | 2026-12-27 | Zebron owner | Approved 1.77 to 1.84 ("approve"; asked for 1.83, whose text is the same as 1.84) |

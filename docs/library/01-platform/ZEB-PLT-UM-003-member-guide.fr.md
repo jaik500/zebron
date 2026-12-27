@@ -7,7 +7,7 @@ version: 1.84
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-26
+approved_on: 2026-12-27
 created: 2026-12-05
 last_reviewed: 2026-12-26
 next_review: 2027-06-06
@@ -871,3 +871,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.82 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : nouvelle image des histoires, avec leur en-tête plus petit. Approbation du propriétaire nécessaire |
 | 1.83 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : images d’une histoire avec son dessin et de la fin d’une histoire. Approbation du propriétaire nécessaire |
 | 1.84 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : les trois autres histoires et le deuxième livret sur zebron.org. Approbation du propriétaire nécessaire |
+| 1.84 | 2026-12-27 | Zebron owner | Approuvé 1.77 à 1.84 ("approve" ; demandé pour la 1.83, dont le texte est le même que la 1.84) |
