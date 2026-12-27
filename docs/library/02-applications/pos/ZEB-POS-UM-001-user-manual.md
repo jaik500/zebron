@@ -3,7 +3,7 @@ id: ZEB-POS-UM-001
 title: "Zebron POS: Cashier and manager manual"
 application: Zebron POS
 type: User manual
-version: 1.13
+version: 1.14
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -552,3 +552,4 @@ The product has no English name yet. A manager adds it on the product.
 | 1.12 | 2026-12-26 | Zebron platform team (written with Claude) | §13: the journal shows the shop's day and hours, wherever the manager is. Owner approval needed |
 | 1.13 | 2026-12-26 | Zebron platform team (written with Claude) | §12 to 14: mobile money and the day close use the shop's day and hours; the green header on Products, Find an item, Mobile money and Close the day; new pictures. Owner approval needed |
 | 1.13 | 2026-12-26 | Zebron owner | Approved 1.12 to 1.13 ("Approve both") |
+| 1.14 | 2026-12-26 | Zebron platform team (written with Claude) | Settings: new pictures with the coloured headers of Store and This till. Owner approval needed |
