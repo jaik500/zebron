@@ -8,7 +8,7 @@ import { I18nService } from '../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { PageBarComponent } from '../../shared/components/page-bar/page-bar.component';
 import { FIELD_STYLES } from '../inventory/inventory-ui';
-import { OrganizationContextStore } from '../organizations/stores/organization-context.store';
+import { PartnerOrganizationContextService } from '../../core/services/partner-organization-context.service';
 import { AboutEditorsComponent } from './about-editors.component';
 import { EditorPage, KIND_LABELS, Kind, LIMITS, Language, Names, RESTORE_DAYS, Section, State, Tab, hasContent, inLanguage, inOrder, noNames, previewOf, stateOf, waits } from './about-model';
 import { AboutSectionEditorComponent } from './about-section-editor.component';
@@ -17,7 +17,7 @@ import { AboutService } from './about.service';
 
 const STATES: Record<State, { label: string; style: string }> = {
   empty: { label: 'Empty', style: 'bg-slate-100 text-slate-600' },
-  draft: { label: 'Draft', style: 'bg-amber-100 text-amber-900' },
+  draft: { label: 'Draft only', style: 'bg-amber-100 text-amber-900' },
   changed: { label: 'Changes not published', style: 'bg-amber-100 text-amber-900' },
   published: { label: 'Published', style: 'bg-green-100 text-green-900' },
 };
@@ -60,7 +60,7 @@ const STATES: Record<State, { label: string; style: string }> = {
         } @else if (preview()) {
           <p class="mb-3 mt-0 rounded-xl border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900" role="note">{{ 'This is how staff will see the page once everything is published.' | t }}</p>
           @if (previewTabs().length) {
-            <app-about-tabs [organizationId]="organizationId()" [organization]="store.selectedOrganizationName()" [heading]="'Preview' | t" [tabs]="previewTabs()" />
+            <app-about-tabs [organizationId]="organizationId()" [organization]="organization()?.name ?? ''" [heading]="'Preview' | t" [tabs]="previewTabs()" />
           } @else {
             <p class="card m-0 p-5 text-sm text-slate-600">{{ 'Nothing to preview yet.' | t }}</p>
           }
@@ -173,7 +173,7 @@ const STATES: Record<State, { label: string; style: string }> = {
   `],
 })
 export class AboutEditorComponent {
-  protected readonly store = inject(OrganizationContextStore);
+  protected readonly organization = inject(PartnerOrganizationContextService).organization;
   private readonly about = inject(AboutService);
   private readonly i18n = inject(I18nService);
   private readonly router = inject(Router);
@@ -191,7 +191,7 @@ export class AboutEditorComponent {
 
   protected readonly organizationId = computed(() => this.params()?.get('organizationId') ?? '');
   protected readonly base = computed(() => `/partner/org/${this.organizationId()}/about`);
-  protected readonly school = computed(() => this.store.hasActiveApplication('educore'));
+  protected readonly school = computed(() => this.organization()?.businessType === 'school');
   protected readonly page = signal<EditorPage | null>(null);
   protected readonly busy = signal(false);
   protected readonly error = signal('');

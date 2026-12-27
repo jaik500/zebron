@@ -8,7 +8,7 @@ import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { firebaseAuth } from '../../core/services/firebase-config';
 import { PartnerAccessService } from '../../core/services/partner-access.service';
 import { PageBarComponent } from '../../shared/components/page-bar/page-bar.component';
-import { OrganizationContextStore } from '../organizations/stores/organization-context.store';
+import { PartnerOrganizationContextService } from '../../core/services/partner-organization-context.service';
 import { FIELD_STYLES } from '../inventory/inventory-ui';
 import { AboutTabsComponent } from './about-tabs.component';
 import { View } from './about-model';
@@ -31,7 +31,6 @@ import { AboutService } from './about.service';
         }
       </app-page-bar>
       <main class="mx-auto w-full max-w-5xl px-3 py-4 sm:px-6 print:p-0">
-        <h2 class="m-0 mb-3 text-xl font-bold text-navy print:hidden" translate="no">{{ store.selectedOrganizationName() }}</h2>
         @switch (state()) {
           @case ('loading') { <div class="h-40 animate-pulse rounded-2xl bg-slate-100" aria-hidden="true"></div> }
           @case ('failed') {
@@ -46,7 +45,7 @@ import { AboutService } from './about.service';
             } @else {
             @if (view()?.tabs; as tabs) {
               @if (tabs.length) {
-                <app-about-tabs [organizationId]="organizationId()" [organization]="store.selectedOrganizationName()" [heading]="heading() | t" [tabs]="tabs" />
+                <app-about-tabs [organizationId]="organizationId()" [organization]="organization()?.name ?? ''" [heading]="heading() | t" [tabs]="tabs" />
               } @else {
                 <ng-container [ngTemplateOutlet]="empty" />
               }
@@ -80,7 +79,7 @@ import { AboutService } from './about.service';
   `],
 })
 export class AboutPageComponent {
-  protected readonly store = inject(OrganizationContextStore);
+  protected readonly organization = inject(PartnerOrganizationContextService).organization;
   private readonly access = inject(PartnerAccessService);
   private readonly about = inject(AboutService);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef).nativeElement;
@@ -93,7 +92,7 @@ export class AboutPageComponent {
   protected readonly printing = signal(false);
   protected readonly heading = computed(() => {
     const template = this.view()?.template;
-    return template === 'school' || (!template && this.store.hasActiveApplication('educore')) ? 'About our school' : 'About us';
+    return template === 'school' || (!template && this.organization()?.businessType === 'school') ? 'About our school' : 'About us';
   });
   protected readonly mayEdit = computed(() => this.access.can('organization.configure') || (this.view()?.editors ?? []).includes(firebaseAuth.currentUser?.uid ?? '-'));
 

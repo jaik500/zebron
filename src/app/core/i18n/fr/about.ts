@@ -47,6 +47,7 @@ export const FR_ABOUT: Readonly<Record<string, string>> = {
   'All staff will see “{name}” at once. Continue?': 'Tout le personnel verra « {name} » immédiatement. Continuer ?',
   'Delete “{name}”? You can bring it back for {days} days.': 'Supprimer « {name} » ? Vous pourrez la rétablir pendant {days} jours.',
 
+  'Draft only': 'Brouillon seulement',
   'Show this page to staff': 'Montrer cette page au personnel',
   'Switched off, the page disappears for staff at once. Nothing is lost: you can go on writing and switch it on again. To hide only a tab or a section, use its menu.':
     'Désactivée, la page disparaît aussitôt pour le personnel. Rien n’est perdu : vous pouvez continuer à écrire et la réactiver. Pour masquer seulement un onglet ou une section, utilisez son menu.',
