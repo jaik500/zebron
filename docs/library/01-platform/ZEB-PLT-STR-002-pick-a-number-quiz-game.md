@@ -3,7 +3,7 @@ id: ZEB-PLT-STR-002
 title: "Pick a Number / Choisis ton numéro: educational quiz game (plan)"
 application: Platform
 type: Strategy or roadmap
-version: 0.10
+version: 0.11
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -25,7 +25,7 @@ language: en
 
 **Why.** To give students a reason to come back to Zebron several times a week, and to learn something each time. Later, sponsors can pay for the prizes because the game is educational.
 
-**The money.** Playing is always free. Points of the game are not worth a fixed amount of cash; they decide the ranking. In the weekly quiz, once prizes begin, five winners each receive points worth 500 FCFA that they can redeem. The best 20 players of a four-week season meet in a live final, and the final decides who wins. The prizes are fixed in advance: 134,000 FCFA a season in our example. Zebron can never owe more than it announced.
+**The money.** Playing is always free. Points of the game are not worth a fixed amount of cash; they decide the ranking. In the weekly quiz, once prizes begin, everyone with five right answers picks a hidden number, and five of the numbers win points worth 500 FCFA that can be redeemed. The best 20 players of a four-week season meet in a live final, and the final decides who wins. The prizes are fixed in advance: 134,000 FCFA a season in our example. Zebron can never owe more than it announced.
 
 **A smaller first step.** Before the game, a **weekly quiz in RondConnect**: five questions, open for 24 hours, one try. Everyone with five right answers earns a badge. It needs only five questions a week and tells us whether students want this at all. Section 17 describes it.
 
@@ -43,7 +43,7 @@ language: en
 1. **Questions cost more work than the software.** The weekly quiz needs five a week. A season of the game needs hundreds, original, checked by teachers, in English and French.
 2. **Cheating can be made hard, not impossible.** Nobody can stop a player from using a second phone at home. That is why cash is only decided in a live final.
 3. **Running it is cheap.** We estimate about 18 US dollars a month for 1,000 players of the game a day, and less than one dollar for the weekly quiz.
-4. **The law, later.** You decided on 27 December 2026 that no lawyer is needed at this stage. Steps 1 and 2 give no prizes. Before the first prize draw there is one thing to check; section 16.2 says what.
+4. **The law, later.** You decided on 27 December 2026 that no lawyer is needed at this stage. Steps 1 and 2 give no prizes. Before the first prize there is one thing to check; section 16.2 says what.
 
 **What I changed from the first definition**, and why:
 
@@ -423,7 +423,8 @@ Checking teachers get access to the questions of their own subject only, and nev
 | Time per question, level 3 | 25 s | 10 s | 120 s |
 | Time per question, Final | 25 s | 10 s | 120 s |
 | Season length | 4 weeks | 1 week | 12 weeks |
-| Weekly quiz: number of winners | 5 | 0 (no prizes) | 20 |
+| Weekly quiz: picking a number stays open | 3 days | 1 day | 5 days, and always closed before the next quiz |
+| Weekly quiz: number of winning numbers | 5 | 0 (no prizes) | 20 |
 | Weekly quiz: prize for each | 500 points (500 FCFA) | 100 | 5,000 |
 | Prize points: smallest amount to redeem | 500 | 100 | 500 (never higher, so that nobody's saved points get stuck) |
 | Badges needed for the live final | 3 | 0 | 6 |
@@ -543,7 +544,7 @@ Not included: opening the web pages, practice, storage (small: about 2 GB of gam
 
 **The owner's decision, 27 December 2026:** no lawyer at this stage; the owner is not based in Cameroon and this is an online activity. Nothing in steps 1 and 2 waits for a legal answer.
 
-**One thing to remember.** Being based abroad may not settle it. The players are in Cameroon, and the owner's own country may also have rules on prize draws. So **before the first random draw with a prize, check both.** It can start with reading the official rules; it does not have to start with paying a lawyer. What to do then is the owner's decision at that point.
+**One thing to remember.** Being based abroad may not settle it. The players are in Cameroon, and the owner's own country may also have rules on prize draws. So **before the first prize that depends on chance, such as picking a hidden number, check both.** It can start with reading the official rules; it does not have to start with paying a lawyer. What to do then is the owner's decision at that point.
 
 What we have read so far, which is not the law itself:
 
@@ -553,7 +554,7 @@ What we have read so far, which is not the law itself:
 **What to look for:**
 
 1. Does it apply to a free quiz, and to organizers abroad?
-2. Is a random draw treated differently from a contest of knowledge? In the game, does picking a number without knowing the question count as chance?
+2. Is a prize by chance (the hidden numbers of section 17.4) treated differently from a contest of knowledge? Does it matter that only people with five right answers may pick? In the game, does picking a number without knowing the question count as chance?
 3. Does the kind of prize matter: airtime, an item, cash?
 4. May people under 18 win, and is a parent's agreement needed?
 5. Is tax due on prizes or on sponsors' money?
@@ -561,7 +562,7 @@ What we have read so far, which is not the law itself:
 
 ## 17. The weekly quiz in RondConnect
 
-**Status:** the owner's idea of 27 December 2026 ("we ask questions in rondconnect, users respond and then we do a draw for all those who had the right answers"). The details below are **recommendations, not yet approved**. Working name: Quiz of the Week / Le quiz de la semaine.
+**Status:** the owner's idea of 27 December 2026 ("we ask questions in rondconnect, users respond and then we do a draw for all those who had the right answers"). What the owner has decided since is marked; the other details are recommendations. Working name: Quiz of the Week / Le quiz de la semaine.
 
 ### 17.1 How it works
 
@@ -596,7 +597,7 @@ Read in `src/app/shared/polls/`, `functions/src/polls.ts` and the `polls` part o
 | `pickWeekly/{weekId}` | The five question ids, opening and closing times, state, totals, prizes, draw record |
 | `pickWeekly/{weekId}/entries/{uid}` | Answers, time, score after closing, entry number. Creating it a second time is refused, which gives "one try" |
 
-One function, `weeklyQuizAction` (`state`, `submit`), and one job at closing time that marks the entries. The post itself is an ordinary post with a link card. Badges and streaks are kept in `pickPlayers`, together with those of the game. The page `/rewards/me` asks for them through one call (`state`), not from the database. Running cost for 1,000 people a week: a few cents a month (estimate, with the prices of section 15).
+The hidden numbers add `pickWeekly/{weekId}/numbers/{n}` (who picked it and when, created once, so two people cannot take the same number) and the fingerprint and locked list on the week's record. One function, `weeklyQuizAction` (`state`, `submit`, `pick`), and one job at closing time that marks the entries. The post itself is an ordinary post with a link card. Badges and streaks are kept in `pickPlayers`, together with those of the game. The page `/rewards/me` asks for them through one call (`state`), not from the database. Running cost for 1,000 people a week: a few cents a month (estimate, with the prices of section 15).
 
 **Questions:** 5 a week, so 20 for the four weeks and about 260 a year. They come from the same store as the game (section 9) and are used only once here; afterwards they become practice questions.
 
@@ -626,7 +627,7 @@ The reason for a separate balance: the campaign's reward points have no fixed va
 
 **What this means for Zebron's money.** Every point not yet redeemed is money Zebron owes.
 
-- When the winners of a quiz are named, the money for their points is set aside: at most 2,500 FCFA a quiz. It is used for nothing else.
+- When the numbers of a quiz are made, the money for the winning ones is set aside: at most 2,500 FCFA a quiz. It is used for nothing else.
 - Admin shows three totals: won, paid, and **still owed**. The amount set aside must never be less than the amount still owed.
 - If nobody ever redeemed, the amount owed would be 10,000 FCFA after four weeks and 130,000 FCFA after a year, before fees. It can never be more than the prizes announced.
 - If the weekly quiz ends one day, the points already won can still be redeemed.
@@ -662,46 +663,92 @@ The reason for a separate balance: the campaign's reward points have no fixed va
 
 - **When prizes begin** (decision 3). Recommended: after four weeks without prizes, if about **100 people a week** take part in weeks 3 and 4.
 - **Airtime or Mobile Money** (decision 15). Recommended: airtime, because players aged 15 to 17 may receive it too.
-- **How the 5 are chosen** when more than 5 people have five out of five (decision 4). See the table below. With 5 or fewer, everyone wins and nothing has to be chosen.
+- **A winning number that nobody picked** (decision 18): see section 17.4.
 
 Later, a Zebron accessory or a sponsor's gift can take the place of one of the five prizes.
 
-- Free to enter. One entry per Mobile Money number, asked only now.
-- Someone who won waits four weeks before winning again, unless fewer than 5 others have five out of five.
-- Zebron staff, question writers and their households cannot win.
+- Free to enter. One entry per Mobile Money number, asked before the first pick.
+- **Everyone who qualifies may pick, every week**, also someone who won last week. An earlier version of this plan made winners wait four weeks; the owner's words leave no room for that.
+- Zebron staff, question writers and their households, players under 15 and people outside Cameroon get no number. The rules say so before the quiz opens.
 
-**There are two ways to choose the winners when more than 5 qualify:**
+### 17.4 Picking a hidden number
 
-| | A. Random draw | B. Knowledge round, no chance |
+**Decided by the owner, 27 December 2026:** "those who qualify should be able to make their pick online. We can provide blind numbers whose total is the same as the number of winners and within them, 5 have you won and the rest say Try again. Allow users to go on an pick one when ready. Keep this open for a week or less".
+
+**How we read it:** "the number of winners" means everyone with five right answers. If 40 people qualify, there are 40 hidden numbers, and 5 of them win 500 prize points. Each person picks one, when they like, while the picking is open. This replaces a draw made by the server alone.
+
+```
+ PICK YOUR NUMBER                          AFTER THE PICK
++------------------------------+          +------------------------------+
+| You had 5 out of 5!          |          | Number 17                    |
+| 40 people qualified.         |          |                              |
+| 5 numbers win 500 points.    |          | You won 500 points!          |
+| Open until Wednesday 18:00   |          | = 500 FCFA                   |
+|                              |          | [ See my points ]            |
+| [1] [2] [–] [4] [5] [6] [–]  |          +------------------------------+
+| [8] [–] [10] [11] ...        |          | or: Not this time.           |
+| – = already taken            |          | Try again next week!         |
++------------------------------+          +------------------------------+
+```
+
+**Everyone has the same chance.** With 40 numbers it is 5 in 40, whether someone picks first or last, because the winning numbers are fixed at the start and nobody knows them.
+
+**Proposed for the details** (told to the owner, not yet confirmed: decision 4)
+
+- One pick each. It cannot be changed.
+- Two people tap the same number at once: the first gets it, the other sees "Just taken. Pick another one."
+- 5 people or fewer qualify: every number wins. Prizes left over go to the next quiz.
+- While it is open, the page shows which numbers are taken, but **not how many prizes are left**. That is shown after closing. Winners may of course tell their friends; that changes nobody's fair chance at the start.
+- Open for **3 days**, a setting. A notification when it opens, and one the day before it closes to those who have not picked.
+- After the pick: "You won 500 points!" or "Not this time. Try again next week!" The points are on the rewards page at once.
+- With more than 100 numbers, the member can also type a number.
+
+**The calendar: "a week or less" has a limit.** Everything must be finished before the next weekly quiz:
+
+| | Example | Time |
 | --- | --- | --- |
-| How | Everyone with five out of five is in the draw | Everyone with five out of five may join a short live round with harder questions, the same for all, until the winners remain |
-| Good | Simple, open to everyone, the owner's idea | No luck involved; prepares the live final of the game |
-| Less good | It is chance, so the check of section 16.2 comes first | People must be online at the same time; the same strong players may win often |
+| Quiz open | Friday 18:00 to Saturday 18:00 | 1 day |
+| Reports of wrong questions checked, numbers made | until Sunday 18:00 | 1 day |
+| Picking | Sunday 18:00 to Wednesday 18:00 | 3 days, **at most 5** |
 
-**Recommendation:** A, if the check finds nothing against it; otherwise B.
+So with one quiz a week, 7 days are not possible: 5 are, or 6 without the day for checking, which we advise against. A quiz that stays open longer leaves less time to pick. The Admin page refuses times that overlap.
 
-### 17.4 A draw that people can trust
+**A winning number nobody picked** (open: decision 18). Not everyone will come back. If 7 out of 10 qualified people pick, 3 or 4 of the 5 prizes are won on average.
+
+| Choice | Good | Less good |
+| --- | --- | --- |
+| **A. The prize goes to the next quiz** (recommended) | Simple; no extra cost; "6 numbers win this week" brings people back | Some weeks have fewer than 5 winners |
+| B. The server draws it among those who picked and did not win | Always 5 winners | A second, less visible draw; "Try again next week" would no longer be true |
+| C. Zebron keeps the money | Costs least | Looks unfair |
+
+**How people can trust it**
 
 1. **Before the quiz opens,** the server makes a secret random code and publishes only its fingerprint (a short text that cannot be turned back into the code).
-2. **After closing,** each person with five out of five gets an entry number. The list is locked, and the number of entries and the fingerprint of the list are published. Each person sees their own entry number.
-3. **The draw:** the server combines the secret code with the locked list and calculates the order: five winners, then five reserves (as many as the setting says). It can run only once.
-4. **Afterwards** the code is published. Anyone with some technical knowledge can repeat the calculation and find the same numbers.
-5. **The record** keeps the list, the times, the code, the result, who started the draw and who paid. Nobody can change it in the Admin page.
+2. **After the quiz,** the list of qualified people is locked, and its number is published: that is how many hidden numbers there are.
+3. **The winning numbers** are calculated from the secret code and the locked list. They are fixed before the first pick and cannot be changed.
+4. **Only the server knows them.** The Admin page does not show them before closing, and no reply to a browser contains them.
+5. **After closing,** the code, the winning numbers and all picks (by nickname) are published. Anyone with some technical knowledge can repeat the calculation.
+6. **The record** keeps all of it, with the times. Nobody can change it in the Admin page.
 
-Winners are shown by nickname, with the winning entry numbers. **What this does not prove:** that Zebron added no false entries. Two people check the winners' entries before the announcement.
+**What this does not prove:** that Zebron added no false entries. Two people check the list of qualified people before picking opens. And someone with full access to Zebron's servers could in theory work out the numbers early; that is one more reason why staff cannot take part.
+
+**If the check of section 16.2 finds something against prizes by chance:** instead of picking numbers, the qualified people play a short live round with harder questions, the same for all, until 5 remain. No luck is involved.
+
+**How it looks matters.** Hidden winning numbers can remind parents and schools of a scratch card. So: only a right answer opens the page, nothing is ever paid to pick, no "almost!" messages, no spinning, coins or sounds.
 
 ### 17.5 Unclear cases
 
 | Case | Rule |
 | --- | --- |
-| Nobody has five out of five | No draw. The prizes go to the next week. We do not draw among those with four |
-| Fewer people than prizes | Each of them wins one; the rest goes to the next week |
-| The winner does not reply | A notification and a message, then 7 days. After that the first reserve wins |
+| Nobody has five out of five | No picking. The prizes go to the next week. Four out of five does not qualify |
+| Fewer people than prizes | Every number wins; the prizes left over go to the next week |
+| A qualified person does not pick in time | Their chance is over. For a winning number left over, see decision 18 |
+| The connection drops during the pick | The pick is saved on the server first. On return, the page shows the number and the result |
 | The winner is under 18 | Airtime, data or an accessory, never cash. A parent's agreement if the check of section 16.2 says so |
-| The winner is under 15, staff, or has two accounts | Not valid; the next reserve wins |
+| Someone is under 15, staff, or has two accounts | They get no number. Found out after a win: the points are cancelled with the reason (section 17.3) and the prize goes to the next quiz |
 | The winner lives where we cannot deliver | Airtime or data of the same value if possible; the rules name the countries before the quiz opens |
-| A question was wrong, found before the draw | It counts as right for everyone, then the draw |
-| Found after the draw | The winners keep their prizes. Those wrongly left out get a small extra draw |
+| A question was wrong, found before picking opens | It counts as right for everyone; then the numbers are made |
+| Found after picking opened | The winners keep their prizes. Those wrongly left out get numbers of their own, with at least one winning number, paid by Zebron on top |
 | Answers sent after closing | Not accepted; the server's clock decides |
 | Zebron was down during the 24 hours | The quiz stays open longer, and the post says so |
 
@@ -711,14 +758,14 @@ Winners are shown by nickname, with the winning entry numbers. **What this does 
 
 ## 18. Decisions for the owner
 
-**Already decided (27 December 2026):** no lawyer at this stage; durations are settings that an administrator can change (section 12.1); one page, `/rewards/me`, for badges, all points and redeeming; only reward points can be redeemed (section 6.1); badges qualify players for the big prizes, in principle (section 6.2); 5 winners in the weekly quiz, each with 500 prize points that can be redeemed, a separate balance at 1 point = 1 FCFA, saved as long as the member likes and redeemed in full or in part from 500 points; members can redeem before deleting their account, and points won by cheating are cancelled (section 17.3).
+**Already decided (27 December 2026):** no lawyer at this stage; durations are settings that an administrator can change (section 12.1); one page, `/rewards/me`, for badges, all points and redeeming; only reward points can be redeemed (section 6.1); badges qualify players for the big prizes, in principle (section 6.2); in the weekly quiz, everyone with five out of five picks a hidden number, and 5 numbers win (section 17.4), each with 500 prize points that can be redeemed, a separate balance at 1 point = 1 FCFA, saved as long as the member likes and redeemed in full or in part from 500 points; members can redeem before deleting their account, and points won by cheating are cancelled (section 17.3).
 
 | No. | Question | Recommendation |
 | --- | --- | --- |
 | 1 | Does the weekly quiz come before the game? | Yes |
 | 2 | Weekly quiz: open for 24 hours, one try, badge and streak for five out of five, four weeks without prizes? | Yes |
 | 3 | When do prizes begin in the weekly quiz? | After four weeks without prizes, at about 100 people a week |
-| 4 | How are the 5 winners chosen when more people have five out of five: random draw or knowledge round, after checking Cameroon's rules and those of your own country? | The random draw, if the check of section 16.2 finds nothing against it; otherwise the knowledge round |
+| 4 | Do we agree on the details of picking: one pick, 3 days open, winning numbers fixed before the first pick, prizes left shown only after closing? | Yes (section 17.4). Before the first prize: the check of section 16.2 |
 | 5 | Who plays first? | Secondary students aged 15 and over |
 | 6 | Who checks the questions? | One paid teacher per subject, two to begin with. Ask for a price per question first |
 | 7 | When do we build? | The weekly quiz after till security phase 1, which the pilot shops wait for. Questions can start now |
@@ -732,6 +779,7 @@ Winners are shown by nickname, with the winning entry numbers. **What this does 
 | 15 | Are redeemed points paid in airtime or Mobile Money? | Airtime first |
 | 16 | Are prize points paid by hand, with airtime or data only for ages 15 to 17? | Yes (section 17.3) |
 | 17 | Do we agree on the details: a balance under 500 can be redeemed in full at deletion, points won honestly are still paid after cheating, and every cancellation is recorded with its reason? | Yes (section 17.3) |
+| 18 | What happens to a winning number that nobody picked? | The prize goes to the next quiz (section 17.4) |
 
 ## 19. Phases
 
@@ -768,3 +816,4 @@ Each phase is tested on staging in French and English on a phone, documented wit
 | 0.8 | 2026-12-27 | Zebron platform team (written with Claude) | Decided by the owner: prize points are a separate balance, 1 point = 1 FCFA. The other details of redeeming stay proposals (decision 16) |
 | 0.9 | 2026-12-27 | Zebron platform team (written with Claude) | Decided by the owner: prize points can be saved up and redeemed in full or in part from 500. Added: the money still owed. Open: a balance when an account is deleted or excluded (decision 17) |
 | 0.10 | 2026-12-27 | Zebron platform team (written with Claude) | Decided by the owner: members can redeem before deleting their account; prize points won by cheating are cancelled. Decision 17 now covers only the details |
+| 0.11 | 2026-12-27 | Zebron platform team (written with Claude) | Decided by the owner: everyone with five out of five picks a hidden number online, and 5 of them win. Section 17.4 rewritten; it replaces the server's draw and its reserves. Winners no longer wait four weeks. Decision 4 changed, decision 18 added |
