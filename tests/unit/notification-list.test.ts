@@ -21,6 +21,13 @@ describe('listNotifications', () => {
     expect(list.filter((item) => inTab(item, 'rondconnect'))).toHaveLength(2);
   });
 
+  it('shows the quiz under RondConnect, but keeps it apart from its activity', () => {
+    const quiz = { id: 'w1_result', kind: 'quiz', title: 'q', body: '', link: '/community/quiz', read: false, createdAt: new Date('2026-12-16T10:00:00Z') } as never;
+    const list = listNotifications([community('1', '2026-12-17T10:00:00Z')], [quiz], () => 'quiz');
+    expect(list.map((item) => [item.source, item.activity])).toEqual([['rondconnect', true], ['rondconnect', false]]);
+    expect(list[1].icon).toBe('quiz');
+  });
+
   it('shows one without a time yet first', () => {
     const list = listNotifications([community('old', '2026-12-17T10:00:00Z'), community('new', null)], [], () => '');
     expect(list[0].id).toBe('new');

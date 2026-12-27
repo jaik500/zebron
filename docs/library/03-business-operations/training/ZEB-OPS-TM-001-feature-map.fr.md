@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Formation des employés Zebron : Carte des fonctionnalités"
 application: Business operations
 type: Training workbook
-version: 1.32
+version: 1.33
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -90,7 +90,7 @@ le [registre](../../REGISTER.md). Cette carte correspond à la version
 | Personnes et relations | Profils professionnels, réseau, recommandations | Personnes connectées | /community/people, /community/network | ✔ | 9 | UM-003 §9 |
 | Communautés et groupes | Espaces officiels, et cercles créés par les membres | Personnes connectées | /community/groups | ✔ | 9 | UM-003 §9 |
 | Récompenses | Campagne de points au Cameroun, seulement quand elle est ouverte | Membres au Cameroun | /rewards | ✔ | 9 | UM-003 §9 |
-| Quiz de la semaine | Cinq questions, un seul essai, des badges ; les prix ne sont pas activés | Personnes connectées | /community/quiz | **S** | 9 | UM-003 §9 |
+| Quiz de la semaine | Cinq questions, un seul essai, des badges ; les prix ne sont pas activés | Personnes connectées | /community/quiz | ✔ | 9 | UM-003 §9 |
 | Marché | Des membres vendent des biens ; aucun paiement sur Zebron | Vendeurs de 18 ans et plus | /market | ✔ | 10 | UM-003 §7 |
 | Services | Des membres proposent des services ; aucun paiement sur Zebron | Vendeurs de 15 ans et plus au Cameroun, 18 ailleurs | /services | ✔ | 10 | UM-003 §7 |
 
@@ -149,7 +149,7 @@ les organisations :
 | Partenariats | Modèles d’accords et suivi | Administrateurs de la plateforme | /admin/business | ✔ | 15 | UM-002 §18 |
 | Activité d’apprentissage | Données des apprenants en direct | Administrateurs de la plateforme | /admin/learning-activity | ✔ | 15 | UM-002 §16 |
 | Usage, coûts, sauvegardes | E-mails, IA, stockage ; sauvegarde hebdomadaire | Administrateurs de la plateforme | /admin/usage, /admin/backups | ✔ | 15 | UM-002 §14, §15 |
-| Pick a Number (quiz de la semaine) | Préparer les quiz, voir qui est qualifié, traiter les signalements | Administrateurs de la plateforme | /admin/quiz | **S** | 15 | UM-002 §11 |
+| Pick a Number (quiz de la semaine) | Préparer les quiz, voir qui est qualifié, traiter les signalements | Administrateurs de la plateforme | /admin/quiz | ✔ | 15 | UM-002 §11 |
 | Management dashboard (tableau de bord de direction) | Visites, résultats, vitesse ; dates au choix, Comparer des périodes, Voir les enregistrements | Administrateurs de la plateforme | /admin/insights | ✔ | 16 | UM-002 §15 |
 
 ## Pas construit ✖ : ne jamais le promettre
@@ -203,4 +203,5 @@ les organisations :
 | 1.29 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : aperçu sur zebron.org, réservé aux administrateurs de Zebron. Approbation du propriétaire nécessaire |
 | 1.30 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : bulletins, en staging seulement. Approbation du propriétaire nécessaire |
 | 1.31 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Le Quiz de la semaine et Admin → Pick a Number, en staging seulement. Approbation du propriétaire nécessaire |
-| 1.32 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Le puzzle de Zebron Kids, en staging seulement. Approbation du propriétaire nécessaire |
+| 1.32 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Le quiz de la semaine est sur zebron.org (ZEB-PLT-RN-146), sans prix. Approbation du propriétaire nécessaire |
+| 1.33 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Le puzzle de Zebron Kids, en staging seulement. Approbation du propriétaire nécessaire |

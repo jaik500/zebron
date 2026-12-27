@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.44
+version: 1.45
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -489,8 +489,10 @@ bien réagir à un signalement.
 5. En tant qu’administrateur : **Reports** → **Hide**, **Remove**, **Dismiss**, puis
    **Restore**.
 6. **Récompenses** : ce que dit la page quand aucune campagne n’est ouverte.
-7. **Quiz de la semaine** (staging seulement) : /community/quiz, un seul essai, badges
+7. **Quiz de la semaine** : /community/quiz, un seul essai, badges
    dans **Mes points**. Les prix ne sont pas activés : ne les promettez pas.
+
+   ![Une question du quiz avec quatre choix ; le choix fait est en vert](/images/guide/quiz/play.fr.png)
 
 **Exercice (staging)**, à deux
 
@@ -952,7 +954,7 @@ and how to start ».
 
 ---
 
-### Le quiz de la semaine, des questions au résultat (20 minutes, staging seulement)
+### Le quiz de la semaine, des questions au résultat (20 minutes, exercice en staging)
 
 **Pour qui :** les administrateurs de la plateforme. **Il vous faut :** le rôle
 **Platform Administrator** en staging, une deuxième personne avec un compte membre, et
@@ -1676,4 +1678,5 @@ school, from the switch to the class lists (whole process) ».
 | 1.41 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 2 : recherche de Zebron Kids sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.42 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, quatrième partie : les bulletins dans EduCore (staging seulement). Approbation du propriétaire nécessaire |
 | 1.43 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Modules 9 et 15 : le quiz de la semaine, des questions au résultat (staging seulement). Approbation du propriétaire nécessaire |
-| 1.44 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 2 : le puzzle de Zebron Kids (staging seulement). Approbation du propriétaire nécessaire |
+| 1.44 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Le quiz de la semaine est sur zebron.org (ZEB-PLT-RN-146), sans prix. Approbation du propriétaire nécessaire |
+| 1.45 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 2 : le puzzle de Zebron Kids (staging seulement). Approbation du propriétaire nécessaire |

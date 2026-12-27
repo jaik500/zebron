@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.44
+version: 1.45
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -459,8 +459,10 @@ correctly to a report.
 5. As an administrator: **Reports** → **Hide**, **Remove**, **Dismiss**, then
    **Restore**.
 6. **Rewards**: what the page says when no campaign is open.
-7. **Quiz of the Week** (staging only): /community/quiz, one try, badges on **My
+7. **Quiz of the Week**: /community/quiz, one try, badges on **My
    points**. Prizes are not switched on: do not promise them.
+
+   ![A quiz question with four choices; the chosen one is green](/images/guide/quiz/play.en.png)
 
 **Exercise (staging)**, in pairs
 
@@ -899,7 +901,7 @@ start".
 
 ---
 
-### The weekly quiz, from the questions to the result (20 minutes, staging only)
+### The weekly quiz, from the questions to the result (20 minutes, exercise on staging)
 
 **Who it is for:** platform administrators. **You need:** the role **Platform
 Administrator** on staging, a second person with a member account, and five
@@ -1576,4 +1578,5 @@ switch to the class lists (whole process)".
 | 1.41 | 2026-12-27 | Zebron platform team (written with Claude) | Module 2: search box of Zebron Kids released. Owner approval needed |
 | 1.42 | 2026-12-27 | Zebron platform team (written with Claude) | Module 18, fourth part: report cards in EduCore (staging only). Owner approval needed |
 | 1.43 | 2026-12-27 | Zebron platform team (written with Claude) | Module 9 and module 15: the weekly quiz, from the questions to the result (staging only). Owner approval needed |
-| 1.44 | 2026-12-27 | Zebron platform team (written with Claude) | Module 2: the jigsaw puzzle of Zebron Kids (staging only). Owner approval needed |
+| 1.44 | 2026-12-27 | Zebron platform team (written with Claude) | The weekly quiz is on zebron.org (ZEB-PLT-RN-146), prizes off. Owner approval needed |
+| 1.45 | 2026-12-27 | Zebron platform team (written with Claude) | Module 2: the jigsaw puzzle of Zebron Kids (staging only). Owner approval needed |

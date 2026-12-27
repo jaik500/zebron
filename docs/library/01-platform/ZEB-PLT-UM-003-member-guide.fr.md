@@ -691,6 +691,9 @@ a pas de quiz chaque semaine ; la page indique quand le prochain ouvre.
 - **Jouer** : choisissez une réponse à chaque question, puis appuyez sur
   **Envoyer mes réponses**. Ensuite, rien ne peut être modifié. La page montre
   le temps qui reste.
+
+![Une question du quiz avec quatre choix ; le choix fait est en vert](/images/guide/quiz/play.fr.png)
+
 - **Résultats** : environ 10 minutes après la fermeture, vous voyez votre
   score, les bonnes réponses expliquées et le nombre de personnes qui ont eu
   cinq bonnes réponses. Personne ne voit rien avant.
@@ -707,6 +710,10 @@ a pas de quiz chaque semaine ; la page indique quand le prochain ouvre.
   nom. Les points s’échangent dans **Mes points** et sont payés à la main sous
   14 jours ; avant 18 ans, uniquement en crédit ou en données. Les autres
   jouent pour les badges.
+
+![Choisissez votre numéro : les numéros déjà pris sont barrés, le numéro choisi est en vert](/images/guide/quiz/pick.fr.png)
+
+![Les gagnants, affichés par leur pseudo, avec leur numéro](/images/guide/quiz/winners.fr.png)
 
 ## 10. Le blog
 
@@ -745,7 +752,7 @@ Zebron n’est pas le prestataire : contactez-le directement pour son service.
 - **Notifications** : la **cloche** de la barre du haut, sur chaque page, compte
   les nouveautés. Elle ouvre une seule liste où chaque notification indique son
   application : **RondConnect** (commentaires, réponses, j’aime, abonnements,
-  relations), **Apprentissage** (cours, devoirs, échéances), **Emplois**,
+  relations, le quiz), **Apprentissage** (cours, devoirs, échéances), **Emplois**,
   **Équipements et inventaire**, **Service d’aide**, **Demandes d’assistance**
   et **Rendez-vous**. Les filtres montrent **Tous** et seulement les
   applications dont vous avez des notifications. **Tout marquer comme lu**
