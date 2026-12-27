@@ -17,6 +17,7 @@ interface KindInfo {
 
 const KINDS: Record<SiteSearchKind, KindInfo> = {
   tool: { label: 'Tool', plural: 'Tools and pages', icon: 'apps', tone: 'bg-amber-50 text-amber-700' },
+  story: { label: 'Story', plural: 'Stories for children', icon: 'menu_book', tone: 'bg-orange-50 text-orange-700' },
   resource: { label: 'Resource', plural: 'Resources', icon: 'volunteer_activism', tone: 'bg-teal-50 text-brand' },
   bootcamp: { label: 'Bootcamp', plural: 'Bootcamps', icon: 'rocket_launch', tone: 'bg-sky-50 text-sky-700' },
   course: { label: 'Course', plural: 'Courses', icon: 'school', tone: 'bg-indigo-50 text-indigo-700' },
@@ -24,11 +25,11 @@ const KINDS: Record<SiteSearchKind, KindInfo> = {
   help: { label: 'Help article', plural: 'Help articles', icon: 'help', tone: 'bg-slate-100 text-slate-700' },
 };
 
-const KIND_ORDER: SiteSearchKind[] = ['tool', 'resource', 'bootcamp', 'course', 'blog', 'help'];
+const KIND_ORDER: SiteSearchKind[] = ['tool', 'story', 'resource', 'bootcamp', 'course', 'blog', 'help'];
 
 /**
  * /search?q=… : search everything on the public side of Zebron (tools,
- * resources, bootcamps, courses, blog posts and help articles), as the
+ * stories, resources, bootcamps, courses, blog posts and help articles), as the
  * visitor's role allows. The home page search opens it.
  */
 @Component({

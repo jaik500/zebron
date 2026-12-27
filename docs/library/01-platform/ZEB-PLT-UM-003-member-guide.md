@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.78
+version: 1.80
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -88,7 +88,8 @@ administrator manual). The French version of this guide is
 ![All apps on a phone: the search for prices finds the Zebron prices card](/images/guide/pricing/all-apps.en.png)
 
 - **Search**: type in the home page box ("What do you need help with?") and
-  press Enter. It finds tools and pages, resources, bootcamps, courses, blog
+  press Enter. It finds tools and pages, stories for
+  children (by title, in English or French), resources, bootcamps, courses, blog
   posts (the whole text) and help articles. Every word must match; small words
   such as *help* or *near* are ignored, and accents don't matter. Use the chips
   to show one kind only. Jobs have their own search (**Search jobs for …**).
@@ -386,6 +387,9 @@ Three new stories from Cameroon for children of about 7 to 12, at **/stories**
 
 - Tap a story to read it. **Lire en français** / **Read in English** changes the
   language.
+- **Listen** reads the story aloud with your phone's voice and marks the
+  sentence. **Pause**, go back one sentence, or choose **Slowly**. The button
+  is missing when your device has no voice in that language.
 - Each story ends with questions to talk about. **Next story** opens the next
   one.
 - **Get the booklet (PDF)** opens the three stories to print, or to save and
@@ -776,3 +780,5 @@ ticket at `/support`.
 | 1.76 | 2026-12-26 | Zebron owner | Approved 1.76 ("Approve both") |
 | 1.77 | 2026-12-26 | Zebron platform team (written with Claude) | §8: stories for children, on staging only. Owner approval needed |
 | 1.78 | 2026-12-26 | Zebron platform team (written with Claude) | §8: stories for children released on zebron.org. Owner approval needed |
+| 1.79 | 2026-12-26 | Zebron platform team (written with Claude) | §4: the search finds each story for children by its title. Owner approval needed |
+| 1.80 | 2026-12-26 | Zebron platform team (written with Claude) | §8: listen to a story. Owner approval needed |

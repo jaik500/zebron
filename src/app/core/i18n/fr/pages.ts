@@ -257,6 +257,7 @@ export const FR_PAGES: Readonly<Record<string, string>> = {
 
   // Search
   "Search Zebron": "Rechercher sur Zebron",
+  "Story": "Histoire",
   "Resources, bootcamps, courses, blog posts, free tools and help, in one search.": "Ressources, bootcamps, cours, articles de blog, outils gratuits et aide, en une seule recherche.",
   "Try “Messi”, “rent help” or “tax calculator”": "Essayez « Messi », « aide au loyer » ou « calculateur d’impôts »",
   "Type what you are looking for above.": "Tapez ce que vous cherchez ci-dessus.",

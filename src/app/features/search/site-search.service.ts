@@ -5,16 +5,19 @@ import { shownInCountry } from '../../core/country/country';
 import { AuthService } from '../../core/services/auth.service';
 import { CategoryService } from '../../core/services/category.service';
 import { FeatureConfigService } from '../../core/services/feature-config.service';
+import { LocalizationService } from '../../core/services/localization.service';
 import { LoggerService } from '../../core/services/logger.service';
 import { ResourceService } from '../../core/services/resource.service';
 import { SiteStatusService } from '../../core/site-status/site-status.service';
 import { PUBLIC_APPS, isListed } from '../apps/pages/public-apps';
 import { BlogService } from '../blog/blog.service';
 import { CourseService } from '../courses/course.service';
+import { kidsLanguage } from '../kids/kids-games';
 import { PublicKnowledgeService } from '../knowledge/public-knowledge.service';
 import { resourceKind } from '../resources/resource-kinds';
+import { storySearchItems } from '../stories/stories-search';
 
-export type SiteSearchKind = 'tool' | 'resource' | 'bootcamp' | 'course' | 'blog' | 'help';
+export type SiteSearchKind = 'tool' | 'story' | 'resource' | 'bootcamp' | 'course' | 'blog' | 'help';
 
 /** One thing on the public side of Zebron that a search can find. */
 export interface SiteSearchItem {
@@ -45,6 +48,7 @@ export interface SiteSearchResult extends SiteSearchItem {
  * side of Zebron the visitor may see.
  *
  * - Free tools and pages from /apps (switched-off apps left out)
+ * - The stories for children, by title and teaser, in the visitor's language
  * - Published resources, with bootcamps marked
  * - Published Zebron courses
  * - Published public blog posts shown in the visitor's country, searched in
@@ -67,13 +71,14 @@ export class SiteSearchService {
   private readonly knowledge = inject(PublicKnowledgeService);
   private readonly siteStatus = inject(SiteStatusService);
   private readonly logger = inject(LoggerService);
+  private readonly localization = inject(LocalizationService);
 
   private cache: { key: string; items: Promise<SiteSearchItem[]> } | null = null;
 
   /** Everything searchable for this visitor. */
   items(): Promise<SiteSearchItem[]> {
     const signedIn = this.auth.firebaseUser() !== null;
-    const key = `${signedIn}|${this.country.country()}`;
+    const key = `${signedIn}|${this.country.country()}|${kidsLanguage(this.localization.language())}`;
     if (!this.cache || this.cache.key !== key) {
       this.cache = { key, items: this.load(signedIn) };
     }
@@ -97,6 +102,7 @@ export class SiteSearchService {
 
   private async load(signedIn: boolean): Promise<SiteSearchItem[]> {
     const country = this.country.country();
+    const stories = storySearchItems(kidsLanguage(this.localization.language()));
     const safe = <T>(label: string, promise: Promise<T[]>): Promise<T[]> =>
       promise.catch((error) => {
         this.logger.error('SiteSearchService', `Could not load ${label} for search.`, error);
@@ -167,7 +173,7 @@ export class SiteSearchService {
       body: article.content,
     }));
 
-    return [...tools, ...resourceItems, ...courseItems, ...postItems, ...helpItems];
+    return [...tools, ...stories, ...resourceItems, ...courseItems, ...postItems, ...helpItems];
   }
 }
 

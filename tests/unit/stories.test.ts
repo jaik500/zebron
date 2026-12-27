@@ -1,8 +1,14 @@
+import '@angular/compiler';
+
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 import { BOOKLETS, STORIES, StoryLanguage, isStoriesRoute, nextStory, shelfPath, storyBySlug, storyPath } from '../../src/app/features/stories/stories';
 import { STORIES_CONTENT } from '../../src/app/features/stories/stories-content';
+import { storySearchItems } from '../../src/app/features/stories/stories-search';
+import { scoreItem, searchWords } from '../../src/app/features/search/site-search.service';
+import { voiceFor } from '../../src/app/features/stories/story-voice';
+import { splitSentences } from '../../src/app/features/documents/reader-speech';
 import { storiesText } from '../../src/app/features/stories/stories.i18n';
 
 const LANGUAGES: StoryLanguage[] = ['en', 'fr'];
@@ -65,6 +71,40 @@ describe('Zebron Stories', () => {
     for (const language of LANGUAGES) {
       expect(existsSync(`public${BOOKLETS[language]}`)).toBe(true);
       for (const story of STORIES) expect(storiesText(language).teasers[story.key]).toBeTruthy();
+    }
+  });
+
+  it('is found in the site search by its title in either language, and opens in the visitor’s', () => {
+    for (const language of LANGUAGES) {
+      for (const story of STORIES) expect(story.titles[language]).toBe(STORIES_CONTENT[story.key][language].title);
+      const find = (query: string) => storySearchItems(language).filter((item) => scoreItem(item, searchWords(query))).map((item) => item.route);
+      const [parrot, thunder, seat] = STORIES.map((story) => storyPath(story, language === 'fr' ? 'cm' : 'stories'));
+      for (const query of ['parrot', 'perroquet', 'The Parrot Who Told Everyone', 'Le perroquet qui disait tout']) expect(find(query)).toEqual([parrot]);
+      for (const query of ['thunder', 'tonnerre', 'How far is the thunder?', 'à quelle distance est le tonnerre ?']) expect(find(query)).toEqual([thunder]);
+      for (const query of ['The seat by the window', 'fenetre']) expect(find(query)).toEqual([seat]);
+      expect(find('stories')).toHaveLength(STORIES.length);
+      expect(find('tax calculator')).toEqual([]);
+    }
+  });
+
+  it('reads with a voice of the story’s language only, first with one that is on the phone', () => {
+    const voice = (lang: string, localService = true, isDefault = false) => ({ lang, localService, default: isDefault });
+    expect(voiceFor([], 'fr')).toBeNull();
+    expect(voiceFor([voice('en-US', true, true), voice('fro')], 'fr')).toBeNull();
+    const voices = [voice('en-US', true, true), voice('fr-FR', false), voice('fr_CA'), voice('en-GB')];
+    expect(voiceFor(voices, 'fr')).toBe(voices[2]);
+    expect(voiceFor(voices, 'en')).toBe(voices[0]);
+    expect(voiceFor(voices.slice(0, 2), 'fr')).toBe(voices[1]);
+  });
+
+  it.each(LANGUAGES)('reads every word of a story aloud, in short pieces (%s)', (language) => {
+    for (const story of STORIES) {
+      const blocks = STORIES_CONTENT[story.key][language].body.split(/<hr>|<\/p>/).map((part) => part.replace(/<[^>]+>/g, '')).filter(Boolean);
+      const text = blocks.join('');
+      let at = 0;
+      const said = splitSentences(text, language, blocks.map((block) => (at += block.length)));
+      expect(said.map(({ start, end }) => text.slice(start, end)).join('').replace(/[^\p{L}\p{N}]/gu, '')).toBe(text.replace(/[^\p{L}\p{N}]/gu, ''));
+      expect(Math.max(...said.map(({ start, end }) => end - start))).toBeLessThanOrEqual(280);
     }
   });
 
