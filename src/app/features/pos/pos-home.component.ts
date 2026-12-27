@@ -70,17 +70,20 @@ import { posAddress } from './pos-address';
 
         <section class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
           <h2 class="text-lg font-semibold text-slate-900">{{ 'Who can use it' | t }}</h2>
-          <p class="mt-1 text-sm text-slate-600">{{ 'The POS uses your organization’s roles. Add people and set their roles in Settings.' | t }}</p>
+          <p class="mt-1 text-sm text-slate-600">{{ 'The POS uses your organization’s roles. Add people, set their roles and switch on “Can use the till” for your cashiers in Settings.' | t }}</p>
           <table class="mt-3 w-full text-left text-sm">
             <thead class="text-xs uppercase text-slate-500">
               <tr><th class="py-1 pr-3">{{ 'Role in Zebron' | t }}</th><th class="py-1">{{ 'In the POS' | t }}</th></tr>
             </thead>
             <tbody class="divide-y divide-slate-100 text-slate-700">
-              <tr><td class="py-2 pr-3">{{ 'Staff' | t }}</td><td class="py-2">{{ 'Cashier: sells, prints receipts, sees their own sales' | t }}</td></tr>
+              <tr><td class="py-2 pr-3">{{ 'Staff with “Can use the till”' | t }}</td><td class="py-2">{{ 'Cashier: sells, prints receipts, sees their own sales' | t }}</td></tr>
               <tr><td class="py-2 pr-3">{{ 'Manager, administrator, owner' | t }}</td><td class="py-2">{{ 'Manager: also stores, products, prices, stock, the journal and Mobile Money checks' | t }}</td></tr>
-              <tr><td class="py-2 pr-3">{{ 'Member' | t }}</td><td class="py-2">{{ 'No access' | t }}</td></tr>
+              <tr><td class="py-2 pr-3">{{ 'Other staff, members' | t }}</td><td class="py-2">{{ 'No access' | t }}</td></tr>
             </tbody>
           </table>
+          <p class="mt-3 text-sm text-slate-600">
+            {{ 'A till sells only on the device a manager approved for it. The manager does this once, on the device, in Zebron POS.' | t }}
+          </p>
           <p class="mt-3 text-sm text-slate-600">
             {{ 'Your role here:' | t }} <strong>{{ roleLabel() | t }}</strong>
           </p>
@@ -109,7 +112,7 @@ export class PosHomeComponent {
 
   protected readonly roleLabel = computed(() => {
     if (this.access.isManagerOrAbove()) return 'Manager';
-    if (this.access.isStaffOrAbove()) return 'Cashier';
+    if (this.access.canUseTill()) return 'Cashier';
     return 'No access';
   });
 }

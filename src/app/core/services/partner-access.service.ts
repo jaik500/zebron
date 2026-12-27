@@ -224,7 +224,14 @@ export class PartnerAccessService {
    * server decides who may open and change it.
    */
   seesApplication(applicationId: string, saved: unknown): boolean {
-    return this.isPlatformAdmin() || PARTNER_ROLE_RANK[this.role()] >= accessOf(applicationId, saved).see;
+    if (this.isPlatformAdmin()) return true;
+    if (applicationId === 'pos' && this.role() === 'org_staff' && !this.canUseTill()) return false;
+    return PARTNER_ROLE_RANK[this.role()] >= accessOf(applicationId, saved).see;
+  }
+
+  /** Whether the current user may use the till of Zebron POS: managers and above, and staff with "Can use the till". */
+  canUseTill(): boolean {
+    return this.isManagerOrAbove() || (this.role() === 'org_staff' && this.context.canUseTill());
   }
 
   /**
