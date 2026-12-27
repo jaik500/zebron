@@ -3,7 +3,7 @@ id: ZEB-PLT-STR-002
 title: "Pick a Number / Choisis ton numéro: educational quiz game (plan)"
 application: Platform
 type: Strategy or roadmap
-version: 0.15
+version: 0.16
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -401,6 +401,7 @@ One page, **Admin → Pick a Number**, for platform administrators only:
 
 | Tab | What it does |
 | --- | --- |
+| **Weekly quizzes** | All quizzes, newest first; each opens its own page (section 12.2) |
 | Questions | Search, write, import from a spreadsheet, check, withdraw; results of each question; how many are ready per level and subject |
 | Reports | Questions players reported: agree (withdraw and give extra games) or refuse with a reason. Reported nicknames: keep or replace |
 | Settings | Durations, section 12.1 |
@@ -438,6 +439,69 @@ Checking teachers get access to the questions of their own subject only, and nev
 - **What people see:** the quiz post, the rules and the screens show the values in force. No duration is written into a text by hand.
 - **History:** who changed what, when, from which value to which.
 - **When changing the season length,** the page also asks how many best days count (12 of 28 days at the start) and shows how many questions are needed (section 9.3). A longer season with the same questions means more repeats.
+
+### 12.2 The page of each weekly quiz
+
+**The owner's requirement, 27 December 2026:** for each quiz, an administrator sees
+
+1. the total number of participants;
+2. those who qualify to pick;
+3. those who actually picked, and when;
+4. the winners;
+5. the questions of that quiz with their answers.
+
+```
+ QUIZ OF 12 FEBRUARY                         Picking open until Wed 18:00
++------------------------------------------------------------------------+
+| Took part 214 > Five right 52 > May pick 40 > Picked 27 > Winners: Wed |
+|------------------------------------------------------------------------|
+| [ Qualified ]  [ Picked ]  [ Winners ]  [ Questions and answers ]      |
+|                                                                        |
+| Etoile237      Picked            Mon 09:12   No. 17                    |
+| MathsQueen     Not picked yet                                          |
+| Player 4821    Details missing                                         |
+| Kamer_Pro      Badge only: outside Cameroon                            |
+|                                                      [ Export CSV ]    |
++------------------------------------------------------------------------+
+```
+
+(Names and figures are invented.)
+
+**Proposed for the details** (told to the owner, not yet confirmed: decision 24)
+
+- **The steps** are shown as counts: took part, five right answers, may pick, picked, won.
+- **The state of each qualified person:** "Details missing", "Not picked yet", "Picked", or "Badge only" with the reason (under 15, outside Cameroon, staff).
+- **For each question:** the right answer, the explanation, and how many people chose each answer. This also shows which questions were too easy, too hard or badly worded.
+- **People are shown by nickname,** with a link to their account. Phone numbers appear only on the Prizes tab, dates of birth nowhere in these lists or in the export.
+- **Export CSV** contains what the list shows, no more.
+- Opening the page, showing answers early and exporting are recorded in `pickAudit`.
+- **"Redeemed" is not one of the steps.** Points are saved up and redeemed together or in part, so nobody can say which win was paid (section 17.5). What was redeemed and what is still owed stands on the Prizes tab, for all quizzes together.
+
+**What is visible when**
+
+| | While the quiz is open | While picking is open | After picking closes |
+| --- | --- | --- | --- |
+| Number of participants | Yes | Yes | Yes |
+| Questions, right answers, answers chosen | **No** (see below) | Yes, they are public by then | Yes |
+| Who qualifies, who picked and when | Not known yet | Yes | Yes |
+| Winning numbers, who won, prizes left | – | **No, nobody** | Yes |
+
+**May administrators see the right answers before the quiz closes? No, not by default.**
+
+- An administrator cannot win: administrators and staff get no hidden number. But they could tell a friend.
+- So the questions of a coming or open quiz are hidden from everyone except the **two people who prepare it**, here and on the Questions tab.
+- When a question is reported while the quiz is open, someone has to look. **Show answers now** opens them after a reason is typed in; the name, time and reason are recorded, and the other administrators see it on the page.
+- **What this does not prevent:** the few people with full access to Zebron's servers can always read the data. The rule for them is trust, and that they cannot win.
+
+**Few database reads**
+
+- When the quiz closes, one job marks the entries and writes all totals, also those for each question, into the week's record. After that the top of the page costs **one read**, however many people took part.
+- While the quiz or the picking is open, the number is counted by the database itself, which costs one read for up to 1,000 entries. We do not raise a counter with each answer: many people answer in the first minutes, and a single record should not be changed many times a second.
+- The lists come 50 at a time.
+
+**In step 1**, without prizes, the page has the participants, those with five out of five, and the questions with their answers. Picked and Winners are added when prizes begin.
+
+**Kept for:** totals and questions, always; winners as in section 17.5; the lists of the others, 90 days after the quiz closes (proposal).
 
 ## 13. What we reuse
 
@@ -868,6 +932,7 @@ With choice A:
 - Winners are shown in the game by nickname, never by real name (section 17.5).
 - Anyone can play the weekly quiz with an incomplete profile. Whoever qualifies gives the missing details before picking a number (section 17.4).
 - Members outside Cameroon play the weekly quiz for badges and streaks only: no pick, no prize points (section 17.4).
+- Administrators have a page for each weekly quiz: participants, who qualifies, who picked and when, winners, questions with answers (section 12.2).
 
 **Still to decide**
 
@@ -896,6 +961,7 @@ With choice A:
 | 21 | How do we decide that someone is in Cameroon? | The country of the account, and their own checked Cameroon MTN or Orange number. Not the phone's location (section 17.4) |
 | 22 | Can the badges of members outside Cameroon qualify them for the live final? | No (section 17.4) |
 | 23 | From what age may someone have a Zebron account? Under this plan, children under 15 who have one can play the weekly quiz for badges, and the draft terms of use (ZEB-PLT-POL-001) leave the age blank | Settle it before the first quiz |
+| 24 | The page of each quiz: do we agree on the details, and that right answers stay hidden until the quiz closes, except for the two people who prepare it? | Yes (section 12.2) |
 
 ## 19. Phases
 
@@ -904,9 +970,9 @@ Each phase is tested on staging in French and English on a phone, documented wit
 | Phase | What is done | Finished when |
 | --- | --- | --- |
 | **0. Prepare** | Decisions 1, 2 and 5 to 7; prices from teachers; 20 sample questions tried on paper with 5 to 10 students | The owner has the prices and the students understood the questions |
-| **1. Weekly quiz** | The post, five questions, sending once, results after closing, the Quiz part of `/rewards/me` with badges and streaks, a small Admin page with the opening time as a setting; 20 checked questions | Four quizzes held. A test proves that nobody can learn a right answer or a total before closing. The numbers are in a report |
+| **1. Weekly quiz** | The post, five questions, sending once, results after closing, the Quiz part of `/rewards/me` with badges and streaks, in Admin: the opening time as a setting, the list of quizzes and **a page for each quiz** (section 12.2: participants, five out of five, questions with answers); 20 checked questions | Four quizzes held. A test proves that nobody can learn a right answer or a total before closing. The numbers are in a report |
 | **2. Pilot of the game** | Home, practice, ranked games, points and badges, reports, Admin (questions, reports, results); 200 checked questions, 160 ranked and 40 for practice | A game cannot be cheated by reading the page or changing the clock: tests prove it. Four weeks played, and the measures of section 2 written in a report |
-| **3. First prizes** | The check of section 16.2; prize points with **Redeem** on `/rewards/me`; prizes in the weekly quiz; a season of the game with 7 subjects and 800 ranked questions; joining with a number, ranking, flags, prizes by hand; App Check | The season closed on its date, every prize was paid within 14 days and the total equals the announced budget |
+| **3. First prizes** | The check of section 16.2; prize points with **Redeem** on `/rewards/me`; who may pick, who picked and the winners on the page of each quiz; prizes in the weekly quiz; a season of the game with 7 subjects and 800 ranked questions; joining with a number, ranking, flags, prizes by hand; App Check | The season closed on its date, every prize was paid within 14 days and the total equals the announced budget |
 | **4. Cash and sponsors** | The badge rule of section 6.2; the live final, tried once with staff and no prize; sponsor pages and totals; a signed sponsorship agreement | A final was held, winners checked and paid, and the sponsor received a report without personal data |
 | **Later, if people ask** | Sets at BEPC, Probatoire, Baccalauréat and GCE level; school against school; playing a friend | Each has its own short plan |
 
@@ -937,3 +1003,4 @@ Each phase is tested on staging in French and English on a phone, documented wit
 | 0.13 | 2026-12-27 | Zebron platform team (written with Claude) | Decided by the owner: winners are shown in the game by nickname, never by real name (section 17.5; the later parts are renumbered). Recommendation: no "Paid" label. Decision 19 added |
 | 0.14 | 2026-12-27 | Zebron platform team (written with Claude) | Decided by the owner: the weekly quiz is open with an incomplete profile; the details are needed before the pick (section 17.4). Added: how many hidden numbers are made, and members outside Cameroon. Decisions 20 and 21 added |
 | 0.15 | 2026-12-27 | Zebron platform team (written with Claude) | Decided by the owner: members outside Cameroon play for badges only. Decision 21 is now how Zebron decides that someone is in Cameroon; decisions 22 and 23 added |
+| 0.16 | 2026-12-27 | Zebron platform team (written with Claude) | The owner's requirement: an Admin page for each weekly quiz (section 12.2), also in steps 1 and 3 of section 19. Decision 24 added |
