@@ -40,7 +40,7 @@ describe('icon file', () => {
   it('is the file the page loads, and stays small', () => {
     const index = readFileSync('src/index.html', 'utf8');
     expect(index).toContain(`url('/fonts/${file}')`);
-    expect(index).toContain(`href="/fonts/${file}"`);
+    expect(index).not.toMatch(/rel="preload"[^>]*zebron-icons/); // it delays the first text
     expect(index).not.toContain('family=Material+Icons');
     expect(readdirSync('public/fonts')).toEqual([file]);
     expect(statSync(join('public/fonts', file)).size).toBeLessThan(60 * 1024);
