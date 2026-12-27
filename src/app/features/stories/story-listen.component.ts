@@ -22,10 +22,11 @@ const NORMAL = 0.95;
   selector: 'app-story-listen',
   imports: [MatIconModule],
   changeDetection: ChangeDetectionStrategy.OnPush,
-  host: { class: 'sticky top-16 z-20 block' },
+  host: { class: 'sticky top-14 z-20 -mx-5 block bg-amber-50 px-5' },
   template: `
     @if (voice()) {
-      <div class="mb-4 flex items-center gap-1 rounded-full border border-slate-200 bg-white p-1 shadow-sm" role="group" [attr.aria-label]="t().listen">
+      <div class="py-2">
+      <div class="flex items-center gap-1 rounded-full border border-slate-200 bg-white p-1 shadow-sm" role="group" [attr.aria-label]="t().listen">
         <button type="button" (click)="toggle()" class="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-brand px-4 text-sm font-bold text-white hover:bg-brand-dark" data-testid="story-listen">
           <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px]">{{ state() === 'playing' ? 'pause' : state() === 'paused' ? 'play_arrow' : 'volume_up' }}</mat-icon>
           {{ state() === 'playing' ? t().pause : state() === 'paused' ? t().resume : t().listen }}
@@ -39,6 +40,7 @@ const NORMAL = 0.95;
           </button>
         }
         <button type="button" (click)="toggleSlow()" [attr.aria-pressed]="slow()" class="ml-auto min-h-11 rounded-full px-4 text-sm font-semibold" [class]="slow() ? 'bg-brand-soft text-brand' : 'text-slate-700 hover:bg-slate-100'" data-testid="story-listen-slow">{{ t().slowly }}</button>
+      </div>
       </div>
     }
   `,
