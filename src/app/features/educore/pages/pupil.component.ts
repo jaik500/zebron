@@ -6,7 +6,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 
 import { I18nService } from '../../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../../core/i18n/translate.pipe';
-import { LEFT_LABELS, LEFT_REASONS, Pupil, PupilForm, emptyPupil, fullName } from '../educore-model';
+import { LEFT_LABELS, LEFT_REASONS, Pupil, PupilForm, ReportCard, emptyPupil, fullName } from '../educore-model';
 import { EDUCORE_STYLES } from '../educore-ui';
 import { EducoreService, requestId } from '../educore.service';
 
@@ -83,6 +83,17 @@ const localDay = (): string => {
                 }
               </ul>
             </section>
+            @if (cards().length) {
+              <section class="card p-4 sm:p-5" data-testid="pupil-cards">
+                <h2 class="text-navy">{{ 'Report cards' | t }}</h2>
+                <ul class="lines mt-2 text-sm">
+                  @for (entry of cards(); track entry.id) {
+                    <li><a class="block py-2 hover:text-brand" [routerLink]="[educore.base(), 'marks', 'cards', 'print']" [queryParams]="{ card: entry.id }"><span class="font-semibold">{{ educore.name(entry.card.term) }}</span> <span class="ml-1 text-slate-600" translate="no">{{ entry.card.className }} · {{ entry.card.yearName }}</span>
+                      <span class="block text-xs text-slate-500">{{ 'Version {version}, published on {date}' | t: { version: entry.card.version, date: day(entry.card.publishedOn) } }}</span></a></li>
+                  }
+                </ul>
+              </section>
+            }
             @if (mayChange()) {
               <section class="card grid gap-3 p-4 sm:p-5" data-testid="pupil-move">
                 <h2 class="text-navy">{{ (item.status === 'left' ? 'Bring back' : 'Move to another class') | t }}</h2>
@@ -147,6 +158,8 @@ export class PupilComponent {
   protected readonly history = computed(() => [...(this.pupil()?.enrolments ?? [])].reverse());
   protected readonly backQuery = computed(() => (this.pupil()?.classId ? { class: this.pupil()?.classId } : {}));
 
+  protected readonly cards = signal<{ id: string; card: ReportCard }[]>([]);
+
   constructor() {
     effect(() => {
       const id = this.pupilId();
@@ -160,15 +173,17 @@ export class PupilComponent {
       const asked = this.route.snapshot.queryParamMap.get('class');
       this.classId = this.educore.classes().find((item) => item.id === asked)?.id ?? this.educore.classes()[0]?.id ?? '';
       this.pupil.set(null);
+      this.cards.set([]);
       this.loading.set(false);
       return;
     }
     this.loading.set(true);
     try {
-      const [pupil, details] = await Promise.all([this.educore.pupil(id), this.educore.office() ? this.educore.details(id) : null]);
+      const [pupil, details, cards] = await Promise.all([this.educore.pupil(id), this.educore.office() ? this.educore.details(id) : null, this.educore.may('results') ? this.educore.cardsOfPupil(id) : []]);
       if (id !== this.pupilId()) return;
       this.missing.set(!pupil);
       this.pupil.set(pupil);
+      this.cards.set(cards);
       if (pupil) this.form = { ...emptyPupil(), ...details, number: pupil.number, lastName: pupil.lastName, firstName: pupil.firstName };
       this.moveTo = '';
       this.leftReason = '';

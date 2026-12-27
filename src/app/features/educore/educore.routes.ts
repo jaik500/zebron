@@ -19,6 +19,8 @@ export const EDUCORE_ROUTES: Routes = [
       { path: 'classes/:classId', data, loadComponent: () => import('./pages/class.component').then((m) => m.ClassComponent) },
       { path: 'marks', data, canDeactivate, loadComponent: () => import('./marks/marks.component').then((m) => m.MarksComponent) },
       { path: 'marks/results', data, loadComponent: () => import('./marks/results.component').then((m) => m.ResultsComponent) },
+      { path: 'marks/cards', data, canDeactivate, loadComponent: () => import('./marks/cards.component').then((m) => m.CardsComponent) },
+      { path: 'marks/cards/print', data, loadComponent: () => import('./marks/cards-print.component').then((m) => m.CardsPrintComponent) },
       { path: 'fees', data, loadComponent: () => import('./fees/fees.component').then((m) => m.FeesComponent) },
       { path: 'fees/day', data, loadComponent: () => import('./fees/fees-day.component').then((m) => m.FeesDayComponent) },
       { path: 'fees/lists', data, loadComponent: () => import('./fees/fee-lists.component').then((m) => m.FeeListsComponent) },

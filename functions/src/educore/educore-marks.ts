@@ -5,8 +5,8 @@
  * Averages and ranks are worked out when they are read; closing a term keeps
  * them as they are that day, and no mark can change until it is opened again.
  */
-import {DocumentReference, FieldValue, Transaction} from "firebase-admin/firestore";
-import {ClassSubject, Data, EducoreError, STARTING_PARTS, Scale, Teaching, Term, checkMarks, checkParts, checkReason, refuseRole} from "./educore-core";
+import {DocumentReference, DocumentSnapshot, FieldValue, Transaction} from "firebase-admin/firestore";
+import {ClassSubject, Data, EducoreError, LIMITS, STARTING_PARTS, Scale, Teaching, Term, checkMarks, checkParts, checkReason, checkTexts, refuseRole} from "./educore-core";
 import {MarkPart, PupilMarks, termResults} from "./educore-results";
 import {Context, audit, gone, id, need, newId, today} from "./educore-store";
 
@@ -14,10 +14,12 @@ const now = () => FieldValue.serverTimestamp();
 const partsOf = (context: Context): MarkPart[] => (context.schoolData.markParts as MarkPart[] | undefined) ?? [...STARTING_PARTS];
 const leads = (context: Context): boolean => context.roles.includes("owner") || context.roles.includes("head");
 
-interface Place {classId: string; className: string; subjects: ClassSubject[]; yearId: string; term: Term; state: DocumentReference; results: DocumentReference; closed: boolean}
+export const notClosed = () => new EducoreError("ZEDU-MRK-006", "This term is not closed for this class.", "failed-precondition");
+
+export interface Place {classId: string; className: string; subjects: ClassSubject[]; yearId: string; yearName: string; term: Term; state: DocumentReference; closing: DocumentSnapshot; results: DocumentReference; closed: boolean}
 
 /** The class and the term asked for, and whether the term is closed there. */
-async function readPlace(context: Context, transaction: Transaction, data: Data): Promise<Place> {
+export async function readPlace(context: Context, transaction: Transaction, data: Data): Promise<Place> {
   const [classId, termId] = [id(data.classId), id(data.termId)];
   const state = context.school.collection("classTerms").doc(`${classId}_${termId}`);
   const [group, closing] = await transaction.getAll(context.school.collection("classes").doc(classId), state);
@@ -27,7 +29,7 @@ async function readPlace(context: Context, transaction: Transaction, data: Data)
   const term = ((year.get("terms") ?? []) as Term[]).find((item) => item.id === termId);
   if (!term) throw gone();
   return {
-    classId, className: String(group.get("name")), subjects: (group.get("subjects") ?? []) as ClassSubject[], yearId, term, state,
+    classId, className: String(group.get("name")), subjects: (group.get("subjects") ?? []) as ClassSubject[], yearId, yearName: String(year.get("name")), term, state, closing,
     results: context.school.collection("classResults").doc(state.id), closed: closing.get("closed") === true,
   };
 }
@@ -41,11 +43,14 @@ async function saveParts(context: Context, data: Data): Promise<Data> {
   return {ok: true};
 }
 
-/** Only the marks that changed: two teachers never undo each other's work. */
+/** Only the marks and remarks that changed: two teachers never undo each other's work. */
 async function saveMarks(context: Context, data: Data): Promise<Data> {
   need(context, "marks");
   const subjectId = id(data.subjectId);
-  const cells = checkMarks(data.marks, new Set(partsOf(context).map((part) => part.id)), Number((context.schoolData.scale as Scale).max));
+  const remarks = checkTexts(data.remarks, LIMITS.remark);
+  const written = Object.keys(remarks);
+  // A remark can be saved without a mark.
+  const cells = written.length && data.marks === undefined ? {} : checkMarks(data.marks, new Set(partsOf(context).map((part) => part.id)), Number((context.schoolData.scale as Scale).max));
   const done = await context.home.db.runTransaction(async (transaction) => {
     const place = await readPlace(context, transaction, data);
     if (!place.subjects.some((item) => item.subjectId === subjectId)) throw gone();
@@ -57,7 +62,7 @@ async function saveMarks(context: Context, data: Data): Promise<Data> {
     if (place.closed) throw new EducoreError("ZEDU-MRK-002", "This term is closed for this class. The head can open it again.", "failed-precondition");
     const ref = context.school.collection("marks").doc(`${place.classId}_${place.term.id}_${subjectId}`);
     const [before, subject, ...pupils] = await transaction.getAll(
-      ref, context.school.collection("subjects").doc(subjectId), ...Object.keys(cells).map((pupilId) => context.school.collection("pupils").doc(id(pupilId))),
+      ref, context.school.collection("subjects").doc(subjectId), ...[...new Set([...Object.keys(cells), ...written])].map((pupilId) => context.school.collection("pupils").doc(id(pupilId))),
     );
     if (pupils.some((pupil) => pupil.get("classId") !== place.classId)) throw new EducoreError("ZEDU-MRK-005", "A pupil is not in this class any more. Reload the page.", "failed-precondition");
     const saved = (before.get("marks") ?? {}) as Record<string, PupilMarks>;
@@ -65,7 +70,10 @@ async function saveMarks(context: Context, data: Data): Promise<Data> {
     const marks = Object.fromEntries(Object.entries(cells).map(([pupilId, row]) => [pupilId, Object.fromEntries(Object.entries(row).map(([part, mark]) => [part, mark ?? FieldValue.delete()]))]));
     transaction.set(ref, {
       yearId: place.yearId, classId: place.classId, termId: place.term.id, subjectId, key: `${place.classId}_${subjectId}`,
-      marks, updatedBy: context.caller.uid, updatedByName: context.caller.name, updatedAt: now(),
+      // An empty map would wipe what is saved.
+      ...(Object.keys(marks).length ? {marks} : {}),
+      ...(written.length ? {remarks: Object.fromEntries(written.map((pupilId) => [pupilId, remarks[pupilId] ?? FieldValue.delete()]))} : {}),
+      updatedBy: context.caller.uid, updatedByName: context.caller.name, updatedAt: now(),
     }, {merge: true});
     return {
       id: ref.id, className: place.className, what: `${subject.get("en")}, ${place.term.en}`,
@@ -74,7 +82,7 @@ async function saveMarks(context: Context, data: Data): Promise<Data> {
     };
   });
   // A mark changed later is worth a look; the pupils are never named here.
-  await audit(context.home, context.caller, "updated", "marks", done.id, done.className, `Marks of ${done.className}, ${done.what}: ${done.added} entered, ${done.changed} changed`, done.changed > 0);
+  await audit(context.home, context.caller, "updated", "marks", done.id, done.className, `Marks of ${done.className}, ${done.what}: ${done.added} entered, ${done.changed} changed${written.length ? `, ${written.length} remarks` : ""}`, done.changed > 0);
   return {ok: true};
 }
 
@@ -103,7 +111,7 @@ async function closeTerm(context: Context, data: Data): Promise<Data> {
     if (results.missing && data.anyway !== true) throw new EducoreError("ZEDU-MRK-003", "Marks still missing: {count}. Enter them, or say that they do not count.", "failed-precondition", {count: results.missing});
     const by = {closedOn: today(), closedBy: context.caller.uid, closedByName: context.caller.name};
     transaction.set(place.results, {...results, yearId: place.yearId, classId: place.classId, className: place.className, termId: place.term.id, term: place.term, scale, parts, ...by, at: now()});
-    transaction.set(place.state, {yearId: place.yearId, classId: place.classId, termId: place.term.id, closed: true, reopenReason: "", ...by, updatedAt: now()});
+    transaction.set(place.state, {yearId: place.yearId, classId: place.classId, termId: place.term.id, closed: true, reopenReason: "", ...by, cardsPending: true, updatedAt: now()}, {merge: true});
     return {id: place.state.id, className: place.className, term: place.term.en, missing: results.missing};
   });
   await audit(context.home, context.caller, "updated", "term", done.id, done.className, `Term closed: ${done.className}, ${done.term}${done.missing ? `, ${done.missing} missing marks not counted` : ""}`, true);
@@ -116,7 +124,7 @@ async function reopenTerm(context: Context, data: Data): Promise<Data> {
   const reason = checkReason(data.reason, "Write why the term is opened again.", "ZEDU-MRK-001");
   const done = await context.home.db.runTransaction(async (transaction) => {
     const place = await readPlace(context, transaction, data);
-    if (!place.closed) throw new EducoreError("ZEDU-MRK-006", "This term is not closed for this class.", "failed-precondition");
+    if (!place.closed) throw notClosed();
     transaction.update(place.state, {closed: false, reopenReason: reason, reopenedOn: today(), reopenedBy: context.caller.uid, reopenedByName: context.caller.name, updatedAt: now()});
     transaction.delete(place.results);
     return {id: place.state.id, className: place.className, term: place.term.en};

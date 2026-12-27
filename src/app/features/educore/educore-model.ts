@@ -36,7 +36,7 @@ export const LEFT_LABELS: Record<(typeof LEFT_REASONS)[number], string> = {
   finished: 'Finished their studies here', other_school: 'Went to another school', stopped: 'Stopped school', mistake: 'Added by mistake', other: 'Another reason',
 };
 
-export const LIMITS = { importRows: 1000, importBatch: 200, terms: 6, bands: 12, feeLines: 12, markParts: 6, amount: 10_000_000 } as const;
+export const LIMITS = { importRows: 1000, importBatch: 200, terms: 6, bands: 12, feeLines: 12, markParts: 6, amount: 10_000_000, remark: 60, comment: 200 } as const;
 
 export interface TwoNames { en: string; fr: string }
 export interface Band extends TwoNames { from: number | null; letter: string }
@@ -82,6 +82,47 @@ export const bandOf = (scale: Scale, average: number): Band | null =>
 /** The term asked for, else today's; in the holidays the one that ended last, before the year the first. */
 export const currentTerm = (terms: readonly Term[], today: string, asked?: string | null): Term | undefined =>
   terms.find((term) => term.id === asked) ?? terms.filter((term) => term.startsOn <= today).at(-1) ?? terms[0];
+
+// ------------------------------------------------------------ report cards
+
+/** A class's report cards in a term: the version published last, and whether something changed since. */
+export interface CardState { closed: boolean; pending: boolean; version: number; on: string; byName: string }
+export interface CardSubject extends TwoNames { id: string; coefficient: number; marks: (Mark | null)[]; average: number | null; rank: number; classAverage: number | null; remark: string }
+/** A report card holds all it prints; once published it never changes (functions/src/educore/educore-cards.ts). */
+export interface ReportCard {
+  key: string; version: number; replaces: { version: number; on: string } | null; yearId: string; classId: string; termId: string; pupilId: string;
+  school: { name: string; town: string; language: string }; yearName: string; className: string; term: TwoNames;
+  pupil: { number: string; name: string; birthDate: string; sex: string };
+  scale: Scale; parts: MarkPart[]; subjects: CardSubject[];
+  average: number | null; rank: number; ranked: number; classAverage: number | null; highest: number | null; lowest: number | null;
+  comment: string; closedOn: string; publishedOn: string; publishedByName: string;
+}
+export type CardLanguage = 'en' | 'fr';
+
+/** Average times coefficient, and their sums: the general average is points over coefficients. */
+export function cardPoints(subjects: readonly Pick<CardSubject, 'average' | 'coefficient'>[]): { points: (number | null)[]; total: number; coefficients: number } {
+  const hundredths = subjects.map((item) => (item.average === null ? null : Math.round(item.average * 100) * item.coefficient));
+  return {
+    points: hundredths.map((value) => (value === null ? null : Math.round(value) / 100)),
+    total: Math.round(hundredths.reduce<number>((sum, value) => sum + (value ?? 0), 0)) / 100,
+    coefficients: subjects.reduce((sum, item) => sum + (item.average === null ? 0 : item.coefficient), 0),
+  };
+}
+
+/** The printed words, in both languages: the paper is in the language of the school, whoever prints it. */
+export const CARD_WORDS = {
+  title: { en: 'Report card', fr: 'Bulletin de notes' }, year: { en: 'School year', fr: 'Année scolaire' },
+  name: { en: 'Name', fr: 'Nom et prénom' }, number: { en: 'Pupil number', fr: 'Matricule' }, className: { en: 'Class', fr: 'Classe' },
+  born: { en: 'Date of birth', fr: 'Date de naissance' }, sex: { en: 'Sex', fr: 'Sexe' }, F: { en: 'Girl', fr: 'Fille' }, M: { en: 'Boy', fr: 'Garçon' },
+  subject: { en: 'Subject', fr: 'Matière' }, average: { en: 'Average', fr: 'Moyenne' }, coefficient: { en: 'Coef.', fr: 'Coef.' }, points: { en: 'Points', fr: 'Points' },
+  rank: { en: 'Rank', fr: 'Rang' }, classAverage: { en: 'Class average', fr: 'Moy. de la classe' }, remark: { en: 'Remark', fr: 'Appréciation' }, total: { en: 'Total', fr: 'Total' },
+  general: { en: 'General average', fr: 'Moyenne générale' }, of: { en: 'of', fr: 'sur' }, highest: { en: 'Highest average', fr: 'Plus forte moyenne' }, lowest: { en: 'Lowest average', fr: 'Plus faible moyenne' },
+  comment: { en: 'Comment of the head', fr: 'Appréciation du chef d’établissement' }, absent: { en: 'Abs.', fr: 'Abs.' },
+  absentHint: { en: 'Abs.: absent with a good reason, does not count.', fr: 'Abs. : absence justifiée, ne compte pas.' }, missingHint: { en: '–: no mark, does not count.', fr: '– : pas de note, ne compte pas.' },
+  parent: { en: 'Parent or guardian', fr: 'Parent ou tuteur' }, teacher: { en: 'Class teacher', fr: 'Professeur principal' }, head: { en: 'Head: signature and stamp', fr: 'Chef d’établissement : signature et cachet' },
+  published: { en: 'Published on', fr: 'Publié le' }, version: { en: 'Version', fr: 'Version' }, replaces: { en: 'replaces version', fr: 'remplace la version' }, ofDay: { en: 'of', fr: 'du' },
+  preview: { en: 'Preview, not published', fr: 'Aperçu, non publié' },
+} as const satisfies Record<string, TwoNames>;
 
 // ------------------------------------------------------------ fees
 

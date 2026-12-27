@@ -3,7 +3,7 @@ id: ZEB-EDU-UM-001
 title: "Zebron EduCore: User manual"
 application: Zebron EduCore
 type: User manual
-version: 0.6
+version: 0.7
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -49,6 +49,8 @@ of 20. All of it can be changed.
 
 **Another school:** **Settings → School → Add another school** (owner of the
 organization, 10 at most). Choose the school at the top right.
+
+The band with the school's name, the school year and your role stays at the top while you scroll.
 
 ## 3. Settings
 
@@ -225,15 +227,38 @@ mark, and close the term again.
 **A pupil who changes class** in the middle of a term does not take their marks along:
 the head enters in the new class what should count.
 
-## 10. When something goes wrong
+## 10. Report cards
+
+Only the owner and the head see report cards.
+
+**Remarks** (teacher, before the term is closed): in **Marks**, tick **Show the remarks for
+the report cards** and write up to 60 characters for each pupil. **Save.** Without a remark, the
+card shows the word of the marking scale, for example "Good".
+
+**Make the report cards** (owner or head)
+
+1. Close the term for the class (chapter 9).
+2. **Marks → Report cards**: write a comment beside each pupil if you wish, and **Save**.
+3. **Preview**: read a few cards. "Preview, not published" is on the paper; do not hand it out.
+4. **Publish**. The page says the version, the day and who published.
+5. **Print the class**: choose French or English, then **Print**. One A4 page for each pupil. **Save as PDF** in the print window keeps a file.
+
+**Correct a mark after publishing.** A published report card never changes. Open the term
+again, correct, close, then **Publish** once more: the whole class gets version 2, and its foot
+says which version it replaces. Print it and hand it out again. The comments are kept.
+
+**One pupil:** the pupil's page lists every report card, also earlier versions, under
+**Report cards**. Press one to print it alone.
+
+## 11. When something goes wrong
 
 Every message ends with an error ID, for example (ZEDU-PUP-002). Do what the
 message says. If it does not help, write to support with the ID, the page and
 the time. Do not send names or pictures of pupils.
 
-## 11. Not there yet
+## 12. Not there yet
 
-The money of the whole school on one page, reminders to parents, report cards, the average of the year, attendance, a page for parents, moving a whole class,
+The money of the whole school on one page, reminders to parents, absences and conduct on report cards, the average of the year, attendance, a page for parents, moving a whole class,
 working without a connection, and exporting or deleting the school's data
 yourself.
 
@@ -247,3 +272,4 @@ yourself.
 | 0.4 | 2026-12-26 | Zebron platform team (written with Claude) | Chapter 8: pictures from staging |
 | 0.5 | 2026-12-26 | Zebron platform team (written with Claude) | Chapter 9: marks, averages, ranks and closing a term (staging only) |
 | 0.6 | 2026-12-26 | Zebron platform team (written with Claude) | Chapter 9: pictures from staging |
+| 0.7 | 2026-12-27 | Zebron platform team (written with Claude) | Chapter 10: report cards; the school's name stays at the top (staging only) |

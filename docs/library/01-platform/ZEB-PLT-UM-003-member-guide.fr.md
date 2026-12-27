@@ -898,3 +898,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.86 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : jeux éducatifs pour les enfants, avec leur recherche (recherche en staging seulement). Approbation du propriétaire nécessaire |
 | 1.87 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : la recherche des histoires est sur zebron.org ; son image. Approbation du propriétaire nécessaire |
 | 1.88 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : la recherche des jeux éducatifs est sur zebron.org. Approbation du propriétaire nécessaire |
+| 1.88 | 2026-12-27 | Zebron owner | Approuvé 1.85 à 1.88 ("Approve 1.85 to 1.88") |

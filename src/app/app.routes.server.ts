@@ -2,6 +2,15 @@ import { RenderMode, ServerRoute } from '@angular/ssr';
 
 export const serverRoutes: ServerRoute[] = [
   // =====================================================
+  // HOME PAGE
+  //
+  // Ready to read from the server, so a slow phone shows it at
+  // once. src/server.ts sends visitors in Cameroon the empty
+  // shell instead: the browser takes them to /cm.
+  // =====================================================
+  { path: '', renderMode: RenderMode.Server, headers: { 'Cache-Control': 'private, no-cache' } },
+
+  // =====================================================
   // PUBLIC RESOURCE DETAIL
   //
   // Resource detail pages can continue to use SSR.

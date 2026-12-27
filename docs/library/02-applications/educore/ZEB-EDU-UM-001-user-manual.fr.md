@@ -3,7 +3,7 @@ id: ZEB-EDU-UM-001
 title: "Zebron EduCore : Manuel d’utilisation"
 application: Zebron EduCore
 type: User manual
-version: 0.6
+version: 0.7
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -50,6 +50,8 @@ des notes sur 20. Tout peut être modifié.
 
 **Une autre école :** **Paramètres → École → Ajouter une autre école**
 (propriétaire de l’organisation, 10 au maximum). Choisissez l’école en haut à droite.
+
+La bande avec le nom de l’école, l’année scolaire et votre rôle reste en haut quand vous faites défiler la page.
 
 ## 3. Paramètres
 
@@ -237,15 +239,39 @@ trimestre**, corrigez la note, puis clôturez de nouveau.
 **Un élève qui change de classe** au milieu d’un trimestre n’emporte pas ses notes : le
 chef d’établissement saisit dans la nouvelle classe ce qui doit compter.
 
-## 10. En cas de problème
+## 10. Bulletins
+
+Seuls le propriétaire et le chef d’établissement voient les bulletins.
+
+**Appréciations** (enseignant, avant la clôture du trimestre) : dans **Notes**, cochez
+**Afficher les appréciations pour les bulletins** et écrivez jusqu’à 60 caractères par élève.
+**Enregistrer.** Sans appréciation, le bulletin montre le mot du barème, par exemple « Bien ».
+
+**Faire les bulletins** (propriétaire ou chef d’établissement)
+
+1. Clôturez le trimestre pour la classe (chapitre 9).
+2. **Notes → Bulletins** : écrivez, si vous le voulez, une appréciation à côté de chaque élève, puis **Enregistrer**.
+3. **Aperçu** : lisez quelques bulletins. Le papier porte « Aperçu, non publié » ; ne le distribuez pas.
+4. **Publier**. La page indique la version, le jour et qui a publié.
+5. **Imprimer la classe** : choisissez français ou anglais, puis **Imprimer**. Une page A4 par élève. **Enregistrer au format PDF**, dans la fenêtre d’impression, garde un fichier.
+
+**Corriger une note après la publication.** Un bulletin publié ne change jamais. Rouvrez le
+trimestre, corrigez, clôturez, puis appuyez encore sur **Publier** : toute la classe reçoit la
+version 2, et le bas du bulletin dit quelle version elle remplace. Imprimez-la et distribuez-la
+de nouveau. Les appréciations sont gardées.
+
+**Un seul élève :** la page de l’élève montre tous ses bulletins, aussi les versions
+précédentes, sous **Bulletins**. Appuyez sur l’un d’eux pour l’imprimer seul.
+
+## 11. En cas de problème
 
 Chaque message se termine par un code d’erreur, par exemple (ZEDU-PUP-002).
 Faites ce que dit le message. Si cela n’aide pas, écrivez à l’assistance avec le
 code, la page et l’heure. N’envoyez ni noms ni images d’élèves.
 
-## 11. Pas encore disponible
+## 12. Pas encore disponible
 
-L’argent de toute l’école sur une page, les rappels aux parents, les bulletins, la moyenne de l’année, les présences, une page pour les parents,
+L’argent de toute l’école sur une page, les rappels aux parents, les absences et la conduite sur les bulletins, la moyenne de l’année, les présences, une page pour les parents,
 le déplacement d’une classe entière, le travail sans connexion, et l’export ou
 la suppression des données de l’école par vous-même.
 
@@ -259,3 +285,4 @@ la suppression des données de l’école par vous-même.
 | 0.4 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 8 : images de staging |
 | 0.5 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 9 : notes, moyennes, rangs et clôture d’un trimestre (staging seulement) |
 | 0.6 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 9 : images de staging ; le bouton Rétablir porte son vrai nom |
+| 0.7 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 10 : les bulletins ; le nom de l’école reste en haut (staging seulement) |

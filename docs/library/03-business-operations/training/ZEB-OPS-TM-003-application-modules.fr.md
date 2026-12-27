@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.41
+version: 1.42
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -1519,10 +1519,34 @@ Que répondez-vous ?
 compte pas. (b) 4. (c) L’assistance ne change jamais une note. L’enseignant la corrige ; si le
 trimestre est clôturé, le chef d’établissement le rouvre d’abord.
 
+**Quatrième partie : les bulletins** (30 minutes)
+
+**Démonstration**
+
+1. Comme enseignant : **Notes**, cochez **Afficher les appréciations pour les bulletins**, écrivez-en une, **Enregistrer**.
+2. Comme chef d’établissement : clôturez le trimestre, puis **Notes → Bulletins**. Écrivez une appréciation, **Enregistrer**, **Aperçu**.
+3. **Publier**, puis **Imprimer la classe**, en français et en anglais. Une page par élève.
+4. Rouvrez le trimestre, corrigez une note, clôturez, **Publier**. Montrez la version 2, puis la version 1 sur la page de l’élève.
+
+**Exercice (staging)**
+
+1. Publiez les bulletins d’une classe avec trois élèves inventés, et gardez-les en PDF.
+2. Essayez de publier une deuxième fois. Que voyez-vous, et pourquoi ?
+3. Corrigez une note. Quels bulletins changent ?
+
+**Contrôle :** (a) Un parent tient un bulletin avec une autre moyenne que celle de l’école. Où
+regardez-vous ? (b) Qui voit les bulletins ? (c) Zebron les envoie-t-il aux parents ?
+
+**Réponses :** exercice 2 : le bouton a disparu, parce que rien n’a changé. Exercice 3 : toute la
+classe reçoit la version 2, car les rangs et la moyenne de la classe peuvent changer. (a) La
+version en bas du bulletin ; la plus récente compte. (b) Le propriétaire et le chef
+d’établissement. (c) Non, l’école remet le papier.
+
 **En savoir plus :** [le manuel](../../02-applications/educore/ZEB-EDU-UM-001-user-manual.fr.md),
 [catalogue des erreurs](../../02-applications/educore/ZEB-EDU-ERR-001-error-catalogue.md).
-Articles (staging, en anglais) : « EduCore: marks, averages, ranks and closing a term », « Training: a
-term of marks, from the settings to the final results (whole process) », « EduCore: fees, payments and receipts », « Training: fees from
+Articles (staging, en anglais) : « EduCore: report cards, comments, publishing and printing », « Training: report
+cards in EduCore, from the closed term to the paper (owner, head) », « EduCore: marks, averages, ranks and closing a term »,
+« Training: a term of marks, from the settings to the printed report cards (whole process) », « EduCore: fees, payments and receipts », « Training: fees from
 the fee list to the cash box (whole process) », « EduCore: open a school and set it up », « EduCore: roles,
 and who sees what », « EduCore: add, import, move and find pupils », « Training: a new
 school, from the switch to the class lists (whole process) ».
@@ -1580,3 +1604,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.39 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 2 : Zebron Kids étape par étape, avec sa recherche (recherche en staging seulement). Approbation du propriétaire nécessaire |
 | 1.40 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 2 : recherche dans les Histoires Zebron sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.41 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 2 : recherche de Zebron Kids sur zebron.org. Approbation du propriétaire nécessaire |
+| 1.42 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, quatrième partie : les bulletins dans EduCore (staging seulement). Approbation du propriétaire nécessaire |

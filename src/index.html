@@ -137,6 +137,27 @@
   <!-- The page's own styles load later: without this the dark page starts white. -->
   <style>html.zb-dark, html.zb-dark body { background: #0f171c; color-scheme: dark; }</style>
 
+  <!-- The home page (/) comes ready to read from the server, in English, for a
+       signed-out visitor outside Cameroon. Someone who will see something else
+       (/cm, French, their own buttons) waits for the app, so the wrong page never
+       flashes. App (app.ts) removes the class after the first page; the timer is
+       for an app that never starts. Test: tests/unit/home-first-view.test.ts. -->
+  <script id="zb-home-wait">
+    (function () {
+      try {
+        if (location.pathname !== '/') return;
+        var saved = localStorage.getItem('zebron.country');
+        var country = /^(US|CM)$/.test(saved) ? saved : localStorage.getItem('zebron.ipCountry') || (Intl.DateTimeFormat().resolvedOptions().timeZone === 'Africa/Douala' ? 'CM' : 'US');
+        var language = localStorage.getItem('zebron.language') || navigator.language || '';
+        if (country !== 'CM' && !/^fr/i.test(language) && localStorage.getItem('zebron.signedIn') !== '1') return;
+        var root = document.documentElement;
+        root.classList.add('zb-home-wait');
+        setTimeout(function () { root.classList.remove('zb-home-wait'); }, 20000);
+      } catch (e) {}
+    })();
+  </script>
+  <style>html.zb-home-wait app-root { visibility: hidden; }</style>
+
   <meta
     name="viewport"
     content="width=device-width, initial-scale=1"
