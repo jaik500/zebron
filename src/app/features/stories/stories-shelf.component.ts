@@ -27,8 +27,8 @@ import { storiesText } from './stories.i18n';
               #openSearch
               type="button"
               (click)="startSearch()"
-              class="ml-auto inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/25 text-white hover:bg-always-white/10 sm:hidden"
-              [class.hidden]="searching()"
+              class="ml-auto h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/25 text-white hover:bg-always-white/10 sm:hidden"
+              [class]="searching() ? 'hidden' : 'inline-flex'"
               [attr.aria-label]="t().search"
               aria-expanded="false"
               data-testid="stories-search-open"
