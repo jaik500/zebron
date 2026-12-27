@@ -1,5 +1,3 @@
-import { isProductionEnvironment } from '../../core/environment/environments';
-
 /**
  * Zebron Stories: original stories for children, read on the phone or
  * printed. No account, nothing sent, like Zebron Kids. The text is in
@@ -34,11 +32,10 @@ export const BOOKLETS: Record<StoryLanguage, string> = {
 };
 
 /**
- * Staging only until the owner releases the stories: their pages do not
- * exist on zebron.org and nothing there links to them. To release, return
- * true: the pages, links, booklets and sitemap (src/server.ts) all ask here.
+ * Whether the stories are open on this site. The pages, links, booklets and
+ * sitemap (src/server.ts) all ask here: return false to take them off.
  */
-export const storiesOpen = (): boolean => !isProductionEnvironment();
+export const storiesOpen = (): boolean => true;
 
 /** The story with this address (English or French), if any. */
 export function storyBySlug(slug: string | null | undefined): Story | undefined {

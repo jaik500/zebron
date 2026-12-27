@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.33
+version: 1.34
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -108,7 +108,7 @@ responsable.
 2. La page d’une ressource : **Vérifiée par Zebron** avec sa date, **Avant de vous
    déplacer**, **Signaler un problème**.
 3. Le Calculateur d'impôts et de salaire, Zebron Kids, le blog, les avis de la page
-   d’accueil. Histoires Zebron (staging seulement) : ouvrez /cm/histoires, lisez
+   d’accueil. Histoires Zebron : ouvrez /cm/histoires, lisez
    une histoire, changez la langue, puis ouvrez le livret avec **Ouvrir le livret
    (PDF)**. Montrez la ligne qui dit qui a écrit les histoires.
 
@@ -1564,3 +1564,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.31 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, troisième partie : les notes dans EduCore (staging seulement). Approbation du propriétaire nécessaire |
 | 1.32 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Module 2 : Histoires Zebron (staging seulement). Approbation du propriétaire nécessaire |
 | 1.33 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Notes dans EduCore : images de staging. Approbation du propriétaire nécessaire |
+| 1.34 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Module 2 : Histoires Zebron sur zebron.org. Approbation du propriétaire nécessaire |
