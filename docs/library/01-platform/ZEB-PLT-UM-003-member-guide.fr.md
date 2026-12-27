@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.80
+version: 1.81
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -865,3 +865,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.78 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : les histoires pour les enfants sont sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.79 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §4 : la recherche trouve chaque histoire pour les enfants par son titre. Approbation du propriétaire nécessaire |
 | 1.80 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : écouter une histoire. Approbation du propriétaire nécessaire |
+| 1.81 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : nouvelle image des histoires, avec leur en-tête plus petit. Approbation du propriétaire nécessaire |

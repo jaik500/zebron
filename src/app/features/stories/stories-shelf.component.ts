@@ -18,9 +18,9 @@ import { storiesText } from './stories.i18n';
   template: `
     <div class="mt-16 min-h-[70vh] bg-amber-50" [attr.lang]="language()">
       <header class="bg-navy text-white">
-        <div class="zb-page py-6 sm:py-8">
+        <div class="zb-page py-2.5 sm:py-3">
           <div class="flex items-center justify-between gap-3">
-            <h1 class="text-2xl font-black leading-tight sm:text-4xl">{{ t().title }}</h1>
+            <h1 class="text-xl font-black leading-tight sm:text-2xl">{{ t().title }}</h1>
             <button
               type="button"
               (click)="switchLanguage()"
@@ -32,19 +32,11 @@ import { storiesText } from './stories.i18n';
               {{ t().otherLanguage }}
             </button>
           </div>
-          <p class="mt-3 max-w-2xl text-base leading-relaxed text-white/85 sm:text-lg">{{ t().intro }}</p>
-          <ul class="mt-4 flex flex-wrap gap-2" role="list">
-            @for (promise of t().promises; track promise) {
-              <li class="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-sm font-bold text-navy">
-                <mat-icon aria-hidden="true" class="!h-4 !w-4 !text-[16px] text-brand">check_circle</mat-icon>
-                {{ promise }}
-              </li>
-            }
-          </ul>
+          <p class="mt-1 text-sm leading-snug text-white/85">{{ t().kidsText }} <strong class="text-white">{{ t().promises }}</strong></p>
         </div>
       </header>
 
-      <div class="zb-page py-6 sm:py-8">
+      <div class="zb-page py-4 sm:py-6">
         <ul class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3" role="list">
           @for (story of stories(); track story.key) {
             <li class="flex">

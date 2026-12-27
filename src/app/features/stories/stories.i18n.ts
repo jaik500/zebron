@@ -3,8 +3,7 @@ import { StoryKey, StoryLanguage } from './stories';
 
 const EN = {
   title: 'Zebron Stories',
-  intro: 'Three new stories from Cameroon, for readers of about 7 to 12. Free, in English and French.',
-  promises: ['No account', 'No ads'],
+  promises: 'Free, no account, no ads.',
   minutes: 'About {n} minutes',
   read: 'Read',
   teasers: {
@@ -38,8 +37,7 @@ export type StoriesText = typeof EN;
 
 const FR: StoriesText = {
   title: 'Histoires Zebron',
-  intro: 'Trois histoires nouvelles du Cameroun, pour les lecteurs de 7 à 12 ans environ. Gratuites, en français et en anglais.',
-  promises: ['Sans compte', 'Sans publicité'],
+  promises: 'Gratuit, sans compte, sans publicité.',
   minutes: 'Environ {n} minutes',
   read: 'Lire',
   teasers: {
