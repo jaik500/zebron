@@ -393,6 +393,10 @@ FCFA. No account is needed, there are no ads and nothing is sent.
 - Tap a game to play: 10 questions, no timer. The stars won stay on this device;
   **Clear my stars**, at the bottom, removes them.
 
+![The games on a phone: the magnifier and the language button at the top, then the first game](/images/guide/kids/games.en.png)
+
+![The word mango typed in the search: one game is left](/images/guide/kids/search.en.png)
+
 ### Stories for children
 
 Six new stories from Cameroon for children of about 7 to 12, at **/stories**

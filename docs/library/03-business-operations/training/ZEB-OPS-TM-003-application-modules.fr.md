@@ -116,6 +116,8 @@ responsable.
    touchez **Écouter** (il faut une voix dans cette langue sur l’appareil),
    changez la langue, puis ouvrez le livret avec **Livret 1 (PDF)**. Montrez la ligne qui dit qui a écrit les histoires.
 
+   ![Le mot mangue tapé dans la recherche : il reste un jeu](/images/guide/kids/search.fr.png)
+
    ![Une histoire lue à voix haute : la barre Écouter et la phrase marquée en vert](/images/guide/stories/listen.fr.png)
 
    ![La fin d’une histoire : les questions, qui l’a écrite, et l’histoire suivante](/images/guide/stories/end-of-story.fr.png)

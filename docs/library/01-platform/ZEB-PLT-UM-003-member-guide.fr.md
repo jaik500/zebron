@@ -441,6 +441,10 @@ a pas de publicité et rien n’est envoyé.
 - Touchez un jeu pour jouer : 10 questions, sans chronomètre. Les étoiles gagnées
   restent sur cet appareil ; **Effacer mes étoiles**, en bas, les enlève.
 
+![Les jeux sur un téléphone : la loupe et le bouton de langue en haut, puis le premier jeu](/images/guide/kids/games.fr.png)
+
+![Le mot mangue tapé dans la recherche : il reste un jeu](/images/guide/kids/search.fr.png)
+
 ### Histoires pour les enfants
 
 Six histoires nouvelles du Cameroun pour les enfants de 7 à 12 ans environ, sur

@@ -108,6 +108,8 @@ notifications and your WhatsApp number".
    language, then open the booklet with **Booklet 1 (PDF)**. Show the line
    that says who wrote the stories.
 
+   ![The word mango typed in the search: one game is left](/images/guide/kids/search.en.png)
+
    ![A story being read aloud: the Listen bar and the sentence marked in green](/images/guide/stories/listen.en.png)
 
    ![The end of a story: the questions, who wrote it, and the next story](/images/guide/stories/end-of-story.en.png)
