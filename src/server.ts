@@ -8,7 +8,6 @@ import {
 import compression from 'compression';
 import express from 'express';
 
-import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 
@@ -19,6 +18,7 @@ import { QuerySnapshot, Timestamp, getFirestore } from 'firebase-admin/firestore
 import { buildAppManifest, installableApp, isSafeOrganizationId } from './app/shared/app-install/installable-apps';
 import { ZEBRON_ENVIRONMENT } from './app/core/environment/environments';
 import { CountryCode, IP_COUNTRY_META, ZebronRequestContext } from './app/core/country/country';
+import { cameroonHome } from './server/cameroon-home';
 import { countryOfIp } from './server/ip-country';
 import { plainValue } from './server/plain-value';
 import { PAGE_SIZE, detachedText, readInPages } from './server/firestore-pages';
@@ -1319,6 +1319,10 @@ function requestIpCountry(req: express.Request): CountryCode | null {
   }
 }
 
+function addIpCountry(html: string, country: CountryCode): string {
+  return html.replace('</head>', `<meta name="${IP_COUNTRY_META}" content="${country}"></head>`);
+}
+
 /**
  * Add <meta name="zebron-ip-country"> to a page, for the browser
  * (CountryService); pages the browser builds (index.csr.html) need it too.
@@ -1327,36 +1331,18 @@ function requestIpCountry(req: express.Request): CountryCode | null {
 async function withIpCountry(response: Response, country: CountryCode | null): Promise<Response> {
   if (!country || !response.body || !(response.headers.get('content-type') ?? '').includes('text/html')) return response;
   const html = await response.text();
-  const meta = `<meta name="${IP_COUNTRY_META}" content="${country}">`;
   const headers = new Headers(response.headers);
   headers.delete('content-length');
   if (!headers.has('cache-control')) headers.set('Cache-Control', 'private, no-cache');
-  return new Response(html.includes('</head>') ? html.replace('</head>', `${meta}</head>`) : html, {
+  return new Response(addIpCountry(html, country), {
     status: response.status,
     statusText: response.statusText,
     headers,
   });
 }
 
-/**
- * The home page for a visitor in Cameroon: the empty shell the browser fills
- * in, as before the home page was rendered here. The browser sends them to
- * /cm, or keeps the global page if they chose it (cameroonFrontDoorGuard), so
- * they never see the global page first. Everyone else gets the rendered page.
- */
-let homeShell: Promise<string> | null = null;
-app.get('/', async (req, res, next) => {
-  const country = requestIpCountry(req);
-  if (country !== 'CM') return next();
-  try {
-    homeShell ??= readFile(join(browserDistFolder, 'index.csr.html'), 'utf8');
-    const shell = new Response(await homeShell, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
-    await writeResponseToNodeResponse(await withIpCountry(shell, country), res);
-  } catch (error) {
-    homeShell = null;
-    next(error);
-  }
-});
+/** The home page for a visitor in Cameroon (src/server/cameroon-home.ts). */
+app.get('/', cameroonHome(join(browserDistFolder, 'index.csr.html'), requestIpCountry, addIpCountry));
 
 /**
  * Handle all other requests by rendering the Angular application.
