@@ -1492,6 +1492,10 @@ closed, the head opens it again first.
 3. **Publish**, then **Print the class**, in French and in English. One page for each pupil.
 4. Open the term again, correct a mark, close, **Publish**. Show version 2, then version 1 on the pupil's page.
 
+![The page Report cards for 6e A: the version already published, the buttons Preview, Publish and Print the class, then a comment beside each pupil](/images/guide/educore/cards-comments.en.png)
+
+![A report card on paper: marks, averages, coefficients, points and ranks of each subject, then the general average](/images/guide/educore/cards-paper.en.png)
+
 **Exercise (staging)**
 
 1. Publish the report cards of a class with three invented pupils, and keep them as PDF.

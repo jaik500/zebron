@@ -17,8 +17,8 @@ language: en
 
 # Zebron EduCore: User manual
 
-> **Staging only, with invented pupils.** EduCore is not on zebron.org and is
-> not offered to any school. This manual becomes Public when the owner releases it.
+> **Not offered to any school yet.** EduCore runs on staging and, on zebron.org, as a preview for
+> Zebron's platform administrators only, with invented pupils. This manual becomes Public when the owner releases it.
 
 ## 1. Who this manual is for
 
@@ -27,7 +27,7 @@ People who run a school in Zebron EduCore. French: `ZEB-EDU-UM-001-user-manual.f
 | Role | What you can do | Read |
 | --- | --- | --- |
 | **School owner** | Everything, and give every role | All |
-| **Head** | Settings, classes, pupils; give the roles registrar and teacher; marks, averages and closing a term; see the fees | All |
+| **Head** | Settings, classes, pupils; give the roles registrar and teacher; marks, averages, closing a term and report cards; see the fees | All |
 | **Registrar** | Add, import, move and change pupils | Chapters 5 and 6 |
 | **Bursar** | Set the fees, record payments, give receipts; see the pupils and their parents' contacts | Chapters 5 and 8 |
 | **Teacher** | See the pupils of your own classes; enter the marks of your subjects | Chapters 5 and 9 |
@@ -243,6 +243,10 @@ card shows the word of the marking scale, for example "Good".
 4. **Publish**. The page says the version, the day and who published.
 5. **Print the class**: choose French or English, then **Print**. One A4 page for each pupil. **Save as PDF** in the print window keeps a file.
 
+![The page Report cards for 6e A: the version already published, the buttons Preview, Publish and Print the class, then a comment beside each pupil](/images/guide/educore/cards-comments.en.png)
+
+![A report card on paper: marks, averages, coefficients, points and ranks of each subject, then the general average](/images/guide/educore/cards-paper.en.png)
+
 **Correct a mark after publishing.** A published report card never changes. Open the term
 again, correct, close, then **Publish** once more: the whole class gets version 2, and its foot
 says which version it replaces. Print it and hand it out again. The comments are kept.
@@ -272,4 +276,4 @@ yourself.
 | 0.4 | 2026-12-26 | Zebron platform team (written with Claude) | Chapter 8: pictures from staging |
 | 0.5 | 2026-12-26 | Zebron platform team (written with Claude) | Chapter 9: marks, averages, ranks and closing a term (staging only) |
 | 0.6 | 2026-12-26 | Zebron platform team (written with Claude) | Chapter 9: pictures from staging |
-| 0.7 | 2026-12-27 | Zebron platform team (written with Claude) | Chapter 10: report cards; the school's name stays at the top (staging only) |
+| 0.7 | 2026-12-27 | Zebron platform team (written with Claude) | Chapter 10: report cards; the school's name stays at the top; pictures from staging |

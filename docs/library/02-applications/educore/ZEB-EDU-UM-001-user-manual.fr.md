@@ -17,8 +17,8 @@ language: fr
 
 # Zebron EduCore : Manuel d’utilisation
 
-> **Staging seulement, avec des élèves inventés.** EduCore n’est pas sur
-> zebron.org et n’est proposé à aucune école. Ce manuel deviendra public quand
+> **Pas encore proposé aux écoles.** EduCore tourne sur staging et, sur zebron.org, comme un aperçu
+> réservé aux administrateurs de Zebron, avec des élèves inventés. Ce manuel deviendra public quand
 > le propriétaire le décidera.
 
 ## 1. À qui s’adresse ce manuel
@@ -28,7 +28,7 @@ Aux personnes qui gèrent une école dans Zebron EduCore. Anglais : `ZEB-EDU-UM-
 | Rôle | Ce que vous pouvez faire | À lire |
 | --- | --- | --- |
 | **Propriétaire de l’école** | Tout, et donner tous les rôles | Tout |
-| **Chef d’établissement** | Paramètres, classes, élèves ; donner les rôles secrétaire et enseignant ; notes, moyennes et clôture d’un trimestre ; voir les frais | Tout |
+| **Chef d’établissement** | Paramètres, classes, élèves ; donner les rôles secrétaire et enseignant ; notes, moyennes, clôture d’un trimestre et bulletins ; voir les frais | Tout |
 | **Secrétaire** | Ajouter, importer, changer de classe et modifier les élèves | Chapitres 5 et 6 |
 | **Intendant** | Fixer les frais, enregistrer les paiements, donner les reçus ; voir les élèves et les contacts de leurs parents | Chapitres 5 et 8 |
 | **Enseignant** | Voir les élèves de vos propres classes ; saisir les notes de vos matières | Chapitres 5 et 9 |
@@ -255,6 +255,10 @@ Seuls le propriétaire et le chef d’établissement voient les bulletins.
 4. **Publier**. La page indique la version, le jour et qui a publié.
 5. **Imprimer la classe** : choisissez français ou anglais, puis **Imprimer**. Une page A4 par élève. **Enregistrer au format PDF**, dans la fenêtre d’impression, garde un fichier.
 
+![La page Bulletins pour la 6e A : la version déjà publiée, les boutons Aperçu, Publier et Imprimer la classe, puis une appréciation pour chaque élève](/images/guide/educore/cards-comments.fr.png)
+
+![Un bulletin sur papier : notes, moyennes, coefficients, points et rangs de chaque matière, puis la moyenne générale](/images/guide/educore/cards-paper.fr.png)
+
 **Corriger une note après la publication.** Un bulletin publié ne change jamais. Rouvrez le
 trimestre, corrigez, clôturez, puis appuyez encore sur **Publier** : toute la classe reçoit la
 version 2, et le bas du bulletin dit quelle version elle remplace. Imprimez-la et distribuez-la
@@ -285,4 +289,4 @@ la suppression des données de l’école par vous-même.
 | 0.4 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 8 : images de staging |
 | 0.5 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 9 : notes, moyennes, rangs et clôture d’un trimestre (staging seulement) |
 | 0.6 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 9 : images de staging ; le bouton Rétablir porte son vrai nom |
-| 0.7 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 10 : les bulletins ; le nom de l’école reste en haut (staging seulement) |
+| 0.7 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 10 : les bulletins ; le nom de l’école reste en haut ; images de staging |
