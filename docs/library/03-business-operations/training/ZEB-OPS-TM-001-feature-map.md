@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Zebron staff training: Feature map"
 application: Business operations
 type: Training workbook
-version: 1.25
+version: 1.28
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -45,7 +45,7 @@ map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026
 | Resources and bootcamps | Directory of services, with each country's emergency numbers | Everyone | /resources, /bootcamps, /cm/ressources | ✔ | 2 | UM-003 §11 |
 | Tax & Pay Calculator | Estimates pay and tax | Everyone | /tax-calculator | ✔ | 2 | All apps page |
 | Zebron Kids | Learning games, no account | Children | /kids, /cm/jeux | ✔ | 2 | Article "Zebron Kids" |
-| Zebron Stories | Three stories to read or print, no account | Children, parents, teachers | /stories, /cm/histoires | ✔ | 2 | Article "Zebron Stories" |
+| Zebron Stories | Six stories to read, listen to or print, no account | Children, parents, teachers | /stories, /cm/histoires | ✔ | 2 | Article "Zebron Stories" |
 | Blog | News and guides, with comments | Everyone | /blog | ✔ | 2 | UM-003 §10 |
 | Home page reviews | People rate Zebron, staff approve | Signed-in people | Home page | ✔ | 2 | UM-002 §10 |
 | Donations | One-time gifts by card | Everyone | /donate | ✔ | 2 | Article "Outside services Zebron depends on" |
@@ -191,3 +191,6 @@ For organizations:
 | 1.23 | 2026-12-26 | Zebron platform team (written with Claude) | EduCore: marks, on staging only. Owner approval needed |
 | 1.24 | 2026-12-26 | Zebron platform team (written with Claude) | Zebron Stories, on staging only. Owner approval needed |
 | 1.25 | 2026-12-26 | Zebron platform team (written with Claude) | Zebron Stories released. Owner approval needed |
+| 1.26 | 2026-12-26 | Zebron platform team (written with Claude) | Zebron Stories: listen. Owner approval needed |
+| 1.27 | 2026-12-26 | Zebron platform team (written with Claude) | Zebron Stories: six stories, the last three on staging only. Owner approval needed |
+| 1.28 | 2026-12-26 | Zebron platform team (written with Claude) | Zebron Stories: all six released. Owner approval needed |

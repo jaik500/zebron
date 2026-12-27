@@ -3,11 +3,11 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.78
+version: 1.85
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-26
+approved_on: 2026-12-27
 created: 2026-12-05
 last_reviewed: 2026-12-26
 next_review: 2027-06-06
@@ -88,7 +88,8 @@ administrator manual). The French version of this guide is
 ![All apps on a phone: the search for prices finds the Zebron prices card](/images/guide/pricing/all-apps.en.png)
 
 - **Search**: type in the home page box ("What do you need help with?") and
-  press Enter. It finds tools and pages, resources, bootcamps, courses, blog
+  press Enter. It finds tools and pages, stories for
+  children (by title, in English or French), resources, bootcamps, courses, blog
   posts (the whole text) and help articles. Every word must match; small words
   such as *help* or *near* are ignored, and accents don't matter. Use the chips
   to show one kind only. Jobs have their own search (**Search jobs for …**).
@@ -381,22 +382,31 @@ each, 100 documents, 500 MB in all).
 
 ### Stories for children
 
-Three new stories from Cameroon for children of about 7 to 12, at **/stories**
+Six new stories from Cameroon for children of about 7 to 12, at **/stories**
 (or **/cm/histoires**, French first). No account is needed.
 
+- **Search the stories**, at the top, finds a story by title, place, name or any
+  word in it. On a phone, tap the magnifier first.
 - Tap a story to read it. **Lire en français** / **Read in English** changes the
   language.
+- **Listen** reads the story aloud with your phone's voice and marks the
+  sentence. **Pause**, go back one sentence, or choose **Slowly**. The button
+  is missing when your device has no voice in that language.
 - Each story ends with questions to talk about. **Next story** opens the next
   one.
-- **Get the booklet (PDF)** opens the three stories to print, or to save and
-  read without a connection.
+- **Booklet 1 (PDF)** and **Booklet 2 (PDF)** hold three stories each, to
+  print, or to save and read without a connection.
 
 ![The shelf of stories on a phone: the language button and the first story](/images/guide/stories/shelf.en.png)
 
+![A story with its drawing, and the Listen bar under it](/images/guide/stories/drawing.en.png)
+
+![A story being read aloud: the Listen bar and the sentence marked in green](/images/guide/stories/listen.en.png)
+
 ![The end of a story: the questions, who wrote it, and the next story](/images/guide/stories/end-of-story.en.png)
 
-They are new stories, not traditional tales, written with the help of
-artificial intelligence.
+They are new stories, not traditional tales. The stories and the drawings were
+made with the help of artificial intelligence.
 
 ## 9. The community (RondConnect)
 
@@ -776,3 +786,11 @@ ticket at `/support`.
 | 1.76 | 2026-12-26 | Zebron owner | Approved 1.76 ("Approve both") |
 | 1.77 | 2026-12-26 | Zebron platform team (written with Claude) | §8: stories for children, on staging only. Owner approval needed |
 | 1.78 | 2026-12-26 | Zebron platform team (written with Claude) | §8: stories for children released on zebron.org. Owner approval needed |
+| 1.79 | 2026-12-26 | Zebron platform team (written with Claude) | §4: the search finds each story for children by its title. Owner approval needed |
+| 1.80 | 2026-12-26 | Zebron platform team (written with Claude) | §8: listen to a story. Owner approval needed |
+| 1.81 | 2026-12-26 | Zebron platform team (written with Claude) | §8: three more stories, with drawings, and a second booklet (staging only). Owner approval needed |
+| 1.82 | 2026-12-26 | Zebron platform team (written with Claude) | §8: new picture of the shelf of stories, with its smaller header. Owner approval needed |
+| 1.83 | 2026-12-26 | Zebron platform team (written with Claude) | §8: pictures of a story with its drawing and of the end of a story. Owner approval needed |
+| 1.84 | 2026-12-26 | Zebron platform team (written with Claude) | §8: the three more stories and the second booklet released. Owner approval needed |
+| 1.84 | 2026-12-27 | Zebron owner | Approved 1.77 to 1.84 ("approve"; asked for 1.83, whose text is the same as 1.84) |
+| 1.85 | 2026-12-27 | Zebron platform team (written with Claude) | §8: search box on the shelf of stories (staging only). Owner approval needed |

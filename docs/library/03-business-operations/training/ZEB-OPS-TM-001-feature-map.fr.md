@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Formation des employés Zebron : Carte des fonctionnalités"
 application: Business operations
 type: Training workbook
-version: 1.25
+version: 1.28
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -47,7 +47,7 @@ le [registre](../../REGISTER.md). Cette carte correspond à la version
 | Ressources et bootcamps | Annuaire de services, avec les numéros d’urgence de chaque pays | Tout le monde | /resources, /bootcamps, /cm/ressources | ✔ | 2 | UM-003 §11 |
 | Calculateur d'impôts et de salaire | Estime le salaire et l’impôt | Tout le monde | /tax-calculator | ✔ | 2 | Page Toutes les applications |
 | Zebron Kids | Jeux éducatifs, sans compte | Enfants | /kids, /cm/jeux | ✔ | 2 | Article « Zebron Kids » |
-| Histoires Zebron | Trois histoires à lire ou à imprimer, sans compte | Enfants, parents, enseignants | /stories, /cm/histoires | ✔ | 2 | Article « Zebron Stories » |
+| Histoires Zebron | Six histoires à lire, à écouter ou à imprimer, sans compte | Enfants, parents, enseignants | /stories, /cm/histoires | ✔ | 2 | Article « Zebron Stories » |
 | Blog | Actualités et guides, avec commentaires | Tout le monde | /blog | ✔ | 2 | UM-003 §10 |
 | Avis de la page d’accueil | Les gens notent Zebron, l’équipe approuve | Personnes connectées | Page d’accueil | ✔ | 2 | UM-002 §10 |
 | Dons | Dons ponctuels par carte | Tout le monde | /donate | ✔ | 2 | Article « Outside services Zebron depends on » |
@@ -194,3 +194,6 @@ les organisations :
 | 1.23 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : notes, en staging seulement. Approbation du propriétaire nécessaire |
 | 1.24 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Histoires Zebron, en staging seulement. Approbation du propriétaire nécessaire |
 | 1.25 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Histoires Zebron sur zebron.org. Approbation du propriétaire nécessaire |
+| 1.26 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Histoires Zebron : écouter. Approbation du propriétaire nécessaire |
+| 1.27 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Histoires Zebron : six histoires, les trois dernières en staging seulement. Approbation du propriétaire nécessaire |
+| 1.28 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Histoires Zebron : les six sur zebron.org. Approbation du propriétaire nécessaire |

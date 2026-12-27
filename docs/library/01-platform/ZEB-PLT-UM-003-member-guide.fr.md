@@ -3,11 +3,11 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.78
+version: 1.85
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
-approved_on: 2026-12-26
+approved_on: 2026-12-27
 created: 2026-12-05
 last_reviewed: 2026-12-26
 next_review: 2027-06-06
@@ -96,7 +96,8 @@ guide est `ZEB-PLT-UM-003-member-guide.md`.
 ![Les applications sur un téléphone : la recherche « tarifs » trouve la carte Tarifs Zebron](/images/guide/pricing/all-apps.fr.png)
 
 - **Rechercher** : tapez dans la case de l’accueil et appuyez sur Entrée. La
-  recherche trouve les outils et pages, ressources, bootcamps, cours, articles
+  recherche trouve les outils et pages, histoires pour les enfants (par leur
+  titre, en français ou en anglais), ressources, bootcamps, cours, articles
   de blog (tout le texte) et articles d’aide. Chaque mot doit correspondre ;
   les petits mots sont ignorés et les accents ne comptent pas (**pele** trouve
   **Pelé**). Les pastilles n’affichent qu’un type de résultat. Les emplois ont
@@ -428,23 +429,32 @@ fichiers PDF, EPUB, Word (.docx), texte et Markdown, visibles par vous seul
 
 ### Histoires pour les enfants
 
-Trois histoires nouvelles du Cameroun pour les enfants de 7 à 12 ans environ, sur
+Six histoires nouvelles du Cameroun pour les enfants de 7 à 12 ans environ, sur
 **/cm/histoires** (ou **/stories**, dans la langue du site). Aucun compte n’est
 nécessaire.
 
+- **Chercher une histoire**, en haut, trouve une histoire par son titre, son lieu,
+  un nom ou un mot du texte. Sur un téléphone, touchez d’abord la loupe.
 - Touchez une histoire pour la lire. **Read in English** / **Lire en français**
   change la langue.
+- **Écouter** lit l’histoire à voix haute avec la voix du téléphone et marque
+  la phrase lue. **Pause**, retour d’une phrase, ou **Lentement**. Le bouton
+  manque quand l’appareil n’a pas de voix dans cette langue.
 - Chaque histoire se termine par des questions pour en parler. **Histoire
   suivante** ouvre la prochaine.
-- **Ouvrir le livret (PDF)** ouvre les trois histoires, à imprimer ou à garder
-  pour les lire sans connexion.
+- **Livret 1 (PDF)** et **Livret 2 (PDF)** contiennent trois histoires chacun,
+  à imprimer ou à garder pour les lire sans connexion.
 
 ![Les histoires sur un téléphone : le bouton de langue et la première histoire](/images/guide/stories/shelf.fr.png)
 
+![Une histoire avec son dessin, et la barre Écouter en dessous](/images/guide/stories/drawing.fr.png)
+
+![Une histoire lue à voix haute : la barre Écouter et la phrase marquée en vert](/images/guide/stories/listen.fr.png)
+
 ![La fin d’une histoire : les questions, qui l’a écrite, et l’histoire suivante](/images/guide/stories/end-of-story.fr.png)
 
-Ce sont des histoires nouvelles, pas des contes traditionnels, écrites avec
-l’aide de l’intelligence artificielle.
+Ce sont des histoires nouvelles, pas des contes traditionnels. Les histoires et
+les dessins ont été faits avec l’aide de l’intelligence artificielle.
 
 ## 9. La communauté (RondConnect)
 
@@ -857,3 +867,11 @@ sinon ouvrez une demande sur `/support`.
 | 1.76 | 2026-12-26 | Zebron owner | Approuvé 1.76 ("Approve both") |
 | 1.77 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : les histoires pour les enfants, en staging seulement. Approbation du propriétaire nécessaire |
 | 1.78 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : les histoires pour les enfants sont sur zebron.org. Approbation du propriétaire nécessaire |
+| 1.79 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §4 : la recherche trouve chaque histoire pour les enfants par son titre. Approbation du propriétaire nécessaire |
+| 1.80 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : écouter une histoire. Approbation du propriétaire nécessaire |
+| 1.81 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : trois autres histoires, avec des dessins, et un deuxième livret (staging seulement). Approbation du propriétaire nécessaire |
+| 1.82 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : nouvelle image des histoires, avec leur en-tête plus petit. Approbation du propriétaire nécessaire |
+| 1.83 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : images d’une histoire avec son dessin et de la fin d’une histoire. Approbation du propriétaire nécessaire |
+| 1.84 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : les trois autres histoires et le deuxième livret sur zebron.org. Approbation du propriétaire nécessaire |
+| 1.84 | 2026-12-27 | Zebron owner | Approuvé 1.77 à 1.84 ("approve" ; demandé pour la 1.83, dont le texte est le même que la 1.84) |
+| 1.85 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : recherche dans les histoires (staging seulement). Approbation du propriétaire nécessaire |

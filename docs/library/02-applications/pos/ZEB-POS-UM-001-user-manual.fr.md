@@ -3,7 +3,7 @@ id: ZEB-POS-UM-001
 title: "Zebron POS : Manuel du caissier et du gérant"
 application: Zebron POS
 type: User manual
-version: 1.13
+version: 1.14
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -594,3 +594,5 @@ Le produit n'a pas encore de nom français. Un gérant l'ajoute sur le produit.
 | 1.12 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §13 : le journal montre le jour et les heures du magasin, où que soit le gérant. Accord du propriétaire nécessaire |
 | 1.13 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §12 à 14 : le mobile money et la clôture suivent le jour et les heures du magasin ; l’en-tête vert sur Produits, Trouver un article, Mobile money et Clôturer la journée ; nouvelles images. Accord du propriétaire nécessaire |
 | 1.13 | 2026-12-26 | Zebron owner | Approuvé 1.12 à 1.13 ("Approve both") |
+| 1.14 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Paramètres : nouvelles images avec les en-têtes colorés de Magasin et Cette caisse. Approbation du propriétaire nécessaire |
+| 1.14 | 2026-12-26 | Zebron owner | Approuvé 1.14 ("Approve it") |

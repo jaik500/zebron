@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.34
+version: 1.38
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -99,9 +99,13 @@ notifications and your WhatsApp number".
 2. A resource page: **Verified by Zebron** with its date, **Before you go**,
    **Report a problem**.
 3. The Tax & Pay Calculator, Zebron Kids, the blog, reviews on the home page.
-   Zebron Stories: open /stories, read one story, change the
-   language, then open the booklet with **Get the booklet (PDF)**. Show the line
+   Zebron Stories: open /stories, find a story with **Search the stories**
+   (**S**; on a phone, the magnifier), read it, tap **Listen** (it needs a
+   voice in that language on the device), change the
+   language, then open the booklet with **Booklet 1 (PDF)**. Show the line
    that says who wrote the stories.
+
+   ![A story being read aloud: the Listen bar and the sentence marked in green](/images/guide/stories/listen.en.png)
 
    ![The end of a story: the questions, who wrote it, and the next story](/images/guide/stories/end-of-story.en.png)
 
@@ -1466,3 +1470,7 @@ switch to the class lists (whole process)".
 | 1.32 | 2026-12-26 | Zebron platform team (written with Claude) | Module 2: Zebron Stories (staging only). Owner approval needed |
 | 1.33 | 2026-12-26 | Zebron platform team (written with Claude) | EduCore marks: pictures from staging. Owner approval needed |
 | 1.34 | 2026-12-26 | Zebron platform team (written with Claude) | Module 2: Zebron Stories released. Owner approval needed |
+| 1.35 | 2026-12-26 | Zebron platform team (written with Claude) | Module 2: listen to a story. Owner approval needed |
+| 1.36 | 2026-12-26 | Zebron platform team (written with Claude) | Module 2: the second booklet of Zebron Stories (staging only). Owner approval needed |
+| 1.37 | 2026-12-26 | Zebron platform team (written with Claude) | Module 2: the second booklet of Zebron Stories released. Owner approval needed |
+| 1.38 | 2026-12-27 | Zebron platform team (written with Claude) | Module 2: search box of Zebron Stories (staging only). Owner approval needed |

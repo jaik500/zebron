@@ -3,13 +3,15 @@
  * printed. No account, nothing sent, like Zebron Kids. The text is in
  * stories-content.ts (generated); this file is the shelf.
  */
-export type StoryKey = 'parrot' | 'thunder' | 'window-seat';
+export type StoryKey = 'parrot' | 'thunder' | 'window-seat' | 'calabash' | 'stream' | 'weaver';
 export type StoryLanguage = 'en' | 'fr';
 /** Where the pages are shown: /stories (site language) or /cm/histoires (French first). */
 export type StoriesArea = 'stories' | 'cm';
 
 export interface Story {
   key: StoryKey;
+  /** As in the booklets (a test compares them); here so that the site search need not load the text. */
+  titles: Record<StoryLanguage, string>;
   /** Address under /stories. */
   slugEn: string;
   /** Address under /cm/histoires. */
@@ -17,19 +19,24 @@ export interface Story {
   emoji: string;
   /** About how long it takes a child to read, in minutes. */
   minutes: number;
+  /** The booklet that holds it: its number in BOOKLETS, from 1. */
+  booklet: number;
 }
 
 export const STORIES: readonly Story[] = [
-  { key: 'parrot', slugEn: 'the-parrot-who-told-everyone', slugFr: 'le-perroquet-qui-disait-tout', emoji: '🦜', minutes: 6 },
-  { key: 'thunder', slugEn: 'how-far-is-the-thunder', slugFr: 'a-quelle-distance-est-le-tonnerre', emoji: '⛈️', minutes: 7 },
-  { key: 'window-seat', slugEn: 'the-seat-by-the-window', slugFr: 'la-place-pres-de-la-fenetre', emoji: '🚂', minutes: 8 },
+  { key: 'parrot', titles: { en: 'The Parrot Who Told Everyone', fr: 'Le perroquet qui disait tout' }, slugEn: 'the-parrot-who-told-everyone', slugFr: 'le-perroquet-qui-disait-tout', emoji: '🦜', minutes: 6, booklet: 1 },
+  { key: 'thunder', titles: { en: 'How Far Is the Thunder?', fr: 'À quelle distance est le tonnerre\u00a0?' }, slugEn: 'how-far-is-the-thunder', slugFr: 'a-quelle-distance-est-le-tonnerre', emoji: '⛈️', minutes: 7, booklet: 1 },
+  { key: 'window-seat', titles: { en: 'The Seat by the Window', fr: 'La place près de la fenêtre' }, slugEn: 'the-seat-by-the-window', slugFr: 'la-place-pres-de-la-fenetre', emoji: '🚂', minutes: 8, booklet: 1 },
+  { key: 'calabash', titles: { en: 'The Calabash That Asked How Many', fr: 'La calebasse qui demandait combien' }, slugEn: 'the-calabash-that-asked-how-many', slugFr: 'la-calebasse-qui-demandait-combien', emoji: '🐟', minutes: 7, booklet: 2 },
+  { key: 'stream', titles: { en: 'Ewane and the Missing Stream', fr: 'Ewane et le ruisseau disparu' }, slugEn: 'ewane-and-the-missing-stream', slugFr: 'ewane-et-le-ruisseau-disparu', emoji: '⛰️', minutes: 8, booklet: 2 },
+  { key: 'weaver', titles: { en: 'The Weaver with Eight Hands', fr: 'Le tisserand aux huit mains' }, slugEn: 'the-weaver-with-eight-hands', slugFr: 'le-tisserand-aux-huit-mains', emoji: '🕷️', minutes: 8, booklet: 2 },
 ];
 
-/** The booklets with the three stories, to print or keep. */
-export const BOOKLETS: Record<StoryLanguage, string> = {
-  en: '/stories/zebron-stories-1.en.pdf',
-  fr: '/stories/zebron-stories-1.fr.pdf',
-};
+/** The booklets, three stories each, to print or keep. */
+export const BOOKLETS: readonly Record<StoryLanguage, string>[] = [
+  { en: '/stories/zebron-stories-1.en.pdf', fr: '/stories/zebron-stories-1.fr.pdf' },
+  { en: '/stories/zebron-stories-2.en.pdf', fr: '/stories/zebron-stories-2.fr.pdf' },
+];
 
 /**
  * Whether the stories are open on this site. The pages, links, booklets and

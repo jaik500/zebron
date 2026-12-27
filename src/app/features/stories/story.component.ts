@@ -9,6 +9,7 @@ import { kidsLanguage } from '../kids/kids-games';
 import { STORIES, StoriesArea, nextStory, shelfPath, storyBySlug, storyPath } from './stories';
 import { STORIES_CONTENT } from './stories-content';
 import { storiesText } from './stories.i18n';
+import { StoryListenComponent } from './story-listen.component';
 
 /**
  * One story, to read. The text comes from our own booklets
@@ -18,7 +19,7 @@ import { storiesText } from './stories.i18n';
  */
 @Component({
   selector: 'app-story',
-  imports: [RouterLink, MatIconModule],
+  imports: [RouterLink, MatIconModule, StoryListenComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   encapsulation: ViewEncapsulation.None,
   styles: `
@@ -32,6 +33,7 @@ import { storiesText } from './stories.i18n';
     .zb-story li { margin-bottom: 0.5rem; }
     .zb-story table { width: 100%; border-collapse: collapse; }
     .zb-story th, .zb-story td { width: 50%; padding: 0.375rem 0; border-bottom: 1px solid rgb(100 116 139 / 0.35); text-align: left; }
+    ::highlight(zb-story-aloud) { background-color: rgb(0 121 121 / 0.28); }
   `,
   template: `
     <div class="mt-16 min-h-[70vh] bg-amber-50" [attr.lang]="language()">
@@ -64,7 +66,11 @@ import { storiesText } from './stories.i18n';
       </header>
 
       <article class="mx-auto max-w-2xl px-5 py-6 text-slate-900 sm:py-8">
-        <div class="zb-story" [innerHTML]="content().body" data-testid="story-text"></div>
+        @if (content().picture; as picture) {
+          <img [src]="picture.src" [alt]="picture.alt" width="800" height="480" class="mb-4 block h-auto w-full rounded-3xl" data-testid="story-picture" />
+        }
+        <app-story-listen [root]="text" [storyKey]="story().key" [language]="language()" />
+        <div #text class="zb-story" [innerHTML]="content().body" data-testid="story-text"></div>
         <section class="zb-story mt-6 rounded-3xl border border-slate-200 bg-white p-5 sm:p-6" [innerHTML]="content().talk" data-testid="story-talk"></section>
         <p class="mt-5 text-sm leading-relaxed text-slate-600">{{ t().about }}</p>
         <a
