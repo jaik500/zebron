@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.83
+version: 1.84
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -789,3 +789,4 @@ ticket at `/support`.
 | 1.81 | 2026-12-26 | Zebron platform team (written with Claude) | §8: three more stories, with drawings, and a second booklet (staging only). Owner approval needed |
 | 1.82 | 2026-12-26 | Zebron platform team (written with Claude) | §8: new picture of the shelf of stories, with its smaller header. Owner approval needed |
 | 1.83 | 2026-12-26 | Zebron platform team (written with Claude) | §8: pictures of a story with its drawing and of the end of a story. Owner approval needed |
+| 1.84 | 2026-12-26 | Zebron platform team (written with Claude) | §8: the three more stories and the second booklet released. Owner approval needed |

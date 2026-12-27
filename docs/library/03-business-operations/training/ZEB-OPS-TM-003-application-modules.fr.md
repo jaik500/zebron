@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.36
+version: 1.37
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -1569,3 +1569,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.34 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Module 2 : Histoires Zebron sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.35 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Module 2 : écouter une histoire. Approbation du propriétaire nécessaire |
 | 1.36 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Module 2 : le deuxième livret des Histoires Zebron (staging seulement). Approbation du propriétaire nécessaire |
+| 1.37 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Module 2 : le deuxième livret des Histoires Zebron sur zebron.org. Approbation du propriétaire nécessaire |

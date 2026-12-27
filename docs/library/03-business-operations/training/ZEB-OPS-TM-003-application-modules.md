@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.36
+version: 1.37
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -1471,3 +1471,4 @@ switch to the class lists (whole process)".
 | 1.34 | 2026-12-26 | Zebron platform team (written with Claude) | Module 2: Zebron Stories released. Owner approval needed |
 | 1.35 | 2026-12-26 | Zebron platform team (written with Claude) | Module 2: listen to a story. Owner approval needed |
 | 1.36 | 2026-12-26 | Zebron platform team (written with Claude) | Module 2: the second booklet of Zebron Stories (staging only). Owner approval needed |
+| 1.37 | 2026-12-26 | Zebron platform team (written with Claude) | Module 2: the second booklet of Zebron Stories released. Owner approval needed |
