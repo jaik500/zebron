@@ -518,6 +518,8 @@ closes, marks and finishes each quiz by itself, within about 10 minutes.
    the **Reports** tab the same day: a wrong question can be **withdrawn**
    only until the check is over.
 
+![The page of one quiz: how many took part, the tabs and the winners](/images/guide/quiz/admin-quiz.en.png)
+
 - Until the quiz closes, only the people who prepare it (two at most) see the
   answers. **Show answers now** needs a reason, which is kept. Whoever has
   seen the answers cannot take part.
