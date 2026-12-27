@@ -445,6 +445,8 @@ nécessaire.
 
 ![Les histoires sur un téléphone : le bouton de langue et la première histoire](/images/guide/stories/shelf.fr.png)
 
+![Une histoire avec son dessin, et la barre Écouter en dessous](/images/guide/stories/drawing.fr.png)
+
 ![Une histoire lue à voix haute : la barre Écouter et la phrase marquée en vert](/images/guide/stories/listen.fr.png)
 
 ![La fin d’une histoire : les questions, qui l’a écrite, et l’histoire suivante](/images/guide/stories/end-of-story.fr.png)

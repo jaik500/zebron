@@ -397,6 +397,8 @@ Six new stories from Cameroon for children of about 7 to 12, at **/stories**
 
 ![The shelf of stories on a phone: the language button and the first story](/images/guide/stories/shelf.en.png)
 
+![A story with its drawing, and the Listen bar under it](/images/guide/stories/drawing.en.png)
+
 ![A story being read aloud: the Listen bar and the sentence marked in green](/images/guide/stories/listen.en.png)
 
 ![The end of a story: the questions, who wrote it, and the next story](/images/guide/stories/end-of-story.en.png)
