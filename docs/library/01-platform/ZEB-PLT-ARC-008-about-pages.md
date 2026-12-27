@@ -3,7 +3,7 @@ id: ZEB-PLT-ARC-008
 title: "About pages for schools and organizations (plan)"
 application: Platform
 type: Architecture
-version: 0.1
+version: 0.2
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -17,7 +17,7 @@ language: en
 
 # About pages for schools and organizations (plan)
 
-**Status:** plan for the owner's decision. Nothing in it is built. The seven decisions are in section 10.
+**Status:** the owner accepted the seven decisions in section 10 on 27 December 2026. Nothing is built. Building starts after the report cards of EduCore (step 4).
 
 ## 1. The goal
 
@@ -154,9 +154,9 @@ A head in EduCore is not always an administrator of the organization, so the own
 
 When an organization leaves Zebron, its page, versions and photos are deleted with its other data, and are part of its export.
 
-## 10. Decisions for the owner
+## 10. Decisions (accepted by the owner, 27 December 2026)
 
-| # | Question | Recommended | Why |
+| # | Question | Decision | Why |
 | --- | --- | --- | --- |
 | 1 | For schools only, or for every organization? | Every organization, with a template for schools | The same work serves shops and clinics |
 | 2 | An organization can have several schools in EduCore. One page, or one for each? | One page now; one for each school when a customer needs it | Simple first. The data leaves room for it |
@@ -204,3 +204,4 @@ Each phase is tested on staging, documented with pictures in English and French,
 | Version | Date | Author | Change |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-27 | Zebron platform team (written with Claude) | First version, for the owner's decision |
+| 0.2 | 2026-12-27 | Zebron platform team (written with Claude) | The owner accepted the seven decisions |
