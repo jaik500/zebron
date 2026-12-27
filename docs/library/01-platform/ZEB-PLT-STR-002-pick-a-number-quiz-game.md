@@ -3,7 +3,7 @@ id: ZEB-PLT-STR-002
 title: "Pick a Number / Choisis ton numéro: educational quiz game (plan)"
 application: Platform
 type: Strategy or roadmap
-version: 0.3
+version: 0.4
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -153,7 +153,7 @@ Three **ranked** games a day; unlimited **practice**.
 | [ Practice       ] |  | [5] [6] [7] [✗]    |  | blood?             |  | The heart pumps    |
 |                    |  | [9] [10]           |  | [A] The liver      |  | blood through the  |
 | My points     3,120|  |                    |  | [B] The heart      |  | body.              |
-| My badges        4 |  | Question 3 of 5    |  | [C] The lungs      |  |                    |
+| Badges           4 |  | Question 3 of 5    |  | [C] The lungs      |  |                    |
 | Ranking   Rules    |  | Pick a number      |  | [D] The kidneys    |  | Report   [ Next ]  |
 +--------------------+  +--------------------+  | [Remove 2] [Swap]  |  +--------------------+
                                                 +--------------------+
@@ -199,15 +199,36 @@ Speed never decides, because it would reward the faster network.
 | One connection drops | The question is lost. The call is not recorded |
 | Zebron fails, or a quarter of the finalists drop at the same moment | The final stops and is held again with the reserve questions |
 
-### 6.1 Where badges are kept
+### 6.1 One page for badges, points and redeeming
 
-**Recommended, not decided yet** (decision 12).
+**The owner's decision, 27 December 2026:** "lets use one page to track both and redeem the points". There is no separate badges page. The page is the member's rewards page, **My points** (`/rewards/me`).
 
-- **My badges**, a page of the quiz and the game together: badges earned with their date, the present streak and the best one, and what the next badge asks for.
-- The rewards page has a **link** to it, so people find it there too. The badges are not shown among the reward points: they are worth no points and no money (section 13).
-- On the RondConnect profile **only if the member switches it on**. Off at the start, above all for those under 18.
+| Part of the page | What it shows | Who sees it |
+| --- | --- | --- |
+| **Quiz** | Badges with their date, the present streak and the best one, quiz points, what the next badge asks for | Every signed-in member, in any country, whether or not the rewards campaign is on |
+| **Reward points** | As today: points, tier, what earned them, the invitation link | Members who joined the campaign |
+| **Redeem** | What can be redeemed, what was asked for and what was paid | Members who joined the campaign |
 
-## 7. Prizes, budget and payment
+- **The two totals stay separate**, each with its own name, and are never added together.
+- **Badges never expire**, so the Quiz part must work when the campaign is off or over, and for members outside Cameroon. Someone who has played nothing sees one line and a link to the quiz.
+- The quiz and the game link to this page. The RondConnect profile shows badges **only if the member switches it on** (recommended; off at the start).
+
+**What has to be built, because it does not exist today**
+
+1. The page now shows only "You have not joined Zebron rewards yet." to anyone who has not joined. The Quiz part must appear before that check.
+2. **There is no redeeming today.** After the campaign, Zebron pays each member once, by hand, for the highest tier reached. A **Redeem** button needs a request, a check that the same points are not used twice, the budget limit, and an approval in Admin → Rewards. Payment stays by hand.
+
+**Still open: can quiz points be redeemed, or only reward points?** (decision 13) Until the owner answers, only reward points.
+
+| | Only reward points (recommended) | Quiz points too |
+| --- | --- | --- |
+| For the member | Badges, the ranking and prizes reward the quiz | One simple idea: play, earn, redeem |
+| Cost | Known in advance: fixed prizes | Grows with the number of players, unless limited |
+| Cheating | Cash is decided in the live final | Every game at home is worth money, and a second phone cannot be prevented there |
+
+**Why the same scale cannot be used:** one perfect game is 650 points, and Bronze is 300 points for 1,000 FCFA. One season gives up to 7,800 points, and Gold is 2,500 points for 7,500 FCFA: 100 such players would cost 750,000 FCFA. **If the answer is yes,** quiz points need their own, much lower value, a limit per person and per season, and a fixed budget. The check of section 16.2 would come before it.
+
+## 7. Prizes## 7. Prizes, budget and payment
 
 **Example season**
 
@@ -228,7 +249,7 @@ With 2% for transfer fees (the assumption of the rewards proposal), about 136,70
 - The prizes are written in the rules before the season opens and never grow with the number of players.
 - The money is set aside, or received from the sponsor, **before** the season is announced.
 - A prize that nobody can receive goes to the next season.
-- Nothing is owed for points alone, and points are never sold, given away or exchanged. The rules say this in the first lines.
+- Nothing is owed for quiz points alone, and they are never sold or given away. Whether they can be redeemed is open (decision 13); this plan is calculated without it. The rules say this in the first lines.
 
 **Payment:** by hand, as in the rewards program. Zebron exports the list, one person prepares it, a second approves it, and each payment is recorded with its reference. Paid within 14 days after the final. Zebron never asks a player for a fee, a password or a Mobile Money code; the rules page warns about people who do.
 
@@ -385,14 +406,15 @@ Checking teachers get access to the questions of their own subject only, and nev
 | Existing part | Use |
 | --- | --- |
 | Rewards: `functions/src/rewards-policy.ts` | **Reuse** `cameroonMobile`, `ageOn`, the Douala day functions and the join checks. **Same method** for one account per number and payments by hand |
-| Rewards: points | **Keep separate**, see below |
+| Rewards: the page `/rewards/me` | **Reuse**, one page for both (section 6.1) |
+| Rewards: points | **Keep the two totals separate**, see below |
 | Test Center: `quizQuestions` | **Not for ranked questions**, see below. Reuse the shape of the record and the import page |
 | `functions/src/exam-engine.ts` | **Reuse** `shuffle`, `isAnswerCorrect` and `toExamQuestion`, which sends a question without its answer. Its two extra minutes for late answers do not fit a 30-second question |
 | Notifications, sharing, French and English texts, admin page style | Reuse |
 | Virtual Classroom | The video call of the final; to be tried with 20 people on phones first |
 | Management dashboard | Anonymous visit counts |
 
-**Why game points are not reward points.** The rewards program pays fixed amounts at fixed levels: Bronze is 300 points for 1,000 FCFA. One perfect quiz game would reach it. The two budgets and rules are also different. Playing the game therefore earns nothing in the rewards program.
+**Why game points are not reward points.** The rewards program pays fixed amounts at fixed levels: Bronze is 300 points for 1,000 FCFA. One perfect quiz game would reach it. The two budgets and rules are also different. Playing the game therefore adds nothing to the reward points, although both are shown on one page.
 
 **Are rewards open today?** The documents say no: they were released with the campaign off (ZEB-PLT-RN-056), the member guide says "not open at the moment", and the start date and legal check are still open. I did not look at the live setting. If both are to run, they should not start in the same month.
 
@@ -407,7 +429,7 @@ Checking teachers get access to the questions of their own subject only, and nev
 | `pickSettings/current` | On or off, limits, levels, and the durations of section 12.1 with their history. Written only by `pickAdminAction`, which checks the lowest and highest values |
 | `pickQuestions/{id}` | Section 9.1. The use `final` is excluded from every query except the final's |
 | `pickIndex/{seasonId}` | Question ids by level and subject, in one record (about 800 ids), kept in each function's memory for 5 minutes |
-| `pickPlayers/{uid}` | Nickname, date of birth, language, best game per day, season points, badges with their dates, streaks, whether badges show on the profile, games started today, ids seen with the day |
+| `pickPlayers/{uid}` | Nickname, date of birth, language, best game per day, season points, badges with their dates, streaks, quiz points, whether badges show on the profile, games started today, ids seen with the day |
 | `pickGames/{gameId}` | Player, season, the times in force when it started, level, lives, points, helps, the four boards (ids), the open question with its opening time, order of the choices and right answer, and past answers with times |
 | `pickSeasons/{seasonId}` | Dates, the durations copied when it opened, prizes, sponsor, rules version, budget state; the first 100 and the points spread, written by the nightly job |
 | `pickNumbers/{+237…}` | One account per number, as `rewardPayoutNumbers` |
@@ -474,7 +496,7 @@ Not included: opening the web pages, practice, storage (small: about 2 GB of gam
 | Not enough good questions in time | The season does not open below the minimum. Fewer subjects rather than weaker questions |
 | People play only for money | Pilot without prizes first; the stop rule of section 2 |
 | Cheating discourages honest students | Live final, published rules, a right to answer |
-| It looks like gambling to parents and schools | Free, no draw, no buying, no exchange of points; the word "win" is used with care; no coins or slot-machine look |
+| It looks like gambling to parents and schools | Free, no buying of points, no paying to play; the word "win" is used with care; no coins or slot-machine look |
 | Students play instead of studying | Three ranked games a day, about 10 minutes each (estimate); no late-night messages |
 | Data costs exclude poorer students | Few pictures, small replies, the 12 best days, practice offline |
 | Fake pages collect money in our name | Prizes announced only on zebron.org; "Zebron never asks for money or codes" on every prize page |
@@ -536,7 +558,7 @@ Read in `src/app/shared/polls/`, `functions/src/polls.ts` and the `polls` part o
 | `pickWeekly/{weekId}` | The five question ids, opening and closing times, state, totals, prizes, draw record |
 | `pickWeekly/{weekId}/entries/{uid}` | Answers, time, score after closing, entry number. Creating it a second time is refused, which gives "one try" |
 
-One function, `weeklyQuizAction` (`state`, `submit`), and one job at closing time that marks the entries. The post itself is an ordinary post with a link card. Badges and streaks are kept in `pickPlayers`, together with those of the game. Running cost for 1,000 people a week: a few cents a month (estimate, with the prices of section 15).
+One function, `weeklyQuizAction` (`state`, `submit`), and one job at closing time that marks the entries. The post itself is an ordinary post with a link card. Badges and streaks are kept in `pickPlayers`, together with those of the game. The page `/rewards/me` asks for them through one call (`state`), not from the database. Running cost for 1,000 people a week: a few cents a month (estimate, with the prices of section 15).
 
 **Questions:** 5 a week, so 20 for the four weeks and about 260 a year. They come from the same store as the game (section 9) and are used only once here; afterwards they become practice questions.
 
@@ -590,7 +612,7 @@ Winners are shown by nickname, with the winning entry numbers. **What this does 
 
 ## 18. Decisions for the owner
 
-**Already decided (27 December 2026):** no lawyer at this stage; durations are settings that an administrator can change (section 12.1).
+**Already decided (27 December 2026):** no lawyer at this stage; durations are settings that an administrator can change (section 12.1); one page, `/rewards/me`, for badges, both kinds of points and redeeming (section 6.1).
 
 | No. | Question | Recommendation |
 | --- | --- | --- |
@@ -605,8 +627,9 @@ Winners are shown by nickname, with the winning entry numbers. **What this does 
 | 9 | Who pays for the first season of the game? | A small Zebron budget: 40,000 FCFA in airtime plus the teachers' work. Sponsors after we have results |
 | 10 | How do games add up to a season? | The best game of the day, on the 12 best days |
 | 11 | Same questions for everyone in the live final? | Yes |
-| 12 | Where do people see their badges? | A page **My badges** of the quiz, with a link from the rewards page; on the RondConnect profile only if the member chooses |
-| 13 | Who changes the durations? | Zebron's platform administrators. Managers only if organizations later run quizzes in their own community |
+| 12 | Do badges show on the RondConnect profile? | Only if the member switches it on |
+| 13 | Can quiz points be redeemed, or only reward points? | Only reward points. If quiz points too: a much lower value, a limit per person and a fixed budget (section 6.1) |
+| 14 | Who changes the durations? | Zebron's platform administrators. Managers only if organizations later run quizzes in their own community |
 
 ## 19. Phases
 
@@ -615,9 +638,9 @@ Each phase is tested on staging in French and English on a phone, documented wit
 | Phase | What is done | Finished when |
 | --- | --- | --- |
 | **0. Prepare** | Decisions 1, 2 and 5 to 7; prices from teachers; 20 sample questions tried on paper with 5 to 10 students | The owner has the prices and the students understood the questions |
-| **1. Weekly quiz** | The post, five questions, sending once, results after closing, **My badges** with streaks, a small Admin page with the opening time as a setting; 20 checked questions | Four quizzes held. A test proves that nobody can learn a right answer or a total before closing. The numbers are in a report |
+| **1. Weekly quiz** | The post, five questions, sending once, results after closing, the Quiz part of `/rewards/me` with badges and streaks, a small Admin page with the opening time as a setting; 20 checked questions | Four quizzes held. A test proves that nobody can learn a right answer or a total before closing. The numbers are in a report |
 | **2. Pilot of the game** | Home, practice, ranked games, points and badges, reports, Admin (questions, reports, results); 200 checked questions, 160 ranked and 40 for practice | A game cannot be cheated by reading the page or changing the clock: tests prove it. Four weeks played, and the measures of section 2 written in a report |
-| **3. First prizes** | The check of section 16.2; prizes in the weekly quiz; a season of the game with 7 subjects and 800 ranked questions; joining with a number, ranking, flags, prizes by hand; App Check | The season closed on its date, every prize was paid within 14 days and the total equals the announced budget |
+| **3. First prizes** | The check of section 16.2; **Redeem** on `/rewards/me`, if a rewards campaign is to run; prizes in the weekly quiz; a season of the game with 7 subjects and 800 ranked questions; joining with a number, ranking, flags, prizes by hand; App Check | The season closed on its date, every prize was paid within 14 days and the total equals the announced budget |
 | **4. Cash and sponsors** | The live final, tried once with staff and no prize; sponsor pages and totals; a signed sponsorship agreement | A final was held, winners checked and paid, and the sponsor received a report without personal data |
 | **Later, if people ask** | Sets at BEPC, Probatoire, Baccalauréat and GCE level; school against school; playing a friend | Each has its own short plan |
 
@@ -636,3 +659,4 @@ Each phase is tested on staging in French and English on a phone, documented wit
 | 0.1 | 2026-12-27 | Zebron platform team (written with Claude) | First draft, from the owner's idea of 27 December 2026 |
 | 0.2 | 2026-12-27 | Zebron platform team (written with Claude) | The weekly quiz in RondConnect (section 17) added as the first step, from the owner's idea. No lawyer at this stage, by the owner's decision: the list of legal questions is replaced by a short note on what to check before the first prize (section 16.2). Steps renumbered |
 | 0.3 | 2026-12-27 | Zebron platform team (written with Claude) | The owner's requirement: durations are settings (section 12.1). Recommendation on where badges are kept (section 6.1). Decisions 12 and 13 added |
+| 0.4 | 2026-12-27 | Zebron platform team (written with Claude) | The owner's decision: one page, `/rewards/me`, for badges, quiz points, reward points and redeeming, in place of a separate badges page (section 6.1). Open: whether quiz points can be redeemed (decision 13). Decisions 12 to 14 rewritten |
