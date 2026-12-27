@@ -3,7 +3,7 @@ id: ZEB-EDU-ARC-001
 title: "Zebron EduCore (design)"
 application: Zebron EduCore
 type: Architecture
-version: 0.7
+version: 0.8
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -367,6 +367,14 @@ As head, with invented marks for the 20 pupils of 6e A in six subjects:
 - closing with a mark missing (refused, then accepted with the box), marks locked, opening again without a reason (refused) and with one;
 - the highest mark refused once marks exist; phone and computer size; French.
 
+As teacher of Mathematics in 6e A: only this class and subject in the lists, also when the
+address names another subject; marks entered and saved in an open term, and still there after
+a reload; every field locked in the closed term; no tab for averages and ranks, and their
+page by its address answers ZEDU-ACC-002.
+
+Seen once and not reproduced in six more tries: the list was still empty 3.5 seconds after
+changing the term (usually under half a second). To watch on a slow connection.
+
 Found and corrected: the phone's bottom menu covered **Save** after scrolling (the bar
 now uses `--zb-app-nav-offset`), and "Subject" was shown as "Objet" in French, because
 the French texts of all applications share one list. A test now compares EduCore's
@@ -383,3 +391,4 @@ French with what is shown.
 | 0.5 | 2026-12-26 | Zebron platform team (written with Claude) | Fees checked on staging as head and as teacher |
 | 0.6 | 2026-12-26 | Zebron platform team (written with Claude) | Section 12: marks, averages, ranks and closing a term (step 3) |
 | 0.7 | 2026-12-26 | Zebron platform team (written with Claude) | Marks: what was checked on staging as head |
+| 0.8 | 2026-12-26 | Zebron platform team (written with Claude) | Marks: what was checked on staging as teacher |
