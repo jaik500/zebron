@@ -102,7 +102,7 @@ L’historique garde les deux classes avec leurs dates.
 
 **L’élève quitte l’école :** dernier jour, raison, **Marquer comme parti**. Rien
 n’est effacé. Pour revenir en arrière, ouvrez l’élève dans **Élèves partis** et
-appuyez sur **Faire revenir**.
+appuyez sur **Rétablir**.
 
 EduCore garde peu de données personnelles : nom, matricule, date de naissance,
 sexe, un parent et son téléphone. N’écrivez jamais rien sur la santé ou la
