@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.48
+version: 1.49
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -1624,3 +1624,4 @@ switch to the class lists (whole process)".
 | 1.46 | 2026-12-27 | Zebron platform team (written with Claude) | Module 2: the jigsaw puzzle of Zebron Kids (staging only). Owner approval needed |
 | 1.47 | 2026-12-27 | Zebron platform team (written with Claude) | Module 9: the Quiz button on the home page. Owner approval needed |
 | 1.48 | 2026-12-27 | Zebron platform team (written with Claude) | Module 2: the jigsaw puzzle of Zebron Kids is on zebron.org (ZEB-PLT-RN-147). Owner approval needed |
+| 1.49 | 2026-12-27 | Zebron platform team (written with Claude) | Module 9: the Quiz button on the home page. Owner approval needed |

@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.93
+version: 1.94
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -957,3 +957,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.91 | 2026-12-27 | Zebron platform team (rédigé avec Claude) | Jeux éducatifs : le puzzle et la carte du Cameroun (en staging seulement). Approbation du propriétaire nécessaire |
 | 1.92 | 2026-12-27 | Zebron platform team (rédigé avec Claude) | §9 : le bouton Quiz de l’accueil de RondConnect. Approbation du propriétaire nécessaire |
 | 1.93 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Jeux éducatifs : le puzzle et la carte du Cameroun sont sur zebron.org (ZEB-PLT-RN-147). Approbation du propriétaire nécessaire |
+| 1.94 | 2026-12-27 | Zebron platform team (rédigé avec Claude) | §9 : le bouton Quiz de l’accueil de RondConnect. Approbation du propriétaire nécessaire |

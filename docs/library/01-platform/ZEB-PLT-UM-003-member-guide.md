@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.93
+version: 1.94
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -870,3 +870,4 @@ ticket at `/support`.
 | 1.91 | 2026-12-27 | Zebron platform team (written with Claude) | Learning games for children: the jigsaw puzzle and the map of Cameroon (staging only). Owner approval needed |
 | 1.92 | 2026-12-27 | Zebron platform team (written with Claude) | §9: the Quiz button on RondConnect's home page. Owner approval needed |
 | 1.93 | 2026-12-27 | Zebron platform team (written with Claude) | Learning games: the jigsaw puzzle and the map of Cameroon are on zebron.org (ZEB-PLT-RN-147). Owner approval needed |
+| 1.94 | 2026-12-27 | Zebron platform team (written with Claude) | §9: the Quiz button on RondConnect's home page. Owner approval needed |
