@@ -3,7 +3,7 @@ id: ZEB-PLT-STR-002
 title: "Pick a Number / Choisis ton numéro: educational quiz game (plan)"
 application: Platform
 type: Strategy or roadmap
-version: 0.5
+version: 0.6
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -411,9 +411,9 @@ One page, **Admin → Pick a Number**, for platform administrators only:
 
 Checking teachers get access to the questions of their own subject only, and never to the questions of the final. How they sign in for this is decided in the design of step 2.
 
-### 12.1 Durations are settings
+### 12.1 Durations and weekly prizes are settings
 
-**The owner's requirement, 27 December 2026:** the duration of the quiz and of the game can be changed by an administrator. The limits below are recommendations.
+**The owner's requirement, 27 December 2026:** the duration of the quiz and of the game can be changed by an administrator. The number of winners and the amount of the weekly prize are settings too. The limits below are recommendations.
 
 | Setting | Starting value | Lowest | Highest |
 | --- | --- | --- | --- |
@@ -423,6 +423,8 @@ Checking teachers get access to the questions of their own subject only, and nev
 | Time per question, level 3 | 25 s | 10 s | 120 s |
 | Time per question, Final | 25 s | 10 s | 120 s |
 | Season length | 4 weeks | 1 week | 12 weeks |
+| Weekly quiz: number of winners | 5 | 0 (no prizes) | 20 |
+| Weekly quiz: prize for each | 500 FCFA | 100 FCFA | 5,000 FCFA |
 | Badges needed for the live final | 3 | 0 | 6 |
 | Weekly quizzes looked at | 8 | 4 | 12 |
 
@@ -596,14 +598,29 @@ One function, `weeklyQuizAction` (`state`, `submit`), and one job at closing tim
 
 ### 17.3 Prizes, later
 
-After four weeks without prizes, look at the numbers. **Recommended:** begin prizes if about **100 people a week** take part in weeks 3 and 4.
+**Decided by the owner, 27 December 2026:** "for the quiz, the 5 winners get 500F each".
 
-- **Several small prizes rather than one:** for example three a week, each 2,000 FCFA in airtime, a Zebron accessory or a sponsor's gift. In airtime that is 6,000 FCFA a week. Delivery of accessories must be counted too.
+| | Prizes | With 2% transfer fees (assumption) |
+| --- | --- | --- |
+| One quiz: 5 × 500 FCFA | 2,500 FCFA | 2,550 FCFA |
+| Four weeks | 10,000 FCFA | 10,200 FCFA |
+| 52 weeks | 130,000 FCFA | 132,600 FCFA |
+
+The number of winners and the amount are **settings** (section 12.1). They are announced with each quiz and do not grow with the number of people. Paying by hand means 5 payments a week, 260 a year; the fees on such small amounts must be checked with the operators.
+
+**Still open**
+
+- **When prizes begin** (decision 3). Recommended: after four weeks without prizes, if about **100 people a week** take part in weeks 3 and 4.
+- **Airtime or Mobile Money** (decision 15). Recommended: airtime, because players aged 15 to 17 may receive it too.
+- **How the 5 are chosen** when more than 5 people have five out of five (decision 4). See the table below. With 5 or fewer, everyone wins and nothing has to be chosen.
+
+Later, a Zebron accessory or a sponsor's gift can take the place of one of the five prizes.
+
 - Free to enter. One entry per Mobile Money number, asked only now.
-- Someone who won waits four weeks before winning again.
+- Someone who won waits four weeks before winning again, unless fewer than 5 others have five out of five.
 - Zebron staff, question writers and their households cannot win.
 
-**There are two ways to choose the winners:**
+**There are two ways to choose the winners when more than 5 qualify:**
 
 | | A. Random draw | B. Knowledge round, no chance |
 | --- | --- | --- |
@@ -617,7 +634,7 @@ After four weeks without prizes, look at the numbers. **Recommended:** begin pri
 
 1. **Before the quiz opens,** the server makes a secret random code and publishes only its fingerprint (a short text that cannot be turned back into the code).
 2. **After closing,** each person with five out of five gets an entry number. The list is locked, and the number of entries and the fingerprint of the list are published. Each person sees their own entry number.
-3. **The draw:** the server combines the secret code with the locked list and calculates the order: three winners, then three reserves. It can run only once.
+3. **The draw:** the server combines the secret code with the locked list and calculates the order: five winners, then five reserves (as many as the setting says). It can run only once.
 4. **Afterwards** the code is published. Anyone with some technical knowledge can repeat the calculation and find the same numbers.
 5. **The record** keeps the list, the times, the code, the result, who started the draw and who paid. Nobody can change it in the Admin page.
 
@@ -644,14 +661,14 @@ Winners are shown by nickname, with the winning entry numbers. **What this does 
 
 ## 18. Decisions for the owner
 
-**Already decided (27 December 2026):** no lawyer at this stage; durations are settings that an administrator can change (section 12.1); one page, `/rewards/me`, for badges, both kinds of points and redeeming; only reward points can be redeemed (section 6.1); badges qualify players for the big prizes, in principle (section 6.2).
+**Already decided (27 December 2026):** no lawyer at this stage; durations are settings that an administrator can change (section 12.1); one page, `/rewards/me`, for badges, both kinds of points and redeeming; only reward points can be redeemed (section 6.1); badges qualify players for the big prizes, in principle (section 6.2); 5 winners of 500 FCFA each in the weekly quiz (section 17.3).
 
 | No. | Question | Recommendation |
 | --- | --- | --- |
 | 1 | Does the weekly quiz come before the game? | Yes |
 | 2 | Weekly quiz: open for 24 hours, one try, badge and streak for five out of five, four weeks without prizes? | Yes |
-| 3 | When do prizes begin in the weekly quiz? | At about 100 people a week. Several small prizes |
-| 4 | At that point: random draw or knowledge round, after checking Cameroon's rules and those of your own country? | Decide then, not now (section 16.2) |
+| 3 | When do prizes begin in the weekly quiz? | After four weeks without prizes, at about 100 people a week |
+| 4 | How are the 5 winners chosen when more people have five out of five: random draw or knowledge round, after checking Cameroon's rules and those of your own country? | The random draw, if the check of section 16.2 finds nothing against it; otherwise the knowledge round |
 | 5 | Who plays first? | Secondary students aged 15 and over |
 | 6 | Who checks the questions? | One paid teacher per subject, two to begin with. Ask for a price per question first |
 | 7 | When do we build? | The weekly quiz after till security phase 1, which the pilot shops wait for. Questions can start now |
@@ -661,7 +678,8 @@ Winners are shown by nickname, with the winning entry numbers. **What this does 
 | 11 | Same questions for everyone in the live final? | Yes |
 | 12 | Do badges show on the RondConnect profile? | Only if the member switches it on |
 | 13 | How do badges qualify a player for the live final? | 3 weekly quiz badges from the last 8 quizzes, checked when the season closes. Everyone may play the ranked games (section 6.2) |
-| 14 | Who changes the durations? | Zebron's platform administrators. Managers only if organizations later run quizzes in their own community |
+| 14 | Who changes the durations and the weekly prize? | Zebron's platform administrators. Managers only if organizations later run quizzes in their own community |
+| 15 | Is the weekly prize airtime or Mobile Money? | Airtime |
 
 ## 19. Phases
 
@@ -693,3 +711,4 @@ Each phase is tested on staging in French and English on a phone, documented wit
 | 0.3 | 2026-12-27 | Zebron platform team (written with Claude) | The owner's requirement: durations are settings (section 12.1). Recommendation on where badges are kept (section 6.1). Decisions 12 and 13 added |
 | 0.4 | 2026-12-27 | Zebron platform team (written with Claude) | The owner's decision: one page, `/rewards/me`, for badges, quiz points, reward points and redeeming, in place of a separate badges page (section 6.1). Open: whether quiz points can be redeemed (decision 13). Decisions 12 to 14 rewritten |
 | 0.5 | 2026-12-27 | Zebron platform team (written with Claude) | The owner's decisions: only reward points can be redeemed (section 6.1); badges qualify players for the big prizes, in principle (section 6.2, with a check against the rest of the plan). Decision 13 is now how they qualify |
+| 0.6 | 2026-12-27 | Zebron platform team (written with Claude) | The owner's decision: 5 winners of 500 FCFA each in the weekly quiz, both as settings (sections 12.1 and 17.3). Open: how they are chosen, when prizes begin, airtime or Mobile Money (decisions 3, 4 and 15) |
