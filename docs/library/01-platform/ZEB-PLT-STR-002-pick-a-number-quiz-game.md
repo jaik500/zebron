@@ -258,7 +258,7 @@ Speed never decides, because it would reward the faster network.
 | A question in a weekly quiz was wrong | It counts as right for everyone, and badges are given afterwards, before the finalists are named |
 | The weekly quiz has not yet run 8 times | The live final waits until it has |
 
-## 7. Prizes## 7. Prizes, budget and payment
+## 7. Prizes, budget and payment
 
 **Example season**
 
