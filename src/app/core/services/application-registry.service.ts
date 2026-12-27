@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 
 import {
   ApplicationAvailability,
@@ -6,12 +6,15 @@ import {
   ApplicationDefinition,
 } from '../models/application-definition.model';
 
-import { APPLICATION_DEFINITIONS } from '../registries/application.registry';
+import { APPLICATION_DEFINITIONS, isApplicationOpen } from '../registries/application.registry';
+import { AuthService } from './auth.service';
 
 @Injectable({
   providedIn: 'root',
 })
 export class ApplicationRegistryService {
+  private readonly auth = inject(AuthService);
+
   /**
    * The canonical platform application catalog.
    *
@@ -67,14 +70,20 @@ export class ApplicationRegistryService {
   // ENABLED APPLICATIONS
   // ============================================================
 
+  /** Enabled, or a preview that the signed-in platform administrator may open. */
+  isOpen(application: ApplicationDefinition): boolean {
+    return isApplicationOpen(application, this.auth.isAdmin);
+  }
+
   /**
-   * Get applications that are enabled in the platform catalog.
+   * Get applications that are enabled in the platform catalog, and for
+   * platform administrators also the previews.
    *
    * This does NOT mean they are activated for an organization.
    */
   getEnabledApplications(): ApplicationDefinition[] {
     return this.applications.filter(
-      (application) => application.enabled,
+      (application) => this.isOpen(application),
     );
   }
 

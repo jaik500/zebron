@@ -6,6 +6,7 @@ import { ActivatedRoute, NavigationEnd, Router, RouterLink, RouterOutlet } from 
 import { filter, map } from 'rxjs';
 
 import { EDUCORE_NAME } from '../../core/config/educore-name';
+import { isProductionEnvironment } from '../../core/environment/environments';
 import { I18nService } from '../../core/i18n/i18n.service';
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { PageBarComponent } from '../../shared/components/page-bar/page-bar.component';
@@ -23,6 +24,12 @@ import { SchoolFormComponent } from './settings/school-form.component';
   template: `
     <div class="mt-16 min-h-screen bg-gray-50 pb-24">
       <app-page-bar icon="school" [title]="name" [text]="name" />
+      @if (preview) {
+        <p class="m-0 border-b border-amber-300 bg-amber-50 px-3 py-2 text-center text-sm text-amber-900 print:hidden" role="note" data-testid="preview-note">
+          <strong>{{ 'Preview for Zebron administrators only.' | t }}</strong>
+          {{ 'Customers cannot see or use it. Enter invented pupils only, never a real one.' | t }}
+        </p>
+      }
       @if (educore.state() === 'ready' && educore.school(); as school) {
         <header class="bg-always-navy text-white" data-testid="school-band">
           <div class="mx-auto flex max-w-7xl items-center gap-3 px-2 py-3 sm:px-6 lg:px-8">
@@ -90,6 +97,8 @@ export class EducoreShellComponent {
     { initialValue: this.router.url },
   );
   protected readonly name = EDUCORE_NAME;
+  /** On zebron.org it is not released: only Zebron's administrators open it. */
+  protected readonly preview = isProductionEnvironment();
   private readonly i18n = inject(I18nService);
   protected readonly myRoles = computed(() => this.educore.roles().map((role) => this.i18n.t(ROLE_LABELS[role])).join(', '));
   private readonly organizationId = computed(() => this.params()?.get('organizationId') ?? '');

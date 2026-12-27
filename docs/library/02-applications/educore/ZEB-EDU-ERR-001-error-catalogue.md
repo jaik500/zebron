@@ -3,7 +3,7 @@ id: ZEB-EDU-ERR-001
 title: "Zebron EduCore: Error catalogue"
 application: Zebron EduCore
 type: Error catalogue
-version: 0.3
+version: 0.4
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -17,7 +17,7 @@ language: en
 
 # Zebron EduCore: Error catalogue
 
-**Staging only.** Every message of EduCore ends with its error ID, for example
+**On staging, and on zebron.org for Zebron's platform administrators only.** Every message of EduCore ends with its error ID, for example
 "(ZEDU-PUP-002)". Messages are in English or French; the ID is the same.
 
 Escalate to a developer when "Must never happen" did happen, or when the steps do
@@ -33,6 +33,7 @@ number.
 | ZEDU-ACC-002 | No role, or the role does not allow this | Low |
 | ZEDU-ACC-003 | Not an active member | Low |
 | ZEDU-ACC-004 | Only an owner gives this role | Low |
+| ZEDU-ACC-005 | On zebron.org, a preview for Zebron's administrators only | Low |
 | ZEDU-SET-001 | Something is missing or wrong in a settings form | Low |
 | ZEDU-SET-002 | No longer exists | Low |
 | ZEDU-SET-003 | A limit is reached | Low |
@@ -132,6 +133,24 @@ number.
 **Resolution:** By design.
 
 **Must never happen:** A head making themself owner.
+
+## ZEDU-ACC-005: A preview for Zebron's administrators only
+
+| Field | Value |
+| --- | --- |
+| Severity | Low |
+| Message shown | "This application is a preview for Zebron's administrators only." |
+| Where | Any action of EduCore on zebron.org |
+
+**Possible causes:** somebody who is not a platform administrator called EduCore on zebron.org.
+
+**What the person can do:** Nothing. EduCore is not offered yet.
+
+**Diagnostic steps (support):** Check the role of the account under Admin → Users.
+
+**Resolution:** By design, until EduCore is released.
+
+**Must never happen:** A customer opening a school on zebron.org before the release.
 
 ## ZEDU-SET-001: Something is missing or wrong in a settings form
 
@@ -568,3 +587,4 @@ number.
 | 0.1 | 2026-12-26 | Zebron platform team (written with Claude) | First version, for step 1 |
 | 0.2 | 2026-12-26 | Zebron platform team (written with Claude) | ZEDU-FEE-001 to 005 (fees) |
 | 0.3 | 2026-12-26 | Zebron platform team (written with Claude) | ZEDU-SET-006, 007 and ZEDU-MRK-001 to 007 (marks) |
+| 0.4 | 2026-12-27 | Zebron platform team (written with Claude) | ZEDU-ACC-005 (preview on zebron.org) |

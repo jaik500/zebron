@@ -423,7 +423,7 @@ export const submitOrganizationServiceRequest = onCall(
       // Learning (Courses + Test Center) can be requested as a whole;
       // suspend, resume and retire act on one capability at a time.
       const validId = type === "add_application" ?
-        !!applicationId && isRequestableApplication(applicationId) :
+        !!applicationId && isRequestableApplication(applicationId, caller.isPlatformAdmin) :
         !!applicationId && applicationId in APPLICATION_PROVISIONING_POLICIES;
 
       if (!applicationId || !validId) {
