@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.81
+version: 1.82
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -787,3 +787,4 @@ ticket at `/support`.
 | 1.79 | 2026-12-26 | Zebron platform team (written with Claude) | §4: the search finds each story for children by its title. Owner approval needed |
 | 1.80 | 2026-12-26 | Zebron platform team (written with Claude) | §8: listen to a story. Owner approval needed |
 | 1.81 | 2026-12-26 | Zebron platform team (written with Claude) | §8: three more stories, with drawings, and a second booklet (staging only). Owner approval needed |
+| 1.82 | 2026-12-26 | Zebron platform team (written with Claude) | §8: new picture of the shelf of stories, with its smaller header. Owner approval needed |
