@@ -108,7 +108,7 @@ const SEND_WAIT_MS = 12_000;
           </ul>
           @if (matching().length > shown().length) { <p class="hint m-0 mt-2 text-center">{{ '{count} more. Type a name to find them.' | t: { count: matching().length - shown().length } }}</p> }
         }
-        <div class="sticky bottom-0 -mx-2 mt-3 border-t border-slate-200 bg-white px-2 py-3 sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:px-0">
+        <div class="sticky bottom-[var(--zb-app-nav-offset,0px)] z-10 -mx-2 mt-3 border-t border-slate-200 bg-white py-3 pl-2 pr-20 transition-[bottom] duration-300 motion-reduce:transition-none sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:px-0">
           <button type="button" class="btn btn-main w-full sm:w-auto" (click)="finish()" [disabled]="busy() || !saved()?.draft?.lines?.length" data-testid="count-finish">{{ (busy() ? 'Sending…' : 'Finish counting') | t }}</button>
         </div>
       } @else if (counting() && !error()) {

@@ -87,7 +87,7 @@ interface Draft {
           </div>
         </section>
         @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
-        <div class="sticky bottom-0 -mx-2 flex flex-wrap gap-2 border-t border-slate-200 bg-white px-2 py-3 sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:px-0">
+        <div class="sticky bottom-[var(--zb-app-nav-offset,0px)] z-10 -mx-2 flex flex-wrap gap-2 border-t border-slate-200 bg-white py-3 pl-2 pr-20 transition-[bottom] duration-300 motion-reduce:transition-none sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:px-0">
           <button type="submit" class="btn btn-main flex-1 sm:flex-none" [disabled]="busy()" data-testid="receive-save">{{ (busy() ? 'Saving…' : 'Save the delivery') | t }}</button>
           @if (more()) { <button type="button" class="btn btn-risk" (click)="save(true)" [disabled]="busy()" data-testid="receive-more">{{ 'Yes, more arrived' | t }}</button> }
         </div>
