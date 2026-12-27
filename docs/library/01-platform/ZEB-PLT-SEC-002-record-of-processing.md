@@ -3,7 +3,7 @@ id: ZEB-PLT-SEC-002
 title: "Record of processing: what Zebron stores, where, why and for how long"
 application: Platform
 type: Security
-version: 0.6
+version: 0.7
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -76,6 +76,7 @@ facts to confirm in the Google Cloud console before the record is approved.
 | Application | Personal data | Store | Kept for |
 | --- | --- | --- | --- |
 | Organization accounts (`organizations`, `organizationMemberships`, `organizationInvitations`, `organizationSettings`, `organizationOnboarding`) | Staff names, emails, roles; the organization's NIU and RCCM if given | `(default)`, US | While the organization uses Zebron, then deleted on its request (phase 4) |
+| About us / About our school (`aboutSections`, `aboutVersions`, `aboutViews` of the organization; photos in Storage `organizations/{id}/about/staff/`) | Names, jobs, responsibilities and photos of staff, as the organization writes them; names of the editors and of who published. No pupil's name and no photo in which a pupil can be recognized: the page says so, Zebron does not check it | `(default)`, US, and Storage | While the organization uses Zebron. A deleted section, with its photos and versions: 30 days, then removed the next time an editor opens the page |
 | Zebron POS (`stores`, `registers`, `products`, `sales`, `stockMovements`, `dayCloses`, `tillEvents`) | Cashier names; customer name or phone if the cashier records them on a sale | `zebron-pos`, Paris | Until an owner asks for deletion (Administration → Your data), then 30 days; export files 7 days. The deletion record (who, when, how many) is kept as proof |
 | Zebron Assets & Inventory (`cis` with their history, `returns`, `requests`, orders, counts and the other collections of `tenants/{org}`; photos in Storage) | Names of employees who have equipment, of people who ask, approve and count, and of supplier contacts; photos of equipment | `zebron-pos`, Paris; photos in Storage | Until an owner asks for deletion (Administration → Your data), then 30 days; export files 7 days. A former employee's name is removed with their employee record. The deletion record is kept as proof |
 | Appointments, Mailbox and business records (`requests`, `registrations`, `businesses`, `businessTransactions`, `businessDocuments`, `businessCompliance`, mail) | Customers' names, contact details, appointment and message contents, documents | `(default)`, US, and Storage | As the organization decides (phase 4) |
@@ -123,3 +124,4 @@ an authorization), and should more of the data move to europe-west9?
 | 0.4 | 2026-12-23 | Zebron platform team (written with Claude) | Reviews and feedback: course reviews, private notes and reports |
 | 0.5 | 2026-12-25 | Zebron platform team (written with Claude) | Zebron Assets & Inventory: what it holds, and its deletion |
 | 0.6 | 2026-12-27 | Zebron platform team (written with Claude) | Quiz of the Week: answers, details for prizes, and how long they are kept |
+| 0.7 | 2026-12-27 | Zebron platform team (written with Claude) | About us / About our school: staff names and photos (staging only) |

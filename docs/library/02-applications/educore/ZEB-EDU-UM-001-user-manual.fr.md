@@ -3,7 +3,7 @@ id: ZEB-EDU-UM-001
 title: "Zebron EduCore : Manuel d’utilisation"
 application: Zebron EduCore
 type: User manual
-version: 0.7
+version: 0.8
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -62,6 +62,12 @@ La bande avec le nom de l’école, l’année scolaire et votre rôle reste en 
 | **Matières** | Noms en français et en anglais, coefficient habituel, **Encore enseignée** |
 | **Barème des notes** | Chiffres ou lettres, note maximale, note de passage, lettre et mention de chaque tranche. En dessous, **Notes d’un trimestre** : ce que les enseignants saisissent, et combien chaque note compte (chapitre 9) |
 | **Personnes** | Les rôles, et les classes et matières de chaque enseignant (chapitre 7) |
+
+**Mission, vision et règles de l’école :** appuyez sur **À propos de notre
+école**, dans la rangée d’onglets ou dans **Paramètres → École**. La page
+appartient à l’organisation : son propriétaire, ses administrateurs et les
+personnes qu’ils désignent l’écrivent, et tout le personnel la lit. Comment
+l’écrire : ZEB-PLT-UM-001, chapitre 5.
 
 **Une nouvelle année scolaire :** appuyez sur **Nouvelle année scolaire**,
 vérifiez les dates, **Enregistrer**. Ajoutez ses classes dans **Classes**
@@ -290,3 +296,4 @@ la suppression des données de l’école par vous-même.
 | 0.5 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 9 : notes, moyennes, rangs et clôture d’un trimestre (staging seulement) |
 | 0.6 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 9 : images de staging ; le bouton Rétablir porte son vrai nom |
 | 0.7 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 10 : les bulletins ; le nom de l’école reste en haut ; images de staging |
+| 0.8 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 3 : la page À propos de notre école, avec la mission, la vision, l’équipe et les règles (staging seulement) |

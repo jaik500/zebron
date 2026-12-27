@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.44
+version: 1.45
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -574,6 +574,40 @@ does what.
    an urgent removal, a platform administrator disables the account.
 4. Its page was made from a job. The portal lists only organizations that
    applied and were approved.
+
+**Second part: the page About us (staging only, 15 minutes)**
+
+**Goal:** help an organization publish its mission and vision, and let the head
+of a school write the page.
+
+1. As owner: dashboard, card **About our school** (or **About us**), **Edit**,
+   **For a school**.
+2. Open **Mission**, write two sentences in French, press **Publish**. Show the
+   page: people who read in English see the French text.
+3. Open **School rules**, write three lines, **Publish**. Change one line,
+   **Publish** again, then **Published versions**: both are there.
+4. **Who may edit this page → Name a person**: the head. Sign in as the head and
+   write **Vision** on a phone, with **Take a photo**.
+5. As a teacher: the page opens, without **Edit** and without drafts.
+
+**Exercise (staging):** in your test school, add a tab "Sport" with a section and
+a photo of a building, hide it, show it, delete the section and bring it back.
+
+**Common mistakes:** saving a draft and waiting for staff to see it (press
+**Publish**); a photo with pupils who can be recognized; expecting parents or
+visitors to see the page.
+
+**Check**
+
+1. The head is not an administrator. How can they write the page?
+2. A teacher says the page is empty. What do you check first?
+3. The school asks which rules applied last month. Where are they?
+
+**Answers**
+
+1. The owner or an administrator names them under **Who may edit this page**.
+2. Whether something is published: a draft is seen by the editors only.
+3. In the rules section, under **Published versions**, each with its date.
 
 **Read more:** UM-001; [SOP-001](../ZEB-OPS-SOP-001-organization-onboarding.md).
 Articles: "Partner roles: what each role can do", "Inviting people and changing
@@ -1577,3 +1611,4 @@ switch to the class lists (whole process)".
 | 1.42 | 2026-12-27 | Zebron platform team (written with Claude) | Module 18, fourth part: report cards in EduCore (staging only). Owner approval needed |
 | 1.43 | 2026-12-27 | Zebron platform team (written with Claude) | Module 9 and module 15: the weekly quiz, from the questions to the result (staging only). Owner approval needed |
 | 1.44 | 2026-12-27 | Zebron platform team (written with Claude) | The weekly quiz is on zebron.org (ZEB-PLT-RN-146), prizes off. Owner approval needed |
+| 1.45 | 2026-12-27 | Zebron platform team (written with Claude) | Module 11, second part: the page About us (staging only). Owner approval needed |

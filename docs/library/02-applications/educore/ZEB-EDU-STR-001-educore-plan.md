@@ -3,7 +3,7 @@ id: ZEB-EDU-STR-001
 title: "Zebron EduCore: school management application (plan)"
 application: Zebron EduCore
 type: Strategy or roadmap
-version: 0.5
+version: 0.6
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -37,6 +37,7 @@ The owner's full idea has 16 modules. The first version has three. This order is
 | --- | --- | --- |
 | **Preview** | A page to click through, with an invented school | Ready |
 | **1. Core** | Pupils, classes and school years; fees, instalments, payments and receipts; marks, averages, ranks and report cards | Now, on staging (section 7) |
+| **After version 1: achievements and activities** | Awards, scholarships, clubs, responsibilities, competitions (section 10) | Report cards and phase 1 of the About page (ZEB-PLT-ARC-008) are finished |
 | **2. School life** | Attendance, timetables, admissions, promotion to the next class | Pilot schools have finished one full term with version 1 |
 | **3. Parents** | Access to marks, balances and announcements | A sign-in that works without an email address is chosen |
 | **4. More** | Discipline and welfare, library, transport, boarding, online payment, group overview | Schools ask and pay for it |
@@ -139,6 +140,47 @@ Nothing is decided. The first idea was 15,000, 35,000 and 65,000 FCFA a month, b
 | 4 | Is version 1 limited to pupils, fees, and marks with report cards? | Open. Recommended: yes |
 | 5 | Which schools do we visit first? | Open. Recommended: schools the owner knows personally |
 
+## 10. Achievements and activities of a pupil
+
+Accepted by the owner on 27 December 2026 ("Yes, add them"). Not built.
+
+**The goal:** the pupil's page shows what the pupil achieved and takes part in, from year to year, also after a change of class.
+
+| What | What the school records |
+| --- | --- |
+| Awards | Name, date, who gave it, a note, a photo of the certificate |
+| Scholarships | Who pays, the amount, the school year, the conditions, from when to when |
+| Clubs and activities | The club, the pupil's role, from when to when |
+| Responsibilities | Class prefect, library helper and others, from when to when |
+| Competitions and events | Name, date, result |
+| Other | Types the school names itself |
+
+**Rules**
+
+- **Scholarships and fees:** the scholarship takes its amount off the pupil's fees of that year. It uses the discount that exists, so the same money never comes off twice. To design: a pupil with a scholarship and another discount, and a scholarship that ends during the year.
+- **Clubs:** the school creates a club with a teacher in charge, a day and a number of places. Pupils have no Zebron account, so the office or the teacher in charge enrols them. A full club refuses, or keeps a waiting list. Asking to join comes when parents or pupils have accounts.
+- **Printing:** a summary of the pupil's achievements, and certificates of the school. Later the awards of the term on the report card.
+- A mistake is corrected or withdrawn with a reason; the history says by whom.
+
+| Who | Awards, clubs, responsibilities, competitions | Scholarships |
+| --- | --- | --- |
+| Owner, head | Read and write | Read; the owner writes |
+| Registrar | Read and write | Nothing |
+| Bursar | Read | Read and write |
+| Teacher | Read, for the pupils of their classes; write, for the clubs they are in charge of | Nothing |
+
+A scholarship says something about a family's situation, so it follows the rights of the fees.
+
+**Not included:** health, handicap, religion and discipline. They are far more sensitive. They wait for the lawyer's opinion and a decision of their own. An award never appears on a public page with a pupil's name.
+
+**The order**
+
+1. Awards and scholarships, with responsibilities and competitions, on the pupil's page.
+2. Clubs, with their lists.
+3. Certificates and the summary to print.
+
+**Done when:** a pupil who changes class keeps everything; a teacher sees the awards and never the scholarship; a scholarship changes what is left to pay by exactly its amount; a club never has more pupils than places, also when two people enrol at the same moment.
+
 ## Revision history
 
 | Version | Date | Author | Change |
@@ -148,3 +190,4 @@ Nothing is decided. The first idea was 15,000, 35,000 and 65,000 FCFA a month, b
 | 0.3 | 2026-12-26 | Zebron platform team (written with Claude) | Step 2 (fees) started, on the owner's word ("Yes, start fees"): ZEB-EDU-ARC-001 section 11 |
 | 0.4 | 2026-12-26 | Zebron platform team (written with Claude) | Step 3 (marks) built, on the owner's word ("Yes, start marks"): ZEB-EDU-ARC-001 section 12 |
 | 0.5 | 2026-12-27 | Zebron platform team (written with Claude) | Step 4 (report cards) built, on the owner's word ("Yes, start"): ZEB-EDU-ARC-001 section 13 |
+| 0.6 | 2026-12-27 | Zebron platform team (written with Claude) | Section 10: awards, scholarships, clubs and other achievements of a pupil, accepted by the owner |

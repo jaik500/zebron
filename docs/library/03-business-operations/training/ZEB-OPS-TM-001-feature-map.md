@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Zebron staff training: Feature map"
 application: Business operations
 type: Training workbook
-version: 1.32
+version: 1.33
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -99,6 +99,7 @@ map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026
 | Partner Portal, Administration | Dashboard, people, roles, branding | Members; managers and above | /partner | ✔ | 11 | UM-001 §5 to §7 |
 | Contract & Billing | Applications, requests, agreement | Managers and above | Administration | ✔ | 11 | UM-001 §8 |
 | Banners, dashboards, mailbox | Tools to run the organization | Managers and above | Dashboard cards | ✔ | 11 | UM-001 §9 to §11 |
+| About us / About our school | Mission, vision, team and rules in tabs, in French and English, with drafts, photos and versions of the rules | Staff and above read; owner, administrators and named editors write | Dashboard card; EduCore tabs | **S** | 11 | UM-001 §5 |
 | Audit log | Who changed what | Administrators, owners | Administration | ✔ | 11 | UM-001 §14 |
 | Knowledge Center | Help articles of Zebron and the organization | Members read; staff write | Dashboard card | ✔ | 11 | UM-001 §12 |
 | Business Operations | Transactions, compliance, documents | Managers and above | Dashboard card | ✔ | 11 | Article "Business Operations" |
@@ -200,3 +201,4 @@ For organizations:
 | 1.30 | 2026-12-27 | Zebron platform team (written with Claude) | EduCore: report cards, on staging only. Owner approval needed |
 | 1.31 | 2026-12-27 | Zebron platform team (written with Claude) | The Quiz of the Week and Admin → Pick a Number, on staging only. Owner approval needed |
 | 1.32 | 2026-12-27 | Zebron platform team (written with Claude) | The weekly quiz is on zebron.org (ZEB-PLT-RN-146), prizes off. Owner approval needed |
+| 1.33 | 2026-12-27 | Zebron platform team (written with Claude) | About us / About our school, on staging only. Owner approval needed |

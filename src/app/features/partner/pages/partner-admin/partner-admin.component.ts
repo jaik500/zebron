@@ -1106,7 +1106,21 @@ protected readonly dashboardCards = computed<DashboardCard[]>(() => {
       return [];
     }
 
-    return this.dashboardCards();
+    return [...this.dashboardCards(), ...this.aboutCard()];
+  });
+
+  /** About our school / About us: not an application, every organization has it and can switch it off. */
+  private readonly aboutCard = computed<DashboardCard[]>(() => {
+    const organizationId = this.organizationStore.selectedOrganizationId();
+    if (!organizationId || !this.access.seesAboutPage()) return [];
+    return [{
+      id: 'about',
+      title: this.organizationStore.hasActiveApplication('educore') ? 'About our school' : 'About us',
+      description: 'Your mission, vision, values, team and rules, for your staff to read.',
+      icon: 'info',
+      route: `/partner/org/${organizationId}/about`,
+      enabled: true,
+    }];
   });
 
   /**

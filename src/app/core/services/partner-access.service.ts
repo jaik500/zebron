@@ -195,6 +195,11 @@ export class PartnerAccessService {
    *
    * Staff can perform day-to-day operational work.
    */
+  /** The page About us: for staff once it is started and switched on; owners and administrators always find it. */
+  readonly seesAboutPage = computed(
+    () => this.can('organization.configure') || (this.isStaffOrAbove() && this.context.organization()?.aboutPage === 'on'),
+  );
+
   readonly isStaffOrAbove = computed(
     () =>
       this.isPlatformAdmin() ||
