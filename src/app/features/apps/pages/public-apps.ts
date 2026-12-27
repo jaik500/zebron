@@ -246,7 +246,7 @@ export const PUBLIC_APPS: PublicApp[] = [
     icon: "sports_esports",
     route: "/kids",
     requiresSignIn: false,
-    keywords: ["children", "kids", "games", "learning", "school", "jeux", "enfants"],
+    keywords: ["children", "kids", "games", "puzzle", "jigsaw", "learning", "school", "jeux", "enfants"],
   },
   ...(storiesOpen() ? [STORIES_APP] : []),
   {

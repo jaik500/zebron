@@ -435,21 +435,31 @@ fichiers PDF, EPUB, Word (.docx), texte et Markdown, visibles par vous seul
 
 ### Jeux éducatifs pour les enfants
 
-Quatre petits jeux gratuits pour les enfants de 4 à 12 ans, sur **/cm/jeux** (ou
+Cinq petits jeux gratuits pour les enfants de 4 à 12 ans, sur **/cm/jeux** (ou
 **/kids**, dans la langue du site) : compter, la première lettre, le tour du
-Cameroun et les comptes au marché en FCFA. Aucun compte n’est nécessaire, il n’y
+Cameroun, les comptes au marché en FCFA et un puzzle (en staging seulement pour
+l’instant). Aucun compte n’est nécessaire, il n’y
 a pas de publicité et rien n’est envoyé.
 
 - **Chercher un jeu**, en haut, trouve un jeu par son nom ou un mot de sa carte,
   en français ou en anglais. Sur un téléphone, touchez d’abord la loupe.
 - **Play in English** / **Jouer en français** change la langue (**English** /
   **Français** sur un téléphone).
-- Touchez un jeu pour jouer : 10 questions, sans chronomètre. Les étoiles gagnées
+- Touchez un jeu pour jouer : 10 questions, sans chronomètre.
+- **Puzzle** : choisissez 4, 9, 16 ou 25 pièces et une image. Glissez une pièce à sa
+  place, ou touchez la pièce, puis sa place. **Voir l’image** aide. Sur un
+  téléphone, une nouvelle pièce arrive chaque fois qu’une pièce est placée. **La
+  carte du Cameroun** est un puzzle des 10 régions ; il dit la capitale de chacune.
+- Les étoiles gagnées
   restent sur cet appareil ; **Effacer mes étoiles**, en bas, les enlève.
 
 ![Les jeux sur un téléphone : la loupe et le bouton de langue en haut, puis le premier jeu](/images/guide/kids/games.fr.png)
 
 ![Le mot mangue tapé dans la recherche : il reste un jeu](/images/guide/kids/search.fr.png)
+
+![Un puzzle de 9 pièces sur un téléphone, avec des pièces en place](/images/guide/kids/puzzle.fr.png)
+
+![Le puzzle de la carte sur un téléphone, avec cinq régions en place](/images/guide/kids/map.fr.png)
 
 ### Histoires pour les enfants
 
@@ -943,4 +953,5 @@ sinon ouvrez une demande sur `/support`.
 | 1.88 | 2026-12-27 | Zebron owner | Approuvé 1.85 à 1.88 ("Approve 1.85 to 1.88") |
 | 1.89 | 2026-12-27 | Zebron platform team (rédigé avec Claude) | §9 : Quiz de la semaine. Approbation du propriétaire nécessaire |
 | 1.90 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : lire la page À propos de nous / À propos de notre école (staging seulement). Approbation du propriétaire nécessaire |
+| 1.91 | 2026-12-27 | Zebron platform team (rédigé avec Claude) | Jeux éducatifs : le puzzle et la carte du Cameroun (en staging seulement). Approbation du propriétaire nécessaire |
 | 1.92 | 2026-12-27 | Zebron platform team (rédigé avec Claude) | §9 : le bouton Quiz de l’accueil de RondConnect. Approbation du propriétaire nécessaire |

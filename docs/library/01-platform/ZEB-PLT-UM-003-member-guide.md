@@ -387,20 +387,29 @@ each, 100 documents, 500 MB in all).
 
 ### Learning games for children
 
-Four small free games for children of 4 to 12, at **/kids** (or **/cm/jeux**,
-French first): counting, first letters, a tour of Cameroon and market sums in
-FCFA. No account is needed, there are no ads and nothing is sent.
+Five small free games for children of 4 to 12, at **/kids** (or **/cm/jeux**,
+French first): counting, first letters, a tour of Cameroon, market sums in
+FCFA and a jigsaw puzzle (on staging only for now). No account is needed, there are no ads and nothing is sent.
 
 - **Search the games**, at the top, finds a game by its name or a word on its
   card, in English or French. On a phone, tap the magnifier first.
 - **Jouer en français** / **Play in English** changes the language (**Français**
   / **English** on a phone).
-- Tap a game to play: 10 questions, no timer. The stars won stay on this device;
+- Tap a game to play: 10 questions, no timer.
+- **Jigsaw puzzle**: choose 4, 9, 16 or 25 pieces and a picture. Drag a piece to its
+  place, or tap the piece and then its place. **Show the picture** helps. On a
+  phone, a new piece comes each time one is placed. **The map of Cameroon** is a
+  puzzle of the 10 regions; it tells the capital of each one.
+- The stars won stay on this device;
   **Clear my stars**, at the bottom, removes them.
 
 ![The games on a phone: the magnifier and the language button at the top, then the first game](/images/guide/kids/games.en.png)
 
 ![The word mango typed in the search: one game is left](/images/guide/kids/search.en.png)
+
+![A puzzle of 9 pieces on a phone, with some pieces in place](/images/guide/kids/puzzle.en.png)
+
+![The map puzzle on a phone, with five regions in place](/images/guide/kids/map.en.png)
 
 ### Stories for children
 
@@ -856,4 +865,5 @@ ticket at `/support`.
 | 1.88 | 2026-12-27 | Zebron owner | Approved 1.85 to 1.88 ("Approve 1.85 to 1.88") |
 | 1.89 | 2026-12-27 | Zebron platform team (written with Claude) | §9: Quiz of the Week. Owner approval needed |
 | 1.90 | 2026-12-27 | Zebron platform team (written with Claude) | §6: reading the page About us / About our school (staging only). Owner approval needed |
+| 1.91 | 2026-12-27 | Zebron platform team (written with Claude) | Learning games for children: the jigsaw puzzle and the map of Cameroon (staging only). Owner approval needed |
 | 1.92 | 2026-12-27 | Zebron platform team (written with Claude) | §9: the Quiz button on RondConnect's home page. Owner approval needed |

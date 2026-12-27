@@ -22,24 +22,26 @@ import {
 } from './kids-games';
 import { fill, kidsText } from './kids-games.i18n';
 import { deviceStorage } from './kids-home.component';
+import { KidsPuzzleComponent } from './kids-puzzle.component';
 
 /**
  * One Zebron Kids game (/kids/:game, /cm/jeux/:game): 10 questions, three
  * big answer buttons. A wrong answer only says "Try again"; the score counts
  * answers right on the first try. No timer, no sound, nothing sent: the best
- * score is kept on this device (kids-games.ts). Rendered in the browser
+ * score is kept on this device (kids-games.ts). The jigsaw puzzle has its
+ * own component (kids-puzzle.component.ts). Rendered in the browser
  * (each game is random).
  */
 @Component({
   selector: 'app-kids-game',
-  imports: [RouterLink, MatIconModule],
+  imports: [RouterLink, MatIconModule, KidsPuzzleComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
     <div class="mt-16 min-h-[calc(100vh-4rem)] bg-amber-50">
       @if (game(); as g) {
-        <div class="zb-page max-w-3xl py-4 sm:py-6">
+        <div class="zb-page py-4 sm:py-6" [class]="g.key === 'puzzle' ? 'max-w-5xl' : 'max-w-3xl'">
           <!-- Top bar: back to the games, title, question number -->
-          <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center justify-between gap-3" [class.max-md:hidden]="playing()">
             <a
               [routerLink]="homePath"
               class="inline-flex min-h-11 items-center gap-1 rounded-full px-2 text-sm font-bold text-brand hover:bg-white hover:underline"
@@ -47,15 +49,18 @@ import { deviceStorage } from './kids-home.component';
               <mat-icon aria-hidden="true">arrow_back</mat-icon>
               {{ t().backToGames }}
             </a>
-            @if (!finished()) {
+            @if (!finished() && g.key !== 'puzzle') {
               <p class="text-sm font-bold text-slate-600">{{ questionLabel() }}</p>
             }
           </div>
-          <h1 class="mt-2 flex items-center gap-2 text-2xl font-black text-navy sm:text-3xl">
+          <h1 class="mt-2 flex items-center gap-2 text-2xl font-black text-navy sm:text-3xl" [class]="playing() ? 'max-md:sr-only' : ''">
             <span aria-hidden="true">{{ g.emoji }}</span>
             {{ t().games[g.key].title }}
           </h1>
 
+          @if (g.key === 'puzzle') {
+            <app-kids-puzzle [language]="language()" [homePath]="homePath" (playing)="playing.set($event)" />
+          } @else {
           <!-- Progress: one dot per question (green right first try, yellow right later) -->
           <ol class="mt-3 flex gap-1.5" [attr.aria-label]="t().progressLabel">
             @for (result of results(); track $index) {
@@ -152,7 +157,7 @@ import { deviceStorage } from './kids-home.component';
               <p class="mt-2 text-lg text-slate-700">{{ doneText() }}</p>
               <p class="mt-4 flex justify-center" role="img" [attr.aria-label]="finalStarsLabel()">
                 @for (i of [0, 1, 2]; track i) {
-                  <mat-icon aria-hidden="true" class="!h-12 !w-12 !text-[48px]" [class.text-amber-500]="i < finalStars()" [class.text-slate-300]="i >= finalStars()">{{ i < finalStars() ? 'star' : 'star_border' }}</mat-icon>
+                  <mat-icon aria-hidden="true" class="!h-12 !w-12 !text-[48px]" [class]="i < finalStars() ? '!text-amber-500' : '!text-slate-300'">{{ i < finalStars() ? 'star' : 'star_border' }}</mat-icon>
                 }
               </p>
               @if (newBest()) {
@@ -176,6 +181,7 @@ import { deviceStorage } from './kids-home.component';
                 </a>
               </div>
             </section>
+          }
           }
         </div>
       }
@@ -206,6 +212,8 @@ export class KidsGameComponent {
   /** Per question: right on the first try or not (answered questions only). */
   private readonly firstTry = signal<boolean[]>([]);
   protected readonly finished = signal(false);
+  /** A jigsaw puzzle is open: on a phone it needs the whole screen. */
+  protected readonly playing = signal(false);
   protected readonly newBest = signal(false);
 
   protected readonly round = computed(() => this.rounds()[this.index()]);
@@ -268,7 +276,7 @@ export class KidsGameComponent {
 
   protected start(): void {
     const game = this.game();
-    if (!game) return;
+    if (!game || game.key === 'puzzle') return;
     this.rounds.set(makeRounds(game.key, this.language()));
     this.index.set(0);
     this.wrong.set([]);

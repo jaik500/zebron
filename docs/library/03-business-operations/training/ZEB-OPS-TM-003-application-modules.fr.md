@@ -111,12 +111,18 @@ responsable.
    d’accueil. Zebron Kids : ouvrez /cm/jeux, trouvez un jeu avec **Chercher un
    jeu** (sur un téléphone, la loupe), jouez une partie, changez la langue
    et montrez **Effacer mes étoiles**. Rien n’est envoyé, pas même ce qu’on tape
-   dans la recherche. Histoires Zebron : ouvrez /cm/histoires, trouvez une histoire avec
+   dans la recherche. Puzzle (**S**, staging seulement) : ouvrez /cm/jeux/puzzle, faites
+   **Le marché** en 4 pièces en glissant les pièces, puis en touchant une pièce et sa
+   place ; montrez **Voir l’image** et, sur un téléphone, les pièces qui arrivent une
+   par une. Puis faites **La carte du Cameroun** : après chaque région, Zebron dit sa
+   capitale. Histoires Zebron : ouvrez /cm/histoires, trouvez une histoire avec
    **Chercher une histoire** (sur un téléphone, la loupe), lisez-la,
    touchez **Écouter** (il faut une voix dans cette langue sur l’appareil),
    changez la langue, puis ouvrez le livret avec **Livret 1 (PDF)**. Montrez la ligne qui dit qui a écrit les histoires.
 
    ![Le mot mangue tapé dans la recherche : il reste un jeu](/images/guide/kids/search.fr.png)
+
+   ![Le puzzle de la carte sur un téléphone, avec cinq régions en place](/images/guide/kids/map.fr.png)
 
    ![Une histoire lue à voix haute : la barre Écouter et la phrase marquée en vert](/images/guide/stories/listen.fr.png)
 
@@ -1714,4 +1720,5 @@ school, from the switch to the class lists (whole process) ».
 | 1.43 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Modules 9 et 15 : le quiz de la semaine, des questions au résultat (staging seulement). Approbation du propriétaire nécessaire |
 | 1.44 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Le quiz de la semaine est sur zebron.org (ZEB-PLT-RN-146), sans prix. Approbation du propriétaire nécessaire |
 | 1.45 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 11, deuxième partie : la page À propos de nous (staging seulement). Approbation du propriétaire nécessaire |
+| 1.46 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 2 : le puzzle de Zebron Kids (staging seulement). Approbation du propriétaire nécessaire |
 | 1.47 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 9 : le bouton Quiz de l’accueil. Approbation du propriétaire nécessaire |

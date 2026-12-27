@@ -1,6 +1,6 @@
 # Zebron Kids: educational games plan
 
-- **Status:** on zebron.org with 4 games (Market sums added 6 December 2026). Written 6 December 2026.
+- **Status:** on zebron.org with 4 games (Market sums added 6 December 2026); a fifth, the jigsaw puzzle, on staging only since 27 December 2026. Written 6 December 2026.
 - **Owner decisions pending:** see "Open questions" at the end. Everything
   else below is a default chosen while the owner was away; change it freely.
 
@@ -41,9 +41,9 @@ Each game card shows its age band. Nothing asks the child's age.
 | Address | What |
 | --- | --- |
 | `/kids` | Games landing page (site language) |
-| `/kids/<game>` | A game, English address (`count`, `letters`, `cameroon`, `market`) |
+| `/kids/<game>` | A game, English address (`count`, `letters`, `cameroon`, `market`, `puzzle`) |
 | `/cm/jeux` | Same landing page, French first, for Cameroon |
-| `/cm/jeux/<jeu>` | A game, French address (`compter`, `lettres`, `cameroun`, `marche`) |
+| `/cm/jeux/<jeu>` | A game, French address (`compter`, `lettres`, `cameroun`, `marche`, `puzzle`) |
 | `/jeux`, `/games` | Redirect to `/cm/jeux` and `/kids` |
 
 Linked from the global home page (a band under "Explore Zebron"), the Cameroon
@@ -54,8 +54,9 @@ browser (each round is random).
 ## 6. Phone first, offline where cheap
 
 - Designed at 375 px first; big buttons, one question per screen.
-- Pictures are emoji and drawn shapes, no image files: nothing to download,
-  same look on every phone, and no licences to clear.
+- Pictures are emoji and drawn shapes: same look on every phone, and no
+  licences to clear. The puzzle has six light drawings made for Zebron
+  (6 to 17 KB each), kept on the device once opened.
 - No data from the server: a game is plain code. Once Zebron is installed (or
   a page has been opened once) the service worker already keeps the code, so
   the games work offline.
@@ -111,9 +112,10 @@ taken from any existing game.
 | 4 | **Au marché / Market sums**: add up market prices in FCFA (plantains, tomatoes, bread, beignets…), then work out the change from a 500 coin or a 1 000, 2 000 or 5 000 note. Questions 1–4: two items; 5–7: two items and change; 8–10: three items and change. Prices are multiples of 25 FCFA, shown in the site's FCFA format (`formatMoney`). | 8–12 | Arithmetic | **Built** |
 | 5 | **Mots jumeaux / Word twins**: match a French word to its English twin (pairs of cards). | 8–12 | Vocabulary | Idea |
 | 6 | **Les formes / Shapes**: find the circle, triangle, square in a simple picture. | 4–7 | Shapes, words | Idea |
-| 7 | **La carte / The map**: tap the region on a drawn map of Cameroon (and of the 50 US states). | 8–12 | Geography | Idea |
+| 7 | **La carte / The map**: tap the region on a drawn map of Cameroon (and of the 50 US states). | 8–12 | Geography | Cameroon built as a map puzzle (11, §12); US states: idea |
 | 8 | **Petit à grand / Small to big**: put 3–5 numbers or animals in order. | 4–7 | Numbers | Idea |
 | 9 | **Les tables / Times tables**: a calm practice of one table at a time, with stars. | 8–12 | Arithmetic | Idea |
+| 11 | **Puzzle / Jigsaw puzzle**: 4, 9, 16 or 25 interlocking pieces; six drawings by category (Cameroon, nature, school and sport). See §12. | 4–12 | Shapes, observation | **Built, staging only** |
 | 10 | **Syllabes / Syllables**: build a word from two or three syllable tiles. | 4–7 | Reading | Idea |
 
 ## 10. How a game is built (for developers)
@@ -154,3 +156,21 @@ taken from any existing game.
    Cameroon one?
 9. **Schools:** do teachers want a printable sheet or a "class mode" later?
    (Class mode with accounts would need parental consent; see 1 and 2.)
+
+## 12. The jigsaw puzzle: what comes next
+
+The owner asked for a puzzle and gave these ideas on 27 December 2026.
+Nothing below is built unless it says so.
+
+| Idea | Where it stands |
+| --- | --- |
+| Levels Easy, Medium, Hard, Expert | **Built**: 4, 9, 16 and 25 pieces, all open |
+| Categories | **Built** with six pictures: Cameroon, nature, school and sport. African culture, technology and landmarks need more drawings |
+| Map of Cameroon: put the 10 regions back | **Built, staging only**, with the capital of each region. Map: geoBoundaries (Cameroon ADM1), after NordNordWest and Ji-Elle on Wikimedia Commons, Creative Commons Attribution 3.0: the credit under the puzzle must stay |
+| Statue of Rond-Point Deïdo (La Nouvelle Liberté) | Asked by the owner. A modern artist's work (Joseph-Francis Sumégné, 1996). As reported by Wikimedia, section 32 of Law No. 2000/011 allows pictures of works in public places by photo or film, and not for profit without the author: ask the artist or doual'art before drawing it |
+| Puzzle of the day, badges | Suggested next: the same picture for everyone by date, kept on the device |
+| Clock | Only as a choice, for ages 8 to 12 (rule: no time limits, §8) |
+| **No payment for games** | Decided by the owner |
+| Points that open Hard and Expert | The owner's idea for later. Possible with the stars on the device, without an account |
+| Points that open other Zebron features | The owner's idea for later. Needs an account: outside Zebron Kids (§7) |
+| Playing against others, leaderboards, tournaments, prizes, own photos | Not in Zebron Kids: accounts and children's data (§7), and a lawyer's check for prizes. Could be a separate game for adults |
