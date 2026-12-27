@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.40
+version: 1.41
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -109,7 +109,7 @@ responsable.
    déplacer**, **Signaler un problème**.
 3. Le Calculateur d'impôts et de salaire, Zebron Kids, le blog, les avis de la page
    d’accueil. Zebron Kids : ouvrez /cm/jeux, trouvez un jeu avec **Chercher un
-   jeu** (**S** ; sur un téléphone, la loupe), jouez une partie, changez la langue
+   jeu** (sur un téléphone, la loupe), jouez une partie, changez la langue
    et montrez **Effacer mes étoiles**. Rien n’est envoyé, pas même ce qu’on tape
    dans la recherche. Histoires Zebron : ouvrez /cm/histoires, trouvez une histoire avec
    **Chercher une histoire** (sur un téléphone, la loupe), lisez-la,
@@ -1579,3 +1579,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.38 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 2 : recherche dans les Histoires Zebron (staging seulement). Approbation du propriétaire nécessaire |
 | 1.39 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 2 : Zebron Kids étape par étape, avec sa recherche (recherche en staging seulement). Approbation du propriétaire nécessaire |
 | 1.40 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 2 : recherche dans les Histoires Zebron sur zebron.org. Approbation du propriétaire nécessaire |
+| 1.41 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 2 : recherche de Zebron Kids sur zebron.org. Approbation du propriétaire nécessaire |
