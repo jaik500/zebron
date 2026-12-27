@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.43
+version: 1.44
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -102,6 +102,9 @@ notifications and your WhatsApp number".
    Zebron Kids: open /kids, find a game with **Search the games** (on a
    phone, the magnifier), play one round, change the language, and show **Clear
    my stars**. Nothing is sent, not even what is typed in the search.
+   Jigsaw puzzle (**S**, staging only): open /kids/puzzle, do **The market** with
+   4 pieces by dragging, then again by tapping a piece and its place; show
+   **Show the picture**, and on a phone the pieces that come one by one.
    Zebron Stories: open /stories, find a story with **Search the stories**
    (on a phone, the magnifier), read it, tap **Listen** (it needs a
    voice in that language on the device), change the
@@ -1573,3 +1576,4 @@ switch to the class lists (whole process)".
 | 1.41 | 2026-12-27 | Zebron platform team (written with Claude) | Module 2: search box of Zebron Kids released. Owner approval needed |
 | 1.42 | 2026-12-27 | Zebron platform team (written with Claude) | Module 18, fourth part: report cards in EduCore (staging only). Owner approval needed |
 | 1.43 | 2026-12-27 | Zebron platform team (written with Claude) | Module 9 and module 15: the weekly quiz, from the questions to the result (staging only). Owner approval needed |
+| 1.44 | 2026-12-27 | Zebron platform team (written with Claude) | Module 2: the jigsaw puzzle of Zebron Kids (staging only). Owner approval needed |

@@ -8,7 +8,7 @@ import {
   CHOICES_PER_ROUND,
   COUNT_MAX,
   KIDS_GAMES,
-  KidsGameKey,
+  KidsQuizKey,
   KidsStorage,
   LETTER_WORDS,
   MARKET_ITEMS,
@@ -59,7 +59,7 @@ function memoryStorage(initial: Record<string, string> = {}): KidsStorage & { da
   };
 }
 
-const KEYS: KidsGameKey[] = ['count', 'letters', 'cameroon', 'market'];
+const KEYS: KidsQuizKey[] = ['count', 'letters', 'cameroon', 'market'];
 
 /** Zebron Kids games (/kids, /cm/jeux): rounds, addresses and on-device progress. */
 describe('Kids games', () => {
@@ -319,7 +319,11 @@ describe('Kids games', () => {
     for (const query of ['', '  ', '?!']) expect(find(query)).toEqual(KIDS_GAMES.map((game) => game.key));
     for (const query of ['fruit', 'COMPTE les', 'mang']) expect(find(query)).toEqual(['count']);
     for (const query of ['premiere', 'Première lettre', 'first letter']) expect(find(query)).toEqual(['letters']);
-    for (const query of ['marche', 'au marché', 'sums', 'fcfa']) expect(find(query)).toEqual(['market']);
+    for (const query of ['sums', 'fcfa']) expect(find(query)).toEqual(['market']);
+    // The puzzle has a picture of the market: named games still come first.
+    expect(find('marche')).toEqual(['market', 'puzzle']);
+    expect(find('au marché')).toEqual(['market']);
+    for (const query of ['puzzle', 'jigsaw', 'mont cameroun', 'animaux']) expect(find(query)).toContain('puzzle');
     expect(find('tour')).toEqual(['cameroon']);
     for (const query of ['zzz', 'fruit market', 'ruit']) expect(find(query)).toEqual([]);
   });

@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.43
+version: 1.44
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -111,7 +111,10 @@ responsable.
    d’accueil. Zebron Kids : ouvrez /cm/jeux, trouvez un jeu avec **Chercher un
    jeu** (sur un téléphone, la loupe), jouez une partie, changez la langue
    et montrez **Effacer mes étoiles**. Rien n’est envoyé, pas même ce qu’on tape
-   dans la recherche. Histoires Zebron : ouvrez /cm/histoires, trouvez une histoire avec
+   dans la recherche. Puzzle (**S**, staging seulement) : ouvrez /cm/jeux/puzzle, faites
+   **Le marché** en 4 pièces en glissant les pièces, puis en touchant une pièce et sa
+   place ; montrez **Voir l’image** et, sur un téléphone, les pièces qui arrivent une
+   par une. Histoires Zebron : ouvrez /cm/histoires, trouvez une histoire avec
    **Chercher une histoire** (sur un téléphone, la loupe), lisez-la,
    touchez **Écouter** (il faut une voix dans cette langue sur l’appareil),
    changez la langue, puis ouvrez le livret avec **Livret 1 (PDF)**. Montrez la ligne qui dit qui a écrit les histoires.
@@ -1673,3 +1676,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.41 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 2 : recherche de Zebron Kids sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.42 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, quatrième partie : les bulletins dans EduCore (staging seulement). Approbation du propriétaire nécessaire |
 | 1.43 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Modules 9 et 15 : le quiz de la semaine, des questions au résultat (staging seulement). Approbation du propriétaire nécessaire |
+| 1.44 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 2 : le puzzle de Zebron Kids (staging seulement). Approbation du propriétaire nécessaire |

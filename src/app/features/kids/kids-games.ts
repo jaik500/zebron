@@ -13,7 +13,9 @@
 import { formatMoney } from '../../core/country/money';
 
 export type KidsLanguage = 'fr' | 'en';
-export type KidsGameKey = 'count' | 'letters' | 'cameroon' | 'market';
+export type KidsGameKey = 'count' | 'letters' | 'cameroon' | 'market' | 'puzzle';
+/** The games made of 10 questions; the puzzle has its own rules (puzzle.ts). */
+export type KidsQuizKey = Exclude<KidsGameKey, 'puzzle'>;
 export type KidsAges = '4-7' | '8-12';
 /** Where the games are opened: /kids (site language) or /cm/jeux (French first). */
 export type KidsArea = 'kids' | 'cm';
@@ -27,6 +29,8 @@ export interface KidsGame {
   /** Address under /cm/jeux. */
   slugFr: string;
   ages: KidsAges;
+  /** Also shown to the other age group (a game with easy and hard levels). */
+  alsoAges?: KidsAges;
   /** Big picture on the game's card (emoji). */
   emoji: string;
 }
@@ -36,6 +40,7 @@ export const KIDS_GAMES: readonly KidsGame[] = [
   { key: 'letters', slugEn: 'letters', slugFr: 'lettres', ages: '4-7', emoji: '🔤' },
   { key: 'cameroon', slugEn: 'cameroon', slugFr: 'cameroun', ages: '8-12', emoji: '🗺️' },
   { key: 'market', slugEn: 'market', slugFr: 'marche', ages: '8-12', emoji: '🧺' },
+  { key: 'puzzle', slugEn: 'puzzle', slugFr: 'puzzle', ages: '4-7', alsoAges: '8-12', emoji: '🧩' },
 ];
 
 /** Questions in one game. */
@@ -339,7 +344,7 @@ export function makeCameroonRounds(language: KidsLanguage, random: Random): Kids
 }
 
 /** The 10 questions of a game, in the child's language. */
-export function makeRounds(key: KidsGameKey, language: KidsLanguage, random: Random = Math.random): KidsRound[] {
+export function makeRounds(key: KidsQuizKey, language: KidsLanguage, random: Random = Math.random): KidsRound[] {
   switch (key) {
     case 'count':
       return makeCountRounds(language, random);
