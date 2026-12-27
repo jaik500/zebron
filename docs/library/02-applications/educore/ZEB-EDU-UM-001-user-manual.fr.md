@@ -51,6 +51,8 @@ des notes sur 20. Tout peut être modifié.
 **Une autre école :** **Paramètres → École → Ajouter une autre école**
 (propriétaire de l’organisation, 10 au maximum). Choisissez l’école en haut à droite.
 
+La bande avec le nom de l’école, l’année scolaire et votre rôle reste en haut quand vous faites défiler la page.
+
 ## 3. Paramètres
 
 | Page | Ce que vous modifiez |
@@ -283,4 +285,4 @@ la suppression des données de l’école par vous-même.
 | 0.4 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 8 : images de staging |
 | 0.5 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 9 : notes, moyennes, rangs et clôture d’un trimestre (staging seulement) |
 | 0.6 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 9 : images de staging ; le bouton Rétablir porte son vrai nom |
-| 0.7 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 10 : les bulletins (staging seulement) |
+| 0.7 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 10 : les bulletins ; le nom de l’école reste en haut (staging seulement) |

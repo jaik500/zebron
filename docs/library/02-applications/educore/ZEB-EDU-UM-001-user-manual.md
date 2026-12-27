@@ -50,6 +50,8 @@ of 20. All of it can be changed.
 **Another school:** **Settings → School → Add another school** (owner of the
 organization, 10 at most). Choose the school at the top right.
 
+The band with the school's name, the school year and your role stays at the top while you scroll.
+
 ## 3. Settings
 
 | Page | What you change |
@@ -270,4 +272,4 @@ yourself.
 | 0.4 | 2026-12-26 | Zebron platform team (written with Claude) | Chapter 8: pictures from staging |
 | 0.5 | 2026-12-26 | Zebron platform team (written with Claude) | Chapter 9: marks, averages, ranks and closing a term (staging only) |
 | 0.6 | 2026-12-26 | Zebron platform team (written with Claude) | Chapter 9: pictures from staging |
-| 0.7 | 2026-12-27 | Zebron platform team (written with Claude) | Chapter 10: report cards (staging only) |
+| 0.7 | 2026-12-27 | Zebron platform team (written with Claude) | Chapter 10: report cards; the school's name stays at the top (staging only) |
