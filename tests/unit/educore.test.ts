@@ -1,9 +1,11 @@
 import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
+import { isRequestableApplication } from '../../functions/src/application-provisioning-policy';
 import * as server from '../../functions/src/educore/educore-core';
 import { EDUCORE_NAME as SERVER_NAME } from '../../functions/src/educore/educore-name';
 import { EDUCORE_NAME } from '../../src/app/core/config/educore-name';
+import { APPLICATION_DEFINITIONS, isApplicationOpen } from '../../src/app/core/registries/application.registry';
 import { FR_EDUCORE } from '../../src/app/core/i18n/fr/educore';
 import { FRENCH as FRENCH } from '../../src/app/core/i18n/fr';
 import { pupilTemplate, readPupils } from '../../src/app/features/educore/educore-csv';
@@ -180,16 +182,36 @@ describe('EduCore: finding a pupil', () => {
   });
 });
 
-describe('EduCore stays on staging', () => {
+describe('EduCore on zebron.org is a preview for platform administrators', () => {
+  it('can be requested there by a platform administrator only', () => {
+    // The tests run outside the staging project, as production does.
+    expect(isRequestableApplication('educore')).toBe(false);
+    expect(isRequestableApplication('educore', true)).toBe(true);
+    expect(isRequestableApplication('unknown', true)).toBe(false);
+    expect(isRequestableApplication('pos')).toBe(true);
+  });
+
+  it('opens there for a platform administrator only', () => {
+    const educore = APPLICATION_DEFINITIONS.find((item) => item.id === 'educore')!;
+    expect(educore.adminPreview).toBe(true);
+    expect(isApplicationOpen({ ...educore, enabled: false }, true)).toBe(true);
+    expect(isApplicationOpen({ ...educore, enabled: false }, false)).toBe(false);
+    expect(isApplicationOpen({ ...educore, enabled: false, adminPreview: undefined }, true)).toBe(false);
+    expect(APPLICATION_DEFINITIONS.filter((item) => item.adminPreview).map((item) => item.id)).toEqual(['educore']);
+  });
+
   it('is off in the production policy and the production registry', () => {
-    expect(readFileSync('functions/src/application-provisioning-policy.ts', 'utf8')).toMatch(/educore[\s\S]{0,400}GCLOUD_PROJECT === "zebron-staging"/);
+    expect(readFileSync('functions/src/application-provisioning-policy.ts', 'utf8')).toMatch(/educore[\s\S]{0,500}GCLOUD_PROJECT === "zebron-staging"/);
     expect(readFileSync('src/app/core/registries/application.registry.ts', 'utf8')).toMatch(/id: 'educore'[\s\S]{0,900}enabled: !isProductionEnvironment\(\)/);
   });
 
   it('keeps its help articles out of the import on zebron.org', () => {
     const articles = GUIDE_ARTICLES.filter((article) => /educore/i.test(article.slug + article.title));
     expect(articles.length).toBeGreaterThan(5);
-    expect(articles.filter((article) => !article.stagingOnly).map((article) => article.slug)).toEqual([]);
+    // Only the note for Zebron's own administrators is imported there.
+    const released = articles.filter((article) => !article.stagingOnly);
+    expect(released.map((article) => article.slug)).toEqual(['educore-preview']);
+    expect(released[0].audience).toEqual(['support']);
     expect(readFileSync('src/app/features/admin/pages/knowledge/guide-import/knowledge-guide-import.component.ts', 'utf8')).toContain('!article.stagingOnly || !isProductionEnvironment()');
   });
 });

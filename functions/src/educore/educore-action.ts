@@ -17,6 +17,7 @@
 import "../firebase-admin";
 
 import {CallableRequest, HttpsError, onCall} from "firebase-functions/v2/https";
+import {isProduction} from "../environment";
 import {ORGANIZATION_ROLE_RANK, loadOrganizationCaller} from "../organization-caller";
 import {Data, EducoreError, refuseRole} from "./educore-core";
 import {FEE_ACTIONS} from "./educore-fees";
@@ -39,6 +40,10 @@ export async function runEducoreAction(request: CallableRequest<unknown>): Promi
       loadOrganizationCaller(request, organizationId, ORGANIZATION_ROLE_RANK.org_member, "You are not a member of this organization."),
       educoreHome(organizationId),
     ]);
+    // Not released: in production only Zebron's administrators try it, with invented pupils.
+    if (isProduction() && !caller.isPlatformAdmin) {
+      throw new EducoreError("ZEDU-ACC-005", "This application is a preview for Zebron's administrators only.", "permission-denied");
+    }
     // Zebron's own administrators have no access to a school without a role in it.
     if (!caller.role) throw refuseRole();
     if (!home) throw new EducoreError("ZEDU-ACC-001", "This application is not switched on for this organization.", "failed-precondition");

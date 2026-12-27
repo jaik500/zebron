@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.40
+version: 1.41
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -219,6 +219,14 @@ are under **View/Edit → Appearance**.
   change only with the whole organization.
 - Zebron does not bill subscriptions yet, so nothing suspends an organization
   automatically.
+
+**EduCore preview.** Zebron EduCore (school management) is not offered yet. On
+zebron.org only platform administrators see it, to evaluate it. In an
+organization you own: **Contract & Billing → Applications → Zebron EduCore**,
+send the request, then approve it under **Admin → Partner Requests**. A yellow
+note on every page says that it is a preview. **Enter invented pupils only**,
+never a real one, and give no role in the school to anyone who is not a
+platform administrator. To take it away again, suspend the application.
 
 **Partner requests** (**Admin → Partner Requests**)
 
@@ -788,3 +796,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.40 | 2026-12-26 | Zebron platform team (written with Claude) | Management dashboard: on phones, ⋮ is in the green bar. Owner approval needed |
 | 1.40 | 2026-12-26 | Zebron owner | Approved 1.40 ("i approve") |
 | 1.40 | 2026-12-26 | Zebron owner | Approved 1.16 to 1.39 ("Approve them all") |
+| 1.41 | 2026-12-27 | Zebron platform team (written with Claude) | §6: the EduCore preview for platform administrators. Owner approval needed |

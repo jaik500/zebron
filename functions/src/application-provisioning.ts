@@ -434,7 +434,9 @@ async function provisionOneApplication(
     };
   }
 
-  if (!policy.enabled) {
+  // A preview is switched on only by a platform administrator's completed
+  // request: automatic provisioning leaves it out (canAutomaticallyProvision).
+  if (!policy.enabled && !policy.adminPreview) {
     return {
       applicationId,
       status: "skipped",

@@ -529,8 +529,10 @@ export const APPLICATION_DEFINITIONS: ApplicationDefinition[] = [
     permissions: [],
     features: [],
     version: 1,
-    // Being built (ZEB-EDU-ARC-001 section 7): staging only until the owner releases it.
+    // Not offered on zebron.org until the owner releases it (ZEB-EDU-ARC-001
+    // section 7): there, only Zebron's platform administrators open it.
     enabled: !isProductionEnvironment(),
+    adminPreview: true,
   },
 
   // ===========================================================================
@@ -666,6 +668,11 @@ export function getApplicationCapabilities(
   return APPLICATION_DEFINITIONS.filter(
     application => application.parent === parentId,
   );
+}
+
+/** Enabled, or a preview and the person is a platform administrator. */
+export function isApplicationOpen(application: ApplicationDefinition, isPlatformAdmin: boolean): boolean {
+  return application.enabled || (application.adminPreview === true && isPlatformAdmin);
 }
 
 /**
