@@ -3,13 +3,13 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.88
+version: 1.89
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-27
 created: 2026-12-05
-last_reviewed: 2026-12-26
+last_reviewed: 2026-12-27
 next_review: 2027-06-06
 classification: Public
 language: fr
@@ -675,6 +675,32 @@ ouvertes pour le moment.**
   des prix plus élevés. Zebron paie à la main après avoir vérifié les comptes
   et les numéros. La fraude annule tous les points.
 
+### Quiz de la semaine
+
+Un quiz scolaire gratuit dans RondConnect : cinq questions, un seul essai.
+Ouvrez-le depuis la publication qui l’annonce, ou sur `/community/quiz`. Il n’y
+a pas de quiz chaque semaine ; la page indique quand le prochain ouvre.
+
+- **Jouer** : choisissez une réponse à chaque question, puis appuyez sur
+  **Envoyer mes réponses**. Ensuite, rien ne peut être modifié. La page montre
+  le temps qui reste.
+- **Résultats** : environ 10 minutes après la fermeture, vous voyez votre
+  score, les bonnes réponses expliquées et le nombre de personnes qui ont eu
+  cinq bonnes réponses. Personne ne voit rien avant.
+- **Badges** : cinq bonnes réponses donnent un badge ; des semaines à la suite
+  forment une série. Les deux sont dans **Mes points** (`/rewards/me`).
+- **Une question fausse** : **Signaler cette question**. Si elle est retirée,
+  elle compte comme juste pour tout le monde.
+- **Les prix ne sont pas encore activés.** Quand ils le seront, la page le dira
+  avant que vous répondiez : les personnes qui ont cinq bonnes réponses, 15 ans
+  ou plus et qui vivent au Cameroun choisissent un numéro caché, et certains
+  numéros gagnent des points (1 point = 1 FCFA). Vous donnez une seule fois
+  votre pseudo, votre date de naissance et votre numéro MTN ou Orange, avant de
+  choisir. Les gagnants sont affichés par leur pseudo, jamais par leur vrai
+  nom. Les points s’échangent dans **Mes points** et sont payés à la main sous
+  14 jours ; avant 18 ans, uniquement en crédit ou en données. Les autres
+  jouent pour les badges.
+
 ## 10. Le blog
 
 **Blog** dans le menu, ou `/blog`. Cherchez ou choisissez un sujet (**Tous** reste au début ; touchez **›** pour voir plus de sujets) ; **Read
@@ -899,3 +925,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.87 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : la recherche des histoires est sur zebron.org ; son image. Approbation du propriétaire nécessaire |
 | 1.88 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : la recherche des jeux éducatifs est sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.88 | 2026-12-27 | Zebron owner | Approuvé 1.85 à 1.88 ("Approve 1.85 to 1.88") |
+| 1.89 | 2026-12-27 | Zebron platform team (rédigé avec Claude) | §9 : Quiz de la semaine. Approbation du propriétaire nécessaire |

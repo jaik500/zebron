@@ -3,13 +3,13 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.42
+version: 1.43
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-26
 created: 2026-12-23
-last_reviewed: 2026-12-26
+last_reviewed: 2026-12-27
 next_review: 2027-06-23
 classification: Internal
 language: en
@@ -456,6 +456,8 @@ correctly to a report.
 5. As an administrator: **Reports** → **Hide**, **Remove**, **Dismiss**, then
    **Restore**.
 6. **Rewards**: what the page says when no campaign is open.
+7. **Quiz of the Week** (staging only): /community/quiz, one try, badges on **My
+   points**. Prizes are not switched on: do not promise them.
 
 **Exercise (staging)**, in pairs
 
@@ -891,6 +893,66 @@ site, and say who acts at each step.
 **Read more:** UM-002 §4. Articles: "Entering and publishing the prices of Zebron
 applications", "Prices of Zebron applications: where to see them and how to
 start".
+
+---
+
+### The weekly quiz, from the questions to the result (20 minutes, staging only)
+
+**Who it is for:** platform administrators. **You need:** the role **Platform
+Administrator** on staging, a second person with a member account, and five
+invented questions.
+
+**Afterwards you can:** prepare a quiz, announce it, follow it, handle a report
+and say who acts at each step.
+
+| Step | Who | Page | What the others then see |
+| --- | --- | --- | --- |
+| 1. Write five questions, English and French | Zebron | Admin → Pick a Number → **New quiz** | Nothing |
+| 2. Check them | A teacher; their name goes under **Checked by** | Outside Zebron | Nothing |
+| 3. **Save and schedule** | The person who prepares it | The page of the quiz | /community/quiz says when it opens |
+| 4. **Copy the RondConnect post**, publish it | Platform administrator | RondConnect | The post with the link |
+| 5. Answer, **Send my answers** | Members | /community/quiz | Nothing before closing |
+| 6. Read the reports the same day | Platform administrator | **Reports**, then the quiz | A withdrawn question counts as right for everyone |
+| 7. The result | Automatic, within 10 minutes | /community/quiz | Score, answers, badge |
+
+The quiz is complete when its page says **Finished**.
+
+**Exercise (staging)**
+
+1. Prepare a quiz named by its opening date, with one mistake in question 5, and
+   schedule it a few minutes from now.
+2. Your partner opens it, sends the answers, and tries to send again.
+3. As another administrator, open the quiz: what do you see under **Questions
+   and answers**?
+4. After closing, your partner reports question 5. Withdraw it and close the
+   report. Look at your partner's score again.
+
+**Common mistakes**
+
+- Scheduling questions no teacher checked.
+- Pressing **Show answers now** out of curiosity. Your name and reason are kept,
+  and you cannot take part.
+- Reading the reports after the check is over: a question can no longer be
+  withdrawn.
+- Promising prizes. They are off until the owner turns them on.
+
+**Check**
+
+1. A member asks for their score before closing. What do you answer?
+2. Can a member send the answers again because of a mistake?
+3. Who decides that prizes begin?
+4. A member with prize points wants their account deleted. What comes first?
+
+**Answers**
+
+1. Nobody has a score before closing, not even Zebron staff.
+2. No. One try for everyone.
+3. The Zebron owner, after the rules on prizes by chance were checked.
+4. **Prizes** → **One member** → **Pay everything**, or **Points given up** if the
+   member confirms it.
+
+**Read more:** UM-002 §11, UM-003 §9. Articles: "Admin → Pick a Number: running
+the weekly quiz", "The Quiz of the Week in RondConnect".
 
 ---
 
@@ -1506,3 +1568,4 @@ switch to the class lists (whole process)".
 | 1.40 | 2026-12-27 | Zebron platform team (written with Claude) | Module 2: search box of Zebron Stories released. Owner approval needed |
 | 1.41 | 2026-12-27 | Zebron platform team (written with Claude) | Module 2: search box of Zebron Kids released. Owner approval needed |
 | 1.42 | 2026-12-27 | Zebron platform team (written with Claude) | Module 18, fourth part: report cards in EduCore (staging only). Owner approval needed |
+| 1.43 | 2026-12-27 | Zebron platform team (written with Claude) | Module 9 and module 15: the weekly quiz, from the questions to the result (staging only). Owner approval needed |

@@ -3,13 +3,13 @@ id: ZEB-PLT-UM-002
 title: "Zebron: Platform administrator manual"
 application: Platform
 type: User manual
-version: 1.41
+version: 1.42
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-26
 created: 2026-12-05
-last_reviewed: 2026-12-26
+last_reviewed: 2026-12-27
 next_review: 2027-06-06
 classification: Internal
 language: en
@@ -500,6 +500,36 @@ when someone's safety is at risk.
   over it.
 - A member's number cannot be changed from this page yet; ask a developer.
 
+### Weekly quiz (Pick a Number)
+
+**Admin → Pick a Number** (`/admin/quiz`) runs the Quiz of the Week in
+RondConnect (members: ZEB-PLT-UM-003 §9; plan: ZEB-PLT-STR-002). Zebron
+closes, marks and finishes each quiz by itself, within about 10 minutes.
+
+1. **New quiz**: five questions in English and French, four choices each, an
+   explanation, and the name of the teacher under **Checked by**. A quiz that
+   no teacher checked is not scheduled.
+2. Choose when it **Opens**, then **Save and schedule**.
+3. **Copy the RondConnect post** and publish it as a post.
+4. While it is open: **Keep open longer** or **Cancel this quiz**, with a
+   reason.
+5. After closing, open the quiz: **Questions and answers** (with how many
+   chose each), **Qualified**, **Picked**, **Winners**, **Export CSV**. Read
+   the **Reports** tab the same day: a wrong question can be **withdrawn**
+   only until the check is over.
+
+- Until the quiz closes, only the people who prepare it (two at most) see the
+  answers. **Show answers now** needs a reason, which is kept. Whoever has
+  seen the answers cannot take part.
+- **Prizes are off.** Only the owner has them turned on, after the rules on
+  prizes by chance were checked (**Settings** → **Prizes on**). Then, under
+  **Prizes** → **To pay**: pay by hand, press **Paid** and give the
+  reference; or **Refuse** with a reason. Under 18: airtime or data only.
+  Nobody answers their own request.
+- An account with prize points cannot be deleted (ZPLT-QUZ-025). Find the
+  member under **Prizes** → **One member**, then **Pay everything** or
+  **Points given up**, and delete the account afterwards.
+
 ## 12. Resource listings
 
 **Admin → Resources**:
@@ -797,3 +827,4 @@ Check **Admin → Organizations** for the reason recorded with the suspension.
 | 1.40 | 2026-12-26 | Zebron owner | Approved 1.40 ("i approve") |
 | 1.40 | 2026-12-26 | Zebron owner | Approved 1.16 to 1.39 ("Approve them all") |
 | 1.41 | 2026-12-27 | Zebron platform team (written with Claude) | §6: the EduCore preview for platform administrators. Owner approval needed |
+| 1.42 | 2026-12-27 | Zebron platform team (written with Claude) | §11: the weekly quiz, Admin → Pick a Number. Owner approval needed |

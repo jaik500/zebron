@@ -3,7 +3,7 @@ id: ZEB-PLT-STR-002
 title: "Pick a Number / Choisis ton numéro: educational quiz game (plan)"
 application: Platform
 type: Strategy or roadmap
-version: 0.16
+version: 0.17
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -17,7 +17,7 @@ language: en
 
 # Pick a Number / Choisis ton numéro: educational quiz game (plan)
 
-**Status:** a plan for the owner's decision. Nothing is built. Building starts only on the owner's word. The decisions are in section 18.
+**Status:** the weekly quiz (phase 1, with the prize part switched off) is built on the owner's word of 27 December 2026; section 19.1 says what exists. The number game is still a plan: nothing of it is built. The decisions are in section 18.
 
 ## 1. Summary for the owner
 
@@ -976,6 +976,29 @@ Each phase is tested on staging in French and English on a phone, documented wit
 | **4. Cash and sponsors** | The badge rule of section 6.2; the live final, tried once with staff and no prize; sponsor pages and totals; a signed sponsorship agreement | A final was held, winners checked and paid, and the sponsor received a report without personal data |
 | **Later, if people ask** | Sets at BEPC, Probatoire, Baccalauréat and GCE level; school against school; playing a friend | Each has its own short plan |
 
+### 19.1 What is built
+
+On 27 December 2026 the owner ordered phase 1. It holds everything decided for the weekly quiz, including the prize part, which **starts switched off**. The owner turns it on, after the check of section 16.2. No quiz opens on zebron.org before a teacher has checked its questions.
+
+Built: the quiz page, badges and streaks, prize points and **Redeem** on `/rewards/me`, the pick of a hidden number, details before the pick, nicknames, badges only outside Cameroon, the settings, reports, payments by hand, and the page of each quiz in Admin.
+
+Choices made while building, where the plan was open or said something else. The owner can still change them:
+
+| Subject | What was built |
+| --- | --- |
+| Winning numbers nobody picked (open) | A setting. It starts on the draw, as recommended |
+| When prizes begin (open) | A switch. It starts off |
+| Age and country | Fixed when the answers are sent, not when the quiz closes: the country of the account, or one question when the account has none |
+| Nickname | Optional. Without one, the winner is "Player" and a number |
+| Approval of a payment by a second person | Not built. Nobody can answer their own request |
+| Phone numbers | One list with the rewards campaign: one account per number in both |
+| A wrong question found after the check | It can no longer be withdrawn; extra winning numbers are not built |
+| Who prepares and checks | The same administrator may prepare and schedule, but must name the teacher who checked |
+| Questions | Typed for each quiz. No question bank and no import |
+| Deleting an account | An administrator settles the prize points first; the deletion is refused until then |
+
+Still to do before the first prize: section 16.2, and App Check.
+
 ## 20. Related documents
 
 - `docs/CAMEROON-LAUNCH-REWARDS-PROPOSAL.md`: the rewards program
@@ -1004,3 +1027,4 @@ Each phase is tested on staging in French and English on a phone, documented wit
 | 0.14 | 2026-12-27 | Zebron platform team (written with Claude) | Decided by the owner: the weekly quiz is open with an incomplete profile; the details are needed before the pick (section 17.4). Added: how many hidden numbers are made, and members outside Cameroon. Decisions 20 and 21 added |
 | 0.15 | 2026-12-27 | Zebron platform team (written with Claude) | Decided by the owner: members outside Cameroon play for badges only. Decision 21 is now how Zebron decides that someone is in Cameroon; decisions 22 and 23 added |
 | 0.16 | 2026-12-27 | Zebron platform team (written with Claude) | The owner's requirement: an Admin page for each weekly quiz (section 12.2), also in steps 1 and 3 of section 19. Decision 24 added |
+| 0.17 | 2026-12-27 | Zebron platform team (written with Claude) | Phase 1 built, prizes switched off (section 19.1, with the choices made while building) |

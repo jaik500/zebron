@@ -59,6 +59,7 @@ import { RewardsService } from './rewards.service';
           <div class="rounded-2xl border border-dashed border-brand-line bg-white p-6 text-center" data-testid="rewards-closed">
             <p class="font-semibold text-navy">{{ 'Zebron rewards are not open at the moment.' | t }}</p>
             <p class="mt-1 text-sm text-slate-500">{{ 'Come back soon: the rules will be published here before the campaign starts.' | t }}</p>
+            <a routerLink="/rewards/me" class="mt-3 inline-flex h-10 items-center rounded-full border border-brand-line px-4 text-sm font-semibold text-brand hover:bg-brand-soft">{{ 'My points and quiz badges' | t }}</a>
           </div>
         } @else {
           <div class="grid grid-cols-1 gap-4 lg:grid-cols-3">

@@ -124,6 +124,7 @@ export const FR_QUIZ: Readonly<Record<string, string>> = {
   'Use my details from Zebron rewards': 'Utiliser mes informations des récompenses Zebron',
   'Your details are saved.': 'Vos informations sont enregistrées.',
 
+  'My points and quiz badges': 'Mes points et badges du quiz',
   Badges: 'Badges',
   'Weeks in a row': 'Semaines à la suite',
   'Best streak': 'Meilleure série',
