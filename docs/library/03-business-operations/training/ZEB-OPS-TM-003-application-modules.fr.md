@@ -1528,6 +1528,10 @@ trimestre est clôturé, le chef d’établissement le rouvre d’abord.
 3. **Publier**, puis **Imprimer la classe**, en français et en anglais. Une page par élève.
 4. Rouvrez le trimestre, corrigez une note, clôturez, **Publier**. Montrez la version 2, puis la version 1 sur la page de l’élève.
 
+![La page Bulletins pour la 6e A : la version déjà publiée, les boutons Aperçu, Publier et Imprimer la classe, puis une appréciation pour chaque élève](/images/guide/educore/cards-comments.fr.png)
+
+![Un bulletin sur papier : notes, moyennes, coefficients, points et rangs de chaque matière, puis la moyenne générale](/images/guide/educore/cards-paper.fr.png)
+
 **Exercice (staging)**
 
 1. Publiez les bulletins d’une classe avec trois élèves inventés, et gardez-les en PDF.

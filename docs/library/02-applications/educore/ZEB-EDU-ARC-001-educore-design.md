@@ -433,6 +433,21 @@ pupil, and writes one card per pupil. Printing reads one card per pupil.
 - No average of the year, and nothing is sent to parents.
 - Deleting a school's data (step 5) must also delete `cardNotes` and `reportCards`.
 
+### 13.4 Checked on staging
+
+As head, with the 20 invented pupils of 6e A:
+
+- remarks saved with and without a mark, cut at 60 characters, marks untouched; comments saved, kept when the term was opened again;
+- nothing to publish while the term is open; a preview marked "not published"; version 1 for 20 pupils, after which **Publish** is gone;
+- totals by hand: 212.45 points over 16 is 13.28, as on the page of averages;
+- one French mark corrected: version 2 for the class (223.65 over 16 is 13.98, rank 4 became 1); version 1, opened from the page of the pupil, was the same word for word;
+- the paper in French and in English; at A4 width the tallest of the 20 cards takes 185 mm of the 277 available, and nothing else of the page is printed. With invented cards printed to PDF: one page each, up to 30 subjects;
+- the school's name stays under Zebron's header at every position, phone and computer.
+
+Not repeated by signing in as a teacher, registrar or bursar: the rules tests and the server tests cover that they see no report card.
+
+Found and corrected: on a phone the paper made the whole page slide sideways; now only its table does.
+
 ## Revision history
 
 | Version | Date | Author | Change |
@@ -446,4 +461,4 @@ pupil, and writes one card per pupil. Printing reads one card per pupil.
 | 0.7 | 2026-12-26 | Zebron platform team (written with Claude) | Marks: what was checked on staging as head |
 | 0.8 | 2026-12-26 | Zebron platform team (written with Claude) | Marks: what was checked on staging as teacher |
 | 0.9 | 2026-12-27 | Zebron platform team (written with Claude) | Preview on zebron.org for platform administrators only (section 7) |
-| 0.10 | 2026-12-27 | Zebron platform team (written with Claude) | Section 13: remarks, comments, publishing and printing report cards (step 4) |
+| 0.10 | 2026-12-27 | Zebron platform team (written with Claude) | Section 13: remarks, comments, publishing and printing report cards (step 4); checked on staging |
