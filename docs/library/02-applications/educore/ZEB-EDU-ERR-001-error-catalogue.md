@@ -3,7 +3,7 @@ id: ZEB-EDU-ERR-001
 title: "Zebron EduCore: Error catalogue"
 application: Zebron EduCore
 type: Error catalogue
-version: 0.4
+version: 0.5
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -59,6 +59,8 @@ number.
 | ZEDU-MRK-005 | A pupil is no longer in the class | Low |
 | ZEDU-MRK-006 | The term is not closed | Low |
 | ZEDU-MRK-007 | The kinds of marks changed | Low |
+| ZEDU-CRD-001 | A comment cannot be saved | Low |
+| ZEDU-CRD-002 | Nothing new to publish | Low |
 
 ---
 
@@ -580,6 +582,38 @@ number.
 
 **Resolution:** None needed.
 
+## ZEDU-CRD-001: A comment cannot be saved
+
+| Field | Value |
+| --- | --- |
+| Severity | Low |
+| Message shown | "There is no comment to save." or "A pupil is not in the results of this term. Reload the page." |
+| Where | Marks → Report cards, **Save** |
+
+**Possible causes:** the term was opened and closed again while the page was open, and the pupil is no longer in the results.
+
+**What the person can do:** Reload the page and write the comment again.
+
+**Diagnostic steps (support):** None.
+
+**Resolution:** None needed.
+
+## ZEDU-CRD-002: Nothing new to publish
+
+| Field | Value |
+| --- | --- |
+| Severity | Low |
+| Message shown | "Nothing changed since the report cards were published." |
+| Where | Marks → Report cards, **Publish** |
+
+**Possible causes:** a colleague published a moment ago. A new version is made only after a correction or a new comment.
+
+**What the person can do:** Reload the page and press **Print the class**.
+
+**Diagnostic steps (support):** None.
+
+**Resolution:** None needed.
+
 ## Revision history
 
 | Version | Date | Author | Change |
@@ -588,3 +622,4 @@ number.
 | 0.2 | 2026-12-26 | Zebron platform team (written with Claude) | ZEDU-FEE-001 to 005 (fees) |
 | 0.3 | 2026-12-26 | Zebron platform team (written with Claude) | ZEDU-SET-006, 007 and ZEDU-MRK-001 to 007 (marks) |
 | 0.4 | 2026-12-27 | Zebron platform team (written with Claude) | ZEDU-ACC-005 (preview on zebron.org) |
+| 0.5 | 2026-12-27 | Zebron platform team (written with Claude) | ZEDU-CRD-001 and 002 (report cards) |

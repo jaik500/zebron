@@ -6,7 +6,7 @@ import { httpsCallable } from 'firebase/functions';
 
 import { I18nService } from '../../core/i18n/i18n.service';
 import { firebaseApp, firebaseAuth, firebaseFunctions } from '../../core/services/firebase-config';
-import { ClosedResults, FeeLine, MAY, OFFICE, Payment, Pupil, PupilAccount, PupilDetails, ROLES, Right, Role, STARTING_PARTS, School, SchoolClass, StaffPerson, Subject, Teaching, TwoNames, Year, byName, inSchoolOrder, matches, searchTerm, startingYear } from './educore-model';
+import { CardState, ClosedResults, FeeLine, MAY, OFFICE, Payment, Pupil, PupilAccount, PupilDetails, ROLES, ReportCard, Right, Role, STARTING_PARTS, School, SchoolClass, StaffPerson, Subject, Teaching, TwoNames, Year, byName, inSchoolOrder, matches, searchTerm, startingYear } from './educore-model';
 import { PupilMarks } from './educore-results';
 
 type Data = Record<string, unknown>;
@@ -289,10 +289,10 @@ export class EducoreService {
 
   // ---------------------------------------------------------- marks (owner, head; a teacher in their own subjects)
 
-  /** One subject of a class in a term, by pupil. Asked by its key, as the rules check it. */
-  async marksOf(classId: string, termId: string, subjectId: string): Promise<Record<string, PupilMarks>> {
+  /** One subject of a class in a term: marks and remarks by pupil. Asked by its key, as the rules check it. */
+  async marksOf(classId: string, termId: string, subjectId: string): Promise<{ marks: Record<string, PupilMarks>; remarks: Record<string, string> }> {
     const found = await getDocs(query(this.collection('marks'), where('key', '==', `${classId}_${subjectId}`), where('termId', '==', termId)));
-    return (found.docs[0]?.get('marks') ?? {}) as Record<string, PupilMarks>;
+    return { marks: found.docs[0]?.get('marks') ?? {}, remarks: found.docs[0]?.get('remarks') ?? {} };
   }
   /** Every subject of a class in a term (owner and head). */
   async marksOfTerm(classId: string, termId: string): Promise<Record<string, Record<string, PupilMarks>>> {
@@ -308,22 +308,47 @@ export class EducoreService {
     const found = await getDoc(this.document('classResults', `${classId}_${termId}`));
     return found.exists() ? (found.data() as ClosedResults) : null;
   }
-  /** 12.5 as the person writes it; an average always with two decimals. */
-  mark(value: number): string {
-    return value.toLocaleString(this.locale(), { maximumFractionDigits: 2, useGrouping: false });
+
+  // ---------------------------------------------------------- report cards (owner, head)
+
+  async cardState(classId: string, termId: string): Promise<CardState> {
+    const found = await getDoc(this.document('classTerms', `${classId}_${termId}`));
+    const cards = (found.get('cards') ?? {}) as Data;
+    return { closed: found.get('closed') === true, pending: found.get('cardsPending') === true || !number(cards['version']), version: number(cards['version']), on: text(cards['on']), byName: text(cards['byName']) };
   }
-  average(value: number): string {
-    return value.toLocaleString(this.locale(), { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: false });
+  async comments(classId: string, termId: string): Promise<Record<string, string>> {
+    return ((await getDoc(this.document('cardNotes', `${classId}_${termId}`))).get('comments') ?? {}) as Record<string, string>;
+  }
+  async cardsOfClass(classId: string, termId: string, version: number): Promise<ReportCard[]> {
+    const found = await getDocs(query(this.collection('reportCards'), where('key', '==', `${classId}_${termId}_${version}`)));
+    return found.docs.map((item) => item.data() as ReportCard);
+  }
+  /** Every card a pupil ever had, the newest first. */
+  async cardsOfPupil(pupilId: string): Promise<{ id: string; card: ReportCard }[]> {
+    const found = await getDocs(query(this.collection('reportCards'), where('pupilId', '==', pupilId)));
+    return found.docs.map((item) => ({ id: item.id, card: item.data() as ReportCard })).sort((a, b) => b.card.publishedOn.localeCompare(a.card.publishedOn) || b.card.version - a.card.version);
+  }
+  async card(id: string): Promise<ReportCard | null> {
+    const found = await getDoc(this.document('reportCards', id));
+    return found.exists() ? (found.data() as ReportCard) : null;
+  }
+
+  /** 12.5 as the person writes it; an average always with two decimals. */
+  mark(value: number, language?: string): string {
+    return value.toLocaleString(this.locale(language), { maximumFractionDigits: 2, useGrouping: false });
+  }
+  average(value: number, language?: string): string {
+    return value.toLocaleString(this.locale(language), { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: false });
   }
 
   money(amount: number): string {
     return `${amount.toLocaleString(this.locale())}\u00a0FCFA`;
   }
-  day(date: string): string {
-    return date ? new Date(`${date}T12:00:00`).toLocaleDateString(this.locale()) : '';
+  day(date: string, language?: string): string {
+    return date ? new Date(`${date}T12:00:00`).toLocaleDateString(this.locale(language)) : '';
   }
-  private locale(): string {
-    return this.i18n.language() === 'fr' ? 'fr-FR' : 'en-GB';
+  private locale(language: string = this.i18n.language()): string {
+    return language === 'fr' ? 'fr-FR' : 'en-GB';
   }
 
   // ---------------------------------------------------------- changes

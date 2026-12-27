@@ -219,6 +219,9 @@ security.
   (read by all), `rewardMembers/{uid}` + `ledger/{day}` (the member and platform
   admins read; functions write), server-only `rewardPayoutNumbers`,
   `rewardInviteCodes`, `rewardEvents`
+- Weekly quiz (`functions/src/weekly-quiz*.ts`), all server-only: `pickSettings`,
+  `pickWeekly/{id}` (+ private, entries, numbers), `pickPlayers`, `pickNames`,
+  `pickPrizePoints`, `pickTotals`, `pickReports`, `pickAudit`
 - `organizations/{id}` (+ applications, announcements, auditLogs,
   knowledgeArticles, inboundMessages, sentMessages, mailboxes, mailboxUsage,
   contract, stats, groups, trainingGroups)
@@ -328,6 +331,9 @@ role on the server (`requirePlatformAdministrator` and similar helpers).
   attachInvite, activeDay), rewardsAdminAction (Admin → Rewards) and the
   nightly computeRewardPoints (01:30 Douala), rules in `rewards-policy.ts`;
   `recordCommunityPostView` keeps `authorId` on view records for it
+- **Weekly quiz:** weeklyQuizAction (members), weeklyQuizAdminAction (Admin →
+  Pick a Number), weeklyQuizTick (every 10 minutes, one read when idle);
+  prizes are a setting that starts off (ZEB-PLT-STR-002)
 - **AI tools:** aiAssist, draftTopicContent (platform admins; monthly and
   daily limits in settings)
 - **Jobs:** syncUsajobsJobs, triggerUsajobsSync, verifyUsajobsCredentials (callable, platform admins; Admin → Jobs → ⋮ → Job providers). USAJOBS imports only IT, healthcare, finance/accounting and management series (one search per field, `usajobs-sectors.ts`) at entry, mid or senior level (`usajobs-levels.ts`: no executive pay plans, no GS-15-only, no director/chief titles); listings that stop qualifying are closed on the next sync. The sync reads and saves 100 listings at a time and runs with 512 MiB (memory rules: `docs/SCALING-AND-SECURITY-RUNBOOK.md`)
@@ -743,10 +749,10 @@ Proposed (6 Dec 2026, awaiting the owner's decisions): grow the public
 Community into a country-first professional network (profiles, communities,
 company pages), then a freelance services marketplace, reviews, payments and
 products: `docs/PROFESSIONAL-NETWORK-PLAN.md`.
-**Zebron EduCore** (school management; steps 1 to 3, with fees and marks, in the code since 26 December 2026, **offered on
+**Zebron EduCore** (school management; steps 1 to 4, with fees, marks and report cards, in the code since 27 December 2026, **offered on
 staging only, invented pupils only**; on zebron.org since 27 December 2026 a preview that only platform administrators see and use):
 schools, years and terms, subjects with coefficients, classes, marking scale, five roles per
-school, pupils one by one or from CSV, fees and receipts, marks with averages, ranks and closing a term. Pages `src/app/features/educore/`
+school, pupils one by one or from CSV, fees and receipts, marks with averages, ranks and closing a term, report cards published in fixed versions and printed by class. Pages `src/app/features/educore/`
 (`/partner/org/{org}/educore`); one callable `educoreAction` (`functions/src/educore/`)
 makes every write. Data in `tenants/{orgId}/schools/{school}` of the business data home,
 rules and indexes in the **zebron-pos repository**. Roles are in `staff/{uid}` of the school;

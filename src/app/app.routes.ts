@@ -854,6 +854,19 @@ export const routes: Routes = [
         loadComponent: () => import('./features/admin/pages/rewards/rewards-admin.component').then((m) => m.RewardsAdminComponent),
     },
     {
+        path: 'admin/quiz',
+        pathMatch: 'full',
+        canActivate: [adminGuard],
+        data: { title: 'Admin | Pick a Number' },
+        loadComponent: () => import('./features/admin/pages/quiz/quiz-admin.component').then((m) => m.QuizAdminComponent),
+    },
+    {
+        path: 'admin/quiz/:weekId',
+        canActivate: [adminGuard],
+        data: { title: 'Admin | Weekly quiz' },
+        loadComponent: () => import('./features/admin/pages/quiz/quiz-admin-week.component').then((m) => m.QuizAdminWeekComponent),
+    },
+    {
         path: 'admin/groups',
         canActivate: [adminGuard],
         data: { title: 'Admin | Groups' },
@@ -1053,6 +1066,17 @@ export const routes: Routes = [
         loadComponent: () => import('./features/community/pages/community-people/community-people.component').then((m) => m.CommunityPeopleComponent),
     },
     { path: 'community/members', redirectTo: '/community/people', pathMatch: 'full' },
+    // The Quiz of the Week (ZEB-PLT-STR-002, phase 1)
+    {
+        path: 'community/quiz',
+        canActivate: [authGuard, featureGuard, policyGuard('rondconnect')],
+        data: {
+            featureKey: 'community',
+            title: 'Zebron | Quiz of the Week',
+            header: 'RondConnect',
+        },
+        loadComponent: () => import('./features/quiz/weekly-quiz.component').then((m) => m.WeeklyQuizComponent),
+    },
     // -----------------------------------------------------
     // MY NETWORK: connections and invitations (signed-in members)
     // -----------------------------------------------------

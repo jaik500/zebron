@@ -23,7 +23,7 @@ export class EducoreError extends Error {
 }
 
 export const LIMITS = {
-  schools: 10, staff: 200, classes: 100, subjects: 80, classSubjects: 30, teaching: 40, classPupils: 200, importRows: 1000, importBatch: 200, terms: 6, bands: 12, years: 30, feeLines: 12, amount: 10_000_000, markParts: 6,
+  schools: 10, staff: 200, classes: 100, subjects: 80, classSubjects: 30, teaching: 40, classPupils: 200, importRows: 1000, importBatch: 200, terms: 6, bands: 12, years: 30, feeLines: 12, amount: 10_000_000, markParts: 6, remark: 60, comment: 200,
 } as const;
 
 // ------------------------------------------------------------ roles
@@ -272,6 +272,13 @@ export function checkMarks(value: unknown, partIds: ReadonlySet<string>, max: nu
     });
     return [pupilId, Object.fromEntries(marks)];
   }));
+}
+
+/** Short texts that changed, by pupil. An empty one is taken away (null). */
+export function checkTexts(value: unknown, max: number): Record<string, string | null> {
+  const rows = Object.entries((value && typeof value === "object" && !Array.isArray(value) ? value : {}) as Record<string, unknown>);
+  if (rows.length > LIMITS.classPupils) throw tooMany(LIMITS.classPupils);
+  return Object.fromEntries(rows.map(([pupilId, text]) => [pupilId, cleanText(text, max) || null]));
 }
 
 // ------------------------------------------------------------ pupils

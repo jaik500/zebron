@@ -1,0 +1,328 @@
+/* eslint-disable max-len */
+/**
+ * The rules of the weekly quiz (ZEB-PLT-STR-002, sections 12.1, 12.2 and 17).
+ * No Firebase here: tests/unit/weekly-quiz-core.test.ts.
+ */
+import {createHash, createHmac} from "crypto";
+
+export const HOUR_MS = 3600000;
+export const DAY_MS = 24 * HOUR_MS;
+/** Questions in one quiz, and choices for each question. */
+export const QUESTIONS = 5;
+export const CHOICES = 4;
+export const MIN_AGE = 15;
+/** The job acts this long after a closing time, so that answers on their way are in. */
+export const GRACE_MS = 60000;
+/** The nickname can be changed once in this time. */
+export const NICKNAME_EVERY_MS = 30 * DAY_MS;
+/** Answers and picks of people who did not win are deleted after this. */
+export const KEEP_ENTRIES_MS = 90 * DAY_MS;
+/** Winners' nicknames become "A player" after this. */
+export const KEEP_NAMES_MS = 365 * DAY_MS;
+/** "Redeemed so far" is shown once this many people have redeemed. */
+export const PEOPLE_BEFORE_TOTAL = 5;
+
+export type Checked<T> = {ok: true; value: T} | {ok: false; message: string};
+
+// ---------------------------------------------------------------------------
+// Settings
+// ---------------------------------------------------------------------------
+
+/** What happens to a winning number nobody picked. */
+export type Unpicked = "draw" | "next" | "none";
+
+export interface QuizSettings {
+  /** The quiz stays open (hours). */
+  openHours: number;
+  /** Time to check reported questions before the picking (hours). */
+  checkHours: number;
+  /** Picking a number stays open (days). */
+  pickDays: number;
+  /** Winning numbers. */
+  winners: number;
+  /** Prize points for each (1 point = 1 FCFA). */
+  prizePoints: number;
+  /** Smallest amount to redeem (points). */
+  minRedeem: number;
+  unpicked: Unpicked;
+  /** Off at release: the owner turns prizes on. */
+  prizesOn: boolean;
+}
+
+export const DEFAULT_SETTINGS: QuizSettings = {
+  openHours: 24, checkHours: 24, pickDays: 3, winners: 5, prizePoints: 500, minRedeem: 500, unpicked: "draw", prizesOn: false,
+};
+
+/** Lowest and highest value of each number, and its name in messages. */
+export const LIMITS: Record<"openHours" | "checkHours" | "pickDays" | "winners" | "prizePoints" | "minRedeem", [number, number, string]> = {
+  openHours: [1, 168, "Quiz stays open (hours)"],
+  checkHours: [1, 48, "Time to check reported questions (hours)"],
+  pickDays: [1, 5, "Picking stays open (days)"],
+  winners: [0, 20, "Winning numbers"],
+  prizePoints: [100, 5000, "Prize points for each"],
+  minRedeem: [100, 500, "Smallest amount to redeem (points)"],
+};
+type LimitKey = keyof typeof LIMITS;
+const LIMIT_KEYS = Object.keys(LIMITS) as LimitKey[];
+
+const whole = (value: unknown): value is number => typeof value === "number" && Number.isInteger(value);
+
+/** The stored settings, with the starting value for anything missing or out of range. */
+export function settingsFrom(data: Record<string, unknown> | undefined): QuizSettings {
+  const result = {...DEFAULT_SETTINGS};
+  for (const key of LIMIT_KEYS) {
+    const value = data?.[key];
+    if (whole(value) && value >= LIMITS[key][0] && value <= LIMITS[key][1]) result[key] = value;
+  }
+  if (data?.unpicked === "next" || data?.unpicked === "none") result.unpicked = data.unpicked;
+  result.prizesOn = data?.prizesOn === true;
+  return result;
+}
+
+/** Checks settings an administrator typed. */
+export function checkSettings(input: Record<string, unknown>): Checked<QuizSettings> {
+  for (const key of LIMIT_KEYS) {
+    const [low, high, label] = LIMITS[key];
+    const value = input[key];
+    if (!whole(value) || value < low || value > high) return {ok: false, message: `${label}: enter a whole number from ${low} to ${high}.`};
+  }
+  if (!["draw", "next", "none"].includes(input.unpicked as string)) return {ok: false, message: "Choose what happens to a winning number nobody picked."};
+  const value = settingsFrom(input);
+  if (value.prizesOn && value.openHours * HOUR_MS + value.checkHours * HOUR_MS + value.pickDays * DAY_MS > 7 * DAY_MS) {
+    return {ok: false, message: "The quiz, the check and the picking must take 7 days at most together, so that everything is finished before the next weekly quiz."};
+  }
+  return {ok: true, value};
+}
+
+// ---------------------------------------------------------------------------
+// A quiz and its times
+// ---------------------------------------------------------------------------
+
+export interface Text2 { en: string; fr: string }
+export interface Question { text: Text2; choices: Text2[]; answer: number; explanation: Text2 }
+
+const text2 = (value: unknown, max: number): Text2 => {
+  const data = (value ?? {}) as Record<string, unknown>;
+  const clean = (item: unknown) => typeof item === "string" ? item.replace(/\s+/g, " ").trim().slice(0, max) : "";
+  return {en: clean(data.en), fr: clean(data.fr)};
+};
+
+/** The questions as typed: always five, with missing parts left empty. */
+export function questionsFrom(input: unknown): Question[] {
+  const list = Array.isArray(input) ? input : [];
+  return Array.from({length: QUESTIONS}, (_, i) => {
+    const data = (list[i] ?? {}) as Record<string, unknown>;
+    const choices = Array.isArray(data.choices) ? data.choices : [];
+    const answer = data.answer;
+    return {
+      text: text2(data.text, 400),
+      choices: Array.from({length: CHOICES}, (_c, c) => text2(choices[c], 160)),
+      answer: whole(answer) && answer >= 0 && answer < CHOICES ? answer : -1,
+      explanation: text2(data.explanation, 600),
+    };
+  });
+}
+
+/** What still has to be written before a quiz can be scheduled; empty when it is ready. */
+export function questionProblems(questions: Question[]): string[] {
+  const problems: string[] = [];
+  questions.forEach((question, index) => {
+    const at = `Question ${index + 1}`;
+    if (!question.text.en || !question.text.fr) problems.push(`${at}: write the question in English and in French.`);
+    if (question.choices.some((choice) => !choice.en || !choice.fr)) problems.push(`${at}: write the four choices in English and in French.`);
+    for (const language of ["en", "fr"] as const) {
+      const words = question.choices.map((choice) => choice[language].toLowerCase()).filter(Boolean);
+      if (new Set(words).size !== words.length) problems.push(`${at}: two choices are the same (${language === "en" ? "English" : "French"}).`);
+    }
+    if (question.answer < 0) problems.push(`${at}: mark the right answer.`);
+    if (!question.explanation.en || !question.explanation.fr) problems.push(`${at}: write the explanation in English and in French.`);
+  });
+  return problems;
+}
+
+export interface QuizTimes { opensAt: number; closesAt: number; picksOpenAt: number; endsAt: number }
+
+/** The times of a quiz. Without prizes it ends after the check of the questions. */
+export function timesFor(opensAt: number, settings: QuizSettings): QuizTimes {
+  const closesAt = opensAt + settings.openHours * HOUR_MS;
+  const picksOpenAt = closesAt + settings.checkHours * HOUR_MS;
+  return {opensAt, closesAt, picksOpenAt, endsAt: settings.prizesOn && settings.winners > 0 ? picksOpenAt + settings.pickDays * DAY_MS : picksOpenAt};
+}
+
+/** Whether two quizzes would run at the same time. */
+export function overlaps(a: Pick<QuizTimes, "opensAt" | "endsAt">, b: Pick<QuizTimes, "opensAt" | "endsAt">): boolean {
+  return a.opensAt < b.endsAt && b.opensAt < a.endsAt;
+}
+
+export type StoredStatus = "draft" | "scheduled" | "marking" | "checking" | "picking" | "done" | "cancelled";
+export type Phase = "draft" | "soon" | "open" | "counting" | "checking" | "picking" | "done" | "cancelled";
+
+/** What the person sees now: the stored status and the server's clock together. */
+export function phaseOf(status: StoredStatus, times: QuizTimes, now: number): Phase {
+  switch (status) {
+  case "scheduled": return now < times.opensAt ? "soon" : now < times.closesAt ? "open" : "counting";
+  case "marking": return "counting";
+  case "picking": return now < times.endsAt ? "picking" : "counting";
+  default: return status;
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Each person's own order
+// ---------------------------------------------------------------------------
+
+/**
+ * A repeatable random number source: the same key and label always give the
+ * same numbers.
+ */
+function numbersFrom(key: string, label: string): (below: number) => number {
+  let counter = 0;
+  return (below) => {
+    // Refuse the last incomplete range, so every value is equally likely.
+    const limit = Math.floor(0x100000000 / below) * below;
+    for (;;) {
+      const value = createHmac("sha256", key).update(`${label}|${counter++}`).digest().readUInt32BE(0);
+      if (value < limit) return value % below;
+    }
+  };
+}
+
+/** A shuffled copy of 0..count-1. */
+export function shuffled(count: number, key: string, label: string): number[] {
+  const list = Array.from({length: count}, (_, i) => i);
+  const next = numbersFrom(key, label);
+  for (let i = count - 1; i > 0; i--) {
+    const j = next(i + 1);
+    [list[i], list[j]] = [list[j], list[i]];
+  }
+  return list;
+}
+
+export interface PersonalOrder { questions: number[]; choices: number[][] }
+
+/** The order of the questions and choices for one person: "1B, 2A" is of no use to a friend. */
+export function orderFor(weekId: string, uid: string): PersonalOrder {
+  const key = `${weekId}|${uid}`;
+  return {
+    questions: shuffled(QUESTIONS, key, "questions"),
+    choices: Array.from({length: QUESTIONS}, (_, q) => shuffled(CHOICES, key, `choices${q}`)),
+  };
+}
+
+/** Answers as sent (positions on the person's screen) to the stored order; null when they are not complete. */
+export function answersFromScreen(sent: unknown, order: PersonalOrder): number[] | null {
+  if (!Array.isArray(sent) || sent.length !== QUESTIONS) return null;
+  const result = new Array<number>(QUESTIONS).fill(-1);
+  for (let position = 0; position < QUESTIONS; position++) {
+    const choice = sent[position];
+    if (!whole(choice) || choice < 0 || choice >= CHOICES) return null;
+    const question = order.questions[position];
+    result[question] = order.choices[question][choice];
+  }
+  return result;
+}
+
+/** How many answers are right. A withdrawn question counts as right for everyone. */
+export function scoreOf(answers: number[], right: number[], withdrawn: number[]): number {
+  return right.filter((answer, index) => withdrawn.includes(index) || answers[index] === answer).length;
+}
+
+// ---------------------------------------------------------------------------
+// Badges and streaks
+// ---------------------------------------------------------------------------
+
+export interface BadgeState { badges: string[]; streak: number; bestStreak: number; lastPerfectSeq: number }
+
+/** Adds the badge of a quiz. The same quiz again changes nothing. */
+export function addBadge(state: BadgeState, weekId: string, seq: number): BadgeState {
+  if (state.badges.includes(weekId)) return state;
+  const streak = state.lastPerfectSeq === seq - 1 ? state.streak + 1 : 1;
+  return {badges: [...state.badges, weekId], streak, bestStreak: Math.max(state.bestStreak, streak), lastPerfectSeq: seq};
+}
+
+/** The streak now: it is over once a later quiz has been marked. */
+export function streakNow(state: BadgeState, lastSeq: number): number {
+  return state.lastPerfectSeq > 0 && state.lastPerfectSeq === lastSeq ? state.streak : 0;
+}
+
+// ---------------------------------------------------------------------------
+// The hidden numbers
+// ---------------------------------------------------------------------------
+
+export const sha256 = (value: string): string => createHash("sha256").update(value).digest("hex");
+
+/** Published before the quiz opens; the secret code cannot be found from it. */
+export const seedFingerprint = (seed: string): string => sha256(`zebron-quiz|${seed}`);
+
+/** The locked list of people who may pick, as a fingerprint. */
+export const listFingerprint = (weekId: string, uids: string[]): string => sha256(`${weekId}|${[...uids].sort().join(",")}`);
+
+/**
+ * The winning numbers (1 to count), from the secret code and the locked list.
+ * Anyone can repeat this once the code is published.
+ */
+export function winningNumbers(seed: string, weekId: string, list: string, count: number, winners: number): number[] {
+  return shuffled(count, seed, `win|${weekId}|${list}|${count}`).slice(0, Math.min(winners, count)).map((n) => n + 1).sort((a, b) => a - b);
+}
+
+/** The draw after closing: which of the picked numbers that did not win receive a prize nobody picked. */
+export function extraWinners(seed: string, weekId: string, lostNumbers: number[], prizes: number): number[] {
+  const sorted = [...lostNumbers].sort((a, b) => a - b);
+  return shuffled(sorted.length, seed, `extra|${weekId}|${sorted.join(",")}`).slice(0, Math.max(0, prizes)).map((i) => sorted[i]).sort((a, b) => a - b);
+}
+
+/** What is given at closing. */
+export function closePicks(input: {seed: string; weekId: string; winning: number[]; picked: number[]; unpicked: Unpicked}): {extra: number[]; toNext: number} {
+  const left = input.winning.filter((n) => !input.picked.includes(n)).length;
+  if (!left || input.unpicked === "none") return {extra: [], toNext: 0};
+  if (input.unpicked === "next") return {extra: [], toNext: left};
+  const extra = extraWinners(input.seed, input.weekId, input.picked.filter((n) => !input.winning.includes(n)), left);
+  return {extra, toNext: left - extra.length};
+}
+
+// ---------------------------------------------------------------------------
+// People
+// ---------------------------------------------------------------------------
+
+/** Why someone with five right answers does not pick a number; "" when they may. */
+export type NoPick = "" | "young" | "abroad" | "staff";
+
+export function noPickReason(person: {staff: boolean; ageOk: boolean; inCameroon: boolean}): NoPick {
+  return person.staff ? "staff" : !person.ageOk ? "young" : !person.inCameroon ? "abroad" : "";
+}
+
+/** Words no nickname may contain (letters only, accents removed). */
+const BLOCKED = [
+  "zebron", "admin", "moderat", "support", "formerplayer", "ancienjoueur",
+  "fuck", "shit", "bitch", "cunt", "nigg", "whore", "slut", "porn", "nazi", "hitler", "pussy", "faggot",
+  "putain", "salope", "connard", "encule", "merde", "batard", "niquer", "bordel", "couille",
+];
+/** Refused alone only: they are part of ordinary words and names (Monique, violet, grape). */
+const BLOCKED_ALONE = ["rape", "dick", "pute", "nique", "viol", "ass", "sex", "sexe", "con"];
+
+/** The key that makes nicknames unique: no accents, no capitals, only letters and digits. */
+export const nicknameKey = (name: string): string => name.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+
+/**
+ * Checks a nickname. No program can recognize a real name, so nicknames can
+ * also be reported.
+ */
+export function checkNickname(value: unknown): Checked<string> {
+  const name = typeof value === "string" ? value.trim() : "";
+  if (!/^[\p{L}\p{N}_-]{3,20}$/u.test(name)) return {ok: false, message: "A nickname has 3 to 20 letters or digits, without spaces."};
+  if ((name.match(/\p{N}/gu) ?? []).length > 5) return {ok: false, message: "A nickname has 5 digits at most, so that nobody gives a phone number."};
+  const key = nicknameKey(name);
+  if (key.length < 3) return {ok: false, message: "A nickname has 3 to 20 letters or digits, without spaces."};
+  if (/^(player|joueur)\d*$/.test(key)) return {ok: false, message: "Choose another nickname."};
+  const plain = key.replace(/0/g, "o").replace(/1/g, "i").replace(/3/g, "e").replace(/4/g, "a").replace(/5/g, "s");
+  if (BLOCKED.some((word) => key.includes(word) || plain.includes(word)) || BLOCKED_ALONE.includes(plain)) return {ok: false, message: "Choose another nickname."};
+  return {ok: true, value: name};
+}
+
+/** Checks an amount to redeem. */
+export function checkRedeem(points: unknown, balance: number, minRedeem: number): Checked<number> {
+  if (!whole(points) || points <= 0) return {ok: false, message: "Enter how many points you want to redeem."};
+  if (points < minRedeem) return {ok: false, message: "This is less than the smallest amount you can redeem."};
+  if (points > balance) return {ok: false, message: "You do not have that many prize points."};
+  return {ok: true, value: points};
+}

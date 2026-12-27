@@ -10,6 +10,9 @@ import { CountryService } from './country.service';
  *
  * - Browser only: the server renders the global page (robots and link
  *   previews keep it; the server doesn't know a country chosen on the device).
+ *   It sends the empty shell to IP addresses in Cameroon (src/server.ts), and
+ *   index.html hides the rendered page when the device says Cameroon
+ *   (zb-home-wait), so nobody sees the global page before /cm.
  * - Cameroon from any source (profile, the person's choice, IP address, time
  *   zone), except a visit that is Cameroon only because it opened /cm
  *   (source 'frontDoor'): those visitors go home to the global page.

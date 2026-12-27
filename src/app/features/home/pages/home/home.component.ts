@@ -12,7 +12,7 @@ import { firestore } from '../../../../core/services/firebase-config';
 import { LocalizationService } from '../../../../core/services/localization.service';
 import { CountryService } from '../../../../core/country/country.service';
 import { jobCountryCode, resourceCountry } from '../../../../core/country/country';
-import { AuthService } from '../../../../core/services/auth.service';
+import { AuthService, wasSignedIn } from '../../../../core/services/auth.service';
 import { RevealDirective } from '../../../../shared/directives/reveal.directive';
 
 import { HomeText, homeText } from './home.i18n';
@@ -178,9 +178,12 @@ interface HomeStat {
               {{ t().heroText }}
             </p>
 
-            <!-- Search: everything public on Zebron (/search) -->
+            <!-- Search: everything public on Zebron (/search). action and name: a search sent
+                 before the app has started still opens the results. -->
             <form
               role="search"
+              action="/search"
+              method="get"
               (submit)="search($event, searchBox.value)"
               class="home-rise mt-8 flex max-w-2xl items-center gap-2 rounded-2xl bg-white p-1.5 shadow-xl shadow-black/20 ring-1 ring-white/10 focus-within:ring-4 focus-within:ring-[#12BFC3]/40"
               style="--rise-delay: 300ms"
@@ -190,6 +193,7 @@ interface HomeStat {
               <input
                 #searchBox
                 id="home-search"
+                name="q"
                 type="search"
                 autocomplete="off"
                 [placeholder]="t().searchTry + ' “' + example() + '”'"
@@ -763,14 +767,15 @@ interface HomeStat {
 
   styles: [
     `
-      /* Hero entrance: each piece rises in after the one before. */
+      /* Hero entrance: each piece rises after the one before. No fade: the
+         words can be read as soon as the page arrives (slow phones). */
       .home-rise {
         animation: home-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
         animation-delay: var(--rise-delay, 0ms);
       }
       @keyframes home-rise {
-        from { opacity: 0; transform: translateY(16px); }
-        to { opacity: 1; transform: none; }
+        from { transform: translateY(16px); }
+        to { transform: none; }
       }
 
       /* The mirrored brand "e" with a gentle wobble now and then. */
@@ -881,8 +886,12 @@ export class HomeComponent {
   private readonly country = inject(CountryService);
   private readonly auth = inject(AuthService);
 
-  /** Show Create account / Sign in only to visitors who aren't signed in. */
-  protected readonly signedOut = computed(() => !this.auth.isLoading() && !this.auth.firebaseUser());
+  /**
+   * Show Create account / Sign in only to visitors who aren't signed in. Until
+   * that is known, what this device last knew: the server renders the page for
+   * a visitor, and the buttons don't move when the browser takes over.
+   */
+  protected readonly signedOut = computed(() => (this.auth.isLoading() ? !wasSignedIn() : !this.auth.firebaseUser()));
   /** Signed in: the name shown in "Signed in as …" (first or preferred name, else the display name or email). */
   protected readonly signedInName = computed(() => {
     if (this.auth.isLoading() || !this.auth.firebaseUser()) return null;

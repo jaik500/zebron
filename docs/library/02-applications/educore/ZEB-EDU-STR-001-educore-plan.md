@@ -3,7 +3,7 @@ id: ZEB-EDU-STR-001
 title: "Zebron EduCore: school management application (plan)"
 application: Zebron EduCore
 type: Strategy or roadmap
-version: 0.5
+version: 0.6
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -189,4 +189,5 @@ A scholarship says something about a family's situation, so it follows the right
 | 0.2 | 2026-12-26 | Zebron platform team (written with Claude) | Step 1 written: design ZEB-EDU-ARC-001 |
 | 0.3 | 2026-12-26 | Zebron platform team (written with Claude) | Step 2 (fees) started, on the owner's word ("Yes, start fees"): ZEB-EDU-ARC-001 section 11 |
 | 0.4 | 2026-12-26 | Zebron platform team (written with Claude) | Step 3 (marks) built, on the owner's word ("Yes, start marks"): ZEB-EDU-ARC-001 section 12 |
-| 0.5 | 2026-12-27 | Zebron platform team (written with Claude) | Section 10: awards, scholarships, clubs and other achievements of a pupil, accepted by the owner |
+| 0.5 | 2026-12-27 | Zebron platform team (written with Claude) | Step 4 (report cards) built, on the owner's word ("Yes, start"): ZEB-EDU-ARC-001 section 13 |
+| 0.6 | 2026-12-27 | Zebron platform team (written with Claude) | Section 10: awards, scholarships, clubs and other achievements of a pupil, accepted by the owner |

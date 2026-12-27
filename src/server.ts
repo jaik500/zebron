@@ -18,6 +18,7 @@ import { QuerySnapshot, Timestamp, getFirestore } from 'firebase-admin/firestore
 import { buildAppManifest, installableApp, isSafeOrganizationId } from './app/shared/app-install/installable-apps';
 import { ZEBRON_ENVIRONMENT } from './app/core/environment/environments';
 import { CountryCode, IP_COUNTRY_META, ZebronRequestContext } from './app/core/country/country';
+import { cameroonHome } from './server/cameroon-home';
 import { countryOfIp } from './server/ip-country';
 import { plainValue } from './server/plain-value';
 import { PAGE_SIZE, detachedText, readInPages } from './server/firestore-pages';
@@ -1318,6 +1319,10 @@ function requestIpCountry(req: express.Request): CountryCode | null {
   }
 }
 
+function addIpCountry(html: string, country: CountryCode): string {
+  return html.replace('</head>', `<meta name="${IP_COUNTRY_META}" content="${country}"></head>`);
+}
+
 /**
  * Add <meta name="zebron-ip-country"> to a page, for the browser
  * (CountryService); pages the browser builds (index.csr.html) need it too.
@@ -1326,16 +1331,18 @@ function requestIpCountry(req: express.Request): CountryCode | null {
 async function withIpCountry(response: Response, country: CountryCode | null): Promise<Response> {
   if (!country || !response.body || !(response.headers.get('content-type') ?? '').includes('text/html')) return response;
   const html = await response.text();
-  const meta = `<meta name="${IP_COUNTRY_META}" content="${country}">`;
   const headers = new Headers(response.headers);
   headers.delete('content-length');
   if (!headers.has('cache-control')) headers.set('Cache-Control', 'private, no-cache');
-  return new Response(html.includes('</head>') ? html.replace('</head>', `${meta}</head>`) : html, {
+  return new Response(addIpCountry(html, country), {
     status: response.status,
     statusText: response.statusText,
     headers,
   });
 }
+
+/** The home page for a visitor in Cameroon (src/server/cameroon-home.ts). */
+app.get('/', cameroonHome(join(browserDistFolder, 'index.csr.html'), requestIpCountry, addIpCountry));
 
 /**
  * Handle all other requests by rendering the Angular application.

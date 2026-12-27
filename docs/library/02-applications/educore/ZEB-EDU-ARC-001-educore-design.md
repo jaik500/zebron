@@ -3,7 +3,7 @@ id: ZEB-EDU-ARC-001
 title: "Zebron EduCore (design)"
 application: Zebron EduCore
 type: Architecture
-version: 0.9
+version: 0.10
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -120,7 +120,8 @@ the organization names a pupil by school number, never by name.
 
 | Step | Will add |
 | --- | --- |
-| Report cards | `reportCards/{id}`, made from the results kept when a term is closed (`classResults`, section 12), so that it never changes |
+| Report cards | Done: section 13 |
+| Overview of the head | Nothing new to store: read from what is there |
 
 `enrolments` says which class a pupil was in at any date, so a term's results stay
 with the class of that term after a move.
@@ -361,7 +362,7 @@ under Marks until the head opens them under **Settings → People** and saves.
 
 - **Marks do not follow a pupil who changes class** in the middle of a term. The new
   class starts without them; the head enters what should count.
-- Report cards, remarks and printing are step 4. The rules of real schools (absence,
+- Remarks, report cards and printing: section 13. The rules of real schools (absence,
   ranking a pupil without some subjects, sequences) must be compared with a blank
   Francophone and a blank Anglophone report card first.
 - No yearly average, no import of marks from a spreadsheet, no work without a connection.
@@ -389,6 +390,64 @@ now uses `--zb-app-nav-offset`), and "Subject" was shown as "Objet" in French, b
 the French texts of all applications share one list. A test now compares EduCore's
 French with what is shown.
 
+## 13. Report cards (step 4)
+
+### 13.1 Data
+
+| Document | Fields |
+| --- | --- |
+| `…/marks/{class}_{term}_{subject}` | Also `remarks`: by pupil, 60 characters at most |
+| `…/cardNotes/{class}_{term}` | `comments`: the head's words by pupil, 200 characters at most |
+| `…/classTerms/{class}_{term}` | Also `cards`: `version`, `on`, `byName`, `count`; and `cardsPending`: something changed since |
+| `…/reportCards/{class}_{term}_{pupil}_{version}` | Everything the paper shows, copied: school, class, pupil, scale, marks, averages, ranks, remarks, comment, version and the one it replaces. `key` is "class_term_version" |
+
+Only the owner and the head read `cardNotes` and `reportCards`. Writes go through
+`educoreAction`: `saveMarks` (remarks), `saveComments`, `publishCards`.
+
+### 13.2 Decisions
+
+| Question | Choice | Why |
+| --- | --- | --- |
+| From what is a card made? | From `classResults`, so only while the term is closed | The numbers are final |
+| After publishing | A card is never written again | Parent and school hold the same document |
+| A correction | Open again, correct, close, publish: version n+1 for the **whole class** | One mark changes the ranks and the class average of everybody |
+| Earlier versions | Kept, on the page of the pupil | The history can be shown |
+| Publishing twice without a change | Refused (ZEDU-CRD-002) | No version that says nothing |
+| Comments when a term is opened again | Kept | Nobody writes 60 comments twice |
+| No remark from the teacher | The word of the marking scale | No empty column |
+| Preview | The server makes the same cards without saving; the paper says "Preview, not published" | What is seen is what is published |
+| Language | That of the school first, chosen again when printing; the paper has its own words in both | The parents' language, not that of the person who prints |
+| Points | Average by coefficient, and their sum | Total points over total coefficients is the general average: a parent can check |
+| Paper | One A4 page for each pupil, up to 30 subjects; smaller type from 15 and from 21 | Handed out one by one |
+
+The audit log names the class, the term, the version and the number of cards: never a
+pupil, a remark or a comment.
+
+Cost: publishing reads the results, the comments, one document per subject and two per
+pupil, and writes one card per pupil. Printing reads one card per pupil.
+
+### 13.3 Not done, and known limits
+
+- The layout is Zebron's own. Absences, conduct, subjects in groups, the logo and the
+  official heading wait for a blank Francophone and a blank Anglophone report card.
+- No average of the year, and nothing is sent to parents.
+- Deleting a school's data (step 5) must also delete `cardNotes` and `reportCards`.
+
+### 13.4 Checked on staging
+
+As head, with the 20 invented pupils of 6e A:
+
+- remarks saved with and without a mark, cut at 60 characters, marks untouched; comments saved, kept when the term was opened again;
+- nothing to publish while the term is open; a preview marked "not published"; version 1 for 20 pupils, after which **Publish** is gone;
+- totals by hand: 212.45 points over 16 is 13.28, as on the page of averages;
+- one French mark corrected: version 2 for the class (223.65 over 16 is 13.98, rank 4 became 1); version 1, opened from the page of the pupil, was the same word for word;
+- the paper in French and in English; at A4 width the tallest of the 20 cards takes 185 mm of the 277 available, and nothing else of the page is printed. With invented cards printed to PDF: one page each, up to 30 subjects;
+- the school's name stays under Zebron's header at every position, phone and computer.
+
+Not repeated by signing in as a teacher, registrar or bursar: the rules tests and the server tests cover that they see no report card.
+
+Found and corrected: on a phone the paper made the whole page slide sideways; now only its table does.
+
 ## Revision history
 
 | Version | Date | Author | Change |
@@ -402,3 +461,4 @@ French with what is shown.
 | 0.7 | 2026-12-26 | Zebron platform team (written with Claude) | Marks: what was checked on staging as head |
 | 0.8 | 2026-12-26 | Zebron platform team (written with Claude) | Marks: what was checked on staging as teacher |
 | 0.9 | 2026-12-27 | Zebron platform team (written with Claude) | Preview on zebron.org for platform administrators only (section 7) |
+| 0.10 | 2026-12-27 | Zebron platform team (written with Claude) | Section 13: remarks, comments, publishing and printing report cards (step 4); checked on staging |

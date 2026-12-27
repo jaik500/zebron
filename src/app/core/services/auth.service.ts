@@ -28,6 +28,32 @@ import { AppearanceService } from '../appearance/appearance.service';
 import { Appearance, cleanAppearance } from '../appearance/appearance';
 
 /** Wait after sign-out before reloading (see protectOfflineData). */
+/**
+ * localStorage: someone is signed in on this device ('1', nothing about who).
+ * Known before Firebase answers, so the home page starts with the right
+ * buttons (index.html, HomeComponent). Never used to allow anything.
+ */
+const SIGNED_IN_KEY = 'zebron.signedIn';
+
+function rememberSignedIn(signedIn: boolean): void {
+  try {
+    if (typeof localStorage === 'undefined') return;
+    if (signedIn) localStorage.setItem(SIGNED_IN_KEY, '1');
+    else localStorage.removeItem(SIGNED_IN_KEY);
+  } catch {
+    // Storage blocked: the home page starts as for a visitor.
+  }
+}
+
+/** Someone was signed in on this device at the last visit (a hint for the first view only). */
+export function wasSignedIn(): boolean {
+  try {
+    return typeof localStorage !== 'undefined' && localStorage.getItem(SIGNED_IN_KEY) === '1';
+  } catch {
+    return false;
+  }
+}
+
 const SIGN_OUT_RELOAD_DELAY_MS = 400;
 
 @Injectable({
@@ -124,6 +150,7 @@ export class AuthService {
         );
 
         this.protectOfflineData(firebaseUser);
+        rememberSignedIn(!!firebaseUser);
 
         // --------------------------------------------------------
         // No authenticated Firebase user.

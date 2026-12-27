@@ -940,6 +940,14 @@ export class AdminDashboardComponent {
     },
 
     {
+      title: 'Pick a Number',
+      description: 'The weekly quiz in RondConnect: questions, who qualified, picked and won, prize points to pay, reports and settings.',
+      route: '/admin/quiz',
+      actionLabel: 'Open the quiz',
+      icon: 'quiz',
+    },
+
+    {
       title: 'Groups',
       description: 'Groups members made in RondConnect: reported groups, close or reopen them, and set a member\'s group limit.',
       route: '/admin/groups',

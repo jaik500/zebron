@@ -3,13 +3,13 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.88
+version: 1.89
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-27
 created: 2026-12-05
-last_reviewed: 2026-12-26
+last_reviewed: 2026-12-27
 next_review: 2027-06-06
 classification: Public
 language: en
@@ -595,6 +595,29 @@ dates, the points and the rules. When no campaign is running, the page says
   Mobile Money); the top 10 after review receive larger prizes. Zebron pays
   by hand after checking accounts and numbers. Fraud voids all points.
 
+### Quiz of the Week
+
+A free school quiz in RondConnect: five questions, one try. Open it from the
+post that announces it, or at `/community/quiz`. There is not a quiz every
+week; the page says when the next one opens.
+
+- **Play**: choose an answer for each question, then press **Send my
+  answers**. After that nothing can be changed. The page shows the time left.
+- **Results**: about 10 minutes after closing you see your score, the right
+  answers with an explanation, and how many people had five right. Nobody
+  sees anything before.
+- **Badges**: five right answers earn a badge; weeks in a row make a streak.
+  Both are on **My points** (`/rewards/me`).
+- **A wrong question**: **Report this question**. If it is withdrawn, it
+  counts as right for everyone.
+- **Prizes are not switched on yet.** When they are, the page says so before
+  you answer: people with five right answers who are 15 or older and live in
+  Cameroon pick a hidden number, and some numbers win points (1 point = 1
+  FCFA). You give your nickname, date of birth and MTN or Orange number once,
+  before you pick. Winners are shown by nickname, never by real name. Points
+  are redeemed on **My points** and paid by hand within 14 days; under 18,
+  in airtime or data only. Everyone else plays for badges.
+
 ## 10. The blog
 
 **Blog** in the header menu, or `/blog`. Search or pick a topic (**All** stays at the start; press **›** to see more topics); **Read next**
@@ -816,3 +839,5 @@ ticket at `/support`.
 | 1.86 | 2026-12-27 | Zebron platform team (written with Claude) | §8: learning games for children, with their search box (search on staging only). Owner approval needed |
 | 1.87 | 2026-12-27 | Zebron platform team (written with Claude) | §8: the search box of the stories is on zebron.org; its picture. Owner approval needed |
 | 1.88 | 2026-12-27 | Zebron platform team (written with Claude) | §8: the search box of the learning games is on zebron.org. Owner approval needed |
+| 1.88 | 2026-12-27 | Zebron owner | Approved 1.85 to 1.88 ("Approve 1.85 to 1.88") |
+| 1.89 | 2026-12-27 | Zebron platform team (written with Claude) | §9: Quiz of the Week. Owner approval needed |

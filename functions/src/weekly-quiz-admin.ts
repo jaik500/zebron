@@ -1,0 +1,544 @@
+/* eslint-disable max-len */
+/**
+ * Admin → Pick a Number, for platform administrators: settings, quizzes, the
+ * page of each quiz, prize payments, reports (ZEB-PLT-STR-002, section 12).
+ *
+ * The right answers of a coming or open quiz are shown only to the people who
+ * prepare it, and to someone who opens them with a written reason. Winning
+ * numbers are never sent before the picking closes.
+ */
+import {FieldPath, FieldValue} from "firebase-admin/firestore";
+import {onCall} from "firebase-functions/v2/https";
+
+import {requirePlatformAdministrator} from "./platform-admin-authorization";
+import {forgetCache, askPayment, publicWinner, renameInLists} from "./weekly-quiz";
+import {
+  HOUR_MS, LIMITS, QUESTIONS, checkSettings, nicknameKey, overlaps, phaseOf, questionProblems, questionsFrom, seedFingerprint, timesFor,
+} from "./weekly-quiz-core";
+import {mark, newSeed, rescheduled, runDue} from "./weekly-quiz-job";
+import {
+  Data, Player, Week, audit, boardRef, contentFrom, contentRef, currentFrom, db, detailsComplete, entryFrom, entryRef, isId, now, playerFrom,
+  playerRef, pointsRef, refuse, settingsRef, textOf, timesOf, totalsRef, weekFrom, weekIdOf, weekRef,
+} from "./weekly-quiz-store";
+
+const PAGE = 50;
+const LIST = 40;
+interface Admin { uid: string; name: string }
+
+export const weeklyQuizAdminAction = onCall({region: "us-central1", timeoutSeconds: 540, memory: "512MiB"}, async (request) => {
+  await requirePlatformAdministrator(request);
+  const uid = request.auth?.uid ?? "";
+  const by: Admin = {uid, name: textOf(request.auth?.token?.name, 80) || uid};
+  const data = (request.data ?? {}) as Data;
+  forgetCache();
+  try {
+    switch (data.action) {
+    case "overview": return await overview();
+    case "saveSettings": return await saveSettings(by, data);
+    case "createQuiz": return await createQuiz(by);
+    case "saveDraft": return await saveDraft(by, data);
+    case "deleteDraft": return await deleteDraft(by, data);
+    case "schedule": return await schedule(by, data);
+    case "backToDraft": return await backToDraft(by, data);
+    case "cancel": return await cancel(by, data);
+    case "extend": return await extend(by, data);
+    case "quiz": return await quizPage(by, data);
+    case "prepare": return await prepare(by, data);
+    case "reveal": return await reveal(by, data);
+    case "withdraw": return await withdraw(by, data);
+    case "people": return await people(data);
+    case "export": return await exportPeople(by, data);
+    case "cancelWin": return await cancelWin(by, data);
+    case "reports": return await reports();
+    case "resolveReport": return await resolveReport(by, data);
+    case "requests": return await requests();
+    case "answerRequest": return await answerRequest(by, data);
+    case "member": return await member(data);
+    case "settleMember": return await settleMember(by, data);
+    case "freeze": return await freeze(by, data);
+    case "correctBirthDate": return await correctBirthDate(by, data);
+    case "replaceNickname": return await replaceNickname(by, data);
+    case "run": return {done: await runDue()};
+    default: throw refuse("003", "Unknown quiz action.", "invalid-argument");
+    }
+  } finally {
+    forgetCache();
+  }
+});
+
+const reasonOf = (value: unknown): string => {
+  const reason = textOf(value, 500);
+  if (reason.length < 5) throw refuse("030", "Write the reason in a few words.", "invalid-argument");
+  return reason;
+};
+const memberOf = (value: unknown): string => {
+  if (!isId(value)) throw refuse("031", "Choose a member.", "invalid-argument");
+  return value;
+};
+const phase = (week: Week) => phaseOf(week.status, timesOf(week), now());
+
+// ---------------------------------------------------------------------------
+// Overview and settings
+// ---------------------------------------------------------------------------
+
+async function overview() {
+  const [settingsSnap, totals, weeks, asked, reported] = await Promise.all([
+    settingsRef().get(), totalsRef().get(),
+    db().collection("pickWeekly").orderBy("createdAt", "desc").limit(LIST).get(),
+    db().collection("pickPrizePoints").where("state", "==", "asked").count().get(),
+    db().collection("pickReports").where("state", "==", "open").count().get(),
+  ]);
+  const current = currentFrom(settingsSnap.data());
+  const quizzes = weeks.docs.map((doc) => weekFrom(doc.id, doc.data()));
+  const running = quizzes.find((week) => week.status === "picking");
+  const won = Number(totals.get("won") ?? 0); const paid = Number(totals.get("paid") ?? 0); const cancelled = Number(totals.get("cancelled") ?? 0);
+  return {
+    now: now(), settings: current.settings, limits: LIMITS, carried: current.carried,
+    // Winners of a quiz still open are not in "won" yet: that would show how many prizes are left.
+    money: {won, paid, cancelled, owed: won - paid - cancelled, setAside: running ? running.winningCount * running.settings.prizePoints : 0},
+    waiting: {payments: asked.data().count, reports: reported.data().count},
+    quizzes: quizzes.map((week) => ({
+      weekId: week.weekId, phase: phase(week), ...timesOf(week), prizes: week.settings.prizesOn,
+      // Counted when the quiz closes.
+      took: week.results.length ? week.took : null, perfect: week.results.length ? week.perfect : null,
+      winners: week.winners.length, checkedBy: week.checkedBy,
+    })).sort((a, b) => (b.opensAt || Infinity) - (a.opensAt || Infinity)),
+  };
+}
+
+async function saveSettings(by: Admin, data: Data) {
+  const checked = checkSettings((data.settings ?? {}) as Data);
+  if (!checked.ok) throw refuse("032", checked.message, "invalid-argument");
+  await db().runTransaction(async (transaction) => {
+    const before = currentFrom((await transaction.get(settingsRef())).data()).settings;
+    if (checked.value.prizesOn && !before.prizesOn && data.rulesChecked !== true) {
+      throw refuse("033", "Before prizes are turned on, confirm that the rules on prizes by chance were checked.");
+    }
+    transaction.set(settingsRef(), {...checked.value}, {merge: true});
+    audit(by, "settings", "", {before: {...before}, after: {...checked.value}}, transaction);
+  });
+  return {saved: true};
+}
+
+// ---------------------------------------------------------------------------
+// Preparing a quiz
+// ---------------------------------------------------------------------------
+
+async function createQuiz(by: Admin) {
+  const weekId = db().collection("pickWeekly").doc().id;
+  const batch = db().batch();
+  batch.create(weekRef(weekId), {status: "draft", createdAt: now(), preparers: [by]});
+  batch.create(contentRef(weekId), {questions: questionsFrom([])});
+  await batch.commit();
+  await audit(by, "create", weekId);
+  return {weekId};
+}
+
+const isPreparer = (week: Week, by: Admin) => week.preparers.some((person) => person.uid === by.uid);
+
+async function saveDraft(by: Admin, data: Data) {
+  const weekId = weekIdOf(data.weekId);
+  const questions = questionsFrom(data.questions);
+  await db().runTransaction(async (transaction) => {
+    const week = weekFrom(weekId, (await transaction.get(weekRef(weekId))).data());
+    if (week.status !== "draft") throw refuse("034", "This quiz is no longer a draft. Take it back to a draft first.");
+    if (!isPreparer(week, by)) throw refuse("035", "Only the people who prepare this quiz can change it.", "permission-denied");
+    transaction.update(contentRef(weekId), {questions});
+    transaction.update(weekRef(weekId), {checkedBy: textOf(data.checkedBy, 120), updatedAt: now()});
+  });
+  return {saved: true, problems: questionProblems(questions)};
+}
+
+async function deleteDraft(by: Admin, data: Data) {
+  const weekId = weekIdOf(data.weekId);
+  await db().runTransaction(async (transaction) => {
+    const week = weekFrom(weekId, (await transaction.get(weekRef(weekId))).data());
+    if (week.status !== "draft") throw refuse("034", "This quiz is no longer a draft. Take it back to a draft first.");
+    if (!isPreparer(week, by)) throw refuse("035", "Only the people who prepare this quiz can change it.", "permission-denied");
+    transaction.delete(contentRef(weekId));
+    transaction.delete(weekRef(weekId));
+    audit(by, "deleteDraft", weekId, {}, transaction);
+  });
+  return {deleted: true};
+}
+
+/** Fixes the times and settings, makes the secret code and publishes its fingerprint. */
+async function schedule(by: Admin, data: Data) {
+  const weekId = weekIdOf(data.weekId);
+  const opensAt = data.opensAt;
+  if (typeof opensAt !== "number" || !Number.isInteger(opensAt) || opensAt < now() - 5 * 60000) throw refuse("036", "Choose an opening time that is not in the past.", "invalid-argument");
+  return db().runTransaction(async (transaction) => {
+    const [weekSnap, contentSnap, settingsSnap] = await Promise.all([
+      transaction.get(weekRef(weekId)), transaction.get(contentRef(weekId)), transaction.get(settingsRef()),
+    ]);
+    const week = weekFrom(weekId, weekSnap.data());
+    if (week.status !== "draft") throw refuse("034", "This quiz is no longer a draft. Take it back to a draft first.");
+    if (!isPreparer(week, by)) throw refuse("035", "Only the people who prepare this quiz can change it.", "permission-denied");
+    const {questions} = contentFrom(contentSnap.data());
+    const problems = questionProblems(questions);
+    if (!week.checkedBy) problems.push("Write the name of the person who checked the questions.");
+    if (problems.length) throw refuse("037", "The quiz is not complete.", "failed-precondition", {problems});
+    const current = currentFrom(settingsSnap.data());
+    const times = timesFor(opensAt, current.settings);
+    if (current.schedule.some((item) => overlaps(item, times))) throw refuse("038", "Another quiz is not finished at that time. Choose a later opening.");
+    const seed = newSeed();
+    const next: Week = {...week, ...times, status: "scheduled", settings: current.settings};
+    transaction.update(contentRef(weekId), {seed});
+    transaction.update(weekRef(weekId), {
+      status: "scheduled", ...times, settings: {...current.settings}, fingerprint: seedFingerprint(seed), withdrawn: [],
+      questions: questions.map((question) => ({text: question.text, choices: question.choices})),
+    });
+    transaction.set(settingsRef(), {schedule: rescheduled(current, next)}, {merge: true});
+    audit(by, "schedule", weekId, {opensAt}, transaction);
+    return {scheduled: true, ...times};
+  });
+}
+
+async function leaveSchedule(by: Admin, weekId: string, action: string, check: (week: Week) => void, change: Data, reason = "") {
+  await db().runTransaction(async (transaction) => {
+    const [weekSnap, settingsSnap] = await Promise.all([transaction.get(weekRef(weekId)), transaction.get(settingsRef())]);
+    const week = weekFrom(weekId, weekSnap.data());
+    check(week);
+    const current = currentFrom(settingsSnap.data());
+    transaction.update(weekRef(weekId), change);
+    transaction.set(settingsRef(), {schedule: current.schedule.filter((item) => item.weekId !== weekId)}, {merge: true});
+    audit(by, action, weekId, {reason}, transaction);
+  });
+}
+
+async function backToDraft(by: Admin, data: Data) {
+  await leaveSchedule(by, weekIdOf(data.weekId), "backToDraft", (week) => {
+    if (phase(week) !== "soon") throw refuse("039", "Only a quiz that has not opened can go back to a draft.");
+    if (!isPreparer(week, by)) throw refuse("035", "Only the people who prepare this quiz can change it.", "permission-denied");
+  }, {status: "draft", questions: [], fingerprint: "", opensAt: 0, closesAt: FieldValue.delete(), picksOpenAt: 0, endsAt: 0});
+  return {saved: true};
+}
+
+async function cancel(by: Admin, data: Data) {
+  const reason = reasonOf(data.reason);
+  await leaveSchedule(by, weekIdOf(data.weekId), "cancel", (week) => {
+    if (!["soon", "open"].includes(phase(week))) throw refuse("040", "Only a quiz that has not closed can be cancelled.");
+  }, {status: "cancelled", cancelReason: reason}, reason);
+  return {cancelled: true};
+}
+
+/** For a quiz that is open, when Zebron was down. Every later time moves with it. */
+async function extend(by: Admin, data: Data) {
+  const weekId = weekIdOf(data.weekId);
+  const hours = data.hours;
+  const reason = reasonOf(data.reason);
+  if (typeof hours !== "number" || !Number.isInteger(hours) || hours < 1 || hours > 48) throw refuse("041", "Add 1 to 48 hours.", "invalid-argument");
+  return db().runTransaction(async (transaction) => {
+    const [weekSnap, settingsSnap] = await Promise.all([transaction.get(weekRef(weekId)), transaction.get(settingsRef())]);
+    const week = weekFrom(weekId, weekSnap.data());
+    if (phase(week) !== "open") throw refuse("042", "Only a quiz that is open can stay open longer.");
+    const more = hours * HOUR_MS;
+    const times = {opensAt: week.opensAt, closesAt: week.closesAt + more, picksOpenAt: week.picksOpenAt + more, endsAt: week.endsAt + more};
+    const current = currentFrom(settingsSnap.data());
+    if (current.schedule.some((item) => item.weekId !== weekId && overlaps(item, times))) throw refuse("038", "Another quiz is not finished at that time. Choose a later opening.");
+    transaction.update(weekRef(weekId), times);
+    transaction.set(settingsRef(), {schedule: rescheduled(current, {...week, ...times})}, {merge: true});
+    audit(by, "extend", weekId, {hours, reason}, transaction);
+    return times;
+  });
+}
+
+// ---------------------------------------------------------------------------
+// The page of one quiz
+// ---------------------------------------------------------------------------
+
+async function quizPage(by: Admin, data: Data) {
+  const weekId = weekIdOf(data.weekId);
+  const week = weekFrom(weekId, (await weekRef(weekId).get()).data());
+  const now_ = phase(week);
+  const closed = ["checking", "picking", "done"].includes(now_) || (now_ === "counting" && week.status === "picking");
+  const revealed = week.revealed.some((person) => person.uid === by.uid);
+  const maySee = closed || isPreparer(week, by) || revealed;
+  const content = maySee ? contentFrom((await contentRef(weekId).get()).data()) : null;
+  // While the quiz is open the database counts the entries; afterwards the total is stored.
+  const took = closed ? week.took : week.status === "draft" ? 0 : (await weekRef(weekId).collection("entries").count().get()).data().count;
+  const taken = week.status === "picking" ? (await boardRef(weekId).get()).get("taken") : null;
+  await audit(by, "open", weekId);
+  return {
+    now: now(), weekId, phase: now_, ...timesOf(week), settings: week.settings, checkedBy: week.checkedBy, preparers: week.preparers, revealed: week.revealed,
+    preparer: isPreparer(week, by), fingerprint: week.fingerprint, cancelReason: week.cancelReason, withdrawn: week.withdrawn,
+    steps: {
+      took, perfect: closed ? week.perfect : null, mayPick: closed && week.settings.prizesOn ? week.mayPick : null,
+      picked: week.status === "picking" ? (Array.isArray(taken) ? taken.length : 0) : week.status === "done" && week.numbers ? week.picked : null,
+      won: week.status === "done" && week.numbers ? week.winners.filter((winner) => !winner.cancelled).length : null,
+    },
+    questions: content ? content.questions.map((question, index) => ({...question, counts: closed ? week.results[index]?.counts ?? [] : null})) : null,
+    problems: week.status === "draft" && content ? questionProblems(content.questions) : [],
+    outcome: week.status === "done" && week.numbers ?
+      {numbers: week.numbers, winning: week.winning, toNext: week.toNext, seed: week.seed, winners: week.winners.map((winner) => ({...publicWinner(winner), uid: winner.uid}))} : null,
+    numbers: week.numbers, winningCount: week.winningCount,
+  };
+}
+
+/** A second administrator joins to check the questions, or takes over a draft. */
+async function prepare(by: Admin, data: Data) {
+  const weekId = weekIdOf(data.weekId);
+  await db().runTransaction(async (transaction) => {
+    const week = weekFrom(weekId, (await transaction.get(weekRef(weekId))).data());
+    if (isPreparer(week, by)) return;
+    if (week.preparers.length >= 2) throw refuse("043", "Two people already prepare this quiz.");
+    if (!["draft", "soon"].includes(phase(week))) throw refuse("034", "This quiz is no longer a draft. Take it back to a draft first.");
+    transaction.update(weekRef(weekId), {preparers: [...week.preparers, by]});
+    audit(by, "prepare", weekId, {}, transaction);
+  });
+  return {saved: true};
+}
+
+async function reveal(by: Admin, data: Data) {
+  const weekId = weekIdOf(data.weekId);
+  const reason = reasonOf(data.reason);
+  await db().runTransaction(async (transaction) => {
+    const [weekSnap, entry] = await Promise.all([transaction.get(weekRef(weekId)), transaction.get(entryRef(weekId, by.uid))]);
+    const week = weekFrom(weekId, weekSnap.data());
+    if (week.revealed.some((person) => person.uid === by.uid)) return;
+    transaction.update(weekRef(weekId), {revealed: [...week.revealed, {...by, at: now(), reason}]});
+    audit(by, "reveal", weekId, {reason, hadAnswered: entry.exists}, transaction);
+  });
+  return {saved: true};
+}
+
+/** A wrong question counts as right for everyone. Possible until the picking opens. */
+async function withdraw(by: Admin, data: Data) {
+  const weekId = weekIdOf(data.weekId);
+  const reason = reasonOf(data.reason);
+  const question = data.question;
+  if (typeof question !== "number" || !Number.isInteger(question) || question < 0 || question >= QUESTIONS) throw refuse("023", "Choose the question you want to report.", "invalid-argument");
+  const again = await db().runTransaction(async (transaction) => {
+    const [weekSnap, settingsSnap] = await Promise.all([transaction.get(weekRef(weekId)), transaction.get(settingsRef())]);
+    const week = weekFrom(weekId, weekSnap.data());
+    const state = phase(week);
+    const checking = week.status === "checking" && now() < week.picksOpenAt;
+    if (!checking && state !== "open") throw refuse("044", "A question can be withdrawn while the quiz is open and until the check is over.");
+    if (week.withdrawn.includes(question)) return false;
+    transaction.update(weekRef(weekId), {withdrawn: [...week.withdrawn, question], ...(checking ? {status: "marking"} : {})});
+    if (checking) transaction.set(settingsRef(), {schedule: rescheduled(currentFrom(settingsSnap.data()), {...week, status: "marking"})}, {merge: true});
+    audit(by, "withdraw", weekId, {question: question + 1, reason}, transaction);
+    return checking;
+  });
+  if (again) await mark(weekId);
+  return {saved: true};
+}
+
+const shownName = (player: Player) => player.nickname || (player.neutral ? `Player ${player.neutral}` : "Player");
+
+/** People with five right answers, 50 at a time. No number that wins, no phone number, no date of birth. */
+async function peoplePage(weekId: string, after: string, size: number) {
+  const week = weekFrom(weekId, (await weekRef(weekId).get()).data());
+  let query = weekRef(weekId).collection("entries").where("perfect", "==", true).orderBy(FieldPath.documentId()).limit(size);
+  if (after) query = query.startAfter(after);
+  const page = await query.get();
+  const players = page.empty ? [] : await db().getAll(...page.docs.map((doc) => playerRef(doc.id)));
+  const over = week.status === "done";
+  const rows = page.docs.map((doc, index) => {
+    const entry = entryFrom(doc.data());
+    const player = playerFrom(players[index].data());
+    const winner = over ? week.winners.find((item) => item.uid === doc.id) : undefined;
+    return {
+      uid: doc.id, name: shownName(player), answeredAt: entry?.at ?? 0,
+      state: entry?.noPick || (!week.settings.prizesOn ? "badge" : entry?.number ? "picked" : over ? "missed" : detailsComplete(player) ? "waiting" : "details"),
+      pickedAt: entry?.pickedAt ?? 0, number: entry?.number ?? 0,
+      won: winner ? (winner.cancelled ? "cancelled" : winner.how) : "",
+    };
+  });
+  return {rows, next: page.size === size ? page.docs[page.size - 1].id : ""};
+}
+
+async function people(data: Data) {
+  return peoplePage(weekIdOf(data.weekId), isId(data.after) ? data.after : "", PAGE);
+}
+
+async function exportPeople(by: Admin, data: Data) {
+  const weekId = weekIdOf(data.weekId);
+  const rows: Data[] = [];
+  for (let after = ""; rows.length < 20000;) {
+    const page = await peoplePage(weekId, after, 300);
+    rows.push(...page.rows);
+    if (!page.next) break;
+    after = page.next;
+  }
+  await audit(by, "export", weekId, {rows: rows.length});
+  return {rows};
+}
+
+// ---------------------------------------------------------------------------
+// Wins, payments and members
+// ---------------------------------------------------------------------------
+
+/**
+ * A win obtained by cheating. The record of the win stays; the points not yet
+ * redeemed go back, and the prize goes to the next quiz.
+ */
+async function cancelWin(by: Admin, data: Data) {
+  const weekId = weekIdOf(data.weekId);
+  const reason = reasonOf(data.reason);
+  await db().runTransaction(async (transaction) => {
+    const [weekSnap, settingsSnap] = await Promise.all([transaction.get(weekRef(weekId)), transaction.get(settingsRef())]);
+    const week = weekFrom(weekId, weekSnap.data());
+    const winner = week.winners.find((item) => item.number === data.number);
+    if (!winner || winner.cancelled || !winner.uid) throw refuse("045", "This win was not found, or it is already cancelled.", "not-found");
+    const player = playerFrom((await transaction.get(playerRef(winner.uid))).data());
+    const back = Math.min(player.balance, week.settings.prizePoints);
+    transaction.create(pointsRef(`${weekId}_${winner.uid}_cancel`), {type: "cancel", uid: winner.uid, weekId, points: -back, reason, by: by.uid, at: now()});
+    transaction.set(playerRef(winner.uid), {balance: player.balance - back}, {merge: true});
+    transaction.update(weekRef(weekId), {winners: week.winners.map((item) => item.number === winner.number ? {...item, cancelled: true} : item)});
+    transaction.set(settingsRef(), {carried: currentFrom(settingsSnap.data()).carried + 1}, {merge: true});
+    transaction.set(totalsRef(), {cancelled: FieldValue.increment(back)}, {merge: true});
+    audit(by, "cancelWin", weekId, {member: winner.uid, points: back, reason}, transaction);
+  });
+  return {saved: true};
+}
+
+/** Payments to make, oldest first, and the last ones answered. */
+async function requests() {
+  const [asked, answered, totals] = await Promise.all([
+    db().collection("pickPrizePoints").where("state", "==", "asked").limit(300).get(),
+    db().collection("pickPrizePoints").orderBy("answeredAt", "desc").limit(50).get(),
+    totalsRef().get(),
+  ]);
+  const row = (doc: FirebaseFirestore.QueryDocumentSnapshot) => {
+    const get = (field: string) => doc.get(field) ?? "";
+    return {
+      id: doc.id, uid: get("uid"), name: get("nickname") || `Player ${get("neutral")}`, points: doc.get("points") ?? 0, at: doc.get("at") ?? 0,
+      payoutNumber: get("payoutNumber"), operator: get("operator"), minor: doc.get("minor") === true, state: get("state"),
+      method: get("method"), reference: get("reference"), reason: get("reason"), answeredAt: doc.get("answeredAt") ?? 0,
+    };
+  };
+  return {
+    asked: asked.docs.map(row).sort((a, b) => a.at - b.at), answered: answered.docs.map(row),
+    paid: Number(totals.get("paid") ?? 0),
+  };
+}
+
+/** Paid by hand (method and reference), or refused with a reason: the points come back. */
+async function answerRequest(by: Admin, data: Data) {
+  if (!isId(data.id)) throw refuse("046", "This request was not found, or it is already answered.", "not-found");
+  const ref = pointsRef(data.id);
+  const paid = data.paid === true;
+  const reason = paid ? "" : reasonOf(data.reason);
+  const method = textOf(data.method, 60);
+  const reference = textOf(data.reference, 120);
+  if (paid && (!method || !reference)) throw refuse("047", "Say how it was paid, and give the reference of the payment.", "invalid-argument");
+  await db().runTransaction(async (transaction) => {
+    const snap = await transaction.get(ref);
+    if (snap.get("type") !== "ask" || snap.get("state") !== "asked") throw refuse("046", "This request was not found, or it is already answered.", "not-found");
+    const uid = String(snap.get("uid"));
+    const points = Number(snap.get("points"));
+    if (uid === by.uid) throw refuse("048", "Someone else has to answer your own request.", "permission-denied");
+    const player = playerFrom((await transaction.get(playerRef(uid))).data());
+    if (paid && snap.get("minor") === true && /money|momo|cash/i.test(method)) throw refuse("049", "This member is under 18: pay in airtime or data only.");
+    transaction.update(ref, {state: paid ? "paid" : "refused", method, reference, reason, answeredBy: by.uid, answeredAt: now()});
+    transaction.set(playerRef(uid), paid ? {asked: player.asked - points, paid: player.paid + points} : {asked: player.asked - points, balance: player.balance + points}, {merge: true});
+    if (paid) transaction.set(totalsRef(), {paid: FieldValue.increment(points), ...(player.paid ? {} : {paidPeople: FieldValue.increment(1)})}, {merge: true});
+    audit(by, paid ? "paid" : "refused", "", {member: uid, points, reason}, transaction);
+  });
+  return {saved: true};
+}
+
+/** One member, found by nickname or account id. */
+async function member(data: Data) {
+  const search = textOf(data.search, 128);
+  let uid = "";
+  const key = nicknameKey(search);
+  if (key) uid = String((await db().doc(`pickNames/${key}`).get()).get("uid") ?? "");
+  if (!uid && isId(search)) uid = search;
+  const snap = uid ? await playerRef(uid).get() : null;
+  if (!snap?.exists) throw refuse("050", "No player has this nickname or account.", "not-found");
+  const player = playerFrom(snap.data());
+  const records = await db().collection("pickPrizePoints").where("uid", "==", uid).limit(200).get();
+  return {
+    uid, name: shownName(player), nickname: player.nickname, balance: player.balance, asked: player.asked, paid: player.paid, badges: player.badges.length,
+    frozen: player.frozen, frozenNote: player.frozenNote, details: detailsComplete(player), birthDateGiven: !!player.birthDate,
+    records: records.docs.map((doc) => ({
+      id: doc.id, type: doc.get("type"), points: doc.get("points"), at: doc.get("at"), state: doc.get("state") ?? "", reason: doc.get("reason") ?? "",
+    })).sort((a, b) => b.at - a.at),
+  };
+}
+
+/** Before an account is deleted: pay everything whatever its size, or the member gives the points up. */
+async function settleMember(by: Admin, data: Data) {
+  const uid = memberOf(data.uid);
+  const reason = reasonOf(data.reason);
+  await db().runTransaction(async (transaction) => {
+    const player = playerFrom((await transaction.get(playerRef(uid))).data());
+    if (player.balance <= 0) throw refuse("051", "This member has no prize points to settle.");
+    if (data.how === "pay") {
+      if (!detailsComplete(player)) throw refuse("019", "Give your details for the prize first.");
+      askPayment(transaction, uid, player, player.balance, pointsRef(`ask_${uid}_settle${now()}`));
+    } else if (data.how === "giveUp") {
+      transaction.create(pointsRef(`up_${uid}_${now()}`), {type: "giveUp", uid, points: -player.balance, reason, by: by.uid, at: now()});
+      transaction.set(playerRef(uid), {balance: 0}, {merge: true});
+      transaction.set(totalsRef(), {cancelled: FieldValue.increment(player.balance)}, {merge: true});
+    } else {
+      throw refuse("003", "Unknown quiz action.", "invalid-argument");
+    }
+    audit(by, `settle-${data.how}`, "", {member: uid, points: player.balance, reason}, transaction);
+  });
+  return {saved: true};
+}
+
+async function playerExists(uid: string): Promise<Player> {
+  const snap = await playerRef(uid).get();
+  if (!snap.exists) throw refuse("050", "No player has this nickname or account.", "not-found");
+  return playerFrom(snap.data());
+}
+
+async function freeze(by: Admin, data: Data) {
+  const uid = memberOf(data.uid);
+  const reason = reasonOf(data.reason);
+  await playerExists(uid);
+  await playerRef(uid).set({frozen: data.frozen === true, frozenNote: data.frozen === true ? reason : ""}, {merge: true});
+  await audit(by, data.frozen === true ? "freeze" : "unfreeze", "", {member: uid, reason});
+  return {saved: true};
+}
+
+/** Clears the date of birth, so that the member can give the right one. */
+async function correctBirthDate(by: Admin, data: Data) {
+  const uid = memberOf(data.uid);
+  const reason = reasonOf(data.reason);
+  await playerExists(uid);
+  await playerRef(uid).set({birthDate: "", ageOk: FieldValue.delete()}, {merge: true});
+  await audit(by, "clearBirthDate", "", {member: uid, reason});
+  return {saved: true};
+}
+
+/** The neutral name takes its place; nobody can take the removed nickname. */
+async function replaceNickname(by: Admin, data: Data) {
+  const uid = memberOf(data.uid);
+  const reason = reasonOf(data.reason);
+  const player = await playerExists(uid);
+  if (!player.nickname) return {saved: true};
+  await Promise.all([
+    db().doc(`pickNames/${nicknameKey(player.nickname)}`).set({uid: "", removed: true, at: now()}),
+    playerRef(uid).set({nickname: "", nicknameAt: 0}, {merge: true}),
+  ]);
+  await renameInLists(uid, player.wonWeeks, "");
+  await audit(by, "replaceNickname", "", {member: uid, nickname: player.nickname, reason});
+  return {saved: true};
+}
+
+// ---------------------------------------------------------------------------
+// Reports
+// ---------------------------------------------------------------------------
+
+async function reports() {
+  const snap = await db().collection("pickReports").where("state", "==", "open").limit(200).get();
+  return {
+    reports: snap.docs.map((doc) => ({
+      id: doc.id, what: doc.get("what"), weekId: doc.get("weekId"), question: doc.get("question") ?? -1, about: doc.get("about") ?? "",
+      nickname: doc.get("nickname") ?? "", text: doc.get("text") ?? "", at: doc.get("at") ?? 0,
+    })).sort((a, b) => a.at - b.at),
+  };
+}
+
+async function resolveReport(by: Admin, data: Data) {
+  if (!isId(data.id)) throw refuse("052", "This report was not found.", "not-found");
+  const ref = db().doc(`pickReports/${data.id}`);
+  if (!(await ref.get()).exists) throw refuse("052", "This report was not found.", "not-found");
+  await ref.update({state: "closed", note: textOf(data.note, 500), closedBy: by.uid, closedAt: now()});
+  return {saved: true};
+}

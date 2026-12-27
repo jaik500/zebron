@@ -437,6 +437,97 @@ describe("educoreAction", () => {
       expect(await keys()).toEqual([]);
     });
 
+    describe("and report cards", () => {
+      const place = () => ({ classId: a, termId: term });
+      const card = (pupilId: string, version: number) => read(`reportCards/${a}_${term}_${pupilId}_${version}`);
+      const publish = (uid = "head", extra: Record<string, unknown> = {}) => call(uid, "publishCards", { ...place(), ...extra });
+      const comment = (comments: Record<string, unknown>, uid = "head") => call(uid, "saveComments", { ...place(), comments });
+      beforeEach(async () => {
+        await save("head", "start-1", { p1: { tests: 10, exam: 15 }, p2: { tests: 8, exam: 8 } });
+        await save("head", "start-2", { p1: { tests: 12, exam: 12 }, p2: { tests: "abs" } });
+      });
+
+      it("take a teacher's remark with or without marks, and never lose a mark for it", async () => {
+        const remark = (remarks: Record<string, unknown>, uid = "teacher", subjectId = "start-1") => call(uid, "saveMarks", { ...place(), subjectId, remarks });
+        await remark({ p1: "  Good   work ", p2: "x".repeat(90) });
+        const saved = await read(marksId("start-1"));
+        expect(saved.marks).toEqual({ p1: { tests: 10, exam: 15 }, p2: { tests: 8, exam: 8 } });
+        expect(saved.remarks).toEqual({ p1: "Good work", p2: "x".repeat(60) });
+        await remark({ p2: "" });
+        expect((await read(marksId("start-1"))).remarks).toEqual({ p1: "Good work" });
+        await save("teacher", "start-1", { p1: { tests: 11 } });
+        expect(await read(marksId("start-1"))).toMatchObject({ marks: { p1: { tests: 11, exam: 15 } }, remarks: { p1: "Good work" } });
+        expect(await refusal(remark({ p1: "x" }, "teacher", "start-2"))).toBe("ZEDU-ACC-002");
+        expect(await refusal(remark({ nobody: "x" }))).toBe("ZEDU-MRK-005");
+        await close("head", { anyway: true });
+        expect(await refusal(remark({ p1: "Later" }))).toBe("ZEDU-MRK-002");
+      });
+
+      it("are for the owner and the head, once the term is closed", async () => {
+        expect(await refusal(publish())).toBe("ZEDU-MRK-006");
+        expect(await refusal(comment({ p1: "x" }))).toBe("ZEDU-MRK-006");
+        await close("head", { anyway: true });
+        for (const uid of ["teacher", "bursar", "registrar", "admin"]) {
+          for (const run of [() => publish(uid), () => publish(uid, { preview: true }), () => comment({ p1: "x" }, uid)]) expect(await refusal(run()), uid).toBe("ZEDU-ACC-002");
+        }
+        expect(await refusal(comment({}))).toBe("ZEDU-CRD-001");
+        expect(await refusal(comment({ nobody: "x" }))).toBe("ZEDU-CRD-001");
+      });
+
+      it("hold all they print, and a preview keeps nothing", async () => {
+        await call("registrar", "savePupil", { pupilId: "p1", pupil: pupil("Secretname", { number: (await read("pupils/p1")).number, birthDate: "2014-05-02", sex: "F" }) });
+        await call("teacher", "saveMarks", { ...place(), subjectId: "start-1", remarks: { p1: "Good work" } });
+        await close("head", { anyway: true });
+        await comment({ p1: "Well done", p2: "Must work" });
+        const { cards } = await publish("head", { preview: true });
+        expect(cards).toHaveLength(2);
+        expect((await school().collection("reportCards").get()).size).toBe(0);
+        expect((await publish()).version).toBe(1);
+        const saved = await card("p1", 1);
+        expect(saved).toMatchObject({
+          key: `${a}_${term}_1`, version: 1, replaces: null, className: "6e A", school: { name: "Collège Test", language: "fr" }, term: { fr: "1er trimestre" },
+          pupil: { name: "Secretname Test", birthDate: "2014-05-02", sex: "F" }, average: 12.83, rank: 1, ranked: 2, comment: "Well done",
+        });
+        expect(saved.subjects[0]).toMatchObject({ marks: [10, 15], average: 13.5, coefficient: 5, remark: "Good work" });
+        expect((await card("p2", 1)).subjects[1]).toMatchObject({ marks: ["abs", null], average: null, rank: 0 });
+        const { at: _at, ...kept } = saved;
+        expect(cards.find((item: Result) => item.pupilId === "p1")).toEqual(kept);
+      });
+
+      it("never change once published: a correction makes a new version", async () => {
+        await close("head", { anyway: true });
+        await publish();
+        const first = await card("p1", 1);
+        expect(await refusal(publish())).toBe("ZEDU-CRD-002");
+
+        await call("head", "reopenTerm", { ...place(), reason: "A mark was wrong" });
+        expect(await refusal(publish())).toBe("ZEDU-MRK-006");
+        await save("head", "start-1", { p1: { exam: 20 } });
+        await call("head", "saveSchool", { school: { ...DETAILS.school, name: "Another name" } });
+        await close("head", { anyway: true });
+        expect((await read(`classTerms/${a}_${term}`)).cards.version).toBe(1);
+        expect((await publish("owner")).version).toBe(2);
+        expect(await card("p1", 1)).toEqual(first);
+        expect(await card("p1", 2)).toMatchObject({ replaces: { version: 1, on: first.publishedOn }, school: { name: "Another name" }, subjects: [{ average: 17 }, {}] });
+
+        // A comment changed later is a correction too.
+        await comment({ p1: "Better" });
+        await Promise.allSettled([publish(), publish("owner")]);
+        expect((await read(`classTerms/${a}_${term}`)).cards.version).toBe(3);
+        expect((await card("p1", 2)).comment).toBe("");
+        expect((await school().collection("reportCards").get()).size).toBe(6);
+      });
+
+      it("are named in the audit log by class and version only", async () => {
+        await call("teacher", "saveMarks", { ...place(), subjectId: "start-1", remarks: { p1: "Private remark" } });
+        await close("head", { anyway: true });
+        await comment({ p1: "Private comment" });
+        await publish();
+        const log = JSON.stringify((await getFirestore().collection(`organizations/${ORG}/auditLogs`).get()).docs.map((item) => item.data()));
+        expect(log).not.toMatch(/Secretname|Private/);
+      });
+    });
+
     it("write no pupil's name and no mark in the organization's audit log", async () => {
       await save("teacher", "start-1", { p1: { tests: 13.37 } });
       await save("teacher", "start-1", { p1: { tests: 14.41 } });

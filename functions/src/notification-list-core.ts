@@ -2,7 +2,7 @@
 /** Which phone notifications are also kept in the list under the bell (users/{uid}/notifications). No Firebase here: tests/unit/notification-list-core.test.ts. */
 
 /** The application shown in the list. */
-export type ListedKind = "jobs" | "support" | "bookings";
+export type ListedKind = "jobs" | "support" | "bookings" | "quiz";
 const LISTED: readonly string[] = ["jobs", "support", "bookings"];
 
 export interface ListedMessage {

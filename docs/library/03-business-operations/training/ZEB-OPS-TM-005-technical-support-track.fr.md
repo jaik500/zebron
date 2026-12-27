@@ -3,13 +3,13 @@ id: ZEB-OPS-TM-005
 title: "Formation des employés Zebron : Parcours assistance technique"
 application: Business operations
 type: Training workbook
-version: 1.19
+version: 1.21
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-26
 created: 2026-12-23
-last_reviewed: 2026-12-26
+last_reviewed: 2026-12-27
 next_review: 2027-06-23
 classification: Internal
 language: fr
@@ -402,8 +402,23 @@ transmettez le contact au propriétaire de Zebron.
 | Le matricule est déjà utilisé (ZEDU-PUP-002) | Laissez-le vide, ou corrigez-le. Les élèves partis gardent le leur |
 | Je suis enseignant et Notes dit que mon rôle ne le permet pas (ZEDU-ACC-002) | Le chef d’établissement ouvre l’enseignant dans **Paramètres → Personnes** et appuie sur **Enregistrer** |
 | Je ne peux pas changer une note (ZEDU-MRK-002) | Le trimestre est clôturé. Le chef d’établissement le rouvre, avec une raison. L’assistance ne change jamais une note |
+| Une note est fausse sur un bulletin imprimé | Le chef d’établissement rouvre le trimestre avec une raison, la note est corrigée, le trimestre clôturé et la classe publiée de nouveau : version 2. L’assistance ne change jamais un bulletin |
+| Il n’y a pas de bouton **Publier** | Le trimestre est ouvert, ou rien n’a changé depuis la dernière version |
 | Supprimer un élève | Impossible à l’écran. **Marquer comme parti**, raison **Ajouté par erreur** |
 | Un enseignant voit une autre classe | Transmettez en urgence (sécurité), avec l’école et la classe, sans noms d’élèves |
+
+### Questions sur le Quiz de la semaine (staging seulement)
+
+| Question | Réponse |
+| --- | --- |
+| Je me suis trompé, je veux répondre encore (ZPLT-QUZ-005) | Un seul essai pour tout le monde. L’assistance ne peut pas le rouvrir |
+| J’ai envoyé mes réponses et je ne vois pas de score | Personne ne voit de score avant la fermeture. Il apparaît environ 10 minutes après |
+| Une question est fausse | **Signaler cette question**, sous la question, après la fermeture du quiz. Prévenez un administrateur de la plateforme le jour même |
+| Où est mon prix ? | Les prix ne sont pas activés. Dites-le, sans promettre de date |
+| Pourquoi ne puis-je pas choisir un numéro (ZPLT-QUZ-017) ? | Il faut cinq bonnes réponses, 15 ans ou plus, vivre au Cameroun et ne pas faire partie de l’équipe Zebron. Le badge reste |
+| Mon numéro est utilisé par un autre compte (ZPLT-QUZ-011) | Un compte par numéro. Transmettez ; ne dites jamais à qui est le compte |
+| Qui se cache derrière ce pseudo ? | Ne le dites jamais. Un pseudo se signale avec le drapeau à côté |
+| Mon compte est en cours de vérification (ZPLT-QUZ-018) | Transmettez à un administrateur de la plateforme, sans deviner la raison |
 
 ## 12. Mises en situation
 
@@ -929,3 +944,5 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | 1.18 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Les heures du magasin aussi dans Mobile money et Clôturer la journée. Approbation du propriétaire nécessaire |
 | 1.18 | 2026-12-26 | Zebron owner | Approuvé 1.18 ("Approve both") |
 | 1.19 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : deux questions sur les notes (staging seulement). Approbation du propriétaire nécessaire |
+| 1.20 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | EduCore : deux questions sur les bulletins (staging seulement). Approbation du propriétaire nécessaire |
+| 1.21 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Questions sur le Quiz de la semaine (staging seulement). Approbation du propriétaire nécessaire |
