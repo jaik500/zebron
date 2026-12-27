@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.93
+version: 1.94
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -307,6 +307,17 @@ price range, **Brand new** or **Used**, and **Delivery possible**.
   or **Negotiable**, condition, city and neighbourhood, and delivery or
   pickup, then **Publish**. Company owners and administrators can **Sell
   as** their company.
+- **Adjust your photos** (staging only for now): the list shows photos as
+  squares. A photo that is
+  not square opens in **Adjust photo** when you pick it. **Fill the square**
+  keeps the part inside the frame: drag the frame, drag a corner or use
+  **Zoom**. **Show the whole photo** cuts nothing and puts the photo on a
+  white square. **Rotate** turns it, **Reset** starts again, and **In the
+  list** shows how it will look. **Done** keeps the changes; **Skip** leaves
+  the photo as it is. In the form, **Adjust** opens a photo again, **‹** and
+  **›** change the order, and the star chooses the cover. To adjust photos
+  you already published: **My items**, **Edit**, **Adjust**, then **Save
+  changes**; parts cut off before cannot come back.
 - **My items:** **Edit**, **Mark as sold**, **Pause** or **List again**,
   **Renew** and **Delete**. An item is listed for 30 days; **Renew** appears
   in its last 7 days and once it has expired. Up to 30 items listed at once
@@ -870,3 +881,4 @@ ticket at `/support`.
 | 1.91 | 2026-12-27 | Zebron platform team (written with Claude) | Learning games for children: the jigsaw puzzle and the map of Cameroon (staging only). Owner approval needed |
 | 1.92 | 2026-12-27 | Zebron platform team (written with Claude) | §9: the Quiz button on RondConnect's home page. Owner approval needed |
 | 1.93 | 2026-12-27 | Zebron platform team (written with Claude) | Learning games: the jigsaw puzzle and the map of Cameroon are on zebron.org (ZEB-PLT-RN-147). Owner approval needed |
+| 1.94 | 2026-12-27 | Zebron platform team (written with Claude) | §7: adjusting the photos of a Market item. Owner approval needed |

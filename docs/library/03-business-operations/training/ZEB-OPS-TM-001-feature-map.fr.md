@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Formation des employés Zebron : Carte des fonctionnalités"
 application: Business operations
 type: Training workbook
-version: 1.35
+version: 1.36
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -92,6 +92,7 @@ le [registre](../../REGISTER.md). Cette carte correspond à la version
 | Récompenses | Campagne de points au Cameroun, seulement quand elle est ouverte | Membres au Cameroun | /rewards | ✔ | 9 | UM-003 §9 |
 | Quiz de la semaine | Cinq questions, un seul essai, des badges ; les prix ne sont pas activés | Personnes connectées | /community/quiz | ✔ | 9 | UM-003 §9 |
 | Marché | Des membres vendent des biens ; aucun paiement sur Zebron | Vendeurs de 18 ans et plus | /market | ✔ | 10 | UM-003 §7 |
+| Ajuster la photo (Marché) | Recadrer, zoomer, tourner ou montrer toute la photo d’un article, avant ou après la publication | Vendeurs de 18 ans et plus | /market/sell, Mes articles → Modifier | **S** | 10 | UM-003 §7 |
 | Services | Des membres proposent des services ; aucun paiement sur Zebron | Vendeurs de 15 ans et plus au Cameroun, 18 ailleurs | /services | ✔ | 10 | UM-003 §7 |
 
 ## Pour les organisations
@@ -208,3 +209,4 @@ les organisations :
 | 1.33 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | À propos de nous / À propos de notre école, en staging seulement. Approbation du propriétaire nécessaire |
 | 1.34 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Le puzzle de Zebron Kids, en staging seulement. Approbation du propriétaire nécessaire |
 | 1.35 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Le puzzle de Zebron Kids est sur zebron.org (ZEB-PLT-RN-147). Approbation du propriétaire nécessaire |
+| 1.36 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Ajuster la photo dans le Marché, en staging seulement. Approbation du propriétaire nécessaire |

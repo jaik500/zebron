@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.48
+version: 1.49
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -510,12 +510,17 @@ calls in Messages", "RondConnect groups: create, join and invite".
 1. Market: city, search, filters, **Is this still available?**, **Make an
    offer**, **Report this item**.
 2. **Sell**: age, prohibited items, photos, **Publish**, **Renew**.
+   Photos (staging only): **Adjust photo** opens for a photo that is not
+   square. Show **Fill the square** with **Zoom**, **Show the whole photo**,
+   **Rotate** and **Skip**; then **Adjust**, **‹ ›** and the star in the form.
 3. Services: **Offer a service**, **Pause**, **Report this service**.
 4. As an administrator: Admin → Market and Admin → Services.
 
 **Exercise (staging)**
 
-1. List an invented used phone in Douala with one photo of an object you own.
+1. List an invented used phone in Douala with two photos of an object you own, one
+   tall and one wide. Fill the square with the first, show the whole of the second,
+   and make the second one the cover.
 2. As a second account, ask if it is available and make an offer.
 3. Mark it as sold. Look at the chat on both sides.
 4. Report a test item, then **Restore** it as administrator.
@@ -525,6 +530,7 @@ calls in Messages", "RondConnect groups: create, join and invite".
 1. "I paid by Mobile Money and the seller disappeared. Refund me."
 2. How long does an item stay listed?
 3. When is an item hidden by itself?
+4. "My fridge is cut off in the list."
 
 **Answers**
 
@@ -534,6 +540,9 @@ calls in Messages", "RondConnect groups: create, join and invite".
 2. 30 days. **Renew** appears in the last 7 days and after it expires.
 3. On its third open report, or at once on a report about a young person's
    safety.
+4. The list shows squares. **My items → Edit → Adjust → Show the whole photo**, then
+   **Save changes**. If the photo was already cut before publishing, they add the
+   original photo again.
 
 **Read more:** UM-003 §7; UM-002 §11. Articles: "Market: buy and sell items near
 you", "Services: find a freelancer or offer your services".
@@ -1624,3 +1633,4 @@ switch to the class lists (whole process)".
 | 1.46 | 2026-12-27 | Zebron platform team (written with Claude) | Module 2: the jigsaw puzzle of Zebron Kids (staging only). Owner approval needed |
 | 1.47 | 2026-12-27 | Zebron platform team (written with Claude) | Module 9: the Quiz button on the home page. Owner approval needed |
 | 1.48 | 2026-12-27 | Zebron platform team (written with Claude) | Module 2: the jigsaw puzzle of Zebron Kids is on zebron.org (ZEB-PLT-RN-147). Owner approval needed |
+| 1.49 | 2026-12-27 | Zebron platform team (written with Claude) | Module 10: adjusting photos in Market (staging only). Owner approval needed |

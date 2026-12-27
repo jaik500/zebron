@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.48
+version: 1.49
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -541,13 +541,18 @@ groups: create, join and invite ».
 1. Marché : ville, recherche, filtres, **Est-ce toujours disponible ?**, **Faire une
    offre**, **Signaler cet article**.
 2. **Vendre** : âge, articles interdits, photos, **Publier**, **Renouveler**.
+   Photos (staging seulement) : **Ajuster la photo** s’ouvre pour une photo qui
+   n’est pas carrée. Montrez **Remplir le carré** avec **Zoom**, **Voir la photo
+   entière**, **Pivoter** et **Passer** ; puis **Ajuster**, **‹ ›** et l’étoile dans le
+   formulaire.
 3. Services : **Proposer un service**, **Pause**, **Signaler ce service**.
 4. En tant qu’administrateur : Admin → Market et Admin → Services.
 
 **Exercice (staging)**
 
-1. Mettez en vente à Douala un téléphone d’occasion inventé, avec la photo d’un objet
-   à vous.
+1. Mettez en vente à Douala un téléphone d’occasion inventé, avec deux photos d’un
+   objet à vous, une haute et une large. Remplissez le carré avec la première,
+   montrez toute la seconde, et mettez la seconde en couverture.
 2. Avec un second compte, demandez s’il est disponible et faites une offre.
 3. Marquez-le comme vendu. Regardez la discussion des deux côtés.
 4. Signalez un article d’essai, puis **Restore** en tant qu’administrateur.
@@ -557,6 +562,7 @@ groups: create, join and invite ».
 1. « J’ai payé par Mobile Money et le vendeur a disparu. Remboursez-moi. »
 2. Combien de temps un article reste-t-il en vente ?
 3. Quand un article est-il masqué tout seul ?
+4. « Mon frigo est coupé dans la liste. »
 
 **Réponses**
 
@@ -566,6 +572,9 @@ groups: create, join and invite ».
 2. 30 jours. **Renouveler** apparaît les 7 derniers jours et après l’expiration.
 3. Au troisième signalement ouvert, ou aussitôt si la sécurité d’un jeune est en
    cause.
+4. La liste montre des carrés. **Mes articles → Modifier → Ajuster → Voir la
+   photo entière**, puis **Enregistrer les modifications**. Si la photo était déjà coupée
+   avant la publication, il faut ajouter à nouveau la photo d’origine.
 
 **En savoir plus :** UM-003 §7 ; UM-002 §11. Articles : « Market: buy and sell items
 near you », « Services: find a freelancer or offer your services ».
@@ -1725,3 +1734,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.46 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 2 : le puzzle de Zebron Kids (staging seulement). Approbation du propriétaire nécessaire |
 | 1.47 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 9 : le bouton Quiz de l’accueil. Approbation du propriétaire nécessaire |
 | 1.48 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 2 : le puzzle de Zebron Kids est sur zebron.org (ZEB-PLT-RN-147). Approbation du propriétaire nécessaire |
+| 1.49 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 10 : ajuster les photos dans le Marché (staging seulement). Approbation du propriétaire nécessaire |

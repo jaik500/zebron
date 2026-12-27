@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Zebron staff training: Feature map"
 application: Business operations
 type: Training workbook
-version: 1.35
+version: 1.36
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -90,6 +90,7 @@ map matches release [RN-089](../../01-platform/release-notes/ZEB-PLT-RN-089-2026
 | Rewards | Points campaign for Cameroon, only while one is open | Members in Cameroon | /rewards | ✔ | 9 | UM-003 §9 |
 | Quiz of the Week | Five questions, one try, badges; prizes are not switched on | Signed-in people | /community/quiz | ✔ | 9 | UM-003 §9 |
 | Market | Members sell goods; no payment on Zebron | Sellers 18+ | /market | ✔ | 10 | UM-003 §7 |
+| Adjust photo (Market) | Crop, zoom, turn or show the whole photo of an item, before or after publishing | Sellers 18+ | /market/sell, My items → Edit | **S** | 10 | UM-003 §7 |
 | Services | Members offer services; no payment on Zebron | Sellers 15+ in Cameroon, 18+ elsewhere | /services | ✔ | 10 | UM-003 §7 |
 
 ## For organizations
@@ -205,3 +206,4 @@ For organizations:
 | 1.33 | 2026-12-27 | Zebron platform team (written with Claude) | About us / About our school, on staging only. Owner approval needed |
 | 1.34 | 2026-12-27 | Zebron platform team (written with Claude) | The jigsaw puzzle of Zebron Kids, on staging only. Owner approval needed |
 | 1.35 | 2026-12-27 | Zebron platform team (written with Claude) | The jigsaw puzzle of Zebron Kids is on zebron.org (ZEB-PLT-RN-147). Owner approval needed |
+| 1.36 | 2026-12-27 | Zebron platform team (written with Claude) | Adjust photo in Market, on staging only. Owner approval needed |
