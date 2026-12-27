@@ -3,7 +3,7 @@ id: ZEB-PLT-STR-002
 title: "Pick a Number / Choisis ton numéro: educational quiz game (plan)"
 application: Platform
 type: Strategy or roadmap
-version: 0.6
+version: 0.7
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -207,18 +207,18 @@ Speed never decides, because it would reward the faster network.
 | --- | --- | --- |
 | **Quiz** | Badges with their date, the present streak and the best one, quiz points, what the next badge asks for | Every signed-in member, in any country, whether or not the rewards campaign is on |
 | **Reward points** | As today: points, tier, what earned them, the invitation link | Members who joined the campaign |
-| **Redeem** | What can be redeemed, what was asked for and what was paid | Members who joined the campaign |
+| **Prize points** | Points won in the weekly quiz, 1 point = 1 FCFA, with **Redeem**, what was asked for and what was paid (section 17.3) | Members who have won, whether or not the campaign is on |
 
-- **The two totals stay separate**, each with its own name, and are never added together.
+- **Every total stays separate**, with its own name, and they are never added together: quiz points (for the ranking), reward points (for the campaign's tiers), prize points (worth money). To keep this clear, the page shows prize points as an amount, "500 points = 500 FCFA", and shows only the parts a member has.
 - **Badges never expire**, so the Quiz part must work when the campaign is off or over, and for members outside Cameroon. Someone who has played nothing sees one line and a link to the quiz.
 - The quiz and the game link to this page. The RondConnect profile shows badges **only if the member switches it on** (recommended; off at the start).
 
 **What has to be built, because it does not exist today**
 
 1. The page now shows only "You have not joined Zebron rewards yet." to anyone who has not joined. The Quiz part must appear before that check.
-2. **There is no redeeming today.** After the campaign, Zebron pays each member once, by hand, for the highest tier reached. A **Redeem** button needs a request, a check that the same points are not used twice, the budget limit, and an approval in Admin → Rewards. Payment stays by hand.
+2. **There is no redeeming today.** After the campaign, Zebron pays each member once, by hand, for the highest tier reached. A **Redeem** button needs a request, a check that the same points are not used twice, and an approval in Admin. Payment stays by hand. We build it for the prize points first; the campaign keeps its present way, one payment for the highest tier.
 
-**Decided by the owner, 27 December 2026: only reward points can be redeemed.** Quiz points and badges never are. The reasons: one perfect game is 650 points while Bronze is 300 points for 1,000 FCFA, so the cost would grow with every player; and games played at home would each be worth money, where a second phone cannot be prevented.
+**Decided by the owner, 27 December 2026: only reward points can be redeemed.** Quiz points and badges never are. The prize points of the weekly winners are a reward and can be redeemed (section 17.3). The reasons: one perfect game is 650 points while Bronze is 300 points for 1,000 FCFA, so the cost would grow with every player; and games played at home would each be worth money, where a second phone cannot be prevented.
 
 ### 6.2 Badges open the door to the big prizes
 
@@ -424,12 +424,14 @@ Checking teachers get access to the questions of their own subject only, and nev
 | Time per question, Final | 25 s | 10 s | 120 s |
 | Season length | 4 weeks | 1 week | 12 weeks |
 | Weekly quiz: number of winners | 5 | 0 (no prizes) | 20 |
-| Weekly quiz: prize for each | 500 FCFA | 100 FCFA | 5,000 FCFA |
+| Weekly quiz: prize for each | 500 points (500 FCFA) | 100 | 5,000 |
+| Prize points: smallest amount to redeem | 500 | 100 | 5,000 |
 | Badges needed for the live final | 3 | 0 | 6 |
 | Weekly quizzes looked at | 8 | 4 | 12 |
 
 - **Where:** Admin → Pick a Number → **Settings**. The server refuses a value outside the limits and says which values are allowed.
 - **Who:** Zebron's platform administrators, because the quiz and the game are public. Managers of an organization would get their own settings only if organizations later run quizzes in their own community. That is not part of this plan.
+- **The value of a prize point is not a setting.** It stays 1 FCFA, so that points already won never lose value.
 - **When it applies:** to the **next** quiz, game or season, never to one already open. Each one keeps the values it started with. A new time per question also waits for the next season when a ranking is running, so that everyone in a ranking has played with the same clock.
 - **What people see:** the quiz post, the rules and the screens show the values in force. No duration is written into a text by hand.
 - **History:** who changed what, when, from which value to which.
@@ -466,6 +468,7 @@ Checking teachers get access to the questions of their own subject only, and nev
 | `pickPlayers/{uid}` | Nickname, date of birth, language, best game per day, season points, badges with their dates, streaks, quiz points, whether badges show on the profile, games started today, ids seen with the day |
 | `pickGames/{gameId}` | Player, season, the times in force when it started, level, lives, points, helps, the four boards (ids), the open question with its opening time, order of the choices and right answer, and past answers with times |
 | `pickSeasons/{seasonId}` | Dates, the durations copied when it opened, prizes, sponsor, rules version, budget state; the first 100 and the points spread, written by the nightly job |
+| `pickPrizePoints/{recordId}` | One record per win (`{weekId}_{uid}`, so a win cannot be credited twice) and per request: member, points, state (asked, paid, refused), who approved, reference of the payment. The balance on the player's record changes in the same transaction |
 | `pickNumbers/{+237…}` | One account per number, as `rewardPayoutNumbers` |
 | `pickReports`, `pickPrizes`, `pickAudit` | Reports, payments, and who did what in the admin page |
 
@@ -554,6 +557,7 @@ What we have read so far, which is not the law itself:
 3. Does the kind of prize matter: airtime, an item, cash?
 4. May people under 18 win, and is a parent's agreement needed?
 5. Is tax due on prizes or on sponsors' money?
+6. Do points with a fixed value in money, kept in an account until they are paid, fall under any rule on payments?
 
 ## 17. The weekly quiz in RondConnect
 
@@ -606,7 +610,20 @@ One function, `weeklyQuizAction` (`state`, `submit`), and one job at closing tim
 | Four weeks | 10,000 FCFA | 10,200 FCFA |
 | 52 weeks | 130,000 FCFA | 132,600 FCFA |
 
-The number of winners and the amount are **settings** (section 12.1). They are announced with each quiz and do not grow with the number of people. Paying by hand means 5 payments a week, 260 a year; the fees on such small amounts must be checked with the operators.
+The number of winners and the amount are **settings** (section 12.1). They are announced with each quiz and do not grow with the number of people. Paying by hand means at most 5 payments a week, 260 a year, and fewer when people let their points add up; the fees on such small amounts must be checked with the operators.
+
+**Decided by the owner, the same day:** "so they get points worth 500 F thaat can be redeemed". Each winner receives **points worth 500 FCFA**, not a direct payment.
+
+**How the points work (recommended, not yet confirmed: decision 16)**
+
+- A balance of its own, **prize points**: 1 point = 1 FCFA, so a win is 500 points.
+- **Why not the campaign's reward points:** those have no fixed value. 300 points are worth 1,000 FCFA at Bronze, only the highest tier counts, and it is paid once, after the campaign. Adding 500 points there would lift a winner straight past Bronze and be worth more than 500 FCFA.
+- The member presses **Redeem** from 500 points, at any time, also when the campaign is off. Someone who wins twice can redeem 1,000 at once, which saves a transfer.
+- Zebron pays by hand to the checked Mobile Money number, airtime first. Players aged 15 to 17 receive airtime or data only.
+- Every win and every payment is one record. The balance is always the sum of the records, so it can be checked. Asking to redeem sets the points aside at once; if Zebron refuses, they come back with the reason. Nothing can be paid twice.
+- Prize points cannot be bought, sold or given to someone else, and do not count for rankings, tiers or badges.
+- **They do not expire** while the account exists. Someone who deletes their account is told first that a balance is left.
+- **For Zebron, a balance is money owed.** The 2,500 FCFA of a quiz are set aside when it closes, not when people ask. Admin shows the total still owed.
 
 **Still open**
 
@@ -661,7 +678,7 @@ Winners are shown by nickname, with the winning entry numbers. **What this does 
 
 ## 18. Decisions for the owner
 
-**Already decided (27 December 2026):** no lawyer at this stage; durations are settings that an administrator can change (section 12.1); one page, `/rewards/me`, for badges, both kinds of points and redeeming; only reward points can be redeemed (section 6.1); badges qualify players for the big prizes, in principle (section 6.2); 5 winners of 500 FCFA each in the weekly quiz (section 17.3).
+**Already decided (27 December 2026):** no lawyer at this stage; durations are settings that an administrator can change (section 12.1); one page, `/rewards/me`, for badges, both kinds of points and redeeming; only reward points can be redeemed (section 6.1); badges qualify players for the big prizes, in principle (section 6.2); 5 winners in the weekly quiz, each with points worth 500 FCFA that can be redeemed (section 17.3).
 
 | No. | Question | Recommendation |
 | --- | --- | --- |
@@ -679,7 +696,8 @@ Winners are shown by nickname, with the winning entry numbers. **What this does 
 | 12 | Do badges show on the RondConnect profile? | Only if the member switches it on |
 | 13 | How do badges qualify a player for the live final? | 3 weekly quiz badges from the last 8 quizzes, checked when the season closes. Everyone may play the ranked games (section 6.2) |
 | 14 | Who changes the durations and the weekly prize? | Zebron's platform administrators. Managers only if organizations later run quizzes in their own community |
-| 15 | Is the weekly prize airtime or Mobile Money? | Airtime |
+| 15 | Are redeemed points paid in airtime or Mobile Money? | Airtime first |
+| 16 | Are the winners' points a balance of their own, 1 point = 1 FCFA, redeemed from 500 at any time? | Yes (section 17.3) |
 
 ## 19. Phases
 
@@ -690,7 +708,7 @@ Each phase is tested on staging in French and English on a phone, documented wit
 | **0. Prepare** | Decisions 1, 2 and 5 to 7; prices from teachers; 20 sample questions tried on paper with 5 to 10 students | The owner has the prices and the students understood the questions |
 | **1. Weekly quiz** | The post, five questions, sending once, results after closing, the Quiz part of `/rewards/me` with badges and streaks, a small Admin page with the opening time as a setting; 20 checked questions | Four quizzes held. A test proves that nobody can learn a right answer or a total before closing. The numbers are in a report |
 | **2. Pilot of the game** | Home, practice, ranked games, points and badges, reports, Admin (questions, reports, results); 200 checked questions, 160 ranked and 40 for practice | A game cannot be cheated by reading the page or changing the clock: tests prove it. Four weeks played, and the measures of section 2 written in a report |
-| **3. First prizes** | The check of section 16.2; **Redeem** on `/rewards/me`, if a rewards campaign is to run; prizes in the weekly quiz; a season of the game with 7 subjects and 800 ranked questions; joining with a number, ranking, flags, prizes by hand; App Check | The season closed on its date, every prize was paid within 14 days and the total equals the announced budget |
+| **3. First prizes** | The check of section 16.2; prize points with **Redeem** on `/rewards/me`; prizes in the weekly quiz; a season of the game with 7 subjects and 800 ranked questions; joining with a number, ranking, flags, prizes by hand; App Check | The season closed on its date, every prize was paid within 14 days and the total equals the announced budget |
 | **4. Cash and sponsors** | The badge rule of section 6.2; the live final, tried once with staff and no prize; sponsor pages and totals; a signed sponsorship agreement | A final was held, winners checked and paid, and the sponsor received a report without personal data |
 | **Later, if people ask** | Sets at BEPC, Probatoire, Baccalauréat and GCE level; school against school; playing a friend | Each has its own short plan |
 
@@ -712,3 +730,4 @@ Each phase is tested on staging in French and English on a phone, documented wit
 | 0.4 | 2026-12-27 | Zebron platform team (written with Claude) | The owner's decision: one page, `/rewards/me`, for badges, quiz points, reward points and redeeming, in place of a separate badges page (section 6.1). Open: whether quiz points can be redeemed (decision 13). Decisions 12 to 14 rewritten |
 | 0.5 | 2026-12-27 | Zebron platform team (written with Claude) | The owner's decisions: only reward points can be redeemed (section 6.1); badges qualify players for the big prizes, in principle (section 6.2, with a check against the rest of the plan). Decision 13 is now how they qualify |
 | 0.6 | 2026-12-27 | Zebron platform team (written with Claude) | The owner's decision: 5 winners of 500 FCFA each in the weekly quiz, both as settings (sections 12.1 and 17.3). Open: how they are chosen, when prizes begin, airtime or Mobile Money (decisions 3, 4 and 15) |
+| 0.7 | 2026-12-27 | Zebron platform team (written with Claude) | The owner's decision: weekly winners receive points worth 500 FCFA that can be redeemed. Recommendation: a balance of its own, prize points, 1 point = 1 FCFA (sections 6.1 and 17.3, decision 16) |
