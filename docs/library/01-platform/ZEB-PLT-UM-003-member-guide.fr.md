@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.86
+version: 1.87
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -441,6 +441,10 @@ a pas de publicité et rien n’est envoyé.
 - Touchez un jeu pour jouer : 10 questions, sans chronomètre. Les étoiles gagnées
   restent sur cet appareil ; **Effacer mes étoiles**, en bas, les enlève.
 
+![Les jeux sur un téléphone : la loupe et le bouton de langue en haut, puis le premier jeu](/images/guide/kids/games.fr.png)
+
+![Le mot mangue tapé dans la recherche : il reste un jeu](/images/guide/kids/search.fr.png)
+
 ### Histoires pour les enfants
 
 Six histoires nouvelles du Cameroun pour les enfants de 7 à 12 ans environ, sur
@@ -460,6 +464,8 @@ nécessaire.
   à imprimer ou à garder pour les lire sans connexion.
 
 ![Les histoires sur un téléphone : le bouton de langue et la première histoire](/images/guide/stories/shelf.fr.png)
+
+![La recherche ouverte sur un téléphone : deux histoires contiennent le mot chèvre](/images/guide/stories/search.fr.png)
 
 ![Une histoire avec son dessin, et la barre Écouter en dessous](/images/guide/stories/drawing.fr.png)
 
@@ -890,3 +896,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.84 | 2026-12-27 | Zebron owner | Approuvé 1.77 à 1.84 ("approve" ; demandé pour la 1.83, dont le texte est le même que la 1.84) |
 | 1.85 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : recherche dans les histoires (staging seulement). Approbation du propriétaire nécessaire |
 | 1.86 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : jeux éducatifs pour les enfants, avec leur recherche (recherche en staging seulement). Approbation du propriétaire nécessaire |
+| 1.87 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : la recherche des histoires est sur zebron.org ; son image. Approbation du propriétaire nécessaire |
