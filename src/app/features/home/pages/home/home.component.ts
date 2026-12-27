@@ -12,7 +12,7 @@ import { firestore } from '../../../../core/services/firebase-config';
 import { LocalizationService } from '../../../../core/services/localization.service';
 import { CountryService } from '../../../../core/country/country.service';
 import { jobCountryCode, resourceCountry } from '../../../../core/country/country';
-import { AuthService } from '../../../../core/services/auth.service';
+import { AuthService, wasSignedIn } from '../../../../core/services/auth.service';
 import { RevealDirective } from '../../../../shared/directives/reveal.directive';
 
 import { HomeText, homeText } from './home.i18n';
@@ -881,8 +881,12 @@ export class HomeComponent {
   private readonly country = inject(CountryService);
   private readonly auth = inject(AuthService);
 
-  /** Show Create account / Sign in only to visitors who aren't signed in. */
-  protected readonly signedOut = computed(() => !this.auth.isLoading() && !this.auth.firebaseUser());
+  /**
+   * Show Create account / Sign in only to visitors who aren't signed in. Until
+   * that is known, what this device last knew: the server renders the page for
+   * a visitor, and the buttons don't move when the browser takes over.
+   */
+  protected readonly signedOut = computed(() => (this.auth.isLoading() ? !wasSignedIn() : !this.auth.firebaseUser()));
   /** Signed in: the name shown in "Signed in as …" (first or preferred name, else the display name or email). */
   protected readonly signedInName = computed(() => {
     if (this.auth.isLoading() || !this.auth.firebaseUser()) return null;

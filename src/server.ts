@@ -8,6 +8,7 @@ import {
 import compression from 'compression';
 import express from 'express';
 
+import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { gzipSync } from 'node:zlib';
 
@@ -1336,6 +1337,26 @@ async function withIpCountry(response: Response, country: CountryCode | null): P
     headers,
   });
 }
+
+/**
+ * The home page for a visitor in Cameroon: the empty shell the browser fills
+ * in, as before the home page was rendered here. The browser sends them to
+ * /cm, or keeps the global page if they chose it (cameroonFrontDoorGuard), so
+ * they never see the global page first. Everyone else gets the rendered page.
+ */
+let homeShell: Promise<string> | null = null;
+app.get('/', async (req, res, next) => {
+  const country = requestIpCountry(req);
+  if (country !== 'CM') return next();
+  try {
+    homeShell ??= readFile(join(browserDistFolder, 'index.csr.html'), 'utf8');
+    const shell = new Response(await homeShell, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
+    await writeResponseToNodeResponse(await withIpCountry(shell, country), res);
+  } catch (error) {
+    homeShell = null;
+    next(error);
+  }
+});
 
 /**
  * Handle all other requests by rendering the Angular application.
