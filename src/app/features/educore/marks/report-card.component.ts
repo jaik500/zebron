@@ -61,6 +61,8 @@ import { EducoreService } from '../educore.service';
     </article>
   `,
   styles: [`
+    /* On a phone the table scrolls, not the page. */
+    :host { display: block; min-width: 0; }
     /* A paper: the same colours in the dark theme. */
     .sheet { box-sizing: border-box; max-width: 210mm; margin: 0 auto; padding: 5mm; background: #fff; color: #111; border: 1px solid #cbd5e1; font-size: 9.5pt; line-height: 1.3; }
     p, h1, h2, dl, dd { margin: 0; color: inherit; }

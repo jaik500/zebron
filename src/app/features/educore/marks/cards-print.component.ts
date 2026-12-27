@@ -31,7 +31,7 @@ import { ReportCardComponent } from './report-card.component';
           <button type="button" class="btn btn-main" (click)="print()" data-testid="cards-print"><mat-icon>print</mat-icon>{{ 'Print' | t }}</button>
           <span class="py-2 text-sm text-slate-600">{{ 'Report cards: {count}' | t: { count: cards().length } }}</span>
         </div>
-        <div class="cards grid gap-4" data-testid="cards">
+        <div class="cards grid grid-cols-1 gap-4" data-testid="cards">
           @for (card of cards(); track card.pupilId) { <app-report-card [card]="card" [language]="language()" [preview]="preview()" /> }
         </div>
       } @else if (!error()) {
