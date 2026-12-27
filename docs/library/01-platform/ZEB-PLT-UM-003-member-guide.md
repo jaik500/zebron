@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.84
+version: 1.85
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -385,6 +385,8 @@ each, 100 documents, 500 MB in all).
 Six new stories from Cameroon for children of about 7 to 12, at **/stories**
 (or **/cm/histoires**, French first). No account is needed.
 
+- **Search the stories**, at the top, finds a story by title, place, name or any
+  word in it. On a phone, tap the magnifier first.
 - Tap a story to read it. **Lire en français** / **Read in English** changes the
   language.
 - **Listen** reads the story aloud with your phone's voice and marks the
@@ -791,3 +793,4 @@ ticket at `/support`.
 | 1.83 | 2026-12-26 | Zebron platform team (written with Claude) | §8: pictures of a story with its drawing and of the end of a story. Owner approval needed |
 | 1.84 | 2026-12-26 | Zebron platform team (written with Claude) | §8: the three more stories and the second booklet released. Owner approval needed |
 | 1.84 | 2026-12-27 | Zebron owner | Approved 1.77 to 1.84 ("approve"; asked for 1.83, whose text is the same as 1.84) |
+| 1.85 | 2026-12-27 | Zebron platform team (written with Claude) | §8: search box on the shelf of stories (staging only). Owner approval needed |

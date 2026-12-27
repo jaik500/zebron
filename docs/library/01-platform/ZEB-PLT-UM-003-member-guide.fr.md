@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.84
+version: 1.85
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -433,6 +433,8 @@ Six histoires nouvelles du Cameroun pour les enfants de 7 à 12 ans environ, sur
 **/cm/histoires** (ou **/stories**, dans la langue du site). Aucun compte n’est
 nécessaire.
 
+- **Chercher une histoire**, en haut, trouve une histoire par son titre, son lieu,
+  un nom ou un mot du texte. Sur un téléphone, touchez d’abord la loupe.
 - Touchez une histoire pour la lire. **Read in English** / **Lire en français**
   change la langue.
 - **Écouter** lit l’histoire à voix haute avec la voix du téléphone et marque
@@ -872,3 +874,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.83 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : images d’une histoire avec son dessin et de la fin d’une histoire. Approbation du propriétaire nécessaire |
 | 1.84 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : les trois autres histoires et le deuxième livret sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.84 | 2026-12-27 | Zebron owner | Approuvé 1.77 à 1.84 ("approve" ; demandé pour la 1.83, dont le texte est le même que la 1.84) |
+| 1.85 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §8 : recherche dans les histoires (staging seulement). Approbation du propriétaire nécessaire |

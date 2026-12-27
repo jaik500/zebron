@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 
 import { BOOKLETS, STORIES, StoryLanguage, isStoriesRoute, nextStory, shelfPath, storyBySlug, storyPath } from '../../src/app/features/stories/stories';
 import { STORIES_CONTENT } from '../../src/app/features/stories/stories-content';
+import { filterStories } from '../../src/app/features/stories/stories-filter';
 import { storySearchItems } from '../../src/app/features/stories/stories-search';
 import { scoreItem, searchWords } from '../../src/app/features/search/site-search.service';
 import { voiceFor } from '../../src/app/features/stories/story-voice';
@@ -107,6 +108,23 @@ describe('Zebron Stories', () => {
       expect(find('stories')).toHaveLength(STORIES.length);
       expect(find('tax calculator')).toEqual([]);
     }
+  });
+
+  it('finds stories on the shelf as you type: titles, places, words of the story', () => {
+    const find = (query: string, language: StoryLanguage) => filterStories(STORIES, query, language).map((story) => story.key);
+    const all = STORIES.map((story) => story.key);
+    for (const language of LANGUAGES) {
+      for (const query of ['', '  ', '?!']) expect(find(query, language)).toEqual(all);
+      for (const query of ['calab', 'CALEBASSE', 'Edéa', 'edea', 'Manka', 'manka mbappe']) expect(find(query, language)).toEqual(['calabash']);
+      for (const query of ['eight hands', 'huit mains']) expect(find(query, language)[0]).toBe('weaver');
+      for (const query of ['Bamenda', 'Tanyi', 'Bih']) expect(find(query, language)).toEqual(['weaver']);
+      expect(find('tonnerre ?', language)).toEqual(['thunder']);
+      for (const query of ['zzz', 'manka tanyi', 'alabash', 'strong']) expect(find(query, language).includes('calabash')).toBe(false);
+      for (const tag of ['hr', 'em']) expect(find(`<${tag}>`, language)).toEqual(find(tag, language));
+    }
+    expect(find('grandmother', 'en')).toContain('calabash');
+    expect(find('noeud', 'fr')).toContain('stream');
+    expect(find('nœud', 'fr')).toContain('stream');
   });
 
   it('reads with a voice of the story’s language only, first with one that is on the phone', () => {
