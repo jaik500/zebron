@@ -47,7 +47,7 @@ export function isListed(app: PublicApp, isAvailable: (featureKey: string) => bo
   return (!app.featureKey || isAvailable(app.featureKey)) && (!app.needsPrices || pricesPublished);
 }
 
-/** Listed on staging only until the owner releases the stories (storiesOpen). */
+/** Listed while the stories are open (storiesOpen). */
 const STORIES_APP: PublicApp = {
   key: "stories",
   group: "tools",
