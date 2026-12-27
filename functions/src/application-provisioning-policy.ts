@@ -24,6 +24,8 @@ export interface ApplicationProvisioningPolicy {
   provisioningStrategy: ApplicationProvisioningStrategy;
   autoProvision: boolean;
   enabled: boolean;
+  /** While not enabled, a platform administrator may still request it and switch it on. */
+  adminPreview?: boolean;
   dependencies: readonly string[];
 }
 
@@ -255,8 +257,9 @@ export const APPLICATION_PROVISIONING_POLICIES = {
   },
 
   /**
-   * Zebron EduCore, the school application (ZEB-EDU-ARC-001). Being built:
-   * only the staging project can switch it on, until the owner releases it.
+   * Zebron EduCore, the school application (ZEB-EDU-ARC-001). Offered in the
+   * staging project only, until the owner releases it. In production only a
+   * platform administrator can switch it on, and use it (educore-action.ts).
    * Its data home is the one of Assets & Inventory (pos-tenants.ts).
    */
   educore: {
@@ -264,6 +267,7 @@ export const APPLICATION_PROVISIONING_POLICIES = {
     provisioningStrategy: "default",
     autoProvision: true,
     enabled: process.env.GCLOUD_PROJECT === "zebron-staging",
+    adminPreview: true,
     dependencies: ["core"],
   },
 
@@ -338,10 +342,13 @@ export function expandApplicationRequest(
   return [...(APPLICATION_BUNDLES[applicationId] ?? [applicationId])];
 }
 
-/** Whether an id can be requested: an enabled policy or a bundle. */
+/** Whether an id can be requested: an enabled policy, a preview (platform administrators only) or a bundle. */
 export function isRequestableApplication(
   applicationId: string,
+  isPlatformAdmin = false,
 ): boolean {
-  return getApplicationProvisioningPolicy(applicationId)?.enabled === true
+  const policy = getApplicationProvisioningPolicy(applicationId);
+  return policy?.enabled === true
+    || (isPlatformAdmin && policy?.adminPreview === true)
     || applicationId in APPLICATION_BUNDLES;
 }

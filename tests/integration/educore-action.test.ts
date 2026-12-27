@@ -49,6 +49,23 @@ let a = "";
 let b = "";
 
 describe("educoreAction", () => {
+  it("in production answers platform administrators with a role only", async () => {
+    const project = process.env.GCLOUD_PROJECT;
+    const change = () => ({ classId: a, class: { name: "6e A", subjects: [MATHS, FRENCH] } });
+    const yearId = (await school().get()).get("currentYearId");
+    await getFirestore().doc("users/owner").set({ displayName: "Name owner" });
+    try {
+      process.env.GCLOUD_PROJECT = "zebron-2b49f";
+      expect(await refusal(call("owner", "saveClass", { yearId, ...change() }))).toBe("ZEDU-ACC-005");
+      expect(await refusal(call("zadmin", "saveClass", { yearId, ...change() }))).toBe("ZEDU-ACC-002");
+      await getFirestore().doc("users/owner").set({ platformRole: "platform-admin" }, { merge: true });
+      expect((await call("owner", "saveClass", { yearId, ...change() })).classId).toBe(a);
+    } finally {
+      if (project === undefined) delete process.env.GCLOUD_PROJECT;
+      else process.env.GCLOUD_PROJECT = project;
+    }
+  });
+
   beforeAll(() => {
     process.env.FIRESTORE_EMULATOR_HOST ||= "127.0.0.1:8080";
   });

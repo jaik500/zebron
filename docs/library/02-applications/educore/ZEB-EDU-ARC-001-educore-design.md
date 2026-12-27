@@ -3,7 +3,7 @@ id: ZEB-EDU-ARC-001
 title: "Zebron EduCore (design)"
 application: Zebron EduCore
 type: Architecture
-version: 0.8
+version: 0.9
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -17,10 +17,10 @@ language: en
 
 # Zebron EduCore: design
 
-**Staging only, with invented pupils.** This design covers step 1
+**Offered on staging only, with invented pupils. On zebron.org it is a preview
+for Zebron's platform administrators (section 7).** This design covers step 1
 ("Foundation") of the plan ZEB-EDU-STR-001 and gives the data a shape that the
-later steps (fees, marks, report cards) fit into. Nothing here is on
-zebron.org.
+later steps (fees, marks, report cards) fit into.
 
 ## 1. What step 1 does
 
@@ -190,11 +190,20 @@ French and English, from 375 px wide.
 
 ## 7. The application in Zebron
 
-- Registry entry `educore`, category learning. **It exists only on
+- Registry entry `educore`, category learning. **It is offered only on
   staging:** the web registry has it enabled when the build is not production, and the
-  provisioning policy is enabled only in the project `zebron-staging`. On zebron.org it is in
-  no list and cannot be requested or switched on, even when this code is
-  released with something else. Removing those two conditions is the release switch.
+  provisioning policy is enabled only in the project `zebron-staging`.
+  Removing those two conditions is the release switch.
+- **Preview on zebron.org** (the owner's decision, 27 December 2026):
+  `adminPreview` in both the registry and the policy lets a platform
+  administrator, and nobody else, see it, request it for an organization,
+  approve that request and open it. `educoreAction` refuses everyone else in
+  production (ZEDU-ACC-005), so nobody else can open a school or write. The
+  person also needs a role in the school, as on staging: use an organization
+  they own. A note at the top of every page says that it is a preview and that
+  only invented pupils may be entered. The rules are the same as on staging:
+  a person given a role in the school could read it with their own tools,
+  so give roles to nobody but platform administrators there.
 - It has no price and is not in the list of applications that can have one.
 - The displayed name is in `src/app/core/config/educore-name.ts` and
   `functions/src/educore/educore-name.ts` (a test keeps them the same). Error
@@ -392,3 +401,4 @@ French with what is shown.
 | 0.6 | 2026-12-26 | Zebron platform team (written with Claude) | Section 12: marks, averages, ranks and closing a term (step 3) |
 | 0.7 | 2026-12-26 | Zebron platform team (written with Claude) | Marks: what was checked on staging as head |
 | 0.8 | 2026-12-26 | Zebron platform team (written with Claude) | Marks: what was checked on staging as teacher |
+| 0.9 | 2026-12-27 | Zebron platform team (written with Claude) | Preview on zebron.org for platform administrators only (section 7) |
