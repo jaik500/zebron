@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.40
+version: 1.41
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -99,7 +99,7 @@ notifications and your WhatsApp number".
 2. A resource page: **Verified by Zebron** with its date, **Before you go**,
    **Report a problem**.
 3. The Tax & Pay Calculator, Zebron Kids, the blog, reviews on the home page.
-   Zebron Kids: open /kids, find a game with **Search the games** (**S**; on a
+   Zebron Kids: open /kids, find a game with **Search the games** (on a
    phone, the magnifier), play one round, change the language, and show **Clear
    my stars**. Nothing is sent, not even what is typed in the search.
    Zebron Stories: open /stories, find a story with **Search the stories**
@@ -1481,3 +1481,4 @@ switch to the class lists (whole process)".
 | 1.38 | 2026-12-27 | Zebron platform team (written with Claude) | Module 2: search box of Zebron Stories (staging only). Owner approval needed |
 | 1.39 | 2026-12-27 | Zebron platform team (written with Claude) | Module 2: Zebron Kids step by step, with its search box (search on staging only). Owner approval needed |
 | 1.40 | 2026-12-27 | Zebron platform team (written with Claude) | Module 2: search box of Zebron Stories released. Owner approval needed |
+| 1.41 | 2026-12-27 | Zebron platform team (written with Claude) | Module 2: search box of Zebron Kids released. Owner approval needed |
