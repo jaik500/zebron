@@ -1,0 +1,519 @@
+---
+id: ZEB-PLT-STR-002
+title: "Pick a Number / Choisis ton numéro: educational quiz game (plan)"
+application: Platform
+type: Strategy or roadmap
+version: 0.1
+status: Draft
+owner: Zebron platform team
+approved_by:
+approved_on:
+created: 2026-12-27
+last_reviewed: 2026-12-27
+next_review:
+classification: Internal
+language: en
+---
+
+# Pick a Number / Choisis ton numéro: educational quiz game (plan)
+
+**Status:** a plan for the owner's decision. Nothing is built. Building starts only on the owner's word. The decisions are in section 17.
+
+## 1. Summary for the owner
+
+**The game.** A student opens Zebron on a phone and sees ten numbers. Each number hides a school question. The student picks one, answers before the clock runs out and earns points. There are four levels, each harder and worth more. Too many mistakes end the game. A perfect game is 650 points.
+
+**Why.** To give students a reason to come back to Zebron several times a week, and to learn something each time. Later, sponsors can pay for the prizes because the game is educational.
+
+**The money.** Playing is always free. Points are not worth a fixed amount of cash; they decide the ranking. The best 20 players of a four-week season meet in a live final, and the final decides who wins. The prizes are fixed in advance: 134,000 FCFA a season in our example. Zebron can never owe more than it announced.
+
+**Three steps.**
+
+| Step | What happens | Prizes |
+| --- | --- | --- |
+| 1. Pilot | 2 subjects, about 200 questions, four weeks | None: points and badges |
+| 2. First season | 7 subjects, about 830 questions, a ranking | Small airtime prizes |
+| 3. Cash and sponsors | The live final | Cash, paid by Zebron or sponsors |
+
+**What needs your attention**
+
+1. **The law comes before any prize, even airtime.** Cameroon has a law on games. According to a 2023 guide by a law firm, it also covers games of skill, and online games need the minister's authorization. A ministry official spoke in 2019 of fines of 25 to 50 million FCFA and up to three years in prison for operating without one. We do not know whether a free school quiz falls under it. A Cameroonian lawyer must say.
+2. **Questions cost more work than the software.** A season needs hundreds of original questions, checked by teachers, in English and French.
+3. **Cheating can be made hard, not impossible.** Nobody can stop a player from using a second phone at home. That is why money is only decided in a live final.
+4. **Running it is cheap.** We estimate about 18 US dollars a month for 1,000 players a day.
+
+**What I changed from the first definition**, and why:
+
+| First definition | This plan | Why |
+| --- | --- | --- |
+| Legal check before cash (step 3) | Legal check before **any** prize (step 2) | Point 1 above |
+| Not said how games add up | A season counts your **best game of the day, on your 12 best days** | Otherwise the winner is the person with the most time and data, not the one who knows most |
+| Not said how the final works | All finalists answer the **same** questions; they take turns picking the number | Luck must not decide who gets money |
+| One set of questions | Practice questions are **separate** from the ranked ones | Otherwise unlimited practice gives the answers away |
+
+## 2. Goal and how we measure it
+
+**Goal:** students come back to Zebron because they enjoy learning there.
+
+The targets below are proposals for a four-week pilot. We have no earlier figures to compare with.
+
+| Measure | Pilot target |
+| --- | --- |
+| Students who finish at least one ranked game | 100 |
+| Of those, still playing in week 4 | 40 |
+| Days played per week, middle player | 3 |
+| Games that get past level 1 | 60 to 85% |
+| Questions withdrawn because they were wrong | Under 2 in 100 |
+| Players who also open a course, a Test Center quiz or RondConnect | 25% |
+| Answer to "Did you learn something?" | 4 out of 5 say yes |
+
+**When to stop:** if fewer than 25 of the first 100 students still play in week 4, we do not start a season with prizes. We ask the students why, and change the game first. Money would hide the problem, not solve it.
+
+## 3. Players and ages
+
+| Who | Practice | Ranked games | Prizes |
+| --- | --- | --- | --- |
+| Anyone | Yes, no account | No | No |
+| 15 to 17 | Yes | Yes, once the lawyer has answered on consent (section 16) | Airtime or data only |
+| 18 and over | Yes | Yes | Airtime, data or cash |
+| Under 15 | Yes, and Zebron Kids is made for them | No | No |
+| Zebron staff, question writers and checkers, and their households | Yes | No | No |
+
+- **Country:** prizes are for people living in Cameroon. Others may play and see their points.
+- **What we ask for:** a nickname, the date of birth and the language. The Mobile Money number is asked only to join a season with prizes. An identity document is only looked at, by finalists on a video call; Zebron does not keep a copy.
+- **What others see:** the nickname, points and badges. Never the age, school, photo, real name or profile. Players write no messages to each other in the game.
+- **If a player aged 15 to 17 wins one of the top three prizes:** the same value in airtime, data or school costs, never cash. Whether a parent may receive it is a question for the lawyer.
+- **Consent:** recent summaries of Law No. 2024/017 say that everyone under 18 is a minor and that a parent's consent is needed when consent is the reason for using the data. If the lawyer has not answered when the pilot is ready, **the pilot starts with players aged 18 and over**.
+
+**Kept apart from Zebron Kids.** Those games promise no account and nothing sent (`docs/KIDS-GAMES-PLAN.md`). This game has accounts, a ranking and a clock. It lives at another address, and Zebron Kids does not link to it.
+
+## 4. The rules
+
+### 4.1 The levels
+
+| Level | Questions | Time each | Points each | Mistakes allowed | Points if all right |
+| --- | --- | --- | --- | --- | --- |
+| 1. Warm-up / Échauffement | 5 | 30 s | 10 | 2 | 50 |
+| 2. Climber / Grimpeur | 5 | 30 s | 20 | 1 | 100 |
+| 3. Expert | 5 | 25 s | 40 | 1 | 200 |
+| 4. Final / Finale | 3 | 25 s | 100 | 0 | 300 |
+| **Total** | **18** | | | | **650** |
+
+- Each level has a new board of 10 numbers. All questions on a board have the same difficulty.
+- **Every board has the same mix of subjects:** 2 Mathematics, 2 Sciences, 2 History and Geography of Cameroon, 1 English, 1 French, 1 Computing, 1 Citizenship. In the pilot: 5 and 5. The number you pick is luck, but nobody gets a harder board.
+- Every question has four choices and one right answer.
+- A wrong or late answer costs one life and earns nothing. It counts as one of the questions of the level.
+- Lives start again at each level. One mistake more than allowed ends the game.
+- **The points of a level are kept when the level is finished.** When a game ends in the middle of a level, that level earns nothing.
+- After each question, the player sees the right answer and a short explanation. The clock is stopped while they read.
+
+**Two helps, once each per game**
+
+- **Remove two:** two wrong answers disappear. The clock keeps running.
+- **Swap:** another question of the same level takes its place, with a full clock.
+
+**Guessing does not pay.** Someone who guesses everything passes level 1 about once in 10 games, and completes a game about once in 2.5 million. Someone right 8 times out of 10 at every level completes about one game in four (calculated without helps).
+
+### 4.2 Unclear cases
+
+| Case | Rule |
+| --- | --- |
+| The connection drops before a number is picked | Nothing is lost. The game waits |
+| It drops while a question is open | The clock keeps running, because we cannot tell a lost connection from someone looking up the answer. If the page returns in time, the same question is there with the time left. If not, one life is lost |
+| The page is closed or the phone restarts | The same. **Continue my game** appears on return |
+| The game is left unfinished | It closes 2 hours after it started. Finished levels count |
+| The answer is sent on time but arrives late | The server accepts 5 seconds more for slow networks. The phone shows the normal time |
+| The same answer arrives twice | The first one counts |
+| Two devices, same account | It is the same game on both. The first answer counts |
+| Zebron itself fails | The question is cancelled and replaced. If Zebron is down for long, everyone gets an extra game the next day |
+| A game around midnight | It belongs to the day it started, Douala time |
+| A wrong question | **Report this question** after the answer. If Zebron agrees, the question is withdrawn and everyone who lost a life on it this season gets one extra ranked game |
+| Two players have the same points | See section 6 |
+
+Three **ranked** games a day; unlimited **practice**.
+
+### 4.3 Two kinds of "out"
+
+1. **Out of the game:** too many mistakes. Play again.
+2. **Out of the season:** cheating. A person at Zebron decides, never the computer alone. The player is told why and has 7 days to answer. Another person looks at the answer.
+
+## 5. The screens on a phone
+
+```
+ 1. HOME                 2. THE BOARD            3. THE QUESTION         4. THE ANSWER
++--------------------+  +--------------------+  +--------------------+  +--------------------+
+| Pick a Number      |  | Level 2  Climber   |  | No. 7  Sciences    |  | ✓ Right!  +20      |
+| Season 1: day 9/28 |  | 90 pts    ♥        |  | ♥          18 s    |  |                    |
+|                    |  |                    |  | ================-- |  | The answer is B.   |
+| [ Play  (2 left) ] |  | [1] [2] [✓] [4]    |  | Which organ pumps  |  |                    |
+| [ Practice       ] |  | [5] [6] [7] [✗]    |  | blood?             |  | The heart pumps    |
+|                    |  | [9] [10]           |  | [A] The liver      |  | blood through the  |
+| My points     3,120|  |                    |  | [B] The heart      |  | body.              |
+| My badges        4 |  | Question 3 of 5    |  | [C] The lungs      |  |                    |
+| Ranking   Rules    |  | Pick a number      |  | [D] The kidneys    |  | Report   [ Next ]  |
++--------------------+  +--------------------+  | [Remove 2] [Swap]  |  +--------------------+
+                                                +--------------------+
+```
+
+| Other screen | What it shows |
+| --- | --- |
+| End of the game | Points, the level reached, the subjects to practise, **Practise these**, **Share** |
+| Ranking | The first 100 nicknames, and about where you stand |
+| Rules and prizes | One page in plain French or English, with the names of the sponsors |
+| Join the season | Date of birth, nickname, Mobile Money number, accept the rules |
+| Live final | A waiting room, whose turn it is to pick, the question, the scores |
+
+Big buttons, one thing per screen, no video and almost no pictures, so that it works on small phones and costs little data. The right and wrong signs are shapes as well as colors. **Extra time:** practice has a setting without a clock. A ranked game with more time for players with a disability is still to be designed; we say so on the rules page.
+
+## 6. Points, seasons, ranking and the live final
+
+**A season is four weeks.** Then comes one week to check, hold the final and pay. That makes at most 10 seasons a year. We avoid the weeks of the official exams.
+
+**Season points:** your best ranked game of each day, on your 12 best days. The most possible is 12 × 650 = 7,800. A student with data for three days a week has the same chance as one who is always online.
+
+**Same points:**
+
+1. More right answers in the 12 counted games.
+2. Still equal at place 20: all of them go to the final, up to 30 people.
+3. More than 30: a short extra round with new questions.
+
+Speed never decides, because it would reward the faster network.
+
+**Badges** cost nothing and need no legal check: 3, 7 and 14 days played, first Final reached, first perfect game, and one per subject. Badges never expire.
+
+**The live final**
+
+| | |
+| --- | --- |
+| Who | The first 20, after their games are checked |
+| Where | Online, on a video call and in the game at the same time. Each finalist shows their face and hands, seen only by Zebron's staff |
+| Identity | Name and date of birth checked on the call. The Mobile Money account must be theirs, or as the lawyer says for minors |
+| Questions | 15 questions nobody has seen before, plus 10 in reserve. **Everyone gets the same question at the same time.** Finalists take turns to pick the number, so the game keeps its character |
+| Points | 5 questions at 20 points, 5 at 40, 5 at 100. No helps and no elimination |
+| Same points | Up to 5 extra questions. Still equal: they share the prizes of the places they hold |
+| A finalist cannot come | They say so the day before and the next in the ranking is invited. Without notice, they take the last place and receive no prize |
+| One connection drops | The question is lost. The call is recorded only if the lawyer agrees |
+| Zebron fails, or a quarter of the finalists drop at the same moment | The final stops and is held again with the reserve questions |
+
+## 7. Prizes, budget and payment
+
+**Example season**
+
+| Place | Prize | Total |
+| --- | --- | --- |
+| 1 | 50,000 FCFA | 50,000 |
+| 2 | 30,000 FCFA | 30,000 |
+| 3 | 20,000 FCFA | 20,000 |
+| 4 to 20 | 2,000 FCFA airtime each | 34,000 |
+| **Total** | | **134,000 FCFA** (about €204) |
+
+With 2% for transfer fees (the assumption of the rewards proposal), about 136,700 FCFA. Ten such seasons cost about 1,367,000 FCFA a year.
+
+**First season (step 2):** airtime only, no final. A proposal: 2,000 FCFA for each of the first 20, so 40,000 FCFA.
+
+**How the budget stays under control**
+
+- The prizes are written in the rules before the season opens and never grow with the number of players.
+- The money is set aside, or received from the sponsor, **before** the season is announced.
+- A prize that nobody can receive goes to the next season.
+- Nothing is owed for points alone, and points are never sold, given away or exchanged. The rules say this in the first lines.
+
+**Payment:** by hand, as in the rewards program. Zebron exports the list, one person prepares it, a second approves it, and each payment is recorded with its reference. Paid within 14 days after the final. Zebron never asks a player for a fee, a password or a Mobile Money code; the rules page warns about people who do.
+
+## 8. Cheating and fairness
+
+| Risk | What we do | What remains |
+| --- | --- | --- |
+| Reading the answers in the page | The server picks the question, keeps the time and checks the answer. The right answer reaches the phone only after the player has answered | Nothing known |
+| Changing the clock on the phone | Only the server's clock counts | Up to 5 extra seconds |
+| Opening several games to see more questions | Three ranked games a day; the game is used up when it starts | |
+| One person, several accounts | One account per Mobile Money number; the number is checked by hand before payment | A person with several numbers, or a relative's |
+| Sharing questions in a group | Several hundred questions, answers in a different order each time, questions retired after each season | A group of 15 accounts could see all 800 questions in a day or two. **So the final uses only new questions** |
+| A second phone, a friend or an AI assistant | A short clock; the live final on camera | **It cannot be fully prevented at home.** Some finalists may have been helped to get there; the final is where it shows |
+| A computer program that plays | Very fast or regular answers are flagged; only the real Zebron website may call the game (App Check) once prizes start | A careful program |
+| An insider who knows the questions | Staff and writers cannot win; every opening of the question list is recorded; the final's questions are seen by two people only | Trust in two people |
+
+A flag is a reason to look, never a verdict: a good student is also fast. Flagged players are checked **before** the final, and all finalists are.
+
+## 9. Questions
+
+### 9.1 What a question contains
+
+| Part | Rule |
+| --- | --- |
+| Question | In French and in English, at most 200 characters, so that it can be read in time |
+| Four choices, one right | At most 60 characters each; the wrong ones are believable, never trick answers |
+| Explanation | One or two sentences, both languages |
+| Subject, topic, level | Topic from the school programs, for example "Fractions" |
+| Source | Where the fact can be checked |
+| Check again on | For facts that change, such as an office holder or a number |
+| People and state | Writer, checker, dates; draft, checked, in use, withdrawn, retired |
+| Use | Practice, ranked, or final |
+| Results | How often it was asked and answered right |
+
+**Languages.** The two texts are one question, so both groups of players get the same difficulty. Questions about the French or the English language stay in that language; only the instruction is translated. Because every board has one of each, neither group is favored more than the other. We compare the results of the two groups after the pilot.
+
+### 9.2 How a question is made
+
+1. **Write** an original question (a teacher, or a draft made with AI help).
+2. **Check** by a teacher of the subject who did not write it: right answer, only one right answer, level, wording.
+3. **Read** the other language, by someone who speaks it well.
+4. **Try** it in practice or with a small group.
+5. **Use** it. After 30 answers, compare with the target below and move it to another level if needed.
+
+| Level | Target: answered right by |
+| --- | --- |
+| 1 | 80 to 90% |
+| 2 | 65 to 80% |
+| 3 | 45 to 65% |
+| Final | 30 to 50% |
+
+An AI draft never goes in use unread: these tools make convincing mistakes, above all on Cameroon's history and geography.
+
+**Citizenship** covers institutions, rights, duties and symbols. No party politics, no living politician's merits, no religion against another.
+
+### 9.3 How many are needed
+
+A player who reaches the end of three games a day is asked, at most:
+
+| | Per game | Per day | In 14 days | In 28 days |
+| --- | --- | --- | --- | --- |
+| Level 1 | 5 | 15 | 210 | 420 |
+| Level 2 | 5 | 15 | 210 | 420 |
+| Level 3 | 5 | 15 | 210 | 420 |
+| Final | 3 | 9 | 126 | 252 |
+| Swaps | 1 | 3 | 42 | 84 |
+| **Total** | **19** | **57** | **798** | **1,596** |
+
+- **Pilot, 200:** 160 ranked (50 + 45 + 40 + 25) and 40 for practice. Someone who plays three games a day meets level 1 questions again after 3 days; at one game a day, after 10 days. Good enough to test the game with no prize. **Not good enough for a competition.**
+- **Season with prizes, about 830:** 220 + 220 + 220 + 140 = 800 ranked, and 25 to 30 new ones for the final. No question comes back within about two weeks, even for the most active player.
+- **No repeat in a whole season** would take about 1,600. Allowing one ranked game a day instead of three would bring that down to about 530. We propose to begin with 800 and look at the results.
+- **Practice in the first season** uses the pilot's 200 questions, which are not ranked again.
+- **After each season,** the most-seen questions move to practice and new ones replace them. Plan 200 to 300 new questions a season.
+
+The server gives questions a player has not seen first, then the ones seen longest ago.
+
+**The work, as an assumption to test in the pilot:** 15 minutes to write, 10 to check, 5 for the other language: 30 minutes a question. That is about 100 hours for the pilot and 415 hours for the first season. With AI drafts checked by teachers it may be a third of that. **Ask two or three teachers for a price per checked question before deciding the budget**; this can cost more than the prizes.
+
+### 9.4 Copyright
+
+- Only original questions. **Never copy past papers** of the BEPC, Probatoire, Baccalauréat or GCE, textbooks, other games or websites, not even with small changes.
+- Writers sign that the work is theirs and that Zebron may use it.
+- Exam sets are "at the level of", never "official", and no logo of an exam board is shown.
+- The idea of picking a number is common, but we do not use the name, music, look or wording of any television show.
+
+## 10. Sponsors
+
+| They get | They do not get |
+| --- | --- |
+| "This season is offered by …" on the game's home, the rules and the final | Names, numbers, ages, or any list of players |
+| Their name on a subject ("Computing, offered by …") | A say in the questions, the answers, the ranking or the winners |
+| To give prizes: school fees, books, data, a computer | Questions that advertise their product |
+| A report with totals only: players, games, subjects played | Messages sent to players, or tracking in the pages |
+| Their name in Zebron's announcements | The promise of a number of players |
+
+**Refused:** alcohol, tobacco and vaping, betting and gambling, loans and get-rich offers, crypto-assets, political parties and candidates, anything unsafe or unlawful for minors, anyone selling exam papers or results. Religious bodies may give books or school fees but not messages. In doubt, the owner decides.
+
+- "Offered by" is always visible, and sponsored items are marked as such.
+- The sponsor pays before the season is announced and signs the sponsorship agreement. Drafts exist: ZEB-OPS-AGR-015 (proposal), 016 (agreement) and 019 (disclosure), all waiting for the lawyers.
+- **Do not look for sponsors before the pilot has results.** What to ask: the prizes, the questions of the season and the running costs. No price is decided.
+
+## 11. Where it lives and how people find it
+
+| | |
+| --- | --- |
+| Address | `/pick-a-number` and `/cm/choisis-ton-numero`. `/games` and `/jeux` keep leading to Zebron Kids |
+| In Zebron | The home page, the Cameroon page (/cm), Apps, and a card in the Test Center |
+| Bringing people back | One notification when a season opens and one before it ends, for those who switched them on. Never "you will lose your place" messages |
+| Between friends | **Share** sends the points and a link, never a question. Later: play the same practice board as a friend |
+| Through schools | A one-page leaflet for teachers, who may use practice in class without accounts |
+| In the game | After a game, the course or Test Center quiz that matches the weak subject |
+
+The practice page can be read by search engines. Player pages and the ranking cannot.
+
+## 12. Tools for Zebron
+
+One page, **Admin → Pick a Number**, for platform administrators only:
+
+| Tab | What it does |
+| --- | --- |
+| Questions | Search, write, import from a spreadsheet, check, withdraw; results of each question; how many are ready per level and subject |
+| Reports | Questions players reported: agree (withdraw and give extra games) or refuse with a reason |
+| Season | Dates, prizes, sponsor, rules version; open, pause, close. It refuses to open without enough questions or without a budget |
+| Players | Flags with the reason, history, exclude or readmit with a note |
+| Final | Finalists, identity checked yes or no, start, next question, stop and repeat |
+| Prizes | List to pay, export, approved by a second person, paid with reference |
+| Results | The measures of section 2 |
+
+Checking teachers get access to the questions of their own subject only, and never to the questions of the final. How they sign in for this is decided in the design of step 1.
+
+## 13. What we reuse
+
+| Existing part | Use |
+| --- | --- |
+| Rewards: `functions/src/rewards-policy.ts` | **Reuse** `cameroonMobile`, `ageOn`, the Douala day functions and the join checks. **Same method** for one account per number and payments by hand |
+| Rewards: points | **Keep separate**, see below |
+| Test Center: `quizQuestions` | **Not for ranked questions**, see below. Reuse the shape of the record and the import page |
+| `functions/src/exam-engine.ts` | **Reuse** `shuffle`, `isAnswerCorrect` and `toExamQuestion`, which sends a question without its answer. Its two extra minutes for late answers do not fit a 30-second question |
+| Notifications, sharing, French and English texts, admin page style | Reuse |
+| Virtual Classroom | The video call of the final; to be tried with 20 people on phones first |
+| Management dashboard | Anonymous visit counts |
+
+**Why game points are not reward points.** The rewards program pays fixed amounts at fixed levels: Bronze is 300 points for 1,000 FCFA. One perfect quiz game would reach it. The two budgets, rules and legal questions are also different. Playing the game therefore earns nothing in the rewards program.
+
+**Are rewards open today?** The documents say no: they were released with the campaign off (ZEB-PLT-RN-056), the member guide says "not open at the moment", and the start date and legal check are still open. I did not look at the live setting. If both are to run, the lawyer should look at both together, and they should not start in the same month.
+
+**Why not the Test Center's question store.** A signed-in member's browser can read published Zebron questions there **with their answers**, because practice is checked in the browser. Banks marked "exam only" are hidden from learners, but Test Center managers can read their own organization's. And starting an exam there reads the whole bank, up to 3,000 records, which is too expensive for a game played all day. A question that has ever been in an open Test Center quiz must not be used in a ranked game.
+
+## 14. Data, functions and security (technical)
+
+**Principle:** ranked play has **no browser access to the database at all**. Collections without a rule are closed to browsers, so this adds nothing to `firestore.rules`, which is near its compiled limit (about 233,000 of 256,000 bytes, `CLAUDE.md`). `pricing/*` works the same way today.
+
+| Collection (server only) | Contents |
+| --- | --- |
+| `pickSettings/current` | On or off, limits, levels, times |
+| `pickQuestions/{id}` | Section 9.1. The use `final` is excluded from every query except the final's |
+| `pickIndex/{seasonId}` | Question ids by level and subject, in one record (about 800 ids), kept in each function's memory for 5 minutes |
+| `pickPlayers/{uid}` | Nickname, date of birth, language, best game per day, season points, badges, games started today, ids seen with the day |
+| `pickGames/{gameId}` | Player, season, level, lives, points, helps, the four boards (ids), the open question with its opening time, order of the choices and right answer, and past answers with times |
+| `pickSeasons/{seasonId}` | Dates, prizes, sponsor, rules version, budget state; the first 100 and the points spread, written by the nightly job |
+| `pickNumbers/{+237…}` | One account per number, as `rewardPayoutNumbers` |
+| `pickReports`, `pickPrizes`, `pickAudit` | Reports, payments, and who did what in the admin page |
+
+**Functions** (us-central1, TypeScript, the global limit of 10 instances):
+
+| Function | Actions |
+| --- | --- |
+| `pickAction` (signed-in members) | `join`, `state`, `start`, `choose`, `answer`, `help`, `report`, `ranking` |
+| `pickAdminAction` (platform administrators) | Section 12 |
+| `pickFinalAction` (finalists) | `ready`, `state`, `choose`, `answer` |
+| `pickNightly` (01:45, Douala) | Closes old games, works out the ranking and the question results, flags, deletes old details |
+
+**One question, step by step**
+
+1. `start` uses up one of the day's games and draws the board of level 1 in a transaction.
+2. `choose` (number 7) checks that no question is open, stores the server time and a random order of the choices, and returns the text without the answer. Calling it again returns the same question and the time left.
+3. `answer` checks in a transaction that the question is still open, compares the time (limit plus 5 seconds) and the answer, updates lives and points, then returns the right answer and the explanation. Sending it again returns the same result.
+4. The phone shows the clock; it decides nothing.
+
+**Practice** is different on purpose: a public file of practice questions **with** answers, sent by the web server like `/api/market`. No account, no database read per game, and it can work offline. No points are at stake, so nothing needs protecting.
+
+**Security checks**
+
+- Unit tests of levels, lives, time, helps, ties and the season sum; an emulator test of a whole game with double sending and two devices; a rules test that a browser can read none of these collections; a test that no reply before the answer contains it.
+- App Check enforced on `pickAction` before the first prize. The runbook (ZEB-PLT-SEC-001) describes how to switch it on; its current state must be checked first.
+- Dates of birth and numbers never appear in logs, in the ranking or in exports, except the number in the payment list.
+
+**How long data is kept (proposal for the lawyer):** answers in detail 90 days after the season; points and badges while the account exists; number and date of birth until 6 months after the last season played; payment records as long as accounting requires. Deleting the account deletes the player's data except payment records. ZEB-PLT-SEC-002 and the privacy policy are updated before step 1.
+
+## 15. Running costs
+
+**Prices:** Google's official pages, read on 27 December 2026. [Firestore](https://cloud.google.com/firestore/pricing), location nam5, where Zebron's main database is: $0.06 per 100,000 reads, $0.18 per 100,000 writes, $0.02 per 100,000 deletes. [Cloud Run](https://cloud.google.com/run/pricing), which runs the functions: $0.000024 per vCPU-second, $0.0000025 per GiB-second, $0.40 per million requests. Data sent: $0.12 per GiB.
+
+**Assumptions (estimates, to be measured in the pilot):**
+
+- 2.5 ranked games per player per day; 12 questions in an average game.
+- Reads per game: start 1, picking 24, answering 12, one help 2, end 1, ranking 2, nightly job and rest 3: **45**.
+- Writes per game: start 2, picking 12, answering 12, help 1, end 1, nightly job and rest 2: **30**.
+- **28 calls** per game, each 0.2 seconds of one vCPU and 0.5 GiB, with nothing shared between players (a careful assumption), and 2 KB sent.
+- 30 days a month. The free allowances are **not** deducted, because the rest of Zebron uses them too.
+
+| Players a day | Reads a day | Writes a day | Calls a day | Database, month | Functions, month | Data, month | **Total, month** |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 100 | 11,250 | 7,500 | 7,000 | $0.61 | $1.14 | $0.05 | **about $2** |
+| 1,000 | 112,500 | 75,000 | 70,000 | $6.08 | $11.45 | $0.50 | **about $18** |
+| 10,000 | 1,125,000 | 750,000 | 700,000 | $60.75 | $114.45 | $5.04 | **about $180** |
+
+Not included: opening the web pages, practice, storage (small: about 2 GB of game details a month at 10,000 players, deleted after 90 days), deletes, the video call and taxes. Even at 10,000 players a day, prizes and questions cost more than the computers.
+
+**Can it hold?** At 10,000 players with a fifth of the calls in one hour: about 40 calls a second. The present limit of 10 instances, with about 80 calls each at the same moment, should be enough. A load test on staging must confirm it.
+
+**Protection:** a daily limit of games for all players together, set in Admin, and the switch **Off**.
+
+## 16. Risks and questions for the lawyer
+
+### 16.1 Risks
+
+| Risk | What we do |
+| --- | --- |
+| The law on games applies | No prize of any kind before a written answer |
+| Wrong questions damage trust | Two people check each one; reports; withdrawal the same day |
+| Not enough good questions in time | The season does not open below the minimum. Fewer subjects rather than weaker questions |
+| People play only for money | Pilot without prizes first; the stop rule of section 2 |
+| Cheating discourages honest students | Live final, published rules, a right to answer |
+| It looks like gambling to parents and schools | Free, no draw, no buying, no exchange of points; the word "win" is used with care; no coins or slot-machine look |
+| Students play instead of studying | Three ranked games a day, about 10 minutes each (estimate); no late-night messages |
+| Data costs exclude poorer students | Few pictures, small replies, the 12 best days, practice offline |
+| Fake pages collect money in our name | Prizes announced only on zebron.org; "Zebron never asks for money or codes" on every prize page |
+| Other work waits: the till, the pilot shops, EduCore | Decision 7 |
+
+### 16.2 Questions for a lawyer in Cameroon
+
+These are questions, not legal conclusions. What we read so far: a [guide by CMS](https://cms.law/en/int/expert-guides/cms-expert-guide-to-gambling-laws-in-africa/cameroon) (August 2023) and an [interview in Cameroon Tribune](https://www.cameroon-tribune.cm/article.html/27118/fr.html/x) (August 2019, only the open part). **We have not read the law or the decree themselves.**
+
+**Games and prizes**
+
+1. Does a free educational quiz with prizes fall under Law No. 2015/012 of 16 July 2015 and Decree No. 2019/2300/PM of 18 July 2019? Which regime: concession, authorization, declaration, or none?
+2. Does it matter that players pick a number without knowing the question (chance), although only a right answer earns points (skill)? Would removing the blind choice from ranked games change the answer?
+3. Does the answer differ for badges only, airtime, goods or school fees, and cash?
+4. Is mobile data used to play, or a sponsor's product, a form of payment or stake?
+5. Do the rules have to be filed or approved before the season? In which languages?
+6. May people outside Cameroon play or win? Which law applies to a service whose computers are in the United States?
+
+**Minors**
+
+7. From what age may someone take part, with and without prizes? The official in the interview says gaming establishments are closed to minors: does that reach an online quiz?
+8. Is a parent's consent needed for players aged 15 to 17, in what form, and how is it proved?
+9. May a minor receive airtime, data, goods or school fees? May a parent receive a prize for them?
+
+**Personal data**
+
+10. Under Law No. 2024/017 of 23 December 2024, what must be declared or authorized before we collect minors' dates of birth, numbers and results? Is the authority working yet?
+11. May this data be kept in the United States, where Zebron's main database is?
+12. May we check an identity document on a video call, and record the final?
+13. Are the periods in section 14 acceptable?
+
+**Tax and contracts**
+
+14. Must Zebron withhold or declare tax on prizes, or on money received from sponsors? Who pays it?
+15. What must a sponsorship agreement and the writers' agreement contain?
+16. What must the rules say about exclusion, complaints and which court decides?
+
+## 17. Decisions for the owner
+
+| No. | Question | Recommendation |
+| --- | --- | --- |
+| 1 | Who plays first? | Secondary students aged 15 and over. If the lawyer has not answered on minors by then, begin with 18 and over |
+| 2 | Who pays for the first season? | A small Zebron budget: 40,000 FCFA in airtime plus the teachers' work. Sponsors after we have results |
+| 3 | Who checks the questions? | One paid teacher per subject, two to begin with. Ask for a price per question first |
+| 4 | No prize at all, even airtime, before the lawyer's written answer? | Yes |
+| 5 | How do games add up to a season? | The best game of the day, on the 12 best days |
+| 6 | Same questions for everyone in the live final? | Yes |
+| 7 | When do we build the pilot? | After till security phase 1, which the pilot shops wait for. Questions and the lawyer can start now, because they take longest |
+| 8 | Which two subjects in the pilot? | Mathematics, and History and Geography of Cameroon: one tests calculation against the clock, the other is what other games do not have |
+
+## 18. Phases
+
+Each phase is tested on staging in French and English on a phone, documented with articles, manuals and training guides, and released before the next begins.
+
+| Phase | What is done | Finished when |
+| --- | --- | --- |
+| **0. Prepare** | Decisions; questions sent to the lawyer; prices from teachers; 20 sample questions tried on paper with 5 to 10 students | The owner has the prices and the students understood the questions |
+| **1. Pilot** | Home, practice, ranked games, points and badges, reports, Admin (questions, reports, results); 200 checked questions, 160 ranked and 40 for practice | A game cannot be cheated by reading the page or changing the clock: tests prove it. Four weeks played, and the measures of section 2 written in a report |
+| **2. First season** | The legal answer; 7 subjects and 800 ranked questions; joining with a number, ranking, flags, prizes by hand; App Check | The season closed on its date, every prize was paid within 14 days and the total equals the announced budget |
+| **3. Cash and sponsors** | The live final, tried once with staff and no prize; sponsor pages and totals; agreements reviewed by the lawyer | A final was held, winners checked and paid, and the sponsor received a report without personal data |
+| **Later, if people ask** | Sets at BEPC, Probatoire, Baccalauréat and GCE level; school against school; playing a friend | Each has its own short plan |
+
+## 19. Related documents
+
+- `docs/CAMEROON-LAUNCH-REWARDS-PROPOSAL.md`: the rewards program
+- `docs/KIDS-GAMES-PLAN.md`: Zebron Kids
+- ZEB-PLT-SEC-001, 002 and 004: security runbook, record of processing, privacy policy
+- ZEB-OPS-AGR-015, 016 and 019: sponsorship drafts
+- ZEB-RCN-POL-001: Community Standards
+
+## Revision history
+
+| Version | Date | Author | Change |
+| --- | --- | --- | --- |
+| 0.1 | 2026-12-27 | Zebron platform team (written with Claude) | First draft, from the owner's idea of 27 December 2026 |
