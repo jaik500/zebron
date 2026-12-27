@@ -100,7 +100,7 @@ export function deviceStorage(): Storage | null {
                       <span class="mt-0.5 block text-sm leading-snug text-slate-700">{{ t().games[game.key].text }}</span>
                       <span class="mt-1 flex items-center" role="img" [attr.aria-label]="starsLabel(game)">
                         @for (i of [0, 1, 2]; track i) {
-                          <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px]" [class.text-amber-500]="i < stars(game)" [class.text-slate-300]="i >= stars(game)">{{ i < stars(game) ? 'star' : 'star_border' }}</mat-icon>
+                          <mat-icon aria-hidden="true" class="!h-5 !w-5 !text-[20px]" [class]="i < stars(game) ? '!text-amber-500' : '!text-slate-300'">{{ i < stars(game) ? 'star' : 'star_border' }}</mat-icon>
                         }
                       </span>
                     </span>
@@ -171,7 +171,7 @@ export class KidsHomeComponent {
   protected readonly found = computed(() => fill(this.t().found, { n: this.games().length }));
   /** The age bands that have a game to show. */
   protected readonly bands = computed(() =>
-    AGE_BANDS.map((ages) => ({ ages, games: this.games().filter((game) => game.ages === ages) })).filter((band) => band.games.length > 0),
+    AGE_BANDS.map((ages) => ({ ages, games: this.games().filter((game) => game.ages === ages || game.alsoAges === ages) })).filter((band) => band.games.length > 0),
   );
   /** Best scores on this device (read in the browser after the first render). */
   protected readonly progress = signal<KidsProgress>({});
