@@ -3,7 +3,7 @@ import { httpsCallable } from 'firebase/functions';
 
 import { I18nService } from '../../core/i18n/i18n.service';
 import { firebaseFunctions } from '../../core/services/firebase-config';
-import { PastQuiz, QuizPoints, QuizState, QuizView } from './quiz.model';
+import { PastQuiz, QuizPoints, QuizState, QuizView, withoutStatus } from './quiz.model';
 
 /**
  * The weekly quiz: one callable function for members and one for platform
@@ -39,7 +39,7 @@ export class QuizService {
     const id = failure?.details?.id;
     if (!id) return this.i18n.t('Could not reach Zebron. Check your connection and try again.');
     const problems = failure?.details?.problems ?? [];
-    return [`${this.i18n.t(failure?.message ?? '')} (${id})`, ...problems].join('\n');
+    return [`${this.i18n.t(withoutStatus(failure?.message ?? ''))} (${id})`, ...problems].join('\n');
   }
 
   /** The number of a known refusal ("021"), or "". */

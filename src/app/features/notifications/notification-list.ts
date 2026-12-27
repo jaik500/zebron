@@ -35,6 +35,8 @@ export function sourceOf(item: Pick<LearnerNotification, 'id' | 'kind'>): Notifi
       return item.kind;
     case 'bookings':
       return 'appointments';
+    case 'quiz':
+      return 'rondconnect';
     default:
       return 'learning';
   }

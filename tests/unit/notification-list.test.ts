@@ -39,6 +39,7 @@ describe('the application of each update', () => {
     expect(sourceOf(update('jobs'))).toBe('jobs');
     expect(sourceOf(update('support'))).toBe('support');
     expect(sourceOf(update('bookings'))).toBe('appointments');
+    expect(sourceOf(update('quiz'))).toBe('rondconnect');
     expect(sourceOf(update('other'))).toBe('other');
     expect(sourceOf(update('inventory', 'inventory_assigned_e1'))).toBe('inventory');
     expect(sourceOf(update('inventory', 'inventory_request_r1_1_0'))).toBe('inventory');
