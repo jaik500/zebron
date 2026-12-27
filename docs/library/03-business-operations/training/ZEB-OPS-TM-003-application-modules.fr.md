@@ -3,13 +3,13 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.42
+version: 1.43
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
 approved_on: 2026-12-26
 created: 2026-12-23
-last_reviewed: 2026-12-26
+last_reviewed: 2026-12-27
 next_review: 2027-06-23
 classification: Internal
 language: fr
@@ -486,6 +486,8 @@ bien réagir à un signalement.
 5. En tant qu’administrateur : **Reports** → **Hide**, **Remove**, **Dismiss**, puis
    **Restore**.
 6. **Récompenses** : ce que dit la page quand aucune campagne n’est ouverte.
+7. **Quiz de la semaine** (staging seulement) : /community/quiz, un seul essai, badges
+   dans **Mes points**. Les prix ne sont pas activés : ne les promettez pas.
 
 **Exercice (staging)**, à deux
 
@@ -944,6 +946,67 @@ site, et dire qui agit à chaque étape. La page d’administration est en angla
 **En savoir plus :** UM-002 §4 (en anglais). Articles : « Entering and publishing the
 prices of Zebron applications », « Prices of Zebron applications: where to see them
 and how to start ».
+
+---
+
+### Le quiz de la semaine, des questions au résultat (20 minutes, staging seulement)
+
+**Pour qui :** les administrateurs de la plateforme. **Il vous faut :** le rôle
+**Platform Administrator** en staging, une deuxième personne avec un compte membre, et
+cinq questions inventées. Les pages Admin sont en anglais.
+
+**Ensuite, vous savez :** préparer un quiz, l’annoncer, le suivre, traiter un
+signalement et dire qui fait chaque étape.
+
+| Étape | Qui | Page | Ce que les autres voient ensuite |
+| --- | --- | --- | --- |
+| 1. Écrire cinq questions, en anglais et en français | Zebron | Admin → Pick a Number → **New quiz** | Rien |
+| 2. Les vérifier | Un enseignant ; son nom va sous **Checked by** | Hors de Zebron | Rien |
+| 3. **Save and schedule** | La personne qui le prépare | La page du quiz | /community/quiz dit quand il ouvre |
+| 4. **Copy the RondConnect post**, puis publier | Administrateur de la plateforme | RondConnect | La publication avec le lien |
+| 5. Répondre, **Envoyer mes réponses** | Les membres | /community/quiz | Rien avant la fermeture |
+| 6. Lire les signalements le jour même | Administrateur de la plateforme | **Reports**, puis le quiz | Une question retirée compte comme juste pour tous |
+| 7. Le résultat | Automatique, en 10 minutes | /community/quiz | Score, réponses, badge |
+
+Le quiz est terminé quand sa page indique **Finished**.
+
+**Exercice (staging)**
+
+1. Préparez un quiz avec une erreur dans la question 5 et programmez-le dans quelques
+   minutes.
+2. Votre binôme l’ouvre, envoie ses réponses, puis essaie de les envoyer encore.
+3. Avec un autre compte administrateur, ouvrez le quiz : que voyez-vous sous
+   **Questions and answers** ?
+4. Après la fermeture, votre binôme signale la question 5. Retirez-la et fermez le
+   signalement. Regardez de nouveau le score de votre binôme.
+
+**Erreurs fréquentes**
+
+- Programmer des questions qu’aucun enseignant n’a vérifiées.
+- Appuyer sur **Show answers now** par curiosité. Votre nom et la raison sont gardés, et
+  vous ne pouvez plus participer.
+- Lire les signalements après la fin de la vérification : une question ne peut plus être
+  retirée.
+- Promettre des prix. Ils sont désactivés tant que le propriétaire ne les active pas.
+
+**Contrôle**
+
+1. Un membre demande son score avant la fermeture. Que répondez-vous ?
+2. Un membre peut-il renvoyer ses réponses parce qu’il s’est trompé ?
+3. Qui décide que les prix commencent ?
+4. Un membre qui a des points gagnés veut supprimer son compte. Que fait-on d’abord ?
+
+**Réponses**
+
+1. Personne n’a de score avant la fermeture, pas même l’équipe Zebron.
+2. Non. Un seul essai pour tout le monde.
+3. Le propriétaire de Zebron, après la vérification des règles sur les prix gagnés au
+   hasard.
+4. **Prizes** → **One member** → **Pay everything**, ou **Points given up** si le membre
+   le confirme.
+
+**En savoir plus :** UM-002 §11, UM-003 §9. Articles : « Admin → Pick a Number: running
+the weekly quiz », « The Quiz of the Week in RondConnect ».
 
 ---
 
@@ -1609,3 +1672,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.40 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 2 : recherche dans les Histoires Zebron sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.41 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 2 : recherche de Zebron Kids sur zebron.org. Approbation du propriétaire nécessaire |
 | 1.42 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 18, quatrième partie : les bulletins dans EduCore (staging seulement). Approbation du propriétaire nécessaire |
+| 1.43 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Modules 9 et 15 : le quiz de la semaine, des questions au résultat (staging seulement). Approbation du propriétaire nécessaire |

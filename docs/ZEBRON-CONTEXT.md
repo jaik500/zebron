@@ -219,6 +219,9 @@ security.
   (read by all), `rewardMembers/{uid}` + `ledger/{day}` (the member and platform
   admins read; functions write), server-only `rewardPayoutNumbers`,
   `rewardInviteCodes`, `rewardEvents`
+- Weekly quiz (`functions/src/weekly-quiz*.ts`), all server-only: `pickSettings`,
+  `pickWeekly/{id}` (+ private, entries, numbers), `pickPlayers`, `pickNames`,
+  `pickPrizePoints`, `pickTotals`, `pickReports`, `pickAudit`
 - `organizations/{id}` (+ applications, announcements, auditLogs,
   knowledgeArticles, inboundMessages, sentMessages, mailboxes, mailboxUsage,
   contract, stats, groups, trainingGroups)
@@ -328,6 +331,9 @@ role on the server (`requirePlatformAdministrator` and similar helpers).
   attachInvite, activeDay), rewardsAdminAction (Admin → Rewards) and the
   nightly computeRewardPoints (01:30 Douala), rules in `rewards-policy.ts`;
   `recordCommunityPostView` keeps `authorId` on view records for it
+- **Weekly quiz:** weeklyQuizAction (members), weeklyQuizAdminAction (Admin →
+  Pick a Number), weeklyQuizTick (every 10 minutes, one read when idle);
+  prizes are a setting that starts off (ZEB-PLT-STR-002)
 - **AI tools:** aiAssist, draftTopicContent (platform admins; monthly and
   daily limits in settings)
 - **Jobs:** syncUsajobsJobs, triggerUsajobsSync, verifyUsajobsCredentials (callable, platform admins; Admin → Jobs → ⋮ → Job providers). USAJOBS imports only IT, healthcare, finance/accounting and management series (one search per field, `usajobs-sectors.ts`) at entry, mid or senior level (`usajobs-levels.ts`: no executive pay plans, no GS-15-only, no director/chief titles); listings that stop qualifying are closed on the next sync. The sync reads and saves 100 listings at a time and runs with 512 MiB (memory rules: `docs/SCALING-AND-SECURITY-RUNBOOK.md`)

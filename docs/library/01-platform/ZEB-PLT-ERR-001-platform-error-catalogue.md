@@ -3,13 +3,13 @@ id: ZEB-PLT-ERR-001
 title: "Zebron platform: Error catalogue"
 application: Platform
 type: Error catalogue
-version: 0.6
+version: 0.7
 status: Draft
 owner: Zebron platform team
 approved_by:
 approved_on:
 created: 2026-12-22
-last_reviewed: 2026-12-26
+last_reviewed: 2026-12-27
 next_review: 2027-06-22
 classification: Internal
 language: en
@@ -42,6 +42,8 @@ Rules: ZEB-GOV-STD-001 §11. Add platform errors here as they get IDs.
 | ZPLT-DOC-006 | 30 presentations converted in one day | Low |
 | ZPLT-DOC-007 | The conversion to PDF did not work | Medium |
 | ZPLT-INS-001 | The Management dashboard cannot load its numbers | Low |
+| ZPLT-QUZ-001 to 025 | Quiz of the Week: what a member cannot do, and why | Low |
+| ZPLT-QUZ-030 to 052 | Admin → Pick a Number: what an administrator cannot do, and why | Low |
 | ZPLT-EMP-001 | An employee document's file did not finish uploading | Low |
 | ZPLT-EMP-002 | An employee document is not a PDF or picture, or is over 10 MB | Low |
 | ZPLT-EMP-003 | Employee documents or the onboarding checklist cannot be loaded | Medium |
@@ -628,6 +630,74 @@ ZEB-PLT-UM-002 §15.
 
 ---
 
+## ZPLT-QUZ-001 to 052: the weekly quiz
+
+| Field | Value |
+| --- | --- |
+| Application | Platform (RondConnect → Quiz of the Week; My points; Admin → Pick a Number) |
+| Severity | Low |
+| Where | /community/quiz, /rewards/me, /admin/quiz; 025 also when an administrator deletes an account |
+| Since | 2026-12-27 |
+
+| Error ID | Message shown | What to do |
+| --- | --- | --- |
+| ZPLT-QUZ-001 | "This quiz was not found." | Reload; open the quiz from /community/quiz |
+| ZPLT-QUZ-002 | "Sign in to take part in the quiz." | Sign in |
+| ZPLT-QUZ-003 | "Unknown quiz action." | Reload: an old page is open |
+| ZPLT-QUZ-004 | "Answer the five questions first." | Answer all five, then send |
+| ZPLT-QUZ-005 | "Your answers are already in. Each person answers once." | Nothing: the answers are received |
+| ZPLT-QUZ-006 | "This quiz is closed. Answers are no longer accepted." | Wait for the next quiz |
+| ZPLT-QUZ-007 | "You have seen the answers of this quiz, so you cannot take part in it." | Nothing: whoever has seen the answers does not play |
+| ZPLT-QUZ-008 | "Say whether you are 15 or older, and whether you live in Cameroon." | Answer both questions above the button |
+| ZPLT-QUZ-009 | "Zebron has no details of yours from the rewards. Fill in the form." | Fill in the form |
+| ZPLT-QUZ-010 | Choose another nickname. (or the rule the nickname breaks) | 3 to 20 letters or digits, 5 digits at most, another word |
+| ZPLT-QUZ-011 | "This number is already used by another account." | Use the person's own number; otherwise support |
+| ZPLT-QUZ-012 | "You can pick a number from the day you turn 15. Your badge stays." | Come back at 15 |
+| ZPLT-QUZ-013 | The field that is missing or wrong, for example the number or the date of birth | Correct the field it names |
+| ZPLT-QUZ-014 | "You can change your nickname once in 30 days." | Wait 30 days after the last change |
+| ZPLT-QUZ-015 | "This nickname is already taken." | Choose another nickname |
+| ZPLT-QUZ-016 | "Numbers cannot be picked now." | Look at the dates on the quiz page |
+| ZPLT-QUZ-017 | "Only people with five right answers who can win a prize pick a number." | Nothing: the badge stays |
+| ZPLT-QUZ-018 | "Your account is being checked. Write to Zebron support." | Write to support; an administrator looks under Prizes → One member |
+| ZPLT-QUZ-019 | "Give your details for the prize first." | Fill in Your details for the prize |
+| ZPLT-QUZ-020 | "Pick one of the numbers shown." | Choose a number on the page |
+| ZPLT-QUZ-021 | "Just taken. Pick another one." | Choose another number |
+| ZPLT-QUZ-022 | You do not have that many prize points. (or the smallest amount) | Enter a smaller or larger amount |
+| ZPLT-QUZ-023 | "Choose the question you want to report." | Report from the button under the question |
+| ZPLT-QUZ-024 | "Say in a few words what is wrong." | Write at least a few words |
+| ZPLT-QUZ-025 | "This member still has … prize points. Settle them first in Admin → Pick a Number → Prizes." | Prizes → One member → Pay everything or Points given up, then delete |
+| ZPLT-QUZ-030 | "Write the reason in a few words." | Write the reason |
+| ZPLT-QUZ-031 | "Choose a member." | Search the member again |
+| ZPLT-QUZ-032 | The setting that is out of its limits | Stay within the limits shown; 7 days in all |
+| ZPLT-QUZ-033 | "Before prizes are turned on, confirm that the rules on prizes by chance were checked." | Only after the owner's decision: tick the confirmation |
+| ZPLT-QUZ-034 | "This quiz is no longer a draft. Take it back to a draft first." | Back to draft, if it has not opened |
+| ZPLT-QUZ-035 | "Only the people who prepare this quiz can change it." | Ask the person who prepares it |
+| ZPLT-QUZ-036 | "Choose an opening time that is not in the past." | Choose a later time |
+| ZPLT-QUZ-037 | "The quiz is not complete." | Complete the points listed |
+| ZPLT-QUZ-038 | "Another quiz is not finished at that time. Choose a later opening." | Open after the end of the other quiz |
+| ZPLT-QUZ-039 | "Only a quiz that has not opened can go back to a draft." | Nothing: it has opened |
+| ZPLT-QUZ-040 | "Only a quiz that has not closed can be cancelled." | Nothing: it has closed |
+| ZPLT-QUZ-041 | "Add 1 to 48 hours." | Enter 1 to 48 |
+| ZPLT-QUZ-042 | "Only a quiz that is open can stay open longer." | Only while it is open |
+| ZPLT-QUZ-043 | "Two people already prepare this quiz." | Ask one of the two |
+| ZPLT-QUZ-044 | "A question can be withdrawn while the quiz is open and until the check is over." | Too late to withdraw; write to the members if needed |
+| ZPLT-QUZ-045 | "This win was not found, or it is already cancelled." | Reload |
+| ZPLT-QUZ-046 | "This request was not found, or it is already answered." | Reload |
+| ZPLT-QUZ-047 | "Say how it was paid, and give the reference of the payment." | Fill in both |
+| ZPLT-QUZ-048 | "Someone else has to answer your own request." | Ask another administrator |
+| ZPLT-QUZ-049 | "This member is under 18: pay in airtime or data only." | Pay in airtime or data |
+| ZPLT-QUZ-050 | "No player has this nickname or account." | Check the nickname, or use the account ID |
+| ZPLT-QUZ-051 | "This member has no prize points to settle." | Nothing to settle |
+| ZPLT-QUZ-052 | "This report was not found." | Reload |
+
+**Diagnostic steps (support):** Cloud Logging for `weeklyQuizAction`, `weeklyQuizAdminAction` and `weeklyQuizTick`. A quiz that stays on **Being counted** for more than 20 minutes: press **Do what is due now** in Admin → Pick a Number, then read the log of `weeklyQuizTick`.
+
+**Must never happen:** a right answer, a score or a total shown before the quiz closes; two people with the same number; a real name in the list of winners.
+
+**Related:** articles `rondconnect-weekly-quiz`, `admin-weekly-quiz` and `dev-weekly-quiz`.
+
+---
+
 ## Revision history
 
 | Version | Date | Author | Change |
@@ -638,3 +708,4 @@ ZEB-PLT-UM-002 §15.
 | 0.4 | 2026-12-23 | Zebron platform team (written with Claude) | ZPLT-REV-001 to 004 (course reviews) |
 | 0.5 | 2026-12-23 | Zebron platform team (written with Claude) | ZPLT-ACC-001 to 008 (application access by role) |
 | 0.6 | 2026-12-26 | Zebron platform team (written with Claude) | ZPLT-DOC-001 to 007 (PowerPoint files in My documents) |
+| 0.7 | 2026-12-27 | Zebron platform team (written with Claude) | ZPLT-QUZ-001 to 052 (weekly quiz) |

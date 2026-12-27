@@ -26,6 +26,7 @@ import { FR_PARTNER } from './partner';
 import { FR_ORGANIZATION } from './organization';
 import { FR_PAGES } from './pages';
 import { FR_PARTNERSHIPS } from './partnerships';
+import { FR_QUIZ } from './quiz';
 import { FR_RESOURCES } from './resources';
 import { FR_REVIEWS } from './reviews';
 import { FR_REWARDS } from './rewards';
@@ -57,6 +58,7 @@ export const FRENCH: Readonly<Record<string, string>> = {
   ...FR_ORGANIZATION,
   ...FR_PAGES,
   ...FR_PARTNERSHIPS,
+  ...FR_QUIZ,
   ...FR_RESOURCES,
   ...FR_REVIEWS,
   ...FR_REWARDS,

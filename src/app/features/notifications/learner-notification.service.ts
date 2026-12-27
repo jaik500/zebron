@@ -42,6 +42,7 @@ export type LearnerNotificationKind =
   | 'jobs'
   | 'support'
   | 'bookings'
+  | 'quiz'
   | 'other';
 
 export interface LearnerNotification {
@@ -66,6 +67,8 @@ export const NOTIFICATION_KINDS: Record<LearnerNotificationKind, { icon: string;
   jobs: { icon: 'work', classes: 'bg-sky-50 text-sky-700' },
   support: { icon: 'contact_support', classes: 'bg-violet-50 text-violet-700' },
   bookings: { icon: 'event', classes: 'bg-amber-50 text-amber-700' },
+  // The Quiz of the Week in RondConnect.
+  quiz: { icon: 'quiz', classes: 'bg-teal-50 text-brand' },
   other: { icon: 'notifications', classes: 'bg-slate-100 text-slate-700' },
 };
 
