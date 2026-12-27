@@ -6,6 +6,7 @@
 import { KidsAges, KidsGameKey, KidsLanguage } from './kids-games';
 
 const FR = {
+  eyebrow: 'Jeux Zebron',
   title: 'Apprendre en jouant',
   intro: 'Des petits jeux gratuits pour compter, lire et découvrir le Cameroun.',
   promises: 'Sans compte, sans publicité, rien n’est envoyé.',
@@ -53,6 +54,7 @@ const FR = {
 export type KidsText = typeof FR;
 
 const EN: KidsText = {
+  eyebrow: 'Zebron Kids',
   title: 'Learn by playing',
   intro: 'Small free games to count, read and discover Cameroon.',
   promises: 'No account, no ads, nothing is sent.',
