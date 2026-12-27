@@ -97,7 +97,7 @@ const emptyLine = (): Line => ({ itemId: '', name: '', unit: 'unit', per: null, 
 
         @if (total() !== null) { <p class="m-0 text-right text-base font-semibold text-navy" data-testid="request-total">{{ 'Total: {amount}' | t: { amount: price(total()!) } }}</p> }
         @if (error()) { <p class="error" role="alert">{{ error() }}</p> }
-        <div class="sticky bottom-0 -mx-2 flex gap-2 border-t border-slate-200 bg-white px-2 py-3 sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:px-0">
+        <div class="sticky bottom-[var(--zb-app-nav-offset,0px)] z-10 -mx-2 flex flex-wrap gap-2 border-t border-slate-200 bg-white py-3 pl-2 pr-20 transition-[bottom] duration-300 motion-reduce:transition-none sm:static sm:mx-0 sm:border-0 sm:bg-transparent sm:px-0">
           <button type="submit" class="btn btn-main flex-1 sm:flex-none" [disabled]="busy()" data-testid="request-send">{{ (busy() ? 'Sending…' : 'Send for approval') | t }}</button>
           <button type="button" class="btn" (click)="save(false)" [disabled]="busy()" data-testid="request-draft">{{ 'Save as draft' | t }}</button>
         </div>
