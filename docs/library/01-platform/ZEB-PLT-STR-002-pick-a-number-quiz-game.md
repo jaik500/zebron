@@ -3,7 +3,7 @@ id: ZEB-PLT-STR-002
 title: "Pick a Number / Choisis ton numéro: educational quiz game (plan)"
 application: Platform
 type: Strategy or roadmap
-version: 0.2
+version: 0.3
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -102,6 +102,7 @@ The targets below are proposals for a four-week pilot. We have no earlier figure
 | 4. Final / Finale | 3 | 25 s | 100 | 0 | 300 |
 | **Total** | **18** | | | | **650** |
 
+- The times and the season length are **settings**, not fixed numbers (section 12.1). This plan uses the starting values.
 - Each level has a new board of 10 numbers. All questions on a board have the same difficulty.
 - **Every board has the same mix of subjects:** 2 Mathematics, 2 Sciences, 2 History and Geography of Cameroon, 1 English, 1 French, 1 Computing, 1 Citizenship. In the pilot: 5 and 5. The number you pick is luck, but nobody gets a harder board.
 - Every question has four choices and one right answer.
@@ -170,7 +171,7 @@ Big buttons, one thing per screen, no video and almost no pictures, so that it w
 
 ## 6. Points, seasons, ranking and the live final
 
-**A season is four weeks.** Then comes one week to check, hold the final and pay. That makes at most 10 seasons a year. We avoid the weeks of the official exams.
+**A season is four weeks** (starting value, section 12.1). Then comes one week to check, hold the final and pay. That makes at most 10 seasons a year. We avoid the weeks of the official exams.
 
 **Season points:** your best ranked game of each day, on your 12 best days. The most possible is 12 × 650 = 7,800. A student with data for three days a week has the same chance as one who is always online.
 
@@ -182,7 +183,7 @@ Big buttons, one thing per screen, no video and almost no pictures, so that it w
 
 Speed never decides, because it would reward the faster network.
 
-**Badges** cost nothing: 3, 7 and 14 days played, first Final reached, first perfect game, and one per subject. Badges never expire.
+**Badges** cost nothing: 3, 7 and 14 days played, first Final reached, first perfect game, and one per subject. Badges never expire. Where people see them: section 6.1.
 
 **The live final**
 
@@ -197,6 +198,14 @@ Speed never decides, because it would reward the faster network.
 | A finalist cannot come | They say so the day before and the next in the ranking is invited. Without notice, they take the last place and receive no prize |
 | One connection drops | The question is lost. The call is not recorded |
 | Zebron fails, or a quarter of the finalists drop at the same moment | The final stops and is held again with the reserve questions |
+
+### 6.1 Where badges are kept
+
+**Recommended, not decided yet** (decision 12).
+
+- **My badges**, a page of the quiz and the game together: badges earned with their date, the present streak and the best one, and what the next badge asks for.
+- The rewards page has a **link** to it, so people find it there too. The badges are not shown among the reward points: they are worth no points and no money (section 13).
+- On the RondConnect profile **only if the member switches it on**. Off at the start, above all for those under 18.
 
 ## 7. Prizes, budget and payment
 
@@ -342,6 +351,7 @@ One page, **Admin → Pick a Number**, for platform administrators only:
 | --- | --- |
 | Questions | Search, write, import from a spreadsheet, check, withdraw; results of each question; how many are ready per level and subject |
 | Reports | Questions players reported: agree (withdraw and give extra games) or refuse with a reason |
+| Settings | Durations, section 12.1 |
 | Season | Dates, prizes, sponsor, rules version; open, pause, close. It refuses to open without enough questions or without a budget |
 | Players | Flags with the reason, history, exclude or readmit with a note |
 | Final | Finalists, identity checked yes or no, start, next question, stop and repeat |
@@ -349,6 +359,26 @@ One page, **Admin → Pick a Number**, for platform administrators only:
 | Results | The measures of section 2 |
 
 Checking teachers get access to the questions of their own subject only, and never to the questions of the final. How they sign in for this is decided in the design of step 2.
+
+### 12.1 Durations are settings
+
+**The owner's requirement, 27 December 2026:** the duration of the quiz and of the game can be changed by an administrator. The limits below are recommendations.
+
+| Setting | Starting value | Lowest | Highest |
+| --- | --- | --- | --- |
+| Weekly quiz stays open | 24 hours | 1 hour | 7 days |
+| Time per question, level 1 | 30 s | 10 s | 120 s |
+| Time per question, level 2 | 30 s | 10 s | 120 s |
+| Time per question, level 3 | 25 s | 10 s | 120 s |
+| Time per question, Final | 25 s | 10 s | 120 s |
+| Season length | 4 weeks | 1 week | 12 weeks |
+
+- **Where:** Admin → Pick a Number → **Settings**. The server refuses a value outside the limits and says which values are allowed.
+- **Who:** Zebron's platform administrators, because the quiz and the game are public. Managers of an organization would get their own settings only if organizations later run quizzes in their own community. That is not part of this plan.
+- **When it applies:** to the **next** quiz, game or season, never to one already open. Each one keeps the values it started with. A new time per question also waits for the next season when a ranking is running, so that everyone in a ranking has played with the same clock.
+- **What people see:** the quiz post, the rules and the screens show the values in force. No duration is written into a text by hand.
+- **History:** who changed what, when, from which value to which.
+- **When changing the season length,** the page also asks how many best days count (12 of 28 days at the start) and shows how many questions are needed (section 9.3). A longer season with the same questions means more repeats.
 
 ## 13. What we reuse
 
@@ -374,12 +404,12 @@ Checking teachers get access to the questions of their own subject only, and nev
 
 | Collection (server only) | Contents |
 | --- | --- |
-| `pickSettings/current` | On or off, limits, levels, times |
+| `pickSettings/current` | On or off, limits, levels, and the durations of section 12.1 with their history. Written only by `pickAdminAction`, which checks the lowest and highest values |
 | `pickQuestions/{id}` | Section 9.1. The use `final` is excluded from every query except the final's |
 | `pickIndex/{seasonId}` | Question ids by level and subject, in one record (about 800 ids), kept in each function's memory for 5 minutes |
-| `pickPlayers/{uid}` | Nickname, date of birth, language, best game per day, season points, badges, games started today, ids seen with the day |
-| `pickGames/{gameId}` | Player, season, level, lives, points, helps, the four boards (ids), the open question with its opening time, order of the choices and right answer, and past answers with times |
-| `pickSeasons/{seasonId}` | Dates, prizes, sponsor, rules version, budget state; the first 100 and the points spread, written by the nightly job |
+| `pickPlayers/{uid}` | Nickname, date of birth, language, best game per day, season points, badges with their dates, streaks, whether badges show on the profile, games started today, ids seen with the day |
+| `pickGames/{gameId}` | Player, season, the times in force when it started, level, lives, points, helps, the four boards (ids), the open question with its opening time, order of the choices and right answer, and past answers with times |
+| `pickSeasons/{seasonId}` | Dates, the durations copied when it opened, prizes, sponsor, rules version, budget state; the first 100 and the points spread, written by the nightly job |
 | `pickNumbers/{+237…}` | One account per number, as `rewardPayoutNumbers` |
 | `pickReports`, `pickPrizes`, `pickAudit` | Reports, payments, and who did what in the admin page |
 
@@ -475,7 +505,7 @@ What we have read so far, which is not the law itself:
 
 ### 17.1 How it works
 
-1. Zebron publishes a post in RondConnect: "Quiz of the Week: 5 questions, open for 24 hours."
+1. Zebron publishes a post in RondConnect: "Quiz of the Week: 5 questions, open for 24 hours." The 24 hours are the starting value; administrators can change it for the next quiz (section 12.1).
 2. The member opens it, answers the five questions and presses **Send my answers**. One try; answers cannot be changed. Until then nothing is sent, so a lost connection costs nothing.
 3. They see "Received. The answers come out tomorrow at 18:00." No score, no totals, no hint.
 4. After closing, everyone sees the right answers with explanations, their own score, and how many people had five out of five.
@@ -506,7 +536,7 @@ Read in `src/app/shared/polls/`, `functions/src/polls.ts` and the `polls` part o
 | `pickWeekly/{weekId}` | The five question ids, opening and closing times, state, totals, prizes, draw record |
 | `pickWeekly/{weekId}/entries/{uid}` | Answers, time, score after closing, entry number. Creating it a second time is refused, which gives "one try" |
 
-One function, `weeklyQuizAction` (`state`, `submit`), and one job at closing time that marks the entries. The post itself is an ordinary post with a link card. Running cost for 1,000 people a week: a few cents a month (estimate, with the prices of section 15).
+One function, `weeklyQuizAction` (`state`, `submit`), and one job at closing time that marks the entries. The post itself is an ordinary post with a link card. Badges and streaks are kept in `pickPlayers`, together with those of the game. Running cost for 1,000 people a week: a few cents a month (estimate, with the prices of section 15).
 
 **Questions:** 5 a week, so 20 for the four weeks and about 260 a year. They come from the same store as the game (section 9) and are used only once here; afterwards they become practice questions.
 
@@ -560,7 +590,7 @@ Winners are shown by nickname, with the winning entry numbers. **What this does 
 
 ## 18. Decisions for the owner
 
-**Already decided (27 December 2026):** no lawyer at this stage.
+**Already decided (27 December 2026):** no lawyer at this stage; durations are settings that an administrator can change (section 12.1).
 
 | No. | Question | Recommendation |
 | --- | --- | --- |
@@ -575,6 +605,8 @@ Winners are shown by nickname, with the winning entry numbers. **What this does 
 | 9 | Who pays for the first season of the game? | A small Zebron budget: 40,000 FCFA in airtime plus the teachers' work. Sponsors after we have results |
 | 10 | How do games add up to a season? | The best game of the day, on the 12 best days |
 | 11 | Same questions for everyone in the live final? | Yes |
+| 12 | Where do people see their badges? | A page **My badges** of the quiz, with a link from the rewards page; on the RondConnect profile only if the member chooses |
+| 13 | Who changes the durations? | Zebron's platform administrators. Managers only if organizations later run quizzes in their own community |
 
 ## 19. Phases
 
@@ -583,7 +615,7 @@ Each phase is tested on staging in French and English on a phone, documented wit
 | Phase | What is done | Finished when |
 | --- | --- | --- |
 | **0. Prepare** | Decisions 1, 2 and 5 to 7; prices from teachers; 20 sample questions tried on paper with 5 to 10 students | The owner has the prices and the students understood the questions |
-| **1. Weekly quiz** | The post, five questions, sending once, results after closing, badges and streaks, a small Admin page; 20 checked questions | Four quizzes held. A test proves that nobody can learn a right answer or a total before closing. The numbers are in a report |
+| **1. Weekly quiz** | The post, five questions, sending once, results after closing, **My badges** with streaks, a small Admin page with the opening time as a setting; 20 checked questions | Four quizzes held. A test proves that nobody can learn a right answer or a total before closing. The numbers are in a report |
 | **2. Pilot of the game** | Home, practice, ranked games, points and badges, reports, Admin (questions, reports, results); 200 checked questions, 160 ranked and 40 for practice | A game cannot be cheated by reading the page or changing the clock: tests prove it. Four weeks played, and the measures of section 2 written in a report |
 | **3. First prizes** | The check of section 16.2; prizes in the weekly quiz; a season of the game with 7 subjects and 800 ranked questions; joining with a number, ranking, flags, prizes by hand; App Check | The season closed on its date, every prize was paid within 14 days and the total equals the announced budget |
 | **4. Cash and sponsors** | The live final, tried once with staff and no prize; sponsor pages and totals; a signed sponsorship agreement | A final was held, winners checked and paid, and the sponsor received a report without personal data |
@@ -603,3 +635,4 @@ Each phase is tested on staging in French and English on a phone, documented wit
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-27 | Zebron platform team (written with Claude) | First draft, from the owner's idea of 27 December 2026 |
 | 0.2 | 2026-12-27 | Zebron platform team (written with Claude) | The weekly quiz in RondConnect (section 17) added as the first step, from the owner's idea. No lawyer at this stage, by the owner's decision: the list of legal questions is replaced by a short note on what to check before the first prize (section 16.2). Steps renumbered |
+| 0.3 | 2026-12-27 | Zebron platform team (written with Claude) | The owner's requirement: durations are settings (section 12.1). Recommendation on where badges are kept (section 6.1). Decisions 12 and 13 added |
