@@ -6,6 +6,7 @@
  * src/app/features/educore/educore-model.ts (the same test compares them).
  */
 import {cleanText, searchTerms, sortName} from "../inventory/inventory-core";
+import {ABSENT, Mark, MarkPart} from "./educore-results";
 
 export type Data = Record<string, unknown>;
 
@@ -22,7 +23,7 @@ export class EducoreError extends Error {
 }
 
 export const LIMITS = {
-  schools: 10, staff: 200, classes: 100, subjects: 80, classSubjects: 30, teaching: 40, classPupils: 200, importRows: 1000, importBatch: 200, terms: 6, bands: 12, years: 30, feeLines: 12, amount: 10_000_000,
+  schools: 10, staff: 200, classes: 100, subjects: 80, classSubjects: 30, teaching: 40, classPupils: 200, importRows: 1000, importBatch: 200, terms: 6, bands: 12, years: 30, feeLines: 12, amount: 10_000_000, markParts: 6,
 } as const;
 
 // ------------------------------------------------------------ roles
@@ -37,6 +38,9 @@ export const MAY = {
   pupils: ["owner", "head", "registrar"],
   fees: ["owner", "bursar"],
   seeFees: ["owner", "head", "bursar"],
+  /** A teacher: only the subjects they teach. */
+  marks: ["owner", "head", "teacher"],
+  results: ["owner", "head"],
 } as const satisfies Record<string, readonly Role[]>;
 export type Right = keyof typeof MAY;
 
@@ -228,6 +232,48 @@ export function checkTeaching(value: unknown, classes: ReadonlyMap<string, reado
   });
 }
 
+/** What a teacher may read the marks of: class_subject, for the access rules. */
+export const markKeys = (teaching: readonly Teaching[], classes: ReadonlyMap<string, readonly string[]>): string[] =>
+  teaching.flatMap((item) => (item.subjectIds.length ? item.subjectIds : classes.get(item.classId) ?? []).map((subjectId) => `${item.classId}_${subjectId}`));
+
+// ------------------------------------------------------------ marks
+
+/** What a term is made of in a new school; it changes it under Settings. */
+export const STARTING_PARTS: readonly MarkPart[] = [
+  {id: "tests", en: "Tests", fr: "Contrôles", weight: 30},
+  {id: "exam", en: "Exam", fr: "Examen", weight: 70},
+];
+
+export function checkParts(value: unknown, newId: () => string): MarkPart[] {
+  const rows = list(value);
+  if (!rows.length) throw new EducoreError("ZEDU-SET-001", "A term needs at least one kind of mark.");
+  if (rows.length > LIMITS.markParts) throw tooMany(LIMITS.markParts);
+  const seen = new Set<string>();
+  return rows.map((row) => {
+    const names = twoNames(row, 40, "Give each kind of mark a name.");
+    const weight = numberIn(row.weight, 0.25, 100);
+    if (weight === null) throw new EducoreError("ZEDU-SET-001", "How much a mark counts is a number from 0.25 to 100.");
+    const known = typeof row.id === "string" && /^[A-Za-z0-9-]{1,40}$/.test(row.id) && !seen.has(row.id) ? row.id : newId();
+    seen.add(known);
+    return {id: known, ...names, weight};
+  });
+}
+
+/** The marks that changed, by pupil and part. null takes a mark away. */
+export function checkMarks(value: unknown, partIds: ReadonlySet<string>, max: number): Record<string, Record<string, Mark | null>> {
+  const rows = Object.entries((value && typeof value === "object" && !Array.isArray(value) ? value : {}) as Record<string, unknown>);
+  if (!rows.length || rows.length > LIMITS.classPupils) throw new EducoreError("ZEDU-MRK-001", "There is no mark to save.");
+  return Object.fromEntries(rows.map(([pupilId, row]) => {
+    const marks = Object.entries((row && typeof row === "object" ? row : {}) as Record<string, unknown>).map(([part, typed]): [string, Mark | null] => {
+      if (!partIds.has(part)) throw new EducoreError("ZEDU-MRK-007", "The kinds of marks were changed under Settings. Reload the page.", "failed-precondition");
+      const mark = typed === null || typed === ABSENT ? typed : numberIn(typed, 0, max);
+      if (mark === null && typed !== null) throw new EducoreError("ZEDU-MRK-001", "A mark goes from 0 to {max}.", "invalid-argument", {max});
+      return [part, mark];
+    });
+    return [pupilId, Object.fromEntries(marks)];
+  }));
+}
+
 // ------------------------------------------------------------ pupils
 
 export interface PupilFields {
@@ -292,9 +338,9 @@ export function amountOf(value: unknown, min = 1): number {
   return value;
 }
 
-export function checkReason(value: unknown, message: string): string {
+export function checkReason(value: unknown, message: string, errorId = "ZEDU-FEE-001"): string {
   const text = cleanText(value, 200);
-  if (!text) throw new EducoreError("ZEDU-FEE-001", message);
+  if (!text) throw new EducoreError(errorId, message);
   return text;
 }
 
