@@ -111,6 +111,9 @@ responsable.
    d’accueil. Histoires Zebron (staging seulement) : ouvrez /cm/histoires, lisez
    une histoire, changez la langue, puis ouvrez le livret avec **Ouvrir le livret
    (PDF)**. Montrez la ligne qui dit qui a écrit les histoires.
+
+   ![La fin d’une histoire : les questions, qui l’a écrite, et l’histoire suivante](/images/guide/stories/end-of-story.fr.png)
+
 4. En tant qu’administrateur : les filtres **Reported problems** et **Due for
    review** dans Admin → Resources.
 

@@ -102,6 +102,9 @@ notifications and your WhatsApp number".
    Zebron Stories (staging only): open /stories, read one story, change the
    language, then open the booklet with **Get the booklet (PDF)**. Show the line
    that says who wrote the stories.
+
+   ![The end of a story: the questions, who wrote it, and the next story](/images/guide/stories/end-of-story.en.png)
+
 4. As an administrator: the **Reported problems** and **Due for review**
    filters in Admin → Resources.
 

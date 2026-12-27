@@ -393,6 +393,10 @@ Three new stories from Cameroon for children of about 7 to 12, at **/stories**
 - **Get the booklet (PDF)** opens the three stories to print, or to save and
   read without a connection.
 
+![The shelf of stories on a phone: the language button and the first story](/images/guide/stories/shelf.en.png)
+
+![The end of a story: the questions, who wrote it, and the next story](/images/guide/stories/end-of-story.en.png)
+
 They are new stories, not traditional tales, written with the help of
 artificial intelligence.
 

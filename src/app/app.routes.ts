@@ -89,26 +89,26 @@ export const routes: Routes = [
     // -----------------------------------------------------
     {
         path: 'stories',
-        data: { title: 'Zebron | Stories', storiesArea: 'stories' },
+        data: { title: 'Zebron | Kids stories', storiesArea: 'stories' },
         canMatch: [storiesOpen],
         loadComponent: () => import('./features/stories/stories-shelf.component').then((m) => m.StoriesShelfComponent),
     },
     {
         path: 'stories/:slug',
-        data: { title: 'Zebron | Stories', storiesArea: 'stories' },
+        data: { title: 'Zebron | Kids stories', storiesArea: 'stories' },
         canMatch: [storiesOpen],
         canActivate: [storyExists],
         loadComponent: () => import('./features/stories/story.component').then((m) => m.StoryComponent),
     },
     {
         path: 'cm/histoires',
-        data: { title: 'Zebron | Histoires', storiesArea: 'cm' },
+        data: { title: 'Zebron | Kids stories', storiesArea: 'cm' },
         canMatch: [storiesOpen],
         loadComponent: () => import('./features/stories/stories-shelf.component').then((m) => m.StoriesShelfComponent),
     },
     {
         path: 'cm/histoires/:slug',
-        data: { title: 'Zebron | Histoires', storiesArea: 'cm' },
+        data: { title: 'Zebron | Kids stories', storiesArea: 'cm' },
         canMatch: [storiesOpen],
         canActivate: [storyExists],
         loadComponent: () => import('./features/stories/story.component').then((m) => m.StoryComponent),

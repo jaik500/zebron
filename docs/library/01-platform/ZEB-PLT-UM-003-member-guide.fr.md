@@ -441,6 +441,10 @@ nécessaire.
 - **Ouvrir le livret (PDF)** ouvre les trois histoires, à imprimer ou à garder
   pour les lire sans connexion.
 
+![Les histoires sur un téléphone : le bouton de langue et la première histoire](/images/guide/stories/shelf.fr.png)
+
+![La fin d’une histoire : les questions, qui l’a écrite, et l’histoire suivante](/images/guide/stories/end-of-story.fr.png)
+
 Ce sont des histoires nouvelles, pas des contes traditionnels, écrites avec
 l’aide de l’intelligence artificielle.
 

@@ -48,7 +48,7 @@ const FR: StoriesText = {
   parentsText: 'Après chaque histoire, des questions permettent d’en parler ensemble. Vous pouvez imprimer le livret pour votre famille ou votre classe.',
   about: 'Ce sont des histoires nouvelles, pas des contes traditionnels. Elles ont été écrites avec l’aide de l’intelligence artificielle. Les personnages sont inventés.',
   otherLanguage: 'Read in English',
-  allStories: 'Toutes les histoires',
+  allStories: 'Les histoires',
   next: 'Histoire suivante',
   kidsTitle: 'Des histoires à lire',
   kidsText: 'Des histoires nouvelles du Cameroun, de 7 à 12 ans.',
