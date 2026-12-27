@@ -277,7 +277,7 @@ type ComposeMode = 'none' | 'reply' | 'forward' | 'unread';
               }
               @if (drafts().length) {
                 <button type="button" [matMenuTriggerFor]="draftsMenu" class="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-3 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">
-                  <mat-icon class="!m-0 !h-[18px] !w-[18px] !text-[18px]">draft</mat-icon>
+                  <mat-icon class="!m-0 !h-[18px] !w-[18px] !text-[18px]">drafts</mat-icon>
                   {{ 'Drafts' | t }}
                   <span class="rounded-full bg-slate-100 px-1.5 text-[11px] font-semibold leading-[18px] text-slate-600">{{ drafts().length }}</span>
                 </button>
@@ -549,7 +549,7 @@ type ComposeMode = 'none' | 'reply' | 'forward' | 'unread';
                 }
                 @if (drafts().length) {
                   <button type="button" [matMenuTriggerFor]="draftsMenu" class="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-lg px-3 text-sm font-medium text-slate-600 transition hover:bg-slate-100 hover:text-slate-900">
-                    <mat-icon class="!m-0 !h-[18px] !w-[18px] !text-[18px]">draft</mat-icon>
+                    <mat-icon class="!m-0 !h-[18px] !w-[18px] !text-[18px]">drafts</mat-icon>
                     {{ 'Drafts' | t }}
                     <span class="rounded-full bg-slate-100 px-1.5 text-[11px] font-semibold leading-[18px] text-slate-600">{{ drafts().length }}</span>
                   </button>

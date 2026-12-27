@@ -473,7 +473,7 @@ interface FollowCounts {
           @if (authService.isAdmin) {
             @let restricted = communityUser.directory?.restricted === true;
             <div class="flex flex-wrap items-center gap-2 border-b border-gray-200 bg-amber-50 px-3 py-2 text-sm sm:px-5">
-              <mat-icon class="!h-5 !w-5 !text-[20px] text-amber-700" aria-hidden="true">shield_person</mat-icon>
+              <mat-icon class="!h-5 !w-5 !text-[20px] text-amber-700" aria-hidden="true">admin_panel_settings</mat-icon>
               @if (restricted) {
                 <span class="rounded-full bg-amber-700 px-2 py-0.5 text-xs font-semibold text-white">{{ 'Separated member' | t }}</span>
                 <span class="text-xs text-gray-600">{{ 'Separated members cannot find, contact, follow or connect with each other, or see posts by each other. Everyone else is unaffected.' | t }}</span>

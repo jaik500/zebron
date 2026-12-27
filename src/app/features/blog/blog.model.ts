@@ -158,7 +158,7 @@ export const BLOG_SECTION_META: Record<
   },
   internal: {
     badge: 'Zebron staff',
-    icon: 'shield_person',
+    icon: 'admin_panel_settings',
     badgeClass: 'bg-violet-50 text-violet-700',
     hint: 'Zebron staff and platform administrators only.',
   },

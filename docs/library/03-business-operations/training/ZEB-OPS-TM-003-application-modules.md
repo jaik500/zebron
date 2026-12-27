@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.38
+version: 1.40
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -99,11 +99,16 @@ notifications and your WhatsApp number".
 2. A resource page: **Verified by Zebron** with its date, **Before you go**,
    **Report a problem**.
 3. The Tax & Pay Calculator, Zebron Kids, the blog, reviews on the home page.
+   Zebron Kids: open /kids, find a game with **Search the games** (**S**; on a
+   phone, the magnifier), play one round, change the language, and show **Clear
+   my stars**. Nothing is sent, not even what is typed in the search.
    Zebron Stories: open /stories, find a story with **Search the stories**
-   (**S**; on a phone, the magnifier), read it, tap **Listen** (it needs a
+   (on a phone, the magnifier), read it, tap **Listen** (it needs a
    voice in that language on the device), change the
    language, then open the booklet with **Booklet 1 (PDF)**. Show the line
    that says who wrote the stories.
+
+   ![The word mango typed in the search: one game is left](/images/guide/kids/search.en.png)
 
    ![A story being read aloud: the Listen bar and the sentence marked in green](/images/guide/stories/listen.en.png)
 
@@ -1474,3 +1479,5 @@ switch to the class lists (whole process)".
 | 1.36 | 2026-12-26 | Zebron platform team (written with Claude) | Module 2: the second booklet of Zebron Stories (staging only). Owner approval needed |
 | 1.37 | 2026-12-26 | Zebron platform team (written with Claude) | Module 2: the second booklet of Zebron Stories released. Owner approval needed |
 | 1.38 | 2026-12-27 | Zebron platform team (written with Claude) | Module 2: search box of Zebron Stories (staging only). Owner approval needed |
+| 1.39 | 2026-12-27 | Zebron platform team (written with Claude) | Module 2: Zebron Kids step by step, with its search box (search on staging only). Owner approval needed |
+| 1.40 | 2026-12-27 | Zebron platform team (written with Claude) | Module 2: search box of Zebron Stories released. Owner approval needed |

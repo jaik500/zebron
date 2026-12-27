@@ -666,7 +666,7 @@ interface PageSearchItem {
 
               @if (membersLoading()) {
                 <p class="mt-3 flex items-center justify-center gap-2 rounded-lg border border-gray-200 p-4 text-sm text-gray-600" role="status">
-                  <mat-icon class="text-[color:var(--zb-accent,#007979)]" aria-hidden="true">progress_activity</mat-icon>
+                  <mat-icon class="text-[color:var(--zb-accent,#007979)]" aria-hidden="true">autorenew</mat-icon>
                   {{ 'Loading organization memberships…' | t }}
                 </p>
               } @else if (!memberError() && filteredMembers().length === 0) {
@@ -742,7 +742,7 @@ interface PageSearchItem {
                                   </div>
 
                                   <button mat-stroked-button type="button" [disabled]="updatingMemberId() === member.id" (click)="toggleMemberActive(member)">
-                                    <mat-icon>{{ member.active ? 'person_off' : 'person_check' }}</mat-icon>
+                                    <mat-icon>{{ member.active ? 'person_off' : 'how_to_reg' }}</mat-icon>
                                     {{ member.active ? ('Deactivate' | t) : ('Reactivate' | t) }}
                                   </button>
                                 </div>

@@ -8,10 +8,12 @@ import { KidsAges, KidsGameKey, KidsLanguage } from './kids-games';
 const FR = {
   eyebrow: 'Jeux Zebron',
   title: 'Apprendre en jouant',
-  intro: 'Des petits jeux gratuits pour compter, lire, calculer et découvrir le Cameroun. En français et en anglais, sur le téléphone, même sans connexion.',
-  promiseNoAccount: 'Sans compte',
-  promiseNoAds: 'Sans publicité',
-  promiseNothingSent: 'Rien n’est envoyé',
+  intro: 'Des petits jeux gratuits pour compter, lire et découvrir le Cameroun.',
+  promises: 'Sans compte, sans publicité, rien n’est envoyé.',
+  search: 'Chercher un jeu',
+  searchClose: 'Fermer la recherche',
+  noGame: 'Aucun jeu trouvé. Essaie un autre mot.',
+  found: 'Résultats : {n}',
   ages: { '4-7': '4 à 7 ans', '8-12': '8 à 12 ans' } as Record<KidsAges, string>,
   agesTitle: { '4-7': 'Pour les petits', '8-12': 'Pour les grands' } as Record<KidsAges, string>,
   games: {
@@ -25,10 +27,11 @@ const FR = {
   starsLabel: '{n} étoile(s) sur 3',
 
   parentsTitle: 'Pour les parents et les enseignants',
-  parentsText: 'Ces jeux ne demandent ni compte, ni nom, ni âge. Il n’y a ni publicité, ni discussion, ni traceur. Les étoiles gagnées restent seulement sur cet appareil.',
+  parentsText: 'Ces jeux ne demandent ni compte, ni nom, ni âge. Il n’y a ni publicité, ni discussion, ni traceur. Les étoiles gagnées restent seulement sur cet appareil. Une fois Zebron ouvert, les jeux marchent aussi sans connexion.',
   clearStars: 'Effacer mes étoiles',
   starsCleared: 'Les étoiles de cet appareil sont effacées.',
   otherLanguage: 'Play in English',
+  otherLanguageShort: 'English',
 
   question: 'Question {n} sur {total}',
   right: 'Bravo !',
@@ -53,10 +56,12 @@ export type KidsText = typeof FR;
 const EN: KidsText = {
   eyebrow: 'Zebron Kids',
   title: 'Learn by playing',
-  intro: 'Small free games to count, read, do sums and discover Cameroon. In English and French, on the phone, even without a connection.',
-  promiseNoAccount: 'No account',
-  promiseNoAds: 'No ads',
-  promiseNothingSent: 'Nothing is sent',
+  intro: 'Small free games to count, read and discover Cameroon.',
+  promises: 'No account, no ads, nothing is sent.',
+  search: 'Search the games',
+  searchClose: 'Close the search',
+  noGame: 'No game found. Try another word.',
+  found: '{n} found',
   ages: { '4-7': 'Ages 4 to 7', '8-12': 'Ages 8 to 12' },
   agesTitle: { '4-7': 'For little ones', '8-12': 'For big kids' },
   games: {
@@ -70,10 +75,11 @@ const EN: KidsText = {
   starsLabel: '{n} star(s) out of 3',
 
   parentsTitle: 'For parents and teachers',
-  parentsText: 'These games ask for no account, no name and no age. There are no ads, no chat and no trackers. The stars earned stay only on this device.',
+  parentsText: 'These games ask for no account, no name and no age. There are no ads, no chat and no trackers. The stars earned stay only on this device. Once Zebron has been opened, the games also work without a connection.',
   clearStars: 'Clear my stars',
   starsCleared: 'The stars on this device are cleared.',
   otherLanguage: 'Jouer en français',
+  otherLanguageShort: 'Français',
 
   question: 'Question {n} of {total}',
   right: 'Well done!',

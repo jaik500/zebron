@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { formatMoney } from '../../src/app/core/country/money';
+import { filterGames } from '../../src/app/features/kids/kids-filter';
 import {
   CAMEROON_FACTS,
   CAMEROON_REGIONS,
@@ -311,6 +312,16 @@ describe('Kids games', () => {
       };
       expect(recordScore(storage, 'cameroon', 7)).toEqual({ cameroon: 7 });
     });
+  });
+
+  it('finds games as you type: names in both languages first, then the text of the card', () => {
+    const find = (query: string) => filterGames(KIDS_GAMES, query).map((game) => game.key);
+    for (const query of ['', '  ', '?!']) expect(find(query)).toEqual(KIDS_GAMES.map((game) => game.key));
+    for (const query of ['fruit', 'COMPTE les', 'mang']) expect(find(query)).toEqual(['count']);
+    for (const query of ['premiere', 'Première lettre', 'first letter']) expect(find(query)).toEqual(['letters']);
+    for (const query of ['marche', 'au marché', 'sums', 'fcfa']) expect(find(query)).toEqual(['market']);
+    expect(find('tour')).toEqual(['cameroon']);
+    for (const query of ['zzz', 'fruit market', 'ruit']) expect(find(query)).toEqual([]);
   });
 
   it('shuffle keeps every item', () => {

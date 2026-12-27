@@ -1272,8 +1272,8 @@ const NO_CACHE_FILES = new Set([
   '/index.csr.html',
 ]);
 
-/** main-ABCD1234.js, chunk-ABCD1234.js, styles-ABCD1234.css, media/… */
-const HASHED_FILE = /-[A-Z0-9]{8}\.(?:js|mjs|css)$|^\/media\//;
+/** main-ABCD1234.js, chunk-ABCD1234.js, styles-ABCD1234.css, media/…, fonts/zebron-icons.0123456789.woff2 */
+const HASHED_FILE = /-[A-Z0-9]{8}\.(?:js|mjs|css)$|^\/media\/|^\/fonts\/[\w-]+\.[0-9a-f]{10}\.woff2$/;
 
 app.use(
   express.static(browserDistFolder, {

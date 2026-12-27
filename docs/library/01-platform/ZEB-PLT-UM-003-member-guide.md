@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron: Member guide"
 application: Platform
 type: User manual
-version: 1.85
+version: 1.87
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -380,6 +380,23 @@ each, 100 documents, 500 MB in all).
 - **Quiz me on this part** writes questions from what you're reading (up to 10
   quizzes a day).
 
+### Learning games for children
+
+Four small free games for children of 4 to 12, at **/kids** (or **/cm/jeux**,
+French first): counting, first letters, a tour of Cameroon and market sums in
+FCFA. No account is needed, there are no ads and nothing is sent.
+
+- **Search the games**, at the top, finds a game by its name or a word on its
+  card, in English or French. On a phone, tap the magnifier first.
+- **Jouer en français** / **Play in English** changes the language (**Français**
+  / **English** on a phone).
+- Tap a game to play: 10 questions, no timer. The stars won stay on this device;
+  **Clear my stars**, at the bottom, removes them.
+
+![The games on a phone: the magnifier and the language button at the top, then the first game](/images/guide/kids/games.en.png)
+
+![The word mango typed in the search: one game is left](/images/guide/kids/search.en.png)
+
 ### Stories for children
 
 Six new stories from Cameroon for children of about 7 to 12, at **/stories**
@@ -398,6 +415,8 @@ Six new stories from Cameroon for children of about 7 to 12, at **/stories**
   print, or to save and read without a connection.
 
 ![The shelf of stories on a phone: the language button and the first story](/images/guide/stories/shelf.en.png)
+
+![The search box open on a phone: two stories have the word goat](/images/guide/stories/search.en.png)
 
 ![A story with its drawing, and the Listen bar under it](/images/guide/stories/drawing.en.png)
 
@@ -794,3 +813,5 @@ ticket at `/support`.
 | 1.84 | 2026-12-26 | Zebron platform team (written with Claude) | §8: the three more stories and the second booklet released. Owner approval needed |
 | 1.84 | 2026-12-27 | Zebron owner | Approved 1.77 to 1.84 ("approve"; asked for 1.83, whose text is the same as 1.84) |
 | 1.85 | 2026-12-27 | Zebron platform team (written with Claude) | §8: search box on the shelf of stories (staging only). Owner approval needed |
+| 1.86 | 2026-12-27 | Zebron platform team (written with Claude) | §8: learning games for children, with their search box (search on staging only). Owner approval needed |
+| 1.87 | 2026-12-27 | Zebron platform team (written with Claude) | §8: the search box of the stories is on zebron.org; its picture. Owner approval needed |
