@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.47
+version: 1.48
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -111,7 +111,7 @@ responsable.
    d’accueil. Zebron Kids : ouvrez /cm/jeux, trouvez un jeu avec **Chercher un
    jeu** (sur un téléphone, la loupe), jouez une partie, changez la langue
    et montrez **Effacer mes étoiles**. Rien n’est envoyé, pas même ce qu’on tape
-   dans la recherche. Puzzle (**S**, staging seulement) : ouvrez /cm/jeux/puzzle, faites
+   dans la recherche. Puzzle : ouvrez /cm/jeux/puzzle, faites
    **Le marché** en 4 pièces en glissant les pièces, puis en touchant une pièce et sa
    place ; montrez **Voir l’image** et, sur un téléphone, les pièces qui arrivent une
    par une. Puis faites **La carte du Cameroun** : après chaque région, Zebron dit sa
@@ -493,8 +493,10 @@ bien réagir à un signalement.
    **Restore**.
 6. **Récompenses** : ce que dit la page quand aucune campagne n’est ouverte.
 7. **Quiz de la semaine** : le bouton **Quiz** de l’accueil, après **Sondage**
-   (/community/quiz) ; un seul essai, badges
-   dans **Mes points**. Les prix ne sont pas activés : ne les promettez pas.
+   (/community/quiz) ; un seul essai, badges dans **Mes points**. Les prix ne
+   sont pas activés : ne les promettez pas.
+
+   ![La carte de l’accueil de RondConnect avec Photo, Ressource, Sondage et Quiz](/images/guide/quiz/home-button.fr.png)
 
    ![Une question du quiz avec quatre choix ; le choix fait est en vert](/images/guide/quiz/play.fr.png)
 
@@ -1722,3 +1724,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.45 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 11, deuxième partie : la page À propos de nous (staging seulement). Approbation du propriétaire nécessaire |
 | 1.46 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 2 : le puzzle de Zebron Kids (staging seulement). Approbation du propriétaire nécessaire |
 | 1.47 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 9 : le bouton Quiz de l’accueil. Approbation du propriétaire nécessaire |
+| 1.48 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 2 : le puzzle de Zebron Kids est sur zebron.org (ZEB-PLT-RN-147). Approbation du propriétaire nécessaire |

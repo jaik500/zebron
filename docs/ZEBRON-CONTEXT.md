@@ -372,7 +372,7 @@ Secrets (Secret Manager, `firebase functions:secrets:set NAME`):
 - **Zebron Kids (educational games):** free games for children at `/kids`
   (site language) and `/cm/jeux` (French first): Count the fruit and First
   letter (ages 4–7), Cameroon tour and Market sums in FCFA (8–12), and a
-  jigsaw puzzle with a map of the 10 regions for both (staging only; `puzzle.ts`,
+  jigsaw puzzle with a map of the 10 regions for both (`puzzle.ts`,
   `cameroon-map.ts`, `kids-puzzle.component.ts`,
   drawings in `public/images/puzzle`). Children's privacy rule: no
   accounts, no typing in the games, no server calls (the search box of the
