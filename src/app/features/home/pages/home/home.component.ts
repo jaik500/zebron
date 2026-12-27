@@ -178,9 +178,12 @@ interface HomeStat {
               {{ t().heroText }}
             </p>
 
-            <!-- Search: everything public on Zebron (/search) -->
+            <!-- Search: everything public on Zebron (/search). action and name: a search sent
+                 before the app has started still opens the results. -->
             <form
               role="search"
+              action="/search"
+              method="get"
               (submit)="search($event, searchBox.value)"
               class="home-rise mt-8 flex max-w-2xl items-center gap-2 rounded-2xl bg-white p-1.5 shadow-xl shadow-black/20 ring-1 ring-white/10 focus-within:ring-4 focus-within:ring-[#12BFC3]/40"
               style="--rise-delay: 300ms"
@@ -190,6 +193,7 @@ interface HomeStat {
               <input
                 #searchBox
                 id="home-search"
+                name="q"
                 type="search"
                 autocomplete="off"
                 [placeholder]="t().searchTry + ' “' + example() + '”'"
