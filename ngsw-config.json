@@ -14,6 +14,7 @@
           "/favicon.ico",
           "/zebron-favicon.svg",
           "/icons/*.png",
+          "/fonts/zebron-icons.*.woff2",
           "/*.css",
           "/main-*.js",
           "/polyfills-*.js",

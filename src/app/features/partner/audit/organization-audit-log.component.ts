@@ -25,7 +25,7 @@ import {
 
 const SOURCE_LABELS: Record<AuditSource, { label: string; classes: string; icon: string }> = {
   organization: { label: 'Organization', classes: 'bg-teal-50 text-teal-800', icon: 'groups' },
-  platform: { label: 'Zebron', classes: 'bg-indigo-50 text-indigo-800', icon: 'shield_person' },
+  platform: { label: 'Zebron', classes: 'bg-indigo-50 text-indigo-800', icon: 'admin_panel_settings' },
   system: { label: 'System', classes: 'bg-gray-100 text-gray-700', icon: 'settings_suggest' },
 };
 

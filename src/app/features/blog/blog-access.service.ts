@@ -122,7 +122,7 @@ export class BlogAccessService {
     }
 
     if (this.isPlatformAdmin()) {
-      tabs.push({ key: 'internal', label: 'Internal', icon: 'shield_person', link: '/admin/blog', translate: true });
+      tabs.push({ key: 'internal', label: 'Internal', icon: 'admin_panel_settings', link: '/admin/blog', translate: true });
     }
 
     if (this.canPublish(context) && context) {
