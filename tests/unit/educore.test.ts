@@ -37,11 +37,11 @@ describe('EduCore: the web copy matches the server', () => {
     const source = readdirSync(folder).map((file) => readFileSync(`${folder}/${file}`, 'utf8')).join('\n');
     const messages = [
       ...[...source.matchAll(/EducoreError\(\s*"ZEDU-[A-Z]+-\d+",\s*"([^"]+)"/g)].map((match) => match[1]),
-      ...[...source.matchAll(/\b(?:wrong|required|twoNames|checkReason)\([^"\n]*"([^"]+)"\)/g)].map((match) => match[1]),
+      ...[...source.matchAll(/\b(?:wrong|required|twoNames|checkReason)\([^"\n]*"([^"]+)"\)/g)].map((match) => match[1]).filter((text) => !text.startsWith('ZEDU-')),
     ];
     expect(messages.length).toBeGreaterThan(40);
     const labels = [web.ROLE_LABELS, web.ROLE_HINTS, web.LEFT_LABELS, web.PAY_LABELS].flatMap((list) => Object.values(list));
-    const files = ['educore-csv.ts', 'educore-shell.component.ts', 'settings/settings.component.ts', 'fees/fees-nav.component.ts'].map((file) => readFileSync(`src/app/features/educore/${file}`, 'utf8')).join('\n');
+    const files = ['educore-csv.ts', 'educore-shell.component.ts', 'settings/settings.component.ts', 'fees/fees-nav.component.ts', 'marks/marks-nav.component.ts'].map((file) => readFileSync(`src/app/features/educore/${file}`, 'utf8')).join('\n');
     const texts = [...files.matchAll(/(?:text|label): (?:named \? )?'([^']+)'(?: : '([^']+)')?/g)].flatMap((match) => [match[1], match[2]]).filter(Boolean);
     expect(texts.length).toBeGreaterThan(10);
     expect([...messages, ...labels, ...texts].filter((text) => !french[text])).toEqual([]);

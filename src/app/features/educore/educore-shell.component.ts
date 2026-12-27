@@ -35,7 +35,7 @@ import { SchoolFormComponent } from './settings/school-form.component';
               </p>
             </div>
             @if (educore.schools().length > 1) {
-              <select class="h-9 max-w-[9rem] rounded-lg border border-slate-300 bg-always-white px-2 text-sm text-always-navy" [ngModel]="school.id" (ngModelChange)="choose($event)" [attr.aria-label]="'School' | t" data-testid="school-picker">
+              <select #picker class="h-9 max-w-[9rem] rounded-lg border border-slate-300 bg-always-white px-2 text-sm text-always-navy" [ngModel]="school.id" (ngModelChange)="choose($event, picker)" [attr.aria-label]="'School' | t" data-testid="school-picker">
                 @for (item of educore.schools(); track item.id) { <option [value]="item.id">{{ item.name }}</option> }
               </select>
             }
@@ -47,7 +47,7 @@ import { SchoolFormComponent } from './settings/school-form.component';
               <a [routerLink]="tab.path ? [educore.base(), tab.path] : [educore.base()]" [attr.aria-current]="open() === tab.path ? 'page' : null" [attr.data-testid]="'tab-' + (tab.path || 'pupils')"
                 class="inline-flex items-center gap-1.5 shrink-0 border-b-2 px-2 py-2.5 sm:px-3 text-sm font-semibold hover:text-brand"
                 [class]="open() === tab.path ? 'border-[#c2211b] text-navy' : 'border-transparent text-slate-600'">
-                <mat-icon aria-hidden="true" class="!h-[18px] !w-[18px] !text-[18px]">{{ tab.icon }}</mat-icon>{{ tab.label | t }}
+                <mat-icon aria-hidden="true" class="!h-[18px] !w-[18px] !text-[18px]" [class]="tabs().length > 4 ? 'max-sm:!hidden' : ''">{{ tab.icon }}</mat-icon>{{ tab.label | t }}
               </a>
             }
           </div>
@@ -97,12 +97,13 @@ export class EducoreShellComponent {
   protected readonly tabs = computed(() => [
     { path: '', label: 'Pupils', icon: 'groups' },
     { path: 'classes', label: 'Classes', icon: 'meeting_room' },
+    ...(this.educore.may('marks') ? [{ path: 'marks', label: 'Marks', icon: 'grading' }] : []),
     ...(this.educore.may('seeFees') ? [{ path: 'fees', label: 'Fees', icon: 'payments' }] : []),
     ...(this.educore.may('settings') ? [{ path: 'settings', label: 'Settings', icon: 'settings' }] : []),
   ]);
   protected readonly open = computed(() => {
     const page = this.url().split('?')[0].split('/educore/')[1]?.split('/')[0] ?? '';
-    return ['classes', 'fees', 'settings'].includes(page) ? page : '';
+    return ['classes', 'marks', 'fees', 'settings'].includes(page) ? page : '';
   });
 
   constructor() {
@@ -118,8 +119,13 @@ export class EducoreShellComponent {
   }
 
   /** The page open belongs to the other school: start at its pupils. */
-  protected async choose(schoolId: string): Promise<void> {
+  protected async choose(schoolId: string, picker: HTMLSelectElement): Promise<void> {
     await this.router.navigate([this.educore.base()]);
+    // Marks not saved: the person chose to stay.
+    if (this.open()) {
+      picker.value = this.educore.schoolId();
+      return;
+    }
     await this.educore.chooseSchool(schoolId);
   }
 }
