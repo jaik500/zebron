@@ -3,7 +3,7 @@ id: ZEB-PLT-STR-002
 title: "Pick a Number / Choisis ton numéro: educational quiz game (plan)"
 application: Platform
 type: Strategy or roadmap
-version: 0.7
+version: 0.8
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -614,10 +614,12 @@ The number of winners and the amount are **settings** (section 12.1). They are a
 
 **Decided by the owner, the same day:** "so they get points worth 500 F thaat can be redeemed". Each winner receives **points worth 500 FCFA**, not a direct payment.
 
-**How the points work (recommended, not yet confirmed: decision 16)**
+**Decided by the owner, the same day** ("Yes, 1 point = 1 F"): the winners' points are a balance of their own, **prize points**, on the shared rewards page. **1 point = 1 FCFA, so a win is 500 points.**
 
-- A balance of its own, **prize points**: 1 point = 1 FCFA, so a win is 500 points.
-- **Why not the campaign's reward points:** those have no fixed value. 300 points are worth 1,000 FCFA at Bronze, only the highest tier counts, and it is paid once, after the campaign. Adding 500 points there would lift a winner straight past Bronze and be worth more than 500 FCFA.
+The reason for a separate balance: the campaign's reward points have no fixed value. 300 points are worth 1,000 FCFA at Bronze, only the highest tier counts, and it is paid once, after the campaign. Adding 500 points there would lift a winner straight past Bronze and be worth more than 500 FCFA.
+
+**Proposed for the rest** (decision 16; told to the owner, who has not objected)
+
 - The member presses **Redeem** from 500 points, at any time, also when the campaign is off. Someone who wins twice can redeem 1,000 at once, which saves a transfer.
 - Zebron pays by hand to the checked Mobile Money number, airtime first. Players aged 15 to 17 receive airtime or data only.
 - Every win and every payment is one record. The balance is always the sum of the records, so it can be checked. Asking to redeem sets the points aside at once; if Zebron refuses, they come back with the reason. Nothing can be paid twice.
@@ -678,7 +680,7 @@ Winners are shown by nickname, with the winning entry numbers. **What this does 
 
 ## 18. Decisions for the owner
 
-**Already decided (27 December 2026):** no lawyer at this stage; durations are settings that an administrator can change (section 12.1); one page, `/rewards/me`, for badges, all points and redeeming; only reward points can be redeemed (section 6.1); badges qualify players for the big prizes, in principle (section 6.2); 5 winners in the weekly quiz, each with points worth 500 FCFA that can be redeemed (section 17.3).
+**Already decided (27 December 2026):** no lawyer at this stage; durations are settings that an administrator can change (section 12.1); one page, `/rewards/me`, for badges, all points and redeeming; only reward points can be redeemed (section 6.1); badges qualify players for the big prizes, in principle (section 6.2); 5 winners in the weekly quiz, each with 500 prize points that can be redeemed, a separate balance at 1 point = 1 FCFA (section 17.3).
 
 | No. | Question | Recommendation |
 | --- | --- | --- |
@@ -697,7 +699,7 @@ Winners are shown by nickname, with the winning entry numbers. **What this does 
 | 13 | How do badges qualify a player for the live final? | 3 weekly quiz badges from the last 8 quizzes, checked when the season closes. Everyone may play the ranked games (section 6.2) |
 | 14 | Who changes the durations and the weekly prize? | Zebron's platform administrators. Managers only if organizations later run quizzes in their own community |
 | 15 | Are redeemed points paid in airtime or Mobile Money? | Airtime first |
-| 16 | Are the winners' points a balance of their own, 1 point = 1 FCFA, redeemed from 500 at any time? | Yes (section 17.3) |
+| 16 | Are prize points redeemed from 500 at any time, paid by hand, with airtime or data only for ages 15 to 17, and without an end date? | Yes (section 17.3) |
 
 ## 19. Phases
 
@@ -731,3 +733,4 @@ Each phase is tested on staging in French and English on a phone, documented wit
 | 0.5 | 2026-12-27 | Zebron platform team (written with Claude) | The owner's decisions: only reward points can be redeemed (section 6.1); badges qualify players for the big prizes, in principle (section 6.2, with a check against the rest of the plan). Decision 13 is now how they qualify |
 | 0.6 | 2026-12-27 | Zebron platform team (written with Claude) | The owner's decision: 5 winners of 500 FCFA each in the weekly quiz, both as settings (sections 12.1 and 17.3). Open: how they are chosen, when prizes begin, airtime or Mobile Money (decisions 3, 4 and 15) |
 | 0.7 | 2026-12-27 | Zebron platform team (written with Claude) | The owner's decision: weekly winners receive points worth 500 FCFA that can be redeemed. Recommendation: a balance of its own, prize points, 1 point = 1 FCFA (sections 6.1 and 17.3, decision 16) |
+| 0.8 | 2026-12-27 | Zebron platform team (written with Claude) | Decided by the owner: prize points are a separate balance, 1 point = 1 FCFA. The other details of redeeming stay proposals (decision 16) |
