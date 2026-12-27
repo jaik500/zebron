@@ -763,14 +763,15 @@ interface HomeStat {
 
   styles: [
     `
-      /* Hero entrance: each piece rises in after the one before. */
+      /* Hero entrance: each piece rises after the one before. No fade: the
+         words can be read as soon as the page arrives (slow phones). */
       .home-rise {
         animation: home-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
         animation-delay: var(--rise-delay, 0ms);
       }
       @keyframes home-rise {
-        from { opacity: 0; transform: translateY(16px); }
-        to { opacity: 1; transform: none; }
+        from { transform: translateY(16px); }
+        to { transform: none; }
       }
 
       /* The mirrored brand "e" with a gentle wobble now and then. */

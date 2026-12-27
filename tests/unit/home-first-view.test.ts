@@ -57,3 +57,12 @@ describe('first view of the home page (index.html)', () => {
     expect(readFileSync('src/app/app.ts', 'utf8')).toContain("classList.remove('zb-home-wait')");
   });
 });
+
+describe('opening animation of the home page', () => {
+  it('moves the words without hiding them first', () => {
+    const page = readFileSync('src/app/features/home/pages/home/home.component.ts', 'utf8');
+    const rise = /@keyframes home-rise \{([\s\S]*?\})\s*\}/.exec(page)?.[1] ?? '';
+    expect(rise).toContain('translateY');
+    expect(rise).not.toContain('opacity');
+  });
+});
