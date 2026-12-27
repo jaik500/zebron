@@ -16,7 +16,7 @@
 import "./firebase-admin";
 
 import {randomUUID} from "crypto";
-import {DocumentReference, Transaction, getFirestore} from "firebase-admin/firestore";
+import {DocumentReference, FieldPath, Transaction, getFirestore} from "firebase-admin/firestore";
 import {getStorage} from "firebase-admin/storage";
 import {CallableRequest, HttpsError, onCall} from "firebase-functions/v2/https";
 
@@ -41,6 +41,7 @@ interface Event {action: string; label: string; summary: string; notice?: boolea
 const setupRef = (organization: DocumentReference) => organization.collection("aboutViews").doc("setup");
 const staffRef = (organization: DocumentReference) => organization.collection("aboutViews").doc("staff");
 const photoPath = (organizationId: string, file: string) => `organizations/${organizationId}/about/staff/${file}`;
+const nameOf = (user: Data): string => String(user.displayName || [user.firstName, user.lastName].filter(Boolean).join(" ") || user.email || "").trim().slice(0, 120);
 const label = (section: Section): string => section.draft.title.en || section.draft.title.fr;
 
 function sectionIn(page: Page, id: unknown, deleted = false): Section {
@@ -288,6 +289,17 @@ const ACTIONS: Record<string, Action> = {
     })(context, data);
   },
 
+  /** Who can be named: active people who may not write yet. A membership does not always carry the name, the user does. */
+  people: async (context) => {
+    if (!context.administrator) throw refuse();
+    const db = getFirestore();
+    const members = await db.collection("organizationMemberships").where("organizationId", "==", context.organizationId).where("active", "==", true).limit(500).get();
+    const uids = members.docs.filter((item) => !["org_owner", "org_admin"].includes(item.get("role"))).map((item) => String(item.get("userId")));
+    const chunks = Array.from({length: Math.ceil(uids.length / 30)}, (_, index) => uids.slice(index * 30, index * 30 + 30));
+    const found = await Promise.all(chunks.map((chunk) => db.collection("users").where(FieldPath.documentId(), "in", chunk).select("displayName", "firstName", "lastName", "email").get()));
+    return {people: found.flatMap((users) => users.docs.map((user) => ({uid: user.id, name: nameOf(user.data())}))).filter((person) => person.name).sort((a, b) => a.name.localeCompare(b.name))};
+  },
+
   setEditors: async (context, data) => {
     if (!context.administrator) throw refuse();
     const uids = [...new Set(Array.isArray(data.uids) ? data.uids : [])].filter((uid): uid is string => typeof uid === "string" && ID.test(uid));
@@ -297,7 +309,7 @@ const ACTIONS: Record<string, Action> = {
     const editors = uids.map((uid, index) => {
       if (people[index].get("active") !== true) throw new AboutError("ZPLT-ABT-018", "Only people of your organization can be named.");
       const user = people[index + uids.length].data() ?? {};
-      return {uid, name: String(user.displayName || [user.firstName, user.lastName].filter(Boolean).join(" ") || user.email || "").slice(0, 120)};
+      return {uid, name: nameOf(user)};
     });
     return edits((_context, page) => {
       page.setup.editors = editors;

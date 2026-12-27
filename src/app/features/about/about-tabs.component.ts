@@ -14,10 +14,10 @@ import { Language, Names, ViewTab, inLanguage } from './about-model';
   imports: [AboutContentComponent, LocalDatePipe, TranslatePipe],
   template: `
     @if (tabs().length > 1) {
-      <div class="mb-3 flex gap-1 overflow-x-auto border-b border-slate-200 print:hidden" role="tablist" [attr.aria-label]="heading()">
+      <div class="mb-3 flex gap-1 overflow-x-auto border-b border-slate-200 [scrollbar-width:none] print:hidden" role="tablist" [attr.aria-label]="heading()">
         @for (tab of tabs(); track tab.id) {
           <button type="button" role="tab" [id]="'about-tab-' + tab.id" aria-controls="about-panel" [attr.aria-selected]="tab.id === open()?.id" (click)="chosen.set(tab.id)" [attr.data-testid]="'about-tab-' + tab.id"
-            class="shrink-0 border-b-2 px-3 py-2.5 text-sm font-semibold hover:text-brand" [class]="tab.id === open()?.id ? 'border-brand text-brand' : 'border-transparent text-slate-600'">{{ say(tab.title) }}</button>
+            class="shrink-0 border-b-2 px-2 py-2.5 text-sm sm:px-3 font-semibold hover:text-brand" [class]="tab.id === open()?.id ? 'border-brand text-brand' : 'border-transparent text-slate-600'">{{ say(tab.title) }}</button>
         }
       </div>
     }

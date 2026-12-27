@@ -3,7 +3,6 @@ import { MatIconModule } from '@angular/material/icon';
 
 import { TranslatePipe } from '../../core/i18n/translate.pipe';
 import { FIELD_STYLES } from '../inventory/inventory-ui';
-import { PartnerMemberService } from '../partner/services/partner-member.service';
 import { EditorPage, LIMITS } from './about-model';
 import { AboutService } from './about.service';
 
@@ -42,7 +41,6 @@ export class AboutEditorsComponent {
   readonly pageChange = output<EditorPage>();
 
   private readonly about = inject(AboutService);
-  private readonly members = inject(PartnerMemberService);
   protected readonly limits = LIMITS;
   protected readonly busy = signal(false);
   protected readonly error = signal('');
@@ -57,8 +55,7 @@ export class AboutEditorsComponent {
     this.busy.set(true);
     this.error.set('');
     try {
-      const members = await this.members.getActiveMembers(this.organizationId());
-      this.people.set(members.filter((member) => !['org_owner', 'org_admin'].includes(member.role)).map((member) => ({ uid: member.userId, name: member.displayName || member.email || member.userId })));
+      this.people.set((await this.about.call<{ people: { uid: string; name: string }[] }>(this.organizationId(), 'people')).people);
     } catch (error) {
       this.error.set(this.about.explain(error));
     } finally {

@@ -64,18 +64,22 @@ describe('aboutPageAction', () => {
   });
 
   it('is for owners, administrators and the editors they name', async () => {
-    for (const op of ['load', 'start', 'publish', 'versions', 'addPhoto', 'setEditors']) {
+    for (const op of ['load', 'start', 'publish', 'versions', 'addPhoto', 'people', 'setEditors']) {
       expect(await refusal(call(null, op))).toBe('unauthenticated');
       expect(await refusal(call('stranger', op))).toBe('permission-denied');
       for (const uid of ['manager', 'head', 'pupil']) expect(await refusal(call(uid, op))).toBe('ZPLT-ABT-001');
     }
+    // By name, without owners and administrators, who may write already.
+    const { people } = await call('admin', 'people');
+    expect(people).toContainEqual({ uid: 'head', name: 'Name head' });
+    expect(people.map((person: { uid: string }) => person.uid)).not.toContain('owner');
     expect((await call('admin', 'setEditors', { uids: ['head'] })).setup.editors).toEqual([{ uid: 'head', name: 'Name head' }]);
     expect((await view()).editors).toEqual(['head']);
     const loaded = await call('head', 'load');
     expect(loaded.mayNameEditors).toBe(false);
     await save('head', loaded, 'mission', 'Written by the head', {}, true);
     expect(await shown()).toEqual(['mission']);
-    expect(await refusal(call('head', 'setEditors', { uids: ['head', 'pupil'] }))).toBe('ZPLT-ABT-001');
+    for (const op of ['people', 'setEditors']) expect(await refusal(call('head', op, { uids: ['head', 'pupil'] }))).toBe('ZPLT-ABT-001');
     expect(await refusal(call('owner', 'setEditors', { uids: ['stranger'] }))).toBe('ZPLT-ABT-018');
     await db().doc(`organizationMemberships/head_${ORG}`).update({ active: false });
     expect(await refusal(call('head', 'load'))).toBe('permission-denied');
