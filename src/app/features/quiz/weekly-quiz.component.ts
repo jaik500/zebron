@@ -362,6 +362,8 @@ export class WeeklyQuizComponent {
     await this.act(async () => {
       await this.service.member('submit', { weekId: quiz.weekId, answers: this.answers(), ageOk: this.ageOk ?? undefined, inCameroon: this.inCameroon ?? undefined, language: this.i18n.language() });
       await this.refresh();
+      // The page is much shorter now: show "Received" and not its end.
+      window.scrollTo({ top: 0 });
     });
   }
 
@@ -380,6 +382,7 @@ export class WeeklyQuizComponent {
         throw error;
       }
       await this.refresh();
+      window.scrollTo({ top: 0 });
     });
   }
 

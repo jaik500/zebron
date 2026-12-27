@@ -117,7 +117,7 @@ type View = 'questions' | 'qualified' | 'picked' | 'winners';
                   <h2 class="text-lg font-semibold text-[#032D42]">Five questions, in English and in French</h2>
                   <form (ngSubmit)="saveDraft()" class="mt-3 space-y-6">
                     @for (question of form; track $index; let q = $index) {
-                      <fieldset class="space-y-2 rounded-lg border border-gray-200 p-3">
+                      <fieldset class="min-w-0 space-y-2 rounded-lg border border-gray-200 p-3">
                         <legend class="px-1 font-semibold text-[#032D42]">Question {{ q + 1 }}</legend>
                         <div class="grid gap-2 sm:grid-cols-2">
                           <textarea rows="2" [name]="'q' + q + 'en'" [(ngModel)]="question.text.en" maxlength="400" placeholder="Question in English" [attr.aria-label]="'Question ' + (q + 1) + ' in English'" class="w-full rounded-lg border border-gray-300 p-2 text-sm"></textarea>
@@ -126,8 +126,10 @@ type View = 'questions' | 'qualified' | 'picked' | 'winners';
                         @for (choice of question.choices; track $index; let c = $index) {
                           <div class="flex items-center gap-2">
                             <input type="radio" [name]="'q' + q + 'answer'" [value]="c" [(ngModel)]="question.answer" [attr.aria-label]="'Choice ' + (c + 1) + ' is the right answer'" class="h-5 w-5 shrink-0" />
-                            <input [name]="'q' + q + 'c' + c + 'en'" [(ngModel)]="choice.en" maxlength="160" [placeholder]="'Choice ' + (c + 1) + ' in English'" [attr.aria-label]="'Question ' + (q + 1) + ', choice ' + (c + 1) + ' in English'" class="h-10 min-w-0 flex-1 rounded-lg border border-gray-300 px-2 text-sm" />
-                            <input [name]="'q' + q + 'c' + c + 'fr'" [(ngModel)]="choice.fr" maxlength="160" [placeholder]="'Choice ' + (c + 1) + ' in French'" [attr.aria-label]="'Question ' + (q + 1) + ', choice ' + (c + 1) + ' in French'" class="h-10 min-w-0 flex-1 rounded-lg border border-gray-300 px-2 text-sm" />
+                            <div class="grid min-w-0 flex-1 gap-2 sm:grid-cols-2">
+                              <input [name]="'q' + q + 'c' + c + 'en'" [(ngModel)]="choice.en" maxlength="160" [placeholder]="'Choice ' + (c + 1) + ' in English'" [attr.aria-label]="'Question ' + (q + 1) + ', choice ' + (c + 1) + ' in English'" class="h-10 w-full min-w-0 rounded-lg border border-gray-300 px-2 text-sm" />
+                              <input [name]="'q' + q + 'c' + c + 'fr'" [(ngModel)]="choice.fr" maxlength="160" [placeholder]="'Choice ' + (c + 1) + ' in French'" [attr.aria-label]="'Question ' + (q + 1) + ', choice ' + (c + 1) + ' in French'" class="h-10 w-full min-w-0 rounded-lg border border-gray-300 px-2 text-sm" />
+                            </div>
                           </div>
                         }
                         <div class="grid gap-2 sm:grid-cols-2">
