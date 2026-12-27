@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.32
+version: 1.33
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -102,6 +102,9 @@ notifications and your WhatsApp number".
    Zebron Stories (staging only): open /stories, read one story, change the
    language, then open the booklet with **Get the booklet (PDF)**. Show the line
    that says who wrote the stories.
+
+   ![The end of a story: the questions, who wrote it, and the next story](/images/guide/stories/end-of-story.en.png)
+
 4. As an administrator: the **Reported problems** and **Due for review**
    filters in Admin → Resources.
 
@@ -1388,6 +1391,10 @@ if none, the bursar looks for the paper receipt or the transaction number.
 1. As teacher: **Marks**. Choose the class, the term and the subject. Type a mark, press Enter, press **Abs.** for one pupil, **Save**.
 2. As head: **Marks → Averages and ranks**. Show the missing marks by subject, then open a pupil.
 3. **Close the term**. As teacher, show that no mark can change. As head, open it again with a reason.
+
+![The page Marks for 6e A in Mathematics: each pupil with a field for Tests and one for Exam, the button Abs., the average, and Save at the bottom](/images/guide/educore/marks-enter.en.png)
+
+![Averages and ranks of 6e A: the class average 12.61, one mark still missing in Sport, then the first pupil with the average and rank of each subject](/images/guide/educore/marks-results.en.png)
 4. **Settings → Marking scale**: show **Marks of a term**, and how much each counts.
 
 **Exercise (staging)**
@@ -1457,3 +1464,4 @@ switch to the class lists (whole process)".
 | 1.30 | 2026-12-26 | Zebron platform team (written with Claude) | Module 18: pictures of the fees. Owner approval needed |
 | 1.31 | 2026-12-26 | Zebron platform team (written with Claude) | Module 18, third part: marks in EduCore (staging only). Owner approval needed |
 | 1.32 | 2026-12-26 | Zebron platform team (written with Claude) | Module 2: Zebron Stories (staging only). Owner approval needed |
+| 1.33 | 2026-12-26 | Zebron platform team (written with Claude) | EduCore marks: pictures from staging. Owner approval needed |

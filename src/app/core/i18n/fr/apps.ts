@@ -63,6 +63,7 @@ export const FR_APPS: Readonly<Record<string, string>> = {
   "For workers and job seekers": "Pour les salariés et les personnes en recherche d'emploi",
   "Calculate my pay": "Calculer mon salaire",
   "Kids games": "Jeux pour enfants",
+  "Kids stories": "Histoires",
   "Stories for children": "Histoires pour les enfants",
   "New stories from Cameroon for children of about 7 to 12, to read on the phone or print. No account, no ads.": "Des histoires nouvelles du Cameroun pour les enfants de 7 à 12 ans environ, à lire sur le téléphone ou à imprimer. Sans compte, sans publicité.",
   "Read": "Lire",

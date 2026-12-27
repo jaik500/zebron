@@ -3,7 +3,7 @@ id: ZEB-EDU-UM-001
 title: "Zebron EduCore : Manuel d’utilisation"
 application: Zebron EduCore
 type: User manual
-version: 0.5
+version: 0.6
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -209,12 +209,16 @@ rangs. Les secrétaires et les intendants ne voient aucune note.
 | Taper 0 | Un zéro. Il compte |
 | Appuyer sur **Abs.** | Absence justifiée. Elle ne compte pas |
 
+![La page Notes pour la 6e A en mathématiques : chaque élève avec un champ Contrôles et un champ Examen, le bouton Abs., la moyenne, et Enregistrer en bas](/images/guide/educore/marks-enter.fr.png)
+
 **Moyennes et rangs** (propriétaire ou chef d’établissement) : **Notes → Moyennes et
 rangs** montre la moyenne de la classe, la plus forte et la plus faible, combien ont
 atteint la note de passage, les notes encore manquantes par matière, puis chaque élève
 par rang. Appuyez sur un élève pour voir ses matières. « Provisoire » veut dire qu’il
 manque des notes. Deux moyennes égales ont le même rang, et le rang suivant est sauté :
 1, 2, 2, 4.
+
+![Moyennes et rangs de la 6e A : la moyenne de la classe 12,61, une note encore manquante en EPS, puis le premier élève avec la moyenne et le rang de chaque matière](/images/guide/educore/marks-results.fr.png)
 
 Le calcul : la moyenne d’une matière suit ce que vous avez fixé sous **Notes d’un
 trimestre** ; la moyenne générale suit les coefficients de la classe. Les deux ont deux
@@ -224,6 +228,8 @@ décimales.
 sont saisies : même page, **Clôturer le trimestre**. Les résultats sont définitifs et
 personne ne peut changer une note. S’il manque des notes, cochez **Clôturer même s’il
 manque des notes** : elles ne comptent pas.
+
+![La fin de la page : les derniers élèves par rang, la case Clôturer même s’il manque des notes, et le bouton Clôturer le trimestre](/images/guide/educore/marks-close.fr.png)
 
 **Corriger une note après la clôture :** écrivez pourquoi, appuyez sur **Rouvrir le
 trimestre**, corrigez la note, puis clôturez de nouveau.
@@ -252,3 +258,4 @@ la suppression des données de l’école par vous-même.
 | 0.3 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 8 : frais, paiements et reçus (staging seulement) |
 | 0.4 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 8 : images de staging |
 | 0.5 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 9 : notes, moyennes, rangs et clôture d’un trimestre (staging seulement) |
+| 0.6 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 9 : images de staging ; le bouton Rétablir porte son vrai nom |
