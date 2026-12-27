@@ -1,6 +1,6 @@
 # Zebron Kids: educational games plan
 
-- **Status:** on zebron.org with 4 games (Market sums added 6 December 2026); a fifth, the jigsaw puzzle, on staging only since 27 December 2026. Written 6 December 2026.
+- **Status:** on zebron.org with 5 games (Market sums added 6 December 2026; the jigsaw puzzle with the map of Cameroon, 27 December 2026). Written 6 December 2026.
 - **Owner decisions pending:** see "Open questions" at the end. Everything
   else below is a default chosen while the owner was away; change it freely.
 
@@ -115,7 +115,7 @@ taken from any existing game.
 | 7 | **La carte / The map**: tap the region on a drawn map of Cameroon (and of the 50 US states). | 8–12 | Geography | Cameroon built as a map puzzle (11, §12); US states: idea |
 | 8 | **Petit à grand / Small to big**: put 3–5 numbers or animals in order. | 4–7 | Numbers | Idea |
 | 9 | **Les tables / Times tables**: a calm practice of one table at a time, with stars. | 8–12 | Arithmetic | Idea |
-| 11 | **Puzzle / Jigsaw puzzle**: 4, 9, 16 or 25 interlocking pieces; six drawings by category (Cameroon, nature, school and sport). See §12. | 4–12 | Shapes, observation | **Built, staging only** |
+| 11 | **Puzzle / Jigsaw puzzle**: 4, 9, 16 or 25 interlocking pieces; six drawings by category (Cameroon, nature, school and sport). See §12. | 4–12 | Shapes, observation | **Live** |
 | 10 | **Syllabes / Syllables**: build a word from two or three syllable tiles. | 4–7 | Reading | Idea |
 
 ## 10. How a game is built (for developers)
@@ -166,7 +166,7 @@ Nothing below is built unless it says so.
 | --- | --- |
 | Levels Easy, Medium, Hard, Expert | **Built**: 4, 9, 16 and 25 pieces, all open |
 | Categories | **Built** with six pictures: Cameroon, nature, school and sport. African culture, technology and landmarks need more drawings |
-| Map of Cameroon: put the 10 regions back | **Built, staging only**, with the capital of each region. Map: geoBoundaries (Cameroon ADM1), after NordNordWest and Ji-Elle on Wikimedia Commons, Creative Commons Attribution 3.0: the credit under the puzzle must stay |
+| Map of Cameroon: put the 10 regions back | **Live**, with the capital of each region. Map: geoBoundaries (Cameroon ADM1), after NordNordWest and Ji-Elle on Wikimedia Commons, Creative Commons Attribution 3.0: the credit under the puzzle must stay |
 | Statue of Rond-Point Deïdo (La Nouvelle Liberté) | Asked by the owner. A modern artist's work (Joseph-Francis Sumégné, 1996). As reported by Wikimedia, section 32 of Law No. 2000/011 allows pictures of works in public places by photo or film, and not for profit without the author: ask the artist or doual'art before drawing it |
 | Puzzle of the day, badges | Suggested next: the same picture for everyone by date, kept on the device |
 | Clock | Only as a choice, for ages 8 to 12 (rule: no time limits, §8) |
