@@ -603,6 +603,8 @@ community…**, after **Poll**; it is always there. The post that announces a
 quiz has a link too, and the address is `/community/quiz`. There is not a quiz every
 week; the page says when the next one opens.
 
+![The card on RondConnect's home page with Photo, Resource, Poll and Quiz](/images/guide/quiz/home-button.en.png)
+
 - **Play**: choose an answer for each question, then press **Send my
   answers**. After that nothing can be changed. The page shows the time left.
 

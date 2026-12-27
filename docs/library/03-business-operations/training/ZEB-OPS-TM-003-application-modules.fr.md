@@ -487,8 +487,10 @@ bien réagir à un signalement.
    **Restore**.
 6. **Récompenses** : ce que dit la page quand aucune campagne n’est ouverte.
 7. **Quiz de la semaine** : le bouton **Quiz** de l’accueil, après **Sondage**
-   (/community/quiz) ; un seul essai, badges
-   dans **Mes points**. Les prix ne sont pas activés : ne les promettez pas.
+   (/community/quiz) ; un seul essai, badges dans **Mes points**. Les prix ne
+   sont pas activés : ne les promettez pas.
+
+   ![La carte de l’accueil de RondConnect avec Photo, Ressource, Sondage et Quiz](/images/guide/quiz/home-button.fr.png)
 
    ![Une question du quiz avec quatre choix ; le choix fait est en vert](/images/guide/quiz/play.fr.png)
 
