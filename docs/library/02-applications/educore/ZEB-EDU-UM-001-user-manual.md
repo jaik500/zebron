@@ -3,7 +3,7 @@ id: ZEB-EDU-UM-001
 title: "Zebron EduCore: User manual"
 application: Zebron EduCore
 type: User manual
-version: 0.8
+version: 0.9
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -283,3 +283,4 @@ yourself.
 | 0.6 | 2026-12-26 | Zebron platform team (written with Claude) | Chapter 9: pictures from staging |
 | 0.7 | 2026-12-27 | Zebron platform team (written with Claude) | Chapter 10: report cards; the school's name stays at the top; pictures from staging |
 | 0.8 | 2026-12-27 | Zebron platform team (written with Claude) | Chapter 3: the page About our school, with mission, vision, team and rules (staging only) |
+| 0.9 | 2026-12-27 | Zebron platform team (written with Claude) | Chapter 3: the page About our school is on zebron.org for every organization (ZEB-PLT-RN-149) |

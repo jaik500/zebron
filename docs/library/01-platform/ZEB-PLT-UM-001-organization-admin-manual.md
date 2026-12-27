@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron: Organization owner and administrator manual"
 application: Platform
 type: User manual
-version: 1.33
+version: 1.34
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -136,7 +136,7 @@ your role:
 | Card | Who sees it |
 | --- | --- |
 | Application cards (Community, Test Center, Knowledge Center…) | Everyone. Staff and above see a **gear** (management); members an **arrow**. **Learn more** shows what the application is for |
-| **About us** or **About our school** | Owners and administrators; staff once the page is started and switched on (trial site only for now) |
+| **About us** or **About our school** | Owners and administrators; staff once the page is started and switched on |
 | **Administration** | Managers, administrators, owners |
 | **Employees** | Managers, administrators, owners |
 | **Mailbox** | Managers and above, and staff given a departmental mailbox |
@@ -164,14 +164,14 @@ press Enter.
 
 ### The page About us (About our school)
 
-> On Zebron's trial site only for now, not yet on zebron.org.
-
 Every organization has one page for its **mission, vision, motto, values, team
 and rules**. A school's page is called **About our school**, any other
 organization's **About us**. Open it from its card on the dashboard or from the
 **Workspace** button; a school also finds it in EduCore, in the row of tabs and
 under **Settings → School**. Staff and above read it. People outside, and
 members who are not staff, do not see it.
+
+![The page About our school on a phone: tabs, then the mission and the vision](/images/guide/about/page.en.png)
 
 **Write it (owners, administrators and the editors they name)**
 
@@ -185,6 +185,12 @@ members who are not staff, do not see it.
 4. **Save as draft** keeps it for the editors. **Publish** shows it to staff.
 5. **Preview** shows the page as staff will see it. **Publish all** publishes
    everything that waits.
+
+![The list of sections when you edit: published, empty, or draft only](/images/guide/about/sections.en.png)
+
+![Writing the vision: the language at the top, Publish and Save as draft below](/images/guide/about/write.en.png)
+
+![The box Show this page to staff, and the list of people who may edit](/images/guide/about/switch.en.png)
 
 | To | Do this |
 | --- | --- |
@@ -735,3 +741,4 @@ reason on that page; contact Zebron.
 | 1.32 | 2026-12-26 | Zebron platform team (written with Claude) | Prices page: the currency is chosen in the page's header, under ⋮ on phones. Owner approval needed |
 | 1.32 | 2026-12-26 | Zebron owner | Approved 1.32 ("Approve these too") |
 | 1.33 | 2026-12-27 | Zebron platform team (written with Claude) | §5: the page About us / About our school (staging only). Owner approval needed |
+| 1.34 | 2026-12-27 | Zebron platform team (written with Claude) | §5: About us / About our school is on zebron.org (ZEB-PLT-RN-149), with pictures. Owner approval needed |

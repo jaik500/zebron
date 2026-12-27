@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-005
 title: "Formation des employés Zebron : Parcours assistance technique"
 application: Business operations
 type: Training workbook
-version: 1.23
+version: 1.24
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -403,7 +403,7 @@ transmettez le contact au propriétaire de Zebron.
 | Je suis enseignant et Notes dit que mon rôle ne le permet pas (ZEDU-ACC-002) | Le chef d’établissement ouvre l’enseignant dans **Paramètres → Personnes** et appuie sur **Enregistrer** |
 | Je ne peux pas changer une note (ZEDU-MRK-002) | Le trimestre est clôturé. Le chef d’établissement le rouvre, avec une raison. L’assistance ne change jamais une note |
 | Une note est fausse sur un bulletin imprimé | Le chef d’établissement rouvre le trimestre avec une raison, la note est corrigée, le trimestre clôturé et la classe publiée de nouveau : version 2. L’assistance ne change jamais un bulletin |
-| Où l’école écrit-elle sa mission et sa vision ? | **À propos de notre école**, sur le tableau de bord et dans les onglets d’EduCore. Le propriétaire, les administrateurs et les rédacteurs désignés l’écrivent (staging seulement) |
+| Où l’école écrit-elle sa mission et sa vision ? | **À propos de notre école**, sur le tableau de bord et dans les onglets d’EduCore. Le propriétaire, les administrateurs et les rédacteurs désignés l’écrivent |
 | Le personnel ne voit pas ce qui est écrit dans À propos de notre école | C’est un brouillon : le rédacteur appuie sur **Publier**. Ou la section est masquée ou réservée aux rédacteurs, ou toute la page est désactivée (**Montrer cette page au personnel**) |
 | Je ne peux pas modifier À propos de notre école (ZPLT-ABT-001) | Le propriétaire ou un administrateur désigne la personne dans **Qui peut modifier cette page** |
 | Il n’y a pas de bouton **Publier** | Le trimestre est ouvert, ou rien n’a changé depuis la dernière version |
@@ -951,3 +951,4 @@ le magasin, la caisse, le nombre de ventes, le message exact, et « rien n’a �
 | 1.21 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Questions sur le Quiz de la semaine (staging seulement). Approbation du propriétaire nécessaire |
 | 1.22 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Le quiz de la semaine est sur zebron.org (ZEB-PLT-RN-146), sans prix. Approbation du propriétaire nécessaire |
 | 1.23 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Trois questions sur la page À propos de notre école (staging seulement). Approbation du propriétaire nécessaire |
+| 1.24 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | La page À propos de nous / À propos de notre école est sur zebron.org (ZEB-PLT-RN-149). Approbation du propriétaire nécessaire |

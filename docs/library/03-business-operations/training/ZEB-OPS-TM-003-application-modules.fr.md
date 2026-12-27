@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Formation des employés Zebron : Modules par application"
 application: Business operations
 type: Training workbook
-version: 1.49
+version: 1.50
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -620,7 +620,7 @@ savoir quel rôle fait quoi.
 4. Sa page vient d’une offre d’emploi. Le portail ne montre que les organisations qui
    ont fait une demande et ont été approuvées.
 
-**Deuxième partie : la page À propos de nous (staging seulement, 15 minutes)**
+**Deuxième partie : la page À propos de nous (15 minutes)**
 
 **Objectif :** aider une organisation à publier sa mission et sa vision, et
 laisser le chef d’établissement écrire la page.
@@ -635,6 +635,10 @@ laisser le chef d’établissement écrire la page.
    d’établissement. Connectez-vous avec son compte et écrivez **Vision** sur un
    téléphone, avec **Prendre une photo**.
 5. Comme enseignant : la page s’ouvre, sans **Modifier** et sans brouillons.
+
+![La liste des sections pendant la modification : publiée, vide ou brouillon seulement](/images/guide/about/sections.fr.png)
+
+![La case Montrer cette page au personnel et la liste des personnes qui peuvent modifier](/images/guide/about/switch.fr.png)
 
 **Exercice (staging) :** dans votre école de test, ajoutez un onglet « Sport »
 avec une section et la photo d’un bâtiment, masquez-la, affichez-la, supprimez
@@ -1726,3 +1730,4 @@ school, from the switch to the class lists (whole process) ».
 | 1.47 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 9 : le bouton Quiz de l’accueil. Approbation du propriétaire nécessaire |
 | 1.48 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 2 : le puzzle de Zebron Kids est sur zebron.org (ZEB-PLT-RN-147). Approbation du propriétaire nécessaire |
 | 1.49 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 9 : le bouton Quiz de l’accueil. Approbation du propriétaire nécessaire |
+| 1.50 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Module 11, deuxième partie : la page À propos de nous / À propos de notre école est sur zebron.org (ZEB-PLT-RN-149), avec des images. Approbation du propriétaire nécessaire |

@@ -3,7 +3,7 @@ id: ZEB-PLT-ARC-008
 title: "About pages for schools and organizations (plan)"
 application: Platform
 type: Architecture
-version: 0.3
+version: 0.4
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -17,7 +17,7 @@ language: en
 
 # About pages for schools and organizations (plan)
 
-**Status:** the owner accepted the seven decisions in section 10 on 27 December 2026. **Phase 1 is built** and waits for its check on staging; it is not on zebron.org. What differs from the first plan is in section 14.
+**Status:** the owner accepted the seven decisions in section 10 on 27 December 2026. **Phase 1 is on zebron.org** for all organizations since 27 December 2026 (ZEB-PLT-RN-149). What differs from the first plan is in section 14.
 
 ## 1. The goal
 
@@ -223,3 +223,4 @@ Each phase is tested on staging, documented with pictures in English and French,
 | 0.1 | 2026-12-27 | Zebron platform team (written with Claude) | First version, for the owner's decision |
 | 0.2 | 2026-12-27 | Zebron platform team (written with Claude) | The owner accepted the seven decisions |
 | 0.3 | 2026-12-27 | Zebron platform team (written with Claude) | Section 14: phase 1 as built |
+| 0.4 | 2026-12-27 | Zebron platform team (written with Claude) | Phase 1 released; the owner and administrators can switch the whole page off |

@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-003
 title: "Zebron : guide du membre"
 application: Platform
 type: User manual
-version: 1.94
+version: 1.95
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -157,11 +157,15 @@ la **flèche** d’une carte pour l’ouvrir.
 > avec l’adresse invitée (**Utiliser un autre compte**). Invitation plus
 > disponible : demandez-en une nouvelle. Déjà acceptée : vous êtes déjà membre.
 
-**À propos de votre organisation** (site d’essai seulement pour l’instant) : si
+**À propos de votre organisation** : si
 vous faites partie du personnel, la carte **À propos de nous**, ou **À propos de
 notre école**, ouvre la mission, la vision, l’équipe et les règles de votre
 organisation. Choisissez un onglet en haut ; **Imprimer** imprime l’onglet
 ouvert. Les règles indiquent depuis quand elles sont en vigueur.
+
+![La page À propos de notre école sur un téléphone : les onglets, puis la mission et la vision](/images/guide/about/page.fr.png)
+
+![L’onglet Notre équipe : chaque personne avec sa fonction et ses responsabilités](/images/guide/about/team.fr.png)
 
 ## 7. Emplois
 
@@ -958,3 +962,4 @@ sinon ouvrez une demande sur `/support`.
 | 1.92 | 2026-12-27 | Zebron platform team (rédigé avec Claude) | §9 : le bouton Quiz de l’accueil de RondConnect. Approbation du propriétaire nécessaire |
 | 1.93 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Jeux éducatifs : le puzzle et la carte du Cameroun sont sur zebron.org (ZEB-PLT-RN-147). Approbation du propriétaire nécessaire |
 | 1.94 | 2026-12-27 | Zebron platform team (rédigé avec Claude) | §9 : le bouton Quiz de l’accueil de RondConnect. Approbation du propriétaire nécessaire |
+| 1.95 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §6 : la page À propos de nous / À propos de notre école est sur zebron.org (ZEB-PLT-RN-149), avec des images. Approbation du propriétaire nécessaire |

@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-001
 title: "Formation des employés Zebron : Carte des fonctionnalités"
 application: Business operations
 type: Training workbook
-version: 1.35
+version: 1.36
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -102,7 +102,7 @@ le [registre](../../REGISTER.md). Cette carte correspond à la version
 | Portail partenaire, Administration | Tableau de bord, personnes, rôles, apparence | Membres ; gestionnaires et au-dessus | /partner | ✔ | 11 | UM-001 §5 à §7 |
 | Contrat et facturation | Applications, demandes, contrat | Gestionnaires et au-dessus | Administration | ✔ | 11 | UM-001 §8 |
 | Bannières, tableaux de bord, messagerie | Outils pour faire vivre l’organisation | Gestionnaires et au-dessus | Cartes du tableau de bord | ✔ | 11 | UM-001 §9 à §11 |
-| À propos de nous / À propos de notre école | Mission, vision, équipe et règles en onglets, en français et en anglais, avec brouillons, photos et versions des règles | Le personnel et au-dessus lisent ; propriétaire, administrateurs et rédacteurs désignés écrivent | Carte du tableau de bord ; onglets d’EduCore | **S** | 11 | UM-001 §5 |
+| À propos de nous / À propos de notre école | Mission, vision, équipe et règles en onglets, en français et en anglais, avec brouillons, photos et versions des règles | Le personnel et au-dessus lisent ; propriétaire, administrateurs et rédacteurs désignés écrivent | Carte du tableau de bord ; onglets d’EduCore | ✔ | 11 | UM-001 §5 |
 | Journal d’audit | Qui a changé quoi | Administrateurs, propriétaires | Administration | ✔ | 11 | UM-001 §14 |
 | Centre de connaissances | Articles d’aide de Zebron et de l’organisation | Les membres lisent ; le personnel écrit | Carte du tableau de bord | ✔ | 11 | UM-001 §12 |
 | Opérations commerciales | Transactions, conformité, documents | Gestionnaires et au-dessus | Carte du tableau de bord | ✔ | 11 | Article « Business Operations » |
@@ -208,3 +208,4 @@ les organisations :
 | 1.33 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | À propos de nous / À propos de notre école, en staging seulement. Approbation du propriétaire nécessaire |
 | 1.34 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Le puzzle de Zebron Kids, en staging seulement. Approbation du propriétaire nécessaire |
 | 1.35 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Le puzzle de Zebron Kids est sur zebron.org (ZEB-PLT-RN-147). Approbation du propriétaire nécessaire |
+| 1.36 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | La page À propos de nous / À propos de notre école est sur zebron.org (ZEB-PLT-RN-149). Approbation du propriétaire nécessaire |

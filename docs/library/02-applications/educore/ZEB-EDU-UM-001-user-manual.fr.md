@@ -3,7 +3,7 @@ id: ZEB-EDU-UM-001
 title: "Zebron EduCore : Manuel d’utilisation"
 application: Zebron EduCore
 type: User manual
-version: 0.8
+version: 0.9
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -297,3 +297,4 @@ la suppression des données de l’école par vous-même.
 | 0.6 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 9 : images de staging ; le bouton Rétablir porte son vrai nom |
 | 0.7 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 10 : les bulletins ; le nom de l’école reste en haut ; images de staging |
 | 0.8 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 3 : la page À propos de notre école, avec la mission, la vision, l’équipe et les règles (staging seulement) |
+| 0.9 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | Chapitre 3 : la page À propos de notre école est sur zebron.org pour toutes les organisations (ZEB-PLT-RN-149) |

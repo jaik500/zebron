@@ -3,7 +3,7 @@ id: ZEB-PLT-SEC-002
 title: "Record of processing: what Zebron stores, where, why and for how long"
 application: Platform
 type: Security
-version: 0.7
+version: 0.8
 status: Draft
 owner: Zebron platform team
 approved_by:
@@ -125,3 +125,4 @@ an authorization), and should more of the data move to europe-west9?
 | 0.5 | 2026-12-25 | Zebron platform team (written with Claude) | Zebron Assets & Inventory: what it holds, and its deletion |
 | 0.6 | 2026-12-27 | Zebron platform team (written with Claude) | Quiz of the Week: answers, details for prizes, and how long they are kept |
 | 0.7 | 2026-12-27 | Zebron platform team (written with Claude) | About us / About our school: staff names and photos (staging only) |
+| 0.8 | 2026-12-27 | Zebron platform team (written with Claude) | About us / About our school is on zebron.org (ZEB-PLT-RN-149) |

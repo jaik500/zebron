@@ -3,7 +3,7 @@ id: ZEB-PLT-UM-001
 title: "Zebron : manuel du propriétaire et de l’administrateur d’organisation"
 application: Platform
 type: User manual
-version: 1.33
+version: 1.34
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -182,9 +182,6 @@ d’une personne, puis Entrée.
 
 ### La page À propos de nous (À propos de notre école)
 
-> Pour l’instant sur le site d’essai de Zebron seulement, pas encore sur
-> zebron.org.
-
 Chaque organisation a une page pour sa **mission, sa vision, sa devise, ses
 valeurs, son équipe et ses règles**. Celle d’une école s’appelle **À propos de
 notre école**, celle d’une autre organisation **À propos de nous**. Ouvrez-la
@@ -192,6 +189,8 @@ par sa carte du tableau de bord ou par le bouton **Espace de travail** ; une éc
 trouve aussi dans EduCore, dans la rangée d’onglets et dans **Paramètres →
 École**. Le personnel et les rôles au-dessus la lisent. Les personnes
 extérieures et les membres hors personnel ne la voient pas.
+
+![La page À propos de notre école sur un téléphone : les onglets, puis la mission et la vision](/images/guide/about/page.fr.png)
 
 **L’écrire (propriétaires, administrateurs et rédacteurs désignés)**
 
@@ -208,6 +207,12 @@ extérieures et les membres hors personnel ne la voient pas.
    montre au personnel.
 5. **Aperçu** montre la page telle que le personnel la verra. **Tout publier**
    publie tout ce qui attend.
+
+![La liste des sections pendant la modification : publiée, vide ou brouillon seulement](/images/guide/about/sections.fr.png)
+
+![Écrire la vision : la langue en haut, Publier et Enregistrer comme brouillon en bas](/images/guide/about/write.fr.png)
+
+![La case Montrer cette page au personnel et la liste des personnes qui peuvent modifier](/images/guide/about/switch.fr.png)
 
 | Pour | Faites ceci |
 | --- | --- |
@@ -815,3 +820,4 @@ voient la raison sur cette page ; contactez Zebron.
 | 1.32 | 2026-12-26 | Équipe plateforme Zebron (rédigé avec Claude) | Page Tarifs : la devise se choisit dans l’en-tête de la page, sous ⋮ sur téléphone. Approbation du propriétaire nécessaire |
 | 1.32 | 2026-12-26 | Zebron owner | Approuvé 1.32 ("Approve these too") |
 | 1.33 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : la page À propos de nous / À propos de notre école (staging seulement). Approbation du propriétaire nécessaire |
+| 1.34 | 2026-12-27 | Équipe plateforme Zebron (rédigé avec Claude) | §5 : la page À propos de nous / À propos de notre école est sur zebron.org (ZEB-PLT-RN-149), avec des images. Approbation du propriétaire nécessaire |

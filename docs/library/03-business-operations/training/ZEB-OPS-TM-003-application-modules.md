@@ -3,7 +3,7 @@ id: ZEB-OPS-TM-003
 title: "Zebron staff training: Application modules"
 application: Business operations
 type: Training workbook
-version: 1.49
+version: 1.50
 status: Approved
 owner: Zebron platform team
 approved_by: Zebron owner
@@ -584,7 +584,7 @@ does what.
 4. Its page was made from a job. The portal lists only organizations that
    applied and were approved.
 
-**Second part: the page About us (staging only, 15 minutes)**
+**Second part: the page About us (15 minutes)**
 
 **Goal:** help an organization publish its mission and vision, and let the head
 of a school write the page.
@@ -598,6 +598,10 @@ of a school write the page.
 4. **Who may edit this page → Name a person**: the head. Sign in as the head and
    write **Vision** on a phone, with **Take a photo**.
 5. As a teacher: the page opens, without **Edit** and without drafts.
+
+![The list of sections when you edit: published, empty, or draft only](/images/guide/about/sections.en.png)
+
+![The box Show this page to staff, and the list of people who may edit](/images/guide/about/switch.en.png)
 
 **Exercise (staging):** in your test school, add a tab "Sport" with a section and
 a photo of a building, hide it, show it, delete the section and bring it back.
@@ -1625,3 +1629,4 @@ switch to the class lists (whole process)".
 | 1.47 | 2026-12-27 | Zebron platform team (written with Claude) | Module 9: the Quiz button on the home page. Owner approval needed |
 | 1.48 | 2026-12-27 | Zebron platform team (written with Claude) | Module 2: the jigsaw puzzle of Zebron Kids is on zebron.org (ZEB-PLT-RN-147). Owner approval needed |
 | 1.49 | 2026-12-27 | Zebron platform team (written with Claude) | Module 9: the Quiz button on the home page. Owner approval needed |
+| 1.50 | 2026-12-27 | Zebron platform team (written with Claude) | Module 11, second part: About us / About our school is on zebron.org (ZEB-PLT-RN-149), with pictures. Owner approval needed |
