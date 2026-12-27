@@ -68,7 +68,7 @@ const KIND_ORDER: SiteSearchKind[] = ['tool', 'story', 'resource', 'bootcamp', '
           <p class="text-slate-600">{{ 'Type what you are looking for above.' | t }}</p>
         } @else if (loading()) {
           <p class="flex items-center gap-2 text-slate-600" role="status">
-            <mat-icon class="animate-spin" aria-hidden="true">progress_activity</mat-icon>
+            <mat-icon class="animate-spin" aria-hidden="true">autorenew</mat-icon>
             {{ 'Searching…' | t }}
           </p>
         } @else {

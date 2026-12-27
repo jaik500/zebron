@@ -29,7 +29,7 @@ import { TranslatePipe } from '../../../../../core/i18n/translate.pipe';
   imports: [FormsModule, MatButtonModule, MatDialogModule, MatIconModule, MatRadioModule, TranslatePipe],
   template: `
     <h2 mat-dialog-title class="!flex items-center gap-2">
-      <mat-icon class="text-brand" aria-hidden="true">shield_person</mat-icon>
+      <mat-icon class="text-brand" aria-hidden="true">admin_panel_settings</mat-icon>
       {{ 'Message settings' | t }}
     </h2>
     <mat-dialog-content class="!pt-1">

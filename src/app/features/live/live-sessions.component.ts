@@ -487,7 +487,7 @@ export class LiveSessionsComponent implements OnInit {
   protected readonly durations = DURATIONS;
   protected readonly quickCreate = LIVE_PROVIDERS.filter((provider) => provider.createUrl);
   protected readonly tabs = [
-    { key: 'upcoming' as const, label: 'Upcoming', icon: 'event_upcoming' },
+    { key: 'upcoming' as const, label: 'Upcoming', icon: 'event_available' },
     { key: 'past' as const, label: 'Past', icon: 'history' },
   ];
 
